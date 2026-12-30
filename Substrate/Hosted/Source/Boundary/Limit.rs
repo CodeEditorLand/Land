@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Default::Fn()` returns the shared default bounds.
+//! - `Default()` returns the shared default bounds.
 //! - `BoundaryLimit` is a plain value; callers override one field with
-//!   `BoundaryLimit { MaxDepth: 4, ..Limit::Default::Fn() }`.
+//!   `BoundaryLimit { MaxDepth: 4, ..Limit::Default() }`.
 //! - `UnknownFieldPolicy::Reject` is the default; `Allow` keeps extra fields.
 //!
 //! ## Limits

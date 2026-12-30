@@ -37,6 +37,32 @@ fn Fn() {
 		"{Text}"
 	);
 
+	assert!(
+		Text.contains(
+			"const fn Build_All() -> [(&'static str, &'static str); 3] {"
+		),
+		"{Text}"
+	);
+
+	assert!(
+		Text.contains(
+			"let mut Rows:[(&'static str, &'static str); 3]"
+		),
+		"{Text}"
+	);
+
+	assert!(
+		Text.contains(
+			"pub const ALL:&[(&'static str, &'static str)] = &Build_All();"
+		),
+		"{Text}"
+	);
+
+	assert!(
+		!Text.contains("(&str"),
+		"elided lifetime leaked into the command registry: {Text}"
+	);
+
 	let Names:Vec<String> = Text
 		.lines()
 		.filter_map(|Line| {

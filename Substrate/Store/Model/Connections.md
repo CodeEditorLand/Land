@@ -3,69 +3,46 @@
 # Store - Connections
 
 revision: `working-tree`
-digest: `dc03f5bc992a0270e001ffed659de49435b4e921c6513a70fbe692f969fef143`
 
-| ID | From | To | Kind | Order |
-|---|---|---|---|---:|
-| `Capability::Derive->Cascade::Run` | `Capability::Derive` | `Cascade::Run` | `Order` | 0 |
-| `Capability::Derive->Check::Run` | `Capability::Derive` | `Check::Run` | `Order` | 0 |
-| `Capability::Derive->Feature::Derive` | `Capability::Derive` | `Feature::Derive` | `Order` | 0 |
-| `Capability::Derive->Key::Collect` | `Capability::Derive` | `Key::Collect` | `Order` | 0 |
-| `Capability::Derive->Manifest::Derive_From_Rails` | `Capability::Derive` | `Manifest::Derive_From_Rails` | `Order` | 0 |
-| `Capability::Derive->Position::Derive` | `Capability::Derive` | `Position::Derive` | `Order` | 0 |
-| `Capability::Derive->Rail::Reduce` | `Capability::Derive` | `Rail::Reduce` | `Order` | 0 |
-| `Capability::Derive->Selection::Derive` | `Capability::Derive` | `Selection::Derive` | `Order` | 0 |
-| `Capability::Derive->Subscription::Derive` | `Capability::Derive` | `Subscription::Derive` | `Order` | 0 |
-| `Column::Derive->Index::Derive` | `Column::Derive` | `Index::Derive` | `Order` | 0 |
-| `Concept::Fold->Concept::Seal` | `Concept::Fold` | `Concept::Seal` | `Order` | 0 |
-| `Concept::Seal->Lock::Write` | `Concept::Seal` | `Lock::Write` | `Order` | 0 |
-| `Feature::Derive->Check::Run` | `Feature::Derive` | `Check::Run` | `Order` | 0 |
-| `Feature::Derive->Key::Collect` | `Feature::Derive` | `Key::Collect` | `Order` | 0 |
-| `Freeze::Derive->Concept::Seal` | `Freeze::Derive` | `Concept::Seal` | `Order` | 0 |
-| `Freeze::Derive->Lock::Write` | `Freeze::Derive` | `Lock::Write` | `Order` | 0 |
-| `Freeze::Run->Concept::Seal` | `Freeze::Run` | `Concept::Seal` | `Order` | 0 |
-| `Freeze::Run/Freeze::Derive` | `Freeze::Run` | `Freeze::Derive` | `Compose` | 1 |
-| `Freeze::Run/Lock::Verify` | `Freeze::Run` | `Lock::Verify` | `Compose` | 3 |
-| `Freeze::Run/Lock::Write` | `Freeze::Run` | `Lock::Write` | `Compose` | 2 |
-| `Lock::Verify->Lock::Write` | `Lock::Verify` | `Lock::Write` | `Order` | 0 |
-| `Manifest::Derive_From_Rails->Cascade::Run` | `Manifest::Derive_From_Rails` | `Cascade::Run` | `Order` | 0 |
-| `Manifest::Derive_From_Rails->Check::Run` | `Manifest::Derive_From_Rails` | `Check::Run` | `Order` | 0 |
-| `Position::Derive->Check::Run` | `Position::Derive` | `Check::Run` | `Order` | 0 |
-| `Rail::Reduce->Cascade::Run` | `Rail::Reduce` | `Cascade::Run` | `Order` | 0 |
-| `Rail::Reduce->Check::Run` | `Rail::Reduce` | `Check::Run` | `Order` | 0 |
-| `Rail::Reduce->Manifest::Derive_From_Rails` | `Rail::Reduce` | `Manifest::Derive_From_Rails` | `Order` | 0 |
-| `Rest/Scan->Column::Derive` | `Rest/Scan` | `Column::Derive` | `Order` | 0 |
-| `Rest/Scan->Rest/Model` | `Rest/Scan` | `Rest/Model` | `Order` | 0 |
-| `Selection::Derive->Cascade::Run` | `Selection::Derive` | `Cascade::Run` | `Order` | 0 |
-| `Selection::Derive->Check::Run` | `Selection::Derive` | `Check::Run` | `Order` | 0 |
-| `Selection::Derive->Rail::Reduce` | `Selection::Derive` | `Rail::Reduce` | `Order` | 0 |
-| `Subscription::Derive->Cascade::Run` | `Subscription::Derive` | `Cascade::Run` | `Order` | 0 |
-| `Subscription::Derive->Check::Run` | `Subscription::Derive` | `Check::Run` | `Order` | 0 |
-| `Subscription::Derive->Key::Collect` | `Subscription::Derive` | `Key::Collect` | `Order` | 0 |
-| `Tree::Derive->Capability::Derive` | `Tree::Derive` | `Capability::Derive` | `Order` | 0 |
-| `Tree::Derive->Check::Run` | `Tree::Derive` | `Check::Run` | `Order` | 0 |
-| `View::Derive->Listener::Derive` | `View::Derive` | `Listener::Derive` | `Order` | 0 |
+digest: `3c29c456300bfcb2a03a511f8a2046177aeaee565e422168863676d821b55e8a`
 
----
-
-## Reference Links 🔗
-
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker
+| ID                                                | From                          | To                            | Kind      | Order |
+| ------------------------------------------------- | ----------------------------- | ----------------------------- | --------- | ----: |
+| `Capability::Derive->Cascade::Run`                | `Capability::Derive`          | `Cascade::Run`                | `Order`   | 0     |
+| `Capability::Derive->Check::Run`                  | `Capability::Derive`          | `Check::Run`                  | `Order`   | 0     |
+| `Capability::Derive->Feature::Derive`             | `Capability::Derive`          | `Feature::Derive`             | `Order`   | 0     |
+| `Capability::Derive->Key::Collect`                | `Capability::Derive`          | `Key::Collect`                | `Order`   | 0     |
+| `Capability::Derive->Manifest::Derive_From_Rails` | `Capability::Derive`          | `Manifest::Derive_From_Rails` | `Order`   | 0     |
+| `Capability::Derive->Position::Derive`            | `Capability::Derive`          | `Position::Derive`            | `Order`   | 0     |
+| `Capability::Derive->Rail::Reduce`                | `Capability::Derive`          | `Rail::Reduce`                | `Order`   | 0     |
+| `Capability::Derive->Selection::Derive`           | `Capability::Derive`          | `Selection::Derive`           | `Order`   | 0     |
+| `Capability::Derive->Subscription::Derive`        | `Capability::Derive`          | `Subscription::Derive`        | `Order`   | 0     |
+| `Column::Derive->Index::Derive`                   | `Column::Derive`              | `Index::Derive`               | `Order`   | 0     |
+| `Concept::Fold->Concept::Seal`                    | `Concept::Fold`               | `Concept::Seal`               | `Order`   | 0     |
+| `Concept::Seal->Lock::Write`                      | `Concept::Seal`               | `Lock::Write`                 | `Order`   | 0     |
+| `Feature::Derive->Check::Run`                     | `Feature::Derive`             | `Check::Run`                  | `Order`   | 0     |
+| `Feature::Derive->Key::Collect`                   | `Feature::Derive`             | `Key::Collect`                | `Order`   | 0     |
+| `Freeze::Derive->Concept::Seal`                   | `Freeze::Derive`              | `Concept::Seal`               | `Order`   | 0     |
+| `Freeze::Derive->Lock::Write`                     | `Freeze::Derive`              | `Lock::Write`                 | `Order`   | 0     |
+| `Freeze::Run->Concept::Seal`                      | `Freeze::Run`                 | `Concept::Seal`               | `Order`   | 0     |
+| `Freeze::Run/Freeze::Derive`                      | `Freeze::Run`                 | `Freeze::Derive`              | `Compose` | 1     |
+| `Freeze::Run/Lock::Verify`                        | `Freeze::Run`                 | `Lock::Verify`                | `Compose` | 3     |
+| `Freeze::Run/Lock::Write`                         | `Freeze::Run`                 | `Lock::Write`                 | `Compose` | 2     |
+| `Lock::Verify->Lock::Write`                       | `Lock::Verify`                | `Lock::Write`                 | `Order`   | 0     |
+| `Manifest::Derive_From_Rails->Cascade::Run`       | `Manifest::Derive_From_Rails` | `Cascade::Run`                | `Order`   | 0     |
+| `Manifest::Derive_From_Rails->Check::Run`         | `Manifest::Derive_From_Rails` | `Check::Run`                  | `Order`   | 0     |
+| `Position::Derive->Check::Run`                    | `Position::Derive`            | `Check::Run`                  | `Order`   | 0     |
+| `Rail::Reduce->Cascade::Run`                      | `Rail::Reduce`                | `Cascade::Run`                | `Order`   | 0     |
+| `Rail::Reduce->Check::Run`                        | `Rail::Reduce`                | `Check::Run`                  | `Order`   | 0     |
+| `Rail::Reduce->Manifest::Derive_From_Rails`       | `Rail::Reduce`                | `Manifest::Derive_From_Rails` | `Order`   | 0     |
+| `Rest/Scan->Column::Derive`                       | `Rest/Scan`                   | `Column::Derive`              | `Order`   | 0     |
+| `Rest/Scan->Rest/Model`                           | `Rest/Scan`                   | `Rest/Model`                  | `Order`   | 0     |
+| `Selection::Derive->Cascade::Run`                 | `Selection::Derive`           | `Cascade::Run`                | `Order`   | 0     |
+| `Selection::Derive->Check::Run`                   | `Selection::Derive`           | `Check::Run`                  | `Order`   | 0     |
+| `Selection::Derive->Rail::Reduce`                 | `Selection::Derive`           | `Rail::Reduce`                | `Order`   | 0     |
+| `Subscription::Derive->Cascade::Run`              | `Subscription::Derive`        | `Cascade::Run`                | `Order`   | 0     |
+| `Subscription::Derive->Check::Run`                | `Subscription::Derive`        | `Check::Run`                  | `Order`   | 0     |
+| `Subscription::Derive->Key::Collect`              | `Subscription::Derive`        | `Key::Collect`                | `Order`   | 0     |
+| `Tree::Derive->Capability::Derive`                | `Tree::Derive`                | `Capability::Derive`          | `Order`   | 0     |
+| `Tree::Derive->Check::Run`                        | `Tree::Derive`                | `Check::Run`                  | `Order`   | 0     |
+| `View::Derive->Listener::Derive`                  | `View::Derive`                | `Listener::Derive`            | `Order`   | 0     |

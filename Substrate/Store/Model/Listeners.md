@@ -3,117 +3,131 @@
 # Store - Listeners
 
 revision: `working-tree`
-digest: `46178a90bd3741f77f36b5f5c29992c0d8075fcba0032bec29f7eb0353c71501`
 
-| ID | Table | Where | View |
-|---|---|---|---|
-| `View/Store/Adapters` | `Adapter` | - | `Adapters.md` |
-| `View/Store/Boundaries` | `Boundary` | - | `Boundaries.md` |
-| `View/Store/Candidates` | `Candidate` | - | `Candidates.md` |
-| `View/Store/Capabilities` | `Capability` | - | `Capabilities.md` |
-| `View/Store/Changes` | `Change` | - | `Changes.md` |
-| `View/Store/Channels` | `Channel` | - | `Channels.md` |
-| `View/Store/Checks` | `Check` | - | `Checks.md` |
-| `View/Store/Columns` | `Column` | - | `Columns.md` |
-| `View/Store/Commands` | `Command` | - | `Commands.md` |
-| `View/Store/Compositions` | `Composition` | - | `Compositions.md` |
-| `View/Store/Concepts` | `Concept` | - | `Concepts.md` |
-| `View/Store/Conditions` | `Condition` | - | `Conditions.md` |
-| `View/Store/Connections` | `Connection` | - | `Connections.md` |
-| `View/Store/Constraint` | `Constraint` | - | `Constraint.md` |
-| `View/Store/Consumers` | `Consumer` | - | `Consumers.md` |
-| `View/Store/ControlFlows` | `ControlFlow` | - | `ControlFlows.md` |
-| `View/Store/Decisions` | `Decision` | - | `Decisions.md` |
-| `View/Store/Deltas` | `Delta` | - | `Deltas.md` |
-| `View/Store/Env` | `Env` | - | `Env.md` |
-| `View/Store/Errors` | `Error` | - | `Errors.md` |
-| `View/Store/Events` | `Event` | - | `Events.md` |
-| `View/Store/ExtensionPoints` | `ExtensionPoint` | - | `ExtensionPoints.md` |
-| `View/Store/Extensions` | `Extension` | - | `Extensions.md` |
-| `View/Store/FactKinds` | `FactKind` | - | `FactKinds.md` |
-| `View/Store/Features` | `Feature` | - | `Features.md` |
-| `View/Store/Filters` | `Filter` | - | `Filters.md` |
-| `View/Store/FlowProjections` | `FlowProjection` | - | `FlowProjections.md` |
-| `View/Store/Freezes` | `Freeze` | - | `Freezes.md` |
-| `View/Store/Hooks` | `Hook` | - | `Hooks.md` |
-| `View/Store/HostContracts` | `Host_Contract` | - | `HostContracts.md` |
-| `View/Store/HostEntries` | `Host_Entry` | - | `HostEntries.md` |
-| `View/Store/HostOverrides` | `Host_Override` | - | `HostOverrides.md` |
-| `View/Store/HostProviders` | `Host_Provider` | - | `HostProviders.md` |
-| `View/Store/HostSubstitutions` | `Host_Substitution` | - | `HostSubstitutions.md` |
-| `View/Store/HostTemplates` | `HostTemplate` | - | `HostTemplates.md` |
-| `View/Store/Hosts` | `Host` | - | `Hosts.md` |
-| `View/Store/Indexes` | `Index` | - | `Indexes.md` |
-| `View/Store/Keybindings` | `Keybinding` | - | `Keybindings.md` |
-| `View/Store/Listeners` | `Listener` | - | `Listeners.md` |
-| `View/Store/Locks` | `Lock` | - | `Locks.md` |
-| `View/Store/Machines` | `Machine` | - | `Machines.md` |
-| `View/Store/Manifests` | `Manifest` | - | `Manifests.md` |
-| `View/Store/Mechanisms` | `Mechanism` | - | `Mechanisms.md` |
-| `View/Store/Menus` | `Menu` | - | `Menus.md` |
-| `View/Store/Mined` | `Mined` | - | `Mined.md` |
-| `View/Store/Needs` | `Need` | - | `Needs.md` |
-| `View/Store/Obligations` | `Obligation` | - | `Obligations.md` |
-| `View/Store/Placements` | `Placement` | - | `Placements.md` |
-| `View/Store/Policy` | `Policy` | - | `Policy.md` |
-| `View/Store/Ports` | `Port` | - | `Ports.md` |
-| `View/Store/Position` | `Position` | - | `Position.md` |
-| `View/Store/Probes` | `Probe` | - | `Probes.md` |
-| `View/Store/Providers` | `Provider` | - | `Providers.md` |
-| `View/Store/Proxies` | `Proxy` | - | `Proxies.md` |
-| `View/Store/Rails` | `Rail` | - | `Rails.md` |
-| `View/Store/Reducers` | `Reducer` | - | `Reducers.md` |
-| `View/Store/References` | `Reference` | - | `References.md` |
-| `View/Store/Require` | `Require` | - | `Require.md` |
-| `View/Store/Requirement` | `Requirement` | - | `Requirement.md` |
-| `View/Store/Rounds` | `Round` | - | `Rounds.md` |
-| `View/Store/Routes` | `Route` | - | `Routes.md` |
-| `View/Store/Rules` | `Rule` | - | `Rules.md` |
-| `View/Store/S2Cells` | `S2Cell` | - | `S2Cells.md` |
-| `View/Store/S2Flows` | `S2Flow` | - | `S2Flows.md` |
-| `View/Store/S2Invocations` | `S2Invocation` | - | `S2Invocations.md` |
-| `View/Store/S2Links` | `S2Link` | - | `S2Links.md` |
-| `View/Store/S2Policies` | `S2Policy` | - | `S2Policies.md` |
-| `View/Store/S2Sequences` | `S2Sequence` | - | `S2Sequences.md` |
-| `View/Store/S2Shapes` | `S2Shape` | - | `S2Shapes.md` |
-| `View/Store/Schedules` | `Schedule` | - | `Schedules.md` |
-| `View/Store/Schemas` | `Schema` | - | `Schemas.md` |
-| `View/Store/Selections` | `Selection` | - | `Selections.md` |
-| `View/Store/Services` | `Service` | - | `Services.md` |
-| `View/Store/Sessions` | `Session` | - | `Sessions.md` |
-| `View/Store/StateFamilies` | `StateFamily` | - | `StateFamilies.md` |
-| `View/Store/States` | `State` | - | `States.md` |
-| `View/Store/Subscriptions` | `Subscription` | - | `Subscriptions.md` |
-| `View/Store/Substitutions` | `Substitution` | - | `Substitutions.md` |
-| `View/Store/Surfaces` | `Surface` | - | `Surfaces.md` |
-| `View/Store/Terminals` | `Terminal` | - | `Terminals.md` |
-| `View/Store/Tools` | `Tool` | - | `Tools.md` |
-| `View/Store/Transition` | `Transition` | - | `Transition.md` |
-| `View/Store/Trees` | `Tree` | - | `Trees.md` |
-| `View/Store/Turns` | `Turn` | - | `Turns.md` |
-| `View/Store/Views` | `View` | - | `Views.md` |
-| `View/Store/Workarounds` | `Workaround` | - | `Workarounds.md` |
+digest: `bde5edca92672184a4224b5ea97d347added26fafcb93ad7ebd8a36d2b845930`
 
----
-
-## Reference Links 🔗
-
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker
+| ID                                         | Table                          | Where | View                               |
+| ------------------------------------------ | ------------------------------ | ----- | ---------------------------------- |
+| `View/Store/Adapters`                      | `Adapter`                      | -     | `Adapters.md`                      |
+| `View/Store/Boundaries`                    | `Boundary`                     | -     | `Boundaries.md`                    |
+| `View/Store/Candidates`                    | `Candidate`                    | -     | `Candidates.md`                    |
+| `View/Store/Capabilities`                  | `Capability`                   | -     | `Capabilities.md`                  |
+| `View/Store/Changes`                       | `Change`                       | -     | `Changes.md`                       |
+| `View/Store/Channels`                      | `Channel`                      | -     | `Channels.md`                      |
+| `View/Store/Checks`                        | `Check`                        | -     | `Checks.md`                        |
+| `View/Store/Columns`                       | `Column`                       | -     | `Columns.md`                       |
+| `View/Store/Commands`                      | `Command`                      | -     | `Commands.md`                      |
+| `View/Store/Compositions`                  | `Composition`                  | -     | `Compositions.md`                  |
+| `View/Store/Concepts`                      | `Concept`                      | -     | `Concepts.md`                      |
+| `View/Store/Conditions`                    | `Condition`                    | -     | `Conditions.md`                    |
+| `View/Store/Connections`                   | `Connection`                   | -     | `Connections.md`                   |
+| `View/Store/Constants`                     | `Constant`                     | -     | `Constants.md`                     |
+| `View/Store/Constraint`                    | `Constraint`                   | -     | `Constraint.md`                    |
+| `View/Store/Consumers`                     | `Consumer`                     | -     | `Consumers.md`                     |
+| `View/Store/ContributionAPIProposals`      | `ContributionAPIProposal`      | -     | `ContributionAPIProposals.md`      |
+| `View/Store/ContributionConfigurationKeys` | `ContributionConfigurationKey` | -     | `ContributionConfigurationKeys.md` |
+| `View/Store/ContributionContextKeys`       | `ContributionContextKey`       | -     | `ContributionContextKeys.md`       |
+| `View/Store/ContributionExtensions`        | `ContributionExtension`        | -     | `ContributionExtensions.md`        |
+| `View/Store/ContributionMeta`              | `ContributionMeta`             | -     | `ContributionMeta.md`              |
+| `View/Store/ContributionViewContainers`    | `ContributionViewContainer`    | -     | `ContributionViewContainers.md`    |
+| `View/Store/ContributionViews`             | `ContributionView`             | -     | `ContributionViews.md`             |
+| `View/Store/ContributionWorkbenchModules`  | `ContributionWorkbenchModule`  | -     | `ContributionWorkbenchModules.md`  |
+| `View/Store/ControlFlows`                  | `ControlFlow`                  | -     | `ControlFlows.md`                  |
+| `View/Store/Decisions`                     | `Decision`                     | -     | `Decisions.md`                     |
+| `View/Store/Deltas`                        | `Delta`                        | -     | `Deltas.md`                        |
+| `View/Store/Dialects`                      | `Dialect`                      | -     | `Dialects.md`                      |
+| `View/Store/EffectClaims`                  | `EffectClaim`                  | -     | `EffectClaims.md`                  |
+| `View/Store/Env`                           | `Env`                          | -     | `Env.md`                           |
+| `View/Store/Errors`                        | `Error`                        | -     | `Errors.md`                        |
+| `View/Store/Events`                        | `Event`                        | -     | `Events.md`                        |
+| `View/Store/Exports`                       | `Export`                       | -     | `Exports.md`                       |
+| `View/Store/ExtensionPoints`               | `ExtensionPoint`               | -     | `ExtensionPoints.md`               |
+| `View/Store/Extensions`                    | `Extension`                    | -     | `Extensions.md`                    |
+| `View/Store/FactKinds`                     | `FactKind`                     | -     | `FactKinds.md`                     |
+| `View/Store/FactScans`                     | `FactScan`                     | -     | `FactScans.md`                     |
+| `View/Store/FactSnapshots`                 | `FactSnapshot`                 | -     | `FactSnapshots.md`                 |
+| `View/Store/Features`                      | `Feature`                      | -     | `Features.md`                      |
+| `View/Store/Filters`                       | `Filter`                       | -     | `Filters.md`                       |
+| `View/Store/FlowProjections`               | `FlowProjection`               | -     | `FlowProjections.md`               |
+| `View/Store/Freezes`                       | `Freeze`                       | -     | `Freezes.md`                       |
+| `View/Store/Hooks`                         | `Hook`                         | -     | `Hooks.md`                         |
+| `View/Store/HostContracts`                 | `Host_Contract`                | -     | `HostContracts.md`                 |
+| `View/Store/HostEntries`                   | `Host_Entry`                   | -     | `HostEntries.md`                   |
+| `View/Store/HostOverrides`                 | `Host_Override`                | -     | `HostOverrides.md`                 |
+| `View/Store/HostProviders`                 | `Host_Provider`                | -     | `HostProviders.md`                 |
+| `View/Store/HostSubstitutions`             | `Host_Substitution`            | -     | `HostSubstitutions.md`             |
+| `View/Store/HostTemplates`                 | `HostTemplate`                 | -     | `HostTemplates.md`                 |
+| `View/Store/Hosts`                         | `Host`                         | -     | `Hosts.md`                         |
+| `View/Store/Indexes`                       | `Index`                        | -     | `Indexes.md`                       |
+| `View/Store/Keybindings`                   | `Keybinding`                   | -     | `Keybindings.md`                   |
+| `View/Store/LifecyclePhases`               | `LifecyclePhase`               | -     | `LifecyclePhases.md`               |
+| `View/Store/Listeners`                     | `Listener`                     | -     | `Listeners.md`                     |
+| `View/Store/Locks`                         | `Lock`                         | -     | `Locks.md`                         |
+| `View/Store/Machines`                      | `Machine`                      | -     | `Machines.md`                      |
+| `View/Store/Manifests`                     | `Manifest`                     | -     | `Manifests.md`                     |
+| `View/Store/Mechanisms`                    | `Mechanism`                    | -     | `Mechanisms.md`                    |
+| `View/Store/Menus`                         | `Menu`                         | -     | `Menus.md`                         |
+| `View/Store/Mined`                         | `Mined`                        | -     | `Mined.md`                         |
+| `View/Store/Needs`                         | `Need`                         | -     | `Needs.md`                         |
+| `View/Store/Obligations`                   | `Obligation`                   | -     | `Obligations.md`                   |
+| `View/Store/Packages`                      | `PackageReach`                 | -     | `Packages.md`                      |
+| `View/Store/Placements`                    | `Placement`                    | -     | `Placements.md`                    |
+| `View/Store/Policy`                        | `Policy`                       | -     | `Policy.md`                        |
+| `View/Store/Ports`                         | `Port`                         | -     | `Ports.md`                         |
+| `View/Store/Position`                      | `Position`                     | -     | `Position.md`                      |
+| `View/Store/Probes`                        | `Probe`                        | -     | `Probes.md`                        |
+| `View/Store/PromptLocations`               | `PromptLocation`               | -     | `PromptLocations.md`               |
+| `View/Store/Proposals`                     | `Proposal`                     | -     | `Proposals.md`                     |
+| `View/Store/Providers`                     | `Provider`                     | -     | `Providers.md`                     |
+| `View/Store/Proxies`                       | `Proxy`                        | -     | `Proxies.md`                       |
+| `View/Store/Rails`                         | `Rail`                         | -     | `Rails.md`                         |
+| `View/Store/Readings`                      | `Reading`                      | -     | `Readings.md`                      |
+| `View/Store/Reducers`                      | `Reducer`                      | -     | `Reducers.md`                      |
+| `View/Store/References`                    | `Reference`                    | -     | `References.md`                    |
+| `View/Store/Require`                       | `Require`                      | -     | `Require.md`                       |
+| `View/Store/Requirement`                   | `Requirement`                  | -     | `Requirement.md`                   |
+| `View/Store/Rounds`                        | `Round`                        | -     | `Rounds.md`                        |
+| `View/Store/RouteShells`                   | `RouteShell`                   | -     | `RouteShells.md`                   |
+| `View/Store/Routes`                        | `Route`                        | -     | `Routes.md`                        |
+| `View/Store/Rules`                         | `Rule`                         | -     | `Rules.md`                         |
+| `View/Store/S2Cells`                       | `S2Cell`                       | -     | `S2Cells.md`                       |
+| `View/Store/S2Flows`                       | `S2Flow`                       | -     | `S2Flows.md`                       |
+| `View/Store/S2Invocations`                 | `S2Invocation`                 | -     | `S2Invocations.md`                 |
+| `View/Store/S2Links`                       | `S2Link`                       | -     | `S2Links.md`                       |
+| `View/Store/S2Policies`                    | `S2Policy`                     | -     | `S2Policies.md`                    |
+| `View/Store/S2Sequences`                   | `S2Sequence`                   | -     | `S2Sequences.md`                   |
+| `View/Store/S2Shapes`                      | `S2Shape`                      | -     | `S2Shapes.md`                      |
+| `View/Store/Schedules`                     | `Schedule`                     | -     | `Schedules.md`                     |
+| `View/Store/Schemas`                       | `Schema`                       | -     | `Schemas.md`                       |
+| `View/Store/Selections`                    | `Selection`                    | -     | `Selections.md`                    |
+| `View/Store/Services`                      | `Service`                      | -     | `Services.md`                      |
+| `View/Store/Sessions`                      | `Session`                      | -     | `Sessions.md`                      |
+| `View/Store/StateFamilies`                 | `StateFamily`                  | -     | `StateFamilies.md`                 |
+| `View/Store/States`                        | `State`                        | -     | `States.md`                        |
+| `View/Store/Subscriptions`                 | `Subscription`                 | -     | `Subscriptions.md`                 |
+| `View/Store/Substitutions`                 | `Substitution`                 | -     | `Substitutions.md`                 |
+| `View/Store/Surfaces`                      | `Surface`                      | -     | `Surfaces.md`                      |
+| `View/Store/TauriConfiguration`            | `TauriConfig`                  | -     | `TauriConfiguration.md`            |
+| `View/Store/Terminals`                     | `Terminal`                     | -     | `Terminals.md`                     |
+| `View/Store/Tools`                         | `Tool`                         | -     | `Tools.md`                         |
+| `View/Store/Transition`                    | `Transition`                   | -     | `Transition.md`                    |
+| `View/Store/Trees`                         | `Tree`                         | -     | `Trees.md`                         |
+| `View/Store/Turns`                         | `Turn`                         | -     | `Turns.md`                         |
+| `View/Store/VSCodeAPIs`                    | `VSCodeAPI`                    | -     | `VSCodeAPIs.md`                    |
+| `View/Store/VSCodeDTSInventories`          | `VSCodeDTS`                    | -     | `VSCodeDTSInventories.md`          |
+| `View/Store/VSCodeDTSSurfaces`             | `VSCodeDTSSurface`             | -     | `VSCodeDTSSurfaces.md`             |
+| `View/Store/VSCodeProtocolAliases`         | `VSCodeProtocolAlias`          | -     | `VSCodeProtocolAliases.md`         |
+| `View/Store/VSCodeProtocolChannels`        | `VSCodeProtocolChannel`        | -     | `VSCodeProtocolChannels.md`        |
+| `View/Store/VSCodeProtocolInventories`     | `VSCodeProtocolInventory`      | -     | `VSCodeProtocolInventories.md`     |
+| `View/Store/VSCodeProtocolMethods`         | `VSCodeProtocolMethod`         | -     | `VSCodeProtocolMethods.md`         |
+| `View/Store/VSCodeProtocolProxies`         | `VSCodeProtocolProxy`          | -     | `VSCodeProtocolProxies.md`         |
+| `View/Store/VSCodeProtocolProxyOrders`     | `VSCodeProtocolProxyOrder`     | -     | `VSCodeProtocolProxyOrders.md`     |
+| `View/Store/VSCodeProtocolShapes`          | `VSCodeProtocolShape`          | -     | `VSCodeProtocolShapes.md`          |
+| `View/Store/VSCodeSchemaAPIs`              | `VSCodeSchemaAPI`              | -     | `VSCodeSchemaAPIs.md`              |
+| `View/Store/VSCodeSchemaInterfaces`        | `VSCodeSchemaInterface`        | -     | `VSCodeSchemaInterfaces.md`        |
+| `View/Store/VSCodeSchemaMeta`              | `VSCodeSchemaMeta`             | -     | `VSCodeSchemaMeta.md`              |
+| `View/Store/VSCodeSchemaMethods`           | `VSCodeSchemaMethod`           | -     | `VSCodeSchemaMethods.md`           |
+| `View/Store/VSCodeSchemaTypes`             | `VSCodeSchemaType`             | -     | `VSCodeSchemaTypes.md`             |
+| `View/Store/VSCodeTypes`                   | `VSCodeType`                   | -     | `VSCodeTypes.md`                   |
+| `View/Store/Views`                         | `View`                         | -     | `Views.md`                         |
+| `View/Store/Workarounds`                   | `Workaround`                   | -     | `Workarounds.md`                   |

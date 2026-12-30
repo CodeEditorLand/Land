@@ -4,33 +4,9 @@
 
 revision: `working-tree`
 
-digest: `ab1be43957e37e277d14edaadd20195271b00a4cbca83abb11e04b137f9f0b0f`
+digest: `78177a06285efb03de61c7df78c47e400ec5cdc4c0fed93e6c898aeb653c4672`
 
 | ID            | Capabilities                          |
 | ------------- | ------------------------------------- |
 | `Desktop+Sky` | CommandRelay, Window, DocumentService |
 | `Headless`    | -                                     |
-
----
-
-## Reference Links 🔗
-
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker

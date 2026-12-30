@@ -3,31 +3,8 @@
 # Store - FactKinds
 
 revision: `working-tree`
-digest: `5fa4a1648e33f0123521592e84c80a5ef0a082eb6f6ea85a71fcb033c09a4ac5`
 
-| ID | Node | Callee | Arg | Form | Value | Field | Key | Side | Derivation | Claimed |
-|---|---|---|---|---|---|---|---|---|---|---|
+digest: `b86ea6c8daa73e4c13760ce72a06bcd5ef4716472e156de97cb0b84800ff861d`
 
----
-
-## Reference Links 🔗
-
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker
+| ID  | Node | Callee | Arg | Form | Value | Field | Key | Side | Derivation | Claimed |
+| --- | ---- | ------ | --- | ---- | ----- | ----- | --- | ---- | ---------- | ------- |

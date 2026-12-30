@@ -271,14 +271,14 @@ pub fn Sink_Text(Record:&Record) {
 macro_rules! Diagnostic_Log {
 
 	($Code:expr, $Message:literal $(, $Argument:expr)* ; $($Key:literal => $Value:expr),+ $(,)?) => {{
-		let Fields: ::std::vec::Vec<(&str, ::std::string::String)> = ::std::vec![
+		let Fields = ::std::vec![
 			$( ($Key, ::std::format!("{}", $Value)), )+
 		];
 
-		let Borrowed: ::std::vec::Vec<(&str, &str)> = Fields
+		let Borrowed = Fields
 			.iter()
 			.map(|(Key, Value)| (*Key, Value.as_str()))
-			.collect();
+			.collect::<::std::vec::Vec<(&str, &str)>>();
 
 		$crate::Diagnostic::Log::Event(
 			$Code,
@@ -305,14 +305,14 @@ macro_rules! Diagnostic_Log {
 macro_rules! Diagnostic_Log_Correlated {
 
 	($Correlation:expr, $Code:expr, $Message:literal $(, $Argument:expr)* ; $($Key:literal => $Value:expr),+ $(,)?) => {{
-		let Fields: ::std::vec::Vec<(&str, ::std::string::String)> = ::std::vec![
+		let Fields = ::std::vec![
 			$( ($Key, ::std::format!("{}", $Value)), )+
 		];
 
-		let Borrowed: ::std::vec::Vec<(&str, &str)> = Fields
+		let Borrowed = Fields
 			.iter()
 			.map(|(Key, Value)| (*Key, Value.as_str()))
-			.collect();
+			.collect::<::std::vec::Vec<(&str, &str)>>();
 
 		$crate::Diagnostic::Log::Event_With_Correlation(
 			$Correlation,
@@ -345,14 +345,14 @@ macro_rules! Diagnostic_Log_Correlated {
 macro_rules! Diagnostic_Verbose {
 
 	($Code:expr, $Message:literal $(, $Argument:expr)* ; $($Key:literal => $Value:expr),+ $(,)?) => {{
-		let Fields: ::std::vec::Vec<(&str, ::std::string::String)> = ::std::vec![
+		let Fields = ::std::vec![
 			$( ($Key, ::std::format!("{}", $Value)), )+
 		];
 
-		let Borrowed: ::std::vec::Vec<(&str, &str)> = Fields
+		let Borrowed = Fields
 			.iter()
 			.map(|(Key, Value)| (*Key, Value.as_str()))
-			.collect();
+			.collect::<::std::vec::Vec<(&str, &str)>>();
 
 		$crate::Diagnostic::Log::Trace(
 			$Code,

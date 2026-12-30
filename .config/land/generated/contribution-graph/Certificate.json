@@ -58,15 +58,15 @@
     {
       "Path": "Element/Maintain/Configuration/Generated/ContributionGraphLiveness.ts",
       "Kind": "File",
-      "SHA256": "f243f9cc67b20afe98d2ff50f3d075104e656d094e3e5789828b9d6c32b50664",
-      "Bytes": 61750,
+      "SHA256": "748fb30bd2b39b3e92a4c1d1dea24a5311c296457f56039902e9a1e962e6ee0c",
+      "Bytes": 21176,
       "Policy": "CheckedIn"
     },
     {
       "Path": "Element/Rest/Configuration/Generated/ContributionLiveness.rs",
       "Kind": "File",
-      "SHA256": "440d01f0520a0ddd7c558fc1dd956d06e16ee108be6529ed4a6fc668545d5435",
-      "Bytes": 42553,
+      "SHA256": "7dba976ab95fa72c2da69961063378b16f07f8d9b8ed294e2f49149a6bece4e3",
+      "Bytes": 24182,
       "Policy": "CheckedIn"
     }
   ],

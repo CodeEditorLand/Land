@@ -13,6 +13,9 @@
 //!   magic, `Hosted::FactScan::Schema`, a record key equal to the lookup key,
 //!   no trailing bytes and a bounded payload length; anything else is `None`, a
 //!   cache miss.
+//! - `Record_Version(<Bytes>, <Key>) -> Option<&str>` returns the stored
+//!   envelope `Version` when the magic, schema and key match, borrowed from the
+//!   record bytes without decoding the payload; anything else is `None`.
 //! - `Wrap(<Record_Bytes>, <Written_Millis>)` and `Unwrap(<Value>)` own the
 //!   stored value layout: an eight-byte little-endian write timestamp followed
 //!   by the record bytes. `Record_Bytes(<Value>)` returns the record bytes
@@ -103,25 +106,7 @@ pub fn Encode(Record:&Envelope) -> Result<Vec<u8>, String> {
 
 /// Decode one typed record envelope, or miss on any structural failure.
 pub fn Decode(Bytes:&[u8], Key:&str) -> Option<Envelope> {
-	let mut Cursor = Cursor::New(Bytes);
-
-	if Cursor.Take(4).ok()? != Magic.as_slice() {
-		return None;
-	}
-
-	let Schema = Cursor.Text().ok()?;
-
-	if Schema != Hosted::FactScan::Schema {
-		return None;
-	}
-
-	let Stored_Key = Cursor.Text().ok()?;
-
-	if Stored_Key != Key {
-		return None;
-	}
-
-	let Version = Cursor.Text().ok()?;
+	let (mut Cursor, Version) = Header(Bytes, Key)?;
 
 	let Relative = Cursor.Text().ok()?;
 
@@ -140,11 +125,11 @@ pub fn Decode(Bytes:&[u8], Key:&str) -> Option<Envelope> {
 	}
 
 	Some(Envelope {
-		Schema,
+		Schema:Hosted::FactScan::Schema.to_string(),
 
-		Key:Stored_Key,
+		Key:Key.to_string(),
 
-		Version,
+		Version:Version.to_string(),
 
 		Relative,
 
@@ -156,6 +141,34 @@ pub fn Decode(Bytes:&[u8], Key:&str) -> Option<Envelope> {
 
 		Payload,
 	})
+}
+
+/// The stored envelope `Version` of one record when its magic, schema and key
+/// match, borrowed from the record bytes without decoding the payload.
+pub fn Record_Version<'a>(Bytes:&'a [u8], Key:&str) -> Option<&'a str> {
+	Header(Bytes, Key).map(|(_, Version)| Version)
+}
+
+/// Parse the shared `LFC1` prefix (magic, schema, stored key, version) and
+/// return the cursor positioned after the version plus the borrowed version.
+fn Header<'a>(Bytes:&'a [u8], Key:&str) -> Option<(Cursor<'a>, &'a str)> {
+	let mut Cursor = Cursor::New(Bytes);
+
+	if Cursor.Take(4).ok()? != Magic.as_slice() {
+		return None;
+	}
+
+	if Cursor.Slice().ok()? != Hosted::FactScan::Schema.as_bytes() {
+		return None;
+	}
+
+	if Cursor.Slice().ok()? != Key.as_bytes() {
+		return None;
+	}
+
+	let Version = std::str::from_utf8(Cursor.Slice().ok()?).ok()?;
+
+	Some((Cursor, Version))
 }
 
 /// Prefix record bytes with the stored write timestamp.
@@ -245,11 +258,13 @@ impl<'a> Cursor<'a> {
 		Ok(Count)
 	}
 
-	fn Text(&mut self) -> Result<String, ()> {
+	fn Slice(&mut self) -> Result<&'a [u8], ()> {
 		let Count = self.Count()?;
 
-		let Slice = self.Take(Count)?;
+		self.Take(Count)
+	}
 
-		String::from_utf8(Slice.to_vec()).map_err(|_| ())
+	fn Text(&mut self) -> Result<String, ()> {
+		String::from_utf8(self.Slice()?.to_vec()).map_err(|_| ())
 	}
 }

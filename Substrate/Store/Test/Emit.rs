@@ -62,3 +62,6 @@ pub mod table_header_strips_markdown_fence;
 
 #[path = "Emit/command_registry_keeps_case_colliding_constants_distinct.rs"]
 pub mod command_registry_keeps_case_colliding_constants_distinct;
+
+#[path = "Emit/table_template_emits_static_lifetimes.rs"]
+pub mod table_template_emits_static_lifetimes;

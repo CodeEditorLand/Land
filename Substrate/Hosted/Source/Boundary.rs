@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Limit::Default::Fn()` returns the shared bounds: 8 MiB JSON text, depth
+//! - `Limit::Default()` returns the shared bounds: 8 MiB JSON text, depth
 //!   64, 100 000 nodes, 1 MiB strings, 65 536 array items, 4096 object keys,
 //!   forbidden keys `__proto__`, `constructor`, `prototype`, and
 //!   `UnknownFieldPolicy::Reject`.

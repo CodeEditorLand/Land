@@ -166,9 +166,9 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 
 	Out.push_str("const fn Text(Pool:&[&'static str], Column:&[u16], Index:usize) -> &'static str {\n\tPool[Column[Index] as usize]\n}\n\n");
 
-	Out.push_str(&format!("const fn Build_All() -> [(&str, &str); {Count}] {{\n\tlet mut Rows:[(&str, &str); {Count}] = [(\"\", \"\"); {Count}];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < {Count} {{\n\t\tRows[Index] = (Text(STRINGS, ID_INDEX, Index), SIDES[SIDE_INDEX[Index] as usize]);\n\n\t\tIndex += 1;\n\t}}\n\n\tRows\n}}\n\n"));
+	Out.push_str(&format!("const fn Build_All() -> [(&'static str, &'static str); {Count}] {{\n\tlet mut Rows:[(&'static str, &'static str); {Count}] = [(\"\", \"\"); {Count}];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < {Count} {{\n\t\tRows[Index] = (Text(STRINGS, ID_INDEX, Index), SIDES[SIDE_INDEX[Index] as usize]);\n\n\t\tIndex += 1;\n\t}}\n\n\tRows\n}}\n\n"));
 
-	Out.push_str("pub const ALL:&[(&str, &str)] = &Build_All();\n\n");
+	Out.push_str("pub const ALL:&[(&'static str, &'static str)] = &Build_All();\n\n");
 
 	Out.push_str("/// Returns `true` when any row's first field equals `ID`.\npub fn Known(ID:&str) -> bool {\n\tALL.iter().any(|(Each, _)| *Each == ID)\n}\n\n");
 

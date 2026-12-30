@@ -29,6 +29,11 @@
 //!   until the total record bytes fit the budget; `Max_Bytes == 0` disables the
 //!   budget; it returns the number of removed records. `Session::Clear` commits
 //!   the buffered records, removes every record and returns the number removed.
+//! - `Compact::Fn(Configuration)` compacts the existing cache database through
+//!   the shared `Derived::Compact` owner after the session is dropped, returning
+//!   freed pages to the filesystem; an absent database is `Ok(false)` and
+//!   creates nothing. The stateless `Prune` and `Clear` leaves compact after a
+//!   non-empty removal so the on-disk database shrinks with the retained rows.
 //! - The stateless `Read`, `Write`, `Prune` and `Clear` leaves open a short
 //!   session for one operation; `Write` commits before it returns; `Prune` and
 //!   `Clear` return `Ok(0)` and create nothing when the cache database does not
@@ -52,6 +57,8 @@
 //!   keeps its original write timestamps.
 
 pub mod Clear;
+
+pub mod Compact;
 
 pub mod Count;
 

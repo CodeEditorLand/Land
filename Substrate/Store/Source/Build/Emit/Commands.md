@@ -3,7 +3,7 @@
 //
 // ## Contract
 //
-// - `DIGEST`, `COUNT`, `ALL` as `&[(&str, &str)]`, `Known(<ID>) -> bool` and
+// - `DIGEST`, `COUNT`, `ALL` as `&[(&'static str, &'static str)]`, `Known(<ID>) -> bool` and
 //   the `ID::*` constants are derived from `Store::Command` rows.
 // - `Known` is `true` when any row's first field equals `<ID>`; otherwise
 //   `false`.

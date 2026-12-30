@@ -76,7 +76,9 @@ pub(crate) use V;
 "#).expect("s2 local lexicon");
 
 	let Out = Expand::Entry::Fn(r#"
-fn f(Lat:f64, Lng:f64, Token:&str, Region:&dyn ::s2rst::s2::Region, Point: ::s2rst::s2::Point) {
+use s2rst::s2::Point;
+
+fn f(Lat:f64, Lng:f64, Token:&str, Region:&dyn ::s2rst::s2::Region, Point:Point) {
 	let P = V!(Point(Lat, Lng));
 	let C = V!(Cell_From(Token));
 	let Parent = V!(Parent_Cell(C));

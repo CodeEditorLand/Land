@@ -81,10 +81,11 @@
 //!   makes the next emit at that path a miss.
 //! - The source fingerprint is best effort: when the `Eliminate`, `Hosted`,
 //!   `Syntactic` and `Element/Maintain/Generator` source trees are absent only
-//!   the static `INLINER` tag invalidates cached outputs; an unreadable source
-//!   tree makes the emit unkeyable (`Key_Of_Variant` returns `None`) so the
-//!   caller runs the existing path instead of keying on a partial tree. The
-//!   external tsrs binary version is not part of the key.
+//!   the static `INLINER` tag invalidates cached outputs; a present source
+//!   tree that cannot be read makes the emit unkeyable (`Key_Of_Variant`
+//!   returns `None`) so the caller runs the existing path instead of keying
+//!   on a partial tree. The external tsrs binary version is not part of the
+//!   key.
 //! - The lock is advisory (`create_new` plus mtime-based stale detection); a
 //!   process paused longer than the stale threshold can lose its lock, so
 //!   commits stay best effort and temp files younger than
@@ -318,7 +319,7 @@ fn Version_Tag(Workspace:&Path) -> std::result::Result<String, String> {
 
 /// Fingerprint of the `Eliminate`, `Hosted`, `Syntactic` and Generator
 /// source trees, cached per process; empty when those trees are not beside
-/// the workspace, `Err` when a source tree cannot be read.
+/// the workspace, `Err` when a present source tree cannot be read.
 fn Source_Tag(Workspace:&Path) -> std::result::Result<String, String> {
 	static Cached:OnceLock<(PathBuf, std::result::Result<String, String>)> =
 		OnceLock::new();
@@ -336,7 +337,8 @@ fn Source_Tag(Workspace:&Path) -> std::result::Result<String, String> {
 
 /// SHA-256 over crate names, sorted relative paths and per-file digests of
 /// every non-test `.rs` file under the inliner, formatting, validation and
-/// codegen stage source trees.
+/// codegen stage source trees. An absent source tree contributes no material;
+/// a present tree that cannot be collected or read returns `Err`.
 fn Source_Fingerprint(Workspace:&Path) -> std::result::Result<String, String> {
 	let mut Material = Vec::new();
 
@@ -361,7 +363,19 @@ fn Source_Fingerprint(Workspace:&Path) -> std::result::Result<String, String> {
 	] {
 		let mut Files = Vec::new();
 
-		Hosted::Cache::Collect_Sources::Fn(&Root, &Root, &mut Files)?;
+		if let Err(Why) =
+			Hosted::Cache::Collect_Sources::Fn(&Root, &Root, &mut Files)
+		{
+			let Absent = std::fs::metadata(&Root).err().is_some_and(|Error| {
+				Error.kind() == std::io::ErrorKind::NotFound
+			});
+
+			if !Absent {
+				return Err(Why);
+			}
+
+			Files.clear();
+		}
 
 		Files.sort();
 

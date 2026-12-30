@@ -3,84 +3,65 @@
 # Store - ExtensionPoints
 
 revision: `working-tree`
-digest: `68387dab1f7a8aacdff23133d0c44d6da9e1d434d8e6f679169fc8b1d6e0f1dd`
 
-| ID | Owner | Module | Line |
-|---|---|---|---:|
-| `authentication` | `vs/workbench/services/authentication/browser/authenticationService.ts` | `vs/workbench/services/authentication/browser/authenticationService.ts` | 78 |
-| `breakpoints` | `vs/workbench/contrib/debug/common/debugSchemas.ts` | `vs/workbench/contrib/debug/common/debugSchemas.ts` | 137 |
-| `chatContext` | `vs/workbench/contrib/chat/browser/contextContrib/chatContext.contribution.ts` | `vs/workbench/contrib/chat/browser/contextContrib/chatContext.contribution.ts` | 22 |
-| `chatOutputRenderers` | `vs/workbench/contrib/chat/browser/chatOutputItemRenderer.ts` | `vs/workbench/contrib/chat/browser/chatOutputItemRenderer.ts` | 295 |
-| `chatParticipants` | `vs/workbench/contrib/chat/browser/chatParticipant.contribution.ts` | `vs/workbench/contrib/chat/browser/chatParticipant.contribution.ts` | 105 |
-| `chatPlugins` | `vs/workbench/contrib/chat/common/plugins/agentPluginServiceImpl.ts` | `vs/workbench/contrib/chat/common/plugins/agentPluginServiceImpl.ts` | 1063 |
-| `chatResources` | `vs/workbench/contrib/chat/browser/chatResources/chatResourceContributions.ts` | `vs/workbench/contrib/chat/browser/chatResources/chatResourceContributions.ts` | 101 |
-| `chatSessions` | `vs/workbench/contrib/chat/browser/chatSessions/chatSessions.contribution.ts` | `vs/workbench/contrib/chat/browser/chatSessions/chatSessions.contribution.ts` | 66 |
-| `chatViewsWelcome` | `vs/workbench/contrib/chat/browser/viewsWelcome/chatViewsWelcomeHandler.ts` | `vs/workbench/contrib/chat/browser/viewsWelcome/chatViewsWelcomeHandler.ts` | 46 |
-| `colors` | `vs/workbench/services/themes/common/colorExtensionPoint.ts` | `vs/workbench/services/themes/common/colorExtensionPoint.ts` | 29 |
-| `commands` | `vs/workbench/services/actions/common/menusExtensionPoint.ts` | `vs/workbench/services/actions/common/menusExtensionPoint.ts` | 935 |
-| `configuration` | `vs/workbench/api/common/configurationExtensionPoint.ts` | `vs/workbench/api/common/configurationExtensionPoint.ts` | 247 |
-| `configurationDefaults` | `vs/workbench/api/common/configurationExtensionPoint.ts` | `vs/workbench/api/common/configurationExtensionPoint.ts` | 191 |
-| `continueEditSession` | `vs/workbench/contrib/editSessions/browser/editSessions.contribution.ts` | `vs/workbench/contrib/editSessions/browser/editSessions.contribution.ts` | 1116 |
-| `css` | `vs/workbench/services/themes/browser/cssExtensionPoint.ts` | `vs/workbench/services/themes/browser/cssExtensionPoint.ts` | 32 |
-| `customEditors` | `vs/workbench/contrib/customEditor/common/extensionPoint.ts` | `vs/workbench/contrib/customEditor/common/extensionPoint.ts` | 124 |
-| `debugVisualizers` | `vs/workbench/contrib/debug/common/debugVisualizers.ts` | `vs/workbench/contrib/debug/common/debugVisualizers.ts` | 276 |
-| `debuggers` | `vs/workbench/contrib/debug/common/debugSchemas.ts` | `vs/workbench/contrib/debug/common/debugSchemas.ts` | 20 |
-| `grammars` | `vs/workbench/services/textMate/common/TMGrammars.ts` | `vs/workbench/services/textMate/common/TMGrammars.ts` | 30 |
-| `iconThemes` | `vs/workbench/services/themes/common/themeExtensionPoints.ts` | `vs/workbench/services/themes/common/themeExtensionPoints.ts` | 57 |
-| `icons` | `vs/workbench/services/themes/common/iconExtensionPoint.ts` | `vs/workbench/services/themes/common/iconExtensionPoint.ts` | 28 |
-| `jsonValidation` | `vs/workbench/api/common/jsonValidationExtensionPoint.ts` | `vs/workbench/api/common/jsonValidationExtensionPoint.ts` | 27 |
-| `jsonValidationRegistry` | `vs/workbench/api/common/jsonValidationExtensionPoint.ts` | `vs/workbench/api/common/jsonValidationExtensionPoint.ts` | 54 |
-| `keybindings` | `vs/workbench/services/keybinding/browser/keybindingService.ts` | `vs/workbench/services/keybinding/browser/keybindingService.ts` | 131 |
-| `languageModelChatProviders` | `vs/workbench/contrib/chat/common/languageModels.ts` | `vs/workbench/contrib/chat/common/languageModels.ts` | 1051 |
-| `languageModelToolSets` | `vs/workbench/contrib/chat/common/tools/languageModelToolsContribution.ts` | `vs/workbench/contrib/chat/common/tools/languageModelToolsContribution.ts` | 153 |
-| `languageModelTools` | `vs/workbench/contrib/chat/common/tools/languageModelToolsContribution.ts` | `vs/workbench/contrib/chat/common/tools/languageModelToolsContribution.ts` | 43 |
-| `languages` | `vs/workbench/services/language/common/languageService.ts` | `vs/workbench/services/language/common/languageService.ts` | 41 |
-| `linkPresentationProviders` | `vs/workbench/services/dataChannel/browser/dataChannelService.ts` | `vs/workbench/services/dataChannel/browser/dataChannelService.ts` | 77 |
-| `localizations` | `vs/workbench/contrib/localization/common/localization.contribution.ts` | `vs/workbench/contrib/localization/common/localization.contribution.ts` | 26 |
-| `menus` | `vs/workbench/services/actions/common/menusExtensionPoint.ts` | `vs/workbench/services/actions/common/menusExtensionPoint.ts` | 1073 |
-| `notebookPreload` | `vs/workbench/contrib/notebook/browser/notebookExtensionPoint.ts` | `vs/workbench/contrib/notebook/browser/notebookExtensionPoint.ts` | 270 |
-| `notebookRenderer` | `vs/workbench/contrib/notebook/browser/notebookExtensionPoint.ts` | `vs/workbench/contrib/notebook/browser/notebookExtensionPoint.ts` | 258 |
-| `notebooks` | `vs/workbench/contrib/notebook/browser/notebookExtensionPoint.ts` | `vs/workbench/contrib/notebook/browser/notebookExtensionPoint.ts` | 246 |
-| `problemMatchers` | `vs/workbench/contrib/tasks/common/problemMatcher.ts` | `vs/workbench/contrib/tasks/common/problemMatcher.ts` | 1864 |
-| `problemPatterns` | `vs/workbench/contrib/tasks/common/problemMatcher.ts` | `vs/workbench/contrib/tasks/common/problemMatcher.ts` | 1431 |
-| `productIconThemes` | `vs/workbench/services/themes/common/themeExtensionPoints.ts` | `vs/workbench/services/themes/common/themeExtensionPoints.ts` | 86 |
-| `remoteCodingAgents` | `vs/workbench/contrib/remoteCodingAgents/browser/remoteCodingAgents.contribution.ts` | `vs/workbench/contrib/remoteCodingAgents/browser/remoteCodingAgents.contribution.ts` | 25 |
-| `remoteHelp` | `vs/workbench/services/remote/common/remoteExplorerService.ts` | `vs/workbench/services/remote/common/remoteExplorerService.ts` | 87 |
-| `resourceLabelFormatters` | `vs/workbench/services/label/common/labelService.ts` | `vs/workbench/services/label/common/labelService.ts` | 32 |
-| `semanticTokenModifiers` | `vs/workbench/services/themes/common/tokenClassificationExtensionPoint.ts` | `vs/workbench/services/themes/common/tokenClassificationExtensionPoint.ts` | 58 |
-| `semanticTokenScopes` | `vs/workbench/services/themes/common/tokenClassificationExtensionPoint.ts` | `vs/workbench/services/themes/common/tokenClassificationExtensionPoint.ts` | 80 |
-| `semanticTokenTypes` | `vs/workbench/services/themes/common/tokenClassificationExtensionPoint.ts` | `vs/workbench/services/themes/common/tokenClassificationExtensionPoint.ts` | 29 |
-| `snippets` | `vs/workbench/contrib/snippets/browser/snippetsService.ts` | `vs/workbench/contrib/snippets/browser/snippetsService.ts` | 115 |
-| `speechProviders` | `vs/workbench/contrib/speech/browser/speechService.ts` | `vs/workbench/contrib/speech/browser/speechService.ts` | 27 |
-| `statusBarItems` | `vs/workbench/api/browser/statusBarExtensionPoint.ts` | `vs/workbench/api/browser/statusBarExtensionPoint.ts` | 251 |
-| `submenus` | `vs/workbench/services/actions/common/menusExtensionPoint.ts` | `vs/workbench/services/actions/common/menusExtensionPoint.ts` | 1014 |
-| `taskDefinitions` | `vs/workbench/contrib/tasks/common/taskDefinitionRegistry.ts` | `vs/workbench/contrib/tasks/common/taskDefinitionRegistry.ts` | 86 |
-| `terminalQuickFixes` | `vs/workbench/contrib/terminalContrib/quickFix/browser/terminalQuickFixService.ts` | `vs/workbench/contrib/terminalContrib/quickFix/browser/terminalQuickFixService.ts` | 95 |
-| `themes` | `vs/workbench/services/themes/common/themeExtensionPoints.ts` | `vs/workbench/services/themes/common/themeExtensionPoints.ts` | 25 |
-| `views` | `vs/workbench/api/browser/viewsExtensionPoint.ts` | `vs/workbench/api/browser/viewsExtensionPoint.ts` | 259 |
-| `viewsContainers` | `vs/workbench/api/browser/viewsExtensionPoint.ts` | `vs/workbench/api/browser/viewsExtensionPoint.ts` | 253 |
-| `walkthroughs` | `vs/workbench/contrib/welcomeGettingStarted/browser/gettingStartedExtensionPoint.ts` | `vs/workbench/contrib/welcomeGettingStarted/browser/gettingStartedExtensionPoint.ts` | 13 |
+digest: `de08168ead3b06462e707297de6464a0e6b109e6c614e2af05a8d65cd1aad68d`
 
----
-
-## Reference Links 🔗
-
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker
+| ID                           | Owner                                                                                | Module                                                                               | Line |
+| ---------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ---: |
+| `authentication`             | `vs/workbench/services/authentication/browser/authenticationService.ts`              | `vs/workbench/services/authentication/browser/authenticationService.ts`              | 78   |
+| `breakpoints`                | `vs/workbench/contrib/debug/common/debugSchemas.ts`                                  | `vs/workbench/contrib/debug/common/debugSchemas.ts`                                  | 137  |
+| `chatAgents`                 | `vs/workbench/contrib/chat/common/promptSyntax/chatPromptFilesContribution.ts`       | `vs/workbench/contrib/chat/common/promptSyntax/chatPromptFilesContribution.ts`       | 91   |
+| `chatContext`                | `vs/workbench/contrib/chat/browser/contextContrib/chatContext.contribution.ts`       | `vs/workbench/contrib/chat/browser/contextContrib/chatContext.contribution.ts`       | 22   |
+| `chatInstructions`           | `vs/workbench/contrib/chat/common/promptSyntax/chatPromptFilesContribution.ts`       | `vs/workbench/contrib/chat/common/promptSyntax/chatPromptFilesContribution.ts`       | 90   |
+| `chatOutputRenderers`        | `vs/workbench/contrib/chat/browser/chatOutputItemRenderer.ts`                        | `vs/workbench/contrib/chat/browser/chatOutputItemRenderer.ts`                        | 295  |
+| `chatParticipants`           | `vs/workbench/contrib/chat/browser/chatParticipant.contribution.ts`                  | `vs/workbench/contrib/chat/browser/chatParticipant.contribution.ts`                  | 105  |
+| `chatPlugins`                | `vs/workbench/contrib/chat/common/plugins/agentPluginServiceImpl.ts`                 | `vs/workbench/contrib/chat/common/plugins/agentPluginServiceImpl.ts`                 | 1065 |
+| `chatPromptFiles`            | `vs/workbench/contrib/chat/common/promptSyntax/chatPromptFilesContribution.ts`       | `vs/workbench/contrib/chat/common/promptSyntax/chatPromptFilesContribution.ts`       | 89   |
+| `chatResources`              | `vs/workbench/contrib/chat/browser/chatResources/chatResourceContributions.ts`       | `vs/workbench/contrib/chat/browser/chatResources/chatResourceContributions.ts`       | 101  |
+| `chatSessions`               | `vs/workbench/contrib/chat/browser/chatSessions/chatSessions.contribution.ts`        | `vs/workbench/contrib/chat/browser/chatSessions/chatSessions.contribution.ts`        | 66   |
+| `chatSkills`                 | `vs/workbench/contrib/chat/common/promptSyntax/chatPromptFilesContribution.ts`       | `vs/workbench/contrib/chat/common/promptSyntax/chatPromptFilesContribution.ts`       | 92   |
+| `chatViewsWelcome`           | `vs/workbench/contrib/chat/browser/viewsWelcome/chatViewsWelcomeHandler.ts`          | `vs/workbench/contrib/chat/browser/viewsWelcome/chatViewsWelcomeHandler.ts`          | 46   |
+| `colors`                     | `vs/workbench/services/themes/common/colorExtensionPoint.ts`                         | `vs/workbench/services/themes/common/colorExtensionPoint.ts`                         | 29   |
+| `commands`                   | `vs/workbench/services/actions/common/menusExtensionPoint.ts`                        | `vs/workbench/services/actions/common/menusExtensionPoint.ts`                        | 940  |
+| `configuration`              | `vs/workbench/api/common/configurationExtensionPoint.ts`                             | `vs/workbench/api/common/configurationExtensionPoint.ts`                             | 247  |
+| `configurationDefaults`      | `vs/workbench/api/common/configurationExtensionPoint.ts`                             | `vs/workbench/api/common/configurationExtensionPoint.ts`                             | 191  |
+| `continueEditSession`        | `vs/workbench/contrib/editSessions/browser/editSessions.contribution.ts`             | `vs/workbench/contrib/editSessions/browser/editSessions.contribution.ts`             | 1116 |
+| `css`                        | `vs/workbench/services/themes/browser/cssExtensionPoint.ts`                          | `vs/workbench/services/themes/browser/cssExtensionPoint.ts`                          | 32   |
+| `customEditors`              | `vs/workbench/contrib/customEditor/common/extensionPoint.ts`                         | `vs/workbench/contrib/customEditor/common/extensionPoint.ts`                         | 124  |
+| `debugVisualizers`           | `vs/workbench/contrib/debug/common/debugVisualizers.ts`                              | `vs/workbench/contrib/debug/common/debugVisualizers.ts`                              | 276  |
+| `debuggers`                  | `vs/workbench/contrib/debug/common/debugSchemas.ts`                                  | `vs/workbench/contrib/debug/common/debugSchemas.ts`                                  | 20   |
+| `grammars`                   | `vs/workbench/services/textMate/common/TMGrammars.ts`                                | `vs/workbench/services/textMate/common/TMGrammars.ts`                                | 30   |
+| `iconThemes`                 | `vs/workbench/services/themes/common/themeExtensionPoints.ts`                        | `vs/workbench/services/themes/common/themeExtensionPoints.ts`                        | 57   |
+| `icons`                      | `vs/workbench/services/themes/common/iconExtensionPoint.ts`                          | `vs/workbench/services/themes/common/iconExtensionPoint.ts`                          | 28   |
+| `jsonValidation`             | `vs/workbench/api/common/jsonValidationExtensionPoint.ts`                            | `vs/workbench/api/common/jsonValidationExtensionPoint.ts`                            | 27   |
+| `jsonValidationRegistry`     | `vs/workbench/api/common/jsonValidationExtensionPoint.ts`                            | `vs/workbench/api/common/jsonValidationExtensionPoint.ts`                            | 54   |
+| `keybindings`                | `vs/workbench/services/keybinding/browser/keybindingService.ts`                      | `vs/workbench/services/keybinding/browser/keybindingService.ts`                      | 131  |
+| `languageModelChatProviders` | `vs/workbench/contrib/chat/common/languageModels.ts`                                 | `vs/workbench/contrib/chat/common/languageModels.ts`                                 | 1059 |
+| `languageModelToolSets`      | `vs/workbench/contrib/chat/common/tools/languageModelToolsContribution.ts`           | `vs/workbench/contrib/chat/common/tools/languageModelToolsContribution.ts`           | 153  |
+| `languageModelTools`         | `vs/workbench/contrib/chat/common/tools/languageModelToolsContribution.ts`           | `vs/workbench/contrib/chat/common/tools/languageModelToolsContribution.ts`           | 43   |
+| `languages`                  | `vs/workbench/services/language/common/languageService.ts`                           | `vs/workbench/services/language/common/languageService.ts`                           | 41   |
+| `linkPresentationProviders`  | `vs/workbench/services/dataChannel/browser/dataChannelService.ts`                    | `vs/workbench/services/dataChannel/browser/dataChannelService.ts`                    | 77   |
+| `localizations`              | `vs/workbench/contrib/localization/common/localization.contribution.ts`              | `vs/workbench/contrib/localization/common/localization.contribution.ts`              | 26   |
+| `menus`                      | `vs/workbench/services/actions/common/menusExtensionPoint.ts`                        | `vs/workbench/services/actions/common/menusExtensionPoint.ts`                        | 1078 |
+| `notebookPreload`            | `vs/workbench/contrib/notebook/browser/notebookExtensionPoint.ts`                    | `vs/workbench/contrib/notebook/browser/notebookExtensionPoint.ts`                    | 270  |
+| `notebookRenderer`           | `vs/workbench/contrib/notebook/browser/notebookExtensionPoint.ts`                    | `vs/workbench/contrib/notebook/browser/notebookExtensionPoint.ts`                    | 258  |
+| `notebooks`                  | `vs/workbench/contrib/notebook/browser/notebookExtensionPoint.ts`                    | `vs/workbench/contrib/notebook/browser/notebookExtensionPoint.ts`                    | 246  |
+| `problemMatchers`            | `vs/workbench/contrib/tasks/common/problemMatcher.ts`                                | `vs/workbench/contrib/tasks/common/problemMatcher.ts`                                | 1864 |
+| `problemPatterns`            | `vs/workbench/contrib/tasks/common/problemMatcher.ts`                                | `vs/workbench/contrib/tasks/common/problemMatcher.ts`                                | 1431 |
+| `productIconThemes`          | `vs/workbench/services/themes/common/themeExtensionPoints.ts`                        | `vs/workbench/services/themes/common/themeExtensionPoints.ts`                        | 86   |
+| `remoteCodingAgents`         | `vs/workbench/contrib/remoteCodingAgents/browser/remoteCodingAgents.contribution.ts` | `vs/workbench/contrib/remoteCodingAgents/browser/remoteCodingAgents.contribution.ts` | 25   |
+| `remoteHelp`                 | `vs/workbench/services/remote/common/remoteExplorerService.ts`                       | `vs/workbench/services/remote/common/remoteExplorerService.ts`                       | 87   |
+| `resourceLabelFormatters`    | `vs/workbench/services/label/common/labelService.ts`                                 | `vs/workbench/services/label/common/labelService.ts`                                 | 32   |
+| `semanticTokenModifiers`     | `vs/workbench/services/themes/common/tokenClassificationExtensionPoint.ts`           | `vs/workbench/services/themes/common/tokenClassificationExtensionPoint.ts`           | 58   |
+| `semanticTokenScopes`        | `vs/workbench/services/themes/common/tokenClassificationExtensionPoint.ts`           | `vs/workbench/services/themes/common/tokenClassificationExtensionPoint.ts`           | 80   |
+| `semanticTokenTypes`         | `vs/workbench/services/themes/common/tokenClassificationExtensionPoint.ts`           | `vs/workbench/services/themes/common/tokenClassificationExtensionPoint.ts`           | 29   |
+| `snippets`                   | `vs/workbench/contrib/snippets/browser/snippetsService.ts`                           | `vs/workbench/contrib/snippets/browser/snippetsService.ts`                           | 115  |
+| `speechProviders`            | `vs/workbench/contrib/speech/browser/speechService.ts`                               | `vs/workbench/contrib/speech/browser/speechService.ts`                               | 27   |
+| `statusBarItems`             | `vs/workbench/api/browser/statusBarExtensionPoint.ts`                                | `vs/workbench/api/browser/statusBarExtensionPoint.ts`                                | 251  |
+| `submenus`                   | `vs/workbench/services/actions/common/menusExtensionPoint.ts`                        | `vs/workbench/services/actions/common/menusExtensionPoint.ts`                        | 1019 |
+| `taskDefinitions`            | `vs/workbench/contrib/tasks/common/taskDefinitionRegistry.ts`                        | `vs/workbench/contrib/tasks/common/taskDefinitionRegistry.ts`                        | 86   |
+| `terminalQuickFixes`         | `vs/workbench/contrib/terminalContrib/quickFix/browser/terminalQuickFixService.ts`   | `vs/workbench/contrib/terminalContrib/quickFix/browser/terminalQuickFixService.ts`   | 95   |
+| `themes`                     | `vs/workbench/services/themes/common/themeExtensionPoints.ts`                        | `vs/workbench/services/themes/common/themeExtensionPoints.ts`                        | 25   |
+| `views`                      | `vs/workbench/api/browser/viewsExtensionPoint.ts`                                    | `vs/workbench/api/browser/viewsExtensionPoint.ts`                                    | 259  |
+| `viewsContainers`            | `vs/workbench/api/browser/viewsExtensionPoint.ts`                                    | `vs/workbench/api/browser/viewsExtensionPoint.ts`                                    | 253  |
+| `walkthroughs`               | `vs/workbench/contrib/welcomeGettingStarted/browser/gettingStartedExtensionPoint.ts` | `vs/workbench/contrib/welcomeGettingStarted/browser/gettingStartedExtensionPoint.ts` | 13   |

@@ -3,31 +3,15 @@
 # Store - Steps
 
 revision: `working-tree`
-digest: `1a04fd6a3d7298781a8ac895168ded460cfcc89bdfe53771529556774615aee6`
 
-| ID | Procedure | Profile | Input | Digest | Command | Gate | Outcome | Receipt |
-|---|---|---|---|---|---|---|---|---|
+digest: `e7065cdfcc8f7a39cb80cd6f5ec1b80744c9e8e60fbdc01818fd86233fc81ea0`
 
----
-
-## Reference Links 🔗
-
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker
+| ID                        | Procedure         | Profile | Input          | Digest                                                             | Command                                  | Gate                 | Outcome   | Receipt |
+| ------------------------- | ----------------- | ------- | -------------- | ------------------------------------------------------------------ | ---------------------------------------- | -------------------- | --------- | ------- |
+| `Procedure/Infer/extract` | `Procedure/Infer` | `Infer` | `working-tree` | `eae7027f127ed5c82c0e1973bd3b0c9a6ac8b7f74d7361982c1abde619b23fe0` | `Store::Inventory::Key::Collect`         | fact tables readable | `Ran`     | -       |
+| `Procedure/Infer/lower`   | `Procedure/Infer` | `Infer` | `working-tree` | `a95eac7e85ccfa001a8b2095d48683d6b9cf9832f08b19358b6a7735c45a8bef` | Derive::Run + Store::Build::Plan::Ingest | plan Editor ingested | `Ran`     | -       |
+| `Procedure/Infer/parse`   | `Procedure/Infer` | `Infer` | `working-tree` | `4e7b2c207a731da65982144112c3746047436c90c08b90e29b215e550ca87f2a` | Rest Fact                                | Rest Fact exited 0   | `Ran`     | -       |
+| `Procedure/Infer/project` | `Procedure/Infer` | `Infer` | `working-tree` | `4593b1d868c5c7c1b7255f952cf63e6da8d079e1c7ef93eec1dea1ff215470cc` | Rest Model                               | Rest Model exited 0  | `Ran`     | -       |
+| `Procedure/Infer/scan`    | `Procedure/Infer` | `Infer` | `working-tree` | `376e1a993006130bcd52639b7a9e5ab37dae68737768a0ff058c6423b49058bd` | Rest facts scan                          | upstream present     | `Ran`     | -       |
+| `Procedure/Infer/settle`  | `Procedure/Infer` | `Infer` | `working-tree` | `a1c673b7858ca3cbb4f2905e0d0304588dd9fbe0e81cf659ecd034db259f2c2b` | -                                        | -                    | `Pending` | -       |
+| `Procedure/Infer/verify`  | `Procedure/Infer` | `Infer` | `working-tree` | -                                                                  | -                                        | -                    | `Refused` | -       |

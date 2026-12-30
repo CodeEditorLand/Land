@@ -3,31 +3,11 @@
 # Store - Sessions
 
 revision: `working-tree`
-digest: `235c1eb9edc52575c504796513fb11c2828b08e208466bef2876bb8d4cc6ef77`
 
-| ID | Started | Ended | Revision | Selection |
-|---|---|---|---|---|
+digest: `d4bcd20239a969c40d52752d873a1071f80bc74560ea6e0a36b7937d40d7b98c`
 
----
-
-## Reference Links 🔗
-
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker
+| ID                   | Started              | Ended                | Revision | Selection     |
+| -------------------- | -------------------- | -------------------- | -------- | ------------- |
+| `session-1798605557` | `session-1798605557` | `session-1798605557` | -        | `Desktop+Sky` |
+| `session-1798608872` | `session-1798608872` | `session-1798608872` | -        | `Desktop+Sky` |
+| `session-1798610331` | `session-1798610331` | `session-1798610331` | -        | `Desktop+Sky` |

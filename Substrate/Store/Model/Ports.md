@@ -3,35 +3,12 @@
 # Store - Ports
 
 revision: `working-tree`
-digest: `51f01dd0d24b994c62c4a717f93e94a603377ff62bd8e2902c0a678f15a2c56e`
 
-| ID | Hooks | Contract | Lifecycle |
-|---|---|---|---|
-| `Procedure/Assembly` | `["begin","derive","gate","measure","apply","settle","retire"]` | a hook is an event; the state machine attached to the port owns the transitions, the port never changes | `Procedure/Assembly` |
-| `Procedure/Export` | `["resolve","derive","compile","stage","build","package","verify","settle","retire"]` | a hook is an event; the state machine attached to the port owns the transitions, the port never changes | `Procedure/Export` |
-| `Procedure/Infer` | `["scan","parse","extract","lower","project","verify","settle","retire"]` | a hook is an event; the state machine attached to the port owns the transitions, the port never changes | `Procedure/Infer` |
-| `Procedure/Substitute` | `["resolve","contract","lower","wire","verify","settle","retire"]` | a hook is an event; the state machine attached to the port owns the transitions, the port never changes | `Procedure/Substitute` |
+digest: `4d06f09cd4a52767b888475415e16ab509c1f65c88dacd35af69a02f9448acc3`
 
----
-
-## Reference Links 🔗
-
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker
+| ID                     | Hooks                                                                                 | Contract                                                                                                | Lifecycle              |
+| ---------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ---------------------- |
+| `Procedure/Assembly`   | `["begin","derive","gate","measure","apply","settle","retire"]`                       | a hook is an event; the state machine attached to the port owns the transitions, the port never changes | `Procedure/Assembly`   |
+| `Procedure/Export`     | `["resolve","derive","compile","stage","build","package","verify","settle","retire"]` | a hook is an event; the state machine attached to the port owns the transitions, the port never changes | `Procedure/Export`     |
+| `Procedure/Infer`      | `["scan","parse","extract","lower","project","verify","settle","retire"]`             | a hook is an event; the state machine attached to the port owns the transitions, the port never changes | `Procedure/Infer`      |
+| `Procedure/Substitute` | `["resolve","contract","lower","wire","verify","settle","retire"]`                    | a hook is an event; the state machine attached to the port owns the transitions, the port never changes | `Procedure/Substitute` |

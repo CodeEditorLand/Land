@@ -3,39 +3,16 @@
 # Store - Position
 
 revision: `working-tree`
-digest: `4fe88c9018dc1e05050d73eaffa70e7e06a0e0ee42b651ce7e18e4979c50402c`
 
-| Family | Discovered | Modelled | Generated | Implemented | Gap |
-|---|---:|---:|---:|---:|---:|
-| `channels` | 79 | 79 | 0 | 0 | 79 |
-| `commands` | 5108 | 5108 | 0 | 0 | 5108 |
-| `events` | 6539 | 6539 | 0 | 0 | 6539 |
-| `machines` | 0 | 0 | 0 | 0 | 0 |
-| `proxies` | 170 | 170 | 0 | 0 | 170 |
-| `schemas` | 38253 | 38253 | 0 | 0 | 38253 |
-| `services` | 826 | 826 | 0 | 0 | 826 |
-| `statefamilies` | 350 | 350 | 0 | 0 | 350 |
+digest: `031205c763e48a710816028032f78832a4cb82f6dc2ba8d234c80d9e3d7e6665`
 
----
-
-## Reference Links 🔗
-
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker
+| Family          | Discovered | Modelled | Generated | Implemented | Gap   |
+| --------------- | ---------: | -------: | --------: | ----------: | ----: |
+| `channels`      | 99         | 99       | 0         | 0           | 99    |
+| `commands`      | 2891       | 2891     | 9         | 9           | 2882  |
+| `events`        | 5599       | 5599     | 0         | 0           | 5599  |
+| `machines`      | 0          | 147      | 147       | 147         | 0     |
+| `proxies`       | 170        | 170      | 0         | 0           | 170   |
+| `schemas`       | 34566      | 34566    | 0         | 0           | 34566 |
+| `services`      | 817        | 817      | 233       | 233         | 584   |
+| `statefamilies` | 350        | 350      | 0         | 0           | 350   |

@@ -27,6 +27,8 @@ pub mod Table_Header;
 
 pub mod Unquoted;
 
+pub mod Collapse_Whitespace;
+
 pub mod Render;
 
 pub mod Render_Header;
@@ -214,15 +216,15 @@ macro_rules! Registry {
 
 			let mut Text = String::new();
 
+			let Tuple = Collapse_Whitespace::Fn(&stringify!($Tuple));
+
 			Text.push_str(&Table_Header::Fn(
 				Unquoted::Fn(&stringify!($Table)),
 
-				stringify!($Tuple),
+				&Tuple,
 
 				stringify!($Lookup),
 			));
-
-			let Tuple = stringify!($Tuple);
 
 			if Count == 0 {
 				Text.push_str(&format!("const fn Build_All() -> [{Tuple}; 0] {{\n\t[]\n}}\n\n"));
@@ -411,7 +413,7 @@ macro_rules! Registry {
 
 			Text.push_str(",\n\tTuple = ");
 
-			Text.push_str(stringify!($Tuple));
+			Text.push_str(&Tuple);
 
 			Text.push_str(",\n\tDigest = ");
 
@@ -476,7 +478,9 @@ macro_rules! Compact_Registry {
 
 			let Count = Keyed.len();
 
-			Ok(Compact_Text($Table, stringify!($Tuple), &Digest, Count))
+			let Tuple = Collapse_Whitespace::Fn(&stringify!($Tuple));
+
+			Ok(Compact_Text($Table, &Tuple, &Digest, Count))
 		}
 
 		/// The compact unexpanded registry: identical row-free text.
@@ -513,7 +517,7 @@ Registry! {
 
 	Known,
 
-	(&str, &str, &str, &str, usize),
+	(&'static str, &'static str, &'static str, &'static str, usize),
 
 	(
 		|Each:&crate::Contract::Service::Type| Each.ID.clone(),
@@ -539,7 +543,7 @@ Registry! {
 
 	Find,
 
-	(&str, usize, usize, usize, usize),
+	(&'static str, usize, usize, usize, usize),
 
 	(
 		|Each:&crate::Interface::Boundary::Type| Each.Service.clone(),
@@ -565,7 +569,7 @@ Registry! {
 
 	Known,
 
-	(&str, &str, &str, &str),
+	(&'static str, &'static str, &'static str, &'static str),
 
 	(
 		|Each:&crate::Contract::Channel::Type| Each.ID.clone(),
@@ -589,7 +593,7 @@ Registry! {
 
 	Known,
 
-	(&str, &str, &str, &str),
+	(&'static str, &'static str, &'static str, &'static str),
 
 	(
 		|Each:&crate::Contract::Proxy::Type| Each.ID.clone(),
@@ -613,7 +617,7 @@ Registry! {
 
 	Known,
 
-	(&str, &str, &str),
+	(&'static str, &'static str, &'static str),
 
 	(
 		|Each:&crate::Interface::ExtensionPoint::Type| Each.ID.clone(),
@@ -635,7 +639,7 @@ Registry! {
 
 	Known,
 
-	(&str, &str, usize),
+	(&'static str, &'static str, usize),
 
 	(
 		|Each:&crate::Lifecycle::StateFamily::Type| Each.Name.clone(),
@@ -657,7 +661,7 @@ Registry! {
 
 	For,
 
-	(&str, &str, &str, &str),
+	(&'static str, &'static str, &'static str, &'static str),
 
 	(
 		|Each:&crate::Inventory::Menu::Type| Each.Command.clone(),
@@ -681,7 +685,7 @@ Registry! {
 
 	Known,
 
-	(&str, &str, &str),
+	(&'static str, &'static str, &'static str),
 
 	(
 		|Each:&crate::Interface::Host::Type| Each.ID.clone(),
@@ -703,7 +707,7 @@ Registry! {
 
 	For,
 
-	(&str, &str, &str, &str),
+	(&'static str, &'static str, &'static str, &'static str),
 
 	(
 		|Each:&crate::Interface::Host::Declaration::Entry::Type| Each.Host.clone(),
@@ -727,7 +731,7 @@ Registry! {
 
 	Known,
 
-	(&str, bool, &str, &str, usize),
+	(&'static str, bool, &'static str, &'static str, usize),
 
 	(
 		|Each:&crate::Contract::Capability::Type| Each.ID.clone(),
@@ -753,7 +757,7 @@ Registry! {
 
 	Known,
 
-	(&str, &str, &str),
+	(&'static str, &'static str, &'static str),
 
 	(
 		|Each:&crate::Lifecycle::Event::Type| Each.Name.clone(),
@@ -775,7 +779,7 @@ Registry! {
 
 	None,
 
-	(&str, &str, &str),
+	(&'static str, &'static str, &'static str),
 
 	(
 		|Each:&crate::Contract::Condition::Type| Each.Kind.clone(),
@@ -797,7 +801,7 @@ Registry! {
 
 	Known,
 
-	(&str, &str, &str, &str),
+	(&'static str, &'static str, &'static str, &'static str),
 
 	(
 		|Each:&crate::Interface::Extension::Type| Each.ID.clone(),
@@ -821,7 +825,7 @@ Registry! {
 
 	For,
 
-	(&str, &str, &str, &str),
+	(&'static str, &'static str, &'static str, &'static str),
 
 	(
 		|Each:&crate::Inventory::Keybinding::Type| Each.Command.clone(),
@@ -845,7 +849,7 @@ Registry! {
 
 	Known,
 
-	(&str, u64, u64, bool),
+	(&'static str, u64, u64, bool),
 
 	(
 		|Each:&crate::Knowledge::Mined::Type| Each.Motif.clone(),
@@ -869,7 +873,7 @@ Registry! {
 
 	Known,
 
-	(&str, &str, &str, &str),
+	(&'static str, &'static str, &'static str, &'static str),
 
 	(
 		|Each:&crate::Projection::Requirement::Type| Each.ID.clone(),
@@ -893,7 +897,7 @@ Registry! {
 
 	Known,
 
-	(&str, &str, &str, &str, &str, &str, u32),
+	(&'static str, &'static str, &'static str, &'static str, &'static str, &'static str, u32),
 
 	(
 		|Each:&crate::Flow::Hook::Type| Each.ID.clone(),
@@ -921,7 +925,7 @@ Compact_Registry! {
 
 	Projection::Consumer,
 
-	(&str, &str, &str, &str),
+	(&'static str, &'static str, &'static str, &'static str),
 
 	(
 		|Each:&crate::Projection::Consumer::Type| Each.Service.clone(),
@@ -943,7 +947,7 @@ Compact_Registry! {
 
 	Contract::Schema,
 
-	(&str, &str, &str, &str),
+	(&'static str, &'static str, &'static str, &'static str),
 
 	(
 		|Each:&crate::Contract::Schema::Type| Each.Name.clone(),
@@ -967,7 +971,7 @@ Registry! {
 
 	Known,
 
-	(&str, usize, usize),
+	(&'static str, usize, usize),
 
 	(
 		|Each:&crate::Contract::Composition::Type| Each.ID.clone(),
@@ -989,7 +993,7 @@ Registry! {
 
 	Known,
 
-	(&str, &str, &str),
+	(&'static str, &'static str, &'static str),
 
 	(
 		|Each:&crate::Contract::Selection::Type| Each.ID.clone(),
@@ -1011,7 +1015,7 @@ Registry! {
 
 	Known,
 
-	(&str, &str, u64, &str),
+	(&'static str, &'static str, u64, &'static str),
 
 	(
 		|Each:&crate::Flow::Rail::Type| Each.ID.clone(),
@@ -1035,7 +1039,7 @@ Registry! {
 
 	Known,
 
-	(&str, &str, &str, &str),
+	(&'static str, &'static str, &'static str, &'static str),
 
 	(
 		|Each:&crate::Projection::Subscription::Type| Each.ID.clone(),
@@ -1059,7 +1063,7 @@ Registry! {
 
 	Known,
 
-	(&str, &str, &str, &str, u32),
+	(&'static str, &'static str, &'static str, &'static str, u32),
 
 	(
 		|Each:&crate::Flow::Connection::Type| Each.ID.clone(),
@@ -1085,7 +1089,7 @@ Registry! {
 
 	Known,
 
-	(&str, &str, &str, &str, &str, &str, &str, &str),
+	(&'static str, &'static str, &'static str, &'static str, &'static str, &'static str, &'static str, &'static str),
 
 	(
 		|Each:&crate::Build::Freeze::Type| Each.ID.clone(),
@@ -1117,7 +1121,7 @@ Registry! {
 
 	Known,
 
-	(&str, &str, u32, &str, &str),
+	(&'static str, &'static str, u32, &'static str, &'static str),
 
 	(
 		|Each:&crate::Build::Lock::Type| Each.ID.clone(),
@@ -1143,7 +1147,7 @@ Registry! {
 
 	Known,
 
-	(&str, &str, &str, usize),
+	(&'static str, &'static str, &'static str, usize),
 
 	(
 		|Each:&crate::Projection::View::Type| Each.ID.clone(),
@@ -1167,7 +1171,7 @@ Registry! {
 
 	Known,
 
-	(&str, &str, &str, &str, &str),
+	(&'static str, &'static str, &'static str, &'static str, &'static str),
 
 	(
 		|Each:&crate::Knowledge::Concept::Type| Each.ID.clone(),
@@ -1193,7 +1197,7 @@ Registry! {
 
 	Known,
 
-	(&str, &str, &str, &str),
+	(&'static str, &'static str, &'static str, &'static str),
 
 	(
 		|Each:&crate::Projection::Column::Type| Each.Table.clone(),
@@ -1217,7 +1221,7 @@ Registry! {
 
 	Known,
 
-	(&str, &str, &str),
+	(&'static str, &'static str, &'static str),
 
 	(
 		|Each:&crate::Projection::Filter::Type| Each.ID.clone(),
@@ -1239,7 +1243,7 @@ Registry! {
 
 	Known,
 
-	(&str, &str, &str, &str),
+	(&'static str, &'static str, &'static str, &'static str),
 
 	(
 		|Each:&crate::Projection::Listener::Type| Each.ID.clone(),
@@ -1263,7 +1267,7 @@ Registry! {
 
 	Known,
 
-	(&str, &str, &str, bool),
+	(&'static str, &'static str, &'static str, bool),
 
 	(
 		|Each:&crate::Projection::Index::Type| Each.Table.clone(),

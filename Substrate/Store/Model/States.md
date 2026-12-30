@@ -4,7 +4,7 @@
 
 revision: `working-tree`
 
-digest: `67f7b3a806737a07ba7945482a113ad1aa2b6a5edc845c7479b04023f603c8d8`
+digest: `7e7843d19ae9592823932443968dd04912c02f2b3b39cf757ee89f9681f99b11`
 
 | Machine                | State          | Kind       | Transition |
 | ---------------------- | -------------- | ---------- | ---------: |
@@ -33,6 +33,16 @@ digest: `67f7b3a806737a07ba7945482a113ad1aa2b6a5edc845c7479b04023f603c8d8`
 | `Fact`                 | `Receipted`    | `state`    | 6          |
 | `Fact`                 | `Registered`   | `state`    | 6          |
 | `Fact`                 | `Required`     | `state`    | 6          |
+| `Generation`           | `Compared`     | `state`    | 15         |
+| `Generation`           | `Derived`      | `state`    | 15         |
+| `Generation`           | `Discovered`   | `state`    | 15         |
+| `Generation`           | `Failed`       | `terminal` | 15         |
+| `Generation`           | `Planned`      | `state`    | 15         |
+| `Generation`           | `Rendered`     | `state`    | 15         |
+| `Generation`           | `Unchanged`    | `state`    | 15         |
+| `Generation`           | `Validated`    | `state`    | 15         |
+| `Generation`           | `Verified`     | `terminal` | 15         |
+| `Generation`           | `Written`      | `state`    | 15         |
 | `Hole`                 | `Filled`       | `terminal` | 4          |
 | `Hole`                 | `Open`         | `state`    | 4          |
 | `Hole`                 | `Refused`      | `terminal` | 4          |
@@ -111,27 +121,3 @@ digest: `67f7b3a806737a07ba7945482a113ad1aa2b6a5edc845c7479b04023f603c8d8`
 | `Workspace`            | `Changed`      | `state`    | 5          |
 | `Workspace`            | `Closed`       | `terminal` | 5          |
 | `Workspace`            | `Open`         | `state`    | 5          |
-
----
-
-## Reference Links 🔗
-
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker

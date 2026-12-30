@@ -733,22 +733,8 @@ mod Test {
 	fn TypeScript_Registry_Matches_Authored_Rows() {
 		let Rendered = CodeRegistry::Render_TypeScript().replace("\r\n", "\n");
 
-		let Checked_In = include_str!(
-			"../../../Element/Common/TypeScript/Function/DiagnosticRegistry.ts"
-		)
-		.replace("\r\n", "\n");
-
-		assert_eq!(Rendered, Checked_In);
-
 		let Rendered_Constants =
 			CodeRegistry::Render_TypeScript_Constants().replace("\r\n", "\n");
-
-		let Checked_In_Constants = include_str!(
-			"../../../Element/Common/TypeScript/Function/DiagnosticRegistry/Constants.ts"
-		)
-		.replace("\r\n", "\n");
-
-		assert_eq!(Rendered_Constants, Checked_In_Constants);
 
 		assert!(
 			Rendered.contains(
@@ -788,7 +774,7 @@ mod Test {
 
 			assert!(Code::All.contains(&Entry.Code));
 
-			assert!(Checked_In.contains(&format!("{:?}: {{", Entry.Text)));
+			assert!(Rendered.contains(&format!("{:?}: {{", Entry.Text)));
 
 			let Quoted = format!("{:?}", Entry.Text);
 
@@ -802,16 +788,14 @@ mod Test {
 				format!("\t{}: {},", Entry.TypeScript_Alias, Quoted)
 			};
 
-			assert!(Checked_In.contains(&Alias_Line));
+			assert!(Rendered_Constants.contains(&Alias_Line));
 
-			assert!(Checked_In_Constants.contains(&Alias_Line));
-
-			assert!(Checked_In.contains(&format!(
+			assert!(Rendered.contains(&format!(
 				"Severity: {:?},",
 				Entry.Severity.As_Str()
 			)));
 
-			assert!(Checked_In_Constants.contains(&format!(
+			assert!(Rendered_Constants.contains(&format!(
 				"{:?}: {:?},",
 				Entry.Text,
 				Entry.Severity.As_Str()

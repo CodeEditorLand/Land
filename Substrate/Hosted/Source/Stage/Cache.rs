@@ -1383,6 +1383,7 @@ pub fn Collect(
 
 	Keep:Option<&crate::Cache::Key::Key>,
 ) -> crate::Cache::Stats::Snapshot {
+	// swallow-policy: justified: cache collection is best-effort maintenance; a failed collect is retried next run
 	let _ = match Keep {
 		Some(Key) => Manager.Collect_Keeping(Key),
 
@@ -1458,8 +1459,10 @@ pub fn Collect(
 	let (Objects_Referenced, Trees_Referenced, _) =
 		Referenced_Content(Manager, &Records);
 
+	// swallow-policy: justified: best-effort temporary object sweep; failure is retried on the next collection
 	let _ = Sweep_Objects(Manager, &Objects_Referenced, Limits.Temp_Grace);
 
+	// swallow-policy: justified: best-effort temporary tree sweep; failure is retried on the next collection
 	let _ = Sweep_Trees(Manager, &Trees_Referenced, Limits.Temp_Grace);
 
 	Manager.Stats()
@@ -1718,12 +1721,14 @@ where
 			continue;
 		}
 
+		// swallow-policy: justified: best-effort output object store; a failed store leaves the cache incomplete but safe
 		let _ = Store_Output_Object(Manager, Root, Each, &Read_Section);
 	}
 
 	let Written = Manager.Write(&Key, Marker).is_ok();
 
 	if Written {
+		// swallow-policy: justified: best-effort prune after write; failure is retried on the next collection
 		let _ = Collect(Manager, Some(&Key));
 	}
 

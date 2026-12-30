@@ -4,7 +4,7 @@
 
 revision: `working-tree`
 
-digest: `c830dcc570e99e97cd1b95d865160004e4b0d957e3f912b59f47155d16371562`
+digest: `b41d806760ad17716f1e2697a82d8dc7b90dbc1db92d5d8987405115a7b3e3de`
 
 | ID                        | Subject                     | Predicate                                                 | Status     | Gate                                                     |
 | ------------------------- | --------------------------- | --------------------------------------------------------- | ---------- | -------------------------------------------------------- |
@@ -20,27 +20,3 @@ digest: `c830dcc570e99e97cd1b95d865160004e4b0d957e3f912b59f47155d16371562`
 | `Machines_Declared`       | `Substrate/Store::Machine`  | `Transitions_Gated`                                       | `Declared` | cargo test -p Store                                      |
 | `Source_Change_Recorded`  | `Substrate/Store::Change`   | `Every_Landed_Edit_Is_A_Row`                              | `Declared` | store change                                             |
 | `No_Domain_Names`         | `Substrate/Store`           | `No_Domain_Knowledge`                                     | `Declared` | cargo test -p Store                                      |
-
----
-
-## Reference Links 🔗
-
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker

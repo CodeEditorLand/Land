@@ -9,6 +9,9 @@
 //! - `MUST` treat a failed removal as an error reported to the caller, which
 //!   counts it as a cache error; records are advisory, so clearing only costs
 //!   recomputation.
+//! - `MUST` drop the session and compact the database through `Compact::Fn`
+//!   when at least one record was removed, so the emptied database leaves no
+//!   freed pages in the file.
 //!
 //! ## Limits
 //!
@@ -29,7 +32,15 @@ pub fn Fn(
 
 	let Session = super::Session::Open(Configuration)?;
 
-	Session.Clear()
+	let Removed = Session.Clear()?;
+
+	drop(Session);
+
+	if Removed > 0 {
+		super::Compact::Fn(Configuration)?;
+	}
+
+	Ok(Removed)
 }
 
 use Hosted::Time::Clock;

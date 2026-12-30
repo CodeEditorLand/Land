@@ -4,8 +4,8 @@
   "Domain": "Maintain.FeatureCore",
   "Generator": "Maintain FeatureCore",
   "Version": "feature-core/3",
-  "Input": "5fc9825b99158207abf801179b23ee1804528381acccb143b052c1b34fdeaff7",
-  "Key": "5fc9825b99158207abf801179b23ee1804528381acccb143b052c1b34fdeaff7",
+  "Input": "5f26ff1046bc278387f6934186c04ba6cb1617bcc3f6aab34e363235ccd22ec4",
+  "Key": "5f26ff1046bc278387f6934186c04ba6cb1617bcc3f6aab34e363235ccd22ec4",
   "Dependencies": [],
   "Stages": [],
   "Inputs": [
@@ -606,120 +606,145 @@
     {
       "Path": "Element/Air/Cargo.toml",
       "Kind": "File",
-      "SHA256": "adc6789b283ceaab03ed490fb79ba17ffed61affaa366dbbb661cf0936c56b38",
+      "SHA256": "a6732d96503cf9d05c805d60c7d8e8c206e0d3fac90e11f9ac547e5426662a3b",
       "Bytes": 3906
     },
     {
       "Path": "Element/Maintain/Cargo.toml",
       "Kind": "File",
-      "SHA256": "2b92bfe71d1f726aea4bec6e354f0462da59eecf6413e25cf263278242419d1e",
-      "Bytes": 10088
+      "SHA256": "f9d6ef2ac47d57e85968b4d8eb4c0155d0d8668690e7673c706d26ee53a6caab",
+      "Bytes": 10452
     },
     {
       "Path": "Element/Maintain/Configuration/Source/FeatureCore/Contract.rs",
       "Kind": "File",
-      "SHA256": "6fa1f7f1c51598662a276120367dde6f62ede7883d80b855d4431cfc1fd443bb",
-      "Bytes": 4731
+      "SHA256": "f1eafee5d3571ba3a1d76828aedb2ec358524f8966c774df5832b3a7f4940a5f",
+      "Bytes": 5228
     },
     {
       "Path": "Element/Maintain/Configuration/Source/FeatureCore/Derive.rs",
       "Kind": "File",
-      "SHA256": "078c671b182831f81ccf871231c5c94cd487c45ae19adeac61249de4b1775f80",
-      "Bytes": 6698
+      "SHA256": "d6f92975be5cfa61f635833420b7a9b0d14da6d29bc387db65127679ac73ec1f",
+      "Bytes": 7010
     },
     {
       "Path": "Element/Maintain/Configuration/Source/FeatureCore/Graph.rs",
       "Kind": "File",
-      "SHA256": "0ca61d14e8a515cf4ee3686fe9c15e8db521da9799eb6590ee5c154aac9f968d",
-      "Bytes": 18674
+      "SHA256": "a885387ee01a642fd5ab4808789a4fa93bd3816eba429396257cd782541771c0",
+      "Bytes": 18693
     },
     {
-      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Model.rs",
+      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Render.rs",
+      "Kind": "File",
+      "SHA256": "67f16495221df637bab037d3c2ae0e19e4c938824589a0dbd1230e25c7a06bab",
+      "Bytes": 40852
+    },
+    {
+      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Render/Rust.template",
+      "Kind": "File",
+      "SHA256": "1ec526639522d3f17a6346e34844958e017eab0f16a7dc79b16fb603a4cc05cd",
+      "Bytes": 4976
+    },
+    {
+      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Render/TypeScript.template",
+      "Kind": "File",
+      "SHA256": "8223e54cb2f211b6efaf66d569552a5a2e1a1d333747a20352bf0aeb8c9d4b22",
+      "Bytes": 461
+    },
+    {
+      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Render/TypeScriptCapability.template",
+      "Kind": "File",
+      "SHA256": "d3a02c67e257e3c512ccc84afd48823ae48f5547fe4342dd7443a6ff89a31e10",
+      "Bytes": 2396
+    },
+    {
+      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Render/TypeScriptRuntime.template",
+      "Kind": "File",
+      "SHA256": "1c1ca7080a6a78e38a93e152e10563a173eb9726136df81b74d6a9abd9b111f2",
+      "Bytes": 4682
+    },
+    {
+      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Resolve.rs",
+      "Kind": "File",
+      "SHA256": "511e52bc16fd314c3a51993d449752fa3f81ab212f863af744beb6c4a5e9d19f",
+      "Bytes": 12862
+    },
+    {
+      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Tests.rs",
+      "Kind": "File",
+      "SHA256": "ea1f8b8000fd9c301cd30767bd207c448e0bcd37a0a42df4ab8005ce655d1601",
+      "Bytes": 19415
+    },
+    {
+      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Validate.rs",
+      "Kind": "File",
+      "SHA256": "2a90fbb82875c710fe4f344c17d9aa34ab9481d940e6f5b39f5a01ddcec0366c",
+      "Bytes": 22342
+    },
+    {
+      "Path": "Element/Maintain/FeatureCore/Source/Library.rs",
+      "Kind": "File",
+      "SHA256": "765d6733b5be86b047a44ca64093169a16ffcb3a2a35b0c330d2794f37675ca9",
+      "Bytes": 1248
+    },
+    {
+      "Path": "Element/Maintain/FeatureCore/Source/Model.rs",
       "Kind": "File",
       "SHA256": "96779d7886c1ad4e2167cc4d7ae44040393d0026aeea2d998bb6a4ee8432d684",
       "Bytes": 20651
     },
     {
-      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Registry.rs",
+      "Path": "Element/Maintain/FeatureCore/Source/Registry.rs",
       "Kind": "File",
-      "SHA256": "d5d5440fca9466d8c5dbe045f589738da89bcf5f0c2906f985e22c5f4088d4b1",
-      "Bytes": 44942
+      "SHA256": "cdd20c40aea6eca79971ae4ac38eceee5694a0c396b407f88e3cbba2b306a9e9",
+      "Bytes": 44618
     },
     {
-      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Render.rs",
+      "Path": "Element/Maintain/FeatureCore/Source/Tests.rs",
       "Kind": "File",
-      "SHA256": "ef251f7005d3a6349edca673136588726d1db3e1e55ba93638a68d948fc4819f",
-      "Bytes": 35716
-    },
-    {
-      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Render/Rust.template",
-      "Kind": "File",
-      "SHA256": "8f2d6c50e8dac1cdd81b8b57a2d6739d0dbd1fb476ff4ee4fe35dbd188774099",
-      "Bytes": 4975
-    },
-    {
-      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Render/TypeScript.template",
-      "Kind": "File",
-      "SHA256": "e9bb4c43da88b0ee3a3ef4d0f356a5445156b1c000c44123af87575a70a0e18c",
-      "Bytes": 475
-    },
-    {
-      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Render/TypeScriptRuntime.template",
-      "Kind": "File",
-      "SHA256": "88c9797af2875cb2adcc7a97f901edc96e546b8cc56dfcb11735441eb9115f80",
-      "Bytes": 5493
-    },
-    {
-      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Resolve.rs",
-      "Kind": "File",
-      "SHA256": "e8c8f22b84dd84cf2656f351426c91d650ccb99239495401120d34833c1033b0",
-      "Bytes": 12854
-    },
-    {
-      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Tests.rs",
-      "Kind": "File",
-      "SHA256": "f9495954e36062bb756f6626ecc29b9e7b0039d4dc90ee0686e8fc414b9ace31",
-      "Bytes": 18718
-    },
-    {
-      "Path": "Element/Maintain/Configuration/Source/FeatureCore/Validate.rs",
-      "Kind": "File",
-      "SHA256": "388f9ea36df0bb75283b4efce933c668ddc2dae9b6da772768a6206f41ce97bb",
-      "Bytes": 22334
+      "SHA256": "dfb840c93b6c10c44f401a681fa81182454dcfaf46fe50534711063170ec0d39",
+      "Bytes": 1415
     },
     {
       "Path": "Element/Mountain/Cargo.toml",
       "Kind": "File",
-      "SHA256": "d08b21ca853bd647d25992580c4d92c54249eb5d03b7319cf896bef5c3304f26",
-      "Bytes": 17809
+      "SHA256": "0b84c85c032b97e5dbdb44d0780adf5e17040ef3b767b96eb50eb01dca05883f",
+      "Bytes": 17428
     },
     {
       "Path": "Element/Rest/Cargo.toml",
       "Kind": "File",
-      "SHA256": "54e40d40dcabc5c53823b794f0272eaa8d997963fc2902ed9f41fd5aa727571f",
-      "Bytes": 7728
+      "SHA256": "21b28520b32e10a7ed2fd739eb57033bf3b67a831ebd9eedd376e53aaeec282d",
+      "Bytes": 8017
     }
   ],
   "Outputs": [
     {
+      "Path": "Element/Common/TypeScript/Generated/FeatureCore/Capability.ts",
+      "Kind": "File",
+      "SHA256": "6e66e9831cba194c22822fb0dffa688a5e242ea05e69524e0507c61b6630d7ac",
+      "Bytes": 6647,
+      "Policy": "CheckedIn"
+    },
+    {
       "Path": "Element/Common/TypeScript/Generated/FeatureCore/Runtime.ts",
       "Kind": "File",
-      "SHA256": "1e2c7687243e4c5310f100f4656e200f3147f28e5dff2ca7e8d0fb0bcaadfe23",
-      "Bytes": 385553,
+      "SHA256": "a473553840ad25a018739f0bc4d12ee4cb534c6e330a94fefe383be395dc583d",
+      "Bytes": 65292,
       "Policy": "CheckedIn"
     },
     {
       "Path": "Element/Mountain/Configuration/Generated/FeatureCore/Manifest.rs",
       "Kind": "File",
-      "SHA256": "645a8d0e9b6e0a458ee5addcf37bbb521bab81903cc85f477ca2f1bbaa62a698",
-      "Bytes": 260567,
+      "SHA256": "2013f87e7b81eecc586f013343b8411346ead007399398160ddc5daa04c3a499",
+      "Bytes": 259646,
       "Policy": "CheckedIn"
     },
     {
       "Path": "Element/Sky/Source/Generated/FeatureCore/Defines.ts",
       "Kind": "File",
-      "SHA256": "05532d64f66e630d8a756297f1d6d623f3ed3d193a2dbd950d08a9f0a9ded902",
-      "Bytes": 694,
+      "SHA256": "58aff48e1003aaed55cfe2dc8812b1c9b7e67bdd2536a35f884cd6b3c425b1b1",
+      "Bytes": 680,
       "Policy": "CheckedIn"
     }
   ],
@@ -735,7 +760,7 @@
       "Domain": "Maintain.FeatureCore",
       "Severity": "Note",
       "Code": "feature-core-gap",
-      "Message": "74 row(s) use a Rust-native strategy at the host boundary, build/control plane or performance path; 39 rows default to the upstream TypeScript shim",
+      "Message": "73 row(s) use a Rust-native strategy at the host boundary, build/control plane or performance path; 39 rows default to the upstream TypeScript shim",
       "Subject": "native-strategies"
     }
   ],
@@ -763,7 +788,7 @@
     {
       "ID": "graph-complete",
       "Ok": true,
-      "Detail": "6892 graph rows (223 nodes, 6669 edges) close every feature, capability, profile, gate and projection"
+      "Detail": "6843 graph rows (223 nodes, 6620 edges) close every feature, capability, profile, gate and projection"
     },
     {
       "ID": "implementations-present",
@@ -783,12 +808,12 @@
     {
       "ID": "reactor-umbrella",
       "Ok": true,
-      "Detail": "ReactorBackend composes 45 members; 0 documented slices stay outside until their tests pass"
+      "Detail": "ReactorBackend composes 44 members; 0 documented slices stay outside until their tests pass"
     },
     {
       "ID": "report-order-complete",
       "Ok": true,
-      "Detail": "the diagnostics report order names all 70 Mountain features exactly once"
+      "Detail": "the diagnostics report order names all 69 Mountain features exactly once"
     },
     {
       "ID": "requires-resolve",
@@ -803,12 +828,12 @@
     {
       "ID": "unique-ids",
       "Ok": true,
-      "Detail": "82 feature rows have unique (Owner, ID) keys (Cargo names are crate-scoped; duplicates across owners are keyed Owner::ID) and 33 capability rows have unique names"
+      "Detail": "81 feature rows have unique (Owner, ID) keys (Cargo names are crate-scoped; duplicates across owners are keyed Owner::ID) and 33 capability rows have unique names"
     },
     {
       "ID": "upstream-shim-default",
       "Ok": true,
-      "Detail": "upstream TypeScript shim is the default strategy (39 rows); 74 Rust-native rows are host-boundary/build/performance only"
+      "Detail": "upstream TypeScript shim is the default strategy (39 rows); 73 Rust-native rows are host-boundary/build/performance only"
     }
   ],
   "Regen": "cargo run -q -p Maintain -- FeatureCore",
@@ -817,14 +842,14 @@
     "Classification": "All 96 profiles are Tauri, Rest or headless builds; Shell=Electron, Workbench=Desktop, Transport=ElectronIPC and Variant=Electron are legacy Electron-compat shim labels on Tauri (Tauri-built Mountain package with Electron-shaped shims); no profile runs Electron",
     "Counts": {
       "Profiles": 96,
-      "Features": 82,
+      "Features": 81,
       "Capabilities": 33,
       "ReactorProfiles": 48,
-      "EnabledFeatures": 3440,
-      "NativeStrategies": 74,
+      "EnabledFeatures": 3392,
+      "NativeStrategies": 73,
       "UpstreamShimStrategies": 39
     },
-    "Digest": "0373cf3dda00f1caa71ebab19ecef3a4940ae89c18abb122c9e711d4f54f3327",
+    "Digest": "150d34e091d3b12715d13e52a502d671dfa59936718a848728030d7ecdb9be65",
     "Gaps": [
       {
         "ID": "opt-in-features-unselected",
@@ -832,7 +857,7 @@
       },
       {
         "ID": "native-strategies",
-        "Detail": "74 row(s) use a Rust-native strategy at the host boundary, build/control plane or performance path; 39 rows default to the upstream TypeScript shim"
+        "Detail": "73 row(s) use a Rust-native strategy at the host boundary, build/control plane or performance path; 39 rows default to the upstream TypeScript shim"
       }
     ],
     "Ok": true,

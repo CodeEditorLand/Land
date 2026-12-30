@@ -21,6 +21,9 @@
 //!   tie-break) until the record bytes fit the budget; `Clear` removes every
 //!   record; both return `Ok(0)` and create nothing when the database is
 //!   absent.
+//! - `Compact` and the stateless `Prune`/`Clear` leaves reclaim freed database
+//!   pages after the session is dropped, so the on-disk cache file shrinks with
+//!   the retained records.
 //! - Parallel workers share one `Session` writer handle; their writes buffer in
 //!   the shared bounded batch, commit together and every record reads back.
 //! - The cache directory holds only the Store-owned `records.redb` database: no
@@ -67,6 +70,9 @@ pub mod Batch_Commit_And_Flush;
 
 #[path = "Cache/Advisory_Read_Only_Fallback.rs"]
 pub mod Advisory_Read_Only_Fallback;
+
+#[path = "Cache/Prune_Reclaims_Space.rs"]
+pub mod Prune_Reclaims_Space;
 
 /// Build one test cache record envelope for `Key`.
 pub fn Build_Envelope(

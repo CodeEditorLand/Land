@@ -3,56 +3,33 @@
 # Store - Reducers
 
 revision: `working-tree`
-digest: `dc1125d36cc7b24ca5dde2b3c523a8ea070b50f495c7f372a4654feca5aac75f`
 
-| ID | Element | Kind | Reads | Writes |
-|---|---|---|---|---|
-| `Capability::Derive` | `Store` | `Reduce` | `Tree` | `Capability` |
-| `Cascade::Run` | `Store` | `Reduce` | `Rail,Capability,Composition,Route,Selection,Subscription,Manifest` | `Rail,Touch,Reduction,Manifest,Diagnostic` |
-| `Check::Run` | `Store` | `Reduce` | `Rail,Capability,Composition,Route,Selection,Subscription,Manifest,Feature,Keys,Check,Reducer,Requirement,Terminal,StateFamily,ExtensionPoint,Keybinding,Menu,Event,Position,Reference,Machine,Env,Require,Policy,Decision,Tree,Adapter,Candidate,Tool,Session,Turn,FactKind,Mined,Position` | `Diagnostic` |
-| `Column::Derive` | `Store` | `Derive` | `Schema,Column` | `Column` |
-| `Concept::Fold` | `Store` | `Derive` | `Family,Concept` | `Concept` |
-| `Concept::Seal` | `Store` | `Derive` | `Concept,Freeze` | `Freeze` |
-| `Connection::Derive` | `Store` | `Derive` | `Reducer,Connection` | `Connection` |
-| `Feature::Derive` | `Store` | `Reduce` | `Capability,Route,Schema` | `Feature,Reduction` |
-| `Freeze::Derive` | `Store` | `Derive` | `Env,Freeze` | `Freeze` |
-| `Freeze::Run` | `Store` | `Reduce` | `Env,Freeze,Connection` | `Freeze,Lock,Reduction` |
-| `Index::Derive` | `Store` | `Derive` | `Column,Index` | `Index` |
-| `Key::Collect` | `Store` | `Derive` | `Capability,Composition,Route,Reducer,Feature,Check,Requirement,Subscription` | `Keys,Reduction` |
-| `Listener::Derive` | `Store` | `Derive` | `View,Listener` | `Listener` |
-| `Lock::Verify` | `Store` | `Reduce` | `Lock,Freeze` | `Lock` |
-| `Lock::Write` | `Store` | `Derive` | `Freeze,Lock` | `Lock` |
-| `Manifest::Derive_From_Rails` | `Store` | `Reduce` | `Rail,Capability,Route,Composition` | `Manifest` |
-| `Position::Derive` | `Store` | `Reduce` | `Command,Route,Service,Capability,Channel,Proxy,Schema,Machine,StateFamily,Event` | `Position` |
-| `Rail::Reduce` | `Store` | `Reduce` | `Rail,Capability,Composition,Route,Selection` | `Rail,Touch,Reduction` |
-| `Rest/Model` | [`Rest`][Rest] ⛱️ | `Derive` | `Service,Channel,Schema,Proxy,Condition,Command` | `Requirement,Receipt,Model` |
-| `Rest/Scan` | [`Rest`][Rest] ⛱️ | `Derive` | `Source` | `Service,Channel,Schema,Proxy,Condition,Command` |
-| `S2::Reflow` | `Store` | `Reduce` | `S2Sequence,S2Flow,S2Shape` | `S2Sequence,S2Flow,S2Shape` |
-| `Selection::Derive` | `Store` | `Reduce` | `Constraint,Composition,Capability` | `Selection` |
-| `Subscription::Derive` | `Store` | `Reduce` | `Capability` | `Subscription` |
-| `Tree::Derive` | `Store` | `Reduce` | `Service,Channel,Proxy,Schema,Command,Condition,Event,StateFamily,Keybinding,ExtensionPoint,Menu` | `Tree` |
-| `View::Derive` | `Store` | `Derive` | `Family,View` | `View` |
+digest: `db5a2d488d73b58f9bb35b2dfabd96f513cfc8b23cceb5519bcf4bbc39c78a28`
 
----
-
-## Reference Links 🔗
-
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker
+| ID                            | Element | Kind     | Reads                                                                                                                                                                                                                                                                                        | Writes                                           |
+| ----------------------------- | ------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| `Capability::Derive`          | `Store` | `Reduce` | `Tree`                                                                                                                                                                                                                                                                                       | `Capability`                                     |
+| `Cascade::Run`                | `Store` | `Reduce` | `Rail,Capability,Composition,Route,Selection,Subscription,Manifest`                                                                                                                                                                                                                          | `Rail,Touch,Reduction,Manifest,Diagnostic`       |
+| `Check::Run`                  | `Store` | `Reduce` | `Rail,Capability,Composition,Route,Selection,Subscription,Manifest,Feature,Keys,Check,Reducer,Requirement,Terminal,StateFamily,ExtensionPoint,Keybinding,Menu,Event,Position,Reference,Machine,Env,Require,Policy,Decision,Tree,Adapter,Candidate,Tool,Session,Turn,FactKind,Mined,Position` | `Diagnostic`                                     |
+| `Column::Derive`              | `Store` | `Derive` | `Schema,Column`                                                                                                                                                                                                                                                                              | `Column`                                         |
+| `Concept::Fold`               | `Store` | `Derive` | `Family,Concept`                                                                                                                                                                                                                                                                             | `Concept`                                        |
+| `Concept::Seal`               | `Store` | `Derive` | `Concept,Freeze`                                                                                                                                                                                                                                                                             | `Freeze`                                         |
+| `Connection::Derive`          | `Store` | `Derive` | `Reducer,Connection`                                                                                                                                                                                                                                                                         | `Connection`                                     |
+| `Feature::Derive`             | `Store` | `Reduce` | `Capability,Route,Schema`                                                                                                                                                                                                                                                                    | `Feature,Reduction`                              |
+| `Freeze::Derive`              | `Store` | `Derive` | `Env,Freeze`                                                                                                                                                                                                                                                                                 | `Freeze`                                         |
+| `Freeze::Run`                 | `Store` | `Reduce` | `Env,Freeze,Connection`                                                                                                                                                                                                                                                                      | `Freeze,Lock,Reduction`                          |
+| `Index::Derive`               | `Store` | `Derive` | `Column,Index`                                                                                                                                                                                                                                                                               | `Index`                                          |
+| `Key::Collect`                | `Store` | `Derive` | `Capability,Composition,Route,Reducer,Feature,Check,Requirement,Subscription`                                                                                                                                                                                                                | `Keys,Reduction`                                 |
+| `Listener::Derive`            | `Store` | `Derive` | `View,Listener`                                                                                                                                                                                                                                                                              | `Listener`                                       |
+| `Lock::Verify`                | `Store` | `Reduce` | `Lock,Freeze`                                                                                                                                                                                                                                                                                | `Lock`                                           |
+| `Lock::Write`                 | `Store` | `Derive` | `Freeze,Lock`                                                                                                                                                                                                                                                                                | `Lock`                                           |
+| `Manifest::Derive_From_Rails` | `Store` | `Reduce` | `Rail,Capability,Route,Composition`                                                                                                                                                                                                                                                          | `Manifest`                                       |
+| `Position::Derive`            | `Store` | `Reduce` | `Command,Route,Service,Capability,Channel,Proxy,Schema,Machine,StateFamily,Event`                                                                                                                                                                                                            | `Position`                                       |
+| `Rail::Reduce`                | `Store` | `Reduce` | `Rail,Capability,Composition,Route,Selection`                                                                                                                                                                                                                                                | `Rail,Touch,Reduction`                           |
+| `Rest/Model`                  | `Rest`  | `Derive` | `Service,Channel,Schema,Proxy,Condition,Command`                                                                                                                                                                                                                                             | `Requirement,Receipt,Model`                      |
+| `Rest/Scan`                   | `Rest`  | `Derive` | `Source`                                                                                                                                                                                                                                                                                     | `Service,Channel,Schema,Proxy,Condition,Command` |
+| `S2::Reflow`                  | `Store` | `Reduce` | `S2Sequence,S2Flow,S2Shape`                                                                                                                                                                                                                                                                  | `S2Sequence,S2Flow,S2Shape`                      |
+| `Selection::Derive`           | `Store` | `Reduce` | `Constraint,Composition,Capability`                                                                                                                                                                                                                                                          | `Selection`                                      |
+| `Subscription::Derive`        | `Store` | `Reduce` | `Capability`                                                                                                                                                                                                                                                                                 | `Subscription`                                   |
+| `Tree::Derive`                | `Store` | `Reduce` | `Service,Channel,Proxy,Schema,Command,Condition,Event,StateFamily,Keybinding,ExtensionPoint,Menu`                                                                                                                                                                                            | `Tree`                                           |
+| `View::Derive`                | `Store` | `Derive` | `Family,View`                                                                                                                                                                                                                                                                                | `View`                                           |

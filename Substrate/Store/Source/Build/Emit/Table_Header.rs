@@ -2,7 +2,13 @@
 
 /// Renders the documented header for one generated table template.
 pub fn Fn(Table:&str, Tuple:&str, Lookup:&str) -> String {
-	let (Rule, Bullet, Limit) = match Lookup {
+	let Table = Collapse_Whitespace::Fn(Table);
+
+	let Tuple = Collapse_Whitespace::Fn(Tuple);
+
+	let Lookup = Collapse_Whitespace::Fn(Lookup);
+
+	let (Rule, Bullet, Limit) = match Lookup.as_str() {
 		"Known" => {
 			(
 				"`Known(<Key>) -> bool`",
@@ -50,13 +56,19 @@ pub fn Fn(Table:&str, Tuple:&str, Lookup:&str) -> String {
 		},
 	};
 
+	let Rule = Collapse_Whitespace::Fn(Rule);
+
+	let Bullet = Collapse_Whitespace::Fn(Bullet);
+
+	let Limit = Collapse_Whitespace::Fn(Limit);
+
 	Hosted::Markdown::Block::FenceBody::Fn(Table_Header_Text::Const)
-		.replace("@Table@", Table)
-		.replace("@Lookup@", Lookup)
-		.replace("@LookupRule@", Rule)
-		.replace("@LookupBullet@", Bullet)
-		.replace("@LookupLimit@", Limit)
-		.replace("@Tuple@", Tuple)
+		.replace("@Table@", &Table)
+		.replace("@Lookup@", &Lookup)
+		.replace("@LookupRule@", &Rule)
+		.replace("@LookupBullet@", &Bullet)
+		.replace("@LookupLimit@", &Limit)
+		.replace("@Tuple@", &Tuple)
 }
 
 use super::*;

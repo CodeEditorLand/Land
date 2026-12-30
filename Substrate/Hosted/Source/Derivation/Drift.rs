@@ -38,8 +38,14 @@
 //!   certificate. A mismatch is `CertificateDrift`; structural, freshness and
 //!   authority problems are `CertificateProblem`. `Verify_Certificate_With`
 //!   accepts a row resolver for generators whose digest convention is owned by
-//!   the generator (for example KnowledgeDCE's composite `Glob` rows) and
-//!   otherwise behaves identically.
+//!   the generator (for example KnowledgeDCE's composite `Glob` rows or
+//!   `Target/Knowledge.redb#<Section>` inputs) and otherwise behaves
+//!   identically.
+//! - `Verify_With` threads the same row resolver through declared input rows
+//!   and the committed certificate; `Verify` is `Verify_With` with the
+//!   canonical tree resolver. Generators whose rows use a non-canonical digest
+//!   convention (for example `Target/Knowledge.redb#<Section>` rows) pass
+//!   their resolver through `Verify_With`.
 //! - `Machine::Check` and `Drift::Check_Artifacts` share `Compare_Outputs`, so
 //!   engine checks and generator gates use the same byte comparison.
 //! - `MUST NOT` write files, rows or certificates; gates stay read-only.
@@ -784,6 +790,24 @@ pub fn Verify_Inputs(
 
 	Regen:&str,
 ) -> Vec<Finding> {
+	Verify_Inputs_With(Root, Inputs, Regen, |_, _| None)
+}
+
+/// `Verify_Inputs` with a caller-supplied digest resolver for rows whose
+/// digest convention is owned by the generator instead of
+/// `Hosted::Digest::Tree`; it has the same shape as
+/// `Verify_Certificate_With`.
+pub fn Verify_Inputs_With<F>(
+	Root:&Path,
+
+	Inputs:&[DigestRow],
+
+	Regen:&str,
+
+	Resolve:F,
+) -> Vec<Finding>
+where
+	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync, {
 	let mut Findings:Vec<Finding> = Vec::new();
 
 	for Row in Inputs {
@@ -808,8 +832,20 @@ pub fn Verify_Inputs(
 			},
 
 			"File" | "Section" | "Directory" | "Glob" => {
-				match Digest_Row(Root, Row) {
-					Ok(None) => {
+				let Current = match Resolve(Row, Root) {
+					Some(Value) => Some(Value),
+
+					None => match Digest_Row(Root, Row) {
+						Ok(Some((SHA, Bytes))) => Some(Ok((SHA, Bytes))),
+
+						Ok(None) => None,
+
+						Err(Why) => Some(Err(Why)),
+					},
+				};
+
+				match Current {
+					None => {
 						Findings.push(Finding::New(
 							Kind::MissingInput,
 							Row.Path.clone(),
@@ -821,7 +857,7 @@ pub fn Verify_Inputs(
 						))
 					},
 
-					Ok(Some((SHA, Bytes))) => {
+					Some(Ok((SHA, Bytes))) => {
 						let Same = SHA == Row.SHA256
 							&& (Row.Bytes == 0 || Row.Bytes == Bytes);
 
@@ -839,7 +875,7 @@ pub fn Verify_Inputs(
 						}
 					},
 
-					Err(Why) => {
+					Some(Err(Why)) => {
 						Findings.push(Finding::New(
 							Kind::StaleInput,
 							Row.Path.clone(),
@@ -1063,6 +1099,16 @@ where
 /// Verify one full declaration: outputs and scopes, declared inputs, redb row
 /// sets, derivation error findings and the committed certificate.
 pub fn Verify(Declaration:&Declaration) -> Report {
+	Verify_With(Declaration, |_, _| None)
+}
+
+/// `Verify` with a caller-supplied digest resolver for rows whose digest
+/// convention is owned by the generator instead of `Hosted::Digest::Tree`
+/// (for example `Target/Knowledge.redb#<Section>` certificate inputs); the
+/// resolver is applied to declared input rows and the committed certificate.
+pub fn Verify_With<F>(Declaration:&Declaration, Resolve:F) -> Report
+where
+	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync, {
 	let Regen = Declaration.Generator.Regen.as_str();
 
 	let Label = Artifact_Label(Declaration);
@@ -1077,10 +1123,11 @@ pub fn Verify(Declaration:&Declaration) -> Report {
 		Regen,
 	));
 
-	Findings.extend(Verify_Inputs(
+	Findings.extend(Verify_Inputs_With(
 		&Declaration.Root,
 		&Declaration.Inputs,
 		Regen,
+		&Resolve,
 	));
 
 	Findings.extend(Verify_Rows(&Declaration.Rows, Regen));
@@ -1102,11 +1149,12 @@ pub fn Verify(Declaration:&Declaration) -> Report {
 	if let (Some(Relative), Some(Fresh)) =
 		(&Declaration.Certificate, &Declaration.Fresh_Certificate)
 	{
-		Findings.extend(Verify_Certificate(
+		Findings.extend(Verify_Certificate_With(
 			&Declaration.Root,
 			Relative,
 			Fresh,
 			&Declaration.Generator,
+			&Resolve,
 		));
 	}
 
@@ -1365,6 +1413,138 @@ mod Test {
 		assert!(
 			Drifted.iter().any(|Each| Each.Kind == Kind::CertificateProblem),
 			"{Drifted:?}"
+		);
+
+		let _ = std::fs::remove_dir_all(&Root);
+	}
+
+	#[test]
+	fn Verify_With_Resolves_Section_Certificate_And_Input_Rows() {
+		let Root = Scratch("resolver");
+
+		let Generator = Sample();
+
+		let Key = crate::Derivation::Key::Of(&[b"hosted-drift-resolver-test"]);
+
+		let Section = String::from("Target/Knowledge.redb#commands");
+
+		let Resolved_Bytes = b"resolved-section-bytes";
+
+		let SHA = Digest_Bytes(Resolved_Bytes);
+
+		let Row = DigestRow {
+			Path:Section.clone(),
+
+			Kind:String::from("File"),
+
+			SHA256:SHA.clone(),
+
+			Bytes:0,
+
+			Policy:String::new(),
+		};
+
+		let mut Certificate =
+			crate::Provenance::Emit::Draft(&Generator, &Key, &[]);
+
+		Certificate.Inputs = vec![Row.clone()];
+
+		Certificate.Invariants = vec![crate::Certificate::Invariant {
+			ID:String::from("ok"),
+
+			Ok:true,
+
+			Detail:String::from("ok"),
+		}];
+
+		let Text = crate::Provenance::Emit::JSON(&Certificate)
+			.expect("render certificate");
+
+		let Relative = "Certificate.json";
+
+		std::fs::write(Root.join(Relative), &Text).expect("write certificate");
+
+		let Declaration = Declaration::New(&Root, &Generator)
+			.With_Certificate(Relative)
+			.With_Fresh_Certificate(Certificate.clone());
+
+		let Canonical = Verify(&Declaration);
+
+		assert!(
+			Canonical.Findings.iter().any(|Each| {
+				Each.Kind == Kind::CertificateProblem
+					&& Each.Detail.contains("MissingInput")
+			}),
+			"without a resolver a section row is a missing file: {:?}",
+			Canonical.Findings
+		);
+
+		let Resolved = Verify_With(&Declaration, |Candidate:&DigestRow, _:&Path| {
+			match Candidate.Path == Section {
+				true => Some(Ok((SHA.clone(), Resolved_Bytes.len() as u64))),
+
+				false => None,
+			}
+		});
+
+		assert!(Resolved.Is_Fresh(), "{:?}", Resolved.Findings);
+
+		let Wrong = Verify_With(&Declaration, |_, _| {
+			Some(Ok((Digest_Text("wrong"), 5)))
+		});
+
+		assert!(
+			Wrong.Findings.iter().any(|Each| {
+				Each.Kind == Kind::CertificateProblem
+					&& Each.Detail.contains("StaleInput")
+			}),
+			"{:?}",
+			Wrong.Findings
+		);
+
+		let Unreadable = Verify_With(&Declaration, |_, _| {
+			Some(Err(String::from("contribution fact is absent")))
+		});
+
+		assert!(
+			Unreadable.Findings.iter().any(|Each| {
+				Each.Kind == Kind::CertificateProblem
+					&& Each.Detail.contains("UnreadableInput")
+					&& Each.Detail.contains("contribution fact is absent")
+			}),
+			"{:?}",
+			Unreadable.Findings
+		);
+
+		let Input_Only = Declaration::New(&Root, &Generator)
+			.With_Inputs(vec![Row]);
+
+		let Canonical_Input = Verify(&Input_Only);
+
+		assert!(
+			Canonical_Input
+				.Findings
+				.iter()
+				.any(|Each| Each.Kind == Kind::MissingInput),
+			"{:?}",
+			Canonical_Input.Findings
+		);
+
+		let Resolved_Input =
+			Verify_With(&Input_Only, |Candidate:&DigestRow, _:&Path| {
+				match Candidate.Path == Section {
+					true => {
+						Some(Ok((SHA.clone(), Resolved_Bytes.len() as u64)))
+					},
+
+					false => None,
+				}
+			});
+
+		assert!(
+			Resolved_Input.Is_Fresh(),
+			"{:?}",
+			Resolved_Input.Findings
 		);
 
 		let _ = std::fs::remove_dir_all(&Root);

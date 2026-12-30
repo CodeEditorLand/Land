@@ -358,10 +358,12 @@ impl Child {
 
 		let Drain = async {
 			if let Some(Task) = Stdout_Task.as_mut() {
+				// swallow-policy: justified: stdout drain task outcome is intentionally ignored; the grace timeout owns completion
 				let _ = Task.await;
 			}
 
 			if let Some(Task) = Stderr_Task.as_mut() {
+				// swallow-policy: justified: stderr drain task outcome is intentionally ignored; the grace timeout owns completion
 				let _ = Task.await;
 			}
 		};
@@ -623,6 +625,7 @@ impl Drop for Child {
 
 			if self.Outcome.is_none() {
 				if let Some(Process) = self.Process.as_mut() {
+					// swallow-policy: justified idempotent teardown: reaping the direct child on drop ignores an already-reaped exit
 					let _ = Process.wait();
 				}
 			}
@@ -631,14 +634,17 @@ impl Drop for Child {
 
 			if self.Outcome.is_none() {
 				if let Some(Process) = self.Process.take() {
+					// swallow-policy: justified: detached reaping task spawn is best-effort during teardown
 					let _ = crate::Execution::Spawn::Owned(
 						crate::Execution::Lane::Enum::Background,
 						async move {
+							// swallow-policy: justified: blocking reap spawn is best-effort inside the detached teardown task
 							let _ = crate::Execution::Spawn::Blocking(
 								crate::Execution::Lane::Enum::Background,
 								move || {
 									let mut Process = Process;
 
+									// swallow-policy: justified idempotent teardown: reaping the detached child ignores an already-reaped exit
 									let _ = Process.wait();
 								},
 							)
@@ -657,6 +663,7 @@ fn Attach_Lease(PID:u32, Ownership:Policy, Grace:Duration) -> Option<String> {
 
 	match Lease::Attach(PID, Ownership, Grace) {
 		Ok(Held_Lease) => {
+			// swallow-policy: justified: lease registry hold is best-effort bookkeeping; the lease still attaches
 			let _ = Registry::Hold(&Name, Held_Lease);
 
 			Some(Name)

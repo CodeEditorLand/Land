@@ -4,7 +4,7 @@
 
 revision: `working-tree`
 
-digest: `6665549d67da9a4fb88d787d8e6c152e6c4aca0f496f89bfc767dbcdd3b7d662`
+digest: `f209c5049aaf7a6bb92769fb32b7d3483c71f354826956a5a28379e4afcda35d`
 
 | ID                    | Rail                         | Consumer     | Detail                      |
 | --------------------- | ---------------------------- | ------------ | --------------------------- |
@@ -12,27 +12,3 @@ digest: `6665549d67da9a4fb88d787d8e6c152e6c4aca0f496f89bfc767dbcdd3b7d662`
 | `cfg:DocumentService` | `Capability/DocumentService` | `Cfg`        | `land_cap_document_service` |
 | `cfg:Window`          | `Capability/Window`          | `Cfg`        | `land_cap_window`           |
 | `projection:Rails`    | `Capability/CommandRelay`    | `Projection` | `Rails.md`                  |
-
----
-
-## Reference Links 🔗
-
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker

@@ -3,197 +3,196 @@
 
 # Feature conformance matrix
 
-Domain `Maintain.FeatureConformance`, version `feature-conformance/2`, digest `b4417a27b08bd5f9a6ccb09cedf615585c6ddd427be909db5320f7fddf61eabb`.
+Domain `Maintain.FeatureConformance`, version `feature-conformance/2`, digest `74a6902a58de3adc3cfbd94b374d1de63110b80cb785f6413b3c2ccb485e0893`.
 
 > Classification note: `Electron` is the legacy Electron-compat shim flavor on Tauri. The four Electron-labeled profiles are Tauri-built Mountain packages; Wind installs Electron globals over Tauri, Rest polyfills `ipcRenderer`/`process`, and Sky's Electron layout uses Tauri events. No profile runs Electron.
 
 ## Summary
 
-| Measure                 | Count |
-| ----------------------- | ----: |
-| Profiles                | 96    |
-| Features                | 82    |
-| Capabilities            | 33    |
-| Plan x flavor cells     | 1840  |
-| Profile assignments     | 11040 |
-| Available assignments   | 6340  |
-| Unavailable assignments | 4700  |
-| Default assignments     | 6172  |
-| Opt-in assignments      | 168   |
-| Omission rows           | 772   |
-| Unclassified omissions  | 0     |
-| Regressions             | 0     |
-| Error findings          | 0     |
-| Warning findings        | 0     |
+| Measure | Count |
+|---|---:|
+| Profiles | 96 |
+| Features | 81 |
+| Capabilities | 33 |
+| Plan x flavor cells | 1824 |
+| Profile assignments | 10944 |
+| Available assignments | 6292 |
+| Unavailable assignments | 4652 |
+| Default assignments | 6124 |
+| Opt-in assignments | 168 |
+| Omission rows | 764 |
+| Unclassified omissions | 0 |
+| Regressions | 0 |
+| Error findings | 0 |
+| Warning findings | 0 |
 
 ## Invariants
 
-| Invariant      | Ok  | Detail                                                                                                  |
-| -------------- | :-: | ------------------------------------------------------------------------------------------------------- |
-| Schema         | yes | land.feature-conformance-matrix/1                                                                       |
-| Digest         | yes | unstamped                                                                                               |
-| Profiles       | yes | 96 profiles: Legacy=48 Reactor=48, all 8 flavors in both plans                                          |
-| Registry       | yes | 82 features and 33 capabilities, unique keys                                                            |
-| Classification | yes | 11040 explicit profile assignments across 96 profiles                                                   |
-| Coverage       | yes | 1840 cells = 115 rows x 16 plan x flavor                                                                |
-| Omissions      | yes | 772 unavailable cells all carry an accepted omission policy (0 unclassified)                            |
-| Parity         | yes | 920 parity rows, no plan dropped a feature or capability the other plan exposes                         |
-| Selection      | yes | default-policy features and capabilities are on by default where available; opt-in features stay opt-in |
-| Requirements   | yes | every Requires edge resolves and is available wherever its feature is enabled                           |
-| Hooks          | yes | every feature and capability names a test hook; every enabled feature carries a matching snapshot hook  |
-| Fork           | yes | FeatureCore is the single registry; owning manifests and profile feature lists agree with it            |
-| Strategy       | yes | every feature, capability and available cell carries a non-empty strategy and availability              |
-| Capabilities   | yes | 33 capabilities resolve to an allowed value in every profile                                            |
-| Baseline       | yes | no behavior-loss regression against the accepted baseline (0 strategy-change warning(s))                |
-| Findings       | yes | 0 error findings (0 warning(s), 2 note(s))                                                              |
+| Invariant | Ok | Detail |
+|---|:---:|---|
+| Schema | yes | land.feature-conformance-matrix/1 |
+| Digest | yes | unstamped |
+| Profiles | yes | 96 profiles: Legacy=48 Reactor=48, all 8 flavors in both plans |
+| Registry | yes | 81 features and 33 capabilities, unique keys |
+| Classification | yes | 10944 explicit profile assignments across 96 profiles |
+| Coverage | yes | 1824 cells = 114 rows x 16 plan x flavor |
+| Omissions | yes | 764 unavailable cells all carry an accepted omission policy (0 unclassified) |
+| Parity | yes | 912 parity rows, no plan dropped a feature or capability the other plan exposes |
+| Selection | yes | default-policy features and capabilities are on by default where available; opt-in features stay opt-in |
+| Requirements | yes | every Requires edge resolves and is available wherever its feature is enabled |
+| Hooks | yes | every feature and capability names a test hook; every enabled feature carries a matching snapshot hook |
+| Fork | yes | FeatureCore is the single registry; owning manifests and profile feature lists agree with it |
+| Strategy | yes | every feature, capability and available cell carries a non-empty strategy and availability |
+| Capabilities | yes | 33 capabilities resolve to an allowed value in every profile |
+| Baseline | yes | no behavior-loss regression against the accepted baseline (0 strategy-change warning(s)) |
+| Findings | yes | 0 error findings (0 warning(s), 2 note(s)) |
 
 ## Flavor coverage
 
-| Flavor          | Legacy profiles | Reactor profiles | Legacy features on | Reactor features on | Legacy capabilities | Reactor capabilities |
-| --------------- | --------------: | ---------------: | -----------------: | ------------------: | ------------------: | -------------------: |
-| Tauri           | 27              | 27               | 13                 | 60                  | 33                  | 33                   |
-| Electron        | 2               | 2                | 9                  | 56                  | 33                  | 33                   |
-| RestNode        | 2               | 2                | 8                  | 55                  | 33                  | 33                   |
-| RestBrowser     | 4               | 4                | 8                  | 55                  | 33                  | 33                   |
-| Headless        | 2               | 2                | 8                  | 55                  | 33                  | 33                   |
-| Embedded        | 3               | 3                | 13                 | 60                  | 33                  | 33                   |
-| Minimal         | 4               | 4                | 12                 | 59                  | 33                  | 33                   |
-| GroveWASMWorker | 4               | 4                | 11                 | 58                  | 33                  | 33                   |
+| Flavor | Legacy profiles | Reactor profiles | Legacy features on | Reactor features on | Legacy capabilities | Reactor capabilities |
+|---|---:|---:|---:|---:|---:|---:|
+| Tauri | 27 | 27 | 13 | 59 | 33 | 33 |
+| Electron | 2 | 2 | 9 | 55 | 33 | 33 |
+| RestNode | 2 | 2 | 8 | 54 | 33 | 33 |
+| RestBrowser | 4 | 4 | 8 | 54 | 33 | 33 |
+| Headless | 2 | 2 | 8 | 54 | 33 | 33 |
+| Embedded | 3 | 3 | 13 | 59 | 33 | 33 |
+| Minimal | 4 | 4 | 12 | 58 | 33 | 33 |
+| GroveWASMWorker | 4 | 4 | 11 | 57 | 33 | 33 |
 
 ## Feature availability
 
 Legend: ✓ available in every profile of the plan x flavor; ~ partial; · unavailable. Flavor order: Tauri, Electron, RestNode, RestBrowser, Headless, Embedded, Minimal, GroveWASMWorker.
 
-| Feature                     | Owner    | Strategy                  | Policy          | Legacy          | Reactor         |
-| --------------------------- | -------- | ------------------------- | --------------- | --------------- | --------------- |
-| FeatureCore                 | Mountain | upstream-typescript-shim  | Default         | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| RouteServer                 | Mountain | rust-native-host-boundary | Route           | ~ · ✓ ~ · · · · | ~ · ✓ ~ · · · · |
-| RouteWindow                 | Mountain | rust-native-host-boundary | Route           | ✓ · · · · ✓ ✓ ✓ | ✓ · · · · ✓ ✓ ✓ |
-| RouteEmbedded               | Mountain | rust-native-host-boundary | Route           | · · · · · ✓ ~ · | · · · · · ✓ ~ · |
-| RouteIPC                    | Mountain | rust-native-host-boundary | Route           | ~ · · · · ✓ ✓ ✓ | ~ · · · · ✓ ✓ ✓ |
-| RouteCocoon                 | Mountain | rust-native-host-boundary | Route           | ~ · · · ✓ ✓ · · | ~ · · · ✓ ✓ · · |
-| DevLog                      | Mountain | upstream-typescript-shim  | DevLog          | ~ ✓ ~ ~ ~ ~ ~ ~ | ~ ✓ ~ ~ ~ ~ ~ ~ |
-| ExtensionHostCocoon         | Mountain | cocoon                    | Default         | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| AirIntegration              | Mountain | upstream-typescript-shim  | Default         | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| terminals                   | Mountain | upstream-typescript-shim  | Default         | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Surface_Generated           | Mountain | upstream-typescript-shim  | Default         | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Surface_Override            | Mountain | upstream-typescript-shim  | Default         | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Debug                       | Mountain | upstream-typescript-shim  | OptIn           | · · · · · · · · | · · · · · · · · |
-| DebugREPL                   | Mountain | rust-native-host-boundary | OptIn           | ~ ✓ · · · ~ ~ ~ | ~ ✓ · · · ~ ~ ~ |
-| ResearchPreview             | Mountain | upstream-typescript-shim  | OptIn           | ~ ✓ · · · ~ ~ ~ | ~ ✓ · · · ~ ~ ~ |
-| PluginFS                    | Mountain | tauri-command             | OptIn           | · · · · · · · · | · · · · · · · · |
-| Mountain::MistDNS           | Mountain | rust-native-host-boundary | OptIn           | · · · · · · · · | · · · · · · · · |
-| MistWebSocket               | Mountain | rust-native-host-boundary | OptIn           | · · · · · · · · | · · · · · · · · |
-| TauriProfileACL             | Mountain | rust-native-host-boundary | OptIn           | · · · · · · · · | · · · · · · · · |
-| trace                       | Mountain | upstream-typescript-shim  | OptIn           | · · · · · · · · | · · · · · · · · |
-| cocoon                      | Mountain | cocoon                    | OptIn           | · · · · · · · · | · · · · · · · · |
-| grove                       | Mountain | upstream-typescript-shim  | OptIn           | · · · · · · · · | · · · · · · · · |
-| Telemetry                   | Mountain | upstream-typescript-shim  | OptIn           | · · · · · · · · | · · · · · · · · |
-| Test                        | Mountain | upstream-typescript-shim  | OptIn           | · · · · · · · · | · · · · · · · · |
-| ReactorIPC                  | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorTerminal             | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorConfiguration        | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorCommands             | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorRegistry             | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorWorkspaceState       | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorOutput               | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorExtensionLock        | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorDocuments            | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorUIState              | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorDiagnostics          | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorKeybindings          | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorDecorations          | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorRuntime              | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorSessions             | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorLanes                | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorSearch               | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorTerminalFanout       | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorTauriFanout          | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorTasks                | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorNavigation           | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorDebug                | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorTerminalState        | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorWindSync             | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorCapabilities         | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorCoverage             | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorBestEffort           | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorParity               | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorSchema               | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorConformance          | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorRPC                  | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorProviders            | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorLifecycle            | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorTestProvider         | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorSurfaceState         | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorCodecs               | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorObservation          | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorExtensionState       | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorMainThread           | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorExtensionMetadata    | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorMementos             | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorDomainCommands       | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorNotificationProgress | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorGitProcess           | Mountain | rust-native-host-boundary | Reactor         | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorBuild                | Mountain | rust-native-host-boundary | BuildOnly       | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| ReactorBackend              | Mountain | rust-native-host-boundary | ReactorUmbrella | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| RestReactorBuild            | Rest     | rust-native-host-boundary | Reactor         | · · · · · · · · | · · ✓ ✓ ✓ · · · |
-| Rest::TestStage             | Rest     | upstream-typescript-shim  | OptIn           | · · · · · · · · | · · · · · · · · |
-| Console                     | Rest     | upstream-typescript-shim  | OptIn           | · · · · · · · · | · · · · · · · · |
-| FactScanCacheTest           | Rest     | upstream-typescript-shim  | OptIn           | · · · · · · · · | · · · · · · · · |
-| Reactor                     | Maintain | rust-native-host-boundary | OptIn           | · · · · · · · · | · · · · · · · · |
-| Maintain::TestStage         | Maintain | upstream-typescript-shim  | OptIn           | · · · · · · · · | · · · · · · · · |
-| Query                       | Maintain | upstream-typescript-shim  | OptIn           | · · · · · · · · | · · · · · · · · |
-| ReactorIndexing             | Air      | rust-native-host-boundary | OptIn           | · · · · · · · · | ✓ ✓ · · · ✓ ✓ ✓ |
-| Air::MistDNS                | Air      | rust-native-host-boundary | OptIn           | · · · · · · · · | · · · · · · · · |
-| appimage                    | Air      | os                        | OptIn           | · · · · · · · · | · · · · · · · · |
-| deb                         | Air      | os                        | OptIn           | · · · · · · · · | · · · · · · · · |
-| rpm                         | Air      | os                        | OptIn           | · · · · · · · · | · · · · · · · · |
+| Feature | Owner | Strategy | Policy | Legacy | Reactor |
+|---|---|---|---|---|---|
+| FeatureCore | Mountain | upstream-typescript-shim | Default | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| RouteServer | Mountain | rust-native-host-boundary | Route | ~ · ✓ ~ · · · · | ~ · ✓ ~ · · · · |
+| RouteWindow | Mountain | rust-native-host-boundary | Route | ✓ · · · · ✓ ✓ ✓ | ✓ · · · · ✓ ✓ ✓ |
+| RouteEmbedded | Mountain | rust-native-host-boundary | Route | · · · · · ✓ ~ · | · · · · · ✓ ~ · |
+| RouteIPC | Mountain | rust-native-host-boundary | Route | ~ · · · · ✓ ✓ ✓ | ~ · · · · ✓ ✓ ✓ |
+| RouteCocoon | Mountain | rust-native-host-boundary | Route | ~ · · · ✓ ✓ · · | ~ · · · ✓ ✓ · · |
+| DevLog | Mountain | upstream-typescript-shim | DevLog | ~ ✓ ~ ~ ~ ~ ~ ~ | ~ ✓ ~ ~ ~ ~ ~ ~ |
+| ExtensionHostCocoon | Mountain | cocoon | Default | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| AirIntegration | Mountain | upstream-typescript-shim | Default | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| terminals | Mountain | upstream-typescript-shim | Default | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Surface_Generated | Mountain | upstream-typescript-shim | Default | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Surface_Override | Mountain | upstream-typescript-shim | Default | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Debug | Mountain | upstream-typescript-shim | OptIn | · · · · · · · · | · · · · · · · · |
+| DebugREPL | Mountain | rust-native-host-boundary | OptIn | ~ ✓ · · · ~ ~ ~ | ~ ✓ · · · ~ ~ ~ |
+| ResearchPreview | Mountain | upstream-typescript-shim | OptIn | ~ ✓ · · · ~ ~ ~ | ~ ✓ · · · ~ ~ ~ |
+| PluginFS | Mountain | tauri-command | OptIn | · · · · · · · · | · · · · · · · · |
+| Mountain::MistDNS | Mountain | rust-native-host-boundary | OptIn | · · · · · · · · | · · · · · · · · |
+| MistWebSocket | Mountain | rust-native-host-boundary | OptIn | · · · · · · · · | · · · · · · · · |
+| TauriProfileACL | Mountain | rust-native-host-boundary | OptIn | · · · · · · · · | · · · · · · · · |
+| trace | Mountain | upstream-typescript-shim | OptIn | · · · · · · · · | · · · · · · · · |
+| cocoon | Mountain | cocoon | OptIn | · · · · · · · · | · · · · · · · · |
+| grove | Mountain | upstream-typescript-shim | OptIn | · · · · · · · · | · · · · · · · · |
+| Telemetry | Mountain | upstream-typescript-shim | OptIn | · · · · · · · · | · · · · · · · · |
+| Test | Mountain | upstream-typescript-shim | OptIn | · · · · · · · · | · · · · · · · · |
+| ReactorTerminal | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorConfiguration | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorCommands | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorRegistry | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorWorkspaceState | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorOutput | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorExtensionLock | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorDocuments | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorUIState | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorDiagnostics | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorKeybindings | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorDecorations | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorRuntime | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorSessions | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorLanes | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorSearch | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorTerminalFanout | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorTauriFanout | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorTasks | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorNavigation | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorDebug | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorTerminalState | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorWindSync | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorCapabilities | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorCoverage | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorBestEffort | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorParity | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorSchema | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorConformance | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorRPC | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorProviders | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorLifecycle | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorTestProvider | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorSurfaceState | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorCodecs | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorObservation | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorExtensionState | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorMainThread | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorExtensionMetadata | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorMementos | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorDomainCommands | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorNotificationProgress | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorGitProcess | Mountain | rust-native-host-boundary | Reactor | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorBuild | Mountain | rust-native-host-boundary | BuildOnly | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| ReactorBackend | Mountain | rust-native-host-boundary | ReactorUmbrella | · · · · · · · · | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| RestReactorBuild | Rest | rust-native-host-boundary | Reactor | · · · · · · · · | · · ✓ ✓ ✓ · · · |
+| Rest::TestStage | Rest | upstream-typescript-shim | OptIn | · · · · · · · · | · · · · · · · · |
+| Console | Rest | upstream-typescript-shim | OptIn | · · · · · · · · | · · · · · · · · |
+| FactScanCacheTest | Rest | upstream-typescript-shim | OptIn | · · · · · · · · | · · · · · · · · |
+| Reactor | Maintain | rust-native-host-boundary | OptIn | · · · · · · · · | · · · · · · · · |
+| Maintain::TestStage | Maintain | upstream-typescript-shim | OptIn | · · · · · · · · | · · · · · · · · |
+| Query | Maintain | upstream-typescript-shim | OptIn | · · · · · · · · | · · · · · · · · |
+| ReactorIndexing | Air | rust-native-host-boundary | OptIn | · · · · · · · · | ✓ ✓ · · · ✓ ✓ ✓ |
+| Air::MistDNS | Air | rust-native-host-boundary | OptIn | · · · · · · · · | · · · · · · · · |
+| appimage | Air | os | OptIn | · · · · · · · · | · · · · · · · · |
+| deb | Air | os | OptIn | · · · · · · · · | · · · · · · · · |
+| rpm | Air | os | OptIn | · · · · · · · · | · · · · · · · · |
 
 ## Capability availability
 
-| Capability               | Strategy                  | Default     | Legacy          | Reactor         |
-| ------------------------ | ------------------------- | ----------- | --------------- | --------------- |
-| Tier.RemoteProcedureCall | upstream-typescript-shim  | gRPC        | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.HTTPProxy           | upstream-typescript-shim  | HandRolled  | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.Logger              | upstream-typescript-shim  | Standard    | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.FileSystem          | rust-native-host-boundary | Layer2      | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.FindFiles           | upstream-typescript-shim  | Layer3      | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.Glob                | upstream-typescript-shim  | JavaScript  | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.FileWatcher         | upstream-typescript-shim  | Layer4      | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.SchemeAssets        | upstream-typescript-shim  | Embedded    | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.Configuration       | upstream-typescript-shim  | Cache       | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.Diagnostics         | upstream-typescript-shim  | Full        | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.Clipboard           | rust-native-host-boundary | Layer3      | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.OpenExternal        | rust-native-host-boundary | Layer3      | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.DocumentMirror      | upstream-typescript-shim  | Full        | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.ExtensionActivation | upstream-typescript-shim  | Parallel8   | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.ExtensionScan       | upstream-typescript-shim  | Sequential  | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.ModuleCache         | upstream-typescript-shim  | Simple      | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.Telemetry           | upstream-typescript-shim  | Synchronous | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.IPC                 | rust-native-host-boundary | Mountain    | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.Terminal            | rust-native-host-boundary | Mountain    | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.SCM                 | rust-native-host-boundary | Mountain    | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.Debug               | rust-native-host-boundary | Mountain    | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.LanguageFeatures    | upstream-typescript-shim  | Mountain    | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.Search              | upstream-typescript-shim  | Mountain    | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.OutputChannel       | upstream-typescript-shim  | Mountain    | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.NativeHost          | rust-native-host-boundary | Mountain    | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.TreeView            | upstream-typescript-shim  | Mountain    | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.Storage             | rust-native-host-boundary | Mountain    | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.Model               | upstream-typescript-shim  | Mountain    | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.Tasks               | rust-native-host-boundary | Node        | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.Auth                | upstream-typescript-shim  | Node        | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.Encryption          | rust-native-host-boundary | Mountain    | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.ExtensionHost       | upstream-typescript-shim  | Process     | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
-| Tier.WebSocket           | upstream-typescript-shim  | Disabled    | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Capability | Strategy | Default | Legacy | Reactor |
+|---|---|---|---|---|
+| Tier.RemoteProcedureCall | upstream-typescript-shim | gRPC | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.HTTPProxy | upstream-typescript-shim | HandRolled | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.Logger | upstream-typescript-shim | Standard | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.FileSystem | rust-native-host-boundary | Layer2 | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.FindFiles | upstream-typescript-shim | Layer3 | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.Glob | upstream-typescript-shim | JavaScript | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.FileWatcher | upstream-typescript-shim | Layer4 | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.SchemeAssets | upstream-typescript-shim | Embedded | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.Configuration | upstream-typescript-shim | Cache | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.Diagnostics | upstream-typescript-shim | Full | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.Clipboard | rust-native-host-boundary | Layer3 | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.OpenExternal | rust-native-host-boundary | Layer3 | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.DocumentMirror | upstream-typescript-shim | Full | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.ExtensionActivation | upstream-typescript-shim | Parallel8 | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.ExtensionScan | upstream-typescript-shim | Sequential | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.ModuleCache | upstream-typescript-shim | Simple | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.Telemetry | upstream-typescript-shim | Synchronous | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.IPC | rust-native-host-boundary | Mountain | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.Terminal | rust-native-host-boundary | Mountain | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.SCM | rust-native-host-boundary | Mountain | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.Debug | rust-native-host-boundary | Mountain | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.LanguageFeatures | upstream-typescript-shim | Mountain | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.Search | upstream-typescript-shim | Mountain | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.OutputChannel | upstream-typescript-shim | Mountain | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.NativeHost | rust-native-host-boundary | Mountain | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.TreeView | upstream-typescript-shim | Mountain | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.Storage | rust-native-host-boundary | Mountain | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.Model | upstream-typescript-shim | Mountain | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.Tasks | rust-native-host-boundary | Node | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.Auth | upstream-typescript-shim | Node | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.Encryption | rust-native-host-boundary | Mountain | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.ExtensionHost | upstream-typescript-shim | Process | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
+| Tier.WebSocket | upstream-typescript-shim | Disabled | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ | ✓ ✓ ✓ ✓ ✓ ✓ ✓ ✓ |
 
 ## Omission policy
 
 | Omission policy | Cells |
-| --------------- | ----: |
-| NotApplicable   | 53    |
-| OptInRequired   | 351   |
-| ReactorOnly     | 368   |
+|---|---:|
+| NotApplicable | 53 |
+| OptInRequired | 351 |
+| ReactorOnly | 360 |
 
 Non-NotApplicable omissions:
 
@@ -491,14 +490,6 @@ Non-NotApplicable omissions:
 - Feature `ReactorGitProcess` — Legacy / RestBrowser: **ReactorOnly** (reactor slice compiled only under ReactorBackend / -reactor profiles)
 - Feature `ReactorGitProcess` — Legacy / RestNode: **ReactorOnly** (reactor slice compiled only under ReactorBackend / -reactor profiles)
 - Feature `ReactorGitProcess` — Legacy / Tauri: **ReactorOnly** (reactor slice compiled only under ReactorBackend / -reactor profiles)
-- Feature `ReactorIPC` — Legacy / Electron: **ReactorOnly** (reactor slice compiled only under ReactorBackend / -reactor profiles)
-- Feature `ReactorIPC` — Legacy / Embedded: **ReactorOnly** (reactor slice compiled only under ReactorBackend / -reactor profiles)
-- Feature `ReactorIPC` — Legacy / GroveWASMWorker: **ReactorOnly** (reactor slice compiled only under ReactorBackend / -reactor profiles)
-- Feature `ReactorIPC` — Legacy / Headless: **ReactorOnly** (reactor slice compiled only under ReactorBackend / -reactor profiles)
-- Feature `ReactorIPC` — Legacy / Minimal: **ReactorOnly** (reactor slice compiled only under ReactorBackend / -reactor profiles)
-- Feature `ReactorIPC` — Legacy / RestBrowser: **ReactorOnly** (reactor slice compiled only under ReactorBackend / -reactor profiles)
-- Feature `ReactorIPC` — Legacy / RestNode: **ReactorOnly** (reactor slice compiled only under ReactorBackend / -reactor profiles)
-- Feature `ReactorIPC` — Legacy / Tauri: **ReactorOnly** (reactor slice compiled only under ReactorBackend / -reactor profiles)
 - Feature `ReactorIndexing` — Legacy / Electron: **OptInRequired** (reachable opt-in; 0 of 2 profiles in this plan/flavor select it)
 - Feature `ReactorIndexing` — Legacy / Embedded: **OptInRequired** (reachable opt-in; 0 of 3 profiles in this plan/flavor select it)
 - Feature `ReactorIndexing` — Legacy / GroveWASMWorker: **OptInRequired** (reachable opt-in; 0 of 4 profiles in this plan/flavor select it)
@@ -920,12 +911,12 @@ Non-NotApplicable omissions:
 ## Parity
 
 | Parity status | Rows |
-| ------------- | ---: |
-| BothAvailable | 346  |
-| LegacyOptIn   | 13   |
-| NotApplicable | 29   |
-| OptInOnly     | 169  |
-| ReactorOnly   | 363  |
+|---|---:|
+| BothAvailable | 346 |
+| LegacyOptIn | 13 |
+| NotApplicable | 29 |
+| OptInOnly | 169 |
+| ReactorOnly | 355 |
 
 ## Regressions
 
@@ -933,10 +924,10 @@ No behavior-loss regression against the accepted baseline.
 
 ## Findings
 
-| Severity | Code             | Count |
-| -------- | ---------------- | ----: |
-| Note     | feature-core-gap | 2     |
+| Severity | Code | Count |
+|---|---|---:|
+| Note | feature-core-gap | 2 |
 
-- **Note** `feature-core-gap` [FeatureCore:native-strategies] 74 row(s) use a Rust-native strategy at the host boundary, build/control plane or performance path; 39 rows default to the upstream TypeScript shim
+- **Note** `feature-core-gap` [FeatureCore:native-strategies] 73 row(s) use a Rust-native strategy at the host boundary, build/control plane or performance path; 39 rows default to the upstream TypeScript shim
 - **Note** `feature-core-gap` [FeatureCore:opt-in-features-unselected] 20 opt-in feature(s) are compiled only when an explicit `--features`/CargoFeatures opt-in names them; no generated profile selects them: Mountain::Debug, Mountain::PluginFS, Mountain::MistDNS, Mountain::MistWebSocket, Mountain::TauriProfileACL, Mountain::trace, Mountain::cocoon, Mountain::grove, Mountain::Telemetry, Mountain::Test, Rest::TestStage, Rest::Console, Rest::FactScanCacheTest, Maintain::Reactor, Maintain::TestStage, Maintain::Query, Air::MistDNS, Air::appimage, Air::deb, Air::rpm
 

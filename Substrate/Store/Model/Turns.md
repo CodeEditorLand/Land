@@ -3,31 +3,31 @@
 # Store - Turns
 
 revision: `working-tree`
-digest: `c296262c9213da4a28cc065945dd3a42ad3c6ef205d5de5da69f1ed7ff066623`
 
-| Session | Seq | Side | Form | Args | Input_Digest | Output_Digest | Output | Wrote | Verdict |
-|---|---|---|---|---|---|---|---|---|---|
+digest: `dbe2d177d9d1d4a1a026b267746169a76db99eb5a148fdb548eb224e0d86703c`
 
----
-
-## Reference Links 🔗
-
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker
+| Session              | Seq | Side    | Form     | Args              | Input_Digest                                                       | Output_Digest                                                      | Output | Wrote | Verdict |
+| -------------------- | --: | ------- | -------- | ----------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------ | ----- | ------- |
+| `session-1798605557` | 1   | `Model` | `family` | `["Hook"]`        | `81ea22e514559d52c866dd99a72fa9dff6f6f66a041cfb48b9a184321b950101` | `81ea22e514559d52c866dd99a72fa9dff6f6f66a041cfb48b9a184321b950101` | -      | `[]`  | `ok`    |
+| `session-1798605557` | 2   | `Model` | `family` | `["Reducer"]`     | `dc7350900090724fdaa51aac86c8b2b49fe67ad1f9868b54159e1895b05f91ad` | `dc7350900090724fdaa51aac86c8b2b49fe67ad1f9868b54159e1895b05f91ad` | -      | `[]`  | `ok`    |
+| `session-1798605557` | 3   | `Model` | `family` | `["Terminal"]`    | `e35dd0397576314dffd5b073e4331bace774389f08679bd0b8b014f2a6f6d75d` | `e35dd0397576314dffd5b073e4331bace774389f08679bd0b8b014f2a6f6d75d` | -      | `[]`  | `ok`    |
+| `session-1798608872` | 1   | `Model` | `family` | `["Capability"]`  | `b7c0366128f5149177d07c10bc804835bad68708ff4579e73c6428966911c48e` | `b7c0366128f5149177d07c10bc804835bad68708ff4579e73c6428966911c48e` | -      | `[]`  | `ok`    |
+| `session-1798608872` | 10  | `Model` | `family` | `["Check"]`       | `47fc5d887ed89019023f3ff2e61746a82ceb5787d19e59404f33f0fe29ce143b` | `47fc5d887ed89019023f3ff2e61746a82ceb5787d19e59404f33f0fe29ce143b` | -      | `[]`  | `ok`    |
+| `session-1798608872` | 11  | `Model` | `family` | `["Terminal"]`    | `58d917829f8b84908aa78aab4857024de28cf7e5eb15673317d841dd1e8e1daf` | `58d917829f8b84908aa78aab4857024de28cf7e5eb15673317d841dd1e8e1daf` | -      | `[]`  | `ok`    |
+| `session-1798608872` | 12  | `Model` | `family` | `["Hook"]`        | `09503df5ba1a6f572a31c72aae3a19f2b4d9801c345de538b9a0bf32ff303d8a` | `09503df5ba1a6f572a31c72aae3a19f2b4d9801c345de538b9a0bf32ff303d8a` | -      | `[]`  | `ok`    |
+| `session-1798608872` | 13  | `Model` | `family` | `["Machine"]`     | `acfc14d0efa9b42ae11a1b602a833d5fe2a91df83603e93cad71f99929c54003` | `acfc14d0efa9b42ae11a1b602a833d5fe2a91df83603e93cad71f99929c54003` | -      | `[]`  | `ok`    |
+| `session-1798608872` | 14  | `Model` | `family` | `["Reducer"]`     | `36f70e131394e1a75e5e17812794342d99bc850d8c76e65362b2e0be7072599f` | `36f70e131394e1a75e5e17812794342d99bc850d8c76e65362b2e0be7072599f` | -      | `[]`  | `ok`    |
+| `session-1798608872` | 2   | `Model` | `family` | `["Composition"]` | `108bb2ab6e18695e059f10eda3efbf1daf8af8440456fa65f9e8c0d1e94c9d02` | `108bb2ab6e18695e059f10eda3efbf1daf8af8440456fa65f9e8c0d1e94c9d02` | -      | `[]`  | `ok`    |
+| `session-1798608872` | 3   | `Model` | `family` | `["Route"]`       | `2d9f1517dc97beba538a3301a7eccc12d5a1714dd817645774718788b3d5b509` | `2d9f1517dc97beba538a3301a7eccc12d5a1714dd817645774718788b3d5b509` | -      | `[]`  | `ok`    |
+| `session-1798608872` | 4   | `Model` | `family` | `["Rail"]`        | `a14b59102d00079a5d1fa823e1e99c9e063bc7050df44e3560c5cb3caf25444e` | `a14b59102d00079a5d1fa823e1e99c9e063bc7050df44e3560c5cb3caf25444e` | -      | `[]`  | `ok`    |
+| `session-1798608872` | 5   | `Model` | `family` | `["View"]`        | `95a800580a6fdf10b276d290a1f151836a094172fab38e3e101d0e07f0b2aa6f` | `95a800580a6fdf10b276d290a1f151836a094172fab38e3e101d0e07f0b2aa6f` | -      | `[]`  | `ok`    |
+| `session-1798608872` | 6   | `Model` | `family` | `["Tree"]`        | `e720afe064caba45ae5c2b9a4f31d04944fc231f1bedef5e6d6a029c5780148f` | `e720afe064caba45ae5c2b9a4f31d04944fc231f1bedef5e6d6a029c5780148f` | -      | `[]`  | `ok`    |
+| `session-1798608872` | 7   | `Model` | `family` | `["Boundary"]`    | `9f2cb4686bab0c8d314d4a319981d20fc66c8cc0b95900b8946beadd29572f24` | `9f2cb4686bab0c8d314d4a319981d20fc66c8cc0b95900b8946beadd29572f24` | -      | `[]`  | `ok`    |
+| `session-1798608872` | 8   | `Model` | `family` | `["Feature"]`     | `b54898ce89df4142ba12cda744aa6aac8342649c83d4a6003d239ec247651618` | `b54898ce89df4142ba12cda744aa6aac8342649c83d4a6003d239ec247651618` | -      | `[]`  | `ok`    |
+| `session-1798608872` | 9   | `Model` | `family` | `["Connection"]`  | `21194e17805e491cd19e58d1750faebff85767b722248144151848982364370c` | `21194e17805e491cd19e58d1750faebff85767b722248144151848982364370c` | -      | `[]`  | `ok`    |
+| `session-1798610331` | 1   | `Model` | `family` | `["Rail"]`        | `fc462a30305689f91ac7c938b22afd3c77a13a20ffe222e008a03622a62408bc` | `fc462a30305689f91ac7c938b22afd3c77a13a20ffe222e008a03622a62408bc` | -      | `[]`  | `ok`    |
+| `session-1798610331` | 2   | `Model` | `family` | `["Tree"]`        | `ad723cbecae2580d63bfcb815d44a01d781a90c5aff9912b1e18bd74e9af1a71` | `ad723cbecae2580d63bfcb815d44a01d781a90c5aff9912b1e18bd74e9af1a71` | -      | `[]`  | `ok`    |
+| `session-1798610331` | 3   | `Model` | `family` | `["Feature"]`     | `4b882b745f5493afdeb3620bde2bdd504a6265b1249271609a71203ed7fc9dff` | `4b882b745f5493afdeb3620bde2bdd504a6265b1249271609a71203ed7fc9dff` | -      | `[]`  | `ok`    |
+| `session-1798610331` | 4   | `Model` | `family` | `["Boundary"]`    | `8be2432892d767ef22d75b61b86f836f4b9e5a07ff05b8d82f52e17a27621330` | `8be2432892d767ef22d75b61b86f836f4b9e5a07ff05b8d82f52e17a27621330` | -      | `[]`  | `ok`    |
+| `session-1798610331` | 5   | `Model` | `family` | `["View"]`        | `369c79afcd0af35634b7f4b85f74f93fba0327b8d7dd09d08b84c3f0bfc0f0c4` | `369c79afcd0af35634b7f4b85f74f93fba0327b8d7dd09d08b84c3f0bfc0f0c4` | -      | `[]`  | `ok`    |
+| `session-1798610331` | 6   | `Model` | `family` | `["Capability"]`  | `da261db1869dd5fc47009c17c02baae3af33f5402c018b5c3f064f155ef203c8` | `da261db1869dd5fc47009c17c02baae3af33f5402c018b5c3f064f155ef203c8` | -      | `[]`  | `ok`    |

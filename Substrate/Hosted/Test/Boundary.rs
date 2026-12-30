@@ -72,7 +72,7 @@ fn RandomValue(State:&mut u64, Depth:usize) -> serde_json::Value {
 
 #[test]
 fn RoundTripsAndRejectsMalformed() {
-	let Limit = Limit::Default::Fn();
+	let Limit = Limit::Default();
 
 	for Value in [
 		serde_json::json!(null),
@@ -105,7 +105,7 @@ fn RoundTripsAndRejectsMalformed() {
 
 #[test]
 fn EnforcesLimitsAndForbiddenKeys() {
-	let Limit = Limit::Default::Fn();
+	let Limit = Limit::Default();
 
 	assert_eq!(
 		Decode::Fn(
@@ -205,7 +205,7 @@ fn EnforcesLimitsAndForbiddenKeys() {
 
 #[test]
 fn ChecksRecordPolicy() {
-	let Limit = Limit::Default::Fn();
+	let Limit = Limit::Default();
 
 	let Value = serde_json::json!({ "Extra": 2, "Known": 1 });
 
@@ -278,7 +278,7 @@ fn ScansRawTokens() {
 
 #[test]
 fn FuzzRoundTripAndHostileText() {
-	let Limit = Limit::Default::Fn();
+	let Limit = Limit::Default();
 
 	let mut State = 0x5EED_1234_u64;
 

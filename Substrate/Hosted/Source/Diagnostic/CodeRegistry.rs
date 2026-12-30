@@ -9,14 +9,16 @@
 //! - `Render_TypeScript()` renders the closed TypeScript registry
 //!   (`DiagnosticEventRegistry`, `DiagnosticEventDefinition` and the message
 //!   catalog) that imports and re-exports the compact constants module; the
-//!   checked-in `DiagnosticRegistry.ts` MUST equal this output byte-for-byte.
+//!   checked-in `DiagnosticRegistry.ts` MUST equal this output byte-for-byte,
+//!   written verbatim by `Maintain Codegen DiagnosticRegistry` and gated by
+//!   the Common artifact drift test (`Common::Test::DiagnosticRegistry`).
 //! - `Render_TypeScript_Constants()` renders the compact constants projection
 //!   (`DiagnosticSeverity`, `DiagnosticEvent`, `DiagnosticEventCode`,
 //!   `DiagnosticEventSeverity`, `DiagnosticDefaultTemplate` and
 //!   `RenderDiagnosticMessage`) consumed by
 //!   `Element/Common/TypeScript/Function/RecordDiagnostic.ts` at startup; the
 //!   checked-in `DiagnosticRegistry/Constants.ts` MUST equal this output
-//!   byte-for-byte.
+//!   byte-for-byte and is gated by the same Common artifact drift test.
 //!
 //! ## Limits
 //!

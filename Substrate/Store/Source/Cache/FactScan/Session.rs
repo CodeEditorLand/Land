@@ -57,6 +57,8 @@
 //!   stored write timestamps.
 //! - A failed commit loses the uncommitted batch; a lost record only costs one
 //!   recomputation.
+//! - A session never compacts the file: callers that removed records drop the
+//!   session and call `Compact::Fn` to return freed pages to the filesystem.
 
 /// The held handle of one fact-scan cache database.
 pub struct Struct {

@@ -3,31 +3,13 @@
 # Store - Hosts
 
 revision: `working-tree`
-digest: `45d18dffe68480e351628819d3bdfff6eb0a9ecd5cae6712b1581c4e8694a416`
 
-| ID | Root | FrontendDist |
-|---|---|---|
+digest: `f4d68058a6570e8119d41474ca2ae69263d7752f5353de29e69d664786f04e64`
 
----
-
-## Reference Links 🔗
-
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker
+| ID             | Root                                   | FrontendDist             |
+| -------------- | -------------------------------------- | ------------------------ |
+| `Node`         | `Element/Rest/Target/Microsoft/VSCode` | -                        |
+| `Sky`          | `/Static/Application`                  | -                        |
+| `Tauri`        | `Contents/Resources`                   | `Target/frontend`        |
+| `Tauri-Embed`  | `Contents/Resources`                   | `Target/frontend`        |
+| `Tauri-Server` | `Contents/Resources`                   | `http://127.0.0.1:8129/` |

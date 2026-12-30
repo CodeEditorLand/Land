@@ -3,117 +3,131 @@
 # Store - Views
 
 revision: `working-tree`
-digest: `dca0dcd1898d0a1518401ea12f8dc6e42031de2b10a60193dbe3b3a5b154eed7`
 
-| ID | Element | Reads | Output | Derivation | Anonymous | Key |
-|---|---|---|---|---|---|---|
-| `Store/Adapters` | `Store` | `["Adapter"]` | `Adapters.md` | `Store::Model` | `true` | - |
-| `Store/Boundaries` | `Store` | `["Boundary"]` | `Boundaries.md` | `Store::Model` | `true` | - |
-| `Store/Candidates` | `Store` | `["Candidate"]` | `Candidates.md` | `Store::Model` | `true` | - |
-| `Store/Capabilities` | `Store` | `["Capability"]` | `Capabilities.md` | `Store::Model` | `true` | - |
-| `Store/Changes` | `Store` | `["Change"]` | `Changes.md` | `Store::Model` | `true` | - |
-| `Store/Channels` | `Store` | `["Channel"]` | `Channels.md` | `Store::Model` | `true` | - |
-| `Store/Checks` | `Store` | `["Check"]` | `Checks.md` | `Store::Model` | `true` | - |
-| `Store/Columns` | `Store` | `["Column"]` | `Columns.md` | `Store::Model` | `true` | - |
-| `Store/Commands` | `Store` | `["Command"]` | `Commands.md` | `Store::Model` | `true` | - |
-| `Store/Compositions` | `Store` | `["Composition"]` | `Compositions.md` | `Store::Model` | `true` | - |
-| `Store/Concepts` | `Store` | `["Concept"]` | `Concepts.md` | `Store::Model` | `true` | - |
-| `Store/Conditions` | `Store` | `["Condition"]` | `Conditions.md` | `Store::Model` | `true` | - |
-| `Store/Connections` | `Store` | `["Connection"]` | `Connections.md` | `Store::Model` | `true` | - |
-| `Store/Constraint` | `Store` | `["Constraint"]` | `Constraint.md` | `Store::Model` | `true` | - |
-| `Store/Consumers` | `Store` | `["Consumer"]` | `Consumers.md` | `Store::Model` | `true` | - |
-| `Store/ControlFlows` | `Store` | `["ControlFlow"]` | `ControlFlows.md` | `Store::Model` | `true` | - |
-| `Store/Decisions` | `Store` | `["Decision"]` | `Decisions.md` | `Store::Model` | `true` | - |
-| `Store/Deltas` | `Store` | `["Delta"]` | `Deltas.md` | `Store::Model` | `true` | - |
-| `Store/Env` | `Store` | `["Env"]` | `Env.md` | `Store::Model` | `true` | - |
-| `Store/Errors` | `Store` | `["Error"]` | `Errors.md` | `Store::Model` | `true` | - |
-| `Store/Events` | `Store` | `["Event"]` | `Events.md` | `Store::Model` | `true` | - |
-| `Store/ExtensionPoints` | `Store` | `["ExtensionPoint"]` | `ExtensionPoints.md` | `Store::Model` | `true` | - |
-| `Store/Extensions` | `Store` | `["Extension"]` | `Extensions.md` | `Store::Model` | `true` | - |
-| `Store/FactKinds` | `Store` | `["FactKind"]` | `FactKinds.md` | `Store::Model` | `true` | - |
-| `Store/Features` | `Store` | `["Feature"]` | `Features.md` | `Store::Model` | `true` | - |
-| `Store/Filters` | `Store` | `["Filter"]` | `Filters.md` | `Store::Model` | `true` | - |
-| `Store/FlowProjections` | `Store` | `["FlowProjection"]` | `FlowProjections.md` | `Store::Model` | `true` | - |
-| `Store/Freezes` | `Store` | `["Freeze"]` | `Freezes.md` | `Store::Model` | `true` | - |
-| `Store/Hooks` | `Store` | `["Hook"]` | `Hooks.md` | `Store::Model` | `true` | - |
-| `Store/HostContracts` | `Store` | `["Host_Contract"]` | `HostContracts.md` | `Store::Model` | `true` | - |
-| `Store/HostEntries` | `Store` | `["Host_Entry"]` | `HostEntries.md` | `Store::Model` | `true` | - |
-| `Store/HostOverrides` | `Store` | `["Host_Override"]` | `HostOverrides.md` | `Store::Model` | `true` | - |
-| `Store/HostProviders` | `Store` | `["Host_Provider"]` | `HostProviders.md` | `Store::Model` | `true` | - |
-| `Store/HostSubstitutions` | `Store` | `["Host_Substitution"]` | `HostSubstitutions.md` | `Store::Model` | `true` | - |
-| `Store/HostTemplates` | `Store` | `["HostTemplate"]` | `HostTemplates.md` | `Store::Model` | `true` | - |
-| `Store/Hosts` | `Store` | `["Host"]` | `Hosts.md` | `Store::Model` | `true` | - |
-| `Store/Indexes` | `Store` | `["Index"]` | `Indexes.md` | `Store::Model` | `true` | - |
-| `Store/Keybindings` | `Store` | `["Keybinding"]` | `Keybindings.md` | `Store::Model` | `true` | - |
-| `Store/Listeners` | `Store` | `["Listener"]` | `Listeners.md` | `Store::Model` | `true` | - |
-| `Store/Locks` | `Store` | `["Lock"]` | `Locks.md` | `Store::Model` | `true` | - |
-| `Store/Machines` | `Store` | `["Machine"]` | `Machines.md` | `Store::Model` | `true` | - |
-| `Store/Manifests` | `Store` | `["Manifest"]` | `Manifests.md` | `Store::Model` | `true` | - |
-| `Store/Mechanisms` | `Store` | `["Mechanism"]` | `Mechanisms.md` | `Store::Model` | `true` | - |
-| `Store/Menus` | `Store` | `["Menu"]` | `Menus.md` | `Store::Model` | `true` | - |
-| `Store/Mined` | `Store` | `["Mined"]` | `Mined.md` | `Store::Model` | `true` | - |
-| `Store/Needs` | `Store` | `["Need"]` | `Needs.md` | `Store::Model` | `true` | - |
-| `Store/Obligations` | `Store` | `["Obligation"]` | `Obligations.md` | `Store::Model` | `true` | - |
-| `Store/Placements` | `Store` | `["Placement"]` | `Placements.md` | `Store::Model` | `true` | - |
-| `Store/Policy` | `Store` | `["Policy"]` | `Policy.md` | `Store::Model` | `true` | - |
-| `Store/Ports` | `Store` | `["Port"]` | `Ports.md` | `Store::Model` | `true` | - |
-| `Store/Position` | `Store` | `["Position"]` | `Position.md` | `Store::Model` | `true` | - |
-| `Store/Probes` | `Store` | `["Probe"]` | `Probes.md` | `Store::Model` | `true` | - |
-| `Store/Providers` | `Store` | `["Provider"]` | `Providers.md` | `Store::Model` | `true` | - |
-| `Store/Proxies` | `Store` | `["Proxy"]` | `Proxies.md` | `Store::Model` | `true` | - |
-| `Store/Rails` | `Store` | `["Rail"]` | `Rails.md` | `Store::Model` | `true` | - |
-| `Store/Reducers` | `Store` | `["Reducer"]` | `Reducers.md` | `Store::Model` | `true` | - |
-| `Store/References` | `Store` | `["Reference"]` | `References.md` | `Store::Model` | `true` | - |
-| `Store/Require` | `Store` | `["Require"]` | `Require.md` | `Store::Model` | `true` | - |
-| `Store/Requirement` | `Store` | `["Requirement"]` | `Requirement.md` | `Store::Model` | `true` | - |
-| `Store/Rounds` | `Store` | `["Round"]` | `Rounds.md` | `Store::Model` | `true` | - |
-| `Store/Routes` | `Store` | `["Route"]` | `Routes.md` | `Store::Model` | `true` | - |
-| `Store/Rules` | `Store` | `["Rule"]` | `Rules.md` | `Store::Model` | `true` | - |
-| `Store/S2Cells` | `Store` | `["S2Cell"]` | `S2Cells.md` | `Store::Model` | `true` | - |
-| `Store/S2Flows` | `Store` | `["S2Flow"]` | `S2Flows.md` | `Store::Model` | `true` | - |
-| `Store/S2Invocations` | `Store` | `["S2Invocation"]` | `S2Invocations.md` | `Store::Model` | `true` | - |
-| `Store/S2Links` | `Store` | `["S2Link"]` | `S2Links.md` | `Store::Model` | `true` | - |
-| `Store/S2Policies` | `Store` | `["S2Policy"]` | `S2Policies.md` | `Store::Model` | `true` | - |
-| `Store/S2Sequences` | `Store` | `["S2Sequence"]` | `S2Sequences.md` | `Store::Model` | `true` | - |
-| `Store/S2Shapes` | `Store` | `["S2Shape"]` | `S2Shapes.md` | `Store::Model` | `true` | - |
-| `Store/Schedules` | `Store` | `["Schedule"]` | `Schedules.md` | `Store::Model` | `true` | - |
-| `Store/Schemas` | `Store` | `["Schema"]` | `Schemas.md` | `Store::Model` | `true` | - |
-| `Store/Selections` | `Store` | `["Selection"]` | `Selections.md` | `Store::Model` | `true` | - |
-| `Store/Services` | `Store` | `["Service"]` | `Services.md` | `Store::Model` | `true` | - |
-| `Store/Sessions` | `Store` | `["Session"]` | `Sessions.md` | `Store::Model` | `true` | - |
-| `Store/StateFamilies` | `Store` | `["StateFamily"]` | `StateFamilies.md` | `Store::Model` | `true` | - |
-| `Store/States` | `Store` | `["State"]` | `States.md` | `Store::Model` | `true` | - |
-| `Store/Subscriptions` | `Store` | `["Subscription"]` | `Subscriptions.md` | `Store::Model` | `true` | - |
-| `Store/Substitutions` | `Store` | `["Substitution"]` | `Substitutions.md` | `Store::Model` | `true` | - |
-| `Store/Surfaces` | `Store` | `["Surface"]` | `Surfaces.md` | `Store::Model` | `true` | - |
-| `Store/Terminals` | `Store` | `["Terminal"]` | `Terminals.md` | `Store::Model` | `true` | - |
-| `Store/Tools` | `Store` | `["Tool"]` | `Tools.md` | `Store::Model` | `true` | - |
-| `Store/Transition` | `Store` | `["Transition"]` | `Transition.md` | `Store::Model` | `true` | - |
-| `Store/Trees` | `Store` | `["Tree"]` | `Trees.md` | `Store::Model` | `true` | - |
-| `Store/Turns` | `Store` | `["Turn"]` | `Turns.md` | `Store::Model` | `true` | - |
-| `Store/Views` | `Store` | `["View"]` | `Views.md` | `Store::Model` | `true` | - |
-| `Store/Workarounds` | `Store` | `["Workaround"]` | `Workarounds.md` | `Store::Model` | `true` | - |
+digest: `79be295c528cfa816f53fca8b8df099771067b746f2aec8752fd25ba0e9a8ff4`
 
----
-
-## Reference Links 🔗
-
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker
+| ID                                    | Element | Reads                              | Output                             | Derivation     | Anonymous | Key |
+| ------------------------------------- | ------- | ---------------------------------- | ---------------------------------- | -------------- | --------- | --- |
+| `Store/Adapters`                      | `Store` | `["Adapter"]`                      | `Adapters.md`                      | `Store::Model` | `true`    | -   |
+| `Store/Boundaries`                    | `Store` | `["Boundary"]`                     | `Boundaries.md`                    | `Store::Model` | `true`    | -   |
+| `Store/Candidates`                    | `Store` | `["Candidate"]`                    | `Candidates.md`                    | `Store::Model` | `true`    | -   |
+| `Store/Capabilities`                  | `Store` | `["Capability"]`                   | `Capabilities.md`                  | `Store::Model` | `true`    | -   |
+| `Store/Changes`                       | `Store` | `["Change"]`                       | `Changes.md`                       | `Store::Model` | `true`    | -   |
+| `Store/Channels`                      | `Store` | `["Channel"]`                      | `Channels.md`                      | `Store::Model` | `true`    | -   |
+| `Store/Checks`                        | `Store` | `["Check"]`                        | `Checks.md`                        | `Store::Model` | `true`    | -   |
+| `Store/Columns`                       | `Store` | `["Column"]`                       | `Columns.md`                       | `Store::Model` | `true`    | -   |
+| `Store/Commands`                      | `Store` | `["Command"]`                      | `Commands.md`                      | `Store::Model` | `true`    | -   |
+| `Store/Compositions`                  | `Store` | `["Composition"]`                  | `Compositions.md`                  | `Store::Model` | `true`    | -   |
+| `Store/Concepts`                      | `Store` | `["Concept"]`                      | `Concepts.md`                      | `Store::Model` | `true`    | -   |
+| `Store/Conditions`                    | `Store` | `["Condition"]`                    | `Conditions.md`                    | `Store::Model` | `true`    | -   |
+| `Store/Connections`                   | `Store` | `["Connection"]`                   | `Connections.md`                   | `Store::Model` | `true`    | -   |
+| `Store/Constants`                     | `Store` | `["Constant"]`                     | `Constants.md`                     | `Store::Model` | `true`    | -   |
+| `Store/Constraint`                    | `Store` | `["Constraint"]`                   | `Constraint.md`                    | `Store::Model` | `true`    | -   |
+| `Store/Consumers`                     | `Store` | `["Consumer"]`                     | `Consumers.md`                     | `Store::Model` | `true`    | -   |
+| `Store/ContributionAPIProposals`      | `Store` | `["ContributionAPIProposal"]`      | `ContributionAPIProposals.md`      | `Store::Model` | `true`    | -   |
+| `Store/ContributionConfigurationKeys` | `Store` | `["ContributionConfigurationKey"]` | `ContributionConfigurationKeys.md` | `Store::Model` | `true`    | -   |
+| `Store/ContributionContextKeys`       | `Store` | `["ContributionContextKey"]`       | `ContributionContextKeys.md`       | `Store::Model` | `true`    | -   |
+| `Store/ContributionExtensions`        | `Store` | `["ContributionExtension"]`        | `ContributionExtensions.md`        | `Store::Model` | `true`    | -   |
+| `Store/ContributionMeta`              | `Store` | `["ContributionMeta"]`             | `ContributionMeta.md`              | `Store::Model` | `true`    | -   |
+| `Store/ContributionViewContainers`    | `Store` | `["ContributionViewContainer"]`    | `ContributionViewContainers.md`    | `Store::Model` | `true`    | -   |
+| `Store/ContributionViews`             | `Store` | `["ContributionView"]`             | `ContributionViews.md`             | `Store::Model` | `true`    | -   |
+| `Store/ContributionWorkbenchModules`  | `Store` | `["ContributionWorkbenchModule"]`  | `ContributionWorkbenchModules.md`  | `Store::Model` | `true`    | -   |
+| `Store/ControlFlows`                  | `Store` | `["ControlFlow"]`                  | `ControlFlows.md`                  | `Store::Model` | `true`    | -   |
+| `Store/Decisions`                     | `Store` | `["Decision"]`                     | `Decisions.md`                     | `Store::Model` | `true`    | -   |
+| `Store/Deltas`                        | `Store` | `["Delta"]`                        | `Deltas.md`                        | `Store::Model` | `true`    | -   |
+| `Store/Dialects`                      | `Store` | `["Dialect"]`                      | `Dialects.md`                      | `Store::Model` | `true`    | -   |
+| `Store/EffectClaims`                  | `Store` | `["EffectClaim"]`                  | `EffectClaims.md`                  | `Store::Model` | `true`    | -   |
+| `Store/Env`                           | `Store` | `["Env"]`                          | `Env.md`                           | `Store::Model` | `true`    | -   |
+| `Store/Errors`                        | `Store` | `["Error"]`                        | `Errors.md`                        | `Store::Model` | `true`    | -   |
+| `Store/Events`                        | `Store` | `["Event"]`                        | `Events.md`                        | `Store::Model` | `true`    | -   |
+| `Store/Exports`                       | `Store` | `["Export"]`                       | `Exports.md`                       | `Store::Model` | `true`    | -   |
+| `Store/ExtensionPoints`               | `Store` | `["ExtensionPoint"]`               | `ExtensionPoints.md`               | `Store::Model` | `true`    | -   |
+| `Store/Extensions`                    | `Store` | `["Extension"]`                    | `Extensions.md`                    | `Store::Model` | `true`    | -   |
+| `Store/FactKinds`                     | `Store` | `["FactKind"]`                     | `FactKinds.md`                     | `Store::Model` | `true`    | -   |
+| `Store/FactScans`                     | `Store` | `["FactScan"]`                     | `FactScans.md`                     | `Store::Model` | `true`    | -   |
+| `Store/FactSnapshots`                 | `Store` | `["FactSnapshot"]`                 | `FactSnapshots.md`                 | `Store::Model` | `true`    | -   |
+| `Store/Features`                      | `Store` | `["Feature"]`                      | `Features.md`                      | `Store::Model` | `true`    | -   |
+| `Store/Filters`                       | `Store` | `["Filter"]`                       | `Filters.md`                       | `Store::Model` | `true`    | -   |
+| `Store/FlowProjections`               | `Store` | `["FlowProjection"]`               | `FlowProjections.md`               | `Store::Model` | `true`    | -   |
+| `Store/Freezes`                       | `Store` | `["Freeze"]`                       | `Freezes.md`                       | `Store::Model` | `true`    | -   |
+| `Store/Hooks`                         | `Store` | `["Hook"]`                         | `Hooks.md`                         | `Store::Model` | `true`    | -   |
+| `Store/HostContracts`                 | `Store` | `["Host_Contract"]`                | `HostContracts.md`                 | `Store::Model` | `true`    | -   |
+| `Store/HostEntries`                   | `Store` | `["Host_Entry"]`                   | `HostEntries.md`                   | `Store::Model` | `true`    | -   |
+| `Store/HostOverrides`                 | `Store` | `["Host_Override"]`                | `HostOverrides.md`                 | `Store::Model` | `true`    | -   |
+| `Store/HostProviders`                 | `Store` | `["Host_Provider"]`                | `HostProviders.md`                 | `Store::Model` | `true`    | -   |
+| `Store/HostSubstitutions`             | `Store` | `["Host_Substitution"]`            | `HostSubstitutions.md`             | `Store::Model` | `true`    | -   |
+| `Store/HostTemplates`                 | `Store` | `["HostTemplate"]`                 | `HostTemplates.md`                 | `Store::Model` | `true`    | -   |
+| `Store/Hosts`                         | `Store` | `["Host"]`                         | `Hosts.md`                         | `Store::Model` | `true`    | -   |
+| `Store/Indexes`                       | `Store` | `["Index"]`                        | `Indexes.md`                       | `Store::Model` | `true`    | -   |
+| `Store/Keybindings`                   | `Store` | `["Keybinding"]`                   | `Keybindings.md`                   | `Store::Model` | `true`    | -   |
+| `Store/LifecyclePhases`               | `Store` | `["LifecyclePhase"]`               | `LifecyclePhases.md`               | `Store::Model` | `true`    | -   |
+| `Store/Listeners`                     | `Store` | `["Listener"]`                     | `Listeners.md`                     | `Store::Model` | `true`    | -   |
+| `Store/Locks`                         | `Store` | `["Lock"]`                         | `Locks.md`                         | `Store::Model` | `true`    | -   |
+| `Store/Machines`                      | `Store` | `["Machine"]`                      | `Machines.md`                      | `Store::Model` | `true`    | -   |
+| `Store/Manifests`                     | `Store` | `["Manifest"]`                     | `Manifests.md`                     | `Store::Model` | `true`    | -   |
+| `Store/Mechanisms`                    | `Store` | `["Mechanism"]`                    | `Mechanisms.md`                    | `Store::Model` | `true`    | -   |
+| `Store/Menus`                         | `Store` | `["Menu"]`                         | `Menus.md`                         | `Store::Model` | `true`    | -   |
+| `Store/Mined`                         | `Store` | `["Mined"]`                        | `Mined.md`                         | `Store::Model` | `true`    | -   |
+| `Store/Needs`                         | `Store` | `["Need"]`                         | `Needs.md`                         | `Store::Model` | `true`    | -   |
+| `Store/Obligations`                   | `Store` | `["Obligation"]`                   | `Obligations.md`                   | `Store::Model` | `true`    | -   |
+| `Store/Packages`                      | `Store` | `["PackageReach"]`                 | `Packages.md`                      | `Store::Model` | `true`    | -   |
+| `Store/Placements`                    | `Store` | `["Placement"]`                    | `Placements.md`                    | `Store::Model` | `true`    | -   |
+| `Store/Policy`                        | `Store` | `["Policy"]`                       | `Policy.md`                        | `Store::Model` | `true`    | -   |
+| `Store/Ports`                         | `Store` | `["Port"]`                         | `Ports.md`                         | `Store::Model` | `true`    | -   |
+| `Store/Position`                      | `Store` | `["Position"]`                     | `Position.md`                      | `Store::Model` | `true`    | -   |
+| `Store/Probes`                        | `Store` | `["Probe"]`                        | `Probes.md`                        | `Store::Model` | `true`    | -   |
+| `Store/PromptLocations`               | `Store` | `["PromptLocation"]`               | `PromptLocations.md`               | `Store::Model` | `true`    | -   |
+| `Store/Proposals`                     | `Store` | `["Proposal"]`                     | `Proposals.md`                     | `Store::Model` | `true`    | -   |
+| `Store/Providers`                     | `Store` | `["Provider"]`                     | `Providers.md`                     | `Store::Model` | `true`    | -   |
+| `Store/Proxies`                       | `Store` | `["Proxy"]`                        | `Proxies.md`                       | `Store::Model` | `true`    | -   |
+| `Store/Rails`                         | `Store` | `["Rail"]`                         | `Rails.md`                         | `Store::Model` | `true`    | -   |
+| `Store/Readings`                      | `Store` | `["Reading"]`                      | `Readings.md`                      | `Store::Model` | `true`    | -   |
+| `Store/Reducers`                      | `Store` | `["Reducer"]`                      | `Reducers.md`                      | `Store::Model` | `true`    | -   |
+| `Store/References`                    | `Store` | `["Reference"]`                    | `References.md`                    | `Store::Model` | `true`    | -   |
+| `Store/Require`                       | `Store` | `["Require"]`                      | `Require.md`                       | `Store::Model` | `true`    | -   |
+| `Store/Requirement`                   | `Store` | `["Requirement"]`                  | `Requirement.md`                   | `Store::Model` | `true`    | -   |
+| `Store/Rounds`                        | `Store` | `["Round"]`                        | `Rounds.md`                        | `Store::Model` | `true`    | -   |
+| `Store/RouteShells`                   | `Store` | `["RouteShell"]`                   | `RouteShells.md`                   | `Store::Model` | `true`    | -   |
+| `Store/Routes`                        | `Store` | `["Route"]`                        | `Routes.md`                        | `Store::Model` | `true`    | -   |
+| `Store/Rules`                         | `Store` | `["Rule"]`                         | `Rules.md`                         | `Store::Model` | `true`    | -   |
+| `Store/S2Cells`                       | `Store` | `["S2Cell"]`                       | `S2Cells.md`                       | `Store::Model` | `true`    | -   |
+| `Store/S2Flows`                       | `Store` | `["S2Flow"]`                       | `S2Flows.md`                       | `Store::Model` | `true`    | -   |
+| `Store/S2Invocations`                 | `Store` | `["S2Invocation"]`                 | `S2Invocations.md`                 | `Store::Model` | `true`    | -   |
+| `Store/S2Links`                       | `Store` | `["S2Link"]`                       | `S2Links.md`                       | `Store::Model` | `true`    | -   |
+| `Store/S2Policies`                    | `Store` | `["S2Policy"]`                     | `S2Policies.md`                    | `Store::Model` | `true`    | -   |
+| `Store/S2Sequences`                   | `Store` | `["S2Sequence"]`                   | `S2Sequences.md`                   | `Store::Model` | `true`    | -   |
+| `Store/S2Shapes`                      | `Store` | `["S2Shape"]`                      | `S2Shapes.md`                      | `Store::Model` | `true`    | -   |
+| `Store/Schedules`                     | `Store` | `["Schedule"]`                     | `Schedules.md`                     | `Store::Model` | `true`    | -   |
+| `Store/Schemas`                       | `Store` | `["Schema"]`                       | `Schemas.md`                       | `Store::Model` | `true`    | -   |
+| `Store/Selections`                    | `Store` | `["Selection"]`                    | `Selections.md`                    | `Store::Model` | `true`    | -   |
+| `Store/Services`                      | `Store` | `["Service"]`                      | `Services.md`                      | `Store::Model` | `true`    | -   |
+| `Store/Sessions`                      | `Store` | `["Session"]`                      | `Sessions.md`                      | `Store::Model` | `true`    | -   |
+| `Store/StateFamilies`                 | `Store` | `["StateFamily"]`                  | `StateFamilies.md`                 | `Store::Model` | `true`    | -   |
+| `Store/States`                        | `Store` | `["State"]`                        | `States.md`                        | `Store::Model` | `true`    | -   |
+| `Store/Subscriptions`                 | `Store` | `["Subscription"]`                 | `Subscriptions.md`                 | `Store::Model` | `true`    | -   |
+| `Store/Substitutions`                 | `Store` | `["Substitution"]`                 | `Substitutions.md`                 | `Store::Model` | `true`    | -   |
+| `Store/Surfaces`                      | `Store` | `["Surface"]`                      | `Surfaces.md`                      | `Store::Model` | `true`    | -   |
+| `Store/TauriConfiguration`            | `Store` | `["TauriConfig"]`                  | `TauriConfiguration.md`            | `Store::Model` | `true`    | -   |
+| `Store/Terminals`                     | `Store` | `["Terminal"]`                     | `Terminals.md`                     | `Store::Model` | `true`    | -   |
+| `Store/Tools`                         | `Store` | `["Tool"]`                         | `Tools.md`                         | `Store::Model` | `true`    | -   |
+| `Store/Transition`                    | `Store` | `["Transition"]`                   | `Transition.md`                    | `Store::Model` | `true`    | -   |
+| `Store/Trees`                         | `Store` | `["Tree"]`                         | `Trees.md`                         | `Store::Model` | `true`    | -   |
+| `Store/Turns`                         | `Store` | `["Turn"]`                         | `Turns.md`                         | `Store::Model` | `true`    | -   |
+| `Store/VSCodeAPIs`                    | `Store` | `["VSCodeAPI"]`                    | `VSCodeAPIs.md`                    | `Store::Model` | `true`    | -   |
+| `Store/VSCodeDTSInventories`          | `Store` | `["VSCodeDTS"]`                    | `VSCodeDTSInventories.md`          | `Store::Model` | `true`    | -   |
+| `Store/VSCodeDTSSurfaces`             | `Store` | `["VSCodeDTSSurface"]`             | `VSCodeDTSSurfaces.md`             | `Store::Model` | `true`    | -   |
+| `Store/VSCodeProtocolAliases`         | `Store` | `["VSCodeProtocolAlias"]`          | `VSCodeProtocolAliases.md`         | `Store::Model` | `true`    | -   |
+| `Store/VSCodeProtocolChannels`        | `Store` | `["VSCodeProtocolChannel"]`        | `VSCodeProtocolChannels.md`        | `Store::Model` | `true`    | -   |
+| `Store/VSCodeProtocolInventories`     | `Store` | `["VSCodeProtocolInventory"]`      | `VSCodeProtocolInventories.md`     | `Store::Model` | `true`    | -   |
+| `Store/VSCodeProtocolMethods`         | `Store` | `["VSCodeProtocolMethod"]`         | `VSCodeProtocolMethods.md`         | `Store::Model` | `true`    | -   |
+| `Store/VSCodeProtocolProxies`         | `Store` | `["VSCodeProtocolProxy"]`          | `VSCodeProtocolProxies.md`         | `Store::Model` | `true`    | -   |
+| `Store/VSCodeProtocolProxyOrders`     | `Store` | `["VSCodeProtocolProxyOrder"]`     | `VSCodeProtocolProxyOrders.md`     | `Store::Model` | `true`    | -   |
+| `Store/VSCodeProtocolShapes`          | `Store` | `["VSCodeProtocolShape"]`          | `VSCodeProtocolShapes.md`          | `Store::Model` | `true`    | -   |
+| `Store/VSCodeSchemaAPIs`              | `Store` | `["VSCodeSchemaAPI"]`              | `VSCodeSchemaAPIs.md`              | `Store::Model` | `true`    | -   |
+| `Store/VSCodeSchemaInterfaces`        | `Store` | `["VSCodeSchemaInterface"]`        | `VSCodeSchemaInterfaces.md`        | `Store::Model` | `true`    | -   |
+| `Store/VSCodeSchemaMeta`              | `Store` | `["VSCodeSchemaMeta"]`             | `VSCodeSchemaMeta.md`              | `Store::Model` | `true`    | -   |
+| `Store/VSCodeSchemaMethods`           | `Store` | `["VSCodeSchemaMethod"]`           | `VSCodeSchemaMethods.md`           | `Store::Model` | `true`    | -   |
+| `Store/VSCodeSchemaTypes`             | `Store` | `["VSCodeSchemaType"]`             | `VSCodeSchemaTypes.md`             | `Store::Model` | `true`    | -   |
+| `Store/VSCodeTypes`                   | `Store` | `["VSCodeType"]`                   | `VSCodeTypes.md`                   | `Store::Model` | `true`    | -   |
+| `Store/Views`                         | `Store` | `["View"]`                         | `Views.md`                         | `Store::Model` | `true`    | -   |
+| `Store/Workarounds`                   | `Store` | `["Workaround"]`                   | `Workarounds.md`                   | `Store::Model` | `true`    | -   |

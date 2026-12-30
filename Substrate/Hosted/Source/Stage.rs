@@ -768,6 +768,7 @@ pub fn Default_Sink(Record:&Record) {
 		return;
 	}
 
+	// swallow-policy: justified: best-effort stderr stage-record write; a broken stderr is safe to ignore
 	let _ = crate::Stdio::Stderr::Fn(format_args!("{}\n", Render_JSON(Record)));
 }
 

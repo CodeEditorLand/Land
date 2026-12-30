@@ -13,6 +13,8 @@
 //!   one redb write transaction on the shared single-writer handle; a
 //!   concurrent writer is waited for through the shared
 //!   `Tabular::Storage::Open` bounded lock retry.
+//! - `MUST` drop the session and compact the database through `Compact::Fn`
+//!   when at least one record was removed, so freed pages leave the file.
 //!
 //! ## Limits
 //!
@@ -20,7 +22,7 @@
 //!   another tree keeps its timestamps and may evict an old but still-useful
 //!   record, which only costs one recomputation.
 
-/// Prune the cache database to its record-byte budget.
+/// Prune the cache database to its record-byte budget and reclaim freed pages.
 pub fn Fn(
 	Configuration:&Hosted::FactScan::Configuration::Struct,
 
@@ -32,5 +34,13 @@ pub fn Fn(
 
 	let Session = super::Session::Open(Configuration)?;
 
-	Session.Prune(Configuration.Max_Bytes, Clock)
+	let Removed = Session.Prune(Configuration.Max_Bytes, Clock)?;
+
+	drop(Session);
+
+	if Removed > 0 {
+		super::Compact::Fn(Configuration)?;
+	}
+
+	Ok(Removed)
 }

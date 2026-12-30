@@ -4,34 +4,34 @@
   "Domain": "Maintain.KnowledgeDCE",
   "Generator": "Maintain KnowledgeDCE",
   "Version": "knowledge-dce/5",
-  "Input": "e6a54aa7f8fbdeb1ff69e1875492a81c432e889ddff1dea8052aae719798089a",
-  "Key": "e6a54aa7f8fbdeb1ff69e1875492a81c432e889ddff1dea8052aae719798089a",
+  "Input": "a16b2a5c609b4d823b84091dbfa165e2493cf2398026f9a1677b8d5dd4c1c06a",
+  "Key": "a16b2a5c609b4d823b84091dbfa165e2493cf2398026f9a1677b8d5dd4c1c06a",
   "Dependencies": [],
   "Stages": [
     {
       "Name": "decide",
-      "Key": "fa61f45c99ab8192b8ab5271938222778d5a7da86ab63f21991368bdef68aaec",
+      "Key": "cd8a31528ff32af8d34c55c7d89668c9b0ff16327cd6ff915d701b33c52a8cdb",
       "Digest": "b61cf3457a6743e667584674fdc1fe7f0f444dbde1fe6e1e9ffeff4ad1a5af8c"
     },
     {
       "Name": "ingest",
-      "Key": "0ae5e1676c1f937cae06ee378d98831ad619ed6f57567bd2c497c1d8221509ea",
-      "Digest": "e1d71abed0275ecffa3c140fbf8dfcf9349008a8748966a518cbd158bc9a71af"
+      "Key": "ff03a0f2a50c7d68d82b575c9de309b8072b47db0ceb5d0943dea23629f5a98c",
+      "Digest": "0be3febdb3f88b682e313958a18607ec5264bda6f62afe5322151c4427be168f"
     },
     {
       "Name": "knowledge",
-      "Key": "c6913b3a3c7b117b6ceab3ee7f021762cb266869b60dc90d17a59c15edaf579a",
+      "Key": "4222c3b73e60b0e86bb2fa4a1541a8828a8fab69c0228efde0348d083382bb6f",
       "Digest": "2d8fa04b88aa63b2e764fa080ef1ef53dbaa4b34d5228cc23d1991e5069cd1dd"
     },
     {
       "Name": "plan",
-      "Key": "4df44dac1b2b944c9179f09c3da228a81ca6ade18d56070c931c17df78ea551f",
-      "Digest": "ea176cfa0f9811e0d4ad948f5a4a534aaf2aa1a512874e10f03664cbd373a0c0"
+      "Key": "c2ee9ad1505c4cd92bb41e47186d94c7374cc1b5325404b3d3c44734d6ee813f",
+      "Digest": "61afb5ce76a1bc7ea3aa08f66d6459e23cd2ebb2aa0d73d51cee97a8285bde40"
     },
     {
       "Name": "services",
-      "Key": "10a085f9a11540fb234235493a44dce0e0017e73f7a8d843357f9a14a9cc8ba8",
-      "Digest": "4b4e0d5faabeef020d4dd3e09b0bcf791fca19f877e5edff20c56fefbe808068"
+      "Key": "4a9fb8a82eef22a497dcf7f7932c2052e56458fe3fa30f56d1d5ef556043d5b0",
+      "Digest": "bad24ee4bc7a2b38f71a3b67f666dd320fafab6da8fe2b1b1edc580fc8cedb6d"
     }
   ],
   "Inputs": [
@@ -66,7 +66,7 @@
       "Bytes": 2737
     },
     {
-      "Path": "Element/Wind/Source/IPC/Channel.ts",
+      "Path": "Element/Wind/Source/IPC/Channel.Table.ts",
       "Kind": "File",
       "SHA256": "e92158f2a3f29dac3b4efc6cc076adffd3b34457689ebeee8e75ce95b05ef48a",
       "Bytes": 31676
@@ -92,16 +92,16 @@
     {
       "Path": "Element/Wind/Source/Utility/Tier.ts",
       "Kind": "File",
-      "SHA256": "a72a565380eeee62f5c11d353d891ea168e51bdaf1d2457aaff67558e8151eb8",
-      "Bytes": 9081
+      "SHA256": "f9ede62e424d28154a3b3f96a9f3d7c8c770a3a41a2845d6bcaa587203389dc8",
+      "Bytes": 9067
     }
   ],
   "Outputs": [
     {
       "Path": "Element/Wind/Source/Service/TauriMainProcessService/Tier/Generated/RouteDispatch.ts",
       "Kind": "File",
-      "SHA256": "1bc10a9ab489144269d0f1abaa3af9779b8e92ebfe3bba8aa5e783d7142d6fcb",
-      "Bytes": 1618,
+      "SHA256": "285e97e2495e183dbc0c363d769e1913daa357a5bdc87427be6439e1a9423ccc",
+      "Bytes": 1624,
       "Policy": "CheckedIn"
     }
   ],
@@ -155,7 +155,7 @@
     {
       "ID": "service-graph-health",
       "Ok": true,
-      "Detail": "PASS (0 errors, 27 warnings, 16 zero-dependent services)"
+      "Detail": "PASS (0 errors, 26 warnings, 16 zero-dependent services)"
     },
     {
       "ID": "shared-define-vocabulary",
@@ -221,6 +221,6 @@
       "Variants": 672
     },
     "OutputSchema": "knowledge-dce/5",
-    "PlanDigest": "ea176cfa0f9811e0d4ad948f5a4a534aaf2aa1a512874e10f03664cbd373a0c0"
+    "PlanDigest": "61afb5ce76a1bc7ea3aa08f66d6459e23cd2ebb2aa0d73d51cee97a8285bde40"
   }
 }

@@ -24,6 +24,8 @@
 //!   process environment by default) and `ReplaceEnvironment(Environment,
 //!   Source)` replaces every entry of the target environment in place, so a
 //!   non-Node shim can own its environment record without a second helper.
+//!   The module declares its own minimal `process` ambient so it type-checks
+//!   under the config-independent tsrs gate without `@types/node`.
 //! - `MUST` derive every byte from `Registry::Rows()`; no variable name,
 //!   default or allowed value is repeated here (mechanism: one loop over the
 //!   rows).
@@ -97,8 +99,11 @@ pub fn Rust() -> String {
 	Out
 }
 
-/// TypeScript reader module: the only `process.env` read in first-party TS.
+/// TypeScript reader module: the only `process.env` read in first-party TS;
+/// declares the minimal `process` ambient it uses so the generated module
+/// type-checks without `@types/node` under the config-independent tsrs gate.
 const Reader:&str = concat!(
+	"declare const process: { readonly env: Record<string, string | undefined> };\n\n",
 	"export const ReadRaw = (Name: string): string | undefined => process.env[Name];\n\n",
 	"export const ReadEnvironmentText = (Name: string): string | undefined => ReadRaw(Name);\n\n",
 	"export const ReadEnvironment = (): Record<string, string | undefined> => process.env;\n\n",

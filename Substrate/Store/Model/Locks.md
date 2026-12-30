@@ -3,31 +3,9 @@
 # Store - Locks
 
 revision: `working-tree`
-digest: `9e8ed7827ffeb60f7e24929f2d1d468851ffcabdf11b80bb51c01702449efd01`
 
-| ID | Variant | Count | Digest | Derivation |
-|---|---|---|---|---|
+digest: `26bacf0ceb7eeb0ac180637af9d23b9a47a15bad6bf336da3c65b2c354f27544`
 
----
-
-## Reference Links 🔗
-
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker
+| ID                   | Variant      | Count | Digest                                                             | Derivation   |
+| -------------------- | ------------ | ----: | ------------------------------------------------------------------ | ------------ |
+| `IWTNMMMMMM/Current` | `IWTNMMMMMM` | 34    | `f82146d3e087bfc49226ed790c3dc3496dd0c50b9401855f3c63d6f3967ce7d2` | `Lock::Seal` |

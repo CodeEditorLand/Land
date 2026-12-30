@@ -1374,3 +1374,92 @@ fn Read_Only_Hit_Does_Not_Refresh_Timestamp() {
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
+
+/// Absent source trees contribute no material, so a workspace without them
+/// still keys emits instead of making every emit uncacheable.
+#[test]
+fn Absent_Source_Trees_Contribute_Empty_Material() {
+	let Root = Scratch("absent-trees");
+
+	assert_eq!(
+		Source_Fingerprint(&Root).expect("absent trees succeed"),
+		""
+	);
+
+	let Context = Context_For(&Root);
+
+	let At = Root.join("out/Out.json");
+
+	assert!(
+		Key_Of(&At, "{\"A\":1}\n", "Test", &Context).is_some(),
+		"an absent tree must not make the emit unkeyable"
+	);
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+/// Present source trees are digested deterministically while absent sibling
+/// trees stay empty, so fully present trees keep a stable key.
+#[test]
+fn Present_Source_Trees_Digest_And_Absent_Siblings_Stay_Empty() {
+	let Root = Scratch("present-trees");
+
+	let Source = Root
+		.join("Substrate")
+		.join("Eliminate")
+		.join("Source")
+		.join("Stage")
+		.join("Example.rs");
+
+	std::fs::create_dir_all(Source.parent().expect("parent"))
+		.expect("source tree");
+
+	std::fs::write(&Source, "pub fn Example() {}\n").expect("write source");
+
+	let First = Source_Fingerprint(&Root).expect("present tree");
+
+	assert_eq!(First.len(), 64);
+
+	assert_eq!(
+		Source_Fingerprint(&Root).expect("repeat"),
+		First,
+		"an unchanged tree keeps its digest"
+	);
+
+	std::fs::write(&Source, "pub fn Example() -> usize { 1 }\n")
+		.expect("edit source");
+
+	assert_ne!(
+		Source_Fingerprint(&Root).expect("edited tree"),
+		First,
+		"an edited source file changes the digest"
+	);
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+/// A present source path that is not a directory cannot be collected, so the
+/// fingerprint errors instead of keying on a partial tree.
+#[test]
+fn Present_Non_Directory_Source_Tree_Errors() {
+	let Root = Scratch("blocked-tree");
+
+	std::fs::create_dir_all(Root.join("Substrate").join("Eliminate"))
+		.expect("tree parent");
+
+	std::fs::write(
+		Root.join("Substrate").join("Eliminate").join("Source"),
+		"not a directory"
+	)
+	.expect("blocked source tree");
+
+	let Error = Source_Fingerprint(&Root)
+		.expect_err("present non-directory tree must error");
+
+	assert!(
+		Error.contains("Eliminate"),
+		"error names the blocked tree: {Error}"
+	);
+
+	let _ = std::fs::remove_dir_all(&Root);
+}

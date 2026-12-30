@@ -4,10 +4,15 @@
 
 revision: `working-tree`
 
-digest: `080858c5fce07b16d21421b3d77ad40d1e231008edf60e56d0d32d3e71e8a311`
+digest: `72922cd024da85b79e6765b20d4a73f09d1a408e1dd90fed6ef5e83df0a518ee`
 
 | Rail                                        | By             | Event  | State | Seq |
 | ------------------------------------------- | -------------- | ------ | ----- | --: |
+| `Capability/AIEmbeddingVector`              | `Rail::Reduce` | `Born` | `Off` | 1   |
+| `Capability/AIRelatedInformation`           | `Rail::Reduce` | `Born` | `Off` | 1   |
+| `Capability/AISettingsSearch`               | `Rail::Reduce` | `Born` | `Off` | 1   |
+| `Capability/AIToolUsage`                    | `Rail::Reduce` | `Born` | `Off` | 1   |
+| `Capability/API`                            | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Accessibility`                  | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/AccessibilitySignal`            | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/AccessibilitySignals`           | `Rail::Reduce` | `Born` | `Off` | 1   |
@@ -21,11 +26,6 @@ digest: `080858c5fce07b16d21421b3d77ad40d1e231008edf60e56d0d32d3e71e8a311`
 | `Capability/AgentPlugins`                   | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/AgentsMode`                     | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/AgentsVoice`                    | `Rail::Reduce` | `Born` | `Off` | 1   |
-| `Capability/AiEmbeddingVector`              | `Rail::Reduce` | `Born` | `Off` | 1   |
-| `Capability/AiRelatedInformation`           | `Rail::Reduce` | `Born` | `Off` | 1   |
-| `Capability/AiSettingsSearch`               | `Rail::Reduce` | `Born` | `Off` | 1   |
-| `Capability/AiToolUsage`                    | `Rail::Reduce` | `Born` | `Off` | 1   |
-| `Capability/Api`                            | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/ArtifactIntegrations`           | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Assignment`                     | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Authentication`                 | `Rail::Reduce` | `Born` | `Off` | 1   |
@@ -36,10 +36,10 @@ digest: `080858c5fce07b16d21421b3d77ad40d1e231008edf60e56d0d32d3e71e8a311`
 | `Capability/BaseCommon`                     | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/BaseNode`                       | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/BaseParts`                      | `Rail::Reduce` | `Born` | `Off` | 1   |
-| `Capability/BaseTest`                       | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/BracketPairColorizer2Telemetry` | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/BrowserView`                    | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/BulkEdit`                       | `Rail::Reduce` | `Born` | `Off` | 1   |
+| `Capability/CSSDev`                         | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/CallHierarchy`                  | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Canvases`                       | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Chat`                           | `Rail::Reduce` | `Born` | `Off` | 1   |
@@ -57,7 +57,6 @@ digest: `080858c5fce07b16d21421b3d77ad40d1e231008edf60e56d0d32d3e71e8a311`
 | `Capability/Contextkey`                     | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Contextmenu`                    | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Contextview`                    | `Rail::Reduce` | `Born` | `Off` | 1   |
-| `Capability/CssDev`                         | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/CustomEditor`                   | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/CustomizationMarketplace`       | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/DataChannel`                    | `Rail::Reduce` | `Born` | `Off` | 1   |
@@ -80,7 +79,6 @@ digest: `080858c5fce07b16d21421b3d77ad40d1e231008edf60e56d0d32d3e71e8a311`
 | `Capability/EditorContrib`                  | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/EditorEditor.api.ts`            | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/EditorStandalone`               | `Rail::Reduce` | `Born` | `Off` | 1   |
-| `Capability/EditorTest`                     | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/EmergencyAlert`                 | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Emmet`                          | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Encryption`                     | `Rail::Reduce` | `Born` | `Off` | 1   |
@@ -90,18 +88,19 @@ digest: `080858c5fce07b16d21421b3d77ad40d1e231008edf60e56d0d32d3e71e8a311`
 | `Capability/ExtensionResourceLoader`        | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Extensions`                     | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/ExternalTerminal`               | `Rail::Reduce` | `Born` | `Off` | 1   |
-| `Capability/ExternalUriOpener`              | `Rail::Reduce` | `Born` | `Off` | 1   |
+| `Capability/ExternalURIOpener`              | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Files`                          | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/FilesConfiguration`             | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Folding`                        | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Format`                         | `Rail::Reduce` | `Born` | `Off` | 1   |
+| `Capability/GPU`                            | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Git`                            | `Rail::Reduce` | `Born` | `Off` | 1   |
-| `Capability/Github`                         | `Rail::Reduce` | `Born` | `Off` | 1   |
+| `Capability/GitHub`                         | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/GlobalKeybindings`              | `Rail::Reduce` | `Born` | `Off` | 1   |
-| `Capability/Gpu`                            | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/History`                        | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Host`                           | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Hover`                          | `Rail::Reduce` | `Born` | `Off` | 1   |
+| `Capability/IPC`                            | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/ImageCarousel`                  | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/ImageResize`                    | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/InlayHints`                     | `Rail::Reduce` | `Born` | `Off` | 1   |
@@ -110,7 +109,6 @@ digest: `080858c5fce07b16d21421b3d77ad40d1e231008edf60e56d0d32d3e71e8a311`
 | `Capability/Instantiation`                  | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Integrity`                      | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Interactive`                    | `Rail::Reduce` | `Born` | `Off` | 1   |
-| `Capability/Ipc`                            | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Issue`                          | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Jsonschemas`                    | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Keybinding`                     | `Rail::Reduce` | `Born` | `Off` | 1   |
@@ -132,9 +130,9 @@ digest: `080858c5fce07b16d21421b3d77ad40d1e231008edf60e56d0d32d3e71e8a311`
 | `Capability/Localization`                   | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Log`                            | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Logs`                           | `Rail::Reduce` | `Born` | `Off` | 1   |
+| `Capability/MCP`                            | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Markdown`                       | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Markers`                        | `Rail::Reduce` | `Born` | `Off` | 1   |
-| `Capability/Mcp`                            | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/MediaPreview`                   | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Menubar`                        | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/MergeEditor`                    | `Rail::Reduce` | `Born` | `Off` | 1   |
@@ -147,10 +145,10 @@ digest: `080858c5fce07b16d21421b3d77ad40d1e231008edf60e56d0d32d3e71e8a311`
 | `Capability/NetworkFilter`                  | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Notebook`                       | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Notification`                   | `Rail::Reduce` | `Born` | `Off` | 1   |
+| `Capability/OTel`                           | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Observable`                     | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Onboarding`                     | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Opener`                         | `Rail::Reduce` | `Born` | `Off` | 1   |
-| `Capability/Otel`                           | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Outline`                        | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Output`                         | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Panecomposite`                  | `Rail::Reduce` | `Born` | `Off` | 1   |
@@ -176,9 +174,9 @@ digest: `080858c5fce07b16d21421b3d77ad40d1e231008edf60e56d0d32d3e71e8a311`
 | `Capability/RemoteTunnel`                   | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/ReplNotebook`                   | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Request`                        | `Rail::Reduce` | `Born` | `Off` | 1   |
+| `Capability/SCM`                            | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Sandbox`                        | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Sash`                           | `Rail::Reduce` | `Born` | `Off` | 1   |
-| `Capability/Scm`                            | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/ScreenshotTool`                 | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/ScrollLocking`                  | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Search`                         | `Rail::Reduce` | `Born` | `Off` | 1   |
@@ -202,7 +200,6 @@ digest: `080858c5fce07b16d21421b3d77ad40d1e231008edf60e56d0d32d3e71e8a311`
 | `Capability/Tasks`                          | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Telemetry`                      | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Terminal`                       | `Rail::Reduce` | `Born` | `Off` | 1   |
-| `Capability/Test`                           | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Testing`                        | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/TextMate`                       | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Textfile`                       | `Rail::Reduce` | `Born` | `Off` | 1   |
@@ -216,11 +213,11 @@ digest: `080858c5fce07b16d21421b3d77ad40d1e231008edf60e56d0d32d3e71e8a311`
 | `Capability/TreeSitter`                     | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Tunnel`                         | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/TypeHierarchy`                  | `Rail::Reduce` | `Born` | `Off` | 1   |
+| `Capability/URIIdentity`                    | `Rail::Reduce` | `Born` | `Off` | 1   |
+| `Capability/URL`                            | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/UndoRedo`                       | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Untitled`                       | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/Update`                         | `Rail::Reduce` | `Born` | `Off` | 1   |
-| `Capability/UriIdentity`                    | `Rail::Reduce` | `Born` | `Off` | 1   |
-| `Capability/Url`                            | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/UserActivity`                   | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/UserAttention`                  | `Rail::Reduce` | `Born` | `Off` | 1   |
 | `Capability/UserData`                       | `Rail::Reduce` | `Born` | `Off` | 1   |
@@ -253,27 +250,3 @@ digest: `080858c5fce07b16d21421b3d77ad40d1e231008edf60e56d0d32d3e71e8a311`
 | `Route/workbench.action.files.save`         | `Rail::Reduce` | `Born` | `On`  | 1   |
 | `Route/workbench.action.openWalkthrough`    | `Rail::Reduce` | `Born` | `On`  | 1   |
 | `Route/workbench.action.reloadWindow`       | `Rail::Reduce` | `Born` | `On`  | 1   |
-
----
-
-## Reference Links 🔗
-
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker
