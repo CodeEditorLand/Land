@@ -24,9 +24,11 @@
 //!   decide through this module instead of re-deriving a permission, trust,
 //!   consent, signature or capability rule locally.
 //! - `Read_Manifest` projects an `ExtensionManifest::Manifest` into declared
-//!   manifest permissions (`apiProposal:<name>` for `enabledApiProposals`, plus
-//!   any `capabilities.permissions` entries) and its
-//!   `untrustedWorkspaces`/`virtualWorkspaces` support states.
+//!   manifest permissions (`capabilities.permissions` entries) and its
+//!   `untrustedWorkspaces`/`virtualWorkspaces` support states. API proposal
+//!   declaration/grant decisions are owned solely by
+//!   `Hosted::ExtensionCompatibility` (`Declared_Proposals`, `Proposal_Allowed`,
+//!   `Evaluate_Proposals`).
 //! - `ContentSecurityPolicy::Detect` owns the case-insensitive
 //!   `content-security-policy` token scan used for webview HTML.
 //!
@@ -42,8 +44,9 @@
 //!   fetch signatures or mutate workspace trust. A `Prompt` is the caller's
 //!   signal that user interaction is required before retrying.
 //! - Manifest `enabledApiProposals` is enforced by the upstream TypeScript
-//!   proposed-API gate (`checkProposedApiEnabled`); this module only projects
-//!   and evaluates the declared permission names.
+//!   proposed-API gate (`checkProposedApiEnabled`) and its typed
+//!   declared/granted decision is owned by `Hosted::ExtensionCompatibility`;
+//!   this module evaluates declared manifest permissions only.
 
 /// One declared profile capability name/value pair.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -414,8 +417,8 @@ pub struct Outcome {
 /// Declared manifest permissions and workspace-support states.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct ManifestFacts {
-	/// Sorted unique declared permission names (`apiProposal:<name>` plus
-	/// `capabilities.permissions` entries).
+	/// Sorted unique declared permission names from `capabilities.permissions`;
+	/// API proposals are evaluated by `Hosted::ExtensionCompatibility`.
 	pub Permissions:Vec<String>,
 
 	/// `capabilities.untrustedWorkspaces` support state.
@@ -429,11 +432,7 @@ pub struct ManifestFacts {
 pub fn Read_Manifest(Manifest:&Manifest) -> ManifestFacts {
 	let Capabilities = Manifest.Capabilities.as_ref();
 
-	let mut Permissions:Vec<String> = Manifest
-		.EnabledAPIProposals
-		.iter()
-		.map(|Proposal| format!("apiProposal:{Proposal}"))
-		.collect();
+	let mut Permissions:Vec<String> = Vec::new();
 
 	if let Some(Items) = Capabilities
 		.and_then(|Each| Each.get("permissions"))

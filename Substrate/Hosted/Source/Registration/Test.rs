@@ -11,7 +11,7 @@ fn Register_AcceptsNewKeysAndRefusesDuplicates() {
 	let Table = Broker::New();
 
 	let First = Table
-		.Register("languageFeatures", Handle(7), "cocoon-main")
+		.Register("language-provider", Handle(7), "cocoon-main")
 		.expect("new key");
 
 	assert!(First.Created);
@@ -19,7 +19,7 @@ fn Register_AcceptsNewKeysAndRefusesDuplicates() {
 	assert_eq!(First.Entry.Owner, "cocoon-main");
 
 	let Refused = Table
-		.Register("languageFeatures", Handle(7), "cocoon-main")
+		.Register("language-provider", Handle(7), "cocoon-main")
 		.expect_err("duplicate refused even for the same owner");
 
 	assert_eq!(Refused.Kind, Refusal_Kind::Duplicate);
@@ -39,25 +39,25 @@ fn Replace_UpdatesSameOwnerAndRefusesAnotherOwner() {
 
 	assert!(
 		Table
-			.Replace("webviews", Identifier("view:tree"), "cocoon-main")
+			.Replace("webview", Identifier("view:tree"), "cocoon-main")
 			.expect("new")
 			.Created
 	);
 
 	let Updated = Table
-		.Replace("webviews", Identifier("view:tree"), "cocoon-main")
+		.Replace("webview", Identifier("view:tree"), "cocoon-main")
 		.expect("same owner replaces");
 
 	assert!(!Updated.Created);
 
 	let Refused = Table
-		.Replace("webviews", Identifier("view:tree"), "cocoon-other")
+		.Replace("webview", Identifier("view:tree"), "cocoon-other")
 		.expect_err("another owner refused");
 
 	assert_eq!(Refused.Kind, Refusal_Kind::Duplicate);
 
 	assert_eq!(
-		Table.Owner("webviews", &Identifier("view:tree")).as_deref(),
+		Table.Owner("webview", &Identifier("view:tree")).as_deref(),
 		Some("cocoon-main")
 	);
 }
@@ -104,16 +104,16 @@ fn SelectorKeysAreOrderedAndScopedByFamily() {
 	let Table = Broker::New();
 
 	Table
-		.Register("quickDiff", Selector("**/*.ts"), "git")
+		.Register("quick-diff", Selector("**/*.ts"), "git")
 		.expect("selector key");
 
 	Table
-		.Register("languageFeatures", Selector("**/*.ts"), "cocoon-main")
+		.Register("language-provider", Selector("**/*.ts"), "cocoon-main")
 		.expect("same selector text in another family");
 
-	assert_eq!(Table.Entries("quickDiff").len(), 1);
+	assert_eq!(Table.Entries("quick-diff").len(), 1);
 
-	assert_eq!(Table.Entries("languageFeatures").len(), 1);
+	assert_eq!(Table.Entries("language-provider").len(), 1);
 
 	assert_eq!(Table.Generation(), 2);
 
@@ -138,7 +138,7 @@ fn InvalidFamiliesOwnersAndEmptyKeysAreRefused() {
 
 	assert_eq!(
 		Table
-			.Register("webviews", Identifier("   "), "owner")
+			.Register("webview", Identifier("   "), "owner")
 			.expect_err("key")
 			.Kind,
 		Refusal_Kind::Invalid

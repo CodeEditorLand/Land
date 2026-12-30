@@ -17,15 +17,17 @@
 //!   `Code` is the stable dotted code (`provider.registration.duplicate`,
 //!   `provider.registration.not-owner`, `provider.registration.unknown`,
 //!   `provider.registration.invalid`, `provider.registration.key-kind`).
-//! - `Broker`: `Register` refuses any existing key with `Duplicate` (including
-//!   the same owner); `Replace` updates an existing key only for the same owner
-//!   and refuses a different owner with `Duplicate`; `Unregister` is the
-//!   owner-checked removal (`Unknown` when absent, `Not_Owner` when another
+//! - `Broker`: a thin typed adapter over the one `Hosted::Object::Registry`
+//!   ownership ledger; `Register` refuses any existing key with `Duplicate`
+//!   (including the same owner); `Replace` updates an existing key only for the
+//!   same owner and refuses a different owner with `Duplicate`; `Unregister` is
+//!   the owner-checked removal (`Unknown` when absent, `Not_Owner` when another
 //!   owner holds the key); `Release` removes a key for the owning state
 //!   teardown without an owner check. `Get`, `Owner`, `Contains`, `Entries`,
-//!   `Len`, `Is_Empty`, `Clear` and `Generation` read or reset the table.
+//!   `Len`, `Is_Empty`, `Clear` and `Generation` read or reset the ledger.
 //! - Every operation recovers a poisoned lock through `Hosted::Poison::Recover`
-//!   and the broker never panics on a refused registration.
+//!   (inside `Hosted::Object::Registry`) and the broker never panics on a
+//!   refused registration.
 //!
 //! ## Limits
 //!

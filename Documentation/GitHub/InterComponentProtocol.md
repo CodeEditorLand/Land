@@ -304,8 +304,11 @@ Tauri v2's IPC authority gates app commands through
 `Element/Mountain/Configuration/Source/Binary/Main/Entry/Window.rs`).
 `Element/Mountain/tauri.conf.json` aligns its CSP with [Sky][Sky] 🌌's shared
 `Element/Sky/Source/Function/CSP.ts`; the production bundle keeps
-`externalBin: ["Binary/node"]`, sets `createUpdaterArtifacts: false`, and uses
-the Cargo/Tauri defaults for command manifests.
+`externalBin: ["Binary/node"]`, keeps `createUpdaterArtifacts: false` in the
+tracked config (Maintain's Tauri config override emits
+`createUpdaterArtifacts: true` with `plugins.updater` from the single
+`binary.updater` owner only when enabled with a non-empty pubkey and
+endpoints), and uses the Cargo/Tauri defaults for command manifests.
 
 #### Encryption
 

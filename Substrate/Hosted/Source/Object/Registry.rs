@@ -41,6 +41,7 @@ use super::{
 };
 
 /// Entries, DOM associations, sequence and counters protected by one mutex.
+#[derive(Debug)]
 struct State<Value> {
 	/// Owned objects in ascending key order.
 	Entries:BBTreeMap<Key, Entry<Value>>,
@@ -56,6 +57,7 @@ struct State<Value> {
 }
 
 /// One ordered, thread-safe per-object ownership ledger.
+#[derive(Debug)]
 pub struct Registry<Value = ()> {
 	/// Ledger state under one lock.
 	State:Mutex<State<Value>>,
@@ -184,7 +186,7 @@ impl<Value> Registry<Value> {
 
 		State.Counters.Registrations += 1;
 
-		Ok(Receipt { Key, Owner, Sequence })
+		Ok(Receipt { Key, Owner, Sequence, Created:true })
 	}
 
 	/// Registers the object or replaces the value of the same owner.
@@ -236,7 +238,7 @@ impl<Value> Registry<Value> {
 
 			State.Counters.Updates += 1;
 
-			return Ok(Receipt { Key, Owner, Sequence });
+			return Ok(Receipt { Key, Owner, Sequence, Created:false });
 		}
 
 		State.Next_Sequence = State.Next_Sequence.wrapping_add(1);
@@ -260,7 +262,7 @@ impl<Value> Registry<Value> {
 
 		State.Counters.Registrations += 1;
 
-		Ok(Receipt { Key, Owner, Sequence })
+		Ok(Receipt { Key, Owner, Sequence, Created:true })
 	}
 
 	/// Replaces the value of a registered object owned by `Owner`.
@@ -320,7 +322,7 @@ impl<Value> Registry<Value> {
 
 		State.Counters.Updates += 1;
 
-		Ok(Receipt { Key, Owner:Owner.clone(), Sequence })
+		Ok(Receipt { Key, Owner:Owner.clone(), Sequence, Created:false })
 	}
 
 	/// Removes a registered object when `Owner` is its owner.
@@ -644,6 +646,29 @@ impl<Value> Registry<Value> {
 	/// Returns how many objects the family currently owns.
 	pub fn Count_For_Family(&self, Family:&str) -> usize {
 		self.Lock().Entries.keys().filter(|Key| Key.Family == Family).count()
+	}
+
+	/// Returns the last issued registration instance sequence.
+	pub fn Sequence(&self) -> u64 { self.Lock().Next_Sequence }
+
+	/// Removes an object without an owner check; used by an owning state on
+	/// teardown. Returns the removed entry, if any.
+	pub fn Release(&self, Family:&str, ID:&str) -> Option<Entry<Value>> {
+		let mut Guard = self.Lock();
+
+		let State = &mut *Guard;
+
+		let Key = Key::New(Family, ID);
+
+		let Removed = State.Entries.remove(&Key)?;
+
+		if let Some(Handle) = &Removed.Dom_Handle {
+			State.Dom.remove(Handle);
+		}
+
+		State.Counters.Disposals += 1;
+
+		Some(Removed)
 	}
 
 	/// Returns a copy of the lifetime counters.

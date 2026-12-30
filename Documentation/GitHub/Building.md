@@ -674,9 +674,12 @@ updater step reads the product version from `Element/Mountain/tauri.conf.json`.
    (`GitHub Releases`, `S3`, a `CDN`) remains the release pipeline's step;
    [`Maintain`][Maintain] 💪🏻 performs no network upload.
 6. The in-app updater ([Air][Air] 🪁) reads the manifest, verifies the published
-   SHA-256 when present, and verifies the Ed25519 package signature against
+   SHA-256 when present, verifies the Ed25519 package signature against
    `LAND_UPDATE_PUBLIC_KEY` (a signed package fails closed when that key is
-   unset; an unsigned manifest skips signature verification).
+   unset), and always verifies the platform code signature through
+   `Common::Domain::PlatformSignature` (Windows Authenticode, macOS
+   Gatekeeper/pkgutil, or on Linux a detached `.asc`/`.sig`; a package with no
+   platform signature is refused).
 
 Updater cryptographic limits: `Maintain Script Updater` does not generate keys
 (`pnpm tauri signer generate` does) and does not verify signatures

@@ -115,7 +115,7 @@ fn Visit(
 			if Options
 				.Skip_Directory_Prefix
 				.iter()
-				.any(|Prefix| Name.starts_with(Prefix))
+				.any(|Prefix| Name.starts_with(*Prefix))
 			{
 				continue;
 			}
@@ -160,7 +160,7 @@ fn Visit(
 		}
 
 		if !Options.Suffixes.is_empty()
-			&& !Options.Suffixes.iter().any(|Suffix| Name.ends_with(Suffix))
+			&& !Options.Suffixes.iter().any(|Suffix| Name.ends_with(*Suffix))
 		{
 			continue;
 		}

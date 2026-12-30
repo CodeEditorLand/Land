@@ -4,8 +4,9 @@
 //!
 //! - `Key`: one stable object identity across every family: a contract family
 //!   slug (`status-item`, `scm-provider`, `command`, `webview`, `terminal`,
-//!   `test`, `debug`, `language-provider`) plus the object's stable id or
-//!   handle text. `Key::Text` renders the canonical `<Family>:<ID>` key.
+//!   `test`, `debug`, `language-provider`, `diagnostic`, `decoration`, `task`,
+//!   `comment`, `notebook`, `chat`) plus the object's stable id or handle text.
+//!   `Key::Text` renders the canonical `<Family>:<ID>` key.
 //! - `Owner`: the single owner string of an object (`extension:<id>`,
 //!   `stock:renderer`, `mountain:<subsystem>`, `core:<subsystem>`,
 //!   `test:<name>`). One object has exactly one owner.
@@ -15,7 +16,9 @@
 //!   refused with `Rejection::Duplicate` and counted); `Upsert` replaces the
 //!   value of the same owner and refuses a different owner; `Update` requires
 //!   the same owner; `Dispose` removes only for the owning owner;
-//!   `Dispose_Owner` removes every object of one owner. `Attach_Dom` associates
+//!   `Dispose_Owner` removes every object of one owner; `Release` removes one
+//!   object without an owner check for owning-state teardown. `Sequence`
+//!   returns the last issued registration instance sequence. `Attach_Dom` associates
 //!   one unique DOM handle with the object (a handle already owned by another
 //!   object is refused with `Rejection::Dom_Conflict`); `Audit_Dom` reports
 //!   observed DOM handles with no registered owner (orphans), registered DOM

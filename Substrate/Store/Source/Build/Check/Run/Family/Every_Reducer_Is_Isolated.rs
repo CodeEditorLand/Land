@@ -49,7 +49,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					continue;
 				}
 
-				if Patterns.iter().any(|Each| Line.contains(Each)) {
+				if Patterns.iter().any(|Each| Line.contains(*Each)) {
 					Out.push(One(
 						"Every_Reducer_Is_Isolated",
 						&format!("{}:{}", Relative, Index + 1),

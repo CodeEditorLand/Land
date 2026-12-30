@@ -39,6 +39,8 @@ pub mod Protocol;
 
 pub mod Surface;
 
+pub mod SurfaceDescriptor;
+
 pub mod ProvenanceLedger;
 
 pub mod ReactorConformanceCertificate;

@@ -8,8 +8,9 @@
 //! - Aggregation is deterministic: refusal wins over prompt, the first refusal
 //!   in requirement order is reported, and the first prompt is reported when
 //!   nothing refuses.
-//! - `Read_Manifest` projects `enabledApiProposals`, `capabilities.permissions`
-//!   and both workspace-support shapes without changing the manifest.
+//! - `Read_Manifest` projects `capabilities.permissions` and both
+//!   workspace-support shapes without changing the manifest; API proposal
+//!   declaration/grant decisions are owned by `Hosted::ExtensionCompatibility`.
 //! - `Evaluate` produces a `Hosted::Diagnostic` audit record with a stable
 //!   code, decision word, reason variant and requirement list.
 //!
@@ -21,8 +22,7 @@
 
 #[test]
 fn Allow_Requires_Every_Source() {
-	let Permissions =
-		vec![String::from("apiProposal:workspaceFolderLocations")];
+	let Permissions = vec![String::from("file.read")];
 
 	let Capabilities = [ProfileCapability { Name:"WebSocket", Value:"Mist" }];
 
@@ -51,7 +51,7 @@ fn Allow_Requires_Every_Source() {
 	};
 
 	let Requirements = [
-		Requirement::ManifestPermission("apiProposal:workspaceFolderLocations"),
+		Requirement::ManifestPermission("file.read"),
 		Requirement::ProfileCapability { Name:"WebSocket", Value:"Mist" },
 		Requirement::ProfileCapabilityEnabled("WebSocket"),
 		Requirement::WorkspaceTrust,
@@ -254,12 +254,12 @@ fn Signature_Trust_Requires_Trusted_Anchor() {
 }
 
 #[test]
-fn Manifest_Permissions_Project_Proposals_And_Capabilities() {
+fn Manifest_Permissions_Project_Capabilities_And_Proposals_Are_Compatibility_Owned() {
 	let Manifest = Manifest {
 		EnabledAPIProposals:vec![String::from("workspaceFolderLocations")],
 
 		Capabilities:Some(json!({
-			"permissions": ["file.read", "apiProposal:workspaceFolderLocations"],
+			"permissions": ["file.read", "workspace.write"],
 			"untrustedWorkspaces": {"description": "partial", "supported": "limited"},
 			"virtualWorkspaces": true
 		})),
@@ -272,14 +272,40 @@ fn Manifest_Permissions_Project_Proposals_And_Capabilities() {
 	assert_eq!(
 		Facts.Permissions,
 		vec![
-			String::from("apiProposal:workspaceFolderLocations"),
 			String::from("file.read"),
+			String::from("workspace.write"),
 		]
 	);
 
 	assert_eq!(Facts.UntrustedWorkspaces, WorkspaceSupport::Limited);
 
 	assert_eq!(Facts.VirtualWorkspaces, WorkspaceSupport::Supported);
+
+	let Declared = crate::ExtensionCompatibility::Declared_Proposals(&Manifest);
+
+	assert_eq!(Declared, vec![String::from("workspaceFolderLocations")]);
+
+	assert_eq!(
+		crate::ExtensionCompatibility::Evaluate_Proposals(
+			&Declared,
+			&[String::from("workspaceFolderLocations")],
+			&[String::from("workspaceFolderLocations")],
+		),
+		crate::ExtensionCompatibility::Compatibility::Compatible
+	);
+
+	assert_eq!(
+		crate::ExtensionCompatibility::Evaluate_Proposals(
+			&Declared,
+			&[],
+			&[String::from("workspaceFolderLocations")],
+		),
+		crate::ExtensionCompatibility::Compatibility::Refuse(
+			crate::ExtensionCompatibility::Refusal::ProposalNotGranted {
+				Proposal:String::from("workspaceFolderLocations"),
+			}
+		)
+	);
 
 	let Empty = Read_Manifest(&Manifest::default());
 
@@ -294,6 +320,7 @@ fn Manifest_Permissions_Project_Proposals_And_Capabilities() {
 fn Read_Manifest_Projects_Parsed_Manifest_And_Denies_Undeclared_Permission() {
 	let Source = json!({
 		"capabilities": {
+			"permissions": ["file.read"],
 			"untrustedWorkspaces": {"supported": "limited"},
 			"virtualWorkspaces": false
 		},
@@ -309,7 +336,7 @@ fn Read_Manifest_Projects_Parsed_Manifest_And_Denies_Undeclared_Permission() {
 
 	assert_eq!(
 		Facts.Permissions,
-		vec![String::from("apiProposal:workspaceFolderLocations")]
+		vec![String::from("file.read")]
 	);
 
 	assert_eq!(Facts.UntrustedWorkspaces, WorkspaceSupport::Limited);
@@ -319,23 +346,46 @@ fn Read_Manifest_Projects_Parsed_Manifest_And_Denies_Undeclared_Permission() {
 	let Policy =
 		Policy { ManifestPermissions:&Facts.Permissions, ..Default::default() };
 
-	assert!(Permits(
-		&[Requirement::ManifestPermission(
-			"apiProposal:workspaceFolderLocations"
-		)],
-		&Policy
-	));
+	assert!(Permits(&[Requirement::ManifestPermission("file.read")], &Policy));
 
 	assert_eq!(
 		Decide(
-			&[Requirement::ManifestPermission(
-				"apiProposal:chatParticipantPrivate"
-			)],
+			&[Requirement::ManifestPermission("workspace.write")],
 			&Policy
 		),
 		Decision::Deny(DenyReason::ManifestPermissionUndeclared {
-			Permission:String::from("apiProposal:chatParticipantPrivate"),
+			Permission:String::from("workspace.write"),
 		})
+	);
+
+	let Declared = crate::ExtensionCompatibility::Declared_Proposals(&Parsed);
+
+	assert_eq!(Declared, vec![String::from("workspaceFolderLocations")]);
+
+	assert_eq!(
+		crate::ExtensionCompatibility::Evaluate_Proposals(
+			&Declared,
+			&[],
+			&[String::from("workspaceFolderLocations")],
+		),
+		crate::ExtensionCompatibility::Compatibility::Refuse(
+			crate::ExtensionCompatibility::Refusal::ProposalNotGranted {
+				Proposal:String::from("workspaceFolderLocations"),
+			}
+		)
+	);
+
+	assert_eq!(
+		crate::ExtensionCompatibility::Evaluate_Proposals(
+			&Declared,
+			&[String::from("workspaceFolderLocations")],
+			&[String::from("chatParticipantPrivate")],
+		),
+		crate::ExtensionCompatibility::Compatibility::Refuse(
+			crate::ExtensionCompatibility::Refusal::ProposalNotDeclared {
+				Proposal:String::from("chatParticipantPrivate"),
+			}
+		)
 	);
 }
 

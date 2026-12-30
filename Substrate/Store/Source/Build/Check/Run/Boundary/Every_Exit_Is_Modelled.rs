@@ -30,7 +30,7 @@ const Patterns:[&str; 9] = [
 
 /// Whether one source line carries an exit-shaped call pattern.
 pub fn Is_Exit_Shaped(Line:&str) -> bool {
-	Patterns.iter().any(|Each| Line.contains(Each))
+	Patterns.iter().any(|Each| Line.contains(*Each))
 }
 
 /// Every exit-shaped call resolves to a Terminal row.

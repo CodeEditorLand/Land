@@ -266,7 +266,7 @@ fn Collect_Head(
 	}
 
 	for Entry in Tree.iter() {
-		let Some(Name) = Entry.name() else {
+		let Ok(Name) = Entry.name() else {
 			continue;
 		};
 

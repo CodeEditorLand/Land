@@ -484,7 +484,44 @@ static Surface_Columns:&[Column::Type] = &[
 	Column::Text("Tile"),
 ];
 
-static Declarations:[Declaration::Type; 17] = [
+static SurfaceDescriptor_Columns:&[Column::Type] = &[
+	Column::Text("Capability"),
+	Column::Text("Certificate"),
+	Column::Text("Codec"),
+	Column::Text("Direction"),
+	Column::Unsigned("Disabled"),
+	Column::Text("EffectPolicy"),
+	Column::Text("Event"),
+	Column::Text("Family"),
+	Column::Text("Guard"),
+	Column::Text("Handle"),
+	Column::Text("ID"),
+	Column::Text("Implementation"),
+	Column::Text("Key"),
+	Column::Text("Kind"),
+	Column::Text("Member"),
+	Column::Unsigned("MissingOrStub"),
+	Column::Text("Owner"),
+	Column::Text("Pattern"),
+	Column::Text("Provenance"),
+	Column::Text("ReplyPolicy"),
+	Column::Text("Request"),
+	Column::Text("Response"),
+	Column::Text("RowKind"),
+	Column::Text("SessionScope"),
+	Column::Text("Shape"),
+	Column::Text("Source"),
+	Column::Text("State"),
+	Column::Text("Stream"),
+	Column::Text("SupportScore"),
+	Column::Text("Tests"),
+	Column::Text("Tier"),
+	Column::Unsigned("Total"),
+	Column::Text("TypeSignature"),
+	Column::Text("Verification"),
+	Column::Unsigned("Weight"),
+];
+static Declarations:[Declaration::Type; 18] = [
 	Declaration::Type {
 		Kind:Kind::Enum::DecisionPolicy,
 
@@ -637,6 +674,15 @@ static Declarations:[Declaration::Type; 17] = [
 		Version:1,
 
 		Columns:Surface_Columns,
+	},
+	Declaration::Type {
+		Kind:Kind::Enum::SurfaceDescriptor,
+
+		Producer:"Maintain.Codegen.Transport",
+
+		Version:1,
+
+		Columns:SurfaceDescriptor_Columns,
 	},
 ];
 

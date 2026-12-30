@@ -47,6 +47,9 @@ pub struct Receipt {
 
 	/// Registration instance sequence.
 	pub Sequence:u64,
+
+	/// Whether this receipt created a new registration.
+	pub Created:bool,
 }
 
 /// Lifetime counters of one registry.

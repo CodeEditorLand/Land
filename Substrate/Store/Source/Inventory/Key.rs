@@ -62,16 +62,6 @@ Family! {
 pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 	let mut Out:Vec<Type> = Vec::new();
 
-	let mut Push = |Family:&str, ID:&str, Source:&str| {
-		Out.push(Type {
-			Family:Family.to_string(),
-
-			ID:ID.to_string(),
-
-			Source:Source.to_string(),
-		});
-	};
-
 	let mut Elements:BBTreeSet<String> = BBTreeSet::new();
 
 	for Each in crate::Contract::Capability::Read(Store)? {
@@ -148,6 +138,17 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 	for Rows in Family_Rows {
 		Out.extend(Rows);
 	}
+
+	let mut Push = |Family:&str, ID:&str, Source:&str| {
+		Out.push(Type {
+			Family:Family.to_string(),
+
+			ID:ID.to_string(),
+
+			Source:Source.to_string(),
+		});
+	};
+
 	for Each in crate::Projection::Subscription::Read(Store)? {
 		if Each.Consumer == "Cfg" {
 			Push("Flag", &Each.Detail, "Subscription");

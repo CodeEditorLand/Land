@@ -27,6 +27,8 @@
 //!   runtime scanner.
 //! - `Proposals_Of`, `Declared_Proposals`, `Proposal_Allowed` and
 //!   `Evaluate_Proposals` own API proposal declaration/grant/usage decisions;
+//!   this is the single owner of `enabledApiProposals` decisions (the
+//!   authorization evaluator evaluates declared manifest permissions only);
 //!   `Declared_Dependencies`, `Declared_Dependencies_Of`, `Declared_Pack`,
 //!   `Missing_Dependencies` and `Evaluate_Dependencies` own extension
 //!   dependency parsing and missing-dependency refusals.
@@ -1572,7 +1574,7 @@ pub fn Target_Platform_From_File_Name(Stem:&str) -> Option<String> {
 
 		if ["win32-", "linux-", "darwin-", "alpine-", "freebsd-", "web"]
 			.iter()
-			.any(|Prefix| Platform.starts_with(Prefix))
+			.any(|Prefix| Platform.starts_with(*Prefix))
 		{
 			return Some(Platform);
 		}

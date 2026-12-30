@@ -56,8 +56,14 @@ Family! {
 		/// Upstream source root relative to the Land root.
 		UpstreamRoot: String,
 
+		/// Upstream product version from `<root>/package.json`.
+		UpstreamVersion: String,
+
 		/// Upstream git HEAD when known.
 		UpstreamCommit: String,
+
+		/// SHA-256 tree digest of `<root>/src`.
+		UpstreamDigest: String,
 
 		/// Candidate files the scan read and parsed.
 		Scanned: usize,
@@ -115,7 +121,11 @@ pub fn Read_Manifest(
 		Upstream:Hosted::FactSnapshot::Upstream {
 			Root:Row.UpstreamRoot,
 
+			Version:Row.UpstreamVersion,
+
 			Commit:Row.UpstreamCommit,
+
+			Digest:Row.UpstreamDigest,
 
 			Scanned:Row.Scanned,
 
@@ -163,7 +173,11 @@ pub fn Write_Manifest(
 
 		UpstreamRoot:Manifest.Upstream.Root.clone(),
 
+		UpstreamVersion:Manifest.Upstream.Version.clone(),
+
 		UpstreamCommit:Manifest.Upstream.Commit.clone(),
+
+		UpstreamDigest:Manifest.Upstream.Digest.clone(),
 
 		Scanned:Manifest.Upstream.Scanned,
 

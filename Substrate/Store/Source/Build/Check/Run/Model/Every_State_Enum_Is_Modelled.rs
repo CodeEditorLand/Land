@@ -65,7 +65,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 						"Constants",
 					]
 					.iter()
-					.any(|Suffix| Name.ends_with(Suffix))
+					.any(|Suffix| Name.ends_with(*Suffix))
 					{
 						continue;
 					}

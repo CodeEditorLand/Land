@@ -1,14 +1,15 @@
 ```rust
-// # Surface::Environment: the derived Environment table
+// # Surface::Environment: the derived Environment snapshot data table
 //
 // ## Contract
 //
-// - `ALL` as `&[(&str, &str)]`, `Get(<Key>) -> Option<&'static str>`,
-//   `Resolve(<Key>) -> Option<String>` and `Tiers()` are derived from the
-//   resolved `.env.Land*` environment.
-// - `Resolve` reads the process environment first, then the generated table,
+// - `ALL` as `&[(&str, &str)]` is derived from the resolved `.env.Land*`
+//   environment and emitted into `OUT_DIR/EnvironmentSnapshot.rs`.
+// - `Get`, `Resolve`, `Expand` and `Tiers` are owned by
+//   `Hosted::Environment::Baked::Snapshot`, which the consuming crate binds to
+//   `ALL`; `Resolve` reads the process environment first, then the baked table,
 //   and expands `${Key}` / `$Key` references depth-guarded at 16.
-// - `MUST NOT` be edited by hand: `Build` regenerates the file from the
+// - `MUST NOT` be edited by hand: `Build` regenerates the table from the
 //   resolved `.env.Land*` files (mechanism: generated output).
 //
 // ## Limits
@@ -18,7 +19,7 @@
 // - Emits only discovered keys and the named `Tier*`, `Product*` and
 //   `Network*` rows.
 //
-```
+
 
 ---
 

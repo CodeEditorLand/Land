@@ -1944,6 +1944,72 @@ pub fn Rows() -> &'static [Row] {
 				| "llvm-config executable override for LLVM capability probes."
 				| ["Substrate/Hosted/Source/Environment/Toolchain/Table.rs"]
 		),
+		// --- Mountain build-profile and overlay keys (baked snapshot rows) ---
+		row!(
+			"Boot" | ReadBoot | "Mountain" | Boolean | "false" | Build | [] | "Boot switch for the Mountain boot path." | []
+		),
+		row!(
+			"HotReload" | ReadHotReload | "Mountain" | Boolean | "true" | Build | [] | "Hot reload switch for the Mountain development host." | []
+		),
+		row!(
+			"Inspect" | ReadInspect | "Mountain" | String | "1" | Build | [] | "Inspect mode value for the Mountain host." | []
+		),
+		row!(
+			"Install" | ReadInstall | "Mountain" | Boolean | "true" | Build | [] | "Install switch for the Mountain build profile." | []
+		),
+		row!(
+			"LiveReloadPort" | ReadLiveReloadPort | "Mountain" | Integer | "8129" | Build | [] | "Live reload port for the Mountain development host." | []
+		),
+		row!(
+			"NetworkCocoonPort" | ReadNetworkCocoonPort | "Mountain" | Integer | "50052" | Build | [] | "Cocoon network port for the Mountain host." | []
+		),
+		row!(
+			"NetworkMountainPort" | ReadNetworkMountainPort | "Mountain" | Integer | "50051" | Build | [] | "Mountain network port for the Mountain host." | []
+		),
+		row!(
+			"Pack" | ReadPack | "Mountain" | String | "" | Build | [] | "Pack selection for the Mountain build profile." | []
+		),
+		row!(
+			"ProductApplicationName" | ReadProductApplicationName | "Mountain" | String | "fiddee" | Build | [] | "Product application name baked into the Mountain build profile." | []
+		),
+		row!(
+			"ProductDataFolderName" | ReadProductDataFolderName | "Mountain" | String | ".fiddee" | Build | [] | "Product data folder name baked into the Mountain build profile." | []
+		),
+		row!(
+			"ProductEmbedderIdentifier" | ReadProductEmbedderIdentifier | "Mountain" | String | "fiddee-desktop" | Build | [] | "Product embedder identifier baked into the Mountain build profile." | []
+		),
+		row!(
+			"ProductNameLong" | ReadProductNameLong | "Mountain" | String | "FIDDEE" | Build | [] | "Long product display name baked into the Mountain build profile." | []
+		),
+		row!(
+			"ProductNameShort" | ReadProductNameShort | "Mountain" | String | "FIDDEE" | Build | [] | "Short product display name baked into the Mountain build profile." | []
+		),
+		row!(
+			"ProductServerApplicationName" | ReadProductServerApplicationName | "Mountain" | String | "fiddee-server" | Build | [] | "Server application name baked into the Mountain build profile." | []
+		),
+		row!(
+			"Record" | ReadRecord | "Mountain" | String | "0" | Build | [] | "Record switch value for the Mountain build profile." | []
+		),
+		row!(
+			"Require" | ReadRequire | "Mountain" | Integer | "20" | Build | [] | "Require version value for the Mountain build profile." | []
+		),
+		row!(
+			"TierShim" | ReadTierShim | "Mountain" | String | "None" | Build | [] | "Tier shim mode for the Mountain host." | []
+		),
+		row!(
+			"Watch" | ReadWatch | "Mountain" | Boolean | "true" | Build | [] | "Watch switch for the Mountain development host." | []
+		),
+		row!(
+			"LAND_VSCODE_SOURCE"
+				| ReadLandVSCodeSource
+				| "Rest"
+				| Path
+				| ""
+				| Build
+				| []
+				| "Upstream VS Code checkout root override for Rest fact derivation; empty uses the pinned Editor tree."
+				| ["Element/Rest/Configuration/Source/Fact/Upstream/Identity.rs"]
+		),
 	];
 
 	ROWS

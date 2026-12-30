@@ -7,8 +7,8 @@
 //!   `ConfigurationModel`, `FeatureGraph`, `KnowledgeDCEPlan`,
 //!   `KnowledgeDCEState`, `ContributionGraphReport`, `ProvenanceLedger` and
 //!   `IdentifierVocabulary`, `ContributionRegistry`, `ImplementationState`,
-//!   `ReactorConformanceCertificate`, `GenerationRegistry`, `Protocol` and
-//!   `Surface`.
+//!   `ReactorConformanceCertificate`, `GenerationRegistry`, `Protocol`,
+//!   `Surface` and `SurfaceDescriptor`.
 //! - `Name`, `Schema` and `Table` MUST map each variant to its stable label,
 //!   schema tag and redb table definition; `Schema` MUST render the tag from
 //!   the `Derived::Schema` registry, so the declared version and the metadata
@@ -88,6 +88,12 @@ pub enum Enum {
 	/// Native handler rows and summary rows) derived from the upstream VS Code
 	/// facts and the typed surface policy by `Maintain.Codegen.Surface`.
 	Surface,
+
+	/// Canonical `Common::Surface::Descriptor` rows (one per typed VS Code
+	/// surface member plus a measurement `Summary` row) derived by
+	/// `DeriveTransport::Transport::Project::SurfaceDescriptor` and emitted by
+	/// `Maintain.Codegen.Transport`.
+	SurfaceDescriptor,
 }
 
 impl Enum {
@@ -129,6 +135,8 @@ impl Enum {
 			Enum::Protocol => "Protocol",
 
 			Enum::Surface => "Surface",
+
+			Enum::SurfaceDescriptor => "SurfaceDescriptor",
 		}
 	}
 
@@ -210,12 +218,16 @@ impl Enum {
 			Enum::Surface => {
 				Tabular::Storage::Table::Derived::Surface::Const
 			},
+
+			Enum::SurfaceDescriptor => {
+				Tabular::Storage::Table::Derived::SurfaceDescriptor::Const
+			},
 		}
 	}
 }
 
 /// Every derived kind, in stable table order.
-pub fn All() -> [Enum; 17] {
+pub fn All() -> [Enum; 18] {
 	[
 		Enum::DecisionPolicy,
 		Enum::StateAuthority,
@@ -234,6 +246,7 @@ pub fn All() -> [Enum; 17] {
 		Enum::GenerationRegistry,
 		Enum::Protocol,
 		Enum::Surface,
+		Enum::SurfaceDescriptor,
 	]
 }
 

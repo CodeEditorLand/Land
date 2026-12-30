@@ -12,6 +12,9 @@
 //!   `EnvironmentRegistry/Reader.ts` generic read/write helpers and per-owner
 //!   modules) from `Registry::Rows()`.
 //! - `Typed`: generated Rust accessors; edit the registry row, never this file.
+//! - `Baked`: the one resolver for immutable build-baked environment snapshots
+//!   (`Snapshot::Get/Rows/Tiers/Resolve/Expand`); a consuming crate binds its
+//!   build-script-generated `ALL` rows with `Snapshot::New`.
 //! - `Toolchain`: the one typed toolchain descriptor, executable search,
 //!   capability probe and resolution owner; every override name is a `Registry`
 //!   row and every probe reads through `Read`.
@@ -33,6 +36,8 @@ pub mod Registry;
 pub mod Render;
 
 pub mod Typed;
+
+pub mod Baked;
 
 #[cfg(not(target_family = "wasm"))]
 pub mod Toolchain;

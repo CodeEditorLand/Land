@@ -649,12 +649,13 @@ resvg = { version = "0.51" }
 roxmltree = { version = "0.21" }
 
 # --- JavaScript and TypeScript toolchain -------------------------------------
-# First-party CSS uses only `stylesheet` parse/minify/print, `targets` and the
-# `visitor` trait/macro. The default `bundler`, `nodejs` and `sourcemap`
-# features are unused (no bundler module, no source maps, no serialization),
-# so disabling them drops dashmap, parcel_sourcemap and serde-content.
+# First-party CSS uses `stylesheet` parse/minify/print, `targets`, the
+# `visitor` trait/macro and the `bundler` module (Rest `Style::Bundle` bundles
+# `@import` closures). The default `nodejs` and `sourcemap` features stay off
+# unless the bundler pulls source-map support internally.
 lightningcss = { version = "1.0.0-alpha.72", default-features = false, features = [
-	"visitor"
+	"visitor",
+	"bundler"
 ] }
 oxc_allocator = { version = "0.163.0" }
 oxc_ast = { version = "0.163.0" }

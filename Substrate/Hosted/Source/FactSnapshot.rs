@@ -70,9 +70,17 @@ pub struct Upstream {
 	#[serde(default)]
 	pub Root:String,
 
+	/// Upstream product version from `<root>/package.json`; empty when unknown.
+	#[serde(default)]
+	pub Version:String,
+
 	/// Upstream git HEAD when known; empty when the source is not a checkout.
 	#[serde(default)]
 	pub Commit:String,
+
+	/// SHA-256 tree digest of `<root>/src`; empty when unknown.
+	#[serde(default)]
+	pub Digest:String,
 
 	/// Candidate files the scan read and parsed.
 	#[serde(default)]
@@ -339,38 +347,89 @@ impl Manifest {
 	pub fn Verify_Upstream(&self, Root:&Path) -> Vec<Problem> {
 		let mut Problems:Vec<Problem> = Vec::new();
 
-		if self.Upstream.Commit.is_empty() || self.Upstream.Root.is_empty() {
+		if self.Upstream.Root.is_empty() {
 			return Problems;
 		}
 
 		let Upstream = Root.join(&self.Upstream.Root);
 
-		match Command::new("git")
-			.arg("-C")
-			.arg(&Upstream)
-			.args(["rev-parse", "HEAD"])
-			.output()
-		{
-			Ok(Output) if Output.status.success() => {
-				let Current =
-					String::from_utf8_lossy(&Output.stdout).trim().to_string();
+		if !self.Upstream.Commit.is_empty() {
+			match Command::new("git")
+				.arg("-C")
+				.arg(&Upstream)
+				.args(["rev-parse", "HEAD"])
+				.output()
+			{
+				Ok(Output) if Output.status.success() => {
+					let Current =
+						String::from_utf8_lossy(&Output.stdout).trim().to_string();
 
-				if !Current.is_empty()
-					&& !Current.eq_ignore_ascii_case(&self.Upstream.Commit)
+					if !Current.is_empty()
+						&& !Current.eq_ignore_ascii_case(&self.Upstream.Commit)
+					{
+						Problems.push(Problem::New(
+							"upstream-commit",
+							format!(
+								"{}: manifest={} current={Current}",
+								self.Upstream.Root, self.Upstream.Commit
+							),
+						));
+					}
+				},
+
+				// Not a checkout or git is unavailable: per-row source hashes stay
+				// the authoritative check.
+				_ => {},
+			}
+		}
+
+		if !self.Upstream.Version.is_empty() {
+			let Package = Upstream.join("package.json");
+
+			if let Ok(Text) = std::fs::read_to_string(&Package) {
+				let Version = serde_json::from_str::<serde_json::Value>(&Text)
+					.ok()
+					.and_then(|Value| {
+						Value
+							.get("version")
+							.and_then(|Each| Each.as_str())
+							.map(str::to_string)
+					})
+					.unwrap_or_default();
+
+				if !Version.is_empty()
+					&& !Version.eq_ignore_ascii_case(&self.Upstream.Version)
 				{
 					Problems.push(Problem::New(
-						"upstream-commit",
+						"upstream-version",
 						format!(
-							"{}: manifest={} current={Current}",
-							self.Upstream.Root, self.Upstream.Commit
+							"{}: manifest={} current={Version}",
+							self.Upstream.Root, self.Upstream.Version
 						),
 					));
 				}
-			},
+			}
+		}
 
-			// Not a checkout or git is unavailable: per-row source hashes stay
-			// the authoritative check.
-			_ => {},
+		if !self.Upstream.Digest.is_empty() {
+			match crate::Digest::Tree::Directory(&Upstream.join("src")) {
+				Ok((Current, _Bytes)) => {
+					if !Current.eq_ignore_ascii_case(&self.Upstream.Digest) {
+						Problems.push(Problem::New(
+							"upstream-digest",
+							format!(
+								"{}: manifest={} current={Current}",
+								self.Upstream.Root, self.Upstream.Digest
+							),
+						));
+					}
+				},
+
+				Err(_) => Problems.push(Problem::New(
+					"upstream-missing",
+					format!("{}/src is missing", self.Upstream.Root),
+				)),
+			}
 		}
 
 		Problems
@@ -599,7 +658,69 @@ pub fn Check_Manifest(
 
 #[cfg(test)]
 mod Tests {
-	use super::Manifest;
+	use super::{Manifest, Upstream};
+
+	#[test]
+	fn upstream_version_and_digest_drift_are_reported() {
+		let Root = std::env::temp_dir().join(format!(
+			"land-hosted-fact-snapshot-upstream-{}",
+			std::process::id()
+		));
+
+		let _ = std::fs::remove_dir_all(&Root);
+
+		let Upstream_Dir = Root.join("Upstream");
+
+		std::fs::create_dir_all(Upstream_Dir.join("src")).expect("temp upstream");
+
+		std::fs::write(
+			Upstream_Dir.join("package.json"),
+			"{\"version\":\"1.80.0\"}",
+		)
+		.expect("package.json");
+
+		std::fs::write(Upstream_Dir.join("src/a.ts"), "export const A = 1;\n")
+			.expect("src file");
+
+		let (Digest, _Bytes) =
+			crate::Digest::Tree::Directory(&Upstream_Dir.join("src"))
+				.expect("src digest");
+
+		let mut Snapshot = Manifest::New("Rest Fact", "1");
+
+		Snapshot.Upstream = Upstream {
+			Root:String::from("Upstream"),
+
+			Version:String::from("1.80.0"),
+
+			Commit:String::new(),
+
+			Digest,
+
+			Scanned:0,
+
+			Skipped:0,
+		};
+
+		assert!(Snapshot.Verify_Upstream(&Root).is_empty());
+
+		std::fs::write(
+			Upstream_Dir.join("package.json"),
+			"{\"version\":\"1.81.0\"}",
+		)
+		.expect("package.json update");
+
+		std::fs::write(Upstream_Dir.join("src/a.ts"), "export const A = 2;\n")
+			.expect("src update");
+
+		let Problems = Snapshot.Verify_Upstream(&Root);
+
+		assert!(Problems.iter().any(|Each| Each.Code == "upstream-version"));
+
+		assert!(Problems.iter().any(|Each| Each.Code == "upstream-digest"));
+
+		let _ = std::fs::remove_dir_all(&Root);
+	}
 
 	#[test]
 	fn add_table_file_and_input_file_stream_large_files_equivalently() {
