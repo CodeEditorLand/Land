@@ -91,7 +91,7 @@ fn Fn() {
 
 	assert_eq!(
 		std::fs::read(&Text_Target).expect("text target"),
-		Text_Bytes
+		Text_Bytes,
 		"text bytes are copied verbatim across the chunk boundary"
 	);
 
