@@ -6,7 +6,7 @@ impl fmt::Display for super::RewriteFaultEnum {
 			Fault::Parse(Diagnostics) => {
 				let First = Diagnostics
 					.first()
-					.map(|Each| Each.Message.as_str())
+					.map(|Each| Each.Body.Message.as_str())
 					.unwrap_or("unknown parse error");
 
 				write!(
