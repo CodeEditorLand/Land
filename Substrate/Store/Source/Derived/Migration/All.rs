@@ -13,6 +13,8 @@
 //!
 //! - No implicit or generated steps; every step is authored with its transform.
 
+use crate::Derived::Kind;
+
 /// Re-encode one legacy derived row as canonical Container slot columns.
 fn Canonicalize(Each:&mut Row::DerivedRowType) -> Result<(), String> {
 	let Container = Each.Container();

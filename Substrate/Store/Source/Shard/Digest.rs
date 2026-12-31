@@ -45,10 +45,10 @@ pub(super) fn Members(
 		for Member in &Members {
 			let Digest = crate::Foundation::Family::Table_Digest::Fn(
 				Store,
-				Member.Name,
+				&Member.Name(),
 			)?;
 
-			Pairs.push((Member.Name.to_string(), Canonical(&Digest)));
+			Pairs.push((Member.Name().to_string(), Canonical(&Digest)));
 		}
 
 		Pairs

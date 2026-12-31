@@ -37,11 +37,11 @@ pub fn Fn(Store:&Path, Shard:super::Enum::StoreShardEnum) -> Result<bool, String
 			// itself.
 			let Digest = crate::Foundation::Family::Table_Digest::Fn(
 				Store,
-				Member.Name,
+				&Member.Name(),
 			)?;
 
 			Pairs.push((
-				Member.Name.to_string(),
+				Member.Name().to_string(),
 				super::Digest::Canonical(&Digest),
 			));
 		}

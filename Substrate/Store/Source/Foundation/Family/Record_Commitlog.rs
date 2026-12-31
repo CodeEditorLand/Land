@@ -61,14 +61,14 @@ pub(super) fn Fn(Write:&redb::WriteTransaction) -> Result<(), String> {
 		Schema_Bytes.as_slice(),
 	)))?;
 
+	let Digest_Key = format!("Metadata/commitlog/digest");
+
 	let Digest_Row = serde_json::json!({ "Digest": Table_Digest });
 
 	let Digest_Bytes = S!(Try(crate::Foundation::Metadata::Encode(
 		&Digest_Key,
 		&Digest_Row
 	)))?;
-
-	let Digest_Key = format!("Metadata/commitlog/digest");
 
 	S!(Try(Meta.insert(Digest_Key.as_str(), Digest_Bytes.as_slice())))?;
 

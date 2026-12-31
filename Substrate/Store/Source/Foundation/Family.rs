@@ -160,7 +160,7 @@ pub mod Read_Row;
 pub fn Table_Name(
 	Table:TableDefinition<'static, &'static str, &'static [u8]>,
 ) -> &'static str {
-	Table.name()
+	String::leak(Table.name().to_string())
 }
 
 /// Declare one record family: struct, key, defaults, validation, table

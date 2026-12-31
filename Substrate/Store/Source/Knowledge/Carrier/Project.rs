@@ -95,10 +95,6 @@ pub fn From_Derived(
 			})
 			.collect();
 
-		for Facet in &Facets {
-			Facets.push(ContainerFacet::Type { Facet:Facet.clone() });
-		}
-
 		let Channel = &Container_Row.Channel;
 
 		let Channel_Present = !Channel.ChannelID.is_empty()

@@ -248,7 +248,7 @@ pub fn Decode_Relation(Text:&str) -> Result<Carrier::Ontology::Relations::TypeRe
 		Position = End;
 	}
 	if Position != Bytes.len() { return Err(format!("alembic-relation: trailing bytes in `{Text}`")); }
-	let Relation = Carrier::RelationKind::DerivedKindEnum::From_Str(&Fields[2]).ok_or_else(|| format!("alembic-relation: unknown relation `{}`", Fields[2]))?;
+	let Relation = Carrier::RelationKind::Enum::From_Str(&Fields[2]).ok_or_else(|| format!("alembic-relation: unknown relation `{}`", Fields[2]))?;
 	let Role = Carrier::Ontology::TypeRole::Enum::From_Str(&Fields[4]).ok_or_else(|| format!("alembic-relation: unknown role `{}`", Fields[4]))?;
 	let Cardinality:u32 = Fields[5].parse().map_err(|_| format!("alembic-relation: invalid cardinality `{}`", Fields[5]))?;
 	let Required = match Fields[6].as_str() { "1" => true, "0" => false, Other => return Err(format!("alembic-relation: invalid required flag `{Other}`")) };

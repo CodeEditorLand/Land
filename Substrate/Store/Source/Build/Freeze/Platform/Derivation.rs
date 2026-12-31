@@ -462,11 +462,11 @@ impl DomainTrait for PlatformFreeze {
 	fn Encode(Output:&Self::Output) -> Option<Vec<u8>> {
 		let Value = serde_json::to_value(Output).ok()?;
 
-		Store::Foundation::Metadata::Encode("Derivation", &Value).ok()
+		crate::Foundation::Metadata::Encode("Derivation", &Value).ok()
 	}
 
 	fn Decode(Bytes:&[u8]) -> Option<Self::Output> {
-		let Value = Store::Foundation::Metadata::Decode(Bytes).ok()?;
+		let Value = crate::Foundation::Metadata::Decode(Bytes).ok()?;
 
 		serde_json::from_value::<Self::Output>(Value).ok()
 	}
