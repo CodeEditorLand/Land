@@ -2952,6 +2952,12 @@ pub mod IPC {
 	/// (`storage`).
 	pub const Storage_Update_Items:&str = "storage:updateItems";
 
+	/// Wire method `storage:compareAndSwap`.
+	///
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`storage`).
+	pub const Storage_Compare_And_Swap:&str = "storage:compareAndSwap";
+
 	// ---- tasks ----
 
 	/// Wire method `tasks:executeTask`.

@@ -15,17 +15,6 @@ packages:
     - "!**/Test/**"
     - "!**/tests/**"
 
-onlyBuiltDependencies:
-    - "@azure/msal-node-extensions"
-    - "@azure/msal-node-runtime"
-    - "@parcel/watcher"
-    - "@swc/core"
-    - "@vscode/native-watchdog"
-    - msgpackr-extract
-    - protobufjs
-    - sharp
-    - workerd
-
 # Deprecated `ignoredOptionalDependencies` replaced by `overrides` with
 # `:optional` and `"-"` (pnpm 13 no longer reads the old key).
 overrides:
@@ -97,6 +86,7 @@ allowBuilds:
     sharp: true
     utf-8-validate: true
     workerd: true
+    keytar: true
 
 minimumReleaseAgeExclude:
     - dompurify@3.5.2
