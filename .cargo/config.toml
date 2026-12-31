@@ -29,7 +29,7 @@ target-dir = "Target"
 rustdocflags = ["-Zunstable-options", "--enable-index-page"]
 # One bounded Cargo job for the single build child; a lane with headroom
 # overrides it per shell with CARGO_BUILD_JOBS / --jobs.
-jobs = 1
+jobs = 8
 
 [env]
 # Common / Mountain: pin the macOS deployment target for C dependencies.
