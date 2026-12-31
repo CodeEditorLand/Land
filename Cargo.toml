@@ -89,7 +89,6 @@ members = [
 	"Element/Maintain/CodegenReverse",
 	"Element/Maintain/CodegenServices",
 	"Element/Maintain/CodegenSkyBridgeAdapters",
-	"Element/Maintain/CodegenSurface",
 	"Element/Maintain/CodegenSync",
 	"Element/Maintain/CodegenTier",
 	"Element/Maintain/CodegenTransport",
@@ -229,7 +228,6 @@ CodegenProtocol = { path = "Element/Maintain/CodegenProtocol" }
 CodegenReverse = { path = "Element/Maintain/CodegenReverse" }
 CodegenServices = { path = "Element/Maintain/CodegenServices" }
 CodegenSkyBridgeAdapters = { path = "Element/Maintain/CodegenSkyBridgeAdapters" }
-CodegenSurface = { path = "Element/Maintain/CodegenSurface" }
 CodegenSync = { path = "Element/Maintain/CodegenSync" }
 CodegenTier = { path = "Element/Maintain/CodegenTier" }
 CodegenTransport = { path = "Element/Maintain/CodegenTransport" }

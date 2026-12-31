@@ -53,6 +53,8 @@ pub mod VSCodeDTS;
 
 pub mod VSCodeDTSSurface;
 
+pub mod VSCodeProcessModel;
+
 pub mod VSCodeProtocolAlias;
 
 pub mod VSCodeProtocolChannel;

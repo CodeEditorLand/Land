@@ -395,6 +395,8 @@ fn Kind_Tag(Kind:Kind::Enum) -> u8 {
 		Kind::Enum::Surface => 18,
 
 		Kind::Enum::SurfaceDescriptor => 19,
+
+		Kind::Enum::Process => 20,
 	}
 }
 
@@ -435,6 +437,8 @@ fn Kind_From_Tag(Tag:u8) -> Result<Kind::Enum, String> {
 		18 => Ok(Kind::Enum::Surface),
 
 		19 => Ok(Kind::Enum::SurfaceDescriptor),
+
+		20 => Ok(Kind::Enum::Process),
 
 		Other => Err(format!("derived row: unknown kind tag {Other}")),
 	}

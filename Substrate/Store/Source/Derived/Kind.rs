@@ -8,7 +8,7 @@
 //!   `KnowledgeDCEState`, `ContributionGraphReport`, `ProvenanceLedger` and
 //!   `IdentifierVocabulary`, `ContributionRegistry`, `ImplementationState`,
 //!   `ReactorConformanceCertificate`, `GenerationRegistry`, `Protocol`,
-//!   `Surface` and `SurfaceDescriptor`.
+//!   `Surface`, `SurfaceDescriptor` and `Process`.
 //! - `Name`, `Schema` and `Table` MUST map each variant to its stable label,
 //!   schema tag and redb table definition; `Schema` MUST render the tag from
 //!   the `Derived::Schema` registry, so the declared version and the metadata
@@ -94,6 +94,11 @@ pub enum Enum {
 	/// `DeriveTransport::Transport::Project::SurfaceDescriptor` and emitted by
 	/// `Maintain.Codegen.Transport`.
 	SurfaceDescriptor,
+
+	/// Canonical `Common::Surface::Schema::ProcessRow` rows derived by
+	/// `DeriveTransport::Transport::Project::Process` and emitted by
+	/// `Maintain.Codegen.Transport`.
+	Process,
 }
 
 impl Enum {
@@ -137,6 +142,8 @@ impl Enum {
 			Enum::Surface => "Surface",
 
 			Enum::SurfaceDescriptor => "SurfaceDescriptor",
+
+			Enum::Process => "Process",
 		}
 	}
 
@@ -222,12 +229,16 @@ impl Enum {
 			Enum::SurfaceDescriptor => {
 				Tabular::Storage::Table::Derived::SurfaceDescriptor::Const
 			},
+
+			Enum::Process => {
+				Tabular::Storage::Table::Derived::Process::Const
+			},
 		}
 	}
 }
 
 /// Every derived kind, in stable table order.
-pub fn All() -> [Enum; 18] {
+pub fn All() -> [Enum; 19] {
 	[
 		Enum::DecisionPolicy,
 		Enum::StateAuthority,
@@ -247,6 +258,7 @@ pub fn All() -> [Enum; 18] {
 		Enum::Protocol,
 		Enum::Surface,
 		Enum::SurfaceDescriptor,
+		Enum::Process,
 	]
 }
 

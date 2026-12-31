@@ -121,6 +121,7 @@ pub fn Fn() -> Vec<Tabular::Record::Descriptor::Struct> {
 		crate::Upstream::VSCodeAPI::Descriptor(),
 		crate::Upstream::VSCodeDTS::Descriptor(),
 		crate::Upstream::VSCodeDTSSurface::Descriptor(),
+		crate::Upstream::VSCodeProcessModel::Descriptor(),
 		crate::Upstream::VSCodeProtocolAlias::Descriptor(),
 		crate::Upstream::VSCodeProtocolChannel::Descriptor(),
 		crate::Upstream::VSCodeProtocolInventory::Descriptor(),

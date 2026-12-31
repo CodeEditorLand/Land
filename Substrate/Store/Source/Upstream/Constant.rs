@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Constant` rows MUST record one reflected string constant: `Name`,
-//!   `Value`, `Family` (the pointer file suffix) and `Origin`
-//!   (`<Relative>:<line>` of the declaring initializer).
+//! - `Constant` rows MUST record one reflected exported string constant:
+//!   `Name`, `Value`, `Family` (the declaring file's root-relative path) and
+//!   `Origin` (`<Relative>:<line>` of the declaring initializer).
 //! - The row key MUST be `Name@Family@Origin`: one symbol may be declared in
 //!   more than one upstream module and each declaration is its own row.
 //! - A row without a name, value, family or origin MUST be refused.
@@ -30,7 +30,7 @@ Family! {
 		/// The resolved string value.
 		Value: String,
 
-		/// The pointer's file suffix the constant comes from.
+		/// The declaring file's root-relative path.
 		Family: String,
 
 		/// The upstream origin: `<Relative>:<line>`.

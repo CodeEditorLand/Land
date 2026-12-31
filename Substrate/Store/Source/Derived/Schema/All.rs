@@ -526,7 +526,25 @@ static SurfaceDescriptor_Columns:&[Column::Type] = &[
 	Column::Text("Verification"),
 	Column::Unsigned("Weight"),
 ];
-static Declarations:[Declaration::Type; 18] = [
+static Process_Columns:&[Column::Type] = &[
+	Column::Text("Capabilities"),
+	Column::Text("Coverage"),
+	Column::Text("ID"),
+	Column::Text("Instances"),
+	Column::Text("Kind"),
+	Column::Text("Lifecycle"),
+	Column::Text("Name"),
+	Column::Text("Owner"),
+	Column::Text("Platform"),
+	Column::Text("Profile"),
+	Column::Text("Provenance"),
+	Column::Text("Status"),
+	Column::Text("SupportedSchemas"),
+	Column::Unsigned("SupportScore"),
+	Column::Text("Verification"),
+	Column::Unsigned("Weight"),
+];
+static Declarations:[Declaration::Type; 19] = [
 	Declaration::Type {
 		Kind:Kind::Enum::DecisionPolicy,
 
@@ -688,6 +706,15 @@ static Declarations:[Declaration::Type; 18] = [
 		Version:1,
 
 		Columns:SurfaceDescriptor_Columns,
+	},
+	Declaration::Type {
+		Kind:Kind::Enum::Process,
+
+		Producer:"Maintain.Codegen.Transport",
+
+		Version:1,
+
+		Columns:Process_Columns,
 	},
 ];
 
