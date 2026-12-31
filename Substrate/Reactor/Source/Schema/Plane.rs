@@ -13,7 +13,7 @@
 //! - A plane is provenance metadata; it does not imply routing, availability or
 //!   implementation ownership.
 
-/// The surface family a descriptor was compiled from.
+// The surface family a descriptor was compiled from.
 Carrier::Define_Closed_Enum!(Plane, VSCodeAPI, RendererMain, RendererExtHost, ExtHostRPC, Wind, Contribution, State, Unknown);
 
 impl Plane {

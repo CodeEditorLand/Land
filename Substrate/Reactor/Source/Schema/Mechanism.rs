@@ -13,7 +13,7 @@
 //! - A mechanism names where the surface is declared, not how it is routed or
 //!   which implementation serves it.
 
-/// How a descriptor's surface is declared or carried.
+// How a descriptor's surface is declared or carried.
 Carrier::Define_Closed_Enum!(Mechanism, VSCodeAPI, ChannelCall, ChannelEvent, ExtHostRPC, Command, Contribution, EffectClaim, Descriptor, Unknown);
 
 impl Mechanism {
