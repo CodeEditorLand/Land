@@ -52,11 +52,11 @@
 /// The stable code every unknown or unmapped error resolves to.
 pub const UNKNOWN_CODE:&str = "common.internal.unknown";
 
-/// Coarse error family used for routing, presentation and metrics.
+// Coarse error family used for routing, presentation and metrics.
 Carrier::Define_Closed_Enum!(Category, Labels = ["filesystem", "configuration", "argument", "feature", "state", "ipc", "access", "command", "provider", "test", "view", "external", "secret", "user-interface", "serialization", "transport", "rpc", "tauri", "internal"], Filesystem, Configuration, Argument, Feature, State, IPC, Access, Command, Provider, Test, View, External, Secret, UserInterface, Serialization, Transport, RPC, Tauri, Internal);
 
 
-/// Severity word shared with the diagnostic primitive (`Diagnostic::Severity`).
+// Severity word shared with the diagnostic primitive (`Diagnostic::Severity`).
 Carrier::Define_Closed_Enum!(Severity, Labels = ["debug", "info", "warn", "error"], Debug, Info, Warn, Error);
 
 
@@ -121,7 +121,7 @@ pub struct Entry {
 	pub RPC:&'static str,
 }
 
-/// Carrier subject Kind for one authored error-taxonomy row.
+// Carrier subject Kind for one authored error-taxonomy row.
 Carrier::Define_Container_Kind!(ErrorEntryKind, "ErrorEntry", Entry);
 /// Canonical Container row carrying one error-taxonomy entry as its Body.
 pub type ErrorEntryContainer = Carrier::Container<ErrorEntryKind>;
@@ -1754,7 +1754,7 @@ pub struct Failure {
 	pub Raw_Code:Option<String>,
 }
 
-/// Carrier subject Kind for one typed error-taxonomy failure row.
+// Carrier subject Kind for one typed error-taxonomy failure row.
 Carrier::Define_Container_Kind!(FailureKind, "Failure", Failure);
 /// Canonical Container row carrying one error-taxonomy failure as its Body.
 pub type FailureContainer = Carrier::Container<FailureKind>;

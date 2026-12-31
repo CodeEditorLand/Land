@@ -56,7 +56,7 @@ macro_rules! Define_Container_Kind {
 	};
 }
 
-/// Notice status taxonomy.
+// Notice status taxonomy.
 crate::Define_Closed_Module!(NoticeStatus, Default = Declared, Declared, Described, Owned, Implemented, Reachable, Verified, Disabled, Missing, Stub, FallbackOnly);
 impl NoticeStatus::Enum {
 		/// Portable lifecycle status score (0..=100); Disabled/Missing score 0, Stub 25, FallbackOnly 60.
@@ -118,11 +118,11 @@ pub type NoticeWire = WireFields;
 pub type NoticeShape = ShapeFields;
 /// Container subject kind parameter (compatibility marker trait).
 pub trait NoticeSubject {}
-/// Core channel subject kind: `Notice<ChannelSubject>` is one typed channel notice.
+// Core channel subject kind: `Notice<ChannelSubject>` is one typed channel notice.
 Define_Container_Kind!(ChannelSubject, "Channel", Channel);
 /// Channel notice alias: `Notice<ChannelSubject>`.
 pub type ChannelNotice = Notice<ChannelSubject>;
-/// Channel kind taxonomy.
+// Channel kind taxonomy.
 crate::Define_Closed_Module!(ChannelKind, Default = Channel, Channel, RequestResponse, Notification, Event, Stream, Command, WebviewMessage, ExternalProtocol, Local, WindIpc, MainThreadProtocol, ExtHostRpc, SkyEvent, Topic, Endpoint, Route, InProcess, Callback, Signal);
 /// Notice channel aliases: ChannelKind/ChannelID/Route/Table/Dispatch/Policy/Filter/Subscriber/Direction/Scope/Correlation/Sequence/Retention/Backpressure/Ack/Reply/Wire/Codec/Event/Message.
 pub type ChannelKindValue = ChannelKind::Enum;
@@ -251,7 +251,7 @@ impl Channel {
 	/// Projects the delivery service-transport part of this channel.
 	pub fn Delivery_Of(&self) -> NoticeChannelDelivery { NoticeChannelDelivery { Policy:self.Policy.clone(), Retention:self.Retention.clone(), Backpressure:self.Backpressure.clone(), Ack:self.Ack.clone(), Reply:self.Reply.clone(), Correlation:self.Correlation.clone(), Sequence:self.Sequence, Wire:self.Wire.clone(), Codec:self.Codec.clone(), Event:self.Event.clone(), Message:self.Message.clone() } }
 }
-/// Closed Notice facet catalog (25 facets).
+// Closed Notice facet catalog (25 facets).
 crate::Define_Closed_Module!(NoticeFacet, Default = Identity, Identity, Facets, Metadata, Lifecycle, Observation, Security, Version, Presentation, TestEvidence, Delivery, Process, Composition, Knowledge, Buffer, Compatibility, Performance, Localization, Environment, Session, Audit, Feature, Conflict, Diagnostics, Extension, IdentityAccess);
 impl NoticeFacet::Enum {
 		/// The universal relation linking a subject Container to this facet.
@@ -494,7 +494,7 @@ where
 	pub fn Measure_Text(&self) -> String { format!("container {}:{}", Subject::Name, self.NoticeID) }
 }
 
-/// Typed Facet container row kind (one generic facet row).
+// Typed Facet container row kind (one generic facet row).
 Define_Container_Kind!(FacetKind, "Facet", FacetRow::Struct);
 /// Typed Facet row alias: Facet = Container<FacetKind>.
 pub type Facet = Container<FacetKind>;
@@ -502,10 +502,10 @@ pub type Facet = Container<FacetKind>;
 pub type FacetCollection = Facets;
 
 /// Canonical generic typed Container row: `Row<Subject>` is the `Container<Subject>` instance.
-pub type Row<Subject: Kind> = Container<Subject>;
+pub type Row<Subject> = Container<Subject>;
 /// Canonical Item role alias: `Notice<Subject>` is the Container viewed as an Item of its parent.
-pub type Notice<Subject: Kind> = Container<Subject>;
+pub type Notice<Subject> = Container<Subject>;
 /// Canonical Item role alias: `Item<Subject>` is the Container viewed as an Item of its parent.
-pub type Item<Subject: Kind> = Container<Subject>;
+pub type Item<Subject> = Container<Subject>;
 
 use bbtree::unsync::BBTreeMap;

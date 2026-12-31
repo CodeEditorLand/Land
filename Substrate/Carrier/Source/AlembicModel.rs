@@ -38,7 +38,7 @@
 //! - Declaration, register view, projection and benchmark only; persistence lives in Store::Derived,
 //!   Maintain Validate/generation and human-readable docs are wired by the follow-up tasks.
 
-/// Closed alembic transformation family: how a touched file/type/flow is re-modeled.
+// Closed alembic transformation family: how a touched file/type/flow is re-modeled.
 crate::Define_Closed_Module!(AlembicTransformation, Default = ReModel, ReModel, Translate, Generalize, Consolidate, Deduplicate, Condense, Reuse, Generate, DeleteSuperseded, Project, Normalize, Split, Merge, Rename);
 impl AlembicTransformation::Enum {
 	/// Whether this transformation generalizes the source into a reusable canonical type/framework.

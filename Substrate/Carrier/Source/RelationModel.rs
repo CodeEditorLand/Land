@@ -19,7 +19,7 @@
 //! - Declaration and typed row construction only; resolution and acyclicity checks live in
 //!   `ContainerGraph` and the owning Elements.
 
-/// Closed relation family.
+// Closed relation family.
 crate::Define_Closed_Module!(RelationKind, Default = Owns, Owns, Derives, Encodes, Routes, Guards, Verifies, Projects, Implements, Contains, Migrates, Profiles, Versions, Measures, Hosts, Runs, Supports, PartOf, Provides, Requires, MapsTo, Generates, Checks, Resolves, RefersTo, Issues, Describes, StoredIn, Notifies, IsA, InstanceOf, DerivedFrom, EmanatesFrom, TransformsInto, DependsOn, EquivalentTo, Opposes, References);
 impl RelationKind::Enum {
 	/// Whether the relation is a containment relation (Contains or PartOf).

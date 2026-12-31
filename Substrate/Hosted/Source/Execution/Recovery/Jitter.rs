@@ -13,7 +13,7 @@
 //! - Deterministic pseudo-random fraction, not a CSPRNG; the seed only
 //!   de-synchronises retries of different operations or attempts.
 
-/// How much jitter to apply to a bounded backoff delay.
+// How much jitter to apply to a bounded backoff delay.
 Carrier::Define_Closed_Enum!(Jitter, Labels = ["none", "equal", "full"], None, Equal, Full);
 
 impl Jitter {

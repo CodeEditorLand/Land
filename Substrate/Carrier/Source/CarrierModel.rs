@@ -34,7 +34,7 @@ pub type PlaceholderID = String;
 /// Link reference identity.
 pub type LinkRef = String;
 
-/// Closed sort family indexing the carrier algebra.
+// Closed sort family indexing the carrier algebra.
 crate::Define_Closed_Module!(SortKind, Default = Schema, Schema, Value, Entity, Ref, Graph, Quantity, Operation, Effect, Process, Universe);
 impl SortKind::Enum {
 		/// Stratification level of this sort (Universe is the highest).
@@ -178,7 +178,7 @@ impl PartialEq for Atom {
 }
 impl Eq for Atom {}
 
-/// Closed entity-kind family of the Carrier<EntitySort> sum.
+// Closed entity-kind family of the Carrier<EntitySort> sum.
 crate::Define_Closed_Module!(EntityKind, Default = Container, Container, Link, Facet, Channel, Placeholder, Atom);
 
 /// Container reference: resolved identity, inline atom or pending placeholder.
@@ -500,5 +500,5 @@ impl From<Carrier<EntitySort>> for Entity {
 	fn from(Carrier:Carrier<EntitySort>) -> Self { Carrier.Value }
 }
 
-/// Closed node-kind family of the universal contract graph.
+// Closed node-kind family of the universal contract graph.
 crate::Define_Closed_Module!(NodeKind, Default = Type, Type, Value, Operation, State, Effect, Policy, Derivation, Gate, Measurement, Provenance, Version, Profile, SurfaceBoundary, Process);

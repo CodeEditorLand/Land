@@ -16,7 +16,7 @@
 //!
 //! - Declaration and state predicates only; resolution is performed by the owning Element.
 
-/// Closed placeholder state family.
+// Closed placeholder state family.
 crate::Define_Closed_Module!(PlaceholderState, Default = Reserved, Reserved, Planned, Missing, Stub, Unresolved, Deferred, FallbackOnly, Resolved);
 impl PlaceholderState::Enum {
 		/// Whether the hole is resolved.

@@ -24,17 +24,17 @@
 //! - In-memory typed rows and pure functions only; persistence lives in Store::Derived and
 //!   Maintain Validate/Gate wiring lives in Element/Maintain.
 
-mod CertificateRow;
-mod ConformanceRow;
+pub mod CertificateRow;
+pub mod ConformanceRow;
 mod Description;
 mod Descriptor;
 mod Digest;
-mod EquivalenceRow;
-mod EvidenceRow;
+pub mod EquivalenceRow;
+pub mod EvidenceRow;
 mod Operation;
-mod ParityRow;
+pub mod ParityRow;
 mod Projection;
-mod RealizationRow;
+pub mod RealizationRow;
 mod Register;
 mod Report;
 mod Root;

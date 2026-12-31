@@ -298,7 +298,7 @@ pub struct Finding {
 	pub Subject:Option<String>,
 }
 
-/// Carrier subject Kind for one derivation finding row.
+// Carrier subject Kind for one derivation finding row.
 Carrier::Define_Container_Kind!(FindingKind, "Finding", Finding);
 /// Canonical Container row carrying one derivation finding as its Body.
 pub type FindingContainer = Carrier::Container<FindingKind>;
@@ -373,7 +373,7 @@ pub struct Certificate {
 	pub Metadata:BBTreeMap<String, serde_json::Value>,
 }
 
-/// Carrier subject Kind for one derivation certificate row.
+// Carrier subject Kind for one derivation certificate row.
 Carrier::Define_Container_Kind!(CertificateKind, "Certificate", Certificate);
 /// Canonical Container row carrying one derivation certificate as its Body.
 pub type CertificateContainer = Carrier::Container<CertificateKind>;

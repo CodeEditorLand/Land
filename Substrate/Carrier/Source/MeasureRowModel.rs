@@ -24,7 +24,7 @@
 
 use crate::{ContainerBudget, ContainerCapacity, ContainerCost, ContainerCoverage, ContainerFulfillment, ContainerImpact, ContainerMeasurement, ContainerProgress, ContainerQuota, ContainerScoreRow};
 
-/// Closed refusal kinds of the Container measurement algebra.
+// Closed refusal kinds of the Container measurement algebra.
 crate::Define_Closed_Module!(ContainerMeasureErrorKind, Default = ZeroDenominator, ZeroDenominator, NumeratorExceedsDenominator, ImpactExceedsTotal, UsageExceedsAllowance, ZeroWeight, InvalidScore, InvalidPayload);
 /// One measurement law refusal with its typed kind and detail.
 #[derive(Debug, Clone, PartialEq, Eq)]

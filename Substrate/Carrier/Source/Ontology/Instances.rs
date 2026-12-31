@@ -19,6 +19,6 @@ pub use crate::Kind as TypeSchema;
 /// Canonical schema carrier payload row.
 pub use crate::SchemaFields::Struct as TypeSchemaRow;
 /// Canonical typed instance of one schema: a `Container<Subject>` row.
-pub type TypeInstance<Subject: TypeSchema = super::Descriptor::TypeDescriptorKind> = crate::Container<Subject>;
+pub type TypeInstance<Subject = super::Descriptor::TypeDescriptorKind> = crate::Container<Subject>;
 /// Canonical instance identity: the `TypeID` identity space.
 pub type TypeInstanceID = super::Identity::TypeID;

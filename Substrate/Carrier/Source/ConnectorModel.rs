@@ -15,7 +15,7 @@
 //! - Descriptor rows only; connector runtime behavior, boundaries and generators stay with their
 //!   owning Substrate and Maintain crates.
 
-/// Closed connector kind.
+// Closed connector kind.
 crate::Define_Closed_Module!(ConnectorKind, Default = Relation, Relation, Transport, Channel, Protocol, Projection, Generator, Validator, Resolver);
 /// Connector body fields: kind, source, target, protocol and boundary identity.
 pub mod ConnectorFields {
@@ -39,7 +39,7 @@ crate::Define_Container_Kind!(ConnectorSubject, "Connector", ConnectorFields::St
 /// Typed connector descriptor: `Connector = Container<ConnectorSubject>`.
 pub type Connector = crate::Container<ConnectorSubject>;
 
-/// Closed projection kind.
+// Closed projection kind.
 crate::Define_Closed_Module!(ProjectionKind, Default = Rust, Rust, TypeScript, DTO, Dispatch, Graph, Gate, Catalog, Documentation, Node, BuildArtifact, Test);
 /// Projection body fields: kind, source, target, generator and digest.
 pub mod ProjectionFields {

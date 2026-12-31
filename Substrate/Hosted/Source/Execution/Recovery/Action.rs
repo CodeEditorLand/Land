@@ -11,7 +11,7 @@
 //!
 //! - A label only; the policy row decides which action applies to a failure.
 
-/// The recovery action chosen for a failed operation.
+// The recovery action chosen for a failed operation.
 Carrier::Define_Closed_Enum!(Action, Labels = ["retry", "fallback", "degrade", "refuse", "report", "fatal"], Retry, Fallback, Degrade, Refuse, Report, Fatal);
 
 impl Action {

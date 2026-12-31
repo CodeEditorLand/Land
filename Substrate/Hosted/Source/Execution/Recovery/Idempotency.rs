@@ -16,7 +16,7 @@
 
 use super::Failure_Class;
 
-/// Whether replaying a failed operation can duplicate its effect.
+// Whether replaying a failed operation can duplicate its effect.
 Carrier::Define_Closed_Enum!(Idempotency, Labels = ["idempotent", "not-idempotent"], Idempotent, Not_Idempotent);
 
 impl Idempotency {

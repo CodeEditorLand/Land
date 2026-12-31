@@ -17,13 +17,13 @@
 //!
 //! - Declaration and projection only; manifest rows live in `Manifest`, validation in `Validation`.
 
-/// Closed declaration kind of one inventoried first-party type.
+// Closed declaration kind of one inventoried first-party type.
 crate::Define_Closed_Module!(DeclarationKind, Default = Struct, Struct, Enum, Trait, Alias, Interface, Class, Module);
 
-/// Closed provenance origin of one inventoried declaration.
+// Closed provenance origin of one inventoried declaration.
 crate::Define_Closed_Module!(DeclarationOrigin, Default = Authored, Authored, Generated, Test, External);
 
-/// Closed field change kind of one typed field transition.
+// Closed field change kind of one typed field transition.
 crate::Define_Closed_Module!(FieldChange, Default = Renamed, Renamed, Retyped, Replaced, Extracted, Merged, Added, Removed, Moved, AliasTarget);
 
 /// One typed field transition row: old field and new field with change kind and rationale.

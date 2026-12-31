@@ -114,7 +114,7 @@ impl ContainerRatio {
 	}
 }
 
-/// Closed Container dimension family.
+// Closed Container dimension family.
 crate::Define_Closed_Module!(ContainerDimension, Default = Count, Count, Weight, Coverage, Fulfillment, Impact, Progress, Capacity, Budget, Quota, Cost, Score, Rate, Span, Delta);
 impl ContainerDimension::Enum {
 		/// The single Container unit of this dimension.

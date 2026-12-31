@@ -11,7 +11,7 @@
 //!
 //! - Closed classification only; consumer updates live with each owning conversion task.
 
-/// Closed compatibility requirement for one inventoried type.
+// Closed compatibility requirement for one inventoried type.
 crate::Define_Closed_Module!(CompatibilityRequirement, Default = Unchanged, Unchanged, CanonicalAlias, RenamePropagate, RegenerateProjection, DeleteSuperseded, PreserveExternal);
 
 impl CompatibilityRequirement::Enum {

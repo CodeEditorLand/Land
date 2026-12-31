@@ -21,7 +21,7 @@
 //! - A classification only; budgets, idempotency and the chosen action belong
 //!   to `Policy` and `Decide`.
 
-/// How a failed operation may be recovered.
+// How a failed operation may be recovered.
 Carrier::Define_Closed_Enum!(Failure_Class, Labels = ["not-committed", "transient", "timeout", "overloaded", "cancelled", "permanent", "internal"], Not_Committed, Transient, Timeout, Overloaded, Cancelled, Permanent, Internal);
 
 impl Failure_Class {

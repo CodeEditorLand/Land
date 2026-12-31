@@ -11,7 +11,7 @@
 //!
 //! - A label only; it carries no value or detail.
 
-/// The unit category of an [`Outcome`](super::Outcome).
+// The unit category of an [`Outcome`](super::Outcome).
 Carrier::Define_Closed_Enum!(OutcomeKind, Labels = ["delivered", "queued", "degraded", "skipped", "dropped", "failed"], Delivered, Queued, Degraded, Skipped, Dropped, Failed);
 
 impl OutcomeKind {

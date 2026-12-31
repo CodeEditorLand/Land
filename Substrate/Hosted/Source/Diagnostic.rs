@@ -250,7 +250,7 @@ pub struct Record {
 	pub Fields:Vec<(String, String)>,
 }
 
-/// Carrier subject Kind for one normalized diagnostic event row.
+// Carrier subject Kind for one normalized diagnostic event row.
 Carrier::Define_Container_Kind!(DiagnosticKind, "Diagnostic", Record);
 /// Canonical Container row carrying one diagnostic record as its Body.
 pub type DiagnosticContainer = Carrier::Container<DiagnosticKind>;

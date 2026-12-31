@@ -10,7 +10,7 @@
 //! - A class-level policy property; the per-failure decision belongs to
 //!   `Failure_Class` and `Decide`.
 
-/// Whether an operation class permits automatic retries at all.
+// Whether an operation class permits automatic retries at all.
 Carrier::Define_Closed_Enum!(Retryability, Labels = ["retryable", "permanent"], Retryable, Permanent);
 
 impl Retryability {

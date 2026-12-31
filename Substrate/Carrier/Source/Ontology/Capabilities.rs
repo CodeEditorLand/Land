@@ -15,7 +15,7 @@
 //!
 //! - Classification metadata only; capability enforcement belongs to owning gates/validators.
 
-/// Closed capability family: what a type can do in the Container/Notice algebra.
+// Closed capability family: what a type can do in the Container/Notice algebra.
 crate::Define_Closed_Module!(Capability, Default = Contain, Contain, Store, Organize, Notify, Announce, Transform, Separate, Generate, Observe, Reference);
 
 /// Typed role/capability profile carried by descriptors and `UniversalType`.

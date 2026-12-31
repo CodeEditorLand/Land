@@ -414,7 +414,7 @@ pub struct Record {
 	pub Success:bool,
 }
 
-/// Carrier subject Kind for one stage telemetry record row.
+// Carrier subject Kind for one stage telemetry record row.
 Carrier::Define_Container_Kind!(StageRecordKind, "StageRecord", Record);
 /// Canonical Container row carrying one stage telemetry record as its Body.
 pub type StageRecordContainer = Carrier::Container<StageRecordKind>;

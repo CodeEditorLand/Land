@@ -10,7 +10,7 @@
 //!
 //! - Closed classification only; no state machine or persistence lives here.
 
-/// Closed migration lifecycle status for one inventoried type.
+// Closed migration lifecycle status for one inventoried type.
 crate::Define_Closed_Module!(MigrationStatus, Default = Unclassified, Unclassified, Reviewed, Mapped, Migrated, Deprecated, Removed);
 
 impl MigrationStatus::Enum {

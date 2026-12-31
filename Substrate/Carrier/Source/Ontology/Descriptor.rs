@@ -20,7 +20,7 @@
 //! - Classification metadata only; registry/graph views live in `Registry`, validation in
 //!   `Validation`, migration classification in the migration manifest.
 
-/// Closed core slot family: the type-level positions a `Kind` binds and a `Container` carries.
+// Closed core slot family: the type-level positions a `Kind` binds and a `Container` carries.
 crate::Define_Closed_Module!(Slot, Default = Identity, Identity, Body, Status, Authority, Rule, Origin, Measure, Context, Channel, Link, Ability, View, Store, Layout, Wire, Shape, Facets, Name, Field, Relation, Member);
 
 /// One typed field of a `TypeDescriptor`: name, referenced type, role, requirement and facet.

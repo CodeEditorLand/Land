@@ -22,16 +22,16 @@
 //! - Closed classification only; descriptor rows and registry/graph views live in
 //!   `Descriptor`/`Registry`; migration classification lives with the migration manifest.
 
-/// Closed meta-type family: the top-level semantic domain of one type descriptor.
+// Closed meta-type family: the top-level semantic domain of one type descriptor.
 crate::Define_Closed_Module!(MetaType, Default = Entity, Entity, Process, State, Event, Relation, Property, Structure, Function, Constraint, Modality, Information, Semantic, Cognitive, Transformation, Emanation, Severance);
 
-/// Closed type family: the canonical grouping of a type descriptor.
+// Closed type family: the canonical grouping of a type descriptor.
 crate::Define_Closed_Module!(TypeFamily, Default = Entity, Entity, Process, State, Event, Relation, Property, Structure, Function, Constraint, Modality, Information, Semantic, Cognitive, Transformation, Emanation, Severance);
 
-/// Closed type category: the concrete classification of one type descriptor.
+// Closed type category: the concrete classification of one type descriptor.
 crate::Define_Closed_Module!(TypeCategory, Default = Entity, Entity, Process, State, Event, Relation, Property, Structure, Function, Constraint, Modality, Information, Semantic, Cognitive, Transformation, Emanation, Severance, Container, Collection, Group, Aggregate, Composite, Namespace, Repository, Registry, Environment, Scope, Context, Domain, Enclosure, Storage, Partition, BoundaryContainer, Notice, Notification, Announcement, Alert, Warning, Advisory, Message, Bulletin, Declaration, Disclosure, Statement, Report, Reminder, Signal, InformationNotice, SystemNotice, StatusNotice, LegalNotice, Link, Facet, Channel, Placeholder, Atom, Field, Slot, Schema, Instance, Graph, Universal, System, SystemDescriptor, Realization, Projection, FixedPoint, Certificate, Evidence, Equivalence, Parity, Conformance);
 
-/// Closed type role: what a type plays in the Container/Notice algebra.
+// Closed type role: what a type plays in the Container/Notice algebra.
 crate::Define_Closed_Module!(TypeRole, Default = Subject, Container, Contained, Origin, Manifestation, Observer, Communicator, Recipient, Actor, Subject);
 
 /// Closed-family projections: meta-type/family/category mappings and role predicates (stay next to the family per Define_Closed_Module! contract).
