@@ -69,9 +69,10 @@ pub mod SourceMap {
 }
 
 /// Raw `lightningcss` items: `stylesheet`, `rules`, `targets`, `visitor`,
-/// the `visit_types!` macro and the rest of its crate root.
+/// the `visit_types!` macro, the `bundler` module and the rest of its crate root.
 pub mod CSS {
 	pub use lightningcss::*;
+	pub mod bundler;
 }
 
 /// Raw tsrs items used by typecheck, NLS and build-time script consumers.
