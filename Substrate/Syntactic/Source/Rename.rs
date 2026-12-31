@@ -98,7 +98,7 @@ fn Resolve_Row<'a>(Rows: &'a [Row], Old: &str, Module: &str, Scope: &[String]) -
 		if Each.OldName != Old { continue; }
 		if Module_Matches(&Each.Module, &[Module.to_string()]) && Module_Ends_With(&Each.Module, Scope) { Hits.push(Each); }
 	}
-	let Mut Canon: Vec<&str> = Hits.iter().map(|Each| Each.CanonicalName.as_str()).collect();
+	let mut Canon: Vec<&str> = Hits.iter().map(|Each| Each.CanonicalName.as_str()).collect();
 	Canon.sort_unstable();
 	Canon.dedup();
 	match Canon.len() {
@@ -147,7 +147,7 @@ fn Rust_Row_For_Declaration<'a>(Rows: &'a [Row], Path: &str, Name: &str, Scope: 
 		if Each.OldName != Name || !Same_File(Each, Path) { continue; }
 		if Module_Ends_With(&Each.Module, Scope) { Hits.push(Each); }
 	}
-	let Mut Canon: Vec<&str> = Hits.iter().map(|Each| Each.CanonicalName.as_str()).collect();
+	let mut Canon: Vec<&str> = Hits.iter().map(|Each| Each.CanonicalName.as_str()).collect();
 	Canon.sort_unstable();
 	Canon.dedup();
 	match Canon.len() {

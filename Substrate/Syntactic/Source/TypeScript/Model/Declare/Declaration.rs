@@ -7,7 +7,7 @@
 //! - A declaration without a stated name MUST be refused (`Validate_Declaration`).
 
 /// Typed body of one parsed declaration Container row.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Body {
 	/// The declared name.
 	pub Name:String,

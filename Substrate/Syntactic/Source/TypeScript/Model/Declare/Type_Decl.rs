@@ -12,7 +12,7 @@
 //!   declaration row to each interface member row.
 
 /// Typed body of one typed type declaration Container row.
-#[derive(Debug, Clone, PartialEq, Default)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct Body {
 	/// The declared name.
 	pub Name:String,

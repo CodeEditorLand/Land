@@ -7,7 +7,7 @@
 //! - A member without a stated name MUST be refused (`Validate_Type_Member`).
 
 /// Typed body of one typed interface member Container row.
-#[derive(Debug, Clone, PartialEq, Eq, Default)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Body {
 	/// The member key.
 	pub Name:String,

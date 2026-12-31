@@ -108,8 +108,8 @@ impl<'a> VisitMut<'a> for Binder<'a> {
 					Err(Diagnostics) => {
 						let Messages:Vec<String> = Diagnostics
 							.into_iter()
-							.map(|Each| Each.Message)
-							.collect();
+							.map(|Each| Each.Body.Message)
+															.collect();
 
 						self.Error = Some(format!(
 							"value for `{Name}` is not a JavaScript expression: {}",

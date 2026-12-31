@@ -6,8 +6,8 @@ impl fmt::Display for super::EmitFaultEnum {
 			Fault::Parse(Diagnostics) => {
 				let First = Diagnostics
 					.first()
-					.map(|Each| Each.Message.as_str())
-					.unwrap_or("unknown parse error");
+					.map(|Each| Each.Body.Message.as_str())
+												.unwrap_or("unknown parse error");
 
 				write!(Form, "emitted expression does not parse: {First}")
 			},
