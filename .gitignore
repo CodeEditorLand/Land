@@ -89,3 +89,5 @@ Target-debugrepl-gates/CACHEDIR.TAG
 *.node
 .notes/
 .inspections/
+
+target-validate/
