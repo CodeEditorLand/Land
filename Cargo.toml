@@ -319,6 +319,7 @@ VerificationMatrix = { path = "Element/Maintain/VerificationMatrix" }
 Verify = { path = "Element/Maintain/Verify" }
 Viewer = { path = "Element/Maintain/Viewer" }
 Vine = { path = "Element/Vine" }
+Grove = { package = "Grove", path = "Element/Grove", features = ["grpc", "wasm"] }
 Watch = { path = "Element/Maintain/Watch" }
 WorkspaceTopology = { path = "Element/Maintain/WorkspaceTopology" }
 
