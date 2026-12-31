@@ -727,7 +727,10 @@ fn Layout_And_DenseView_Edge_Cases() {
 	assert_eq!(Overflow.Index(&[1, 1]), Err(ProjectError::ArithmeticOverflow));
 
 	assert_eq!(
-		Layout::RowMajor(vec![2, 2]).Permute_Axes(&[0]).err(),
+		Layout::RowMajor(vec![2, 2])
+			.expect("row-major layout")
+			.Permute_Axes(&[0])
+			.err(),
 		Some(ProjectError::InvalidKey)
 	);
 }
