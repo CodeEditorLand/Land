@@ -131,7 +131,7 @@ impl Canonical::sealed::Sealed for IdentityIdentity {}
 
 impl Canonical::Value for IdentityIdentity {}
 
-/// Carrier subject Kind for the build identity record.
+// Carrier subject Kind for the build identity record.
 Carrier::Define_Container_Kind!(IdentityKind, "Identity", IdentityIdentity);
 /// Canonical Container row carrying one build identity record as its Body.
 pub type IdentityContainer = Carrier::Container<IdentityKind>;
