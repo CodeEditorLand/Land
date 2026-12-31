@@ -19,6 +19,8 @@
 //! this struct is the single carrier of that enum.
 
 /// The root parser: the program name and its one optional verb.
+pub type Struct = CLIRootRow;
+
 #[derive(Parser, Debug, Clone)]
 #[command(
 	name = "store",
