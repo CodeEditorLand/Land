@@ -29,5 +29,5 @@ impl Provider {
 	}
 }
 
-use super::Struct as Provider;
-use crate::Material::Provider::Qualification::Struct as Qualification;
+use super::ProviderProvider as Provider;
+use crate::Material::Provider::Qualification::ProviderQualification as Qualification;

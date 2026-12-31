@@ -270,7 +270,7 @@ pub fn Persistent() -> Option<crate::Cache::Manager::Manager> {
 		}
 	}
 
-	let Policy = crate::Cache::Policy::Struct::Persistent()
+	let Policy = crate::Cache::Policy::CachePolicyRow::Persistent()
 		.With_Limits(crate::Cache::Layout::Limits(crate::Cache::Layout::Kind::Scan));
 
 	let Manager = crate::Cache::Manager::Manager::New(Root.as_path(), Policy);

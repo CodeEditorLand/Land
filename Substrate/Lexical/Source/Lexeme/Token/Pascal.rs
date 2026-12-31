@@ -6,7 +6,7 @@
 
 /// Splits on `-`/`_` and capitalises each part with canonical acronym casing.
 pub fn Fn(Text:&str) -> String {
-	let mut Out = Hosted::Text::Builder::Struct::New();
+	let mut Out = Hosted::Text::Builder::TextBuilderRow::New();
 
 	for Part in Text.split(['-', '_']) {
 		let Capitalised = Capitalise(Part);

@@ -11,7 +11,7 @@
 //! - A plain input record; `State::Replay::Fn` owns the derivation.
 
 /// One document step as the event stream reports it.
-pub struct Struct {
+pub struct StateStepRow {
 	/// The version the step lands on.
 	pub VersionTo:i64,
 

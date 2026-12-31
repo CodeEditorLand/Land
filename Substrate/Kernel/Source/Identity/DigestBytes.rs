@@ -9,6 +9,6 @@
 //! - Hashes the bytes as given.
 
 /// SHA-256 of raw bytes as lowercase hex.
-pub fn Fn(Bytes:&[u8]) -> super::Digest::Type {
+pub fn Fn(Bytes:&[u8]) -> super::Digest::IdentityDigest {
 	Hosted::Digest::Bytes::Fn(Bytes)
 }

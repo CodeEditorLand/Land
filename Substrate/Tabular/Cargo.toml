@@ -26,6 +26,7 @@ default = []
 
 [dependencies]
 # --- Workspace crates ---
+Carrier = { workspace = true }
 Console = { workspace = true }
 Hosted = { workspace = true }
 Kernel = { workspace = true }
@@ -45,6 +46,10 @@ TestSupport = { workspace = true }
 [[test]]
 name = "Address"
 path = "Test/Address.rs"
+
+[[test]]
+name = "Codec"
+path = "Test/Codec.rs"
 
 [[test]]
 name = "Descriptor"
@@ -73,7 +78,3 @@ path = "Test/Select.rs"
 [[test]]
 name = "Table"
 path = "Test/Table.rs"
-
-[[test]]
-name = "Template"
-path = "Test/Template.rs"

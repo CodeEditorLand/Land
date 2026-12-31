@@ -2,7 +2,7 @@
 
 /// A deterministic set of cfg names with optional values.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct Struct {
+pub struct CfgCfg {
 	/// Names mapped to an optional value (`None` means the flag is set bare).
 	pub Flags:BBTreeMap<String, Option<String>>,
 }

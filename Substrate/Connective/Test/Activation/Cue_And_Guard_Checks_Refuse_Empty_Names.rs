@@ -2,15 +2,15 @@
 
 #[test]
 fn Fn() {
-	assert!(Cue::Struct::New("", Machine::Enum::Build).Check().is_err());
+	assert!(Cue::ActivationCue::New("", Machine::ActivationMachine::Build).Check().is_err());
 
 	assert!(
-		Cue::Struct::New("build.cell", Machine::Enum::Build).Check().is_ok()
+		Cue::ActivationCue::New("build.cell", Machine::ActivationMachine::Build).Check().is_ok()
 	);
 
-	assert!(Guard::Struct::New("", true).Check().is_err());
+	assert!(Guard::ActivationGuard::New("", true).Check().is_err());
 
-	assert!(Guard::Struct::New("allowed", true).Check().is_ok());
+	assert!(Guard::ActivationGuard::New("allowed", true).Check().is_ok());
 }
 
 use Operational::Activation::{

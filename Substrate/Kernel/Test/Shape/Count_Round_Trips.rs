@@ -13,4 +13,4 @@ fn Fn() {
 	assert_eq!(Shape::Many(9).Count(), 9);
 }
 
-use Kernel::Shape::Enum as Shape;
+use Kernel::Shape::KernelShapeEnum as Shape;

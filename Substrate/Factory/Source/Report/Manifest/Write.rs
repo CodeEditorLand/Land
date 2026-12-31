@@ -9,7 +9,7 @@
 //!
 //! - Writes the rendered `Text` only.
 
-impl Struct {
+impl ReportManifest {
 	/// Write the manifest to a file, creating parent directories.
 	pub fn Write(&self, Path:&std::path::Path) -> Result<(), String> {
 		if let Some(Parent) = Path.parent() {
@@ -23,4 +23,4 @@ impl Struct {
 	}
 }
 
-use super::Struct;
+use super::ReportManifest;

@@ -4,8 +4,8 @@
 //!
 //! - `Provider::Trait` for `Struct` with every method left at its default.
 
-impl Provider::Trait for Struct {}
+impl Provider::ProviderProvider for SupportDefaults {}
 
 use Factory::Provider::Provider;
 
-use super::Struct;
+use super::SupportDefaults;

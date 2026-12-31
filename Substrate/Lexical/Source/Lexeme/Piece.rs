@@ -22,7 +22,7 @@ pub mod Tree;
 
 /// One node of a token tree.
 #[derive(Debug, Clone)]
-pub enum Enum {
+pub enum LexemePiece {
 	/// A leaf token.
 	Leaf(Leaf),
 
@@ -42,6 +42,6 @@ use proc_macro2::{
 };
 
 use crate::Lexeme::Piece::{
-	Token::Leaf::Struct as Leaf,
-	Tree::Group::Struct as Group,
+	Token::Leaf::TokenLeaf as Leaf,
+	Tree::Group::TreeGroup as Group,
 };

@@ -22,7 +22,7 @@ pub fn Fn(
 
 	Comments:&[(usize, usize)],
 
-	mut Containers:Vec<super::Container::Struct>,
+	mut Containers:Vec<super::Object_Literal::KeysObject_Literal>,
 ) -> String {
 	for Each in &mut Containers {
 		Attach_Comments::Fn(Source, Comments, &mut Each.Entries);

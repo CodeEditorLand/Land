@@ -12,9 +12,9 @@
 
 /// The database path of one source-group shard.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::Struct,
+	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
-	Shard:super::Enum,
+	Shard:super::FactScanShard,
 ) -> std::path::PathBuf {
 	super::Directory::Fn(Configuration, Shard)
 		.join(super::super::Path::Database_File)

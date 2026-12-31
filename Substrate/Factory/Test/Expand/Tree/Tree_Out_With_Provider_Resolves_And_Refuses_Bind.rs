@@ -54,7 +54,7 @@ use std::fs;
 use Factory::Tree;
 
 use crate::Support::{
-	Flags::Struct as Flags,
+	Flags::SupportFlags as Flags,
 	Has::Fn as Has,
 	TempRoot::Fn as Temp_Root,
 };

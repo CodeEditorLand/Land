@@ -1,6 +1,6 @@
 //! # Tabular::Test::JSON::Support::Failing::ImplSerialize
 
-impl serde::Serialize for super::Struct {
+impl serde::Serialize for super::SupportFailing {
 	fn serialize<S:serde::Serializer>(&self, _:S) -> Result<S::Ok, S::Error> {
 		Err(serde::ser::Error::custom("cannot render"))
 	}

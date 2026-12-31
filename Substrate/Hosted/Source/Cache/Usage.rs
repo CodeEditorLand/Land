@@ -21,7 +21,7 @@ use std::path::Path;
 
 /// Measured on-disk usage of one cache root.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
-pub struct Struct {
+pub struct CacheUsageRow {
 	pub Entries:u64,
 
 	pub Entry_Bytes:u64,
@@ -47,7 +47,7 @@ pub struct Struct {
 	pub Total_Bytes:u64,
 }
 
-impl Struct {
+impl CacheUsageRow {
 	/// Render one tab-free `key=value` diagnostic line.
 	pub fn Line(&self) -> String {
 		format!(
@@ -69,8 +69,8 @@ impl Struct {
 }
 
 /// Measure the on-disk usage of one cache root.
-pub fn Scan(Root:&Path) -> Struct {
-	let mut Out = Struct::default();
+pub fn Scan(Root:&Path) -> CacheUsageRow {
+	let mut Out = CacheUsageRow::default();
 
 	let Ok(Entries) = std::fs::read_dir(Root) else {
 		return Out;

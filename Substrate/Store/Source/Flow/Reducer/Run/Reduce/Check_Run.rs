@@ -32,7 +32,7 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 	let Seq =
 		crate::Flow::Reduction::Append::Fn(Store, "Check::Run", &Digest, &[])?;
 
-	let mut Out = Hosted::Text::Builder::Struct::New();
+	let mut Out = Hosted::Text::Builder::TextBuilderRow::New();
 
 	Out.Text(&format!(
 		"reduce Check::Run -> {} diagnostic(s), reduction {:?}",

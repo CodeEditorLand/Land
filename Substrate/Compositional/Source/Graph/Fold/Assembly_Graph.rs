@@ -68,9 +68,9 @@ pub fn Fn(
 
 use crate::Graph::{
 	Structure::{
-		Connection::Struct as Connection,
-		Connective::Struct as Connective,
-		Fold_Error::Enum as Fold_Error,
+		Connection::StructureConnection as Connection,
+		Connective::StructureConnective as Connective,
+		Fold_Error::StructureFold_Error as Fold_Error,
 	},
-	Vocabulary::{Edge::Enum as Edge, Node::Enum as Node},
+	Vocabulary::{Edge::VocabularyEdge as Edge, Node::VocabularyNode as Node},
 };

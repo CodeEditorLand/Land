@@ -17,7 +17,7 @@
 pub fn Fn(
 	Start:&crate::Lifecycle::State::Type,
 
-	Steps:&[crate::Lifecycle::State::Step::Struct],
+	Steps:&[crate::Lifecycle::State::Step::StateStepRow],
 ) -> Result<
 	(crate::Lifecycle::State::Type, Vec<crate::Lifecycle::Delta::Type>),
 	String,

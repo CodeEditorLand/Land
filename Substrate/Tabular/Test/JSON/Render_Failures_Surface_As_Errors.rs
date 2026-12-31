@@ -19,4 +19,4 @@ use Tabular::Record::JSON::{
 	},
 };
 
-use crate::Support::Failing::Struct as Failing;
+use crate::Support::Failing::SupportFailing as Failing;

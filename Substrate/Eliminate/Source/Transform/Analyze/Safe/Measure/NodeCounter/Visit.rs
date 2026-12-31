@@ -1,6 +1,6 @@
 //! # Eliminate::Transform::Analyze::Safe::Measure::NodeCounter::Visit: the node-counting walk
 
-impl<'ast> Visit<'ast> for Struct {
+impl<'ast> Visit<'ast> for MeasureNodeCounter {
 	fn visit_expr(&mut self, Node:&'ast Expr) {
 		self.Count += 1;
 
@@ -13,4 +13,4 @@ use syn::{
 	visit::{Visit, visit_expr},
 };
 
-use super::Struct;
+use super::MeasureNodeCounter;

@@ -14,7 +14,7 @@
 pub fn Fn(Store:&Path, Family:&str, ID:&str) -> Result<String, String> {
 	let Value = crate::Lifecycle::Derived::Eval::Fn(Store, Family, ID)?;
 
-	let mut Inputs = Hosted::Text::Builder::Struct::New();
+	let mut Inputs = Hosted::Text::Builder::TextBuilderRow::New();
 
 	for (Index, (Name, Digest)) in Value.Inputs.iter().enumerate() {
 		if Index > 0 {
@@ -28,7 +28,7 @@ pub fn Fn(Store:&Path, Family:&str, ID:&str) -> Result<String, String> {
 		Inputs.Text(Digest);
 	}
 
-	let mut Report = Hosted::Text::Builder::Struct::New();
+	let mut Report = Hosted::Text::Builder::TextBuilderRow::New();
 
 	Report.Text("value ");
 

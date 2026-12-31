@@ -7,4 +7,4 @@ impl Qualification {
 	}
 }
 
-use super::Struct as Qualification;
+use super::ProviderQualification as Qualification;

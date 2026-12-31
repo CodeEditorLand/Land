@@ -15,4 +15,4 @@ fn Fn() {
 	assert_eq!(Item, "value");
 }
 
-use Kernel::Carried::Struct as Carried;
+use Kernel::Carried::KernelCarried as Carried;

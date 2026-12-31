@@ -2,7 +2,7 @@
 
 /// One port on a cell.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct Struct {
+pub struct StructurePort {
 	/// The port name.
 	pub Name:String,
 
@@ -22,6 +22,6 @@ pub mod Parse;
 pub mod Text;
 
 use crate::Graph::Vocabulary::{
-	Port_Direction::Enum as Port_Direction,
-	Port_Kind::Enum as Port_Kind,
+	Port_Direction::VocabularyPort_Direction as Port_Direction,
+	Port_Kind::VocabularyPort_Kind as Port_Kind,
 };

@@ -23,6 +23,14 @@ Land comprises 17 Elements: [`Air`][Air] 🪁, [`Cache`][Cache] 📦,
   each Element's Composite assembly as source, projects
   `Composite::Vocabulary::Export::Export::Struct` records, resolves
   `Requires`/`Provides` and publishes the `Store::Interface::Export` family.
+- [**Common**][Common] 🧑🏻‍🏭 owns the canonical type system through the
+  domain-neutral `Substrate/Carrier` core: `Common::Notice` does `pub use
+  Carrier::*;` and adds Common domain subjects (`Container<Subject: Kind>` =
+  `Notice<Subject: Kind>`, `Row`/`Item`, `Link<R>`, `Facet`, `Channel`,
+  `Placeholder`, measurement types), with the Canonical Type Ontology layer at
+  `Substrate/Carrier/Source/Ontology.rs` + `Source/Ontology/**`
+  (`TypeDescriptor`/`TypeRegistry`/`TypeGraph`/`TypeRelation`). See
+  [Container / Carrier Algebra](ContainerCarrierAlgebra.md).
 - [**Wind**][Wind] 🍃 is the `Electron`→`Tauri` compatibility layer; it owns the
   route manifest in `Element/Wind/Source/Configuration/{Route,RouteCatalog}.ts`,
   which [`Sky`][Sky] 🌌 consumes through `@codeeditorland/wind`, and the tracked
@@ -51,6 +59,7 @@ graph TB
     Editor["EditorCore"]
     Proto["InterComponentProtocol"]
     Rust["RustInfrastructure"]
+    Algebra["Container/Carrier Algebra"]
     Build["Building and BuildPipeline"]
     Flow["Workflow examples"]
     Elements["Per-Element Architecture docs"]
@@ -59,12 +68,14 @@ graph TB
     Index --> Editor
     Index --> Proto
     Index --> Rust
+    Index --> Algebra
     Index --> Build
     Index --> Flow
     Index --> Elements
     Arch --> Editor
     Arch --> Proto
     Arch --> Rust
+    Rust --> Algebra
 ```
 
 ---
@@ -94,6 +105,7 @@ interactions.
 | [`EditorCore.md`](EditorCore.md)                                 | 620+  | Workbench adaptation, [Wind][Wind] 🍃 compatibility layer, service composition, command dispatch, workbench variants                                                                                                                                                                                                                                                                                                                           |
 | [`Polyfills.md`](Polyfills.md)                                   | 480+  | Preload shim, SkyBridge, [Cocoon][Cocoon] 🦋 prelude, [Rest][Rest] ⛱️ pipeline, [Worker][Worker] 🍩 service worker, LandFix diagnostics, OTLP telemetry bridge                                                                                                                                                                                                                                                                                 |
 | [`RustInfrastructure.md`](RustInfrastructure.md)                 | 690+  | Substrate and [Common][Common] 🧑🏻‍🏭 contracts, [Echo][Echo] 📣 scheduler, [Mountain][Mountain] ⛰️ internals, [Mist][Mist] 🌫️ DNS, [Air][Air] 🪁 daemon, [Rest][Rest] ⛱️ OXC, [SideCar][SideCar] 🚃, [Grove][Grove] 🌳                                                                                                                                                                                                                            |
+| [`ContainerCarrierAlgebra.md`](ContainerCarrierAlgebra.md)       | 240+  | Canonical `Carrier`/`Container`/`Notice`/`Link`/`Facet`/`Channel`/`Placeholder` primitives, measurement algebra, laws L1–L14, Canonical Type Ontology (`TypeDescriptor`/`TypeRegistry`/`TypeGraph`/`TypeRelation`), ownership and conversion rules                                                                                                                                                                                                                                                             |
 | [`InterComponentProtocol.md`](InterComponentProtocol.md)         | 770+  | Tauri IPC catalog, [Vine][Vine] 🌿 gRPC proto definitions, MainContext relay, connection lifecycle, health monitoring                                                                                                                                                                                                                                                                                                                          |
 | [`RestSkyBundleProtocol.md`](RestSkyBundleProtocol.md)           | 500+  | [Rest][Rest] ⛱️–[Sky][Sky] 🌌 bundle protocol, manifests, asset rules and import rewriting                                                                                                                                                                                                                                                                                                                                                     |
 | [`Shim.md`](Shim.md)                                             | 320+  | Tracked [Wind][Wind] 🍃 and [Mountain][Mountain] ⛰️ shim modules, TierShim levels, decision matrix                                                                                                                                                                                                                                                                                                                                             |
@@ -109,7 +121,7 @@ profiles.
 
 | Document                                               | Lines | Topics                                                                                                                                                                   |
 | ------------------------------------------------------ | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [`Building.md`](Building.md)                           | 540+  | Prerequisites, [Maintain][Maintain] 💪🏻 Build flow, 48 route profiles plus 48 Reactor variations and 23 presets, shell variants, running the application, troubleshooting |
+| [`Building.md`](Building.md)                           | 540+  | Prerequisites, [Maintain][Maintain] 💪🏻 Build flow, 48 route profiles plus 48 Reactor variations and 25 presets (23 named + 2 extra), shell variants, running the application, troubleshooting |
 | [`BuildMatrix.md`](BuildMatrix.md)                     | 340+  | `.env.Land*` overlays, per-Element build systems, environment variable mapping                                                                                           |
 | [`EnvironmentVariables.md`](EnvironmentVariables.md)   | 780+  | Complete env var catalog, multi-file `.env.Land*` system, sourcing cascade, capability table                                                                             |
 | [`BuildPipeline.md`](BuildPipeline.md)                 | 630+  | Build stages, env propagation to each Element, profile system, artifact layout, [Rest][Rest] ⛱️ compilation, [Worker][Worker] 🍩 build, [SideCar][SideCar] 🚃 staging    |
@@ -295,22 +307,22 @@ application-service interception. The tracked shim modules live in
 
 ## Reference Links 🔗
 
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker
+[Air]: https://github.com/CodeEditorLand/Air
+[Cache]: https://github.com/CodeEditorLand/Cache
+[Cocoon]: https://github.com/CodeEditorLand/Cocoon
+[Common]: https://github.com/CodeEditorLand/Common
+[Echo]: https://github.com/CodeEditorLand/Echo
+[Editor]: https://github.com/DependencyCodeEditorLand/Editor
+[Exchange]: https://github.com/CodeEditorLand/Exchange
+[Grove]: https://github.com/CodeEditorLand/Grove
+[Land]: https://github.com/CodeEditorLand/Land
+[Maintain]: https://github.com/CodeEditorLand/Maintain
+[Mist]: https://github.com/CodeEditorLand/Mist
+[Mountain]: https://github.com/CodeEditorLand/Mountain
+[Rest]: https://github.com/CodeEditorLand/Rest
+[SideCar]: https://github.com/CodeEditorLand/SideCar
+[Sky]: https://github.com/CodeEditorLand/Sky
+[Vine]: https://github.com/CodeEditorLand/Vine
+[Wind]: https://github.com/CodeEditorLand/Wind
+[Worker]: https://github.com/CodeEditorLand/Worker
+[Water]: https://github.com/CodeEditorLand/Water

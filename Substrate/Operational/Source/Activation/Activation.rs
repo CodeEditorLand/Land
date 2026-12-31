@@ -34,16 +34,16 @@ pub mod Transition;
 
 /// One activation: a cue, its guard, its state and its reason.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct ActivationActivation {
 	/// The cue that selected the cell.
-	pub Cue:super::Cue::Struct,
+	pub Cue:super::Cue::ActivationCue,
 
 	/// The guard that allowed or blocked it.
-	pub Guard:super::Guard::Struct,
+	pub Guard:super::Guard::ActivationGuard,
 
 	/// The current state.
-	pub State:super::State::Enum,
+	pub State:super::State::ActivationStateEnum,
 
 	/// Why the activation is in this state.
-	pub Reason:super::Reason::Enum,
+	pub Reason:super::Reason::ActivationReason,
 }

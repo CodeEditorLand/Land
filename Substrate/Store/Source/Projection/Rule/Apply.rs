@@ -116,13 +116,13 @@ pub fn Fn(
 	match Result {
 		Ok((State, _Pass)) => Ok(State),
 
-		Err(Kernel::Fix::Error::Enum::Step(Why)) => Err(Why),
+		Err(Kernel::Fix::Error::FixErrorEnum::Step(Why)) => Err(Why),
 
-		Err(Kernel::Fix::Error::Enum::Oscillates { .. }) => {
+		Err(Kernel::Fix::Error::FixErrorEnum::Oscillates { .. }) => {
 			Err(format!("rule oscillated in {Budget} passes: no fixed point"))
 		},
 
-		Err(Kernel::Fix::Error::Enum::Unsettled { .. }) => {
+		Err(Kernel::Fix::Error::FixErrorEnum::Unsettled { .. }) => {
 			Err(format!(
 				"rule did not settle in {Budget} passes: no fixed point"
 			))

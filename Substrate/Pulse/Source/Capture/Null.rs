@@ -12,4 +12,4 @@
 pub mod ImplCapture;
 
 /// A capture sink that drops every record.
-pub struct Struct;
+pub struct CaptureNull;

@@ -10,7 +10,7 @@
 //!
 //! - Requires `Recursor: Recursor<Fact>`.
 
-impl<Recursor, Fact> Struct<Recursor, Fact>
+impl<Recursor, Fact> KernelFor<Recursor, Fact>
 where
 	Recursor: crate::Recursor::Recursor<Fact>,
 {
@@ -20,4 +20,4 @@ where
 	}
 }
 
-use super::Struct;
+use super::KernelFor;

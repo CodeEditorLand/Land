@@ -7,7 +7,7 @@
 
 #[test]
 fn Fn() {
-	let Dirty = Report::Record::Struct::New(
+	let Dirty = Report::Record::New::Fn(
 		Word::Expanded,
 		"Shape\tName",
 		0,
@@ -18,21 +18,21 @@ fn Fn() {
 		"out",
 	);
 
-	let Text = Dirty.Text();
+	let Text = Report::Record::Text::Fn(&Dirty);
 
 	assert_eq!(Text.lines().count(), 1, "{Text}");
 
 	let Parsed =
-		Report::Record::Struct::Parse(&Text).expect("folded line parses");
+		Report::Record::Parse::Fn(&Text).expect("folded line parses");
 
-	assert_eq!(Parsed.Shape, "Shape Name");
+	assert_eq!(Report::Record::Shape(&Parsed), "Shape Name");
 
-	assert_eq!(Parsed.Here, "Here Path");
+	assert_eq!(Report::Record::Here(&Parsed), "Here Path");
 
-	assert_eq!(Parsed.There, "There Site");
+	assert_eq!(Report::Record::There(&Parsed), "There Site");
 
-	assert_eq!(Parsed.Word, Word::Expanded);
+	assert_eq!(Parsed.Body.Word, Word::Expanded);
 }
 
-use Evidential::Record::Word::Enum::Enum as Word;
+use Evidential::Record::Word::Enum::RecordWord as Word;
 use Factory::Report;

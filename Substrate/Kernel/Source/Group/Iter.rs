@@ -9,9 +9,9 @@
 //!
 //! - A slice iterator over the stored vector.
 
-impl<T> Struct<T> {
+impl<T> KernelGroup<T> {
 	/// Visit the items in insertion order.
 	pub fn Iter(&self) -> std::slice::Iter<'_, T> { self.Item.iter() }
 }
 
-use super::Struct;
+use super::KernelGroup;

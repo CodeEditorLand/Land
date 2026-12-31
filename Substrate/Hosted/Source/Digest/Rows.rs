@@ -35,12 +35,12 @@ pub fn Fn(Rows:&[(String, Vec<u8>)]) -> String {
 
 /// Incremental canonical digest over rows already in key order.
 pub struct Builder {
-	Hasher:super::Stream::Struct,
+	Hasher:super::Stream::DigestStream,
 }
 
 impl Builder {
 	/// Start an empty canonical digest.
-	pub fn New() -> Self { Builder { Hasher:super::Stream::Struct::New() } }
+	pub fn New() -> Self { Builder { Hasher:super::Stream::DigestStream::New() } }
 
 	/// Add one row: key, NUL, encoded bytes and newline.
 	pub fn Row(&mut self, Key:&str, Bytes:&[u8]) {

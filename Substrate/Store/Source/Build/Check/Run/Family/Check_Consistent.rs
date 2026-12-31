@@ -30,10 +30,10 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			.collect();
 
 	for Family in crate::Foundation::Family::All::Fn() {
-		if !Declared_Checks.contains(Family.Check) {
+		if !Declared_Checks.contains(&Family.Check()) {
 			Out.push(One(
 				"Every_Family_Has_A_Consistent_Check",
-				Family.Name,
+				&Family.Name(),
 				"Error",
 				"family has no derived consistent check",
 			));
@@ -47,7 +47,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			.chain(
 				crate::Foundation::Family::All::Fn()
 					.into_iter()
-					.map(|Each| Each.Check.to_string()),
+					.map(|Each| Each.Check()),
 			)
 			.collect();
 
@@ -97,6 +97,6 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 use std::path::Path;
 
 use super::super::super::super::{
-	Diagnostic::Struct as Diagnostic,
+	Diagnostic::CheckDiagnostic as Diagnostic,
 	One::Fn as One,
 };

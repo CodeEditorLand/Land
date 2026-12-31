@@ -19,7 +19,7 @@ pub fn Fn(
 
 	End:usize,
 
-	All:&[Container::Struct],
+	All:&[Object_Literal::KeysObject_Literal],
 ) -> String {
 	let Range = Source.get(Start..End).unwrap_or("");
 
@@ -73,4 +73,4 @@ pub fn Fn(
 		.unwrap_or_else(|_| Range.to_string())
 }
 
-use super::super::Container;
+use super::super::Object_Literal;

@@ -2932,7 +2932,7 @@ use bbtree::unsync::BBTreeSet;
 use Hosted::{
 	Cache::{
 		Manager::{Evict, Manager, Read},
-		Policy::Struct as Policy,
+		Policy::CachePolicyRow as Policy,
 	},
 	Stage::{
 		Cache::{

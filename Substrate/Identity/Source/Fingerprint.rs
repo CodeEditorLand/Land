@@ -54,12 +54,12 @@ pub mod Under {
 
 	/// The full build key of one record, under one profile.
 	pub fn Fn(
-		Profile:Profile::Enum,
+		Profile:Profile::IdentityProfile,
 
-		Identity:&super::super::Struct,
-	) -> Digest::Type {
+		Identity:&super::super::IdentityIdentity,
+	) -> Digest::IdentityDigest {
 		let Name = Domain::Name::Fn(
-			Domain::Question::Enum::Build,
+			Domain::Question::DomainQuestion::Build,
 			&Identity.Schema,
 			Profile,
 		);
@@ -71,8 +71,8 @@ pub mod Under {
 }
 
 /// The full build key of one record, under the `Declared` profile.
-pub fn Fn(Identity:&super::Struct) -> Digest::Type {
-	Under::Fn(Profile::Enum::Declared, Identity)
+pub fn Fn(Identity:&super::IdentityIdentity) -> Digest::IdentityDigest {
+	Under::Fn(Profile::IdentityProfile::Declared, Identity)
 }
 
 use super::{Digest, Profile};

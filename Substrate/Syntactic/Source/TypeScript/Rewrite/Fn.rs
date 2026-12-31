@@ -37,5 +37,5 @@ use oxc_ast::ast::Program;
 
 use crate::TypeScript::{
 	Parse,
-	Rewrite::{Edits::Struct as Edits, Fault::Enum as Fault},
+	Rewrite::{Edits::RewriteEdits as Edits, Fault::RewriteFaultEnum as Fault},
 };

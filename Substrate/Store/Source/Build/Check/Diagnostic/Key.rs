@@ -1,6 +1,6 @@
 //! # LibraryStore::Build::Check::Diagnostic::Key: the diagnostic key
 
-impl Struct {
+impl CheckDiagnostic {
 	pub fn Key(&self) -> String { format!("{}@{}", self.Check, self.Subject) }
 }
 

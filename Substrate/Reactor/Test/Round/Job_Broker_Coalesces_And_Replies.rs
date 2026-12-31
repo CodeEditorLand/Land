@@ -114,9 +114,9 @@ fn Coalesces_Duplicate_Key_Into_One_Flight_And_Replies_To_Every_Waiter() {
 
 		assert_eq!(during.in_flight, 1);
 
-		assert_eq!(during.counters.submitted, 1);
+		assert_eq!(during.counters.submitted.Value(), 1);
 
-		assert_eq!(during.counters.coalesced, 1);
+		assert_eq!(during.counters.coalesced.Value(), 1);
 
 		release_tx.send(41).unwrap();
 
@@ -141,11 +141,11 @@ fn Coalesces_Duplicate_Key_Into_One_Flight_And_Replies_To_Every_Waiter() {
 
 		assert_eq!(view.in_flight, 0);
 
-		assert_eq!(view.counters.submitted, 1);
+		assert_eq!(view.counters.submitted.Value(), 1);
 
-		assert_eq!(view.counters.coalesced, 1);
+		assert_eq!(view.counters.coalesced.Value(), 1);
 
-		assert_eq!(view.counters.completed, 1);
+		assert_eq!(view.counters.completed.Value(), 1);
 
 		assert_eq!(view.ledger.len(), 1);
 
@@ -317,11 +317,11 @@ fn Different_Keys_Run_Independently_And_Settled_Results_Are_Not_Cached() {
 
 		let view = handle.snapshot();
 
-		assert_eq!(view.counters.submitted, 4);
+		assert_eq!(view.counters.submitted.Value(), 4);
 
-		assert_eq!(view.counters.completed, 4);
+		assert_eq!(view.counters.completed.Value(), 4);
 
-		assert_eq!(view.counters.coalesced, 0);
+		assert_eq!(view.counters.coalesced.Value(), 0);
 
 		drop(handle);
 

@@ -32,6 +32,7 @@ use bbtree::BBTreeMap;
 
 use super::{
 	Decision,
+	Endpoint,
 	Fidelity,
 	Health,
 	Ledger,
@@ -41,13 +42,12 @@ use super::{
 	Policy,
 	ResultKind,
 	Route,
-	Surface,
 };
 use crate::Capability::CapabilitySet;
 
 /// A plan with failure-aware route selection and bounded observation history.
 pub struct Router {
-	/// Immutable surface catalog.
+	/// Immutable endpoint catalog.
 	plan:Plan,
 
 	/// Failure threshold per implementation.
@@ -83,13 +83,13 @@ impl Router {
 		}
 	}
 
-	/// The underlying surface plan.
+	/// The underlying endpoint plan.
 	pub fn plan(&self) -> &Plan { &self.plan }
 
 	/// The observation ledger.
 	pub fn ledger(&self) -> &Ledger { &self.ledger }
 
-	/// Resolve a surface while skipping implementations whose circuit is open.
+	/// Resolve an endpoint while skipping implementations whose circuit is open.
 	pub fn resolve(
 		&self,
 
@@ -99,14 +99,14 @@ impl Router {
 
 		policy:&Policy,
 	) -> Decision {
-		let Some(surface) = self.plan.find(name) else {
-			return Decision::Gap("UnlistedSurface");
+		let Some(endpoint) = self.plan.find(name) else {
+			return Decision::Gap("UnlistedEndpoint");
 		};
 
 		let mut saw_open = false;
 
-		for candidate in &surface.candidates {
-			if !Plan::accepts(surface, candidate, available, policy) {
+		for candidate in &endpoint.candidates {
+			if !Plan::accepts(endpoint, candidate, available, policy) {
 				continue;
 			}
 
@@ -131,7 +131,7 @@ impl Router {
 		if saw_open {
 			Decision::Gap("AllCompatibleRoutesCircuitOpen")
 		} else {
-			decision_reason_without_health(surface, available, policy)
+			decision_reason_without_health(endpoint, available, policy)
 		}
 	}
 
@@ -186,14 +186,14 @@ fn apply_result(state:&mut Health, result:ResultKind) {
 /// Produce the same structured gap reason as `Plan::resolve` when health is
 /// not the limiting factor.
 fn decision_reason_without_health(
-	surface:&Surface,
+	endpoint:&Endpoint,
 
 	available:&CapabilitySet,
 
 	policy:&Policy,
 ) -> Decision {
-	let required = if surface.required.rank() >= policy.minimum.rank() {
-		surface.required
+	let required = if endpoint.required.rank() >= policy.minimum.rank() {
+		endpoint.required
 	} else {
 		policy.minimum
 	};
@@ -202,7 +202,7 @@ fn decision_reason_without_health(
 
 	let mut saw_discard_blocked = false;
 
-	for candidate in &surface.candidates {
+	for candidate in &endpoint.candidates {
 		if candidate.route == Route::Unavailable
 			|| candidate.fidelity == Fidelity::Incompatible
 			|| !candidate.fidelity.satisfies(required)
@@ -211,7 +211,7 @@ fn decision_reason_without_health(
 		}
 
 		if candidate.route.is_discard()
-			&& !(surface.contract.kind.may_discard() && policy.allow_discard)
+			&& !(endpoint.contract.kind.may_discard() && policy.allow_discard)
 		{
 			saw_discard_blocked = true;
 

@@ -69,5 +69,5 @@ impl Node {
 
 use bbtree::unsync::BBTreeSet;
 
-use super::Struct as Node;
+use super::AtlasNode as Node;
 use crate::Structure::Atlas::Attributes::Fn as Attributes;

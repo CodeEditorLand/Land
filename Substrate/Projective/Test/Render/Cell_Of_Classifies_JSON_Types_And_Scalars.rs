@@ -11,47 +11,47 @@ fn Fn() {
 		"Text":"two words"
 	});
 
-	match Cell_Of(&Row, "Array") {
-		Cell::Code(Text) => assert_eq!(Text, "[\"a b\"]"),
+	let Array = Cell_Of(&Row, "Array");
 
-		_ => panic!("array must be code"),
-	}
+	assert!(Array.Body.Is_Code);
 
-	match Cell_Of(&Row, "Object") {
-		Cell::Code(Text) => assert_eq!(Text, "{\"k\":\"v w\"}"),
+	assert_eq!(Array.Body.Text, "[\"a b\"]");
 
-		_ => panic!("object must be code"),
-	}
+	let Object = Cell_Of(&Row, "Object");
 
-	match Cell_Of(&Row, "Text") {
-		Cell::Auto(Text) => assert_eq!(Text, "two words"),
+	assert!(Object.Body.Is_Code);
 
-		_ => panic!("text must be auto"),
-	}
+	assert_eq!(Object.Body.Text, "{\"k\":\"v w\"}");
 
-	match Cell_Of(&Row, "Number") {
-		Cell::Auto(Text) => assert_eq!(Text, "3"),
+	let Text = Cell_Of(&Row, "Text");
 
-		_ => panic!("number must be auto"),
-	}
+	assert!(!Text.Body.Is_Code);
 
-	match Cell_Of(&Row, "Bool") {
-		Cell::Auto(Text) => assert_eq!(Text, "true"),
+	assert_eq!(Text.Body.Text, "two words");
 
-		_ => panic!("bool must be auto"),
-	}
+	let Number = Cell_Of(&Row, "Number");
 
-	match Cell_Of(&Row, "Null") {
-		Cell::Auto(Text) => assert_eq!(Text, "-"),
+	assert!(!Number.Body.Is_Code);
 
-		_ => panic!("null must be dash"),
-	}
+	assert_eq!(Number.Body.Text, "3");
 
-	match Cell_Of(&Row, "Missing") {
-		Cell::Auto(Text) => assert_eq!(Text, "-"),
+	let Bool = Cell_Of(&Row, "Bool");
 
-		_ => panic!("missing field must be dash"),
-	}
+	assert!(!Bool.Body.Is_Code);
+
+	assert_eq!(Bool.Body.Text, "true");
+
+	let Null = Cell_Of(&Row, "Null");
+
+	assert!(!Null.Body.Is_Code);
+
+	assert_eq!(Null.Body.Text, "-");
+
+	let Missing = Cell_Of(&Row, "Missing");
+
+	assert!(!Missing.Body.Is_Code);
+
+	assert_eq!(Missing.Body.Text, "-");
 }
 
 use std::path::Path;
@@ -59,19 +59,19 @@ use std::path::Path;
 use Projective::{
 	File::Digest_Of::Fn as Digest_Of,
 	Render::{
-		Cell::Enum as Cell,
+		Cell::Struct as Cell,
 		Cell_Of::Fn as Cell_Of,
-		Column::Struct as Column,
+		Column::RenderColumn as Column,
 		Family::Fn as Family,
-		Plan::Struct as Plan,
+		Plan::RenderPlanRow as Plan,
 		Render::Fn as Render,
 		Render_Cells::Fn as Render_Cells,
 		Table::Fn as Table,
 	},
 };
 use Tabular::Record::Descriptor::{
-	Key_Mode::Enum as Key_Mode,
-	Struct as Descriptor,
+	Key_Mode::DescriptorKey_Mode as Key_Mode,
+	RecordDescriptor as Descriptor,
 };
 
 use crate::Support::{

@@ -14,7 +14,7 @@
 //! - `Refusal`: a typed refusal (`Refusal`) with a stable `Kind` and detail.
 //! - `Position`: a zero-based position in a sequence (`Position`).
 //! - `Shape`: the arity shape of a value (`Empty`, `One`, `Many(Count)`).
-//! - `Container`: zero or one owned value (`Empty`, `Full(Value)`).
+//! - `Optional`: zero or one owned value (`Empty`, `Full(Value)`); the value-level absence primitive (L7), not the universal `Carrier::Container<Subject: Kind>` row.
 //! - `Algebra` / `Coalgebra`: pure fold (`Fold`) and unfold (`Unfold`) traits.
 //! - `Recursor`: one recursor's action on a fact (`Apply(<Fact>) -> <Out>`).
 //! - `For`: a recursor bound to the fact it eliminates (`For<Recursor, Fact>`).
@@ -22,11 +22,14 @@
 //!   substrate, a product, a store or an Element.
 //! - `Kernel` MUST stay free of I/O, redb, Tauri, syn/OXC and proc-macro
 //!   tokens; primitives only.
+//! - `Shape`, `Group` and `Position` project their counts through the canonical
+//!   `Carrier::ContainerCount` (1 Container = 1 C); the canonical Container/Carrier
+//!   row algebra lives in `Substrate/Carrier`.
 //!
 //! ## Limits
 //!
 //! - Declaration file: `Identity`, `Fix`, `Group`, `Carried`, `Lens`,
-//!   `Refusal`, `Position`, `Shape`, `Container`, `Algebra`, `Coalgebra`,
+//!   `Refusal`, `Position`, `Shape`, `Optional`, `Algebra`, `Coalgebra`,
 //!   `Recursor` and `For` own the behaviour and their refusals; all planned
 //!   Kernel names are extracted.
 //! - No product, store, Element or author names; no runtime services.
@@ -56,7 +59,7 @@ pub mod Carried;
 
 pub mod Coalgebra;
 
-pub mod Container;
+pub mod Optional;
 
 pub mod Fix;
 

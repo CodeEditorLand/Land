@@ -23,8 +23,8 @@ pub mod Readiness;
 pub fn Fn(
 	Store:&Path,
 
-	Needs:&[Need::Struct<'_>],
-) -> Result<Readiness::Struct, String> {
+	Needs:&[Need::PollNeed<'_>],
+) -> Result<Readiness::PollReadiness, String> {
 	// One reader for the whole crate: the junction decides nothing about the
 	// table's shape.
 	let Board = crate::Runtime::Junction::All::Fn(Store, Needs)?;
@@ -32,12 +32,12 @@ pub fn Fn(
 	let mut Waiting:Vec<String> = Vec::new();
 
 	for Each in &Board.Junctions {
-		if Each.State != crate::Runtime::Junction::State::Enum::Closed {
+		if Each.State != crate::Runtime::Junction::State::JunctionStateEnum::Closed {
 			Waiting.push(Each.Sentence());
 		}
 	}
 
-	Ok(Readiness::Struct {
+	Ok(Readiness::PollReadiness {
 		Published:Board.Published,
 		Ready:Waiting.is_empty(),
 		Waiting,

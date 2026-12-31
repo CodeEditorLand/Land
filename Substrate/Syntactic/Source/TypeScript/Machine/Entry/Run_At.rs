@@ -10,7 +10,7 @@
 pub fn Fn(
 	Source:&str,
 
-	Patches:&[(String, Model::Value::Enum)],
+	Patches:&[(String, Model::Value::ModelValueEnum)],
 
 	At:&Path,
 ) -> Result<String, String> {

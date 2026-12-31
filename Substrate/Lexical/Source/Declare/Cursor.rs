@@ -34,7 +34,7 @@ pub mod Peek_Text;
 pub mod Skip;
 
 /// A forward cursor over a piece slice.
-pub struct Struct<'a> {
+pub struct DeclareCursor<'a> {
 	/// The pieces being walked.
 	pub Pieces:&'a [Piece],
 
@@ -42,4 +42,4 @@ pub struct Struct<'a> {
 	pub Index:usize,
 }
 
-use crate::Lexeme::Piece::Enum as Piece;
+use crate::Lexeme::Piece::LexemePiece as Piece;

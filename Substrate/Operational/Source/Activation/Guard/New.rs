@@ -8,7 +8,7 @@
 //!
 //! - Copies the name into an owned `String`.
 
-impl super::Struct {
+impl super::ActivationGuard {
 	/// Build a guard decision.
 	pub fn New(Name:&str, Allow:bool) -> Self {
 		Self { Allow, Name:Name.to_string() }

@@ -96,4 +96,4 @@ impl Proposal {
 	}
 }
 
-use super::Struct as Proposal;
+use super::ProposalProposal as Proposal;

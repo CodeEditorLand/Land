@@ -2,7 +2,7 @@
 
 /// Fan a write-set out to the views reading those tables and the hooks
 /// attached to their writes (`After`).
-pub fn Fn(Store:&Path, Table:&[String]) -> Result<Type, String> {
+pub fn Fn(Store:&Path, Table:&[String]) -> Result<FlowFanout, String> {
 	let mut Views:Vec<String> = Vec::new();
 
 	let mut Hooks:Vec<String> = Vec::new();
@@ -25,7 +25,7 @@ pub fn Fn(Store:&Path, Table:&[String]) -> Result<Type, String> {
 
 	Hooks.sort();
 
-	Ok(Type { Hooks, Table:Table.to_vec(), Views })
+	Ok(FlowFanout { Hooks, Table:Table.to_vec(), Views })
 }
 
 use super::*;

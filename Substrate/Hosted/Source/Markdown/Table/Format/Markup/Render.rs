@@ -11,7 +11,7 @@
 
 /// The lines one node renders as, one tab per level of depth.
 pub(in crate::Markdown::Table::Format) fn Fn(
-	Node:&super::Node::Struct,
+	Node:&super::Node::MarkupNode,
 
 	Depth:usize,
 ) -> Vec<String> {

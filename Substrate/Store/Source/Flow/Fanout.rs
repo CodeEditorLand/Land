@@ -17,7 +17,7 @@
 /// What reacts to a write-set: the changed tables, the views reading them and
 /// the hooks attached to them.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Type {
+pub struct FlowFanout {
 	pub Table:Vec<String>,
 
 	pub Views:Vec<String>,

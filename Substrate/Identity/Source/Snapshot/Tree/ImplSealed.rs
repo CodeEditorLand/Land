@@ -8,4 +8,4 @@
 //!
 //! - Marker impl only.
 
-impl super::super::super::Canonical::sealed::Sealed for super::Struct {}
+impl super::super::super::Canonical::sealed::Sealed for super::SnapshotTree {}

@@ -4,7 +4,7 @@
 pub(in crate::Pipeline::Expand) fn Fn(
 	Input:&[Piece],
 ) -> Option<(String, Span, Vec<Vec<Piece>>)> {
-	let mut Cursor = Cursor::Struct::New(Input);
+	let mut Cursor = Cursor::DeclareCursor::New(Input);
 
 	let Name = Cursor.Peek_Ident()?.to_string();
 
@@ -41,7 +41,7 @@ use proc_macro2::Span;
 use crate::{
 	Declare::Cursor,
 	Lexeme::Piece::{
-		Enum as Piece,
-		Token::{Delimiter::Enum as Delimiter, Kind::Enum as Kind},
+		LexemePiece as Piece,
+		Token::{Delimiter::TokenDelimiter as Delimiter, Kind::TokenKindEnum as Kind},
 	},
 };

@@ -10,7 +10,7 @@ fn Fn() {
 
 	TestSupport::Scratch::Clean::Fn(&At);
 
-	assert_eq!(Fault, Syntactic::Fault::Enum::Unknown(String::from("zzz")));
+	assert_eq!(Fault, Syntactic::Fault::SyntacticFaultEnum::Unknown(String::from("zzz")));
 }
 
 use std::path::Path;

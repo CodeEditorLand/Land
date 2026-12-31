@@ -49,12 +49,12 @@ pub mod Word;
 
 /// How much of one domain the capture established, with its digest.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum Enum {
+pub enum IdentityCoverageEnum {
 	/// Every input this domain claims was observed.
-	Complete(super::Digest::Type),
+	Complete(super::Digest::IdentityDigest),
 
 	/// Some inputs were observed and others are known to be missing.
-	Partial(super::Digest::Type),
+	Partial(super::Digest::IdentityDigest),
 
 	/// Nothing could be established, so the domain carries no digest.
 	Unresolved,

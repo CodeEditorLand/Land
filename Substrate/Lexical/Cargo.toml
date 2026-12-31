@@ -20,6 +20,7 @@ path = "Source/Library.rs"
 
 [dependencies]
 # --- Workspace crates ---
+Carrier = { workspace = true }
 Hosted = { workspace = true }
 
 # --- External crates ---
@@ -46,3 +47,7 @@ path = "Test/Table.rs"
 [[test]]
 name = "Token"
 path = "Test/Token.rs"
+
+[[test]]
+name = "Carrier"
+path = "Test/Carrier.rs"

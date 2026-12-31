@@ -11,13 +11,13 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 	FilePath:&str,
 
-	Options:&Options::Struct,
+	Options:&Options::ContractOptionsRow,
 
 	Semantic:&Syntactic::TypeScript::Oxc::Semantic::Semantic<'_>,
 
 	SymbolId:SymbolId,
 
-	Hazards:&crate::Stage::TypeScript::Support::Analysis::Hazards::Struct,
+	Hazards:&crate::Stage::TypeScript::Support::Analysis::Hazards::AnalysisHazards,
 ) -> Option<String> {
 	let Scoping = Semantic.scoping();
 
@@ -156,7 +156,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 	match Leading {
 		Some(_) => {
-			match Options.InlineComments {
+			match Options.Body.InlineComments {
 				true => {},
 
 				false => return None,
@@ -168,7 +168,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 	// A comment inside the declaration outside the carried parameters, return
 	// type and body would be deleted with the line.
-	match !Options.InlineComments {
+	match !Options.Body.InlineComments {
 		true => {
 			let Start = Func.span.start as usize;
 
@@ -211,11 +211,11 @@ pub(in crate::Stage::TypeScript) fn Fn(
 		false => {},
 	}
 
-	let mut Counter = Counter::Struct { Nodes:0 };
+	let mut Counter = Counter::AnalysisCounter { Nodes:0 };
 
 	Counter.visit_function_body(Body);
 
-	match Counter.Nodes <= Options.MaxSize {
+	match Counter.Nodes <= Options.Body.MaxSize {
 		true => {},
 
 		false => return None,
@@ -260,7 +260,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 	];
 
 	if let Some((BlockStart, BlockEnd)) = Leading {
-		match Options.InlineComments {
+		match Options.Body.InlineComments {
 			true => {
 				let CommentText =
 					Source.get(BlockStart..BlockEnd).unwrap_or("").to_string();

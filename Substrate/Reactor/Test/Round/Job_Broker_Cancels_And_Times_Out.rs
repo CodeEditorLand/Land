@@ -93,11 +93,11 @@ fn Zero_Timeout_Settles_TimedOut_Without_Polling_The_Job() {
 
 		let view = handle.snapshot();
 
-		assert_eq!(view.counters.submitted, 1);
+		assert_eq!(view.counters.submitted.Value(), 1);
 
-		assert_eq!(view.counters.timed_out, 1);
+		assert_eq!(view.counters.timed_out.Value(), 1);
 
-		assert_eq!(view.counters.completed, 0);
+		assert_eq!(view.counters.completed.Value(), 0);
 
 		assert_eq!(view.in_flight, 0);
 
@@ -159,7 +159,7 @@ fn Timeout_Signals_Cooperative_Token_And_Reclaims_The_Permit() {
 		.await;
 
 		eventually(|| {
-			handle.snapshot().runtime.is_some_and(|runtime| runtime.active == 0)
+			handle.snapshot().runtime.is_some_and(|runtime| runtime.active.Value() == 0)
 		})
 		.await;
 
@@ -182,7 +182,7 @@ fn Timeout_Signals_Cooperative_Token_And_Reclaims_The_Permit() {
 
 		let view = handle.snapshot();
 
-		assert_eq!(view.counters.timed_out, 1);
+		assert_eq!(view.counters.timed_out.Value(), 1);
 
 		assert_eq!(view.in_flight, 0);
 
@@ -198,9 +198,9 @@ fn Timeout_Signals_Cooperative_Token_And_Reclaims_The_Permit() {
 
 		let view = handle.snapshot();
 
-		assert_eq!(view.counters.submitted, 2);
+		assert_eq!(view.counters.submitted.Value(), 2);
 
-		assert_eq!(view.counters.completed, 1);
+		assert_eq!(view.counters.completed.Value(), 1);
 
 		assert_eq!(
 			view.ledger.iter().map(|row| row.kind).collect::<Vec<_>>(),
@@ -279,18 +279,18 @@ fn Cancel_By_Operation_Key_And_Logical_Key_Rejects_Stale_Keys() {
 
 		let view = handle.snapshot();
 
-		assert_eq!(view.counters.submitted, 1);
+		assert_eq!(view.counters.submitted.Value(), 1);
 
-		assert_eq!(view.counters.cancelled, 1);
+		assert_eq!(view.counters.cancelled.Value(), 1);
 
 		assert_eq!(view.in_flight, 0);
 
 		// A stale operation key is rejected without counting another outcome.
 		assert_eq!(handle.cancel(op).await, Ok(false));
 
-		assert_eq!(handle.snapshot().counters.cancelled, 1);
+		assert_eq!(handle.snapshot().counters.cancelled.Value(), 1);
 
-		assert_eq!(handle.snapshot().counters.stale, 0);
+		assert_eq!(handle.snapshot().counters.stale.Value(), 0);
 
 		// Cancelling an unknown logical key reports false.
 		assert_eq!(handle.cancel_key("missing").await, Ok(false));
@@ -355,7 +355,7 @@ fn Cancel_By_Operation_Key_And_Logical_Key_Rejects_Stale_Keys() {
 			}
 		);
 
-		assert_eq!(handle.snapshot().counters.cancelled, 2);
+		assert_eq!(handle.snapshot().counters.cancelled.Value(), 2);
 
 		drop(handle);
 
@@ -440,9 +440,9 @@ fn Cancel_All_Cancels_Every_Live_Flight() {
 
 		let view = handle.snapshot();
 
-		assert_eq!(view.counters.submitted, 2);
+		assert_eq!(view.counters.submitted.Value(), 2);
 
-		assert_eq!(view.counters.cancelled, 2);
+		assert_eq!(view.counters.cancelled.Value(), 2);
 
 		assert_eq!(view.in_flight, 0);
 
@@ -503,9 +503,9 @@ fn Panicking_Job_Settles_Cancelled_And_Broker_Keeps_Serving() {
 
 		let view = handle.snapshot();
 
-		assert_eq!(view.counters.cancelled, 1);
+		assert_eq!(view.counters.cancelled.Value(), 1);
 
-		assert_eq!(view.counters.submitted, 1);
+		assert_eq!(view.counters.submitted.Value(), 1);
 
 		assert_eq!(view.in_flight, 0);
 
@@ -521,9 +521,9 @@ fn Panicking_Job_Settles_Cancelled_And_Broker_Keeps_Serving() {
 
 		let view = handle.snapshot();
 
-		assert_eq!(view.counters.submitted, 2);
+		assert_eq!(view.counters.submitted.Value(), 2);
 
-		assert_eq!(view.counters.completed, 1);
+		assert_eq!(view.counters.completed.Value(), 1);
 
 		assert_eq!(view.in_flight, 0);
 

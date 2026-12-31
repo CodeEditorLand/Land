@@ -140,19 +140,19 @@ fn Fn() {
 
 	let coverage = complete.coverage();
 
-	assert_eq!(coverage.total, 4);
+	assert_eq!(coverage.total.Value(), 4);
 
-	assert_eq!(coverage.available, 4);
+	assert_eq!(coverage.available.Value(), 4);
 
-	assert_eq!(coverage.missing, 0);
+	assert_eq!(coverage.missing.Value(), 0);
 
-	assert_eq!(coverage.fallback, 0);
+	assert_eq!(coverage.fallback.Value(), 0);
 
-	assert_eq!(coverage.legacy, 0);
+	assert_eq!(coverage.legacy.Value(), 0);
 
-	assert_eq!(coverage.degraded, 0);
+	assert_eq!(coverage.degraded.Value(), 0);
 
-	assert_eq!(coverage.unavailable, 0);
+	assert_eq!(coverage.unavailable.Value(), 0);
 
 	assert!(coverage.missing_capabilities.is_empty());
 
@@ -179,19 +179,19 @@ fn Fn() {
 
 	let coverage = adjusted.coverage();
 
-	assert_eq!(coverage.total, 4);
+	assert_eq!(coverage.total.Value(), 4);
 
-	assert_eq!(coverage.available, 3);
+	assert_eq!(coverage.available.Value(), 3);
 
-	assert_eq!(coverage.missing, 1);
+	assert_eq!(coverage.missing.Value(), 1);
 
-	assert_eq!(coverage.fallback, 1);
+	assert_eq!(coverage.fallback.Value(), 1);
 
-	assert_eq!(coverage.legacy, 0);
+	assert_eq!(coverage.legacy.Value(), 0);
 
-	assert_eq!(coverage.degraded, 1);
+	assert_eq!(coverage.degraded.Value(), 1);
 
-	assert_eq!(coverage.unavailable, 0);
+	assert_eq!(coverage.unavailable.Value(), 0);
 
 	assert_eq!(coverage.missing_capabilities, vec![beta]);
 
@@ -218,19 +218,19 @@ fn Fn() {
 
 	let coverage = degraded.coverage();
 
-	assert_eq!(coverage.total, 4);
+	assert_eq!(coverage.total.Value(), 4);
 
-	assert_eq!(coverage.available, 1);
+	assert_eq!(coverage.available.Value(), 1);
 
-	assert_eq!(coverage.missing, 3);
+	assert_eq!(coverage.missing.Value(), 3);
 
-	assert_eq!(coverage.fallback, 2);
+	assert_eq!(coverage.fallback.Value(), 2);
 
-	assert_eq!(coverage.legacy, 1);
+	assert_eq!(coverage.legacy.Value(), 1);
 
-	assert_eq!(coverage.degraded, 1);
+	assert_eq!(coverage.degraded.Value(), 1);
 
-	assert_eq!(coverage.unavailable, 1);
+	assert_eq!(coverage.unavailable.Value(), 1);
 
 	assert_eq!(coverage.missing_capabilities, vec![alpha, beta, gamma]);
 
@@ -247,19 +247,19 @@ fn Fn() {
 
 	let coverage = none_available.coverage();
 
-	assert_eq!(coverage.total, 4);
+	assert_eq!(coverage.total.Value(), 4);
 
-	assert_eq!(coverage.available, 0);
+	assert_eq!(coverage.available.Value(), 0);
 
-	assert_eq!(coverage.missing, 4);
+	assert_eq!(coverage.missing.Value(), 4);
 
-	assert_eq!(coverage.fallback, 3);
+	assert_eq!(coverage.fallback.Value(), 3);
 
-	assert_eq!(coverage.legacy, 2);
+	assert_eq!(coverage.legacy.Value(), 2);
 
-	assert_eq!(coverage.degraded, 1);
+	assert_eq!(coverage.degraded.Value(), 1);
 
-	assert_eq!(coverage.unavailable, 1);
+	assert_eq!(coverage.unavailable.Value(), 1);
 
 	assert_eq!(coverage.missing_capabilities, vec![alpha, beta, delta, gamma]);
 

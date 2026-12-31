@@ -257,89 +257,60 @@ mod Tests {
 		)
 	}
 
-	/// String, integer and bool cells fold to their literal text.
+	/// String, integer and bool cells fold to their literal text, and the
+	/// folded count and digest agree with the rows they measure.
 	#[test]
-	fn Folds_String_Integer_And_Bool_Cells() {
+	fn Fold_Cells_And_Verify_Count_And_Digest_Against_Folded_Rows() {
 		let Text = Generated(1, "a|1|true", r#"("a", 1usize, true)"#);
 
-		let (Count, _Digest, Rows) = super::Fn(&Text).expect("folds");
+		let (Count, Digest, Rows) = super::Fn(&Text).expect("folds");
 
-		assert_eq!(Count, 1);
+		assert_eq!(Count, Rows.len());
 
-		assert_eq!(
-			Rows,
-			vec![vec![
-				String::from("a"),
-				String::from("1"),
-				String::from("true")
-			]]
-		);
+		assert_eq!(Rows, vec![vec![String::from("a"), String::from("1"), String::from("true")]]);
+
+		let List = Rows.iter().map(|Cells| Cells.join("|")).collect::<Vec<_>>().join("\n");
+
+		assert_eq!(Digest, Projective::File::Digest_Of::Fn(&List));
 	}
 
-	/// A non-tuple element in `ALL` is a shape fault, never silently skipped.
+	/// A count or digest that disagrees with the folded rows is a failed
+	/// settlement, never a silently accepted measurement.
 	#[test]
-	fn Refuses_A_Non_Tuple_Element_In_All() {
-		let Text = Generated(1, "a|b", r#"("a", "b"), 42"#);
+	fn Refuse_Mismatched_Count_Or_Digest() {
+		let Wrong_Count = Generated(2, "a|1|true", r#"("a", 1usize, true)"#);
 
-		let Fault = super::Fn(&Text).expect_err("non-tuple element refused");
+		assert!(super::Fn(&Wrong_Count).expect_err("count mismatch refused").contains("COUNT"));
 
-		assert!(Fault.contains("not a tuple"), "{Fault}");
+		let Wrong_Digest = Generated(1, "a|1|true", r#"("a", 1usize, true)"#)
+			.replace("DIGEST:&str = \"", "DIGEST:&str = \"tampered");
+
+		assert!(super::Fn(&Wrong_Digest).expect_err("digest mismatch refused").contains("DIGEST"));
 	}
 
-	/// A cell that is not a literal is a shape fault naming the cell kinds.
+	/// Malformed registry shapes are refused by name: non-tuple element,
+	/// computed cell, mistyped COUNT/DIGEST and non-array ALL.
 	#[test]
-	fn Refuses_A_Non_Literal_Cell() {
-		let Text = Generated(1, "a|b", r#"("a", compute())"#);
+	fn Refuse_Malformed_Registry_Shapes() {
+		let Cases:[(String, &str); 5] = [
+			(Generated(1, "a|b", r#"("a", "b"), 42"#), "not a tuple"),
+			(Generated(1, "a|b", r#"("a", compute())"#), "neither a string, an integer nor a bool"),
+			("pub const DIGEST:&str = \"x\";\npub const COUNT:&str = \"1\";\npub const ALL:&[(&str, &str)] = &[(\"a\", \"b\")];\n".to_string(), "COUNT is not an integer literal"),
+			("pub const DIGEST:usize = 1;\npub const COUNT:usize = 0;\npub const ALL:&[(&str, &str)] = &[];\n".to_string(), "DIGEST is not a string literal"),
+			("pub const DIGEST:&str = \"x\";\npub const COUNT:usize = 0;\npub const ALL:&[(&str, &str)] = OTHER;\n".to_string(), "ALL is not an array literal"),
+		];
 
-		let Fault = super::Fn(&Text).expect_err("computed cell refused");
+		for (Text, Expected) in Cases {
+			let Fault = super::Fn(&Text).expect_err("malformed shape refused");
 
-		assert!(
-			Fault.contains("neither a string, an integer nor a bool"),
-			"{Fault}"
-		);
+			assert!(Fault.contains(Expected), "{Expected}: {Fault}");
+		}
 	}
 
-	/// A `COUNT` that is not an unsigned integer literal is refused by shape,
-	/// not reported as a missing `COUNT`.
+	/// A second declaration of COUNT, DIGEST or ALL is refused: one owner per
+	/// registry field.
 	#[test]
-	fn Refuses_A_Mistyped_Count() {
-		let Text = "pub const DIGEST:&str = \"x\";\n\
-		            pub const COUNT:&str = \"1\";\n\
-		            pub const ALL:&[(&str, &str)] = &[(\"a\", \"b\")];\n";
-
-		let Fault = super::Fn(Text).expect_err("string COUNT refused");
-
-		assert!(Fault.contains("COUNT is not an integer literal"), "{Fault}");
-	}
-
-	/// A `DIGEST` that is not a string literal is refused by shape.
-	#[test]
-	fn Refuses_A_Mistyped_Digest() {
-		let Text = "pub const DIGEST:usize = 1;\n\
-		            pub const COUNT:usize = 0;\n\
-		            pub const ALL:&[(&str, &str)] = &[];\n";
-
-		let Fault = super::Fn(Text).expect_err("integer DIGEST refused");
-
-		assert!(Fault.contains("DIGEST is not a string literal"), "{Fault}");
-	}
-
-	/// An `ALL` that is not an array literal is refused by shape.
-	#[test]
-	fn Refuses_A_Non_Array_All() {
-		let Text = "pub const DIGEST:&str = \"x\";\n\
-		            pub const COUNT:usize = 0;\n\
-		            pub const ALL:&[(&str, &str)] = OTHER;\n";
-
-		let Fault = super::Fn(Text).expect_err("non-array ALL refused");
-
-		assert!(Fault.contains("ALL is not an array literal"), "{Fault}");
-	}
-
-	/// A second declaration of `COUNT`, `DIGEST` or `ALL` is refused instead
-	/// of silently letting the last one win.
-	#[test]
-	fn Refuses_Duplicate_Definitions() {
+	fn Refuse_Duplicate_Definitions_One_Owner() {
 		let Base = Generated(0, "", "");
 
 		for (Name, Extra) in [
@@ -350,41 +321,33 @@ mod Tests {
 			let Fault = super::Fn(&format!("{Base}{Extra}"))
 				.expect_err("duplicate declaration refused");
 
-			assert!(
-				Fault.contains(Name) && Fault.contains("more than once"),
-				"{Name}: {Fault}"
-			);
+			assert!(Fault.contains(Name) && Fault.contains("more than once"), "{Name}: {Fault}");
 		}
 	}
 
-	/// A store-backed compact table folds its semantic count and digest with
-	/// an empty `ALL`, and refuses compiled rows when `STORED` is true.
+	/// A store-backed compact table returns its semantic count and digest
+	/// unchanged with no compiled rows, and refuses compiled rows.
 	#[test]
-	fn Folds_Stored_Table_Without_Rows() {
-		let Text = "pub const DIGEST:&str = \"936516b60d7b5f6268f5cdd86d65c30a3bb259bff5334e3968e5b5c918b62ed7\";\n\
-		            pub const COUNT:usize = 23579usize;\n\
-		            pub const STORED:bool = true;\n\
-		            pub const ALL:&[(&str, &str)] = &[];\n";
+	fn Fold_Stored_Table_Without_Rows_And_Refuse_Compiled_Rows() {
+		let Digest = "semantic-digest";
 
-		let (Count, Digest, Rows) =
-			super::Fn(Text).expect("stored table folds");
-
-		assert_eq!(Count, 23579);
-
-		assert_eq!(
-			Digest,
-			"936516b60d7b5f6268f5cdd86d65c30a3bb259bff5334e3968e5b5c918b62ed7"
+		let Text = format!(
+			"pub const DIGEST:&str = \"{Digest}\";\npub const COUNT:usize = 3usize;\npub const STORED:bool = true;\npub const ALL:&[(&str, &str)] = &[];\n"
 		);
+
+		let (Count, Folded, Rows) = super::Fn(&Text).expect("stored table folds");
+
+		assert_eq!(Count, 3);
+
+		assert_eq!(Folded, Digest);
 
 		assert!(Rows.is_empty());
 
-		let Carrying = "pub const DIGEST:&str = \"x\";\n\
-		                 pub const COUNT:usize = 1usize;\n\
-		                 pub const STORED:bool = true;\n\
-		                 pub const ALL:&[(&str, &str)] = &[(\"a\", \"b\")];\n";
+		let Carrying = "pub const DIGEST:&str = \"x\";\npub const COUNT:usize = 1usize;\npub const STORED:bool = true;\npub const ALL:&[(&str, &str)] = &[(\"a\", \"b\")];\n";
 
 		let Fault = super::Fn(Carrying).expect_err("stored rows refused");
 
 		assert!(Fault.contains("must not carry compiled rows"), "{Fault}");
 	}
 }
+

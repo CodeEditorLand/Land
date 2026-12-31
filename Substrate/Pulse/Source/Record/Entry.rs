@@ -1,25 +1,14 @@
-//! # Pulse::Record::Entry: one captured record
+//! # Pulse::Record::Entry: one captured record on the canonical Evidential row
 //!
 //! ## Contract
 //!
-//! - `Struct` records one captured word and its cleaned fields.
+//! - `Struct` is the canonical `Evidential::Record::Row` Container row: the
+//!   closed word and ordered fields; construction, validation and rendering
+//!   are owned by `Evidential::Record::Row` and `Evidential::Record`.
 //!
 //! ## Limits
 //!
-//! - A plain value; `New`, `Text` and `Check` live in child modules.
+//! - Type alias only; no parallel word, field list, joiner or renderer.
 
-pub mod Check;
-
-pub mod New;
-
-pub mod Text;
-
-/// One captured record: a word and its cleaned fields.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
-	/// The record word.
-	pub Word:Evidential::Record::Word::Enum::Enum,
-
-	/// The fields, in order.
-	pub Field:Vec<String>,
-}
+/// One captured record: the canonical printed-record Container row.
+pub type Struct = Evidential::Record::Row::Row;

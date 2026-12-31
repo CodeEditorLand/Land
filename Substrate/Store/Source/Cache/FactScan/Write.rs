@@ -17,7 +17,7 @@
 
 /// Write one record atomically, healing a differing record under the same key.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::Struct,
+	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
 	Record:&super::Record::Envelope,
 ) -> Result<bool, String> {

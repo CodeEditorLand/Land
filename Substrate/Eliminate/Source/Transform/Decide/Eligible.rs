@@ -34,9 +34,9 @@
 
 /// One binding that passed every predicate and the statement that reads it.
 #[derive(Debug, Clone)]
-pub struct Struct {
+pub struct DecideEligible {
 	/// The binding: its name, statement index and cloned initialiser.
-	pub Candidate:Candidate::Struct,
+	pub Candidate:Candidate::DecideCandidate,
 
 	/// The index of the reading statement, relative to the statements after
 	/// the binding.

@@ -502,48 +502,48 @@ fn Report_Counts_Routes_And_Missing_Methods() {
 		("missing2", Flags::REQUEST),
 	]);
 
-	assert_eq!(report.total(), 7);
+	assert_eq!(report.total().Value(), 7);
 
-	assert_eq!(report.covered(), 5);
+	assert_eq!(report.covered().Value(), 5);
 
-	assert_eq!(report.gap_count(), 2);
+	assert_eq!(report.gap_count().Value(), 2);
 
 	assert_eq!(
 		report.missing(),
 		&["missing".to_string(), "missing2".to_string()]
 	);
 
-	assert_eq!(report.count(Decision::Native), 1);
+	assert_eq!(report.count(Decision::Native).Value(), 1);
 
-	assert_eq!(report.count(Decision::Delegate), 1);
+	assert_eq!(report.count(Decision::Delegate).Value(), 1);
 
-	assert_eq!(report.count(Decision::DiscardAck), 1);
+	assert_eq!(report.count(Decision::DiscardAck).Value(), 1);
 
-	assert_eq!(report.count(Decision::Alias("file")), 1);
+	assert_eq!(report.count(Decision::Alias("file")).Value(), 1);
 
-	assert_eq!(report.count(Decision::Generic), 1);
+	assert_eq!(report.count(Decision::Generic).Value(), 1);
 
-	assert_eq!(report.count(Decision::Unavailable), 2);
+	assert_eq!(report.count(Decision::Unavailable).Value(), 2);
 
 	assert!(!report.is_complete());
 
 	let counts = report.counts();
 
-	assert_eq!(counts.native, 1);
+	assert_eq!(counts.native.Value(), 1);
 
-	assert_eq!(counts.alias, 1);
+	assert_eq!(counts.alias.Value(), 1);
 
-	assert_eq!(counts.generic, 1);
+	assert_eq!(counts.generic.Value(), 1);
 
-	assert_eq!(counts.delegate, 1);
+	assert_eq!(counts.delegate.Value(), 1);
 
-	assert_eq!(counts.discard_ack, 1);
+	assert_eq!(counts.discard_ack.Value(), 1);
 
-	assert_eq!(counts.unavailable, 2);
+	assert_eq!(counts.unavailable.Value(), 2);
 
-	assert_eq!(counts.total(), 7);
+	assert_eq!(counts.total().Value(), 7);
 
-	assert_eq!(counts.covered(), 5);
+	assert_eq!(counts.covered().Value(), 5);
 
 	assert_eq!(counts.missing(), 2);
 
@@ -551,9 +551,9 @@ fn Report_Counts_Routes_And_Missing_Methods() {
 
 	assert!(complete.is_complete());
 
-	assert_eq!(complete.gap_count(), 0);
+	assert_eq!(complete.gap_count().Value(), 0);
 
-	assert_eq!(complete.covered(), 1);
+	assert_eq!(complete.covered().Value(), 1);
 
 	assert!(complete.missing().is_empty());
 

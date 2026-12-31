@@ -17,23 +17,23 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// Views read only tables families own: a declared read naming an unknown
 	// table would make `View::Refresh` fail at run time.
-	let Known_Families:Vec<&str> = crate::Foundation::Family::All::Fn()
+	let Known_Families:Vec<String> = crate::Foundation::Family::All::Fn()
 		.iter()
-		.map(|Each| Each.Name)
+		.map(|Each| Each.Name())
 		.collect();
 
 	// Views derived from public families name their projection consistently:
 	// `ID` `Store/<Title>` and `Output` `<Title>.md` for a family that
 	// declares a projection.
-	let Projected:Vec<&str> = crate::Foundation::Family::Public::Fn()
+	let Projected:Vec<String> = crate::Foundation::Family::Public::Fn()
 		.iter()
-		.filter(|Each| Each.Projection.is_some())
-		.map(|Each| Each.Title)
+		.filter(|Each| Each.Projection().is_some())
+		.map(|Each| Each.Title())
 		.collect();
 
 	for Each in S!(crate::Projection::View::Read(Store) |> Default) {
 		for Read in &Each.Reads {
-			if !Known_Families.contains(&Read.as_str()) {
+			if !Known_Families.iter().any(|Name| Name == Read) {
 				Out.push(One(
 					"Every_View_Reads_A_Family",
 					&Each.ID,
@@ -47,7 +47,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 
 		if let Some(Title) = Each.ID.strip_prefix("Store/") {
-			if !Projected.contains(&Title)
+			if !Projected.iter().any(|Each| Each == Title)
 				|| Each.Output != format!("{Title}.md")
 			{
 				Out.push(One(
@@ -70,6 +70,6 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 use std::path::Path;
 
 use super::super::super::super::{
-	Diagnostic::Struct as Diagnostic,
+	Diagnostic::CheckDiagnostic as Diagnostic,
 	One::Fn as One,
 };

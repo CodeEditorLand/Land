@@ -174,7 +174,7 @@ where
 
 		out:&mut Outbox<Event<K, E>>,
 	) {
-		self.counters.stale += 1;
+		self.counters.stale += Carrier::ContainerCount::One();
 
 		self.record(Record {
 			key:None,
@@ -202,7 +202,7 @@ where
 
 		out:&mut Outbox<Event<K, E>>,
 	) {
-		self.counters.rejected += 1;
+		self.counters.rejected += Carrier::ContainerCount::One();
 
 		if self.options.ledger_rejected {
 			let cause = match reason {
@@ -291,13 +291,13 @@ where
 		};
 
 		match kind {
-			RecordKind::Completed => self.counters.completed += 1,
+			RecordKind::Completed => self.counters.completed += Carrier::ContainerCount::One(),
 
-			RecordKind::Failed => self.counters.failed += 1,
+			RecordKind::Failed => self.counters.failed += Carrier::ContainerCount::One(),
 
-			RecordKind::Cancelled => self.counters.cancelled += 1,
+			RecordKind::Cancelled => self.counters.cancelled += Carrier::ContainerCount::One(),
 
-			RecordKind::TimedOut => self.counters.timed_out += 1,
+			RecordKind::TimedOut => self.counters.timed_out += Carrier::ContainerCount::One(),
 
 			_ => {},
 		}
@@ -352,7 +352,7 @@ where
 				flight.op
 			};
 
-			self.counters.coalesced += 1;
+			self.counters.coalesced += Carrier::ContainerCount::One();
 
 			out.push(Event::Coalesced { key, op });
 
@@ -400,7 +400,7 @@ where
 					},
 				);
 
-				self.counters.submitted += 1;
+				self.counters.submitted += Carrier::ContainerCount::One();
 
 				out.push(Event::Started {
 					key,
@@ -432,7 +432,7 @@ where
 		let operations = self.operations.clone();
 
 		for (key, flight) in flights {
-			self.counters.invalidated += 1;
+			self.counters.invalidated += Carrier::ContainerCount::One();
 
 			self.record(Record {
 				key:Some(key),
@@ -459,7 +459,7 @@ where
 
 			if let Some(operations) = operations.clone() {
 				let _ = Hosted::Execution::Spawn::Owned(
-					Hosted::Execution::Lane::Enum::Background,
+					Hosted::Execution::Lane::ExecutionLane::Background,
 					async move {
 						let _ = operations.cancel(flight.op).await;
 					},
@@ -480,7 +480,7 @@ where
 
 		if Hosted::Execution::Runtime::Available() {
 			let _ = Hosted::Execution::Spawn::Owned(
-				Hosted::Execution::Lane::Enum::Background,
+				Hosted::Execution::Lane::ExecutionLane::Background,
 				async move {
 					let won = operations.cancel(op).await;
 
@@ -502,7 +502,7 @@ where
 
 		if Hosted::Execution::Runtime::Available() {
 			let _ = Hosted::Execution::Spawn::Owned(
-				Hosted::Execution::Lane::Enum::Background,
+				Hosted::Execution::Lane::ExecutionLane::Background,
 				async move {
 					let count = operations.cancel_all().await;
 

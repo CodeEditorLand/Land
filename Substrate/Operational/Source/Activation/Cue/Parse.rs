@@ -9,12 +9,12 @@
 //!
 //! - Refuses an unknown machine or an invalid cue.
 
-impl super::Struct {
+impl super::ActivationCue {
 	/// Parse a cue from its single-line text form.
 	pub fn Parse(Text:&str) -> Option<Self> {
 		let (Name, Machine) = Text.rsplit_once(':')?;
 
-		let Out = Self::New(Name, super::super::Machine::Enum::Parse(Machine)?);
+		let Out = Self::New(Name, super::super::Machine::ActivationMachine::Parse(Machine)?);
 
 		Out.Check().ok()?;
 

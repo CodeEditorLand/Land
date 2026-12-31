@@ -29,12 +29,12 @@ pub mod Text;
 
 /// Authoritative evidence for one invocation.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct ActivationReceipt {
 	/// The invocation that produced this receipt.
-	pub Invocation:super::Invocation::Struct,
+	pub Invocation:super::Invocation::ActivationInvocation,
 
 	/// What happened.
-	pub Outcome:super::Outcome::Enum,
+	pub Outcome:super::Outcome::ActivationOutcomeEnum,
 
 	/// A stable evidence/digest string.
 	pub Evidence:String,

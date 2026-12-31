@@ -8,7 +8,7 @@
 //!
 //! ## Limits
 //!
-//! - A JSON array or object is code by its type (`Cell::Enum::Code`), never by
+//! - A JSON array or object is code by its type (`Cell::Code`), never by
 //!   parsing its rendered text.
 
 /// Whether one flat cell is code-like from its text alone: an identifier,

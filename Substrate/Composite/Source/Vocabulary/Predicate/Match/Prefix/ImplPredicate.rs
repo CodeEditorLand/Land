@@ -4,5 +4,5 @@ impl Predicate for Prefix {
 	fn Matches(&self, Value:&str) -> bool { Value.starts_with(&self.0) }
 }
 
-use super::Struct as Prefix;
-use crate::Vocabulary::Predicate::Contract::Predicate::Trait as Predicate;
+use super::MatchPrefix as Prefix;
+use crate::Vocabulary::Predicate::Contract::Predicate::ContractPredicateTrait as Predicate;

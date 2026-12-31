@@ -11,7 +11,7 @@
 
 /// One direct directory entry.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Struct {
+pub struct PortEntryRow {
 	/// The entry's file name.
 	pub Name:String,
 
@@ -19,4 +19,4 @@ pub struct Struct {
 	pub Kind:Entry_Kind,
 }
 
-use super::Entry_Kind::Enum as Entry_Kind;
+use super::Entry_Kind::PortEntry_Kind as Entry_Kind;

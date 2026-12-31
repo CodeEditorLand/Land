@@ -12,6 +12,8 @@
 //!
 //! - Data and pure JSON mechanics only; no file I/O.
 
+pub mod Codec;
+
 pub mod Descriptor;
 
 pub mod JSON;

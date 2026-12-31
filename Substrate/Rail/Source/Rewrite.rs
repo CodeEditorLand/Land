@@ -4,7 +4,7 @@
 //!
 //! - `Fn(<Stream>) -> Result<TokenStream, String>` MUST rewrite every nested
 //!   `#[Rail::when(...)]` / `#[Rail::unless(...)]` attribute in a token stream
-//!   into the `#[cfg(...)]` attribute it denotes.
+//!   into the `#[cfg(...)]` attribute its `Guard` denotes.
 //!
 //! ## Limits
 //!
@@ -23,12 +23,12 @@ pub(crate) fn Fn(Stream:TokenStream2) -> Result<TokenStream2, String> {
 		if Is_Punct(&Tokens[Index], '#') {
 			if let Some(TokenTree::Group(Group_Token)) = Tokens.get(Index + 1) {
 				if Group_Token.delimiter() == Delimiter::Bracket {
-					if let Some((Negate, Flag)) =
+					if let Some(Guard) =
 						Nested_Attribute(&Group_Token.stream())?
 					{
-						let Flag = Ident::new(&Flag, Span::call_site());
+						let Flag = Ident::new(&Guard.Ability.Flag, Span::call_site());
 
-						Out.extend(if Negate {
+						Out.extend(if Guard.Negate {
 							quote! { #[cfg(not(#Flag))] }
 						} else {
 							quote! { #[cfg(#Flag)] }

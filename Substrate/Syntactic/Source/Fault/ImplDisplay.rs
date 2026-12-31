@@ -1,6 +1,6 @@
 //! # Syntactic::Fault::ImplDisplay: ImplDisplay
 
-impl fmt::Display for super::Enum {
+impl fmt::Display for super::SyntacticFaultEnum {
 	fn fmt(&self, Form:&mut fmt::Formatter<'_>) -> fmt::Result {
 		match self {
 			Fault::Missing(At) => write!(Form, "source absent: `{At}`"),
@@ -18,4 +18,4 @@ impl fmt::Display for super::Enum {
 
 use std::{fmt, path::Path};
 
-use crate::Fault::Enum as Fault;
+use crate::Fault::SyntacticFaultEnum as Fault;

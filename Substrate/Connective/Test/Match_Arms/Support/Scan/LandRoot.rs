@@ -26,9 +26,9 @@ use crate::Support::{
 	},
 	Contract::{
 		Allowlisted::Const as Allowlisted,
-		Duplicate::Struct as Duplicate,
-		Kind::Enum as Kind,
-		Token::Struct as Token,
+		Duplicate::ContractDuplicate as Duplicate,
+		Kind::ContractKindEnum as Kind,
+		Token::ContractToken as Token,
 	},
 	Scan::{Tokenize::Fn as Tokenize, WalkRustFiles::Fn as Walk_Rust_Files},
 };

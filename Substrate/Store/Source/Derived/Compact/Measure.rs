@@ -22,7 +22,7 @@
 //!   databases avoid the compaction itself.
 
 /// Measure one redb database's on-disk usage and free-page estimate.
-pub fn Fn(Store:&Path) -> Result<Usage::Struct, String> {
+pub fn Fn(Store:&Path) -> Result<Usage::CompactUsage, String> {
 	if !Store.is_file() {
 		return Err(format!("store absent: `{}`", Store.display()));
 	}
@@ -69,7 +69,7 @@ pub fn Fn(Store:&Path) -> Result<Usage::Struct, String> {
 			Allocated_Bytes,
 		);
 
-	Ok(Usage::Struct {
+	Ok(Usage::CompactUsage {
 		File_Bytes,
 
 		Page_Bytes,

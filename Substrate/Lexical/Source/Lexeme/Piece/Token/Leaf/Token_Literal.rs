@@ -1,6 +1,6 @@
 //! # Lexical::Lexeme::Piece::Token::Leaf::Token_Literal: Token_Literal
 
-impl super::Struct {
+impl super::TokenLeaf {
 	/// Build a leaf from a proc-macro literal token.
 	pub fn Token_Literal(Text:String, Span:Span) -> Self {
 		Self { Joint:false, Kind:Kind::Literal, Span, Text }
@@ -18,4 +18,4 @@ use proc_macro2::{
 	TokenTree as Pm_Tree,
 };
 
-use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
+use crate::Lexeme::Piece::Token::Kind::TokenKindEnum as Kind;

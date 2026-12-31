@@ -34,7 +34,7 @@ pub mod Shape;
 
 /// A compiled lexicon block.
 #[derive(Debug, Clone)]
-pub struct Struct {
+pub struct PipelineTable {
 	/// True for `L! { local ... }`.
 	pub Local:bool,
 
@@ -42,8 +42,8 @@ pub struct Struct {
 	pub Name:Option<String>,
 
 	/// The atom rows.
-	pub Atom:Vec<Atom::Struct>,
+	pub Atom:Vec<Atom::TableAtom>,
 
 	/// The shape rows in declaration order.
-	pub Shape:Vec<Shape::Struct>,
+	pub Shape:Vec<Shape::TableShapeRow>,
 }

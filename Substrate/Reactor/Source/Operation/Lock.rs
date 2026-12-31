@@ -25,7 +25,7 @@ mod Tests {
 	use super::lock;
 
 	#[test]
-	fn Poisoned_Mutex_Is_Recovered() {
+	fn Recover_Poisoned_Mutex_And_Preserve_Owned_Value() {
 		let Value = Arc::new(Mutex::new(7u32));
 
 		let Clone = Value.clone();
@@ -41,5 +41,12 @@ mod Tests {
 		assert!(Value.is_poisoned());
 
 		assert_eq!(*lock(Value.as_ref()), 7);
+
+		// Recovered ownership: a write through the recovered guard is kept and
+		// later acquisitions observe the same single owner.
+		*lock(Value.as_ref()) = 11;
+
+		assert_eq!(*lock(Value.as_ref()), 11);
 	}
 }
+

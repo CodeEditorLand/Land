@@ -1,6 +1,6 @@
 //! # Composite::Vocabulary::Predicate::Match::Suffix: Suffix
 
 /// Suffix match.
-pub struct Struct(pub String);
+pub struct MatchSuffix(pub String);
 
 pub mod ImplPredicate;

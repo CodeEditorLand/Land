@@ -13,4 +13,4 @@ pub(in crate::Vocabulary::Version) fn Fn(Part:&str) -> Option<u32> {
 	Part.parse::<u32>().ok()
 }
 
-use crate::Vocabulary::Version::Version::Struct as Version;
+use crate::Vocabulary::Version::Version::VersionVersion as Version;

@@ -18,14 +18,14 @@
 
 /// The revision digest of one snapshot.
 pub fn Fn(
-	Schema:Schema::Type,
+	Schema:Schema::IdentitySchema,
 
-	Profile:Profile::Enum,
+	Profile:Profile::IdentityProfile,
 
-	Snapshot:&super::Struct,
-) -> Digest::Type {
+	Snapshot:&super::IdentitySnapshotRow,
+) -> Digest::IdentityDigest {
 	let Name =
-		Domain::Name::Fn(Domain::Question::Enum::Revision, &Schema, Profile);
+		Domain::Name::Fn(Domain::Question::DomainQuestion::Revision, &Schema, Profile);
 
 	Seal::Fn(Profile, &Name, &Snapshot.Tree)
 }

@@ -3,7 +3,7 @@
 //! Returns the normalised *original* when no transformation was applied.
 
 pub fn Fn(Source:&str) -> String {
-	transform_with(Source, Options::Struct::Default())
+	transform_with(Source, Options::New::Fn())
 }
 
 use Eliminate::{Contract::Options, Transform};
@@ -13,7 +13,7 @@ use crate::Support::{
 		AssertEliminatesAndCompiles::Fn as assert_eliminates_and_compiles,
 		AssertUnchangedAndCompiles::Fn as assert_unchanged_and_compiles,
 		Compile::Fn as Compile,
-		ScratchDir::Struct as ScratchDir,
+		ScratchDir::ScratchDirectory as ScratchDir,
 	},
 	TransformSupport::{
 		AssertEliminates::Fn as assert_eliminates,

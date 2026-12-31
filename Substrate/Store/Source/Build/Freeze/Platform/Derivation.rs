@@ -460,11 +460,15 @@ impl DomainTrait for PlatformFreeze {
 	}
 
 	fn Encode(Output:&Self::Output) -> Option<Vec<u8>> {
-		serde_json::to_vec(Output).ok()
+		let Value = serde_json::to_value(Output).ok()?;
+
+		Store::Foundation::Metadata::Encode("Derivation", &Value).ok()
 	}
 
 	fn Decode(Bytes:&[u8]) -> Option<Self::Output> {
-		serde_json::from_slice(Bytes).ok()
+		let Value = Store::Foundation::Metadata::Decode(Bytes).ok()?;
+
+		serde_json::from_value::<Self::Output>(Value).ok()
 	}
 
 	fn Provenance(

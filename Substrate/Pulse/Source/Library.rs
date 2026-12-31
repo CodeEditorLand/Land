@@ -2,14 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Capture::Ring::Struct::New(<Capacity>)` MUST bound the ring to
+//! - `Capture::Ring::New::Fn(<Capacity>)` MUST bound the ring to
 //!   `<Capacity>` entries and drop the oldest on overflow.
 //! - `Capture::Fn::Fn(<Word>, <Field>)` MUST push one cleaned entry into the
 //!   process-wide ring.
 //! - `Capture::Drain::Fn()` MUST take every captured entry, oldest first, and
 //!   leave the ring empty.
-//! - `Span::Struct::New(<Name>, <Start>, <End>)` and `Record::Watch::Struct`
-//!   are pure descriptors; no clock, socket or filesystem.
+//! - `Span::New::Fn(<Name>, <Start>, <End>)` and `Record::Watch::New` build
+//!   canonical Container rows; no clock, socket or filesystem.
 //!
 //! ## Limits
 //!
@@ -35,6 +35,8 @@
 	clippy::tabs_in_doc_comments,
 	clippy::unnecessary_lazy_evaluations
 )]
+
+pub mod Carrier;
 
 pub mod Capture;
 

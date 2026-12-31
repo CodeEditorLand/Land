@@ -1,6 +1,6 @@
 //! # Eliminate::Transform::Analyze::Splice::Support::Effect::Before::Visit: the pre-read effect walk
 
-impl<'ast> Visit<'ast> for Struct {
+impl<'ast> Visit<'ast> for EffectBefore {
 	fn visit_expr(&mut self, Node:&'ast Expr) {
 		match self.Found {
 			true => return,
@@ -36,4 +36,4 @@ use syn::{
 	visit::{self, Visit},
 };
 
-use super::{super::Effectful, Struct};
+use super::{super::Effectful, EffectBefore};

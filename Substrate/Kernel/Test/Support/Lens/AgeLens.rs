@@ -9,6 +9,6 @@ pub fn Fn() -> Lens<Person, u8> {
 	Lens::New(|Each| Each.Age, |Each, Value| Each.Age = Value)
 }
 
-use Kernel::Lens::Struct as Lens;
+use Kernel::Lens::KernelLens as Lens;
 
-use super::Person::Struct as Person;
+use super::Person::LensPerson as Person;

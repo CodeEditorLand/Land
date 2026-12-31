@@ -13,7 +13,7 @@ pub(in crate::Transform::Analyze::Live) fn Fn(
 ) -> bool {
 	for Statement in Stmts {
 		let mut Detector =
-			MoveDetector::Struct { Found:false, SkipOperators, Target };
+			MoveDetector::MoveMoveDetector { Found:false, SkipOperators, Target };
 
 		Detector.visit_stmt(Statement);
 

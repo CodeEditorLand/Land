@@ -93,6 +93,14 @@
 //!   `Check`, `Record`, `Limit`, `Error`, `Scan`): typed error codes, byte and
 //!   depth/node/collection limits, forbidden prototype keys and unknown-field
 //!   policy shared by generated DTO checks and protocol handlers.
+//! - Carrier/Container classification: `Cache`, `Process`, `Execution`,
+//!   `Derivation`, `Scan`, `FactScan`, `Debounce`, `Watch`, `Persistence`,
+//!   `Remap`, `Stage` and `File::Port` are shared operational primitives
+//!   (mechanisms) around Containers, not Container fields; they own runtime
+//!   state and typed rows. `Boundary::Descriptor::BoundaryDescriptor` is the one
+//!   opt-in crossing descriptor row over the domain-neutral `Carrier` core, and
+//!   `Template::Substitute` resolves `{{Name}}` holes as canonical
+//!   `Carrier::Placeholder` rows (no local Placeholder type exists).
 //! - `Cache` owns the shared content-addressed skip-cache mechanics (`Limits`,
 //!   `Lock`, `Enabled`, `Clean`, `Collect_Sources`, `Valid_Path`,
 //!   `Sweep_Temps`, `Bounded`): env-bounded limits, token-checked advisory
@@ -114,7 +122,7 @@
 //!   precompiled pattern `Cache` (`Compile`, `Cache`, `Escape`, `Is_Match`,
 //!   `Find`, `Replace_All`).
 //! - `Template` owns deterministic generator rendering (`Mode`, `Escape`,
-//!   `Placeholder`, `Render`, `Certificate`, `Indent`).
+//!   `Substitute`, `Render`, `Certificate`, `Indent`).
 //! - `JSON` owns JSON file reads and writes over `Tabular::Record::JSON`
 //!   (leaves `Parse`, `Read`, `ReadOptional`, `Write`, `WriteText` and `Field`
 //!   for string-field extraction from parsed values).

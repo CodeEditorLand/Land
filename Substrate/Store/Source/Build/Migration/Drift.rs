@@ -6,17 +6,19 @@ pub fn Fn(Store:&Path) -> Result<Vec<(String, String, String)>, String> {
 	let mut Out:Vec<(String, String, String)> = Vec::new();
 
 	for Each in crate::Foundation::Family::Public::Fn() {
-		let Projection = S!(Let_Some(Each.Projection, Projection, {
+		let Some(Projection) = Each.Projection() else {
 			continue;
-		}));
+		};
 
 		let Stored =
-			S!(Let_Some(Stored_Schema::Fn(Store, Projection)?, Stored, {
+			S!(Let_Some(Stored_Schema::Fn(Store, &Projection)?, Stored, {
 				continue;
 			}));
 
-		if Stored != Each.Schema {
-			Out.push((Each.Name.to_string(), Stored, Each.Schema.to_string()));
+		let Schema = Each.Schema();
+
+		if Stored != Schema {
+			Out.push((Each.Name(), Stored, Schema));
 		}
 	}
 

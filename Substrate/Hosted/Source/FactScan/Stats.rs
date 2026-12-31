@@ -27,7 +27,7 @@
 
 /// Typed counters and timings of one scan pass.
 #[derive(Clone, Debug, Default, serde::Serialize, serde::Deserialize)]
-pub struct Struct {
+pub struct FactScanStatsRow {
 	/// Candidate files returned by the walk.
 	pub Files:usize,
 
@@ -124,7 +124,7 @@ pub struct Struct {
 	pub Merge_Ms:u128,
 }
 
-impl Struct {
+impl FactScanStatsRow {
 	/// One tab-free `key=value` line describing the scan.
 	pub fn Line(&self) -> String {
 		format!(

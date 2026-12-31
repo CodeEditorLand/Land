@@ -10,7 +10,7 @@
 //! - Reads only; no store writes.
 
 /// IDs of rows whose region disagrees with the cover of their path.
-pub fn Fn<T:super::Row::Trait>(Rows:&[T]) -> Vec<String> {
+pub fn Fn<T:super::Row::ReflowRowTrait>(Rows:&[T]) -> Vec<String> {
 	Rows.iter()
 		.filter(|Each| {
 			Each.Region()

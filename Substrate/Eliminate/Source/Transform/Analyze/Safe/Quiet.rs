@@ -5,11 +5,11 @@
 pub fn Fn(E:&Expr, Stmts:&[Stmt]) -> bool {
 	let mut Names = Vec::new();
 
-	let mut Collector = FreeNames::Struct { Names:&mut Names };
+	let mut Collector = FreeNames::CheckFreeNames { Names:&mut Names };
 
 	Collector.visit_expr(E);
 
-	let mut Check = QuietCheck::Struct { Names:&Names, Quiet:true };
+	let mut Check = QuietCheck::CheckQuietCheck { Names:&Names, Quiet:true };
 
 	for Statement in Stmts {
 		Check.visit_stmt(Statement);

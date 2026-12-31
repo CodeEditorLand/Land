@@ -2,9 +2,9 @@
 
 #[test]
 fn Fn() {
-	let First = Invocation::Struct::New(Activation::Struct::New(
-		Cue::Struct::New("build.cell", Machine::Enum::Build),
-		Guard::Struct::New("allowed", true),
+	let First = Invocation::ActivationInvocation::New(Activation::ActivationActivation::New(
+		Cue::ActivationCue::New("build.cell", Machine::ActivationMachine::Build),
+		Guard::ActivationGuard::New("allowed", true),
 	));
 
 	assert_eq!(First.Attempt, 1);
@@ -14,7 +14,7 @@ fn Fn() {
 	assert_eq!(Second.Attempt, 2);
 
 	assert_eq!(
-		Invocation::Struct {
+		Invocation::ActivationInvocation {
 			Activation:Second.Activation.clone(),
 			Attempt:u32::MAX
 		}

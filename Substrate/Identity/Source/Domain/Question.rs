@@ -21,7 +21,7 @@
 
 /// One question a digest answers.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum Enum {
+pub enum DomainQuestion {
 	/// Which source.
 	Revision,
 
@@ -46,7 +46,7 @@ pub enum Enum {
 
 // The word the namespace spells for this question.
 Compositional::Names! {
-	Enum: Enum,
+	Enum: DomainQuestion,
 
 	Get: Text,
 

@@ -7,5 +7,5 @@ impl Cell {
 	}
 }
 
-use super::Struct as Cell;
-use crate::Graph::Structure::Attribute::Struct as Attribute;
+use super::StructureCell as Cell;
+use crate::Graph::Structure::Attribute::StructureAttribute as Attribute;

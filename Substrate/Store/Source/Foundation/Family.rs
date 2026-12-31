@@ -59,9 +59,12 @@ thread_local! {
 
 	static Pending_Writes:RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
 
-	static Read_Active:RefCell<Option<Snapshot::Type>> =
+	static Read_Active:RefCell<Option<Snapshot::FamilySnapshotType>> =
 		const { RefCell::new(None) };
 }
+
+#[path = "Family/Codec.rs"]
+pub mod Codec;
 
 #[path = "Family/Record_Commitlog.rs"]
 pub mod Record_Commitlog;
@@ -152,6 +155,13 @@ pub mod Read_Keys;
 
 #[path = "Family/Read_Row.rs"]
 pub mod Read_Row;
+
+/// The compile-time table name of one family table definition.
+pub fn Table_Name(
+	Table:TableDefinition<'static, &'static str, &'static [u8]>,
+) -> &'static str {
+	Table.name()
+}
 
 /// Declare one record family: struct, key, defaults, validation, table
 /// read/write, consistency check and its descriptor row.
@@ -279,7 +289,7 @@ macro_rules! Family {
 
 			let Value = S!(Try(serde_json::to_value(&Each)))?;
 
-			let mut Out = Hosted::Text::Builder::Struct::New();
+			let mut Out = Hosted::Text::Builder::TextBuilderRow::New();
 
 			Out.Text(&format!(
 				"{} {}",
@@ -314,71 +324,81 @@ macro_rules! Family {
 			Ok(Some(Out.Finish()))
 		}
 
-		pub fn Descriptor() -> Tabular::Record::Descriptor::Struct {
-			Tabular::Record::Descriptor::Struct {
-				Name: stringify!($Name),
+		pub fn Descriptor() -> Tabular::Record::Descriptor::RecordDescriptor {
+			let Key_Mode = {
+				#[allow(unused_mut, unused_assignments)]
+				let mut Mode =
+					Tabular::Record::Descriptor::Key_Mode::DescriptorKey_Mode::Full;
 
-				Schema: SCHEMA,
+				$( Mode =
+					Tabular::Record::Descriptor::Key_Mode::DescriptorKey_Mode::$Keys; )?
 
-				Table: $Table,
+				Mode
+			};
 
-				Subject: concat!("Substrate/Store::", stringify!($Name)),
+			let Type = Tabular::Record::Descriptor::Ontology::Build(
+				Tabular::Record::Descriptor::Ontology::Inputs {
+					Name:stringify!($Name),
 
-				Shard: $crate::Shard::Of::Module(module_path!()),
+					Schema:SCHEMA,
 
-				Reads: &[stringify!($Name)],
+					Table:$crate::Foundation::Family::Table_Name($Table),
 
-				Message: $Message,
+					Subject:concat!("Substrate/Store::", stringify!($Name)),
 
-				Title: $Title,
+					Shard:$crate::Shard::Of::Module(module_path!()),
 
-				Projection: None $(.or(Some($Projection)))?,
+					Reads:&[stringify!($Name)],
 
-				Visibility: {
-					#[allow(unused_mut, unused_assignments)]
-					let mut V = "Public";
+					Message:$Message,
 
-					$( V = stringify!($Visibility); )?
+					Title:$Title,
 
-					V
+					Projection:None $(.or(Some($Projection)))?,
+
+					Visibility:{
+						#[allow(unused_mut, unused_assignments)]
+						let mut V = "Public";
+
+						$( V = stringify!($Visibility); )?
+
+						V
+					},
+
+					Event:false $(|| $Event)?,
+
+					Field:&[$( stringify!($Field) ),*],
+
+					Check:concat!(stringify!($Name), "_Consistent"),
+
+					Key_Mode:Key_Mode.As_Str(),
 				},
+			);
 
-				Event: false $(|| $Event)?,
+			Tabular::Record::Descriptor::RecordDescriptor::New(
+				Type,
+				$Table,
+				Tabular::Record::Descriptor::Hooks {
+					Count:|Store: &std::path::Path| {
+						crate::Foundation::Family::Count_Rows::Fn(Store, $Table)
+					},
 
-				Field: &[$( stringify!($Field) ),*],
+					IDs:|Store: &std::path::Path| {
+						crate::Foundation::Family::Read_Keys::Fn(Store, $Table)
+					},
 
-				Check: concat!(stringify!($Name), "_Consistent"),
+					Rows:JSON_Rows,
 
-				Count: |Store: &std::path::Path| {
-					crate::Foundation::Family::Count_Rows::Fn(Store, $Table)
+					Eval:Eval,
+
+					Consistent:Consistent,
 				},
-
-				IDs: |Store: &std::path::Path| {
-					crate::Foundation::Family::Read_Keys::Fn(Store, $Table)
-				},
-
-				Key_Mode: {
-					#[allow(unused_mut, unused_assignments)]
-					let mut Mode =
-						Tabular::Record::Descriptor::Key_Mode::Enum::Full;
-
-					$( Mode =
-						Tabular::Record::Descriptor::Key_Mode::Enum::$Keys; )?
-
-					Mode
-				},
-
-				Rows: JSON_Rows,
-
-				Eval: Eval,
-
-				Consistent: Consistent,
-			}
+			)
 		}
 	};
 }
 
 use std::{cell::RefCell, path::Path, sync::OnceLock};
 
-use redb::{ReadableDatabase, ReadableTable, TableDefinition};
+use redb::{ReadableDatabase, ReadableTable, TableDefinition, TableHandle};
 use serde::{Serialize, de::DeserializeOwned};

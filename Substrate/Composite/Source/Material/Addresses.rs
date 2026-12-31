@@ -6,9 +6,9 @@ pub fn Fn(Materials:&[Material]) -> Vec<String> {
 }
 
 use crate::{
-	Material::Material::Struct as Material,
+	Material::Material::MaterialMaterial as Material,
 	Vocabulary::Catalogue::{
-		Division::Enum as Division,
+		Division::CatalogueDivision as Division,
 		Lookup::Address::Fn as Address,
 	},
 };

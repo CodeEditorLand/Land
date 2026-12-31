@@ -78,7 +78,7 @@ where
 					// At most `max_in_flight` completions can need this
 					// bounded fallback: each admitted operation settles once.
 					let _ = Hosted::Execution::Spawn::Owned(
-						Hosted::Execution::Lane::Enum::Background,
+						Hosted::Execution::Lane::ExecutionLane::Background,
 						async move {
 							let _ = retry.send(pending).await;
 						},

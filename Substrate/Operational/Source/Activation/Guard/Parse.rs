@@ -9,7 +9,7 @@
 //!
 //! - Refuses a non-boolean allow flag or an invalid guard.
 
-impl super::Struct {
+impl super::ActivationGuard {
 	/// Parse a guard from its single-line text form.
 	pub fn Parse(Text:&str) -> Option<Self> {
 		let (Name, Allow) = Text.rsplit_once(':')?;

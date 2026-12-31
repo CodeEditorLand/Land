@@ -8,15 +8,14 @@
 //!   `Rows: { ... }` blocks, and report every hand-written match arm literal
 //!   that repeats a declared row, with its line and the row's line.
 //! - A hand-written arm MUST NOT restate a literal declared in a table; the
-//!   duplicate is refused by `Match_Arms_Are_Derived` (mechanism: `panic!` with
-//!   file, literal and line).
+//!   duplicate is reported by `Check_Source` and refused by the fixture
+//!   negative control `Hand_Written_Arm_Duplicating_A_Row_Is_Refused`.
 //! - `Hand_Written_Arm_Duplicating_A_Row_Is_Refused` MUST find both `"x"` and
 //!   `"y"`; `Declared_Rows_Without_Hand_Written_Arms_Pass` MUST find none.
-//! - The walker MUST skip `Target`, `Dependency`, `node_modules`,
-//!   `Documentation`, `dist` and `build`, and MUST scan only `Substrate/` and
-//!   `Element/` under the Land root.
 //! - Explicit allowlisted duplicates MUST be reported to stdout and MUST NOT
-//!   fail the test.
+//!   fail the fixture negative control.
+//! - The workspace-wide source scan ratchet is owned by Maintain Validate
+//!   (follow-up task from task-117), not by an ad-hoc test scan.
 //!
 //! ## Limits
 //!
@@ -25,9 +24,6 @@
 //!   grammar.
 //! - It checks only string-literal match patterns at arm start; guards and
 //!   complex patterns are recognised only as far as `At_Arrow` allows.
-//! - Files that cannot be read are skipped silently.
-//! - The test scans the workspace `Substrate/` and `Element/` trees, so its
-//!   result depends on sibling sources being present.
 //!
 //! Because: a key literal belongs in one place per file, so a hand-written arm
 //! beside a declared row is drift.
@@ -53,9 +49,6 @@
 
 //! Schema index: declares the test leaves under `Match_Arms/`; each leaf owns
 //! one test.
-
-#[path = "Match_Arms/Match_Arms_Are_Derived.rs"]
-pub mod Match_Arms_Are_Derived;
 
 #[path = "Match_Arms/Hand_Written_Arm_Duplicating_A_Row_Is_Refused.rs"]
 pub mod Hand_Written_Arm_Duplicating_A_Row_Is_Refused;

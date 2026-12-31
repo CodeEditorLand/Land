@@ -8,9 +8,9 @@
 //!
 //! - Holds no items.
 
-impl<T> Struct<T> {
+impl<T> KernelGroup<T> {
 	/// An empty group.
 	pub fn Empty() -> Self { Self { Item:Vec::new() } }
 }
 
-use super::Struct;
+use super::KernelGroup;

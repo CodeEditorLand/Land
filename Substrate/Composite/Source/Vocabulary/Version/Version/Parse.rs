@@ -26,5 +26,5 @@ impl Version {
 	}
 }
 
-use super::Struct as Version;
+use super::VersionVersion as Version;
 use crate::Vocabulary::Version::Parse_Part::Fn as Parse_Part;

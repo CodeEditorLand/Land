@@ -24,7 +24,7 @@
 /// Prune every shard database to the proportional byte budget, isolating
 /// corrupt/unopenable shards and compacting the shards with removals.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::Struct,
+	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
 	Clock:&dyn Hosted::Time::Clock,
 ) -> Result<usize, String> {
@@ -34,7 +34,7 @@ pub fn Fn(
 		return Ok(0);
 	}
 
-	let mut Sessions:BBTreeMap<super::Enum, super::super::Session::Struct> =
+	let mut Sessions:BBTreeMap<super::FactScanShard, super::super::Session::FactScanSession> =
 		BBTreeMap::new();
 
 	let mut Errors:Vec<String> = Vec::new();
@@ -69,9 +69,9 @@ pub fn Fn(
 		};
 	}
 
-	let mut Bytes_By_Shard:BBTreeMap<super::Enum, u64> = BBTreeMap::new();
+	let mut Bytes_By_Shard:BBTreeMap<super::FactScanShard, u64> = BBTreeMap::new();
 
-	let mut Failed:BBTreeSet<super::Enum> = BBTreeSet::new();
+	let mut Failed:BBTreeSet<super::FactScanShard> = BBTreeSet::new();
 
 	for (Shard, Session) in Sessions.iter() {
 		match Session.Record_Bytes() {
@@ -93,7 +93,7 @@ pub fn Fn(
 
 	let mut Removed = 0usize;
 
-	let mut Mutated:BBTreeSet<super::Enum> = BBTreeSet::new();
+	let mut Mutated:BBTreeSet<super::FactScanShard> = BBTreeSet::new();
 
 	for (Shard, Session) in Sessions.iter() {
 		if Failed.contains(Shard) {

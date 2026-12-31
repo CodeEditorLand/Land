@@ -29,20 +29,20 @@ pub fn Fn<State:Clone + PartialEq, Fault>(
 	Max_Passes:usize,
 
 	mut Step:impl FnMut(&State, usize) -> Result<State, Fault>,
-) -> Result<(State, usize), super::Error::Enum<State, Fault>> {
+) -> Result<(State, usize), super::Error::FixErrorEnum<State, Fault>> {
 	let mut Current = Initial;
 
 	let mut Seen:Group<State> = Group::New(vec![Current.clone()]);
 
 	for Pass in 1..=Max_Passes {
-		let Next = Step(&Current, Pass).map_err(super::Error::Enum::Step)?;
+		let Next = Step(&Current, Pass).map_err(super::Error::FixErrorEnum::Step)?;
 
 		if Next == Current {
 			return Ok((Next, Pass));
 		}
 
 		if Seen.Contains(&Next) {
-			return Err(super::Error::Enum::Oscillates {
+			return Err(super::Error::FixErrorEnum::Oscillates {
 				Passes:Pass,
 				State:Next,
 			});
@@ -53,7 +53,7 @@ pub fn Fn<State:Clone + PartialEq, Fault>(
 		Current = Next;
 	}
 
-	Err(super::Error::Enum::Unsettled { Passes:Max_Passes, State:Current })
+	Err(super::Error::FixErrorEnum::Unsettled { Passes:Max_Passes, State:Current })
 }
 
-use crate::Group::Struct as Group;
+use crate::Group::KernelGroup as Group;

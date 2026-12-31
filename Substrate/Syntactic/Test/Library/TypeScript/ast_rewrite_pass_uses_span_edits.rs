@@ -34,10 +34,10 @@ fn Fn() {
 	assert_eq!(Next, "const A = 10;\nconst B = 2;\n");
 
 	let Refused = Rewrite::Fn::Fn("const = ;", "entry.js", |_, _| {
-		Ok::<(), Rewrite::Fault::Enum>(())
+		Ok::<(), Rewrite::Fault::RewriteFaultEnum>(())
 	});
 
-	assert!(matches!(Refused, Err(Rewrite::Fault::Enum::Parse(_))));
+	assert!(matches!(Refused, Err(Rewrite::Fault::RewriteFaultEnum::Parse(_))));
 }
 
 use oxc_ast::ast::NumericLiteral;

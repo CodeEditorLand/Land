@@ -1,7 +1,7 @@
 //! # LibraryStore::Foundation::Snapshot::Load
 
 /// Load the snapshot from one open of the store.
-pub fn Fn(Store:&Path) -> Result<Type, String> {
+pub fn Fn(Store:&Path) -> Result<FoundationSnapshotType, String> {
 	#[cfg(debug_assertions)]
 	let Started = Console::Telemetry::Emit::Timestamp::Fn();
 

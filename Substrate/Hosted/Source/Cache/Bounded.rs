@@ -23,7 +23,7 @@
 use bbtree::unsync::BBTreeMap;
 
 /// A bounded least-recently-used memo.
-pub struct Struct<Key:Ord, Value> {
+pub struct CacheBounded<Key:Ord, Value> {
 	Capacity:usize,
 
 	Entries:BBTreeMap<Key, (u64, Value)>,
@@ -33,10 +33,10 @@ pub struct Struct<Key:Ord, Value> {
 	Tick:u64,
 }
 
-impl<Key:Ord + Clone, Value:Clone> Struct<Key, Value> {
+impl<Key:Ord + Clone, Value:Clone> CacheBounded<Key, Value> {
 	/// Create an empty memo bounded to `Capacity` entries (at least one).
 	pub fn New(Capacity:usize) -> Self {
-		Struct {
+		CacheBounded {
 			Capacity:Capacity.max(1),
 
 			Entries:BBTreeMap::new(),
@@ -109,11 +109,13 @@ impl<Key:Ord + Clone, Value:Clone> Struct<Key, Value> {
 
 #[cfg(test)]
 mod Test {
-	use super::Struct;
+	use super::CacheBounded;
 
+	/// Access refreshes recency, eviction removes the least recently used entry,
+	/// and the map never exceeds its clamped capacity.
 	#[test]
-	fn Get_Touches_And_Eviction_Removes_The_Least_Recently_Used() {
-		let mut Memo:Struct<String, u32> = Struct::New(2);
+	fn Evict_Least_Recently_Used_And_Bound_Entries() {
+		let mut Memo:CacheBounded<String, u32> = CacheBounded::New(2);
 
 		Memo.Put(String::from("a"), 1);
 
@@ -121,8 +123,9 @@ mod Test {
 
 		assert_eq!(Memo.Get(&String::from("a")), Some(1));
 
-		// `a` was touched, so inserting `c` evicts `b`.
 		Memo.Put(String::from("c"), 3);
+
+		assert!(Memo.Len() <= Memo.Capacity());
 
 		assert_eq!(Memo.Len(), 2);
 
@@ -133,9 +136,11 @@ mod Test {
 		assert_eq!(Memo.Get(&String::from("c")), Some(3));
 	}
 
+	/// Replacing an existing key keeps the entry count and its value; clear
+	/// removes every entry so later reads report absence.
 	#[test]
-	fn Put_Replaces_Without_Evicting_And_Clear_Empties() {
-		let mut Memo:Struct<String, u32> = Struct::New(2);
+	fn Replace_By_Key_Without_Evicting_And_Clear_To_Absence() {
+		let mut Memo:CacheBounded<String, u32> = CacheBounded::New(2);
 
 		Memo.Put(String::from("a"), 1);
 
@@ -156,9 +161,10 @@ mod Test {
 		assert_eq!(Memo.Get(&String::from("a")), None);
 	}
 
+	/// Capacity clamps to at least one, so one entry is always retained.
 	#[test]
-	fn Capacity_Is_At_Least_One() {
-		let mut Memo:Struct<String, u32> = Struct::New(0);
+	fn Clamp_Capacity_To_At_Least_One() {
+		let mut Memo:CacheBounded<String, u32> = CacheBounded::New(0);
 
 		assert_eq!(Memo.Capacity(), 1);
 
@@ -171,3 +177,4 @@ mod Test {
 		assert_eq!(Memo.Get(&String::from("b")), Some(2));
 	}
 }
+

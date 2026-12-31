@@ -238,7 +238,7 @@ mod Test {
 	use super::{Resolve, Resolve_Measured, Resolve_Raw, Resources, Workload};
 
 	#[test]
-	fn Adaptive_Default_Uses_CPU_Parallelism_When_Memory_Is_Unknown() {
+	fn Use_CPU_Parallelism_When_Memory_Is_Unknown() {
 		let Resources =
 			Resources { Parallelism:8, Available_Memory_Bytes:None };
 
@@ -246,7 +246,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Adaptive_Default_Is_Bounded_By_Available_Memory_Headroom() {
+	fn Bound_Adaptive_Default_By_Available_Memory_Headroom() {
 		// 2 GiB available -> 1.5 GiB usable; Compiler is 256 MiB per worker.
 		let Resources = Resources {
 			Parallelism:16,
@@ -258,7 +258,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Adaptive_Default_Never_Falls_Below_One_Worker() {
+	fn Keep_Adaptive_Default_At_Least_One_Worker() {
 		let Resources =
 			Resources { Parallelism:16, Available_Memory_Bytes:Some(1024) };
 
@@ -268,7 +268,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Explicit_Override_Is_Clamped_To_Parallelism_And_Can_Exceed_Memory_Default()
+	fn Clamp_Explicit_Override_To_Parallelism_Above_Memory_Default()
 	 {
 		let Resources = Resources {
 			Parallelism:8,
@@ -286,7 +286,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Raw_Override_Parses_Positive_Values_And_Ignores_Invalid_Text() {
+	fn Parse_Raw_Override_And_Ignore_Invalid_Text() {
 		let Resources =
 			Resources { Parallelism:6, Available_Memory_Bytes:None };
 
@@ -305,7 +305,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Parallelism_Zero_And_Huge_Values_Clamp_To_The_Shared_Ceiling() {
+	fn Clamp_Zero_And_Huge_Parallelism_To_Shared_Ceiling() {
 		let None_Memory =
 			Resources { Parallelism:0, Available_Memory_Bytes:None };
 

@@ -70,7 +70,7 @@ where
 	let handle = OperationHandle::new(key, receiver, cancel.clone());
 
 	let _ = Hosted::Execution::Spawn::Owned(
-		Hosted::Execution::Lane::Enum::Normal,
+		Hosted::Execution::Lane::ExecutionLane::Normal,
 		Run_Impl::run(
 			inner.clone(),
 			key,

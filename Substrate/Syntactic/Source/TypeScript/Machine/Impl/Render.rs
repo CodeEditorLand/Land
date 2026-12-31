@@ -1,6 +1,6 @@
 //! # Syntactic::TypeScript::Machine::Impl::Render: Render
 
-impl super::super::super::Struct {
+impl super::super::super::TypeScriptMachine {
 	/// Render every patch through OXC codegen, round-trip it and enter
 	/// `Render`.
 	///
@@ -18,10 +18,10 @@ impl super::super::super::Struct {
 		let mut Output = self.Source.clone();
 
 		for Each in &self.Patches {
-			Output = match self.Model.Find(&Each.Name) {
-				Some(_) => Replace(&Output, &Each.Name, &Each.Value)?,
+			Output = match Model::Source::Find::Fn(&self.Model, &Each.Body.Name) {
+				Some(_) => Replace(&Output, &Each.Body.Name, &Each.Body.Value)?,
 
-				None => Append(&Output, &Each.Name, &Each.Value)?,
+				None => Append(&Output, &Each.Body.Name, &Each.Body.Value)?,
 			};
 		}
 
@@ -66,7 +66,10 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::{
-	Apply::{Append::Fn as Append, Replace::Fn as Replace},
-	Contract::State::Enum as State,
+use crate::TypeScript::{
+	Machine::{
+		Apply::{Append::Fn as Append, Replace::Fn as Replace},
+		Contract::State::ContractStateEnum as State,
+	},
+	Model,
 };

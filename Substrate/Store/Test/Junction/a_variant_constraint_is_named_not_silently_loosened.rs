@@ -21,7 +21,7 @@ fn Fn() {
 	let One = Junction::Fn(&Fixture.Store(), &Need("Rest", "Tree", "Server"))
 		.expect("resolves");
 
-	assert_eq!(One.State, State::Enum::Waiting);
+	assert_eq!(One.State, State::JunctionStateEnum::Waiting);
 
 	assert_eq!(One.Sentence(), "Rest/Tree (variant Server)");
 
@@ -29,7 +29,7 @@ fn Fn() {
 	let Loose = Junction::Fn(&Fixture.Store(), &Need("Rest", "Tree", ""))
 		.expect("resolves");
 
-	assert_eq!(Loose.State, State::Enum::Closed);
+	assert_eq!(Loose.State, State::JunctionStateEnum::Closed);
 }
 
 use std::{cell::Cell, path::Path};
@@ -37,7 +37,7 @@ use std::{cell::Cell, path::Path};
 use LibraryStore::Runtime::Junction::{
 	self,
 	Producer,
-	Producer::Trait as Producer_Trait,
+	Producer::JunctionProducer as Producer_Trait,
 	State,
 };
 

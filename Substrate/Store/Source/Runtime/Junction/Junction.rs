@@ -3,7 +3,7 @@
 /// One resolved junction: the consumer's need, the producer's record, and the
 /// state the bytes put it in.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct JunctionJunction {
 	pub From:String,
 
 	pub Kind:String,
@@ -14,7 +14,7 @@ pub struct Struct {
 
 	pub Digest:Option<String>,
 
-	pub State:State::Enum,
+	pub State:State::JunctionStateEnum,
 
 	pub Why:Option<String>,
 }

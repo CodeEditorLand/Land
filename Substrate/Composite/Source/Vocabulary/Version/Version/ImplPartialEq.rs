@@ -4,4 +4,4 @@ impl PartialEq for Version {
 	fn eq(&self, Other:&Self) -> bool { self.Key() == Other.Key() }
 }
 
-use super::Struct as Version;
+use super::VersionVersion as Version;

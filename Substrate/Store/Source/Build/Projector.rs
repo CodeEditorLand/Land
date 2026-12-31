@@ -21,11 +21,11 @@ pub mod Render;
 macro_rules! Recipes {
 
 	($( $Variant:ident ( $($Stem:literal),+ $(,)? ) ),* $(,)?) => {
-		#[derive(Clone, Copy)]
+		#[derive(Clone)]
 		pub enum Recipe {
 			$($Variant),*,
 
-			Family(&'static str),
+			Family(String),
 		}
 
 		fn Recipe_Of(Stem:&str) -> Option<Recipe> {
@@ -34,8 +34,8 @@ macro_rules! Recipes {
 
 				Other => crate::Foundation::Family::All::Fn()
 					.into_iter()
-					.find(|Each| Each.Title == Other)
-					.map(|Each| Recipe::Family(Each.Name)),
+					.find(|Each| Each.Title() == Other)
+					.map(|Each| Recipe::Family(Each.Name())),
 			}
 		}
 	};
@@ -169,7 +169,7 @@ pub fn Fn(
 	let Rendered:Vec<Result<PathBuf, String>> = Files
 		.par_iter()
 		.map(|(File, Recipe):&(String, Recipe)| -> Result<PathBuf, String> {
-			let Text = Render::Fn(Store, Element, *Recipe)?;
+			let Text = Render::Fn(Store, Element, Recipe.clone())?;
 
 			Projective::File::Write::Fn(Dir, File.as_str(), &Text)
 		})

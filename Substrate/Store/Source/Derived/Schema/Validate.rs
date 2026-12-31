@@ -11,7 +11,7 @@
 //! - Pure validation; publish-time use lives in `Derived::Publish::Write`.
 
 /// Validate one derived row against its kind's declared schema.
-pub fn Fn(Row:&Row::Type) -> Result<(), String> {
+pub fn Fn(Row:&Row::DerivedRowType) -> Result<(), String> {
 	For::Fn(Row.Kind).Validate(Row)
 }
 

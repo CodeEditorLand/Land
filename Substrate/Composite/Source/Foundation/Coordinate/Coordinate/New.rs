@@ -5,4 +5,4 @@ impl Coordinate {
 	pub fn New(Segments:Vec<String>) -> Self { Self { Segments } }
 }
 
-use super::Struct as Coordinate;
+use super::CoordinateCoordinate as Coordinate;

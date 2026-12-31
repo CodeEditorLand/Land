@@ -23,18 +23,18 @@ Declare! {
 
 	let One = &Rows[0];
 
-	assert_eq!(One.Kind, "Flag");
+	assert_eq!(One.Body.Kind, "Flag");
 
-	assert_eq!(One.Name, "Alpha");
+	assert_eq!(One.Body.Name, "Alpha");
 
 	assert_eq!(
-		One.Field,
+		One.Body.Field,
 		vec![
-			Declaration::Binding::Struct {
+			Declaration::Binding::DeclarationBinding {
 				Name:String::from("Enabled"),
 				Value:String::from("\"yes\""),
 			},
-			Declaration::Binding::Struct {
+			Declaration::Binding::DeclarationBinding {
 				Name:String::from("Count"),
 				Value:String::from("3"),
 			},

@@ -7,5 +7,5 @@ impl Connective {
 	}
 }
 
-use super::Struct as Connective;
-use crate::Graph::Vocabulary::Node::Enum as Node;
+use super::StructureConnective as Connective;
+use crate::Graph::Vocabulary::Node::VocabularyNode as Node;

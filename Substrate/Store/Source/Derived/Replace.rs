@@ -14,9 +14,9 @@
 pub fn Fn(
 	Store:&Path,
 
-	Kind:Kind::Enum,
+	Kind:Kind::DerivedKindEnum,
 
-	Rows:&[Row::Type],
+	Rows:&[Row::DerivedRowType],
 ) -> Result<usize, String> {
 	for Row in Rows {
 		Row.Validate()?;
@@ -31,7 +31,7 @@ pub fn Fn(
 		}
 	}
 
-	let mut By_Kind:BBTreeMap<Kind::Enum, Vec<&Row::Type>> = BBTreeMap::new();
+	let mut By_Kind:BBTreeMap<Kind::DerivedKindEnum, Vec<&Row::DerivedRowType>> = BBTreeMap::new();
 
 	By_Kind.insert(Kind, Rows.iter().collect());
 

@@ -7,8 +7,8 @@ impl Connective {
 	}
 }
 
-use super::Struct as Connective;
+use super::StructureConnective as Connective;
 use crate::Graph::{
 	Fold::Digest_Of::Fn as Digest_Of,
-	Vocabulary::Digest::Type as Digest,
+	Vocabulary::Digest::VocabularyDigest as Digest,
 };

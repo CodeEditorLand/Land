@@ -128,11 +128,11 @@ fn Refuses_Distinct_Key_At_Permit_Bound_But_Coalesces_Same_Key() {
 
 		assert_eq!(view.max_in_flight, 1);
 
-		assert_eq!(view.counters.submitted, 1);
+		assert_eq!(view.counters.submitted.Value(), 1);
 
-		assert_eq!(view.counters.coalesced, 1);
+		assert_eq!(view.counters.coalesced.Value(), 1);
 
-		assert_eq!(view.counters.rejected, 1);
+		assert_eq!(view.counters.rejected.Value(), 1);
 
 		assert!(view.ledger.iter().any(|row| {
 			row.kind == RecordKind::Rejected
@@ -170,11 +170,11 @@ fn Refuses_Distinct_Key_At_Permit_Bound_But_Coalesces_Same_Key() {
 
 		let view = handle.snapshot();
 
-		assert_eq!(view.counters.submitted, 2);
+		assert_eq!(view.counters.submitted.Value(), 2);
 
-		assert_eq!(view.counters.completed, 2);
+		assert_eq!(view.counters.completed.Value(), 2);
 
-		assert_eq!(view.counters.rejected, 1);
+		assert_eq!(view.counters.rejected.Value(), 1);
 
 		assert_eq!(view.in_flight, 0);
 
@@ -312,7 +312,7 @@ fn Disabling_Rejected_Rows_Keeps_The_Ledger_For_Admitted_Flights_Only() {
 
 		let view = handle.snapshot();
 
-		assert_eq!(view.counters.rejected, 1);
+		assert_eq!(view.counters.rejected.Value(), 1);
 
 		assert!(view.ledger.is_empty());
 
@@ -371,7 +371,7 @@ fn Zero_Bounds_Are_Clamped_When_The_Broker_Starts() {
 
 		assert_eq!(view.max_in_flight, 1);
 
-		assert_eq!(view.counters.completed, 1);
+		assert_eq!(view.counters.completed.Value(), 1);
 
 		assert!(view.ledger.is_empty());
 

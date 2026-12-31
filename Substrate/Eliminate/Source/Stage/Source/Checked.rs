@@ -11,12 +11,12 @@ pub fn Fn(
 
 	FilePath:&str,
 
-	Options:&Options::Struct,
+	Options:&Options::ContractOptionsRow,
 
-	Validate:TypeScript::Validator::Type,
-) -> Result::Type<Option<String>> {
+	Validate:TypeScript::Validator::TypeScriptValidator,
+) -> Result::ContractResultType<Option<String>> {
 	match crate::Contract::Language::Of::Fn(std::path::Path::new(FilePath)) {
-		Some(crate::Contract::Language::Enum::Rust) => {
+		Some(crate::Contract::Language::ContractLanguage::Rust) => {
 			super::Stamp::Fn(
 				FilePath,
 				crate::Transform::Apply::Preserve::Fn(Source, Options),
@@ -24,10 +24,10 @@ pub fn Fn(
 		},
 
 		Some(
-			crate::Contract::Language::Enum::TS
-			| crate::Contract::Language::Enum::TSX
-			| crate::Contract::Language::Enum::JS
-			| crate::Contract::Language::Enum::JSX,
+			crate::Contract::Language::ContractLanguage::TS
+			| crate::Contract::Language::ContractLanguage::TSX
+			| crate::Contract::Language::ContractLanguage::JS
+			| crate::Contract::Language::ContractLanguage::JSX,
 		) => {
 			TypeScript::Checked::Fn(Source, FilePath, Options, Validate)
 				.map(|(Text, _)| Text)

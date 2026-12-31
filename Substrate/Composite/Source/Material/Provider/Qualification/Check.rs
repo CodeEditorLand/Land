@@ -29,7 +29,7 @@ impl Qualification {
 				)
 			})?;
 
-		if !crate::Vocabulary::Catalogue::Division::Enum::Find(Division_Name)
+		if !crate::Vocabulary::Catalogue::Division::CatalogueDivision::Find(Division_Name)
 			.ok_or_else(|| {
 				format!(
 					"qualification names unknown Division `{Division_Name}`"
@@ -47,5 +47,5 @@ impl Qualification {
 	}
 }
 
-use super::Struct as Qualification;
-use crate::Vocabulary::Catalogue::Division::Enum as Division;
+use super::ProviderQualification as Qualification;
+use crate::Vocabulary::Catalogue::Division::CatalogueDivision as Division;

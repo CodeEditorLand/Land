@@ -9,15 +9,15 @@
 //!
 //! - Reads the variant payload only.
 
-impl Enum {
+impl IdentityCoverageEnum {
 	/// The digest behind this domain, or none when it established nothing.
-	pub fn Digest(&self) -> Option<&super::super::Digest::Type> {
+	pub fn Digest(&self) -> Option<&super::super::Digest::IdentityDigest> {
 		match self {
-			Enum::Complete(Each) | Enum::Partial(Each) => Some(Each),
+			IdentityCoverageEnum::Complete(Each) | IdentityCoverageEnum::Partial(Each) => Some(Each),
 
-			Enum::Unresolved | Enum::NotApplicable => None,
+			IdentityCoverageEnum::Unresolved | IdentityCoverageEnum::NotApplicable => None,
 		}
 	}
 }
 
-use super::Enum;
+use super::IdentityCoverageEnum;

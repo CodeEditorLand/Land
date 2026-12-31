@@ -9,7 +9,7 @@
 //!
 //! - A malformed line is refused naming the line.
 
-impl Struct {
+impl ReportManifest {
 	/// Parse a manifest from its rendered lines.
 	pub fn Parse(Text:&str) -> Result<Self, String> {
 		let mut Out = Self::New();
@@ -19,7 +19,7 @@ impl Struct {
 				continue;
 			}
 
-			Out.Push(super::super::Record::Struct::Parse(Line).ok_or_else(
+			Out.Push(super::super::Record::Parse::Fn(Line).ok_or_else(
 				|| format!("malformed expansion record `{Line}`"),
 			)?);
 		}
@@ -28,4 +28,4 @@ impl Struct {
 	}
 }
 
-use super::Struct;
+use super::ReportManifest;

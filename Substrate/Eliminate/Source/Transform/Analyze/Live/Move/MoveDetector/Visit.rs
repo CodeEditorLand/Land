@@ -1,6 +1,6 @@
 //! # Eliminate::Transform::Analyze::Live::Move::MoveDetector::Visit: the move walk
 
-impl<'ast> Visit<'ast> for Struct<'ast> {
+impl<'ast> Visit<'ast> for MoveMoveDetector<'ast> {
 	fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
 		match self.Found {
 			true => {},
@@ -163,4 +163,4 @@ impl<'ast> Visit<'ast> for Struct<'ast> {
 use syn::visit::Visit;
 
 use crate::Transform::Analyze::Splice::BorrowMethod;
-use super::Struct;
+use super::MoveMoveDetector;

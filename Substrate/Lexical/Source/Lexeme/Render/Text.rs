@@ -2,7 +2,7 @@
 
 /// Render a piece slice to text.
 pub fn Fn(Pieces:&[Piece]) -> String {
-	let mut Output = Hosted::Text::Builder::Struct::New();
+	let mut Output = Hosted::Text::Builder::TextBuilderRow::New();
 
 	for Each in Pieces {
 		match Each {
@@ -23,4 +23,4 @@ pub fn Fn(Pieces:&[Piece]) -> String {
 	Output.Finish()
 }
 
-use crate::Lexeme::Piece::Enum as Piece;
+use crate::Lexeme::Piece::LexemePiece as Piece;

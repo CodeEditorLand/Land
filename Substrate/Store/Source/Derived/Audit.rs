@@ -75,7 +75,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 	// concurrently on the shared Hosted Rayon pool (wasm sequential) and the
 	// results are folded in Kind::All() order below, so the report messages and
 	// the first error are identical to the sequential pass.
-	let Audit_Kind = |Kind:&Kind::Enum| -> Result<Vec<String>, String> {
+	let Audit_Kind = |Kind:&Kind::DerivedKindEnum| -> Result<Vec<String>, String> {
 		let mut Local:Vec<String> = Vec::new();
 
 		let Key = format!("Metadata/derived/{}", Kind.Name());
@@ -167,7 +167,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 			},
 
 			Some(Bytes) => {
-				match serde_json::from_slice::<serde_json::Value>(&Bytes) {
+				match crate::Foundation::Metadata::Decode(&Bytes) {
 					Err(Problem) => {
 						Local.push(format!(
 							"derived kind `{}` metadata does not decode: {Problem}",

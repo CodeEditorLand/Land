@@ -28,6 +28,6 @@ use proc_macro2::{
 
 use crate::Lexeme::Piece::{
 	Convert::{From_Stream::Fn as From_Stream, Group_Of::Fn as Group_Of},
-	Token::Delimiter::Enum as Delimiter,
-	Tree::Group::Struct as Group,
+	Token::Delimiter::TokenDelimiter as Delimiter,
+	Tree::Group::TreeGroup as Group,
 };

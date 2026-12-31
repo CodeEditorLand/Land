@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Type::Struct::Anonymous()` MUST clear every descriptive field and set
+//! - `Type::Anonymous::Fn()` MUST clear every descriptive field and set
 //!   `Seed` to zero; `Current::Fn()` outside any `With` MUST return
 //!   `Anonymous`.
 //!
@@ -12,19 +12,19 @@
 
 #[test]
 fn Fn() {
-	let Out = Type::Anonymous();
+	let Out = Anonymous();
 
-	assert!(Out.Sender.is_empty());
+	assert!(Out.Body.Sender.is_empty());
 
-	assert!(Out.Timestamp.is_empty());
+	assert!(Out.Body.Timestamp.is_empty());
 
-	assert!(Out.Connection.is_empty());
+	assert!(Out.Body.Connection.is_empty());
 
-	assert!(Out.Auth.is_empty());
+	assert!(Out.Body.Auth.is_empty());
 
-	assert!(Out.Database.is_empty());
+	assert!(Out.Body.Database.is_empty());
 
-	assert_eq!(Out.Seed, 0);
+	assert_eq!(Out.Body.Seed, 0);
 
 	assert_eq!(Current(), Out);
 
@@ -34,5 +34,5 @@ fn Fn() {
 use Operational::Context::{
 	Current::Fn as Current,
 	Database::Fn as Database,
-	Type::Struct as Type,
+	Type::Anonymous::Fn as Anonymous,
 };

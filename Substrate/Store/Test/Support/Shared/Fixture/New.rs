@@ -5,7 +5,7 @@
 //! - `New(<Name>)` creates a fresh `<temp>/land-fixture-<Name>-<pid>.dir` with
 //!   `tree/one.js`.
 
-impl Struct {
+impl SharedFixture {
 	/// Create a fresh fixture directory with a seeded `tree/one.js`.
 	///
 	/// # Panics
@@ -23,4 +23,4 @@ impl Struct {
 	}
 }
 
-use super::Struct;
+use super::SharedFixture;

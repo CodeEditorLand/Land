@@ -55,7 +55,7 @@ fn Dropping_Last_Handle_Shuts_Down_Gracefully_And_Ends_The_Session() {
 
 		let _settled = next(&mut events).await;
 
-		wait_for(&mut view, |snapshot| snapshot.counters.completed == 1).await;
+		wait_for(&mut view, |snapshot| snapshot.counters.completed.Value() == 1).await;
 
 		drop(handle);
 
@@ -74,9 +74,9 @@ fn Dropping_Last_Handle_Shuts_Down_Gracefully_And_Ends_The_Session() {
 
 		assert_eq!(final_view.in_flight, 0);
 
-		assert_eq!(final_view.counters.completed, 1);
+		assert_eq!(final_view.counters.completed.Value(), 1);
 
-		assert_eq!(final_view.counters.invalidated, 0);
+		assert_eq!(final_view.counters.invalidated.Value(), 0);
 
 		assert_eq!(final_view.runtime, None);
 
@@ -153,7 +153,7 @@ fn Explicit_Shutdown_Supersedes_Flights_And_Refuses_New_Submissions() {
 
 		assert_eq!(closed_view.in_flight, 0);
 
-		assert_eq!(closed_view.counters.invalidated, 1);
+		assert_eq!(closed_view.counters.invalidated.Value(), 1);
 
 		assert_eq!(closed_view.runtime, None);
 
@@ -187,7 +187,7 @@ fn Explicit_Shutdown_Supersedes_Flights_And_Refuses_New_Submissions() {
 
 		let refused_view = handle.snapshot();
 
-		assert_eq!(refused_view.counters.rejected, 1);
+		assert_eq!(refused_view.counters.rejected.Value(), 1);
 
 		assert!(refused_view.ledger.iter().any(|row| {
 			row.kind == RecordKind::Rejected
@@ -255,7 +255,7 @@ fn Publishes_Snapshots_Through_Latest_And_Bounds_The_Ledger() {
 		let _started = next(&mut events).await;
 
 		wait_for(&mut view, |snapshot| {
-			snapshot.in_flight == 1 && snapshot.counters.submitted == 1
+			snapshot.in_flight == 1 && snapshot.counters.submitted.Value() == 1
 		})
 		.await;
 
@@ -266,7 +266,7 @@ fn Publishes_Snapshots_Through_Latest_And_Bounds_The_Ledger() {
 		let _settled = next(&mut events).await;
 
 		wait_for(&mut view, |snapshot| {
-			snapshot.in_flight == 0 && snapshot.counters.completed == 1
+			snapshot.in_flight == 0 && snapshot.counters.completed.Value() == 1
 		})
 		.await;
 
@@ -290,9 +290,9 @@ fn Publishes_Snapshots_Through_Latest_And_Bounds_The_Ledger() {
 
 		let view_now = handle.snapshot();
 
-		assert_eq!(view_now.counters.submitted, 3);
+		assert_eq!(view_now.counters.submitted.Value(), 3);
 
-		assert_eq!(view_now.counters.completed, 3);
+		assert_eq!(view_now.counters.completed.Value(), 3);
 
 		assert_eq!(view_now.ledger.len(), 2);
 
@@ -307,7 +307,7 @@ fn Publishes_Snapshots_Through_Latest_And_Bounds_The_Ledger() {
 
 		assert_eq!(view_now.ledger_dropped, 1);
 
-		assert_eq!(view_now.runtime.unwrap().completed, 3);
+		assert_eq!(view_now.runtime.unwrap().completed.Value(), 3);
 
 		drop(handle);
 
@@ -355,11 +355,11 @@ fn Failed_Job_Records_Failed_And_Replies_With_Its_Error() {
 
 		let view = handle.snapshot();
 
-		assert_eq!(view.counters.failed, 1);
+		assert_eq!(view.counters.failed.Value(), 1);
 
-		assert_eq!(view.counters.completed, 0);
+		assert_eq!(view.counters.completed.Value(), 0);
 
-		assert_eq!(view.counters.submitted, 1);
+		assert_eq!(view.counters.submitted.Value(), 1);
 
 		assert_eq!(view.in_flight, 0);
 

@@ -12,38 +12,9 @@
 //! - A label only; the policy row decides which action applies to a failure.
 
 /// The recovery action chosen for a failed operation.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub enum Action {
-	/// Try the operation again under the policy budget.
-	Retry,
-
-	/// Use the policy's documented fallback route instead.
-	Fallback,
-
-	/// Continue with a reduced result and report the degradation.
-	Degrade,
-
-	/// Refuse the operation without a retry or fallback.
-	Refuse,
-
-	/// Report the failure to the caller or diagnostic sink and stop.
-	Report,
-
-	/// Treat the failure as fatal for the owning operation or process.
-	Fatal,
-}
+Carrier::Define_Closed_Enum!(Action, Labels = ["retry", "fallback", "degrade", "refuse", "report", "fatal"], Retry, Fallback, Degrade, Refuse, Report, Fatal);
 
 impl Action {
-	/// Every action in declaration order.
-	pub const ALL:[Self; 6] = [
-		Self::Retry,
-		Self::Fallback,
-		Self::Degrade,
-		Self::Refuse,
-		Self::Report,
-		Self::Fatal,
-	];
-
 	/// The lowercase label of this action.
 	pub const fn as_str(self) -> &'static str {
 		match self {

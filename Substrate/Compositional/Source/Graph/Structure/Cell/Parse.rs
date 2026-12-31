@@ -47,11 +47,11 @@ impl Cell {
 	}
 }
 
-use super::Struct as Cell;
+use super::StructureCell as Cell;
 use crate::Graph::{
-	Structure::{Attribute::Struct as Attribute, Port::Struct as Port},
+	Structure::{Attribute::StructureAttribute as Attribute, Port::StructurePort as Port},
 	Vocabulary::{
-		Port_Direction::Enum as Port_Direction,
-		Port_Kind::Enum as Port_Kind,
+		Port_Direction::VocabularyPort_Direction as Port_Direction,
+		Port_Kind::VocabularyPort_Kind as Port_Kind,
 	},
 };

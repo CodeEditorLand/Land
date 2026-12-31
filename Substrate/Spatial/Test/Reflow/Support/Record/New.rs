@@ -1,6 +1,6 @@
 //! # Spatial::Test::Reflow::Support::Record::New
 
-impl super::Struct {
+impl super::SupportRecordRow {
 	pub fn New(ID:&str, Path:&str, Region:&str) -> Self {
 		Self {
 			ID:ID.to_string(),
@@ -22,7 +22,7 @@ use Spatial::{
 	Reflow::{
 		Apply::Fn as Apply,
 		Batch::Fn as Batch,
-		Row::Trait as Row,
+		Row::ReflowRowTrait as Row,
 		Stale::Fn as Stale,
 	},
 };

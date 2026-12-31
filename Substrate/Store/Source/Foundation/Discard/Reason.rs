@@ -6,7 +6,7 @@
 
 /// Why an IPC handler intentionally answers `null`.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub struct Struct(&'static str);
+pub struct DiscardReasonRow(&'static str);
 
 #[path = "Reason/New.rs"]
 pub mod New;

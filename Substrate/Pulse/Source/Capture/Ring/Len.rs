@@ -2,13 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Len() -> usize` MUST return the number of retained entries.
+//! - `Fn(&Ring::Struct) -> usize` MUST return the number of retained entries.
 //!
 //! ## Limits
 //!
 //! - Counts retained entries only.
 
-impl super::Struct {
-	/// Number of retained entries.
-	pub fn Len(&self) -> usize { self.Entries.len() }
-}
+/// Number of retained entries.
+pub fn Fn(Ring:&super::CaptureRing) -> usize { Ring.Body.Entries.len() }

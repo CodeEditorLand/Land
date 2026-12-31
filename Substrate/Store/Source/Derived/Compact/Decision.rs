@@ -88,7 +88,7 @@ impl Reason {
 
 /// One scheduler decision and the usage it was made from.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Struct {
+pub struct CompactDecisionRow {
 	/// Whether compaction should run.
 	pub Compact:bool,
 
@@ -96,17 +96,17 @@ pub struct Struct {
 	pub Reason:Reason,
 
 	/// The measured usage the decision was made from.
-	pub Usage:Usage::Struct,
+	pub Usage:Usage::CompactUsage,
 }
 
 /// Apply the policy thresholds to one measured usage.
 pub fn Decide(
-	Usage:&Usage::Struct,
+	Usage:&Usage::CompactUsage,
 
-	Policy:&Policy::Struct,
+	Policy:&Policy::CompactPolicy,
 
 	Suppressed:bool,
-) -> Struct {
+) -> CompactDecisionRow {
 	let Reason = if Usage.Reclaimable_Bytes == 0 {
 		Reason::Nothing_Reclaimable
 	} else if Usage.Reclaimable_Bytes < Policy.Minimum_Reclaimable_Bytes {
@@ -125,7 +125,7 @@ pub fn Decide(
 		Reason::Eligible
 	};
 
-	Struct { Compact:Reason == Reason::Eligible, Reason, Usage:*Usage }
+	CompactDecisionRow { Compact:Reason == Reason::Eligible, Reason, Usage:*Usage }
 }
 
 use super::{Policy, Usage};

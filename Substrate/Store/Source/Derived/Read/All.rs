@@ -13,16 +13,16 @@
 //! - Holds every row in memory; use `Read::Fn` for one kind.
 
 /// Read every derived kind, sorted by kind then key.
-pub fn Fn(Store:&Path) -> Result<Vec<Row::Type>, String> {
+pub fn Fn(Store:&Path) -> Result<Vec<Row::DerivedRowType>, String> {
 	let Snapshot = super::Snapshot::Fn(Store)?;
 
 	// Each kind is an independent verified table read over the one read
 	// transaction (redb read transactions allow concurrent readers), so the
 	// kinds read concurrently and are folded in kind order below.
-	let Done:Vec<Result<Vec<Row::Type>, String>> =
+	let Done:Vec<Result<Vec<Row::DerivedRowType>, String>> =
 		Kind::All().par_iter().map(|Kind| Snapshot.Read(*Kind)).collect();
 
-	let mut Out:Vec<Row::Type> = Vec::new();
+	let mut Out:Vec<Row::DerivedRowType> = Vec::new();
 
 	for Each in Done {
 		Out.extend(Each?);

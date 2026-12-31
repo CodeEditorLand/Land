@@ -29,8 +29,8 @@ use std::path::Path;
 
 use redb::TableHandle;
 use Tabular::Record::Descriptor::{
-	Key_Mode::Enum as Key_Mode,
-	Struct as Descriptor,
+	Key_Mode::DescriptorKey_Mode as Key_Mode,
+	RecordDescriptor as Descriptor,
 };
 
 use crate::Support::{

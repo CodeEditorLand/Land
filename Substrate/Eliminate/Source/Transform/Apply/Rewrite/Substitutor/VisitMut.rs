@@ -1,6 +1,6 @@
 //! # Eliminate::Transform::Apply::Rewrite::Substitutor::VisitMut: the replacement walk
 
-impl<'a> VisitMut for Struct<'a> {
+impl<'a> VisitMut for RewriteSubstitutor<'a> {
 	fn visit_expr_mut(&mut self, Node:&mut Expr) {
 		match self.Substituted {
 			true => return,
@@ -462,7 +462,7 @@ impl<'a> VisitMut for Struct<'a> {
 	fn visit_item_mut(&mut self, _Node:&mut syn::Item) {}
 }
 
-impl<'a> Struct<'a> {
+impl<'a> RewriteSubstitutor<'a> {
 	// Visit a condition in evaluation order. A `let` pattern's own binding
 	// shadows the rest of the chain, but its initialiser is still an outer
 	// read. Returns true when the target became bound in the condition.
@@ -517,5 +517,5 @@ use crate::Transform::{
 };
 use super::{
 	super::{IsTargetIdentifier, Typed},
-	Struct,
+	RewriteSubstitutor,
 };

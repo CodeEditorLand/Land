@@ -52,13 +52,13 @@ pub fn Maintain_Workers() -> usize {
 }
 
 /// Resolves the configured capacity for `Lane`.
-pub fn Lane_Capacity(Lane:Lane::Enum) -> usize {
+pub fn Lane_Capacity(Lane:Lane::ExecutionLane) -> usize {
 	let Name = match Lane {
-		Lane::Enum::Interactive => "LAND_REACTOR_LANES_INTERACTIVE_CAPACITY",
+		Lane::ExecutionLane::Interactive => "LAND_REACTOR_LANES_INTERACTIVE_CAPACITY",
 
-		Lane::Enum::Normal => "LAND_REACTOR_LANES_NORMAL_CAPACITY",
+		Lane::ExecutionLane::Normal => "LAND_REACTOR_LANES_NORMAL_CAPACITY",
 
-		Lane::Enum::Background => "LAND_REACTOR_LANES_BACKGROUND_CAPACITY",
+		Lane::ExecutionLane::Background => "LAND_REACTOR_LANES_BACKGROUND_CAPACITY",
 	};
 
 	Read::String(Name)

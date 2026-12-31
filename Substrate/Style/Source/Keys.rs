@@ -21,7 +21,7 @@
 //! - Attaches only leading comment-only lines and a same-line trailing comment
 //!   to an entry.
 //!
-//! Cohesive mechanism: `Entry::Struct`, `Container::Struct`, `Sort::Fn` and
+//! Cohesive mechanism: `Entry::Struct`, `Object_Literal::Struct`, `Sort::Fn` and
 //! `Sort::Rewrite_Range::Fn` are shared by the TypeScript sort here and the
 //! Rust `json!` sort in `Maintain`, so both keep the same slot-preserving
 //! rewrite.
@@ -31,7 +31,7 @@
 
 pub mod Collect;
 
-pub mod Container;
+pub mod Object_Literal;
 
 pub mod Entry;
 

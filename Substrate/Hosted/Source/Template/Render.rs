@@ -4,8 +4,8 @@
 //!
 //! - `Fn(<Template>, <Values>, <Mode>) -> Result<String, String>`: escapes
 //!   every value with `Escape::Fn(<Mode>, <Value>)`, then substitutes through
-//!   `Placeholder::Fn`. Unknown or malformed placeholders propagate the
-//!   `Placeholder` error.
+//!   `Substitute::Fn`. Unknown or malformed holes propagate the
+//!   `Substitute` error.
 //! - `MUST` be deterministic and never rescan substituted values.
 //!
 //! ## Limits
@@ -19,7 +19,7 @@ pub fn Fn(
 
 	Values:&[(&str, &str)],
 
-	Mode:&super::Mode::Enum,
+	Mode:&super::Mode::TemplateModeEnum,
 ) -> Result<String, String> {
 	let Escaped:Vec<(String, String)> = Values
 		.iter()
@@ -33,5 +33,5 @@ pub fn Fn(
 		.map(|(Key, Value)| (Key.as_str(), Value.as_str()))
 		.collect();
 
-	super::Placeholder::Fn(Template, &Pairs)
+ 	super::Substitute::Fn(Template, &Pairs)
 }

@@ -42,7 +42,6 @@ crates); build composition lives in [`Maintain`][Maintain] 💪🏻 (including
 | [`Rest`][Rest] ⛱️         | Binary+Library     | 2024    | oxc_allocator, oxc_parser, oxc_transformer, [`Common`][Common] 🧑🏻‍🏭                                                                  | `OXC`-based `TypeScript` compiler                                                                                                                           |
 | [`Exchange`][Exchange] 🔁 | Binary+Library     | 2024    | `Composite`, `Compositional`, `Hosted`, `Store`, `Syntactic`, anyhow, clap                                                         | Element-agnostic export registry                                                                                                                            |
 | [`Maintain`][Maintain] 💪🏻 | Binary+Library     | 2024    | `Composite`, [`Common`][Common] 🧑🏻‍🏭, `Compositional`, `Hosted`, `Identity`, `Store`, clap                                           | Build, update, format, codegen and repository CLI                                                                                                           |
-| [`Water`][Water] 💧       | Library+Binary     | 2024    | `Core`, `Hosted`, `Schema`, `Policy`, clap, git2, redb (excluded research archive)                                                 | Retired surface-table generation pipeline (Maintain owns generation)                                                                                        |
 | [`Cache`][Cache] 📦       | Library            | 2024    | [`Common`][Common] 🧑🏻‍🏭, `Composite`, `Lexeme`, `Store`, bbtree, moka, memmap2                                                       | Process-wide caching primitives                                                                                                                             |
 | [`SideCar`][SideCar] 🚃   | Library+3 Binaries | 2024    | [`Common`][Common] 🧑🏻‍🏭, `Composite`, `Hosted`, `Lexeme`, clap, reqwest, tokio, zip                                                  | Vendored `Node.js` binary manager (`Download`, [`SideCar`][SideCar], `SideCarServe`)                                                                        |
 | [`Grove`][Grove] 🌳       | Library+Binary     | 2024    | [`Common`][Common] 🧑🏻‍🏭, wasmtime, tonic, clap                                                                                       | WASM sandbox for WASM-compiled extensions                                                                                                                   |
@@ -154,6 +153,41 @@ whether the implementation runs in `Rust`, `Node.js`, or `WASM`.
 | `Workspace::DTO::Search::SearchOptions`           | Folder, Includes, Excludes, ignore-file flags           | Search operations           |
 | `Terminal::ShellIntegration::DTO::ShellExecution` | command line, cwd, exit code                            | Terminal shell integration  |
 | `Debug::DTO::Session::DebugSession`               | session identity, configuration, parent session         | Debug session management    |
+
+### Container / Carrier Algebra and Type Ontology 📐
+
+The canonical type system is the Container / Carrier Algebra: `Carrier<S: Sort>`
+is the typed semantic carrier family; `Carrier<EntitySort> = Entity =
+Container/Notice | Link | Facet | Channel | Placeholder | Atom`;
+`Container<Subject: Kind, ...18 slot generics>` is the universal row/constructor
+and `Notice<Subject: Kind> = Container<Subject: Kind>` is its Item/communication
+alias; `Row<Subject> = Item<Subject> = Container<Subject>`;
+`Link<R> = Container<RelationSubject<R>>` with `Edge<R> = Link<R>` and closed
+`RelationKind::Enum`/`Relation` markers; `Facet = Container<FacetKind>` with typed
+`Facets`; core `Channel`/`NoticeChannelRoute`/`NoticeChannelDelivery`; typed
+`Placeholder<Container = ContainerRef, Notice = EntityID>` holes; and the single
+measurement unit `1 Container = 1 C` with `ContainerCount`/`ContainerWeight`/
+`ContainerRatio`/`ContainerMeasure`/`ContainerDimension::Enum`.
+
+The generic core lives in the domain-neutral `Substrate/Carrier` crate (package
+and library `Carrier`, root `Source/Library.rs`) shared by
+`Store`/`Tabular`/`Fact`, `Rest`, `Maintain` and `Common`; `Common::Notice` does
+`pub use Carrier::*;` and adds Common domain subjects and aliases
+(`SurfaceKind`, `TypeShapeKind`, `GapKind`, `ProcessKind`, `KnowledgeKind`,
+`EffectKind`, `Define_Notice_Kind!`, and the domain row aliases). Substrate
+crates import `Carrier::X`; Elements and Maintain import `Common::Notice::X`.
+`Surface` is a thin domain namespace/alias for `Notice<SurfaceKind>` with closed
+`Kind`/`Pattern`/`State`/`Validate`/`Measurement`/`Descriptor` namespaces and
+`TypeShape`/`Gap`/`Report`/`Project`/`Operation`/`Process`/`Knowledge`/`Effect`/
+`Facet`/`Channel`/`Mapping` views, not a parallel root. The Canonical Type
+Ontology layer (`TypeDescriptor` = Container row with
+`TypeID = NoticeID/EntityID`, `TypeRegistry`, `TypeGraph`, `TypeRelation`,
+`TypeInstance`, `TypeSchema`, `TypeField`, `TypeLink`, `TypeRole`, `Capability`,
+`MetaType`, `UniversalType`) lives at `Substrate/Carrier/Source/Ontology.rs` +
+`Source/Ontology/**`, re-exported at the Carrier root and through
+`Common::Notice`; the typed migration manifest lives at
+`Substrate/Carrier/Source/Ontology/Migration.rs` + `Migration/**`. See
+[Container / Carrier Algebra](ContainerCarrierAlgebra.md).
 
 ### [Common][Common] 🧑🏻‍🏭 Error Type 🔬
 
@@ -755,7 +789,6 @@ exclude = [
 	"Dependency/Microsoft/Dependency/Editor/cli",
 	"Dependency/Rolldown/Dependency/Rolldown",
 	"Dependency/Tauri",
-	"Element/Water",
 ]
 members = [
 	"Substrate/Composite",
@@ -797,7 +830,7 @@ overflow-checks = false
 ```
 
 `Element/Maintain`, `Element/Cache` and `Element/Mountain/Lower` are workspace
-members; [Water][Water] 💧 is excluded as a research archive, and the vendored
+members; the retired `Element/Water` archive was deleted, and the vendored
 `Dependency/Tauri` tree and the listed Dependency subprojects are excluded.
 `Substrate/` contributes the 23 shared crates plus `Substrate/Factory/Lexeme`.
 
@@ -862,22 +895,21 @@ edition in their own manifests.
 
 ## Reference Links 🔗
 
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker
+[Air]: https://github.com/CodeEditorLand/Air
+[Cache]: https://github.com/CodeEditorLand/Cache
+[Cocoon]: https://github.com/CodeEditorLand/Cocoon
+[Common]: https://github.com/CodeEditorLand/Common
+[Echo]: https://github.com/CodeEditorLand/Echo
+[Editor]: https://github.com/DependencyCodeEditorLand/Editor
+[Exchange]: https://github.com/CodeEditorLand/Exchange
+[Grove]: https://github.com/CodeEditorLand/Grove
+[Land]: https://github.com/CodeEditorLand/Land
+[Maintain]: https://github.com/CodeEditorLand/Maintain
+[Mist]: https://github.com/CodeEditorLand/Mist
+[Mountain]: https://github.com/CodeEditorLand/Mountain
+[Rest]: https://github.com/CodeEditorLand/Rest
+[SideCar]: https://github.com/CodeEditorLand/SideCar
+[Sky]: https://github.com/CodeEditorLand/Sky
+[Vine]: https://github.com/CodeEditorLand/Vine
+[Wind]: https://github.com/CodeEditorLand/Wind
+[Worker]: https://github.com/CodeEditorLand/Worker

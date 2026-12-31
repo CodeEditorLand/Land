@@ -1,10 +1,11 @@
 //! # Syntactic::Summary::Type::Count: Count
 
-impl super::Struct {
-	/// How many declarations of one kind the file contains.
-	pub fn Count(&self, Kind:&str) -> usize {
-		S!(Counted(self.Items, |Each| Each.Kind == Kind))
-	}
+/// Counts how many declarations of one kind the summary row carries.
+pub fn Fn(Summary:&super::SyntacticSummaryRow, Kind:&str) -> usize {
+	Summary
+		.Body
+		.Items
+		.iter()
+		.filter(|Each| Each.Body.Kind == Kind)
+		.count()
 }
-
-use serde::{Deserialize, Serialize};

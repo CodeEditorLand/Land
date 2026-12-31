@@ -9,9 +9,9 @@
 //!
 //! - Delegates to `Kernel::Identity::DigestOf::Fn`.
 
-impl super::Struct {
+impl super::ActivationReceipt {
 	/// Stable digest of the cue name, attempt, outcome and evidence.
-	pub fn Digest(&self) -> Kernel::Identity::Digest::Type {
+	pub fn Digest(&self) -> Kernel::Identity::Digest::IdentityDigest {
 		Kernel::Identity::DigestOf::Fn(&self.Text())
 	}
 }

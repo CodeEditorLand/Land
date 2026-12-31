@@ -8,9 +8,9 @@
 //!
 //! - Reads the stored field only.
 
-impl Struct {
+impl KernelPosition {
 	/// Whether this is the first position.
 	pub fn Is_Start(self) -> bool { self.0 == 0 }
 }
 
-use super::Struct;
+use super::KernelPosition;

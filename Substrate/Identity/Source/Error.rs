@@ -25,7 +25,7 @@
 
 /// A capture failure, with the reason the caller reports.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum Enum {
+pub enum IdentityErrorEnum {
 	/// A repository could not be opened, read or resolved.
 	Git(String),
 
@@ -61,5 +61,5 @@ pub mod Result {
 	//! failure shape from describing the same failure.
 
 	/// A capture result: the value, or the reason there is none.
-	pub type Type<T> = std::result::Result<T, super::Enum>;
+	pub type ErrorResultType<T> = std::result::Result<T, super::IdentityErrorEnum>;
 }

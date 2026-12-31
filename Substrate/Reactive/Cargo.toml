@@ -18,7 +18,15 @@ workspace = true
 name = "Reactive"
 path = "Source/Library.rs"
 
+[dependencies]
+# --- Workspace crates ---
+Carrier = { workspace = true }
+
 # Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]
 name = "Schedule"
 path = "Test/Schedule.rs"
+
+[[test]]
+name = "Carrier"
+path = "Test/Carrier.rs"

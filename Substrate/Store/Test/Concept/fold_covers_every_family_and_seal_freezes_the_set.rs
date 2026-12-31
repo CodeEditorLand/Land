@@ -32,10 +32,7 @@ fn Fn() {
 
 	assert_eq!(
 		Seal.Value,
-		serde_json::to_string(&Concept::Set_Digest::Fn(
-			&Concept::Read(&At).expect("read"),
-		))
-		.expect("json")
+		Concept::Set_Digest::Fn(&Concept::Read(&At).expect("read"))
 	);
 
 	LibraryStore::Build::Freeze::Write(&At, &[Seal])

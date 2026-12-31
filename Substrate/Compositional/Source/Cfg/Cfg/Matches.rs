@@ -5,4 +5,4 @@ impl Cfg {
 	pub fn Matches(&self, Name:&str) -> bool { self.Flags.contains_key(Name) }
 }
 
-use super::Struct as Cfg;
+use super::CfgCfg as Cfg;

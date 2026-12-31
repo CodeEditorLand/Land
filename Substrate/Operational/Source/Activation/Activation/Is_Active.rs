@@ -9,9 +9,9 @@
 //!
 //! - Compares the state with `Active` only.
 
-impl super::Struct {
+impl super::ActivationActivation {
 	/// Whether the activation is currently active.
 	pub fn Is_Active(&self) -> bool {
-		self.State == super::super::State::Enum::Active
+		self.State == super::super::State::ActivationStateEnum::Active
 	}
 }

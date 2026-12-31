@@ -1,6 +1,6 @@
 //! # LibraryStore::Foundation::Family::Write_Rows
 
-/// Replace a table's rows with the validated, JSON-encoded rows. A replacing
+/// Replace a table's rows with the validated, canonical typed-binary (`LTF1`) rows. A replacing
 /// write whose incoming canonical digest already equals the stored projection
 /// digest and whose projection metadata exists skips the row table entirely.
 /// Otherwise rows whose stored bytes already equal the encoded bytes are left
@@ -65,13 +65,17 @@ pub fn Fn<T:Serialize>(
 
 	let Added = Keys.join("\u{2}");
 
-	// Serialize every row before the transaction opens: JSON encoding of a
-	// large table is a real share of a write, and doing it inside the
-	// transaction would hold the single-writer lock for that whole time.
+	// Encode every row as canonical typed binary (`LTF1`) before the transaction
+	// opens: encoding a large table is a real share of a write, and doing it
+	// inside the transaction would hold the single-writer lock for that whole time.
 	let Encoded:Vec<(String, Vec<u8>)> = Rows
 		.iter()
 		.zip(Keys)
-		.map(|(Each, Key)| Ok((Key, S!(Try(serde_json::to_vec(Each)))?)))
+		.map(|(Each, Key)| {
+			let Bytes = S!(Try(crate::Foundation::Family::Codec::Encode(&Key, Each)))?;
+
+			Ok((Key, Bytes))
+		})
 		.collect::<Result<Vec<_>, String>>()?;
 
 	// `Scope` names a field whose value is the key's first segment: only rows

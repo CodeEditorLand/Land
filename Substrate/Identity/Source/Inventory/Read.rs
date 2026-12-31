@@ -40,7 +40,7 @@
 ///
 /// Returns `Err` when the package directory or one of its entries cannot be
 /// read.
-pub fn Fn(Package:&Path) -> super::super::Error::Result::Type<Struct> {
+pub fn Fn(Package:&Path) -> super::super::Error::Result::ErrorResultType<IdentityInventory> {
 	let mut Files:Vec<String> = Vec::new();
 
 	let mut Directories:Vec<String> = Vec::new();
@@ -66,7 +66,7 @@ pub fn Fn(Package:&Path) -> super::super::Error::Result::Type<Struct> {
 	let (Lock, Absent) = super::Lockfile::Fn(Package);
 
 	let Entries = std::fs::read_dir(Package).map_err(|Each| {
-		super::super::Error::Enum::IO(format!("{}: {Each}", Package.display()))
+		super::super::Error::IdentityErrorEnum::IO(format!("{}: {Each}", Package.display()))
 	})?;
 
 	let mut Root:Vec<(String, bool)> = Vec::new();
@@ -76,7 +76,7 @@ pub fn Fn(Package:&Path) -> super::super::Error::Result::Type<Struct> {
 		// it would produce an inventory that claims to describe a directory it
 		// could only partly see.
 		let Each = Each.map_err(|Cause| {
-			super::super::Error::Enum::IO(format!(
+			super::super::Error::IdentityErrorEnum::IO(format!(
 				"{}: {Cause}",
 				Package.display()
 			))
@@ -154,23 +154,23 @@ pub fn Fn(Package:&Path) -> super::super::Error::Result::Type<Struct> {
 		None => {},
 	}
 
-	Ok(Struct {
+	Ok(IdentityInventory {
 		Absent,
 		Directories,
 		Environment:vec![
-			super::Variable::Fn("TARGET", Class::Enum::Cargo),
-			super::Variable::Fn("HOST", Class::Enum::Cargo),
-			super::Variable::Fn("PROFILE", Class::Enum::Cargo),
-			super::Variable::Fn("OPT_LEVEL", Class::Enum::Cargo),
-			super::Variable::Fn("DEBUG", Class::Enum::Cargo),
-			super::Variable::Fn("CARGO_CFG_PANIC", Class::Enum::Cargo),
-			super::Variable::Fn("CARGO_CFG_TARGET_FEATURE", Class::Enum::Cargo),
+			super::Variable::Fn("TARGET", Class::InventoryClass::Cargo),
+			super::Variable::Fn("HOST", Class::InventoryClass::Cargo),
+			super::Variable::Fn("PROFILE", Class::InventoryClass::Cargo),
+			super::Variable::Fn("OPT_LEVEL", Class::InventoryClass::Cargo),
+			super::Variable::Fn("DEBUG", Class::InventoryClass::Cargo),
+			super::Variable::Fn("CARGO_CFG_PANIC", Class::InventoryClass::Cargo),
+			super::Variable::Fn("CARGO_CFG_TARGET_FEATURE", Class::InventoryClass::Cargo),
 			super::Variable::Fn(
 				"CARGO_ENCODED_RUSTFLAGS",
-				Class::Enum::External,
+				Class::InventoryClass::External,
 			),
-			super::Variable::Fn("RUSTFLAGS", Class::Enum::External),
-			super::Variable::Fn("RUSTC", Class::Enum::External),
+			super::Variable::Fn("RUSTFLAGS", Class::InventoryClass::External),
+			super::Variable::Fn("RUSTC", Class::InventoryClass::External),
 		],
 		Files,
 		Lock,
@@ -182,7 +182,7 @@ pub fn Fn(Package:&Path) -> super::super::Error::Result::Type<Struct> {
 
 use std::path::{Path, PathBuf};
 
-use super::{Class, Environment, Slashed, Struct};
+use super::{Class, Environment, Slashed, IdentityInventory};
 
 /// Package-root directories that are not semantic build inputs: VCS/editor
 /// metadata, documentation, tests, generated/cache trees and platform payload

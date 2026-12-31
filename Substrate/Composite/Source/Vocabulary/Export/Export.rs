@@ -2,7 +2,7 @@
 
 /// One Element-agnostic export declaration.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct ExportExport {
 	/// Stable identity `Owner/Name`.
 	pub ID:String,
 
@@ -50,6 +50,6 @@ pub mod Parse;
 pub mod Text;
 
 use crate::Vocabulary::{
-	Dialect::Dialect::Struct as Dialect,
-	Version::Version::Struct as Version,
+	Dialect::Dialect::DialectDialect as Dialect,
+	Version::Version::VersionVersion as Version,
 };

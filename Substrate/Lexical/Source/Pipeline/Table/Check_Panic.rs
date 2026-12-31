@@ -3,7 +3,7 @@
 pub(in crate::Pipeline::Table) fn Fn(
 	Name:&str,
 
-	Pieces:&[Piece::Enum],
+	Pieces:&[Piece::LexemePiece],
 ) -> Result<(), String> {
 	let mut Previous:Option<String> = None;
 
@@ -11,17 +11,17 @@ pub(in crate::Pipeline::Table) fn Fn(
 
 	while Index < Pieces.len() {
 		match &Pieces[Index] {
-			Piece::Enum::Group(Group) => Fn(Name, &Group.Pieces)?,
+			Piece::LexemePiece::Group(Group) => Fn(Name, &Group.Pieces)?,
 
-			Piece::Enum::Leaf(Leaf) => {
+			Piece::LexemePiece::Leaf(Leaf) => {
 				let Text = Leaf.Text.as_str();
 
-				if Leaf.Kind == crate::Lexeme::Piece::Token::Kind::Enum::Ident {
+				if Leaf.Kind == crate::Lexeme::Piece::Token::Kind::TokenKindEnum::Ident {
 					if matches!(
 						Text,
 						"panic" | "todo" | "unimplemented" | "unreachable"
 					) {
-						if let Some(Piece::Enum::Leaf(Next)) =
+						if let Some(Piece::LexemePiece::Leaf(Next)) =
 							Pieces.get(Index + 1)
 						{
 							if Next.Text == "!" {

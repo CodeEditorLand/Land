@@ -2,13 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Capacity() -> usize` MUST return the ring's fixed capacity.
+//! - `Fn(&Ring::Struct) -> usize` MUST return the ring's fixed capacity.
 //!
 //! ## Limits
 //!
 //! - The capacity never changes after construction.
 
-impl super::Struct {
-	/// The ring's fixed capacity.
-	pub fn Capacity(&self) -> usize { self.Capacity }
-}
+/// The ring's fixed capacity.
+pub fn Fn(Ring:&super::CaptureRing) -> usize { Ring.Body.Capacity }

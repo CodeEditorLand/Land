@@ -1,8 +1,16 @@
-//! # Syntactic::TypeScript::Validate::Diagnostic: Diagnostic
+//! # Syntactic::TypeScript::Validate::Diagnostic: one tsrs diagnostic Container row
+//!
+//! ## Contract
+//!
+//! - One diagnostic reported by `tsrs` is a canonical
+//!   `Carrier::Container<DiagnosticKind>` row; its typed fields live in `Body`
+//!   and its identity is `NoticeID`.
 
-/// One diagnostic reported by `tsrs`.
+use Carrier::Define_Container_Kind;
+
+/// Typed body of one tsrs diagnostic Container row.
 #[derive(Debug, Clone)]
-pub struct Struct {
+pub struct Body {
 	/// The file the diagnostic points at.
 	pub Path:String,
 
@@ -22,18 +30,7 @@ pub struct Struct {
 	pub Message:String,
 }
 
-use std::{
-	io::Write,
-	path::{Path, PathBuf},
-	sync::{Arc, Mutex},
-	time::Duration,
-};
+Define_Container_Kind!(DiagnosticKind, "TypeScriptValidateDiagnostic", Body);
 
-use tsrs_ast::Diagnostic as Compiler_Diagnostic;
-use tsrs_core::P;
-use tsrs_diagnostics::Category;
-use tsrs_execute::{
-	execute,
-	tsc::{ReadWriteCloser, System},
-};
-use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
+/// One diagnostic reported by `tsrs` as a Container row.
+pub type ValidateDiagnosticRow = Carrier::Container<DiagnosticKind>;

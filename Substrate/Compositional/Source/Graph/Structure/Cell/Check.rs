@@ -56,4 +56,4 @@ impl Cell {
 
 use bbtree::unsync::BBTreeSet;
 
-use super::Struct as Cell;
+use super::StructureCell as Cell;

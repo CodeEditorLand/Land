@@ -17,7 +17,7 @@
 /// Assert the transform is idempotent and its first-pass output compiles.
 #[test]
 fn Idempotent() {
-	let ResolvedOptions = Options::Struct::Default();
+	let ResolvedOptions = Options::New::Fn();
 
 	let First = Transform::Apply::Preserve::Fn(
 		r#"fn f() -> i32 { let X = 5i32; X }"#,

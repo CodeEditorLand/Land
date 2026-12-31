@@ -11,7 +11,7 @@ impl Material {
 
 		let Out = Self::New(
 			Parts[0],
-			crate::Vocabulary::Catalogue::Division::Enum::Find(Parts[1])?,
+			crate::Vocabulary::Catalogue::Division::CatalogueDivision::Find(Parts[1])?,
 			Parts[2],
 			Parts[3],
 			Parts[4],
@@ -23,5 +23,5 @@ impl Material {
 	}
 }
 
-use super::Struct as Material;
-use crate::Vocabulary::Catalogue::Division::Enum as Division;
+use super::MaterialMaterial as Material;
+use crate::Vocabulary::Catalogue::Division::CatalogueDivision as Division;

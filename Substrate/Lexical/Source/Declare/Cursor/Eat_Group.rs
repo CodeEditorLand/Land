@@ -1,6 +1,6 @@
 //! # Lexical::Declare::Cursor::Eat_Group: Eat_Group
 
-impl<'a> super::Struct<'a> {
+impl<'a> super::DeclareCursor<'a> {
 	/// Consume the next piece when it is a group, with its delimiter.
 	pub fn Eat_Group(&mut self) -> Option<&'a Group> {
 		match self.Peek()? {
@@ -15,4 +15,4 @@ impl<'a> super::Struct<'a> {
 	}
 }
 
-use crate::Lexeme::Piece::{Enum as Piece, Tree::Group::Struct as Group};
+use crate::Lexeme::Piece::{LexemePiece as Piece, Tree::Group::TreeGroup as Group};

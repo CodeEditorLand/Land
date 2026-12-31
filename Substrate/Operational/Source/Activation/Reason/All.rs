@@ -8,7 +8,7 @@
 //!
 //! - Six reasons only.
 
-impl super::Enum {
+impl super::ActivationReason {
 	/// Every reason.
 	pub fn All() -> [Self; 6] {
 		[

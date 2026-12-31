@@ -39,6 +39,6 @@ use bbtree::unsync::{BBTreeMap, BBTreeSet};
 
 use crate::Graph::{
 	Fold::Visit::Fn as Visit,
-	Structure::Connection::Struct as Connection,
-	Vocabulary::Node::Enum as Node,
+	Structure::Connection::StructureConnection as Connection,
+	Vocabulary::Node::VocabularyNode as Node,
 };

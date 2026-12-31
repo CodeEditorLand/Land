@@ -14,4 +14,4 @@ pub fn Fn() -> Result<Table, String> {
 	Lexical::Pipeline::Compile::Fn::Fn(include_str!("../Definition.rs"))
 }
 
-use Lexical::Pipeline::Table::Struct as Table;
+use Lexical::Pipeline::Table::PipelineTable as Table;

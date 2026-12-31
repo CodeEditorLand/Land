@@ -50,20 +50,20 @@ pub mod Outcome;
 /// Returns an invalid-effect refusal, a stage refusal or a receipt-store
 /// refusal.
 pub fn Fn(
-	Effect:&Enum,
+	Effect:&GenerationEffect,
 
 	DryRun:bool,
 
 	Store:Option<&Path>,
 
-	Stage:&dyn Stage::Trait,
-) -> Result<Outcome::Struct, String> {
+	Stage:&dyn Stage::ApplyStageTrait,
+) -> Result<Outcome::ApplyOutcomeRow, String> {
 	Effect.Validate()?;
 
 	let Name = Effect.Text().to_string();
 
 	match Effect {
-		Enum::Write { Path, Bytes, Producer } => {
+		GenerationEffect::Write { Path, Bytes, Producer } => {
 			let At = Path::new(Path);
 
 			let Changed = match DryRun {
@@ -72,7 +72,7 @@ pub fn Fn(
 				false => Stage.Write(At, Bytes, Producer)?,
 			};
 
-			Ok(Outcome::Struct {
+			Ok(Outcome::ApplyOutcomeRow {
 				Effect:Name,
 
 				Path:Some(Path.clone()),
@@ -85,7 +85,7 @@ pub fn Fn(
 			})
 		},
 
-		Enum::Delete { Path } => {
+		GenerationEffect::Delete { Path } => {
 			let At = Path::new(Path);
 
 			let Existed = match DryRun {
@@ -108,7 +108,7 @@ pub fn Fn(
 				false => Stage.Delete(At)?,
 			};
 
-			Ok(Outcome::Struct {
+			Ok(Outcome::ApplyOutcomeRow {
 				Effect:Name,
 
 				Path:Some(Path.clone()),
@@ -121,7 +121,7 @@ pub fn Fn(
 			})
 		},
 
-		Enum::Record { Receipt, Produced_By } => {
+		GenerationEffect::Record { Receipt, Produced_By } => {
 			if !DryRun {
 				let Store = Store.ok_or_else(|| {
 					String::from(
@@ -152,7 +152,7 @@ pub fn Fn(
 				)?;
 			}
 
-			Ok(Outcome::Struct {
+			Ok(Outcome::ApplyOutcomeRow {
 				Effect:Name,
 
 				Path:None,
@@ -165,8 +165,8 @@ pub fn Fn(
 			})
 		},
 
-		Enum::Watch { Path } => {
-			Ok(Outcome::Struct {
+		GenerationEffect::Watch { Path } => {
+			Ok(Outcome::ApplyOutcomeRow {
 				Effect:Name,
 
 				Path:Some(Path.clone()),
@@ -183,6 +183,6 @@ pub fn Fn(
 
 use std::path::Path;
 
-use Stage::Trait as _;
+use Stage::ApplyStageTrait as _;
 
-use super::Enum;
+use super::GenerationEffect;

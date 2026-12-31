@@ -5,6 +5,7 @@ use Reactor::{
 	Routing::{
 		Candidate,
 		Contract,
+		Endpoint,
 		Fidelity,
 		Health,
 		Kind,
@@ -14,7 +15,6 @@ use Reactor::{
 		ResultKind,
 		Route,
 		Router,
-		Surface,
 	},
 };
 
@@ -68,7 +68,7 @@ fn Fn() {
 
 	assert!(Contract::Request().ordered(true).ordered);
 
-	let Read = Surface::new(
+	let Read = Endpoint::new(
 		"file:read",
 		"FileSystem",
 		Contract::ReadOnlyRequest(),
@@ -86,7 +86,7 @@ fn Fn() {
 		],
 	);
 
-	let Write = Surface::new(
+	let Write = Endpoint::new(
 		"file:write",
 		"FileSystem",
 		Contract::Request(),
@@ -104,7 +104,7 @@ fn Fn() {
 	)
 	.requiring(Fidelity::Unverified);
 
-	let Event = Surface::new(
+	let Event = Endpoint::new(
 		"event:changed",
 		"Events",
 		Contract::Event(),
@@ -120,7 +120,7 @@ fn Fn() {
 	)
 	.requiring(Fidelity::Degraded);
 
-	let Notification = Surface::new(
+	let Notification = Endpoint::new(
 		"notification:changed",
 		"Notifications",
 		Contract::Notification(),
@@ -136,7 +136,7 @@ fn Fn() {
 	)
 	.requiring(Fidelity::Degraded);
 
-	let RequestDiscardOnly = Surface::new(
+	let RequestDiscardOnly = Endpoint::new(
 		"request:discard-only",
 		"Requests",
 		Contract::Request(),
@@ -148,7 +148,7 @@ fn Fn() {
 	);
 
 	let Plan = Plan::new(vec![
-		Surface::new(
+		Endpoint::new(
 			"stream:discard-only",
 			"Streams",
 			Contract::Stream(),
@@ -172,7 +172,7 @@ fn Fn() {
 
 	assert!(Plan.find("absent").is_none());
 
-	assert_eq!(Plan.surfaces()[0].name, "event:changed");
+	assert_eq!(Plan.endpoints()[0].name, "event:changed");
 
 	let Available = CapabilitySet::from(
 		&[Cap("file.read"), Cap("event.native"), Cap("ext.host")][..],
@@ -268,7 +268,7 @@ fn Fn() {
 
 	assert!(Unknown.is_gap());
 
-	assert_eq!(Unknown.reason, "UnlistedSurface");
+	assert_eq!(Unknown.reason, "UnlistedEndpoint");
 
 	assert!(!Unknown.is_parity());
 
@@ -292,7 +292,7 @@ fn Fn() {
 	assert!(!CompatibleReport.is_complete());
 
 	assert_eq!(
-		CompatibleReport.gap_surfaces,
+		CompatibleReport.gap_endpoints,
 		vec!["request:discard-only", "stream:discard-only"]
 	);
 
@@ -309,7 +309,7 @@ fn Fn() {
 	assert_eq!(ParityReport.gaps, 3);
 
 	assert_eq!(
-		ParityReport.gap_surfaces,
+		ParityReport.gap_endpoints,
 		vec![
 			"notification:changed",
 			"request:discard-only",
@@ -430,11 +430,11 @@ fn Fn() {
 
 	assert!(!Router.health("native:write").expect("health").is_open());
 
-	// The bounded ledger retains only the newest two distinct surfaces.
+	// The bounded ledger retains only the newest two distinct endpoints.
 	let Bounded = Router::new(Plan::new(vec![Write.clone()]), 2, 2);
 
 	Bounded.record(&Observation::new(
-		"surface:a",
+		"endpoint:a",
 		Route::Native,
 		"impl:a",
 		Fidelity::Exact,
@@ -442,7 +442,7 @@ fn Fn() {
 	));
 
 	Bounded.record(&Observation::new(
-		"surface:b",
+		"endpoint:b",
 		Route::Native,
 		"impl:b",
 		Fidelity::Equivalent,
@@ -450,7 +450,7 @@ fn Fn() {
 	));
 
 	Bounded.record(&Observation::new(
-		"surface:b",
+		"endpoint:b",
 		Route::Native,
 		"impl:b",
 		Fidelity::Equivalent,
@@ -458,7 +458,7 @@ fn Fn() {
 	));
 
 	Bounded.record(&Observation::new(
-		"surface:c",
+		"endpoint:c",
 		Route::Unavailable,
 		"",
 		Fidelity::Incompatible,
@@ -483,19 +483,19 @@ fn Fn() {
 
 	assert_eq!(Report.len(), 2);
 
-	assert_eq!(Report.surfaces[0].0, "surface:b");
+	assert_eq!(Report.endpoints[0].0, "endpoint:b");
 
-	assert_eq!(Report.surfaces[0].1.observations, 2);
+	assert_eq!(Report.endpoints[0].1.observations, 2);
 
-	assert_eq!(Report.surfaces[0].1.failed, 1);
+	assert_eq!(Report.endpoints[0].1.failed, 1);
 
-	assert_eq!(Report.surfaces[0].1.best_fidelity, Fidelity::Equivalent);
+	assert_eq!(Report.endpoints[0].1.best_fidelity, Fidelity::Equivalent);
 
-	assert_eq!(Report.surfaces[1].0, "surface:c");
+	assert_eq!(Report.endpoints[1].0, "endpoint:c");
 
-	assert_eq!(Report.surfaces[1].1.gaps, 1);
+	assert_eq!(Report.endpoints[1].1.gaps, 1);
 
-	assert_eq!(Report.parity_surfaces(), 1);
+	assert_eq!(Report.parity_endpoints(), 1);
 
 	// A zero-capacity ledger retains nothing and counts every observation.
 	let Zero = Router::new(Plan::default(), 2, 0);
@@ -511,8 +511,8 @@ fn Fn() {
 
 #[test]
 fn Incompatible_Candidates_Are_Never_Selected_And_Reports_List_Every_Gap() {
-	let Incompatible_Only = Surface::new(
-		"surface:incompatible",
+	let Incompatible_Only = Endpoint::new(
+		"endpoint:incompatible",
 		"Tests",
 		Contract::Request(),
 		vec![
@@ -530,7 +530,7 @@ fn Incompatible_Candidates_Are_Never_Selected_And_Reports_List_Every_Gap() {
 	)
 	.requiring(Fidelity::Incompatible);
 
-	// Even a surface and policy that ask for `Incompatible` must not select an
+	// Even an endpoint and policy that ask for `Incompatible` must not select an
 	// incompatible candidate.
 	let Lenient =
 		Policy { minimum:Fidelity::Incompatible, allow_discard:false };
@@ -539,7 +539,7 @@ fn Incompatible_Candidates_Are_Never_Selected_And_Reports_List_Every_Gap() {
 
 	let Plan = Plan::new(vec![Incompatible_Only.clone()]);
 
-	let Decision = Plan.resolve("surface:incompatible", &Available, &Lenient);
+	let Decision = Plan.resolve("endpoint:incompatible", &Available, &Lenient);
 
 	assert!(Decision.is_gap());
 
@@ -551,22 +551,22 @@ fn Incompatible_Candidates_Are_Never_Selected_And_Reports_List_Every_Gap() {
 
 	assert_eq!((Report.total, Report.gaps), (1, 1));
 
-	assert_eq!(Report.gap_surfaces, vec!["surface:incompatible"]);
+	assert_eq!(Report.gap_endpoints, vec!["endpoint:incompatible"]);
 
 	assert!(!Report.is_complete());
 
 	// The router applies the same acceptance rule and returns the same gap.
 	let Router = Router::new(Plan::new(vec![Incompatible_Only]), 2, 4);
 
-	let Healthy = Router.resolve("surface:incompatible", &Available, &Lenient);
+	let Healthy = Router.resolve("endpoint:incompatible", &Available, &Lenient);
 
 	assert!(Healthy.is_gap());
 
 	assert_eq!(Healthy.reason, "NoSemanticallyCompatibleRoute");
 
 	// A compatible fallback after an incompatible candidate is still chosen.
-	let With_Fallback = Plan::new(vec![Surface::new(
-		"surface:fallback",
+	let With_Fallback = Plan::new(vec![Endpoint::new(
+		"endpoint:fallback",
 		"Tests",
 		Contract::ReadOnlyRequest(),
 		vec![
@@ -576,7 +576,7 @@ fn Incompatible_Candidates_Are_Never_Selected_And_Reports_List_Every_Gap() {
 	)]);
 
 	let Chosen = With_Fallback.resolve(
-		"surface:fallback",
+		"endpoint:fallback",
 		&Available,
 		&Policy::Parity(),
 	);
@@ -591,7 +591,7 @@ fn Incompatible_Candidates_Are_Never_Selected_And_Reports_List_Every_Gap() {
 
 	let Report = With_Fallback.report(&Available, &Lenient);
 
-	assert_eq!((Report.gaps, Report.gap_surfaces.len()), (0, 0));
+	assert_eq!((Report.gaps, Report.gap_endpoints.len()), (0, 0));
 
 	assert_eq!(Report.exact + Report.equivalent, 1);
 }
@@ -600,7 +600,7 @@ fn Incompatible_Candidates_Are_Never_Selected_And_Reports_List_Every_Gap() {
 #[test]
 fn Concurrent_Records_Keep_Every_Health_Update() {
 	let Shared = Router::new(
-		Plan::new(vec![Surface::new(
+		Plan::new(vec![Endpoint::new(
 			"file:write",
 			"FileSystem",
 			Contract::Request(),

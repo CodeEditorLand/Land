@@ -618,19 +618,19 @@ fn MIME_FromExtension_Bare_Strips_Only_Parameters() {
 
 #[test]
 fn Digest_Stream_Equals_Bytes_For_Every_Chunking() {
-	assert_eq!(Digest::Stream::Struct::New().Finish(), Digest::Bytes::Fn(b""));
+	assert_eq!(Digest::Stream::DigestStream::New().Finish(), Digest::Bytes::Fn(b""));
 
 	let Input = b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq";
 
 	let Whole = Digest::Bytes::Fn(Input);
 
-	let mut One = Digest::Stream::Struct::New();
+	let mut One = Digest::Stream::DigestStream::New();
 
 	One.Update(Input);
 
 	assert_eq!(One.Finish(), Whole);
 
-	let mut Split = Digest::Stream::Struct::New();
+	let mut Split = Digest::Stream::DigestStream::New();
 
 	for Chunk in Input.chunks(7) {
 		Split.Update(Chunk);
@@ -638,13 +638,13 @@ fn Digest_Stream_Equals_Bytes_For_Every_Chunking() {
 
 	assert_eq!(Split.Finish(), Whole);
 
-	let mut Empty = Digest::Stream::Struct::New();
+	let mut Empty = Digest::Stream::DigestStream::New();
 
 	Empty.Update(b"");
 
 	assert_eq!(Empty.Finish(), Digest::Bytes::Fn(b""));
 
-	let mut Chained = Digest::Stream::Struct::New();
+	let mut Chained = Digest::Stream::DigestStream::New();
 
 	Chained.Update(b"ab").Update(b"c");
 
@@ -1077,9 +1077,9 @@ fn URL_FS_Path_And_File_Path_Conversion() {
 
 #[test]
 fn Template_Placeholder_Renders_Deterministically() {
-	use Hosted::Template::Placeholder;
+	use Hosted::Template::Substitute;
 
-	let Rendered = Placeholder::Fn(
+	let Rendered = Substitute::Fn(
 		"pub const {{ Name }}: &str = \"{{Value}}\";\n",
 		&[("Name", "Label"), ("Value", "hello")],
 	)
@@ -1088,31 +1088,31 @@ fn Template_Placeholder_Renders_Deterministically() {
 	assert_eq!(Rendered, "pub const Label: &str = \"hello\";\n");
 
 	assert_eq!(
-		Placeholder::Fn("plain text", &[]).expect("plain"),
+		Substitute::Fn("plain text", &[]).expect("plain"),
 		"plain text"
 	);
 
 	assert_eq!(
-		Placeholder::Fn("{{A}}", &[("A", "{{B}}"), ("B", "bad")])
+		Substitute::Fn("{{A}}", &[("A", "{{B}}"), ("B", "bad")])
 			.expect("nested value is not rescanned"),
 		"{{B}}"
 	);
 
 	assert_eq!(
-		Placeholder::Fn("{{A}}", &[("A", "first"), ("A", "second")])
+		Substitute::Fn("{{A}}", &[("A", "first"), ("A", "second")])
 			.expect("first wins"),
 		"first"
 	);
 
-	let Missing = Placeholder::Fn("x {{Missing}}", &[]).unwrap_err();
+	let Missing = Substitute::Fn("x {{Missing}}", &[]).unwrap_err();
 
 	assert!(Missing.contains("Missing"));
 
-	let Unclosed = Placeholder::Fn("x {{Name", &[("Name", "v")]).unwrap_err();
+	let Unclosed = Substitute::Fn("x {{Name", &[("Name", "v")]).unwrap_err();
 
 	assert!(Unclosed.contains("unclosed"));
 
-	let Invalid = Placeholder::Fn("x {{bad name}}", &[]).unwrap_err();
+	let Invalid = Substitute::Fn("x {{bad name}}", &[]).unwrap_err();
 
 	assert!(Invalid.contains("invalid"));
 }
@@ -1121,16 +1121,16 @@ fn Template_Placeholder_Renders_Deterministically() {
 fn Template_Escape_And_Certificate_Render_For_Targets() {
 	use Hosted::Template::{Certificate, Escape, Mode, Render};
 
-	assert_eq!(Escape::Fn(&Mode::Enum::Raw, "a\"b"), "a\"b");
+	assert_eq!(Escape::Fn(&Mode::TemplateModeEnum::Raw, "a\"b"), "a\"b");
 
-	assert_eq!(Escape::Fn(&Mode::Enum::Rust, "a\"b\\c\n"), "a\\\"b\\\\c\\n");
+	assert_eq!(Escape::Fn(&Mode::TemplateModeEnum::Rust, "a\"b\\c\n"), "a\\\"b\\\\c\\n");
 
-	assert_eq!(Escape::Fn(&Mode::Enum::JSON, "a\"b\\c\n"), "a\\\"b\\\\c\\n");
+	assert_eq!(Escape::Fn(&Mode::TemplateModeEnum::JSON, "a\"b\\c\n"), "a\\\"b\\\\c\\n");
 
 	let Rust = Render::Fn(
 		"pub const LABEL: &str = \"{{Value}}\";\n",
 		&[("Value", "a\"b\n")],
-		&Mode::Enum::Rust,
+		&Mode::TemplateModeEnum::Rust,
 	)
 	.expect("rust");
 
@@ -1148,7 +1148,7 @@ fn Template_Escape_And_Certificate_Render_For_Targets() {
 		"{\"Name\":\"x\"}\n"
 	);
 
-	assert!(Render::Fn("{{Missing}}", &[], &Mode::Enum::Raw).is_err());
+	assert!(Render::Fn("{{Missing}}", &[], &Mode::TemplateModeEnum::Raw).is_err());
 }
 
 #[test]
@@ -1191,7 +1191,7 @@ fn Template_JSON_Escape_Body_Parity_With_JSON_String_Literal() {
 		"Zürich/ü",
 		"control\u{0001}",
 	] {
-		let Body = Escape::Fn(&Mode::Enum::JSON, Sample);
+		let Body = Escape::Fn(&Mode::TemplateModeEnum::JSON, Sample);
 
 		let Quoted = serde_json::to_string(Sample).expect("json string");
 

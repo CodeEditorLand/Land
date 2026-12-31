@@ -1,6 +1,6 @@
 //! # LibraryStore::Build::Generation::Artifact::Machine::Advance_From
 
-impl<K:Kind_Trait> Struct<K> {
+impl<K:Kind_Trait> ArtifactMachine<K> {
 	/// Advance from an explicit state by one event.
 	pub(super) fn Advance_From(
 		&self,
@@ -18,5 +18,5 @@ impl<K:Kind_Trait> Struct<K> {
 	}
 }
 
-use super::{super::Kind::Trait as Kind_Trait, *};
+use super::{super::Kind::ArtifactKindTrait as Kind_Trait, *};
 use crate::Build::Generation::Effect;

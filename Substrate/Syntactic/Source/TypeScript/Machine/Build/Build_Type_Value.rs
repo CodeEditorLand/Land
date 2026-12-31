@@ -2,20 +2,20 @@
 
 /// Build the OXC type for one union value.
 pub(in crate::TypeScript::Machine) fn Fn<'a>(
-	Value:&Model::Value::Enum,
+	Value:&Model::Value::ModelValueEnum,
 
 	Allocator:&'a Allocator,
 ) -> Result<TSType<'a>, String> {
 	let Builder = AstBuilder::new(Allocator);
 
 	match Value {
-		Model::Value::Enum::Union(Items) => {
+		Model::Value::ModelValueEnum::Union(Items) => {
 			let mut Types:oxc_allocator::Vec<'a, TSType<'a>> =
 				oxc_allocator::Vec::new_in(&Builder);
 
 			for Each in Items {
 				let Literal = match Each {
-					Model::Value::Enum::String(Text) => {
+					Model::Value::ModelValueEnum::String(Text) => {
 						TSLiteral::new_string_literal(
 							SPAN,
 							Allocator.alloc_str(Text),
@@ -24,13 +24,13 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 						)
 					},
 
-					Model::Value::Enum::Number(Value) => {
+					Model::Value::ModelValueEnum::Number(Value) => {
 						TSLiteral::new_numeric_literal(
 							SPAN, *Value, None, &Builder,
 						)
 					},
 
-					Model::Value::Enum::Bool(Value) => {
+					Model::Value::ModelValueEnum::Bool(Value) => {
 						TSLiteral::new_boolean_literal(SPAN, *Value, &Builder)
 					},
 

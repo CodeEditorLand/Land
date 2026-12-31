@@ -50,7 +50,7 @@ use std::{cell::Cell, path::Path};
 use LibraryStore::Runtime::Junction::{
 	self,
 	Producer,
-	Producer::Trait as Producer_Trait,
+	Producer::JunctionProducer as Producer_Trait,
 	State,
 };
 

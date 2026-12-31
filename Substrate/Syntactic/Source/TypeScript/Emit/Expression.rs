@@ -23,4 +23,4 @@ use oxc_allocator::Allocator;
 use oxc_codegen::Codegen;
 use oxc_span::SourceType;
 
-use crate::TypeScript::{Emit::Fault::Enum as Fault, Parse};
+use crate::TypeScript::{Emit::Fault::EmitFaultEnum as Fault, Parse};

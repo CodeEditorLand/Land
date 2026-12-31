@@ -24,8 +24,8 @@ pub fn Fn(
 	Out:&Path,
 
 	Roots:&[&str],
-) -> Result<super::Summary::Struct, String> {
-	super::OutWith::Fn(Authored, Out, Roots, &Empty::Struct)
+) -> Result<super::Summary::TreeSummaryRow, String> {
+	super::OutWith::Fn(Authored, Out, Roots, &Empty::ProviderEmpty)
 }
 
 use std::path::Path;

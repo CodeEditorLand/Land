@@ -11,7 +11,7 @@ use crate::Support::{
 		AssertEliminatesAndCompiles::Fn as assert_eliminates_and_compiles,
 		AssertUnchangedAndCompiles::Fn as assert_unchanged_and_compiles,
 		Compile::Fn as Compile,
-		ScratchDir::Struct as ScratchDir,
+		ScratchDir::ScratchDirectory as ScratchDir,
 	},
 	TransformSupport::{
 		AssertUnchanged::Fn as assert_unchanged,

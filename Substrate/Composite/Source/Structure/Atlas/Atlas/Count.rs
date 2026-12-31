@@ -5,5 +5,5 @@ impl Atlas {
 	pub fn Count(&self) -> usize { self.Nodes.len() }
 }
 
-use super::Struct as Atlas;
+use super::AtlasAtlas as Atlas;
 use crate::Vocabulary::Catalogue::Lookup::Count::Fn as Count;

@@ -6,7 +6,7 @@ pub mod Open;
 
 /// One delimiter pair around a group.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Enum {
+pub enum TokenDelimiter {
 	/// `( ... )`.
 	Parenthesis,
 

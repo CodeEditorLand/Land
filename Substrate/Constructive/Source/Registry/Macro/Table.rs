@@ -28,7 +28,7 @@ macro_rules! Table {
 
 		$( Render_Registry!($Render, $Template, $Family $(:: $Family_Sub)*, $Expanded, $Templated); )*
 
-		pub fn Registries() -> Vec<$crate::Registry::Contract::Registry_Spec::Type> {
+		pub fn Registries() -> Vec<$crate::Registry::Contract::Registry_Spec::ContractRegistry_Spec> {
 			vec![ $( ( $File, $Render, $Template ) ),* ]
 		}
 	};

@@ -14,4 +14,4 @@
 //! matches without following the enum.
 
 /// The result every inlining pass returns.
-pub type Type<T> = std::result::Result<T, super::Error::Enum>;
+pub type ContractResultType<T> = std::result::Result<T, super::Error::ContractErrorEnum>;

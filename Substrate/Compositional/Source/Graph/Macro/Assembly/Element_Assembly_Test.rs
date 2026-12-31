@@ -22,7 +22,7 @@ macro_rules! Element_Assembly_Test {
 
 			let Declaration = $Crate::Assembly::Declaration();
 
-			let Root = $crate::Graph::Vocabulary::Node::Enum::Assembly(
+			let Root = $crate::Graph::Vocabulary::Node::VocabularyNode::Assembly(
 				$Name.to_string(),
 			);
 
@@ -31,7 +31,7 @@ macro_rules! Element_Assembly_Test {
 			for Each in &Declaration.Materials {
 				assert!(
 					Closed.iter().any(|One| {
-						One == &$crate::Graph::Vocabulary::Node::Enum::Material(
+						One == &$crate::Graph::Vocabulary::Node::VocabularyNode::Material(
 							Each.clone(),
 						)
 					}),
@@ -42,7 +42,7 @@ macro_rules! Element_Assembly_Test {
 			for Each in &Declaration.Provides {
 				assert!(
 					Closed.iter().any(|One| {
-						One == &$crate::Graph::Vocabulary::Node::Enum::Provider(
+						One == &$crate::Graph::Vocabulary::Node::VocabularyNode::Provider(
 							Each.clone(),
 						)
 					}),
@@ -53,7 +53,7 @@ macro_rules! Element_Assembly_Test {
 			for Each in &$Crate::Assembly::Providers() {
 				assert!(
 					Closed.iter().any(|One| {
-						One == &$crate::Graph::Vocabulary::Node::Enum::Provider(
+						One == &$crate::Graph::Vocabulary::Node::VocabularyNode::Provider(
 							Each.Name.clone(),
 						)
 					}),

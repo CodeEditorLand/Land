@@ -17,7 +17,16 @@
 pub mod State;
 
 /// Replay the store's inputs into one state digest.
-pub fn Fn(Store:&Path) -> Result<State::Struct, String> {
+pub fn Fn(Store:&Path) -> Result<State::ReplayStateRow, String> {
+	let Changes = S!(crate::Knowledge::Change::Read(Store) |> Default);
+
+	let Change_Typed:Vec<Tabular::Record::Codec::Row> = Changes
+		.iter()
+		.filter_map(|Each| {
+			crate::Foundation::Family::Codec::Project(&Each.Key(), Each).ok()
+		})
+		.collect();
+
 	let Inputs = vec![
 		(
 			String::from("Key"),
@@ -31,10 +40,9 @@ pub fn Fn(Store:&Path) -> Result<State::Struct, String> {
 		),
 		(
 			String::from("Change"),
-			Tabular::Storage::Row::Digest::Fn(
-				&S!(crate::Knowledge::Change::Read(Store) |> Default),
-				|Each| Each.Key(),
-			)?,
+			Tabular::Storage::Row::Digest::Typed(&Change_Typed, |Each| {
+				Each.Key.clone()
+			})?,
 		),
 		(
 			String::from("Selection"),
@@ -59,15 +67,17 @@ pub fn Fn(Store:&Path) -> Result<State::Struct, String> {
 
 				let mut Parts:Vec<String> = Vec::new();
 
-				for Each in Families.iter().filter(|Each| Each.Name != "Round")
+				for Each in Families.iter().filter(|Each| Each.Name() != "Round")
 				{
+					let Name = Each.Name();
+
 					let Count = match &Snapshot {
-						Some(Snapshot) => Snapshot.Count(Each.Name)?,
+						Some(Snapshot) => Snapshot.Count(&Name)?,
 
 						None => 0,
 					};
 
-					Parts.push(format!("{}={}", Each.Name, Count));
+					Parts.push(format!("{Name}={Count}"));
 				}
 
 				Parts.join(";")
@@ -81,7 +91,7 @@ pub fn Fn(Store:&Path) -> Result<State::Struct, String> {
 		.collect::<Vec<_>>()
 		.join("|");
 
-	Ok(State::Struct {
+	Ok(State::ReplayStateRow {
 		Digest:Projective::File::Digest_Of::Fn(&Joined),
 		Inputs,
 	})

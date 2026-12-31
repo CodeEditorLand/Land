@@ -62,7 +62,7 @@ pub mod Tests;
 
 /// Everything one capture reads.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-pub struct Struct {
+pub struct IdentityInventory {
 	/// The absolute package directory the capture reads from.
 	pub Package:String,
 
@@ -78,7 +78,7 @@ pub struct Struct {
 	pub Directories:Vec<String>,
 
 	/// Environment names the capture asks for, with who sets each one.
-	pub Environment:Vec<Environment::Struct>,
+	pub Environment:Vec<Environment::InventoryEnvironment>,
 
 	/// Absolute repository paths whose movement changes the revision, with `/`
 	/// separators.

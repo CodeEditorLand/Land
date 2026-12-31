@@ -25,18 +25,18 @@ use std::sync::{Mutex, OnceLock};
 /// Process-local holder of the latest fact scan statistics.
 #[derive(Default)]
 pub struct Counters {
-	Latest:Mutex<Option<super::Stats::Struct>>,
+	Latest:Mutex<Option<super::Stats::FactScanStatsRow>>,
 }
 
 impl Counters {
 	/// Replace the shared snapshot with one completed scan's statistics.
-	pub fn Record(&self, Stats:&super::Stats::Struct) {
+	pub fn Record(&self, Stats:&super::Stats::FactScanStatsRow) {
 		*self.Latest.lock().unwrap_or_else(crate::Poison::Recover::Fn) =
 			Some(Stats.clone());
 	}
 
 	/// Clone the latest recorded scan statistics, when any scan recorded them.
-	pub fn Snapshot(&self) -> Option<super::Stats::Struct> {
+	pub fn Snapshot(&self) -> Option<super::Stats::FactScanStatsRow> {
 		self.Latest
 			.lock()
 			.unwrap_or_else(crate::Poison::Recover::Fn)
@@ -61,29 +61,32 @@ mod Test {
 	use super::{Counters, Shared};
 
 	#[test]
-	fn Record_Snapshot_And_Clear_Are_Last_Write_Wins() {
+	fn Keep_Last_Snapshot_And_Clear_To_Absence() {
 		let Metrics = Counters::default();
 
 		assert!(Metrics.Snapshot().is_none());
 
-		Metrics.Record(&super::super::Stats::Struct {
+		let First_Record = super::super::Stats::FactScanStatsRow {
 			Files:1,
+
 			Index_Misses:3,
+
 			..Default::default()
-		});
+		};
+
+		Metrics.Record(&First_Record);
 
 		let First = Metrics.Snapshot().expect("snapshot");
 
-		assert_eq!(First.Files, 1);
+		assert_eq!(First.Files, First_Record.Files);
 
-		assert_eq!(First.Index_Misses, 3);
+		assert_eq!(First.Index_Misses, First_Record.Index_Misses);
 
-		Metrics.Record(&super::super::Stats::Struct {
-			Files:2,
-			..Default::default()
-		});
+		let Second_Record = super::super::Stats::FactScanStatsRow { Files:2, ..Default::default() };
 
-		assert_eq!(Metrics.Snapshot().expect("snapshot").Files, 2);
+		Metrics.Record(&Second_Record);
+
+		assert_eq!(Metrics.Snapshot().expect("snapshot").Files, Second_Record.Files);
 
 		Metrics.Clear();
 
@@ -91,7 +94,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Shared_Is_One_Process_Global_Instance() {
+	fn Expose_One_Process_Global_Instance() {
 		assert!(std::ptr::eq(Shared(), Shared()));
 	}
 }

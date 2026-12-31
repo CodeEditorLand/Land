@@ -1,40 +1,30 @@
-//! # Tabular::Query::Filter::Allows: Allows
+//! # Tabular::Query::Filter::Allows: typed predicate evaluation over canonical Container rows
+//!
+//! ## Contract
+//!
+//! - `Fn(<Expr>, <Row>) -> bool` MUST parse the boundary expression into a typed
+//!   `Predicate::Type` and evaluate it against the canonical
+//!   `Carrier::TypeDescriptor` Container row; a malformed term MUST return `false`.
+//! - `Typed(<Predicate>, <Row>) -> bool` MUST evaluate an already-typed conjunction;
+//!   a missing slot, field or facet MUST fail the term.
+//!
+//! ## Limits
+//!
+//! - Pure predicate evaluation over canonical Container rows; no JSON values and no
+//!   store reads.
 
-/// Whether a row passes a filter expression: a conjunction of `Field=Value`
-/// and `Field!=Value` terms. A malformed term refuses the row (`false`).
-pub fn Fn(Expr:&str, Row:&serde_json::Value) -> bool {
-	for Term in Expr.split("&&") {
-		let Term = Term.trim();
+/// Whether a canonical Container row passes a boundary predicate expression.
+pub fn Fn(Expr:&str, Row:&Carrier::TypeDescriptor) -> bool {
+	match Predicate::Type::Parse(Expr) {
+		Some(Typed) => Typed.Allows(Row),
 
-		if Term.is_empty() {
-			return false;
-		}
-
-		let (Field, Expected, Equal) =
-			if let Some((Field, Value)) = Term.split_once("!=") {
-				(Field.trim(), Value.trim(), false)
-			} else if let Some((Field, Value)) = Term.split_once('=') {
-				(Field.trim(), Value.trim(), true)
-			} else {
-				return false;
-			};
-
-		if Field.is_empty() || Expected.is_empty() {
-			return false;
-		}
-
-		if ((match Row.get(Field) {
-			Some(serde_json::Value::String(Text)) => Text.clone(),
-
-			Some(Other) => Other.to_string(),
-
-			None => return false,
-		}) == Expected)
-			!= Equal
-		{
-			return false;
-		}
+		None => false,
 	}
-
-	true
 }
+
+/// Whether a canonical Container row satisfies an already-typed predicate.
+pub fn Typed(Predicate:&Predicate::Type, Row:&Carrier::TypeDescriptor) -> bool {
+	Predicate.Allows(Row)
+}
+
+use crate::Query::Filter::Predicate;

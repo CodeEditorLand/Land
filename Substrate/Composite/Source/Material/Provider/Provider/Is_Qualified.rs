@@ -5,4 +5,4 @@ impl Provider {
 	pub fn Is_Qualified(&self) -> bool { self.Check().is_ok() }
 }
 
-use super::Struct as Provider;
+use super::ProviderProvider as Provider;

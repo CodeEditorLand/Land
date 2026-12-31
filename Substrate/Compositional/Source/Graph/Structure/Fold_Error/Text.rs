@@ -21,4 +21,4 @@ impl Fold_Error {
 	}
 }
 
-use super::Enum as Fold_Error;
+use super::StructureFold_Error as Fold_Error;

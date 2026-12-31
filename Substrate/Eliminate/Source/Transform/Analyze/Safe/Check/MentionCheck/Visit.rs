@@ -1,6 +1,6 @@
 //! # Eliminate::Transform::Analyze::Safe::Check::MentionCheck::Visit: the mention walk
 
-impl<'ast> Visit<'ast> for Struct<'_> {
+impl<'ast> Visit<'ast> for CheckMentionCheck<'_> {
 	fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
 		if let Some(ID) = Node.path.get_ident() {
 			match self.Names.iter().any(|Each| *Each == ID.to_string()) {
@@ -38,4 +38,4 @@ impl<'ast> Visit<'ast> for Struct<'_> {
 
 use syn::visit::{self, Visit};
 
-use super::Struct;
+use super::CheckMentionCheck;

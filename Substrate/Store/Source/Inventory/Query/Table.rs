@@ -14,7 +14,7 @@
 
 /// The rows one capture read, tracked.
 #[salsa::input]
-pub struct Struct {
+pub struct QueryTable {
 	/// Every rail row, as `Rail::Read` returned it.
 	pub Rails:Vec<Rail::Type>,
 
@@ -28,5 +28,5 @@ pub struct Struct {
 use crate::{
 	Flow::Rail,
 	Projection::Subscription,
-	Runtime::Publish::Published::Struct as Published,
+	Runtime::Publish::Published::PublishPublished as Published,
 };

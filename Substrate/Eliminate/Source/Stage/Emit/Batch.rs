@@ -61,7 +61,7 @@ const PARALLEL_ENV:&str = "LAND_REACTOR_BUILD_PARALLEL";
 /// unchanged from `super::Write`.
 pub fn Fn(
 	Jobs:&[(&std::path::Path, &str, &str)],
-) -> crate::Contract::Result::Type<Vec<bool>> {
+) -> crate::Contract::Result::ContractResultType<Vec<bool>> {
 	Fn_With(Jobs, Workers())
 }
 
@@ -87,7 +87,7 @@ pub fn Fn_With(
 	Jobs:&[(&std::path::Path, &str, &str)],
 
 	Workers:usize,
-) -> crate::Contract::Result::Type<Vec<bool>> {
+) -> crate::Contract::Result::ContractResultType<Vec<bool>> {
 	if Workers <= 1 || Jobs.len() <= 1 || Duplicates(Jobs) {
 		let mut Out:Vec<bool> = Vec::with_capacity(Jobs.len());
 
@@ -103,7 +103,7 @@ pub fn Fn_With(
 	let Next = std::sync::atomic::AtomicUsize::new(0);
 
 	let Results:std::sync::Mutex<
-		Vec<Option<Result<bool, crate::Contract::Error::Enum>>>,
+		Vec<Option<Result<bool, crate::Contract::Error::ContractErrorEnum>>>,
 	> = std::sync::Mutex::new(
 		std::iter::repeat_with(|| None).take(Jobs.len()).collect(),
 	);
@@ -145,7 +145,7 @@ pub fn Fn_With(
 			Some(Err(Why)) => return Err(Why),
 
 			None => {
-				return Err(crate::Contract::Error::Enum::Write {
+				return Err(crate::Contract::Error::ContractErrorEnum::Write {
 					Path:Jobs
 						.get(Index)
 						.map(|(At, ..)| At.display().to_string())

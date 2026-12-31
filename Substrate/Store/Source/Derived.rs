@@ -1,7 +1,12 @@
-//! # LibraryStore::Derived: typed derived-knowledge rows in redb and BBTreeMap views
+//! # LibraryStore::Derived: typed derived Container rows in redb and BBTreeMap views
 //!
 //! ## Contract
 //!
+//! - A derived row is a Container row: `Kind` is the Container subject, `Key`
+//!   the canonical `NoticeID`, `Values` the typed Body slots, and `Provenance`/
+//!   `Source_Digest` the Origin; `Derived::Kind::Enum` is the closed set of
+//!   derived Container subjects and `Derived::Row::Origin` projects
+//!   `Carrier::OriginFields`.
 //! - `Publish::Fn` MUST replace each derived kind's table in one redb write
 //!   transaction and seal `Metadata/derived/<Kind>` with the kind's schema
 //!   (`Land.Derived.<Kind>/1`), scope `global`, provenance, row count and the
@@ -37,6 +42,8 @@
 //!   derivation logic and the typed Rust/TS source projections stay in their
 //!   producing lanes.
 
+pub mod Alembic;
+
 pub mod Audit;
 
 pub mod Codec;
@@ -64,6 +71,8 @@ pub mod Replace;
 pub mod Row;
 
 pub mod Schema;
+
+pub mod Slot;
 
 pub mod Value;
 

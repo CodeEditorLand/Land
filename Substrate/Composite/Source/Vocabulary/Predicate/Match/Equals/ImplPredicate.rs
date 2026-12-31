@@ -4,5 +4,5 @@ impl Predicate for Equals {
 	fn Matches(&self, Value:&str) -> bool { Value == self.0 }
 }
 
-use super::Struct as Equals;
-use crate::Vocabulary::Predicate::Contract::Predicate::Trait as Predicate;
+use super::MatchEquals as Equals;
+use crate::Vocabulary::Predicate::Contract::Predicate::ContractPredicateTrait as Predicate;

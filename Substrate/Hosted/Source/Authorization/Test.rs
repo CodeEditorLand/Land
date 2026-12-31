@@ -680,3 +680,35 @@ use serde_json::json;
 
 use crate::Diagnostic;
 use super::*;
+
+/// Contract law rows: closed status family, allowed-decision absence of a
+/// refusal, and deterministic evaluation round-trip.
+#[test]
+fn Emit_Held_Law_Rows_For_Closed_Status_And_Allowed_Decision_Absence() {
+	let Permissions:Vec<String> = Vec::new();
+
+	let Capabilities:Vec<ProfileCapability<'_>> = Vec::new();
+
+	let Commands:[&str; 0] = [];
+
+	let Granted:[&str; 0] = [];
+
+	let Policy = Policy { ManifestPermissions:&Permissions, ProfileCapabilities:&Capabilities, WorkspaceTrusted:Some(true), ManifestUntrustedWorkspace:WorkspaceSupport::Supported, UserConsent:UserConsent::Granted, SignatureTrust:SignatureTrust::Trusted, WebviewContentSecurityPolicy:ContentSecurityPolicy::Present, TauriAllowedCommands:&Commands, TauriGrantedPermissions:&Granted };
+
+	let Requirements:[Requirement<'_>; 0] = [];
+
+	let Outcome = Evaluate(&Requirements, &Policy);
+
+	let Replayed = Evaluate(&Requirements, &Policy);
+
+	assert!(Outcome.Decision.Is_Allowed());
+
+	let mut Rows = Carrier::Contract_Law_Rows();
+
+	Rows.push(Carrier::Verify_Absence(if Outcome.Decision.Is_Allowed() { None } else { Some(Outcome.Decision.clone()) }, "an allowed authorization has no refusal decision"));
+
+	Rows.push(Carrier::Verify_Round_Trip(Outcome, Replayed, "authorization evaluation is deterministic"));
+
+	assert!(Carrier::Assert_Held_Laws(&Rows).Validate().is_ok());
+}
+

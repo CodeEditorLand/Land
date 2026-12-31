@@ -80,13 +80,13 @@ pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
 	match Result {
 		Ok((Steps, _Pass)) => Ok(Steps),
 
-		Err(Kernel::Fix::Error::Enum::Step(Why)) => Err(Why),
+		Err(Kernel::Fix::Error::FixErrorEnum::Step(Why)) => Err(Why),
 
-		Err(Kernel::Fix::Error::Enum::Oscillates { Passes, State }) => {
+		Err(Kernel::Fix::Error::FixErrorEnum::Oscillates { Passes, State }) => {
 			Err(format!("cascade oscillated in {Passes} passes: {State:?}"))
 		},
 
-		Err(Kernel::Fix::Error::Enum::Unsettled { Passes, State }) => {
+		Err(Kernel::Fix::Error::FixErrorEnum::Unsettled { Passes, State }) => {
 			Err(format!("cascade did not settle in {Passes} passes: {State:?}"))
 		},
 	}

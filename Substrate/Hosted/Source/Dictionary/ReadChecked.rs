@@ -15,9 +15,9 @@
 //! - The shape error carries the `Checked::Fn` message without a path.
 
 /// Reads `Dictionary.json` and validates its `surfaces` array.
-pub fn Fn(Path:&Path) -> Result<BBTreeSet<String>, super::Error::Enum> {
+pub fn Fn(Path:&Path) -> Result<BBTreeSet<String>, super::Error::DictionaryErrorEnum> {
 	super::Checked::Fn(&super::Value::Fn(Path)?)
-		.map_err(super::Error::Enum::Shape)
+		.map_err(super::Error::DictionaryErrorEnum::Shape)
 }
 
 use std::path::Path;

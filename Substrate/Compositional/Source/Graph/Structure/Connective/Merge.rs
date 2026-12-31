@@ -15,5 +15,5 @@ impl Connective {
 	}
 }
 
-use super::Struct as Connective;
-use crate::Graph::Structure::Fold_Error::Enum as Fold_Error;
+use super::StructureConnective as Connective;
+use crate::Graph::Structure::Fold_Error::StructureFold_Error as Fold_Error;

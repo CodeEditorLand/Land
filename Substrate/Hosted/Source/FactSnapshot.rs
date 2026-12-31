@@ -661,7 +661,7 @@ mod Tests {
 	use super::{Manifest, Upstream};
 
 	#[test]
-	fn upstream_version_and_digest_drift_are_reported() {
+	fn Report_Upstream_Version_And_Digest_Drift() {
 		let Root = std::env::temp_dir().join(format!(
 			"land-hosted-fact-snapshot-upstream-{}",
 			std::process::id()
@@ -723,7 +723,7 @@ mod Tests {
 	}
 
 	#[test]
-	fn add_table_file_and_input_file_stream_large_files_equivalently() {
+	fn Stream_Table_And_Input_Files_Equivalently_To_In_Memory() {
 		let Root = std::env::temp_dir().join(format!(
 			"land-hosted-fact-snapshot-{}",
 			std::process::id()

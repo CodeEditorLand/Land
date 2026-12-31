@@ -1,4 +1,6 @@
-# Connective - retired facade over the composition graph.
+# Connective - documented empty retired facade over the composition graph.
+# Test/ targets are integration tests for the owning Compositional and
+# Operational crates; the library exports nothing.
 
 [package]
 authors.workspace = true

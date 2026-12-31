@@ -8,4 +8,4 @@ impl PartialOrd for Version {
 
 use std::cmp::Ordering;
 
-use super::Struct as Version;
+use super::VersionVersion as Version;

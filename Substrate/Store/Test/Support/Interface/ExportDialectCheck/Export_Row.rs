@@ -6,7 +6,7 @@
 
 /// One export row for the named dialect and operation.
 pub fn Fn(ID:&str, Dialect:&str, Operation:&str) -> Export::Type {
-	let Record = Composite::Vocabulary::Export::Export::Struct::New(
+	let Record = Composite::Vocabulary::Export::Export::ExportExport::New(
 		ID,
 		"Rest",
 		Dialect,

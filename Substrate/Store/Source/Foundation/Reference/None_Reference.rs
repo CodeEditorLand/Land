@@ -214,6 +214,34 @@ pub const Const:&[(&str, &str)] = &[
 	("Requirement", "store-internal; declared requirement and its gate"),
 	("Service", "scanned from source by Rest facts"),
 	("Subscription", "store-internal; derived subscriber of a rail stop"),
+	(
+		"Container",
+		"store-internal; universal Container<Subject: Kind> row with its canonical slots",
+	),
+	(
+		"ContainerChannel",
+		"store-internal; core Channel transport row with route and delivery projections",
+	),
+	(
+		"ContainerRoute",
+		"store-internal; NoticeChannelRoute projection of a ContainerChannel",
+	),
+	(
+		"ContainerDelivery",
+		"store-internal; NoticeChannelDelivery projection of a ContainerChannel",
+	),
+	(
+		"ContainerFacet",
+		"store-internal; canonical Facet row keyed by the closed NoticeFacet family",
+	),
+	(
+		"ContainerPlaceholder",
+		"store-internal; typed Placeholder hole with its closed PlaceholderState",
+	),
+	(
+		"ContainerMeasurement",
+		"store-internal; Container-typed measurement with closed dimension and unit C",
+	),
 ];
 
 use super::*;

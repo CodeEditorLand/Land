@@ -9,12 +9,12 @@
 //!
 //! - The refusal names the cue and both states.
 
-impl super::Struct {
+impl super::ActivationActivation {
 	/// Transition to a new state, refusing an illegal edge.
 	pub fn Transition(
 		&mut self,
 
-		To:super::super::State::Enum,
+		To:super::super::State::ActivationStateEnum,
 	) -> Result<(), String> {
 		if !self.State.Can_Transition(To) {
 			return Err(format!(

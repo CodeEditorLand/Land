@@ -14,4 +14,4 @@ thread_local! {
 
 use std::{cell::RefCell, rc::Rc};
 
-use Lexical::Pipeline::Table::Struct as Table;
+use Lexical::Pipeline::Table::PipelineTable as Table;

@@ -1,6 +1,6 @@
 //! # Syntactic::TypeScript::Model::Value::Check: Check
 
-impl super::Enum {
+impl super::ModelValueEnum {
 	/// Refuse a malformed value: a duplicate object key.
 	///
 	/// # Errors
@@ -63,4 +63,4 @@ impl super::Enum {
 
 use bbtree::unsync::BBTreeSet;
 
-use crate::TypeScript::Model::Value::Enum as Value;
+use crate::TypeScript::Model::Value::ModelValueEnum as Value;

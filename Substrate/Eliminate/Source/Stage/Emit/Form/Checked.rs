@@ -11,10 +11,10 @@ pub fn Fn(
 
 	Text:&str,
 
-	Validate:TypeScript::Validator::Type,
+	Validate:TypeScript::Validator::TypeScriptValidator,
 
 	Producer:&str,
-) -> Result::Type<String> {
+) -> Result::ContractResultType<String> {
 	super::Transform::Fn(At, Text, Some(Validate), Producer)
 }
 

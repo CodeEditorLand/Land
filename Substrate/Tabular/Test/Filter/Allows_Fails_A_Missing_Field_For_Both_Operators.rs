@@ -2,14 +2,29 @@
 
 #[test]
 fn Fn() {
-	let Row = json!({ "sender": "alice" });
+	let Row = Carrier::TypeDescriptor::New(
+		String::from("Tabular.Family.Example"),
 
-	assert!(!Allows("missing=anything", &Row));
+		String::from("Example"),
 
-	assert!(!Allows("missing!=anything", &Row));
+		Carrier::TypeFamily::Enum::Structure,
 
-	assert!(!Allows("sender=alice && missing=x", &Row));
+		Carrier::TypeCategory::Enum::Schema,
+
+		Carrier::MetaType::Enum::Structure,
+	)
+	.With_Role(Carrier::TypeRole::Enum::Container)
+	.With_Capability(Carrier::Capability::Enum::Contain);
+
+	assert!(!Allows("Missing=anything", &Row));
+
+	assert!(!Allows("Missing!=anything", &Row));
+
+	assert!(!Allows("Name=Example && Missing=x", &Row));
+
+	assert!(!Allows("Measure=1", &Row));
+
+	assert!(!Allows("Measure!=1", &Row));
 }
 
-use serde_json::json;
 use Tabular::Query::Filter::Allows::Fn as Allows;

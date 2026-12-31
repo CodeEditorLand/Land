@@ -1,7 +1,7 @@
 //! # Eliminate::Transform::Apply::Rewrite::Top: inline a private top-level const
 
 /// Inline a private top-level `const` used once in the file, or report none.
-pub(super) fn Fn(AST:&mut syn::File, Options:&Options::Struct) -> bool {
+pub(super) fn Fn(AST:&mut syn::File, Options:&Options::ContractOptionsRow) -> bool {
 	for Index in 0..AST.items.len() {
 		let syn::Item::Const(Const) = &AST.items[Index] else {
 			continue;
@@ -13,7 +13,7 @@ pub(super) fn Fn(AST:&mut syn::File, Options:&Options::Struct) -> bool {
 			_ => continue,
 		}
 
-		match !Options.InlineComments && !Const.attrs.is_empty() {
+	match !Options.Body.InlineComments && !Const.attrs.is_empty() {
 			true => continue,
 
 			false => {},
@@ -41,7 +41,7 @@ pub(super) fn Fn(AST:&mut syn::File, Options:&Options::Struct) -> bool {
 			_ => continue,
 		}
 
-		match Safe::Fn::Fn(&Const.expr, Options.MaxSize) {
+	match Safe::Fn::Fn(&Const.expr, Options.Body.MaxSize) {
 			true => {},
 
 			false => continue,
@@ -51,7 +51,7 @@ pub(super) fn Fn(AST:&mut syn::File, Options:&Options::Struct) -> bool {
 
 		let Init = (*Const.expr).clone();
 
-		let mut Replacer = Replacer::Struct {
+		let mut Replacer = Replacer::RewriteReplacer {
 			Name:Name.clone(),
 
 			Replacement:{

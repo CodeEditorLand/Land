@@ -6,23 +6,17 @@ https://img.shields.io/
 
 # editor.land is on grace hold - may not resolve
 https://editor.land
-https://Editor.Land
 https://www.editor.land
 
 # Internal/repo-local URLs that don't resolve
-https://Rust.Documentation.editor.land
-https://Documentation.Editor.Land
+https://documentation.editor.land
 
-# NLnet and NGI0 urls (may be flaky)
-https://NLnet.NL
+# NLnet and NGI0 URLs (may be flaky)
 https://nlnet.nl
 https://ngi.eu
 
 # GitHub last-commit badges use github.com API which may 429
 https://github.com/CodeEditorLand/
-
-# PlayForm URLs
-https://PlayForm.Cloud
 
 # Generic email or non-http links
 mailto:
@@ -48,8 +42,8 @@ https://www.npmjs.com/package/@tauri-apps/api
 
 # Variation selectors and Unicode in URLs
 
-# Lychee matches patterns against the normalized URL (host is lowercased),
-# so the mixed-case PlayForm entry above does not match the README link
+# PlayForm URLs (lychee matches patterns against the host-lowercased URL, so
+# every pattern in this file is lowercase)
 https://playform.cloud
 
 # Loopback and placeholder hosts used in Rust tests/comments (lychee checks .rs)

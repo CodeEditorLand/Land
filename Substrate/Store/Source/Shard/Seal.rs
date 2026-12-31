@@ -22,8 +22,8 @@
 pub const Schema:&str = "Land.Store.Shard/1";
 
 /// Seal one shard's manifest row from its families' canonical digests.
-pub fn Fn(Store:&Path, Shard:super::Enum::Enum) -> Result<bool, String> {
-	let Pairs:Vec<(String, String)> = if Shard == super::Enum::Enum::Derived {
+pub fn Fn(Store:&Path, Shard:super::Enum::StoreShardEnum) -> Result<bool, String> {
+	let Pairs:Vec<(String, String)> = if Shard == super::Enum::StoreShardEnum::Derived {
 		super::Derived::Pairs(Store)?
 	} else {
 		let Members = super::Family::Fn(Shard);
@@ -69,7 +69,7 @@ pub fn Fn(Store:&Path, Shard:super::Enum::Enum) -> Result<bool, String> {
 		"Shard": Shard.Name(),
 	});
 
-	let Bytes = serde_json::to_vec(&Value).map_err(|Why| {
+	let Bytes = crate::Foundation::Metadata::Encode(&Key, &Value).map_err(|Why| {
 		format!("encode shard manifest `{}`: {Why}", Shard.Name())
 	})?;
 

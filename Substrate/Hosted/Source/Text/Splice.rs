@@ -41,7 +41,7 @@ pub fn Fn(
 		Last_Empty = *Start == *End;
 	}
 
-	let mut Out = super::Builder::Struct::New();
+	let mut Out = super::Builder::TextBuilderRow::New();
 
 	let mut Cursor = 0usize;
 

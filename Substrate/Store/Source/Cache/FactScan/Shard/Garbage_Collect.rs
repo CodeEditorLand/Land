@@ -23,9 +23,9 @@
 //!   the byte budget; `Limit > 0` caps the total removals across shards.
 
 fn Clean(
-	Configuration:&Hosted::FactScan::Configuration::Struct,
+	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
-	Shard:super::Enum,
+	Shard:super::FactScanShard,
 
 	Keep:&BBTreeSet<String>,
 
@@ -58,9 +58,9 @@ fn Clean(
 
 /// Remove unreferenced records per shard using each shard's own live-key set.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::Struct,
+	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
-	Keep:&BBTreeMap<super::Enum, BBTreeSet<String>>,
+	Keep:&BBTreeMap<super::FactScanShard, BBTreeSet<String>>,
 
 	Limit:usize,
 ) -> Result<usize, String> {
@@ -115,7 +115,7 @@ pub fn Fn(
 
 /// Remove unreferenced records using one global live-key superset for every shard.
 pub fn Global(
-	Configuration:&Hosted::FactScan::Configuration::Struct,
+	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
 	Keep:&BBTreeSet<String>,
 

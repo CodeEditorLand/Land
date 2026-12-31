@@ -16,7 +16,7 @@
 
 /// One typed file-operation response.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub enum Enum {
+pub enum PortResponseEnum {
 	/// The whole file bytes.
 	Bytes(Vec<u8>),
 
@@ -24,10 +24,10 @@ pub enum Enum {
 	Written,
 
 	/// Metadata for one path.
-	Metadata(Metadata::Struct),
+	Metadata(Metadata::PortMetadataRow),
 
 	/// Direct directory entries in ascending name order.
-	Entries(Vec<Entry::Struct>),
+	Entries(Vec<Entry::PortEntryRow>),
 
 	/// Glob matches in ascending path order.
 	Matches(Vec<PathBuf>),

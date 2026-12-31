@@ -3,21 +3,21 @@
 #[test]
 fn Fn() {
 	let Rows = vec![
-		Row::Type {
-			Kind:Kind::Enum::ConfigurationModel,
+		Row::DerivedRowType {
+			Kind:Kind::DerivedKindEnum::ConfigurationModel,
 
 			Key:String::from("editor.fontSize"),
 
 			Values:vec![
-				Column::Type {
+				Column::DerivedColumn {
 					Name:String::from("Type"),
 
-					Value:Value::Enum::Text(String::from("number")),
+					Value:Value::DerivedValueEnum::Text(String::from("number")),
 				},
-				Column::Type {
+				Column::DerivedColumn {
 					Name:String::from("Scope"),
 
-					Value:Value::Enum::TextList(vec![
+					Value:Value::DerivedValueEnum::TextList(vec![
 						String::from("user"),
 						String::from("workspace"),
 					]),
@@ -28,15 +28,15 @@ fn Fn() {
 
 			Source_Digest:String::new(),
 		},
-		Row::Type {
-			Kind:Kind::Enum::ConfigurationModel,
+		Row::DerivedRowType {
+			Kind:Kind::DerivedKindEnum::ConfigurationModel,
 
 			Key:String::from("editor.tabSize"),
 
-			Values:vec![Column::Type {
+			Values:vec![Column::DerivedColumn {
 				Name:String::from("Type"),
 
-				Value:Value::Enum::Text(String::from("number")),
+				Value:Value::DerivedValueEnum::Text(String::from("number")),
 			}],
 
 			Provenance:String::from("Test.Derived"),
@@ -49,14 +49,14 @@ fn Fn() {
 
 	assert!(!View.Is_Empty());
 
-	assert_eq!(View.Kinds(), vec![Kind::Enum::ConfigurationModel]);
+	assert_eq!(View.Kinds(), vec![Kind::DerivedKindEnum::ConfigurationModel]);
 
-	assert_eq!(View.Len(Kind::Enum::ConfigurationModel), 2);
+	assert_eq!(View.Len(Kind::DerivedKindEnum::ConfigurationModel), 2);
 
-	assert_eq!(View.Len(Kind::Enum::DecisionPolicy), 0);
+	assert_eq!(View.Len(Kind::DerivedKindEnum::DecisionPolicy), 0);
 
 	assert_eq!(
-		View.Rows(Kind::Enum::ConfigurationModel)
+		View.Rows(Kind::DerivedKindEnum::ConfigurationModel)
 			.iter()
 			.map(|Row| Row.Key.as_str())
 			.collect::<Vec<_>>(),
@@ -64,20 +64,20 @@ fn Fn() {
 	);
 
 	assert_eq!(
-		View.Get(Kind::Enum::ConfigurationModel, "editor.tabSize")
+		View.Get(Kind::DerivedKindEnum::ConfigurationModel, "editor.tabSize")
 			.map(|Row| Row.Key.as_str()),
 		Some("editor.tabSize")
 	);
 
 	assert!(
-		View.Get(Kind::Enum::ConfigurationModel, "editor.absent").is_none()
+		View.Get(Kind::DerivedKindEnum::ConfigurationModel, "editor.absent").is_none()
 	);
 
-	let By_Type = View.Index(Kind::Enum::ConfigurationModel, "Type");
+	let By_Type = View.Index(Kind::DerivedKindEnum::ConfigurationModel, "Type");
 
 	assert_eq!(By_Type.get("number").map(|Each| Each.len()), Some(2));
 
-	let By_Scope = View.Index(Kind::Enum::ConfigurationModel, "Scope");
+	let By_Scope = View.Index(Kind::DerivedKindEnum::ConfigurationModel, "Scope");
 
 	assert_eq!(By_Scope.get("user").map(|Each| Each.len()), Some(1));
 
@@ -89,7 +89,7 @@ fn Fn() {
 
 	assert!(Empty.Kinds().is_empty());
 
-	assert!(Empty.Rows(Kind::Enum::CrossLanguage).is_empty());
+	assert!(Empty.Rows(Kind::DerivedKindEnum::CrossLanguage).is_empty());
 }
 
 use LibraryStore::Derived::{Column, Kind, Row, Value};

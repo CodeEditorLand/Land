@@ -12,8 +12,8 @@
 //!   carry no envelope version and stay subject to oldest-first budget eviction
 //!   only.
 
-fn Configuration(Directory:PathBuf) -> Configuration::Struct {
-	Configuration::Struct {
+fn Configuration(Directory:PathBuf) -> Configuration::FactScanConfigurationRow {
+	Configuration::FactScanConfigurationRow {
 		Enabled:true,
 
 		Directory,

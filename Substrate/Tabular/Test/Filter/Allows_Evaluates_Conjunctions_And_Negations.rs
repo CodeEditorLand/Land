@@ -2,24 +2,53 @@
 
 #[test]
 fn Fn() {
-	let Row = json!({ "count": 2, "draft": false, "sender": "alice" });
+	let Row = Carrier::TypeDescriptor::New(
+		String::from("Tabular.Family.Example"),
 
-	assert!(Allows("sender=alice", &Row));
+		String::from("Example"),
 
-	assert!(Allows("sender!=bob", &Row));
+		Carrier::TypeFamily::Enum::Structure,
 
-	assert!(!Allows("sender=bob", &Row));
+		Carrier::TypeCategory::Enum::Schema,
 
-	assert!(!Allows("sender!=alice", &Row));
+		Carrier::MetaType::Enum::Structure,
+	)
+	.With_Role(Carrier::TypeRole::Enum::Container)
+	.With_Capability(Carrier::Capability::Enum::Contain)
+	.With_Field(Carrier::TypeField {
+		Name:String::from("ID"),
 
-	assert!(Allows("sender=alice && draft=false", &Row));
+		Type:String::from("String"),
 
-	assert!(Allows("sender=alice && count=2 && draft!=true", &Row));
+		Role:Carrier::TypeRole::Enum::Subject,
 
-	assert!(!Allows("sender=alice && count=3", &Row));
+		Required:true,
 
-	assert!(Allows("  sender = alice  &&  count != 3  ", &Row));
+		Cardinality:1,
+
+		Facet:Carrier::NoticeFacet::Enum::Metadata,
+	});
+
+	assert!(Allows("Identity=Tabular.Family.Example", &Row));
+
+	assert!(Allows("Name=Example", &Row));
+
+	assert!(Allows("Status=Declared", &Row));
+
+	assert!(Allows("ID=String", &Row));
+
+	assert!(Allows("ID!=Number", &Row));
+
+	assert!(!Allows("ID=Number", &Row));
+
+	assert!(Allows(
+		"Name=Example && Status=Declared && ID!=Number",
+		&Row
+	));
+
+	assert!(!Allows("Name=Example && ID=Number", &Row));
+
+	assert!(Allows("  Name = Example  &&  ID != Number  ", &Row));
 }
 
-use serde_json::json;
 use Tabular::Query::Filter::Allows::Fn as Allows;

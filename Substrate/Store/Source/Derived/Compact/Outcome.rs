@@ -19,7 +19,7 @@
 
 /// One scheduler evaluation and its result.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Struct {
+pub struct CompactOutcomeRow {
 	/// Database path as given to the scheduler.
 	pub Path:String,
 
@@ -36,13 +36,13 @@ pub struct Struct {
 	pub Reclaimed_Bytes:u64,
 
 	/// Usage measured before the decision.
-	pub Before:Usage::Struct,
+	pub Before:Usage::CompactUsage,
 
 	/// Usage measured after an eligible compaction ran.
-	pub After:Option<Usage::Struct>,
+	pub After:Option<Usage::CompactUsage>,
 }
 
-impl Struct {
+impl CompactOutcomeRow {
 	/// One tab-free `key=value` line describing this evaluation.
 	pub fn Line(&self) -> String {
 		format!(

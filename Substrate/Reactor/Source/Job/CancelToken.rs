@@ -85,13 +85,15 @@ mod Test {
 
 	use super::CancelToken;
 
+	/// First-reason ownership and idempotent cancellation: once a reason is
+	/// recorded every later cancel keeps it and cancellation is monotone.
 	#[test]
-	fn Cancel_Carries_First_Reason_And_Is_Idempotent() {
+	fn Preserve_First_Cancel_Reason_And_Cancel_Idempotently() {
 		let Token = CancelToken::new();
 
 		assert!(!Token.is_cancelled());
 
-		assert_eq!(Token.reason(), None);
+		assert!(Token.reason().is_none());
 
 		Token.cancel_with(Cancel_Reason::Superseded);
 
@@ -101,6 +103,9 @@ mod Test {
 
 		Token.cancel();
 
+		Token.cancel_with(Cancel_Reason::Shutdown);
+
 		assert_eq!(Token.reason(), Some(Cancel_Reason::Superseded));
 	}
 }
+

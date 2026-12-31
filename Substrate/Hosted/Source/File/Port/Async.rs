@@ -27,27 +27,27 @@ pub type Box_Future<'a, Value> =
 	Pin<Box<dyn Future<Output = Value> + Send + 'a>>;
 
 /// The asynchronous form of the one typed file-operation contract.
-pub trait Trait: Send + Sync {
+pub trait PortAsync: Send + Sync {
 	/// Executes one typed request.
 	fn Execute<'a>(
 		&'a self,
 
-		Request:Request::Enum,
-	) -> Box_Future<'a, Result<Response::Enum, Error::Enum>>;
+		Request:Request::PortRequestEnum,
+	) -> Box_Future<'a, Result<Response::PortResponseEnum, Error::PortErrorEnum>>;
 
 	/// Reads the whole file as bytes.
 	fn Read<'a>(
 		&'a self,
 
 		Path:&'a Path,
-	) -> Box_Future<'a, Result<Vec<u8>, Error::Enum>> {
-		let Operation = Request::Enum::Read(Path.to_path_buf());
+	) -> Box_Future<'a, Result<Vec<u8>, Error::PortErrorEnum>> {
+		let Operation = Request::PortRequestEnum::Read(Path.to_path_buf());
 
 		Box::pin(async move {
 			match self.Execute(Operation).await? {
-				Response::Enum::Bytes(Bytes) => Ok(Bytes),
+				Response::PortResponseEnum::Bytes(Bytes) => Ok(Bytes),
 
-				_ => Err(Unexpected(Kind::Enum::Read, "bytes")),
+				_ => Err(Unexpected(Kind::PortKindEnum::Read, "bytes")),
 			}
 		})
 	}
@@ -59,8 +59,8 @@ pub trait Trait: Send + Sync {
 		Path:&'a Path,
 
 		Bytes:&'a [u8],
-	) -> Box_Future<'a, Result<(), Error::Enum>> {
-		let Operation = Request::Enum::Write {
+	) -> Box_Future<'a, Result<(), Error::PortErrorEnum>> {
+		let Operation = Request::PortRequestEnum::Write {
 			Path:Path.to_path_buf(),
 
 			Bytes:Bytes.to_vec(),
@@ -68,9 +68,9 @@ pub trait Trait: Send + Sync {
 
 		Box::pin(async move {
 			match self.Execute(Operation).await? {
-				Response::Enum::Written => Ok(()),
+				Response::PortResponseEnum::Written => Ok(()),
 
-				_ => Err(Unexpected(Kind::Enum::Write, "written")),
+				_ => Err(Unexpected(Kind::PortKindEnum::Write, "written")),
 			}
 		})
 	}
@@ -80,14 +80,14 @@ pub trait Trait: Send + Sync {
 		&'a self,
 
 		Path:&'a Path,
-	) -> Box_Future<'a, Result<Metadata::Struct, Error::Enum>> {
-		let Operation = Request::Enum::Stat(Path.to_path_buf());
+	) -> Box_Future<'a, Result<Metadata::PortMetadataRow, Error::PortErrorEnum>> {
+		let Operation = Request::PortRequestEnum::Stat(Path.to_path_buf());
 
 		Box::pin(async move {
 			match self.Execute(Operation).await? {
-				Response::Enum::Metadata(Metadata) => Ok(Metadata),
+				Response::PortResponseEnum::Metadata(Metadata) => Ok(Metadata),
 
-				_ => Err(Unexpected(Kind::Enum::Stat, "metadata")),
+				_ => Err(Unexpected(Kind::PortKindEnum::Stat, "metadata")),
 			}
 		})
 	}
@@ -97,14 +97,14 @@ pub trait Trait: Send + Sync {
 		&'a self,
 
 		Path:&'a Path,
-	) -> Box_Future<'a, Result<Metadata::Struct, Error::Enum>> {
-		let Operation = Request::Enum::Link_Stat(Path.to_path_buf());
+	) -> Box_Future<'a, Result<Metadata::PortMetadataRow, Error::PortErrorEnum>> {
+		let Operation = Request::PortRequestEnum::Link_Stat(Path.to_path_buf());
 
 		Box::pin(async move {
 			match self.Execute(Operation).await? {
-				Response::Enum::Metadata(Metadata) => Ok(Metadata),
+				Response::PortResponseEnum::Metadata(Metadata) => Ok(Metadata),
 
-				_ => Err(Unexpected(Kind::Enum::Link_Stat, "metadata")),
+				_ => Err(Unexpected(Kind::PortKindEnum::Link_Stat, "metadata")),
 			}
 		})
 	}
@@ -114,14 +114,14 @@ pub trait Trait: Send + Sync {
 		&'a self,
 
 		Path:&'a Path,
-	) -> Box_Future<'a, Result<Vec<Entry::Struct>, Error::Enum>> {
-		let Operation = Request::Enum::Read_Directory(Path.to_path_buf());
+	) -> Box_Future<'a, Result<Vec<Entry::PortEntryRow>, Error::PortErrorEnum>> {
+		let Operation = Request::PortRequestEnum::Read_Directory(Path.to_path_buf());
 
 		Box::pin(async move {
 			match self.Execute(Operation).await? {
-				Response::Enum::Entries(Entries) => Ok(Entries),
+				Response::PortResponseEnum::Entries(Entries) => Ok(Entries),
 
-				_ => Err(Unexpected(Kind::Enum::Read_Directory, "entries")),
+				_ => Err(Unexpected(Kind::PortKindEnum::Read_Directory, "entries")),
 			}
 		})
 	}
@@ -133,8 +133,8 @@ pub trait Trait: Send + Sync {
 		Path:&'a Path,
 
 		Bytes:&'a [u8],
-	) -> Box_Future<'a, Result<(), Error::Enum>> {
-		let Operation = Request::Enum::Atomic_Replace {
+	) -> Box_Future<'a, Result<(), Error::PortErrorEnum>> {
+		let Operation = Request::PortRequestEnum::Atomic_Replace {
 			Path:Path.to_path_buf(),
 
 			Bytes:Bytes.to_vec(),
@@ -142,9 +142,9 @@ pub trait Trait: Send + Sync {
 
 		Box::pin(async move {
 			match self.Execute(Operation).await? {
-				Response::Enum::Written => Ok(()),
+				Response::PortResponseEnum::Written => Ok(()),
 
-				_ => Err(Unexpected(Kind::Enum::Atomic_Replace, "written")),
+				_ => Err(Unexpected(Kind::PortKindEnum::Atomic_Replace, "written")),
 			}
 		})
 	}
@@ -156,8 +156,8 @@ pub trait Trait: Send + Sync {
 		Root:&'a Path,
 
 		Pattern:&'a str,
-	) -> Box_Future<'a, Result<Vec<PathBuf>, Error::Enum>> {
-		let Operation = Request::Enum::Glob {
+	) -> Box_Future<'a, Result<Vec<PathBuf>, Error::PortErrorEnum>> {
+		let Operation = Request::PortRequestEnum::Glob {
 			Root:Root.to_path_buf(),
 
 			Pattern:Pattern.to_string(),
@@ -165,9 +165,9 @@ pub trait Trait: Send + Sync {
 
 		Box::pin(async move {
 			match self.Execute(Operation).await? {
-				Response::Enum::Matches(Matches) => Ok(Matches),
+				Response::PortResponseEnum::Matches(Matches) => Ok(Matches),
 
-				_ => Err(Unexpected(Kind::Enum::Glob, "matches")),
+				_ => Err(Unexpected(Kind::PortKindEnum::Glob, "matches")),
 			}
 		})
 	}
@@ -177,14 +177,14 @@ pub trait Trait: Send + Sync {
 		&'a self,
 
 		Path:&'a Path,
-	) -> Box_Future<'a, Result<PathBuf, Error::Enum>> {
-		let Operation = Request::Enum::Canonical(Path.to_path_buf());
+	) -> Box_Future<'a, Result<PathBuf, Error::PortErrorEnum>> {
+		let Operation = Request::PortRequestEnum::Canonical(Path.to_path_buf());
 
 		Box::pin(async move {
 			match self.Execute(Operation).await? {
-				Response::Enum::Canonical(Canonical) => Ok(Canonical),
+				Response::PortResponseEnum::Canonical(Canonical) => Ok(Canonical),
 
-				_ => Err(Unexpected(Kind::Enum::Canonical, "canonical path")),
+				_ => Err(Unexpected(Kind::PortKindEnum::Canonical, "canonical path")),
 			}
 		})
 	}
@@ -194,14 +194,14 @@ pub trait Trait: Send + Sync {
 		&'a self,
 
 		Path:&'a Path,
-	) -> Box_Future<'a, Result<bool, Error::Enum>> {
-		let Operation = Request::Enum::Exists(Path.to_path_buf());
+	) -> Box_Future<'a, Result<bool, Error::PortErrorEnum>> {
+		let Operation = Request::PortRequestEnum::Exists(Path.to_path_buf());
 
 		Box::pin(async move {
 			match self.Execute(Operation).await? {
-				Response::Enum::Exists(Exists) => Ok(Exists),
+				Response::PortResponseEnum::Exists(Exists) => Ok(Exists),
 
-				_ => Err(Unexpected(Kind::Enum::Exists, "existence")),
+				_ => Err(Unexpected(Kind::PortKindEnum::Exists, "existence")),
 			}
 		})
 	}
@@ -213,8 +213,8 @@ pub trait Trait: Send + Sync {
 		Path:&'a Path,
 
 		Recursive:bool,
-	) -> Box_Future<'a, Result<(), Error::Enum>> {
-		let Operation = Request::Enum::Create_Directory {
+	) -> Box_Future<'a, Result<(), Error::PortErrorEnum>> {
+		let Operation = Request::PortRequestEnum::Create_Directory {
 			Path:Path.to_path_buf(),
 
 			Recursive,
@@ -222,9 +222,9 @@ pub trait Trait: Send + Sync {
 
 		Box::pin(async move {
 			match self.Execute(Operation).await? {
-				Response::Enum::Written => Ok(()),
+				Response::PortResponseEnum::Written => Ok(()),
 
-				_ => Err(Unexpected(Kind::Enum::Create_Directory, "written")),
+				_ => Err(Unexpected(Kind::PortKindEnum::Create_Directory, "written")),
 			}
 		})
 	}
@@ -236,15 +236,15 @@ pub trait Trait: Send + Sync {
 		Path:&'a Path,
 
 		Recursive:bool,
-	) -> Box_Future<'a, Result<(), Error::Enum>> {
+	) -> Box_Future<'a, Result<(), Error::PortErrorEnum>> {
 		let Operation =
-			Request::Enum::Delete { Path:Path.to_path_buf(), Recursive };
+			Request::PortRequestEnum::Delete { Path:Path.to_path_buf(), Recursive };
 
 		Box::pin(async move {
 			match self.Execute(Operation).await? {
-				Response::Enum::Written => Ok(()),
+				Response::PortResponseEnum::Written => Ok(()),
 
-				_ => Err(Unexpected(Kind::Enum::Delete, "written")),
+				_ => Err(Unexpected(Kind::PortKindEnum::Delete, "written")),
 			}
 		})
 	}
@@ -258,8 +258,8 @@ pub trait Trait: Send + Sync {
 		Destination:&'a Path,
 
 		Overwrite:bool,
-	) -> Box_Future<'a, Result<(), Error::Enum>> {
-		let Operation = Request::Enum::Rename {
+	) -> Box_Future<'a, Result<(), Error::PortErrorEnum>> {
+		let Operation = Request::PortRequestEnum::Rename {
 			Source:Source.to_path_buf(),
 
 			Destination:Destination.to_path_buf(),
@@ -269,9 +269,9 @@ pub trait Trait: Send + Sync {
 
 		Box::pin(async move {
 			match self.Execute(Operation).await? {
-				Response::Enum::Written => Ok(()),
+				Response::PortResponseEnum::Written => Ok(()),
 
-				_ => Err(Unexpected(Kind::Enum::Rename, "written")),
+				_ => Err(Unexpected(Kind::PortKindEnum::Rename, "written")),
 			}
 		})
 	}
@@ -285,8 +285,8 @@ pub trait Trait: Send + Sync {
 		Destination:&'a Path,
 
 		Overwrite:bool,
-	) -> Box_Future<'a, Result<(), Error::Enum>> {
-		let Operation = Request::Enum::Copy {
+	) -> Box_Future<'a, Result<(), Error::PortErrorEnum>> {
+		let Operation = Request::PortRequestEnum::Copy {
 			Source:Source.to_path_buf(),
 
 			Destination:Destination.to_path_buf(),
@@ -296,9 +296,9 @@ pub trait Trait: Send + Sync {
 
 		Box::pin(async move {
 			match self.Execute(Operation).await? {
-				Response::Enum::Written => Ok(()),
+				Response::PortResponseEnum::Written => Ok(()),
 
-				_ => Err(Unexpected(Kind::Enum::Copy, "written")),
+				_ => Err(Unexpected(Kind::PortKindEnum::Copy, "written")),
 			}
 		})
 	}
@@ -311,7 +311,7 @@ pub struct Adapter<Provider_Type> {
 
 impl<Provider_Type> Adapter<Provider_Type>
 where
-	Provider_Type: Provider::Trait + Send + Sync + 'static,
+	Provider_Type: Provider::PortProvider + Send + Sync + 'static,
 {
 	/// Wraps one synchronous provider.
 	pub fn New(Inner:Provider_Type) -> Self { Self { Inner:Arc::new(Inner) } }
@@ -320,15 +320,15 @@ where
 	pub fn From_Arc(Inner:Arc<Provider_Type>) -> Self { Self { Inner } }
 }
 
-impl<Provider_Type> Trait for Adapter<Provider_Type>
+impl<Provider_Type> PortAsync for Adapter<Provider_Type>
 where
-	Provider_Type: Provider::Trait + Send + Sync + 'static,
+	Provider_Type: Provider::PortProvider + Send + Sync + 'static,
 {
 	fn Execute<'a>(
 		&'a self,
 
-		Request:Request::Enum,
-	) -> Box_Future<'a, Result<Response::Enum, Error::Enum>> {
+		Request:Request::PortRequestEnum,
+	) -> Box_Future<'a, Result<Response::PortResponseEnum, Error::PortErrorEnum>> {
 		let Inner = Arc::clone(&self.Inner);
 
 		Box::pin(async move {
@@ -338,7 +338,7 @@ where
 				Ok(Result) => Result,
 
 				Err(Why) => {
-					Err(Error::Enum::IO {
+					Err(Error::PortErrorEnum::IO {
 						Path:PathBuf::new(),
 
 						Description:format!(
@@ -357,8 +357,8 @@ pub trait Transport_Trait: Send + Sync {
 	fn Execute<'a>(
 		&'a self,
 
-		Request:Request::Enum,
-	) -> Box_Future<'a, Result<Response::Enum, Error::Enum>>;
+		Request:Request::PortRequestEnum,
+	) -> Box_Future<'a, Result<Response::PortResponseEnum, Error::PortErrorEnum>>;
 }
 
 /// The asynchronous remote adapter.
@@ -373,18 +373,18 @@ impl Remote {
 	}
 }
 
-impl Trait for Remote {
+impl PortAsync for Remote {
 	fn Execute<'a>(
 		&'a self,
 
-		Request:Request::Enum,
-	) -> Box_Future<'a, Result<Response::Enum, Error::Enum>> {
+		Request:Request::PortRequestEnum,
+	) -> Box_Future<'a, Result<Response::PortResponseEnum, Error::PortErrorEnum>> {
 		self.Transport.Execute(Request)
 	}
 }
 
-fn Unexpected(Operation:Kind::Enum, Expected:&'static str) -> Error::Enum {
-	Error::Enum::Unexpected_Response { Operation, Expected }
+fn Unexpected(Operation:Kind::PortKindEnum, Expected:&'static str) -> Error::PortErrorEnum {
+	Error::PortErrorEnum::Unexpected_Response { Operation, Expected }
 }
 
 use std::{

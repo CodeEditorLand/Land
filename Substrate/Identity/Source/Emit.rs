@@ -42,13 +42,13 @@ pub fn Fn(Directives:&mut Build, Package:&Path) -> Result<(), String> {
 	let Build = super::Fingerprint::Fn(&Identity);
 
 	let Version = super::Render::Fn(
-		super::Render::Projection::Enum::Version,
+		super::Render::Projection::RenderProjection::Version,
 		&Identity,
 		&Build,
 	);
 
 	let JSON = super::Render::Fn(
-		super::Render::Projection::Enum::JSON,
+		super::Render::Projection::RenderProjection::JSON,
 		&Identity,
 		&Build,
 	);
@@ -64,4 +64,4 @@ pub fn Fn(Directives:&mut Build, Package:&Path) -> Result<(), String> {
 
 use std::path::Path;
 
-use Compositional::Build::Build::Struct as Build;
+use Compositional::Build::Build::BuildBuild as Build;

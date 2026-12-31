@@ -29,4 +29,4 @@ fn Fn() {
 	assert!(!Record.Is_Empty());
 }
 
-use Compositional::{Build::Build::Struct as Build, Cfg::Cfg::Struct as Cfg};
+use Compositional::{Build::Build::BuildBuild as Build, Cfg::Cfg::CfgCfg as Cfg};

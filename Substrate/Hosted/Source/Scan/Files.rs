@@ -31,7 +31,7 @@ use std::{
 /// Recursively list files under `Directory`, ignoring scan errors.
 pub fn Fn(
 	Directory:&Path,
-	Options:&super::Options::Struct<'_>,
+	Options:&super::Options::ScanOptionsRow<'_>,
 ) -> Vec<PathBuf> {
 	match Try(Directory, Options) {
 		Ok(Files) => Files,
@@ -44,7 +44,7 @@ pub fn Fn(
 pub fn Try(
 	Directory:&Path,
 
-	Options:&super::Options::Struct<'_>,
+	Options:&super::Options::ScanOptionsRow<'_>,
 ) -> Result<Vec<PathBuf>, String> {
 	let mut Found:Vec<PathBuf> = Vec::new();
 
@@ -56,7 +56,7 @@ pub fn Try(
 fn Visit(
 	Directory:&Path,
 
-	Options:&super::Options::Struct<'_>,
+	Options:&super::Options::ScanOptionsRow<'_>,
 
 	Found:&mut Vec<PathBuf>,
 ) -> Result<(), String> {

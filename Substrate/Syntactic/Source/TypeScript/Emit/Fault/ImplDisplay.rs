@@ -1,6 +1,6 @@
 //! # Syntactic::TypeScript::Emit::Fault::ImplDisplay: display for emission faults
 
-impl fmt::Display for super::Enum {
+impl fmt::Display for super::EmitFaultEnum {
 	fn fmt(&self, Form:&mut fmt::Formatter<'_>) -> fmt::Result {
 		match self {
 			Fault::Parse(Diagnostics) => {
@@ -23,8 +23,8 @@ impl fmt::Display for super::Enum {
 	}
 }
 
-impl std::error::Error for super::Enum {}
+impl std::error::Error for super::EmitFaultEnum {}
 
 use std::fmt;
 
-use crate::TypeScript::Emit::Fault::Enum as Fault;
+use crate::TypeScript::Emit::Fault::EmitFaultEnum as Fault;

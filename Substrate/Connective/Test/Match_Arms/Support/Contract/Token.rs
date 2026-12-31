@@ -1,7 +1,7 @@
 //! # Connective::Test::Match_Arms::Support::Token
 
 #[derive(Clone, Debug)]
-pub struct Struct {
+pub struct ContractToken {
 	pub Kind:Kind,
 
 	pub Text:String,
@@ -26,8 +26,8 @@ use crate::Support::{
 	},
 	Contract::{
 		Allowlisted::Const as Allowlisted,
-		Duplicate::Struct as Duplicate,
-		Kind::Enum as Kind,
+		Duplicate::ContractDuplicate as Duplicate,
+		Kind::ContractKindEnum as Kind,
 	},
 	Scan::{
 		LandRoot::Fn as Land_Root,

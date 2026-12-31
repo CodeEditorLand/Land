@@ -2,26 +2,24 @@
 //!
 //! ## Contract
 //!
-//! - `Matches(&Entry::Struct) -> bool` MUST match by `Word` and/or `Contains`
-//!   substring.
+//! - `Fn(&Watch::Struct, &Entry::Struct) -> bool` MUST match by `Word` and/or
+//!   `Contains` substring.
 //!
 //! ## Limits
 //!
 //! - An empty watch matches every entry.
 
-impl super::Struct {
-	/// Whether an entry matches the watch.
-	pub fn Matches(&self, Entry:&super::super::Entry::Struct) -> bool {
-		if let Some(Word) = self.Word {
-			if Entry.Word != Word {
-				return false;
-			}
+/// Whether an entry matches the watch.
+pub fn Fn(Watch:&super::RecordWatch, Entry:&crate::Record::Entry::Struct) -> bool {
+	if let Some(Word) = Watch.Body.Word {
+		if Entry.Body.Word != Word {
+			return false;
 		}
-
-		if let Some(Needle) = &self.Contains {
-			return Entry.Field.iter().any(|Each| Each.contains(Needle));
-		}
-
-		true
 	}
+
+	if let Some(Needle) = &Watch.Body.Contains {
+		return Entry.Body.Fields.iter().any(|Each| Each.contains(Needle));
+	}
+
+	true
 }

@@ -8,9 +8,9 @@
 //!
 //! - Reads the stored text; does not re-validate it.
 
-impl Type {
+impl IdentityDigest {
 	/// The 64 lowercase hexadecimal characters.
 	pub fn Text(&self) -> &str { &self.0 }
 }
 
-use super::Type;
+use super::IdentityDigest;

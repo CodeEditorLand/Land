@@ -11,7 +11,7 @@ pub(super) fn Fn<T:serde::de::DeserializeOwned + Send>(
 	Tabular::Storage::Row::Parse::Fn(
 		Tabular::Storage::Row::Bytes::Fn(Read, At)?,
 		|Key, Bytes| {
-			serde_json::from_slice(Bytes)
+			crate::Foundation::Family::Codec::Decode(Bytes)
 				.map_err(|Problem| format!("{Name} `{Key}`: {Problem}"))
 		},
 	)

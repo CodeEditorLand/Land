@@ -4,7 +4,7 @@ pub mod ImplDisplay;
 
 /// What stopped structured emission.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum Enum {
+pub enum EmitFaultEnum {
 	/// An expression did not parse as TypeScript.
 	Parse(Vec<Diagnostic>),
 
@@ -15,4 +15,4 @@ pub enum Enum {
 	CSS(String),
 }
 
-use crate::TypeScript::Parse::Diagnostic::Struct as Diagnostic;
+use crate::TypeScript::Parse::Diagnostic::ParseDiagnostic as Diagnostic;

@@ -20,17 +20,17 @@ fn Fn() {
 
 use Composite::{
 	Foundation::{
-		Coordinate::Coordinate::Struct as Coordinate,
-		Delta::Delta::Enum as Delta,
+		Coordinate::Coordinate::CoordinateCoordinate as Coordinate,
+		Delta::Delta::DeltaDelta as Delta,
 		Seal,
 	},
-	Material::{Assembly::Struct as Assembly, Material::Struct as Material},
-	Structure::Level::Level::Enum as Level,
+	Material::{Assembly::MaterialAssembly as Assembly, Material::MaterialMaterial as Material},
+	Structure::Level::Level::LevelLevelEnum as Level,
 	Vocabulary::{
-		Catalogue::{self, Division::Enum as Division},
+		Catalogue::{self, Division::CatalogueDivision as Division},
 		Predicate::{
 			Compose::{All, Any, Not},
-			Contract::Predicate::Trait as Predicate,
+			Contract::Predicate::ContractPredicateTrait as Predicate,
 			Match::{Contains, Equals, Prefix, Suffix},
 		},
 	},

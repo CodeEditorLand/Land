@@ -13,4 +13,4 @@ fn Fn() {
 	assert!(!Consumer.Compatible_With(&Version::Parse("1.1").expect("parse")));
 }
 
-use Composite::Vocabulary::Version::Version::Struct as Version;
+use Composite::Vocabulary::Version::Version::VersionVersion as Version;

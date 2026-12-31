@@ -53,16 +53,16 @@
 /// budgets is at most `Max_Bytes` and every shard with `Max_Bytes > 0` gets at
 /// least one byte so stale-generation eviction still runs.
 pub(super) fn Budgets(
-	Bytes_By_Shard:&BBTreeMap<Enum, u64>,
+	Bytes_By_Shard:&BBTreeMap<FactScanShard, u64>,
 
 	Max_Bytes:u64,
-) -> BBTreeMap<Enum, u64> {
+) -> BBTreeMap<FactScanShard, u64> {
 	let Total_Bytes:u64 = Bytes_By_Shard
 		.values()
 		.copied()
 		.fold(0u64, u64::saturating_add);
 
-	let mut Budgets:BBTreeMap<Enum, u64> = BBTreeMap::new();
+	let mut Budgets:BBTreeMap<FactScanShard, u64> = BBTreeMap::new();
 
 	for Shard in super::All::Fn() {
 		let Bytes = Bytes_By_Shard.get(&Shard).copied().unwrap_or(0);
@@ -85,14 +85,14 @@ pub(super) fn Budgets(
 	Budgets
 }
 /// One held session per upstream source-group shard.
-pub struct Struct {
-	Shards:BBTreeMap<Enum, Shard_Session>,
+pub struct ShardSessionRow {
+	Shards:BBTreeMap<FactScanShard, Shard_Session>,
 }
 
 /// Open the sharded cache strictly for writing, adopting a legacy database first.
 pub fn Open(
-	Configuration:&Hosted::FactScan::Configuration::Struct,
-) -> Result<Struct, String> {
+	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
+) -> Result<ShardSessionRow, String> {
 	if Configuration.Directory.as_os_str().is_empty() {
 		return Err(String::from(
 			"fact cache directory is empty; cannot open the cache database",
@@ -101,7 +101,7 @@ pub fn Open(
 
 	let _ = super::Migrate::Fn(Configuration)?;
 
-	let mut Shards:BBTreeMap<Enum, Shard_Session> = BBTreeMap::new();
+	let mut Shards:BBTreeMap<FactScanShard, Shard_Session> = BBTreeMap::new();
 
 	for Shard in super::All::Fn() {
 		let Shard_Configuration = super::Configuration::Fn(Configuration, Shard);
@@ -111,14 +111,14 @@ pub fn Open(
 		Shards.insert(Shard, Session);
 	}
 
-	Ok(Struct { Shards })
+	Ok(ShardSessionRow { Shards })
 }
 
 /// Open the sharded cache for a scan: per-shard strict writer when available,
 /// else that shard's read-only advisory session; adopts a legacy database first.
 pub fn Open_Advisory(
-	Configuration:&Hosted::FactScan::Configuration::Struct,
-) -> Result<Struct, String> {
+	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
+) -> Result<ShardSessionRow, String> {
 	if Configuration.Directory.as_os_str().is_empty() {
 		return Err(String::from(
 			"fact cache directory is empty; cannot open the cache database",
@@ -127,7 +127,7 @@ pub fn Open_Advisory(
 
 	let _ = super::Migrate::Fn(Configuration)?;
 
-	let mut Shards:BBTreeMap<Enum, Shard_Session> = BBTreeMap::new();
+	let mut Shards:BBTreeMap<FactScanShard, Shard_Session> = BBTreeMap::new();
 
 	let mut Errors:Vec<String> = Vec::new();
 
@@ -155,11 +155,11 @@ pub fn Open_Advisory(
 		});
 	}
 
-	Ok(Struct { Shards })
+	Ok(ShardSessionRow { Shards })
 }
 
-impl Struct {
-	fn Session(&self, Shard:Enum) -> Result<&Shard_Session, String> {
+impl ShardSessionRow {
+	fn Session(&self, Shard:FactScanShard) -> Result<&Shard_Session, String> {
 		self.Shards.get(&Shard).ok_or_else(|| {
 			format!("cache shard `{}` is unavailable", Shard.Name())
 		})
@@ -235,8 +235,8 @@ impl Struct {
 	}
 
 	/// The stored record bytes of each shard database.
-	pub fn Record_Bytes_Each(&self) -> Result<BBTreeMap<Enum, u64>, String> {
-		let mut Bytes:BBTreeMap<Enum, u64> = BBTreeMap::new();
+	pub fn Record_Bytes_Each(&self) -> Result<BBTreeMap<FactScanShard, u64>, String> {
+		let mut Bytes:BBTreeMap<FactScanShard, u64> = BBTreeMap::new();
 
 		for Shard in super::All::Fn() {
 			let Each_Bytes = match self.Shards.get(&Shard) {
@@ -266,8 +266,8 @@ impl Struct {
 		Max_Bytes:u64,
 
 		Clock:&dyn Hosted::Time::Clock,
-	) -> Result<BBTreeMap<Enum, usize>, String> {
-		let mut Removed:BBTreeMap<Enum, usize> = BBTreeMap::new();
+	) -> Result<BBTreeMap<FactScanShard, usize>, String> {
+		let mut Removed:BBTreeMap<FactScanShard, usize> = BBTreeMap::new();
 
 		if Max_Bytes == 0 {
 			for Shard in super::All::Fn() {
@@ -281,7 +281,7 @@ impl Struct {
 			return Ok(Removed);
 		}
 
-		let mut Bytes_By_Shard:BBTreeMap<Enum, u64> = BBTreeMap::new();
+		let mut Bytes_By_Shard:BBTreeMap<FactScanShard, u64> = BBTreeMap::new();
 
 		for Shard in super::All::Fn() {
 			let Bytes = match self.Shards.get(&Shard) {
@@ -324,12 +324,12 @@ impl Struct {
 	}
 
 	/// Clear every shard and return the removed count per shard.
-	pub fn Clear_Each(&self) -> Result<BBTreeMap<Enum, usize>, String> {
+	pub fn Clear_Each(&self) -> Result<BBTreeMap<FactScanShard, usize>, String> {
 		if self.Shards.values().any(|Each| !Each.Is_Writable()) {
 			return Err(String::from("cache session is read-only"));
 		}
 
-		let mut Removed:BBTreeMap<Enum, usize> = BBTreeMap::new();
+		let mut Removed:BBTreeMap<FactScanShard, usize> = BBTreeMap::new();
 
 		for Shard in super::All::Fn() {
 			let Count = match self.Shards.get(&Shard) {
@@ -385,8 +385,8 @@ impl Struct {
 		Keep:&BBTreeSet<String>,
 
 		Limit:usize,
-	) -> Result<BBTreeMap<Enum, usize>, String> {
-		let mut Removed:BBTreeMap<Enum, usize> = BBTreeMap::new();
+	) -> Result<BBTreeMap<FactScanShard, usize>, String> {
+		let mut Removed:BBTreeMap<FactScanShard, usize> = BBTreeMap::new();
 
 		let mut Total = 0usize;
 
@@ -447,11 +447,11 @@ impl Struct {
 	pub fn Collect_Garbage_By_Shard_Each(
 		&self,
 
-		Keep:&BBTreeMap<Enum, BBTreeSet<String>>,
+		Keep:&BBTreeMap<FactScanShard, BBTreeSet<String>>,
 
 		Limit:usize,
-	) -> Result<BBTreeMap<Enum, usize>, String> {
-		let mut Removed:BBTreeMap<Enum, usize> = BBTreeMap::new();
+	) -> Result<BBTreeMap<FactScanShard, usize>, String> {
+		let mut Removed:BBTreeMap<FactScanShard, usize> = BBTreeMap::new();
 
 		let mut Total = 0usize;
 
@@ -502,7 +502,7 @@ impl Struct {
 	pub fn Collect_Garbage_By_Shard(
 		&self,
 
-		Keep:&BBTreeMap<Enum, BBTreeSet<String>>,
+		Keep:&BBTreeMap<FactScanShard, BBTreeSet<String>>,
 
 		Limit:usize,
 	) -> Result<usize, String> {
@@ -515,7 +515,7 @@ impl Struct {
 	pub fn Collect_Garbage_Shard(
 		&self,
 
-		Shard:Enum,
+		Shard:FactScanShard,
 
 		Keep:&BBTreeSet<String>,
 
@@ -539,6 +539,6 @@ impl Struct {
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
 
-use super::Enum;
+use super::FactScanShard;
 
-use super::super::Session::Struct as Shard_Session;
+use super::super::Session::FactScanSession as Shard_Session;

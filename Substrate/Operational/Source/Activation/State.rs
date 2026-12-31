@@ -24,7 +24,7 @@ pub mod Parse;
 
 /// The state of one activation.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum Enum {
+pub enum ActivationStateEnum {
 	/// No cue has arrived.
 	Idle,
 

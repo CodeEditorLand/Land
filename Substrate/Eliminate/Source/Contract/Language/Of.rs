@@ -1,17 +1,17 @@
 //! # Eliminate::Contract::Language::Of: the extension table
 
 /// The source kind a path's extension names, or `None` for an asset.
-pub fn Fn(Path:&Path) -> Option<Enum> {
+pub fn Fn(Path:&Path) -> Option<ContractLanguage> {
 	match Path.extension().and_then(|Each| Each.to_str()).unwrap_or("") {
-		"rs" => Some(Enum::Rust),
+		"rs" => Some(ContractLanguage::Rust),
 
-		"ts" | "mts" | "cts" => Some(Enum::TS),
+		"ts" | "mts" | "cts" => Some(ContractLanguage::TS),
 
-		"tsx" => Some(Enum::TSX),
+		"tsx" => Some(ContractLanguage::TSX),
 
-		"js" | "mjs" | "cjs" => Some(Enum::JS),
+		"js" | "mjs" | "cjs" => Some(ContractLanguage::JS),
 
-		"jsx" => Some(Enum::JSX),
+		"jsx" => Some(ContractLanguage::JSX),
 
 		_ => None,
 	}
@@ -19,4 +19,4 @@ pub fn Fn(Path:&Path) -> Option<Enum> {
 
 use std::path::Path;
 
-use super::Enum;
+use super::ContractLanguage;

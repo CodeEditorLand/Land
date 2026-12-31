@@ -27,11 +27,11 @@ fn Fn() {
 		let Summary = Syntactic::Fn::Fn(Each)
 			.unwrap_or_else(|Why| panic!("{}: {Why:?}", Each.display()));
 
-		assert_eq!(Summary.Language, "Rust");
+		assert_eq!(Summary.Body.Language, "Rust");
 
-		Item += Summary.Items.len();
+		Item += Summary.Body.Items.len();
 
-		Imports += Summary.Imports.len();
+		Imports += Summary.Body.Imports.len();
 	}
 
 	assert!(Item > 0, "a real Element declares items");

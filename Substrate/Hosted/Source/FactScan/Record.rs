@@ -27,7 +27,7 @@ use serde::{Deserialize, Serialize};
 
 /// One cache record: an identity envelope and the cached value.
 #[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct Struct<Payload> {
+pub struct FactScanRecordRow<Payload> {
 	/// Record schema tag (`FactScan::Schema`).
 	pub Schema:String,
 
@@ -53,7 +53,7 @@ pub struct Struct<Payload> {
 	pub Data:Payload,
 }
 
-impl<Payload> Struct<Payload> {
+impl<Payload> FactScanRecordRow<Payload> {
 	/// Build a record envelope with the shared schema tag.
 	pub fn New(
 		Key:&str,
@@ -70,7 +70,7 @@ impl<Payload> Struct<Payload> {
 
 		Data:Payload,
 	) -> Self {
-		Struct {
+		FactScanRecordRow {
 			Schema:super::Schema.to_string(),
 
 			Key:Key.to_string(),

@@ -8,4 +8,4 @@
 pub mod ImplProvider;
 
 /// Provider with one flag, one failing key and one watched path.
-pub struct Struct;
+pub struct SupportFlags;

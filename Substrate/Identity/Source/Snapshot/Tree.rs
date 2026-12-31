@@ -24,9 +24,9 @@
 #[derive(
 	Debug, Clone, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize,
 )]
-pub struct Struct {
+pub struct SnapshotTree {
 	/// Every semantic package file with its content digest, sorted by path.
-	pub Entries:Vec<super::Entry::Struct>,
+	pub Entries:Vec<super::Entry::SnapshotEntryRow>,
 }
 
 pub mod ImplCanonicalValue;

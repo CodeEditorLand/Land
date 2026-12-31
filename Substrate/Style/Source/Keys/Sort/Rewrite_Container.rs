@@ -16,9 +16,9 @@
 pub fn Fn(
 	Source:&str,
 
-	Container:&Container::Struct,
+	Container:&Object_Literal::KeysObject_Literal,
 
-	All:&[Container::Struct],
+	All:&[Object_Literal::KeysObject_Literal],
 ) -> String {
 	let Count = Container.Entries.len();
 
@@ -71,7 +71,7 @@ pub fn Fn(
 		},
 	};
 
-	let mut Out = Hosted::Text::Builder::Struct::New();
+	let mut Out = Hosted::Text::Builder::TextBuilderRow::New();
 
 	for Slot in 0..Count {
 		let Chosen = Order[Slot];
@@ -161,4 +161,4 @@ pub fn Fn(
 	Out.Finish()
 }
 
-use super::super::Container;
+use super::super::Object_Literal;

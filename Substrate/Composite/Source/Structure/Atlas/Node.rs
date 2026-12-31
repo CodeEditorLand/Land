@@ -2,7 +2,7 @@
 
 /// One node of the atlas.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct AtlasNode {
 	/// Stable identity, usually a path such as `Element/Exchange`.
 	pub ID:String,
 
@@ -26,7 +26,7 @@ pub mod Text;
 use crate::{
 	Structure::Atlas::Attributes::Fn as Attributes,
 	Vocabulary::{
-		Dialect::Dialect::Struct as Dialect,
-		Export::Export::Struct as Export,
+		Dialect::Dialect::DialectDialect as Dialect,
+		Export::Export::ExportExport as Export,
 	},
 };

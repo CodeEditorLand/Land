@@ -28,8 +28,8 @@ use crate::Cache::Bounded;
 pub const Capacity:usize = 256;
 
 /// Process-wide cache state.
-static Shared:LazyLock<Mutex<Bounded::Struct<String, Arc<regex::Regex>>>> =
-	LazyLock::new(|| Mutex::new(Bounded::Struct::New(Capacity)));
+static Shared:LazyLock<Mutex<Bounded::CacheBounded<String, Arc<regex::Regex>>>> =
+	LazyLock::new(|| Mutex::new(Bounded::CacheBounded::New(Capacity)));
 
 /// Returns the cached compiled expression, compiling it on a miss.
 pub fn Fn(Pattern:&str) -> Result<Arc<regex::Regex>, String> {

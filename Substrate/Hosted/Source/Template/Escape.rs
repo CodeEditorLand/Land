@@ -14,13 +14,13 @@
 //!   `Syntactic::TypeScript::Emit::Template` own that escaping through OXC.
 
 /// Escapes `Text` as a value body for `Mode`.
-pub fn Fn(Mode:&super::Mode::Enum, Text:&str) -> String {
+pub fn Fn(Mode:&super::Mode::TemplateModeEnum, Text:&str) -> String {
 	match Mode {
-		super::Mode::Enum::Raw => Text.to_string(),
+		super::Mode::TemplateModeEnum::Raw => Text.to_string(),
 
-		super::Mode::Enum::Rust => crate::Escape::Rust::Fn(Text),
+		super::Mode::TemplateModeEnum::Rust => crate::Escape::Rust::Fn(Text),
 
-		super::Mode::Enum::JSON => {
+		super::Mode::TemplateModeEnum::JSON => {
 			match serde_json::to_string(Text) {
 				Ok(Quoted) => {
 					Quoted

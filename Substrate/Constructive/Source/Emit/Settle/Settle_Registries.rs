@@ -21,4 +21,4 @@ pub fn Fn(
 
 use std::path::Path;
 
-use Compositional::Build::Build::Struct as Build;
+use Compositional::Build::Build::BuildBuild as Build;

@@ -50,7 +50,7 @@ use super::{
 	Entry::Entry as Envelope,
 	Key::Key,
 	Manager::Manager,
-	Policy::Struct as Policy,
+	Policy::CachePolicyRow as Policy,
 	Stats::Snapshot,
 };
 

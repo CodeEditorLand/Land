@@ -19,20 +19,22 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let Referenced = S!(crate::Foundation::Reference::Read(Store) |> Default);
 
 	for Each in crate::Foundation::Family::All::Fn() {
-		if Referenced.iter().any(|One| One.Family == Each.Name) {
+		let Name = Each.Name();
+
+		if Referenced.iter().any(|One| One.Family == Name) {
 			continue;
 		}
 
 		match crate::Foundation::Reference::None_Reference::Const
 			.iter()
-			.find(|(Name, _)| *Name == Each.Name)
+			.find(|(Known, _)| *Known == Name.as_str())
 		{
 			Some((_, Why)) if !Why.is_empty() => {},
 
 			Some(_) => {
 				Out.push(One(
 					"Every_Family_Has_A_Reference",
-					Each.Name,
+					&Name,
 					"Error",
 					"the none entry gives no reason",
 				))
@@ -41,7 +43,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			None => {
 				Out.push(One(
 					"Every_Family_Has_A_Reference",
-					Each.Name,
+					&Name,
 					"Error",
 					"family names no reference model and no none reason",
 				))
@@ -55,6 +57,6 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 use std::path::Path;
 
 use super::super::super::super::{
-	Diagnostic::Struct as Diagnostic,
+	Diagnostic::CheckDiagnostic as Diagnostic,
 	One::Fn as One,
 };

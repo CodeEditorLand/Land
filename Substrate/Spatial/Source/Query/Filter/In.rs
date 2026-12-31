@@ -10,7 +10,7 @@
 //! - A row whose path cell does not parse is excluded.
 
 /// Rows whose path cell lies inside `Cell`.
-pub fn Fn<'a, T:super::super::Row::Path_Row::Trait>(
+pub fn Fn<'a, T:super::super::Row::Path_Row::RowPath_Row>(
 	Rows:&'a [T],
 
 	Cell:u64,

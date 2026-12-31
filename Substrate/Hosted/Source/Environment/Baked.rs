@@ -73,7 +73,7 @@ impl Snapshot {
 	}
 
 	fn Expand_Depth(&self, Value:&str, Depth:u8) -> String {
-		let mut Out = crate::Text::Builder::Struct::New();
+		let mut Out = crate::Text::Builder::TextBuilderRow::New();
 
 		let mut Rest = Value;
 

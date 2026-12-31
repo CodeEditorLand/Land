@@ -6,11 +6,11 @@ pub(super) fn Fn(
 
 	Text:&str,
 
-	Validate:Option<TypeScript::Validator::Type>,
+	Validate:Option<TypeScript::Validator::TypeScriptValidator>,
 
 	Producer:&str,
-) -> Result::Type<String> {
-	let Options = Options::Struct::Default();
+) -> Result::ContractResultType<String> {
+	let Options = Options::New::Fn();
 
 	let FilePath = At.to_string_lossy();
 
@@ -51,7 +51,7 @@ pub(super) fn Fn(
 			At,
 		)
 		.map_err(|Why| {
-			crate::Contract::Error::Enum::Script {
+			crate::Contract::Error::ContractErrorEnum::Script {
 				Path:At.display().to_string(),
 
 				Source:Why,

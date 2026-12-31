@@ -23,14 +23,14 @@
 
 /// The configuration digest of one value.
 pub fn Fn(
-	Schema:Schema::Type,
+	Schema:Schema::IdentitySchema,
 
-	Profile:Profile::Enum,
+	Profile:Profile::IdentityProfile,
 
-	Configuration:&super::Struct,
-) -> Digest::Type {
+	Configuration:&super::IdentityConfigurationRow,
+) -> Digest::IdentityDigest {
 	let Name = Domain::Name::Fn(
-		Domain::Question::Enum::Configuration,
+		Domain::Question::DomainQuestion::Configuration,
 		&Schema,
 		Profile,
 	);

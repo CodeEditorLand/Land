@@ -10,6 +10,9 @@
 //!   enclosing item.
 //! - A non-literal path, a path without `Capability/`, or a raw `land_cap_*`
 //!   flag MUST be refused at the call site.
+//! - Every capability attribute is modeled as a `Descriptor::Guard` over a
+//!   `Descriptor::Ability` (name + derived `land_cap_*` flag); the retired
+//!   `Connective` attribute alias is not recognised.
 //!
 //! ## Limits
 //!
@@ -37,6 +40,8 @@
 )]
 
 mod At_Call_Site;
+
+mod Descriptor;
 
 mod Flag_From_Path;
 

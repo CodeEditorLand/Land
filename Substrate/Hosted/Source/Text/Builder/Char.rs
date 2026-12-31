@@ -9,7 +9,7 @@
 //!
 //! - Appends exactly one character.
 
-impl Struct {
+impl TextBuilderRow {
 	/// Appends one character.
 	pub fn Char(&mut self, Value:char) -> &mut Self {
 		self.Buffer.push(Value);
@@ -18,4 +18,4 @@ impl Struct {
 	}
 }
 
-use super::Struct;
+use super::TextBuilderRow;

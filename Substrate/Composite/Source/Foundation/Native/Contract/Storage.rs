@@ -1,7 +1,7 @@
 //! # Composite::Foundation::Native::Contract::Storage: Storage
 
 /// Storage supplied by the host.
-pub trait Trait {
+pub trait ContractStorage {
 	/// Read one path.
 	fn Read(&self, Path:&str) -> Result<Vec<u8>, String>;
 

@@ -14,24 +14,24 @@
 /// the owner with no connection; `Connected`/`Disconnected` run as the owner
 /// with the given connection id; `Scheduled` runs as the store's own identity
 /// with no connection.
-pub fn Fn(Which:&str, Owner:&str, Connection:&str) -> super::Type::Struct {
-	let mut Out = super::Type::Struct::Anonymous();
+pub fn Fn(Which:&str, Owner:&str, Connection:&str) -> super::Type::OperationalContextRow {
+	let mut Out = super::Type::Anonymous::Fn();
 
-	Out.Database = Owner.to_string();
+	Out.Body.Database = Owner.to_string();
 
 	match Which {
 		"Init" | "Upgrade" => {
-			Out.Sender = Owner.to_string();
+			Out.Body.Sender = Owner.to_string();
 		},
 
 		"Connected" | "Disconnected" => {
-			Out.Sender = Owner.to_string();
+			Out.Body.Sender = Owner.to_string();
 
-			Out.Connection = Connection.to_string();
+			Out.Body.Connection = Connection.to_string();
 		},
 
 		"Scheduled" => {
-			Out.Sender = Owner.to_string();
+			Out.Body.Sender = Owner.to_string();
 		},
 
 		_ => {},

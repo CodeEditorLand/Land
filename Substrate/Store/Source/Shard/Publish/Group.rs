@@ -22,7 +22,7 @@
 pub fn Fn<T>(
 	Store:&Path,
 
-	Shards:&[super::super::Enum::Enum],
+	Shards:&[super::super::Enum::StoreShardEnum],
 
 	Work:impl FnOnce() -> Result<T, String>,
 ) -> Result<T, String> {

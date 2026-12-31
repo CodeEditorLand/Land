@@ -2,7 +2,7 @@
 
 /// One step of a pipe: a name and its raw argument pieces.
 #[derive(Debug, Clone)]
-pub struct Struct {
+pub struct BlockStepRow {
 	/// The atom or shape name.
 	pub Name:String,
 
@@ -10,4 +10,4 @@ pub struct Struct {
 	pub Argument:Vec<Vec<Piece>>,
 }
 
-use crate::Lexeme::Piece::Enum as Piece;
+use crate::Lexeme::Piece::LexemePiece as Piece;

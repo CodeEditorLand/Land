@@ -8,7 +8,7 @@
 ///
 /// Returns an error when the store file is absent, cannot be opened, or a
 /// table row does not decode.
-pub fn Fn(Store:&Path) -> Result<Option<Emit::Struct>, String> {
+pub fn Fn(Store:&Path) -> Result<Option<Emit::SnapshotEmit>, String> {
 	S!(Guard(
 		Store.is_file(),
 		format!(
@@ -43,7 +43,7 @@ pub fn Fn(Store:&Path) -> Result<Option<Emit::Struct>, String> {
 		return Ok(None);
 	};
 
-	Ok(Some(Emit::Struct {
+	Ok(Some(Emit::SnapshotEmit {
 		Active,
 		Capabilities:Table_Rows::Fn::<crate::Contract::Capability::Type>(
 			&Read,

@@ -29,6 +29,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
+pub mod Carrier;
+
 pub mod Cell;
 
 pub mod Reflow;

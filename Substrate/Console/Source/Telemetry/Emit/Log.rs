@@ -5,10 +5,10 @@
 pub fn Fn(Message:&str, Tier:&str, Level:&str, Attributes:&[(&str, &str)]) {
 	let CaptureWord = match Level.to_lowercase().as_str() {
 		"error" | "warn" | "warning" => {
-			Evidential::Record::Word::Enum::Enum::Warn
+			Evidential::Record::Word::Enum::RecordWord::Warn
 		},
 
-		_ => Evidential::Record::Word::Enum::Enum::Note,
+		_ => Evidential::Record::Word::Enum::RecordWord::Note,
 	};
 
 	Pulse::Capture::Fn::Fn(CaptureWord, &[Tier, Level, Message]);

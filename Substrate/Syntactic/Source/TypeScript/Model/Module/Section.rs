@@ -2,7 +2,7 @@
 
 /// One section of a generated module.
 #[derive(Debug, Clone, PartialEq)]
-pub enum Enum {
+pub enum ModuleSection {
 	/// Verbatim authored text (a header, a between-declaration tail or a final
 	/// newline).
 	Text(String),
@@ -19,11 +19,11 @@ pub enum Enum {
 
 use crate::TypeScript::Model::{
 	Declare::{
-		Declaration::Struct as Declaration,
-		Import::Struct as Import,
-		Import_Decl::Struct as Import_Decl,
-		Patch::Struct as Patch,
-		Type_Decl::Struct as Type_Decl,
+		Declaration::DeclareDeclaration as Declaration,
+		Import::DeclareImport as Import,
+		Import_Decl::DeclareImport_Decl as Import_Decl,
+		Patch::DeclarePatch as Patch,
+		Type_Decl::DeclareType_Decl as Type_Decl,
 	},
-	Type::Enum as Type,
+	Type::TypeScriptModelEnum as Type,
 };

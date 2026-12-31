@@ -7,4 +7,4 @@
 pub mod ImplCoalgebra;
 
 /// An unfold from a count to its shape.
-pub struct Struct;
+pub struct AlgebraArity;

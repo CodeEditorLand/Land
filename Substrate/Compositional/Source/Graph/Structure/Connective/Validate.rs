@@ -29,4 +29,4 @@ impl Connective {
 	}
 }
 
-use super::Struct as Connective;
+use super::StructureConnective as Connective;

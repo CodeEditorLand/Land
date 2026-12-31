@@ -29,7 +29,7 @@ pub fn Fn(Source:&str, Path:&Path) -> String {
 	}
 
 	let mut Collector =
-		super::Script_Collector::Struct { Source, Containers:Vec::new() };
+		super::Script_Collector::CollectScript_Collector { Source, Containers:Vec::new() };
 
 	Syntactic::TypeScript::Traverse::Fn(&Parsed.program, &mut Collector);
 

@@ -20,7 +20,7 @@ fn Fn() {
 	let One = Junction::Fn(&Fixture.Store(), &Need("Rest", "Tree", ""))
 		.expect("resolves");
 
-	assert_eq!(One.State, State::Enum::Closed);
+	assert_eq!(One.State, State::JunctionStateEnum::Closed);
 
 	assert_eq!(One.At.as_deref(), Some("tree"));
 
@@ -34,7 +34,7 @@ use std::{cell::Cell, path::Path};
 use LibraryStore::Runtime::Junction::{
 	self,
 	Producer,
-	Producer::Trait as Producer_Trait,
+	Producer::JunctionProducer as Producer_Trait,
 	State,
 };
 

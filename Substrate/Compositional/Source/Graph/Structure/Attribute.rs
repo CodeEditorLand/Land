@@ -2,7 +2,7 @@
 
 /// One attribute on a cell.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct Struct {
+pub struct StructureAttribute {
 	/// The attribute name.
 	pub Name:String,
 

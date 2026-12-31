@@ -51,7 +51,7 @@ pub fn Fn(
 
 	Use:&Stmt,
 
-	Found:&Find::Struct,
+	Found:&Find::LocateFind,
 
 	Typed:bool,
 ) -> bool {

@@ -1,9 +1,9 @@
 //! # Lexical::Pipeline::Table::Reference: Reference
 
-impl super::Struct {
+impl super::PipelineTable {
 	/// Render the lexicon reference table.
 	pub fn Reference(&self) -> String {
-		let mut Table = Hosted::Markdown::Table::Table::Struct::New(&[
+		let mut Table = Hosted::Markdown::Table::Table::TableTableRow::New(&[
 			"ID",
 			"Lexeme",
 			"Parameter",
@@ -20,7 +20,7 @@ impl super::Struct {
 			]);
 		}
 
-		let mut Output = Hosted::Text::Builder::Struct::New();
+		let mut Output = Hosted::Text::Builder::TextBuilderRow::New();
 
 		Output.Text(&Table.Text());
 
@@ -66,7 +66,7 @@ impl super::Struct {
 }
 
 use crate::Pipeline::Table::{
-	Atom::Struct as Atom,
-	Shape::Struct as Shape,
-	Struct as Table,
+	Atom::TableAtom as Atom,
+	Shape::TableShapeRow as Shape,
+	PipelineTable as Table,
 };

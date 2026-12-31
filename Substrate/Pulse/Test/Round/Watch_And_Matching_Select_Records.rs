@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Ring::Matching(&<Watch>)` MUST select entries by `Word` and/or `Contains`
-//!   substring.
+//! - `Ring::Matching::Fn(&<Watch>)` MUST select entries by `Word` and/or
+//!   `Contains` substring.
 //!
 //! ## Limits
 //!
@@ -11,23 +11,23 @@
 
 #[test]
 fn Fn() {
-	let mut Each = Ring::New(4);
+	let mut Each = Ring::New::Fn(4);
 
-	Each.Push(Word::Done, &["build", "ok"]);
+	Ring::Push::Fn(&mut Each, Word::Done, &["build", "ok"]);
 
-	Each.Push(Word::Fail, &["build", "edge"]);
+	Ring::Push::Fn(&mut Each, Word::Fail, &["build", "edge"]);
 
 	assert_eq!(
-		Each.Matching(&Watch { Contains:None, Word:Some(Word::Fail) }).len(),
+		Ring::Matching::Fn(&Each, &Watch::New(Some(Word::Fail), None)).len(),
 		1
 	);
 
-	let ByText = Watch { Contains:Some("edge".to_string()), Word:None };
+	let By_Text = Watch::New(None, Some("edge".to_string()));
 
-	assert_eq!(Each.Matching(&ByText).len(), 1);
+	assert_eq!(Ring::Matching::Fn(&Each, &By_Text).len(), 1);
 
-	assert_eq!(Each.Matching(&ByText)[0].Word, Word::Fail);
+	assert_eq!(Ring::Matching::Fn(&Each, &By_Text)[0].Body.Word, Word::Fail);
 }
 
-use Evidential::Record::Word::Enum::Enum as Word;
-use Pulse::{Capture::Ring::Struct as Ring, Record::Watch::Struct as Watch};
+use Evidential::Record::Word::Enum::RecordWord as Word;
+use Pulse::{Capture::Ring, Record::Watch};

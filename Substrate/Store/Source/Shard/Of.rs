@@ -54,47 +54,47 @@ pub fn Module(Module:&'static str) -> &'static str {
 }
 
 /// Resolve one canonical shard name to its typed variant.
-pub fn Name(Name:&str) -> Result<super::Enum::Enum, String> {
+pub fn Name(Name:&str) -> Result<super::Enum::StoreShardEnum, String> {
 	match Name {
-		"Foundation" => Ok(super::Enum::Enum::Foundation),
+		"Foundation" => Ok(super::Enum::StoreShardEnum::Foundation),
 
-		"Contract" => Ok(super::Enum::Enum::Contract),
+		"Contract" => Ok(super::Enum::StoreShardEnum::Contract),
 
-		"Interface" => Ok(super::Enum::Enum::Interface),
+		"Interface" => Ok(super::Enum::StoreShardEnum::Interface),
 
-		"Inventory" => Ok(super::Enum::Enum::Inventory),
+		"Inventory" => Ok(super::Enum::StoreShardEnum::Inventory),
 
-		"Lifecycle" => Ok(super::Enum::Enum::Lifecycle),
+		"Lifecycle" => Ok(super::Enum::StoreShardEnum::Lifecycle),
 
-		"Projection" => Ok(super::Enum::Enum::Projection),
+		"Projection" => Ok(super::Enum::StoreShardEnum::Projection),
 
-		"Workflow" => Ok(super::Enum::Enum::Workflow),
+		"Workflow" => Ok(super::Enum::StoreShardEnum::Workflow),
 
-		"Runtime" => Ok(super::Enum::Enum::Runtime),
+		"Runtime" => Ok(super::Enum::StoreShardEnum::Runtime),
 
-		"Flow" => Ok(super::Enum::Enum::Flow),
+		"Flow" => Ok(super::Enum::StoreShardEnum::Flow),
 
-		"Build" => Ok(super::Enum::Enum::Build),
+		"Build" => Ok(super::Enum::StoreShardEnum::Build),
 
-		"Knowledge" => Ok(super::Enum::Enum::Knowledge),
+		"Knowledge" => Ok(super::Enum::StoreShardEnum::Knowledge),
 
-		"Upstream" => Ok(super::Enum::Enum::Upstream),
+		"Upstream" => Ok(super::Enum::StoreShardEnum::Upstream),
 
-		"Derived" => Ok(super::Enum::Enum::Derived),
+		"Derived" => Ok(super::Enum::StoreShardEnum::Derived),
 
 		Other => Err(format!("unknown knowledge shard `{Other}`")),
 	}
 }
 
 /// Resolve the shard of one derived-knowledge kind.
-pub fn Derived(_Kind:crate::Derived::Kind::Enum) -> super::Enum::Enum {
-	super::Enum::Enum::Derived
+pub fn Derived(_Kind:crate::Derived::Kind::DerivedKindEnum) -> super::Enum::StoreShardEnum {
+	super::Enum::StoreShardEnum::Derived
 }
 
 /// Resolve the shard a family descriptor belongs to.
 pub fn Family(
-	Descriptor:&Tabular::Record::Descriptor::Struct,
-) -> Result<super::Enum::Enum, String> {
-	Name(Descriptor.Shard)
-		.map_err(|Why| format!("family `{}`: {Why}", Descriptor.Name))
+	Descriptor:&Tabular::Record::Descriptor::RecordDescriptor,
+) -> Result<super::Enum::StoreShardEnum, String> {
+	Name(&Descriptor.Shard())
+		.map_err(|Why| format!("family `{}`: {Why}", Descriptor.Name()))
 }

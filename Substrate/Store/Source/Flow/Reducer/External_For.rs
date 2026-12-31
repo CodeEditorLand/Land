@@ -1,7 +1,7 @@
 //! # LibraryStore::Flow::Reducer::External_For
 
 /// The handler registered for `ID`, when an Element registered one.
-pub(super) fn Fn(ID:&str) -> Option<External::Type> {
+pub(super) fn Fn(ID:&str) -> Option<External::ReducerExternal> {
 	(match Registered::Const
 		.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 		.lock()

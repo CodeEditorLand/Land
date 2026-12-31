@@ -5,8 +5,8 @@ pub(in crate::TypeScript::Machine) fn Fn(
 	One:&ObjectExpression<'_>,
 
 	Allocator:&Allocator,
-) -> Option<Model::Value::Enum> {
-	let mut Members:Vec<(String, Model::Value::Enum)> = Vec::new();
+) -> Option<Model::Value::ModelValueEnum> {
+	let mut Members:Vec<(String, Model::Value::ModelValueEnum)> = Vec::new();
 
 	for Each in &One.properties {
 		let ObjectPropertyKind::ObjectProperty(Each) = Each else {
@@ -32,7 +32,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 		));
 	}
 
-	Some(Model::Value::Enum::Object(Members))
+	Some(Model::Value::ModelValueEnum::Object(Members))
 }
 
 use oxc_allocator::Allocator;

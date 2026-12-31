@@ -1,6 +1,6 @@
 //! # Spatial::Test::Reflow::Support::Record::ImplRow
 
-impl Row for super::Struct {
+impl Row for super::SupportRecordRow {
 	fn ID(&self) -> &str { &self.ID }
 
 	fn Path(&self) -> &str { &self.Path }
@@ -20,7 +20,7 @@ use Spatial::{
 	Reflow::{
 		Apply::Fn as Apply,
 		Batch::Fn as Batch,
-		Row::Trait as Row,
+		Row::ReflowRowTrait as Row,
 		Stale::Fn as Stale,
 	},
 };

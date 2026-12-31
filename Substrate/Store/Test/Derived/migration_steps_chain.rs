@@ -3,44 +3,44 @@
 #[test]
 fn Fn() {
 	// A downgrade is refused.
-	let Problem = Migration::Steps::Fn(Kind::Enum::DecisionPolicy, 2, 1)
+	let Problem = Migration::Steps::Fn(Kind::DerivedKindEnum::DecisionPolicy, 2, 1)
 		.expect_err("downgrade refused");
 
 	assert!(Problem.contains("down"), "problem was: {Problem}");
 
 	// The same version is an empty chain.
 	assert!(
-		Migration::Steps::Fn(Kind::Enum::DecisionPolicy, 1, 1)
+		Migration::Steps::Fn(Kind::DerivedKindEnum::DecisionPolicy, 1, 1)
 			.expect("same version")
 			.is_empty()
 	);
 
 	// A version gap with no registered step is refused by name.
-	let Problem = Migration::Steps::Fn(Kind::Enum::DecisionPolicy, 0, 1)
+	let Problem = Migration::Steps::Fn(Kind::DerivedKindEnum::DecisionPolicy, 0, 1)
 		.expect_err("gap refused");
 
 	assert!(Problem.contains("no migration step"), "problem was: {Problem}");
 
 	// A malformed stored schema tag is refused by name.
 	let Problem =
-		Migration::Version::Fn(Kind::Enum::DecisionPolicy, "Land.Other/1")
+		Migration::Version::Fn(Kind::DerivedKindEnum::DecisionPolicy, "Land.Other/1")
 			.expect_err("bad tag refused");
 
 	assert!(Problem.contains("schema"), "problem was: {Problem}");
 
 	// A local step transforms a row in memory.
-	fn Add_Reason(Row:&mut Row::Type) -> Result<(), String> {
-		Row.Values.push(Column::Type {
+	fn Add_Reason(Row:&mut Row::DerivedRowType) -> Result<(), String> {
+		Row.Values.push(Column::DerivedColumn {
 			Name:String::from("Reason"),
 
-			Value:Value::Enum::Text(String::from("migrated")),
+			Value:Value::DerivedValueEnum::Text(String::from("migrated")),
 		});
 
 		Ok(())
 	}
 
-	let Step = Migration::Step::Type {
-		Kind:Kind::Enum::DecisionPolicy,
+	let Step = Migration::Step::MigrationStepType {
+		Kind:Kind::DerivedKindEnum::DecisionPolicy,
 
 		From:1,
 
@@ -51,8 +51,8 @@ fn Fn() {
 		Apply:Add_Reason,
 	};
 
-	let mut Sample = Row::Type {
-		Kind:Kind::Enum::DecisionPolicy,
+	let mut Sample = Row::DerivedRowType {
+		Kind:Kind::DerivedKindEnum::DecisionPolicy,
 
 		Key:String::from("Sample"),
 
@@ -70,8 +70,8 @@ fn Fn() {
 	assert_eq!(Sample.Values[0].Name, "Reason");
 
 	// A step for another kind cannot transform the row.
-	let Wrong = Migration::Step::Type {
-		Kind:Kind::Enum::StateAuthority,
+	let Wrong = Migration::Step::MigrationStepType {
+		Kind:Kind::DerivedKindEnum::StateAuthority,
 
 		From:1,
 
@@ -92,31 +92,31 @@ fn Fn() {
 	let Store =
 		crate::Support::Shared::Scratch::Fn("derived-migration-current");
 
-	let Valid = Row::Type {
-		Kind:Kind::Enum::IdentifierVocabulary,
+	let Valid = Row::DerivedRowType {
+		Kind:Kind::DerivedKindEnum::IdentifierVocabulary,
 
 		Key:String::from("commands/Sample"),
 
 		Values:vec![
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Vocabulary"),
 
-				Value:Value::Enum::Text(String::from("commands")),
+				Value:Value::DerivedValueEnum::Text(String::from("commands")),
 			},
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Identifier"),
 
-				Value:Value::Enum::Text(String::from("Sample")),
+				Value:Value::DerivedValueEnum::Text(String::from("Sample")),
 			},
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Member"),
 
-				Value:Value::Enum::Text(String::from("Sample")),
+				Value:Value::DerivedValueEnum::Text(String::from("Sample")),
 			},
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Ordinal"),
 
-				Value:Value::Enum::Unsigned(0),
+				Value:Value::DerivedValueEnum::Unsigned(0),
 			},
 		],
 
@@ -128,15 +128,15 @@ fn Fn() {
 	Publish::Fn(&Store, &[Valid]).expect("publishes");
 
 	assert_eq!(
-		Migration::Stored::Fn(&Store, Kind::Enum::IdentifierVocabulary)
+		Migration::Stored::Fn(&Store, Kind::DerivedKindEnum::IdentifierVocabulary)
 			.expect("stored"),
-		Some(Kind::Enum::IdentifierVocabulary.Version())
+		Some(Kind::DerivedKindEnum::IdentifierVocabulary.Version())
 	);
 
 	assert!(Migration::Pending::Fn(&Store).expect("pending").is_empty());
 
 	assert!(
-		!Migration::Apply::Fn(&Store, Kind::Enum::IdentifierVocabulary)
+		!Migration::Apply::Fn(&Store, Kind::DerivedKindEnum::IdentifierVocabulary)
 			.expect("no-op")
 	);
 
@@ -147,7 +147,7 @@ fn Fn() {
 		crate::Support::Shared::Scratch::Fn("derived-migration-absent");
 
 	assert_eq!(
-		Migration::Stored::Fn(&Absent, Kind::Enum::IdentifierVocabulary)
+		Migration::Stored::Fn(&Absent, Kind::DerivedKindEnum::IdentifierVocabulary)
 			.expect("absent"),
 		None
 	);

@@ -13,4 +13,4 @@ impl Port_Direction {
 	}
 }
 
-use super::Enum as Port_Direction;
+use super::VocabularyPort_Direction as Port_Direction;

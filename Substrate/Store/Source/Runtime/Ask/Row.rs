@@ -5,9 +5,8 @@
 /// The one parser of an artefact row: `Row::Parse_Rows`, `Row::Fn` and
 /// `Row::One` all call it, so a record cannot mean two things to two readers.
 pub fn Parse(Key:&str, Bytes:&[u8]) -> Result<Published, String> {
-	let Text = S!(Try(std::str::from_utf8(Bytes)))?.to_string();
-
-	let Value:serde_json::Value = S!(Try(serde_json::from_str(&Text)))?;
+	let Value:serde_json::Value =
+		S!(Try(crate::Foundation::Family::Codec::Decode(Bytes)))?;
 
 	let Field = |Name:&str| -> String { S!(Owned(Value, Name, "")) };
 

@@ -4,7 +4,7 @@
 pub(in crate::Pipeline::Expand) fn Fn(
 	Steps:&[Piece],
 ) -> Result<Vec<Step>, String> {
-	let mut Cursor = Cursor::Struct::New(Steps);
+	let mut Cursor = Cursor::DeclareCursor::New(Steps);
 
 	let mut Output = Vec::new();
 
@@ -65,8 +65,8 @@ use proc_macro2::Span;
 use crate::{
 	Declare::Cursor,
 	Lexeme::Piece::{
-		Enum as Piece,
-		Token::{Delimiter::Enum as Delimiter, Kind::Enum as Kind},
+		LexemePiece as Piece,
+		Token::{Delimiter::TokenDelimiter as Delimiter, Kind::TokenKindEnum as Kind},
 	},
-	Pipeline::Expand::Step::Struct as Step,
+	Pipeline::Expand::Step::ExpandStepRow as Step,
 };

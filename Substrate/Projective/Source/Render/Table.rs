@@ -9,31 +9,35 @@
 //!
 //! - Headers come from the plan's column headers; the title from the plan.
 
-/// Render one declared family's table from its descriptor: headers are the
-/// family's field names and the title is the family's `Title`.
+/// Render one declared plan's table from its descriptor row.
 pub fn Fn(
-	Plan:&super::super::Tables::Plan::Struct,
+	Plan:&super::super::Tables::Plan::RenderPlanRow,
 
 	Revision:&str,
 
 	Rows:&[serde_json::Value],
 ) -> String {
-	let Headers:Vec<&str> =
-		Plan.Columns.iter().map(|Each| Each.Header).collect();
+	let Headers:Vec<&str> = Plan
+		.Body
+		.Columns
+		.iter()
+		.map(|Each| Each.Body.Header.as_str())
+		.collect();
 
-	let Table:Vec<Vec<super::Cell::Enum>> = Rows
+	let Table:Vec<Vec<super::Cell::Struct>> = Rows
 		.iter()
 		.map(|Row| {
-			Plan.Columns
+			Plan.Body
+				.Columns
 				.iter()
-				.map(|Each| super::Text::Fill::Fn(Each.Template, Row))
+				.map(|Each| super::Text::Fill::Fn(&Each.Body.Template, Row))
 				.collect()
 		})
 		.collect();
 
 	super::Render_Cells::Fn(
-		Plan.Element,
-		Plan.Title,
+		&Plan.Body.Element,
+		&Plan.Body.Title,
 		Revision,
 		&Headers,
 		&Table,

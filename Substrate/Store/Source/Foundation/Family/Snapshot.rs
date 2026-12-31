@@ -28,7 +28,7 @@
 
 /// A single-open read snapshot over every declared family table.
 #[derive(Clone)]
-pub struct Type {
+pub struct FamilySnapshotType {
 	Tables: Rc<
 		BBTreeMap<
 			String,
@@ -56,9 +56,9 @@ struct Read_State {
 
 /// Open the store read-only once and index every declared family table, or
 /// join the active write transaction/read scope.
-pub fn Fn(Store:&Path) -> Result<Type, String> {
+pub fn Fn(Store:&Path) -> Result<FamilySnapshotType, String> {
 	if Active.with(|Cell| Cell.borrow().is_some()) {
-		return Ok(Type { Source:Source::Active, Tables:Tables() });
+		return Ok(FamilySnapshotType { Source:Source::Active, Tables:Tables() });
 	}
 
 	if let Some(Shared) =
@@ -73,7 +73,7 @@ pub fn Fn(Store:&Path) -> Result<Type, String> {
 		.begin_read()
 		.map_err(|Problem| format!("begin family snapshot read: {Problem}"))?;
 
-	Ok(Type {
+	Ok(FamilySnapshotType {
 		Source:Source::Read(Rc::new(Read_State { _Database:Database, Read })),
 
 		Tables:Tables(),
@@ -85,7 +85,7 @@ pub fn Fn(Store:&Path) -> Result<Type, String> {
 /// transaction every read already joins that transaction, so no read handle is
 /// opened.
 pub struct Read_Scope {
-	Previous:Option<Type>,
+	Previous:Option<FamilySnapshotType>,
 
 	Installed:bool,
 }
@@ -121,7 +121,7 @@ fn Tables()
 	let mut Tables = BBTreeMap::new();
 
 	for One in All::Fn() {
-		Tables.insert(One.Name.to_string(), One.Table);
+		Tables.insert(One.Name(), One.Table);
 	}
 
 	Rc::new(Tables)
@@ -198,7 +198,7 @@ pub fn Rows(
 	With_Read(Store, |Read| Tabular::Storage::Row::Bytes::Fn(Read, At))
 }
 
-impl Type {
+impl FamilySnapshotType {
 	fn Table(
 		&self,
 

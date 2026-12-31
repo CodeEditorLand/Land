@@ -15,6 +15,6 @@ fn Fn() {
 	assert_eq!(Mapped.Apply(), 8);
 }
 
-use Kernel::For::Struct as For;
+use Kernel::For::KernelFor as For;
 
 use crate::Support::Recursor::Double::Struct as Double;

@@ -50,4 +50,4 @@ use proc_macro2::{
 	TokenStream as Stream,
 };
 use quote::quote;
-use Lexical::Lexeme::Piece::Enum as Piece;
+use Lexical::Lexeme::Piece::LexemePiece as Piece;

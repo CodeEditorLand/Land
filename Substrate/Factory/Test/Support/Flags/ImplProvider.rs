@@ -5,7 +5,7 @@
 //! - `Resolve`: `enabled` yields `true`, `boom` returns the offline error and
 //!   every other key is unknown; `Watch`: `Feature.txt`.
 
-impl Provider::Trait for Struct {
+impl Provider::ProviderProvider for SupportFlags {
 	fn Resolve(&self, Key:&str) -> Result<Option<Vec<Piece>>, String> {
 		match Key {
 			"enabled" => Ok(Some(vec![Piece::Leaf(Leaf::Ident("true"))])),
@@ -20,6 +20,6 @@ impl Provider::Trait for Struct {
 }
 
 use Factory::Provider::Provider;
-use Lexical::Lexeme::Piece::{Enum as Piece, Token::Leaf::Struct as Leaf};
+use Lexical::Lexeme::Piece::{LexemePiece as Piece, Token::Leaf::TokenLeaf as Leaf};
 
-use super::Struct;
+use super::SupportFlags;

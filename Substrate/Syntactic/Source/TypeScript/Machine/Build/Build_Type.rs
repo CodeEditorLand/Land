@@ -2,16 +2,16 @@
 
 /// Build the OXC type for one model type tail.
 pub(in crate::TypeScript::Machine) fn Fn<'a>(
-	Type:&Model::Type::Enum,
+	Type:&Model::Type::TypeScriptModelEnum,
 
 	Allocator:&'a Allocator,
 ) -> Result<TSType<'a>, String> {
 	let Builder = AstBuilder::new(Allocator);
 
 	match Type {
-		Model::Type::Enum::Named(Text) => Parse_Type(Text, Allocator),
+		Model::Type::TypeScriptModelEnum::Named(Text) => Parse_Type(Text, Allocator),
 
-		Model::Type::Enum::ReadonlyArray(Inner) => {
+		Model::Type::TypeScriptModelEnum::ReadonlyArray(Inner) => {
 			let Inner = Fn(Inner, Allocator)?;
 
 			let Array = TSType::new_ts_array_type(SPAN, Inner, &Builder);
@@ -24,7 +24,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 			))
 		},
 
-		Model::Type::Enum::Generic(Name, Arguments) => {
+		Model::Type::TypeScriptModelEnum::Generic(Name, Arguments) => {
 			let mut Params:oxc_allocator::Vec<'a, TSType<'a>> =
 				oxc_allocator::Vec::new_in(&Builder);
 
@@ -47,13 +47,13 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 			))
 		},
 
-		Model::Type::Enum::Array(Inner) => {
+		Model::Type::TypeScriptModelEnum::Array(Inner) => {
 			let Inner = Fn(Inner, Allocator)?;
 
 			Ok(TSType::new_ts_array_type(SPAN, Inner, &Builder))
 		},
 
-		Model::Type::Enum::Tuple(Items) => {
+		Model::Type::TypeScriptModelEnum::Tuple(Items) => {
 			let mut Elements:oxc_allocator::Vec<'a, TSTupleElement<'a>> =
 				oxc_allocator::Vec::new_in(&Builder);
 
@@ -64,7 +64,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 			Ok(TSType::new_ts_tuple_type(SPAN, Elements, &Builder))
 		},
 
-		Model::Type::Enum::Union(Items) => {
+		Model::Type::TypeScriptModelEnum::Union(Items) => {
 			let mut Types:oxc_allocator::Vec<'a, TSType<'a>> =
 				oxc_allocator::Vec::new_in(&Builder);
 
@@ -75,7 +75,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 			Ok(TSType::new_ts_union_type(SPAN, Types, &Builder))
 		},
 
-		Model::Type::Enum::Literal(Text) => {
+		Model::Type::TypeScriptModelEnum::Literal(Text) => {
 			let Literal = TSLiteral::new_string_literal(
 				SPAN,
 				Allocator.alloc_str(Text),

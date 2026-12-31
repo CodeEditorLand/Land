@@ -7,11 +7,11 @@ pub fn Fn(
 
 	Need:&Need<'_>,
 
-	Producer:&dyn Producer::Trait,
-) -> Result<Junction::Struct, String> {
+	Producer:&dyn Producer::JunctionProducer,
+) -> Result<Junction::JunctionJunction, String> {
 	let First = super::Fn(Store, Need)?;
 
-	if First.State == State::Enum::Closed {
+	if First.State == State::JunctionStateEnum::Closed {
 		return Ok(First);
 	}
 
@@ -19,7 +19,7 @@ pub fn Fn(
 
 	let Second = super::Fn(Store, Need)?;
 
-	if Second.State == State::Enum::Closed {
+	if Second.State == State::JunctionStateEnum::Closed {
 		return Ok(Second);
 	}
 
@@ -30,4 +30,4 @@ pub fn Fn(
 	))
 }
 
-use super::{Producer::Trait as _, *};
+use super::{Producer::JunctionProducer as _, *};

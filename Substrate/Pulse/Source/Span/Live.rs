@@ -2,13 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Live() -> bool` MUST report a forward span.
+//! - `Fn(&Span::Struct) -> bool` MUST report a forward span.
 //!
 //! ## Limits
 //!
 //! - A zero-length or inverted span is not live.
 
-impl super::Struct {
-	/// Whether the span has a non-zero duration.
-	pub fn Live(&self) -> bool { self.End > self.Start }
-}
+/// Whether the span has a non-zero duration.
+pub fn Fn(Span:&super::PulseSpan) -> bool { Span.Body.End > Span.Body.Start }

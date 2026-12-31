@@ -1,7 +1,7 @@
 //! # Eliminate::Transform::Apply::Rewrite::Substitutor: the visitor that replaces one identifier
 
 /// The visitor that replaces one identifier with one expression.
-pub(super) struct Struct<'a> {
+pub(super) struct RewriteSubstitutor<'a> {
 	/// The identifier to replace.
 	pub(super) Target:&'a str,
 

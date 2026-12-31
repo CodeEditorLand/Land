@@ -28,4 +28,4 @@ pub(in crate::Pipeline::Expand) fn Fn(
 
 use proc_macro2::Span;
 
-use crate::Lexeme::Piece::{Enum as Piece, Token::Kind::Enum as Kind};
+use crate::Lexeme::Piece::{LexemePiece as Piece, Token::Kind::TokenKindEnum as Kind};

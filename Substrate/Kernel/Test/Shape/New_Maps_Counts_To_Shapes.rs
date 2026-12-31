@@ -14,4 +14,4 @@ fn Fn() {
 	assert_eq!(Shape::New(2), Shape::Many(2));
 }
 
-use Kernel::Shape::Enum as Shape;
+use Kernel::Shape::KernelShapeEnum as Shape;

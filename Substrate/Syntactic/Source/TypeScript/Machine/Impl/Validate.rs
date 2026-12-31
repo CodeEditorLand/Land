@@ -1,6 +1,6 @@
 //! # Syntactic::TypeScript::Machine::Impl::Validate: Validate
 
-impl super::super::super::Struct {
+impl super::super::super::TypeScriptMachine {
 	/// Re-check the source and every patch and enter `Validate`.
 	///
 	/// # Errors
@@ -14,9 +14,9 @@ impl super::super::super::Struct {
 			));
 		}
 
-		self.Model.Collisions()?;
+		Model::Source::Collisions::Fn(&self.Model)?;
 
-		self.Model.Check_All(&self.Patches)?;
+		Model::Source::Check_All::Fn(&self.Model, &self.Patches)?;
 
 		self.State = State::Validate;
 
@@ -55,4 +55,4 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::Contract::State::Enum as State;
+use crate::TypeScript::{Machine::Contract::State::ContractStateEnum as State, Model};

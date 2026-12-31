@@ -31,7 +31,7 @@ pub mod Tree;
 
 /// A scratch directory with a seeded `tree/` and a store path, removed when the
 /// value drops: the shared shape the fixture-based tests used to repeat.
-pub struct Struct {
+pub struct SharedFixture {
 	/// The fixture's scratch root directory; removed when the value drops.
 	pub Root:PathBuf,
 }

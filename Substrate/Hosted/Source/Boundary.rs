@@ -20,6 +20,11 @@
 //! - `Scan::Fn(Text, Tokens)` reports raw JSON parse/stringify/serialize tokens
 //!   outside the shared runtime, skipping `//` comments and lines carrying the
 //!   `boundary-runtime` allow marker.
+//! - `Descriptor::BoundaryDescriptor = Carrier::Boundary` is the one canonical
+//!   opt-in crossing descriptor row (`Container<BoundarySubject>` over the
+//!   domain-neutral `Carrier` core); `Descriptor::{Decode, Encode, Check,
+//!   Check_Text, Record}` delegate to the shared leaves with the canonical
+//!   boundary row and the runtime limit/allowed-field mechanism parameters.
 //! - Every failure is a typed `BoundaryError { Code, Path, Message }` with a
 //!   stable `ErrorCode`; no leaf panics on hostile input.
 //!
@@ -40,6 +45,8 @@ pub mod Check;
 
 pub mod Decode;
 
+pub mod Descriptor;
+
 pub mod Encode;
 
 pub mod Error;
@@ -49,3 +56,5 @@ pub mod Limit;
 pub mod Record;
 
 pub mod Scan;
+
+pub use Descriptor::{BoundaryDescriptor, BoundaryNotice};

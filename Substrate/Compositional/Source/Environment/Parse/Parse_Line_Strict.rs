@@ -58,7 +58,7 @@ use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use quote::quote;
 
 use crate::{
-	Build::Build::Struct as Build,
+	Build::Build::BuildBuild as Build,
 	Environment::Parse::{
 		Literal_Strict::Fn as Literal_Strict,
 		Valid_Key::Fn as Valid_Key,

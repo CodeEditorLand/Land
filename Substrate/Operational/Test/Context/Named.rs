@@ -1,24 +1,24 @@
-//! # Operational::Test::Context::Named: a named test context
+//! # Operational::Test::Context::Named: a named test context row
 //!
 //! ## Contract
 //!
-//! - `Fn(<Name>, <Seed>) -> Type::Struct` MUST build an anonymous context named
-//!   for the test with `Database = "store-owner"` and the given seed.
+//! - `Fn(<Name>, <Seed>) -> Type::Struct` MUST build an anonymous context row
+//!   named for the test with `Database = "store-owner"` and the given seed.
 //!
 //! ## Limits
 //!
 //! - Test helper only.
 
 pub(super) fn Fn(Name:&str, Seed:u64) -> Type {
-	let mut Out = Type::Anonymous();
+	let mut Out = Anonymous::Fn();
 
-	Out.Sender = Name.to_string();
+	Out.Body.Sender = Name.to_string();
 
-	Out.Database = "store-owner".to_string();
+	Out.Body.Database = "store-owner".to_string();
 
-	Out.Seed = Seed;
+	Out.Body.Seed = Seed;
 
 	Out
 }
 
-use Operational::Context::Type::Struct as Type;
+use Operational::Context::Type::{Anonymous, OperationalContextRow as Type};

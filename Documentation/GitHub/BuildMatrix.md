@@ -8,13 +8,13 @@ across all Elements in the [`Land`][Land] 🏞️ monorepo.
 [`Echo`][Echo] 📣, [`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳,
 [`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️,
 [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃, [`Sky`][Sky] 🌌, [`Vine`][Vine] 🌿,
-[`Water`][Water] 💧, [`Wind`][Wind] 🍃, and [`Worker`][Worker] 🍩. There is no
+[`Wind`][Wind] 🍃, and [`Worker`][Worker] 🍩. There is no
 `Output` Element: [`Rest`][Rest] ⛱️ owns the compiled VS Code tree.
 [`Cocoon`][Cocoon] 🦋 is the default single-process `Node.js` host of the
 vanilla VS Code `extensionHostProcess.js`; [`Grove`][Grove] 🌳 is the
 `Rust`/`WASM` extension host (`Wasmtime` sandbox); [`Wind`][Wind] 🍃 is the
-`Electron`→`Tauri` compatibility layer; [`Water`][Water] 💧 is a retired
-research archive excluded from the root Cargo workspace;
+`Electron`→`Tauri` compatibility layer; the retired `Element/Water` archive was
+deleted;
 [`Maintain`][Maintain] 💪🏻 `Codegen Protocol`, `Codegen Surface` and
 `Codegen LanguageFeatureSurface` emit
 `Element/Mountain/Configuration/Generated/Surface/` and
@@ -42,17 +42,19 @@ loopback
 
 [`Land`][Land] 🏞️ resolves a build through three layers:
 
-- **Route presets** - 23 named presets in
-  `Element/Common/Configuration/Source/Domain/Route/Presets.rs` (re-exported by
-  Mountain's `Route::Table`); each fixes the `Shell`, `Workbench`,
+- **Route presets** - owned by `Common::Domain::Route::Routes`
+  (`Element/Common/Configuration/Source/Domain/Route/Routes.rs`: `Const`,
+  `Named_Rows`, `Extra_Presets`, `Axes`, `PolicyKind`, `Find`/`Find_Named`/
+  `Policy_Of`/`Shape_Of`/`Preset_Shape`/`All_Presets`/`Rows`/
+  `Representative_Of`/`Validate`); each fixes the `Shell`, `Workbench`,
   `ExtensionHost`, `Transport` and `Compile` dimensions.
-- **Profiles** - 48 authored route profiles: the 39 in
-  `Element/Common/Configuration/Source/Domain/Route/Profiles.rs` (re-exported by
-  Mountain's `Route::Table`) plus nine configured extras, each mapped onto one
-  preset. Every route generates a base build and a separate `-reactor`
-  variation, for 96 generated build profiles. `Maintain Build --Profile <name>`
-  selects one. The generated [`Build Manual`](../Manual/README.md) lists every
-  profile and its operating conditions.
+- **Profiles** - `Common::Domain::Route::Profiles::Const` (48 rows in
+  `Profiles.rs`), each mapped onto one preset. Every route generates a base build
+  and a separate `-reactor` variation. `Maintain Build --Profile <name>` selects
+  one. `Element/Vine/Configuration/Source/Route/Table/Routes.rs` is a derived
+  const-fn view, not a hand table. The generated
+  [`Build Manual`](../Manual/README.md) lists every profile and its operating
+  conditions.
 - **Overlays** - the `.env.Land*` files loaded by
   `Substrate/Compositional/Source/Environment/Resolve/Resolve_Files.rs`. Flavor
   overlays are `RustOnly`, `NodeFirst`, `Full`, `Bundled` and `Reactor`
@@ -95,7 +97,6 @@ flip is picked up by every Element through its own build system.
 | [`SideCar`][SideCar] 🚃   | `Rust`           | `build.rs` + `Cargo`                                | Vendors `Node.js` distributions per target triple; `Maintain Build` stages `NODE_VERSION`                                           |
 | [`Sky`][Sky] 🌌           | `TypeScript`     | `Astro` + `Vite`                                    | `ResolveDefines` / `__LAND_DEFINES__`; `Pack`, `Boot`, `LandRoute`, `Variant`                                                       |
 | [`Vine`][Vine] 🌿         | `Proto` + `Rust` | `prost-build` + `Cargo`                             | Identity build; no port numbers are baked into the stubs                                                                            |
-| [`Water`][Water] 💧       | `Rust`           | Excluded from the `Cargo` workspace                 | Retired `VS Code` parity research archive; no build or generated-tree ownership                                                     |
 | [`Wind`][Wind] 🍃         | `TypeScript`     | `Rest Compile` + `tsc`                              | `__LAND_DEFINES__` and `import.meta.env` in `Element/Wind/Source/Utility/Tier.ts`                                                   |
 | [`Worker`][Worker] 🍩     | `TypeScript`     | `Rest Compile`                                      | `__LAND_DEFINES__` (`__INCREMENT__`, `__DEV__`)                                                                                     |
 
@@ -403,7 +404,6 @@ Which `.env.Land*` file each variable originates from:
 | [`SideCar`][SideCar] 🚃   | `Require`, `NODE_VERSION`                                       | Vendors `Node.js` distributions per target triple and major                                       |
 | [`Sky`][Sky] 🌌           | `Pack`, `Boot`, `ProductQuality`                                | Selects workbench variant and bundled layout at build time                                        |
 | [`Vine`][Vine] 🌿         | `NetworkMountainPort`, `NetworkCocoonPort`                      | `gRPC` protocol and loopback + token + optional TLS; no baked ports                               |
-| [`Water`][Water] 💧       | None directly                                                   | Retired `VS Code` parity research archive excluded from the workspace; no build impact            |
 | [`Wind`][Wind] 🍃         | `TierConfiguration`, `TierLogger`, `TierIPC`                    | Uses tiers for service layer behavior; `TierIPC` selects IPC routing in `TauriMainProcessService` |
 | [`Worker`][Worker] 🍩     | None directly                                                   | Service worker compiled by `Rest Compile`                                                         |
 
@@ -429,22 +429,21 @@ Which `.env.Land*` file each variable originates from:
 
 ## Reference Links 🔗
 
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker
+[Air]: https://github.com/CodeEditorLand/Air
+[Cache]: https://github.com/CodeEditorLand/Cache
+[Cocoon]: https://github.com/CodeEditorLand/Cocoon
+[Common]: https://github.com/CodeEditorLand/Common
+[Echo]: https://github.com/CodeEditorLand/Echo
+[Editor]: https://github.com/DependencyCodeEditorLand/Editor
+[Exchange]: https://github.com/CodeEditorLand/Exchange
+[Grove]: https://github.com/CodeEditorLand/Grove
+[Land]: https://github.com/CodeEditorLand/Land
+[Maintain]: https://github.com/CodeEditorLand/Maintain
+[Mist]: https://github.com/CodeEditorLand/Mist
+[Mountain]: https://github.com/CodeEditorLand/Mountain
+[Rest]: https://github.com/CodeEditorLand/Rest
+[SideCar]: https://github.com/CodeEditorLand/SideCar
+[Sky]: https://github.com/CodeEditorLand/Sky
+[Vine]: https://github.com/CodeEditorLand/Vine
+[Wind]: https://github.com/CodeEditorLand/Wind
+[Worker]: https://github.com/CodeEditorLand/Worker

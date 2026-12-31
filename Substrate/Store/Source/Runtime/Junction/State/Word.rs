@@ -1,14 +1,14 @@
 //! # LibraryStore::Runtime::Junction::State::Word: the state as the word a refusal prints
 
-impl Enum {
+impl JunctionStateEnum {
 	/// The state as the word a refusal prints.
 	pub fn Word(&self) -> &'static str {
 		match self {
-			Enum::Closed => "closed",
+			JunctionStateEnum::Closed => "closed",
 
-			Enum::Waiting => "waiting",
+			JunctionStateEnum::Waiting => "waiting",
 
-			Enum::Stale => "stale",
+			JunctionStateEnum::Stale => "stale",
 		}
 	}
 }

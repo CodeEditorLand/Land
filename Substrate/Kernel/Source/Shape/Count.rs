@@ -8,17 +8,22 @@
 //!
 //! - Arity only.
 
-impl Enum {
+impl KernelShapeEnum {
 	/// How many items the shape describes.
 	pub fn Count(self) -> usize {
 		match self {
-			Enum::Empty => 0,
+			KernelShapeEnum::Empty => 0,
 
-			Enum::One => 1,
+			KernelShapeEnum::One => 1,
 
-			Enum::Many(Count) => Count,
+			KernelShapeEnum::Many(Count) => Count,
 		}
+	}
+
+	/// How many Containers the shape describes (1 Container = 1 C).
+	pub fn Container_Count(self) -> Carrier::ContainerCount {
+		Carrier::ContainerCount::New(self.Count() as u64)
 	}
 }
 
-use super::Enum;
+use super::KernelShapeEnum;

@@ -10,7 +10,7 @@
 //! - Refuses non-integer numbers, non-portable integers and non-ASCII keys.
 
 /// Write one value, in canonical order, into the output.
-pub(super) fn Fn(Out:&mut String, Value:&Value) -> Error::Result::Type<()> {
+pub(super) fn Fn(Out:&mut String, Value:&Value) -> Error::Result::ErrorResultType<()> {
 	match Value {
 		Value::Null => Out.push_str("null"),
 
@@ -24,14 +24,14 @@ pub(super) fn Fn(Out:&mut String, Value:&Value) -> Error::Result::Type<()> {
 
 		Value::Number(Each) => {
 			let Integer = Each.as_i64().ok_or_else(|| {
-				Error::Enum::Refused(format!(
+				Error::IdentityErrorEnum::Refused(format!(
 					"{Each} is not an integer the contract can spell"
 				))
 			})?;
 
 			match Integer.unsigned_abs() > super::Portable::Const as u64 {
 				true => {
-					return Err(Error::Enum::Refused(format!(
+					return Err(Error::IdentityErrorEnum::Refused(format!(
 						"{Integer} is outside the portable integer range"
 					)));
 				},
@@ -72,7 +72,7 @@ pub(super) fn Fn(Out:&mut String, Value:&Value) -> Error::Result::Type<()> {
 					true => {},
 
 					false => {
-						return Err(Error::Enum::Refused(format!(
+						return Err(Error::IdentityErrorEnum::Refused(format!(
 							"{Key:?} is not an ASCII object key"
 						)));
 					},

@@ -8,11 +8,7 @@ fn Fn() {
 		crate::Stage::TypeScript::Fn::Fn(
 			"// why\nconst X = 5;\nexport const Y = X;\n",
 			"Test.ts",
-			&crate::Contract::Options::Struct {
-				InlineComments:true,
-
-				..crate::Contract::Options::Struct::Default()
-			}
+			&crate::Contract::Options::New::With_Inline_Comments(),
 		)
 		.expect("transform")
 		.0

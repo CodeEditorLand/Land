@@ -285,7 +285,7 @@ pub fn Write_Manifest(
 		Rows.push(To_Row(Key, Manifest));
 	}
 
-	crate::Shard::Publish::Fn(Store, crate::Shard::Enum::Enum::Upstream, || {
+	crate::Shard::Publish::Fn(Store, crate::Shard::Enum::StoreShardEnum::Upstream, || {
 		Write(Store, &Rows)
 	})
 }

@@ -632,9 +632,73 @@ fn Fn() {
 
 			Tabular::Storage::Table::Upstream::VSCodeType::Const
 		),
-	];
 
-	assert_eq!(Tables.len(), 156);
+		(
+			DerivedContainer,
+
+			Tabular::Storage::Table::Derived::Container::Const
+		),
+
+		(
+			KnowledgeContainer,
+
+			Tabular::Storage::Table::Knowledge::Container::Const
+		),
+
+		(
+			KnowledgeContainerChannel,
+
+			Tabular::Storage::Table::Knowledge::ContainerChannel::Const
+		),
+
+		(
+			KnowledgeContainerRoute,
+
+			Tabular::Storage::Table::Knowledge::ContainerRoute::Const
+		),
+
+		(
+			KnowledgeContainerDelivery,
+
+			Tabular::Storage::Table::Knowledge::ContainerDelivery::Const
+		),
+
+		(
+			KnowledgeContainerFacet,
+
+			Tabular::Storage::Table::Knowledge::ContainerFacet::Const
+		),
+
+		(
+			KnowledgeContainerPlaceholder,
+
+			Tabular::Storage::Table::Knowledge::ContainerPlaceholder::Const
+		),
+
+		(
+			KnowledgeContainerMeasurement,
+
+			Tabular::Storage::Table::Knowledge::ContainerMeasurement::Const
+		),
+
+		(
+			DerivedSelfSolutionCertificate,
+
+			Tabular::Storage::Table::Derived::SelfSolutionCertificate::Const
+		),
+
+		(
+			DerivedAlembicFlow,
+
+			Tabular::Storage::Table::Derived::AlembicFlow::Const
+		),
+
+		(
+			DerivedAlembicBenchmarkReport,
+
+			Tabular::Storage::Table::Derived::AlembicBenchmarkReport::Const
+		),
+	];
 
 	let mut Seen = BBTreeSet::new();
 

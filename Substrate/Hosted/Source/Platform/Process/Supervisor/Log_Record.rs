@@ -121,7 +121,7 @@ mod Test {
 	use super::*;
 
 	#[test]
-	fn Push_Log_Chunk_Splits_On_LF_Strips_CRLF_And_Keeps_Partial() {
+	fn Split_Log_Chunk_On_LF_Strip_CRLF_And_Keep_Partial() {
 		let mut Pending = Vec::new();
 
 		assert_eq!(
@@ -146,7 +146,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Push_Log_Chunk_Bounds_A_Line_Without_A_Terminator() {
+	fn Bound_A_Log_Line_Without_A_Terminator() {
 		let mut Pending = Vec::new();
 
 		assert_eq!(
@@ -165,7 +165,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Push_Log_Chunk_Decodes_Invalid_UTF8_Lossily() {
+	fn Decode_Invalid_UTF8_Lossily() {
 		let mut Pending = Vec::new();
 
 		let Lines = Push_Log_Chunk(&mut Pending, &[0xFF, b'\n'], 1024);

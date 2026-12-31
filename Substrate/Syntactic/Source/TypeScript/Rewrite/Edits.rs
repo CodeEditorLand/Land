@@ -1,7 +1,7 @@
 //! # Syntactic::TypeScript::Rewrite::Edits: edits collected from one parse
 
 /// Edits collected while walking one parsed source.
-pub struct Struct<'a> {
+pub struct RewriteEdits<'a> {
 	/// The source revision the spans belong to.
 	pub Source:&'a str,
 
@@ -9,7 +9,7 @@ pub struct Struct<'a> {
 	pub Items:Vec<Edit>,
 }
 
-impl<'a> Struct<'a> {
+impl<'a> RewriteEdits<'a> {
 	/// Start an empty edit set for one source revision.
 	pub fn New(Source:&'a str) -> Self { Self { Source, Items:Vec::new() } }
 
@@ -82,6 +82,6 @@ impl<'a> Struct<'a> {
 use oxc_span::Span;
 
 use crate::{
-	Text::Patch::{self, Edit::Struct as Edit},
-	TypeScript::Rewrite::Fault::Enum as Fault,
+	Text::Patch::{self, Edit::PatchEdit as Edit},
+	TypeScript::Rewrite::Fault::RewriteFaultEnum as Fault,
 };

@@ -13,4 +13,4 @@ pub fn Fn(Source:&str) -> Result<Scan, String> {
 
 use syn::visit::Visit;
 
-use super::{Counter::Struct as Counter, Scan::Struct as Scan};
+use super::{Counter::DiscardCounter as Counter, Scan::DiscardScan as Scan};

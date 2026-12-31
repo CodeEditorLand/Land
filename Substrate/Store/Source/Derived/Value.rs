@@ -14,7 +14,7 @@
 
 /// One typed column value of a derived row.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum Enum {
+pub enum DerivedValueEnum {
 	/// One text value.
 	Text(String),
 
@@ -29,14 +29,14 @@ pub enum Enum {
 }
 
 /// The index keys a value contributes to.
-pub fn Index_Keys(Value:&Enum) -> Vec<String> {
+pub fn Index_Keys(Value:&DerivedValueEnum) -> Vec<String> {
 	match Value {
-		Enum::Text(Text) => vec![Text.clone()],
+		DerivedValueEnum::Text(Text) => vec![Text.clone()],
 
-		Enum::Flag(Flag) => vec![Flag.to_string()],
+		DerivedValueEnum::Flag(Flag) => vec![Flag.to_string()],
 
-		Enum::Unsigned(Number) => vec![Number.to_string()],
+		DerivedValueEnum::Unsigned(Number) => vec![Number.to_string()],
 
-		Enum::TextList(Items) => Items.clone(),
+		DerivedValueEnum::TextList(Items) => Items.clone(),
 	}
 }

@@ -2,7 +2,7 @@
 
 /// One atom or shape declaration.
 #[derive(Debug, Clone)]
-pub struct Struct {
+pub struct BlockDeclaration {
 	/// True for an `atom`, false for a `shape`.
 	pub Is_Atom:bool,
 
@@ -16,4 +16,4 @@ pub struct Struct {
 	pub Body:Body,
 }
 
-use crate::Declare::Block::Body::Enum as Body;
+use crate::Declare::Block::Body::BlockBodyEnumType as Body;

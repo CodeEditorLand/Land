@@ -18,4 +18,4 @@ impl Port {
 	}
 }
 
-use super::Struct as Port;
+use super::StructurePort as Port;

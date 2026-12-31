@@ -5,4 +5,4 @@ impl Build {
 	pub fn New() -> Self { Self::default() }
 }
 
-use super::Struct as Build;
+use super::BuildBuild as Build;

@@ -1,6 +1,6 @@
 //! # Lexical::Pipeline::Table::Merge: Merge
 
-impl super::Struct {
+impl super::PipelineTable {
 	/// Return this base table with one local table laid over it.
 	///
 	/// Local atoms and shapes win on name; every base row not shadowed stays
@@ -42,7 +42,7 @@ impl super::Struct {
 }
 
 use crate::Pipeline::Table::{
-	Atom::Struct as Atom,
-	Shape::Struct as Shape,
-	Struct as Table,
+	Atom::TableAtom as Atom,
+	Shape::TableShapeRow as Shape,
+	PipelineTable as Table,
 };

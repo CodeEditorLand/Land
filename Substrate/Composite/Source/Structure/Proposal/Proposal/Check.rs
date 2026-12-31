@@ -16,8 +16,8 @@ impl Proposal {
 	}
 }
 
-use super::Struct as Proposal;
+use super::ProposalProposal as Proposal;
 use crate::Foundation::Seal::{
-	Digest::Type as Digest,
+	Digest::SealDigest as Digest,
 	Digest_Of::Fn as Digest_Of,
 };

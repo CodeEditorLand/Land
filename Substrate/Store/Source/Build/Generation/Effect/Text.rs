@@ -1,15 +1,15 @@
 //! # LibraryStore::Build::Generation::Effect::Text
 
-impl Enum {
+impl GenerationEffect {
 	pub fn Text(&self) -> &'static str {
 		match self {
-			Enum::Write { .. } => "Write",
+			GenerationEffect::Write { .. } => "Write",
 
-			Enum::Delete { .. } => "Delete",
+			GenerationEffect::Delete { .. } => "Delete",
 
-			Enum::Record { .. } => "Record",
+			GenerationEffect::Record { .. } => "Record",
 
-			Enum::Watch { .. } => "Watch",
+			GenerationEffect::Watch { .. } => "Watch",
 		}
 	}
 }

@@ -46,6 +46,12 @@
 //! - `Capability::Plan` MUST resolve a requirement to `Route::Native` only when
 //!   its capability is available and otherwise to the route named by the
 //!   requirement's declared `Fallback` policy.
+//! - Carrier/Container classification: `Actor`, `Operation`, `Job`, `Capability`,
+//!   `Routing`, `Coverage`, `Conformance`, `Schema` and `Codec` are shared
+//!   operational primitives (mechanisms) around Containers, not Container fields;
+//!   they own runtime state and typed rows. `Routing::Endpoint` is an operational
+//!   endpoint descriptor (no parallel Surface root), and `Schema::Descriptor`
+//!   adopts the canonical Carrier Container row through `DescriptorKind`.
 //!
 //! ## Limits
 //!

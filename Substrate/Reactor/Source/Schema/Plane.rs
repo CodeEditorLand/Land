@@ -14,46 +14,9 @@
 //!   implementation ownership.
 
 /// The surface family a descriptor was compiled from.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum Plane {
-	/// The embedded `vscode.d.ts` API surface.
-	VSCodeAPI,
-
-	/// Main-thread renderer surfaces.
-	RendererMain,
-
-	/// Extension-host renderer surfaces.
-	RendererExtHost,
-
-	/// Extension-host RPC surfaces.
-	ExtHostRPC,
-
-	/// Wind IPC command surfaces.
-	Wind,
-
-	/// Contribution metadata surfaces.
-	Contribution,
-
-	/// State-family surfaces.
-	State,
-
-	/// Provenance not classified by any fact source.
-	Unknown,
-}
+Carrier::Define_Closed_Enum!(Plane, VSCodeAPI, RendererMain, RendererExtHost, ExtHostRPC, Wind, Contribution, State, Unknown);
 
 impl Plane {
-	/// Every plane in declaration order.
-	pub const ALL:[Plane; 8] = [
-		Self::VSCodeAPI,
-		Self::RendererMain,
-		Self::RendererExtHost,
-		Self::ExtHostRPC,
-		Self::Wind,
-		Self::Contribution,
-		Self::State,
-		Self::Unknown,
-	];
-
 	/// Stable label for reports and diagnostics.
 	pub const fn as_str(self) -> &'static str {
 		match self {

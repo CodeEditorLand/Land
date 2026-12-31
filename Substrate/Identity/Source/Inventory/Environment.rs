@@ -23,10 +23,10 @@
 
 /// One environment name the capture may read, with who sets it.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-pub struct Struct {
+pub struct InventoryEnvironment {
 	/// The name the capture passes to its lookup.
 	pub Name:String,
 
 	/// Who sets the value, which decides whether a change is watched.
-	pub Class:super::Class::Enum,
+	pub Class:super::Class::InventoryClass,
 }

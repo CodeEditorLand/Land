@@ -25,4 +25,4 @@ impl Edge {
 	}
 }
 
-use super::Enum as Edge;
+use super::VocabularyEdge as Edge;

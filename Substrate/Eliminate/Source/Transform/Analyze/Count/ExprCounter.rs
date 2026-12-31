@@ -1,7 +1,7 @@
 //! # Eliminate::Transform::Analyze::Count::ExprCounter: the visitor that counts one identifier
 
 /// The visitor that counts one identifier.
-pub(super) struct Struct<'a> {
+pub(super) struct CountExprCounter<'a> {
 	/// The identifier name being counted.
 	pub(super) Target:&'a str,
 

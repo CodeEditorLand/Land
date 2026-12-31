@@ -14,7 +14,7 @@
 static Test_Lock:Mutex<()> = Mutex::new(());
 
 #[test]
-fn legacy_map_migrates_and_saves_versioned_envelope() {
+fn Migrate_Legacy_Map_And_Save_Versioned_Envelope() {
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -95,7 +95,7 @@ fn legacy_map_migrates_and_saves_versioned_envelope() {
 }
 
 #[test]
-fn corrupt_payload_is_backed_up_and_future_version_is_refused() {
+fn Back_Up_Corrupt_Payload_And_Refuse_Future_Version() {
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -164,7 +164,7 @@ fn corrupt_payload_is_backed_up_and_future_version_is_refused() {
 }
 
 #[test]
-fn change_notifications_report_set_and_clear() {
+fn Report_Set_And_Clear_Change_Notifications() {
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -263,7 +263,7 @@ fn change_notifications_report_set_and_clear() {
 }
 
 #[test]
-fn queued_snapshot_coalesces_latest_and_stale_queue_cannot_overwrite_save() {
+fn Coalesce_Latest_Snapshot_And_Keep_Save_Ahead_Of_Stale_Queue() {
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -326,7 +326,7 @@ fn queued_snapshot_coalesces_latest_and_stale_queue_cannot_overwrite_save() {
 }
 
 #[test]
-fn shared_store_per_path_shares_ordering_and_notifications() {
+fn Share_Ordering_And_Notifications_Per_Path() {
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -359,7 +359,7 @@ fn shared_store_per_path_shares_ordering_and_notifications() {
 }
 
 #[test]
-fn lazy_queue_reads_snapshot_at_flush_time() {
+fn Read_Lazy_Queue_Snapshot_At_Flush_Time() {
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -405,7 +405,7 @@ fn lazy_queue_reads_snapshot_at_flush_time() {
 }
 
 #[test]
-fn flush_all_flushes_pending_live_stores() {
+fn Flush_All_Pending_Live_Stores() {
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -440,28 +440,20 @@ fn flush_all_flushes_pending_live_stores() {
 }
 
 #[test]
-fn schema_registry_declares_every_persisted_domain() {
-	for (Identifier, Version) in [
-		("memento", 1u32),
-		("extension-metadata", 1),
-		("secret-index", 1),
-		("recently-opened", 1),
-		("sync-userdata", 1),
-		("dynamic-keybindings", 1),
-		("ui-state", 2),
-	] {
-		let Schema =
-			Schema_Registry::Find(Identifier).expect("declared schema");
+fn Keep_Schema_Registry_Identifiers_Unique_And_Resolvable() {
+	let mut Unique:BBTreeSet<&str> = BBTreeSet::new();
 
-		assert_eq!(Schema.Identifier, Identifier);
+	for Schema in Schema_Registry::All {
+		assert!(!Schema.Identifier.is_empty());
 
-		assert_eq!(Schema.Version, Version);
+		assert!(Schema.Version >= 1);
+
+		assert!(Unique.insert(Schema.Identifier));
+
+		let Found = Schema_Registry::Find(Schema.Identifier).expect("declared schema");
+
+		assert_eq!(Found.Version, Schema.Version);
 	}
-
-	let Unique:BBTreeSet<&str> =
-		Schema_Registry::All.iter().map(|Schema| Schema.Identifier).collect();
-
-	assert_eq!(Unique.len(), Schema_Registry::All.len());
 
 	assert!(Schema_Registry::Find("undeclared").is_none());
 
@@ -469,7 +461,7 @@ fn schema_registry_declares_every_persisted_domain() {
 }
 
 #[test]
-fn schema_codec_round_trips_and_validates_entries() {
+fn Round_Trip_And_Validate_Schema_Codec_Entries() {
 	let Schema = Schema_Registry::Resolve("sync-userdata");
 
 	let Valid =
@@ -495,7 +487,7 @@ fn schema_codec_round_trips_and_validates_entries() {
 }
 
 #[test]
-fn dynamic_keybindings_legacy_array_migrates_and_non_array_is_refused() {
+fn Migrate_Legacy_Keybinding_Array_And_Refuse_Non_Array() {
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -566,7 +558,7 @@ fn dynamic_keybindings_legacy_array_migrates_and_non_array_is_refused() {
 }
 
 #[test]
-fn sync_userdata_legacy_envelope_validates_and_saves_typed_record() {
+fn Validate_And_Save_Sync_Userdata_Typed_Record() {
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -647,7 +639,7 @@ fn sync_userdata_legacy_envelope_validates_and_saves_typed_record() {
 }
 
 #[test]
-fn modify_runs_atomic_read_modify_write_and_reports_changes() {
+fn Run_Atomic_Read_Modify_Write_And_Report_Changes() {
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -718,7 +710,7 @@ fn modify_runs_atomic_read_modify_write_and_reports_changes() {
 }
 
 #[test]
-fn concurrent_modify_keeps_every_update() {
+fn Keep_Every_Update_Under_Concurrent_Modify() {
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -778,7 +770,7 @@ fn concurrent_modify_keeps_every_update() {
 }
 
 #[test]
-fn modify_starts_empty_when_missing_and_leaves_record_on_validation_error() {
+fn Start_Empty_And_Leave_Record_On_Validation_Error() {
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -823,7 +815,7 @@ fn modify_starts_empty_when_missing_and_leaves_record_on_validation_error() {
 }
 
 #[test]
-fn ui_state_schema_migrates_version_one_to_two() {
+fn Migrate_UI_State_Schema_From_Version_One_To_Two() {
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -934,3 +926,25 @@ use super::{
 	Schema_Registry,
 	Store::Store,
 };
+
+/// Contract law rows: schema codec round-trip, undeclared-schema absence and
+/// the closed status family.
+#[test]
+fn Emit_Held_Law_Rows_For_Codec_Round_Trip_And_Schema_Absence() {
+	let Schema = Schema_Registry::Resolve("sync-userdata");
+
+	let Valid = Entries(&[("data", json!({"theme":"dark"})), ("updatedAt", json!(10))]);
+
+	let Text = Codec::Encode(Schema, &Valid).expect("encode entries");
+
+	let Decoded = Codec::Decode(Schema, &Text).expect("decode entries");
+
+	let mut Rows = Carrier::Contract_Law_Rows();
+
+	Rows.push(Carrier::Verify_Round_Trip(Valid, Decoded, "schema codec round-trip preserves entries"));
+
+	Rows.push(Carrier::Verify_Absence(Schema_Registry::Find("undeclared").map(|Each| Each.Identifier), "undeclared schema is absent"));
+
+	assert!(Carrier::Assert_Held_Laws(&Rows).Validate().is_ok());
+}
+

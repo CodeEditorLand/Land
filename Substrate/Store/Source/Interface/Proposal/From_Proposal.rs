@@ -1,7 +1,7 @@
 //! # LibraryStore::Interface::Proposal::From_Proposal
 
 /// The store row for one pure proposal, starting at `Proposed`.
-pub fn Fn(Each:&Composite::Structure::Proposal::Proposal::Struct) -> Type {
+pub fn Fn(Each:&Composite::Structure::Proposal::Proposal::ProposalProposal) -> Type {
 	Type {
 		ID:Each.ID.clone(),
 

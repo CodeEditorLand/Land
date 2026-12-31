@@ -20,7 +20,7 @@ pub mod Parse;
 
 /// Why an activation happened (or did not).
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum Enum {
+pub enum ActivationReason {
 	/// A caller requested it.
 	Requested,
 

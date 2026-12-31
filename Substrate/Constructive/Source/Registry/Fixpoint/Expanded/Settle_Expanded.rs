@@ -26,9 +26,9 @@ pub fn Fn(
 
 use std::path::Path;
 
-use Compositional::Build::Build::Struct as Build;
+use Compositional::Build::Build::BuildBuild as Build;
 
 use super::super::super::{
-	Contract::Registry_Render::Type as Registry_Render,
+	Contract::Registry_Render::ContractRegistry_Render as Registry_Render,
 	Output::Write::Fn as Write,
 };

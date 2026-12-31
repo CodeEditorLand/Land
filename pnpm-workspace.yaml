@@ -8,11 +8,6 @@ packages:
 
     - "Element/**"
 
-    # The retired Element/Water research archive is never a workspace install
-    # unit. Mirror root Cargo.toml [workspace].exclude so its ignored
-    # Harness/Environment/production manifest is not picked up as a package.
-    - "!Element/Water/**"
-
     - "!**/Target/**"
     # Test-only packages and fixtures are never workspace install units: a
     # default `pnpm install` must not install test-only dependencies or pick up

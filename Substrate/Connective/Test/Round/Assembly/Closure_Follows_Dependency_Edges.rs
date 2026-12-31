@@ -66,17 +66,17 @@ fn Fn() {
 
 use Compositional::Graph::{
 	Structure::{
-		Attribute::Struct as Attribute,
-		Cell::Struct as Cell,
-		Connection::Struct as Connection,
-		Connective::Struct as Connective_Type,
-		Port::Struct as Port,
+		Attribute::StructureAttribute as Attribute,
+		Cell::StructureCell as Cell,
+		Connection::StructureConnection as Connection,
+		Connective::StructureConnective as Connective_Type,
+		Port::StructurePort as Port,
 	},
 	Vocabulary::{
-		Edge::Enum as Edge,
-		Node::Enum as Node,
-		Port_Direction::Enum as Port_Direction,
-		Port_Kind::Enum as Port_Kind,
+		Edge::VocabularyEdge as Edge,
+		Node::VocabularyNode as Node,
+		Port_Direction::VocabularyPort_Direction as Port_Direction,
+		Port_Kind::VocabularyPort_Kind as Port_Kind,
 	},
 };
 use Operational::Activation::{

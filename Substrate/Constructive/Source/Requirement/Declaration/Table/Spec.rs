@@ -248,4 +248,4 @@ pub const Const:&[Spec] = &[
 	},
 ];
 
-use super::super::Spec::Struct as Spec;
+use super::super::Spec::DeclarationSpec as Spec;

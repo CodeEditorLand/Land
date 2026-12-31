@@ -107,7 +107,7 @@ fn Templates(Count:usize) -> Vec<(String, String)> {
 /// `Output::Write::Fn` for every template, and a rerun reports every file
 /// unchanged.
 #[test]
-fn Sequential_Write_All_Matches_The_Serial_Write_Loop() {
+fn Match_Sequential_Write_All_To_Serial_Loop() {
 	let Temp = Temp::New("sequential");
 
 	let Reference = Temp.Dir("reference");
@@ -145,7 +145,7 @@ fn Sequential_Write_All_Matches_The_Serial_Write_Loop() {
 /// a rerun through the explicit or the env-configured entry point reports
 /// every file unchanged.
 #[test]
-fn Parallel_Write_All_Matches_Sequential_Bytes_And_Flags() {
+fn Match_Parallel_Write_All_To_Sequential_Bytes_And_Flags() {
 	let Temp = Temp::New("parallel");
 
 	let Sequential = Temp.Dir("sequential");
@@ -189,7 +189,7 @@ fn Parallel_Write_All_Matches_Sequential_Bytes_And_Flags() {
 /// Changed flags follow template order even when only some templates are
 /// already up to date: odd templates pre-exist, even ones are new.
 #[test]
-fn Flags_Follow_Template_Order() {
+fn Follow_Template_Order_For_Flags() {
 	let Temp = Temp::New("flags-order");
 
 	let Dir = Temp.Dir("generated");
@@ -222,7 +222,7 @@ fn Flags_Follow_Template_Order() {
 /// The first invalid template in input order is the error for one or many
 /// workers, and its text equals the sequential refusal.
 #[test]
-fn First_Error_In_Input_Order_Matches_Sequential() {
+fn Match_First_Error_In_Input_Order_To_Sequential() {
 	let Temp = Temp::New("error-order");
 
 	// Both runs target one directory so the file path embedded in the refusal
@@ -266,7 +266,7 @@ fn First_Error_In_Input_Order_Matches_Sequential() {
 /// Two templates naming one file fall back to sequential input order, so the
 /// last template's bytes win as they did in the serial loop.
 #[test]
-fn Duplicate_Template_Path_Falls_Back_Sequential() {
+fn Fall_Back_Sequential_On_Duplicate_Template_Path() {
 	let Temp = Temp::New("duplicate");
 
 	let Dir = Temp.Dir("generated");
@@ -302,7 +302,7 @@ fn Duplicate_Template_Path_Falls_Back_Sequential() {
 /// Job construction keeps template order, resolves every path under `Dir`, and
 /// carries each template's text with the shared provenance producer.
 #[test]
-fn Jobs_Reflect_Template_Order_And_Producer() {
+fn Reflect_Template_Order_And_Producer_In_Jobs() {
 	let Temp = Temp::New("jobs");
 
 	let Templates = vec![
@@ -345,7 +345,7 @@ fn Jobs_Reflect_Template_Order_And_Producer() {
 /// `Output::Write_Target` loop, in expanded order, into `Expanded/`, and a
 /// rerun reports every target unchanged.
 #[test]
-fn Sequential_Write_Targets_Matches_The_Serial_Target_Loop() {
+fn Match_Sequential_Write_Targets_To_Serial_Loop() {
 	let Temp = Temp::New("target-sequential");
 
 	let Reference = Temp.Dir("reference");
@@ -384,7 +384,7 @@ fn Sequential_Write_Targets_Matches_The_Serial_Target_Loop() {
 /// files under `Expanded/`; a rerun through either worker count reports every
 /// target unchanged.
 #[test]
-fn Parallel_Write_Targets_Matches_Sequential_Bytes_And_Flags() {
+fn Match_Parallel_Write_Targets_To_Sequential_Bytes_And_Flags() {
 	let Temp = Temp::New("target-parallel");
 
 	let Sequential = Temp.Dir("sequential");
@@ -433,7 +433,7 @@ fn Parallel_Write_Targets_Matches_Sequential_Bytes_And_Flags() {
 /// Target changed flags follow expanded order even when only some targets are
 /// already up to date: odd targets pre-exist, even ones are new.
 #[test]
-fn Target_Flags_Follow_Expanded_Order() {
+fn Follow_Expanded_Order_For_Target_Flags() {
 	let Temp = Temp::New("target-flags-order");
 
 	let Out_Directory = Temp.Dir("target");
@@ -468,7 +468,7 @@ fn Target_Flags_Follow_Expanded_Order() {
 /// The first invalid target in expanded input order is the error for one or
 /// many workers, and its text equals the sequential refusal.
 #[test]
-fn Target_First_Error_In_Input_Order_Matches_Sequential() {
+fn Match_Target_First_Error_In_Input_Order_To_Sequential() {
 	let Temp = Temp::New("target-error-order");
 
 	let Out_Directory = Temp.Dir("target");
@@ -510,7 +510,7 @@ fn Target_First_Error_In_Input_Order_Matches_Sequential() {
 /// Two targets naming one expanded file fall back to sequential input order,
 /// so the last target's bytes win as they did in the serial loop.
 #[test]
-fn Duplicate_Target_Path_Falls_Back_Sequential() {
+fn Fall_Back_Sequential_On_Duplicate_Target_Path() {
 	let Temp = Temp::New("target-duplicate");
 
 	let Out_Directory = Temp.Dir("target");
@@ -551,7 +551,7 @@ fn Duplicate_Target_Path_Falls_Back_Sequential() {
 /// without `OUT_DIR`, and a missing `OUT_DIR` for a non-empty set keeps
 /// `"OUT_DIR is not set"`.
 #[test]
-fn Target_Paths_Mirror_Write_Target_And_Empty_Set_Is_Ok() {
+fn Mirror_Write_Target_In_Target_Paths_And_Accept_Empty_Set() {
 	let Temp = Temp::New("target-paths");
 
 	let Out_Directory = Temp.Dir("out");
@@ -611,7 +611,7 @@ fn Target_Paths_Mirror_Write_Target_And_Empty_Set_Is_Ok() {
 /// Target job construction keeps expanded order and stamps the shared
 /// provenance producer on every expanded target.
 #[test]
-fn Target_Jobs_Reflect_Expanded_Order_And_Producer() {
+fn Reflect_Expanded_Order_And_Producer_In_Target_Jobs() {
 	let Temp = Temp::New("target-jobs");
 
 	let Out_Directory = Temp.Dir("out");
@@ -650,3 +650,15 @@ fn Target_Jobs_Reflect_Expanded_Order_And_Producer() {
 		);
 	}
 }
+
+/// Contract law rows: closed Carrier families consumed by the settle parity
+/// tests and coverage monotonicity of required template counts.
+#[test]
+fn Emit_Held_Law_Rows_For_Closed_Families_And_Coverage_Monotonicity() {
+	let mut Rows = Carrier::Contract_Law_Rows();
+
+	Rows.push(Carrier::Verify_Coverage_Monotonicity(Carrier::ContainerCount::New(3), Carrier::ContainerCount::New(4), Carrier::ContainerCount::New(8), "coverage is monotone over required template sets"));
+
+	assert!(Carrier::Assert_Held_Laws(&Rows).Validate().is_ok());
+}
+

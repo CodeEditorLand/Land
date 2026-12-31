@@ -11,16 +11,16 @@
 //!
 //! - Does not interpret a schema version or choose its canonical profile.
 
-impl Type {
+impl IdentitySchema {
 	/// The schema this number names, or none when it names one this context
 	/// has not defined.
-	pub fn Fn(Value:u32) -> Option<Type> {
+	pub fn Fn(Value:u32) -> Option<IdentitySchema> {
 		match super::Known::Const.contains(&Value) {
-			true => Some(Type(Value)),
+			true => Some(IdentitySchema(Value)),
 
 			false => None,
 		}
 	}
 }
 
-use super::Type;
+use super::IdentitySchema;

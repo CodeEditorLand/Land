@@ -24,21 +24,27 @@ pub fn One(Each:&oxc_diagnostics::OxcDiagnostic) -> Diagnostic {
 		})
 		.unwrap_or((0, 0));
 
-	Diagnostic {
-		Message:Each.message.to_string(),
+	let Severity = format!("{:?}", Each.severity).to_lowercase();
 
-		Severity:format!("{:?}", Each.severity).to_lowercase(),
+	Diagnostic::From_Body(
+		format!("TypeScriptParseDiagnostic:{Start}:{End}:{Severity}"),
 
-		Code:Each.code.is_some().then(|| Each.code.to_string()),
+		crate::TypeScript::Parse::Diagnostic::Body {
+			Message:Each.message.to_string(),
 
-		Start,
+			Severity,
 
-		End,
+			Code:Each.code.is_some().then(|| Each.code.to_string()),
 
-		Help:Each.help.as_ref().map(|Each| Each.to_string()),
-	}
+			Start,
+
+			End,
+
+			Help:Each.help.as_ref().map(|Each| Each.to_string()),
+		},
+	)
 }
 
 use oxc_parser::ParserReturn;
 
-use crate::TypeScript::Parse::Diagnostic::Struct as Diagnostic;
+use crate::TypeScript::Parse::Diagnostic::ParseDiagnostic as Diagnostic;

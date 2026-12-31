@@ -44,11 +44,11 @@ impl Proposal {
 	}
 }
 
-use super::Struct as Proposal;
+use super::ProposalProposal as Proposal;
 use crate::{
-	Structure::Atlas::Node::Struct as Node,
+	Structure::Atlas::Node::AtlasNode as Node,
 	Vocabulary::{
-		Dialect::Dialect::Struct as Dialect,
-		Export::Export::Struct as Export,
+		Dialect::Dialect::DialectDialect as Dialect,
+		Export::Export::ExportExport as Export,
 	},
 };

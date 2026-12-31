@@ -6,10 +6,10 @@
 //!
 //! ## Limits
 //!
-//! - Delegates to `Ring::Struct::Push`.
+//! - Delegates to `Ring::Push::Fn`.
 
-impl super::super::Trait::Trait for super::Struct {
-	fn Record(&mut self, Word:Word, Field:&[&str]) { self.Push(Word, Field); }
+impl super::super::Trait::PulseCapture for super::CaptureRing {
+	fn Record(&mut self, Word:Word, Field:&[&str]) { super::Push::Fn(self, Word, Field); }
 }
 
-use Evidential::Record::Word::Enum::Enum as Word;
+use Evidential::Record::Word::Enum::RecordWord as Word;

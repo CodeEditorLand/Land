@@ -37,7 +37,7 @@ pub mod Strip_Paren;
 pub mod Substitute;
 
 /// Resolve a block's shapes against its atoms.
-pub struct Struct<'a> {
+pub struct DeclareFolder<'a> {
 	/// The atom declarations.
 	pub Atom:&'a [Declaration],
 
@@ -49,6 +49,6 @@ pub struct Struct<'a> {
 }
 
 use crate::Declare::{
-	Block::Declaration::Struct as Declaration,
-	Index::Struct as Index,
+	Block::Declaration::BlockDeclaration as Declaration,
+	Index::DeclareIndex as Index,
 };

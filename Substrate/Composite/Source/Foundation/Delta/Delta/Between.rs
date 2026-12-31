@@ -13,4 +13,4 @@ impl<T> Delta<T> {
 	}
 }
 
-use super::Enum as Delta;
+use super::DeltaDelta as Delta;

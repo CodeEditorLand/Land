@@ -1,7 +1,7 @@
 //! # Eliminate::Transform::Analyze::Safe::Check::MentionCheck: the visitor that notices any mention
 
 /// The visitor that notices any mention of a protected name.
-pub(in crate::Transform::Analyze::Safe) struct Struct<'a> {
+pub(in crate::Transform::Analyze::Safe) struct CheckMentionCheck<'a> {
 	/// The names to look for.
 	pub(in crate::Transform::Analyze::Safe) Names:&'a [String],
 

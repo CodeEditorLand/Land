@@ -66,6 +66,8 @@ pub mod Fn;
 
 pub mod Rust;
 
+pub mod Rename;
+
 pub mod Summary;
 
 pub mod Text;

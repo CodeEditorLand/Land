@@ -37,7 +37,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Mismatch>, String> {
 			Out.push(Mismatch {
 				Shard:String::new(),
 
-				Family:Descriptor.Name.to_string(),
+				Family:Descriptor.Name(),
 
 				Reason:Why,
 			});

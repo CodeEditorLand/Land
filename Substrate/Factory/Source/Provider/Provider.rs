@@ -15,7 +15,7 @@
 //! - One extension point for build-time values.
 
 /// A build-time source of named token values.
-pub trait Trait {
+pub trait ProviderProvider {
 	/// Resolve one key to token pieces; `Ok(None)` means the key is unknown.
 	fn Resolve(&self, Key:&str) -> Result<Option<Vec<Piece>>, String> {
 		let _ = Key;
@@ -27,4 +27,4 @@ pub trait Trait {
 	fn Watch(&self) -> Vec<String> { Vec::new() }
 }
 
-use Lexical::Lexeme::Piece::Enum as Piece;
+use Lexical::Lexeme::Piece::LexemePiece as Piece;

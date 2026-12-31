@@ -13,12 +13,12 @@
 
 /// The contiguous migration chain for one kind from `From` to `To`.
 pub fn Fn(
-	Kind:Kind::Enum,
+	Kind:Kind::DerivedKindEnum,
 
 	From:u32,
 
 	To:u32,
-) -> Result<Vec<Step::Type>, String> {
+) -> Result<Vec<Step::MigrationStepType>, String> {
 	if From == To {
 		return Ok(Vec::new());
 	}
@@ -30,7 +30,7 @@ pub fn Fn(
 		));
 	}
 
-	let mut Out:Vec<Step::Type> = Vec::new();
+	let mut Out:Vec<Step::MigrationStepType> = Vec::new();
 
 	let mut Cursor = From;
 

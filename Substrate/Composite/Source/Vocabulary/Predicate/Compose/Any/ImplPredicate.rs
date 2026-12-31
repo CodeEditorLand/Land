@@ -6,5 +6,5 @@ impl Predicate for Any {
 	}
 }
 
-use super::Struct as Any;
-use crate::Vocabulary::Predicate::Contract::Predicate::Trait as Predicate;
+use super::ComposeAny as Any;
+use crate::Vocabulary::Predicate::Contract::Predicate::ContractPredicateTrait as Predicate;

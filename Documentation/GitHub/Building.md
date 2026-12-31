@@ -6,9 +6,8 @@ source. [`Land`][Land] 🏞️ is a 17-Element repository: [`Air`][Air] 🪁
 [`Echo`][Echo] 📣, [`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳,
 [`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️,
 [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃, [`Sky`][Sky] 🌌, [`Vine`][Vine] 🌿,
-[`Water`][Water] 💧, [`Wind`][Wind] 🍃, and [`Worker`][Worker] 🍩.
-[`Water`][Water] 💧 is a retired `VS Code` parity research archive excluded from
-the root Cargo workspace; the other 16 Elements build. [`Rest`][Rest] ⛱️ owns
+[`Wind`][Wind] 🍃, and [`Worker`][Worker] 🍩.
+The retired `Element/Water` archive was deleted; the remaining 16 Elements build. [`Rest`][Rest] ⛱️ owns
 the compiled VS Code tree; [`Cocoon`][Cocoon] 🦋 is the default single-process
 `Node.js` host of the vanilla VS Code `extensionHostProcess.js`;
 [`Grove`][Grove] 🌳 is the `Rust`/`WASM` extension host;
@@ -205,7 +204,7 @@ lowercase alias; the PascalCase spelling is canonical.
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--Variant <name>`     | Build one shell variant by name (`Browser`, `BrowserProxy`, `Electron`, `Mountain`, `Node`, `Bundled/Browser`, `Bundled/Electron`, `Bundled/Sessions`, `Bundled/Workbench`, `Mountain/WebviewHost`), or a flavor expression (`RustOnly`, `NodeFirst`, `Full`, `Bundled`, `Reactor`, joined by `+`) |
 | `--Flavor <name>`      | Select flavor overlays (`RustOnly`, `NodeFirst`, `Full`, `Bundled`, `Reactor`), joined by `+`; mutually exclusive tier overlays are refused                                                                                                                                                        |
-| `--Profile <name>`     | Select a build profile; 48 base route profiles and their 48 `-reactor` variations map onto 23 route presets                                                                                                                                                                                        |
+| `--Profile <name>`     | Select a build profile; 48 base route profiles and their 48 `-reactor` variations map onto 25 route presets (23 named + 2 extra: Legacy, Offline)                                                                                                                                                   |
 | `--Workbench <name>`   | Override the workbench type                                                                                                                                                                                                                                                                        |
 | `--NodeVersion <ver>`  | Override the `Node.js` version (`NODE_VERSION`)                                                                                                                                                                                                                                                    |
 | `--Environment <name>` | Override the `Node.js` environment                                                                                                                                                                                                                                                                 |
@@ -223,15 +222,15 @@ Short forms: `-p`/`--Profile`, `-c`/`--Config`, `-w`/`--Workbench`,
 
 ### Build Profiles 📦
 
-`Maintain Build --Profile <name>` selects one of **48 build profiles**: the 39
-profiles defined in
-`Element/Common/Configuration/Source/Domain/Route/Profiles.rs` (re-exported by
-Mountain's `Route::Table`) plus nine configured extras in
-`Element/Maintain/Configuration/Source/Build/Resolution/Route/Parse/EXTRA_PROFILES.rs`,
-mapped onto **23 route presets** in
-`Element/Common/Configuration/Source/Domain/Route/Presets.rs`. Each profile
-names a preset; the preset fixes the `Shell`, `Workbench`, `ExtensionHost`,
-`Transport` and `Compile` dimensions.
+`Maintain Build --Profile <name>` selects one of the route profiles owned by
+`Element/Common/Configuration/Source/Domain/Route/Routes.rs`
+(`Common::Domain::Route::Routes`: `Const`, `Named_Rows`, `Extra_Presets`, `Axes`,
+`PolicyKind`, `Find`/`Find_Named`/`Policy_Of`/`Shape_Of`/`Preset_Shape`/
+`All_Presets`/`Rows`/`Representative_Of`/`Validate`) and
+`Profiles.rs` (`Common::Domain::Route::Profiles::Const`, 48 rows);
+`Element/Vine/Configuration/Source/Route/Table/Routes.rs` is a derived const-fn
+view, not a hand table. Each profile names a preset; the preset fixes the
+`Shell`, `Workbench`, `ExtensionHost`, `Transport` and `Compile` dimensions.
 
 | Profile                   | Preset                |
 | ------------------------- | --------------------- |
@@ -275,11 +274,9 @@ names a preset; the preset fixes the `Shell`, `Workbench`, `ExtensionHost`,
 | `swc-bundle`              | `Bundled`             |
 | `web-browser`             | `ServerBrowser`       |
 
-> The table above lists the 39 profiles authored in `Profiles.rs`. The generated
-> [`Build Manual`](../Manual/README.md) lists all 48 base route profiles,
-> including the nine configured extras (`release-server`, `release-sidecar`,
-> `release-minimal`, `debug-server-node`, `production-server-node`,
-> `debug-grove`, `production-grove`, `debug-grove-web`, `production-grove-web`).
+> The table above lists the authored base profiles; the generated
+> [`Build Manual`](../Manual/README.md) lists every profile, preset and
+> configured extra from the canonical `Routes`/`Profiles` owners.
 
 `debug-electron-bundled`, `debug-headless`, `production-embedded` and the other
 route profiles are profiles that resolve to a route preset; they are not the
@@ -737,22 +734,21 @@ per-domain counterparts (`.env.Land.Production.Node`,
 
 ## Reference Links 🔗
 
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker
+[Air]: https://github.com/CodeEditorLand/Air
+[Cache]: https://github.com/CodeEditorLand/Cache
+[Cocoon]: https://github.com/CodeEditorLand/Cocoon
+[Common]: https://github.com/CodeEditorLand/Common
+[Echo]: https://github.com/CodeEditorLand/Echo
+[Editor]: https://github.com/DependencyCodeEditorLand/Editor
+[Exchange]: https://github.com/CodeEditorLand/Exchange
+[Grove]: https://github.com/CodeEditorLand/Grove
+[Land]: https://github.com/CodeEditorLand/Land
+[Maintain]: https://github.com/CodeEditorLand/Maintain
+[Mist]: https://github.com/CodeEditorLand/Mist
+[Mountain]: https://github.com/CodeEditorLand/Mountain
+[Rest]: https://github.com/CodeEditorLand/Rest
+[SideCar]: https://github.com/CodeEditorLand/SideCar
+[Sky]: https://github.com/CodeEditorLand/Sky
+[Vine]: https://github.com/CodeEditorLand/Vine
+[Wind]: https://github.com/CodeEditorLand/Wind
+[Worker]: https://github.com/CodeEditorLand/Worker

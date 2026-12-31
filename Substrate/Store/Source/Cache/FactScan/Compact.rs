@@ -28,7 +28,7 @@
 /// Compact the cache database, reclaiming freed pages when the scheduler allows
 /// it.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::Struct,
+	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 ) -> Result<bool, String> {
 	let Path = super::Path::Fn(Configuration);
 

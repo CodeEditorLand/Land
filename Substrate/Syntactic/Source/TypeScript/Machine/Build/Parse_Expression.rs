@@ -19,7 +19,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 		Err(Diagnostics) => {
 			let Messages = Diagnostics
 				.iter()
-				.map(|Each| Each.Message.clone())
+				.map(|Each| Each.Body.Message.clone())
 				.collect::<Vec<_>>()
 				.join("; ");
 

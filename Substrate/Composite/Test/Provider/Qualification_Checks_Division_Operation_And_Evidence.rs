@@ -26,7 +26,7 @@ fn Fn() {
 }
 
 use Composite::Material::Provider::{
-	Provider::Struct as Provider,
+	Provider::ProviderProvider as Provider,
 	Providers_Qualified::Fn as Providers_Qualified,
-	Qualification::Struct as Qualification,
+	Qualification::ProviderQualification as Qualification,
 };

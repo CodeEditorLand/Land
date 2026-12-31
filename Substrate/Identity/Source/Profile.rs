@@ -44,7 +44,7 @@ pub mod Separator;
 
 /// One published canonicalisation contract.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum Enum {
+pub enum IdentityProfile {
 	/// Declaration order, compact JSON, the `0x0A` separator - the v1 contract.
 	Declared,
 

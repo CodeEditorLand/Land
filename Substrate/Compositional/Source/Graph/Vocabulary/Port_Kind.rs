@@ -2,7 +2,7 @@
 
 /// What a cell port carries.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum Enum {
+pub enum VocabularyPort_Kind {
 	Fact,
 
 	Token,
@@ -24,4 +24,4 @@ pub mod Name;
 
 pub mod Parse;
 
-use crate::Graph::Structure::Attribute::Struct as Attribute;
+use crate::Graph::Structure::Attribute::StructureAttribute as Attribute;

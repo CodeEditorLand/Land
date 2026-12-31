@@ -14,4 +14,4 @@ fn Fn() {
 	assert!(!Item.Contains(&"c"));
 }
 
-use Kernel::Group::Struct as Group;
+use Kernel::Group::KernelGroup as Group;

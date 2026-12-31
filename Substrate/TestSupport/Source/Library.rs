@@ -16,7 +16,9 @@
 //! - With the optional `Hosted` feature, `Stage::{Marker_For, Marker_Count,
 //!   Bumped_Generator, Bumped_Configuration, Bumped_Input, Probe_Why}` own the
 //!   shared Hosted-shape stage-cache marker fixtures, and `Stage::Capture`
-//!   owns the Hosted stage-record sink guard, clear and last-record readers.
+//!   owns the Hosted stage-record sink guard, clear and last-record readers,
+//!   and projects captured records into canonical Container rows through
+//!   `Stage::Capture::Rows::Fn`.
 //! - Every fixture MUST be usable from any crate's `Test/` target through a
 //!   `[dev-dependencies]` entry only.
 //!

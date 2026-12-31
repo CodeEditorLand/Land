@@ -5,11 +5,11 @@
 /// provides.
 /// Render the declared check-cfg lines and the provided cfg lines for two sets.
 pub(super) fn Fn(
-	Declared:&Compositional::Cfg::Cfg::Struct,
+	Declared:&Compositional::Cfg::Cfg::CfgCfg,
 
-	Provided:&Compositional::Cfg::Cfg::Struct,
+	Provided:&Compositional::Cfg::Cfg::CfgCfg,
 ) -> String {
-	let mut Out = Hosted::Text::Builder::Struct::New();
+	let mut Out = Hosted::Text::Builder::TextBuilderRow::New();
 
 	for Line in Declared.Check_Lines() {
 		Out.Line(&Line);

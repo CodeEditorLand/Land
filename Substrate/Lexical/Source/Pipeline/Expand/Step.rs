@@ -1,7 +1,7 @@
 //! # Lexical::Pipeline::Expand::Step: Step
 
 /// One parsed pipe step.
-pub(in crate::Pipeline::Expand) struct Struct {
+pub(in crate::Pipeline::Expand) struct ExpandStepRow {
 	pub(in crate::Pipeline::Expand) Name:String,
 
 	pub(in crate::Pipeline::Expand) Span:Span,
@@ -11,4 +11,4 @@ pub(in crate::Pipeline::Expand) struct Struct {
 
 use proc_macro2::Span;
 
-use crate::Lexeme::Piece::Enum as Piece;
+use crate::Lexeme::Piece::LexemePiece as Piece;

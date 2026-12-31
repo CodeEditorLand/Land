@@ -1,6 +1,6 @@
 //! # Lexical::Lexeme::Piece::Token::Leaf::Ident: Ident
 
-impl super::Struct {
+impl super::TokenLeaf {
 	/// Build a synthetic identifier leaf.
 	pub fn Ident(Text:&str) -> Self {
 		Self {
@@ -26,4 +26,4 @@ use proc_macro2::{
 	TokenTree as Pm_Tree,
 };
 
-use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
+use crate::Lexeme::Piece::Token::Kind::TokenKindEnum as Kind;

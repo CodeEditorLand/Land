@@ -41,7 +41,7 @@ fn Jobs<'a, T:AsRef<str>>(
 /// Sequential and parallel emits return the same flags and write identical
 /// bytes, in input order, and a rerun reports every file unchanged.
 #[test]
-fn Parallel_Matches_Sequential_Order() {
+fn Match_Parallel_To_Sequential_Order() {
 	let Left = Temp::New("order-seq");
 
 	let Right = Temp::New("order-par");
@@ -98,7 +98,7 @@ fn Parallel_Matches_Sequential_Order() {
 /// The first failing job in input order is the error a batch returns for every
 /// worker count.
 #[test]
-fn First_Error_In_Input_Order() {
+fn Report_First_Error_In_Input_Order() {
 	let Names = ["A.json", "B.rs", "C.rs", "D.json"];
 
 	let Texts = ["{\"a\":1}\n", "fn f( {\n", "fn g( {\n", "{\"d\":4}\n"];
@@ -133,7 +133,7 @@ fn First_Error_In_Input_Order() {
 /// Repeated output paths fall back to the sequential input order, so the last
 /// job's text is the file's final content.
 #[test]
-fn Duplicate_Path_Falls_Back_Sequential() {
+fn Fall_Back_Sequential_On_Duplicate_Path() {
 	let Temp = Temp::New("duplicate");
 
 	let At = Temp.Out("Same.json");
@@ -162,7 +162,7 @@ fn Duplicate_Path_Falls_Back_Sequential() {
 /// The worker knob: unset, malformed and zero mean sequential; positive values
 /// are clamped to the worker ceiling.
 #[test]
-fn Parse_Workers_Clamps_And_Defaults() {
+fn Clamp_And_Default_Parse_Workers() {
 	assert_eq!(1, Parse_Workers(None));
 
 	assert_eq!(1, Parse_Workers(Some("")));
@@ -184,7 +184,7 @@ fn Parse_Workers_Clamps_And_Defaults() {
 /// `Same.json`) fall back to the sequential input order, so the last job's
 /// text is the file's final content.
 #[test]
-fn Lexically_Aliased_Paths_Fall_Back_Sequential() {
+fn Fall_Back_Sequential_On_Lexically_Aliased_Paths() {
 	let Temp = Temp::New("aliases");
 
 	std::fs::create_dir_all(Temp.Root.join("out").join("sub"))
@@ -223,7 +223,7 @@ fn Lexically_Aliased_Paths_Fall_Back_Sequential() {
 /// An empty batch writes nothing and returns no flags; a single job runs and
 /// reports its flag even when the worker count is larger than the batch.
 #[test]
-fn Empty_And_Single_Job_Batches_Report_In_Order() {
+fn Report_Empty_And_Single_Job_Batches_In_Order() {
 	let Temp = Temp::New("sizes");
 
 	let Empty:[(&std::path::Path, &str, &str); 0] = [];
@@ -242,4 +242,33 @@ fn Empty_And_Single_Job_Batches_Report_In_Order() {
 		"{\"only\":1}\n",
 		std::fs::read_to_string(&At).expect("read single output")
 	);
+}
+
+/// Contract law rows: batch flag additivity, options row round-trip and closed
+/// status family.
+#[test]
+fn Emit_Held_Law_Rows_For_Batch_Additivity_And_Options_Row() {
+	let Options = crate::Contract::Options::New::Fn();
+
+	let Row = Options.clone();
+
+	assert!(Row.Validate().is_ok());
+
+	let Temp = Temp::New("contract-laws");
+
+	let Paths = [Temp.Out("a.json"), Temp.Out("b.json")];
+
+	let Texts = ["{\"a\":1}", "{\"b\":2}"];
+
+	let Jobs = Jobs(&Paths, &Texts);
+
+	let Flags = Fn(&Jobs).expect("batch emits");
+
+	let mut Rows = crate::Carrier::Contract_Law_Rows();
+
+	Rows.push(crate::Carrier::Verify_Measurement_Additivity(Flags.len(), Jobs.len(), "batch returns one flag per job"));
+
+		Rows.push(crate::Carrier::Verify_Round_Trip(Options.Body.MaxSize as u64, Row.Body.MaxSize as u64, "options row preserves max size"));
+
+	assert!(crate::Carrier::Assert_Held_Laws(&Rows).Validate().is_ok());
 }

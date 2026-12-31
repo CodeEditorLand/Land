@@ -27,7 +27,7 @@
 
 /// One typed file-operation failure.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub enum Enum {
+pub enum PortErrorEnum {
 	/// The path does not exist.
 	Not_Found(PathBuf),
 
@@ -95,7 +95,7 @@ pub enum Enum {
 	},
 }
 
-impl Enum {
+impl PortErrorEnum {
 	/// The stable `Hosted::ErrorTaxonomy` code for this error.
 	pub fn Code(&self) -> &'static str {
 		match self {
@@ -186,7 +186,7 @@ impl Enum {
 	}
 }
 
-impl std::fmt::Display for Enum {
+impl std::fmt::Display for PortErrorEnum {
 	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		match self {
 			Self::Not_Found(Path) => {
@@ -266,8 +266,8 @@ impl std::fmt::Display for Enum {
 	}
 }
 
-impl std::error::Error for Enum {}
+impl std::error::Error for PortErrorEnum {}
 
 use std::path::{Path, PathBuf};
 
-use super::Kind::Enum as Operation;
+use super::Kind::PortKindEnum as Operation;

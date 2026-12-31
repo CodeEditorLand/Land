@@ -16,7 +16,7 @@
 /// or a closer can ask how deep the enclosing call is. The push happens
 /// before the line's own brace delta is applied, which is what makes the
 /// relative depth of a `{` opened by the same line zero.
-pub fn Fn(State:&mut super::State::Struct, Scan:&super::Scan::Struct) {
+pub fn Fn(State:&mut super::State::BlankStateRow, Scan:&super::Scan::BlankScan) {
 	let Close = max(0, -Scan.Paren);
 
 	for _ in 0..Close {

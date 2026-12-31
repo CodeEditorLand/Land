@@ -1,15 +1,15 @@
 //! # LibraryStore::Build::Generation::Effect::Path
 
-impl Enum {
+impl GenerationEffect {
 	pub fn Path(&self) -> Option<&str> {
 		match self {
-			Enum::Write { Path, .. } => Some(Path),
+			GenerationEffect::Write { Path, .. } => Some(Path),
 
-			Enum::Delete { Path } => Some(Path),
+			GenerationEffect::Delete { Path } => Some(Path),
 
-			Enum::Watch { Path } => Some(Path),
+			GenerationEffect::Watch { Path } => Some(Path),
 
-			Enum::Record { .. } => None,
+			GenerationEffect::Record { .. } => None,
 		}
 	}
 }

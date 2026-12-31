@@ -8,11 +8,11 @@
 //!
 //! - Does not add the alignment separator row; `Align::Fn` does.
 
-impl Struct {
+impl TableTableRow {
 	/// Starts a table with its header row.
 	pub fn New(Headers:&[&str]) -> Self {
 		Self { Lines:vec![format!("| {} |", Headers.join(" | "))] }
 	}
 }
 
-use super::Struct;
+use super::TableTableRow;

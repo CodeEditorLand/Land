@@ -2,9 +2,9 @@
 
 impl Cfg {
 	/// The cfg set's stable digest over its text form.
-	pub fn Digest(&self) -> Kernel::Identity::Digest::Type {
+	pub fn Digest(&self) -> Kernel::Identity::Digest::IdentityDigest {
 		Kernel::Identity::DigestOf::Fn(&self.Text())
 	}
 }
 
-use super::Struct as Cfg;
+use super::CfgCfg as Cfg;

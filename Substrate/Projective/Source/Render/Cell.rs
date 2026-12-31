@@ -1,24 +1,59 @@
-//! # Projective::Render::Cell: one table cell before rendering
+//! # Projective::Render::Cell: one table cell as a canonical Container row
 //!
 //! ## Contract
 //!
-//! - `Enum` is one table cell before rendering: its text and whether it is
-//!   known to be code. The data's own type decides: a JSON array or object is
-//!   code even when its strings carry spaces; everything else falls back to the
-//!   text-shape rule (`Is_Code`).
+//! - `Struct` is the canonical `Carrier::Container<RenderCellKind>` row: its
+//!   typed body `Body` carries `Text` and `Is_Code`.
+//! - `Auto(Text)` classifies from the text-shape rule; `Code(Text)` marks
+//!   inline code by its data type (a JSON array or object).
 //!
 //! ## Limits
 //!
-//! - A plain value; `Cell_Text::Fn` reads it.
+//! - A value row; `Cell_Text::Fn` reads it.
 
-/// One table cell before rendering: its text and whether it is known to be
-/// code. The data's own type decides: a JSON array or object is code even
-/// when its strings carry spaces; everything else falls back to the
-/// text-shape rule (`Is_Code`).
-pub enum Enum {
-	/// Decide from the text: a whitespace-free scalar is code, prose is plain.
-	Auto(String),
+/// Typed body of one rendered table cell Container row.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Body {
+	/// Cell text.
+	pub Text:String,
 
-	/// Inline code regardless of whitespace: a JSON array or object.
-	Code(String),
+	/// Whether the cell is inline code by its data type.
+	pub Is_Code:bool,
 }
+
+/// Validates one rendered cell row body.
+pub fn Validate_Render_Cell(Body:&Body) -> Result<(), String> {
+	if Body.Text.is_empty() && Body.Is_Code {
+		return Err(String::from("render-cell: code cell must carry text"));
+	}
+
+	Ok(())
+}
+
+::Carrier::Define_Container_Kind!(RenderCellKind, "RenderCell", Body, Validate_Render_Cell);
+
+/// Canonical rendered table cell Container row alias.
+pub type Struct = ::Carrier::Container<RenderCellKind>;
+
+/// Builds one rendered cell row from text and its code flag.
+pub fn New(Text:String, Is_Code:bool) -> Struct {
+	let mut Row = RenderCellKind::Row_Of(
+		format!("cell/{Is_Code}/{Text}"),
+		Body { Text, Is_Code },
+	);
+
+	Row.Origin = ::Carrier::OriginFields {
+		Generator:String::from("Projective::Render"),
+		..Default::default()
+	};
+
+	Row
+}
+
+/// A cell decided from the text-shape rule.
+pub fn Auto(Text:String) -> Struct { New(Text, false) }
+
+/// Inline code regardless of whitespace: a JSON array or object.
+pub fn Code(Text:String) -> Struct { New(Text, true) }
+
+use ::Carrier::ContainerRow;

@@ -8,4 +8,4 @@
 //!
 //! - Marker impl only.
 
-impl super::super::Canonical::Value for super::Struct {}
+impl super::super::Canonical::Value for super::IdentityConfigurationRow {}

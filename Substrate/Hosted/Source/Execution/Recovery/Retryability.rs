@@ -11,19 +11,9 @@
 //!   `Failure_Class` and `Decide`.
 
 /// Whether an operation class permits automatic retries at all.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub enum Retryability {
-	/// Transient failures may be retried under the policy budget.
-	Retryable,
-
-	/// Failures are never retried automatically.
-	Permanent,
-}
+Carrier::Define_Closed_Enum!(Retryability, Labels = ["retryable", "permanent"], Retryable, Permanent);
 
 impl Retryability {
-	/// Every retryability class in declaration order.
-	pub const ALL:[Self; 2] = [Self::Retryable, Self::Permanent];
-
 	/// The lowercase label of this retryability class.
 	pub const fn as_str(self) -> &'static str {
 		match self {

@@ -21,6 +21,6 @@ pub fn Fn() -> Atlas {
 }
 
 use Composite::Structure::Atlas::{
-	Atlas::Struct as Atlas,
-	Node::Struct as Node,
+	Atlas::AtlasAtlas as Atlas,
+	Node::AtlasNode as Node,
 };

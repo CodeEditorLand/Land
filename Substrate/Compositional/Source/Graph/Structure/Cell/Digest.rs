@@ -5,8 +5,8 @@ impl Cell {
 	pub fn Digest(&self) -> Digest { Digest_Of(&self.Text()) }
 }
 
-use super::Struct as Cell;
+use super::StructureCell as Cell;
 use crate::Graph::{
 	Fold::Digest_Of::Fn as Digest_Of,
-	Vocabulary::Digest::Type as Digest,
+	Vocabulary::Digest::VocabularyDigest as Digest,
 };

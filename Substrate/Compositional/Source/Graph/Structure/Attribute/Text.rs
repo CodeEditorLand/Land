@@ -7,4 +7,4 @@ impl Attribute {
 	}
 }
 
-use super::Struct as Attribute;
+use super::StructureAttribute as Attribute;

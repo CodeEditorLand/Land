@@ -97,25 +97,25 @@ fn Counts_Every_Outcome_Kind() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.submitted, 5);
+		assert_eq!(snapshot.submitted.Value(), 5);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
-		assert_eq!(snapshot.completed, 1);
+		assert_eq!(snapshot.completed.Value(), 1);
 
-		assert_eq!(snapshot.failed, 1);
+		assert_eq!(snapshot.failed.Value(), 1);
 
-		assert_eq!(snapshot.degraded, 1);
+		assert_eq!(snapshot.degraded.Value(), 1);
 
-		assert_eq!(snapshot.timed_out, 1);
+		assert_eq!(snapshot.timed_out.Value(), 1);
 
-		assert_eq!(snapshot.cancelled, 1);
+		assert_eq!(snapshot.cancelled.Value(), 1);
 
-		assert_eq!(snapshot.rejected, 0);
+		assert_eq!(snapshot.rejected.Value(), 0);
 
-		assert_eq!(snapshot.stale_completions, 0);
+		assert_eq!(snapshot.stale_completions.Value(), 0);
 
-		assert_eq!(snapshot.retries, 1);
+		assert_eq!(snapshot.retries.Value(), 1);
 
 		let mut outcomes = Vec::new();
 
@@ -179,17 +179,17 @@ fn Retries_Until_Success_And_Counts_Attempts() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.submitted, 1);
+		assert_eq!(snapshot.submitted.Value(), 1);
 
-		assert_eq!(snapshot.completed, 1);
+		assert_eq!(snapshot.completed.Value(), 1);
 
-		assert_eq!(snapshot.failed, 0);
+		assert_eq!(snapshot.failed.Value(), 0);
 
-		assert_eq!(snapshot.degraded, 0);
+		assert_eq!(snapshot.degraded.Value(), 0);
 
-		assert_eq!(snapshot.retries, 2);
+		assert_eq!(snapshot.retries.Value(), 2);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
 		drop(operations);
 
@@ -250,13 +250,13 @@ fn Best_Effort_Exhaustion_Is_Degraded_And_Hard_Exhaustion_Is_Failed() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.degraded, 1);
+		assert_eq!(snapshot.degraded.Value(), 1);
 
-		assert_eq!(snapshot.failed, 1);
+		assert_eq!(snapshot.failed.Value(), 1);
 
-		assert_eq!(snapshot.retries, 3);
+		assert_eq!(snapshot.retries.Value(), 3);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
 		drop(operations);
 
@@ -300,7 +300,7 @@ fn Caller_Policy_Classifies_Errors() {
 			(permanent_key, Outcome::Failed("permanent".to_owned()))
 		);
 
-		assert_eq!(operations.metrics().retries, 0);
+		assert_eq!(operations.metrics().retries.Value(), 0);
 
 		let transient = operations
 			.submit_with(
@@ -325,11 +325,11 @@ fn Caller_Policy_Classifies_Errors() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.retries, 2);
+		assert_eq!(snapshot.retries.Value(), 2);
 
-		assert_eq!(snapshot.failed, 2);
+		assert_eq!(snapshot.failed.Value(), 2);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
 		drop(operations);
 
@@ -441,13 +441,13 @@ fn BestEffort_Adapter_Plugs_Into_AttemptPolicy() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.degraded, 1);
+		assert_eq!(snapshot.degraded.Value(), 1);
 
-		assert_eq!(snapshot.retries, 2);
+		assert_eq!(snapshot.retries.Value(), 2);
 
-		assert_eq!(snapshot.failed, 0);
+		assert_eq!(snapshot.failed.Value(), 0);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
 		drop(operations);
 
@@ -640,17 +640,17 @@ fn Exponential_Retry_Succeeds_And_Bounds_Exhaustion() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.submitted, 1);
+		assert_eq!(snapshot.submitted.Value(), 1);
 
-		assert_eq!(snapshot.completed, 1);
+		assert_eq!(snapshot.completed.Value(), 1);
 
-		assert_eq!(snapshot.retries, 2);
+		assert_eq!(snapshot.retries.Value(), 2);
 
-		assert_eq!(snapshot.failed, 0);
+		assert_eq!(snapshot.failed.Value(), 0);
 
-		assert_eq!(snapshot.degraded, 0);
+		assert_eq!(snapshot.degraded.Value(), 0);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
 		// Exhaustion stops at the clamped attempt bound and settles as
 		// Degraded for a best-effort policy.
@@ -684,13 +684,13 @@ fn Exponential_Retry_Succeeds_And_Bounds_Exhaustion() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.submitted, 2);
+		assert_eq!(snapshot.submitted.Value(), 2);
 
-		assert_eq!(snapshot.degraded, 1);
+		assert_eq!(snapshot.degraded.Value(), 1);
 
-		assert_eq!(snapshot.retries, 4);
+		assert_eq!(snapshot.retries.Value(), 4);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
 		drop(operations);
 

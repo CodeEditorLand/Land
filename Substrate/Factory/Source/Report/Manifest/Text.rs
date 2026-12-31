@@ -8,13 +8,13 @@
 //!
 //! - Each line is `Record::Text::Fn` plus a newline.
 
-impl Struct {
+impl ReportManifest {
 	/// Render every record, one per line.
 	pub fn Text(&self) -> String {
 		let mut Out = String::new();
 
 		for Record in &self.Entries {
-			Out.push_str(&Record.Text());
+			Out.push_str(&super::super::Record::Text::Fn(Record));
 
 			Out.push('\n');
 		}
@@ -23,4 +23,4 @@ impl Struct {
 	}
 }
 
-use super::Struct;
+use super::ReportManifest;

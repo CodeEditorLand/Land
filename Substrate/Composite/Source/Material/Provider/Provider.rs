@@ -2,7 +2,7 @@
 
 /// A qualified concrete implementation of one Operation.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct Struct {
+pub struct ProviderProvider {
 	/// The provider's unique name.
 	pub Name:String,
 
@@ -29,6 +29,6 @@ pub mod Parse;
 pub mod Text;
 
 use crate::{
-	Material::Provider::Qualification::Struct as Qualification,
-	Vocabulary::Catalogue::Division::Enum as Division,
+	Material::Provider::Qualification::ProviderQualification as Qualification,
+	Vocabulary::Catalogue::Division::CatalogueDivision as Division,
 };

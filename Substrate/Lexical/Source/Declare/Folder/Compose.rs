@@ -1,6 +1,6 @@
 //! # Lexical::Declare::Folder::Compose: Compose
 
-impl<'a> super::Struct<'a> {
+impl<'a> super::DeclareFolder<'a> {
 	pub(in crate::Declare::Folder) fn Compose(
 		&self,
 
@@ -125,15 +125,15 @@ impl<'a> super::Struct<'a> {
 use crate::{
 	Declare::{
 		Block::{
-			Body::Enum as Body,
-			Declaration::Struct as Declaration,
-			Step::Struct as Step,
+			Body::BlockBodyEnumType as Body,
+			Declaration::BlockDeclaration as Declaration,
+			Step::BlockStepRow as Step,
 		},
 		Folder::{Argument, Hole, Strip_Paren, Substitute},
 	},
 	Lexeme::Piece::{
-		Enum as Piece,
-		Token::Delimiter::Enum as Delimiter,
-		Tree::Group::Struct as Group,
+		LexemePiece as Piece,
+		Token::Delimiter::TokenDelimiter as Delimiter,
+		Tree::Group::TreeGroup as Group,
 	},
 };

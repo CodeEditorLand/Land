@@ -10,15 +10,15 @@
 //!
 //! - Holds a message only, not the path; the caller adds the path prefix.
 
-impl Enum {
+impl MapErrorEnum {
 	/// The underlying failure message without a path prefix.
 	pub fn Message(&self) -> &str {
 		match self {
-			Enum::Read(Message) => Message,
+			MapErrorEnum::Read(Message) => Message,
 
-			Enum::Parse(Message) => Message,
+			MapErrorEnum::Parse(Message) => Message,
 		}
 	}
 }
 
-use super::Enum;
+use super::MapErrorEnum;

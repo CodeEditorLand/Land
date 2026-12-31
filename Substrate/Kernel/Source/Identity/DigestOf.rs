@@ -11,6 +11,6 @@
 //!   whitespace matters.
 
 /// SHA-256 of UTF-8 text as lowercase hex.
-pub fn Fn(Text:&str) -> super::Digest::Type {
+pub fn Fn(Text:&str) -> super::Digest::IdentityDigest {
 	Hosted::Digest::Bytes::Fn(Text.as_bytes())
 }

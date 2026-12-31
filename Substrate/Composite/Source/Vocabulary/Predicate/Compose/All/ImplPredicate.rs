@@ -6,5 +6,5 @@ impl Predicate for All {
 	}
 }
 
-use super::Struct as All;
-use crate::Vocabulary::Predicate::Contract::Predicate::Trait as Predicate;
+use super::ComposeAll as All;
+use crate::Vocabulary::Predicate::Contract::Predicate::ContractPredicateTrait as Predicate;

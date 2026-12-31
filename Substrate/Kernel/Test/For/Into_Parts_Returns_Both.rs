@@ -13,6 +13,6 @@ fn Fn() {
 	assert_eq!(Fact, 3);
 }
 
-use Kernel::For::Struct as For;
+use Kernel::For::KernelFor as For;
 
 use crate::Support::Recursor::Double::Struct as Double;

@@ -13,4 +13,4 @@ fn Fn() {
 	);
 }
 
-use Kernel::Fix::{Error::Enum as Fix_Error, Run::Fn as Fix};
+use Kernel::Fix::{Error::FixErrorEnum as Fix_Error, Run::Fn as Fix};

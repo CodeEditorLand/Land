@@ -24,5 +24,5 @@ pub fn Fn() -> Vec<LibraryStore::Workflow::Step::Type> {
 	Steps
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Shared::Fixture::SharedFixture as Fixture;
 use super::Planned::Fn as Planned;

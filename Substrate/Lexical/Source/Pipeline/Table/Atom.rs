@@ -2,7 +2,7 @@
 
 /// One granular atom row.
 #[derive(Debug, Clone)]
-pub struct Struct {
+pub struct TableAtom {
 	/// The atom name.
 	pub Name:String,
 
@@ -10,7 +10,7 @@ pub struct Struct {
 	pub Parameter:Vec<String>,
 
 	/// Its template pieces (`#Input` and `#Param` holes).
-	pub Template:Vec<Piece::Enum>,
+	pub Template:Vec<Piece::LexemePiece>,
 }
 
 use crate::Lexeme::Piece;

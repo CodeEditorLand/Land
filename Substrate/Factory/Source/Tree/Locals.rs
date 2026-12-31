@@ -47,4 +47,4 @@ pub(super) fn Fn(
 use std::{fs, path::PathBuf};
 
 use bbtree::unsync::BBTreeMap;
-use Lexical::Pipeline::Table::Struct as Table;
+use Lexical::Pipeline::Table::PipelineTable as Table;

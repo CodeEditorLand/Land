@@ -2,21 +2,21 @@
 
 /// Build the parse skeleton source for one generated module.
 pub(in crate::TypeScript::Machine) fn Fn(
-	Module:&Model::Module::Struct,
+	Module:&Model::Module::ModelModule,
 ) -> Result<String, String> {
 	let mut Text = String::new();
 
 	let mut Previous = false;
 
-	for Each in &Module.Sections {
+	for Each in &Module.Body.Sections {
 		match Each {
-			Model::Module::Section::Enum::Text(Value) => {
+			Model::Module::Section::ModuleSection::Text(Value) => {
 				Text.push_str(Value);
 
 				Previous = false;
 			},
 
-			Model::Module::Section::Enum::Declaration(Declaration) => {
+			Model::Module::Section::ModuleSection::Declaration(Declaration) => {
 				if Previous {
 					Text.push_str("\n\n");
 				}
@@ -26,20 +26,20 @@ pub(in crate::TypeScript::Machine) fn Fn(
 				Previous = true;
 			},
 
-			Model::Module::Section::Enum::Type(Declaration) => {
+			Model::Module::Section::ModuleSection::Type(Declaration) => {
 				if Previous {
 					Text.push_str("\n\n");
 				}
 
-				if Declaration.Export {
+				if Declaration.Body.Export {
 					Text.push_str("export ");
 				}
 
-				match &Declaration.Alias {
+				match &Declaration.Body.Alias {
 					Some(_) => {
 						Text.push_str("type ");
 
-						Text.push_str(&Declaration.Name);
+						Text.push_str(&Declaration.Body.Name);
 
 						Text.push_str(" = never;");
 					},
@@ -47,7 +47,13 @@ pub(in crate::TypeScript::Machine) fn Fn(
 					None => {
 						Text.push_str("interface ");
 
-						Text.push_str(&Declaration.Name);
+						Text.push_str(&Declaration.Body.Name);
+
+						if !Declaration.Body.Extends.is_empty() {
+							Text.push_str(" extends ");
+
+							Text.push_str(&Declaration.Body.Extends.join(", "));
+						}
 
 						Text.push_str(" {}");
 					},
@@ -56,24 +62,24 @@ pub(in crate::TypeScript::Machine) fn Fn(
 				Previous = true;
 			},
 
-			Model::Module::Section::Enum::Import(Import) => {
+			Model::Module::Section::ModuleSection::Import(Import) => {
 				if Previous {
 					Text.push_str("\n\n");
 				}
 
 				Text.push_str("import ");
 
-				if Import.Type_Only {
+				if Import.Body.Type_Only {
 					Text.push_str("type ");
 				}
 
 				Text.push_str("{ ");
 
-				Text.push_str(&Import.Names.join(", "));
+				Text.push_str(&Import.Body.Names.join(", "));
 
 				Text.push_str(" } from \"");
 
-				Text.push_str(&Import.From);
+				Text.push_str(&Import.Body.From);
 
 				Text.push_str("\";");
 

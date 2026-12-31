@@ -1,7 +1,7 @@
 //! # Eliminate::Transform::Locate::Find::Struct_Finder: the visitor that locates one identifier
 
 /// The visitor that locates one identifier occurrence.
-pub(super) struct Struct<'a> {
+pub(super) struct FindStruct_Finder<'a> {
 	/// The identifier name to locate.
 	pub(super) Target:&'a str,
 
@@ -35,4 +35,4 @@ mod Visit;
 
 use syn::Expr;
 
-use super::Struct as Located;
+use super::LocateFind as Located;

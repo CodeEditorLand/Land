@@ -8,8 +8,8 @@ pub(super) fn Fn(
 	Severity:&str,
 
 	Message:&str,
-) -> Diagnostic::Struct {
-	Diagnostic::Struct {
+) -> Diagnostic::CheckDiagnostic {
+	Diagnostic::CheckDiagnostic {
 		Check:Check.to_string(),
 
 		Digest:Operational::Seal::Digest::Fn(&[

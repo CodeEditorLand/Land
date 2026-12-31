@@ -33,10 +33,10 @@ pub fn Fn(Arguments:&[String]) {
 
 	// `Need` borrows its strings, so the parsed arguments are used directly -
 	// no leaked allocation for a CLI that lives for milliseconds.
-	let Needs:Vec<crate::Runtime::Poll::Need::Struct<'_>> = Parsed
+	let Needs:Vec<crate::Runtime::Poll::Need::PollNeed<'_>> = Parsed
 		.iter()
 		.map(|(From, Kind, Variant)| {
-			crate::Runtime::Poll::Need::Struct {
+			crate::Runtime::Poll::Need::PollNeed {
 				From:From.as_str(),
 
 				Kind:Kind.as_str(),

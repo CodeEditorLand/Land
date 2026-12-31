@@ -62,4 +62,4 @@ use std::path::{Path, PathBuf};
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use quote::quote;
 
-use crate::Build::Build::Struct as Build;
+use crate::Build::Build::BuildBuild as Build;

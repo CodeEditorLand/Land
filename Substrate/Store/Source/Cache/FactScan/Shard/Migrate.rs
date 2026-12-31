@@ -41,7 +41,7 @@
 
 /// Copy a legacy single-database cache into the source-group shards.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::Struct,
+	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 ) -> Result<usize, String> {
 	let Legacy_Path = super::super::Path::Fn(Configuration);
 
@@ -49,7 +49,7 @@ pub fn Fn(
 		return Ok(0);
 	}
 
-	let Pre_Existing:BBTreeSet<Enum> = super::All::Fn()
+	let Pre_Existing:BBTreeSet<FactScanShard> = super::All::Fn()
 		.into_iter()
 		.filter(|Shard| super::Path::Fn(Configuration, *Shard).is_file())
 		.collect();
@@ -99,22 +99,22 @@ struct Tally {
 
 /// Copy every legacy row into its shard and flush every touched shard.
 fn Copy(
-	Configuration:&Hosted::FactScan::Configuration::Struct,
+	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
 	Legacy_Path:&std::path::Path,
-) -> Result<(usize, BBTreeMap<Enum, Tally>), String> {
+) -> Result<(usize, BBTreeMap<FactScanShard, Tally>), String> {
 	let Database = Tabular::Storage::Open::Access::Read::Fn(Legacy_Path)?;
 
 	let Read = Database
 		.begin_read()
 		.map_err(|Why| format!("legacy cache begin read: {Why}"))?;
 
-	let mut Shards:BBTreeMap<Enum, super::super::Session::Struct> =
+	let mut Shards:BBTreeMap<FactScanShard, super::super::Session::FactScanSession> =
 		BBTreeMap::new();
 
 	let mut Migrated = 0usize;
 
-	let mut Tallies:BBTreeMap<Enum, Tally> = BBTreeMap::new();
+	let mut Tallies:BBTreeMap<FactScanShard, Tally> = BBTreeMap::new();
 
 	match Read.open_table(Tabular::Storage::Table::Cache::FactScan::Const) {
 		Ok(Table) => {
@@ -138,7 +138,7 @@ fn Copy(
 
 				let Shard = Decoded
 					.map(|Envelope| super::Of::Relative(&Envelope.Relative))
-					.unwrap_or(Enum::Other);
+					.unwrap_or(FactScanShard::Other);
 
 				if !Shards.contains_key(&Shard) {
 					let Shard_Configuration =
@@ -195,11 +195,11 @@ fn Copy(
 
 /// Remove shard databases created by a failed copy; pre-existing shards stay.
 fn Rollback(
-	Configuration:&Hosted::FactScan::Configuration::Struct,
+	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
-	Pre_Existing:&BBTreeSet<Enum>,
-) -> BBTreeSet<Enum> {
-	let mut Rolled_Back:BBTreeSet<Enum> = BBTreeSet::new();
+	Pre_Existing:&BBTreeSet<FactScanShard>,
+) -> BBTreeSet<FactScanShard> {
+	let mut Rolled_Back:BBTreeSet<FactScanShard> = BBTreeSet::new();
 
 	for Shard in super::All::Fn() {
 		if Pre_Existing.contains(&Shard) {
@@ -223,4 +223,4 @@ fn Rollback(
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use redb::{ReadableDatabase, ReadableTable};
 
-use super::Enum;
+use super::FactScanShard;

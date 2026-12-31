@@ -43,4 +43,4 @@ mod Width;
 
 /// A SHA-256 digest, spelled the one way this context spells one.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct Type(String);
+pub struct IdentityDigest(String);

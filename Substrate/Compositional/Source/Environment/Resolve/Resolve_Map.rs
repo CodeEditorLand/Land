@@ -21,7 +21,7 @@ use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use quote::quote;
 
 use crate::{
-	Build::Build::Struct as Build,
+	Build::Build::BuildBuild as Build,
 	Environment::Resolve::{
 		Resolve::Fn as Resolve,
 		Resolve_Files::Fn as Resolve_Files,

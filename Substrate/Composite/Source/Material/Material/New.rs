@@ -5,7 +5,7 @@ impl Material {
 	pub fn New(
 		Name:&str,
 
-		Division:crate::Vocabulary::Catalogue::Division::Enum,
+		Division:crate::Vocabulary::Catalogue::Division::CatalogueDivision,
 
 		Operation:&str,
 
@@ -27,5 +27,5 @@ impl Material {
 	}
 }
 
-use super::Struct as Material;
-use crate::Vocabulary::Catalogue::Division::Enum as Division;
+use super::MaterialMaterial as Material;
+use crate::Vocabulary::Catalogue::Division::CatalogueDivision as Division;

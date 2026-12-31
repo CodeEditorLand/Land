@@ -4,7 +4,7 @@
 pub(in crate::Declare::Block) fn Fn(
 	Pieces:&[Piece],
 ) -> Result<Vec<String>, String> {
-	let mut Cursor = Cursor::Struct::New(Pieces);
+	let mut Cursor = Cursor::DeclareCursor::New(Pieces);
 
 	let mut Output = Vec::new();
 
@@ -34,5 +34,5 @@ pub(in crate::Declare::Block) fn Fn(
 
 use crate::{
 	Declare::Cursor,
-	Lexeme::Piece::{Enum as Piece, Token::Kind::Enum as Kind},
+	Lexeme::Piece::{LexemePiece as Piece, Token::Kind::TokenKindEnum as Kind},
 };

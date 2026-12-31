@@ -24,7 +24,7 @@
 //!   counts only events the shared default skip predicate dropped.
 
 /// One watch scope attached to a file-operation root.
-pub struct Struct {
+pub struct PortWatch {
 	Root:PathBuf,
 
 	Recursive:bool,
@@ -34,7 +34,7 @@ pub struct Struct {
 	Session:Session,
 }
 
-impl Struct {
+impl PortWatch {
 	/// Opens one filtered watch scope.
 	pub fn New(
 		Root:impl Into<PathBuf>,

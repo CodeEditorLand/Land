@@ -54,17 +54,17 @@ mod Variable;
 /// Returns `Err` when a required variable is unstated, a name is not declared
 /// by the inventory, or the compiler command fails.
 pub fn Fn<Lookup:Fn(&str) -> Option<String>>(
-	Schema:Schema::Type,
+	Schema:Schema::IdentitySchema,
 
-	Profile:Profile::Enum,
+	Profile:Profile::IdentityProfile,
 
-	Inventory:&Inventory::Struct,
+	Inventory:&Inventory::IdentityInventory,
 
 	Lookup:Lookup,
-) -> super::super::Error::Result::Type<(Struct, Coverage::Enum)> {
+) -> super::super::Error::Result::ErrorResultType<(IdentityConfigurationRow, Coverage::IdentityCoverageEnum)> {
 	let Stated = Declared::Fn(Inventory, &Lookup);
 
-	let Value = Struct {
+	let Value = IdentityConfigurationRow {
 		Debug:Variable::Fn(&Stated, "DEBUG")?,
 
 		Features:Features::Fn(&Variable::Fn(
@@ -99,11 +99,11 @@ pub fn Fn<Lookup:Fn(&str) -> Option<String>>(
 
 	let Coverage = match Value.Unresolved.is_empty() {
 		true => {
-			Coverage::Enum::Complete(super::Digest::Fn(Schema, Profile, &Value))
+			Coverage::IdentityCoverageEnum::Complete(super::Digest::Fn(Schema, Profile, &Value))
 		},
 
 		false => {
-			Coverage::Enum::Partial(super::Digest::Fn(Schema, Profile, &Value))
+			Coverage::IdentityCoverageEnum::Partial(super::Digest::Fn(Schema, Profile, &Value))
 		},
 	};
 
@@ -112,5 +112,5 @@ pub fn Fn<Lookup:Fn(&str) -> Option<String>>(
 
 use super::{
 	super::{Coverage, Domain, Inventory, Profile, Schema},
-	Struct,
+	IdentityConfigurationRow,
 };

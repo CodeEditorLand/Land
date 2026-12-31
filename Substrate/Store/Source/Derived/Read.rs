@@ -31,7 +31,7 @@ pub mod All;
 pub mod Snapshot;
 
 /// Read one derived kind, sorted by key.
-pub fn Fn(Store:&Path, Kind:Kind::Enum) -> Result<Vec<Row::Type>, String> {
+pub fn Fn(Store:&Path, Kind:Kind::DerivedKindEnum) -> Result<Vec<Row::DerivedRowType>, String> {
 	Snapshot::Fn(Store)?.Read(Kind)
 }
 
@@ -39,8 +39,8 @@ pub fn Fn(Store:&Path, Kind:Kind::Enum) -> Result<Vec<Row::Type>, String> {
 pub(super) fn Read_Kind(
 	Read:&redb::ReadTransaction,
 
-	Kind:Kind::Enum,
-) -> Result<Vec<Row::Type>, String> {
+	Kind:Kind::DerivedKindEnum,
+) -> Result<Vec<Row::DerivedRowType>, String> {
 	let Metadata_Key = format!("Metadata/derived/{}", Kind.Name());
 
 	let Metadata_Bytes = match Read.open_table(
@@ -69,7 +69,7 @@ pub(super) fn Read_Kind(
 	let mut Metadata_Checked = false;
 
 	if let Some(Bytes) = Metadata_Bytes {
-		let Metadata:serde_json::Value = serde_json::from_slice(&Bytes)
+		let Metadata:serde_json::Value = crate::Foundation::Metadata::Decode(&Bytes)
 			.map_err(|Problem| format!("decode `{Metadata_Key}`: {Problem}"))?;
 
 		let Stored =
@@ -130,7 +130,7 @@ pub(super) fn Read_Kind(
 		Metadata_Checked = true;
 	}
 
-	let mut Out:Vec<Row::Type> =
+	let mut Out:Vec<Row::DerivedRowType> =
 		Vec::with_capacity(Metadata_Rows.unwrap_or(0).min(1 << 20) as usize);
 
 	let mut Hasher = Hosted::Digest::Rows::Builder::New();

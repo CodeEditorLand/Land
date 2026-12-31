@@ -1,6 +1,6 @@
 //! # Syntactic::TypeScript::Machine::Impl::Compose: Compose
 
-impl super::super::super::Struct {
+impl super::super::super::TypeScriptMachine {
 	/// Compose one generated declaration into the model.
 	///
 	/// # Errors
@@ -11,7 +11,7 @@ impl super::super::super::Struct {
 
 		Name:&str,
 
-		Value:Model::Value::Enum,
+		Value:Model::Value::ModelValueEnum,
 	) -> Result<(), String> {
 		if self.State != State::Compose {
 			return Err(format!(
@@ -20,12 +20,12 @@ impl super::super::super::Struct {
 			));
 		}
 
-		let Patch = Model::Declare::Patch::Struct {
+		let Patch = Model::Declare::Patch::New(Model::Declare::Patch::Body {
 			Name:Name.to_string(),
 
 			Value,
 
-			Kind:Model::Declare::Kind::Enum::Const,
+			Kind:Model::Declare::Kind::DeclareKindEnum::Const,
 
 			Export:true,
 
@@ -34,12 +34,15 @@ impl super::super::super::Struct {
 			Type:None,
 
 			Members:Vec::new(),
-		};
+		});
 
-		let Earlier:Vec<String> =
-			self.Patches.iter().map(|Each| Each.Name.clone()).collect();
+		let Earlier:Vec<String> = self
+			.Patches
+			.iter()
+			.map(|Each| Each.Body.Name.clone())
+			.collect();
 
-		self.Model.Check(&Patch, &Earlier)?;
+		Model::Source::Check::Fn(&self.Model, &Patch, &Earlier)?;
 
 		self.Patches.push(Patch);
 
@@ -78,4 +81,4 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::{Machine::Contract::State::Enum as State, Model};
+use crate::TypeScript::{Machine::Contract::State::ContractStateEnum as State, Model};

@@ -10,23 +10,23 @@
 //! - A refusing guard yields `Idle`/`Blocked`; an allowing guard yields
 //!   `Ready`/`Allowed`.
 
-impl super::Struct {
+impl super::ActivationActivation {
 	/// Build a new activation after evaluating its guard.
 	pub fn New(
-		Cue:super::super::Cue::Struct,
+		Cue:super::super::Cue::ActivationCue,
 
-		Guard:super::super::Guard::Struct,
+		Guard:super::super::Guard::ActivationGuard,
 	) -> Self {
 		let State = match Guard.Allow {
-			true => super::super::State::Enum::Ready,
+			true => super::super::State::ActivationStateEnum::Ready,
 
-			false => super::super::State::Enum::Idle,
+			false => super::super::State::ActivationStateEnum::Idle,
 		};
 
 		let Reason = match Guard.Allow {
-			true => super::super::Reason::Enum::Allowed,
+			true => super::super::Reason::ActivationReason::Allowed,
 
-			false => super::super::Reason::Enum::Blocked,
+			false => super::super::Reason::ActivationReason::Blocked,
 		};
 
 		Self { Cue, Guard, Reason, State }

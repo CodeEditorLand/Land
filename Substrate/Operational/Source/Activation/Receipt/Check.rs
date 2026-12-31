@@ -9,7 +9,7 @@
 //!
 //! - Refuses empty or multi-line evidence.
 
-impl super::Struct {
+impl super::ActivationReceipt {
 	/// Check that the receipt names its evidence and a valid attempt.
 	pub fn Check(&self) -> Result<(), String> {
 		self.Invocation.Check()?;

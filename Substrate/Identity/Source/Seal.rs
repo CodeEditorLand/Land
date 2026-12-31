@@ -27,12 +27,12 @@ pub(crate) mod Bytes;
 
 /// The domain-separated digest of one sealed value.
 pub fn Fn<Each:Canonical::Value + ?Sized>(
-	Profile:Profile::Enum,
+	Profile:Profile::IdentityProfile,
 
-	Domain:&Domain::Name::Type::Type,
+	Domain:&Domain::Name::Type::DomainNameType,
 
 	Value:&Each,
-) -> Digest::Type {
+) -> Digest::IdentityDigest {
 	Bytes::Fn(
 		Profile,
 		Domain.Text().as_bytes(),

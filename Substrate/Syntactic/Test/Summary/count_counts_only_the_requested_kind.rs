@@ -2,31 +2,22 @@
 
 #[test]
 fn Fn() {
-	let One = Summary::Type::Struct::New(
+	let One = Summary::Type::New::Fn(
 		"TypeScript",
 		vec![
-			Summary::Item::Struct {
-				Kind:String::from("class"),
-				Name:String::from("A"),
-			},
-			Summary::Item::Struct {
-				Kind:String::from("function"),
-				Name:String::from("f"),
-			},
-			Summary::Item::Struct {
-				Kind:String::from("class"),
-				Name:String::from("B"),
-			},
+			Summary::Item::New(String::from("class"), String::from("A")),
+			Summary::Item::New(String::from("function"), String::from("f")),
+			Summary::Item::New(String::from("class"), String::from("B")),
 		],
 		vec![],
 		0,
 	);
 
-	assert_eq!(One.Count("class"), 2);
+	assert_eq!(Summary::Type::Count::Fn(&One, "class"), 2);
 
-	assert_eq!(One.Count("function"), 1);
+	assert_eq!(Summary::Type::Count::Fn(&One, "function"), 1);
 
-	assert_eq!(One.Count("missing"), 0);
+	assert_eq!(Summary::Type::Count::Fn(&One, "missing"), 0);
 }
 
 use Syntactic::Summary;

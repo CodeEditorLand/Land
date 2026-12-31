@@ -69,7 +69,7 @@ pub fn Fn(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 		+ Requirement.len();
 
 	if Total == 0 {
-		let mut Report = Hosted::Text::Builder::Struct::New();
+		let mut Report = Hosted::Text::Builder::TextBuilderRow::New();
 
 		Report.Text("eval: `");
 
@@ -84,7 +84,7 @@ pub fn Fn(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 		return Ok(Report.Finish());
 	}
 
-	let mut Out = Hosted::Text::Builder::Struct::New();
+	let mut Out = Hosted::Text::Builder::TextBuilderRow::New();
 
 	Out.Text("eval ");
 

@@ -12,10 +12,10 @@
 /// The tree one `<table>` block parses into, or none when it has no root.
 pub(in crate::Markdown::Table::Format) fn Fn(
 	Source:&str,
-) -> Option<super::super::Markup::Node::Struct> {
-	let mut Root:Option<super::super::Markup::Node::Struct> = None;
+) -> Option<super::super::Markup::Node::MarkupNode> {
+	let mut Root:Option<super::super::Markup::Node::MarkupNode> = None;
 
-	let mut Stack:Vec<super::super::Markup::Node::Struct> = Vec::new();
+	let mut Stack:Vec<super::super::Markup::Node::MarkupNode> = Vec::new();
 
 	let mut At = 0usize;
 

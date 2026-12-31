@@ -15,54 +15,54 @@
 
 /// One declared column: its name and the value shapes a producer may emit.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Type {
+pub struct SchemaColumnType {
 	/// The column name written into `Derived::Column::Type::Name`.
 	pub Name:&'static str,
 
 	/// The closed set of shapes the column may carry.
-	pub Shapes:&'static [Shape::Enum],
+	pub Shapes:&'static [Shape::SchemaShapeEnum],
 }
 
 /// The allowed shapes for a text column.
-pub const TEXT_SHAPES:&[Shape::Enum] = &[Shape::Enum::Text];
+pub const TEXT_SHAPES:&[Shape::SchemaShapeEnum] = &[Shape::SchemaShapeEnum::Text];
 
 /// The allowed shapes for a flag column.
-pub const FLAG_SHAPES:&[Shape::Enum] = &[Shape::Enum::Flag];
+pub const FLAG_SHAPES:&[Shape::SchemaShapeEnum] = &[Shape::SchemaShapeEnum::Flag];
 
 /// The allowed shapes for an unsigned column.
-pub const UNSIGNED_SHAPES:&[Shape::Enum] = &[Shape::Enum::Unsigned];
+pub const UNSIGNED_SHAPES:&[Shape::SchemaShapeEnum] = &[Shape::SchemaShapeEnum::Unsigned];
 
 /// The allowed shapes for a text-list column.
-pub const TEXT_LIST_SHAPES:&[Shape::Enum] = &[Shape::Enum::TextList];
+pub const TEXT_LIST_SHAPES:&[Shape::SchemaShapeEnum] = &[Shape::SchemaShapeEnum::TextList];
 
 /// The allowed shapes for a column that is text on one row kind and a flag on
 /// another (`FeatureGraph::Reactor`).
-pub const TEXT_OR_FLAG_SHAPES:&[Shape::Enum] =
-	&[Shape::Enum::Text, Shape::Enum::Flag];
+pub const TEXT_OR_FLAG_SHAPES:&[Shape::SchemaShapeEnum] =
+	&[Shape::SchemaShapeEnum::Text, Shape::SchemaShapeEnum::Flag];
 
 /// Declare a text column.
-pub const fn Text(Name:&'static str) -> Type {
-	Type { Name, Shapes:TEXT_SHAPES }
+pub const fn Text(Name:&'static str) -> SchemaColumnType {
+	SchemaColumnType { Name, Shapes:TEXT_SHAPES }
 }
 
 /// Declare a flag column.
-pub const fn Flag(Name:&'static str) -> Type {
-	Type { Name, Shapes:FLAG_SHAPES }
+pub const fn Flag(Name:&'static str) -> SchemaColumnType {
+	SchemaColumnType { Name, Shapes:FLAG_SHAPES }
 }
 
 /// Declare an unsigned column.
-pub const fn Unsigned(Name:&'static str) -> Type {
-	Type { Name, Shapes:UNSIGNED_SHAPES }
+pub const fn Unsigned(Name:&'static str) -> SchemaColumnType {
+	SchemaColumnType { Name, Shapes:UNSIGNED_SHAPES }
 }
 
 /// Declare a text-list column.
-pub const fn TextList(Name:&'static str) -> Type {
-	Type { Name, Shapes:TEXT_LIST_SHAPES }
+pub const fn TextList(Name:&'static str) -> SchemaColumnType {
+	SchemaColumnType { Name, Shapes:TEXT_LIST_SHAPES }
 }
 
 /// Declare a column that may be text or a flag.
-pub const fn Text_Or_Flag(Name:&'static str) -> Type {
-	Type { Name, Shapes:TEXT_OR_FLAG_SHAPES }
+pub const fn Text_Or_Flag(Name:&'static str) -> SchemaColumnType {
+	SchemaColumnType { Name, Shapes:TEXT_OR_FLAG_SHAPES }
 }
 
 use super::Shape;

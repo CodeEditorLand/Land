@@ -8,7 +8,7 @@ pub fn Fn(Store:&Path, Row:&[Touch]) -> Result<usize, String> {
 	let Encoded:Vec<(String, Vec<u8>)> = Row
 		.iter()
 		.map(|Each| {
-			let Bytes = S!(Try(serde_json::to_vec(Each)))?;
+			let Bytes = S!(Try(crate::Foundation::Family::Codec::Encode(&Each.Key(), Each)))?;
 
 			Ok((Each.Key(), Bytes))
 		})

@@ -29,4 +29,4 @@ fn Fn() {
 	}
 }
 
-use Composite::Vocabulary::Version::Version::Struct as Version;
+use Composite::Vocabulary::Version::Version::VersionVersion as Version;

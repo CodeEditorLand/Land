@@ -6,6 +6,11 @@
  * compiled tree with real Mocha, and emits a `land.test.report.v1` JSON
  * report. See Script/Test/README.md for the manifest and report contracts.
  *
+ * Classification: test-harness mechanism (lane/browser/electron/report/eligibility
+ * runners around the product). The manifest/report JSON shapes are external
+ * harness wire contracts consumed by CI, not first-party Container rows; the
+ * harness adds no maintained generator or product wrapper.
+ *
  * Usage:
  *   node Script/Test/run.mjs --lane node --out <compiled out/vs or package Static/Application/vs>
  *     [--variant <name>] [--module <id>] [--grep <text>] [--json <path>]

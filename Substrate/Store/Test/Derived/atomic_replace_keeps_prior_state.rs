@@ -1,26 +1,26 @@
 //! # LibraryStore::Test::Derived::atomic_replace_keeps_prior_state: a refused replace leaves rows and metadata intact
 
-fn Make(Key:&str) -> Row::Type {
-	Row::Type {
-		Kind:Kind::Enum::DecisionPolicy,
+fn Make(Key:&str) -> Row::DerivedRowType {
+	Row::DerivedRowType {
+		Kind:Kind::DerivedKindEnum::DecisionPolicy,
 
 		Key:Key.to_string(),
 
 		Values:vec![
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Kind"),
 
-				Value:Value::Enum::Text(String::from("OperationClass")),
+				Value:Value::DerivedValueEnum::Text(String::from("OperationClass")),
 			},
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Key"),
 
-				Value:Value::Enum::Text(Key.to_string()),
+				Value:Value::DerivedValueEnum::Text(Key.to_string()),
 			},
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Reason"),
 
-				Value:Value::Enum::Text(String::from("sample")),
+				Value:Value::DerivedValueEnum::Text(String::from("sample")),
 			},
 		],
 
@@ -62,16 +62,16 @@ fn Fn() {
 	// A replace with an undeclared column is refused before the transaction.
 	let mut Bad = Make("three");
 
-	Bad.Values.push(Column::Type {
+	Bad.Values.push(Column::DerivedColumn {
 		Name:String::from("Owner"),
 
-		Value:Value::Enum::Text(String::from("Sky")),
+		Value:Value::DerivedValueEnum::Text(String::from("Sky")),
 	});
 
-	assert!(Replace::Fn(&Store, Kind::Enum::DecisionPolicy, &[Bad]).is_err());
+	assert!(Replace::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy, &[Bad]).is_err());
 
 	assert_eq!(
-		Read::Fn(&Store, Kind::Enum::DecisionPolicy).expect("reads"),
+		Read::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy).expect("reads"),
 		First
 	);
 
@@ -102,18 +102,18 @@ fn Fn() {
 	assert!(Publish::Fn(&Store, &[Make("same"), Make("same")]).is_err());
 
 	assert_eq!(
-		Read::Fn(&Store, Kind::Enum::DecisionPolicy).expect("reads"),
+		Read::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy).expect("reads"),
 		First
 	);
 
 	// Replacing with an empty set clears the table and seals zero-row metadata.
 	assert_eq!(
-		Replace::Fn(&Store, Kind::Enum::DecisionPolicy, &[]).expect("clears"),
+		Replace::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy, &[]).expect("clears"),
 		0
 	);
 
 	assert!(
-		Read::Fn(&Store, Kind::Enum::DecisionPolicy)
+		Read::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy)
 			.expect("reads empty")
 			.is_empty()
 	);

@@ -13,7 +13,7 @@
 /// Parse comma-separated `Name: value` fields inside the braces.
 pub(super) fn Fn(
 	Pieces:&[Piece],
-) -> Result<Vec<super::Binding::Struct>, String> {
+) -> Result<Vec<super::Binding::DeclarationBinding>, String> {
 	let mut Field = Vec::new();
 
 	let mut Index = 0usize;
@@ -77,7 +77,7 @@ pub(super) fn Fn(
 					));
 				}
 
-				Field.push(super::Binding::Struct { Name, Value:Text });
+				Field.push(super::Binding::DeclarationBinding { Name, Value:Text });
 			},
 
 			_ => {
@@ -91,4 +91,4 @@ pub(super) fn Fn(
 	Ok(Field)
 }
 
-use Lexical::Lexeme::Piece::Enum as Piece;
+use Lexical::Lexeme::Piece::LexemePiece as Piece;

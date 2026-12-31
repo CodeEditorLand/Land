@@ -7,9 +7,11 @@
 //!   replacement), `Flag` (strict boolean-token parsing) and `Truthy`
 //!   (permissive environment/configuration truthiness),
 //!   `Starts_Ignore_ASCII_Case` and `Ends_Ignore_ASCII_Case` (allocation-free
-//!   ASCII case-insensitive prefix/suffix checks) and `Next_Char` (checked
+//!   ASCII case-insensitive prefix/suffix checks), `Next_Char` (checked
 //!   UTF-8 character advance at a byte offset, `None` off the end or inside a
-//!   character).
+//!   character) and `Region` (replace the body of one marker-delimited
+//!   generated region inside a hand-authored host file, preserving every byte
+//!   outside the markers).
 //! - Owns the `Builder::Struct` accumulator: `Builder::Struct::New()`,
 //!   `Builder::Struct::Text(<Value>)`, `Builder::Struct::Line(<Value>)`,
 //!   `Builder::Struct::Char(<Value>)` and `Builder::Struct::Finish() ->
@@ -31,6 +33,8 @@ pub mod Flag;
 pub mod Join;
 
 pub mod Next_Char;
+
+pub mod Region;
 
 pub mod ReplaceCaseInsensitive;
 

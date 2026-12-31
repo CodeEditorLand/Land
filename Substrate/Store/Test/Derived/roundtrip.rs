@@ -7,31 +7,31 @@ fn Fn() {
 	let Digest = "a".repeat(64);
 
 	let Rows = vec![
-		Row::Type {
-			Kind:Kind::Enum::DecisionPolicy,
+		Row::DerivedRowType {
+			Kind:Kind::DerivedKindEnum::DecisionPolicy,
 
 			Key:String::from("z.method"),
 
 			Values:vec![
-				Column::Type {
+				Column::DerivedColumn {
 					Name:String::from("Kind"),
 
-					Value:Value::Enum::Text(String::from("OperationClass")),
+					Value:Value::DerivedValueEnum::Text(String::from("OperationClass")),
 				},
-				Column::Type {
+				Column::DerivedColumn {
 					Name:String::from("Key"),
 
-					Value:Value::Enum::Text(String::from("z.method")),
+					Value:Value::DerivedValueEnum::Text(String::from("z.method")),
 				},
-				Column::Type {
+				Column::DerivedColumn {
 					Name:String::from("Value"),
 
-					Value:Value::Enum::Text(String::from("TimeoutMs=1")),
+					Value:Value::DerivedValueEnum::Text(String::from("TimeoutMs=1")),
 				},
-				Column::Type {
+				Column::DerivedColumn {
 					Name:String::from("Reason"),
 
-					Value:Value::Enum::Text(String::from("sample")),
+					Value:Value::DerivedValueEnum::Text(String::from("sample")),
 				},
 			],
 
@@ -41,33 +41,33 @@ fn Fn() {
 
 			Source_Digest:Digest.clone(),
 		},
-		Row::Type {
-			Kind:Kind::Enum::DecisionPolicy,
+		Row::DerivedRowType {
+			Kind:Kind::DerivedKindEnum::DecisionPolicy,
 
 			Key:String::from("a.method"),
 
 			Values:vec![
-				Column::Type {
+				Column::DerivedColumn {
 					Name:String::from("Kind"),
 
-					Value:Value::Enum::Text(String::from("OperationClass")),
+					Value:Value::DerivedValueEnum::Text(String::from("OperationClass")),
 				},
-				Column::Type {
+				Column::DerivedColumn {
 					Name:String::from("Key"),
 
-					Value:Value::Enum::Text(String::from("a.method")),
+					Value:Value::DerivedValueEnum::Text(String::from("a.method")),
 				},
-				Column::Type {
+				Column::DerivedColumn {
 					Name:String::from("Value"),
 
-					Value:Value::Enum::Text(String::from(
+					Value:Value::DerivedValueEnum::Text(String::from(
 						"TimeoutMs=2;RetryMs=3",
 					)),
 				},
-				Column::Type {
+				Column::DerivedColumn {
 					Name:String::from("Reason"),
 
-					Value:Value::Enum::Text(String::from("sample")),
+					Value:Value::DerivedValueEnum::Text(String::from("sample")),
 				},
 			],
 
@@ -77,15 +77,15 @@ fn Fn() {
 
 			Source_Digest:String::new(),
 		},
-		Row::Type {
-			Kind:Kind::Enum::StateAuthority,
+		Row::DerivedRowType {
+			Kind:Kind::DerivedKindEnum::StateAuthority,
 
 			Key:String::from("terminal"),
 
-			Values:vec![Column::Type {
+			Values:vec![Column::DerivedColumn {
 				Name:String::from("Authority"),
 
-				Value:Value::Enum::Text(String::from("Mountain")),
+				Value:Value::DerivedValueEnum::Text(String::from("Mountain")),
 			}],
 
 			Provenance:String::from(
@@ -102,7 +102,7 @@ fn Fn() {
 	assert_eq!(Count, 3);
 
 	let Read =
-		LibraryStore::Derived::Read::Fn(&Store, Kind::Enum::DecisionPolicy)
+		LibraryStore::Derived::Read::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy)
 			.expect("reads DecisionPolicy");
 
 	assert_eq!(Read.len(), 2);
@@ -119,20 +119,20 @@ fn Fn() {
 
 	assert_eq!(All.len(), 3);
 
-	assert_eq!(All[0].Kind, Kind::Enum::DecisionPolicy);
+	assert_eq!(All[0].Kind, Kind::DerivedKindEnum::DecisionPolicy);
 
-	assert_eq!(All[2].Kind, Kind::Enum::StateAuthority);
+	assert_eq!(All[2].Kind, Kind::DerivedKindEnum::StateAuthority);
 
 	let View = LibraryStore::Derived::View::Fn(&Store).expect("builds view");
 
-	assert_eq!(View.Len(Kind::Enum::DecisionPolicy), 2);
+	assert_eq!(View.Len(Kind::DerivedKindEnum::DecisionPolicy), 2);
 
-	assert_eq!(View.Len(Kind::Enum::StateAuthority), 1);
+	assert_eq!(View.Len(Kind::DerivedKindEnum::StateAuthority), 1);
 
-	assert_eq!(View.Len(Kind::Enum::CrossLanguage), 0);
+	assert_eq!(View.Len(Kind::DerivedKindEnum::CrossLanguage), 0);
 
 	assert_eq!(
-		View.Rows(Kind::Enum::DecisionPolicy)
+		View.Rows(Kind::DerivedKindEnum::DecisionPolicy)
 			.iter()
 			.map(|Row| Row.Key.as_str())
 			.collect::<Vec<_>>(),
@@ -140,18 +140,18 @@ fn Fn() {
 	);
 
 	assert_eq!(
-		View.Get(Kind::Enum::DecisionPolicy, "z.method")
+		View.Get(Kind::DerivedKindEnum::DecisionPolicy, "z.method")
 			.map(|Row| Row.Key.as_str()),
 		Some("z.method")
 	);
 
-	assert!(View.Get(Kind::Enum::DecisionPolicy, "absent").is_none());
+	assert!(View.Get(Kind::DerivedKindEnum::DecisionPolicy, "absent").is_none());
 
-	let Indexed = View.Index(Kind::Enum::DecisionPolicy, "Kind");
+	let Indexed = View.Index(Kind::DerivedKindEnum::DecisionPolicy, "Kind");
 
 	assert_eq!(Indexed.get("OperationClass").map(|Each| Each.len()), Some(2));
 
-	let Listed = View.Index(Kind::Enum::StateAuthority, "Authority");
+	let Listed = View.Index(Kind::DerivedKindEnum::StateAuthority, "Authority");
 
 	assert_eq!(Listed.get("Mountain").map(|Each| Each.len()), Some(1));
 

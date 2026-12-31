@@ -12,9 +12,9 @@
 
 /// One schema migration step for a derived kind.
 #[derive(Clone, Copy)]
-pub struct Type {
+pub struct MigrationStepType {
 	/// The derived kind whose rows the step transforms.
-	pub Kind:Kind::Enum,
+	pub Kind:Kind::DerivedKindEnum,
 
 	/// The schema version the step starts at.
 	pub From:u32,
@@ -26,7 +26,7 @@ pub struct Type {
 	pub Change:&'static str,
 
 	/// The row transform applied to every row of the kind.
-	pub Apply:fn(&mut Row::Type) -> Result<(), String>,
+	pub Apply:fn(&mut Row::DerivedRowType) -> Result<(), String>,
 }
 
 use crate::Derived::{Kind, Row};

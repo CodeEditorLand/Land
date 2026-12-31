@@ -4,5 +4,5 @@ impl Predicate for Suffix {
 	fn Matches(&self, Value:&str) -> bool { Value.ends_with(&self.0) }
 }
 
-use super::Struct as Suffix;
-use crate::Vocabulary::Predicate::Contract::Predicate::Trait as Predicate;
+use super::MatchSuffix as Suffix;
+use crate::Vocabulary::Predicate::Contract::Predicate::ContractPredicateTrait as Predicate;

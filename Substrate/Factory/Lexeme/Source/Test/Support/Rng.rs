@@ -15,4 +15,4 @@ pub mod Next;
 pub mod Pick;
 
 /// A deterministic generator, so a failing case is reproducible.
-pub struct Struct(u64);
+pub struct SupportRng(u64);

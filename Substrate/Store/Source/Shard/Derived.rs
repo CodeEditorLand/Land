@@ -23,9 +23,14 @@ pub fn Pairs(Store:&Path) -> Result<Vec<(String, String)>, String> {
 
 		let Digest =
 			match crate::Foundation::Family::Read_Metadata::Fn(Store, &Key)? {
-				Some(Bytes) => {
-					serde_json::from_slice::<String>(&Bytes).unwrap_or_default()
-				},
+				Some(Bytes) => crate::Foundation::Metadata::Decode(&Bytes)
+					.ok()
+					.and_then(|Each| {
+						Each.get("Digest")
+							.and_then(serde_json::Value::as_str)
+							.map(str::to_string)
+					})
+					.unwrap_or_default(),
 
 				None => String::new(),
 			};

@@ -73,5 +73,5 @@ use tokio::task::JoinHandle;
 use super::{
 	Capacity,
 	Handle::{Handle, Overloaded},
-	Lane::Enum as Lane,
+	Lane::ExecutionLane as Lane,
 };

@@ -97,11 +97,15 @@ fn Fn() {
 		.is_none()
 	);
 
-	let Projection = Descriptor.Projection.unwrap_or("Host_Entry");
+	let Projection = Descriptor
+		.Projection()
+		.unwrap_or_else(|| String::from("Host_Entry"));
 
 	assert_eq!(
-		Snapshot.Stored_Digest(Projection).expect("snapshot stored digest"),
-		LibraryStore::Foundation::Family::Stored_Digest::Fn(&At, Projection)
+		Snapshot
+			.Stored_Digest(&Projection)
+			.expect("snapshot stored digest"),
+		LibraryStore::Foundation::Family::Stored_Digest::Fn(&At, &Projection)
 			.expect("stored digest"),
 		"the snapshot reads the same stored digest"
 	);

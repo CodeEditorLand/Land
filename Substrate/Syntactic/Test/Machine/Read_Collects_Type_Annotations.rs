@@ -8,19 +8,22 @@ fn Fn() {
 	.expect("reads the module inventory");
 
 	assert_eq!(
-		Read.Model.Find("Count").and_then(|Each| Each.Type.clone()),
+		Syntactic::TypeScript::Model::Source::Find::Fn(&Read.Model, "Count")
+			.and_then(|Each| Each.Body.Type.clone()),
 		Some(String::from("number"))
 	);
 
 	assert_eq!(
-		Read.Model.Find("Label").and_then(|Each| Each.Type.clone()),
+		Syntactic::TypeScript::Model::Source::Find::Fn(&Read.Model, "Label")
+			.and_then(|Each| Each.Body.Type.clone()),
 		Some(String::from("string"))
 	);
 
 	assert_eq!(
-		Read.Model.Find("Plain").and_then(|Each| Each.Type.clone()),
+		Syntactic::TypeScript::Model::Source::Find::Fn(&Read.Model, "Plain")
+			.and_then(|Each| Each.Body.Type.clone()),
 		None
 	);
 }
 
-use Syntactic::TypeScript::Machine::Struct as Machine;
+use Syntactic::TypeScript::Machine::TypeScriptMachine as Machine;

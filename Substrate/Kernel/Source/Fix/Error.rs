@@ -12,7 +12,7 @@
 /// A step error, an oscillation, or a pass limit that ended without a fixed
 /// point.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum Enum<State, Fault> {
+pub enum FixErrorEnum<State, Fault> {
 	/// The step refused; the pass number is not carried.
 	Step(Fault),
 

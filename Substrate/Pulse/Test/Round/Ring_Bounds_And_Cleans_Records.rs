@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Ring::New(<Capacity>)` MUST hold at most `<Capacity>` entries, drop the
-//!   oldest when full, increment `Dropped_Count()` and keep every entry valid
-//!   via `Check()`.
-//! - `Ring::Push(<Word>, <Fields>)` MUST clean field whitespace before storing.
+//! - `Ring::New::Fn(<Capacity>)` MUST hold at most `<Capacity>` entries, drop the
+//!   oldest when full, increment `Dropped_Count::Fn` and keep every entry valid
+//!   via `Evidential::Record::Row::Validate_Record`.
+//! - `Ring::Push::Fn(<Word>, <Fields>)` MUST clean field whitespace before storing.
 //!
 //! ## Limits
 //!
@@ -13,26 +13,26 @@
 
 #[test]
 fn Fn() {
-	let mut Each = Ring::New(2);
+	let mut Each = Ring::New::Fn(2);
 
-	Each.Push(Word::Note, &["one\ttwo"]);
+	Ring::Push::Fn(&mut Each, Word::Note, &["one\ttwo"]);
 
-	Each.Push(Word::Note, &["two"]);
+	Ring::Push::Fn(&mut Each, Word::Note, &["two"]);
 
-	Each.Push(Word::Note, &["three"]);
+	Ring::Push::Fn(&mut Each, Word::Note, &["three"]);
 
-	assert_eq!(Each.Len(), 2);
+	assert_eq!(Ring::Len::Fn(&Each), 2);
 
-	assert_eq!(Each.Capacity(), 2);
+	assert_eq!(Ring::Capacity::Fn(&Each), 2);
 
-	assert_eq!(Each.Dropped_Count(), 1);
+	assert_eq!(Ring::Dropped_Count::Fn(&Each), 1);
 
-	assert_eq!(Each.Entries[0].Field, vec!["two".to_string()]);
+	assert_eq!(Each.Body.Entries[0].Body.Fields, vec!["two".to_string()]);
 
-	assert_eq!(Each.Last().unwrap().Field, vec!["three".to_string()]);
+	assert_eq!(Ring::Last::Fn(&Each).unwrap().Body.Fields, vec!["three".to_string()]);
 
-	assert!(Each.Entries.iter().all(|One| One.Check().is_ok()));
+	assert!(Each.Body.Entries.iter().all(|One| Evidential::Record::Row::Validate_Record(&One.Body).is_ok()));
 }
 
-use Evidential::Record::Word::Enum::Enum as Word;
-use Pulse::Capture::Ring::Struct as Ring;
+use Evidential::Record::Word::Enum::RecordWord as Word;
+use Pulse::Capture::Ring;

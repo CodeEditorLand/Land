@@ -86,16 +86,16 @@ pub fn Fn(Block:Block) -> Result<Table, String> {
 use crate::{
 	Declare::{
 		Block::{
-			Body::Enum as Body,
-			Declaration::Struct as Declaration,
-			Struct as Block,
+			Body::BlockBodyEnumType as Body,
+			Declaration::BlockDeclaration as Declaration,
+			DeclareBlock as Block,
 		},
-		Folder::{Composition, Struct as Folder},
+		Folder::{Composition, DeclareFolder as Folder},
 	},
 	Pipeline::Table::{
-		Atom::Struct as Atom,
+		Atom::TableAtom as Atom,
 		Check_Declaration::Fn as Check_Declaration,
-		Shape::Struct as Shape,
-		Struct as Table,
+		Shape::TableShapeRow as Shape,
+		PipelineTable as Table,
 	},
 };

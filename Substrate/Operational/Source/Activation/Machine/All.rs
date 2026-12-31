@@ -8,7 +8,7 @@
 //!
 //! - Four machines only.
 
-impl super::Enum {
+impl super::ActivationMachine {
 	/// Every machine.
 	pub fn All() -> [Self; 4] {
 		[Self::Build, Self::Runtime, Self::Dev, Self::Recovery]

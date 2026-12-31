@@ -1,12 +1,15 @@
-//! # Pulse::Span: a pure span descriptor
+//! # Pulse::Span: a pure span Container row
 //!
 //! ## Contract
 //!
-//! - `Struct` carries caller-supplied ticks and optional fields; no clock.
+//! - `Struct` is the canonical `Carrier::Container<SpanKind>` row: its typed
+//!   fields live in `Body` (`Name`, `Start`, `End`, `Field`) and its identity
+//!   is `NoticeID`; `New::Fn`, `Ticks::Fn`, `Live::Fn` and `Overlaps::Fn`
+//!   are the span operations.
 //!
 //! ## Limits
 //!
-//! - A pure value; `New`, `Ticks`, `Live` and `Overlaps` live in child modules.
+//! - A pure value row; no clock.
 
 pub mod Live;
 
@@ -16,9 +19,9 @@ pub mod Overlaps;
 
 pub mod Ticks;
 
-/// A pure span descriptor: caller-supplied ticks, no clock.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+/// Typed body of one span Container row.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Body {
 	/// The span name.
 	pub Name:String,
 
@@ -31,3 +34,17 @@ pub struct Struct {
 	/// Optional fields attached to the span.
 	pub Field:Vec<(String, String)>,
 }
+
+/// Validates one span row body.
+pub fn Validate_Span(Body:&Body) -> Result<(), String> {
+	if Body.Name.trim().is_empty() {
+		return Err(String::from("span: name must not be empty"));
+	}
+
+	Ok(())
+}
+
+::Carrier::Define_Container_Kind!(SpanKind, "Span", Body, Validate_Span);
+
+/// Canonical span Container row alias.
+pub type PulseSpan = ::Carrier::Container<SpanKind>;

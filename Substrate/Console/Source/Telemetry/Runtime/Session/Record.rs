@@ -4,9 +4,9 @@
 pub fn Fn(Command:&str, Args:&[&str], Elapsed:Duration, Error:Option<&str>) {
 	Pulse::Capture::Fn::Fn(
 		match Error.is_none() {
-			true => Evidential::Record::Word::Enum::Enum::Done,
+			true => Evidential::Record::Word::Enum::RecordWord::Done,
 
-			false => Evidential::Record::Word::Enum::Enum::Fail,
+			false => Evidential::Record::Word::Enum::RecordWord::Fail,
 		},
 		&[Command],
 	);

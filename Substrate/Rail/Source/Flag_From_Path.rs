@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Path>) -> Result<String, String>` MUST derive the cfg flag from a
-//!   `Capability/<Name>` path.
+//! - `Fn(<Path>) -> Result<Ability, String>` MUST derive the `Ability` (name
+//!   and `land_cap_*` flag) from a `Capability/<Name>` path.
 //! - A raw `land_cap_*` flag, a path without `Capability/`, an empty name, or a
 //!   name that is not an identifier MUST be refused.
 //!
@@ -11,8 +11,8 @@
 //!
 //! - Static syntax sugar only; does not emit flags.
 
-/// Derive the cfg flag from a `Capability/<Name>` path.
-pub(crate) fn Fn(Path:&str) -> Result<String, String> {
+/// Derive the capability `Ability` from a `Capability/<Name>` path.
+pub(crate) fn Fn(Path:&str) -> Result<super::Descriptor::Ability, String> {
 	if Path.starts_with("land_cap_") {
 		return Err(String::from(
 			"raw `land_cap_*` flag refused; name a `Capability/<Name>` path \
@@ -41,5 +41,8 @@ pub(crate) fn Fn(Path:&str) -> Result<String, String> {
 		));
 	}
 
-	Ok(Compositional::Cfg::Capability::Capability_Flag::Fn(Name))
+	Ok(super::Descriptor::Ability {
+		Name:Name.to_string(),
+		Flag:Compositional::Cfg::Capability::Capability_Flag::Fn(Name),
+	})
 }

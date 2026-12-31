@@ -19,7 +19,7 @@ pub mod New;
 pub mod Shape;
 
 /// A borrowed lookup over one block's atoms and shapes.
-pub struct Struct<'a> {
+pub struct DeclareIndex<'a> {
 	/// Atoms grouped by name; a name may carry several arities.
 	pub Atom:BBTreeMap<&'a str, Vec<&'a Declaration>>,
 
@@ -29,4 +29,4 @@ pub struct Struct<'a> {
 
 use bbtree::unsync::BBTreeMap;
 
-use crate::Declare::Block::Declaration::Struct as Declaration;
+use crate::Declare::Block::Declaration::BlockDeclaration as Declaration;

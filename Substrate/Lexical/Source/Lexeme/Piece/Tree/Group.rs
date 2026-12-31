@@ -2,7 +2,7 @@
 
 /// A delimited group of pieces.
 #[derive(Debug, Clone)]
-pub struct Struct {
+pub struct TreeGroup {
 	/// The delimiter pair.
 	pub Delimiter:Delimiter,
 
@@ -22,6 +22,6 @@ use proc_macro2::{
 };
 
 use crate::Lexeme::Piece::{
-	Enum as Piece,
-	Token::Delimiter::Enum as Delimiter,
+	LexemePiece as Piece,
+	Token::Delimiter::TokenDelimiter as Delimiter,
 };

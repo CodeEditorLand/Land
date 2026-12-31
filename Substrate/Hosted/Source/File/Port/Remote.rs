@@ -23,16 +23,16 @@ pub trait Transport_Trait: Send + Sync {
 	fn Execute(
 		&self,
 
-		Request:Request::Enum,
-	) -> Result<Response::Enum, Error::Enum>;
+		Request:Request::PortRequestEnum,
+	) -> Result<Response::PortResponseEnum, Error::PortErrorEnum>;
 }
 
 /// The transport-backed remote adapter.
-pub struct Struct {
+pub struct PortRemoteRow {
 	Transport:Arc<dyn Transport_Trait>,
 }
 
-impl Struct {
+impl PortRemoteRow {
 	/// Builds a remote adapter over one transport.
 	pub fn New(Transport:Arc<dyn Transport_Trait>) -> Self {
 		Self { Transport }
@@ -41,7 +41,7 @@ impl Struct {
 	/// Builds a remote adapter over one closure.
 	pub fn From_Function<Function>(Function:Function) -> Self
 	where
-		Function: Fn(Request::Enum) -> Result<Response::Enum, Error::Enum>
+		Function: Fn(Request::PortRequestEnum) -> Result<Response::PortResponseEnum, Error::PortErrorEnum>
 			+ Send
 			+ Sync
 			+ 'static, {
@@ -49,12 +49,12 @@ impl Struct {
 	}
 }
 
-impl Provider::Trait for Struct {
+impl Provider::PortProvider for PortRemoteRow {
 	fn Execute(
 		&self,
 
-		Operation:Request::Enum,
-	) -> Result<Response::Enum, Error::Enum> {
+		Operation:Request::PortRequestEnum,
+	) -> Result<Response::PortResponseEnum, Error::PortErrorEnum> {
 		self.Transport.Execute(Operation)
 	}
 }
@@ -66,13 +66,13 @@ struct Function_Transport<Function> {
 impl<Function> Transport_Trait for Function_Transport<Function>
 where
 	Function:
-		Fn(Request::Enum) -> Result<Response::Enum, Error::Enum> + Send + Sync,
+		Fn(Request::PortRequestEnum) -> Result<Response::PortResponseEnum, Error::PortErrorEnum> + Send + Sync,
 {
 	fn Execute(
 		&self,
 
-		Request:Request::Enum,
-	) -> Result<Response::Enum, Error::Enum> {
+		Request:Request::PortRequestEnum,
+	) -> Result<Response::PortResponseEnum, Error::PortErrorEnum> {
 		(self.Function)(Request)
 	}
 }

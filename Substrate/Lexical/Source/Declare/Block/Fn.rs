@@ -2,7 +2,7 @@
 
 /// Parse the pieces inside one `L! { ... }` group.
 pub fn Fn(Pieces:&[Piece]) -> Result<Block, String> {
-	let mut Cursor = Cursor::Struct::New(Pieces);
+	let mut Cursor = Cursor::DeclareCursor::New(Pieces);
 
 	let mut Local = false;
 
@@ -37,8 +37,8 @@ pub fn Fn(Pieces:&[Piece]) -> Result<Block, String> {
 
 use crate::{
 	Declare::{
-		Block::{Declaration_Fn::Fn as Declaration_Fn, Struct as Block},
+		Block::{Declaration_Fn::Fn as Declaration_Fn, DeclareBlock as Block},
 		Cursor,
 	},
-	Lexeme::Piece::Enum as Piece,
+	Lexeme::Piece::LexemePiece as Piece,
 };

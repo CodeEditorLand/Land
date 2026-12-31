@@ -4,7 +4,7 @@
 pub(in crate::TypeScript::Machine) fn Fn<'a>(
 	Program:&mut Program<'a>,
 
-	Declaration:&Model::Declare::Patch::Struct,
+	Declaration:&Model::Declare::Patch::DeclarePatch,
 
 	Allocator:&'a Allocator,
 ) -> Result<(), String> {
@@ -26,7 +26,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 					},
 
 					OxcDeclaration::TSTypeAliasDeclaration(Decl) => {
-						if Decl.id.name.as_str() == Declaration.Name.as_str() {
+						if Decl.id.name.as_str() == Declaration.Body.Name.as_str() {
 							Apply_Type_Alias(
 								&mut **Decl,
 								Declaration,
@@ -38,7 +38,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 					},
 
 					OxcDeclaration::TSInterfaceDeclaration(Decl) => {
-						if Decl.id.name.as_str() == Declaration.Name.as_str() {
+						if Decl.id.name.as_str() == Declaration.Body.Name.as_str() {
 							return Ok(());
 						}
 					},
@@ -48,7 +48,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 			},
 
 			Statement::TSTypeAliasDeclaration(Decl) => {
-				if Decl.id.name.as_str() == Declaration.Name.as_str() {
+				if Decl.id.name.as_str() == Declaration.Body.Name.as_str() {
 					Apply_Type_Alias(&mut **Decl, Declaration, Allocator)?;
 
 					return Ok(());
@@ -56,7 +56,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 			},
 
 			Statement::TSInterfaceDeclaration(Decl) => {
-				if Decl.id.name.as_str() == Declaration.Name.as_str() {
+				if Decl.id.name.as_str() == Declaration.Body.Name.as_str() {
 					return Ok(());
 				}
 			},
@@ -67,7 +67,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 
 	Err(format!(
 		"TypeScript machine: rendered module has no declaration `{}`",
-		Declaration.Name
+		Declaration.Body.Name
 	))
 }
 

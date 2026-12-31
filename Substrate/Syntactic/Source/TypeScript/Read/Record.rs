@@ -4,7 +4,7 @@
 pub(in crate::TypeScript) fn Fn(
 	One:&Declaration<'_>,
 
-	Into:&mut Vec<Summary::Item::Struct>,
+	Into:&mut Vec<Summary::Item::SummaryItemRow>,
 ) {
 	match One {
 		Declaration::FunctionDeclaration(Each) => {

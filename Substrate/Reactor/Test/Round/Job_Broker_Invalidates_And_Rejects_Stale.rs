@@ -90,7 +90,7 @@ fn Invalidate_Supersedes_Live_Flights_And_Late_Completions_Are_Stale() {
 
 		// The superseded operation settles as cancelled in the runtime and its
 		// late completion is rejected as stale by the new generation.
-		eventually(|| handle.snapshot().counters.stale == 1).await;
+		eventually(|| handle.snapshot().counters.stale.Value() == 1).await;
 
 		eventually(|| release_tx.is_closed()).await;
 
@@ -102,15 +102,15 @@ fn Invalidate_Supersedes_Live_Flights_And_Late_Completions_Are_Stale() {
 
 		assert_eq!(view.in_flight, 0);
 
-		assert_eq!(view.counters.submitted, 1);
+		assert_eq!(view.counters.submitted.Value(), 1);
 
-		assert_eq!(view.counters.invalidated, 1);
+		assert_eq!(view.counters.invalidated.Value(), 1);
 
-		assert_eq!(view.counters.stale, 1);
+		assert_eq!(view.counters.stale.Value(), 1);
 
-		assert_eq!(view.counters.completed, 0);
+		assert_eq!(view.counters.completed.Value(), 0);
 
-		assert_eq!(view.counters.cancelled, 0);
+		assert_eq!(view.counters.cancelled.Value(), 0);
 
 		assert_eq!(
 			view.ledger.iter().map(|row| row.kind).collect::<Vec<_>>(),
@@ -171,13 +171,13 @@ fn Invalidate_Supersedes_Live_Flights_And_Late_Completions_Are_Stale() {
 
 		let view = handle.snapshot();
 
-		assert_eq!(view.counters.submitted, 2);
+		assert_eq!(view.counters.submitted.Value(), 2);
 
-		assert_eq!(view.counters.completed, 1);
+		assert_eq!(view.counters.completed.Value(), 1);
 
-		assert_eq!(view.counters.invalidated, 1);
+		assert_eq!(view.counters.invalidated.Value(), 1);
 
-		assert_eq!(view.counters.stale, 1);
+		assert_eq!(view.counters.stale.Value(), 1);
 
 		drop(handle);
 
@@ -207,7 +207,7 @@ fn Invalidate_With_No_Live_Flights_Still_Bumps_The_Generation() {
 
 		assert_eq!(view.in_flight, 0);
 
-		assert_eq!(view.counters.invalidated, 0);
+		assert_eq!(view.counters.invalidated.Value(), 0);
 
 		assert!(view.ledger.is_empty());
 
@@ -276,7 +276,7 @@ fn Stale_Operation_Key_Cannot_Cancel_A_Newer_Generation_Flight() {
 			Event::Invalidated { generation:1, superseded:1 }
 		);
 
-		eventually(|| handle.snapshot().counters.stale == 1).await;
+		eventually(|| handle.snapshot().counters.stale.Value() == 1).await;
 
 		assert_eq!(next(&mut events).await, Event::Stale { op:old_op });
 
@@ -284,7 +284,7 @@ fn Stale_Operation_Key_Cannot_Cancel_A_Newer_Generation_Flight() {
 		eventually(|| handle.snapshot().in_flight == 0).await;
 
 		eventually(|| {
-			handle.snapshot().runtime.is_some_and(|runtime| runtime.active == 0)
+			handle.snapshot().runtime.is_some_and(|runtime| runtime.active.Value() == 0)
 		})
 		.await;
 

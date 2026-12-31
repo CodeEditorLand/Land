@@ -2,7 +2,7 @@
 
 /// The AST visitor state.
 #[derive(Default)]
-pub(in super::super) struct Struct {
+pub(in super::super) struct DiscardCounter {
 	pub(super) Silent:usize,
 
 	pub(super) Typed:usize,

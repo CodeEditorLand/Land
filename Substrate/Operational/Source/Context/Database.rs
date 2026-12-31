@@ -10,4 +10,4 @@
 //! - Reads the current context only.
 
 /// The store's own identity from the current context (empty when unnamed).
-pub fn Fn() -> String { super::Current::Fn().Database }
+pub fn Fn() -> String { super::Current::Fn().Body.Database }

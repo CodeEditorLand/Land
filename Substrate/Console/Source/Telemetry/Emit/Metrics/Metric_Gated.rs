@@ -22,7 +22,7 @@ pub fn Fn(
 	}
 
 	Pulse::Capture::Fn::Fn(
-		Evidential::Record::Word::Enum::Enum::Pass,
+		Evidential::Record::Word::Enum::RecordWord::Pass,
 		&[Name, Tier],
 	);
 

@@ -5,9 +5,9 @@ pub fn Fn(
 
 	Capabilities:&[crate::Contract::Capability::Type],
 ) -> String {
-	let mut Declared = Compositional::Cfg::Cfg::Struct::New();
+	let mut Declared = Compositional::Cfg::Cfg::CfgCfg::New();
 
-	let mut Provided = Compositional::Cfg::Cfg::Struct::New();
+	let mut Provided = Compositional::Cfg::Cfg::CfgCfg::New();
 
 	for Capability in Capabilities {
 		if !Capability.Compiled || Capability.Feature.is_empty() {

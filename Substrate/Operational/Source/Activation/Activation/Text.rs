@@ -9,7 +9,7 @@
 //!
 //! - Six colon-separated fields.
 
-impl super::Struct {
+impl super::ActivationActivation {
 	/// The activation's single-line text form.
 	pub fn Text(&self) -> String {
 		format!(

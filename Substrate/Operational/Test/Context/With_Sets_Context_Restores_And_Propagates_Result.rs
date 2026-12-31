@@ -14,7 +14,7 @@
 fn Fn() {
 	let Outer = Named("outer", 7);
 
-	assert_eq!(Current(), Type::Anonymous());
+	assert_eq!(Current(), Anonymous());
 
 	assert_eq!(
 		With(Outer.clone(), || {
@@ -28,7 +28,7 @@ fn Fn() {
 		"value"
 	);
 
-	assert_eq!(Current(), Type::Anonymous());
+	assert_eq!(Current(), Anonymous());
 
 	assert_eq!(
 		With(Outer.clone(), || -> Result<&str, String> {
@@ -37,13 +37,13 @@ fn Fn() {
 		Err(String::from("no"))
 	);
 
-	assert_eq!(Current(), Type::Anonymous());
+	assert_eq!(Current(), Anonymous());
 }
 
 use Operational::Context::{
 	Current::Fn as Current,
 	Database::Fn as Database,
-	Type::Struct as Type,
+	Type::Anonymous::Fn as Anonymous,
 	With::Fn as With,
 };
 

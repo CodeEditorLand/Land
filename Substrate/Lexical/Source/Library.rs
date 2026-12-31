@@ -40,6 +40,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
+pub mod Carrier;
+
 pub mod Declare;
 
 pub mod Lexeme;

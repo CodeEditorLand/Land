@@ -3,9 +3,9 @@
 /// The pure proposal behind one store row.
 pub fn Fn(
 	Each:&Type,
-) -> Result<Composite::Structure::Proposal::Proposal::Struct, String> {
+) -> Result<Composite::Structure::Proposal::Proposal::ProposalProposal, String> {
 	let Parsed =
-		Composite::Structure::Proposal::Proposal::Struct::Parse(&Each.Text)?;
+		Composite::Structure::Proposal::Proposal::ProposalProposal::Parse(&Each.Text)?;
 
 	if Parsed.ID != Each.ID
 		|| Parsed.Title != Each.Title

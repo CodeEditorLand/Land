@@ -73,7 +73,7 @@ pub fn File(Path:&Path) -> Result<(String, u64), String> {
 }
 
 fn Files_Of(Base:&Path) -> Result<Vec<(String, PathBuf)>, String> {
-	let Options = super::Options::Struct {
+	let Options = super::Options::ScanOptionsRow {
 		Extensions:&[],
 
 		Suffixes:&[],
@@ -128,7 +128,7 @@ pub fn Fingerprint_Of(Directory:&Path) -> Result<Option<String>, String> {
 /// The digest of every `(relative-path, Stamp)` row, or `None` when a stamp is
 /// untrusted (then the directory result is never cached).
 fn Fingerprint(Files:&[(String, PathBuf)]) -> Result<Option<String>, String> {
-	let mut Builder = crate::Digest::Stream::Struct::New();
+	let mut Builder = crate::Digest::Stream::DigestStream::New();
 
 	for (Relative, Path) in Files {
 		let Stamp = Stamp::Read(Path)
@@ -166,7 +166,7 @@ fn Build(
 
 	let mut Buffer:Vec<u8> = Vec::new();
 
-	let mut Stream = crate::Digest::Stream::Struct::New();
+	let mut Stream = crate::Digest::Stream::DigestStream::New();
 
 	let mut Total:u64 = 0;
 

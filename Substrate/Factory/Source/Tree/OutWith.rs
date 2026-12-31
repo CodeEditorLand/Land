@@ -20,9 +20,9 @@ pub fn Fn(
 
 	Roots:&[&str],
 
-	Provider:&dyn Provider::Trait,
-) -> Result<super::Summary::Struct, String> {
-	let mut Summary = super::Summary::Struct::default();
+	Provider:&dyn Provider::ProviderProvider,
+) -> Result<super::Summary::TreeSummaryRow, String> {
+	let mut Summary = super::Summary::TreeSummaryRow::default();
 
 	let mut Files:Vec<PathBuf> = Vec::new();
 
@@ -63,8 +63,8 @@ pub fn Fn(
 					&Source, &Table, &Text, Provider,
 				)?;
 
-				Summary.Manifest.Push(crate::Report::Record::Struct::New(
-					Evidential::Record::Word::Enum::Enum::Expanded,
+				Summary.Manifest.Push(crate::Report::Record::New::Fn(
+					Evidential::Record::Word::Enum::RecordWord::Expanded,
 					"file",
 					0,
 					Text.as_ref(),
@@ -113,6 +113,6 @@ use std::{
 	path::{Path, PathBuf},
 };
 
-use Lexical::Pipeline::Table::Struct as Table;
+use Lexical::Pipeline::Table::PipelineTable as Table;
 
 use crate::Provider::Provider;

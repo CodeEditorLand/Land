@@ -15,7 +15,7 @@
 
 /// Read and decode one cache record, or miss on any failure.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::Struct,
+	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
 	Key:&str,
 ) -> Option<super::Record::Envelope> {

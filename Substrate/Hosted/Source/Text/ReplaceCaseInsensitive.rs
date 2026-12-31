@@ -24,7 +24,7 @@ pub fn Fn(Text:&str, From:&str, To:&str) -> String {
 
 	let Needle = From.to_ascii_lowercase();
 
-	let mut Out = super::Builder::Struct::New();
+	let mut Out = super::Builder::TextBuilderRow::New();
 
 	let mut At = 0usize;
 

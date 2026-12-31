@@ -8,12 +8,12 @@
 //!
 //! - Copies the evidence into an owned `String`.
 
-impl super::Struct {
+impl super::ActivationReceipt {
 	/// Build a receipt.
 	pub fn New(
-		Invocation:super::super::Invocation::Struct,
+		Invocation:super::super::Invocation::ActivationInvocation,
 
-		Outcome:super::super::Outcome::Enum,
+		Outcome:super::super::Outcome::ActivationOutcomeEnum,
 
 		Evidence:&str,
 	) -> Self {

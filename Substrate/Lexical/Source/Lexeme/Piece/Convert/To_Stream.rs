@@ -90,8 +90,8 @@ use proc_macro2::{
 };
 
 use crate::Lexeme::Piece::{
-	Enum as Piece,
+	LexemePiece as Piece,
 	Text::Next_Is_Punct::Fn as Next_Is_Punct,
-	Token::{Delimiter::Enum as Delimiter, Leaf::Struct as Leaf},
-	Tree::Group::Struct as Group,
+	Token::{Delimiter::TokenDelimiter as Delimiter, Leaf::TokenLeaf as Leaf},
+	Tree::Group::TreeGroup as Group,
 };

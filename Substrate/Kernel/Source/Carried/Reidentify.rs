@@ -9,7 +9,7 @@
 //!
 //! - Keeps the item unchanged.
 
-impl<Identity, Item> Struct<Identity, Item> {
+impl<Identity, Item> KernelCarried<Identity, Item> {
 	/// Replace the identity with `Identity_Of(<Item>)` after the item changed.
 	pub fn Reidentify(
 		self,
@@ -22,4 +22,4 @@ impl<Identity, Item> Struct<Identity, Item> {
 	}
 }
 
-use super::Struct;
+use super::KernelCarried;

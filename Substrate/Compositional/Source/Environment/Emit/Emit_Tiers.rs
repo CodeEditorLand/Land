@@ -30,7 +30,7 @@ use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use quote::quote;
 
 use crate::{
-	Build::Build::Struct as Build,
+	Build::Build::BuildBuild as Build,
 	Environment::Emit::{
 		Emit_Tier_Defaults::Fn as Emit_Tier_Defaults,
 		Emit_Tier_Features::Fn as Emit_Tier_Features,

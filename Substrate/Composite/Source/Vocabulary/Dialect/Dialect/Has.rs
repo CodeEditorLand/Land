@@ -7,5 +7,5 @@ impl Dialect {
 	}
 }
 
-use super::Struct as Dialect;
+use super::DialectDialect as Dialect;
 use crate::Vocabulary::Catalogue::Lookup::Has::Fn as Has;

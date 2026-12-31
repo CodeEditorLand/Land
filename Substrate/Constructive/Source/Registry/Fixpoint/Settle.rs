@@ -129,10 +129,10 @@ pub fn Fn(
 			Err("generated registries did not settle in 8 passes".to_string())
 		},
 
-		Err(Kernel::Fix::Error::Enum::Step(Why)) => Err(Why),
+		Err(Kernel::Fix::Error::FixErrorEnum::Step(Why)) => Err(Why),
 
-		Err(Kernel::Fix::Error::Enum::Oscillates { .. })
-		| Err(Kernel::Fix::Error::Enum::Unsettled { .. }) => {
+		Err(Kernel::Fix::Error::FixErrorEnum::Oscillates { .. })
+		| Err(Kernel::Fix::Error::FixErrorEnum::Unsettled { .. }) => {
 			Err("generated registries did not settle in 8 passes".to_string())
 		},
 	}
@@ -282,12 +282,12 @@ fn Write_Targets_Under(
 
 use std::path::{Path, PathBuf};
 
-use Compositional::Build::Build::Struct as Build;
+use Compositional::Build::Build::BuildBuild as Build;
 
 use super::{
 	super::Contract::{
 		Producer::Const as Producer,
-		Registry_Spec::Type as Registry_Spec,
+		Registry_Spec::ContractRegistry_Spec as Registry_Spec,
 	},
 	Fold::Fold_Registry::Fn as Fold_Registry,
 	Settlement::{

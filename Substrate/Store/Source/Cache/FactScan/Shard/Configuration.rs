@@ -13,10 +13,10 @@
 
 /// The caller configuration scoped to one source-group shard.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::Struct,
+	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
-	Shard:super::Enum,
-) -> Hosted::FactScan::Configuration::Struct {
+	Shard:super::FactScanShard,
+) -> Hosted::FactScan::Configuration::FactScanConfigurationRow {
 	let mut Shard_Configuration = Configuration.clone();
 
 	Shard_Configuration.Directory = super::Directory::Fn(Configuration, Shard);

@@ -71,7 +71,7 @@ pub fn Fn(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 
 		Recipe::Replay => Projection::Replay::Fn(Store, Element)?,
 
-		Recipe::Family(Name) => Projection::Family::Fn(Store, Element, Name)?,
+		Recipe::Family(Name) => Projection::Family::Fn(Store, Element, &Name)?,
 	})
 }
 

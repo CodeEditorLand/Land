@@ -5,4 +5,4 @@ impl Cfg {
 	pub fn Check_Text(&self) -> String { self.Check_Lines().join("\n") }
 }
 
-use super::Struct as Cfg;
+use super::CfgCfg as Cfg;

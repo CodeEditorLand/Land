@@ -9,15 +9,15 @@
 //!
 //! - Fixed names: `Declared`, `Sorted`.
 
-impl Enum {
+impl IdentityProfile {
 	/// The profile's name, as a schema-2 domain namespace spells it.
 	pub fn Name(&self) -> &'static str {
 		match self {
-			Enum::Declared => "Declared",
+			IdentityProfile::Declared => "Declared",
 
-			Enum::Sorted => "Sorted",
+			IdentityProfile::Sorted => "Sorted",
 		}
 	}
 }
 
-use super::Enum;
+use super::IdentityProfile;

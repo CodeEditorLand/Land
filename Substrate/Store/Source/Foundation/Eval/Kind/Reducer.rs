@@ -12,7 +12,7 @@
 
 /// Evaluate a Reducer key.
 pub fn Fn(Store:&Path, ID:&str) -> Result<String, String> {
-	let mut Out = Hosted::Text::Builder::Struct::New();
+	let mut Out = Hosted::Text::Builder::TextBuilderRow::New();
 
 	match crate::Flow::Reducer::Read(Store)?.iter().find(|Each| Each.ID == ID) {
 		Some(One) => {

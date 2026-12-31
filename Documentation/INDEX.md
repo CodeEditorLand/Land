@@ -50,6 +50,7 @@ graph TB
 | [`GitHub/InterComponentProtocol.md`](GitHub/InterComponentProtocol.md)         | `Tauri` IPC and [`Vine`][Vine] 🌿 `gRPC` contracts                                                  |
 | [`GitHub/RestSkyBundleProtocol.md`](GitHub/RestSkyBundleProtocol.md)           | [`Rest`][Rest] ⛱️–[`Sky`][Sky] 🌌 bundle protocol, asset rules and import rewriting                 |
 | [`GitHub/RustInfrastructure.md`](GitHub/RustInfrastructure.md)                 | `Rust` workspace, [`Common`][Common] 🧑🏻‍🏭 traits, [`Echo`][Echo] 📣 scheduler and native Elements     |
+| [`GitHub/ContainerCarrierAlgebra.md`](GitHub/ContainerCarrierAlgebra.md)       | Canonical `Container`/`Carrier` algebra, Canonical Type Ontology, measurement and graph laws        |
 | [`GitHub/VSCode-API-Coverage-Matrix.md`](GitHub/VSCode-API-Coverage-Matrix.md) | `vscode.*` API coverage across [`Sky`][Sky] 🌌, [`Cocoon`][Cocoon] 🦋 and [`Mountain`][Mountain] ⛰️ |
 | [`GitHub/Polyfills.md`](GitHub/Polyfills.md)                                   | Preload shims and compatibility layers                                                              |
 | [`GitHub/Shim.md`](GitHub/Shim.md)                                             | Shim and preload entry points                                                                       |
@@ -135,7 +136,6 @@ README where no `Architecture.md` exists.
 | [`SideCar`][SideCar] 🚃   | [`SideCar`](https://github.com/CodeEditorLand/SideCar/tree/Current/Documentation/GitHub/Architecture.md)   |
 | [`Sky`][Sky] 🌌           | [`Sky`](https://github.com/CodeEditorLand/Sky/tree/Current/Documentation/GitHub/Architecture.md)           |
 | [`Vine`][Vine] 🌿         | [`Vine`](https://github.com/CodeEditorLand/Vine/tree/Current/Documentation/GitHub/Architecture.md)         |
-| [`Water`][Water] 💧       | [`Water`](https://github.com/CodeEditorLand/Water/tree/Current/README.md)                                  |
 | [`Wind`][Wind] 🍃         | [`Wind`](https://github.com/CodeEditorLand/Wind/tree/Current/Documentation/GitHub/Architecture.md)         |
 | [`Worker`][Worker] 🍩     | [`Worker`](https://github.com/CodeEditorLand/Worker/tree/Current/Documentation/GitHub/Architecture.md)     |
 
@@ -158,22 +158,21 @@ README where no `Architecture.md` exists.
 
 ## Reference Links 🔗
 
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker
+[Air]: https://github.com/CodeEditorLand/Air
+[Cache]: https://github.com/CodeEditorLand/Cache
+[Cocoon]: https://github.com/CodeEditorLand/Cocoon
+[Common]: https://github.com/CodeEditorLand/Common
+[Echo]: https://github.com/CodeEditorLand/Echo
+[Editor]: https://github.com/DependencyCodeEditorLand/Editor
+[Exchange]: https://github.com/CodeEditorLand/Exchange
+[Grove]: https://github.com/CodeEditorLand/Grove
+[Land]: https://github.com/CodeEditorLand/Land
+[Maintain]: https://github.com/CodeEditorLand/Maintain
+[Mist]: https://github.com/CodeEditorLand/Mist
+[Mountain]: https://github.com/CodeEditorLand/Mountain
+[Rest]: https://github.com/CodeEditorLand/Rest
+[SideCar]: https://github.com/CodeEditorLand/SideCar
+[Sky]: https://github.com/CodeEditorLand/Sky
+[Vine]: https://github.com/CodeEditorLand/Vine
+[Wind]: https://github.com/CodeEditorLand/Wind
+[Worker]: https://github.com/CodeEditorLand/Worker

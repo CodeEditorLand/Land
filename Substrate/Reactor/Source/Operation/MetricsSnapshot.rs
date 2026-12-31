@@ -16,36 +16,36 @@
 //! - A point-in-time copy of relaxed counters; fields are read independently
 //!   and are not a transactional snapshot across counters.
 
-/// A point-in-time copy of an operation runtime's atomic counters.
+/// A point-in-time copy of an operation runtime's atomic counters (every count is a ContainerCount; 1 event = 1 C).
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct MetricsSnapshot {
 	/// Operations admitted (permit acquired and slot inserted).
-	pub submitted:u64,
+	pub submitted:Carrier::ContainerCount,
 
 	/// Operations currently in flight.
-	pub active:u64,
+	pub active:Carrier::ContainerCount,
 
 	/// Settlements with `Outcome::Completed`.
-	pub completed:u64,
+	pub completed:Carrier::ContainerCount,
 
 	/// Settlements with `Outcome::Failed`.
-	pub failed:u64,
+	pub failed:Carrier::ContainerCount,
 
 	/// Settlements with `Outcome::Degraded`.
-	pub degraded:u64,
+	pub degraded:Carrier::ContainerCount,
 
 	/// Settlements with `Outcome::TimedOut`.
-	pub timed_out:u64,
+	pub timed_out:Carrier::ContainerCount,
 
 	/// Settlements with `Outcome::Cancelled` (including dropped handles).
-	pub cancelled:u64,
+	pub cancelled:Carrier::ContainerCount,
 
 	/// Admissions refused because every in-flight permit was taken.
-	pub rejected:u64,
+	pub rejected:Carrier::ContainerCount,
 
 	/// Late result settlements rejected for a stale key.
-	pub stale_completions:u64,
+	pub stale_completions:Carrier::ContainerCount,
 
 	/// Attempts scheduled after a retryable failure.
-	pub retries:u64,
+	pub retries:Carrier::ContainerCount,
 }

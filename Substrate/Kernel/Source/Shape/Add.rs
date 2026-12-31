@@ -9,11 +9,11 @@
 //!
 //! - Saturating addition only.
 
-impl Enum {
+impl KernelShapeEnum {
 	/// The shape of the sum of both counts.
 	pub fn Add(self, Other:Self) -> Self {
 		Self::New(self.Count().saturating_add(Other.Count()))
 	}
 }
 
-use super::Enum;
+use super::KernelShapeEnum;

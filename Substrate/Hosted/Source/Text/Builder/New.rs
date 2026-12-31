@@ -8,9 +8,9 @@
 //!
 //! - Empty only; no preloaded text.
 
-impl Struct {
+impl TextBuilderRow {
 	/// An empty builder.
 	pub fn New() -> Self { Self::default() }
 }
 
-use super::Struct;
+use super::TextBuilderRow;

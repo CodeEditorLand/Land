@@ -60,7 +60,7 @@ pub mod Tree;
 
 /// The source of one build, as a value.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-pub struct Struct {
+pub struct IdentitySnapshotRow {
 	/// The reference `HEAD` names, or `HEAD` itself when it is detached.
 	pub Reference:String,
 
@@ -68,11 +68,11 @@ pub struct Struct {
 	pub Commit:String,
 
 	/// Every status entry that strips to the package, sorted by path.
-	pub Changed:Vec<Entry::Struct>,
+	pub Changed:Vec<Entry::SnapshotEntryRow>,
 
 	/// The package-scoped semantic source tree at `HEAD` overlaid with the
 	/// working-tree changes; the revision digest is taken over this value and
 	/// never over `Reference`, `Commit` or another package's files.
 	#[serde(default)]
-	pub Tree:Tree::Struct,
+	pub Tree:Tree::SnapshotTree,
 }

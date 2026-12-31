@@ -2,29 +2,29 @@
 
 #[test]
 fn Fn() {
-	let Valid = Row::Type {
-		Kind:Kind::Enum::MainThreadProtocol,
+	let Valid = Row::DerivedRowType {
+		Kind:Kind::DerivedKindEnum::MainThreadProtocol,
 
 		Key:String::from("protocol.request"),
 
 		Values:vec![
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Direction"),
 
-				Value:Value::Enum::Text(String::from("CocoonToMain")),
+				Value:Value::DerivedValueEnum::Text(String::from("CocoonToMain")),
 			},
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("ParameterShape"),
 
-				Value:Value::Enum::TextList(vec![
+				Value:Value::DerivedValueEnum::TextList(vec![
 					String::from("id"),
 					String::from("payload"),
 				]),
 			},
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Event"),
 
-				Value:Value::Enum::Flag(true),
+				Value:Value::DerivedValueEnum::Flag(true),
 			},
 		],
 
@@ -126,10 +126,10 @@ fn Fn() {
 
 	let mut Duplicate_Column = Valid.clone();
 
-	Duplicate_Column.Values.push(Column::Type {
+	Duplicate_Column.Values.push(Column::DerivedColumn {
 		Name:String::from("Arity"),
 
-		Value:Value::Enum::Unsigned(3),
+		Value:Value::DerivedValueEnum::Unsigned(3),
 	});
 
 	assert!(Duplicate_Column.Validate().is_err());
@@ -160,7 +160,7 @@ fn Fn() {
 	}
 
 	assert!(
-		LibraryStore::Derived::Read::Fn(&Raw, Kind::Enum::MainThreadProtocol)
+		LibraryStore::Derived::Read::Fn(&Raw, Kind::DerivedKindEnum::MainThreadProtocol)
 			.is_err()
 	);
 
@@ -200,7 +200,7 @@ fn Fn() {
 	}
 
 	let Problem =
-		LibraryStore::Derived::Read::Fn(&Store, Kind::Enum::MainThreadProtocol)
+		LibraryStore::Derived::Read::Fn(&Store, Kind::DerivedKindEnum::MainThreadProtocol)
 			.expect_err("schema mismatch is refused");
 
 	assert!(Problem.contains("schema"), "problem was: {Problem}");

@@ -95,7 +95,7 @@ mod Test {
 	use super::Available_Bytes;
 
 	#[test]
-	fn Available_Memory_Is_A_Positive_Snapshot_Or_Unknown() {
+	fn Report_Positive_Available_Memory_Or_Unknown() {
 		match Available_Bytes() {
 			Some(Bytes) => assert!(Bytes > 0),
 
@@ -103,3 +103,4 @@ mod Test {
 		}
 	}
 }
+

@@ -17,9 +17,9 @@ use Hosted::Regex::Compile::{Options, With_Options};
 
 #[test]
 pub fn Fn() {
-	let Default = Options::Struct::default();
+	let Default = Options::CompileOptionsRow::default();
 
-	assert_eq!(Default, Options::Struct::New(false, false, false));
+	assert_eq!(Default, Options::CompileOptionsRow::New(false, false, false));
 
 	let Anchored =
 		With_Options::Fn("^b$", &Default).expect("default pattern compiles");
@@ -28,7 +28,7 @@ pub fn Fn() {
 
 	assert!(!Anchored.is_match("a\nb"));
 
-	let Insensitive = Options::Struct::New(true, false, false);
+	let Insensitive = Options::CompileOptionsRow::New(true, false, false);
 
 	let Insensitive = With_Options::Fn("^b$", &Insensitive)
 		.expect("case-insensitive compiles");
@@ -37,7 +37,7 @@ pub fn Fn() {
 
 	assert!(!Insensitive.is_match("a\nB"));
 
-	let Multi = Options::Struct::New(false, true, false);
+	let Multi = Options::CompileOptionsRow::New(false, true, false);
 
 	let Multi = With_Options::Fn("^b$", &Multi).expect("multi-line compiles");
 
@@ -45,7 +45,7 @@ pub fn Fn() {
 
 	assert!(!Multi.is_match("B"));
 
-	let Dot = Options::Struct::New(false, false, true);
+	let Dot = Options::CompileOptionsRow::New(false, false, true);
 
 	let Dot = With_Options::Fn("a.b", &Dot).expect("dot-all compiles");
 
@@ -57,7 +57,7 @@ pub fn Fn() {
 			.is_match("a\nb")
 	);
 
-	let All = Options::Struct::New(true, true, true);
+	let All = Options::CompileOptionsRow::New(true, true, true);
 
 	let All = With_Options::Fn("^a.b$", &All).expect("all flags compile");
 

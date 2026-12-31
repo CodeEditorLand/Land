@@ -8,7 +8,7 @@
 //!
 //! - Requires `T: Clone`; preserves order.
 
-impl<T> Struct<T> {
+impl<T> KernelGroup<T> {
 	/// Build a group by cloning a slice.
 	pub fn From_Slice(Item:&[T]) -> Self
 	where
@@ -17,4 +17,4 @@ impl<T> Struct<T> {
 	}
 }
 
-use super::Struct;
+use super::KernelGroup;

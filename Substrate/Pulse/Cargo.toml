@@ -20,9 +20,14 @@ path = "Source/Library.rs"
 
 [dependencies]
 # --- Workspace crates ---
+Carrier = { workspace = true }
 Evidential = { workspace = true }
 
 # Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]
 name = "Round"
 path = "Test/Round.rs"
+
+[[test]]
+name = "Carrier"
+path = "Test/Carrier.rs"

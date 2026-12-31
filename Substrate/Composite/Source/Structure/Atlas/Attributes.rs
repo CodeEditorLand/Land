@@ -9,5 +9,5 @@ use bbtree::unsync::BBTreeMap;
 
 use crate::Structure::Atlas::{
 	Attributes::Fn as Attributes,
-	Node::Struct as Node,
+	Node::AtlasNode as Node,
 };

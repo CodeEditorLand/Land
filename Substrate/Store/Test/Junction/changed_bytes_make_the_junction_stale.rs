@@ -23,7 +23,7 @@ fn Fn() {
 	let One = Junction::Fn(&Fixture.Store(), &Need("Rest", "Tree", "Server"))
 		.expect("resolves");
 
-	assert_eq!(One.State, State::Enum::Stale);
+	assert_eq!(One.State, State::JunctionStateEnum::Stale);
 
 	assert!(
 		One.Sentence().contains("digest mismatch"),
@@ -37,7 +37,7 @@ use std::{cell::Cell, path::Path};
 use LibraryStore::Runtime::Junction::{
 	self,
 	Producer,
-	Producer::Trait as Producer_Trait,
+	Producer::JunctionProducer as Producer_Trait,
 	State,
 };
 

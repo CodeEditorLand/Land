@@ -45,7 +45,7 @@ fn Fn() {
 	})
 	.expect("outer succeeds");
 
-	assert_eq!(Current(), Type::Anonymous());
+	assert_eq!(Current(), Anonymous());
 
 	assert_eq!(Random(), Random_At(0, 0));
 }
@@ -56,7 +56,7 @@ use Operational::Context::{
 	Current::Fn as Current,
 	Random::Fn as Random,
 	Random_At::Fn as Random_At,
-	Type::Struct as Type,
+	Type::Anonymous::Fn as Anonymous,
 	With::Fn as With,
 };
 

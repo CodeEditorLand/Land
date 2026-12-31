@@ -14,22 +14,9 @@
 //!   de-synchronises retries of different operations or attempts.
 
 /// How much jitter to apply to a bounded backoff delay.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Jitter {
-	/// Keep the backoff delay exactly as computed.
-	None,
-
-	/// Wait half the base delay plus up to half more.
-	Equal,
-
-	/// Wait anywhere from zero up to the full base delay.
-	Full,
-}
+Carrier::Define_Closed_Enum!(Jitter, Labels = ["none", "equal", "full"], None, Equal, Full);
 
 impl Jitter {
-	/// Every jitter mode in declaration order.
-	pub const ALL:[Self; 3] = [Self::None, Self::Equal, Self::Full];
-
 	/// The lowercase label of this jitter mode.
 	pub const fn as_str(self) -> &'static str {
 		match self {

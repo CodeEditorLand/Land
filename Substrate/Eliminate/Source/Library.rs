@@ -48,6 +48,8 @@
 	clippy::single_match
 )]
 
+pub mod Carrier;
+
 pub mod Contract;
 
 pub mod Fallback;

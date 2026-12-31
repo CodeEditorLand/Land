@@ -1,17 +1,27 @@
-//! # Pulse::Span::New: build a span from caller-supplied ticks
+//! # Pulse::Span::New: build a span row from caller-supplied ticks
 //!
 //! ## Contract
 //!
-//! - `New(<Name>, <Start>, <End>) -> Self` MUST build a span from
-//!   caller-supplied ticks.
+//! - `Fn(<Name>, <Start>, <End>) -> Struct` MUST build the canonical span
+//!   Container row from caller-supplied ticks with the `Pulse::Span` origin.
 //!
 //! ## Limits
 //!
 //! - The field list starts empty.
 
-impl super::Struct {
-	/// Build a span from caller-supplied ticks.
-	pub fn New(Name:&str, Start:u64, End:u64) -> Self {
-		Self { End, Field:Vec::new(), Name:Name.to_string(), Start }
-	}
+/// Build a span row from caller-supplied ticks.
+pub fn Fn(Name:&str, Start:u64, End:u64) -> super::PulseSpan {
+	let mut Row = super::SpanKind::Row_Of(
+		format!("span/{Name}:{Start}..{End}"),
+		super::Body { Name:Name.to_string(), Start, End, Field:Vec::new() },
+	);
+
+	Row.Origin = ::Carrier::OriginFields {
+		Generator:String::from("Pulse::Span"),
+		..Default::default()
+	};
+
+	Row
 }
+
+use ::Carrier::ContainerRow;

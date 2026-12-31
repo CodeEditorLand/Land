@@ -1,6 +1,6 @@
 //! # Lexical::Lexeme::Piece::Token::Delimiter::Close: Close
 
-impl super::Enum {
+impl super::TokenDelimiter {
 	/// The closing spelling.
 	pub fn Close(self) -> &'static str {
 		match self {
@@ -24,4 +24,4 @@ use proc_macro2::{
 	TokenTree as Pm_Tree,
 };
 
-use crate::Lexeme::Piece::Token::Delimiter::Enum as Delimiter;
+use crate::Lexeme::Piece::Token::Delimiter::TokenDelimiter as Delimiter;

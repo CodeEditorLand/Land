@@ -22,42 +22,9 @@
 //!   to `Policy` and `Decide`.
 
 /// How a failed operation may be recovered.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub enum Failure_Class {
-	/// The request provably never reached its effect; replay cannot duplicate.
-	Not_Committed,
-
-	/// A transient failure whose effect may or may not have landed.
-	Transient,
-
-	/// The attempt timed out; whether the effect landed is unknown.
-	Timeout,
-
-	/// The operation was refused by bounded capacity or backpressure.
-	Overloaded,
-
-	/// The caller cancelled or disposed the operation.
-	Cancelled,
-
-	/// A permanent error that another attempt cannot fix.
-	Permanent,
-
-	/// An internal or unknown error with no safe automatic recovery.
-	Internal,
-}
+Carrier::Define_Closed_Enum!(Failure_Class, Labels = ["not-committed", "transient", "timeout", "overloaded", "cancelled", "permanent", "internal"], Not_Committed, Transient, Timeout, Overloaded, Cancelled, Permanent, Internal);
 
 impl Failure_Class {
-	/// Every class in declaration order.
-	pub const ALL:[Self; 7] = [
-		Self::Not_Committed,
-		Self::Transient,
-		Self::Timeout,
-		Self::Overloaded,
-		Self::Cancelled,
-		Self::Permanent,
-		Self::Internal,
-	];
-
 	/// The lowercase label of this class.
 	pub const fn as_str(self) -> &'static str {
 		match self {

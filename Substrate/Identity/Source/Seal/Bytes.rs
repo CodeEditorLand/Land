@@ -11,12 +11,12 @@
 
 /// The domain-separated digest of a recorded foreign domain and canonical text.
 pub(crate) fn Fn(
-	Profile:Profile::Enum,
+	Profile:Profile::IdentityProfile,
 
 	Domain:&[u8],
 
 	Canonical:&str,
-) -> Digest::Type {
+) -> Digest::IdentityDigest {
 	let mut Preimage = Vec::with_capacity(Domain.len() + 1 + Canonical.len());
 
 	Preimage.extend_from_slice(Domain);
@@ -25,7 +25,7 @@ pub(crate) fn Fn(
 
 	Preimage.extend_from_slice(Canonical.as_bytes());
 
-	Digest::Type::Fn(&Preimage)
+	Digest::IdentityDigest::Fn(&Preimage)
 }
 
 use super::super::{Digest, Profile};

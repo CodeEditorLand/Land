@@ -5,4 +5,4 @@ impl Coordinate {
 	pub fn Depth(&self) -> usize { self.Segments.len() }
 }
 
-use super::Struct as Coordinate;
+use super::CoordinateCoordinate as Coordinate;

@@ -1,6 +1,6 @@
 //! # Eliminate::Transform::Locate::Find::Struct_Finder::Visit: walk a statement for one read
 
-impl<'a, 'ast> Visit<'ast> for Struct<'a> {
+impl<'a, 'ast> Visit<'ast> for FindStruct_Finder<'a> {
 	fn visit_expr(&mut self, Node:&'ast Expr) {
 		match self.Found {
 			Some(_) => return,
@@ -477,7 +477,7 @@ impl<'a, 'ast> Visit<'ast> for Struct<'a> {
 	fn visit_item(&mut self, _Node:&'ast syn::Item) {}
 }
 
-impl<'a> Struct<'a> {
+impl<'a> FindStruct_Finder<'a> {
 	/// Visit a condition in evaluation order. A `let` pattern's own binding
 	/// shadows the rest of the chain, but its initialiser is still an outer
 	/// read. Returns true when the target became bound in the condition.
@@ -525,4 +525,4 @@ use crate::Transform::{
 	Analyze::{Count, Live},
 	Decide::Paren,
 };
-use super::{super::Struct as Located, Struct};
+use super::{super::LocateFind as Located, FindStruct_Finder};

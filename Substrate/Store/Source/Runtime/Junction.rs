@@ -36,7 +36,7 @@ pub mod Resolve;
 pub mod Verify;
 
 /// Resolve one need against the store.
-pub fn Fn(Store:&Path, Need:&Need<'_>) -> Result<Junction::Struct, String> {
+pub fn Fn(Store:&Path, Need:&Need<'_>) -> Result<Junction::JunctionJunction, String> {
 	// One need names one `Element/Kind` key: read that row directly instead of
 	// parsing the whole artefact table.
 	let Artefacts =
@@ -51,4 +51,4 @@ pub fn Fn(Store:&Path, Need:&Need<'_>) -> Result<Junction::Struct, String> {
 
 use std::path::Path;
 
-use crate::Runtime::Poll::Need::Struct as Need;
+use crate::Runtime::Poll::Need::PollNeed as Need;

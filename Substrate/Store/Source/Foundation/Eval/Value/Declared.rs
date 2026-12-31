@@ -14,17 +14,17 @@
 pub fn Fn(Store:&Path, Family:&str, ID:&str) -> Result<Option<String>, String> {
 	if let Some(One) = crate::Foundation::Family::All::Fn()
 		.into_iter()
-		.find(|Each| Each.Name == Family)
+		.find(|Each| Each.Name() == Family)
 	{
-		return match (One.Eval)(Store, ID)? {
+		return match (One.Hooks.Eval)(Store, ID)? {
 			Some(Text) => Ok(Some(Text)),
 
 			None => {
-				let mut Report = Hosted::Text::Builder::Struct::New();
+				let mut Report = Hosted::Text::Builder::TextBuilderRow::New();
 
 				Report.Text("eval: ");
 
-				Report.Text(&One.Name.to_lowercase());
+				Report.Text(&One.Name().to_lowercase());
 
 				Report.Text(" `");
 

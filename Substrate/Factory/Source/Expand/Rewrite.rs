@@ -20,7 +20,7 @@ pub(super) fn Fn(
 
 	Path:&str,
 
-	Provider:&dyn Provider::Trait,
+	Provider:&dyn Provider::ProviderProvider,
 ) -> Result<Stream, String> {
 	let Tokens:Vec<Pm_Tree> = Stream.into_iter().collect();
 
@@ -123,7 +123,7 @@ use Lexical::{
 		From_Group::Fn as From_Group,
 		To_Stream::Fn as To_Stream,
 	},
-	Pipeline::Table::Struct as Table,
+	Pipeline::Table::PipelineTable as Table,
 };
 
 use crate::Provider::Provider;

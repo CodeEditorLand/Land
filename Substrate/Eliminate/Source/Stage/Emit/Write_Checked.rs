@@ -12,10 +12,10 @@ pub fn Fn(
 
 	Text:&str,
 
-	Validate:TypeScript::Validator::Type,
+	Validate:TypeScript::Validator::TypeScriptValidator,
 
 	Producer:&str,
-) -> Result::Type<bool> {
+) -> Result::ContractResultType<bool> {
 	let Final = super::Form::Checked::Fn(At, Text, Validate, Producer)?;
 
 	super::Save::Fn(At, &Final)

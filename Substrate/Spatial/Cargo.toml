@@ -18,6 +18,10 @@ workspace = true
 name = "Spatial"
 path = "Source/Library.rs"
 
+[dependencies]
+# --- Workspace crates ---
+Carrier = { workspace = true }
+
 # Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]
 name = "Cell"
@@ -34,3 +38,7 @@ path = "Test/Query.rs"
 [[test]]
 name = "Reflow"
 path = "Test/Reflow.rs"
+
+[[test]]
+name = "Carrier"
+path = "Test/Carrier.rs"

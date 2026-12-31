@@ -77,15 +77,15 @@ fn Cancels_Pending_Operation_And_Replies_Once() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.submitted, 1);
+		assert_eq!(snapshot.submitted.Value(), 1);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
-		assert_eq!(snapshot.cancelled, 1);
+		assert_eq!(snapshot.cancelled.Value(), 1);
 
-		assert_eq!(snapshot.completed, 0);
+		assert_eq!(snapshot.completed.Value(), 0);
 
-		assert_eq!(snapshot.stale_completions, 0);
+		assert_eq!(snapshot.stale_completions.Value(), 0);
 
 		assert!(events.try_recv().is_err());
 
@@ -117,13 +117,13 @@ fn Cancel_After_Completion_Is_Stale() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.completed, 1);
+		assert_eq!(snapshot.completed.Value(), 1);
 
-		assert_eq!(snapshot.cancelled, 0);
+		assert_eq!(snapshot.cancelled.Value(), 0);
 
-		assert_eq!(snapshot.stale_completions, 0);
+		assert_eq!(snapshot.stale_completions.Value(), 0);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
 		drop(operations);
 
@@ -154,15 +154,15 @@ fn Times_Out_Pending_Operation() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.timed_out, 1);
+		assert_eq!(snapshot.timed_out.Value(), 1);
 
-		assert_eq!(snapshot.cancelled, 0);
+		assert_eq!(snapshot.cancelled.Value(), 0);
 
-		assert_eq!(snapshot.completed, 0);
+		assert_eq!(snapshot.completed.Value(), 0);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
-		assert_eq!(snapshot.stale_completions, 0);
+		assert_eq!(snapshot.stale_completions.Value(), 0);
 
 		// A zero timeout settles immediately without polling the future.
 		let immediate = operations
@@ -176,7 +176,7 @@ fn Times_Out_Pending_Operation() {
 
 		assert_eq!(next(&mut events).await, (immediate_key, Outcome::TimedOut));
 
-		assert_eq!(operations.metrics().timed_out, 2);
+		assert_eq!(operations.metrics().timed_out.Value(), 2);
 
 		drop(operations);
 
@@ -220,13 +220,13 @@ fn Timeout_Bounds_Retries_And_Backoff() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.timed_out, 1);
+		assert_eq!(snapshot.timed_out.Value(), 1);
 
-		assert_eq!(snapshot.retries, 1);
+		assert_eq!(snapshot.retries.Value(), 1);
 
-		assert_eq!(snapshot.failed, 0);
+		assert_eq!(snapshot.failed.Value(), 0);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
 		drop(operations);
 
@@ -295,13 +295,13 @@ fn Cancel_All_Settles_Every_Live_Operation() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.cancelled, 3);
+		assert_eq!(snapshot.cancelled.Value(), 3);
 
-		assert_eq!(snapshot.completed, 1);
+		assert_eq!(snapshot.completed.Value(), 1);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
-		assert_eq!(snapshot.submitted, 4);
+		assert_eq!(snapshot.submitted.Value(), 4);
 
 		drop(operations);
 
@@ -343,13 +343,13 @@ fn Dropping_Handle_Cancels_And_Cleans_Up() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.submitted, 1);
+		assert_eq!(snapshot.submitted.Value(), 1);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
-		assert_eq!(snapshot.cancelled, 1);
+		assert_eq!(snapshot.cancelled.Value(), 1);
 
-		assert_eq!(snapshot.stale_completions, 0);
+		assert_eq!(snapshot.stale_completions.Value(), 0);
 
 		// The only permit is free again: a waiting submit is admitted.
 		let after = tokio::time::timeout(
@@ -366,7 +366,7 @@ fn Dropping_Handle_Cancels_And_Cleans_Up() {
 
 		assert_eq!(next(&mut events).await, (after_key, Outcome::Completed(6)));
 
-		assert_eq!(operations.metrics().active, 0);
+		assert_eq!(operations.metrics().active.Value(), 0);
 
 		drop(operations);
 
@@ -433,17 +433,17 @@ fn Cancelled_Task_Drops_Future_And_Releases_Permit() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.submitted, 2);
+		assert_eq!(snapshot.submitted.Value(), 2);
 
-		assert_eq!(snapshot.cancelled, 1);
+		assert_eq!(snapshot.cancelled.Value(), 1);
 
-		assert_eq!(snapshot.completed, 1);
+		assert_eq!(snapshot.completed.Value(), 1);
 
-		assert_eq!(snapshot.rejected, 1);
+		assert_eq!(snapshot.rejected.Value(), 1);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
-		assert_eq!(snapshot.stale_completions, 0);
+		assert_eq!(snapshot.stale_completions.Value(), 0);
 
 		drop(operations);
 
@@ -471,13 +471,13 @@ fn Huge_Timeout_Is_Treated_As_No_Deadline() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.submitted, 1);
+		assert_eq!(snapshot.submitted.Value(), 1);
 
-		assert_eq!(snapshot.completed, 1);
+		assert_eq!(snapshot.completed.Value(), 1);
 
-		assert_eq!(snapshot.timed_out, 0);
+		assert_eq!(snapshot.timed_out.Value(), 0);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
 		drop(operations);
 

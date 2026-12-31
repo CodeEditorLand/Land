@@ -1,11 +1,11 @@
 //! # Syntactic::Rust::Fn: Fn
 
 /// Parse one Rust file.
-pub fn Fn(Text:&str) -> Result<Summary::Type::Struct, Fault> {
+pub fn Fn(Text:&str) -> Result<Summary::Type::SyntacticSummaryRow, Fault> {
 	let File = syn::parse_file(Text)
 		.map_err(|Each| Fault::Parse(format!("{Each}")))?;
 
-	let mut Items:Vec<Summary::Item::Struct> = Vec::new();
+	let mut Items:Vec<Summary::Item::SummaryItemRow> = Vec::new();
 
 	let mut Imports:Vec<String> = Vec::new();
 
@@ -73,13 +73,13 @@ pub fn Fn(Text:&str) -> Result<Summary::Type::Struct, Fault> {
 		}
 	}
 
-	Ok(Summary::Type::Struct::New("Rust", Items, Imports, Text.len()))
+	Ok(Summary::Type::New::Fn("Rust", Items, Imports, Text.len()))
 }
 
 use syn::{Item, UseTree};
 
 use crate::{
-	Fault::Enum as Fault,
+	Fault::SyntacticFaultEnum as Fault,
 	Rust::{Flatten::Fn as Flatten, Push::Fn as Push},
 	Summary,
 };

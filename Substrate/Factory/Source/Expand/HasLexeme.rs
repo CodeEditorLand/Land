@@ -42,4 +42,4 @@ pub(super) fn Fn(Stream:&Stream, Local:&BBTreeMap<String, Table>) -> bool {
 
 use bbtree::unsync::BBTreeMap;
 use proc_macro2::{TokenStream as Stream, TokenTree as Pm_Tree};
-use Lexical::Pipeline::Table::Struct as Table;
+use Lexical::Pipeline::Table::PipelineTable as Table;

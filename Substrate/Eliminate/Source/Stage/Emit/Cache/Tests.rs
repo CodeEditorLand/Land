@@ -93,7 +93,7 @@ fn Digest_Of(Byte:char) -> String { std::iter::repeat_n(Byte, 64).collect() }
 
 /// Every factor of the key changes the input digest; path spelling does not.
 #[test]
-fn Key_Changes_With_Input_Path_And_Producer() {
+fn Change_Key_With_Input_Path_And_Producer() {
 	let Root = Scratch("key");
 
 	let Context = Context_For(&Root);
@@ -151,7 +151,7 @@ fn Key_Changes_With_Input_Path_And_Producer() {
 /// Records round-trip through the shared manager in path order and ignore
 /// corrupt or invalid payloads.
 #[test]
-fn Manifest_Sorted_Round_Trip_And_Corruption() {
+fn Round_Trip_Sorted_Manifest_And_Recover_Corruption() {
 	let Root = Scratch("records");
 
 	let Context = Context_For(&Root);
@@ -242,7 +242,7 @@ fn Manifest_Sorted_Round_Trip_And_Corruption() {
 /// Record writes are atomic through the shared manager, leave no temp files
 /// behind, and a corrupt entry is a miss that is rewritten.
 #[test]
-fn Manifest_Write_Atomic_And_Tamper_Recovery() {
+fn Write_Manifest_Atomically_And_Recover_Tamper() {
 	let Root = Scratch("manifest");
 
 	let Context = Context_For(&Root);
@@ -307,7 +307,7 @@ fn Manifest_Write_Atomic_And_Tamper_Recovery() {
 /// A hit requires a matching input digest, matching output digest and an
 /// existing output file.
 #[test]
-fn Fresh_Requires_All_Three_Conditions() {
+fn Require_All_Three_Freshness_Conditions() {
 	let Key = Key { Path:"out/A.rs".to_string(), Input:Digest_Of('a') };
 
 	let Entry = Entry { Input:Digest_Of('a'), Output:Digest_Of('b'), Used:0 };
@@ -330,7 +330,7 @@ fn Fresh_Requires_All_Three_Conditions() {
 /// A hit skips the inliner and the write; a missing or tampered output, a
 /// changed input or a changed producer recomputes.
 #[test]
-fn Hit_Skips_Work_And_Changes_Recompute() {
+fn Skip_Work_On_Hit_And_Recompute_On_Change() {
 	let Root = Scratch("flow");
 
 	let Context = Context_For(&Root);
@@ -426,7 +426,7 @@ fn Hit_Skips_Work_And_Changes_Recompute() {
 /// A hit never runs the inliner: even input that `Form` would refuse is
 /// answered from the recorded entry and output digest.
 #[test]
-fn Hit_Skips_Inliner_Even_For_Unparseable_Input() {
+fn Skip_Inliner_On_Hit_Even_For_Unparseable_Input() {
 	let Root = Scratch("skip-inliner");
 
 	let Context = Context_For(&Root);
@@ -469,7 +469,7 @@ fn Hit_Skips_Inliner_Even_For_Unparseable_Input() {
 /// A corrupt entry or an unwritable cache directory falls back to the
 /// existing path and never fails the emit.
 #[test]
-fn Corrupt_Manifest_And_Unwritable_Cache_Fall_Back() {
+fn Fall_Back_On_Corrupt_Manifest_And_Unwritable_Cache() {
 	let Root = Scratch("fallback");
 
 	let Context = Context_For(&Root);
@@ -546,7 +546,7 @@ fn Corrupt_Manifest_And_Unwritable_Cache_Fall_Back() {
 /// Renaming or removing an output leaves the old row harmless; a new path
 /// gets its own sorted row and an existing output stays a hit.
 #[test]
-fn Path_Change_Gets_Own_Row_And_Removed_Output_Is_A_Miss() {
+fn Give_Path_Change_Its_Own_Row_And_Miss_Removed_Output() {
 	let Root = Scratch("paths");
 
 	let Context = Context_For(&Root);
@@ -630,7 +630,7 @@ fn Parity(Name:&str, File:&str, Input:&str) {
 /// Representative Rust, Markdown and passthrough outputs are byte-identical to
 /// the default path on both a miss and a hit.
 #[test]
-fn Parity_With_Default_Form_And_Save_For_Representative_Kinds() {
+fn Match_Default_Form_And_Save_Path() {
 	Parity(
 		"parity-rust",
 		"Out.rs",
@@ -657,7 +657,7 @@ fn Parity_With_Default_Form_And_Save_For_Representative_Kinds() {
 /// Hit, miss and repair counters move as expected and every path, including a
 /// repaired output, stays byte-identical to the uncached `Form` + `Save` path.
 #[test]
-fn Counters_Track_Hit_Miss_Repair_And_Parity() {
+fn Track_Hit_Miss_Repair_And_Parity_Counters() {
 	let Root = Scratch("counters");
 
 	let Context = Context_For(&Root);
@@ -750,7 +750,7 @@ fn Counters_Track_Hit_Miss_Repair_And_Parity() {
 /// least recently used row, never deletes its output file, and the evicted
 /// path simply misses and re-emits identical bytes.
 #[test]
-fn Evicts_By_Entries_And_Keeps_Recently_Used() {
+fn Evict_By_Entries_And_Keep_Recently_Used() {
 	let Root = Scratch("evict-entries");
 
 	let Context = Context_With(
@@ -826,7 +826,7 @@ fn Evicts_By_Entries_And_Keeps_Recently_Used() {
 /// The byte cap sums referenced output sizes, evicts oldest-used rows first and
 /// always keeps the row just recorded even when it alone exceeds the cap.
 #[test]
-fn Evicts_By_Bytes_But_Keeps_Newest_And_Outputs() {
+fn Evict_By_Bytes_Keeping_Newest_And_Outputs() {
 	let Root = Scratch("evict-bytes");
 
 	let Context = Context_With(
@@ -893,7 +893,7 @@ fn Evicts_By_Bytes_But_Keeps_Newest_And_Outputs() {
 /// Rows older than the age cap are evicted while recently used rows stay, and
 /// a retired TSV manifest is inert and never read.
 #[test]
-fn Evicts_By_Age_And_Prunes_Legacy_Rows() {
+fn Evict_By_Age_And_Prune_Legacy_Rows() {
 	let Root = Scratch("evict-age");
 
 	let Context = Context_With(
@@ -964,7 +964,7 @@ fn Evicts_By_Age_And_Prunes_Legacy_Rows() {
 /// Collection removes only stale manifest temp files: fresh temps are kept for
 /// their grace period and foreign files in the cache directory are untouched.
 #[test]
-fn Prunes_Stale_Temps_And_Leaves_Foreign_Files() {
+fn Prune_Stale_Temps_And_Leave_Foreign_Files() {
 	let Root = Scratch("temps");
 
 	let Context = Context_With(&Root, Uncapped());
@@ -1029,7 +1029,7 @@ fn Prunes_Stale_Temps_And_Leaves_Foreign_Files() {
 /// A fresh lock held by another build never blocks the atomic record or the
 /// output write; a stale lock is stolen by collection and removed.
 #[test]
-fn Lock_Contention_Skips_Recording_And_Stale_Lock_Is_Stolen() {
+fn Skip_Recording_On_Lock_Contention_And_Steal_Stale_Lock() {
 	let Root = Scratch("lock");
 
 	let Context = Context_With(
@@ -1098,7 +1098,7 @@ fn Lock_Contention_Skips_Recording_And_Stale_Lock_Is_Stolen() {
 /// Concurrent emits under entry eviction never lose or corrupt an output; the
 /// manifest stays bounded, well formed and free of temp/lock leftovers.
 #[test]
-fn Concurrent_Emits_Stay_Consistent_Under_Eviction() {
+fn Keep_Concurrent_Emits_Consistent_Under_Eviction() {
 	let Root = Scratch("concurrent");
 
 	let Context = Context_With(
@@ -1193,7 +1193,7 @@ fn Concurrent_Emits_Stay_Consistent_Under_Eviction() {
 /// A corrupt manager entry is a plain miss, never a repair, and the commit
 /// rewrites a valid entry.
 #[test]
-fn Corrupt_Manifest_Is_A_Miss_Not_A_Repair_And_Is_Rewritten() {
+fn Treat_Corrupt_Manifest_As_Miss_And_Rewrite() {
 	let Root = Scratch("corrupt-counters");
 
 	let Context = Context_For(&Root);
@@ -1241,7 +1241,7 @@ fn Corrupt_Manifest_Is_A_Miss_Not_A_Repair_And_Is_Rewritten() {
 /// The caller variant is part of the key, so checked and unchecked emits never
 /// share a record.
 #[test]
-fn Variant_Separates_Checked_And_Unchecked_Keys() {
+fn Separate_Checked_And_Unchecked_Keys_By_Variant() {
 	let Root = Scratch("variant-key");
 
 	let Context = Context_For(&Root);
@@ -1274,7 +1274,7 @@ fn Variant_Separates_Checked_And_Unchecked_Keys() {
 /// A checked caller records its final digest through `Commit` and then hits;
 /// another variant and another input both miss.
 #[test]
-fn Variant_Begin_Commit_Records_And_Hits() {
+fn Record_And_Hit_Through_Variant_Begin_Commit() {
 	let Root = Scratch("variant-decide");
 
 	let Context = Context_For(&Root);
@@ -1328,7 +1328,7 @@ fn Variant_Begin_Commit_Records_And_Hits() {
 
 /// A read-only hit never refreshes the entry timestamp; a write-path hit does.
 #[test]
-fn Read_Only_Hit_Does_Not_Refresh_Timestamp() {
+fn Keep_Timestamp_On_Read_Only_Hit() {
 	let Root = Scratch("variant-refresh");
 
 	let Context = Context_With(&Root, Uncapped());
@@ -1378,7 +1378,7 @@ fn Read_Only_Hit_Does_Not_Refresh_Timestamp() {
 /// Absent source trees contribute no material, so a workspace without them
 /// still keys emits instead of making every emit uncacheable.
 #[test]
-fn Absent_Source_Trees_Contribute_Empty_Material() {
+fn Contribute_Empty_Material_For_Absent_Source_Trees() {
 	let Root = Scratch("absent-trees");
 
 	assert_eq!(Source_Fingerprint(&Root).expect("absent trees succeed"), "");
@@ -1398,7 +1398,7 @@ fn Absent_Source_Trees_Contribute_Empty_Material() {
 /// Present source trees are digested deterministically while absent sibling
 /// trees stay empty, so fully present trees keep a stable key.
 #[test]
-fn Present_Source_Trees_Digest_And_Absent_Siblings_Stay_Empty() {
+fn Digest_Present_Source_Trees_And_Keep_Absent_Siblings_Empty() {
 	let Root = Scratch("present-trees");
 
 	let Source = Root
@@ -1438,7 +1438,7 @@ fn Present_Source_Trees_Digest_And_Absent_Siblings_Stay_Empty() {
 /// A present source path that is not a directory cannot be collected, so the
 /// fingerprint errors instead of keying on a partial tree.
 #[test]
-fn Present_Non_Directory_Source_Tree_Errors() {
+fn Refuse_Non_Directory_Source_Tree() {
 	let Root = Scratch("blocked-tree");
 
 	std::fs::create_dir_all(Root.join("Substrate").join("Eliminate"))
@@ -1460,3 +1460,27 @@ fn Present_Non_Directory_Source_Tree_Errors() {
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
+
+/// Contract law rows: bounded cache capacity, decision additivity and closed
+/// status family.
+#[test]
+fn Emit_Held_Law_Rows_For_Cache_Capacity_And_Counter_Additivity() {
+	let Root = Scratch("contract-laws");
+
+	let Context = Context_With(&Root, Limits { Max_Entries:2, ..Uncapped() });
+
+	for Index in 0..4 {
+		let _ = Emit(&Context, &Root, &format!("out/{Index}.json"), &format!("{{\"Index\":{Index}}}"));
+	}
+
+	let Snapshot = Context.Counters.Snapshot().expect("snapshot");
+
+	let mut Rows = Carrier::Contract_Law_Rows();
+
+	Rows.push(Carrier::Verify_Bounded_Capacity(Read(&Context.Dir).len(), Context.Limits.Max_Entries, "cache retains at most its entry cap"));
+
+	Rows.push(Carrier::Verify_Measurement_Additivity(Snapshot.Hits + Snapshot.Misses + Snapshot.Repairs, 4u64, "cache decisions sum to emits"));
+
+	assert!(Carrier::Assert_Held_Laws(&Rows).Validate().is_ok());
+}
+

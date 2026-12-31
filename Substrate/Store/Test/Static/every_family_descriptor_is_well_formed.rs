@@ -20,24 +20,27 @@ fn Fn() {
 	let mut Seen = bbtree::unsync::BBTreeSet::new();
 
 	for One in Families {
-		assert!(!One.Name.is_empty(), "family name");
+		let Name = One.Name();
 
-		assert!(!One.Title.is_empty(), "{} title", One.Name);
+		assert!(!Name.is_empty(), "family name");
 
-		assert!(!One.Field.is_empty(), "{} fields", One.Name);
+		assert!(!One.Title().is_empty(), "{Name} title");
+
+		assert!(!One.Field().is_empty(), "{Name} fields");
 
 		assert!(
-			One.Check.ends_with("_Consistent"),
-			"{} check `{}`",
-			One.Name,
-			One.Check
+			One.Check().ends_with("_Consistent"),
+			"{Name} check `{}`",
+			One.Check()
 		);
 
-		assert!(Seen.insert(One.Name), "duplicate family `{}`", One.Name);
+		assert!(Seen.insert(Name.clone()), "duplicate family `{Name}`");
 
-		assert!((One.Count)(&Store).is_ok(), "{} count", One.Name);
+		assert!((One.Hooks.Count)(&Store).is_ok(), "{Name} count");
 
-		assert!((One.IDs)(&Store).is_ok(), "{} ids", One.Name);
+		assert!((One.Hooks.IDs)(&Store).is_ok(), "{Name} ids");
+
+		assert!(One.TypeDescriptor().Validate().is_ok(), "{Name} descriptor");
 	}
 }
 

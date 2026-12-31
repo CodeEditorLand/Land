@@ -1,7 +1,7 @@
 //! # Spatial::Test::Query::Support::KeyedItem
 
 #[derive(Debug)]
-pub struct Struct {
+pub struct SupportKeyedItem {
 	pub Key:String,
 
 	pub Value:String,
@@ -30,7 +30,7 @@ use crate::Support::{
 	IDs::Fn as IDs,
 	Keyed::Fn as Keyed,
 	Link::Fn as Link,
-	LinkItem::Struct as Link_Item,
-	PathItem::Struct as Path_Item,
+	LinkItem::SupportLinkItem as Link_Item,
+	PathItem::SupportPathItem as Path_Item,
 	Row::Fn as Row,
 };

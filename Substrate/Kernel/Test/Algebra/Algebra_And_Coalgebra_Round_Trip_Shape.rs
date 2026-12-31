@@ -15,4 +15,4 @@ fn Fn() {
 
 use Kernel::{Algebra::Algebra, Coalgebra::Coalgebra};
 
-use crate::Support::Algebra::{Arity::Struct as Arity, Count::Struct as Count};
+use crate::Support::Algebra::{Arity::AlgebraArity as Arity, Count::AlgebraCount as Count};

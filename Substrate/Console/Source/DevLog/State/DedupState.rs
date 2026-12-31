@@ -1,7 +1,7 @@
 //! # DevLog::State::DedupState: rolling dedup state for consecutive lines
 
 /// Rolling dedup state for consecutive identical lines.
-pub struct Struct {
+pub struct StateDedupState {
 	/// The key (tag and message) of the last printed line.
 	pub LastKey:String,
 

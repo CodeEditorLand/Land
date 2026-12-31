@@ -22,6 +22,7 @@ path = "Source/Library.rs"
 
 [dependencies]
 # --- Workspace crates ---
+Carrier = { workspace = true }
 Evidential = { workspace = true }
 Hosted = { workspace = true }
 Lexeme = { workspace = true }
@@ -33,3 +34,7 @@ serde_json = { workspace = true }
 
 [dev-dependencies]
 TestSupport = { workspace = true }
+
+[[test]]
+name = "Carrier"
+path = "Test/Carrier.rs"

@@ -8,9 +8,9 @@
 //!
 //! - Reads the stored namespace; does not parse it.
 
-impl Type {
+impl DomainNameType {
 	/// The domain string itself.
 	pub fn Text(&self) -> &str { &self.0 }
 }
 
-use super::Type;
+use super::DomainNameType;

@@ -1,7 +1,7 @@
 //! # Eliminate::Transform::Test::Support::AssertUnchanged: Assert the inliner reports no change for `Input`.
 
 pub fn Fn(Input:&str) {
-	let ResolvedOptions = Options::Struct::Default();
+	let ResolvedOptions = Options::New::Fn();
 
 	let Result = crate::Transform::Apply::Run::Fn(Input, &ResolvedOptions)
 		.expect("transform");

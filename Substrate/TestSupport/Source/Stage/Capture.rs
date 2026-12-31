@@ -9,6 +9,8 @@
 //! - `Clear::Fn()`: empties the capture list.
 //! - `Last::Fn(<Stage>) -> Record`: clones the most recent captured record whose
 //!   `Stage` matches, panicking when absent.
+//! - `Rows::Fn() -> Vec<RecordRow>`: projects every captured record into its
+//!   canonical `Carrier::Container<Hosted::Stage::StageRecordKind>` row.
 //!
 //! ## Limits
 //!
@@ -26,6 +28,15 @@ pub mod Guard;
 
 #[path = "Capture/Last.rs"]
 pub mod Last;
+
+#[path = "Capture/Rows.rs"]
+pub mod Rows;
+
+/// Canonical Container Kind for one captured stage record row.
+pub type RecordKind = Hosted::Stage::StageRecordKind;
+
+/// Canonical Container row for one captured stage record.
+pub type RecordRow = Hosted::Stage::StageRecordContainer;
 
 static CAPTURED:Mutex<Vec<Record>> = Mutex::new(Vec::new());
 

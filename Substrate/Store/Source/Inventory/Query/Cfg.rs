@@ -15,9 +15,9 @@
 /// The cfg lines for one capture.
 #[salsa::tracked]
 pub fn Fn(
-	Database:&dyn super::Database::Trait::Trait,
+	Database:&dyn super::Database::Trait::QueryDatabase,
 
-	Input:super::Table::Struct,
+	Input:super::Table::QueryTable,
 ) -> String {
 	crate::Build::Emit::Cfg_Flags_From::Fn(
 		&Input.Rails(Database),

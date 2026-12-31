@@ -4,8 +4,8 @@
 //!
 //! - `Drop` removes the fixture directory tree.
 
-impl Drop for Struct {
+impl Drop for SharedFixture {
 	fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.Root); }
 }
 
-use super::Struct;
+use super::SharedFixture;

@@ -2,7 +2,7 @@
 
 /// Canonical text for a sorted graph.
 pub(in crate::Graph) fn Fn(Nodes:&[Node], Connections:&[Connection]) -> String {
-	let mut Text = Hosted::Text::Builder::Struct::New();
+	let mut Text = Hosted::Text::Builder::TextBuilderRow::New();
 
 	for Node in Nodes {
 		Text.Line(&format!("node	{}", Node.Key()));
@@ -17,6 +17,6 @@ pub(in crate::Graph) fn Fn(Nodes:&[Node], Connections:&[Connection]) -> String {
 
 use crate::Graph::{
 	Fold::Canonical::Fn as Canonical,
-	Structure::Connection::Struct as Connection,
-	Vocabulary::Node::Enum as Node,
+	Structure::Connection::StructureConnection as Connection,
+	Vocabulary::Node::VocabularyNode as Node,
 };

@@ -3,30 +3,26 @@
 #[test]
 fn Fn() {
 	let Items = vec![
-		Summary::Item::Struct {
-			Kind:String::from("struct"),
-
-			Name:String::from("Beta"),
-		},
-		Summary::Item::Struct {
-			Kind:String::from("fn"),
-
-			Name:String::from("Epsilon"),
-		},
+		Summary::Item::New(String::from("struct"), String::from("Beta")),
+		Summary::Item::New(String::from("fn"), String::from("Epsilon")),
 	];
 
 	let Imports = vec![String::from("std::fmt"), String::from("crate::a")];
 
 	let One =
-		Summary::Type::Struct::New("Rust", Items.clone(), Imports.clone(), 42);
+		Summary::Type::New::Fn("Rust", Items.clone(), Imports.clone(), 42);
 
-	assert_eq!(One.Language, "Rust");
+	assert_eq!(One.Body.Language, "Rust");
 
-	assert_eq!(One.Items, Items);
+	assert_eq!(One.Body.Items, Items);
 
-	assert_eq!(One.Imports, Imports);
+	assert_eq!(One.Body.Imports, Imports);
 
-	assert_eq!(One.Bytes, 42);
+	assert_eq!(One.Body.Bytes, 42);
+
+	assert_eq!(One.Origin.Generator, "Syntactic::Summary");
+
+	assert!(One.Validate().is_ok());
 }
 
 use Syntactic::Summary;

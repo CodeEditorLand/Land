@@ -9,7 +9,7 @@
 //!
 //! - Clones the activation.
 
-impl super::Struct {
+impl super::ActivationInvocation {
 	/// The next invocation attempt, saturating at the maximum attempt.
 	pub fn Next(&self) -> Self {
 		Self {

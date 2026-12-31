@@ -35,10 +35,10 @@ pub fn Fn(Value:&[Piece], Shape:&Declaration) -> Vec<Piece> {
 }
 
 use crate::{
-	Declare::{Block::Declaration::Struct as Declaration, Folder::Hole},
+	Declare::{Block::Declaration::BlockDeclaration as Declaration, Folder::Hole},
 	Lexeme::Piece::{
-		Enum as Piece,
+		LexemePiece as Piece,
 		Text::Normalize::Fn as Normalize,
-		Token::Kind::Enum as Kind,
+		Token::Kind::TokenKindEnum as Kind,
 	},
 };

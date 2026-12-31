@@ -6,20 +6,20 @@
 //!   `Unverified`, `Degraded`, `Equivalent` and `Exact`; a route satisfies a
 //!   requirement only when its fidelity is at least that requirement.
 //! - `Plan::resolve` MUST pick the first declared candidate that is available,
-//!   meets the surface and policy fidelity, and whose contract permits its
+//!   meets the endpoint and policy fidelity, and whose contract permits its
 //!   effect. A `Request` MUST never select `DiscardAck`; discard is permitted
-//!   only for `Notification` or `Event` surfaces when the policy allows it.
-//! - A missing surface or an exhausted candidate list MUST return a structured
+//!   only for `Notification` or `Event` endpoints when the policy allows it.
+//! - A missing endpoint or an exhausted candidate list MUST return a structured
 //!   `Decision` gap, never panic and never silently choose an unavailable or
 //!   semantically incompatible route.
 //! - A candidate declared `Fidelity::Incompatible` MUST NEVER be selected, even
-//!   when a surface or custom policy asks for `Incompatible`: it is counted as
-//!   a gap, and `PlanReport::gap_surfaces` lists every gap surface.
+//!   when an endpoint or custom policy asks for `Incompatible`: it is counted as
+//!   a gap, and `PlanReport::gap_endpoints` lists every gap endpoint.
 //! - `Router` MUST skip candidates whose circuit is open after repeated
 //!   failures, record outcomes in a bounded `Ledger`, and never grow health or
-//!   ledger memory with unique surface names.
+//!   ledger memory with unique endpoint names.
 //! - `ObservationReport` MUST count delivered, degraded, failed and gap
-//!   observations and retain at most the ledger capacity's newest surfaces.
+//!   observations and retain at most the ledger capacity's newest endpoints.
 //!
 //! ## Limits
 //!
@@ -54,10 +54,10 @@ mod Candidate_Impl;
 
 pub use Candidate_Impl::Candidate;
 
-#[path = "Routing/Surface.rs"]
-mod Surface_Impl;
+#[path = "Routing/Endpoint.rs"]
+mod Endpoint_Impl;
 
-pub use Surface_Impl::Surface;
+pub use Endpoint_Impl::Endpoint;
 
 #[path = "Routing/Policy.rs"]
 mod Policy_Impl;
@@ -89,10 +89,10 @@ mod Observation_Impl;
 
 pub use Observation_Impl::Observation;
 
-#[path = "Routing/SurfaceStats.rs"]
-mod SurfaceStats_Impl;
+#[path = "Routing/EndpointStats.rs"]
+mod EndpointStats_Impl;
 
-pub use SurfaceStats_Impl::SurfaceStats;
+pub use EndpointStats_Impl::EndpointStats;
 
 #[path = "Routing/ObservationReport.rs"]
 mod ObservationReport_Impl;

@@ -9,6 +9,6 @@
 //! - One accessor only.
 
 /// One row linking to a target row by id.
-pub trait Trait {
+pub trait RowLink_Row {
 	fn Target(&self) -> &str;
 }

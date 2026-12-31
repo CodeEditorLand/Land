@@ -84,10 +84,11 @@ style_edition = "2024"
 # - Target/ - cargo build output.
 # - Dependency/ - vendored upstream code, never reformat.
 ignore = [
-	# Vendored
+	# <generated:rustfmt-ignore>
+	# Vendored upstream code
 	"Dependency/",
 
-	# Cargo build output (workspace + per-Element + per-Documentation)
+	# Cargo build output
 	"Target/",
 	"target/",
 	"**/Target/",
@@ -97,20 +98,18 @@ ignore = [
 	"**/deps/",
 	"**/tauri-codegen-assets/",
 
-	# Rustdoc + cargo-doc output (per-Element variants too). Only these
-	# subdirectories: Documentation/Rust/README.md and the hand-written prose
-	# beside them are formatted like any other source file.
+	# Rustdoc + cargo-doc output
 	"**/Documentation/Rust/doc/",
 	"**/Documentation/Rust/debug/",
 	"**/Documentation/Rust/release/",
 
-	# Project-internal generated output. Maintain writes these projections
-	# in-tree; proto build scripts emit their bindings into OUT_DIR instead.
-	"Element/Mountain/Configuration/Source/IPC/Generated",
+	# Project-internal codegen output
 	"**/Generated/",
 	"**/.generated/",
 	"**/gen/",
+	"Element/Mountain/Configuration/Source/IPC/Generated",
 
-	# SideCar's vendored Node distribution per platform/version.
+	# Frozen and vendored trees
 	"**/SideCar/*/NODE/",
+	# </generated:rustfmt-ignore>
 ]

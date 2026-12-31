@@ -20,6 +20,7 @@ path = "Source/Library.rs"
 
 [dependencies]
 # --- Workspace crates ---
+Carrier = { workspace = true }
 Evidential = { workspace = true }
 Kernel = { workspace = true }
 
@@ -62,3 +63,7 @@ path = "Test/Round.rs"
 [[test]]
 name = "Version"
 path = "Test/Version.rs"
+
+[[test]]
+name = "Carrier"
+path = "Test/Carrier.rs"

@@ -19,7 +19,7 @@ pub fn Fn(
 
 	Comments:&[(usize, usize)],
 
-	Entries:&mut [Entry::Struct],
+	Entries:&mut [Entry::KeysEntryRow],
 ) {
 	let Count = Entries.len();
 

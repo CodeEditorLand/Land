@@ -9,7 +9,7 @@ macro_rules! Table_Expanded {
 	( $( ( $Emit:ident, $Family:ident $(:: $Family_Sub:ident)*, $Render:ident $(:: $Render_Sub:ident)*, $File:literal ) ),* $(,)? ) => {
 		$( Emit_Registry!($Emit, $Family $(:: $Family_Sub)*, $Render $(:: $Render_Sub)*, $File); )*
 
-		pub fn Expanded_Registries() -> Vec<(&'static str, $crate::Registry::Contract::Registry_Render::Type)> {
+		pub fn Expanded_Registries() -> Vec<(&'static str, $crate::Registry::Contract::Registry_Render::ContractRegistry_Render)> {
 			vec![ $( (
 				$File,
 

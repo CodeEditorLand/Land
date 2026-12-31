@@ -38,6 +38,7 @@ default = []
 
 [dependencies]
 # --- Workspace crates ---
+Carrier = { workspace = true }
 Composite = { workspace = true }
 Compositional = { workspace = true }
 Console = { workspace = true }
@@ -97,6 +98,10 @@ path = "Test/Commitlog.rs"
 [[test]]
 name = "Concept"
 path = "Test/Concept.rs"
+
+[[test]]
+name = "Container"
+path = "Test/Container.rs"
 
 [[test]]
 name = "Derived"

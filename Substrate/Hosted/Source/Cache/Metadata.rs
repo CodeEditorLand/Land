@@ -55,7 +55,7 @@ pub struct Last {
 
 /// One persisted cache summary: sizes, collection count and last removals.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
-pub struct Struct {
+pub struct CacheMetadata {
 	pub Schema:String,
 
 	pub Label:String,
@@ -99,7 +99,7 @@ pub struct Struct {
 	pub Last_Objects_Removed:u64,
 }
 
-impl Struct {
+impl CacheMetadata {
 	/// Render the record deterministically: schema line then `key\tvalue` rows.
 	pub fn Encode(&self) -> String {
 		let mut Text = String::from(Schema);
@@ -141,14 +141,14 @@ impl Struct {
 	}
 
 	/// Parse one record; any unknown, duplicate or malformed row is `None`.
-	pub fn Decode(Text:&str) -> Option<Struct> {
+	pub fn Decode(Text:&str) -> Option<CacheMetadata> {
 		let mut Lines = Text.lines();
 
 		if Lines.next()? != Schema {
 			return None;
 		}
 
-		let mut Out = Struct { Schema:Schema.to_string(), ..Struct::default() };
+		let mut Out = CacheMetadata { Schema:Schema.to_string(), ..Self::default() };
 
 		let mut Seen:BBTreeSet<&str> = BBTreeSet::new();
 
@@ -245,14 +245,14 @@ impl Struct {
 pub fn Path(Root:&Path) -> PathBuf { Root.join(File) }
 
 /// Read the persisted summary; missing or corrupt is `None`.
-pub fn Read(Root:&Path) -> Option<Struct> {
+pub fn Read(Root:&Path) -> Option<CacheMetadata> {
 	let Text = crate::Scan::File::Text(&Path(Root)).ok()?;
 
-	Struct::Decode(&Text)
+	CacheMetadata::Decode(&Text)
 }
 
 /// Atomically write the summary; best effort.
-pub fn Write(Root:&Path, Value:&Struct) -> bool {
+pub fn Write(Root:&Path, Value:&CacheMetadata) -> bool {
 	crate::File::WriteAtomicBytes::Fn(&Path(Root), Value.Encode().as_bytes())
 		.is_ok()
 }
@@ -263,7 +263,7 @@ pub fn Record(Root:&Path, Label:&str, Last:&Last) -> bool {
 
 	let Usage = super::Usage::Scan(Root);
 
-	let Value = Struct {
+	let Value = CacheMetadata {
 		Schema:Schema.to_string(),
 
 		Label:Label.to_string(),
@@ -316,10 +316,10 @@ pub fn Record(Root:&Path, Label:&str, Last:&Last) -> bool {
 
 #[cfg(test)]
 mod Tests {
-	use super::{Path, Read, Schema, Struct, Write};
+	use super::{Path, Read, Schema, CacheMetadata, Write};
 
 	#[test]
-	fn reads_large_metadata_and_refuses_invalid_utf8() {
+	fn Round_Trip_Metadata_And_Report_Absence_For_Invalid_UTF8() {
 		let Root = std::env::temp_dir().join(format!(
 			"land-hosted-cache-metadata-{}",
 			std::process::id()
@@ -329,7 +329,7 @@ mod Tests {
 
 		std::fs::create_dir_all(&Root).expect("temp root");
 
-		let Value = Struct {
+		let Value = CacheMetadata {
 			Schema:Schema.to_string(),
 
 			Label:"x".repeat(200_000),
@@ -341,9 +341,9 @@ mod Tests {
 
 		let Read_Back = Read(&Root).expect("read metadata");
 
-		assert_eq!(Read_Back.Schema, Schema);
+		assert_eq!(Read_Back.Schema, Value.Schema);
 
-		assert_eq!(Read_Back.Label.len(), 200_000);
+		assert_eq!(Read_Back.Label, Value.Label);
 
 		std::fs::write(Path(&Root), [0xffu8, b'\n']).expect("write invalid");
 
@@ -352,3 +352,4 @@ mod Tests {
 		let _ = std::fs::remove_dir_all(&Root);
 	}
 }
+

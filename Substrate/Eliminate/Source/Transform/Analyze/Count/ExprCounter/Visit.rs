@@ -1,6 +1,6 @@
 //! # Eliminate::Transform::Analyze::Count::ExprCounter::Visit: the identifier-counting walk
 
-impl<'ast> Visit<'ast> for Struct<'ast> {
+impl<'ast> Visit<'ast> for CountExprCounter<'ast> {
 	fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
 		match Node.path.get_ident() {
 			Some(Identifier) => {
@@ -224,7 +224,7 @@ impl<'ast> Visit<'ast> for Struct<'ast> {
 	}
 }
 
-impl<'ast> Struct<'ast> {
+impl<'ast> CountExprCounter<'ast> {
 	/// Visit a condition in evaluation order. A `let` pattern's own binding
 	/// shadows the rest of the chain, but its initialiser is still an outer
 	/// read. Returns true when the target became bound in the condition.
@@ -264,4 +264,4 @@ use syn::{
 	visit::{self, Visit},
 };
 
-use super::Struct;
+use super::CountExprCounter;

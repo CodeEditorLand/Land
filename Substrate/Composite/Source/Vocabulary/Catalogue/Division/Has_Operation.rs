@@ -7,4 +7,4 @@ impl Division {
 	}
 }
 
-use super::Enum as Division;
+use super::CatalogueDivision as Division;

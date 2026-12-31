@@ -192,7 +192,7 @@ impl Child {
 			let Watcher_Finished = Arc::clone(&Finished);
 
 			let Task = crate::Execution::Spawn::Owned(
-				crate::Execution::Lane::Enum::Background,
+				crate::Execution::Lane::ExecutionLane::Background,
 				async move {
 					Watch(
 						Watcher_PID,
@@ -499,7 +499,7 @@ impl Child {
 			)?;
 
 			let Task = crate::Execution::Spawn::Owned(
-				crate::Execution::Lane::Enum::Background,
+				crate::Execution::Lane::ExecutionLane::Background,
 				async move {
 					Run::Read_All(Reader, Mode, Limit, Capture).await;
 				},
@@ -525,7 +525,7 @@ impl Child {
 			)?;
 
 			let Task = crate::Execution::Spawn::Owned(
-				crate::Execution::Lane::Enum::Background,
+				crate::Execution::Lane::ExecutionLane::Background,
 				async move {
 					Run::Read_All(Reader, Mode, Limit, Capture).await;
 				},
@@ -662,12 +662,12 @@ impl Drop for Child {
 					// swallow-policy: justified: detached reaping task spawn is
 					// best-effort during teardown
 					let _ = crate::Execution::Spawn::Owned(
-						crate::Execution::Lane::Enum::Background,
+						crate::Execution::Lane::ExecutionLane::Background,
 						async move {
 							// swallow-policy: justified: blocking reap spawn is
 							// best-effort inside the detached teardown task
 							let _ = crate::Execution::Spawn::Blocking(
-								crate::Execution::Lane::Enum::Background,
+								crate::Execution::Lane::ExecutionLane::Background,
 								move || {
 									let mut Process = Process;
 

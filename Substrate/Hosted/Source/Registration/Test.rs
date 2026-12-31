@@ -166,3 +166,21 @@ use super::{
 	Key_Kind::Key_Kind,
 	Refusal_Kind::Refusal_Kind,
 };
+
+/// Contract law rows: closed key-kind family, replace-by-key ownership and
+/// absence of an unknown registration.
+#[test]
+fn Emit_Held_Law_Rows_For_Key_Kind_Family_Ownership_And_Absence() {
+	let Table = Broker::New();
+
+	let mut Rows = Carrier::Contract_Law_Rows();
+
+	Rows.push(Carrier::Verify_Closed_Family(&[Key_Kind::Handle, Key_Kind::Identifier, Key_Kind::Selector], |Each| Each.As_Str(), Key_Kind::From_Str, "registration key kind family"));
+
+	Rows.push(Carrier::Verify_Replace_By_Key("webview/view:tree", String::from("cocoon-main"), String::from("cocoon-main"), |Key, Value:String| { let (Family, Name) = Key.split_once('/').expect("family/key"); Table.Replace(Family, Identifier(Name), &Value).expect("replace"); }, |Key| { let (Family, Name) = Key.split_once('/').expect("family/key"); Table.Get(Family, &Identifier(Name)).map(|Each| Each.Owner) }, || Table.Len(), "registration replaces a key without growing"));
+
+	Rows.push(Carrier::Verify_Absence(Table.Get("webview", &Identifier("missing")), "unknown registration is absent"));
+
+	assert!(Carrier::Assert_Held_Laws(&Rows).Validate().is_ok());
+}
+

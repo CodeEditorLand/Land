@@ -2,21 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Drain() -> Vec<Record::Entry::Struct>` MUST empty the ring and return its
-//!   entries, oldest first.
+//! - `Fn(&mut Ring::Struct) -> Vec<Record::Entry::Struct>` MUST empty the ring
+//!   and return its entries, oldest first.
 //!
 //! ## Limits
 //!
 //! - Returns owned entries; the ring keeps its capacity and drop count.
 
-impl super::Struct {
-	/// Drain every retained entry, oldest first.
-	pub fn Drain(&mut self) -> Vec<crate::Record::Entry::Struct> {
-		{
-			let Eliminated:Vec<crate::Record::Entry::Struct> =
-				self.Entries.drain(..).collect();
-
-			Eliminated
-		}
-	}
+/// Drain every retained entry, oldest first.
+pub fn Fn(Ring:&mut super::CaptureRing) -> Vec<crate::Record::Entry::Struct> {
+	Ring.Body.Entries.drain(..).collect()
 }

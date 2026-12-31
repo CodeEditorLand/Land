@@ -9,15 +9,15 @@
 //!
 //! - Stops at the first record refusal.
 
-impl Struct {
+impl ReportManifest {
 	/// Check every record in the manifest.
 	pub fn Check(&self) -> Result<(), String> {
 		for Record in &self.Entries {
-			Record.Check()?;
+			super::super::Record::Check::Fn(Record)?;
 		}
 
 		Ok(())
 	}
 }
 
-use super::Struct;
+use super::ReportManifest;

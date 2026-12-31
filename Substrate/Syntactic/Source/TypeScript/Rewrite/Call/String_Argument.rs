@@ -27,4 +27,4 @@ pub fn Fn(
 	)
 }
 
-use crate::TypeScript::{Emit, Rewrite::Fault::Enum as Fault};
+use crate::TypeScript::{Emit, Rewrite::Fault::RewriteFaultEnum as Fault};

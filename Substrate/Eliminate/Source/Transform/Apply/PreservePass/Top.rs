@@ -8,7 +8,7 @@
 pub(super) fn Fn(
 	Working:&str,
 
-	Options:&Options::Struct,
+	Options:&Options::ContractOptionsRow,
 
 	AST:&syn::File,
 ) -> Option<String> {
@@ -23,7 +23,7 @@ pub(super) fn Fn(
 			_ => continue,
 		}
 
-		match !Options.InlineComments && !Const.attrs.is_empty() {
+	match !Options.Body.InlineComments && !Const.attrs.is_empty() {
 			true => continue,
 
 			false => {},
@@ -49,7 +49,7 @@ pub(super) fn Fn(
 			_ => continue,
 		}
 
-		match Safe::Fn::Fn(&Const.expr, Options.MaxSize) {
+	match Safe::Fn::Fn(&Const.expr, Options.Body.MaxSize) {
 			true => {},
 
 			false => continue,
@@ -63,7 +63,7 @@ pub(super) fn Fn(
 
 		match Leading {
 			Some(_) => {
-				match Options.InlineComments {
+	match Options.Body.InlineComments {
 					true => {},
 
 					false => continue,
@@ -74,7 +74,7 @@ pub(super) fn Fn(
 		}
 
 		let mut Locator =
-			Locator::Struct { Name:&Name, Init:&Const.expr, Found:None };
+			Locator::PreservePassLocator { Name:&Name, Init:&Const.expr, Found:None };
 
 		Locator.visit_file(AST);
 
@@ -86,7 +86,7 @@ pub(super) fn Fn(
 			&Name,
 			&Found,
 			Leading,
-			Options.InlineComments,
+			Options.Body.InlineComments,
 		) {
 			Some(Next) => return Some(Next),
 

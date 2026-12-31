@@ -24,27 +24,27 @@ impl Beta { fn Zeta(&self) {} }
 	)
 	.expect("parses");
 
-	assert_eq!(Summary.Language, "Rust");
+	assert_eq!(Summary.Body.Language, "Rust");
 
-	assert_eq!(Summary.Count("mod"), 1);
+	assert_eq!(Syntactic::Summary::Type::Count::Fn(&Summary, "mod"), 1);
 
-	assert_eq!(Summary.Count("struct"), 1);
+	assert_eq!(Syntactic::Summary::Type::Count::Fn(&Summary, "struct"), 1);
 
-	assert_eq!(Summary.Count("enum"), 1);
+	assert_eq!(Syntactic::Summary::Type::Count::Fn(&Summary, "enum"), 1);
 
-	assert_eq!(Summary.Count("trait"), 1);
+	assert_eq!(Syntactic::Summary::Type::Count::Fn(&Summary, "trait"), 1);
 
 	// Only top-level functions: a method inside `impl` is not a file-level
 	// item.
-	assert_eq!(Summary.Count("fn"), 1);
+	assert_eq!(Syntactic::Summary::Type::Count::Fn(&Summary, "fn"), 1);
 
-	assert_eq!(Summary.Count("impl"), 1);
+	assert_eq!(Syntactic::Summary::Type::Count::Fn(&Summary, "impl"), 1);
 
-	assert!(Summary.Imports.contains(&String::from("std::fmt")));
+	assert!(Summary.Body.Imports.contains(&String::from("std::fmt")));
 
-	assert!(Summary.Imports.contains(&String::from("crate::a")));
+	assert!(Summary.Body.Imports.contains(&String::from("crate::a")));
 
-	assert!(Summary.Imports.contains(&String::from("crate::b::c")));
+	assert!(Summary.Body.Imports.contains(&String::from("crate::b::c")));
 }
 
 use std::path::Path;

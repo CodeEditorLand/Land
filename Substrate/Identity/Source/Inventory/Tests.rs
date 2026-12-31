@@ -220,8 +220,8 @@ fn Revision_Change_Changes_Snapshot_And_Keeps_Revision_Watches() {
 		crate::Snapshot::Read::Fn(&Before).expect("snapshot before");
 
 	let Digest_Before = crate::Snapshot::Digest::Fn(
-		crate::Schema::Type::Current,
-		crate::Profile::Enum::Declared,
+		crate::Schema::IdentitySchema::Current,
+		crate::Profile::IdentityProfile::Declared,
 		&Snapshot_Before,
 	);
 
@@ -270,8 +270,8 @@ fn Revision_Change_Changes_Snapshot_And_Keeps_Revision_Watches() {
 		crate::Snapshot::Read::Fn(&After).expect("snapshot after");
 
 	let Digest_After = crate::Snapshot::Digest::Fn(
-		crate::Schema::Type::Current,
-		crate::Profile::Enum::Declared,
+		crate::Schema::IdentitySchema::Current,
+		crate::Profile::IdentityProfile::Declared,
 		&Snapshot_After,
 	);
 
@@ -592,8 +592,8 @@ fn Unrelated_Package_Commit_Leaves_Revision_Digest_Stable() {
 		crate::Snapshot::Read::Fn(&Before).expect("snapshot before");
 
 	let Digest_Before = crate::Snapshot::Digest::Fn(
-		crate::Schema::Type::Current,
-		crate::Profile::Enum::Declared,
+		crate::Schema::IdentitySchema::Current,
+		crate::Profile::IdentityProfile::Declared,
 		&Snapshot_Before,
 	);
 
@@ -603,8 +603,8 @@ fn Unrelated_Package_Commit_Leaves_Revision_Digest_Stable() {
 		crate::Snapshot::Read::Fn(&After).expect("snapshot after");
 
 	let Digest_After = crate::Snapshot::Digest::Fn(
-		crate::Schema::Type::Current,
-		crate::Profile::Enum::Declared,
+		crate::Schema::IdentitySchema::Current,
+		crate::Profile::IdentityProfile::Declared,
 		&Snapshot_After,
 	);
 
@@ -644,8 +644,8 @@ fn Own_Package_Source_Change_Moves_Revision_And_Mtime_Only_Does_Not() {
 	let Before = crate::Snapshot::Read::Fn(&Inventory).expect("snapshot before");
 
 	let Digest_Before = crate::Snapshot::Digest::Fn(
-		crate::Schema::Type::Current,
-		crate::Profile::Enum::Declared,
+		crate::Schema::IdentitySchema::Current,
+		crate::Profile::IdentityProfile::Declared,
 		&Before,
 	);
 
@@ -663,8 +663,8 @@ fn Own_Package_Source_Change_Moves_Revision_And_Mtime_Only_Does_Not() {
 	let Touched = crate::Snapshot::Read::Fn(&Inventory).expect("snapshot touched");
 
 	let Digest_Touched = crate::Snapshot::Digest::Fn(
-		crate::Schema::Type::Current,
-		crate::Profile::Enum::Declared,
+		crate::Schema::IdentitySchema::Current,
+		crate::Profile::IdentityProfile::Declared,
 		&Touched,
 	);
 
@@ -678,8 +678,8 @@ fn Own_Package_Source_Change_Moves_Revision_And_Mtime_Only_Does_Not() {
 	let Changed = crate::Snapshot::Read::Fn(&Inventory).expect("snapshot changed");
 
 	let Digest_Changed = crate::Snapshot::Digest::Fn(
-		crate::Schema::Type::Current,
-		crate::Profile::Enum::Declared,
+		crate::Schema::IdentitySchema::Current,
+		crate::Profile::IdentityProfile::Declared,
 		&Changed,
 	);
 
@@ -792,17 +792,23 @@ fn Dependency_Digest_Is_Package_Scoped() {
 }
 
 /// The dependency digest of one inventory, requiring complete coverage.
-fn Dependency_Digest(Inventory:&super::Struct) -> crate::Digest::Type {
+fn Dependency_Digest(Inventory:&super::IdentityInventory) -> crate::Digest::IdentityDigest {
 	match crate::Dependency::Fn(
-		crate::Schema::Type::Current,
-		crate::Profile::Enum::Declared,
+		crate::Schema::IdentitySchema::Current,
+		crate::Profile::IdentityProfile::Declared,
 		Inventory,
 	)
 	.expect("the dependency resolution is readable")
 	{
-		crate::Coverage::Enum::Complete(Digest) => Digest,
+		crate::Coverage::IdentityCoverageEnum::Complete(Digest) => Digest,
 
 		_ => panic!("the dependency coverage must be complete"),
 	}
+}
+
+/// Contract law rows: closed Carrier families consumed by the inventory tests.
+#[test]
+fn Emit_Held_Law_Rows_For_Closed_Inventory_Families() {
+	assert!(Carrier::Assert_Contract_Coverage().Validate().is_ok());
 }
 

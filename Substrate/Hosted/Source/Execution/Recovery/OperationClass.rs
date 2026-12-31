@@ -13,78 +13,9 @@
 //!   diagnostic code live in `Policies` and `Policy::Resolve`.
 
 /// A named operation family with one recovery policy.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub enum OperationClass {
-	/// A request/response relay to a sidecar.
-	IPC_Request,
-
-	/// A fire-and-forget notification to a sidecar.
-	IPC_Notification,
-
-	/// A file read.
-	File_Read,
-
-	/// A file write or replace.
-	File_Write,
-
-	/// A configuration update.
-	Configuration_Update,
-
-	/// A storage update or replace.
-	Storage_Update,
-
-	/// A process spawn.
-	Process_Spawn,
-
-	/// A search run.
-	Search_Run,
-
-	/// A terminal input or output write.
-	Terminal_Write,
-
-	/// A provider request.
-	Provider_Request,
-
-	/// An extension activation.
-	Extension_Activate,
-
-	/// A telemetry span or event capture.
-	Telemetry_Capture,
-
-	/// A persisted state recovery operation.
-	State_Recovery,
-
-	/// A stream establishment.
-	Stream_Open,
-
-	/// A build or generation operation.
-	Build_Operation,
-
-	/// A service readiness probe.
-	Readiness_Probe,
-}
+Carrier::Define_Closed_Enum!(OperationClass, Labels = ["ipc.request", "ipc.notification", "file.read", "file.write", "configuration.update", "storage.update", "process.spawn", "search.run", "terminal.write", "provider.request", "extension.activate", "telemetry.capture", "state.recovery", "stream.open", "build.operation", "readiness.probe"], IPC_Request, IPC_Notification, File_Read, File_Write, Configuration_Update, Storage_Update, Process_Spawn, Search_Run, Terminal_Write, Provider_Request, Extension_Activate, Telemetry_Capture, State_Recovery, Stream_Open, Build_Operation, Readiness_Probe);
 
 impl OperationClass {
-	/// Every class in declaration order.
-	pub const ALL:[Self; 16] = [
-		Self::IPC_Request,
-		Self::IPC_Notification,
-		Self::File_Read,
-		Self::File_Write,
-		Self::Configuration_Update,
-		Self::Storage_Update,
-		Self::Process_Spawn,
-		Self::Search_Run,
-		Self::Terminal_Write,
-		Self::Provider_Request,
-		Self::Extension_Activate,
-		Self::Telemetry_Capture,
-		Self::State_Recovery,
-		Self::Stream_Open,
-		Self::Build_Operation,
-		Self::Readiness_Probe,
-	];
-
 	/// The stable lowercase dotted label of this class.
 	pub const fn as_str(self) -> &'static str {
 		match self {

@@ -10,10 +10,10 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 	FilePath:&str,
 
-	Options:&Options::Struct,
+	Options:&Options::ContractOptionsRow,
 
-	Validate:Option<crate::Stage::TypeScript::Validator::Type>,
-) -> crate::Contract::Result::Type<(Option<String>, usize)> {
+	Validate:Option<crate::Stage::TypeScript::Validator::TypeScriptValidator>,
+) -> crate::Contract::Result::ContractResultType<(Option<String>, usize)> {
 	match Validate {
 		None => super::Loop::Fn(Source, FilePath, Options, None),
 

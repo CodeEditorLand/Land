@@ -2,7 +2,7 @@
 
 #[test]
 fn Fn() {
-	let mut Directives = Compositional::Build::Build::Struct::New();
+	let mut Directives = Compositional::Build::Build::BuildBuild::New();
 
 	let Fault = Constructive::Registry::Fixpoint::Settle::Fn(
 		&mut Directives,

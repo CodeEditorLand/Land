@@ -139,7 +139,7 @@ fn Fn() {
 
 	assert_eq!(
 		Junction.State,
-		LibraryStore::Runtime::Junction::State::Enum::Closed,
+		LibraryStore::Runtime::Junction::State::JunctionStateEnum::Closed,
 		"the one-need junction does not parse the malformed row under another key"
 	);
 }

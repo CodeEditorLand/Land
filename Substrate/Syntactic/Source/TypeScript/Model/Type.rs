@@ -2,24 +2,24 @@
 
 /// One TypeScript type tail a `Satisfies` wrapper names.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum Enum {
+pub enum TypeScriptModelEnum {
 	/// A named or authored type expression (`string`, `Readonly<Record<...>>`).
 	Named(String),
 
 	/// `readonly <inner>[]`.
-	ReadonlyArray(Box<Enum>),
+	ReadonlyArray(Box<TypeScriptModelEnum>),
 
 	/// `<Name><<arg>, ...>`.
-	Generic(String, Vec<Enum>),
+	Generic(String, Vec<TypeScriptModelEnum>),
 
 	/// `<inner>[]`.
-	Array(Box<Enum>),
+	Array(Box<TypeScriptModelEnum>),
 
 	/// `[A, B]`.
-	Tuple(Vec<Enum>),
+	Tuple(Vec<TypeScriptModelEnum>),
 
 	/// `A | B`.
-	Union(Vec<Enum>),
+	Union(Vec<TypeScriptModelEnum>),
 
 	/// A string literal type (`"Exact"`).
 	Literal(String),

@@ -2,7 +2,7 @@
 
 /// Render one model type tail through OXC and return its text.
 pub(in crate::TypeScript::Machine) fn Fn(
-	Type:&Model::Type::Enum,
+	Type:&Model::Type::TypeScriptModelEnum,
 
 	Allocator:&Allocator,
 ) -> Result<String, String> {

@@ -34,13 +34,13 @@ impl CoverageReport {
 	pub fn counts(&self) -> RouteCounts { self.counts }
 
 	/// The number of reported samples.
-	pub fn total(&self) -> usize { self.counts.total() }
+	pub fn total(&self) -> Carrier::ContainerCount { self.counts.total() }
 
 	/// Samples covered by a non-`Unavailable` route.
-	pub fn covered(&self) -> usize { self.counts.covered() }
+	pub fn covered(&self) -> Carrier::ContainerCount { self.counts.covered() }
 
 	/// The number of samples routed to `decision`.
-	pub fn count(&self, decision:Decision) -> usize {
+	pub fn count(&self, decision:Decision) -> Carrier::ContainerCount {
 		self.counts.count(decision)
 	}
 
@@ -48,10 +48,10 @@ impl CoverageReport {
 	pub fn missing(&self) -> &[String] { &self.missing }
 
 	/// The number of unavailable samples.
-	pub fn gap_count(&self) -> usize { self.counts.unavailable }
+	pub fn gap_count(&self) -> Carrier::ContainerCount { self.counts.unavailable }
 
 	/// Whether no sample was unavailable.
-	pub fn is_complete(&self) -> bool { self.gap_count() == 0 }
+	pub fn is_complete(&self) -> bool { self.gap_count() == Carrier::ContainerCount::Zero() }
 }
 
 use super::{Decision, RouteCounts};

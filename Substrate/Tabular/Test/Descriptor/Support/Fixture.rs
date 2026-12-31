@@ -1,54 +1,59 @@
 //! # Tabular::Test::Descriptor::Support::Fixture
 
 pub fn Fn() -> Descriptor {
-	Descriptor {
-		Name:"Error",
+	let Type = Tabular::Record::Descriptor::Ontology::Build(
+		Tabular::Record::Descriptor::Ontology::Inputs {
+			Name:"Error",
 
-		Schema:"Land.Knowledge.Error/dev",
+			Schema:"Land.Knowledge.Error/dev",
 
-		Table:Tabular::Storage::Table::Structure::Fault::Error::Const,
+			Table:"Error",
 
-		Subject:"Substrate/Store::Foundation::Error",
+			Subject:"Substrate/Store::Foundation::Error",
 
-		Shard:"Foundation",
+			Shard:"Foundation",
 
-		Reads:&["Error"],
+			Reads:&["Error"],
 
-		Message:"every error names its boundary and code",
+			Message:"every error names its boundary and code",
 
-		Title:"Errors",
+			Title:"Errors",
 
-		Projection:Some("errors"),
+			Projection:Some("errors"),
 
-		Visibility:"Public",
+			Visibility:"Public",
 
-		Event:false,
+			Event:false,
 
-		Field:&["ID", "Code"],
+			Field:&["ID", "Code"],
 
-		Check:"Error_Consistent",
+			Check:"Error_Consistent",
 
-		Count,
+			Key_Mode:"Summary",
+		},
+	);
 
-		IDs,
+	Descriptor::New(
+		Type,
+		Tabular::Storage::Table::Structure::Fault::Error::Const,
+		Tabular::Record::Descriptor::Hooks {
+			Count,
 
-		Key_Mode:Key_Mode::Summary,
+			IDs,
 
-		Rows,
+			Rows,
 
-		Eval,
+			Eval,
 
-		Consistent,
-	}
+			Consistent,
+		},
+	)
 }
 
 use std::path::Path;
 
 use redb::TableHandle;
-use Tabular::Record::Descriptor::{
-	Key_Mode::Enum as Key_Mode,
-	Struct as Descriptor,
-};
+use Tabular::Record::Descriptor::RecordDescriptor as Descriptor;
 
 use crate::Support::{
 	Consistent::Fn as Consistent,

@@ -3,7 +3,7 @@
 /// One level in Products -> Application -> Orchestration -> Assemblies ->
 /// Composite.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum Enum {
+pub enum LevelLevelEnum {
 	/// The shipped application or product.
 	Products,
 

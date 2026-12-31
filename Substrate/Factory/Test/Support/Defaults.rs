@@ -8,4 +8,4 @@
 pub mod ImplProvider;
 
 /// Provider that overrides nothing, exercising the trait defaults.
-pub struct Struct;
+pub struct SupportDefaults;

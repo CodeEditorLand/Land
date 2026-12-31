@@ -56,25 +56,25 @@ impl Metrics {
 	/// Copy every counter into a snapshot.
 	pub fn snapshot(&self) -> MetricsSnapshot {
 		MetricsSnapshot {
-			submitted:self.submitted.load(Ordering::Relaxed),
+			submitted:Carrier::ContainerCount::New(self.submitted.load(Ordering::Relaxed)),
 
-			active:self.active.load(Ordering::Relaxed),
+			active:Carrier::ContainerCount::New(self.active.load(Ordering::Relaxed)),
 
-			completed:self.completed.load(Ordering::Relaxed),
+			completed:Carrier::ContainerCount::New(self.completed.load(Ordering::Relaxed)),
 
-			failed:self.failed.load(Ordering::Relaxed),
+			failed:Carrier::ContainerCount::New(self.failed.load(Ordering::Relaxed)),
 
-			degraded:self.degraded.load(Ordering::Relaxed),
+			degraded:Carrier::ContainerCount::New(self.degraded.load(Ordering::Relaxed)),
 
-			timed_out:self.timed_out.load(Ordering::Relaxed),
+			timed_out:Carrier::ContainerCount::New(self.timed_out.load(Ordering::Relaxed)),
 
-			cancelled:self.cancelled.load(Ordering::Relaxed),
+			cancelled:Carrier::ContainerCount::New(self.cancelled.load(Ordering::Relaxed)),
 
-			rejected:self.rejected.load(Ordering::Relaxed),
+			rejected:Carrier::ContainerCount::New(self.rejected.load(Ordering::Relaxed)),
 
-			stale_completions:self.stale_completions.load(Ordering::Relaxed),
+			stale_completions:Carrier::ContainerCount::New(self.stale_completions.load(Ordering::Relaxed)),
 
-			retries:self.retries.load(Ordering::Relaxed),
+			retries:Carrier::ContainerCount::New(self.retries.load(Ordering::Relaxed)),
 		}
 	}
 }

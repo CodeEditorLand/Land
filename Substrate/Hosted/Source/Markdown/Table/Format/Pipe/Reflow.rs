@@ -13,7 +13,7 @@
 pub(in crate::Markdown::Table::Format) fn Fn(
 	Rows:&[Vec<String>],
 
-	Marker:&[crate::Markdown::Table::Align::Enum],
+	Marker:&[crate::Markdown::Table::Align::TableAlign],
 ) -> Vec<String> {
 	let mut Widths:Vec<usize> = vec![3; Marker.len()];
 

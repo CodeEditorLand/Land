@@ -3,15 +3,15 @@
 //! ## Contract
 //!
 //! - `record` MUST count every observation in the cumulative global counters,
-//!   even when the surface is not retained.
-//! - A new surface MUST be retained in arrival order when capacity allows; at
-//!   capacity it MUST evict the oldest retained surface and count one eviction;
+//!   even when the endpoint is not retained.
+//! - A new endpoint MUST be retained in arrival order when capacity allows; at
+//!   capacity it MUST evict the oldest retained endpoint and count one eviction;
 //!   at zero capacity it MUST retain nothing and count the observation as
 //!   evicted.
-//! - Per-surface statistics MUST count observations by result kind and keep the
+//! - Per-endpoint statistics MUST count observations by result kind and keep the
 //!   highest fidelity ever observed while retained.
 //! - `report` MUST return cumulative counters plus retained per-surface
-//!   statistics sorted by surface name.
+//!   statistics sorted by endpoint name.
 //!
 //! ## Limits
 //!
@@ -22,16 +22,16 @@ use std::sync::Mutex;
 
 use bbtree::unsync::BBTreeMap;
 
-use super::{Observation, ObservationReport, ResultKind, SurfaceStats};
+use super::{EndpointStats, Observation, ObservationReport, ResultKind};
 use crate::Ring;
 
 /// Mutable state protected by the ledger mutex.
 struct State {
-	/// Retained surface names oldest first.
+	/// Retained endpoint names oldest first.
 	order:Ring<String>,
 
-	/// Per-surface counters for retained names.
-	entries:BBTreeMap<String, SurfaceStats>,
+	/// Per-endpoint counters for retained names.
+	entries:BBTreeMap<String, EndpointStats>,
 
 	/// Cumulative observations.
 	total:u64,
@@ -52,7 +52,7 @@ struct State {
 	evicted:u64,
 }
 
-/// A bounded observation ledger keyed by surface name.
+/// A bounded observation ledger keyed by endpoint name.
 pub struct Ledger {
 	/// Guarded bounded state.
 	inner:Mutex<State>,
@@ -65,7 +65,7 @@ impl std::fmt::Debug for Ledger {
 }
 
 impl Ledger {
-	/// Build a ledger retaining at most `capacity` distinct surfaces.
+	/// Build a ledger retaining at most `capacity` distinct endpoints.
 	pub fn new(capacity:usize) -> Self {
 		Self {
 			inner:Mutex::new(State {
@@ -87,13 +87,13 @@ impl Ledger {
 		self.inner.lock().unwrap_or_else(Hosted::Poison::Recover::Fn)
 	}
 
-	/// Fixed maximum number of retained surfaces.
+	/// Fixed maximum number of retained endpoints.
 	pub fn capacity(&self) -> usize { self.lock().order.capacity() }
 
-	/// Number of retained surfaces.
+	/// Number of retained endpoints.
 	pub fn len(&self) -> usize { self.lock().entries.len() }
 
-	/// Whether no surface is retained.
+	/// Whether no endpoint is retained.
 	pub fn is_empty(&self) -> bool { self.lock().entries.is_empty() }
 
 	/// Cumulative observations recorded.
@@ -126,7 +126,7 @@ impl Ledger {
 			},
 		}
 
-		if !state.entries.contains_key(&observation.surface) {
+		if !state.entries.contains_key(&observation.endpoint) {
 			if state.order.capacity() == 0 {
 				state.evicted = state.evicted.saturating_add(1);
 
@@ -135,22 +135,22 @@ impl Ledger {
 
 			if state.order.len() >= state.order.capacity() {
 				if let Some(evicted) =
-					state.order.push(observation.surface.clone())
+					state.order.push(observation.endpoint.clone())
 				{
 					state.entries.remove(&evicted);
 
 					state.evicted = state.evicted.saturating_add(1);
 				}
 			} else {
-				state.order.push(observation.surface.clone());
+				state.order.push(observation.endpoint.clone());
 			}
 
 			state
 				.entries
-				.insert(observation.surface.clone(), SurfaceStats::default());
+				.insert(observation.endpoint.clone(), EndpointStats::default());
 		}
 
-		if let Some(stats) = state.entries.get_mut(&observation.surface) {
+		if let Some(stats) = state.entries.get_mut(&observation.endpoint) {
 			stats.observations = stats.observations.saturating_add(1);
 
 			match observation.result {
@@ -177,12 +177,12 @@ impl Ledger {
 		}
 	}
 
-	/// Snapshot the cumulative counters and retained per-surface statistics.
+	/// Snapshot the cumulative counters and retained per-endpoint statistics.
 	pub fn report(&self) -> ObservationReport {
 		let state = self.lock();
 
-		// BBTreeMap iterates in key order, so the report is sorted by surface.
-		let surfaces:Vec<(String, SurfaceStats)> = state
+		// BBTreeMap iterates in key order, so the report is sorted by endpoint.
+		let endpoints:Vec<(String, EndpointStats)> = state
 			.entries
 			.iter()
 			.map(|(name, stats)| (name.clone(), stats.clone()))
@@ -201,7 +201,7 @@ impl Ledger {
 
 			evicted:state.evicted,
 
-			surfaces,
+			endpoints,
 		}
 	}
 }
@@ -212,8 +212,8 @@ mod Tests {
 	use crate::Routing::{Fidelity, Route};
 
 	#[test]
-	fn Poisoned_Ledger_Lock_Is_Recovered() {
-		let Ledger = Ledger::new(4);
+	fn Recover_Poisoned_Lock_And_Keep_Bounded_Ownership() {
+		let Ledger = Ledger::new(2);
 
 		let Poisoned =
 			std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
@@ -227,7 +227,7 @@ mod Tests {
 		assert!(Ledger.inner.is_poisoned());
 
 		Ledger.record(&Observation::new(
-			"surface:poisoned",
+			"endpoint:poisoned",
 			Route::Native,
 			"native:poisoned",
 			Fidelity::Exact,
@@ -238,12 +238,48 @@ mod Tests {
 
 		assert_eq!(Ledger.len(), 1);
 
+		// Outcome additivity and highest-fidelity ownership per retained endpoint.
+		Ledger.record(&Observation::new(
+			"endpoint:poisoned",
+			Route::Delegate,
+			"delegate:poisoned",
+			Fidelity::Degraded,
+			ResultKind::Gap,
+		));
+
 		let Report = Ledger.report();
 
-		assert_eq!(Report.total, 1);
+		assert_eq!(Report.total, 2);
 
 		assert_eq!(Report.delivered, 1);
 
-		assert_eq!(Report.surfaces[0].0, "surface:poisoned");
+		assert_eq!(Report.gaps, 1);
+
+		assert_eq!(Report.delivered + Report.degraded + Report.failed + Report.gaps, Report.total);
+
+		assert_eq!(Report.endpoints[0].0, "endpoint:poisoned");
+
+		assert_eq!(Report.endpoints[0].1.best_fidelity, Fidelity::Exact);
+
+		// Bounded ownership: capacity evicts the oldest endpoint, cumulative
+		// counters keep counting evicted observations, and report stays sorted.
+		let Bounded = Ledger::new(1);
+
+		Bounded.record(&Observation::new("b", Route::Native, "native", Fidelity::Exact, ResultKind::Delivered));
+
+		Bounded.record(&Observation::new("a", Route::Native, "native", Fidelity::Exact, ResultKind::Failed));
+
+		let Bounded_Report = Bounded.report();
+
+		assert!(Bounded.len() <= Bounded.capacity());
+
+		assert_eq!(Bounded.evicted(), 1);
+
+		assert_eq!(Bounded_Report.total, 2);
+
+		assert_eq!(Bounded_Report.endpoints.len(), 1);
+
+		assert_eq!(Bounded_Report.endpoints[0].0, "a");
 	}
 }
+

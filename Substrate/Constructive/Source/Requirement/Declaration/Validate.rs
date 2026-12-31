@@ -14,7 +14,7 @@
 //!   test's question.
 
 /// Refuse an incomplete or duplicate requirement declaration.
-pub fn Fn(Specs:&[super::Spec::Struct]) -> Result<(), String> {
+pub fn Fn(Specs:&[super::Spec::DeclarationSpec]) -> Result<(), String> {
 	let mut Seen = bbtree::unsync::BBTreeSet::new();
 
 	for Each in Specs {
@@ -54,7 +54,7 @@ pub fn Fn(Specs:&[super::Spec::Struct]) -> Result<(), String> {
 
 #[cfg(test)]
 mod Tests {
-	use super::super::{Spec::Struct as Spec, Table::Spec::Const as Declared};
+	use super::super::{Spec::DeclarationSpec as Spec, Table::Spec::Const as Declared};
 
 	/// One complete requirement with the given id.
 	fn Valid(ID:&'static str) -> Spec {
@@ -71,62 +71,70 @@ mod Tests {
 		}
 	}
 
-	/// A complete declaration with unique ids is accepted.
+	/// A complete declaration with unique ids is accepted and every row
+	/// projects to a valid canonical Requirement Container with its gate link.
 	#[test]
-	fn Accepts_A_Complete_Declaration() {
-		assert_eq!(
-			Ok::<(), String>(()),
-			super::Fn(&[Valid("One"), Valid("Two")])
-		);
+	fn Accept_Complete_Declaration_And_Project_Valid_Requirement_Rows() {
+		let Specs = [Valid("One"), Valid("Two")];
+
+		assert_eq!(Ok::<(), String>(()), super::Fn(&Specs));
+
+		for Each in &Specs {
+			let Row = crate::Carrier::Requirement_From(Each);
+
+			assert_eq!(Row.NoticeID, Each.ID);
+
+			assert_eq!(Row.Body.ID, Each.ID);
+
+			assert!(Row.Validate().is_ok());
+
+			let Link = crate::Carrier::Gate_Link(&Row);
+
+			assert_eq!(Link.NoticeID, Row.NoticeID);
+
+			assert_eq!(Link.Body.Target, Each.Gate);
+		}
 	}
 
-	/// An empty or whitespace-only subject is refused by name.
+	/// An empty or whitespace-only field is refused by name, and its projected
+	/// canonical row also fails validation.
 	#[test]
-	fn Refuses_An_Empty_Subject() {
-		let Fault = super::Fn(&[Spec { Subject:"   ", ..Valid("No_Subject") }])
-			.expect_err("empty subject refused");
-
-		assert!(
-			Fault.contains("No_Subject") && Fault.contains("Subject"),
-			"{Fault}"
-		);
-	}
-
-	/// An empty gate is refused by name.
-	#[test]
-	fn Refuses_An_Empty_Gate() {
-		let Fault = super::Fn(&[Spec { Gate:"", ..Valid("No_Gate") }])
-			.expect_err("empty gate refused");
-
-		assert!(Fault.contains("No_Gate") && Fault.contains("Gate"), "{Fault}");
-	}
-
-	/// Every remaining declared field is refused when empty.
-	#[test]
-	fn Refuses_Other_Empty_Fields() {
+	fn Refuse_Empty_Fields_By_Name() {
 		for (Field, Each) in [
+			("Subject", Spec { Subject:"   ", ..Valid("No_Subject") }),
+			("Gate", Spec { Gate:"", ..Valid("No_Gate") }),
 			("ID", Spec { ID:"", ..Valid("x") }),
 			("Predicate", Spec { Predicate:" ", ..Valid("P") }),
 			("Expected", Spec { Expected:"\t", ..Valid("E") }),
 		] {
+			let Row = crate::Carrier::Requirement_From(&Each);
+
 			let Fault = super::Fn(&[Each]).expect_err("empty field refused");
 
 			assert!(Fault.contains(Field), "{Field}: {Fault}");
+
+			assert!(Row.Validate().is_err());
 		}
 	}
 
-	/// A duplicate id is refused.
+	/// A duplicate id is refused: one identity has one owner.
 	#[test]
-	fn Refuses_A_Duplicate_ID() {
+	fn Refuse_Duplicate_Identifiers() {
 		let Fault = super::Fn(&[Valid("Same"), Valid("Same")])
 			.expect_err("duplicate id refused");
 
 		assert!(Fault.contains("Same") && Fault.contains("twice"), "{Fault}");
 	}
 
-	/// The committed declaration table satisfies the shape rules.
+	/// The committed declaration table satisfies the shape rules and every
+	/// declared row projects to a valid canonical Requirement Container.
 	#[test]
-	fn The_Declared_Table_Is_Valid() {
+	fn Accept_Declared_Requirement_Table_Through_Row_Validation() {
 		assert_eq!(Ok::<(), String>(()), super::Fn(Declared));
+
+		for Each in Declared {
+			assert!(crate::Carrier::Requirement_From(Each).Validate().is_ok());
+		}
 	}
 }
+

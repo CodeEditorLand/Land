@@ -19,5 +19,5 @@ impl Node {
 	}
 }
 
-use super::Struct as Node;
+use super::AtlasNode as Node;
 use crate::Structure::Atlas::Attributes::Fn as Attributes;

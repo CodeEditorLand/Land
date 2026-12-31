@@ -35,4 +35,4 @@ impl Export {
 	}
 }
 
-use super::Struct as Export;
+use super::ExportExport as Export;

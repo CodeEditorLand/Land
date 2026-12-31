@@ -457,9 +457,9 @@ fn Capacity_And_Lane_Defaults_Stay_Bounded() {
 	use Hosted::Execution::{Capacity, Lane};
 
 	for (Each, Base, Index) in [
-		(Lane::Enum::Interactive, Capacity::Interactive, 0usize),
-		(Lane::Enum::Normal, Capacity::Normal, 1),
-		(Lane::Enum::Background, Capacity::Background, 2),
+		(Lane::ExecutionLane::Interactive, Capacity::Interactive, 0usize),
+		(Lane::ExecutionLane::Normal, Capacity::Normal, 1),
+		(Lane::ExecutionLane::Background, Capacity::Background, 2),
 	] {
 		assert_eq!(Each.Index(), Index);
 
@@ -512,11 +512,11 @@ fn Lane_Permits_Bound_Admission_And_Release_On_Completion() {
 	let Rejected = Runtime::Block_On_Owned(&Owned, async {
 		let Handle = Lanes::New([1, 1, 1]);
 
-		let First = Handle.Try_Submit(Lane::Enum::Normal, async { 1usize });
+		let First = Handle.Try_Submit(Lane::ExecutionLane::Normal, async { 1usize });
 
 		assert!(First.is_ok(), "the first admission takes the single permit");
 
-		let Second = Handle.Try_Submit(Lane::Enum::Normal, async { 2usize });
+		let Second = Handle.Try_Submit(Lane::ExecutionLane::Normal, async { 2usize });
 
 		assert!(
 			Second.is_err(),
@@ -531,7 +531,7 @@ fn Lane_Permits_Bound_Admission_And_Release_On_Completion() {
 
 		assert_eq!(First.await.expect("first task"), 1);
 
-		let Third = Handle.Try_Submit(Lane::Enum::Normal, async { 3usize });
+		let Third = Handle.Try_Submit(Lane::ExecutionLane::Normal, async { 3usize });
 
 		let Third = match Third {
 			Ok(Handle) => Handle,
@@ -581,7 +581,7 @@ fn Detached_Admission_Refuses_And_Drops_Over_Capacity() {
 	let (Accepted, Refused, Dropped) = Runtime::Block_On_Owned(&Owned, async {
 		let Handle = Lanes::New([1, 1, 1]);
 
-		let First = Handle.Detached(Lane::Enum::Normal, async {
+		let First = Handle.Detached(Lane::ExecutionLane::Normal, async {
 			std::future::pending::<()>().await;
 		});
 
@@ -589,7 +589,7 @@ fn Detached_Admission_Refuses_And_Drops_Over_Capacity() {
 
 		let Guard = Mark(Arc::clone(&Dropped_Flag));
 
-		let Second = Handle.Detached(Lane::Enum::Normal, async move {
+		let Second = Handle.Detached(Lane::ExecutionLane::Normal, async move {
 			let _Guard = Guard;
 
 			std::future::pending::<()>().await;
@@ -613,14 +613,14 @@ fn Spawn_Owned_Requires_A_Runtime_And_Runs_Work() {
 	use Hosted::Execution::{Lane, Runtime, Spawn};
 
 	assert!(
-		Spawn::Owned(Lane::Enum::Background, async { 1usize }).is_err(),
+		Spawn::Owned(Lane::ExecutionLane::Background, async { 1usize }).is_err(),
 		"owned spawn outside a runtime is refused, never panicking"
 	);
 
 	let Owned = Runtime::Current_Thread().expect("current-thread runtime");
 
 	let Value = Runtime::Block_On_Owned(&Owned, async {
-		let Task = Spawn::Owned(Lane::Enum::Background, async { 6usize * 7 })
+		let Task = Spawn::Owned(Lane::ExecutionLane::Background, async { 6usize * 7 })
 			.expect("owned spawn inside a runtime");
 
 		Task.await.expect("owned task joins")
@@ -640,12 +640,12 @@ fn Tauri_Spawn_Uses_Registered_Handle_And_Blocking_Joins() {
 	assert_eq!(Registered.id(), Runtime::Tauri_Handle().id());
 
 	let Value = Runtime::Block_On_Owned(&Owned, async {
-		let AsyncTask = Spawn::Tauri(Lane::Enum::Background, async { 6usize * 7 });
+		let AsyncTask = Spawn::Tauri(Lane::ExecutionLane::Background, async { 6usize * 7 });
 
 		let AsyncValue = AsyncTask.await.expect("tauri async task");
 
 		let BlockingTask =
-			Spawn::Tauri_Blocking(Lane::Enum::Background, || 40usize + 2);
+			Spawn::Tauri_Blocking(Lane::ExecutionLane::Background, || 40usize + 2);
 
 		let BlockingValue = BlockingTask.await.expect("tauri blocking task");
 
@@ -662,19 +662,19 @@ fn Spawn_Blocking_And_Try_Blocking_Run_Work_And_Join() {
 	let Owned = Runtime::Current_Thread().expect("current-thread runtime");
 
 	let Value = Runtime::Block_On_Owned(&Owned, async {
-		let Blocking = Spawn::Blocking(Lane::Enum::Background, || 40usize + 2)
+		let Blocking = Spawn::Blocking(Lane::ExecutionLane::Background, || 40usize + 2)
 			.await
 			.await
 			.expect("blocking work runs");
 
 		let Try_Blocking =
-			Spawn::Try_Blocking(Lane::Enum::Background, || 6usize * 7)
+			Spawn::Try_Blocking(Lane::ExecutionLane::Background, || 6usize * 7)
 				.expect("lane has capacity");
 
-		let Async = Spawn::Async(Lane::Enum::Background, async { 42usize }).await;
+		let Async = Spawn::Async(Lane::ExecutionLane::Background, async { 42usize }).await;
 
 		let Try_Async =
-			Spawn::Try_Async(Lane::Enum::Background, async { 42usize })
+			Spawn::Try_Async(Lane::ExecutionLane::Background, async { 42usize })
 				.expect("lane has capacity");
 
 		(

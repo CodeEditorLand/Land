@@ -9,8 +9,8 @@
 //!
 //! - Lazily initialised once per process.
 
-pub(crate) fn Fn() -> &'static Mutex<Ring::Struct> {
-	super::Static.get_or_init(|| Mutex::new(Ring::Struct::New(256)))
+pub(crate) fn Fn() -> &'static Mutex<Ring::CaptureRing> {
+	super::Static.get_or_init(|| Mutex::new(Ring::New::Fn(256)))
 }
 
 use std::sync::Mutex;

@@ -15,4 +15,4 @@ fn Fn() {
 	assert_eq!(Kind::Unsupported.Name(), "unsupported");
 }
 
-use Kernel::Refusal::Kind::Enum as Kind;
+use Kernel::Refusal::Kind::RefusalKindEnum as Kind;

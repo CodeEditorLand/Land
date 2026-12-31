@@ -34,21 +34,22 @@ __pycache__/
 *.backup
 
 # Local environment overrides (samples and tracked overlays are committed)
+# <generated:environment-ignores>
 .env.Land
 .env.Land.Bundled
-.env.Land.Diagnostics
 .env.Land.Extensions
 .env.Land.Node
-.env.Land.Telemetry
-.env.Land.Shim
-
 .env.Land.Production
 .env.Land.Production.Bundled
-.env.Land.Production.Diagnostics
 .env.Land.Production.Extensions
 .env.Land.Production.Node
 .env.Land.Production.Telemetry
+.env.Land.Production.Diagnostics
 .env.Land.Production.Shim
+.env.Land.Telemetry
+.env.Land.Diagnostics
+.env.Land.Shim
+# </generated:environment-ignores>
 
 # Logs
 *.log
@@ -64,9 +65,6 @@ npm-debug.log*
 # OS
 .DS_Store
 Thumbs.db
-
-# Generated projection whose rows carry full write sets; unbounded in size
-Shared/Store/Model/Commitlog.md
 
 !.config
 !.config/**/*

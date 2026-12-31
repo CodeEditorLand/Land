@@ -7,7 +7,7 @@
 
 #[test]
 fn Fn() {
-	let Ctx = Context::Type::Struct {
+	let Ctx = Context::Type::New(Context::Type::Body {
 		Auth:"token".to_string(),
 
 		Connection:"conn-1".to_string(),
@@ -19,7 +19,7 @@ fn Fn() {
 		Sender:"alice".to_string(),
 
 		Timestamp:"2026-12-18T03:00:00Z".to_string(),
-	};
+	});
 
 	assert_eq!(
 		Context::With::Fn(Ctx.clone(), || Ok(Context::Current::Fn()))
@@ -29,7 +29,7 @@ fn Fn() {
 
 	assert_eq!(
 		Context::Current::Fn(),
-		Context::Type::Struct::Anonymous(),
+		Context::Type::Anonymous::Fn(),
 		"the previous context is restored"
 	);
 }

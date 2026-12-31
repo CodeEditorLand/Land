@@ -2,13 +2,13 @@
 
 /// Record one item.
 pub(in crate::TypeScript) fn Fn(
-	Into:&mut Vec<Summary::Item::Struct>,
+	Into:&mut Vec<Summary::Item::SummaryItemRow>,
 
 	Kind:&str,
 
 	Name:String,
 ) {
-	Into.push(Summary::Item::Struct { Kind:Kind.to_string(), Name });
+	Into.push(Summary::Item::New(Kind.to_string(), Name));
 }
 
 use oxc_allocator::Allocator;

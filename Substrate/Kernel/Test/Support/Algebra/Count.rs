@@ -7,4 +7,4 @@
 pub mod ImplAlgebra;
 
 /// A fold from a shape to its count.
-pub struct Struct;
+pub struct AlgebraCount;

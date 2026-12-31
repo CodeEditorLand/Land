@@ -25,6 +25,8 @@
 //!
 //! - The schema plane describes surfaces and their observable shape; it does
 //!   not execute handlers or prove behavioural equivalence.
+//! - `DescriptorKind`/`DescriptorContainer` adopt the canonical Carrier Container
+//!   row for schema descriptors; no parallel descriptor row type exists.
 //! - Signature parsing is textual: it does not resolve type aliases, imports or
 //!   conditional types, and a return type is classified only by its leading
 //!   token (for example `Disposable | undefined` counts as `Disposable`).
@@ -40,6 +42,11 @@
 mod Descriptor_Impl;
 
 pub use Descriptor_Impl::Descriptor;
+
+#[path = "Schema/DescriptorKind.rs"]
+mod DescriptorKind_Impl;
+
+pub use DescriptorKind_Impl::{DescriptorContainer, DescriptorKind, DescriptorNotice};
 
 #[path = "Schema/Mechanism.rs"]
 mod Mechanism_Impl;

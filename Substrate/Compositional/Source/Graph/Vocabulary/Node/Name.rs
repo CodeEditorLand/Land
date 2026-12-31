@@ -31,5 +31,5 @@ impl Node {
 	}
 }
 
-use super::Enum as Node;
-use crate::Graph::Structure::Cell::Struct as Cell;
+use super::VocabularyNode as Node;
+use crate::Graph::Structure::Cell::StructureCell as Cell;

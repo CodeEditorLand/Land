@@ -26,7 +26,7 @@ pub fn Fn(Input:&[Piece]) -> Vec<Piece> {
 }
 
 use crate::Lexeme::Piece::{
-	Enum as Piece,
+	LexemePiece as Piece,
 	Text::Trim::Fn as Trim,
-	Token::Delimiter::Enum as Delimiter,
+	Token::Delimiter::TokenDelimiter as Delimiter,
 };

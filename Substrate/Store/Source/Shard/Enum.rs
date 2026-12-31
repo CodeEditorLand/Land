@@ -10,7 +10,7 @@
 //! - Declaration only; membership comes from `Family::All` descriptors.
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum Enum {
+pub enum StoreShardEnum {
 	Foundation,
 
 	Contract,
@@ -38,35 +38,35 @@ pub enum Enum {
 	Derived,
 }
 
-impl Enum {
+impl StoreShardEnum {
 	/// The canonical shard name.
 	pub fn Name(&self) -> &'static str {
 		match self {
-			Enum::Foundation => "Foundation",
+			StoreShardEnum::Foundation => "Foundation",
 
-			Enum::Contract => "Contract",
+			StoreShardEnum::Contract => "Contract",
 
-			Enum::Interface => "Interface",
+			StoreShardEnum::Interface => "Interface",
 
-			Enum::Inventory => "Inventory",
+			StoreShardEnum::Inventory => "Inventory",
 
-			Enum::Lifecycle => "Lifecycle",
+			StoreShardEnum::Lifecycle => "Lifecycle",
 
-			Enum::Projection => "Projection",
+			StoreShardEnum::Projection => "Projection",
 
-			Enum::Workflow => "Workflow",
+			StoreShardEnum::Workflow => "Workflow",
 
-			Enum::Runtime => "Runtime",
+			StoreShardEnum::Runtime => "Runtime",
 
-			Enum::Flow => "Flow",
+			StoreShardEnum::Flow => "Flow",
 
-			Enum::Build => "Build",
+			StoreShardEnum::Build => "Build",
 
-			Enum::Knowledge => "Knowledge",
+			StoreShardEnum::Knowledge => "Knowledge",
 
-			Enum::Upstream => "Upstream",
+			StoreShardEnum::Upstream => "Upstream",
 
-			Enum::Derived => "Derived",
+			StoreShardEnum::Derived => "Derived",
 		}
 	}
 }

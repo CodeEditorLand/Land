@@ -5,4 +5,4 @@ impl Cfg {
 	pub fn Text(&self) -> String { self.Lines().join("\n") }
 }
 
-use super::Struct as Cfg;
+use super::CfgCfg as Cfg;

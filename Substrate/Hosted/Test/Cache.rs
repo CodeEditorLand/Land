@@ -42,7 +42,7 @@ use Hosted::Cache::{
 	Lease,
 	Lock,
 	Manager::{Evict, Lock_File, Manager, Read, Temp_Prefix},
-	Policy::{Retention, Struct as Policy},
+	Policy::{Retention, CachePolicyRow as Policy},
 	Stats::Snapshot,
 };
 use serde::{Deserialize, Serialize};

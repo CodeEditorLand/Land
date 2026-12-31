@@ -11,8 +11,8 @@ fn Configuration(
 	Batch_Records:usize,
 
 	Batch_Bytes:usize,
-) -> Configuration::Struct {
-	Configuration::Struct {
+) -> Configuration::FactScanConfigurationRow {
+	Configuration::FactScanConfigurationRow {
 		Enabled:true,
 
 		Directory,

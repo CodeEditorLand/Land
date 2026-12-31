@@ -86,6 +86,6 @@ use oxc_span::{GetSpan, Span};
 
 use crate::TypeScript::{
 	Emit,
-	Rewrite::Fault::Enum as Fault,
+	Rewrite::Fault::RewriteFaultEnum as Fault,
 	Traverse::{self, Visit, walk},
 };

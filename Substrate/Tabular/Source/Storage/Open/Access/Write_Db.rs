@@ -10,7 +10,7 @@ pub mod ImplDrop;
 ///
 /// Dereferences to the redb `Database`; the only thing it adds is removing the
 /// store from the in-process open set when dropped.
-pub struct Struct {
+pub struct AccessWrite_Db {
 	pub(in crate::Storage::Open) Inner:Database,
 
 	pub(in crate::Storage::Open) Key:PathBuf,

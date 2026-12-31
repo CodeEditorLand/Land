@@ -21,8 +21,8 @@ pub fn Fn(Consumer:&str, Provider:&str) -> bool {
 }
 
 use Composite::Vocabulary::{
-	Dialect::Dialect::Struct as Dialect,
-	Version::Version::Struct as Version,
+	Dialect::Dialect::DialectDialect as Dialect,
+	Version::Version::VersionVersion as Version,
 };
 
 use crate::Support::Sample::Fn as Sample;

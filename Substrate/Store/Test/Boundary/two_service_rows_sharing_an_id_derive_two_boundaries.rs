@@ -78,7 +78,7 @@ fn Fn() {
 	let Diagnostics =
 		LibraryStore::Build::Check::Run::Fn(&Store).expect("runs checks");
 
-	let Bad:Vec<&LibraryStore::Build::Check::Diagnostic::Struct> = Diagnostics
+	let Bad:Vec<&LibraryStore::Build::Check::Diagnostic::CheckDiagnostic> = Diagnostics
 		.iter()
 		.filter(|Each| {
 			Each.Check == "Boundary_Matches_Derive"
@@ -91,5 +91,5 @@ fn Fn() {
 
 use crate::Support::{
 	Interface::Boundary::Row::Fn as Row,
-	Shared::Fixture::Struct as Fixture,
+	Shared::Fixture::SharedFixture as Fixture,
 };

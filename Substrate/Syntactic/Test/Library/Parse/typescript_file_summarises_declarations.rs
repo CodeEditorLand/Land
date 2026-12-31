@@ -18,15 +18,18 @@ const Gamma = 1;
 	)
 	.expect("parses");
 
-	assert_eq!(Summary.Language, "TypeScript");
+	assert_eq!(Summary.Body.Language, "TypeScript");
 
-	assert_eq!(Summary.Count("function"), 1);
+	assert_eq!(Syntactic::Summary::Type::Count::Fn(&Summary, "function"), 1);
 
-	assert_eq!(Summary.Count("class"), 1);
+	assert_eq!(Syntactic::Summary::Type::Count::Fn(&Summary, "class"), 1);
 
-	assert_eq!(Summary.Count("variable"), 1);
+	assert_eq!(Syntactic::Summary::Type::Count::Fn(&Summary, "variable"), 1);
 
-	assert_eq!(Summary.Imports, vec![String::from("./a"), String::from("./b")]);
+	assert_eq!(
+		Summary.Body.Imports,
+		vec![String::from("./a"), String::from("./b")]
+	);
 }
 
 use std::path::Path;

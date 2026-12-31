@@ -18,7 +18,7 @@ pub(crate) fn Fn(
 
 	Pieces:&[Piece],
 
-	Provider:&dyn Provider::Trait,
+	Provider:&dyn Provider::ProviderProvider,
 ) -> Result<Vec<Piece>, String> {
 	if let Some(Key) = super::Key::Fn(Pieces)? {
 		return match Provider.Resolve(&Key)? {
@@ -31,6 +31,6 @@ pub(crate) fn Fn(
 	Table.Expand(Pieces)
 }
 
-use Lexical::{Lexeme::Piece::Enum as Piece, Pipeline::Table::Struct as Table};
+use Lexical::{Lexeme::Piece::LexemePiece as Piece, Pipeline::Table::PipelineTable as Table};
 
 use crate::Provider::Provider;

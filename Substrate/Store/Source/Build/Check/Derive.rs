@@ -5,15 +5,15 @@ pub fn Fn() -> Vec<Type> {
 		.into_iter()
 		.map(|Each| {
 			Type {
-				ID:Each.Check.to_string(),
+				ID:Each.Check(),
 
-				Message:Each.Message.to_string(),
+				Message:Each.Message(),
 
-				Reads:Each.Reads.iter().map(|One| One.to_string()).collect(),
+				Reads:Each.Reads(),
 
 				Severity:String::from("Error"),
 
-				Subject:Each.Subject.to_string(),
+				Subject:Each.Subject(),
 			}
 		})
 		.collect()

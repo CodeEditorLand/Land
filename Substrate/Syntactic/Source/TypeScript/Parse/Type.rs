@@ -19,8 +19,34 @@ pub fn Fn<'a>(
 		crate::TypeScript::Parse::Fn::Fn(Allocator, Stub, SourceType::ts());
 
 	if !Parsed.diagnostics.is_empty() {
-		return Err(vec![Diagnostic {
-			Message:format!("invalid type `{Text}`"),
+		return Err(vec![Diagnostic::From_Body(
+			format!("TypeScriptParseDiagnostic:invalid-type:{Text}"),
+			crate::TypeScript::Parse::Diagnostic::Body {
+				Message:format!("invalid type `{Text}`"),
+
+				Severity:String::from("error"),
+
+				Code:None,
+
+				Start:0,
+
+				End:0,
+
+				Help:None,
+			},
+		)]);
+	}
+
+	for Each in Parsed.program.body {
+		if let Statement::TSTypeAliasDeclaration(Decl) = Each {
+			return Ok(Decl.unbox().type_annotation);
+		}
+	}
+
+	Err(vec![Diagnostic::From_Body(
+		format!("TypeScriptParseDiagnostic:no-type:{Text}"),
+		crate::TypeScript::Parse::Diagnostic::Body {
+			Message:format!("no type parsed for `{Text}`"),
 
 			Severity:String::from("error"),
 
@@ -31,32 +57,12 @@ pub fn Fn<'a>(
 			End:0,
 
 			Help:None,
-		}]);
-	}
-
-	for Each in Parsed.program.body {
-		if let Statement::TSTypeAliasDeclaration(Decl) = Each {
-			return Ok(Decl.unbox().type_annotation);
-		}
-	}
-
-	Err(vec![Diagnostic {
-		Message:format!("no type parsed for `{Text}`"),
-
-		Severity:String::from("error"),
-
-		Code:None,
-
-		Start:0,
-
-		End:0,
-
-		Help:None,
-	}])
+		},
+	)])
 }
 
 use oxc_allocator::Allocator;
 use oxc_ast::ast::{Statement, TSType};
 use oxc_span::SourceType;
 
-use crate::TypeScript::Parse::Diagnostic::Struct as Diagnostic;
+use crate::TypeScript::Parse::Diagnostic::ParseDiagnostic as Diagnostic;

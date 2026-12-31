@@ -5,5 +5,5 @@ impl Connective {
 	pub fn Text(&self) -> String { Canonical(&self.Nodes, &self.Connections) }
 }
 
-use super::Struct as Connective;
+use super::StructureConnective as Connective;
 use crate::Graph::Fold::Canonical::Fn as Canonical;

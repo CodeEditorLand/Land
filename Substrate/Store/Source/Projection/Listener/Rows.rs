@@ -15,7 +15,7 @@ pub fn Fn(
 
 	let Family = crate::Foundation::Family::All::Fn()
 		.into_iter()
-		.find(|Each| Each.Name == One.Table)
+		.find(|Each| Each.Name() == One.Table)
 		.ok_or_else(|| {
 			format!(
 				"listener `{ID}` watches `{}`, which no family owns",
@@ -23,7 +23,7 @@ pub fn Fn(
 			)
 		})?;
 
-	let Rows = (Family.Rows)(Store)?;
+	let Rows = (Family.Hooks.Rows)(Store)?;
 
 	let mut Out:Vec<serde_json::Value> = Vec::new();
 

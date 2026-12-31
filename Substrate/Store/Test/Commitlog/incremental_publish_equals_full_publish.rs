@@ -203,23 +203,23 @@ fn Fn() {
 	let Full_Derived = Scratch("derived-incremental-full");
 
 	let Make = |Key:&str, Provenance:&str| {
-		LibraryStore::Derived::Row::Type {
-			Kind:LibraryStore::Derived::Kind::Enum::DecisionPolicy,
+		LibraryStore::Derived::Row::DerivedRowType {
+			Kind:LibraryStore::Derived::Kind::DerivedKindEnum::DecisionPolicy,
 
 			Key:Key.to_string(),
 
 			Values:vec![
-				LibraryStore::Derived::Column::Type {
+				LibraryStore::Derived::Column::DerivedColumn {
 					Name:String::from("Kind"),
 
-					Value:LibraryStore::Derived::Value::Enum::Text(
+					Value:LibraryStore::Derived::Value::DerivedValueEnum::Text(
 						String::from("Test"),
 					),
 				},
-				LibraryStore::Derived::Column::Type {
+				LibraryStore::Derived::Column::DerivedColumn {
 					Name:String::from("Key"),
 
-					Value:LibraryStore::Derived::Value::Enum::Text(
+					Value:LibraryStore::Derived::Value::DerivedValueEnum::Text(
 						Key.to_string(),
 					),
 				},
@@ -280,13 +280,13 @@ fn Fn() {
 
 	let Partial_Rows = LibraryStore::Derived::Read::Fn(
 		&Partial_Derived,
-		LibraryStore::Derived::Kind::Enum::DecisionPolicy,
+		LibraryStore::Derived::Kind::DerivedKindEnum::DecisionPolicy,
 	)
 	.expect("read partial derived");
 
 	let Full_Rows = LibraryStore::Derived::Read::Fn(
 		&Full_Derived,
-		LibraryStore::Derived::Kind::Enum::DecisionPolicy,
+		LibraryStore::Derived::Kind::DerivedKindEnum::DecisionPolicy,
 	)
 	.expect("read full derived");
 
@@ -310,10 +310,11 @@ fn Fn() {
 
 	// Derived metadata seals the same canonical digest owner the family tables
 	// use, and the algorithm tag stays the derived contract tag.
-	let Metadata_Value:serde_json::Value = serde_json::from_slice(
-		Partial_Metadata.as_deref().expect("derived metadata bytes"),
-	)
-	.expect("derived metadata JSON");
+	let Metadata_Value:serde_json::Value =
+		LibraryStore::Foundation::Metadata::Decode(
+			Partial_Metadata.as_deref().expect("derived metadata bytes"),
+		)
+		.expect("derived metadata");
 
 	let Three_Bytes =
 		LibraryStore::Derived::Codec::Encode(&Three).expect("encode three");

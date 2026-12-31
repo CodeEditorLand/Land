@@ -20,6 +20,7 @@ path = "Source/Library.rs"
 
 [dependencies]
 # --- Workspace crates ---
+Carrier = { workspace = true }
 Compositional = { workspace = true }
 Hosted = { workspace = true }
 Kernel = { workspace = true }
@@ -40,3 +41,7 @@ path = "Test/File.rs"
 [[test]]
 name = "Render"
 path = "Test/Render.rs"
+
+[[test]]
+name = "Carrier"
+path = "Test/Carrier.rs"

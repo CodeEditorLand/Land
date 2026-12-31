@@ -116,4 +116,4 @@ pub fn Fn(Source:&str, Edits:&[Edit]) -> Result<String, Refusal> {
 	Ok(Result)
 }
 
-use super::{Edit::Struct as Edit, Refusal::Enum as Refusal};
+use super::{Edit::PatchEdit as Edit, Refusal::PatchRefusal as Refusal};

@@ -2,23 +2,23 @@
 
 #[test]
 fn Fn() {
-	let Attempt = Invocation::Struct::New(Activation::Struct::New(
-		Cue::Struct::New("build.cell", Machine::Enum::Build),
-		Guard::Struct::New("allowed", true),
+	let Attempt = Invocation::ActivationInvocation::New(Activation::ActivationActivation::New(
+		Cue::ActivationCue::New("build.cell", Machine::ActivationMachine::Build),
+		Guard::ActivationGuard::New("allowed", true),
 	));
 
 	assert!(
-		Receipt::Struct::New(Attempt.clone(), Outcome::Enum::Completed, "ok")
+		Receipt::ActivationReceipt::New(Attempt.clone(), Outcome::ActivationOutcomeEnum::Completed, "ok")
 			.Passed()
 	);
 
 	assert!(
-		!Receipt::Struct::New(Attempt.clone(), Outcome::Enum::Refused, "no")
+		!Receipt::ActivationReceipt::New(Attempt.clone(), Outcome::ActivationOutcomeEnum::Refused, "no")
 			.Passed()
 	);
 
 	assert!(
-		!Receipt::Struct::New(Attempt, Outcome::Enum::Failed, "err").Passed()
+		!Receipt::ActivationReceipt::New(Attempt, Outcome::ActivationOutcomeEnum::Failed, "err").Passed()
 	);
 }
 

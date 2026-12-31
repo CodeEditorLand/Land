@@ -2,28 +2,28 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&TokenStream) -> Result<Option<(bool, String)>, String>` MUST read a
-//!   nested `#[Rail::when("...")]` or `#[Rail::unless("...")]` attribute body,
-//!   if that is what the bracket group holds.
+//! - `Fn(&TokenStream) -> Result<Option<Guard>, String>` MUST read a nested
+//!   `#[Rail::when("...")]` or `#[Rail::unless("...")]` attribute body into
+//!   its `Guard` descriptor, if that is what the bracket group holds.
 //! - A non-literal path, a path without `Capability/`, or a raw `land_cap_*`
 //!   flag MUST be refused.
 //!
 //! ## Limits
 //!
-//! - Recognises `Rail` and `Connective` attributes only.
+//! - Recognises the `Rail` attribute only; the retired `Connective` facade
+//!   alias is no longer recognised.
 
-/// Read a nested `#[Rail::when("...")]` attribute body, if that is what
-/// the bracket group holds.
+/// Read a nested `#[Rail::when("...")]` attribute body into its `Guard`.
 pub(crate) fn Fn(
 	Stream:&TokenStream2,
-) -> Result<Option<(bool, String)>, String> {
+) -> Result<Option<super::Descriptor::Guard>, String> {
 	let Tokens:Vec<TokenTree> = Stream.clone().into_iter().collect();
 
 	let Some(TokenTree::Ident(Crate)) = Tokens.first() else {
 		return Ok(None);
 	};
 
-	if Crate != "Rail" && Crate != "Connective" {
+	if Crate != "Rail" {
 		return Ok(None);
 	}
 
@@ -62,7 +62,10 @@ pub(crate) fn Fn(
 	let Path = syn::parse2::<LitStr>(Arguments.stream())
 		.map_err(|Error| Error.to_string())?;
 
-	Ok(Some((Negate, Flag_From_Path(&Path.value())?)))
+	Ok(Some(super::Descriptor::Guard {
+		Ability:Flag_From_Path(&Path.value())?,
+		Negate,
+	}))
 }
 
 use proc_macro2::{Delimiter, TokenStream as TokenStream2, TokenTree};

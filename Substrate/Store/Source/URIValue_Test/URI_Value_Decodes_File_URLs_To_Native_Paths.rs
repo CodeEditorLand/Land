@@ -1,7 +1,7 @@
 //! # LibraryStore::URIValue_Test::URI_Value_Decodes_File_URLs_To_Native_Paths: file URLs decode to native paths
 
 #[test]
-fn uri_value_decodes_file_urls_to_native_paths() {
+fn Decode_File_URLs_To_Native_Paths() {
 	assert_eq!(
 		Text::Fn("file:///home/user/a%20b"),
 		Rooted::Fn("home/user/a b")

@@ -3,7 +3,7 @@
 /// Read one parsed type tail back into a model type.
 pub(in crate::TypeScript::Machine) fn Fn(
 	Type:&TSType<'_>,
-) -> Option<Model::Type::Enum> {
+) -> Option<Model::Type::TypeScriptModelEnum> {
 	match Type {
 		TSType::TSTypeReference(Ref) => {
 			let Name = match &Ref.type_name {
@@ -14,16 +14,16 @@ pub(in crate::TypeScript::Machine) fn Fn(
 
 			match &Ref.type_arguments {
 				Some(Arguments) => {
-					let mut Params:Vec<Model::Type::Enum> = Vec::new();
+					let mut Params:Vec<Model::Type::TypeScriptModelEnum> = Vec::new();
 
 					for Each in &Arguments.params {
 						Params.push(Fn(Each)?);
 					}
 
-					Some(Model::Type::Enum::Generic(Name, Params))
+					Some(Model::Type::TypeScriptModelEnum::Generic(Name, Params))
 				},
 
-				None => Some(Model::Type::Enum::Named(Name)),
+				None => Some(Model::Type::TypeScriptModelEnum::Named(Name)),
 			}
 		},
 
@@ -35,7 +35,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 		{
 			match &Operator.type_annotation {
 				TSType::TSArrayType(Array) => {
-					Some(Model::Type::Enum::ReadonlyArray(Box::new(Fn(
+					Some(Model::Type::TypeScriptModelEnum::ReadonlyArray(Box::new(Fn(
 						&Array.element_type,
 					)?)))
 				},
@@ -45,81 +45,81 @@ pub(in crate::TypeScript::Machine) fn Fn(
 		},
 
 		TSType::TSStringKeyword(_) => {
-			Some(Model::Type::Enum::Named("string".to_string()))
+			Some(Model::Type::TypeScriptModelEnum::Named("string".to_string()))
 		},
 
 		TSType::TSNumberKeyword(_) => {
-			Some(Model::Type::Enum::Named("number".to_string()))
+			Some(Model::Type::TypeScriptModelEnum::Named("number".to_string()))
 		},
 
 		TSType::TSBooleanKeyword(_) => {
-			Some(Model::Type::Enum::Named("boolean".to_string()))
+			Some(Model::Type::TypeScriptModelEnum::Named("boolean".to_string()))
 		},
 
 		TSType::TSAnyKeyword(_) => {
-			Some(Model::Type::Enum::Named("any".to_string()))
+			Some(Model::Type::TypeScriptModelEnum::Named("any".to_string()))
 		},
 
 		TSType::TSUnknownKeyword(_) => {
-			Some(Model::Type::Enum::Named("unknown".to_string()))
+			Some(Model::Type::TypeScriptModelEnum::Named("unknown".to_string()))
 		},
 
 		TSType::TSNeverKeyword(_) => {
-			Some(Model::Type::Enum::Named("never".to_string()))
+			Some(Model::Type::TypeScriptModelEnum::Named("never".to_string()))
 		},
 
 		TSType::TSVoidKeyword(_) => {
-			Some(Model::Type::Enum::Named("void".to_string()))
+			Some(Model::Type::TypeScriptModelEnum::Named("void".to_string()))
 		},
 
 		TSType::TSNullKeyword(_) => {
-			Some(Model::Type::Enum::Named("null".to_string()))
+			Some(Model::Type::TypeScriptModelEnum::Named("null".to_string()))
 		},
 
 		TSType::TSUndefinedKeyword(_) => {
-			Some(Model::Type::Enum::Named("undefined".to_string()))
+			Some(Model::Type::TypeScriptModelEnum::Named("undefined".to_string()))
 		},
 
 		TSType::TSObjectKeyword(_) => {
-			Some(Model::Type::Enum::Named("object".to_string()))
+			Some(Model::Type::TypeScriptModelEnum::Named("object".to_string()))
 		},
 
 		TSType::TSBigIntKeyword(_) => {
-			Some(Model::Type::Enum::Named("bigint".to_string()))
+			Some(Model::Type::TypeScriptModelEnum::Named("bigint".to_string()))
 		},
 
 		TSType::TSSymbolKeyword(_) => {
-			Some(Model::Type::Enum::Named("symbol".to_string()))
+			Some(Model::Type::TypeScriptModelEnum::Named("symbol".to_string()))
 		},
 
 		TSType::TSArrayType(Array) => {
-			Some(Model::Type::Enum::Array(Box::new(Fn(&Array.element_type)?)))
+			Some(Model::Type::TypeScriptModelEnum::Array(Box::new(Fn(&Array.element_type)?)))
 		},
 
 		TSType::TSTupleType(Tuple) => {
-			let mut Elements:Vec<Model::Type::Enum> = Vec::new();
+			let mut Elements:Vec<Model::Type::TypeScriptModelEnum> = Vec::new();
 
 			for Each in &Tuple.element_types {
 				Elements.push(Fn(Each.as_ts_type()?)?);
 			}
 
-			Some(Model::Type::Enum::Tuple(Elements))
+			Some(Model::Type::TypeScriptModelEnum::Tuple(Elements))
 		},
 
 		TSType::TSUnionType(Union) => {
-			let mut Types:Vec<Model::Type::Enum> = Vec::new();
+			let mut Types:Vec<Model::Type::TypeScriptModelEnum> = Vec::new();
 
 			for Each in &Union.types {
 				Types.push(Fn(Each)?);
 			}
 
-			Some(Model::Type::Enum::Union(Types))
+			Some(Model::Type::TypeScriptModelEnum::Union(Types))
 		},
 
 		TSType::TSLiteralType(Literal) => {
 			match &Literal.literal {
 				TSLiteral::StringLiteral(Text) => {
-					Some(Model::Type::Enum::Literal(
+					Some(Model::Type::TypeScriptModelEnum::Literal(
 						Text.value.as_str()?.to_string(),
 					))
 				},

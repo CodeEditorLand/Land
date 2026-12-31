@@ -50,7 +50,7 @@ use proc_macro2::{
 
 use crate::Lexeme::Piece::{
 	Convert::From_Group::Fn as From_Group,
-	Enum as Piece,
-	Token::Leaf::Struct as Leaf,
-	Tree::Group::Struct as Group,
+	LexemePiece as Piece,
+	Token::Leaf::TokenLeaf as Leaf,
+	Tree::Group::TreeGroup as Group,
 };

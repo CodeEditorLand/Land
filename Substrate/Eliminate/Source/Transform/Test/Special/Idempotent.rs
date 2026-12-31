@@ -2,7 +2,7 @@
 
 #[test]
 fn Idempotent() {
-	let ResolvedOptions = Options::Struct::Default();
+	let ResolvedOptions = Options::New::Fn();
 
 	let First = crate::Transform::Apply::Run::Fn(
 		r#"fn f() { let X = 5; g(X); }"#,

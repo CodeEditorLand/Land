@@ -42,6 +42,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
+pub mod Carrier;
+
 pub mod Material;
 
 pub mod Vocabulary;

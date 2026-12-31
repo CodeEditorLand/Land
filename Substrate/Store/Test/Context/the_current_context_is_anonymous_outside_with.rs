@@ -9,7 +9,7 @@
 fn Fn() {
 	let At = Scratch("anon");
 
-	assert_eq!(Context::Current::Fn(), Context::Type::Struct::Anonymous());
+	assert_eq!(Context::Current::Fn(), Context::Type::Anonymous::Fn());
 
 	let _ = std::fs::remove_file(&At);
 }

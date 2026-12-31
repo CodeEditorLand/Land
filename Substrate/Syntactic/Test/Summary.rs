@@ -2,9 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Summary::Type::Struct::New` MUST keep language, items, imports and bytes.
-//! - `Count(<Kind>)` MUST count only items of that kind in source order.
-//! - The summary MUST round-trip through JSON (serde).
+//! - `Summary::Type::New::Fn` MUST keep language, items, imports and bytes in the
+//!   canonical summary Container row body.
+//! - `Summary::Type::Count::Fn` MUST count only items of that kind in source order.
+//! - The summary row MUST be content-addressed and project canonical
+//!   `Link<Contains>` and `Link<References>` relations.
 //!
 //! ## Limits
 //!
@@ -38,5 +40,5 @@ pub mod new_keeps_language_items_imports_and_bytes;
 #[path = "Summary/count_counts_only_the_requested_kind.rs"]
 pub mod count_counts_only_the_requested_kind;
 
-#[path = "Summary/summary_round_trips_through_json.rs"]
-pub mod summary_round_trips_through_json;
+#[path = "Summary/summary_row_identity_and_links.rs"]
+pub mod summary_row_identity_and_links;

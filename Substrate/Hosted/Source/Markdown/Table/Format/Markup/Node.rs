@@ -9,7 +9,7 @@
 //! - Private to `Markdown::Table::Format`; a plain data shape.
 
 /// One element or text node of a markup table.
-pub(in crate::Markdown::Table::Format) struct Struct {
+pub(in crate::Markdown::Table::Format) struct MarkupNode {
 	/// The lowercased element name, or empty for a text node.
 	pub(in crate::Markdown::Table::Format) Name:String,
 
@@ -20,7 +20,7 @@ pub(in crate::Markdown::Table::Format) struct Struct {
 	pub(in crate::Markdown::Table::Format) SelfClosing:bool,
 
 	/// The element's child nodes, in source order.
-	pub(in crate::Markdown::Table::Format) Children:Vec<Struct>,
+	pub(in crate::Markdown::Table::Format) Children:Vec<MarkupNode>,
 
 	/// The node's text, when it is a text node.
 	pub(in crate::Markdown::Table::Format) Text:Option<String>,

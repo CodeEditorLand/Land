@@ -39,22 +39,17 @@ macro_rules! Projection {
 
 			Revision:&str,
 		) -> Result<String, String> {
-			const PLAN:Projective::Render::Plan::Struct = Projective::Render::Plan::Struct {
-				Element:env!("CARGO_PKG_NAME"),
+			let Plan = Projective::Render::Plan::New(
+				env!("CARGO_PKG_NAME"),
 
-				Title:$Title,
+				$Title,
 
-				Destination:"",
+				"",
 
-				Selection:"",
+				"",
 
-				Columns:&[
-					$(Projective::Render::Column::Struct {
-						Header:$Header,
-						Template:$Template,
-					}),+
-				],
-			};
+				&[$(($Header, $Template)),+],
+			);
 
 			let Rows = $Rows(Store)?;
 
@@ -70,7 +65,7 @@ macro_rules! Projection {
 				$( .filter($Selection) )?
 				.collect();
 
-			Ok(Projective::Render::Table::Fn(&PLAN, Revision, &Values))
+			Ok(Projective::Render::Table::Fn(&Plan, Revision, &Values))
 		}
 	};
 }

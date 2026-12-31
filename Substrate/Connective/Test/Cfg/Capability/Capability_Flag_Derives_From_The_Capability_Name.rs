@@ -47,4 +47,4 @@ fn Fn() {
 	);
 }
 
-use Compositional::Cfg::Cfg::Struct as Cfg;
+use Compositional::Cfg::Cfg::CfgCfg as Cfg;

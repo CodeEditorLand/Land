@@ -51,7 +51,7 @@ pub fn Fn(Source:&str) -> String {
 
 	let mut Out:Vec<&str> = Vec::with_capacity(Lines.len() * 2);
 
-	let mut State = super::super::State::Struct::default();
+	let mut State = super::super::State::BlankStateRow::default();
 
 	for (Index, Line) in Lines.iter().enumerate() {
 		let One = &Info[Index];
@@ -61,7 +61,7 @@ pub fn Fn(Source:&str) -> String {
 		if !State.Block && !One.String {
 			super::super::Step::Fn(
 				&mut State,
-				&super::super::Scan::Struct {
+				&super::super::Scan::BlankScan {
 					Paren:One.Paren,
 
 					Brace:One.Brace,

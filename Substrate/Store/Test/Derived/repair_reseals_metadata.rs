@@ -4,21 +4,21 @@
 fn Fn() {
 	let Store = crate::Support::Shared::Scratch::Fn("derived-repair");
 
-	let Valid = Row::Type {
-		Kind:Kind::Enum::CrossLanguage,
+	let Valid = Row::DerivedRowType {
+		Kind:Kind::DerivedKindEnum::CrossLanguage,
 
 		Key:String::from("Sample"),
 
 		Values:vec![
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Contract"),
 
-				Value:Value::Enum::Text(String::from("Sample")),
+				Value:Value::DerivedValueEnum::Text(String::from("Sample")),
 			},
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Fields"),
 
-				Value:Value::Enum::TextList(vec![String::from("id:string")]),
+				Value:Value::DerivedValueEnum::TextList(vec![String::from("id:string")]),
 			},
 		],
 
@@ -54,7 +54,7 @@ fn Fn() {
 		Write.commit().expect("commits");
 	}
 
-	let Problem = Read::Fn(&Store, Kind::Enum::CrossLanguage)
+	let Problem = Read::Fn(&Store, Kind::DerivedKindEnum::CrossLanguage)
 		.expect_err("missing metadata refused");
 
 	assert!(Problem.contains("metadata"), "problem was: {Problem}");
@@ -74,7 +74,7 @@ fn Fn() {
 	assert!(Outcome.Kinds_Sealed >= 1);
 
 	assert_eq!(
-		Read::Fn(&Store, Kind::Enum::CrossLanguage).expect("reads"),
+		Read::Fn(&Store, Kind::DerivedKindEnum::CrossLanguage).expect("reads"),
 		vec![Valid]
 	);
 

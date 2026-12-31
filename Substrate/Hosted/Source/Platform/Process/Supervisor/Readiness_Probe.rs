@@ -258,7 +258,7 @@ mod Test {
 	use super::*;
 
 	#[test]
-	fn Parse_Status_Code_Accepts_HTTP_Status_Lines() {
+	fn Parse_HTTP_Status_Lines_And_Refuse_Garbage() {
 		assert_eq!(Parse_Status_Code("HTTP/1.1 200 OK"), Some(200));
 
 		assert_eq!(Parse_Status_Code("HTTP/1.0 304 Not Modified"), Some(304));
@@ -276,7 +276,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Parse_HTTP_URL_Extracts_Host_Port_And_Path() {
+	fn Parse_HTTP_URL_Into_Host_Port_And_Path_And_Refuse_Invalid() {
 		assert_eq!(
 			Parse_HTTP_URL("http://127.0.0.1:4123/"),
 			Ok((String::from("127.0.0.1"), 4123, String::from("/")))

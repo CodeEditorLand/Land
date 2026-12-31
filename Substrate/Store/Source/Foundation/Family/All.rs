@@ -2,7 +2,7 @@
 
 /// The registry of declared families. A new family is one `Family!`
 /// declaration and one line here.
-pub fn Fn() -> Vec<Tabular::Record::Descriptor::Struct> {
+pub fn Fn() -> Vec<Tabular::Record::Descriptor::RecordDescriptor> {
 	vec![
 		crate::Foundation::Error::Descriptor(),
 		crate::Workflow::Need::Descriptor(),
@@ -54,6 +54,13 @@ pub fn Fn() -> Vec<Tabular::Record::Descriptor::Struct> {
 		crate::Projection::View::Descriptor(),
 		crate::Knowledge::ProducedBy::Descriptor(),
 		crate::Knowledge::Concept::Descriptor(),
+		crate::Knowledge::Container::Descriptor(),
+		crate::Knowledge::ContainerChannel::Descriptor(),
+		crate::Knowledge::ContainerRoute::Descriptor(),
+		crate::Knowledge::ContainerDelivery::Descriptor(),
+		crate::Knowledge::ContainerFacet::Descriptor(),
+		crate::Knowledge::ContainerPlaceholder::Descriptor(),
+		crate::Knowledge::ContainerMeasurement::Descriptor(),
 		crate::Projection::Column::Descriptor(),
 		crate::Projection::Filter::Descriptor(),
 		crate::Projection::Listener::Descriptor(),

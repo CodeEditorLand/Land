@@ -313,7 +313,7 @@ mod Tests {
 	}
 
 	#[test]
-	fn Store_Path_Streams_File_Into_Verified_Object() {
+	fn Store_Verified_Object_From_Path() {
 		let Root = TestSupport::Scratch::Dir::Fn("hosted-cache-object", "store-path");
 
 		let Cache = Root.join("cache");
@@ -337,7 +337,7 @@ mod Tests {
 	}
 
 	#[test]
-	fn Store_Path_Heals_Corrupt_Object_And_Rejects_Mismatched_Source() {
+	fn Heal_Corrupt_Object_And_Reject_Mismatched_Source() {
 		let Root = TestSupport::Scratch::Dir::Fn(
 			"hosted-cache-object",
 			"store-path-heal",
@@ -389,7 +389,7 @@ mod Tests {
 	}
 
 	#[test]
-	fn Read_In_Returns_Verified_Bytes_And_Rejects_Corrupt_Object() {
+	fn Read_Verified_Bytes_And_Reject_Corrupt_Object() {
 		let Root = TestSupport::Scratch::Dir::Fn("hosted-cache-object", "read-in");
 
 		let Cache = Root.join("cache");

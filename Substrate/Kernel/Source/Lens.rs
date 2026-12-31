@@ -32,7 +32,7 @@ pub mod New;
 pub mod Set;
 
 /// A typed getter/setter pair over a part of a whole.
-pub struct Struct<Whole, Part> {
+pub struct KernelLens<Whole, Part> {
 	Get:fn(&Whole) -> Part,
 
 	Set:fn(&mut Whole, Part),

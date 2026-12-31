@@ -2,7 +2,7 @@
 
 /// One diagnostic produced by a check.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Struct {
+pub struct CheckDiagnostic {
 	pub Check:String,
 
 	pub Subject:String,

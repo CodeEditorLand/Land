@@ -77,5 +77,5 @@ impl Dialect {
 	}
 }
 
-use super::Struct as Dialect;
-use crate::Vocabulary::Version::Version::Struct as Version;
+use super::DialectDialect as Dialect;
+use crate::Vocabulary::Version::Version::VersionVersion as Version;

@@ -85,12 +85,12 @@ use proc_macro2::{
 };
 
 use crate::Lexeme::Piece::{
-	Enum as Piece,
+	LexemePiece as Piece,
 	Text::Needs_Space::Fn as Needs_Space,
 	Token::{
-		Delimiter::Enum as Delimiter,
-		Kind::Enum as Kind,
-		Leaf::Struct as Leaf,
+		Delimiter::TokenDelimiter as Delimiter,
+		Kind::TokenKindEnum as Kind,
+		Leaf::TokenLeaf as Leaf,
 	},
-	Tree::Group::Struct as Group,
+	Tree::Group::TreeGroup as Group,
 };

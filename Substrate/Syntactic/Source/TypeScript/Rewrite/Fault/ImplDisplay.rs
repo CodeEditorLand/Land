@@ -1,6 +1,6 @@
 //! # Syntactic::TypeScript::Rewrite::Fault::ImplDisplay: display for rewrite faults
 
-impl fmt::Display for super::Enum {
+impl fmt::Display for super::RewriteFaultEnum {
 	fn fmt(&self, Form:&mut fmt::Formatter<'_>) -> fmt::Result {
 		match self {
 			Fault::Parse(Diagnostics) => {
@@ -30,8 +30,8 @@ impl fmt::Display for super::Enum {
 	}
 }
 
-impl std::error::Error for super::Enum {}
+impl std::error::Error for super::RewriteFaultEnum {}
 
 use std::fmt;
 
-use crate::TypeScript::Rewrite::Fault::Enum as Fault;
+use crate::TypeScript::Rewrite::Fault::RewriteFaultEnum as Fault;

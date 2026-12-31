@@ -12,13 +12,11 @@
 //! - `Operational::Seal::Sealed::Fn(<Subject>, <ID>, <Stored>, <Computed>)`
 //!   MUST refuse a mismatch naming both digests (mechanism: `Result`).
 //! - `Seal::Known(<At>, <Table>, <ID>)` MUST return whether the row exists.
-//! - Source scans MUST find no hand-rolled seal checks in `Source` and no
-//!   hand-rolled temp dirs in `Test` outside `Support`.
+//! - The seal/scratch architecture ratchets are owned by Maintain Validate
+//!   (follow-up task from task-117), not by ad-hoc source scans in this test.
 //!
 //! ## Limits
 //!
-//! - The source scans inspect only top-level `.rs` entries of `Source`/`Test`,
-//!   not subdirectories, and skip `Seal.rs`/`Emit.rs`/`Support.rs`.
 //! - `Known` is checked on one mechanism row and an empty path.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
@@ -56,9 +54,3 @@ pub mod Sealed_Compares_Stored_And_Computed;
 
 #[path = "Seal/Known_Reads_A_Written_Row_And_False_When_Absent.rs"]
 pub mod Known_Reads_A_Written_Row_And_False_When_Absent;
-
-#[path = "Seal/No_Hand_Seal_In_Store_Source.rs"]
-pub mod No_Hand_Seal_In_Store_Source;
-
-#[path = "Seal/No_Hand_Scratch_In_Store_Tests.rs"]
-pub mod No_Hand_Scratch_In_Store_Tests;

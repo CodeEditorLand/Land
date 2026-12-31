@@ -10,10 +10,7 @@ fn Fn() {
 
         g(X);
     }"#,
-			Options::Struct {
-				InlineComments:true,
-				..Options::Struct::Default()
-			}
+			Options::New::With_Inline_Comments()
 		),
 		norm("fn f() { g(5); }")
 	);

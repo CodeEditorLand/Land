@@ -1,7 +1,7 @@
 //! # Eliminate::Transform::Locate::Edit::Fn: apply the edits in one pass
 
 /// Apply the edits in one pass, or refuse the whole set.
-pub fn Fn(Source:&str, Edits:&[Struct]) -> Option<String> {
+pub fn Fn(Source:&str, Edits:&[LocateEdit]) -> Option<String> {
 	let mut Sorted = Edits.to_vec();
 
 	Sorted.sort_by_key(|Each| Each.Start);
@@ -55,4 +55,4 @@ pub fn Fn(Source:&str, Edits:&[Struct]) -> Option<String> {
 	Some(Result)
 }
 
-use super::Struct;
+use super::LocateEdit;

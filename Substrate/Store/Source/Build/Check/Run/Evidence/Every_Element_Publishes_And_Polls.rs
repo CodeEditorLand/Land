@@ -27,12 +27,12 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		Elements.dedup();
 
 		for Element in Elements {
-			let Needs:Vec<crate::Runtime::Poll::Need::Struct> = Snapshot
+			let Needs:Vec<crate::Runtime::Poll::Need::PollNeed> = Snapshot
 				.Claims
 				.iter()
 				.filter(|Each| Each.Element == Element)
 				.map(|Each| {
-					crate::Runtime::Poll::Need::Struct {
+					crate::Runtime::Poll::Need::PollNeed {
 						From:Each.From.as_str(),
 
 						Kind:Each.Kind.as_str(),
@@ -75,6 +75,6 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 use std::path::Path;
 
 use super::super::super::super::{
-	Diagnostic::Struct as Diagnostic,
+	Diagnostic::CheckDiagnostic as Diagnostic,
 	One::Fn as One,
 };

@@ -14,7 +14,7 @@
 
 /// One declared column shape.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Enum {
+pub enum SchemaShapeEnum {
 	/// One text value.
 	Text,
 
@@ -29,41 +29,41 @@ pub enum Enum {
 }
 
 /// The shape of one column value.
-pub fn Of(Each:&Value::Enum) -> Enum {
+pub fn Of(Each:&Value::DerivedValueEnum) -> SchemaShapeEnum {
 	match Each {
-		Value::Enum::Text(_) => Enum::Text,
+		Value::DerivedValueEnum::Text(_) => SchemaShapeEnum::Text,
 
-		Value::Enum::Flag(_) => Enum::Flag,
+		Value::DerivedValueEnum::Flag(_) => SchemaShapeEnum::Flag,
 
-		Value::Enum::Unsigned(_) => Enum::Unsigned,
+		Value::DerivedValueEnum::Unsigned(_) => SchemaShapeEnum::Unsigned,
 
-		Value::Enum::TextList(_) => Enum::TextList,
+		Value::DerivedValueEnum::TextList(_) => SchemaShapeEnum::TextList,
 	}
 }
 
 /// The shape of one borrowed column value.
-pub fn Of_View(Each:&Codec::Value_View<'_>) -> Enum {
+pub fn Of_View(Each:&Codec::Value_View<'_>) -> SchemaShapeEnum {
 	match Each {
-		Codec::Value_View::Text(_) => Enum::Text,
+		Codec::Value_View::Text(_) => SchemaShapeEnum::Text,
 
-		Codec::Value_View::Flag(_) => Enum::Flag,
+		Codec::Value_View::Flag(_) => SchemaShapeEnum::Flag,
 
-		Codec::Value_View::Unsigned(_) => Enum::Unsigned,
+		Codec::Value_View::Unsigned(_) => SchemaShapeEnum::Unsigned,
 
-		Codec::Value_View::TextList(_) => Enum::TextList,
+		Codec::Value_View::TextList(_) => SchemaShapeEnum::TextList,
 	}
 }
 
 /// The stable name of one shape.
-pub fn Name(Shape:Enum) -> &'static str {
+pub fn Name(Shape:SchemaShapeEnum) -> &'static str {
 	match Shape {
-		Enum::Text => "Text",
+		SchemaShapeEnum::Text => "Text",
 
-		Enum::Flag => "Flag",
+		SchemaShapeEnum::Flag => "Flag",
 
-		Enum::Unsigned => "Unsigned",
+		SchemaShapeEnum::Unsigned => "Unsigned",
 
-		Enum::TextList => "TextList",
+		SchemaShapeEnum::TextList => "TextList",
 	}
 }
 

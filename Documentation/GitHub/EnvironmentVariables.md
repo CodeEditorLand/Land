@@ -27,9 +27,32 @@ which exposes the read helpers (`ReadEnvironment`, `ReadEnvironmentText`) and
 the write helpers (`WriteEnvironmentText`, `ReplaceEnvironment`); per-owner
 typed accessors live in `EnvironmentRegistry/<Owner>.ts` and the main module
 re-exports both. The `environment-registry` validator checks row uniqueness and
-projection freshness and reports the current row count. This document is the
-domain reference for the `.env.Land*` layers and runtime knobs; it does not pin
-a row count.
+projection freshness and reports the current row count.
+
+The layered `.env.Land*` files, their `.Sample` fallbacks and the
+`environment_variables`, `env_prefixes` and `profile_aliases` blocks of
+`.vscode/land-config.json` are generated projections of the one
+`Template::EnvironmentLayerDescriptor` owner in
+`Element/Maintain/Configuration/Source/Template/EnvironmentLayerDescriptor/`:
+`Maintain Codegen Profiles` (also folded into `Maintain Template`) projects
+them as digest-keyed write-if-changed outputs, `--Check` and the `TemplateCheck`
+gate verify freshness, and `Validate::Fn` checks every active layer key through
+`Hosted::Environment::Vocabulary::Known` and the `environment-registry`
+validator checks the vocabulary. `Hosted::Environment::Vocabulary` is the one
+typed vocabulary owner for every environment-variable name: `Registry::Rows()`
+rows with generated accessors classify `Registry`, the land-config inventory
+rows live once in `External_Rows()` and classify `External` (or `Registry` when
+they overlap a registry row), and build-computed overlay keys (`CargoFeatures`,
+`Skip`, `Mute`, `Wire`) live in `Derived_Rows()` with their consumer owner.
+`Template::EnvironmentLayerDescriptor` owns only the `.env.Land*` layer rows,
+the inventory layer layout/comments and the route aliases. Its projection also
+emits the `.gitignore` `environment-ignores` region for the gitignored local
+overrides and validates that `turbo.json` `globalDependencies`/`globalEnv`
+cover every projected env file and vocabulary name (`Validate::Turbo`). Edit
+the descriptor or the vocabulary, never the generated `.Sample` files, the
+generated land-config blocks or the generated `.gitignore` region. This document
+is the domain reference for the `.env.Land*` layers and runtime knobs; it does
+not pin a row count.
 
 ---
 
@@ -94,83 +117,24 @@ This design allows:
 
 ## 2. File Hierarchy 🗺️
 
-A working tree carries 32 `.env.Land*` files: 18 tracked files (14 `.Sample`
-defaults plus the four flavor overlays `.env.Land.RustOnly`,
-`.env.Land.NodeFirst`, `.env.Land.Full` and `.env.Land.Reactor`) and 14
-gitignored local overrides.
+The layer hierarchy below is the static projection of `Template::EnvironmentLayerDescriptor::Source::Layers()` (generated tables; do not hand-edit rows — edit the descriptor and regenerate with `Maintain Template`/`Maintain Codegen Profiles` when verification is authorized). `Sample` is the `.Sample` fallback relation (`Same`, `Own` or `Absent`); `Active` marks whether an entry is active in that layer.
 
-### Core (`.env.Land`) ⚙️
-
-| File       | Path                                                            | Purpose                                                                             |
-| ---------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Dev        | `.env.Land`                                                     | Product identity, tier-gating defaults, network ports                               |
-| Sample     | `.env.Land.Sample`                                              | Clean template with all tier defaults                                               |
-| Production | `.env.Land.Production` (template `.env.Land.Production.Sample`) | Production product identity (e.g., `ProductCommit` set to `release` or a `git` SHA) |
-
-### Node (`.env.Land.Node`) ⚙️
-
-| File       | Path                        | Purpose                                                      |
-| ---------- | --------------------------- | ------------------------------------------------------------ |
-| Dev        | `.env.Land.Node`            | `Node.js` runtime config (binary path override, min version) |
-| Sample     | `.env.Land.Node.Sample`     | Template for `Node.js` runtime defaults                      |
-| Production | `.env.Land.Production.Node` | Production `Node.js` overrides                               |
-
-### Extensions (`.env.Land.Extensions`) ⚙️
-
-| File       | Path                              | Purpose                                                                    |
-| ---------- | --------------------------------- | -------------------------------------------------------------------------- |
-| Dev        | `.env.Land.Extensions`            | Extension directory roots, dev/dev-load behavior, dependency install flags |
-| Sample     | `.env.Land.Extensions.Sample`     | Template for extension directory defaults                                  |
-| Production | `.env.Land.Production.Extensions` | Production extension layout overrides                                      |
-
-### Telemetry (`.env.Land.Telemetry`) 📈
-
-| File       | Path                             | Purpose                                                    |
-| ---------- | -------------------------------- | ---------------------------------------------------------- |
-| Dev        | `.env.Land.Telemetry`            | `OTLP` endpoint, exporter toggle, kill switch, span filter |
-| Sample     | `.env.Land.Telemetry.Sample`     | Template with telemetry off                                |
-| Production | `.env.Land.Production.Telemetry` | Production overlay (telemetry off)                         |
-
-### Diagnostics (`.env.Land.Diagnostics`) 🔬
-
-| File       | Path                               | Purpose                                                                           |
-| ---------- | ---------------------------------- | --------------------------------------------------------------------------------- |
-| Dev        | `.env.Land.Diagnostics`            | Debug-only knobs (DevTools, watch, log tracing, disk logging, master kill switch) |
-| Sample     | `.env.Land.Diagnostics.Sample`     | Template with the development defaults                                            |
-| Production | `.env.Land.Production.Diagnostics` | Production overrides (most knobs hard-disabled)                                   |
-
-### Bundled (`.env.Land.Bundled`) 📦
-
-| File       | Path                           | Purpose                                           |
-| ---------- | ------------------------------ | ------------------------------------------------- |
-| Dev        | `.env.Land.Bundled`            | Workbench bundle layout (`Pack` and `Boot` flags) |
-| Sample     | `.env.Land.Bundled.Sample`     | Template for bundled workbench defaults           |
-| Production | `.env.Land.Production.Bundled` | Production bundle layout overrides                |
-
-### Shim (`.env.Land.Shim`) 🧩
-
-| File       | Path                        | Purpose                                        |
-| ---------- | --------------------------- | ---------------------------------------------- |
-| Dev        | `.env.Land.Shim`            | `TierShim` activation level and tier overrides |
-| Sample     | `.env.Land.Shim.Sample`     | Template for the shim overlay                  |
-| Production | `.env.Land.Production.Shim` | Production overlay (`TierShim=None`)           |
-
-### Flavors (`.env.Land.RustOnly`, `.env.Land.NodeFirst`, `.env.Land.Full`, `.env.Land.Reactor`) 🧭
-
-| File                  | Purpose                                                                                                            |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `.env.Land.RustOnly`  | Route every subsystem tier to [`Mountain`][Mountain] ⛰️ (`ProductFlavor=IWTAMMMMMM`)                               |
-| `.env.Land.NodeFirst` | Route every subsystem tier to `Node` (`ProductFlavor=INTNNNNNNN`)                                                  |
-| `.env.Land.Full`      | `NodeDeferred` IPC, [`Mist`][Mist] 🌫️ WebSocket, `Node` Tasks/Auth (`ProductFlavor=IFTNMMMMMM`)                    |
-| `.env.Land.Reactor`   | Opt in to the Reactor/Proactor core (`CargoFeatures=ReactorBackend`); orthogonal to the tier and packaging flavors |
-
-`Element/Maintain/Configuration/Source/Build/Resolution/Variant/Flavor/Flavors.rs`
-(`Flavors::Const`) is the typed owner of the flavor overlay names (`RustOnly`,
-`NodeFirst`, `Full`, `Bundled`, `Reactor`); `Bundled` is also the Bundled domain
-overlay in section 4.6. The tier flavor overlays are selected by
-`Maintain Build --Flavor <name>` or as a `--Variant <name>` expression; they set
-`TierShim=None` as well as the tier rows. The `Reactor` overlay sets
-`CargoFeatures=ReactorBackend`.
+| Layer file | Sample relation | Active keys | Keys |
+| --- | --- | --- | --- |
+| `.env.Land` | `Same` | 49/54 | `ProductVersion`, `ProductCommit`, `ProductQuality`, `ProductNameShort`, `ProductNameLong`, `ProductApplicationName`, `ProductDataFolderName`, `ProductURLProtocol`, `ProductServerApplicationName`, `ProductEmbedderIdentifier`, `ProductFlavor`, `NetworkMountainPort`, `NetworkCocoonPort`, `TierRemoteProcedureCall`, `TierHTTPProxy`, `TierLogger`, `TierIPC`, `TierFileSystem`, `TierFindFiles`, `TierGlob`, `TierFileWatcher`, `TierSchemeAssets`, `TierConfiguration`, `TierDiagnostics`, `TierClipboard`, `TierOpenExternal`, `TierDocumentMirror`, `TierExtensionActivation`, `TierExtensionScan`, `TierModuleCache`, `TierTelemetry`, `TierTerminal`, `TierSCM`, `TierDebug`, `TierLanguageFeatures`, `TierSearch`, `TierOutputChannel`, `TierNativeHost`, `TierTreeView`, `TierStorage`, `TierModel`, `TierTasks`, `TierAuth`, `TierEncryption`, `TierExtensionHost`, `TierWebSocket`, `MistDNS`, `TierCommandEventBroadcast`, `Disable` |
+| `.env.Land.Bundled` | `Same` | 2/2 | `Pack`, `Boot` |
+| `.env.Land.Extensions` | `Same` | 1/8 | `Install` |
+| `.env.Land.Node` | `Same` | 1/2 | `Require` |
+| `.env.Land.Production` | `Same` | 47/47 | `ProductVersion`, `ProductCommit`, `ProductQuality`, `ProductNameShort`, `ProductNameLong`, `ProductApplicationName`, `ProductDataFolderName`, `ProductURLProtocol`, `ProductServerApplicationName`, `ProductEmbedderIdentifier`, `NetworkMountainPort`, `NetworkCocoonPort`, `TierRemoteProcedureCall`, `TierHTTPProxy`, `TierLogger`, `TierIPC`, `TierFileSystem`, `TierFindFiles`, `TierGlob`, `TierFileWatcher`, `TierSchemeAssets`, `TierConfiguration`, `TierDiagnostics`, `TierClipboard`, `TierOpenExternal`, `TierDocumentMirror`, `TierExtensionActivation`, `TierExtensionScan`, `TierModuleCache`, `TierTelemetry`, `TierTerminal`, `TierSCM`, `TierDebug`, `TierLanguageFeatures`, `TierSearch`, `TierOutputChannel`, `TierNativeHost`, `TierTreeView`, `TierStorage`, `TierModel`, `TierTasks`, `TierAuth`, `TierEncryption`, `TierExtensionHost`, `TierWebSocket`, `TierCommandEventBroadcast`, `Disable` |
+| `.env.Land.Production.Bundled` | `Same` | 2/2 | `Pack`, `Boot` |
+| `.env.Land.Production.Extensions` | `Same` | 4/8 | `Skip`, `Mute`, `Wire`, `Install` |
+| `.env.Land.Production.Node` | `Same` | 1/2 | `Require` |
+| `.env.Land.Production.Telemetry` | `Same` | 5/5 | `Pipe`, `Emit`, `Capture`, `Trace`, `Record` |
+| `.env.Land.Production.Diagnostics` | `Same` | 9/9 | `Inspect`, `Watch`, `HotReload`, `LiveReloadPort`, `Smoke`, `DebugServer`, `Trace`, `Record`, `Disable` |
+| `.env.Land.Production.Shim` | `Own` | 2/2 | `TierShim`, `ProductFlavor` |
+| `.env.Land.Telemetry` | `Own` | 5/5 | `Pipe`, `Emit`, `Capture`, `Trace`, `Record` |
+| `.env.Land.Diagnostics` | `Own` | 5/13 | `Inspect`, `Watch`, `HotReload`, `LiveReloadPort`, `DebugServer` |
+| `.env.Land.Shim` | `Own` | 18/18 | `TierShim`, `TierIPC`, `TierTerminal`, `TierSCM`, `TierDebug`, `TierLanguageFeatures`, `TierSearch`, `TierOutputChannel`, `TierNativeHost`, `TierTreeView`, `TierStorage`, `TierModel`, `TierTasks`, `TierAuth`, `TierEncryption`, `TierExtensionHost`, `TierWebSocket`, `ProductFlavor` |
 
 ---
 
@@ -257,284 +221,255 @@ graph TB
 
 ## 4. Variables by Domain ⚙️
 
-### 4.1 Core ⚙️
+The variable tables below are the static projection of `Hosted::Environment::Registry::Rows()` grouped by owner (generated tables; edit the registry, never these rows). `Kind` and `Scope` are the typed registry enums; `Default` is empty when the variable has no documented fallback; `Allowed` lists the closed enum values when present.
 
-| Variable                       | Default                   | Production Override                | Domain | Description                                                                                                                                                                                                                                              | Read By                                                                              |
-| ------------------------------ | ------------------------- | ---------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| `ProductVersion`               | `1.118.0`                 | `1.118.0` (same)                   | Core   | Product version string; must satisfy every built-in extension's `engines.vscode` range                                                                                                                                                                   | `Maintain Codegen Product`/`Build`, [`Mountain`][Mountain] ⛰️, [`Cocoon`][Cocoon] 🦋 |
-| `ProductCommit`                | `dev`                     | `release` (or git SHA at tag time) | Core   | Set by the release pipeline; `.env.Land.Production` ships `release`                                                                                                                                                                                      | `Maintain Codegen Product`/`Build`, [`Mountain`][Mountain] ⛰️, [`Cocoon`][Cocoon] 🦋 |
-| `ProductQuality`               | `development`             | `stable`                           | Core   | Flips [`Wind`][Wind] 🍃's `productService` into release-channel mode; gates inline NLS source-map probe                                                                                                                                                  | `Maintain Codegen Product`/`Build`, [`Wind`][Wind]                                   |
-| `ProductNameShort`             | `FIDDEE`                  | (same)                             | Core   | Short product name                                                                                                                                                                                                                                       | Generated product identity; [`Cocoon`][Cocoon] 🦋                                    |
-| `ProductNameLong`              | `FIDDEE`                  | (same)                             | Core   | Long/full product name                                                                                                                                                                                                                                   | Generated product identity; [`Cocoon`][Cocoon] 🦋                                    |
-| `ProductApplicationName`       | `fiddee`                  | (same)                             | Core   | Application executable name                                                                                                                                                                                                                              | Generated product identity                                                           |
-| `ProductDataFolderName`        | `.fiddee`                 | (same)                             | Core   | User data folder name (e.g., `~/.fiddee`)                                                                                                                                                                                                                | [`Mountain`][Mountain] ⛰️ runtime (`LandFixTier`)                                    |
-| `ProductURLProtocol`           | `fiddee`                  | (same)                             | Core   | Custom URL protocol scheme (`fiddee://...`)                                                                                                                                                                                                              | [`Mountain`][Mountain] ⛰️ runtime, [`Cocoon`][Cocoon] 🦋 (`InitData`)                |
-| `ProductServerApplicationName` | `fiddee-server`           | (same)                             | Core   | Server application name                                                                                                                                                                                                                                  | Generated product identity                                                           |
-| `ProductEmbedderIdentifier`    | `fiddee-desktop`          | (same)                             | Core   | Embedder identifier for `Tauri`                                                                                                                                                                                                                          | Generated product identity                                                           |
-| `ProductFlavor`                | `IWTNMMMMMM`              | Per-flavor overlay                 | Core   | 10-char build flavor code appended to identifiers (e.g. `fiddee-IWTNMMMMMM`). Each flavor gets isolated data/config. Set `ProductFlavorLong=true` for human-readable names (`fiddee-F8`).                                                                | `Maintain Codegen Product`, `Sky product.json`, flavors                              |
-| `ProductFlavorLong`            | `false`                   | (same)                             | Core   | When `true`, uses short human-readable flavor names (`F8`, `FR`, `FN`, `FC`) instead of 10-char encoding                                                                                                                                                 | `Maintain Codegen Product`                                                           |
-| `NetworkMountainPort`          | `50051`                   | (same)                             | Core   | `gRPC` port for [`Mountain`][Mountain] ⛰️ RPC service                                                                                                                                                                                                    | [`Mountain`][Mountain] `option_env!`, [`Cocoon`][Cocoon] 🦋 (`MOUNTAIN_GRPC_PORT`)   |
-| `NetworkCocoonPort`            | `50052`                   | (same)                             | Core   | `gRPC` port for [`Cocoon`][Cocoon] 🦋 RPC service                                                                                                                                                                                                        | [`Mountain`][Mountain] ⛰️ `option_env!`, [`Cocoon`][Cocoon] (`COCOON_GRPC_PORT`)     |
-| `TierRemoteProcedureCall`      | `gRPC`                    | (same)                             | Core   | RPC transport: `gRPC` or `SharedMemory`                                                                                                                                                                                                                  | [`Mountain`][Mountain] ⛰️, [`Wind`][Wind] 🍃, [`Cocoon`][Cocoon] 🦋                  |
-| `TierHTTPProxy`                | `HandRolled`              | (same)                             | Core   | HTTP proxy: `HandRolled` or `Hyper`                                                                                                                                                                                                                      | [`Mountain`][Mountain] ⛰️, [`Wind`][Wind] 🍃, [`Cocoon`][Cocoon] 🦋                  |
-| `TierLogger`                   | `Standard`                | (same)                             | Core   | Logger backend: `Standard` or `Ring`                                                                                                                                                                                                                     | [`Mountain`][Mountain] ⛰️, [`Wind`][Wind] 🍃, [`Cocoon`][Cocoon] 🦋                  |
-| `TierFileSystem`               | `Layer2`                  | (same)                             | Core   | File system implementation: `Layer2`, `Layer3`, or `Layer4`                                                                                                                                                                                              | [`Mountain`][Mountain] ⛰️, [`Wind`][Wind] 🍃, [`Cocoon`][Cocoon] 🦋                  |
-| `TierFindFiles`                | `Layer3`                  | (same)                             | Core   | File search: `Layer3` or `Layer4`                                                                                                                                                                                                                        | [`Mountain`][Mountain] ⛰️, [`Wind`][Wind] 🍃, [`Cocoon`][Cocoon] 🦋                  |
-| `TierGlob`                     | `JavaScript`              | (same)                             | Core   | Glob matching: `JavaScript` or `Native`                                                                                                                                                                                                                  | [`Mountain`][Mountain] ⛰️, [`Wind`][Wind] 🍃, [`Cocoon`][Cocoon] 🦋                  |
-| `TierFileWatcher`              | `Layer4`                  | (same)                             | Core   | File watcher: `Layer4` (native notify) or `Stub` (drops all registrations)                                                                                                                                                                               | [`Mountain`][Mountain] ⛰️, [`Wind`][Wind] 🍃, [`Cocoon`][Cocoon] 🦋                  |
-| `TierSchemeAssets`             | `FileSystem`              | `Embedded`                         | Core   | Asset scheme handler: `Embedded`, `Hybrid`, or `FileSystem`                                                                                                                                                                                              | [`Mountain`][Mountain] ⛰️, [`Wind`][Wind] 🍃, [`Cocoon`][Cocoon] 🦋                  |
-| `TierConfiguration`            | [`Cache`][Cache] 📦       | (same)                             | Core   | Configuration service: [`Cache`][Cache] or `Eager`                                                                                                                                                                                                       | [`Mountain`][Mountain] ⛰️, [`Wind`][Wind] 🍃, [`Cocoon`][Cocoon] 🦋                  |
-| `TierDiagnostics`              | `Full`                    | (same)                             | Core   | Diagnostics propagation: `Full` or `Delta`                                                                                                                                                                                                               | [`Mountain`][Mountain] ⛰️, [`Wind`][Wind] 🍃, [`Cocoon`][Cocoon] 🦋                  |
-| `TierClipboard`                | `Layer3`                  | (same)                             | Core   | Clipboard: `Layer3`, `Layer4`, or `Layer5`                                                                                                                                                                                                               | [`Mountain`][Mountain] ⛰️, [`Wind`][Wind] 🍃, [`Cocoon`][Cocoon] 🦋                  |
-| `TierOpenExternal`             | `Layer3`                  | (same)                             | Core   | Open external links: `Layer3` or `Layer4`                                                                                                                                                                                                                | [`Mountain`][Mountain] ⛰️, [`Wind`][Wind] 🍃, [`Cocoon`][Cocoon] 🦋                  |
-| `TierDocumentMirror`           | `Full`                    | (same)                             | Core   | Document mirror mode: `Full` or `Lazy`                                                                                                                                                                                                                   | [`Mountain`][Mountain] ⛰️, [`Wind`][Wind] 🍃, [`Cocoon`][Cocoon] 🦋                  |
-| `TierExtensionActivation`      | `Parallel8`               | (same)                             | Core   | Extension activation concurrency: `Sequential`, `Parallel4`, `Parallel8`, or `Parallel16`                                                                                                                                                                | [`Mountain`][Mountain] ⛰️, [`Wind`][Wind] 🍃, [`Cocoon`][Cocoon] 🦋                  |
-| `TierExtensionScan`            | `Sequential`              | (same)                             | Core   | Extension scan: `Sequential` or `Parallel`                                                                                                                                                                                                               | [`Mountain`][Mountain] ⛰️, [`Wind`][Wind] 🍃, [`Cocoon`][Cocoon] 🦋                  |
-| `TierModuleCache`              | `Simple`                  | (same)                             | Core   | Module caching: `Simple`, `Off`, or `Shared`                                                                                                                                                                                                             | [`Mountain`][Mountain] ⛰️, [`Wind`][Wind] 🍃, [`Cocoon`][Cocoon] 🦋                  |
-| `TierTelemetry`                | `Synchronous`             | (same)                             | Core   | Telemetry transport: `Synchronous`, `Batched`, or `Off`                                                                                                                                                                                                  | [`Mountain`][Mountain] ⛰️, [`Wind`][Wind] 🍃, [`Cocoon`][Cocoon] 🦋                  |
-| `TierIPC`                      | [`Mountain`][Mountain] ⛰️ | (same)                             | Core   | IPC routing tier: [`Mountain`][Mountain] (all calls to native backend), `NodeDeferred` ([`Mountain`][Mountain] first, [`Cocoon`][Cocoon] 🦋 fallback on miss), `Node` (all calls to [`Cocoon`][Cocoon] `Node.js`). Runtime switch - no rebuild required. | [`Wind`][Wind] 🍃 `TauriMainProcessService`, [`Mountain`][Mountain] runtime          |
-| `MistDNS`                      | `Disabled`                | (same)                             | Core   | [`Mist`][Mist] 🌫️ DNS server switch: `Disabled` (default) or `Enabled` (opt-in, test/dev)                                                                                                                                                                | [`Mist`][Mist] (`Function::Enabled`)                                                 |
-| `TierCommandEventBroadcast`    | `Off`                     | (same)                             | Core   | Opt-in dual-emit on the `gRPC` `Command.Execute` arm; `On` lets `onDidExecuteCommand` subscribers see extension-host-originated commands                                                                                                                 | [`Mountain`][Mountain] ⛰️ runtime                                                    |
-| `Disable`                      | `false`                   | `false`                            | Core   | Master kill switch; skips [`Rest`][Rest] ⛱️ payloads/downstream transforms and `SkyBridge`                                                                                                                                                               | `Rest Server`, [`Sky`][Sky] 🌌                                                       |
-| `DisableUIFixes`               | `false`                   | (same)                             | Core   | Skips only the UI/rendering payloads; wire payloads remain active                                                                                                                                                                                        | `Rest Server`, [`Sky`][Sky] 🌌                                                       |
-| `AgentClaude`                  | _(on)_                    | (same)                             | Core   | `0`/`false`/`off`/`no` skips `~/.claude/agents` creation; absent = on                                                                                                                                                                                    | `Common::Agent::Directory`                                                           |
-| `AgentCopilot`                 | _(on)_                    | (same)                             | Core   | `0`/`false`/`off`/`no` skips `~/.copilot/agents` creation; absent = on                                                                                                                                                                                   | `Common::Agent::Directory`                                                           |
-| `AgentMCP`                     | _(on)_                    | (same)                             | Core   | `0`/`false`/`off`/`no` switches off the `.mcp.json` row; absent = on                                                                                                                                                                                     | `Common::Agent::Directory`                                                           |
+### Hosted (15)
 
-### 4.2 Node ⚙️
+| Variable | Kind | Scope | Default | Allowed | Documentation |
+| --- | --- | --- | --- | --- | --- |
+| `LAND_REACTOR_BUILD` | `Boolean` | `Runtime` | `true` | — | Reactor build cache gate; 0, false, off, no or disabled disable the cache. |
+| `LAND_SHARED_CACHE` | `Path` | `Build` | — | — | Shared cache base directory for all Land worktrees and agents; absolute or relative to the shared workspace root. |
+| `LAND_DERIVER_CACHE` | `Enum` | `Build` | `off` | `"off", "auto", "verify"` | Derivation incremental cache mode. |
+| `LAND_DERIVER_WORKERS` | `Integer` | `Build` | — | — | Worker cap for the derivation incremental cache; zero, unset or invalid uses memory-aware adaptive sizing. |
+| `LAND_FACT_CACHE` | `Boolean` | `Runtime` | `true` | — | Fact scan cache gate. |
+| `LAND_FACT_CACHE_DIR` | `Path` | `Runtime` | — | — | Fact scan cache directory override. |
+| `LAND_FACT_CACHE_MAX_BYTES` | `Integer` | `Runtime` | — | — | Fact scan cache byte limit. |
+| `LAND_FACT_SCAN_THREADS` | `Integer` | `Runtime` | — | — | Fact scan worker thread count. |
+| `LAND_BUILD_IDENTITY` | `String` | `Build` | — | — | Compile-time build identity embedded in BuildVersion. |
+| `LAND_DERIVER_CACHE_DIR` | `Path` | `Build` | — | — | Derivation incremental cache directory override. |
+| `LAND_TESTSUPPORT_STDIO_MARKER` | `Path` | `Test` | — | — | Marker file written by the stdio closed-pipe test. |
+| `LAND_NODE_VERSION` | `String` | `Build` | — | — | Node host version override for package engine checks. |
+| `LAND_NPM_VERSION` | `String` | `Build` | — | — | npm host version override for package engine checks. |
+| `LAND_LINKER` | `Path` | `Build` | — | — | Linker executable override for toolchain probes. |
+| `PROTOC` | `Path` | `Build` | — | — | protoc executable override for proto capability probes. |
 
-| Variable  | Default   | Production Override | Domain | Description                                                                                                                                         | Read By                                  |
-| --------- | --------- | ------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| `Pick`    | _(empty)_ | (empty)             | Node   | Absolute path to a `Node.js` binary override. If set and the file exists, it is used unconditionally. Example: `/opt/homebrew/opt/node@24/bin/node` | [`Mountain`][Mountain] ⛰️ `NodeResolver` |
-| `Require` | `20`      | (same)              | Node   | Minimum `Node.js` major version required by [`Cocoon`][Cocoon] 🦋. [`Cocoon`][Cocoon] needs >= 20 for `AbortSignal` and `structuredClone`.          | [`Mountain`][Mountain] ⛰️ version check  |
+### Store (2)
 
-### 4.3 Extensions ⚙️
+| Variable | Kind | Scope | Default | Allowed | Documentation |
+| --- | --- | --- | --- | --- | --- |
+| `LAND_STORE_DURABILITY` | `Enum` | `Runtime` | — | `"none"` | Store durability opt-in; none skips the fsync per commit. |
+| `LAND_STORE` | `String` | `Test` | — | — | Store location selected by store model and server product tests. |
 
-| Variable  | Default   | Production Override                                                                          | Domain     | Description                                                                                                                                      | Read By                                                               |
-| --------- | --------- | -------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
-| `Ship`    | _(empty)_ | Auto-resolves to `Tauri` bundle's `Resources` directory                                      | Extensions | Built-in extension source directory. In dev, resolves to `Element/Sky/Target/Static/Application/extensions`.                                     | [`Mountain`][Mountain] ⛰️ runtime, forwarded to [`Cocoon`][Cocoon] 🦋 |
-| `Lodge`   | _(empty)_ | Auto-resolves to `$HOME/.fiddee/extensions` (Unix) / `%APPDATA%\FIDDEE\extensions` (Windows) | Extensions | User extension install root. VS Code equivalent: `~/.vscode/extensions`                                                                          | [`Mountain`][Mountain] ⛰️ runtime, forwarded to [`Cocoon`][Cocoon] 🦋 |
-| `Extend`  | _(empty)_ | (empty)                                                                                      | Extensions | Additional extension paths. Colon-separated on macOS/Linux, semicolon-separated on Windows. Matches `--extensions-dir`.                          | [`Mountain`][Mountain] ⛰️ runtime, forwarded to [`Cocoon`][Cocoon] 🦋 |
-| `Probe`   | _(empty)_ | (empty)                                                                                      | Extensions | Development extensions root. Matches `--extensionDevelopmentPath`. Extensions here always load regardless of enablement state.                   | [`Mountain`][Mountain] ⛰️ runtime, forwarded to [`Cocoon`][Cocoon] 🦋 |
-| `Skip`    | `false`   | (same)                                                                                       | Extensions | Skip built-in extensions (`--disable-extensions`). When `true`, only user and dev extensions load.                                               | [`Mountain`][Mountain] ⛰️ -> [`Cocoon`][Cocoon] 🦋                    |
-| `Mute`    | `false`   | (same)                                                                                       | Extensions | Mute all extensions (built-in, user, dev). For kernel-only debugging with no extension host.                                                     | [`Mountain`][Mountain] ⛰️ -> [`Cocoon`][Cocoon] 🦋                    |
-| `Wire`    | `true`    | `false`                                                                                      | Extensions | Auto-install built-in extensions' runtime dependencies (`npm install --production` at copy time). Off in prod because built-ins are pre-bundled. | [`Cocoon`][Cocoon] 🦋                                                 |
-| `Install` | `true`    | `true`                                                                                       | Extensions | Auto-install runtime dependencies for user-installed extensions (same as `Wire`, applied to user tree).                                          | [`Cocoon`][Cocoon] 🦋                                                 |
+### Console (3)
 
-### 4.4 Telemetry 📈
+| Variable | Kind | Scope | Default | Allowed | Documentation |
+| --- | --- | --- | --- | --- | --- |
+| `ConsoleTelemetry` | `Boolean` | `Runtime` | `false` | — | Console telemetry switch; on, true or 1 enable telemetry. |
+| `Pipe` | `String` | `Runtime` | `http://127.0.0.1:4318` | — | OTLP telemetry pipe endpoint; empty falls back to the OTel endpoint then the local default. |
+| `Trace` | `String` | `Runtime` | — | — | Dev log and Cocoon debug trace tag list; comma separated. |
 
-Telemetry is `OTLP`-only and development opt-in. The keys live in
-`.env.Land.Telemetry` (template `.env.Land.Telemetry.Sample`); the production
-overlay is `.env.Land.Production.Telemetry`. Release builds compile telemetry
-out: Rust paths are gated on `cfg!(debug_assertions)`, and TypeScript paths on
-`import.meta.env.DEV` / `NODE_ENV !== "production"`.
+### OTel (1)
 
-| Variable  | Default (`.env.Land.Telemetry.Sample`) | Production Override | Domain    | Description                                                                                                | Read By                                                                                                                                           |
-| --------- | -------------------------------------- | ------------------- | --------- | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Pipe`    | `http://127.0.0.1:4318`                | (same)              | Telemetry | `OTLP` HTTP collector endpoint                                                                             | [`Mountain`][Mountain] ⛰️ telemetry constants, [`Cocoon`][Cocoon] 🦋 OTLP bridge, [`Wind`][Wind] 🍃/[`Sky`][Sky] 🌌/[`Worker`][Worker] 🍩 bridges |
-| `Emit`    | `false`                                | `false`             | Telemetry | `OTLP` exporter toggle; `false`/`0`/`off` drops spans                                                      | [`Mountain`][Mountain] ⛰️ `EmitOTLPSpan`, [`Cocoon`][Cocoon] 🦋, [`Wind`][Wind] 🍃/[`Sky`][Sky] 🌌/[`Worker`][Worker] 🍩                          |
-| `Capture` | `false`                                | `false`             | Telemetry | Master telemetry kill switch; `false`/`0`/`off` stops `OTLP` everywhere regardless of `Emit`               | [`Mountain`][Mountain] ⛰️ `EmitOTLPSpan`, [`Cocoon`][Cocoon] 🦋, [`Wind`][Wind] 🍃/[`Sky`][Sky] 🌌/[`Worker`][Worker] 🍩                          |
-| `Trace`   | _(empty)_                              | (empty)             | Telemetry | Span / element filter (comma-separated tags or `all`); empty lets `Diagnostics` pick                       | [`Mountain`][Mountain] ⛰️ runtime, [`Sky`][Sky] 🌌                                                                                                |
-| `Record`  | `0`                                    | `0`                 | Telemetry | Persist [`Mountain`][Mountain] ⛰️'s dev log to `<app-data>/logs/<timestamp>/Mountain.dev.log`; `1` enables | [`Mountain`][Mountain] runtime                                                                                                                    |
+| Variable | Kind | Scope | Default | Allowed | Documentation |
+| --- | --- | --- | --- | --- | --- |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | `String` | `Process` | — | — | OpenTelemetry OTLP endpoint fallback for the telemetry pipe. |
 
-The provider fallback in
-`Element/Common/Configuration/Source/Runtime/Build/Define/Table.rs` is
-`Emit=true`, `Capture=true`, `Trace=all` when a key is absent; the shipped
-`.env.Land.Telemetry.Sample` sets `Emit=false` and `Capture=false`, so telemetry
-is off until a developer opts in.
+### Mist (2)
 
-### 4.5 Diagnostics 🔬
+| Variable | Kind | Scope | Default | Allowed | Documentation |
+| --- | --- | --- | --- | --- | --- |
+| `LAND_MIST_WS_TIMEOUT_MS` | `Integer` | `Runtime` | — | — | Mist WebSocket per-request deadline in milliseconds; zero degrades to one second. |
+| `MistDNS` | `Enum` | `Baked` | `Disabled` | `"Enabled", "Disabled"` | Mist DNS server enablement; runtime value wins over the compile-time value. |
 
-| Variable          | Default (`.env.Land.Diagnostics.Sample`) | Production Override | Domain      | Description                                                                                                                                                                                                              | Read By                                                                                |
-| ----------------- | ---------------------------------------- | ------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
-| `Inspect`         | _(unset)_                                | `(empty)`           | Diagnostics | Auto-open [`Mountain`][Mountain] ⛰️'s `WKWebView` `DevTools` at boot. macOS steals first-responder focus. Commonly set to `1` to enable.                                                                                 | [`Mountain`][Mountain] runtime                                                         |
-| `Smoke`           | _(unset)_                                | `(empty)`           | Diagnostics | Run boot-time smoke harness against [`Wind`][Wind] 🍃's `CommandCatalog`. Three gates OR'd: build-time `Smoke=1`, URL `?Smoke=1`, or `localStorage.setItem("Smoke","1")`.                                                | [`Mountain`][Mountain] ⛰️ runtime, [`Wind`][Wind]                                      |
-| `Trace`           | _(unset)_                                | `(empty)`           | Diagnostics | Dev-log tag selection. Comma-separated or `all`. [Common][Common] 🧑🏻‍🏭 tags: `lifecycle`, `ipc`, `extensions`, `cocoon`, `grpc`, `scheme-assets`, `filewatcher`, `terminal`, `task`, `telemetry`. Unset = tag-free output. | [`Mountain`][Mountain] ⛰️ runtime                                                      |
-| `Record`          | `0`                                      | `0`                 | Diagnostics | Persist [`Mountain`][Mountain] ⛰️ dev log to disk at `<app-data>/logs/<timestamp>/Mountain.dev.log`. Set to `1` to enable.                                                                                               | [`Mountain`][Mountain] runtime                                                         |
-| `Disable`         | `false`                                  | `false`             | Diagnostics | Master kill switch. Skips [`Rest`][Rest] ⛱️ payloads/downstream transforms and `SkyBridge` installation. Also controllable via `localStorage.setItem("Disable","1")`.                                                    | `Rest Server`, [`Sky`][Sky] 🌌                                                         |
-| `DisableUIFixes`  | `false`                                  | `false`             | Diagnostics | When set to `true`, skips only UI/rendering/CSS/animation payloads. All wire payloads, `IPC`, extensions, rewrites, and overlays remain active. Narrower than `Disable=true`.                                            | `Rest Server`, [`Sky`][Sky] 🌌                                                         |
-| `DebugServer`     | _(unset)_                                | `none`              | Diagnostics | Start [`Mountain`][Mountain] ⛰️'s `HTTP` debug server. `1` = [`Mountain`][Mountain] only on `127.0.0.1:9933`. `both` = [`Mountain`][Mountain] `:9933` + [`Cocoon`][Cocoon] 🦋 `:9934`.                                   | [`Mountain`][Mountain] runtime                                                         |
-| `DebugServerPort` | `9933`                                   | _(unset)_           | Diagnostics | Port for [`Mountain`][Mountain] ⛰️'s `HTTP` debug server (default `9933`).                                                                                                                                               | [`Mountain`][Mountain] runtime                                                         |
-| `HotReload`       | `true`                                   | `false`             | Diagnostics | Enable hot reload in dev mode. Set to `true` to activate. Used by `Maintain Run` and the live watch.                                                                                                                     | `Maintain Run`, `Rest Watch`                                                           |
-| `Watch`           | `true`                                   | `false`             | Diagnostics | Enable file watching in dev mode. Set to `true` to activate file-change-triggered rebuilds.                                                                                                                              | `Maintain Run`, `Rest Watch`                                                           |
-| `LiveReloadPort`  | `8129`                                   | `8129`              | Diagnostics | Port for the live-reload server started by `Maintain Run` / `Rest Watch` (default `8129`).                                                                                                                               | `Maintain Run`, `Rest Watch`                                                           |
-| `LandDevURL`      | _(unset)_                                | _(unset)_           | Diagnostics | Explicit override for the live dev server URL; `build.devUrl` is the normal source.                                                                                                                                      | [`Mountain`][Mountain] ⛰️ `Element/Mountain/Configuration/Source/Route/URL/Dev_URL.rs` |
+### Cache (1)
 
-`Record` is also declared in `.env.Land.Telemetry` with `0`; because
-`.env.Land.Diagnostics` is merged after `.env.Land.Telemetry`, a `Record=1` in
-the Diagnostics file wins for the dev-log sink.
+| Variable | Kind | Scope | Default | Allowed | Documentation |
+| --- | --- | --- | --- | --- | --- |
+| `LAND_ASSET_CACHE_MAX_BYTES` | `Integer` | `Runtime` | — | — | Mapped-byte budget for the asset memory map cache. |
 
-### 4.6 Bundled 📦
+### Eliminate (3)
 
-| Variable | Default   | Production Override                   | Domain  | Description                                                                                                                                                                                                                                                                                                                                    | Read By                          |
-| -------- | --------- | ------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| `Pack`   | _(empty)_ | `electron browser sessions workbench` | Bundled | Space-separated list of workbench variants for bundled `Vite`/`Astro` tree. Valid: `electron`, `browser`, `sessions`, `workbench`. Empty = no bundled tree (dynamic-import path used). Profile-level overrides in `Maintain Build`: `debug-electron-bundled` sets `Pack` to `electron`, `debug-browser-bundled` sets `Pack` to `browser`, etc. | [`Sky`][Sky] 🌌, `Astro` builder |
-| `Boot`   | `false`   | `true`                                | Bundled | When `true`, `index.astro` renders bundled `Layout` for active workbench. When `false`, dynamic-import path is used.                                                                                                                                                                                                                           | [`Sky`][Sky] 🌌, `Astro` build   |
+| Variable | Kind | Scope | Default | Allowed | Documentation |
+| --- | --- | --- | --- | --- | --- |
+| `LAND_REACTOR_BUILD_CACHE` | `Path` | `Build` | — | — | Emit cache directory override; relative paths resolve under the workspace root. |
+| `LAND_REACTOR_BUILD_PARALLEL` | `Integer` | `Build` | — | — | Worker count for the Eliminate emit batch. |
+| `LAND_REACTOR_EMIT_CACHE` | `String` | `Build` | — | — | Prefix for the emit cache limit variables. |
 
-### 4.7 Build-Shim 📦
+### Rest (8)
 
-These variables are not stored in `.env` files. They are exported by
-`Maintain Build` (or the `.vscode/land-config.json` profiles it reads) and
-consumed by the build pipeline.
+| Variable | Kind | Scope | Default | Allowed | Documentation |
+| --- | --- | --- | --- | --- | --- |
+| `LAND_REACTOR_REST_CACHE` | `String` | `Build` | — | — | Prefix for the Rest build cache limit variables. |
+| `REST_WORKERS` | `Integer` | `Build` | — | — | Worker cap for the Rest parallel compile and walk fan-out; zero, unset or invalid uses memory-aware adaptive sizing. |
+| `LandTestJobs` | `Integer` | `Test` | — | — | Worker cap for the Rest test compile and extension pools; zero, unset or invalid uses memory-aware adaptive sizing. |
+| `ProductFlavor` | `String` | `Build` | — | — | Product flavor selected by the build tooling. |
+| `LAND_MODEL_WRITE` | `Boolean` | `Test` | `false` | — | Rest model write switch used by tests. |
+| `LAND_SERVE_GENERATED` | `Path` | `Test` | — | — | Generated serve entry override for tests. |
+| `LAND_TEST_BROWSER_MODE` | `String` | `Test` | — | — | Automation browser mode for tests. |
+| `REST_BINARY_PATH` | `Path` | `Runtime` | — | — | Rest CLI binary path override. |
 
-| Variable        | Default                                                    | Production Override           | Domain     | Description                                                                                                                                                                                | Read By                            |
-| --------------- | ---------------------------------------------------------- | ----------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------- |
-| `Compiler`      | [`Rest`][Rest] ⛱️                                          | Varies                        | Build-Shim | Compiler label for the current build pipeline; `Maintain Build` defaults it to [`Rest`][Rest].                                                                                             | `Maintain Build`, Element scripts  |
-| `Bundle`        | `true`                                                     | Varies                        | Build-Shim | Build-driver flag that triggers bundling; set by `Featureless_Defaults` for route-only profiles.                                                                                           | Build scripts                      |
-| `Clean`         | `true`                                                     | Varies                        | Build-Shim | Build-driver flag that makes the tree a function of the current build.                                                                                                                     | Build scripts                      |
-| `Compile`       | `true` (production) / `false` (debug)                      | Varies                        | Build-Shim | Build-driver flag that enables the compile step.                                                                                                                                           | Build scripts                      |
-| `Debug`         | `true` (debug profiles) / `false` (release)                | Varies                        | Build-Shim | Build flag from the `.vscode/land-config.json` profiles.                                                                                                                                   | Build scripts                      |
-| `Dependency`    | `Microsoft/VSCode`                                         | `Microsoft/VSCode`            | Build-Shim | Dependency source (org/repo format).                                                                                                                                                       | Build scripts                      |
-| `Level`         | `silent` (debug profiles)                                  | Varies                        | Build-Shim | Build output log level.                                                                                                                                                                    | Build scripts                      |
-| `Browser`       | `true` for browser profiles                                | `true` for browser profiles   | Build-Shim | `"true"` when building a browser profile.                                                                                                                                                  | Build scripts                      |
-| `Mountain`      | `true` for mountain profiles                               | `true` for mountain profiles  | Build-Shim | `"true"` when building a `Mountain` profile.                                                                                                                                               | Build scripts                      |
-| `Electron`      | `true` for electron profiles                               | `true` for electron profiles  | Build-Shim | `"true"` when building an `Electron` profile.                                                                                                                                              | Build scripts                      |
-| `NODE_ENV`      | `development` (debug) / `production` (production)          | `production`                  | Build-Shim | Selects development or production overlays and defines.                                                                                                                                    | Build scripts, Node.js             |
-| `NODE_VERSION`  | `22`                                                       | `22`                          | Build-Shim | `Node.js` major staged from `Element/SideCar/<target-triple>/NODE/<version>/` into `Element/Mountain/Binary/node-<target-triple>`.                                                         | `Maintain Build` (`Stage_Sidecar`) |
-| `NODE_OPTIONS`  | `--max-old-space-size=16384` (debug) / `8192` (production) | `--max-old-space-size=8192`   | Build-Shim | V8 heap-size option from the `.vscode/land-config.json` profiles.                                                                                                                          | Node.js                            |
-| `RUST_LOG`      | `debug` (debug profiles) / `info` (production)             | `warn` (release, web-browser) | Build-Shim | `Rust` log level from the `.vscode/land-config.json` profiles.                                                                                                                             | `Rust` binaries                    |
-| `BundleLevel`   | `debug`                                                    | `release`                     | Build-Shim | Passed to `Maintain Script Sign` to select the `Tauri` build output directory (`Target/debug/` or `Target/release/`). Set to `debug` for debug builds, `release` for production builds.    | `Maintain Script Sign`             |
-| `CopyToDesktop` | _(unset)_                                                  | _(unset)_                     | Build-Shim | When set to any non-empty value, copies the signed `.app` bundle to `~/Desktop` after signing. Convenience shortcut for quick launch from `Finder`.                                        | `Maintain Script Sign`             |
-| `MountainDir`   | `Element/Mountain`                                         | (same)                        | Build-Shim | Override the [`Mountain`][Mountain] ⛰️ element root directory. Default is `Element/Mountain`. Used by `Maintain Script Sign` to locate `Entitlements.plist` and the `Tauri` bundle output. | `Maintain Script Sign`             |
+### Mountain (22)
 
-### 4.8 Additional verified variables 🧩
+| Variable | Kind | Scope | Default | Allowed | Documentation |
+| --- | --- | --- | --- | --- | --- |
+| `LAND_RUNTIME_WORKERS` | `Integer` | `Runtime` | — | — | Multi-thread Tokio worker count for the Mountain boot runtime; default available parallelism clamped 1..=512. |
+| `LAND_RUNTIME_MAX_BLOCKING` | `Integer` | `Runtime` | `64` | — | Blocking-pool thread cap for the Mountain boot runtime; clamped 1..=512. |
+| `LAND_REACTOR_LANES_INTERACTIVE_CAPACITY` | `Integer` | `Runtime` | `64` | — | Bounded execution lanes interactive capacity; invalid or zero values are ignored. |
+| `LAND_REACTOR_LANES_NORMAL_CAPACITY` | `Integer` | `Runtime` | `128` | — | Bounded execution lanes normal capacity; invalid or zero values are ignored. |
+| `LAND_REACTOR_LANES_BACKGROUND_CAPACITY` | `Integer` | `Runtime` | `32` | — | Bounded execution lanes background capacity; invalid or zero values are ignored. |
+| `LAND_TAURI_PROFILE_ACL` | `Boolean` | `Build` | `false` | — | Opt-in per-profile Tauri ACL table. |
+| `LAND_REPL_PORT` | `Integer` | `Test` | — | — | Mountain REPL port for the test harness. |
+| `LAND_REPL_TIMEOUT_MS` | `Integer` | `Test` | — | — | Mountain REPL timeout in milliseconds for the test harness. |
+| `LAND_REPL_REQUIRE` | `String` | `Test` | — | — | Mountain REPL prelude requirement for the test harness. |
+| `MOUNTAIN_APP_BINARY` | `Path` | `Test` | — | — | Packaged Mountain binary override for first-launch tests. |
+| `TierCommandEventBroadcast` | `String` | `Baked` | `Off` | — | Command event broadcast tier; runtime value wins over the baked build-only input. |
+| `Boot` | `Boolean` | `Build` | `false` | — | Boot switch for the Mountain boot path. |
+| `HotReload` | `Boolean` | `Build` | `true` | — | Hot reload switch for the Mountain development host. |
+| `Inspect` | `String` | `Build` | `1` | — | Inspect mode value for the Mountain host. |
+| `Install` | `Boolean` | `Build` | `true` | — | Install switch for the Mountain build profile. |
+| `LiveReloadPort` | `Integer` | `Build` | `8129` | — | Live reload port for the Mountain development host. |
+| `NetworkCocoonPort` | `Integer` | `Build` | `50052` | — | Cocoon network port for the Mountain host. |
+| `NetworkMountainPort` | `Integer` | `Build` | `50051` | — | Mountain network port for the Mountain host. |
+| `Pack` | `String` | `Build` | — | — | Pack selection for the Mountain build profile. |
+| `ProductApplicationName` | `String` | `Build` | `fiddee` | — | Product application name baked into the Mountain build profile. |
+| `ProductDataFolderName` | `String` | `Build` | `.fiddee` | — | Product data folder name baked into the Mountain build profile. |
+| `ProductEmbedderIdentifier` | `String` | `Build` | `fiddee-desktop` | — | Product embedder identifier baked into the Mountain build profile. |
 
-The following variables are consumed elsewhere in the codebase. Each is listed
-with its verified source so every variable referenced by other documents is
-defined here.
+### Maintain (7)
 
-| Variable                             | Verified Source                                                                                    | Purpose                                                                                                                                          | Default                     |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------- |
-| `MOUNTAIN_GRPC_PORT`                 | `Element/Cocoon/Source/Protocol/Relay/Function/Address/RelayAddress.ts`                            | `gRPC` port used by [`Cocoon`][Cocoon] 🦋 to reach [`Mountain`][Mountain] ⛰️                                                                     | `50051`                     |
-| `COCOON_GRPC_PORT`                   | `Element/Cocoon/Source/Protocol/Server/Function/Stream/PortNumber.ts`                              | `gRPC` port used by [`Cocoon`][Cocoon] 🦋 for its own service                                                                                    | `50052`                     |
-| `DebugServerPortMountain`            | `Element/Mountain/Configuration/Source/Binary/Host/Debug/WebKitServer.rs`                          | Port for the [`Mountain`][Mountain] ⛰️ `HTTP` debug server                                                                                       | `9933`                      |
-| `DebugServerPort`                    | `Element/Mountain/Configuration/Source/Binary/Host/Debug/WebKitServer.rs`                          | Alternate name for the [`Mountain`][Mountain] ⛰️ `HTTP` debug server port                                                                        | `9933`                      |
-| `DebugServerPortCocoon`              | `Element/Mountain/Configuration/Source/Binary/Host/Debug/WebKitServer.rs`                          | Port for the [`Cocoon`][Cocoon] 🦋 `HTTP` debug server                                                                                           | `9934`                      |
-| `LandDevURL`                         | `Element/Mountain/Configuration/Source/Route/URL/Dev_URL.rs`                                       | Explicit override for the live dev server URL                                                                                                    | _(unset)_                   |
-| `HotReload`                          | `Maintain Run` / `Rest Watch`                                                                      | Enable hot reload in dev mode                                                                                                                    | `true` (Sample)             |
-| `Watch`                              | `Maintain Run` / `Rest Watch`                                                                      | Enable file-change-triggered rebuilds                                                                                                            | `true` (Sample)             |
-| `LiveReloadPort`                     | `Maintain Run` / `Rest Watch`                                                                      | Live-reload server port                                                                                                                          | `8129`                      |
-| `Pipe`                               | `.env.Land.Telemetry` / `Element/Common/Configuration/Source/Runtime/Build/Define/Table.rs`        | `OTLP` collector endpoint                                                                                                                        | `http://127.0.0.1:4318`     |
-| `Emit`                               | `.env.Land.Telemetry` / `Element/Common/Configuration/Source/Runtime/Build/Define/Table.rs`        | `OTLP` exporter toggle                                                                                                                           | `false` (shipped)           |
-| `Capture`                            | `.env.Land.Telemetry` / `Element/Common/Configuration/Source/Runtime/Build/Define/Table.rs`        | Master telemetry kill switch                                                                                                                     | `false` (shipped)           |
-| `LAND_WINDOWS_CERTIFICATE_PASSWORD`  | `Element/Maintain/Configuration/Source/Script/Release/Sign.rs`                                     | Certificate password passed to `signtool /p` for a `certificate` file (masked in printed command lines; not passed for a `thumbprint`-only flow) | _(unset)_                   |
-| `LAND_UPDATER_BASE_URL`              | `Element/Maintain/Configuration/Source/Script/Release/Updater.rs`                                  | Base URL the updater manifest's download links point at                                                                                          | _(unset)_                   |
-| `LAND_UPDATER_PUBLISH_DIR`           | `Element/Maintain/Configuration/Source/Script/Release/Updater.rs`                                  | Local directory to stage `latest.json`, artefacts and `.sig` files                                                                               | _(unset)_                   |
-| `LAND_UPDATER_NOTES`                 | `Element/Maintain/Configuration/Source/Script/Release/Updater.rs`                                  | Release notes written into the updater manifest's `notes` field                                                                                  | _(unset)_                   |
-| `LAND_UPDATE_PUBLIC_KEY`             | `Element/Air/Configuration/Source/Updates/Manager/UpdateManager/Methods/Verify/VerifySignature.rs` | Base64 Ed25519 public key [Air][Air] 🪁 uses to verify a signed update package (signed packages fail closed when unset)                          | _(unset)_                   |
-| `TAURI_SIGNING_PRIVATE_KEY`          | `Element/Maintain/Configuration/Source/Script/Release/Updater.rs`                                  | Tauri updater signing key for artefacts without a `.sig`                                                                                         | _(unset)_                   |
-| `TAURI_SIGNING_PRIVATE_KEY_PATH`     | `Element/Maintain/Configuration/Source/Script/Release/Updater.rs`                                  | Path to the Tauri updater signing key                                                                                                            | _(unset)_                   |
-| `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | Tauri CLI (`pnpm tauri signer sign`)                                                               | Password for the Tauri updater signing key                                                                                                       | _(unset)_                   |
-| `NODE_VERSION`                       | `Maintain Build` (`Featureless_Defaults`)                                                          | `Node.js` version staged for the sidecar                                                                                                         | `22`                        |
-| `NODE_OPTIONS`                       | `Maintain Build` / `.vscode/land-config.json` profiles                                             | V8 heap-size option                                                                                                                              | `--max-old-space-size=8192` |
-| `RUST_LOG`                           | `Maintain Build` / `.vscode/land-config.json` profiles                                             | `Rust` log level; `info` for `production`, `warn` for `release` and `web-browser`                                                                | `info` / `warn`             |
+| Variable | Kind | Scope | Default | Allowed | Documentation |
+| --- | --- | --- | --- | --- | --- |
+| `MAINTAIN_WORKERS` | `Integer` | `Runtime` | — | — | Worker cap for Maintain and Rest rayon and tokio pools; zero, unset or invalid uses memory-aware adaptive sizing. |
+| `LAND_ASSET_WORKERS` | `Integer` | `Build` | — | — | Worker cap for the Maintain asset materialization copy lane; zero, unset or invalid uses memory-aware adaptive sizing. |
+| `LAND_QUERY_MODE` | `String` | `Build` | — | — | Maintain Intake query mode. |
+| `LAND_BUILD_GC` | `Enum` | `Build` | `off` | `"apply", "dry-run", "report", "off"` | Build garbage collection hook mode. |
+| `LAND_BUILD_GC_KEEP` | `Integer` | `Build` | — | — | Incremental sessions kept by the build garbage collection hook. |
+| `Profile` | `String` | `Build` | — | — | Land build profile name; release profiles mark production runs. |
+| `TAURI_CLI` | `Path` | `Build` | — | — | Tauri CLI executable override for toolchain probes. |
 
-Shim variables from `.env.Land.Shim`:
+### Cargo (10)
 
-| Variable        | Verified Source  | Purpose                                                                       |
-| --------------- | ---------------- | ----------------------------------------------------------------------------- |
-| `TierShim`      | `.env.Land.Shim` | Shim activation level: `None` (default), `Proxy`, `Replace`, `Own`, `Preempt` |
-| `ProductFlavor` | `.env.Land.Shim` | Product flavor code for the shim overlay                                      |
+| Variable | Kind | Scope | Default | Allowed | Documentation |
+| --- | --- | --- | --- | --- | --- |
+| `CARGO_BUILD_JOBS` | `Integer` | `Build` | — | — | Explicit Cargo job cap passed to build children; zero, unset or invalid uses memory-aware adaptive sizing. |
+| `CARGO_MANIFEST_DIR` | `Path` | `Build` | — | — | Cargo crate manifest directory available to build scripts and tests. |
+| `CARGO_TARGET_DIR` | `Path` | `Build` | — | — | Cargo target directory override used by the fact scan cache. |
+| `OUT_DIR` | `Path` | `Build` | — | — | Cargo build-script output directory. |
+| `CARGO_PKG_VERSION` | `String` | `Build` | — | — | Cargo package version available at compile time. |
+| `CARGO_PKG_NAME` | `String` | `Build` | — | — | Cargo package name available at compile time. |
+| `CARGO` | `Path` | `Build` | — | — | Cargo executable override for toolchain probes and build launchers. |
+| `RUSTC` | `Path` | `Build` | — | — | rustc executable override for toolchain probes. |
+| `RUSTDOC` | `Path` | `Build` | — | — | rustdoc executable override for documentation verification. |
+| `RUSTUP_TOOLCHAIN` | `String` | `Build` | — | — | Rust toolchain channel override for cargo, rustc and rustdoc probes. |
 
-The shim overlay also repeats the per-subsystem `Tier*` rows; the per-subsystem
-table below lists their defaults.
+### Grove (1)
 
-The flavor files `.env.Land.Full`, `.env.Land.RustOnly`, and
-`.env.Land.NodeFirst` also set `TierShim` and `ProductFlavor`.
+| Variable | Kind | Scope | Default | Allowed | Documentation |
+| --- | --- | --- | --- | --- | --- |
+| `MountainWebSocketSecret` | `String` | `Runtime` | — | — | Shared secret for the Mountain WebSocket transport. |
 
-Per-subsystem tier values from `.env.Land.Sample`:
+### SideCar (3)
 
-| Variable                    | Verified Source    | Default                   | Purpose                             |
-| --------------------------- | ------------------ | ------------------------- | ----------------------------------- |
-| `TierRemoteProcedureCall`   | `.env.Land.Sample` | `gRPC`                    | RPC transport tier                  |
-| `TierHTTPProxy`             | `.env.Land.Sample` | `HandRolled`              | HTTP proxy tier                     |
-| `TierLogger`                | `.env.Land.Sample` | `Standard`                | Logger backend tier                 |
-| `TierIPC`                   | `.env.Land.Sample` | [`Mountain`][Mountain] ⛰️ | IPC routing tier                    |
-| `TierFileSystem`            | `.env.Land.Sample` | `Layer2`                  | File system tier                    |
-| `TierFindFiles`             | `.env.Land.Sample` | `Layer3`                  | File search tier                    |
-| `TierGlob`                  | `.env.Land.Sample` | `JavaScript`              | Glob matching tier                  |
-| `TierFileWatcher`           | `.env.Land.Sample` | `Layer4`                  | File watcher tier                   |
-| `TierSchemeAssets`          | `.env.Land.Sample` | `FileSystem`              | Asset scheme tier                   |
-| `TierConfiguration`         | `.env.Land.Sample` | [`Cache`][Cache] 📦       | Configuration tier                  |
-| `TierDiagnostics`           | `.env.Land.Sample` | `Full`                    | Diagnostics propagation tier        |
-| `TierClipboard`             | `.env.Land.Sample` | `Layer3`                  | Clipboard tier                      |
-| `TierOpenExternal`          | `.env.Land.Sample` | `Layer3`                  | Open external tier                  |
-| `TierDocumentMirror`        | `.env.Land.Sample` | `Full`                    | Document mirror tier                |
-| `TierExtensionActivation`   | `.env.Land.Sample` | `Parallel8`               | Extension activation tier           |
-| `TierExtensionScan`         | `.env.Land.Sample` | `Sequential`              | Extension scan tier                 |
-| `TierModuleCache`           | `.env.Land.Sample` | `Simple`                  | Module cache tier                   |
-| `TierTelemetry`             | `.env.Land.Sample` | `Synchronous`             | Telemetry transport tier            |
-| `TierTerminal`              | `.env.Land.Sample` | [`Mountain`][Mountain] ⛰️ | Terminal tier                       |
-| `TierSCM`                   | `.env.Land.Sample` | [`Mountain`][Mountain] ⛰️ | `SCM` tier                          |
-| `TierDebug`                 | `.env.Land.Sample` | [`Mountain`][Mountain] ⛰️ | Debug tier                          |
-| `TierLanguageFeatures`      | `.env.Land.Sample` | [`Mountain`][Mountain] ⛰️ | Language features tier              |
-| `TierSearch`                | `.env.Land.Sample` | [`Mountain`][Mountain] ⛰️ | Search tier                         |
-| `TierOutputChannel`         | `.env.Land.Sample` | [`Mountain`][Mountain] ⛰️ | Output channel tier                 |
-| `TierNativeHost`            | `.env.Land.Sample` | [`Mountain`][Mountain] ⛰️ | Native host tier                    |
-| `TierTreeView`              | `.env.Land.Sample` | [`Mountain`][Mountain] ⛰️ | Tree view tier                      |
-| `TierStorage`               | `.env.Land.Sample` | [`Mountain`][Mountain] ⛰️ | Storage tier                        |
-| `TierModel`                 | `.env.Land.Sample` | [`Mountain`][Mountain] ⛰️ | Data structure subsystem tier       |
-| `TierTasks`                 | `.env.Land.Sample` | `Node`                    | Tasks tier                          |
-| `TierAuth`                  | `.env.Land.Sample` | [`Mountain`][Mountain] ⛰️ | `Auth` tier                         |
-| `TierEncryption`            | `.env.Land.Sample` | [`Mountain`][Mountain] ⛰️ | Encryption tier                     |
-| `TierExtensionHost`         | `.env.Land.Sample` | `Process`                 | Extension host tier                 |
-| `TierWebSocket`             | `.env.Land.Sample` | `Disabled`                | `WebSocket` tier                    |
-| `TierCommandEventBroadcast` | `.env.Land.Sample` | `Off`                     | Command event broadcast tier        |
-| `MistDNS`                   | `.env.Land.Sample` | `Disabled`                | [`Mist`][Mist] 🌫️ DNS server switch |
+| Variable | Kind | Scope | Default | Allowed | Documentation |
+| --- | --- | --- | --- | --- | --- |
+| `LandTree` | `Path` | `Build` | — | — | SideCar serve tree root override. |
+| `Node` | `Path` | `Build` | — | — | Node executable override for toolchain probes and the SideCar serve binary. |
+| `Port` | `Integer` | `Build` | — | — | SideCar serve port override. |
 
-Node and telemetry keys verified in their domain files:
+### OS (14)
 
-| Variable  | Verified Source                     | Purpose                                      | Default                 |
-| --------- | ----------------------------------- | -------------------------------------------- | ----------------------- |
-| `Pick`    | `.env.Land.Node.Sample` (commented) | Absolute path to a `Node.js` binary override | _(empty)_               |
-| `Pipe`    | `.env.Land.Telemetry.Sample`        | `OTLP` collector endpoint                    | `http://127.0.0.1:4318` |
-| `Emit`    | `.env.Land.Telemetry.Sample`        | `OTLP` exporter toggle                       | `false`                 |
-| `Capture` | `.env.Land.Telemetry.Sample`        | Master telemetry kill switch                 | `false`                 |
-| `Trace`   | `.env.Land.Telemetry.Sample`        | Span / element filter                        | _(empty)_               |
-| `Record`  | `.env.Land.Telemetry.Sample`        | Persist [`Mountain`][Mountain] ⛰️ dev log    | `0`                     |
+| Variable | Kind | Scope | Default | Allowed | Documentation |
+| --- | --- | --- | --- | --- | --- |
+| `PATHEXT` | `String` | `Process` | — | — | Windows executable suffix list used to resolve Node. |
+| `PATH` | `String` | `Process` | — | — | Process executable search path. |
+| `HOME` | `Path` | `Process` | — | — | POSIX home directory used for dev log discovery. |
+| `APPDATA` | `Path` | `Process` | — | — | Windows roaming application data directory. |
+| `XDG_DATA_HOME` | `Path` | `Process` | — | — | XDG data home directory. |
+| `LANG` | `String` | `Process` | — | — | Locale language for NLS. |
+| `LC_ALL` | `String` | `Process` | — | — | Locale override for NLS. |
+| `VSLANG` | `String` | `Process` | — | — | VS Code display language override. |
+| `HOST` | `String` | `Process` | — | — | Host name for debug host detection. |
+| `PORT` | `Integer` | `Process` | — | — | Process port for the test harness vendor server. |
+| `VCINSTALLDIR` | `Path` | `Build` | — | — | Visual C++ installation root used for MSVC capability probes. |
+| `VSINSTALLDIR` | `Path` | `Build` | — | — | Visual Studio installation root used for MSVC capability probes. |
+| `VCToolsInstallDir` | `Path` | `Build` | — | — | Visual C++ tools installation root used for MSVC capability probes. |
+| `LLVM_CONFIG` | `Path` | `Build` | — | — | llvm-config executable override for LLVM capability probes. |
 
-`MOUNTAIN_GRPC_PORT` and `COCOON_GRPC_PORT` are read directly by
-[`Cocoon`][Cocoon] 🦋 and are distinct from the build-time `NetworkMountainPort`
-and `NetworkCocoonPort` values listed in section 4.1.
+### Air (6)
 
-### 4.9 [Cocoon][Cocoon] 🦋 runtime variables
+| Variable | Kind | Scope | Default | Allowed | Documentation |
+| --- | --- | --- | --- | --- | --- |
+| `LAND_WINDOWS_UPDATER` | `Path` | `Runtime` | — | — | Windows updater executable override. |
+| `LAND_MACOS_INSTALL_DIR` | `Path` | `Runtime` | — | — | macOS install directory override for updates. |
+| `LAND_RPM_INSTALLER` | `Path` | `Runtime` | — | — | RPM installer executable override. |
+| `LAND_DEB_INSTALLER` | `Path` | `Runtime` | — | — | DEB installer executable override. |
+| `LAND_APPIMAGE_PATH` | `Path` | `Runtime` | — | — | Current AppImage path override. |
+| `LAND_UPDATE_PUBLIC_KEY` | `String` | `Runtime` | — | — | Base64 update signature public key override. |
 
-These are process-environment values [`Cocoon`][Cocoon] 🦋 reads at runtime or
-build time (not `.env` build keys). [`Mountain`][Mountain] ⛰️ writes
-`LAND_INIT_DATA_FILE` into the spawned sidecar's environment; the rest are read
-directly by `Element/Cocoon/Source/`. The default hosting path is single-process
-(`CocoonInProcess`, no child spawn); the `Child`, [`Worker`][Worker] 🍩 and
-`Stdio` hosting/transport variants remain available.
+### Node (5)
 
-| Variable                    | Verified Source                                                                                                                                                 | Purpose                                                                                                                                           | Default                                 |
-| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| `LAND_INIT_DATA_FILE`       | `Element/Cocoon/Source/Protocol/InitData.ts`; `Element/Mountain/Configuration/Source/ProcessManagement/CocoonManagement/Launch/LaunchAndManageCocoonSideCar.rs` | Path to the `CocoonInitData.json` [Mountain][Mountain] ⛰️ writes (workspace folders, extensions, configuration); overrides synthesized `InitData` | _(unset: synthesize)_                   |
-| `LAND_VSCODE_OUT`           | `Element/Cocoon/Source/Protocol/Rest.ts`                                                                                                                        | Root of the compiled `VS Code` tree containing `extensionHostProcess.js`                                                                          | [Rest][Rest] ⛱️ output candidate        |
-| `LAND_EXTENSION_DIRS`       | `Element/Cocoon/Source/Protocol/InitData.ts`                                                                                                                    | Comma-separated extension roots to scan                                                                                                           | [Rest][Rest] ⛱️ `extensions/` directory |
-| `LAND_STORAGE_HOME`         | `Element/Cocoon/Source/Protocol/InitData.ts`                                                                                                                    | Storage root for `globalStorage` / `workspaceStorage`                                                                                             | temp directory                          |
-| `LAND_LOGS_DIR`             | `Element/Cocoon/Source/Protocol/InitData.ts`                                                                                                                    | Log directory for the extension host                                                                                                              | temp directory                          |
-| `LAND_ACTIVATE_EVENT`       | `Element/Cocoon/Source/Protocol/Drive.ts`                                                                                                                       | Activation event passed to `$activateByEvent`                                                                                                     | `*`                                     |
-| `LAND_DRIVE_DELAY_MS`       | `Element/Cocoon/Source/Protocol/Drive.ts`                                                                                                                       | Optional settle delay before `Drive` activates the extension host (readiness is the `Initialized` handshake)                                      | `0`                                     |
-| `LAND_EXTENSION_DELTA_FILE` | `Element/Cocoon/Source/Protocol/Drive.ts`                                                                                                                       | JSON snapshot applied as a `$deltaExtensions` delta after activation                                                                              | _(unset)_                               |
-| `LAND_MOUNTAIN_GRPC`        | `Element/Cocoon/Source/Protocol/Relay.ts`                                                                                                                       | Full `host:port` (or URL) of [Mountain][Mountain] ⛰️'s [Vine][Vine] 🌿 gRPC server for `Relay` calls                                              | _(unset: use host/port below)_          |
-| `MOUNTAIN_GRPC_HOST`        | `Element/Cocoon/Source/Protocol/Relay.ts`                                                                                                                       | Host of [Mountain][Mountain] ⛰️'s [Vine][Vine] 🌿 gRPC server                                                                                     | `127.0.0.1`                             |
-| `MOUNTAIN_GRPC_PORT`        | `Element/Cocoon/Source/Protocol/Relay.ts`                                                                                                                       | Port of [Mountain][Mountain] ⛰️'s [Vine][Vine] 🌿 gRPC server                                                                                     | `50051`                                 |
-| `COCOON_GRPC_PORT`          | `Element/Cocoon/Source/Protocol/Server.ts`                                                                                                                      | Port of [Cocoon][Cocoon] 🦋's own [Vine][Vine] 🌿 gRPC server                                                                                     | `50052`                                 |
-| `VINE_AUTH_TOKEN`           | `Element/Cocoon/Source/Protocol/Relay.ts`, `Element/Cocoon/Source/Protocol/Server.ts`                                                                           | Shared token sent as `x-vine-auth-token` metadata / checked on [Cocoon][Cocoon] 🦋's server                                                       | _(required by policy)_                  |
-| `MOUNTAIN_ENABLE_TLS`       | `Element/Cocoon/Source/Configuration/Route.ts`                                                                                                                  | Enable TLS for `Relay` when the route policy requires it                                                                                          | disabled                                |
-| `MOUNTAIN_TLS_CA`           | `Element/Cocoon/Source/Protocol/Relay.ts`                                                                                                                       | CA certificate path for `Relay` TLS                                                                                                               | _(unset)_                               |
-| `LAND_SHIM_EXIT_AFTER_MS`   | `Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts`                                                                                                 | Auto-exit timer for smoke runs                                                                                                                    | _(unset)_                               |
-| `LAND_EXTHOST_TRANSPORT`    | `Element/Cocoon/Source/Configuration/Variants.ts`                                                                                                               | Explicit extension-host transport: `Pipe`, `Bridge`, `InheritedSocket`, `MessagePort`, or `Stdio`                                                 | route transport                         |
-| `LAND_EXTHOST_CHILD`        | `Element/Cocoon/Source/Configuration/Variants.ts`                                                                                                               | `1` selects the opt-in `CocoonChild` hosting variant; unset keeps the default single-process path                                                 | _(unset)_                               |
-| `LAND_COCOON_VARIANT`       | `Element/Cocoon/Source/Configuration/Variants.ts`                                                                                                               | Content variant for the build: `Main`, `Child`, `Bridge`, `Hooks`, or `All`                                                                       | `Main`                                  |
-| `LAND_COCOON_BUILD`         | `Element/Cocoon/Source/Configuration/Variants.ts`                                                                                                               | Build mode: `Source`, `Bundle`, or `Both`                                                                                                         | `Both`                                  |
-| `VSCODE_EXTHOST_IPC_HOOK`   | `Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts`                                                                                                 | IPC hook the vanilla extension host connects back to                                                                                              | _(unset)_                               |
-| `VSCODE_PARENT_PID`         | `Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts`                                                                                                 | Parent pid exposed to the extension host                                                                                                          | current pid                             |
-| `Mend`                      | `Element/Cocoon/Source/Utility/Land/Fix/Log.ts`                                                                                                                 | Log format: `off`, `short`, `long`, or a tag allowlist                                                                                            | `short`                                 |
-| `Trace`                     | `Element/Cocoon/Source/Services/Dev/Log/Function/CocoonDevLog.ts`                                                                                               | Dev-log tag filter                                                                                                                                | _(empty)_                               |
+| Variable | Kind | Scope | Default | Allowed | Documentation |
+| --- | --- | --- | --- | --- | --- |
+| `NODE_ENV` | `Enum` | `Process` | — | `"production", "development", "test"` | Node environment name; production marks a production run. |
+| `DEBUG` | `String` | `Process` | — | — | Node debug namespaces. |
+| `NODE_DEBUG` | `String` | `Process` | — | — | Node debug namespaces for the vendor test harness. |
+| `NPM` | `Path` | `Build` | — | — | npm executable override for host engine checks. |
+| `PNPM` | `Path` | `Build` | — | — | pnpm executable override for toolchain probes and launchers. |
 
-`Element/Cocoon/README.md` § Runtime Environment lists the same
-[Cocoon][Cocoon] 🦋 values with their defaults.
+### Test (1)
+
+| Variable | Kind | Scope | Default | Allowed | Documentation |
+| --- | --- | --- | --- | --- | --- |
+| `MOCHA_COLORS` | `Boolean` | `Process` | `false` | — | Mocha color switch. |
+
+### Cocoon (34)
+
+| Variable | Kind | Scope | Default | Allowed | Documentation |
+| --- | --- | --- | --- | --- | --- |
+| `LAND_ACTIVATION_MARKER` | `Path` | `Test` | — | — | Activation marker file for extension-host tests. |
+| `LAND_PARITY_MARKER` | `Path` | `Test` | — | — | Parity marker file for extension-host tests. |
+| `LAND_INIT_MARKER` | `Path` | `Test` | — | — | Initialization marker file for extension-host tests. |
+| `LAND_HANDSHAKE_MARKER` | `Path` | `Test` | — | — | Handshake marker file for extension-host tests. |
+| `LAND_VSCODE_OUT` | `Path` | `Runtime` | — | — | Cocoon output directory override. |
+| `LAND_INIT_DATA_FILE` | `Path` | `Runtime` | — | — | Init-data file override for Cocoon. |
+| `LAND_ENVIRONMENT_DESCRIPTOR` | `String` | `Runtime` | — | — | Serialized environment descriptor for init-data assembly. |
+| `LAND_STORAGE_HOME` | `Path` | `Runtime` | — | — | Cocoon storage home override. |
+| `LAND_LOGS_DIR` | `Path` | `Runtime` | — | — | Cocoon logs directory override. |
+| `LAND_NORMALIZED_EXTENSIONS_FILE` | `Path` | `Runtime` | — | — | Normalized extension inventory file override. |
+| `LAND_EXTENSION_DIRS` | `String` | `Runtime` | — | — | Colon-separated extension directories override. |
+| `LAND_EXTENSION_DELTA_FILE` | `Path` | `Runtime` | — | — | Extension delta file override for the Cocoon drive. |
+| `LAND_SHIM_EXIT_AFTER_MS` | `Integer` | `Runtime` | — | — | Delayed exit for the Cocoon shim in milliseconds. |
+| `LAND_DRIVE_DELAY_MS` | `Integer` | `Runtime` | — | — | Drive startup delay in milliseconds. |
+| `LAND_ACTIVATE_EVENT` | `String` | `Runtime` | — | — | Activation event override for the Cocoon drive. |
+| `LAND_MOUNTAIN_GRPC` | `String` | `Runtime` | — | — | Full Mountain gRPC address override. |
+| `MOUNTAIN_GRPC_HOST` | `String` | `Runtime` | `127.0.0.1` | — | Mountain gRPC host. |
+| `MOUNTAIN_GRPC_PORT` | `Integer` | `Runtime` | — | — | Mountain gRPC port. |
+| `MOUNTAIN_TLS_CA` | `Path` | `Runtime` | — | — | Mountain TLS certificate authority path. |
+| `VINE_AUTH_TOKEN` | `String` | `Runtime` | — | — | Vine relay authorization token. |
+| `COCOON_GRPC_PORT` | `Integer` | `Runtime` | — | — | Cocoon gRPC stream port. |
+| `VSCODE_NLS_CONFIG` | `String` | `Runtime` | — | — | VS Code NLS configuration JSON. |
+| `VSCODE_EXTHOST_IPC_HOOK` | `String` | `Runtime` | — | — | VS Code extension host IPC hook path. |
+| `VSCODE_PARENT_PID` | `Integer` | `Runtime` | — | — | Parent process ID of the extension host. |
+| `VSCODE_WILL_SEND_MESSAGE_PORT` | `Boolean` | `Runtime` | `false` | — | Whether VS Code sends the message port handshake. |
+| `Mend` | `String` | `Runtime` | `short` | — | Cocoon LandFix log mode or comma-separated tag allowlist; off, short or long select a mode. |
+| `ProductCommit` | `String` | `Runtime` | — | — | Product commit override for init-data. |
+| `ProductQuality` | `String` | `Runtime` | — | — | Product quality override for init-data. |
+| `ProductVersion` | `String` | `Runtime` | — | — | Product version override for init-data. |
+| `ProductURLProtocol` | `String` | `Runtime` | — | — | Product URL protocol override. |
+| `DebugServer` | `String` | `Runtime` | — | — | Cocoon debug server mode. |
+| `DebugServerPort` | `Integer` | `Runtime` | — | — | Cocoon debug server port. |
+| `DebugServerPortCocoon` | `Integer` | `Runtime` | — | — | Cocoon debug server Cocoon port. |
+| `DebugServerPortMountain` | `Integer` | `Runtime` | — | — | Cocoon debug server Mountain port. |
+
+### Wind (9)
+
+| Variable | Kind | Scope | Default | Allowed | Documentation |
+| --- | --- | --- | --- | --- | --- |
+| `VSCODE_SMOKE_TEST_DRIVER` | `Boolean` | `Runtime` | `false` | — | VS Code smoke-test driver opt-in. |
+| `PROD` | `Boolean` | `BuildDefine` | `false` | — | Build define marking a production bundle. |
+| `DEV` | `Boolean` | `BuildDefine` | `false` | — | Build define marking a development bundle. |
+| `Disable` | `Boolean` | `BuildDefine` | `false` | — | Build define disabling optional features. |
+| `DisableUIFixes` | `Boolean` | `BuildDefine` | `false` | — | Build define disabling UI fixes. |
+| `Render` | `Boolean` | `BuildDefine` | `true` | — | Build define enabling renderer features. |
+| `Smoke` | `Boolean` | `BuildDefine` | `false` | — | Build define enabling the smoke-test driver. |
+| `Capture` | `Boolean` | `BuildDefine` | `true` | — | Build define enabling telemetry span capture. |
+| `Emit` | `Boolean` | `BuildDefine` | `true` | — | Build define enabling telemetry emission. |
+
+### Sky (1)
+
+| Variable | Kind | Scope | Default | Allowed | Documentation |
+| --- | --- | --- | --- | --- | --- |
+| `__DEV__` | `Boolean` | `BuildDefine` | `false` | — | Development flag used for injected tier overrides. |
 
 ---
 
@@ -985,22 +920,21 @@ _Last updated: December 2026_
 
 ## Reference Links 🔗
 
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker
+[Air]: https://github.com/CodeEditorLand/Air
+[Cache]: https://github.com/CodeEditorLand/Cache
+[Cocoon]: https://github.com/CodeEditorLand/Cocoon
+[Common]: https://github.com/CodeEditorLand/Common
+[Echo]: https://github.com/CodeEditorLand/Echo
+[Editor]: https://github.com/DependencyCodeEditorLand/Editor
+[Exchange]: https://github.com/CodeEditorLand/Exchange
+[Grove]: https://github.com/CodeEditorLand/Grove
+[Land]: https://github.com/CodeEditorLand/Land
+[Maintain]: https://github.com/CodeEditorLand/Maintain
+[Mist]: https://github.com/CodeEditorLand/Mist
+[Mountain]: https://github.com/CodeEditorLand/Mountain
+[Rest]: https://github.com/CodeEditorLand/Rest
+[SideCar]: https://github.com/CodeEditorLand/SideCar
+[Sky]: https://github.com/CodeEditorLand/Sky
+[Vine]: https://github.com/CodeEditorLand/Vine
+[Wind]: https://github.com/CodeEditorLand/Wind
+[Worker]: https://github.com/CodeEditorLand/Worker

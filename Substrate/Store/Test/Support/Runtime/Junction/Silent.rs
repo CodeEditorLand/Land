@@ -12,7 +12,7 @@ pub mod ImplProducer;
 pub mod New;
 
 /// A producer that returns success and realizes nothing.
-pub struct Struct {
+pub struct JunctionSilent {
 	pub Calls:Cell<usize>,
 }
 

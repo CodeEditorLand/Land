@@ -5,7 +5,7 @@
 pub(in crate::TypeScript::Machine) fn Fn(
 	Text:&str,
 
-	Module:&Model::Module::Struct,
+	Module:&Model::Module::ModelModule,
 ) -> Result<(), String> {
 	let Allocator = Allocator::default();
 
@@ -25,43 +25,43 @@ pub(in crate::TypeScript::Machine) fn Fn(
 
 	let mut Names:BBTreeSet<String> = BBTreeSet::new();
 
-	for Each in &Module.Sections {
+	for Each in &Module.Body.Sections {
 		match Each {
-			Model::Module::Section::Enum::Declaration(Declaration) => {
-				if !Names.insert(Declaration.Name.clone()) {
+			Model::Module::Section::ModuleSection::Declaration(Declaration) => {
+				if !Names.insert(Declaration.Body.Name.clone()) {
 					return Err(format!(
 						"duplicate generated declaration `{}`",
-						Declaration.Name
+						Declaration.Body.Name
 					));
 				}
 
-				Declaration.Value.Check(&Declaration.Name)?;
+				Declaration.Body.Value.Check(&Declaration.Body.Name)?;
 			},
 
-			Model::Module::Section::Enum::Type(Declaration) => {
-				if !Names.insert(Declaration.Name.clone()) {
+			Model::Module::Section::ModuleSection::Type(Declaration) => {
+				if !Names.insert(Declaration.Body.Name.clone()) {
 					return Err(format!(
 						"duplicate generated declaration `{}`",
-						Declaration.Name
+						Declaration.Body.Name
 					));
 				}
 
-				if Declaration.Alias.is_none() {
+				if Declaration.Body.Alias.is_none() {
 					let mut Members:BBTreeSet<&str> = BBTreeSet::new();
 
-					for Member in &Declaration.Members {
-						if !Members.insert(Member.Name.as_str()) {
+					for Member in &Declaration.Body.Members {
+						if !Members.insert(Member.Body.Name.as_str()) {
 							return Err(format!(
 								"duplicate interface member `{}` in `{}`",
-								Member.Name, Declaration.Name
+								Member.Body.Name, Declaration.Body.Name
 							));
 						}
 					}
 				}
 			},
 
-			Model::Module::Section::Enum::Text(_)
-			| Model::Module::Section::Enum::Import(_) => {},
+			Model::Module::Section::ModuleSection::Text(_)
+			| Model::Module::Section::ModuleSection::Import(_) => {},
 		}
 	}
 

@@ -16,7 +16,7 @@ pub const Database_File:&str = "records.redb";
 
 /// The cache database path for the given configuration.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::Struct,
+	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 ) -> std::path::PathBuf {
 	Configuration.Directory.join(Database_File)
 }

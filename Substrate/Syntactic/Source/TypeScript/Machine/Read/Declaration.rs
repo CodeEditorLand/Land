@@ -4,7 +4,7 @@
 pub(in crate::TypeScript::Machine) fn Fn(
 	One:&OxcDeclaration<'_>,
 
-	Model:&mut Model::Source::Struct,
+	Model:&mut Model::Source::ModelSourceRow,
 
 	Source:&str,
 ) {
@@ -17,7 +17,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 			Push(
 				Model,
 				&Decl.id.name.to_string(),
-				Model::Declare::Kind::Enum::Interface,
+				Model::Declare::Kind::DeclareKindEnum::Interface,
 				None,
 			);
 		},
@@ -26,7 +26,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 			Push(
 				Model,
 				&Decl.id.name.to_string(),
-				Model::Declare::Kind::Enum::TypeAlias,
+				Model::Declare::Kind::DeclareKindEnum::TypeAlias,
 				None,
 			);
 		},
@@ -35,7 +35,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 			Push(
 				Model,
 				&Decl.id.name.to_string(),
-				Model::Declare::Kind::Enum::Enum,
+				Model::Declare::Kind::DeclareKindEnum::Enum,
 				None,
 			);
 		},
@@ -45,7 +45,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 				Push(
 					Model,
 					&ID.name.to_string(),
-					Model::Declare::Kind::Enum::Other,
+					Model::Declare::Kind::DeclareKindEnum::Other,
 					None,
 				);
 			}
@@ -56,7 +56,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 				Push(
 					Model,
 					&ID.name.to_string(),
-					Model::Declare::Kind::Enum::Other,
+					Model::Declare::Kind::DeclareKindEnum::Other,
 					None,
 				);
 			}

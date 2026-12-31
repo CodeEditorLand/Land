@@ -5,20 +5,20 @@ pub(in crate::TypeScript::Machine) fn Fn(
 	Each:&Expression<'_>,
 
 	Allocator:&Allocator,
-) -> Option<Model::Value::Enum> {
+) -> Option<Model::Value::ModelValueEnum> {
 	match Each {
 		Expression::StringLiteral(One) => {
-			Some(Model::Value::Enum::String(One.value.as_str()?.to_string()))
+			Some(Model::Value::ModelValueEnum::String(One.value.as_str()?.to_string()))
 		},
 
 		Expression::BooleanLiteral(One) => {
-			Some(Model::Value::Enum::Bool(One.value))
+			Some(Model::Value::ModelValueEnum::Bool(One.value))
 		},
 
-		Expression::NullLiteral(_) => Some(Model::Value::Enum::Null),
+		Expression::NullLiteral(_) => Some(Model::Value::ModelValueEnum::Null),
 
 		Expression::NumericLiteral(One) => {
-			Some(Model::Value::Enum::Number(One.value))
+			Some(Model::Value::ModelValueEnum::Number(One.value))
 		},
 
 		Expression::ArrayExpression(One) => From_Array(One, Allocator),
@@ -26,7 +26,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 		Expression::ObjectExpression(One) => From_Object(One, Allocator),
 
 		Expression::Identifier(One) => {
-			Some(Model::Value::Enum::Reference(One.name.to_string()))
+			Some(Model::Value::ModelValueEnum::Reference(One.name.to_string()))
 		},
 
 		Expression::CallExpression(One) => From_Call(One, Allocator),
@@ -39,7 +39,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 			let Inner = Fn(&One.expression, Allocator)?;
 
 			match Is_Const(&One.type_annotation) {
-				true => Some(Model::Value::Enum::AsConst(Box::new(Inner))),
+				true => Some(Model::Value::ModelValueEnum::AsConst(Box::new(Inner))),
 
 				false => None,
 			}
@@ -50,7 +50,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 
 			let Tail = From_Type(&One.type_annotation)?;
 
-			Some(Model::Value::Enum::Satisfies(Box::new(Inner), Tail))
+			Some(Model::Value::ModelValueEnum::Satisfies(Box::new(Inner), Tail))
 		},
 
 		_ => None,
@@ -64,7 +64,7 @@ fn From_Call(
 	One:&oxc_ast::ast::CallExpression<'_>,
 
 	Allocator:&Allocator,
-) -> Option<Model::Value::Enum> {
+) -> Option<Model::Value::ModelValueEnum> {
 	if One.optional {
 		return None;
 	}
@@ -82,13 +82,13 @@ fn From_Call(
 		}
 	}
 
-	let mut Args:Vec<Model::Value::Enum> = Vec::new();
+	let mut Args:Vec<Model::Value::ModelValueEnum> = Vec::new();
 
 	for Each in &One.arguments {
 		Args.push(Fn(Each.as_expression()?, Allocator)?);
 	}
 
-	Some(Model::Value::Enum::Call {
+	Some(Model::Value::ModelValueEnum::Call {
 		Name:Callee.name.to_string(),
 
 		Generic,

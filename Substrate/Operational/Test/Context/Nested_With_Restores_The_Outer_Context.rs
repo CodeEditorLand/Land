@@ -30,12 +30,12 @@ fn Fn() {
 	})
 	.expect("outer succeeds");
 
-	assert_eq!(Current(), Type::Anonymous());
+	assert_eq!(Current(), Anonymous());
 }
 
 use Operational::Context::{
 	Current::Fn as Current,
-	Type::Struct as Type,
+	Type::Anonymous::Fn as Anonymous,
 	With::Fn as With,
 };
 

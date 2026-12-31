@@ -1398,7 +1398,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Verify_Reports_Fresh_Stale_Missing_And_Extra_Outputs() {
+	fn Report_Fresh_Stale_Missing_And_Extra_Outputs() {
 		let Root = Scratch("outputs");
 
 		let Directory = Root.join("Generated");
@@ -1466,7 +1466,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Verify_Reports_Stale_Missing_And_Extra_Rows() {
+	fn Report_Stale_Missing_And_Extra_Rows() {
 		let mut Expected = BBTreeMap::new();
 
 		Expected.insert(String::from("Fresh"), String::from("a"));
@@ -1503,7 +1503,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Verify_Reports_Stale_And_Missing_Inputs() {
+	fn Report_Stale_And_Missing_Inputs() {
 		let Root = Scratch("inputs");
 
 		std::fs::write(Root.join("Input.txt"), "one\n").expect("write input");
@@ -1545,7 +1545,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Verify_Certificate_Accepts_Fresh_Emit_And_Reports_Drift() {
+	fn Accept_Fresh_Emit_And_Report_Drift_From_Certificate() {
 		let Root = Scratch("certificate");
 
 		let Generator = Sample();
@@ -1613,7 +1613,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Verify_With_Resolves_Section_Certificate_And_Input_Rows() {
+	fn Resolve_Section_Certificate_And_Input_Rows() {
 		let Root = Scratch("resolver");
 
 		let Generator = Sample();
@@ -1775,7 +1775,7 @@ mod Test {
 	}
 
 	#[test]
-	fn CachedCertificateVerificationReusesPassAndNeverRecordsFailure() {
+	fn Reuse_Cached_Certificate_Verification_And_Never_Record_Failure() {
 		let Root = Scratch("cached-certificate");
 
 		std::fs::write(Root.join("Input.txt"), "one\n").expect("write input");
@@ -1860,6 +1860,12 @@ mod Test {
 		assert_eq!(Cache.Count(), 1);
 
 		let _ = std::fs::remove_dir_all(&Root);
+	}
+
+	/// Contract law rows: closed Carrier families consumed by the drift verifier.
+	#[test]
+	fn Emit_Held_Law_Rows_For_Closed_Drift_Families() {
+		assert!(Carrier::Assert_Contract_Coverage().Validate().is_ok());
 	}
 }
 

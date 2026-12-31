@@ -5,4 +5,4 @@ impl<T> Delta<T> {
 	pub fn Is_Unchanged(&self) -> bool { !self.Changed() }
 }
 
-use super::Enum as Delta;
+use super::DeltaDelta as Delta;

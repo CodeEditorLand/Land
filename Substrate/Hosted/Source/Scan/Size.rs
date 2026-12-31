@@ -24,7 +24,7 @@ pub fn Bytes(At:&std::path::Path) -> std::io::Result<u64> {
 
 	let _ = std::fs::read_dir(At)?;
 
-	let Options = super::Options::Struct {
+	let Options = super::Options::ScanOptionsRow {
 		Extensions:&[],
 
 		Suffixes:&[],

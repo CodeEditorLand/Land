@@ -13,4 +13,4 @@ fn Fn() {
 	assert_eq!(Set.Digest(), Cfg::From_Names(&["alpha", "beta"]).Digest());
 }
 
-use Compositional::Cfg::Cfg::Struct as Cfg;
+use Compositional::Cfg::Cfg::CfgCfg as Cfg;

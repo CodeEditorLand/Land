@@ -48,11 +48,11 @@ use sha2::Digest as _;
 const CHUNK_BYTES:usize = 64 * 1024;
 
 /// Incremental SHA-256 hasher.
-pub struct Struct {
+pub struct DigestStream {
 	Inner:sha2::Sha256,
 }
 
-impl Struct {
+impl DigestStream {
 	/// An empty SHA-256 stream.
 	pub fn New() -> Self { Self { Inner:sha2::Sha256::new() } }
 
@@ -67,14 +67,14 @@ impl Struct {
 	pub fn Finish(self) -> String { crate::Hex::Fn(&self.Inner.finalize()) }
 }
 
-impl Default for Struct {
+impl Default for DigestStream {
 	fn default() -> Self { Self::New() }
 }
 
 /// Lowercase SHA-256 hex digest and byte length of one file, streamed in
 /// bounded chunks.
 pub fn Read(Path:&Path) -> io::Result<(String, u64)> {
-	let mut Stream = Struct::New();
+	let mut Stream = DigestStream::New();
 
 	let Total = Read_Chunks(Path, |Chunk| {
 		Stream.Update(Chunk);
@@ -118,7 +118,7 @@ where Sink:FnMut(&[u8]) -> io::Result<()> {
 
 /// Stream one file's raw bytes into `Stream` in bounded chunks; returns the
 /// byte count.
-pub fn Read_Into(Path:&Path, Stream:&mut Struct) -> io::Result<u64> {
+pub fn Read_Into(Path:&Path, Stream:&mut DigestStream) -> io::Result<u64> {
 	Read_Chunks(Path, |Chunk| {
 		Stream.Update(Chunk);
 
@@ -131,7 +131,7 @@ pub fn Read_Into(Path:&Path, Stream:&mut Struct) -> io::Result<u64> {
 /// length. Invalid UTF-8 refuses with the same `InvalidData` error text as
 /// `std::fs::read_to_string`.
 pub fn Read_Text(Path:&Path) -> io::Result<(String, u64)> {
-	let mut Stream = Struct::New();
+	let mut Stream = DigestStream::New();
 
 	let mut Carry:Vec<u8> = Vec::new();
 
@@ -195,12 +195,12 @@ fn Validate_Text_Bytes(Carry:&mut Vec<u8>, Bytes:&[u8]) -> io::Result<()> {
 
 /// An `io::Write` adapter that hashes every written chunk.
 pub struct Writer {
-	Inner:Struct,
+	Inner:DigestStream,
 }
 
 impl Writer {
 	/// An empty hashing writer.
-	pub fn New() -> Self { Writer { Inner:Struct::New() } }
+	pub fn New() -> Self { Writer { Inner:DigestStream::New() } }
 
 	/// Consume the writer and return its lowercase SHA-256 hex digest.
 	pub fn Finish(self) -> String { self.Inner.Finish() }
@@ -224,7 +224,7 @@ impl io::Write for Writer {
 pub struct Reader<Source:io::Read> {
 	Inner:Source,
 
-	Stream:Struct,
+	Stream:DigestStream,
 
 	Bytes:u64,
 }
@@ -232,7 +232,7 @@ pub struct Reader<Source:io::Read> {
 impl<Source:io::Read> Reader<Source> {
 	/// Wrap `Inner` so every read chunk is hashed.
 	pub fn New(Inner:Source) -> Self {
-		Reader { Inner, Stream:Struct::New(), Bytes:0 }
+		Reader { Inner, Stream:DigestStream::New(), Bytes:0 }
 	}
 
 	/// Consume the reader and return its lowercase digest and bytes read.

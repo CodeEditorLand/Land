@@ -11,7 +11,7 @@
 
 /// One table column's alignment, as its delimiter cell states it.
 #[derive(Clone, Copy)]
-pub enum Enum {
+pub enum TableAlign {
 	/// No colon: left-aligned by default.
 	Plain,
 

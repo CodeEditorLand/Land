@@ -17,7 +17,7 @@
 //!   digests hold a shared read scope (`Family::Snapshot::Read_Scope`).
 
 /// The canonical content digest of one shard.
-pub fn Fn(Store:&Path, Shard:super::Enum::Enum) -> Result<String, String> {
+pub fn Fn(Store:&Path, Shard:super::Enum::StoreShardEnum) -> Result<String, String> {
 	let Pairs = Members(Store, Shard)?;
 
 	Ok(crate::Foundation::Family::Set_Digest::Fn(
@@ -33,9 +33,9 @@ pub fn Fn(Store:&Path, Shard:super::Enum::Enum) -> Result<String, String> {
 /// `Shard::Merkle` so membership and member digests have one source.
 pub(super) fn Members(
 	Store:&Path,
-	Shard:super::Enum::Enum,
+	Shard:super::Enum::StoreShardEnum,
 ) -> Result<Vec<(String, String)>, String> {
-	let Pairs:Vec<(String, String)> = if Shard == super::Enum::Enum::Derived {
+	let Pairs:Vec<(String, String)> = if Shard == super::Enum::StoreShardEnum::Derived {
 		super::Derived::Pairs(Store)?
 	} else {
 		let Members = super::Family::Fn(Shard);

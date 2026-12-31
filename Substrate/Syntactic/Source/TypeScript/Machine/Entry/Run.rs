@@ -9,7 +9,7 @@
 pub fn Fn(
 	Source:&str,
 
-	Patches:&[(String, Model::Value::Enum)],
+	Patches:&[(String, Model::Value::ModelValueEnum)],
 ) -> Result<String, String> {
 	Run_At(
 		Source,

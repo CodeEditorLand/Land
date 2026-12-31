@@ -5,7 +5,7 @@
 /// `Raw` value by its canonical OXC rendering, a reference and a generic call
 /// by their shape, and the type tail by text.
 pub(in crate::TypeScript::Machine) fn Fn(
-	Expected:&Model::Value::Enum,
+	Expected:&Model::Value::ModelValueEnum,
 
 	Actual:&Expression<'_>,
 
@@ -18,7 +18,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 	}
 
 	match Expected {
-		Model::Value::Enum::Satisfies(Inner, Tail) => {
+		Model::Value::ModelValueEnum::Satisfies(Inner, Tail) => {
 			let Expression::TSSatisfiesExpression(One) = Actual else {
 				return false;
 			};
@@ -39,7 +39,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 			}
 		},
 
-		Model::Value::Enum::AsConst(Inner) => {
+		Model::Value::ModelValueEnum::AsConst(Inner) => {
 			let Expression::TSAsExpression(One) = Actual else {
 				return false;
 			};
@@ -48,31 +48,31 @@ pub(in crate::TypeScript::Machine) fn Fn(
 				&& Fn(Inner, &One.expression, Output, Allocator)
 		},
 
-		Model::Value::Enum::Raw(Text) => Raw_Matches(Text, Actual, Output),
+		Model::Value::ModelValueEnum::Raw(Text) => Raw_Matches(Text, Actual, Output),
 
-		Model::Value::Enum::Object(Members)
-		| Model::Value::Enum::Object_Compact(Members)
-		| Model::Value::Enum::Object_Spaced(Members)
-		| Model::Value::Enum::InlineObject(Members)
-		| Model::Value::Enum::InlineObject_Optional(Members) => {
+		Model::Value::ModelValueEnum::Object(Members)
+		| Model::Value::ModelValueEnum::Object_Compact(Members)
+		| Model::Value::ModelValueEnum::Object_Spaced(Members)
+		| Model::Value::ModelValueEnum::InlineObject(Members)
+		| Model::Value::ModelValueEnum::InlineObject_Optional(Members) => {
 			Object_Matches(Members, Actual, Output, Allocator)
 		},
 
-		Model::Value::Enum::Array(Items)
-		| Model::Value::Enum::Array_Inline(Items)
-		| Model::Value::Enum::InlineArray(Items) => {
+		Model::Value::ModelValueEnum::Array(Items)
+		| Model::Value::ModelValueEnum::Array_Inline(Items)
+		| Model::Value::ModelValueEnum::InlineArray(Items) => {
 			Array_Matches(Items, Actual, Output, Allocator)
 		},
 
-		Model::Value::Enum::Call { Name, Generic, Args } => {
+		Model::Value::ModelValueEnum::Call { Name, Generic, Args } => {
 			Call_Matches(Name, Generic, Args, Actual, Output, Allocator)
 		},
 
-		Model::Value::Enum::Reference(Name) => {
+		Model::Value::ModelValueEnum::Reference(Name) => {
 			matches!(Actual, Expression::Identifier(One) if One.name.as_str() == Name.as_str())
 		},
 
-		Model::Value::Enum::Union(_) => false,
+		Model::Value::ModelValueEnum::Union(_) => false,
 
 		Other => {
 			From_Expression(Actual, Allocator)
@@ -92,7 +92,7 @@ fn Raw_Matches(Text:&str, Actual:&Expression<'_>, Output:&str) -> bool {
 		return false;
 	};
 
-	match Value_Text(&Model::Value::Enum::Raw(Text.to_string())) {
+	match Value_Text(&Model::Value::ModelValueEnum::Raw(Text.to_string())) {
 		Ok(Expected_Text) => Expected_Text.trim() == Actual_Text.trim(),
 
 		Err(_) => false,
@@ -101,7 +101,7 @@ fn Raw_Matches(Text:&str, Actual:&Expression<'_>, Output:&str) -> bool {
 
 /// Match one expected object's members, in order, against the actual object.
 fn Object_Matches(
-	Members:&[(String, Model::Value::Enum)],
+	Members:&[(String, Model::Value::ModelValueEnum)],
 
 	Actual:&Expression<'_>,
 
@@ -150,7 +150,7 @@ fn Object_Matches(
 
 /// Match one expected array's items, in order, against the actual array.
 fn Array_Matches(
-	Items:&[Model::Value::Enum],
+	Items:&[Model::Value::ModelValueEnum],
 
 	Actual:&Expression<'_>,
 
@@ -185,7 +185,7 @@ fn Call_Matches(
 
 	Generic:&[String],
 
-	Args:&[Model::Value::Enum],
+	Args:&[Model::Value::ModelValueEnum],
 
 	Actual:&Expression<'_>,
 

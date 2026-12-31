@@ -7,5 +7,5 @@ impl Level {
 	}
 }
 
-use super::Enum as Level;
-use crate::Vocabulary::Predicate::Compose::All::Struct as All;
+use super::LevelLevelEnum as Level;
+use crate::Vocabulary::Predicate::Compose::All::ComposeAll as All;

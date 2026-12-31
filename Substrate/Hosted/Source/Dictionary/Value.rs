@@ -14,11 +14,11 @@
 //! - Reads the whole file into memory.
 
 /// Reads `Path` and parses its JSON value.
-pub fn Fn(Path:&Path) -> Result<Value, super::Error::Enum> {
+pub fn Fn(Path:&Path) -> Result<Value, super::Error::DictionaryErrorEnum> {
 	crate::JSON::Parse::Fn(
-		&crate::File::Read::Fn(Path).map_err(super::Error::Enum::Read)?,
+		&crate::File::Read::Fn(Path).map_err(super::Error::DictionaryErrorEnum::Read)?,
 	)
-	.map_err(super::Error::Enum::Parse)
+	.map_err(super::Error::DictionaryErrorEnum::Parse)
 }
 
 use std::path::Path;

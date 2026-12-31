@@ -26,7 +26,7 @@
 //!   refuses a typed binding used as a format capture.
 
 /// Every structurally eligible `let` binding in the block.
-pub fn Fn(Block:&Block, InlineComments:bool) -> Vec<Candidate::Struct> {
+pub fn Fn(Block:&Block, InlineComments:bool) -> Vec<Candidate::DecideCandidate> {
 	let Length = Block.stmts.len();
 
 	Block
@@ -125,7 +125,7 @@ pub fn Fn(Block:&Block, InlineComments:bool) -> Vec<Candidate::Struct> {
 				_ => return None,
 			};
 
-			Some(Candidate::Struct {
+			Some(Candidate::DecideCandidate {
 				Identifier,
 
 				Initializer,
@@ -141,7 +141,7 @@ pub fn Fn(Block:&Block, InlineComments:bool) -> Vec<Candidate::Struct> {
 #[cfg(test)]
 mod Tests {
 	/// Parse `Source` and return the candidates of its first function body.
-	fn CollectFrom(Source:&str) -> Vec<Candidate::Struct> {
+	fn CollectFrom(Source:&str) -> Vec<Candidate::DecideCandidate> {
 		let File:syn::File = syn::parse_str(Source).expect("parse");
 
 		// The first function body is the one under test.
@@ -156,140 +156,91 @@ mod Tests {
 		vec![]
 	}
 
-	/// A plain single-use `let` is a candidate.
+	/// Eligible single-use bindings are selected in statement order and carry
+	/// their identifier, type annotation and initializer.
 	#[test]
-	fn SimpleLetIsCandidate() {
-		let Candidates = CollectFrom("fn f() { let X = 5; f(X); }");
+	fn Select_Eligible_Single_Use_Bindings_In_Statement_Order() {
+		let Plain = CollectFrom("fn f() { let X = 5; f(X); }");
+
+		assert_eq!(Plain.len(), 1);
+
+		assert_eq!(Plain[0].Identifier, "X");
+
+		let Typed = CollectFrom("fn f() { let X: i32 = 5; g(X); }");
+
+		assert_eq!(Typed.len(), 1);
+
+		assert!(Typed[0].Type.is_some());
+
+		let Const = CollectFrom("fn f() { const N: usize = 5; g(N); }");
+
+		assert_eq!(Const.len(), 1);
+
+		assert_eq!(Const[0].Identifier, "N");
+
+		assert!(Const[0].Type.is_some());
+
+		let Ordered = CollectFrom("fn f() { let A = 1; let B = A + 1; g(B); }");
+
+		assert_eq!(Ordered.len(), 2);
+
+		assert_eq!(Ordered[0].Identifier, "A");
+
+		assert_eq!(Ordered[1].Identifier, "B");
+	}
+
+	/// Mut, destructured, uninitialised, last-statement, let-else and
+	/// attributed-by-default bindings are never candidates.
+	#[test]
+	fn Exclude_Ineligible_Bindings() {
+		for Source in [
+			"fn f() { let mut X = 5; f(X); }",
+			"fn f() { let (A, B) = pair; f(A); }",
+			"fn f() { let X: i32; X = 5; f(X); }",
+			"fn f() { f(1); let X = 5; }",
+			r#"fn f() { let Ok(X) = foo() else { return; }; f(X); }"#,
+			r#"fn f() { #[allow(unused)] let X = 5; g(X); }"#,
+		] {
+			assert!(CollectFrom(Source).is_empty(), "{Source}");
+		}
+	}
+
+	/// An attributed binding becomes eligible when `InlineComments` is opted in;
+	/// the canonical Options row projects and validates the same option.
+	#[test]
+	fn Accept_Attributed_Binding_When_Inline_Comments_Enabled() {
+		let File:syn::File = syn::parse_str(
+			r#"fn f() { #[allow(unused)] let X = 5; g(X); }"#,
+		)
+		.unwrap();
+
+		let Candidates = Fn(
+			match &File.items[0] {
+				syn::Item::Fn(Found) => &Found.block,
+
+				_ => panic!(),
+			},
+			true,
+		);
 
 		assert_eq!(Candidates.len(), 1);
 
 		assert_eq!(Candidates[0].Identifier, "X");
-	}
 
-	/// A `mut` binding is not a candidate.
-	#[test]
-	fn MutLetExcluded() {
-		assert!(CollectFrom("fn f() { let mut X = 5; f(X); }").is_empty());
-	}
+	let Options = crate::Contract::Options::New::With_Inline_Comments();
 
-	/// A typed binding is a candidate and carries its annotation.
-	#[test]
-	fn TypedLetExcluded() {
-		let Candidates = CollectFrom("fn f() { let X: i32 = 5; g(X); }");
+	let Row = Options.clone();
 
-		assert_eq!(Candidates.len(), 1);
+		assert!(Row.Validate().is_ok());
 
-		assert!(Candidates[0].Type.is_some());
-	}
+	assert_eq!(Row.Body.InlineComments, Options.Body.InlineComments);
 
-	/// A destructured pattern is not a candidate.
-	#[test]
-	fn DestructuringExcluded() {
-		assert!(CollectFrom("fn f() { let (A, B) = pair; f(A); }").is_empty());
-	}
-
-	/// A block-level `const` is a candidate and carries its type.
-	#[test]
-	fn BlockConstIsCandidate() {
-		let Candidates = CollectFrom("fn f() { const N: usize = 5; g(N); }");
-
-		assert_eq!(Candidates.len(), 1);
-
-		assert_eq!(Candidates[0].Identifier, "N");
-
-		assert!(Candidates[0].Type.is_some());
-	}
-
-	/// A binding without an initialiser is not a candidate.
-	#[test]
-	fn NoInitExcluded() {
-		assert!(CollectFrom("fn f() { let X: i32; X = 5; f(X); }").is_empty());
-	}
-
-	/// The last statement in a block is not a candidate.
-	#[test]
-	fn LastStmtExcluded() {
-		// X is the last statement: nothing follows to inline into.
-		let Candidates = CollectFrom("fn f() { f(1); let X = 5; }");
-
-		assert!(Candidates.is_empty());
-	}
-
-	/// A `let ... else` binding is not a candidate.
-	#[test]
-	fn LetElseExcluded() {
-		assert!(
-			CollectFrom(
-				r#"fn f() {
-                let Ok(X) = foo() else { return; };
-                f(X);
-            }"#,
-			)
-			.is_empty()
-		);
-	}
-
-	/// Two eligible bindings are reported in statement order.
-	#[test]
-	fn TwoConsecutiveCandidates() {
-		let Candidates = CollectFrom(
-			r#"fn f() {
-                let A = 1;
-                let B = A + 1;
-                g(B);
-            }"#,
-		);
-
-		assert_eq!(Candidates.len(), 2);
-
-		assert_eq!(Candidates[0].Identifier, "A");
-
-		assert_eq!(Candidates[1].Identifier, "B");
-	}
-
-	/// An attributed binding is skipped unless `InlineComments` is set.
-	#[test]
-	fn AttributedLetExcludedByDefault() {
-		assert!(
-			CollectFrom(
-				r#"fn f() {
-                #[allow(unused)]
-                let X = 5;
-                g(X);
-            }"#,
-			)
-			.is_empty()
-		);
-	}
-
-	/// An attributed binding is a candidate when `InlineComments` is set.
-	#[test]
-	fn AttributedLetIncludedWhenOptIn() {
-		let File:syn::File = syn::parse_str(
-			r#"fn f() {
-                #[allow(unused)]
-                let X = 5;
-                g(X);
-            }"#,
-		)
-		.unwrap();
-
-		assert_eq!(
-			Fn(
-				match &File.items[0] {
-					syn::Item::Fn(Found) => &Found.block,
-
-					_ => panic!(),
-				},
-				true
-			)
-			.len(),
-			1
-		);
+	assert_eq!(Row.Body.MaxSize, Options.Body.MaxSize);
 	}
 
 	use super::*;
 }
+
 
 use syn::{Block, Pat, Stmt};
 

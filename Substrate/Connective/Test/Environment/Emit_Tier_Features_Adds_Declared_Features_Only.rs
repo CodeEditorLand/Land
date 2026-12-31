@@ -31,7 +31,7 @@ fn Fn() {
 use std::{fs, path::PathBuf};
 
 use Compositional::{
-	Build::Build::Struct as Build,
+	Build::Build::BuildBuild as Build,
 	Environment::{
 		Emit::Emit_Tier_Features::Fn as Emit_Tier_Features,
 		Manifest::Manifest_Version::Fn as Manifest_Version,

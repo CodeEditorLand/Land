@@ -9,13 +9,13 @@
 //!
 //! - Accepts only what `Type::Fn` accepts.
 
-impl<'De> Deserialize<'De> for Type {
+impl<'De> Deserialize<'De> for IdentitySchema {
 	fn deserialize<Each:Deserializer<'De>>(
 		Deserializer:Each,
-	) -> Result<Type, Each::Error> {
+	) -> Result<IdentitySchema, Each::Error> {
 		let Value = u32::deserialize(Deserializer)?;
 
-		match Type::Fn(Value) {
+		match IdentitySchema::Fn(Value) {
 			Some(Each) => Ok(Each),
 
 			None => {
@@ -29,4 +29,4 @@ impl<'De> Deserialize<'De> for Type {
 
 use serde::{Deserialize, Deserializer};
 
-use super::Type;
+use super::IdentitySchema;

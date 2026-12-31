@@ -6,7 +6,7 @@ pub fn Fn(
 
 	Revision:&str,
 
-	State:&crate::Foundation::Replay::State::Struct,
+	State:&crate::Foundation::Replay::State::ReplayStateRow,
 ) -> String {
 	let Rows:Vec<Vec<String>> = State
 		.Inputs

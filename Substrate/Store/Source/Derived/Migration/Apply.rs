@@ -16,7 +16,7 @@
 //! - One kind per call; `Derived::Migration::Run` migrates every kind.
 
 /// Persist the pending migration of one derived kind.
-pub fn Fn(Store:&Path, Kind:Kind::Enum) -> Result<bool, String> {
+pub fn Fn(Store:&Path, Kind:Kind::DerivedKindEnum) -> Result<bool, String> {
 	let Current = Schema::For::Fn(Kind).Version;
 
 	let Some(Stored) = Stored::Fn(Store, Kind)? else {

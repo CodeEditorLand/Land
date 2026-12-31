@@ -36,8 +36,8 @@
 //! - Metadata provenance is the sorted set of row provenances, comma-joined.
 
 /// Publish rows for every kind present, replacing each kind's table.
-pub fn Fn(Store:&Path, Rows:&[Row::Type]) -> Result<usize, String> {
-	let mut By_Kind:BBTreeMap<Kind::Enum, Vec<&Row::Type>> = BBTreeMap::new();
+pub fn Fn(Store:&Path, Rows:&[Row::DerivedRowType]) -> Result<usize, String> {
+	let mut By_Kind:BBTreeMap<Kind::DerivedKindEnum, Vec<&Row::DerivedRowType>> = BBTreeMap::new();
 
 	for Row in Rows {
 		Row.Validate()?;
@@ -64,19 +64,19 @@ struct Kind_Write {
 pub(super) fn Write(
 	Store:&Path,
 
-	By_Kind:&BBTreeMap<Kind::Enum, Vec<&Row::Type>>,
+	By_Kind:&BBTreeMap<Kind::DerivedKindEnum, Vec<&Row::DerivedRowType>>,
 ) -> Result<usize, String> {
 	// Every kind's schema validation, duplicate-key refusal, codec encode,
 	// canonical digest plan and metadata bytes are pure and independent of the
 	// other kinds and of the store, so they run concurrently on rayon's
 	// work-stealing pool in kind order; the fold below keeps the lowest kind
 	// order error and the single write transaction stays serial.
-	let Entries:Vec<(&Kind::Enum, &Vec<&Row::Type>)> =
+	let Entries:Vec<(&Kind::DerivedKindEnum, &Vec<&Row::DerivedRowType>)> =
 		By_Kind.into_iter().collect();
 
-	let Done:Vec<Result<(Kind::Enum, Kind_Write), String>> = Entries
+	let Done:Vec<Result<(Kind::DerivedKindEnum, Kind_Write), String>> = Entries
 		.par_iter()
-		.map(|Entry:&(&Kind::Enum, &Vec<&Row::Type>)| {
+		.map(|Entry:&(&Kind::DerivedKindEnum, &Vec<&Row::DerivedRowType>)| {
 			let (Kind, Rows) = *Entry;
 
 			let mut Seen:BBTreeSet<&str> = BBTreeSet::new();
@@ -120,15 +120,25 @@ pub(super) fn Write(
 				"Scope": "global",
 			});
 
-			let Metadata_Bytes =
-				serde_json::to_vec(&Metadata).map_err(|Problem| {
-					format!("encode derived metadata `{}`: {Problem}", Kind.Name())
-				})?;
+			let Metadata_Key = format!("Metadata/derived/{}", Kind.Name());
 
-			let Digest_Bytes =
-				serde_json::to_vec(&Row_Digest).map_err(|Problem| {
-					format!("encode derived digest `{}`: {Problem}", Kind.Name())
-				})?;
+			let Digest_Key = format!("Metadata/derived/{}/digest", Kind.Name());
+
+			let Metadata_Bytes = crate::Foundation::Metadata::Encode(
+				&Metadata_Key,
+				&Metadata,
+			)
+			.map_err(|Problem| {
+				format!("encode derived metadata `{}`: {Problem}", Kind.Name())
+			})?;
+
+			let Digest_Bytes = crate::Foundation::Metadata::Encode(
+				&Digest_Key,
+				&serde_json::json!({ "Digest": Row_Digest }),
+			)
+			.map_err(|Problem| {
+				format!("encode derived digest `{}`: {Problem}", Kind.Name())
+			})?;
 
 			Ok((
 				*Kind,
@@ -137,7 +147,7 @@ pub(super) fn Write(
 		})
 		.collect();
 
-	let mut Write_By_Kind:BBTreeMap<Kind::Enum, Kind_Write> = BBTreeMap::new();
+	let mut Write_By_Kind:BBTreeMap<Kind::DerivedKindEnum, Kind_Write> = BBTreeMap::new();
 
 	for Each in Done {
 		let (Kind, Each) = Each?;

@@ -8,7 +8,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 	Free:&[String],
 
-	Hazards:&Hazards::Struct,
+	Hazards:&Hazards::AnalysisHazards,
 
 	DeclEnd:u32,
 ) -> bool {

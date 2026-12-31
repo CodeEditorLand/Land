@@ -8,9 +8,9 @@
 //!
 //! - Fixed at 2.
 
-impl Type {
+impl IdentitySchema {
 	/// The schema a new capture writes.
-	pub const Current:Type = Type(2);
+	pub const Current:IdentitySchema = IdentitySchema(2);
 }
 
-use super::Type;
+use super::IdentitySchema;

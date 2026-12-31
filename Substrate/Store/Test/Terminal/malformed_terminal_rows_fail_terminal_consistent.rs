@@ -112,7 +112,7 @@ fn Fn() {
 	let Diagnostics =
 		Family_Consistent::Fn(&Store).expect("runs family consistency");
 
-	let Reported:Vec<&LibraryStore::Build::Check::Diagnostic::Struct> =
+	let Reported:Vec<&LibraryStore::Build::Check::Diagnostic::CheckDiagnostic> =
 		Diagnostics
 			.iter()
 			.filter(|Each| Each.Check == "Terminal_Consistent")

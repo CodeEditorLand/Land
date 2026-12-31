@@ -103,7 +103,7 @@ pub mod Read;
 pub mod Render;
 
 /// One TypeScript source machine over one module.
-pub struct Struct {
+pub struct TypeScriptMachine {
 	/// The current lifecycle state.
 	pub State:State,
 
@@ -111,10 +111,10 @@ pub struct Struct {
 	pub Source:String,
 
 	/// The parsed inventory of `Source`.
-	pub Model:Model::Source::Struct,
+	pub Model:Model::Source::ModelSourceRow,
 
 	/// The generated declarations composed so far.
-	pub Patches:Vec<Model::Declare::Patch::Struct>,
+	pub Patches:Vec<Model::Declare::Patch::DeclarePatch>,
 
 	/// The rendered text.
 	pub Output:String,
@@ -154,4 +154,4 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::{Machine::Contract::State::Enum as State, Model};
+use crate::TypeScript::{Machine::Contract::State::ContractStateEnum as State, Model};

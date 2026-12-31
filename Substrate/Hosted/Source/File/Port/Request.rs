@@ -16,7 +16,7 @@
 
 /// One typed file operation.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub enum Enum {
+pub enum PortRequestEnum {
 	/// Read the whole file as bytes.
 	Read(PathBuf),
 
@@ -106,7 +106,7 @@ pub enum Enum {
 	},
 }
 
-impl Enum {
+impl PortRequestEnum {
 	/// The operation this request names.
 	pub fn Kind(&self) -> Kind {
 		match self {
@@ -161,4 +161,4 @@ impl Enum {
 
 use std::path::{Path, PathBuf};
 
-use super::Kind::Enum as Kind;
+use super::Kind::PortKindEnum as Kind;

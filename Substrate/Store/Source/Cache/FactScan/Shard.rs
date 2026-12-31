@@ -63,7 +63,7 @@ pub mod Directory;
 #[path = "Shard/Enum.rs"]
 mod Kind;
 
-pub use Kind::Enum;
+pub use Kind::FactScanShard;
 
 pub mod Garbage_Collect;
 

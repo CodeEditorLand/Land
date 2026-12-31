@@ -9,9 +9,9 @@
 //!
 //! - No bounds check.
 
-impl Struct {
+impl KernelPosition {
 	/// Build a position at `Index`.
 	pub fn New(Index:usize) -> Self { Self(Index) }
 }
 
-use super::Struct;
+use super::KernelPosition;

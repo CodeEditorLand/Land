@@ -4,5 +4,5 @@ impl Clock for Fixed_Clock {
 	fn Now(&self) -> u64 { self.0 }
 }
 
-use super::Struct as Fixed_Clock;
-use crate::Foundation::Native::Contract::Clock::Trait as Clock;
+use super::DoubleFixed_Clock as Fixed_Clock;
+use crate::Foundation::Native::Contract::Clock::ContractClock as Clock;

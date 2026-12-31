@@ -101,7 +101,7 @@ graph TB
 [`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳, [`Maintain`][Maintain] 💪🏻,
 [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️, [`Rest`][Rest] ⛱️,
 [`SideCar`][SideCar] 🚃, [`Sky`][Sky] 🌌, [`Vine`][Vine] 🌿,
-[`Water`][Water] 💧, [`Wind`][Wind] 🍃 and [`Worker`][Worker] 🍩. They are
+[`Wind`][Wind] 🍃 and [`Worker`][Worker] 🍩. They are
 vendored under
 [Element/](https://github.com/CodeEditorLand/Land/tree/Current/Element) as a
 submodule, and each Element also has its own repository under the
@@ -121,7 +121,6 @@ submodule, and each Element also has its own repository under the
 | [**Grove**][Grove] 🌳       | Library + Binary     | Native `Rust`/`WASM` extension host. Provides a sandboxed environment via `Wasmtime` for running `WASM`-compiled VS Code extensions. Shares the same VS Code API surface as [`Cocoon`][Cocoon] 🦋. Supports `gRPC`, IPC, and `WASM` host function transport strategies.                                                                                                                                                                                                                                    |
 | [**SideCar**][SideCar] 🚃   | Library + 3 Binaries | Vendored runtime binary management with three binaries (`Download`, [`SideCar`][SideCar], `SideCarServe`). Packages exact `Node.js` binaries per target triple (`aarch64`/`x86_64` for `macOS`/`Linux`/`Windows`), providing download, caching, version resolution, and `Git LFS` management. Consumed at [`Mountain`][Mountain] ⛰️ build time; does not depend on [`Mist`][Mist] 🌫️.                                                                                                                      |
 | [**Maintain**][Maintain] 💪🏻 | Binary + Library     | `Rust` CLI for build, update, format, codegen and repository maintenance. Builds select one shell variant through `Maintain Build --Variant <name>` or one profile through `Maintain Build --Profile <name>`; each Element keeps its own build/smoke scripts (`prepublishOnly.sh`, and `Run.sh` where present).                                                                                                                                                                                            |
-| [**Water**][Water] 💧       | Research archive     | Retired surface-table generation pipeline (excluded from the root Cargo workspace; `Emit`, `Target`, `Research/Keys` and `Compile` deleted). Maintain Codegen Protocol/Surface/LanguageFeatureSurface own the `Element/Mountain/Configuration/Generated/Surface/`, `Element/Mountain/Configuration/Override/Surface/` and [Vine][Vine] 🌿 `Element/Vine/Configuration/Generated/` trees; `SurfaceTree::Elements()` returns an empty list because [`Wind`][Wind] 🍃 resolves its workbench surface locally. |
 | [**Cache**][Cache] 📦       | Library              | Process-wide caching primitives (`AssetMemoryMap`, `PathCanon`).                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | [**Vine**][Vine] 🌿         | Protocol Library     | gRPC protocol definitions for all inter-process communication. Defines `Element/Vine/Proto/Vine.proto` - the service contracts used between [`Mountain`][Mountain] ⛰️ (port 50051) and [`Cocoon`][Cocoon] 🦋 (port 50052), and between [`Mountain`][Mountain] and [`Air`][Air] 🪁 (port 50053). Loopback by default with a per-session token and optional TLS. Compiled stubs are consumed by every Element that speaks `gRPC`.                                                                            |
 
@@ -387,9 +386,20 @@ Common::Workbench
 
 Common::Services
     +-- Project: Workspace, Storage, SourceControlManagement, Tasks, Synchronization
-    +-- Surface: Terminal, Window, Webview, TreeView, StatusBar, URIHandler, UserInterface
+    +-- Surface (interface-facing service contracts): Terminal, Window, Webview, TreeView, StatusBar, URIHandler, UserInterface
     +-- Quality: Testing
 ```
+
+`Common::Services::Surface` is the interface-facing service-contract module
+(not the `Notice<SurfaceKind>` framework namespace). Every service row is a
+typed `Container<Subject: Kind>`/`Notice<Subject: Kind>` row over the canonical
+[Container / Carrier Algebra](ContainerCarrierAlgebra.md) schema: the
+domain-neutral `Substrate/Carrier` core is re-exported by `Common::Notice`
+(`pub use Carrier::*;` plus Common domain subjects), with `Link<R>` edges,
+`Facet`/`Facets`, `Channel`/route/delivery, `Placeholder` holes and Container
+measurement types; the Canonical Type Ontology layer lives at
+`Substrate/Carrier/Source/Ontology.rs` + `Source/Ontology/**` and is re-exported
+through `Common::Notice`.
 
 [`Mountain`][Mountain] ⛰️ implements every contract with concrete `Rust`
 implementations. [`Cocoon`][Cocoon] 🦋 and [`Wind`][Wind] 🍃 do not implement
@@ -885,22 +895,21 @@ so the same targets resolve locally when the repository is checked out:
 
 ## Reference Links 🔗
 
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker
+[Air]: https://github.com/CodeEditorLand/Air
+[Cache]: https://github.com/CodeEditorLand/Cache
+[Cocoon]: https://github.com/CodeEditorLand/Cocoon
+[Common]: https://github.com/CodeEditorLand/Common
+[Echo]: https://github.com/CodeEditorLand/Echo
+[Editor]: https://github.com/DependencyCodeEditorLand/Editor
+[Exchange]: https://github.com/CodeEditorLand/Exchange
+[Grove]: https://github.com/CodeEditorLand/Grove
+[Land]: https://github.com/CodeEditorLand/Land
+[Maintain]: https://github.com/CodeEditorLand/Maintain
+[Mist]: https://github.com/CodeEditorLand/Mist
+[Mountain]: https://github.com/CodeEditorLand/Mountain
+[Rest]: https://github.com/CodeEditorLand/Rest
+[SideCar]: https://github.com/CodeEditorLand/SideCar
+[Sky]: https://github.com/CodeEditorLand/Sky
+[Vine]: https://github.com/CodeEditorLand/Vine
+[Wind]: https://github.com/CodeEditorLand/Wind
+[Worker]: https://github.com/CodeEditorLand/Worker

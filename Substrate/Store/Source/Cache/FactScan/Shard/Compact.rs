@@ -37,9 +37,9 @@ pub const Legacy_Bloat_Multiple:u64 = 2;
 
 /// Compact one shard database through the shared scheduler when it exists.
 pub fn One(
-	Configuration:&Hosted::FactScan::Configuration::Struct,
+	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
-	Shard:super::Enum,
+	Shard:super::FactScanShard,
 ) -> Result<bool, String> {
 	let Shard_Configuration = super::Configuration::Fn(Configuration, Shard);
 
@@ -93,9 +93,9 @@ pub fn One(
 /// Compact only the shards with removals or a bloated shard cache through the
 /// shared scheduler.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::Struct,
+	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
-	Removed:&BBTreeSet<super::Enum>,
+	Removed:&BBTreeSet<super::FactScanShard>,
 ) -> Result<usize, String> {
 	let mut Total_File:u64 = 0;
 

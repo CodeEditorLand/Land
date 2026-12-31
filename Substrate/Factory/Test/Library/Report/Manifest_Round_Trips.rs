@@ -7,9 +7,9 @@
 
 #[test]
 fn Fn() {
-	let mut Manifest = Factory::Report::Manifest::Struct::New();
+	let mut Manifest = Factory::Report::Manifest::ReportManifest::New();
 
-	Manifest.Push(Factory::Report::Record::Struct::New(
+	Manifest.Push(Factory::Report::Record::New::Fn(
 		Word::Expanded,
 		"Texted",
 		3,
@@ -23,7 +23,7 @@ fn Fn() {
 	let Text = Manifest.Text();
 
 	let Parsed =
-		Factory::Report::Manifest::Struct::Parse(&Text).expect("parse");
+		Factory::Report::Manifest::ReportManifest::Parse(&Text).expect("parse");
 
 	assert_eq!(Parsed, Manifest);
 
@@ -33,7 +33,7 @@ fn Fn() {
 
 	assert!(Parsed.Check().is_ok());
 
-	assert!(Factory::Report::Manifest::Struct::Parse("bad\tline").is_err());
+	assert!(Factory::Report::Manifest::ReportManifest::Parse("bad\tline").is_err());
 }
 
-use Evidential::Record::Word::Enum::Enum as Word;
+use Evidential::Record::Word::Enum::RecordWord as Word;

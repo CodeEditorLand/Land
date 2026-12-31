@@ -5,4 +5,4 @@ impl Cfg {
 	pub fn Len(&self) -> usize { self.Flags.len() }
 }
 
-use super::Struct as Cfg;
+use super::CfgCfg as Cfg;

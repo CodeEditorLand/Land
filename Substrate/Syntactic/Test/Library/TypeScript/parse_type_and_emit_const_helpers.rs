@@ -35,7 +35,7 @@ fn Fn() {
 	let Diagnostics = Invalid.expect_err("invalid type text is refused");
 
 	assert_eq!(
-		Diagnostics[0].Message, "invalid type `not a type !!!`",
+		Diagnostics[0].Body.Message, "invalid type `not a type !!!`",
 		"the shared type boundary keeps the structured message"
 	);
 

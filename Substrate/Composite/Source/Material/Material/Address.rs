@@ -11,8 +11,8 @@ impl Material {
 	}
 }
 
-use super::Struct as Material;
+use super::MaterialMaterial as Material;
 use crate::Vocabulary::Catalogue::{
-	Division::Enum as Division,
+	Division::CatalogueDivision as Division,
 	Lookup::Address::Fn as Address,
 };

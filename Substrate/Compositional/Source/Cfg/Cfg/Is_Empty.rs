@@ -5,4 +5,4 @@ impl Cfg {
 	pub fn Is_Empty(&self) -> bool { self.Flags.is_empty() }
 }
 
-use super::Struct as Cfg;
+use super::CfgCfg as Cfg;

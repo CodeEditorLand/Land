@@ -32,13 +32,13 @@ pub fn Fn(
 
 	Label:&str,
 
-	Policy:&Policy::Struct,
-) -> Result<Outcome::Struct, String> {
+	Policy:&Policy::CompactPolicy,
+) -> Result<Outcome::CompactOutcomeRow, String> {
 	let Decision = match Evaluate::Fn(Store, Policy) {
 		Ok(Decision) => Decision,
 
 		Err(Problem) => {
-			let Outcome = Outcome::Struct {
+			let Outcome = Outcome::CompactOutcomeRow {
 				Path:Store.display().to_string(),
 
 				Label:Label.to_string(),
@@ -49,7 +49,7 @@ pub fn Fn(
 
 				Reclaimed_Bytes:0,
 
-				Before:Usage::Struct::default(),
+				Before:Usage::CompactUsage::default(),
 
 				After:None,
 			};
@@ -65,7 +65,7 @@ pub fn Fn(
 	let Label = Label.to_string();
 
 	if !Decision.Compact {
-		let Outcome = Outcome::Struct {
+		let Outcome = Outcome::CompactOutcomeRow {
 			Path,
 
 			Label,
@@ -92,7 +92,7 @@ pub fn Fn(
 		Ok(DB) => DB,
 
 		Err(Problem) => {
-			let Outcome = Outcome::Struct {
+			let Outcome = Outcome::CompactOutcomeRow {
 				Path,
 
 				Label,
@@ -120,7 +120,7 @@ pub fn Fn(
 		Err(Problem) => {
 			drop(DB);
 
-			let Outcome = Outcome::Struct {
+			let Outcome = Outcome::CompactOutcomeRow {
 				Path,
 
 				Label,
@@ -154,7 +154,7 @@ pub fn Fn(
 
 	let Reason = if Progress { Reason::Compacted } else { Reason::No_Progress };
 
-	let Outcome = Outcome::Struct {
+	let Outcome = Outcome::CompactOutcomeRow {
 		Path,
 
 		Label,

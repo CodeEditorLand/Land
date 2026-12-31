@@ -11,7 +11,7 @@ pub(in crate::Pipeline::Expand) fn Fn(
 	let Steps = Parse_Steps(Steps)?;
 
 	let mut Accumulator =
-		vec![Piece::Group(crate::Lexeme::Piece::Tree::Group::Struct {
+		vec![Piece::Group(crate::Lexeme::Piece::Tree::Group::TreeGroup {
 			Delimiter:Delimiter::Parenthesis,
 
 			Pieces:Normalize(Expr),
@@ -110,12 +110,12 @@ use proc_macro2::Span;
 use crate::{
 	Declare::Folder::{Strip_Paren, Substitute},
 	Lexeme::Piece::{
-		Enum as Piece,
+		LexemePiece as Piece,
 		Text::Normalize::Fn as Normalize,
-		Token::Delimiter::Enum as Delimiter,
+		Token::Delimiter::TokenDelimiter as Delimiter,
 	},
 	Pipeline::{
-		Expand::{Parse_Steps::Fn as Parse_Steps, Step::Struct as Step},
-		Table::Struct as Table,
+		Expand::{Parse_Steps::Fn as Parse_Steps, Step::ExpandStepRow as Step},
+		Table::PipelineTable as Table,
 	},
 };

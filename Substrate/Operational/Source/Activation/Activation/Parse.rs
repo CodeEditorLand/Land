@@ -10,14 +10,14 @@
 //! - Refuses extra fields, an unknown machine/state/reason or an invalid
 //!   activation.
 
-impl super::Struct {
+impl super::ActivationActivation {
 	/// Parse an activation from its single-line text form.
 	pub fn Parse(Text:&str) -> Option<Self> {
 		let mut Parts = Text.split(':');
 
 		let Cue_Name = Parts.next()?;
 
-		let Machine = super::super::Machine::Enum::Parse(Parts.next()?)?;
+		let Machine = super::super::Machine::ActivationMachine::Parse(Parts.next()?)?;
 
 		let Guard_Name = Parts.next()?;
 
@@ -29,18 +29,18 @@ impl super::Struct {
 			_ => return None,
 		};
 
-		let State = super::super::State::Enum::Parse(Parts.next()?)?;
+		let State = super::super::State::ActivationStateEnum::Parse(Parts.next()?)?;
 
-		let Reason = super::super::Reason::Enum::Parse(Parts.next()?)?;
+		let Reason = super::super::Reason::ActivationReason::Parse(Parts.next()?)?;
 
 		if Parts.next().is_some() {
 			return None;
 		}
 
 		let Out = Self {
-			Cue:super::super::Cue::Struct::New(Cue_Name, Machine),
+			Cue:super::super::Cue::ActivationCue::New(Cue_Name, Machine),
 
-			Guard:super::super::Guard::Struct::New(Guard_Name, Allow),
+			Guard:super::super::Guard::ActivationGuard::New(Guard_Name, Allow),
 
 			Reason,
 

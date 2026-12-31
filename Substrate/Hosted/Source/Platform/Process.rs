@@ -1998,7 +1998,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Classify_Refuses_Self_And_Every_Unverified_Or_Foreign_Shape() {
+	fn Classify_Refuses_Self_And_Unverified_Or_Foreign_Shape() {
 		let Expected = Expected_Node();
 
 		let mut Self_Process = Observed_Stale();
@@ -2098,7 +2098,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Image_Matches_Uses_Basename_Only() {
+	fn Match_Image_By_Basename_Only() {
 		assert!(Image_Matches(
 			"node.exe",
 			r"C:\Program Files\nodejs\node.exe",
@@ -2119,7 +2119,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Command_Line_Matches_Requires_Every_Non_Empty_Fragment() {
+	fn Match_Command_Line_Requiring_Every_Non_Empty_Fragment() {
 		let Fragments = vec![
 			String::from("bootstrap-cocoon.js"),
 			String::from("--inspect"),
@@ -2148,7 +2148,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Network_Order_Port_Decodes_Host_Byte_Order() {
+	fn Decode_Network_Order_Port() {
 		// 50052 == 0xC384; its network-order bytes read as a little-endian u32
 		// are 0x000084C3.
 		assert_eq!(Port_From_Network_Order(0x0000_84C3), 50_052);
@@ -2159,7 +2159,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Select_Listener_PIDs_Filters_Port_State_Zero_And_Duplicates() {
+	fn Select_Listener_PIDs_Filtering_Port_State_Zero_And_Duplicates() {
 		let Entries = [
 			(50_052u16, 2u32, 70u32),
 			(50_052, 2, 70),
@@ -2175,7 +2175,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Collect_Descendants_Returns_The_Whole_Subtree_Without_Cycles() {
+	fn Collect_Descendants_Without_Cycles() {
 		let Rows = [
 			(10, 1),
 			(11, 10),
@@ -2208,7 +2208,7 @@ mod Test {
 	}
 
 	#[test]
-	fn File_Time_Conversion_Is_Epoch_Milliseconds() {
+	fn Convert_File_Time_To_Epoch_Milliseconds() {
 		assert_eq!(File_Time_To_Unix_Millis(0), None);
 
 		assert_eq!(File_Time_To_Unix_Millis(WINDOWS_EPOCH_DIFFERENCE), Some(0));
@@ -2225,7 +2225,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Attach_Refuses_PID_Zero() {
+	fn Refuse_Attach_For_PID_Zero() {
 		assert!(
 			Lease::Attach(0, Policy::Owned, Duration::from_millis(10)).is_err()
 		);
@@ -2237,7 +2237,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Registry_Hold_Replace_Release_And_Release_All() {
+	fn Hold_Replace_Release_And_Release_All_Registry_Entries() {
 		// Names are unique to this test process.
 		let Detached_One = Lease::Attach(
 			std::process::id(),
@@ -2306,7 +2306,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Install_Exit_Hook_Is_Idempotent() {
+	fn Install_Exit_Hook_Idempotently() {
 		Install_Exit_Hook();
 
 		Install_Exit_Hook();
@@ -2386,7 +2386,7 @@ mod Test {
 
 	#[cfg(windows)]
 	#[test]
-	fn Windows_Observe_Reads_Image_Command_Line_And_Creation_Time() {
+	fn Observe_Windows_Image_Command_Line_And_Creation_Time() {
 		let Marker = "Start-Sleep -Seconds 30";
 
 		let mut Child = Windows_Sleep_Command(Marker);
@@ -2443,7 +2443,7 @@ mod Test {
 
 	#[cfg(windows)]
 	#[test]
-	fn Windows_Owned_Lease_Kills_Child_And_Grandchild_On_Drop() {
+	fn Kill_Windows_Child_And_Grandchild_On_Owned_Lease_Drop() {
 		let Marker = "owned-lease-marker";
 
 		let mut Child = Windows_Script_Command(&Tree_Marker_Script(Marker));
@@ -2481,7 +2481,7 @@ mod Test {
 
 	#[cfg(windows)]
 	#[test]
-	fn Windows_Terminate_Tree_Kills_Grandchild_Without_A_Job() {
+	fn Terminate_Windows_Tree_Without_A_Job() {
 		let Marker = "tree-termination-marker";
 
 		let mut Child = Windows_Script_Command(&Tree_Marker_Script(Marker));
@@ -2524,7 +2524,7 @@ mod Test {
 
 	#[cfg(windows)]
 	#[test]
-	fn Windows_Sweep_Verifies_Listener_Identity_Before_Terminating() {
+	fn Verify_Windows_Listener_Identity_Before_Terminating() {
 		// Bind an ephemeral loopback listener in this process to learn a free
 		// port, then release it and let a child powershell listen on it.
 		let Probe = std::net::TcpListener::bind(("127.0.0.1", 0))
@@ -2656,6 +2656,19 @@ mod Test {
 	}
 
 	use std::time::Duration;
+
+	/// Contract law rows: descendant additivity, unknown-root absence and the
+	/// closed status family.
+	#[test]
+	fn Emit_Held_Law_Rows_For_Descendant_Additivity_And_Absence() {
+		let mut Rows = Carrier::Contract_Law_Rows();
+
+		Rows.push(Carrier::Verify_Measurement_Additivity(Collect_Descendants(&[(10u32, 1u32), (11, 10), (12, 10)], 10).len(), 2usize, "descendants count adds child rows"));
+
+		Rows.push(Carrier::Verify_Absence(Collect_Descendants(&[(10u32, 1u32)], 1234).first().copied(), "unknown root has no descendants"));
+
+		assert!(Carrier::Assert_Held_Laws(&Rows).Validate().is_ok());
+	}
 }
 
 use std::{sync::Once, time::Duration};

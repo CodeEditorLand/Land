@@ -57,8 +57,8 @@ impl Atlas {
 	}
 }
 
-use super::Struct as Atlas;
+use super::AtlasAtlas as Atlas;
 use crate::Structure::Atlas::{
 	Attributes::Fn as Attributes,
-	Node::Struct as Node,
+	Node::AtlasNode as Node,
 };

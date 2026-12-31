@@ -44,5 +44,5 @@ use syn::visit::{self, Visit};
 
 use super::{
 	super::{Is_Null_Value, Path_Ends},
-	Struct as Counter,
+	DiscardCounter as Counter,
 };

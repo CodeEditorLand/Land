@@ -1,6 +1,6 @@
 //! # Eliminate::Transform::Analyze::Safe::Check::QuietCheck::Visit: the quietness walk
 
-impl<'ast> Visit<'ast> for Struct<'_> {
+impl<'ast> Visit<'ast> for CheckQuietCheck<'_> {
 	fn visit_expr_assign(&mut self, Node:&'ast syn::ExprAssign) {
 		match Mentions::Fn(&Node.left, self.Names) {
 			true => {
@@ -109,4 +109,4 @@ impl<'ast> Visit<'ast> for Struct<'_> {
 use syn::visit::{self, Visit};
 
 use crate::Transform::Analyze::Splice::BorrowMethod;
-use super::{super::Mentions, Struct};
+use super::{super::Mentions, CheckQuietCheck};

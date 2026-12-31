@@ -20,6 +20,7 @@ path = "Source/Library.rs"
 
 [dependencies]
 # --- Workspace crates ---
+Carrier = { workspace = true }
 Composite = { workspace = true }
 Evidential = { workspace = true }
 Hosted = { workspace = true }

@@ -2,7 +2,7 @@
 
 /// The neutral kind of one leaf token.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Enum {
+pub enum TokenKindEnum {
 	/// An identifier or keyword.
 	Ident,
 

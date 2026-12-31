@@ -18,14 +18,14 @@
 //!   from this string rather than beside it.
 
 /// The canonical serialisation of one sealed value, under one profile.
-pub fn Fn<Each:Value + ?Sized>(Profile:Profile::Enum, Value:&Each) -> String {
+pub fn Fn<Each:Value + ?Sized>(Profile:Profile::IdentityProfile, Value:&Each) -> String {
 	match Profile {
-		Profile::Enum::Declared => {
+		Profile::IdentityProfile::Declared => {
 			// Sealed values are fixed structs; serialisation cannot fail.
 			M!(serde_json::to_string(Value) |> Default)
 		},
 
-		Profile::Enum::Sorted => {
+		Profile::IdentityProfile::Sorted => {
 			M!(serde_json::to_value(Value)
 				.ok()
 				.and_then(|Tree| Profile::Encoding::Fn(&Tree).ok())

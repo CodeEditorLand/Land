@@ -1,96 +1,96 @@
 //! # Evidential::Record::Word::Name: the lowercase spelling of one record
 
-impl Enum {
+impl RecordWord {
 	/// The record's own spelling: one lowercase word.
 	pub fn Name(&self) -> &'static str {
 		match self {
-			Enum::Kind => "kind",
+			RecordWord::Kind => "kind",
 
-			Enum::Write => "write",
+			RecordWord::Write => "write",
 
-			Enum::Changed => "changed",
+			RecordWord::Changed => "changed",
 
-			Enum::Skipped => "skipped",
+			RecordWord::Skipped => "skipped",
 
-			Enum::Repository => "repo",
+			RecordWord::Repository => "repo",
 
-			Enum::Branch => "branch",
+			RecordWord::Branch => "branch",
 
-			Enum::Upstream => "upstream",
+			RecordWord::Upstream => "upstream",
 
-			Enum::Ahead => "ahead",
+			RecordWord::Ahead => "ahead",
 
-			Enum::Behind => "behind",
+			RecordWord::Behind => "behind",
 
-			Enum::Changes => "changes",
+			RecordWord::Changes => "changes",
 
-			Enum::Submodule => "submodule",
+			RecordWord::Submodule => "submodule",
 
-			Enum::Pass => "pass",
+			RecordWord::Pass => "pass",
 
-			Enum::Fail => "fail",
+			RecordWord::Fail => "fail",
 
-			Enum::Skip => "skip",
+			RecordWord::Skip => "skip",
 
-			Enum::Missing => "missing",
+			RecordWord::Missing => "missing",
 
-			Enum::Plan => "plan",
+			RecordWord::Plan => "plan",
 
-			Enum::Moved => "moved",
+			RecordWord::Moved => "moved",
 
-			Enum::Note => "note",
+			RecordWord::Note => "note",
 
-			Enum::Warn => "warn",
+			RecordWord::Warn => "warn",
 
-			Enum::Done => "done",
+			RecordWord::Done => "done",
 
-			Enum::Summary => "summary",
+			RecordWord::Summary => "summary",
 
-			Enum::Total => "total",
+			RecordWord::Total => "total",
 
-			Enum::Transfer => "transfer",
+			RecordWord::Transfer => "transfer",
 
-			Enum::Telemetry => "telemetry",
+			RecordWord::Telemetry => "telemetry",
 
-			Enum::Environment => "environment",
+			RecordWord::Environment => "environment",
 
-			Enum::Forks => "forks",
+			RecordWord::Forks => "forks",
 
-			Enum::Save => "save",
+			RecordWord::Save => "save",
 
-			Enum::Commit => "commit",
+			RecordWord::Commit => "commit",
 
-			Enum::Section => "section",
+			RecordWord::Section => "section",
 
-			Enum::Error => "error",
+			RecordWord::Error => "error",
 
-			Enum::Cause => "cause",
+			RecordWord::Cause => "cause",
 
-			Enum::Context => "context",
+			RecordWord::Context => "context",
 
-			Enum::Code => "code",
+			RecordWord::Code => "code",
 
-			Enum::At => "at",
+			RecordWord::At => "at",
 
-			Enum::Origin => "origin",
+			RecordWord::Origin => "origin",
 
-			Enum::Input => "input",
+			RecordWord::Input => "input",
 
-			Enum::Output => "output",
+			RecordWord::Output => "output",
 
-			Enum::Shape => "shape",
+			RecordWord::Shape => "shape",
 
-			Enum::Expanded => "expanded",
+			RecordWord::Expanded => "expanded",
 
-			Enum::Probe => "probe",
+			RecordWord::Probe => "probe",
 
-			Enum::Span => "span",
+			RecordWord::Span => "span",
 
-			Enum::Live => "live",
+			RecordWord::Live => "live",
 
-			Enum::Watch => "watch",
+			RecordWord::Watch => "watch",
 		}
 	}
 }
 
-use super::Enum::Enum;
+use super::Enum::RecordWord;

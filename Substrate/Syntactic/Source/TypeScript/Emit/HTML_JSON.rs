@@ -32,4 +32,4 @@ pub fn Fn<T:Serialize>(Value:&T) -> Result<String, Fault> {
 
 use serde::Serialize;
 
-use crate::TypeScript::Emit::{Fault::Enum as Fault, JSON};
+use crate::TypeScript::Emit::{Fault::EmitFaultEnum as Fault, JSON};

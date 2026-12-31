@@ -1,6 +1,6 @@
 //! # Lexical::Lexeme::Piece::Token::Leaf::Token_Punct: Token_Punct
 
-impl super::Struct {
+impl super::TokenLeaf {
 	/// Build a leaf from a proc-macro punctuation token.
 	pub fn Token_Punct(Text:String, Span:Span, Joint:bool) -> Self {
 		Self { Joint, Kind:Kind::Punct, Span, Text }
@@ -18,4 +18,4 @@ use proc_macro2::{
 	TokenTree as Pm_Tree,
 };
 
-use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
+use crate::Lexeme::Piece::Token::Kind::TokenKindEnum as Kind;

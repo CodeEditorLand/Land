@@ -1,14 +1,15 @@
-//! # LibraryStore::Derived::Kind: the closed set of derived-knowledge tables
+//! # LibraryStore::Derived::Kind: the closed set of derived Container subjects
 //!
 //! ## Contract
 //!
-//! - `Enum` MUST stay the closed set of derived derivations: `DecisionPolicy`,
+//! - `Enum` MUST stay the closed set of derived Container subjects: `DecisionPolicy`,
 //!   `StateAuthority`, `CrossLanguage`, `MainThreadProtocol`,
 //!   `ConfigurationModel`, `FeatureGraph`, `KnowledgeDCEPlan`,
-//!   `KnowledgeDCEState`, `ContributionGraphReport`, `ProvenanceLedger` and
+//!   `KnowledgeDCEState`, `ContributionGraphReport`, `ProvenanceLedger`,
 //!   `IdentifierVocabulary`, `ContributionRegistry`, `ImplementationState`,
 //!   `ReactorConformanceCertificate`, `GenerationRegistry`, `Protocol`,
-//!   `Surface`, `SurfaceDescriptor` and `Process`.
+//!   `Surface`, `Container` and `Process`. Each variant is the `Carrier::Kind`
+//!   subject of one derived Container table.
 //! - `Name`, `Schema` and `Table` MUST map each variant to its stable label,
 //!   schema tag and redb table definition; `Schema` MUST render the tag from
 //!   the `Derived::Schema` registry, so the declared version and the metadata
@@ -20,7 +21,7 @@
 
 /// One derived-knowledge table.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum Enum {
+pub enum DerivedKindEnum {
 	/// RPC ownership and decision policy rows.
 	DecisionPolicy,
 
@@ -89,61 +90,100 @@ pub enum Enum {
 	/// facts and the typed surface policy by `Maintain.Codegen.Surface`.
 	Surface,
 
-	/// Canonical `Common::Surface::Descriptor` rows (one per typed VS Code
-	/// surface member plus a measurement `Summary` row) derived by
+	/// Canonical Container rows (`Carrier::Container<SurfaceKind>`): one per typed
+	/// VS Code surface member plus a measurement `Summary` row derived by
 	/// `DeriveTransport::Transport::Project::SurfaceDescriptor` and emitted by
 	/// `Maintain.Codegen.Transport`.
-	SurfaceDescriptor,
+	Container,
 
 	/// Canonical `Common::Surface::Schema::ProcessRow` rows derived by
 	/// `DeriveTransport::Transport::Project::Process` and emitted by
 	/// `Maintain.Codegen.Transport`.
 	Process,
+
+	/// Canonical self-solution certificate rows (descriptor/realized digests,
+	/// fixed-point equivalence/stability, parity/conformance/certificate counts,
+	/// coverage/fulfillment, absence counts, residual gaps, exactness and
+	/// verification-pending) derived by `Derivation::SelfSolution` and published
+	/// by Maintain.
+	SelfSolutionCertificate,
+
+	/// Canonical alembic flow rows (`AlembicFlow = Container<AlembicFlowSubject>`):
+	/// one row per `Carrier::AlembicModel::Seed_Register()` flow keyed by `FlowID`
+	/// (touched artifacts, canonical restatement, generalized reusable
+	/// type/framework, typed reuse links, preservation witness, travel and
+	/// genetic-distance ratios, consolidations, deletions, owner, follow-ups and
+	/// canonical lifecycle state) projected and published by the Alembic register
+	/// projection (`Maintain.Codegen.Alembic`).
+	AlembicFlow,
+
+	/// Canonical alembic benchmark report rows
+	/// (`AlembicBenchmarkReport = Container<AlembicBenchmarkReportKind>`): the
+	/// travel/genetic-distance/reuse ratios, consolidations, deletions, complete
+	/// flag and `ContainerMeasure` inputs keyed by `ReportID`, projected and
+	/// published by the Alembic register projection (`Maintain.Codegen.Alembic`).
+	AlembicBenchmarkReport,
+
+	/// Canonical FunctionalityRegistry rows (`Functionality = Container<FunctionalityKind>`):
+	/// one row per registered functionality descriptor keyed by its ID and
+	/// projected by `Maintain.Functionality` from `Carrier::FunctionalityModel`.
+	FunctionalityRegistry,
 }
 
-impl Enum {
+/// Canonical Container subject alias: every variant is one derived Container Kind.
+pub type Subject = DerivedKindEnum;
+
+impl DerivedKindEnum {
 	/// The kind's stable table label.
 	pub fn Name(&self) -> &'static str {
 		match self {
-			Enum::DecisionPolicy => "DecisionPolicy",
+			DerivedKindEnum::DecisionPolicy => "DecisionPolicy",
 
-			Enum::StateAuthority => "StateAuthority",
+			DerivedKindEnum::StateAuthority => "StateAuthority",
 
-			Enum::CrossLanguage => "CrossLanguage",
+			DerivedKindEnum::CrossLanguage => "CrossLanguage",
 
-			Enum::MainThreadProtocol => "MainThreadProtocol",
+			DerivedKindEnum::MainThreadProtocol => "MainThreadProtocol",
 
-			Enum::ConfigurationModel => "ConfigurationModel",
+			DerivedKindEnum::ConfigurationModel => "ConfigurationModel",
 
-			Enum::FeatureGraph => "FeatureGraph",
+			DerivedKindEnum::FeatureGraph => "FeatureGraph",
 
-			Enum::KnowledgeDCEPlan => "KnowledgeDCEPlan",
+			DerivedKindEnum::KnowledgeDCEPlan => "KnowledgeDCEPlan",
 
-			Enum::KnowledgeDCEState => "KnowledgeDCEState",
+			DerivedKindEnum::KnowledgeDCEState => "KnowledgeDCEState",
 
-			Enum::ContributionGraphReport => "ContributionGraphReport",
+			DerivedKindEnum::ContributionGraphReport => "ContributionGraphReport",
 
-			Enum::ProvenanceLedger => "ProvenanceLedger",
+			DerivedKindEnum::ProvenanceLedger => "ProvenanceLedger",
 
-			Enum::IdentifierVocabulary => "IdentifierVocabulary",
+			DerivedKindEnum::IdentifierVocabulary => "IdentifierVocabulary",
 
-			Enum::ContributionRegistry => "ContributionRegistry",
+			DerivedKindEnum::ContributionRegistry => "ContributionRegistry",
 
-			Enum::ImplementationState => "ImplementationState",
+			DerivedKindEnum::ImplementationState => "ImplementationState",
 
-			Enum::ReactorConformanceCertificate => {
+			DerivedKindEnum::ReactorConformanceCertificate => {
 				"ReactorConformanceCertificate"
 			},
 
-			Enum::GenerationRegistry => "GenerationRegistry",
+			DerivedKindEnum::GenerationRegistry => "GenerationRegistry",
 
-			Enum::Protocol => "Protocol",
+			DerivedKindEnum::Protocol => "Protocol",
 
-			Enum::Surface => "Surface",
+			DerivedKindEnum::Surface => "Surface",
 
-			Enum::SurfaceDescriptor => "SurfaceDescriptor",
+			DerivedKindEnum::Container => "Container",
 
-			Enum::Process => "Process",
+			DerivedKindEnum::Process => "Process",
+
+			DerivedKindEnum::SelfSolutionCertificate => "SelfSolutionCertificate",
+
+			DerivedKindEnum::AlembicFlow => "AlembicFlow",
+
+			DerivedKindEnum::AlembicBenchmarkReport => "AlembicBenchmarkReport",
+
+			DerivedKindEnum::FunctionalityRegistry => "FunctionalityRegistry",
 		}
 	}
 
@@ -158,107 +198,127 @@ impl Enum {
 		&self,
 	) -> TableDefinition<'static, &'static str, &'static [u8]> {
 		match self {
-			Enum::DecisionPolicy => {
+			DerivedKindEnum::DecisionPolicy => {
 				Tabular::Storage::Table::Derived::DecisionPolicy::Const
 			},
 
-			Enum::StateAuthority => {
+			DerivedKindEnum::StateAuthority => {
 				Tabular::Storage::Table::Derived::StateAuthority::Const
 			},
 
-			Enum::CrossLanguage => {
+			DerivedKindEnum::CrossLanguage => {
 				Tabular::Storage::Table::Derived::CrossLanguage::Const
 			},
 
-			Enum::MainThreadProtocol => {
+			DerivedKindEnum::MainThreadProtocol => {
 				Tabular::Storage::Table::Derived::MainThreadProtocol::Const
 			},
 
-			Enum::ConfigurationModel => {
+			DerivedKindEnum::ConfigurationModel => {
 				Tabular::Storage::Table::Derived::ConfigurationModel::Const
 			},
 
-			Enum::FeatureGraph => {
+			DerivedKindEnum::FeatureGraph => {
 				Tabular::Storage::Table::Derived::FeatureGraph::Const
 			},
 
-			Enum::KnowledgeDCEPlan => {
+			DerivedKindEnum::KnowledgeDCEPlan => {
 				Tabular::Storage::Table::Derived::KnowledgeDCEPlan::Const
 			},
 
-			Enum::KnowledgeDCEState => {
+			DerivedKindEnum::KnowledgeDCEState => {
 				Tabular::Storage::Table::Derived::KnowledgeDCEState::Const
 			},
 
-			Enum::ContributionGraphReport => {
+			DerivedKindEnum::ContributionGraphReport => {
 				Tabular::Storage::Table::Derived::ContributionGraphReport::Const
 			},
 
-			Enum::ProvenanceLedger => {
+			DerivedKindEnum::ProvenanceLedger => {
 				Tabular::Storage::Table::Derived::ProvenanceLedger::Const
 			},
 
-			Enum::IdentifierVocabulary => {
+			DerivedKindEnum::IdentifierVocabulary => {
 				Tabular::Storage::Table::Derived::IdentifierVocabulary::Const
 			},
 
-			Enum::ContributionRegistry => {
+			DerivedKindEnum::ContributionRegistry => {
 				Tabular::Storage::Table::Derived::ContributionRegistry::Const
 			},
 
-			Enum::ImplementationState => {
+			DerivedKindEnum::ImplementationState => {
 				Tabular::Storage::Table::Derived::ImplementationState::Const
 			},
 
-			Enum::ReactorConformanceCertificate => {
+			DerivedKindEnum::ReactorConformanceCertificate => {
 				Tabular::Storage::Table::Derived::ReactorConformanceCertificate::Const
 			},
 
-			Enum::GenerationRegistry => {
+			DerivedKindEnum::GenerationRegistry => {
 				Tabular::Storage::Table::Derived::GenerationRegistry::Const
 			},
 
-			Enum::Protocol => {
+			DerivedKindEnum::Protocol => {
 				Tabular::Storage::Table::Derived::Protocol::Const
 			},
 
-			Enum::Surface => {
+			DerivedKindEnum::Surface => {
 				Tabular::Storage::Table::Derived::Surface::Const
 			},
 
-			Enum::SurfaceDescriptor => {
-				Tabular::Storage::Table::Derived::SurfaceDescriptor::Const
+			DerivedKindEnum::Container => {
+				Tabular::Storage::Table::Derived::Container::Const
 			},
 
-			Enum::Process => {
+			DerivedKindEnum::Process => {
 				Tabular::Storage::Table::Derived::Process::Const
+			},
+
+			DerivedKindEnum::SelfSolutionCertificate => {
+				Tabular::Storage::Table::Derived::SelfSolutionCertificate::Const
+			},
+
+			DerivedKindEnum::AlembicFlow => {
+				Tabular::Storage::Table::Derived::AlembicFlow::Const
+			},
+
+			DerivedKindEnum::AlembicBenchmarkReport => {
+				Tabular::Storage::Table::Derived::AlembicBenchmarkReport::Const
+			},
+
+			DerivedKindEnum::FunctionalityRegistry => {
+				Tabular::Storage::Table::Derived::FunctionalityRegistry::Const
 			},
 		}
 	}
 }
 
 /// Every derived kind, in stable table order.
-pub fn All() -> [Enum; 19] {
+pub fn All() -> [DerivedKindEnum; 23] {
 	[
-		Enum::DecisionPolicy,
-		Enum::StateAuthority,
-		Enum::CrossLanguage,
-		Enum::MainThreadProtocol,
-		Enum::ConfigurationModel,
-		Enum::FeatureGraph,
-		Enum::KnowledgeDCEPlan,
-		Enum::KnowledgeDCEState,
-		Enum::ContributionGraphReport,
-		Enum::ProvenanceLedger,
-		Enum::IdentifierVocabulary,
-		Enum::ContributionRegistry,
-		Enum::ImplementationState,
-		Enum::ReactorConformanceCertificate,
-		Enum::GenerationRegistry,
-		Enum::Protocol,
-		Enum::Surface,
-		Enum::SurfaceDescriptor,
-		Enum::Process,
+		DerivedKindEnum::DecisionPolicy,
+		DerivedKindEnum::StateAuthority,
+		DerivedKindEnum::CrossLanguage,
+		DerivedKindEnum::MainThreadProtocol,
+		DerivedKindEnum::ConfigurationModel,
+		DerivedKindEnum::FeatureGraph,
+		DerivedKindEnum::KnowledgeDCEPlan,
+		DerivedKindEnum::KnowledgeDCEState,
+		DerivedKindEnum::ContributionGraphReport,
+		DerivedKindEnum::ProvenanceLedger,
+		DerivedKindEnum::IdentifierVocabulary,
+		DerivedKindEnum::ContributionRegistry,
+		DerivedKindEnum::ImplementationState,
+		DerivedKindEnum::ReactorConformanceCertificate,
+		DerivedKindEnum::GenerationRegistry,
+		DerivedKindEnum::Protocol,
+		DerivedKindEnum::Surface,
+		DerivedKindEnum::Container,
+		DerivedKindEnum::Process,
+		DerivedKindEnum::SelfSolutionCertificate,
+		DerivedKindEnum::AlembicFlow,
+		DerivedKindEnum::AlembicBenchmarkReport,
+		DerivedKindEnum::FunctionalityRegistry,
 	]
 }
 

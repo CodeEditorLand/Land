@@ -2,7 +2,7 @@
 
 /// Parse one `atom` or `shape` declaration.
 pub(in crate::Declare::Block) fn Fn(
-	Cursor:&mut Cursor::Struct,
+	Cursor:&mut Cursor::DeclareCursor,
 ) -> Result<Declaration, String> {
 	let Is_Atom = match match Cursor.Next() {
 		Some(Piece::Leaf(Leaf)) if Leaf.Kind == Kind::Ident => {
@@ -39,7 +39,7 @@ pub(in crate::Declare::Block) fn Fn(
 
 	if let Some(Group) = Cursor.Eat_Group() {
 		match Group.Delimiter {
-			crate::Lexeme::Piece::Token::Delimiter::Enum::Parenthesis => {
+			crate::Lexeme::Piece::Token::Delimiter::TokenDelimiter::Parenthesis => {
 				Parameter = Parameters(&Group.Pieces)?;
 			},
 
@@ -60,7 +60,7 @@ pub(in crate::Declare::Block) fn Fn(
 			Cursor.Peek_N(1),
 
 			Some(Piece::Group(Group))
-				if Group.Delimiter == crate::Lexeme::Piece::Token::Delimiter::Enum::Brace
+				if Group.Delimiter == crate::Lexeme::Piece::Token::Delimiter::TokenDelimiter::Brace
 		) {
 		Cursor.Eat_Ident("quote");
 
@@ -85,16 +85,16 @@ pub(in crate::Declare::Block) fn Fn(
 use crate::{
 	Declare::{
 		Block::{
-			Body::Enum as Body,
-			Declaration::Struct as Declaration,
+			Body::BlockBodyEnumType as Body,
+			Declaration::BlockDeclaration as Declaration,
 			Parameters::Fn as Parameters,
 			Pipe::Fn as Pipe,
 		},
 		Cursor,
 	},
 	Lexeme::Piece::{
-		Enum as Piece,
+		LexemePiece as Piece,
 		Text::Normalize::Fn as Normalize,
-		Token::Kind::Enum as Kind,
+		Token::Kind::TokenKindEnum as Kind,
 	},
 };

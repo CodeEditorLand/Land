@@ -19,4 +19,4 @@ fn Fn() {
 	assert_eq!(Parsed.Get("mode"), Some("fast"));
 }
 
-use Compositional::Cfg::Cfg::Struct as Cfg;
+use Compositional::Cfg::Cfg::CfgCfg as Cfg;

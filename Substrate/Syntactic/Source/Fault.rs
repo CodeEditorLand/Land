@@ -4,7 +4,7 @@ pub mod ImplDisplay;
 
 /// What stopped a file from being read as a tree.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum Enum {
+pub enum SyntacticFaultEnum {
 	Missing(String),
 
 	Read(String),

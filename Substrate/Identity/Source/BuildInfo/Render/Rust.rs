@@ -14,7 +14,7 @@
 //!   `Codegen::Engine::Emit::Write`.
 
 /// Render the build info as Rust constants.
-pub fn Fn(Info:&Struct) -> String {
+pub fn Fn(Info:&BuildInfoModelRow) -> String {
 	let mut Out = String::from(
 		"//! # BuildInfo: generated build version metadata\n//!\n//! Projected from `Element/Sky/Public/product.json` and the resolved build\n//! environment by `Maintain Codegen Identity`; consume through\n//! `Common::Generated::BuildInfo`. Do not edit by hand.\n\n",
 	);
@@ -82,4 +82,4 @@ fn Constant(Out:&mut String, Name:&str, Value:&str) {
 	Out.push_str(&format!("pub const {Name}:&str = {:?};\n\n", Value));
 }
 
-use super::super::Model::Struct;
+use super::super::Model::BuildInfoModelRow;

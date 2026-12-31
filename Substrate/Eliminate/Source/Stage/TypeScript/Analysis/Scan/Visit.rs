@@ -1,6 +1,6 @@
 //! # Eliminate::Stage::TypeScript::Analysis::Scan::Visit: the program scan walk
 
-impl<'a> Visit<'a> for Struct {
+impl<'a> Visit<'a> for AnalysisScan {
 	fn enter_node(&mut self, Kind:AstKind<'a>) {
 		match Kind {
 			AstKind::CallExpression(_)
@@ -35,4 +35,4 @@ use Syntactic::TypeScript::{
 	Traverse::Visit,
 };
 
-use super::Struct;
+use super::AnalysisScan;

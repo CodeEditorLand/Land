@@ -16,13 +16,15 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// Every family's record schema names a major (`/dev` or `/N`).
 	for Family in crate::Foundation::Family::All::Fn() {
+		let Schema = Family.Schema();
+
 		let Major =
-			S!(Or_Map(Family.Schema.rsplit_once('/'), |(_, Each)| Each, ""));
+			S!(Or_Map(Schema.rsplit_once('/'), |(_, Each)| Each, ""));
 
 		if Major.is_empty() {
 			Out.push(One(
 				"Every_Schema_Has_A_Major",
-				Family.Name,
+				&Family.Name(),
 				"Error",
 				"family schema id has no major suffix after `/`",
 			));
@@ -35,6 +37,6 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 use std::path::Path;
 
 use super::super::super::super::{
-	Diagnostic::Struct as Diagnostic,
+	Diagnostic::CheckDiagnostic as Diagnostic,
 	One::Fn as One,
 };

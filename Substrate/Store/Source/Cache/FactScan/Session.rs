@@ -91,7 +91,7 @@
 //!   amplification thresholds pass and otherwise leaves them for redb reuse.
 
 /// The held handle of one fact-scan cache database.
-pub struct Struct {
+pub struct FactScanSession {
 	Inner:Inner,
 
 	Pending:Mutex<Pending>,
@@ -104,7 +104,7 @@ pub struct Struct {
 }
 
 enum Inner {
-	Write(Tabular::Storage::Open::Access::Write_Db::Struct),
+	Write(Tabular::Storage::Open::Access::Write_Db::AccessWrite_Db),
 
 	Read(redb::ReadOnlyDatabase),
 }
@@ -125,8 +125,8 @@ impl Pending {
 
 /// Open (creating when absent) the cache database and hold its writer handle.
 pub fn Open(
-	Configuration:&Hosted::FactScan::Configuration::Struct,
-) -> Result<Struct, String> {
+	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
+) -> Result<FactScanSession, String> {
 	if Configuration.Directory.as_os_str().is_empty() {
 		return Err(String::from(
 			"fact cache directory is empty; cannot open the cache database",
@@ -144,14 +144,14 @@ pub fn Open(
 
 	let Inner = Tabular::Storage::Open::Access::Write::Fn(&Path)?;
 
-	Ok(Struct::From_Write(Inner, Configuration))
+	Ok(FactScanSession::From_Write(Inner, Configuration))
 }
 
 /// Open the cache database for a scan: the strict writer when available, else
 /// a read-only advisory session over the existing database.
 pub fn Open_Advisory(
-	Configuration:&Hosted::FactScan::Configuration::Struct,
-) -> Result<Struct, String> {
+	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
+) -> Result<FactScanSession, String> {
 	match Open(Configuration) {
 		Ok(Session) => Ok(Session),
 
@@ -171,7 +171,7 @@ pub fn Open_Advisory(
 					format!("{Why}; read-only cache open: {Read_Why}")
 				})?;
 
-			Ok(Struct {
+			Ok(FactScanSession {
 				Inner:Inner::Read(Inner),
 
 				Pending:Mutex::new(Pending::New()),
@@ -186,13 +186,13 @@ pub fn Open_Advisory(
 	}
 }
 
-impl Struct {
+impl FactScanSession {
 	fn From_Write(
-		Inner:Tabular::Storage::Open::Access::Write_Db::Struct,
+		Inner:Tabular::Storage::Open::Access::Write_Db::AccessWrite_Db,
 
-		Configuration:&Hosted::FactScan::Configuration::Struct,
+		Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 	) -> Self {
-		Struct {
+		FactScanSession {
 			Inner:Inner::Write(Inner),
 
 			Pending:Mutex::new(Pending::New()),
@@ -802,7 +802,7 @@ impl Struct {
 	}
 }
 
-impl Drop for Struct {
+impl Drop for FactScanSession {
 	fn drop(&mut self) { let _ = self.Flush(); }
 }
 

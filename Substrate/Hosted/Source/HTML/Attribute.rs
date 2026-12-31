@@ -11,7 +11,7 @@
 //!   `RawAttr`.
 
 /// One ordered element attribute.
-pub struct Struct {
+pub struct HTMLAttribute {
 	/// Attribute name.
 	pub Name:String,
 

@@ -16,7 +16,7 @@
 
 /// Whether a blank line follows a line that ended with `Last`.
 pub fn Fn(
-	State:&super::State::Struct,
+	State:&super::State::BlankStateRow,
 
 	Last:Option<char>,
 

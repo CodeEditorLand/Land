@@ -2,7 +2,7 @@
 
 /// Build the OXC object expression for one model object.
 pub(in crate::TypeScript::Machine) fn Fn<'a>(
-	Members:&[(String, Model::Value::Enum)],
+	Members:&[(String, Model::Value::ModelValueEnum)],
 
 	Identifier_Keys:bool,
 

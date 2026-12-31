@@ -31,8 +31,8 @@
 
 const Version:&str = "store-factscan-test/1";
 
-fn Configuration(Directory:PathBuf) -> Configuration::Struct {
-	Configuration::Struct {
+fn Configuration(Directory:PathBuf) -> Configuration::FactScanConfigurationRow {
+	Configuration::FactScanConfigurationRow {
 		Enabled:true,
 
 		Directory,
@@ -92,15 +92,15 @@ fn Routing_And_Single_Cache_Equivalence() {
 	);
 
 	let Cases = [
-		("src/vs/base/common/a.ts", Shard::Enum::Base),
-		("src/vs/editor/common/b.ts", Shard::Enum::Editor),
-		("src/vs/platform/c.ts", Shard::Enum::Platform),
-		("src/vs/workbench/d.ts", Shard::Enum::Workbench),
-		("extensions/x/e.ts", Shard::Enum::Extensions),
-		("src/vs/server/f.ts", Shard::Enum::Server),
-		("src/vs/code/g.ts", Shard::Enum::Code),
-		("vs/product/h.ts", Shard::Enum::Other),
-		("", Shard::Enum::Other),
+		("src/vs/base/common/a.ts", Shard::FactScanShard::Base),
+		("src/vs/editor/common/b.ts", Shard::FactScanShard::Editor),
+		("src/vs/platform/c.ts", Shard::FactScanShard::Platform),
+		("src/vs/workbench/d.ts", Shard::FactScanShard::Workbench),
+		("extensions/x/e.ts", Shard::FactScanShard::Extensions),
+		("src/vs/server/f.ts", Shard::FactScanShard::Server),
+		("src/vs/code/g.ts", Shard::FactScanShard::Code),
+		("vs/product/h.ts", Shard::FactScanShard::Other),
+		("", Shard::FactScanShard::Other),
 	];
 
 	for (Relative, Expected) in Cases {
@@ -374,7 +374,7 @@ fn Advisory_Read_Only_Per_Shard() {
 	};
 
 	let Held = LibraryStore::Cache::FactScan::Session::Open(
-		&Shard::Configuration::Fn(&Config, Shard::Enum::Base),
+		&Shard::Configuration::Fn(&Config, Shard::FactScanShard::Base),
 	)
 	.expect("hold base writer");
 
@@ -512,9 +512,9 @@ fn Per_Shard_Prune_And_Compaction() {
 		assert_eq!(Session.Flush(), Ok(42));
 	}
 
-	let Base_Path = Shard::Path::Fn(&Config, Shard::Enum::Base);
+	let Base_Path = Shard::Path::Fn(&Config, Shard::FactScanShard::Base);
 
-	let Editor_Path = Shard::Path::Fn(&Config, Shard::Enum::Editor);
+	let Editor_Path = Shard::Path::Fn(&Config, Shard::FactScanShard::Editor);
 
 	let Base_Before = std::fs::metadata(&Base_Path).expect("base file").len();
 
@@ -528,16 +528,16 @@ fn Per_Shard_Prune_And_Compaction() {
 			.Prune_Each(Config.Max_Bytes, &Clock)
 			.expect("prunes");
 
-		assert_eq!(Removed.get(&Shard::Enum::Base).copied(), Some(40));
+		assert_eq!(Removed.get(&Shard::FactScanShard::Base).copied(), Some(40));
 
-		assert_eq!(Removed.get(&Shard::Enum::Editor).copied(), Some(0));
+		assert_eq!(Removed.get(&Shard::FactScanShard::Editor).copied(), Some(0));
 
 		assert_eq!(Session.Count(), Ok(2));
 
 		Removed
 	};
 
-	let Mutated:BBTreeSet<Shard::Enum> = Removed
+	let Mutated:BBTreeSet<Shard::FactScanShard> = Removed
 		.iter()
 		.filter(|(_, Count)| **Count > 0)
 		.map(|(Shard, _)| *Shard)
@@ -545,7 +545,7 @@ fn Per_Shard_Prune_And_Compaction() {
 
 	assert_eq!(Shard::Compact::Fn(&Config, &Mutated), Ok(1));
 
-	let Report = Shard::Report::Fn(&Config, Shard::Enum::Base)
+	let Report = Shard::Report::Fn(&Config, Shard::FactScanShard::Base)
 		.expect("base scheduler outcome");
 
 	assert!(Report.Compacted);
@@ -557,7 +557,7 @@ fn Per_Shard_Prune_And_Compaction() {
 
 	assert!(Report.Reclaimed_Bytes > 0);
 
-	assert!(Shard::Report::Fn(&Config, Shard::Enum::Editor).is_none());
+	assert!(Shard::Report::Fn(&Config, Shard::FactScanShard::Editor).is_none());
 
 	let Base_After = std::fs::metadata(&Base_Path).expect("base file").len();
 
@@ -641,10 +641,10 @@ fn Parallel_Workers_Write_Distinct_Shards() {
 	let Session = Shard::Session::Open(&Config).expect("opens");
 
 	let Groups = [
-		(Shard::Enum::Base, "base"),
-		(Shard::Enum::Editor, "editor"),
-		(Shard::Enum::Platform, "platform"),
-		(Shard::Enum::Workbench, "workbench"),
+		(Shard::FactScanShard::Base, "base"),
+		(Shard::FactScanShard::Editor, "editor"),
+		(Shard::FactScanShard::Platform, "platform"),
+		(Shard::FactScanShard::Workbench, "workbench"),
 	];
 
 	std::thread::scope(|Scope| {

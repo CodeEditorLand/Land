@@ -13,4 +13,4 @@ fn Fn() {
 	assert!(!One.Verify(|Each| *Each + 1));
 }
 
-use Kernel::Carried::Struct as Carried;
+use Kernel::Carried::KernelCarried as Carried;

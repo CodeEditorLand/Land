@@ -4,7 +4,7 @@
 //!
 //! - `Dir(<Relative>)` creates and returns `<Root>/<Relative>` as a directory.
 
-impl Struct {
+impl SharedFixture {
 	/// Create and return `<Root>/<Relative>` as a directory.
 	///
 	/// # Panics
@@ -21,4 +21,4 @@ impl Struct {
 
 use std::path::PathBuf;
 
-use super::Struct;
+use super::SharedFixture;

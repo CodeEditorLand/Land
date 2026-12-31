@@ -5,7 +5,7 @@
 //! - `Struct`: a person with a `Name` string and an `Age` byte.
 
 /// A person with a name and an age.
-pub struct Struct {
+pub struct LensPerson {
 	pub Name:String,
 
 	pub Age:u8,

@@ -100,7 +100,7 @@ where
 			let actor = self.actor.clone();
 
 			let _ = Hosted::Execution::Spawn::Owned(
-				Hosted::Execution::Lane::Enum::Background,
+				Hosted::Execution::Lane::ExecutionLane::Background,
 				async move {
 					let _ = actor.send(Command::Shutdown { reply }).await;
 				},

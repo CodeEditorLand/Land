@@ -9,9 +9,9 @@
 //!
 //! - Delegates to `Kernel::Identity::DigestOf::Fn`.
 
-impl super::Struct {
+impl super::ActivationActivation {
 	/// The activation's stable digest over its text form.
-	pub fn Digest(&self) -> Kernel::Identity::Digest::Type {
+	pub fn Digest(&self) -> Kernel::Identity::Digest::IdentityDigest {
 		Kernel::Identity::DigestOf::Fn(&self.Text())
 	}
 }

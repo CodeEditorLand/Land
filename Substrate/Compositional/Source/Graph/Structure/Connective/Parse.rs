@@ -37,11 +37,11 @@ impl Connective {
 	}
 }
 
-use super::Struct as Connective;
+use super::StructureConnective as Connective;
 use crate::Graph::{
 	Structure::{
-		Connection::Struct as Connection,
-		Fold_Error::Enum as Fold_Error,
+		Connection::StructureConnection as Connection,
+		Fold_Error::StructureFold_Error as Fold_Error,
 	},
-	Vocabulary::Node::Enum as Node,
+	Vocabulary::Node::VocabularyNode as Node,
 };

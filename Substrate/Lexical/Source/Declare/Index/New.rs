@@ -1,6 +1,6 @@
 //! # Lexical::Declare::Index::New: New
 
-impl<'a> super::Struct<'a> {
+impl<'a> super::DeclareIndex<'a> {
 	/// Build an index over the block's atom and shape declarations.
 	pub fn New(Atom:&'a [Declaration], Shape:&'a [&'a Declaration]) -> Self {
 		let mut Atom_Map:BBTreeMap<&'a str, Vec<&'a Declaration>> =
@@ -23,4 +23,4 @@ impl<'a> super::Struct<'a> {
 
 use bbtree::unsync::BBTreeMap;
 
-use crate::Declare::Block::Declaration::Struct as Declaration;
+use crate::Declare::Block::Declaration::BlockDeclaration as Declaration;

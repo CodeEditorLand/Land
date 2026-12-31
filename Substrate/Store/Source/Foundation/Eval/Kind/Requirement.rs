@@ -12,7 +12,7 @@
 
 /// Evaluate a Requirement key.
 pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
-	let mut Out = Hosted::Text::Builder::Struct::New();
+	let mut Out = Hosted::Text::Builder::TextBuilderRow::New();
 
 	match crate::Projection::Requirement::Read(Store)?
 		.iter()

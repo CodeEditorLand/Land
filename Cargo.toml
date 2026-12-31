@@ -21,9 +21,9 @@ exclude = [
 	"Dependency/Microsoft/Dependency/Editor/cli",
 	"Dependency/Rolldown/Dependency/Rolldown",
 	"Dependency/Tauri",
-	"Element/Water",
 ]
 members = [
+	"Substrate/Carrier",
 	"Substrate/Composite",
 	"Substrate/Compositional",
 	"Substrate/Connective",
@@ -67,8 +67,8 @@ members = [
 	"Element/Maintain/BuildManifest",
 	"Element/Maintain/BuildTarget",
 	"Element/Maintain/BuildVariable",
-	"Element/Maintain/Census",
 	"Element/Maintain/CLIEliminate",
+	"Element/Maintain/Census",
 	"Element/Maintain/CodegenContract",
 	"Element/Maintain/CodegenDTO",
 	"Element/Maintain/CodegenDTOModel",
@@ -78,6 +78,7 @@ members = [
 	"Element/Maintain/CodegenEngine",
 	"Element/Maintain/CodegenEnvironmentDescriptor",
 	"Element/Maintain/CodegenEnvironmentRegistry",
+	"Element/Maintain/CodegenFramework",
 	"Element/Maintain/CodegenIdentity",
 	"Element/Maintain/CodegenLanguageFeatureSurface",
 	"Element/Maintain/CodegenMainThreadProtocol",
@@ -87,24 +88,24 @@ members = [
 	"Element/Maintain/CodegenProduct",
 	"Element/Maintain/CodegenProtocol",
 	"Element/Maintain/CodegenReverse",
+	"Element/Maintain/CodegenRoute",
 	"Element/Maintain/CodegenServices",
 	"Element/Maintain/CodegenSkyBridgeAdapters",
 	"Element/Maintain/CodegenSync",
+	"Element/Maintain/CodegenTerminalRegistry",
 	"Element/Maintain/CodegenTier",
 	"Element/Maintain/CodegenTransport",
-	"Element/Maintain/CodegenTerminalRegistry",
 	"Element/Maintain/CodegenURISchemeRegistry",
 	"Element/Maintain/CodegenValueConverters",
 	"Element/Maintain/Compile",
 	"Element/Maintain/ConfigurationCore",
 	"Element/Maintain/ContributionGraph",
-	"Element/Maintain/Container",
 	"Element/Maintain/DecisionPolicy",
 	"Element/Maintain/Dependency",
 	"Element/Maintain/Derive",
 	"Element/Maintain/DeriveChannel",
-	"Element/Maintain/DeriveDiscard",
 	"Element/Maintain/DeriveDTO",
+	"Element/Maintain/DeriveDiscard",
 	"Element/Maintain/DeriveEditor",
 	"Element/Maintain/DeriveFactKeys",
 	"Element/Maintain/DeriveHandler",
@@ -163,6 +164,7 @@ members = [
 	"Element/Maintain/Serve",
 	"Element/Maintain/ServiceGraph",
 	"Element/Maintain/StateAuthority",
+	"Element/Maintain/TelemetryStack",
 	"Element/Maintain/TemplateCore",
 	"Element/Maintain/ToolsCore",
 	"Element/Maintain/Transfer",
@@ -205,9 +207,9 @@ BuildFallback = { path = "Element/Maintain/BuildFallback" }
 BuildManifest = { path = "Element/Maintain/BuildManifest" }
 BuildTarget = { path = "Element/Maintain/BuildTarget" }
 BuildVariable = { path = "Element/Maintain/BuildVariable" }
+CLIEliminate = { path = "Element/Maintain/CLIEliminate" }
 Cache = { path = "Element/Cache" }
 Census = { path = "Element/Maintain/Census" }
-CLIEliminate = { path = "Element/Maintain/CLIEliminate" }
 CodegenContract = { path = "Element/Maintain/CodegenContract" }
 CodegenDTO = { path = "Element/Maintain/CodegenDTO" }
 CodegenDTOModel = { path = "Element/Maintain/CodegenDTOModel" }
@@ -217,6 +219,7 @@ CodegenEndpoint = { path = "Element/Maintain/CodegenEndpoint" }
 CodegenEngine = { path = "Element/Maintain/CodegenEngine" }
 CodegenEnvironmentDescriptor = { path = "Element/Maintain/CodegenEnvironmentDescriptor" }
 CodegenEnvironmentRegistry = { path = "Element/Maintain/CodegenEnvironmentRegistry" }
+CodegenFramework = { path = "Element/Maintain/CodegenFramework" }
 CodegenIdentity = { path = "Element/Maintain/CodegenIdentity" }
 CodegenLanguageFeatureSurface = { path = "Element/Maintain/CodegenLanguageFeatureSurface" }
 CodegenMainThreadProtocol = { path = "Element/Maintain/CodegenMainThreadProtocol" }
@@ -226,25 +229,25 @@ CodegenPathLayout = { path = "Element/Maintain/CodegenPathLayout" }
 CodegenProduct = { path = "Element/Maintain/CodegenProduct" }
 CodegenProtocol = { path = "Element/Maintain/CodegenProtocol" }
 CodegenReverse = { path = "Element/Maintain/CodegenReverse" }
+CodegenRoute = { path = "Element/Maintain/CodegenRoute" }
 CodegenServices = { path = "Element/Maintain/CodegenServices" }
 CodegenSkyBridgeAdapters = { path = "Element/Maintain/CodegenSkyBridgeAdapters" }
 CodegenSync = { path = "Element/Maintain/CodegenSync" }
+CodegenTerminalRegistry = { path = "Element/Maintain/CodegenTerminalRegistry" }
 CodegenTier = { path = "Element/Maintain/CodegenTier" }
 CodegenTransport = { path = "Element/Maintain/CodegenTransport" }
-CodegenTerminalRegistry = { path = "Element/Maintain/CodegenTerminalRegistry" }
 CodegenURISchemeRegistry = { path = "Element/Maintain/CodegenURISchemeRegistry" }
 CodegenValueConverters = { path = "Element/Maintain/CodegenValueConverters" }
 Common = { path = "Element/Common" }
 Compile = { path = "Element/Maintain/Compile" }
 ConfigurationCore = { path = "Element/Maintain/ConfigurationCore" }
 ContributionGraph = { path = "Element/Maintain/ContributionGraph" }
-Container = { path = "Element/Maintain/Container" }
 DecisionPolicy = { path = "Element/Maintain/DecisionPolicy" }
 Dependency = { path = "Element/Maintain/Dependency" }
 Derive = { path = "Element/Maintain/Derive" }
 DeriveChannel = { path = "Element/Maintain/DeriveChannel" }
-DeriveDiscard = { path = "Element/Maintain/DeriveDiscard" }
 DeriveDTO = { path = "Element/Maintain/DeriveDTO" }
+DeriveDiscard = { path = "Element/Maintain/DeriveDiscard" }
 DeriveEditor = { path = "Element/Maintain/DeriveEditor" }
 DeriveFactKeys = { path = "Element/Maintain/DeriveFactKeys" }
 DeriveHandler = { path = "Element/Maintain/DeriveHandler" }
@@ -307,6 +310,7 @@ Scenario = { path = "Element/Maintain/Scenario" }
 Serve = { path = "Element/Maintain/Serve" }
 ServiceGraph = { path = "Element/Maintain/ServiceGraph" }
 StateAuthority = { path = "Element/Maintain/StateAuthority" }
+TelemetryStack = { path = "Element/Maintain/TelemetryStack" }
 TemplateCore = { path = "Element/Maintain/TemplateCore" }
 ToolsCore = { path = "Element/Maintain/ToolsCore" }
 Transfer = { path = "Element/Maintain/Transfer" }
@@ -319,6 +323,7 @@ Watch = { path = "Element/Maintain/Watch" }
 WorkspaceTopology = { path = "Element/Maintain/WorkspaceTopology" }
 
 # --- Shared crates -----------------------------------------------------------
+Carrier = { path = "Substrate/Carrier" }
 Composite = { path = "Substrate/Composite" }
 Compositional = { path = "Substrate/Compositional" }
 Console = { path = "Substrate/Console" }
@@ -555,8 +560,8 @@ keyring-core = { version = "1.1.0" }
 # `sync` is required by Element/Cache (`moka::sync::Cache`); moka's default is
 # empty, and `future`/`logging`/`quanta` stay off.
 moka = { version = "0.12.16", features = ["sync"] }
-slotmap = { version = "1.1.1" }
 redb = { version = "=5.0.1" }
+slotmap = { version = "1.1.1" }
 tsrs_ast = { path = "Dependency/Development/Dependency/tsrs/crates/tsrs_ast" }
 tsrs_contentmapper = { path = "Dependency/Development/Dependency/tsrs/crates/tsrs_contentmapper" }
 tsrs_core = { path = "Dependency/Development/Dependency/tsrs/crates/tsrs_core" }
@@ -666,8 +671,8 @@ oxc_codegen = { version = "0.163.0" }
 oxc_diagnostics = { version = "0.163.0" }
 oxc_parser = { version = "0.163.0" }
 oxc_semantic = { version = "0.163.0" }
-oxc_span = { version = "0.163.0" }
 oxc_sourcemap = { version = "11.0.0" }
+oxc_span = { version = "0.163.0" }
 oxc_syntax = { version = "0.163.0" }
 oxc_transformer = { version = "0.163.0" }
 # --- Bundler (vendored Rolldown source, wired as a workspace dependency) ---

@@ -2,4 +2,4 @@
 
 impl Eq for Version {}
 
-use super::Struct as Version;
+use super::VersionVersion as Version;

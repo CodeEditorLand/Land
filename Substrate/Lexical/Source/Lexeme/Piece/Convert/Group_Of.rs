@@ -17,7 +17,7 @@ use proc_macro2::{
 };
 
 use crate::Lexeme::Piece::{
-	Enum as Piece,
-	Token::Delimiter::Enum as Delimiter,
-	Tree::Group::Struct as Group,
+	LexemePiece as Piece,
+	Token::Delimiter::TokenDelimiter as Delimiter,
+	Tree::Group::TreeGroup as Group,
 };

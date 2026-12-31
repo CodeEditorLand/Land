@@ -39,13 +39,13 @@
 pub fn Fn(
 	Working:&str,
 
-	Options:&Options::Struct,
-) -> Result::Type<Option<String>> {
+	Options:&Options::ContractOptionsRow,
+) -> Result::ContractResultType<Option<String>> {
 	let AST:syn::File = syn::parse_str(Working).map_err(|Cause| {
-		Error::Enum::Parse { Path:String::new(), Source:Cause }
+		Error::ContractErrorEnum::Parse { Path:String::new(), Source:Cause }
 	})?;
 
-	let mut Search = Struct::Struct { Found:None, Options, Working };
+	let mut Search = Struct::ApplyPreservePass { Found:None, Options, Working };
 
 	Search.visit_file(&AST);
 

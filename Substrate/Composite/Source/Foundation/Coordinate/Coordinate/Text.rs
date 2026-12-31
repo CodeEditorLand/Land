@@ -5,4 +5,4 @@ impl Coordinate {
 	pub fn Text(&self) -> String { self.Segments.join("/") }
 }
 
-use super::Struct as Coordinate;
+use super::CoordinateCoordinate as Coordinate;

@@ -5,5 +5,5 @@ pub fn Fn(Text:&str) -> Digest { Kernel::Identity::DigestOf::Fn(Text) }
 
 use crate::Graph::{
 	Fold::Digest_Of::Fn as Digest_Of,
-	Vocabulary::Digest::Type as Digest,
+	Vocabulary::Digest::VocabularyDigest as Digest,
 };

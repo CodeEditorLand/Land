@@ -8,9 +8,9 @@
 //!
 //! - Empty only.
 
-impl Struct {
+impl ReportManifest {
 	/// Build an empty manifest.
 	pub fn New() -> Self { Self::default() }
 }
 
-use super::Struct;
+use super::ReportManifest;

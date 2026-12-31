@@ -1,6 +1,6 @@
 //! # Syntactic::TypeScript::Validate::Capture::ImplSystem: ImplSystem
 
-impl System for super::Struct {
+impl System for super::ValidateCapture {
 	fn fs(&self) -> Arc<dyn FS> { Arc::clone(&self.FS) }
 
 	fn default_library_path(&self) -> &str { &self.Library }
@@ -74,7 +74,7 @@ use tsrs_execute::{
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
 
 use crate::TypeScript::Validate::{
-	Capture::Struct as Capture,
+	Capture::ValidateCapture as Capture,
 	Fn::Fn,
 	Text::Fn as Text,
 };

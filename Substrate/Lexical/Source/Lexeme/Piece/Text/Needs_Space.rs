@@ -34,4 +34,4 @@ use proc_macro2::{
 	TokenTree as Pm_Tree,
 };
 
-use crate::Lexeme::Piece::{Enum as Piece, Token::Leaf::Struct as Leaf};
+use crate::Lexeme::Piece::{LexemePiece as Piece, Token::Leaf::TokenLeaf as Leaf};

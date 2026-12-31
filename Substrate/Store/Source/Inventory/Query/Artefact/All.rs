@@ -3,9 +3,9 @@
 /// Every artefact, in key order.
 #[salsa::tracked]
 pub fn Fn(
-	Database:&dyn super::super::Database::Trait::Trait,
+	Database:&dyn super::super::Database::Trait::QueryDatabase,
 
-	Input:super::super::Table::Struct,
+	Input:super::super::Table::QueryTable,
 ) -> Vec<Published> {
 	let mut Row = Input.Artefacts(Database).clone();
 

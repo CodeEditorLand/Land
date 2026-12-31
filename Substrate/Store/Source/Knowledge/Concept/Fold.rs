@@ -11,28 +11,30 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		Out.iter().map(|Each| Each.Family.clone()).collect();
 
 	for Each in crate::Foundation::Family::All::Fn() {
-		if Each.Name == "Concept" {
+		let Name = Each.Name();
+
+		if Name == "Concept" {
 			continue;
 		}
 
-		if Covered.iter().any(|One| One == Each.Name) {
+		if Covered.iter().any(|One| One == &Name) {
 			continue;
 		}
 
 		let mut Row = Type {
-			Definition:Each.Message.to_string(),
+			Definition:Each.Message(),
 
 			Digest:String::new(),
 
-			Family:Each.Name.to_string(),
+			Family:Name.clone(),
 
-			ID:Each.Name.to_string(),
+			ID:Name,
 
 			Source:String::from("land"),
 
 			Status:String::from("Adopted"),
 
-			Title:Each.Title.to_string(),
+			Title:Each.Title(),
 		};
 
 		Row.Digest = Digest_For::Fn(&Row);

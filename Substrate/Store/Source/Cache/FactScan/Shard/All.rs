@@ -11,24 +11,24 @@
 //!   iteration; do not reorder without updating the shard layout contract.
 
 /// Every source-group shard in fixed order.
-pub fn Fn() -> Vec<Enum> {
+pub fn Fn() -> Vec<FactScanShard> {
 	vec![
-		Enum::Base,
+		FactScanShard::Base,
 
-		Enum::Editor,
+		FactScanShard::Editor,
 
-		Enum::Platform,
+		FactScanShard::Platform,
 
-		Enum::Workbench,
+		FactScanShard::Workbench,
 
-		Enum::Extensions,
+		FactScanShard::Extensions,
 
-		Enum::Server,
+		FactScanShard::Server,
 
-		Enum::Code,
+		FactScanShard::Code,
 
-		Enum::Other,
+		FactScanShard::Other,
 	]
 }
 
-use super::Enum;
+use super::FactScanShard;

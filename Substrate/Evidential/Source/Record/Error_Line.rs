@@ -1,9 +1,9 @@
 //! # Evidential::Record::Error_Line: render the structured boundary record
 
 /// Render the structured boundary record:
-/// `error	<code>	<message-id>	<subject>	<detail>`.
+/// `error	<code>	<message-id>	<subject>	<detail>` through its canonical Container row.
 pub fn Fn(Code:&str, Message:&str, Subject:&str, Detail:&str) -> String {
-	Join::Fn(Enum::Error.Name(), &[Code, Message, Subject, Detail])
+	super::Row::Line(&super::Row::New(RecordWord::Error, &[Code, Message, Subject, Detail]))
 }
 
-use super::{Join, Word::Enum::Enum};
+use super::Word::Enum::RecordWord;

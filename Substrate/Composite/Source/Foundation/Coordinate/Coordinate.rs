@@ -2,7 +2,7 @@
 
 /// One address in Composite's three-address model.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct Struct {
+pub struct CoordinateCoordinate {
 	/// Path segments from the root to the addressed material.
 	pub Segments:Vec<String>,
 }

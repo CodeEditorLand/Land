@@ -11,11 +11,11 @@
 
 /// Add one node to the tree the stack is building.
 pub(in crate::Markdown::Table::Format) fn Fn(
-	Root:&mut Option<super::Node::Struct>,
+	Root:&mut Option<super::Node::MarkupNode>,
 
-	Stack:&mut Vec<super::Node::Struct>,
+	Stack:&mut Vec<super::Node::MarkupNode>,
 
-	Node:super::Node::Struct,
+	Node:super::Node::MarkupNode,
 ) {
 	match Node.SelfClosing || Node.Text.is_some() {
 		true => {

@@ -2,18 +2,18 @@
 
 #[test]
 fn Fn() {
-	let R = Receipt::Struct::New(
-		Invocation::Struct::New(Activation::Struct::New_With(
-			Cue::Struct::New("build", Machine::Enum::Build),
-			Guard::Struct::New("allowed", true),
-			State::Enum::Active,
-			Reason::Enum::Allowed,
+	let R = Receipt::ActivationReceipt::New(
+		Invocation::ActivationInvocation::New(Activation::ActivationActivation::New_With(
+			Cue::ActivationCue::New("build", Machine::ActivationMachine::Build),
+			Guard::ActivationGuard::New("allowed", true),
+			State::ActivationStateEnum::Active,
+			Reason::ActivationReason::Allowed,
 		)),
-		Outcome::Enum::Completed,
+		Outcome::ActivationOutcomeEnum::Completed,
 		"evidence",
 	);
 
-	let Parsed = Receipt::Struct::Parse(&R.Text()).expect("parse");
+	let Parsed = Receipt::ActivationReceipt::Parse(&R.Text()).expect("parse");
 
 	assert_eq!(R.Text(), Parsed.Text());
 
@@ -24,17 +24,17 @@ fn Fn() {
 
 use Compositional::Graph::{
 	Structure::{
-		Attribute::Struct as Attribute,
-		Cell::Struct as Cell,
-		Connection::Struct as Connection,
-		Connective::Struct as Connective_Type,
-		Port::Struct as Port,
+		Attribute::StructureAttribute as Attribute,
+		Cell::StructureCell as Cell,
+		Connection::StructureConnection as Connection,
+		Connective::StructureConnective as Connective_Type,
+		Port::StructurePort as Port,
 	},
 	Vocabulary::{
-		Edge::Enum as Edge,
-		Node::Enum as Node,
-		Port_Direction::Enum as Port_Direction,
-		Port_Kind::Enum as Port_Kind,
+		Edge::VocabularyEdge as Edge,
+		Node::VocabularyNode as Node,
+		Port_Direction::VocabularyPort_Direction as Port_Direction,
+		Port_Kind::VocabularyPort_Kind as Port_Kind,
 	},
 };
 use Operational::Activation::{

@@ -1,8 +1,17 @@
-//! # Syntactic::TypeScript::Parse::Diagnostic: one structured OXC diagnostic
+//! # Syntactic::TypeScript::Parse::Diagnostic: one structured OXC diagnostic Container row
+//!
+//! ## Contract
+//!
+//! - One OXC parse diagnostic is a canonical `Carrier::Container<DiagnosticKind>`
+//!   row; its typed fields live in `Body` and its identity is `NoticeID`.
+//! - `Struct` stays the row alias (Body is the typed diagnostic body); no
+//!   parallel diagnostic record exists.
 
-/// One OXC parse diagnostic with its source span.
+use Carrier::Define_Container_Kind;
+
+/// Typed body of one OXC parse diagnostic Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct Body {
 	/// The diagnostic message.
 	pub Message:String,
 
@@ -21,3 +30,8 @@ pub struct Struct {
 	/// The optional help text.
 	pub Help:Option<String>,
 }
+
+Define_Container_Kind!(DiagnosticKind, "TypeScriptParseDiagnostic", Body);
+
+/// One OXC parse diagnostic Container row with its source span.
+pub type ParseDiagnostic = Carrier::Container<DiagnosticKind>;

@@ -9,15 +9,15 @@
 //!
 //! - Fixed bytes: `0x0A` for `Declared`, `0x00` for `Sorted`.
 
-impl Enum {
+impl IdentityProfile {
 	/// The one byte between the domain and the canonical value.
 	pub fn Separator(&self) -> u8 {
 		match self {
-			Enum::Declared => 0x0A,
+			IdentityProfile::Declared => 0x0A,
 
-			Enum::Sorted => 0x00,
+			IdentityProfile::Sorted => 0x00,
 		}
 	}
 }
 
-use super::Enum;
+use super::IdentityProfile;

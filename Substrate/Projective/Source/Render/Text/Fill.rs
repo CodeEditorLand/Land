@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Template, Row) -> Cell::Enum` MUST substitute `{Field}` placeholders
+//! - `Fn(Template, Row) -> Cell::Struct` MUST substitute `{Field}` placeholders
 //!   from one record value; a missing or null field is `-`. A substituted JSON
 //!   array or object makes the cell code.
 //!
@@ -16,8 +16,8 @@ pub(in crate::Render) fn Fn(
 	Template:&str,
 
 	Row:&serde_json::Value,
-) -> super::super::Cell::Enum {
-	let mut Out = Hosted::Text::Builder::Struct::New();
+) -> super::super::Cell::Struct {
+	let mut Out = Hosted::Text::Builder::TextBuilderRow::New();
 
 	let mut Code = false;
 
@@ -31,7 +31,7 @@ pub(in crate::Render) fn Fn(
 		let Close = S!(Let_Some(After.find('}'), Close, {
 			Out.Text(&Rest[Open..]);
 
-			return super::super::Cell::Enum::Auto(Out.Finish());
+			return super::super::Cell::Auto(Out.Finish());
 		}));
 
 		let Field = &After[..Close];
@@ -52,8 +52,8 @@ pub(in crate::Render) fn Fn(
 	Out.Text(Rest);
 
 	match Code {
-		true => super::super::Cell::Enum::Code(Out.Finish()),
+		true => super::super::Cell::Code(Out.Finish()),
 
-		false => super::super::Cell::Enum::Auto(Out.Finish()),
+		false => super::super::Cell::Auto(Out.Finish()),
 	}
 }

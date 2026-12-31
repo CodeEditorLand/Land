@@ -3,7 +3,7 @@
 /// The qualification of a provider: the Operation it is admitted for and the
 /// evidence that admitted it.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct Struct {
+pub struct ProviderQualification {
 	/// The `Division/Operation` address the qualification covers.
 	pub Operation:String,
 
@@ -21,4 +21,4 @@ pub mod Parse;
 
 pub mod Text;
 
-use crate::Vocabulary::Catalogue::Division::Enum as Division;
+use crate::Vocabulary::Catalogue::Division::CatalogueDivision as Division;

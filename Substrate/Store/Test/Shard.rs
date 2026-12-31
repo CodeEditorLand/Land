@@ -159,13 +159,13 @@ fn Partition_Covers_Every_Family() {
 				Shard::Of::Family(Member),
 				Ok(*One),
 				"family `{}` belongs to `{Name}`",
-				Member.Name
+				Member.Name()
 			);
 
 			assert!(
-				Seen.insert(Member.Name.to_string()),
+				Seen.insert(Member.Name()),
 				"family `{}` belongs to exactly one shard",
-				Member.Name
+				Member.Name()
 			);
 
 			Total += 1;
@@ -182,7 +182,7 @@ fn Partition_Covers_Every_Family() {
 		assert!(
 			Shard::Of::Family(Descriptor).is_ok(),
 			"family `{}` resolves to a shard",
-			Descriptor.Name
+			Descriptor.Name()
 		);
 	}
 
@@ -1027,37 +1027,37 @@ fn Merkle_Roots_Are_Deterministic_Per_Shard_And_Match_Full_Verify() {
 
 	LibraryStore::Derived::Publish::Fn(
 		&At,
-		&[LibraryStore::Derived::Row::Type {
-			Kind:LibraryStore::Derived::Kind::Enum::DecisionPolicy,
+		&[LibraryStore::Derived::Row::DerivedRowType {
+			Kind:LibraryStore::Derived::Kind::DerivedKindEnum::DecisionPolicy,
 
 			Key:String::from("z.method"),
 
 			Values:vec![
-				LibraryStore::Derived::Column::Type {
+				LibraryStore::Derived::Column::DerivedColumn {
 					Name:String::from("Kind"),
 
-					Value:LibraryStore::Derived::Value::Enum::Text(
+					Value:LibraryStore::Derived::Value::DerivedValueEnum::Text(
 						String::from("OperationClass"),
 					),
 				},
-				LibraryStore::Derived::Column::Type {
+				LibraryStore::Derived::Column::DerivedColumn {
 					Name:String::from("Key"),
 
-					Value:LibraryStore::Derived::Value::Enum::Text(
+					Value:LibraryStore::Derived::Value::DerivedValueEnum::Text(
 						String::from("z.method"),
 					),
 				},
-				LibraryStore::Derived::Column::Type {
+				LibraryStore::Derived::Column::DerivedColumn {
 					Name:String::from("Value"),
 
-					Value:LibraryStore::Derived::Value::Enum::Text(
+					Value:LibraryStore::Derived::Value::DerivedValueEnum::Text(
 						String::from("TimeoutMs=1"),
 					),
 				},
-				LibraryStore::Derived::Column::Type {
+				LibraryStore::Derived::Column::DerivedColumn {
 					Name:String::from("Reason"),
 
-					Value:LibraryStore::Derived::Value::Enum::Text(
+					Value:LibraryStore::Derived::Value::DerivedValueEnum::Text(
 						String::from("sample"),
 					),
 				},
@@ -1092,4 +1092,4 @@ fn Merkle_Roots_Are_Deterministic_Per_Shard_And_Match_Full_Verify() {
 	let _ = std::fs::remove_file(&At);
 }
 
-use LibraryStore::{Shard, Shard::Enum::Enum as Knowledge_Shard};
+use LibraryStore::{Shard, Shard::Enum::StoreShardEnum as Knowledge_Shard};

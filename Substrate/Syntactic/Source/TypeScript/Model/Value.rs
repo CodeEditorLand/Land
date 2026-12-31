@@ -6,7 +6,7 @@ pub mod ImplPartialEq;
 
 /// One TypeScript value a generator composes.
 #[derive(Debug, Clone)]
-pub enum Enum {
+pub enum ModelValueEnum {
 	/// A string literal.
 	String(String),
 
@@ -20,16 +20,16 @@ pub enum Enum {
 	Null,
 
 	/// An ordered array of values.
-	Array(Vec<Enum>),
+	Array(Vec<ModelValueEnum>),
 
 	/// An ordered object of `(key, value)` members.
-	Object(Vec<(String, Enum)>),
+	Object(Vec<(String, ModelValueEnum)>),
 
 	/// `<value> as const`.
-	AsConst(Box<Enum>),
+	AsConst(Box<ModelValueEnum>),
 
 	/// `<value> satisfies <type>`.
-	Satisfies(Box<Enum>, Type),
+	Satisfies(Box<ModelValueEnum>, Type),
 
 	/// A bare identifier reference (`LocalFileSystemChannel`).
 	Reference(String),
@@ -43,34 +43,34 @@ pub enum Enum {
 		Generic:Vec<String>,
 
 		/// The call arguments.
-		Args:Vec<Enum>,
+		Args:Vec<ModelValueEnum>,
 	},
 
 	/// Verbatim expression text validated by the machine.
 	Raw(String),
 
 	/// A type union `A | B`.
-	Union(Vec<Enum>),
+	Union(Vec<ModelValueEnum>),
 
 	/// A single-line object `{ Key: value, ... }` with unquoted keys.
-	InlineObject(Vec<(String, Enum)>),
+	InlineObject(Vec<(String, ModelValueEnum)>),
 
 	/// An object whose rows may omit optional keys; schema checking skips the
 	/// cross-element key-set comparison.
-	InlineObject_Optional(Vec<(String, Enum)>),
+	InlineObject_Optional(Vec<(String, ModelValueEnum)>),
 
 	/// A single-line array `[a, b]`.
-	InlineArray(Vec<Enum>),
+	InlineArray(Vec<ModelValueEnum>),
 
 	/// A multi-line compact object with tab indent and trailing commas.
-	Object_Compact(Vec<(String, Enum)>),
+	Object_Compact(Vec<(String, ModelValueEnum)>),
 
 	/// A multi-line object with a blank line between members and trailing
 	/// commas.
-	Object_Spaced(Vec<(String, Enum)>),
+	Object_Spaced(Vec<(String, ModelValueEnum)>),
 
 	/// A multi-line array whose entries are inline values, comma-terminated.
-	Array_Inline(Vec<Enum>),
+	Array_Inline(Vec<ModelValueEnum>),
 }
 
-use crate::TypeScript::Model::Type::Enum as Type;
+use crate::TypeScript::Model::Type::TypeScriptModelEnum as Type;

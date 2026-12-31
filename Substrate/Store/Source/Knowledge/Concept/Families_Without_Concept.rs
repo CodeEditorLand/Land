@@ -8,12 +8,14 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<String>, String> {
 	let mut Out:Vec<String> = Vec::new();
 
 	for Each in crate::Foundation::Family::All::Fn() {
-		if Each.Name == "Concept" {
+		let Name = Each.Name();
+
+		if Name == "Concept" {
 			continue;
 		}
 
-		if !Covered.iter().any(|One| One == Each.Name) {
-			Out.push(Each.Name.to_string());
+		if !Covered.iter().any(|One| One == &Name) {
+			Out.push(Name);
 		}
 	}
 

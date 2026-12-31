@@ -13,4 +13,4 @@ impl Coordinate {
 	}
 }
 
-use super::Struct as Coordinate;
+use super::CoordinateCoordinate as Coordinate;

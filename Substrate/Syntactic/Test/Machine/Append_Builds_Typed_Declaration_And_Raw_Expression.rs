@@ -57,6 +57,6 @@ fn Fn() {
 }
 
 use Syntactic::TypeScript::{
-	Machine::Struct as Machine,
-	Model::Value::Enum as Value,
+	Machine::TypeScriptMachine as Machine,
+	Model::Value::ModelValueEnum as Value,
 };

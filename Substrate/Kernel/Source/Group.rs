@@ -40,6 +40,6 @@ pub mod New;
 pub mod Push;
 
 /// A counted group of values in insertion order.
-pub struct Struct<T> {
+pub struct KernelGroup<T> {
 	Item:Vec<T>,
 }

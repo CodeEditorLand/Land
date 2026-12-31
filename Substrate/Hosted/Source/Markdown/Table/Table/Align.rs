@@ -8,7 +8,7 @@
 //!
 //! - Uses the align cells as given; no validation.
 
-impl Struct {
+impl TableTableRow {
 	/// Adds the alignment separator row.
 	pub fn Align(mut self, Aligns:&[&str]) -> Self {
 		self.Lines.push(format!("|{}|", Aligns.join("|")));
@@ -17,4 +17,4 @@ impl Struct {
 	}
 }
 
-use super::Struct;
+use super::TableTableRow;

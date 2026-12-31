@@ -2,31 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Struct::Text(&self) -> String`: renders the record as one tab-separated
-//!   line.
+//! - `Fn(&Struct) -> String`: renders the row as one tab-separated line through
+//!   `Evidential::Record::Row::Line`.
 //!
 //! ## Limits
 //!
-//! - Delegates joining to `Evidential::Record::Join::Fn`.
+//! - Delegates joining and cleaning to the canonical record row.
 
-impl Struct {
-	/// Render the record as one tab-separated line.
-	pub fn Text(&self) -> String {
-		let ID = self.ID.to_string();
-
-		Evidential::Record::Join::Fn(
-			self.Word.Name(),
-			&[
-				&self.Shape,
-				&ID,
-				&self.Here,
-				&self.There,
-				&self.Origin,
-				&self.Input,
-				&self.Output,
-			],
-		)
-	}
+/// Render the record as one tab-separated line.
+pub fn Fn(Record:&super::Struct) -> String {
+	Evidential::Record::Row::Line(Record)
 }
-
-use super::Struct;

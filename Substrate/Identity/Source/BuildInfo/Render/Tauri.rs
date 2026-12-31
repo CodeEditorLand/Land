@@ -9,7 +9,7 @@
 //! - Deterministic: the same record yields identical text.
 
 /// Render the Tauri configuration projection.
-pub fn Fn(Info:&Struct) -> String {
+pub fn Fn(Info:&BuildInfoModelRow) -> String {
 	format!(
 		"{{\n\t\"version\": {}\n}}\n",
 		serde_json::to_string(&Info.Version)
@@ -17,4 +17,4 @@ pub fn Fn(Info:&Struct) -> String {
 	)
 }
 
-use super::super::Model::Struct;
+use super::super::Model::BuildInfoModelRow;

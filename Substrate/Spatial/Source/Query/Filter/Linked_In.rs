@@ -12,8 +12,8 @@
 /// Rows linked to a target whose path cell lies inside `Cell`.
 pub fn Fn<
 	'a,
-	T:super::super::Row::Link_Row::Trait,
-	S:super::super::Row::Path_Row::Trait,
+	T:super::super::Row::Link_Row::RowLink_Row,
+	S:super::super::Row::Path_Row::RowPath_Row,
 >(
 	Rows:&'a [T],
 

@@ -25,7 +25,7 @@ pub fn Fn<T:DeserializeOwned>(
 				return Ok(None);
 			};
 
-			let Row:T = serde_json::from_slice(Bytes.value())
+			let Row:T = crate::Foundation::Family::Codec::Decode(Bytes.value())
 				.map_err(|Problem| format!("row `{Key}`: {Problem}"))?;
 
 			Ok(Some(Row))
@@ -41,7 +41,7 @@ pub fn Fn<T:DeserializeOwned>(
 			return Ok(None);
 		};
 
-		let Row:T = serde_json::from_slice(Bytes.value())
+		let Row:T = crate::Foundation::Family::Codec::Decode(Bytes.value())
 			.map_err(|Problem| format!("row `{Key}`: {Problem}"))?;
 
 		Ok(Some(Row))

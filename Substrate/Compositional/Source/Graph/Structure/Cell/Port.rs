@@ -7,5 +7,5 @@ impl Cell {
 	}
 }
 
-use super::Struct as Cell;
-use crate::Graph::Structure::Port::Struct as Port;
+use super::StructureCell as Cell;
+use crate::Graph::Structure::Port::StructurePort as Port;

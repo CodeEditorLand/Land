@@ -1,6 +1,6 @@
 //! # Eliminate::Transform::Analyze::Live::Before::BeforeIdentifiers::Visit: the pre-read identifier walk
 
-impl<'ast> Visit<'ast> for Struct {
+impl<'ast> Visit<'ast> for BeforeBeforeIdentifiers {
 	// Arithmetic operands read or borrow; they do not move or collide.
 	// An assignment's place is evaluated before its right-hand side and
 	// borrows or mutates the base, so it must be walked.
@@ -74,4 +74,4 @@ impl<'ast> Visit<'ast> for Struct {
 use syn::{spanned::Spanned, visit::Visit};
 
 use crate::Transform::Analyze::Live::Collect::PushName;
-use super::{super::CollectBefore, Struct};
+use super::{super::CollectBefore, BeforeBeforeIdentifiers};

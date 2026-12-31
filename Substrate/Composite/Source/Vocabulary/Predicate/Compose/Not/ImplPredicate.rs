@@ -4,5 +4,5 @@ impl Predicate for Not {
 	fn Matches(&self, Value:&str) -> bool { !self.0.Matches(Value) }
 }
 
-use super::Struct as Not;
-use crate::Vocabulary::Predicate::Contract::Predicate::Trait as Predicate;
+use super::ComposeNot as Not;
+use crate::Vocabulary::Predicate::Contract::Predicate::ContractPredicateTrait as Predicate;

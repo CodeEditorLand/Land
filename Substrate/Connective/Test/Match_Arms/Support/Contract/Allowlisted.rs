@@ -46,9 +46,9 @@ use crate::Support::{
 		SplitTopLevel::Fn as Split_Top_Level,
 	},
 	Contract::{
-		Duplicate::Struct as Duplicate,
-		Kind::Enum as Kind,
-		Token::Struct as Token,
+		Duplicate::ContractDuplicate as Duplicate,
+		Kind::ContractKindEnum as Kind,
+		Token::ContractToken as Token,
 	},
 	Scan::{
 		LandRoot::Fn as Land_Root,

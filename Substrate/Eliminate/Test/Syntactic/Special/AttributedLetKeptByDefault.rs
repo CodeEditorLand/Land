@@ -10,7 +10,7 @@ fn Fn() {
 
         g(X);
     }"#,
-			&Options::Struct::Default()
+		&Options::New::Fn()
 		)
 		.unwrap()
 		.is_none(),

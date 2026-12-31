@@ -152,5 +152,5 @@ fn Fn() {
 
 use crate::Support::{
 	Interface::Boundary::Row::Fn as Row,
-	Shared::Fixture::Struct as Fixture,
+	Shared::Fixture::SharedFixture as Fixture,
 };

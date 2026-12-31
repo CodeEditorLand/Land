@@ -20,31 +20,31 @@
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Counters {
 	/// Flights admitted to `Operations` (one per distinct live key).
-	pub submitted:u64,
+	pub submitted:Carrier::ContainerCount,
 
 	/// Duplicate requests that joined an existing in-flight flight.
-	pub coalesced:u64,
+	pub coalesced:Carrier::ContainerCount,
 
 	/// Flights settled `Completed(Ok(_))`.
-	pub completed:u64,
+	pub completed:Carrier::ContainerCount,
 
 	/// Flights settled with a job error (`Failed` or `Degraded`).
-	pub failed:u64,
+	pub failed:Carrier::ContainerCount,
 
 	/// Flights settled `Cancelled`.
-	pub cancelled:u64,
+	pub cancelled:Carrier::ContainerCount,
 
 	/// Flights settled `TimedOut`.
-	pub timed_out:u64,
+	pub timed_out:Carrier::ContainerCount,
 
 	/// Submissions refused because the permit pool was full or the broker was
 	/// closed.
-	pub rejected:u64,
+	pub rejected:Carrier::ContainerCount,
 
 	/// Completions ignored because their operation key or generation was no
 	/// longer live.
-	pub stale:u64,
+	pub stale:Carrier::ContainerCount,
 
 	/// Live flights superseded by `invalidate` or `shutdown`.
-	pub invalidated:u64,
+	pub invalidated:Carrier::ContainerCount,
 }

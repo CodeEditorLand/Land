@@ -1,6 +1,6 @@
 //! # Syntactic::TypeScript::Validate::Capture::New: New
 
-impl super::Struct {
+impl super::ValidateCapture {
 	/// Build the capture system for one compiler run in `CWD` over `FS`.
 	pub(in crate::TypeScript::Validate) fn New(
 		CWD:String,
@@ -53,6 +53,6 @@ use tsrs_execute::{
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
 
 use crate::TypeScript::Validate::{
-	Diagnostic::Struct as Diagnostic,
+	Diagnostic::ValidateDiagnosticRow as Diagnostic,
 	Support::Convert::Fn as Convert,
 };

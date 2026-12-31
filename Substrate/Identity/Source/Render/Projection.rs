@@ -18,7 +18,7 @@
 
 /// One rendering of one identity.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum Enum {
+pub enum RenderProjection {
 	/// `<product>/<short key>`.
 	Minimal,
 
@@ -30,10 +30,10 @@ pub enum Enum {
 
 	/// `<product>/<form>/<edition>/<evaluation>/<version>/<target>/<role>/
 	/// <short key>`.
-	Qualified(Address::Struct),
+	Qualified(Address::RenderAddress),
 
 	/// The qualified address joined with hyphens, for a filename.
-	Filesystem(Address::Struct),
+	Filesystem(Address::RenderAddress),
 }
 
 use super::Address;

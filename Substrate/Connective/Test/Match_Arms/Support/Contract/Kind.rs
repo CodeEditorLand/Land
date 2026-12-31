@@ -1,7 +1,7 @@
 //! # Connective::Test::Match_Arms::Support::Kind
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Enum {
+pub enum ContractKindEnum {
 	Ident,
 
 	Str,
@@ -28,8 +28,8 @@ use crate::Support::{
 	},
 	Contract::{
 		Allowlisted::Const as Allowlisted,
-		Duplicate::Struct as Duplicate,
-		Token::Struct as Token,
+		Duplicate::ContractDuplicate as Duplicate,
+		Token::ContractToken as Token,
 	},
 	Scan::{
 		LandRoot::Fn as Land_Root,

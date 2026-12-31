@@ -9,7 +9,7 @@
 //!
 //! - Uses `PartialEq` on the identity only.
 
-impl<Identity:PartialEq, Item> Struct<Identity, Item> {
+impl<Identity:PartialEq, Item> KernelCarried<Identity, Item> {
 	/// Whether the identity matches `Identity_Of(<Item>)`; a stale identity is
 	/// refused as `false`.
 	pub fn Verify(&self, Identity_Of:impl Fn(&Item) -> Identity) -> bool {
@@ -17,4 +17,4 @@ impl<Identity:PartialEq, Item> Struct<Identity, Item> {
 	}
 }
 
-use super::Struct;
+use super::KernelCarried;

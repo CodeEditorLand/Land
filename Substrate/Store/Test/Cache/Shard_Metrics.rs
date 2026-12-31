@@ -19,8 +19,8 @@
 //! - Metrics are process-local and shared with other tests in this binary;
 //!   assertions use monotonic before/after deltas, never absolute totals.
 
-fn Configuration(Directory:PathBuf) -> Configuration::Struct {
-	Configuration::Struct {
+fn Configuration(Directory:PathBuf) -> Configuration::FactScanConfigurationRow {
+	Configuration::FactScanConfigurationRow {
 		Enabled:true,
 
 		Directory,
@@ -65,11 +65,11 @@ fn Envelope(
 	}
 }
 
-fn Shard_Label(Shard:Shard::Enum) -> String {
+fn Shard_Label(Shard:Shard::FactScanShard) -> String {
 	format!("fact-cache/{}", Shard.Name())
 }
 
-fn Shard_Snapshot(Shard:Shard::Enum) -> Hosted::Cache::Metrics::Shard_Snapshot {
+fn Shard_Snapshot(Shard:Shard::FactScanShard) -> Hosted::Cache::Metrics::Shard_Snapshot {
 	let Label = Shard_Label(Shard);
 
 	Hosted::Cache::Metrics::Shards()
@@ -127,23 +127,23 @@ fn Compaction_And_Garbage_Metrics_Are_Per_Shard() {
 			.Prune_Each(Config.Max_Bytes, &Clock)
 			.expect("prunes");
 
-		assert_eq!(Removed.get(&Shard::Enum::Base).copied(), Some(40));
+		assert_eq!(Removed.get(&Shard::FactScanShard::Base).copied(), Some(40));
 	}
 
-	let Base_Before = Shard_Snapshot(Shard::Enum::Base);
+	let Base_Before = Shard_Snapshot(Shard::FactScanShard::Base);
 
-	let Editor_Before = Shard_Snapshot(Shard::Enum::Editor);
+	let Editor_Before = Shard_Snapshot(Shard::FactScanShard::Editor);
 
 	let Global_Before = Global();
 
-	let Mutated:BBTreeSet<Shard::Enum> =
-		[Shard::Enum::Base].into_iter().collect();
+	let Mutated:BBTreeSet<Shard::FactScanShard> =
+		[Shard::FactScanShard::Base].into_iter().collect();
 
 	let _ = Shard::Compact::Fn(&Config, &Mutated).expect("compacts");
 
-	let Base_After = Shard_Snapshot(Shard::Enum::Base);
+	let Base_After = Shard_Snapshot(Shard::FactScanShard::Base);
 
-	let Editor_After = Shard_Snapshot(Shard::Enum::Editor);
+	let Editor_After = Shard_Snapshot(Shard::FactScanShard::Editor);
 
 	let Global_After = Global();
 
@@ -192,24 +192,24 @@ fn Compaction_And_Garbage_Metrics_Are_Per_Shard() {
 		assert_eq!(Session.Flush(), Ok(1));
 	}
 
-	let Gc_Base_Before = Shard_Snapshot(Shard::Enum::Base);
+	let Gc_Base_Before = Shard_Snapshot(Shard::FactScanShard::Base);
 
 	let Gc_Global_Before = Global();
 
-	let mut Keep:BBTreeMap<Shard::Enum, BBTreeSet<String>> = BBTreeMap::new();
+	let mut Keep:BBTreeMap<Shard::FactScanShard, BBTreeSet<String>> = BBTreeMap::new();
 
 	let mut Base_Keep = BBTreeSet::new();
 
 	Base_Keep.insert(String::from("some-live-key"));
 
-	Keep.insert(Shard::Enum::Base, Base_Keep);
+	Keep.insert(Shard::FactScanShard::Base, Base_Keep);
 
 	assert_eq!(
 		Shard::Garbage_Collect::Fn(&Gc_Config, &Keep, 0),
 		Ok(1)
 	);
 
-	let Gc_Base_After = Shard_Snapshot(Shard::Enum::Base);
+	let Gc_Base_After = Shard_Snapshot(Shard::FactScanShard::Base);
 
 	let Gc_Global_After = Global();
 
@@ -266,21 +266,21 @@ fn Migration_And_Rollback_Metrics_Are_Per_Shard() {
 
 	Seed();
 
-	let Base_Before = Shard_Snapshot(Shard::Enum::Base);
+	let Base_Before = Shard_Snapshot(Shard::FactScanShard::Base);
 
-	let Editor_Before = Shard_Snapshot(Shard::Enum::Editor);
+	let Editor_Before = Shard_Snapshot(Shard::FactScanShard::Editor);
 
-	let Other_Before = Shard_Snapshot(Shard::Enum::Other);
+	let Other_Before = Shard_Snapshot(Shard::FactScanShard::Other);
 
 	let Global_Before = Global();
 
 	assert_eq!(Shard::Migrate::Fn(&Config), Ok(3));
 
-	let Base_After = Shard_Snapshot(Shard::Enum::Base);
+	let Base_After = Shard_Snapshot(Shard::FactScanShard::Base);
 
-	let Editor_After = Shard_Snapshot(Shard::Enum::Editor);
+	let Editor_After = Shard_Snapshot(Shard::FactScanShard::Editor);
 
-	let Other_After = Shard_Snapshot(Shard::Enum::Other);
+	let Other_After = Shard_Snapshot(Shard::FactScanShard::Other);
 
 	let Global_After = Global();
 
@@ -313,13 +313,13 @@ fn Migration_And_Rollback_Metrics_Are_Per_Shard() {
 	// Idempotent retry: identical records are kept, not migrated again.
 	Seed();
 
-	let Kept_Before = Shard_Snapshot(Shard::Enum::Base);
+	let Kept_Before = Shard_Snapshot(Shard::FactScanShard::Base);
 
 	let Kept_Global_Before = Global();
 
 	assert_eq!(Shard::Migrate::Fn(&Config), Ok(3));
 
-	let Kept_After = Shard_Snapshot(Shard::Enum::Base);
+	let Kept_After = Shard_Snapshot(Shard::FactScanShard::Base);
 
 	let Kept_Global_After = Global();
 
@@ -334,7 +334,7 @@ fn Migration_And_Rollback_Metrics_Are_Per_Shard() {
 	let Rollback_Config = Configuration(Root.join("rollback"));
 
 	let Rollback_Base_Path =
-		Shard::Path::Fn(&Rollback_Config, Shard::Enum::Base);
+		Shard::Path::Fn(&Rollback_Config, Shard::FactScanShard::Base);
 
 	std::fs::create_dir_all(&Rollback_Base_Path).expect("base path directory");
 
@@ -365,7 +365,7 @@ fn Migration_And_Rollback_Metrics_Are_Per_Shard() {
 		assert_eq!(Session.Flush(), Ok(2));
 	}
 
-	let Rollback_Editor_Before = Shard_Snapshot(Shard::Enum::Editor);
+	let Rollback_Editor_Before = Shard_Snapshot(Shard::FactScanShard::Editor);
 
 	let Rollback_Global_Before = Global();
 
@@ -377,11 +377,11 @@ fn Migration_And_Rollback_Metrics_Are_Per_Shard() {
 	);
 
 	assert!(
-		!Shard::Path::Fn(&Rollback_Config, Shard::Enum::Editor).is_file(),
+		!Shard::Path::Fn(&Rollback_Config, Shard::FactScanShard::Editor).is_file(),
 		"new Editor shard was rolled back"
 	);
 
-	let Rollback_Editor_After = Shard_Snapshot(Shard::Enum::Editor);
+	let Rollback_Editor_After = Shard_Snapshot(Shard::FactScanShard::Editor);
 
 	let Rollback_Global_After = Global();
 
@@ -420,35 +420,35 @@ fn Corruption_Isolation_Metrics_Are_Per_Shard() {
 		assert_eq!(Session.Flush(), Ok(1));
 	}
 
-	let Editor_Path = Shard::Path::Fn(&Config, Shard::Enum::Editor);
+	let Editor_Path = Shard::Path::Fn(&Config, Shard::FactScanShard::Editor);
 
 	std::fs::write(&Editor_Path, b"not a redb database").expect("corrupt editor");
 
-	let Base_Before = Shard_Snapshot(Shard::Enum::Base);
+	let Base_Before = Shard_Snapshot(Shard::FactScanShard::Base);
 
-	let Editor_Before = Shard_Snapshot(Shard::Enum::Editor);
+	let Editor_Before = Shard_Snapshot(Shard::FactScanShard::Editor);
 
 	let Global_Before = Global();
 
-	let mut Keep:BBTreeMap<Shard::Enum, BBTreeSet<String>> = BBTreeMap::new();
+	let mut Keep:BBTreeMap<Shard::FactScanShard, BBTreeSet<String>> = BBTreeMap::new();
 
 	let mut Base_Keep = BBTreeSet::new();
 
 	Base_Keep.insert(String::from("some-live-key"));
 
-	Keep.insert(Shard::Enum::Base, Base_Keep);
+	Keep.insert(Shard::FactScanShard::Base, Base_Keep);
 
 	let mut Editor_Keep = BBTreeSet::new();
 
 	Editor_Keep.insert(String::from("some-live-key"));
 
-	Keep.insert(Shard::Enum::Editor, Editor_Keep);
+	Keep.insert(Shard::FactScanShard::Editor, Editor_Keep);
 
 	assert!(Shard::Garbage_Collect::Fn(&Config, &Keep, 0).is_err());
 
-	let Base_After = Shard_Snapshot(Shard::Enum::Base);
+	let Base_After = Shard_Snapshot(Shard::FactScanShard::Base);
 
-	let Editor_After = Shard_Snapshot(Shard::Enum::Editor);
+	let Editor_After = Shard_Snapshot(Shard::FactScanShard::Editor);
 
 	let Global_After = Global();
 
@@ -504,13 +504,13 @@ fn Prune_And_Clear_Isolate_Corrupt_Shards() {
 		assert_eq!(Session.Flush(), Ok(2));
 	}
 
-	let Platform_Path = Shard::Path::Fn(&Config, Shard::Enum::Platform);
+	let Platform_Path = Shard::Path::Fn(&Config, Shard::FactScanShard::Platform);
 
 	std::fs::write(&Platform_Path, b"not a redb database").expect("corrupt platform");
 
 	// Advisory open skips the corrupt shard, records it isolated, and keeps
 	// the other shards readable/writable.
-	let Advisory_Before = Shard_Snapshot(Shard::Enum::Platform);
+	let Advisory_Before = Shard_Snapshot(Shard::FactScanShard::Platform);
 
 	let Advisory =
 		Shard::Session::Open_Advisory(&Config).expect("advisory skips corrupt shard");
@@ -523,7 +523,7 @@ fn Prune_And_Clear_Isolate_Corrupt_Shards() {
 
 	drop(Advisory);
 
-	let Advisory_After = Shard_Snapshot(Shard::Enum::Platform);
+	let Advisory_After = Shard_Snapshot(Shard::FactScanShard::Platform);
 
 	assert!(
 		Advisory_After.Corruption_Isolated
@@ -532,14 +532,14 @@ fn Prune_And_Clear_Isolate_Corrupt_Shards() {
 
 	// Compaction isolates a corrupt shard candidate and records its failed
 	// verdict plus isolation metric.
-	let Compact_Platform_Before = Shard_Snapshot(Shard::Enum::Platform);
+	let Compact_Platform_Before = Shard_Snapshot(Shard::FactScanShard::Platform);
 
-	let Corrupt_Mutated:BBTreeSet<Shard::Enum> =
-		[Shard::Enum::Platform].into_iter().collect();
+	let Corrupt_Mutated:BBTreeSet<Shard::FactScanShard> =
+		[Shard::FactScanShard::Platform].into_iter().collect();
 
 	assert!(Shard::Compact::Fn(&Config, &Corrupt_Mutated).is_err());
 
-	let Compact_Platform_After = Shard_Snapshot(Shard::Enum::Platform);
+	let Compact_Platform_After = Shard_Snapshot(Shard::FactScanShard::Platform);
 
 	assert!(
 		Compact_Platform_After.Compaction_Failed
@@ -551,13 +551,13 @@ fn Prune_And_Clear_Isolate_Corrupt_Shards() {
 			>= Compact_Platform_Before.Corruption_Isolated + 1
 	);
 
-	let Platform_Before = Shard_Snapshot(Shard::Enum::Platform);
+	let Platform_Before = Shard_Snapshot(Shard::FactScanShard::Platform);
 
 	let Global_Before = Global();
 
 	assert!(Shard::Prune::Fn(&Config, &Clock).is_err());
 
-	let Platform_After = Shard_Snapshot(Shard::Enum::Platform);
+	let Platform_After = Shard_Snapshot(Shard::FactScanShard::Platform);
 
 	let Global_After = Global();
 
@@ -572,7 +572,7 @@ fn Prune_And_Clear_Isolate_Corrupt_Shards() {
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Count::Fn(&Shard::Configuration::Fn(
 			&Config,
-			Shard::Enum::Base
+			Shard::FactScanShard::Base
 		)),
 		Ok(0),
 		"Base stale record pruned despite corrupt Platform shard"
@@ -581,19 +581,19 @@ fn Prune_And_Clear_Isolate_Corrupt_Shards() {
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Count::Fn(&Shard::Configuration::Fn(
 			&Config,
-			Shard::Enum::Editor
+			Shard::FactScanShard::Editor
 		)),
 		Ok(1),
 		"Editor live record kept"
 	);
 
-	let Clear_Platform_Before = Shard_Snapshot(Shard::Enum::Platform);
+	let Clear_Platform_Before = Shard_Snapshot(Shard::FactScanShard::Platform);
 
 	let Clear_Global_Before = Global();
 
 	assert!(Shard::Clear::Fn(&Config, &Clock).is_err());
 
-	let Clear_Platform_After = Shard_Snapshot(Shard::Enum::Platform);
+	let Clear_Platform_After = Shard_Snapshot(Shard::FactScanShard::Platform);
 
 	let Clear_Global_After = Global();
 
@@ -610,7 +610,7 @@ fn Prune_And_Clear_Isolate_Corrupt_Shards() {
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Count::Fn(&Shard::Configuration::Fn(
 			&Config,
-			Shard::Enum::Editor
+			Shard::FactScanShard::Editor
 		)),
 		Ok(0),
 		"Editor cleared despite corrupt Platform shard"

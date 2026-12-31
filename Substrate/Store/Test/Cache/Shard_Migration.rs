@@ -13,8 +13,8 @@
 
 const Version:&str = "store-factscan-test/1";
 
-fn Configuration(Directory:PathBuf) -> Configuration::Struct {
-	Configuration::Struct {
+fn Configuration(Directory:PathBuf) -> Configuration::FactScanConfigurationRow {
+	Configuration::FactScanConfigurationRow {
 		Enabled:true,
 
 		Directory,
@@ -66,7 +66,7 @@ fn Fn() {
 	let Legacy_Path = LibraryStore::Cache::FactScan::Path::Fn(&Config);
 
 	// A pre-existing Platform shard record must survive a failed migration.
-	let Platform_Config = Shard::Configuration::Fn(&Config, Shard::Enum::Platform);
+	let Platform_Config = Shard::Configuration::Fn(&Config, Shard::FactScanShard::Platform);
 
 	{
 		let Session =
@@ -82,7 +82,7 @@ fn Fn() {
 	}
 
 	// Block the Editor shard path with a directory so the migration fails.
-	let Blocked_Path = Shard::Path::Fn(&Config, Shard::Enum::Editor);
+	let Blocked_Path = Shard::Path::Fn(&Config, Shard::FactScanShard::Editor);
 
 	std::fs::create_dir_all(&Blocked_Path).expect("block editor shard path");
 
@@ -116,12 +116,12 @@ fn Fn() {
 	// created shard databases removed, blocked Editor path still blocked.
 	assert!(Legacy_Path.is_file());
 
-	assert!(Shard::Path::Fn(&Config, Shard::Enum::Platform).is_file());
+	assert!(Shard::Path::Fn(&Config, Shard::FactScanShard::Platform).is_file());
 
 	for Shard_Enum in [
-		Shard::Enum::Base,
-		Shard::Enum::Workbench,
-		Shard::Enum::Other,
+		Shard::FactScanShard::Base,
+		Shard::FactScanShard::Workbench,
+		Shard::FactScanShard::Other,
 	] {
 		assert!(
 			!Shard::Path::Fn(&Config, Shard_Enum).is_file(),

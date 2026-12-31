@@ -16,4 +16,4 @@ pub fn Fn(Source:&str) -> Result<Vec<Table>, String> {
 	Ok(All.into_iter().filter(|Each| Each.Local).collect())
 }
 
-use Lexical::Pipeline::Table::Struct as Table;
+use Lexical::Pipeline::Table::PipelineTable as Table;

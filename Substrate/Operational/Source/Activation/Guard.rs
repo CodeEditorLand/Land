@@ -23,7 +23,7 @@ pub mod Text;
 
 /// A condition that must allow activation.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct ActivationGuard {
 	/// The guard name.
 	pub Name:String,
 

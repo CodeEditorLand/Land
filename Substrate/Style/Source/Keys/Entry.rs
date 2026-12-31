@@ -11,7 +11,7 @@
 
 /// One `key: value` entry: its byte range in the source, its sort key, and
 /// any same-line trailing comment.
-pub struct Struct {
+pub struct KeysEntryRow {
 	/// The first byte of the entry, including any leading comment lines.
 	pub Start:usize,
 

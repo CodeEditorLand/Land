@@ -2,7 +2,7 @@
 
 /// Build the OXC array expression for one model array.
 pub(in crate::TypeScript::Machine) fn Fn<'a>(
-	Items:&[Model::Value::Enum],
+	Items:&[Model::Value::ModelValueEnum],
 
 	Allocator:&'a Allocator,
 ) -> Result<Expression<'a>, String> {

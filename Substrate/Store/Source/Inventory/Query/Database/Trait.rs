@@ -10,4 +10,4 @@
 
 /// The database every tracked query runs against.
 #[salsa::db]
-pub trait Trait: salsa::Database {}
+pub trait QueryDatabase: salsa::Database {}

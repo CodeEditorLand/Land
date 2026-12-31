@@ -1,7 +1,7 @@
 //! # LibraryStore::Build::Generation::Effect::Apply::Stage: the single write stage the interpreter drives
 
 /// The single write stage the interpreter drives.
-pub trait Trait {
+pub trait ApplyStageTrait {
 	/// Form and write `Bytes` at `At` under `Producer`; answer whether the
 	/// file changed.
 	///

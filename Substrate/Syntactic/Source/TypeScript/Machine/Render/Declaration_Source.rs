@@ -9,34 +9,34 @@
 /// `oxc_codegen`. A direct-AST builder is not used because OXC attaches
 /// comments to parser-assigned node IDs and the typed nodes carry no IDs.
 pub(in crate::TypeScript::Machine) fn Fn(
-	Declaration:&Model::Declare::Patch::Struct,
+	Declaration:&Model::Declare::Patch::DeclarePatch,
 ) -> Result<String, String> {
 	let mut Out = String::new();
 
-	if let Some(Doc) = &Declaration.Doc {
+	if let Some(Doc) = &Declaration.Body.Doc {
 		Out.push_str(Doc);
 
-		match Declaration.Kind {
-			Model::Declare::Kind::Enum::Interface => Out.push('\n'),
+		match Declaration.Body.Kind {
+			Model::Declare::Kind::DeclareKindEnum::Interface => Out.push('\n'),
 
 			_ => Out.push_str("\n\n"),
 		}
 	}
 
-	match Declaration.Kind {
-		Model::Declare::Kind::Enum::Const
-		| Model::Declare::Kind::Enum::Object
-		| Model::Declare::Kind::Enum::Array
-		| Model::Declare::Kind::Enum::Diagram => {
-			if Declaration.Export {
+	match Declaration.Body.Kind {
+		Model::Declare::Kind::DeclareKindEnum::Const
+		| Model::Declare::Kind::DeclareKindEnum::Object
+		| Model::Declare::Kind::DeclareKindEnum::Array
+		| Model::Declare::Kind::DeclareKindEnum::Diagram => {
+			if Declaration.Body.Export {
 				Out.push_str("export ");
 			}
 
 			Out.push_str("const ");
 
-			Out.push_str(&Declaration.Name);
+			Out.push_str(&Declaration.Body.Name);
 
-			if let Some(Type) = &Declaration.Type {
+			if let Some(Type) = &Declaration.Body.Type {
 				Out.push_str(": ");
 
 				Out.push_str(Type);
@@ -45,18 +45,18 @@ pub(in crate::TypeScript::Machine) fn Fn(
 			Out.push_str(" = 0;");
 		},
 
-		Model::Declare::Kind::Enum::TypeAlias => {
-			if Declaration.Export {
+		Model::Declare::Kind::DeclareKindEnum::TypeAlias => {
+			if Declaration.Body.Export {
 				Out.push_str("export ");
 			}
 
 			Out.push_str("type ");
 
-			Out.push_str(&Declaration.Name);
+			Out.push_str(&Declaration.Body.Name);
 
 			Out.push_str(" = ");
 
-			match &Declaration.Type {
+			match &Declaration.Body.Type {
 				Some(Type) => Out.push_str(Type),
 
 				None => Out.push_str("never"),
@@ -65,35 +65,35 @@ pub(in crate::TypeScript::Machine) fn Fn(
 			Out.push(';');
 		},
 
-		Model::Declare::Kind::Enum::Interface => {
-			if Declaration.Export {
+		Model::Declare::Kind::DeclareKindEnum::Interface => {
+			if Declaration.Body.Export {
 				Out.push_str("export ");
 			}
 
 			Out.push_str("interface ");
 
-			Out.push_str(&Declaration.Name);
+			Out.push_str(&Declaration.Body.Name);
 
 			Out.push_str(" {\n");
 
-			Out.push_str(&Declaration.Members.join("\n\n"));
+			Out.push_str(&Declaration.Body.Members.join("\n\n"));
 
 			Out.push_str("\n}");
 		},
 
-		Model::Declare::Kind::Enum::Declare => {
-			if Declaration.Export {
+		Model::Declare::Kind::DeclareKindEnum::Declare => {
+			if Declaration.Body.Export {
 				Out.push_str("export ");
 			}
 
 			Out.push_str("declare var ");
 
-			Out.push_str(&Declaration.Name);
+			Out.push_str(&Declaration.Body.Name);
 
 			Out.push_str(": ");
 
-			Out.push_str(Declaration.Type.as_deref().ok_or_else(|| {
-				format!("declare {} has no type", Declaration.Name)
+			Out.push_str(Declaration.Body.Type.as_deref().ok_or_else(|| {
+				format!("declare {} has no type", Declaration.Body.Name)
 			})?);
 
 			Out.push(';');
@@ -103,7 +103,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 			return Err(format!(
 				"TypeScript machine: declaration `{}` cannot be rendered as \
 				 {:?}",
-				Declaration.Name, Declaration.Kind
+				Declaration.Body.Name, Declaration.Body.Kind
 			));
 		},
 	}

@@ -2,7 +2,7 @@
 
 #[test]
 fn Fn() {
-	let ResolvedOptions = Options::Struct::Default();
+	let ResolvedOptions = Options::New::Fn();
 
 	let First = Transform::Apply::Preserve::Fn(
 		r#"fn f() { let X = 5; g(X); }"#,

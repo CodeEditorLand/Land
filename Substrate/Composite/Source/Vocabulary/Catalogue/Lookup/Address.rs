@@ -9,4 +9,4 @@ pub fn Fn(Division:Division, Operation:&str) -> Option<String> {
 	Some(format!("{}/{Operation}", Division.Name()))
 }
 
-use crate::Vocabulary::Catalogue::Division::Enum as Division;
+use crate::Vocabulary::Catalogue::Division::CatalogueDivision as Division;

@@ -11,4 +11,4 @@ impl Connection {
 	}
 }
 
-use super::Struct as Connection;
+use super::StructureConnection as Connection;

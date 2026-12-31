@@ -27,4 +27,4 @@ fn Fn() {
 	assert_eq!("2.4", Version::New(2, 4, None).Text());
 }
 
-use Composite::Vocabulary::Version::Version::Struct as Version;
+use Composite::Vocabulary::Version::Version::VersionVersion as Version;

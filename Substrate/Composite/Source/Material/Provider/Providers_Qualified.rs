@@ -16,4 +16,4 @@ pub fn Fn(Providers:&[Provider]) -> Result<(), String> {
 	Ok(())
 }
 
-use crate::Material::Provider::Provider::Struct as Provider;
+use crate::Material::Provider::Provider::ProviderProvider as Provider;

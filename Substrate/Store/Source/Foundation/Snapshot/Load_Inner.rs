@@ -1,6 +1,6 @@
 //! # LibraryStore::Foundation::Snapshot::Load_Inner
 
-pub(super) fn Fn(Store:&Path) -> Result<Type, String> {
+pub(super) fn Fn(Store:&Path) -> Result<FoundationSnapshotType, String> {
 	S!(Guard(
 		Store.is_file(),
 		format!(
@@ -17,22 +17,22 @@ pub(super) fn Fn(Store:&Path) -> Result<Type, String> {
 			Table::Contract::Service::Service::Const,
 		)?,
 		|Key, Bytes| {
-			S!(Spanned(serde_json::from_slice(Bytes), "service `{}`: {}", Key))
+			S!(Spanned(crate::Foundation::Family::Codec::Decode(Bytes), "service `{}`: {}", Key))
 		},
 	)?;
 
-	let Claims:Vec<Claim::Type> = Tabular::Storage::Row::Parse::Fn(
+	let Claims:Vec<Claim::WorkflowClaim> = Tabular::Storage::Row::Parse::Fn(
 		crate::Foundation::Family::Snapshot::Rows(
 			Store,
 			Table::Structure::Record::Claim::Const,
 		)?,
 		|Key, Bytes| {
-			serde_json::from_slice(Bytes)
+			crate::Foundation::Family::Codec::Decode(Bytes)
 				.map_err(|Problem| format!("claim `{}`: {Problem}", Key))
 		},
 	)?;
 
-	let Loaded = Type {
+	let Loaded = FoundationSnapshotType {
 		Artefacts:Ask::Row::Parse_Rows(
 			crate::Foundation::Family::Snapshot::Rows(
 				Store,

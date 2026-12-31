@@ -11,5 +11,5 @@ impl Atlas {
 	}
 }
 
-use super::Struct as Atlas;
-use crate::Foundation::Seal::Digest::Type as Digest;
+use super::AtlasAtlas as Atlas;
+use crate::Foundation::Seal::Digest::SealDigest as Digest;

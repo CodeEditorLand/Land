@@ -43,8 +43,8 @@ fn Fn() {
 	);
 
 	assert_eq!(
-		Flag_From_Path("Capability/Window_2"),
-		Ok(String::from("land_cap_window_2"))
+		Flag_From_Path("Capability/Window_2").expect("window_2 ability").Flag,
+		"land_cap_window_2"
 	);
 }
 

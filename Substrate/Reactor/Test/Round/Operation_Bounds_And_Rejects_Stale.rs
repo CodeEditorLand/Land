@@ -61,11 +61,11 @@ fn Try_Submit_Is_Overloaded_At_The_Bound_And_Submit_Waits() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.submitted, 2);
+		assert_eq!(snapshot.submitted.Value(), 2);
 
-		assert_eq!(snapshot.rejected, 1);
+		assert_eq!(snapshot.rejected.Value(), 1);
 
-		assert_eq!(snapshot.active, 2);
+		assert_eq!(snapshot.active.Value(), 2);
 
 		assert_eq!(operations.in_flight(), 2);
 
@@ -82,9 +82,9 @@ fn Try_Submit_Is_Overloaded_At_The_Bound_And_Submit_Waits() {
 		// future.
 		tokio::time::sleep(Duration::from_millis(20)).await;
 
-		assert_eq!(operations.metrics().submitted, 2);
+		assert_eq!(operations.metrics().submitted.Value(), 2);
 
-		assert_eq!(operations.metrics().rejected, 1);
+		assert_eq!(operations.metrics().rejected.Value(), 1);
 
 		assert_eq!(operations.in_flight(), 2);
 
@@ -126,15 +126,15 @@ fn Try_Submit_Is_Overloaded_At_The_Bound_And_Submit_Waits() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.submitted, 3);
+		assert_eq!(snapshot.submitted.Value(), 3);
 
-		assert_eq!(snapshot.rejected, 1);
+		assert_eq!(snapshot.rejected.Value(), 1);
 
-		assert_eq!(snapshot.cancelled, 2);
+		assert_eq!(snapshot.cancelled.Value(), 2);
 
-		assert_eq!(snapshot.completed, 1);
+		assert_eq!(snapshot.completed.Value(), 1);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
 		drop(operations);
 
@@ -182,11 +182,11 @@ fn Stale_Completion_Is_Ignored_After_Slot_Reuse() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.stale_completions, 1);
+		assert_eq!(snapshot.stale_completions.Value(), 1);
 
-		assert_eq!(snapshot.completed, 0);
+		assert_eq!(snapshot.completed.Value(), 0);
 
-		assert_eq!(snapshot.active, 1);
+		assert_eq!(snapshot.active.Value(), 1);
 
 		assert_eq!(operations.in_flight(), 1);
 
@@ -211,13 +211,13 @@ fn Stale_Completion_Is_Ignored_After_Slot_Reuse() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.stale_completions, 2);
+		assert_eq!(snapshot.stale_completions.Value(), 2);
 
-		assert_eq!(snapshot.completed, 1);
+		assert_eq!(snapshot.completed.Value(), 1);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
-		assert_eq!(snapshot.submitted, 2);
+		assert_eq!(snapshot.submitted.Value(), 2);
 
 		assert!(events.try_recv().is_err());
 
@@ -267,13 +267,13 @@ fn External_Completion_Wins_And_Drops_Running_Future() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.completed, 1);
+		assert_eq!(snapshot.completed.Value(), 1);
 
-		assert_eq!(snapshot.stale_completions, 1);
+		assert_eq!(snapshot.stale_completions.Value(), 1);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
-		assert_eq!(snapshot.submitted, 1);
+		assert_eq!(snapshot.submitted.Value(), 1);
 
 		assert!(events.try_recv().is_err());
 

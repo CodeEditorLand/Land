@@ -8,8 +8,8 @@
 pub fn Fn(
 	Source:&str,
 
-	Options:&Options::Struct,
-) -> Result::Type<(Option<String>, usize)> {
+	Options:&Options::ContractOptionsRow,
+) -> Result::ContractResultType<(Option<String>, usize)> {
 	let mut Working = Source.to_owned();
 
 	let mut Inlined = 0usize;

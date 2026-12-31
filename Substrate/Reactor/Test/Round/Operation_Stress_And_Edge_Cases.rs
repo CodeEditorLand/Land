@@ -60,17 +60,17 @@ fn Panicking_Future_Is_Settled_And_Releases_Slot_And_Permit() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.submitted, 1);
+		assert_eq!(snapshot.submitted.Value(), 1);
 
-		assert_eq!(snapshot.cancelled, 1);
+		assert_eq!(snapshot.cancelled.Value(), 1);
 
-		assert_eq!(snapshot.completed, 0);
+		assert_eq!(snapshot.completed.Value(), 0);
 
-		assert_eq!(snapshot.failed, 0);
+		assert_eq!(snapshot.failed.Value(), 0);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
-		assert_eq!(snapshot.stale_completions, 0);
+		assert_eq!(snapshot.stale_completions.Value(), 0);
 
 		// The only permit is reclaimed: another operation is admitted.
 		let after = tokio::time::timeout(
@@ -87,7 +87,7 @@ fn Panicking_Future_Is_Settled_And_Releases_Slot_And_Permit() {
 
 		assert_eq!(next(&mut events).await, (after_key, Outcome::Completed(9)));
 
-		assert_eq!(operations.metrics().active, 0);
+		assert_eq!(operations.metrics().active.Value(), 0);
 
 		assert_eq!(operations.in_flight(), 0);
 
@@ -123,13 +123,13 @@ fn Panicking_Factory_Is_Settled_Without_Leaking_A_Slot() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.submitted, 1);
+		assert_eq!(snapshot.submitted.Value(), 1);
 
-		assert_eq!(snapshot.cancelled, 1);
+		assert_eq!(snapshot.cancelled.Value(), 1);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
-		assert_eq!(snapshot.retries, 0);
+		assert_eq!(snapshot.retries.Value(), 0);
 
 		let after = tokio::time::timeout(
 			Duration::from_secs(5),
@@ -145,7 +145,7 @@ fn Panicking_Factory_Is_Settled_Without_Leaking_A_Slot() {
 
 		assert_eq!(next(&mut events).await, (after_key, Outcome::Completed(4)));
 
-		assert_eq!(operations.metrics().active, 0);
+		assert_eq!(operations.metrics().active.Value(), 0);
 
 		drop(operations);
 
@@ -181,11 +181,11 @@ fn Zero_Timeout_Never_Polls_Future() {
 
 		assert!(!polled.load(Ordering::SeqCst));
 
-		assert_eq!(operations.metrics().timed_out, 1);
+		assert_eq!(operations.metrics().timed_out.Value(), 1);
 
-		assert_eq!(operations.metrics().cancelled, 0);
+		assert_eq!(operations.metrics().cancelled.Value(), 0);
 
-		assert_eq!(operations.metrics().active, 0);
+		assert_eq!(operations.metrics().active.Value(), 0);
 
 		drop(operations);
 
@@ -230,13 +230,13 @@ fn Cancellation_Signalled_Before_Zero_Timeout_Settles_Cancelled() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.submitted, 1);
+		assert_eq!(snapshot.submitted.Value(), 1);
 
-		assert_eq!(snapshot.cancelled, 1);
+		assert_eq!(snapshot.cancelled.Value(), 1);
 
-		assert_eq!(snapshot.timed_out, 0);
+		assert_eq!(snapshot.timed_out.Value(), 0);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
 		assert_eq!(operations.in_flight(), 0);
 
@@ -278,7 +278,7 @@ fn Huge_Backoff_Is_Interruptible_By_Cancellation() {
 
 			let key = handle.key();
 
-			eventually(|| operations.metrics().retries == 1).await;
+			eventually(|| operations.metrics().retries.Value() == 1).await;
 
 			assert_eq!(attempts.load(Ordering::Relaxed), 1);
 
@@ -294,13 +294,13 @@ fn Huge_Backoff_Is_Interruptible_By_Cancellation() {
 
 			let snapshot = operations.metrics();
 
-			assert_eq!(snapshot.timed_out, 0);
+			assert_eq!(snapshot.timed_out.Value(), 0);
 
-			assert_eq!(snapshot.failed, 0);
+			assert_eq!(snapshot.failed.Value(), 0);
 
-			assert_eq!(snapshot.active, 0);
+			assert_eq!(snapshot.active.Value(), 0);
 
-			assert_eq!(snapshot.stale_completions, 0);
+			assert_eq!(snapshot.stale_completions.Value(), 0);
 
 			let after = tokio::time::timeout(
 				Duration::from_secs(5),
@@ -399,21 +399,21 @@ fn Concurrent_Submits_Respect_Permit_Bound_And_Settle_Once() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.submitted, u64::from(TOTAL));
+		assert_eq!(snapshot.submitted.Value(), u64::from(TOTAL));
 
-		assert_eq!(snapshot.completed, u64::from(TOTAL));
+		assert_eq!(snapshot.completed.Value(), u64::from(TOTAL));
 
-		assert_eq!(snapshot.failed, 0);
+		assert_eq!(snapshot.failed.Value(), 0);
 
-		assert_eq!(snapshot.cancelled, 0);
+		assert_eq!(snapshot.cancelled.Value(), 0);
 
-		assert_eq!(snapshot.timed_out, 0);
+		assert_eq!(snapshot.timed_out.Value(), 0);
 
-		assert_eq!(snapshot.rejected, 0);
+		assert_eq!(snapshot.rejected.Value(), 0);
 
-		assert_eq!(snapshot.stale_completions, 0);
+		assert_eq!(snapshot.stale_completions.Value(), 0);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
 		assert_eq!(operations.in_flight(), 0);
 
@@ -534,19 +534,19 @@ fn Racing_Cancel_And_Complete_Settle_Each_Operation_Exactly_Once() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.submitted, u64::from(TOTAL));
+		assert_eq!(snapshot.submitted.Value(), u64::from(TOTAL));
 
-		assert_eq!(snapshot.completed + snapshot.cancelled, u64::from(TOTAL));
+		assert_eq!(snapshot.completed.Value() + snapshot.cancelled.Value(), u64::from(TOTAL));
 
-		assert_eq!(snapshot.failed, 0);
+		assert_eq!(snapshot.failed.Value(), 0);
 
-		assert_eq!(snapshot.degraded, 0);
+		assert_eq!(snapshot.degraded.Value(), 0);
 
-		assert_eq!(snapshot.timed_out, 0);
+		assert_eq!(snapshot.timed_out.Value(), 0);
 
-		assert_eq!(snapshot.stale_completions, cancelled_wins);
+		assert_eq!(snapshot.stale_completions.Value(), cancelled_wins);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
 		assert_eq!(operations.in_flight(), 0);
 
@@ -589,11 +589,11 @@ fn Overload_Refusals_Do_Not_Start_Futures_Or_Leak_Permits() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.rejected, 64);
+		assert_eq!(snapshot.rejected.Value(), 64);
 
-		assert_eq!(snapshot.submitted, 1);
+		assert_eq!(snapshot.submitted.Value(), 1);
 
-		assert_eq!(snapshot.active, 1);
+		assert_eq!(snapshot.active.Value(), 1);
 
 		assert_eq!(operations.in_flight(), 1);
 
@@ -621,11 +621,11 @@ fn Overload_Refusals_Do_Not_Start_Futures_Or_Leak_Permits() {
 
 		let final_snapshot = operations.metrics();
 
-		assert_eq!(final_snapshot.rejected, 64);
+		assert_eq!(final_snapshot.rejected.Value(), 64);
 
-		assert_eq!(final_snapshot.submitted, 2);
+		assert_eq!(final_snapshot.submitted.Value(), 2);
 
-		assert_eq!(final_snapshot.active, 0);
+		assert_eq!(final_snapshot.active.Value(), 0);
 
 		drop(operations);
 

@@ -1,6 +1,6 @@
 //! # Syntactic::TypeScript::Model::Declare::Kind::Text: Text
 
-impl super::Enum {
+impl super::DeclareKindEnum {
 	/// The canonical spelling used in collision messages.
 	pub fn Text(&self) -> &'static str {
 		match self {
@@ -27,4 +27,4 @@ impl super::Enum {
 	}
 }
 
-use crate::TypeScript::Model::Declare::Kind::Enum as Kind;
+use crate::TypeScript::Model::Declare::Kind::DeclareKindEnum as Kind;

@@ -15,7 +15,7 @@
 //!   declaration through the `const fn` constructor.
 
 #[test]
-fn set_form_adds_contains_removes_and_clears() {
+fn Add_Contain_Remove_And_Clear_In_Set_Form() {
 	let Scope:SessionScope<String> = SessionScope::New();
 
 	assert_eq!(Scope.Generation(), 0);
@@ -48,7 +48,7 @@ fn set_form_adds_contains_removes_and_clears() {
 }
 
 #[test]
-fn map_form_inserts_gets_removes_and_orders_entries() {
+fn Insert_Get_Remove_And_Order_Entries_In_Map_Form() {
 	let Scope:SessionScope<String, u64> = SessionScope::New();
 
 	assert_eq!(Scope.Insert("terminal.b".to_string(), 2), None);
@@ -80,7 +80,7 @@ fn map_form_inserts_gets_removes_and_orders_entries() {
 }
 
 #[test]
-fn clear_on_empty_scope_still_advances_generation() {
+fn Advance_Generation_On_Clear_Of_Empty_Scope() {
 	let Scope:SessionScope<String> = SessionScope::New();
 
 	assert_eq!(Scope.Clear(), 0);
@@ -93,7 +93,7 @@ fn clear_on_empty_scope_still_advances_generation() {
 }
 
 #[test]
-fn stale_generation_is_refused_without_mutating() {
+fn Refuse_Stale_Generation_Without_Mutation() {
 	let Scope:SessionScope<String, u64> = SessionScope::New();
 
 	let First = Scope.Generation();
@@ -169,7 +169,7 @@ fn stale_generation_is_refused_without_mutating() {
 }
 
 #[test]
-fn two_restarts_leave_no_stale_handles_providers_or_terminals() {
+fn Leave_No_Stale_Handles_Providers_Or_Terminals_After_Two_Restarts() {
 	let Terminals:SessionScope<String, u64> = SessionScope::New();
 
 	let Providers:SessionScope<u32> = SessionScope::New();
@@ -292,7 +292,7 @@ fn two_restarts_leave_no_stale_handles_providers_or_terminals() {
 }
 
 #[test]
-fn concurrent_inserts_and_clears_stay_consistent() {
+fn Keep_Concurrent_Inserts_And_Clears_Consistent() {
 	let Scope:SessionScope<String> = SessionScope::New();
 
 	let Handles:Vec<_> = (0..8)
@@ -325,7 +325,7 @@ fn concurrent_inserts_and_clears_stay_consistent() {
 static Process_Wide:SessionScope<String> = SessionScope::New();
 
 #[test]
-fn static_declaration_uses_const_constructor() {
+fn Use_Const_Constructor_For_Static_Declaration() {
 	assert!(Process_Wide.Add("static.entry".to_string()));
 
 	assert!(Process_Wide.Contains(&"static.entry".to_string()));
@@ -334,3 +334,19 @@ fn static_declaration_uses_const_constructor() {
 }
 
 use super::{SessionScope, Stale_Generation};
+
+/// Contract law rows: replace-by-key ownership, absence after removal and the
+/// closed status family.
+#[test]
+fn Emit_Held_Law_Rows_For_Map_Ownership_And_Absence() {
+	let Scope:SessionScope<String, u32> = SessionScope::New();
+
+	let mut Rows = Carrier::Contract_Law_Rows();
+
+	Rows.push(Carrier::Verify_Replace_By_Key("key", 1u32, 2u32, |Key, Value| { let _ = Scope.Insert(Key.to_string(), Value); }, |Key| Scope.Get(&Key.to_string()), || Scope.Len(), "session scope replaces a key without growing"));
+
+	Rows.push(Carrier::Verify_Absence({ let _ = Scope.Remove(&String::from("key")); Scope.Get(&String::from("key")) }, "removed session key is absent"));
+
+	assert!(Carrier::Assert_Held_Laws(&Rows).Validate().is_ok());
+}
+

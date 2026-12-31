@@ -10,4 +10,4 @@ pub fn Fn(Table:&Table) -> Vec<(u16, String)> {
 	Table.Shape.iter().map(|Each| (Each.ID, Each.Name.clone())).collect()
 }
 
-use Lexical::Pipeline::Table::Struct as Table;
+use Lexical::Pipeline::Table::PipelineTable as Table;

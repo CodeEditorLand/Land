@@ -9,15 +9,15 @@
 //!
 //! - Refuses idle+allowed and ready+blocked combinations.
 
-impl super::Struct {
+impl super::ActivationActivation {
 	/// Check that the activation names its cue and guard.
 	pub fn Check(&self) -> Result<(), String> {
 		self.Cue.Check()?;
 
 		self.Guard.Check()?;
 
-		if self.State == super::super::State::Enum::Idle
-			&& self.Reason == super::super::Reason::Enum::Allowed
+		if self.State == super::super::State::ActivationStateEnum::Idle
+			&& self.Reason == super::super::Reason::ActivationReason::Allowed
 		{
 			return Err(format!(
 				"activation `{}` is idle but claims to be allowed",
@@ -25,8 +25,8 @@ impl super::Struct {
 			));
 		}
 
-		if self.State == super::super::State::Enum::Ready
-			&& self.Reason == super::super::Reason::Enum::Blocked
+		if self.State == super::super::State::ActivationStateEnum::Ready
+			&& self.Reason == super::super::Reason::ActivationReason::Blocked
 		{
 			return Err(format!(
 				"activation `{}` is ready but claims to be blocked",

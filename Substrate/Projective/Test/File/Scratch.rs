@@ -18,7 +18,7 @@ pub mod New;
 #[path = "Scratch/Path.rs"]
 pub mod Path;
 
-pub(super) struct Struct {
+pub(super) struct FileScratch {
 	pub(super) Root:PathBuf,
 }
 

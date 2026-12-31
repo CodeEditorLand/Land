@@ -9,16 +9,16 @@
 //!
 //! - Does not validate the combination; callers call `Check`.
 
-impl super::Struct {
+impl super::ActivationActivation {
 	/// Build an activation from its four parts.
 	pub fn New_With(
-		Cue:super::super::Cue::Struct,
+		Cue:super::super::Cue::ActivationCue,
 
-		Guard:super::super::Guard::Struct,
+		Guard:super::super::Guard::ActivationGuard,
 
-		State:super::super::State::Enum,
+		State:super::super::State::ActivationStateEnum,
 
-		Reason:super::super::Reason::Enum,
+		Reason:super::super::Reason::ActivationReason,
 	) -> Self {
 		Self { Cue, Guard, Reason, State }
 	}

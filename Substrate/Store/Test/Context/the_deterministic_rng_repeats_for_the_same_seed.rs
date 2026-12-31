@@ -11,9 +11,9 @@ fn Fn() {
 
 	assert_ne!(Context::Random_At::Fn(42, 0), Context::Random_At::Fn(42, 1));
 
-	let mut Ctx = Context::Type::Struct::Anonymous();
+	let mut Ctx = Context::Type::Anonymous::Fn();
 
-	Ctx.Seed = 7;
+	Ctx.Body.Seed = 7;
 
 	let First = Context::With::Fn(Ctx.clone(), || Ok(Context::Random::Fn()))
 		.expect("draw");

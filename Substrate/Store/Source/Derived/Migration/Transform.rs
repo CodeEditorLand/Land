@@ -12,7 +12,7 @@
 //!   `Derived::Migration::Apply`).
 
 /// Apply a validated step chain to one row.
-pub fn Fn(Row:&mut Row::Type, Steps:&[Step::Type]) -> Result<(), String> {
+pub fn Fn(Row:&mut Row::DerivedRowType, Steps:&[Step::MigrationStepType]) -> Result<(), String> {
 	for Step in Steps {
 		if Step.Kind != Row.Kind {
 			return Err(format!(

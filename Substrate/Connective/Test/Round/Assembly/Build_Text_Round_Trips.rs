@@ -2,7 +2,7 @@
 
 #[test]
 fn Fn() {
-	let mut Build = Compositional::Build::Build::Struct::New();
+	let mut Build = Compositional::Build::Build::BuildBuild::New();
 
 	Build
 		.Watch("Cargo.toml")
@@ -13,7 +13,7 @@ fn Fn() {
 	let Text = Build.Text();
 
 	let Parsed =
-		Compositional::Build::Build::Struct::Parse(&Text).expect("parse");
+		Compositional::Build::Build::BuildBuild::Parse(&Text).expect("parse");
 
 	assert_eq!(Parsed.Text(), Text);
 
@@ -21,7 +21,7 @@ fn Fn() {
 
 	assert!(Parsed.Validate().is_ok());
 
-	let mut Exact = Compositional::Build::Build::Struct::New();
+	let mut Exact = Compositional::Build::Build::BuildBuild::New();
 
 	Exact.Watch_Exact("Cargo.toml").Watch_Exact("Cargo.toml");
 
@@ -30,17 +30,17 @@ fn Fn() {
 
 use Compositional::Graph::{
 	Structure::{
-		Attribute::Struct as Attribute,
-		Cell::Struct as Cell,
-		Connection::Struct as Connection,
-		Connective::Struct as Connective_Type,
-		Port::Struct as Port,
+		Attribute::StructureAttribute as Attribute,
+		Cell::StructureCell as Cell,
+		Connection::StructureConnection as Connection,
+		Connective::StructureConnective as Connective_Type,
+		Port::StructurePort as Port,
 	},
 	Vocabulary::{
-		Edge::Enum as Edge,
-		Node::Enum as Node,
-		Port_Direction::Enum as Port_Direction,
-		Port_Kind::Enum as Port_Kind,
+		Edge::VocabularyEdge as Edge,
+		Node::VocabularyNode as Node,
+		Port_Direction::VocabularyPort_Direction as Port_Direction,
+		Port_Kind::VocabularyPort_Kind as Port_Kind,
 	},
 };
 use Operational::Activation::{

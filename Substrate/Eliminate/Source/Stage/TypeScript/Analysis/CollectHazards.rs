@@ -3,7 +3,7 @@
 /// Collect every write target and every binding declaration in the program.
 pub(in crate::Stage::TypeScript) fn Fn(
 	Semantic:&Semantic<'_>,
-) -> Hazards::Struct {
+) -> Hazards::AnalysisHazards {
 	let Scoping = Semantic.scoping();
 
 	let Nodes = Semantic.nodes();
@@ -53,7 +53,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 		}
 	}
 
-	Hazards::Struct { Writes, Bindings, Refs }
+	Hazards::AnalysisHazards { Writes, Bindings, Refs }
 }
 
 use Syntactic::TypeScript::Oxc::{GetSpan, Semantic::Semantic, Span};

@@ -343,3 +343,19 @@ fn Entries_Are_Ordered_And_Filtered_By_Family_Owner() {
 
 	assert!(!Ledger.Contains("webview", "missing"));
 }
+
+/// Contract law rows: replace-by-key ownership, absence of unknown objects and
+/// the closed status family.
+#[test]
+fn Emit_Held_Law_Rows_For_Ownership_Replace_And_Absence() {
+	let Ledger:Registry<u32> = Registry::New();
+
+	let mut Rows = Carrier::Contract_Law_Rows();
+
+	Rows.push(Carrier::Verify_Replace_By_Key("status-item/entry-1", 1u32, 2u32, |Key, Value| { let (Family, ID) = Key.split_once('/').expect("family/id"); Ledger.Upsert(Family, ID, Owner_Of("extension:one"), Value).expect("upsert"); }, |Key| { let (Family, ID) = Key.split_once('/').expect("family/id"); Ledger.Get(Family, ID).map(|Each| Each.Value) }, || Ledger.Len(), "object registry replaces a key without growing"));
+
+	Rows.push(Carrier::Verify_Absence(Ledger.Get("status-item", "missing").map(|Each| Each.Value), "unknown object is absent"));
+
+	assert!(Carrier::Assert_Held_Laws(&Rows).Validate().is_ok());
+}
+

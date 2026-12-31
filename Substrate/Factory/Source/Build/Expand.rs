@@ -17,8 +17,8 @@ pub fn Fn(
 	Out_Directory:&str,
 
 	Roots:&[&str],
-) -> Result<Tree::Summary::Struct, String> {
-	super::WithProvider::Fn(Authored_Dir, Out_Directory, Roots, &Empty::Struct)
+) -> Result<Tree::Summary::TreeSummaryRow, String> {
+	super::WithProvider::Fn(Authored_Dir, Out_Directory, Roots, &Empty::ProviderEmpty)
 }
 
 use crate::{

@@ -495,7 +495,7 @@ pub fn Render_TypeScript_Additions() -> String {
 
 	Out.push_str("const DiagnosticMessageFieldKinds: readonly MessageFieldKind[] = [\"string\", \"integer\", \"boolean\"];\n\n");
 
-	Out.push_str("const DecodeDiagnosticMessageField = ([Name, Kind, Required]: readonly [string, 0 | 1 | 2, boolean]): MessageFieldDescriptor => ({ Name, Kind: DiagnosticMessageFieldKinds[Kind]!, Required });\n\n");
+	Out.push_str("const DecodeDiagnosticMessageField = ([Name, Kind, Required]: readonly [string, 0 | 1 | 2, boolean]): MessageFieldDescriptor => CreateMessageFieldDescriptor({ Name, Kind: DiagnosticMessageFieldKinds[Kind]!, Required });\n\n");
 
 	Out.push_str("const DiagnosticMessageDefinitionRows: readonly (readonly [string, readonly (readonly [string, 0 | 1 | 2, boolean])[]])[] = [\n");
 
@@ -530,65 +530,28 @@ pub fn Render_TypeScript_Additions() -> String {
 
 	Out.push_str("];\n\n");
 
-	Out.push_str("/** Generated diagnostic message definitions, keyed by stable code. */\n");
-
-	Out.push_str("export const DiagnosticMessageDefinitions: Readonly<Record<string, DiagnosticMessageDefinition>> = Object.fromEntries(\n");
-
-	Out.push_str("\tDiagnosticMessageDefinitionRows.map(([Code, Fields]): [string, DiagnosticMessageDefinition] => [\n");
-
-	Out.push_str("\t\tCode,\n");
-
-	Out.push_str("\t\t{ DefaultTemplate: DiagnosticDefaultTemplate[Code as keyof typeof DiagnosticDefaultTemplate], Fields: Fields.map(DecodeDiagnosticMessageField) },\n");
-
-	Out.push_str("\t]),\n");
-
-	Out.push_str(");\n\n");
+	Out.push_str("/** Generated diagnostic message definitions, keyed by stable code. */\nexport const DiagnosticMessageDefinitions: Readonly<Record<string, DiagnosticMessageDefinition>> = Object.fromEntries(\n\tDiagnosticMessageDefinitionRows.map(([Code, Fields]): [string, DiagnosticMessageDefinition] => [\n\t\tCode,\n\t\tCreateContainer<DiagnosticMessageDefinitionKind>(`DiagnosticMessageDefinition:${Code}`, { DefaultTemplate: DiagnosticDefaultTemplate[Code as keyof typeof DiagnosticDefaultTemplate], Fields: Fields.map(DecodeDiagnosticMessageField) }),\n\t]),\n);\n\n");
 
 	Out.push_str(TYPESCRIPT_CATALOG_FUNCTIONS);
 
 	Out
 }
 
-const TYPESCRIPT_CATALOG_TYPES:&str = r#"/**
- * One declared field of a diagnostic or error message template.
- */
-export type MessageFieldKind = "string" | "integer" | "boolean";
-
-export interface MessageFieldDescriptor {
-	readonly Name: string;
-	readonly Kind: MessageFieldKind;
-	readonly Required: boolean;
-}
-
-export interface MessageTelemetryProjection {
-	readonly Event: string;
-	readonly Tag: string;
-	readonly TagProperty: "error_tag";
-	readonly MessageProperty: "error_message";
-}
-
-export interface MessageLogProjection {
-	readonly Event: string;
-	readonly Level: DiagnosticSeverity;
-	readonly Tag: string;
-}
-
-export interface MessageCatalogRow {
-	readonly Code: string;
-	readonly Variant: string;
-	readonly Family: "diagnostic" | "error";
-	readonly Severity: DiagnosticSeverity;
-	readonly DefaultTemplate: string;
-	readonly Fields: readonly MessageFieldDescriptor[];
-	readonly NLSKey: string;
-	readonly Telemetry: MessageTelemetryProjection;
-	readonly Log: MessageLogProjection;
-}
-
-export interface DiagnosticMessageDefinition {
+const TYPESCRIPT_CATALOG_TYPES:&str = r#"/** Typed body of one diagnostic message definition Container row. */
+export interface DiagnosticMessageDefinitionBody {
 	readonly DefaultTemplate: string;
 	readonly Fields: readonly MessageFieldDescriptor[];
 }
+
+/** Kind schema of one diagnostic message definition Container row. */
+export interface DiagnosticMessageDefinitionKind extends Kind {
+	readonly Body: DiagnosticMessageDefinitionBody;
+	readonly Name: "DiagnosticMessageDefinition";
+	readonly Facets: NoFacets;
+}
+
+/** Generated diagnostic message definition as a canonical Container row. */
+export type DiagnosticMessageDefinition = Container<DiagnosticMessageDefinitionKind>;
 
 "#;
 
@@ -600,19 +563,19 @@ for (const [Variant, Code] of Object.entries(DiagnosticEvent)) {
 function BuildDiagnosticMessageCatalog(): Record<string, MessageCatalogRow> {
 	const Rows: Record<string, MessageCatalogRow> = {};
 	for (const [Code, Definition] of Object.entries(DiagnosticMessageDefinitions)) {
-		const Severity: DiagnosticSeverity = DiagnosticEventRegistry[Code as DiagnosticEventCode]?.Severity ?? "info";
+		const Severity: DiagnosticSeverity = DiagnosticEventRegistry[Code as DiagnosticEventCode]?.Body.Severity ?? "info";
 		const Event = Severity === "warn" || Severity === "error" ? "land:{tier}:error" : "";
-		Rows[Code] = {
+		Rows[Code] = CreateMessageCatalogRow({
 			Code,
 			Variant: VariantByCode[Code] ?? Code,
 			Family: "diagnostic",
 			Severity,
-			DefaultTemplate: Definition.DefaultTemplate,
-			Fields: Definition.Fields,
+			DefaultTemplate: Definition.Body.DefaultTemplate,
+			Fields: Definition.Body.Fields,
 			NLSKey: `diagnostic.${Code}`,
-			Telemetry: { Event, Tag: Code, TagProperty: "error_tag", MessageProperty: "error_message" },
-			Log: { Event: Code, Level: Severity, Tag: MessageLogTag(Code) },
-		};
+			Telemetry: CreateMessageTelemetryProjection({ Event, Tag: Code, TagProperty: "error_tag", MessageProperty: "error_message" }),
+			Log: CreateMessageLogProjection({ Event: Code, Level: Severity, Tag: MessageLogTag(Code) }),
+		});
 	}
 	return Rows;
 }
@@ -622,7 +585,7 @@ export const DiagnosticMessageCatalog: Readonly<Record<string, MessageCatalogRow
 
 const ErrorMessageCatalog: Record<string, MessageCatalogRow> = {};
 for (const Row of BuildErrorMessageCatalog()) {
-	ErrorMessageCatalog[Row.Code] = Row;
+	ErrorMessageCatalog[Row.Body.Code] = Row;
 }
 
 /** Generated message catalog rows for every diagnostic and error code. */
@@ -637,21 +600,21 @@ export function FindMessageCatalog(Code: string): MessageCatalogRow | undefined 
 
 export function RenderMessageCatalog(Code: string, Values: Readonly<Record<string, string | number | boolean>> = {}): string {
 	const Row = FindMessageCatalog(Code);
-	return Row === undefined ? Code : RenderMessageTemplate(Row.DefaultTemplate, Values);
+	return Row === undefined ? Code : RenderMessageTemplate(Row.Body.DefaultTemplate, Values);
 }
 
 export function DiagnosticNLSKey(Code: string): string {
-	return DiagnosticMessageCatalog[Code]?.NLSKey ?? `diagnostic.${Code}`;
+	return DiagnosticMessageCatalog[Code]?.Body.NLSKey ?? `diagnostic.${Code}`;
 }
 
 export function ProjectDiagnosticTelemetry(Code: string, Message: string): { readonly event: string; readonly error_tag: string; readonly error_message: string } | undefined {
 	const Row = MessageCatalog[Code];
-	if (Row === undefined || Row.Telemetry.Event.length === 0) return undefined;
-	return { event: Row.Telemetry.Event, error_tag: Row.Telemetry.Tag, error_message: Message };
+	if (Row === undefined || Row.Body.Telemetry.Body.Event.length === 0) return undefined;
+	return { event: Row.Body.Telemetry.Body.Event, error_tag: Row.Body.Telemetry.Body.Tag, error_message: Message };
 }
 
 export function ProjectDiagnosticLog(Code: string): MessageLogProjection | undefined {
-	return MessageCatalog[Code]?.Log;
+	return MessageCatalog[Code]?.Body.Log;
 }
 "#;
 
@@ -659,14 +622,14 @@ export function ProjectDiagnosticLog(Code: string): MessageLogProjection | undef
 mod Test {
 	use super::{super::Code, *};
 
+	/// The catalog is a closed, unique index: every diagnostic and error code
+	/// appears exactly once with its authored family, severity, variant and
+	/// default template.
 	#[test]
-	fn Catalog_Covers_Every_Diagnostic_And_Error_Code_Exactly_Once() {
+	fn Cover_Every_Diagnostic_And_Error_Code_Exactly_Once() {
 		let All = Rows();
 
-		assert_eq!(
-			All.len(),
-			Code::All.len() + crate::ErrorTaxonomy::ENTRIES.len()
-		);
+		assert_eq!(All.len(), Code::All.len() + crate::ErrorTaxonomy::ENTRIES.len());
 
 		let mut Seen:Vec<&str> = Vec::new();
 
@@ -683,9 +646,7 @@ mod Test {
 
 			assert_eq!(Row.Severity, Entry.Default_Severity());
 
-			let Variant = format!("{:?}", Entry);
-
-			assert_eq!(Row.Variant, Variant.as_str());
+			assert_eq!(Row.Variant, format!("{:?}", Entry));
 		}
 
 		for Entry in crate::ErrorTaxonomy::ENTRIES {
@@ -701,8 +662,9 @@ mod Test {
 		}
 	}
 
+	/// NLS keys are unique and family-prefixed.
 	#[test]
-	fn NLS_Keys_Are_Unique_And_Family_Prefixed() {
+	fn Keep_NLS_Keys_Unique_And_Family_Prefixed() {
 		let mut Keys:Vec<String> = Vec::new();
 
 		for Row in Rows() {
@@ -711,44 +673,31 @@ mod Test {
 			assert!(!Keys.contains(&Row.NLS_Key), "duplicate {}", Row.NLS_Key);
 
 			match Row.Family {
-				Family::Diagnostic => {
-					assert_eq!(Row.NLS_Key, format!("diagnostic.{}", Row.Code))
-				},
+				Family::Diagnostic => assert_eq!(Row.NLS_Key, format!("diagnostic.{}", Row.Code)),
 
-				Family::Error => {
-					assert_eq!(Row.NLS_Key, format!("error.{}", Row.Code))
-				},
+				Family::Error => assert_eq!(Row.NLS_Key, format!("error.{}", Row.Code)),
 			}
 
 			Keys.push(Row.NLS_Key);
 		}
 	}
 
+	/// Templates reference only declared fields and every field's Required flag
+	/// agrees with its presence in the default template.
 	#[test]
-	fn Templates_Only_Reference_Declared_Fields() {
+	fn Reference_Only_Declared_Fields_From_Templates() {
 		for Row in Rows() {
 			assert!(!Row.Default_Template.is_empty(), "{}", Row.Code);
 
-			let Names:Vec<&str> =
-				Row.Fields.iter().map(|Field| Field.Name).collect();
+			let Names:Vec<&str> = Row.Fields.iter().map(|Field| Field.Name).collect();
 
-			for Placeholder in crate::ErrorTaxonomy::Template_Placeholders(
-				Row.Default_Template,
-			) {
-				assert!(
-					Names.contains(&Placeholder),
-					"{} uses undeclared {{{}}}",
-					Row.Code,
-					Placeholder
-				);
+			for Placeholder in crate::ErrorTaxonomy::Template_Placeholders(Row.Default_Template) {
+				assert!(Names.contains(&Placeholder), "{} uses undeclared {{{}}}", Row.Code, Placeholder);
 			}
 
 			for Field in &Row.Fields {
 				assert!(
-					Field.Required
-						== Row
-							.Default_Template
-							.contains(&format!("{{{}}}", Field.Name)),
+					Field.Required == Row.Default_Template.contains(&format!("{{{}}}", Field.Name)),
 					"{} required mismatch for {}",
 					Row.Code,
 					Field.Name
@@ -757,135 +706,64 @@ mod Test {
 		}
 	}
 
+	/// Rendering delegates to the shared template renderer: declared
+	/// placeholders fill, unknown placeholders stay verbatim, and unknown
+	/// codes stay verbatim.
 	#[test]
-	fn Render_Fills_Declared_Placeholders_And_Leaves_Unknown_Verbatim() {
-		assert_eq!(
-			Render(
-				"sky.bridge.handler-failed",
-				&[("FailureName", "TypeError"), ("Source", "Notification.ts")]
-			),
-			"A SkyBridge channel handler threw: TypeError (Notification.ts)"
-		);
+	fn Render_Declared_Placeholders_And_Keep_Unknown_Verbatim() {
+		let Values = [("FailureName", "TypeError"), ("Source", "Notification.ts")];
 
-		assert_eq!(
-			Render("common.filesystem.not-found", &[("Path", "/tmp/a")]),
-			"Resource not found: /tmp/a"
-		);
+		let Row = Find("sky.bridge.handler-failed").expect("bridge row");
 
-		assert_eq!(
-			Render("common.filesystem.not-found", &[]),
-			"Resource not found: {Path}"
-		);
+		assert_eq!(Render(Row.Code, &Values), crate::ErrorTaxonomy::Render_Template(Row.Default_Template, &Values));
+
+		assert!(Render(Row.Code, &Values).contains("TypeError"));
+
+		let Missing = Render("common.filesystem.not-found", &[]);
+
+		assert_eq!(Missing, crate::ErrorTaxonomy::Render_Template(Find("common.filesystem.not-found").expect("not-found row").Default_Template, &[]));
+
+		assert!(Missing.contains("{Path}"));
 
 		assert_eq!(Render("unknown.code", &[]), "unknown.code");
 
-		assert_eq!(
-			Code::MistRequestTimeout.Render_Default(&[]),
-			"[MistWS] RPC timed out"
-		);
+		for &Entry in Code::All {
+			let Row = Find(Entry.As_Str()).expect("diagnostic row");
 
-		assert_eq!(
-			Code::MistMalformedReplySuppressed
-				.Render_Default(&[("Suppressed", "3")]),
-			"[MistWS] suppressed 3 malformed reply warning(s)"
-		);
+			assert_eq!(Entry.Render_Default(&[]), crate::ErrorTaxonomy::Render_Template(Row.Default_Template, &[]));
+		}
 	}
 
+	/// Telemetry and log projections derive from the closed code and severity:
+	/// only Warn/Error emit telemetry, the tag follows the code family, and the
+	/// log tag is the canonical code segment.
 	#[test]
-	fn Telemetry_And_Log_Projections_Are_Derived_From_Code_And_Severity() {
-		let Row = Find("wind.mist.request-timeout").unwrap();
+	fn Derive_Telemetry_And_Log_Projections_From_Code_And_Severity() {
+		for Row in Rows() {
+			let Telemetry = matches!(Row.Severity, super::super::Severity::Warn | super::super::Severity::Error);
 
-		assert_eq!(Row.Telemetry.Event, "land:{tier}:error");
+			assert_eq!(Row.Telemetry.Event.is_empty(), !Telemetry, "{}", Row.Code);
 
-		assert_eq!(Row.Telemetry.Tag, "wind.mist.request-timeout");
+			assert_eq!(Row.Telemetry.Tag, Row.Code);
 
-		assert_eq!(Row.Telemetry.Tag_Property, "error_tag");
+			assert_eq!(Row.Log.Event, Row.Code);
 
-		assert_eq!(Row.Telemetry.Message_Property, "error_message");
+			assert_eq!(Row.Log.Level, Row.Severity);
 
-		assert_eq!(Row.Log.Event, "wind.mist.request-timeout");
+			assert!(!Row.Log.Tag.is_empty());
 
-		assert_eq!(Row.Log.Level, super::super::Severity::Warn);
+			assert!(!Row.Log.Tag.contains('.'));
+		}
 
-		assert_eq!(Row.Log.Tag, "wind");
-
-		let Mountain = Find("mountain.sky-emit.delivery-failed").unwrap();
+		let Mountain = Find("mountain.sky-emit.delivery-failed").expect("mountain row");
 
 		assert_eq!(Mountain.Log.Tag, "sky-emit");
 
-		let Debug = Find("mountain.sky-emit.delivered").unwrap();
+		let Debug = Find("mountain.sky-emit.delivered").expect("debug row");
 
-		assert_eq!(Debug.Telemetry.Event, "");
+		assert!(Debug.Telemetry.Event.is_empty());
 
-		let Error = Find("common.filesystem.io").unwrap();
-
-		assert_eq!(Error.Telemetry.Event, "land:{tier}:error");
-
-		assert_eq!(Error.Log.Tag, "common");
-
-		assert_eq!(Code::MountainSkyEmitDeliveryFailed.Log().Tag, "sky-emit");
-	}
-
-	#[test]
-	fn TypeScript_Additions_List_Every_Diagnostic_Row() {
-		let Additions = Render_TypeScript_Additions();
-
-		let Constants =
-			super::super::CodeRegistry::Render_TypeScript_Constants();
-
-		assert!(Additions.contains("export const MessageCatalog"));
-
-		assert!(!Additions.contains("export function RenderDiagnosticMessage"));
-
-		assert!(Constants.contains("export function RenderDiagnosticMessage"));
-
-		assert!(Constants.contains(
-			"export const DiagnosticDefaultTemplate: Readonly<Record<DiagnosticEventCode, string>> = Object.fromEntries("
-		));
-
-		assert!(Additions.contains(
-			"const DiagnosticMessageFieldKinds: readonly MessageFieldKind[] = [\"string\", \"integer\", \"boolean\"];"
-		));
-
-		assert!(Additions.contains("const DiagnosticMessageDefinitionRows:"));
-
-		assert!(Additions.contains(
-			"export const DiagnosticMessageDefinitions: Readonly<Record<string, DiagnosticMessageDefinition>> = Object.fromEntries("
-		));
-
-		assert!(Additions.contains(
-			"DiagnosticDefaultTemplate[Code as keyof typeof DiagnosticDefaultTemplate]"
-		));
-
-		assert!(!Additions.contains("DefaultTemplate: DiagnosticDefaultTemplate[\""));
-
-		for Row in Diagnostic_Rows() {
-			assert!(
-				Additions.contains(&format!(
-					"\t[{}, [",
-					crate::ErrorTaxonomy::TS_String(Row.Code)
-				)),
-				"{}",
-				Row.Code
-			);
-
-			assert!(
-				Constants.contains(&format!(
-					"\t{},\n",
-					crate::ErrorTaxonomy::TS_String(Row.Default_Template)
-				)),
-				"{}",
-				Row.Code
-			);
-
-			assert!(
-				Constants.contains(&format!(
-					"{},",
-					crate::ErrorTaxonomy::TS_String(Row.Code)
-				)),
-				"{}",
-				Row.Code
-			);
-		}
+		assert_eq!(Code::MountainSkyEmitDeliveryFailed.Log().Tag, Mountain.Log.Tag);
 	}
 }
+

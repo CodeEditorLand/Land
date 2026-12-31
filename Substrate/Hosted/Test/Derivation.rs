@@ -719,7 +719,7 @@ fn manager_entries(
 ) -> Vec<Hosted::Cache::Entry::Entry> {
 	Hosted::Cache::Manager::Manager::New(
 		Cache,
-		Hosted::Cache::Policy::Struct::Persistent(),
+		Hosted::Cache::Policy::CachePolicyRow::Persistent(),
 	)
 	.Entries()
 	.into_iter()

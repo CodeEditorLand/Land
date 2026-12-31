@@ -8,7 +8,7 @@
 //!
 //! - Three outcomes only.
 
-impl super::Enum {
+impl super::ActivationOutcomeEnum {
 	/// Every outcome.
 	pub fn All() -> [Self; 3] { [Self::Completed, Self::Refused, Self::Failed] }
 }

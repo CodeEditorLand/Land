@@ -13,7 +13,7 @@
 /// The compiler's release and commit, as `rustc -vV` reports them.
 pub(super) fn Fn(
 	Program:&str,
-) -> super::super::super::Error::Result::Type<String> {
+) -> super::super::super::Error::Result::ErrorResultType<String> {
 	let Specification =
 		Hosted::Process::Specification::New(Program).With_Arguments(["-vV"]);
 
@@ -21,7 +21,7 @@ pub(super) fn Fn(
 
 	let Outcome = Hosted::Process::Run::Block(&Specification, &Cancel)
 		.map_err(|Each| {
-			super::super::super::Error::Enum::Command(format!(
+			super::super::super::Error::IdentityErrorEnum::Command(format!(
 				"{Program} -vV: {Each}"
 			))
 		})?;
@@ -48,7 +48,7 @@ pub(super) fn Fn(
 
 	match Release.is_empty() {
 		true => {
-			Err(super::super::super::Error::Enum::Command(format!(
+			Err(super::super::super::Error::IdentityErrorEnum::Command(format!(
 				"{Program} -vV named no release"
 			)))
 		},

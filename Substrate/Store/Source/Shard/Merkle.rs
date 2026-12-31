@@ -60,7 +60,7 @@ fn Node(Scope:&str, Children:&[String]) -> String {
 /// The `(member, digest)` pairs of one shard, in member order.
 pub fn Members(
 	Store:&Path,
-	Shard:super::Enum::Enum,
+	Shard:super::Enum::StoreShardEnum,
 ) -> Result<Vec<(String, String)>, String> {
 	super::Digest::Members(Store, Shard)
 }
@@ -78,7 +78,7 @@ pub fn Root_From_Members(Members:&[(String, String)]) -> String {
 }
 
 /// Merkle root over the sorted member leaves of one shard.
-pub fn Root(Store:&Path, Shard:super::Enum::Enum) -> Result<String, String> {
+pub fn Root(Store:&Path, Shard:super::Enum::StoreShardEnum) -> Result<String, String> {
 	let Members = Members(Store, Shard)?;
 
 	Ok(Root_From_Members(&Members))

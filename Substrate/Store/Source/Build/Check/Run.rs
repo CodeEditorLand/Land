@@ -174,7 +174,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 use std::path::Path;
 
 use super::{
-	Diagnostic::Struct as Diagnostic,
+	Diagnostic::CheckDiagnostic as Diagnostic,
 	Read_Diagnostics::Fn as Read_Diagnostics,
 	Write_Diagnostics::Fn as Write_Diagnostics,
 };

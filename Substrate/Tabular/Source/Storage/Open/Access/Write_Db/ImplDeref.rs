@@ -1,6 +1,6 @@
 //! # Tabular::Storage::Open::Access::Write_Db::ImplDeref: ImplDeref
 
-impl Deref for super::Struct {
+impl Deref for super::AccessWrite_Db {
 	type Target = Database;
 
 	fn deref(&self) -> &Database { &self.Inner }
@@ -14,4 +14,4 @@ use std::{
 
 use redb::{Builder, ConcurrencyMode, Database, ReadOnlyDatabase};
 
-use crate::Storage::Open::Access::Write_Db::Struct as Write_Db;
+use crate::Storage::Open::Access::Write_Db::AccessWrite_Db as Write_Db;

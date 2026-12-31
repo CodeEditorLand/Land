@@ -4,7 +4,7 @@
 pub(in crate::TypeScript::Machine) fn Fn<'a>(
 	Decl:&mut VariableDeclaration<'a>,
 
-	Declaration:&Model::Declare::Patch::Struct,
+	Declaration:&Model::Declare::Patch::DeclarePatch,
 
 	Allocator:&'a Allocator,
 ) -> Result<bool, String> {
@@ -13,24 +13,24 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 			continue;
 		};
 
-		if ID.to_string() != Declaration.Name {
+		if ID.to_string() != Declaration.Body.Name {
 			continue;
 		}
 
-		match Declaration.Kind {
-			Model::Declare::Kind::Enum::Const
-			| Model::Declare::Kind::Enum::Object
-			| Model::Declare::Kind::Enum::Array
-			| Model::Declare::Kind::Enum::Diagram => {
-				First.init = Some(Build(&Declaration.Value, Allocator)?);
+		match Declaration.Body.Kind {
+			Model::Declare::Kind::DeclareKindEnum::Const
+			| Model::Declare::Kind::DeclareKindEnum::Object
+			| Model::Declare::Kind::DeclareKindEnum::Array
+			| Model::Declare::Kind::DeclareKindEnum::Diagram => {
+				First.init = Some(Build(&Declaration.Body.Value, Allocator)?);
 			},
 
-			Model::Declare::Kind::Enum::Declare => {},
+			Model::Declare::Kind::DeclareKindEnum::Declare => {},
 
 			_ => {
 				return Err(format!(
 					"TypeScript machine: declaration `{}` is not a variable",
-					Declaration.Name
+					Declaration.Body.Name
 				));
 			},
 		}

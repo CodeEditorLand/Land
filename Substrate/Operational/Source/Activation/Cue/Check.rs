@@ -9,7 +9,7 @@
 //!
 //! - Refuses an empty name, a colon, or a tab/newline/carriage return.
 
-impl super::Struct {
+impl super::ActivationCue {
 	/// Check that the cue is named without key delimiters.
 	pub fn Check(&self) -> Result<(), String> {
 		if self.Name.is_empty() {

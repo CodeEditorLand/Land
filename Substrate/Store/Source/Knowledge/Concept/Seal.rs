@@ -1,16 +1,15 @@
 //! # LibraryStore::Knowledge::Concept::Seal
 
 /// Seal the concept set into a `Freeze` row (`Variant = Build`,
-/// `Kind = Concept`, `Target = concepts`, `Key = Set`, `Value` = the JSON
-/// string of `Set_Digest`) so a `Lock` covers the concepts with the rest of
-/// the variant's freezes.
+/// `Kind = Concept`, `Target = concepts`, `Key = Set`, `Value` = the canonical
+/// set digest) so a `Lock` covers the concepts with the rest of the
+/// variant's freezes.
 pub fn Fn(
 	Store:&std::path::Path,
 ) -> Result<crate::Build::Freeze::Type, String> {
 	let Rows = Read(Store)?;
 
-	let Value = serde_json::to_string(&Set_Digest::Fn(&Rows))
-		.unwrap_or_else(|_| "\"\"".to_string());
+	let Value = Set_Digest::Fn(&Rows);
 
 	let mut Row = crate::Build::Freeze::Type {
 		Derivation:String::from("Concept::Seal"),

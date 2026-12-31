@@ -14,14 +14,14 @@
 /// is not a delimiter row.
 pub(in crate::Markdown::Table::Format) fn Fn(
 	Line:&str,
-) -> Option<Vec<crate::Markdown::Table::Align::Enum>> {
+) -> Option<Vec<crate::Markdown::Table::Align::TableAlign>> {
 	let Found = super::Cells::Fn(Line)?;
 
 	if Found.is_empty() {
 		return None;
 	}
 
-	let mut Out:Vec<crate::Markdown::Table::Align::Enum> = Vec::new();
+	let mut Out:Vec<crate::Markdown::Table::Align::TableAlign> = Vec::new();
 
 	for Each in &Found {
 		let Mark = Each.as_str();
@@ -37,13 +37,13 @@ pub(in crate::Markdown::Table::Format) fn Fn(
 		}
 
 		Out.push(match (Left, Right) {
-			(true, true) => crate::Markdown::Table::Align::Enum::Center,
+			(true, true) => crate::Markdown::Table::Align::TableAlign::Center,
 
-			(true, false) => crate::Markdown::Table::Align::Enum::Left,
+			(true, false) => crate::Markdown::Table::Align::TableAlign::Left,
 
-			(false, true) => crate::Markdown::Table::Align::Enum::Right,
+			(false, true) => crate::Markdown::Table::Align::TableAlign::Right,
 
-			(false, false) => crate::Markdown::Table::Align::Enum::Plain,
+			(false, false) => crate::Markdown::Table::Align::TableAlign::Plain,
 		});
 	}
 

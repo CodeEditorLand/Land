@@ -69,7 +69,7 @@ use crate::Support::{
 	CompileSupport::{
 		AssertEliminatesAndCompiles::Fn as assert_eliminates_and_compiles,
 		AssertUnchangedAndCompiles::Fn as assert_unchanged_and_compiles,
-		ScratchDir::Struct as ScratchDir,
+		ScratchDir::ScratchDirectory as ScratchDir,
 	},
 	TransformSupport::{
 		AssertEliminates::Fn as assert_eliminates,

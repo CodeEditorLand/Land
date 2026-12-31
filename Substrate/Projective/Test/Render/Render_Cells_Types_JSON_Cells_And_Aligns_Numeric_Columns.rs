@@ -9,16 +9,16 @@ fn Fn() {
 		&["JSON", "Text", "Empty", "Score"],
 		&[
 			vec![
-				Cell::Code(String::from("[\"a b\"]")),
-				Cell::Auto(String::from("two words")),
-				Cell::Auto(String::new()),
-				Cell::Auto(String::from("7")),
+				Cell::New(String::from("[\"a b\"]"), true),
+				Cell::New(String::from("two words"), false),
+				Cell::New(String::new(), false),
+				Cell::New(String::from("7"), false),
 			],
 			vec![
-				Cell::Code(String::from("{\"k\": 1}")),
-				Cell::Auto(String::from("identifier")),
-				Cell::Auto(String::from("   ")),
-				Cell::Auto(String::from("-")),
+				Cell::New(String::from("{\"k\": 1}"), true),
+				Cell::New(String::from("identifier"), false),
+				Cell::New(String::from("   "), false),
+				Cell::New(String::from("-"), false),
 			],
 		],
 	);
@@ -63,19 +63,19 @@ use std::path::Path;
 use Projective::{
 	File::Digest_Of::Fn as Digest_Of,
 	Render::{
-		Cell::Enum as Cell,
+		Cell::Struct as Cell,
 		Cell_Of::Fn as Cell_Of,
-		Column::Struct as Column,
+		Column::RenderColumn as Column,
 		Family::Fn as Family,
-		Plan::Struct as Plan,
+		Plan::RenderPlanRow as Plan,
 		Render::Fn as Render,
 		Render_Cells::Fn as Render_Cells,
 		Table::Fn as Table,
 	},
 };
 use Tabular::Record::Descriptor::{
-	Key_Mode::Enum as Key_Mode,
-	Struct as Descriptor,
+	Key_Mode::DescriptorKey_Mode as Key_Mode,
+	RecordDescriptor as Descriptor,
 };
 
 use crate::Support::{

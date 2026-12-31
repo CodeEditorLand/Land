@@ -8,10 +8,10 @@ pub fn Fn(Knowledge:&Path) -> Result<(), String> {
 
 	let Claims = Store::Workflow::Claim::Read::Fn(Knowledge, "Mountain")?;
 
-	let Needs:Vec<Store::Runtime::Poll::Need::Struct> = Claims
+	let Needs:Vec<Store::Runtime::Poll::Need::PollNeed> = Claims
 		.iter()
 		.map(|Each| {
-			Store::Runtime::Poll::Need::Struct {
+			Store::Runtime::Poll::Need::PollNeed {
 				From:Each.From.as_str(),
 
 				Kind:Each.Kind.as_str(),

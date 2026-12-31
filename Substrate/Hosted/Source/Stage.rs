@@ -414,6 +414,19 @@ pub struct Record {
 	pub Success:bool,
 }
 
+/// Carrier subject Kind for one stage telemetry record row.
+Carrier::Define_Container_Kind!(StageRecordKind, "StageRecord", Record);
+/// Canonical Container row carrying one stage telemetry record as its Body.
+pub type StageRecordContainer = Carrier::Container<StageRecordKind>;
+/// Canonical Item-role alias for one stage telemetry Container row.
+pub type StageRecordNotice = Carrier::Notice<StageRecordKind>;
+impl Record {
+	/// Wraps this stage telemetry record in one canonical Container row.
+	pub fn Into_Container(&self, NoticeID:impl Into<String>) -> StageRecordContainer {
+		StageRecordContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}
+
 impl Record {
 	/// Join a measurement with the caller's stage identity and outcome detail.
 	pub fn From(
@@ -887,7 +900,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Measure_Returns_Value_And_Non_Negative_Wall() {
+	fn Measure_Returns_Value_And_Monotonic_Wall() {
 		let (Value, Measured) = Measure(|| 42usize);
 
 		assert_eq!(Value, 42);
@@ -896,7 +909,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Measure_Child_Adds_Child_Cpu_And_Prefers_Child_Peak() {
+	fn Measure_Child_Adds_Child_CPU_And_Prefers_Child_Peak() {
 		let Child = crate::Platform::Process::Usage::Usage {
 			CPU_Millis:Some(7),
 
@@ -921,7 +934,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Digest_Rows_Is_Order_Independent_And_Sensitive_To_Bytes() {
+	fn Digest_Rows_Are_Order_Independent_And_Sensitive_To_Bytes() {
 		let Left = crate::Certificate::DigestRow::From_Bytes(
 			"a.txt", "File", b"alpha",
 		);
@@ -979,6 +992,14 @@ mod Test {
 
 		assert_eq!(Emitted.Why_Rebuilt, Why_Rebuilt::Input_Changed);
 
+		let Row = Emitted.Into_Container("stage/test");
+
+		assert_eq!(Row.NoticeID, "stage/test");
+
+		assert_eq!(Row.Body, Emitted);
+
+		assert!(Row.Validate().is_ok());
+
 		let Captured = Take_Captured();
 
 		assert_eq!(Captured, vec![Emitted.clone()]);
@@ -987,11 +1008,13 @@ mod Test {
 
 		let JSON = Render_JSON(&Emitted);
 
-		assert!(JSON.contains("\"Stage\":\"Test.Stage\""));
+		let Parsed:serde_json::Value = serde_json::from_str(&JSON).expect("stage JSON parses");
 
-		assert!(JSON.contains("\"Cache\":\"miss\""));
+		assert_eq!(Parsed["Stage"].as_str(), Some(Emitted.Stage.as_str()));
 
-		assert!(JSON.contains("\"Why_Rebuilt\":\"input-changed\""));
+		assert_eq!(Parsed["Cache"].as_str(), Some(Emitted.Cache.As_Str()));
+
+		assert_eq!(Parsed["Why_Rebuilt"].as_str(), Some(Emitted.Why_Rebuilt.As_Str()));
 
 		Set_Sink(None);
 
@@ -999,7 +1022,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Derivation_Maps_Shared_Cache_Outcome() {
+	fn Map_Shared_Cache_Outcome_To_Stage_Status() {
 		assert_eq!(
 			Derivation(crate::Derivation::Cache::Computed, true),
 			(Cache_Status::Miss, Why_Rebuilt::Output_Changed)
@@ -1014,6 +1037,25 @@ mod Test {
 			Derivation(crate::Derivation::Cache::Persistent, true),
 			(Cache_Status::Hit, Why_Rebuilt::Output_Changed)
 		);
+	}
+
+	/// Contract law rows: digest-row order independence, stage row identity
+	/// presence and closed status family.
+	#[test]
+	fn Emit_Held_Law_Rows_For_Stage_Row_And_Digest_Round_Trip() {
+		let Left = crate::Certificate::DigestRow::From_Bytes("a.txt", "File", b"alpha");
+
+		let Right = crate::Certificate::DigestRow::From_Bytes("b.txt", "File", b"beta");
+
+		let Row = Record::From("Test.Stage", "Test.Owner", Measured::default(), Detail::default()).Into_Container("stage/law");
+
+		let mut Rows = Carrier::Contract_Law_Rows();
+
+		Rows.push(Carrier::Verify_Round_Trip(Digest_Rows(&[Left.clone(), Right.clone()]), Digest_Rows(&[Right, Left]), "digest rows are order independent"));
+
+		Rows.push(Carrier::Verify_Present(Some(Row.NoticeID.clone()), String::from("stage/law"), "stage row keeps its canonical identity"));
+
+		assert!(Carrier::Assert_Held_Laws(&Rows).Validate().is_ok());
 	}
 }
 

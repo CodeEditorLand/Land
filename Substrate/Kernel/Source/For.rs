@@ -29,7 +29,7 @@ pub mod New;
 
 /// A recursor bound to the fact it eliminates.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct<Recursor, Fact> {
+pub struct KernelFor<Recursor, Fact> {
 	/// The recursor that eliminates the fact.
 	pub Recursor:Recursor,
 

@@ -23,7 +23,7 @@
 
 /// Thresholds for one compaction scheduling decision.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub struct Struct {
+pub struct CompactPolicy {
 	/// Minimum estimated bytes reclaimable before compaction is worth its
 	/// rewrite.
 	pub Minimum_Reclaimable_Bytes:u64,
@@ -37,8 +37,8 @@ pub struct Struct {
 }
 
 /// The default scheduler thresholds.
-pub fn Default() -> Struct {
-	Struct {
+pub fn Default() -> CompactPolicy {
+	CompactPolicy {
 		Minimum_Reclaimable_Bytes:1024 * 1024,
 
 		Minimum_Free_Basis_Points:1_000,

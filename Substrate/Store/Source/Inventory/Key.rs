@@ -86,39 +86,41 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 	// read-only store tables; read them concurrently on the shared Hosted Rayon
 	// pool (wasm sequential) and fold in family order below; Out is sorted by
 	// key afterwards.
-	let Families:Vec<Tabular::Record::Descriptor::Struct> =
+	let Families:Vec<Tabular::Record::Descriptor::RecordDescriptor> =
 		crate::Foundation::Family::All::Fn()
 			.into_iter()
-			.filter(|Family| Family.Visibility != "Internal")
+			.filter(|Family| Family.Visibility() != "Internal")
 			.collect();
 
-	let Read_Family = |Family:&Tabular::Record::Descriptor::Struct| -> Vec<Type> {
-		match Family.Key_Mode {
-			Tabular::Record::Descriptor::Key_Mode::Enum::None => Vec::new(),
+	let Read_Family = |Family:&Tabular::Record::Descriptor::RecordDescriptor| -> Vec<Type> {
+		let Name = Family.Name();
 
-			Tabular::Record::Descriptor::Key_Mode::Enum::Summary => {
-				let IDs = S!((Family.IDs)(Store) |> Default);
+		match Family.Key_Mode() {
+			Tabular::Record::Descriptor::Key_Mode::DescriptorKey_Mode::None => Vec::new(),
+
+			Tabular::Record::Descriptor::Key_Mode::DescriptorKey_Mode::Summary => {
+				let IDs = S!((Family.Hooks.IDs)(Store) |> Default);
 
 				let Digest = Projective::File::Digest_Of::Fn(&IDs.join("\n"));
 
 				vec![Type {
-					Family:Family.Name.to_string(),
+					Family:Name.clone(),
 
 					ID:format!("{}@{}", IDs.len(), &Digest[..12]),
 
-					Source:Family.Name.to_string(),
+					Source:Name,
 				}]
 			},
 
-			Tabular::Record::Descriptor::Key_Mode::Enum::Full => {
-				S!((Family.IDs)(Store) |> Default)
+			Tabular::Record::Descriptor::Key_Mode::DescriptorKey_Mode::Full => {
+				S!((Family.Hooks.IDs)(Store) |> Default)
 					.into_iter()
 					.map(|ID| Type {
-						Family:Family.Name.to_string(),
+						Family:Name.clone(),
 
 						ID,
 
-						Source:Family.Name.to_string(),
+						Source:Name.clone(),
 					})
 					.collect()
 			},

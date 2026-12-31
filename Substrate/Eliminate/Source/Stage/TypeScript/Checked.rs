@@ -13,10 +13,10 @@ pub fn Fn(
 
 	FilePath:&str,
 
-	Options:&Options::Struct,
+	Options:&Options::ContractOptionsRow,
 
-	Validate:crate::Stage::TypeScript::Validator::Type,
-) -> crate::Contract::Result::Type<(Option<String>, usize)> {
+	Validate:crate::Stage::TypeScript::Validator::TypeScriptValidator,
+) -> crate::Contract::Result::ContractResultType<(Option<String>, usize)> {
 	super::Support::Entry::Run::Fn(Source, FilePath, Options, Some(Validate))
 }
 

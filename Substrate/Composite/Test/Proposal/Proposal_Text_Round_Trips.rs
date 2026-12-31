@@ -17,12 +17,12 @@ fn Fn() {
 
 use Composite::{
 	Structure::{
-		Atlas::Node::Struct as Node,
-		Proposal::Proposal::Struct as Proposal,
+		Atlas::Node::AtlasNode as Node,
+		Proposal::Proposal::ProposalProposal as Proposal,
 	},
 	Vocabulary::{
-		Dialect::Dialect::Struct as Dialect,
-		Export::Export::Struct as Export,
+		Dialect::Dialect::DialectDialect as Dialect,
+		Export::Export::ExportExport as Export,
 	},
 };
 

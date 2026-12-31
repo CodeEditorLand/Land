@@ -77,7 +77,7 @@ use super::{
 	Key::{Key, Valid_Identifier},
 	Lease,
 	Lock,
-	Policy::{Retention, Struct as Policy},
+	Policy::{Retention, CachePolicyRow as Policy},
 	Stats::{Counters, Snapshot},
 	Sweep_Temps,
 };

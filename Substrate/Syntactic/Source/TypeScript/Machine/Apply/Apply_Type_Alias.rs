@@ -4,14 +4,14 @@
 pub(in crate::TypeScript::Machine) fn Fn<'a>(
 	Decl:&mut TSTypeAliasDeclaration<'a>,
 
-	Declaration:&Model::Declare::Patch::Struct,
+	Declaration:&Model::Declare::Patch::DeclarePatch,
 
 	Allocator:&'a Allocator,
 ) -> Result<(), String> {
-	Decl.type_annotation = match &Declaration.Type {
+	Decl.type_annotation = match &Declaration.Body.Type {
 		Some(Type) => Parse_Type(Type, Allocator)?,
 
-		None => Build_Type_Value(&Declaration.Value, Allocator)?,
+		None => Build_Type_Value(&Declaration.Body.Value, Allocator)?,
 	};
 
 	Ok(())

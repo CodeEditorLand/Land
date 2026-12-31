@@ -4,21 +4,23 @@
 pub(in crate::TypeScript::Machine) fn Fn(
 	Program:&Program<'_>,
 
-	Model:&mut Model::Source::Struct,
+	Model:&mut Model::Source::ModelSourceRow,
 
 	Source:&str,
 ) {
 	for Each in &Program.body {
 		match Each {
 			Statement::ImportDeclaration(One) => {
-				Model.Imports.push(Model::Declare::Import::Struct {
-					From:One
-						.source
-						.value
-						.as_str()
-						.unwrap_or_default()
-						.to_string(),
-				});
+				Model.Body.Imports.push(Model::Declare::Import::New(
+					Model::Declare::Import::Body {
+						From:One
+							.source
+							.value
+							.as_str()
+							.unwrap_or_default()
+							.to_string(),
+					},
+				));
 			},
 
 			Statement::ExportDeclaration(One) => {

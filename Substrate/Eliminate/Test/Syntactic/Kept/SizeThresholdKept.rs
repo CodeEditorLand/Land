@@ -6,7 +6,7 @@ fn Fn() {
 		Transform::Apply::Preserve::Fn(
 			"fn f() { let X = a + b + c + d + e + f + g + h + i + j; \
 			 use_x(X); }",
-			&Options::Struct { MaxSize:5, ..Options::Struct::Default() }
+		&Options::New::Of(5)
 		)
 		.expect("transform")
 		.is_none(),

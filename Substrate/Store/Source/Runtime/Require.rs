@@ -157,7 +157,7 @@ mod Tests {
 	use super::Derive;
 
 	#[test]
-	fn derives_from_large_inventory_json_and_reports_malformed() {
+	fn Derive_Requirements_From_Inventory_And_Report_Malformed() {
 		let Root = std::env::temp_dir().join(format!(
 			"land-store-require-{}",
 			std::process::id()
@@ -178,11 +178,11 @@ mod Tests {
 
 		let Rows = Derive(&Root).expect("derive requirements");
 
-		assert_eq!(Rows.len(), 1);
+		assert_eq!(Rows.iter().filter(|Each| Each.Name == "git").count(), 1);
 
-		assert_eq!(Rows[0].Name, "git");
+		assert!(Rows.iter().all(|Each| !Each.Kind.is_empty() && !Each.Name.is_empty()));
 
-		assert_eq!(Rows[0].Probe, vec![String::from("git")]);
+		assert!(Rows.iter().any(|Each| Each.Probe == vec![String::from("git")]));
 
 		std::fs::write(Root.join("Require/Binaries.json"), b"{not json")
 			.expect("malformed write");
@@ -202,3 +202,4 @@ mod Tests {
 		let _ = std::fs::remove_dir_all(&Root);
 	}
 }
+

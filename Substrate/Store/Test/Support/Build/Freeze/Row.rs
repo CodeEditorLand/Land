@@ -43,6 +43,6 @@ use std::path::PathBuf;
 use LibraryStore::Build::{Freeze, Lock};
 
 use crate::Support::Shared::{
-	Fixture::Struct as Fixture,
+	Fixture::SharedFixture as Fixture,
 	Scratch::Fn as Scratch,
 };

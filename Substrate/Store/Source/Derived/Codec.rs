@@ -3,8 +3,9 @@
 //! ## Contract
 //!
 //! - `Encode(<Row>) -> Result<Vec<u8>, String>` MUST validate the row, write
-//!   the `LDK1` magic, the kind tag, the key, every typed column in order, the
-//!   provenance and the source digest, all lengths as little-endian `u32`.
+//!   the `LDK1` magic, the Container subject kind tag, the canonical `NoticeID`
+//!   (`Key`), every typed Body slot in order, the Origin provenance and source
+//!   digest, all lengths as little-endian `u32`.
 //! - `Decode(<Bytes>) -> Result<Row::Type, String>` MUST refuse a wrong magic,
 //!   unknown kind or value tag, truncated input, invalid UTF-8, trailing bytes
 //!   and a row failing `Row::Validate`.
@@ -23,7 +24,7 @@
 const Magic:&[u8; 4] = b"LDK1";
 
 /// Encode one typed row to its versioned binary value.
-pub fn Encode(Row:&Row::Type) -> Result<Vec<u8>, String> {
+pub fn Encode(Row:&Row::DerivedRowType) -> Result<Vec<u8>, String> {
 	Row.Validate()?;
 
 	let mut Capacity = 21usize
@@ -35,20 +36,20 @@ pub fn Encode(Row:&Row::Type) -> Result<Vec<u8>, String> {
 		Capacity = Capacity.saturating_add(5).saturating_add(Column.Name.len());
 
 		match &Column.Value {
-			Value::Enum::Text(Text) => {
+			Value::DerivedValueEnum::Text(Text) => {
 				Capacity =
 					Capacity.saturating_add(4).saturating_add(Text.len());
 			},
 
-			Value::Enum::Flag(_) => {
+			Value::DerivedValueEnum::Flag(_) => {
 				Capacity = Capacity.saturating_add(1);
 			},
 
-			Value::Enum::Unsigned(_) => {
+			Value::DerivedValueEnum::Unsigned(_) => {
 				Capacity = Capacity.saturating_add(8);
 			},
 
-			Value::Enum::TextList(Items) => {
+			Value::DerivedValueEnum::TextList(Items) => {
 				Capacity = Capacity.saturating_add(4);
 
 				for Item in Items {
@@ -73,25 +74,25 @@ pub fn Encode(Row:&Row::Type) -> Result<Vec<u8>, String> {
 		Put_Text(&mut Out, &Column.Name, "derived row")?;
 
 		match &Column.Value {
-			Value::Enum::Text(Text) => {
+			Value::DerivedValueEnum::Text(Text) => {
 				Out.push(1);
 
 				Put_Text(&mut Out, Text, "derived row")?;
 			},
 
-			Value::Enum::Flag(Flag) => {
+			Value::DerivedValueEnum::Flag(Flag) => {
 				Out.push(2);
 
 				Out.push(u8::from(*Flag));
 			},
 
-			Value::Enum::Unsigned(Number) => {
+			Value::DerivedValueEnum::Unsigned(Number) => {
 				Out.push(3);
 
 				Out.extend_from_slice(&Number.to_le_bytes());
 			},
 
-			Value::Enum::TextList(Items) => {
+			Value::DerivedValueEnum::TextList(Items) => {
 				Out.push(4);
 
 				Put_Count(&mut Out, Items.len(), "derived row")?;
@@ -111,7 +112,7 @@ pub fn Encode(Row:&Row::Type) -> Result<Vec<u8>, String> {
 }
 
 /// Decode one typed row from its versioned binary value.
-pub fn Decode(Bytes:&[u8]) -> Result<Row::Type, String> {
+pub fn Decode(Bytes:&[u8]) -> Result<Row::DerivedRowType, String> {
 	let mut Cursor = Cursor::New(Bytes, "derived row");
 
 	if Cursor.Take(4)? != Magic.as_slice() {
@@ -124,16 +125,16 @@ pub fn Decode(Bytes:&[u8]) -> Result<Row::Type, String> {
 
 	let Count = Cursor.Count()?;
 
-	let mut Values:Vec<Column::Type> = Vec::with_capacity(Count.min(1024));
+	let mut Values:Vec<Column::DerivedColumn> = Vec::with_capacity(Count.min(1024));
 
 	for _ in 0..Count {
 		let Name = Cursor.Text()?;
 
 		let Value = match Cursor.Byte()? {
-			1 => Value::Enum::Text(Cursor.Text()?),
+			1 => Value::DerivedValueEnum::Text(Cursor.Text()?),
 
 			2 => {
-				Value::Enum::Flag(match Cursor.Byte()? {
+				Value::DerivedValueEnum::Flag(match Cursor.Byte()? {
 					0 => false,
 
 					1 => true,
@@ -146,7 +147,7 @@ pub fn Decode(Bytes:&[u8]) -> Result<Row::Type, String> {
 				})
 			},
 
-			3 => Value::Enum::Unsigned(Cursor.U64()?),
+			3 => Value::DerivedValueEnum::Unsigned(Cursor.U64()?),
 
 			4 => {
 				let Items = Cursor.Count()?;
@@ -157,7 +158,7 @@ pub fn Decode(Bytes:&[u8]) -> Result<Row::Type, String> {
 					List.push(Cursor.Text()?);
 				}
 
-				Value::Enum::TextList(List)
+				Value::DerivedValueEnum::TextList(List)
 			},
 
 			Other => {
@@ -165,7 +166,7 @@ pub fn Decode(Bytes:&[u8]) -> Result<Row::Type, String> {
 			},
 		};
 
-		Values.push(Column::Type { Name, Value });
+		Values.push(Column::DerivedColumn { Name, Value });
 	}
 
 	let Provenance = Cursor.Text()?;
@@ -179,7 +180,7 @@ pub fn Decode(Bytes:&[u8]) -> Result<Row::Type, String> {
 		));
 	}
 
-	let Row = Row::Type { Kind, Key, Values, Provenance, Source_Digest };
+	let Row = Row::DerivedRowType { Kind, Key, Values, Provenance, Source_Digest };
 
 	Row.Validate()?;
 
@@ -213,7 +214,7 @@ pub enum Value_View<'a> {
 /// One borrowed decoded derived row: every text points into the encoded bytes.
 pub struct View<'a> {
 	/// The derivation kind that owns the row.
-	pub Kind:Kind::Enum,
+	pub Kind:Kind::DerivedKindEnum,
 
 	/// The semantic identity of the row within its kind.
 	pub Key:&'a str,
@@ -277,6 +278,8 @@ impl<'a> View<'a> {
 				));
 			}
 		}
+
+		Slot::Validate_View(self)?;
 
 		Ok(())
 	}
@@ -358,92 +361,108 @@ pub fn Decode_View(Bytes:&[u8]) -> Result<View<'_>, String> {
 	Ok(Row)
 }
 
-fn Kind_Tag(Kind:Kind::Enum) -> u8 {
+fn Kind_Tag(Kind:Kind::DerivedKindEnum) -> u8 {
 	match Kind {
-		Kind::Enum::DecisionPolicy => 1,
+		Kind::DerivedKindEnum::DecisionPolicy => 1,
 
-		Kind::Enum::StateAuthority => 2,
+		Kind::DerivedKindEnum::StateAuthority => 2,
 
-		Kind::Enum::CrossLanguage => 3,
+		Kind::DerivedKindEnum::CrossLanguage => 3,
 
-		Kind::Enum::MainThreadProtocol => 4,
+		Kind::DerivedKindEnum::MainThreadProtocol => 4,
 
-		Kind::Enum::ConfigurationModel => 5,
+		Kind::DerivedKindEnum::ConfigurationModel => 5,
 
-		Kind::Enum::FeatureGraph => 6,
+		Kind::DerivedKindEnum::FeatureGraph => 6,
 
-		Kind::Enum::KnowledgeDCEPlan => 7,
+		Kind::DerivedKindEnum::KnowledgeDCEPlan => 7,
 
-		Kind::Enum::KnowledgeDCEState => 8,
+		Kind::DerivedKindEnum::KnowledgeDCEState => 8,
 
-		Kind::Enum::ContributionGraphReport => 9,
+		Kind::DerivedKindEnum::ContributionGraphReport => 9,
 
-		Kind::Enum::ProvenanceLedger => 10,
+		Kind::DerivedKindEnum::ProvenanceLedger => 10,
 
-		Kind::Enum::IdentifierVocabulary => 11,
+		Kind::DerivedKindEnum::IdentifierVocabulary => 11,
 
-		Kind::Enum::ContributionRegistry => 12,
+		Kind::DerivedKindEnum::ContributionRegistry => 12,
 
-		Kind::Enum::ImplementationState => 13,
+		Kind::DerivedKindEnum::ImplementationState => 13,
 
-		Kind::Enum::ReactorConformanceCertificate => 15,
+		Kind::DerivedKindEnum::ReactorConformanceCertificate => 15,
 
-		Kind::Enum::GenerationRegistry => 16,
+		Kind::DerivedKindEnum::GenerationRegistry => 16,
 
-		Kind::Enum::Protocol => 17,
+		Kind::DerivedKindEnum::Protocol => 17,
 
-		Kind::Enum::Surface => 18,
+		Kind::DerivedKindEnum::Surface => 18,
 
-		Kind::Enum::SurfaceDescriptor => 19,
+		Kind::DerivedKindEnum::Container => 19,
 
-		Kind::Enum::Process => 20,
+		Kind::DerivedKindEnum::Process => 20,
+
+		Kind::DerivedKindEnum::SelfSolutionCertificate => 21,
+
+		Kind::DerivedKindEnum::AlembicFlow => 22,
+
+		Kind::DerivedKindEnum::AlembicBenchmarkReport => 23,
+
+		Kind::DerivedKindEnum::FunctionalityRegistry => 24,
 	}
 }
 
-fn Kind_From_Tag(Tag:u8) -> Result<Kind::Enum, String> {
+fn Kind_From_Tag(Tag:u8) -> Result<Kind::DerivedKindEnum, String> {
 	match Tag {
-		1 => Ok(Kind::Enum::DecisionPolicy),
+		1 => Ok(Kind::DerivedKindEnum::DecisionPolicy),
 
-		2 => Ok(Kind::Enum::StateAuthority),
+		2 => Ok(Kind::DerivedKindEnum::StateAuthority),
 
-		3 => Ok(Kind::Enum::CrossLanguage),
+		3 => Ok(Kind::DerivedKindEnum::CrossLanguage),
 
-		4 => Ok(Kind::Enum::MainThreadProtocol),
+		4 => Ok(Kind::DerivedKindEnum::MainThreadProtocol),
 
-		5 => Ok(Kind::Enum::ConfigurationModel),
+		5 => Ok(Kind::DerivedKindEnum::ConfigurationModel),
 
-		6 => Ok(Kind::Enum::FeatureGraph),
+		6 => Ok(Kind::DerivedKindEnum::FeatureGraph),
 
-		7 => Ok(Kind::Enum::KnowledgeDCEPlan),
+		7 => Ok(Kind::DerivedKindEnum::KnowledgeDCEPlan),
 
-		8 => Ok(Kind::Enum::KnowledgeDCEState),
+		8 => Ok(Kind::DerivedKindEnum::KnowledgeDCEState),
 
-		9 => Ok(Kind::Enum::ContributionGraphReport),
+		9 => Ok(Kind::DerivedKindEnum::ContributionGraphReport),
 
-		10 => Ok(Kind::Enum::ProvenanceLedger),
+		10 => Ok(Kind::DerivedKindEnum::ProvenanceLedger),
 
-		11 => Ok(Kind::Enum::IdentifierVocabulary),
+		11 => Ok(Kind::DerivedKindEnum::IdentifierVocabulary),
 
-		12 => Ok(Kind::Enum::ContributionRegistry),
+		12 => Ok(Kind::DerivedKindEnum::ContributionRegistry),
 
-		13 => Ok(Kind::Enum::ImplementationState),
+		13 => Ok(Kind::DerivedKindEnum::ImplementationState),
 
-		15 => Ok(Kind::Enum::ReactorConformanceCertificate),
+		15 => Ok(Kind::DerivedKindEnum::ReactorConformanceCertificate),
 
-		16 => Ok(Kind::Enum::GenerationRegistry),
+		16 => Ok(Kind::DerivedKindEnum::GenerationRegistry),
 
-		17 => Ok(Kind::Enum::Protocol),
+		17 => Ok(Kind::DerivedKindEnum::Protocol),
 
-		18 => Ok(Kind::Enum::Surface),
+		18 => Ok(Kind::DerivedKindEnum::Surface),
 
-		19 => Ok(Kind::Enum::SurfaceDescriptor),
+		19 => Ok(Kind::DerivedKindEnum::Container),
 
-		20 => Ok(Kind::Enum::Process),
+		20 => Ok(Kind::DerivedKindEnum::Process),
+
+		21 => Ok(Kind::DerivedKindEnum::SelfSolutionCertificate),
+
+		22 => Ok(Kind::DerivedKindEnum::AlembicFlow),
+
+		23 => Ok(Kind::DerivedKindEnum::AlembicBenchmarkReport),
+
+		24 => Ok(Kind::DerivedKindEnum::FunctionalityRegistry),
 
 		Other => Err(format!("derived row: unknown kind tag {Other}")),
 	}
 }
 
-use super::{Column, Kind, Row, Value};
+use super::{Column, Kind, Row, Slot, Value};
 
 use crate::Foundation::Codec::{Cursor, Put_Count, Put_Text};

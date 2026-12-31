@@ -8,7 +8,7 @@
 //! - Deterministic: the same record yields identical text.
 
 /// Render the HTML meta projection.
-pub fn Fn(Info:&Struct) -> String {
+pub fn Fn(Info:&BuildInfoModelRow) -> String {
 	let Features = Info.Features.join(",");
 
 	format!(
@@ -27,4 +27,4 @@ pub fn Fn(Info:&Struct) -> String {
 
 use Hosted::Escape::HTML::Fn as Escape;
 
-use super::super::Model::Struct;
+use super::super::Model::BuildInfoModelRow;

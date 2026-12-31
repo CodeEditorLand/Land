@@ -24,7 +24,7 @@
 
 /// Process-local scheduler counters and last outcomes.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
-pub struct Struct {
+pub struct CompactMetricsRow {
 	/// Total scheduler evaluations recorded.
 	pub Evaluations:u64,
 
@@ -44,10 +44,10 @@ pub struct Struct {
 	pub Reclaimed_Bytes:u64,
 
 	/// Last outcome per database path, sorted by path.
-	pub Last:Vec<Outcome::Struct>,
+	pub Last:Vec<Outcome::CompactOutcomeRow>,
 }
 
-impl Struct {
+impl CompactMetricsRow {
 	/// One tab-free aggregate `key=value` line.
 	pub fn Line(&self) -> String {
 		format!(
@@ -77,9 +77,9 @@ struct State {
 
 	Reclaimed_Bytes:u64,
 
-	Last:Option<Outcome::Struct>,
+	Last:Option<Outcome::CompactOutcomeRow>,
 
-	Last_No_Progress:Option<Usage::Struct>,
+	Last_No_Progress:Option<Usage::CompactUsage>,
 }
 
 fn Registry() -> &'static Mutex<BBTreeMap<String, State>> {
@@ -89,7 +89,7 @@ fn Registry() -> &'static Mutex<BBTreeMap<String, State>> {
 }
 
 /// Whether the same measured usage already produced a redb no-progress result.
-pub fn Suppressed(Store:&Path, Usage:&Usage::Struct) -> bool {
+pub fn Suppressed(Store:&Path, Usage:&Usage::CompactUsage) -> bool {
 	let Guard =
 		Registry().lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -100,7 +100,7 @@ pub fn Suppressed(Store:&Path, Usage:&Usage::Struct) -> bool {
 
 /// Record one scheduler outcome in the per-path state and the shared cache
 /// metrics.
-pub fn Record(Outcome:&Outcome::Struct) {
+pub fn Record(Outcome:&Outcome::CompactOutcomeRow) {
 	let Kind = if Outcome.Reason == Reason::Failed {
 		Compaction_Verdict::Failed
 	} else if Outcome.Compacted {
@@ -157,11 +157,11 @@ pub fn Record(Outcome:&Outcome::Struct) {
 }
 
 /// Aggregate counters and the last outcome per database path.
-pub fn Snapshot() -> Struct {
+pub fn Snapshot() -> CompactMetricsRow {
 	let Guard =
 		Registry().lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
-	let mut Out = Struct::default();
+	let mut Out = CompactMetricsRow::default();
 
 	for (_, State) in Guard.iter() {
 		Out.Evaluations = Out.Evaluations.saturating_add(State.Evaluations);
@@ -186,7 +186,7 @@ pub fn Snapshot() -> Struct {
 }
 
 /// The last recorded outcome for one database path.
-pub fn Last(Store:&Path) -> Option<Outcome::Struct> {
+pub fn Last(Store:&Path) -> Option<Outcome::CompactOutcomeRow> {
 	let Guard =
 		Registry().lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 

@@ -697,7 +697,7 @@ struct Digest_Memo {
 struct Digest_State {
 	Root:Option<PathBuf>,
 
-	Entries:crate::Cache::Bounded::Struct<PathBuf, Digest_Memo>,
+	Entries:crate::Cache::Bounded::CacheBounded<PathBuf, Digest_Memo>,
 }
 
 impl Digest_State {
@@ -705,7 +705,7 @@ impl Digest_State {
 		Digest_State {
 			Root:None,
 
-			Entries:crate::Cache::Bounded::Struct::New(DIGEST_MEMO_BOUND),
+			Entries:crate::Cache::Bounded::CacheBounded::New(DIGEST_MEMO_BOUND),
 		}
 	}
 
@@ -762,7 +762,7 @@ fn Digest_State() -> &'static Mutex<Digest_State> {
 fn Persistent_Manager(Root:&Path) -> crate::Cache::Manager::Manager {
 	crate::Cache::Manager::Manager::New(
 		Root,
-		crate::Cache::Policy::Struct::Persistent(),
+		crate::Cache::Policy::CachePolicyRow::Persistent(),
 	)
 }
 
@@ -947,12 +947,12 @@ struct Key_Record {
 	Key:String,
 }
 
-fn Key_Memo() -> &'static Mutex<crate::Cache::Bounded::Struct<String, Key>> {
-	static MEMO:OnceLock<Mutex<crate::Cache::Bounded::Struct<String, Key>>> =
+fn Key_Memo() -> &'static Mutex<crate::Cache::Bounded::CacheBounded<String, Key>> {
+	static MEMO:OnceLock<Mutex<crate::Cache::Bounded::CacheBounded<String, Key>>> =
 		OnceLock::new();
 
 	MEMO.get_or_init(|| {
-		Mutex::new(crate::Cache::Bounded::Struct::New(KEY_MEMO_BOUND))
+		Mutex::new(crate::Cache::Bounded::CacheBounded::New(KEY_MEMO_BOUND))
 	})
 }
 
@@ -1078,21 +1078,21 @@ fn Prune_Key_Entries(Manager:&crate::Cache::Manager::Manager) {
 	}
 }
 
-fn Feed(Stream:&mut crate::Digest::Stream::Struct, Bytes:&[u8]) {
+fn Feed(Stream:&mut crate::Digest::Stream::DigestStream, Bytes:&[u8]) {
 	Stream.Update(&(Bytes.len() as u64).to_le_bytes());
 
 	Stream.Update(Bytes);
 }
 
-fn Feed_I64(Stream:&mut crate::Digest::Stream::Struct, Value:i64) {
+fn Feed_I64(Stream:&mut crate::Digest::Stream::DigestStream, Value:i64) {
 	Stream.Update(&(Value as u64).to_le_bytes());
 }
 
-fn Feed_U32(Stream:&mut crate::Digest::Stream::Struct, Value:u32) {
+fn Feed_U32(Stream:&mut crate::Digest::Stream::DigestStream, Value:u32) {
 	Stream.Update(&Value.to_le_bytes());
 }
 
-fn Feed_Stamp(Stream:&mut crate::Digest::Stream::Struct, Stamp:&Stamp) {
+fn Feed_Stamp(Stream:&mut crate::Digest::Stream::DigestStream, Stamp:&Stamp) {
 	Stream.Update(&[u8::from(Stamp.Is_File), u8::from(Stamp.Trusted)]);
 
 	Stream.Update(&Stamp.Size.to_le_bytes());
@@ -1129,7 +1129,7 @@ fn Signature_Of(
 
 	Stamps:&[Stamp],
 ) -> String {
-	let mut Stream = crate::Digest::Stream::Struct::New();
+	let mut Stream = crate::Digest::Stream::DigestStream::New();
 
 	Feed(&mut Stream, b"land.derivation-fingerprint-signature/1");
 

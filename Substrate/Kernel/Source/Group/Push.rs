@@ -8,9 +8,9 @@
 //!
 //! - Appends at the end.
 
-impl<T> Struct<T> {
+impl<T> KernelGroup<T> {
 	/// Append one item.
 	pub fn Push(&mut self, One:T) { self.Item.push(One); }
 }
 
-use super::Struct;
+use super::KernelGroup;

@@ -7,4 +7,4 @@ pub fn Fn(Nodes:&[Node]) -> BBTreeSet<String> {
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
 
-use crate::Graph::Vocabulary::Node::Enum as Node;
+use crate::Graph::Vocabulary::Node::VocabularyNode as Node;

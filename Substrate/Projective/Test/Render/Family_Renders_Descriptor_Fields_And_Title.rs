@@ -2,45 +2,53 @@
 
 #[test]
 fn Fn() {
-	let Family_Descriptor = Descriptor {
-		Name:"Probe",
+	let Type = Tabular::Record::Descriptor::Ontology::Build(
+		Tabular::Record::Descriptor::Ontology::Inputs {
+			Name:"Probe",
 
-		Schema:"Probe@1",
+			Schema:"Probe@1",
 
-		Table:Tabular::Storage::Table::Structure::Record::Source::Const,
+			Table:"Source",
 
-		Subject:"Test",
+			Subject:"Test",
 
-		Shard:"Foundation",
+			Shard:"Foundation",
 
-		Reads:&[],
+			Reads:&[],
 
-		Message:"none",
+			Message:"none",
 
-		Title:"Probes",
+			Title:"Probes",
 
-		Projection:None,
+			Projection:None,
 
-		Visibility:"Public",
+			Visibility:"Public",
 
-		Event:false,
+			Event:false,
 
-		Field:&["ID", "Tags"],
+			Field:&["ID", "Tags"],
 
-		Check:"Probe_Consistent",
+			Check:"Probe_Consistent",
 
-		Count:Zero_Count,
+			Key_Mode:"Full",
+		},
+	);
 
-		IDs:No_IDs,
+	let Family_Descriptor = Descriptor::New(
+		Type,
+		Tabular::Storage::Table::Structure::Record::Source::Const,
+		Tabular::Record::Descriptor::Hooks {
+			Count:Zero_Count,
 
-		Key_Mode:Key_Mode::Full,
+			IDs:No_IDs,
 
-		Rows:No_Rows,
+			Rows:No_Rows,
 
-		Eval:No_Eval,
+			Eval:No_Eval,
 
-		Consistent:No_Consistent,
-	};
+			Consistent:No_Consistent,
+		},
+	);
 
 	let Rows = vec![serde_json::json!({"ID":"x","Tags":["a b"]})];
 
@@ -62,20 +70,17 @@ use std::path::Path;
 use Projective::{
 	File::Digest_Of::Fn as Digest_Of,
 	Render::{
-		Cell::Enum as Cell,
+		Cell::Struct as Cell,
 		Cell_Of::Fn as Cell_Of,
-		Column::Struct as Column,
+		Column::RenderColumn as Column,
 		Family::Fn as Family,
-		Plan::Struct as Plan,
+		Plan::RenderPlanRow as Plan,
 		Render::Fn as Render,
 		Render_Cells::Fn as Render_Cells,
 		Table::Fn as Table,
 	},
 };
-use Tabular::Record::Descriptor::{
-	Key_Mode::Enum as Key_Mode,
-	Struct as Descriptor,
-};
+use Tabular::Record::Descriptor::RecordDescriptor as Descriptor;
 
 use crate::Support::{
 	BodyOf::Fn as Body_Of,

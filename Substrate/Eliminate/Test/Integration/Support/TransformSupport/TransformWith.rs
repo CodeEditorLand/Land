@@ -2,7 +2,7 @@
 //!
 //! falling back to the normalised original when no change was applied.
 
-pub fn Fn(Source:&str, ResolvedOptions:Options::Struct) -> String {
+pub fn Fn(Source:&str, ResolvedOptions:Options::ContractOptionsRow) -> String {
 	let Text = match Transform::Apply::Preserve::Fn(Source, &ResolvedOptions)
 		.expect("transform failed")
 	{
@@ -21,7 +21,7 @@ use crate::Support::{
 		AssertEliminatesAndCompiles::Fn as assert_eliminates_and_compiles,
 		AssertUnchangedAndCompiles::Fn as assert_unchanged_and_compiles,
 		Compile::Fn as Compile,
-		ScratchDir::Struct as ScratchDir,
+		ScratchDir::ScratchDirectory as ScratchDir,
 	},
 	TransformSupport::{
 		AssertEliminates::Fn as assert_eliminates,

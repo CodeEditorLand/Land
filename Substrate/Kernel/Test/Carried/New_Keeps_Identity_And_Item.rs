@@ -13,4 +13,4 @@ fn Fn() {
 	assert_eq!(One.Item, 2);
 }
 
-use Kernel::Carried::Struct as Carried;
+use Kernel::Carried::KernelCarried as Carried;

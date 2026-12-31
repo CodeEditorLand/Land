@@ -2,11 +2,11 @@
 
 use super::{Fidelity, ResultKind, Route};
 
-/// One runtime outcome for a surface and route.
+/// One runtime outcome for an endpoint and route.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Observation {
-	/// Surface name; dynamic unknown names are allowed.
-	pub surface:String,
+	/// Endpoint name; dynamic unknown names are allowed.
+	pub endpoint:String,
 
 	/// Route that ran, or `Unavailable` for a gap.
 	pub route:Route,
@@ -24,7 +24,7 @@ pub struct Observation {
 impl Observation {
 	/// Build an observation from a routing decision and an outcome.
 	pub fn new(
-		surface:impl Into<String>,
+		endpoint:impl Into<String>,
 
 		route:Route,
 
@@ -34,6 +34,6 @@ impl Observation {
 
 		result:ResultKind,
 	) -> Self {
-		Self { surface:surface.into(), route, implementation, fidelity, result }
+		Self { endpoint:endpoint.into(), route, implementation, fidelity, result }
 	}
 }

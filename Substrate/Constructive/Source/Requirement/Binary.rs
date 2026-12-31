@@ -103,7 +103,7 @@ mod Tests {
 	/// A binary found under a relative root is still returned as an absolute
 	/// path.
 	#[test]
-	fn A_Found_Binary_Under_A_Relative_Root_Is_Absolute() {
+	fn Resolve_Found_Binary_Under_Relative_Root_To_Absolute_Path() {
 		let Fixture = Fixture::New("relative");
 
 		let Name = format!("Rest{}", std::env::consts::EXE_SUFFIX);
@@ -123,14 +123,44 @@ mod Tests {
 			std::path::absolute(&At).expect("absolute"),
 			std::path::PathBuf::from(&Found)
 		);
+
+		assert_eq!(Fn("Rest", &Fixture.Relative(), false), Found);
 	}
 
 	/// No binary under a relative root keeps the bare-name PATH fallback.
 	#[test]
-	fn A_Missing_Binary_Under_A_Relative_Root_Falls_Back_To_The_Name() {
+	fn Fall_Back_To_Bare_Name_When_Binary_Missing() {
 		assert_eq!(
 			"Rest",
 			Fn("Rest", &Fixture::New("missing").Relative(), false)
 		);
 	}
+
+	/// The requested profile wins when both target directories hold the
+	/// binary; the other profile is the fallback.
+	#[test]
+	fn Prefer_Requested_Profile_Target_Then_Other_Profile() {
+		let Fixture = Fixture::New("profile");
+
+		let Name = format!("Rest{}", std::env::consts::EXE_SUFFIX);
+
+		let Debug_At = Fixture.Root.join("Target").join("debug").join(&Name);
+
+		let Release_At = Fixture.Root.join("Target").join("release").join(&Name);
+
+		std::fs::create_dir_all(Release_At.parent().expect("release dir")).expect("release dir");
+
+		std::fs::write(&Debug_At, b"debug").expect("write debug");
+
+		std::fs::write(&Release_At, b"release").expect("write release");
+
+		let Debug = Fn("Rest", &Fixture.Relative(), false);
+
+		let Release = Fn("Rest", &Fixture.Relative(), true);
+
+		assert_eq!(std::path::PathBuf::from(Debug), std::path::absolute(&Debug_At).expect("absolute debug"));
+
+		assert_eq!(std::path::PathBuf::from(Release), std::path::absolute(&Release_At).expect("absolute release"));
+	}
 }
+

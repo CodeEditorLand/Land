@@ -21,6 +21,7 @@ proc-macro = true
 
 [dependencies]
 # --- Workspace crates ---
+Carrier = { workspace = true }
 Lexeme = { workspace = true }
 Store = { workspace = true }
 

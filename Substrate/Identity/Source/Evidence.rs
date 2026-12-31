@@ -22,13 +22,13 @@
 
 /// The readable values one capture was derived from.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Struct {
+pub struct IdentityEvidence {
 	/// The working tree the revision digest was taken over, when it was read.
-	pub Snapshot:Option<super::Snapshot::Struct>,
+	pub Snapshot:Option<super::Snapshot::IdentitySnapshotRow>,
 
 	/// The compilation parameters the configuration digest was taken over,
 	/// when they were read.
-	pub Configuration:Option<super::Configuration::Struct>,
+	pub Configuration:Option<super::Configuration::IdentityConfigurationRow>,
 
 	/// The lockfile path the inventory declared, or none when no lockfile
 	/// was found.

@@ -18,29 +18,29 @@
 //!   rejection.
 
 /// Evaluate one form against one method name.
-pub fn Fn(Form:&Predicate, Method:&str) -> Evaluation::Enum {
+pub fn Fn(Form:&Predicate, Method:&str) -> Evaluation::PredicateEvaluationEnum {
 	match Form {
 		Predicate::Exact(Text) => {
 			match Text == Method {
-				true => Evaluation::Enum::True,
+				true => Evaluation::PredicateEvaluationEnum::True,
 
-				false => Evaluation::Enum::False,
+				false => Evaluation::PredicateEvaluationEnum::False,
 			}
 		},
 
 		Predicate::Prefix(Text) => {
 			match Method.starts_with(Text.as_str()) {
-				true => Evaluation::Enum::True,
+				true => Evaluation::PredicateEvaluationEnum::True,
 
-				false => Evaluation::Enum::False,
+				false => Evaluation::PredicateEvaluationEnum::False,
 			}
 		},
 
 		Predicate::Suffix(Text) => {
 			match Method.ends_with(Text.as_str()) {
-				true => Evaluation::Enum::True,
+				true => Evaluation::PredicateEvaluationEnum::True,
 
-				false => Evaluation::Enum::False,
+				false => Evaluation::PredicateEvaluationEnum::False,
 			}
 		},
 
@@ -49,22 +49,22 @@ pub fn Fn(Form:&Predicate, Method:&str) -> Evaluation::Enum {
 
 			for One in Each {
 				match Fn(One, Method) {
-					Evaluation::Enum::False => {
-						return Evaluation::Enum::False;
+					Evaluation::PredicateEvaluationEnum::False => {
+						return Evaluation::PredicateEvaluationEnum::False;
 					},
 
-					Evaluation::Enum::Unknown => {
+					Evaluation::PredicateEvaluationEnum::Unknown => {
 						Unknown = true;
 					},
 
-					Evaluation::Enum::True => {},
+					Evaluation::PredicateEvaluationEnum::True => {},
 				}
 			}
 
 			match Unknown {
-				true => Evaluation::Enum::Unknown,
+				true => Evaluation::PredicateEvaluationEnum::Unknown,
 
-				false => Evaluation::Enum::True,
+				false => Evaluation::PredicateEvaluationEnum::True,
 			}
 		},
 
@@ -73,37 +73,37 @@ pub fn Fn(Form:&Predicate, Method:&str) -> Evaluation::Enum {
 
 			for One in Each {
 				match Fn(One, Method) {
-					Evaluation::Enum::True => {
-						return Evaluation::Enum::True;
+					Evaluation::PredicateEvaluationEnum::True => {
+						return Evaluation::PredicateEvaluationEnum::True;
 					},
 
-					Evaluation::Enum::Unknown => {
+					Evaluation::PredicateEvaluationEnum::Unknown => {
 						Unknown = true;
 					},
 
-					Evaluation::Enum::False => {},
+					Evaluation::PredicateEvaluationEnum::False => {},
 				}
 			}
 
 			match Unknown {
-				true => Evaluation::Enum::Unknown,
+				true => Evaluation::PredicateEvaluationEnum::Unknown,
 
-				false => Evaluation::Enum::False,
+				false => Evaluation::PredicateEvaluationEnum::False,
 			}
 		},
 
 		Predicate::Not(One) => {
 			match Fn(One, Method) {
-				Evaluation::Enum::True => Evaluation::Enum::False,
+				Evaluation::PredicateEvaluationEnum::True => Evaluation::PredicateEvaluationEnum::False,
 
-				Evaluation::Enum::False => Evaluation::Enum::True,
+				Evaluation::PredicateEvaluationEnum::False => Evaluation::PredicateEvaluationEnum::True,
 
-				Evaluation::Enum::Unknown => Evaluation::Enum::Unknown,
+				Evaluation::PredicateEvaluationEnum::Unknown => Evaluation::PredicateEvaluationEnum::Unknown,
 			}
 		},
 
-		Predicate::Unsupported(_) => Evaluation::Enum::Unknown,
+		Predicate::Unsupported(_) => Evaluation::PredicateEvaluationEnum::Unknown,
 	}
 }
 
-use super::{Enum as Predicate, Evaluation};
+use super::{HostedPredicateEnum as Predicate, Evaluation};

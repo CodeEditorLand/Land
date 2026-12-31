@@ -9,7 +9,7 @@
 //!
 //! - Skips a container with fewer than two entries or a spread/computed key.
 
-impl<'a> Syntactic::TypeScript::Traverse::Visit<'a> for super::Struct<'a> {
+impl<'a> Syntactic::TypeScript::Traverse::Visit<'a> for super::CollectScript_Collector<'a> {
 	/// Collect one object literal whose properties are all static keys, then
 	/// walk its children.
 	fn visit_object_expression(
@@ -18,7 +18,7 @@ impl<'a> Syntactic::TypeScript::Traverse::Visit<'a> for super::Struct<'a> {
 		Node:&Syntactic::TypeScript::Oxc::Ast::ast::ObjectExpression<'a>,
 	) {
 		if Node.properties.len() >= 2 {
-			let mut Entries:Vec<super::super::super::Entry::Struct> =
+			let mut Entries:Vec<super::super::super::Entry::KeysEntryRow> =
 				Vec::new();
 
 			let mut Valid = true;
@@ -56,7 +56,7 @@ impl<'a> Syntactic::TypeScript::Traverse::Visit<'a> for super::Struct<'a> {
 					},
 				};
 
-				Entries.push(super::super::super::Entry::Struct {
+				Entries.push(super::super::super::Entry::KeysEntryRow {
 					Comment:None,
 
 					End:Property.span.end as usize,
@@ -70,7 +70,7 @@ impl<'a> Syntactic::TypeScript::Traverse::Visit<'a> for super::Struct<'a> {
 			match Valid && Entries.len() >= 2 {
 				true => {
 					self.Containers.push(
-						super::super::super::Container::Struct { Entries },
+						super::super::super::Object_Literal::KeysObject_Literal { Entries },
 					)
 				},
 

@@ -67,4 +67,4 @@ pub(super) fn Fn(
 
 use bbtree::unsync::BBTreeMap;
 use proc_macro2::{Group as Pm_Group, TokenTree as Pm_Tree};
-use Lexical::Pipeline::Table::Struct as Table;
+use Lexical::Pipeline::Table::PipelineTable as Table;

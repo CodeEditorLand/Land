@@ -536,7 +536,7 @@ mod Test {
 	use super::*;
 
 	#[test]
-	fn Evaluate_Reports_Within_Regressed_Improved_And_Incomparable() {
+	fn Evaluate_Relative_Budget_Verdicts_And_Incomparable_Zero_Baseline() {
 		let Policy = Policy::default();
 
 		assert_eq!(Policy.Evaluate(100, 100).Verdict, Verdict::Within);
@@ -566,7 +566,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Samples_Require_Minimum_And_Use_Median() {
+	fn Samples_Require_Minimum_And_Compare_Medians() {
 		let Policy = Policy::New(1_000, 1_000, 3);
 
 		assert_eq!(
@@ -590,15 +590,28 @@ mod Test {
 	}
 
 	#[test]
-	fn Verdict_Spellings_Are_Canonical() {
-		assert_eq!(Verdict::Improved.As_Str(), "improved");
+	fn Keep_Verdict_Labels_Unique_And_Round_Trip_Through_Wire_Form() {
+		let mut Labels = std::collections::BTreeSet::new();
 
-		assert_eq!(Verdict::Within.As_Str(), "within");
+		for Verdict in [Verdict::Improved, Verdict::Within, Verdict::Regressed, Verdict::Incomparable] {
+			assert!(Labels.insert(Verdict.As_Str()));
 
-		assert_eq!(Verdict::Regressed.As_Str(), "regressed");
+			let JSON = serde_json::to_string(&Verdict).expect("serialize verdict");
 
-		assert_eq!(Verdict::Incomparable.As_Str(), "incomparable");
+			assert_eq!(serde_json::from_str::<Verdict>(&JSON).expect("deserialize verdict"), Verdict);
+		}
+	}
+
+	/// Contract law rows: budget coverage monotonicity and the closed status family.
+	#[test]
+	fn Emit_Held_Law_Rows_For_Coverage_Monotonicity_And_Closed_Families() {
+		let mut Rows = Carrier::Contract_Law_Rows();
+
+		Rows.push(Carrier::Verify_Coverage_Monotonicity(Carrier::ContainerCount::New(3), Carrier::ContainerCount::New(4), Carrier::ContainerCount::New(8), "budget coverage is monotone over required measurements"));
+
+		assert!(Carrier::Assert_Held_Laws(&Rows).Validate().is_ok());
 	}
 }
+
 
 use serde::Deserialize;

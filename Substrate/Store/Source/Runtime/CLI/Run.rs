@@ -46,7 +46,7 @@ pub mod Action;
 /// # Errors
 ///
 /// Returns a message when no verb was given.
-pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
+pub fn Fn(Verb:Option<CLIVerbEnum>) -> Result<(), String> {
 	macro_rules! Args {
 		($($Word:expr),+ $(,)?) => {
 			vec![$(String::from($Word)),+]
@@ -54,15 +54,15 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 	}
 
 	match Verb {
-		Some(Enum::Publish { Store, Element, Kind, At, Variant }) => {
+		Some(CLIVerbEnum::Publish { Store, Element, Kind, At, Variant }) => {
 			Action::Publish::Fn(&Args!(
 				"publish", Store, Element, Kind, At, Variant
 			));
 		},
 
-		Some(Enum::Ask { Store }) => Query::Ask::Fn(&Args!("ask", Store)),
+		Some(CLIVerbEnum::Ask { Store }) => Query::Ask::Fn(&Args!("ask", Store)),
 
-		Some(Enum::Poll { Store, Need }) => {
+		Some(CLIVerbEnum::Poll { Store, Need }) => {
 			let mut Arguments = Args!("poll", Store);
 
 			Arguments.extend(Need);
@@ -70,11 +70,11 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 			Action::Poll::Fn(&Arguments);
 		},
 
-		Some(Enum::Services { Store }) => {
+		Some(CLIVerbEnum::Services { Store }) => {
 			Inspect::Services::Fn(&Args!("services", Store))
 		},
 
-		Some(Enum::Channels { Store, Filter }) => {
+		Some(CLIVerbEnum::Channels { Store, Filter }) => {
 			let mut Arguments = Args!("channels", Store);
 
 			if let Some(Filter) = Filter {
@@ -84,25 +84,25 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 			Query::Channels::Fn(&Arguments);
 		},
 
-		Some(Enum::Changes { Store }) => {
+		Some(CLIVerbEnum::Changes { Store }) => {
 			Query::Changes::Fn(&Args!("changes", Store))
 		},
 
-		Some(Enum::Machines { Store }) => {
+		Some(CLIVerbEnum::Machines { Store }) => {
 			Table::Machines::Fn(&Args!("machines", Store))
 		},
 
-		Some(Enum::Plans { Store }) => Table::Plans::Fn(&Args!("plans", Store)),
+		Some(CLIVerbEnum::Plans { Store }) => Table::Plans::Fn(&Args!("plans", Store)),
 
-		Some(Enum::PlanShow { Store, ID }) => {
+		Some(CLIVerbEnum::PlanShow { Store, ID }) => {
 			Table::Plan_Show::Fn(&Args!("plan-show", Store, ID))
 		},
 
-		Some(Enum::Hosts { Store }) => {
+		Some(CLIVerbEnum::Hosts { Store }) => {
 			Inspect::Hosts::Fn(&Args!("hosts", Store))
 		},
 
-		Some(Enum::Consumers { Store, Context }) => {
+		Some(CLIVerbEnum::Consumers { Store, Context }) => {
 			let mut Arguments = Args!("consumers", Store);
 
 			if let Some(Context) = Context {
@@ -112,15 +112,15 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 			Query::Consumers::Fn(&Arguments);
 		},
 
-		Some(Enum::Consumer { Store, Service }) => {
+		Some(CLIVerbEnum::Consumer { Store, Service }) => {
 			Query::Consumer_Show::Fn(&Args!("consumer", Store, Service))
 		},
 
-		Some(Enum::Surface { Store }) => {
+		Some(CLIVerbEnum::Surface { Store }) => {
 			Inspect::Surface::Fn(&Args!("surface", Store))
 		},
 
-		Some(Enum::Reach { Store, Filter }) => {
+		Some(CLIVerbEnum::Reach { Store, Filter }) => {
 			let mut Arguments = Args!("reach", Store);
 
 			if let Some(Filter) = Filter {
@@ -130,7 +130,7 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 			Action::Reach::Fn(&Arguments);
 		},
 
-		Some(Enum::Steps { Store, Procedure }) => {
+		Some(CLIVerbEnum::Steps { Store, Procedure }) => {
 			let mut Arguments = Args!("steps", Store);
 
 			if let Some(Procedure) = Procedure {
@@ -140,7 +140,7 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 			Inspect::Steps::Fn(&Arguments);
 		},
 
-		Some(Enum::Schema { Store, Filter }) => {
+		Some(CLIVerbEnum::Schema { Store, Filter }) => {
 			let mut Arguments = Args!("schema", Store);
 
 			if let Some(Filter) = Filter {
@@ -150,7 +150,7 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 			Inspect::Schema_Show::Fn(&Arguments);
 		},
 
-		Some(Enum::Boundary { Store, Filter }) => {
+		Some(CLIVerbEnum::Boundary { Store, Filter }) => {
 			let mut Arguments = Args!("boundary", Store);
 
 			if let Some(Filter) = Filter {
@@ -160,49 +160,49 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 			Action::Boundary_Show::Fn(&Arguments);
 		},
 
-		Some(Enum::Host { Store, ID }) => {
+		Some(CLIVerbEnum::Host { Store, ID }) => {
 			Inspect::Host::Fn(&Args!("host", Store, ID))
 		},
 
-		Some(Enum::Routes { Store }) => {
+		Some(CLIVerbEnum::Routes { Store }) => {
 			Table::Routes::Fn(&Args!("routes", Store))
 		},
 
-		Some(Enum::Rails { Store }) => Table::Rails::Fn(&Args!("rails", Store)),
+		Some(CLIVerbEnum::Rails { Store }) => Table::Rails::Fn(&Args!("rails", Store)),
 
-		Some(Enum::Project { Store, Element, Dir }) => {
+		Some(CLIVerbEnum::Project { Store, Element, Dir }) => {
 			Action::Project::Fn(&Args!("project", Store, Element, Dir))
 		},
 
-		Some(Enum::Select { Store, Composition }) => {
+		Some(CLIVerbEnum::Select { Store, Composition }) => {
 			Lifecycle::Select::Fn(&Args!("select", Store, Composition))
 		},
 
-		Some(Enum::Defaults { Store }) => {
+		Some(CLIVerbEnum::Defaults { Store }) => {
 			Lifecycle::Defaults::Fn(&Args!("defaults", Store))
 		},
 
-		Some(Enum::Subscriptions { Store }) => {
+		Some(CLIVerbEnum::Subscriptions { Store }) => {
 			Inspect::Subscriptions::Fn(&Args!("subscriptions", Store))
 		},
 
-		Some(Enum::Touches { Store }) => {
+		Some(CLIVerbEnum::Touches { Store }) => {
 			Inspect::Touches::Fn(&Args!("touches", Store))
 		},
 
-		Some(Enum::Manifests { Store }) => {
+		Some(CLIVerbEnum::Manifests { Store }) => {
 			Table::Manifests::Fn(&Args!("manifests", Store))
 		},
 
-		Some(Enum::Composition { Store, ID, Out }) => {
+		Some(CLIVerbEnum::Composition { Store, ID, Out }) => {
 			Query::Composition::Fn(&Args!("composition", Store, ID, Out))
 		},
 
-		Some(Enum::Verify { Store, Composition, Binary }) => {
+		Some(CLIVerbEnum::Verify { Store, Composition, Binary }) => {
 			Action::Verify::Fn(&Args!("verify", Store, Composition, Binary))
 		},
 
-		Some(Enum::Keys { Store, Family }) => {
+		Some(CLIVerbEnum::Keys { Store, Family }) => {
 			let mut Arguments = Args!("keys", Store);
 
 			if let Some(Family) = Family {
@@ -212,27 +212,27 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 			Inspect::Key::Fn(&Arguments);
 		},
 
-		Some(Enum::Checks { Store }) => {
+		Some(CLIVerbEnum::Checks { Store }) => {
 			Query::Checks::Fn(&Args!("checks", Store))
 		},
 
-		Some(Enum::Reducers { Store }) => {
+		Some(CLIVerbEnum::Reducers { Store }) => {
 			Table::Reducers::Fn(&Args!("reducers", Store))
 		},
 
-		Some(Enum::Freeze { Store }) => {
+		Some(CLIVerbEnum::Freeze { Store }) => {
 			Table::Freeze::Fn(&Args!("freeze", Store))
 		},
 
-		Some(Enum::Concepts { Store }) => {
+		Some(CLIVerbEnum::Concepts { Store }) => {
 			Query::Concepts::Fn(&Args!("concepts", Store))
 		},
 
-		Some(Enum::Fanout { Store }) => {
+		Some(CLIVerbEnum::Fanout { Store }) => {
 			Table::Fanout::Fn(&Args!("fanout", Store))
 		},
 
-		Some(Enum::Columns { Store, Table }) => {
+		Some(CLIVerbEnum::Columns { Store, Table }) => {
 			let mut Arguments = Args!("columns", Store);
 
 			if let Some(Table) = Table {
@@ -242,7 +242,7 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 			Query::Columns::Fn(&Arguments);
 		},
 
-		Some(Enum::Listeners { Store, After }) => {
+		Some(CLIVerbEnum::Listeners { Store, After }) => {
 			let mut Arguments = Args!("listeners", Store);
 
 			if let Some(After) = After {
@@ -252,41 +252,41 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 			Inspect::Listeners::Fn(&Arguments);
 		},
 
-		Some(Enum::Refresh { Store, View }) => {
+		Some(CLIVerbEnum::Refresh { Store, View }) => {
 			Lifecycle::Refresh::Fn(&Args!("refresh", Store, View))
 		},
 
-		Some(Enum::Migrate { Store, Projection, Declared, Change }) => {
+		Some(CLIVerbEnum::Migrate { Store, Projection, Declared, Change }) => {
 			Lifecycle::Migrate::Fn(&Args!(
 				"migrate", Store, Projection, Declared, Change
 			))
 		},
 
-		Some(Enum::Check { Store }) => {
+		Some(CLIVerbEnum::Check { Store }) => {
 			Action::Check::Fn(&Args!("check", Store))
 		},
 
-		Some(Enum::Eval { Store, Key }) => {
+		Some(CLIVerbEnum::Eval { Store, Key }) => {
 			Query::Eval::Fn(&Args!("eval", Store, Key))
 		},
 
-		Some(Enum::Route { Store }) => Table::Route::Fn(&Args!("route", Store)),
+		Some(CLIVerbEnum::Route { Store }) => Table::Route::Fn(&Args!("route", Store)),
 
-		Some(Enum::Plan { Store, ID, File, Revision, Derivation }) => {
+		Some(CLIVerbEnum::Plan { Store, ID, File, Revision, Derivation }) => {
 			Table::Plan::Fn(&Args!(
 				"plan", Store, ID, File, Revision, Derivation
 			))
 		},
 
-		Some(Enum::Machine { Store }) => {
+		Some(CLIVerbEnum::Machine { Store }) => {
 			Action::Machine::Fn(&Args!("machine", Store))
 		},
 
-		Some(Enum::Advance { Store, Machine, From, Event }) => {
+		Some(CLIVerbEnum::Advance { Store, Machine, From, Event }) => {
 			Action::Advance::Fn(&Args!("advance", Store, Machine, From, Event))
 		},
 
-		Some(Enum::Change {
+		Some(CLIVerbEnum::Change {
 			Store,
 			Path,
 			Before,
@@ -302,7 +302,7 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 			))
 		},
 
-		Some(Enum::Land {
+		Some(CLIVerbEnum::Land {
 			Store,
 			Root,
 			Path,
@@ -317,23 +317,23 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 			))
 		},
 
-		Some(Enum::Normalise { Store }) => {
+		Some(CLIVerbEnum::Normalise { Store }) => {
 			Lifecycle::Normalise::Fn(&Args!("normalise", Store))
 		},
 
-		Some(Enum::Compact { Store }) => {
+		Some(CLIVerbEnum::Compact { Store }) => {
 			Lifecycle::Compact::Fn(&Args!("compact", Store))
 		},
 
-		Some(Enum::Collect { Store }) => {
+		Some(CLIVerbEnum::Collect { Store }) => {
 			Lifecycle::Collect::Fn(&Args!("collect", Store))
 		},
 
-		Some(Enum::Repair { Store }) => {
+		Some(CLIVerbEnum::Repair { Store }) => {
 			Lifecycle::Repair::Fn(&Args!("repair", Store))
 		},
 
-		Some(Enum::Audit { Store }) => {
+		Some(CLIVerbEnum::Audit { Store }) => {
 			Lifecycle::Audit::Fn(&Args!("audit", Store))
 		},
 
@@ -347,4 +347,4 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 	Ok(())
 }
 
-use crate::Runtime::CLI::Verb::Enum;
+use crate::Runtime::CLI::Verb::CLIVerbEnum;

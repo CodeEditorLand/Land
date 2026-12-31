@@ -5,4 +5,4 @@ impl Node {
 	pub fn Key(&self) -> String { format!("{}:{}", self.Kind(), self.Name()) }
 }
 
-use super::Enum as Node;
+use super::VocabularyNode as Node;

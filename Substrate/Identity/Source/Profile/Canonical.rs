@@ -10,7 +10,7 @@
 //!
 //! - `Declared` does not sort object keys or validate portable integers.
 
-impl Enum {
+impl IdentityProfile {
 	/// The profile's canonical bytes of a JSON tree.
 	///
 	/// The Declared arm serialises the tree as it stands: declaration order is
@@ -25,19 +25,19 @@ impl Enum {
 		&self,
 
 		Value:&serde_json::Value,
-	) -> super::super::Error::Result::Type<String> {
+	) -> super::super::Error::Result::ErrorResultType<String> {
 		match self {
-			Enum::Declared => {
+			IdentityProfile::Declared => {
 				serde_json::to_string(Value).map_err(|Each| {
-					super::super::Error::Enum::Refused(format!(
+					super::super::Error::IdentityErrorEnum::Refused(format!(
 						"Identity::Profile: a JSON tree serialises: {Each}"
 					))
 				})
 			},
 
-			Enum::Sorted => super::Encoding::Fn(Value),
+			IdentityProfile::Sorted => super::Encoding::Fn(Value),
 		}
 	}
 }
 
-use super::Enum;
+use super::IdentityProfile;

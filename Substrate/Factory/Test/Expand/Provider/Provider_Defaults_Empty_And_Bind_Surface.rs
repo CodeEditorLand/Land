@@ -14,7 +14,7 @@ fn Fn() {
 
 	assert!(Default.Watch().is_empty());
 
-	let Nothing = Empty::Struct;
+	let Nothing = Empty::ProviderEmpty;
 
 	assert!(matches!(Nothing.Resolve("enabled"), Ok(None)));
 
@@ -73,10 +73,10 @@ fn Fn() {
 	assert!(Why.contains("string literal"), "{Why}");
 }
 
-use Factory::Provider::{Empty, Provider, Provider::Trait as _};
+use Factory::Provider::{Empty, Provider, Provider::ProviderProvider as _};
 
 use crate::Support::{
-	Defaults::Struct as Defaults,
-	Flags::Struct as Flags,
+	Defaults::SupportDefaults as Defaults,
+	Flags::SupportFlags as Flags,
 	Has::Fn as Has,
 };

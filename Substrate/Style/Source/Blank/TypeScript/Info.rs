@@ -11,7 +11,7 @@
 
 /// What one line did, as read from the OXC parse.
 #[derive(Debug, Clone, Default)]
-pub(super) struct Struct {
+pub(super) struct TypeScriptInfo {
 	/// How many parentheses the line opened, less how many it closed.
 	pub(super) Paren:i64,
 

@@ -1,7 +1,7 @@
 //! # LibraryStore::Workflow::Claim::Read
 
 /// Every claim one Element holds, sorted by key.
-pub fn Fn(Store:&Path, Element:&str) -> Result<Vec<Type>, String> {
+pub fn Fn(Store:&Path, Element:&str) -> Result<Vec<WorkflowClaim>, String> {
 	S!(Guard(
 		Store.is_file(),
 		format!(
@@ -14,13 +14,13 @@ pub fn Fn(Store:&Path, Element:&str) -> Result<Vec<Type>, String> {
 
 	let Read = S!(Try(Inner.begin_read()))?;
 
-	let mut Out:Vec<Type> = Tabular::Storage::Row::Parse::Fn(
+	let mut Out:Vec<WorkflowClaim> = Tabular::Storage::Row::Parse::Fn(
 		Tabular::Storage::Row::Bytes::Fn(
 			&Read,
 			Table::Structure::Record::Claim::Const,
 		)?,
 		|Key, Bytes| {
-			S!(Spanned(serde_json::from_slice(Bytes), "claim `{}`: {}", Key))
+			S!(Spanned(crate::Foundation::Family::Codec::Decode(Bytes), "claim `{}`: {}", Key))
 		},
 	)?;
 

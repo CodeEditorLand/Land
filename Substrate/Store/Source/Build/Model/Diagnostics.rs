@@ -6,7 +6,7 @@ pub fn Fn(
 
 	Revision:&str,
 
-	Rows:&[crate::Build::Check::Diagnostic::Struct],
+	Rows:&[crate::Build::Check::Diagnostic::CheckDiagnostic],
 ) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()

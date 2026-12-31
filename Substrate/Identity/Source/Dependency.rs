@@ -44,12 +44,12 @@
 /// Returns `Err` when the inventory declares no lockfile or the lockfile
 /// cannot be read.
 pub fn Fn(
-	Schema:Schema::Type,
+	Schema:Schema::IdentitySchema,
 
-	Profile:Profile::Enum,
+	Profile:Profile::IdentityProfile,
 
-	Inventory:&Inventory::Struct,
-) -> super::Error::Result::Type<Coverage::Enum> {
+	Inventory:&Inventory::IdentityInventory,
+) -> super::Error::Result::ErrorResultType<Coverage::IdentityCoverageEnum> {
 	let At = match &Inventory.Lock {
 		Some(Each) => std::path::PathBuf::from(Each),
 
@@ -62,7 +62,7 @@ pub fn Fn(
 				.cloned()
 				.unwrap_or_else(|| "the package".to_string());
 
-			return Err(super::Error::Enum::Refused(format!(
+			return Err(super::Error::IdentityErrorEnum::Refused(format!(
 				"no Cargo.lock at {Probe} or above it, so no resolution can \
 				 be named"
 			)));
@@ -70,7 +70,7 @@ pub fn Fn(
 	};
 
 	let Text = std::fs::read_to_string(&At).map_err(|Each| {
-		super::Error::Enum::IO(format!("{}: {Each}", At.display()))
+		super::Error::IdentityErrorEnum::IO(format!("{}: {Each}", At.display()))
 	})?;
 
 	let Closure = Package_Name(&Inventory.Package)
@@ -92,9 +92,9 @@ pub fn Fn(
 		.unwrap_or_else(|| Text.clone());
 
 	let Name =
-		Domain::Name::Fn(Domain::Question::Enum::Dependency, &Schema, Profile);
+		Domain::Name::Fn(Domain::Question::DomainQuestion::Dependency, &Schema, Profile);
 
-	Ok(Coverage::Enum::Complete(Seal::Fn(Profile, &Name, Closure.as_str())))
+	Ok(Coverage::IdentityCoverageEnum::Complete(Seal::Fn(Profile, &Name, Closure.as_str())))
 }
 
 /// One `[[package]]` row of the lockfile.

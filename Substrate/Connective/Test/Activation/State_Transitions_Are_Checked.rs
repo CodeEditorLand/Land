@@ -2,28 +2,28 @@
 
 #[test]
 fn Fn() {
-	assert!(State::Enum::Idle.Can_Transition(State::Enum::Ready));
+	assert!(State::ActivationStateEnum::Idle.Can_Transition(State::ActivationStateEnum::Ready));
 
-	assert!(State::Enum::Ready.Can_Transition(State::Enum::Active));
+	assert!(State::ActivationStateEnum::Ready.Can_Transition(State::ActivationStateEnum::Active));
 
-	assert!(!State::Enum::Idle.Can_Transition(State::Enum::Active));
+	assert!(!State::ActivationStateEnum::Idle.Can_Transition(State::ActivationStateEnum::Active));
 
-	assert!(State::Enum::Active.Can_Transition(State::Enum::Suspended));
+	assert!(State::ActivationStateEnum::Active.Can_Transition(State::ActivationStateEnum::Suspended));
 
-	assert!(State::Enum::Suspended.Can_Transition(State::Enum::Active));
+	assert!(State::ActivationStateEnum::Suspended.Can_Transition(State::ActivationStateEnum::Active));
 
-	assert!(!State::Enum::Stopped.Can_Transition(State::Enum::Active));
+	assert!(!State::ActivationStateEnum::Stopped.Can_Transition(State::ActivationStateEnum::Active));
 
-	let mut Active = Activation::Struct::New(
-		Cue::Struct::New("build.cell", Machine::Enum::Build),
-		Guard::Struct::New("blocked", false),
+	let mut Active = Activation::ActivationActivation::New(
+		Cue::ActivationCue::New("build.cell", Machine::ActivationMachine::Build),
+		Guard::ActivationGuard::New("blocked", false),
 	);
 
-	assert!(Active.Transition(State::Enum::Active).is_err());
+	assert!(Active.Transition(State::ActivationStateEnum::Active).is_err());
 
-	Active.Transition(State::Enum::Ready).unwrap();
+	Active.Transition(State::ActivationStateEnum::Ready).unwrap();
 
-	Active.Transition(State::Enum::Active).unwrap();
+	Active.Transition(State::ActivationStateEnum::Active).unwrap();
 }
 
 use Operational::Activation::{

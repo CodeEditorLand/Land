@@ -14,8 +14,8 @@ const Payload_Bytes:usize = 64 * 1024;
 
 const Records:usize = 64;
 
-fn Configuration(Directory:PathBuf) -> Configuration::Struct {
-	Configuration::Struct {
+fn Configuration(Directory:PathBuf) -> Configuration::FactScanConfigurationRow {
+	Configuration::FactScanConfigurationRow {
 		Enabled:true,
 
 		Directory,
@@ -56,7 +56,7 @@ fn Bytes(Path:&Path) -> u64 {
 	std::fs::metadata(Path).map(|Each| Each.len()).unwrap_or(0)
 }
 
-fn Seed(Session:&LibraryStore::Cache::FactScan::Session::Struct) {
+fn Seed(Session:&LibraryStore::Cache::FactScan::Session::FactScanSession) {
 	for Index in 0..Records {
 		let Record = Envelope(&format!("record-{Index:02}"));
 

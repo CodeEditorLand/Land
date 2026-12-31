@@ -1,6 +1,6 @@
 //! # Lexical::Declare::Folder::Fold: Fold
 
-impl<'a> super::Struct<'a> {
+impl<'a> super::DeclareFolder<'a> {
 	/// The template of one shape, composed from atoms and shapes.
 	pub fn Fold(&self, Shape:&Declaration) -> Result<Vec<Piece>, String> {
 		self.Resolve(Shape, &mut Vec::new())
@@ -8,6 +8,6 @@ impl<'a> super::Struct<'a> {
 }
 
 use crate::{
-	Declare::Block::Declaration::Struct as Declaration,
-	Lexeme::Piece::Enum as Piece,
+	Declare::Block::Declaration::BlockDeclaration as Declaration,
+	Lexeme::Piece::LexemePiece as Piece,
 };

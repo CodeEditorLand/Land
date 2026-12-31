@@ -8,4 +8,4 @@
 //!
 //! - Does not require `Whole: Copy` or `Part: Copy`.
 
-impl<Whole, Part> Copy for super::Struct<Whole, Part> {}
+impl<Whole, Part> Copy for super::KernelLens<Whole, Part> {}

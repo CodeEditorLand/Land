@@ -13,4 +13,4 @@ pub fn Fn(Source:&str) -> Result<Table, String> {
 
 use proc_macro2::{Group as Pm_Group, TokenStream as Stream, TokenTree};
 
-use crate::Pipeline::{Compile::All::Fn as All, Table::Struct as Table};
+use crate::Pipeline::{Compile::All::Fn as All, Table::PipelineTable as Table};

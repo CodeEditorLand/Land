@@ -26,10 +26,10 @@
 pub fn Fn(
 	Source:&str,
 
-	Options:&Options::Struct,
-) -> Result::Type<Option<String>> {
+	Options:&Options::ContractOptionsRow,
+) -> Result::ContractResultType<Option<String>> {
 	let mut AST:syn::File = syn::parse_str(Source).map_err(|Cause| {
-		Error::Enum::Parse { Path:String::new(), Source:Cause }
+		Error::ContractErrorEnum::Parse { Path:String::new(), Source:Cause }
 	})?;
 
 	let mut AnyChanged = false;

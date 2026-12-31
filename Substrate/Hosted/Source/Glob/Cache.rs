@@ -30,8 +30,8 @@ pub const Capacity:usize = 256;
 type Key = (bool, String);
 
 /// Process-wide cache state.
-static Shared:LazyLock<Mutex<Bounded::Struct<Key, Arc<Compile::Pattern>>>> =
-	LazyLock::new(|| Mutex::new(Bounded::Struct::New(Capacity)));
+static Shared:LazyLock<Mutex<Bounded::CacheBounded<Key, Arc<Compile::Pattern>>>> =
+	LazyLock::new(|| Mutex::new(Bounded::CacheBounded::New(Capacity)));
 
 /// Returns the cached compiled pattern, compiling it on a miss.
 pub fn Fn(Pattern:&str, Escaped:bool) -> Arc<Compile::Pattern> {

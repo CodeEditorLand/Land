@@ -11,7 +11,7 @@
 //! - Deliberately not the path `Fingerprint` and `Seal` take, so an arbitrary
 //!   `Serialize` still cannot reach a build key.
 
-impl Enum {
+impl IdentityProfile {
 	/// The digest of a recorded foreign domain and a JSON tree.
 	///
 	/// This is the entry point the recorded sorted vectors are replayed
@@ -29,11 +29,11 @@ impl Enum {
 		Domain:&str,
 
 		Value:&serde_json::Value,
-	) -> super::super::Error::Result::Type<super::super::Digest::Type> {
+	) -> super::super::Error::Result::ErrorResultType<super::super::Digest::IdentityDigest> {
 		let Canonical = self.Canonical(Value)?;
 
 		Ok(super::super::Seal::Bytes::Fn(*self, Domain.as_bytes(), &Canonical))
 	}
 }
 
-use super::Enum;
+use super::IdentityProfile;

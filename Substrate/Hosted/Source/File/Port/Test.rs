@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Error_Codes_Exist_In_Taxonomy`: every typed error code resolves through
+//! - `Resolve_Error_Codes_In_Shared_Taxonomy`: every typed error code resolves through
 //!   `Hosted::ErrorTaxonomy::Find`.
 //! - `Virtual_Read_Write_Stat_Read_Directory_And_Glob`: the in-memory adapter
 //!   round-trips files, implicit directories, atomic replace and segment globs.
@@ -24,39 +24,39 @@
 //!   a panic leaves the scratch tree behind.
 
 #[test]
-fn Error_Codes_Exist_In_Taxonomy() {
+fn Resolve_Error_Codes_In_Shared_Taxonomy() {
 	let Errors = [
-		Error::Enum::Not_Found(PathBuf::from("missing")),
-		Error::Enum::Permission_Denied {
+		Error::PortErrorEnum::Not_Found(PathBuf::from("missing")),
+		Error::PortErrorEnum::Permission_Denied {
 			Path:PathBuf::from("denied"),
 
 			Reason:"denied".to_string(),
 		},
-		Error::Enum::Already_Exists(PathBuf::from("exists")),
-		Error::Enum::Not_A_Directory(PathBuf::from("file")),
-		Error::Enum::Is_A_Directory(PathBuf::from("dir")),
-		Error::Enum::IO {
+		Error::PortErrorEnum::Already_Exists(PathBuf::from("exists")),
+		Error::PortErrorEnum::Not_A_Directory(PathBuf::from("file")),
+		Error::PortErrorEnum::Is_A_Directory(PathBuf::from("dir")),
+		Error::PortErrorEnum::IO {
 			Path:PathBuf::from("io"),
 
 			Description:"io".to_string(),
 		},
-		Error::Enum::Invalid_Path {
+		Error::PortErrorEnum::Invalid_Path {
 			Path:PathBuf::from("bad"),
 
 			Reason:"bad".to_string(),
 		},
-		Error::Enum::Not_Supported {
-			Operation:Kind::Enum::Glob,
+		Error::PortErrorEnum::Not_Supported {
+			Operation:Kind::PortKindEnum::Glob,
 
 			Reason:"unsupported".to_string(),
 		},
-		Error::Enum::Remote {
-			Operation:Kind::Enum::Read,
+		Error::PortErrorEnum::Remote {
+			Operation:Kind::PortKindEnum::Read,
 
 			Description:"remote".to_string(),
 		},
-		Error::Enum::Unexpected_Response {
-			Operation:Kind::Enum::Stat,
+		Error::PortErrorEnum::Unexpected_Response {
+			Operation:Kind::PortKindEnum::Stat,
 
 			Expected:"metadata",
 		},
@@ -70,11 +70,11 @@ fn Error_Codes_Exist_In_Taxonomy() {
 		);
 	}
 
-	assert!(Error::Enum::Not_Found(PathBuf::from("x")).Path().is_some());
+	assert!(Error::PortErrorEnum::Not_Found(PathBuf::from("x")).Path().is_some());
 
 	assert!(
-		Error::Enum::Not_Supported {
-			Operation:Kind::Enum::Glob,
+		Error::PortErrorEnum::Not_Supported {
+			Operation:Kind::PortKindEnum::Glob,
 			Reason:"unsupported".to_string(),
 		}
 		.Path()
@@ -82,18 +82,18 @@ fn Error_Codes_Exist_In_Taxonomy() {
 	);
 
 	assert_eq!(
-		Error::Enum::From_IO(
+		Error::PortErrorEnum::From_IO(
 			&std::io::Error::new(std::io::ErrorKind::NotFound, "gone"),
 			Path::new("x"),
-			Kind::Enum::Read,
+			Kind::PortKindEnum::Read,
 		),
-		Error::Enum::Not_Found(PathBuf::from("x"))
+		Error::PortErrorEnum::Not_Found(PathBuf::from("x"))
 	);
 }
 
 #[test]
 fn Virtual_Read_Write_Stat_Read_Directory_And_Glob() {
-	let Virtual = Virtual::Struct::New();
+	let Virtual = Virtual::PortVirtual::New();
 
 	Virtual.Write(Path::new("a/one.txt"), b"one").expect("write one");
 
@@ -106,18 +106,18 @@ fn Virtual_Read_Write_Stat_Read_Directory_And_Glob() {
 
 	assert_eq!(
 		Virtual.Read(Path::new("missing")).expect_err("missing read"),
-		Error::Enum::Not_Found(PathBuf::from("missing"))
+		Error::PortErrorEnum::Not_Found(PathBuf::from("missing"))
 	);
 
 	let Metadata = Virtual.Stat(Path::new("a/one.txt")).expect("stat file");
 
-	assert_eq!(Metadata.Kind, Entry_Kind::Enum::File);
+	assert_eq!(Metadata.Kind, Entry_Kind::PortEntry_Kind::File);
 
 	assert_eq!(Metadata.Size, 3);
 
 	let Directory = Virtual.Stat(Path::new("a")).expect("stat directory");
 
-	assert_eq!(Directory.Kind, Entry_Kind::Enum::Directory);
+	assert_eq!(Directory.Kind, Entry_Kind::PortEntry_Kind::Directory);
 
 	let Entries = Virtual.Read_Directory(Path::new("a")).expect("readdir a");
 
@@ -126,9 +126,9 @@ fn Virtual_Read_Write_Stat_Read_Directory_And_Glob() {
 		vec!["b", "one.txt"]
 	);
 
-	assert_eq!(Entries[0].Kind, Entry_Kind::Enum::Directory);
+	assert_eq!(Entries[0].Kind, Entry_Kind::PortEntry_Kind::Directory);
 
-	assert_eq!(Entries[1].Kind, Entry_Kind::Enum::File);
+	assert_eq!(Entries[1].Kind, Entry_Kind::PortEntry_Kind::File);
 
 	Virtual
 		.Atomic_Replace(Path::new("a/one.txt"), b"changed")
@@ -153,12 +153,12 @@ fn Virtual_Read_Write_Stat_Read_Directory_And_Glob() {
 
 	assert_eq!(
 		Virtual.Read(Path::new("a")).expect_err("read directory as file"),
-		Error::Enum::Is_A_Directory(PathBuf::from("a"))
+		Error::PortErrorEnum::Is_A_Directory(PathBuf::from("a"))
 	);
 
 	assert_eq!(
 		Virtual.Read(Path::new("../escape")).expect_err("parent traversal"),
-		Error::Enum::Invalid_Path {
+		Error::PortErrorEnum::Invalid_Path {
 			Path:PathBuf::from("../escape"),
 			Reason:"parent traversal is not allowed in the virtual adapter"
 				.to_string(),
@@ -168,7 +168,7 @@ fn Virtual_Read_Write_Stat_Read_Directory_And_Glob() {
 
 #[test]
 fn Virtual_Rename_Copy_Delete_And_Canonical() {
-	let Virtual = Virtual::Struct::New();
+	let Virtual = Virtual::PortVirtual::New();
 
 	Virtual.Write(Path::new("tree/a.txt"), b"a").expect("write a");
 
@@ -199,7 +199,7 @@ fn Virtual_Rename_Copy_Delete_And_Canonical() {
 		Virtual
 			.Rename(Path::new("tree"), Path::new("moved"), false)
 			.expect_err("rename over existing"),
-		Error::Enum::Already_Exists(PathBuf::from("moved"))
+		Error::PortErrorEnum::Already_Exists(PathBuf::from("moved"))
 	);
 
 	Virtual.Delete(Path::new("moved"), true).expect("delete tree");
@@ -215,7 +215,7 @@ fn Virtual_Rename_Copy_Delete_And_Canonical() {
 		Virtual
 			.Delete(Path::new("missing"), false)
 			.expect_err("delete missing"),
-		Error::Enum::Not_Found(PathBuf::from("missing"))
+		Error::PortErrorEnum::Not_Found(PathBuf::from("missing"))
 	);
 
 	assert_eq!(
@@ -239,7 +239,7 @@ fn Virtual_Rename_Copy_Delete_And_Canonical() {
 fn Local_Round_Trip_Through_Shared_Atomic_Write_And_Canonical() {
 	let Root = TestSupport::Scratch::Dir::Fn("hosted-file-port", "local");
 
-	let Local = Local::Struct::New();
+	let Local = Local::PortLocal::New();
 
 	let One = Root.join("nested").join("one.txt");
 
@@ -253,13 +253,13 @@ fn Local_Round_Trip_Through_Shared_Atomic_Write_And_Canonical() {
 
 	let Metadata = Local.Stat(&One).expect("stat one");
 
-	assert_eq!(Metadata.Kind, Entry_Kind::Enum::File);
+	assert_eq!(Metadata.Kind, Entry_Kind::PortEntry_Kind::File);
 
 	assert_eq!(Metadata.Size, 3);
 
 	let Link = Local.Link_Stat(&One).expect("link stat one");
 
-	assert_eq!(Link.Kind, Entry_Kind::Enum::File);
+	assert_eq!(Link.Kind, Entry_Kind::PortEntry_Kind::File);
 
 	assert!(!Link.Symlink);
 
@@ -318,23 +318,23 @@ fn Local_Round_Trip_Through_Shared_Atomic_Write_And_Canonical() {
 
 #[test]
 fn Remote_Delegates_And_Preserves_Errors() {
-	let Remote = Remote::Struct::From_Function(|Operation| {
+	let Remote = Remote::PortRemoteRow::From_Function(|Operation| {
 		match Operation {
-			Request::Enum::Read(Path) => {
-				Ok(Response::Enum::Bytes(
+			Request::PortRequestEnum::Read(Path) => {
+				Ok(Response::PortResponseEnum::Bytes(
 					Path.to_string_lossy().into_owned().into_bytes(),
 				))
 			},
 
-			Request::Enum::Stat(Path) => {
-				Err(Error::Enum::Remote {
-					Operation:Kind::Enum::Stat,
+			Request::PortRequestEnum::Stat(Path) => {
+				Err(Error::PortErrorEnum::Remote {
+					Operation:Kind::PortKindEnum::Stat,
 					Description:format!("missing {}", Path.display()),
 				})
 			},
 
 			Other => {
-				Err(Error::Enum::Not_Supported {
+				Err(Error::PortErrorEnum::Not_Supported {
 					Operation:Other.Kind(),
 					Reason:"test transport".to_string(),
 				})
@@ -349,15 +349,15 @@ fn Remote_Delegates_And_Preserves_Errors() {
 
 	assert_eq!(
 		Remote.Stat(Path::new("gone")).expect_err("remote stat"),
-		Error::Enum::Remote {
-			Operation:Kind::Enum::Stat,
+		Error::PortErrorEnum::Remote {
+			Operation:Kind::PortKindEnum::Stat,
 			Description:"missing gone".to_string(),
 		}
 	);
 
 	assert!(matches!(
 		Remote.Exists(Path::new("x")),
-		Err(Error::Enum::Not_Supported { .. })
+		Err(Error::PortErrorEnum::Not_Supported { .. })
 	));
 }
 
@@ -365,7 +365,7 @@ fn Remote_Delegates_And_Preserves_Errors() {
 fn Watch_Filters_Root_Recursion_And_Pattern() {
 	let Now = Instant::now();
 
-	let mut Watch = Watch::Struct::New(
+	let mut Watch = Watch::PortWatch::New(
 		PathBuf::from("root"),
 		false,
 		Some("**/*.txt".to_string()),
@@ -424,7 +424,7 @@ fn Watch_Filters_Root_Recursion_And_Pattern() {
 #[cfg(not(target_family = "wasm"))]
 #[test]
 fn Async_Adapter_Reads_Virtual() {
-	use super::{Async, Async::Trait as Async_Trait};
+	use super::{Async, Async::PortAsync as Async_Trait};
 
 	let Runtime = tokio::runtime::Builder::new_current_thread()
 		.enable_all()
@@ -432,7 +432,7 @@ fn Async_Adapter_Reads_Virtual() {
 		.expect("runtime");
 
 	Runtime.block_on(async {
-		let Provider = Async::Adapter::New(Virtual::Struct::New());
+		let Provider = Async::Adapter::New(Virtual::PortVirtual::New());
 
 		Provider
 			.Write(Path::new("async/one.txt"), b"async")
@@ -464,7 +464,7 @@ use super::{
 	Kind,
 	Local,
 	Provider,
-	Provider::Trait as Provider_Trait,
+	Provider::PortProvider as Provider_Trait,
 	Remote,
 	Request,
 	Response,
@@ -472,3 +472,10 @@ use super::{
 	Watch,
 };
 use crate::Debounce::Options;
+
+/// Contract law rows: closed Carrier families and absence law for the port.
+#[test]
+fn Emit_Held_Law_Rows_For_Closed_Families() {
+	assert!(Carrier::Assert_Contract_Coverage().Validate().is_ok());
+}
+

@@ -2,7 +2,7 @@
 
 /// What was published, as the store now holds it.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct PublishPublished {
 	pub Element:String,
 
 	pub Kind:String,

@@ -8,7 +8,7 @@
 /// machine's program renderer uses), then the fixed declaration wrapper is
 /// removed; no stub source text is parsed to obtain an initializer slot.
 pub(in crate::TypeScript::Machine) fn Fn(
-	Value:&Model::Value::Enum,
+	Value:&Model::Value::ModelValueEnum,
 ) -> Result<String, String> {
 	let Allocator = Allocator::default();
 

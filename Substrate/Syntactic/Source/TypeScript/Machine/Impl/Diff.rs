@@ -1,6 +1,6 @@
 //! # Syntactic::TypeScript::Machine::Impl::Diff: Diff
 
-impl super::super::super::Struct {
+impl super::super::super::TypeScriptMachine {
 	/// Compare the rendered text with the source and enter `Diff`.
 	///
 	/// # Errors
@@ -53,4 +53,4 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::Contract::State::Enum as State;
+use crate::TypeScript::Machine::Contract::State::ContractStateEnum as State;

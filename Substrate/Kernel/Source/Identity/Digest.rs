@@ -9,4 +9,4 @@
 //! - A type alias for `String`; no validation.
 
 /// A stable lowercase hex digest.
-pub type Type = String;
+pub type IdentityDigest = String;

@@ -38,33 +38,33 @@ mod Width;
 /// `Build` supplies the key; `Minimal`, `Version`, `Qualified` and `Filesystem`
 /// show its first twelve characters, while `JSON` carries the full key.
 pub fn Fn(
-	Projection:Projection::Enum,
+	Projection:Projection::RenderProjection,
 
-	Identity:&super::Struct,
+	Identity:&super::IdentityIdentity,
 
-	Build:&super::Digest::Type,
+	Build:&super::Digest::IdentityDigest,
 ) -> String {
 	let Key = Short::Fn(Build);
 
 	match Projection {
-		Projection::Enum::Minimal => format!("{}/{Key}", Identity.Product),
+		Projection::RenderProjection::Minimal => format!("{}/{Key}", Identity.Product),
 
-		Projection::Enum::Version => {
+		Projection::RenderProjection::Version => {
 			format!("{}+Build.{Key}", Identity.Version)
 		},
 
-		Projection::Enum::JSON => {
+		Projection::RenderProjection::JSON => {
 			format!(
 				"{{\"Identity\":{},\"Build\":\"{}\"}}",
 				super::Canonical::Fn::Fn(
-					super::Profile::Enum::Declared,
+					super::Profile::IdentityProfile::Declared,
 					Identity
 				),
 				Build.Text()
 			)
 		},
 
-		Projection::Enum::Qualified(Each) => {
+		Projection::RenderProjection::Qualified(Each) => {
 			format!(
 				"{}/{}/{}/{}/{}/{}/{}/{Key}",
 				Identity.Product,
@@ -77,7 +77,7 @@ pub fn Fn(
 			)
 		},
 
-		Projection::Enum::Filesystem(Each) => {
+		Projection::RenderProjection::Filesystem(Each) => {
 			format!(
 				"{}-{}-{}-{}-{}-{}-{}-{Key}",
 				Identity.Product,

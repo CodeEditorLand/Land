@@ -9,7 +9,7 @@
 //!
 //! - Appends verbatim; no newline is added.
 
-impl Struct {
+impl TextBuilderRow {
 	/// Appends one text fragment.
 	pub fn Text(&mut self, Value:&str) -> &mut Self {
 		self.Buffer.push_str(Value);
@@ -18,4 +18,4 @@ impl Struct {
 	}
 }
 
-use super::Struct;
+use super::TextBuilderRow;

@@ -14,6 +14,6 @@ pub fn Fn(Address:&str) -> Option<(Division, &'static str)> {
 }
 
 use crate::Vocabulary::Catalogue::{
-	Division::Enum as Division,
+	Division::CatalogueDivision as Division,
 	Lookup::{Address::Fn as Address, Resolve::Fn as Resolve},
 };

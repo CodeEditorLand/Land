@@ -4,7 +4,7 @@
 pub(in crate::TypeScript::Machine) fn Fn(
 	Decl:&VariableDeclaration<'_>,
 
-	Model:&mut Model::Source::Struct,
+	Model:&mut Model::Source::ModelSourceRow,
 
 	Source:&str,
 ) {
@@ -16,13 +16,13 @@ pub(in crate::TypeScript::Machine) fn Fn(
 		let Name = ID.to_string();
 
 		let Kind = match Name.ends_with("Diagram") {
-			true => Model::Declare::Kind::Enum::Diagram,
+			true => Model::Declare::Kind::DeclareKindEnum::Diagram,
 
 			false => {
 				match &Each.init {
 					Some(Init) => Expression_Kind(Init),
 
-					None => Model::Declare::Kind::Enum::Const,
+					None => Model::Declare::Kind::DeclareKindEnum::Const,
 				}
 			},
 		};

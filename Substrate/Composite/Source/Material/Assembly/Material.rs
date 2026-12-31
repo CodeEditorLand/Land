@@ -9,5 +9,5 @@ impl Assembly {
 	}
 }
 
-use super::Struct as Assembly;
-use crate::Material::Material::Struct as Material;
+use super::MaterialAssembly as Assembly;
+use crate::Material::Material::MaterialMaterial as Material;

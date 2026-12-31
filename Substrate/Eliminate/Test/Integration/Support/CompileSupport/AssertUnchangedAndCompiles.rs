@@ -20,7 +20,7 @@ use crate::Support::{
 	CompileSupport::{
 		AssertEliminatesAndCompiles::Fn as assert_eliminates_and_compiles,
 		Compile::Fn as Compile,
-		ScratchDir::Struct as ScratchDir,
+		ScratchDir::ScratchDirectory as ScratchDir,
 	},
 	TransformSupport::{
 		AssertEliminates::Fn as assert_eliminates,

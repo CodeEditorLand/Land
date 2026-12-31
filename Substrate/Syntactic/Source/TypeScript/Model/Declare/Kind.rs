@@ -6,7 +6,7 @@ pub mod Value;
 
 /// The declaration classes the source model recognises.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Enum {
+pub enum DeclareKindEnum {
 	/// `interface Name { ... }`.
 	Interface,
 
@@ -38,4 +38,4 @@ pub enum Enum {
 	Other,
 }
 
-use crate::TypeScript::Model::Type::Enum as Type;
+use crate::TypeScript::Model::Type::TypeScriptModelEnum as Type;

@@ -2,7 +2,7 @@
 
 /// The FPGA-like unit: identity, ports, attributes, body and emitted bitstream.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct StructureCell {
 	/// Stable identity (usually an ARRT path or a manifest name).
 	pub ID:String,
 
@@ -44,6 +44,6 @@ pub mod Ports_Of;
 pub mod Text;
 
 use crate::Graph::Structure::{
-	Attribute::Struct as Attribute_Struct,
-	Port::Struct as Port_Struct,
+	Attribute::StructureAttribute as Attribute_Struct,
+	Port::StructurePort as Port_Struct,
 };

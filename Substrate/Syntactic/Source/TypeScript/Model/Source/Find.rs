@@ -1,10 +1,8 @@
 //! # Syntactic::TypeScript::Model::Source::Find: Find
 
-impl super::Struct {
-	/// Find one declaration by name.
-	pub fn Find(&self, Name:&str) -> Option<&Declaration> {
-		self.Declarations.iter().find(|Each| Each.Name == Name)
-	}
+/// Finds one declaration row by name.
+pub fn Fn(Source:&super::ModelSourceRow, Name:&str) -> Option<&Declaration> {
+	Source.Body.Declarations.iter().find(|Each| Each.Body.Name == Name)
 }
 
-use crate::TypeScript::Model::Declare::Declaration::Struct as Declaration;
+use crate::TypeScript::Model::Declare::Declaration::DeclareDeclaration as Declaration;

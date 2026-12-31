@@ -20,7 +20,7 @@ pub fn Fn(Store:&Path) -> Result<usize, String> {
 		}
 
 		for One in &Row {
-			let Bytes = S!(Try(serde_json::to_vec(One)))?;
+			let Bytes = S!(Try(crate::Foundation::Family::Codec::Encode(&One.Key(), One)))?;
 
 			S!(Try(At.insert(One.Key().as_str(), Bytes.as_slice())))?;
 		}

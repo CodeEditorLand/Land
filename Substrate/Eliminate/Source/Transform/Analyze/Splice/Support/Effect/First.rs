@@ -6,7 +6,7 @@ pub(in super::super::super) fn Fn(Use:&Stmt, Read:proc_macro2::Span) -> bool {
 	let Start = Read.start();
 
 	let mut Walker =
-		Before::Struct { Found:false, Read:(Start.line, Start.column) };
+		Before::EffectBefore { Found:false, Read:(Start.line, Start.column) };
 
 	Walker.visit_stmt(Use);
 

@@ -1,8 +1,8 @@
 //! # Evidential::Record::Nested: render one indented record
 
-/// Render one indented record as the line `Detail` prints.
-pub fn Fn(Record:Enum, Field:&[&str]) -> String {
-	format!("	{}", super::Join::Fn(Record.Name(), Field))
+/// Render one indented record as the line `Detail` prints through its canonical Container row.
+pub fn Fn(Record:RecordWord, Field:&[&str]) -> String {
+	format!("	{}", super::Row::Line(&super::Row::New(Record, Field)))
 }
 
-use super::Word::Enum::Enum;
+use super::Word::Enum::RecordWord;

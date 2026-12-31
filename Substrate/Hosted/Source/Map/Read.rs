@@ -13,11 +13,11 @@
 //! - Reads the whole file into memory.
 
 /// Reads and parses a map file.
-pub fn Fn(Path:&Path) -> Result<Value, super::Error::Enum> {
+pub fn Fn(Path:&Path) -> Result<Value, super::Error::MapErrorEnum> {
 	crate::JSON::Parse::Fn(
-		&crate::File::Read::Fn(Path).map_err(super::Error::Enum::Read)?,
+		&crate::File::Read::Fn(Path).map_err(super::Error::MapErrorEnum::Read)?,
 	)
-	.map_err(super::Error::Enum::Parse)
+	.map_err(super::Error::MapErrorEnum::Parse)
 }
 
 use std::path::Path;

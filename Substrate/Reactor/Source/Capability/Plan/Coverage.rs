@@ -14,48 +14,48 @@
 impl super::Plan {
 	/// Summarize how this plan covers its requirements.
 	pub fn coverage(&self) -> super::super::Coverage {
-		let mut available = 0usize;
+		let mut available = Carrier::ContainerCount::Zero();
 
-		let mut legacy = 0usize;
+		let mut legacy = Carrier::ContainerCount::Zero();
 
-		let mut degraded = 0usize;
+		let mut degraded = Carrier::ContainerCount::Zero();
 
-		let mut unavailable = 0usize;
+		let mut unavailable = Carrier::ContainerCount::Zero();
 
 		let mut missing_capabilities = Vec::new();
 
 		for resolution in &self.resolutions {
 			match resolution.route {
-				super::super::Route::Native => available += 1,
+				super::super::Route::Native => available += Carrier::ContainerCount::One(),
 
 				super::super::Route::Legacy => {
-					legacy += 1;
+					legacy += Carrier::ContainerCount::One();
 
 					missing_capabilities.push(resolution.capability);
 				},
 
 				super::super::Route::Degraded => {
-					degraded += 1;
+					degraded += Carrier::ContainerCount::One();
 
 					missing_capabilities.push(resolution.capability);
 				},
 
 				super::super::Route::Unavailable => {
-					unavailable += 1;
+					unavailable += Carrier::ContainerCount::One();
 
 					missing_capabilities.push(resolution.capability);
 				},
 			}
 		}
 
-		let total = self.resolutions.len();
+		let total = Carrier::ContainerCount::New(self.resolutions.len() as u64);
 
 		super::super::Coverage {
 			total,
 
 			available,
 
-			missing:total - available,
+			missing:total.Saturating_Sub(available),
 
 			fallback:legacy + degraded,
 

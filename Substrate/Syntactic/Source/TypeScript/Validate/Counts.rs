@@ -13,10 +13,10 @@ pub fn Fn(
 		Ok(Report) => {
 			let mut Counts = bbtree::unsync::BBTreeMap::new();
 
-			for Each in &Report.Diagnostics {
-				match Each.Severity.as_str() {
+			for Each in &Report.Body.Diagnostics {
+				match Each.Body.Severity.as_str() {
 					"error" => {
-						*Counts.entry(Each.Code.clone()).or_insert(0usize) += 1;
+						*Counts.entry(Each.Body.Code.clone()).or_insert(0usize) += 1;
 					},
 
 					_ => {},
@@ -46,4 +46,4 @@ use tsrs_execute::{
 };
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
 
-use crate::TypeScript::Validate::{Report::Struct as Report, Text::Fn as Text};
+use crate::TypeScript::Validate::{Report::ValidateReportRow as Report, Text::Fn as Text};

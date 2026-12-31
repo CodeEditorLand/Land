@@ -17,13 +17,13 @@
 /// becomes `None`.
 pub(super) fn Fn(
 	At:&Path,
-) -> super::super::Error::Result::Type<Option<super::super::Digest::Type>> {
+) -> super::super::Error::Result::ErrorResultType<Option<super::super::Digest::IdentityDigest>> {
 	let Bytes = M!(Take_Ok(std::fs::read(At), Each, Each, {
 		match Each.kind() {
 			std::io::ErrorKind::NotFound => return Ok(None),
 
 			_ => {
-				return Err(super::super::Error::Enum::IO(format!(
+				return Err(super::super::Error::IdentityErrorEnum::IO(format!(
 					"{}: {Each}",
 					At.display()
 				)));
@@ -31,7 +31,7 @@ pub(super) fn Fn(
 		}
 	}));
 
-	Ok(Some(super::super::Digest::Type::Fn(&Bytes)))
+	Ok(Some(super::super::Digest::IdentityDigest::Fn(&Bytes)))
 }
 
 use std::path::Path;

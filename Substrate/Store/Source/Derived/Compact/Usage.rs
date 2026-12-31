@@ -25,7 +25,7 @@
 
 /// One measured redb database usage.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub struct Struct {
+pub struct CompactUsage {
 	/// On-disk file length in bytes.
 	pub File_Bytes:u64,
 
@@ -48,7 +48,7 @@ pub struct Struct {
 	pub Write_Amplification_Basis_Points:Option<u32>,
 }
 
-impl Struct {
+impl CompactUsage {
 	/// One tab-free `key=value` usage fragment.
 	pub fn Line(&self) -> String {
 		format!(

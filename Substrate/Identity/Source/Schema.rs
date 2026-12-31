@@ -37,4 +37,4 @@ mod Known;
 
 /// The schema number of one identity record.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct Type(u32);
+pub struct IdentitySchema(u32);

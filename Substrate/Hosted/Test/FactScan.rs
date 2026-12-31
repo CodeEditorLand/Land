@@ -206,7 +206,7 @@ fn Digest_JSON_And_Pairs_Match_Their_Material() {
 
 #[test]
 fn Record_Envelope_Roundtrips_And_Rejects_Foreign_Identity() {
-	let Record:Record::Struct<Payload> = Record::Struct::New(
+	let Record:Record::FactScanRecordRow<Payload> = Record::FactScanRecordRow::New(
 		"key-1",
 		"v1",
 		"vs/a.ts",
@@ -225,7 +225,7 @@ fn Record_Envelope_Roundtrips_And_Rejects_Foreign_Identity() {
 		 \"Data\":{\"Kind\":\"Contribution\",\"Value\":[\"row\"]}}"
 	));
 
-	let Decoded:Record::Struct<Payload> =
+	let Decoded:Record::FactScanRecordRow<Payload> =
 		serde_json::from_str(&Text).expect("record decodes");
 
 	assert!(Decoded.Matches(
@@ -293,7 +293,7 @@ fn Record_Envelope_Roundtrips_And_Rejects_Foreign_Identity() {
 		"other-enums"
 	));
 
-	let Rejected:Record::Struct<Payload> = Record::Struct::New(
+	let Rejected:Record::FactScanRecordRow<Payload> = Record::FactScanRecordRow::New(
 		"key-1",
 		"v1",
 		"vs/a.ts",
@@ -333,7 +333,7 @@ fn Record_Envelope_Roundtrips_And_Rejects_Foreign_Identity() {
 
 	Foreign["Schema"] = serde_json::json!("land.fact-cache/other");
 
-	let Foreign:Record::Struct<Payload> =
+	let Foreign:Record::FactScanRecordRow<Payload> =
 		serde_json::from_value(Foreign).expect("foreign schema still decodes");
 
 	assert!(!Foreign.Matches(
@@ -652,7 +652,7 @@ fn Parallel_Helpers_Preserve_Order_And_Clamp_Workers() {
 
 #[test]
 fn Stats_Render_The_Diagnostic_Line_And_Version_Is_Stamped() {
-	let Stats = Stats::Struct {
+	let Stats = Stats::FactScanStatsRow {
 		Files:2,
 
 		Scanned:1,
@@ -717,7 +717,7 @@ fn Stats_Render_The_Diagnostic_Line_And_Version_Is_Stamped() {
 		 garbage_collected=2"
 	);
 
-	let Read_Only = Stats::Struct { Cache_Read_Only:true, ..Stats.clone() };
+	let Read_Only = Stats::FactScanStatsRow { Cache_Read_Only:true, ..Stats.clone() };
 
 	assert!(Read_Only.Line().contains("cache_read_only=on"));
 
@@ -800,7 +800,7 @@ fn Configuration_Resolve_Reads_Gate_And_Overrides() {
 
 	assert_eq!(Defaults.Threads, 0);
 
-	let Fallback_Struct = Hosted::FactScan::Configuration::Struct::default();
+	let Fallback_Struct = Hosted::FactScan::Configuration::FactScanConfigurationRow::default();
 
 	assert_eq!(Fallback_Struct.Batch_Records, Default_Batch_Records);
 

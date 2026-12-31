@@ -22,9 +22,9 @@ fn Fn() {
 	assert_eq!(
 		LibraryStore::Foundation::Family::All::Fn()
 			.into_iter()
-			.find(|Each| Each.Name == "Step")
+			.find(|Each| Each.Name() == "Step")
 			.expect("the step family is registered")
-			.Check,
+			.Check(),
 		"Step_Consistent"
 	);
 }

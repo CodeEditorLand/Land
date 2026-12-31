@@ -9,7 +9,7 @@
 //!
 //! - Reads the family descriptor only; no store access.
 
-/// Render one family's rows as a table using the family's field list and title.
+/// Render one family's rows as a table using the canonical Ontology TypeDescriptor projection.
 pub fn Fn(
 	Element:&str,
 
@@ -19,13 +19,14 @@ pub fn Fn(
 
 	Rows:&[serde_json::Value],
 ) -> String {
-	let Headers:Vec<&str> = Family.Field.to_vec();
+	let Names = Family.Field();
 
-	let Table:Vec<Vec<super::super::Cells::Cell::Enum>> = Rows
+	let Headers:Vec<&str> = Names.iter().map(|Each| Each.as_str()).collect();
+
+	let Table:Vec<Vec<super::super::Cells::Cell::Struct>> = Rows
 		.iter()
 		.map(|Row| {
-			Family
-				.Field
+			Headers
 				.iter()
 				.map(|Field| super::super::Cells::Cell_Of::Fn(Row, Field))
 				.collect()
@@ -34,11 +35,11 @@ pub fn Fn(
 
 	super::super::Cells::Render_Cells::Fn(
 		Element,
-		Family.Title,
+		&Family.Title(),
 		Revision,
 		&Headers,
 		&Table,
 	)
 }
 
-use Tabular::Record::Descriptor::Struct as Descriptor;
+use Tabular::Record::Descriptor::RecordDescriptor as Descriptor;

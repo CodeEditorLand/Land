@@ -2,7 +2,7 @@
 
 pub fn Fn(Input:&str) {
 	let Result =
-		Transform::Apply::Preserve::Fn(Input, &Options::Struct::Default())
+	Transform::Apply::Preserve::Fn(Input, &Options::New::Fn())
 			.expect("transform");
 
 	assert!(

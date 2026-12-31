@@ -7,7 +7,15 @@ pub(super) fn Fn<T:serde::Serialize>(
 
 	Key:impl Fn(&T) -> String,
 ) -> String {
-	Tabular::Storage::Row::Digest::Fn(Rows, Key).unwrap_or_default()
+	let Typed:Vec<Tabular::Record::Codec::Row> = Rows
+		.iter()
+		.filter_map(|Each| {
+			crate::Foundation::Family::Codec::Project(&Key(Each), Each).ok()
+		})
+		.collect();
+
+	Tabular::Storage::Row::Digest::Typed(&Typed, |Each| Each.Key.clone())
+		.unwrap_or_default()
 }
 
 use super::*;

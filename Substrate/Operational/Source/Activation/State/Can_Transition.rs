@@ -9,9 +9,9 @@
 //!
 //! - A closed transition table.
 
-impl super::Enum {
+impl super::ActivationStateEnum {
 	/// Whether the transition from `self` to `To` is legal.
-	pub fn Can_Transition(self, To:super::Enum) -> bool {
+	pub fn Can_Transition(self, To:super::ActivationStateEnum) -> bool {
 		match self {
 			Self::Idle => matches!(To, Self::Ready | Self::Failed),
 

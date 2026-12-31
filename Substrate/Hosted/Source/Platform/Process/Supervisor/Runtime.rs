@@ -1198,7 +1198,7 @@ mod Test {
 	}
 
 	#[tokio::test]
-	async fn Supervisor_Streams_Correlated_Logs_And_Settles_A_Natural_Exit() {
+	async fn Stream_Correlated_Logs_And_Settle_Natural_Exit() {
 		let Events = Arc::new(Standard_Mutex::new(Vec::new()));
 
 		let Specification = ChildSpecification::New(
@@ -1278,7 +1278,7 @@ mod Test {
 	}
 
 	#[tokio::test]
-	async fn Supervisor_Stop_Terminates_A_Long_Running_Child() {
+	async fn Stop_Terminates_Long_Running_Child() {
 		#[cfg(windows)]
 		let Command = crate::Process::Specification::New("cmd")
 			.With_Arguments(["/C", "ping -n 30 127.0.0.1 > nul"]);
@@ -1308,7 +1308,7 @@ mod Test {
 	}
 
 	#[tokio::test]
-	async fn Supervisor_Readiness_Failure_Terminates_The_Child() {
+	async fn Terminate_Child_On_Readiness_Failure() {
 		#[cfg(windows)]
 		let Command = crate::Process::Specification::New("cmd")
 			.With_Arguments(["/C", "ping -n 30 127.0.0.1 > nul"]);
@@ -1352,7 +1352,7 @@ mod Test {
 	}
 
 	#[tokio::test]
-	async fn Supervisor_Adopts_An_Active_Name_And_Refuses_A_Stopping_Name() {
+	async fn Adopt_Active_Name_And_Refuse_Stopping_Name() {
 		#[cfg(windows)]
 		let Command = crate::Process::Specification::New("cmd")
 			.With_Arguments(["/C", "ping -n 30 127.0.0.1 > nul"]);
@@ -1393,7 +1393,7 @@ mod Test {
 	}
 
 	#[tokio::test]
-	async fn Supervisor_Spawn_Failure_Settles_Before_Start_Returns_Error() {
+	async fn Settle_Spawn_Failure_Before_Start_Returns_Error() {
 		let Specification = ChildSpecification::New(
 			"supervisor-test-spawn-failure",
 			crate::Process::Specification::New(
@@ -1418,7 +1418,7 @@ mod Test {
 	}
 
 	#[tokio::test]
-	async fn Supervisor_Refuses_A_Restart_Worker_After_A_Deliberate_Stop() {
+	async fn Refuse_Restart_Worker_After_Deliberate_Stop() {
 		let Name = "supervisor-test-stopped-in-progress";
 
 		let Inner = Entry(Name);
@@ -1446,6 +1446,12 @@ mod Test {
 		assert_eq!(Snapshot.Phase, Phase::Backing_Off);
 
 		assert_eq!(Snapshot.PID, None);
+	}
+
+	/// Contract law rows: closed Carrier families consumed by the supervisor runtime tests.
+	#[test]
+	fn Emit_Held_Law_Rows_For_Closed_Supervisor_Families() {
+		assert!(Carrier::Assert_Contract_Coverage().Validate().is_ok());
 	}
 }
 

@@ -8,4 +8,4 @@
 //!
 //! - Marker impl only.
 
-impl super::super::super::Canonical::Value for super::Struct {}
+impl super::super::super::Canonical::Value for super::SnapshotTree {}

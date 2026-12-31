@@ -56,7 +56,7 @@ pub const Max_Threads:usize = 64;
 
 /// Configuration of one scan's per-file cache.
 #[derive(Clone, Debug)]
-pub struct Struct {
+pub struct FactScanConfigurationRow {
 	/// Whether records are read and written.
 	pub Enabled:bool,
 
@@ -81,9 +81,9 @@ pub struct Struct {
 	pub Threads:usize,
 }
 
-impl Default for Struct {
+impl Default for FactScanConfigurationRow {
 	fn default() -> Self {
-		Struct {
+		FactScanConfigurationRow {
 			Enabled:false,
 
 			Directory:std::path::PathBuf::new(),

@@ -59,7 +59,7 @@ fn Fn() {
 	let Diagnostics =
 		LibraryStore::Build::Check::Run::Fn(&Store).expect("runs checks");
 
-	let Bad:Vec<&LibraryStore::Build::Check::Diagnostic::Struct> = Diagnostics
+	let Bad:Vec<&LibraryStore::Build::Check::Diagnostic::CheckDiagnostic> = Diagnostics
 		.iter()
 		.filter(|Each| {
 			Each.Check == "Every_Host_Has_An_Entry"
@@ -83,7 +83,7 @@ fn Fn() {
 	let Diagnostics =
 		LibraryStore::Build::Check::Run::Fn(&Store).expect("runs checks");
 
-	let Bad:Vec<&LibraryStore::Build::Check::Diagnostic::Struct> = Diagnostics
+	let Bad:Vec<&LibraryStore::Build::Check::Diagnostic::CheckDiagnostic> = Diagnostics
 		.iter()
 		.filter(|Each| Each.Check == "Every_Host_Entry_Points_At_An_Artefact")
 		.collect();

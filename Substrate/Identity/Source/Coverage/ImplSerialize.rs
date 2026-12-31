@@ -9,7 +9,7 @@
 //!
 //! - Writes an empty digest for the variants that carry none.
 
-impl Serialize for super::Enum {
+impl Serialize for super::IdentityCoverageEnum {
 	fn serialize<Each:Serializer>(
 		&self,
 

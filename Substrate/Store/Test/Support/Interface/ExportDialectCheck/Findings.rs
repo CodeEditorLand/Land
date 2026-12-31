@@ -5,7 +5,7 @@
 //! - `Fn` provides the `Findings` fixture.
 
 /// The `Every_Export_Has_A_Dialect` diagnostics of one check run.
-pub fn Fn(At:&Path) -> Vec<Check::Diagnostic::Struct> {
+pub fn Fn(At:&Path) -> Vec<Check::Diagnostic::CheckDiagnostic> {
 	Check::Run::Fn(At)
 		.expect("check run")
 		.into_iter()

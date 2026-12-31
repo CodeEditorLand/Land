@@ -4,6 +4,6 @@
 pub fn Fn(Text:&str) -> Digest { Kernel::Identity::DigestOf::Fn(Text) }
 
 use crate::Foundation::Seal::{
-	Digest::Type as Digest,
+	Digest::SealDigest as Digest,
 	Digest_Of::Fn as Digest_Of,
 };

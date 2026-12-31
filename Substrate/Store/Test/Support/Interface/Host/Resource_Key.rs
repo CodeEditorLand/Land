@@ -20,4 +20,4 @@ pub fn Fn(From:&str) -> String {
 	}
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Shared::Fixture::SharedFixture as Fixture;

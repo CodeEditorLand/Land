@@ -7,4 +7,4 @@ impl Assembly {
 	}
 }
 
-use super::Struct as Assembly;
+use super::MaterialAssembly as Assembly;

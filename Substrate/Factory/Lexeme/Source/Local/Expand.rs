@@ -24,4 +24,4 @@ use Lexical::Lexeme::Piece::Convert::{
 	To_Stream::Fn as To_Stream,
 };
 
-use super::{Local_Table, Request::Struct as Request};
+use super::{Local_Table, Request::LocalRequestRow as Request};

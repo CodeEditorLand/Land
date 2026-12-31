@@ -4,15 +4,15 @@
 fn Fn() {
 	let Store = crate::Support::Shared::Scratch::Fn("derived-audit-drift");
 
-	let Valid = Row::Type {
-		Kind:Kind::Enum::CrossLanguage,
+	let Valid = Row::DerivedRowType {
+		Kind:Kind::DerivedKindEnum::CrossLanguage,
 
 		Key:String::from("Sample"),
 
-		Values:vec![Column::Type {
+		Values:vec![Column::DerivedColumn {
 			Name:String::from("Contract"),
 
-			Value:Value::Enum::Text(String::from("Sample")),
+			Value:Value::DerivedValueEnum::Text(String::from("Sample")),
 		}],
 
 		Provenance:String::from("Test.Derived"),
@@ -81,7 +81,7 @@ fn Fn() {
 	};
 
 	let mut Ahead:serde_json::Value =
-		serde_json::from_slice(&Original).expect("decodes");
+		LibraryStore::Foundation::Metadata::Decode(&Original).expect("decodes");
 
 	Ahead["Schema"] =
 		serde_json::Value::String(String::from("Land.Derived.CrossLanguage/9"));
@@ -111,7 +111,7 @@ fn Fn() {
 		Write.commit().expect("commits");
 	}
 
-	let Problem = Read::Fn(&Store, Kind::Enum::CrossLanguage)
+	let Problem = Read::Fn(&Store, Kind::DerivedKindEnum::CrossLanguage)
 		.expect_err("newer schema refused");
 
 	assert!(Problem.contains("newer"), "problem was: {Problem}");

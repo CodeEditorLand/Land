@@ -6,4 +6,4 @@ pub static Const:Mutex<DedupState> =
 
 use std::sync::Mutex;
 
-use super::DedupState::Struct as DedupState;
+use super::DedupState::StateDedupState as DedupState;

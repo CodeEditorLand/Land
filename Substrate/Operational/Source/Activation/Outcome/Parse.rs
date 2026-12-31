@@ -9,7 +9,7 @@
 //!
 //! - An unknown name yields `None`.
 
-impl super::Enum {
+impl super::ActivationOutcomeEnum {
 	/// Parse an outcome from its lowercase or Debug name.
 	pub fn Parse(Name:&str) -> Option<Self> {
 		match Name {

@@ -57,8 +57,8 @@ impl Atlas {
 
 use bbtree::unsync::BBTreeSet;
 
-use super::Struct as Atlas;
+use super::AtlasAtlas as Atlas;
 use crate::{
-	Foundation::Seal::{Digest::Type as Digest, Digest_Of::Fn as Digest_Of},
-	Structure::Atlas::Node::Struct as Node,
+	Foundation::Seal::{Digest::SealDigest as Digest, Digest_Of::Fn as Digest_Of},
+	Structure::Atlas::Node::AtlasNode as Node,
 };

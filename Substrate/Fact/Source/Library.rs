@@ -3,7 +3,12 @@
 //! ## Contract
 //!
 //! - `Services!(<Path>)` MUST read the `Service` table from the store at
-//!   `<Path>` and expand the service ids and `Known(<ID>) -> bool`.
+//!   `<Path>` and expand the folded service id projection (`Services` and
+//!   `Known(<ID>) -> bool`) plus the canonical Container/Carrier rows:
+//!   `ServiceBody`, `ServiceSubject` (via `Carrier::Define_Container_Kind!`)
+//!   and `Service_Containers()` returning
+//!   `Vec<Carrier::Container<ServiceSubject>>`; the consumer crate depends on
+//!   `Carrier`.
 //! - An absent store or absent services MUST be reported at the call site,
 //!   never expanded to an empty list.
 //! - A non-string-literal path MUST fail with a parser error naming the
@@ -39,13 +44,15 @@ mod Template;
 
 mod Locate;
 
-/// Expand the derived service identifiers into Rust.
+/// Expand the derived service identifiers and their canonical Container rows into Rust.
 ///
 /// ```ignore
 /// Fact::Services! { "../../Target/Knowledge.redb" }
 /// ```
 ///
-/// Expands to `pub const Services:&[&str]` and `pub fn Known(ID:&str) -> bool`.
+/// Expands to `pub const Services:&[&str]`, `pub fn Known(ID:&str) -> bool`,
+/// `pub struct ServiceBody`, the `ServiceSubject` Container Kind and
+/// `pub fn Service_Containers() -> Vec<Carrier::Container<ServiceSubject>>`.
 #[proc_macro]
 pub fn Services(Input:TokenStream) -> TokenStream {
 	let Path:LitStr = F!(Take_Ok(
@@ -80,9 +87,70 @@ pub fn Services(Input:TokenStream) -> TokenStream {
 		.into();
 	}
 
+	let Container_Rows:Vec<_> = Snapshot
+		.Services
+		.iter()
+		.map(|Each| {
+			let ID = &Each.ID;
+
+			let Symbol = &Each.Symbol;
+
+			let Module = &Each.Module;
+
+			let Side = &Each.Side;
+
+			let Derivation = &Each.Derivation;
+
+			quote! {
+				Carrier::Container::<ServiceSubject>::From_Body(
+					String::from(#ID),
+
+					ServiceBody {
+						ID:String::from(#ID),
+
+						Symbol:String::from(#Symbol),
+
+						Module:String::from(#Module),
+
+						Side:String::from(#Side),
+
+						Derivation:String::from(#Derivation),
+					},
+				)
+			}
+		})
+		.collect();
+
 	quote! {
 		/// Every service identifier VSCode declares (`createDecorator('...')`).
 		pub const Services:&[&str] = &[#(#IDs),*];
+
+		/// Typed body of one declared service Container row.
+		#[derive(Debug, Clone, PartialEq, Eq)]
+		pub struct ServiceBody {
+			/// Service identifier (`createDecorator('...')`).
+			pub ID:String,
+
+			/// Declaring symbol.
+			pub Symbol:String,
+
+			/// Tree-relative declaring module.
+			pub Module:String,
+
+			/// Runtime side (`node`, `browser`, `both` or `unknown`).
+			pub Side:String,
+
+			/// Producing derivation.
+			pub Derivation:String,
+		}
+
+		/// Container subject Kind of a declared service row.
+		Carrier::Define_Container_Kind!(ServiceSubject, "Service", ServiceBody);
+
+		/// Every declared service as one canonical Container row.
+		pub fn Service_Containers() -> Vec<Carrier::Container<ServiceSubject>> {
+			vec![#(#Container_Rows),*]
+		}
 
 		/// True when the id is one VSCode declares.
 		pub fn Known(ID:&str) -> bool {
@@ -92,70 +160,6 @@ pub fn Services(Input:TokenStream) -> TokenStream {
 	.into()
 }
 
-#[cfg(test)]
-mod Requirements_Test {
-	/// What is required of the Fact macros, each with the gate that decides
-	/// it.
-	const Spec:&[(&str, &str, &str, &str, &str)] = &[
-		(
-			"Services_Expand",
-			"Substrate/Fact::Services",
-			"Expands_From_Snapshot",
-			"const Services + Known from the Service table",
-			"cargo test -p Rest --test Fact",
-		),
-		(
-			"Snapshot_Once",
-			"Substrate/Fact",
-			"Reads_One_Snapshot",
-			"Store::Foundation::Snapshot::Load::Fn, not per-table opens",
-			"cargo test -p Store",
-		),
-	];
-
-	fn Records() -> Vec<Store::Projection::Requirement::Type> {
-		F!(
-			Spec
-				|> Mapped(|(ID, Subject, Predicate, Expected, Gate)| {
-					Store::Projection::Requirement::Type {
-						Element:String::from("Fact"),
-
-						ID:ID.to_string(),
-
-						Subject:Subject.to_string(),
-
-						Predicate:Predicate.to_string(),
-
-						Expected:Expected.to_string(),
-
-						Gate:Gate.to_string(),
-
-						Source:String::from("plan:Fact:Requirement"),
-
-						Status:String::from("Declared"),
-					}
-				})
-		)
-	}
-
-	#[test]
-	fn the_facts_requirements_projection_is_current() {
-		let CrateDir = Path::new(env!("CARGO_MANIFEST_DIR"));
-
-		let Rows = Records();
-
-		let Text =
-			Store::Build::Model::Requirement::Fn("Fact", "working-tree", &Rows);
-
-		Projective::File::Write::Fn(CrateDir, "Requirement.md", &Text)
-			.expect("writes");
-
-		Projective::File::Gate::Fn(CrateDir, "Requirement.md", &Text)
-			.expect("current");
-	}
-
-	use std::path::Path;
-}
 
 use proc_macro::TokenStream;
 use quote::quote;

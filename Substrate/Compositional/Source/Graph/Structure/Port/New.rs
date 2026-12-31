@@ -7,8 +7,8 @@ impl Port {
 	}
 }
 
-use super::Struct as Port;
+use super::StructurePort as Port;
 use crate::Graph::Vocabulary::{
-	Port_Direction::Enum as Port_Direction,
-	Port_Kind::Enum as Port_Kind,
+	Port_Direction::VocabularyPort_Direction as Port_Direction,
+	Port_Kind::VocabularyPort_Kind as Port_Kind,
 };

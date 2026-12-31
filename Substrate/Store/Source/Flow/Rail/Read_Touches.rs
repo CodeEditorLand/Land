@@ -12,7 +12,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Touch>, String> {
 			Table::Structure::Flow::Touch::Const,
 		)?,
 		|Key, Bytes| {
-			S!(Spanned(serde_json::from_slice(Bytes), "touch `{}`: {}", Key))
+			S!(Spanned(crate::Foundation::Family::Codec::Decode(Bytes), "touch `{}`: {}", Key))
 		},
 	)?;
 

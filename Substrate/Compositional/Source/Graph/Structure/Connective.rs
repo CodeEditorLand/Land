@@ -3,7 +3,7 @@
 /// The folded graph: unique sorted nodes, unique sorted connections and one
 /// stable digest.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct StructureConnective {
 	/// Every node, sorted by canonical key.
 	pub Nodes:Vec<Node>,
 
@@ -45,6 +45,6 @@ pub mod Text;
 pub mod Validate;
 
 use crate::Graph::{
-	Structure::Connection::Struct as Connection,
-	Vocabulary::{Digest::Type as Digest, Node::Enum as Node},
+	Structure::Connection::StructureConnection as Connection,
+	Vocabulary::{Digest::VocabularyDigest as Digest, Node::VocabularyNode as Node},
 };

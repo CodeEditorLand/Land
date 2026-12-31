@@ -46,5 +46,8 @@ pub mod Descriptor_Carries_Every_Declared_Field_And_Callback;
 #[path = "Descriptor/Key_Mode_Exposes_Three_Distinct_Copyable_Variants.rs"]
 pub mod Key_Mode_Exposes_Three_Distinct_Copyable_Variants;
 
+#[path = "Descriptor/Descriptor_Projects_To_Ontology_TypeDescriptor.rs"]
+pub mod Descriptor_Projects_To_Ontology_TypeDescriptor;
+
 #[path = "Descriptor/Support.rs"]
 pub mod Support;

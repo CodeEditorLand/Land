@@ -19,7 +19,7 @@
 
 /// Adapter-independent metadata for one path.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Struct {
+pub struct PortMetadataRow {
 	/// The target kind, or `Symbolic_Link` for an unfollowed link.
 	pub Kind:Entry_Kind,
 
@@ -39,7 +39,7 @@ pub struct Struct {
 	pub Read_Only:bool,
 }
 
-impl Struct {
+impl PortMetadataRow {
 	/// Maps OS metadata and a separate symlink flag.
 	pub fn From_Std(Metadata:&std::fs::Metadata, Symlink:bool) -> Self {
 		let Kind = if Metadata.is_dir() {
@@ -87,4 +87,4 @@ fn Millis(Time:Option<SystemTime>) -> u64 {
 
 use std::time::SystemTime;
 
-use super::Entry_Kind::Enum as Entry_Kind;
+use super::Entry_Kind::PortEntry_Kind as Entry_Kind;

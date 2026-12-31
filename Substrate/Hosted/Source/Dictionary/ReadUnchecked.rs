@@ -14,7 +14,7 @@
 //! - The shape error variant is never produced here.
 
 /// Reads `Dictionary.json` and extracts its `surfaces` entries leniently.
-pub fn Fn(Path:&Path) -> Result<BBTreeSet<String>, super::Error::Enum> {
+pub fn Fn(Path:&Path) -> Result<BBTreeSet<String>, super::Error::DictionaryErrorEnum> {
 	let Value = super::Value::Fn(Path)?;
 
 	Ok(super::Surfaces::Fn(&Value))

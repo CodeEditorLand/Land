@@ -6,7 +6,7 @@
 
 /// One valid export row.
 pub fn Fn() -> Export::Type {
-	let Record = Composite::Vocabulary::Export::Export::Struct::New(
+	let Record = Composite::Vocabulary::Export::Export::ExportExport::New(
 		"Rest/transform",
 		"Rest",
 		"rest.assembly",

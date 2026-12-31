@@ -26,7 +26,7 @@ fn Fn() {
 		Piece::Leaf(Leaf::Ident("tail")),
 	];
 
-	let mut Cursor = Cursor::Struct::New(&Pieces);
+	let mut Cursor = Cursor::DeclareCursor::New(&Pieces);
 
 	assert_eq!(Cursor.Peek_Ident(), Some("atom"));
 
@@ -66,11 +66,11 @@ fn Fn() {
 
 	let Only = [Trivia()];
 
-	let mut Only_Trivia = Cursor::Struct::New(&Only);
+	let mut Only_Trivia = Cursor::DeclareCursor::New(&Only);
 
 	assert!(Only_Trivia.Done());
 
-	let mut Empty = Cursor::Struct::New(&[]);
+	let mut Empty = Cursor::DeclareCursor::New(&[]);
 
 	assert!(Empty.Peek().is_none());
 
@@ -81,7 +81,7 @@ use proc_macro2::{Span, TokenStream};
 use Lexical::{
 	Declare::{
 		Block as Block_Module,
-		Block::{Argument, Body::Enum as Body},
+		Block::{Argument, Body::BlockBodyEnumType as Body},
 		Cursor,
 	},
 	Lexeme::{
@@ -90,11 +90,11 @@ use Lexical::{
 				From_Stream::Fn as From_Stream,
 				Group_Of::Fn as Group_Of,
 			},
-			Enum as Piece,
+			LexemePiece as Piece,
 			Token::{
-				Delimiter::Enum as Delimiter,
-				Kind::Enum as Kind,
-				Leaf::Struct as Leaf,
+				Delimiter::TokenDelimiter as Delimiter,
+				Kind::TokenKindEnum as Kind,
+				Leaf::TokenLeaf as Leaf,
 			},
 		},
 		Render,

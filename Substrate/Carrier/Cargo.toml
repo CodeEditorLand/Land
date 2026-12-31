@@ -1,0 +1,44 @@
+# Carrier - domain-neutral Container/Carrier algebra core.
+
+[package]
+# authors = ["Source\u2009\ud83d\udd8b\ufe0f\u2009Open\u2009\ud83d\udc50\ud83c\udffb\u2009<Source/Open@Editor.Land>"]
+description = "Carrier - Domain-neutral Container/Carrier algebra: Container rows, Carrier sorts, Link/Facet/Channel/Placeholder and Container measurement."
+edition = "2024"
+license = "CC0-1.0"
+name = "Carrier"
+publish = false
+repository = "https://github.com/CodeEditorLand/Land"
+rust-version = "1.85"
+version = "0.0.1"
+
+[lints.cargo]
+unused_workspace_dependencies = "allow"
+unused_workspace_package_fields = "allow"
+missing_lints_inheritance = "allow"
+unused_dependencies = "allow"
+
+[lints.rust]
+non_camel_case_types = "allow"
+non_snake_case = "allow"
+non_upper_case_globals = "allow"
+
+[lib]
+name = "Carrier"
+path = "Source/Library.rs"
+
+[[test]]
+name = "Ontology"
+path = "Test/Ontology.rs"
+
+[[test]]
+name = "Law"
+path = "Test/Law.rs"
+
+[[test]]
+name = "Alembic"
+path = "Test/Alembic.rs"
+
+[dependencies]
+# --- External crates ---
+bbtree = { path = "../../Dependency/Development/Dependency/bbtree/bbtree", features = ["serde"] }
+serde = { version = "1.0.230", features = ["derive"] }

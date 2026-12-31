@@ -10,17 +10,17 @@
 //!
 //! - Holds a message only, not the path; the caller adds the path prefix.
 
-impl Enum {
+impl DictionaryErrorEnum {
 	/// The underlying failure message without a path prefix.
 	pub fn Message(&self) -> &str {
 		match self {
-			Enum::Read(Message) => Message,
+			DictionaryErrorEnum::Read(Message) => Message,
 
-			Enum::Parse(Message) => Message,
+			DictionaryErrorEnum::Parse(Message) => Message,
 
-			Enum::Shape(Message) => Message,
+			DictionaryErrorEnum::Shape(Message) => Message,
 		}
 	}
 }
 
-use super::Enum;
+use super::DictionaryErrorEnum;

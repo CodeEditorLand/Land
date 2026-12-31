@@ -14,7 +14,7 @@
 
 /// Read the stored record bytes for one key, without decoding.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::Struct,
+	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
 	Key:&str,
 ) -> Option<Vec<u8>> {

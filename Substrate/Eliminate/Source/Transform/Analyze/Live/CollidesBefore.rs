@@ -19,7 +19,7 @@ pub fn Fn(Initializer:&Expr, Use:&Stmt, Read:proc_macro2::Span) -> bool {
 
 	let Start = Read.start();
 
-	let mut Collector = BeforeIdentifiers::Struct {
+	let mut Collector = BeforeIdentifiers::BeforeBeforeIdentifiers {
 		Names:vec![],
 
 		Read:(Start.line, Start.column),

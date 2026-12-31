@@ -23,4 +23,4 @@ impl Port_Kind {
 	}
 }
 
-use super::Enum as Port_Kind;
+use super::VocabularyPort_Kind as Port_Kind;

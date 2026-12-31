@@ -19,4 +19,4 @@ impl Cfg {
 	}
 }
 
-use super::Struct as Cfg;
+use super::CfgCfg as Cfg;

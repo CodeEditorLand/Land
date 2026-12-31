@@ -1,8 +1,8 @@
 //! # Eliminate::Transform::Locate::Find::Fn: locate the first read in a statement
 
 /// The first read of `Target` in `Stmt`, with its replacement's wrap rule.
-pub fn Fn(Stmt:&Stmt, Target:&str, Initializer:&Expr) -> Option<Struct> {
-	let mut Finder = Struct_Finder::Struct {
+pub fn Fn(Stmt:&Stmt, Target:&str, Initializer:&Expr) -> Option<LocateFind> {
+	let mut Finder = Struct_Finder::FindStruct_Finder {
 		Found:None,
 
 		InBorrow:false,
@@ -25,4 +25,4 @@ pub fn Fn(Stmt:&Stmt, Target:&str, Initializer:&Expr) -> Option<Struct> {
 
 use syn::{Expr, Stmt, visit::Visit};
 
-use super::{Struct, Struct_Finder};
+use super::{LocateFind, Struct_Finder};

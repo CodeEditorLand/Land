@@ -26,7 +26,7 @@ pub mod SCHEMA;
 
 /// One subscription.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Type {
+pub struct WorkflowClaim {
 	pub Schema:String,
 
 	/// The Element that needs it.

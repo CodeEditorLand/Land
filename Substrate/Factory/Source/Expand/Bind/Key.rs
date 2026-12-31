@@ -75,6 +75,6 @@ pub(super) fn Fn(Pieces:&[Piece]) -> Result<Option<String>, String> {
 }
 
 use Lexical::Lexeme::Piece::{
-	Enum as Piece,
-	Token::Delimiter::Enum as Delimiter,
+	LexemePiece as Piece,
+	Token::Delimiter::TokenDelimiter as Delimiter,
 };

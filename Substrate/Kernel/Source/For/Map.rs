@@ -9,15 +9,15 @@
 //!
 //! - Keeps the recursor unchanged.
 
-impl<Recursor, Fact> Struct<Recursor, Fact> {
+impl<Recursor, Fact> KernelFor<Recursor, Fact> {
 	/// Transform the fact while keeping the recursor unchanged.
 	pub fn Map<Out>(
 		self,
 
 		Change:impl FnOnce(Fact) -> Out,
-	) -> Struct<Recursor, Out> {
-		Struct { Fact:Change(self.Fact), Recursor:self.Recursor }
+	) -> KernelFor<Recursor, Out> {
+		KernelFor { Fact:Change(self.Fact), Recursor:self.Recursor }
 	}
 }
 
-use super::Struct;
+use super::KernelFor;

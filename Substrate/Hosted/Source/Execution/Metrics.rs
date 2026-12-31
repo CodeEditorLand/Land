@@ -85,4 +85,4 @@ impl Snapshot {
 	}
 }
 
-use super::Lane::Enum as Lane;
+use super::Lane::ExecutionLane as Lane;

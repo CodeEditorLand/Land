@@ -2,7 +2,7 @@
 
 /// Build the OXC interface body for one typed declaration.
 pub(in crate::TypeScript::Machine) fn Fn<'a>(
-	Members:&[Model::Declare::Type_Member::Struct],
+	Members:&[Model::Declare::Type_Member::DeclareType_Member],
 
 	Allocator:&'a Allocator,
 ) -> Result<oxc_allocator::Box<'a, TSInterfaceBody<'a>>, String> {
@@ -14,19 +14,19 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 	for Member in Members {
 		let Annotation = TSTypeAnnotation::boxed(
 			SPAN,
-			Build_Type(&Member.Type, Allocator)?,
+			Build_Type(&Member.Body.Type, Allocator)?,
 			&Builder,
 		);
 
 		let Key = PropertyKey::new_static_identifier(
 			SPAN,
-			Allocator.alloc_str(&Member.Name),
+			Allocator.alloc_str(&Member.Body.Name),
 			&Builder,
 		);
 
 		Body.push(TSSignature::new_ts_property_signature(
 			SPAN,
-			Member.Optional,
+			Member.Body.Optional,
 			false,
 			Key,
 			Some(Annotation),

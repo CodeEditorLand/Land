@@ -31,6 +31,6 @@ pub(super) fn Fn(Name:&str) -> Result<Rc<Table>, String> {
 
 use std::{path::Path, rc::Rc};
 
-use Lexical::Pipeline::Table::Struct as Table;
+use Lexical::Pipeline::Table::PipelineTable as Table;
 
 use super::Cache::LOCAL;

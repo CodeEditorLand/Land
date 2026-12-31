@@ -24,4 +24,4 @@ fn Fn() {
 	assert_eq!(Item.Iter().copied().collect::<Vec<_>>(), vec![2, 1]);
 }
 
-use Kernel::Group::Struct as Group;
+use Kernel::Group::KernelGroup as Group;

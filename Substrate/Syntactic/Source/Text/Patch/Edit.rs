@@ -2,7 +2,7 @@
 
 /// One validated range edit.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct PatchEdit {
 	/// The first byte of the span.
 	pub Start:usize,
 
@@ -16,7 +16,7 @@ pub struct Struct {
 	pub Replacement:String,
 }
 
-impl Struct {
+impl PatchEdit {
 	/// Build one edit from a source slice.
 	///
 	/// # Errors
@@ -49,4 +49,4 @@ impl Struct {
 	}
 }
 
-use super::Refusal::Enum as Refusal;
+use super::Refusal::PatchRefusal as Refusal;

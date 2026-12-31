@@ -7,7 +7,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 
 	Name:&str,
 
-	Value:&Model::Value::Enum,
+	Value:&Model::Value::ModelValueEnum,
 ) -> Result<String, String> {
 	let Allocator = Allocator::default();
 

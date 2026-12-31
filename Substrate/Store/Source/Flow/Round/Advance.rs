@@ -47,17 +47,19 @@ pub fn Fn(Store:&std::path::Path) -> Result<crate::Flow::Round::Type, String> {
 	let mut Table:Vec<(String, String)> = Vec::new();
 
 	for Each in &Families {
-		if Each.Name == "Round" || Each.Name == "Commitlog" {
+		let Name = Each.Name();
+
+		if Name == "Round" || Name == "Commitlog" {
 			continue;
 		}
 
 		let Digest = match &Snapshot {
-			Some(Snapshot) => Snapshot.Digest(Each.Name)?,
+			Some(Snapshot) => Snapshot.Digest(&Name)?,
 
 			None => String::new(),
 		};
 
-		Table.push((Each.Name.to_string(), Digest));
+		Table.push((Name, Digest));
 	}
 
 	Table.sort_by(|A, B| A.0.cmp(&B.0));
@@ -73,17 +75,19 @@ pub fn Fn(Store:&std::path::Path) -> Result<crate::Flow::Round::Type, String> {
 	let mut Count_Parts:Vec<String> = Vec::new();
 
 	for Each in &Families {
-		if Each.Name == "Round" || Each.Name == "Commitlog" {
+		let Name = Each.Name();
+
+		if Name == "Round" || Name == "Commitlog" {
 			continue;
 		}
 
 		let Count = match &Snapshot {
-			Some(Snapshot) => Snapshot.Count(Each.Name)?,
+			Some(Snapshot) => Snapshot.Count(&Name)?,
 
 			None => 0,
 		};
 
-		Count_Parts.push(format!("{}={}", Each.Name, Count));
+		Count_Parts.push(format!("{Name}={Count}"));
 	}
 
 	let Counts = Count_Parts.join(";");

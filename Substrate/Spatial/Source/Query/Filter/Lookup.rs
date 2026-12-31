@@ -10,7 +10,7 @@
 //! - First match only.
 
 /// The value of the first row whose key matches, or `None`.
-pub fn Fn<'a, T:super::super::Row::Keyed_Row::Trait>(
+pub fn Fn<'a, T:super::super::Row::Keyed_Row::RowKeyed_Row>(
 	Rows:&'a [T],
 
 	Key:&str,

@@ -66,4 +66,4 @@ pub fn Fn(Root:&Path, Name:&str) -> Result<Table, String> {
 
 use std::path::Path;
 
-use Lexical::Pipeline::Table::Struct as Table;
+use Lexical::Pipeline::Table::PipelineTable as Table;

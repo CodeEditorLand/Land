@@ -11,9 +11,9 @@
 
 /// Close the innermost open element, into its parent or into the root.
 pub(in crate::Markdown::Table::Format) fn Fn(
-	Root:&mut Option<super::Node::Struct>,
+	Root:&mut Option<super::Node::MarkupNode>,
 
-	Stack:&mut Vec<super::Node::Struct>,
+	Stack:&mut Vec<super::Node::MarkupNode>,
 ) {
 	let Some(Done) = Stack.pop() else {
 		return;

@@ -7,7 +7,7 @@
 //! - Deterministic: the same record yields identical text; no timestamps.
 
 /// Render the build info as pretty JSON with a trailing newline.
-pub fn Fn(Info:&Struct) -> String {
+pub fn Fn(Info:&BuildInfoModelRow) -> String {
 	let mut Text = serde_json::to_string_pretty(Info)
 		.unwrap_or_else(|_| String::from("{\"schema\":\"land.build-info/1\"}"));
 
@@ -16,4 +16,4 @@ pub fn Fn(Info:&Struct) -> String {
 	Text
 }
 
-use super::super::Model::Struct;
+use super::super::Model::BuildInfoModelRow;

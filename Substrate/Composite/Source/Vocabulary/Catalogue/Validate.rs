@@ -41,9 +41,9 @@ use crate::{
 	Material::Addresses::Fn as Addresses,
 	Vocabulary::{
 		Catalogue::{
-			Division::Enum as Division,
+			Division::CatalogueDivision as Division,
 			Lookup::Address::Fn as Address,
 		},
-		Predicate::Compose::All::Struct as All,
+		Predicate::Compose::All::ComposeAll as All,
 	},
 };

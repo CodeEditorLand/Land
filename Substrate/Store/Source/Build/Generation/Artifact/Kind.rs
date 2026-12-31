@@ -1,7 +1,7 @@
 //! # LibraryStore::Build::Generation::Artifact::Kind: one artifact kind the generic machine drives
 
 /// One artifact kind the generic machine drives.
-pub trait Trait {
+pub trait ArtifactKindTrait {
 	/// The typed generator input (facts, ledgers, assembly records).
 	type Input;
 

@@ -53,7 +53,7 @@ impl Proposal {
 
 				"Node" => {
 					let mut Parsed =
-						crate::Structure::Atlas::Atlas::Struct::Parse_Nodes(
+						crate::Structure::Atlas::Atlas::AtlasAtlas::Parse_Nodes(
 							Value, None,
 						)
 						.map_err(|Why| {
@@ -88,11 +88,11 @@ impl Proposal {
 	}
 }
 
-use super::Struct as Proposal;
+use super::ProposalProposal as Proposal;
 use crate::{
-	Structure::Atlas::{Atlas::Struct as Atlas, Node::Struct as Node},
+	Structure::Atlas::{Atlas::AtlasAtlas as Atlas, Node::AtlasNode as Node},
 	Vocabulary::{
-		Dialect::Dialect::Struct as Dialect,
-		Export::Export::Struct as Export,
+		Dialect::Dialect::DialectDialect as Dialect,
+		Export::Export::ExportExport as Export,
 	},
 };

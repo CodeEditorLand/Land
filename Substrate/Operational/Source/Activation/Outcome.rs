@@ -20,7 +20,7 @@ pub mod Parse;
 
 /// The outcome of one invocation.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum Enum {
+pub enum ActivationOutcomeEnum {
 	/// The invocation completed.
 	Completed,
 

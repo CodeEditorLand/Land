@@ -1,6 +1,6 @@
 //! # Eliminate::Transform::Apply::Rewrite::Substitutor::Substitute_Tokens: replace inside a macro
 
-impl<'a> Struct<'a> {
+impl<'a> RewriteSubstitutor<'a> {
 	/// Replace the target inside a macro token stream: an identifier token
 	/// becomes the initialiser, and a `{Name}` format capture inside a string
 	/// literal is renamed only when the initialiser is a bare single-segment
@@ -136,4 +136,4 @@ use quote::ToTokens;
 use syn::Expr;
 
 use crate::Transform::{Analyze::Live, Decide::Paren};
-use super::{super::Typed, Struct};
+use super::{super::Typed, RewriteSubstitutor};

@@ -23,7 +23,7 @@ pub fn Fn(Table:&Table, Input:&[Piece]) -> Result<Vec<Piece>, String> {
 use proc_macro2::Span;
 
 use crate::{
-	Lexeme::Piece::{Enum as Piece, Text::Normalize::Fn as Normalize},
+	Lexeme::Piece::{LexemePiece as Piece, Text::Normalize::Fn as Normalize},
 	Pipeline::{
 		Expand::{
 			Call::Fn as Call,
@@ -31,6 +31,6 @@ use crate::{
 			Pipe::Fn as Pipe,
 			Split_Pipe::Fn as Split_Pipe,
 		},
-		Table::Struct as Table,
+		Table::PipelineTable as Table,
 	},
 };

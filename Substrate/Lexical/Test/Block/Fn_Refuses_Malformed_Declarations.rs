@@ -23,7 +23,7 @@ use proc_macro2::{Span, TokenStream};
 use Lexical::{
 	Declare::{
 		Block as Block_Module,
-		Block::{Argument, Body::Enum as Body},
+		Block::{Argument, Body::BlockBodyEnumType as Body},
 		Cursor,
 	},
 	Lexeme::{
@@ -32,11 +32,11 @@ use Lexical::{
 				From_Stream::Fn as From_Stream,
 				Group_Of::Fn as Group_Of,
 			},
-			Enum as Piece,
+			LexemePiece as Piece,
 			Token::{
-				Delimiter::Enum as Delimiter,
-				Kind::Enum as Kind,
-				Leaf::Struct as Leaf,
+				Delimiter::TokenDelimiter as Delimiter,
+				Kind::TokenKindEnum as Kind,
+				Leaf::TokenLeaf as Leaf,
 			},
 		},
 		Render,

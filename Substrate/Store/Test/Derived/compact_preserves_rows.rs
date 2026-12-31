@@ -1,34 +1,34 @@
 //! # LibraryStore::Test::Derived::compact_preserves_rows: compaction reclaims pages without changing rows
 
-fn Make(Index:usize) -> Row::Type {
-	Row::Type {
-		Kind:Kind::Enum::DecisionPolicy,
+fn Make(Index:usize) -> Row::DerivedRowType {
+	Row::DerivedRowType {
+		Kind:Kind::DerivedKindEnum::DecisionPolicy,
 
 		Key:format!("Row/{Index:03}"),
 
 		Values:vec![
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Kind"),
 
-				Value:Value::Enum::Text(String::from("OperationClass")),
+				Value:Value::DerivedValueEnum::Text(String::from("OperationClass")),
 			},
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Key"),
 
-				Value:Value::Enum::Text(format!("Row/{Index:03}")),
+				Value:Value::DerivedValueEnum::Text(format!("Row/{Index:03}")),
 			},
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Value"),
 
-				Value:Value::Enum::Text(format!(
+				Value:Value::DerivedValueEnum::Text(format!(
 					"TimeoutMs={Index:04}{}",
 					"x".repeat(1024)
 				)),
 			},
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Reason"),
 
-				Value:Value::Enum::Text(String::from("sample")),
+				Value:Value::DerivedValueEnum::Text(String::from("sample")),
 			},
 		],
 
@@ -42,15 +42,15 @@ fn Make(Index:usize) -> Row::Type {
 fn Fn() {
 	let Store = crate::Support::Shared::Scratch::Fn("derived-compact");
 
-	let Many:Vec<Row::Type> = (0..64).map(Make).collect();
+	let Many:Vec<Row::DerivedRowType> = (0..64).map(Make).collect();
 
 	Publish::Fn(&Store, &Many).expect("publishes many");
 
 	let Few = vec![Make(100), Make(101)];
 
-	Replace::Fn(&Store, Kind::Enum::DecisionPolicy, &Few).expect("replaces");
+	Replace::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy, &Few).expect("replaces");
 
-	let Policy = Compact::Policy::Struct {
+	let Policy = Compact::Policy::CompactPolicy {
 		Minimum_Reclaimable_Bytes:1,
 
 		Minimum_Free_Basis_Points:1,
@@ -66,7 +66,7 @@ fn Fn() {
 	assert!(Outcome.Reclaimed_Bytes > 0);
 
 	assert_eq!(
-		Read::Fn(&Store, Kind::Enum::DecisionPolicy).expect("reads"),
+		Read::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy).expect("reads"),
 		Few
 	);
 

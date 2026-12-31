@@ -12,7 +12,8 @@ pub fn Fn(Store:&Path, Projection:&str) -> Result<Option<String>, String> {
 		}
 	));
 
-	let Value:serde_json::Value = S!(Try(serde_json::from_slice(&Bytes)))?;
+	let Value:serde_json::Value =
+		S!(Try(crate::Foundation::Metadata::Decode(&Bytes)))?;
 
 	Ok(Value
 		.get("Schema")

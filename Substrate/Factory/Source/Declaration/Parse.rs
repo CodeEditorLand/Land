@@ -11,7 +11,7 @@
 //! - Delegates field parsing to `ParseFields::Fn`.
 
 /// Parse one `Kind Name { Field: value, ... }` body.
-pub fn Fn(Pieces:&[Piece]) -> Result<super::Struct, String> {
+pub fn Fn(Pieces:&[Piece]) -> Result<super::FactoryDeclaration, String> {
 	let Significant:Vec<&Piece> = Pieces
 		.iter()
 		.filter(|Each| {
@@ -53,13 +53,7 @@ pub fn Fn(Pieces:&[Piece]) -> Result<super::Struct, String> {
 		},
 	};
 
-	Ok(super::Struct {
-		Field:super::ParseFields::Fn(&Group.Pieces)?,
-
-		Kind,
-
-		Name,
-	})
+	Ok(super::New(Kind, Name, super::ParseFields::Fn(&Group.Pieces)?))
 }
 
-use Lexical::Lexeme::Piece::Enum as Piece;
+use Lexical::Lexeme::Piece::LexemePiece as Piece;

@@ -7,5 +7,5 @@ impl Atlas {
 	}
 }
 
-use super::Struct as Atlas;
-use crate::Structure::Atlas::Node::Struct as Node;
+use super::AtlasAtlas as Atlas;
+use crate::Structure::Atlas::Node::AtlasNode as Node;

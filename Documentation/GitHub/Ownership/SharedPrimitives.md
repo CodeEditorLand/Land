@@ -26,6 +26,73 @@ Related: [Architecture](../Architecture.md),
 - **Defensive by construction.** Shared functions are total: no panic on unknown
   extensions, malformed hex, huge attempt counts or empty patterns.
 
+## Canonical schema owner: Container / Carrier Algebra and Type Ontology
+
+The canonical row/relation schema is the Container / Carrier Algebra, owned by
+the domain-neutral `Substrate/Carrier` crate (package and library `Carrier`,
+root `Source/Library.rs`) and re-exported by `Common::Notice` (`pub use
+Carrier::*;` plus Common domain subjects). The Canonical Type Ontology metadata
+layer lives at `Substrate/Carrier/Source/Ontology.rs` + `Source/Ontology/**`
+(re-exported at the Carrier root and through `Common::Notice`), with its typed
+migration manifest at `Substrate/Carrier/Source/Ontology/Migration.rs` +
+`Migration/**`. See [Container / Carrier Algebra](../ContainerCarrierAlgebra.md).
+
+- **One row constructor.** `Container<Subject: Kind, ...18 slot generics>` is the
+  universal row; `Notice<Subject: Kind>` is its alias/Item role;
+  `Row<Subject> = Item<Subject> = Container<Subject>`; `Kind` binds the typed
+  slots and body validator.
+- **One relation join.** `Link<R> = Container<RelationSubject<R>>`; `Edge<R> =
+  Link<R>`; closed `RelationKind::Enum` and `Relation` trait markers; links
+  resolve to existing `NoticeID`/`EntityID`.
+- **One facet model.** `Facet = Container<FacetKind>` with typed `Facets` keyed by
+  the closed `NoticeFacet` enum; no stringly property bags.
+- **One transport model.** `Channel`, `NoticeChannelRoute`,
+  `NoticeChannelDelivery`; re-exported through `Common::Notice`; `Surface::Channel`
+  is a domain view over the core types.
+- **One hole model.** `Placeholder` typed holes for expected unresolved Entities;
+  never a Link and never a null target.
+- **One measurement unit.** `1 Container = 1 C` with typed `ContainerCount`/
+  `ContainerWeight`/`ContainerRatio`/`ContainerMeasure`/`ContainerDimension`;
+  gates reject ad-hoc counters and non-Container metrics.
+- **One ontology layer.** `TypeDescriptor` is a Container row
+  (`TypeID = NoticeID/EntityID`); `TypeRegistry` is a Container/Registry view;
+  `TypeGraph` is the Notice/Link graph; `TypeRelation` is `Link<R>` markers;
+  `TypeFamily`/`TypeCategory`/`MetaType`/`TypeRole`/`Capability` are closed enums
+  or descriptor rows/facets, never an inheritance tree or a parallel registry;
+  `UniversalType` is a Container metadata view, not a root. The migration
+  manifest is typed rows with `MigrationStatus::Enum` and
+  `CompatibilityRequirement::Enum` (no JSON, no stringly properties).
+- **One owner per concept.** Superseded `Surface::Graph`/`Schema`/`Closure`/
+  `SurfaceTaxonomy` copies, `Schema` trait/`Instance`/`Catalog`/`Knowledge`/
+  `Buffer` duplicates, `FacetDescriptor`, `Schema_Instance*`/
+  `Role_Specialization*`/`Schema_Node*` macros and duplicate
+  `TypeShape`/`State`/`Measurement`/`Pattern`/`Validate`/`NoticeCompat`/
+  `NoticeEdge`/`NoticeNode`/`NoticeGap` primitives are deleted in the same
+  change that migrates their consumers. Domain namespaces over the one schema
+  stay (`Surface::TypeShape`, `Surface::Kind`, `Surface::Pattern`,
+  `Surface::State`, `Surface::Validate`, `Surface::Measurement`,
+  `Surface::Descriptor`, `Surface::Gap`, `Surface::Report`, `Surface::Project`,
+  `Surface::Operation`, `Surface::Process`, `Surface::Knowledge`,
+  `Surface::Effect`, `Surface::Facet`, `Surface::Channel`, `Surface::Mapping`);
+  aliases derive from the one schema; no parallel tables/registries/caches.
+  `NoticeBody`/`NoticeRow` were deleted (task-64); use `Row<SurfaceKind>`/
+  `Container<SurfaceKind>` (the typed row body is `SurfaceDescriptorRow`).
+- **Dependency direction.** `Substrate/Store`, `Tabular` and `Fact` depend on
+  the `Substrate/Carrier` core and never on `Element/Common`; `Common::Notice`
+  re-exports the core and adds Common domain subjects. `Common::Services::Surface`
+  is the interface-facing service-contract module; the transport policy enum
+  `Common::Communication::Transport::Policy::Carrier` is renamed `TransportCarrier`.
+- **Framework models.** `Substrate/Carrier/Source/MeasureRowModel.rs` and
+  `SchemaModel.rs` own the measurement law algebra and measurement rows;
+  `LawModel.rs` owns the closed `LawFamily`/`LawKind` registry (`C1`-`C6`,
+  `L1`-`L14`, `N1`-`N8`) with `LawRow`/`LawViolation`/`Law_Coverage`;
+  `TermModel.rs` owns `Term` syntax and `Interpret`/`Reify_Entity`/`Morphism`;
+  `ConnectorModel.rs` owns `Connector`/`Projection` descriptors (boundary stays
+  `Hosted::Boundary::Descriptor`). The Maintain telemetry crate and CLI verb
+  `Container` are renamed `TelemetryStack`; the root compose directory `Container/`
+  moves to `TelemetryStack/`; `Kernel::Container` becomes `Optional`; telemetry
+  stack rows and documents use the `TelemetryStack` name.
+
 ## Canonical owners
 
 | Capability | Canonical owner | Migrated former owners | Notes | |

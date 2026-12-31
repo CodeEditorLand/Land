@@ -25,8 +25,8 @@
 //! are the replacement walk this file alone performs.
 
 /// Remove every eligible binding from a parsed file, inner blocks first.
-pub fn Fn(AST:&mut syn::File, Options:&Options::Struct) -> bool {
-	let mut Rewriter = Struct::Struct { Changed:false, Options };
+pub fn Fn(AST:&mut syn::File, Options:&Options::ContractOptionsRow) -> bool {
+	let mut Rewriter = Struct::ApplyRewrite { Changed:false, Options };
 
 	syn::visit_mut::visit_file_mut(&mut Rewriter, AST);
 

@@ -1,7 +1,7 @@
 //! # Tabular::Test::Row::Support::Item
 
 #[derive(Serialize)]
-pub struct Struct {
+pub struct SupportItemRow {
 	pub ID:String,
 
 	pub N:u32,

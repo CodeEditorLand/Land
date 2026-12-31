@@ -9,7 +9,7 @@
 //!
 //! - Reads the part once and writes the changed value.
 
-impl<Whole, Part> Struct<Whole, Part> {
+impl<Whole, Part> KernelLens<Whole, Part> {
 	/// Replace the part with the result of `Change` applied to its current
 	/// value.
 	pub fn Modify(&self, Whole:&mut Whole, Change:impl FnOnce(Part) -> Part) {
@@ -19,4 +19,4 @@ impl<Whole, Part> Struct<Whole, Part> {
 	}
 }
 
-use super::Struct;
+use super::KernelLens;

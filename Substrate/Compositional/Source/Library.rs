@@ -33,6 +33,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
+pub mod Carrier;
+
 pub mod Regime;
 
 pub mod Cfg;

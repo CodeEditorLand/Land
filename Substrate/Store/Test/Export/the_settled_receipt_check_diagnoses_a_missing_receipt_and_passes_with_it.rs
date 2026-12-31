@@ -42,7 +42,7 @@ fn Fn() {
 	let Diagnostics =
 		LibraryStore::Build::Check::Run::Fn(&Store).expect("runs checks");
 
-	let Bad:Vec<&LibraryStore::Build::Check::Diagnostic::Struct> = Diagnostics
+	let Bad:Vec<&LibraryStore::Build::Check::Diagnostic::CheckDiagnostic> = Diagnostics
 		.iter()
 		.filter(|Each| Each.Check == "Every_Settled_Step_Has_A_Receipt")
 		.collect();
@@ -61,7 +61,7 @@ fn Fn() {
 	let Diagnostics =
 		LibraryStore::Build::Check::Run::Fn(&Store).expect("runs checks");
 
-	let Bad:Vec<&LibraryStore::Build::Check::Diagnostic::Struct> = Diagnostics
+	let Bad:Vec<&LibraryStore::Build::Check::Diagnostic::CheckDiagnostic> = Diagnostics
 		.iter()
 		.filter(|Each| Each.Check == "Every_Settled_Step_Has_A_Receipt")
 		.collect();
@@ -94,7 +94,7 @@ fn Fn() {
 	let Diagnostics =
 		LibraryStore::Build::Check::Run::Fn(&Store).expect("runs checks");
 
-	let Bad:Vec<&LibraryStore::Build::Check::Diagnostic::Struct> = Diagnostics
+	let Bad:Vec<&LibraryStore::Build::Check::Diagnostic::CheckDiagnostic> = Diagnostics
 		.iter()
 		.filter(|Each| Each.Check == "Every_Settled_Step_Has_A_Receipt")
 		.collect();

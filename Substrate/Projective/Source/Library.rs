@@ -34,6 +34,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
+pub mod Carrier;
+
 #[macro_use]
 pub mod Template;
 

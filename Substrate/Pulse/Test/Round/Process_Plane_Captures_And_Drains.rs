@@ -20,9 +20,9 @@ fn Fn() {
 
 	assert_eq!(Drained.len(), 1);
 
-	assert_eq!(Drained[0].Field, vec!["one two".to_string()]);
+	assert_eq!(Drained[0].Body.Fields, vec!["one two".to_string()]);
 
 	assert!(Pulse::Capture::Drain::Fn().is_empty());
 }
 
-use Evidential::Record::Word::Enum::Enum as Word;
+use Evidential::Record::Word::Enum::RecordWord as Word;

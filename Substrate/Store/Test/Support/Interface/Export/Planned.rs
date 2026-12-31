@@ -19,4 +19,4 @@ pub fn Fn() -> Vec<LibraryStore::Workflow::Step::Type> {
 	.expect("plans the export steps")
 }
 
-use crate::Support::Shared::Fixture::Struct as Fixture;
+use crate::Support::Shared::Fixture::SharedFixture as Fixture;

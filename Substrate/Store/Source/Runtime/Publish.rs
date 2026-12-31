@@ -44,7 +44,7 @@ pub fn Fn(
 	At:&str,
 
 	Variant:&str,
-) -> Result<Published::Struct, String> {
+) -> Result<Published::PublishPublished, String> {
 	if Element.is_empty() || Kind.is_empty() {
 		return Err(String::from(
 			"publish needs an element and a kind: an artefact nobody names \
@@ -69,7 +69,11 @@ pub fn Fn(
 		"Variant":Variant,
 	});
 
-	let Bytes = S!(Try(serde_json::to_vec(&Record)))?;
+	let Key = crate::Runtime::Publish::Key::Fn(Element, Kind);
+
+	let Typed = Tabular::Record::Codec::From_Value(&Key, &Record)?;
+
+	let Bytes = S!(Try(Tabular::Record::Codec::Encode(&Typed)))?;
 
 	// Open when the store exists, create it when it does not: `create` alone
 	// would truncate a store that already holds other Elements' artefacts.
@@ -82,14 +86,12 @@ pub fn Fn(
 			Write.open_table(Table::Structure::Record::Artefact::Const)
 		))?;
 
-		let Key = crate::Runtime::Publish::Key::Fn(Element, Kind);
-
 		S!(Try(Artefacts.insert(Key.as_str(), Bytes.as_slice())))?;
 	}
 
 	S!(Try(Write.commit()))?;
 
-	Ok(Published::Struct {
+	Ok(Published::PublishPublished {
 		At:Relative,
 
 		Digest,

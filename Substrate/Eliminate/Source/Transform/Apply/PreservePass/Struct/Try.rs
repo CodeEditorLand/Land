@@ -1,13 +1,13 @@
 //! # Eliminate::Transform::Apply::PreservePass::Struct::Try: edit one eligible binding
 
-impl<'a> Struct<'a> {
+impl<'a> ApplyPreservePass<'a> {
 	/// Build and apply the two edits for one eligible binding, or refuse it.
 	pub(super) fn Try(
 		&self,
 
 		Block:&syn::Block,
 
-		Each:&Eligible::Struct,
+		Each:&Eligible::DecideEligible,
 	) -> Option<String> {
 		let Found = Find::Fn::Fn(
 			Block.stmts.get(Each.Candidate.StmtIndex + 1 + Each.Site)?,
@@ -27,7 +27,7 @@ impl<'a> Struct<'a> {
 
 		match Leading {
 			Some(_) => {
-				match self.Options.InlineComments {
+		match self.Options.Body.InlineComments {
 					true => {},
 
 					false => return None,
@@ -49,7 +49,7 @@ impl<'a> Struct<'a> {
 
 		let Tail = self.Working.get(InitEnd..LetEnd).unwrap_or("");
 
-		match !self.Options.InlineComments
+		match !self.Options.Body.InlineComments
 			&& (Head.contains("//")
 				|| Head.contains("/*")
 				|| Tail.contains("//")
@@ -118,7 +118,7 @@ impl<'a> Struct<'a> {
 			},
 		};
 
-		let UseEdit = Edit::Struct {
+		let UseEdit = Edit::LocateEdit {
 			End:UseEnd,
 
 			Expected:self.Working.get(UseStart..UseEnd)?.to_string(),
@@ -133,7 +133,7 @@ impl<'a> Struct<'a> {
 
 		let mut Edits = vec![
 			UseEdit,
-			Edit::Struct {
+			Edit::LocateEdit {
 				End:DeleteEnd,
 
 				Expected:self.Working.get(DeleteStart..DeleteEnd)?.to_string(),
@@ -145,7 +145,7 @@ impl<'a> Struct<'a> {
 		];
 
 		if let Some((BlockStart, BlockEnd)) = Leading {
-			match self.Options.InlineComments {
+		match self.Options.Body.InlineComments {
 				true => {
 					let CommentText =
 						self.Working.get(BlockStart..BlockEnd)?.to_string();
@@ -157,7 +157,7 @@ impl<'a> Struct<'a> {
 						.map(|Index| Index + 1)
 						.unwrap_or(0);
 
-					Edits.push(Edit::Struct {
+					Edits.push(Edit::LocateEdit {
 						Start:BlockStart,
 
 						End:BlockEnd,
@@ -167,7 +167,7 @@ impl<'a> Struct<'a> {
 						Replacement:String::new(),
 					});
 
-					Edits.push(Edit::Struct {
+					Edits.push(Edit::LocateEdit {
 						Start:UseLine,
 
 						End:UseLine,
@@ -190,4 +190,4 @@ use crate::Transform::{
 	Decide::Eligible,
 	Locate::{Edit, Find, Span},
 };
-use super::Struct;
+use super::ApplyPreservePass;

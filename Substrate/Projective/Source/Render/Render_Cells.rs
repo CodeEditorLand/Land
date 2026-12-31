@@ -23,9 +23,9 @@ pub fn Fn(
 
 	Headers:&[&str],
 
-	Rows:&[Vec<super::Cell::Enum>],
+	Rows:&[Vec<super::Cell::Struct>],
 ) -> String {
-	let mut Table = Hosted::Markdown::Table::Table::Struct::New(Headers);
+	let mut Table = Hosted::Markdown::Table::Table::TableTableRow::New(Headers);
 
 	// A column whose cells are all numbers is right-aligned; every other
 	// column is left-aligned. GitHub reads the alignment from the separator.
@@ -124,13 +124,7 @@ pub fn Fn(
 					// scalar) is rendered as inline code so GitHub shows it in
 					// monospace; prose stays plain. A typed JSON array/object
 					// is code by its type, spaces or not.
-					let Code_Cell = match Each {
-						super::Cell::Enum::Code(_) => true,
-
-						super::Cell::Enum::Auto(_) => {
-							super::Text::Is_Code::Fn(&Flat)
-						},
-					};
+					let Code_Cell = Each.Body.Is_Code || super::Text::Is_Code::Fn(&Flat);
 
 					let Escaped = Flat.replace('|', "\\|");
 
@@ -160,7 +154,7 @@ pub fn Fn(
 
 	let Digest = Hosted::Digest::Bytes::Fn(Body.as_bytes());
 
-	let mut Out = Hosted::Text::Builder::Struct::New();
+	let mut Out = Hosted::Text::Builder::TextBuilderRow::New();
 
 	Out.Text(&Hosted::Provenance::Markdown::Fn("Model from Knowledge.redb"))
 		.Text("\n\n# ")

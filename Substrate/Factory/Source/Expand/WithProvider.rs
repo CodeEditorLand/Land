@@ -19,7 +19,7 @@ pub fn Fn(
 
 	Path:&str,
 
-	Provider:&dyn Provider::Trait,
+	Provider:&dyn Provider::ProviderProvider,
 ) -> Result<String, String> {
 	let Global_Table = Global::Load::Fn()?;
 
@@ -68,6 +68,6 @@ pub fn Fn(
 
 use bbtree::unsync::BBTreeMap;
 use proc_macro2::TokenStream as Stream;
-use Lexical::Pipeline::Table::Struct as Table;
+use Lexical::Pipeline::Table::PipelineTable as Table;
 
 use crate::{Global, Provider::Provider};

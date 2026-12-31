@@ -22,8 +22,8 @@ fn Configuration(
 	Directory:PathBuf,
 
 	Batch_Records:usize,
-) -> Configuration::Struct {
-	Configuration::Struct {
+) -> Configuration::FactScanConfigurationRow {
+	Configuration::FactScanConfigurationRow {
 		Enabled:true,
 
 		Directory,

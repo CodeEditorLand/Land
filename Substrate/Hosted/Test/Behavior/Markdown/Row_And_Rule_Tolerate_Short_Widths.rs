@@ -17,8 +17,8 @@ fn Fn() {
 	assert_eq!(
 		Markdown::Table::Rule::Fn(
 			&[
-				Markdown::Table::Align::Enum::Plain,
-				Markdown::Table::Align::Enum::Center
+				Markdown::Table::Align::TableAlign::Plain,
+				Markdown::Table::Align::TableAlign::Center
 			],
 			&[5]
 		),

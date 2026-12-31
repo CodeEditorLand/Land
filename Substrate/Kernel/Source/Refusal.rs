@@ -29,9 +29,9 @@ pub mod Text;
 
 /// One refusal: a kind and its detail.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct KernelRefusal {
 	/// The refusal class.
-	pub Kind:Kind::Enum,
+	pub Kind:Kind::RefusalKindEnum,
 
 	/// The human detail; may be empty only if a caller constructs it directly.
 	pub Detail:String,

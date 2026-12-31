@@ -14,4 +14,4 @@ fn Fn() {
 	assert!(!At.Is_Start());
 }
 
-use Kernel::Position::Struct as Position;
+use Kernel::Position::KernelPosition as Position;

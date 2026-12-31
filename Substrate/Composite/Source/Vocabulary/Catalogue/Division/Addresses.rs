@@ -14,5 +14,5 @@ impl Division {
 	}
 }
 
-use super::Enum as Division;
+use super::CatalogueDivision as Division;
 use crate::Material::Addresses::Fn as Addresses;

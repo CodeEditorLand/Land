@@ -2,15 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Overlaps(&Span::Struct) -> bool` MUST report intersecting spans.
+//! - `Fn(&Span::Struct, &Span::Struct) -> bool` MUST report intersecting spans.
 //!
 //! ## Limits
 //!
 //! - Touching endpoints do not overlap.
 
-impl super::Struct {
-	/// Whether two spans overlap in time.
-	pub fn Overlaps(&self, Other:&super::Struct) -> bool {
-		self.Start < Other.End && Other.Start < self.End
-	}
+/// Whether two spans overlap in time.
+pub fn Fn(One:&super::PulseSpan, Other:&super::PulseSpan) -> bool {
+	One.Body.Start < Other.Body.End && Other.Body.Start < One.Body.End
 }

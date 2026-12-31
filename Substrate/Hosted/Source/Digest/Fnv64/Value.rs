@@ -15,11 +15,11 @@
 //!   `Digest::Fnv64::Fn` for the canonical lowercase hex spelling.
 
 /// Incremental FNV-1a 64-bit state.
-pub struct Struct {
+pub struct Fnv64ValueRow {
 	Value:u64,
 }
 
-impl Struct {
+impl Fnv64ValueRow {
 	/// An empty FNV-1a 64-bit state.
 	pub fn New() -> Self { Self { Value:0xCBF29CE484222325 } }
 
@@ -38,13 +38,13 @@ impl Struct {
 	pub fn Finish(self) -> u64 { self.Value }
 }
 
-impl Default for Struct {
+impl Default for Fnv64ValueRow {
 	fn default() -> Self { Self::New() }
 }
 
 /// Raw 64-bit FNV-1a value of `Bytes`.
 pub fn Fn(Bytes:&[u8]) -> u64 {
-	let mut State = Struct::New();
+	let mut State = Fnv64ValueRow::New();
 
 	State.Update(Bytes);
 

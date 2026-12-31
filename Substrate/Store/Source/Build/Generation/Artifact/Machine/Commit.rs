@@ -1,12 +1,12 @@
 //! # LibraryStore::Build::Generation::Artifact::Machine::Commit
 
-impl<K:Kind_Trait> Struct<K> {
+impl<K:Kind_Trait> ArtifactMachine<K> {
 	/// Return the commit effect intent and enter `Written` or `Unchanged`.
 	///
 	/// # Errors
 	///
 	/// Returns a lifecycle refusal or an invalid effect refusal.
-	pub fn Commit(&mut self, DryRun:bool) -> Result<Effect::Enum, String> {
+	pub fn Commit(&mut self, DryRun:bool) -> Result<Effect::GenerationEffect, String> {
 		let Plan = self
 			.Plan
 			.as_ref()
@@ -22,7 +22,7 @@ impl<K:Kind_Trait> Struct<K> {
 
 		let Intent = match Write {
 			true => {
-				Effect::Enum::Write {
+				Effect::GenerationEffect::Write {
 					Path:self.Kind.Target(Plan),
 
 					Bytes:self.Rendered.clone().into_bytes(),
@@ -32,7 +32,7 @@ impl<K:Kind_Trait> Struct<K> {
 			},
 
 			false => {
-				Effect::Enum::Record {
+				Effect::GenerationEffect::Record {
 					Receipt:format!(
 						"{}:{}",
 						self.Kind.Target(Plan),
@@ -56,5 +56,5 @@ impl<K:Kind_Trait> Struct<K> {
 	}
 }
 
-use super::{super::Kind::Trait as Kind_Trait, *};
+use super::{super::Kind::ArtifactKindTrait as Kind_Trait, *};
 use crate::Build::Generation::Effect;

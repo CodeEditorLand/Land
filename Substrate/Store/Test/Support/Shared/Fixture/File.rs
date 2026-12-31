@@ -5,7 +5,7 @@
 //! - `File(<Relative>, <Text>)` writes `<Text>` to `<Root>/<Relative>`,
 //!   creating parents as needed, and returns the path.
 
-impl Struct {
+impl SharedFixture {
 	/// Write `<Text>` to `<Root>/<Relative>`, creating parents as needed, and
 	/// return the path.
 	///
@@ -27,4 +27,4 @@ impl Struct {
 
 use std::path::PathBuf;
 
-use super::Struct;
+use super::SharedFixture;

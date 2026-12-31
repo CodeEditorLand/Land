@@ -18,48 +18,48 @@
 //! - Plain value counters; no atomics, no time window and no reset-on-read.
 //!   Wrap them in a lock or atomics at the call site if shared.
 
-/// Typed counters for best-effort attempts and outcomes.
+/// Typed counters for best-effort attempts and outcomes (every count is a ContainerCount; 1 event = 1 C).
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct Metrics {
 	/// Total attempts spent by retried operations.
-	pub attempts:u64,
+	pub attempts:ContainerCount,
 
 	/// Outcomes that completed with their value.
-	pub delivered:u64,
+	pub delivered:ContainerCount,
 
 	/// Outcomes accepted and parked for asynchronous delivery.
-	pub queued:u64,
+	pub queued:ContainerCount,
 
 	/// Outcomes accepted through a fallback route.
-	pub degraded:u64,
+	pub degraded:ContainerCount,
 
 	/// Outcomes intentionally not attempted.
-	pub skipped:u64,
+	pub skipped:ContainerCount,
 
 	/// Outcomes evicted or refused by a bounded capacity.
-	pub dropped:u64,
+	pub dropped:ContainerCount,
 
 	/// Outcomes that failed after their attempt budget.
-	pub failed:u64,
+	pub failed:ContainerCount,
 }
 
 impl Metrics {
 	/// Build zeroed counters.
 	pub const fn new() -> Self {
 		Self {
-			attempts:0,
+			attempts:ContainerCount::Zero(),
 
-			delivered:0,
+			delivered:ContainerCount::Zero(),
 
-			queued:0,
+			queued:ContainerCount::Zero(),
 
-			degraded:0,
+			degraded:ContainerCount::Zero(),
 
-			skipped:0,
+			skipped:ContainerCount::Zero(),
 
-			dropped:0,
+			dropped:ContainerCount::Zero(),
 
-			failed:0,
+			failed:ContainerCount::Zero(),
 		}
 	}
 
@@ -67,34 +67,34 @@ impl Metrics {
 	pub fn record<T>(&mut self, outcome:&super::Outcome<T>) {
 		match outcome {
 			super::Outcome::Delivered { .. } => {
-				self.delivered = self.delivered.saturating_add(1);
+				self.delivered = self.delivered.Saturating_Add(ContainerCount::One());
 			},
 
 			super::Outcome::Queued { .. } => {
-				self.queued = self.queued.saturating_add(1);
+				self.queued = self.queued.Saturating_Add(ContainerCount::One());
 			},
 
 			super::Outcome::Degraded { .. } => {
-				self.degraded = self.degraded.saturating_add(1);
+				self.degraded = self.degraded.Saturating_Add(ContainerCount::One());
 			},
 
 			super::Outcome::Skipped { .. } => {
-				self.skipped = self.skipped.saturating_add(1);
+				self.skipped = self.skipped.Saturating_Add(ContainerCount::One());
 			},
 
 			super::Outcome::Dropped { .. } => {
-				self.dropped = self.dropped.saturating_add(1);
+				self.dropped = self.dropped.Saturating_Add(ContainerCount::One());
 			},
 
 			super::Outcome::Failed { .. } => {
-				self.failed = self.failed.saturating_add(1);
+				self.failed = self.failed.Saturating_Add(ContainerCount::One());
 			},
 		}
 	}
 
 	/// Add `attempts` to the attempt counter.
 	pub fn record_attempts(&mut self, attempts:u32) {
-		self.attempts = self.attempts.saturating_add(u64::from(attempts));
+		self.attempts = self.attempts.Saturating_Add(ContainerCount::New(u64::from(attempts)));
 	}
 
 	/// Count both the attempts and the outcome of one `Attempted` result.
@@ -109,23 +109,25 @@ impl Metrics {
 	}
 
 	/// The saturating sum of every outcome counter.
-	pub fn total(&self) -> u64 {
+	pub fn total(&self) -> ContainerCount {
 		self.delivered
-			.saturating_add(self.queued)
-			.saturating_add(self.degraded)
-			.saturating_add(self.skipped)
-			.saturating_add(self.dropped)
-			.saturating_add(self.failed)
+			.Saturating_Add(self.queued)
+			.Saturating_Add(self.degraded)
+			.Saturating_Add(self.skipped)
+			.Saturating_Add(self.dropped)
+			.Saturating_Add(self.failed)
 	}
 
 	/// Whether every counter is zero.
 	pub fn is_empty(&self) -> bool {
-		self.attempts == 0
-			&& self.delivered == 0
-			&& self.queued == 0
-			&& self.degraded == 0
-			&& self.skipped == 0
-			&& self.dropped == 0
-			&& self.failed == 0
+		self.attempts == ContainerCount::Zero()
+			&& self.delivered == ContainerCount::Zero()
+			&& self.queued == ContainerCount::Zero()
+			&& self.degraded == ContainerCount::Zero()
+			&& self.skipped == ContainerCount::Zero()
+			&& self.dropped == ContainerCount::Zero()
+			&& self.failed == ContainerCount::Zero()
 	}
 }
+
+use Carrier::ContainerCount;

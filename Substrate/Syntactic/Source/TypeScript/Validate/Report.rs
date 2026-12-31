@@ -1,10 +1,17 @@
-//! # Syntactic::TypeScript::Validate::Report: Report
+//! # Syntactic::TypeScript::Validate::Report: one type-check report Container row
+//!
+//! ## Contract
+//!
+//! - One check report is a canonical `Carrier::Container<ReportKind>` row;
+//!   its typed fields live in `Body` and its identity is `NoticeID`.
 
-/// What one check reported.
+use Carrier::Define_Container_Kind;
+
+/// Typed body of one type-check report Container row.
 #[derive(Debug, Clone, Default)]
-pub struct Struct {
+pub struct Body {
 	/// Every diagnostic, in compiler order.
-	pub Diagnostics:Vec<Diagnostic>,
+	pub Diagnostics:Vec<crate::TypeScript::Validate::Diagnostic::ValidateDiagnosticRow>,
 
 	/// How many diagnostics are errors.
 	pub Errors:usize,
@@ -15,25 +22,11 @@ pub struct Struct {
 	/// The compiler's exit status as an `i32`.
 	pub Status:i32,
 
-	/// The compiler's text output (warnings, notes; the sink owns
-	/// diagnostics).
+	/// The compiler's text output (warnings, notes; the sink owns diagnostics).
 	pub Output:String,
 }
 
-use std::{
-	io::Write,
-	path::{Path, PathBuf},
-	sync::{Arc, Mutex},
-	time::Duration,
-};
+Define_Container_Kind!(ReportKind, "TypeScriptValidateReport", Body);
 
-use tsrs_ast::Diagnostic as Compiler_Diagnostic;
-use tsrs_core::P;
-use tsrs_diagnostics::Category;
-use tsrs_execute::{
-	execute,
-	tsc::{ReadWriteCloser, System},
-};
-use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
-
-use crate::TypeScript::Validate::Diagnostic::Struct as Diagnostic;
+/// What one check reported as a Container row.
+pub type ValidateReportRow = Carrier::Container<ReportKind>;

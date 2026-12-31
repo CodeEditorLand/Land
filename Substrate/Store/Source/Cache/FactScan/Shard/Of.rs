@@ -15,7 +15,7 @@
 //!   inspects the filesystem.
 
 /// The source-group shard of one walk-relative record path.
-pub fn Relative(Relative:&str) -> Enum {
+pub fn Relative(Relative:&str) -> FactScanShard {
 	let Normalized = Relative.replace('\\', "/");
 
 	let Segments:Vec<&str> = Normalized
@@ -24,30 +24,30 @@ pub fn Relative(Relative:&str) -> Enum {
 		.collect();
 
 	if Segments.first() == Some(&"extensions") {
-		return Enum::Extensions;
+		return FactScanShard::Extensions;
 	}
 
 	if let Some(Index) = Segments.iter().position(|Each| *Each == "vs") {
 		if let Some(Group) = Segments.get(Index + 1) {
 			return match *Group {
-				"base" => Enum::Base,
+				"base" => FactScanShard::Base,
 
-				"editor" => Enum::Editor,
+				"editor" => FactScanShard::Editor,
 
-				"platform" => Enum::Platform,
+				"platform" => FactScanShard::Platform,
 
-				"workbench" => Enum::Workbench,
+				"workbench" => FactScanShard::Workbench,
 
-				"server" => Enum::Server,
+				"server" => FactScanShard::Server,
 
-				"code" => Enum::Code,
+				"code" => FactScanShard::Code,
 
-				_ => Enum::Other,
+				_ => FactScanShard::Other,
 			};
 		}
 	}
 
-	Enum::Other
+	FactScanShard::Other
 }
 
-use super::Enum;
+use super::FactScanShard;

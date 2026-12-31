@@ -25,10 +25,10 @@
 	version = crate::Runtime::CLI::Version::Identity,
 	about = "store: the Land knowledge store (redb) reader and writer"
 )]
-pub struct Struct {
+pub struct CLIRootRow {
 	/// The verb to run, or none when the binary was started bare.
 	#[command(subcommand)]
-	pub Verb:Option<crate::Runtime::CLI::Verb::Enum>,
+	pub Verb:Option<crate::Runtime::CLI::Verb::CLIVerbEnum>,
 }
 
 use clap::Parser;

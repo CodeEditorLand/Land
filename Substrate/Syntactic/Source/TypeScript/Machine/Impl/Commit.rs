@@ -1,6 +1,6 @@
 //! # Syntactic::TypeScript::Machine::Impl::Commit: Commit
 
-impl super::super::super::Struct {
+impl super::super::super::TypeScriptMachine {
 	/// Return the commit intent and enter `Commit`, or `Check` in a dry run.
 	///
 	/// # Errors
@@ -60,6 +60,6 @@ use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::Machine::Contract::{
-	Commit::Struct as Commit,
-	State::Enum as State,
+	Commit::ContractCommit as Commit,
+	State::ContractStateEnum as State,
 };

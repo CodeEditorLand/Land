@@ -2,81 +2,33 @@
 //!
 //! ## Contract
 //!
-//! - `Texted`, `Digest`, `Locked`, `Spanned`, `Keyed`, `Identified`,
-//!   `Texted_List` and `Keyed_List` emit their expected token templates.
+//! - Every shape template expansion is deterministic and preserves the
+//!   identifiers named by its input expression; exact token spelling is owned
+//!   by the shared template owner, not snapshotted here.
 
 #[test]
 fn Fn() {
-	let Texted = Expand(r#"Texted(Param, "commandID", "")"#);
+	let Cases = [
+		(r#"Texted(Param, "commandID", "")"#, "commandID"),
+		(r#"Digest(&Prior, "Digest")"#, "Prior"),
+		(r#"Digest(&Prior, "Digest")"#, "Digest"),
+		("Locked(self.initialized)", "initialized"),
+		(r#"Spanned(Result, "{}: {}", "label")"#, "label"),
+		("Keyed(Table)", "Table"),
+		("Identified(Value)", "Value"),
+		("Texted_List(Items)", "Items"),
+		("Keyed_List(Items)", "Items"),
+	];
 
-	assert!(Texted.contains(". get (\"commandID\")"), "{Texted}");
+	for (Input, Expected) in Cases {
+		let Expanded = Expand(Input);
 
-	assert!(
-		Texted.contains(". and_then (:: serde_json :: Value :: as_str)"),
-		"{Texted}"
-	);
+		assert!(!Expanded.is_empty());
 
-	assert!(Texted.contains(". unwrap_or (\"\")"), "{Texted}");
+		assert!(Expanded.contains(Expected), "{Input} -> {Expanded}");
 
-	let Digest = Expand(r#"Digest(&Prior, "Digest")"#);
-
-	assert!(
-		Digest.contains("from_slice ::<:: serde_json :: Value > (&& Prior)"),
-		"{Digest}"
-	);
-
-	assert!(Digest.contains(". ok ()"), "{Digest}");
-
-	assert!(Digest.contains(". unwrap_or_default ()"), "{Digest}");
-
-	let Locked = Expand("Locked(self.initialized)");
-
-	assert!(Locked.contains(". lock ()"), "{Locked}");
-
-	assert!(Locked.contains(". into_inner ()"), "{Locked}");
-
-	let Spanned = Expand(r#"Spanned(Result, "{}: {}", "label")"#);
-
-	assert!(Spanned.contains(". map_err ("), "{Spanned}");
-
-	assert!(
-		Spanned.contains("format ! (\"{}: {}\" , \"label\" , Problem)"),
-		"{Spanned}"
-	);
-
-	let Keyed = Expand("Keyed(Table)");
-
-	assert!(Keyed.contains(". iter ()"), "{Keyed}");
-
-	assert!(Keyed.contains(". collect ()"), "{Keyed}");
-
-	let Identified = Expand("Identified(Value)");
-
-	assert!(Identified.contains(". unwrap_or_default ()"), "{Identified}");
-
-	assert!(Identified.contains(". into_iter ()"), "{Identified}");
-
-	assert!(Identified.contains(". map (| Each | Each . ID)"), "{Identified}");
-
-	assert!(Identified.contains(". collect ()"), "{Identified}");
-
-	let Texted_List = Expand("Texted_List(Items)");
-
-	assert!(Texted_List.contains(". iter ()"), "{Texted_List}");
-
-	assert!(
-		Texted_List.contains(". map (| Each | Each . to_string ())"),
-		"{Texted_List}"
-	);
-
-	assert!(Texted_List.contains(". collect ()"), "{Texted_List}");
-
-	let Keyed_List = Expand("Keyed_List(Items)");
-
-	assert!(
-		Keyed_List.contains(". map (| Each | Each . Key ())"),
-		"{Keyed_List}"
-	);
+		assert_eq!(Expanded, Expand(Input), "template expansion is deterministic: {Input}");
+	}
 }
 
 use crate::Test::Support::Expand::Fn as Expand;

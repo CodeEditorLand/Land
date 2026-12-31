@@ -299,12 +299,12 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 
 	let Rust = Scan::Files::Try(
 		&Root,
-		&Scan::Options::Struct {
+		&Scan::Options::ScanOptionsRow {
 			Extensions:&["rs"],
 			Skip_Directories:&["Test"],
 			Follow_Links:true,
 			Refuse_Errors:true,
-			..Scan::Options::Struct::default()
+			..Scan::Options::ScanOptionsRow::default()
 		},
 	)
 	.expect("rust scan");
@@ -313,13 +313,13 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 
 	let TypeScript = Scan::Files::Fn(
 		&Root,
-		&Scan::Options::Struct {
+		&Scan::Options::ScanOptionsRow {
 			Extensions:&["ts"],
 			Suffixes:&[".ts"],
 			Skip_Directories:&["Test"],
 			Skip_File:Some(&|Name| Name.contains(".test.")),
 			Follow_Links:true,
-			..Scan::Options::Struct::default()
+			..Scan::Options::ScanOptionsRow::default()
 		},
 	);
 
@@ -327,12 +327,12 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 
 	let Bounded = Scan::Files::Fn(
 		&Root,
-		&Scan::Options::Struct {
+		&Scan::Options::ScanOptionsRow {
 			Extensions:&["txt"],
 			Max_Bytes:Some(3),
 			Skip_Directory_Prefix:&["Temp"],
 			Follow_Links:true,
-			..Scan::Options::Struct::default()
+			..Scan::Options::ScanOptionsRow::default()
 		},
 	);
 
@@ -346,14 +346,14 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 
 	let Filtered = Scan::Files::Fn(
 		&Root,
-		&Scan::Options::Struct {
+		&Scan::Options::ScanOptionsRow {
 			Extensions:&["txt"],
 			Max_Bytes:Some(3),
 			Skip_Directory_Prefix:&["Temp"],
 			Excluded:Excluded.as_slice(),
 			Root:Some(Root.as_path()),
 			Follow_Links:true,
-			..Scan::Options::Struct::default()
+			..Scan::Options::ScanOptionsRow::default()
 		},
 	);
 
@@ -362,14 +362,14 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 	// Exclusions apply only when both Excluded and Root are present.
 	let Unrooted = Scan::Files::Fn(
 		&Root,
-		&Scan::Options::Struct {
+		&Scan::Options::ScanOptionsRow {
 			Extensions:&["txt"],
 			Max_Bytes:Some(3),
 			Skip_Directory_Prefix:&["Temp"],
 			Excluded:&Excluded,
 			Root:None,
 			Follow_Links:true,
-			..Scan::Options::Struct::default()
+			..Scan::Options::ScanOptionsRow::default()
 		},
 	);
 
@@ -382,18 +382,18 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 
 	let Zero = Scan::Files::Fn(
 		&Root,
-		&Scan::Options::Struct {
+		&Scan::Options::ScanOptionsRow {
 			Extensions:&["txt"],
 			Max_Bytes:Some(0),
 			Skip_Directory_Prefix:&["Temp"],
 			Follow_Links:true,
-			..Scan::Options::Struct::default()
+			..Scan::Options::ScanOptionsRow::default()
 		},
 	);
 
 	assert_eq!(Zero, vec![Root.join("Zero.txt")]);
 
-	let All = Scan::Files::Fn(&Root, &Scan::Options::Struct::Empty());
+	let All = Scan::Files::Fn(&Root, &Scan::Options::ScanOptionsRow::Empty());
 
 	assert!(All.contains(&Root.join("A.ts")));
 
@@ -403,13 +403,13 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 
 	assert!(All.contains(&Root.join("Zero.txt")));
 
-	assert!(Scan::Files::Fn(&Root.join("missing"), &Scan::Options::Struct::default()).is_empty());
+	assert!(Scan::Files::Fn(&Root.join("missing"), &Scan::Options::ScanOptionsRow::default()).is_empty());
 
 	let Err(Missing_Error) = Scan::Files::Try(
 		&Root.join("missing"),
-		&Scan::Options::Struct {
+		&Scan::Options::ScanOptionsRow {
 			Refuse_Errors:true,
-			..Scan::Options::Struct::default()
+			..Scan::Options::ScanOptionsRow::default()
 		},
 	) else {
 		panic!("missing root must fail");
@@ -419,9 +419,9 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 
 	let Err(File_Error) = Scan::Files::Try(
 		&Root.join("A.ts"),
-		&Scan::Options::Struct {
+		&Scan::Options::ScanOptionsRow {
 			Refuse_Errors:true,
-			..Scan::Options::Struct::default()
+			..Scan::Options::ScanOptionsRow::default()
 		},
 	) else {
 		panic!("file root must fail");

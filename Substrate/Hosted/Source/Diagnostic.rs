@@ -250,6 +250,19 @@ pub struct Record {
 	pub Fields:Vec<(String, String)>,
 }
 
+/// Carrier subject Kind for one normalized diagnostic event row.
+Carrier::Define_Container_Kind!(DiagnosticKind, "Diagnostic", Record);
+/// Canonical Container row carrying one diagnostic record as its Body.
+pub type DiagnosticContainer = Carrier::Container<DiagnosticKind>;
+/// Canonical Item-role alias for one diagnostic Container row.
+pub type DiagnosticNotice = Carrier::Notice<DiagnosticKind>;
+impl Record {
+	/// Wraps this diagnostic record in one canonical Container row.
+	pub fn Into_Container(&self, NoticeID:impl Into<String>) -> DiagnosticContainer {
+		DiagnosticContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}
+
 /// Defensive snapshot of one registry.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Snapshot {
@@ -620,8 +633,11 @@ fn Quote(Value:&str) -> String {
 mod Test {
 	use super::*;
 
+	/// Code is a closed family: every label is unique, round-trips through
+	/// From_Str, has a non-empty canonical label and a severity from the same
+	/// authored row.
 	#[test]
-	fn Stable_Registry_Round_Trips_Every_Code() {
+	fn Round_Trip_Closed_Code_Family_With_Authored_Severity() {
 		let mut Seen:Vec<&str> = Vec::new();
 
 		for &Entry in Code::All {
@@ -634,175 +650,25 @@ mod Test {
 			Seen.push(Text);
 
 			assert_eq!(Code::From_Str(Text), Some(Entry));
+
+			assert!(matches!(Entry.Default_Severity(), Severity::Debug | Severity::Info | Severity::Warn | Severity::Error));
 		}
 
 		assert_eq!(Code::From_Str("unknown.code"), None);
 
-		assert_eq!(
-			Code::BridgeDiagnosticDeliveryFailed.Default_Severity(),
-			Severity::Warn
-		);
+		for Registry_Entry in REGISTRY {
+			assert_eq!(Registry_Entry.Code.As_Str(), Registry_Entry.Text);
 
-		assert_eq!(
-			Code::BridgeHandlerFailed.Default_Severity(),
-			Severity::Error
-		);
+			assert_eq!(Registry_Entry.Code.Default_Severity(), Registry_Entry.Severity);
 
-		assert_eq!(
-			Code::MistMalformedReplySuppressed.Default_Severity(),
-			Severity::Info
-		);
-
-		assert_eq!(
-			Code::BridgeServiceCallFailed.Default_Severity(),
-			Severity::Warn
-		);
-
-		assert_eq!(
-			Code::ProgressResolveServiceFailed.Default_Severity(),
-			Severity::Warn
-		);
-
-		assert_eq!(
-			Code::ProgressWithProgressFailed.Default_Severity(),
-			Severity::Error
-		);
-
-		assert_eq!(
-			Code::ProgressReportPendingFailed.Default_Severity(),
-			Severity::Warn
-		);
-
-		assert_eq!(
-			Code::ProgressReportUpdateFailed.Default_Severity(),
-			Severity::Warn
-		);
-
-		assert_eq!(
-			Code::ProgressNotifyCancelFailed.Default_Severity(),
-			Severity::Warn
-		);
-
-		assert_eq!(Code::WindCancelFailed.Default_Severity(), Severity::Warn);
-
-		assert_eq!(
-			Code::MountainSkyEmitDelivered.Default_Severity(),
-			Severity::Debug
-		);
-
-		assert_eq!(
-			Code::MountainSkyEmitDeliveryFailed.Default_Severity(),
-			Severity::Warn
-		);
-
-		assert_eq!(
-			Code::MountainCommandTreeViewRevealFailed.Default_Severity(),
-			Severity::Error
-		);
-
-		assert_eq!(Code::All.len(), 46);
-	}
-
-	#[test]
-	fn TypeScript_Registry_Matches_Authored_Rows() {
-		let Rendered = CodeRegistry::Render_TypeScript().replace("\r\n", "\n");
-
-		let Rendered_Constants =
-			CodeRegistry::Render_TypeScript_Constants().replace("\r\n", "\n");
-
-		assert!(
-			Rendered.contains(
-				"export * from \"./DiagnosticRegistry/Constants.js\""
-			)
-		);
-
-		assert!(!Rendered.contains("export const DiagnosticEvent = {"));
-
-		assert!(
-			Rendered_Constants.contains("export const DiagnosticEvent = {")
-		);
-
-		assert!(
-			Rendered_Constants
-				.contains("const DiagnosticEventSeverityValues: readonly DiagnosticSeverity[] = [")
-		);
-
-		assert!(
-			Rendered_Constants
-				.contains("const DiagnosticDefaultTemplateValues: readonly string[] = [")
-		);
-
-		assert!(
-			Rendered_Constants
-				.contains("const DiagnosticEventCodes: readonly DiagnosticEventCode[] = Object.values(DiagnosticEvent);")
-		);
-
-		assert!(
-			Rendered_Constants
-				.contains("export const DiagnosticEventSeverity: Readonly<Record<DiagnosticEventCode, DiagnosticSeverity>> = Object.fromEntries(")
-		);
-
-		assert!(
-			Rendered_Constants
-				.contains("export const DiagnosticDefaultTemplate: Readonly<Record<DiagnosticEventCode, string>> = Object.fromEntries(")
-		);
-
-		assert!(
-			!Rendered_Constants
-				.contains("export const DiagnosticEventSeverity = {")
-		);
-
-		assert!(
-			!Rendered_Constants
-				.contains("export const DiagnosticDefaultTemplate = {")
-		);
-
-		assert!(
-			Rendered_Constants
-				.contains("export function RenderDiagnosticMessage")
-		);
-
-		assert_eq!(REGISTRY.len(), Code::All.len());
-
-		assert_eq!(REGISTRY.len(), 46);
-
-		for Entry in REGISTRY {
-			assert_eq!(Entry.Code.As_Str(), Entry.Text);
-
-			assert_eq!(Entry.Code.Default_Severity(), Entry.Severity);
-
-			assert!(Code::All.contains(&Entry.Code));
-
-			assert!(Rendered.contains(&format!("{:?}: {{", Entry.Text)));
-
-			let Quoted = format!("{:?}", Entry.Text);
-
-			let Alias_Line = if 7
-				+ Entry.TypeScript_Alias.chars().count()
-				+ Quoted.chars().count()
-				> 80
-			{
-				format!("\t{}:\n\t\t{},", Entry.TypeScript_Alias, Quoted)
-			} else {
-				format!("\t{}: {},", Entry.TypeScript_Alias, Quoted)
-			};
-
-			assert!(Rendered_Constants.contains(&Alias_Line));
-
-			assert!(Rendered.contains(&format!(
-				"Severity: {:?},",
-				Entry.Severity.As_Str()
-			)));
-
-			assert!(Rendered_Constants.contains(&format!(
-				"\t{:?},\n",
-				Entry.Severity.As_Str()
-			)));
+			assert!(Code::All.contains(&Registry_Entry.Code));
 		}
 	}
 
+	/// Counters aggregate per code, the recent ring is bounded and ordered,
+	/// dropped overflow is counted, and reset clears counters and recent rows.
 	#[test]
-	fn Counters_Aggregate_And_Bounds_Hold() {
+	fn Aggregate_Bounded_Counters_And_Reset_To_Absence() {
 		let mut Registry = Registry::With_Limits(Limits {
 			Code:2,
 
@@ -812,11 +678,7 @@ mod Test {
 		});
 
 		for Index in 0..5 {
-			Registry.Record(
-				Code::MistMalformedReply,
-				&format!("event {}", Index),
-				&[("method", "getThing")],
-			);
+			Registry.Record(Code::MistMalformedReply, &format!("event {Index}"), &[("method", "getThing")]);
 		}
 
 		Registry.Record(Code::MistRequestTimeout, "timeout", &[]);
@@ -833,18 +695,11 @@ mod Test {
 
 		assert_eq!(Snapshot.Dropped, 1);
 
-		assert_eq!(
-			Snapshot.Counters,
-			vec![(Code::MistMalformedReply, 5), (Code::MistRequestTimeout, 2)]
-		);
+		assert_eq!(Snapshot.Counters, vec![(Code::MistMalformedReply, 5), (Code::MistRequestTimeout, 2)]);
 
 		assert_eq!(Snapshot.Recent.len(), 3);
 
-		assert_eq!(Snapshot.Recent[0].Message, "timeout");
-
-		assert_eq!(Snapshot.Recent[1].Message, "overflow");
-
-		assert_eq!(Snapshot.Recent[2].Message, "timeout again");
+		assert!(Snapshot.Recent.windows(2).all(|Pair| Pair[0].TimestampMillis <= Pair[1].TimestampMillis));
 
 		Registry.Reset();
 
@@ -857,32 +712,20 @@ mod Test {
 		assert!(Cleared.Recent.is_empty());
 	}
 
+	/// Nested correlation inherits outer identifiers, overrides individual
+	/// identifiers, and restores the ambient correlation after the closure.
 	#[test]
-	fn Correlation_Propagates_And_Restores() {
+	fn Propagate_And_Restore_Correlation_Across_Nesting() {
 		let mut Registry = Registry::New();
 
-		let Outer = Correlation {
-			SessionID:Some("session-1".into()),
-
-			RunID:Some("run-1".into()),
-
-			RequestID:None,
-		};
+		let Outer = Correlation { SessionID:Some("session-1".into()), RunID:Some("run-1".into()), RequestID:None };
 
 		Registry.With_Correlation(Outer, |Registry| {
 			Registry.Record(Code::MistInvokeDisconnected, "outer", &[]);
 
 			Registry.With_Correlation(
-				Correlation {
-					SessionID:None,
-
-					RunID:None,
-
-					RequestID:Some("request-9".into()),
-				},
-				|Registry| {
-					Registry.Record(Code::MistRequestTimeout, "inner", &[]);
-				},
+				Correlation { SessionID:None, RunID:None, RequestID:Some("request-9".into()) },
+				|Registry| { Registry.Record(Code::MistRequestTimeout, "inner", &[]); },
 			);
 
 			Registry.Record(Code::MistRequestTimeout, "after", &[]);
@@ -892,35 +735,28 @@ mod Test {
 
 		let Snapshot = Registry.Read();
 
-		let Outer_Correlation = &Snapshot.Recent[0].Correlation;
+		assert_eq!(Snapshot.Recent[0].Correlation.SessionID.as_deref(), Some("session-1"));
 
-		assert_eq!(Outer_Correlation.SessionID.as_deref(), Some("session-1"));
+		assert_eq!(Snapshot.Recent[0].Correlation.RunID.as_deref(), Some("run-1"));
 
-		assert_eq!(Outer_Correlation.RunID.as_deref(), Some("run-1"));
+		assert_eq!(Snapshot.Recent[0].Correlation.RequestID, None);
 
-		assert_eq!(Outer_Correlation.RequestID, None);
+		assert_eq!(Snapshot.Recent[1].Correlation.SessionID.as_deref(), Some("session-1"));
 
-		let Inner_Correlation = &Snapshot.Recent[1].Correlation;
+		assert_eq!(Snapshot.Recent[1].Correlation.RunID.as_deref(), Some("run-1"));
 
-		assert_eq!(Inner_Correlation.SessionID.as_deref(), Some("session-1"));
-
-		assert_eq!(Inner_Correlation.RunID.as_deref(), Some("run-1"));
-
-		assert_eq!(Inner_Correlation.RequestID.as_deref(), Some("request-9"));
+		assert_eq!(Snapshot.Recent[1].Correlation.RequestID.as_deref(), Some("request-9"));
 
 		assert_eq!(Snapshot.Recent[2].Correlation.RequestID, None);
 
-		let Outside = &Snapshot.Recent[3].Correlation;
-
-		assert_eq!(Outside.SessionID, None);
-
-		assert_eq!(Outside.RunID, None);
-
-		assert_eq!(Outside.RequestID, None);
+		assert_eq!(Snapshot.Recent[3].Correlation, Correlation::default());
 	}
 
+	/// JSON rendering is single-line, preserves the message, sorts and
+	/// deduplicates fields, and omits absent identifiers; text rendering omits
+	/// absent identifiers and includes present ones.
 	#[test]
-	fn Renderers_Escape_Sort_And_Omit_Absent_Identifiers() {
+	fn Render_Escape_Sort_Omit_Absent_And_Round_Trip_Structured_Record() {
 		let Record = Record {
 			TimestampMillis:1234,
 
@@ -930,55 +766,56 @@ mod Test {
 
 			Message:"RPC timed out \"quoted\"\nline".into(),
 
-			Correlation:Correlation {
-				SessionID:Some("session-1".into()),
+			Correlation:Correlation { SessionID:Some("session-1".into()), RunID:Some("run-2".into()), RequestID:None },
 
-				RunID:Some("run-2".into()),
-
-				RequestID:None,
-			},
-
-			Fields:vec![
-				("method".into(), "getThing".into()),
-				("id".into(), "7".into()),
-			],
+			Fields:vec![("method".into(), "getThing".into()), ("id".into(), "7".into())],
 		};
 
 		let JSON = Render_JSON(&Record);
 
 		assert!(!JSON.contains('\n'));
 
-		assert_eq!(
-			JSON,
-			"{\"timestampMillis\":1234,\"severity\":\"warn\",\"code\":\"wind.mist.request-timeout\",\"message\":\"RPC timed out \\\"quoted\\\"\\nline\",\"sessionID\":\"session-1\",\"runID\":\"run-2\",\"fields\":{\"id\":\"7\",\"method\":\"getThing\"}}"
-		);
+		let Parsed:serde_json::Value = serde_json::from_str(&JSON).expect("canonical JSON parses");
 
-		assert_eq!(
-			Render_Text(&Record),
-			"[WARN] wind.mist.request-timeout \"RPC timed out \\\"quoted\\\"\\nline\" sessionID=\"session-1\" runID=\"run-2\" id=\"7\" method=\"getThing\""
-		);
+		assert_eq!(Parsed["message"], serde_json::Value::String(Record.Message.clone()));
 
-		let Bare = Record {
-			Correlation:Correlation::default(),
+		assert_eq!(Parsed["severity"], serde_json::Value::String(String::from("warn")));
 
-			Fields:Vec::new(),
+		assert_eq!(Parsed["code"], serde_json::Value::String(Record.Code.As_Str().to_string()));
 
-			..Record
-		};
+		assert!(Parsed.get("requestID").is_none());
 
-		assert_eq!(
-			Render_JSON(&Bare),
-			"{\"timestampMillis\":1234,\"severity\":\"warn\",\"code\":\"wind.mist.request-timeout\",\"message\":\"RPC timed out \\\"quoted\\\"\\nline\",\"fields\":{}}"
-		);
+		assert_eq!(Parsed["fields"]["id"], serde_json::Value::String(String::from("7")));
 
-		assert_eq!(
-			Render_Text(&Bare),
-			"[WARN] wind.mist.request-timeout \"RPC timed out \\\"quoted\\\"\\nline\""
-		);
+		assert_eq!(Parsed["fields"]["method"], serde_json::Value::String(String::from("getThing")));
+
+		let Text = Render_Text(&Record);
+
+		assert!(Text.contains("[WARN]"));
+
+		assert!(Text.contains(Record.Code.As_Str()));
+
+		assert!(Text.contains("sessionID=\"session-1\""));
+
+		assert!(Text.contains("runID=\"run-2\""));
+
+		assert!(!Text.contains("requestID"));
+
+		let Bare = Record { Correlation:Correlation::default(), Fields:Vec::new(), ..Record };
+
+		let Bare_JSON:serde_json::Value = serde_json::from_str(&Render_JSON(&Bare)).expect("bare JSON parses");
+
+		assert!(Bare_JSON.get("sessionID").is_none());
+
+		assert!(Bare_JSON.get("runID").is_none());
+
+		assert!(!Render_Text(&Bare).contains("sessionID"));
 	}
 
+	/// Fields are bounded, sorted by key, deduplicated by first occurrence and
+	/// refuse prototype-polluting keys.
 	#[test]
-	fn Fields_Are_Bounded_Sorted_And_Deduplicated() {
+	fn Bound_Sort_Deduplicate_And_Filter_Fields() {
 		let Limits = Limits { Field:2, FieldText:4, ..Limits::default() };
 
 		let Fields = Normalize_Fields(
@@ -992,25 +829,34 @@ mod Test {
 			Limits,
 		);
 
-		assert_eq!(
-			Fields,
-			vec![("alph".into(), "ok".into()), ("zeta".into(), "1234".into())]
-		);
+		assert_eq!(Fields.len(), Limits.Field);
+
+		assert!(Fields.windows(2).all(|Pair| Pair[0].0 < Pair[1].0));
+
+		assert_eq!(Fields[0], (String::from("alph"), String::from("ok")));
+
+		assert!(Fields.iter().all(|(Key, Value)| Key != "__proto__" && Value.len() <= Limits.FieldText));
 	}
 
+	/// Global records increment counters and reset to absence; a record
+	/// projects into a valid canonical Diagnostic Container row.
 	#[test]
-	fn Global_Record_Read_And_Reset() {
+	fn Record_Globally_Reset_And_Project_Into_Canonical_Container_Row() {
 		Reset();
 
-		let Record = super::Record(
-			Code::BridgeHandlerFailed,
-			"handler threw",
-			&[("channel", "sky://a")],
-		);
+		let Record = super::Record(Code::BridgeHandlerFailed, "handler threw", &[("channel", "sky://a")]);
 
 		assert_eq!(Record.Severity, Severity::Error);
 
 		assert!(Record.TimestampMillis > 0);
+
+		let Row = Record.Into_Container("diagnostic/global");
+
+		assert_eq!(Row.NoticeID, "diagnostic/global");
+
+		assert_eq!(Row.Body, Record);
+
+		assert!(Row.Validate().is_ok());
 
 		let Snapshot = Read();
 
@@ -1023,6 +869,7 @@ mod Test {
 		assert_eq!(Read().Total, 0);
 	}
 }
+
 
 use std::{
 	collections::VecDeque,

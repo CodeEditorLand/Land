@@ -10,7 +10,7 @@
 //! - Refuses a path deeper than the 30 levels.
 
 /// Rows inside the cell of `Parts` (`Cell::Cell_Of_Path`).
-pub fn Fn<'a, T:super::super::Row::Path_Row::Trait>(
+pub fn Fn<'a, T:super::super::Row::Path_Row::RowPath_Row>(
 	Rows:&'a [T],
 
 	Parts:&[&str],

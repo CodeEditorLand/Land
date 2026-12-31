@@ -5,4 +5,4 @@ impl Coordinate {
 	pub fn Is_Root(&self) -> bool { self.Segments.is_empty() }
 }
 
-use super::Struct as Coordinate;
+use super::CoordinateCoordinate as Coordinate;

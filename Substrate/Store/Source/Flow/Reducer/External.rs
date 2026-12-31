@@ -2,6 +2,6 @@
 
 /// A reducer handler an Element registers for a reducer whose derivation
 /// lives in that Element rather than in this shared crate.
-pub type Type = fn(&Path) -> Result<String, String>;
+pub type ReducerExternal = fn(&Path) -> Result<String, String>;
 
 use super::*;

@@ -9,9 +9,9 @@
 fn Fn() {
 	let Root = Temp_Root("Manifest");
 
-	let mut Manifest = Report::Manifest::Struct::New();
+	let mut Manifest = Report::Manifest::ReportManifest::New();
 
-	Manifest.Push(Report::Record::Struct::New(
+	Manifest.Push(Report::Record::New::Fn(
 		Word::Expanded,
 		"file",
 		0,
@@ -30,7 +30,7 @@ fn Fn() {
 
 	assert_eq!(fs::read_to_string(&Path).expect("read text"), Manifest.Text());
 
-	let Read = Report::Manifest::Struct::Read(&Path).expect("read manifest");
+	let Read = Report::Manifest::ReportManifest::Read(&Path).expect("read manifest");
 
 	assert_eq!(Read, Manifest);
 
@@ -38,7 +38,7 @@ fn Fn() {
 
 	let Missing = Root.join("Nested/Absent.tsv");
 
-	let Why = Report::Manifest::Struct::Read(&Missing)
+	let Why = Report::Manifest::ReportManifest::Read(&Missing)
 		.expect_err("missing manifest refuses");
 
 	assert!(Why.contains("cannot read"), "{Why}");
@@ -48,7 +48,7 @@ fn Fn() {
 
 use std::fs;
 
-use Evidential::Record::Word::Enum::Enum as Word;
+use Evidential::Record::Word::Enum::RecordWord as Word;
 use Factory::Report;
 
 use crate::Support::TempRoot::Fn as Temp_Root;

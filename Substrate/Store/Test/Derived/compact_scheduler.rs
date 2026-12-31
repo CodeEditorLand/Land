@@ -22,35 +22,35 @@
 //! - Scratch stores only; the metrics registry is process-local, so aggregate
 //!   assertions use monotonic before/after comparisons and per-path outcomes.
 
-fn Make(Index:usize) -> Row::Type {
-	Row::Type {
-		Kind:Kind::Enum::DecisionPolicy,
+fn Make(Index:usize) -> Row::DerivedRowType {
+	Row::DerivedRowType {
+		Kind:Kind::DerivedKindEnum::DecisionPolicy,
 
 		Key:format!("Row/{Index:03}"),
 
 		Values:vec![
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Kind"),
 
-				Value:Value::Enum::Text(String::from("OperationClass")),
+				Value:Value::DerivedValueEnum::Text(String::from("OperationClass")),
 			},
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Key"),
 
-				Value:Value::Enum::Text(format!("Row/{Index:03}")),
+				Value:Value::DerivedValueEnum::Text(format!("Row/{Index:03}")),
 			},
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Value"),
 
-				Value:Value::Enum::Text(format!(
+				Value:Value::DerivedValueEnum::Text(format!(
 					"TimeoutMs={Index:04}{}",
 					"x".repeat(1024)
 				)),
 			},
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Reason"),
 
-				Value:Value::Enum::Text(String::from("sample")),
+				Value:Value::DerivedValueEnum::Text(String::from("sample")),
 			},
 		],
 
@@ -65,13 +65,13 @@ fn Fn() {
 	let Store =
 		crate::Support::Shared::Scratch::Fn("derived-compact-scheduler");
 
-	let Many:Vec<Row::Type> = (0..64).map(Make).collect();
+	let Many:Vec<Row::DerivedRowType> = (0..64).map(Make).collect();
 
 	Publish::Fn(&Store, &Many).expect("publishes many");
 
 	let Few = vec![Make(100), Make(101)];
 
-	Replace::Fn(&Store, Kind::Enum::DecisionPolicy, &Few).expect("replaces");
+	Replace::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy, &Few).expect("replaces");
 
 	let Usage = Compact::Measure::Fn(&Store).expect("measures");
 
@@ -130,7 +130,7 @@ fn Fn() {
 
 	assert_eq!(Default_Decision.Reason, Reason::Below_Reclaimable_Threshold);
 
-	let Ratio_Policy = Compact::Policy::Struct {
+	let Ratio_Policy = Compact::Policy::CompactPolicy {
 		Minimum_Reclaimable_Bytes:1,
 
 		Minimum_Free_Basis_Points:10_000,
@@ -145,7 +145,7 @@ fn Fn() {
 		Reason::Below_Free_Page_Ratio
 	);
 
-	let Amplification_Policy = Compact::Policy::Struct {
+	let Amplification_Policy = Compact::Policy::CompactPolicy {
 		Minimum_Reclaimable_Bytes:1,
 
 		Minimum_Free_Basis_Points:1,
@@ -184,7 +184,7 @@ fn Fn() {
 	assert_eq!(std::fs::metadata(&Store).expect("metadata").len(), File_Before);
 
 	assert_eq!(
-		Read::Fn(&Store, Kind::Enum::DecisionPolicy).expect("reads"),
+		Read::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy).expect("reads"),
 		Few
 	);
 
@@ -215,7 +215,7 @@ fn Fn() {
 
 	// 4. A permissive policy compacts, preserves rows and reports reclaimed
 	//    bytes.
-	let Permissive = Compact::Policy::Struct {
+	let Permissive = Compact::Policy::CompactPolicy {
 		Minimum_Reclaimable_Bytes:1,
 
 		Minimum_Free_Basis_Points:1,
@@ -252,7 +252,7 @@ fn Fn() {
 	);
 
 	assert_eq!(
-		Read::Fn(&Store, Kind::Enum::DecisionPolicy).expect("reads"),
+		Read::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy).expect("reads"),
 		Few
 	);
 
@@ -297,7 +297,7 @@ fn Fn() {
 	assert_eq!(Compact::Fn(&Store), Ok(false));
 
 	assert_eq!(
-		Read::Fn(&Store, Kind::Enum::DecisionPolicy).expect("reads"),
+		Read::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy).expect("reads"),
 		Few
 	);
 

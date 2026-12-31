@@ -12,4 +12,4 @@
 pub mod ImplProvider;
 
 /// A provider with no values; used by callers that need no build-time source.
-pub struct Struct;
+pub struct ProviderEmpty;

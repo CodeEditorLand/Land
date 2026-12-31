@@ -2,9 +2,9 @@
 
 impl Build {
 	/// Stable digest of the rendered directives.
-	pub fn Digest(&self) -> Kernel::Identity::Digest::Type {
+	pub fn Digest(&self) -> Kernel::Identity::Digest::IdentityDigest {
 		Kernel::Identity::DigestOf::Fn(&self.Text())
 	}
 }
 
-use super::Struct as Build;
+use super::BuildBuild as Build;

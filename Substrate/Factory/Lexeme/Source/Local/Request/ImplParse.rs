@@ -5,7 +5,7 @@
 //! - `Parse for Struct`: parses one identifier, a comma and the remaining token
 //!   body.
 
-impl Parse for Struct {
+impl Parse for LocalRequestRow {
 	fn parse(Input:ParseStream) -> syn::Result<Self> {
 		let Name:SynIdent = Input.parse()?;
 
@@ -29,4 +29,4 @@ use syn::{
 	parse::{Parse, ParseStream},
 };
 
-use super::Struct;
+use super::LocalRequestRow;

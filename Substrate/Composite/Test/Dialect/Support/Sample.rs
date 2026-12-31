@@ -5,8 +5,8 @@ pub fn Fn() -> Dialect {
 }
 
 use Composite::Vocabulary::{
-	Dialect::Dialect::Struct as Dialect,
-	Version::Version::Struct as Version,
+	Dialect::Dialect::DialectDialect as Dialect,
+	Version::Version::VersionVersion as Version,
 };
 
 use crate::Support::Expected::Fn as Expected;

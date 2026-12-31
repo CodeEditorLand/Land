@@ -6,7 +6,7 @@
 /// # Errors
 ///
 /// Returns a refusal when the text is not a parseable `declare var`.
-pub fn Fn(Text:&str) -> Result<Model::Declare::Patch::Struct, String> {
+pub fn Fn(Text:&str) -> Result<Model::Declare::Patch::DeclarePatch, String> {
 	Machine::Declare(Text)
 }
 
@@ -41,4 +41,4 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::{Machine::Struct as Machine, Model};
+use crate::TypeScript::{Machine::TypeScriptMachine as Machine, Model};

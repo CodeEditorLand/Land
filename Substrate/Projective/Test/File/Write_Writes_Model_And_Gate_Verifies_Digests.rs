@@ -97,4 +97,4 @@ use Projective::File::{
 	Write::Fn as Write,
 };
 
-use super::Scratch::Struct as Scratch;
+use super::Scratch::FileScratch as Scratch;

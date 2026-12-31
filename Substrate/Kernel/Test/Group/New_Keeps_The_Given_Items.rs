@@ -13,4 +13,4 @@ fn Fn() {
 	assert!(!Item.Is_Empty());
 }
 
-use Kernel::Group::Struct as Group;
+use Kernel::Group::KernelGroup as Group;

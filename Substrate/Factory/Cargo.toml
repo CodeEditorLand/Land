@@ -20,6 +20,7 @@ path = "Source/Library.rs"
 
 [dependencies]
 # --- Workspace crates ---
+Carrier = { workspace = true }
 Compositional = { workspace = true }
 Evidential = { workspace = true }
 Lexical = { workspace = true }
@@ -42,3 +43,7 @@ path = "Test/Expand.rs"
 [[test]]
 name = "Library"
 path = "Test/Library.rs"
+
+[[test]]
+name = "Carrier"
+path = "Test/Carrier.rs"

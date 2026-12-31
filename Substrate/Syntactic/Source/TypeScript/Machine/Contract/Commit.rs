@@ -2,7 +2,7 @@
 
 /// The effect intent a `Commit` returns; the caller performs the write.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct ContractCommit {
 	/// Whether the rendered bytes differ from the source.
 	pub Changed:bool,
 

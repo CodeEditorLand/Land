@@ -1,6 +1,9 @@
 /**
  * # Script/Test/lib/report.mjs: the shared machine-readable test report
  *
+ * Classification: test-harness mechanism; `land.test.report.v1` is an external
+ * harness wire contract (JSON at the CI boundary), not a first-party Container row.
+ *
  * ## Report schema (`land.test.report.v1`)
  *
  * ```json

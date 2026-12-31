@@ -18,4 +18,4 @@ fn Fn() {
 	);
 }
 
-use Kernel::Shape::Enum as Shape;
+use Kernel::Shape::KernelShapeEnum as Shape;

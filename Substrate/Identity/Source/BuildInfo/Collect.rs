@@ -6,7 +6,7 @@
 ///
 /// Returns the name of the first empty required field (`product`, `version`,
 /// `channel`, `commit`).
-pub fn Fn(Input:&super::Input::Struct) -> Result<super::Model::Struct, String> {
+pub fn Fn(Input:&super::Input::BuildInfoInputRow) -> Result<super::Model::BuildInfoModelRow, String> {
 	let Product = Required("product", &Input.Product)?;
 
 	let Version = Required("version", &Input.Version)?;
@@ -36,7 +36,7 @@ pub fn Fn(Input:&super::Input::Struct) -> Result<super::Model::Struct, String> {
 
 	Features.dedup();
 
-	Ok(super::Model::Struct {
+	Ok(super::Model::BuildInfoModelRow {
 		Schema:super::Model::Schema_ID.to_string(),
 
 		Product,

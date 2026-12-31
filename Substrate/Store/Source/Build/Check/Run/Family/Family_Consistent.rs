@@ -18,8 +18,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// returns the rows that fail its validation, and the check id is the
 	// family's derived `<Family>_Consistent`.
 	for Family in crate::Foundation::Family::All::Fn() {
-		for (Subject, Why) in S!((Family.Consistent)(Store) |> Default) {
-			Out.push(One(Family.Check, &Subject, "Error", &Why));
+		for (Subject, Why) in S!((Family.Hooks.Consistent)(Store) |> Default) {
+			Out.push(One(&Family.Check(), &Subject, "Error", &Why));
 		}
 	}
 
@@ -29,6 +29,6 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 use std::path::Path;
 
 use super::super::super::super::{
-	Diagnostic::Struct as Diagnostic,
+	Diagnostic::CheckDiagnostic as Diagnostic,
 	One::Fn as One,
 };

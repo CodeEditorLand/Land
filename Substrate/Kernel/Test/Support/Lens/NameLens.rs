@@ -9,6 +9,6 @@ pub fn Fn() -> Lens<Person, String> {
 	Lens::New(|Each| Each.Name.clone(), |Each, Value| Each.Name = Value)
 }
 
-use Kernel::Lens::Struct as Lens;
+use Kernel::Lens::KernelLens as Lens;
 
-use super::Person::Struct as Person;
+use super::Person::LensPerson as Person;

@@ -152,7 +152,7 @@ fn Fn() {
 		"a missing side is not equal"
 	);
 
-	let mut Stream = Hosted::Digest::Stream::Struct::New();
+	let mut Stream = Hosted::Digest::Stream::DigestStream::New();
 
 	let Read = Hosted::Digest::Stream::Read_Into(&Source, &mut Stream)
 		.expect("read into stream");

@@ -1,6 +1,6 @@
 //! # LibraryStore::Build::Emit::Cell_Token::ImplString: the cell token for String
 
-impl Trait for String {
+impl EmitCell_Token for String {
 	fn Cell_Token(&self) -> TokenStream {
 		quote! { #self }
 	}
@@ -13,4 +13,4 @@ impl Trait for String {
 use proc_macro2::TokenStream;
 use quote::quote;
 
-use super::Trait;
+use super::EmitCell_Token;

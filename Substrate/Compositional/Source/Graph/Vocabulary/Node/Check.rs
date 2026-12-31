@@ -31,4 +31,4 @@ impl Node {
 	}
 }
 
-use super::Enum as Node;
+use super::VocabularyNode as Node;

@@ -516,10 +516,10 @@ mod Test {
 	use tokio::sync::Semaphore;
 
 	use super::Handle;
-	use crate::Execution::{InLane, Lane::Enum as Lane};
+	use crate::Execution::{InLane, Lane::ExecutionLane as Lane};
 
 	#[tokio::test]
-	async fn Submit_Returns_Typed_Output_And_Releases_The_Permit() {
+	async fn Submit_Typed_Output_And_Release_Permit() {
 		let Lanes = Handle::New([1, 1, 1]);
 
 		assert_eq!(
@@ -539,7 +539,7 @@ mod Test {
 	}
 
 	#[tokio::test]
-	async fn Try_Submit_Refuses_And_Counts_Rejected_When_Full() {
+	async fn Refuse_And_Count_Rejected_When_Full() {
 		let Lanes = Handle::New([1, 1, 1]);
 
 		let Gate = Arc::new(Semaphore::new(0));
@@ -570,7 +570,7 @@ mod Test {
 	}
 
 	#[tokio::test]
-	async fn Blocking_Admission_Counts_And_Runs_Inside_A_Lane() {
+	async fn Admit_Blocking_Work_Inside_A_Lane() {
 		let Lanes = Handle::New([1, 1, 1]);
 
 		let Inside = Lanes
@@ -591,7 +591,7 @@ mod Test {
 	}
 
 	#[tokio::test]
-	async fn Owned_Spawns_Without_A_Lane_Permit_And_Counts_Direct() {
+	async fn Spawn_Owned_Without_A_Lane_Permit_And_Count_Direct() {
 		let Lanes = Handle::New([1, 1, 1]);
 
 		let Task = Lanes
@@ -606,7 +606,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Owned_Outside_A_Runtime_Returns_None() {
+	fn Return_None_For_Owned_Outside_A_Runtime() {
 		let Lanes = Handle::New([1, 1, 1]);
 
 		assert!(Lanes.Owned(Lane::Background, async {}).is_none());
@@ -626,4 +626,4 @@ use tokio::{
 	task::JoinHandle,
 };
 
-use super::{Lane::Enum as Lane, Metrics};
+use super::{Lane::ExecutionLane as Lane, Metrics};

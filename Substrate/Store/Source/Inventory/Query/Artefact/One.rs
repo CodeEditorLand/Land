@@ -3,9 +3,9 @@
 /// One artefact by element and kind.
 #[salsa::tracked]
 pub fn Fn(
-	Database:&dyn super::super::Database::Trait::Trait,
+	Database:&dyn super::super::Database::Trait::QueryDatabase,
 
-	Input:super::super::Table::Struct,
+	Input:super::super::Table::QueryTable,
 
 	Element:String,
 

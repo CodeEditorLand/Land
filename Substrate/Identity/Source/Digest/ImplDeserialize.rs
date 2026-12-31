@@ -9,13 +9,13 @@
 //!
 //! - Accepts only what `Type::Parse` accepts.
 
-impl<'De> Deserialize<'De> for Type {
+impl<'De> Deserialize<'De> for IdentityDigest {
 	fn deserialize<Each:Deserializer<'De>>(
 		Deserializer:Each,
-	) -> Result<Type, Each::Error> {
+	) -> Result<IdentityDigest, Each::Error> {
 		let Text = String::deserialize(Deserializer)?;
 
-		match Type::Parse(&Text) {
+		match IdentityDigest::Parse(&Text) {
 			Some(Each) => Ok(Each),
 
 			None => {
@@ -29,4 +29,4 @@ impl<'De> Deserialize<'De> for Type {
 
 use serde::{Deserialize, Deserializer};
 
-use super::Type;
+use super::IdentityDigest;

@@ -1,37 +1,38 @@
 //! # Syntactic::TypeScript::Model::Source::Check: Check
 
-impl super::Struct {
-	/// Refuse one patch that collides with the source or with an earlier
-	/// generated patch.
-	///
-	/// # Errors
-	///
-	/// Returns the symbol or schema collision reason.
-	pub fn Check(&self, Patch:&Patch, Earlier:&[String]) -> Result<(), String> {
-		if Earlier.iter().any(|Each| Each == &Patch.Name) {
+/// Refuses one patch that collides with the source or with an earlier
+/// generated patch.
+///
+/// # Errors
+///
+/// Returns the symbol or schema collision reason.
+pub fn Fn(
+	Source:&super::ModelSourceRow,
+
+	Patch:&Patch,
+
+	Earlier:&[String],
+) -> Result<(), String> {
+	if Earlier.iter().any(|Each| Each == &Patch.Body.Name) {
+		return Err(format!(
+			"duplicate generated declaration `{}`",
+			Patch.Body.Name
+		));
+	}
+
+	if let Some(Each) = super::Find::Fn(Source, &Patch.Body.Name) {
+		if !Each.Body.Kind.Value() {
 			return Err(format!(
-				"duplicate generated declaration `{}`",
-				Patch.Name
+				"symbol collision: `{}` is already a {}",
+				Patch.Body.Name,
+				Each.Body.Kind.Text()
 			));
 		}
-
-		if let Some(Each) = self.Find(&Patch.Name) {
-			if !Each.Kind.Value() {
-				return Err(format!(
-					"symbol collision: `{}` is already a {}",
-					Patch.Name,
-					Each.Kind.Text()
-				));
-			}
-		}
-
-		Patch.Value.Check(&Patch.Name)?;
-
-		Ok(())
 	}
+
+	Patch.Body.Value.Check(&Patch.Body.Name)?;
+
+	Ok(())
 }
 
-use crate::TypeScript::Model::{
-	Declare::{Kind::Enum as Kind, Patch::Struct as Patch},
-	Value::Enum as Value,
-};
+use crate::TypeScript::Model::Declare::Patch::DeclarePatch as Patch;

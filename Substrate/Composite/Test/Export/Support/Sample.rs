@@ -16,4 +16,4 @@ pub fn Fn() -> Export {
 	)
 }
 
-use Composite::Vocabulary::Export::Export::Struct as Export;
+use Composite::Vocabulary::Export::Export::ExportExport as Export;

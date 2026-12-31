@@ -1,6 +1,6 @@
 //! # Syntactic::TypeScript::Machine::Impl::Round_Trip: Round_Trip
 
-impl super::super::super::Struct {
+impl super::super::super::TypeScriptMachine {
 	/// Round-trip every rendered patch back to its `Model::Value::Enum`.
 	///
 	/// # Errors
@@ -32,13 +32,13 @@ impl super::super::super::Struct {
 
 		for Each in &self.Patches {
 			if !Matches(
-				&Each.Value,
-				Find_Initializer(&Parsed.program, &Each.Name).ok_or_else(
+				&Each.Body.Value,
+				Find_Initializer(&Parsed.program, &Each.Body.Name).ok_or_else(
 					|| {
 						format!(
 							"TypeScript machine: rendered source has no initializer \
 						 for `{}`",
-							Each.Name
+							Each.Body.Name
 						)
 					},
 				)?,
@@ -48,7 +48,7 @@ impl super::super::super::Struct {
 				return Err(format!(
 					"TypeScript machine: `{}` did not round-trip its \
 					 generated value",
-					Each.Name
+					Each.Body.Name
 				));
 			}
 		}

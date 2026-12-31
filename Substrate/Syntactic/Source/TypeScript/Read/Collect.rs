@@ -5,8 +5,8 @@ pub(in crate::TypeScript) fn Fn(
 	Body:&[Statement<'_>],
 
 	Text:&str,
-) -> Summary::Type::Struct {
-	let mut Items:Vec<Summary::Item::Struct> = Vec::new();
+) -> Summary::Type::SyntacticSummaryRow {
+	let mut Items:Vec<Summary::Item::SummaryItemRow> = Vec::new();
 
 	let mut Imports:Vec<String> = Vec::new();
 
@@ -32,7 +32,7 @@ pub(in crate::TypeScript) fn Fn(
 		}
 	}
 
-	Summary::Type::Struct::New("TypeScript", Items, Imports, Text.len())
+	Summary::Type::New::Fn("TypeScript", Items, Imports, Text.len())
 }
 
 use oxc_allocator::Allocator;

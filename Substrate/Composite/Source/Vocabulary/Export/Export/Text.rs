@@ -20,8 +20,8 @@ impl Export {
 	}
 }
 
-use super::Struct as Export;
+use super::ExportExport as Export;
 use crate::Vocabulary::{
-	Dialect::Dialect::Struct as Dialect,
-	Version::Version::Struct as Version,
+	Dialect::Dialect::DialectDialect as Dialect,
+	Version::Version::VersionVersion as Version,
 };

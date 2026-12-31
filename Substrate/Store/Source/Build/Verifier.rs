@@ -76,7 +76,7 @@ pub fn Fn(
 		"receipts",
 	)?;
 
-	let mut Out = Hosted::Text::Builder::Struct::New();
+	let mut Out = Hosted::Text::Builder::TextBuilderRow::New();
 
 	Out.Text(&format!(
 		"verify	{} bytes {} forbidden_hits {} missing_included {} \

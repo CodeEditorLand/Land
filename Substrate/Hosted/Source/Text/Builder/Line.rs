@@ -9,7 +9,7 @@
 //!
 //! - Appends one newline; no wrapping or trimming.
 
-impl Struct {
+impl TextBuilderRow {
 	/// Appends one text fragment followed by a newline.
 	pub fn Line(&mut self, Value:&str) -> &mut Self {
 		self.Buffer.push_str(Value);
@@ -20,4 +20,4 @@ impl Struct {
 	}
 }
 
-use super::Struct;
+use super::TextBuilderRow;

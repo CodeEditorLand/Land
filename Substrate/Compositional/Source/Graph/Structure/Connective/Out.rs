@@ -7,8 +7,8 @@ impl Connective {
 	}
 }
 
-use super::Struct as Connective;
+use super::StructureConnective as Connective;
 use crate::Graph::{
-	Structure::Connection::Struct as Connection,
-	Vocabulary::Node::Enum as Node,
+	Structure::Connection::StructureConnection as Connection,
+	Vocabulary::Node::VocabularyNode as Node,
 };

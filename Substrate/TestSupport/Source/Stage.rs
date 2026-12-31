@@ -15,8 +15,9 @@
 //!   `Hosted::Stage::Cache::Probe` through the shared manager and returns
 //!   `(Cache_Status, Why_Rebuilt)`.
 //! - `Capture::{All::Fn, Guard::Install, Clear::Fn, Last::Fn}` install the Hosted stage
-//!   record sink for one test binary, clear the capture list and read the last
-//!   captured record for a stage.
+//!   record sink for one test binary, clear the capture list, read the last
+//!   captured record for a stage and project captured records into canonical
+//!   `Carrier::Container<StageRecordKind>` rows through `Capture::Rows::Fn`.
 //!
 //! ## Limits
 //!

@@ -10,7 +10,7 @@ fn Fn() {
 	let Start = Start();
 
 	let Steps = vec![
-		State::Step::Struct {
+		State::Step::StateStepRow {
 			VersionTo:2,
 
 			Changes:vec![Delta::Change {
@@ -31,7 +31,7 @@ fn Fn() {
 
 			Dirty:true,
 		},
-		State::Step::Struct {
+		State::Step::StateStepRow {
 			VersionTo:3,
 
 			Changes:Vec::new(),

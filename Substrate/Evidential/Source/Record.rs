@@ -23,6 +23,8 @@ pub mod Nested;
 
 pub mod Refused;
 
+pub mod Row;
+
 pub mod Text;
 
 pub mod Word;

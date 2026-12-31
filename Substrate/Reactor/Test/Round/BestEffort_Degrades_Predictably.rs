@@ -319,7 +319,7 @@ fn Outcome_Helpers_Classify_Values_Details_And_Loss() {
 
 	assert_eq!(Outcome::<u32>::failed("boom", 2).kind(), OutcomeKind::Failed);
 
-	for kind in OutcomeKind::ALL {
+	for kind in OutcomeKind::ALL.iter().copied() {
 		assert_eq!(OutcomeKind::ALL[kind.index()], kind);
 	}
 
@@ -394,21 +394,21 @@ async fn Metrics_Count_Outcomes_And_Attempts() {
 
 	metrics.record_attempts(4);
 
-	assert_eq!(metrics.delivered, 1);
+	assert_eq!(metrics.delivered.Value(), 1);
 
-	assert_eq!(metrics.queued, 1);
+	assert_eq!(metrics.queued.Value(), 1);
 
-	assert_eq!(metrics.degraded, 1);
+	assert_eq!(metrics.degraded.Value(), 1);
 
-	assert_eq!(metrics.skipped, 1);
+	assert_eq!(metrics.skipped.Value(), 1);
 
-	assert_eq!(metrics.dropped, 1);
+	assert_eq!(metrics.dropped.Value(), 1);
 
-	assert_eq!(metrics.failed, 1);
+	assert_eq!(metrics.failed.Value(), 1);
 
-	assert_eq!(metrics.attempts, 4);
+	assert_eq!(metrics.attempts.Value(), 4);
 
-	assert_eq!(metrics.total(), 6);
+	assert_eq!(metrics.total().Value(), 6);
 
 	assert!(!metrics.is_empty());
 
@@ -421,25 +421,25 @@ async fn Metrics_Count_Outcomes_And_Attempts() {
 
 	retry_metrics.record_attempted(&attempted);
 
-	assert_eq!(retry_metrics.attempts, 2);
+	assert_eq!(retry_metrics.attempts.Value(), 2);
 
-	assert_eq!(retry_metrics.failed, 1);
+	assert_eq!(retry_metrics.failed.Value(), 1);
 
-	assert_eq!(retry_metrics.total(), 1);
+	assert_eq!(retry_metrics.total().Value(), 1);
 
 	let mut saturated = Metrics::new();
 
-	saturated.failed = u64::MAX;
+	saturated.failed = Carrier::ContainerCount::New(u64::MAX);
 
 	saturated.record(&Outcome::<u32>::failed("boom", 1));
 
-	assert_eq!(saturated.failed, u64::MAX);
+	assert_eq!(saturated.failed.Value(), u64::MAX);
 
-	saturated.attempts = u64::MAX;
+	saturated.attempts = Carrier::ContainerCount::New(u64::MAX);
 
 	saturated.record_attempts(3);
 
-	assert_eq!(saturated.attempts, u64::MAX);
+	assert_eq!(saturated.attempts.Value(), u64::MAX);
 
 	let (outcome, attempts, last_error) = attempted.into_parts();
 

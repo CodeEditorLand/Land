@@ -5,16 +5,20 @@
 //! - `Fn` MUST return one declaration for every `Kind::Enum`, in stable kind
 //!   order; the declarations are the closed column sets the producers write,
 //!   extracted from the producers' row builders.
-//! - Each declaration MUST keep version 1 until a migration step in
-//!   `Derived::Migration::All` bridges the old and new column sets; version 1
-//!   keeps the existing `Land.Derived.<Kind>/1` metadata tags readable.
+//! - Each declaration MUST carry version 2 with a registered `1 -> 2`
+//!   canonical-slot migration step in `Derived::Migration::All`; the legacy
+//!   columns stay declared while producers migrate, and canonical slot columns
+//!   are accepted for every kind through `Derived::Slot::Is_Declared`.
+//! - `Slot_Set(Kind)` MUST declare the closed canonical Container slot set each
+//!   derived kind binds; `Declaration::Slot_Descriptors` filters its descriptors
+//!   through that set.
 //!
 //! ## Limits
 //!
 //! - Declarations only; lookup lives in `Derived::Schema::For` and row
 //!   validation in `Derived::Schema::Declaration`.
 
-static DecisionPolicy_Columns:&[Column::Type] = &[
+static DecisionPolicy_Columns:&[Column::SchemaColumnType] = &[
 	Column::Text("Key"),
 	Column::Text("Kind"),
 	Column::Text("Provenance"),
@@ -22,7 +26,7 @@ static DecisionPolicy_Columns:&[Column::Type] = &[
 	Column::Text("Value"),
 ];
 
-static StateAuthority_Columns:&[Column::Type] = &[
+static StateAuthority_Columns:&[Column::SchemaColumnType] = &[
 	Column::Text("Authority"),
 	Column::TextList("Channels"),
 	Column::Unsigned("Deleted"),
@@ -38,7 +42,7 @@ static StateAuthority_Columns:&[Column::Type] = &[
 	Column::TextList("UpstreamServices"),
 ];
 
-static CrossLanguage_Columns:&[Column::Type] = &[
+static CrossLanguage_Columns:&[Column::SchemaColumnType] = &[
 	Column::Text("Contract"),
 	Column::Text("Doc"),
 	Column::TextList("Fields"),
@@ -48,7 +52,7 @@ static CrossLanguage_Columns:&[Column::Type] = &[
 	Column::Text("SourceDigest"),
 ];
 
-static MainThreadProtocol_Columns:&[Column::Type] = &[
+static MainThreadProtocol_Columns:&[Column::SchemaColumnType] = &[
 	Column::Flag("Async"),
 	Column::TextList("Channels"),
 	Column::Text("Direction"),
@@ -79,7 +83,7 @@ static MainThreadProtocol_Columns:&[Column::Type] = &[
 	Column::Text("Wire"),
 ];
 
-static ConfigurationModel_Columns:&[Column::Type] = &[
+static ConfigurationModel_Columns:&[Column::SchemaColumnType] = &[
 	Column::Text("Default"),
 	Column::Text("Description"),
 	Column::TextList("Enum"),
@@ -93,7 +97,7 @@ static ConfigurationModel_Columns:&[Column::Type] = &[
 	Column::Text("Type"),
 ];
 
-static FeatureGraph_Columns:&[Column::Type] = &[
+static FeatureGraph_Columns:&[Column::SchemaColumnType] = &[
 	Column::Text("Base"),
 	Column::TextList("Capabilities"),
 	Column::Text("Capability"),
@@ -144,7 +148,7 @@ static FeatureGraph_Columns:&[Column::Type] = &[
 	Column::TextList("Workbenches"),
 ];
 
-static KnowledgeDCEPlan_Columns:&[Column::Type] = &[
+static KnowledgeDCEPlan_Columns:&[Column::SchemaColumnType] = &[
 	Column::Flag("Flag"),
 	Column::Text("Kind"),
 	Column::Unsigned("Number"),
@@ -153,7 +157,7 @@ static KnowledgeDCEPlan_Columns:&[Column::Type] = &[
 	Column::Text("Text"),
 ];
 
-static KnowledgeDCEState_Columns:&[Column::Type] = &[
+static KnowledgeDCEState_Columns:&[Column::SchemaColumnType] = &[
 	Column::Flag("Flag"),
 	Column::Text("Kind"),
 	Column::Unsigned("Number"),
@@ -162,7 +166,7 @@ static KnowledgeDCEState_Columns:&[Column::Type] = &[
 	Column::Text("Text"),
 ];
 
-static ContributionGraphReport_Columns:&[Column::Type] = &[
+static ContributionGraphReport_Columns:&[Column::SchemaColumnType] = &[
 	Column::Unsigned("ActivationEvents"),
 	Column::Unsigned("ActivationRefs"),
 	Column::Unsigned("APIProposals"),
@@ -275,7 +279,7 @@ static ContributionGraphReport_Columns:&[Column::Type] = &[
 	Column::Unsigned("WorkbenchModules"),
 ];
 
-static ProvenanceLedger_Columns:&[Column::Type] = &[
+static ProvenanceLedger_Columns:&[Column::SchemaColumnType] = &[
 	Column::Text("Certificate"),
 	Column::Text("Digest"),
 	Column::Text("Domain"),
@@ -296,14 +300,14 @@ static ProvenanceLedger_Columns:&[Column::Type] = &[
 	Column::Text("Version"),
 ];
 
-static IdentifierVocabulary_Columns:&[Column::Type] = &[
+static IdentifierVocabulary_Columns:&[Column::SchemaColumnType] = &[
 	Column::Text("Identifier"),
 	Column::Text("Member"),
 	Column::Unsigned("Ordinal"),
 	Column::Text("Vocabulary"),
 ];
 
-static ContributionRegistry_Columns:&[Column::Type] = &[
+static ContributionRegistry_Columns:&[Column::SchemaColumnType] = &[
 	Column::Unsigned("Activation_Count"),
 	Column::Text("Arguments"),
 	Column::Text("Capability"),
@@ -344,7 +348,7 @@ static ContributionRegistry_Columns:&[Column::Type] = &[
 	Column::Text("When"),
 ];
 
-static ImplementationState_Columns:&[Column::Type] = &[
+static ImplementationState_Columns:&[Column::SchemaColumnType] = &[
 	Column::Text("Agent"),
 	Column::TextList("Affects"),
 	Column::Text("Basis"),
@@ -393,7 +397,7 @@ static ImplementationState_Columns:&[Column::Type] = &[
 	Column::Unsigned("SurfaceRows"),
 ];
 
-static ReactorConformanceCertificate_Columns:&[Column::Type] = &[
+static ReactorConformanceCertificate_Columns:&[Column::SchemaColumnType] = &[
 	Column::Unsigned("CertificateCount"),
 	Column::Unsigned("Checks"),
 	Column::Flag("Exact"),
@@ -416,7 +420,7 @@ static ReactorConformanceCertificate_Columns:&[Column::Type] = &[
 	Column::Unsigned("Unsupported"),
 ];
 
-static GenerationRegistry_Columns:&[Column::Type] = &[
+static GenerationRegistry_Columns:&[Column::SchemaColumnType] = &[
 	Column::Text("Kind"),
 	Column::Unsigned("Order"),
 	Column::Text("ID"),
@@ -446,7 +450,7 @@ static GenerationRegistry_Columns:&[Column::Type] = &[
 	Column::Text("Path"),
 ];
 
-static Protocol_Columns:&[Column::Type] = &[
+static Protocol_Columns:&[Column::SchemaColumnType] = &[
 	Column::Unsigned("DispatchCount"),
 	Column::Text("DispatchDigest"),
 	Column::Unsigned("GapCount"),
@@ -467,7 +471,7 @@ static Protocol_Columns:&[Column::Type] = &[
 	Column::Text("Tile"),
 ];
 
-static Surface_Columns:&[Column::Type] = &[
+static Surface_Columns:&[Column::SchemaColumnType] = &[
 	Column::Text("Args"),
 	Column::Unsigned("GeneratedCount"),
 	Column::Text("GeneratedDigest"),
@@ -485,7 +489,7 @@ static Surface_Columns:&[Column::Type] = &[
 	Column::Text("Tile"),
 ];
 
-static SurfaceDescriptor_Columns:&[Column::Type] = &[
+static Container_Columns:&[Column::SchemaColumnType] = &[
 	Column::Text("Capability"),
 	Column::Text("Certificate"),
 	Column::Text("Codec"),
@@ -526,7 +530,7 @@ static SurfaceDescriptor_Columns:&[Column::Type] = &[
 	Column::Text("Verification"),
 	Column::Unsigned("Weight"),
 ];
-static Process_Columns:&[Column::Type] = &[
+static Process_Columns:&[Column::SchemaColumnType] = &[
 	Column::Text("Capabilities"),
 	Column::Text("Coverage"),
 	Column::Text("ID"),
@@ -544,182 +548,439 @@ static Process_Columns:&[Column::Type] = &[
 	Column::Text("Verification"),
 	Column::Unsigned("Weight"),
 ];
-static Declarations:[Declaration::Type; 19] = [
-	Declaration::Type {
-		Kind:Kind::Enum::DecisionPolicy,
+static SelfSolutionCertificate_Columns:&[Column::SchemaColumnType] = &[
+	Column::Unsigned("Certificate_Count"),
+	Column::Flag("Certificate_Holds"),
+	Column::Unsigned("Conformance_Count"),
+	Column::Flag("Conformance_Holds"),
+	Column::Unsigned("Covered"),
+	Column::Text("Descriptor_Digest"),
+	Column::Text("Descriptor_ID"),
+	Column::Flag("Exact"),
+	Column::Unsigned("FallbackOnly"),
+	Column::Flag("FixedPoint_Equivalent"),
+	Column::Flag("FixedPoint_Stable"),
+	Column::Unsigned("Fulfilled"),
+	Column::Unsigned("Missing"),
+	Column::Flag("Parity_Holds"),
+	Column::Unsigned("Parity_Passed"),
+	Column::Unsigned("Parity_Total"),
+	Column::TextList("Problems"),
+	Column::Text("Realized_Digest"),
+	Column::Flag("Register_Valid"),
+	Column::Flag("Report_Valid"),
+	Column::Unsigned("Required"),
+	Column::Unsigned("Residual_Gaps"),
+	Column::Unsigned("Stub"),
+	Column::Flag("VerificationPending"),
+];
+static AlembicFlow_Columns:&[Column::SchemaColumnType] = &[
+	Column::Text("CanonicalRestatement"),
+	Column::TextList("Consolidations"),
+	Column::TextList("Deletions"),
+	Column::Text("FlowID"),
+	Column::Unsigned("GeneticDistanceDenominator"),
+	Column::Unsigned("GeneticDistanceNumerator"),
+	Column::Text("Generalized"),
+	Column::Text("Name"),
+	Column::Text("Owner"),
+	Column::Flag("Preserved"),
+	Column::TextList("ReuseLinks"),
+	Column::Text("Source"),
+	Column::Text("State"),
+	Column::Text("Target"),
+	Column::TextList("Touched"),
+	Column::Text("Transformation"),
+	Column::Unsigned("TravelDenominator"),
+	Column::Unsigned("TravelNumerator"),
+	Column::Text("Witness"),
+	Column::TextList("FollowUps"),
+];
+static AlembicBenchmarkReport_Columns:&[Column::SchemaColumnType] = &[
+	Column::Flag("Complete"),
+	Column::Unsigned("Consolidations"),
+	Column::Unsigned("Deletions"),
+	Column::Text("Evidence"),
+	Column::Unsigned("Flows"),
+	Column::Unsigned("GeneticDistanceDenominator"),
+	Column::Unsigned("GeneticDistanceNumerator"),
+	Column::Unsigned("MeasureCovered"),
+	Column::Unsigned("MeasureDisabled"),
+	Column::Unsigned("MeasureFulfilled"),
+	Column::Unsigned("MeasureWeight"),
+	Column::Text("Owner"),
+	Column::Text("ReportID"),
+	Column::Unsigned("ReuseDenominator"),
+	Column::Unsigned("ReuseNumerator"),
+	Column::Text("State"),
+	Column::Unsigned("TravelDenominator"),
+	Column::Unsigned("TravelNumerator"),
+];
+static FunctionalityRegistry_Columns:&[Column::SchemaColumnType] = &[
+	Column::Text("ID"),
+	Column::Text("Name"),
+	Column::Text("Family"),
+	Column::Text("Plane"),
+	Column::Text("Owner"),
+	Column::Text("Primitive"),
+	Column::Text("Source"),
+	Column::Text("Generation"),
+	Column::Text("State"),
+	Column::TextList("Capabilities"),
+	Column::Unsigned("Weight"),
+	Column::Text("Evidence"),
+	Column::Text("Surface"),
+];
+static Declarations:[Declaration::SchemaDeclaration; 23] = [
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::DecisionPolicy,
 
 		Producer:"Maintain.DecisionPolicy",
 
-		Version:1,
+		Version:2,
 
 		Columns:DecisionPolicy_Columns,
 	},
-	Declaration::Type {
-		Kind:Kind::Enum::StateAuthority,
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::StateAuthority,
 
 		Producer:"Maintain.StateAuthority",
 
-		Version:1,
+		Version:2,
 
 		Columns:StateAuthority_Columns,
 	},
-	Declaration::Type {
-		Kind:Kind::Enum::CrossLanguage,
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::CrossLanguage,
 
 		Producer:"Maintain.Codegen.DTO",
 
-		Version:1,
+		Version:2,
 
 		Columns:CrossLanguage_Columns,
 	},
-	Declaration::Type {
-		Kind:Kind::Enum::MainThreadProtocol,
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::MainThreadProtocol,
 
 		Producer:"Maintain.Codegen.MainThreadProtocol",
 
-		Version:1,
+		Version:2,
 
 		Columns:MainThreadProtocol_Columns,
 	},
-	Declaration::Type {
-		Kind:Kind::Enum::ConfigurationModel,
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::ConfigurationModel,
 
 		Producer:"Rest.Fact.Upstream.Contribution",
 
-		Version:1,
+		Version:2,
 
 		Columns:ConfigurationModel_Columns,
 	},
-	Declaration::Type {
-		Kind:Kind::Enum::FeatureGraph,
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::FeatureGraph,
 
 		Producer:"Maintain.FeatureCore",
 
-		Version:1,
+		Version:2,
 
 		Columns:FeatureGraph_Columns,
 	},
-	Declaration::Type {
-		Kind:Kind::Enum::KnowledgeDCEPlan,
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::KnowledgeDCEPlan,
 
 		Producer:"Maintain.KnowledgeDCE",
 
-		Version:1,
+		Version:2,
 
 		Columns:KnowledgeDCEPlan_Columns,
 	},
-	Declaration::Type {
-		Kind:Kind::Enum::KnowledgeDCEState,
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::KnowledgeDCEState,
 
 		Producer:"Maintain.KnowledgeDCE",
 
-		Version:1,
+		Version:2,
 
 		Columns:KnowledgeDCEState_Columns,
 	},
-	Declaration::Type {
-		Kind:Kind::Enum::ContributionGraphReport,
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::ContributionGraphReport,
 
 		Producer:"Maintain.ContributionGraph",
 
-		Version:1,
+		Version:2,
 
 		Columns:ContributionGraphReport_Columns,
 	},
-	Declaration::Type {
-		Kind:Kind::Enum::ProvenanceLedger,
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::ProvenanceLedger,
 
 		Producer:"Maintain.Provenance",
 
-		Version:1,
+		Version:2,
 
 		Columns:ProvenanceLedger_Columns,
 	},
-	Declaration::Type {
-		Kind:Kind::Enum::IdentifierVocabulary,
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::IdentifierVocabulary,
 
 		Producer:"Maintain.Codegen.Identity",
 
-		Version:1,
+		Version:2,
 
 		Columns:IdentifierVocabulary_Columns,
 	},
-	Declaration::Type {
-		Kind:Kind::Enum::ContributionRegistry,
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::ContributionRegistry,
 
 		Producer:"Rest.Fact.Upstream.Contribution",
 
-		Version:1,
+		Version:2,
 
 		Columns:ContributionRegistry_Columns,
 	},
-	Declaration::Type {
-		Kind:Kind::Enum::ImplementationState,
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::ImplementationState,
 
 		Producer:"Maintain.Derive.Implementation",
 
-		Version:1,
+		Version:2,
 
 		Columns:ImplementationState_Columns,
 	},
-	Declaration::Type {
-		Kind:Kind::Enum::ReactorConformanceCertificate,
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::ReactorConformanceCertificate,
 
 		Producer:"Mountain.ReactorConformance",
 
-		Version:1,
+		Version:2,
 
 		Columns:ReactorConformanceCertificate_Columns,
 	},
-	Declaration::Type {
-		Kind:Kind::Enum::GenerationRegistry,
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::GenerationRegistry,
 
 		Producer:"Maintain.Registry",
 
-		Version:1,
+		Version:2,
 
 		Columns:GenerationRegistry_Columns,
 	},
-	Declaration::Type {
-		Kind:Kind::Enum::Protocol,
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::Protocol,
 
 		Producer:"Maintain.Codegen.Protocol",
 
-		Version:1,
+		Version:2,
 
 		Columns:Protocol_Columns,
 	},
-	Declaration::Type {
-		Kind:Kind::Enum::Surface,
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::Surface,
 
 		Producer:"Maintain.Codegen.Surface",
 
-		Version:1,
+		Version:2,
 
 		Columns:Surface_Columns,
 	},
-	Declaration::Type {
-		Kind:Kind::Enum::SurfaceDescriptor,
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::Container,
 
 		Producer:"Maintain.Codegen.Transport",
 
-		Version:1,
+		Version:2,
 
-		Columns:SurfaceDescriptor_Columns,
+		Columns:Container_Columns,
 	},
-	Declaration::Type {
-		Kind:Kind::Enum::Process,
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::Process,
 
 		Producer:"Maintain.Codegen.Transport",
 
-		Version:1,
+		Version:2,
 
 		Columns:Process_Columns,
 	},
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::SelfSolutionCertificate,
+
+		Producer:"Maintain.SelfSolution",
+
+		Version:2,
+
+		Columns:SelfSolutionCertificate_Columns,
+	},
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::AlembicFlow,
+
+		Producer:"Maintain.Codegen.Alembic",
+
+		Version:2,
+
+		Columns:AlembicFlow_Columns,
+	},
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::AlembicBenchmarkReport,
+
+		Producer:"Maintain.Codegen.Alembic",
+
+		Version:2,
+
+		Columns:AlembicBenchmarkReport_Columns,
+	},
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::FunctionalityRegistry,
+
+		Producer:"Maintain.Functionality",
+
+		Version:2,
+
+		Columns:FunctionalityRegistry_Columns,
+	},
 ];
 
+static Slots_Core:&[Carrier::Slot::Enum] = &[
+	Carrier::Slot::Enum::Identity,
+	Carrier::Slot::Enum::Body,
+	Carrier::Slot::Enum::Status,
+	Carrier::Slot::Enum::Origin,
+];
+
+static Slots_StateAuthority:&[Carrier::Slot::Enum] = &[
+	Carrier::Slot::Enum::Identity,
+	Carrier::Slot::Enum::Body,
+	Carrier::Slot::Enum::Status,
+	Carrier::Slot::Enum::Authority,
+	Carrier::Slot::Enum::Origin,
+	Carrier::Slot::Enum::Measure,
+	Carrier::Slot::Enum::Context,
+	Carrier::Slot::Enum::Channel,
+	Carrier::Slot::Enum::Link,
+	Carrier::Slot::Enum::Facets,
+];
+
+static Slots_Shape:&[Carrier::Slot::Enum] = &[
+	Carrier::Slot::Enum::Identity,
+	Carrier::Slot::Enum::Body,
+	Carrier::Slot::Enum::Status,
+	Carrier::Slot::Enum::Origin,
+	Carrier::Slot::Enum::Shape,
+];
+
+static Slots_ContextShape:&[Carrier::Slot::Enum] = &[
+	Carrier::Slot::Enum::Identity,
+	Carrier::Slot::Enum::Body,
+	Carrier::Slot::Enum::Status,
+	Carrier::Slot::Enum::Origin,
+	Carrier::Slot::Enum::Context,
+	Carrier::Slot::Enum::Shape,
+];
+
+static Slots_MeasuredShape:&[Carrier::Slot::Enum] = &[
+	Carrier::Slot::Enum::Identity,
+	Carrier::Slot::Enum::Body,
+	Carrier::Slot::Enum::Status,
+	Carrier::Slot::Enum::Origin,
+	Carrier::Slot::Enum::Measure,
+	Carrier::Slot::Enum::Context,
+	Carrier::Slot::Enum::Shape,
+];
+
+static Slots_Certificate:&[Carrier::Slot::Enum] = &[
+	Carrier::Slot::Enum::Identity,
+	Carrier::Slot::Enum::Body,
+	Carrier::Slot::Enum::Status,
+	Carrier::Slot::Enum::Origin,
+	Carrier::Slot::Enum::Measure,
+	Carrier::Slot::Enum::Context,
+	Carrier::Slot::Enum::Facets,
+];
+
+static Slots_AlembicFlow:&[Carrier::Slot::Enum] = &[
+	Carrier::Slot::Enum::Identity,
+	Carrier::Slot::Enum::Body,
+	Carrier::Slot::Enum::Status,
+	Carrier::Slot::Enum::Origin,
+	Carrier::Slot::Enum::Context,
+	Carrier::Slot::Enum::Link,
+	Carrier::Slot::Enum::Shape,
+];
+
+static Slots_Full:&[Carrier::Slot::Enum] = &[
+	Carrier::Slot::Enum::Identity,
+	Carrier::Slot::Enum::Body,
+	Carrier::Slot::Enum::Status,
+	Carrier::Slot::Enum::Authority,
+	Carrier::Slot::Enum::Rule,
+	Carrier::Slot::Enum::Origin,
+	Carrier::Slot::Enum::Measure,
+	Carrier::Slot::Enum::Context,
+	Carrier::Slot::Enum::Channel,
+	Carrier::Slot::Enum::Link,
+	Carrier::Slot::Enum::Ability,
+	Carrier::Slot::Enum::View,
+	Carrier::Slot::Enum::Store,
+	Carrier::Slot::Enum::Layout,
+	Carrier::Slot::Enum::Wire,
+	Carrier::Slot::Enum::Shape,
+	Carrier::Slot::Enum::Facets,
+];
+
+/// The closed canonical Container slot set one derived kind binds.
+pub fn Slot_Set(Kind:Kind::DerivedKindEnum) -> &'static [Carrier::Slot::Enum] {
+	match Kind {
+		Kind::DerivedKindEnum::DecisionPolicy => Slots_Core,
+
+		Kind::DerivedKindEnum::StateAuthority => Slots_StateAuthority,
+
+		Kind::DerivedKindEnum::CrossLanguage => Slots_Shape,
+
+		Kind::DerivedKindEnum::MainThreadProtocol => Slots_Full,
+
+		Kind::DerivedKindEnum::ConfigurationModel => Slots_ContextShape,
+
+		Kind::DerivedKindEnum::FeatureGraph => Slots_Full,
+
+		Kind::DerivedKindEnum::KnowledgeDCEPlan => Slots_ContextShape,
+
+		Kind::DerivedKindEnum::KnowledgeDCEState => Slots_ContextShape,
+
+		Kind::DerivedKindEnum::ContributionGraphReport => Slots_Full,
+
+		Kind::DerivedKindEnum::ProvenanceLedger => Slots_MeasuredShape,
+
+		Kind::DerivedKindEnum::IdentifierVocabulary => Slots_Core,
+
+		Kind::DerivedKindEnum::ContributionRegistry => Slots_Full,
+
+		Kind::DerivedKindEnum::ImplementationState => Slots_Full,
+
+		Kind::DerivedKindEnum::ReactorConformanceCertificate => Slots_Certificate,
+
+		Kind::DerivedKindEnum::GenerationRegistry => Slots_Full,
+
+		Kind::DerivedKindEnum::Protocol => Slots_Full,
+
+		Kind::DerivedKindEnum::Surface => Slots_Full,
+
+		Kind::DerivedKindEnum::Container => Slots_Full,
+
+		Kind::DerivedKindEnum::Process => Slots_Full,
+
+		Kind::DerivedKindEnum::SelfSolutionCertificate => Slots_Certificate,
+
+		Kind::DerivedKindEnum::AlembicFlow => Slots_AlembicFlow,
+
+		Kind::DerivedKindEnum::AlembicBenchmarkReport => Slots_Certificate,
+
+		Kind::DerivedKindEnum::FunctionalityRegistry => Slots_Full,
+	}
+}
+
 /// Every declared derived schema, in `Kind::All` order.
-pub fn Fn() -> &'static [Declaration::Type] { &Declarations }
+pub fn Fn() -> &'static [Declaration::SchemaDeclaration] { &Declarations }
 
 use super::{Column, Declaration};
 use crate::Derived::Kind;

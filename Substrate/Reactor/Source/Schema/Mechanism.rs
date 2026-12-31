@@ -14,50 +14,9 @@
 //!   which implementation serves it.
 
 /// How a descriptor's surface is declared or carried.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum Mechanism {
-	/// A `vscode.d.ts` API method or member.
-	VSCodeAPI,
-
-	/// A request/response channel call.
-	ChannelCall,
-
-	/// A one-way channel event.
-	ChannelEvent,
-
-	/// An extension-host RPC method, handler or gap row.
-	ExtHostRPC,
-
-	/// A registered command surface.
-	Command,
-
-	/// A contribution point surface.
-	Contribution,
-
-	/// An effect claim from the Rest fact table.
-	EffectClaim,
-
-	/// A runtime command descriptor.
-	Descriptor,
-
-	/// Mechanism not classified by any fact source.
-	Unknown,
-}
+Carrier::Define_Closed_Enum!(Mechanism, VSCodeAPI, ChannelCall, ChannelEvent, ExtHostRPC, Command, Contribution, EffectClaim, Descriptor, Unknown);
 
 impl Mechanism {
-	/// Every mechanism in declaration order.
-	pub const ALL:[Mechanism; 9] = [
-		Self::VSCodeAPI,
-		Self::ChannelCall,
-		Self::ChannelEvent,
-		Self::ExtHostRPC,
-		Self::Command,
-		Self::Contribution,
-		Self::EffectClaim,
-		Self::Descriptor,
-		Self::Unknown,
-	];
-
 	/// Stable label for reports and diagnostics.
 	pub const fn as_str(self) -> &'static str {
 		match self {

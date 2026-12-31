@@ -10,4 +10,4 @@
 //! - Delegates to `salsa::Storage`.
 
 #[salsa::db]
-impl salsa::Database for super::Struct {}
+impl salsa::Database for super::DatabaseStoreRow {}

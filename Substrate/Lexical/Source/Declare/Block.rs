@@ -31,7 +31,7 @@ pub mod Step;
 
 /// A whole `L!` block.
 #[derive(Debug, Clone)]
-pub struct Struct {
+pub struct DeclareBlock {
 	/// True for `L! { local ... }`.
 	pub Local:bool,
 
@@ -39,5 +39,5 @@ pub struct Struct {
 	pub Name:Option<String>,
 
 	/// Every declaration in source order.
-	pub Entry:Vec<Declaration::Struct>,
+	pub Entry:Vec<Declaration::BlockDeclaration>,
 }

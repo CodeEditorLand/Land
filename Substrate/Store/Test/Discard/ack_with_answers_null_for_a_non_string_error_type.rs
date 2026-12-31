@@ -13,7 +13,7 @@ fn Fn() {
 	}
 
 	assert!(
-		Discard::Ack_With::Fn::<Other>(Discard::Reason::Struct::New(
+		Discard::Ack_With::Fn::<Other>(Discard::Reason::DiscardReasonRow::New(
 			"Test:NoOp"
 		))
 		.expect("ack_with")

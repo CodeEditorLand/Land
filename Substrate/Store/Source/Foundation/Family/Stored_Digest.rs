@@ -49,7 +49,7 @@ pub(super) fn Of<T:ReadableTable<&'static str, &'static [u8]>>(
 	match Found {
 		Some(Bytes) => {
 			let JSON:serde_json::Value =
-				S!(Try(serde_json::from_slice(&Bytes)))?;
+				S!(Try(crate::Foundation::Metadata::Decode(&Bytes)))?;
 
 			Ok(S!(JSON.get("Digest") |> Texted |> Map(|Each| Each.to_string())))
 		},

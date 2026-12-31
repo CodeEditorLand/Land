@@ -2,21 +2,23 @@
 
 /// Push one declaration entry.
 pub(in crate::TypeScript::Machine) fn Fn(
-	Model:&mut Model::Source::Struct,
+	Model:&mut Model::Source::ModelSourceRow,
 
 	Name:&str,
 
-	Kind:Model::Declare::Kind::Enum,
+	Kind:Model::Declare::Kind::DeclareKindEnum,
 
 	Type:Option<String>,
 ) {
-	Model.Declarations.push(Model::Declare::Declaration::Struct {
-		Name:Name.to_string(),
+	Model.Body.Declarations.push(Model::Declare::Declaration::New(
+		Model::Declare::Declaration::Body {
+			Name:Name.to_string(),
 
-		Kind,
+			Kind,
 
-		Type,
-	});
+			Type,
+		},
+	));
 }
 
 use std::path::Path;

@@ -15,4 +15,4 @@ fn Fn() {
 	assert_eq!(Item.At(0), None);
 }
 
-use Kernel::Group::Struct as Group;
+use Kernel::Group::KernelGroup as Group;

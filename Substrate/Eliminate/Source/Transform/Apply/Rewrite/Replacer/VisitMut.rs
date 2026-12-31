@@ -1,6 +1,6 @@
 //! # Eliminate::Transform::Apply::Rewrite::Replacer::VisitMut: replace one expression
 
-impl VisitMut for Struct {
+impl VisitMut for RewriteReplacer {
 	fn visit_expr_mut(&mut self, Node:&mut Expr) {
 		match self.Done {
 			true => return,
@@ -29,4 +29,4 @@ use syn::{
 	visit_mut::{self, VisitMut},
 };
 
-use super::{super::IsTargetIdentifier, Struct};
+use super::{super::IsTargetIdentifier, RewriteReplacer};

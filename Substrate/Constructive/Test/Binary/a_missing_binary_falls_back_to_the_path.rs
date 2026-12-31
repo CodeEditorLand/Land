@@ -17,4 +17,4 @@ fn Fn() {
 
 use std::path::PathBuf;
 
-use crate::Support::Fixture::Struct as Fixture;
+use crate::Support::Fixture::SupportFixtureRow as Fixture;

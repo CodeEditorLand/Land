@@ -7,7 +7,7 @@
 pub fn Fn(Return:&ParserReturn<'_>) -> Vec<String> {
 	crate::TypeScript::Parse::Report::Fn(Return)
 		.into_iter()
-		.map(|Each| Each.Message)
+		.map(|Each| Each.Body.Message)
 		.collect()
 }
 

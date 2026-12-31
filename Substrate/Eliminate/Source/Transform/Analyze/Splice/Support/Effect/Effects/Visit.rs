@@ -1,6 +1,6 @@
 //! # Eliminate::Transform::Analyze::Splice::Support::Effect::Effects::Visit: the effectful walk
 
-impl<'ast> Visit<'ast> for Struct {
+impl<'ast> Visit<'ast> for EffectEffects {
 	fn visit_expr(&mut self, Node:&'ast Expr) {
 		match self.Found {
 			true => return,
@@ -27,4 +27,4 @@ use syn::{
 	visit::{self, Visit},
 };
 
-use super::{super::Effectful, Struct};
+use super::{super::Effectful, EffectEffects};

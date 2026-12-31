@@ -8,10 +8,10 @@ pub fn Fn(
 	Store:&std::path::Path,
 
 	After:u64,
-) -> Result<Vec<Delta::Struct>, String> {
+) -> Result<Vec<Delta::ListenerDelta>, String> {
 	let Listeners = Read(Store)?;
 
-	let mut Out:Vec<Delta::Struct> = Vec::new();
+	let mut Out:Vec<Delta::ListenerDelta> = Vec::new();
 
 	for Row in crate::Flow::Commitlog::Read(Store)? {
 		if Row.Seq <= After {
@@ -43,7 +43,7 @@ pub fn Fn(
 
 			Deletes.sort();
 
-			Out.push(Delta::Struct {
+			Out.push(Delta::ListenerDelta {
 				Deletes,
 				Inserts,
 				Listener:Each.ID.clone(),

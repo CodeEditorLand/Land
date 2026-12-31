@@ -114,9 +114,7 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 		}
 
 		if let Some(Bytes) = Existing.get(&Metadata_Key) {
-			if let Ok(Metadata) =
-				serde_json::from_slice::<serde_json::Value>(Bytes)
-			{
+			if let Ok(Metadata) = crate::Foundation::Metadata::Decode(Bytes) {
 				let Stored = Metadata
 					.get("Schema")
 					.and_then(|Each| Each.as_str())
@@ -216,15 +214,21 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 			"Scope": "global",
 		});
 
-		let Metadata_Bytes =
-			serde_json::to_vec(&Metadata).map_err(|Problem| {
-				format!("encode derived metadata `{}`: {Problem}", Kind.Name())
-			})?;
+		let Metadata_Bytes = crate::Foundation::Metadata::Encode(
+			&Metadata_Key,
+			&Metadata,
+		)
+		.map_err(|Problem| {
+			format!("encode derived metadata `{}`: {Problem}", Kind.Name())
+		})?;
 
-		let Digest_Bytes =
-			serde_json::to_vec(&Row_Digest).map_err(|Problem| {
-				format!("encode derived digest `{}`: {Problem}", Kind.Name())
-			})?;
+		let Digest_Bytes = crate::Foundation::Metadata::Encode(
+			&Digest_Key,
+			&serde_json::json!({ "Digest": Row_Digest }),
+		)
+		.map_err(|Problem| {
+			format!("encode derived digest `{}`: {Problem}", Kind.Name())
+		})?;
 
 		Writes.insert(Metadata_Key, Metadata_Bytes);
 

@@ -9,7 +9,7 @@ pub fn Fn(Store:&Path, Name:&str) -> Result<String, String> {
 	let Families = All::Fn();
 
 	let One =
-		S!(Let_Some(Families.iter().find(|Each| Each.Name == Name), One, {
+		S!(Let_Some(Families.iter().find(|Each| Each.Name() == Name), One, {
 			return Err(format!("unknown family '{Name}'"));
 		}));
 

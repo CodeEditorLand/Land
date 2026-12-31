@@ -8,9 +8,9 @@
 //!
 //! - Only `Completed` passes.
 
-impl super::Struct {
+impl super::ActivationReceipt {
 	/// Whether the invocation succeeded.
 	pub fn Passed(&self) -> bool {
-		self.Outcome == super::super::Outcome::Enum::Completed
+		self.Outcome == super::super::Outcome::ActivationOutcomeEnum::Completed
 	}
 }

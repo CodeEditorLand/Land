@@ -34,7 +34,7 @@ pub enum Retention {
 
 /// Complete policy for one managed cache root.
 #[derive(Clone, Debug)]
-pub struct Struct {
+pub struct CachePolicyRow {
 	/// Shared lock, temp grace and growth limits.
 	pub Limits:Limits,
 
@@ -45,14 +45,14 @@ pub struct Struct {
 	pub Lease_Ttl:Duration,
 }
 
-impl Default for Struct {
+impl Default for CachePolicyRow {
 	fn default() -> Self { Self::Persistent() }
 }
 
-impl Struct {
+impl CachePolicyRow {
 	/// Persistent retention with default limits.
 	pub fn Persistent() -> Self {
-		Struct {
+		CachePolicyRow {
 			Limits:Limits::default(),
 
 			Retention:Retention::Persistent,
@@ -67,7 +67,7 @@ impl Struct {
 			return Err(format!("invalid cache session: {ID:?}"));
 		}
 
-		Ok(Struct {
+		Ok(CachePolicyRow {
 			Limits:Limits::default(),
 
 			Retention:Retention::Session(ID.to_string()),

@@ -10,22 +10,22 @@
 //!
 //! - Accepts exactly the four published words.
 
-impl<'De> Deserialize<'De> for super::Enum {
+impl<'De> Deserialize<'De> for super::IdentityCoverageEnum {
 	fn deserialize<Each:Deserializer<'De>>(
 		Deserializer:Each,
-	) -> Result<super::Enum, Each::Error> {
-		let super::Wire::Struct { Digest, Coverage } =
-			super::Wire::Struct::deserialize(Deserializer)?;
+	) -> Result<super::IdentityCoverageEnum, Each::Error> {
+		let super::Wire::CoverageWire { Digest, Coverage } =
+			super::Wire::CoverageWire::deserialize(Deserializer)?;
 
 		Ok(match Coverage.as_str() {
 			"Complete" => {
-				super::Enum::Complete(
+				super::IdentityCoverageEnum::Complete(
 					super::Held::Fn(&Digest).map_err(Each::Error::custom)?,
 				)
 			},
 
 			"Partial" => {
-				super::Enum::Partial(
+				super::IdentityCoverageEnum::Partial(
 					super::Held::Fn(&Digest).map_err(Each::Error::custom)?,
 				)
 			},
@@ -33,13 +33,13 @@ impl<'De> Deserialize<'De> for super::Enum {
 			"Unresolved" => {
 				super::Nothing::Fn(&Digest).map_err(Each::Error::custom)?;
 
-				super::Enum::Unresolved
+				super::IdentityCoverageEnum::Unresolved
 			},
 
 			"NotApplicable" => {
 				super::Nothing::Fn(&Digest).map_err(Each::Error::custom)?;
 
-				super::Enum::NotApplicable
+				super::IdentityCoverageEnum::NotApplicable
 			},
 
 			Other => {

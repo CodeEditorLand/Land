@@ -18,4 +18,4 @@ pub mod All;
 #[path = "Artefact/One.rs"]
 pub mod One;
 
-use crate::Runtime::Publish::Published::Struct as Published;
+use crate::Runtime::Publish::Published::PublishPublished as Published;

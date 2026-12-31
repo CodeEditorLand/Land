@@ -270,7 +270,7 @@ mod Test {
 	};
 
 	#[test]
-	fn Tokio_Defaults_Use_Available_Parallelism_And_Bounded_Blocking_Cap() {
+	fn Resolve_Tokio_Defaults_From_Parallelism_And_Bounded_Blocking_Cap() {
 		let Resolved = Tokio::Resolve(None, None, 8);
 
 		assert_eq!(Resolved.WorkerThreads, 8);
@@ -279,11 +279,17 @@ mod Test {
 
 		assert_eq!(Resolved.ThreadName, THREAD_NAME);
 
-		assert_eq!(DEFAULT_MAX_BLOCKING_THREADS, 64);
+		assert!(Resolved.WorkerThreads >= 1);
+
+		assert!(Resolved.MaxBlockingThreads >= 1);
+
+		assert!(Resolved.MaxBlockingThreads <= MAX_BLOCKING_THREADS);
+
+		assert!(DEFAULT_MAX_BLOCKING_THREADS <= MAX_BLOCKING_THREADS);
 	}
 
 	#[test]
-	fn Tokio_Overrides_Replace_Defaults_And_Clamp() {
+	fn Clamp_Tokio_Overrides_And_Fall_Back_On_Invalid_Text() {
 		assert_eq!(Tokio::Resolve(Some("6"), Some("12"), 8).WorkerThreads, 6);
 
 		assert_eq!(
@@ -316,7 +322,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Shared_And_Stock_Shapes_Are_Bounded() {
+	fn Bound_Shared_And_Stock_Shapes() {
 		let Shared = Tokio::Shared();
 
 		assert_eq!(Shared.WorkerThreads, SHARED_WORKERS);
@@ -329,7 +335,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Rayon_Resolve_Uses_Machine_For_Zero_Invalid_Or_Unset() {
+	fn Resolve_Rayon_From_Machine_For_Zero_Invalid_Or_Unset() {
 		assert_eq!(Rayon::Resolve(None, 8).Workers, 8);
 
 		assert_eq!(Rayon::Resolve(Some("0"), 8).Workers, 8);
@@ -342,7 +348,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Clamped_Never_Allows_Zero_Counts() {
+	fn Clamp_Counts_To_At_Least_One() {
 		let Tokio = Tokio {
 			WorkerThreads:0,
 

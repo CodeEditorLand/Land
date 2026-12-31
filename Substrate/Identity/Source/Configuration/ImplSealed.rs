@@ -8,4 +8,4 @@
 //!
 //! - Marker impl only.
 
-impl super::super::Canonical::sealed::Sealed for super::Struct {}
+impl super::super::Canonical::sealed::Sealed for super::IdentityConfigurationRow {}

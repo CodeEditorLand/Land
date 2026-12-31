@@ -30,19 +30,27 @@ pub(in crate::TypeScript::Validate) fn Fn(
 		None => (String::new(), 0, 0),
 	};
 
-	Diagnostic {
-		Code:format!("TS{}", Each.code()),
+	let Code = format!("TS{}", Each.code());
 
-		Column,
+	let Message = Each.localize();
 
-		Line,
+	Diagnostic::From_Body(
+		format!("TypeScriptValidateDiagnostic:{Code}:{Path}:{Line}:{Column}"),
 
-		Message:Each.localize(),
+		crate::TypeScript::Validate::Diagnostic::Body {
+			Code,
 
-		Path,
+			Column,
 
-		Severity:Severity.to_string(),
-	}
+			Line,
+
+			Message,
+
+			Path,
+
+			Severity:Severity.to_string(),
+		},
+	)
 }
 
 use std::{
@@ -61,4 +69,4 @@ use tsrs_execute::{
 };
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
 
-use crate::TypeScript::Validate::Diagnostic::Struct as Diagnostic;
+use crate::TypeScript::Validate::Diagnostic::ValidateDiagnosticRow as Diagnostic;

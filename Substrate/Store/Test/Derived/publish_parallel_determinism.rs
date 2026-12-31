@@ -5,15 +5,15 @@ fn Fn() {
 	let Store = crate::Support::Shared::Scratch::Fn("derived-parallel-publish");
 
 	let Policy = |Key:&str| {
-		Row::Type {
-			Kind:Kind::Enum::DecisionPolicy,
+		Row::DerivedRowType {
+			Kind:Kind::DerivedKindEnum::DecisionPolicy,
 
 			Key:Key.to_string(),
 
-			Values:vec![Column::Type {
+			Values:vec![Column::DerivedColumn {
 				Name:String::from("Kind"),
 
-				Value:Value::Enum::Text(String::from("Test")),
+				Value:Value::DerivedValueEnum::Text(String::from("Test")),
 			}],
 
 			Provenance:String::from("Test.Derived"),
@@ -22,9 +22,9 @@ fn Fn() {
 		}
 	};
 
-	let Cross = |Key:&str, Columns:Vec<Column::Type>| {
-		Row::Type {
-			Kind:Kind::Enum::CrossLanguage,
+	let Cross = |Key:&str, Columns:Vec<Column::DerivedColumn>| {
+		Row::DerivedRowType {
+			Kind:Kind::DerivedKindEnum::CrossLanguage,
 
 			Key:Key.to_string(),
 
@@ -38,15 +38,15 @@ fn Fn() {
 
 	let Valid_Columns = || {
 		vec![
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Contract"),
 
-				Value:Value::Enum::Text(String::from("Sample")),
+				Value:Value::DerivedValueEnum::Text(String::from("Sample")),
 			},
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Fields"),
 
-				Value:Value::Enum::TextList(vec![String::from("id:string")]),
+				Value:Value::DerivedValueEnum::TextList(vec![String::from("id:string")]),
 			},
 		]
 	};
@@ -58,7 +58,7 @@ fn Fn() {
 	assert_eq!(Publish::Fn(&Store, &First).expect("publishes"), 2);
 
 	assert_eq!(
-		Read::Fn(&Store, Kind::Enum::CrossLanguage).expect("reads cross"),
+		Read::Fn(&Store, Kind::DerivedKindEnum::CrossLanguage).expect("reads cross"),
 		vec![Cross("dto", Valid_Columns())]
 	);
 
@@ -70,10 +70,10 @@ fn Fn() {
 	// deterministically, and the refused publish must leave stored rows alone.
 	let mut Undeclared = Valid_Columns();
 
-	Undeclared.push(Column::Type {
+	Undeclared.push(Column::DerivedColumn {
 		Name:String::from("Owner"),
 
-		Value:Value::Enum::Text(String::from("Sky")),
+		Value:Value::DerivedValueEnum::Text(String::from("Sky")),
 	});
 
 	let Invalid =
@@ -94,13 +94,13 @@ fn Fn() {
 	assert_eq!(First_Error, Second_Error, "refusal is deterministic");
 
 	assert_eq!(
-		Read::Fn(&Store, Kind::Enum::CrossLanguage).expect("reads cross"),
+		Read::Fn(&Store, Kind::DerivedKindEnum::CrossLanguage).expect("reads cross"),
 		vec![Cross("dto", Valid_Columns())],
 		"refused publish leaves the stored kind untouched"
 	);
 
 	assert_eq!(
-		Read::Fn(&Store, Kind::Enum::DecisionPolicy).expect("reads policy"),
+		Read::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy).expect("reads policy"),
 		vec![Policy("policy")]
 	);
 

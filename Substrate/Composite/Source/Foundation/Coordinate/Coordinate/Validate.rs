@@ -29,5 +29,5 @@ impl Coordinate {
 	}
 }
 
-use super::Struct as Coordinate;
+use super::CoordinateCoordinate as Coordinate;
 use crate::Vocabulary::Catalogue::Validate::Fn as Validate;

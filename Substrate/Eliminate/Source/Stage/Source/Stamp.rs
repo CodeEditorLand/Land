@@ -5,12 +5,12 @@
 pub(super) fn Fn(
 	FilePath:&str,
 
-	Result:Result::Type<Option<String>>,
-) -> Result::Type<Option<String>> {
+	Result:Result::ContractResultType<Option<String>>,
+) -> Result::ContractResultType<Option<String>> {
 	Result.map_err(|Each| {
 		match Each {
-			crate::Contract::Error::Enum::Parse { Source, .. } => {
-				crate::Contract::Error::Enum::Parse {
+			crate::Contract::Error::ContractErrorEnum::Parse { Source, .. } => {
+				crate::Contract::Error::ContractErrorEnum::Parse {
 					Path:FilePath.to_string(),
 
 					Source,

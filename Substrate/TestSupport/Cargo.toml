@@ -24,10 +24,12 @@ path = "Source/Library.rs"
 [features]
 default = []
 # Optional Hosted-shape stage-cache marker helpers; default stays dependency-light.
-Hosted = ["dep:Hosted"]
+Hosted = ["dep:Carrier", "dep:Hosted"]
 
 [dependencies]
 # --- Workspace crates (optional) ---
+Carrier = { workspace = true, optional = true }
+
 Hosted = { workspace = true, optional = true }
 
 # --- External crates ---

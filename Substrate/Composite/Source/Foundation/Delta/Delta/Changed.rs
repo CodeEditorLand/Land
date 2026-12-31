@@ -5,4 +5,4 @@ impl<T> Delta<T> {
 	pub fn Changed(&self) -> bool { !matches!(self, Delta::Unchanged) }
 }
 
-use super::Enum as Delta;
+use super::DeltaDelta as Delta;

@@ -8,6 +8,9 @@
 //!   from `<Package>/Cargo.toml`.
 //! - `Struct`: the record a build states about itself, with schema, product,
 //!   version and the four domain coverages.
+//! - `IdentityKind`/`IdentityContainer`: the build identity record is the Body
+//!   of one canonical `Carrier::Container<IdentityKind>` row; `Struct::Into_Container`
+//!   wraps it with its identity and canonical Carrier slots (no parallel row root).
 //! - `Emit::Fn(Directives, Package)`: captures the identity for `Package` and
 //!   sets the `LAND_BUILD_IDENTITY`/`_JSON` directives.
 //! - `MUST` keep the field declaration order canonical: `Canonical` serialises
@@ -101,9 +104,9 @@ pub mod Snapshot;
 /// exactly this sequence under the `Declared` profile, so a field moved in this
 /// declaration moves every published vector.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Struct {
+pub struct IdentityIdentity {
 	/// The schema this record was written against.
-	pub Schema:Schema::Type,
+	pub Schema:Schema::IdentitySchema,
 
 	/// The product this build belongs to.
 	pub Product:String,
@@ -112,20 +115,33 @@ pub struct Struct {
 	pub Version:String,
 
 	/// The source snapshot the build was made from.
-	pub Revision:Coverage::Enum,
+	pub Revision:Coverage::IdentityCoverageEnum,
 
 	/// The dependency resolution the build was made with.
-	pub Dependency:Coverage::Enum,
+	pub Dependency:Coverage::IdentityCoverageEnum,
 
 	/// The selected implementations, or an explicit statement that none were.
-	pub Composition:Coverage::Enum,
+	pub Composition:Coverage::IdentityCoverageEnum,
 
 	/// The parameters governing the compilation.
-	pub Configuration:Coverage::Enum,
+	pub Configuration:Coverage::IdentityCoverageEnum,
 }
 
-impl Canonical::sealed::Sealed for Struct {}
+impl Canonical::sealed::Sealed for IdentityIdentity {}
 
-impl Canonical::Value for Struct {}
+impl Canonical::Value for IdentityIdentity {}
+
+/// Carrier subject Kind for the build identity record.
+Carrier::Define_Container_Kind!(IdentityKind, "Identity", IdentityIdentity);
+/// Canonical Container row carrying one build identity record as its Body.
+pub type IdentityContainer = Carrier::Container<IdentityKind>;
+/// Canonical Item-role alias for one build identity Container row.
+pub type IdentityNotice = Carrier::Notice<IdentityKind>;
+impl IdentityIdentity {
+	/// Wraps this build identity record in one canonical Container row.
+	pub fn Into_Container(&self, NoticeID:impl Into<String>) -> IdentityContainer {
+		IdentityContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}
 
 use serde::{Deserialize, Serialize};

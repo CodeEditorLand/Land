@@ -2,7 +2,7 @@
 
 /// One build script's Cargo directives as data.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct Struct {
+pub struct BuildBuild {
 	/// Paths Cargo must watch (`cargo:rerun-if-changed=...`).
 	pub Rerun:Vec<String>,
 

@@ -18,9 +18,9 @@ pub(super) fn Fn(
 	Starts:&[usize],
 
 	Parsed:&ParserReturn<'_>,
-) -> Vec<super::Info::Struct> {
-	let mut Info:Vec<super::Info::Struct> =
-		vec![super::Info::Struct::default(); Lines.len()];
+) -> Vec<super::Info::TypeScriptInfo> {
+	let mut Info:Vec<super::Info::TypeScriptInfo> =
+		vec![super::Info::TypeScriptInfo::default(); Lines.len()];
 
 	for Token in &Parsed.tokens {
 		let Start = Token.start() as usize;

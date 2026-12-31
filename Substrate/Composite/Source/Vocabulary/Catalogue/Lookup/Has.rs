@@ -4,6 +4,6 @@
 pub fn Fn(Address:&str) -> bool { Resolve(Address).is_some() }
 
 use crate::Vocabulary::Catalogue::{
-	Division::Enum as Division,
+	Division::CatalogueDivision as Division,
 	Lookup::{Address::Fn as Address, Resolve::Fn as Resolve},
 };

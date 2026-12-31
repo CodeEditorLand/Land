@@ -13,20 +13,20 @@ macro_rules! Element_Assembly {
 		Provides: [ $($Provide:literal),* $(,)? ] $(,)?
 	) => {
 		/// The materials this Element implements.
-		pub fn Materials() -> Vec<Composite::Material::Material::Struct> {
+		pub fn Materials() -> Vec<Composite::Material::Material::MaterialMaterial> {
 			$(
 				const _: () = assert!(
-					Composite::Vocabulary::Catalogue::Division::Enum::$Division.Valid_Operation($Operation),
+					Composite::Vocabulary::Catalogue::Division::CatalogueDivision::$Division.Valid_Operation($Operation),
 
 					"material Operation is outside its Division"
 				);
 			)*
 
 			vec![
-				$( Composite::Material::Material::Struct::New(
+				$( Composite::Material::Material::MaterialMaterial::New(
 					$Material,
 
-					Composite::Vocabulary::Catalogue::Division::Enum::$Division,
+					Composite::Vocabulary::Catalogue::Division::CatalogueDivision::$Division,
 
 					$Operation,
 
@@ -44,7 +44,7 @@ macro_rules! Element_Assembly {
 
 		/// One qualified provider per material: the Element's own implementation
 		/// of each Division/Operation it declares.
-		pub fn Providers() -> Vec<Composite::Material::Provider::Provider::Struct> {
+		pub fn Providers() -> Vec<Composite::Material::Provider::Provider::ProviderProvider> {
 			let Element = $Name;
 
 			Materials()
@@ -54,22 +54,22 @@ macro_rules! Element_Assembly {
 
 					let Evidence = format!("material:{}", Each.Digest());
 
-					Some(Composite::Material::Provider::Provider::Struct::New(
+					Some(Composite::Material::Provider::Provider::ProviderProvider::New(
 						&format!("{Element}.{}", Each.Name),
 
 						&Address,
 
 						&format!("{Element}::{}", Each.Name),
 
-						Composite::Material::Provider::Qualification::Struct::New(&Address, &Evidence),
+						Composite::Material::Provider::Qualification::ProviderQualification::New(&Address, &Evidence),
 					))
 				})
 				.collect()
 		}
 
 		/// The Element's assembly over its materials.
-		pub fn Declaration() -> Composite::Material::Assembly::Struct {
-			Composite::Material::Assembly::Struct::From_Materials(
+		pub fn Declaration() -> Composite::Material::Assembly::MaterialAssembly {
+			Composite::Material::Assembly::MaterialAssembly::From_Materials(
 				$Name,
 
 				&Materials(),
@@ -81,7 +81,7 @@ macro_rules! Element_Assembly {
 		}
 
 		/// Fold the assembly into a Connective graph and validate it.
-		pub fn Graph() -> Result<$crate::Graph::Structure::Connective::Struct, String> {
+		pub fn Graph() -> Result<$crate::Graph::Structure::Connective::StructureConnective, String> {
 			let Declaration = Declaration();
 
 			let Materials = Materials();

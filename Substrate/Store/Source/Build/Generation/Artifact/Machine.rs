@@ -1,7 +1,7 @@
 //! # LibraryStore::Build::Generation::Artifact::Machine: one generic artifact generation run
 
 /// One generic artifact generation run.
-pub struct Struct<K:Kind_Trait> {
+pub struct ArtifactMachine<K:Kind_Trait> {
 	/// The current authored lifecycle state.
 	pub State:String,
 
@@ -45,4 +45,4 @@ pub mod Advance;
 
 pub mod Advance_From;
 
-use super::{Kind::Trait as Kind_Trait, *};
+use super::{Kind::ArtifactKindTrait as Kind_Trait, *};

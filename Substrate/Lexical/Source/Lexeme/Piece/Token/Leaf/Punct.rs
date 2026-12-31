@@ -1,6 +1,6 @@
 //! # Lexical::Lexeme::Piece::Token::Leaf::Punct: Punct
 
-impl super::Struct {
+impl super::TokenLeaf {
 	/// Build a synthetic punctuation leaf.
 	pub fn Punct(Text:&str) -> Self {
 		Self {
@@ -26,4 +26,4 @@ use proc_macro2::{
 	TokenTree as Pm_Tree,
 };
 
-use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
+use crate::Lexeme::Piece::Token::Kind::TokenKindEnum as Kind;

@@ -5,7 +5,7 @@ fn Fn() {
 	assert!(
 		Transform::Apply::Preserve::Fn(
 			"fn f() { let X = foo(); bar(X); baz(X); }",
-			&Options::Struct::Default()
+		&Options::New::Fn()
 		)
 		.unwrap()
 		.is_none()

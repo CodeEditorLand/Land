@@ -23,7 +23,7 @@
 #[derive(
 	Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize,
 )]
-pub enum Enum {
+pub enum InventoryClass {
 	/// Cargo sets this value for every build script, per build.
 	Cargo,
 

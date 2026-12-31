@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Type::Struct::Anonymous()` MUST clear every descriptive field and set
+//! - `Type::Anonymous::Fn()` MUST clear every descriptive field and set
 //!   `Seed` to zero; `Current::Fn()` outside any `With` MUST return
 //!   `Anonymous`.
 //! - `With::Fn(<Context>, <Work>)` MUST make `<Context>` current for `<Work>`,

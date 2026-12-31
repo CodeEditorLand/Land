@@ -1,6 +1,6 @@
 //! # LibraryStore::Build::Generation::Artifact::Machine::Verify_Write
 
-impl<K:Kind_Trait> Struct<K> {
+impl<K:Kind_Trait> ArtifactMachine<K> {
 	/// Verify after a commit and enter `Verified`.
 	///
 	/// # Errors
@@ -22,5 +22,5 @@ impl<K:Kind_Trait> Struct<K> {
 	}
 }
 
-use super::{super::Kind::Trait as Kind_Trait, *};
+use super::{super::Kind::ArtifactKindTrait as Kind_Trait, *};
 use crate::Build::Generation::Effect;

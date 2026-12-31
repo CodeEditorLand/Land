@@ -17,4 +17,4 @@ impl Level {
 	}
 }
 
-use super::Enum as Level;
+use super::LevelLevelEnum as Level;

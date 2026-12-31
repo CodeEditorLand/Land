@@ -15,4 +15,4 @@ pub fn Fn(Text:&str) -> Result<String, Fault> {
 
 use lightningcss::traits::ToCss;
 
-use crate::TypeScript::Emit::Fault::Enum as Fault;
+use crate::TypeScript::Emit::Fault::EmitFaultEnum as Fault;

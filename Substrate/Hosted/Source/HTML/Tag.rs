@@ -14,7 +14,7 @@
 pub fn Fn(
 	Tag:&str,
 
-	Attrs:&[super::Attribute::Struct],
+	Attrs:&[super::Attribute::HTMLAttribute],
 
 	Children:&str,
 ) -> String {

@@ -2,7 +2,7 @@
 
 /// What one effect application did, or would do in a dry run.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct ApplyOutcomeRow {
 	/// The canonical effect name (`Write`, `Delete`, `Record`, `Watch`).
 	pub Effect:String,
 

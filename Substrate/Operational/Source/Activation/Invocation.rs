@@ -29,9 +29,9 @@ pub mod Text;
 
 /// One invocation attempt of an activation.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct ActivationInvocation {
 	/// The activation being invoked.
-	pub Activation:super::super::Lifecycle::Activation::Struct,
+	pub Activation:super::super::Lifecycle::Activation::ActivationActivation,
 
 	/// The attempt number, starting at one.
 	pub Attempt:u32,

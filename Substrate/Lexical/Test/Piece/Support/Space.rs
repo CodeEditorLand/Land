@@ -21,7 +21,7 @@ use Lexical::Lexeme::{
 			Group_Of::Fn as Group_Of,
 			To_Stream::Fn as To_Stream,
 		},
-		Enum as Piece,
+		LexemePiece as Piece,
 		Text::{
 			Is_Punct::Fn as Is_Punct,
 			Neutralize::Fn as Neutralize,
@@ -29,9 +29,9 @@ use Lexical::Lexeme::{
 			Trim::Fn as Trim,
 		},
 		Token::{
-			Delimiter::Enum as Delimiter,
-			Kind::Enum as Kind,
-			Leaf::Struct as Leaf,
+			Delimiter::TokenDelimiter as Delimiter,
+			Kind::TokenKindEnum as Kind,
+			Leaf::TokenLeaf as Leaf,
 		},
 	},
 	Render,

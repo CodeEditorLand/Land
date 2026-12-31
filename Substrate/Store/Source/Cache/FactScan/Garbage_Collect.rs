@@ -29,7 +29,7 @@
 
 /// Remove unreferenced current-generation records, then schedule compaction.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::Struct,
+	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
 	Keep:&bbtree::unsync::BBTreeSet<String>,
 

@@ -5,5 +5,5 @@ impl Cell {
 	pub fn Has_Port(&self, Name:&str) -> bool { self.Port(Name).is_some() }
 }
 
-use super::Struct as Cell;
-use crate::Graph::Structure::Port::Struct as Port;
+use super::StructureCell as Cell;
+use crate::Graph::Structure::Port::StructurePort as Port;

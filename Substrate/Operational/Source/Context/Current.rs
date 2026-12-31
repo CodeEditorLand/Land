@@ -10,8 +10,8 @@
 //! - Reads the thread-local context only.
 
 /// The current invocation context, or `Anonymous` outside any `With`.
-pub fn Fn() -> super::Type::Struct {
+pub fn Fn() -> super::Type::OperationalContextRow {
 	super::Support::Local::Active
 		.with(|Cell| Cell.borrow().clone())
-		.unwrap_or_else(super::Type::Struct::Anonymous)
+		.unwrap_or_else(super::Type::Anonymous::Fn)
 }

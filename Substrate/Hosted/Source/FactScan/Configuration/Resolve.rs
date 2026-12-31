@@ -24,7 +24,7 @@
 use std::path::{Path, PathBuf};
 
 /// Resolve the cache configuration from the environment.
-pub fn Fn(Fallback_Directory:&Path, Version:&str) -> super::Struct {
+pub fn Fn(Fallback_Directory:&Path, Version:&str) -> super::FactScanConfigurationRow {
 	let Enabled = crate::Environment::Typed::ReadLandFactCache();
 
 	let Directory = crate::Environment::Read::OS(super::Directory_Env)
@@ -42,7 +42,7 @@ pub fn Fn(Fallback_Directory:&Path, Version:&str) -> super::Struct {
 		.map(|Each| Each.min(super::Max_Threads))
 		.unwrap_or(0);
 
-	super::Struct {
+	super::FactScanConfigurationRow {
 		Enabled,
 
 		Directory,

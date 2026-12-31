@@ -9,7 +9,7 @@
 //!
 //! - Writes the thread-local state only.
 
-impl Drop for super::Struct {
+impl Drop for super::ContextRestore {
 	fn drop(&mut self) {
 		super::super::Local::Draws.with(|Cell| Cell.set(self.Draws));
 

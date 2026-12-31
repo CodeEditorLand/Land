@@ -1,6 +1,6 @@
 //! # Lexical::Test::Table::Support::Pieces
 
-pub fn Fn(Source:&str) -> Vec<Lexical::Lexeme::Piece::Enum> {
+pub fn Fn(Source:&str) -> Vec<Lexical::Lexeme::Piece::LexemePiece> {
 	Lexical::Lexeme::Piece::Convert::From_Stream::Fn(
 		Source.parse::<TokenStream>().expect("source lexes"),
 	)

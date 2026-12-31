@@ -2,24 +2,25 @@
 //!
 //! ## Contract
 //!
-//! - `Capture::Ring::Struct::New(<Capacity>)` MUST hold at most `<Capacity>`
-//!   entries, drop the oldest when full, increment `Dropped_Count()` and keep
-//!   every entry valid via `Check()`.
-//! - `Capture::Ring::Struct::Push(<Word>, <Fields>)` MUST clean field
+//! - `Capture::Ring::New::Fn(<Capacity>)` MUST hold at most `<Capacity>`
+//!   entries, drop the oldest when full, increment `Dropped_Count::Fn` and keep
+//!   every entry valid via `Evidential::Record::Row::Validate_Record`.
+//! - `Capture::Ring::Push::Fn(<Word>, <Fields>)` MUST clean field
 //!   whitespace before storing.
-//! - `Capture::Ring::Struct::Matching(&<Watch>)` MUST select entries by `Word`
+//! - `Capture::Ring::Matching::Fn(&<Watch>)` MUST select entries by `Word`
 //!   and/or `Contains` substring.
 //! - `Capture::Trait::Record` MUST write through to a ring;
 //!   `Capture::Null::Struct::Record` MUST drop the record;
-//!   `Capture::Ring::Struct::Drain()` MUST empty the ring and return its
+//!   `Capture::Ring::Drain::Fn` MUST empty the ring and return its
 //!   entries.
 //! - `Capture::Fn::Fn` MUST add a cleaned entry that `Capture::Drain::Fn()`
 //!   returns once and clears (mechanism: drain semantics).
-//! - `Span::Struct::New(<Name>, <Start>, <End>)` MUST report `Ticks()` as `End
-//!   - Start`, `Live()` for a forward span and `Overlaps` for intersecting
-//!   spans.
-//! - `Record::Entry::Struct::New(<Word>, <Fields>).Text()` MUST render a
-//!   tab-separated line.
+//! - `Span::New::Fn(<Name>, <Start>, <End>)` MUST build the canonical span row
+//!   whose `Ticks::Fn` is `End - Start`, `Live::Fn` is true for a forward span
+//!   and `Overlaps::Fn` is true for intersecting spans.
+//! - `Record::Entry::Struct` is the canonical `Evidential::Record::Row`;
+//!   `Evidential::Record::Row::Line(&Row::New(<Word>, <Fields>))` MUST render
+//!   a tab-separated line.
 //!
 //! ## Limits
 //!

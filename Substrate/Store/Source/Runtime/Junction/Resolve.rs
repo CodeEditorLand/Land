@@ -4,18 +4,18 @@
 pub(super) fn Fn(
 	Store:&Path,
 
-	Artefacts:&[crate::Runtime::Publish::Published::Struct],
+	Artefacts:&[crate::Runtime::Publish::Published::PublishPublished],
 
 	Need:&Need<'_>,
-) -> Junction::Struct {
-	let One = |State_Value:State::Enum,
+) -> Junction::JunctionJunction {
+	let One = |State_Value:State::JunctionStateEnum,
 
 	           At:Option<String>,
 
 	           Digest:Option<String>,
 
 	           Why:Option<String>| {
-		Junction::Struct {
+		Junction::JunctionJunction {
 			At,
 
 			Digest,
@@ -43,7 +43,7 @@ pub(super) fn Fn(
 	});
 
 	let Found = S!(Let_Some(Found, Found, {
-		return One(State::Enum::Waiting, None, None, None);
+		return One(State::JunctionStateEnum::Waiting, None, None, None);
 	}));
 
 	// A record is a claim about bytes, not the bytes themselves. Verify that
@@ -53,7 +53,7 @@ pub(super) fn Fn(
 	match Verify::Fn(Store, Found) {
 		Ok(()) => {
 			One(
-				State::Enum::Closed,
+				State::JunctionStateEnum::Closed,
 				Some(Found.At.clone()),
 				Some(Found.Digest.clone()),
 				None,
@@ -62,7 +62,7 @@ pub(super) fn Fn(
 
 		Err(Why) => {
 			One(
-				State::Enum::Stale,
+				State::JunctionStateEnum::Stale,
 				Some(Found.At.clone()),
 				Some(Found.Digest.clone()),
 				Some(Why),

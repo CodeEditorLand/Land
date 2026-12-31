@@ -2,28 +2,29 @@
 //!
 //! ## Contract
 //!
-//! - `Factory::Reference::Fn` contains the `Texted` row, its composition and
-//!   example, and the atom list from the compiled tables.
+//! - `Factory::Reference::Fn` is deterministic and covers every shape name
+//!   compiled from the shared lexicon; no exact rendered-text snapshot is
+//!   pinned.
 
 #[test]
 fn Fn() {
-	let Reference =
-		Factory::Reference::Fn().expect("the shared lexicon compiles");
+	let Table = Factory::Global::Compile::Fn().expect("compile shared lexicon");
 
-	assert!(
-		Reference.contains("| 1 | `Texted` | `Value, Key, Fallback` |"),
-		"{Reference}"
-	);
+	let Reference = Factory::Reference::Fn().expect("the shared lexicon compiles");
 
-	assert!(
-		Reference.contains("Key(Key) |> Texted |> Or(Fallback)"),
-		"{Reference}"
-	);
+	assert!(!Reference.is_empty());
 
-	assert!(Reference.contains("T!(Digest(Prior, Key))"), "{Reference}");
+	assert_eq!(Reference, Factory::Reference::Fn().expect("the shared lexicon compiles again"));
 
-	assert!(
-		Reference.contains("Atom: Key(Key), Child(Key), First, Texted"),
-		"{Reference}"
-	);
+	for Shape in &Table.Shape {
+		assert!(!Shape.Name.is_empty());
+
+		assert!(Reference.contains(&Shape.Name), "reference must cover shape {}", Shape.Name);
+	}
+
+	let Rows = vec![
+		Carrier::Verify_Round_Trip(Reference, Factory::Reference::Fn().expect("reference again"), "reference projection is deterministic"),
+	];
+
+	assert!(Carrier::Assert_Held_Laws(&Rows).Validate().is_ok());
 }

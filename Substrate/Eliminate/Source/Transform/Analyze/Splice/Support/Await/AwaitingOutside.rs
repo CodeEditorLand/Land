@@ -9,7 +9,7 @@ pub(in super::super::super) fn Fn(Use:&Stmt, Read:proc_macro2::Span) -> bool {
 
 	let End = Read.end();
 
-	let mut Walker = AwaitCheck::Struct {
+	let mut Walker = AwaitCheck::AwaitAwaitCheck {
 		Found:false,
 
 		Read:((Start.line, Start.column), (End.line, End.column)),

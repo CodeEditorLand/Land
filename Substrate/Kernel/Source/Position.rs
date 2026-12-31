@@ -38,4 +38,4 @@ pub mod Previous;
 
 /// A zero-based position in a sequence.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct Struct(usize);
+pub struct KernelPosition(usize);

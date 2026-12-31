@@ -8,7 +8,7 @@
 //!
 //! - One literal per variant.
 
-impl super::Enum {
+impl super::ActivationReason {
 	/// The variant's declared literal.
 	pub fn Name(&self) -> &'static str {
 		match self {

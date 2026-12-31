@@ -64,6 +64,9 @@ pub mod the_tree_path_parser_refuses_odd_modules;
 #[path = "Static/every_family_descriptor_is_well_formed.rs"]
 pub mod every_family_descriptor_is_well_formed;
 
+#[path = "Static/family_rows_use_the_typed_binary_codec.rs"]
+pub mod family_rows_use_the_typed_binary_codec;
+
 #[path = "Static/the_turns_append_and_export.rs"]
 pub mod the_turns_append_and_export;
 

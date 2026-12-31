@@ -10,4 +10,4 @@
 //! - Delegates to the `salsa::Database` implementation.
 
 #[salsa::db]
-impl super::super::Trait::Trait for super::Struct {}
+impl super::super::Trait::QueryDatabase for super::DatabaseStoreRow {}

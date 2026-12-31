@@ -9,9 +9,9 @@
 //!
 //! - Returns the single buffer; no second join copy is made.
 
-impl Struct {
+impl TextBuilderRow {
 	/// Consumes the builder and returns the accumulated text.
 	pub fn Finish(self) -> String { self.Buffer }
 }
 
-use super::Struct;
+use super::TextBuilderRow;

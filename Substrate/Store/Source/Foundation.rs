@@ -17,6 +17,8 @@
 #[macro_use]
 pub mod Contracts;
 
+pub mod Metadata;
+
 pub mod State;
 
 pub use Contracts::*;

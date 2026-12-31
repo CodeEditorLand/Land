@@ -1,6 +1,6 @@
 //! # LibraryStore::Build::Generation::Artifact::Machine::Plan
 
-impl<K:Kind_Trait> Struct<K> {
+impl<K:Kind_Trait> ArtifactMachine<K> {
 	/// Build the plan and enter `Planned`.
 	///
 	/// # Errors
@@ -19,5 +19,5 @@ impl<K:Kind_Trait> Struct<K> {
 	}
 }
 
-use super::{super::Kind::Trait as Kind_Trait, *};
+use super::{super::Kind::ArtifactKindTrait as Kind_Trait, *};
 use crate::Build::Generation::Effect;

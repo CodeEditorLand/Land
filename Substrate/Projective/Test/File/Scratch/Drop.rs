@@ -8,6 +8,6 @@
 //!
 //! - Removal errors are discarded.
 
-impl Drop for super::Struct {
+impl Drop for super::FileScratch {
 	fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.Root); }
 }

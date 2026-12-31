@@ -23,4 +23,4 @@ fn Fn() {
 	assert_eq!(Set.Get("alpha"), None);
 }
 
-use Compositional::Cfg::Cfg::Struct as Cfg;
+use Compositional::Cfg::Cfg::CfgCfg as Cfg;

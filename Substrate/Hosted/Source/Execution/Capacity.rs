@@ -41,4 +41,4 @@ pub fn Base(Lane:Lane) -> usize {
 /// Returns the configured permit count for `Lane`.
 pub fn Fn(Lane:Lane) -> usize { super::Environment::Lane_Capacity(Lane) }
 
-use super::Lane::Enum as Lane;
+use super::Lane::ExecutionLane as Lane;

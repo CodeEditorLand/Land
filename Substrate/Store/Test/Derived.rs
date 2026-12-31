@@ -12,9 +12,9 @@
 //!   bytes and invalid UTF-8; a metadata schema mismatch or missing metadata
 //!   with rows MUST be refused.
 //! - `View::From_Rows` MUST build the same BBTreeMap view without redb.
-//! - `Schema::All::Fn` MUST declare every kind with version 1 and a closed
-//!   column set; `Publish`/`Replace` MUST refuse undeclared columns and wrong
-//!   shapes without changing the store.
+//! - `Schema::All::Fn` MUST declare every kind with version 2, a closed column
+//!   set and a canonical slot set; `Publish`/`Replace` MUST refuse undeclared
+//!   columns and wrong shapes without changing the store.
 //! - `Read` MUST verify the metadata digest, digest algorithm and row count;
 //!   legacy metadata without those fields stays readable.
 //! - `Read::Snapshot::Fn` MUST read several kinds in one verified read
@@ -101,3 +101,12 @@ pub mod atomic_replace_keeps_prior_state;
 
 #[path = "Derived/snapshot_matches_repeated_reads.rs"]
 pub mod snapshot_matches_repeated_reads;
+
+#[path = "Derived/container_projection_round_trips.rs"]
+pub mod container_projection_round_trips;
+
+#[path = "Derived/canonical_slot_columns.rs"]
+pub mod canonical_slot_columns;
+
+#[path = "Derived/alembic_register_round_trip.rs"]
+pub mod alembic_register_round_trip;

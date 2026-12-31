@@ -22,10 +22,10 @@ pub mod Text;
 
 /// A request to activate a cell.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct ActivationCue {
 	/// The cue name.
 	pub Name:String,
 
 	/// The machine that received it.
-	pub Machine:super::Machine::Enum,
+	pub Machine:super::Machine::ActivationMachine,
 }

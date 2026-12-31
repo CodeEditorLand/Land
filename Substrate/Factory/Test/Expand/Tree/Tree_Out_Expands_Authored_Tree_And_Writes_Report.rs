@@ -114,14 +114,14 @@ pub(crate) use V;
 	assert_eq!(Report_Text, Summary.Manifest.Text());
 
 	let Parsed =
-		Report::Manifest::Struct::Parse(&Report_Text).expect("report parses");
+		Report::Manifest::ReportManifest::Parse(&Report_Text).expect("report parses");
 
 	assert_eq!(Parsed, Summary.Manifest);
 
 	assert_eq!(Parsed.Len(), 3);
 
 	assert_eq!(
-		Report::Manifest::Struct::Read(&Report_Path).expect("report reads"),
+		Report::Manifest::ReportManifest::Read(&Report_Path).expect("report reads"),
 		Summary.Manifest
 	);
 
@@ -203,7 +203,7 @@ pub(crate) use V;
 
 use std::fs;
 
-use Evidential::Record::Word::Enum::Enum as Word;
+use Evidential::Record::Word::Enum::RecordWord as Word;
 use Factory::{Report, Tree};
 
 use crate::Support::{

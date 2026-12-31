@@ -1,6 +1,6 @@
 //! # Syntactic::TypeScript::Model::Value::ImplPartialEq: ImplPartialEq
 
-impl PartialEq for super::Enum {
+impl PartialEq for super::ModelValueEnum {
 	fn eq(&self, Other:&Self) -> bool {
 		match (self, Other) {
 			(Value::String(A), Value::String(B)) => A == B,
@@ -55,4 +55,4 @@ impl PartialEq for super::Enum {
 	}
 }
 
-use crate::TypeScript::Model::Value::Enum as Value;
+use crate::TypeScript::Model::Value::ModelValueEnum as Value;

@@ -2,7 +2,7 @@
 
 /// One feature idea expressed in the codebase's own vocabulary.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct ProposalProposal {
 	/// Stable proposal id.
 	pub ID:String,
 
@@ -42,10 +42,10 @@ pub mod Parse;
 pub mod Text;
 
 use crate::{
-	Foundation::Seal::Digest::Type as Digest,
-	Structure::Atlas::{Atlas::Struct as Atlas, Node::Struct as Node},
+	Foundation::Seal::Digest::SealDigest as Digest,
+	Structure::Atlas::{Atlas::AtlasAtlas as Atlas, Node::AtlasNode as Node},
 	Vocabulary::{
-		Dialect::Dialect::Struct as Dialect,
-		Export::Export::Struct as Export,
+		Dialect::Dialect::DialectDialect as Dialect,
+		Export::Export::ExportExport as Export,
 	},
 };

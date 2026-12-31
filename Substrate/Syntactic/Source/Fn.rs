@@ -1,7 +1,7 @@
 //! # Syntactic::Fn: Fn
 
 /// Parse one file, choosing the backend by extension.
-pub fn Fn(Path:&Path) -> Result<Summary::Type::Struct, Fault> {
+pub fn Fn(Path:&Path) -> Result<Summary::Type::SyntacticSummaryRow, Fault> {
 	S!(Guard(Path.is_file(), Fault::Missing(Path.display().to_string())));
 
 	let Text = S!(
@@ -28,4 +28,4 @@ pub fn Fn(Path:&Path) -> Result<Summary::Type::Struct, Fault> {
 
 use std::{fmt, path::Path};
 
-use crate::{Fault::Enum as Fault, Rust, Summary, TypeScript};
+use crate::{Fault::SyntacticFaultEnum as Fault, Rust, Summary, TypeScript};

@@ -1,6 +1,6 @@
 //! # Lexical::Declare::Cursor::Next: Next
 
-impl<'a> super::Struct<'a> {
+impl<'a> super::DeclareCursor<'a> {
 	/// Consume and return the next non-trivia piece.
 	pub fn Next(&mut self) -> Option<&'a Piece> {
 		self.Skip();
@@ -13,4 +13,4 @@ impl<'a> super::Struct<'a> {
 	}
 }
 
-use crate::Lexeme::Piece::Enum as Piece;
+use crate::Lexeme::Piece::LexemePiece as Piece;

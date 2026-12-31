@@ -1,63 +1,63 @@
-//! # Reactor::Routing::Plan: deterministic surface table and resolution
+//! # Reactor::Routing::Plan: deterministic endpoint table and resolution
 //!
 //! ## Contract
 //!
-//! - `new(surfaces)` MUST sort surfaces by name and keep the first declared
-//!   surface for a duplicate name.
+//! - `new(endpoints)` MUST sort endpoints by name and keep the first declared
+//!   endpoint for a duplicate name.
 //! - `resolve(name, available, policy)` MUST pick the first declared candidate
 //!   that is not `Unavailable`, is not `Incompatible`, meets the higher of the
-//!   surface requirement and policy minimum, is allowed to discard under the
+//!   endpoint requirement and policy minimum, is allowed to discard under the
 //!   contract and policy, and whose required capability is available.
-//! - A missing surface or an exhausted candidate list MUST return a structured
-//!   `Decision` gap (`UnlistedSurface`, `NoAvailableCompatibleImplementation`,
+//! - A missing endpoint or an exhausted candidate list MUST return a structured
+//!   `Decision` gap (`UnlistedEndpoint`, `NoAvailableCompatibleImplementation`,
 //!   `DiscardNotAllowedForShape` or `NoSemanticallyCompatibleRoute`).
-//! - `report` MUST count every surface exactly once and list every gap surface
+//! - `report` MUST count every endpoint exactly once and list every gap endpoint
 //!   name in ascending order.
 //!
 //! ## Limits
 //!
-//! - An `Incompatible` candidate is never selected, even when a surface or a
+//! - An `Incompatible` candidate is never selected, even when an endpoint or a
 //!   custom policy asks for `Fidelity::Incompatible`: incompatibility means the
 //!   route cannot preserve the contract.
 //! - Resolution is a pure decision over declared metadata; it never runs or
 //!   probes a candidate.
 
-use super::{Decision, Fidelity, PlanReport, Policy, Route, Surface};
+use super::{Decision, Endpoint, Fidelity, PlanReport, Policy, Route};
 use crate::Capability::CapabilitySet;
 
-/// An immutable surface catalog sorted by name.
+/// An immutable endpoint catalog sorted by name.
 #[derive(Clone, Debug, Default)]
 pub struct Plan {
-	/// Surfaces sorted ascending by name, first declaration wins duplicates.
-	surfaces:Vec<Surface>,
+	/// Endpoints sorted ascending by name, first declaration wins duplicates.
+	endpoints:Vec<Endpoint>,
 }
 
 impl Plan {
-	/// Build a plan from surfaces, sorting by name and keeping the first of
+	/// Build a plan from endpoints, sorting by name and keeping the first of
 	/// duplicate names.
-	pub fn new(mut surfaces:Vec<Surface>) -> Self {
-		surfaces.sort_by(|left, right| left.name.cmp(right.name));
+	pub fn new(mut endpoints:Vec<Endpoint>) -> Self {
+		endpoints.sort_by(|left, right| left.name.cmp(right.name));
 
-		surfaces.dedup_by(|later, earlier| later.name == earlier.name);
+		endpoints.dedup_by(|later, earlier| later.name == earlier.name);
 
-		Self { surfaces }
+		Self { endpoints }
 	}
 
-	/// All surfaces in ascending name order.
-	pub fn surfaces(&self) -> &[Surface] { &self.surfaces }
+	/// All endpoints in ascending name order.
+	pub fn endpoints(&self) -> &[Endpoint] { &self.endpoints }
 
-	/// Number of surfaces in the plan.
-	pub fn len(&self) -> usize { self.surfaces.len() }
+	/// Number of endpoints in the plan.
+	pub fn len(&self) -> usize { self.endpoints.len() }
 
-	/// Whether the plan has no surfaces.
-	pub fn is_empty(&self) -> bool { self.surfaces.is_empty() }
+	/// Whether the plan has no endpoints.
+	pub fn is_empty(&self) -> bool { self.endpoints.is_empty() }
 
-	/// Look up one surface by exact name.
-	pub fn find(&self, name:&str) -> Option<&Surface> {
-		self.surfaces
-			.binary_search_by(|surface| surface.name.cmp(name))
+	/// Look up one endpoint by exact name.
+	pub fn find(&self, name:&str) -> Option<&Endpoint> {
+		self.endpoints
+			.binary_search_by(|endpoint| endpoint.name.cmp(name))
 			.ok()
-			.map(|index| &self.surfaces[index])
+			.map(|index| &self.endpoints[index])
 	}
 
 	/// Resolve `name` against available capabilities and a routing policy.
@@ -70,12 +70,12 @@ impl Plan {
 
 		policy:&Policy,
 	) -> Decision {
-		let Some(surface) = self.find(name) else {
-			return Decision::Gap("UnlistedSurface");
+		let Some(endpoint) = self.find(name) else {
+			return Decision::Gap("UnlistedEndpoint");
 		};
 
-		let required = if surface.required.rank() >= policy.minimum.rank() {
-			surface.required
+		let required = if endpoint.required.rank() >= policy.minimum.rank() {
+			endpoint.required
 		} else {
 			policy.minimum
 		};
@@ -84,7 +84,7 @@ impl Plan {
 
 		let mut saw_discard_blocked = false;
 
-		for candidate in &surface.candidates {
+		for candidate in &endpoint.candidates {
 			if candidate.route.is_unavailable() {
 				continue;
 			}
@@ -98,7 +98,7 @@ impl Plan {
 			}
 
 			if candidate.route.is_discard()
-				&& !(surface.contract.kind.may_discard()
+				&& !(endpoint.contract.kind.may_discard()
 					&& policy.allow_discard)
 			{
 				saw_discard_blocked = true;
@@ -141,15 +141,15 @@ impl Plan {
 	) -> PlanReport {
 		let mut report = PlanReport::default();
 
-		for surface in &self.surfaces {
+		for endpoint in &self.endpoints {
 			report.total += 1;
 
-			let decision = self.resolve(surface.name, available, policy);
+			let decision = self.resolve(endpoint.name, available, policy);
 
 			if decision.is_gap() {
 				report.gaps += 1;
 
-				report.gap_surfaces.push(surface.name);
+				report.gap_endpoints.push(endpoint.name);
 
 				continue;
 			}
@@ -166,7 +166,7 @@ impl Plan {
 				Fidelity::Incompatible => {
 					report.gaps += 1;
 
-					report.gap_surfaces.push(surface.name);
+					report.gap_endpoints.push(endpoint.name);
 				},
 			}
 		}
@@ -174,10 +174,10 @@ impl Plan {
 		report
 	}
 
-	/// Whether a candidate route is usable under `surface`, `available` and
+	/// Whether a candidate route is usable under `endpoint`, `available` and
 	/// `policy`, ignoring health.
 	pub(crate) fn accepts(
-		surface:&Surface,
+		endpoint:&Endpoint,
 
 		candidate:&super::Candidate,
 
@@ -185,8 +185,8 @@ impl Plan {
 
 		policy:&Policy,
 	) -> bool {
-		let required = if surface.required.rank() >= policy.minimum.rank() {
-			surface.required
+		let required = if endpoint.required.rank() >= policy.minimum.rank() {
+			endpoint.required
 		} else {
 			policy.minimum
 		};
@@ -199,7 +199,7 @@ impl Plan {
 		}
 
 		if candidate.route.is_discard()
-			&& !(surface.contract.kind.may_discard() && policy.allow_discard)
+			&& !(endpoint.contract.kind.may_discard() && policy.allow_discard)
 		{
 			return false;
 		}

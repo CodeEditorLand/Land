@@ -1,6 +1,6 @@
 //! # Lexical::Lexeme::Piece::Token::Leaf::Trivia: Trivia
 
-impl super::Struct {
+impl super::TokenLeaf {
 	/// Whether the leaf is whitespace or a comment.
 	pub fn Trivia(&self) -> bool { self.Kind == Kind::Trivia }
 }
@@ -16,4 +16,4 @@ use proc_macro2::{
 	TokenTree as Pm_Tree,
 };
 
-use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
+use crate::Lexeme::Piece::Token::Kind::TokenKindEnum as Kind;

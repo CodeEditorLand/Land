@@ -17,4 +17,4 @@ impl Build {
 	}
 }
 
-use super::Struct as Build;
+use super::BuildBuild as Build;

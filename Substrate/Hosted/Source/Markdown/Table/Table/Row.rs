@@ -8,7 +8,7 @@
 //!
 //! - Joins cells with ` | `; no escaping or padding.
 
-impl Struct {
+impl TableTableRow {
 	/// Adds one body row.
 	pub fn Row(mut self, Cells:&[String]) -> Self {
 		self.Lines.push(format!("| {} |", Cells.join(" | ")));
@@ -17,4 +17,4 @@ impl Struct {
 	}
 }
 
-use super::Struct;
+use super::TableTableRow;

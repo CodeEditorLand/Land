@@ -7,5 +7,5 @@ impl Division {
 	}
 }
 
-use super::Enum as Division;
-use crate::Vocabulary::Predicate::Compose::All::Struct as All;
+use super::CatalogueDivision as Division;
+use crate::Vocabulary::Predicate::Compose::All::ComposeAll as All;

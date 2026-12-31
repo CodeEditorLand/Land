@@ -40,4 +40,4 @@ pub fn Fn(Body:&Body) -> String {
 	}
 }
 
-use crate::{Declare::Block::Body::Enum as Body, Lexeme::Render};
+use crate::{Declare::Block::Body::BlockBodyEnumType as Body, Lexeme::Render};

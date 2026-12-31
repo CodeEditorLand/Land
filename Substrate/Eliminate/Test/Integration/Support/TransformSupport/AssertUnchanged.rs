@@ -1,7 +1,7 @@
 //! # Eliminate::Test::Integration::Support::AssertUnchanged: Assert the input is not changed by the transform.
 
 pub fn Fn(Input:&str) {
-	let ResolvedOptions = Options::Struct::Default();
+	let ResolvedOptions = Options::New::Fn();
 
 	let Result = Transform::Apply::Preserve::Fn(Input, &ResolvedOptions)
 		.expect("transform");
@@ -20,7 +20,7 @@ use crate::Support::{
 		AssertEliminatesAndCompiles::Fn as assert_eliminates_and_compiles,
 		AssertUnchangedAndCompiles::Fn as assert_unchanged_and_compiles,
 		Compile::Fn as Compile,
-		ScratchDir::Struct as ScratchDir,
+		ScratchDir::ScratchDirectory as ScratchDir,
 	},
 	TransformSupport::{
 		AssertEliminates::Fn as assert_eliminates,

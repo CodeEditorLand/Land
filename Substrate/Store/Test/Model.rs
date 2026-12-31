@@ -2,11 +2,6 @@
 //!
 //! ## Contract
 //!
-//! - Store `Source` code MUST NOT contain the domain names `createDecorator` or
-//!   `registerChannel` outside comments.
-//! - `Model::Requirement(<Element>, <Revision>, <Records>)` MUST equal the
-//!   rendered `Requirement.md`, and `Model::Gate` MUST accept only a file whose
-//!   content matches the computed text (mechanism: `Result`).
 //! - `Model::Family` MUST render a JSON cell containing spaces as inline code;
 //!   `Model::Render` MUST escape HTML in plain cells, preserve comments, and
 //!   break key chords into indented code spans.
@@ -15,18 +10,14 @@
 //!   chunk boundary in a large binary.
 //! - `Env::Derive` and `Env::Read_Keys` MUST stream large sources and `.env`
 //!   files, and skip a file whose UTF-8 read fails whole.
-//! - When `Target/Knowledge.redb` exists, the store's projections, checks and
-//!   replay MUST be current and checks MUST pass; otherwise those assertions
-//!   are skipped. This gate is ignored as a historical check; Water is a
-//!   retired research archive excluded from the root Cargo workspace.
+//! - The generated requirements projection, the Store source domain-name scan
+//!   and the Tabular template lexeme gate are owned by Maintain Validate
+//!   (follow-up from task-117), not by ad-hoc source-text tests here.
 //!
 //! ## Limits
 //!
-//! - Most store-dependent assertions return early when `Target/Knowledge.redb`
-//!   is absent, and the test writes `.md` projection files into the crate
-//!   directory when it is present.
-//! - The source scan reads only top-level `.rs` files in `Source` and skips
-//!   comments.
+//! - Model rendering assertions are pure; store-dependent checks live with the
+//!   owning Store tests.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
@@ -48,12 +39,6 @@
 )]
 
 mod Support;
-
-#[path = "Model/no_domain_names_in_store_source.rs"]
-pub mod no_domain_names_in_store_source;
-
-#[path = "Model/the_store_requirements_projection_is_current.rs"]
-pub mod the_store_requirements_projection_is_current;
 
 #[path = "Model/a_json_cell_with_spaces_renders_as_inline_code.rs"]
 pub mod a_json_cell_with_spaces_renders_as_inline_code;

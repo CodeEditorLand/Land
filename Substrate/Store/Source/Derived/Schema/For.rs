@@ -13,7 +13,7 @@
 //! - Read-only lookup; declarations live in `Derived::Schema::All`.
 
 /// The declared schema of one derived kind.
-pub fn Fn(Kind:Kind::Enum) -> &'static Declaration::Type {
+pub fn Fn(Kind:Kind::DerivedKindEnum) -> &'static Declaration::SchemaDeclaration {
 	let Declarations = All::Fn();
 
 	if let Some(Found) = Declarations.get(Kind as usize) {

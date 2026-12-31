@@ -18,4 +18,4 @@ fn Fn() {
 	assert_eq!(Position::New(usize::MAX).Next(), None);
 }
 
-use Kernel::Position::Struct as Position;
+use Kernel::Position::KernelPosition as Position;

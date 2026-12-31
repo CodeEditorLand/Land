@@ -5,4 +5,4 @@ impl Build {
 	pub fn Text(&self) -> String { self.Lines().join("\n") }
 }
 
-use super::Struct as Build;
+use super::BuildBuild as Build;

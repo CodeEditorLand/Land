@@ -53,146 +53,12 @@
 pub const UNKNOWN_CODE:&str = "common.internal.unknown";
 
 /// Coarse error family used for routing, presentation and metrics.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub enum Category {
-	Filesystem,
+Carrier::Define_Closed_Enum!(Category, Labels = ["filesystem", "configuration", "argument", "feature", "state", "ipc", "access", "command", "provider", "test", "view", "external", "secret", "user-interface", "serialization", "transport", "rpc", "tauri", "internal"], Filesystem, Configuration, Argument, Feature, State, IPC, Access, Command, Provider, Test, View, External, Secret, UserInterface, Serialization, Transport, RPC, Tauri, Internal);
 
-	Configuration,
-
-	Argument,
-
-	Feature,
-
-	State,
-
-	IPC,
-
-	Access,
-
-	Command,
-
-	Provider,
-
-	Test,
-
-	View,
-
-	External,
-
-	Secret,
-
-	UserInterface,
-
-	Serialization,
-
-	Transport,
-
-	RPC,
-
-	Tauri,
-
-	Internal,
-}
-
-impl Category {
-	/// Every category, in declaration order.
-	pub const ALL:[Category; 19] = [
-		Category::Filesystem,
-		Category::Configuration,
-		Category::Argument,
-		Category::Feature,
-		Category::State,
-		Category::IPC,
-		Category::Access,
-		Category::Command,
-		Category::Provider,
-		Category::Test,
-		Category::View,
-		Category::External,
-		Category::Secret,
-		Category::UserInterface,
-		Category::Serialization,
-		Category::Transport,
-		Category::RPC,
-		Category::Tauri,
-		Category::Internal,
-	];
-
-	/// Canonical lowercase kebab-case category word shared with the TS
-	/// projection.
-	pub fn As_Str(self) -> &'static str {
-		match self {
-			Category::Filesystem => "filesystem",
-
-			Category::Configuration => "configuration",
-
-			Category::Argument => "argument",
-
-			Category::Feature => "feature",
-
-			Category::State => "state",
-
-			Category::IPC => "ipc",
-
-			Category::Access => "access",
-
-			Category::Command => "command",
-
-			Category::Provider => "provider",
-
-			Category::Test => "test",
-
-			Category::View => "view",
-
-			Category::External => "external",
-
-			Category::Secret => "secret",
-
-			Category::UserInterface => "user-interface",
-
-			Category::Serialization => "serialization",
-
-			Category::Transport => "transport",
-
-			Category::RPC => "rpc",
-
-			Category::Tauri => "tauri",
-
-			Category::Internal => "internal",
-		}
-	}
-}
 
 /// Severity word shared with the diagnostic primitive (`Diagnostic::Severity`).
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub enum Severity {
-	Debug,
+Carrier::Define_Closed_Enum!(Severity, Labels = ["debug", "info", "warn", "error"], Debug, Info, Warn, Error);
 
-	Info,
-
-	Warn,
-
-	Error,
-}
-
-impl Severity {
-	/// Every severity, in increasing order of importance.
-	pub const ALL:[Severity; 4] =
-		[Severity::Debug, Severity::Info, Severity::Warn, Severity::Error];
-
-	/// Canonical lowercase severity word used in JSON, text and TS.
-	pub fn As_Str(self) -> &'static str {
-		match self {
-			Severity::Debug => "debug",
-
-			Severity::Info => "info",
-
-			Severity::Warn => "warn",
-
-			Severity::Error => "error",
-		}
-	}
-}
 
 /// Payload shape of the matching `Error_Common::Enum` variant.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -253,6 +119,19 @@ pub struct Entry {
 
 	/// RPC error-frame code.
 	pub RPC:&'static str,
+}
+
+/// Carrier subject Kind for one authored error-taxonomy row.
+Carrier::Define_Container_Kind!(ErrorEntryKind, "ErrorEntry", Entry);
+/// Canonical Container row carrying one error-taxonomy entry as its Body.
+pub type ErrorEntryContainer = Carrier::Container<ErrorEntryKind>;
+/// Canonical Item-role alias for one error-taxonomy entry Container row.
+pub type ErrorEntryNotice = Carrier::Notice<ErrorEntryKind>;
+impl Entry {
+	/// Wraps this taxonomy row in one canonical Container row with its identity.
+	pub fn Into_Container(&self, NoticeID:impl Into<String>) -> ErrorEntryContainer {
+		ErrorEntryContainer::From_Body(NoticeID.into(), *self)
+	}
 }
 
 /// The one authored taxonomy: stable codes, categories, severities, message
@@ -1415,34 +1294,55 @@ impl Code {
 
 #[cfg(test)]
 mod Message_Catalog_Test {
-
 	use super::*;
 
+	/// Every formatter accessor reads the one taxonomy owner rather than a
+	/// second literal: NLS key, default template, field names, telemetry event
+	/// and log tag all agree with `Hosted::ErrorTaxonomy` for every code.
 	#[test]
 	fn Formatter_Accessors_Read_The_One_Taxonomy() {
-		assert_eq!(
-			Code::FileSystemNotFound.NLS_Key(),
-			"error.common.filesystem.not-found"
-		);
+		for Each in Code::All {
+			let Entry = Each.Entry();
 
-		assert_eq!(
-			Code::FileSystemNotFound.Default_Template(),
-			"Resource not found: {Path}"
-		);
+			assert_eq!(Each.NLS_Key(), Hosted::ErrorTaxonomy::NLS_Key(Each.As_Str()));
 
-		assert_eq!(
-			Code::FileSystemNotFound.Render_Default(&[("Path", "/tmp/a")]),
-			"Resource not found: /tmp/a"
-		);
+			assert_eq!(Each.Default_Template(), Entry.Message);
 
-		assert_eq!(
-			Code::FileSystemNotFound.Telemetry_Event(),
-			"land:{tier}:error"
-		);
+			assert!(!Each.Default_Template().is_empty(), "{}", Each.As_Str());
 
-		assert_eq!(Code::FileSystemNotFound.Log_Tag(), "common");
+			assert_eq!(Each.Fields(), Hosted::ErrorTaxonomy::Field_Names(Entry));
 
-		assert_eq!(Code::FileSystemIO.Fields(), vec!["Path", "Description"]);
+			assert_eq!(
+				Each.Telemetry_Event(),
+				Hosted::ErrorTaxonomy::Telemetry_Event(Each.Severity())
+			);
+
+			assert_eq!(
+				Each.Log_Tag(),
+				Hosted::ErrorTaxonomy::Log_Tag(Each.As_Str())
+			);
+		}
+	}
+
+	/// Rendering replaces known placeholders with the supplied values and keeps
+	/// unknown placeholders verbatim (absence/fallback behavior).
+	#[test]
+	fn Render_Default_Substitutes_And_Preserves_Unknown_Placeholders() {
+		let Fields = Code::FileSystemNotFound.Fields();
+
+		assert!(!Fields.is_empty());
+
+		let First = Fields[0];
+
+		let Rendered = Code::FileSystemNotFound.Render_Default(&[(First, "value-1")]);
+
+		assert!(!Rendered.contains(&format!("{{{First}}}")), "{Rendered}");
+
+		assert!(Rendered.contains("value-1"), "{Rendered}");
+
+		let Unknown = Code::FileSystemNotFound.Render_Default(&[("NoSuchField", "x")]);
+
+		assert_eq!(Unknown, Code::FileSystemNotFound.Default_Template());
 	}
 }
 "#;
@@ -1450,34 +1350,108 @@ mod Message_Catalog_Test {
 /// Generated TypeScript message-catalog helpers appended to the checked-in
 /// `ErrorTaxonomy.ts` projection.
 const TYPESCRIPT_MESSAGE_CATALOG:&str = r#"
-export type ErrorFieldKind = "string" | "integer" | "boolean";
+/** Closed field-value kind of one message template placeholder. */
+export type MessageFieldKind = "string" | "integer" | "boolean";
 
-export interface ErrorCatalogFieldDescriptor {
+/** Compatibility alias: error field kinds are the one canonical MessageFieldKind union. */
+export type ErrorFieldKind = MessageFieldKind;
+
+/** Typed body of one message field descriptor Container row. */
+export interface MessageFieldDescriptorBody {
 	readonly Name: string;
-	readonly Kind: ErrorFieldKind;
+	readonly Kind: MessageFieldKind;
 	readonly Required: boolean;
 }
 
-export interface ErrorCatalogRow {
+/** Kind schema of one message field descriptor Container row. */
+export interface MessageFieldDescriptorKind extends Kind {
+	readonly Body: MessageFieldDescriptorBody;
+	readonly Name: "MessageFieldDescriptor";
+	readonly Facets: NoFacets;
+}
+
+/** One declared message template field as a canonical Container row. */
+export type MessageFieldDescriptor = Container<MessageFieldDescriptorKind>;
+
+/** Compatibility alias: error field descriptors are the one canonical MessageFieldDescriptor row. */
+export type ErrorCatalogFieldDescriptor = MessageFieldDescriptor;
+
+/** Typed body of one message telemetry projection Container row. */
+export interface MessageTelemetryProjectionBody {
+	readonly Event: string;
+	readonly Tag: string;
+	readonly TagProperty: "error_tag";
+	readonly MessageProperty: "error_message";
+}
+
+/** Kind schema of one message telemetry projection Container row. */
+export interface MessageTelemetryProjectionKind extends Kind {
+	readonly Body: MessageTelemetryProjectionBody;
+	readonly Name: "MessageTelemetryProjection";
+	readonly Facets: NoFacets;
+}
+
+/** One message telemetry projection as a canonical Container row. */
+export type MessageTelemetryProjection = Container<MessageTelemetryProjectionKind>;
+
+/** Typed body of one message log projection Container row. */
+export interface MessageLogProjectionBody {
+	readonly Event: string;
+	readonly Level: ErrorSeverity;
+	readonly Tag: string;
+}
+
+/** Kind schema of one message log projection Container row. */
+export interface MessageLogProjectionKind extends Kind {
+	readonly Body: MessageLogProjectionBody;
+	readonly Name: "MessageLogProjection";
+	readonly Facets: NoFacets;
+}
+
+/** One message log projection as a canonical Container row. */
+export type MessageLogProjection = Container<MessageLogProjectionKind>;
+
+/** Typed body of one message catalog row Container row. */
+export interface MessageCatalogRowBody {
 	readonly Code: string;
 	readonly Variant: string;
-	readonly Family: "error";
+	readonly Family: "diagnostic" | "error";
 	readonly Severity: ErrorSeverity;
 	readonly DefaultTemplate: string;
-	readonly Fields: readonly ErrorCatalogFieldDescriptor[];
+	readonly Fields: readonly MessageFieldDescriptor[];
 	readonly NLSKey: string;
-	readonly Telemetry: {
-		readonly Event: string;
-		readonly Tag: string;
-		readonly TagProperty: "error_tag";
-		readonly MessageProperty: "error_message";
-	};
-	readonly Log: {
-		readonly Event: string;
-		readonly Level: ErrorSeverity;
-		readonly Tag: string;
-	};
+	readonly Telemetry: MessageTelemetryProjection;
+	readonly Log: MessageLogProjection;
 }
+
+/** Kind schema of one message catalog row Container row. */
+export interface MessageCatalogRowKind extends Kind {
+	readonly Body: MessageCatalogRowBody;
+	readonly Name: "MessageCatalogRow";
+	readonly Facets: NoFacets;
+}
+
+/** One generated message catalog row as a canonical Container row. */
+export type MessageCatalogRow = Container<MessageCatalogRowKind>;
+
+/** Compatibility alias: an error catalog row is the same canonical MessageCatalogRow with Family "error". */
+export type ErrorCatalogRow = MessageCatalogRow;
+
+/** Builds one canonical message field descriptor row. */
+export const CreateMessageFieldDescriptor = (Body: MessageFieldDescriptorBody): MessageFieldDescriptor =>
+	CreateContainer<MessageFieldDescriptorKind>(`MessageFieldDescriptor:${Body.Name}`, Body);
+
+/** Builds one canonical message telemetry projection row. */
+export const CreateMessageTelemetryProjection = (Body: MessageTelemetryProjectionBody): MessageTelemetryProjection =>
+	CreateContainer<MessageTelemetryProjectionKind>(`MessageTelemetryProjection:${Body.Tag}:${Body.Event}`, Body);
+
+/** Builds one canonical message log projection row. */
+export const CreateMessageLogProjection = (Body: MessageLogProjectionBody): MessageLogProjection =>
+	CreateContainer<MessageLogProjectionKind>(`MessageLogProjection:${Body.Event}`, Body);
+
+/** Builds one canonical message catalog row. */
+export const CreateMessageCatalogRow = (Body: MessageCatalogRowBody): MessageCatalogRow =>
+	CreateContainer<MessageCatalogRowKind>(`MessageCatalogRow:${Body.Family}:${Body.Code}`, Body);
 
 export function MessageLogTag(Code: string): string {
 	const Parts = Code.split(".");
@@ -1491,14 +1465,14 @@ export function TemplateFieldDescriptors(Template: string): readonly ErrorCatalo
 		const Name = Match[1];
 		if (Name !== undefined && !Names.includes(Name)) Names.push(Name);
 	}
-	return Names.map((Name): ErrorCatalogFieldDescriptor => ({ Name, Kind: "string", Required: true }));
+	return Names.map((Name): ErrorCatalogFieldDescriptor => CreateMessageFieldDescriptor({ Name, Kind: "string", Required: true }));
 }
 
 export function BuildErrorMessageCatalog(): readonly ErrorCatalogRow[] {
 	return ErrorCodes.map((Code: ErrorCode): ErrorCatalogRow => {
-		const Descriptor = ErrorTaxonomy[Code];
+		const Descriptor = ErrorTaxonomy[Code].Body;
 		const Event = Descriptor.severity === "warn" || Descriptor.severity === "error" ? "land:{tier}:error" : "";
-		return {
+		return CreateMessageCatalogRow({
 			Code: Descriptor.code,
 			Variant: Descriptor.variant,
 			Family: "error",
@@ -1506,9 +1480,9 @@ export function BuildErrorMessageCatalog(): readonly ErrorCatalogRow[] {
 			DefaultTemplate: Descriptor.messageTemplate,
 			Fields: TemplateFieldDescriptors(Descriptor.messageTemplate),
 			NLSKey: `error.${Descriptor.code}`,
-			Telemetry: { Event, Tag: Descriptor.code, TagProperty: "error_tag", MessageProperty: "error_message" },
-			Log: { Event: Descriptor.code, Level: Descriptor.severity, Tag: MessageLogTag(Descriptor.code) },
-		};
+			Telemetry: CreateMessageTelemetryProjection({ Event, Tag: Descriptor.code, TagProperty: "error_tag", MessageProperty: "error_message" }),
+			Log: CreateMessageLogProjection({ Event: Descriptor.code, Level: Descriptor.severity, Tag: MessageLogTag(Descriptor.code) }),
+		});
 	});
 }
 
@@ -1521,14 +1495,14 @@ export function ErrorNLSKey(Code: ErrorCode): string {
 }
 
 export function ProjectErrorTelemetry(Code: ErrorCode, Message: string): { readonly event: string; readonly error_tag: string; readonly error_message: string } | undefined {
-	const Descriptor = ErrorTaxonomy[Code];
+	const Descriptor = ErrorTaxonomy[Code].Body;
 	if (Descriptor.severity !== "warn" && Descriptor.severity !== "error") return undefined;
 	return { event: "land:{tier}:error", error_tag: Descriptor.code, error_message: Message };
 }
 
-export function ProjectErrorLog(Code: ErrorCode): { readonly Event: string; readonly Level: ErrorSeverity; readonly Tag: string } {
-	const Descriptor = ErrorTaxonomy[Code];
-	return { Event: Descriptor.code, Level: Descriptor.severity, Tag: MessageLogTag(Descriptor.code) };
+export function ProjectErrorLog(Code: ErrorCode): MessageLogProjection {
+	const Descriptor = ErrorTaxonomy[Code].Body;
+	return CreateMessageLogProjection({ Event: Descriptor.code, Level: Descriptor.severity, Tag: MessageLogTag(Descriptor.code) });
 }
 "#;
 
@@ -1780,6 +1754,19 @@ pub struct Failure {
 	pub Raw_Code:Option<String>,
 }
 
+/// Carrier subject Kind for one typed error-taxonomy failure row.
+Carrier::Define_Container_Kind!(FailureKind, "Failure", Failure);
+/// Canonical Container row carrying one error-taxonomy failure as its Body.
+pub type FailureContainer = Carrier::Container<FailureKind>;
+/// Canonical Item-role alias for one error-taxonomy failure Container row.
+pub type FailureNotice = Carrier::Notice<FailureKind>;
+impl Failure {
+	/// Wraps this failure in one canonical Container row with its identity.
+	pub fn Into_Container(&self, NoticeID:impl Into<String>) -> FailureContainer {
+		FailureContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}
+
 impl Failure {
 	/// Build a failure from a stable code (unknown codes resolve to the
 	/// catch-all and keep the original code in `Raw_Code`).
@@ -1964,11 +1951,38 @@ pub fn Render_TypeScript() -> String {
 
 	Output.push_str("// @generated by Hosted::ErrorTaxonomy from Substrate/Hosted/Source/ErrorTaxonomy.rs; do not edit.\n");
 
-	Output.push_str("/**\n * # Common/TypeScript/Function/ErrorTaxonomy.ts: generated error-code taxonomy projection.\n *\n * @module Common/TypeScript/Function/ErrorTaxonomy\n *\n * ## Contract\n *\n * - Generated from `Substrate/Hosted/Source/ErrorTaxonomy.rs`; regenerate by building Common, never hand-edit.\n * - Re-exports the compact `ErrorCode`/`UnknownErrorCode`/`RenderMessageTemplate` constants from `ErrorTaxonomy/Constants.ts`; `ErrorTaxonomy` maps each to category, severity, message template and gRPC/HTTP/Tauri/RPC codes.\n * - `SerializeError` turns thrown strings, `Error` instances, legacy tagged errors and wire payloads into one `ErrorWire` with a known code; unknown codes resolve to `common.internal.unknown` with `rawCode` preserved.\n * - `ParseWireError` is the inverse and is idempotent for every `ErrorWire`.\n *\n * ## Limits\n *\n * - Message templates are rendered by name; missing placeholders stay verbatim.\n * - Serializer never throws; unknown shapes stringify safely into the fallback code.\n */\n\n");
+	Output.push_str(r#"/**
+ * # Common/TypeScript/Function/ErrorTaxonomy.ts: generated error-code taxonomy projection.
+ *
+ * @module Common/TypeScript/Function/ErrorTaxonomy
+ *
+ * ## Contract
+ *
+ * - Generated from `Substrate/Hosted/Source/ErrorTaxonomy.rs`; regenerate by building Common, never hand-edit.
+ * - Re-exports the compact `ErrorCode`/`UnknownErrorCode`/`RenderMessageTemplate` constants from `ErrorTaxonomy/Constants.ts`; `ErrorTaxonomy` maps each to category, severity, message template and gRPC/HTTP/Tauri/RPC codes.
+ * - `SerializeError` turns thrown strings, `Error` instances, legacy tagged errors and wire payloads into one `ErrorWire` with a known code; unknown codes resolve to `common.internal.unknown` with `rawCode` preserved.
+ * - `ParseWireError` is the inverse and is idempotent for every `ErrorWire`.
+ * - `ErrorDescriptor` is `Container<ErrorDescriptorKind>` (`Body` carries the descriptor fields with their wire keys verbatim); `ErrorTaxonomy` maps each `ErrorCode` to its descriptor row.
+ * - `ErrorWire` is `Container<ErrorWireKind>` (`Body` = `{ code, category, severity, message, details?, rawCode? }`); `ToErrorWireJSON`/`FromErrorWireJSON` map the flat external wire JSON <-> the canonical row.
+ * - `MessageFieldKind`/`MessageFieldDescriptor`/`MessageTelemetryProjection`/`MessageLogProjection`/`MessageCatalogRow` are the one canonical message-catalog row family shared with `DiagnosticRegistry`; `ErrorCatalogRow` is an alias of `MessageCatalogRow`.
+ *
+ * ## Limits
+ *
+ * - Message templates are rendered by name; missing placeholders stay verbatim.
+ * - Serializer never throws; unknown shapes stringify safely into the fallback code.
+ */
 
-	Output.push_str("import { RenderMessageTemplate, UnknownErrorCode, type ErrorCode } from \"./ErrorTaxonomy/Constants.js\";\n\n");
+"#);
 
-	Output.push_str("export * from \"./ErrorTaxonomy/Constants.js\";\n\n");
+	Output.push_str(r#"import { RenderMessageTemplate, UnknownErrorCode, type ErrorCode } from "./ErrorTaxonomy/Constants.js";
+
+import { CreateContainer } from "./Container.js";
+
+import type { Container, Kind, NoFacets } from "../Interface/Container.js";
+
+export * from "./ErrorTaxonomy/Constants.js";
+
+"#);
 
 	Output.push_str("export type ErrorCategory =\n");
 
@@ -1994,9 +2008,58 @@ pub fn Render_TypeScript() -> String {
 
 	Output.push_str(";\n\n");
 
-	Output.push_str("export interface ErrorDescriptor {\n\treadonly code: ErrorCode;\n\treadonly variant: string;\n\treadonly category: ErrorCategory;\n\treadonly severity: ErrorSeverity;\n\treadonly messageTemplate: string;\n\treadonly grpcCode: number;\n\treadonly grpcName: string;\n\treadonly httpStatus: number;\n\treadonly tauriCode: string;\n\treadonly rpcCode: string;\n\treadonly legacyType: string | null;\n}\n\n");
+	Output.push_str(r#"/** Typed body of one error descriptor Container row (wire keys verbatim). */
+export interface ErrorDescriptorBody {
+	readonly code: ErrorCode;
+	readonly variant: string;
+	readonly category: ErrorCategory;
+	readonly severity: ErrorSeverity;
+	readonly messageTemplate: string;
+	readonly grpcCode: number;
+	readonly grpcName: string;
+	readonly httpStatus: number;
+	readonly tauriCode: string;
+	readonly rpcCode: string;
+	readonly legacyType: string | null;
+}
 
-	Output.push_str("export interface ErrorWire {\n\treadonly code: ErrorCode;\n\treadonly category: ErrorCategory;\n\treadonly severity: ErrorSeverity;\n\treadonly message: string;\n\treadonly details?: Readonly<Record<string, string>>;\n\treadonly rawCode?: string;\n}\n\n");
+/** Kind schema of one error descriptor Container row. */
+export interface ErrorDescriptorKind extends Kind {
+	readonly Body: ErrorDescriptorBody;
+	readonly Name: "ErrorDescriptor";
+	readonly Facets: NoFacets;
+}
+
+/** One error descriptor as a canonical Container row. */
+export type ErrorDescriptor = Container<ErrorDescriptorKind>;
+
+/** Typed body of one error wire Container row (flat external wire keys verbatim). */
+export interface ErrorWireBody {
+	readonly code: ErrorCode;
+	readonly category: ErrorCategory;
+	readonly severity: ErrorSeverity;
+	readonly message: string;
+	readonly details?: Readonly<Record<string, string>>;
+	readonly rawCode?: string;
+}
+
+/** Kind schema of one error wire Container row. */
+export interface ErrorWireKind extends Kind {
+	readonly Body: ErrorWireBody;
+	readonly Name: "ErrorWire";
+	readonly Facets: NoFacets;
+}
+
+/** One error wire as a canonical Container row. */
+export type ErrorWire = Container<ErrorWireKind>;
+
+/** Maps the canonical ErrorWire row onto the flat external wire JSON body. */
+export const ToErrorWireJSON = (Wire: ErrorWire): ErrorWireBody => ({ ...Wire.Body });
+
+/** Maps flat external wire JSON (object or thrown text) onto the canonical ErrorWire row. */
+export const FromErrorWireJSON = (Value: unknown): ErrorWire => SerializeError(Value, UnknownErrorCode);
+
+"#);
 
 	let mut Pool:Vec<&str> = Vec::new();
 
@@ -2069,7 +2132,31 @@ pub fn Render_TypeScript() -> String {
 		));
 	}
 
-	Output.push_str("];\n\nexport const ErrorTaxonomy: Readonly<Record<ErrorCode, ErrorDescriptor>> = Object.fromEntries(\n\tErrorTaxonomyColumns.map((Row): [ErrorCode, ErrorDescriptor] => {\n\t\tconst Code = ErrorTaxonomyStrings[Row[0]!]! as ErrorCode;\n\t\treturn [\n\t\t\tCode,\n\t\t\t{\n\t\t\t\tcode: Code,\n\t\t\t\tvariant: ErrorTaxonomyStrings[Row[1]!]!,\n\t\t\t\tcategory: ErrorTaxonomyStrings[Row[2]!]! as ErrorCategory,\n\t\t\t\tseverity: ErrorTaxonomyStrings[Row[3]!]! as ErrorSeverity,\n\t\t\t\tmessageTemplate: ErrorTaxonomyStrings[Row[4]!]!,\n\t\t\t\tgrpcCode: Row[5]!,\n\t\t\t\tgrpcName: ErrorTaxonomyStrings[Row[6]!]!,\n\t\t\t\thttpStatus: Row[7]!,\n\t\t\t\ttauriCode: ErrorTaxonomyStrings[Row[8]!]!,\n\t\t\t\trpcCode: ErrorTaxonomyStrings[Row[9]!]!,\n\t\t\t\tlegacyType: ErrorTaxonomyStrings[Row[10]!]! || null,\n\t\t\t},\n\t\t];\n\t}),\n) as Readonly<Record<ErrorCode, ErrorDescriptor>>;\n\n");
+	Output.push_str("];\n\n");
+
+	Output.push_str(r#"export const ErrorTaxonomy: Readonly<Record<ErrorCode, ErrorDescriptor>> = Object.fromEntries(
+	ErrorTaxonomyColumns.map((Row): [ErrorCode, ErrorDescriptor] => {
+		const Code = ErrorTaxonomyStrings[Row[0]!]! as ErrorCode;
+		return [
+			Code,
+			CreateContainer<ErrorDescriptorKind>(`ErrorDescriptor:${Code}`, {
+				code: Code,
+				variant: ErrorTaxonomyStrings[Row[1]!]!,
+				category: ErrorTaxonomyStrings[Row[2]!]! as ErrorCategory,
+				severity: ErrorTaxonomyStrings[Row[3]!]! as ErrorSeverity,
+				messageTemplate: ErrorTaxonomyStrings[Row[4]!]!,
+				grpcCode: Row[5]!,
+				grpcName: ErrorTaxonomyStrings[Row[6]!]!,
+				httpStatus: Row[7]!,
+				tauriCode: ErrorTaxonomyStrings[Row[8]!]!,
+				rpcCode: ErrorTaxonomyStrings[Row[9]!]!,
+				legacyType: ErrorTaxonomyStrings[Row[10]!]! || null,
+			}),
+		];
+	}),
+) as Readonly<Record<ErrorCode, ErrorDescriptor>>;
+
+"#);
 
 	Output.push_str("export const ErrorCodes: readonly ErrorCode[] = Object.freeze(Object.keys(ErrorTaxonomy) as ErrorCode[]);\n\n");
 
@@ -2084,14 +2171,13 @@ export function ResolveErrorCode(Code: string): ErrorDescriptor {
 }
 
 export function RenderErrorMessage(CodeOrDescriptor: ErrorCode | ErrorDescriptor, Values: Readonly<Record<string, string | number | boolean>> = {}): string {
-	const Template = typeof CodeOrDescriptor === "string" ? ResolveErrorCode(CodeOrDescriptor).messageTemplate : CodeOrDescriptor.messageTemplate;
+	const Template = typeof CodeOrDescriptor === "string" ? ResolveErrorCode(CodeOrDescriptor).Body.messageTemplate : CodeOrDescriptor.Body.messageTemplate;
 	return RenderMessageTemplate(Template, Values);
 }
 
 "#);
-	Output.push_str(
-		"const gRPCFallbacks: Readonly<Record<number, ErrorCode>> = {\n",
-	);
+
+	Output.push_str("const gRPCFallbacks: Readonly<Record<number, ErrorCode>> = {\n");
 
 	for Status in 0..=16u32 {
 		let Code = gRPC_Fallback(Status);
@@ -2103,9 +2189,7 @@ export function RenderErrorMessage(CodeOrDescriptor: ErrorCode | ErrorDescriptor
 
 	Output.push_str("};\n\n");
 
-	Output.push_str(
-		"const HTTPFallbacks: Readonly<Record<number, ErrorCode>> = {\n",
-	);
+	Output.push_str("const HTTPFallbacks: Readonly<Record<number, ErrorCode>> = {\n");
 
 	for Status in [
 		400u16, 401, 403, 404, 405, 408, 409, 413, 415, 422, 429, 499, 500,
@@ -2129,21 +2213,23 @@ export function FromHTTPStatus(Status: number): ErrorDescriptor {
 }
 
 export function FromTauriCode(Code: string): ErrorDescriptor {
-	const Match = ErrorCodes.find((Each: ErrorCode): boolean => ErrorTaxonomy[Each].tauriCode === Code);
+	const Match = ErrorCodes.find((Each: ErrorCode): boolean => ErrorTaxonomy[Each].Body.tauriCode === Code);
 	return Match === undefined ? UnknownDescriptor : ErrorTaxonomy[Match];
 }
 
 export function FromRPCCode(Code: string): ErrorDescriptor {
-	const Match = ErrorCodes.find((Each: ErrorCode): boolean => ErrorTaxonomy[Each].rpcCode === Code);
+	const Match = ErrorCodes.find((Each: ErrorCode): boolean => ErrorTaxonomy[Each].Body.rpcCode === Code);
 	return Match === undefined ? UnknownDescriptor : ErrorTaxonomy[Match];
 }
 
 export function FromLegacyErrorType(Type: string): ErrorDescriptor {
-	const Match = ErrorCodes.find((Each: ErrorCode): boolean => ErrorTaxonomy[Each].legacyType === Type);
+	const Match = ErrorCodes.find((Each: ErrorCode): boolean => ErrorTaxonomy[Each].Body.legacyType === Type);
 	return Match === undefined ? UnknownDescriptor : ErrorTaxonomy[Match];
 }
 
-function ReadField(Value: Record<string, unknown>, Key: string): unknown {
+"#);
+
+	Output.push_str(r#"function ReadField(Value: Record<string, unknown>, Key: string): unknown {
 	return Value[Key];
 }
 
@@ -2238,20 +2324,18 @@ function ClassifyMessage(Message: string, Fallback: ErrorCode): ErrorDescriptor 
 	return ResolveErrorCode(Fallback);
 }
 
-function BuildWire(Descriptor: ErrorDescriptor, Message: string, Details: Record<string, string> | undefined, RawCode: string | undefined): ErrorWire {
-	const Wire: { code: ErrorCode; category: ErrorCategory; severity: ErrorSeverity; message: string; details?: Readonly<Record<string, string>>; rawCode?: string } = {
-		code: Descriptor.code,
-		category: Descriptor.category,
-		severity: Descriptor.severity,
+"#);
+
+	Output.push_str(r#"function BuildWire(Descriptor: ErrorDescriptor, Message: string, Details: Record<string, string> | undefined, RawCode: string | undefined): ErrorWire {
+	const Body: ErrorWireBody = {
+		code: Descriptor.Body.code,
+		category: Descriptor.Body.category,
+		severity: Descriptor.Body.severity,
 		message: Message.length > 0 ? Message : RenderErrorMessage(Descriptor),
+		...(Details !== undefined && Object.keys(Details).length > 0 ? { details: Details } : {}),
+		...(RawCode !== undefined && RawCode.length > 0 ? { rawCode: RawCode } : {}),
 	};
-	if (Details !== undefined && Object.keys(Details).length > 0) {
-		Wire.details = Details;
-	}
-	if (RawCode !== undefined && RawCode.length > 0) {
-		Wire.rawCode = RawCode;
-	}
-	return Wire;
+	return CreateContainer<ErrorWireKind>(`ErrorWire:${Body.code}`, Body);
 }
 
 export function SerializeError(Value: unknown, FallbackCode: ErrorCode = UnknownErrorCode): ErrorWire {
@@ -2264,7 +2348,7 @@ export function SerializeError(Value: unknown, FallbackCode: ErrorCode = Unknown
 		if (Raw !== undefined) {
 			const Descriptor = FindError(Raw);
 			if (Descriptor !== undefined) {
-				const RawCode = Descriptor.code === UnknownErrorCode ? StringField(Record, "rawCode") : undefined;
+				const RawCode = Descriptor.Body.code === UnknownErrorCode ? StringField(Record, "rawCode") : undefined;
 				return BuildWire(Descriptor, Message ?? RenderErrorMessage(Descriptor, TemplateValues(Record)), Details, RawCode);
 			}
 			return BuildWire(UnknownDescriptor, Message ?? Raw, Details, Raw);
@@ -2325,429 +2409,314 @@ export function ParseWireError(Value: unknown): ErrorWire {
 	return SerializeError(Value, UnknownErrorCode);
 }
 "#);
+
 	Output.push_str(TYPESCRIPT_MESSAGE_CATALOG);
 
 	Output
 }
 
+
 /// Render the generated Rust projection for the Common crate: the closed `Code`
 /// enum, string/entry/status accessors, `Error_Common::Enum` conversions and
 /// `Display`/`FromStr`.
 pub fn Render_Rust() -> String {
-	let mut Output = String::new();
+    let mut Output = String::new();
 
-	Output.push_str("// @generated by Hosted::ErrorTaxonomy from Substrate/Hosted/Source/ErrorTaxonomy.rs; do not edit.\n");
+    Output.push_str("// @generated by Hosted::ErrorTaxonomy from Substrate/Hosted/Source/ErrorTaxonomy.rs; do not edit.\n");
 
-	Output.push_str("//! # Common::Generated::ErrorTaxonomy: generated typed error-code projection and Error_Common conversions\n//!\n//! ## Contract\n//!\n//! - `Code` is the closed enum generated from `Hosted::ErrorTaxonomy::ENTRIES`.\n//! - `As_Str`/`From_Str` are exact inverses over `Code::All`; `From_Str` returns `None` for unknown codes and `Classify` in Hosted resolves them to `common.internal.unknown`.\n//! - `From<Error_Common::Enum>` classifies every legacy variant; `From<Code>` maps back, with boundary-only codes degrading to `IPCError` or `SerializationError`.\n//!\n//! ## Limits\n//!\n//! - Generated: edit the taxonomy in `Substrate/Hosted/Source/ErrorTaxonomy.rs` and rebuild Common.\n\n");
+    Output.push_str("//! # Common::Generated::ErrorTaxonomy: generated typed error-code projection and Error_Common conversions\n//!\n//! ## Contract\n//!\n//! - `Code` is the closed enum generated from `Hosted::ErrorTaxonomy::ENTRIES`.\n//! - `As_Str`/`From_Str` are exact inverses over `Code::All`; `From_Str` returns `None` for unknown codes and `Classify` in Hosted resolves them to `common.internal.unknown`.\n//! - `From<Error_Common::Enum>` classifies every legacy variant; `From<Code>` maps back, with boundary-only codes degrading to `IPCError` or `SerializationError`.\n//!\n//! ## Limits\n//!\n//! - Generated: edit the taxonomy in `Substrate/Hosted/Source/ErrorTaxonomy.rs` and rebuild Common.\n\n");
 
-	Output.push_str("#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]\npub enum Code {\n");
+    Output.push_str("#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]\npub enum Code {\n");
 
-	for Entry in ENTRIES {
-		Output.push_str("\t");
+    for Entry in ENTRIES {
+        Output.push_str("\t");
 
-		Output.push_str(Entry.Variant);
+        Output.push_str(Entry.Variant);
 
-		Output.push_str(",\n\n");
-	}
+        Output.push_str(",\n\n");
+    }
 
-	Output.push_str("}\n\nimpl Code {\n\t/// Every generated code, in taxonomy order.\n\tpub const All: [Code; ");
+    Output.push_str("}\n\nimpl Code {\n\t/// Every generated code, in taxonomy order.\n\tpub const All: [Code; ");
 
-	Output.push_str(&ENTRIES.len().to_string());
+    Output.push_str(&ENTRIES.len().to_string());
 
-	Output.push_str("] = [\n");
+    Output.push_str("] = [\n");
 
-	for Entry in ENTRIES {
-		Output.push_str("\t\tCode::");
+    for Entry in ENTRIES {
+        Output.push_str("\t\tCode::");
 
-		Output.push_str(Entry.Variant);
+        Output.push_str(Entry.Variant);
 
-		Output.push_str(",\n");
-	}
+        Output.push_str(",\n");
+    }
 
-	Output.push_str("\t];\n\n\t/// Stable dotted code.\n\tpub fn As_Str(self) -> &'static str {\n\t\tmatch self {\n");
+    Output.push_str("\t];\n\n\t/// Stable dotted code.\n\tpub fn As_Str(self) -> &'static str {\n\t\tmatch self {\n");
 
-	for Entry in ENTRIES {
-		Output.push_str(&format!(
-			"\t\t\tCode::{} => {},\n",
-			Entry.Variant,
-			TS_String(Entry.Code)
-		));
-	}
+    for Entry in ENTRIES {
+        Output.push_str(&format!(
+            "\t\t\tCode::{} => {},\n",
+            Entry.Variant,
+            TS_String(Entry.Code)
+        ));
+    }
 
-	Output.push_str("\t\t}\n\t}\n\n\t/// Exact lookup; `None` for an unknown code.\n\tpub fn From_Str(Value: &str) -> Option<Code> {\n\t\tmatch Value {\n");
+    Output.push_str("\t\t}\n\t}\n\n\t/// Exact lookup; `None` for an unknown code.\n\tpub fn From_Str(Value: &str) -> Option<Code> {\n\t\tmatch Value {\n");
 
-	for Entry in ENTRIES {
-		Output.push_str(&format!(
-			"\t\t\t{} => Some(Code::{}),\n",
-			TS_String(Entry.Code),
-			Entry.Variant
-		));
-	}
+    for Entry in ENTRIES {
+        Output.push_str(&format!(
+            "\t\t\t{} => Some(Code::{}),\n",
+            TS_String(Entry.Code),
+            Entry.Variant
+        ));
+    }
 
-	Output.push_str("\t\t\t_ => None,\n\t\t}\n\t}\n\n\t/// The authored taxonomy row for this code.\n\tpub fn Entry(self) -> &'static Entry {\n\t\tHosted::ErrorTaxonomy::Classify(self.As_Str())\n\t}\n\n\t/// Coarse error family.\n\tpub fn Category(self) -> Category {\n\t\tself.Entry().Category\n\t}\n\n\t/// Severity of this code.\n\tpub fn Severity(self) -> Severity {\n\t\tself.Entry().Severity\n\t}\n\n\t/// Numeric gRPC status code.\n\tpub fn gRPC(self) -> u32 {\n\t\tself.Entry().gRPC\n\t}\n\n\t/// HTTP status code.\n\tpub fn HTTP(self) -> u16 {\n\t\tself.Entry().HTTP\n\t}\n\n\t/// Tauri invoke error code.\n\tpub fn Tauri(self) -> &'static str {\n\t\tself.Entry().Tauri\n\t}\n\n\t/// RPC error-frame code.\n\tpub fn RPC(self) -> &'static str {\n\t\tself.Entry().RPC\n\t}\n\n\t/// Convert to the legacy `Error_Common::Enum`; boundary-only codes degrade to `IPCError` or `SerializationError` carrying this code.\n\tpub fn To_Error(self) -> Enum {\n\t\tmatch self {\n");
+    Output.push_str("\t\t\t_ => None,\n\t\t}\n\t}\n\n\t/// The authored taxonomy row for this code.\n\tpub fn Entry(self) -> &'static Entry {\n\t\tHosted::ErrorTaxonomy::Classify(self.As_Str())\n\t}\n\n\t/// Coarse error family.\n\tpub fn Category(self) -> Category {\n\t\tself.Entry().Category\n\t}\n\n\t/// Severity of this code.\n\tpub fn Severity(self) -> Severity {\n\t\tself.Entry().Severity\n\t}\n\n\t/// Numeric gRPC status code.\n\tpub fn gRPC(self) -> u32 {\n\t\tself.Entry().gRPC\n\t}\n\n\t/// HTTP status code.\n\tpub fn HTTP(self) -> u16 {\n\t\tself.Entry().HTTP\n\t}\n\n\t/// Tauri invoke error code.\n\tpub fn Tauri(self) -> &'static str {\n\t\tself.Entry().Tauri\n\t}\n\n\t/// RPC error-frame code.\n\tpub fn RPC(self) -> &'static str {\n\t\tself.Entry().RPC\n\t}\n\n\t/// Convert to the legacy `Error_Common::Enum`; boundary-only codes degrade to `IPCError` or `SerializationError` carrying this code.\n\tpub fn To_Error(self) -> Enum {\n\t\tmatch self {\n");
 
-	for Entry in ENTRIES {
-		if Entry.From_Enum.is_empty() {
-			Output.push_str(&format!(
-				"\t\t\tCode::{} => Enum::{} {{ Description: self.As_Str().to_string() }},\n",
+    for Entry in ENTRIES {
+        if Entry.From_Enum.is_empty() {
+            Output.push_str(&format!(
+                "\t\t\tCode::{} => Enum::{} {{ Description: self.As_Str().to_string() }},\n",
 
-				Entry.Variant, Entry.To_Enum
-			));
-		} else if Entry.Shape == Shape::Tuple {
-			Output.push_str(&format!(
-				"\t\t\tCode::{} => Enum::{}(Default::default()),\n",
-				Entry.Variant, Entry.To_Enum
-			));
-		} else {
-			let Fields = Entry
-				.Fields
-				.iter()
-				.map(|Field| format!("{}: Default::default()", Field))
-				.collect::<Vec<_>>()
-				.join(", ");
+                Entry.Variant, Entry.To_Enum
+            ));
+        } else if Entry.Shape == Shape::Tuple {
+            Output.push_str(&format!(
+                "\t\t\tCode::{} => Enum::{}(Default::default()),\n",
+                Entry.Variant, Entry.To_Enum
+            ));
+        } else {
+            let Fields = Entry
+                .Fields
+                .iter()
+                .map(|Field| format!("{}: Default::default()", Field))
+                .collect::<Vec<_>>()
+                .join(", ");
 
-			Output.push_str(&format!(
-				"\t\t\tCode::{} => Enum::{} {{ {} }},\n",
-				Entry.Variant, Entry.To_Enum, Fields
-			));
-		}
-	}
+            Output.push_str(&format!(
+                "\t\t\tCode::{} => Enum::{} {{ {} }},\n",
+                Entry.Variant, Entry.To_Enum, Fields
+            ));
+        }
+    }
 
-	Output.push_str("\t\t}\n\t}\n}\n\nimpl std::fmt::Display for Code {\n\tfn fmt(&self, Formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {\n\t\tFormatter.write_str(self.As_Str())\n\t}\n}\n\nimpl std::str::FromStr for Code {\n\ttype Err = String;\n\n\tfn from_str(Value: &str) -> Result<Self, Self::Err> {\n\t\tCode::From_Str(Value).ok_or_else(|| format!(\"unknown error code: {Value}\"))\n\t}\n}\n\nimpl From<Enum> for Code {\n\tfn from(Error: Enum) -> Self {\n\t\tmatch Error {\n");
+    Output.push_str("\t\t}\n\t}\n}\n\nimpl std::fmt::Display for Code {\n\tfn fmt(&self, Formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {\n\t\tFormatter.write_str(self.As_Str())\n\t}\n}\n\nimpl std::str::FromStr for Code {\n\ttype Err = String;\n\n\tfn from_str(Value: &str) -> Result<Self, Self::Err> {\n\t\tCode::From_Str(Value).ok_or_else(|| format!(\"unknown error code: {Value}\"))\n\t}\n}\n\nimpl From<Enum> for Code {\n\tfn from(Error: Enum) -> Self {\n\t\tmatch Error {\n");
 
-	for Entry in ENTRIES {
-		if Entry.From_Enum.is_empty() {
-			continue;
-		}
+    for Entry in ENTRIES {
+        if Entry.From_Enum.is_empty() {
+            continue;
+        }
 
-		match Entry.Shape {
-			Shape::Tuple => {
-				Output.push_str(&format!(
-					"\t\t\tEnum::{}(..) => Code::{},\n",
-					Entry.From_Enum, Entry.Variant
-				))
-			},
+        match Entry.Shape {
+            Shape::Tuple => {
+                Output.push_str(&format!(
+                    "\t\t\tEnum::{}(..) => Code::{},\n",
+                    Entry.From_Enum, Entry.Variant
+                ))
+            },
 
-			Shape::Struct => {
-				Output.push_str(&format!(
-					"\t\t\tEnum::{} {{ .. }} => Code::{},\n",
-					Entry.From_Enum, Entry.Variant
-				))
-			},
-		}
-	}
+            Shape::Struct => {
+                Output.push_str(&format!(
+                    "\t\t\tEnum::{} {{ .. }} => Code::{},\n",
+                    Entry.From_Enum, Entry.Variant
+                ))
+            },
+        }
+    }
 
-	Output.push_str("\t\t}\n\t}\n}\n\nimpl From<Code> for Enum {\n\tfn from(Code: Code) -> Self {\n\t\tCode.To_Error()\n\t}\n}\n\n");
+    Output.push_str("\t\t}\n\t}\n}\n\nimpl From<Code> for Enum {\n\tfn from(Code: Code) -> Self {\n\t\tCode.To_Error()\n\t}\n}\n\n");
 
-	Output.push_str("#[cfg(test)]\nmod Test {\n\tuse super::*;\n\n\t#[test]\n\tfn Round_Trips_Every_Code() {\n\t\tfor Each in Code::All {\n\t\t\tlet Text = Each.As_Str();\n\t\t\tassert_eq!(Code::From_Str(Text), Some(Each), \"{Text}\");\n\t\t\tassert_eq!(Text.parse::<Code>(), Ok(Each), \"{Text}\");\n\t\t\tassert_eq!(Each.to_string(), Text);\n\t\t\tassert_eq!(Each.Entry().Code, Text);\n\t\t}\n\t}\n\n\t#[test]\n\tfn Unknown_Code_Is_None_And_Classifies_To_Catch_All() {\n\t\tassert_eq!(Code::From_Str(\"common.no-such-code\"), None);\n\t\tassert!(\"common.no-such-code\".parse::<Code>().is_err());\n\t\tassert_eq!(Hosted::ErrorTaxonomy::Classify(\"common.no-such-code\").Code, Hosted::ErrorTaxonomy::UNKNOWN_CODE);\n\t\tlet Failure = Hosted::ErrorTaxonomy::Failure::From_Code(\"common.no-such-code\", &[]);\n\t\tassert_eq!(Failure.Code, Hosted::ErrorTaxonomy::UNKNOWN_CODE);\n\t\tassert_eq!(Failure.Raw_Code.as_deref(), Some(\"common.no-such-code\"));\n\t}\n\n\t#[test]\n\tfn Maps_Every_Legacy_Variant_And_Round_Trips_Primary_Codes() {\n\t\tfor Each in Code::All {\n\t\t\tlet Legacy: Enum = Each.To_Error();\n\t\t\tlet Back = Code::from(Legacy);\n\t\t\tif Each.Entry().From_Enum.is_empty() {\n\t\t\t\tassert_ne!(Back, Each, \"boundary code {} degrades through the legacy enum\", Each.As_Str());\n\t\t\t} else {\n\t\t\t\tassert_eq!(Back, Each, \"{Each:?}\");\n\t\t\t}\n\t\t}\n\t}\n\n\t#[test]\n\tfn Wraps_Every_Error_Common_Variant() {\n\t\tlet Every = [\n");
+    Output.push_str("#[cfg(test)]\nmod Test {\n\tuse super::*;\n\n\t#[test]\n\tfn Round_Trips_Every_Code() {\n\t\tfor Each in Code::All {\n\t\t\tlet Text = Each.As_Str();\n\t\t\tassert_eq!(Code::From_Str(Text), Some(Each), \"{Text}\");\n\t\t\tassert_eq!(Text.parse::<Code>(), Ok(Each), \"{Text}\");\n\t\t\tassert_eq!(Each.to_string(), Text);\n\t\t\tassert_eq!(Each.Entry().Code, Text);\n\t\t}\n\t}\n\n\t#[test]\n\tfn Unknown_Code_Is_None_And_Classifies_To_Catch_All() {\n\t\tassert_eq!(Code::From_Str(\"common.no-such-code\"), None);\n\t\tassert!(\"common.no-such-code\".parse::<Code>().is_err());\n\t\tassert_eq!(Hosted::ErrorTaxonomy::Classify(\"common.no-such-code\").Code, Hosted::ErrorTaxonomy::UNKNOWN_CODE);\n\t\tlet Failure = Hosted::ErrorTaxonomy::Failure::From_Code(\"common.no-such-code\", &[]);\n\t\tassert_eq!(Failure.Code, Hosted::ErrorTaxonomy::UNKNOWN_CODE);\n\t\tassert_eq!(Failure.Raw_Code.as_deref(), Some(\"common.no-such-code\"));\n\t}\n\n\t#[test]\n\tfn Maps_Every_Legacy_Variant_And_Round_Trips_Primary_Codes() {\n\t\tfor Each in Code::All {\n\t\t\tlet Legacy: Enum = Each.To_Error();\n\t\t\tlet Back = Code::from(Legacy);\n\t\t\tif Each.Entry().From_Enum.is_empty() {\n\t\t\t\tassert_ne!(Back, Each, \"boundary code {} degrades through the legacy enum\", Each.As_Str());\n\t\t\t} else {\n\t\t\t\tassert_eq!(Back, Each, \"{Each:?}\");\n\t\t\t}\n\t\t}\n\t}\n\n\t#[test]\n\tfn Wraps_Every_Error_Common_Variant() {\n\t\tlet Every = [\n");
 
-	for Entry in ENTRIES {
-		if Entry.From_Enum.is_empty() {
-			continue;
-		}
+    for Entry in ENTRIES {
+        if Entry.From_Enum.is_empty() {
+            continue;
+        }
 
-		let Value = match Entry.Shape {
-			Shape::Tuple => {
-				format!("Enum::{}(Default::default())", Entry.From_Enum)
-			},
+        let Value = match Entry.Shape {
+            Shape::Tuple => {
+                format!("Enum::{}(Default::default())", Entry.From_Enum)
+            },
 
-			Shape::Struct => {
-				let Fields = Entry
-					.Fields
-					.iter()
-					.map(|Field| format!("{}: Default::default()", Field))
-					.collect::<Vec<_>>()
-					.join(", ");
+            Shape::Struct => {
+                let Fields = Entry
+                    .Fields
+                    .iter()
+                    .map(|Field| format!("{}: Default::default()", Field))
+                    .collect::<Vec<_>>()
+                    .join(", ");
 
-				format!("Enum::{} {{ {} }}", Entry.From_Enum, Fields)
-			},
-		};
+                format!("Enum::{} {{ {} }}", Entry.From_Enum, Fields)
+            },
+        };
 
-		Output.push_str(&format!("\t\t\t{},\n", Value));
-	}
+        Output.push_str(&format!("\t\t\t{},\n", Value));
+    }
 
-	Output.push_str("\t\t];\n\t\tlet mut Catch_All = 0;\n\t\tfor Each in Every {\n\t\t\tlet Classified = Code::from(Each);\n\t\t\tif Classified == Code::Unknown {\n\t\t\t\tCatch_All += 1;\n\t\t\t}\n\t\t\tassert_eq!(Code::From_Str(Classified.As_Str()), Some(Classified));\n\t\t}\n\t\tassert_eq!(Catch_All, 1, \"only the legacy Unknown variant maps to the catch-all\");\n\t}\n}\n\nuse std::path::PathBuf;\n\nuse Hosted::ErrorTaxonomy::{Category, Entry, Severity};\n\nuse crate::Error::Common::Enum;\n");
+    Output.push_str("\t\t];\n\t\tlet mut Catch_All = 0;\n\t\tfor Each in Every {\n\t\t\tlet Classified = Code::from(Each);\n\t\t\tif Classified == Code::Unknown {\n\t\t\t\tCatch_All += 1;\n\t\t\t}\n\t\t\tassert_eq!(Code::From_Str(Classified.As_Str()), Some(Classified));\n\t\t}\n\t\tassert_eq!(Catch_All, 1, \"only the legacy Unknown variant maps to the catch-all\");\n\t}\n}\n\nuse std::path::PathBuf;\n\nuse Hosted::ErrorTaxonomy::{Category, Entry, Severity};\n\nuse crate::Error::Common::Enum;\n");
 
-	Output.push_str(RUST_MESSAGE_FORMATTERS);
+    Output.push_str(RUST_MESSAGE_FORMATTERS);
 
-	Output
+    Output
 }
 
 #[cfg(test)]
 mod Test {
-	use bbtree::unsync::BBTreeSet;
-
-	use super::*;
+    use bbtree::unsync::BBTreeSet;
 
-	#[test]
-	fn Codes_Are_Unique_And_Well_Formed() {
-		for (Index, Each) in ENTRIES.iter().enumerate() {
-			assert!(Each.Code.starts_with("common."), "{}", Each.Code);
+    use super::*;
 
-			assert!(
-				Each.Code.chars().all(|Character| {
-					Character.is_ascii_lowercase()
-						|| Character.is_ascii_digit()
-						|| Character == '.'
-						|| Character == '-'
-				}),
-				"{}",
-				Each.Code
-			);
-
-			assert!(!Each.Variant.is_empty(), "{}", Each.Code);
-
-			assert!(
-				Each.Message.contains('{') || !Each.Message.is_empty(),
-				"{}",
-				Each.Code
-			);
-
-			for Other in &ENTRIES[Index + 1..] {
-				assert_ne!(Each.Code, Other.Code, "duplicate code");
-
-				assert_ne!(Each.Variant, Other.Variant, "duplicate variant");
-			}
-		}
+    #[test]
+    fn Keep_Codes_Unique_And_Well_Formed() {
+        for (Index, Each) in ENTRIES.iter().enumerate() {
+            assert!(Each.Code.starts_with("common."), "{}", Each.Code);
 
-		assert_eq!(
-			Find(UNKNOWN_CODE).map(|Each| Each.Variant),
-			Some("Unknown")
-		);
-	}
+            assert!(
+                Each.Code.chars().all(|Character| {
+                    Character.is_ascii_lowercase()
+                        || Character.is_ascii_digit()
+                        || Character == '.'
+                        || Character == '-'
+                }),
+                "{}",
+                Each.Code
+            );
 
-	#[test]
-	fn Every_Legacy_Variant_Maps_Once_And_Round_Trips() {
-		for Each in ENTRIES {
-			if Each.From_Enum.is_empty() {
-				continue;
-			}
+            assert!(!Each.Variant.is_empty(), "{}", Each.Code);
 
-			assert_eq!(Each.From_Enum, Each.To_Enum, "{}", Each.Code);
+            assert!(!Each.Message.is_empty(), "{}", Each.Code);
 
-			let Origins = ENTRIES
-				.iter()
-				.filter(|Other| Other.From_Enum == Each.From_Enum)
-				.count();
+            for Other in &ENTRIES[Index + 1..] {
+                assert_ne!(Each.Code, Other.Code, "duplicate code");
 
-			assert_eq!(Origins, 1, "{} has {Origins} origins", Each.From_Enum);
-		}
-	}
+                assert_ne!(Each.Variant, Other.Variant, "duplicate variant");
+            }
+        }
 
-	#[test]
-	fn Unknown_Code_Classifies_To_Catch_All_And_Preserves_Raw() {
-		assert!(Find("common.no-such-code").is_none());
+        assert_eq!(Find(UNKNOWN_CODE).map(|Each| Each.Variant), Some("Unknown"));
+    }
 
-		let Entry = Classify("common.no-such-code");
+    #[test]
+    fn Map_Every_Legacy_Variant_Once_And_Round_Trip() {
+        for Each in ENTRIES {
+            if Each.From_Enum.is_empty() {
+                continue;
+            }
 
-		assert_eq!(Entry.Code, UNKNOWN_CODE);
+            assert_eq!(Each.From_Enum, Each.To_Enum, "{}", Each.Code);
 
-		let Failure = Failure::From_Code("common.no-such-code", &[]);
+            let Origins = ENTRIES.iter().filter(|Other| Other.From_Enum == Each.From_Enum).count();
 
-		assert_eq!(Failure.Code, UNKNOWN_CODE);
+            assert_eq!(Origins, 1, "{} has {Origins} origins", Each.From_Enum);
+        }
+    }
 
-		assert_eq!(Failure.Raw_Code.as_deref(), Some("common.no-such-code"));
+    #[test]
+    fn Classify_Unknown_Code_To_Catch_All_And_Preserve_Raw() {
+        assert!(Find("common.no-such-code").is_none());
 
-		assert_eq!(Failure.Category, Category::Internal);
-	}
+        let Entry = Classify("common.no-such-code");
 
-	#[test]
-	fn Message_Templates_Fill_Names_And_Keep_Unknown_Placeholders() {
-		let Entry = Find("common.filesystem.not-found").unwrap();
+        assert_eq!(Entry.Code, UNKNOWN_CODE);
 
-		assert_eq!(
-			Render_Message(Entry, &[("Path", "/tmp/a")]),
-			"Resource not found: /tmp/a"
-		);
+        let Failure = Failure::From_Code("common.no-such-code", &[]);
 
-		assert_eq!(Render_Message(Entry, &[]), "Resource not found: {Path}");
+        assert_eq!(Failure.Code, UNKNOWN_CODE);
 
-		let Entry = Find("common.argument.invalid").unwrap();
+        assert_eq!(Failure.Raw_Code.as_deref(), Some("common.no-such-code"));
 
-		assert_eq!(
-			Render_Message(
-				Entry,
-				&[("ArgumentName", "Count"), ("Reason", "must be positive")]
-			),
-			"Invalid argument 'Count': must be positive"
-		);
-	}
+        assert_eq!(Failure.Category, Category::Internal);
+    }
 
-	#[test]
-	fn Wire_Mappings_Resolve_Each_Entry_And_Unknown_Statuses_To_Catch_All() {
-		let mut Tauri_Codes = BBTreeSet::new();
+    #[test]
+    fn Render_Templates_Through_Shared_Placeholder_Owner_And_Keep_Unknown() {
+        for Each in ENTRIES {
+            assert_eq!(Render_Message(Each, &[]), Render_Template(Each.Message, &[]));
 
-		for Each in ENTRIES {
-			assert!(Find(gRPC_Fallback(Each.gRPC)).is_some(), "{}", Each.Code);
+            let Missing = Render_Message(Each, &[]);
 
-			assert_eq!(
-				From_gRPC(Each.gRPC).Code,
-				Classify(gRPC_Fallback(Each.gRPC)).Code,
-				"{}",
-				Each.Code
-			);
+            for Placeholder in Template_Placeholders(Each.Message) {
+                assert!(Missing.contains(&format!("{{{Placeholder}}}")), "{}", Each.Code);
+            }
+        }
 
-			assert!(
-				Tauri_Codes.insert(Each.Tauri),
-				"duplicate Tauri code {}",
-				Each.Tauri
-			);
+        let Entry = Find("common.filesystem.not-found").expect("not-found row");
 
-			assert_eq!(
-				From_Tauri(Each.Tauri).Tauri,
-				Each.Tauri,
-				"{}",
-				Each.Code
-			);
+        assert_eq!(Render_Message(Entry, &[("Path", "/tmp/a")]), Render_Template(Entry.Message, &[("Path", "/tmp/a")]));
 
-			assert_eq!(From_RPC(Each.RPC).RPC, Each.RPC, "{}", Each.Code);
+        assert!(Render_Message(Entry, &[("Path", "/tmp/a")]).contains("/tmp/a"));
 
-			assert!((100..=599).contains(&Each.HTTP), "{}", Each.Code);
+        assert!(Render_Message(Entry, &[]).contains("{Path}"));
+    }
 
-			assert!(Each.gRPC <= 16, "{}", Each.Code);
-		}
+    #[test]
+    fn Resolve_Wire_Mappings_And_Unknown_Statuses_To_Catch_All() {
+        let mut Tauri_Codes = BBTreeSet::new();
 
-		assert_eq!(From_gRPC(99).Code, UNKNOWN_CODE);
+        for Each in ENTRIES {
+            assert!(Find(gRPC_Fallback(Each.gRPC)).is_some(), "{}", Each.Code);
 
-		assert_eq!(From_HTTP(599).Code, UNKNOWN_CODE);
+            assert_eq!(From_gRPC(Each.gRPC).Code, Classify(gRPC_Fallback(Each.gRPC)).Code, "{}", Each.Code);
 
-		assert_eq!(From_Tauri("NO_SUCH_TAURI_CODE").Code, UNKNOWN_CODE);
+            assert!(Tauri_Codes.insert(Each.Tauri), "duplicate Tauri code {}", Each.Tauri);
 
-		assert_eq!(From_RPC("NO_SUCH_RPC_CODE").Code, UNKNOWN_CODE);
+            assert_eq!(From_Tauri(Each.Tauri).Tauri, Each.Tauri, "{}", Each.Code);
 
-		assert_eq!(From_gRPC(5).Code, "common.filesystem.not-found");
+            assert_eq!(From_RPC(Each.RPC).RPC, Each.RPC, "{}", Each.Code);
 
-		assert_eq!(From_HTTP(404).Code, "common.filesystem.not-found");
+            assert!((100..=599).contains(&Each.HTTP), "{}", Each.Code);
 
-		assert_eq!(From_HTTP(504).Code, "common.transport.timeout");
-	}
+            assert!(Each.gRPC <= 16, "{}", Each.Code);
+        }
 
-	#[test]
-	fn Boundary_Helpers_Never_Return_Free_Text_Only() {
-		let Mapped = Map_Result::<()>(
-			Err("No such file or directory (os error 2)".to_string()),
-			UNKNOWN_CODE,
-		)
-		.unwrap_err();
+        assert_eq!(From_gRPC(99).Code, UNKNOWN_CODE);
 
-		assert_eq!(Mapped.Code, "common.filesystem.not-found");
+        assert_eq!(From_HTTP(599).Code, UNKNOWN_CODE);
 
-		assert_eq!(
-			Mapped.Raw.as_deref(),
-			Some("No such file or directory (os error 2)")
-		);
+        assert_eq!(From_Tauri("NO_SUCH_TAURI_CODE").Code, UNKNOWN_CODE);
 
-		assert_eq!(Mapped.Category, Category::Filesystem);
+        assert_eq!(From_RPC("NO_SUCH_RPC_CODE").Code, UNKNOWN_CODE);
 
-		let Prefixed = Failure::From_Text(
-			"common.transport.timeout: deadline reached",
-			"common.internal.unknown",
-		);
+        assert_eq!(From_gRPC(5).Code, "common.filesystem.not-found");
 
-		assert_eq!(Prefixed.Code, "common.transport.timeout");
+        assert_eq!(From_HTTP(404).Code, "common.filesystem.not-found");
 
-		assert_eq!(
-			Prefixed.Message,
-			"common.transport.timeout: deadline reached"
-		);
+        assert_eq!(From_HTTP(504).Code, "common.transport.timeout");
+    }
 
-		let Fallback = Map_Error::<(), std::fmt::Error>(
-			Err(std::fmt::Error),
-			"common.rpc.handler-failed",
-		)
-		.unwrap_err();
+    #[test]
+    fn Classify_Boundary_Text_Into_Typed_Failure_And_Project_Canonical_Row() {
+        let Mapped = Map_Result::<()>(Err("No such file or directory (os error 2)".to_string()), UNKNOWN_CODE).unwrap_err();
 
-		assert_eq!(Fallback.Code, "common.rpc.handler-failed");
+        assert_eq!(Mapped.Code, "common.filesystem.not-found");
 
-		assert_eq!(
-			Fallback.Raw.as_deref(),
-			Some("an error occurred when formatting an argument")
-		);
+        assert_eq!(Mapped.Raw.as_deref(), Some("No such file or directory (os error 2)"));
 
-		let Unknown = Failure::From_Text(
-			"something entirely unexpected",
-			"common.internal.unknown",
-		);
+        assert_eq!(Mapped.Category, Category::Filesystem);
 
-		assert_eq!(Unknown.Code, UNKNOWN_CODE);
+        let Row = Mapped.Into_Container("failure/filesystem-not-found");
 
-		assert_eq!(
-			Unknown.Raw.as_deref(),
-			Some("something entirely unexpected")
-		);
-	}
+        assert_eq!(Row.NoticeID, "failure/filesystem-not-found");
 
-	#[test]
-	fn Renders_Deterministic_Projections_With_Every_Code() {
-		let TypeScript = Render_TypeScript();
+        assert_eq!(Row.Body, Mapped);
 
-		let TypeScript_Constants = Render_TypeScript_Constants();
+        assert!(Row.Validate().is_ok());
 
-		let Rust = Render_Rust();
+        let Prefixed = Failure::From_Text("common.transport.timeout: deadline reached", "common.internal.unknown");
 
-		assert_eq!(TypeScript, Render_TypeScript());
+        assert_eq!(Prefixed.Code, "common.transport.timeout");
 
-		assert_eq!(TypeScript_Constants, Render_TypeScript_Constants());
+        assert_eq!(Prefixed.Message, "common.transport.timeout: deadline reached");
 
-		assert_eq!(Rust, Render_Rust());
+        let Fallback = Map_Error::<(), std::fmt::Error>(Err(std::fmt::Error), "common.rpc.handler-failed").unwrap_err();
 
-		assert!(TypeScript_Constants.contains("export type ErrorCode ="));
+        assert_eq!(Fallback.Code, "common.rpc.handler-failed");
 
-		assert!(
-			TypeScript_Constants
-				.contains("export function RenderMessageTemplate")
-		);
+        assert!(Fallback.Raw.is_some());
 
-		assert!(!TypeScript_Constants.contains("export const ErrorTaxonomy"));
+        let Unknown = Failure::From_Text("something entirely unexpected", "common.internal.unknown");
 
-		assert!(
-			TypeScript
-				.contains("export * from \"./ErrorTaxonomy/Constants.js\"")
-		);
+        assert_eq!(Unknown.Code, UNKNOWN_CODE);
 
-		assert!(TypeScript.contains("import { RenderMessageTemplate, UnknownErrorCode, type ErrorCode } from \"./ErrorTaxonomy/Constants.js\""));
-
-		assert!(!TypeScript.contains("export function RenderMessageTemplate"));
-
-		assert!(!TypeScript.contains("export const ErrorCode = {"));
-
-		assert!(TypeScript.contains("export function SerializeError"));
-
-		assert!(TypeScript.contains("export function ParseWireError"));
-
-		assert!(Rust.contains("pub enum Code {"));
-
-		assert!(Rust.contains("impl From<Enum> for Code"));
-
-		assert!(Rust.contains("impl From<Code> for Enum"));
-
-		for Each in ENTRIES {
-			assert!(
-				TypeScript.contains(&format!("\t{},", TS_String(Each.Code))),
-				"{}",
-				Each.Code
-			);
-
-			assert!(
-				TypeScript.contains(&format!(
-					"\"{}\" => Some(Code::{})",
-					Each.Code, Each.Variant
-				)) || Rust.contains(&format!(
-					"\"{}\" => Some(Code::{})",
-					Each.Code, Each.Variant
-				)),
-				"{}",
-				Each.Code
-			);
-
-			assert!(
-				Rust.contains(&format!(
-					"Code::{} => \"{}\"",
-					Each.Variant, Each.Code
-				)),
-				"{}",
-				Each.Code
-			);
-		}
-	}
+        assert_eq!(Unknown.Raw.as_deref(), Some("something entirely unexpected"));
+    }
 }

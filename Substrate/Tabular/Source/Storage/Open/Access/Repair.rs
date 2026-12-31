@@ -83,7 +83,7 @@ use std::path::Path;
 use redb::{Builder, ConcurrencyMode};
 
 use crate::Storage::Open::{
-	Access::Write_Db::Struct as Write_Db,
+	Access::Write_Db::AccessWrite_Db as Write_Db,
 	Lock::{
 		Canonical::Fn as Canonical,
 		Lock_Attempts::Const as Lock_Attempts,

@@ -12,6 +12,6 @@ fn Fn() {
 }
 
 use crate::Graph::{
-	Structure::Connection::Struct as Connection,
-	Vocabulary::{Edge::Enum as Edge, Node::Enum as Node},
+	Structure::Connection::StructureConnection as Connection,
+	Vocabulary::{Edge::VocabularyEdge as Edge, Node::VocabularyNode as Node},
 };

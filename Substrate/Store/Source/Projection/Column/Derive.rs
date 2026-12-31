@@ -5,9 +5,9 @@
 /// Only types whose `Name` is a family table are derived (the typed rows the
 /// store actually holds), so the column set stays bounded to real tables.
 pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-	let Families:Vec<&str> = crate::Foundation::Family::All::Fn()
+	let Families:Vec<String> = crate::Foundation::Family::All::Fn()
 		.iter()
-		.map(|Each| Each.Name)
+		.map(|Each| Each.Name())
 		.collect();
 
 	let mut Out:Vec<Type> = Vec::new();
@@ -20,7 +20,7 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 			continue;
 		}
 
-		if !Families.iter().any(|Each| *Each == Schema.Name.as_str()) {
+		if !Families.iter().any(|Each| Each == &Schema.Name) {
 			continue;
 		}
 

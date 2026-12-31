@@ -21,12 +21,12 @@ pub fn Fn(
 
 	Rows:&[Vec<String>],
 ) -> String {
-	let Cells:Vec<Vec<super::super::Cells::Cell::Enum>> = Rows
+	let Cells:Vec<Vec<super::super::Cells::Cell::Struct>> = Rows
 		.iter()
 		.map(|Row| {
 			Row.iter()
 				.cloned()
-				.map(super::super::Cells::Cell::Enum::Auto)
+				.map(super::super::Cells::Cell::Auto)
 				.collect()
 		})
 		.collect();

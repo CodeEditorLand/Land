@@ -228,8 +228,8 @@ mod Tests {
 	use super::*;
 
 	#[test]
-	fn Poisoned_Gap_Ring_Lock_Is_Recovered() {
-		let Ring = GapRing::new(4);
+	fn Recover_Poisoned_Lock_And_Keep_Bounded_Ownership() {
+		let Ring = GapRing::new(2);
 
 		let Poisoned =
 			std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
@@ -242,21 +242,55 @@ mod Tests {
 
 		assert!(Ring.inner.is_poisoned());
 
-		assert_eq!(
-			Ring.record("poisoned:method", Decision::Delegate, "Recovered"),
-			1
-		);
+		assert_eq!(Ring.record("poisoned:method", Decision::Delegate, "Recovered"), 1);
 
-		assert_eq!(Ring.total(), 1);
+		assert_eq!(Ring.record("poisoned:method", Decision::Native, "Updated"), 2);
+
+		assert_eq!(Ring.total(), 2);
 
 		assert_eq!(Ring.len(), 1);
 
-		assert_eq!(Ring.count("poisoned:method"), 1);
+		assert_eq!(Ring.count("poisoned:method"), 2);
 
-		assert_eq!(Ring.route("poisoned:method"), Some(Decision::Delegate));
+		assert_eq!(Ring.route("poisoned:method"), Some(Decision::Native));
 
-		assert_eq!(Ring.reason("poisoned:method"), Some("Recovered"));
+		assert_eq!(Ring.reason("poisoned:method"), Some("Updated"));
 
 		assert_eq!(Ring.entries().len(), 1);
+
+		// Bounded ownership: the oldest retained method is evicted first, the
+		// window never exceeds capacity, and cumulative counters survive clear.
+		assert_eq!(Ring.record("second", Decision::Delegate, "Two"), 1);
+
+		assert_eq!(Ring.record("third", Decision::Delegate, "Three"), 1);
+
+		assert!(Ring.len() <= Ring.capacity());
+
+		assert_eq!(Ring.len(), 2);
+
+		assert_eq!(Ring.evicted(), 1);
+
+		assert_eq!(Ring.count("poisoned:method"), 0);
+
+		assert!(Ring.route("poisoned:method").is_none());
+
+		let Total = Ring.total();
+
+		Ring.clear();
+
+		assert!(Ring.is_empty());
+
+		assert_eq!(Ring.total(), Total);
+
+		assert_eq!(Ring.evicted(), 1);
+
+		let Empty = GapRing::new(0);
+
+		assert_eq!(Empty.record("refused", Decision::Delegate, "Zero"), 0);
+
+		assert_eq!(Empty.len(), 0);
+
+		assert_eq!(Empty.evicted(), 1);
 	}
 }
+

@@ -25,7 +25,7 @@ fn Fn() {
 	let Tree =
 		LibraryStore::Runtime::Publish::Digest::Fn(&Root).expect("tree digest");
 
-	let mut Hasher = Hosted::Digest::Stream::Struct::New();
+	let mut Hasher = Hosted::Digest::Stream::DigestStream::New();
 
 	Hasher.Update(b"large.bin");
 

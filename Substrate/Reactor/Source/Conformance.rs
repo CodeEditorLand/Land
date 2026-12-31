@@ -70,6 +70,11 @@ mod Certificate_Impl;
 
 pub use Certificate_Impl::Certificate;
 
+#[path = "Conformance/CertificateKind.rs"]
+mod CertificateKind_Impl;
+
+pub use CertificateKind_Impl::{CertificateContainer, CertificateKind, CertificateNotice};
+
 #[path = "Conformance/Report.rs"]
 mod Report_Impl;
 

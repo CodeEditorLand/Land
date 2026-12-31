@@ -22,6 +22,6 @@ pub(crate) fn Fn() -> Result<Rc<Table>, String> {
 
 use std::rc::Rc;
 
-use Lexical::Pipeline::Table::Struct as Table;
+use Lexical::Pipeline::Table::PipelineTable as Table;
 
 use super::Cache::SHARED;

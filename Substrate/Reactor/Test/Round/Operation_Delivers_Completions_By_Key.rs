@@ -77,19 +77,19 @@ fn Delivers_Success_And_Failure_By_Key() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.submitted, 2);
+		assert_eq!(snapshot.submitted.Value(), 2);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
-		assert_eq!(snapshot.completed, 1);
+		assert_eq!(snapshot.completed.Value(), 1);
 
-		assert_eq!(snapshot.failed, 1);
+		assert_eq!(snapshot.failed.Value(), 1);
 
-		assert_eq!(snapshot.cancelled, 0);
+		assert_eq!(snapshot.cancelled.Value(), 0);
 
-		assert_eq!(snapshot.timed_out, 0);
+		assert_eq!(snapshot.timed_out.Value(), 0);
 
-		assert_eq!(snapshot.stale_completions, 0);
+		assert_eq!(snapshot.stale_completions.Value(), 0);
 
 		drop(operations);
 
@@ -166,13 +166,13 @@ fn Detach_Lets_Completion_Route_Without_Caller() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.submitted, 1);
+		assert_eq!(snapshot.submitted.Value(), 1);
 
-		assert_eq!(snapshot.completed, 1);
+		assert_eq!(snapshot.completed.Value(), 1);
 
-		assert_eq!(snapshot.cancelled, 0);
+		assert_eq!(snapshot.cancelled.Value(), 0);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
 		drop(operations);
 
@@ -215,11 +215,11 @@ fn Closed_Mailbox_Refuses_Admission() {
 
 		let snapshot = operations.metrics();
 
-		assert_eq!(snapshot.submitted, 0);
+		assert_eq!(snapshot.submitted.Value(), 0);
 
-		assert_eq!(snapshot.rejected, 0);
+		assert_eq!(snapshot.rejected.Value(), 0);
 
-		assert_eq!(snapshot.active, 0);
+		assert_eq!(snapshot.active.Value(), 0);
 
 		assert!(events.try_recv().is_err());
 	});

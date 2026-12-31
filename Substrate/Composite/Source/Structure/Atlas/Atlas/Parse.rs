@@ -7,4 +7,4 @@ impl Atlas {
 	}
 }
 
-use super::Struct as Atlas;
+use super::AtlasAtlas as Atlas;

@@ -917,7 +917,7 @@ mod Recovery {
 			}
 		}
 
-		for Each in Action::ALL {
+		for Each in Action::ALL.iter().copied() {
 			assert!(Policies.iter().any(|Row| Row.Action == Each), "{Each:?}");
 		}
 
@@ -1288,7 +1288,7 @@ mod Recovery {
 				.allows_replay(Failure_Class::Not_Committed)
 		);
 
-		for Each in Idempotency::ALL {
+		for Each in Idempotency::ALL.iter().copied() {
 			assert!(!Each.allows_replay(Failure_Class::Cancelled));
 
 			assert!(!Each.allows_replay(Failure_Class::Permanent));
@@ -1300,7 +1300,7 @@ mod Recovery {
 
 		assert_eq!(Retryability::Permanent.as_str(), "permanent");
 
-		for Each in Failure_Class::ALL {
+		for Each in Failure_Class::ALL.iter().copied() {
 			assert!(!Each.as_str().is_empty());
 		}
 	}

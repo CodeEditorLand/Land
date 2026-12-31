@@ -32,14 +32,14 @@ pub mod Type;
 
 /// The namespace of one question, at one schema, under one profile.
 pub fn Fn(
-	Question:super::Question::Enum,
+	Question:super::Question::DomainQuestion,
 
-	Schema:&Schema::Type,
+	Schema:&Schema::IdentitySchema,
 
-	Profile:Profile::Enum,
-) -> Type::Type {
+	Profile:Profile::IdentityProfile,
+) -> Type::DomainNameType {
 	let Name = match (Schema.Value(), Profile) {
-		(1, Profile::Enum::Declared) => {
+		(1, Profile::IdentityProfile::Declared) => {
 			format!("Land.Identity.{}.v1", Question.Text())
 		},
 
@@ -52,7 +52,7 @@ pub fn Fn(
 		},
 	};
 
-	Type::Type(Name)
+	Type::DomainNameType(Name)
 }
 
 use super::super::{Profile, Schema};

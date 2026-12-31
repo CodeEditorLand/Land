@@ -1,6 +1,6 @@
 //! # Lexical::Declare::Folder::Resolve: Resolve
 
-impl<'a> super::Struct<'a> {
+impl<'a> super::DeclareFolder<'a> {
 	pub(in crate::Declare::Folder) fn Resolve(
 		&self,
 
@@ -43,8 +43,8 @@ impl<'a> super::Struct<'a> {
 
 use crate::{
 	Declare::{
-		Block::{Body::Enum as Body, Declaration::Struct as Declaration},
+		Block::{Body::BlockBodyEnumType as Body, Declaration::BlockDeclaration as Declaration},
 		Folder::Max_Depth::Const as Max_Depth,
 	},
-	Lexeme::Piece::Enum as Piece,
+	Lexeme::Piece::LexemePiece as Piece,
 };

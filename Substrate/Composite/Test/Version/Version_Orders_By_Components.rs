@@ -29,4 +29,4 @@ fn Fn() {
 	assert_eq!(vec![A, C, D, E], Sorted);
 }
 
-use Composite::Vocabulary::Version::Version::Struct as Version;
+use Composite::Vocabulary::Version::Version::VersionVersion as Version;

@@ -1,6 +1,10 @@
 /**
  * # Script/Test/lib/manifest.mjs: read and normalise the staged test manifest
  *
+ * Classification: test-harness mechanism reading Rest's external
+ * `land-test/manifest.json` wire shape (schema 1/2); it normalises harness input
+ * and owns no first-party Container rows.
+ *
  * ## Contract
  *
  * - `parseManifest(text, { source }) -> Manifest`: tolerant, versioned reader

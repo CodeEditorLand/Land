@@ -8,7 +8,7 @@ pub(super) fn Fn(
 
 	Name:&str,
 
-	Found:&Find::Struct,
+	Found:&Find::LocateFind,
 
 	Leading:Option<(usize, usize)>,
 
@@ -51,7 +51,7 @@ pub(super) fn Fn(
 		},
 	};
 
-	let UseEdit = Edit::Struct {
+	let UseEdit = Edit::LocateEdit {
 		End:UseEnd,
 
 		Expected:Working.get(UseStart..UseEnd)?.to_string(),
@@ -85,7 +85,7 @@ pub(super) fn Fn(
 
 	let mut Edits = vec![
 		UseEdit,
-		Edit::Struct {
+		Edit::LocateEdit {
 			End:DeleteEnd,
 
 			Expected:Working.get(DeleteStart..DeleteEnd)?.to_string(),
@@ -108,7 +108,7 @@ pub(super) fn Fn(
 					.map(|Index| Index + 1)
 					.unwrap_or(0);
 
-				Edits.push(Edit::Struct {
+				Edits.push(Edit::LocateEdit {
 					Start:BlockStart,
 
 					End:BlockEnd,
@@ -118,7 +118,7 @@ pub(super) fn Fn(
 					Replacement:String::new(),
 				});
 
-				Edits.push(Edit::Struct {
+				Edits.push(Edit::LocateEdit {
 					Start:UseLine,
 
 					End:UseLine,

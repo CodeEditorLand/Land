@@ -13,4 +13,4 @@ impl Cell {
 	}
 }
 
-use super::Struct as Cell;
+use super::StructureCell as Cell;

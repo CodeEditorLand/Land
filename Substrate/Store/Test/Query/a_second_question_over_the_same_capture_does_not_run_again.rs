@@ -9,9 +9,9 @@
 fn Fn() {
 	RUNS.store(0, Ordering::SeqCst);
 
-	let mut Database = Database::Store::Struct::default();
+	let mut Database = Database::Store::DatabaseStoreRow::default();
 
-	let Input = Table::Struct::new(
+	let Input = Table::QueryTable::new(
 		&Database,
 		Vec::new(),
 		Vec::new(),
@@ -45,7 +45,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use salsa::Setter;
 use LibraryStore::{
 	Inventory::Query::{Artefact, Cfg, Database, Table},
-	Runtime::Publish::Published::Struct as Published,
+	Runtime::Publish::Published::PublishPublished as Published,
 };
 
 use crate::Support::{

@@ -12,8 +12,8 @@ fn Fn() {
 }
 
 use Composite::Structure::Atlas::{
-	Atlas::Struct as Atlas,
-	Node::Struct as Node,
+	Atlas::AtlasAtlas as Atlas,
+	Node::AtlasNode as Node,
 };
 
 use crate::Support::Sample::Fn as Sample;

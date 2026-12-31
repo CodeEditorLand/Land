@@ -4,17 +4,17 @@
 /// `satisfies` wrappers.
 pub(in crate::TypeScript::Machine) fn Fn(
 	Expression:&Expression,
-) -> Model::Declare::Kind::Enum {
+) -> Model::Declare::Kind::DeclareKindEnum {
 	match Expression {
-		Expression::ObjectExpression(_) => Model::Declare::Kind::Enum::Object,
+		Expression::ObjectExpression(_) => Model::Declare::Kind::DeclareKindEnum::Object,
 
-		Expression::ArrayExpression(_) => Model::Declare::Kind::Enum::Array,
+		Expression::ArrayExpression(_) => Model::Declare::Kind::DeclareKindEnum::Array,
 
 		Expression::TSAsExpression(Inner) => Fn(&Inner.expression),
 
 		Expression::TSSatisfiesExpression(Inner) => Fn(&Inner.expression),
 
-		_ => Model::Declare::Kind::Enum::Const,
+		_ => Model::Declare::Kind::DeclareKindEnum::Const,
 	}
 }
 

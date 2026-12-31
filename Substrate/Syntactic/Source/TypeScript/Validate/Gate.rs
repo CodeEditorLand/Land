@@ -37,13 +37,14 @@ pub fn Fn(Label:&str, Source:&str, Path:&Path) -> Result<(), String> {
 		.to_string();
 
 	let Failures:Vec<String> = Report
+		.Body
 		.Diagnostics
 		.iter()
 		.filter(|Each| {
-			Each.Severity == "error"
-				&& (Each.Path.is_empty()
-					|| Each.Path == Name
-					|| Path::new(&Each.Path)
+			Each.Body.Severity == "error"
+				&& (Each.Body.Path.is_empty()
+					|| Each.Body.Path == Name
+					|| Path::new(&Each.Body.Path)
 						.file_name()
 						.and_then(|Each| Each.to_str())
 						== Some(Name.as_str()))
@@ -51,17 +52,17 @@ pub fn Fn(Label:&str, Source:&str, Path:&Path) -> Result<(), String> {
 		.map(|Each| {
 			format!(
 				"{} {}:{}:{}: {}",
-				Each.Code, Each.Path, Each.Line, Each.Column, Each.Message
+				Each.Body.Code, Each.Body.Path, Each.Body.Line, Each.Body.Column, Each.Body.Message
 			)
 		})
 		.collect();
 
-	if Failures.is_empty() && Report.Status == 0 {
+	if Failures.is_empty() && Report.Body.Status == 0 {
 		return Ok(());
 	}
 
 	if Failures.is_empty() {
-		let Output = Report.Output.trim();
+		let Output = Report.Body.Output.trim();
 
 		let Detail = match Output.is_empty() {
 			true => String::new(),
@@ -72,7 +73,7 @@ pub fn Fn(Label:&str, Source:&str, Path:&Path) -> Result<(), String> {
 		return Err(format!(
 			"{Label}: tsrs type-check failed: status {} with {} error(s) \
 			 outside `{Name}`{Detail}",
-			Report.Status, Report.Errors
+			Report.Body.Status, Report.Body.Errors
 		));
 	}
 
@@ -100,6 +101,6 @@ use tsrs_execute::{
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
 
 use crate::TypeScript::Validate::{
-	Report::Struct as Report,
+	Report::ValidateReportRow as Report,
 	Support::{Arguments::Fn as Arguments, Run_Overlay::Fn as Run_Overlay},
 };

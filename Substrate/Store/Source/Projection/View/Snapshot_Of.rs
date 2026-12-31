@@ -12,20 +12,20 @@ pub(super) fn Fn(
 
 /// Recompute one view's snapshot from an already-open family read snapshot.
 pub(super) fn From_Snapshot(
-	Family_Snapshot:&crate::Foundation::Family::Snapshot::Type,
+	Family_Snapshot:&crate::Foundation::Family::Snapshot::FamilySnapshotType,
 
 	Each:&Type,
 ) -> Result<Snapshot, String> {
-	let Known:Vec<&str> = crate::Foundation::Family::All::Fn()
+	let Known:Vec<String> = crate::Foundation::Family::All::Fn()
 		.iter()
-		.map(|One| One.Name)
+		.map(|One| One.Name())
 		.collect();
 
 	let mut Reads:Vec<(String, String)> = Vec::new();
 
 	for Table in &Each.Reads {
 		S!(Guard(
-			Known.iter().any(|Name| *Name == Table.as_str()),
+			Known.iter().any(|Name| Name == Table),
 			format!("view `{}` reads `{Table}`, which no family owns", Each.ID)
 		));
 

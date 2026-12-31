@@ -24,7 +24,7 @@
 
 /// One form a domain's `Matches` accepts.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum Enum {
+pub enum HostedPredicateEnum {
 	/// One exact method name.
 	Exact(String),
 
@@ -35,13 +35,13 @@ pub enum Enum {
 	Suffix(String),
 
 	/// Every form must hold.
-	All(Vec<Enum>),
+	All(Vec<HostedPredicateEnum>),
 
 	/// At least one form must hold.
-	Any(Vec<Enum>),
+	Any(Vec<HostedPredicateEnum>),
 
 	/// The form must not hold.
-	Not(Box<Enum>),
+	Not(Box<HostedPredicateEnum>),
 
 	/// A condition this vocabulary does not classify, with its source text.
 	Unsupported(String),

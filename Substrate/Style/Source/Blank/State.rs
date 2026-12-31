@@ -12,7 +12,7 @@
 
 /// The depth a line leaves behind for the next one.
 #[derive(Debug, Clone, Default)]
-pub struct Struct {
+pub struct BlankStateRow {
 	/// Whether the previous line ended inside a `/* */` comment.
 	pub Block:bool,
 

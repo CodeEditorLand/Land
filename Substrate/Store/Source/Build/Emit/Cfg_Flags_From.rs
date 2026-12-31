@@ -7,9 +7,9 @@ pub fn Fn(
 
 	Subscriptions:&[crate::Projection::Subscription::Type],
 ) -> String {
-	let mut Declared = Compositional::Cfg::Cfg::Struct::New();
+	let mut Declared = Compositional::Cfg::Cfg::CfgCfg::New();
 
-	let mut Provided = Compositional::Cfg::Cfg::Struct::New();
+	let mut Provided = Compositional::Cfg::Cfg::CfgCfg::New();
 
 	for Subscription in Subscriptions {
 		if Subscription.Consumer != "Cfg" || Subscription.Detail.is_empty() {

@@ -15,7 +15,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 				"TypeScript machine: {}",
 				Diagnostics
 					.first()
-					.map(|Each| Each.Message.as_str())
+					.map(|Each| Each.Body.Message.as_str())
 					.unwrap_or("invalid type")
 			))
 		},

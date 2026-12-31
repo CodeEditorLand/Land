@@ -9,7 +9,7 @@
 //!
 //! - Activation text followed by the attempt.
 
-impl super::Struct {
+impl super::ActivationInvocation {
 	/// The invocation's single-line text form.
 	pub fn Text(&self) -> String {
 		format!("{}:{}", self.Activation.Text(), self.Attempt)

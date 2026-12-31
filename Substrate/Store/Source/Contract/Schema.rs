@@ -68,7 +68,7 @@ Family! {
 
 		Members: Vec<Member>,
 
-		Holes: Vec<Hole::Struct>,
+		Holes: Vec<Hole::SchemaHole>,
 
 		Derivation: String,
 	},

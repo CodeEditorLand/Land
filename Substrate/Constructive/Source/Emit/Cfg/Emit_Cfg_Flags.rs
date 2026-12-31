@@ -43,7 +43,7 @@ pub fn Fn(Directives:&mut Build, Knowledge:&Path) -> Result<(), String> {
 			Store::Build::Emit::Cfg_Flags::Fn(Composition, &Capabilities);
 
 		let (Checks, Values) =
-			Compositional::Cfg::Cfg::Struct::Parse_Directives(&CfgText)?;
+			Compositional::Cfg::Cfg::CfgCfg::Parse_Directives(&CfgText)?;
 
 		for Name in Checks.Names() {
 			Directives.Check(Name);
@@ -103,9 +103,9 @@ pub fn Fn(Directives:&mut Build, Knowledge:&Path) -> Result<(), String> {
 		Rails
 	};
 
-	let Database = Store::Inventory::Query::Database::Store::Struct::default();
+	let Database = Store::Inventory::Query::Database::Store::DatabaseStoreRow::default();
 
-	let Input = Store::Inventory::Query::Table::Struct::new(
+	let Input = Store::Inventory::Query::Table::QueryTable::new(
 		&Database,
 		Rails,
 		Subscriptions,
@@ -115,7 +115,7 @@ pub fn Fn(Directives:&mut Build, Knowledge:&Path) -> Result<(), String> {
 	let CfgText = Store::Inventory::Query::Cfg::Fn(&Database, Input);
 
 	let (Checks, Values) =
-		Compositional::Cfg::Cfg::Struct::Parse_Directives(&CfgText)?;
+		Compositional::Cfg::Cfg::CfgCfg::Parse_Directives(&CfgText)?;
 
 	for Name in Checks.Names() {
 		Directives.Check(Name);
@@ -128,4 +128,4 @@ pub fn Fn(Directives:&mut Build, Knowledge:&Path) -> Result<(), String> {
 
 use std::path::Path;
 
-use Compositional::Build::Build::Struct as Build;
+use Compositional::Build::Build::BuildBuild as Build;

@@ -39,5 +39,5 @@ impl Connective {
 	}
 }
 
-use super::Struct as Connective;
-use crate::Graph::Vocabulary::{Edge::Enum as Edge, Node::Enum as Node};
+use super::StructureConnective as Connective;
+use crate::Graph::Vocabulary::{Edge::VocabularyEdge as Edge, Node::VocabularyNode as Node};

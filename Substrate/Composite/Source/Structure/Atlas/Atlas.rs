@@ -2,7 +2,7 @@
 
 /// One sorted node set with its digest.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct AtlasAtlas {
 	/// Nodes sorted by id.
 	pub Nodes:Vec<Node>,
 
@@ -29,6 +29,6 @@ pub mod Parse_Nodes;
 pub mod Text;
 
 use crate::{
-	Foundation::Seal::Digest::Type as Digest,
-	Structure::Atlas::Node::Struct as Node,
+	Foundation::Seal::Digest::SealDigest as Digest,
+	Structure::Atlas::Node::AtlasNode as Node,
 };

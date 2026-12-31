@@ -57,16 +57,16 @@ use proc_macro2::{Span, TokenStream};
 use Lexical::{
 	Declare::{
 		Block as Block_Module,
-		Block::{Body::Enum as Body, Declaration::Struct as Declaration},
+		Block::{Body::BlockBodyEnumType as Body, Declaration::BlockDeclaration as Declaration},
 		Folder::{
 			Argument,
 			Composition,
 			Hole,
 			Strip_Paren,
-			Struct as Folder,
+			DeclareFolder as Folder,
 			Substitute,
 		},
-		Index::Struct as Index,
+		Index::DeclareIndex as Index,
 	},
 	Lexeme::{
 		Piece::{
@@ -74,11 +74,11 @@ use Lexical::{
 				From_Stream::Fn as From_Stream,
 				Group_Of::Fn as Group_Of,
 			},
-			Enum as Piece,
+			LexemePiece as Piece,
 			Token::{
-				Delimiter::Enum as Delimiter,
-				Kind::Enum as Kind,
-				Leaf::Struct as Leaf,
+				Delimiter::TokenDelimiter as Delimiter,
+				Kind::TokenKindEnum as Kind,
+				Leaf::TokenLeaf as Leaf,
 			},
 		},
 		Render,

@@ -33,7 +33,7 @@ where
 	(
 		ReactorHandle { port },
 		Hosted::Execution::Spawn::Owned(
-			Hosted::Execution::Lane::Enum::Normal,
+			Hosted::Execution::Lane::ExecutionLane::Normal,
 			super::Runner::run::<R::Command, R::Event, _, _>(
 				move |command:R::Command, out:&mut Outbox<R::Event>| {
 					reactor.handle(command, out)

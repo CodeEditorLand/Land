@@ -31,7 +31,7 @@ use tsrs_execute::{
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
 
 use crate::TypeScript::Validate::{
-	Report::Struct as Report,
+	Report::ValidateReportRow as Report,
 	Support::{
 		Arguments::Fn as Arguments,
 		Current::Fn as Current,

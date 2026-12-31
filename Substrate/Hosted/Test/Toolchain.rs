@@ -63,10 +63,10 @@ fn Requirement_Matches_Exact_Minimum_Channel_And_Any() {
 fn Table_Has_One_Row_Per_Tool_And_Registered_Overrides() {
 	assert_eq!(Table::Rows().len(), Tool::ALL.len());
 
-	for Each in Tool::ALL {
-		let Row = Table::Find(*Each).expect("descriptor row");
+	for Each in Tool::ALL.iter().copied() {
+		let Row = Table::Find(Each).expect("descriptor row");
 
-		assert_eq!(Row.Tool, *Each);
+		assert_eq!(Row.Tool, Each);
 
 		assert!(!Row.Program.is_empty());
 

@@ -49,21 +49,21 @@ fn Fn() {
 	}
 
 	// A row with declared columns validates.
-	let Valid = Row::Type {
-		Kind:Kind::Enum::CrossLanguage,
+	let Valid = Row::DerivedRowType {
+		Kind:Kind::DerivedKindEnum::CrossLanguage,
 
 		Key:String::from("Sample"),
 
 		Values:vec![
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Contract"),
 
-				Value:Value::Enum::Text(String::from("Sample")),
+				Value:Value::DerivedValueEnum::Text(String::from("Sample")),
 			},
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Fields"),
 
-				Value:Value::Enum::TextList(vec![String::from("id:string")]),
+				Value:Value::DerivedValueEnum::TextList(vec![String::from("id:string")]),
 			},
 		],
 
@@ -77,10 +77,10 @@ fn Fn() {
 	// An undeclared column is refused by name.
 	let mut Undeclared = Valid.clone();
 
-	Undeclared.Values.push(Column::Type {
+	Undeclared.Values.push(Column::DerivedColumn {
 		Name:String::from("Owner"),
 
-		Value:Value::Enum::Text(String::from("Sky")),
+		Value:Value::DerivedValueEnum::Text(String::from("Sky")),
 	});
 
 	let Problem =
@@ -91,7 +91,7 @@ fn Fn() {
 	// A wrong value shape is refused by name.
 	let mut Wrong_Shape = Valid.clone();
 
-	Wrong_Shape.Values[0].Value = Value::Enum::Flag(true);
+	Wrong_Shape.Values[0].Value = Value::DerivedValueEnum::Flag(true);
 
 	let Problem =
 		Schema::Validate::Fn(&Wrong_Shape).expect_err("wrong shape refused");
@@ -101,14 +101,14 @@ fn Fn() {
 	// FeatureGraph::Reactor is declared text on feature rows and flag on
 	// profile rows; both shapes validate.
 	for Shape in
-		[Value::Enum::Text(String::from("Reactor")), Value::Enum::Flag(true)]
+		[Value::DerivedValueEnum::Text(String::from("Reactor")), Value::DerivedValueEnum::Flag(true)]
 	{
-		let Row = Row::Type {
-			Kind:Kind::Enum::FeatureGraph,
+		let Row = Row::DerivedRowType {
+			Kind:Kind::DerivedKindEnum::FeatureGraph,
 
 			Key:String::from("Feature/Mountain::Sample"),
 
-			Values:vec![Column::Type {
+			Values:vec![Column::DerivedColumn {
 				Name:String::from("Reactor"),
 
 				Value:Shape,

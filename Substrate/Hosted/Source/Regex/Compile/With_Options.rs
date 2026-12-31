@@ -20,7 +20,7 @@ use super::{DFA_Size_Limit, Nest_Limit, Options, Size_Limit};
 pub fn Fn(
 	Pattern:&str,
 
-	Options:&Options::Struct,
+	Options:&Options::CompileOptionsRow,
 ) -> Result<regex::Regex, String> {
 	regex::RegexBuilder::new(Pattern)
 		.case_insensitive(Options.Case_Insensitive)

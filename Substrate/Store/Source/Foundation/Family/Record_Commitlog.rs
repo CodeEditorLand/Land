@@ -36,7 +36,7 @@ pub(super) fn Fn(Write:&redb::WriteTransaction) -> Result<(), String> {
 		Writes,
 	};
 
-	let Bytes = S!(Try(serde_json::to_vec(&Row)))?;
+	let Bytes = S!(Try(crate::Foundation::Family::Codec::Encode(&Row.Key(), &Row)))?;
 
 	S!(Try(Table.insert(Row.Key().as_str(), Bytes.as_slice())))?;
 
@@ -51,7 +51,10 @@ pub(super) fn Fn(Write:&redb::WriteTransaction) -> Result<(), String> {
 		"Scope": "global"
 	});
 
-	let Schema_Bytes = S!(Try(serde_json::to_vec(&Schema_Row)))?;
+	let Schema_Bytes = S!(Try(crate::Foundation::Metadata::Encode(
+		&Tabular::Storage::Table::Metadata_For::Fn("commitlog"),
+		&Schema_Row
+	)))?;
 
 	S!(Try(Meta.insert(
 		Tabular::Storage::Table::Metadata_For::Fn("commitlog").as_str(),
@@ -60,7 +63,10 @@ pub(super) fn Fn(Write:&redb::WriteTransaction) -> Result<(), String> {
 
 	let Digest_Row = serde_json::json!({ "Digest": Table_Digest });
 
-	let Digest_Bytes = S!(Try(serde_json::to_vec(&Digest_Row)))?;
+	let Digest_Bytes = S!(Try(crate::Foundation::Metadata::Encode(
+		&Digest_Key,
+		&Digest_Row
+	)))?;
 
 	let Digest_Key = format!("Metadata/commitlog/digest");
 

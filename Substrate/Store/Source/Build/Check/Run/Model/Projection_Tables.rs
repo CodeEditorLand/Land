@@ -135,6 +135,6 @@ use std::path::Path;
 use rayon::prelude::*;
 
 use super::super::super::super::{
-	Diagnostic::Struct as Diagnostic,
+	Diagnostic::CheckDiagnostic as Diagnostic,
 	One::Fn as One,
 };

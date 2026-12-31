@@ -37,7 +37,7 @@ pub mod Verify;
 
 /// An identity paired with the item it carries.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct<Identity, Item> {
+pub struct KernelCarried<Identity, Item> {
 	/// The identity the item is carried under.
 	pub Identity:Identity,
 

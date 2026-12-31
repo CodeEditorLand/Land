@@ -138,8 +138,7 @@ mod Tests {
 	use super::*;
 
 	#[test]
-	fn A_Requirement_Without_Subject_Predicate_Expected_Gate_Or_Status_Is_Refused()
-	 {
+	fn Refuse_Incomplete_Requirements_And_Accept_Only_The_Closed_Status_Family() {
 		let Store = Path::new("");
 
 		let Complete = Type {
@@ -216,5 +215,10 @@ mod Tests {
 				"status {Known} is accepted"
 			);
 		}
+
+		assert!(Carrier::NoticeStatus::From_Str("Declared").is_some());
+
+		assert!(Carrier::NoticeStatus::From_Str("Perhaps").is_none());
 	}
 }
+

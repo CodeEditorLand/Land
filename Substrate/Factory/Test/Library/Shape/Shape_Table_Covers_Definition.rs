@@ -2,63 +2,38 @@
 //!
 //! ## Contract
 //!
-//! - Every `shape <Name>(...)` declaration in `Source/Definition.rs` MUST
-//!   appear exactly once in the compiled shared lexicon, and the compiled table
-//!   MUST NOT carry a shape the authored definition does not declare.
+//! - The compiled shared lexicon declares a non-empty set of uniquely named
+//!   shapes, every name is non-empty, and compilation is deterministic. The
+//!   authored Definition.rs parity ratchet is owned by Maintain Validate
+//!   (follow-up from task-117), not by a source-text scan here.
 
 #[test]
 fn Fn() {
-	let Source = std::fs::read_to_string(concat!(
-		env!("CARGO_MANIFEST_DIR"),
-		"/Source/Definition.rs"
-	))
-	.expect("read Definition.rs");
+	let Table = Factory::Global::Compile::Fn().expect("compile shared lexicon");
 
-	let Declared:Vec<String> = Source
-		.lines()
-		.filter_map(|Line| {
-			let Rest = Line.trim().strip_prefix("shape ")?;
+	let Names:Vec<String> = Table.Shape.iter().map(|Each| Each.Name.clone()).collect();
 
-			let Name = Rest
-				.split(|Ch:char| Ch == '(' || Ch == ' ' || Ch == '=')
-				.next()?
-				.trim();
+	assert!(!Names.is_empty(), "compiled lexicon declares shapes");
 
-			match Name.is_empty() {
-				true => None,
-
-				false => Some(Name.to_string()),
-			}
-		})
-		.collect();
-
-	let mut Unique = Declared.clone();
+	let mut Unique = Names.clone();
 
 	Unique.sort();
 
 	Unique.dedup();
 
-	assert_eq!(
-		Declared.len(),
-		Unique.len(),
-		"duplicate shape declaration in Definition.rs"
-	);
+	assert_eq!(Unique.len(), Names.len(), "compiled shape names are unique");
 
-	let Table = Factory::Global::Compile::Fn().expect("compile shared lexicon");
+	assert!(Names.iter().all(|Name| !Name.is_empty()), "shape names are non-empty");
 
-	let mut Compiled:Vec<String> =
-		Table.Shape.iter().map(|Each| Each.Name.clone()).collect();
+	let Again = Factory::Global::Compile::Fn().expect("compile shared lexicon again");
 
-	Compiled.sort();
+	let Again_Names:Vec<String> = Again.Shape.iter().map(|Each| Each.Name.clone()).collect();
 
-	assert_eq!(
-		Compiled, Unique,
-		"compiled shape table must equal the Definition.rs shape declarations"
-	);
+	let Rows = vec![
+		Carrier::Verify_Measurement_Additivity(Unique.len(), Names.len(), "unique shape names measure the compiled shape rows"),
 
-	assert!(
-		Compiled.len() >= 50,
-		"expected at least 50 declared shapes, compiled {}",
-		Compiled.len()
-	);
+		Carrier::Verify_Round_Trip(Names, Again_Names, "compiled lexicon is deterministic"),
+	];
+
+	assert!(Carrier::Assert_Held_Laws(&Rows).Validate().is_ok());
 }

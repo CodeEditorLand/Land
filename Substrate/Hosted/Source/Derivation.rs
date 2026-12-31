@@ -115,7 +115,7 @@ impl Key {
 	/// Length-prefixed SHA-256 of the ordered parts; unambiguous across
 	/// concatenation.
 	pub fn Of(Parts:&[&[u8]]) -> Self {
-		let mut Stream = crate::Digest::Stream::Struct::New();
+		let mut Stream = crate::Digest::Stream::DigestStream::New();
 
 		for Part in Parts {
 			Stream.Update(&(Part.len() as u64).to_le_bytes());
@@ -298,6 +298,19 @@ pub struct Finding {
 	pub Subject:Option<String>,
 }
 
+/// Carrier subject Kind for one derivation finding row.
+Carrier::Define_Container_Kind!(FindingKind, "Finding", Finding);
+/// Canonical Container row carrying one derivation finding as its Body.
+pub type FindingContainer = Carrier::Container<FindingKind>;
+/// Canonical Item-role alias for one derivation finding Container row.
+pub type FindingNotice = Carrier::Notice<FindingKind>;
+impl Finding {
+	/// Wraps this finding in one canonical Container row.
+	pub fn Into_Container(&self, NoticeID:impl Into<String>) -> FindingContainer {
+		FindingContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}
+
 impl Finding {
 	pub fn New(
 		Domain:&str,
@@ -358,6 +371,19 @@ pub struct Certificate {
 	pub Policy:String,
 	#[serde(default)]
 	pub Metadata:BBTreeMap<String, serde_json::Value>,
+}
+
+/// Carrier subject Kind for one derivation certificate row.
+Carrier::Define_Container_Kind!(CertificateKind, "Certificate", Certificate);
+/// Canonical Container row carrying one derivation certificate as its Body.
+pub type CertificateContainer = Carrier::Container<CertificateKind>;
+/// Canonical Item-role alias for one derivation certificate Container row.
+pub type CertificateNotice = Carrier::Notice<CertificateKind>;
+impl Certificate {
+	/// Wraps this derivation certificate in one canonical Container row.
+	pub fn Into_Container(&self, NoticeID:impl Into<String>) -> CertificateContainer {
+		CertificateContainer::From_Body(NoticeID.into(), self.clone())
+	}
 }
 
 /// One text artifact projected from a typed output.

@@ -7,7 +7,7 @@
 
 #[test]
 fn Fn() {
-	let Empty_Manifest = Report::Manifest::Struct::New();
+	let Empty_Manifest = Report::Manifest::ReportManifest::New();
 
 	assert_eq!(Empty_Manifest.Len(), 0);
 
@@ -19,9 +19,9 @@ fn Fn() {
 
 	assert!(Empty_Manifest.Check().is_ok());
 
-	let mut Manifest = Report::Manifest::Struct::New();
+	let mut Manifest = Report::Manifest::ReportManifest::New();
 
-	Manifest.Push(Report::Record::Struct::New(
+	Manifest.Push(Report::Record::New::Fn(
 		Word::Expanded,
 		"Texted",
 		3,
@@ -32,7 +32,7 @@ fn Fn() {
 		"out",
 	));
 
-	Manifest.Push(Report::Record::Struct::New(
+	Manifest.Push(Report::Record::New::Fn(
 		Word::Shape,
 		"Or",
 		0,
@@ -56,7 +56,7 @@ fn Fn() {
 	assert_eq!(Text.lines().count(), 2, "{Text}");
 
 	let Parsed =
-		Report::Manifest::Struct::Parse(&Text).expect("manifest parses");
+		Report::Manifest::ReportManifest::Parse(&Text).expect("manifest parses");
 
 	assert_eq!(Parsed, Manifest);
 
@@ -70,26 +70,26 @@ fn Fn() {
 	let Padded = format!("\n{Text}\n\n");
 
 	assert_eq!(
-		Report::Manifest::Struct::Parse(&Padded).expect("blank lines"),
+		Report::Manifest::ReportManifest::Parse(&Padded).expect("blank lines"),
 		Manifest
 	);
 
 	// Malformed line in the middle refuses and names the line.
 	let Broken = format!("{Text}not\ta\trecord\n");
 
-	let Why = Report::Manifest::Struct::Parse(&Broken)
+	let Why = Report::Manifest::ReportManifest::Parse(&Broken)
 		.expect_err("malformed line must refuse");
 
 	assert!(Why.contains("malformed expansion record"), "{Why}");
 
 	assert!(Why.contains("not\ta\trecord"), "{Why}");
 
-	assert!(Report::Manifest::Struct::Parse("bad\tline").is_err());
+	assert!(Report::Manifest::ReportManifest::Parse("bad\tline").is_err());
 
 	// A different manifest renders a different digest.
-	let mut Other = Report::Manifest::Struct::New();
+	let mut Other = Report::Manifest::ReportManifest::New();
 
-	Other.Push(Report::Record::Struct::New(
+	Other.Push(Report::Record::New::Fn(
 		Word::Expanded,
 		"Texted",
 		3,
@@ -103,5 +103,5 @@ fn Fn() {
 	assert_ne!(Other.Digest(), Manifest.Digest());
 }
 
-use Evidential::Record::Word::Enum::Enum as Word;
+use Evidential::Record::Word::Enum::RecordWord as Word;
 use Factory::Report;

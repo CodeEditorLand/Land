@@ -8,4 +8,4 @@ pub mod ImplRecursor;
 
 /// A recursor that doubles its fact.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Struct;
+pub struct RecursorDouble;

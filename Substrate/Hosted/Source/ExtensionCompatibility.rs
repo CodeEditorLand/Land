@@ -1966,7 +1966,7 @@ mod Tests {
 	use super::*;
 
 	#[test]
-	fn engine_ranges_mirror_vscode_semantics() {
+	fn Allow_Engine_Ranges_With_Shared_Semantics() {
 		for (Range, Product, Expected) in [
 			("*", "1.152.0", true),
 			("^1.80.0", "1.152.0", true),
@@ -2030,7 +2030,7 @@ mod Tests {
 	}
 
 	#[test]
-	fn engine_object_check_preserves_missing_and_empty_product_rules() {
+	fn Check_Engine_Object_Preserving_Missing_And_Empty_Product_Rules() {
 		let Engines = json!({ "vscode": "^1.80.0" });
 
 		assert!(Is_Engine_Compatible(&Engines, "1.152.0"));
@@ -2045,7 +2045,7 @@ mod Tests {
 	}
 
 	#[test]
-	fn npm_ranges_preserve_package_placement_semantics() {
+	fn Preserve_Package_Placement_Semantics_In_NPM_Ranges() {
 		for (Range, Version, Expected) in [
 			(">=18", "20.11.1", true),
 			(">=18", "16.20.0", false),
@@ -2103,7 +2103,7 @@ mod Tests {
 	}
 
 	#[test]
-	fn version_ordering_preserves_marketplace_and_placement_rules() {
+	fn Preserve_Marketplace_And_Placement_Rules_In_Version_Ordering() {
 		assert_eq!(Compare_Version("1.10.0", "1.9.0"), Ordering::Greater);
 
 		assert_eq!(Compare_Version("2.0.0", "2.0.0-beta"), Ordering::Greater);
@@ -2131,7 +2131,7 @@ mod Tests {
 	}
 
 	#[test]
-	fn target_platform_spelling_and_compatibility_are_shared() {
+	fn Share_Target_Platform_Spelling_And_Compatibility() {
 		let Host = Current_Target_Platform();
 
 		assert!(Host.contains('-'));
@@ -2210,7 +2210,7 @@ mod Tests {
 	}
 
 	#[test]
-	fn proposals_declare_grant_and_refuse_with_reasons() {
+	fn Declare_Proposals_Grant_And_Refuse_With_Reasons() {
 		assert_eq!(
 			Proposals_Of(&json!({
 				"enabledApiProposals": ["b", "a", "a"]
@@ -2273,7 +2273,7 @@ mod Tests {
 	}
 
 	#[test]
-	fn dependencies_preserve_order_and_refuse_missing_entries() {
+	fn Preserve_Dependency_Order_And_Refuse_Missing_Entries() {
 		let Value = json!({
 			"extensionDependencies": ["vscode.b", "vscode.a", "vscode.b"]
 		});
@@ -2319,7 +2319,7 @@ mod Tests {
 	}
 
 	#[test]
-	fn vsix_fields_facts_and_pins_are_typed() {
+	fn Type_VSIX_Fields_Facts_And_Pins() {
 		assert!(Validate_Field("name", "my-extension").is_ok());
 
 		assert!(Validate_Field("version", "1.2.3-beta+build").is_ok());
@@ -2378,7 +2378,7 @@ mod Tests {
 	}
 
 	#[test]
-	fn one_resolver_combines_engine_platform_proposals_and_dependencies() {
+	fn Combine_Engine_Platform_Proposals_And_Dependencies_In_One_Resolver() {
 		let Value = json!({
 			"enabledApiProposals": ["proposal.a"],
 			"engines": { "vscode": "^1.80.0" },
@@ -2454,6 +2454,25 @@ mod Tests {
 		let (_, Outcome) = Parse_And_Resolve("ext", &Value, &Builtin);
 
 		assert_eq!(Outcome, Compatibility::Compatible);
+	}
+
+	/// Contract law rows: accepted and refused engine verdicts partition the
+	/// range set and coverage is monotone over required engines.
+	#[test]
+	fn Emit_Held_Law_Rows_For_Engine_Compatibility_Coverage() {
+		let Ranges = [("*", "1.152.0", true), ("^1.80.0", "1.152.0", true), ("^1.80.0", "2.0.0", false)];
+
+		let Accepted = Ranges.iter().filter(|Entry| Engine_Range_Allows(Entry.0, Entry.1)).count();
+
+		let Refused = Ranges.len() - Accepted;
+
+		let mut Rows = Carrier::Contract_Law_Rows();
+
+		Rows.push(Carrier::Verify_Measurement_Additivity(Accepted + Refused, Ranges.len(), "accepted and refused verdicts partition the range set"));
+
+		Rows.push(Carrier::Verify_Coverage_Monotonicity(Carrier::ContainerCount::New(2), Carrier::ContainerCount::New(4), Carrier::ContainerCount::New(8), "compatibility coverage is monotone over required engines"));
+
+		assert!(Carrier::Assert_Held_Laws(&Rows).Validate().is_ok());
 	}
 }
 

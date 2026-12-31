@@ -23,12 +23,12 @@
 //! - Snapshot only; no writes.
 
 /// Every table a consumer usually needs together, loaded once.
-pub struct Type {
+pub struct FoundationSnapshotType {
 	pub Services:Vec<Service::Type>,
 
-	pub Claims:Vec<Claim::Type>,
+	pub Claims:Vec<Claim::WorkflowClaim>,
 
-	pub Artefacts:Vec<Publish::Published::Struct>,
+	pub Artefacts:Vec<Publish::Published::PublishPublished>,
 }
 
 #[path = "Snapshot/Emit_Load.rs"]
@@ -52,7 +52,7 @@ pub mod Emit;
 #[cfg(test)]
 mod Test {
 	#[test]
-	fn Emit_Load_Optional_Returns_None_For_Unseeded_Store() {
+	fn Report_Absence_Through_Optional_Load_While_Strict_Load_Refuses_Unseeded_Store() {
 		let Path = TestSupport::Scratch::File::Fn(
 			"store-snapshot-unseeded",
 			"",
@@ -78,6 +78,7 @@ mod Test {
 
 	use super::*;
 }
+
 
 use std::path::Path;
 

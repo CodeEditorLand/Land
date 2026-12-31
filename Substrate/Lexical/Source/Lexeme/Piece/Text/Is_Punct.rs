@@ -21,6 +21,6 @@ use proc_macro2::{
 };
 
 use crate::Lexeme::Piece::{
-	Enum as Piece,
-	Token::{Kind::Enum as Kind, Leaf::Struct as Leaf},
+	LexemePiece as Piece,
+	Token::{Kind::TokenKindEnum as Kind, Leaf::TokenLeaf as Leaf},
 };

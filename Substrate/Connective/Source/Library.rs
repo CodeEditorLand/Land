@@ -4,6 +4,10 @@
 //!
 //! - No re-exports here: callers name the owners directly, `Compositional` for
 //!   the graph, regime and build vocabulary and `Operational` for `Activation`.
+//! - The crate is a documented empty retired facade: no code, no Carrier rows
+//!   and no re-exports. Its `Test/` targets are integration tests for the
+//!   owning `Compositional` and `Operational` crates (they import the owners
+//!   directly and never the facade).
 //!
 //! ## Limits
 //!

@@ -9,4 +9,4 @@
 //!
 //! - Uses the trait defaults only.
 
-impl super::super::Provider::Trait for super::Struct {}
+impl super::super::Provider::ProviderProvider for super::ProviderEmpty {}

@@ -23,7 +23,7 @@
 use std::path::Path;
 
 /// Filters and error policy of one recursive file scan.
-pub struct Struct<'a> {
+pub struct ScanOptionsRow<'a> {
 	/// Exact file extensions without the leading dot; empty keeps every file.
 	pub Extensions:&'a [&'a str],
 
@@ -56,11 +56,11 @@ pub struct Struct<'a> {
 	pub Refuse_Errors:bool,
 }
 
-impl<'a> Struct<'a> {
+impl<'a> ScanOptionsRow<'a> {
 	/// The default filter: every file, no skipped names, no link following and
 	/// ignored unreadable entries.
 	pub fn Empty() -> Self {
-		Struct {
+		ScanOptionsRow {
 			Extensions:&[],
 
 			Suffixes:&[],
@@ -84,6 +84,6 @@ impl<'a> Struct<'a> {
 	}
 }
 
-impl<'a> Default for Struct<'a> {
+impl<'a> Default for ScanOptionsRow<'a> {
 	fn default() -> Self { Self::Empty() }
 }

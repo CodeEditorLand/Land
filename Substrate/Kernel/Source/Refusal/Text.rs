@@ -9,11 +9,11 @@
 //!
 //! - No nested causes, error codes or extra formatting.
 
-impl Struct {
+impl KernelRefusal {
 	/// Render the refusal as `<Kind>: <Detail>`.
 	pub fn Text(&self) -> String {
 		format!("{}: {}", self.Kind.Name(), self.Detail)
 	}
 }
 
-use super::Struct;
+use super::KernelRefusal;

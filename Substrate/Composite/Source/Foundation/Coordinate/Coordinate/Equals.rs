@@ -7,5 +7,5 @@ impl Coordinate {
 	}
 }
 
-use super::Struct as Coordinate;
-use crate::Vocabulary::Predicate::Match::Equals::Struct as Equals;
+use super::CoordinateCoordinate as Coordinate;
+use crate::Vocabulary::Predicate::Match::Equals::MatchEquals as Equals;

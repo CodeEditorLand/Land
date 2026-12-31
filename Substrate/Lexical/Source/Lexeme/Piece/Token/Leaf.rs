@@ -18,7 +18,7 @@ pub mod Trivia;
 
 /// One leaf token with its kind, exact text, span and jointness.
 #[derive(Debug, Clone)]
-pub struct Struct {
+pub struct TokenLeaf {
 	/// The neutral token kind.
 	pub Kind:Kind,
 
@@ -43,4 +43,4 @@ use proc_macro2::{
 	TokenTree as Pm_Tree,
 };
 
-use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
+use crate::Lexeme::Piece::Token::Kind::TokenKindEnum as Kind;

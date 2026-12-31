@@ -2,7 +2,7 @@
 
 /// One Composite Division.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum Enum {
+pub enum CatalogueDivision {
 	Survey,
 
 	Notation,

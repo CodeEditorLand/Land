@@ -4,5 +4,5 @@ impl Predicate for Contains {
 	fn Matches(&self, Value:&str) -> bool { Value.contains(&self.0) }
 }
 
-use super::Struct as Contains;
-use crate::Vocabulary::Predicate::Contract::Predicate::Trait as Predicate;
+use super::MatchContains as Contains;
+use crate::Vocabulary::Predicate::Contract::Predicate::ContractPredicateTrait as Predicate;

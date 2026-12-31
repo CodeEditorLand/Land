@@ -13,4 +13,4 @@ pub fn Fn(_Reason:Reason) -> Result<Value, String> { Ok(Value::Null) }
 
 use serde_json::Value;
 
-use super::Reason::Struct as Reason;
+use super::Reason::DiscardReasonRow as Reason;

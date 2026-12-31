@@ -11,4 +11,4 @@ fn Fn() {
 	assert!(Set.Has("beta"));
 }
 
-use Compositional::Cfg::Cfg::Struct as Cfg;
+use Compositional::Cfg::Cfg::CfgCfg as Cfg;

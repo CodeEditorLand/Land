@@ -20,21 +20,23 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// Every non-empty family records its canonical digest in Metadata.
 	for Family in crate::Foundation::Family::All::Fn() {
-		if Snapshot.Count(Family.Name).unwrap_or(0) == 0 {
+		let Name = Family.Name();
+
+		if Snapshot.Count(&Name).unwrap_or(0) == 0 {
 			continue;
 		}
 
-		let Actual = Snapshot.Digest(Family.Name).unwrap_or_default();
+		let Actual = Snapshot.Digest(&Name).unwrap_or_default();
 
-		let Key = Family.Projection.unwrap_or(Family.Name);
+		let Key = Family.Projection().unwrap_or_else(|| Name.clone());
 
-		match Snapshot.Stored_Digest(Key).unwrap_or(None) {
+		match Snapshot.Stored_Digest(&Key).unwrap_or(None) {
 			Some(Stored) if Stored == Actual => {},
 
 			Some(Stored) => {
 				Out.push(One(
 					"Every_Family_Has_A_Digest",
-					Family.Name,
+					&Name,
 					"Error",
 					&format!(
 						"stored digest {Stored} differs from table digest \
@@ -46,7 +48,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			None => {
 				Out.push(One(
 					"Every_Family_Has_A_Digest",
-					Family.Name,
+					&Name,
 					"Error",
 					"family has rows but records no Metadata/<Family>/digest",
 				))
@@ -60,6 +62,6 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 use std::path::Path;
 
 use super::super::super::super::{
-	Diagnostic::Struct as Diagnostic,
+	Diagnostic::CheckDiagnostic as Diagnostic,
 	One::Fn as One,
 };

@@ -20,4 +20,4 @@ fn Fn() {
 	assert!(!Shape::Many(3).Is_Single());
 }
 
-use Kernel::Shape::Enum as Shape;
+use Kernel::Shape::KernelShapeEnum as Shape;

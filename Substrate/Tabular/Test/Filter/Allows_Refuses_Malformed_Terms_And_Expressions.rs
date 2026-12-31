@@ -2,26 +2,37 @@
 
 #[test]
 fn Fn() {
-	let Row = json!({ "sender": "alice" });
+	let Row = Carrier::TypeDescriptor::New(
+		String::from("Tabular.Family.Example"),
 
-	assert!(!Allows("sender alice", &Row));
+		String::from("Example"),
 
-	assert!(!Allows("sender=", &Row));
+		Carrier::TypeFamily::Enum::Structure,
 
-	assert!(!Allows("=alice", &Row));
+		Carrier::TypeCategory::Enum::Schema,
 
-	assert!(!Allows("sender!= ", &Row));
+		Carrier::MetaType::Enum::Structure,
+	)
+	.With_Role(Carrier::TypeRole::Enum::Container)
+	.With_Capability(Carrier::Capability::Enum::Contain);
 
-	assert!(!Allows("sender=alice &&", &Row));
+	assert!(!Allows("Name Example", &Row));
 
-	assert!(!Allows("&& sender=alice", &Row));
+	assert!(!Allows("Name=", &Row));
 
-	assert!(!Allows("sender=alice && && draft=false", &Row));
+	assert!(!Allows("=Example", &Row));
+
+	assert!(!Allows("Name!= ", &Row));
+
+	assert!(!Allows("Name=Example &&", &Row));
+
+	assert!(!Allows("&& Name=Example", &Row));
+
+	assert!(!Allows("Name=Example && && ID=String", &Row));
 
 	assert!(!Allows("", &Row));
 
 	assert!(!Allows("   ", &Row));
 }
 
-use serde_json::json;
 use Tabular::Query::Filter::Allows::Fn as Allows;

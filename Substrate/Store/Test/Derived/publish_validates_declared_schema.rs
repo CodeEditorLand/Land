@@ -4,21 +4,21 @@
 fn Fn() {
 	let Store = crate::Support::Shared::Scratch::Fn("derived-schema-validate");
 
-	let Valid = Row::Type {
-		Kind:Kind::Enum::CrossLanguage,
+	let Valid = Row::DerivedRowType {
+		Kind:Kind::DerivedKindEnum::CrossLanguage,
 
 		Key:String::from("Sample"),
 
 		Values:vec![
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Contract"),
 
-				Value:Value::Enum::Text(String::from("Sample")),
+				Value:Value::DerivedValueEnum::Text(String::from("Sample")),
 			},
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Fields"),
 
-				Value:Value::Enum::TextList(vec![String::from("id:string")]),
+				Value:Value::DerivedValueEnum::TextList(vec![String::from("id:string")]),
 			},
 		],
 
@@ -30,7 +30,7 @@ fn Fn() {
 	assert_eq!(Publish::Fn(&Store, &[Valid.clone()]).expect("publishes"), 1);
 
 	assert_eq!(
-		Read::Fn(&Store, Kind::Enum::CrossLanguage).expect("reads"),
+		Read::Fn(&Store, Kind::DerivedKindEnum::CrossLanguage).expect("reads"),
 		vec![Valid.clone()]
 	);
 
@@ -58,9 +58,9 @@ fn Fn() {
 	};
 
 	let Metadata:serde_json::Value =
-		serde_json::from_slice(&Bytes).expect("decodes metadata");
+		LibraryStore::Foundation::Metadata::Decode(&Bytes).expect("decodes metadata");
 
-	let Expected_Schema = Kind::Enum::CrossLanguage.Schema();
+	let Expected_Schema = Kind::DerivedKindEnum::CrossLanguage.Schema();
 
 	assert_eq!(
 		Metadata.get("Schema").and_then(|Each| Each.as_str()),
@@ -87,10 +87,10 @@ fn Fn() {
 
 	Undeclared.Key = String::from("Other");
 
-	Undeclared.Values.push(Column::Type {
+	Undeclared.Values.push(Column::DerivedColumn {
 		Name:String::from("Owner"),
 
-		Value:Value::Enum::Text(String::from("Sky")),
+		Value:Value::DerivedValueEnum::Text(String::from("Sky")),
 	});
 
 	let Problem = Publish::Fn(&Store, &[Undeclared])
@@ -103,7 +103,7 @@ fn Fn() {
 
 	Wrong.Key = String::from("Other");
 
-	Wrong.Values[0].Value = Value::Enum::Flag(true);
+	Wrong.Values[0].Value = Value::DerivedValueEnum::Flag(true);
 
 	let Problem =
 		Publish::Fn(&Store, &[Wrong]).expect_err("wrong shape refused");
@@ -111,7 +111,7 @@ fn Fn() {
 	assert!(Problem.contains("shape"), "problem was: {Problem}");
 
 	assert_eq!(
-		Read::Fn(&Store, Kind::Enum::CrossLanguage).expect("reads"),
+		Read::Fn(&Store, Kind::DerivedKindEnum::CrossLanguage).expect("reads"),
 		vec![Valid]
 	);
 

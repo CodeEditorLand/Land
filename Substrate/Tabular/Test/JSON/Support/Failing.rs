@@ -1,6 +1,6 @@
 //! # Tabular::Test::JSON::Support::Failing
 
-pub struct Struct;
+pub struct SupportFailing;
 
 #[path = "Failing/ImplSerialize.rs"]
 pub mod ImplSerialize;

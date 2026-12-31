@@ -11,7 +11,7 @@ pub fn Fn(Files:&[(String, usize, String)]) -> Result<String, String> {
 
 	let Digest = Projective::File::Digest_Of::Fn(&List);
 
-	let mut Text = Hosted::Text::Builder::Struct::New();
+	let mut Text = Hosted::Text::Builder::TextBuilderRow::New();
 
 	Text.Text(&Store::Build::Emit::Table_Header::Fn(
 		"Settlement",

@@ -8,7 +8,7 @@
 //!
 //! - Six states only.
 
-impl super::Enum {
+impl super::ActivationStateEnum {
 	/// Every state.
 	pub fn All() -> [Self; 6] {
 		[

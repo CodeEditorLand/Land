@@ -20,7 +20,7 @@
 
 /// Remove every record of the cache database.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::Struct,
+	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
 	Clock:&dyn Hosted::Time::Clock,
 ) -> Result<usize, String> {

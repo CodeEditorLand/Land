@@ -8,19 +8,19 @@
 //!
 //! - Fixed words: `Complete`, `Partial`, `Unresolved`, `NotApplicable`.
 
-impl Enum {
+impl IdentityCoverageEnum {
 	/// The word this coverage is spelled by.
 	pub fn Word(&self) -> &'static str {
 		match self {
-			Enum::Complete(_) => "Complete",
+			IdentityCoverageEnum::Complete(_) => "Complete",
 
-			Enum::Partial(_) => "Partial",
+			IdentityCoverageEnum::Partial(_) => "Partial",
 
-			Enum::Unresolved => "Unresolved",
+			IdentityCoverageEnum::Unresolved => "Unresolved",
 
-			Enum::NotApplicable => "NotApplicable",
+			IdentityCoverageEnum::NotApplicable => "NotApplicable",
 		}
 	}
 }
 
-use super::Enum;
+use super::IdentityCoverageEnum;

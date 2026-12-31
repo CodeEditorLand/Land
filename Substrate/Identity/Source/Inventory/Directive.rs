@@ -24,8 +24,8 @@
 //! so editing one list cannot leave the other out of date.
 
 /// The Cargo directives one inventory produces.
-pub fn Fn(Inventory:&super::Struct) -> Vec<String> {
-	let mut Out = Compositional::Build::Build::Struct::New();
+pub fn Fn(Inventory:&super::IdentityInventory) -> Vec<String> {
+	let mut Out = Compositional::Build::Build::BuildBuild::New();
 
 	for Each in Inventory
 		.Files
@@ -38,11 +38,11 @@ pub fn Fn(Inventory:&super::Struct) -> Vec<String> {
 
 	for Each in &Inventory.Environment {
 		match Each.Class {
-			Class::Enum::External => {
+			Class::InventoryClass::External => {
 				Out.Watch_Env_Exact(&Each.Name);
 			},
 
-			Class::Enum::Cargo => {},
+			Class::InventoryClass::Cargo => {},
 		}
 	}
 

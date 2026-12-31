@@ -3,7 +3,7 @@
 #[test]
 fn Fn() {
 	let Qualification =
-		Composite::Material::Provider::Qualification::Struct::New(
+		Composite::Material::Provider::Qualification::ProviderQualification::New(
 			"Notation/Seal",
 			"receipt:42",
 		);
@@ -11,13 +11,13 @@ fn Fn() {
 	Qualification.Check().unwrap();
 
 	assert_eq!(
-		Composite::Material::Provider::Qualification::Struct::Parse(
+		Composite::Material::Provider::Qualification::ProviderQualification::Parse(
 			&Qualification.Text()
 		),
 		Some(Qualification.clone())
 	);
 
-	let Provider = Composite::Material::Provider::Provider::Struct::New(
+	let Provider = Composite::Material::Provider::Provider::ProviderProvider::New(
 		"SealProvider",
 		"Notation/Seal",
 		"Land::Composite::Seal",
@@ -29,7 +29,7 @@ fn Fn() {
 	assert!(Provider.Is_Qualified());
 
 	assert_eq!(
-		Composite::Material::Provider::Provider::Struct::Parse(
+		Composite::Material::Provider::Provider::ProviderProvider::Parse(
 			&Provider.Text()
 		)
 		.expect("parse"),
@@ -50,17 +50,17 @@ fn Fn() {
 
 use Composite::{
 	Foundation::{
-		Coordinate::Coordinate::Struct as Coordinate,
-		Delta::Delta::Enum as Delta,
+		Coordinate::Coordinate::CoordinateCoordinate as Coordinate,
+		Delta::Delta::DeltaDelta as Delta,
 		Seal,
 	},
-	Material::{Assembly::Struct as Assembly, Material::Struct as Material},
-	Structure::Level::Level::Enum as Level,
+	Material::{Assembly::MaterialAssembly as Assembly, Material::MaterialMaterial as Material},
+	Structure::Level::Level::LevelLevelEnum as Level,
 	Vocabulary::{
-		Catalogue::Division::Enum as Division,
+		Catalogue::Division::CatalogueDivision as Division,
 		Predicate::{
 			Compose::Not,
-			Contract::Predicate::Trait as Predicate,
+			Contract::Predicate::ContractPredicateTrait as Predicate,
 			Match::{Contains, Equals, Prefix},
 		},
 	},

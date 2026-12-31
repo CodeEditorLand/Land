@@ -1,7 +1,7 @@
 //! # Spatial::Test::Reflow::Support::Record
 
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct SupportRecordRow {
 	pub ID:String,
 
 	pub Path:String,
@@ -25,7 +25,7 @@ use Spatial::{
 	Reflow::{
 		Apply::Fn as Apply,
 		Batch::Fn as Batch,
-		Row::Trait as Row,
+		Row::ReflowRowTrait as Row,
 		Stale::Fn as Stale,
 	},
 };

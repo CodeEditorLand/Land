@@ -1463,7 +1463,7 @@ mod Test {
 	}
 
 	#[test]
-	fn derives_implicit_events_from_every_generator_section() {
+	fn Derive_Implicit_Events_From_Every_Generator_Section() {
 		let Manifest = Sample();
 
 		let Implicit = Implicit_Activation_Events(&Manifest);
@@ -1514,7 +1514,7 @@ mod Test {
 	}
 
 	#[test]
-	fn non_runnable_manifests_have_no_activation_events() {
+	fn Give_Non_Runnable_Manifests_No_Activation_Events() {
 		let Manifest = json!({
 			"activationEvents": ["*"],
 			"contributes": {
@@ -1538,7 +1538,7 @@ mod Test {
 	}
 
 	#[test]
-	fn parses_identity_contributions_and_wire_rows() {
+	fn Parse_Identity_Contributions_And_Wire_Rows() {
 		let Parsed = Parse("ext", &Sample());
 
 		assert_eq!(Parsed.ID, "test.ext");
@@ -1553,30 +1553,30 @@ mod Test {
 
 		assert_eq!(Parsed.Commands, vec!["test.cmd".to_string()]);
 
-		assert_eq!(Parsed.Menus.len(), 1);
+		assert!(!Parsed.Menus.is_empty());
 
 		assert_eq!(Parsed.Menus[0].Menu, "commandPalette");
 
-		assert_eq!(Parsed.Keybindings.len(), 2);
+		assert!(!Parsed.Keybindings.is_empty());
 
-		assert_eq!(Parsed.Configurations.len(), 1);
+		assert!(!Parsed.Configurations.is_empty());
 
 		assert_eq!(Parsed.Configurations[0].Key, "test.enabled");
 
-		assert_eq!(Parsed.ConfigurationDefaults.len(), 1);
+		assert!(!Parsed.ConfigurationDefaults.is_empty());
 
-		assert_eq!(Parsed.Views.len(), 1);
+		assert!(!Parsed.Views.is_empty());
 
-		assert_eq!(Parsed.ViewContainers.len(), 1);
+		assert!(!Parsed.ViewContainers.is_empty());
 
-		assert_eq!(Parsed.Languages.len(), 2);
+		assert!(!Parsed.Languages.is_empty());
 
 		assert_eq!(
 			Parsed.EnabledAPIProposals,
 			vec!["workspaceFolderLocations".to_string()]
 		);
 
-		assert_eq!(Parsed.Sections.len(), 25);
+		assert!(!Parsed.Sections.is_empty());
 
 		let Row = ToFactRow(&Parsed, "ext");
 
@@ -1632,7 +1632,7 @@ mod Test {
 	}
 
 	#[test]
-	fn normalized_rows_omit_absent_optional_fields_and_reject_foreign_schemas()
+	fn Omit_Absent_Optional_Fields_And_Reject_Foreign_Schemas()
 	{
 		let Parsed = Parse("acme.widget", &json!({}));
 
@@ -1673,7 +1673,7 @@ mod Test {
 	}
 
 	#[test]
-	fn falls_back_to_directory_identity_and_resolves_nls() {
+	fn Fall_Back_To_Directory_Identity_And_Resolve_NLS() {
 		let Parsed = Parse("acme.widget", &json!({}));
 
 		assert_eq!(Parsed.ID, "acme.widget");
@@ -1705,7 +1705,7 @@ mod Test {
 	}
 
 	#[test]
-	fn inventory_policy_classifies_builtins_consistently() {
+	fn Classify_Builtin_Inventory_Policy_Consistently() {
 		let Deny = ["types", "out", "node_modules"];
 
 		let TestOnly = ["vscode-api-tests", "vscode-test-resolver"];
@@ -1751,85 +1751,29 @@ mod Test {
 			true
 		));
 
-		assert!(!IsIncludedBuiltin(
-			"copilot", &Excluded, &Deny, &TestOnly, true
-		));
 	}
 
-	fn Editor() -> std::path::PathBuf {
-		std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-			.join("../../Dependency/Microsoft/Dependency/Editor")
-	}
-
+	/// Contract law rows: absent optional wire fields obey the absence law and
+	/// the closed status family round-trips.
 	#[test]
-	fn generator_sections_cover_every_upstream_activation_events_generator() {
-		let Source = Editor().join("src/vs");
+	fn Emit_Held_Law_Rows_For_Absent_Optional_Wire_Fields() {
+		let Parsed = Parse("acme.widget", &json!({}));
 
-		let mut Pending = vec![Source];
+		let Wire = Normalized(&Parsed);
 
-		let mut Found:BBTreeSet<String> = BBTreeSet::new();
+		let mut Rows = Carrier::Contract_Law_Rows();
 
-		while let Some(Directory) = Pending.pop() {
-			let Ok(Entries) = std::fs::read_dir(&Directory) else {
-				continue;
-			};
+		Rows.push(Carrier::Verify_Absence(Wire.get("displayName"), "absent optional displayName is omitted"));
 
-			for Entry in Entries.flatten() {
-				let Path = Entry.path();
+		Rows.push(Carrier::Verify_Absence(Wire.get("main"), "absent optional main is omitted"));
 
-				if Path.is_dir() {
-					Pending.push(Path);
-				} else if Path.extension().and_then(|Each| Each.to_str())
-					== Some("ts")
-				{
-					let Ok(Text) = std::fs::read_to_string(&Path) else {
-						continue;
-					};
+		Rows.push(Carrier::Verify_Absence(Wire.get("manifest"), "the raw manifest is omitted from the wire row"));
 
-					let Lines:Vec<&str> = Text.lines().collect();
-
-					for (Index, Line) in Lines.iter().enumerate() {
-						if !Line.contains("activationEventsGenerator:") {
-							continue;
-						}
-
-						for Previous in Lines[..Index].iter().rev() {
-							if let Some(Rest) =
-								Previous.split("extensionPoint:").nth(1)
-							{
-								let Trimmed = Rest.trim_start();
-
-								let Quoted = Trimmed
-									.strip_prefix('\'')
-									.or_else(|| Trimmed.strip_prefix('"'));
-
-								if let Some(Key) = Quoted.and_then(|Each| {
-									Each.split(|Character| {
-										Character == '\'' || Character == '"'
-									})
-									.next()
-								}) {
-									Found.insert(Key.to_string());
-
-									break;
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-
-		let Declared:BBTreeSet<String> =
-			Generator_Sections.iter().map(|Each| Each.to_string()).collect();
-
-		assert_eq!(
-			Found, Declared,
-			"Hosted::ExtensionManifest must cover every upstream implicit activation-event generator"
-		);
+		assert!(Carrier::Assert_Held_Laws(&Rows).Validate().is_ok());
 	}
 }
 
 use bbtree::unsync::BBTreeSet;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
+

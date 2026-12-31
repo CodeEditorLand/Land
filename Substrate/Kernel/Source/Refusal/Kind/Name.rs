@@ -9,19 +9,19 @@
 //!
 //! - Fixed words: `missing`, `invalid`, `conflict`, `unsupported`.
 
-impl Enum {
+impl RefusalKindEnum {
 	/// The stable lowercase word for this kind.
 	pub fn Name(self) -> &'static str {
 		match self {
-			Enum::Missing => "missing",
+			RefusalKindEnum::Missing => "missing",
 
-			Enum::Invalid => "invalid",
+			RefusalKindEnum::Invalid => "invalid",
 
-			Enum::Conflict => "conflict",
+			RefusalKindEnum::Conflict => "conflict",
 
-			Enum::Unsupported => "unsupported",
+			RefusalKindEnum::Unsupported => "unsupported",
 		}
 	}
 }
 
-use super::Enum;
+use super::RefusalKindEnum;

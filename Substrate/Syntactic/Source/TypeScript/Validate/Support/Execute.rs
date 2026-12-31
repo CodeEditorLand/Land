@@ -36,35 +36,47 @@ pub(in crate::TypeScript::Validate) fn Fn(
 			},
 		};
 
-	let mut Report = Report {
-		Diagnostics:match Sys.Diagnostics.lock() {
-			Ok(Each) => Each.clone(),
+	let Diagnostics = match Sys.Diagnostics.lock() {
+		Ok(Each) => Each.clone(),
 
-			Err(_) => Vec::new(),
-		},
-
-		Output:match Sys.Buffer.lock() {
-			Ok(Each) => Each.clone(),
-
-			Err(_) => String::new(),
-		},
-
-		Status,
-
-		..Report::default()
+		Err(_) => Vec::new(),
 	};
 
-	for Each in &Report.Diagnostics {
-		match Each.Severity.as_str() {
-			"error" => Report.Errors += 1,
+	let Output = match Sys.Buffer.lock() {
+		Ok(Each) => Each.clone(),
 
-			"warning" => Report.Warnings += 1,
+		Err(_) => String::new(),
+	};
+
+	let mut Errors = 0usize;
+
+	let mut Warnings = 0usize;
+
+	for Each in &Diagnostics {
+		match Each.Body.Severity.as_str() {
+			"error" => Errors += 1,
+
+			"warning" => Warnings += 1,
 
 			_ => {},
 		}
 	}
 
-	Report
+	Report::From_Body(
+		String::from("TypeScriptValidateReport"),
+
+		crate::TypeScript::Validate::Report::Body {
+			Diagnostics,
+
+			Errors,
+
+			Warnings,
+
+			Status,
+
+			Output,
+		},
+	)
 }
 
 use std::{
@@ -84,7 +96,7 @@ use tsrs_execute::{
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
 
 use crate::TypeScript::Validate::{
-	Capture::Struct as Capture,
-	Report::Struct as Report,
+	Capture::ValidateCapture as Capture,
+	Report::ValidateReportRow as Report,
 	Support::{Arguments::Fn as Arguments, Lock::Const as COMPILER_LOCK},
 };

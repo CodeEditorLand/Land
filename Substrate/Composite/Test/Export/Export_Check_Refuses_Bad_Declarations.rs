@@ -56,6 +56,6 @@ fn Fn() {
 	assert!(Export::Parse("Rest/transform|Rest|rest.assembly").is_none());
 }
 
-use Composite::Vocabulary::Export::Export::Struct as Export;
+use Composite::Vocabulary::Export::Export::ExportExport as Export;
 
 use crate::Support::Sample::Fn as Sample;

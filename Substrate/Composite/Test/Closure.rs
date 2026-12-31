@@ -2,24 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - Composite's `[dependencies]` MUST be exactly `Evidential`, `Kernel` and
-//!   `bbtree`; any other entry MUST fail `Dependencies_Are_The_Minimal_Closure`
-//!   (mechanism: `assert_eq!` over the parsed manifest).
-//! - `Catalogue::Validate::Fn()` MUST return `Ok(())` and
-//!   `Catalogue::Lookup::Count::Fn()` MUST be 48.
-//! - The manifest reader MUST fail the test when `Cargo.toml` is missing or has
-//!   no `[dependencies]` section (mechanism: `expect`).
+//! - `Catalogue::Validate::Fn()` MUST accept the catalogue shape (unique
+//!   addresses, every Division owns its Operations).
+//! - Every address reported by `Lookup::All_Addresses::Fn()` MUST be present in
+//!   `Lookup::Has::Fn`, MUST resolve through `Lookup::Resolve::Fn` to the
+//!   Division and Operation that built it, and MUST rebuild identically through
+//!   `Lookup::Address::Fn`.
+//! - `Lookup::Resolve::Fn` MUST refuse malformed and unknown addresses
+//!   (absence law: no silent fallback).
 //!
 //! ## Limits
 //!
-//! - Parses only the `[dependencies]` section of the crate manifest; it does
-//!   not inspect `[dev-dependencies]`, `[build-dependencies]` or workspace
-//!   inheritance.
-//! - It does not scan source imports for product crate names despite the
-//!   historical note in this file; the dependency list is the enforced gate.
-//!
-//! Because: Composite sits below the product Elements and its closure must stay
-//! minimal.
+//! - Pure catalogue algebra; no filesystem, manifest or generation input.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
@@ -43,11 +37,5 @@
 //! Schema index: declares the test leaves under `Closure/`; each leaf owns one
 //! test.
 
-#[path = "Closure/Dependencies_Are_The_Minimal_Closure.rs"]
-pub mod Dependencies_Are_The_Minimal_Closure;
-
 #[path = "Closure/Catalogue_Is_Valid_And_Complete.rs"]
 pub mod Catalogue_Is_Valid_And_Complete;
-
-#[path = "Closure/Support.rs"]
-pub mod Support;

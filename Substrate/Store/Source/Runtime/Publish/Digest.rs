@@ -47,7 +47,7 @@ pub fn Fn(At:&Path) -> Result<String, String> {
 
 	// Fold in path order: the same tree hashes the same however the threads
 	// ran.
-	let mut Hasher = Hosted::Digest::Stream::Struct::New();
+	let mut Hasher = Hosted::Digest::Stream::DigestStream::New();
 
 	for (Relative, File_Digest) in Hashed {
 		Hasher.Update(Relative.as_bytes());

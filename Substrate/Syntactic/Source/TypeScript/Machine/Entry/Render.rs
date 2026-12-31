@@ -9,7 +9,7 @@
 pub fn Fn(
 	Source:&str,
 
-	Patches:&[(String, Model::Value::Enum)],
+	Patches:&[(String, Model::Value::ModelValueEnum)],
 ) -> Result<String, String> {
 	let mut Machine = Machine::Read(Source)?;
 
@@ -26,4 +26,4 @@ pub fn Fn(
 	Ok(Machine.Output)
 }
 
-use crate::TypeScript::{Machine::Struct as Machine, Model};
+use crate::TypeScript::{Machine::TypeScriptMachine as Machine, Model};

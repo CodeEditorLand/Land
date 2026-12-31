@@ -45,7 +45,7 @@ impl Connective {
 	}
 }
 
-use super::Struct as Connective;
+use super::StructureConnective as Connective;
 use crate::Graph::{
 	Fold::{
 		Canonical::Fn as Canonical,
@@ -53,8 +53,8 @@ use crate::Graph::{
 		Find_Cycle::Fn as Find_Cycle,
 	},
 	Structure::{
-		Connection::Struct as Connection,
-		Fold_Error::Enum as Fold_Error,
+		Connection::StructureConnection as Connection,
+		Fold_Error::StructureFold_Error as Fold_Error,
 	},
-	Vocabulary::{Digest::Type as Digest, Node::Enum as Node},
+	Vocabulary::{Digest::VocabularyDigest as Digest, Node::VocabularyNode as Node},
 };

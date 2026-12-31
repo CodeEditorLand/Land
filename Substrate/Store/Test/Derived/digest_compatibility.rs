@@ -78,26 +78,26 @@ fn Put_Row(Store:&std::path::Path, Key:&str, Bytes:&[u8]) {
 fn Fn() {
 	let Store = crate::Support::Shared::Scratch::Fn("derived-digest");
 
-	let Valid = Row::Type {
-		Kind:Kind::Enum::MainThreadProtocol,
+	let Valid = Row::DerivedRowType {
+		Kind:Kind::DerivedKindEnum::MainThreadProtocol,
 
 		Key:String::from("protocol.sample"),
 
 		Values:vec![
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Direction"),
 
-				Value:Value::Enum::Text(String::from("CocoonToMain")),
+				Value:Value::DerivedValueEnum::Text(String::from("CocoonToMain")),
 			},
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("ParameterShape"),
 
-				Value:Value::Enum::TextList(vec![String::from("id")]),
+				Value:Value::DerivedValueEnum::TextList(vec![String::from("id")]),
 			},
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Event"),
 
-				Value:Value::Enum::Flag(true),
+				Value:Value::DerivedValueEnum::Flag(true),
 			},
 		],
 
@@ -109,7 +109,7 @@ fn Fn() {
 	Publish::Fn(&Store, &[Valid.clone()]).expect("publishes");
 
 	assert_eq!(
-		Read::Fn(&Store, Kind::Enum::MainThreadProtocol).expect("reads"),
+		Read::Fn(&Store, Kind::DerivedKindEnum::MainThreadProtocol).expect("reads"),
 		vec![Valid.clone()]
 	);
 
@@ -119,7 +119,7 @@ fn Fn() {
 
 	// Legacy metadata without Digest, DigestAlgorithm or Rows stays readable.
 	let mut Legacy:serde_json::Value =
-		serde_json::from_slice(&Original).expect("decodes");
+		LibraryStore::Foundation::Metadata::Decode(&Original).expect("decodes");
 
 	if let Some(Object) = Legacy.as_object_mut() {
 		Object.remove("Digest");
@@ -136,14 +136,14 @@ fn Fn() {
 	);
 
 	assert_eq!(
-		Read::Fn(&Store, Kind::Enum::MainThreadProtocol)
+		Read::Fn(&Store, Kind::DerivedKindEnum::MainThreadProtocol)
 			.expect("legacy metadata readable"),
 		vec![Valid.clone()]
 	);
 
 	// A digest mismatch is refused by Read and reported by Audit.
 	let mut Bad_Digest:serde_json::Value =
-		serde_json::from_slice(&Original).expect("decodes");
+		LibraryStore::Foundation::Metadata::Decode(&Original).expect("decodes");
 
 	Bad_Digest["Digest"] = serde_json::Value::String("0".repeat(64));
 
@@ -153,7 +153,7 @@ fn Fn() {
 		&serde_json::to_vec(&Bad_Digest).expect("encodes"),
 	);
 
-	let Problem = Read::Fn(&Store, Kind::Enum::MainThreadProtocol)
+	let Problem = Read::Fn(&Store, Kind::DerivedKindEnum::MainThreadProtocol)
 		.expect_err("digest mismatch refused");
 
 	assert!(Problem.contains("digest"), "problem was: {Problem}");
@@ -168,7 +168,7 @@ fn Fn() {
 
 	// An unknown digest algorithm is refused by Read and reported by Audit.
 	let mut Bad_Algorithm:serde_json::Value =
-		serde_json::from_slice(&Original).expect("decodes");
+		LibraryStore::Foundation::Metadata::Decode(&Original).expect("decodes");
 
 	Bad_Algorithm["DigestAlgorithm"] =
 		serde_json::Value::String(String::from("Land.Derived.Digest/9"));
@@ -179,7 +179,7 @@ fn Fn() {
 		&serde_json::to_vec(&Bad_Algorithm).expect("encodes"),
 	);
 
-	let Problem = Read::Fn(&Store, Kind::Enum::MainThreadProtocol)
+	let Problem = Read::Fn(&Store, Kind::DerivedKindEnum::MainThreadProtocol)
 		.expect_err("unknown algorithm refused");
 
 	assert!(Problem.contains("digest algorithm"), "problem was: {Problem}");
@@ -194,7 +194,7 @@ fn Fn() {
 
 	// A row-count mismatch is refused by Read and reported by Audit.
 	let mut Bad_Count:serde_json::Value =
-		serde_json::from_slice(&Original).expect("decodes");
+		LibraryStore::Foundation::Metadata::Decode(&Original).expect("decodes");
 
 	Bad_Count["Rows"] = serde_json::Value::from(2u64);
 
@@ -204,7 +204,7 @@ fn Fn() {
 		&serde_json::to_vec(&Bad_Count).expect("encodes"),
 	);
 
-	let Problem = Read::Fn(&Store, Kind::Enum::MainThreadProtocol)
+	let Problem = Read::Fn(&Store, Kind::DerivedKindEnum::MainThreadProtocol)
 		.expect_err("row count mismatch refused");
 
 	assert!(Problem.contains("metadata rows"), "problem was: {Problem}");
@@ -224,7 +224,7 @@ fn Fn() {
 
 	Put_Row(&Store, "protocol.sample", b"BAD!");
 
-	let Problem = Read::Fn(&Store, Kind::Enum::MainThreadProtocol)
+	let Problem = Read::Fn(&Store, Kind::DerivedKindEnum::MainThreadProtocol)
 		.expect_err("corrupted row refused");
 
 	assert!(Problem.contains("bad magic"), "problem was: {Problem}");
@@ -242,7 +242,7 @@ fn Fn() {
 
 	Remove_Metadata(&Store, "Metadata/derived/MainThreadProtocol");
 
-	let Problem = Read::Fn(&Store, Kind::Enum::MainThreadProtocol)
+	let Problem = Read::Fn(&Store, Kind::DerivedKindEnum::MainThreadProtocol)
 		.expect_err("missing metadata refused");
 
 	assert!(Problem.contains("metadata"), "problem was: {Problem}");
@@ -252,7 +252,7 @@ fn Fn() {
 	assert!(Outcome.Kinds_Sealed >= 1);
 
 	assert_eq!(
-		Read::Fn(&Store, Kind::Enum::MainThreadProtocol)
+		Read::Fn(&Store, Kind::DerivedKindEnum::MainThreadProtocol)
 			.expect("reads after repair"),
 		vec![Valid]
 	);

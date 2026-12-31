@@ -47,5 +47,5 @@ impl Assembly {
 	}
 }
 
-use super::Struct as Assembly;
-use crate::Vocabulary::Predicate::Match::Prefix::Struct as Prefix;
+use super::MaterialAssembly as Assembly;
+use crate::Vocabulary::Predicate::Match::Prefix::MatchPrefix as Prefix;

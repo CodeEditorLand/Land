@@ -8,7 +8,7 @@ macro_rules! Emit_Registry {
 
 	($Name:ident, $Family:ident $(:: $Family_Sub:ident)*, $Render:ident $(:: $Render_Sub:ident)*, $File:literal) => {
 		pub fn $Name(
-			Directives:&mut Compositional::Build::Build::Struct,
+			Directives:&mut Compositional::Build::Build::BuildBuild,
 
 			Knowledge:&std::path::Path,
 

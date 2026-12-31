@@ -2,7 +2,7 @@
 
 /// The explicit TypeScript lifecycle.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Enum {
+pub enum ContractStateEnum {
 	/// Existing source is read and parsed.
 	Read,
 
@@ -57,6 +57,6 @@ use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::Machine::{
-	Contract::Commit::Struct as Commit,
+	Contract::Commit::ContractCommit as Commit,
 	Entry::Read::Fn as Read,
 };

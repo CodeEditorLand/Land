@@ -2,28 +2,28 @@
 
 #[test]
 fn Fn() {
-	for Each in Machine::Enum::All() {
-		assert_eq!(Machine::Enum::Parse(Each.Name()), Some(Each));
+	for Each in Machine::ActivationMachine::All() {
+		assert_eq!(Machine::ActivationMachine::Parse(Each.Name()), Some(Each));
 	}
 
-	for Each in State::Enum::All() {
-		assert_eq!(State::Enum::Parse(Each.Name()), Some(Each));
+	for Each in State::ActivationStateEnum::All() {
+		assert_eq!(State::ActivationStateEnum::Parse(Each.Name()), Some(Each));
 	}
 
-	for Each in Reason::Enum::All() {
-		assert_eq!(Reason::Enum::Parse(Each.Name()), Some(Each));
+	for Each in Reason::ActivationReason::All() {
+		assert_eq!(Reason::ActivationReason::Parse(Each.Name()), Some(Each));
 	}
 
-	for Each in Outcome::Enum::All() {
-		assert_eq!(Outcome::Enum::Parse(Each.Name()), Some(Each));
+	for Each in Outcome::ActivationOutcomeEnum::All() {
+		assert_eq!(Outcome::ActivationOutcomeEnum::Parse(Each.Name()), Some(Each));
 	}
 
 	assert_eq!(
-		Outcome::Enum::Parse("Completed"),
-		Some(Outcome::Enum::Completed)
+		Outcome::ActivationOutcomeEnum::Parse("Completed"),
+		Some(Outcome::ActivationOutcomeEnum::Completed)
 	);
 
-	assert_eq!(Outcome::Enum::Parse("missing"), None);
+	assert_eq!(Outcome::ActivationOutcomeEnum::Parse("missing"), None);
 }
 
 use Operational::Activation::{

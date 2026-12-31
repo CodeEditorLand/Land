@@ -2,12 +2,12 @@
 
 /// A pure material: one named operation with its typed input and output.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct MaterialMaterial {
 	/// The material's name.
 	pub Name:String,
 
 	/// The Division that owns it.
-	pub Division:crate::Vocabulary::Catalogue::Division::Enum,
+	pub Division:crate::Vocabulary::Catalogue::Division::CatalogueDivision,
 
 	/// The Operation within the Division.
 	pub Operation:String,
@@ -31,4 +31,4 @@ pub mod Parse;
 
 pub mod Text;
 
-use crate::Vocabulary::Catalogue::Division::Enum as Division;
+use crate::Vocabulary::Catalogue::Division::CatalogueDivision as Division;

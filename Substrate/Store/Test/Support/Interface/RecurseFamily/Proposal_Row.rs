@@ -6,7 +6,7 @@
 
 /// One valid proposal row.
 pub fn Fn() -> Proposal::Type {
-	let Record = Composite::Structure::Proposal::Proposal::Struct::New(
+	let Record = Composite::Structure::Proposal::Proposal::ProposalProposal::New(
 		"proposal.test",
 		"Test proposal",
 		"Test intent",

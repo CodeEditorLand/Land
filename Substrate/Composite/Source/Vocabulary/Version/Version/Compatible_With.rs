@@ -19,5 +19,5 @@ impl Version {
 	}
 }
 
-use super::Struct as Version;
-use crate::Material::Provider::Provider::Struct as Provider;
+use super::VersionVersion as Version;
+use crate::Material::Provider::Provider::ProviderProvider as Provider;

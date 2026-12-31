@@ -11,7 +11,7 @@
 
 /// What one expansion pass did.
 #[derive(Debug, Default)]
-pub struct Struct {
+pub struct TreeSummaryRow {
 	/// Authored files read (Rust and assets).
 	pub Authored:usize,
 
@@ -19,5 +19,5 @@ pub struct Struct {
 	pub Changed:usize,
 
 	/// Compile-time expansion records for this pass.
-	pub Manifest:crate::Report::Manifest::Struct,
+	pub Manifest:crate::Report::Manifest::ReportManifest,
 }

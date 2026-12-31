@@ -2,7 +2,7 @@
 
 /// One node in the connective graph.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum Enum {
+pub enum VocabularyNode {
 	Material(String),
 
 	Provider(String),
@@ -62,4 +62,4 @@ pub mod Name;
 
 pub mod Parse;
 
-use crate::Graph::Structure::Cell::Struct as Cell;
+use crate::Graph::Structure::Cell::StructureCell as Cell;

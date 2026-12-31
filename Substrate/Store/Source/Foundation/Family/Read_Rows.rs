@@ -29,7 +29,7 @@ pub fn Fn<T:DeserializeOwned>(
 					let (RowKey, Bytes) = S!((Each) |> Text)?;
 
 					Out.push({
-						let Eliminated:T = serde_json::from_slice(
+						let Eliminated:T = crate::Foundation::Family::Codec::Decode(
 							Bytes.value(),
 						)
 						.map_err(|Problem| {
@@ -52,7 +52,7 @@ pub fn Fn<T:DeserializeOwned>(
 					let (RowKey, Bytes) = S!((Each) |> Text)?;
 
 					Out.push({
-						let Eliminated:T = serde_json::from_slice(
+						let Eliminated:T = crate::Foundation::Family::Codec::Decode(
 							Bytes.value(),
 						)
 						.map_err(|Problem| {

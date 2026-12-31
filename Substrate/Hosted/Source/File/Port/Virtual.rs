@@ -30,11 +30,11 @@ struct State {
 
 /// The in-memory adapter.
 #[derive(Default)]
-pub struct Struct {
+pub struct PortVirtual {
 	State:RwLock<State>,
 }
 
-impl Struct {
+impl PortVirtual {
 	/// Builds an empty in-memory adapter.
 	pub fn New() -> Self { Self::default() }
 
@@ -51,30 +51,30 @@ impl Struct {
 	pub fn File_Count(&self) -> usize { Lock_Read(&self.State).Files.len() }
 }
 
-impl Provider::Trait for Struct {
+impl Provider::PortProvider for PortVirtual {
 	fn Execute(
 		&self,
 
-		Operation:Request::Enum,
-	) -> Result<Response::Enum, Error::Enum> {
+		Operation:Request::PortRequestEnum,
+	) -> Result<Response::PortResponseEnum, Error::PortErrorEnum> {
 		match Operation {
-			Request::Enum::Read(Path) => {
+			Request::PortRequestEnum::Read(Path) => {
 				let Path = Normalize(&Path)?;
 
 				let State = Lock_Read(&self.State);
 
 				if let Some(Bytes) = State.Files.get(&Path) {
-					return Ok(Response::Enum::Bytes(Bytes.clone()));
+					return Ok(Response::PortResponseEnum::Bytes(Bytes.clone()));
 				}
 
 				if Is_Directory(&State, &Path) {
-					return Err(Error::Enum::Is_A_Directory(Path));
+					return Err(Error::PortErrorEnum::Is_A_Directory(Path));
 				}
 
-				Err(Error::Enum::Not_Found(Path))
+				Err(Error::PortErrorEnum::Not_Found(Path))
 			},
 
-			Request::Enum::Write { Path, Bytes } => {
+			Request::PortRequestEnum::Write { Path, Bytes } => {
 				let Path = Normalize(&Path)?;
 
 				if Path.as_os_str().is_empty() {
@@ -89,24 +89,24 @@ impl Provider::Trait for Struct {
 				if Is_Directory(&State, &Path)
 					&& !State.Files.contains_key(&Path)
 				{
-					return Err(Error::Enum::Is_A_Directory(Path));
+					return Err(Error::PortErrorEnum::Is_A_Directory(Path));
 				}
 
 				Ensure_Parents(&mut State, &Path);
 
 				State.Files.insert(Path, Bytes);
 
-				Ok(Response::Enum::Written)
+				Ok(Response::PortResponseEnum::Written)
 			},
 
-			Request::Enum::Stat(Path) | Request::Enum::Link_Stat(Path) => {
+			Request::PortRequestEnum::Stat(Path) | Request::PortRequestEnum::Link_Stat(Path) => {
 				let Path = Normalize(&Path)?;
 
 				let State = Lock_Read(&self.State);
 
 				if let Some(Bytes) = State.Files.get(&Path) {
-					return Ok(Response::Enum::Metadata(Metadata::Struct {
-						Kind:Entry_Kind::Enum::File,
+					return Ok(Response::PortResponseEnum::Metadata(Metadata::PortMetadataRow {
+						Kind:Entry_Kind::PortEntry_Kind::File,
 
 						Symlink:false,
 
@@ -121,8 +121,8 @@ impl Provider::Trait for Struct {
 				}
 
 				if Is_Directory(&State, &Path) {
-					return Ok(Response::Enum::Metadata(Metadata::Struct {
-						Kind:Entry_Kind::Enum::Directory,
+					return Ok(Response::PortResponseEnum::Metadata(Metadata::PortMetadataRow {
+						Kind:Entry_Kind::PortEntry_Kind::Directory,
 
 						Symlink:false,
 
@@ -136,23 +136,23 @@ impl Provider::Trait for Struct {
 					}));
 				}
 
-				Err(Error::Enum::Not_Found(Path))
+				Err(Error::PortErrorEnum::Not_Found(Path))
 			},
 
-			Request::Enum::Read_Directory(Path) => {
+			Request::PortRequestEnum::Read_Directory(Path) => {
 				let Path = Normalize(&Path)?;
 
 				let State = Lock_Read(&self.State);
 
 				if State.Files.contains_key(&Path) {
-					return Err(Error::Enum::Not_A_Directory(Path));
+					return Err(Error::PortErrorEnum::Not_A_Directory(Path));
 				}
 
 				if !Is_Directory(&State, &Path) {
-					return Err(Error::Enum::Not_Found(Path));
+					return Err(Error::PortErrorEnum::Not_Found(Path));
 				}
 
-				let mut Children:BBTreeMap<String, Entry_Kind::Enum> =
+				let mut Children:BBTreeMap<String, Entry_Kind::PortEntry_Kind> =
 					BBTreeMap::new();
 
 				for Key in State.Files.keys() {
@@ -161,7 +161,7 @@ impl Provider::Trait for Struct {
 							Key.file_name()
 								.map(|Each| Each.to_string_lossy().into_owned())
 								.unwrap_or_default(),
-							Entry_Kind::Enum::File,
+							Entry_Kind::PortEntry_Kind::File,
 						);
 					}
 				}
@@ -172,30 +172,30 @@ impl Provider::Trait for Struct {
 							Key.file_name()
 								.map(|Each| Each.to_string_lossy().into_owned())
 								.unwrap_or_default(),
-							Entry_Kind::Enum::Directory,
+							Entry_Kind::PortEntry_Kind::Directory,
 						);
 					}
 				}
 
 				let Entries = Children
 					.into_iter()
-					.map(|(Name, Kind)| Entry::Struct { Name, Kind })
+					.map(|(Name, Kind)| Entry::PortEntryRow { Name, Kind })
 					.collect();
 
-				Ok(Response::Enum::Entries(Entries))
+				Ok(Response::PortResponseEnum::Entries(Entries))
 			},
 
-			Request::Enum::Atomic_Replace { Path, Bytes } => {
-				self.Execute(Request::Enum::Write { Path, Bytes })
+			Request::PortRequestEnum::Atomic_Replace { Path, Bytes } => {
+				self.Execute(Request::PortRequestEnum::Write { Path, Bytes })
 			},
 
-			Request::Enum::Glob { Root, Pattern } => {
+			Request::PortRequestEnum::Glob { Root, Pattern } => {
 				let Root = Normalize(&Root)?;
 
 				let State = Lock_Read(&self.State);
 
 				if !Is_Directory(&State, &Root) {
-					return Err(Error::Enum::Not_A_Directory(Root));
+					return Err(Error::PortErrorEnum::Not_A_Directory(Root));
 				}
 
 				let Pattern_Segments:Vec<&str> = Pattern
@@ -227,10 +227,10 @@ impl Provider::Trait for Struct {
 
 				Matches.sort();
 
-				Ok(Response::Enum::Matches(Matches))
+				Ok(Response::PortResponseEnum::Matches(Matches))
 			},
 
-			Request::Enum::Canonical(Path) => {
+			Request::PortRequestEnum::Canonical(Path) => {
 				let Path = Normalize(&Path)?;
 
 				let State = Lock_Read(&self.State);
@@ -238,13 +238,13 @@ impl Provider::Trait for Struct {
 				if State.Files.contains_key(&Path)
 					|| Is_Directory(&State, &Path)
 				{
-					return Ok(Response::Enum::Canonical(Path));
+					return Ok(Response::PortResponseEnum::Canonical(Path));
 				}
 
-				Err(Error::Enum::Not_Found(Path))
+				Err(Error::PortErrorEnum::Not_Found(Path))
 			},
 
-			Request::Enum::Exists(Path) => {
+			Request::PortRequestEnum::Exists(Path) => {
 				let Path = Normalize(&Path)?;
 
 				let State = Lock_Read(&self.State);
@@ -252,24 +252,24 @@ impl Provider::Trait for Struct {
 				let Exists = State.Files.contains_key(&Path)
 					|| Is_Directory(&State, &Path);
 
-				Ok(Response::Enum::Exists(Exists))
+				Ok(Response::PortResponseEnum::Exists(Exists))
 			},
 
-			Request::Enum::Create_Directory { Path, Recursive } => {
+			Request::PortRequestEnum::Create_Directory { Path, Recursive } => {
 				let Path = Normalize(&Path)?;
 
 				let mut State = Lock_Write(&self.State);
 
 				if State.Files.contains_key(&Path) {
-					return Err(Error::Enum::Already_Exists(Path));
+					return Err(Error::PortErrorEnum::Already_Exists(Path));
 				}
 
 				if Is_Directory(&State, &Path) {
 					if Recursive {
-						return Ok(Response::Enum::Written);
+						return Ok(Response::PortResponseEnum::Written);
 					}
 
-					return Err(Error::Enum::Already_Exists(Path));
+					return Err(Error::PortErrorEnum::Already_Exists(Path));
 				}
 
 				if !Recursive {
@@ -277,7 +277,7 @@ impl Provider::Trait for Struct {
 						if !Parent.as_os_str().is_empty()
 							&& !Is_Directory(&State, Parent)
 						{
-							return Err(Error::Enum::Not_Found(
+							return Err(Error::PortErrorEnum::Not_Found(
 								Parent.to_path_buf(),
 							));
 						}
@@ -288,24 +288,24 @@ impl Provider::Trait for Struct {
 
 				State.Directories.insert(Path);
 
-				Ok(Response::Enum::Written)
+				Ok(Response::PortResponseEnum::Written)
 			},
 
-			Request::Enum::Delete { Path, Recursive } => {
+			Request::PortRequestEnum::Delete { Path, Recursive } => {
 				let Path = Normalize(&Path)?;
 
 				let mut State = Lock_Write(&self.State);
 
 				if State.Files.remove(&Path).is_some() {
-					return Ok(Response::Enum::Written);
+					return Ok(Response::PortResponseEnum::Written);
 				}
 
 				if !Is_Directory(&State, &Path) {
-					return Err(Error::Enum::Not_Found(Path));
+					return Err(Error::PortErrorEnum::Not_Found(Path));
 				}
 
 				if !Recursive && Has_Children(&State, &Path) {
-					return Err(Error::Enum::IO {
+					return Err(Error::PortErrorEnum::IO {
 						Path:Path.clone(),
 
 						Description:"directory not empty".to_string(),
@@ -314,10 +314,10 @@ impl Provider::Trait for Struct {
 
 				Remove_Subtree(&mut State, &Path);
 
-				Ok(Response::Enum::Written)
+				Ok(Response::PortResponseEnum::Written)
 			},
 
-			Request::Enum::Rename { Source, Destination, Overwrite } => {
+			Request::PortRequestEnum::Rename { Source, Destination, Overwrite } => {
 				let Source = Normalize(&Source)?;
 
 				let Destination = Normalize(&Destination)?;
@@ -327,7 +327,7 @@ impl Provider::Trait for Struct {
 				if !State.Files.contains_key(&Source)
 					&& !Is_Directory(&State, &Source)
 				{
-					return Err(Error::Enum::Not_Found(Source));
+					return Err(Error::PortErrorEnum::Not_Found(Source));
 				}
 
 				if Destination.as_os_str().is_empty() {
@@ -341,7 +341,7 @@ impl Provider::Trait for Struct {
 					|| Is_Directory(&State, &Destination)
 				{
 					if !Overwrite {
-						return Err(Error::Enum::Already_Exists(Destination));
+						return Err(Error::PortErrorEnum::Already_Exists(Destination));
 					}
 
 					Remove_Subtree(&mut State, &Destination);
@@ -351,10 +351,10 @@ impl Provider::Trait for Struct {
 
 				Remap_Subtree(&mut State, &Source, &Destination, false);
 
-				Ok(Response::Enum::Written)
+				Ok(Response::PortResponseEnum::Written)
 			},
 
-			Request::Enum::Copy { Source, Destination, Overwrite } => {
+			Request::PortRequestEnum::Copy { Source, Destination, Overwrite } => {
 				let Source = Normalize(&Source)?;
 
 				let Destination = Normalize(&Destination)?;
@@ -364,7 +364,7 @@ impl Provider::Trait for Struct {
 				if !State.Files.contains_key(&Source)
 					&& !Is_Directory(&State, &Source)
 				{
-					return Err(Error::Enum::Not_Found(Source));
+					return Err(Error::PortErrorEnum::Not_Found(Source));
 				}
 
 				if Destination.as_os_str().is_empty() {
@@ -378,7 +378,7 @@ impl Provider::Trait for Struct {
 					|| Is_Directory(&State, &Destination)
 				{
 					if !Overwrite {
-						return Err(Error::Enum::Already_Exists(Destination));
+						return Err(Error::PortErrorEnum::Already_Exists(Destination));
 					}
 
 					Remove_Subtree(&mut State, &Destination);
@@ -388,13 +388,13 @@ impl Provider::Trait for Struct {
 
 				Remap_Subtree(&mut State, &Source, &Destination, true);
 
-				Ok(Response::Enum::Written)
+				Ok(Response::PortResponseEnum::Written)
 			},
 		}
 	}
 }
 
-fn Normalize(Path:&Path) -> Result<PathBuf, Error::Enum> {
+fn Normalize(Path:&Path) -> Result<PathBuf, Error::PortErrorEnum> {
 	let Text = Path.to_string_lossy().replace('\\', "/");
 
 	let mut Parts:Vec<String> = Vec::new();
@@ -417,8 +417,8 @@ fn Normalize(Path:&Path) -> Result<PathBuf, Error::Enum> {
 	Ok(PathBuf::from(Parts.join("/")))
 }
 
-fn Invalid(Path:&Path, Reason:&str) -> Error::Enum {
-	Error::Enum::Invalid_Path {
+fn Invalid(Path:&Path, Reason:&str) -> Error::PortErrorEnum {
+	Error::PortErrorEnum::Invalid_Path {
 		Path:Path.to_path_buf(),
 
 		Reason:Reason.to_string(),

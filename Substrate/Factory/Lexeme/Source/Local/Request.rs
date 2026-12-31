@@ -7,7 +7,7 @@
 
 pub mod ImplParse;
 
-pub(super) struct Struct {
+pub(super) struct LocalRequestRow {
 	pub(super) Name:SynIdent,
 
 	pub(super) Body:Stream,

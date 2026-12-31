@@ -27,6 +27,6 @@ use crate::{
 	Lexeme::Piece,
 	Pipeline::{
 		Compile::Collect::Fn as Collect,
-		Table::{From_Block::Fn as From_Block, Struct as Table},
+		Table::{From_Block::Fn as From_Block, PipelineTable as Table},
 	},
 };

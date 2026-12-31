@@ -25,4 +25,4 @@ use oxc_ast::ast::Expression;
 use oxc_parser::Parser;
 use oxc_span::SourceType as OxcSourceType;
 
-use crate::TypeScript::Parse::Diagnostic::Struct as Diagnostic;
+use crate::TypeScript::Parse::Diagnostic::ParseDiagnostic as Diagnostic;

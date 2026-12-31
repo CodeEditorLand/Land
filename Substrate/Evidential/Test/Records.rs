@@ -4,16 +4,16 @@
 /// cleaned line.
 #[test]
 fn Fn() {
-	let Line = Text::Fn(Enum::Done, &["subject", "one\ttwo"]);
+	let Line = Text::Fn(RecordWord::Done, &["subject", "one\ttwo"]);
 
 	assert_eq!(Line, "done\tsubject\tone two");
 
 	assert!(!Line.contains('\t') || Line.matches('\t').count() == 2);
 
-	assert_eq!(Nested::Fn(Enum::Note, &["detail"]), "\tnote\tdetail");
+	assert_eq!(Nested::Fn(RecordWord::Note, &["detail"]), "\tnote\tdetail");
 
 	assert_eq!(
-		Refused::Fn("graph", Enum::Fail, "bad\nedge"),
+		Refused::Fn("graph", RecordWord::Fail, "bad\nedge"),
 		"warn\tgraph\tfail\tbad edge"
 	);
 
@@ -29,5 +29,5 @@ fn Fn() {
 
 use Evidential::{
 	Field::Clean,
-	Record::{Error_Line, Join, Nested, Refused, Text, Word::Enum::Enum},
+	Record::{Error_Line, Join, Nested, Refused, Text, Word::Enum::RecordWord},
 };

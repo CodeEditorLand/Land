@@ -23,7 +23,7 @@
 pub fn Fn<T>(
 	Store:&Path,
 
-	Shard:super::Enum::Enum,
+	Shard:super::Enum::StoreShardEnum,
 
 	Work:impl FnOnce() -> Result<T, String>,
 ) -> Result<T, String> {
@@ -48,7 +48,7 @@ pub(super) fn In_Group() -> bool {
 }
 
 /// Add one shard to the enclosing group's deferred seal set.
-pub(super) fn Add_Shard(Shard:super::Enum::Enum) {
+pub(super) fn Add_Shard(Shard:super::Enum::StoreShardEnum) {
 	Deferred.with(|Cell| {
 		if let Some(Set) = Cell.borrow_mut().as_mut() {
 			Set.insert(Shard);
@@ -59,16 +59,16 @@ pub(super) fn Add_Shard(Shard:super::Enum::Enum) {
 /// Enter a group seal scope with the listed shards; returns the previous
 /// scope (always `None` for the outermost group).
 pub(super) fn Enter_Group(
-	Shards:&[super::Enum::Enum],
-) -> Option<bbtree::unsync::BBTreeSet<super::Enum::Enum>> {
-	let Set:bbtree::unsync::BBTreeSet<super::Enum::Enum> =
+	Shards:&[super::Enum::StoreShardEnum],
+) -> Option<bbtree::unsync::BBTreeSet<super::Enum::StoreShardEnum>> {
+	let Set:bbtree::unsync::BBTreeSet<super::Enum::StoreShardEnum> =
 		Shards.iter().copied().collect();
 
 	Deferred.with(|Cell| Cell.borrow_mut().replace(Set))
 }
 
 /// Every shard the group must seal: the listed shards plus nested publishes.
-pub(super) fn Take_Group() -> bbtree::unsync::BBTreeSet<super::Enum::Enum> {
+pub(super) fn Take_Group() -> bbtree::unsync::BBTreeSet<super::Enum::StoreShardEnum> {
 	Deferred.with(|Cell| Cell.borrow().clone().unwrap_or_default())
 }
 
@@ -81,7 +81,7 @@ pub mod Group;
 
 thread_local! {
 	static Deferred:RefCell<
-		Option<bbtree::unsync::BBTreeSet<super::Enum::Enum>>,
+		Option<bbtree::unsync::BBTreeSet<super::Enum::StoreShardEnum>>,
 	> = const { RefCell::new(None) };
 }
 

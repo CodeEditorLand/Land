@@ -461,10 +461,10 @@ mod Test {
 	use std::time::Duration;
 
 	use super::{Outcome, Policy, Submit, Unavailable};
-	use crate::{Execution::Lane::Enum as Lane, Time::Cancellation};
+	use crate::{Execution::Lane::ExecutionLane as Lane, Time::Cancellation};
 
 	#[tokio::test]
-	async fn Policy_Completes_With_Its_Typed_Value() {
+	async fn Complete_Policy_With_Its_Typed_Value() {
 		let Joined = Submit(Policy::Lane(Lane::Normal), async { 7_u32 })
 			.await
 			.expect("lane admits the task");
@@ -473,7 +473,7 @@ mod Test {
 	}
 
 	#[tokio::test]
-	async fn Policy_Reports_Cancellation_Before_The_Operation() {
+	async fn Report_Cancellation_Before_The_Operation() {
 		let Token = Cancellation::New();
 
 		Token.Cancel();
@@ -489,7 +489,7 @@ mod Test {
 	}
 
 	#[tokio::test]
-	async fn Policy_Reports_The_Total_Deadline() {
+	async fn Report_The_Total_Deadline() {
 		let Joined = Submit(
 			Policy::Lane(Lane::Normal).Timed(Duration::from_millis(1)),
 			std::future::pending::<u32>(),
@@ -501,7 +501,7 @@ mod Test {
 	}
 
 	#[tokio::test]
-	async fn Policy_Reports_A_Scope_Deadline() {
+	async fn Report_A_Scope_Deadline() {
 		use crate::Time::{Manual_Clock, Scope};
 
 		let Manual = Arc::new(Manual_Clock::New(0));
@@ -521,7 +521,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Owned_Outside_A_Runtime_Is_Unavailable() {
+	fn Refuse_Owned_Outside_A_Runtime_As_Unavailable() {
 		assert!(matches!(
 			super::Owned(Lane::Background, async {}),
 			Err(Unavailable)
@@ -534,5 +534,5 @@ use std::{future::Future, time::Duration};
 use tokio::{task::JoinHandle, time::error::Elapsed};
 
 pub use super::Handle::{Overloaded, Unavailable};
-use super::Lane::Enum as Lane;
+use super::Lane::ExecutionLane as Lane;
 use crate::Time::Cancellation;

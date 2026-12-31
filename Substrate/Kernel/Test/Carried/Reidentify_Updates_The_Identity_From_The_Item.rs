@@ -18,4 +18,4 @@ fn Fn() {
 	assert!(Fresh.Verify(|Each| *Each * 2));
 }
 
-use Kernel::Carried::Struct as Carried;
+use Kernel::Carried::KernelCarried as Carried;

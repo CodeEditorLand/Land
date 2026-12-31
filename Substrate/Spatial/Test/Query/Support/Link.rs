@@ -21,8 +21,8 @@ use Spatial::{
 use crate::Support::{
 	IDs::Fn as IDs,
 	Keyed::Fn as Keyed,
-	KeyedItem::Struct as Keyed_Item,
-	LinkItem::Struct as Link_Item,
-	PathItem::Struct as Path_Item,
+	KeyedItem::SupportKeyedItem as Keyed_Item,
+	LinkItem::SupportLinkItem as Link_Item,
+	PathItem::SupportPathItem as Path_Item,
 	Row::Fn as Row,
 };

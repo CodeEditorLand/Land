@@ -23,7 +23,7 @@ fn Fn() {
 		.is_err()
 	);
 
-	assert_eq!(Current(), Type::Anonymous());
+	assert_eq!(Current(), Anonymous());
 
 	With(Outer.clone(), || {
 		assert!(
@@ -41,14 +41,14 @@ fn Fn() {
 	})
 	.expect("outer succeeds");
 
-	assert_eq!(Current(), Type::Anonymous());
+	assert_eq!(Current(), Anonymous());
 }
 
 use std::panic::{AssertUnwindSafe, catch_unwind};
 
 use Operational::Context::{
 	Current::Fn as Current,
-	Type::Struct as Type,
+	Type::Anonymous::Fn as Anonymous,
 	With::Fn as With,
 };
 

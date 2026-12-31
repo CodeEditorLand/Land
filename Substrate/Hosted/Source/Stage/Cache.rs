@@ -480,7 +480,7 @@ impl Probe {
 pub fn Manager_Of(Root:&std::path::Path) -> crate::Cache::Manager::Manager {
 	crate::Cache::Manager::Manager::New(
 		crate::Cache::Layout::Resolve(Root, crate::Cache::Layout::Kind::Stage),
-		crate::Cache::Policy::Struct::Persistent().With_Limits(
+		crate::Cache::Policy::CachePolicyRow::Persistent().With_Limits(
 			crate::Cache::Layout::Limits(crate::Cache::Layout::Kind::Stage),
 		),
 	)

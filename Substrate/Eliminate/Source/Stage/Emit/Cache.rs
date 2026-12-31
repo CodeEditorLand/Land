@@ -221,12 +221,12 @@ struct Plan {
 /// validation source trees. Never includes the crate/binary package version:
 /// the semantic tags and source fingerprint carry the identity.
 fn Version_Tag(Workspace:&Path) -> std::result::Result<String, String> {
-	let Options = crate::Contract::Options::Struct::Default();
+	let Options = crate::Contract::Options::New::Fn();
 
 	Ok(format!(
 		"{FORMAT}\0{INLINER}\0MaxSize={}\0InlineComments={}\0{}",
-		Options.MaxSize,
-		Options.InlineComments,
+		Options.Body.MaxSize,
+		Options.Body.InlineComments,
 		Source_Tag(Workspace)?,
 	))
 }
@@ -342,7 +342,7 @@ fn Key_Of_Variant(
 
 	let Tag = Version_Tag(&Context.Workspace).ok()?;
 
-	let mut Stream = Hosted::Digest::Stream::Struct::New();
+	let mut Stream = Hosted::Digest::Stream::DigestStream::New();
 
 	Stream.Update(b"land-emit-cache-key/1\0");
 
@@ -417,7 +417,7 @@ fn Manager_With_Limits(
 ) -> Hosted::Cache::Manager::Manager {
 	Hosted::Cache::Manager::Manager::New(
 		&Context.Dir,
-		Hosted::Cache::Policy::Struct::Persistent().With_Limits(Limits),
+		Hosted::Cache::Policy::CachePolicyRow::Persistent().With_Limits(Limits),
 	)
 }
 
@@ -458,7 +458,7 @@ fn Decode_Envelope(Envelope:&Hosted::Cache::Entry::Entry) -> Option<Entry> {
 fn Read(Dir:&Path) -> BBTreeMap<String, Entry> {
 	let Manager = Hosted::Cache::Manager::Manager::New(
 		Dir,
-		Hosted::Cache::Policy::Struct::Persistent()
+		Hosted::Cache::Policy::CachePolicyRow::Persistent()
 			.With_Limits(Limits::default()),
 	);
 
@@ -750,7 +750,7 @@ pub(super) fn Write_At(
 	Text:&str,
 
 	Producer:&str,
-) -> Result::Type<bool> {
+) -> Result::ContractResultType<bool> {
 	let Some(Plan) = Begin_At(Context, At, Text, Producer) else {
 		return Direct(At, Text, Producer);
 	};
@@ -822,7 +822,7 @@ pub fn Decide(
 }
 
 /// The existing uncached path: form, then save when the bytes changed.
-fn Direct(At:&Path, Text:&str, Producer:&str) -> Result::Type<bool> {
+fn Direct(At:&Path, Text:&str, Producer:&str) -> Result::ContractResultType<bool> {
 	let Final = super::Form::Fn(At, Text, Producer)?;
 
 	super::Save::Fn(At, &Final)

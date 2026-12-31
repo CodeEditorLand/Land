@@ -8,9 +8,9 @@
 //!
 //! - Counts the entries as held.
 
-impl Struct {
+impl ReportManifest {
 	/// Number of records.
 	pub fn Len(&self) -> usize { self.Entries.len() }
 }
 
-use super::Struct;
+use super::ReportManifest;

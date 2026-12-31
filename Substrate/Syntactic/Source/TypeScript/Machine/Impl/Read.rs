@@ -1,6 +1,6 @@
 //! # Syntactic::TypeScript::Machine::Impl::Read: Read
 
-impl super::super::super::Struct {
+impl super::super::super::TypeScriptMachine {
 	/// Read and parse one module, collect its inventory and enter `Compose`.
 	///
 	/// # Errors
@@ -29,11 +29,11 @@ impl super::super::super::Struct {
 			));
 		}
 
-		let mut Model = Model::Source::Struct::default();
+		let mut Model = Model::Source::New(Text, Model::Source::Body::default());
 
 		Collect(&Parsed.program, &mut Model, Text);
 
-		Model.Collisions()?;
+		Model::Source::Collisions::Fn(&Model)?;
 
 		Ok(Self {
 			State:State::Compose,
@@ -84,7 +84,7 @@ use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{
 	Machine::{
-		Contract::State::Enum as State,
+		Contract::State::ContractStateEnum as State,
 		Entry::Read::Fn as Read,
 		Read::Collect::Fn as Collect,
 	},

@@ -56,16 +56,16 @@ fn Remove_Metadata(Store:&std::path::Path, Key:&str) {
 	Write.commit().expect("commits");
 }
 
-fn Make(Kind:Kind::Enum, Key:&str) -> Row::Type {
-	Row::Type {
+fn Make(Kind:Kind::DerivedKindEnum, Key:&str) -> Row::DerivedRowType {
+	Row::DerivedRowType {
 		Kind,
 
 		Key:Key.to_string(),
 
-		Values:vec![Column::Type {
+		Values:vec![Column::DerivedColumn {
 			Name:String::from("Kind"),
 
-			Value:Value::Enum::Text(String::from("Test")),
+			Value:Value::DerivedValueEnum::Text(String::from("Test")),
 		}],
 
 		Provenance:String::from("Test.Derived"),
@@ -78,26 +78,26 @@ fn Make(Kind:Kind::Enum, Key:&str) -> Row::Type {
 fn Fn() {
 	let Store = crate::Support::Shared::Scratch::Fn("derived-snapshot");
 
-	let Protocol = Row::Type {
-		Kind:Kind::Enum::MainThreadProtocol,
+	let Protocol = Row::DerivedRowType {
+		Kind:Kind::DerivedKindEnum::MainThreadProtocol,
 
 		Key:String::from("protocol.sample"),
 
 		Values:vec![
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Direction"),
 
-				Value:Value::Enum::Text(String::from("CocoonToMain")),
+				Value:Value::DerivedValueEnum::Text(String::from("CocoonToMain")),
 			},
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("ParameterShape"),
 
-				Value:Value::Enum::TextList(vec![String::from("id")]),
+				Value:Value::DerivedValueEnum::TextList(vec![String::from("id")]),
 			},
-			Column::Type {
+			Column::DerivedColumn {
 				Name:String::from("Event"),
 
-				Value:Value::Enum::Flag(true),
+				Value:Value::DerivedValueEnum::Flag(true),
 			},
 		],
 
@@ -107,17 +107,17 @@ fn Fn() {
 	};
 
 	let Rows = vec![
-		Make(Kind::Enum::DecisionPolicy, "z.method"),
-		Make(Kind::Enum::DecisionPolicy, "a.method"),
-		Row::Type {
-			Kind:Kind::Enum::StateAuthority,
+		Make(Kind::DerivedKindEnum::DecisionPolicy, "z.method"),
+		Make(Kind::DerivedKindEnum::DecisionPolicy, "a.method"),
+		Row::DerivedRowType {
+			Kind:Kind::DerivedKindEnum::StateAuthority,
 
 			Key:String::from("terminal"),
 
-			Values:vec![Column::Type {
+			Values:vec![Column::DerivedColumn {
 				Name:String::from("Authority"),
 
-				Value:Value::Enum::Text(String::from("Mountain")),
+				Value:Value::DerivedValueEnum::Text(String::from("Mountain")),
 			}],
 
 			Provenance:String::from("Test.Derived"),
@@ -135,10 +135,10 @@ fn Fn() {
 		LibraryStore::Derived::Read::Snapshot::Fn(&Store).expect("snapshot");
 
 	for Kind in [
-		Kind::Enum::DecisionPolicy,
-		Kind::Enum::StateAuthority,
-		Kind::Enum::MainThreadProtocol,
-		Kind::Enum::CrossLanguage,
+		Kind::DerivedKindEnum::DecisionPolicy,
+		Kind::DerivedKindEnum::StateAuthority,
+		Kind::DerivedKindEnum::MainThreadProtocol,
+		Kind::DerivedKindEnum::CrossLanguage,
 	] {
 		let From_Snapshot = Snapshot.Read(Kind).expect("snapshot reads kind");
 
@@ -150,7 +150,7 @@ fn Fn() {
 
 	assert_eq!(
 		Snapshot
-			.Read(Kind::Enum::DecisionPolicy)
+			.Read(Kind::DerivedKindEnum::DecisionPolicy)
 			.expect("reads sorted")
 			.iter()
 			.map(|Row| Row.Key.as_str())
@@ -159,16 +159,16 @@ fn Fn() {
 	);
 
 	assert!(
-		Snapshot.Read(Kind::Enum::CrossLanguage).expect("empty").is_empty()
+		Snapshot.Read(Kind::DerivedKindEnum::CrossLanguage).expect("empty").is_empty()
 	);
 
 	assert_eq!(
-		Snapshot.Read(Kind::Enum::StateAuthority).expect("reads state"),
+		Snapshot.Read(Kind::DerivedKindEnum::StateAuthority).expect("reads state"),
 		vec![Rows[2].clone()]
 	);
 
 	assert_eq!(
-		Snapshot.Read(Kind::Enum::MainThreadProtocol).expect("reads protocol"),
+		Snapshot.Read(Kind::DerivedKindEnum::MainThreadProtocol).expect("reads protocol"),
 		vec![Protocol.clone()]
 	);
 
@@ -182,7 +182,7 @@ fn Fn() {
 			.expect("metadata row");
 
 	let mut Bad_Digest:serde_json::Value =
-		serde_json::from_slice(&Original).expect("decodes");
+		LibraryStore::Foundation::Metadata::Decode(&Original).expect("decodes");
 
 	Bad_Digest["Digest"] = serde_json::Value::String("0".repeat(64));
 
@@ -193,14 +193,14 @@ fn Fn() {
 	);
 
 	let Single_Error =
-		LibraryStore::Derived::Read::Fn(&Store, Kind::Enum::MainThreadProtocol)
+		LibraryStore::Derived::Read::Fn(&Store, Kind::DerivedKindEnum::MainThreadProtocol)
 			.expect_err("single read refuses digest mismatch");
 
 	let Snapshot = LibraryStore::Derived::Read::Snapshot::Fn(&Store)
 		.expect("snapshot after tamper");
 
 	let Multi_Error = Snapshot
-		.Read(Kind::Enum::MainThreadProtocol)
+		.Read(Kind::DerivedKindEnum::MainThreadProtocol)
 		.expect_err("snapshot refuses digest mismatch");
 
 	assert_eq!(Multi_Error, Single_Error);
@@ -208,7 +208,7 @@ fn Fn() {
 	assert!(Multi_Error.contains("digest"), "problem was: {Multi_Error}");
 
 	assert_eq!(
-		Snapshot.Read(Kind::Enum::DecisionPolicy).expect("other kind readable"),
+		Snapshot.Read(Kind::DerivedKindEnum::DecisionPolicy).expect("other kind readable"),
 		vec![Rows[1].clone(), Rows[0].clone()]
 	);
 
@@ -220,14 +220,14 @@ fn Fn() {
 	Remove_Metadata(&Store, "Metadata/derived/StateAuthority");
 
 	let Single_Error =
-		LibraryStore::Derived::Read::Fn(&Store, Kind::Enum::StateAuthority)
+		LibraryStore::Derived::Read::Fn(&Store, Kind::DerivedKindEnum::StateAuthority)
 			.expect_err("single read refuses missing metadata");
 
 	let Snapshot = LibraryStore::Derived::Read::Snapshot::Fn(&Store)
 		.expect("snapshot after metadata removal");
 
 	let Multi_Error = Snapshot
-		.Read(Kind::Enum::StateAuthority)
+		.Read(Kind::DerivedKindEnum::StateAuthority)
 		.expect_err("snapshot refuses missing metadata");
 
 	assert_eq!(Multi_Error, Single_Error);

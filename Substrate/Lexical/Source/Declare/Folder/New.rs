@@ -1,6 +1,6 @@
 //! # Lexical::Declare::Folder::New: New
 
-impl<'a> super::Struct<'a> {
+impl<'a> super::DeclareFolder<'a> {
 	/// Build a folder and its lookup index.
 	pub fn New(Atom:&'a [Declaration], Shape:&'a [&'a Declaration]) -> Self {
 		let Lookup = Index::New(Atom, Shape);
@@ -10,6 +10,6 @@ impl<'a> super::Struct<'a> {
 }
 
 use crate::Declare::{
-	Block::Declaration::Struct as Declaration,
-	Index::Struct as Index,
+	Block::Declaration::BlockDeclaration as Declaration,
+	Index::DeclareIndex as Index,
 };

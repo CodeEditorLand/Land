@@ -16,13 +16,13 @@
 
 /// One path in the working tree, and the digest of its bytes.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Struct {
+pub struct SnapshotEntryRow {
 	/// The path, relative to the package root, with `/` separators.
 	pub Path:String,
 
 	/// The digest of the working-tree bytes, or `None` when the path is
 	/// absent.
-	pub Digest:Option<super::super::Digest::Type>,
+	pub Digest:Option<super::super::Digest::IdentityDigest>,
 }
 
 use serde::{Deserialize, Serialize};

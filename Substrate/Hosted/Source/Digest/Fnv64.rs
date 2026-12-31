@@ -28,7 +28,7 @@ pub fn Fn(Bytes:&[u8]) -> String { Format(Value::Fn(Bytes)) }
 
 /// Stream one file's raw bytes into `Stream` in bounded chunks; returns the
 /// byte count.
-pub fn Read_Into(Path:&Path, Stream:&mut Struct) -> std::io::Result<u64> {
+pub fn Read_Into(Path:&Path, Stream:&mut Fnv64ValueRow) -> std::io::Result<u64> {
 	crate::Digest::Stream::Read_Chunks(Path, |Chunk| {
 		Stream.Update(Chunk);
 
@@ -36,7 +36,7 @@ pub fn Read_Into(Path:&Path, Stream:&mut Struct) -> std::io::Result<u64> {
 	})
 }
 
-pub use Value::Struct;
+pub use Value::Fnv64ValueRow;
 
 pub mod Value;
 

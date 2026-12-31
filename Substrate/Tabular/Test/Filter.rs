@@ -1,18 +1,19 @@
-//! # Tabular::Test::Filter: JSON row predicate expressions
+//! # Tabular::Test::Filter: typed predicate terms over canonical Container rows
 //!
 //! ## Contract
 //!
-//! - `Query::Filter::Allows::Fn(<Expr>, <Row>)` MUST evaluate a conjunction of
-//!   `Field=Value` and `Field!=Value` terms over a JSON object, comparing
-//!   string values directly and other JSON values through their JSON text.
+//! - `Query::Filter::Allows::Fn(<Expr>, <Row>)` MUST parse a boundary expression
+//!   into typed `Predicate::Type` terms and evaluate them against the canonical
+//!   `Carrier::TypeDescriptor` Container row: closed core slot labels compare slot
+//!   text, any other name compares a typed field's referenced type.
 //! - It MUST return `false` for a malformed term: no operator, an empty field
 //!   or expected value, an empty term, or an empty expression.
-//! - A missing field MUST fail the term for both `=` and `!=`.
+//! - A missing slot/field/facet MUST fail the term for both `=` and `!=`.
 //!
 //! ## Limits
 //!
-//! - Covers only flat JSON objects and the `=`/`!=` operators; escaping, nested
-//!   fields and other operators are not tested.
+//! - Covers only flat slot/field/facet terms and the `=`/`!=` operators; escaping
+//!   and other operators are not tested.
 //! - `Allows` reports refusal as `false` without naming the syntax error.
 //!
 //! Because: callers rely on malformed expressions failing closed, never
@@ -48,5 +49,5 @@ pub mod Allows_Fails_A_Missing_Field_For_Both_Operators;
 #[path = "Filter/Allows_Refuses_Malformed_Terms_And_Expressions.rs"]
 pub mod Allows_Refuses_Malformed_Terms_And_Expressions;
 
-#[path = "Filter/Allows_Compares_Non_String_Values_As_JSON_Text.rs"]
-pub mod Allows_Compares_Non_String_Values_As_JSON_Text;
+#[path = "Filter/Allows_Compares_Closed_Slots_And_Typed_Facets.rs"]
+pub mod Allows_Compares_Closed_Slots_And_Typed_Facets;

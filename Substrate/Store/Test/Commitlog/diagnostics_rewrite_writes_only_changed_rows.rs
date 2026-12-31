@@ -13,7 +13,7 @@ fn Fn() {
 	let At = Scratch("diagnostics-diff-write");
 
 	let Diagnostic = |Subject:&str, Message:&str| {
-		LibraryStore::Build::Check::Diagnostic::Struct {
+		LibraryStore::Build::Check::Diagnostic::CheckDiagnostic {
 			Check:"Sample_Check".to_string(),
 
 			Digest:format!("digest-{Subject}-{Message}"),
@@ -30,7 +30,7 @@ fn Fn() {
 
 	let Second = Diagnostic("beta", "second");
 
-	let Write = |Rows:&[LibraryStore::Build::Check::Diagnostic::Struct]| {
+	let Write = |Rows:&[LibraryStore::Build::Check::Diagnostic::CheckDiagnostic]| {
 		LibraryStore::Build::Check::Write_Diagnostics::Fn(&At, Rows)
 			.expect("write diagnostics")
 	};

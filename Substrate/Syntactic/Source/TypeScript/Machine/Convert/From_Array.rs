@@ -5,14 +5,14 @@ pub(in crate::TypeScript::Machine) fn Fn(
 	One:&oxc_ast::ast::ArrayExpression<'_>,
 
 	Allocator:&Allocator,
-) -> Option<Model::Value::Enum> {
-	let mut Items:Vec<Model::Value::Enum> = Vec::new();
+) -> Option<Model::Value::ModelValueEnum> {
+	let mut Items:Vec<Model::Value::ModelValueEnum> = Vec::new();
 
 	for Each in &One.elements {
 		Items.push(From_Expression(Each.as_expression()?, Allocator)?);
 	}
 
-	Some(Model::Value::Enum::Array(Items))
+	Some(Model::Value::ModelValueEnum::Array(Items))
 }
 
 use oxc_allocator::Allocator;

@@ -1,6 +1,6 @@
 //! # Lexical::Lexeme::Piece::Token::Leaf::Is_Literal: Is_Literal
 
-impl super::Struct {
+impl super::TokenLeaf {
 	/// Whether the leaf spells a literal.
 	pub fn Is_Literal(&self) -> bool { self.Kind == Kind::Literal }
 }
@@ -16,4 +16,4 @@ use proc_macro2::{
 	TokenTree as Pm_Tree,
 };
 
-use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
+use crate::Lexeme::Piece::Token::Kind::TokenKindEnum as Kind;

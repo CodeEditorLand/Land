@@ -18,7 +18,7 @@ pub mod ImplDB;
 /// The in-process store.
 #[salsa::db]
 #[derive(Default, Clone)]
-pub struct Struct {
+pub struct DatabaseStoreRow {
 	/// Salsa's own storage for this database.
 	pub storage:salsa::Storage<Self>,
 }

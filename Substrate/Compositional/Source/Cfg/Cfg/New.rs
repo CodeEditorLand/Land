@@ -5,4 +5,4 @@ impl Cfg {
 	pub fn New() -> Self { Self::default() }
 }
 
-use super::Struct as Cfg;
+use super::CfgCfg as Cfg;

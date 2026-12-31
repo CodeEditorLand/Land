@@ -7,7 +7,7 @@
 
 #[test]
 fn Fn() {
-	let One = Report::Record::Struct::New(
+	let One = Report::Record::New::Fn(
 		Word::Expanded,
 		"Texted",
 		3,
@@ -18,9 +18,9 @@ fn Fn() {
 		"out",
 	);
 
-	One.Check().expect("complete record checks");
+	Report::Record::Check::Fn(&One).expect("complete record checks");
 
-	let Text = One.Text();
+	let Text = Report::Record::Text::Fn(&One);
 
 	let Parts:Vec<&str> = Text.split('\t').collect();
 
@@ -42,22 +42,22 @@ fn Fn() {
 
 	assert_eq!(Parts[7], "out");
 
-	assert_eq!(Report::Record::Struct::Parse(&Text), Some(One.clone()));
+	assert_eq!(Report::Record::Parse::Fn(&Text), Some(One.clone()));
 
-	assert_eq!(One.Text(), Text);
+	assert_eq!(Report::Record::Text::Fn(&One), Text);
 
 	// Wrong field count.
-	assert_eq!(Report::Record::Struct::Parse(""), None);
+	assert_eq!(Report::Record::Parse::Fn(""), None);
 
 	assert_eq!(
-		Report::Record::Struct::Parse(
+		Report::Record::Parse::Fn(
 			"expanded\tTexted\t3\there\tthere\torigin\tin"
 		),
 		None
 	);
 
 	assert_eq!(
-		Report::Record::Struct::Parse(
+		Report::Record::Parse::Fn(
 			"expanded\tTexted\t3\there\tthere\torigin\tin\tout\textra"
 		),
 		None
@@ -65,21 +65,21 @@ fn Fn() {
 
 	// Unknown word and non-numeric or overflowing ID.
 	assert_eq!(
-		Report::Record::Struct::Parse(
+		Report::Record::Parse::Fn(
 			"bogus\tTexted\t3\there\tthere\torigin\tin\tout"
 		),
 		None
 	);
 
 	assert_eq!(
-		Report::Record::Struct::Parse(
+		Report::Record::Parse::Fn(
 			"expanded\tTexted\tx\there\tthere\torigin\tin\tout"
 		),
 		None
 	);
 
 	assert_eq!(
-		Report::Record::Struct::Parse(
+		Report::Record::Parse::Fn(
 			"expanded\tTexted\t70000\there\tthere\torigin\tin\tout"
 		),
 		None
@@ -87,20 +87,20 @@ fn Fn() {
 
 	// A record that fails `Check` is not parsed back.
 	assert_eq!(
-		Report::Record::Struct::Parse(
+		Report::Record::Parse::Fn(
 			"expanded\t\t3\there\tthere\torigin\tin\tout"
 		),
 		None
 	);
 
 	assert_eq!(
-		Report::Record::Struct::Parse(
+		Report::Record::Parse::Fn(
 			"expanded\tTexted\t3\t\tthere\torigin\tin\tout"
 		),
 		None
 	);
 
-	let No_Shape = Report::Record::Struct::New(
+	let No_Shape = Report::Record::New::Fn(
 		Word::Expanded,
 		"",
 		0,
@@ -111,11 +111,11 @@ fn Fn() {
 		"out",
 	);
 
-	let Why = No_Shape.Check().expect_err("empty shape must refuse");
+	let Why = Report::Record::Check::Fn(&No_Shape).expect_err("empty shape must refuse");
 
 	assert!(Why.contains("no shape name"), "{Why}");
 
-	let No_Here = Report::Record::Struct::New(
+	let No_Here = Report::Record::New::Fn(
 		Word::Expanded,
 		"Shape",
 		0,
@@ -126,12 +126,12 @@ fn Fn() {
 		"out",
 	);
 
-	let Why = No_Here.Check().expect_err("empty call site must refuse");
+	let Why = Report::Record::Check::Fn(&No_Here).expect_err("empty call site must refuse");
 
 	assert!(Why.contains("no call-site path"), "{Why}");
 
 	assert!(Why.contains("Shape"), "{Why}");
 }
 
-use Evidential::Record::Word::Enum::Enum as Word;
+use Evidential::Record::Word::Enum::RecordWord as Word;
 use Factory::Report;

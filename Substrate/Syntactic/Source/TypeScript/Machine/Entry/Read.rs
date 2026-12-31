@@ -39,4 +39,4 @@ use oxc_ast::{
 use oxc_codegen::Codegen;
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::Machine::Struct as Machine;
+use crate::TypeScript::Machine::TypeScriptMachine as Machine;

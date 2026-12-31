@@ -2,50 +2,30 @@
 //!
 //! ## Contract
 //!
-//! - `Struct::New(<Word>, <Shape>, <ID>, <Here>, <There>, <Origin>, <Input>,
-//!   <Output>) -> Struct`: builds one expansion record.
+//! - `Fn(<Word>, <Shape>, <ID>, <Here>, <There>, <Origin>, <Input>, <Output>)
+//!   -> Struct`: builds one canonical `Evidential::Record::Row` whose fields
+//!   are the seven expansion columns in printed order.
 //!
 //! ## Limits
 //!
-//! - Copies the string fields as given.
+//! - Copies the string fields as given; `Evidential::Record::Join` cleans them
+//!   when the row renders.
 
-impl Struct {
-	/// Build one expansion record.
-	pub fn New(
-		Word:Evidential::Record::Word::Enum::Enum,
+/// Build one expansion record row.
+pub fn Fn(
+	Word:Evidential::Record::Word::Enum::RecordWord,
+	Shape:&str,
+	ID:u16,
+	Here:&str,
+	There:&str,
+	Origin:&str,
+	Input:&str,
+	Output:&str,
+) -> super::Struct {
+	let ID_Text = ID.to_string();
 
-		Shape:&str,
-
-		ID:u16,
-
-		Here:&str,
-
-		There:&str,
-
-		Origin:&str,
-
-		Input:&str,
-
-		Output:&str,
-	) -> Self {
-		Self {
-			Here:Here.to_string(),
-
-			ID,
-
-			Input:Input.to_string(),
-
-			Origin:Origin.to_string(),
-
-			Output:Output.to_string(),
-
-			Shape:Shape.to_string(),
-
-			There:There.to_string(),
-
-			Word,
-		}
-	}
+	Evidential::Record::Row::New(
+		Word,
+		&[Shape, &ID_Text, Here, There, Origin, Input, Output],
+	)
 }
-
-use super::Struct;

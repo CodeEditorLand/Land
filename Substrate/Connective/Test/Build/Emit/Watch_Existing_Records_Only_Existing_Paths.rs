@@ -43,4 +43,4 @@ fn Fn() {
 	TestSupport::Scratch::Clean::Fn(&Root);
 }
 
-use Compositional::Build::Build::Struct as Build;
+use Compositional::Build::Build::BuildBuild as Build;

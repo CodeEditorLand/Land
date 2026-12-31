@@ -1,6 +1,6 @@
 //! # Lexical::Test::Table::Support::CompileSource
 
-pub fn Fn(Source:&str) -> Table::Struct {
+pub fn Fn(Source:&str) -> Table::PipelineTable {
 	Compile::Fn::Fn(&format!("L! {{\n{Source}\n}}")).expect("compiles")
 }
 

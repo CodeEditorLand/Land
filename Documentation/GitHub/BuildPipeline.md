@@ -10,13 +10,12 @@ and static asset compilation across the 17 Elements.
 [`Echo`][Echo] 📣, [`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳,
 [`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️,
 [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃, [`Sky`][Sky] 🌌, [`Vine`][Vine] 🌿,
-[`Water`][Water] 💧, [`Wind`][Wind] 🍃, and [`Worker`][Worker] 🍩. There is no
+[`Wind`][Wind] 🍃, and [`Worker`][Worker] 🍩. There is no
 `Output` Element: [`Rest`][Rest] ⛱️ owns the compiled VS Code tree.
 [`Cocoon`][Cocoon] 🦋 is the default single-process `Node.js` host of the
 vanilla VS Code `extensionHostProcess.js`; [`Grove`][Grove] 🌳 is the
 `Rust`/`WASM` extension host; [`Wind`][Wind] 🍃 is the `Electron`→`Tauri`
-compatibility layer; [`Water`][Water] 💧 is a retired research archive excluded
-from the root Cargo workspace; [`Maintain`][Maintain] 💪🏻 owns generation:
+compatibility layer; [`Maintain`][Maintain] 💪🏻 owns generation:
 `Codegen Protocol`, `Codegen Surface` and `Codegen LanguageFeatureSurface` emit
 `Element/Mountain/Configuration/Generated/Surface/` and
 `Element/Vine/Configuration/Generated/`; `Codegen Reverse` and
@@ -249,12 +248,15 @@ production sibling. Flavor overlays are selected by `--Variant` / `--Flavor`:
 
 ### Available Build Profiles 📦
 
-Profiles are defined in
-`Element/Common/Configuration/Source/Domain/Route/Profiles.rs` (39 profiles,
-re-exported by Mountain's `Route::Table`) plus nine configured extras (48
-total), and mapped onto the 23 presets in
-`Element/Common/Configuration/Source/Domain/Route/Presets.rs`. The preset fixes
-the route dimensions:
+Route profiles and presets have one canonical owner:
+`Element/Common/Configuration/Source/Domain/Route/Routes.rs`
+(`Common::Domain::Route::Routes`: `Const` descriptors, `Named_Rows`,
+`Extra_Presets`, `Axes`, `PolicyKind`, `Find`/`Find_Named`/`Policy_Of`/
+`Shape_Of`/`Preset_Shape`/`All_Presets`/`Rows`/`Representative_Of`/`Validate`)
+and `Profiles.rs` (`Common::Domain::Route::Profiles::Const`, 48 rows).
+`Element/Vine/Configuration/Source/Route/Table/Routes.rs` is a derived const-fn
+view (no hand table), and the generated Build Manual lists every profile and
+preset count. The preset fixes the route dimensions:
 
 | Preset                | Shell      | Workbench       | ExtensionHost | Transport         | Compile                      |
 | --------------------- | ---------- | --------------- | ------------- | ----------------- | ---------------------------- |
@@ -339,7 +341,7 @@ The build command supports these arguments:
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `--Variant <name>`     | Build one shell variant by name, or a flavor expression (`RustOnly`, `NodeFirst`, `Full`, `Bundled`, `Reactor`, joined by `+`) |
 | `--Flavor <name>`      | Select flavor overlays (`RustOnly`, `NodeFirst`, `Full`, `Bundled`, `Reactor`), joined by `+`                                  |
-| `--Profile <name>`     | Select a build profile; 48 route profiles plus 48 `-reactor` variations map onto 23 route presets                              |
+| `--Profile <name>`     | Select a build profile; 48 route profiles plus 48 `-reactor` variations map onto 25 route presets (23 named + 2 extra: Legacy, Offline) |
 | `--Workbench <name>`   | Override the workbench type                                                                                                    |
 | `--NodeVersion <ver>`  | Override the `Node.js` version                                                                                                 |
 | `--Environment <name>` | Override the `Node.js` environment                                                                                             |
@@ -501,8 +503,8 @@ members = [
 ```
 
 The full member list, including every `Substrate/*` crate and
-[`Maintain`][Maintain] 💪🏻's subcrates, is in `Cargo.toml`; `Element/Water` is
-excluded from the workspace as a retired research archive.
+[`Maintain`][Maintain] 💪🏻's subcrates, is in `Cargo.toml`. The retired `Element/Water`
+archive was deleted.
 
 ### Build Script Responsibilities 📊
 
@@ -790,22 +792,21 @@ Target triples supported:
 
 ## Reference Links 🔗
 
-[Air]: https://GitHub.Com/CodeEditorLand/Air
-[Cache]: https://GitHub.Com/CodeEditorLand/Cache
-[Cocoon]: https://GitHub.Com/CodeEditorLand/Cocoon
-[Common]: https://GitHub.Com/CodeEditorLand/Common
-[Echo]: https://GitHub.Com/CodeEditorLand/Echo
-[Editor]: https://GitHub.Com/DependencyCodeEditorLand/Editor
-[Exchange]: https://GitHub.Com/CodeEditorLand/Exchange
-[Grove]: https://GitHub.Com/CodeEditorLand/Grove
-[Land]: https://GitHub.Com/CodeEditorLand/Land
-[Maintain]: https://GitHub.Com/CodeEditorLand/Maintain
-[Mist]: https://GitHub.Com/CodeEditorLand/Mist
-[Mountain]: https://GitHub.Com/CodeEditorLand/Mountain
-[Rest]: https://GitHub.Com/CodeEditorLand/Rest
-[SideCar]: https://GitHub.Com/CodeEditorLand/SideCar
-[Sky]: https://GitHub.Com/CodeEditorLand/Sky
-[Vine]: https://GitHub.Com/CodeEditorLand/Vine
-[Water]: https://GitHub.Com/CodeEditorLand/Water
-[Wind]: https://GitHub.Com/CodeEditorLand/Wind
-[Worker]: https://GitHub.Com/CodeEditorLand/Worker
+[Air]: https://github.com/CodeEditorLand/Air
+[Cache]: https://github.com/CodeEditorLand/Cache
+[Cocoon]: https://github.com/CodeEditorLand/Cocoon
+[Common]: https://github.com/CodeEditorLand/Common
+[Echo]: https://github.com/CodeEditorLand/Echo
+[Editor]: https://github.com/DependencyCodeEditorLand/Editor
+[Exchange]: https://github.com/CodeEditorLand/Exchange
+[Grove]: https://github.com/CodeEditorLand/Grove
+[Land]: https://github.com/CodeEditorLand/Land
+[Maintain]: https://github.com/CodeEditorLand/Maintain
+[Mist]: https://github.com/CodeEditorLand/Mist
+[Mountain]: https://github.com/CodeEditorLand/Mountain
+[Rest]: https://github.com/CodeEditorLand/Rest
+[SideCar]: https://github.com/CodeEditorLand/SideCar
+[Sky]: https://github.com/CodeEditorLand/Sky
+[Vine]: https://github.com/CodeEditorLand/Vine
+[Wind]: https://github.com/CodeEditorLand/Wind
+[Worker]: https://github.com/CodeEditorLand/Worker

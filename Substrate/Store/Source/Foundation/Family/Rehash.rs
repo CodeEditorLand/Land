@@ -15,15 +15,17 @@ pub fn Fn(Store:&Path) -> Result<usize, String> {
 	let mut Digests:Vec<(String, String)> = Vec::new();
 
 	for One in &Families {
-		let Projection = S!(Let_Some(One.Projection, Projection, {
+		let Some(Projection) = One.Projection() else {
 			continue;
-		}));
+		};
 
-		if Read_Snapshot.Count(One.Name)? == 0 {
+		let Name = One.Name();
+
+		if Read_Snapshot.Count(&Name)? == 0 {
 			continue;
 		}
 
-		Digests.push((Projection.to_string(), Read_Snapshot.Digest(One.Name)?));
+		Digests.push((Projection, Read_Snapshot.Digest(&Name)?));
 	}
 
 	drop(Read_Snapshot);
@@ -42,7 +44,8 @@ pub fn Fn(Store:&Path) -> Result<usize, String> {
 		)))?;
 
 		for (Projection, Digest) in &Digests {
-			let Bytes = S!(Try(serde_json::to_vec(
+			let Bytes = S!(Try(crate::Foundation::Metadata::Encode(
+				&format!("Metadata/{Projection}/digest"),
 				&serde_json::json!({ "Digest": Digest })
 			)))?;
 

@@ -27,13 +27,13 @@
 //! - Process-local counters only; a fresh process starts at zero.
 
 /// The one label of a source-group shard in metrics and scheduler reports.
-pub fn Label(Shard:super::Enum) -> String {
+pub fn Label(Shard:super::FactScanShard) -> String {
 	format!("fact-cache/{}", Shard.Name())
 }
 
 /// Record one per-shard compaction decision (global counters are owned by the scheduler).
 pub fn Compaction(
-	Shard:super::Enum,
+	Shard:super::FactScanShard,
 
 	Verdict:Hosted::Cache::Metrics::Compaction_Verdict,
 
@@ -51,7 +51,7 @@ pub fn Compaction(
 }
 
 /// Record one shard's garbage-collection removals and errors.
-pub fn Garbage(Shard:super::Enum, Removed:u64, Errors:u64) {
+pub fn Garbage(Shard:super::FactScanShard, Removed:u64, Errors:u64) {
 	Hosted::Cache::Metrics::Shard(&Label(Shard)).Garbage(Removed, Errors);
 
 	Hosted::Cache::Metrics::Shared().Garbage(Removed, Errors);
@@ -59,7 +59,7 @@ pub fn Garbage(Shard:super::Enum, Removed:u64, Errors:u64) {
 
 /// Record one shard's legacy-migration and rollback counts.
 pub fn Migration(
-	Shard:super::Enum,
+	Shard:super::FactScanShard,
 
 	Migrated:u64,
 
@@ -92,7 +92,7 @@ pub fn Migration(
 
 /// Record one shard's migration verification/repair counts.
 pub fn Migration_Repair(
-	Shard:super::Enum,
+	Shard:super::FactScanShard,
 
 	Index_Repaired:u64,
 
@@ -118,7 +118,7 @@ pub fn Migration_Repair(
 }
 
 /// Record isolated shard errors while other shards continued.
-pub fn Isolated(Shard:super::Enum, Count:u64) {
+pub fn Isolated(Shard:super::FactScanShard, Count:u64) {
 	Hosted::Cache::Metrics::Shard(&Label(Shard)).Isolated(Count);
 
 	Hosted::Cache::Metrics::Shared().Isolated(Count);

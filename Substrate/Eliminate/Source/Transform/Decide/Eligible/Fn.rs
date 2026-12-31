@@ -1,13 +1,13 @@
 //! # Eliminate::Transform::Decide::Eligible::Fn: every eligible binding in a block
 
 /// Every eligible binding in `Block`, in statement order.
-pub fn Fn(Block:&syn::Block, Options:&Options::Struct) -> Vec<Struct> {
-	let Candidates = Collect::Fn(Block, Options.InlineComments);
+pub fn Fn(Block:&syn::Block, Options:&Options::ContractOptionsRow) -> Vec<DecideEligible> {
+	let Candidates = Collect::Fn(Block, Options.Body.InlineComments);
 
 	let mut Found = Vec::new();
 
 	for Candidate in Candidates {
-		match Safe::Fn::Fn(&Candidate.Initializer, Options.MaxSize) {
+	match Safe::Fn::Fn(&Candidate.Initializer, Options.Body.MaxSize) {
 			true => {},
 
 			false => continue,
@@ -114,7 +114,7 @@ pub fn Fn(Block:&syn::Block, Options:&Options::Struct) -> Vec<Struct> {
 			false => continue,
 		}
 
-		Found.push(Struct { Candidate, Site });
+		Found.push(DecideEligible { Candidate, Site });
 	}
 
 	Found
@@ -128,4 +128,4 @@ use crate::{
 		Locate::{Find, Site},
 	},
 };
-use super::Struct;
+use super::DecideEligible;

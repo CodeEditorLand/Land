@@ -2,7 +2,7 @@
 
 /// One namespaced, versioned vocabulary.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Struct {
+pub struct DialectDialect {
 	/// Dialect name, e.g. `rest.assembly`.
 	pub Name:String,
 
@@ -27,4 +27,4 @@ pub mod Parse;
 
 pub mod Text;
 
-use crate::Vocabulary::Version::Version::Struct as Version;
+use crate::Vocabulary::Version::Version::VersionVersion as Version;

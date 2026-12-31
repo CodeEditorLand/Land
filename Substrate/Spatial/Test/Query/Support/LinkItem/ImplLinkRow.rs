@@ -1,6 +1,6 @@
 //! # Spatial::Test::Query::Support::LinkItem::ImplLinkRow
 
-impl Spatial::Query::Row::Link_Row::Trait for super::Struct {
+impl Spatial::Query::Row::Link_Row::RowLink_Row for super::SupportLinkItem {
 	fn Target(&self) -> &str { &self.Target }
 }
 
@@ -23,8 +23,8 @@ use Spatial::{
 use crate::Support::{
 	IDs::Fn as IDs,
 	Keyed::Fn as Keyed,
-	KeyedItem::Struct as Keyed_Item,
+	KeyedItem::SupportKeyedItem as Keyed_Item,
 	Link::Fn as Link,
-	PathItem::Struct as Path_Item,
+	PathItem::SupportPathItem as Path_Item,
 	Row::Fn as Row,
 };

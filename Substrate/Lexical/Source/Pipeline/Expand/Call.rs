@@ -45,6 +45,6 @@ use proc_macro2::Span;
 
 use crate::{
 	Declare::Folder::Substitute,
-	Lexeme::Piece::{Enum as Piece, Text::Normalize::Fn as Normalize},
-	Pipeline::Table::Struct as Table,
+	Lexeme::Piece::{LexemePiece as Piece, Text::Normalize::Fn as Normalize},
+	Pipeline::Table::PipelineTable as Table,
 };

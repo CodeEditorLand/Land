@@ -9,10 +9,10 @@
 //!
 //! - Attempt starts at one.
 
-impl super::Struct {
+impl super::ActivationInvocation {
 	/// Start the first invocation attempt for an activation.
 	pub fn New(
-		Activation:super::super::super::Lifecycle::Activation::Struct,
+		Activation:super::super::super::Lifecycle::Activation::ActivationActivation,
 	) -> Self {
 		Self { Activation, Attempt:1 }
 	}

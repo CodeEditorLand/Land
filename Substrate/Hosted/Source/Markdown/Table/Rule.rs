@@ -13,20 +13,20 @@
 //! - Alignment is rendered from `Align::Enum`.
 
 /// Renders one pipe-table delimiter row at each column's width.
-pub fn Fn(Aligns:&[super::Align::Enum], Widths:&[usize]) -> String {
+pub fn Fn(Aligns:&[super::Align::TableAlign], Widths:&[usize]) -> String {
 	let mut Parts:Vec<String> = vec![String::from("|")];
 
 	for (Index, Each) in Aligns.iter().enumerate() {
 		let Wide = Widths.get(Index).copied().unwrap_or(0).max(3);
 
 		let Dashes = match Each {
-			super::Align::Enum::Plain => "-".repeat(Wide),
+			super::Align::TableAlign::Plain => "-".repeat(Wide),
 
-			super::Align::Enum::Left => format!(":{}", "-".repeat(Wide - 1)),
+			super::Align::TableAlign::Left => format!(":{}", "-".repeat(Wide - 1)),
 
-			super::Align::Enum::Right => format!("{}:", "-".repeat(Wide - 1)),
+			super::Align::TableAlign::Right => format!("{}:", "-".repeat(Wide - 1)),
 
-			super::Align::Enum::Center => format!(":{}:", "-".repeat(Wide - 2)),
+			super::Align::TableAlign::Center => format!(":{}:", "-".repeat(Wide - 2)),
 		};
 
 		Parts.push(format!(" {Dashes} |"));

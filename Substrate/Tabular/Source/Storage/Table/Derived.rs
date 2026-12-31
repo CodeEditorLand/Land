@@ -13,7 +13,13 @@
 //! - Definitions only; the row codec, validation, metadata and BBTreeMap views
 //!   live in `LibraryStore::Derived`.
 
+pub mod AlembicBenchmarkReport;
+
+pub mod AlembicFlow;
+
 pub mod ConfigurationModel;
+
+pub mod Container;
 
 pub mod CrossLanguage;
 
@@ -41,11 +47,13 @@ pub mod Surface;
 
 pub mod Process;
 
-pub mod SurfaceDescriptor;
+pub mod SelfSolutionCertificate;
 
 pub mod ProvenanceLedger;
 
 pub mod ReactorConformanceCertificate;
+
+pub mod FunctionalityRegistry;
 
 pub mod GenerationRegistry;
 

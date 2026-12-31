@@ -701,7 +701,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Backoff_Doubles_From_One_Second_And_Exhausts_After_Five_Restarts() {
+	fn Double_Backoff_And_Exhaust_Restart_Budget() {
 		let mut State = State();
 
 		State.Restart = Backoff(5, false);
@@ -735,7 +735,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Quiet_Window_And_Force_Reset_The_Budget_And_Force_Is_One_Shot() {
+	fn Reset_Budget_On_Quiet_Window_And_Consume_Force_Once() {
 		let mut State = State();
 
 		State.Restart = Backoff(1, false);
@@ -781,7 +781,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Suppression_Refuses_Restart_And_Consumes_Force() {
+	fn Refuse_Restart_When_Suppressed_And_Consume_Force() {
 		let mut State = State();
 
 		State.Restart = Backoff(5, false);
@@ -803,7 +803,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Never_Policy_Refuses_Restart() {
+	fn Refuse_Restart_Under_Never_Policy() {
 		let mut State = State();
 
 		assert_eq!(
@@ -815,7 +815,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Spawn_And_Ready_Transitions_Reject_Stale_Probes() {
+	fn Reject_Stale_Probes_On_Spawn_And_Ready_Transitions() {
 		let mut State = State();
 
 		let Start = Now_At(0);
@@ -862,7 +862,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Readiness_Failure_Settles_Failed_And_Stop_Request_Cancels_Child() {
+	fn Settle_Failed_On_Readiness_Failure_And_Cancel_Child_On_Stop() {
 		let mut State = State();
 
 		State.Phase = Phase::Starting;
@@ -888,7 +888,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Stop_Request_Cancels_A_Pending_Backoff_And_Is_Noop_When_Idle() {
+	fn Cancel_Pending_Backoff_On_Stop_And_Ignore_Idle_Stop() {
 		let mut State = State();
 
 		assert_eq!(State.Request_Stop(), Stop_Effect::None);
@@ -928,7 +928,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Stop_Request_On_A_Running_Child_Suppresses_Automatic_Restart() {
+	fn Suppress_Automatic_Restart_After_Stop_On_Running_Child() {
 		let mut State = State();
 
 		State.Restart = Backoff(5, false);
@@ -963,7 +963,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Begin_Restart_Guards_Suppression_Running_And_Overlap() {
+	fn Guard_Restart_Begin_Against_Suppression_Running_And_Overlap() {
 		let mut State = State();
 
 		State.Restart_Suppressed = true;
@@ -990,7 +990,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Reload_Schedule_Increments_Budget_And_Allow_Resets_Flags() {
+	fn Increment_Budget_On_Reload_Schedule_And_Reset_Flags_On_Allow() {
 		let mut State = State();
 
 		State.Restart_Attempts = 2;
@@ -1033,7 +1033,7 @@ mod Test {
 	}
 
 	#[test]
-	fn Snapshot_Reports_Correlation_And_Running_State() {
+	fn Report_Correlation_And_Running_State_In_Snapshot() {
 		let mut State = State();
 
 		State.Phase = Phase::Ready;
@@ -1062,7 +1062,7 @@ mod Test {
 	}
 
 	#[test]
-	fn End_Restart_Success_Resets_Budget() {
+	fn Reset_Budget_On_Restart_Success() {
 		let mut State = State();
 
 		State.Restart_Attempts = 4;
@@ -1074,6 +1074,17 @@ mod Test {
 		assert_eq!(State.Restart_Attempts, 0);
 
 		assert!(!State.Restart_In_Progress);
+	}
+
+	/// Contract law rows: closed Carrier families and coverage monotonicity of
+	/// restart budgets.
+	#[test]
+	fn Emit_Held_Law_Rows_For_Closed_Families_And_Restart_Budget_Coverage() {
+		let mut Rows = Carrier::Contract_Law_Rows();
+
+		Rows.push(Carrier::Verify_Coverage_Monotonicity(Carrier::ContainerCount::New(1), Carrier::ContainerCount::New(2), Carrier::ContainerCount::New(4), "restart budget coverage is monotone over required restarts"));
+
+		assert!(Carrier::Assert_Held_Laws(&Rows).Validate().is_ok());
 	}
 }
 

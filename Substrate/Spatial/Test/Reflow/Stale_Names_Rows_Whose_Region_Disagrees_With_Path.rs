@@ -30,14 +30,14 @@ use Spatial::{
 	Reflow::{
 		Apply::Fn as Apply,
 		Batch::Fn as Batch,
-		Row::Trait as Row,
+		Row::ReflowRowTrait as Row,
 		Stale::Fn as Stale,
 	},
 };
 
 use crate::Support::{
 	ChildKey::Const as Child_Key,
-	Record::Struct as Record,
+	Record::SupportRecordRow as Record,
 	RootKey::Const as Root_Key,
 	SealOf::Fn as Seal_Of,
 };

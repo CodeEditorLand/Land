@@ -10,18 +10,20 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	let mut Out:Vec<Type> = Vec::new();
 
 	for Each in crate::Foundation::Family::Public::Fn() {
-		if Each.Projection.is_none() {
+		if Each.Projection().is_none() {
 			continue;
 		}
+
+		let Title = Each.Title();
 
 		Out.push(Type {
 			Anonymous:true,
 			Derivation:String::from("Store::Model"),
 			Element:String::from("Store"),
-			ID:format!("Store/{}", Each.Title),
+			ID:format!("Store/{Title}"),
 			Key:String::new(),
-			Output:format!("{}.md", Each.Title),
-			Reads:vec![Each.Name.to_string()],
+			Output:format!("{Title}.md"),
+			Reads:vec![Each.Name()],
 		});
 	}
 

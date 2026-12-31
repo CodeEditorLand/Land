@@ -1,6 +1,6 @@
 //! # Syntactic::TypeScript::Machine::Impl::Render_Module: render a module without the tsrs gate
 
-impl super::super::super::Struct {
+impl super::super::super::TypeScriptMachine {
 	/// Render one whole module from typed declarations and authored text
 	/// sections without the tsrs gate; the caller's write stage validates the
 	/// emitted text at its real path.
@@ -9,7 +9,7 @@ impl super::super::super::Struct {
 	///
 	/// Returns the first declaration, parse or malformed-member reason.
 	pub fn Render_Module(
-		Module:&Model::Module::Struct,
+		Module:&Model::Module::ModelModule,
 	) -> Result<String, String> {
 		let Source = Module_Source(Module)?;
 
@@ -36,18 +36,18 @@ impl super::super::super::Struct {
 
 		let mut Program = Parsed.program;
 
-		for Each in &Module.Sections {
+		for Each in &Module.Body.Sections {
 			match Each {
-				Model::Module::Section::Enum::Declaration(Declaration) => {
+				Model::Module::Section::ModuleSection::Declaration(Declaration) => {
 					Apply_Declaration(&mut Program, Declaration, &Allocator)?;
 				},
 
-				Model::Module::Section::Enum::Type(Declaration) => {
+				Model::Module::Section::ModuleSection::Type(Declaration) => {
 					Apply_Type_Decl(&mut Program, Declaration, &Allocator)?;
 				},
 
-				Model::Module::Section::Enum::Text(_)
-				| Model::Module::Section::Enum::Import(_) => {},
+				Model::Module::Section::ModuleSection::Text(_)
+				| Model::Module::Section::ModuleSection::Import(_) => {},
 			}
 		}
 

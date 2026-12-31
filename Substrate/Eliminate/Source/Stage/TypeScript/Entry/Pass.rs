@@ -6,8 +6,8 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 	FilePath:&str,
 
-	Options:&Options::Struct,
-) -> crate::Contract::Result::Type<Option<String>> {
+	Options:&Options::ContractOptionsRow,
+) -> crate::Contract::Result::ContractResultType<Option<String>> {
 	let Language = super::LanguageOf::Fn(FilePath)?;
 
 	let Allocator = Allocator::default();
@@ -19,7 +19,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 		true => {},
 
 		false => {
-			return Err(crate::Contract::Error::Enum::Script {
+			return Err(crate::Contract::Error::ContractErrorEnum::Script {
 				Path:FilePath.to_string(),
 
 				Source:Syntactic::TypeScript::Parse::Diagnostics::Fn(&Parsed)
@@ -38,7 +38,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 	let Nodes = Semantic.nodes();
 
-	let mut Scanner = Scan::Struct { Effects:vec![], Names:vec![] };
+	let mut Scanner = Scan::AnalysisScan { Effects:vec![], Names:vec![] };
 
 	Syntactic::TypeScript::Traverse::Fn(&Program, &mut Scanner);
 
@@ -146,11 +146,11 @@ pub(in crate::Stage::TypeScript) fn Fn(
 			false => {},
 		}
 
-		let mut Counter = Counter::Struct { Nodes:0 };
+		let mut Counter = Counter::AnalysisCounter { Nodes:0 };
 
 		Counter.visit_expression(Init);
 
-		match Counter.Nodes <= Options.MaxSize {
+		match Counter.Nodes <= Options.Body.MaxSize {
 			true => {},
 
 			false => continue,
@@ -163,7 +163,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 		match Leading {
 			Some(_) => {
-				match Options.InlineComments {
+		match Options.Body.InlineComments {
 					true => {},
 
 					false => continue,
@@ -178,7 +178,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 		// A comment inside the declaration outside the carried initialiser
 		// would be deleted with the line: keep the binding unless the caller
 		// opted into dropping comments.
-		match !Options.InlineComments {
+		match !Options.Body.InlineComments {
 			true => {
 				let Head = Source
 					.get(VarDecl.span.start as usize..InitSpan.start as usize)
@@ -329,7 +329,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 		}
 
 		if let Some((BlockStart, BlockEnd)) = Leading {
-			match Options.InlineComments {
+		match Options.Body.InlineComments {
 				true => {
 					let CommentText = Source
 						.get(BlockStart..BlockEnd)
@@ -352,7 +352,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 		}
 
 		let Next = Apply::Fn(Source, Edits).map_err(|Cause| {
-			crate::Contract::Error::Enum::Script {
+			crate::Contract::Error::ContractErrorEnum::Script {
 				Path:FilePath.to_string(),
 
 				Source:Cause,
