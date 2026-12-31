@@ -42,8 +42,7 @@ use Hosted::Cache::{
 	Lease,
 	Lock,
 	Manager::{Evict, Lock_File, Manager, Read, Temp_Prefix},
-	Policy::{Retention, CachePolicyRow as Policy},
-	Stats::Snapshot,
+	Policy::CachePolicyRow as Policy,
 };
 use serde::{Deserialize, Serialize};
 use TestSupport::Scratch;
@@ -1601,7 +1600,7 @@ fn Manager_Refusals_Reach_Shared_Metrics() {
 
 	let Manager = Manager::New(&Root, Policy::Persistent());
 
-	let Key = Key_Of("refusal-test", "leased", "producer", "source");
+	let Key = Key_Of("refusal-test", "producer", "source");
 
 	Manager
 		.Write(&Key, &Sample_Of("leased", 1))

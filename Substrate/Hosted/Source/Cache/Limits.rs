@@ -30,7 +30,7 @@ const DEFAULT_MAX_AGE_SECS:u64 = 30 * 24 * 60 * 60;
 const DEFAULT_MAX_BYTES:u64 = 512 * 1024 * 1024;
 
 /// Bounded lock wait and cache-growth limits for one cache context.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Limits {
 	/// Longest wait for the cache lock before a commit is skipped.
 	pub Lock_Wait:Duration,

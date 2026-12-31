@@ -84,7 +84,7 @@ fn Fn() {
 	std::fs::write(&Text_Source, &Text_Bytes).unwrap();
 
 	assert!(
-		Hosted::File::CopyChanged::Text::Fn(&Text_Source, &Text_Target)
+		Hosted::File::CopyChanged::Text(&Text_Source, &Text_Target)
 			.expect("text copy"),
 		"text is copied"
 	);
@@ -96,7 +96,7 @@ fn Fn() {
 	);
 
 	assert!(
-		!Hosted::File::CopyChanged::Text::Fn(&Text_Source, &Text_Target)
+		!Hosted::File::CopyChanged::Text(&Text_Source, &Text_Target)
 			.expect("identical text copy"),
 		"identical text reports unchanged"
 	);
@@ -109,7 +109,7 @@ fn Fn() {
 
 	std::fs::write(&Existing, b"keep").unwrap();
 
-	match Hosted::File::CopyChanged::Text::Fn(&Invalid, &Existing) {
+	match Hosted::File::CopyChanged::Text(&Invalid, &Existing) {
 		Err(Hosted::File::CopyChanged::Fault::Not_Utf8 { Why, .. }) => {
 			assert!(Why.contains("invalid utf-8 sequence"), "{Why}");
 		},
@@ -233,7 +233,7 @@ fn Text_Refuses_Large_Invalid_Utf8_At_Absolute_Index() {
 
 	std::fs::write(&Target, b"keep").unwrap();
 
-	match Hosted::File::CopyChanged::Text::Fn(&Source, &Target) {
+	match Hosted::File::CopyChanged::Text(&Source, &Target) {
 		Err(Hosted::File::CopyChanged::Fault::Not_Utf8 { Why, .. }) => {
 			assert!(
 				Why.contains("from index 190000"),
