@@ -57,7 +57,7 @@ macro_rules! Define_Container_Kind {
 			type Facets = $crate::NoFacets;
 			const Name:&'static str = $Label;
 			fn Columns() -> &'static [&'static str] { &[$($Column),*] }
-			$(fn Validate(Body:&Self::Body) -> Result<(), String> { $Validate(Body) })?
+			$(fn Validate(Body:&Self::Body) -> std::result::Result<(), String> { $Validate(Body) })?
 		}
 	};
 	($Name:ident, $Label:expr, $Body:ty $(, $Validate:path)?) => {
