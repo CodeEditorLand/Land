@@ -3015,7 +3015,7 @@ fn BindSameRootPreservesProcessCacheAndPersistentRecord() {
 
 	Scan::Cache::Bind(&Root);
 
-	assert_eq!(Scan::Cache::Bound_Root(), Some(Expected_Root));
+	assert_eq!(Scan::Cache::Bound_Root(), Some(Expected_Root.clone()));
 
 	assert!(Scan::Cache::Ensure_Bound(&File));
 

@@ -737,13 +737,13 @@ async fn Await_Observed_Reports_The_Spawned_PID_Once_Before_Settlement() {
 	let Observer_Observed = Arc::clone(&Observed);
 
 	let Observer_Calls = Arc::clone(&Calls);
+	let Observer_Calls_Closure = Arc::clone(&Observer_Calls);
 
 	let Spec = Shell_Specification("echo observed");
-
 	let Observer = move |PID:u32| {
 		Observer_Observed.store(PID, Ordering::SeqCst);
 
-		Observer_Calls.fetch_add(1, Ordering::SeqCst);
+		Observer_Calls_Closure.fetch_add(1, Ordering::SeqCst);
 	};
 
 	let Outcome = Run::Await_Observed(&Spec, &Cancellation::New(), &Observer)
@@ -1029,7 +1029,7 @@ async fn Detached_Live_Drop_Leaves_Child_Running() {
 		.With_Stdout(Output::Null)
 		.With_Stderr(Output::Null);
 
-	let mut Child = Spawn::Live(&Spec, Policy::Detached, None)
+	let Child = Spawn::Live(&Spec, Policy::Detached, None)
 		.expect("detached child spawns live");
 
 	let PID = Child.PID();

@@ -277,7 +277,7 @@ fn Parallel_Try_Map_Keeps_Lowest_Index_Error_And_Cancellation() {
 
 	let Cancel = AtomicBool::new(true);
 
-	let Cancelled = Parallel_Try_Map(
+	let Cancelled_Outcome = Parallel_Try_Map(
 		&Items,
 		4,
 		|_, Each| Ok::<usize, String>(*Each),
@@ -285,7 +285,7 @@ fn Parallel_Try_Map_Keeps_Lowest_Index_Error_And_Cancellation() {
 	);
 
 	assert!(
-		matches!(Cancelled, Map_Outcome::Cancelled),
+		matches!(Cancelled_Outcome, Map_Outcome::Cancelled),
 		"pre-set cancel yields Cancelled"
 	);
 
