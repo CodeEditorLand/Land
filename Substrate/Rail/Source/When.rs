@@ -20,7 +20,7 @@ pub(crate) fn Fn(Attr: TokenStream, Item: TokenStream) -> TokenStream {
 	let Flag = Compositional::Recover! {
 		Result: Flag_From_Path(&Path.value())
 			.map_err(At_Call_Site)
-			.map(|Flag| Ident::new(&Flag, Path.span())),
+			.map(|Ability| Ident::new(&Ability.Flag, Path.span())),
 
 		Miss: |Error| return Error.to_compile_error().into()
 	};
