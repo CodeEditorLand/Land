@@ -27,8 +27,8 @@
 //!   manifest permissions (`capabilities.permissions` entries) and its
 //!   `untrustedWorkspaces`/`virtualWorkspaces` support states. API proposal
 //!   declaration/grant decisions are owned solely by
-//!   `Hosted::ExtensionCompatibility` (`Declared_Proposals`, `Proposal_Allowed`,
-//!   `Evaluate_Proposals`).
+//!   `Hosted::ExtensionCompatibility` (`Declared_Proposals`,
+//!   `Proposal_Allowed`, `Evaluate_Proposals`).
 //! - `ContentSecurityPolicy::Detect` owns the case-insensitive
 //!   `content-security-policy` token scan used for webview HTML.
 //!
@@ -52,42 +52,42 @@
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct ProfileCapability<'a> {
 	/// Stable capability name (for example `WebSocket`).
-	pub Name:&'a str,
+	pub Name: &'a str,
 
 	/// Resolved value for the active profile (for example `Mist` or
 	/// `Disabled`).
-	pub Value:&'a str,
+	pub Value: &'a str,
 }
 
 /// Borrowed snapshot of every authorization source for one decision.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Policy<'a> {
 	/// Permission names the extension manifest declares.
-	pub ManifestPermissions:&'a [String],
+	pub ManifestPermissions: &'a [String],
 
 	/// Profile capabilities resolved for the active build.
-	pub ProfileCapabilities:&'a [ProfileCapability<'a>],
+	pub ProfileCapabilities: &'a [ProfileCapability<'a>],
 
 	/// Whether the current workspace is trusted; `None` means unknown.
-	pub WorkspaceTrusted:Option<bool>,
+	pub WorkspaceTrusted: Option<bool>,
 
 	/// Manifest support for running in an untrusted workspace.
-	pub ManifestUntrustedWorkspace:WorkspaceSupport,
+	pub ManifestUntrustedWorkspace: WorkspaceSupport,
 
 	/// User consent for the action.
-	pub UserConsent:UserConsent,
+	pub UserConsent: UserConsent,
 
 	/// VSIX signer trust state.
-	pub SignatureTrust:SignatureTrust,
+	pub SignatureTrust: SignatureTrust,
 
 	/// Webview HTML Content-Security-Policy state.
-	pub WebviewContentSecurityPolicy:ContentSecurityPolicy,
+	pub WebviewContentSecurityPolicy: ContentSecurityPolicy,
 
 	/// Tauri application command allowlist (strictly ascending).
-	pub TauriAllowedCommands:&'a [&'a str],
+	pub TauriAllowedCommands: &'a [&'a str],
 
 	/// Tauri plugin permission grants (strictly ascending).
-	pub TauriGrantedPermissions:&'a [&'a str],
+	pub TauriGrantedPermissions: &'a [&'a str],
 }
 
 /// What one action requires from the policy sources.
@@ -97,7 +97,7 @@ pub enum Requirement<'a> {
 	ManifestPermission(&'a str),
 
 	/// The active profile must resolve `Name` to exactly `Value`.
-	ProfileCapability { Name:&'a str, Value:&'a str },
+	ProfileCapability { Name: &'a str, Value: &'a str },
 
 	/// The active profile must resolve `Name` to a value other than
 	/// `Disabled`.
@@ -242,10 +242,10 @@ impl PromptReason {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum DenyReason {
 	/// The manifest does not declare the permission.
-	ManifestPermissionUndeclared { Permission:String },
+	ManifestPermissionUndeclared { Permission: String },
 
 	/// The active profile does not satisfy the capability requirement.
-	ProfileCapabilityUnavailable { Capability:String, Required:String },
+	ProfileCapabilityUnavailable { Capability: String, Required: String },
 
 	/// The user denied consent.
 	UserConsentDenied,
@@ -254,13 +254,13 @@ pub enum DenyReason {
 	ManifestWorkspaceTrustUnsupported,
 
 	/// The VSIX signer is not a trusted anchor.
-	SignatureUntrusted { Detail:String },
+	SignatureUntrusted { Detail: String },
 
 	/// The Tauri capability does not allow the application command.
-	TauriCommandNotAllowed { Command:String },
+	TauriCommandNotAllowed { Command: String },
 
 	/// The Tauri capability does not grant the plugin permission.
-	TauriPermissionNotGranted { Permission:String },
+	TauriPermissionNotGranted { Permission: String },
 }
 
 impl DenyReason {
@@ -368,22 +368,22 @@ impl Decision {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Audit {
 	/// Stable diagnostic code: allowed or refused.
-	pub Code:Diagnostic::Code,
+	pub Code: Diagnostic::Code,
 
 	/// Diagnostic message naming the decision and detail.
-	pub Message:String,
+	pub Message: String,
 
 	/// Decision word (`allow`, `prompt` or `deny`).
-	pub Decision:&'static str,
+	pub Decision: &'static str,
 
 	/// Reason variant name, or `None` when allowed.
-	pub Reason:&'static str,
+	pub Reason: &'static str,
 
 	/// Human-readable refusal or prompt detail; empty when allowed.
-	pub Detail:String,
+	pub Detail: String,
 
 	/// Comma-joined descriptions of the evaluated requirements.
-	pub Requirements:String,
+	pub Requirements: String,
 }
 
 impl Audit {
@@ -408,31 +408,32 @@ impl Audit {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Outcome {
 	/// The allow/prompt/deny decision.
-	pub Decision:Decision,
+	pub Decision: Decision,
 
 	/// The audit diagnostic for that decision.
-	pub Audit:Audit,
+	pub Audit: Audit,
 }
 
 /// Declared manifest permissions and workspace-support states.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct ManifestFacts {
-	/// Sorted unique declared permission names from `capabilities.permissions`;
-	/// API proposals are evaluated by `Hosted::ExtensionCompatibility`.
-	pub Permissions:Vec<String>,
+	/// Sorted unique declared permission names from
+	/// `capabilities.permissions`; API proposals are evaluated by
+	/// `Hosted::ExtensionCompatibility`.
+	pub Permissions: Vec<String>,
 
 	/// `capabilities.untrustedWorkspaces` support state.
-	pub UntrustedWorkspaces:WorkspaceSupport,
+	pub UntrustedWorkspaces: WorkspaceSupport,
 
 	/// `capabilities.virtualWorkspaces` support state.
-	pub VirtualWorkspaces:WorkspaceSupport,
+	pub VirtualWorkspaces: WorkspaceSupport,
 }
 
 /// Projects a parsed extension manifest into authorization facts.
-pub fn Read_Manifest(Manifest:&Manifest) -> ManifestFacts {
+pub fn Read_Manifest(Manifest: &Manifest) -> ManifestFacts {
 	let Capabilities = Manifest.Capabilities.as_ref();
 
-	let mut Permissions:Vec<String> = Vec::new();
+	let mut Permissions: Vec<String> = Vec::new();
 
 	if let Some(Items) = Capabilities
 		.and_then(|Each| Each.get("permissions"))
@@ -452,11 +453,11 @@ pub fn Read_Manifest(Manifest:&Manifest) -> ManifestFacts {
 	ManifestFacts {
 		Permissions,
 
-		UntrustedWorkspaces:Workspace_Support(
+		UntrustedWorkspaces: Workspace_Support(
 			Capabilities.and_then(|Each| Each.get("untrustedWorkspaces")),
 		),
 
-		VirtualWorkspaces:Workspace_Support(
+		VirtualWorkspaces: Workspace_Support(
 			Capabilities.and_then(|Each| Each.get("virtualWorkspaces")),
 		),
 	}
@@ -467,7 +468,7 @@ pub fn Read_Manifest(Manifest:&Manifest) -> ManifestFacts {
 /// `true` and `{ "supported": true }` are `Supported`, `"limited"` and
 /// `{ "supported": "limited" }` are `Limited`, and every other shape
 /// (including absent) is `Unsupported`.
-pub fn Workspace_Support(Source:Option<&Value>) -> WorkspaceSupport {
+pub fn Workspace_Support(Source: Option<&Value>) -> WorkspaceSupport {
 	match Source {
 		Some(Value::Bool(true)) => WorkspaceSupport::Supported,
 
@@ -496,7 +497,7 @@ pub fn Workspace_Support(Source:Option<&Value>) -> WorkspaceSupport {
 impl ContentSecurityPolicy {
 	/// Scans webview HTML for the case-insensitive `content-security-policy`
 	/// token.
-	pub fn Detect(HTML:&str) -> Self {
+	pub fn Detect(HTML: &str) -> Self {
 		if HTML.to_ascii_lowercase().contains("content-security-policy") {
 			ContentSecurityPolicy::Present
 		} else {
@@ -557,9 +558,9 @@ enum Verdict {
 
 /// Evaluates one requirement against the policy snapshot.
 fn Evaluate_Requirement<'a>(
-	Requirement:&Requirement<'a>,
+	Requirement: &Requirement<'a>,
 
-	Policy:&Policy<'a>,
+	Policy: &Policy<'a>,
 ) -> Verdict {
 	match Requirement {
 		Requirement::ManifestPermission(Permission) => {
@@ -571,7 +572,7 @@ fn Evaluate_Requirement<'a>(
 				Verdict::Satisfied
 			} else {
 				Verdict::Refused(DenyReason::ManifestPermissionUndeclared {
-					Permission:(*Permission).to_string(),
+					Permission: (*Permission).to_string(),
 				})
 			}
 		},
@@ -587,9 +588,9 @@ fn Evaluate_Requirement<'a>(
 
 				_ => {
 					Verdict::Refused(DenyReason::ProfileCapabilityUnavailable {
-						Capability:(*Name).to_string(),
+						Capability: (*Name).to_string(),
 
-						Required:(*Value).to_string(),
+						Required: (*Value).to_string(),
 					})
 				},
 			}
@@ -606,9 +607,9 @@ fn Evaluate_Requirement<'a>(
 
 				_ => {
 					Verdict::Refused(DenyReason::ProfileCapabilityUnavailable {
-						Capability:(*Name).to_string(),
+						Capability: (*Name).to_string(),
 
-						Required:String::from("enabled"),
+						Required: String::from("enabled"),
 					})
 				},
 			}
@@ -666,7 +667,7 @@ fn Evaluate_Requirement<'a>(
 
 				SignatureTrust::IntegrityVerified => {
 					Verdict::Refused(DenyReason::SignatureUntrusted {
-						Detail:String::from(
+						Detail: String::from(
 							"signature integrity verified, signer is not a configured trust anchor",
 						),
 					})
@@ -674,7 +675,7 @@ fn Evaluate_Requirement<'a>(
 
 				SignatureTrust::Untrusted => {
 					Verdict::Refused(DenyReason::SignatureUntrusted {
-						Detail:String::from(
+						Detail: String::from(
 							"signer certificate is not trusted",
 						),
 					})
@@ -682,13 +683,13 @@ fn Evaluate_Requirement<'a>(
 
 				SignatureTrust::Unsigned => {
 					Verdict::Refused(DenyReason::SignatureUntrusted {
-						Detail:String::from("VSIX package is unsigned"),
+						Detail: String::from("VSIX package is unsigned"),
 					})
 				},
 
 				SignatureTrust::NotEvaluated => {
 					Verdict::Refused(DenyReason::SignatureUntrusted {
-						Detail:String::from("signature was not verified"),
+						Detail: String::from("signature was not verified"),
 					})
 				},
 			}
@@ -711,7 +712,7 @@ fn Evaluate_Requirement<'a>(
 				Verdict::Satisfied
 			} else {
 				Verdict::Refused(DenyReason::TauriCommandNotAllowed {
-					Command:(*Command).to_string(),
+					Command: (*Command).to_string(),
 				})
 			}
 		},
@@ -722,7 +723,7 @@ fn Evaluate_Requirement<'a>(
 				Verdict::Satisfied
 			} else {
 				Verdict::Refused(DenyReason::TauriPermissionNotGranted {
-					Permission:(*Permission).to_string(),
+					Permission: (*Permission).to_string(),
 				})
 			}
 		},
@@ -733,11 +734,11 @@ fn Evaluate_Requirement<'a>(
 /// first refusal in requirement order is reported, and the first prompt is
 /// reported when nothing refuses.
 pub fn Decide<'a>(
-	Requirements:&[Requirement<'a>],
+	Requirements: &[Requirement<'a>],
 
-	Policy:&Policy<'a>,
+	Policy: &Policy<'a>,
 ) -> Decision {
-	let mut Prompt:Option<PromptReason> = None;
+	let mut Prompt: Option<PromptReason> = None;
 
 	for Each in Requirements {
 		match Evaluate_Requirement(Each, Policy) {
@@ -762,18 +763,18 @@ pub fn Decide<'a>(
 
 /// Whether every requirement is satisfied without building an audit record.
 pub fn Permits<'a>(
-	Requirements:&[Requirement<'a>],
+	Requirements: &[Requirement<'a>],
 
-	Policy:&Policy<'a>,
+	Policy: &Policy<'a>,
 ) -> bool {
 	matches!(Decide(Requirements, Policy), Decision::Allow)
 }
 
 /// Evaluates every requirement and returns the decision with its audit trail.
 pub fn Evaluate<'a>(
-	Requirements:&[Requirement<'a>],
+	Requirements: &[Requirement<'a>],
 
-	Policy:&Policy<'a>,
+	Policy: &Policy<'a>,
 ) -> Outcome {
 	let Decision = Decide(Requirements, Policy);
 
@@ -808,18 +809,18 @@ pub fn Evaluate<'a>(
 	Outcome {
 		Decision,
 
-		Audit:Audit {
+		Audit: Audit {
 			Code,
 
 			Message,
 
-			Decision:Decision_Text,
+			Decision: Decision_Text,
 
-			Reason:Reason_Code,
+			Reason: Reason_Code,
 
 			Detail,
 
-			Requirements:Requirements_Text,
+			Requirements: Requirements_Text,
 		},
 	}
 }

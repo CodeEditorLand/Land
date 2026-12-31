@@ -2,20 +2,25 @@
 //!
 //! ## Contract
 //!
-//! - `Define_Closed_Module!` emits one closed family module (`pub mod Name { pub enum Enum ... }`)
-//!   with the canonical `ALL`, `As_Str` and `From_Str` members derived from the variant list;
-//!   `Define_Closed_Enum!` emits the same closed family as an inline enum.
-//! - Optional `Default = Variant` marks the default variant; without it no `Default` is derived
-//!   (absence is explicit, never a silent first-variant default).
-//! - Every closed family in first-party code is declared through these macros so the repeated
-//!   hand-written `ALL`/`As_Str`/`From_Str` boilerplate has one owner.
+//! - `Define_Closed_Module!` emits one closed family module (`pub mod Name {
+//!   pub enum Enum ... }`) with the canonical `ALL`, `As_Str` and `From_Str`
+//!   members derived from the variant list; `Define_Closed_Enum!` emits the
+//!   same closed family as an inline enum.
+//! - Optional `Default = Variant` marks the default variant; without it no
+//!   `Default` is derived (absence is explicit, never a silent first-variant
+//!   default).
+//! - Every closed family in first-party code is declared through these macros
+//!   so the repeated hand-written `ALL`/`As_Str`/`From_Str` boilerplate has one
+//!   owner.
 //!
 //! ## Limits
 //!
-//! - Enum declaration and canonical label/parse members only; family-specific mappings
-//!   (`MetaType`, `Category`, `Capability`, scores, predicates) stay next to the family.
+//! - Enum declaration and canonical label/parse members only; family-specific
+//!   mappings (`MetaType`, `Category`, `Capability`, scores, predicates) stay
+//!   next to the family.
 
-/// Declares one closed family module with `ALL`/`As_Str`/`From_Str` derived from its variants.
+/// Declares one closed family module with `ALL`/`As_Str`/`From_Str` derived
+/// from its variants.
 #[macro_export]
 macro_rules! Define_Closed_Module {
 	($Name:ident, Default = $Default:ident, $($Variant:ident),+ $(,)?) => {
@@ -102,7 +107,8 @@ macro_rules! Define_Closed_Module {
 	};
 }
 
-/// Declares one closed inline enum with `ALL`/`As_Str`/`From_Str` derived from its variants.
+/// Declares one closed inline enum with `ALL`/`As_Str`/`From_Str` derived from
+/// its variants.
 #[macro_export]
 macro_rules! Define_Closed_Enum {
 	($Name:ident, Default = $Default:ident, $($Variant:ident),+ $(,)?) => {
@@ -161,20 +167,25 @@ macro_rules! Define_Closed_Enum {
 	};
 }
 
-/// Declares one closed verb table from one declaration: a closed enum module (via `Define_Closed_Module!`),
-/// typed descriptor/registry rows and accessors on the enum.
+/// Declares one closed verb table from one declaration: a closed enum module
+/// (via `Define_Closed_Module!`), typed descriptor/registry rows and accessors
+/// on the enum.
 ///
-/// This is the shared one-declaration verb-table pattern for every triple-maintained enum +
-/// operations + registry table. Maintain's `Define_Codegen_Verb_Table!` (Element/Maintain/
-/// Configuration/Source/Registry.rs) is the canonical Maintain-specific specialization of the
-/// same pattern: it adds clap `ValueEnum` derives, `Operations::Const` order and `Run` fn
-/// pointers that Carrier cannot know, while keeping one authored declaration and no parallel
-/// enum/operations/registry tables. Generated projections that emit closed enums use the
-/// Carrier closed-family macros (task-308).
+/// This is the shared one-declaration verb-table pattern for every
+/// triple-maintained enum + operations + registry table. Maintain's
+/// `Define_Codegen_Verb_Table!` (Element/Maintain/ Configuration/Source/
+/// Registry.rs) is the canonical Maintain-specific specialization of the
+/// same pattern: it adds clap `ValueEnum` derives, `Operations::Const` order
+/// and `Run` fn pointers that Carrier cannot know, while keeping one authored
+/// declaration and no parallel enum/operations/registry tables. Generated
+/// projections that emit closed enums use the Carrier closed-family macros
+/// (task-308).
 ///
-/// Form: `Define_Closed_Verb_Table!(EnumName, ModuleName, Default = Variant, Variant => { Command: "...", Description: "...", Owner: "...", Operation: "..." }, ...);`
-/// The module exposes `Row { Verb, Command, Description, Owner, Operation }`, `Rows`, `Registry`,
-/// `Count() -> ContainerCount` and `Descriptor_Of(Verb)`; the enum exposes `Descriptor()`, `Command()`,
+/// Form: `Define_Closed_Verb_Table!(EnumName, ModuleName, Default = Variant,
+/// Variant => { Command: "...", Description: "...", Owner: "...", Operation:
+/// "..." }, ...);` The module exposes `Row { Verb, Command, Description, Owner,
+/// Operation }`, `Rows`, `Registry`, `Count() -> ContainerCount` and
+/// `Descriptor_Of(Verb)`; the enum exposes `Descriptor()`, `Command()`,
 /// `Description()`, `Owner()` and `Operation()`.
 #[macro_export]
 macro_rules! Define_Closed_Verb_Table {

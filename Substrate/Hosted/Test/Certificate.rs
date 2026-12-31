@@ -41,55 +41,55 @@ use Hosted::{
 	Derivation::{Certificate, Fold_Key, Key, MachineVersion},
 };
 
-fn Scratch(Name:&str) -> PathBuf {
+fn Scratch(Name: &str) -> PathBuf {
 	TestSupport::Scratch::Dir::Fn("hosted-certificate", Name)
 }
 
-fn Clean(Root:&Path) { TestSupport::Scratch::Clean::Fn(Root); }
+fn Clean(Root: &Path) { TestSupport::Scratch::Clean::Fn(Root); }
 
-fn Sample(Inputs:Vec<DigestRow>, Outputs:Vec<DigestRow>) -> Certificate {
+fn Sample(Inputs: Vec<DigestRow>, Outputs: Vec<DigestRow>) -> Certificate {
 	let Input = Key::Of(&[b"hosted-certificate-test"]);
 
 	let Final_Key = Fold_Key(&Input, &[]);
 
 	Certificate {
-		Schema:Hosted::Certificate::Schema.to_string(),
+		Schema: Hosted::Certificate::Schema.to_string(),
 
-		Machine:MachineVersion.to_string(),
+		Machine: MachineVersion.to_string(),
 
-		Domain:String::from("Test.Certificate"),
+		Domain: String::from("Test.Certificate"),
 
-		Generator:String::from("Hosted Test Generator"),
+		Generator: String::from("Hosted Test Generator"),
 
-		Version:String::from("1"),
+		Version: String::from("1"),
 
-		Input:Input.clone(),
+		Input: Input.clone(),
 
-		Key:Final_Key,
+		Key: Final_Key,
 
-		Dependencies:Vec::new(),
+		Dependencies: Vec::new(),
 
-		Stages:Vec::new(),
+		Stages: Vec::new(),
 
 		Inputs,
 
 		Outputs,
 
-		Findings:Vec::new(),
+		Findings: Vec::new(),
 
-		Invariants:vec![Invariant {
-			ID:String::from("schema"),
+		Invariants: vec![Invariant {
+			ID: String::from("schema"),
 
-			Ok:true,
+			Ok: true,
 
-			Detail:String::from("ok"),
+			Detail: String::from("ok"),
 		}],
 
-		Regen:String::from("Maintain Test"),
+		Regen: String::from("Maintain Test"),
 
-		Policy:String::from("CheckedIn"),
+		Policy: String::from("CheckedIn"),
 
-		Metadata:BBTreeMap::new(),
+		Metadata: BBTreeMap::new(),
 	}
 }
 
@@ -181,11 +181,11 @@ fn Verify_Reports_Tampered_Key_Unknown_Kind_And_Shape() {
 	let mut Symbolic_With_Bytes = Valid.clone();
 
 	Symbolic_With_Bytes.Inputs.push(DigestRow {
-		Path:String::from("symbol"),
-		Kind:String::from("Symbolic"),
-		SHA256:String::new(),
-		Bytes:3,
-		Policy:String::new(),
+		Path: String::from("symbol"),
+		Kind: String::from("Symbolic"),
+		SHA256: String::new(),
+		Bytes: 3,
+		Policy: String::new(),
 	});
 
 	assert!(
@@ -359,39 +359,39 @@ fn Fresh_Verifies_File_Directory_Glob_And_Section_Rows() {
 	// BuildOnly missing outputs are exempt; Missing rows report missing.
 	Certificate.Outputs = vec![
 		DigestRow {
-			Path:String::from("build/artifact.bin"),
+			Path: String::from("build/artifact.bin"),
 
-			Kind:String::from("File"),
+			Kind: String::from("File"),
 
-			SHA256:Hosted::Digest::Bytes::Fn(b"x"),
+			SHA256: Hosted::Digest::Bytes::Fn(b"x"),
 
-			Bytes:1,
+			Bytes: 1,
 
-			Policy:String::from("BuildOnly"),
+			Policy: String::from("BuildOnly"),
 		},
 		DigestRow {
-			Path:String::from("gone.bin"),
+			Path: String::from("gone.bin"),
 
-			Kind:String::from("Missing"),
+			Kind: String::from("Missing"),
 
-			SHA256:String::new(),
+			SHA256: String::new(),
 
-			Bytes:0,
+			Bytes: 0,
 
-			Policy:String::from("CheckedIn"),
+			Policy: String::from("CheckedIn"),
 		},
 	];
 
 	Certificate.Inputs = vec![DigestRow {
-		Path:String::from("missing.txt"),
+		Path: String::from("missing.txt"),
 
-		Kind:String::from("Missing"),
+		Kind: String::from("Missing"),
 
-		SHA256:String::new(),
+		SHA256: String::new(),
 
-		Bytes:0,
+		Bytes: 0,
 
-		Policy:String::new(),
+		Policy: String::new(),
 	}];
 
 	let Problems = Fresh(&Certificate, &Root);
@@ -422,11 +422,11 @@ fn Batch_Verify_And_Fresh_Preserve_Order() {
 
 	let Bad = Sample(
 		vec![DigestRow {
-			Path:String::from("in.txt"),
-			Kind:String::from("File"),
-			SHA256:Hosted::Digest::Bytes::Fn(b"other"),
-			Bytes:5,
-			Policy:String::new(),
+			Path: String::from("in.txt"),
+			Kind: String::from("File"),
+			SHA256: Hosted::Digest::Bytes::Fn(b"other"),
+			Bytes: 5,
+			Policy: String::new(),
 		}],
 		Vec::new(),
 	);
@@ -474,11 +474,11 @@ fn Fresh_With_Resolves_Generator_Owned_Glob_Digest() {
 
 	let Certificate = Sample(
 		vec![DigestRow {
-			Path:String::from("glob/*.rs"),
-			Kind:String::from("Glob"),
-			SHA256:Composite.clone(),
-			Bytes:0,
-			Policy:String::new(),
+			Path: String::from("glob/*.rs"),
+			Kind: String::from("Glob"),
+			SHA256: Composite.clone(),
+			Bytes: 0,
+			Policy: String::new(),
 		}],
 		Vec::new(),
 	);

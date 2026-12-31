@@ -62,19 +62,19 @@ mod Tests;
 
 /// Wrap an item in `#[cfg(<flag>)]` for the named capability.
 #[proc_macro_attribute]
-pub fn when(Attr:TokenStream, Item:TokenStream) -> TokenStream {
+pub fn when(Attr: TokenStream, Item: TokenStream) -> TokenStream {
 	When::Fn(Attr, Item)
 }
 
 /// Wrap an item in `#[cfg(not(<flag>))]` for the named capability.
 #[proc_macro_attribute]
-pub fn unless(Attr:TokenStream, Item:TokenStream) -> TokenStream {
+pub fn unless(Attr: TokenStream, Item: TokenStream) -> TokenStream {
 	Unless::Fn(Attr, Item)
 }
 
 /// Rewrite nested `when`/`unless` attributes inside an item into `#[cfg(...)]`.
 #[proc_macro_attribute]
-pub fn gated(_Attr:TokenStream, Item:TokenStream) -> TokenStream {
+pub fn gated(_Attr: TokenStream, Item: TokenStream) -> TokenStream {
 	Gated::Fn(Item)
 }
 

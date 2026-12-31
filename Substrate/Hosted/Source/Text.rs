@@ -7,8 +7,8 @@
 //!   replacement), `Flag` (strict boolean-token parsing) and `Truthy`
 //!   (permissive environment/configuration truthiness),
 //!   `Starts_Ignore_ASCII_Case` and `Ends_Ignore_ASCII_Case` (allocation-free
-//!   ASCII case-insensitive prefix/suffix checks), `Next_Char` (checked
-//!   UTF-8 character advance at a byte offset, `None` off the end or inside a
+//!   ASCII case-insensitive prefix/suffix checks), `Next_Char` (checked UTF-8
+//!   character advance at a byte offset, `None` off the end or inside a
 //!   character) and `Region` (replace the body of one marker-delimited
 //!   generated region inside a hand-authored host file, preserving every byte
 //!   outside the markers).

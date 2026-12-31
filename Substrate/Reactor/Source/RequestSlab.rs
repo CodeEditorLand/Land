@@ -51,7 +51,7 @@ slotmap::new_key_type! {
 #[derive(Debug, Clone)]
 pub struct RequestSlab<T> {
 	/// The underlying generational slot map.
-	entries:slotmap::SlotMap<RequestKey, T>,
+	entries: slotmap::SlotMap<RequestKey, T>,
 }
 
 impl<T> Default for RequestSlab<T> {

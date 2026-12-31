@@ -4,10 +4,10 @@
 //!
 //! - `Registry`: the authored typed rows (`Row`: name, symbol, owner, kind,
 //!   default, scope, allowed values, docs, read sites); `Rows()` and `Find`.
-//! - `Vocabulary`: the one typed vocabulary of environment-variable names: `Class`
-//!   (`Registry`/`External`/`Derived`/`Unknown`), `External_Rows()` (the
-//!   land-config inventory rows), `Derived_Rows()` (build-computed overlay keys),
-//!   `Classify`/`Known` and `Validate`.
+//! - `Vocabulary`: the one typed vocabulary of environment-variable names:
+//!   `Class` (`Registry`/`External`/`Derived`/`Unknown`), `External_Rows()`
+//!   (the land-config inventory rows), `Derived_Rows()` (build-computed overlay
+//!   keys), `Classify`/`Known` and `Validate`.
 //! - `Read`: the only owner that reads the process environment
 //!   (`std::env::var`/`var_os`/`vars`/`vars_os`); typed readers used by the
 //!   generated accessors.

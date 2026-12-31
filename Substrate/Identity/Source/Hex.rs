@@ -18,4 +18,4 @@
 //! one spelling keeps a filename, a database value and a comparison equal.
 
 /// The lowercase hexadecimal spelling of the bytes, two characters per byte.
-pub fn Fn(Bytes:&[u8]) -> String { Hosted::Hex::Fn(Bytes) }
+pub fn Fn(Bytes: &[u8]) -> String { Hosted::Hex::Fn(Bytes) }

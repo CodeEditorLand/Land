@@ -64,31 +64,31 @@ pub mod Tests;
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct IdentityInventory {
 	/// The absolute package directory the capture reads from.
-	pub Package:String,
+	pub Package: String,
 
 	/// The absolute working tree of the repository the package belongs to, or
 	/// the empty string when it belongs to none. `/` separators.
-	pub Repository:String,
+	pub Repository: String,
 
 	/// Package-relative files the capture hashes, and the absolute lockfile
 	/// when one was found.
-	pub Files:Vec<String>,
+	pub Files: Vec<String>,
 
 	/// Package-relative directories the capture hashes through.
-	pub Directories:Vec<String>,
+	pub Directories: Vec<String>,
 
 	/// Environment names the capture asks for, with who sets each one.
-	pub Environment:Vec<Environment::InventoryEnvironment>,
+	pub Environment: Vec<Environment::InventoryEnvironment>,
 
 	/// Absolute repository paths whose movement changes the revision, with `/`
 	/// separators.
-	pub References:Vec<String>,
+	pub References: Vec<String>,
 
 	/// The absolute path of the workspace lockfile, when one exists, with `/`
 	/// separators.
-	pub Lock:Option<String>,
+	pub Lock: Option<String>,
 
 	/// Absolute paths whose absence is part of the identity: creating one of
 	/// them changes the build. `/` separators.
-	pub Absent:Vec<String>,
+	pub Absent: Vec<String>,
 }

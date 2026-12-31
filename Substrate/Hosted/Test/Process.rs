@@ -63,7 +63,7 @@ use Hosted::{
 use tokio::sync::mpsc;
 
 /// A shell command specification for `Script`.
-fn Shell_Specification(Script:&str) -> Specification {
+fn Shell_Specification(Script: &str) -> Specification {
 	#[cfg(windows)]
 	{
 		Specification::New("cmd").With_Arguments(["/C", Script])
@@ -89,7 +89,7 @@ fn Tree_Script() -> &'static str {
 }
 
 /// A specification that runs `Tree_Script` with the requested stdout mode.
-fn Tree_Specification(Stdout:Output) -> Specification {
+fn Tree_Specification(Stdout: Output) -> Specification {
 	#[cfg(windows)]
 	{
 		Specification::New("powershell")
@@ -112,9 +112,9 @@ fn Tree_Specification(Stdout:Output) -> Specification {
 
 /// Reads streamed chunks until the first complete line parses as a PID.
 async fn Read_PID(
-	Receiver:&mut mpsc::Receiver<Vec<u8>>,
+	Receiver: &mut mpsc::Receiver<Vec<u8>>,
 
-	Buffer:&mut String,
+	Buffer: &mut String,
 ) -> u32 {
 	loop {
 		let Chunk =
@@ -135,7 +135,7 @@ async fn Read_PID(
 
 /// Reads streamed bytes from an async pipe until the first line parses as a
 /// PID.
-async fn Read_PID_From_Stream<R>(Reader:&mut R, Buffer:&mut String) -> u32
+async fn Read_PID_From_Stream<R>(Reader: &mut R, Buffer: &mut String) -> u32
 where
 	R: tokio::io::AsyncRead + Unpin, {
 	use tokio::io::AsyncReadExt;
@@ -189,7 +189,7 @@ fn Duplex_Specification() -> Specification {
 }
 
 /// Whether `PID` still names a live process.
-fn Process_Alive(PID:u32) -> bool {
+fn Process_Alive(PID: u32) -> bool {
 	#[cfg(windows)]
 	{
 		use std::os::windows::process::CommandExt;
@@ -228,7 +228,7 @@ fn Process_Alive(PID:u32) -> bool {
 }
 
 /// Polls until `PID` is gone or three seconds pass.
-fn Wait_Dead(PID:u32) -> bool {
+fn Wait_Dead(PID: u32) -> bool {
 	let Deadline = Instant::now() + Duration::from_secs(3);
 
 	loop {
@@ -246,7 +246,7 @@ fn Wait_Dead(PID:u32) -> bool {
 
 /// A unique temporary directory for the working-directory test.
 fn Scratch_Directory() -> std::path::PathBuf {
-	static NEXT:std::sync::atomic::AtomicUsize =
+	static NEXT: std::sync::atomic::AtomicUsize =
 		std::sync::atomic::AtomicUsize::new(0);
 
 	let Unique = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
@@ -258,7 +258,7 @@ fn Scratch_Directory() -> std::path::PathBuf {
 }
 
 /// A specification that echoes `Bytes` from stdin to stdout and exits.
-fn Stdin_Echo_Specification(Bytes:Vec<u8>) -> Specification {
+fn Stdin_Echo_Specification(Bytes: Vec<u8>) -> Specification {
 	#[cfg(windows)]
 	let mut Specification = Specification::New("powershell").With_Arguments([
 		"-NoProfile",
@@ -349,7 +349,7 @@ async fn Applies_Environment_And_WorkingDirectory() {
 
 	assert!(Outcome.Success);
 
-	let Lines:Vec<String> = Outcome
+	let Lines: Vec<String> = Outcome
 		.Stdout
 		.Text()
 		.lines()
@@ -418,7 +418,7 @@ async fn Streams_Chunks_To_Bounded_Channel() {
 
 	assert!(Outcome.Success);
 
-	let Lines:Vec<&str> = String::from_utf8_lossy(&All)
+	let Lines: Vec<&str> = String::from_utf8_lossy(&All)
 		.lines()
 		.map(str::trim)
 		.filter(|Line| !Line.is_empty())
@@ -740,7 +740,7 @@ async fn Await_Observed_Reports_The_Spawned_PID_Once_Before_Settlement() {
 	let Observer_Calls_Closure = Arc::clone(&Observer_Calls);
 
 	let Spec = Shell_Specification("echo observed");
-	let Observer = move |PID:u32| {
+	let Observer = move |PID: u32| {
 		Observer_Observed.store(PID, Ordering::SeqCst);
 
 		Observer_Calls_Closure.fetch_add(1, Ordering::SeqCst);
@@ -1110,11 +1110,8 @@ async fn Unix_Sandbox_Policy_Applies_Process_Group_And_Memory_Limit() {
 
 	let mut Lines = Text.lines();
 
-	let IDs:Vec<&str> = Lines
-		.next()
-		.unwrap_or_default()
-		.split_whitespace()
-		.collect();
+	let IDs: Vec<&str> =
+		Lines.next().unwrap_or_default().split_whitespace().collect();
 
 	assert_eq!(IDs.len(), 2, "pid and pgid output: {Text:?}");
 
@@ -1123,12 +1120,7 @@ async fn Unix_Sandbox_Policy_Applies_Process_Group_And_Memory_Limit() {
 		"the child leads its own process group: {Text:?}"
 	);
 
-	let KiB:u64 = Lines
-		.next()
-		.unwrap_or_default()
-		.trim()
-		.parse()
-		.unwrap_or(0);
+	let KiB: u64 = Lines.next().unwrap_or_default().trim().parse().unwrap_or(0);
 
 	assert!(
 		KiB > 0 && KiB <= Limit / 1024,

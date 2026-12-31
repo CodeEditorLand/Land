@@ -20,7 +20,8 @@
 fn Fn() {
 	let _Serial = TestSupport::Serial::Fn();
 
-	let Root = TestSupport::Scratch::Dir::Fn("test-support-environment", "guards");
+	let Root =
+		TestSupport::Scratch::Dir::Fn("test-support-environment", "guards");
 
 	let At = TestSupport::Scratch::Write::Fn(&Root, "nested/one.txt", "alpha");
 
@@ -29,7 +30,10 @@ fn Fn() {
 	let Original = std::env::var_os("TEST_SUPPORT_PROBE");
 
 	{
-		let _Set = TestSupport::Environment::Set::Fn("TEST_SUPPORT_PROBE", Some("value"));
+		let _Set = TestSupport::Environment::Set::Fn(
+			"TEST_SUPPORT_PROBE",
+			Some("value"),
+		);
 
 		assert_eq!(std::env::var("TEST_SUPPORT_PROBE").expect("set"), "value");
 	}
@@ -37,7 +41,8 @@ fn Fn() {
 	assert_eq!(std::env::var_os("TEST_SUPPORT_PROBE"), Original);
 
 	{
-		let _Unset = TestSupport::Environment::Set::Fn("TEST_SUPPORT_PROBE", None);
+		let _Unset =
+			TestSupport::Environment::Set::Fn("TEST_SUPPORT_PROBE", None);
 
 		assert!(std::env::var_os("TEST_SUPPORT_PROBE").is_none());
 	}
@@ -53,7 +58,11 @@ fn Fn() {
 
 		assert_eq!(std::env::var("LAND_REACTOR_BUILD").expect("enabled"), "1");
 
-		assert!(std::env::var("LAND_SHARED_CACHE").expect("shared").ends_with("build-reactor"));
+		assert!(
+			std::env::var("LAND_SHARED_CACHE")
+				.expect("shared")
+				.ends_with("build-reactor")
+		);
 	}
 
 	assert_eq!(std::env::var_os("LAND_SHARED_CACHE"), Original_Shared);
@@ -68,8 +77,10 @@ fn Fn() {
 
 	assert_eq!(std::env::var_os("LAND_REACTOR_BUILD"), Original_Reactor);
 
-
-	let Temp = TestSupport::Scratch::Temp::Fn("test-support-environment", "temp-guard");
+	let Temp = TestSupport::Scratch::Temp::Fn(
+		"test-support-environment",
+		"temp-guard",
+	);
 
 	let Guarded = Temp.Root.clone();
 

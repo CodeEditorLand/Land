@@ -20,36 +20,51 @@ pub mod ProjectionBody {
 	#[derive(Debug, Clone, PartialEq, Eq, Default)]
 	pub struct CarrierProjectionBody {
 		/// Owning directory.
-		pub Directory:String,
+		pub Directory: String,
 		/// Projection file name.
-		pub File:String,
+		pub File: String,
 		/// Rendered text.
-		pub Text:String,
+		pub Text: String,
 		/// SHA-256 digest of the rendered text.
-		pub Digest:String,
+		pub Digest: String,
 		/// Producing verb or binary.
-		pub Provenance:String,
+		pub Provenance: String,
 	}
 }
 /// Validates one projection row body.
-pub fn Validate_Projection(Body:&ProjectionBody::CarrierProjectionBody) -> Result<(), String> {
+pub fn Validate_Projection(
+	Body: &ProjectionBody::CarrierProjectionBody,
+) -> Result<(), String> {
 	if Body.File.trim().is_empty() {
 		return Err(String::from("projection: file name must not be empty"));
 	}
 	Ok(())
 }
-::Carrier::Define_Container_Kind!(ProjectionKind, "Projection", ProjectionBody::CarrierProjectionBody, Validate_Projection);
+::Carrier::Define_Container_Kind!(
+	ProjectionKind,
+	"Projection",
+	ProjectionBody::CarrierProjectionBody,
+	Validate_Projection
+);
 /// Canonical projection Container row alias.
 pub type ProjectionRow = ::Carrier::Container<ProjectionKind>;
-/// Builds one canonical projection row from its directory, file name and rendered text.
-pub fn Projection_From(Directory:&str, File:&str, Text:&str) -> ProjectionRow {
-	ProjectionKind::Row_Of(format!("{Directory}/{File}"), ProjectionBody::CarrierProjectionBody {
-		Directory:Directory.to_string(),
-		File:File.to_string(),
-		Text:Text.to_string(),
-		Digest:crate::File::Digest_Of::Fn(Text),
-		Provenance:String::from("Projective"),
-	})
+/// Builds one canonical projection row from its directory, file name and
+/// rendered text.
+pub fn Projection_From(
+	Directory: &str,
+	File: &str,
+	Text: &str,
+) -> ProjectionRow {
+	ProjectionKind::Row_Of(
+		format!("{Directory}/{File}"),
+		ProjectionBody::CarrierProjectionBody {
+			Directory: Directory.to_string(),
+			File: File.to_string(),
+			Text: Text.to_string(),
+			Digest: crate::File::Digest_Of::Fn(Text),
+			Provenance: String::from("Projective"),
+		},
+	)
 }
 
 /// Canonical projection plan Kind alias.

@@ -16,8 +16,8 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
-fn Event_Of(Path:&str, Kind:Kind) -> Event {
-	Event { Path:std::path::PathBuf::from(Path), Kind }
+fn Event_Of(Path: &str, Kind: Kind) -> Event {
+	Event { Path: std::path::PathBuf::from(Path), Kind }
 }
 
 fn Options_Of() -> Options { Options::New(Duration::from_millis(100), 4) }
@@ -67,7 +67,7 @@ fn Ignore_Matches_Leading_Segments_And_Owned_Segment_Lists() {
 
 	// Owned segment lists (for example a process-environment override) share
 	// the same boundary matcher without a parallel implementation.
-	let Owned:Vec<String> =
+	let Owned: Vec<String> =
 		vec!["build".to_string(), ".git\\objects".to_string()];
 
 	assert!(Ignore::Fn_Owned(
@@ -152,7 +152,7 @@ fn Latest_Kind_Wins_And_Sliding_Deadline_Extends() {
 	assert_eq!(
 		Watched.Tick(Arm.Generation),
 		Tick_Outcome::Ready {
-			Events:vec![Event_Of("/repo/a.ts", Kind::Remove)],
+			Events: vec![Event_Of("/repo/a.ts", Kind::Remove)],
 		}
 	);
 
@@ -199,7 +199,7 @@ fn Capacity_Drops_Newest_And_Keeps_Coalescing_Existing_Paths() {
 	assert_eq!(
 		Watched.Tick(Arm.Generation),
 		Tick_Outcome::Ready {
-			Events:vec![
+			Events: vec![
 				Event_Of("/repo/a.ts", Kind::Create),
 				Event_Of("/repo/b.ts", Kind::Modify),
 			],
@@ -242,7 +242,7 @@ fn Adapter_Delivers_Ready_Events_Once_And_Flushes_In_Order() {
 	let Clock = Clock_Of();
 
 	let mut Watched =
-		Adapter::With_Clock(Options_Of(), Clock.clone(), move |Each:Event| {
+		Adapter::With_Clock(Options_Of(), Clock.clone(), move |Each: Event| {
 			Sink.borrow_mut().push(Each);
 		});
 
@@ -306,13 +306,13 @@ fn Adapter_Stops_Delivering_After_Session_Disposal() {
 	let Sink = Delivered.clone();
 
 	let mut Watched =
-		Adapter::With_Clock(Options_Of(), Clock_Of(), move |Each:Event| {
+		Adapter::With_Clock(Options_Of(), Clock_Of(), move |Each: Event| {
 			Sink.borrow_mut().push(Each);
 		});
 
 	Watched.Notify(Event_Of("/repo/a.ts", Kind::Modify));
 
-	assert_eq!(Watched.Dispose(), Dispose_Outcome::Disposed { Discarded:1 });
+	assert_eq!(Watched.Dispose(), Dispose_Outcome::Disposed { Discarded: 1 });
 
 	assert_eq!(Watched.Dispose(), Dispose_Outcome::Already_Closed);
 

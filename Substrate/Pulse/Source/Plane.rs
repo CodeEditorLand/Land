@@ -9,7 +9,7 @@
 //!
 //! - In-process only; the ring is created on first use.
 
-static Static:OnceLock<Mutex<Ring::CaptureRing>> = OnceLock::new();
+static Static: OnceLock<Mutex<Ring::CaptureRing>> = OnceLock::new();
 
 pub mod Fn;
 

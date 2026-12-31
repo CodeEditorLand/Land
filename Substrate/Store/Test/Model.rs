@@ -6,8 +6,8 @@
 //!   `Model::Render` MUST escape HTML in plain cells, preserve comments, and
 //!   break key chords into indented code spans.
 //! - `Manifest::Verify` MUST report forbidden and missing included entries by
-//!   name and pass a clean binary, including tokens that span a streaming
-//!   chunk boundary in a large binary.
+//!   name and pass a clean binary, including tokens that span a streaming chunk
+//!   boundary in a large binary.
 //! - `Env::Derive` and `Env::Read_Keys` MUST stream large sources and `.env`
 //!   files, and skip a file whose UTF-8 read fails whole.
 //! - The generated requirements projection, the Store source domain-name scan

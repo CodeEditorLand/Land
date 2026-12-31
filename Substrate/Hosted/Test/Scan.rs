@@ -22,7 +22,7 @@
 
 mod Support;
 
-static TEST_LOCK:std::sync::Mutex<()> = std::sync::Mutex::new(());
+static TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 fn Lock() -> std::sync::MutexGuard<'static, ()> {
 	let Guard = TEST_LOCK.lock().unwrap_or_else(|Each| Each.into_inner());
@@ -145,12 +145,12 @@ fn DirectoryDigestTracksChangedAndRemovedFiles() {
 
 	std::fs::write(Dir.join("Sub").join("B.rs"), "two").unwrap();
 
-	let Expected = |Rows:&[(&str, &str)]| -> (String, u64, Vec<u8>) {
+	let Expected = |Rows: &[(&str, &str)]| -> (String, u64, Vec<u8>) {
 		let mut Sorted = Rows.to_vec();
 
 		Sorted.sort_by(|Left, Right| Left.0.cmp(Right.0));
 
-		let mut Manifest:Vec<u8> = Vec::new();
+		let mut Manifest: Vec<u8> = Vec::new();
 
 		let mut Total = 0u64;
 
@@ -208,8 +208,7 @@ fn DirectoryDigestTracksChangedAndRemovedFiles() {
 	);
 
 	assert!(
-		Scan::Metrics::Snapshot().Directory_Persisted_Hits
-			> Before_Persistent
+		Scan::Metrics::Snapshot().Directory_Persisted_Hits > Before_Persistent
 	);
 
 	// Changing one file changes only its row and the directory digest.
@@ -300,10 +299,10 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 	let Rust = Scan::Files::Try(
 		&Root,
 		&Scan::Options::ScanOptionsRow {
-			Extensions:&["rs"],
-			Skip_Directories:&["Test"],
-			Follow_Links:true,
-			Refuse_Errors:true,
+			Extensions: &["rs"],
+			Skip_Directories: &["Test"],
+			Follow_Links: true,
+			Refuse_Errors: true,
 			..Scan::Options::ScanOptionsRow::default()
 		},
 	)
@@ -314,11 +313,11 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 	let TypeScript = Scan::Files::Fn(
 		&Root,
 		&Scan::Options::ScanOptionsRow {
-			Extensions:&["ts"],
-			Suffixes:&[".ts"],
-			Skip_Directories:&["Test"],
-			Skip_File:Some(&|Name| Name.contains(".test.")),
-			Follow_Links:true,
+			Extensions: &["ts"],
+			Suffixes: &[".ts"],
+			Skip_Directories: &["Test"],
+			Skip_File: Some(&|Name| Name.contains(".test.")),
+			Follow_Links: true,
 			..Scan::Options::ScanOptionsRow::default()
 		},
 	);
@@ -328,10 +327,10 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 	let Bounded = Scan::Files::Fn(
 		&Root,
 		&Scan::Options::ScanOptionsRow {
-			Extensions:&["txt"],
-			Max_Bytes:Some(3),
-			Skip_Directory_Prefix:&["Temp"],
-			Follow_Links:true,
+			Extensions: &["txt"],
+			Max_Bytes: Some(3),
+			Skip_Directory_Prefix: &["Temp"],
+			Follow_Links: true,
 			..Scan::Options::ScanOptionsRow::default()
 		},
 	);
@@ -347,12 +346,12 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 	let Filtered = Scan::Files::Fn(
 		&Root,
 		&Scan::Options::ScanOptionsRow {
-			Extensions:&["txt"],
-			Max_Bytes:Some(3),
-			Skip_Directory_Prefix:&["Temp"],
-			Excluded:Excluded.as_slice(),
-			Root:Some(Root.as_path()),
-			Follow_Links:true,
+			Extensions: &["txt"],
+			Max_Bytes: Some(3),
+			Skip_Directory_Prefix: &["Temp"],
+			Excluded: Excluded.as_slice(),
+			Root: Some(Root.as_path()),
+			Follow_Links: true,
 			..Scan::Options::ScanOptionsRow::default()
 		},
 	);
@@ -363,12 +362,12 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 	let Unrooted = Scan::Files::Fn(
 		&Root,
 		&Scan::Options::ScanOptionsRow {
-			Extensions:&["txt"],
-			Max_Bytes:Some(3),
-			Skip_Directory_Prefix:&["Temp"],
-			Excluded:&Excluded,
-			Root:None,
-			Follow_Links:true,
+			Extensions: &["txt"],
+			Max_Bytes: Some(3),
+			Skip_Directory_Prefix: &["Temp"],
+			Excluded: &Excluded,
+			Root: None,
+			Follow_Links: true,
 			..Scan::Options::ScanOptionsRow::default()
 		},
 	);
@@ -383,10 +382,10 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 	let Zero = Scan::Files::Fn(
 		&Root,
 		&Scan::Options::ScanOptionsRow {
-			Extensions:&["txt"],
-			Max_Bytes:Some(0),
-			Skip_Directory_Prefix:&["Temp"],
-			Follow_Links:true,
+			Extensions: &["txt"],
+			Max_Bytes: Some(0),
+			Skip_Directory_Prefix: &["Temp"],
+			Follow_Links: true,
 			..Scan::Options::ScanOptionsRow::default()
 		},
 	);
@@ -403,12 +402,18 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 
 	assert!(All.contains(&Root.join("Zero.txt")));
 
-	assert!(Scan::Files::Fn(&Root.join("missing"), &Scan::Options::ScanOptionsRow::default()).is_empty());
+	assert!(
+		Scan::Files::Fn(
+			&Root.join("missing"),
+			&Scan::Options::ScanOptionsRow::default()
+		)
+		.is_empty()
+	);
 
 	let Err(Missing_Error) = Scan::Files::Try(
 		&Root.join("missing"),
 		&Scan::Options::ScanOptionsRow {
-			Refuse_Errors:true,
+			Refuse_Errors: true,
 			..Scan::Options::ScanOptionsRow::default()
 		},
 	) else {
@@ -420,7 +425,7 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 	let Err(File_Error) = Scan::Files::Try(
 		&Root.join("A.ts"),
 		&Scan::Options::ScanOptionsRow {
-			Refuse_Errors:true,
+			Refuse_Errors: true,
 			..Scan::Options::ScanOptionsRow::default()
 		},
 	) else {
@@ -448,11 +453,12 @@ fn ParsedMetadataPersistsAcrossProcessCacheClear() {
 
 	std::fs::write(&Other, "gamma").unwrap();
 
-	let Other_First =
-		Scan::File::Parsed::<usize>("scan-test-persist-other", &Other, |Text| {
-			Text.len()
-		})
-		.expect("other parse");
+	let Other_First = Scan::File::Parsed::<usize>(
+		"scan-test-persist-other",
+		&Other,
+		|Text| Text.len(),
+	)
+	.expect("other parse");
 
 	assert_eq!(*Other_First, 5);
 
@@ -556,12 +562,11 @@ fn CollectEvictsStaleEntriesHealsCorruptionAndInvalidatesCrossOwnerInputs() {
 	] {
 		std::fs::write(Path, Text).unwrap();
 
-		let Parsed = Scan::File::Parsed::<String>(
-			"scan-test-config",
-			Path,
-			|Source| Source.to_string(),
-		)
-		.expect("config parse");
+		let Parsed =
+			Scan::File::Parsed::<String>("scan-test-config", Path, |Source| {
+				Source.to_string()
+			})
+			.expect("config parse");
 
 		assert_eq!(&*Parsed, Text);
 	}
@@ -598,12 +603,11 @@ fn CollectEvictsStaleEntriesHealsCorruptionAndInvalidatesCrossOwnerInputs() {
 
 	// The kept parsed rows still serve persistent hits; the changed tree
 	// recomputes a different directory digest.
-	let Kept = Scan::File::Parsed::<String>(
-		"scan-test-config",
-		&Ownership,
-		|_| panic!("kept parsed metadata must be reused"),
-	)
-	.expect("kept parse");
+	let Kept =
+		Scan::File::Parsed::<String>("scan-test-config", &Ownership, |_| {
+			panic!("kept parsed metadata must be reused")
+		})
+		.expect("kept parse");
 
 	assert_eq!(&*Kept, "ownership-v1");
 
@@ -621,32 +625,29 @@ fn CollectEvictsStaleEntriesHealsCorruptionAndInvalidatesCrossOwnerInputs() {
 
 	std::fs::write(&Model, "template-model-v1").unwrap();
 
-	let _ = Scan::File::Parsed::<String>(
-		"scan-test-config",
-		&Model,
-		|Source| Source.to_string(),
-	)
-	.expect("template parse");
+	let _ =
+		Scan::File::Parsed::<String>("scan-test-config", &Model, |Source| {
+			Source.to_string()
+		})
+		.expect("template parse");
 
 	assert!(Scan::Cache::Invalidate_Prefix(&Templates) >= 1);
 
-	let Reparsed = Scan::File::Parsed::<String>(
-		"scan-test-config",
-		&Model,
-		|Source| format!("{Source}-reparsed"),
-	)
-	.expect("reparsed template");
+	let Reparsed =
+		Scan::File::Parsed::<String>("scan-test-config", &Model, |Source| {
+			format!("{Source}-reparsed")
+		})
+		.expect("reparsed template");
 
 	assert_eq!(&*Reparsed, "template-model-v1-reparsed");
 
 	assert!(Scan::Cache::Invalidate_Path(&Ownership) >= 1);
 
-	let Invalidated = Scan::File::Parsed::<String>(
-		"scan-test-config",
-		&Ownership,
-		|_| String::from("invalidated"),
-	)
-	.expect("invalidated");
+	let Invalidated =
+		Scan::File::Parsed::<String>("scan-test-config", &Ownership, |_| {
+			String::from("invalidated")
+		})
+		.expect("invalidated");
 
 	assert_eq!(&*Invalidated, "invalidated");
 
@@ -654,12 +655,11 @@ fn CollectEvictsStaleEntriesHealsCorruptionAndInvalidatesCrossOwnerInputs() {
 	// records so the next read re-parses instead of serving a stale row.
 	assert!(Scan::Cache::Note_Write(&Root, &[Topology.clone()]) >= 1);
 
-	let Rewritten = Scan::File::Parsed::<String>(
-		"scan-test-config",
-		&Topology,
-		|_| String::from("rewritten"),
-	)
-	.expect("note write");
+	let Rewritten =
+		Scan::File::Parsed::<String>("scan-test-config", &Topology, |_| {
+			String::from("rewritten")
+		})
+		.expect("note write");
 
 	assert_eq!(&*Rewritten, "rewritten");
 
@@ -667,7 +667,7 @@ fn CollectEvictsStaleEntriesHealsCorruptionAndInvalidatesCrossOwnerInputs() {
 	// and recomputes/writes the healed record, and collection removes the rest.
 	let Cache_Root = Scan::Cache::Bound_Root().expect("bound cache root");
 
-	let Entries:Vec<std::path::PathBuf> =
+	let Entries: Vec<std::path::PathBuf> =
 		Hosted::Walk::FilesAny::Fn(&Cache_Root, &[])
 			.into_iter()
 			.filter(|Path| {
@@ -698,12 +698,11 @@ fn CollectEvictsStaleEntriesHealsCorruptionAndInvalidatesCrossOwnerInputs() {
 
 	Scan::Cache::Clear();
 
-	let Healed_Hit = Scan::File::Parsed::<String>(
-		"scan-test-config",
-		&Ownership,
-		|_| panic!("healed record must be reused"),
-	)
-	.expect("healed hit");
+	let Healed_Hit =
+		Scan::File::Parsed::<String>("scan-test-config", &Ownership, |_| {
+			panic!("healed record must be reused")
+		})
+		.expect("healed hit");
 
 	assert_eq!(&*Healed_Hit, "ownership-v1");
 
@@ -718,7 +717,8 @@ fn InvalidateAnyBindsWorkspaceAndEvictsPersistentRecords() {
 
 	let Root = crate::Support::Root::Fn("HostedScanInvalidateAny");
 
-	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.unwrap();
 
 	Scan::Cache::Bind(&Root);
 
@@ -739,12 +739,11 @@ fn InvalidateAnyBindsWorkspaceAndEvictsPersistentRecords() {
 
 	assert!(Scan::Cache::Invalidate_Any(&File) >= 1);
 
-	let Second = Scan::File::Parsed::<String>(
-		"scan-test-invalidate-any",
-		&File,
-		|_| String::from("after-invalidate"),
-	)
-	.expect("second");
+	let Second =
+		Scan::File::Parsed::<String>("scan-test-invalidate-any", &File, |_| {
+			String::from("after-invalidate")
+		})
+		.expect("second");
 
 	assert_eq!(&*Second, "after-invalidate");
 
@@ -787,12 +786,13 @@ fn CacheIntegrityHealsTruncatedAndForeignEntriesAndCollectsMetrics() {
 
 	let Cache_Root = Scan::Cache::Bound_Root().expect("root");
 
-	let Entries:Vec<std::path::PathBuf> = Hosted::Walk::FilesAny::Fn(&Cache_Root, &[])
-		.into_iter()
-		.filter(|Path| {
-			Path.extension().and_then(|Each| Each.to_str()) == Some("entry")
-		})
-		.collect();
+	let Entries: Vec<std::path::PathBuf> =
+		Hosted::Walk::FilesAny::Fn(&Cache_Root, &[])
+			.into_iter()
+			.filter(|Path| {
+				Path.extension().and_then(|Each| Each.to_str()) == Some("entry")
+			})
+			.collect();
 
 	assert!(Entries.len() >= 3);
 
@@ -808,21 +808,19 @@ fn CacheIntegrityHealsTruncatedAndForeignEntriesAndCollectsMetrics() {
 
 	Scan::Cache::Clear();
 
-	let Healed_A = Scan::File::Parsed::<String>(
-		"scan-test-integrity",
-		&A,
-		|Text| Text.to_string(),
-	)
-	.expect("healed a");
+	let Healed_A =
+		Scan::File::Parsed::<String>("scan-test-integrity", &A, |Text| {
+			Text.to_string()
+		})
+		.expect("healed a");
 
 	assert_eq!(&*Healed_A, "alpha");
 
-	let Healed_B = Scan::File::Parsed::<String>(
-		"scan-test-integrity",
-		&B,
-		|Text| Text.to_string(),
-	)
-	.expect("healed b");
+	let Healed_B =
+		Scan::File::Parsed::<String>("scan-test-integrity", &B, |Text| {
+			Text.to_string()
+		})
+		.expect("healed b");
 
 	assert_eq!(&*Healed_B, "beta");
 
@@ -851,7 +849,8 @@ fn CacheIntegrityHealsTruncatedAndForeignEntriesAndCollectsMetrics() {
 
 	assert!(Metrics.Line().contains("gc_removed="));
 
-	// Modified file: Collect_After_Write evicts stale parsed and directory rows.
+	// Modified file: Collect_After_Write evicts stale parsed and directory
+	// rows.
 	std::fs::write(&A, "alpha-plus").unwrap();
 
 	let After = Scan::Cache::Collect_After_Write(&Root);
@@ -920,17 +919,19 @@ fn ParsedAutoBindsWorkspaceRootAndReusesPersistentRecord() {
 
 	let Root = crate::Support::Root::Fn("HostedScanAutoBind");
 
-	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.unwrap();
 
 	let File = Root.join("source.rs");
 
 	std::fs::write(&File, "alpha").unwrap();
 
 	// No explicit Bind: Parsed resolves the workspace root and binds itself.
-	let First = Scan::File::Parsed::<String>("scan-test-autobind", &File, |Text| {
-		Text.to_string()
-	})
-	.expect("first");
+	let First =
+		Scan::File::Parsed::<String>("scan-test-autobind", &File, |Text| {
+			Text.to_string()
+		})
+		.expect("first");
 
 	assert_eq!(&*First, "alpha");
 
@@ -938,12 +939,11 @@ fn ParsedAutoBindsWorkspaceRootAndReusesPersistentRecord() {
 
 	Scan::Cache::Clear();
 
-	let Cached = Scan::File::Parsed::<String>(
-		"scan-test-autobind",
-		&File,
-		|_| panic!("auto-bound persistent parsed metadata must be reused"),
-	)
-	.expect("cached");
+	let Cached =
+		Scan::File::Parsed::<String>("scan-test-autobind", &File, |_| {
+			panic!("auto-bound persistent parsed metadata must be reused")
+		})
+		.expect("cached");
 
 	assert_eq!(&*Cached, "alpha");
 
@@ -958,7 +958,8 @@ fn CrossOwnerParsedKindsShareInvalidationAndGcMetrics() {
 
 	let Root = crate::Support::Root::Fn("HostedScanCrossOwner");
 
-	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.unwrap();
 
 	Scan::Cache::Bind(&Root);
 
@@ -1003,29 +1004,27 @@ fn CrossOwnerParsedKindsShareInvalidationAndGcMetrics() {
 	];
 
 	for (Kind, Path, Expected) in Kinds {
-		let First = Scan::File::Parsed::<String>(Kind, Path, |Text| {
-			Text.to_string()
-		})
-		.expect("first parse");
+		let First =
+			Scan::File::Parsed::<String>(Kind, Path, |Text| Text.to_string())
+				.expect("first parse");
 
 		assert_eq!(&*First, Expected);
 	}
 
 	let Before = Scan::Metrics::Snapshot();
 
-	let Cached = Scan::File::Parsed::<String>(
-		"common-asset-graph",
-		&Graph,
-		|_| panic!("unchanged parsed metadata must come from the cache"),
-	)
-	.expect("cached parse");
+	let Cached =
+		Scan::File::Parsed::<String>("common-asset-graph", &Graph, |_| {
+			panic!("unchanged parsed metadata must come from the cache")
+		})
+		.expect("cached parse");
 
 	assert_eq!(&*Cached, "graph-v1");
 
 	assert!(Scan::Metrics::Snapshot().Parsed_Hits > Before.Parsed_Hits);
 
-	// One file changes and another vanishes: both stale parsed rows are evicted,
-	// while the untouched Tauri and global-API rows stay kept.
+	// One file changes and another vanishes: both stale parsed rows are
+	// evicted, while the untouched Tauri and global-API rows stay kept.
 	std::fs::write(&Graph, "graph-v2").unwrap();
 
 	std::fs::remove_file(&Table).unwrap();
@@ -1048,12 +1047,11 @@ fn CrossOwnerParsedKindsShareInvalidationAndGcMetrics() {
 
 	// The changed file is reparsed on its next read and its fresh persistent
 	// row is what the cold-cache assertion below reuses.
-	let Reparsed_Graph = Scan::File::Parsed::<String>(
-		"common-asset-graph",
-		&Graph,
-		|_| String::from("graph-v2"),
-	)
-	.expect("reparsed graph");
+	let Reparsed_Graph =
+		Scan::File::Parsed::<String>("common-asset-graph", &Graph, |_| {
+			String::from("graph-v2")
+		})
+		.expect("reparsed graph");
 
 	assert_eq!(&*Reparsed_Graph, "graph-v2");
 
@@ -1072,12 +1070,11 @@ fn CrossOwnerParsedKindsShareInvalidationAndGcMetrics() {
 	// Invalidate_Any evicts a single written path for every owner kind.
 	let _ = Scan::Cache::Invalidate_Any(&Global);
 
-	let Reparsed_Global = Scan::File::Parsed::<String>(
-		"tauri-global-api-json",
-		&Global,
-		|_| String::from("global-reparsed"),
-	)
-	.expect("reparsed global");
+	let Reparsed_Global =
+		Scan::File::Parsed::<String>("tauri-global-api-json", &Global, |_| {
+			String::from("global-reparsed")
+		})
+		.expect("reparsed global");
 
 	assert_eq!(&*Reparsed_Global, "global-reparsed");
 
@@ -1087,12 +1084,11 @@ fn CrossOwnerParsedKindsShareInvalidationAndGcMetrics() {
 	// process cache and are reused without rerunning the parser.
 	Scan::Cache::Clear();
 
-	let Persistent_Graph = Scan::File::Parsed::<String>(
-		"common-asset-graph",
-		&Graph,
-		|_| panic!("changed file persistent row must be reused"),
-	)
-	.expect("persistent graph");
+	let Persistent_Graph =
+		Scan::File::Parsed::<String>("common-asset-graph", &Graph, |_| {
+			panic!("changed file persistent row must be reused")
+		})
+		.expect("persistent graph");
 
 	assert_eq!(&*Persistent_Graph, "graph-v2");
 
@@ -1126,19 +1122,23 @@ fn CrossOwnerParsedKindsShareInvalidationAndGcMetrics() {
 		"gc_kept=",
 		"gc_errors=",
 	] {
-		assert!(Line.contains(Field), "metrics line is missing {Field}: {Line}");
+		assert!(
+			Line.contains(Field),
+			"metrics line is missing {Field}: {Line}"
+		);
 	}
 
 	// Corrupt every persisted slot; a new parsed kind recomputes and heals its
 	// row, and collection removes the remaining corrupt rows with GC metrics.
 	let Cache_Root = Scan::Cache::Bound_Root().expect("root");
 
-	let Entries:Vec<std::path::PathBuf> = Hosted::Walk::FilesAny::Fn(&Cache_Root, &[])
-		.into_iter()
-		.filter(|Path| {
-			Path.extension().and_then(|Each| Each.to_str()) == Some("entry")
-		})
-		.collect();
+	let Entries: Vec<std::path::PathBuf> =
+		Hosted::Walk::FilesAny::Fn(&Cache_Root, &[])
+			.into_iter()
+			.filter(|Path| {
+				Path.extension().and_then(|Each| Each.to_str()) == Some("entry")
+			})
+			.collect();
 
 	assert!(Entries.len() >= 9);
 
@@ -1150,12 +1150,11 @@ fn CrossOwnerParsedKindsShareInvalidationAndGcMetrics() {
 
 	let Before_Heal = Scan::Metrics::Snapshot();
 
-	let Healed = Scan::File::Parsed::<String>(
-		"common-asset-graph",
-		&Graph,
-		|_| String::from("graph-healed"),
-	)
-	.expect("healed graph");
+	let Healed =
+		Scan::File::Parsed::<String>("common-asset-graph", &Graph, |_| {
+			String::from("graph-healed")
+		})
+		.expect("healed graph");
 
 	assert_eq!(&*Healed, "graph-healed");
 
@@ -1192,12 +1191,11 @@ fn CrossOwnerParsedKindsShareInvalidationAndGcMetrics() {
 
 	Scan::Cache::Clear();
 
-	let Healed_Hit = Scan::File::Parsed::<String>(
-		"common-asset-graph",
-		&Graph,
-		|_| panic!("healed parsed row must be reused"),
-	)
-	.expect("healed hit");
+	let Healed_Hit =
+		Scan::File::Parsed::<String>("common-asset-graph", &Graph, |_| {
+			panic!("healed parsed row must be reused")
+		})
+		.expect("healed hit");
 
 	assert_eq!(&*Healed_Hit, "graph-healed");
 
@@ -1212,7 +1210,8 @@ fn ParsedKindsInvalidateByPrefixAndDirectoryWriteAndCollectMetrics() {
 
 	let Root = crate::Support::Root::Fn("HostedScanPrefixGc");
 
-	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.unwrap();
 
 	Scan::Cache::Bind(&Root);
 
@@ -1241,12 +1240,11 @@ fn ParsedKindsInvalidateByPrefixAndDirectoryWriteAndCollectMetrics() {
 
 	assert_eq!(&*First_A, "alpha");
 
-	let First_B = Scan::File::Parsed::<String>(
-		"watch-root-package-json",
-		&B,
-		|Text| Text.to_string(),
-	)
-	.expect("b");
+	let First_B =
+		Scan::File::Parsed::<String>("watch-root-package-json", &B, |Text| {
+			Text.to_string()
+		})
+		.expect("b");
 
 	assert_eq!(&*First_B, "beta");
 
@@ -1267,12 +1265,11 @@ fn ParsedKindsInvalidateByPrefixAndDirectoryWriteAndCollectMetrics() {
 
 	std::fs::write(&S, "sibling").unwrap();
 
-	let First_S = Scan::File::Parsed::<String>(
-		"watch-root-package-json",
-		&S,
-		|Text| Text.to_string(),
-	)
-	.expect("sibling");
+	let First_S =
+		Scan::File::Parsed::<String>("watch-root-package-json", &S, |Text| {
+			Text.to_string()
+		})
+		.expect("sibling");
 
 	assert_eq!(&*First_S, "sibling");
 
@@ -1286,12 +1283,11 @@ fn ParsedKindsInvalidateByPrefixAndDirectoryWriteAndCollectMetrics() {
 
 	let Before_B = Scan::Metrics::Snapshot();
 
-	let Rewritten_B = Scan::File::Parsed::<String>(
-		"watch-root-package-json",
-		&B,
-		|_| String::from("beta-rewritten"),
-	)
-	.expect("rewritten b");
+	let Rewritten_B =
+		Scan::File::Parsed::<String>("watch-root-package-json", &B, |_| {
+			String::from("beta-rewritten")
+		})
+		.expect("rewritten b");
 
 	assert_eq!(&*Rewritten_B, "beta-rewritten");
 
@@ -1317,37 +1313,33 @@ fn ParsedKindsInvalidateByPrefixAndDirectoryWriteAndCollectMetrics() {
 	// but must not evict a sibling whose path only shares a string prefix.
 	assert!(Scan::Cache::Invalidate_Prefix(&Dir) >= 3);
 
-	let Kept_Sibling = Scan::File::Parsed::<String>(
-		"watch-root-package-json",
-		&S,
-		|_| panic!("component-boundary sibling must survive prefix invalidation"),
-	)
-	.expect("kept sibling");
+	let Kept_Sibling =
+		Scan::File::Parsed::<String>("watch-root-package-json", &S, |_| {
+			panic!(
+				"component-boundary sibling must survive prefix invalidation"
+			)
+		})
+		.expect("kept sibling");
 
 	assert_eq!(&*Kept_Sibling, "sibling");
 
-	assert_eq!(
-		Scan::Cache::Invalidate_Prefix(&Root.join("MissingPrefix")),
-		0
-	);
+	assert_eq!(Scan::Cache::Invalidate_Prefix(&Root.join("MissingPrefix")), 0);
 
 	let Before_Prefix = Scan::Metrics::Snapshot();
 
-	let Prefix_A = Scan::File::Parsed::<String>(
-		"contribution-manifest-json",
-		&A,
-		|_| String::from("alpha-prefix"),
-	)
-	.expect("prefix a");
+	let Prefix_A =
+		Scan::File::Parsed::<String>("contribution-manifest-json", &A, |_| {
+			String::from("alpha-prefix")
+		})
+		.expect("prefix a");
 
 	assert_eq!(&*Prefix_A, "alpha-prefix");
 
-	let Prefix_B = Scan::File::Parsed::<String>(
-		"watch-root-package-json",
-		&B,
-		|_| String::from("beta-prefix"),
-	)
-	.expect("prefix b");
+	let Prefix_B =
+		Scan::File::Parsed::<String>("watch-root-package-json", &B, |_| {
+			String::from("beta-prefix")
+		})
+		.expect("prefix b");
 
 	assert_eq!(&*Prefix_B, "beta-prefix");
 
@@ -1370,7 +1362,8 @@ fn ParsedKindsInvalidateByPrefixAndDirectoryWriteAndCollectMetrics() {
 			>= 3
 	);
 
-	let (Fresh_Digest, _) = Scan::Tree::Directory(&Dir).expect("fresh directory");
+	let (Fresh_Digest, _) =
+		Scan::Tree::Directory(&Dir).expect("fresh directory");
 
 	assert_eq!(Fresh_Digest, Dir_Digest);
 
@@ -1411,12 +1404,11 @@ fn ParsedKindsInvalidateByPrefixAndDirectoryWriteAndCollectMetrics() {
 
 	Scan::Cache::Clear();
 
-	let Kept_B = Scan::File::Parsed::<String>(
-		"watch-root-package-json",
-		&B,
-		|_| panic!("kept parsed kind must be reused from the persistent cache"),
-	)
-	.expect("kept b");
+	let Kept_B =
+		Scan::File::Parsed::<String>("watch-root-package-json", &B, |_| {
+			panic!("kept parsed kind must be reused from the persistent cache")
+		})
+		.expect("kept b");
 
 	assert_eq!(&*Kept_B, "beta-prefix");
 
@@ -1446,18 +1438,21 @@ fn GlobMatchesCanonicalRowsAndSizeWalksSharedFiles() {
 
 	std::fs::write(Root.join("Target").join("C.txt"), "skip").unwrap();
 
-	for Directory in ["node_modules", ".git", "dist", "out", "bin", "obj", "target"] {
+	for Directory in
+		["node_modules", ".git", "dist", "out", "bin", "obj", "target"]
+	{
 		std::fs::create_dir_all(Root.join(Directory)).unwrap();
 
-		std::fs::write(Root.join(Directory).join("Ignored.txt"), "ignored").unwrap();
+		std::fs::write(Root.join(Directory).join("Ignored.txt"), "ignored")
+			.unwrap();
 	}
 
-	let Rows = |Pairs:&[(&str, &str)]| -> (String, u64) {
+	let Rows = |Pairs: &[(&str, &str)]| -> (String, u64) {
 		let mut Sorted = Pairs.to_vec();
 
 		Sorted.sort_by(|Left, Right| Left.0.cmp(Right.0));
 
-		let mut Manifest:Vec<u8> = Vec::new();
+		let mut Manifest: Vec<u8> = Vec::new();
 
 		let mut Total = 0u64;
 
@@ -1544,7 +1539,8 @@ fn GlobMatchesCanonicalRowsAndSizeWalksSharedFiles() {
 	);
 
 	assert_eq!(
-		Scan::Tree::Glob(&Root, "Sub/**/D.txt").expect("middle double star glob"),
+		Scan::Tree::Glob(&Root, "Sub/**/D.txt")
+			.expect("middle double star glob"),
 		(Nested_SHA.clone(), Nested_Bytes)
 	);
 
@@ -1553,13 +1549,16 @@ fn GlobMatchesCanonicalRowsAndSizeWalksSharedFiles() {
 		(Nested_SHA, Nested_Bytes)
 	);
 
-	assert!(matches!(Scan::Tree::Glob(&Root, "["), Err(Why) if Why.contains("[")));
+	assert!(
+		matches!(Scan::Tree::Glob(&Root, "["), Err(Why) if Why.contains("["))
+	);
 
 	// Size follows the shared Files walker and sums regular files.
 	assert_eq!(Scan::Size::Bytes(&Root.join("A.txt")).expect("file size"), 3);
 
-	// Size walks every regular file (it does not prune build/cache directories):
-	// A.txt 3 + Sub/D.txt 4 + Target/C.txt 4 + seven 7-byte ignored files.
+	// Size walks every regular file (it does not prune build/cache
+	// directories): A.txt 3 + Sub/D.txt 4 + Target/C.txt 4 + seven 7-byte
+	// ignored files.
 	assert_eq!(Scan::Size::Bytes(&Root).expect("tree size"), 60);
 
 	let Empty = Root.join("Empty");
@@ -1570,7 +1569,9 @@ fn GlobMatchesCanonicalRowsAndSizeWalksSharedFiles() {
 
 	let Missing_Size = Scan::Size::Bytes(&Root.join("Missing"));
 
-	assert!(matches!(&Missing_Size, Err(Why) if Why.kind() == std::io::ErrorKind::NotFound));
+	assert!(
+		matches!(&Missing_Size, Err(Why) if Why.kind() == std::io::ErrorKind::NotFound)
+	);
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
@@ -1581,7 +1582,8 @@ fn CollectCountsManagerCorruptRemovalInGcMetrics() {
 
 	let Root = crate::Support::Root::Fn("HostedScanManagerGc");
 
-	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.unwrap();
 
 	Scan::Cache::Bind(&Root);
 
@@ -1589,19 +1591,21 @@ fn CollectCountsManagerCorruptRemovalInGcMetrics() {
 
 	std::fs::write(&File, "alpha").unwrap();
 
-	let _ = Scan::File::Parsed::<String>("scan-test-manager-gc", &File, |Text| {
-		Text.to_string()
-	})
-	.expect("parse");
+	let _ =
+		Scan::File::Parsed::<String>("scan-test-manager-gc", &File, |Text| {
+			Text.to_string()
+		})
+		.expect("parse");
 
 	let Cache_Root = Scan::Cache::Bound_Root().expect("root");
 
-	let Entries:Vec<std::path::PathBuf> = Hosted::Walk::FilesAny::Fn(&Cache_Root, &[])
-		.into_iter()
-		.filter(|Path| {
-			Path.extension().and_then(|Each| Each.to_str()) == Some("entry")
-		})
-		.collect();
+	let Entries: Vec<std::path::PathBuf> =
+		Hosted::Walk::FilesAny::Fn(&Cache_Root, &[])
+			.into_iter()
+			.filter(|Path| {
+				Path.extension().and_then(|Each| Each.to_str()) == Some("entry")
+			})
+			.collect();
 
 	assert!(!Entries.is_empty());
 
@@ -1656,7 +1660,8 @@ fn CollectEvictsInvalidScanEntryAndPreservesForeignNamespace() {
 
 	let Root = crate::Support::Root::Fn("HostedScanInvalid");
 
-	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.unwrap();
 
 	Scan::Cache::Bind(&Root);
 
@@ -1702,15 +1707,14 @@ fn CollectEvictsInvalidScanEntryAndPreservesForeignNamespace() {
 
 	let Entries = Manager.Entries();
 
-	assert!(Entries
-		.iter()
-		.any(|Entry| Entry.Namespace == "foreign-cache"
-			&& Entry.Name == "foreign|entry"));
+	assert!(Entries.iter().any(|Entry| {
+		Entry.Namespace == "foreign-cache" && Entry.Name == "foreign|entry"
+	}));
 
-	assert!(!Entries
-		.iter()
-		.any(|Entry| Entry.Namespace == Scan::Cache::Namespace
-			&& Entry.Name == "invalid-name-without-separator"));
+	assert!(!Entries.iter().any(|Entry| {
+		Entry.Namespace == Scan::Cache::Namespace
+			&& Entry.Name == "invalid-name-without-separator"
+	}));
 
 	match Manager.Read::<String>(&Foreign_Key) {
 		Hosted::Cache::Manager::Read::Hit(Value) => {
@@ -1755,11 +1759,12 @@ fn DigestDerivesFromCachedTextAndTextRefusesInvalidUTF8() {
 	// without invoking the parser or poisoning the cache.
 	let Invalid = Root.join("invalid.bin");
 
-	std::fs::write(&Invalid, [0xffu8, 0xfe, 0xfd]).unwrap();
+	std::fs::write(&Invalid, [0xFFu8, 0xFE, 0xFD]).unwrap();
 
-	let (Raw_SHA, Raw_Bytes) = Scan::File::Digest(&Invalid).expect("raw digest");
+	let (Raw_SHA, Raw_Bytes) =
+		Scan::File::Digest(&Invalid).expect("raw digest");
 
-	assert_eq!(Raw_SHA, Digest::Bytes::Fn(&[0xffu8, 0xfe, 0xfd]));
+	assert_eq!(Raw_SHA, Digest::Bytes::Fn(&[0xFFu8, 0xFE, 0xFD]));
 
 	assert_eq!(Raw_Bytes, 3);
 
@@ -1771,21 +1776,22 @@ fn DigestDerivesFromCachedTextAndTextRefusesInvalidUTF8() {
 
 	let Before_Parsed = Scan::Metrics::Snapshot();
 
-	assert!(Scan::File::Parsed::<String>(
-		"scan-test-invalid-utf8",
-		&Invalid,
-		|_| panic!("invalid UTF-8 must fail before parsing"),
-	)
-	.is_err());
+	assert!(
+		Scan::File::Parsed::<String>(
+			"scan-test-invalid-utf8",
+			&Invalid,
+			|_| panic!("invalid UTF-8 must fail before parsing"),
+		)
+		.is_err()
+	);
 
-	assert!(Scan::Metrics::Snapshot().Parsed_Misses > Before_Parsed.Parsed_Misses);
+	assert!(
+		Scan::Metrics::Snapshot().Parsed_Misses > Before_Parsed.Parsed_Misses
+	);
 
 	std::fs::write(&Invalid, "now-valid").unwrap();
 
-	assert_eq!(
-		&*Scan::File::Text(&Invalid).expect("valid text"),
-		"now-valid"
-	);
+	assert_eq!(&*Scan::File::Text(&Invalid).expect("valid text"), "now-valid");
 
 	let Parsed = Scan::File::Parsed::<String>(
 		"scan-test-invalid-utf8",
@@ -1807,9 +1813,11 @@ fn NoteWriteRebindsAcrossWorkspaceRootsAndEvictsPersistentRows() {
 
 	let RootB = crate::Support::Root::Fn("HostedScanMultiRootB");
 
-	std::fs::write(RootA.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+	std::fs::write(RootA.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.unwrap();
 
-	std::fs::write(RootB.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+	std::fs::write(RootB.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.unwrap();
 
 	let A = RootA.join("a.json");
 
@@ -1821,23 +1829,21 @@ fn NoteWriteRebindsAcrossWorkspaceRootsAndEvictsPersistentRows() {
 
 	Scan::Cache::Bind(&RootA);
 
-	let Parsed_A = Scan::File::Parsed::<String>(
-		"scan-test-multi-root",
-		&A,
-		|Text| Text.to_string(),
-	)
-	.expect("a");
+	let Parsed_A =
+		Scan::File::Parsed::<String>("scan-test-multi-root", &A, |Text| {
+			Text.to_string()
+		})
+		.expect("a");
 
 	assert_eq!(&*Parsed_A, "alpha");
 
 	Scan::Cache::Bind(&RootB);
 
-	let Parsed_B = Scan::File::Parsed::<String>(
-		"scan-test-multi-root",
-		&B,
-		|Text| Text.to_string(),
-	)
-	.expect("b");
+	let Parsed_B =
+		Scan::File::Parsed::<String>("scan-test-multi-root", &B, |Text| {
+			Text.to_string()
+		})
+		.expect("b");
 
 	assert_eq!(&*Parsed_B, "beta");
 
@@ -1854,26 +1860,25 @@ fn NoteWriteRebindsAcrossWorkspaceRootsAndEvictsPersistentRows() {
 
 	Scan::Cache::Bind(&RootB);
 
-	// Note_Write for RootA rebinds from RootB and evicts RootA's persistent row.
+	// Note_Write for RootA rebinds from RootB and evicts RootA's persistent
+	// row.
 	assert!(Scan::Cache::Note_Write(&RootA, &[A.clone()]) >= 1);
 
-	let Rewritten_A = Scan::File::Parsed::<String>(
-		"scan-test-multi-root",
-		&A,
-		|_| String::from("alpha-rewritten"),
-	)
-	.expect("rewritten a");
+	let Rewritten_A =
+		Scan::File::Parsed::<String>("scan-test-multi-root", &A, |_| {
+			String::from("alpha-rewritten")
+		})
+		.expect("rewritten a");
 
 	assert_eq!(&*Rewritten_A, "alpha-rewritten");
 
 	Scan::Cache::Clear();
 
-	let Persistent_A = Scan::File::Parsed::<String>(
-		"scan-test-multi-root",
-		&A,
-		|_| panic!("fresh RootA persistent row must be reused"),
-	)
-	.expect("persistent a");
+	let Persistent_A =
+		Scan::File::Parsed::<String>("scan-test-multi-root", &A, |_| {
+			panic!("fresh RootA persistent row must be reused")
+		})
+		.expect("persistent a");
 
 	assert_eq!(&*Persistent_A, "alpha-rewritten");
 
@@ -1882,12 +1887,11 @@ fn NoteWriteRebindsAcrossWorkspaceRootsAndEvictsPersistentRows() {
 
 	Scan::Cache::Clear();
 
-	let Persistent_B = Scan::File::Parsed::<String>(
-		"scan-test-multi-root",
-		&B,
-		|_| panic!("RootB persistent row must be reused"),
-	)
-	.expect("persistent b");
+	let Persistent_B =
+		Scan::File::Parsed::<String>("scan-test-multi-root", &B, |_| {
+			panic!("RootB persistent row must be reused")
+		})
+		.expect("persistent b");
 
 	assert_eq!(&*Persistent_B, "beta");
 
@@ -1904,7 +1908,8 @@ fn DirectoryManifestPersistsHealsCorruptionAndCountsMetrics() {
 
 	let Root = crate::Support::Root::Fn("HostedScanDirectoryMetrics");
 
-	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.unwrap();
 
 	Scan::Cache::Bind(&Root);
 
@@ -1958,18 +1963,22 @@ fn DirectoryManifestPersistsHealsCorruptionAndCountsMetrics() {
 			> Before_Persist.Directory_Persisted_Hits
 	);
 
-	assert_eq!(Scan::Tree::Manifest(&Dir).expect("persisted manifest"), Manifest);
+	assert_eq!(
+		Scan::Tree::Manifest(&Dir).expect("persisted manifest"),
+		Manifest
+	);
 
 	// Corrupt the persisted directory envelope: the next cold read recomputes,
 	// heals the record, and reports persistent miss/write metrics.
 	let Cache_Root = Scan::Cache::Bound_Root().expect("root");
 
-	let Entries:Vec<std::path::PathBuf> = Hosted::Walk::FilesAny::Fn(&Cache_Root, &[])
-		.into_iter()
-		.filter(|Path| {
-			Path.extension().and_then(|Each| Each.to_str()) == Some("entry")
-		})
-		.collect();
+	let Entries: Vec<std::path::PathBuf> =
+		Hosted::Walk::FilesAny::Fn(&Cache_Root, &[])
+			.into_iter()
+			.filter(|Path| {
+				Path.extension().and_then(|Each| Each.to_str()) == Some("entry")
+			})
+			.collect();
 
 	assert!(!Entries.is_empty());
 
@@ -2013,12 +2022,11 @@ fn DirectoryManifestPersistsHealsCorruptionAndCountsMetrics() {
 
 	// Exact-path directory invalidation evicts the directory row only; parsed
 	// rows for files inside the directory survive and are reused.
-	let Parsed_A = Scan::File::Parsed::<String>(
-		"scan-test-dir-metrics",
-		&A,
-		|Text| Text.to_string(),
-	)
-	.expect("parsed a");
+	let Parsed_A =
+		Scan::File::Parsed::<String>("scan-test-dir-metrics", &A, |Text| {
+			Text.to_string()
+		})
+		.expect("parsed a");
 
 	assert_eq!(&*Parsed_A, "alpha");
 
@@ -2042,12 +2050,13 @@ fn DirectoryManifestPersistsHealsCorruptionAndCountsMetrics() {
 			> Before_Recompute.Directory_Persisted_Misses
 	);
 
-	let Kept_A = Scan::File::Parsed::<String>(
-		"scan-test-dir-metrics",
-		&A,
-		|_| panic!("parsed row inside a directory must survive exact-path invalidation"),
-	)
-	.expect("kept parsed a");
+	let Kept_A =
+		Scan::File::Parsed::<String>("scan-test-dir-metrics", &A, |_| {
+			panic!(
+				"parsed row inside a directory must survive exact-path invalidation"
+			)
+		})
+		.expect("kept parsed a");
 
 	assert_eq!(&*Kept_A, "alpha");
 
@@ -2072,17 +2081,22 @@ fn LargeTextReaderParsesPooledJSONAndInvalidates() {
 
 	let Root = crate::Support::Root::Fn("HostedScanLargeText");
 
-	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.unwrap();
 
 	Scan::Cache::Bind(&Root);
 
 	let File = Root.join("pooled.json");
 
-	let Pool:Vec<String> = (0..5000usize)
-		.map(|Index| format!("shared-pool-entry-{Index:04}-padding-padding-padding-padding"))
+	let Pool: Vec<String> = (0..5000usize)
+		.map(|Index| {
+			format!(
+				"shared-pool-entry-{Index:04}-padding-padding-padding-padding"
+			)
+		})
 		.collect();
 
-	let Rows:Vec<serde_json::Value> = (0..1000usize)
+	let Rows: Vec<serde_json::Value> = (0..1000usize)
 		.map(|Index| {
 			serde_json::json!({
 				"Method":Index % 7,
@@ -2125,7 +2139,8 @@ fn LargeTextReaderParsesPooledJSONAndInvalidates() {
 
 	let Before_Digest = Scan::Metrics::Snapshot();
 
-	let (SHA, Bytes) = Scan::File::Digest(&File).expect("digest from cached text");
+	let (SHA, Bytes) =
+		Scan::File::Digest(&File).expect("digest from cached text");
 
 	assert_eq!(SHA, Digest::Bytes::Fn(Text.as_bytes()));
 
@@ -2141,12 +2156,18 @@ fn LargeTextReaderParsesPooledJSONAndInvalidates() {
 	.expect("parsed pooled json");
 
 	assert_eq!(
-		Parsed.get("Rows").and_then(|Each| Each.as_array()).map(|Each| Each.len()),
+		Parsed
+			.get("Rows")
+			.and_then(|Each| Each.as_array())
+			.map(|Each| Each.len()),
 		Some(1000)
 	);
 
 	assert_eq!(
-		Parsed.get("Pool").and_then(|Each| Each.as_array()).map(|Each| Each.len()),
+		Parsed
+			.get("Pool")
+			.and_then(|Each| Each.as_array())
+			.map(|Each| Each.len()),
 		Some(5000)
 	);
 
@@ -2157,12 +2178,19 @@ fn LargeTextReaderParsesPooledJSONAndInvalidates() {
 	let Cached = Scan::File::Parsed::<serde_json::Value>(
 		"scan-test-large-pooled-json",
 		&File,
-		|_| panic!("unchanged large pooled JSON must come from the persistent cache"),
+		|_| {
+			panic!(
+				"unchanged large pooled JSON must come from the persistent cache"
+			)
+		},
 	)
 	.expect("persistent pooled json");
 
 	assert_eq!(
-		Cached.get("Rows").and_then(|Each| Each.as_array()).map(|Each| Each.len()),
+		Cached
+			.get("Rows")
+			.and_then(|Each| Each.as_array())
+			.map(|Each| Each.len()),
 		Some(1000)
 	);
 
@@ -2171,7 +2199,8 @@ fn LargeTextReaderParsesPooledJSONAndInvalidates() {
 			> Before_Persist.Parsed_Persisted_Hits
 	);
 
-	let Mutated = Text.replacen("shared-pool-entry-0000", "mutated-pool-entry-0000", 1);
+	let Mutated =
+		Text.replacen("shared-pool-entry-0000", "mutated-pool-entry-0000", 1);
 
 	assert_ne!(Mutated, Text);
 
@@ -2187,16 +2216,15 @@ fn LargeTextReaderParsesPooledJSONAndInvalidates() {
 
 	assert_eq!(Report.Errors, 0);
 
-	assert!(
-		Scan::Metrics::Snapshot().Gc_Removed > Before_Collect.Gc_Removed
-	);
+	assert!(Scan::Metrics::Snapshot().Gc_Removed > Before_Collect.Gc_Removed);
 
 	assert_eq!(
 		&*Scan::File::Text(&File).expect("mutated text"),
 		Mutated.as_str()
 	);
 
-	let (Mutated_SHA, Mutated_Bytes) = Scan::File::Digest(&File).expect("mutated digest");
+	let (Mutated_SHA, Mutated_Bytes) =
+		Scan::File::Digest(&File).expect("mutated digest");
 
 	assert_eq!(Mutated_SHA, Digest::Bytes::Fn(Mutated.as_bytes()));
 
@@ -2296,7 +2324,8 @@ fn PersistedCorruptPayloadsHealForParsedAndDirectoryRecords() {
 
 	let Root = crate::Support::Root::Fn("HostedScanPayloadHeal");
 
-	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.unwrap();
 
 	Scan::Cache::Bind(&Root);
 
@@ -2310,12 +2339,11 @@ fn PersistedCorruptPayloadsHealForParsedAndDirectoryRecords() {
 
 	std::fs::write(Dir.join("B.txt"), "beta").unwrap();
 
-	let Parsed = Scan::File::Parsed::<String>(
-		"scan-test-payload-heal",
-		&A,
-		|Text| Text.to_string(),
-	)
-	.expect("parsed");
+	let Parsed =
+		Scan::File::Parsed::<String>("scan-test-payload-heal", &A, |Text| {
+			Text.to_string()
+		})
+		.expect("parsed");
 
 	assert_eq!(&*Parsed, "alpha");
 
@@ -2324,44 +2352,51 @@ fn PersistedCorruptPayloadsHealForParsedAndDirectoryRecords() {
 
 	let Cache_Root = Scan::Cache::Bound_Root().expect("root");
 
-	let Entries:Vec<std::path::PathBuf> = Hosted::Walk::FilesAny::Fn(&Cache_Root, &[])
-		.into_iter()
-		.filter(|Path| {
-			Path.extension().and_then(|Each| Each.to_str()) == Some("entry")
-		})
-		.collect();
+	let Entries: Vec<std::path::PathBuf> =
+		Hosted::Walk::FilesAny::Fn(&Cache_Root, &[])
+			.into_iter()
+			.filter(|Path| {
+				Path.extension().and_then(|Each| Each.to_str()) == Some("entry")
+			})
+			.collect();
 
 	assert!(Entries.len() >= 2);
 
 	// Keep every envelope valid but replace each payload with the wrong type:
-	// both parsed and directory reads must treat these as corrupt misses and heal.
+	// both parsed and directory reads must treat these as corrupt misses and
+	// heal.
 	for Path in &Entries {
 		let Text = std::fs::read_to_string(Path).unwrap();
 
-		let mut Envelope:serde_json::Value = serde_json::from_str(&Text).unwrap();
+		let mut Envelope: serde_json::Value =
+			serde_json::from_str(&Text).unwrap();
 
-		Envelope["Payload"] = serde_json::json!({"Unexpected":"corrupt-payload"});
+		Envelope["Payload"] =
+			serde_json::json!({"Unexpected":"corrupt-payload"});
 
-		std::fs::write(Path, serde_json::to_string(&Envelope).unwrap()).unwrap();
+		std::fs::write(Path, serde_json::to_string(&Envelope).unwrap())
+			.unwrap();
 	}
 
 	Scan::Cache::Clear();
 
 	let Before_Heal = Scan::Metrics::Snapshot();
 
-	let Healed_A = Scan::File::Parsed::<String>(
-		"scan-test-payload-heal",
-		&A,
-		|_| String::from("alpha-healed"),
-	)
-	.expect("healed parsed");
+	let Healed_A =
+		Scan::File::Parsed::<String>("scan-test-payload-heal", &A, |_| {
+			String::from("alpha-healed")
+		})
+		.expect("healed parsed");
 
 	assert_eq!(&*Healed_A, "alpha-healed");
 
 	let (Healed_SHA, Healed_Bytes) =
 		Scan::Tree::Directory(&Dir).expect("healed directory");
 
-	assert_eq!((Healed_SHA, Healed_Bytes), (Original_SHA.clone(), Original_Bytes));
+	assert_eq!(
+		(Healed_SHA, Healed_Bytes),
+		(Original_SHA.clone(), Original_Bytes)
+	);
 
 	let After_Heal = Scan::Metrics::Snapshot();
 
@@ -2383,16 +2418,16 @@ fn PersistedCorruptPayloadsHealForParsedAndDirectoryRecords() {
 
 	let Before_Hits = Scan::Metrics::Snapshot();
 
-	let Hit_A = Scan::File::Parsed::<String>(
-		"scan-test-payload-heal",
-		&A,
-		|_| panic!("healed parsed payload must be reused"),
-	)
-	.expect("healed parsed hit");
+	let Hit_A =
+		Scan::File::Parsed::<String>("scan-test-payload-heal", &A, |_| {
+			panic!("healed parsed payload must be reused")
+		})
+		.expect("healed parsed hit");
 
 	assert_eq!(&*Hit_A, "alpha-healed");
 
-	let (Hit_SHA, _) = Scan::Tree::Directory(&Dir).expect("healed directory hit");
+	let (Hit_SHA, _) =
+		Scan::Tree::Directory(&Dir).expect("healed directory hit");
 
 	assert_eq!(Hit_SHA, Original_SHA);
 
@@ -2466,10 +2501,12 @@ fn EmptyDirectoryDigestsEmptyBytesWhileEmptyGlobIsEmpty() {
 
 	assert!(Scan::File::Text(&Empty).is_err());
 
-	assert!(Scan::File::Parsed::<String>("scan-test-dir-error", &Empty, |_| {
-		panic!("a directory path must fail before parsing")
-	})
-	.is_err());
+	assert!(
+		Scan::File::Parsed::<String>("scan-test-dir-error", &Empty, |_| {
+			panic!("a directory path must fail before parsing")
+		})
+		.is_err()
+	);
 
 	let Empty_File = Root.join("Empty.txt");
 
@@ -2477,14 +2514,17 @@ fn EmptyDirectoryDigestsEmptyBytesWhileEmptyGlobIsEmpty() {
 
 	assert_eq!(&*Scan::File::Text(&Empty_File).expect("empty text"), "");
 
-	let Empty_Parsed = Scan::File::Parsed::<usize>("scan-test-empty-file", &Empty_File, |Text| {
-		Text.len()
-	})
+	let Empty_Parsed = Scan::File::Parsed::<usize>(
+		"scan-test-empty-file",
+		&Empty_File,
+		|Text| Text.len(),
+	)
 	.expect("empty parsed");
 
 	assert_eq!(*Empty_Parsed, 0);
 
-	let (Empty_SHA, Empty_Bytes) = Scan::File::Digest(&Empty_File).expect("empty file digest");
+	let (Empty_SHA, Empty_Bytes) =
+		Scan::File::Digest(&Empty_File).expect("empty file digest");
 
 	assert_eq!(Empty_SHA, Digest::Bytes::Fn(b""));
 
@@ -2505,10 +2545,11 @@ fn UnbindKeepsProcessCacheAndStopsPersistentReuse() {
 
 	std::fs::write(&File, "alpha").unwrap();
 
-	let First = Scan::File::Parsed::<String>("scan-test-unbind", &File, |Text| {
-		Text.to_string()
-	})
-	.expect("first");
+	let First =
+		Scan::File::Parsed::<String>("scan-test-unbind", &File, |Text| {
+			Text.to_string()
+		})
+		.expect("first");
 
 	assert_eq!(&*First, "alpha");
 
@@ -2522,10 +2563,11 @@ fn UnbindKeepsProcessCacheAndStopsPersistentReuse() {
 
 	let Before_Hit = Scan::Metrics::Snapshot();
 
-	let Process_Hit = Scan::File::Parsed::<String>("scan-test-unbind", &File, |_| {
-		panic!("process cache must survive Unbind")
-	})
-	.expect("process hit");
+	let Process_Hit =
+		Scan::File::Parsed::<String>("scan-test-unbind", &File, |_| {
+			panic!("process cache must survive Unbind")
+		})
+		.expect("process hit");
 
 	assert_eq!(&*Process_Hit, "alpha");
 
@@ -2590,7 +2632,8 @@ fn CollectPreservesUnknownScanProducerAndNamespaceScopedInvalidation() {
 
 	let Root = crate::Support::Root::Fn("HostedScanNamespaceScope");
 
-	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.unwrap();
 
 	Scan::Cache::Bind(&Root);
 
@@ -2704,9 +2747,11 @@ fn MetricsResetZeroesEveryScanCounter() {
 
 	let _ = Scan::File::Digest(&File).expect("digest");
 
-	let _ = Scan::File::Parsed::<String>("scan-test-metrics-reset", &File, |Text| {
-		Text.to_string()
-	})
+	let _ = Scan::File::Parsed::<String>(
+		"scan-test-metrics-reset",
+		&File,
+		|Text| Text.to_string(),
+	)
 	.expect("parsed");
 
 	let Before = Scan::Metrics::Snapshot();
@@ -2742,7 +2787,8 @@ fn NoteWriteInvalidatesMultiplePathsAndParents() {
 
 	let Root = crate::Support::Root::Fn("HostedScanNoteWriteMulti");
 
-	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.unwrap();
 
 	Scan::Cache::Bind(&Root);
 
@@ -2766,24 +2812,27 @@ fn NoteWriteInvalidatesMultiplePathsAndParents() {
 
 	std::fs::write(&S, "sibling").unwrap();
 
-	let First_S = Scan::File::Parsed::<String>("scan-test-note-multi", &S, |Text| {
-		Text.to_string()
-	})
-	.expect("first sibling");
+	let First_S =
+		Scan::File::Parsed::<String>("scan-test-note-multi", &S, |Text| {
+			Text.to_string()
+		})
+		.expect("first sibling");
 
 	assert_eq!(&*First_S, "sibling");
 
-	let First_A = Scan::File::Parsed::<String>("scan-test-note-multi", &A, |Text| {
-		Text.to_string()
-	})
-	.expect("first a");
+	let First_A =
+		Scan::File::Parsed::<String>("scan-test-note-multi", &A, |Text| {
+			Text.to_string()
+		})
+		.expect("first a");
 
 	assert_eq!(&*First_A, "alpha");
 
-	let First_B = Scan::File::Parsed::<String>("scan-test-note-multi", &B, |Text| {
-		Text.to_string()
-	})
-	.expect("first b");
+	let First_B =
+		Scan::File::Parsed::<String>("scan-test-note-multi", &B, |Text| {
+			Text.to_string()
+		})
+		.expect("first b");
 
 	assert_eq!(&*First_B, "beta");
 
@@ -2795,26 +2844,31 @@ fn NoteWriteInvalidatesMultiplePathsAndParents() {
 
 	assert!(Removed >= 4);
 
-	let Kept_S = Scan::File::Parsed::<String>("scan-test-note-multi", &S, |_| {
-		panic!("sibling parsed row must survive parent directory invalidation")
-	})
-	.expect("kept sibling");
+	let Kept_S =
+		Scan::File::Parsed::<String>("scan-test-note-multi", &S, |_| {
+			panic!(
+				"sibling parsed row must survive parent directory invalidation"
+			)
+		})
+		.expect("kept sibling");
 
 	assert_eq!(&*Kept_S, "sibling");
 
 	let Before_Reparse = Scan::Metrics::Snapshot();
 
-	let New_A = Scan::File::Parsed::<String>("scan-test-note-multi", &A, |_| {
-		String::from("alpha-rewritten")
-	})
-	.expect("new a");
+	let New_A =
+		Scan::File::Parsed::<String>("scan-test-note-multi", &A, |_| {
+			String::from("alpha-rewritten")
+		})
+		.expect("new a");
 
 	assert_eq!(&*New_A, "alpha-rewritten");
 
-	let New_B = Scan::File::Parsed::<String>("scan-test-note-multi", &B, |_| {
-		String::from("beta-rewritten")
-	})
-	.expect("new b");
+	let New_B =
+		Scan::File::Parsed::<String>("scan-test-note-multi", &B, |_| {
+			String::from("beta-rewritten")
+		})
+		.expect("new b");
 
 	assert_eq!(&*New_B, "beta-rewritten");
 
@@ -2848,24 +2902,29 @@ fn NoteWriteInvalidatesMultiplePathsAndParents() {
 
 	Scan::Cache::Clear();
 
-	let Hit_A = Scan::File::Parsed::<String>("scan-test-note-multi", &A, |_| {
-		panic!("rewritten parsed a must be reused")
-	})
-	.expect("hit a");
+	let Hit_A =
+		Scan::File::Parsed::<String>("scan-test-note-multi", &A, |_| {
+			panic!("rewritten parsed a must be reused")
+		})
+		.expect("hit a");
 
 	assert_eq!(&*Hit_A, "alpha-rewritten");
 
-	let Hit_B = Scan::File::Parsed::<String>("scan-test-note-multi", &B, |_| {
-		panic!("rewritten parsed b must be reused")
-	})
-	.expect("hit b");
+	let Hit_B =
+		Scan::File::Parsed::<String>("scan-test-note-multi", &B, |_| {
+			panic!("rewritten parsed b must be reused")
+		})
+		.expect("hit b");
 
 	assert_eq!(&*Hit_B, "beta-rewritten");
 
-	let Hit_S = Scan::File::Parsed::<String>("scan-test-note-multi", &S, |_| {
-		panic!("sibling persistent parsed row must survive parent invalidation")
-	})
-	.expect("hit sibling");
+	let Hit_S =
+		Scan::File::Parsed::<String>("scan-test-note-multi", &S, |_| {
+			panic!(
+				"sibling persistent parsed row must survive parent invalidation"
+			)
+		})
+		.expect("hit sibling");
 
 	assert_eq!(&*Hit_S, "sibling");
 
@@ -2898,7 +2957,8 @@ fn FingerprintOfTracksTreeChanges() {
 
 	std::fs::write(&A, "two").unwrap();
 
-	let Changed = Scan::Tree::Fingerprint_Of(&Dir).expect("changed fingerprint");
+	let Changed =
+		Scan::Tree::Fingerprint_Of(&Dir).expect("changed fingerprint");
 
 	assert!(Changed.is_some());
 
@@ -2925,9 +2985,11 @@ fn InvalidateAnyWithoutWorkspaceEvictsProcessRecord() {
 
 	std::fs::write(&File, "alpha").unwrap();
 
-	let First = Scan::File::Parsed::<String>("scan-test-invalidate-any-unbound", &File, |Text| {
-		Text.to_string()
-	})
+	let First = Scan::File::Parsed::<String>(
+		"scan-test-invalidate-any-unbound",
+		&File,
+		|Text| Text.to_string(),
+	)
 	.expect("first");
 
 	assert_eq!(&*First, "alpha");
@@ -2938,9 +3000,11 @@ fn InvalidateAnyWithoutWorkspaceEvictsProcessRecord() {
 
 	assert!(Scan::Cache::Bound_Root().is_none());
 
-	let Second = Scan::File::Parsed::<String>("scan-test-invalidate-any-unbound", &File, |_| {
-		String::from("after-invalidate")
-	})
+	let Second = Scan::File::Parsed::<String>(
+		"scan-test-invalidate-any-unbound",
+		&File,
+		|_| String::from("after-invalidate"),
+	)
 	.expect("second");
 
 	assert_eq!(&*Second, "after-invalidate");
@@ -2954,7 +3018,8 @@ fn TreeDirectoryAutoBindsWorkspaceRootAndReusesPersistentManifest() {
 
 	let Root = crate::Support::Root::Fn("HostedScanTreeAutoBind");
 
-	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.unwrap();
 
 	let Dir = Root.join("Tree");
 
@@ -2972,7 +3037,8 @@ fn TreeDirectoryAutoBindsWorkspaceRootAndReusesPersistentManifest() {
 
 	let Before = Scan::Metrics::Snapshot();
 
-	let (Cached, Cached_Bytes) = Scan::Tree::Directory(&Dir).expect("persisted directory");
+	let (Cached, Cached_Bytes) =
+		Scan::Tree::Directory(&Dir).expect("persisted directory");
 
 	assert_eq!((Cached, Cached_Bytes), (SHA, Bytes));
 
@@ -2981,7 +3047,10 @@ fn TreeDirectoryAutoBindsWorkspaceRootAndReusesPersistentManifest() {
 			> Before.Directory_Persisted_Hits
 	);
 
-	assert_eq!(Scan::Tree::Manifest(&Dir).expect("persisted manifest"), Manifest);
+	assert_eq!(
+		Scan::Tree::Manifest(&Dir).expect("persisted manifest"),
+		Manifest
+	);
 
 	Scan::Cache::Unbind();
 
@@ -2994,7 +3063,8 @@ fn BindSameRootPreservesProcessCacheAndPersistentRecord() {
 
 	let Root = crate::Support::Root::Fn("HostedScanBindIdempotent");
 
-	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.unwrap();
 
 	let File = Root.join("file.txt");
 
@@ -3002,9 +3072,11 @@ fn BindSameRootPreservesProcessCacheAndPersistentRecord() {
 
 	Scan::Cache::Bind(&Root);
 
-	let First = Scan::File::Parsed::<String>("scan-test-bind-idempotent", &File, |Text| {
-		Text.to_string()
-	})
+	let First = Scan::File::Parsed::<String>(
+		"scan-test-bind-idempotent",
+		&File,
+		|Text| Text.to_string(),
+	)
 	.expect("first");
 
 	assert_eq!(&*First, "alpha");
@@ -3023,24 +3095,26 @@ fn BindSameRootPreservesProcessCacheAndPersistentRecord() {
 
 	let Before_Process = Scan::Metrics::Snapshot();
 
-	let Process_Hit = Scan::File::Parsed::<String>("scan-test-bind-idempotent", &File, |_| {
-		panic!("process cache must survive re-binding the same root")
-	})
+	let Process_Hit = Scan::File::Parsed::<String>(
+		"scan-test-bind-idempotent",
+		&File,
+		|_| panic!("process cache must survive re-binding the same root"),
+	)
 	.expect("process hit");
 
 	assert_eq!(&*Process_Hit, "alpha");
 
-	assert!(
-		Scan::Metrics::Snapshot().Parsed_Hits > Before_Process.Parsed_Hits
-	);
+	assert!(Scan::Metrics::Snapshot().Parsed_Hits > Before_Process.Parsed_Hits);
 
 	Scan::Cache::Clear();
 
 	let Before_Persistent = Scan::Metrics::Snapshot();
 
-	let Persistent_Hit = Scan::File::Parsed::<String>("scan-test-bind-idempotent", &File, |_| {
-		panic!("persistent record must survive re-binding the same root")
-	})
+	let Persistent_Hit = Scan::File::Parsed::<String>(
+		"scan-test-bind-idempotent",
+		&File,
+		|_| panic!("persistent record must survive re-binding the same root"),
+	)
 	.expect("persistent hit");
 
 	assert_eq!(&*Persistent_Hit, "alpha");
@@ -3061,7 +3135,8 @@ fn CollectAggregatesCorruptInvalidStaleAndDirectoryMetrics() {
 
 	let Root = crate::Support::Root::Fn("HostedScanCombinedCollect");
 
-	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.unwrap();
 
 	Scan::Cache::Bind(&Root);
 
@@ -3077,14 +3152,18 @@ fn CollectAggregatesCorruptInvalidStaleAndDirectoryMetrics() {
 
 	std::fs::write(&B, "beta").unwrap();
 
-	let _ = Scan::File::Parsed::<String>("scan-test-combined-collect", &A, |Text| {
-		Text.to_string()
-	})
+	let _ = Scan::File::Parsed::<String>(
+		"scan-test-combined-collect",
+		&A,
+		|Text| Text.to_string(),
+	)
 	.expect("parsed a");
 
-	let _ = Scan::File::Parsed::<String>("scan-test-combined-collect", &B, |Text| {
-		Text.to_string()
-	})
+	let _ = Scan::File::Parsed::<String>(
+		"scan-test-combined-collect",
+		&B,
+		|Text| Text.to_string(),
+	)
 	.expect("parsed b");
 
 	let _ = Scan::Tree::Directory(&Dir).expect("directory");
@@ -3117,23 +3196,27 @@ fn CollectAggregatesCorruptInvalidStaleAndDirectoryMetrics() {
 
 	let Cache_Root = Scan::Cache::Bound_Root().expect("root");
 
-	let Entries:Vec<std::path::PathBuf> = Hosted::Walk::FilesAny::Fn(&Cache_Root, &[])
-		.into_iter()
-		.filter(|Path| {
-			Path.extension().and_then(|Each| Each.to_str()) == Some("entry")
-		})
-		.collect();
+	let Entries: Vec<std::path::PathBuf> =
+		Hosted::Walk::FilesAny::Fn(&Cache_Root, &[])
+			.into_iter()
+			.filter(|Path| {
+				Path.extension().and_then(|Each| Each.to_str()) == Some("entry")
+			})
+			.collect();
 
 	let mut Corrupted = 0usize;
 
 	for Path in &Entries {
 		let Text = std::fs::read_to_string(Path).unwrap();
 
-		let Ok(Envelope) = serde_json::from_str::<serde_json::Value>(&Text) else {
+		let Ok(Envelope) = serde_json::from_str::<serde_json::Value>(&Text)
+		else {
 			continue;
 		};
 
-		if Envelope.get("Namespace").and_then(|Each| Each.as_str()) == Some("foreign-cache") {
+		if Envelope.get("Namespace").and_then(|Each| Each.as_str())
+			== Some("foreign-cache")
+		{
 			std::fs::write(Path, b"{\"Schema\":").unwrap();
 
 			Corrupted += 1;
@@ -3183,7 +3266,8 @@ fn CollectEvictsDirectoryManifestAfterDirectoryRemoval() {
 
 	let Root = crate::Support::Root::Fn("HostedScanDirectoryRemoval");
 
-	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.unwrap();
 
 	Scan::Cache::Bind(&Root);
 
@@ -3236,17 +3320,20 @@ fn SourceOfTracksFileStampChanges() {
 
 	std::fs::write(&File, "alpha").unwrap();
 
-	let First = Hosted::Derivation::Incremental::Stamp::Read(&File).expect("first stamp");
+	let First = Hosted::Derivation::Incremental::Stamp::Read(&File)
+		.expect("first stamp");
 
 	let First_Source = Scan::Cache::Source_Of(&First);
 
-	let Again = Hosted::Derivation::Incremental::Stamp::Read(&File).expect("again stamp");
+	let Again = Hosted::Derivation::Incremental::Stamp::Read(&File)
+		.expect("again stamp");
 
 	assert_eq!(Scan::Cache::Source_Of(&Again), First_Source);
 
 	std::fs::write(&File, "alpha-plus").unwrap();
 
-	let Changed = Hosted::Derivation::Incremental::Stamp::Read(&File).expect("changed stamp");
+	let Changed = Hosted::Derivation::Incremental::Stamp::Read(&File)
+		.expect("changed stamp");
 
 	assert_ne!(Scan::Cache::Source_Of(&Changed), First_Source);
 
@@ -3267,10 +3354,11 @@ fn InvalidatePrefixUnboundEvictsProcessRecords() {
 
 	std::fs::write(&A, "alpha").unwrap();
 
-	let First = Scan::File::Parsed::<String>("scan-test-prefix-unbound", &A, |Text| {
-		Text.to_string()
-	})
-	.expect("first");
+	let First =
+		Scan::File::Parsed::<String>("scan-test-prefix-unbound", &A, |Text| {
+			Text.to_string()
+		})
+		.expect("first");
 
 	assert_eq!(&*First, "alpha");
 
@@ -3294,10 +3382,11 @@ fn InvalidatePrefixUnboundEvictsProcessRecords() {
 
 	assert_eq!(Parsed_After, 0);
 
-	let Second = Scan::File::Parsed::<String>("scan-test-prefix-unbound", &A, |_| {
-		String::from("after-prefix")
-	})
-	.expect("second");
+	let Second =
+		Scan::File::Parsed::<String>("scan-test-prefix-unbound", &A, |_| {
+			String::from("after-prefix")
+		})
+		.expect("second");
 
 	assert_eq!(&*Second, "after-prefix");
 
@@ -3349,7 +3438,8 @@ fn CollectEvictsMultipleKindsForOneChangedFile() {
 
 	let Root = crate::Support::Root::Fn("HostedScanMultiKindStale");
 
-	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.unwrap();
 
 	Scan::Cache::Bind(&Root);
 
@@ -3357,17 +3447,19 @@ fn CollectEvictsMultipleKindsForOneChangedFile() {
 
 	std::fs::write(&File, "v1").unwrap();
 
-	let First_A = Scan::File::Parsed::<String>("scan-test-multi-kind-a", &File, |Text| {
-		Text.to_string()
-	})
-	.expect("first a");
+	let First_A =
+		Scan::File::Parsed::<String>("scan-test-multi-kind-a", &File, |Text| {
+			Text.to_string()
+		})
+		.expect("first a");
 
 	assert_eq!(&*First_A, "v1");
 
-	let First_B = Scan::File::Parsed::<String>("scan-test-multi-kind-b", &File, |Text| {
-		Text.to_string()
-	})
-	.expect("first b");
+	let First_B =
+		Scan::File::Parsed::<String>("scan-test-multi-kind-b", &File, |Text| {
+			Text.to_string()
+		})
+		.expect("first b");
 
 	assert_eq!(&*First_B, "v1");
 
@@ -3387,33 +3479,37 @@ fn CollectEvictsMultipleKindsForOneChangedFile() {
 
 	assert!(Scan::Metrics::Snapshot().Gc_Removed >= Before.Gc_Removed + 2);
 
-	let New_A = Scan::File::Parsed::<String>("scan-test-multi-kind-a", &File, |_| {
-		String::from("a-v2")
-	})
-	.expect("new a");
+	let New_A =
+		Scan::File::Parsed::<String>("scan-test-multi-kind-a", &File, |_| {
+			String::from("a-v2")
+		})
+		.expect("new a");
 
 	assert_eq!(&*New_A, "a-v2");
 
-	let New_B = Scan::File::Parsed::<String>("scan-test-multi-kind-b", &File, |_| {
-		String::from("b-v2")
-	})
-	.expect("new b");
+	let New_B =
+		Scan::File::Parsed::<String>("scan-test-multi-kind-b", &File, |_| {
+			String::from("b-v2")
+		})
+		.expect("new b");
 
 	assert_eq!(&*New_B, "b-v2");
 
 	Scan::Cache::Clear();
 
-	let Hit_A = Scan::File::Parsed::<String>("scan-test-multi-kind-a", &File, |_| {
-		panic!("recomputed a must be reused from persistent cache")
-	})
-	.expect("hit a");
+	let Hit_A =
+		Scan::File::Parsed::<String>("scan-test-multi-kind-a", &File, |_| {
+			panic!("recomputed a must be reused from persistent cache")
+		})
+		.expect("hit a");
 
 	assert_eq!(&*Hit_A, "a-v2");
 
-	let Hit_B = Scan::File::Parsed::<String>("scan-test-multi-kind-b", &File, |_| {
-		panic!("recomputed b must be reused from persistent cache")
-	})
-	.expect("hit b");
+	let Hit_B =
+		Scan::File::Parsed::<String>("scan-test-multi-kind-b", &File, |_| {
+			panic!("recomputed b must be reused from persistent cache")
+		})
+		.expect("hit b");
 
 	assert_eq!(&*Hit_B, "b-v2");
 
@@ -3442,11 +3538,11 @@ fn FileReaderErrorsPreserveIoKind() {
 
 	assert_eq!(Text_Error.kind(), std::io::ErrorKind::NotFound);
 
-	let Err(Parsed_Error) =
-		Scan::File::Parsed::<String>("scan-test-reader-errors", &Missing, |_| {
-			panic!("missing file must not parse")
-		})
-	else {
+	let Err(Parsed_Error) = Scan::File::Parsed::<String>(
+		"scan-test-reader-errors",
+		&Missing,
+		|_| panic!("missing file must not parse"),
+	) else {
 		panic!("missing parsed must fail");
 	};
 
@@ -3454,15 +3550,17 @@ fn FileReaderErrorsPreserveIoKind() {
 
 	let Invalid = Root.join("invalid.bin");
 
-	std::fs::write(&Invalid, [0xffu8, 0xfe]).unwrap();
+	std::fs::write(&Invalid, [0xFFu8, 0xFE]).unwrap();
 
 	let Text_Error = Scan::File::Text(&Invalid).expect_err("invalid utf8 text");
 
 	assert_eq!(Text_Error.kind(), std::io::ErrorKind::InvalidData);
 
-	let Parsed_Error = Scan::File::Parsed::<String>("scan-test-reader-errors", &Invalid, |_| {
-		panic!("invalid utf8 must not parse")
-	})
+	let Parsed_Error = Scan::File::Parsed::<String>(
+		"scan-test-reader-errors",
+		&Invalid,
+		|_| panic!("invalid utf8 must not parse"),
+	)
 	.expect_err("invalid utf8 parsed");
 
 	assert_eq!(Parsed_Error.kind(), std::io::ErrorKind::InvalidData);
@@ -3476,7 +3574,8 @@ fn InvalidateAnyBoundEvictsParsedRecordWithoutRebinding() {
 
 	let Root = crate::Support::Root::Fn("HostedScanInvalidateAnyBound");
 
-	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.unwrap();
 
 	let File = Root.join("file.txt");
 
@@ -3486,9 +3585,11 @@ fn InvalidateAnyBoundEvictsParsedRecordWithoutRebinding() {
 
 	let Root_Path = Scan::Cache::Bound_Root().expect("root");
 
-	let First = Scan::File::Parsed::<String>("scan-test-invalidate-any-bound", &File, |Text| {
-		Text.to_string()
-	})
+	let First = Scan::File::Parsed::<String>(
+		"scan-test-invalidate-any-bound",
+		&File,
+		|Text| Text.to_string(),
+	)
 	.expect("first");
 
 	assert_eq!(&*First, "alpha");
@@ -3497,11 +3598,12 @@ fn InvalidateAnyBoundEvictsParsedRecordWithoutRebinding() {
 
 	assert_eq!(Scan::Cache::Bound_Root(), Some(Root_Path));
 
-	let Second =
-		Scan::File::Parsed::<String>("scan-test-invalidate-any-bound", &File, |_| {
-			String::from("after-invalidate")
-		})
-		.expect("second");
+	let Second = Scan::File::Parsed::<String>(
+		"scan-test-invalidate-any-bound",
+		&File,
+		|_| String::from("after-invalidate"),
+	)
+	.expect("second");
 
 	assert_eq!(&*Second, "after-invalidate");
 
@@ -3518,7 +3620,8 @@ fn NoteWriteRootParentInvalidatesManifestAndPreservesSiblingParsed() {
 
 	let Root = crate::Support::Root::Fn("HostedScanRootNoteWrite");
 
-	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.unwrap();
 
 	Scan::Cache::Bind(&Root);
 
@@ -3530,17 +3633,19 @@ fn NoteWriteRootParentInvalidatesManifestAndPreservesSiblingParsed() {
 
 	std::fs::write(&Sibling, "sibling").unwrap();
 
-	let First_Written = Scan::File::Parsed::<String>("scan-test-root-note", &Written, |Text| {
-		Text.to_string()
-	})
-	.expect("written");
+	let First_Written =
+		Scan::File::Parsed::<String>("scan-test-root-note", &Written, |Text| {
+			Text.to_string()
+		})
+		.expect("written");
 
 	assert_eq!(&*First_Written, "written");
 
-	let First_Sibling = Scan::File::Parsed::<String>("scan-test-root-note", &Sibling, |Text| {
-		Text.to_string()
-	})
-	.expect("sibling");
+	let First_Sibling =
+		Scan::File::Parsed::<String>("scan-test-root-note", &Sibling, |Text| {
+			Text.to_string()
+		})
+		.expect("sibling");
 
 	assert_eq!(&*First_Sibling, "sibling");
 
@@ -3548,16 +3653,18 @@ fn NoteWriteRootParentInvalidatesManifestAndPreservesSiblingParsed() {
 
 	assert!(Scan::Cache::Note_Write(&Root, &[Written.clone()]) >= 1);
 
-	let Kept_Sibling = Scan::File::Parsed::<String>("scan-test-root-note", &Sibling, |_| {
-		panic!("sibling parsed row must survive root parent invalidation")
-	})
-	.expect("kept sibling");
+	let Kept_Sibling =
+		Scan::File::Parsed::<String>("scan-test-root-note", &Sibling, |_| {
+			panic!("sibling parsed row must survive root parent invalidation")
+		})
+		.expect("kept sibling");
 
 	assert_eq!(&*Kept_Sibling, "sibling");
 
 	let Before_Tree = Scan::Metrics::Snapshot();
 
-	let (After_Digest, _) = Scan::Tree::Directory(&Root).expect("recomputed root directory");
+	let (After_Digest, _) =
+		Scan::Tree::Directory(&Root).expect("recomputed root directory");
 
 	assert_eq!(After_Digest, Digest);
 
@@ -3570,19 +3677,21 @@ fn NoteWriteRootParentInvalidatesManifestAndPreservesSiblingParsed() {
 			> Before_Tree.Directory_Persisted_Misses
 	);
 
-	let Reparsed = Scan::File::Parsed::<String>("scan-test-root-note", &Written, |_| {
-		String::from("written-rewritten")
-	})
-	.expect("reparsed written");
+	let Reparsed =
+		Scan::File::Parsed::<String>("scan-test-root-note", &Written, |_| {
+			String::from("written-rewritten")
+		})
+		.expect("reparsed written");
 
 	assert_eq!(&*Reparsed, "written-rewritten");
 
 	Scan::Cache::Clear();
 
-	let Hit_Sibling = Scan::File::Parsed::<String>("scan-test-root-note", &Sibling, |_| {
-		panic!("sibling persistent parsed row must survive")
-	})
-	.expect("hit sibling");
+	let Hit_Sibling =
+		Scan::File::Parsed::<String>("scan-test-root-note", &Sibling, |_| {
+			panic!("sibling persistent parsed row must survive")
+		})
+		.expect("hit sibling");
 
 	assert_eq!(&*Hit_Sibling, "sibling");
 
@@ -3599,9 +3708,11 @@ fn CollectAfterWriteRebindsAcrossWorkspaceRoots() {
 
 	let RootB = crate::Support::Root::Fn("HostedScanCollectRootB");
 
-	std::fs::write(RootA.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+	std::fs::write(RootA.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.unwrap();
 
-	std::fs::write(RootB.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+	std::fs::write(RootB.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.unwrap();
 
 	let A = RootA.join("a.json");
 
@@ -3613,10 +3724,11 @@ fn CollectAfterWriteRebindsAcrossWorkspaceRoots() {
 
 	Scan::Cache::Bind(&RootA);
 
-	let First_A = Scan::File::Parsed::<String>("scan-test-collect-root", &A, |Text| {
-		Text.to_string()
-	})
-	.expect("a");
+	let First_A =
+		Scan::File::Parsed::<String>("scan-test-collect-root", &A, |Text| {
+			Text.to_string()
+		})
+		.expect("a");
 
 	assert_eq!(&*First_A, "alpha");
 
@@ -3624,10 +3736,11 @@ fn CollectAfterWriteRebindsAcrossWorkspaceRoots() {
 
 	Scan::Cache::Bind(&RootB);
 
-	let First_B = Scan::File::Parsed::<String>("scan-test-collect-root", &B, |Text| {
-		Text.to_string()
-	})
-	.expect("b");
+	let First_B =
+		Scan::File::Parsed::<String>("scan-test-collect-root", &B, |Text| {
+			Text.to_string()
+		})
+		.expect("b");
 
 	assert_eq!(&*First_B, "beta");
 
@@ -3645,10 +3758,11 @@ fn CollectAfterWriteRebindsAcrossWorkspaceRoots() {
 
 	Scan::Cache::Clear();
 
-	let Hit_A = Scan::File::Parsed::<String>("scan-test-collect-root", &A, |_| {
-		panic!("root A persistent row must be reused")
-	})
-	.expect("hit a");
+	let Hit_A =
+		Scan::File::Parsed::<String>("scan-test-collect-root", &A, |_| {
+			panic!("root A persistent row must be reused")
+		})
+		.expect("hit a");
 
 	assert_eq!(&*Hit_A, "alpha");
 
@@ -3656,10 +3770,11 @@ fn CollectAfterWriteRebindsAcrossWorkspaceRoots() {
 
 	Scan::Cache::Clear();
 
-	let Hit_B = Scan::File::Parsed::<String>("scan-test-collect-root", &B, |_| {
-		panic!("root B persistent row must be reused")
-	})
-	.expect("hit b");
+	let Hit_B =
+		Scan::File::Parsed::<String>("scan-test-collect-root", &B, |_| {
+			panic!("root B persistent row must be reused")
+		})
+		.expect("hit b");
 
 	assert_eq!(&*Hit_B, "beta");
 
@@ -3688,15 +3803,17 @@ fn CollectUnboundCountsProcessPrunedAndLeavesGcKeptUnchanged() {
 
 	std::fs::write(&B, "two").unwrap();
 
-	let _ = Scan::File::Parsed::<String>("scan-test-unbound-metrics", &A, |Text| {
-		Text.to_string()
-	})
-	.expect("parsed a");
+	let _ =
+		Scan::File::Parsed::<String>("scan-test-unbound-metrics", &A, |Text| {
+			Text.to_string()
+		})
+		.expect("parsed a");
 
-	let _ = Scan::File::Parsed::<String>("scan-test-unbound-metrics", &B, |Text| {
-		Text.to_string()
-	})
-	.expect("parsed b");
+	let _ =
+		Scan::File::Parsed::<String>("scan-test-unbound-metrics", &B, |Text| {
+			Text.to_string()
+		})
+		.expect("parsed b");
 
 	let _ = Scan::Tree::Directory(&Dir).expect("directory");
 
@@ -3736,7 +3853,8 @@ fn CollectClassifiesMismatchedPathProducerRecords() {
 
 	let Root = crate::Support::Root::Fn("HostedScanPathProducerMismatch");
 
-	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.unwrap();
 
 	Scan::Cache::Bind(&Root);
 
@@ -3806,7 +3924,8 @@ fn CollectCountsExpiredManagerEntriesInGcMetrics() {
 
 	let Root = crate::Support::Root::Fn("HostedScanExpiredManager");
 
-	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.unwrap();
 
 	Scan::Cache::Bind(&Root);
 
@@ -3814,26 +3933,30 @@ fn CollectCountsExpiredManagerEntriesInGcMetrics() {
 
 	std::fs::write(&File, "alpha").unwrap();
 
-	let _ = Scan::File::Parsed::<String>("scan-test-expired-manager", &File, |Text| {
-		Text.to_string()
-	})
+	let _ = Scan::File::Parsed::<String>(
+		"scan-test-expired-manager",
+		&File,
+		|Text| Text.to_string(),
+	)
 	.expect("parsed");
 
 	let Cache_Root = Scan::Cache::Bound_Root().expect("root");
 
-	let Entries:Vec<std::path::PathBuf> = Hosted::Walk::FilesAny::Fn(&Cache_Root, &[])
-		.into_iter()
-		.filter(|Path| {
-			Path.extension().and_then(|Each| Each.to_str()) == Some("entry")
-		})
-		.collect();
+	let Entries: Vec<std::path::PathBuf> =
+		Hosted::Walk::FilesAny::Fn(&Cache_Root, &[])
+			.into_iter()
+			.filter(|Path| {
+				Path.extension().and_then(|Each| Each.to_str()) == Some("entry")
+			})
+			.collect();
 
 	let mut Aged = 0usize;
 
 	for Path in &Entries {
 		let Text = std::fs::read_to_string(Path).unwrap();
 
-		let Ok(mut Envelope) = serde_json::from_str::<serde_json::Value>(&Text) else {
+		let Ok(mut Envelope) = serde_json::from_str::<serde_json::Value>(&Text)
+		else {
 			continue;
 		};
 
@@ -3845,7 +3968,8 @@ fn CollectCountsExpiredManagerEntriesInGcMetrics() {
 
 		Envelope["Updated"] = serde_json::json!(0);
 
-		std::fs::write(Path, serde_json::to_string(&Envelope).unwrap()).unwrap();
+		std::fs::write(Path, serde_json::to_string(&Envelope).unwrap())
+			.unwrap();
 
 		Aged += 1;
 	}
@@ -3880,9 +4004,11 @@ fn CollectCountsExpiredManagerEntriesInGcMetrics() {
 
 	Scan::Cache::Clear();
 
-	let Recomputed = Scan::File::Parsed::<String>("scan-test-expired-manager", &File, |_| {
-		String::from("expired-recomputed")
-	})
+	let Recomputed = Scan::File::Parsed::<String>(
+		"scan-test-expired-manager",
+		&File,
+		|_| String::from("expired-recomputed"),
+	)
 	.expect("recomputed");
 
 	assert_eq!(&*Recomputed, "expired-recomputed");
@@ -3926,7 +4052,9 @@ fn DirectoryIgnoresChangesInsideSkippedDirectories() {
 
 	assert_eq!(Third, First);
 
-	assert!(Scan::Metrics::Snapshot().Directory_Hits > Before_After.Directory_Hits);
+	assert!(
+		Scan::Metrics::Snapshot().Directory_Hits > Before_After.Directory_Hits
+	);
 
 	assert_eq!(Scan::Tree::Manifest(&Dir).expect("manifest"), Manifest);
 
@@ -3939,7 +4067,8 @@ fn CollectKeepsValidEnvelopeWrongPayloadUntilRead() {
 
 	let Root = crate::Support::Root::Fn("HostedScanPayloadCollectKept");
 
-	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n").unwrap();
+	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n")
+		.unwrap();
 
 	Scan::Cache::Bind(&Root);
 
@@ -3947,28 +4076,31 @@ fn CollectKeepsValidEnvelopeWrongPayloadUntilRead() {
 
 	std::fs::write(&File, "alpha").unwrap();
 
-	let First = Scan::File::Parsed::<String>("scan-test-payload-kept", &File, |Text| {
-		Text.to_string()
-	})
-	.expect("first");
+	let First =
+		Scan::File::Parsed::<String>("scan-test-payload-kept", &File, |Text| {
+			Text.to_string()
+		})
+		.expect("first");
 
 	assert_eq!(&*First, "alpha");
 
 	let Cache_Root = Scan::Cache::Bound_Root().expect("root");
 
-	let Entries:Vec<std::path::PathBuf> = Hosted::Walk::FilesAny::Fn(&Cache_Root, &[])
-		.into_iter()
-		.filter(|Path| {
-			Path.extension().and_then(|Each| Each.to_str()) == Some("entry")
-		})
-		.collect();
+	let Entries: Vec<std::path::PathBuf> =
+		Hosted::Walk::FilesAny::Fn(&Cache_Root, &[])
+			.into_iter()
+			.filter(|Path| {
+				Path.extension().and_then(|Each| Each.to_str()) == Some("entry")
+			})
+			.collect();
 
 	assert!(!Entries.is_empty());
 
 	for Path in &Entries {
 		let Text = std::fs::read_to_string(Path).unwrap();
 
-		let Ok(mut Envelope) = serde_json::from_str::<serde_json::Value>(&Text) else {
+		let Ok(mut Envelope) = serde_json::from_str::<serde_json::Value>(&Text)
+		else {
 			continue;
 		};
 
@@ -3980,7 +4112,8 @@ fn CollectKeepsValidEnvelopeWrongPayloadUntilRead() {
 
 		Envelope["Payload"] = serde_json::json!({"Unexpected":"wrong-payload"});
 
-		std::fs::write(Path, serde_json::to_string(&Envelope).unwrap()).unwrap();
+		std::fs::write(Path, serde_json::to_string(&Envelope).unwrap())
+			.unwrap();
 	}
 
 	Scan::Cache::Clear();
@@ -4011,10 +4144,11 @@ fn CollectKeepsValidEnvelopeWrongPayloadUntilRead() {
 
 	let Before_Read = Scan::Metrics::Snapshot();
 
-	let Healed = Scan::File::Parsed::<String>("scan-test-payload-kept", &File, |_| {
-		String::from("healed-after-collect")
-	})
-	.expect("healed");
+	let Healed =
+		Scan::File::Parsed::<String>("scan-test-payload-kept", &File, |_| {
+			String::from("healed-after-collect")
+		})
+		.expect("healed");
 
 	assert_eq!(&*Healed, "healed-after-collect");
 
@@ -4025,10 +4159,11 @@ fn CollectKeepsValidEnvelopeWrongPayloadUntilRead() {
 
 	Scan::Cache::Clear();
 
-	let Hit = Scan::File::Parsed::<String>("scan-test-payload-kept", &File, |_| {
-		panic!("healed record must be reused")
-	})
-	.expect("hit");
+	let Hit =
+		Scan::File::Parsed::<String>("scan-test-payload-kept", &File, |_| {
+			panic!("healed record must be reused")
+		})
+		.expect("hit");
 
 	assert_eq!(&*Hit, "healed-after-collect");
 
@@ -4057,7 +4192,10 @@ fn DirectoryWithOnlySkippedFilesDigestsEmptyBytes() {
 
 	assert_eq!(Bytes, 0);
 
-	assert_eq!(Scan::Tree::Manifest(&Root).expect("manifest"), Vec::<u8>::new());
+	assert_eq!(
+		Scan::Tree::Manifest(&Root).expect("manifest"),
+		Vec::<u8>::new()
+	);
 
 	assert_eq!(
 		Scan::Tree::Glob(&Root, "**/*").expect("glob"),
@@ -4076,7 +4214,7 @@ fn LargeFileDigestStreamsThroughBoundedChunks() {
 
 	let File = Root.join("large.bin");
 
-	let Bytes:Vec<u8> =
+	let Bytes: Vec<u8> =
 		(0..200_000usize).map(|Index| ((Index * 31) % 251) as u8).collect();
 
 	std::fs::write(&File, &Bytes).unwrap();
@@ -4121,13 +4259,11 @@ fn LargeTreeManifestMatchesCanonicalRowsAndStreamsBoundedFiles() {
 
 	std::fs::create_dir_all(Dir.join("Sub")).unwrap();
 
-	let First:Vec<u8> = (0..200_000usize)
-		.map(|Index| ((Index * 7) % 251) as u8)
-		.collect();
+	let First: Vec<u8> =
+		(0..200_000usize).map(|Index| ((Index * 7) % 251) as u8).collect();
 
-	let Second:Vec<u8> = (0..150_000usize)
-		.map(|Index| ((Index * 13) % 253) as u8)
-		.collect();
+	let Second: Vec<u8> =
+		(0..150_000usize).map(|Index| ((Index * 13) % 253) as u8).collect();
 
 	std::fs::write(Dir.join("A.bin"), &First).unwrap();
 
@@ -4171,9 +4307,8 @@ fn LargeFileDigestCacheInvalidatesAndStreamErrorIsReported() {
 
 	let File = Root.join("large-cache.bin");
 
-	let mut Bytes:Vec<u8> = (0..200_000usize)
-		.map(|Index| ((Index * 23) % 251) as u8)
-		.collect();
+	let mut Bytes: Vec<u8> =
+		(0..200_000usize).map(|Index| ((Index * 23) % 251) as u8).collect();
 
 	std::fs::write(&File, &Bytes).unwrap();
 

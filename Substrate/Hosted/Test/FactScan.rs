@@ -52,7 +52,7 @@ use TestSupport::Scratch;
 enum Payload {
 	Contribution(Vec<String>),
 
-	Symbols { Enums:Vec<(String, String)>, Consts:Vec<(String, String)> },
+	Symbols { Enums: Vec<(String, String)>, Consts: Vec<(String, String)> },
 }
 
 /// Spawns a short-lived child, waits for it to exit and returns its now-dead
@@ -174,7 +174,7 @@ fn Digest_JSON_And_Pairs_Match_Their_Material() {
 
 	assert_ne!(Digest::Pairs::Fn(&Table), Digest::Pairs::Fn(&Other));
 
-	let Many:Vec<String> =
+	let Many: Vec<String> =
 		(0..200).map(|Index| format!("value-{Index}")).collect();
 
 	assert_eq!(
@@ -206,15 +206,16 @@ fn Digest_JSON_And_Pairs_Match_Their_Material() {
 
 #[test]
 fn Record_Envelope_Roundtrips_And_Rejects_Foreign_Identity() {
-	let Record:Record::FactScanRecordRow<Payload> = Record::FactScanRecordRow::New(
-		"key-1",
-		"v1",
-		"vs/a.ts",
-		"content-sha",
-		"kinds-sha",
-		"enums-sha",
-		Payload::Contribution(vec![String::from("row")]),
-	);
+	let Record: Record::FactScanRecordRow<Payload> =
+		Record::FactScanRecordRow::New(
+			"key-1",
+			"v1",
+			"vs/a.ts",
+			"content-sha",
+			"kinds-sha",
+			"enums-sha",
+			Payload::Contribution(vec![String::from("row")]),
+		);
 
 	let Text = serde_json::to_string(&Record).expect("record serializes");
 
@@ -225,7 +226,7 @@ fn Record_Envelope_Roundtrips_And_Rejects_Foreign_Identity() {
 		 \"Data\":{\"Kind\":\"Contribution\",\"Value\":[\"row\"]}}"
 	));
 
-	let Decoded:Record::FactScanRecordRow<Payload> =
+	let Decoded: Record::FactScanRecordRow<Payload> =
 		serde_json::from_str(&Text).expect("record decodes");
 
 	assert!(Decoded.Matches(
@@ -293,15 +294,16 @@ fn Record_Envelope_Roundtrips_And_Rejects_Foreign_Identity() {
 		"other-enums"
 	));
 
-	let Rejected:Record::FactScanRecordRow<Payload> = Record::FactScanRecordRow::New(
-		"key-1",
-		"v1",
-		"vs/a.ts",
-		"content-sha",
-		"kinds-sha",
-		"enums-sha",
-		Payload::Contribution(vec![String::from("row")]),
-	);
+	let Rejected: Record::FactScanRecordRow<Payload> =
+		Record::FactScanRecordRow::New(
+			"key-1",
+			"v1",
+			"vs/a.ts",
+			"content-sha",
+			"kinds-sha",
+			"enums-sha",
+			Payload::Contribution(vec![String::from("row")]),
+		);
 
 	assert!(
 		Rejected
@@ -333,7 +335,7 @@ fn Record_Envelope_Roundtrips_And_Rejects_Foreign_Identity() {
 
 	Foreign["Schema"] = serde_json::json!("land.fact-cache/other");
 
-	let Foreign:Record::FactScanRecordRow<Payload> =
+	let Foreign: Record::FactScanRecordRow<Payload> =
 		serde_json::from_value(Foreign).expect("foreign schema still decodes");
 
 	assert!(!Foreign.Matches(
@@ -637,12 +639,12 @@ fn Parallel_Helpers_Preserve_Order_And_Clamp_Workers() {
 
 	assert!(Parallel::Threads(0) >= 1);
 
-	let Items:Vec<usize> = (0..257).collect();
+	let Items: Vec<usize> = (0..257).collect();
 
-	let Sequential:Vec<usize> =
+	let Sequential: Vec<usize> =
 		Parallel::Run(1, || Items.iter().map(|Each| Each * 3).collect());
 
-	let Many:Vec<usize> =
+	let Many: Vec<usize> =
 		Parallel::Run(4, || Items.iter().map(|Each| Each * 3).collect());
 
 	assert_eq!(Sequential, Many);
@@ -653,57 +655,57 @@ fn Parallel_Helpers_Preserve_Order_And_Clamp_Workers() {
 #[test]
 fn Stats_Render_The_Diagnostic_Line_And_Version_Is_Stamped() {
 	let Stats = Stats::FactScanStatsRow {
-		Files:2,
+		Files: 2,
 
-		Scanned:1,
+		Scanned: 1,
 
-		Skipped:1,
+		Skipped: 1,
 
-		Cached:1,
+		Cached: 1,
 
-		Parsed:1,
+		Parsed: 1,
 
-		Symbols_Cached:0,
+		Symbols_Cached: 0,
 
-		Symbols_Parsed:0,
+		Symbols_Parsed: 0,
 
-		Bytes_Read:10,
+		Bytes_Read: 10,
 
-		Bytes_Cached:5,
+		Bytes_Cached: 5,
 
-		Cache_Writes:1,
+		Cache_Writes: 1,
 
-		Cache_Errors:0,
+		Cache_Errors: 0,
 
-		Pruned:0,
+		Pruned: 0,
 
-		Garbage_Collected:2,
+		Garbage_Collected: 2,
 
-		Index_Hits:3,
+		Index_Hits: 3,
 
-		Index_Misses:1,
+		Index_Misses: 1,
 
-		Index_Updates:2,
+		Index_Updates: 2,
 
-		Manifest_Writes:1,
+		Manifest_Writes: 1,
 
-		Removed:1,
+		Removed: 1,
 
-		Renamed:1,
+		Renamed: 1,
 
-		Cache_Enabled:true,
+		Cache_Enabled: true,
 
-		Cache_Read_Only:false,
+		Cache_Read_Only: false,
 
-		Threads:2,
+		Threads: 2,
 
-		Read_Ms:1,
+		Read_Ms: 1,
 
-		Symbols_Ms:0,
+		Symbols_Ms: 0,
 
-		Collect_Ms:2,
+		Collect_Ms: 2,
 
-		Merge_Ms:0,
+		Merge_Ms: 0,
 	};
 
 	assert_eq!(
@@ -717,7 +719,8 @@ fn Stats_Render_The_Diagnostic_Line_And_Version_Is_Stamped() {
 		 garbage_collected=2"
 	);
 
-	let Read_Only = Stats::FactScanStatsRow { Cache_Read_Only:true, ..Stats.clone() };
+	let Read_Only =
+		Stats::FactScanStatsRow { Cache_Read_Only: true, ..Stats.clone() };
 
 	assert!(Read_Only.Line().contains("cache_read_only=on"));
 
@@ -759,7 +762,7 @@ fn Configuration_Resolve_Reads_Gate_And_Overrides() {
 		Threads_Env,
 	};
 
-	static Env:std::sync::Mutex<()> = std::sync::Mutex::new(());
+	static Env: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 	let _Guard = Env.lock().unwrap_or_else(|Each| Each.into_inner());
 
@@ -773,7 +776,7 @@ fn Configuration_Resolve_Reads_Gate_And_Overrides() {
 		"CARGO_TARGET_DIR",
 	];
 
-	let Saved:Vec<Option<std::ffi::OsString>> =
+	let Saved: Vec<Option<std::ffi::OsString>> =
 		Names.iter().map(|Name| std::env::var_os(Name)).collect();
 
 	for Name in Names {
@@ -800,7 +803,8 @@ fn Configuration_Resolve_Reads_Gate_And_Overrides() {
 
 	assert_eq!(Defaults.Threads, 0);
 
-	let Fallback_Struct = Hosted::FactScan::Configuration::FactScanConfigurationRow::default();
+	let Fallback_Struct =
+		Hosted::FactScan::Configuration::FactScanConfigurationRow::default();
 
 	assert_eq!(Fallback_Struct.Batch_Records, Default_Batch_Records);
 
@@ -883,13 +887,11 @@ fn FactSnapshot_Streams_Large_Table_And_Input_Files() {
 
 	let Dir = Scratch::Dir::Fn("hosted-factsnapshot", "stream");
 
-	let Table_Bytes:Vec<u8> = (0..(3 * 64 * 1024 + 123))
-		.map(|Index| (Index % 251) as u8)
-		.collect();
+	let Table_Bytes: Vec<u8> =
+		(0..(3 * 64 * 1024 + 123)).map(|Index| (Index % 251) as u8).collect();
 
-	let Input_Bytes:Vec<u8> = (0..(2 * 64 * 1024 + 17))
-		.map(|Index| (Index % 241) as u8)
-		.collect();
+	let Input_Bytes: Vec<u8> =
+		(0..(2 * 64 * 1024 + 17)).map(|Index| (Index % 241) as u8).collect();
 
 	let Table = Dir.join("table.json");
 
@@ -901,22 +903,16 @@ fn FactSnapshot_Streams_Large_Table_And_Input_Files() {
 
 	let mut Manifest = Manifest::New("Test", "1");
 
-	Manifest
-		.Add_Table_File("table.json", 1, &Table)
-		.expect("stream table");
+	Manifest.Add_Table_File("table.json", 1, &Table).expect("stream table");
 
-	Manifest
-		.Add_Input_File("input.bin", &Input)
-		.expect("stream input");
+	Manifest.Add_Input_File("input.bin", &Input).expect("stream input");
 
 	let Expected_Table = Hosted::Digest::Bytes::Fn(&Table_Bytes);
 
 	let Expected_Input = Hosted::Digest::Bytes::Fn(&Input_Bytes);
 
-	let Table_Row = Manifest
-		.Tables
-		.get(&String::from("table.json"))
-		.expect("table row");
+	let Table_Row =
+		Manifest.Tables.get(&String::from("table.json")).expect("table row");
 
 	assert_eq!(Table_Row.Rows, 1);
 
@@ -972,7 +968,8 @@ fn FactSnapshot_Parallel_Table_And_Input_Verification_Is_Ordered_And_Repeats() {
 	let Inputs = ["first.bin", "second.bin", "third.bin"];
 
 	for Name in Inputs {
-		std::fs::write(Root.join(Name), format!("input:{Name}")).expect("input");
+		std::fs::write(Root.join(Name), format!("input:{Name}"))
+			.expect("input");
 	}
 
 	let mut Manifest = Manifest::New("Test", "1");
@@ -984,9 +981,7 @@ fn FactSnapshot_Parallel_Table_And_Input_Verification_Is_Ordered_And_Repeats() {
 	}
 
 	for Name in Inputs {
-		Manifest
-			.Add_Input_File(Name, &Root.join(Name))
-			.expect("stream input");
+		Manifest.Add_Input_File(Name, &Root.join(Name)).expect("stream input");
 	}
 
 	let (Problems, Checked) = Manifest.Verify_Tables(&Dir);
@@ -1015,7 +1010,7 @@ fn FactSnapshot_Parallel_Table_And_Input_Verification_Is_Ordered_And_Repeats() {
 
 	assert_eq!(Sequential.1, Tables.len());
 
-	let Codes:Vec<&str> =
+	let Codes: Vec<&str> =
 		Sequential.0.iter().map(|Each| Each.Code.as_str()).collect();
 
 	assert_eq!(Codes, vec!["table-digest", "table-missing"]);
@@ -1027,7 +1022,7 @@ fn FactSnapshot_Parallel_Table_And_Input_Verification_Is_Ordered_And_Repeats() {
 		Sequential.0
 	);
 
-	let Input_Codes:Vec<&str> =
+	let Input_Codes: Vec<&str> =
 		Input_Problems.iter().map(|Each| Each.Code.as_str()).collect();
 
 	assert_eq!(Input_Codes, vec!["input-digest", "input-missing"]);
@@ -1039,7 +1034,7 @@ fn FactSnapshot_Parallel_Table_And_Input_Verification_Is_Ordered_And_Repeats() {
 		Input_Problems
 	);
 
-	let Handles:Vec<_> = (0..4)
+	let Handles: Vec<_> = (0..4)
 		.map(|_| {
 			let Manifest = Manifest.clone();
 

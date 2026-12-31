@@ -4,13 +4,14 @@
 //!
 //! - Declares the leaves: `Read`, `ReadOptional`, `Bytes`, `Write`,
 //!   `WriteChanged`, `WriteChangedBytes`, `WriteAtomic`, `WriteAtomicBytes`,
-//!   `WriteAtomicStream`, `Ensure`, `Clear`, `Copy`, `CopyChanged`, `Canonical`,
-//!   `ResolveMarked`, `Same` and `Workspace_Root` (`Fn`). `WriteAtomic`
-//!   delegates to `WriteAtomicBytes`, which delegates to `WriteAtomicStream`;
-//!   `WriteAtomicStream` owns the sibling temporary, streaming copy, permission
-//!   preservation and atomic replace. `WriteChanged`/`WriteChangedBytes` write
-//!   atomically only when the bytes differ; `CopyChanged` streams one file over
-//!   another only when their bytes differ.
+//!   `WriteAtomicStream`, `Ensure`, `Clear`, `Copy`, `CopyChanged`,
+//!   `Canonical`, `ResolveMarked`, `Same` and `Workspace_Root` (`Fn`).
+//!   `WriteAtomic` delegates to `WriteAtomicBytes`, which delegates to
+//!   `WriteAtomicStream`; `WriteAtomicStream` owns the sibling temporary,
+//!   streaming copy, permission preservation and atomic replace.
+//!   `WriteChanged`/`WriteChangedBytes` write atomically only when the bytes
+//!   differ; `CopyChanged` streams one file over another only when their bytes
+//!   differ.
 //! - `Port` owns the one typed file-operation contract (`Request`, `Response`,
 //!   `Error`, `Kind`, `Metadata`, `Entry`) with the `Local`, `Virtual` and
 //!   `Remote` adapters, the asynchronous execution facet (`Async`) and the

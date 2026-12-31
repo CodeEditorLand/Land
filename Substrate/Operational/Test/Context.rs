@@ -2,9 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Type::Anonymous::Fn()` MUST clear every descriptive field and set
-//!   `Seed` to zero; `Current::Fn()` outside any `With` MUST return
-//!   `Anonymous`.
+//! - `Type::Anonymous::Fn()` MUST clear every descriptive field and set `Seed`
+//!   to zero; `Current::Fn()` outside any `With` MUST return `Anonymous`.
 //! - `With::Fn(<Context>, <Work>)` MUST make `<Context>` current for `<Work>`,
 //!   return `<Work>`'s result unchanged and restore the previous context
 //!   afterwards, including when `<Work>` panics.

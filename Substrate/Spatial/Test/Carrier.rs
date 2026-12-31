@@ -8,7 +8,8 @@ fn Cell_Row_Round_Trips_Key() {
 
 	assert_eq!(Row.Body.Key.len(), 16);
 
-	let Parsed = Spatial::Carrier::Cell_From_Key(&Row.Body.Key).expect("cell key parses");
+	let Parsed = Spatial::Carrier::Cell_From_Key(&Row.Body.Key)
+		.expect("cell key parses");
 
 	assert_eq!(Parsed.Body.ID, 1);
 }

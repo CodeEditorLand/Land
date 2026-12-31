@@ -54,49 +54,49 @@ use Hosted::{
 };
 
 /// Shorthand for millisecond durations.
-fn Ms(Value:u64) -> Duration { Duration::from_millis(Value) }
+fn Ms(Value: u64) -> Duration { Duration::from_millis(Value) }
 
 #[test]
 fn Retries_Transient_Failure_With_Bounded_Backoff() {
 	let Policy = Policy {
-		Class:OperationClass::Activation,
+		Class: OperationClass::Activation,
 
-		TotalBudget:Ms(1_000),
+		TotalBudget: Ms(1_000),
 
-		AttemptTimeout:Ms(100),
+		AttemptTimeout: Ms(100),
 
-		MaxAttempts:3,
+		MaxAttempts: 3,
 
-		BackoffBase:Ms(10),
+		BackoffBase: Ms(10),
 
-		BackoffMaximum:Ms(20),
+		BackoffMaximum: Ms(20),
 	};
 
 	let mut Ledger = Governor::New(Policy, 0, None);
 
 	assert_eq!(
 		Ledger.Next(None, 0),
-		Decision::Run { Attempt:1, Timeout:Ms(100) }
+		Decision::Run { Attempt: 1, Timeout: Ms(100) }
 	);
 
 	assert_eq!(
 		Ledger.Next(Some(AttemptOutcome::Failed), 0),
-		Decision::Wait { Delay:Ms(10) }
+		Decision::Wait { Delay: Ms(10) }
 	);
 
 	assert_eq!(
 		Ledger.Next(None, 10),
-		Decision::Run { Attempt:2, Timeout:Ms(100) }
+		Decision::Run { Attempt: 2, Timeout: Ms(100) }
 	);
 
 	assert_eq!(
 		Ledger.Next(Some(AttemptOutcome::Failed), 10),
-		Decision::Wait { Delay:Ms(20) }
+		Decision::Wait { Delay: Ms(20) }
 	);
 
 	assert_eq!(
 		Ledger.Next(None, 30),
-		Decision::Run { Attempt:3, Timeout:Ms(100) }
+		Decision::Run { Attempt: 3, Timeout: Ms(100) }
 	);
 
 	match Ledger.Next(Some(AttemptOutcome::Completed), 30) {
@@ -127,44 +127,44 @@ fn Retries_Transient_Failure_With_Bounded_Backoff() {
 #[test]
 fn Budget_Exhaustion_Bounds_Hanging_Attempts() {
 	let Policy = Policy {
-		Class:OperationClass::Background,
+		Class: OperationClass::Background,
 
-		TotalBudget:Ms(100),
+		TotalBudget: Ms(100),
 
-		AttemptTimeout:Ms(30),
+		AttemptTimeout: Ms(30),
 
-		MaxAttempts:4,
+		MaxAttempts: 4,
 
-		BackoffBase:Ms(10),
+		BackoffBase: Ms(10),
 
-		BackoffMaximum:Ms(10),
+		BackoffMaximum: Ms(10),
 	};
 
 	let mut Ledger = Governor::New(Policy, 0, None);
 
 	assert_eq!(
 		Ledger.Next(None, 0),
-		Decision::Run { Attempt:1, Timeout:Ms(30) }
+		Decision::Run { Attempt: 1, Timeout: Ms(30) }
 	);
 
 	assert_eq!(
 		Ledger.Next(Some(AttemptOutcome::TimedOut), 30),
-		Decision::Wait { Delay:Ms(10) }
+		Decision::Wait { Delay: Ms(10) }
 	);
 
 	assert_eq!(
 		Ledger.Next(None, 40),
-		Decision::Run { Attempt:2, Timeout:Ms(30) }
+		Decision::Run { Attempt: 2, Timeout: Ms(30) }
 	);
 
 	assert_eq!(
 		Ledger.Next(Some(AttemptOutcome::TimedOut), 70),
-		Decision::Wait { Delay:Ms(10) }
+		Decision::Wait { Delay: Ms(10) }
 	);
 
 	assert_eq!(
 		Ledger.Next(None, 80),
-		Decision::Run { Attempt:3, Timeout:Ms(20) }
+		Decision::Run { Attempt: 3, Timeout: Ms(20) }
 	);
 
 	match Ledger.Next(Some(AttemptOutcome::TimedOut), 100) {
@@ -191,38 +191,38 @@ fn Budget_Exhaustion_Bounds_Hanging_Attempts() {
 #[test]
 fn Nested_Retry_Clamped_To_One_Attempt_And_Parent_Deadline() {
 	let OuterPolicy = Policy {
-		Class:OperationClass::Activation,
+		Class: OperationClass::Activation,
 
-		TotalBudget:Ms(500),
+		TotalBudget: Ms(500),
 
-		AttemptTimeout:Ms(200),
+		AttemptTimeout: Ms(200),
 
-		MaxAttempts:2,
+		MaxAttempts: 2,
 
-		BackoffBase:Ms(10),
+		BackoffBase: Ms(10),
 
-		BackoffMaximum:Ms(10),
+		BackoffMaximum: Ms(10),
 	};
 
 	let InnerPolicy = Policy {
-		Class:OperationClass::Background,
+		Class: OperationClass::Background,
 
-		TotalBudget:Ms(1_000),
+		TotalBudget: Ms(1_000),
 
-		AttemptTimeout:Ms(100),
+		AttemptTimeout: Ms(100),
 
-		MaxAttempts:4,
+		MaxAttempts: 4,
 
-		BackoffBase:Ms(100),
+		BackoffBase: Ms(100),
 
-		BackoffMaximum:Ms(2_000),
+		BackoffMaximum: Ms(2_000),
 	};
 
 	let mut Outer = Governor::New(OuterPolicy, 0, None);
 
 	assert_eq!(
 		Outer.Next(None, 0),
-		Decision::Run { Attempt:1, Timeout:Ms(200) }
+		Decision::Run { Attempt: 1, Timeout: Ms(200) }
 	);
 
 	let mut InnerAttempts = 0;
@@ -296,7 +296,7 @@ fn Nested_Retry_Clamped_To_One_Attempt_And_Parent_Deadline() {
 		if OuterAttempt == 1 {
 			assert_eq!(
 				Outer.Next(None, OuterNow + 10),
-				Decision::Run { Attempt:2, Timeout:Ms(200) }
+				Decision::Run { Attempt: 2, Timeout: Ms(200) }
 			);
 		}
 	}
@@ -307,7 +307,7 @@ fn Nested_Retry_Clamped_To_One_Attempt_And_Parent_Deadline() {
 
 	assert_eq!(
 		NearDeadline.Next(None, 490),
-		Decision::Run { Attempt:1, Timeout:Ms(10) }
+		Decision::Run { Attempt: 1, Timeout: Ms(10) }
 	);
 
 	match NearDeadline.Next(Some(AttemptOutcome::TimedOut), 500) {
@@ -368,17 +368,17 @@ fn Cancellation_Stops_Attempts_And_Waits() {
 	}
 
 	let WaitPolicy = Policy {
-		Class:OperationClass::Activation,
+		Class: OperationClass::Activation,
 
-		TotalBudget:Ms(1_000),
+		TotalBudget: Ms(1_000),
 
-		AttemptTimeout:Ms(100),
+		AttemptTimeout: Ms(100),
 
-		MaxAttempts:3,
+		MaxAttempts: 3,
 
-		BackoffBase:Ms(100),
+		BackoffBase: Ms(100),
 
-		BackoffMaximum:Ms(100),
+		BackoffMaximum: Ms(100),
 	};
 
 	let mut Waiting = Governor::New(WaitPolicy, 0, None);
@@ -387,7 +387,7 @@ fn Cancellation_Stops_Attempts_And_Waits() {
 
 	assert_eq!(
 		Waiting.Next(Some(AttemptOutcome::Failed), 0),
-		Decision::Wait { Delay:Ms(100) }
+		Decision::Wait { Delay: Ms(100) }
 	);
 
 	Waiting.Cancel();
@@ -451,11 +451,11 @@ fn Resolve_Classes_Have_Bounded_Defaults_And_Narrow_Clamps() {
 	assert_eq!(
 		Activation.Narrow(Some(Ms(500)), Some(Ms(250)), Some(2)),
 		Policy {
-			TotalBudget:Ms(500),
+			TotalBudget: Ms(500),
 
-			AttemptTimeout:Ms(250),
+			AttemptTimeout: Ms(250),
 
-			MaxAttempts:2,
+			MaxAttempts: 2,
 
 			..Activation
 		}
@@ -629,7 +629,7 @@ fn Retry_Policy_Clamps_Defaults_Backoff_And_Best_Effort() {
 fn Authored_Operation_Classes_Back_Class_Ceilings() {
 	assert_eq!(Operation_Classes.len(), 23);
 
-	let mut Classes:Vec<&str> =
+	let mut Classes: Vec<&str> =
 		Operation_Classes.iter().map(|Each| Each.Class).collect();
 
 	Classes.sort_unstable();
@@ -684,7 +684,7 @@ fn Authored_Operation_Classes_Back_Class_Ceilings() {
 		);
 	}
 
-	let Timeout = |Class:&str| {
+	let Timeout = |Class: &str| {
 		Operation_Classes
 			.iter()
 			.find(|Each| Each.Class == Class)
@@ -692,7 +692,7 @@ fn Authored_Operation_Classes_Back_Class_Ceilings() {
 			.Timeout_Milliseconds
 	};
 
-	let Retry = |Class:&str| {
+	let Retry = |Class: &str| {
 		Operation_Classes
 			.iter()
 			.find(|Each| Each.Class == Class)
@@ -793,24 +793,24 @@ fn Manual_Clock_Drives_Governor_Deadline_And_Wall_Jump_Does_Not_Extend_It() {
 	let Clock = Manual_Clock::New(1_700_000_000_000);
 
 	let Policy = Policy {
-		Class:OperationClass::Activation,
+		Class: OperationClass::Activation,
 
-		TotalBudget:Ms(100),
+		TotalBudget: Ms(100),
 
-		AttemptTimeout:Ms(60),
+		AttemptTimeout: Ms(60),
 
-		MaxAttempts:3,
+		MaxAttempts: 3,
 
-		BackoffBase:Ms(10),
+		BackoffBase: Ms(10),
 
-		BackoffMaximum:Ms(10),
+		BackoffMaximum: Ms(10),
 	};
 
 	let mut Ledger = Governor::New(Policy, Clock.Uptime_Millis(), None);
 
 	assert_eq!(
 		Ledger.Next(None, Clock.Uptime_Millis()),
-		Decision::Run { Attempt:1, Timeout:Ms(60) }
+		Decision::Run { Attempt: 1, Timeout: Ms(60) }
 	);
 
 	Clock.Advance_Millis(40);
@@ -826,14 +826,14 @@ fn Manual_Clock_Drives_Governor_Deadline_And_Wall_Jump_Does_Not_Extend_It() {
 
 	assert_eq!(
 		Ledger.Next(Some(AttemptOutcome::TimedOut), Clock.Uptime_Millis()),
-		Decision::Wait { Delay:Ms(10) }
+		Decision::Wait { Delay: Ms(10) }
 	);
 
 	Clock.Advance_Millis(10);
 
 	assert_eq!(
 		Ledger.Next(None, Clock.Uptime_Millis()),
-		Decision::Run { Attempt:2, Timeout:Ms(50) }
+		Decision::Run { Attempt: 2, Timeout: Ms(50) }
 	);
 
 	Clock.Advance_Millis(50);
@@ -881,7 +881,7 @@ mod Recovery {
 		},
 	};
 
-	fn Ms(Value:u64) -> Duration { Duration::from_millis(Value) }
+	fn Ms(Value: u64) -> Duration { Duration::from_millis(Value) }
 
 	#[test]
 	fn One_Policy_Per_Class_And_All_Actions_Represented() {
@@ -1088,21 +1088,21 @@ mod Recovery {
 
 		assert_eq!(Recovery_Outcome::Label(OutcomeKind::Failed), "error");
 
-		let Queued:BestEffort_Outcome<()> = BestEffort_Outcome::queued(());
+		let Queued: BestEffort_Outcome<()> = BestEffort_Outcome::queued(());
 
-		let Delivered:BestEffort_Outcome<()> =
+		let Delivered: BestEffort_Outcome<()> =
 			BestEffort_Outcome::delivered(());
 
-		let Degraded:BestEffort_Outcome<()> =
+		let Degraded: BestEffort_Outcome<()> =
 			BestEffort_Outcome::degraded((), "fallback route");
 
-		let Dropped:BestEffort_Outcome<()> =
+		let Dropped: BestEffort_Outcome<()> =
 			BestEffort_Outcome::dropped("lane full");
 
-		let Skipped:BestEffort_Outcome<()> =
+		let Skipped: BestEffort_Outcome<()> =
 			BestEffort_Outcome::skipped("disabled");
 
-		let Failed:BestEffort_Outcome<()> =
+		let Failed: BestEffort_Outcome<()> =
 			BestEffort_Outcome::failed("boom", 2);
 
 		assert!(Recovery_Outcome::Describe(&Queued).is_none());

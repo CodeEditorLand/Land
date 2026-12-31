@@ -44,11 +44,11 @@
 /// Returns `Err` when the inventory declares no lockfile or the lockfile
 /// cannot be read.
 pub fn Fn(
-	Schema:Schema::IdentitySchema,
+	Schema: Schema::IdentitySchema,
 
-	Profile:Profile::IdentityProfile,
+	Profile: Profile::IdentityProfile,
 
-	Inventory:&Inventory::IdentityInventory,
+	Inventory: &Inventory::IdentityInventory,
 ) -> super::Error::Result::ErrorResultType<Coverage::IdentityCoverageEnum> {
 	let At = match &Inventory.Lock {
 		Some(Each) => std::path::PathBuf::from(Each),
@@ -91,33 +91,40 @@ pub fn Fn(
 		})
 		.unwrap_or_else(|| Text.clone());
 
-	let Name =
-		Domain::Name::Fn(Domain::Question::DomainQuestion::Dependency, &Schema, Profile);
+	let Name = Domain::Name::Fn(
+		Domain::Question::DomainQuestion::Dependency,
+		&Schema,
+		Profile,
+	);
 
-	Ok(Coverage::IdentityCoverageEnum::Complete(Seal::Fn(Profile, &Name, Closure.as_str())))
+	Ok(Coverage::IdentityCoverageEnum::Complete(Seal::Fn(
+		Profile,
+		&Name,
+		Closure.as_str(),
+	)))
 }
 
 /// One `[[package]]` row of the lockfile.
 struct Lock_Package {
-	Name:String,
+	Name: String,
 
-	Version:String,
+	Version: String,
 
-	Source:String,
+	Source: String,
 
-	Checksum:String,
+	Checksum: String,
 
-	Dependencies:Vec<String>,
+	Dependencies: Vec<String>,
 }
 
 /// The package name from `<Package>/Cargo.toml` (`[package].name`).
-fn Package_Name(Package:&str) -> Option<String> {
+fn Package_Name(Package: &str) -> Option<String> {
 	let Text = std::fs::read_to_string(
 		std::path::Path::new(Package).join("Cargo.toml"),
 	)
 	.ok()?;
 
-	let Value:toml::Value = toml::from_str(&Text).ok()?;
+	let Value: toml::Value = toml::from_str(&Text).ok()?;
 
 	Some(Value.get("package")?.get("name")?.as_str()?.to_string())
 }
@@ -125,8 +132,8 @@ fn Package_Name(Package:&str) -> Option<String> {
 /// Parse the lockfile's `[[package]]` rows; `None` when the lockfile is not
 /// valid TOML or its package table is malformed. A lockfile with no package
 /// rows yields an empty list.
-fn Lock_Packages(Text:&str) -> Option<Vec<Lock_Package>> {
-	let Value:toml::Value = toml::from_str(Text).ok()?;
+fn Lock_Packages(Text: &str) -> Option<Vec<Lock_Package>> {
+	let Value: toml::Value = toml::from_str(Text).ok()?;
 
 	let Packages = match Value.get("package") {
 		Some(toml::Value::Array(Each)) => Each,
@@ -136,7 +143,7 @@ fn Lock_Packages(Text:&str) -> Option<Vec<Lock_Package>> {
 		Some(_) => return None,
 	};
 
-	let mut Out:Vec<Lock_Package> = Vec::with_capacity(Packages.len());
+	let mut Out: Vec<Lock_Package> = Vec::with_capacity(Packages.len());
 
 	for Each in Packages {
 		let Table = Each.as_table()?;
@@ -157,11 +164,12 @@ fn Lock_Packages(Text:&str) -> Option<Vec<Lock_Package>> {
 			.unwrap_or("")
 			.to_string();
 
-		let Dependencies:Vec<String> = match Table.get("dependencies") {
-			Some(toml::Value::Array(List)) => List
-				.iter()
-				.filter_map(|Each| Each.as_str().map(str::to_string))
-				.collect(),
+		let Dependencies: Vec<String> = match Table.get("dependencies") {
+			Some(toml::Value::Array(List)) => {
+				List.iter()
+					.filter_map(|Each| Each.as_str().map(str::to_string))
+					.collect()
+			},
 
 			None => Vec::new(),
 
@@ -183,8 +191,11 @@ fn Lock_Packages(Text:&str) -> Option<Vec<Lock_Package>> {
 /// The canonical sorted closure rows of `Root_Name`'s resolved dependencies, or
 /// `None` when the root package cannot be resolved unambiguously (the caller
 /// then falls back to the whole lockfile text).
-fn Closure_Rows(Packages:&[Lock_Package], Root_Name:&str) -> Option<Vec<String>> {
-	let mut Roots:Vec<usize> = Packages
+fn Closure_Rows(
+	Packages: &[Lock_Package],
+	Root_Name: &str,
+) -> Option<Vec<String>> {
+	let mut Roots: Vec<usize> = Packages
 		.iter()
 		.enumerate()
 		.filter(|(_, Each)| Each.Name == Root_Name && Each.Source.is_empty())
@@ -208,10 +219,10 @@ fn Closure_Rows(Packages:&[Lock_Package], Root_Name:&str) -> Option<Vec<String>>
 		};
 	}
 
-	let mut Visited:bbtree::unsync::BBTreeSet<usize> =
+	let mut Visited: bbtree::unsync::BBTreeSet<usize> =
 		bbtree::unsync::BBTreeSet::new();
 
-	let mut Pending:Vec<usize> = Roots.clone();
+	let mut Pending: Vec<usize> = Roots.clone();
 
 	while let Some(Index) = Pending.pop() {
 		if !Visited.insert(Index) {
@@ -225,7 +236,7 @@ fn Closure_Rows(Packages:&[Lock_Package], Root_Name:&str) -> Option<Vec<String>>
 		}
 	}
 
-	let mut Rows:Vec<String> = Visited
+	let mut Rows: Vec<String> = Visited
 		.into_iter()
 		.filter(|Index| !Roots.contains(Index))
 		.map(|Index| {
@@ -247,16 +258,16 @@ fn Closure_Rows(Packages:&[Lock_Package], Root_Name:&str) -> Option<Vec<String>>
 
 /// Resolve one lockfile dependency string (`name`, `name version` or
 /// `name version (source)`) to matching package indices.
-fn Resolve(Packages:&[Lock_Package], Dependency:&str) -> Vec<usize> {
-	let Tokens:Vec<&str> = Dependency.split_whitespace().collect();
+fn Resolve(Packages: &[Lock_Package], Dependency: &str) -> Vec<usize> {
+	let Tokens: Vec<&str> = Dependency.split_whitespace().collect();
 
 	let Some(Name) = Tokens.first().copied() else {
 		return Vec::new();
 	};
 
-	let mut Version:Option<&str> = None;
+	let mut Version: Option<&str> = None;
 
-	let mut Source:Option<&str> = None;
+	let mut Source: Option<&str> = None;
 
 	for Token in &Tokens[1..] {
 		if let Some(Inner) = Token.strip_prefix('(') {

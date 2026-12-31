@@ -67,39 +67,39 @@ pub use Bounded::byte_bounded;
 /// A cloneable bounded typed port with an item bound and a byte budget.
 pub struct BytePort<T> {
 	/// The underlying bounded sender.
-	sender:mpsc::Sender<T>,
+	sender: mpsc::Sender<T>,
 
 	/// Remaining byte budget shared with the receiver and every clone.
-	bytes:Arc<Semaphore>,
+	bytes: Arc<Semaphore>,
 
 	/// Per-value byte cost, shared with the receiver so releases match.
-	cost:Arc<dyn Fn(&T) -> usize + ::std::marker::Send + Sync + 'static>,
+	cost: Arc<dyn Fn(&T) -> usize + ::std::marker::Send + Sync + 'static>,
 
 	/// Shared port-level closed mark.
-	closed:Arc<AtomicBool>,
+	closed: Arc<AtomicBool>,
 
 	/// Fixed byte budget chosen when the port was built.
-	max_bytes:usize,
+	max_bytes: usize,
 }
 
 impl<T> Clone for BytePort<T> {
 	fn clone(&self) -> Self {
 		Self {
-			sender:self.sender.clone(),
+			sender: self.sender.clone(),
 
-			bytes:self.bytes.clone(),
+			bytes: self.bytes.clone(),
 
-			cost:self.cost.clone(),
+			cost: self.cost.clone(),
 
-			closed:self.closed.clone(),
+			closed: self.closed.clone(),
 
-			max_bytes:self.max_bytes,
+			max_bytes: self.max_bytes,
 		}
 	}
 }
 
 impl<T> std::fmt::Debug for BytePort<T> {
-	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		formatter
 			.debug_struct("BytePort")
 			.field("capacity", &self.capacity())
@@ -114,17 +114,17 @@ impl<T> std::fmt::Debug for BytePort<T> {
 /// The receiving half of a byte-budgeted port; releases bytes as it receives.
 pub struct BytePortReceiver<T> {
 	/// The underlying bounded receiver.
-	receiver:mpsc::Receiver<T>,
+	receiver: mpsc::Receiver<T>,
 
 	/// Byte budget shared with the port so received values release their cost.
-	bytes:Arc<Semaphore>,
+	bytes: Arc<Semaphore>,
 
 	/// Per-value byte cost, matching the port's closure.
-	cost:Arc<dyn Fn(&T) -> usize + ::std::marker::Send + Sync + 'static>,
+	cost: Arc<dyn Fn(&T) -> usize + ::std::marker::Send + Sync + 'static>,
 }
 
 impl<T> std::fmt::Debug for BytePortReceiver<T> {
-	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		formatter
 			.debug_struct("BytePortReceiver")
 			.field("len", &self.len())
@@ -160,7 +160,7 @@ impl<T> ByteSendError<T> {
 }
 
 impl<T> std::fmt::Debug for ByteSendError<T> {
-	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		match self {
 			Self::Closed(_) => formatter.write_str("ByteSendError::Closed"),
 
@@ -202,7 +202,7 @@ impl<T> ByteTrySendError<T> {
 }
 
 impl<T> std::fmt::Debug for ByteTrySendError<T> {
-	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		match self {
 			Self::Full(_) => formatter.write_str("ByteTrySendError::Full"),
 

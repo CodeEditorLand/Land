@@ -8,8 +8,8 @@
 //!   `Lookup::Has::Fn`, MUST resolve through `Lookup::Resolve::Fn` to the
 //!   Division and Operation that built it, and MUST rebuild identically through
 //!   `Lookup::Address::Fn`.
-//! - `Lookup::Resolve::Fn` MUST refuse malformed and unknown addresses
-//!   (absence law: no silent fallback).
+//! - `Lookup::Resolve::Fn` MUST refuse malformed and unknown addresses (absence
+//!   law: no silent fallback).
 //!
 //! ## Limits
 //!

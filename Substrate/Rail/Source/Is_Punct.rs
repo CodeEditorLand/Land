@@ -10,7 +10,7 @@
 //! - Punctuation tokens only.
 
 /// Whether a token is the given punctuation character.
-pub(crate) fn Fn(Token:&TokenTree, Character:char) -> bool {
+pub(crate) fn Fn(Token: &TokenTree, Character: char) -> bool {
 	matches!(Token, TokenTree::Punct(Punctuation) if Punctuation.as_char() == Character)
 }
 

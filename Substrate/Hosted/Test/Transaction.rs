@@ -29,17 +29,17 @@ use Hosted::File::Transaction::{
 	Transaction as Batch,
 };
 
-fn Scratch(Name:&str) -> PathBuf {
+fn Scratch(Name: &str) -> PathBuf {
 	TestSupport::Scratch::Dir::Fn("hosted-transaction", Name)
 }
 
-fn Clean(Root:&Path) { TestSupport::Scratch::Clean::Fn(Root); }
+fn Clean(Root: &Path) { TestSupport::Scratch::Clean::Fn(Root); }
 
-fn Read(At:&Path) -> String {
+fn Read(At: &Path) -> String {
 	std::fs::read_to_string(At).expect("read target")
 }
 
-fn Leftovers(Root:&Path) -> Vec<PathBuf> {
+fn Leftovers(Root: &Path) -> Vec<PathBuf> {
 	Hosted::Walk::FilesAnySkipping::Fn(Root, &[], &[])
 		.into_iter()
 		.filter(|Each| {
@@ -107,7 +107,7 @@ fn Commit_Replaces_All_Targets_And_Skips_Unchanged() {
 fn Commit_Rolls_Back_When_Rename_Fails() {
 	let Root = Scratch("rollback");
 
-	let Targets:Vec<PathBuf> = ["a.txt", "b.txt", "c.txt"]
+	let Targets: Vec<PathBuf> = ["a.txt", "b.txt", "c.txt"]
 		.iter()
 		.map(|Name| Root.join(Name))
 		.collect();

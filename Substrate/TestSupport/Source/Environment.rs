@@ -23,16 +23,16 @@ pub mod Set;
 
 /// Restores one environment variable when dropped.
 pub struct Guard {
-	Name:&'static str,
+	Name: &'static str,
 
-	Saved:Option<OsString>,
+	Saved: Option<OsString>,
 }
 
 /// Restores the shared-cache and reactor-build variables when dropped.
 pub struct Cache_Guard {
-	_Shared:Guard,
+	_Shared: Guard,
 
-	_Reactor:Guard,
+	_Reactor: Guard,
 }
 
 use std::ffi::OsString;

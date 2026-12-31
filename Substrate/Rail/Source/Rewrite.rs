@@ -12,8 +12,8 @@
 
 /// Rewrite every nested `#[Rail::when(...)]` / `#[Rail::unless(...)]`
 /// attribute in a token stream into the `#[cfg(...)]` attribute it denotes.
-pub(crate) fn Fn(Stream:TokenStream2) -> Result<TokenStream2, String> {
-	let Tokens:Vec<TokenTree> = Stream.into_iter().collect();
+pub(crate) fn Fn(Stream: TokenStream2) -> Result<TokenStream2, String> {
+	let Tokens: Vec<TokenTree> = Stream.into_iter().collect();
 
 	let mut Out = Vec::with_capacity(Tokens.len());
 
@@ -26,7 +26,8 @@ pub(crate) fn Fn(Stream:TokenStream2) -> Result<TokenStream2, String> {
 					if let Some(Guard) =
 						Nested_Attribute(&Group_Token.stream())?
 					{
-						let Flag = Ident::new(&Guard.Ability.Flag, Span::call_site());
+						let Flag =
+							Ident::new(&Guard.Ability.Flag, Span::call_site());
 
 						Out.extend(if Guard.Negate {
 							quote! { #[cfg(not(#Flag))] }

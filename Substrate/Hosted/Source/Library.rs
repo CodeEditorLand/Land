@@ -14,8 +14,8 @@
 //!   (`Async`) and the filtered watch scope (`Watch`).
 //! - `Workspace` owns root Cargo workspace declarations (`Declaration`,
 //!   `Parse`, `Read`) and the shared excluded-directory filter (`Exclude_List`,
-//!   `Excludes`, `Excludes_Path`, `Element_Directories`)
-//!   consumed by Element scanners, template writers and Exchange tests.
+//!   `Excludes`, `Excludes_Path`, `Element_Directories`) consumed by Element
+//!   scanners, template writers and Exchange tests.
 //! - `Escape` owns canonical HTML, XML, Rust-string and one-line record
 //!   escaping (leaves `HTML` with `Entity`/`With_Apostrophe`, `Record`, `XML`,
 //!   `Rust`).
@@ -97,9 +97,9 @@
 //!   `Derivation`, `Scan`, `FactScan`, `Debounce`, `Watch`, `Persistence`,
 //!   `Remap`, `Stage` and `File::Port` are shared operational primitives
 //!   (mechanisms) around Containers, not Container fields; they own runtime
-//!   state and typed rows. `Boundary::Descriptor::BoundaryDescriptor` is the one
-//!   opt-in crossing descriptor row over the domain-neutral `Carrier` core, and
-//!   `Template::Substitute` resolves `{{Name}}` holes as canonical
+//!   state and typed rows. `Boundary::Descriptor::BoundaryDescriptor` is the
+//!   one opt-in crossing descriptor row over the domain-neutral `Carrier` core,
+//!   and `Template::Substitute` resolves `{{Name}}` holes as canonical
 //!   `Carrier::Placeholder` rows (no local Placeholder type exists).
 //! - `Cache` owns the shared content-addressed skip-cache mechanics (`Limits`,
 //!   `Lock`, `Enabled`, `Clean`, `Collect_Sources`, `Valid_Path`,

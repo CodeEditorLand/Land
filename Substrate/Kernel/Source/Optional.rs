@@ -16,8 +16,8 @@
 //! - At most one value; a counted group is `Group<T>`.
 //! - No shared access, interior mutability, allocation or I/O.
 //! - `Optional` is the value-level absence primitive (the absence law L7
-//!   `Option<Value>`); it is not the universal `Carrier::Container<Subject: Kind>`
-//!   row.
+//!   `Option<Value>`); it is not the universal `Carrier::Container<Subject:
+//!   Kind>` row.
 //!
 //! Schema index: this file holds `Optional::Enum` and declares its children.
 

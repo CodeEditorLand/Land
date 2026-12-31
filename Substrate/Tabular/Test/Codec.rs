@@ -2,10 +2,11 @@
 //!
 //! ## Contract
 //! - `Record::Codec::Encode`/`Decode` MUST round-trip typed slots (Text, Flag,
-//!   Unsigned, Signed, TextList, Struct, Null) and refuse bad magic, unknown tags,
-//!   truncation and trailing bytes.
+//!   Unsigned, Signed, TextList, Struct, Null) and refuse bad magic, unknown
+//!   tags, truncation and trailing bytes.
 //! - `From_Value`/`To_Value` MUST convert external JSON rows at the boundary;
-//!   `Storage::Row::Digest::Typed` MUST hash typed binary rows in sorted key order.
+//!   `Storage::Row::Digest::Typed` MUST hash typed binary rows in sorted key
+//!   order.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

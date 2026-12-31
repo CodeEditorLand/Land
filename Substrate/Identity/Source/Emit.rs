@@ -23,7 +23,7 @@ pub mod Standard;
 
 /// Capture `Package`'s identity and set the identity directives on
 /// `Directives`.
-pub fn Fn(Directives:&mut Build, Package:&Path) -> Result<(), String> {
+pub fn Fn(Directives: &mut Build, Package: &Path) -> Result<(), String> {
 	let Inventory = super::Inventory::Read::Fn(Package).map_err(|Each| {
 		format!("the build inventory cannot be read: {Each:?}")
 	})?;

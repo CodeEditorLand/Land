@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `DeclarationKind` is the canonical Container subject owned by
-//!   `Declaration` (its `Body`/`Struct` is the Kind::Body);
-//!   `DeclarationRow = Carrier::Container<DeclarationKind>` re-exports the
-//!   canonical row alias without a parallel body copy.
+//!   `Declaration` (its `Body`/`Struct` is the Kind::Body); `DeclarationRow =
+//!   Carrier::Container<DeclarationKind>` re-exports the canonical row alias
+//!   without a parallel body copy.
 //!
 //! ## Limits
 //!

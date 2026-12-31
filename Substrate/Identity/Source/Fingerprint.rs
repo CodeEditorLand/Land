@@ -54,9 +54,9 @@ pub mod Under {
 
 	/// The full build key of one record, under one profile.
 	pub fn Fn(
-		Profile:Profile::IdentityProfile,
+		Profile: Profile::IdentityProfile,
 
-		Identity:&super::super::IdentityIdentity,
+		Identity: &super::super::IdentityIdentity,
 	) -> Digest::IdentityDigest {
 		let Name = Domain::Name::Fn(
 			Domain::Question::DomainQuestion::Build,
@@ -71,7 +71,7 @@ pub mod Under {
 }
 
 /// The full build key of one record, under the `Declared` profile.
-pub fn Fn(Identity:&super::IdentityIdentity) -> Digest::IdentityDigest {
+pub fn Fn(Identity: &super::IdentityIdentity) -> Digest::IdentityDigest {
 	Under::Fn(Profile::IdentityProfile::Declared, Identity)
 }
 

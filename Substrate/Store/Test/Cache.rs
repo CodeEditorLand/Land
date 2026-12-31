@@ -111,23 +111,23 @@ pub mod Garbage_Collect;
 
 /// Build one test cache record envelope for `Key`.
 pub fn Build_Envelope(
-	Key:&str,
+	Key: &str,
 ) -> LibraryStore::Cache::FactScan::Record::Envelope {
 	LibraryStore::Cache::FactScan::Record::Envelope {
-		Schema:Hosted::FactScan::Schema.to_string(),
+		Schema: Hosted::FactScan::Schema.to_string(),
 
-		Key:Key.to_string(),
+		Key: Key.to_string(),
 
-		Version:String::from("store-factscan-test/1"),
+		Version: String::from("store-factscan-test/1"),
 
-		Relative:String::from("vs/a.ts"),
+		Relative: String::from("vs/a.ts"),
 
-		Content_SHA256:String::from("content-sha"),
+		Content_SHA256: String::from("content-sha"),
 
-		Kinds_SHA256:String::from("kinds-sha"),
+		Kinds_SHA256: String::from("kinds-sha"),
 
-		Enums_SHA256:String::from("enums-sha"),
+		Enums_SHA256: String::from("enums-sha"),
 
-		Payload:b"payload".to_vec(),
+		Payload: b"payload".to_vec(),
 	}
 }

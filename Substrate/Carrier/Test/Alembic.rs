@@ -2,21 +2,26 @@
 //!
 //! ## Contract
 //!
-//! - `AlembicFlow = Container<AlembicFlowSubject>` round-trips identity/body/slots, validates
-//!   required slots, preservation witnesses, ratio laws, typed reuse links and follow-ups, and
-//!   projects to canonical TypeDescriptor/Equivalence/Parity rows and A1-A8 LawRows.
-//! - `AlembicRegister = Container<AlembicRegisterKind>` is one keyed view over flows: registration
-//!   replaces by FlowID, lookup/filters/aggregates work in Container units, the travel/genetic-
-//!   distance benchmark is a valid `ContainerMeasure`-backed value and is monotone when a better
-//!   flow is added.
-//! - `Seed_Register()` is the procedural Alembic Register: every flow validates, every Alembic
-//!   law A1-A8 holds, and TypeRegistry/TypeGraph/Equivalence/Parity projections validate.
-//! - Negative controls: unwitnessed preservation, numerator above denominator, empty touched
-//!   restatement, missing reuse link, key mismatch and hidden unfinished work are refused.
+//! - `AlembicFlow = Container<AlembicFlowSubject>` round-trips
+//!   identity/body/slots, validates required slots, preservation witnesses,
+//!   ratio laws, typed reuse links and follow-ups, and projects to canonical
+//!   TypeDescriptor/Equivalence/Parity rows and A1-A8 LawRows.
+//! - `AlembicRegister = Container<AlembicRegisterKind>` is one keyed view over
+//!   flows: registration replaces by FlowID, lookup/filters/aggregates work in
+//!   Container units, the travel/genetic- distance benchmark is a valid
+//!   `ContainerMeasure`-backed value and is monotone when a better flow is
+//!   added.
+//! - `Seed_Register()` is the procedural Alembic Register: every flow
+//!   validates, every Alembic law A1-A8 holds, and
+//!   TypeRegistry/TypeGraph/Equivalence/Parity projections validate.
+//! - Negative controls: unwitnessed preservation, numerator above denominator,
+//!   empty touched restatement, missing reuse link, key mismatch and hidden
+//!   unfinished work are refused.
 //!
 //! ## Limits
 //!
-//! - Pure typed register/benchmark behavior; persistence and Maintain gates are follow-ups.
+//! - Pure typed register/benchmark behavior; persistence and Maintain gates are
+//!   follow-ups.
 
 #![allow(
 	non_snake_case,

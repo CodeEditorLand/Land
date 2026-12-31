@@ -7,9 +7,9 @@
 //!   with the existing OXC-backed `Syntactic::TypeScript::Emit::{String,
 //!   Template}` owner; TypeScript generators compose `Raw` placeholders with
 //!   those emitters.
-//! - `Substitute::Fn(<Template>, <Values>) -> Result<String, String>`:
-//!   resolves every `{{Name}}` hole as a canonical `Carrier::Placeholder` row
-//!   in one left-to-right pass; `Name` is ASCII-trimmed and limited to
+//! - `Substitute::Fn(<Template>, <Values>) -> Result<String, String>`: resolves
+//!   every `{{Name}}` hole as a canonical `Carrier::Placeholder` row in one
+//!   left-to-right pass; `Name` is ASCII-trimmed and limited to
 //!   `[A-Za-z0-9_.-]`. Unknown, empty or malformed holes and an unclosed `{{`
 //!   are refused with the hole and byte offset; inserted values are never
 //!   rescanned. No local placeholder struct exists.
@@ -43,5 +43,5 @@ pub mod Indent;
 pub mod Mode;
 
 pub mod Render;
- 
+
 pub mod Substitute;

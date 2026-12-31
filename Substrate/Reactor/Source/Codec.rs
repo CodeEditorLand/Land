@@ -59,7 +59,7 @@
 ///
 /// The parser returns `Shape::Unknown` below this depth; validation returns a
 /// structured `CodecError` when a manually built shape exceeds it.
-pub const MAX_DEPTH:usize = 64;
+pub const MAX_DEPTH: usize = 64;
 
 #[path = "Codec/CodecError.rs"]
 mod CodecError_Impl;

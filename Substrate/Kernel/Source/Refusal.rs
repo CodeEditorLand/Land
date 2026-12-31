@@ -31,8 +31,8 @@ pub mod Text;
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct KernelRefusal {
 	/// The refusal class.
-	pub Kind:Kind::RefusalKindEnum,
+	pub Kind: Kind::RefusalKindEnum,
 
 	/// The human detail; may be empty only if a caller constructs it directly.
-	pub Detail:String,
+	pub Detail: String,
 }

@@ -25,7 +25,7 @@
 macro_rules! Build_Version {
 	() => {
 		/// The version string `--version` prints after the program name.
-		pub const Identity:&str = match option_env!("LAND_BUILD_IDENTITY") {
+		pub const Identity: &str = match option_env!("LAND_BUILD_IDENTITY") {
 			Some(Value) => Value,
 
 			None => env!("CARGO_PKG_VERSION"),

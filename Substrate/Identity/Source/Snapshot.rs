@@ -2,17 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` records the `HEAD` reference and the commit it resolves to
-//!   (empty when unborn) as provenance, every changed `Entry` sorted by `Path`,
-//!   and the package-scoped semantic `Tree` the revision digest seals.
+//! - `Struct` records the `HEAD` reference and the commit it resolves to (empty
+//!   when unborn) as provenance, every changed `Entry` sorted by `Path`, and
+//!   the package-scoped semantic `Tree` the revision digest seals.
 //! - `Read::Fn(&super::Inventory::Struct) ->
 //!   super::Error::Result::Type<Struct>`: opens the inventory's repository,
 //!   reads every semantic package file from the `HEAD` tree, overlays the
 //!   working-tree status entries that strip to the package, and hashes file
 //!   content.
-//! - `MUST` record only package-relative paths and content byte digests;
-//!   `MUST NOT` record a modification time, size or which side of the index a
-//!   change was on.
+//! - `MUST` record only package-relative paths and content byte digests; `MUST
+//!   NOT` record a modification time, size or which side of the index a change
+//!   was on.
 //! - `MUST` keep the revision digest package-scoped: `Digest::Fn` seals `Tree`
 //!   only, so an unrelated-package commit or reference move changes the
 //!   provenance fields but not the revision identity.
@@ -62,17 +62,17 @@ pub mod Tree;
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct IdentitySnapshotRow {
 	/// The reference `HEAD` names, or `HEAD` itself when it is detached.
-	pub Reference:String,
+	pub Reference: String,
 
 	/// The commit the reference resolves to, or the empty string when unborn.
-	pub Commit:String,
+	pub Commit: String,
 
 	/// Every status entry that strips to the package, sorted by path.
-	pub Changed:Vec<Entry::SnapshotEntryRow>,
+	pub Changed: Vec<Entry::SnapshotEntryRow>,
 
 	/// The package-scoped semantic source tree at `HEAD` overlaid with the
 	/// working-tree changes; the revision digest is taken over this value and
 	/// never over `Reference`, `Commit` or another package's files.
 	#[serde(default)]
-	pub Tree:Tree::SnapshotTree,
+	pub Tree: Tree::SnapshotTree,
 }

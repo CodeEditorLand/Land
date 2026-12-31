@@ -10,7 +10,7 @@
 //! - A non-literal path or bad capability path is refused at the call site.
 
 /// Wrap an item in `#[cfg(<flag>)]` for the named capability.
-pub(crate) fn Fn(Attr:TokenStream, Item:TokenStream) -> TokenStream {
+pub(crate) fn Fn(Attr: TokenStream, Item: TokenStream) -> TokenStream {
 	let Path = Compositional::Recover! {
 		Result: syn::parse::<LitStr>(Attr),
 
@@ -25,7 +25,7 @@ pub(crate) fn Fn(Attr:TokenStream, Item:TokenStream) -> TokenStream {
 		Miss: |Error| return Error.to_compile_error().into()
 	};
 
-	let Item:TokenStream2 = Item.into();
+	let Item: TokenStream2 = Item.into();
 
 	quote! {
 		#[cfg(#Flag)]

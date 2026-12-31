@@ -20,9 +20,13 @@ fn Span_Watch_Ring_And_Entry_Rows_Are_Canonical() {
 
 	assert!(Ring.Validate().is_ok());
 
-	assert_eq!(Pulse::Carrier::Ring_Capacity(&Ring), Carrier::ContainerCount::New(2));
+	assert_eq!(
+		Pulse::Carrier::Ring_Capacity(&Ring),
+		Carrier::ContainerCount::New(2)
+	);
 
-	let Entry:Pulse::Carrier::EntryRow = Evidential::Record::Row::New(Word::Note, &["a"]);
+	let Entry: Pulse::Carrier::EntryRow =
+		Evidential::Record::Row::New(Word::Note, &["a"]);
 
 	assert!(Evidential::Record::Row::Validate_Record(&Entry.Body).is_ok());
 }

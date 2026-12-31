@@ -3,11 +3,11 @@
 #[test]
 fn Requirement_Row_And_Gate_Link_Resolve() {
 	let Spec = Constructive::Requirement::Declaration::Spec::DeclarationSpec {
-		ID:"R1",
-		Subject:"Build",
-		Predicate:"Has",
-		Expected:"Gate",
-		Gate:"Build.Gate",
+		ID: "R1",
+		Subject: "Build",
+		Predicate: "Has",
+		Expected: "Gate",
+		Gate: "Build.Gate",
 	};
 
 	let Row = Constructive::Carrier::Requirement_From(&Spec);

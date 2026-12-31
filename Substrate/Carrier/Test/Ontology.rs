@@ -2,10 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - Classification is a closed metadata/facet layer inside the Container/Carrier
-//!   algebra: TypeFamily/TypeCategory/MetaType/TypeRole/Capability/Slot labels
-//!   round-trip, unknown labels refuse, and category/meta-type must belong to the
-//!   declared family.
+//! - Classification is a closed metadata/facet layer inside the
+//!   Container/Carrier algebra:
+//!   TypeFamily/TypeCategory/MetaType/TypeRole/Capability/Slot labels
+//!   round-trip, unknown labels refuse, and category/meta-type must belong to
+//!   the declared family.
 //! - `TypeDescriptor = Container<TypeDescriptorKind>` is one universal row with
 //!   TypeID = NoticeID, typed fields/slots/relations/facets, multiple roles and
 //!   capabilities, and no inheritance tree; validation refuses empty
@@ -19,10 +20,10 @@
 //!   descriptor nodes, resolved relation endpoints and acyclic containment/
 //!   hierarchy edges; Outgoing/Incoming index edges by TypeID.
 //! - `UniversalType = Container<UniversalTypeKind>` is a typed metadata view
-//!   requiring a descriptor, roles and capabilities; Container/Notice capability
-//!   profiles validate their role/capability pairs.
-//! - `TypeRelation` is the canonical closed relation family re-exported with its
-//!   markers; `TypeLink<R> = Link<R>` fixes the relation by marker.
+//!   requiring a descriptor, roles and capabilities; Container/Notice
+//!   capability profiles validate their role/capability pairs.
+//! - `TypeRelation` is the canonical closed relation family re-exported with
+//!   its markers; `TypeLink<R> = Link<R>` fixes the relation by marker.
 //!
 //! ## Limits
 //!

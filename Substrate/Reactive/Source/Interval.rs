@@ -10,6 +10,6 @@
 //! - A missing prefix or a non-numeric interval yields `None`.
 
 /// The interval of an `Every:<seconds>` (or `Every:<seconds>@<instant>`) time.
-pub fn Fn(At:&str) -> Option<i64> {
+pub fn Fn(At: &str) -> Option<i64> {
 	At.strip_prefix("Every:")?.split('@').next()?.parse::<i64>().ok()
 }

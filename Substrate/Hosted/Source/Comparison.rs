@@ -17,13 +17,13 @@
 
 /// Builds the comparison-pair metadata for a receipt.
 pub fn Pair(
-	Reference:&str,
+	Reference: &str,
 
-	Candidate:&str,
+	Candidate: &str,
 
-	Independent:bool,
+	Independent: bool,
 
-	Feasible:bool,
+	Feasible: bool,
 ) -> Value {
 	let Proven = Independent && Feasible;
 

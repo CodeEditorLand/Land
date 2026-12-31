@@ -12,7 +12,7 @@
 //! - Static syntax sugar only; does not emit flags.
 
 /// Derive the capability `Ability` from a `Capability/<Name>` path.
-pub(crate) fn Fn(Path:&str) -> Result<super::Descriptor::Ability, String> {
+pub(crate) fn Fn(Path: &str) -> Result<super::Descriptor::Ability, String> {
 	if Path.starts_with("land_cap_") {
 		return Err(String::from(
 			"raw `land_cap_*` flag refused; name a `Capability/<Name>` path \
@@ -42,7 +42,7 @@ pub(crate) fn Fn(Path:&str) -> Result<super::Descriptor::Ability, String> {
 	}
 
 	Ok(super::Descriptor::Ability {
-		Name:Name.to_string(),
-		Flag:Compositional::Cfg::Capability::Capability_Flag::Fn(Name),
+		Name: Name.to_string(),
+		Flag: Compositional::Cfg::Capability::Capability_Flag::Fn(Name),
 	})
 }

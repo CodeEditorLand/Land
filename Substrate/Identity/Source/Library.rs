@@ -9,8 +9,9 @@
 //! - `Struct`: the record a build states about itself, with schema, product,
 //!   version and the four domain coverages.
 //! - `IdentityKind`/`IdentityContainer`: the build identity record is the Body
-//!   of one canonical `Carrier::Container<IdentityKind>` row; `Struct::Into_Container`
-//!   wraps it with its identity and canonical Carrier slots (no parallel row root).
+//!   of one canonical `Carrier::Container<IdentityKind>` row;
+//!   `Struct::Into_Container` wraps it with its identity and canonical Carrier
+//!   slots (no parallel row root).
 //! - `Emit::Fn(Directives, Package)`: captures the identity for `Package` and
 //!   sets the `LAND_BUILD_IDENTITY`/`_JSON` directives.
 //! - `MUST` keep the field declaration order canonical: `Canonical` serialises
@@ -106,25 +107,25 @@ pub mod Snapshot;
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct IdentityIdentity {
 	/// The schema this record was written against.
-	pub Schema:Schema::IdentitySchema,
+	pub Schema: Schema::IdentitySchema,
 
 	/// The product this build belongs to.
-	pub Product:String,
+	pub Product: String,
 
 	/// The declared compatibility version, copied from the manifest.
-	pub Version:String,
+	pub Version: String,
 
 	/// The source snapshot the build was made from.
-	pub Revision:Coverage::IdentityCoverageEnum,
+	pub Revision: Coverage::IdentityCoverageEnum,
 
 	/// The dependency resolution the build was made with.
-	pub Dependency:Coverage::IdentityCoverageEnum,
+	pub Dependency: Coverage::IdentityCoverageEnum,
 
 	/// The selected implementations, or an explicit statement that none were.
-	pub Composition:Coverage::IdentityCoverageEnum,
+	pub Composition: Coverage::IdentityCoverageEnum,
 
 	/// The parameters governing the compilation.
-	pub Configuration:Coverage::IdentityCoverageEnum,
+	pub Configuration: Coverage::IdentityCoverageEnum,
 }
 
 impl Canonical::sealed::Sealed for IdentityIdentity {}
@@ -139,7 +140,10 @@ pub type IdentityContainer = Carrier::Container<IdentityKind>;
 pub type IdentityNotice = Carrier::Notice<IdentityKind>;
 impl IdentityIdentity {
 	/// Wraps this build identity record in one canonical Container row.
-	pub fn Into_Container(&self, NoticeID:impl Into<String>) -> IdentityContainer {
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> IdentityContainer {
 		IdentityContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }

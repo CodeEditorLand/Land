@@ -16,7 +16,7 @@ L! {
 mod Tests {
 	#[test]
 	fn Propagate_Error_Context_Through_Shared_Shape_Macro() {
-		let Failed:Result<u8, String> = Err(String::from("boom"));
+		let Failed: Result<u8, String> = Err(String::from("boom"));
 
 		assert_eq!(S!(Context(Failed, "open")).unwrap_err(), "open: boom");
 	}

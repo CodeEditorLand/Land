@@ -61,5 +61,6 @@ pub mod Result {
 	//! failure shape from describing the same failure.
 
 	/// A capture result: the value, or the reason there is none.
-	pub type ErrorResultType<T> = std::result::Result<T, super::IdentityErrorEnum>;
+	pub type ErrorResultType<T> =
+		std::result::Result<T, super::IdentityErrorEnum>;
 }

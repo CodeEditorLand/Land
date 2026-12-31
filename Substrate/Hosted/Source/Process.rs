@@ -5,12 +5,11 @@
 //! - `Specification::Struct`: the program, arguments, working directory,
 //!   environment, stdin/stdout/stderr modes, optional total `Timeout`, bounded
 //!   per-stream `OutputLimit`, `KillGrace`, `HideConsole` and the sandbox
-//!   policy fields `Process_Group`, `Memory_Limit_Bytes`,
-//!   `Parent_Death_Signal` and `Sandbox_Profile`. `New(Program)` starts from
-//!   safe defaults: null stdin, captured stdout/stderr, no deadline, a 1 MiB
-//!   capture limit, a 250 ms kill grace, a hidden console on Windows, its own
-//!   Unix process group and no memory limit, parent-death signal or macOS
-//!   sandbox profile.
+//!   policy fields `Process_Group`, `Memory_Limit_Bytes`, `Parent_Death_Signal`
+//!   and `Sandbox_Profile`. `New(Program)` starts from safe defaults: null
+//!   stdin, captured stdout/stderr, no deadline, a 1 MiB capture limit, a 250
+//!   ms kill grace, a hidden console on Windows, its own Unix process group and
+//!   no memory limit, parent-death signal or macOS sandbox profile.
 //! - `Cancellation`: the one `Hosted::Time::Scope` cancellation/disposal tree
 //!   (re-exported, not a second token). `Cancel()` is idempotent and reports
 //!   whether this call requested cancellation; `Is_Cancelled()` reads the flag;
@@ -92,8 +91,8 @@
 //! - Unix sandbox policy is applied in the child before `exec`: `Process_Group`
 //!   calls `process_group(0)`, `Memory_Limit_Bytes` sets `RLIMIT_AS`, and
 //!   `Parent_Death_Signal` sets `PR_SET_PDEATHSIG(SIGKILL)` on Linux/Android;
-//!   `Sandbox_Profile` wraps the program in `/usr/bin/sandbox-exec -p
-//!   <profile> <program>` on macOS and is a configuration error elsewhere.
+//!   `Sandbox_Profile` wraps the program in `/usr/bin/sandbox-exec -p <profile>
+//!   <program>` on macOS and is a configuration error elsewhere.
 //! - On Windows `Run::Await` attaches the child to a kill-on-close job lease
 //!   from `Hosted::Platform::Process`; closing the lease at the end of the run
 //!   terminates descendants that outlived a natural exit, and cancellation,

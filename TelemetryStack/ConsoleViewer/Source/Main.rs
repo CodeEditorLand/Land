@@ -15,8 +15,8 @@
 //! ## Limits
 //!
 //! - No authentication, no persistence, and no eviction of `Hub.Sessions`.
-//! - Product dependency: this crate lives under `TelemetryStack/` and is built only
-//!   for the internal compose stack.
+//! - Product dependency: this crate lives under `TelemetryStack/` and is built
+//!   only for the internal compose stack.
 //! - Classification: `SpanRow`, `LogRow` and `Session` are external OTLP wire
 //!   rows kept as body payloads; the canonical Carrier schema binds them as
 //!   `SpanRecordKind`/`SpanRecordRow`, `LogRecordKind`/`LogRecordRow` and
@@ -53,111 +53,138 @@ mod CLI;
 #[derive(Clone, Default)]
 pub struct SpanRow {
 	/// Span name.
-	Name:String,
+	Name: String,
 
 	/// Emitting service name.
-	Service:String,
+	Service: String,
 
 	/// Trace id.
-	Trace:String,
+	Trace: String,
 
 	/// Span id.
-	Span:String,
+	Span: String,
 
 	/// Parent span id, or empty for a root span.
-	Parent:String,
+	Parent: String,
 
 	/// Start time in Unix nanoseconds.
-	Start:u64,
+	Start: u64,
 
 	/// End time in Unix nanoseconds.
-	End:u64,
+	End: u64,
 
 	/// OTLP status code.
-	Status:u64,
+	Status: u64,
 
 	/// Error attribute value, when present.
-	Error:Option<String>,
+	Error: Option<String>,
 
 	/// Key/value span attributes.
-	Attributes:Vec<(String, String)>,
+	Attributes: Vec<(String, String)>,
 }
 
 /// One log record extracted from an OTLP log payload.
 #[derive(Clone, Default)]
 pub struct LogRow {
 	/// Emitting service name.
-	Service:String,
+	Service: String,
 
 	/// Log body text.
-	Body:String,
+	Body: String,
 
 	/// Severity text (e.g., `"ERROR"`, `"INFO"`).
-	Severity:String,
+	Severity: String,
 
 	/// Record time in Unix nanoseconds.
-	Time:u64,
+	Time: u64,
 
 	/// Trace id.
-	Trace:String,
+	Trace: String,
 
 	/// Span id.
-	Span:String,
+	Span: String,
 
 	/// Key/value log attributes.
-	Attributes:Vec<(String, String)>,
+	Attributes: Vec<(String, String)>,
 }
 
 /// All spans and logs observed for one trace id.
 #[derive(Clone, Default)]
 pub struct Session {
 	/// Trace id, or `"no-trace"` when the records carried none.
-	Trace:String,
+	Trace: String,
 
 	/// Emitting service name.
-	Service:String,
+	Service: String,
 
 	/// Spans recorded for the trace.
-	Spans:Vec<SpanRow>,
+	Spans: Vec<SpanRow>,
 
 	/// Logs recorded for the trace.
-	Logs:Vec<LogRow>,
+	Logs: Vec<LogRow>,
 
 	/// The `repl.session` root span, when seen.
-	Root:Option<SpanRow>,
+	Root: Option<SpanRow>,
 
 	/// Earliest observed timestamp in Unix nanoseconds.
-	Start:u64,
+	Start: u64,
 
 	/// Latest observed timestamp in Unix nanoseconds.
-	End:u64,
+	End: u64,
 }
 
 /// Process-global telemetry store and change notifier.
 struct Hub {
 	/// Sessions keyed by trace id, or `"no-trace"`.
-	Sessions:BBTreeMap<String, Session>,
+	Sessions: BBTreeMap<String, Session>,
 
 	/// Broadcast channel notified after each ingest.
-	Notify:broadcast::Sender<()>,
+	Notify: broadcast::Sender<()>,
 }
 
 /// Kind subject for one OTLP span wire row.
-Carrier::Define_Container_Kind!(SpanRecordKind, "ConsoleViewerSpanRecord", SpanRow, Columns = ["Name", "Service", "Trace", "Span", "Parent", "Start", "End", "Status", "Error", "Attributes"]);
+Carrier::Define_Container_Kind!(
+	SpanRecordKind,
+	"ConsoleViewerSpanRecord",
+	SpanRow,
+	Columns = [
+		"Name",
+		"Service",
+		"Trace",
+		"Span",
+		"Parent",
+		"Start",
+		"End",
+		"Status",
+		"Error",
+		"Attributes"
+	]
+);
 
 /// Canonical Container row for one OTLP span wire row.
 #[allow(dead_code)]
 pub type SpanRecordRow = Carrier::Container<SpanRecordKind>;
 
 /// Kind subject for one OTLP log wire row.
-Carrier::Define_Container_Kind!(LogRecordKind, "ConsoleViewerLogRecord", LogRow, Columns = ["Service", "Body", "Severity", "Time", "Trace", "Span", "Attributes"]);
+Carrier::Define_Container_Kind!(
+	LogRecordKind,
+	"ConsoleViewerLogRecord",
+	LogRow,
+	Columns =
+		["Service", "Body", "Severity", "Time", "Trace", "Span", "Attributes"]
+);
 
 /// Canonical Container row for one OTLP log wire row.
 #[allow(dead_code)]
 pub type LogRecordRow = Carrier::Container<LogRecordKind>;
 
 /// Kind subject for one telemetry session wire row.
-Carrier::Define_Container_Kind!(TelemetrySessionKind, "ConsoleViewerTelemetrySession", Session, Columns = ["Trace", "Service", "Spans", "Logs", "Root", "Start", "End"]);
+Carrier::Define_Container_Kind!(
+	TelemetrySessionKind,
+	"ConsoleViewerTelemetrySession",
+	Session,
+	Columns = ["Trace", "Service", "Spans", "Logs", "Root", "Start", "End"]
+);
 
 /// Canonical Container row for one telemetry session wire row.
 #[allow(dead_code)]
@@ -165,37 +192,37 @@ pub type TelemetrySessionRow = Carrier::Container<TelemetrySessionKind>;
 
 /// Wraps one OTLP span wire row as a canonical Container row.
 #[allow(dead_code)]
-fn Span_Record(Row:SpanRow) -> SpanRecordRow {
+fn Span_Record(Row: SpanRow) -> SpanRecordRow {
 	SpanRecordRow::From_Body(Row.Trace.clone(), Row)
 }
 
 /// Wraps one OTLP log wire row as a canonical Container row.
 #[allow(dead_code)]
-fn Log_Record(Row:LogRow) -> LogRecordRow {
+fn Log_Record(Row: LogRow) -> LogRecordRow {
 	LogRecordRow::From_Body(Row.Trace.clone(), Row)
 }
 
 /// Wraps one telemetry session wire row as a canonical Container row.
 #[allow(dead_code)]
-fn Telemetry_Session(Row:Session) -> TelemetrySessionRow {
+fn Telemetry_Session(Row: Session) -> TelemetrySessionRow {
 	TelemetrySessionRow::From_Body(Row.Trace.clone(), Row)
 }
 
 /// Process-global telemetry hub, initialised on first use.
-static HUB:OnceLock<Hub> = OnceLock::new();
+static HUB: OnceLock<Hub> = OnceLock::new();
 
 /// Returns the process-global hub, creating it on first use.
 fn Shared() -> &'static Hub {
 	HUB.get_or_init(|| {
 		let (Notify, _) = broadcast::channel(64);
 
-		Hub { Notify, Sessions:BBTreeMap::new() }
+		Hub { Notify, Sessions: BBTreeMap::new() }
 	})
 }
 
 /// Formats one OTLP `AnyValue`, including scalar, array and key/value-list
 /// variants, as display text.
-fn Any_Value(Value:&Value) -> String {
+fn Any_Value(Value: &Value) -> String {
 	if let Some(Text) = Value["stringValue"].as_str() {
 		return Text.to_string();
 	}
@@ -228,7 +255,7 @@ fn Any_Value(Value:&Value) -> String {
 	}
 
 	if let Some(Items) = Value["kvlistValue"]["values"].as_array() {
-		let Pairs:Vec<String> = Items
+		let Pairs: Vec<String> = Items
 			.iter()
 			.filter_map(|Item| {
 				let Key = Item["key"].as_str()?;
@@ -253,7 +280,7 @@ fn Any_Value(Value:&Value) -> String {
 
 /// Extracts OTLP attribute key/value pairs from a JSON attribute list,
 /// dropping entries with an empty key.
-fn Attrs(List:&Value) -> Vec<(String, String)> {
+fn Attrs(List: &Value) -> Vec<(String, String)> {
 	let mut Out = Vec::new();
 
 	if let Some(Items) = List.as_array() {
@@ -270,13 +297,13 @@ fn Attrs(List:&Value) -> Vec<(String, String)> {
 }
 
 /// Looks up the first attribute value for `Name`.
-fn Attr(Row:&[(String, String)], Name:&str) -> Option<String> {
+fn Attr(Row: &[(String, String)], Name: &str) -> Option<String> {
 	Row.iter().find(|(Key, _)| Key == Name).map(|(_, Value)| Value.clone())
 }
 
 /// Returns the first non-false error attribute, or `None` when the span
 /// carries no error.
-fn Error_Value(Row:&[(String, String)]) -> Option<String> {
+fn Error_Value(Row: &[(String, String)]) -> Option<String> {
 	Attr(Row, "error")
 		.or_else(|| Attr(Row, "repl.error"))
 		.filter(|Value| !Value.is_empty() && Value != "false" && Value != "0")
@@ -284,7 +311,7 @@ fn Error_Value(Row:&[(String, String)]) -> Option<String> {
 
 /// Reads `service.name` from a resource's attributes, defaulting to
 /// `"unknown"`.
-fn Service(Resource:&Value) -> String {
+fn Service(Resource: &Value) -> String {
 	Attrs(&Resource["attributes"])
 		.into_iter()
 		.find(|(Key, _)| Key == "service.name")
@@ -294,7 +321,7 @@ fn Service(Resource:&Value) -> String {
 
 /// Parses a nanosecond timestamp given as a string or number, defaulting to
 /// `0`.
-fn Nano(Value:&Value) -> u64 {
+fn Nano(Value: &Value) -> u64 {
 	Value
 		.as_str()
 		.and_then(|Each| Each.parse::<u64>().ok())
@@ -303,7 +330,7 @@ fn Nano(Value:&Value) -> u64 {
 }
 
 /// Folds OTLP log records into the shared sessions and wakes live viewers.
-fn Ingest_Logs(Parsed:&Value) {
+fn Ingest_Logs(Parsed: &Value) {
 	let Hub = Shared();
 
 	if let Some(Resources) = Parsed["resourceLogs"].as_array() {
@@ -344,18 +371,20 @@ fn Ingest_Logs(Parsed:&Value) {
 									}
 
 									Entry.Logs.push(LogRow {
-										Attributes:Attrs(&Record["attributes"]),
+										Attributes: Attrs(
+											&Record["attributes"],
+										),
 
-										Body:Any_Value(&Record["body"]),
+										Body: Any_Value(&Record["body"]),
 
-										Service:Name.clone(),
+										Service: Name.clone(),
 
-										Severity:Record["severityText"]
+										Severity: Record["severityText"]
 											.as_str()
 											.unwrap_or("INFO")
 											.to_string(),
 
-										Span:Record["spanId"]
+										Span: Record["spanId"]
 											.as_str()
 											.unwrap_or("")
 											.to_string(),
@@ -378,7 +407,7 @@ fn Ingest_Logs(Parsed:&Value) {
 
 /// Folds OTLP spans into the shared sessions, records `repl.session` as the
 /// root, and wakes live viewers.
-fn Ingest_Spans(Parsed:&Value) {
+fn Ingest_Spans(Parsed: &Value) {
 	let Hub = Shared();
 
 	if let Some(Resources) = Parsed["resourceSpans"].as_array() {
@@ -403,36 +432,36 @@ fn Ingest_Spans(Parsed:&Value) {
 							let End = Nano(&Span["endTimeUnixNano"]);
 
 							let Row = SpanRow {
-								Attributes:Attributes.clone(),
+								Attributes: Attributes.clone(),
 
 								End,
 
-								Error:Error.clone(),
+								Error: Error.clone(),
 
-								Name:Span["name"]
+								Name: Span["name"]
 									.as_str()
 									.unwrap_or("span")
 									.to_string(),
 
-								Parent:Span["parentSpanId"]
+								Parent: Span["parentSpanId"]
 									.as_str()
 									.unwrap_or("")
 									.to_string(),
 
-								Service:Name.clone(),
+								Service: Name.clone(),
 
-								Span:Span["spanId"]
+								Span: Span["spanId"]
 									.as_str()
 									.unwrap_or("")
 									.to_string(),
 
 								Start,
 
-								Status:Span["status"]["code"]
+								Status: Span["status"]["code"]
 									.as_u64()
 									.unwrap_or(0),
 
-								Trace:Trace.clone(),
+								Trace: Trace.clone(),
 							};
 
 							let _ = Hub.Sessions.update_or_insert(
@@ -475,29 +504,29 @@ fn Ingest_Spans(Parsed:&Value) {
 /// One Console command rendered from a log record.
 struct CommandRow {
 	/// Record time in Unix nanoseconds.
-	Time:u64,
+	Time: u64,
 
 	/// Command name.
-	Command:String,
+	Command: String,
 
 	/// Command arguments.
-	Args:String,
+	Args: String,
 
 	/// Outcome text (e.g., `"ok"`, `"error"`).
-	Outcome:String,
+	Outcome: String,
 
 	/// Duration in milliseconds, when reported.
-	Duration:String,
+	Duration: String,
 
 	/// Error text, when reported.
-	Error:String,
+	Error: String,
 
 	/// Original log body.
-	Body:String,
+	Body: String,
 }
 
 /// Extracts command rows from a session's logs, sorted by time.
-fn Commands(Session:&Session) -> Vec<CommandRow> {
+fn Commands(Session: &Session) -> Vec<CommandRow> {
 	let mut Out = Vec::new();
 
 	for Log in &Session.Logs {
@@ -508,20 +537,20 @@ fn Commands(Session:&Session) -> Vec<CommandRow> {
 		}
 
 		Out.push(CommandRow {
-			Args:Attr(&Log.Attributes, "repl.args").unwrap_or_default(),
+			Args: Attr(&Log.Attributes, "repl.args").unwrap_or_default(),
 
-			Body:Log.Body.clone(),
+			Body: Log.Body.clone(),
 
-			Command:Command.unwrap_or_else(|| {
+			Command: Command.unwrap_or_else(|| {
 				Log.Body.split_whitespace().nth(1).unwrap_or("repl").to_string()
 			}),
 
-			Duration:Attr(&Log.Attributes, "repl.duration_ms")
+			Duration: Attr(&Log.Attributes, "repl.duration_ms")
 				.unwrap_or_default(),
 
-			Error:Attr(&Log.Attributes, "repl.error").unwrap_or_default(),
+			Error: Attr(&Log.Attributes, "repl.error").unwrap_or_default(),
 
-			Outcome:Attr(&Log.Attributes, "repl.outcome").unwrap_or_else(
+			Outcome: Attr(&Log.Attributes, "repl.outcome").unwrap_or_else(
 				|| {
 					match Log.Severity == "ERROR" {
 						true => String::from("error"),
@@ -531,7 +560,7 @@ fn Commands(Session:&Session) -> Vec<CommandRow> {
 				},
 			),
 
-			Time:Log.Time,
+			Time: Log.Time,
 		});
 	}
 
@@ -541,13 +570,13 @@ fn Commands(Session:&Session) -> Vec<CommandRow> {
 }
 
 /// Whether any span or log in the session reports an error.
-fn Is_Error(Session:&Session) -> bool {
+fn Is_Error(Session: &Session) -> bool {
 	Session.Spans.iter().any(|Each| Each.Error.is_some() || Each.Status == 2)
 		|| Session.Logs.iter().any(|Each| Each.Severity == "ERROR")
 }
 
 /// Formats nanoseconds as `HH:MM:SS` within a day.
-fn Clock(Nanos:u64) -> String {
+fn Clock(Nanos: u64) -> String {
 	let Seconds = (Nanos / 1_000_000_000) % 86_400;
 
 	format!(
@@ -559,13 +588,13 @@ fn Clock(Nanos:u64) -> String {
 }
 
 /// Formats the saturated span from `Start` to `End` in milliseconds.
-fn Millis(Start:u64, End:u64) -> String {
+fn Millis(Start: u64, End: u64) -> String {
 	format!("{:.2} ms", End.saturating_sub(Start) as f64 / 1_000_000.0)
 }
 
 /// Whether a session matches a case-insensitive filter over its trace id,
 /// service, span names and attributes, and log bodies and attributes.
-fn Matches(Session:&Session, Filter:&str) -> bool {
+fn Matches(Session: &Session, Filter: &str) -> bool {
 	if Filter.is_empty() {
 		return true;
 	}
@@ -602,7 +631,7 @@ fn Matches(Session:&Session, Filter:&str) -> bool {
 }
 
 /// Percent-encodes one query-string value.
-fn Query_Value(Value:&str) -> String {
+fn Query_Value(Value: &str) -> String {
 	let mut Out = String::new();
 
 	for Byte in Value.bytes() {
@@ -619,18 +648,18 @@ fn Query_Value(Value:&str) -> String {
 }
 
 /// Builds a session link that preserves the active filter.
-fn Session_Href(Trace:&str, Filter:&str) -> String {
+fn Session_Href(Trace: &str, Filter: &str) -> String {
 	format!("/?session={}&filter={}", Query_Value(Trace), Query_Value(Filter))
 }
 
 /// Tailwind configuration injected into the page.
-const TAILWIND:&str = include_str!("Tailwind.js");
+const TAILWIND: &str = include_str!("Tailwind.js");
 
 /// Minimal page CSS for Material Symbols icons and hidden elements.
-const CSS:&str = include_str!("Style.css");
+const CSS: &str = include_str!("Style.css");
 
 /// Computes the nesting depth of a span within its session.
-fn Span_Depth(Session:&Session, Row:&SpanRow) -> usize {
+fn Span_Depth(Session: &Session, Row: &SpanRow) -> usize {
 	let mut Depth = 0usize;
 
 	let mut Parent = Row.Parent.clone();
@@ -653,257 +682,257 @@ fn Span_Depth(Session:&Session, Row:&SpanRow) -> usize {
 /// One row in the live command stream.
 struct StreamEntry {
 	/// Whether the command failed.
-	Error:bool,
+	Error: bool,
 
 	/// Session link including the current filter.
-	Href:String,
+	Href: String,
 
 	/// Formatted command time.
-	Time:String,
+	Time: String,
 
 	/// Short trace id.
-	Short:String,
+	Short: String,
 
 	/// Command name.
-	Command:String,
+	Command: String,
 
 	/// Command arguments.
-	Args:String,
+	Args: String,
 
 	/// Outcome and duration label.
-	Timing:String,
+	Timing: String,
 
 	/// Whether the inline error line is shown.
-	ShowError:bool,
+	ShowError: bool,
 
 	/// Inline error text.
-	ErrorText:String,
+	ErrorText: String,
 }
 
 /// One command row inside a session plate.
 struct CardCommand {
 	/// Whether the command failed.
-	Error:bool,
+	Error: bool,
 
 	/// Command name.
-	Command:String,
+	Command: String,
 
 	/// Command arguments.
-	Args:String,
+	Args: String,
 
 	/// Outcome and duration label.
-	Timing:String,
+	Timing: String,
 
 	/// Whether the inline error line is shown.
-	ShowError:bool,
+	ShowError: bool,
 
 	/// Inline error text.
-	ErrorText:String,
+	ErrorText: String,
 }
 
 /// One session plate in the specimen grid.
 struct SessionCard {
 	/// Uppercased emitting service.
-	Service:String,
+	Service: String,
 
 	/// Plate letter.
-	Plate:&'static str,
+	Plate: &'static str,
 
 	/// Zero-padded one-based plate index.
-	IndexLabel:String,
+	IndexLabel: String,
 
 	/// Session link including the current filter.
-	Href:String,
+	Href: String,
 
 	/// Whether this is the selected session.
-	Active:bool,
+	Active: bool,
 
 	/// Whether the session has no commands.
-	Empty:bool,
+	Empty: bool,
 
 	/// Commands shown on the plate.
-	Commands:Vec<CardCommand>,
+	Commands: Vec<CardCommand>,
 
 	/// Uppercased short trace id.
-	ShortUpper:String,
+	ShortUpper: String,
 
 	/// Whether the session reports an error.
-	Error:bool,
+	Error: bool,
 
 	/// Status text shown beside the plate number.
-	StatusLabel:&'static str,
+	StatusLabel: &'static str,
 
 	/// Total command count.
-	CommandCount:usize,
+	CommandCount: usize,
 
 	/// Total span count.
-	SpanCount:usize,
+	SpanCount: usize,
 
 	/// Formatted session start time.
-	StartLabel:String,
+	StartLabel: String,
 
 	/// Formatted session duration.
-	DurationLabel:String,
+	DurationLabel: String,
 }
 
 /// One command row in the selected-session table.
 struct CommandDetail {
 	/// Whether the command failed.
-	Error:bool,
+	Error: bool,
 
 	/// Formatted command time.
-	Time:String,
+	Time: String,
 
 	/// Command name.
-	Command:String,
+	Command: String,
 
 	/// Command arguments.
-	Args:String,
+	Args: String,
 
 	/// Outcome text.
-	Outcome:String,
+	Outcome: String,
 
 	/// Formatted duration cell.
-	Duration:String,
+	Duration: String,
 
 	/// Error or body text.
-	ErrorText:String,
+	ErrorText: String,
 }
 
 /// One log row in the selected-session table.
 struct LogDetail {
 	/// Whether the log is an error.
-	Error:bool,
+	Error: bool,
 
 	/// Formatted log time.
-	Time:String,
+	Time: String,
 
 	/// Severity text.
-	Severity:String,
+	Severity: String,
 
 	/// Emitting service.
-	Service:String,
+	Service: String,
 
 	/// Log body.
-	Body:String,
+	Body: String,
 }
 
 /// One span timeline row.
 struct SpanBar {
 	/// Whether the span failed.
-	Error:bool,
+	Error: bool,
 
 	/// Span name.
-	Name:String,
+	Name: String,
 
 	/// Left padding in pixels for nesting depth.
-	DepthPx:usize,
+	DepthPx: usize,
 
 	/// Emitting service.
-	Service:String,
+	Service: String,
 
 	/// Tailwind class for the bar colour.
-	BarClass:&'static str,
+	BarClass: &'static str,
 
 	/// Left offset percentage.
-	Left:String,
+	Left: String,
 
 	/// Width percentage.
-	Width:String,
+	Width: String,
 
 	/// Formatted span duration.
-	Duration:String,
+	Duration: String,
 
 	/// Whether the error line is shown.
-	ShowError:bool,
+	ShowError: bool,
 
 	/// Error text.
-	ErrorText:String,
+	ErrorText: String,
 }
 
 /// One span attribute row.
 struct AttrRow {
 	/// Attribute key.
-	Key:String,
+	Key: String,
 
 	/// Attribute value.
-	Value:String,
+	Value: String,
 
 	/// Whether the key names an error attribute.
-	IsErrorKey:bool,
+	IsErrorKey: bool,
 }
 
 /// One span attribute disclosure.
 struct SpanAttr {
 	/// Span name.
-	Name:String,
+	Name: String,
 
 	/// Short span id.
-	ShortSpan:String,
+	ShortSpan: String,
 
 	/// Whether the span failed.
-	Error:bool,
+	Error: bool,
 
 	/// Span attributes.
-	Attrs:Vec<AttrRow>,
+	Attrs: Vec<AttrRow>,
 }
 
 /// Precomputed view-model for the selected session.
 struct SessionDetail {
 	/// Uppercased trace id.
-	TraceUpper:String,
+	TraceUpper: String,
 
 	/// Uppercased service name.
-	ServiceUpper:String,
+	ServiceUpper: String,
 
 	/// Whether a start time is shown.
-	ShowStart:bool,
+	ShowStart: bool,
 
 	/// Formatted start time.
-	StartLabel:String,
+	StartLabel: String,
 
 	/// Whether a duration is shown.
-	ShowDuration:bool,
+	ShowDuration: bool,
 
 	/// Uppercased duration label.
-	DurationLabel:String,
+	DurationLabel: String,
 
 	/// Whether a root span was seen.
-	HasRoot:bool,
+	HasRoot: bool,
 
 	/// Span count.
-	SpanCount:usize,
+	SpanCount: usize,
 
 	/// Log count.
-	LogCount:usize,
+	LogCount: usize,
 
 	/// Command rows.
-	Commands:Vec<CommandDetail>,
+	Commands: Vec<CommandDetail>,
 
 	/// Log rows.
-	Logs:Vec<LogDetail>,
+	Logs: Vec<LogDetail>,
 
 	/// Span timeline rows.
-	Spans:Vec<SpanBar>,
+	Spans: Vec<SpanBar>,
 
 	/// Span attribute disclosures.
-	SpanAttrs:Vec<SpanAttr>,
+	SpanAttrs: Vec<SpanAttr>,
 
 	/// Uppercased upper bound of the span timeline.
-	SpanEndLabel:String,
+	SpanEndLabel: String,
 }
 
 /// Renders the full console page body for the ordered sessions, current
 /// selection and filter.
 #[component]
 async fn Render_Main(
-	cx:&Cx,
+	cx: &Cx,
 
-	Ordered:Vec<Session>,
+	Ordered: Vec<Session>,
 
-	Current:Option<Session>,
+	Current: Option<Session>,
 
-	Filter:String,
+	Filter: String,
 ) -> Result<impl View> {
 	let TotalSessions = Ordered.len();
 
@@ -969,7 +998,7 @@ async fn Render_Main(
 		.map(Clock)
 		.unwrap_or_else(|| String::from("--:--:--"));
 
-	let mut Stream:Vec<(u64, String, CommandRow)> = Vec::new();
+	let mut Stream: Vec<(u64, String, CommandRow)> = Vec::new();
 
 	for Session in &Ordered {
 		for Command in Commands(Session) {
@@ -981,12 +1010,12 @@ async fn Render_Main(
 
 	Stream.truncate(12);
 
-	let StreamRows:Vec<StreamEntry> = Stream
+	let StreamRows: Vec<StreamEntry> = Stream
 		.into_iter()
 		.map(|(Time, Trace, Command)| {
 			let CommandError = Command.Outcome == "error";
 
-			let Short:String = Trace.chars().take(8).collect();
+			let Short: String = Trace.chars().take(8).collect();
 
 			let Timing = match Command.Duration.is_empty() {
 				true => {
@@ -1011,28 +1040,28 @@ async fn Render_Main(
 			};
 
 			StreamEntry {
-				Error:CommandError,
+				Error: CommandError,
 
-				Href:Session_Href(&Trace, &Filter),
+				Href: Session_Href(&Trace, &Filter),
 
-				Time:Clock(Time),
+				Time: Clock(Time),
 
 				Short,
 
-				Command:Command.Command,
+				Command: Command.Command,
 
-				Args:Command.Args,
+				Args: Command.Args,
 
 				Timing,
 
-				ShowError:CommandError && !Command.Error.is_empty(),
+				ShowError: CommandError && !Command.Error.is_empty(),
 
-				ErrorText:Command.Error,
+				ErrorText: Command.Error,
 			}
 		})
 		.collect();
 
-	let Cards:Vec<SessionCard> = Ordered
+	let Cards: Vec<SessionCard> = Ordered
 		.iter()
 		.enumerate()
 		.map(|(Index, Session)| {
@@ -1045,7 +1074,7 @@ async fn Render_Main(
 
 			let Cmds = Commands(Session);
 
-			let CommandsView:Vec<CardCommand> = Cmds
+			let CommandsView: Vec<CardCommand> = Cmds
 				.iter()
 				.take(6)
 				.map(|Command| {
@@ -1074,25 +1103,25 @@ async fn Render_Main(
 					};
 
 					CardCommand {
-						Error:CommandError,
+						Error: CommandError,
 
-						Command:Command.Command.clone(),
+						Command: Command.Command.clone(),
 
-						Args:Command.Args.clone(),
+						Args: Command.Args.clone(),
 
 						Timing,
 
-						ShowError:CommandError && !Command.Error.is_empty(),
+						ShowError: CommandError && !Command.Error.is_empty(),
 
-						ErrorText:Command.Error.clone(),
+						ErrorText: Command.Error.clone(),
 					}
 				})
 				.collect();
 
 			SessionCard {
-				Service:Session.Service.to_uppercase(),
+				Service: Session.Service.to_uppercase(),
 
-				Plate:match Index % 4 {
+				Plate: match Index % 4 {
 					0 => "A",
 
 					1 => "B",
@@ -1102,17 +1131,17 @@ async fn Render_Main(
 					_ => "D",
 				},
 
-				IndexLabel:format!("{:02}", Index + 1),
+				IndexLabel: format!("{:02}", Index + 1),
 
-				Href:Session_Href(&Session.Trace, &Filter),
+				Href: Session_Href(&Session.Trace, &Filter),
 
 				Active,
 
-				Empty:Cmds.is_empty(),
+				Empty: Cmds.is_empty(),
 
-				Commands:CommandsView,
+				Commands: CommandsView,
 
-				ShortUpper:Session
+				ShortUpper: Session
 					.Trace
 					.chars()
 					.take(8)
@@ -1121,7 +1150,7 @@ async fn Render_Main(
 
 				Error,
 
-				StatusLabel:match Error {
+				StatusLabel: match Error {
 					true => "ERR",
 
 					false => {
@@ -1133,17 +1162,17 @@ async fn Render_Main(
 					},
 				},
 
-				CommandCount:Cmds.len(),
+				CommandCount: Cmds.len(),
 
-				SpanCount:Session.Spans.len(),
+				SpanCount: Session.Spans.len(),
 
-				StartLabel:match Session.Start > 0 {
+				StartLabel: match Session.Start > 0 {
 					true => Clock(Session.Start),
 
 					false => String::from("--:--:--"),
 				},
 
-				DurationLabel:match Session.End > Session.Start {
+				DurationLabel: match Session.End > Session.Start {
 					true => Millis(Session.Start, Session.End),
 
 					false => String::from("0.00 ms"),
@@ -1152,32 +1181,32 @@ async fn Render_Main(
 		})
 		.collect();
 
-	let Detail:Option<SessionDetail> = Current.as_ref().map(|Session| {
+	let Detail: Option<SessionDetail> = Current.as_ref().map(|Session| {
 		let Cmds = Commands(Session);
 
-		let CommandsView:Vec<CommandDetail> = Cmds
+		let CommandsView: Vec<CommandDetail> = Cmds
 			.iter()
 			.map(|Command| {
 				let CommandError = Command.Outcome == "error";
 
 				CommandDetail {
-					Error:CommandError,
+					Error: CommandError,
 
-					Time:Clock(Command.Time),
+					Time: Clock(Command.Time),
 
-					Command:Command.Command.clone(),
+					Command: Command.Command.clone(),
 
-					Args:Command.Args.clone(),
+					Args: Command.Args.clone(),
 
-					Outcome:Command.Outcome.clone(),
+					Outcome: Command.Outcome.clone(),
 
-					Duration:match Command.Duration.is_empty() {
+					Duration: match Command.Duration.is_empty() {
 						true => String::new(),
 
 						false => format!("{} ms", Command.Duration),
 					},
 
-					ErrorText:match Command.Error.is_empty() {
+					ErrorText: match Command.Error.is_empty() {
 						true => Command.Body.clone(),
 
 						false => Command.Error.clone(),
@@ -1186,25 +1215,25 @@ async fn Render_Main(
 			})
 			.collect();
 
-		let mut Logs:Vec<&LogRow> = Session.Logs.iter().collect();
+		let mut Logs: Vec<&LogRow> = Session.Logs.iter().collect();
 
 		Logs.sort_by_key(|Each| Each.Time);
 
-		let LogViews:Vec<LogDetail> = Logs
+		let LogViews: Vec<LogDetail> = Logs
 			.iter()
 			.map(|Log| {
 				let LogError = Log.Severity == "ERROR";
 
 				LogDetail {
-					Error:LogError,
+					Error: LogError,
 
-					Time:Clock(Log.Time),
+					Time: Clock(Log.Time),
 
-					Severity:Log.Severity.clone(),
+					Severity: Log.Severity.clone(),
 
-					Service:Log.Service.clone(),
+					Service: Log.Service.clone(),
 
-					Body:Log.Body.clone(),
+					Body: Log.Body.clone(),
 				}
 			})
 			.collect();
@@ -1212,7 +1241,7 @@ async fn Render_Main(
 		let SpanBase =
 			std::cmp::max(1, Session.End.saturating_sub(Session.Start)) as f64;
 
-		let SpanBars:Vec<SpanBar> = Session
+		let SpanBars: Vec<SpanBar> = Session
 			.Spans
 			.iter()
 			.map(|SpanRow| {
@@ -1233,15 +1262,15 @@ async fn Render_Main(
 				let Depth = Span_Depth(Session, SpanRow);
 
 				SpanBar {
-					Error:SpanError,
+					Error: SpanError,
 
-					Name:SpanRow.Name.clone(),
+					Name: SpanRow.Name.clone(),
 
-					DepthPx:Depth * 12,
+					DepthPx: Depth * 12,
 
-					Service:SpanRow.Service.clone(),
+					Service: SpanRow.Service.clone(),
 
-					BarClass:match SpanError {
+					BarClass: match SpanError {
 						true => "bg-light-on-surface",
 
 						false => {
@@ -1257,42 +1286,42 @@ async fn Render_Main(
 						},
 					},
 
-					Left:format!("{:.2}", Left),
+					Left: format!("{:.2}", Left),
 
-					Width:format!("{:.2}", Width),
+					Width: format!("{:.2}", Width),
 
-					Duration:Millis(SpanRow.Start, SpanRow.End),
+					Duration: Millis(SpanRow.Start, SpanRow.End),
 
-					ShowError:SpanRow.Error.is_some(),
+					ShowError: SpanRow.Error.is_some(),
 
-					ErrorText:SpanRow.Error.clone().unwrap_or_default(),
+					ErrorText: SpanRow.Error.clone().unwrap_or_default(),
 				}
 			})
 			.collect();
 
-		let SpanAttrs:Vec<SpanAttr> = Session
+		let SpanAttrs: Vec<SpanAttr> = Session
 			.Spans
 			.iter()
 			.map(|SpanRow| {
 				let SpanError = SpanRow.Error.is_some() || SpanRow.Status == 2;
 
 				SpanAttr {
-					Name:SpanRow.Name.clone(),
+					Name: SpanRow.Name.clone(),
 
-					ShortSpan:SpanRow.Span.chars().take(8).collect(),
+					ShortSpan: SpanRow.Span.chars().take(8).collect(),
 
-					Error:SpanError,
+					Error: SpanError,
 
-					Attrs:SpanRow
+					Attrs: SpanRow
 						.Attributes
 						.iter()
 						.map(|(Key, Value)| {
 							AttrRow {
-								Key:Key.clone(),
+								Key: Key.clone(),
 
-								Value:Value.clone(),
+								Value: Value.clone(),
 
-								IsErrorKey:Key == "repl.error"
+								IsErrorKey: Key == "repl.error"
 									|| Key == "error",
 							}
 						})
@@ -1302,33 +1331,33 @@ async fn Render_Main(
 			.collect();
 
 		SessionDetail {
-			TraceUpper:Session.Trace.to_uppercase(),
+			TraceUpper: Session.Trace.to_uppercase(),
 
-			ServiceUpper:Session.Service.to_uppercase(),
+			ServiceUpper: Session.Service.to_uppercase(),
 
-			ShowStart:Session.Start > 0,
+			ShowStart: Session.Start > 0,
 
-			StartLabel:Clock(Session.Start),
+			StartLabel: Clock(Session.Start),
 
-			ShowDuration:Session.End > Session.Start,
+			ShowDuration: Session.End > Session.Start,
 
-			DurationLabel:Millis(Session.Start, Session.End).to_uppercase(),
+			DurationLabel: Millis(Session.Start, Session.End).to_uppercase(),
 
-			HasRoot:Session.Root.is_some(),
+			HasRoot: Session.Root.is_some(),
 
-			SpanCount:Session.Spans.len(),
+			SpanCount: Session.Spans.len(),
 
-			LogCount:Session.Logs.len(),
+			LogCount: Session.Logs.len(),
 
-			Commands:CommandsView,
+			Commands: CommandsView,
 
-			Logs:LogViews,
+			Logs: LogViews,
 
-			Spans:SpanBars,
+			Spans: SpanBars,
 
 			SpanAttrs,
 
-			SpanEndLabel:Millis(Session.Start, Session.End).to_uppercase(),
+			SpanEndLabel: Millis(Session.Start, Session.End).to_uppercase(),
 		}
 	});
 
@@ -1404,7 +1433,7 @@ async fn Render_Main(
 
 /// Renders one row in the live command stream.
 #[component]
-async fn Stream_Row_View(cx:&Cx, Row:StreamEntry) -> Result<impl View> {
+async fn Stream_Row_View(cx: &Cx, Row: StreamEntry) -> Result<impl View> {
 	Ok(view! {
 		<div class=(class!("flex items-baseline justify-between gap-gutter-md", "bg-light-on-surface text-light-surface px-gutter-xs" if Row.Error))>
 			<span class=(class!("font-mono text-mono-md", "text-light-on-surface" if !Row.Error))>
@@ -1421,7 +1450,7 @@ async fn Stream_Row_View(cx:&Cx, Row:StreamEntry) -> Result<impl View> {
 
 /// Renders one command row inside a session plate.
 #[component]
-async fn Card_Command_View(cx:&Cx, Cmd:CardCommand) -> Result<impl View> {
+async fn Card_Command_View(cx: &Cx, Cmd: CardCommand) -> Result<impl View> {
 	Ok(view! {
 		<div class=(class!("flex items-baseline justify-between gap-gutter-md", "bg-light-on-surface text-light-surface px-gutter-xs" if Cmd.Error))>
 			<span class=(class!("font-mono text-mono-md", "text-light-on-surface" if !Cmd.Error))>"land> " (&Cmd.Command) " " (&Cmd.Args)</span>
@@ -1435,7 +1464,7 @@ async fn Card_Command_View(cx:&Cx, Cmd:CardCommand) -> Result<impl View> {
 
 /// Renders one session plate.
 #[component]
-async fn Session_Card_View(cx:&Cx, Card:SessionCard) -> Result<impl View> {
+async fn Session_Card_View(cx: &Cx, Card: SessionCard) -> Result<impl View> {
 	Ok(view! {
 		<li class="flex flex-col gap-gutter-sm">
 			<div class="flex items-center justify-between gap-gutter-sm">
@@ -1481,8 +1510,8 @@ async fn Session_Card_View(cx:&Cx, Card:SessionCard) -> Result<impl View> {
 /// Renders the selected session inspector.
 #[component]
 async fn Session_Detail_View(
-	cx:&Cx,
-	Detail:SessionDetail,
+	cx: &Cx,
+	Detail: SessionDetail,
 ) -> Result<impl View> {
 	Ok(view! {
 		<div class="flex flex-wrap items-baseline justify-between gap-gutter-md">
@@ -1580,7 +1609,7 @@ async fn Session_Detail_View(
 
 /// Renders one command row in the selected-session table.
 #[component]
-async fn Command_Detail_Row(cx:&Cx, Cmd:CommandDetail) -> Result<impl View> {
+async fn Command_Detail_Row(cx: &Cx, Cmd: CommandDetail) -> Result<impl View> {
 	Ok(view! {
 		<tr class=(class!(if Cmd.Error { "bg-light-on-surface text-light-surface" } else { "hover:bg-light-surface-container-low transition-colors duration-state-change" }))>
 			<td class=(class!("px-gutter-md py-gutter-sm font-mono text-mono-md", "text-light-on-surface-variant" if !Cmd.Error, "tabular-nums"))>(&Cmd.Time)</td>
@@ -1595,7 +1624,7 @@ async fn Command_Detail_Row(cx:&Cx, Cmd:CommandDetail) -> Result<impl View> {
 
 /// Renders one log row in the selected-session table.
 #[component]
-async fn Log_Detail_Row(cx:&Cx, Log:LogDetail) -> Result<impl View> {
+async fn Log_Detail_Row(cx: &Cx, Log: LogDetail) -> Result<impl View> {
 	Ok(view! {
 		<tr class=(class!(if Log.Error { "bg-light-on-surface text-light-surface" } else { "hover:bg-light-surface-container-low transition-colors duration-state-change" }))>
 			<td class=(class!("px-gutter-md py-gutter-sm font-mono text-mono-md", "text-light-on-surface-variant" if !Log.Error, "tabular-nums"))>(&Log.Time)</td>
@@ -1608,7 +1637,7 @@ async fn Log_Detail_Row(cx:&Cx, Log:LogDetail) -> Result<impl View> {
 
 /// Renders one span timeline row.
 #[component]
-async fn Span_Bar_View(cx:&Cx, Span:SpanBar) -> Result<impl View> {
+async fn Span_Bar_View(cx: &Cx, Span: SpanBar) -> Result<impl View> {
 	Ok(view! {
 		<div class="grid grid-cols-1 sm:grid-cols-[14rem_1fr_5.5rem] items-center gap-gutter-md">
 			<div class="font-mono text-mono-md text-light-on-surface truncate" title=(&Span.Name) style=(format!("padding-left:{}px", Span.DepthPx))>
@@ -1628,7 +1657,7 @@ async fn Span_Bar_View(cx:&Cx, Span:SpanBar) -> Result<impl View> {
 
 /// Renders one span attribute disclosure.
 #[component]
-async fn Span_Attr_View(cx:&Cx, Span:SpanAttr) -> Result<impl View> {
+async fn Span_Attr_View(cx: &Cx, Span: SpanAttr) -> Result<impl View> {
 	Ok(view! {
 		<details class="group bg-light-surface-container-low rounded-none px-gutter-md py-gutter-sm">
 			<summary class="flex items-center justify-between cursor-pointer list-none select-none text-light-on-surface">
@@ -1648,10 +1677,10 @@ async fn Span_Attr_View(cx:&Cx, Span:SpanAttr) -> Result<impl View> {
 #[query_params]
 struct Query {
 	/// Optional session filter text.
-	filter:Option<String>,
+	filter: Option<String>,
 
 	/// Optional selected trace id.
-	session:Option<String>,
+	session: Option<String>,
 }
 
 /// Starts the Topcoat server with the discovered router and asset bundle.
@@ -1678,7 +1707,7 @@ async fn main() {
 
 /// Home page handler rendering the live console shell.
 #[page]
-async fn home(cx:&Cx) -> Result<impl View> {
+async fn home(cx: &Cx) -> Result<impl View> {
 	let Query = query_params::<Query>(cx).ok();
 
 	let Filter =
@@ -1787,7 +1816,7 @@ async fn home(cx:&Cx) -> Result<impl View> {
 
 /// OTLP log ingest endpoint; always returns `ok`.
 #[route(POST "/v1/logs")]
-async fn logs(cx:&Cx, Body:Bytes) -> Result<String> {
+async fn logs(cx: &Cx, Body: Bytes) -> Result<String> {
 	match serde_json::from_slice::<Value>(&Body) {
 		Ok(Parsed) => Ingest_Logs(&Parsed),
 
@@ -1806,7 +1835,7 @@ async fn logs(cx:&Cx, Body:Bytes) -> Result<String> {
 
 /// OTLP trace ingest endpoint; always returns `ok`.
 #[route(POST "/v1/traces")]
-async fn traces(cx:&Cx, Body:Bytes) -> Result<String> {
+async fn traces(cx: &Cx, Body: Bytes) -> Result<String> {
 	match serde_json::from_slice::<Value>(&Body) {
 		Ok(Parsed) => Ingest_Spans(&Parsed),
 
@@ -1873,23 +1902,23 @@ mod Tests {
 	#[test]
 	fn filter_searches_command_and_span_attributes() {
 		let Session = Session {
-			Logs:vec![LogRow {
-				Attributes:vec![
+			Logs: vec![LogRow {
+				Attributes: vec![
 					(String::from("repl.command"), String::from("build")),
 					(String::from("repl.args"), String::from("target=Land")),
 				],
 
-				Body:String::from("done"),
+				Body: String::from("done"),
 				..LogRow::default()
 			}],
 
-			Spans:vec![SpanRow {
-				Attributes:vec![(
+			Spans: vec![SpanRow {
+				Attributes: vec![(
 					String::from("repl.phase"),
 					String::from("compile"),
 				)],
 
-				Name:String::from("repl.phase"),
+				Name: String::from("repl.phase"),
 				..SpanRow::default()
 			}],
 			..Session::default()

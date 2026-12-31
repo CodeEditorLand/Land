@@ -45,10 +45,10 @@ pub mod With_Capacity;
 #[derive(Debug)]
 pub struct Scratch {
 	/// The underlying bumpalo arena.
-	arena:bumpalo::Bump,
+	arena: bumpalo::Bump,
 
 	/// Bytes requested from the arena since construction or the last reset.
-	used:usize,
+	used: usize,
 }
 
 impl Default for Scratch {

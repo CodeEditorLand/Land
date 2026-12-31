@@ -21,7 +21,7 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
-fn Next(State:&mut u64) -> u64 {
+fn Next(State: &mut u64) -> u64 {
 	*State = State
 		.wrapping_mul(6_364_136_223_846_793_005)
 		.wrapping_add(1_442_695_040_888_963_407);
@@ -29,7 +29,7 @@ fn Next(State:&mut u64) -> u64 {
 	*State >> 33
 }
 
-fn RandomValue(State:&mut u64, Depth:usize) -> serde_json::Value {
+fn RandomValue(State: &mut u64, Depth: usize) -> serde_json::Value {
 	let Pick = Next(State) % if Depth == 0 { 5 } else { 8 };
 
 	match Pick {
@@ -110,7 +110,7 @@ fn EnforcesLimitsAndForbiddenKeys() {
 	assert_eq!(
 		Decode::Fn(
 			"1234567890",
-			&Limit::BoundaryLimit { MaxBytes:4, ..Limit.clone() }
+			&Limit::BoundaryLimit { MaxBytes: 4, ..Limit.clone() }
 		)
 		.unwrap_err()
 		.Code,
@@ -120,7 +120,7 @@ fn EnforcesLimitsAndForbiddenKeys() {
 	assert_eq!(
 		Decode::Fn(
 			"[[[]]]",
-			&Limit::BoundaryLimit { MaxDepth:1, ..Limit.clone() }
+			&Limit::BoundaryLimit { MaxDepth: 1, ..Limit.clone() }
 		)
 		.unwrap_err()
 		.Code,
@@ -130,7 +130,7 @@ fn EnforcesLimitsAndForbiddenKeys() {
 	assert!(
 		Decode::Fn(
 			"[[1]]",
-			&Limit::BoundaryLimit { MaxDepth:1, ..Limit.clone() }
+			&Limit::BoundaryLimit { MaxDepth: 1, ..Limit.clone() }
 		)
 		.is_ok()
 	);
@@ -138,7 +138,7 @@ fn EnforcesLimitsAndForbiddenKeys() {
 	assert_eq!(
 		Decode::Fn(
 			"{\"a\":{\"b\":1}}",
-			&Limit::BoundaryLimit { MaxNodes:2, ..Limit.clone() }
+			&Limit::BoundaryLimit { MaxNodes: 2, ..Limit.clone() }
 		)
 		.unwrap_err()
 		.Code,
@@ -148,7 +148,7 @@ fn EnforcesLimitsAndForbiddenKeys() {
 	assert_eq!(
 		Encode::Fn(
 			&serde_json::json!("abcd"),
-			&Limit::BoundaryLimit { MaxStringLength:3, ..Limit.clone() }
+			&Limit::BoundaryLimit { MaxStringLength: 3, ..Limit.clone() }
 		)
 		.unwrap_err()
 		.Code,
@@ -158,7 +158,7 @@ fn EnforcesLimitsAndForbiddenKeys() {
 	assert_eq!(
 		Encode::Fn(
 			&serde_json::json!([1, 2]),
-			&Limit::BoundaryLimit { MaxArrayLength:1, ..Limit.clone() }
+			&Limit::BoundaryLimit { MaxArrayLength: 1, ..Limit.clone() }
 		)
 		.unwrap_err()
 		.Code,
@@ -168,7 +168,7 @@ fn EnforcesLimitsAndForbiddenKeys() {
 	assert_eq!(
 		Encode::Fn(
 			&serde_json::json!({ "a": 1, "b": 2 }),
-			&Limit::BoundaryLimit { MaxObjectKeys:1, ..Limit.clone() }
+			&Limit::BoundaryLimit { MaxObjectKeys: 1, ..Limit.clone() }
 		)
 		.unwrap_err()
 		.Code,
@@ -189,7 +189,7 @@ fn EnforcesLimitsAndForbiddenKeys() {
 	assert!(
 		Decode::Fn(
 			"{\"__proto__\":1}",
-			&Limit::BoundaryLimit { ForbiddenKeys:vec![], ..Limit.clone() }
+			&Limit::BoundaryLimit { ForbiddenKeys: vec![], ..Limit.clone() }
 		)
 		.is_ok()
 	);
@@ -197,7 +197,7 @@ fn EnforcesLimitsAndForbiddenKeys() {
 	assert!(
 		Encode::Fn(
 			&serde_json::json!(1),
-			&Limit::BoundaryLimit { MaxBytes:0, ..Limit.clone() }
+			&Limit::BoundaryLimit { MaxBytes: 0, ..Limit.clone() }
 		)
 		.is_err()
 	);
@@ -215,7 +215,7 @@ fn ChecksRecordPolicy() {
 	);
 
 	let Allow = Limit::BoundaryLimit {
-		UnknownFields:Limit::UnknownFieldPolicy::Allow,
+		UnknownFields: Limit::UnknownFieldPolicy::Allow,
 		..Limit.clone()
 	};
 
@@ -292,18 +292,21 @@ fn FuzzRoundTripAndHostileText() {
 		assert_eq!(Decoded, Value);
 	}
 
-	let Alphabet:Vec<char> =
+	let Alphabet: Vec<char> =
 		"{}[],:\"\\0123456789abcdefghijklmnopqrstuvwxyz \n\t".chars().collect();
 
 	for _ in 0..1500 {
 		let Length = (Next(&mut State) % 48) as usize;
 
-		let Text:String = (0..Length)
+		let Text: String = (0..Length)
 			.map(|_| Alphabet[(Next(&mut State) as usize) % Alphabet.len()])
 			.collect();
 
-		let Limit =
-			Limit::BoundaryLimit { MaxDepth:16, MaxNodes:200, ..Limit.clone() };
+		let Limit = Limit::BoundaryLimit {
+			MaxDepth: 16,
+			MaxNodes: 200,
+			..Limit.clone()
+		};
 
 		let _ = Decode::Fn(&Text, &Limit);
 	}

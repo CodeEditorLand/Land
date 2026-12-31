@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Summary::Type::New::Fn` MUST keep language, items, imports and bytes in the
-//!   canonical summary Container row body.
-//! - `Summary::Type::Count::Fn` MUST count only items of that kind in source order.
+//! - `Summary::Type::New::Fn` MUST keep language, items, imports and bytes in
+//!   the canonical summary Container row body.
+//! - `Summary::Type::Count::Fn` MUST count only items of that kind in source
+//!   order.
 //! - The summary row MUST be content-addressed and project canonical
 //!   `Link<Contains>` and `Link<References>` relations.
 //!

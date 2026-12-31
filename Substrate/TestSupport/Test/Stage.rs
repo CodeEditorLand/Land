@@ -12,13 +12,19 @@
 //!   `LAND_SHARED_CACHE` / `LAND_REACTOR_BUILD` variables it isolates.
 
 use Hosted::Stage::{
-	Cache::{Digest_Outputs, Identity, Manager_Of, Marker, Output, Output_State},
+	Cache::{
+		Digest_Outputs,
+		Identity,
+		Manager_Of,
+		Marker,
+		Output,
+		Output_State,
+	},
 	Cache_Status,
 	Emit,
 	Record,
 	Why_Rebuilt,
 };
-
 use TestSupport::Stage::{
 	Bumped_Configuration,
 	Bumped_Generator,
@@ -44,12 +50,17 @@ fn Fn() {
 	assert!(Marker_For::Fn(&Root, "test-stage", "slot").is_none());
 
 	let Outputs = vec![Output {
-		At:Root.join("out.txt").display().to_string(),
+		At: Root.join("out.txt").display().to_string(),
 
-		Digest:String::from("digest"),
+		Digest: String::from("digest"),
 	}];
 
-	let Recorded = Marker::New("Test.Stage", &Identity, &Digest_Outputs(&Outputs), Outputs);
+	let Recorded = Marker::New(
+		"Test.Stage",
+		&Identity,
+		&Digest_Outputs(&Outputs),
+		Outputs,
+	);
 
 	Manager_Of(&Root)
 		.Write(&Identity.Key().expect("valid identity"), &Recorded)
@@ -68,13 +79,15 @@ fn Fn() {
 		.With_Input("input-digest")
 		.With_Configuration("configuration-digest");
 
-	let (Cold_Cache, Cold_Why) = Probe_Why::Fn(&Root, &Absent, |_| Output_State::Current);
+	let (Cold_Cache, Cold_Why) =
+		Probe_Why::Fn(&Root, &Absent, |_| Output_State::Current);
 
 	assert_eq!(Cold_Cache, Cache_Status::Miss);
 
 	assert_eq!(Cold_Why, Why_Rebuilt::Cold);
 
-	let (Hit_Cache, Hit_Why) = Probe_Why::Fn(&Root, &Identity, |_| Output_State::Current);
+	let (Hit_Cache, Hit_Why) =
+		Probe_Why::Fn(&Root, &Identity, |_| Output_State::Current);
 
 	assert_eq!(Hit_Cache, Cache_Status::Hit);
 
@@ -112,18 +125,18 @@ fn Capture() {
 	Capture::Clear::Fn();
 
 	let First = Record {
-		Stage:String::from("Test.Capture"),
-		Owner:String::from("Test"),
-		Timestamp_Millis:0,
-		Wall_Millis:0,
-		CPU_Millis:None,
-		Peak_Memory_Bytes:None,
-		Input_Digest:None,
-		Output_Digest:None,
-		Cache:Cache_Status::Hit,
-		Why_Rebuilt:Why_Rebuilt::Current,
-		Changed:false,
-		Success:true,
+		Stage: String::from("Test.Capture"),
+		Owner: String::from("Test"),
+		Timestamp_Millis: 0,
+		Wall_Millis: 0,
+		CPU_Millis: None,
+		Peak_Memory_Bytes: None,
+		Input_Digest: None,
+		Output_Digest: None,
+		Cache: Cache_Status::Hit,
+		Why_Rebuilt: Why_Rebuilt::Current,
+		Changed: false,
+		Success: true,
 	};
 
 	let mut Second = First.clone();
@@ -142,5 +155,7 @@ fn Capture() {
 
 	Capture::Clear::Fn();
 
-	assert!(std::panic::catch_unwind(|| Capture::Last::Fn("Test.Capture")).is_err());
+	assert!(
+		std::panic::catch_unwind(|| Capture::Last::Fn("Test.Capture")).is_err()
+	);
 }

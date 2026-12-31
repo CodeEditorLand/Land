@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Capture::Ring::New::Fn(<Capacity>)` MUST bound the ring to
-//!   `<Capacity>` entries and drop the oldest on overflow.
+//! - `Capture::Ring::New::Fn(<Capacity>)` MUST bound the ring to `<Capacity>`
+//!   entries and drop the oldest on overflow.
 //! - `Capture::Fn::Fn(<Word>, <Field>)` MUST push one cleaned entry into the
 //!   process-wide ring.
 //! - `Capture::Drain::Fn()` MUST take every captured entry, oldest first, and

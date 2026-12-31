@@ -39,8 +39,8 @@ pub mod Verify;
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct KernelCarried<Identity, Item> {
 	/// The identity the item is carried under.
-	pub Identity:Identity,
+	pub Identity: Identity,
 
 	/// The item carried by the identity.
-	pub Item:Item,
+	pub Item: Item,
 }

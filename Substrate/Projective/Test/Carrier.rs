@@ -2,7 +2,11 @@
 
 #[test]
 fn Projection_And_Cell_Rows_Are_Canonical() {
-	let Projection = Projective::Carrier::Projection_From("Element/Common", "File.rs", "text");
+	let Projection = Projective::Carrier::Projection_From(
+		"Element/Common",
+		"File.rs",
+		"text",
+	);
 
 	assert!(Projection.Validate().is_ok());
 

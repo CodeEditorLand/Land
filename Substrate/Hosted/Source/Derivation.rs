@@ -98,9 +98,9 @@ pub mod Drift;
 pub mod Incremental;
 
 /// Engine version folded into every cache key and persistent record.
-pub const MachineVersion:&str = "land-derivation/1";
+pub const MachineVersion: &str = "land-derivation/1";
 
-fn Lock<T>(Value:&Mutex<T>) -> MutexGuard<'_, T> {
+fn Lock<T>(Value: &Mutex<T>) -> MutexGuard<'_, T> {
 	Value.lock().unwrap_or_else(crate::Poison::Recover::Fn)
 }
 
@@ -114,7 +114,7 @@ pub struct Key(pub String);
 impl Key {
 	/// Length-prefixed SHA-256 of the ordered parts; unambiguous across
 	/// concatenation.
-	pub fn Of(Parts:&[&[u8]]) -> Self {
+	pub fn Of(Parts: &[&[u8]]) -> Self {
 		let mut Stream = crate::Digest::Stream::DigestStream::New();
 
 		for Part in Parts {
@@ -135,7 +135,7 @@ impl Key {
 }
 
 impl fmt::Display for Key {
-	fn fmt(&self, Formatter:&mut fmt::Formatter<'_>) -> fmt::Result {
+	fn fmt(&self, Formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
 		Formatter.write_str(&self.0)
 	}
 }
@@ -158,29 +158,33 @@ pub enum ErrorKind {
 /// One refused derivation operation, naming its owning domain.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Error {
-	pub Domain:String,
-	pub Kind:ErrorKind,
-	pub Message:String,
+	pub Domain: String,
+	pub Kind: ErrorKind,
+	pub Message: String,
 }
 
 impl Error {
-	pub fn New(Domain:&str, Kind:ErrorKind, Message:impl Into<String>) -> Self {
-		Error { Domain:Domain.to_string(), Kind, Message:Message.into() }
+	pub fn New(
+		Domain: &str,
+		Kind: ErrorKind,
+		Message: impl Into<String>,
+	) -> Self {
+		Error { Domain: Domain.to_string(), Kind, Message: Message.into() }
 	}
 
 	/// A domain computation error (`ErrorKind::Derive`).
-	pub fn Fn(Domain:&str, Message:impl Into<String>) -> Self {
+	pub fn Fn(Domain: &str, Message: impl Into<String>) -> Self {
 		Self::New(Domain, ErrorKind::Derive, Message)
 	}
 
 	/// An input or fingerprint error (`ErrorKind::Input`).
-	pub fn Input(Domain:&str, Message:impl Into<String>) -> Self {
+	pub fn Input(Domain: &str, Message: impl Into<String>) -> Self {
 		Self::New(Domain, ErrorKind::Input, Message)
 	}
 }
 
 impl fmt::Display for Error {
-	fn fmt(&self, Formatter:&mut fmt::Formatter<'_>) -> fmt::Result {
+	fn fmt(&self, Formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
 		write!(Formatter, "{}: {}", self.Domain, self.Message)
 	}
 }
@@ -190,18 +194,18 @@ impl std::error::Error for Error {}
 /// Canonical length-prefixed bytes describing a domain's direct inputs.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Fingerprint {
-	Bytes:Vec<u8>,
+	Bytes: Vec<u8>,
 
 	/// Base key already computed by `Incremental::Fingerprint_Of` for this
 	/// exact fingerprint; `Machine::Key_Of` returns it without re-hashing.
-	Precomputed:Option<Key>,
+	Precomputed: Option<Key>,
 }
 
 impl Fingerprint {
 	pub fn New() -> Self { Self::default() }
 
 	/// Append length-prefixed bytes.
-	pub fn Bytes(&mut self, Bytes:&[u8]) -> &mut Self {
+	pub fn Bytes(&mut self, Bytes: &[u8]) -> &mut Self {
 		self.Precomputed = None;
 		self.Bytes.extend_from_slice(&(Bytes.len() as u64).to_le_bytes());
 		self.Bytes.extend_from_slice(Bytes);
@@ -209,28 +213,30 @@ impl Fingerprint {
 	}
 
 	/// Append a length-prefixed UTF-8 string.
-	pub fn Text(&mut self, Text:&str) -> &mut Self {
+	pub fn Text(&mut self, Text: &str) -> &mut Self {
 		self.Bytes(Text.as_bytes())
 	}
 
 	/// Append a content-addressed key.
-	pub fn Key(&mut self, Each:&Key) -> &mut Self { self.Text(Each.As_Str()) }
+	pub fn Key(&mut self, Each: &Key) -> &mut Self { self.Text(Each.As_Str()) }
 
 	/// Append one little-endian 64-bit integer.
-	pub fn U64(&mut self, Value:u64) -> &mut Self {
+	pub fn U64(&mut self, Value: u64) -> &mut Self {
 		self.Bytes(&Value.to_le_bytes())
 	}
 
 	/// Append one `usize` as 64 bits.
-	pub fn Usize(&mut self, Value:usize) -> &mut Self { self.U64(Value as u64) }
+	pub fn Usize(&mut self, Value: usize) -> &mut Self {
+		self.U64(Value as u64)
+	}
 
 	/// Append one boolean.
-	pub fn Bool(&mut self, Value:bool) -> &mut Self {
+	pub fn Bool(&mut self, Value: bool) -> &mut Self {
 		self.U64(u64::from(Value))
 	}
 
 	/// Append one JSON value in compact deterministic encoding.
-	pub fn JSON(&mut self, Value:&serde_json::Value) -> &mut Self {
+	pub fn JSON(&mut self, Value: &serde_json::Value) -> &mut Self {
 		match serde_json::to_vec(Value) {
 			Ok(Bytes) => {
 				self.Bytes(&Bytes);
@@ -245,9 +251,9 @@ impl Fingerprint {
 	}
 
 	/// Append one serialisable value in compact deterministic encoding.
-	pub fn Serialize<T:Serialize>(
+	pub fn Serialize<T: Serialize>(
 		&mut self,
-		Value:&T,
+		Value: &T,
 	) -> Result<&mut Self, Error> {
 		let Bytes = serde_json::to_vec(Value)
 			.map_err(|Why| Error::Input("Fingerprint", Why.to_string()))?;
@@ -261,7 +267,7 @@ impl Fingerprint {
 	/// The bytes themselves enter the fingerprint, so any content change
 	/// changes the key. Callers that want a fixed-size content address pass
 	/// the file through `crate::Digest::Bytes::Fn` and `Key` instead.
-	pub fn Path(&mut self, Path:&Path) -> Result<&mut Self, Error> {
+	pub fn Path(&mut self, Path: &Path) -> Result<&mut Self, Error> {
 		let Bytes = std::fs::read(Path).map_err(|Why| {
 			Error::Input("Fingerprint", format!("{}: {Why}", Path.display()))
 		})?;
@@ -291,11 +297,11 @@ pub enum Severity {
 /// One diagnostic emitted by a domain or its nested derivation.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Finding {
-	pub Domain:String,
-	pub Severity:Severity,
-	pub Code:String,
-	pub Message:String,
-	pub Subject:Option<String>,
+	pub Domain: String,
+	pub Severity: Severity,
+	pub Code: String,
+	pub Message: String,
+	pub Subject: Option<String>,
 }
 
 // Carrier subject Kind for one derivation finding row.
@@ -306,25 +312,28 @@ pub type FindingContainer = Carrier::Container<FindingKind>;
 pub type FindingNotice = Carrier::Notice<FindingKind>;
 impl Finding {
 	/// Wraps this finding in one canonical Container row.
-	pub fn Into_Container(&self, NoticeID:impl Into<String>) -> FindingContainer {
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> FindingContainer {
 		FindingContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }
 
 impl Finding {
 	pub fn New(
-		Domain:&str,
-		Severity:Severity,
-		Code:&str,
-		Message:impl Into<String>,
-		Subject:Option<&str>,
+		Domain: &str,
+		Severity: Severity,
+		Code: &str,
+		Message: impl Into<String>,
+		Subject: Option<&str>,
 	) -> Self {
 		Finding {
-			Domain:Domain.to_string(),
+			Domain: Domain.to_string(),
 			Severity,
-			Code:Code.to_string(),
-			Message:Message.into(),
-			Subject:Subject.map(str::to_string),
+			Code: Code.to_string(),
+			Message: Message.into(),
+			Subject: Subject.map(str::to_string),
 		}
 	}
 }
@@ -334,43 +343,43 @@ impl Finding {
 	Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize,
 )]
 pub struct Dependency {
-	pub Domain:String,
-	pub Version:String,
-	pub Input:Key,
-	pub Key:Key,
+	pub Domain: String,
+	pub Version: String,
+	pub Input: Key,
+	pub Key: Key,
 }
 
 /// Deterministic provenance of one derivation result.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Certificate {
 	#[serde(default)]
-	pub Schema:String,
-	pub Machine:String,
-	pub Domain:String,
+	pub Schema: String,
+	pub Machine: String,
+	pub Domain: String,
 	#[serde(default)]
-	pub Generator:String,
-	pub Version:String,
+	pub Generator: String,
+	pub Version: String,
 	/// Base key: machine version, domain id/version and direct input
 	/// fingerprint.
-	pub Input:Key,
+	pub Input: Key,
 	/// Final key: base key folded with sorted predecessor dependencies.
-	pub Key:Key,
-	pub Dependencies:Vec<Dependency>,
+	pub Key: Key,
+	pub Dependencies: Vec<Dependency>,
 	#[serde(default)]
-	pub Stages:Vec<crate::Certificate::Stage>,
+	pub Stages: Vec<crate::Certificate::Stage>,
 	#[serde(default)]
-	pub Inputs:Vec<crate::Certificate::DigestRow>,
+	pub Inputs: Vec<crate::Certificate::DigestRow>,
 	#[serde(default)]
-	pub Outputs:Vec<crate::Certificate::DigestRow>,
-	pub Findings:Vec<Finding>,
+	pub Outputs: Vec<crate::Certificate::DigestRow>,
+	pub Findings: Vec<Finding>,
 	#[serde(default)]
-	pub Invariants:Vec<crate::Certificate::Invariant>,
+	pub Invariants: Vec<crate::Certificate::Invariant>,
 	#[serde(default)]
-	pub Regen:String,
+	pub Regen: String,
 	#[serde(default)]
-	pub Policy:String,
+	pub Policy: String,
 	#[serde(default)]
-	pub Metadata:BBTreeMap<String, serde_json::Value>,
+	pub Metadata: BBTreeMap<String, serde_json::Value>,
 }
 
 // Carrier subject Kind for one derivation certificate row.
@@ -381,7 +390,10 @@ pub type CertificateContainer = Carrier::Container<CertificateKind>;
 pub type CertificateNotice = Carrier::Notice<CertificateKind>;
 impl Certificate {
 	/// Wraps this derivation certificate in one canonical Container row.
-	pub fn Into_Container(&self, NoticeID:impl Into<String>) -> CertificateContainer {
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> CertificateContainer {
 		CertificateContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }
@@ -389,13 +401,13 @@ impl Certificate {
 /// One text artifact projected from a typed output.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Artifact {
-	pub Path:PathBuf,
-	pub Text:String,
+	pub Path: PathBuf,
+	pub Text: String,
 }
 
 impl Artifact {
-	pub fn New(Path:impl Into<PathBuf>, Text:impl Into<String>) -> Self {
-		Artifact { Path:Path.into(), Text:Text.into() }
+	pub fn New(Path: impl Into<PathBuf>, Text: impl Into<String>) -> Self {
+		Artifact { Path: Path.into(), Text: Text.into() }
 	}
 }
 
@@ -412,43 +424,43 @@ pub enum Cache {
 	Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize,
 )]
 pub struct Stats {
-	pub Computed:u64,
-	pub MemoryHits:u64,
-	pub PersistentHits:u64,
-	pub Emitted:u64,
-	pub Changed:u64,
+	pub Computed: u64,
+	pub MemoryHits: u64,
+	pub PersistentHits: u64,
+	pub Emitted: u64,
+	pub Changed: u64,
 }
 
 /// The typed result of one derivation.
 #[derive(Clone, Debug)]
 pub struct Outcome<T> {
-	pub Value:T,
+	pub Value: T,
 	/// Final key including predecessor dependencies.
-	pub Key:Key,
+	pub Key: Key,
 	/// Base key of the direct input fingerprint.
-	pub Input:Key,
-	pub Cache:Cache,
-	pub Dependencies:Vec<Dependency>,
-	pub Findings:Vec<Finding>,
-	pub Certificate:Certificate,
+	pub Input: Key,
+	pub Cache: Cache,
+	pub Dependencies: Vec<Dependency>,
+	pub Findings: Vec<Finding>,
+	pub Certificate: Certificate,
 }
 
 /// One emitted artifact and whether its bytes changed.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Emitted {
-	pub Path:PathBuf,
-	pub Changed:bool,
+	pub Path: PathBuf,
+	pub Changed: bool,
 }
 
 /// The typed result plus write-if-changed emission report.
 #[derive(Clone, Debug)]
 pub struct Emission<T> {
-	pub Value:T,
-	pub Key:Key,
-	pub Cache:Cache,
-	pub Emitted:Vec<Emitted>,
-	pub Findings:Vec<Finding>,
-	pub Certificate:Certificate,
+	pub Value: T,
+	pub Key: Key,
+	pub Cache: Cache,
+	pub Emitted: Vec<Emitted>,
+	pub Findings: Vec<Finding>,
+	pub Certificate: Certificate,
 }
 
 /// One typed compile-time derivation domain.
@@ -457,19 +469,19 @@ pub trait Domain: Send + Sync + 'static {
 	type Output: Clone + Send + Sync + 'static;
 
 	/// Stable domain id (e.g. `Maintain.FactKeys`).
-	const ID:&'static str;
+	const ID: &'static str;
 
 	/// Semantic version of the derivation; bump when output can change.
-	const VERSION:&'static str;
+	const VERSION: &'static str;
 
 	/// Canonical fingerprint of every direct input and any predecessor keys
 	/// carried in the input.
-	fn Fingerprint(Input:&Self::Input) -> Result<Fingerprint, Error>;
+	fn Fingerprint(Input: &Self::Input) -> Result<Fingerprint, Error>;
 
 	/// Pure computation: read inputs and return the typed result; no writes.
 	fn Derive(
-		Input:&Self::Input,
-		Context:&Context<'_>,
+		Input: &Self::Input,
+		Context: &Context<'_>,
 	) -> Result<Self::Output, Error>;
 
 	/// Optional domain provenance projection: fill `Stages`, `Inputs`,
@@ -477,17 +489,17 @@ pub trait Domain: Send + Sync + 'static {
 	/// other certificate fields from the typed input/output before the
 	/// certificate is memoized and persisted. Default is a no-op.
 	fn Provenance(
-		_Input:&Self::Input,
-		_Output:&Self::Output,
-		_Certificate:&mut Certificate,
+		_Input: &Self::Input,
+		_Output: &Self::Output,
+		_Certificate: &mut Certificate,
 	) {
 	}
 
 	/// Optional persistent-cache encoding; pair with `Decode`.
-	fn Encode(_Output:&Self::Output) -> Option<Vec<u8>> { None }
+	fn Encode(_Output: &Self::Output) -> Option<Vec<u8>> { None }
 
 	/// Optional persistent-cache decoding; `None` is a cache miss.
-	fn Decode(_Bytes:&[u8]) -> Option<Self::Output> { None }
+	fn Decode(_Bytes: &[u8]) -> Option<Self::Output> { None }
 
 	/// Optional verifiable output identity bytes of one typed derivation
 	/// output: a deterministic encoding owned by the domain. `Digest_Output`
@@ -495,12 +507,15 @@ pub trait Domain: Send + Sync + 'static {
 	/// the derived value itself; the default reuses the persistent-cache
 	/// `Encode` codec. `None` means the domain exposes no verifiable output
 	/// identity and its zero-artifact stage stays uncached.
-	fn Output_Identity(Output:&Self::Output) -> Option<Vec<u8>> {
+	fn Output_Identity(Output: &Self::Output) -> Option<Vec<u8>> {
 		Self::Encode(Output)
 	}
 
 	/// Optional write-if-changed artifacts projected from the typed output.
-	fn Artifacts(_Input:&Self::Input, _Output:&Self::Output) -> Vec<Artifact> {
+	fn Artifacts(
+		_Input: &Self::Input,
+		_Output: &Self::Output,
+	) -> Vec<Artifact> {
 		Vec::new()
 	}
 }
@@ -508,18 +523,18 @@ pub trait Domain: Send + Sync + 'static {
 /// SHA-256 content address of one derived typed output through the domain's
 /// `Output_Identity` bytes; `None` when the domain exposes no verifiable
 /// output identity.
-pub fn Digest_Output<D:Domain>(Output:&D::Output) -> Option<String> {
+pub fn Digest_Output<D: Domain>(Output: &D::Output) -> Option<String> {
 	D::Output_Identity(Output).map(|Bytes| crate::Digest::Bytes::Fn(&Bytes))
 }
 
 /// Canonical stage-cache output row location of a zero-artifact derivation's
 /// verified output digest: `derivation:<Domain>#Output`.
-pub fn Output_Identity_At(Domain:&str) -> String {
+pub fn Output_Identity_At(Domain: &str) -> String {
 	format!("derivation:{Domain}#Output")
 }
 
 /// The domain id named by one stage-cache output identity row, if any.
-pub fn Output_Identity_Domain(At:&str) -> Option<&str> {
+pub fn Output_Identity_Domain(At: &str) -> Option<&str> {
 	At.strip_prefix("derivation:")?.strip_suffix("#Output")
 }
 
@@ -528,11 +543,11 @@ pub fn Output_Identity_Domain(At:&str) -> Option<&str> {
 /// verifiable output identity. The row's `derivation:<Domain>#Output`
 /// selector is virtual: `Hosted::Stage::Cache` never object-stores or restores
 /// it, and a fresh worktree re-derives and re-verifies it locally.
-pub fn Output_Identity_Row<D:Domain>(
-	Output:&D::Output,
+pub fn Output_Identity_Row<D: Domain>(
+	Output: &D::Output,
 ) -> Option<crate::Stage::Cache::Output> {
 	Digest_Output::<D>(Output).map(|Digest| {
-		crate::Stage::Cache::Output { At:Output_Identity_At(D::ID), Digest }
+		crate::Stage::Cache::Output { At: Output_Identity_At(D::ID), Digest }
 	})
 }
 
@@ -546,14 +561,14 @@ pub fn Output_Identity_Row<D:Domain>(
 /// foreign or unverifiable identity row never hits. Identity rows stay
 /// local-verified: they are never object-stored or restored from the shared
 /// cache.
-pub fn Verify_Stage_Outputs<D:Domain>(
-	Root:&std::path::Path,
+pub fn Verify_Stage_Outputs<D: Domain>(
+	Root: &std::path::Path,
 
-	Input:&D::Input,
+	Input: &D::Input,
 
-	Output:&D::Output,
+	Output: &D::Output,
 
-	Outputs:&[crate::Stage::Cache::Output],
+	Outputs: &[crate::Stage::Cache::Output],
 ) -> crate::Stage::Cache::Output_State {
 	if Outputs.is_empty() {
 		return crate::Stage::Cache::Output_State::Missing;
@@ -570,7 +585,7 @@ pub fn Verify_Stage_Outputs<D:Domain>(
 
 	let mut State = crate::Stage::Cache::Output_State::Current;
 
-	let mut Files:Vec<crate::Stage::Cache::Output> = Vec::new();
+	let mut Files: Vec<crate::Stage::Cache::Output> = Vec::new();
 
 	for Each in Outputs {
 		match Output_Identity_Domain(&Each.At) {
@@ -609,11 +624,17 @@ pub fn Verify_Stage_Outputs<D:Domain>(
 
 /// Raw persistent-cache storage for one record per domain and base key.
 pub trait Store: Send + Sync + 'static {
-	fn Get(&self, Domain:&str, Input:&Key) -> Result<Option<Vec<u8>>, String>;
+	fn Get(&self, Domain: &str, Input: &Key)
+	-> Result<Option<Vec<u8>>, String>;
 
-	fn Put(&self, Domain:&str, Input:&Key, Bytes:&[u8]) -> Result<(), String>;
+	fn Put(
+		&self,
+		Domain: &str,
+		Input: &Key,
+		Bytes: &[u8],
+	) -> Result<(), String>;
 
-	fn Remove(&self, Domain:&str, Input:&Key) -> Result<(), String>;
+	fn Remove(&self, Domain: &str, Input: &Key) -> Result<(), String>;
 
 	fn Clear(&self) -> Result<(), String>;
 }
@@ -621,18 +642,18 @@ pub trait Store: Send + Sync + 'static {
 /// Filesystem store rooted at one caller-owned cache directory.
 #[derive(Clone, Debug)]
 pub struct FileStore {
-	Root:PathBuf,
+	Root: PathBuf,
 }
 
 impl FileStore {
-	pub fn New(Root:impl Into<PathBuf>) -> Self {
-		FileStore { Root:Root.into() }
+	pub fn New(Root: impl Into<PathBuf>) -> Self {
+		FileStore { Root: Root.into() }
 	}
 
 	pub fn Root(&self) -> &Path { &self.Root }
 
-	fn Safe_Domain(Domain:&str) -> String {
-		let Cleaned:String = Domain
+	fn Safe_Domain(Domain: &str) -> String {
+		let Cleaned: String = Domain
 			.chars()
 			.map(|Character| {
 				if Character.is_ascii_alphanumeric()
@@ -656,7 +677,7 @@ impl FileStore {
 		}
 	}
 
-	fn Path_Of(&self, Domain:&str, Input:&Key) -> Result<PathBuf, String> {
+	fn Path_Of(&self, Domain: &str, Input: &Key) -> Result<PathBuf, String> {
 		if !Input.Is_Canonical() {
 			return Err(format!(
 				"derivation cache key is not canonical: {}",
@@ -672,7 +693,11 @@ impl FileStore {
 }
 
 impl Store for FileStore {
-	fn Get(&self, Domain:&str, Input:&Key) -> Result<Option<Vec<u8>>, String> {
+	fn Get(
+		&self,
+		Domain: &str,
+		Input: &Key,
+	) -> Result<Option<Vec<u8>>, String> {
 		let Path = self.Path_Of(Domain, Input)?;
 
 		match std::fs::read(&Path) {
@@ -684,7 +709,12 @@ impl Store for FileStore {
 		}
 	}
 
-	fn Put(&self, Domain:&str, Input:&Key, Bytes:&[u8]) -> Result<(), String> {
+	fn Put(
+		&self,
+		Domain: &str,
+		Input: &Key,
+		Bytes: &[u8],
+	) -> Result<(), String> {
 		let Path = self.Path_Of(Domain, Input)?;
 
 		let Text = std::str::from_utf8(Bytes).map_err(|Why| {
@@ -694,7 +724,7 @@ impl Store for FileStore {
 		crate::File::WriteAtomic::Fn(&Path, Text)
 	}
 
-	fn Remove(&self, Domain:&str, Input:&Key) -> Result<(), String> {
+	fn Remove(&self, Domain: &str, Input: &Key) -> Result<(), String> {
 		let Path = self.Path_Of(Domain, Input)?;
 
 		match std::fs::remove_file(&Path) {
@@ -718,15 +748,15 @@ impl Store for FileStore {
 }
 
 struct MemoEntry<Output> {
-	Value:Output,
-	Certificate:Certificate,
+	Value: Output,
+	Certificate: Certificate,
 }
 
 #[derive(Serialize, Deserialize)]
 struct Record {
 	#[serde(flatten)]
-	Certificate:Certificate,
-	Output:String,
+	Certificate: Certificate,
+	Output: String,
 }
 
 /// Optional hook run before a domain's fingerprint is computed.
@@ -736,43 +766,46 @@ struct Record {
 /// thread-safe and must not write derivation outputs; an error aborts the
 /// derivation.
 pub trait Prelude: Send + Sync + 'static {
-	fn Prepare(&self, Domain:&str) -> Result<(), Error>;
+	fn Prepare(&self, Domain: &str) -> Result<(), Error>;
 }
 
 /// The shared in-process derivation machine.
 pub struct Machine {
-	Version:String,
-	Memo:Mutex<BBTreeMap<TypeId, BBTreeMap<Key, Arc<dyn Any + Send + Sync>>>>,
-	Store:Option<Arc<dyn Store>>,
-	Prelude:Option<Arc<dyn Prelude>>,
-	Stats:Mutex<Stats>,
+	Version: String,
+	Memo: Mutex<BBTreeMap<TypeId, BBTreeMap<Key, Arc<dyn Any + Send + Sync>>>>,
+	Store: Option<Arc<dyn Store>>,
+	Prelude: Option<Arc<dyn Prelude>>,
+	Stats: Mutex<Stats>,
 }
 
 impl Machine {
 	pub fn New() -> Self { Self::With_Version(MachineVersion) }
 
-	pub fn With_Version(Version:&str) -> Self {
+	pub fn With_Version(Version: &str) -> Self {
 		Machine {
-			Version:Version.to_string(),
-			Memo:Mutex::new(BBTreeMap::new()),
-			Store:None,
-			Prelude:None,
-			Stats:Mutex::new(Stats::default()),
+			Version: Version.to_string(),
+			Memo: Mutex::new(BBTreeMap::new()),
+			Store: None,
+			Prelude: None,
+			Stats: Mutex::new(Stats::default()),
 		}
 	}
 
-	pub fn With_Store(Store:Arc<dyn Store>) -> Self {
+	pub fn With_Store(Store: Arc<dyn Store>) -> Self {
 		Self::With_Version_And_Store(MachineVersion, Store)
 	}
 
-	pub fn With_Version_And_Store(Version:&str, Store:Arc<dyn Store>) -> Self {
+	pub fn With_Version_And_Store(
+		Version: &str,
+		Store: Arc<dyn Store>,
+	) -> Self {
 		let mut Machine = Self::With_Version(Version);
 		Machine.Store = Some(Store);
 		Machine
 	}
 
 	/// A machine that runs `Prelude::Prepare` before every derivation key.
-	pub fn With_Prelude(Prelude:Arc<dyn Prelude>) -> Self {
+	pub fn With_Prelude(Prelude: Arc<dyn Prelude>) -> Self {
 		let mut Machine = Self::New();
 		Machine.Prelude = Some(Prelude);
 		Machine
@@ -780,8 +813,8 @@ impl Machine {
 
 	/// A machine with both a prelude hook and a persistent store.
 	pub fn With_Prelude_And_Store(
-		Prelude:Arc<dyn Prelude>,
-		Store:Arc<dyn Store>,
+		Prelude: Arc<dyn Prelude>,
+		Store: Arc<dyn Store>,
 	) -> Self {
 		let mut Machine = Self::With_Store(Store);
 		Machine.Prelude = Some(Prelude);
@@ -793,7 +826,7 @@ impl Machine {
 	pub fn Stats(&self) -> Stats { *Lock(&self.Stats) }
 
 	/// Base key of a domain input without computing the domain.
-	pub fn Key_Of<D:Domain>(&self, Input:&D::Input) -> Result<Key, Error> {
+	pub fn Key_Of<D: Domain>(&self, Input: &D::Input) -> Result<Key, Error> {
 		let Base_Key = self.Key_Of_Unflushed::<D>(Input)?;
 
 		Incremental::Flush();
@@ -801,9 +834,9 @@ impl Machine {
 		Ok(Base_Key)
 	}
 
-	fn Key_Of_Unflushed<D:Domain>(
+	fn Key_Of_Unflushed<D: Domain>(
 		&self,
-		Input:&D::Input,
+		Input: &D::Input,
 	) -> Result<Key, Error> {
 		// The incremental base-key cache is only consulted inside this
 		// fingerprint scope; direct helper calls always return raw bytes.
@@ -825,12 +858,12 @@ impl Machine {
 
 	/// Fold sorted predecessor dependencies into a base key. Exposed so
 	/// certificate verifiers and stage composers can recompute the final key.
-	pub fn Fold_Key(Base:&Key, Dependencies:&[Dependency]) -> Key {
+	pub fn Fold_Key(Base: &Key, Dependencies: &[Dependency]) -> Key {
 		if Dependencies.is_empty() {
 			return Base.clone();
 		}
 
-		let mut Parts:Vec<&[u8]> =
+		let mut Parts: Vec<&[u8]> =
 			Vec::with_capacity(1 + Dependencies.len() * 3);
 
 		Parts.push(Base.As_Str().as_bytes());
@@ -846,10 +879,10 @@ impl Machine {
 		Key::Of(&Parts)
 	}
 
-	fn Memo_Get<D:Domain>(
+	fn Memo_Get<D: Domain>(
 		&self,
 
-		Input:&Key,
+		Input: &Key,
 	) -> Option<Arc<MemoEntry<D::Output>>> {
 		let Memo = Lock(&self.Memo);
 
@@ -860,18 +893,22 @@ impl Machine {
 		Entry.downcast::<MemoEntry<D::Output>>().ok()
 	}
 
-	fn Memo_Put<D:Domain>(&self, Input:Key, Entry:Arc<MemoEntry<D::Output>>) {
+	fn Memo_Put<D: Domain>(
+		&self,
+		Input: Key,
+		Entry: Arc<MemoEntry<D::Output>>,
+	) {
 		let mut Memo = Lock(&self.Memo);
 
-		let Any:Arc<dyn Any + Send + Sync> = Entry;
+		let Any: Arc<dyn Any + Send + Sync> = Entry;
 
 		Memo.entry(TypeId::of::<D>()).or_default().insert(Input, Any);
 	}
 
-	fn Store_Get<D:Domain>(
+	fn Store_Get<D: Domain>(
 		&self,
 
-		Base:&Key,
+		Base: &Key,
 	) -> Option<Arc<MemoEntry<D::Output>>> {
 		let Store = self.Store.as_ref()?;
 
@@ -879,7 +916,7 @@ impl Machine {
 
 		let Text = std::str::from_utf8(&Bytes).ok()?;
 
-		let Record:Record = serde_json::from_str(Text).ok()?;
+		let Record: Record = serde_json::from_str(Text).ok()?;
 
 		let Record { mut Certificate, Output } = Record;
 
@@ -912,12 +949,12 @@ impl Machine {
 		Some(Arc::new(MemoEntry { Value, Certificate }))
 	}
 
-	fn Store_Put<D:Domain>(
+	fn Store_Put<D: Domain>(
 		&self,
 
-		Base:&Key,
+		Base: &Key,
 
-		Entry:&MemoEntry<D::Output>,
+		Entry: &MemoEntry<D::Output>,
 	) -> Result<(), Error> {
 		let Store = match &self.Store {
 			Some(Store) => Store,
@@ -932,9 +969,9 @@ impl Machine {
 		};
 
 		let Record = Record {
-			Certificate:Entry.Certificate.clone(),
+			Certificate: Entry.Certificate.clone(),
 
-			Output:crate::Hex::Fn(&Bytes),
+			Output: crate::Hex::Fn(&Bytes),
 		};
 
 		let Text = serde_json::to_string(&Record).map_err(|Why| {
@@ -946,27 +983,27 @@ impl Machine {
 			.map_err(|Why| Error::New(D::ID, ErrorKind::Cache, Why))
 	}
 
-	fn Outcome<D:Domain>(
-		Entry:Arc<MemoEntry<D::Output>>,
+	fn Outcome<D: Domain>(
+		Entry: Arc<MemoEntry<D::Output>>,
 
-		Base:Key,
+		Base: Key,
 
-		Cache:Cache,
+		Cache: Cache,
 	) -> Outcome<D::Output> {
 		Outcome {
-			Value:Entry.Value.clone(),
+			Value: Entry.Value.clone(),
 
-			Key:Entry.Certificate.Key.clone(),
+			Key: Entry.Certificate.Key.clone(),
 
-			Input:Base,
+			Input: Base,
 
 			Cache,
 
-			Dependencies:Entry.Certificate.Dependencies.clone(),
+			Dependencies: Entry.Certificate.Dependencies.clone(),
 
-			Findings:Entry.Certificate.Findings.clone(),
+			Findings: Entry.Certificate.Findings.clone(),
 
-			Certificate:Entry.Certificate.clone(),
+			Certificate: Entry.Certificate.clone(),
 		}
 	}
 
@@ -977,10 +1014,10 @@ impl Machine {
 	///
 	/// Returns an `Error` when the input fingerprint or domain computation
 	/// refuses, or when a nested derivation would form a cycle.
-	pub fn Derive<D:Domain>(
+	pub fn Derive<D: Domain>(
 		&self,
 
-		Input:&D::Input,
+		Input: &D::Input,
 	) -> Result<Outcome<D::Output>, Error> {
 		let Outcome = self.Derive_At::<D>(Input, &[]);
 
@@ -989,12 +1026,12 @@ impl Machine {
 		Outcome
 	}
 
-	fn Derive_At<D:Domain>(
+	fn Derive_At<D: Domain>(
 		&self,
 
-		Input:&D::Input,
+		Input: &D::Input,
 
-		Path:&[Key],
+		Path: &[Key],
 	) -> Result<Outcome<D::Output>, Error> {
 		if let Some(Prelude) = &self.Prelude {
 			Prelude.Prepare(D::ID)?;
@@ -1047,44 +1084,44 @@ impl Machine {
 		let Final = Self::Fold_Key(&Base, &Dependencies);
 
 		let mut Certificate = Certificate {
-			Schema:crate::Certificate::Schema.to_string(),
+			Schema: crate::Certificate::Schema.to_string(),
 
-			Machine:self.Version.clone(),
+			Machine: self.Version.clone(),
 
-			Domain:D::ID.to_string(),
+			Domain: D::ID.to_string(),
 
-			Generator:String::new(),
+			Generator: String::new(),
 
-			Version:D::VERSION.to_string(),
+			Version: D::VERSION.to_string(),
 
-			Input:Base.clone(),
+			Input: Base.clone(),
 
-			Key:Final.clone(),
+			Key: Final.clone(),
 
-			Dependencies:Dependencies.clone(),
+			Dependencies: Dependencies.clone(),
 
-			Stages:Vec::new(),
+			Stages: Vec::new(),
 
-			Inputs:Vec::new(),
+			Inputs: Vec::new(),
 
-			Outputs:Vec::new(),
+			Outputs: Vec::new(),
 
-			Findings:Findings.clone(),
+			Findings: Findings.clone(),
 
-			Invariants:Vec::new(),
+			Invariants: Vec::new(),
 
-			Regen:String::new(),
+			Regen: String::new(),
 
-			Policy:String::new(),
+			Policy: String::new(),
 
-			Metadata:BBTreeMap::new(),
+			Metadata: BBTreeMap::new(),
 		};
 
 		D::Provenance(Input, &Value, &mut Certificate);
 
 		let Entry = Arc::new(MemoEntry {
-			Value:Value.clone(),
-			Certificate:Certificate.clone(),
+			Value: Value.clone(),
+			Certificate: Certificate.clone(),
 		});
 
 		self.Memo_Put::<D>(Base.clone(), Entry.clone());
@@ -1101,9 +1138,9 @@ impl Machine {
 
 		Ok(Outcome {
 			Value,
-			Key:Final,
-			Input:Base,
-			Cache:Cache::Computed,
+			Key: Final,
+			Input: Base,
+			Cache: Cache::Computed,
 			Dependencies,
 			Findings,
 			Certificate,
@@ -1116,10 +1153,10 @@ impl Machine {
 	///
 	/// Returns the derivation error, or an `Emit` error naming the path that
 	/// could not be written.
-	pub fn Emit<D:Domain>(
+	pub fn Emit<D: Domain>(
 		&self,
 
-		Input:&D::Input,
+		Input: &D::Input,
 	) -> Result<Emission<D::Output>, Error> {
 		let Outcome = self.Derive::<D>(Input)?;
 
@@ -1140,13 +1177,13 @@ impl Machine {
 			Error::New(D::ID, ErrorKind::Emit, Failure.Message)
 		})?;
 
-		let Emitted:Vec<Emitted> = Artifacts
+		let Emitted: Vec<Emitted> = Artifacts
 			.into_iter()
 			.zip(Report.Entries)
 			.map(|(Each, Entry)| {
 				Emitted {
-					Path:Each.Path,
-					Changed:crate::File::Transaction::Entry_State::Committed
+					Path: Each.Path,
+					Changed: crate::File::Transaction::Entry_State::Committed
 						== Entry.State,
 				}
 			})
@@ -1165,12 +1202,12 @@ impl Machine {
 		}
 
 		Ok(Emission {
-			Value:Outcome.Value,
-			Key:Outcome.Key,
-			Cache:Outcome.Cache,
+			Value: Outcome.Value,
+			Key: Outcome.Key,
+			Cache: Outcome.Cache,
 			Emitted,
-			Findings:Outcome.Findings,
-			Certificate:Outcome.Certificate,
+			Findings: Outcome.Findings,
+			Certificate: Outcome.Certificate,
 		})
 	}
 
@@ -1185,10 +1222,10 @@ impl Machine {
 	///
 	/// Returns the derivation error when the input fingerprint or domain
 	/// computation refuses.
-	pub fn Check<D:Domain>(
+	pub fn Check<D: Domain>(
 		&self,
 
-		Input:&D::Input,
+		Input: &D::Input,
 	) -> Result<Vec<Emitted>, Error> {
 		let Outcome = self.Derive::<D>(Input)?;
 
@@ -1228,25 +1265,25 @@ impl Default for Machine {
 ///
 /// Free-function form for certificate verifiers and stage composers; equivalent
 /// to `Machine::Fold_Key`.
-pub fn Fold_Key(Base:&Key, Dependencies:&[Dependency]) -> Key {
+pub fn Fold_Key(Base: &Key, Dependencies: &[Dependency]) -> Key {
 	Machine::Fold_Key(Base, Dependencies)
 }
 
 /// Per-derivation context: nested typed derivations, findings and dependencies.
 pub struct Context<'a> {
-	Machine:&'a Machine,
+	Machine: &'a Machine,
 
-	Path:Vec<Key>,
+	Path: Vec<Key>,
 
-	Domain:&'static str,
+	Domain: &'static str,
 
-	Dependencies:Mutex<Vec<Dependency>>,
+	Dependencies: Mutex<Vec<Dependency>>,
 
-	Findings:Mutex<Vec<Finding>>,
+	Findings: Mutex<Vec<Finding>>,
 }
 
 impl<'a> Context<'a> {
-	fn New(Machine:&'a Machine, Path:Vec<Key>, Domain:&'static str) -> Self {
+	fn New(Machine: &'a Machine, Path: Vec<Key>, Domain: &'static str) -> Self {
 		Context {
 			Machine,
 
@@ -1254,9 +1291,9 @@ impl<'a> Context<'a> {
 
 			Domain,
 
-			Dependencies:Mutex::new(Vec::new()),
+			Dependencies: Mutex::new(Vec::new()),
 
-			Findings:Mutex::new(Vec::new()),
+			Findings: Mutex::new(Vec::new()),
 		}
 	}
 
@@ -1267,10 +1304,10 @@ impl<'a> Context<'a> {
 	///
 	/// Returns the upstream error, or a cycle error when the upstream key is
 	/// already an ancestor of this derivation.
-	pub fn Derive<D:Domain>(
+	pub fn Derive<D: Domain>(
 		&self,
 
-		Input:&D::Input,
+		Input: &D::Input,
 	) -> Result<Outcome<D::Output>, Error> {
 		let Outcome = self.Machine.Derive_At::<D>(Input, &self.Path)?;
 
@@ -1278,10 +1315,10 @@ impl<'a> Context<'a> {
 			let mut Dependencies = Lock(&self.Dependencies);
 
 			Dependencies.push(Dependency {
-				Domain:D::ID.to_string(),
-				Version:D::VERSION.to_string(),
-				Input:Outcome.Input.clone(),
-				Key:Outcome.Key.clone(),
+				Domain: D::ID.to_string(),
+				Version: D::VERSION.to_string(),
+				Input: Outcome.Input.clone(),
+				Key: Outcome.Key.clone(),
 			});
 
 			Dependencies.sort();
@@ -1303,7 +1340,7 @@ impl<'a> Context<'a> {
 	}
 
 	/// Record an explicit predecessor or external content key.
-	pub fn Depend(&self, Dependency:Dependency) {
+	pub fn Depend(&self, Dependency: Dependency) {
 		let mut Dependencies = Lock(&self.Dependencies);
 
 		if !Dependencies.contains(&Dependency) {
@@ -1315,19 +1352,19 @@ impl<'a> Context<'a> {
 	pub fn Depend_On(
 		&self,
 
-		Domain:&str,
+		Domain: &str,
 
-		Version:&str,
+		Version: &str,
 
-		Input:&Key,
+		Input: &Key,
 
-		Output:&Key,
+		Output: &Key,
 	) {
 		self.Depend(Dependency {
-			Domain:Domain.to_string(),
-			Version:Version.to_string(),
-			Input:Input.clone(),
-			Key:Output.clone(),
+			Domain: Domain.to_string(),
+			Version: Version.to_string(),
+			Input: Input.clone(),
+			Key: Output.clone(),
 		});
 	}
 
@@ -1335,13 +1372,13 @@ impl<'a> Context<'a> {
 	pub fn Finding(
 		&self,
 
-		Severity:Severity,
+		Severity: Severity,
 
-		Code:&str,
+		Code: &str,
 
-		Message:impl Into<String>,
+		Message: impl Into<String>,
 
-		Subject:Option<&str>,
+		Subject: Option<&str>,
 	) {
 		let Finding =
 			Finding::New(self.Domain, Severity, Code, Message, Subject);

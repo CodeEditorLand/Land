@@ -26,7 +26,7 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
-fn Key(Text:&str) -> String { Text.to_string() }
+fn Key(Text: &str) -> String { Text.to_string() }
 
 #[test]
 fn Latest_Value_Wins_And_Sliding_Deadline_Extends() {
@@ -267,7 +267,7 @@ fn Dispose_Discards_Pending_And_Rejects_Later_Work() {
 
 	let Generation = Pending.Generation();
 
-	assert_eq!(Pending.Dispose(), Dispose_Outcome::Disposed { Discarded:2 });
+	assert_eq!(Pending.Dispose(), Dispose_Outcome::Disposed { Discarded: 2 });
 
 	assert_eq!(Pending.Dispose(), Dispose_Outcome::Already_Closed);
 

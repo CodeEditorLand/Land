@@ -25,14 +25,14 @@ use Hosted::Execution::Worker::{
 	Workload,
 };
 
-const MIB:u64 = 1024 * 1024;
+const MIB: u64 = 1024 * 1024;
 
 #[test]
 fn Adaptive_Default_Respects_Parallelism_And_Memory_Headroom() {
 	let Resources = Resources {
-		Parallelism:16,
+		Parallelism: 16,
 
-		Available_Memory_Bytes:Some(2 * 1024 * MIB),
+		Available_Memory_Bytes: Some(2 * 1024 * MIB),
 	};
 
 	// 2 GiB * 3/4 = 1.5 GiB usable; Compiler costs 256 MiB per worker.
@@ -42,7 +42,7 @@ fn Adaptive_Default_Respects_Parallelism_And_Memory_Headroom() {
 	assert_eq!(Resolve(Workload::Cargo, Resources, None), 1);
 
 	// Unknown memory falls back to the CPU bound only.
-	let Unknown = Resources { Parallelism:12, Available_Memory_Bytes:None };
+	let Unknown = Resources { Parallelism: 12, Available_Memory_Bytes: None };
 
 	assert_eq!(Resolve(Workload::Maintain, Unknown, None), 12);
 }
@@ -50,9 +50,9 @@ fn Adaptive_Default_Respects_Parallelism_And_Memory_Headroom() {
 #[test]
 fn Explicit_Override_Never_Exceeds_Parallelism() {
 	let Resources = Resources {
-		Parallelism:4,
+		Parallelism: 4,
 
-		Available_Memory_Bytes:Some(8 * 1024 * MIB),
+		Available_Memory_Bytes: Some(8 * 1024 * MIB),
 	};
 
 	assert_eq!(Resolve(Workload::Asset, Resources, Some(2)), 2);
@@ -65,7 +65,7 @@ fn Explicit_Override_Never_Exceeds_Parallelism() {
 #[test]
 fn Measured_Bytes_Override_The_Declared_Workload_Estimate() {
 	let Resources =
-		Resources { Parallelism:8, Available_Memory_Bytes:Some(1024 * MIB) };
+		Resources { Parallelism: 8, Available_Memory_Bytes: Some(1024 * MIB) };
 
 	// 768 MiB usable; a 128 MiB measured working set allows six workers.
 	assert_eq!(Resolve_Measured(128 * MIB, Resources, None), 6);
@@ -98,9 +98,10 @@ fn Worker_Override_Rows_Are_Registered_And_Memory_Probe_Answers() {
 #[cfg(not(target_family = "wasm"))]
 #[test]
 fn Rayon_Map_Preserves_Order_And_Matches_Sequential_Across_Worker_Counts() {
-	let Items:Vec<usize> = (0..257).collect();
+	let Items: Vec<usize> = (0..257).collect();
 
-	let Sequential:Vec<usize> = Items.iter().map(|Each| Each * 3 + 1).collect();
+	let Sequential: Vec<usize> =
+		Items.iter().map(|Each| Each * 3 + 1).collect();
 
 	assert_eq!(
 		Hosted::Execution::Rayon::Map(&Items, |Each| Each * 3 + 1),
@@ -108,7 +109,7 @@ fn Rayon_Map_Preserves_Order_And_Matches_Sequential_Across_Worker_Counts() {
 		"process-wide pool map equals the sequential pass"
 	);
 
-	let Empty:Vec<usize> = Vec::new();
+	let Empty: Vec<usize> = Vec::new();
 
 	assert!(
 		Hosted::Execution::Rayon::Map(&Empty, |Each| Each * 3).is_empty(),
@@ -118,7 +119,6 @@ fn Rayon_Map_Preserves_Order_And_Matches_Sequential_Across_Worker_Counts() {
 	for Workers in [1usize, 2, 4, 8] {
 		let Pool = Hosted::Execution::Rayon::Build(
 			Workers,
-
 			Hosted::Execution::Topology::RAYON_STACK_BYTES,
 		)
 		.expect("build bounded pool");
@@ -145,9 +145,9 @@ fn Workload_Calibration_Estimate_Matches_Measured_Hook_And_Stays_Bounded() {
 	];
 
 	let Reference = Resources {
-		Parallelism:16,
+		Parallelism: 16,
 
-		Available_Memory_Bytes:Some(2 * 1024 * MIB),
+		Available_Memory_Bytes: Some(2 * 1024 * MIB),
 	};
 
 	for Workload in All {
@@ -173,7 +173,7 @@ fn Workload_Calibration_Estimate_Matches_Measured_Hook_And_Stays_Bounded() {
 				Some(1024 * 1024 * MIB),
 			] {
 				let Resources =
-					Resources { Parallelism, Available_Memory_Bytes:Memory };
+					Resources { Parallelism, Available_Memory_Bytes: Memory };
 
 				for Override in
 					[None, Some(0u64), Some(1), Some(4), Some(999_999)]
@@ -212,9 +212,10 @@ fn Workload_Calibration_Estimate_Matches_Measured_Hook_And_Stays_Bounded() {
 fn Parallel_Map_Preserves_Order_Across_Worker_Counts() {
 	use Hosted::Derivation::Incremental::Parallel_Map;
 
-	let Items:Vec<usize> = (0..257).collect();
+	let Items: Vec<usize> = (0..257).collect();
 
-	let Sequential:Vec<usize> = Items.iter().map(|Each| Each * 5 + 2).collect();
+	let Sequential: Vec<usize> =
+		Items.iter().map(|Each| Each * 5 + 2).collect();
 
 	for Workers in [0usize, 1, 2, 4, 8] {
 		let Mapped =
@@ -227,7 +228,7 @@ fn Parallel_Map_Preserves_Order_Across_Worker_Counts() {
 		);
 	}
 
-	let Empty:Vec<usize> = Vec::new();
+	let Empty: Vec<usize> = Vec::new();
 
 	assert!(Parallel_Map(&Empty, 4, |_, Each| Each + 1).is_empty());
 }
@@ -238,7 +239,7 @@ fn Parallel_Try_Map_Keeps_Lowest_Index_Error_And_Cancellation() {
 
 	use Hosted::Derivation::Incremental::{Map_Outcome, Parallel_Try_Map};
 
-	let Items:Vec<usize> = (0..64).collect();
+	let Items: Vec<usize> = (0..64).collect();
 
 	match Parallel_Try_Map(
 		&Items,
@@ -259,12 +260,14 @@ fn Parallel_Try_Map_Keeps_Lowest_Index_Error_And_Cancellation() {
 	match Parallel_Try_Map(
 		&Items,
 		4,
-		|Index, _| match Index {
-			3 => Err(String::from("three")),
+		|Index, _| {
+			match Index {
+				3 => Err(String::from("three")),
 
-			7 => Err(String::from("seven")),
+				7 => Err(String::from("seven")),
 
-			_ => Ok(Index),
+				_ => Ok(Index),
+			}
 		},
 		None,
 	) {
@@ -331,10 +334,7 @@ fn Topology_Resolution_And_Clamping_Stay_Bounded() {
 
 		assert_eq!(Resolved.WorkerThreads, 8);
 
-		assert_eq!(
-			Resolved.MaxBlockingThreads,
-			DEFAULT_MAX_BLOCKING_THREADS
-		);
+		assert_eq!(Resolved.MaxBlockingThreads, DEFAULT_MAX_BLOCKING_THREADS);
 	}
 
 	let Shared = Tokio::Shared();
@@ -358,11 +358,11 @@ fn Topology_Resolution_And_Clamping_Stay_Bounded() {
 	assert_eq!(Rayon::Resolve(Some("4"), 8).StackBytes, RAYON_STACK_BYTES);
 
 	let Clamped_Tokio = Tokio {
-		WorkerThreads:0,
+		WorkerThreads: 0,
 
-		MaxBlockingThreads:0,
+		MaxBlockingThreads: 0,
 
-		ThreadName:"land-test",
+		ThreadName: "land-test",
 	}
 	.Clamped();
 
@@ -370,7 +370,7 @@ fn Topology_Resolution_And_Clamping_Stay_Bounded() {
 
 	assert_eq!(Clamped_Tokio.MaxBlockingThreads, 1);
 
-	let Clamped_Rayon = Rayon { Workers:0, StackBytes:0 }.Clamped();
+	let Clamped_Rayon = Rayon { Workers: 0, StackBytes: 0 }.Clamped();
 
 	assert_eq!(Clamped_Rayon.Workers, 1);
 
@@ -396,25 +396,28 @@ fn Topology_Resolution_And_Clamping_Stay_Bounded() {
 #[cfg(not(target_family = "wasm"))]
 #[test]
 fn Rayon_Build_Clamps_Zero_Workers_And_Keeps_Order() {
-	use Hosted::Execution::Topology::{Rayon as Shape, RAYON_STACK_BYTES};
+	use Hosted::Execution::Topology::{RAYON_STACK_BYTES, Rayon as Shape};
 
-	let Items:Vec<usize> = (0..129).collect();
+	let Items: Vec<usize> = (0..129).collect();
 
-	let Sequential:Vec<usize> = Items.iter().map(|Each| Each * 7 + 3).collect();
+	let Sequential: Vec<usize> =
+		Items.iter().map(|Each| Each * 7 + 3).collect();
 
 	let Pools = [
 		Hosted::Execution::Rayon::Build(0, RAYON_STACK_BYTES)
 			.expect("zero workers clamp to one"),
-
 		Hosted::Execution::Rayon::Build_With(Shape {
-			Workers:0,
+			Workers: 0,
 
-			StackBytes:RAYON_STACK_BYTES,
+			StackBytes: RAYON_STACK_BYTES,
 		})
 		.expect("zero topology workers clamp to one"),
-
-		Hosted::Execution::Rayon::Build_Named(0, RAYON_STACK_BYTES, "land-test-zero")
-			.expect("named zero workers clamp to one"),
+		Hosted::Execution::Rayon::Build_Named(
+			0,
+			RAYON_STACK_BYTES,
+			"land-test-zero",
+		)
+		.expect("named zero workers clamp to one"),
 	];
 
 	for Pool in Pools {
@@ -431,16 +434,17 @@ fn Rayon_Build_Clamps_Zero_Workers_And_Keeps_Order() {
 
 #[test]
 fn Spawn_Scoped_Runs_Work_And_Contains_Panics() {
-	let Outcome = Hosted::Execution::Spawn::Scoped(2 * 1024 * 1024, || 21usize * 2);
+	let Outcome =
+		Hosted::Execution::Spawn::Scoped(2 * 1024 * 1024, || 21usize * 2);
 
 	assert!(Outcome.is_ok(), "scoped work starts");
 
 	assert_eq!(Outcome.ok().and_then(|Joined| Joined.ok()), Some(42));
 
-	let Panicked = Hosted::Execution::Spawn::Scoped(
-		2 * 1024 * 1024,
-		|| -> usize { panic!("scoped panic is contained") },
-	);
+	let Panicked =
+		Hosted::Execution::Spawn::Scoped(2 * 1024 * 1024, || -> usize {
+			panic!("scoped panic is contained")
+		});
 
 	assert!(Panicked.is_ok(), "scoped panic is contained by the join");
 
@@ -467,7 +471,10 @@ fn Capacity_And_Lane_Defaults_Stay_Bounded() {
 
 		assert_eq!(Capacity::Base(Each), Base);
 
-		assert!(Capacity::Fn(Each) >= 1, "configured lane capacity is positive");
+		assert!(
+			Capacity::Fn(Each) >= 1,
+			"configured lane capacity is positive"
+		);
 	}
 
 	assert_eq!(Capacity::Interactive, 64);
@@ -512,11 +519,13 @@ fn Lane_Permits_Bound_Admission_And_Release_On_Completion() {
 	let Rejected = Runtime::Block_On_Owned(&Owned, async {
 		let Handle = Lanes::New([1, 1, 1]);
 
-		let First = Handle.Try_Submit(Lane::ExecutionLane::Normal, async { 1usize });
+		let First =
+			Handle.Try_Submit(Lane::ExecutionLane::Normal, async { 1usize });
 
 		assert!(First.is_ok(), "the first admission takes the single permit");
 
-		let Second = Handle.Try_Submit(Lane::ExecutionLane::Normal, async { 2usize });
+		let Second =
+			Handle.Try_Submit(Lane::ExecutionLane::Normal, async { 2usize });
 
 		assert!(
 			Second.is_err(),
@@ -531,12 +540,15 @@ fn Lane_Permits_Bound_Admission_And_Release_On_Completion() {
 
 		assert_eq!(First.await.expect("first task"), 1);
 
-		let Third = Handle.Try_Submit(Lane::ExecutionLane::Normal, async { 3usize });
+		let Third =
+			Handle.Try_Submit(Lane::ExecutionLane::Normal, async { 3usize });
 
 		let Third = match Third {
 			Ok(Handle) => Handle,
 
-			Err(_) => panic!("permit is released after the first task completes"),
+			Err(_) => {
+				panic!("permit is released after the first task completes")
+			},
 		};
 
 		assert_eq!(Third.await.expect("third task"), 3);
@@ -549,10 +561,11 @@ fn Lane_Permits_Bound_Admission_And_Release_On_Completion() {
 
 #[test]
 fn Spawn_Thread_Runs_Named_Work_And_Joins() {
-	let Handle = Hosted::Execution::Spawn::Thread("land-test-thread", 0, || {
-		(std::thread::current().name().map(str::to_string), 6usize * 7)
-	})
-	.expect("named thread spawns");
+	let Handle =
+		Hosted::Execution::Spawn::Thread("land-test-thread", 0, || {
+			(std::thread::current().name().map(str::to_string), 6usize * 7)
+		})
+		.expect("named thread spawns");
 
 	let (Name, Value) = Handle.join().expect("named thread joins");
 
@@ -600,7 +613,10 @@ fn Detached_Admission_Refuses_And_Drops_Over_Capacity() {
 
 	assert!(Accepted, "the first detached admission takes the only permit");
 
-	assert!(Refused, "the second detached admission is refused while the lane is full");
+	assert!(
+		Refused,
+		"the second detached admission is refused while the lane is full"
+	);
 
 	assert!(
 		Dropped,
@@ -613,15 +629,17 @@ fn Spawn_Owned_Requires_A_Runtime_And_Runs_Work() {
 	use Hosted::Execution::{Lane, Runtime, Spawn};
 
 	assert!(
-		Spawn::Owned(Lane::ExecutionLane::Background, async { 1usize }).is_err(),
+		Spawn::Owned(Lane::ExecutionLane::Background, async { 1usize })
+			.is_err(),
 		"owned spawn outside a runtime is refused, never panicking"
 	);
 
 	let Owned = Runtime::Current_Thread().expect("current-thread runtime");
 
 	let Value = Runtime::Block_On_Owned(&Owned, async {
-		let Task = Spawn::Owned(Lane::ExecutionLane::Background, async { 6usize * 7 })
-			.expect("owned spawn inside a runtime");
+		let Task =
+			Spawn::Owned(Lane::ExecutionLane::Background, async { 6usize * 7 })
+				.expect("owned spawn inside a runtime");
 
 		Task.await.expect("owned task joins")
 	});
@@ -640,12 +658,15 @@ fn Tauri_Spawn_Uses_Registered_Handle_And_Blocking_Joins() {
 	assert_eq!(Registered.id(), Runtime::Tauri_Handle().id());
 
 	let Value = Runtime::Block_On_Owned(&Owned, async {
-		let AsyncTask = Spawn::Tauri(Lane::ExecutionLane::Background, async { 6usize * 7 });
+		let AsyncTask =
+			Spawn::Tauri(Lane::ExecutionLane::Background, async { 6usize * 7 });
 
 		let AsyncValue = AsyncTask.await.expect("tauri async task");
 
 		let BlockingTask =
-			Spawn::Tauri_Blocking(Lane::ExecutionLane::Background, || 40usize + 2);
+			Spawn::Tauri_Blocking(Lane::ExecutionLane::Background, || {
+				40usize + 2
+			});
 
 		let BlockingValue = BlockingTask.await.expect("tauri blocking task");
 
@@ -662,20 +683,25 @@ fn Spawn_Blocking_And_Try_Blocking_Run_Work_And_Join() {
 	let Owned = Runtime::Current_Thread().expect("current-thread runtime");
 
 	let Value = Runtime::Block_On_Owned(&Owned, async {
-		let Blocking = Spawn::Blocking(Lane::ExecutionLane::Background, || 40usize + 2)
-			.await
-			.await
-			.expect("blocking work runs");
+		let Blocking =
+			Spawn::Blocking(Lane::ExecutionLane::Background, || 40usize + 2)
+				.await
+				.await
+				.expect("blocking work runs");
 
 		let Try_Blocking =
 			Spawn::Try_Blocking(Lane::ExecutionLane::Background, || 6usize * 7)
 				.expect("lane has capacity");
 
-		let Async = Spawn::Async(Lane::ExecutionLane::Background, async { 42usize }).await;
+		let Async =
+			Spawn::Async(Lane::ExecutionLane::Background, async { 42usize })
+				.await;
 
 		let Try_Async =
-			Spawn::Try_Async(Lane::ExecutionLane::Background, async { 42usize })
-				.expect("lane has capacity");
+			Spawn::Try_Async(Lane::ExecutionLane::Background, async {
+				42usize
+			})
+			.expect("lane has capacity");
 
 		(
 			Blocking,

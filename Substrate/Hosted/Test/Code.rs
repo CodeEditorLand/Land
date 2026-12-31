@@ -13,8 +13,8 @@
 //!   (mechanism: `Option`).
 //! - `Code::EnvKeys::Read` MUST collect the same keys as `Code::EnvKeys::Fn`
 //!   over a streamed file, including markers nested in keys, an unclosed quote
-//!   across lines and a file larger than one buffered read, and MUST return
-//!   an error for a missing file without inserting partial keys.
+//!   across lines and a file larger than one buffered read, and MUST return an
+//!   error for a missing file without inserting partial keys.
 //!
 //! ## Limits
 //!
@@ -70,11 +70,11 @@ fn Env_Keys_Read_Streams_Equivalently() {
 
 	TestSupport::Scratch::Write::Fn(&Dir, "source.ts", Tricky);
 
-	let mut Expected:BBTreeSet<String> = BBTreeSet::new();
+	let mut Expected: BBTreeSet<String> = BBTreeSet::new();
 
 	Code::EnvKeys::Fn(Tricky, &Prefixes, &mut Expected);
 
-	let mut Actual:BBTreeSet<String> = BBTreeSet::new();
+	let mut Actual: BBTreeSet<String> = BBTreeSet::new();
 
 	Code::EnvKeys::Read(&File, &Prefixes, &mut Actual).expect("tricky read");
 
@@ -90,17 +90,17 @@ fn Env_Keys_Read_Streams_Equivalently() {
 
 	TestSupport::Scratch::Write::Fn(&Dir, "source.ts", &Large);
 
-	let mut Expected:BBTreeSet<String> = BBTreeSet::new();
+	let mut Expected: BBTreeSet<String> = BBTreeSet::new();
 
 	Code::EnvKeys::Fn(&Large, &Prefixes, &mut Expected);
 
-	let mut Actual:BBTreeSet<String> = BBTreeSet::new();
+	let mut Actual: BBTreeSet<String> = BBTreeSet::new();
 
 	Code::EnvKeys::Read(&File, &Prefixes, &mut Actual).expect("large read");
 
 	assert_eq!(Actual, Expected);
 
-	let mut Unchanged:BBTreeSet<String> = BBTreeSet::new();
+	let mut Unchanged: BBTreeSet<String> = BBTreeSet::new();
 
 	Unchanged.insert("TierKept".to_string());
 

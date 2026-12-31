@@ -20,5 +20,5 @@ pub trait Recursor<Fact> {
 	type Out;
 
 	/// Eliminate the fact.
-	fn Apply(&self, Fact:Fact) -> Self::Out;
+	fn Apply(&self, Fact: Fact) -> Self::Out;
 }

@@ -58,11 +58,11 @@ use std::collections::VecDeque;
 #[derive(Debug, Clone)]
 pub struct ByteRing {
 	/// Maximum bytes retained.
-	capacity:usize,
+	capacity: usize,
 
 	/// Retained bytes, oldest first.
-	bytes:VecDeque<u8>,
+	bytes: VecDeque<u8>,
 
 	/// Bytes dropped from the front because the ring was full.
-	dropped:u64,
+	dropped: u64,
 }

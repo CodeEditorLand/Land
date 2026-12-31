@@ -38,18 +38,18 @@
 /// Root `[workspace]` path declarations.
 pub struct Declaration {
 	/// `[workspace] members` entries verbatim.
-	pub Members:Vec<String>,
+	pub Members: Vec<String>,
 
 	/// `[workspace] exclude` entries verbatim.
-	pub Excluded:Vec<String>,
+	pub Excluded: Vec<String>,
 
 	/// Keys of the root `[workspace.dependencies]` table.
-	pub Dependencies:Vec<String>,
+	pub Dependencies: Vec<String>,
 }
 
 /// Parse root `[workspace]` declarations from an already-decoded Cargo manifest
 /// value.
-pub fn Parse(Value:&toml::Value) -> Result<Declaration, String> {
+pub fn Parse(Value: &toml::Value) -> Result<Declaration, String> {
 	let Workspace_Table = Value
 		.as_table()
 		.and_then(|Each| Each.get("workspace"))
@@ -57,9 +57,9 @@ pub fn Parse(Value:&toml::Value) -> Result<Declaration, String> {
 		.ok_or_else(|| String::from("Cargo.toml has no [workspace] table"))?;
 
 	Ok(Declaration {
-		Members:String_List(Workspace_Table.get("members")),
-		Excluded:String_List(Workspace_Table.get("exclude")),
-		Dependencies:Workspace_Table
+		Members: String_List(Workspace_Table.get("members")),
+		Excluded: String_List(Workspace_Table.get("exclude")),
+		Dependencies: Workspace_Table
 			.get("dependencies")
 			.and_then(|Each| Each.as_table())
 			.map(|Each| Each.keys().cloned().collect())
@@ -69,12 +69,12 @@ pub fn Parse(Value:&toml::Value) -> Result<Declaration, String> {
 
 /// Parse the root `Cargo.toml` `[workspace]` members, exclude and dependency
 /// keys.
-pub fn Read(Root:&Path) -> Result<Declaration, String> {
+pub fn Read(Root: &Path) -> Result<Declaration, String> {
 	let Manifest_Path = Root.join("Cargo.toml");
 
 	let Text = crate::File::Read::Fn(&Manifest_Path)?;
 
-	let Value:toml::Value = toml::from_str(&Text)
+	let Value: toml::Value = toml::from_str(&Text)
 		.map_err(|Why| format!("parse Cargo.toml: {Why}"))?;
 
 	Parse(&Value)
@@ -82,12 +82,12 @@ pub fn Read(Root:&Path) -> Result<Declaration, String> {
 
 /// The root `[workspace] exclude` paths; an absent or unparseable manifest
 /// yields an empty list.
-pub fn Exclude_List(Root:&Path) -> Vec<String> {
+pub fn Exclude_List(Root: &Path) -> Vec<String> {
 	Read(Root).map(|Declaration| Declaration.Excluded).unwrap_or_default()
 }
 
 /// Whether a Land-relative POSIX path equals or lies below an excluded path.
-pub fn Excludes(Excluded:&[String], Relative:&str) -> bool {
+pub fn Excludes(Excluded: &[String], Relative: &str) -> bool {
 	let Mutated = crate::Path::Module::Fn(Relative);
 
 	let Normalized = Mutated.trim_end_matches('/');
@@ -108,18 +108,18 @@ pub fn Excludes(Excluded:&[String], Relative:&str) -> bool {
 }
 
 /// Whether a path below `Root` is excluded from the Cargo workspace.
-pub fn Excludes_Path(Root:&Path, Excluded:&[String], At:&Path) -> bool {
+pub fn Excludes_Path(Root: &Path, Excluded: &[String], At: &Path) -> bool {
 	Excludes(Excluded, &crate::Path::Relative_Or::Fn(Root, At))
 }
 
 /// Sorted non-hidden direct child directories of `Root/Element` that are not
 /// excluded from the Cargo workspace.
-pub fn Element_Directories(Root:&Path) -> Vec<PathBuf> {
+pub fn Element_Directories(Root: &Path) -> Vec<PathBuf> {
 	let Excluded = Exclude_List(Root);
 
 	let Element_Root = Root.join("Element");
 
-	let mut Directories:Vec<PathBuf> = Vec::new();
+	let mut Directories: Vec<PathBuf> = Vec::new();
 
 	for Each in crate::Walk::Entries::Fn(&Element_Root) {
 		if !Each.is_dir() {
@@ -146,7 +146,7 @@ pub fn Element_Directories(Root:&Path) -> Vec<PathBuf> {
 	Directories
 }
 
-fn String_List(Value:Option<&toml::Value>) -> Vec<String> {
+fn String_List(Value: Option<&toml::Value>) -> Vec<String> {
 	Value
 		.and_then(|Each| Each.as_array())
 		.map(|Items| {

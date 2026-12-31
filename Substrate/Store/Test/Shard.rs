@@ -19,8 +19,8 @@
 //!   changing one shard does not change another shard's digest.
 //! - `Shard::Merkle` per-shard roots are deterministic and ordered, match
 //!   `Root_From_Members`/`Root`, name only the changed shard through
-//!   `Changed_Shards`, stay unchanged on a rolled-back publish and sealing,
-//!   and change for the `Derived` shard when a derived kind is published.
+//!   `Changed_Shards`, stay unchanged on a rolled-back publish and sealing, and
+//!   change for the `Derived` shard when a derived kind is published.
 //!
 //! ## Limits
 //!
@@ -47,65 +47,65 @@
 )]
 
 /// A fresh scratch store path for one test.
-fn Scratch(Name:&str) -> std::path::PathBuf {
+fn Scratch(Name: &str) -> std::path::PathBuf {
 	TestSupport::Scratch::File::Fn("land-store", Name, "redb")
 }
 
 /// One valid reflected constant row.
-fn Constant(Name:&str) -> LibraryStore::Upstream::Constant::Type {
+fn Constant(Name: &str) -> LibraryStore::Upstream::Constant::Type {
 	LibraryStore::Upstream::Constant::Type {
-		Name:Name.to_string(),
+		Name: Name.to_string(),
 
-		Value:String::from("value"),
+		Value: String::from("value"),
 
-		Family:String::from("family"),
+		Family: String::from("family"),
 
-		Origin:String::from("origin:1"),
+		Origin: String::from("origin:1"),
 	}
 }
 
 /// One valid extension point row.
-fn Extension_Point(ID:&str) -> LibraryStore::Interface::ExtensionPoint::Type {
+fn Extension_Point(ID: &str) -> LibraryStore::Interface::ExtensionPoint::Type {
 	LibraryStore::Interface::ExtensionPoint::Type {
-		ID:ID.to_string(),
+		ID: ID.to_string(),
 
-		Owner:String::from("owner"),
+		Owner: String::from("owner"),
 
-		Module:String::from("module"),
+		Module: String::from("module"),
 
-		Line:Some(1),
+		Line: Some(1),
 	}
 }
 
 /// One valid lifecycle event row.
-fn Event(Name:&str) -> LibraryStore::Lifecycle::Event::Type {
+fn Event(Name: &str) -> LibraryStore::Lifecycle::Event::Type {
 	LibraryStore::Lifecycle::Event::Type {
-		Service:String::from("service"),
+		Service: String::from("service"),
 
-		Name:Name.to_string(),
+		Name: Name.to_string(),
 
-		Signature:String::from("()"),
+		Signature: String::from("()"),
 
-		Module:String::from("module"),
+		Module: String::from("module"),
 
-		Line:1,
+		Line: 1,
 	}
 }
 
 /// One valid runtime requirement row.
-fn Require(Name:&str) -> LibraryStore::Runtime::Require::Type {
+fn Require(Name: &str) -> LibraryStore::Runtime::Require::Type {
 	LibraryStore::Runtime::Require::Type {
-		Kind:String::from("Binary"),
+		Kind: String::from("Binary"),
 
-		Name:Name.to_string(),
+		Name: Name.to_string(),
 
-		Version:String::from("1"),
+		Version: String::from("1"),
 
-		Why:String::from("why"),
+		Why: String::from("why"),
 
-		Probe:vec![String::from("probe")],
+		Probe: vec![String::from("probe")],
 
-		Installers:Vec::new(),
+		Installers: Vec::new(),
 	}
 }
 
@@ -119,7 +119,7 @@ fn Partition_Covers_Every_Family() {
 
 	assert!(!Registered.is_empty(), "the family registry is non-empty");
 
-	let mut Seen:bbtree::unsync::BBTreeSet<String> =
+	let mut Seen: bbtree::unsync::BBTreeSet<String> =
 		bbtree::unsync::BBTreeSet::new();
 
 	let mut Total = 0usize;
@@ -506,7 +506,10 @@ fn Nested_Publish_Defers_Seals_And_Unions_Shards() {
 				&At,
 				Knowledge_Shard::Upstream,
 				|| {
-					LibraryStore::Upstream::Constant::Write(&At, &[Constant("A")])
+					LibraryStore::Upstream::Constant::Write(
+						&At,
+						&[Constant("A")],
+					)
 				},
 			)?;
 
@@ -549,22 +552,37 @@ fn Nested_Publish_Defers_Seals_And_Unions_Shards() {
 
 	// Every touched shard (listed, nested Publish and nested Group) is sealed
 	// in the one commit; an untouched shard still has no manifest.
-	assert!(!LibraryStore::Shard::Seal::Fn(&At, Knowledge_Shard::Upstream).expect("seal upstream"));
+	assert!(
+		!LibraryStore::Shard::Seal::Fn(&At, Knowledge_Shard::Upstream)
+			.expect("seal upstream")
+	);
 
-	assert!(!LibraryStore::Shard::Seal::Fn(&At, Knowledge_Shard::Interface).expect("seal interface"));
+	assert!(
+		!LibraryStore::Shard::Seal::Fn(&At, Knowledge_Shard::Interface)
+			.expect("seal interface")
+	);
 
-	assert!(!LibraryStore::Shard::Seal::Fn(&At, Knowledge_Shard::Runtime).expect("seal runtime"));
+	assert!(
+		!LibraryStore::Shard::Seal::Fn(&At, Knowledge_Shard::Runtime)
+			.expect("seal runtime")
+	);
 
-	assert!(LibraryStore::Shard::Seal::Fn(&At, Knowledge_Shard::Lifecycle).expect("seal lifecycle"));
+	assert!(
+		LibraryStore::Shard::Seal::Fn(&At, Knowledge_Shard::Lifecycle)
+			.expect("seal lifecycle")
+	);
 
 	let Upstream =
-		LibraryStore::Shard::Digest::Fn(&At, Knowledge_Shard::Upstream).expect("upstream digest");
+		LibraryStore::Shard::Digest::Fn(&At, Knowledge_Shard::Upstream)
+			.expect("upstream digest");
 
 	let Interface =
-		LibraryStore::Shard::Digest::Fn(&At, Knowledge_Shard::Interface).expect("interface digest");
+		LibraryStore::Shard::Digest::Fn(&At, Knowledge_Shard::Interface)
+			.expect("interface digest");
 
 	let Runtime =
-		LibraryStore::Shard::Digest::Fn(&At, Knowledge_Shard::Runtime).expect("runtime digest");
+		LibraryStore::Shard::Digest::Fn(&At, Knowledge_Shard::Runtime)
+			.expect("runtime digest");
 
 	// Repeating the nested publish is idempotent: every nested write returns 0
 	// changed rows and the shard digests stay unchanged.
@@ -576,7 +594,10 @@ fn Nested_Publish_Defers_Seals_And_Unions_Shards() {
 				&At,
 				Knowledge_Shard::Upstream,
 				|| {
-					LibraryStore::Upstream::Constant::Write(&At, &[Constant("A")])
+					LibraryStore::Upstream::Constant::Write(
+						&At,
+						&[Constant("A")],
+					)
 				},
 			)?;
 
@@ -595,7 +616,10 @@ fn Nested_Publish_Defers_Seals_And_Unions_Shards() {
 				&At,
 				Knowledge_Shard::Runtime,
 				|| {
-					LibraryStore::Runtime::Require::Write(&At, &[Require("git")])
+					LibraryStore::Runtime::Require::Write(
+						&At,
+						&[Require("git")],
+					)
 				},
 			)?;
 
@@ -607,17 +631,20 @@ fn Nested_Publish_Defers_Seals_And_Unions_Shards() {
 	assert_eq!(Repeated, 0, "an identical nested publish writes no row");
 
 	assert_eq!(
-		LibraryStore::Shard::Digest::Fn(&At, Knowledge_Shard::Upstream).expect("upstream digest"),
+		LibraryStore::Shard::Digest::Fn(&At, Knowledge_Shard::Upstream)
+			.expect("upstream digest"),
 		Upstream
 	);
 
 	assert_eq!(
-		LibraryStore::Shard::Digest::Fn(&At, Knowledge_Shard::Interface).expect("interface digest"),
+		LibraryStore::Shard::Digest::Fn(&At, Knowledge_Shard::Interface)
+			.expect("interface digest"),
 		Interface
 	);
 
 	assert_eq!(
-		LibraryStore::Shard::Digest::Fn(&At, Knowledge_Shard::Runtime).expect("runtime digest"),
+		LibraryStore::Shard::Digest::Fn(&At, Knowledge_Shard::Runtime)
+			.expect("runtime digest"),
 		Runtime
 	);
 
@@ -631,7 +658,10 @@ fn Nested_Publish_Defers_Seals_And_Unions_Shards() {
 				&At,
 				Knowledge_Shard::Upstream,
 				|| {
-					LibraryStore::Upstream::Constant::Write(&At, &[Constant("B")])
+					LibraryStore::Upstream::Constant::Write(
+						&At,
+						&[Constant("B")],
+					)
 				},
 			)?;
 
@@ -655,19 +685,22 @@ fn Nested_Publish_Defers_Seals_And_Unions_Shards() {
 	assert!(Failed.is_err(), "a nested failure refuses the group");
 
 	assert_eq!(
-		LibraryStore::Shard::Digest::Fn(&At, Knowledge_Shard::Upstream).expect("upstream digest"),
+		LibraryStore::Shard::Digest::Fn(&At, Knowledge_Shard::Upstream)
+			.expect("upstream digest"),
 		Upstream,
 		"the failed nested group rolled the upstream shard back"
 	);
 
 	assert_eq!(
-		LibraryStore::Shard::Digest::Fn(&At, Knowledge_Shard::Interface).expect("interface digest"),
+		LibraryStore::Shard::Digest::Fn(&At, Knowledge_Shard::Interface)
+			.expect("interface digest"),
 		Interface,
 		"the failed nested group rolled the interface shard back"
 	);
 
 	assert_eq!(
-		LibraryStore::Shard::Digest::Fn(&At, Knowledge_Shard::Runtime).expect("runtime digest"),
+		LibraryStore::Shard::Digest::Fn(&At, Knowledge_Shard::Runtime)
+			.expect("runtime digest"),
 		Runtime,
 		"the failed nested group left the runtime shard unchanged"
 	);
@@ -914,7 +947,10 @@ fn Merkle_Roots_Are_Deterministic_Per_Shard_And_Match_Full_Verify() {
 
 	let Root_All = Shard::Merkle::Root_All(&At).expect("store root");
 
-	assert_eq!(Root_All, Shard::Merkle::Root_All(&At).expect("repeated store root"));
+	assert_eq!(
+		Root_All,
+		Shard::Merkle::Root_All(&At).expect("repeated store root")
+	);
 
 	assert_eq!(Root_All, Shard::Merkle::Root_All_From_Roots(&Roots));
 
@@ -993,7 +1029,8 @@ fn Merkle_Roots_Are_Deterministic_Per_Shard_And_Match_Full_Verify() {
 
 	// Rollback/atomicity: a failed shard publish leaves every Merkle root
 	// unchanged.
-	let Before_Failed = Shard::Merkle::Roots(&At).expect("roots before failed publish");
+	let Before_Failed =
+		Shard::Merkle::Roots(&At).expect("roots before failed publish");
 
 	let Failed = Shard::Publish::Fn(&At, Knowledge_Shard::Upstream, || {
 		LibraryStore::Upstream::Constant::Write(&At, &[Constant("Z")])?;
@@ -1022,62 +1059,63 @@ fn Merkle_Roots_Are_Deterministic_Per_Shard_And_Match_Full_Verify() {
 
 	// Derived shard: publishing a derived kind changes the Derived root (and
 	// therefore the store root) without touching any domain shard root.
-	let Derived_Before =
-		Shard::Merkle::Root(&At, Knowledge_Shard::Derived).expect("derived root");
+	let Derived_Before = Shard::Merkle::Root(&At, Knowledge_Shard::Derived)
+		.expect("derived root");
 
 	LibraryStore::Derived::Publish::Fn(
 		&At,
 		&[LibraryStore::Derived::Row::DerivedRowType {
-			Kind:LibraryStore::Derived::Kind::DerivedKindEnum::DecisionPolicy,
+			Kind: LibraryStore::Derived::Kind::DerivedKindEnum::DecisionPolicy,
 
-			Key:String::from("z.method"),
+			Key: String::from("z.method"),
 
-			Values:vec![
+			Values: vec![
 				LibraryStore::Derived::Column::DerivedColumn {
-					Name:String::from("Kind"),
+					Name: String::from("Kind"),
 
-					Value:LibraryStore::Derived::Value::DerivedValueEnum::Text(
+					Value: LibraryStore::Derived::Value::DerivedValueEnum::Text(
 						String::from("OperationClass"),
 					),
 				},
 				LibraryStore::Derived::Column::DerivedColumn {
-					Name:String::from("Key"),
+					Name: String::from("Key"),
 
-					Value:LibraryStore::Derived::Value::DerivedValueEnum::Text(
+					Value: LibraryStore::Derived::Value::DerivedValueEnum::Text(
 						String::from("z.method"),
 					),
 				},
 				LibraryStore::Derived::Column::DerivedColumn {
-					Name:String::from("Value"),
+					Name: String::from("Value"),
 
-					Value:LibraryStore::Derived::Value::DerivedValueEnum::Text(
+					Value: LibraryStore::Derived::Value::DerivedValueEnum::Text(
 						String::from("TimeoutMs=1"),
 					),
 				},
 				LibraryStore::Derived::Column::DerivedColumn {
-					Name:String::from("Reason"),
+					Name: String::from("Reason"),
 
-					Value:LibraryStore::Derived::Value::DerivedValueEnum::Text(
+					Value: LibraryStore::Derived::Value::DerivedValueEnum::Text(
 						String::from("sample"),
 					),
 				},
 			],
 
-			Provenance:String::from(
+			Provenance: String::from(
 				"Maintain.DecisionPolicy@decision-policy/1",
 			),
 
-			Source_Digest:"a".repeat(64),
+			Source_Digest: "a".repeat(64),
 		}],
 	)
 	.expect("publish derived");
 
-	let Derived_After =
-		Shard::Merkle::Root(&At, Knowledge_Shard::Derived).expect("derived root after");
+	let Derived_After = Shard::Merkle::Root(&At, Knowledge_Shard::Derived)
+		.expect("derived root after");
 
 	assert_ne!(Derived_Before, Derived_After);
 
-	let Roots_After_Derived = Shard::Merkle::Roots(&At).expect("roots after derived");
+	let Roots_After_Derived =
+		Shard::Merkle::Roots(&At).expect("roots after derived");
 
 	assert_eq!(
 		Shard::Merkle::Changed_Shards(&Changed_Roots, &Roots_After_Derived),

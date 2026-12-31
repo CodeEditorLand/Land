@@ -44,7 +44,7 @@
 pub struct IdentifierError;
 
 impl fmt::Display for IdentifierError {
-	fn fmt(&self, Formatter:&mut fmt::Formatter<'_>) -> fmt::Result {
+	fn fmt(&self, Formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
 		Formatter.write_str("identifier must not be blank")
 	}
 }
@@ -73,7 +73,7 @@ macro_rules! define_identifier {
 			pub fn Mint() -> Self { Self(UUID::Mint()) }
 
 			/// Parse a non-blank identifier without changing its text.
-			pub fn Parse(Value:&str) -> Option<Self> {
+			pub fn Parse(Value: &str) -> Option<Self> {
 				if Value.trim().is_empty() {
 					None
 				} else {
@@ -89,7 +89,7 @@ macro_rules! define_identifier {
 		}
 
 		impl fmt::Display for $Name {
-			fn fmt(&self, Formatter:&mut fmt::Formatter<'_>) -> fmt::Result {
+			fn fmt(&self, Formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
 				Formatter.write_str(&self.0)
 			}
 		}
@@ -97,7 +97,7 @@ macro_rules! define_identifier {
 		impl FromStr for $Name {
 			type Err = IdentifierError;
 
-			fn from_str(Value:&str) -> Result<Self, Self::Err> {
+			fn from_str(Value: &str) -> Result<Self, Self::Err> {
 				Self::Parse(Value).ok_or(IdentifierError)
 			}
 		}
@@ -105,7 +105,7 @@ macro_rules! define_identifier {
 		impl TryFrom<String> for $Name {
 			type Error = IdentifierError;
 
-			fn try_from(Value:String) -> Result<Self, Self::Error> {
+			fn try_from(Value: String) -> Result<Self, Self::Error> {
 				if Value.trim().is_empty() {
 					Err(IdentifierError)
 				} else {
@@ -130,7 +130,7 @@ define_identifier!(CorrelationID);
 
 impl CorrelationID {
 	/// Mint the next process-wide salted monotonic correlation identifier.
-	pub fn Next(Prefix:&str) -> Self {
+	pub fn Next(Prefix: &str) -> Self {
 		let Salt = SALT.get_or_init(|| Random::Hex::<4>());
 		let Count = CORRELATION_COUNTER.Next();
 
@@ -147,7 +147,7 @@ pub mod UUID {
 	pub fn Mint_Simple() -> String { Uuid::new_v4().simple().to_string() }
 
 	/// Whether `Value` is a UUID spelling accepted by the `uuid` crate.
-	pub fn Is_Valid(Value:&str) -> bool { Uuid::parse_str(Value).is_ok() }
+	pub fn Is_Valid(Value: &str) -> bool { Uuid::parse_str(Value).is_ok() }
 
 	use uuid::Uuid;
 }
@@ -179,12 +179,12 @@ pub mod Random {
 
 /// Thread-safe monotonic counter starting at zero (first `Next` is one).
 pub struct Counter {
-	Value:AtomicU64,
+	Value: AtomicU64,
 }
 
 impl Counter {
 	/// Create a counter whose first `Next` returns `1`.
-	pub const fn New() -> Self { Self { Value:AtomicU64::new(0) } }
+	pub const fn New() -> Self { Self { Value: AtomicU64::new(0) } }
 
 	/// Advance and return the next counter value, saturating at `u64::MAX`.
 	pub fn Next(&self) -> u64 {
@@ -203,9 +203,9 @@ impl Default for Counter {
 	fn default() -> Self { Self::New() }
 }
 
-static SALT:OnceLock<String> = OnceLock::new();
+static SALT: OnceLock<String> = OnceLock::new();
 
-static CORRELATION_COUNTER:Counter = Counter::New();
+static CORRELATION_COUNTER: Counter = Counter::New();
 
 use std::{
 	fmt,

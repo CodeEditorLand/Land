@@ -19,4 +19,4 @@
 pub mod Decode;
 
 /// Lower-case hex encoding of bytes.
-pub fn Fn(Bytes:&[u8]) -> String { hex::encode(Bytes) }
+pub fn Fn(Bytes: &[u8]) -> String { hex::encode(Bytes) }

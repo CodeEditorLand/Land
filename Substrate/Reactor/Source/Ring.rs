@@ -78,11 +78,11 @@ use std::collections::VecDeque;
 #[derive(Debug, Clone)]
 pub struct Ring<T> {
 	/// Maximum values retained.
-	capacity:usize,
+	capacity: usize,
 
 	/// Retained values, oldest first.
-	entries:VecDeque<T>,
+	entries: VecDeque<T>,
 
 	/// Values evicted or refused because the ring was full.
-	dropped:u64,
+	dropped: u64,
 }

@@ -240,7 +240,7 @@ fn Digest_Fnv64_Value_Matches_Hex_Spelling() {
 
 #[test]
 fn Digest_HMAC_Matches_RFC4231_Vectors_And_Verifies_Only_The_Match() {
-	let Hex = |Bytes:&[u8]| -> String {
+	let Hex = |Bytes: &[u8]| -> String {
 		Bytes.iter().map(|Byte| format!("{Byte:02x}")).collect()
 	};
 
@@ -297,9 +297,8 @@ fn Digest_Fnv64_Streams_Large_Files_And_Chunks() {
 
 	let At = Root.join("large.bin");
 
-	let Bytes:Vec<u8> = (0..200_000usize)
-		.map(|Index| ((Index * 29) % 251) as u8)
-		.collect();
+	let Bytes: Vec<u8> =
+		(0..200_000usize).map(|Index| ((Index * 29) % 251) as u8).collect();
 
 	std::fs::write(&At, &Bytes).expect("write large");
 

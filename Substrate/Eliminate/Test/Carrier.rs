@@ -18,8 +18,8 @@ fn Options_And_Failure_Rows_Are_Canonical() {
 
 	let Failure = Eliminate::Carrier::Failure_From(
 		&Eliminate::Contract::Error::ContractErrorEnum::Write {
-			Path:String::from("File.rs"),
-			Source:String::from("denied"),
+			Path: String::from("File.rs"),
+			Source: String::from("denied"),
 		},
 	);
 

@@ -27,9 +27,9 @@
 //!   adapter MUST hash every written chunk and its `Reader` adapter MUST hash
 //!   every read chunk into the same digest with the byte count.
 //! - `Digest::Stream::Read_Text` MUST stream valid UTF-8 text to the same
-//!   digest and byte length as `Digest::Bytes` over its bytes, accept
-//!   multibyte characters split across chunk boundaries, and refuse invalid
-//!   UTF-8 with `InvalidData`.
+//!   digest and byte length as `Digest::Bytes` over its bytes, accept multibyte
+//!   characters split across chunk boundaries, and refuse invalid UTF-8 with
+//!   `InvalidData`.
 //! - `Digest::Is_Canonical` MUST accept only lowercase 64-digit hex while
 //!   `Digest::Is_Valid` MUST accept either case and reject wrong shapes.
 //! - `Poison::Recover::Fn` MUST return the guard carried by a `PoisonError`
@@ -254,7 +254,7 @@ fn Hex_Decodes_And_Refuses_Malformed_Text() {
 
 	assert_eq!(Hex::Decode::Fn("").unwrap(), Vec::<u8>::new());
 
-	let All:Vec<u8> = (0..=255u8).collect();
+	let All: Vec<u8> = (0..=255u8).collect();
 
 	assert_eq!(Hex::Decode::Fn(&Hex::Fn(&All)).unwrap(), All);
 
@@ -459,7 +459,7 @@ fn Glob_Match_Escaped_Treats_Backslash_As_Escape() {
 
 #[test]
 fn Glob_Match_Segments_Spans_Double_Star_Segments() {
-	fn Segments(Text:&str) -> Vec<&str> { Text.split('/').collect() }
+	fn Segments(Text: &str) -> Vec<&str> { Text.split('/').collect() }
 
 	let Pattern = Segments;
 
@@ -618,7 +618,10 @@ fn MIME_FromExtension_Bare_Strips_Only_Parameters() {
 
 #[test]
 fn Digest_Stream_Equals_Bytes_For_Every_Chunking() {
-	assert_eq!(Digest::Stream::DigestStream::New().Finish(), Digest::Bytes::Fn(b""));
+	assert_eq!(
+		Digest::Stream::DigestStream::New().Finish(),
+		Digest::Bytes::Fn(b"")
+	);
 
 	let Input = b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq";
 
@@ -715,14 +718,14 @@ fn Digest_Stream_Read_Text_Streams_Valid_Utf8_And_Refuses_Invalid() {
 
 	let mut Bad = vec![b'a'; 190_000];
 
-	Bad.push(0xff);
+	Bad.push(0xFF);
 
 	Bad.extend_from_slice(b"tail");
 
 	std::fs::write(&Invalid, &Bad).expect("write invalid");
 
-	let Error = Digest::Stream::Read_Text(&Invalid)
-		.expect_err("invalid UTF-8 refused");
+	let Error =
+		Digest::Stream::Read_Text(&Invalid).expect_err("invalid UTF-8 refused");
 
 	assert_eq!(Error.kind(), std::io::ErrorKind::InvalidData);
 
@@ -1087,10 +1090,7 @@ fn Template_Placeholder_Renders_Deterministically() {
 
 	assert_eq!(Rendered, "pub const Label: &str = \"hello\";\n");
 
-	assert_eq!(
-		Substitute::Fn("plain text", &[]).expect("plain"),
-		"plain text"
-	);
+	assert_eq!(Substitute::Fn("plain text", &[]).expect("plain"), "plain text");
 
 	assert_eq!(
 		Substitute::Fn("{{A}}", &[("A", "{{B}}"), ("B", "bad")])
@@ -1123,9 +1123,15 @@ fn Template_Escape_And_Certificate_Render_For_Targets() {
 
 	assert_eq!(Escape::Fn(&Mode::TemplateModeEnum::Raw, "a\"b"), "a\"b");
 
-	assert_eq!(Escape::Fn(&Mode::TemplateModeEnum::Rust, "a\"b\\c\n"), "a\\\"b\\\\c\\n");
+	assert_eq!(
+		Escape::Fn(&Mode::TemplateModeEnum::Rust, "a\"b\\c\n"),
+		"a\\\"b\\\\c\\n"
+	);
 
-	assert_eq!(Escape::Fn(&Mode::TemplateModeEnum::JSON, "a\"b\\c\n"), "a\\\"b\\\\c\\n");
+	assert_eq!(
+		Escape::Fn(&Mode::TemplateModeEnum::JSON, "a\"b\\c\n"),
+		"a\\\"b\\\\c\\n"
+	);
 
 	let Rust = Render::Fn(
 		"pub const LABEL: &str = \"{{Value}}\";\n",
@@ -1148,7 +1154,9 @@ fn Template_Escape_And_Certificate_Render_For_Targets() {
 		"{\"Name\":\"x\"}\n"
 	);
 
-	assert!(Render::Fn("{{Missing}}", &[], &Mode::TemplateModeEnum::Raw).is_err());
+	assert!(
+		Render::Fn("{{Missing}}", &[], &Mode::TemplateModeEnum::Raw).is_err()
+	);
 }
 
 #[test]

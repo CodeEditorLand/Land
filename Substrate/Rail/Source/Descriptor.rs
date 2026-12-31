@@ -4,8 +4,8 @@
 //!
 //! - `Ability` names one capability path and the cfg flag derived from it:
 //!   `Name` is the capability name and `Flag` the `land_cap_*` cfg flag.
-//! - `Guard` is one parsed `when`/`unless` attribute: its `Ability` and
-//!   whether it negates the flag (`Negate`).
+//! - `Guard` is one parsed `when`/`unless` attribute: its `Ability` and whether
+//!   it negates the flag (`Negate`).
 //!
 //! ## Limits
 //!
@@ -18,16 +18,16 @@
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct Ability {
 	/// Capability name after `Capability/`.
-	pub Name:String,
+	pub Name: String,
 	/// Derived `land_cap_*` cfg flag.
-	pub Flag:String,
+	pub Flag: String,
 }
 
 /// One `when`/`unless` capability guard.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct Guard {
 	/// The guarded ability.
-	pub Ability:Ability,
+	pub Ability: Ability,
 	/// Whether the guard negates the flag (`unless`).
-	pub Negate:bool,
+	pub Negate: bool,
 }

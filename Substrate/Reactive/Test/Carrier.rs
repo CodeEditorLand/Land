@@ -6,7 +6,8 @@ fn Schedule_Row_Projects_Typed_Range() {
 
 	assert!(Row.Validate().is_ok());
 
-	let Range = Reactive::Carrier::Schedule_Range(&Row).expect("interval range");
+	let Range =
+		Reactive::Carrier::Schedule_Range(&Row).expect("interval range");
 
 	assert_eq!(Range.Start, Carrier::ContainerCount::Zero());
 

@@ -75,11 +75,10 @@
 //!   set shared by cache consumers (`Hit`, `Miss`, `Repair`, `Skip`, `Write`,
 //!   `Observe_Corrupt`, `Observe_Corrupt_Removed`, `Observe_Expired`,
 //!   `Refused_Lease`, `Refused_Lock`, `Pruned`, compaction/GC/migration/shard
-//!   counters,
-//!   `Snapshot`/`Load`, tab-free `Line`); `Shared()`/`Shared_Arc()` expose the
-//!   one process-global instance that consumers, `Hosted::Stage::Cache` and
-//!   the Store compaction/fact-shard owners record into, while tests may use
-//!   a fresh `Counters` instance for isolation.
+//!   counters, `Snapshot`/`Load`, tab-free `Line`); `Shared()`/`Shared_Arc()`
+//!   expose the one process-global instance that consumers,
+//!   `Hosted::Stage::Cache` and the Store compaction/fact-shard owners record
+//!   into, while tests may use a fresh `Counters` instance for isolation.
 //!
 //! ## Limits
 //!

@@ -27,7 +27,7 @@ struct AddCount;
 impl Combine for AddCount {
 	type Value = usize;
 
-	fn Combine(&self, Left:usize, Right:usize) -> usize { Left + Right }
+	fn Combine(&self, Left: usize, Right: usize) -> usize { Left + Right }
 }
 
 impl AssociativeCombine for AddCount {}
@@ -40,7 +40,7 @@ struct AddFloat;
 impl Combine for AddFloat {
 	type Value = f64;
 
-	fn Combine(&self, Left:f64, Right:f64) -> f64 { Left + Right }
+	fn Combine(&self, Left: f64, Right: f64) -> f64 { Left + Right }
 }
 
 impl AssociativeCombine for AddFloat {}
@@ -53,19 +53,19 @@ struct JoinText;
 impl Combine for JoinText {
 	type Value = String;
 
-	fn Combine(&self, Left:String, Right:String) -> String {
+	fn Combine(&self, Left: String, Right: String) -> String {
 		Left + Right.as_str()
 	}
 }
 
 struct CountedCombine {
-	Calls:std::cell::Cell<usize>,
+	Calls: std::cell::Cell<usize>,
 }
 
 impl Combine for CountedCombine {
 	type Value = usize;
 
-	fn Combine(&self, Left:usize, Right:usize) -> usize {
+	fn Combine(&self, Left: usize, Right: usize) -> usize {
 		self.Calls.set(self.Calls.get() + 1);
 
 		Left + Right
@@ -284,7 +284,7 @@ fn EntryDescriptors_Lift_And_WidenBy() {
 	assert_eq!(Lift.Is_Affine(), true);
 
 	let Widen_By = WidenBy::<u32, usize, u32, _>::New(
-		|Key:&u32, Value:&usize| -> Result<u32, ProjectError> {
+		|Key: &u32, Value: &usize| -> Result<u32, ProjectError> {
 			Ok(*Key + *Value as u32)
 		},
 	);
@@ -300,7 +300,7 @@ fn EntryDescriptors_Lift_And_WidenBy() {
 #[test]
 fn Verify_Injectivity_Reports_Deterministic_Minimum_Collision() {
 	let Plan =
-		MapKey::<u32, u32, _>::New(|Key:&u32| -> Result<u32, ProjectError> {
+		MapKey::<u32, u32, _>::New(|Key: &u32| -> Result<u32, ProjectError> {
 			Ok(*Key % 2)
 		});
 
@@ -317,7 +317,7 @@ fn Verify_Injectivity_Reports_Deterministic_Minimum_Collision() {
 	assert_eq!(Error, RemapError::Collision(Collision::New(0u32, 2u32, 4u32)));
 
 	let Ok_Plan =
-		MapKey::<u32, u32, _>::New(|Key:&u32| -> Result<u32, ProjectError> {
+		MapKey::<u32, u32, _>::New(|Key: &u32| -> Result<u32, ProjectError> {
 			Ok(*Key)
 		});
 
@@ -331,7 +331,7 @@ fn Verify_Injectivity_Reports_Deterministic_Minimum_Collision() {
 	assert_eq!(Scan.Plan().Project(&2), Ok(2));
 
 	let Project_Failure =
-		MapKey::<u32, u32, _>::New(|Key:&u32| -> Result<u32, ProjectError> {
+		MapKey::<u32, u32, _>::New(|Key: &u32| -> Result<u32, ProjectError> {
 			if *Key == 9 { Err(ProjectError::InvalidKey) } else { Ok(*Key) }
 		});
 
@@ -347,7 +347,7 @@ fn Verify_Injectivity_Reports_Deterministic_Minimum_Collision() {
 #[test]
 fn Policy_Reject_Reduce_LastWins_And_No_Silent_Overwrite() {
 	let Plan =
-		MapKey::<u32, u32, _>::New(|Key:&u32| -> Result<u32, ProjectError> {
+		MapKey::<u32, u32, _>::New(|Key: &u32| -> Result<u32, ProjectError> {
 			Ok(*Key % 3)
 		});
 
@@ -375,9 +375,9 @@ fn Policy_Reject_Reduce_LastWins_And_No_Silent_Overwrite() {
 		Entries.clone(),
 		&Plan,
 		CollisionPolicy::<AddCount>::Reduce {
-			Combine:AddCount,
+			Combine: AddCount,
 
-			Order:FoldOrder::SourceOrder,
+			Order: FoldOrder::SourceOrder,
 		},
 	)
 	.expect("reduce");
@@ -465,9 +465,9 @@ fn Policy_Reject_Reduce_LastWins_And_No_Silent_Overwrite() {
 	assert_eq!(
 		Truncated.Policy(),
 		CollisionPolicy::Reduce {
-			Combine:AddCount,
+			Combine: AddCount,
 
-			Order:FoldOrder::SourceOrder,
+			Order: FoldOrder::SourceOrder,
 		}
 	);
 }
@@ -563,7 +563,7 @@ fn FoldOrder_SortedKey_And_BalancedTree_Use_Source_Key_Order() {
 #[test]
 fn GroupByKey_Reduce_Respects_SortedKey_And_BalancedTree() {
 	let Plan =
-		MapKey::<u32, u32, _>::New(|Key:&u32| -> Result<u32, ProjectError> {
+		MapKey::<u32, u32, _>::New(|Key: &u32| -> Result<u32, ProjectError> {
 			Ok(*Key % 2)
 		});
 
@@ -580,9 +580,9 @@ fn GroupByKey_Reduce_Respects_SortedKey_And_BalancedTree() {
 		Entries.clone(),
 		&Plan,
 		CollisionPolicy::<JoinText>::Reduce {
-			Combine:JoinText,
+			Combine: JoinText,
 
-			Order:FoldOrder::SortedKey,
+			Order: FoldOrder::SortedKey,
 		},
 	)
 	.expect("sorted");
@@ -595,9 +595,9 @@ fn GroupByKey_Reduce_Respects_SortedKey_And_BalancedTree() {
 		Entries,
 		&Plan,
 		CollisionPolicy::<JoinText>::Reduce {
-			Combine:JoinText,
+			Combine: JoinText,
 
-			Order:FoldOrder::BalancedTree,
+			Order: FoldOrder::BalancedTree,
 		},
 	)
 	.expect("balanced");
@@ -610,7 +610,7 @@ fn GroupByKey_Reduce_Respects_SortedKey_And_BalancedTree() {
 #[test]
 fn Scanned_Reports_Deterministic_Minimum_Collision() {
 	let Plan =
-		MapKey::<u32, u32, _>::New(|Key:&u32| -> Result<u32, ProjectError> {
+		MapKey::<u32, u32, _>::New(|Key: &u32| -> Result<u32, ProjectError> {
 			Ok(*Key % 2)
 		});
 
@@ -699,7 +699,7 @@ fn Layout_And_DenseView_Edge_Cases() {
 
 	assert_eq!(Zero.Index(&[0, 0]), Err(ProjectError::OutOfBounds));
 
-	let Empty_Data:[u32; 0] = [];
+	let Empty_Data: [u32; 0] = [];
 
 	let Empty_View = DenseView::New(&Empty_Data, Zero).expect("empty view");
 
@@ -738,7 +738,7 @@ fn Layout_And_DenseView_Edge_Cases() {
 #[test]
 fn Projection_Errors_Propagate_Through_Grouping_And_Entry_Adapters() {
 	let Plan =
-		MapKey::<u32, u32, _>::New(|Key:&u32| -> Result<u32, ProjectError> {
+		MapKey::<u32, u32, _>::New(|Key: &u32| -> Result<u32, ProjectError> {
 			if *Key == 9 { Err(ProjectError::InvalidKey) } else { Ok(*Key) }
 		});
 
@@ -758,7 +758,7 @@ fn Projection_Errors_Propagate_Through_Grouping_And_Entry_Adapters() {
 	assert_eq!(Error, RemapError::Project(ProjectError::InvalidKey));
 
 	let Widen_By = WidenBy::<u32, usize, u32, _>::New(
-		|Key:&u32, Value:&usize| -> Result<u32, ProjectError> {
+		|Key: &u32, Value: &usize| -> Result<u32, ProjectError> {
 			if *Key == 9 {
 				Err(ProjectError::InvalidKey)
 			} else {
@@ -830,7 +830,7 @@ fn Parallel_ScatterDense_Scanned_Matches_Sequential_Across_Workers() {
 	];
 
 	let Plan = MapKey::<u32, usize, _>::New(
-		|Key:&u32| -> Result<usize, ProjectError> { Ok(*Key as usize) },
+		|Key: &u32| -> Result<usize, ProjectError> { Ok(*Key as usize) },
 	);
 
 	let Scan = Scanned::Verify(&Entries, Plan).expect("scanned");
@@ -1174,7 +1174,7 @@ fn Parallel_FoldCanonical_Matches_Sequential_Float_Bits() {
 #[test]
 fn Parallel_GroupByKey_Matches_Sequential_Across_Workers() {
 	let Plan =
-		MapKey::<u32, u32, _>::New(|Key:&u32| -> Result<u32, ProjectError> {
+		MapKey::<u32, u32, _>::New(|Key: &u32| -> Result<u32, ProjectError> {
 			Ok(*Key % 3)
 		});
 
@@ -1190,9 +1190,9 @@ fn Parallel_GroupByKey_Matches_Sequential_Across_Workers() {
 		Entries.clone(),
 		&Plan,
 		CollisionPolicy::<AddCount>::Reduce {
-			Combine:AddCount,
+			Combine: AddCount,
 
-			Order:FoldOrder::SourceOrder,
+			Order: FoldOrder::SourceOrder,
 		},
 		None,
 	)
@@ -1238,9 +1238,9 @@ fn Parallel_GroupByKey_Matches_Sequential_Across_Workers() {
 			Entries.clone(),
 			&Plan,
 			CollisionPolicy::<AddCount>::Reduce {
-				Combine:AddCount,
+				Combine: AddCount,
 
-				Order:FoldOrder::SourceOrder,
+				Order: FoldOrder::SourceOrder,
 			},
 			Some(&Pool),
 		)
@@ -1311,7 +1311,7 @@ fn Parallel_WidenNested_Matches_Sequential_Across_Workers() {
 
 #[test]
 fn FoldGrouped_Claims_Duplicate_Destination_Before_Folding() {
-	let Combine = CountedCombine { Calls:std::cell::Cell::new(0) };
+	let Combine = CountedCombine { Calls: std::cell::Cell::new(0) };
 
 	let Groups = vec![
 		Grouped::New(0u32, vec![(0u32, 1usize), (1u32, 2usize)]),
@@ -1334,7 +1334,7 @@ fn FoldGrouped_Claims_Duplicate_Destination_Before_Folding() {
 #[test]
 fn Parallel_WidenNested_Duplicate_And_Projection_Error_Parity() {
 	let Plan = Widen::New(MapKey::<u32, u32, _>::New(
-		|Key:&u32| -> Result<u32, ProjectError> {
+		|Key: &u32| -> Result<u32, ProjectError> {
 			if *Key == 9 { Err(ProjectError::InvalidKey) } else { Ok(*Key) }
 		},
 	));
@@ -1408,7 +1408,7 @@ fn Parallel_WidenNested_Duplicate_And_Projection_Error_Parity() {
 #[test]
 fn Parallel_GroupByKey_Projection_Error_Parity() {
 	let Plan =
-		MapKey::<u32, u32, _>::New(|Key:&u32| -> Result<u32, ProjectError> {
+		MapKey::<u32, u32, _>::New(|Key: &u32| -> Result<u32, ProjectError> {
 			if *Key == 9 { Err(ProjectError::InvalidKey) } else { Ok(*Key) }
 		});
 
@@ -1464,7 +1464,7 @@ fn Parallel_ScatterDense_Reports_Destination_Out_Of_Bounds() {
 
 	assert_eq!(
 		Sequential,
-		RemapError::DestinationOutOfBounds { Destination:9usize, Length:4 }
+		RemapError::DestinationOutOfBounds { Destination: 9usize, Length: 4 }
 	);
 
 	for Workers in [1usize, 2, 4] {
@@ -1492,7 +1492,7 @@ fn Parallel_ScatterDense_Reports_Allocation_Failure() {
 	let Layout =
 		Layout::New(vec![usize::MAX], vec![1], 0).expect("oversized layout");
 
-	let Entries:Vec<Entry<usize, usize>> = Vec::new();
+	let Entries: Vec<Entry<usize, usize>> = Vec::new();
 
 	let Plan = Verified::<KeepKey<usize>>::Certify(KeepKey::<usize>::New())
 		.expect("verified");
@@ -1573,7 +1573,7 @@ fn Parallel_FoldGrouped_Respects_SortedKey_And_BalancedTree() {
 #[test]
 fn Parallel_GroupByKey_Respects_SortedKey_And_BalancedTree() {
 	let Plan =
-		MapKey::<u32, u32, _>::New(|Key:&u32| -> Result<u32, ProjectError> {
+		MapKey::<u32, u32, _>::New(|Key: &u32| -> Result<u32, ProjectError> {
 			Ok(*Key % 2)
 		});
 
@@ -1590,7 +1590,7 @@ fn Parallel_GroupByKey_Respects_SortedKey_And_BalancedTree() {
 		let Sequential = Hosted::Remap::Parallel::GroupByKey::Fn(
 			Entries.clone(),
 			&Plan,
-			CollisionPolicy::<JoinText>::Reduce { Combine:JoinText, Order },
+			CollisionPolicy::<JoinText>::Reduce { Combine: JoinText, Order },
 			None,
 		)
 		.expect("sequential");
@@ -1609,7 +1609,10 @@ fn Parallel_GroupByKey_Respects_SortedKey_And_BalancedTree() {
 			let Parallel = Hosted::Remap::Parallel::GroupByKey::Fn(
 				Entries.clone(),
 				&Plan,
-				CollisionPolicy::<JoinText>::Reduce { Combine:JoinText, Order },
+				CollisionPolicy::<JoinText>::Reduce {
+					Combine: JoinText,
+					Order,
+				},
 				Some(&Pool),
 			)
 			.expect("parallel");

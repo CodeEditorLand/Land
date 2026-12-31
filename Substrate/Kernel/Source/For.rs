@@ -31,8 +31,8 @@ pub mod New;
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct KernelFor<Recursor, Fact> {
 	/// The recursor that eliminates the fact.
-	pub Recursor:Recursor,
+	pub Recursor: Recursor,
 
 	/// The fact the recursor is for.
-	pub Fact:Fact,
+	pub Fact: Fact,
 }

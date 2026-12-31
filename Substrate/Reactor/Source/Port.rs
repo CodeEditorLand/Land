@@ -51,20 +51,20 @@ use tokio::sync::mpsc;
 /// A cloneable bounded typed port.
 pub struct Port<T> {
 	/// The underlying bounded sender.
-	sender:mpsc::Sender<T>,
+	sender: mpsc::Sender<T>,
 
 	/// Shared port-level closed mark.
-	closed:Arc<AtomicBool>,
+	closed: Arc<AtomicBool>,
 }
 
 impl<T> Clone for Port<T> {
 	fn clone(&self) -> Self {
-		Self { sender:self.sender.clone(), closed:self.closed.clone() }
+		Self { sender: self.sender.clone(), closed: self.closed.clone() }
 	}
 }
 
 impl<T> std::fmt::Debug for Port<T> {
-	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		formatter
 			.debug_struct("Port")
 			.field("capacity", &self.capacity())

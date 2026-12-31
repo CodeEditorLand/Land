@@ -119,8 +119,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-fn Temporary(Name:&str) -> PathBuf {
-	static NEXT:AtomicUsize = AtomicUsize::new(0);
+fn Temporary(Name: &str) -> PathBuf {
+	static NEXT: AtomicUsize = AtomicUsize::new(0);
 
 	TestSupport::Scratch::Dir::Fn(
 		"land-stage-cache",
@@ -128,23 +128,23 @@ fn Temporary(Name:&str) -> PathBuf {
 	)
 }
 
-fn Identity_Of(Generator:&str, Input:&str, Configuration:&str) -> Identity {
+fn Identity_Of(Generator: &str, Input: &str, Configuration: &str) -> Identity {
 	Identity::New("test-stage", "slot", Generator)
 		.With_Input(Input)
 		.With_Configuration(Configuration)
 }
 
-fn Marker_Of(Identity:&Identity, Outputs:Vec<Output>) -> Marker {
+fn Marker_Of(Identity: &Identity, Outputs: Vec<Output>) -> Marker {
 	let Digest = Digest_Outputs(&Outputs);
 
 	Marker::New("Test.Stage", Identity, &Digest, Outputs)
 }
 
-fn Output_At(At:&Path, Digest:&str) -> Output {
-	Output { At:At.to_string_lossy().into_owned(), Digest:Digest.to_string() }
+fn Output_At(At: &Path, Digest: &str) -> Output {
+	Output { At: At.to_string_lossy().into_owned(), Digest: Digest.to_string() }
 }
 
-fn Manager_Of(Root:&Path) -> Manager {
+fn Manager_Of(Root: &Path) -> Manager {
 	Manager::New(Root.join("cache"), Policy::Persistent())
 }
 
@@ -346,8 +346,8 @@ fn Record_Refuses_A_Marker_From_Another_Identity() {
 	let Marker = Marker_Of(
 		&Other,
 		vec![Output {
-			At:String::from("output.txt"),
-			Digest:String::from("digest"),
+			At: String::from("output.txt"),
+			Digest: String::from("digest"),
 		}],
 	);
 
@@ -598,9 +598,9 @@ fn Probe_Reports_MissingCorruptOutputsAndPartialRegeneration() {
 	let Sentinel = vec![
 		Output_At(&First, &First_Digest),
 		Output {
-			At:Second.to_string_lossy().into_owned(),
+			At: Second.to_string_lossy().into_owned(),
 
-			Digest:String::new(),
+			Digest: String::new(),
 		},
 	];
 
@@ -908,11 +908,14 @@ fn Probe_Reports_DisabledCacheAndRecordRefuses() {
 
 	let Saved = std::env::var_os("LAND_REACTOR_BUILD");
 
-	let _Restore =
-		Environment_Restore { Name:"LAND_REACTOR_BUILD", Saved:Saved.clone() };
+	let _Restore = Environment_Restore {
+		Name: "LAND_REACTOR_BUILD",
+		Saved: Saved.clone(),
+	};
 
-	// SAFETY: every test in this binary holds TestSupport::Serial::Fn and the RAII guard
-	// restores the exact previous value before the next test can run.
+	// SAFETY: every test in this binary holds TestSupport::Serial::Fn and the
+	// RAII guard restores the exact previous value before the next test can
+	// run.
 	unsafe {
 		std::env::set_var("LAND_REACTOR_BUILD", "0");
 	}
@@ -944,9 +947,9 @@ fn Probe_Reports_DisabledCacheAndRecordRefuses() {
 fn Digest_Outputs_IsOrderSensitiveAndMatchesRecordedMarker() {
 	let _Serial = TestSupport::Serial::Fn();
 
-	let First = Output { At:String::from("a"), Digest:String::from("1") };
+	let First = Output { At: String::from("a"), Digest: String::from("1") };
 
-	let Second = Output { At:String::from("b"), Digest:String::from("2") };
+	let Second = Output { At: String::from("b"), Digest: String::from("2") };
 
 	let Forward = vec![First.clone(), Second.clone()];
 
@@ -1009,12 +1012,13 @@ fn SharedRootResolvesWorktreesAndOverride() {
 
 	let Saved = std::env::var_os("LAND_SHARED_CACHE");
 
-	let _Restore = Environment_Restore { Name:"LAND_SHARED_CACHE", Saved };
+	let _Restore = Environment_Restore { Name: "LAND_SHARED_CACHE", Saved };
 
 	let Override = Base.join("shared-override");
 
-	// SAFETY: every test in this binary holds TestSupport::Serial::Fn and the RAII guard
-	// restores the exact previous value before the next test can run.
+	// SAFETY: every test in this binary holds TestSupport::Serial::Fn and the
+	// RAII guard restores the exact previous value before the next test can
+	// run.
 	unsafe {
 		std::env::set_var("LAND_SHARED_CACHE", &Override);
 	}
@@ -1075,7 +1079,7 @@ fn RecordStoresObjectsAndProbeRestoreRepairsAnotherWorktreeRoot() {
 
 	let Identity = Identity_Of("generator/1", "input-a", "configuration-a");
 
-	let Outputs = vec![Output { At:At.to_string(), Digest:Digest.clone() }];
+	let Outputs = vec![Output { At: At.to_string(), Digest: Digest.clone() }];
 
 	let Marker = Marker_Of(&Identity, Outputs);
 
@@ -1166,13 +1170,13 @@ fn CollectRemovesOrphanObjectsAndRespectsLeases() {
 	let Digest = Hosted::Digest::File::Fn(&At).expect("digest output");
 
 	let Limits = Hosted::Cache::Limits {
-		Max_Entries:0,
+		Max_Entries: 0,
 
-		Max_Age:None,
+		Max_Age: None,
 
-		Max_Bytes:Some(1),
+		Max_Bytes: Some(1),
 
-		Temp_Grace:Duration::ZERO,
+		Temp_Grace: Duration::ZERO,
 		..Hosted::Cache::Limits::default()
 	};
 
@@ -1336,7 +1340,7 @@ fn RecordStoresDirectoryManifestAndRestoresAnotherWorktreeRoot() {
 
 	let Identity = Identity_Of("generator/1", "input-a", "configuration-a");
 
-	let Outputs = vec![Output { At:At.to_string(), Digest:Digest.clone() }];
+	let Outputs = vec![Output { At: At.to_string(), Digest: Digest.clone() }];
 
 	let Marker = Marker_Of(&Identity, Outputs);
 
@@ -1507,7 +1511,7 @@ fn RecordStoresSectionBytesAndProbeRestoreUsesSectionHook() {
 
 	let Marker = Marker_Of(
 		&Identity,
-		vec![Output { At:At.to_string(), Digest:Digest.clone() }],
+		vec![Output { At: At.to_string(), Digest: Digest.clone() }],
 	);
 
 	assert!(Record_With(&Manager, &Root, &Identity, &Marker, |Output| {
@@ -1523,7 +1527,7 @@ fn RecordStoresSectionBytesAndProbeRestoreUsesSectionHook() {
 
 	let Restored = std::cell::Cell::new(false);
 
-	let Current = |_Outputs:&[Output]| {
+	let Current = |_Outputs: &[Output]| {
 		match Present.get() {
 			true => Output_State::Current,
 
@@ -1531,7 +1535,7 @@ fn RecordStoresSectionBytesAndProbeRestoreUsesSectionHook() {
 		}
 	};
 
-	let Hook = |Output:&Output, Verified:&[u8]| {
+	let Hook = |Output: &Output, Verified: &[u8]| {
 		assert_eq!(Output.At, At);
 
 		assert_eq!(Verified, Bytes.as_slice());
@@ -1609,7 +1613,7 @@ fn RecordStoresSectionBytesAndProbeRestoreUsesSectionHook() {
 
 	let Bad_Marker = Marker_Of(
 		&Other_Identity,
-		vec![Output { At:At.to_string(), Digest:Digest.clone() }],
+		vec![Output { At: At.to_string(), Digest: Digest.clone() }],
 	);
 
 	assert!(Record_With(&Manager, &Root, &Other_Identity, &Bad_Marker, |_| {
@@ -1626,9 +1630,9 @@ fn RecordStoresSectionBytesAndProbeRestoreUsesSectionHook() {
 	let Virtual_Marker = Marker_Of(
 		&Other_Identity,
 		vec![Output {
-			At:Virtual_At.to_string(),
+			At: Virtual_At.to_string(),
 
-			Digest:Virtual_Digest.clone(),
+			Digest: Virtual_Digest.clone(),
 		}],
 	);
 
@@ -1702,7 +1706,7 @@ fn RecordStoresFileSectionSelectorAndRestoresWholeFile() {
 
 	let Marker = Marker_Of(
 		&Identity,
-		vec![Output { At:At.to_string(), Digest:Digest.clone() }],
+		vec![Output { At: At.to_string(), Digest: Digest.clone() }],
 	);
 
 	assert!(Record(&Manager, &Root, &Identity, &Marker));
@@ -1800,13 +1804,13 @@ fn CollectKeepsDirectoryChildrenAndSectionObjects() {
 	let Section_Digest = Hosted::Digest::Bytes::Fn(Section_Bytes);
 
 	let Limits = Hosted::Cache::Limits {
-		Max_Entries:0,
+		Max_Entries: 0,
 
-		Max_Age:None,
+		Max_Age: None,
 
-		Max_Bytes:Some(1),
+		Max_Bytes: Some(1),
 
-		Temp_Grace:Duration::ZERO,
+		Temp_Grace: Duration::ZERO,
 
 		..Hosted::Cache::Limits::default()
 	};
@@ -1819,8 +1823,11 @@ fn CollectKeepsDirectoryChildrenAndSectionObjects() {
 	let Identity = Identity_Of("generator/1", "input-a", "configuration-a");
 
 	let Outputs = vec![
-		Output { At:String::from("Generated/Tree"), Digest:Dir_Digest.clone() },
-		Output { At:Section_At.to_string(), Digest:Section_Digest.clone() },
+		Output {
+			At: String::from("Generated/Tree"),
+			Digest: Dir_Digest.clone(),
+		},
+		Output { At: Section_At.to_string(), Digest: Section_Digest.clone() },
 	];
 
 	let Marker = Marker_Of(&Identity, Outputs);
@@ -1987,19 +1994,19 @@ fn OutputsCurrentAtChecksFilesFileSectionsAndDirectories() {
 
 	let Outputs = vec![
 		Output {
-			At:File_At.to_string(),
+			At: File_At.to_string(),
 
-			Digest:Hosted::Digest::Bytes::Fn(b"file"),
+			Digest: Hosted::Digest::Bytes::Fn(b"file"),
 		},
 		Output {
-			At:Section_At.to_string(),
+			At: Section_At.to_string(),
 
-			Digest:Hosted::Digest::Bytes::Fn(b"policy"),
+			Digest: Hosted::Digest::Bytes::Fn(b"policy"),
 		},
 		Output {
-			At:Dir_At.to_string(),
+			At: Dir_At.to_string(),
 
-			Digest:Hosted::Digest::Tree::Directory(&Root.join(Dir_At))
+			Digest: Hosted::Digest::Tree::Directory(&Root.join(Dir_At))
 				.expect("tree digest")
 				.0,
 		},
@@ -2011,9 +2018,9 @@ fn OutputsCurrentAtChecksFilesFileSectionsAndDirectories() {
 		Outputs_Current_At(
 			&Root,
 			&[Output {
-				At:String::from("Target/Knowledge.redb#DerivedStateAuthority"),
+				At: String::from("Target/Knowledge.redb#DerivedStateAuthority"),
 
-				Digest:Hosted::Digest::Bytes::Fn(b"x"),
+				Digest: Hosted::Digest::Bytes::Fn(b"x"),
 			}]
 		),
 		Output_State::Missing
@@ -2023,9 +2030,9 @@ fn OutputsCurrentAtChecksFilesFileSectionsAndDirectories() {
 		Outputs_Current_At(
 			&Root,
 			&[Output {
-				At:String::from("derivation:Test#Output"),
+				At: String::from("derivation:Test#Output"),
 
-				Digest:Hosted::Digest::Bytes::Fn(b"x"),
+				Digest: Hosted::Digest::Bytes::Fn(b"x"),
 			}]
 		),
 		Output_State::Missing
@@ -2070,9 +2077,8 @@ fn RecordStreamsLargeFileOutputAndRestoresByteIdentical() {
 
 	let At = Work.join("large.bin");
 
-	let Bytes:Vec<u8> = (0..200_000usize)
-		.map(|Index| ((Index * 29) % 251) as u8)
-		.collect();
+	let Bytes: Vec<u8> =
+		(0..200_000usize).map(|Index| ((Index * 29) % 251) as u8).collect();
 
 	std::fs::write(&At, &Bytes).unwrap();
 
@@ -2080,7 +2086,8 @@ fn RecordStreamsLargeFileOutputAndRestoresByteIdentical() {
 
 	let Manager = Manager_Of(&Root);
 
-	let Identity = Identity_Of("generator/large", "input-large", "configuration-large");
+	let Identity =
+		Identity_Of("generator/large", "input-large", "configuration-large");
 
 	let Outputs = vec![Output_At(&At, &Digest)];
 
@@ -2107,10 +2114,7 @@ fn RecordStreamsLargeFileOutputAndRestoresByteIdentical() {
 
 	assert!(Restored.Is_Hit(), "the streamed object restores the output");
 
-	assert_eq!(
-		std::fs::read(&At).expect("restored large file"),
-		Bytes
-	);
+	assert_eq!(std::fs::read(&At).expect("restored large file"), Bytes);
 
 	// A corrupt object is healed from the streamed source and restores again.
 	std::fs::write(&Object, b"poisoned").unwrap();
@@ -2120,17 +2124,15 @@ fn RecordStreamsLargeFileOutputAndRestoresByteIdentical() {
 		"re-record heals the corrupt object from the streamed source"
 	);
 
-	assert_eq!(
-		std::fs::read(&Object).expect("healed object"),
-		Bytes
-	);
+	assert_eq!(std::fs::read(&Object).expect("healed object"), Bytes);
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
 #[test]
 fn Parallel_Output_Verification_Matches_Sequential_States() {
-	let Root = TestSupport::Scratch::Dir::Fn("land-stage-verify-parallel", "root");
+	let Root =
+		TestSupport::Scratch::Dir::Fn("land-stage-verify-parallel", "root");
 
 	let Fresh_Path = Root.join("Fresh.txt");
 
@@ -2142,14 +2144,14 @@ fn Parallel_Output_Verification_Matches_Sequential_States() {
 
 	let Outputs = vec![
 		Output {
-			At:String::from("Fresh.txt"),
+			At: String::from("Fresh.txt"),
 
-			Digest:Hosted::Digest::Bytes::Fn(b"fresh\n"),
+			Digest: Hosted::Digest::Bytes::Fn(b"fresh\n"),
 		},
 		Output {
-			At:String::from("Changed.txt"),
+			At: String::from("Changed.txt"),
 
-			Digest:Hosted::Digest::Bytes::Fn(b"original\n"),
+			Digest: Hosted::Digest::Bytes::Fn(b"original\n"),
 		},
 	];
 
@@ -2157,8 +2159,8 @@ fn Parallel_Output_Verification_Matches_Sequential_States() {
 
 	assert_eq!(Sequential_Current, Output_State::Changed);
 
-	let Concurrent:Vec<Output_State> = std::thread::scope(|Scope| {
-		let Handles:Vec<_> = (0..4)
+	let Concurrent: Vec<Output_State> = std::thread::scope(|Scope| {
+		let Handles: Vec<_> = (0..4)
 			.map(|_| Scope.spawn(|| Files_Current_At(&Root, &Outputs)))
 			.collect();
 
@@ -2177,14 +2179,14 @@ fn Parallel_Output_Verification_Matches_Sequential_States() {
 
 	let Mutated = vec![
 		Output {
-			At:String::from("Changed.txt"),
+			At: String::from("Changed.txt"),
 
-			Digest:Hosted::Digest::Bytes::Fn(b"original\n"),
+			Digest: Hosted::Digest::Bytes::Fn(b"original\n"),
 		},
 		Output {
-			At:String::from("Missing.txt"),
+			At: String::from("Missing.txt"),
 
-			Digest:Hosted::Digest::Bytes::Fn(b"absent\n"),
+			Digest: Hosted::Digest::Bytes::Fn(b"absent\n"),
 		},
 	];
 
@@ -2216,16 +2218,17 @@ fn CollectWithDeadRespectsLeasesKeepAndVirtualReportObjectRetention() {
 
 	assert!(Store_Object(&Manager, &Report_Digest, Report_Bytes));
 
-	let Identity = Identity::New("maintain-validate", "Validator_Report", "generator/1")
-		.With_Input("input-a")
-		.With_Configuration("configuration-a");
+	let Identity =
+		Identity::New("maintain-validate", "Validator_Report", "generator/1")
+			.With_Input("input-a")
+			.With_Configuration("configuration-a");
 
 	let Outputs = vec![Output {
-		At:Hosted::Derivation::Output_Identity_At(
+		At: Hosted::Derivation::Output_Identity_At(
 			"VerificationReport.Maintain.Validate.Validator_Report",
 		),
 
-		Digest:Report_Digest.clone(),
+		Digest: Report_Digest.clone(),
 	}];
 
 	let Marker = Marker::New(
@@ -2237,9 +2240,11 @@ fn CollectWithDeadRespectsLeasesKeepAndVirtualReportObjectRetention() {
 
 	assert!(Record(&Manager, &Root, &Identity, &Marker));
 
-	assert!(Object_Path(&Manager, &Report_Digest)
-		.expect("report object path")
-		.is_file());
+	assert!(
+		Object_Path(&Manager, &Report_Digest)
+			.expect("report object path")
+			.is_file()
+	);
 
 	let Collected = Collect(&Manager, None);
 
@@ -2249,11 +2254,12 @@ fn CollectWithDeadRespectsLeasesKeepAndVirtualReportObjectRetention() {
 
 	let Key = Identity.Key().expect("identity key");
 
-	let Dead = |Entry:&Hosted::Cache::Entry::Entry| {
-		Entry.Namespace == "maintain-validate" && Entry.Name == "Validator_Report"
+	let Dead = |Entry: &Hosted::Cache::Entry::Entry| {
+		Entry.Namespace == "maintain-validate"
+			&& Entry.Name == "Validator_Report"
 	};
 
-	let Dead_Ref:&dyn Fn(&Hosted::Cache::Entry::Entry) -> bool = &Dead;
+	let Dead_Ref: &dyn Fn(&Hosted::Cache::Entry::Entry) -> bool = &Dead;
 
 	let Lease = Manager.Lease(&Key).expect("slot lease");
 
@@ -2281,9 +2287,11 @@ fn CollectWithDeadRespectsLeasesKeepAndVirtualReportObjectRetention() {
 
 	assert_eq!(Removed.Snapshot.Entries, 0);
 
-	assert!(!Object_Path(&Manager, &Report_Digest)
-		.expect("report object path")
-		.exists());
+	assert!(
+		!Object_Path(&Manager, &Report_Digest)
+			.expect("report object path")
+			.exists()
+	);
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
@@ -2311,7 +2319,7 @@ fn ProbeRecordAndProbeRestoreRecordSharedMetrics() {
 
 	let Digest = Hosted::Digest::Bytes::Fn(Content);
 
-	let Outputs = vec![Output { At:At.to_string(), Digest }];
+	let Outputs = vec![Output { At: At.to_string(), Digest }];
 
 	let Marker = Marker_Of(&Identity, Outputs);
 
@@ -2323,9 +2331,8 @@ fn ProbeRecordAndProbeRestoreRecordSharedMetrics() {
 
 	assert!(After_Record.Writes >= Before.Writes + 1);
 
-	let Hit = Probe(&Manager, &Identity, |Outputs| {
-		Files_Current_At(&Root, Outputs)
-	});
+	let Hit =
+		Probe(&Manager, &Identity, |Outputs| Files_Current_At(&Root, Outputs));
 
 	assert!(Hit.Is_Hit());
 
@@ -2335,9 +2342,8 @@ fn ProbeRecordAndProbeRestoreRecordSharedMetrics() {
 
 	std::fs::remove_file(Root.join(At)).expect("remove output");
 
-	let Miss = Probe(&Manager, &Identity, |Outputs| {
-		Files_Current_At(&Root, Outputs)
-	});
+	let Miss =
+		Probe(&Manager, &Identity, |Outputs| Files_Current_At(&Root, Outputs));
 
 	assert_eq!(Miss.Why(), Why_Rebuilt::Output_Missing);
 
@@ -2364,9 +2370,8 @@ fn ProbeRecordAndProbeRestoreRecordSharedMetrics() {
 
 	let Before_Corrupt = Hosted::Cache::Metrics::Shared().Snapshot();
 
-	let Corrupt = Probe(&Manager, &Identity, |Outputs| {
-		Files_Current_At(&Root, Outputs)
-	});
+	let Corrupt =
+		Probe(&Manager, &Identity, |Outputs| Files_Current_At(&Root, Outputs));
 
 	assert!(!Corrupt.Is_Hit());
 
@@ -2380,19 +2385,19 @@ fn ProbeRecordAndProbeRestoreRecordSharedMetrics() {
 
 	let Saved = std::env::var_os("LAND_REACTOR_BUILD");
 
-	let _Restore = Environment_Restore { Name:"LAND_REACTOR_BUILD", Saved };
+	let _Restore = Environment_Restore { Name: "LAND_REACTOR_BUILD", Saved };
 
-	// SAFETY: every test in this binary holds TestSupport::Serial::Fn and the RAII guard
-	// restores the exact previous value before the next test can run.
+	// SAFETY: every test in this binary holds TestSupport::Serial::Fn and the
+	// RAII guard restores the exact previous value before the next test can
+	// run.
 	unsafe {
 		std::env::set_var("LAND_REACTOR_BUILD", "0");
 	}
 
 	let Before_Skip = Hosted::Cache::Metrics::Shared().Snapshot();
 
-	let Disabled = Probe(&Manager, &Identity, |Outputs| {
-		Files_Current_At(&Root, Outputs)
-	});
+	let Disabled =
+		Probe(&Manager, &Identity, |Outputs| Files_Current_At(&Root, Outputs));
 
 	assert_eq!(Disabled.Cache(), Cache_Status::Uncached);
 
@@ -2420,7 +2425,10 @@ fn CollectWithDeadWritesStageCacheMetadataAndUsage() {
 
 	assert_eq!(
 		Manager.Root(),
-		Hosted::Cache::Layout::Directory(&Root, Hosted::Cache::Layout::Kind::Stage)
+		Hosted::Cache::Layout::Directory(
+			&Root,
+			Hosted::Cache::Layout::Kind::Stage
+		)
 	);
 
 	let Identity = Identity_Of("generator/1", "input-a", "configuration-a");
@@ -2433,15 +2441,15 @@ fn CollectWithDeadWritesStageCacheMetadataAndUsage() {
 
 	let Digest = Hosted::Digest::Bytes::Fn(Content);
 
-	let Outputs = vec![Output { At:At.to_string(), Digest }];
+	let Outputs = vec![Output { At: At.to_string(), Digest }];
 
 	let Marker = Marker_Of(&Identity, Outputs);
 
 	assert!(Record(&Manager, &Root, &Identity, &Marker));
 
-	let Dead = |_Entry:&Hosted::Cache::Entry::Entry| true;
+	let Dead = |_Entry: &Hosted::Cache::Entry::Entry| true;
 
-	let Dead_Ref:&dyn Fn(&Hosted::Cache::Entry::Entry) -> bool = &Dead;
+	let Dead_Ref: &dyn Fn(&Hosted::Cache::Entry::Entry) -> bool = &Dead;
 
 	let Removed = Collect_With_Dead(&Manager, None, Dead_Ref);
 
@@ -2451,7 +2459,8 @@ fn CollectWithDeadWritesStageCacheMetadataAndUsage() {
 
 	assert!(Removed.Objects_Removed >= 1);
 
-	let Metadata = Hosted::Cache::Metadata::Read(Manager.Root()).expect("metadata");
+	let Metadata =
+		Hosted::Cache::Metadata::Read(Manager.Root()).expect("metadata");
 
 	assert_eq!(Metadata.Label, "stage-cache");
 
@@ -2491,24 +2500,25 @@ fn CollectWithDeadKeepsMultiOutputVirtualReportObjects() {
 
 	assert!(Store_Object(&Manager, &Report_Digest, Report_Bytes));
 
-	let Identity = Identity::New("maintain-test", "scenario:hosted-probe", "generator/1")
-		.With_Input("input-a")
-		.With_Configuration("configuration-a");
+	let Identity =
+		Identity::New("maintain-test", "scenario:hosted-probe", "generator/1")
+			.With_Input("input-a")
+			.With_Configuration("configuration-a");
 
 	let Outputs = vec![
 		Output {
-			At:Hosted::Derivation::Output_Identity_At(
+			At: Hosted::Derivation::Output_Identity_At(
 				"Verification.Maintain.Test.scenario:hosted-probe",
 			),
 
-			Digest:Hosted::Digest::Bytes::Fn(b"pass-row"),
+			Digest: Hosted::Digest::Bytes::Fn(b"pass-row"),
 		},
 		Output {
-			At:Hosted::Derivation::Output_Identity_At(
+			At: Hosted::Derivation::Output_Identity_At(
 				"ScenarioReport.scenario:hosted-probe",
 			),
 
-			Digest:Report_Digest.clone(),
+			Digest: Report_Digest.clone(),
 		},
 	];
 
@@ -2531,11 +2541,12 @@ fn CollectWithDeadKeepsMultiOutputVirtualReportObjects() {
 
 	let Key = Identity.Key().expect("identity key");
 
-	let Dead = |Entry:&Hosted::Cache::Entry::Entry| {
-		Entry.Namespace == "maintain-test" && Entry.Name == "scenario:hosted-probe"
+	let Dead = |Entry: &Hosted::Cache::Entry::Entry| {
+		Entry.Namespace == "maintain-test"
+			&& Entry.Name == "scenario:hosted-probe"
 	};
 
-	let Dead_Ref:&dyn Fn(&Hosted::Cache::Entry::Entry) -> bool = &Dead;
+	let Dead_Ref: &dyn Fn(&Hosted::Cache::Entry::Entry) -> bool = &Dead;
 
 	let Lease = Manager.Lease(&Key).expect("slot lease");
 
@@ -2563,9 +2574,11 @@ fn CollectWithDeadKeepsMultiOutputVirtualReportObjects() {
 
 	assert_eq!(Removed.Snapshot.Entries, 0);
 
-	assert!(!Object_Path(&Manager, &Report_Digest)
-		.expect("report object path")
-		.exists());
+	assert!(
+		!Object_Path(&Manager, &Report_Digest)
+			.expect("report object path")
+			.exists()
+	);
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
@@ -2604,13 +2617,13 @@ fn CollectWithDeadRecordsSharedPrunedAndCorruptRemovals() {
 	std::fs::write(Root.join(At_B), Content_B).expect("b");
 
 	let Outputs_A = vec![Output {
-		At:At_A.to_string(),
-		Digest:Hosted::Digest::Bytes::Fn(Content_A),
+		At: At_A.to_string(),
+		Digest: Hosted::Digest::Bytes::Fn(Content_A),
 	}];
 
 	let Outputs_B = vec![Output {
-		At:At_B.to_string(),
-		Digest:Hosted::Digest::Bytes::Fn(Content_B),
+		At: At_B.to_string(),
+		Digest: Hosted::Digest::Bytes::Fn(Content_B),
 	}];
 
 	let Marker_A = Marker_Of(&Identity_A, Outputs_A);
@@ -2623,16 +2636,19 @@ fn CollectWithDeadRecordsSharedPrunedAndCorruptRemovals() {
 
 	let Key_B = Identity_B.Key().expect("b key");
 
-	std::fs::write(Manager.Root().join(Key_B.Relative_Path()), b"corrupt entry")
-		.expect("corrupt entry");
+	std::fs::write(
+		Manager.Root().join(Key_B.Relative_Path()),
+		b"corrupt entry",
+	)
+	.expect("corrupt entry");
 
 	let Before = Hosted::Cache::Metrics::Shared().Snapshot();
 
-	let Dead = |Entry:&Hosted::Cache::Entry::Entry| {
+	let Dead = |Entry: &Hosted::Cache::Entry::Entry| {
 		Entry.Namespace == "test-stage" && Entry.Name == "slot-a"
 	};
 
-	let Dead_Ref:&dyn Fn(&Hosted::Cache::Entry::Entry) -> bool = &Dead;
+	let Dead_Ref: &dyn Fn(&Hosted::Cache::Entry::Entry) -> bool = &Dead;
 
 	let Report = Collect_With_Dead(&Manager, None, Dead_Ref);
 
@@ -2672,11 +2688,13 @@ fn CollectWithDeadKeepSlotDoesNotBlockOtherDeadEntries() {
 
 	let Digest_A = Hosted::Digest::File::Fn(&At_A).expect("kept digest");
 
-	let Identity_Keep = Identity::New("test-stage", "kept-slot", "generator/keep")
-		.With_Input("input-a")
-		.With_Configuration("configuration-a");
+	let Identity_Keep =
+		Identity::New("test-stage", "kept-slot", "generator/keep")
+			.With_Input("input-a")
+			.With_Configuration("configuration-a");
 
-	let Marker_Keep = Marker_Of(&Identity_Keep, vec![Output_At(&At_A, &Digest_A)]);
+	let Marker_Keep =
+		Marker_Of(&Identity_Keep, vec![Output_At(&At_A, &Digest_A)]);
 
 	assert!(Record(&Manager, &Root, &Identity_Keep, &Marker_Keep));
 
@@ -2686,22 +2704,24 @@ fn CollectWithDeadKeepSlotDoesNotBlockOtherDeadEntries() {
 
 	let Digest_B = Hosted::Digest::File::Fn(&At_B).expect("dead digest");
 
-	let Identity_Dead = Identity::New("test-stage", "dead-slot", "generator/dead")
-		.With_Input("input-b")
-		.With_Configuration("configuration-b");
+	let Identity_Dead =
+		Identity::New("test-stage", "dead-slot", "generator/dead")
+			.With_Input("input-b")
+			.With_Configuration("configuration-b");
 
-	let Marker_Dead = Marker_Of(&Identity_Dead, vec![Output_At(&At_B, &Digest_B)]);
+	let Marker_Dead =
+		Marker_Of(&Identity_Dead, vec![Output_At(&At_B, &Digest_B)]);
 
 	assert!(Record(&Manager, &Root, &Identity_Dead, &Marker_Dead));
 
 	let Keep_Key = Identity_Keep.Key().expect("keep key");
 
-	let Dead = |Entry:&Hosted::Cache::Entry::Entry| {
+	let Dead = |Entry: &Hosted::Cache::Entry::Entry| {
 		Entry.Namespace == "test-stage"
 			&& (Entry.Name == "kept-slot" || Entry.Name == "dead-slot")
 	};
 
-	let Dead_Ref:&dyn Fn(&Hosted::Cache::Entry::Entry) -> bool = &Dead;
+	let Dead_Ref: &dyn Fn(&Hosted::Cache::Entry::Entry) -> bool = &Dead;
 
 	let Removed = Collect_With_Dead(&Manager, Some(&Keep_Key), Dead_Ref);
 
@@ -2717,9 +2737,9 @@ fn CollectWithDeadKeepSlotDoesNotBlockOtherDeadEntries() {
 
 	assert!(Read_Object(&Manager, &Digest_A).is_some());
 
-	assert!(!Object_Path(&Manager, &Digest_B)
-		.expect("dead object path")
-		.exists());
+	assert!(
+		!Object_Path(&Manager, &Digest_B).expect("dead object path").exists()
+	);
 
 	let All = Collect_With_Dead(&Manager, None, Dead_Ref);
 
@@ -2727,9 +2747,9 @@ fn CollectWithDeadKeepSlotDoesNotBlockOtherDeadEntries() {
 
 	assert_eq!(All.Snapshot.Entries, 0);
 
-	assert!(!Object_Path(&Manager, &Digest_A)
-		.expect("kept object path")
-		.exists());
+	assert!(
+		!Object_Path(&Manager, &Digest_A).expect("kept object path").exists()
+	);
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
@@ -2745,26 +2765,31 @@ fn CollectWithDeadRespectsLeaseAndKeepTogether() {
 		Policy::Persistent().With_Limits(Zero_Grace_Limits()),
 	);
 
-	let Record_Entry = |Name:&str, Generator:&str, File:&str, Bytes:&[u8]| {
-		let At = Root.join(File);
+	let Record_Entry =
+		|Name: &str, Generator: &str, File: &str, Bytes: &[u8]| {
+			let At = Root.join(File);
 
-		std::fs::write(&At, Bytes).expect("write entry output");
+			std::fs::write(&At, Bytes).expect("write entry output");
 
-		let Digest = Hosted::Digest::File::Fn(&At).expect("entry digest");
+			let Digest = Hosted::Digest::File::Fn(&At).expect("entry digest");
 
-		let Identity = Identity::New("test-stage", Name, Generator)
-			.With_Input(Name)
-			.With_Configuration("config");
+			let Identity = Identity::New("test-stage", Name, Generator)
+				.With_Input(Name)
+				.With_Configuration("config");
 
-		let Marker = Marker_Of(&Identity, vec![Output_At(&At, &Digest)]);
+			let Marker = Marker_Of(&Identity, vec![Output_At(&At, &Digest)]);
 
-		assert!(Record(&Manager, &Root, &Identity, &Marker));
+			assert!(Record(&Manager, &Root, &Identity, &Marker));
 
-		(Identity, Digest)
-	};
+			(Identity, Digest)
+		};
 
-	let (Leased_Identity, Leased_Digest) =
-		Record_Entry("leased-slot", "generator/leased", "leased.txt", b"leased");
+	let (Leased_Identity, Leased_Digest) = Record_Entry(
+		"leased-slot",
+		"generator/leased",
+		"leased.txt",
+		b"leased",
+	);
 
 	let (Kept_Identity, Kept_Digest) =
 		Record_Entry("kept-slot", "generator/kept", "kept.txt", b"kept");
@@ -2778,7 +2803,7 @@ fn CollectWithDeadRespectsLeaseAndKeepTogether() {
 
 	let Lease = Manager.Lease(&Leased_Key).expect("leased slot lease");
 
-	let Dead = |Entry:&Hosted::Cache::Entry::Entry| {
+	let Dead = |Entry: &Hosted::Cache::Entry::Entry| {
 		Entry.Namespace == "test-stage"
 			&& matches!(
 				Entry.Name.as_str(),
@@ -2786,7 +2811,7 @@ fn CollectWithDeadRespectsLeaseAndKeepTogether() {
 			)
 	};
 
-	let Dead_Ref:&dyn Fn(&Hosted::Cache::Entry::Entry) -> bool = &Dead;
+	let Dead_Ref: &dyn Fn(&Hosted::Cache::Entry::Entry) -> bool = &Dead;
 
 	let First = Collect_With_Dead(&Manager, Some(&Kept_Key), Dead_Ref);
 
@@ -2806,9 +2831,11 @@ fn CollectWithDeadRespectsLeaseAndKeepTogether() {
 
 	assert!(Read_Object(&Manager, &Kept_Digest).is_some());
 
-	assert!(!Object_Path(&Manager, &Dead_Digest)
-		.expect("dead object path")
-		.exists());
+	assert!(
+		!Object_Path(&Manager, &Dead_Digest)
+			.expect("dead object path")
+			.exists()
+	);
 
 	drop(Lease);
 
@@ -2824,9 +2851,11 @@ fn CollectWithDeadRespectsLeaseAndKeepTogether() {
 
 	assert!(!Entries.iter().any(|Entry| Entry.Name == "leased-slot"));
 
-	assert!(!Object_Path(&Manager, &Leased_Digest)
-		.expect("leased object path")
-		.exists());
+	assert!(
+		!Object_Path(&Manager, &Leased_Digest)
+			.expect("leased object path")
+			.exists()
+	);
 
 	assert!(Read_Object(&Manager, &Kept_Digest).is_some());
 
@@ -2836,9 +2865,11 @@ fn CollectWithDeadRespectsLeaseAndKeepTogether() {
 
 	assert_eq!(Third.Snapshot.Entries, 0);
 
-	assert!(!Object_Path(&Manager, &Kept_Digest)
-		.expect("kept object path")
-		.exists());
+	assert!(
+		!Object_Path(&Manager, &Kept_Digest)
+			.expect("kept object path")
+			.exists()
+	);
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
@@ -2852,13 +2883,13 @@ fn CollectWithDeadRecordsSharedExpired() {
 	std::fs::create_dir_all(&Root).expect("root");
 
 	let Limits = Hosted::Cache::Limits {
-		Max_Entries:0,
+		Max_Entries: 0,
 
-		Max_Age:Some(Duration::from_millis(1)),
+		Max_Age: Some(Duration::from_millis(1)),
 
-		Max_Bytes:None,
+		Max_Bytes: None,
 
-		Temp_Grace:Duration::ZERO,
+		Temp_Grace: Duration::ZERO,
 		..Hosted::Cache::Limits::default()
 	};
 
@@ -2867,7 +2898,8 @@ fn CollectWithDeadRecordsSharedExpired() {
 		Policy::Persistent().With_Limits(Limits),
 	);
 
-	let Identity = Identity_Of("generator/1", "input-expired", "configuration-a");
+	let Identity =
+		Identity_Of("generator/1", "input-expired", "configuration-a");
 
 	let At = "expired.txt";
 
@@ -2876,8 +2908,8 @@ fn CollectWithDeadRecordsSharedExpired() {
 	std::fs::write(Root.join(At), Content).expect("output");
 
 	let Outputs = vec![Output {
-		At:At.to_string(),
-		Digest:Hosted::Digest::Bytes::Fn(Content),
+		At: At.to_string(),
+		Digest: Hosted::Digest::Bytes::Fn(Content),
 	}];
 
 	let Marker = Marker_Of(&Identity, Outputs);
@@ -2904,9 +2936,9 @@ fn CollectWithDeadRecordsSharedExpired() {
 }
 
 struct Environment_Restore {
-	Name:&'static str,
+	Name: &'static str,
 
-	Saved:Option<std::ffi::OsString>,
+	Saved: Option<std::ffi::OsString>,
 }
 
 impl Drop for Environment_Restore {

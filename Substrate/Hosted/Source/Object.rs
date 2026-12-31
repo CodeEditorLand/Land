@@ -18,11 +18,11 @@
 //!   the same owner; `Dispose` removes only for the owning owner;
 //!   `Dispose_Owner` removes every object of one owner; `Release` removes one
 //!   object without an owner check for owning-state teardown. `Sequence`
-//!   returns the last issued registration instance sequence. `Attach_Dom` associates
-//!   one unique DOM handle with the object (a handle already owned by another
-//!   object is refused with `Rejection::Dom_Conflict`); `Audit_Dom` reports
-//!   observed DOM handles with no registered owner (orphans), registered DOM
-//!   handles not observed, and duplicate observed handles.
+//!   returns the last issued registration instance sequence. `Attach_Dom`
+//!   associates one unique DOM handle with the object (a handle already owned
+//!   by another object is refused with `Rejection::Dom_Conflict`); `Audit_Dom`
+//!   reports observed DOM handles with no registered owner (orphans),
+//!   registered DOM handles not observed, and duplicate observed handles.
 //! - `MUST` be the only per-object ownership ledger: object payload maps stay
 //!   with their existing runtime registries, which call this ledger for
 //!   registration, update and disposal; the contract family rows live in

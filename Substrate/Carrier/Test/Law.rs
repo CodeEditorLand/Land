@@ -2,20 +2,24 @@
 //!
 //! ## Contract
 //!
-//! - `LawKind::Enum` is the one closed law family (C1-C6 Carrier, L1-L14 Graph, N1-N8 Nesting, A1-A8 Alembic):
-//!   codes round-trip, are unique, carry name/statement/family, and family matches the code prefix.
-//! - `LawRow` holds a law with witness or violation; `Evaluate_Law` refuses violations;
-//!   `Evaluate_Law_Rows` reports every violated row; `Law_Coverage` counts distinct held laws
-//!   over the closed law set and is monotone.
-//! - `Term::Interpret` maps closed constructors onto the Entity sum; `Reify_Entity` inverts them
-//!   for closed terms; open/compound terms have no interpretation (absence is explicit).
-//! - `Algebra` reports arity/emptiness over typed operations; `IdentityMorphism` maps every sort
-//!   value to itself.
-//! - Measurement row constructors refuse invalid measurement laws with closed error kinds.
+//! - `LawKind::Enum` is the one closed law family (C1-C6 Carrier, L1-L14 Graph,
+//!   N1-N8 Nesting, A1-A8 Alembic): codes round-trip, are unique, carry
+//!   name/statement/family, and family matches the code prefix.
+//! - `LawRow` holds a law with witness or violation; `Evaluate_Law` refuses
+//!   violations; `Evaluate_Law_Rows` reports every violated row; `Law_Coverage`
+//!   counts distinct held laws over the closed law set and is monotone.
+//! - `Term::Interpret` maps closed constructors onto the Entity sum;
+//!   `Reify_Entity` inverts them for closed terms; open/compound terms have no
+//!   interpretation (absence is explicit).
+//! - `Algebra` reports arity/emptiness over typed operations;
+//!   `IdentityMorphism` maps every sort value to itself.
+//! - Measurement row constructors refuse invalid measurement laws with closed
+//!   error kinds.
 //!
 //! ## Limits
 //!
-//! - Pure algebra/law/term value contracts; no I/O, generation or gate execution.
+//! - Pure algebra/law/term value contracts; no I/O, generation or gate
+//!   execution.
 
 #![allow(
 	non_snake_case,

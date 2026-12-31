@@ -10,8 +10,8 @@
 //! - A nested refusal becomes a call-site compile error.
 
 /// Rewrite nested `when`/`unless` attributes inside an item into `#[cfg(...)]`.
-pub(crate) fn Fn(Item:TokenStream) -> TokenStream {
-	let Item:TokenStream2 = Item.into();
+pub(crate) fn Fn(Item: TokenStream) -> TokenStream {
+	let Item: TokenStream2 = Item.into();
 
 	match Rewrite(Item) {
 		Ok(Out) => Out.into(),

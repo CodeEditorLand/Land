@@ -116,34 +116,34 @@ pub(super) type Factory<T> = Box<
 /// Bookkeeping for one tracked child, keyed by its current Tokio task id.
 pub(super) struct ChildRecord<T> {
 	/// Supervisor-local child id.
-	pub(super) id:ChildID,
+	pub(super) id: ChildID,
 
 	/// Restart factory for restartable children; `None` for plain children.
-	pub(super) factory:Option<Factory<T>>,
+	pub(super) factory: Option<Factory<T>>,
 
 	/// Restarts already spent on this child.
-	pub(super) restarts:u32,
+	pub(super) restarts: u32,
 
 	/// Restart budget for this child.
-	pub(super) max_restarts:u32,
+	pub(super) max_restarts: u32,
 }
 
 /// A structured owner of child tasks on the current Tokio runtime.
 pub struct Supervisor<T> {
 	/// Live and finished-but-unjoined child tasks.
-	pub(super) tasks:JoinSet<T>,
+	pub(super) tasks: JoinSet<T>,
 
 	/// Child bookkeeping keyed by the current Tokio task id.
-	pub(super) children:BBTreeMap<Id, ChildRecord<T>>,
+	pub(super) children: BBTreeMap<Id, ChildRecord<T>>,
 
 	/// Current abort handles keyed by supervisor-local child id.
-	pub(super) handles:BBTreeMap<ChildID, AbortHandle>,
+	pub(super) handles: BBTreeMap<ChildID, AbortHandle>,
 
 	/// Next supervisor-local child id.
-	pub(super) next_id:u64,
+	pub(super) next_id: u64,
 
 	/// Cumulative restarts across every child.
-	pub(super) restarts_total:u64,
+	pub(super) restarts_total: u64,
 }
 
 impl<T> Supervisor<T> {
@@ -151,13 +151,13 @@ impl<T> Supervisor<T> {
 	pub(super) fn track(
 		&mut self,
 
-		task_id:Id,
+		task_id: Id,
 
-		child:ChildID,
+		child: ChildID,
 
-		record:ChildRecord<T>,
+		record: ChildRecord<T>,
 
-		abort:AbortHandle,
+		abort: AbortHandle,
 	) {
 		self.children.insert(task_id, record);
 
@@ -165,7 +165,7 @@ impl<T> Supervisor<T> {
 	}
 
 	/// Stop tracking one task and its abort handle, returning its record.
-	pub(super) fn untrack(&mut self, task_id:&Id) -> Option<ChildRecord<T>> {
+	pub(super) fn untrack(&mut self, task_id: &Id) -> Option<ChildRecord<T>> {
 		let record = self.children.remove(task_id)?;
 
 		self.handles.remove(&record.id);
@@ -182,7 +182,7 @@ impl<T> Supervisor<T> {
 }
 
 impl<T> std::fmt::Debug for Supervisor<T> {
-	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		formatter
 			.debug_struct("Supervisor")
 			.field("len", &self.tasks.len())

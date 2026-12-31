@@ -25,9 +25,9 @@
 //!   `Spawn::Detached`, `Spawn::Owned`, `Spawn::Tauri`,
 //!   `Spawn::Tauri_Blocking`, `Spawn::Cancellable`, `Spawn::Timed` and
 //!   `Spawn::Submit` are the only first-party spawn entry points; raw
-//!   `tokio::spawn`, `tokio::task::spawn_blocking`, Tokio runtime builders
-//!   and Rayon pool builders belong here. The `Execution_Spawn` ratchet
-//!   enforces this for every file outside `Substrate/Hosted/Source/Execution*`.
+//!   `tokio::spawn`, `tokio::task::spawn_blocking`, Tokio runtime builders and
+//!   Rayon pool builders belong here. The `Execution_Spawn` ratchet enforces
+//!   this for every file outside `Substrate/Hosted/Source/Execution*`.
 //! - Cancellation is cooperative through the one `Hosted::Time::Scope` tree
 //!   (aliased `Cancellation`), so spawn policies inherit typed reasons,
 //!   parent/child propagation and monotonic deadlines; backpressure is explicit

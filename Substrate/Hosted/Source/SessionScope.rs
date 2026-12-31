@@ -42,25 +42,25 @@
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Stale_Generation {
 	/// Generation the caller carried.
-	pub Supplied:u64,
+	pub Supplied: u64,
 
 	/// Generation the scope currently owns.
-	pub Current:u64,
+	pub Current: u64,
 }
 
 /// Entries and generation protected by one mutex.
 struct State<Key, Value> {
 	/// Current session entries in ascending key order.
-	Entries:BBTreeMap<Key, Value>,
+	Entries: BBTreeMap<Key, Value>,
 
 	/// Current session fence; advanced by every `Clear`.
-	Generation:u64,
+	Generation: u64,
 }
 
 /// Thread-safe generation-fenced map, or set when `Value = ()`.
 pub struct SessionScope<Key, Value = ()> {
 	/// Entries and generation under one lock.
-	State:Mutex<State<Key, Value>>,
+	State: Mutex<State<Key, Value>>,
 }
 
 impl<Key, Value> SessionScope<Key, Value> {
@@ -77,7 +77,10 @@ where
 	/// Creates an empty scope at generation `0`.
 	pub const fn New() -> Self {
 		Self {
-			State:Mutex::new(State { Entries:BBTreeMap::new(), Generation:0 }),
+			State: Mutex::new(State {
+				Entries: BBTreeMap::new(),
+				Generation: 0,
+			}),
 		}
 	}
 
@@ -85,7 +88,7 @@ where
 	pub fn Generation(&self) -> u64 { self.Lock().Generation }
 
 	/// Inserts or replaces `Key` and returns the previous value.
-	pub fn Insert(&self, Key:Key, Value:Value) -> Option<Value> {
+	pub fn Insert(&self, Key: Key, Value: Value) -> Option<Value> {
 		self.Lock().Entries.insert(Key, Value)
 	}
 
@@ -93,19 +96,19 @@ where
 	pub fn Insert_At_Generation(
 		&self,
 
-		Generation:u64,
+		Generation: u64,
 
-		Key:Key,
+		Key: Key,
 
-		Value:Value,
+		Value: Value,
 	) -> Result<Option<Value>, Stale_Generation> {
 		let mut Guard = self.Lock();
 
 		if Generation != Guard.Generation {
 			return Err(Stale_Generation {
-				Supplied:Generation,
+				Supplied: Generation,
 
-				Current:Guard.Generation,
+				Current: Guard.Generation,
 			});
 		}
 
@@ -113,7 +116,7 @@ where
 	}
 
 	/// Returns the value stored under `Key`, if any.
-	pub fn Get(&self, Key:&Key) -> Option<Value>
+	pub fn Get(&self, Key: &Key) -> Option<Value>
 	where
 		Value: Clone, {
 		self.Lock().Entries.get(Key).cloned()
@@ -124,9 +127,9 @@ where
 	pub fn Get_At_Generation(
 		&self,
 
-		Generation:u64,
+		Generation: u64,
 
-		Key:&Key,
+		Key: &Key,
 	) -> Result<Option<Value>, Stale_Generation>
 	where
 		Value: Clone, {
@@ -134,9 +137,9 @@ where
 
 		if Generation != Guard.Generation {
 			return Err(Stale_Generation {
-				Supplied:Generation,
+				Supplied: Generation,
 
-				Current:Guard.Generation,
+				Current: Guard.Generation,
 			});
 		}
 
@@ -144,7 +147,7 @@ where
 	}
 
 	/// Reports whether `Key` is present.
-	pub fn Contains(&self, Key:&Key) -> bool {
+	pub fn Contains(&self, Key: &Key) -> bool {
 		self.Lock().Entries.contains_key(Key)
 	}
 
@@ -152,17 +155,17 @@ where
 	pub fn Contains_At_Generation(
 		&self,
 
-		Generation:u64,
+		Generation: u64,
 
-		Key:&Key,
+		Key: &Key,
 	) -> Result<bool, Stale_Generation> {
 		let Guard = self.Lock();
 
 		if Generation != Guard.Generation {
 			return Err(Stale_Generation {
-				Supplied:Generation,
+				Supplied: Generation,
 
-				Current:Guard.Generation,
+				Current: Guard.Generation,
 			});
 		}
 
@@ -170,7 +173,7 @@ where
 	}
 
 	/// Removes `Key` and returns its previous value.
-	pub fn Remove(&self, Key:&Key) -> Option<Value> {
+	pub fn Remove(&self, Key: &Key) -> Option<Value> {
 		self.Lock().Entries.remove(Key)
 	}
 
@@ -178,17 +181,17 @@ where
 	pub fn Remove_At_Generation(
 		&self,
 
-		Generation:u64,
+		Generation: u64,
 
-		Key:&Key,
+		Key: &Key,
 	) -> Result<Option<Value>, Stale_Generation> {
 		let mut Guard = self.Lock();
 
 		if Generation != Guard.Generation {
 			return Err(Stale_Generation {
-				Supplied:Generation,
+				Supplied: Generation,
 
-				Current:Guard.Generation,
+				Current: Guard.Generation,
 			});
 		}
 
@@ -214,15 +217,15 @@ where
 	pub fn Clear_At_Generation(
 		&self,
 
-		Generation:u64,
+		Generation: u64,
 	) -> Result<usize, Stale_Generation> {
 		let mut Guard = self.Lock();
 
 		if Generation != Guard.Generation {
 			return Err(Stale_Generation {
-				Supplied:Generation,
+				Supplied: Generation,
 
-				Current:Guard.Generation,
+				Current: Guard.Generation,
 			});
 		}
 
@@ -259,7 +262,7 @@ where
 	Key: Ord,
 {
 	/// Inserts `Key` as a set member. Returns `true` when it was newly added.
-	pub fn Add(&self, Key:Key) -> bool {
+	pub fn Add(&self, Key: Key) -> bool {
 		self.Lock().Entries.insert(Key, ()).is_none()
 	}
 
@@ -267,17 +270,17 @@ where
 	pub fn Add_At_Generation(
 		&self,
 
-		Generation:u64,
+		Generation: u64,
 
-		Key:Key,
+		Key: Key,
 	) -> Result<bool, Stale_Generation> {
 		let mut Guard = self.Lock();
 
 		if Generation != Guard.Generation {
 			return Err(Stale_Generation {
-				Supplied:Generation,
+				Supplied: Generation,
 
-				Current:Guard.Generation,
+				Current: Guard.Generation,
 			});
 		}
 

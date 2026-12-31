@@ -36,32 +36,32 @@ pub mod Read;
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct IdentityConfigurationRow {
 	/// The target triple the build was made for.
-	pub Target:String,
+	pub Target: String,
 
 	/// The triple the compiler itself runs on.
-	pub Host:String,
+	pub Host: String,
 
 	/// The Cargo profile name.
-	pub Profile:String,
+	pub Profile: String,
 
 	/// The optimisation level Cargo resolved.
-	pub OptLevel:String,
+	pub OptLevel: String,
 
 	/// The debug information setting Cargo resolved.
-	pub Debug:String,
+	pub Debug: String,
 
 	/// The panic strategy the target resolved.
-	pub Panic:String,
+	pub Panic: String,
 
 	/// The enabled target features, sorted.
-	pub Features:Vec<String>,
+	pub Features: Vec<String>,
 
 	/// The encoded rustflags that reached the compiler, or the empty string.
-	pub Rustflags:String,
+	pub Rustflags: String,
 
 	/// The compiler's release and commit, as `rustc -vV` reports them.
-	pub Rustc:String,
+	pub Rustc: String,
 
 	/// The inputs this capture could not observe, named rather than omitted.
-	pub Unresolved:Vec<String>,
+	pub Unresolved: Vec<String>,
 }

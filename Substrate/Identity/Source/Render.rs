@@ -38,16 +38,18 @@ mod Width;
 /// `Build` supplies the key; `Minimal`, `Version`, `Qualified` and `Filesystem`
 /// show its first twelve characters, while `JSON` carries the full key.
 pub fn Fn(
-	Projection:Projection::RenderProjection,
+	Projection: Projection::RenderProjection,
 
-	Identity:&super::IdentityIdentity,
+	Identity: &super::IdentityIdentity,
 
-	Build:&super::Digest::IdentityDigest,
+	Build: &super::Digest::IdentityDigest,
 ) -> String {
 	let Key = Short::Fn(Build);
 
 	match Projection {
-		Projection::RenderProjection::Minimal => format!("{}/{Key}", Identity.Product),
+		Projection::RenderProjection::Minimal => {
+			format!("{}/{Key}", Identity.Product)
+		},
 
 		Projection::RenderProjection::Version => {
 			format!("{}+Build.{Key}", Identity.Version)

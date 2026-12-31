@@ -2,18 +2,19 @@
 //!
 //! ## Contract
 //!
-//! - `Query::Filter::Allows::Fn(<Expr>, <Row>)` MUST parse a boundary expression
-//!   into typed `Predicate::Type` terms and evaluate them against the canonical
-//!   `Carrier::TypeDescriptor` Container row: closed core slot labels compare slot
-//!   text, any other name compares a typed field's referenced type.
+//! - `Query::Filter::Allows::Fn(<Expr>, <Row>)` MUST parse a boundary
+//!   expression into typed `Predicate::Type` terms and evaluate them against
+//!   the canonical `Carrier::TypeDescriptor` Container row: closed core slot
+//!   labels compare slot text, any other name compares a typed field's
+//!   referenced type.
 //! - It MUST return `false` for a malformed term: no operator, an empty field
 //!   or expected value, an empty term, or an empty expression.
 //! - A missing slot/field/facet MUST fail the term for both `=` and `!=`.
 //!
 //! ## Limits
 //!
-//! - Covers only flat slot/field/facet terms and the `=`/`!=` operators; escaping
-//!   and other operators are not tested.
+//! - Covers only flat slot/field/facet terms and the `=`/`!=` operators;
+//!   escaping and other operators are not tested.
 //! - `Allows` reports refusal as `false` without naming the syntax error.
 //!
 //! Because: callers rely on malformed expressions failing closed, never

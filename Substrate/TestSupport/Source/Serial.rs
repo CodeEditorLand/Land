@@ -3,15 +3,15 @@
 //! ## Contract
 //!
 //! - `Fn() -> MutexGuard<'static, ()>`: acquires the one process-wide test
-//!   serialization mutex for the current test binary, recovering from a poisoned
-//!   lock.
+//!   serialization mutex for the current test binary, recovering from a
+//!   poisoned lock.
 //!
 //! ## Limits
 //!
 //! - Serializes tests within one test binary; separate test binaries are
 //!   separate processes and do not share the lock.
 
-static SERIAL:Mutex<()> = Mutex::new(());
+static SERIAL: Mutex<()> = Mutex::new(());
 
 /// Acquire the one serialization mutex for environment-mutating tests.
 pub fn Fn() -> MutexGuard<'static, ()> {

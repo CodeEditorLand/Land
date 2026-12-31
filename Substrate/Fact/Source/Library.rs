@@ -44,7 +44,8 @@ mod Template;
 
 mod Locate;
 
-/// Expand the derived service identifiers and their canonical Container rows into Rust.
+/// Expand the derived service identifiers and their canonical Container rows
+/// into Rust.
 ///
 /// ```ignore
 /// Fact::Services! { "../../Target/Knowledge.redb" }
@@ -54,8 +55,8 @@ mod Locate;
 /// `pub struct ServiceBody`, the `ServiceSubject` Container Kind and
 /// `pub fn Service_Containers() -> Vec<Carrier::Container<ServiceSubject>>`.
 #[proc_macro]
-pub fn Services(Input:TokenStream) -> TokenStream {
-	let Path:LitStr = F!(Take_Ok(
+pub fn Services(Input: TokenStream) -> TokenStream {
+	let Path: LitStr = F!(Take_Ok(
 		syn::parse::<LitStr>(Input),
 		Each,
 		Why,
@@ -71,7 +72,7 @@ pub fn Services(Input:TokenStream) -> TokenStream {
 			return syn::Error::new(Path.span(), Why).to_compile_error().into();
 		}));
 
-	let IDs:Vec<String> = F!(
+	let IDs: Vec<String> = F!(
 		Snapshot.Services
 			|> Iterate
 			|> Map(|Each| Each.ID.clone())
@@ -87,7 +88,7 @@ pub fn Services(Input:TokenStream) -> TokenStream {
 		.into();
 	}
 
-	let Container_Rows:Vec<_> = Snapshot
+	let Container_Rows: Vec<_> = Snapshot
 		.Services
 		.iter()
 		.map(|Each| {
@@ -159,7 +160,6 @@ pub fn Services(Input:TokenStream) -> TokenStream {
 	}
 	.into()
 }
-
 
 use proc_macro::TokenStream;
 use quote::quote;

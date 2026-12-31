@@ -49,18 +49,18 @@ use TestSupport::Scratch;
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 struct Sample {
-	Title:String,
+	Title: String,
 
-	Count:u32,
+	Count: u32,
 }
 
-fn Sample_Of(Title:&str, Count:u32) -> Sample {
-	Sample { Title:Title.to_string(), Count }
+fn Sample_Of(Title: &str, Count: u32) -> Sample {
+	Sample { Title: Title.to_string(), Count }
 }
 
-fn Root_Of(Name:&str) -> PathBuf { Scratch::Dir::Fn("hosted-cache", Name) }
+fn Root_Of(Name: &str) -> PathBuf { Scratch::Dir::Fn("hosted-cache", Name) }
 
-fn Key_Of(Name:&str, Producer:&str, Source:&str) -> Key {
+fn Key_Of(Name: &str, Producer: &str, Source: &str) -> Key {
 	Key::Of("rest-test", Name, Producer, Source).expect("valid key")
 }
 
@@ -80,11 +80,11 @@ fn Unbounded() -> Policy {
 	Policy::Persistent().With_Limits(Unbounded_Limits())
 }
 
-fn Entry_Path(Root_Dir:&PathBuf, Entry_Key:&Key) -> PathBuf {
+fn Entry_Path(Root_Dir: &PathBuf, Entry_Key: &Key) -> PathBuf {
 	Root_Dir.join(Entry_Key.Relative_Path())
 }
 
-fn Collect_Entry_Files(Root:&PathBuf) -> Vec<PathBuf> {
+fn Collect_Entry_Files(Root: &PathBuf) -> Vec<PathBuf> {
 	let mut Out = Vec::new();
 
 	let mut Pending = vec![Root.join("entries")];
@@ -261,7 +261,7 @@ fn Collect_Sources_Skips_Tests_And_Refuses_An_Absent_Directory() {
 	fs::write(Root.join("Source/Test/Ignored.rs"), "pub fn Ignored() {}\n")
 		.expect("write test source");
 
-	let mut Files:Vec<String> = Vec::new();
+	let mut Files: Vec<String> = Vec::new();
 
 	Hosted::Cache::Collect_Sources::Fn(&Root, &Root.join("Source"), &mut Files)
 		.expect("collect sources");
@@ -273,7 +273,7 @@ fn Collect_Sources_Skips_Tests_And_Refuses_An_Absent_Directory() {
 		vec!["Source/Nested/Two.rs".to_string(), "Source/One.rs".to_string(),]
 	);
 
-	let mut Missing:Vec<String> = Vec::new();
+	let mut Missing: Vec<String> = Vec::new();
 
 	assert!(
 		Hosted::Cache::Collect_Sources::Fn(
@@ -738,12 +738,15 @@ fn Entry_Envelope_Validation_And_Lease_Helpers() {
 
 	assert!(Envelope::Decode(b"{}").is_err());
 
-	let Streamed = Envelope::Decode_From(std::io::Cursor::new(Bytes.as_slice()))
-		.expect("streamed decode");
+	let Streamed =
+		Envelope::Decode_From(std::io::Cursor::new(Bytes.as_slice()))
+			.expect("streamed decode");
 
 	assert_eq!(Streamed, Decoded);
 
-	assert!(Envelope::Decode_From(std::io::Cursor::new(b"{}".as_slice())).is_err());
+	assert!(
+		Envelope::Decode_From(std::io::Cursor::new(b"{}".as_slice())).is_err()
+	);
 
 	let Large = Envelope::New(
 		&Key,
@@ -870,8 +873,14 @@ fn Layout_Names_Every_Shared_Family_Under_The_Shared_Root() {
 	}
 
 	assert_eq!(
-		Hosted::Cache::Layout::Resolve(&Root, Hosted::Cache::Layout::Kind::Stage),
-		Hosted::Cache::Layout::Directory(&Root, Hosted::Cache::Layout::Kind::Stage)
+		Hosted::Cache::Layout::Resolve(
+			&Root,
+			Hosted::Cache::Layout::Kind::Stage
+		),
+		Hosted::Cache::Layout::Directory(
+			&Root,
+			Hosted::Cache::Layout::Kind::Stage
+		)
 	);
 
 	assert_eq!(Hosted::Cache::Layout::Kind::Stage.Directory(), "stage-cache");
@@ -923,13 +932,7 @@ fn Layout_Maps_Every_Family_And_Resolves_Through_Shared_Root() {
 			Some("LAND_REACTOR_EMIT_CACHE"),
 			Some("LAND_REACTOR_BUILD_CACHE"),
 		),
-		(
-			Hosted::Cache::Layout::Kind::Fact,
-			"fact-cache",
-			None,
-			None,
-			None,
-		),
+		(Hosted::Cache::Layout::Kind::Fact, "fact-cache", None, None, None),
 		(
 			Hosted::Cache::Layout::Kind::Rest_Build,
 			"rest-build-cache",
@@ -1030,7 +1033,10 @@ fn Layout_Maps_Every_Family_And_Resolves_Through_Shared_Root() {
 	}
 
 	assert_eq!(
-		Hosted::Cache::Layout::Knob(Hosted::Cache::Layout::Kind::Fact, "MAX_BYTES"),
+		Hosted::Cache::Layout::Knob(
+			Hosted::Cache::Layout::Kind::Fact,
+			"MAX_BYTES"
+		),
 		None
 	);
 
@@ -1130,8 +1136,11 @@ fn Object_Stores_Reads_Heals_Corrupt_And_Sweeps_Unreferenced() {
 
 	Referenced.insert(Alpha.clone());
 
-	let Swept =
-		Hosted::Cache::Object::Sweep(&Root, &Referenced, Duration::from_secs(300));
+	let Swept = Hosted::Cache::Object::Sweep(
+		&Root,
+		&Referenced,
+		Duration::from_secs(300),
+	);
 
 	assert_eq!(Swept.Objects, 1);
 
@@ -1154,7 +1163,7 @@ fn Object_Stores_Reads_Heals_Corrupt_And_Sweeps_Unreferenced() {
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 struct Held {
-	Digest:String,
+	Digest: String,
 }
 
 #[test]
@@ -1162,13 +1171,13 @@ fn Collect_Evicts_Over_Referenced_Bytes_Keeps_Leases_And_Records_Metadata() {
 	let Root = Root_Of("collect-policy");
 
 	let Limits = Hosted::Cache::Limits {
-		Max_Entries:0,
+		Max_Entries: 0,
 
-		Max_Age:None,
+		Max_Age: None,
 
-		Max_Bytes:Some(1),
+		Max_Bytes: Some(1),
 
-		Temp_Grace:Duration::ZERO,
+		Temp_Grace: Duration::ZERO,
 		..Hosted::Cache::Limits::default()
 	};
 
@@ -1182,17 +1191,19 @@ fn Collect_Evicts_Over_Referenced_Bytes_Keeps_Leases_And_Records_Metadata() {
 
 	assert!(Hosted::Cache::Object::Store(&Root, &Two, b"two"));
 
-	let First = Key::Of("collect-test", "first", "producer", "source").expect("first");
+	let First =
+		Key::Of("collect-test", "first", "producer", "source").expect("first");
 
-	let Second = Key::Of("collect-test", "second", "producer", "source").expect("second");
+	let Second = Key::Of("collect-test", "second", "producer", "source")
+		.expect("second");
 
-	Manager.Write(&First, &Held { Digest:One.clone() }).expect("first");
+	Manager.Write(&First, &Held { Digest: One.clone() }).expect("first");
 
 	thread::sleep(Duration::from_millis(10));
 
-	Manager.Write(&Second, &Held { Digest:Two.clone() }).expect("second");
+	Manager.Write(&Second, &Held { Digest: Two.clone() }).expect("second");
 
-	let Content = |Entries:&[Envelope]| {
+	let Content = |Entries: &[Envelope]| {
 		let mut Objects = bbtree::unsync::BBTreeSet::new();
 
 		let mut Bytes = 0u64;
@@ -1217,25 +1228,25 @@ fn Collect_Evicts_Over_Referenced_Bytes_Keeps_Leases_And_Records_Metadata() {
 		Hosted::Cache::Collect::Content { Objects, Bytes, ..Default::default() }
 	};
 
-	let Content_Ref:&dyn Fn(&[Envelope]) -> Hosted::Cache::Collect::Content = &Content;
+	let Content_Ref: &dyn Fn(&[Envelope]) -> Hosted::Cache::Collect::Content =
+		&Content;
 
 	let Lease = Manager.Lease(&Second).expect("slot lease");
 
 	let Report = Hosted::Cache::Collect::Run(
 		&Manager,
-
 		Hosted::Cache::Collect::Options {
-			Label:"collect-test",
+			Label: "collect-test",
 
-			Keep:Some(&Second),
+			Keep: Some(&Second),
 
-			Dead:None,
+			Dead: None,
 
-			Content:Content_Ref,
+			Content: Content_Ref,
 
-			Sweep_Objects:true,
+			Sweep_Objects: true,
 
-			Sweep_Trees:false,
+			Sweep_Trees: false,
 		},
 	);
 
@@ -1346,7 +1357,6 @@ fn Metrics_Counters_Aggregate_And_Render_Line() {
 	assert!(Snapshot.Line().contains("pruned=9"));
 }
 
-
 #[test]
 fn Write_Streams_Large_Envelope_And_Skips_Identical_Rewrite() {
 	let Root = Root_Of("stream-write");
@@ -1379,24 +1389,19 @@ fn Write_Streams_Large_Envelope_And_Skips_Identical_Rewrite() {
 
 	let Before = std::fs::metadata(&At).unwrap().modified().unwrap();
 
-	Manager
-		.Write_At(&Key, &Value, 42)
-		.expect("identical streamed write");
+	Manager.Write_At(&Key, &Value, 42).expect("identical streamed write");
 
 	let After = std::fs::metadata(&At).unwrap().modified().unwrap();
 
 	assert_eq!(After, Before, "an identical entry is not rewritten");
 
-	let Leftovers:Vec<_> = std::fs::read_dir(At.parent().expect("parent"))
+	let Leftovers: Vec<_> = std::fs::read_dir(At.parent().expect("parent"))
 		.expect("list")
 		.filter_map(|Each| Each.ok())
 		.filter(|Each| Each.file_name().to_string_lossy().ends_with(".tmp"))
 		.collect();
 
-	assert!(
-		Leftovers.is_empty(),
-		"temporary files left behind: {Leftovers:?}"
-	);
+	assert!(Leftovers.is_empty(), "temporary files left behind: {Leftovers:?}");
 
 	Manager
 		.Write_At(&Key, &serde_json::json!({"Blob":"changed"}), 43)
@@ -1439,8 +1444,9 @@ fn Layout_Names_Mountain_Script_And_Shared_Limits() {
 
 	assert_eq!(Fact.Max_Entries, Default.Max_Entries);
 
-	let Script =
-		Hosted::Cache::Layout::Limits(Hosted::Cache::Layout::Kind::Mountain_Script);
+	let Script = Hosted::Cache::Layout::Limits(
+		Hosted::Cache::Layout::Kind::Mountain_Script,
+	);
 
 	assert_eq!(Script.Max_Entries, Default.Max_Entries);
 
@@ -1461,17 +1467,18 @@ fn Layout_Names_Mountain_Script_And_Shared_Limits() {
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 struct Script_Row {
-	Unit:String,
+	Unit: String,
 
-	Output:String,
+	Output: String,
 }
 
 #[test]
 fn Collect_Evicts_Stale_Manifest_Rows_And_Writes_Shared_Metadata() {
 	let Root = Root_Of("mountain-script-manifest");
 
-	let Limits =
-		Hosted::Cache::Layout::Limits(Hosted::Cache::Layout::Kind::Mountain_Script);
+	let Limits = Hosted::Cache::Layout::Limits(
+		Hosted::Cache::Layout::Kind::Mountain_Script,
+	);
 
 	let Manager = Manager::New(&Root, Policy::Persistent().With_Limits(Limits));
 
@@ -1479,47 +1486,49 @@ fn Collect_Evicts_Stale_Manifest_Rows_And_Writes_Shared_Metadata() {
 
 	let Output = Hosted::Digest::Bytes::Fn(b"output");
 
-	let Keep_Key = Key::Of("mountain-script", "a.ts", "land-script-reactor/2", &Unit)
-		.expect("keep key");
+	let Keep_Key =
+		Key::Of("mountain-script", "a.ts", "land-script-reactor/2", &Unit)
+			.expect("keep key");
 
-	let Stale_Key = Key::Of("mountain-script", "b.ts", "land-script-reactor/2", &Unit)
-		.expect("stale key");
+	let Stale_Key =
+		Key::Of("mountain-script", "b.ts", "land-script-reactor/2", &Unit)
+			.expect("stale key");
 
 	Manager
-		.Write(&Keep_Key, &Script_Row { Unit:Unit.clone(), Output:Output.clone() })
+		.Write(
+			&Keep_Key,
+			&Script_Row { Unit: Unit.clone(), Output: Output.clone() },
+		)
 		.expect("keep");
 
-	Manager
-		.Write(&Stale_Key, &Script_Row { Unit, Output })
-		.expect("stale");
+	Manager.Write(&Stale_Key, &Script_Row { Unit, Output }).expect("stale");
 
-	let Dead = |Envelope:&Envelope| {
+	let Dead = |Envelope: &Envelope| {
 		Envelope.Namespace == "mountain-script" && Envelope.Name != "a.ts"
 	};
 
-	let Content = |_Entries:&[Envelope]| {
-		Hosted::Cache::Collect::Content::default()
-	};
+	let Content =
+		|_Entries: &[Envelope]| Hosted::Cache::Collect::Content::default();
 
-	let Dead_Ref:&dyn Fn(&Envelope) -> bool = &Dead;
+	let Dead_Ref: &dyn Fn(&Envelope) -> bool = &Dead;
 
-	let Content_Ref:&dyn Fn(&[Envelope]) -> Hosted::Cache::Collect::Content = &Content;
+	let Content_Ref: &dyn Fn(&[Envelope]) -> Hosted::Cache::Collect::Content =
+		&Content;
 
 	let Report = Hosted::Cache::Collect::Run(
 		&Manager,
-
 		Hosted::Cache::Collect::Options {
-			Label:Hosted::Cache::Layout::Kind::Mountain_Script.Directory(),
+			Label: Hosted::Cache::Layout::Kind::Mountain_Script.Directory(),
 
-			Keep:None,
+			Keep: None,
 
-			Dead:Some(Dead_Ref),
+			Dead: Some(Dead_Ref),
 
-			Content:Content_Ref,
+			Content: Content_Ref,
 
-			Sweep_Objects:false,
+			Sweep_Objects: false,
 
-			Sweep_Trees:false,
+			Sweep_Trees: false,
 		},
 	);
 
@@ -1550,7 +1559,8 @@ fn Metrics_Shared_Arc_And_Corrupt_Observation() {
 
 	assert_eq!(
 		Shared.as_ref() as *const Hosted::Cache::Metrics::Counters,
-		Hosted::Cache::Metrics::Shared() as *const Hosted::Cache::Metrics::Counters
+		Hosted::Cache::Metrics::Shared()
+			as *const Hosted::Cache::Metrics::Counters
 	);
 
 	let Before = Shared.Snapshot();
@@ -1602,9 +1612,7 @@ fn Manager_Refusals_Reach_Shared_Metrics() {
 
 	let Key = Key_Of("refusal-test", "producer", "source");
 
-	Manager
-		.Write(&Key, &Sample_Of("leased", 1))
-		.expect("write");
+	Manager.Write(&Key, &Sample_Of("leased", 1)).expect("write");
 
 	let Lease = Manager.Lease(&Key).expect("lease");
 
@@ -1631,28 +1639,22 @@ fn Corruption_Healing_Works_Across_Every_Shared_Cache_Family() {
 		let Directory = Hosted::Cache::Layout::Directory(&Root, *Kind);
 
 		let Limits = Hosted::Cache::Limits {
-			Max_Entries:0,
+			Max_Entries: 0,
 
-			Max_Age:None,
+			Max_Age: None,
 
-			Max_Bytes:None,
+			Max_Bytes: None,
 
-			Temp_Grace:Duration::ZERO,
+			Temp_Grace: Duration::ZERO,
 			..Hosted::Cache::Limits::default()
 		};
 
-		let Manager = Manager::New(
-			&Directory,
-			Policy::Persistent().With_Limits(Limits),
-		);
+		let Manager =
+			Manager::New(&Directory, Policy::Persistent().With_Limits(Limits));
 
-		let Key = Key::Of(
-			"corruption-test",
-			Kind.Directory(),
-			"producer",
-			"source",
-		)
-		.expect("key");
+		let Key =
+			Key::Of("corruption-test", Kind.Directory(), "producer", "source")
+				.expect("key");
 
 		Manager
 			.Write(&Key, &Sample_Of(Kind.Directory(), 1))
@@ -1676,8 +1678,8 @@ fn Corruption_Healing_Works_Across_Every_Shared_Cache_Family() {
 
 		assert!(Hosted::Cache::Object::Store(&Directory, &Digest, Bytes));
 
-		let Object_At =
-			Hosted::Cache::Object::Path(&Directory, &Digest).expect("object path");
+		let Object_At = Hosted::Cache::Object::Path(&Directory, &Digest)
+			.expect("object path");
 
 		std::fs::write(&Object_At, b"corrupt object").expect("corrupt object");
 
@@ -1725,20 +1727,18 @@ fn Collect_Gc_Reports_Usage_Metadata_Across_Every_Family() {
 		let Directory = Hosted::Cache::Layout::Directory(&Root, *Kind);
 
 		let Limits = Hosted::Cache::Limits {
-			Max_Entries:1,
+			Max_Entries: 1,
 
-			Max_Age:None,
+			Max_Age: None,
 
-			Max_Bytes:None,
+			Max_Bytes: None,
 
-			Temp_Grace:Duration::ZERO,
+			Temp_Grace: Duration::ZERO,
 			..Hosted::Cache::Limits::default()
 		};
 
-		let Manager = Manager::New(
-			&Directory,
-			Policy::Persistent().With_Limits(Limits),
-		);
+		let Manager =
+			Manager::New(&Directory, Policy::Persistent().With_Limits(Limits));
 
 		let One = Hosted::Digest::Bytes::Fn(b"one");
 
@@ -1748,33 +1748,21 @@ fn Collect_Gc_Reports_Usage_Metadata_Across_Every_Family() {
 
 		assert!(Hosted::Cache::Object::Store(&Directory, &Two, b"two"));
 
-		let First = Key::Of(
-			"collect-test",
-			"first",
-			"producer",
-			Kind.Directory(),
-		)
-		.expect("first");
+		let First =
+			Key::Of("collect-test", "first", "producer", Kind.Directory())
+				.expect("first");
 
-		let Second = Key::Of(
-			"collect-test",
-			"second",
-			"producer",
-			Kind.Directory(),
-		)
-		.expect("second");
+		let Second =
+			Key::Of("collect-test", "second", "producer", Kind.Directory())
+				.expect("second");
 
-		Manager
-			.Write(&First, &Held { Digest:One.clone() })
-			.expect("first");
+		Manager.Write(&First, &Held { Digest: One.clone() }).expect("first");
 
 		thread::sleep(Duration::from_millis(10));
 
-		Manager
-			.Write(&Second, &Held { Digest:Two.clone() })
-			.expect("second");
+		Manager.Write(&Second, &Held { Digest: Two.clone() }).expect("second");
 
-		let Content = |Entries:&[Envelope]| {
+		let Content = |Entries: &[Envelope]| {
 			let mut Objects = bbtree::unsync::BBTreeSet::new();
 
 			let mut Bytes = 0u64;
@@ -1796,27 +1784,31 @@ fn Collect_Gc_Reports_Usage_Metadata_Across_Every_Family() {
 				}
 			}
 
-			Hosted::Cache::Collect::Content { Objects, Bytes, ..Default::default() }
+			Hosted::Cache::Collect::Content {
+				Objects,
+				Bytes,
+				..Default::default()
+			}
 		};
 
-		let Content_Ref:&dyn Fn(&[Envelope]) -> Hosted::Cache::Collect::Content =
-			&Content;
+		let Content_Ref: &dyn Fn(
+			&[Envelope],
+		) -> Hosted::Cache::Collect::Content = &Content;
 
 		let Report = Hosted::Cache::Collect::Run(
 			&Manager,
-
 			Hosted::Cache::Collect::Options {
-				Label:Kind.Directory(),
+				Label: Kind.Directory(),
 
-				Keep:Some(&Second),
+				Keep: Some(&Second),
 
-				Dead:None,
+				Dead: None,
 
-				Content:Content_Ref,
+				Content: Content_Ref,
 
-				Sweep_Objects:true,
+				Sweep_Objects: true,
 
-				Sweep_Trees:false,
+				Sweep_Trees: false,
 			},
 		);
 
@@ -1828,7 +1820,8 @@ fn Collect_Gc_Reports_Usage_Metadata_Across_Every_Family() {
 
 		assert_eq!(Report.Snapshot.Entries, 1);
 
-		let Metadata = Hosted::Cache::Metadata::Read(&Directory).expect("metadata");
+		let Metadata =
+			Hosted::Cache::Metadata::Read(&Directory).expect("metadata");
 
 		assert_eq!(Metadata.Label, Kind.Directory());
 

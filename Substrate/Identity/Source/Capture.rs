@@ -40,11 +40,14 @@
 ///
 /// Returns `Err` when the configuration cannot be read: a required variable
 /// is unstated, a name is not declared by the inventory, or `rustc` fails.
-pub fn Fn<Lookup:Fn(&str) -> Option<String>>(
-	Inventory:&super::Inventory::IdentityInventory,
+pub fn Fn<Lookup: Fn(&str) -> Option<String>>(
+	Inventory: &super::Inventory::IdentityInventory,
 
-	Lookup:Lookup,
-) -> super::Error::Result::ErrorResultType<(super::IdentityIdentity, super::Evidence::IdentityEvidence)> {
+	Lookup: Lookup,
+) -> super::Error::Result::ErrorResultType<(
+	super::IdentityIdentity,
+	super::Evidence::IdentityEvidence,
+)> {
 	let Schema = super::Schema::IdentitySchema::Current;
 
 	let Profile = super::Profile::IdentityProfile::Declared;
@@ -54,9 +57,9 @@ pub fn Fn<Lookup:Fn(&str) -> Option<String>>(
 	let (Revision, Snapshot) = match super::Snapshot::Read::Fn(Inventory) {
 		Ok(Each) => {
 			(
-				super::Coverage::IdentityCoverageEnum::Complete(super::Snapshot::Digest::Fn(
-					Schema, Profile, &Each,
-				)),
+				super::Coverage::IdentityCoverageEnum::Complete(
+					super::Snapshot::Digest::Fn(Schema, Profile, &Each),
+				),
 				Some(Each),
 			)
 		},
@@ -85,9 +88,9 @@ pub fn Fn<Lookup:Fn(&str) -> Option<String>>(
 
 	Ok((
 		super::IdentityIdentity {
-			Composition:super::Coverage::IdentityCoverageEnum::Unresolved,
+			Composition: super::Coverage::IdentityCoverageEnum::Unresolved,
 
-			Configuration:ConfigurationDomain,
+			Configuration: ConfigurationDomain,
 
 			Dependency,
 
@@ -100,7 +103,7 @@ pub fn Fn<Lookup:Fn(&str) -> Option<String>>(
 			Version,
 		},
 		super::Evidence::IdentityEvidence {
-			Configuration:Some(Configuration),
+			Configuration: Some(Configuration),
 
 			Lock,
 

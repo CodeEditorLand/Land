@@ -7,8 +7,8 @@
 //! - `Drain::Fn()` MUST take every captured entry, oldest first, and leave the
 //!   ring empty.
 //! - `Trait::Trait` MUST be the sink contract; `Null::Struct` drops every
-//!   record and `Ring::Struct` (the canonical `Container<CaptureRingKind>`
-//!   row) stores bounded records.
+//!   record and `Ring::Struct` (the canonical `Container<CaptureRingKind>` row)
+//!   stores bounded records.
 //!
 //! ## Limits
 //!

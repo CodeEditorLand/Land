@@ -21,8 +21,8 @@
 //! - `Publish::Fn` runs one shard's writes and seals its manifest in the same
 //!   redb transaction; `Publish::Group::Fn` does the same for a pass that spans
 //!   several shards. Both join an active transaction when one exists; nested
-//!   `Publish::Fn`/`Publish::Group` calls inside a group defer their shard seals
-//!   to the outermost group's single seal pass over the union of touched
+//!   `Publish::Fn`/`Publish::Group` calls inside a group defer their shard
+//!   seals to the outermost group's single seal pass over the union of touched
 //!   shards.
 //! - `Verify::Fn` checks the partition covers every registered family and
 //!   compares every sealed manifest with the content digest of its tables.

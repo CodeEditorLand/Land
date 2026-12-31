@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Fn(&TokenStream) -> Result<Option<Guard>, String>` MUST read a nested
-//!   `#[Rail::when("...")]` or `#[Rail::unless("...")]` attribute body into
-//!   its `Guard` descriptor, if that is what the bracket group holds.
+//!   `#[Rail::when("...")]` or `#[Rail::unless("...")]` attribute body into its
+//!   `Guard` descriptor, if that is what the bracket group holds.
 //! - A non-literal path, a path without `Capability/`, or a raw `land_cap_*`
 //!   flag MUST be refused.
 //!
@@ -15,9 +15,9 @@
 
 /// Read a nested `#[Rail::when("...")]` attribute body into its `Guard`.
 pub(crate) fn Fn(
-	Stream:&TokenStream2,
+	Stream: &TokenStream2,
 ) -> Result<Option<super::Descriptor::Guard>, String> {
-	let Tokens:Vec<TokenTree> = Stream.clone().into_iter().collect();
+	let Tokens: Vec<TokenTree> = Stream.clone().into_iter().collect();
 
 	let Some(TokenTree::Ident(Crate)) = Tokens.first() else {
 		return Ok(None);
@@ -63,7 +63,7 @@ pub(crate) fn Fn(
 		.map_err(|Error| Error.to_string())?;
 
 	Ok(Some(super::Descriptor::Guard {
-		Ability:Flag_From_Path(&Path.value())?,
+		Ability: Flag_From_Path(&Path.value())?,
 		Negate,
 	}))
 }

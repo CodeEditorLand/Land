@@ -5,12 +5,12 @@ fn Metric_Row_Projects_Container_Measure() {
 	let Row = Console::Carrier::TelemetryMetricKind::Row_Of(
 		String::from("metric:1"),
 		Console::Carrier::TelemetryMetricBody::CarrierTelemetryMetricBody {
-			Name:String::from("m"),
-			Tier:String::from("t"),
-			Count:Carrier::ContainerCount::New(2),
-			Sum:1.0,
-			Attributes:Vec::new(),
-			Provenance:String::from("test"),
+			Name: String::from("m"),
+			Tier: String::from("t"),
+			Count: Carrier::ContainerCount::New(2),
+			Sum: 1.0,
+			Attributes: Vec::new(),
+			Provenance: String::from("test"),
 		},
 	);
 

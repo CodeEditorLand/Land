@@ -11,7 +11,7 @@
 //! - Does not check that the resolved path exists; the caller opens the store.
 
 /// Resolve a store path relative to the calling crate's manifest directory.
-pub(super) fn Fn(Path:&str) -> Result<std::path::PathBuf, String> {
+pub(super) fn Fn(Path: &str) -> Result<std::path::PathBuf, String> {
 	let Root = F!(
 		std::env::var("CARGO_MANIFEST_DIR")
 			|> Context("CARGO_MANIFEST_DIR is not set")

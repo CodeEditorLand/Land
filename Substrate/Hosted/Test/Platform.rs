@@ -47,18 +47,21 @@ use Hosted::Platform::{
 	Retry_Lock,
 };
 
-static NEXT:AtomicU64 = AtomicU64::new(0);
+static NEXT: AtomicU64 = AtomicU64::new(0);
 
 /// A unique temporary directory removed when the test finishes.
-fn Scratch(Name:&str) -> TestSupport::Scratch::Temp::Guard {
+fn Scratch(Name: &str) -> TestSupport::Scratch::Temp::Guard {
 	let Unique = NEXT.fetch_add(1, Ordering::Relaxed);
 
-	TestSupport::Scratch::Temp::Fn("hosted-platform", &format!("{Name}-{Unique}"))
+	TestSupport::Scratch::Temp::Fn(
+		"hosted-platform",
+		&format!("{Name}-{Unique}"),
+	)
 }
 
 /// Creates a directory alias (junction on Windows, symlink elsewhere).
 #[cfg(windows)]
-fn Link_Directory(Target:&Path, Alias:&Path) {
+fn Link_Directory(Target: &Path, Alias: &Path) {
 	let Status = std::process::Command::new("cmd")
 		.args(["/C", "mklink", "/J"])
 		.arg(Alias)
@@ -75,7 +78,7 @@ fn Link_Directory(Target:&Path, Alias:&Path) {
 }
 
 #[cfg(unix)]
-fn Link_Directory(Target:&Path, Alias:&Path) {
+fn Link_Directory(Target: &Path, Alias: &Path) {
 	std::os::unix::fs::symlink(Target, Alias)
 		.expect("create directory symlink");
 }
@@ -154,11 +157,11 @@ fn Path_Key_And_Resolve_Alias_Collapse_Directory_Aliases() {
 #[test]
 fn Retry_Lock_Retries_Only_Transient_Errors_And_Stops_At_The_Bound() {
 	let Fast = Retry_Lock::Policy {
-		Attempts:4,
+		Attempts: 4,
 
-		Initial:Duration::ZERO,
+		Initial: Duration::ZERO,
 
-		Maximum:Duration::ZERO,
+		Maximum: Duration::ZERO,
 	};
 
 	let mut Calls = 0u32;
@@ -234,11 +237,11 @@ fn Retry_Lock_Retries_Only_Transient_Errors_And_Stops_At_The_Bound() {
 		},
 		Retry_Lock::Is_Transient,
 		Retry_Lock::Policy {
-			Attempts:0,
+			Attempts: 0,
 
-			Initial:Duration::ZERO,
+			Initial: Duration::ZERO,
 
-			Maximum:Duration::ZERO,
+			Maximum: Duration::ZERO,
 		},
 	);
 
@@ -291,7 +294,7 @@ fn Replace_Writes_New_And_Existing_Files_Without_Temporary_Leftovers() {
 
 	assert_eq!(fs::read_to_string(&Nested).expect("read second"), "second");
 
-	let Siblings:Vec<String> = fs::read_dir(Nested.parent().expect("parent"))
+	let Siblings: Vec<String> = fs::read_dir(Nested.parent().expect("parent"))
 		.expect("list parent")
 		.map(|Each| {
 			Each.expect("entry").file_name().to_string_lossy().into_owned()
@@ -326,7 +329,8 @@ fn Release_Directory_Reads_Closes_And_Removes_A_Tree() {
 
 	fs::write(Nested.join("two.txt"), b"2").expect("write two");
 
-	let mut Entries = Release_Directory::Read(&Root.Root).expect("read directory");
+	let mut Entries =
+		Release_Directory::Read(&Root.Root).expect("read directory");
 
 	Entries.sort();
 

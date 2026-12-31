@@ -48,7 +48,7 @@ use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use serde::{Deserialize, Serialize};
 
 /// Schema tag of a fact snapshot manifest.
-pub const Schema:&str = "land.fact-snapshot/1";
+pub const Schema: &str = "land.fact-snapshot/1";
 
 /// One table file recorded in a manifest.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -56,10 +56,10 @@ pub struct Table {
 	/// Number of rows the writer emitted (informational; the digest is the
 	/// authority).
 	#[serde(default)]
-	pub Rows:usize,
+	pub Rows: usize,
 
 	/// Lowercase SHA-256 of the exact file bytes.
-	pub SHA256:String,
+	pub SHA256: String,
 }
 
 /// The upstream source a fact tree was derived from.
@@ -68,69 +68,70 @@ pub struct Upstream {
 	/// Upstream root relative to the Land root (for example
 	/// `Dependency/Microsoft/Dependency/Editor`).
 	#[serde(default)]
-	pub Root:String,
+	pub Root: String,
 
-	/// Upstream product version from `<root>/package.json`; empty when unknown.
+	/// Upstream product version from `<root>/package.json`; empty when
+	/// unknown.
 	#[serde(default)]
-	pub Version:String,
+	pub Version: String,
 
 	/// Upstream git HEAD when known; empty when the source is not a checkout.
 	#[serde(default)]
-	pub Commit:String,
+	pub Commit: String,
 
 	/// SHA-256 tree digest of `<root>/src`; empty when unknown.
 	#[serde(default)]
-	pub Digest:String,
+	pub Digest: String,
 
 	/// Candidate files the scan read and parsed.
 	#[serde(default)]
-	pub Scanned:usize,
+	pub Scanned: usize,
 
 	/// Candidate files the scan skipped because the read or parse failed.
 	#[serde(default)]
-	pub Skipped:usize,
+	pub Skipped: usize,
 }
 
 /// The content-addressed snapshot of one generated fact tree.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Manifest {
 	/// `Schema` tag.
-	pub Schema:String,
+	pub Schema: String,
 
 	/// Generator name (for example `Rest Fact`).
-	pub Generator:String,
+	pub Generator: String,
 
 	/// Generator version.
-	pub Version:String,
+	pub Version: String,
 
 	/// Upstream source identity.
 	#[serde(default)]
-	pub Upstream:Upstream,
+	pub Upstream: Upstream,
 
 	/// File name → row count and digest for every table the generator wrote.
 	#[serde(default)]
-	pub Tables:BBTreeMap<String, Table>,
+	pub Tables: BBTreeMap<String, Table>,
 
 	/// Root-relative input path → SHA-256 for side-pass inputs outside the
 	/// scanned source tree.
 	#[serde(default)]
-	pub Inputs:BBTreeMap<String, String>,
+	pub Inputs: BBTreeMap<String, String>,
 }
 
 /// One freshness finding.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Problem {
 	/// Stable machine-readable code.
-	pub Code:String,
+	pub Code: String,
 
 	/// Human-readable detail naming the affected table, row or path.
-	pub Detail:String,
+	pub Detail: String,
 }
 
 impl Problem {
 	/// Build one problem.
-	pub fn New(Code:&str, Detail:impl Into<String>) -> Self {
-		Problem { Code:Code.to_string(), Detail:Detail.into() }
+	pub fn New(Code: &str, Detail: impl Into<String>) -> Self {
+		Problem { Code: Code.to_string(), Detail: Detail.into() }
 	}
 }
 
@@ -138,60 +139,60 @@ impl Problem {
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Freshness {
 	/// True exactly when no problem was found.
-	pub Fresh:bool,
+	pub Fresh: bool,
 
 	/// Every problem found, in deterministic order.
-	pub Problems:Vec<Problem>,
+	pub Problems: Vec<Problem>,
 
 	/// The parsed manifest when it was readable.
-	pub Manifest:Option<Manifest>,
+	pub Manifest: Option<Manifest>,
 
 	/// Table digests checked.
-	pub Tables:usize,
+	pub Tables: usize,
 
 	/// Source rows checked.
-	pub Rows:usize,
+	pub Rows: usize,
 
 	/// Distinct upstream files hashed.
-	pub Files:usize,
+	pub Files: usize,
 }
 
 /// How `Check` resolves and digests row-bearing upstream source files.
 pub struct Sources<'a> {
 	/// Fact table names whose rows carry `Module` + `SourceSHA256`.
-	pub Tables:&'a [&'a str],
+	pub Tables: &'a [&'a str],
 
 	/// Map a row `Module` (relative to the upstream source root) to a path.
-	pub Resolve:&'a dyn Fn(&str) -> Option<PathBuf>,
+	pub Resolve: &'a dyn Fn(&str) -> Option<PathBuf>,
 
 	/// Digest one file's bytes; injectable so tests do not need a real source
 	/// tree.
-	pub Digest:&'a dyn Fn(&Path) -> Result<String, String>,
+	pub Digest: &'a dyn Fn(&Path) -> Result<String, String>,
 }
 
 impl Manifest {
 	/// Start an empty manifest for one generator.
-	pub fn New(Generator:&str, Version:&str) -> Self {
+	pub fn New(Generator: &str, Version: &str) -> Self {
 		Manifest {
-			Schema:Schema.to_string(),
+			Schema: Schema.to_string(),
 
-			Generator:Generator.to_string(),
+			Generator: Generator.to_string(),
 
-			Version:Version.to_string(),
+			Version: Version.to_string(),
 
-			Upstream:Upstream::default(),
+			Upstream: Upstream::default(),
 
-			Tables:BBTreeMap::new(),
+			Tables: BBTreeMap::new(),
 
-			Inputs:BBTreeMap::new(),
+			Inputs: BBTreeMap::new(),
 		}
 	}
 
 	/// Record one table's bytes and row count.
-	pub fn Add_Table(&mut self, Name:&str, Rows:usize, Bytes:&[u8]) {
+	pub fn Add_Table(&mut self, Name: &str, Rows: usize, Bytes: &[u8]) {
 		self.Tables.insert(
 			Name.to_string(),
-			Table { Rows, SHA256:crate::Digest::Bytes::Fn(Bytes) },
+			Table { Rows, SHA256: crate::Digest::Bytes::Fn(Bytes) },
 		);
 	}
 
@@ -204,11 +205,11 @@ impl Manifest {
 	pub fn Add_Table_File(
 		&mut self,
 
-		Name:&str,
+		Name: &str,
 
-		Rows:usize,
+		Rows: usize,
 
-		Path:&Path,
+		Path: &Path,
 	) -> std::io::Result<()> {
 		let (SHA256, _) = crate::Digest::Stream::Read(Path)?;
 
@@ -218,7 +219,7 @@ impl Manifest {
 	}
 
 	/// Record one input's bytes under its root-relative path.
-	pub fn Add_Input(&mut self, Relative:&str, Bytes:&[u8]) {
+	pub fn Add_Input(&mut self, Relative: &str, Bytes: &[u8]) {
 		self.Inputs
 			.insert(Relative.to_string(), crate::Digest::Bytes::Fn(Bytes));
 	}
@@ -232,9 +233,9 @@ impl Manifest {
 	pub fn Add_Input_File(
 		&mut self,
 
-		Relative:&str,
+		Relative: &str,
 
-		Path:&Path,
+		Path: &Path,
 	) -> std::io::Result<()> {
 		let (SHA256, _) = crate::Digest::Stream::Read(Path)?;
 
@@ -244,8 +245,8 @@ impl Manifest {
 	}
 
 	/// Check every recorded table against its recorded digest.
-	pub fn Verify_Tables(&self, Dir:&Path) -> (Vec<Problem>, usize) {
-		let Check_Table = |Name:&String, Table:&Table| -> Option<Problem> {
+	pub fn Verify_Tables(&self, Dir: &Path) -> (Vec<Problem>, usize) {
+		let Check_Table = |Name: &String, Table: &Table| -> Option<Problem> {
 			let Path = Dir.join(Name);
 
 			match crate::Derivation::Incremental::File_Digest_IO(&Path) {
@@ -263,14 +264,16 @@ impl Manifest {
 					}
 				},
 
-				Err(Why) => Some(Problem::New(
-					"table-missing",
-					format!("{Name}: {Why}"),
-				)),
+				Err(Why) => {
+					Some(Problem::New(
+						"table-missing",
+						format!("{Name}: {Why}"),
+					))
+				},
 			}
 		};
 
-		let Entries:Vec<(&String, &Table)> =
+		let Entries: Vec<(&String, &Table)> =
 			(&self.Tables).into_iter().collect();
 
 		// Every table file is read and digested independently; native targets
@@ -278,49 +281,50 @@ impl Manifest {
 		// fallback keeps the sequential pass. Results are folded in BBTreeMap
 		// key order so the problem order is identical to the sequential pass.
 		#[cfg(not(target_family = "wasm"))]
-		let Found:Vec<Option<Problem>> = crate::Execution::Rayon::Map(
-			&Entries,
-			|Each| Check_Table(Each.0, Each.1),
-		);
+		let Found: Vec<Option<Problem>> =
+			crate::Execution::Rayon::Map(&Entries, |Each| {
+				Check_Table(Each.0, Each.1)
+			});
 
 		#[cfg(target_family = "wasm")]
-		let Found:Vec<Option<Problem>> = Entries
-			.iter()
-			.map(|Each| Check_Table(Each.0, Each.1))
-			.collect();
+		let Found: Vec<Option<Problem>> =
+			Entries.iter().map(|Each| Check_Table(Each.0, Each.1)).collect();
 
-		let Problems:Vec<Problem> = Found.into_iter().flatten().collect();
+		let Problems: Vec<Problem> = Found.into_iter().flatten().collect();
 
 		(Problems, self.Tables.len())
 	}
 
 	/// Check every recorded side-pass input against its recorded digest.
-	pub fn Verify_Inputs(&self, Root:&Path) -> Vec<Problem> {
-		let Check_Input = |Relative:&String, Recorded:&String| -> Option<Problem> {
-			let Path = Root.join(Relative);
+	pub fn Verify_Inputs(&self, Root: &Path) -> Vec<Problem> {
+		let Check_Input =
+			|Relative: &String, Recorded: &String| -> Option<Problem> {
+				let Path = Root.join(Relative);
 
-			match crate::Derivation::Incremental::File_Digest_IO(&Path) {
-				Ok((Actual, _)) => {
-					if Actual.eq_ignore_ascii_case(Recorded) {
-						None
-					} else {
+				match crate::Derivation::Incremental::File_Digest_IO(&Path) {
+					Ok((Actual, _)) => {
+						if Actual.eq_ignore_ascii_case(Recorded) {
+							None
+						} else {
+							Some(Problem::New(
+								"input-digest",
+								format!(
+									"{Relative}: manifest={Recorded} actual={Actual}"
+								),
+							))
+						}
+					},
+
+					Err(Why) => {
 						Some(Problem::New(
-							"input-digest",
-							format!(
-								"{Relative}: manifest={Recorded} actual={Actual}"
-							),
+							"input-missing",
+							format!("{Relative}: {Why}"),
 						))
-					}
-				},
+					},
+				}
+			};
 
-				Err(Why) => Some(Problem::New(
-					"input-missing",
-					format!("{Relative}: {Why}"),
-				)),
-			}
-		};
-
-		let Entries:Vec<(&String, &String)> =
+		let Entries: Vec<(&String, &String)> =
 			(&self.Inputs).into_iter().collect();
 
 		// Every input file is read and digested independently; native targets
@@ -328,24 +332,22 @@ impl Manifest {
 		// fallback keeps the sequential pass. Results are folded in BBTreeMap
 		// key order so the problem order is identical to the sequential pass.
 		#[cfg(not(target_family = "wasm"))]
-		let Found:Vec<Option<Problem>> = crate::Execution::Rayon::Map(
-			&Entries,
-			|Each| Check_Input(Each.0, Each.1),
-		);
+		let Found: Vec<Option<Problem>> =
+			crate::Execution::Rayon::Map(&Entries, |Each| {
+				Check_Input(Each.0, Each.1)
+			});
 
 		#[cfg(target_family = "wasm")]
-		let Found:Vec<Option<Problem>> = Entries
-			.iter()
-			.map(|Each| Check_Input(Each.0, Each.1))
-			.collect();
+		let Found: Vec<Option<Problem>> =
+			Entries.iter().map(|Each| Check_Input(Each.0, Each.1)).collect();
 
 		Found.into_iter().flatten().collect()
 	}
 
 	/// Check the upstream commit recorded in the manifest against the current
 	/// checkout, when both are known.
-	pub fn Verify_Upstream(&self, Root:&Path) -> Vec<Problem> {
-		let mut Problems:Vec<Problem> = Vec::new();
+	pub fn Verify_Upstream(&self, Root: &Path) -> Vec<Problem> {
+		let mut Problems: Vec<Problem> = Vec::new();
 
 		if self.Upstream.Root.is_empty() {
 			return Problems;
@@ -361,8 +363,9 @@ impl Manifest {
 				.output()
 			{
 				Ok(Output) if Output.status.success() => {
-					let Current =
-						String::from_utf8_lossy(&Output.stdout).trim().to_string();
+					let Current = String::from_utf8_lossy(&Output.stdout)
+						.trim()
+						.to_string();
 
 					if !Current.is_empty()
 						&& !Current.eq_ignore_ascii_case(&self.Upstream.Commit)
@@ -377,8 +380,8 @@ impl Manifest {
 					}
 				},
 
-				// Not a checkout or git is unavailable: per-row source hashes stay
-				// the authoritative check.
+				// Not a checkout or git is unavailable: per-row source hashes
+				// stay the authoritative check.
 				_ => {},
 			}
 		}
@@ -425,10 +428,12 @@ impl Manifest {
 					}
 				},
 
-				Err(_) => Problems.push(Problem::New(
-					"upstream-missing",
-					format!("{}/src is missing", self.Upstream.Root),
-				)),
+				Err(_) => {
+					Problems.push(Problem::New(
+						"upstream-missing",
+						format!("{}/src is missing", self.Upstream.Root),
+					))
+				},
 			}
 		}
 
@@ -440,15 +445,15 @@ impl Manifest {
 	pub fn Verify_Sources(
 		&self,
 
-		Dir:&Path,
+		Dir: &Path,
 
-		Sources:&Sources<'_>,
+		Sources: &Sources<'_>,
 	) -> (Vec<Problem>, usize, usize) {
-		let mut Problems:Vec<Problem> = Vec::new();
+		let mut Problems: Vec<Problem> = Vec::new();
 
 		let mut Rows_Checked = 0usize;
 
-		let mut Cache:BBTreeMap<String, Option<String>> = BBTreeMap::new();
+		let mut Cache: BBTreeMap<String, Option<String>> = BBTreeMap::new();
 
 		for Name in Sources.Tables {
 			let Path = Dir.join(format!("{Name}.json"));
@@ -466,7 +471,7 @@ impl Manifest {
 				},
 			};
 
-			let Value:serde_json::Value =
+			let Value: serde_json::Value =
 				match serde_json::from_reader(std::io::BufReader::new(File)) {
 					Ok(Value) => Value,
 
@@ -506,7 +511,7 @@ impl Manifest {
 				}
 			}
 
-			let mut Reported:BBTreeSet<String> = BBTreeSet::new();
+			let mut Reported: BBTreeSet<String> = BBTreeSet::new();
 
 			for Row in Rows {
 				let Some(Recorded) =
@@ -593,15 +598,15 @@ impl Manifest {
 
 /// Run the full read-only freshness check over one fact snapshot value.
 pub fn Check_Manifest(
-	Manifest:&Manifest,
+	Manifest: &Manifest,
 
-	Dir:&Path,
+	Dir: &Path,
 
-	Root:&Path,
+	Root: &Path,
 
-	Sources:&Sources<'_>,
+	Sources: &Sources<'_>,
 ) -> Freshness {
-	let mut Problems:Vec<Problem> = Vec::new();
+	let mut Problems: Vec<Problem> = Vec::new();
 
 	if Manifest.Schema != Schema {
 		Problems.push(Problem::New(
@@ -613,17 +618,17 @@ pub fn Check_Manifest(
 		));
 
 		return Freshness {
-			Fresh:false,
+			Fresh: false,
 
 			Problems,
 
-			Manifest:None,
+			Manifest: None,
 
-			Tables:0,
+			Tables: 0,
 
-			Rows:0,
+			Rows: 0,
 
-			Files:0,
+			Files: 0,
 		};
 	}
 
@@ -646,7 +651,7 @@ pub fn Check_Manifest(
 
 		Problems,
 
-		Manifest:Some((*Manifest).clone()),
+		Manifest: Some((*Manifest).clone()),
 
 		Tables,
 
@@ -671,7 +676,8 @@ mod Tests {
 
 		let Upstream_Dir = Root.join("Upstream");
 
-		std::fs::create_dir_all(Upstream_Dir.join("src")).expect("temp upstream");
+		std::fs::create_dir_all(Upstream_Dir.join("src"))
+			.expect("temp upstream");
 
 		std::fs::write(
 			Upstream_Dir.join("package.json"),
@@ -689,17 +695,17 @@ mod Tests {
 		let mut Snapshot = Manifest::New("Rest Fact", "1");
 
 		Snapshot.Upstream = Upstream {
-			Root:String::from("Upstream"),
+			Root: String::from("Upstream"),
 
-			Version:String::from("1.80.0"),
+			Version: String::from("1.80.0"),
 
-			Commit:String::new(),
+			Commit: String::new(),
 
 			Digest,
 
-			Scanned:0,
+			Scanned: 0,
 
-			Skipped:0,
+			Skipped: 0,
 		};
 
 		assert!(Snapshot.Verify_Upstream(&Root).is_empty());
@@ -724,10 +730,8 @@ mod Tests {
 
 	#[test]
 	fn Stream_Table_And_Input_Files_Equivalently_To_In_Memory() {
-		let Root = std::env::temp_dir().join(format!(
-			"land-hosted-fact-snapshot-{}",
-			std::process::id()
-		));
+		let Root = std::env::temp_dir()
+			.join(format!("land-hosted-fact-snapshot-{}", std::process::id()));
 
 		let _ = std::fs::remove_dir_all(&Root);
 
@@ -735,9 +739,8 @@ mod Tests {
 
 		let File = Root.join("large.json");
 
-		let Bytes:Vec<u8> = (0..200_000usize)
-			.map(|Index| ((Index * 19) % 251) as u8)
-			.collect();
+		let Bytes: Vec<u8> =
+			(0..200_000usize).map(|Index| ((Index * 19) % 251) as u8).collect();
 
 		std::fs::write(&File, &Bytes).expect("large write");
 
@@ -747,9 +750,7 @@ mod Tests {
 			.Add_Table_File("large.json", 3, &File)
 			.expect("streamed table");
 
-		Streamed
-			.Add_Input_File("large.json", &File)
-			.expect("streamed input");
+		Streamed.Add_Input_File("large.json", &File).expect("streamed input");
 
 		let mut In_Memory = Manifest::New("Rest Fact", "1");
 

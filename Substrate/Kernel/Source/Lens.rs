@@ -33,7 +33,7 @@ pub mod Set;
 
 /// A typed getter/setter pair over a part of a whole.
 pub struct KernelLens<Whole, Part> {
-	Get:fn(&Whole) -> Part,
+	Get: fn(&Whole) -> Part,
 
-	Set:fn(&mut Whole, Part),
+	Set: fn(&mut Whole, Part),
 }

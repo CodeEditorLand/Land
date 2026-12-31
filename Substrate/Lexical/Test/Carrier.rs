@@ -5,10 +5,10 @@ fn Block_Row_Is_Canonical_Container() {
 	let Row = Lexical::Carrier::BlockKind::Row_Of(
 		String::from("block/test"),
 		Lexical::Carrier::BlockBody::CarrierBlockBody {
-			Local:false,
-			Name:None,
-			Entries:1,
-			Provenance:String::from("test"),
+			Local: false,
+			Name: None,
+			Entries: 1,
+			Provenance: String::from("test"),
 		},
 	);
 
