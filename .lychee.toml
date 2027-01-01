@@ -16,7 +16,8 @@ extensions = [
 # URL string (scheme and host are lowercased, path case is preserved), so every
 # host and path boundary is anchored explicitly and literal dots are escaped.
 # Loopback hosts/addresses and RFC 2606 example domains are owned by lychee's
-# built-in filters below instead of regexes.
+# built-in filters (`exclude_loopback` below; example domains by default)
+# instead of regexes.
 exclude = [
 	# Email links (`mailto:` is also skipped by the scheme filter below)
 	"^mailto:",
