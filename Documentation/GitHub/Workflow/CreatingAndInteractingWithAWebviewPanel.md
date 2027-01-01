@@ -192,7 +192,7 @@ sequenceDiagram
 
 5. **`WebviewProvider`
    (`Element/Mountain/Configuration/Source/Environment/Interface/WebviewProvider/Contract/ImplWebviewProvider.rs`).**
-    - **Action:** The `Webview::Provider::Trait` implementation on
+    - **Action:** The `Webview::Provider::WebviewProviderTrait` implementation on
       `MountainEnvironment` owns panel state and lifecycle.
     - In the native window path, `CreateWebviewPanel` mints a UUID handle,
       builds a `WebviewStateDTO` with the content and panel options, and stores

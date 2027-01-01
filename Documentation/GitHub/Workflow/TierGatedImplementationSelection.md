@@ -160,7 +160,7 @@ sequenceDiagram
         - Task execution relies on [`Cocoon`][Cocoon] 🦋's extension-host task provider
           enumeration and execution.
     - `TierAuth` defaults to [`Mountain`][Mountain] ⛰️.
-        - `auth:*` is served natively by Mountain's `Authentication::Trait`
+        - `auth:*` is served natively by Mountain's `Authentication::ContractAuthentication`
           (`Authentication::Wire`); Cocoon has no auth route, so an explicit
           `Node` override reaches Cocoon unmapped.
     - `TierSCM` defaults to [`Mountain`][Mountain] ⛰️.

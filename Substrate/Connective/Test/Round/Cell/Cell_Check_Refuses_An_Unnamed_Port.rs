@@ -3,59 +3,41 @@
 #[test]
 fn Fn() {
 	assert!(
-		Cell::New(
+		Cell::Check::Fn(&Cell::New::Fn(
 			"c".to_string(),
-			vec![Port::New("", Port_Direction::In, Port_Kind::Token)],
+			vec![Port::New::Fn("", Port_Direction::In, Port_Kind::Token)],
 			Vec::new(),
 			String::new(),
 			String::new(),
-		)
-		.Check()
+		))
 		.is_err()
 	);
 
-	let Good = Cell::New(
+	let Good = Cell::New::Fn(
 		"c".to_string(),
-		vec![Port::New("in", Port_Direction::In, Port_Kind::Token)],
-		vec![Attribute::New("k", "v")],
+		vec![Port::New::Fn("in", Port_Direction::In, Port_Kind::Token)],
+		vec![Attribute::New::Fn("k", "v")],
 		String::new(),
 		String::new(),
 	);
 
-	assert!(Good.Check().is_ok());
+	assert!(Cell::Check::Fn(&Good).is_ok());
 
-	let Parsed = Cell::Parse(&Good.Text()).expect("parse");
+	let Text = Cell::Text::Fn(&Good);
+
+	let Parsed = Cell::Parse::Fn(&Text).expect("parse");
 
 	assert_eq!(Parsed, Good);
 
-	assert_eq!(Parsed.Text(), Good.Text());
+	assert_eq!(Cell::Text::Fn(&Parsed), Text);
 
-	assert_eq!(Parsed.Digest(), Good.Digest());
+	assert_eq!(Cell::Digest::Fn(&Parsed), Cell::Digest::Fn(&Good));
 }
 
 use Compositional::Graph::{
-	Structure::{
-		Attribute::StructureAttribute as Attribute,
-		Cell::StructureCell as Cell,
-		Connection::StructureConnection as Connection,
-		Connective::StructureConnective as Connective_Type,
-		Port::StructurePort as Port,
-	},
+	Structure::{Attribute, Cell, Port},
 	Vocabulary::{
-		Edge::VocabularyEdge as Edge,
-		Node::VocabularyNode as Node,
 		Port_Direction::VocabularyPort_Direction as Port_Direction,
 		Port_Kind::VocabularyPort_Kind as Port_Kind,
 	},
-};
-use Operational::Activation::{
-	Activation,
-	Cue,
-	Guard,
-	Invocation,
-	Machine,
-	Outcome,
-	Reason,
-	Receipt,
-	State,
 };

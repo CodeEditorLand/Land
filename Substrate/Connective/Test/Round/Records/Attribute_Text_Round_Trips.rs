@@ -2,54 +2,31 @@
 
 #[test]
 fn Fn() {
-	let Attribute = Attribute::New("mode", "fast");
+	let Attribute = Attribute::New::Fn("mode", "fast");
 
-	assert_eq!(Attribute.Text(), "attr\tmode\tfast");
+	let Text = Attribute::Text::Fn(&Attribute);
 
-	assert!(Attribute.Check().is_ok());
+	assert_eq!(Text, "attr\tmode\tfast");
 
-	let Parsed = Attribute::Parse(&Attribute.Text()).expect("parse");
+	assert!(Attribute::Check::Fn(&Attribute).is_ok());
+
+	let Parsed = Attribute::Parse::Fn(&Text).expect("parse");
 
 	assert_eq!(Parsed, Attribute);
 
-	assert_eq!(Parsed.Text(), Attribute.Text());
+	assert_eq!(Attribute::Text::Fn(&Parsed), Text);
 
-	assert_eq!(Attribute::Parse(""), None);
+	assert_eq!(Attribute::Parse::Fn(""), None);
 
-	assert_eq!(Attribute::Parse("attr\tmode"), None);
+	assert_eq!(Attribute::Parse::Fn("attr\tmode"), None);
 
-	assert_eq!(Attribute::Parse("attr\t\tfast"), None);
+	assert_eq!(Attribute::Parse::Fn("attr\t\tfast"), None);
 
-	assert_eq!(Attribute::Parse("attr\tmode\tfast\textra"), None);
+	assert_eq!(Attribute::Parse::Fn("attr\tmode\tfast\textra"), None);
 
-	assert_eq!(Attribute::Parse("port\tmode\tfast"), None);
+	assert_eq!(Attribute::Parse::Fn("port\tmode\tfast"), None);
 
-	assert_eq!(Attribute::Parse("attr\tmode\tfast\n"), None);
+	assert_eq!(Attribute::Parse::Fn("attr\tmode\tfast\n"), None);
 }
 
-use Compositional::Graph::{
-	Structure::{
-		Attribute::StructureAttribute as Attribute,
-		Cell::StructureCell as Cell,
-		Connection::StructureConnection as Connection,
-		Connective::StructureConnective as Connective_Type,
-		Port::StructurePort as Port,
-	},
-	Vocabulary::{
-		Edge::VocabularyEdge as Edge,
-		Node::VocabularyNode as Node,
-		Port_Direction::VocabularyPort_Direction as Port_Direction,
-		Port_Kind::VocabularyPort_Kind as Port_Kind,
-	},
-};
-use Operational::Activation::{
-	Activation,
-	Cue,
-	Guard,
-	Invocation,
-	Machine,
-	Outcome,
-	Reason,
-	Receipt,
-	State,
-};
+use Compositional::Graph::Structure::Attribute;

@@ -2,46 +2,24 @@
 
 #[test]
 fn Fn() {
-	assert!(
-		Connective_Type {
-			Connections:vec![Connection::New(
-				Node::Assembly("Cache".to_string()),
-				Edge::Uses,
-				Node::Material("Missing".to_string()),
-			)],
+	let Graph = Connective::Fold::Fn(
+		vec![Node::From_Kind::Fn("assembly", "Cache").expect("assembly node")],
+		Vec::new(),
+	)
+	.expect("fold");
 
-			Digest:String::new(),
+	let mut Broken = Graph;
 
-			Nodes:vec![Node::Assembly("Cache".to_string())],
-		}
-		.Validate()
-		.is_err()
-	);
+	Broken.Body.Connections.push(Connection::New::Fn(
+		Node::From_Kind::Fn("assembly", "Cache").expect("assembly node"),
+		Edge::Uses,
+		Node::From_Kind::Fn("material", "Missing").expect("material node"),
+	));
+
+	assert!(Connective::Validate::Fn(&Broken).is_err());
 }
 
 use Compositional::Graph::{
-	Structure::{
-		Attribute::StructureAttribute as Attribute,
-		Cell::StructureCell as Cell,
-		Connection::StructureConnection as Connection,
-		Connective::StructureConnective as Connective_Type,
-		Port::StructurePort as Port,
-	},
-	Vocabulary::{
-		Edge::VocabularyEdge as Edge,
-		Node::VocabularyNode as Node,
-		Port_Direction::VocabularyPort_Direction as Port_Direction,
-		Port_Kind::VocabularyPort_Kind as Port_Kind,
-	},
-};
-use Operational::Activation::{
-	Activation,
-	Cue,
-	Guard,
-	Invocation,
-	Machine,
-	Outcome,
-	Reason,
-	Receipt,
-	State,
+	Structure::{Connection, Connective},
+	Vocabulary::{Edge::VocabularyEdge as Edge, Node},
 };

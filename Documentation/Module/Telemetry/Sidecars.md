@@ -30,20 +30,20 @@ can pivot without per-Element changes. Telemetry is `OTLP`-only and dev opt-in.
 
 | Type                | Path                                                                       | Wiring                                                                                                                                   |
 | ------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Library             | `Element/Common/Configuration/Source/Communication/Telemetry/`             | shared `Capture::Event`/`Error`/`Session`, `EmitOTLPSpan::Span`, `Initialize::Fn(Tier::Enum)`, `Tier::Enum` and `Allowed::OTLP`          |
-| Binary              | `Element/Air/Configuration/Source/Binary/Support/Daemon/RunDaemon.rs`      | calls `Common::Telemetry::Initialize::Fn(Tier::Enum::Air).await`                                                                         |
-| Binary              | `Element/Rest/Configuration/Source/Main.rs`                                | calls `Common::Telemetry::Initialize::Fn(Tier::Enum::Rest).await`                                                                        |
-| Binary              | `Element/Grove/Configuration/Source/Main.rs`                               | calls `Common::Telemetry::Initialize::Fn(Tier::Enum::Grove).await`                                                                       |
-| Binary              | `Element/SideCar/Configuration/Source/Download.rs`                         | calls `Common::Telemetry::Initialize::Fn(Tier::Enum::SideCar).await`; the single init point for both [`SideCar`][SideCar] 🚃 binaries    |
+| Library             | `Element/Common/Configuration/Source/Communication/Telemetry/`             | shared `Capture::Event`/`Error`/`Session`, `EmitOTLPSpan::Span`, `Initialize::Fn(Tier::TelemetryTier)`, `Tier::TelemetryTier` and `Allowed::OTLP`          |
+| Binary              | `Element/Air/Configuration/Source/Binary/Support/Daemon/RunDaemon.rs`      | calls `Common::Telemetry::Initialize::Fn(Tier::TelemetryTier::Air).await`                                                                         |
+| Binary              | `Element/Rest/Configuration/Source/Main.rs`                                | calls `Common::Telemetry::Initialize::Fn(Tier::TelemetryTier::Rest).await`                                                                        |
+| Binary              | `Element/Grove/Configuration/Source/Main.rs`                               | calls `Common::Telemetry::Initialize::Fn(Tier::TelemetryTier::Grove).await`                                                                       |
+| Binary              | `Element/SideCar/Configuration/Source/Download.rs`                         | calls `Common::Telemetry::Initialize::Fn(Tier::TelemetryTier::SideCar).await`; the single init point for both [`SideCar`][SideCar] 🚃 binaries    |
 | Binary              | `Element/SideCar/Configuration/Source/Main.rs`                             | delegates to `Hosted::CLI_Main!`; holds no telemetry call                                                                                |
-| Binary              | `Element/Mountain/Configuration/Source/Binary/Main/Entry/State/Prepare.rs` | hydrates the runtime environment, then calls `Common::Telemetry::Initialize::Fn(Tier::Enum::Mountain).await`                             |
+| Binary              | `Element/Mountain/Configuration/Source/Binary/Main/Entry/State/Prepare.rs` | hydrates the runtime environment, then calls `Common::Telemetry::Initialize::Fn(Tier::TelemetryTier::Mountain).await`                             |
 | Library             | `Element/Echo/Configuration/Source/Scheduler/Builder/Build.rs`             | emits `land:echo:scheduler:start` through `Common::Telemetry::Capture::Event::Fn`; inherits the parent process tier                      |
 | Library             | `Element/Mist/Configuration/Source/WebSocket/Serve.rs`                     | emits `land:mist:server:start` through `Common::Telemetry::Capture::Event::Fn`; inherits the parent process tier                         |
 | [Worker][Worker] 🍩 | `Element/Worker/Source/Telemetry/Bridge.ts`                                | lazy-loaded by `Element/Worker/Source/Worker.ts` inside `__DEV__`; `Initialize()` emits `land:worker:session:start`                      |
 | Pipe                | `Substrate/Console/Source/Telemetry.rs`                                    | shared OTLP JSON pipe for `/v1/traces` and `/v1/logs`; resolves `Pipe`, then `OTEL_EXPORTER_OTLP_ENDPOINT`, then `http://127.0.0.1:4318` |
 
 All four sidecar entry points were verified by their
-`Initialize::Fn(Tier::Enum::...)` calls. `Element/Worker/Source/Worker.ts`
+`Initialize::Fn(Tier::TelemetryTier::...)` calls. `Element/Worker/Source/Worker.ts`
 imports the bridge (`Element/Worker/Source/Telemetry/Bridge.ts`) lazily inside
 the `__DEV__` branch.
 
@@ -104,7 +104,7 @@ pub enum Enum {
 | [`SideCar`][SideCar] 🚃   | `sidecar`   |
 | [`Common`][Common] 🧑🏻‍🏭     | `common`    |
 
-- The tier is registered once via `Initialize::Fn(Tier::Enum::X)` into
+- The tier is registered once via `Initialize::Fn(Tier::TelemetryTier::X)` into
   `Client::TierStatic`
   (`Element/Common/Configuration/Source/Communication/Telemetry/Client.rs`).
 - A second `Initialize::Fn` call logs a warning and emits nothing
@@ -125,7 +125,7 @@ the boot sequence.
 | Step | Call                                                                                                | Purpose                                                                                                                                                   |
 | ---- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1    | `Element/Mountain/Configuration/Source/Binary/Build/Support/Telemetry/HydrateRuntimeEnvironment.rs` | Debug builds copy non-empty baked `Pipe`, `Emit` and `Capture` constants into the process environment when the variable is unset; `Trace` is not hydrated |
-| 2    | `Common::Telemetry::Initialize::Fn(Tier::Enum::Mountain)`                                           | Stores the [`Mountain`][Mountain] ⛰️ tier and emits `land:mountain:session:start`                                                                         |
+| 2    | `Common::Telemetry::Initialize::Fn(Tier::TelemetryTier::Mountain)`                                           | Stores the [`Mountain`][Mountain] ⛰️ tier and emits `land:mountain:session:start`                                                                         |
 
 [`Mountain`][Mountain] ⛰️ keeps its own compile-time telemetry constants in
 `Element/Mountain/Configuration/Source/Binary/Build/Support/Telemetry/Constants/`:
@@ -286,7 +286,7 @@ builds one shell variant by name.
    `Element/Common/Configuration/Source/Communication/Telemetry/Tier.rs` and its
    wire string in the `Compositional::Names!` rows.
 3. Call
-   `Common::Telemetry::Initialize::Fn(Common::Telemetry::Tier::Enum::<New>).await`
+   `Common::Telemetry::Initialize::Fn(Common::Telemetry::Tier::TelemetryTier::<New>).await`
    once from the binary's entry point.
 4. Emit with
    `Common::Telemetry::Capture::Event::Fn("land:<new>:<action>", Some(vec![...]))`.

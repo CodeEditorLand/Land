@@ -3,12 +3,12 @@
 #[test]
 fn Fn() {
 	assert!(
-		Connective_Type::Fold(
-			vec![Node::Assembly("A".to_string())],
-			vec![Connection::New(
-				Node::Assembly("A".to_string()),
+		Connective::Fold::Fn(
+			vec![Node::From_Kind::Fn("assembly", "A").expect("assembly node")],
+			vec![Connection::New::Fn(
+				Node::From_Kind::Fn("assembly", "A").expect("assembly node"),
 				Edge::Uses,
-				Node::Material("Missing".to_string()),
+				Node::From_Kind::Fn("material", "Missing").expect("material node"),
 			)],
 		)
 		.expect_err("dangling refused")
@@ -18,28 +18,6 @@ fn Fn() {
 }
 
 use Compositional::Graph::{
-	Structure::{
-		Attribute::StructureAttribute as Attribute,
-		Cell::StructureCell as Cell,
-		Connection::StructureConnection as Connection,
-		Connective::StructureConnective as Connective_Type,
-		Port::StructurePort as Port,
-	},
-	Vocabulary::{
-		Edge::VocabularyEdge as Edge,
-		Node::VocabularyNode as Node,
-		Port_Direction::VocabularyPort_Direction as Port_Direction,
-		Port_Kind::VocabularyPort_Kind as Port_Kind,
-	},
-};
-use Operational::Activation::{
-	Activation,
-	Cue,
-	Guard,
-	Invocation,
-	Machine,
-	Outcome,
-	Reason,
-	Receipt,
-	State,
+	Structure::{Connection, Connective},
+	Vocabulary::{Edge::VocabularyEdge as Edge, Node},
 };

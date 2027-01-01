@@ -117,7 +117,7 @@ submodule, and each Element also has its own repository under the
 | [**Mist**][Mist] 🌫️         | Library              | Library-only loopback DNS for the explicit `editor.land` zone. `DNS` and `WebSocket` features are off by default; `MistDNS=Enabled` gates the runtime server. Serves SOA/NS/A records (TTL 300); in-zone names without a record get `NXDOMAIN`, out-of-zone names get `REFUSED`, AXFR is denied, and there is no DNSSEC or forwarding. Used optionally by [`Mountain`][Mountain] ⛰️ and [`Air`][Air] 🪁.                                                                                                   |
 | [**Air**][Air] 🪁           | Binary               | Background daemon spawned by [`Mountain`][Mountain] ⛰️'s `AirStart` when `AirIntegration` is enabled. Handles: update downloads and verification, file indexing and search, cryptographic signing and authentication, background asset downloading, health monitoring, metrics collection. Communicates via `gRPC` on port `50053`.                                                                                                                                                                        |
 | [**Rest**][Rest] ⛱️         | Binary + Library     | High-performance `TypeScript` compiler built on `OXC` (Oxidation Compiler). Handles decorators, class field transformations, `JSX`. Owns the compiled VS Code tree (`extensionHostProcess.js`, workbench bundle) that [`Cocoon`][Cocoon] 🦋 and [`Sky`][Sky] 🌌 consume.                                                                                                                                                                                                                                   |
-| [**Exchange**][Exchange] 🔁 | Binary + Library     | Element-agnostic export plane. Scans each Element's Composite assembly (`Element/<Name>/Configuration/Source/Assembly.rs`, or `Element/<Name>/Configuration/Source/Runtime/Assembly.rs`) as source, projects `Composite::Vocabulary::Export::Export::Struct` records, resolves `Requires`/`Provides` and publishes the `Store::Interface::Export` family; never imports another Element's crate.                                                                                                           |
+| [**Exchange**][Exchange] 🔁 | Binary + Library     | Element-agnostic export plane. Scans each Element's Composite assembly (`Element/<Name>/Configuration/Source/Assembly.rs`, or `Element/<Name>/Configuration/Source/Runtime/Assembly.rs`) as source, projects `Composite::Vocabulary::Export::Export::ExportExport` records, resolves `Requires`/`Provides` and publishes the `Store::Interface::Export` family; never imports another Element's crate.                                                                                                           |
 | [**Grove**][Grove] 🌳       | Library + Binary     | Native `Rust`/`WASM` extension host. Provides a sandboxed environment via `Wasmtime` for running `WASM`-compiled VS Code extensions. Shares the same VS Code API surface as [`Cocoon`][Cocoon] 🦋. Supports `gRPC`, IPC, and `WASM` host function transport strategies.                                                                                                                                                                                                                                    |
 | [**SideCar**][SideCar] 🚃   | Library + 3 Binaries | Vendored runtime binary management with three binaries (`Download`, [`SideCar`][SideCar], `SideCarServe`). Packages exact `Node.js` binaries per target triple (`aarch64`/`x86_64` for `macOS`/`Linux`/`Windows`), providing download, caching, version resolution, and `Git LFS` management. Consumed at [`Mountain`][Mountain] ⛰️ build time; does not depend on [`Mist`][Mist] 🌫️.                                                                                                                      |
 | [**Maintain**][Maintain] 💪🏻 | Binary + Library     | `Rust` CLI for build, update, format, codegen and repository maintenance. Builds select one shell variant through `Maintain Build --Variant <name>` or one profile through `Maintain Build --Profile <name>`; each Element keeps its own build/smoke scripts (`prepublishOnly.sh`, and `Run.sh` where present).                                                                                                                                                                                            |
@@ -130,8 +130,8 @@ submodule, and each Element also has its own repository under the
 
 ```rust
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
-	async fn ReadFile(&self, Path:&PathBuf) -> Result<Vec<u8>, Common::Enum>;
+pub trait Trait: Environment::RuntimeEnvironment + Send + Sync {
+	async fn ReadFile(&self, Path:&PathBuf) -> Result<Vec<u8>, Common::ErrorCommon>;
 }
 ```
 
@@ -343,7 +343,7 @@ individual channel prefixes.
 For example, `TierTasks=Node` is the default even when the
 global `TierIPC=Mountain`, because those handlers live in [Cocoon][Cocoon] 🦋's
 extension host. `TierAuth` defaults to `Mountain`: authentication is served
-natively by Mountain's `Authentication::Trait` (`auth:*`), and Cocoon has no
+natively by Mountain's `Authentication::ContractAuthentication` (`auth:*`), and Cocoon has no
 auth route.
 
 This is a runtime switch - no rebuild required. Set in `.env.Land` as

@@ -36,7 +36,7 @@
 >   providing the `extension-host` capability; not a store.
 > - [**Exchange**][Exchange] 🔁: the Element-agnostic export plane; scans each
 >   Element's Composite assembly as source, projects
->   `Composite::Vocabulary::Export::Export::Struct` records, resolves
+>   `Composite::Vocabulary::Export::Export::ExportExport` records, resolves
 >   `Requires`/`Provides` and publishes the `Store::Interface::Export` family;
 >   the candidate record is `Composite::Structure::Proposal::Proposal::Struct`.
 > - [**Wind**][Wind] 🍃: `Electron`→`Tauri` compatibility layer; owns the route

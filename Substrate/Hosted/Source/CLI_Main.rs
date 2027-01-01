@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `CLI_Main!(CLI)`: expands `fn main()` that parses `CLI::Root::Struct` via
+//! - `CLI_Main!(CLI)`: expands `fn main()` that parses `CLI::Root::CLIRootRow` via
 //!   `clap::Parser`, calls `CLI::Run::Fn(Parsed.Verb)`, and prints `Error:
 //!   {cause}` to stderr best-effort then exits 1 on `Err`.
 //! - `MUST` ignore a closed or broken stderr pipe (mechanism:
@@ -32,7 +32,7 @@ macro_rules! CLI_Main {
 				.stack_size(32 * 1024 * 1024)
 				.spawn(|| {
 					let Parsed =
-						<$CLI::Root::Struct as ::clap::Parser>::parse();
+						<$CLI::Root::CLIRootRow as ::clap::Parser>::parse();
 
 					match $CLI::Run::Fn(Parsed.Verb) {
 						Ok(()) => {},

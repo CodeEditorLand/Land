@@ -881,7 +881,7 @@ graph TB
 - **Declarative Effect System.**
 
     The `Rust` backend expresses privileged operations as
-    `Effect::Action::Struct` values. The `TypeScript` layer is a thin host and
+    `Effect::Action::EffectActionRow` values. The `TypeScript` layer is a thin host and
     UI layer rather than a second effect runtime. The result is compile-time
     guarantees in the native core and a small, auditable boundary on the
     JavaScript side.
@@ -936,8 +936,8 @@ graph LR
 ## The Effect System in One Type ⚙️
 
 - Every privileged operation in the `Rust` half of the editor is expressed as an
-  `Effect::Action::Struct`.
-- An `Effect::Action::Struct` is a closure plus the capability it needs, held as
+  `Effect::Action::EffectActionRow`.
+- An `Effect::Action::EffectActionRow` is a closure plus the capability it needs, held as
   a value until a runtime chooses to run it.
 - Source:
   [`Element/Common/Configuration/Source/Runtime/Effect/Action.rs`](https://github.com/CodeEditorLand/Common/tree/Current/Configuration/Source/Runtime/Effect/Action.rs)
@@ -1189,7 +1189,7 @@ Compositional::Element_Assembly! {
 | --- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 🧑🏻‍🏭  | [`Element/Common`][Common]     | **The Abstract Core Library (`Rust`).** This is the architectural heart of the native backend. It contains no concrete logic, only `trait` definitions, the effect action system (`Effect::Action`), and shared Data Transfer Objects (DTOs). All other `Rust` components depend on it.                                                                                                                                                                                                             |
 | 📣  | [`Element/Echo`][Echo]         | **The High-Performance Task Scheduler (`Rust`).** A complete `Rust` library that provides a structured concurrency runtime. It features a high-performance, work-stealing queue and is designed to be the core execution engine for all asynchronous tasks within [`Mountain`][Mountain] ⛰️.                                                                                                                                                                                                        |
-| 🔁  | [`Element/Exchange`][Exchange] | **The Element-Agnostic Export Plane (`Rust`).** Scans each Element's Composite assembly as source, projects `Composite::Vocabulary::Export::Export::Struct` records, resolves `Requires`/`Provides` and publishes the `Store::Interface::Export` family; never imports another Element.                                                                                                                                                                                                             |
+| 🔁  | [`Element/Exchange`][Exchange] | **The Element-Agnostic Export Plane (`Rust`).** Scans each Element's Composite assembly as source, projects `Composite::Vocabulary::Export::Export::ExportExport` records, resolves `Requires`/`Provides` and publishes the `Store::Interface::Export` family; never imports another Element.                                                                                                                                                                                                             |
 | 🌿  | [`Element/Vine`][Vine]         | **The `gRPC` Protocol and Implementation.** This element contains the `.proto` file defining the `gRPC` contract between [`Mountain`][Mountain] ⛰️ and [`Cocoon`][Cocoon] 🦋. It also includes the code produced from that definition and the concrete `Rust` server/client implementations within the [`Mountain`][Mountain] and [`Cocoon`][Cocoon] projects.                                                                                                                                      |
 | ⛰️  | [`Element/Mountain`][Mountain] | **The Native Backend Application (`Rust`).** This is the main `Tauri` application. It **implements** the traits from [`Common`][Common] 🧑🏻‍🏭, manages the application window, orchestrates native OS operations, hosts the `gRPC` server, and manages the lifecycle of all sidecar processes.                                                                                                                                                                                                         |
 | 💻  | [`Editor`][Editor]             | **The `VS Code` Source Submodule.** Contains a pinned Microsoft `VS Code` source revision used by [`Rest`][Rest] ⛱️ to compile the tree consumed by [`Cocoon`][Cocoon] 🦋 and [`Sky`][Sky] 🌌.                                                                                                                                                                                                                                                                                                      |

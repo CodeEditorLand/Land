@@ -27,7 +27,7 @@ instead of reading generated projections or duplicating derivation logic.
   per base key. Both `Derivation::KnowledgeDCE::Domain` and
   `Derivation::ServiceGraph::Domain` implement the codec: `KnowledgeDCE`
   round-trips its typed output and `ServiceGraph` round-trips the complete typed
-  `Result::Struct` (graph, analysis, bag, Tauri state, summary and findings).
+  `Result::ServiceGraphResultRow` (graph, analysis, bag, Tauri state, summary and findings).
 - `Prelude::Prepare(Domain)` is an optional hook run before a fingerprint is
   computed, so a caller can check or auto-regenerate inputs (for example Rest
   facts) before the new bytes enter the key. It is idempotent and writes only
@@ -103,7 +103,7 @@ typed value; the upstream key becomes a predecessor of the caller's key.
 | ------------------------------------------------------------ | ---------------------------- | --------------------------------------------------------------------------------- |
 | `Derivation::FactKeys::Domain`                               | `Maintain.FactKeys`          | `Keys`, `Certificate`, `SCM`, `Language`                                          |
 | `Derivation::KnowledgeDCE::Domain`                           | `Maintain.KnowledgeDCE`      | `Ok`, `Plan`, `Certificate`, `State`, `Texts`, `Invariants`, `Stages`, `Services` |
-| `Derivation::ServiceGraph::Domain`                           | `Maintain.ServiceGraph`      | `ServiceGraph::Result::Struct`                                                    |
+| `Derivation::ServiceGraph::Domain`                           | `Maintain.ServiceGraph`      | `ServiceGraph::Result::ServiceGraphResultRow`                                                    |
 | `FeatureMatrix::Derive::Domain`                              | `Maintain::FeatureMatrix`    | `FeatureMatrix::Matrix::Matrix`                                                   |
 | `Store::Build::Freeze::Platform::Derivation::PlatformFreeze` | `Store.Freeze.Platform`      | platform freeze output                                                            |
 | `Tools::Derive::TauriSurfaceDomain`                          | `tools.tauri-surface`        | certificate + rendered files                                                      |

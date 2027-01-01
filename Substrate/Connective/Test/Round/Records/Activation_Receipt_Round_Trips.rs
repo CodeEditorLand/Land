@@ -22,21 +22,6 @@ fn Fn() {
 	assert!(Receipt::Passed::Fn(&R));
 }
 
-use Compositional::Graph::{
-	Structure::{
-		Attribute::StructureAttribute as Attribute,
-		Cell::StructureCell as Cell,
-		Connection::StructureConnection as Connection,
-		Connective::StructureConnective as Connective_Type,
-		Port::StructurePort as Port,
-	},
-	Vocabulary::{
-		Edge::VocabularyEdge as Edge,
-		Node::VocabularyNode as Node,
-		Port_Direction::VocabularyPort_Direction as Port_Direction,
-		Port_Kind::VocabularyPort_Kind as Port_Kind,
-	},
-};
 use Operational::Activation::{
 	Activation,
 	Cue,

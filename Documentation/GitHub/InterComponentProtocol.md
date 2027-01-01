@@ -242,7 +242,7 @@ model-content changes, `updateCommentingRanges` and snapshot refreshes;
 `notify-send` needs libnotify plus a notification daemon/DBus session.
 
 Provider and bridge limits are explicit and intentional.
-`Common::Workbench::IPC::Provider::Trait` exposes notification and request/reply
+`Common::Workbench::IPC::Provider::IPCProviderTrait` exposes notification and request/reply
 only, so [Mountain][Mountain] ⛰️'s `IPCProvider` does not expose payload-chunk
 streaming or sidecar-to-main requests ([Vine][Vine] 🌿's multiplexer provides
 transport-level streaming and `Vine::Server` handles sidecar-to-main requests;

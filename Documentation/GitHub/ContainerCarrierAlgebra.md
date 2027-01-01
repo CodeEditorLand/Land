@@ -252,7 +252,7 @@ migration in dependency order; there is no blanket lexical rename.
   `ContainerMeasurement` (tables `KnowledgeContainer*`, projection names
   `containers`/`container_channels`/`container_routes`/`container_deliveries`/
   `container_facets`/`container_placeholders`/`container_measurements`), and the
-  derived table formerly named `SurfaceDescriptor` is `Kind::Enum::Container` /
+  derived table formerly named `SurfaceDescriptor` is `Kind::DerivedKindEnum::Container` /
   `Table::Derived::Container` / `DerivedContainer` (`Land.Derived.Container/1`,
   codec tag 19 unchanged). Derived kinds include `SelfSolutionCertificate`
   (`DerivedSelfSolutionCertificate`, codec tag 21, schema tag
@@ -347,7 +347,7 @@ The canonical framework models live in `Substrate/Carrier/Source/`:
 - Element domain rows: Air `ApplicationState::RequestStatus` is
   `RequestStatusRow` (Kind `AirRequestStatus`, `NoticeID = RequestID`, columns
   `RequestID`/`Service`/`StartedAt`/`Status`/`Progress`), and the `ActiveRequest`
-  map holds Container rows; Air `ApplicationState::Struct` stays the operational
+  map holds Container rows; Air `ApplicationState::ApplicationStateApplicationState` stays the operational
   state owner and its `ResourceUsage`/`PerformanceMetrics`/`ConnectionInfo`/
   `ConnectionHealthReport` snapshot payloads are classified boundary payloads.
   Grove `Binary::Main::Entry` rows are `BuildResultRow` (Kind `GroveBuildResult`,
@@ -408,7 +408,7 @@ The canonical framework models live in `Substrate/Carrier/Source/`:
   in `Carrier.rs`; the Store `Projection!` macro now uses `Plan::New`), and
   Eliminate `OptionsKind` at `Eliminate/Source/Contract/Options.rs` (deleted
   `Eliminate::Carrier::{OptionsBody, Validate_Options, OptionsRow, Options_From}`;
-  `Options::Struct` is a Container row alias; the `Contract::Options`/`New`
+  `Options::ContractOptionsRow` is a Container row alias; the `Contract::Options`/`New`
   Default inherent method is replaced by free `Fn`/`Of`/`With_Inline_Comments`,
   with `Body.MaxSize`/`Body.InlineComments` migrations) are canonical; `KindSeed`
   TypeIDs are module-qualified.

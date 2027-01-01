@@ -85,8 +85,8 @@ capability alone:
 
 ```rust
 #[async_trait]
-pub trait Trait: Environment::Trait + Send + Sync {
-    async fn ReadFile(&self, Path: &PathBuf) -> Result<Vec<u8>, Common::Enum>;
+pub trait Trait: Environment::RuntimeEnvironment + Send + Sync {
+    async fn ReadFile(&self, Path: &PathBuf) -> Result<Vec<u8>, Common::ErrorCommon>;
 }
 ```
 
@@ -113,7 +113,7 @@ The contract lives at
 ### Effect System ⚡
 
 [`Common`][Common] 🧑🏻‍🏭 carries both a Rust effect type and the TypeScript
-`EffectSmol` async-result helpers. The Rust `Runtime::Effect::Action::Struct`
+`EffectSmol` async-result helpers. The Rust `Runtime::Effect::Action::EffectActionRow`
 wraps an asynchronous operation as a first-class value:
 
 ```rust
@@ -191,7 +191,7 @@ Ontology layer (`TypeDescriptor` = Container row with
 
 ### [Common][Common] 🧑🏻‍🏭 Error Type 🔬
 
-`Error::Common::Enum` is the shared error type for every contract:
+`Error::Common::ErrorCommon` is the shared error type for every contract:
 
 ```rust
 pub enum Enum {
@@ -252,18 +252,18 @@ graph TB
 
 ```rust
 // Mountain builds one scheduler and submits work by priority.
-let scheduler = Echo::Scheduler::Builder::Struct::Create()
+let scheduler = Echo::Scheduler::Builder::SchedulerBuilder::Create()
     .WithWorkerCount(num_cpus::get())
     .Build();
 
 // High-priority: user-facing operations
-scheduler.Submit(handle_user_input(), Echo::Task::Priority::Enum::High);
+scheduler.Submit(handle_user_input(), Echo::Task::Priority::TaskPriorityEnum::High);
 
 // Normal: file operations
-scheduler.Submit(read_file(path), Echo::Task::Priority::Enum::Normal);
+scheduler.Submit(read_file(path), Echo::Task::Priority::TaskPriorityEnum::Normal);
 
 // Low: background indexing
-scheduler.Submit(index_workspace(workspace), Echo::Task::Priority::Enum::Low);
+scheduler.Submit(index_workspace(workspace), Echo::Task::Priority::TaskPriorityEnum::Low);
 ```
 
 ---

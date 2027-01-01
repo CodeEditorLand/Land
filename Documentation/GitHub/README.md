@@ -21,7 +21,7 @@ Land comprises 17 Elements: [`Air`][Air] 🪁, [`Cache`][Cache] 📦,
   providing the `extension-host` capability; it is not a store.
 - [**Exchange**][Exchange] 🔁 is the Element-agnostic export plane. It scans
   each Element's Composite assembly as source, projects
-  `Composite::Vocabulary::Export::Export::Struct` records, resolves
+  `Composite::Vocabulary::Export::Export::ExportExport` records, resolves
   `Requires`/`Provides` and publishes the `Store::Interface::Export` family.
 - [**Common**][Common] 🧑🏻‍🏭 owns the canonical type system through the
   domain-neutral `Substrate/Carrier` core: `Common::Notice` does `pub use

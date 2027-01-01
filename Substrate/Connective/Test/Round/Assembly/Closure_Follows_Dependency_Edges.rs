@@ -2,25 +2,25 @@
 
 #[test]
 fn Fn() {
-	let Assembly = Node::Assembly("Maintain".to_string());
+	let Assembly = Node::From_Kind::Fn("assembly", "Maintain").expect("assembly node");
 
-	let First = Node::Material("Build".to_string());
+	let First = Node::From_Kind::Fn("material", "Build").expect("material node");
 
-	let Second = Node::Material("Store".to_string());
+	let Second = Node::From_Kind::Fn("material", "Store").expect("material node");
 
-	let Detached = Node::Material("Unrelated".to_string());
+	let Detached = Node::From_Kind::Fn("material", "Unrelated").expect("material node");
 
-	let Graph = Connective_Type::Fold(
+	let Graph = Connective::Fold::Fn(
 		vec![Assembly.clone(), First.clone(), Second.clone(), Detached.clone()],
 		vec![
-			Connection::New(Assembly.clone(), Edge::Uses, First.clone()),
-			Connection::New(First.clone(), Edge::Requires, Second.clone()),
-			Connection::New(Second.clone(), Edge::Evidences, Detached.clone()),
+			Connection::New::Fn(Assembly.clone(), Edge::Uses, First.clone()),
+			Connection::New::Fn(First.clone(), Edge::Requires, Second.clone()),
+			Connection::New::Fn(Second.clone(), Edge::Evidences, Detached.clone()),
 		],
 	)
 	.expect("fold");
 
-	let Closed = Graph.Closure(&Assembly);
+	let Closed = Connective::Closure::Fn(&Graph, &Assembly);
 
 	assert_eq!(Closed.len(), 3);
 
@@ -32,61 +32,39 @@ fn Fn() {
 
 	assert!(!Closed.contains(&Detached));
 
-	assert_eq!(Graph.Roots(), vec![&Assembly]);
+	assert_eq!(Connective::Roots::Fn(&Graph), vec![&Assembly]);
 
-	assert_eq!(Graph.Leaves(), vec![&Detached]);
+	assert_eq!(Connective::Leaves::Fn(&Graph), vec![&Detached]);
 
-	let Kept =
-		Graph.Subgraph(&[Assembly.clone(), First.clone()]).expect("subgraph");
+	let Kept = Connective::Subgraph::Fn(&Graph, &[Assembly.clone(), First.clone()])
+		.expect("subgraph");
 
-	assert_eq!(Kept.Nodes.len(), 2);
+	assert_eq!(Kept.Body.Nodes.len(), 2);
 
-	assert_eq!(Kept.Connections.len(), 1);
+	assert_eq!(Kept.Body.Connections.len(), 1);
 
-	assert!(Kept.Validate().is_ok());
+	assert!(Connective::Validate::Fn(&Kept).is_ok());
 
-	let Other = Connective_Type::Fold(
-		vec![Detached.clone(), Node::Material("Extra".to_string())],
-		vec![Connection::New(
+	let Other = Connective::Fold::Fn(
+		vec![Detached.clone(), Node::From_Kind::Fn("material", "Extra").expect("material node")],
+		vec![Connection::New::Fn(
 			Detached.clone(),
 			Edge::Evidences,
-			Node::Material("Extra".to_string()),
+			Node::From_Kind::Fn("material", "Extra").expect("material node"),
 		)],
 	)
 	.expect("other");
 
-	let Merged = Graph.Merge(&Other).expect("merge");
+	let Merged = Connective::Merge::Fn(&Graph, &Other).expect("merge");
 
-	assert_eq!(Merged.Nodes.len(), 5);
+	assert_eq!(Merged.Body.Nodes.len(), 5);
 
-	assert!(Merged.Validate().is_ok());
+	assert!(Connective::Validate::Fn(&Merged).is_ok());
 
-	assert!(Merged.Check_Digest());
+	assert!(Connective::Check_Digest::Fn(&Merged));
 }
 
 use Compositional::Graph::{
-	Structure::{
-		Attribute::StructureAttribute as Attribute,
-		Cell::StructureCell as Cell,
-		Connection::StructureConnection as Connection,
-		Connective::StructureConnective as Connective_Type,
-		Port::StructurePort as Port,
-	},
-	Vocabulary::{
-		Edge::VocabularyEdge as Edge,
-		Node::VocabularyNode as Node,
-		Port_Direction::VocabularyPort_Direction as Port_Direction,
-		Port_Kind::VocabularyPort_Kind as Port_Kind,
-	},
-};
-use Operational::Activation::{
-	Activation,
-	Cue,
-	Guard,
-	Invocation,
-	Machine,
-	Outcome,
-	Reason,
-	Receipt,
-	State,
+	Structure::{Connection, Connective},
+	Vocabulary::{Edge::VocabularyEdge as Edge, Node},
 };

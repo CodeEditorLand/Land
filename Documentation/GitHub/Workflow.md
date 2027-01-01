@@ -70,7 +70,7 @@ The system is composed of these primary components:
 - [**`Exchange`**][Exchange] 🔁 (Rust):
     - The Element-agnostic export plane.
     - Scans each Element's Composite assembly as source, projects
-      `Composite::Vocabulary::Export::Export::Struct` records, resolves
+      `Composite::Vocabulary::Export::Export::ExportExport` records, resolves
       `Requires`/`Provides`, and publishes the `Store::Interface::Export`
       family.
 - [**`Water`**][Water] 💧 (Rust, research archive):

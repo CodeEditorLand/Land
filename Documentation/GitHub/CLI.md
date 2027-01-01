@@ -63,7 +63,7 @@ crate whose binary lives under `Source/` uses `Source/CLI/` instead of
 relative to the binary's `Configuration/Source/CLI/` or `Source/CLI/` directory.
 
 - **`Root.rs`** declares `Struct` with one field:
-  `#[command(subcommand)] Verb: Option<CLI::Verb::Enum>`. The `#[command(...)]`
+  `#[command(subcommand)] Verb: Option<CLI::Verb::CLIVerbEnum>`. The `#[command(...)]`
   attribute carries `name` (the binary name), `version`
   (`crate::CLI::Version::Identity::Const` or
   `crate::CLI::Parser::Version::Identity`) and `about` (one sentence). It holds
@@ -83,7 +83,7 @@ relative to the binary's `Configuration/Source/CLI/` or `Source/CLI/` directory.
 
 ```rust
 fn main() {
-	let Parsed = CLI::Root::Struct::parse();
+	let Parsed = CLI::Root::CLIRootRow::parse();
 
 	match CLI::Run::Fn(Parsed.Verb) {
 		Ok(()) => {},
@@ -102,7 +102,7 @@ argument parsing.
 
 ### The Absent Verb
 
-`Root::Struct` makes the verb optional, so a bare invocation parses to `None`.
+`Root::CLIRootRow` makes the verb optional, so a bare invocation parses to `None`.
 `Run::Fn(None)` either returns `Ok(())` and does nothing (the
 [`Maintain`][Maintain] 💪🏻 shape), maps to the daemon start (the [`Air`][Air] 🪁
 shape), or dispatches the binary's declared default verb ([`Rest`][Rest] ⛱️ runs
@@ -235,7 +235,7 @@ definition.
 
 ## Help and Version ❓
 
-- `about` on `Root::Struct` is one sentence naming the binary and what it owns:
+- `about` on `Root::CLIRootRow` is one sentence naming the binary and what it owns:
   [`Maintain`][Maintain] 💪🏻 - "Land maintenance: the policy, the repositories
   and the manifests".
 - Every verb has a one-line doc comment (imperative, naming the object). Every
@@ -254,7 +254,7 @@ definition.
 Every binary's `README.md` carries one `### CLI 📟` section, in the same shape
 and the same order as the verb enum:
 
-- one line per verb, in `CLI::Verb::Enum` order, using the installed binary name
+- one line per verb, in `CLI::Verb::CLIVerbEnum` order, using the installed binary name
   or `cargo run -p <Crate> --`:
   `cargo run -p Maintain -- Repository Status --DryRun`;
 - the operation is positional (`Maintain Repository Status`, not
@@ -284,7 +284,7 @@ For each binary, in order:
 
 - [ ] `CLI/Root.rs`, `CLI/Verb.rs`, `CLI/Run.rs`, `CLI/Version.rs` exist (or the
       grouped equivalents) and follow the tree above.
-- [ ] `Main.rs` parses `CLI::Root::Struct::parse()` and dispatches
+- [ ] `Main.rs` parses `CLI::Root::CLIRootRow::parse()` and dispatches
       `CLI::Run::Fn`; nothing else.
 - [ ] Every verb, long flag and value-enum variant is PascalCase with an
       explicit `#[command(name)]`, `#[arg(long)]` or `#[value(name)]`; every

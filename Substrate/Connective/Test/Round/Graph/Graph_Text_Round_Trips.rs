@@ -2,59 +2,39 @@
 
 #[test]
 fn Fn() {
-	let Connections = vec![Connection::New(
-		Node::Cell("Build".to_string()),
+	let Connections = vec![Connection::New::Fn(
+		Node::From_Kind::Fn("cell", "Build").expect("cell node"),
 		Edge::Uses,
-		Node::Material("Seal".to_string()),
+		Node::From_Kind::Fn("material", "Seal").expect("material node"),
 	)];
 
-	let Graph = Connective_Type::Fold(
+	let Graph = Connective::Fold::Fn(
 		vec![
-			Node::Material("Seal".to_string()),
-			Node::Cell("Build".to_string()),
+			Node::From_Kind::Fn("material", "Seal").expect("material node"),
+			Node::From_Kind::Fn("cell", "Build").expect("cell node"),
 		],
 		Connections,
 	)
 	.expect("fold");
 
-	let Parsed = Connective_Type::Parse(&Graph.Text()).expect("parse");
+	let Text = Connective::Text::Fn(&Graph);
 
-	assert_eq!(Graph.Text(), Parsed.Text());
+	let Parsed = Connective::Parse::Fn(&Text).expect("parse");
 
-	assert_eq!(Graph.Digest, Parsed.Digest);
+	assert_eq!(Connective::Text::Fn(&Parsed), Text);
 
-	assert!(Parsed.Check_Digest());
+	assert_eq!(Graph.Body.Digest, Parsed.Body.Digest);
 
-	assert!(Parsed.Validate().is_ok());
+	assert!(Connective::Check_Digest::Fn(&Parsed));
 
-	assert!(Connective_Type::Parse("not-a-graph-line").is_err());
+	assert!(Connective::Validate::Fn(&Parsed).is_ok());
 
-	assert!(Connective_Type::Parse(&format!("{}\n\n", Parsed.Text())).is_ok());
+	assert!(Connective::Parse::Fn("not-a-graph-line").is_err());
+
+	assert!(Connective::Parse::Fn(&format!("{}\n\n", Text)).is_ok());
 }
 
 use Compositional::Graph::{
-	Structure::{
-		Attribute::StructureAttribute as Attribute,
-		Cell::StructureCell as Cell,
-		Connection::StructureConnection as Connection,
-		Connective::StructureConnective as Connective_Type,
-		Port::StructurePort as Port,
-	},
-	Vocabulary::{
-		Edge::VocabularyEdge as Edge,
-		Node::VocabularyNode as Node,
-		Port_Direction::VocabularyPort_Direction as Port_Direction,
-		Port_Kind::VocabularyPort_Kind as Port_Kind,
-	},
-};
-use Operational::Activation::{
-	Activation,
-	Cue,
-	Guard,
-	Invocation,
-	Machine,
-	Outcome,
-	Reason,
-	Receipt,
-	State,
+	Structure::{Connection, Connective},
+	Vocabulary::{Edge::VocabularyEdge as Edge, Node},
 };

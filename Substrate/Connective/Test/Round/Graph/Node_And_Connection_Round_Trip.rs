@@ -3,55 +3,37 @@
 #[test]
 fn Fn() {
 	for Each in [
-		Node::Material("Seal".to_string()),
-		Node::Provider("clock".to_string()),
-		Node::Assembly("Cache".to_string()),
-		Node::Cell("Build".to_string()),
-		Node::Route("Open".to_string()),
+		Node::From_Kind::Fn("material", "Seal").expect("material node"),
+		Node::From_Kind::Fn("provider", "clock").expect("provider node"),
+		Node::From_Kind::Fn("assembly", "Cache").expect("assembly node"),
+		Node::From_Kind::Fn("cell", "Build").expect("cell node"),
+		Node::From_Kind::Fn("route", "Open").expect("route node"),
 	] {
-		assert_eq!(Node::Parse(&Each.Key()), Some(Each.clone()));
+		let Key = Node::Key::Fn(&Each);
 
-		assert!(Each.Check().is_ok());
+		assert_eq!(Node::Parse::Fn(&Key), Some(Each.clone()));
+
+		assert!(Node::Check::Fn(&Each).is_ok());
 	}
 
-	let Connection = Connection::New(
-		Node::Assembly("Cache".to_string()),
+	let Connection = Connection::New::Fn(
+		Node::From_Kind::Fn("assembly", "Cache").expect("assembly node"),
 		Edge::Uses,
-		Node::Material("Seal".to_string()),
+		Node::From_Kind::Fn("material", "Seal").expect("material node"),
 	);
 
-	assert_eq!(Connection::Parse(&Connection.Key()), Some(Connection.clone()));
+	let Key = Connection::Key::Fn(&Connection);
 
-	assert!(Connection.Check().is_ok());
+	assert_eq!(Connection::Parse::Fn(&Key), Some(Connection.clone()));
 
-	assert!(Node::Parse("unknown:x").is_none());
+	assert!(Connection::Check::Fn(&Connection).is_ok());
 
-	assert!(Node::Parse("material:").is_none());
+	assert!(Node::Parse::Fn("unknown:x").is_none());
+
+	assert!(Node::Parse::Fn("material:").is_none());
 }
 
 use Compositional::Graph::{
-	Structure::{
-		Attribute::StructureAttribute as Attribute,
-		Cell::StructureCell as Cell,
-		Connection::StructureConnection as Connection,
-		Connective::StructureConnective as Connective_Type,
-		Port::StructurePort as Port,
-	},
-	Vocabulary::{
-		Edge::VocabularyEdge as Edge,
-		Node::VocabularyNode as Node,
-		Port_Direction::VocabularyPort_Direction as Port_Direction,
-		Port_Kind::VocabularyPort_Kind as Port_Kind,
-	},
-};
-use Operational::Activation::{
-	Activation,
-	Cue,
-	Guard,
-	Invocation,
-	Machine,
-	Outcome,
-	Reason,
-	Receipt,
-	State,
+	Structure::Connection,
+	Vocabulary::{Edge::VocabularyEdge as Edge, Node},
 };
