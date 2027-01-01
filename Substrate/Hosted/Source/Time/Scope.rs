@@ -58,7 +58,6 @@
 /// Why a scope was cancelled.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Reason {
-
 	/// A caller explicitly requested cancellation.
 	Requested,
 
@@ -82,7 +81,6 @@ pub enum Reason {
 }
 
 impl Reason {
-
 	/// Stable lowercase text for logs, ledgers and wire reasons.
 	pub fn as_str(&self) -> &'static str {
 		match self {
@@ -104,8 +102,7 @@ impl Reason {
 }
 
 impl std::fmt::Display for Reason {
-
-	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, Formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter.write_str(self.as_str())
 	}
 }
@@ -115,72 +112,68 @@ type Cleanup_Slot = Arc<Mutex<Option<Box<dyn FnOnce() + Send>>>>;
 
 /// Mutable state protected by one mutex.
 struct State {
-
 	/// First cancellation reason, once cancelled.
-	Cancelled:Option<Reason>,
+	Cancelled: Option<Reason>,
 
 	/// Own monotonic deadline as an absolute `Clock::Uptime()` reading.
-	Deadline:Option<Duration>,
+	Deadline: Option<Duration>,
 
 	/// Registered cleanup slots in registration order.
-	Cleanups:Vec<(u64, Cleanup_Slot)>,
+	Cleanups: Vec<(u64, Cleanup_Slot)>,
 
 	/// Next cleanup identifier.
-	Next_Cleanup:u64,
+	Next_Cleanup: u64,
 }
 
 /// State shared by every clone of one scope node.
 struct Inner {
-
 	/// Cancellation, deadline and cleanup state.
-	State:Mutex<State>,
+	State: Mutex<State>,
 
 	/// Wake machinery for asynchronous waiters.
-	Token:CancellationToken,
+	Token: CancellationToken,
 
 	/// Monotonic time source shared with every descendant.
-	Clock:Arc<dyn Clock>,
+	Clock: Arc<dyn Clock>,
 
 	/// Parent node; children hold the parent alive.
-	Parent:Option<Arc<Inner>>,
+	Parent: Option<Arc<Inner>>,
 
 	/// Live child nodes (weak, so the parent never keeps a child alive).
-	Children:Mutex<Vec<Weak<Inner>>>,
+	Children: Mutex<Vec<Weak<Inner>>>,
 }
 
 /// Cheap cloneable handle to one node in the cancellation/disposal tree.
 #[derive(Clone)]
 pub struct Scope {
-
 	/// Shared node state.
-	Inner:Arc<Inner>,
+	Inner: Arc<Inner>,
 }
 
 impl Scope {
-
 	/// Creates an uncancelled root scope over the system clock.
 	pub fn New() -> Self {
 		Self::With_Clock(Arc::new(super::System_Clock::New()))
 	}
 
 	/// Creates an uncancelled root scope over an injected clock.
-	pub fn With_Clock(Clock:Arc<dyn Clock>) -> Self {
+	pub fn With_Clock(Clock: Arc<dyn Clock>) -> Self {
 		Self {
-			Inner:Arc::new(Inner {
-				State:Mutex::new(State {
-					Cancelled:None,
-					Deadline:None,
-					Cleanups:Vec::new(),
-					Next_Cleanup:0,
+			Inner: Arc::new(Inner {
+				State: Mutex::new(State {
+					Cancelled: None,
+					Deadline: None,
+					Cleanups: Vec::new(),
+					Next_Cleanup: 0,
 				}),
 
-				Token:CancellationToken::new(),
+				Token: CancellationToken::new(),
 
 				Clock,
 
-				Parent:None,
+				Parent: None,
 
-				Children:Mutex::new(Vec::new()),
+				Children: Mutex::new(Vec::new()),
 			}),
 		}
 	}
@@ -188,21 +181,21 @@ impl Scope {
 	/// Creates a child scope nested under this one.
 	pub fn Child(&self) -> Self {
 		let Child = Self {
-			Inner:Arc::new(Inner {
-				State:Mutex::new(State {
-					Cancelled:None,
-					Deadline:None,
-					Cleanups:Vec::new(),
-					Next_Cleanup:0,
+			Inner: Arc::new(Inner {
+				State: Mutex::new(State {
+					Cancelled: None,
+					Deadline: None,
+					Cleanups: Vec::new(),
+					Next_Cleanup: 0,
 				}),
 
-				Token:CancellationToken::new(),
+				Token: CancellationToken::new(),
 
-				Clock:Arc::clone(&self.Inner.Clock),
+				Clock: Arc::clone(&self.Inner.Clock),
 
-				Parent:Some(Arc::clone(&self.Inner)),
+				Parent: Some(Arc::clone(&self.Inner)),
 
-				Children:Mutex::new(Vec::new()),
+				Children: Mutex::new(Vec::new()),
 			}),
 		};
 
@@ -230,7 +223,7 @@ impl Scope {
 		self.Inner
 			.Parent
 			.as_ref()
-			.map(|Parent| Self { Inner:Arc::clone(Parent) })
+			.map(|Parent| Self { Inner: Arc::clone(Parent) })
 	}
 
 	/// Permanently cancels this scope and its descendants with
@@ -239,7 +232,7 @@ impl Scope {
 
 	/// Permanently cancels this scope and its descendants with `Reason`;
 	/// `true` only for the first cancellation.
-	pub fn Cancel_With(&self, Reason:Reason) -> bool {
+	pub fn Cancel_With(&self, Reason: Reason) -> bool {
 		self.Inner.Finish(Reason)
 	}
 
@@ -249,14 +242,14 @@ impl Scope {
 
 	/// Sets this node's own monotonic deadline to `After` from the injected
 	/// clock's current uptime. Descendants inherit the tightest deadline.
-	pub fn Set_Deadline(&self, After:Duration) {
+	pub fn Set_Deadline(&self, After: Duration) {
 		let At = self.Inner.Clock.Uptime().saturating_add(After);
 
 		self.Inner.Lock().Deadline = Some(At);
 	}
 
 	/// Builder form of `Set_Deadline`.
-	pub fn With_Deadline(self, After:Duration) -> Self {
+	pub fn With_Deadline(self, After: Duration) -> Self {
 		self.Set_Deadline(After);
 
 		self
@@ -351,10 +344,10 @@ impl Scope {
 
 	/// Registers a cleanup that runs once when the scope is cancelled or
 	/// disposed (or when the returned guard is run or dropped while armed).
-	pub fn Defer<F>(&self, Cleanup:F) -> Cleanup_Guard
+	pub fn Defer<F>(&self, Cleanup: F) -> Cleanup_Guard
 	where
 		F: FnOnce() + Send + 'static, {
-		let Slot:Cleanup_Slot = Arc::new(Mutex::new(Some(Box::new(Cleanup))));
+		let Slot: Cleanup_Slot = Arc::new(Mutex::new(Some(Box::new(Cleanup))));
 
 		let Registered = {
 			let mut State = self.Inner.Lock();
@@ -381,17 +374,17 @@ impl Scope {
 			}
 
 			return Cleanup_Guard {
-				Scope:self.clone(),
+				Scope: self.clone(),
 
-				ID:0,
+				ID: 0,
 
 				Slot,
 
-				Armed:false,
+				Armed: false,
 			};
 		};
 
-		Cleanup_Guard { Scope:self.clone(), ID, Slot, Armed:true }
+		Cleanup_Guard { Scope: self.clone(), ID, Slot, Armed: true }
 	}
 
 	/// Number of registered cleanup slots still owned by this scope.
@@ -433,27 +426,26 @@ impl Scope {
 		let Reason = self.Check();
 
 		Snapshot {
-			Cancelled:Reason.is_some(),
+			Cancelled: Reason.is_some(),
 
 			Reason,
 
-			Remaining:self.Remaining(),
+			Remaining: self.Remaining(),
 
-			Children:self.Children_Count(),
+			Children: self.Children_Count(),
 
-			Cleanups:self.Cleanup_Count(),
+			Cleanups: self.Cleanup_Count(),
 
-			Depth:self.Depth(),
+			Depth: self.Depth(),
 		}
 	}
 
 	/// Removes one registered cleanup slot by identifier.
-	fn Remove_Cleanup(&self, ID:u64) -> bool {
+	fn Remove_Cleanup(&self, ID: u64) -> bool {
 		let mut State = self.Inner.Lock();
 
 		let Some(Position) =
 			State.Cleanups.iter().position(|(Each, _)| *Each == ID)
-
 		else {
 			return false;
 		};
@@ -465,7 +457,7 @@ impl Scope {
 
 	/// Tightest deadline among this node and its ancestors, with its owner.
 	fn Deadline_Owner(&self) -> Option<(Scope, Duration)> {
-		let mut Best:Option<(Scope, Duration)> = None;
+		let mut Best: Option<(Scope, Duration)> = None;
 
 		let mut Current = Some(self.clone());
 
@@ -490,13 +482,11 @@ impl Scope {
 }
 
 impl Default for Scope {
-
 	fn default() -> Self { Self::New() }
 }
 
 impl std::fmt::Debug for Scope {
-
-	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, Formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter
 			.debug_struct("Scope")
 			.field("Cancelled", &self.Is_Cancelled())
@@ -509,44 +499,41 @@ impl std::fmt::Debug for Scope {
 /// Immutable observation snapshot of one scope node.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Snapshot {
-
 	/// Whether the node is cancelled (including deadline expiry).
-	pub Cancelled:bool,
+	pub Cancelled: bool,
 
 	/// Typed cancellation reason, when cancelled.
-	pub Reason:Option<Reason>,
+	pub Reason: Option<Reason>,
 
 	/// Time left before the tightest deadline.
-	pub Remaining:Option<Duration>,
+	pub Remaining: Option<Duration>,
 
 	/// Number of live direct children.
-	pub Children:usize,
+	pub Children: usize,
 
 	/// Number of cleanup slots still registered.
-	pub Cleanups:usize,
+	pub Cleanups: usize,
 
 	/// Depth in the tree (root is zero).
-	pub Depth:usize,
+	pub Depth: usize,
 }
 
 /// Armed cleanup guard returned by `Scope::Defer`.
 pub struct Cleanup_Guard {
-
 	/// Scope that owns the cleanup slot.
-	Scope:Scope,
+	Scope: Scope,
 
 	/// Slot identifier inside the owning scope.
-	ID:u64,
+	ID: u64,
 
 	/// Shared exactly-once cleanup slot.
-	Slot:Cleanup_Slot,
+	Slot: Cleanup_Slot,
 
 	/// Whether the guard still owns the cleanup.
-	Armed:bool,
+	Armed: bool,
 }
 
 impl Cleanup_Guard {
-
 	/// Removes the cleanup without running it; returns whether it was armed.
 	pub fn Disarm(mut self) -> bool {
 		if !self.Armed {
@@ -601,7 +588,6 @@ impl Cleanup_Guard {
 }
 
 impl Drop for Cleanup_Guard {
-
 	fn drop(&mut self) {
 		if !self.Armed {
 			return;
@@ -621,7 +607,6 @@ impl Drop for Cleanup_Guard {
 }
 
 impl Inner {
-
 	/// Locks the node state, recovering a poisoned guard.
 	fn Lock(&self) -> MutexGuard<'_, State> {
 		self.State.lock().unwrap_or_else(crate::Poison::Recover::Fn)
@@ -632,7 +617,7 @@ impl Inner {
 
 	/// Marks this node cancelled with `Reason`, wakes waiters, cancels every
 	/// descendant and runs this node's cleanups once in LIFO order.
-	fn Finish(&self, Reason:Reason) -> bool {
+	fn Finish(&self, Reason: Reason) -> bool {
 		let (Cleanups, Children) = {
 			let mut State = self.Lock();
 
@@ -680,7 +665,6 @@ impl Inner {
 }
 
 impl Drop for Inner {
-
 	// swallow-policy: justified: idempotent Finish in Drop; false means already
 	// cancelled
 	fn drop(&mut self) { let _ = self.Finish(Reason::Disposed); }

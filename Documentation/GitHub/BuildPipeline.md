@@ -408,7 +408,7 @@ graph LR
     I --> J
 ```
 
-### Rust Elements ([Mountain][Mountain] ⛰️, [Common][Common] 🧑🏻‍🏭, [Echo][Echo] 📣, [Exchange][Exchange] 🔁, [Mist][Mist] 🌫️, [`Rest`][Rest] ⛱️, [SideCar][SideCar] 🚃, [`Air`][Air] 🪁, [Grove][Grove] 🌳, [Vine][Vine] 🌿) 📊
+### Rust Elements ([Mountain][Mountain] ⛰️, [`Common`][Common] 🧑🏻‍🏭, [`Echo`][Echo] 📣, [Exchange][Exchange] 🔁, [Mist][Mist] 🌫️, [`Rest`][Rest] ⛱️, [SideCar][SideCar] 🚃, [`Air`][Air] 🪁, [Grove][Grove] 🌳, [Vine][Vine] 🌿) 📊
 
 ```mermaid
 graph TB
@@ -439,7 +439,7 @@ value activates a `Cargo` feature.
 | `env!()`                     | `env!("TierFileSystem", "Mountain")` | Compile-time constant   |
 | `std::env::var`              | `std::env::var("TierIPC")`           | Runtime override        |
 
-### TypeScript Elements ([Cocoon][Cocoon] 🦋) 📊
+### TypeScript Elements ([`Cocoon`][Cocoon] 🦋) 📊
 
 ```mermaid
 graph TB
@@ -586,7 +586,7 @@ The `package.json` scripts coordinate the `TypeScript` build:
 | `Update`         | `cargo run -p Maintain -- Update`                                             |
 | `Watch`          | `cargo run -q -p Maintain -- Watch`                                           |
 
-### [`Rest`][Rest] ⛱️ Compile / Bundle ([Cocoon][Cocoon] 🦋, [Wind][Wind] 🍃, [Worker][Worker] 🍩) 📦
+### [`Rest`][Rest] ⛱️ Compile / Bundle ([`Cocoon`][Cocoon] 🦋, [Wind][Wind] 🍃, [Worker][Worker] 🍩) 📦
 
 [`Cocoon`][Cocoon] 🦋, [`Wind`][Wind] 🍃 and [`Worker`][Worker] 🍩 compile
 through [`Rest`][Rest] ⛱️:

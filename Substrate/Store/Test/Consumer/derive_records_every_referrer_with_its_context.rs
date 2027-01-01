@@ -7,37 +7,36 @@
 
 #[test]
 fn Fn() {
-
 	let One = LibraryStore::Contract::Service::Type {
-		Dependents:2,
+		Dependents: 2,
 
-		Derivation:String::from("test"),
+		Derivation: String::from("test"),
 
-		ID:String::from("terminalService"),
+		ID: String::from("terminalService"),
 
-		Line:Some(10),
+		Line: Some(10),
 
-		Module:String::from("vs/platform/terminal/common/terminal.ts"),
+		Module: String::from("vs/platform/terminal/common/terminal.ts"),
 
-		Resolution:LibraryStore::Contract::Service::Resolution {
-			Evidence:String::from("createDecorator('terminalService')"),
+		Resolution: LibraryStore::Contract::Service::Resolution {
+			Evidence: String::from("createDecorator('terminalService')"),
 
-			Key:String::from("ID"),
+			Key: String::from("ID"),
 
-			Mechanism:String::from("createDecorator"),
+			Mechanism: String::from("createDecorator"),
 
-			Module:String::from(
+			Module: String::from(
 				"vs/platform/instantiation/common/instantiation.ts",
 			),
 		},
 
-		Side:String::from("both"),
+		Side: String::from("both"),
 
-		SourceSHA256:None,
+		SourceSHA256: None,
 
-		Symbol:String::from("ITerminalService"),
+		Symbol: String::from("ITerminalService"),
 
-		Type:String::new(),
+		Type: String::new(),
 	};
 
 	let mut Files = BBTreeSet::new();
@@ -65,13 +64,11 @@ fn Fn() {
 
 	assert_eq!(
 		Rows[0].Service,
-
 		"terminalService@vs/platform/terminal/common/terminal.ts"
 	);
 
 	assert_eq!(
 		Rows[1].Module,
-
 		"vs/workbench/contrib/terminal/browser/terminalView.ts"
 	);
 

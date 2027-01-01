@@ -13,17 +13,14 @@
 
 /// Apply one delta to a state.
 pub fn Fn(
-	State:&crate::Lifecycle::State::Type,
+	State: &crate::Lifecycle::State::Type,
 
-	Delta:&crate::Lifecycle::Delta::Type,
+	Delta: &crate::Lifecycle::Delta::Type,
 ) -> Result<crate::Lifecycle::State::Type, String> {
-
 	if Delta.State != State.Key() {
 		return Err(format!(
 			"delta is for `{}`, not `{}`",
-
 			Delta.State,
-
 			State.Key()
 		));
 	}
@@ -31,7 +28,6 @@ pub fn Fn(
 	if Delta.VersionFrom != State.Version {
 		return Err(format!(
 			"delta starts at version {}, state is at {}",
-
 			Delta.VersionFrom, State.Version
 		));
 	}
@@ -39,7 +35,6 @@ pub fn Fn(
 	if Delta.BeforeDigest != State.ContentDigest {
 		return Err(format!(
 			"delta expects digest `{}`, state has `{}`",
-
 			Delta.BeforeDigest, State.ContentDigest
 		));
 	}

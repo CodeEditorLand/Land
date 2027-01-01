@@ -6,16 +6,14 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("allows");
 
 	Filter::Write(
 		&At,
-
 		&[Filter::Type {
-			Expr:"sender=alice && draft!=true".to_string(),
-			ID:"Message/Owner".to_string(),
-			Table:"Message".to_string(),
+			Expr: "sender=alice && draft!=true".to_string(),
+			ID: "Message/Owner".to_string(),
+			Table: "Message".to_string(),
 		}],
 	)
 	.expect("write filter");
@@ -25,9 +23,7 @@ fn Fn() {
 	assert!(
 		Filter::Permits::Fn(
 			&At,
-
 			"Message",
-
 			&serde_json::json!({ "draft": false, "sender": "alice" })
 		)
 		.expect("permits")
@@ -38,9 +34,7 @@ fn Fn() {
 	assert!(
 		!Filter::Permits::Fn(
 			&At,
-
 			"Message",
-
 			&serde_json::json!({ "draft": true, "sender": "alice" })
 		)
 		.expect("permits")

@@ -16,8 +16,7 @@
 //!   splitting. Other control characters are not escaped.
 
 /// Escape a value onto one record line.
-pub fn Fn(Value:&str) -> String {
-
+pub fn Fn(Value: &str) -> String {
 	let mut Out = String::with_capacity(Value.len());
 
 	for Ch in Value.chars() {
@@ -38,8 +37,7 @@ pub fn Fn(Value:&str) -> String {
 }
 
 /// Reverse `Fn`; an unknown escape or trailing backslash returns `None`.
-pub fn Unescape(Value:&str) -> Option<String> {
-
+pub fn Unescape(Value: &str) -> Option<String> {
 	let mut Out = String::with_capacity(Value.len());
 
 	let mut Chars = Value.chars();

@@ -44,14 +44,12 @@
 /// Family of one message catalog row.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Family {
-
 	Diagnostic,
 
 	Error,
 }
 
 impl Family {
-
 	/// Canonical lowercase family word shared with the TypeScript projection.
 	pub fn As_Str(self) -> &'static str {
 		match self {
@@ -65,7 +63,6 @@ impl Family {
 /// Declared value kind of one catalog field.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Field_Kind {
-
 	String,
 
 	Integer,
@@ -74,7 +71,6 @@ pub enum Field_Kind {
 }
 
 impl Field_Kind {
-
 	/// Canonical lowercase kind word shared with the TypeScript projection.
 	pub fn As_Str(self) -> &'static str {
 		match self {
@@ -90,76 +86,70 @@ impl Field_Kind {
 /// One declared field of a default message template.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Field_Definition {
+	pub Name: &'static str,
 
-	pub Name:&'static str,
+	pub Kind: Field_Kind,
 
-	pub Kind:Field_Kind,
-
-	pub Required:bool,
+	pub Required: bool,
 }
 
 /// Telemetry projection of one catalog row.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Telemetry_Projection {
+	pub Event: &'static str,
 
-	pub Event:&'static str,
+	pub Tag: &'static str,
 
-	pub Tag:&'static str,
+	pub Tag_Property: &'static str,
 
-	pub Tag_Property:&'static str,
-
-	pub Message_Property:&'static str,
+	pub Message_Property: &'static str,
 }
 
 /// Structured log projection of one catalog row.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Log_Projection {
+	pub Event: &'static str,
 
-	pub Event:&'static str,
+	pub Level: super::Severity,
 
-	pub Level:super::Severity,
-
-	pub Tag:&'static str,
+	pub Tag: &'static str,
 }
 
 /// One generated message catalog row.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Row {
+	pub Code: &'static str,
 
-	pub Code:&'static str,
+	pub Variant: &'static str,
 
-	pub Variant:&'static str,
+	pub Family: Family,
 
-	pub Family:Family,
+	pub Severity: super::Severity,
 
-	pub Severity:super::Severity,
+	pub Default_Template: &'static str,
 
-	pub Default_Template:&'static str,
+	pub Fields: Vec<Field_Definition>,
 
-	pub Fields:Vec<Field_Definition>,
+	pub NLS_Key: String,
 
-	pub NLS_Key:String,
+	pub Telemetry: Telemetry_Projection,
 
-	pub Telemetry:Telemetry_Projection,
-
-	pub Log:Log_Projection,
+	pub Log: Log_Projection,
 }
 
 /// One authored diagnostic message row before projection.
 pub struct Diagnostic_Row {
+	pub Code: super::Code,
 
-	pub Code:super::Code,
+	pub Variant: &'static str,
 
-	pub Variant:&'static str,
+	pub Template: &'static str,
 
-	pub Template:&'static str,
-
-	pub Fields:&'static [Field_Definition],
+	pub Fields: &'static [Field_Definition],
 }
 
-const fn Field(Name:&'static str, Kind:Field_Kind) -> Field_Definition {
-
-	Field_Definition { Name, Kind, Required:false }
+const fn Field(Name: &'static str, Kind: Field_Kind) -> Field_Definition {
+	Field_Definition { Name, Kind, Required: false }
 }
 
 /// Expand the authored diagnostic message rows into `DIAGNOSTIC_MESSAGE_ROWS`.
@@ -279,17 +269,15 @@ Define_Message_Catalog! {
 }
 
 /// Stable NLS key for one diagnostic code.
-pub fn Diagnostic_NLS_Key(Code:&str) -> String { format!("diagnostic.{Code}") }
+pub fn Diagnostic_NLS_Key(Code: &str) -> String { format!("diagnostic.{Code}") }
 
-fn Template_Contains(Template:&str, Name:&str) -> bool {
-
+fn Template_Contains(Template: &str, Name: &str) -> bool {
 	Template.contains(&format!("{{{Name}}}"))
 }
 
 fn Convert_Severity(
-	Severity:crate::ErrorTaxonomy::Severity,
+	Severity: crate::ErrorTaxonomy::Severity,
 ) -> super::Severity {
-
 	match Severity {
 		crate::ErrorTaxonomy::Severity::Debug => super::Severity::Debug,
 
@@ -302,13 +290,12 @@ fn Convert_Severity(
 }
 
 fn Telemetry_For(
-	Code:&'static str,
+	Code: &'static str,
 
-	Severity:super::Severity,
+	Severity: super::Severity,
 ) -> Telemetry_Projection {
-
 	Telemetry_Projection {
-		Event:match Severity {
+		Event: match Severity {
 			super::Severity::Warn | super::Severity::Error => {
 				crate::ErrorTaxonomy::TELEMETRY_ERROR_EVENT
 			},
@@ -316,28 +303,26 @@ fn Telemetry_For(
 			_ => "",
 		},
 
-		Tag:Code,
+		Tag: Code,
 
-		Tag_Property:"error_tag",
+		Tag_Property: "error_tag",
 
-		Message_Property:"error_message",
+		Message_Property: "error_message",
 	}
 }
 
-fn Log_For(Code:&'static str, Severity:super::Severity) -> Log_Projection {
-
+fn Log_For(Code: &'static str, Severity: super::Severity) -> Log_Projection {
 	Log_Projection {
-		Event:Code,
+		Event: Code,
 
-		Level:Severity,
+		Level: Severity,
 
-		Tag:crate::ErrorTaxonomy::Log_Tag(Code),
+		Tag: crate::ErrorTaxonomy::Log_Tag(Code),
 	}
 }
 
 /// Generated message catalog rows for every diagnostic code.
 pub fn Diagnostic_Rows() -> Vec<Row> {
-
 	DIAGNOSTIC_MESSAGE_ROWS
 		.iter()
 		.map(|Each| {
@@ -350,7 +335,7 @@ pub fn Diagnostic_Rows() -> Vec<Row> {
 				.iter()
 				.map(|Field| {
 					Field_Definition {
-						Required:Template_Contains(Each.Template, Field.Name),
+						Required: Template_Contains(Each.Template, Field.Name),
 
 						..*Field
 					}
@@ -358,23 +343,23 @@ pub fn Diagnostic_Rows() -> Vec<Row> {
 				.collect();
 
 			Row {
-				Code:Text,
+				Code: Text,
 
-				Variant:Each.Variant,
+				Variant: Each.Variant,
 
-				Family:Family::Diagnostic,
+				Family: Family::Diagnostic,
 
 				Severity,
 
-				Default_Template:Each.Template,
+				Default_Template: Each.Template,
 
 				Fields,
 
-				NLS_Key:Diagnostic_NLS_Key(Text),
+				NLS_Key: Diagnostic_NLS_Key(Text),
 
-				Telemetry:Telemetry_For(Text, Severity),
+				Telemetry: Telemetry_For(Text, Severity),
 
-				Log:Log_For(Text, Severity),
+				Log: Log_For(Text, Severity),
 			}
 		})
 		.collect()
@@ -382,7 +367,6 @@ pub fn Diagnostic_Rows() -> Vec<Row> {
 
 /// Generated message catalog rows for every error code.
 pub fn Error_Rows() -> Vec<Row> {
-
 	crate::ErrorTaxonomy::ENTRIES
 		.iter()
 		.map(|Entry| {
@@ -394,11 +378,10 @@ pub fn Error_Rows() -> Vec<Row> {
 					Field_Definition {
 						Name,
 
-						Kind:Field_Kind::String,
+						Kind: Field_Kind::String,
 
-						Required:crate::ErrorTaxonomy::Field_Required(
+						Required: crate::ErrorTaxonomy::Field_Required(
 							Entry.Message,
-
 							Name,
 						),
 					}
@@ -406,23 +389,23 @@ pub fn Error_Rows() -> Vec<Row> {
 				.collect();
 
 			Row {
-				Code:Entry.Code,
+				Code: Entry.Code,
 
-				Variant:Entry.Variant,
+				Variant: Entry.Variant,
 
-				Family:Family::Error,
+				Family: Family::Error,
 
 				Severity,
 
-				Default_Template:Entry.Message,
+				Default_Template: Entry.Message,
 
 				Fields,
 
-				NLS_Key:crate::ErrorTaxonomy::NLS_Key(Entry.Code),
+				NLS_Key: crate::ErrorTaxonomy::NLS_Key(Entry.Code),
 
-				Telemetry:Telemetry_For(Entry.Code, Severity),
+				Telemetry: Telemetry_For(Entry.Code, Severity),
 
-				Log:Log_For(Entry.Code, Severity),
+				Log: Log_For(Entry.Code, Severity),
 			}
 		})
 		.collect()
@@ -430,7 +413,6 @@ pub fn Error_Rows() -> Vec<Row> {
 
 /// Every generated message catalog row: diagnostic rows then error rows.
 pub fn Rows() -> Vec<Row> {
-
 	let mut All = Diagnostic_Rows();
 
 	All.extend(Error_Rows());
@@ -439,15 +421,13 @@ pub fn Rows() -> Vec<Row> {
 }
 
 /// Find one catalog row by stable code.
-pub fn Find(Code:&str) -> Option<Row> {
-
+pub fn Find(Code: &str) -> Option<Row> {
 	Rows().into_iter().find(|Row| Row.Code == Code)
 }
 
 /// Render one code's default template with `{Placeholder}` values; an unknown
 /// code renders as the code itself.
-pub fn Render(Code:&str, Values:&[(&str, &str)]) -> String {
-
+pub fn Render(Code: &str, Values: &[(&str, &str)]) -> String {
 	match Find(Code) {
 		Some(Row) => {
 			crate::ErrorTaxonomy::Render_Template(Row.Default_Template, Values)
@@ -458,13 +438,11 @@ pub fn Render(Code:&str, Values:&[(&str, &str)]) -> String {
 }
 
 /// Render one diagnostic code's default template.
-pub fn Render_Diagnostic(Code:super::Code, Values:&[(&str, &str)]) -> String {
-
+pub fn Render_Diagnostic(Code: super::Code, Values: &[(&str, &str)]) -> String {
 	Code.Render_Default(Values)
 }
 
 impl super::Code {
-
 	/// Generated catalog row for this diagnostic code.
 	pub fn Message_Row(self) -> Row {
 		let Text = self.As_Str();
@@ -503,7 +481,7 @@ impl super::Code {
 	}
 
 	/// Render this diagnostic code's default template.
-	pub fn Render_Default(self, Values:&[(&str, &str)]) -> String {
+	pub fn Render_Default(self, Values: &[(&str, &str)]) -> String {
 		crate::ErrorTaxonomy::Render_Template(self.Default_Template(), Values)
 	}
 }
@@ -511,7 +489,6 @@ impl super::Code {
 /// Render the message-catalog and formatter section appended to
 /// `DiagnosticRegistry.ts`.
 pub fn Render_TypeScript_Additions() -> String {
-
 	let mut Out = String::new();
 
 	Out.push_str(TYPESCRIPT_CATALOG_TYPES);
@@ -525,7 +502,6 @@ pub fn Render_TypeScript_Additions() -> String {
 	for Row in Diagnostic_Rows() {
 		Out.push_str(&format!(
 			"\t[{}, [",
-
 			crate::Code::Literal::TypeScript_Fn(Row.Code)
 		));
 
@@ -544,9 +520,7 @@ pub fn Render_TypeScript_Additions() -> String {
 
 			Out.push_str(&format!(
 				"[{}, {Kind}, {}]",
-
 				crate::Code::Literal::TypeScript_Fn(Field.Name),
-
 				Field.Required
 			));
 		}
@@ -563,7 +537,7 @@ pub fn Render_TypeScript_Additions() -> String {
 	Out
 }
 
-const TYPESCRIPT_CATALOG_TYPES:&str = r#"/** Typed body of one diagnostic message definition Container row. */
+const TYPESCRIPT_CATALOG_TYPES: &str = r#"/** Typed body of one diagnostic message definition Container row. */
 export interface DiagnosticMessageDefinitionBody {
 	readonly DefaultTemplate: string;
 	readonly Fields: readonly MessageFieldDescriptor[];
@@ -581,7 +555,7 @@ export type DiagnosticMessageDefinition = Container<DiagnosticMessageDefinitionK
 
 "#;
 
-const TYPESCRIPT_CATALOG_FUNCTIONS:&str = r#"const VariantByCode: Record<string, string> = {};
+const TYPESCRIPT_CATALOG_FUNCTIONS: &str = r#"const VariantByCode: Record<string, string> = {};
 for (const [Variant, Code] of Object.entries(DiagnosticEvent)) {
 	VariantByCode[Code] = Variant;
 }
@@ -655,9 +629,12 @@ mod Test {
 	fn Cover_Every_Diagnostic_And_Error_Code_Exactly_Once() {
 		let All = Rows();
 
-		assert_eq!(All.len(), Code::All.len() + crate::ErrorTaxonomy::ENTRIES.len());
+		assert_eq!(
+			All.len(),
+			Code::All.len() + crate::ErrorTaxonomy::ENTRIES.len()
+		);
 
-		let mut Seen:Vec<&str> = Vec::new();
+		let mut Seen: Vec<&str> = Vec::new();
 
 		for &Entry in Code::All {
 			let Text = Entry.As_Str();
@@ -691,7 +668,7 @@ mod Test {
 	/// NLS keys are unique and family-prefixed.
 	#[test]
 	fn Keep_NLS_Keys_Unique_And_Family_Prefixed() {
-		let mut Keys:Vec<String> = Vec::new();
+		let mut Keys: Vec<String> = Vec::new();
 
 		for Row in Rows() {
 			assert!(!Row.NLS_Key.is_empty());
@@ -699,9 +676,13 @@ mod Test {
 			assert!(!Keys.contains(&Row.NLS_Key), "duplicate {}", Row.NLS_Key);
 
 			match Row.Family {
-				Family::Diagnostic => assert_eq!(Row.NLS_Key, format!("diagnostic.{}", Row.Code)),
+				Family::Diagnostic => {
+					assert_eq!(Row.NLS_Key, format!("diagnostic.{}", Row.Code))
+				},
 
-				Family::Error => assert_eq!(Row.NLS_Key, format!("error.{}", Row.Code)),
+				Family::Error => {
+					assert_eq!(Row.NLS_Key, format!("error.{}", Row.Code))
+				},
 			}
 
 			Keys.push(Row.NLS_Key);
@@ -715,20 +696,28 @@ mod Test {
 		for Row in Rows() {
 			assert!(!Row.Default_Template.is_empty(), "{}", Row.Code);
 
-			let Names:Vec<&str> = Row.Fields.iter().map(|Field| Field.Name).collect();
+			let Names: Vec<&str> =
+				Row.Fields.iter().map(|Field| Field.Name).collect();
 
-			for Placeholder in crate::ErrorTaxonomy::Template_Placeholders(Row.Default_Template) {
-				assert!(Names.contains(&Placeholder), "{} uses undeclared {{{}}}", Row.Code, Placeholder);
+			for Placeholder in crate::ErrorTaxonomy::Template_Placeholders(
+				Row.Default_Template,
+			) {
+				assert!(
+					Names.contains(&Placeholder),
+					"{} uses undeclared {{{}}}",
+					Row.Code,
+					Placeholder
+				);
 			}
 
 			for Field in &Row.Fields {
 				assert!(
-					Field.Required == Row.Default_Template.contains(&format!("{{{}}}", Field.Name)),
-
+					Field.Required
+						== Row
+							.Default_Template
+							.contains(&format!("{{{}}}", Field.Name)),
 					"{} required mismatch for {}",
-
 					Row.Code,
-
 					Field.Name
 				);
 			}
@@ -740,17 +729,32 @@ mod Test {
 	/// codes stay verbatim.
 	#[test]
 	fn Render_Declared_Placeholders_And_Keep_Unknown_Verbatim() {
-		let Values = [("FailureName", "TypeError"), ("Source", "Notification.ts")];
+		let Values =
+			[("FailureName", "TypeError"), ("Source", "Notification.ts")];
 
 		let Row = Find("sky.bridge.handler-failed").expect("bridge row");
 
-		assert_eq!(Render(Row.Code, &Values), crate::ErrorTaxonomy::Render_Template(Row.Default_Template, &Values));
+		assert_eq!(
+			Render(Row.Code, &Values),
+			crate::ErrorTaxonomy::Render_Template(
+				Row.Default_Template,
+				&Values
+			)
+		);
 
 		assert!(Render(Row.Code, &Values).contains("TypeError"));
 
 		let Missing = Render("common.filesystem.not-found", &[]);
 
-		assert_eq!(Missing, crate::ErrorTaxonomy::Render_Template(Find("common.filesystem.not-found").expect("not-found row").Default_Template, &[]));
+		assert_eq!(
+			Missing,
+			crate::ErrorTaxonomy::Render_Template(
+				Find("common.filesystem.not-found")
+					.expect("not-found row")
+					.Default_Template,
+				&[]
+			)
+		);
 
 		assert!(Missing.contains("{Path}"));
 
@@ -759,7 +763,13 @@ mod Test {
 		for &Entry in Code::All {
 			let Row = Find(Entry.As_Str()).expect("diagnostic row");
 
-			assert_eq!(Entry.Render_Default(&[]), crate::ErrorTaxonomy::Render_Template(Row.Default_Template, &[]));
+			assert_eq!(
+				Entry.Render_Default(&[]),
+				crate::ErrorTaxonomy::Render_Template(
+					Row.Default_Template,
+					&[]
+				)
+			);
 		}
 	}
 
@@ -769,9 +779,17 @@ mod Test {
 	#[test]
 	fn Derive_Telemetry_And_Log_Projections_From_Code_And_Severity() {
 		for Row in Rows() {
-			let Telemetry = matches!(Row.Severity, super::super::Severity::Warn | super::super::Severity::Error);
+			let Telemetry = matches!(
+				Row.Severity,
+				super::super::Severity::Warn | super::super::Severity::Error
+			);
 
-			assert_eq!(Row.Telemetry.Event.is_empty(), !Telemetry, "{}", Row.Code);
+			assert_eq!(
+				Row.Telemetry.Event.is_empty(),
+				!Telemetry,
+				"{}",
+				Row.Code
+			);
 
 			assert_eq!(Row.Telemetry.Tag, Row.Code);
 
@@ -784,7 +802,8 @@ mod Test {
 			assert!(!Row.Log.Tag.contains('.'));
 		}
 
-		let Mountain = Find("mountain.sky-emit.delivery-failed").expect("mountain row");
+		let Mountain =
+			Find("mountain.sky-emit.delivery-failed").expect("mountain row");
 
 		assert_eq!(Mountain.Log.Tag, "sky-emit");
 
@@ -792,7 +811,9 @@ mod Test {
 
 		assert!(Debug.Telemetry.Event.is_empty());
 
-		assert_eq!(Code::MountainSkyEmitDeliveryFailed.Log().Tag, Mountain.Log.Tag);
+		assert_eq!(
+			Code::MountainSkyEmitDeliveryFailed.Log().Tag,
+			Mountain.Log.Tag
+		);
 	}
 }
-

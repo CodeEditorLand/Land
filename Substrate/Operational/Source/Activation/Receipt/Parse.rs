@@ -10,9 +10,8 @@
 //! - Requires exactly nine colon-separated parts.
 
 /// Parse a receipt from its canonical text.
-pub fn Fn(Text:&str) -> Option<super::Struct> {
-
-	let Parts:Vec<&str> = Text.splitn(9, ':').collect();
+pub fn Fn(Text: &str) -> Option<super::Struct> {
+	let Parts: Vec<&str> = Text.splitn(9, ':').collect();
 
 	if Parts.len() != 9 {
 		return None;
@@ -22,9 +21,7 @@ pub fn Fn(Text:&str) -> Option<super::Struct> {
 
 	let Out = super::New::Fn(
 		super::super::Invocation::Parse::Fn(&Invocation_Text)?,
-
 		super::super::Outcome::Parse::Fn(Parts[7])?,
-
 		Parts[8],
 	);
 

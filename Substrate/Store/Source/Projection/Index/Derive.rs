@@ -1,16 +1,15 @@
 //! # LibraryStore::Projection::Index::Derive
 
 /// Derive indexes from the `Column` flags via `Column::Indexes`.
-pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-
-	let mut Out:Vec<Type> = crate::Projection::Column::Indexes::Fn(Store)?
+pub fn Fn(Store: &std::path::Path) -> Result<Vec<Type>, String> {
+	let mut Out: Vec<Type> = crate::Projection::Column::Indexes::Fn(Store)?
 		.into_iter()
 		.map(|Each| {
 			Type {
-				Columns:Each.Columns,
-				Name:Each.Name,
-				Table:Each.Table,
-				Unique:Each.Unique,
+				Columns: Each.Columns,
+				Name: Each.Name,
+				Table: Each.Table,
+				Unique: Each.Unique,
 			}
 		})
 		.collect();

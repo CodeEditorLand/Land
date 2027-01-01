@@ -2,9 +2,8 @@
 
 /// The pure proposal behind one store row.
 pub fn Fn(
-	Each:&Type,
+	Each: &Type,
 ) -> Result<Composite::Structure::Proposal::Proposal::Struct, String> {
-
 	let Parsed =
 		Composite::Structure::Proposal::Proposal::Parse::Fn(&Each.Text)?;
 
@@ -15,7 +14,6 @@ pub fn Fn(
 	{
 		return Err(format!(
 			"proposal row `{}` fields do not match its text",
-
 			Each.ID
 		));
 	}

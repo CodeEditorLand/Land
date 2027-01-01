@@ -10,9 +10,8 @@
 //! - Borrows; does not remove.
 
 impl<T> KernelGroup<T> {
-
 	/// The item at `Index`, or `None` when out of range.
-	pub fn At(&self, Index:usize) -> Option<&T> { self.Item.get(Index) }
+	pub fn At(&self, Index: usize) -> Option<&T> { self.Item.get(Index) }
 }
 
 use super::KernelGroup;

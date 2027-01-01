@@ -3,11 +3,10 @@
 /// Cfg flags from rails and subscriptions: one check-cfg per `Cfg` subscription
 /// and a `rustc-cfg` for every subscribed rail that is `On`.
 pub fn Fn(
-	Rails:&[crate::Flow::Rail::Type],
+	Rails: &[crate::Flow::Rail::Type],
 
-	Subscriptions:&[crate::Projection::Subscription::Type],
+	Subscriptions: &[crate::Projection::Subscription::Type],
 ) -> String {
-
 	let mut Declared = Compositional::Cfg::Cfg::CfgCfg::New();
 
 	let mut Provided = Compositional::Cfg::Cfg::CfgCfg::New();
@@ -22,7 +21,6 @@ pub fn Fn(
 		if Rails
 			.iter()
 			.any(|Each| Each.ID == Subscription.Rail && Each.State == "On")
-
 		{
 			Provided.Flag(&Subscription.Detail);
 		}

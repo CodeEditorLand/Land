@@ -4,11 +4,11 @@
 //!
 //! - Every declared Store family belongs to exactly one typed knowledge shard
 //!   derived from its declaration module (`Family!` records the module path
-//!   segment in `Tabular::Record::Descriptor::RecordDescriptor::Shard`), so the shard
-//!   membership has one source: `Foundation::Family::All::Fn`. The derived
-//!   knowledge tables (`Store::Derived::Kind::All`) form the `Derived` shard,
-//!   whose members are the derived kinds and whose digest covers their sealed
-//!   `Metadata/derived/<Kind>/digest` rows.
+//!   segment in `Tabular::Record::Descriptor::RecordDescriptor::Shard`), so the
+//!   shard membership has one source: `Foundation::Family::All::Fn`. The
+//!   derived knowledge tables (`Store::Derived::Kind::All`) form the `Derived`
+//!   shard, whose members are the derived kinds and whose digest covers their
+//!   sealed `Metadata/derived/<Kind>/digest` rows.
 //! - A shard is a partition of the knowledge tree, not a second table: its
 //!   families keep their own tables, schemas, keys and digests in
 //!   `Target/Knowledge.redb`.

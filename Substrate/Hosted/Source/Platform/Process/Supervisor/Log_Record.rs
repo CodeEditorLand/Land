@@ -27,7 +27,6 @@
 /// One standard stream of a supervised child.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Log_Stream {
-
 	/// Standard output.
 	Stdout,
 
@@ -36,7 +35,6 @@ pub enum Log_Stream {
 }
 
 impl Log_Stream {
-
 	/// Stable lowercase label for log prefixes and records.
 	pub fn Label(&self) -> &'static str {
 		match self {
@@ -50,45 +48,43 @@ impl Log_Stream {
 /// One correlated log line from a supervised child.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Log_Record {
-
 	/// Stable child identity.
-	pub Name:String,
+	pub Name: String,
 
 	/// Correlation key `<Name>#g<Generation>` for this child generation.
-	pub Correlation:String,
+	pub Correlation: String,
 
 	/// Direct child process ID that produced the line.
-	pub PID:u32,
+	pub PID: u32,
 
 	/// Monotonic spawn generation of this named child.
-	pub Generation:u32,
+	pub Generation: u32,
 
 	/// Stream the line arrived on.
-	pub Stream:Log_Stream,
+	pub Stream: Log_Stream,
 
 	/// Per-attempt monotonic sequence number, starting at 1.
-	pub Sequence:u64,
+	pub Sequence: u64,
 
 	/// Decoded line without the trailing line break.
-	pub Line:String,
+	pub Line: String,
 }
 
 /// Appends `Chunk` to `Pending` and returns every complete line.
 pub(crate) fn Push_Log_Chunk(
-	Pending:&mut Vec<u8>,
+	Pending: &mut Vec<u8>,
 
-	Chunk:&[u8],
+	Chunk: &[u8],
 
-	Limit:usize,
+	Limit: usize,
 ) -> Vec<String> {
-
 	let mut Lines = Vec::new();
 
 	Pending.extend_from_slice(Chunk);
 
 	loop {
 		if let Some(Position) = Pending.iter().position(|Byte| *Byte == b'\n') {
-			let mut Line:Vec<u8> = Pending.drain(..=Position).collect();
+			let mut Line: Vec<u8> = Pending.drain(..=Position).collect();
 
 			Line.pop();
 
@@ -98,7 +94,7 @@ pub(crate) fn Push_Log_Chunk(
 
 			Lines.push(String::from_utf8_lossy(&Line).into_owned());
 		} else if Limit > 0 && Pending.len() >= Limit {
-			let Line:Vec<u8> = Pending.drain(..).collect();
+			let Line: Vec<u8> = Pending.drain(..).collect();
 
 			Lines.push(String::from_utf8_lossy(&Line).into_owned());
 		} else {
@@ -110,13 +106,12 @@ pub(crate) fn Push_Log_Chunk(
 }
 
 /// Returns the final partial line at end of stream, if any.
-pub(crate) fn Flush_Log_Pending(Pending:&mut Vec<u8>) -> Option<String> {
-
+pub(crate) fn Flush_Log_Pending(Pending: &mut Vec<u8>) -> Option<String> {
 	if Pending.is_empty() {
 		return None;
 	}
 
-	let Line:Vec<u8> = Pending.drain(..).collect();
+	let Line: Vec<u8> = Pending.drain(..).collect();
 
 	Some(String::from_utf8_lossy(&Line).into_owned())
 }
@@ -131,7 +126,6 @@ mod Test {
 
 		assert_eq!(
 			Push_Log_Chunk(&mut Pending, b"first\r\nsec", 1024),
-
 			vec![String::from("first")]
 		);
 
@@ -139,7 +133,6 @@ mod Test {
 
 		assert_eq!(
 			Push_Log_Chunk(&mut Pending, b"ond\n\nlast", 1024),
-
 			vec![String::from("second"), String::new()]
 		);
 
@@ -158,7 +151,6 @@ mod Test {
 
 		assert_eq!(
 			Push_Log_Chunk(&mut Pending, b"abcdef", 4),
-
 			vec![String::from("abcd")]
 		);
 
@@ -166,7 +158,6 @@ mod Test {
 
 		assert_eq!(
 			Push_Log_Chunk(&mut Pending, b"gh\n", 4),
-
 			vec![String::from("efgh")]
 		);
 

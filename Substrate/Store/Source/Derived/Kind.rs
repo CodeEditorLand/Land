@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `DerivedKindEnum` MUST stay the closed set of derived Container subjects: `DecisionPolicy`,
-//!   `StateAuthority`, `CrossLanguage`, `MainThreadProtocol`,
+//! - `DerivedKindEnum` MUST stay the closed set of derived Container subjects:
+//!   `DecisionPolicy`, `StateAuthority`, `CrossLanguage`, `MainThreadProtocol`,
 //!   `ConfigurationModel`, `FeatureGraph`, `KnowledgeDCEPlan`,
 //!   `KnowledgeDCEState`, `ContributionGraphReport`, `ProvenanceLedger`,
 //!   `IdentifierVocabulary`, `ContributionRegistry`, `ImplementationState`,
@@ -24,7 +24,6 @@
 /// One derived-knowledge table.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum DerivedKindEnum {
-
 	/// RPC ownership and decision policy rows.
 	DecisionPolicy,
 
@@ -93,8 +92,8 @@ pub enum DerivedKindEnum {
 	/// facts and the typed surface policy by `Maintain.Codegen.Surface`.
 	Surface,
 
-	/// Canonical Container rows (`Carrier::Container<SurfaceKind>`): one per typed
-	/// VS Code surface member plus a measurement `Summary` row derived by
+	/// Canonical Container rows (`Carrier::Container<SurfaceKind>`): one per
+	/// typed VS Code surface member plus a measurement `Summary` row derived by
 	/// `DeriveTransport::Transport::Project::SurfaceDescriptor` and emitted by
 	/// `Maintain.Codegen.Transport`.
 	Container,
@@ -105,59 +104,65 @@ pub enum DerivedKindEnum {
 	Process,
 
 	/// Canonical self-solution certificate rows (descriptor/realized digests,
-	/// fixed-point equivalence/stability, parity/conformance/certificate counts,
-	/// coverage/fulfillment, absence counts, residual gaps, exactness and
-	/// verification-pending) derived by `Derivation::SelfSolution` and published
-	/// by Maintain.
+	/// fixed-point equivalence/stability, parity/conformance/certificate
+	/// counts, coverage/fulfillment, absence counts, residual gaps, exactness
+	/// and verification-pending) derived by `Derivation::SelfSolution` and
+	/// published by Maintain.
 	SelfSolutionCertificate,
 
-	/// Canonical alembic flow rows (`AlembicFlow = Container<AlembicFlowSubject>`):
-	/// one row per `Carrier::AlembicModel::Seed_Register()` flow keyed by `FlowID`
-	/// (touched artifacts, canonical restatement, generalized reusable
-	/// type/framework, typed reuse links, preservation witness, travel and
-	/// genetic-distance ratios, consolidations, deletions, owner, follow-ups and
-	/// canonical lifecycle state) projected and published by the Alembic register
-	/// projection (`Maintain.Codegen.Alembic`).
+	/// Canonical alembic flow rows (`AlembicFlow =
+	/// Container<AlembicFlowSubject>`): one row per
+	/// `Carrier::AlembicModel::Seed_Register()` flow keyed by `FlowID` (touched
+	/// artifacts, canonical restatement, generalized reusable type/framework,
+	/// typed reuse links, preservation witness, travel and genetic-distance
+	/// ratios, consolidations, deletions, owner, follow-ups and
+	/// canonical lifecycle state) projected and published by the Alembic
+	/// register projection (`Maintain.Codegen.Alembic`).
 	AlembicFlow,
 
 	/// Canonical alembic benchmark report rows
 	/// (`AlembicBenchmarkReport = Container<AlembicBenchmarkReportKind>`): the
-	/// travel/genetic-distance/reuse ratios, consolidations, deletions, complete
-	/// flag and `ContainerMeasure` inputs keyed by `ReportID`, projected and
-	/// published by the Alembic register projection (`Maintain.Codegen.Alembic`).
+	/// travel/genetic-distance/reuse ratios, consolidations, deletions,
+	/// complete flag and `ContainerMeasure` inputs keyed by `ReportID`,
+	/// projected and published by the Alembic register projection
+	/// (`Maintain.Codegen.Alembic`).
 	AlembicBenchmarkReport,
 
-	/// Canonical FunctionalityRegistry rows (`Functionality = Container<FunctionalityKind>`):
-	/// one row per registered functionality descriptor keyed by its ID and
-	/// projected by `Maintain.Functionality` from `Carrier::FunctionalityModel`.
+	/// Canonical FunctionalityRegistry rows (`Functionality =
+	/// Container<FunctionalityKind>`): one row per registered functionality
+	/// descriptor keyed by its ID and projected by `Maintain.Functionality`
+	/// from `Carrier::FunctionalityModel`.
 	FunctionalityRegistry,
 
-	/// Canonical Ontology TypeDescriptor rows (`TypeDescriptor = Container<TypeDescriptorKind>`):
-	/// one row per canonical type descriptor keyed by its `TypeID` (`NoticeID`),
-	/// projected by `Store::Derived::Ontology` and emitted by
-	/// `Maintain.Codegen.Transport`; `TypeRegistry` and `TypeGraph` are typed read
-	/// models derived from these rows, never parallel tables.
+	/// Canonical Ontology TypeDescriptor rows (`TypeDescriptor =
+	/// Container<TypeDescriptorKind>`): one row per canonical type descriptor
+	/// keyed by its `TypeID` (`NoticeID`), projected by
+	/// `Store::Derived::Ontology` and emitted by `Maintain.Codegen.Transport`;
+	/// `TypeRegistry` and `TypeGraph` are typed read models derived from these
+	/// rows, never parallel tables.
 	TypeDescriptor,
 
-	/// Canonical feature taxonomy rows (`FeatureArea = Container<FeatureAreaKind>`):
-	/// one row per upstream `FeatureArea` fact keyed by its `FeatureID` with the
-	/// registry capability, owner class, disabled reason and evidence, derived and
-	/// published by `Maintain.FeatureCoverage`.
+	/// Canonical feature taxonomy rows (`FeatureArea =
+	/// Container<FeatureAreaKind>`): one row per upstream `FeatureArea` fact
+	/// keyed by its `FeatureID` with the registry capability, owner class,
+	/// disabled reason and evidence, derived and published by
+	/// `Maintain.FeatureCoverage`.
 	FeatureArea,
 
-	/// Canonical feature coverage cells (`FeatureCoverage = Container<FeatureCoverageKind>`):
-	/// one row per `(FeatureID, profile)` keyed `Feature/<FeatureID>@<Profile>`
-	/// carrying the closed class (`Stock`/`NativeGlue`/`Disabled`/`Gap`), owner,
-	/// capability, reason, verification and evidence, derived and published by
+	/// Canonical feature coverage cells (`FeatureCoverage =
+	/// Container<FeatureCoverageKind>`): one row per `(FeatureID, profile)`
+	/// keyed `Feature/<FeatureID>@<Profile>` carrying the closed class
+	/// (`Stock`/`NativeGlue`/`Disabled`/`Gap`), owner, capability, reason,
+	/// verification and evidence, derived and published by
 	/// `Maintain.FeatureCoverage`.
 	FeatureCoverage,
 }
 
-/// Canonical Container subject alias: every variant is one derived Container Kind.
+/// Canonical Container subject alias: every variant is one derived Container
+/// Kind.
 pub type Subject = DerivedKindEnum;
 
 impl DerivedKindEnum {
-
 	/// The kind's stable table label.
 	pub fn Name(&self) -> &'static str {
 		match self {
@@ -177,7 +182,9 @@ impl DerivedKindEnum {
 
 			DerivedKindEnum::KnowledgeDCEState => "KnowledgeDCEState",
 
-			DerivedKindEnum::ContributionGraphReport => "ContributionGraphReport",
+			DerivedKindEnum::ContributionGraphReport => {
+				"ContributionGraphReport"
+			},
 
 			DerivedKindEnum::ProvenanceLedger => "ProvenanceLedger",
 
@@ -201,7 +208,9 @@ impl DerivedKindEnum {
 
 			DerivedKindEnum::Process => "Process",
 
-			DerivedKindEnum::SelfSolutionCertificate => "SelfSolutionCertificate",
+			DerivedKindEnum::SelfSolutionCertificate => {
+				"SelfSolutionCertificate"
+			},
 
 			DerivedKindEnum::AlembicFlow => "AlembicFlow",
 
@@ -337,58 +346,32 @@ impl DerivedKindEnum {
 
 /// Every derived kind, in stable table order.
 pub fn All() -> [DerivedKindEnum; 26] {
-
 	[
 		DerivedKindEnum::DecisionPolicy,
-
 		DerivedKindEnum::StateAuthority,
-
 		DerivedKindEnum::CrossLanguage,
-
 		DerivedKindEnum::MainThreadProtocol,
-
 		DerivedKindEnum::ConfigurationModel,
-
 		DerivedKindEnum::FeatureGraph,
-
 		DerivedKindEnum::KnowledgeDCEPlan,
-
 		DerivedKindEnum::KnowledgeDCEState,
-
 		DerivedKindEnum::ContributionGraphReport,
-
 		DerivedKindEnum::ProvenanceLedger,
-
 		DerivedKindEnum::IdentifierVocabulary,
-
 		DerivedKindEnum::ContributionRegistry,
-
 		DerivedKindEnum::ImplementationState,
-
 		DerivedKindEnum::ReactorConformanceCertificate,
-
 		DerivedKindEnum::GenerationRegistry,
-
 		DerivedKindEnum::Protocol,
-
 		DerivedKindEnum::Surface,
-
 		DerivedKindEnum::Container,
-
 		DerivedKindEnum::Process,
-
 		DerivedKindEnum::SelfSolutionCertificate,
-
 		DerivedKindEnum::AlembicFlow,
-
 		DerivedKindEnum::AlembicBenchmarkReport,
-
 		DerivedKindEnum::FunctionalityRegistry,
-
 		DerivedKindEnum::TypeDescriptor,
-
 		DerivedKindEnum::FeatureArea,
-
 		DerivedKindEnum::FeatureCoverage,
 	]
 }

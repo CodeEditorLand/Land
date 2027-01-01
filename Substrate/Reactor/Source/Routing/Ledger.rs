@@ -5,11 +5,11 @@
 //! - `record` MUST count every observation in the cumulative global counters,
 //!   even when the endpoint is not retained.
 //! - A new endpoint MUST be retained in arrival order when capacity allows; at
-//!   capacity it MUST evict the oldest retained endpoint and count one eviction;
-//!   at zero capacity it MUST retain nothing and count the observation as
-//!   evicted.
-//! - Per-endpoint statistics MUST count observations by result kind and keep the
-//!   highest fidelity ever observed while retained.
+//!   capacity it MUST evict the oldest retained endpoint and count one
+//!   eviction; at zero capacity it MUST retain nothing and count the
+//!   observation as evicted.
+//! - Per-endpoint statistics MUST count observations by result kind and keep
+//!   the highest fidelity ever observed while retained.
 //! - `report` MUST return cumulative counters plus retained per-surface
 //!   statistics sorted by endpoint name.
 //!
@@ -23,65 +23,60 @@ use std::sync::Mutex;
 use bbtree::unsync::BBTreeMap;
 
 use super::{EndpointStats, Observation, ObservationReport, ResultKind};
-
 use crate::Ring;
 
 /// Mutable state protected by the ledger mutex.
 struct State {
-
 	/// Retained endpoint names oldest first.
-	order:Ring<String>,
+	order: Ring<String>,
 
 	/// Per-endpoint counters for retained names.
-	entries:BBTreeMap<String, EndpointStats>,
+	entries: BBTreeMap<String, EndpointStats>,
 
 	/// Cumulative observations.
-	total:u64,
+	total: u64,
 
 	/// Cumulative normally delivered observations.
-	delivered:u64,
+	delivered: u64,
 
 	/// Cumulative degraded observations.
-	degraded:u64,
+	degraded: u64,
 
 	/// Cumulative failed observations.
-	failed:u64,
+	failed: u64,
 
 	/// Cumulative gap observations.
-	gaps:u64,
+	gaps: u64,
 
 	/// Cumulative evictions from the retained window.
-	evicted:u64,
+	evicted: u64,
 }
 
 /// A bounded observation ledger keyed by endpoint name.
 pub struct Ledger {
-
 	/// Guarded bounded state.
-	inner:Mutex<State>,
+	inner: Mutex<State>,
 }
 
 impl std::fmt::Debug for Ledger {
-
-	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		formatter.debug_struct("Ledger").finish_non_exhaustive()
 	}
 }
 
 impl Ledger {
-
 	/// Build a ledger retaining at most `capacity` distinct endpoints.
-	pub fn new(capacity:usize) -> Self {
+	pub fn new(capacity: usize) -> Self {
 		Self {
-			inner:Mutex::new(State {
-				order:Ring::new(capacity),
-				entries:BBTreeMap::new(),
-				total:0,
-				delivered:0,
-				degraded:0,
-				failed:0,
-				gaps:0,
-				evicted:0,
+			inner: Mutex::new(State {
+				order: Ring::new(capacity),
+				entries: BBTreeMap::new(),
+				total: 0,
+				delivered: 0,
+				degraded: 0,
+				failed: 0,
+				gaps: 0,
+				evicted: 0,
 			}),
 		}
 	}
@@ -108,7 +103,7 @@ impl Ledger {
 	pub fn evicted(&self) -> u64 { self.lock().evicted }
 
 	/// Record one observation.
-	pub fn record(&self, observation:&Observation) {
+	pub fn record(&self, observation: &Observation) {
 		let mut state = self.lock();
 
 		state.total = state.total.saturating_add(1);
@@ -141,7 +136,6 @@ impl Ledger {
 			if state.order.len() >= state.order.capacity() {
 				if let Some(evicted) =
 					state.order.push(observation.endpoint.clone())
-
 				{
 					state.entries.remove(&evicted);
 
@@ -188,24 +182,24 @@ impl Ledger {
 		let state = self.lock();
 
 		// BBTreeMap iterates in key order, so the report is sorted by endpoint.
-		let endpoints:Vec<(String, EndpointStats)> = state
+		let endpoints: Vec<(String, EndpointStats)> = state
 			.entries
 			.iter()
 			.map(|(name, stats)| (name.clone(), stats.clone()))
 			.collect();
 
 		ObservationReport {
-			total:state.total,
+			total: state.total,
 
-			delivered:state.delivered,
+			delivered: state.delivered,
 
-			degraded:state.degraded,
+			degraded: state.degraded,
 
-			failed:state.failed,
+			failed: state.failed,
 
-			gaps:state.gaps,
+			gaps: state.gaps,
 
-			evicted:state.evicted,
+			evicted: state.evicted,
 
 			endpoints,
 		}
@@ -215,7 +209,6 @@ impl Ledger {
 #[cfg(test)]
 mod Tests {
 	use super::*;
-
 	use crate::Routing::{Fidelity, Route};
 
 	#[test]
@@ -235,13 +228,9 @@ mod Tests {
 
 		Ledger.record(&Observation::new(
 			"endpoint:poisoned",
-
 			Route::Native,
-
 			"native:poisoned",
-
 			Fidelity::Exact,
-
 			ResultKind::Delivered,
 		));
 
@@ -249,16 +238,13 @@ mod Tests {
 
 		assert_eq!(Ledger.len(), 1);
 
-		// Outcome additivity and highest-fidelity ownership per retained endpoint.
+		// Outcome additivity and highest-fidelity ownership per retained
+		// endpoint.
 		Ledger.record(&Observation::new(
 			"endpoint:poisoned",
-
 			Route::Delegate,
-
 			"delegate:poisoned",
-
 			Fidelity::Degraded,
-
 			ResultKind::Gap,
 		));
 
@@ -270,7 +256,10 @@ mod Tests {
 
 		assert_eq!(Report.gaps, 1);
 
-		assert_eq!(Report.delivered + Report.degraded + Report.failed + Report.gaps, Report.total);
+		assert_eq!(
+			Report.delivered + Report.degraded + Report.failed + Report.gaps,
+			Report.total
+		);
 
 		assert_eq!(Report.endpoints[0].0, "endpoint:poisoned");
 
@@ -280,9 +269,21 @@ mod Tests {
 		// counters keep counting evicted observations, and report stays sorted.
 		let Bounded = Ledger::new(1);
 
-		Bounded.record(&Observation::new("b", Route::Native, "native", Fidelity::Exact, ResultKind::Delivered));
+		Bounded.record(&Observation::new(
+			"b",
+			Route::Native,
+			"native",
+			Fidelity::Exact,
+			ResultKind::Delivered,
+		));
 
-		Bounded.record(&Observation::new("a", Route::Native, "native", Fidelity::Exact, ResultKind::Failed));
+		Bounded.record(&Observation::new(
+			"a",
+			Route::Native,
+			"native",
+			Fidelity::Exact,
+			ResultKind::Failed,
+		));
 
 		let Bounded_Report = Bounded.report();
 
@@ -297,4 +298,3 @@ mod Tests {
 		assert_eq!(Bounded_Report.endpoints[0].0, "a");
 	}
 }
-

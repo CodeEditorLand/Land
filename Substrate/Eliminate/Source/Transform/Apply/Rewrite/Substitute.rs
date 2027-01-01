@@ -2,23 +2,22 @@
 
 /// Substitute the first read of `Target` in `Stmts` with `Replacement`.
 pub(super) fn Fn(
-	Stmts:&mut [Stmt],
+	Stmts: &mut [Stmt],
 
-	Target:&str,
+	Target: &str,
 
-	Replacement:&Expr,
+	Replacement: &Expr,
 
-	Type:Option<&syn::Type>,
+	Type: Option<&syn::Type>,
 ) -> bool {
-
 	let mut Visitor = Substitutor::RewriteSubstitutor {
-		InBorrowPosition:false,
+		InBorrowPosition: false,
 
-		InOperandPosition:false,
+		InOperandPosition: false,
 
 		Replacement,
 
-		Substituted:false,
+		Substituted: false,
 
 		Target,
 

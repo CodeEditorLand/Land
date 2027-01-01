@@ -86,7 +86,6 @@ Family! {
 /// The placements the build declares, from the inline build-script copies they
 /// replace.
 fn Defaults_Decl() -> Vec<Type> {
-
 	// No placements: the node server renders the vanilla
 	// `out/vs/code/browser/workbench/workbench.html` that `Rest` carries from
 	// the pinned editor tree. Sky's Node shell used to overwrite that template

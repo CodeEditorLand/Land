@@ -4,11 +4,10 @@
 /// concept gets one derived from its descriptor (`ID`/`Title`/`Family` = the
 /// family name, `Source` = `land`, `Definition` = the family message,
 /// `Status` = `Adopted`), sealed with `Digest_For`. Existing concepts win.
-pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
+pub fn Fn(Store: &std::path::Path) -> Result<Vec<Type>, String> {
+	let mut Out: Vec<Type> = Read(Store)?;
 
-	let mut Out:Vec<Type> = Read(Store)?;
-
-	let Covered:Vec<String> =
+	let Covered: Vec<String> =
 		Out.iter().map(|Each| Each.Family.clone()).collect();
 
 	for Each in crate::Foundation::Family::All::Fn() {
@@ -23,19 +22,19 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		}
 
 		let mut Row = Type {
-			Definition:Each.Message(),
+			Definition: Each.Message(),
 
-			Digest:String::new(),
+			Digest: String::new(),
 
-			Family:Name.clone(),
+			Family: Name.clone(),
 
-			ID:Name,
+			ID: Name,
 
-			Source:String::from("land"),
+			Source: String::from("land"),
 
-			Status:String::from("Adopted"),
+			Status: String::from("Adopted"),
 
-			Title:Each.Title(),
+			Title: Each.Title(),
 		};
 
 		Row.Digest = Digest_For::Fn(&Row);

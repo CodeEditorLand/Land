@@ -4,4 +4,4 @@
 ///
 /// Pass as `unwrap_or_else(Hosted::Poison::Recover::Fn)` on a `Mutex::lock`,
 /// `RwLock::read` or `RwLock::write` result.
-pub fn Fn<T>(Poisoned:std::sync::PoisonError<T>) -> T { Poisoned.into_inner() }
+pub fn Fn<T>(Poisoned: std::sync::PoisonError<T>) -> T { Poisoned.into_inner() }

@@ -17,37 +17,35 @@
 //! - A const row; it holds no resolved budget until `Policy::Resolve`.
 
 use super::{Action, Idempotency, Jitter, OperationClass, Retryability};
-
 use crate::Backoff::Policy::OperationClass as Backoff_Class;
 
 /// One authored recovery policy for an operation class.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Policy_Row {
-
 	/// Operation family that owns this policy.
-	pub Class:OperationClass,
+	pub Class: OperationClass,
 
 	/// Recovery action for a failure.
-	pub Action:Action,
+	pub Action: Action,
 
 	/// Recovery action when retry is unavailable or exhausted.
-	pub Exhausted:Action,
+	pub Exhausted: Action,
 
 	/// Whether this class permits automatic retries at all.
-	pub Retryability:Retryability,
+	pub Retryability: Retryability,
 
 	/// Whether replaying a failed operation can duplicate its effect.
-	pub Idempotency:Idempotency,
+	pub Idempotency: Idempotency,
 
 	/// Shared backoff operation class whose ceilings bound this policy.
-	pub Backoff_Class:Backoff_Class,
+	pub Backoff_Class: Backoff_Class,
 
 	/// Jitter applied to the bounded backoff delay.
-	pub Jitter:Jitter,
+	pub Jitter: Jitter,
 
 	/// Stable taxonomy code reported with the decision.
-	pub Diagnostic_Code:&'static str,
+	pub Diagnostic_Code: &'static str,
 
 	/// Documented fallback route; empty when the class has none.
-	pub Fallback_Route:&'static str,
+	pub Fallback_Route: &'static str,
 }

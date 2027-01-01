@@ -1,22 +1,23 @@
 //! # Lexical::Test::Folder::Support::Parse
 
-pub fn Fn(Source:&str) -> Block_Module::DeclareBlock {
-
+pub fn Fn(Source: &str) -> Block_Module::DeclareBlock {
 	Block_Module::Fn::Fn(&Pieces(Source)).expect("block parses")
 }
 
 use proc_macro2::{Span, TokenStream};
-
 use Lexical::{
 	Declare::{
 		Block as Block_Module,
-		Block::{Body::BlockBodyEnumType as Body, Declaration::BlockDeclaration as Declaration},
+		Block::{
+			Body::BlockBodyEnumType as Body,
+			Declaration::BlockDeclaration as Declaration,
+		},
 		Folder::{
 			Argument,
 			Composition,
+			DeclareFolder as Folder,
 			Hole,
 			Strip_Paren,
-			DeclareFolder as Folder,
 			Substitute,
 		},
 		Index::DeclareIndex as Index,

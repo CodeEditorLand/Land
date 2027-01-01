@@ -1,7 +1,6 @@
 //! # Constructive::Test::CfgGate::Support::Relative: Relative path from the Land root, using `/` separators for stable checks.
 
-pub fn Fn(Root:&Path, Path:&Path) -> String {
-
+pub fn Fn(Root: &Path, Path: &Path) -> String {
 	Path.strip_prefix(Root).unwrap_or(Path).to_string_lossy().replace('\\', "/")
 }
 

@@ -24,28 +24,18 @@
 // Closed placeholder state family.
 crate::Define_Closed_Module!(
 	PlaceholderState,
-
 	Default = Reserved,
-
 	Reserved,
-
 	Planned,
-
 	Missing,
-
 	Stub,
-
 	Unresolved,
-
 	Deferred,
-
 	FallbackOnly,
-
 	Resolved
 );
 
 impl PlaceholderState::Enum {
-
 	/// Whether the hole is resolved.
 	pub const fn Is_Resolved(self) -> bool { matches!(self, Self::Resolved) }
 
@@ -54,7 +44,6 @@ impl PlaceholderState::Enum {
 	pub const fn Is_Unresolved(self) -> bool {
 		matches!(
 			self,
-
 			Self::Missing
 				| Self::Stub
 				| Self::Unresolved

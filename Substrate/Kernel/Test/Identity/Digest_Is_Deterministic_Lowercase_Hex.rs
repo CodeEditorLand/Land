@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let A = Identity::DigestOf::Fn("hello");
 
 	assert_eq!(A, Identity::DigestOf::Fn("hello"));

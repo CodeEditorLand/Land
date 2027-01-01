@@ -4,9 +4,8 @@
 /// `Element/*/Configuration/Source` (legacy `Element/*/Source` while Elements
 /// migrate), `Substrate/*/Source`, each `Configuration/Build.rs` or legacy
 /// `Build.rs`, and `package.json`.
-pub(super) fn Fn(Root:&std::path::Path) -> Vec<std::path::PathBuf> {
-
-	let mut Source:Vec<std::path::PathBuf> = Vec::new();
+pub(super) fn Fn(Root: &std::path::Path) -> Vec<std::path::PathBuf> {
+	let mut Source: Vec<std::path::PathBuf> = Vec::new();
 
 	for Dir in ["Element", "Substrate"] {
 		let Base = Root.join(Dir);
@@ -27,7 +26,6 @@ pub(super) fn Fn(Root:&std::path::Path) -> Vec<std::path::PathBuf> {
 					} else {
 						At.join("Source")
 					}),
-
 					&mut Source,
 				);
 

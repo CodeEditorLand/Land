@@ -5,27 +5,26 @@
 //! - `Fn` provides the `Row` fixture.
 
 pub fn Fn(
-	ID:&str,
+	ID: &str,
 
-	From:&str,
+	From: &str,
 
-	To:&str,
+	To: &str,
 
-	Kind:&str,
+	Kind: &str,
 
-	Order:u32,
+	Order: u32,
 ) -> Connection::Type {
-
 	Connection::Type {
-		From:From.to_string(),
+		From: From.to_string(),
 
-		ID:ID.to_string(),
+		ID: ID.to_string(),
 
-		Kind:Kind.to_string(),
+		Kind: Kind.to_string(),
 
 		Order,
 
-		To:To.to_string(),
+		To: To.to_string(),
 	}
 }
 

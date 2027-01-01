@@ -2,15 +2,16 @@
 
 /// Build the OXC type for one model type tail.
 pub(in crate::TypeScript::Machine) fn Fn<'a>(
-	Type:&Model::Type::TypeScriptModelEnum,
+	Type: &Model::Type::TypeScriptModelEnum,
 
-	Allocator:&'a Allocator,
+	Allocator: &'a Allocator,
 ) -> Result<TSType<'a>, String> {
-
 	let Builder = AstBuilder::new(Allocator);
 
 	match Type {
-		Model::Type::TypeScriptModelEnum::Named(Text) => Parse_Type(Text, Allocator),
+		Model::Type::TypeScriptModelEnum::Named(Text) => {
+			Parse_Type(Text, Allocator)
+		},
 
 		Model::Type::TypeScriptModelEnum::ReadonlyArray(Inner) => {
 			let Inner = Fn(Inner, Allocator)?;
@@ -19,17 +20,14 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 
 			Ok(TSType::new_ts_type_operator_type(
 				SPAN,
-
 				TSTypeOperatorOperator::Readonly,
-
 				Array,
-
 				&Builder,
 			))
 		},
 
 		Model::Type::TypeScriptModelEnum::Generic(Name, Arguments) => {
-			let mut Params:oxc_allocator::Vec<'a, TSType<'a>> =
+			let mut Params: oxc_allocator::Vec<'a, TSType<'a>> =
 				oxc_allocator::Vec::new_in(&Builder);
 
 			for Each in Arguments {
@@ -41,17 +39,12 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 
 			Ok(TSType::new_ts_type_reference(
 				SPAN,
-
 				TSTypeName::new_identifier_reference(
 					SPAN,
-
 					Allocator.alloc_str(Name),
-
 					&Builder,
 				),
-
 				Some(Instantiation),
-
 				&Builder,
 			))
 		},
@@ -63,7 +56,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 		},
 
 		Model::Type::TypeScriptModelEnum::Tuple(Items) => {
-			let mut Elements:oxc_allocator::Vec<'a, TSTupleElement<'a>> =
+			let mut Elements: oxc_allocator::Vec<'a, TSTupleElement<'a>> =
 				oxc_allocator::Vec::new_in(&Builder);
 
 			for Each in Items {
@@ -74,7 +67,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 		},
 
 		Model::Type::TypeScriptModelEnum::Union(Items) => {
-			let mut Types:oxc_allocator::Vec<'a, TSType<'a>> =
+			let mut Types: oxc_allocator::Vec<'a, TSType<'a>> =
 				oxc_allocator::Vec::new_in(&Builder);
 
 			for Each in Items {
@@ -87,11 +80,8 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 		Model::Type::TypeScriptModelEnum::Literal(Text) => {
 			let Literal = TSLiteral::new_string_literal(
 				SPAN,
-
 				Allocator.alloc_str(Text),
-
 				None,
-
 				&Builder,
 			);
 
@@ -103,7 +93,6 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -129,9 +118,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{Machine::Build::Parse_Type::Fn as Parse_Type, Model};

@@ -27,64 +27,62 @@ use super::{Action, Failure_Class, Policy};
 /// One pure recovery decision.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Decision {
-
 	/// Recovery action to take.
-	pub Action:Action,
+	pub Action: Action,
 
 	/// Bounded jittered delay before the next attempt, when `Action` is
 	/// `Retry`.
-	pub Delay:Option<Duration>,
+	pub Delay: Option<Duration>,
 
 	/// Stable taxonomy code to report for this decision.
-	pub Diagnostic_Code:&'static str,
+	pub Diagnostic_Code: &'static str,
 
 	/// Attempts already spent when the decision was made.
-	pub Attempts_Used:u32,
+	pub Attempts_Used: u32,
 
 	/// Whether another attempt is available.
-	pub Retry_Available:bool,
+	pub Retry_Available: bool,
 }
 
 /// Decide the recovery action for one failed attempt.
 pub fn Decide(
-	Policy:&Policy,
+	Policy: &Policy,
 
-	Failure:Failure_Class,
+	Failure: Failure_Class,
 
-	Attempts_Used:u32,
+	Attempts_Used: u32,
 
-	Remaining:Duration,
+	Remaining: Duration,
 
-	Seed:u64,
+	Seed: u64,
 ) -> Decision {
-
 	let Code = Failure.Diagnostic_Code().unwrap_or(Policy.Diagnostic_Code);
 
 	if Failure == Failure_Class::Cancelled {
 		return Decision {
-			Action:Action::Refuse,
+			Action: Action::Refuse,
 
-			Delay:None,
+			Delay: None,
 
-			Diagnostic_Code:Code,
+			Diagnostic_Code: Code,
 
 			Attempts_Used,
 
-			Retry_Available:false,
+			Retry_Available: false,
 		};
 	}
 
 	if Policy.Action != Action::Retry {
 		return Decision {
-			Action:Policy.Action,
+			Action: Policy.Action,
 
-			Delay:None,
+			Delay: None,
 
-			Diagnostic_Code:Code,
+			Diagnostic_Code: Code,
 
 			Attempts_Used,
 
-			Retry_Available:false,
+			Retry_Available: false,
 		};
 	}
 
@@ -93,28 +91,28 @@ pub fn Decide(
 
 		if Delay < Remaining {
 			return Decision {
-				Action:Action::Retry,
+				Action: Action::Retry,
 
-				Delay:Some(Delay),
+				Delay: Some(Delay),
 
-				Diagnostic_Code:Code,
+				Diagnostic_Code: Code,
 
 				Attempts_Used,
 
-				Retry_Available:true,
+				Retry_Available: true,
 			};
 		}
 	}
 
 	Decision {
-		Action:Policy.Exhausted,
+		Action: Policy.Exhausted,
 
-		Delay:None,
+		Delay: None,
 
-		Diagnostic_Code:Code,
+		Diagnostic_Code: Code,
 
 		Attempts_Used,
 
-		Retry_Available:false,
+		Retry_Available: false,
 	}
 }

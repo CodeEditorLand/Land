@@ -6,8 +6,7 @@
 /// # Errors
 ///
 /// Returns `Fault::Serialize` when the serializer refuses the value.
-pub fn Fn<T:Serialize>(Value:&T) -> Result<String, Fault> {
-
+pub fn Fn<T: Serialize>(Value: &T) -> Result<String, Fault> {
 	let JSON = JSON::Fn(Value)?;
 
 	let mut Out = String::with_capacity(JSON.len());

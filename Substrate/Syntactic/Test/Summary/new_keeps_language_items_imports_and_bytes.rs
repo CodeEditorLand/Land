@@ -2,10 +2,8 @@
 
 #[test]
 fn Fn() {
-
 	let Items = vec![
 		Summary::Item::New(String::from("struct"), String::from("Beta")),
-
 		Summary::Item::New(String::from("fn"), String::from("Epsilon")),
 	];
 

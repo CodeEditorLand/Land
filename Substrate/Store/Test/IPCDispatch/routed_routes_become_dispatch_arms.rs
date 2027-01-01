@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let Routes = LibraryStore::Contract::Route::Defaults();
 
 	let Capabilities = LibraryStore::Contract::Capability::Defaults();
@@ -39,11 +38,11 @@ fn Fn() {
 	let mut Stub = Routes.clone();
 
 	Stub.push(LibraryStore::Contract::Route::Type {
-		Capability:String::new(),
-		Command:String::from("x.stub"),
-		Handler:String::from("StubHandler"),
-		Owner:String::from("Mountain"),
-		State:String::from("Stub"),
+		Capability: String::new(),
+		Command: String::from("x.stub"),
+		Handler: String::from("StubHandler"),
+		Owner: String::from("Mountain"),
+		State: String::from("Stub"),
 	});
 
 	assert!(
@@ -55,7 +54,6 @@ fn Fn() {
 	// Deterministic: same rows, same bytes.
 	assert_eq!(
 		Text,
-
 		Emit::Route_Dispatch::Fn(&Routes, &Capabilities).expect("emits again")
 	);
 }

@@ -2,15 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Fn() -> &'static Mutex<Capture::Ring::CaptureRing>` MUST return the shared
-//!   ring lock, initialised with capacity 256.
+//! - `Fn() -> &'static Mutex<Capture::Ring::CaptureRing>` MUST return the
+//!   shared ring lock, initialised with capacity 256.
 //!
 //! ## Limits
 //!
 //! - Lazily initialised once per process.
 
 pub(crate) fn Fn() -> &'static Mutex<Ring::CaptureRing> {
-
 	super::Static.get_or_init(|| Mutex::new(Ring::New::Fn(256)))
 }
 

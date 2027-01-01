@@ -26,15 +26,15 @@ mod Grouped_Leading {
 
 		type Event = u32;
 
-		fn handle(&mut self, command:u32, out:&mut Outbox<u32>) {
+		fn handle(&mut self, command: u32, out: &mut Outbox<u32>) {
 			out.push(command);
 		}
 	}
 
 	#[tokio::test]
 	async fn Spawns_With_Leading_Colon_Import() {
-		let (handle, task):(ReactorHandle<u32>, _) =
-			spawn(Echo, 8, |event:u32| {
+		let (handle, task): (ReactorHandle<u32>, _) =
+			spawn(Echo, 8, |event: u32| {
 				assert_eq!(event, 7);
 			});
 
@@ -56,15 +56,15 @@ mod Split {
 
 		type Event = u32;
 
-		fn handle(&mut self, command:u32, out:&mut Outbox<u32>) {
+		fn handle(&mut self, command: u32, out: &mut Outbox<u32>) {
 			out.push(command);
 		}
 	}
 
 	#[tokio::test]
 	async fn Spawns_With_Split_Imports() {
-		let (handle, task):(ReactorHandle<u32>, _) =
-			spawn(Echo, 8, |_event:u32| {});
+		let (handle, task): (ReactorHandle<u32>, _) =
+			spawn(Echo, 8, |_event: u32| {});
 
 		handle.try_send(9).unwrap();
 

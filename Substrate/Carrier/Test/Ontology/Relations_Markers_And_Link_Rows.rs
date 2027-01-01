@@ -19,6 +19,7 @@ use Carrier::{
 	IsA,
 	Issues,
 	Link,
+	Ontology::Validation::Validate_Relation_Row,
 	PartOf,
 	Relation,
 	RelationKind,
@@ -29,15 +30,15 @@ use Carrier::{
 	TypeRelationRow,
 };
 
-use Carrier::Ontology::Validation::Validate_Relation_Row;
-
 #[test]
 fn Validate_Relation_Markers_And_Link_Rows() {
-
 	let mut Labels = BTreeSet::new();
 
 	for Relation in TypeRelation::Enum::ALL {
-		assert_eq!(TypeRelation::Enum::From_Str(Relation.As_Str()), Some(*Relation));
+		assert_eq!(
+			TypeRelation::Enum::From_Str(Relation.As_Str()),
+			Some(*Relation)
+		);
 
 		assert!(Labels.insert(Relation.As_Str()));
 
@@ -50,21 +51,45 @@ fn Validate_Relation_Markers_And_Link_Rows() {
 
 	assert_eq!(TypeRelation::Enum::From_Str("Unknown"), None);
 
-	assert_eq!(TypeRelation::Inverse(TypeRelation::Enum::Contains), Some(TypeRelation::Enum::PartOf));
+	assert_eq!(
+		TypeRelation::Inverse(TypeRelation::Enum::Contains),
+		Some(TypeRelation::Enum::PartOf)
+	);
 
-	assert_eq!(TypeRelation::Inverse(TypeRelation::Enum::PartOf), Some(TypeRelation::Enum::Contains));
+	assert_eq!(
+		TypeRelation::Inverse(TypeRelation::Enum::PartOf),
+		Some(TypeRelation::Enum::Contains)
+	);
 
-	assert_eq!(TypeRelation::Inverse(TypeRelation::Enum::Issues), Some(TypeRelation::Enum::Describes));
+	assert_eq!(
+		TypeRelation::Inverse(TypeRelation::Enum::Issues),
+		Some(TypeRelation::Enum::Describes)
+	);
 
-	assert_eq!(TypeRelation::Inverse(TypeRelation::Enum::Describes), Some(TypeRelation::Enum::Issues));
+	assert_eq!(
+		TypeRelation::Inverse(TypeRelation::Enum::Describes),
+		Some(TypeRelation::Enum::Issues)
+	);
 
-	assert_eq!(TypeRelation::Inverse(TypeRelation::Enum::References), Some(TypeRelation::Enum::RefersTo));
+	assert_eq!(
+		TypeRelation::Inverse(TypeRelation::Enum::References),
+		Some(TypeRelation::Enum::RefersTo)
+	);
 
-	assert_eq!(TypeRelation::Inverse(TypeRelation::Enum::RefersTo), Some(TypeRelation::Enum::References));
+	assert_eq!(
+		TypeRelation::Inverse(TypeRelation::Enum::RefersTo),
+		Some(TypeRelation::Enum::References)
+	);
 
-	assert_eq!(TypeRelation::Inverse(TypeRelation::Enum::Generates), Some(TypeRelation::Enum::DerivedFrom));
+	assert_eq!(
+		TypeRelation::Inverse(TypeRelation::Enum::Generates),
+		Some(TypeRelation::Enum::DerivedFrom)
+	);
 
-	assert_eq!(TypeRelation::Inverse(TypeRelation::Enum::DerivedFrom), Some(TypeRelation::Enum::Generates));
+	assert_eq!(
+		TypeRelation::Inverse(TypeRelation::Enum::DerivedFrom),
+		Some(TypeRelation::Enum::Generates)
+	);
 
 	assert_eq!(TypeRelation::Inverse(TypeRelation::Enum::Owns), None);
 
@@ -82,11 +107,8 @@ fn Validate_Relation_Markers_And_Link_Rows() {
 
 	let Row = TypeRelationRow::Struct::New(
 		String::from("Type:Container"),
-
 		String::from("Type:Notice"),
-
 		TypeRelation::Enum::Contains,
-
 		String::from("contains"),
 	);
 
@@ -100,33 +122,29 @@ fn Validate_Relation_Markers_And_Link_Rows() {
 
 	assert!(Row.Validate().is_ok());
 
-	assert!(Validate_Relation_Row(&TypeRelationRow::Struct::New(
-		String::new(),
+	assert!(
+		Validate_Relation_Row(&TypeRelationRow::Struct::New(
+			String::new(),
+			String::from("Type:Notice"),
+			TypeRelation::Enum::Contains,
+			String::from("empty-source"),
+		))
+		.is_err()
+	);
 
-		String::from("Type:Notice"),
-
-		TypeRelation::Enum::Contains,
-
-		String::from("empty-source"),
-	))
-	.is_err());
-
-	assert!(Validate_Relation_Row(&TypeRelationRow::Struct::New(
-		String::from("Type:Container"),
-
-		String::new(),
-
-		TypeRelation::Enum::Contains,
-
-		String::from("empty-target"),
-	))
-	.is_err());
+	assert!(
+		Validate_Relation_Row(&TypeRelationRow::Struct::New(
+			String::from("Type:Container"),
+			String::new(),
+			TypeRelation::Enum::Contains,
+			String::from("empty-target"),
+		))
+		.is_err()
+	);
 
 	let Is_A = Link::<IsA>::New(
 		String::from("Type:Container"),
-
 		String::from("Type:Structure"),
-
 		String::from("is-a"),
 	);
 
@@ -140,7 +158,10 @@ fn Validate_Relation_Markers_And_Link_Rows() {
 
 	assert_eq!(<Issues as Relation>::Relation, TypeRelation::Enum::Issues);
 
-	assert_eq!(<Describes as Relation>::Relation, TypeRelation::Enum::Describes);
+	assert_eq!(
+		<Describes as Relation>::Relation,
+		TypeRelation::Enum::Describes
+	);
 
 	assert!(Is_A.Validate().is_ok());
 

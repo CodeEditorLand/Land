@@ -2,8 +2,7 @@
 
 /// Whether the block yields unit: empty or its last statement is a
 /// semicolon-terminated expression or a unit-like expression.
-pub(in super::super::super) fn Fn(Block:&syn::Block) -> bool {
-
+pub(in super::super::super) fn Fn(Block: &syn::Block) -> bool {
 	match Block.stmts.last() {
 		None => true,
 

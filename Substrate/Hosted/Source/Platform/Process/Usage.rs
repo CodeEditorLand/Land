@@ -44,19 +44,17 @@
 /// Process or aggregate child usage snapshot.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Usage {
-
 	/// Cumulative user plus kernel CPU time in whole milliseconds, when the
 	/// platform exposes it.
-	pub CPU_Millis:Option<u64>,
+	pub CPU_Millis: Option<u64>,
 
 	/// Peak resident working set in bytes since process start, when the
 	/// platform exposes it.
-	pub Peak_Memory_Bytes:Option<u64>,
+	pub Peak_Memory_Bytes: Option<u64>,
 }
 
 /// Read one own-process usage snapshot.
 pub fn Read() -> Usage {
-
 	#[cfg(windows)]
 	{
 		Windows_Read()
@@ -80,7 +78,6 @@ pub fn Read() -> Usage {
 /// job handle, so both fields are `None` there; `Read_Job` and `Wait_Child`
 /// read a specific job instead.
 pub fn Read_Children() -> Usage {
-
 	#[cfg(all(unix, not(target_family = "wasm")))]
 	{
 		Unix_Read_Which(libc::RUSAGE_CHILDREN)
@@ -96,8 +93,7 @@ pub fn Read_Children() -> Usage {
 ///
 /// Returns `None` fields when the job handle is zero or the query fails.
 #[cfg(windows)]
-pub(crate) fn Read_Job(Job:usize) -> Usage {
-
+pub(crate) fn Read_Job(Job: usize) -> Usage {
 	if Job == 0 {
 		return Usage::default();
 	}
@@ -113,13 +109,9 @@ pub(crate) fn Read_Job(Job:usize) -> Usage {
 	let Accounting_Read = unsafe {
 		QueryInformationJobObject(
 			Handle,
-
 			JOB_OBJECT_BASIC_ACCOUNTING_INFORMATION_CLASS,
-
 			(&mut Accounting as *mut Job_Basic_Accounting_Information).cast(),
-
 			std::mem::size_of::<Job_Basic_Accounting_Information>() as u32,
-
 			&mut Returned,
 		)
 	};
@@ -139,14 +131,10 @@ pub(crate) fn Read_Job(Job:usize) -> Usage {
 	let Extended_Read = unsafe {
 		QueryInformationJobObject(
 			Handle,
-
 			super::JOB_OBJECT_EXTENDED_LIMIT_INFORMATION_CLASS,
-
 			(&mut Extended as *mut super::Job_Extended_Limit_Information)
 				.cast(),
-
 			std::mem::size_of::<super::Job_Extended_Limit_Information>() as u32,
-
 			&mut Returned,
 		)
 	};
@@ -159,16 +147,15 @@ pub(crate) fn Read_Job(Job:usize) -> Usage {
 
 /// Subtract two usage snapshots: saturating CPU delta and the later high-water
 /// peak.
-pub fn Subtract(Before:Usage, After:Usage) -> Usage {
-
+pub fn Subtract(Before: Usage, After: Usage) -> Usage {
 	Usage {
-		CPU_Millis:match (Before.CPU_Millis, After.CPU_Millis) {
+		CPU_Millis: match (Before.CPU_Millis, After.CPU_Millis) {
 			(Some(First), Some(Last)) => Some(Last.saturating_sub(First)),
 
 			_ => None,
 		},
 
-		Peak_Memory_Bytes:After.Peak_Memory_Bytes,
+		Peak_Memory_Bytes: After.Peak_Memory_Bytes,
 	}
 }
 
@@ -181,16 +168,13 @@ pub fn Subtract(Before:Usage, After:Usage) -> Usage {
 /// Unix takes a reaped-child snapshot around the wait.
 #[cfg(not(target_family = "wasm"))]
 pub fn Wait_Child(
-	Process:&mut std::process::Child,
+	Process: &mut std::process::Child,
 ) -> std::io::Result<(std::process::ExitStatus, Usage)> {
-
 	#[cfg(windows)]
 	{
 		let Lease = super::Lease::Attach(
 			Process.id(),
-
 			super::Policy::Owned,
-
 			std::time::Duration::from_millis(500),
 		)
 		.ok();
@@ -204,9 +188,7 @@ pub fn Wait_Child(
 		};
 
 		if Child_Usage.CPU_Millis.is_none()
-
 			&& Child_Usage.Peak_Memory_Bytes.is_none()
-
 		{
 			use std::os::windows::io::AsRawHandle;
 
@@ -243,41 +225,40 @@ pub fn Wait_Child(
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
 struct Job_Basic_Accounting_Information {
+	TotalUserTime: i64,
 
-	TotalUserTime:i64,
+	TotalKernelTime: i64,
 
-	TotalKernelTime:i64,
+	ThisPeriodTotalUserTime: i64,
 
-	ThisPeriodTotalUserTime:i64,
+	ThisPeriodTotalKernelTime: i64,
 
-	ThisPeriodTotalKernelTime:i64,
+	TotalPageFaultCount: u32,
 
-	TotalPageFaultCount:u32,
+	TotalProcesses: u32,
 
-	TotalProcesses:u32,
+	ActiveProcesses: u32,
 
-	ActiveProcesses:u32,
-
-	TotalTerminatedProcesses:u32,
+	TotalTerminatedProcesses: u32,
 }
 
 #[cfg(windows)]
-const JOB_OBJECT_BASIC_ACCOUNTING_INFORMATION_CLASS:u32 = 1;
+const JOB_OBJECT_BASIC_ACCOUNTING_INFORMATION_CLASS: u32 = 1;
 
 #[cfg(windows)]
 #[link(name = "kernel32")]
 unsafe extern "system" {
 
 	fn QueryInformationJobObject(
-		hJob:*mut std::ffi::c_void,
+		hJob: *mut std::ffi::c_void,
 
-		JobObjectInformationClass:u32,
+		JobObjectInformationClass: u32,
 
-		lpJobObjectInformation:*mut std::ffi::c_void,
+		lpJobObjectInformation: *mut std::ffi::c_void,
 
-		cbJobObjectInformationLength:u32,
+		cbJobObjectInformationLength: u32,
 
-		lpReturnLength:*mut u32,
+		lpReturnLength: *mut u32,
 	) -> i32;
 }
 
@@ -285,26 +266,25 @@ unsafe extern "system" {
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
 struct Process_Memory_Counter {
+	cb: u32,
 
-	cb:u32,
+	Page_Fault_Count: u32,
 
-	Page_Fault_Count:u32,
+	Peak_Working_Set_Size: usize,
 
-	Peak_Working_Set_Size:usize,
+	Working_Set_Size: usize,
 
-	Working_Set_Size:usize,
+	Quota_Peak_Paged_Pool_Usage: usize,
 
-	Quota_Peak_Paged_Pool_Usage:usize,
+	Quota_Paged_Pool_Usage: usize,
 
-	Quota_Paged_Pool_Usage:usize,
+	Quota_Peak_Non_Paged_Pool_Usage: usize,
 
-	Quota_Peak_Non_Paged_Pool_Usage:usize,
+	Quota_Non_Paged_Pool_Usage: usize,
 
-	Quota_Non_Paged_Pool_Usage:usize,
+	Pagefile_Usage: usize,
 
-	Pagefile_Usage:usize,
-
-	Peak_Pagefile_Usage:usize,
+	Peak_Pagefile_Usage: usize,
 }
 
 #[cfg(windows)]
@@ -312,17 +292,16 @@ struct Process_Memory_Counter {
 unsafe extern "system" {
 
 	fn K32GetProcessMemoryInfo(
-		Process:*mut std::ffi::c_void,
+		Process: *mut std::ffi::c_void,
 
-		Counters:*mut Process_Memory_Counter,
+		Counters: *mut Process_Memory_Counter,
 
-		cb:u32,
+		cb: u32,
 	) -> i32;
 }
 
 #[cfg(windows)]
 fn Windows_Read() -> Usage {
-
 	// SAFETY: GetCurrentProcess returns a valid pseudo handle for this process.
 	let Current = unsafe { super::GetCurrentProcess() };
 
@@ -330,8 +309,7 @@ fn Windows_Read() -> Usage {
 }
 
 #[cfg(windows)]
-fn Windows_Read_Handle(Handle:*mut std::ffi::c_void) -> Usage {
-
+fn Windows_Read_Handle(Handle: *mut std::ffi::c_void) -> Usage {
 	let mut Creation = super::File_Time::default();
 
 	let mut Exit = super::File_Time::default();
@@ -345,20 +323,15 @@ fn Windows_Read_Handle(Handle:*mut std::ffi::c_void) -> Usage {
 	let Times = unsafe {
 		super::GetProcessTimes(
 			Handle,
-
 			&mut Creation,
-
 			&mut Exit,
-
 			&mut Kernel,
-
 			&mut User,
 		)
 	};
 
 	let CPU_Millis = (Times != 0).then(|| {
 		let Kernel_Ticks = ((Kernel.dwHighDateTime as u64) << 32)
-
 			| Kernel.dwLowDateTime as u64;
 
 		let User_Ticks =
@@ -387,8 +360,7 @@ fn Windows_Read_Handle(Handle:*mut std::ffi::c_void) -> Usage {
 fn Unix_Read() -> Usage { Unix_Read_Which(libc::RUSAGE_SELF) }
 
 #[cfg(all(unix, not(target_family = "wasm")))]
-fn Unix_Read_Which(Who:libc::c_int) -> Usage {
-
+fn Unix_Read_Which(Who: libc::c_int) -> Usage {
 	// SAFETY: a zeroed rusage is a valid output buffer for getrusage.
 	let mut Raw = unsafe { std::mem::zeroed::<libc::rusage>() };
 
@@ -417,9 +389,9 @@ fn Unix_Read_Which(Who:libc::c_int) -> Usage {
 	};
 
 	Usage {
-		CPU_Millis:Some(User_Millis.saturating_add(Kernel_Millis)),
+		CPU_Millis: Some(User_Millis.saturating_add(Kernel_Millis)),
 
-		Peak_Memory_Bytes:Some(Peak_Memory_Bytes),
+		Peak_Memory_Bytes: Some(Peak_Memory_Bytes),
 	}
 }
 
@@ -429,9 +401,11 @@ mod Test {
 
 	#[test]
 	fn Subtract_CPU_Delta_And_Keep_High_Water_Peak() {
-		let Before = Usage { CPU_Millis:Some(10), Peak_Memory_Bytes:Some(100) };
+		let Before =
+			Usage { CPU_Millis: Some(10), Peak_Memory_Bytes: Some(100) };
 
-		let After = Usage { CPU_Millis:Some(17), Peak_Memory_Bytes:Some(140) };
+		let After =
+			Usage { CPU_Millis: Some(17), Peak_Memory_Bytes: Some(140) };
 
 		let Delta = Subtract(Before, After);
 
@@ -439,7 +413,11 @@ mod Test {
 
 		assert_eq!(Delta.Peak_Memory_Bytes, Some(140));
 
-		assert!(Delta.CPU_Millis.is_some_and(|Value| Value <= After.CPU_Millis.unwrap_or(0)));
+		assert!(
+			Delta
+				.CPU_Millis
+				.is_some_and(|Value| Value <= After.CPU_Millis.unwrap_or(0))
+		);
 
 		let Unknown = Subtract(Usage::default(), Usage::default());
 
@@ -451,4 +429,3 @@ mod Test {
 		);
 	}
 }
-

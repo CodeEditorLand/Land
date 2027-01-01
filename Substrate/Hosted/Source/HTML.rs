@@ -7,10 +7,10 @@
 //!   otherwise it stays `&`.
 //! - `Tag::Fn(<Tag>, <Attrs>, <Children>) -> String`: renders one element with
 //!   ordered attributes and raw child markup.
-//! - `Attr::Fn(<Name>, <Value>) -> Attribute::HTMLAttribute`: an attribute whose value
-//!   is escaped through `Escape::HTML`.
-//! - `RawAttr::Fn(<Name>, <Value>) -> Attribute::HTMLAttribute`: an attribute whose
-//!   value is already safe markup.
+//! - `Attr::Fn(<Name>, <Value>) -> Attribute::HTMLAttribute`: an attribute
+//!   whose value is escaped through `Escape::HTML`.
+//! - `RawAttr::Fn(<Name>, <Value>) -> Attribute::HTMLAttribute`: an attribute
+//!   whose value is already safe markup.
 //! - `Class::Fn(<Value>) -> Attribute::HTMLAttribute`: a raw `class` attribute.
 //! - `Text::Fn(<Text>) -> String`: escaped text content through `Escape::HTML`.
 //! - `Raw::Fn(<Text>) -> String`: trusted markup content.
@@ -40,5 +40,4 @@ pub mod Elements;
 pub mod Escaping;
 
 pub use Elements::*;
-
 pub use Escaping::*;

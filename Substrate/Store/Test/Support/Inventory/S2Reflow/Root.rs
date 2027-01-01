@@ -4,7 +4,7 @@
 //!
 //! - `Const` provides the `Root` fixture.
 
-pub const Const:&str = "1000000000000000";
+pub const Const: &str = "1000000000000000";
 
 use std::path::Path;
 

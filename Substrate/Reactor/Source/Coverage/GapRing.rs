@@ -32,63 +32,58 @@ use std::sync::Mutex;
 use bbtree::unsync::BBTreeMap;
 
 use super::{Decision, GapEntry};
-
 use crate::Ring;
 
 /// Per-method route, reason and repeat count.
 #[derive(Clone, Debug)]
 struct GapCounts {
-
 	/// The latest route recorded for the method.
-	route:Decision,
+	route: Decision,
 
 	/// The latest static reason recorded for the method.
-	reason:&'static str,
+	reason: &'static str,
 
 	/// Times the method was recorded while retained.
-	count:u64,
+	count: u64,
 }
 
 /// Mutable state protected by the ring's mutex.
 #[derive(Debug)]
 struct GapState {
-
 	/// Retained method names, oldest first; bounded by capacity.
-	order:Ring<String>,
+	order: Ring<String>,
 
 	/// Counts keyed by retained method name; never larger than capacity.
-	counts:BBTreeMap<String, GapCounts>,
+	counts: BBTreeMap<String, GapCounts>,
 
 	/// Cumulative number of `record` calls.
-	total:u64,
+	total: u64,
 
 	/// Cumulative number of retained entries evicted (or refused at capacity
 	/// 0).
-	evicted:u64,
+	evicted: u64,
 }
 
 /// A bounded, thread-safe registry of recent gap methods with counts and
 /// routes.
 #[derive(Debug)]
 pub struct GapRing {
-
 	/// Guarded bounded state.
-	inner:Mutex<GapState>,
+	inner: Mutex<GapState>,
 }
 
 impl GapRing {
-
 	/// Build an empty gap ring bounded to `capacity` distinct methods.
-	pub fn new(capacity:usize) -> Self {
+	pub fn new(capacity: usize) -> Self {
 		Self {
-			inner:Mutex::new(GapState {
-				order:Ring::new(capacity),
+			inner: Mutex::new(GapState {
+				order: Ring::new(capacity),
 
-				counts:BBTreeMap::new(),
+				counts: BBTreeMap::new(),
 
-				total:0,
+				total: 0,
 
-				evicted:0,
+				evicted: 0,
 			}),
 		}
 	}
@@ -122,11 +117,11 @@ impl GapRing {
 	pub fn record(
 		&self,
 
-		method:&str,
+		method: &str,
 
-		route:Decision,
+		route: Decision,
 
-		reason:&'static str,
+		reason: &'static str,
 	) -> u64 {
 		let mut state = self.lock();
 
@@ -160,23 +155,23 @@ impl GapRing {
 
 		state
 			.counts
-			.insert(method.to_string(), GapCounts { route, reason, count:1 });
+			.insert(method.to_string(), GapCounts { route, reason, count: 1 });
 
 		1
 	}
 
 	/// The retained repeat count for `method`, or `0` when not retained.
-	pub fn count(&self, method:&str) -> u64 {
+	pub fn count(&self, method: &str) -> u64 {
 		self.lock().counts.get(method).map(|entry| entry.count).unwrap_or(0)
 	}
 
 	/// The latest retained route for `method`, or `None` when not retained.
-	pub fn route(&self, method:&str) -> Option<Decision> {
+	pub fn route(&self, method: &str) -> Option<Decision> {
 		self.lock().counts.get(method).map(|entry| entry.route)
 	}
 
 	/// The latest retained reason for `method`, or `None` when not retained.
-	pub fn reason(&self, method:&str) -> Option<&'static str> {
+	pub fn reason(&self, method: &str) -> Option<&'static str> {
 		self.lock().counts.get(method).map(|entry| entry.reason)
 	}
 
@@ -191,11 +186,8 @@ impl GapRing {
 				state.counts.get(method).map(|entry| {
 					GapEntry::new(
 						method,
-
 						entry.route,
-
 						entry.reason,
-
 						entry.count,
 					)
 				})
@@ -214,19 +206,18 @@ impl GapRing {
 }
 
 impl Clone for GapRing {
-
 	fn clone(&self) -> Self {
 		let state = self.lock();
 
 		Self {
-			inner:Mutex::new(GapState {
-				order:state.order.clone(),
+			inner: Mutex::new(GapState {
+				order: state.order.clone(),
 
-				counts:state.counts.clone(),
+				counts: state.counts.clone(),
 
-				total:state.total,
+				total: state.total,
 
-				evicted:state.evicted,
+				evicted: state.evicted,
 			}),
 		}
 	}
@@ -251,9 +242,15 @@ mod Tests {
 
 		assert!(Ring.inner.is_poisoned());
 
-		assert_eq!(Ring.record("poisoned:method", Decision::Delegate, "Recovered"), 1);
+		assert_eq!(
+			Ring.record("poisoned:method", Decision::Delegate, "Recovered"),
+			1
+		);
 
-		assert_eq!(Ring.record("poisoned:method", Decision::Native, "Updated"), 2);
+		assert_eq!(
+			Ring.record("poisoned:method", Decision::Native, "Updated"),
+			2
+		);
 
 		assert_eq!(Ring.total(), 2);
 
@@ -302,4 +299,3 @@ mod Tests {
 		assert_eq!(Empty.evicted(), 1);
 	}
 }
-

@@ -4,9 +4,8 @@
 /// `(pattern, action, redirect_to)` for `SwallowMap`, sorted by pattern.
 /// `Native`/`Remote` swallow to the owner, `Emulated` swallows to the
 /// emulated target, `Upstream` passes through, `Discard` drops.
-pub fn Fn(Providers:&[Type]) -> Vec<(String, String, String)> {
-
-	let mut Out:Vec<(String, String, String)> = Vec::new();
+pub fn Fn(Providers: &[Type]) -> Vec<(String, String, String)> {
+	let mut Out: Vec<(String, String, String)> = Vec::new();
 
 	for Each in Providers {
 		if Each.State != "Active" {
@@ -27,9 +26,7 @@ pub fn Fn(Providers:&[Type]) -> Vec<(String, String, String)> {
 
 		Out.push((
 			Each.Channel.clone(),
-
 			String::from(Action),
-
 			String::from(Redirect),
 		));
 	}

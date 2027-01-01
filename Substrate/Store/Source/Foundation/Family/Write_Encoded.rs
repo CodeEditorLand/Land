@@ -10,13 +10,12 @@
 /// `Tabular::Storage::Open::Access::Write::Fn`: redb refuses a second open of
 /// the same store even inside the process that holds it.
 pub fn Fn(
-	Store:&Path,
+	Store: &Path,
 
-	At:TableDefinition<'static, &'static str, &'static [u8]>,
+	At: TableDefinition<'static, &'static str, &'static [u8]>,
 
-	Encoded:&[(String, Vec<u8>)],
+	Encoded: &[(String, Vec<u8>)],
 ) -> Result<usize, String> {
-
 	if !In_Txn::Fn() {
 		let Inner = Tabular::Storage::Open::Access::Write::Fn(Store)?;
 

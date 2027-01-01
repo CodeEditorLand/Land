@@ -9,8 +9,7 @@
 //!
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
-pub fn Fn(Arguments:&[String]) {
-
+pub fn Fn(Arguments: &[String]) {
 	// Store verify <store> <composition> <binary>
 	if Arguments.len() < 4 {
 		super::super::super::Lifecycle::Usage::Fn();
@@ -18,9 +17,7 @@ pub fn Fn(Arguments:&[String]) {
 
 	match crate::Build::Verifier::Fn(
 		std::path::Path::new(&Arguments[1]),
-
 		&Arguments[2],
-
 		std::path::Path::new(&Arguments[3]),
 	) {
 		Ok((Clean, Text)) => {

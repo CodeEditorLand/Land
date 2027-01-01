@@ -14,4 +14,4 @@
 
 /// Whether `Name` is a canonical path surface containing `/` (e.g.
 /// `VSCodeAPI/...`, `ExtHostRPC/...`, `Node/...`).
-pub fn Fn(Name:&str) -> bool { Name.contains('/') }
+pub fn Fn(Name: &str) -> bool { Name.contains('/') }

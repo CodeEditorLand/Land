@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Projection::RenderProjection, &super::Struct, &super::Digest::IdentityDigest) -> String`:
-//!   renders one projection over a closed set: minimal address, version string,
-//!   qualified build address, filesystem name, or JSON envelope.
+//! - `Fn(Projection::RenderProjection, &super::Struct,
+//!   &super::Digest::IdentityDigest) -> String`: renders one projection over a
+//!   closed set: minimal address, version string, qualified build address,
+//!   filesystem name, or JSON envelope.
 //! - `MUST` render the minimal, version, qualified and filesystem forms with
 //!   the first twelve hexadecimal characters of the build key, and `JSON` with
 //!   the full key.
@@ -44,7 +45,6 @@ pub fn Fn(
 
 	Build: &super::Digest::IdentityDigest,
 ) -> String {
-
 	let Key = Short::Fn(Build);
 
 	match Projection {
@@ -59,13 +59,10 @@ pub fn Fn(
 		Projection::RenderProjection::JSON => {
 			format!(
 				"{{\"Identity\":{},\"Build\":\"{}\"}}",
-
 				super::Canonical::Fn::Fn(
 					super::Profile::IdentityProfile::Declared,
-
 					Identity
 				),
-
 				Build.Text()
 			)
 		},
@@ -73,19 +70,12 @@ pub fn Fn(
 		Projection::RenderProjection::Qualified(Each) => {
 			format!(
 				"{}/{}/{}/{}/{}/{}/{}/{Key}",
-
 				Identity.Product,
-
 				Each.Form,
-
 				Each.Edition,
-
 				Each.Evaluation,
-
 				Identity.Version,
-
 				Each.Target,
-
 				Each.ArtifactRole
 			)
 		},
@@ -93,19 +83,12 @@ pub fn Fn(
 		Projection::RenderProjection::Filesystem(Each) => {
 			format!(
 				"{}-{}-{}-{}-{}-{}-{}-{Key}",
-
 				Identity.Product,
-
 				Each.Form,
-
 				Each.Edition,
-
 				Each.Evaluation,
-
 				Identity.Version,
-
 				Each.Target,
-
 				Each.ArtifactRole
 			)
 		},

@@ -10,8 +10,7 @@
 //! - One recipe arm; the dispatcher is `Projector::Render::Fn`.
 
 /// Renders the `Capabilities` projection from the store rows.
-pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
-
+pub fn Fn(Store: &Path, Element: &str) -> Result<String, String> {
 	let Rows = S!(crate::Contract::Capability::Read(Store) |> Default);
 
 	Ok(Model::Capabilities::Fn(Element, "working-tree", &Rows))

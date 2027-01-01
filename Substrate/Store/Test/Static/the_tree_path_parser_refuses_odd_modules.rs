@@ -6,28 +6,17 @@
 
 #[test]
 fn Fn() {
-
 	for Module in [
 		"",
-
 		"vs",
-
 		"vs/",
-
 		"vs/workbench",
-
 		"vs/workbench/contrib",
-
 		"vs/workbench/contrib/",
-
 		"vs/workbench/services/",
-
 		"vs/platform/",
-
 		"not/vs/path",
-
 		"vs//contrib/x",
-
 		"vs/\u{00e9}/contrib/x",
 	] {
 		let _ = LibraryStore::Knowledge::Tree::Of::Fn(Module);

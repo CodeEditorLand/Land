@@ -2,15 +2,15 @@
 
 /// Whether the initialiser's free names are never mentioned in `Stmts`:
 /// moving the read into a loop or closure cannot see a changed value.
-pub fn Fn(E:&Expr, Stmts:&[Stmt]) -> bool {
-
+pub fn Fn(E: &Expr, Stmts: &[Stmt]) -> bool {
 	let mut Names = Vec::new();
 
-	let mut Collector = FreeNames::CheckFreeNames { Names:&mut Names };
+	let mut Collector = FreeNames::CheckFreeNames { Names: &mut Names };
 
 	Collector.visit_expr(E);
 
-	let mut Check = MentionCheck::CheckMentionCheck { Names:&Names, Used:false };
+	let mut Check =
+		MentionCheck::CheckMentionCheck { Names: &Names, Used: false };
 
 	for Statement in Stmts {
 		Check.visit_stmt(Statement);

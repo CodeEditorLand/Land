@@ -35,12 +35,11 @@ pub mod Skip;
 
 /// A forward cursor over a piece slice.
 pub struct DeclareCursor<'a> {
-
 	/// The pieces being walked.
-	pub Pieces:&'a [Piece],
+	pub Pieces: &'a [Piece],
 
 	/// The index of the next piece (may point at trivia).
-	pub Index:usize,
+	pub Index: usize,
 }
 
 use crate::Lexeme::Piece::LexemePiece as Piece;

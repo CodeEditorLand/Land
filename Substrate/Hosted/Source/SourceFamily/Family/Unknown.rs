@@ -9,4 +9,4 @@
 //! - A label only; classification lives in `Classify::Fn`.
 
 /// Unclassified source label.
-pub const Const:&str = "Unknown";
+pub const Const: &str = "Unknown";

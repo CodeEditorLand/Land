@@ -2,7 +2,6 @@
 
 #[test]
 fn ClosureTypedParamShadowKept() {
-
 	AssertUnchanged("fn f() { let X = 5; apply(|X: i32| g(X)); }");
 }
 

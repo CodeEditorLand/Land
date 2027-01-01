@@ -2,16 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `Producer::JunctionProducer` counts calls and reports success without publishing.
+//! - `Producer::JunctionProducer` counts calls and reports success without
+//!   publishing.
 
 impl Producer_Trait for JunctionSilent {
-
 	fn Produce(
 		&self,
 
-		_Need:LibraryStore::Runtime::Poll::Need::PollNeed<'_>,
+		_Need: LibraryStore::Runtime::Poll::Need::PollNeed<'_>,
 
-		_Store:&Path,
+		_Store: &Path,
 	) -> Result<(), String> {
 		self.Calls.set(self.Calls.get() + 1);
 

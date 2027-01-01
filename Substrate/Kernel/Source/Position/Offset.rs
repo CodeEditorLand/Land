@@ -10,10 +10,9 @@
 //! - Checked bounds; no sequence length.
 
 impl KernelPosition {
-
 	/// Move by a signed delta, returning `None` when the result is out of
 	/// range.
-	pub fn Offset(self, Delta:isize) -> Option<Self> {
+	pub fn Offset(self, Delta: isize) -> Option<Self> {
 		if Delta >= 0 {
 			self.0.checked_add(Delta as usize).map(Self)
 		} else {

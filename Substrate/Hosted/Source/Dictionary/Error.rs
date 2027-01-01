@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `DictionaryErrorEnum`: `Read(<Message>)`, `Parse(<Message>)` or `Shape(<Message>)` - the
-//!   underlying failure message without a path prefix.
+//! - `DictionaryErrorEnum`: `Read(<Message>)`, `Parse(<Message>)` or
+//!   `Shape(<Message>)` - the underlying failure message without a path prefix.
 //! - `Message(&self) -> &str`: the underlying message of any variant.
 //! - `MUST` keep the exact underlying message in every variant (mechanism:
 //!   `Message` match).
@@ -16,7 +16,6 @@ pub mod Message;
 
 /// A dictionary read, parse or shape failure.
 pub enum DictionaryErrorEnum {
-
 	/// The file could not be read.
 	Read(String),
 

@@ -7,24 +7,22 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("lifecycle");
 
 	Reducer::Write(
 		&At,
-
 		&[Reducer::Type {
-			Element:"Store".to_string(),
+			Element: "Store".to_string(),
 
-			ID:"Key::Collect".to_string(),
+			ID: "Key::Collect".to_string(),
 
-			Kind:"Derive".to_string(),
+			Kind: "Derive".to_string(),
 
-			Lifecycle:"Init".to_string(),
+			Lifecycle: "Init".to_string(),
 
-			Reads:vec![],
+			Reads: vec![],
 
-			Writes:vec!["Keys".to_string()],
+			Writes: vec!["Keys".to_string()],
 		}],
 	)
 	.expect("write init reducer");
@@ -37,7 +35,6 @@ fn Fn() {
 
 	assert!(
 		!LibraryStore::Inventory::Key::Read(&At).expect("keys").is_empty(),
-
 		"the init reducer ran"
 	);
 
@@ -53,7 +50,6 @@ fn Fn() {
 use std::path::PathBuf;
 
 use Operational::Context;
-
 use LibraryStore::Flow::Reducer;
 
 use crate::Support::Shared::Scratch::Fn as Scratch;

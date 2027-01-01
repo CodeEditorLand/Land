@@ -5,8 +5,7 @@
 /// already records. The VSCode type is the power source: a capability id is
 /// resolved to a declaration named `ID` or `I{ID}`; when none exists the row is
 /// kept with an empty `Type` (a named hole).
-pub fn Fn(Store:&Path) -> Result<Vec<Type>, String> {
-
+pub fn Fn(Store: &Path) -> Result<Vec<Type>, String> {
 	let Capabilities = crate::Contract::Capability::Read(Store)?;
 
 	let Routes = crate::Contract::Route::Read(Store)?;
@@ -17,14 +16,12 @@ pub fn Fn(Store:&Path) -> Result<Vec<Type>, String> {
 	// the search is a lookup; scanned inline, it was a pass over every schema
 	// row per capability - and two `format!` allocations per row per pass,
 	// because the candidate spellings were built inside the predicate.
-	let Schema_By_Name:BBTreeMap<&str, &crate::Contract::Schema::Type> =
+	let Schema_By_Name: BBTreeMap<&str, &crate::Contract::Schema::Type> =
 		Schema.iter().map(|Each| (Each.Name.as_str(), Each)).collect();
 
-	let mut Routes_By_Capability:BBTreeMap<
+	let mut Routes_By_Capability: BBTreeMap<
 		&str,
-
 		Vec<&crate::Contract::Route::Type>,
-
 	> = BBTreeMap::new();
 
 	for Route in &Routes {
@@ -34,17 +31,17 @@ pub fn Fn(Store:&Path) -> Result<Vec<Type>, String> {
 			.push(Route);
 	}
 
-	let mut Out:Vec<Type> = Vec::new();
+	let mut Out: Vec<Type> = Vec::new();
 
 	for Capability in &Capabilities {
-		let Aliases:Vec<&str> = S!(Type_Aliases::Const
+		let Aliases: Vec<&str> = S!(Type_Aliases::Const
 			.iter()
 			.find(|(Name, _)| *Name == Capability.ID)
 			.map(|(_, List)| List.to_vec())
 			|> Default);
 
 		let Named =
-			|Spelling:String| -> Option<&crate::Contract::Schema::Type> {
+			|Spelling: String| -> Option<&crate::Contract::Schema::Type> {
 				Schema_By_Name.get(Spelling.as_str()).copied()
 			};
 
@@ -76,7 +73,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Type>, String> {
 			None => (String::new(), Capability.Provided_By.clone()),
 		};
 
-		let mut Rails:Vec<String> =
+		let mut Rails: Vec<String> =
 			vec![format!("Capability/{}", Capability.ID)];
 
 		match Routes_By_Capability.get(Capability.ID.as_str()) {
@@ -90,23 +87,22 @@ pub fn Fn(Store:&Path) -> Result<Vec<Type>, String> {
 		}
 
 		Out.push(Type {
-			Capability:Capability.ID.clone(),
+			Capability: Capability.ID.clone(),
 
-			Checks:vec![String::from("Rails_Current")],
+			Checks: vec![String::from("Rails_Current")],
 
-			Element:Element.clone(),
+			Element: Element.clone(),
 
-			ID:Capability.ID.clone(),
+			ID: Capability.ID.clone(),
 
-			Macro:format!(
+			Macro: format!(
 				"{}/Macro",
-
 				if Element.is_empty() { "Unknown" } else { &Element }
 			),
 
 			Rails,
 
-			Reducer:String::from("Rail::Reduce"),
+			Reducer: String::from("Rail::Reduce"),
 
 			Type,
 		});

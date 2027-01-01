@@ -17,28 +17,22 @@
 
 /// Applies the selected collision policy and returns one value per destination.
 pub fn Fn<R, V, C>(
-	Entries:Vec<Entry<R::SourceKey, V>>,
+	Entries: Vec<Entry<R::SourceKey, V>>,
 
-	Plan:&R,
+	Plan: &R,
 
-	Policy:CollisionPolicy<C>,
+	Policy: CollisionPolicy<C>,
 ) -> Result<
 	BBTreeMap<R::DestinationKey, V>,
-
 	RemapError<R::SourceKey, R::DestinationKey>,
-
 >
 where
 	R: RemapDescriptor,
-
 	R::DestinationKey: Ord,
-
 	R::SourceKey: Ord,
-
 	C: Combine<Value = V>, {
-
 	if matches!(&Policy, CollisionPolicy::LastWinsSequential) {
-		let mut Out:BBTreeMap<R::DestinationKey, V> = BBTreeMap::new();
+		let mut Out: BBTreeMap<R::DestinationKey, V> = BBTreeMap::new();
 
 		for Entry in Entries {
 			let Destination =
@@ -54,7 +48,7 @@ where
 
 	match Policy {
 		CollisionPolicy::Reject => {
-			let mut Out:BBTreeMap<R::DestinationKey, V> = BBTreeMap::new();
+			let mut Out: BBTreeMap<R::DestinationKey, V> = BBTreeMap::new();
 
 			for Group in Groups {
 				let Grouped { Destination, Items } = Group;
@@ -66,9 +60,7 @@ where
 
 					return Err(RemapError::Collision(Collision::New(
 						Destination,
-
 						First,
-
 						Second,
 					)));
 				}

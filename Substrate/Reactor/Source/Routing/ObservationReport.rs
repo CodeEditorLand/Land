@@ -5,31 +5,29 @@ use super::EndpointStats;
 /// Aggregated runtime observations, sorted by endpoint name.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct ObservationReport {
-
 	/// Cumulative observations recorded, including evicted endpoints.
-	pub total:u64,
+	pub total: u64,
 
 	/// Normally delivered observations.
-	pub delivered:u64,
+	pub delivered: u64,
 
 	/// Observations completed through a degraded path.
-	pub degraded:u64,
+	pub degraded: u64,
 
 	/// Failed observations.
-	pub failed:u64,
+	pub failed: u64,
 
 	/// Observations with no acceptable route.
-	pub gaps:u64,
+	pub gaps: u64,
 
 	/// Retained endpoints evicted because the ledger reached capacity.
-	pub evicted:u64,
+	pub evicted: u64,
 
 	/// Retained per-endpoint counters, sorted by endpoint name.
-	pub endpoints:Vec<(String, EndpointStats)>,
+	pub endpoints: Vec<(String, EndpointStats)>,
 }
 
 impl ObservationReport {
-
 	/// Number of retained endpoints.
 	pub fn len(&self) -> usize { self.endpoints.len() }
 

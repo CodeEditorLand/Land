@@ -2,15 +2,15 @@
 //!
 //! ## Contract
 //!
-//! - `CLIVerbEnum`: the closed set of store verbs, one variant per command spelling
-//!   (`Publish`, `Ask`, `Poll`, `Services`, `Channels`, `Changes`, `Machines`,
-//!   `Plans`, `PlanShow`, `Hosts`, `Consumers`, `Consumer`, `Surface`, `Reach`,
-//!   `Steps`, `Schema`, `Boundary`, `Host`, `Routes`, `Rails`, `Project`,
-//!   `Select`, `Defaults`, `Subscriptions`, `Touches`, `Manifests`,
-//!   `Composition`, `Verify`, `Keys`, `Checks`, `Reducers`, `Freeze`,
-//!   `Concepts`, `Fanout`, `Columns`, `Listeners`, `Refresh`, `Migrate`,
-//!   `Check`, `Eval`, `Route`, `Plan`, `Machine`, `Advance`, `Change`, `Land`,
-//!   `Normalise`, `Compact`, `Collect`, `Repair`, `Audit`).
+//! - `CLIVerbEnum`: the closed set of store verbs, one variant per command
+//!   spelling (`Publish`, `Ask`, `Poll`, `Services`, `Channels`, `Changes`,
+//!   `Machines`, `Plans`, `PlanShow`, `Hosts`, `Consumers`, `Consumer`,
+//!   `Surface`, `Reach`, `Steps`, `Schema`, `Boundary`, `Host`, `Routes`,
+//!   `Rails`, `Project`, `Select`, `Defaults`, `Subscriptions`, `Touches`,
+//!   `Manifests`, `Composition`, `Verify`, `Keys`, `Checks`, `Reducers`,
+//!   `Freeze`, `Concepts`, `Fanout`, `Columns`, `Listeners`, `Refresh`,
+//!   `Migrate`, `Check`, `Eval`, `Route`, `Plan`, `Machine`, `Advance`,
+//!   `Change`, `Land`, `Normalise`, `Compact`, `Collect`, `Repair`, `Audit`).
 //! - `MUST` write out every command spelling with `#[command(name = "...")]`
 //!   and every long flag with `#[arg(long = "...")]` (mechanism: explicit
 //!   attributes; no `rename_all`).
@@ -30,29 +30,28 @@
 /// The store verbs, one command seam at a time.
 #[derive(Subcommand, Debug, Clone)]
 pub enum CLIVerbEnum {
-
 	/// Declare one artefact: digest the address and write the record
 	#[command(name = "Publish")]
 	Publish {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 
 		/// The Element that produced the artefact
 		#[arg(long = "Element", alias = "element")]
-		Element:String,
+		Element: String,
 
 		/// What kind of artefact: Tree, Pages, File, Sidecar
 		#[arg(long = "Kind", alias = "kind")]
-		Kind:String,
+		Kind: String,
 
 		/// The tree-relative address of the artefact
 		#[arg(long = "At", alias = "at")]
-		At:String,
+		At: String,
 
 		/// The product variant, or empty for all of them
 		#[arg(long = "Variant", default_value = "", alias = "variant")]
-		Variant:String,
+		Variant: String,
 	},
 
 	/// List what the store holds
@@ -60,7 +59,7 @@ pub enum CLIVerbEnum {
 	Ask {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 
 	/// Poll the store for the named artefacts
@@ -68,7 +67,7 @@ pub enum CLIVerbEnum {
 	Poll {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 
 		/// Each needed artefact as `From/Kind[/Variant]`; repeatable
 		#[arg(
@@ -77,7 +76,7 @@ pub enum CLIVerbEnum {
 			required = true,
 			alias = "need"
 		)]
-		Need:Vec<String>,
+		Need: Vec<String>,
 	},
 
 	/// List the service rows
@@ -85,7 +84,7 @@ pub enum CLIVerbEnum {
 	Services {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 
 	/// List the channel rows
@@ -93,11 +92,11 @@ pub enum CLIVerbEnum {
 	Channels {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 
 		/// Only this channel id
 		#[arg(long = "Filter", alias = "filter")]
-		Filter:Option<String>,
+		Filter: Option<String>,
 	},
 
 	/// List the change records
@@ -105,7 +104,7 @@ pub enum CLIVerbEnum {
 	Changes {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 
 	/// List the machine transitions
@@ -113,7 +112,7 @@ pub enum CLIVerbEnum {
 	Machines {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 
 	/// List the plan rows
@@ -121,7 +120,7 @@ pub enum CLIVerbEnum {
 	Plans {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 
 	/// Print one plan row
@@ -129,11 +128,11 @@ pub enum CLIVerbEnum {
 	PlanShow {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 
 		/// The plan id
 		#[arg(long = "ID", alias = "id")]
-		ID:String,
+		ID: String,
 	},
 
 	/// List the host adapters
@@ -141,7 +140,7 @@ pub enum CLIVerbEnum {
 	Hosts {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 
 	/// List the consumer rows
@@ -149,11 +148,11 @@ pub enum CLIVerbEnum {
 	Consumers {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 
 		/// Only this context
 		#[arg(long = "Context", alias = "context")]
-		Context:Option<String>,
+		Context: Option<String>,
 	},
 
 	/// Print the consumer rows of one service
@@ -161,11 +160,11 @@ pub enum CLIVerbEnum {
 	Consumer {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 
 		/// The service row key (`ID@Module`)
 		#[arg(long = "Service", alias = "service")]
-		Service:String,
+		Service: String,
 	},
 
 	/// List the node-declared services joined with their consumer counts
@@ -173,7 +172,7 @@ pub enum CLIVerbEnum {
 	Surface {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 
 	/// List the channel to service reach pairs
@@ -181,11 +180,11 @@ pub enum CLIVerbEnum {
 	Reach {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 
 		/// Only pairs whose service or channel contains this text
 		#[arg(long = "Filter", alias = "filter")]
-		Filter:Option<String>,
+		Filter: Option<String>,
 	},
 
 	/// List the procedure steps
@@ -193,11 +192,11 @@ pub enum CLIVerbEnum {
 	Steps {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 
 		/// Only this procedure or step id prefix
 		#[arg(long = "Procedure", alias = "procedure")]
-		Procedure:Option<String>,
+		Procedure: Option<String>,
 	},
 
 	/// Print the schema rows
@@ -205,11 +204,11 @@ pub enum CLIVerbEnum {
 	Schema {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 
 		/// Only rows whose name or id contains this text
 		#[arg(long = "Filter", alias = "filter")]
-		Filter:Option<String>,
+		Filter: Option<String>,
 	},
 
 	/// Print the boundary rows
@@ -217,11 +216,11 @@ pub enum CLIVerbEnum {
 	Boundary {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 
 		/// `noschema`, `channels`, or a service name fragment
 		#[arg(long = "Filter", alias = "filter")]
-		Filter:Option<String>,
+		Filter: Option<String>,
 	},
 
 	/// Print one host adapter and its entries as JSON
@@ -229,11 +228,11 @@ pub enum CLIVerbEnum {
 	Host {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 
 		/// The host id
 		#[arg(long = "ID", alias = "id")]
-		ID:String,
+		ID: String,
 	},
 
 	/// List the route rows
@@ -241,7 +240,7 @@ pub enum CLIVerbEnum {
 	Routes {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 
 	/// Reduce the rails for the active selection
@@ -249,7 +248,7 @@ pub enum CLIVerbEnum {
 	Rails {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 
 	/// Project one Element's model into a directory
@@ -257,15 +256,15 @@ pub enum CLIVerbEnum {
 	Project {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 
 		/// The Element to project
 		#[arg(long = "Element", alias = "element")]
-		Element:String,
+		Element: String,
 
 		/// The directory the projections are written into
 		#[arg(long = "Dir", alias = "dir")]
-		Dir:String,
+		Dir: String,
 	},
 
 	/// Select one composition as active and reduce its rails
@@ -273,11 +272,11 @@ pub enum CLIVerbEnum {
 	Select {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 
 		/// The composition id
 		#[arg(long = "Composition", alias = "composition")]
-		Composition:String,
+		Composition: String,
 	},
 
 	/// Seed the authored default rows into an empty store
@@ -285,7 +284,7 @@ pub enum CLIVerbEnum {
 	Defaults {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 
 	/// List the subscription rows
@@ -293,7 +292,7 @@ pub enum CLIVerbEnum {
 	Subscriptions {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 
 	/// List the rail touches
@@ -301,7 +300,7 @@ pub enum CLIVerbEnum {
 	Touches {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 
 	/// List the manifest rows
@@ -309,7 +308,7 @@ pub enum CLIVerbEnum {
 	Manifests {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 
 	/// Emit one composition crate
@@ -317,15 +316,15 @@ pub enum CLIVerbEnum {
 	Composition {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 
 		/// The composition id
 		#[arg(long = "ID", alias = "id")]
-		ID:String,
+		ID: String,
 
 		/// Where the crate is written (required)
 		#[arg(long = "Out", alias = "out")]
-		Out:String,
+		Out: String,
 	},
 
 	/// Verify a composition against a binary
@@ -333,15 +332,15 @@ pub enum CLIVerbEnum {
 	Verify {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 
 		/// The composition id
 		#[arg(long = "Composition", alias = "composition")]
-		Composition:String,
+		Composition: String,
 
 		/// The binary to verify
 		#[arg(long = "Binary", alias = "binary")]
-		Binary:String,
+		Binary: String,
 	},
 
 	/// List the key rows
@@ -349,11 +348,11 @@ pub enum CLIVerbEnum {
 	Keys {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 
 		/// Only this family
 		#[arg(long = "Family", alias = "family")]
-		Family:Option<String>,
+		Family: Option<String>,
 	},
 
 	/// Write the default check rows
@@ -361,7 +360,7 @@ pub enum CLIVerbEnum {
 	Checks {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 
 	/// Write the default reducer rows
@@ -369,7 +368,7 @@ pub enum CLIVerbEnum {
 	Reducers {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 
 	/// Run the freeze reducers
@@ -377,7 +376,7 @@ pub enum CLIVerbEnum {
 	Freeze {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 
 	/// Run the concept reducers
@@ -385,7 +384,7 @@ pub enum CLIVerbEnum {
 	Concepts {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 
 	/// Print the last fanout plan
@@ -393,7 +392,7 @@ pub enum CLIVerbEnum {
 	Fanout {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 
 	/// List the column rows
@@ -401,11 +400,11 @@ pub enum CLIVerbEnum {
 	Columns {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 
 		/// Only this table
 		#[arg(long = "Table", alias = "table")]
-		Table:Option<String>,
+		Table: Option<String>,
 	},
 
 	/// List the listeners and the update batch after a sequence
@@ -413,11 +412,11 @@ pub enum CLIVerbEnum {
 	Listeners {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 
 		/// Only updates after this sequence number
 		#[arg(long = "After", alias = "after")]
-		After:Option<u64>,
+		After: Option<u64>,
 	},
 
 	/// Refresh one view
@@ -425,11 +424,11 @@ pub enum CLIVerbEnum {
 	Refresh {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 
 		/// The view to refresh
 		#[arg(long = "View", alias = "view")]
-		View:String,
+		View: String,
 	},
 
 	/// Apply one migration
@@ -437,19 +436,19 @@ pub enum CLIVerbEnum {
 	Migrate {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 
 		/// The projection to migrate
 		#[arg(long = "Projection", alias = "projection")]
-		Projection:String,
+		Projection: String,
 
 		/// The declared state
 		#[arg(long = "Declared", alias = "declared")]
-		Declared:String,
+		Declared: String,
 
 		/// The change to apply
 		#[arg(long = "Change", alias = "change")]
-		Change:String,
+		Change: String,
 	},
 
 	/// Run the store checks
@@ -457,7 +456,7 @@ pub enum CLIVerbEnum {
 	Check {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 
 	/// Evaluate one key to its value
@@ -465,11 +464,11 @@ pub enum CLIVerbEnum {
 	Eval {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 
 		/// The key to evaluate
 		#[arg(long = "Key", alias = "key")]
-		Key:String,
+		Key: String,
 	},
 
 	/// Write the default route rows
@@ -477,7 +476,7 @@ pub enum CLIVerbEnum {
 	Route {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 
 	/// Ingest one plan file
@@ -485,19 +484,19 @@ pub enum CLIVerbEnum {
 	Plan {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 
 		/// The plan id
 		#[arg(long = "ID", alias = "id")]
-		ID:String,
+		ID: String,
 
 		/// The plan file to read
 		#[arg(long = "File", alias = "file")]
-		File:String,
+		File: String,
 
 		/// The plan revision
 		#[arg(long = "Revision", alias = "revision")]
-		Revision:String,
+		Revision: String,
 
 		/// The derivation, or `ingest`
 		#[arg(
@@ -505,7 +504,7 @@ pub enum CLIVerbEnum {
 			default_value = "ingest",
 			alias = "derivation"
 		)]
-		Derivation:String,
+		Derivation: String,
 	},
 
 	/// Write the default machine transitions
@@ -513,7 +512,7 @@ pub enum CLIVerbEnum {
 	Machine {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 
 	/// Advance one machine by one event
@@ -521,19 +520,19 @@ pub enum CLIVerbEnum {
 	Advance {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 
 		/// The machine name
 		#[arg(long = "Machine", alias = "machine")]
-		Machine:String,
+		Machine: String,
 
 		/// The from state
 		#[arg(long = "From", alias = "from")]
-		From:String,
+		From: String,
 
 		/// The event
 		#[arg(long = "Event", alias = "event")]
-		Event:String,
+		Event: String,
 	},
 
 	/// Record one change row
@@ -541,35 +540,35 @@ pub enum CLIVerbEnum {
 	Change {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 
 		/// The changed path
 		#[arg(long = "Path", alias = "path")]
-		Path:String,
+		Path: String,
 
 		/// The digest before
 		#[arg(long = "Before", alias = "before")]
-		Before:String,
+		Before: String,
 
 		/// The digest after
 		#[arg(long = "After", alias = "after")]
-		After:String,
+		After: String,
 
 		/// The predicate that was checked
 		#[arg(long = "Predicate", alias = "predicate")]
-		Predicate:String,
+		Predicate: String,
 
 		/// The gate that was checked
 		#[arg(long = "Gate", alias = "gate")]
-		Gate:String,
+		Gate: String,
 
 		/// The verdict
 		#[arg(long = "Verdict", alias = "verdict")]
-		Verdict:String,
+		Verdict: String,
 
 		/// The tree-relative address of the change
 		#[arg(long = "At", alias = "at")]
-		At:String,
+		At: String,
 	},
 
 	/// Record one landed change row
@@ -577,35 +576,35 @@ pub enum CLIVerbEnum {
 	Land {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 
 		/// The Land root
 		#[arg(long = "Root", alias = "root")]
-		Root:String,
+		Root: String,
 
 		/// The landed path
 		#[arg(long = "Path", alias = "path")]
-		Path:String,
+		Path: String,
 
 		/// The digest before
 		#[arg(long = "Before", alias = "before")]
-		Before:String,
+		Before: String,
 
 		/// The predicate that was checked
 		#[arg(long = "Predicate", alias = "predicate")]
-		Predicate:String,
+		Predicate: String,
 
 		/// The gate that was checked
 		#[arg(long = "Gate", alias = "gate")]
-		Gate:String,
+		Gate: String,
 
 		/// The verdict
 		#[arg(long = "Verdict", alias = "verdict")]
-		Verdict:String,
+		Verdict: String,
 
 		/// The tree-relative address of the change
 		#[arg(long = "At", alias = "at")]
-		At:String,
+		At: String,
 	},
 
 	/// Rewrite every change record in one normalised shape
@@ -613,7 +612,7 @@ pub enum CLIVerbEnum {
 	Normalise {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 
 	/// Compact the store file and reclaim free pages
@@ -621,7 +620,7 @@ pub enum CLIVerbEnum {
 	Compact {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 
 	/// Remove orphan derived metadata and retired derived tables
@@ -629,7 +628,7 @@ pub enum CLIVerbEnum {
 	Collect {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 
 	/// Verify the store file and re-seal derived metadata from rows
@@ -637,7 +636,7 @@ pub enum CLIVerbEnum {
 	Repair {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 
 	/// Report derived schema, digest and orphan issues without writing
@@ -645,7 +644,7 @@ pub enum CLIVerbEnum {
 	Audit {
 		/// The store path
 		#[arg(long = "Store", alias = "store")]
-		Store:String,
+		Store: String,
 	},
 }
 

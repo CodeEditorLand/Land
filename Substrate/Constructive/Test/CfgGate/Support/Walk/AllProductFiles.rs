@@ -1,7 +1,6 @@
 //! # Constructive::Test::CfgGate::Support::AllProductFiles: All product source files under the Land root.
 
 pub fn Fn() -> (PathBuf, Vec<PathBuf>) {
-
 	let Root = Land_Root();
 
 	let mut Files = Vec::new();

@@ -10,8 +10,7 @@
 //! - One recipe arm; the dispatcher is `Projector::Render::Fn`.
 
 /// Renders the `Reducers` projection from the store rows.
-pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
-
+pub fn Fn(Store: &Path, Element: &str) -> Result<String, String> {
 	let Rows = S!(crate::Flow::Reducer::Read(Store) |> Default);
 
 	Ok(Model::Reducers::Fn(Element, "working-tree", &Rows))

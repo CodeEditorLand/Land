@@ -14,7 +14,6 @@
 //!   the indexing owner as an explicit override.
 
 /// Parameter-free media type for one extension, or `None` when unknown.
-pub fn Fn(Extension:&str) -> Option<&'static str> {
-
+pub fn Fn(Extension: &str) -> Option<&'static str> {
 	super::Fn(Extension).map(crate::MIME::Bare::Fn)
 }

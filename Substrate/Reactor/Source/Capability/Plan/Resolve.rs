@@ -12,12 +12,11 @@
 //!   "native".
 
 impl super::Plan {
-
 	/// Resolve `capability` to its route, or `None` when it is not planned.
 	pub fn resolve(
 		&self,
 
-		capability:super::super::Capability,
+		capability: super::super::Capability,
 	) -> Option<super::super::Route> {
 		self.resolution(capability).map(|resolution| resolution.route)
 	}

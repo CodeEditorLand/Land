@@ -11,8 +11,7 @@
 //! - Returns `None` for non-string fields (numbers, booleans, objects).
 
 /// A string row field (delegates to `Hosted::JSON::Field::Str::Fn`).
-pub fn Fn<'a>(Row:&'a Value, Key:&str) -> Option<&'a str> {
-
+pub fn Fn<'a>(Row: &'a Value, Key: &str) -> Option<&'a str> {
 	crate::JSON::Field::Str::Fn(Row, Key)
 }
 

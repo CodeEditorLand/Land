@@ -10,8 +10,7 @@
 //! - A receiver's `borrow()` sees the cell's current value immediately after
 //!   `subscribe`; `changed()` only notifies publishes made after subscription.
 
-impl<T:Clone> super::Latest<T> {
-
+impl<T: Clone> super::Latest<T> {
 	/// Return a receiver that observes the newest published value.
 	pub fn subscribe(&self) -> tokio::sync::watch::Receiver<T> {
 		self.sender.subscribe()

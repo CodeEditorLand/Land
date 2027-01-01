@@ -1,10 +1,9 @@
 //! # Composite::Material::Assembly::Parse: Assembly::Parse
 
 impl Assembly {
-
 	/// Parse an assembly from its single-line text form.
-	pub fn Parse(Text:&str) -> Option<Self> {
-		let List = |Part:&str, Marker:&str| -> Option<Vec<String>> {
+	pub fn Parse(Text: &str) -> Option<Self> {
+		let List = |Part: &str, Marker: &str| -> Option<Vec<String>> {
 			let Rest = Part.strip_prefix(Marker)?;
 
 			if Rest.is_empty() {
@@ -35,7 +34,7 @@ impl Assembly {
 
 			Materials,
 
-			Name:Name.to_string(),
+			Name: Name.to_string(),
 
 			Provides,
 
@@ -49,5 +48,4 @@ impl Assembly {
 }
 
 use super::MaterialAssembly as Assembly;
-
 use crate::Vocabulary::Predicate::Match::Prefix::MatchPrefix as Prefix;

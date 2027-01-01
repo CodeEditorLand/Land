@@ -23,17 +23,15 @@
 /// A GF(2)-linear bit swizzle.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct BitSwizzle {
+	Width: u8,
 
-	Width:u8,
-
-	Masks:[u64; 64],
+	Masks: [u64; 64],
 }
 
 impl BitSwizzle {
-
 	/// Builds a bit swizzle from basis masks; width `0` or greater than `64`
 	/// is `ProjectError::InvalidKey`.
-	pub fn New(Width:u8, Masks:[u64; 64]) -> Result<Self, ProjectError> {
+	pub fn New(Width: u8, Masks: [u64; 64]) -> Result<Self, ProjectError> {
 		if Width == 0 || Width > 64 {
 			return Err(ProjectError::InvalidKey);
 		}
@@ -59,12 +57,11 @@ impl BitSwizzle {
 }
 
 impl RemapDescriptor for BitSwizzle {
-
 	type SourceKey = u64;
 
 	type DestinationKey = u64;
 
-	fn Project(&self, Source:&u64) -> Result<u64, ProjectError> {
+	fn Project(&self, Source: &u64) -> Result<u64, ProjectError> {
 		if self.Width < 64 && (*Source >> self.Width) != 0 {
 			return Err(ProjectError::OutOfBounds);
 		}
@@ -84,7 +81,6 @@ impl RemapDescriptor for BitSwizzle {
 }
 
 impl StructuralInjectivity for BitSwizzle {
-
 	fn Structural_Proof(&self) -> Result<StructuralProof, Refusal> {
 		if Rank(&self.Masks, self.Width as usize) == self.Width as usize {
 			Ok(StructuralProof::BitSwizzle)
@@ -94,8 +90,7 @@ impl StructuralInjectivity for BitSwizzle {
 	}
 }
 
-fn Rank(Masks:&[u64; 64], Width:usize) -> usize {
-
+fn Rank(Masks: &[u64; 64], Width: usize) -> usize {
 	let mut Basis = [0u64; 64];
 
 	let mut Count = 0usize;

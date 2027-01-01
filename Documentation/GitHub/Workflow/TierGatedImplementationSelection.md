@@ -268,7 +268,7 @@ tables above show which set applies to each variable.
       defaults, tier feature cfgs for declared features, and every resolved
       `Tier*` value as `cargo:rustc-env`.
 
-3. **[Cocoon][Cocoon] 🦋 tier define blob.**
+3. **[`Cocoon`][Cocoon] 🦋 tier define blob.**
     - `Maintain Script Environment` renders `CocoonTierDefine` as a JSON object
       of `__LandTier_<Capability>__` replacement tokens and their values
       (`Element/Maintain/Configuration/Source/Script/Build/Environment/Render/Define.rs`).
@@ -276,10 +276,10 @@ tables above show which set applies to each variable.
       resolved environment.
     - [`Cocoon`][Cocoon] 🦋's `Source/Configuration/BundlePlan.ts` parses the
       blob and merges it with `ResolveDefines` (the shared build defines from
-      [`Wind`][Wind] 🍃) and the [Cocoon][Cocoon] 🦋 build, hosting, transport
+      [`Wind`][Wind] 🍃) and the [`Cocoon`][Cocoon] 🦋 build, hosting, transport
       and variant defines.
     - `BundlePlan.ts` writes a `KEY=VALUE` define file; `Rest Bundle` (Rolldown)
-      consumes that file. `Rest Compile` (OXC) compiles the [Cocoon][Cocoon] 🦋
+      consumes that file. `Rest Compile` (OXC) compiles the [`Cocoon`][Cocoon] 🦋
       sources.
     - New tiers added to `.env.Land` are picked up by the blob without a source
       change.
@@ -353,7 +353,7 @@ tables above show which set applies to each variable.
 
 ---
 
-## Phase 4: [Cocoon][Cocoon] 🦋 - Bundle Defines and Runtime Dispatch ⚙️
+## Phase 4: [`Cocoon`][Cocoon] 🦋 - Bundle Defines and Runtime Dispatch ⚙️
 
 [`Cocoon`][Cocoon] 🦋 owns this phase.
 
@@ -361,7 +361,7 @@ tables above show which set applies to each variable.
     - `node Configuration/BundlePlan.js <Variant> <DefineFile> <TargetFile> <On>`
       computes the bundle target for the selected content variant.
     - It builds the define table from `CocoonTierDefine`, `ResolveDefines`, the
-      [Cocoon][Cocoon] 🦋 build/hosting/transport/variant defines and
+      [`Cocoon`][Cocoon] 🦋 build/hosting/transport/variant defines and
       `NODE_ENV`.
     - It writes the define file and the `ENTRY`/`OUTFILE` target plan;
       `Rest Bundle` performs the bundling.
@@ -520,7 +520,7 @@ tables above show which set applies to each variable.
 | Repo root               | [`.env.Land.Sample`](https://github.com/CodeEditorLand/Land/tree/Current/.env.Land.Sample)                     | Canonical default tier set                             |
 | Repo root               | `.env.Land`                                                                                                    | Local override set (gitignored)                        |
 | Repo root               | [`.env.Land.RustOnly`](https://github.com/CodeEditorLand/Land/tree/Current/.env.Land.RustOnly)                 | Flavor overlay: native Rust everywhere                 |
-| Repo root               | [`.env.Land.NodeFirst`](https://github.com/CodeEditorLand/Land/tree/Current/.env.Land.NodeFirst)               | Flavor overlay: [Cocoon][Cocoon] 🦋 Node.js everywhere |
+| Repo root               | [`.env.Land.NodeFirst`](https://github.com/CodeEditorLand/Land/tree/Current/.env.Land.NodeFirst)               | Flavor overlay: [`Cocoon`][Cocoon] 🦋 Node.js everywhere |
 | Repo root               | [`.env.Land.Full`](https://github.com/CodeEditorLand/Land/tree/Current/.env.Land.Full)                         | Flavor overlay: native plus [Mist][Mist] 🌫️ WebSocket  |
 | Repo root               | [`turbo.json`](https://github.com/CodeEditorLand/Land/tree/Current/turbo.json)                                 | Tier names registered in `globalEnv`                   |
 | [Maintain][Maintain] 💪🏻 | `Element/Maintain/Configuration/Source/CLI/Build/Argument.rs`                                                  | `--Variant`, `--Profile`, `--Flavor`                   |
@@ -534,8 +534,8 @@ tables above show which set applies to each variable.
 | [Mountain][Mountain] ⛰️ | `Element/Mountain/Configuration/Source/LandFixTier.rs`                                                         | Runtime banner, all tiers                              |
 | [Mountain][Mountain] ⛰️ | `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIPCInvoke.rs`      | Per-subsystem dispatch arms                            |
 | [Mountain][Mountain] ⛰️ | `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Tier/Routing/TierRoutesToNode.rs` | Runtime-over-baked route tier resolution               |
-| [Cocoon][Cocoon] 🦋     | `Element/Cocoon/Source/Configuration/BundlePlan.ts`                                                            | Bundle define plan                                     |
-| [Cocoon][Cocoon] 🦋     | `Element/Cocoon/Source/Configuration/Variants.ts`                                                              | Content, hosting and transport variants                |
+| [`Cocoon`][Cocoon] 🦋     | `Element/Cocoon/Source/Configuration/BundlePlan.ts`                                                            | Bundle define plan                                     |
+| [`Cocoon`][Cocoon] 🦋     | `Element/Cocoon/Source/Configuration/Variants.ts`                                                              | Content, hosting and transport variants                |
 | [`Wind`][Wind] 🍃       | `Element/Wind/Source/Utility/Tier.ts`                                                                          | Generated webview-side dispatcher                      |
 | [`Sky`][Sky] 🌌           | `Element/Sky/astro.config.ts`                                                                                  | Vite `define` forwarding, wildcard sweep               |
 

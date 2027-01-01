@@ -1,8 +1,7 @@
 //! # Graph::Structure::Connective::Parse: Connective::Parse
 
 /// Parse canonical graph text back into a folded graph row.
-pub fn Fn(Text:&str) -> Result<super::Struct, Fold_Error> {
-
+pub fn Fn(Text: &str) -> Result<super::Struct, Fold_Error> {
 	let mut Nodes = Vec::new();
 
 	let mut Connections = Vec::new();
@@ -18,15 +17,19 @@ pub fn Fn(Text:&str) -> Result<super::Struct, Fold_Error> {
 
 		match Tag {
 			"node" => {
-				Nodes.push(Node::Parse::Fn(Body).ok_or_else(|| {
-					Fold_Error::Malformed(Line.to_string())
-				})?);
+				Nodes.push(
+					Node::Parse::Fn(Body).ok_or_else(|| {
+						Fold_Error::Malformed(Line.to_string())
+					})?,
+				);
 			},
 
 			"edge" => {
-				Connections.push(Connection::Parse::Fn(Body).ok_or_else(
-					|| Fold_Error::Malformed(Line.to_string()),
-				)?);
+				Connections.push(
+					Connection::Parse::Fn(Body).ok_or_else(|| {
+						Fold_Error::Malformed(Line.to_string())
+					})?,
+				);
 			},
 
 			_ => return Err(Fold_Error::Malformed(Line.to_string())),
@@ -37,9 +40,6 @@ pub fn Fn(Text:&str) -> Result<super::Struct, Fold_Error> {
 }
 
 use crate::Graph::{
-	Structure::{
-		Connection,
-		Fold_Error::StructureFold_Error as Fold_Error,
-	},
+	Structure::{Connection, Fold_Error::StructureFold_Error as Fold_Error},
 	Vocabulary::Node,
 };

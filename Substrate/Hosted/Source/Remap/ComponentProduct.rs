@@ -13,26 +13,21 @@
 
 /// Two descriptors applied to the two parts of a pair.
 pub struct ComponentProduct<A, B> {
+	First: A,
 
-	First:A,
-
-	Second:B,
+	Second: B,
 }
 
 impl<A, B> ComponentProduct<A, B> {
-
 	/// Builds the componentwise product.
-	pub fn New(First:A, Second:B) -> Self { Self { First, Second } }
+	pub fn New(First: A, Second: B) -> Self { Self { First, Second } }
 }
 
 impl<A, B> RemapDescriptor for ComponentProduct<A, B>
 where
 	A: RemapDescriptor,
-
 	B: RemapDescriptor,
-
 {
-
 	type SourceKey = (A::SourceKey, B::SourceKey);
 
 	type DestinationKey = (A::DestinationKey, B::DestinationKey);
@@ -40,7 +35,7 @@ where
 	fn Project(
 		&self,
 
-		Source:&Self::SourceKey,
+		Source: &Self::SourceKey,
 	) -> Result<Self::DestinationKey, ProjectError> {
 		Ok((self.First.Project(&Source.0)?, self.Second.Project(&Source.1)?))
 	}
@@ -53,11 +48,8 @@ where
 impl<A, B> StructuralInjectivity for ComponentProduct<A, B>
 where
 	A: StructuralInjectivity,
-
 	B: StructuralInjectivity,
-
 {
-
 	fn Structural_Proof(&self) -> Result<StructuralProof, Refusal> {
 		let _First = self.First.Structural_Proof()?;
 

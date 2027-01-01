@@ -9,8 +9,7 @@
 //! - Does not reflow a `<table>` block with no closing `</table>`.
 
 /// The text with every `<table>` block re-rendered.
-pub(in crate::Markdown::Table::Format) fn Fn(Text:&str) -> String {
-
+pub(in crate::Markdown::Table::Format) fn Fn(Text: &str) -> String {
 	let mut Out = crate::Text::Builder::TextBuilderRow::New();
 
 	let mut At = 0usize;

@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Enum::Contract(&self, <Domain>, <Value>) ->
-//!   Error::Result::ErrorResultType<Digest::IdentityDigest>`: seals a recorded foreign domain and a
-//!   JSON tree.
+//!   Error::Result::ErrorResultType<Digest::IdentityDigest>`: seals a recorded
+//!   foreign domain and a JSON tree.
 //!
 //! ## Limits
 //!
@@ -12,7 +12,6 @@
 //!   `Serialize` still cannot reach a build key.
 
 impl IdentityProfile {
-
 	/// The digest of a recorded foreign domain and a JSON tree.
 	///
 	/// This is the entry point the recorded sorted vectors are replayed
@@ -27,10 +26,12 @@ impl IdentityProfile {
 	pub fn Contract(
 		&self,
 
-		Domain:&str,
+		Domain: &str,
 
-		Value:&serde_json::Value,
-	) -> super::super::Error::Result::ErrorResultType<super::super::Digest::IdentityDigest> {
+		Value: &serde_json::Value,
+	) -> super::super::Error::Result::ErrorResultType<
+		super::super::Digest::IdentityDigest,
+	> {
 		let Canonical = self.Canonical(Value)?;
 
 		Ok(super::super::Seal::Bytes::Fn(*self, Domain.as_bytes(), &Canonical))

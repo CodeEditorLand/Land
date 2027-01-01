@@ -2,14 +2,13 @@
 
 /// Render the Key projection.
 pub fn Fn(
-	Element:&str,
+	Element: &str,
 
-	Revision:&str,
+	Revision: &str,
 
-	Rows:&[crate::Inventory::Key::Type],
+	Rows: &[crate::Inventory::Key::Type],
 ) -> String {
-
-	let Table:Vec<Vec<String>> = Rows
+	let Table: Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
 			vec![Each.Family.clone(), Each.ID.clone(), Each.Source.clone()]
@@ -18,13 +17,9 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
-
 		"Key",
-
 		Revision,
-
 		&["Family", "ID", "Source"],
-
 		&Table,
 	)
 }

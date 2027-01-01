@@ -17,17 +17,15 @@
 pub struct ChildID(u64);
 
 impl ChildID {
-
 	/// Build a child id from its raw counter value.
-	pub(super) const fn new(value:u64) -> Self { Self(value) }
+	pub(super) const fn new(value: u64) -> Self { Self(value) }
 
 	/// Return the raw supervisor-local identifier.
 	pub const fn get(&self) -> u64 { self.0 }
 }
 
 impl std::fmt::Display for ChildID {
-
-	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		write!(formatter, "{}", self.0)
 	}
 }

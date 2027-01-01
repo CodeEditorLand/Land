@@ -7,12 +7,12 @@
 //!   duplicate or nameless targets.
 //! - `Commit(self) -> Result<Report, Failure>`: classifies each queued target
 //!   (identical bytes are `Unchanged`, compared in bounded chunks through
-//!   `Hosted::File::Same`), stages every changed target to a unique
-//!   sibling temporary file, writes a `Prepared` journal, renames the
-//!   temporaries over their targets in staging order, and only after every
-//!   rename succeeds creates the `.committed` marker (the atomic commit point).
-//!   Existing targets are first moved to sibling `.bak` files so a failed or
-//!   interrupted commit can restore them.
+//!   `Hosted::File::Same`), stages every changed target to a unique sibling
+//!   temporary file, writes a `Prepared` journal, renames the temporaries over
+//!   their targets in staging order, and only after every rename succeeds
+//!   creates the `.committed` marker (the atomic commit point). Existing
+//!   targets are first moved to sibling `.bak` files so a failed or interrupted
+//!   commit can restore them.
 //! - Rollback: a staging, journal, rename or marker failure restores every
 //!   already-replaced target from its backup, removes newly created targets and
 //!   staged temporaries, and returns `Failure { Message, Report }` with
@@ -62,44 +62,41 @@ use std::{
 };
 
 use bbtree::unsync::BBTreeSet;
-
 use serde::{Deserialize, Serialize};
 
 /// Journal schema tag for one file transaction.
-pub const Journal_Schema:&str = "land.file-transaction/1";
+pub const Journal_Schema: &str = "land.file-transaction/1";
 
 /// Substring carried by every transaction-owned sibling file.
-pub const Marker:&str = ".land-transaction-";
+pub const Marker: &str = ".land-transaction-";
 
 /// Options controlling durability, journal placement and fault injection.
 #[derive(Clone, Debug, Default)]
 pub struct Options {
-
 	/// Fsync staged temporaries, journal, marker and (Unix) parent
 	/// directories.
-	pub Durable:bool,
+	pub Durable: bool,
 
 	/// Explicit journal path; default is beside the first changed target.
-	pub Journal:Option<PathBuf>,
+	pub Journal: Option<PathBuf>,
 
 	/// Test hook: fail before renaming entry `N` (0-based).
-	pub Fail_After:Option<usize>,
+	pub Fail_After: Option<usize>,
 }
 
 impl Options {
-
 	/// Default options: not durable, default journal, no injected failure.
 	pub fn New() -> Self { Self::default() }
 
 	/// Enable or disable fsync durability.
-	pub fn With_Durable(mut self, Durable:bool) -> Self {
+	pub fn With_Durable(mut self, Durable: bool) -> Self {
 		self.Durable = Durable;
 
 		self
 	}
 
 	/// Place the journal at an explicit path.
-	pub fn With_Journal(mut self, Journal:impl Into<PathBuf>) -> Self {
+	pub fn With_Journal(mut self, Journal: impl Into<PathBuf>) -> Self {
 		self.Journal = Some(Journal.into());
 
 		self
@@ -109,7 +106,6 @@ impl Options {
 /// Final state of one committed/rolled-back transaction.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum State {
-
 	/// Every changed target now holds the staged bytes.
 	Committed,
 
@@ -123,7 +119,6 @@ pub enum State {
 /// State of one staged target in the report.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Entry_State {
-
 	/// Target was replaced (or created) with the staged bytes.
 	Committed,
 
@@ -140,40 +135,37 @@ pub enum Entry_State {
 /// One target's result row.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Entry_Report {
-
 	/// Absolute target path.
-	pub Path:PathBuf,
+	pub Path: PathBuf,
 
 	/// What happened to this target.
-	pub State:Entry_State,
+	pub State: Entry_State,
 
 	/// Staged byte length.
-	pub Bytes:u64,
+	pub Bytes: u64,
 }
 
 /// Structured result of `Commit` or `Rollback`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Report {
-
 	/// Transaction id used in sibling file names.
-	pub ID:String,
+	pub ID: String,
 
 	/// Final transaction state.
-	pub State:State,
+	pub State: State,
 
 	/// One row per staged target, in staging order.
-	pub Entries:Vec<Entry_Report>,
+	pub Entries: Vec<Entry_Report>,
 
 	/// Journal path when one was written.
-	pub Journal:Option<PathBuf>,
+	pub Journal: Option<PathBuf>,
 
 	/// Non-fatal cleanup problems (for example a leftover backup that
 	/// `Recover` can remove later).
-	pub Problems:Vec<String>,
+	pub Problems: Vec<String>,
 }
 
 impl Report {
-
 	/// Number of targets replaced or created.
 	pub fn Committed(&self) -> usize {
 		self.Entries
@@ -202,17 +194,15 @@ impl Report {
 /// A failed commit/rollback with its structured report.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Failure {
-
 	/// Human-readable cause naming the failing path or operation.
-	pub Message:String,
+	pub Message: String,
 
 	/// Structured per-target state at the failure.
-	pub Report:Report,
+	pub Report: Report,
 }
 
 impl std::fmt::Display for Failure {
-
-	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, Formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter.write_str(&self.Message)
 	}
 }
@@ -222,58 +212,53 @@ impl std::error::Error for Failure {}
 /// Structured result of `Recover`.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Recovery_Report {
-
 	/// Number of journals found and processed.
-	pub Journals:usize,
+	pub Journals: usize,
 
 	/// Number of uncommitted transactions rolled back.
-	pub Rolled_Back:usize,
+	pub Rolled_Back: usize,
 
 	/// Number of committed transactions whose leftovers were cleaned.
-	pub Finalized:usize,
+	pub Finalized: usize,
 
 	/// Number of orphan transaction files removed.
-	pub Removed_Leftovers:usize,
+	pub Removed_Leftovers: usize,
 
 	/// Problems that prevented cleanup; the affected journal is retained.
-	pub Problems:Vec<String>,
+	pub Problems: Vec<String>,
 }
 
 #[derive(Clone, Debug)]
 struct Pending {
+	Target: PathBuf,
 
-	Target:PathBuf,
-
-	Bytes:Vec<u8>,
+	Bytes: Vec<u8>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 struct Journal_Entry {
+	Target: String,
 
-	Target:String,
+	Temp: String,
 
-	Temp:String,
+	Backup: String,
 
-	Backup:String,
-
-	Existed:bool,
+	Existed: bool,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 struct Journal {
+	Schema: String,
 
-	Schema:String,
+	ID: String,
 
-	ID:String,
-
-	Entries:Vec<Journal_Entry>,
+	Entries: Vec<Journal_Entry>,
 }
 
-static NEXT:AtomicU64 = AtomicU64::new(0);
+static NEXT: AtomicU64 = AtomicU64::new(0);
 
 /// One queued target's independent classification outcome.
 enum Classified_Target {
-
 	Unchanged,
 
 	Changed,
@@ -284,30 +269,26 @@ enum Classified_Target {
 /// One queued multi-file write batch.
 #[derive(Clone, Debug)]
 pub struct Transaction {
+	ID: String,
 
-	ID:String,
+	Options: Options,
 
-	Options:Options,
-
-	Entries:Vec<Pending>,
+	Entries: Vec<Pending>,
 }
 
 impl Transaction {
-
 	/// New batch with default options.
 	pub fn New() -> Self { Self::With_Options(Options::New()) }
 
 	/// New batch with explicit options.
-	pub fn With_Options(Options:Options) -> Self {
+	pub fn With_Options(Options: Options) -> Self {
 		let ID = format!(
 			"{}-{}",
-
 			std::process::id(),
-
 			NEXT.fetch_add(1, Ordering::Relaxed)
 		);
 
-		Transaction { ID, Options, Entries:Vec::new() }
+		Transaction { ID, Options, Entries: Vec::new() }
 	}
 
 	/// Transaction id used in sibling temporary/backup/journal names.
@@ -317,16 +298,15 @@ impl Transaction {
 	pub fn Stage(
 		&mut self,
 
-		Target:impl Into<PathBuf>,
+		Target: impl Into<PathBuf>,
 
-		Bytes:impl Into<Vec<u8>>,
+		Bytes: impl Into<Vec<u8>>,
 	) -> Result<(), String> {
 		let Target = Absolute(&Target.into())?;
 
 		if Target.file_name().is_none() {
 			return Err(format!(
 				"transaction target {} has no file name",
-
 				Target.display()
 			));
 		}
@@ -334,12 +314,11 @@ impl Transaction {
 		if self.Entries.iter().any(|Each| Each.Target == Target) {
 			return Err(format!(
 				"transaction target {} is staged more than once",
-
 				Target.display()
 			));
 		}
 
-		self.Entries.push(Pending { Target, Bytes:Bytes.into() });
+		self.Entries.push(Pending { Target, Bytes: Bytes.into() });
 
 		Ok(())
 	}
@@ -348,9 +327,9 @@ impl Transaction {
 	pub fn Stage_Text(
 		&mut self,
 
-		Target:impl Into<PathBuf>,
+		Target: impl Into<PathBuf>,
 
-		Text:&str,
+		Text: &str,
 	) -> Result<(), String> {
 		self.Stage(Target, Text.as_bytes().to_vec())
 	}
@@ -362,31 +341,31 @@ impl Transaction {
 
 		let Durable = self.Options.Durable;
 
-		let mut Reports:Vec<Option<Entry_Report>> = self
+		let mut Reports: Vec<Option<Entry_Report>> = self
 			.Entries
 			.iter()
 			.map(|Each| {
 				Some(Entry_Report {
-					Path:Each.Target.clone(),
-					State:Entry_State::Unchanged,
-					Bytes:Each.Bytes.len() as u64,
+					Path: Each.Target.clone(),
+					State: Entry_State::Unchanged,
+					Bytes: Each.Bytes.len() as u64,
 				})
 			})
 			.collect();
 
-		let mut Changed:Vec<usize> = Vec::new();
+		let mut Changed: Vec<usize> = Vec::new();
 
 		// Classify every target independently (symlink/regular-file check plus
-		// bounded-chunk File::Same byte compare); run concurrently on the shared
-		// Hosted Rayon pool (wasm sequential) and fold in staging order below so
-		// the first failing target and the Changed list match the sequential pass.
-		let Classify = |Each:&Pending| -> Classified_Target {
+		// bounded-chunk File::Same byte compare); run concurrently on the
+		// shared Hosted Rayon pool (wasm sequential) and fold in staging order
+		// below so the first failing target and the Changed list match the
+		// sequential pass.
+		let Classify = |Each: &Pending| -> Classified_Target {
 			match std::fs::symlink_metadata(&Each.Target) {
 				Ok(Meta) => {
 					if Meta.file_type().is_symlink() {
 						return Classified_Target::Fail(format!(
 							"{}: refusing to replace a symbolic link",
-
 							Each.Target.display()
 						));
 					}
@@ -394,7 +373,6 @@ impl Transaction {
 					if !Meta.is_file() {
 						return Classified_Target::Fail(format!(
 							"{}: target is not a regular file",
-
 							Each.Target.display()
 						));
 					}
@@ -410,27 +388,22 @@ impl Transaction {
 					Classified_Target::Changed
 				},
 
-				Err(Why) => Classified_Target::Fail(format!(
-					"{}: {Why}",
-
-					Each.Target.display()
-				)),
+				Err(Why) => {
+					Classified_Target::Fail(format!(
+						"{}: {Why}",
+						Each.Target.display()
+					))
+				},
 			}
 		};
 
 		#[cfg(not(target_family = "wasm"))]
-		let Classified:Vec<Classified_Target> = crate::Execution::Rayon::Map(
-			&self.Entries,
-
-			|Each| Classify(Each),
-		);
+		let Classified: Vec<Classified_Target> =
+			crate::Execution::Rayon::Map(&self.Entries, |Each| Classify(Each));
 
 		#[cfg(target_family = "wasm")]
-		let Classified:Vec<Classified_Target> = self
-			.Entries
-			.iter()
-			.map(|Each| Classify(Each))
-			.collect();
+		let Classified: Vec<Classified_Target> =
+			self.Entries.iter().map(|Each| Classify(Each)).collect();
 
 		for (Index, Outcome) in Classified.into_iter().enumerate() {
 			match Outcome {
@@ -443,17 +416,12 @@ impl Transaction {
 
 					return Err(Failure {
 						Message,
-						Report:Fail_Report(
+						Report: Fail_Report(
 							ID,
-
 							&mut Reports,
-
 							&Changed,
-
 							Entry_State::Failed,
-
 							None,
-
 							Vec::new(),
 						),
 					});
@@ -464,18 +432,18 @@ impl Transaction {
 		if Changed.is_empty() {
 			return Ok(Report {
 				ID,
-				State:State::Nothing_To_Do,
-				Entries:Reports.into_iter().flatten().collect(),
-				Journal:None,
-				Problems:Vec::new(),
+				State: State::Nothing_To_Do,
+				Entries: Reports.into_iter().flatten().collect(),
+				Journal: None,
+				Problems: Vec::new(),
 			});
 		}
 
-		let mut Journal_Entries:Vec<Journal_Entry> = Vec::new();
+		let mut Journal_Entries: Vec<Journal_Entry> = Vec::new();
 
-		let mut Staged:Vec<PathBuf> = Vec::new();
+		let mut Staged: Vec<PathBuf> = Vec::new();
 
-		let mut Staging_Failure:Option<String> = None;
+		let mut Staging_Failure: Option<String> = None;
 
 		for &Index in &Changed {
 			let Pending = &self.Entries[Index];
@@ -486,7 +454,6 @@ impl Transaction {
 
 			if let Err(Why) =
 				Stage_Temp(&Pending.Target, &Temp, &Pending.Bytes, Durable)
-
 			{
 				Staging_Failure = Some(Why);
 
@@ -496,10 +463,10 @@ impl Transaction {
 			Staged.push(Temp.clone());
 
 			Journal_Entries.push(Journal_Entry {
-				Target:Pending.Target.to_string_lossy().into_owned(),
-				Temp:Temp.to_string_lossy().into_owned(),
-				Backup:Backup.to_string_lossy().into_owned(),
-				Existed:true,
+				Target: Pending.Target.to_string_lossy().into_owned(),
+				Temp: Temp.to_string_lossy().into_owned(),
+				Backup: Backup.to_string_lossy().into_owned(),
+				Existed: true,
 			});
 		}
 
@@ -510,17 +477,12 @@ impl Transaction {
 
 			return Err(Failure {
 				Message,
-				Report:Fail_Report(
+				Report: Fail_Report(
 					ID,
-
 					&mut Reports,
-
 					&Changed,
-
 					Entry_State::Rolled_Back,
-
 					None,
-
 					Vec::new(),
 				),
 			});
@@ -541,18 +503,13 @@ impl Transaction {
 						Cleanup_Staged(&Staged);
 
 						return Err(Failure {
-							Message:Why,
-							Report:Fail_Report(
+							Message: Why,
+							Report: Fail_Report(
 								ID,
-
 								&mut Reports,
-
 								&Changed,
-
 								Entry_State::Rolled_Back,
-
 								None,
-
 								Vec::new(),
 							),
 						});
@@ -573,31 +530,25 @@ impl Transaction {
 		};
 
 		let Journal_Record = Journal {
-			Schema:Journal_Schema.to_string(),
+			Schema: Journal_Schema.to_string(),
 
-			ID:ID.clone(),
+			ID: ID.clone(),
 
-			Entries:Journal_Entries.clone(),
+			Entries: Journal_Entries.clone(),
 		};
 
 		if let Err(Why) = Write_Journal(&Journal_Path, &Journal_Record, Durable)
-
 		{
 			Cleanup_Staged(&Staged);
 
 			return Err(Failure {
-				Message:Why,
-				Report:Fail_Report(
+				Message: Why,
+				Report: Fail_Report(
 					ID,
-
 					&mut Reports,
-
 					&Changed,
-
 					Entry_State::Rolled_Back,
-
 					None,
-
 					Vec::new(),
 				),
 			});
@@ -605,7 +556,7 @@ impl Transaction {
 
 		let Marker_Path = Marker_Path_Of(&Journal_Path);
 
-		let mut Failure_Message:Option<String> = None;
+		let mut Failure_Message: Option<String> = None;
 
 		for (Position, Entry) in Journal_Entries.iter().enumerate() {
 			if let Some(Limit) = self.Options.Fail_After {
@@ -630,7 +581,6 @@ impl Transaction {
 				if let Err(Why) = std::fs::rename(Target, Backup) {
 					Failure_Message = Some(format!(
 						"{}: move existing target to backup: {Why}",
-
 						Target.display()
 					));
 
@@ -660,7 +610,7 @@ impl Transaction {
 		}
 
 		if let Some(Message) = Failure_Message {
-			let mut Problems:Vec<String> = Vec::new();
+			let mut Problems: Vec<String> = Vec::new();
 
 			Rollback_Entries(&Journal_Entries, &mut Problems);
 
@@ -672,24 +622,19 @@ impl Transaction {
 
 			return Err(Failure {
 				Message,
-				Report:Fail_Report(
+				Report: Fail_Report(
 					ID,
-
 					&mut Reports,
-
 					&Changed,
-
 					Entry_State::Rolled_Back,
-
 					Some(Journal_Path),
-
 					Problems,
 				),
 			});
 		}
 
 		if let Err(Why) = Create_Marker(&Marker_Path, Durable) {
-			let mut Problems:Vec<String> = Vec::new();
+			let mut Problems: Vec<String> = Vec::new();
 
 			Rollback_Entries(&Journal_Entries, &mut Problems);
 
@@ -698,28 +643,22 @@ impl Transaction {
 			}
 
 			return Err(Failure {
-				Message:format!(
+				Message: format!(
 					"commit marker {}: {Why}",
-
 					Marker_Path.display()
 				),
-				Report:Fail_Report(
+				Report: Fail_Report(
 					ID,
-
 					&mut Reports,
-
 					&Changed,
-
 					Entry_State::Rolled_Back,
-
 					Some(Journal_Path),
-
 					Problems,
 				),
 			});
 		}
 
-		let mut Problems:Vec<String> = Vec::new();
+		let mut Problems: Vec<String> = Vec::new();
 
 		for Entry in &Journal_Entries {
 			if Entry.Existed {
@@ -729,7 +668,6 @@ impl Transaction {
 					if let Err(Why) = std::fs::remove_file(Backup) {
 						Problems.push(format!(
 							"remove backup {}: {Why}",
-
 							Backup.display()
 						));
 					}
@@ -741,7 +679,6 @@ impl Transaction {
 			if Why.kind() != std::io::ErrorKind::NotFound {
 				Problems.push(format!(
 					"remove journal {}: {Why}",
-
 					Journal_Path.display()
 				));
 			}
@@ -751,7 +688,6 @@ impl Transaction {
 			if Why.kind() != std::io::ErrorKind::NotFound {
 				Problems.push(format!(
 					"remove commit marker {}: {Why}",
-
 					Marker_Path.display()
 				));
 			}
@@ -765,32 +701,29 @@ impl Transaction {
 
 		Ok(Report {
 			ID,
-			State:State::Committed,
-			Entries:Reports.into_iter().flatten().collect(),
-			Journal:Some(Journal_Path),
+			State: State::Committed,
+			Entries: Reports.into_iter().flatten().collect(),
+			Journal: Some(Journal_Path),
 			Problems,
 		})
 	}
 }
 
 impl Default for Transaction {
-
 	fn default() -> Self { Self::New() }
 }
 
-fn Cleanup_Staged(Staged:&[PathBuf]) {
-
+fn Cleanup_Staged(Staged: &[PathBuf]) {
 	for Temp in Staged {
 		let _ = std::fs::remove_file(Temp);
 	}
 }
 
 fn Rolled_Report(
-	Reports:&mut [Option<Entry_Report>],
+	Reports: &mut [Option<Entry_Report>],
 
-	Changed:&[usize],
+	Changed: &[usize],
 ) -> Vec<Entry_Report> {
-
 	for Index in Changed {
 		if let Some(Entry) = Reports[*Index].as_mut() {
 			Entry.State = Entry_State::Rolled_Back;
@@ -801,19 +734,18 @@ fn Rolled_Report(
 }
 
 fn Fail_Report(
-	ID:String,
+	ID: String,
 
-	Reports:&mut [Option<Entry_Report>],
+	Reports: &mut [Option<Entry_Report>],
 
-	Changed:&[usize],
+	Changed: &[usize],
 
-	State_Of_Changed:Entry_State,
+	State_Of_Changed: Entry_State,
 
-	Journal:Option<PathBuf>,
+	Journal: Option<PathBuf>,
 
-	Problems:Vec<String>,
+	Problems: Vec<String>,
 ) -> Report {
-
 	for Index in Changed {
 		if let Some(Entry) = Reports[*Index].as_mut() {
 			Entry.State = State_Of_Changed;
@@ -823,9 +755,12 @@ fn Fail_Report(
 	Report {
 		ID,
 
-		State:State::Rolled_Back,
+		State: State::Rolled_Back,
 
-		Entries:Reports.iter_mut().filter_map(Option::take).collect::<Vec<_>>(),
+		Entries: Reports
+			.iter_mut()
+			.filter_map(Option::take)
+			.collect::<Vec<_>>(),
 
 		Journal,
 
@@ -833,8 +768,7 @@ fn Fail_Report(
 	}
 }
 
-fn Absolute(Path:&Path) -> Result<PathBuf, String> {
-
+fn Absolute(Path: &Path) -> Result<PathBuf, String> {
 	if Path.is_absolute() {
 		return Ok(Path.to_path_buf());
 	}
@@ -844,15 +778,13 @@ fn Absolute(Path:&Path) -> Result<PathBuf, String> {
 		.map_err(|Why| format!("resolve {}: {Why}", Path.display()))
 }
 
-fn Name_Of(Path:&Path) -> String {
-
+fn Name_Of(Path: &Path) -> String {
 	Path.file_name()
 		.map(|Each| Each.to_string_lossy().into_owned())
 		.unwrap_or_else(|| String::from("file"))
 }
 
-fn Sibling_Path(Target:&Path, ID:&str, Suffix:&str) -> PathBuf {
-
+fn Sibling_Path(Target: &Path, ID: &str, Suffix: &str) -> PathBuf {
 	let Name = Name_Of(Target);
 
 	let Parent = Target
@@ -863,18 +795,15 @@ fn Sibling_Path(Target:&Path, ID:&str, Suffix:&str) -> PathBuf {
 	Parent.join(format!(".{Name}{Marker}{ID}.{Suffix}"))
 }
 
-fn Temp_Path(Target:&Path, ID:&str) -> PathBuf {
-
+fn Temp_Path(Target: &Path, ID: &str) -> PathBuf {
 	Sibling_Path(Target, ID, "tmp")
 }
 
-fn Backup_Path(Target:&Path, ID:&str) -> PathBuf {
-
+fn Backup_Path(Target: &Path, ID: &str) -> PathBuf {
 	Sibling_Path(Target, ID, "bak")
 }
 
-fn Marker_Path_Of(Journal:&Path) -> PathBuf {
-
+fn Marker_Path_Of(Journal: &Path) -> PathBuf {
 	let Name = Journal
 		.file_name()
 		.map(|Each| Each.to_string_lossy().into_owned())
@@ -891,10 +820,8 @@ fn Marker_Path_Of(Journal:&Path) -> PathBuf {
 }
 
 /// Whether a file name belongs to the transaction protocol.
-pub fn Is_Leftover_Name(Name:&str) -> bool {
-
+pub fn Is_Leftover_Name(Name: &str) -> bool {
 	Name.contains(Marker)
-
 		&& (Name.ends_with(".tmp")
 			|| Name.ends_with(".bak")
 			|| Name.ends_with(".journal")
@@ -902,15 +829,14 @@ pub fn Is_Leftover_Name(Name:&str) -> bool {
 }
 
 fn Stage_Temp(
-	Target:&Path,
+	Target: &Path,
 
-	Temp:&Path,
+	Temp: &Path,
 
-	Bytes:&[u8],
+	Bytes: &[u8],
 
-	Durable:bool,
+	Durable: bool,
 ) -> Result<(), String> {
-
 	if let Some(Parent) = Target.parent() {
 		if !Parent.as_os_str().is_empty() {
 			std::fs::create_dir_all(Parent).map_err(|Why| {
@@ -944,13 +870,12 @@ fn Stage_Temp(
 }
 
 fn Write_Journal(
-	At:&Path,
+	At: &Path,
 
-	Record:&Journal,
+	Record: &Journal,
 
-	Durable:bool,
+	Durable: bool,
 ) -> Result<(), String> {
-
 	if let Some(Parent) = At.parent() {
 		if !Parent.as_os_str().is_empty() {
 			std::fs::create_dir_all(Parent).map_err(|Why| {
@@ -964,9 +889,7 @@ fn Write_Journal(
 
 	let Temp = At.with_file_name(format!(
 		".{}.{}.tmp",
-
 		Name_Of(At),
-
 		std::process::id()
 	));
 
@@ -1002,7 +925,6 @@ fn Write_Journal(
 
 				return Err(format!(
 					"journal {}: rename failed: {First}; remove failed: {Remove}",
-
 					At.display()
 				));
 			}
@@ -1013,7 +935,6 @@ fn Write_Journal(
 
 			return Err(format!(
 				"journal {}: rename failed: {First}; retry: {Second}",
-
 				At.display()
 			));
 		}
@@ -1026,8 +947,7 @@ fn Write_Journal(
 	Ok(())
 }
 
-fn Create_Marker(At:&Path, Durable:bool) -> std::io::Result<()> {
-
+fn Create_Marker(At: &Path, Durable: bool) -> std::io::Result<()> {
 	let mut File = OpenOptions::new().write(true).create_new(true).open(At)?;
 
 	File.write_all(b"committed\n")?;
@@ -1046,16 +966,13 @@ fn Create_Marker(At:&Path, Durable:bool) -> std::io::Result<()> {
 }
 
 #[cfg(unix)]
-fn Sync_Parent(At:&Path) {
-
+fn Sync_Parent(At: &Path) {
 	if let Some(Parent) = At.parent() {
 		if let Ok(Directory) = std::fs::File::open(Parent) {
 			if let Err(Error) = Directory.sync_all() {
 				crate::BestEffort_Stderr!(
 					"[File] Failed to sync parent directory {}: {}\n",
-
 					Parent.display(),
-
 					Error
 				);
 			}
@@ -1064,10 +981,9 @@ fn Sync_Parent(At:&Path) {
 }
 
 #[cfg(not(unix))]
-fn Sync_Parent(_At:&Path) {}
+fn Sync_Parent(_At: &Path) {}
 
-fn Rollback_Entries(Entries:&[Journal_Entry], Problems:&mut Vec<String>) {
-
+fn Rollback_Entries(Entries: &[Journal_Entry], Problems: &mut Vec<String>) {
 	for Entry in Entries.iter().rev() {
 		let Target = Path::new(&Entry.Target);
 
@@ -1080,7 +996,6 @@ fn Rollback_Entries(Entries:&[Journal_Entry], Problems:&mut Vec<String>) {
 				if let Err(Why) = std::fs::remove_file(Target) {
 					Problems.push(format!(
 						"rollback remove {}: {Why}",
-
 						Target.display()
 					));
 
@@ -1091,9 +1006,7 @@ fn Rollback_Entries(Entries:&[Journal_Entry], Problems:&mut Vec<String>) {
 			if let Err(Why) = std::fs::rename(Backup, Target) {
 				Problems.push(format!(
 					"rollback restore {} from {}: {Why}",
-
 					Target.display(),
-
 					Backup.display()
 				));
 
@@ -1103,7 +1016,6 @@ fn Rollback_Entries(Entries:&[Journal_Entry], Problems:&mut Vec<String>) {
 			if let Err(Why) = std::fs::remove_file(Target) {
 				Problems.push(format!(
 					"rollback remove new target {}: {Why}",
-
 					Target.display()
 				));
 
@@ -1119,8 +1031,7 @@ fn Rollback_Entries(Entries:&[Journal_Entry], Problems:&mut Vec<String>) {
 
 /// Recover crash leftovers below `Directory`: finalize committed transactions,
 /// roll back uncommitted journals and remove orphan transaction files.
-pub fn Recover(Directory:&Path) -> Recovery_Report {
-
+pub fn Recover(Directory: &Path) -> Recovery_Report {
 	let mut Report = Recovery_Report::default();
 
 	let Root = match Absolute(Directory) {
@@ -1136,14 +1047,13 @@ pub fn Recover(Directory:&Path) -> Recovery_Report {
 	if !Root.is_dir() {
 		Report.Problems.push(format!(
 			"recover root {} is not a directory",
-
 			Root.display()
 		));
 
 		return Report;
 	}
 
-	let mut Files:Vec<PathBuf> = walkdir::WalkDir::new(&Root)
+	let mut Files: Vec<PathBuf> = walkdir::WalkDir::new(&Root)
 		.into_iter()
 		.filter_map(Result::ok)
 		.filter(|Each| Each.file_type().is_file())
@@ -1152,7 +1062,7 @@ pub fn Recover(Directory:&Path) -> Recovery_Report {
 
 	Files.sort();
 
-	let Journals:Vec<PathBuf> = Files
+	let Journals: Vec<PathBuf> = Files
 		.iter()
 		.filter(|Each| {
 			let Name = Name_Of(Each);
@@ -1162,7 +1072,7 @@ pub fn Recover(Directory:&Path) -> Recovery_Report {
 		.cloned()
 		.collect();
 
-	let mut Protected:BBTreeSet<PathBuf> = BBTreeSet::new();
+	let mut Protected: BBTreeSet<PathBuf> = BBTreeSet::new();
 
 	for Journal_Path in Journals {
 		let Handle = match std::fs::File::open(&Journal_Path) {
@@ -1177,25 +1087,25 @@ pub fn Recover(Directory:&Path) -> Recovery_Report {
 			},
 		};
 
-		let Record:Journal = match serde_json::from_reader(
-			std::io::BufReader::new(Handle),
-		) {
-			Ok(Record) => Record,
+		let Record: Journal =
+			match serde_json::from_reader(std::io::BufReader::new(Handle)) {
+				Ok(Record) => Record,
 
-			Err(Why) => {
-				Report
-					.Problems
-					.push(format!("journal {}: {Why}", Journal_Path.display()));
+				Err(Why) => {
+					Report.Problems.push(format!(
+						"journal {}: {Why}",
+						Journal_Path.display()
+					));
 
-				for Each in Files.iter() {
-					if Each.parent() == Journal_Path.parent() {
-						Protected.insert(Each.clone());
+					for Each in Files.iter() {
+						if Each.parent() == Journal_Path.parent() {
+							Protected.insert(Each.clone());
+						}
 					}
-				}
 
-				continue;
-			},
-		};
+					continue;
+				},
+			};
 
 		Report.Journals += 1;
 
@@ -1212,7 +1122,6 @@ pub fn Recover(Directory:&Path) -> Recovery_Report {
 						if let Err(Why) = std::fs::remove_file(Each) {
 							Report.Problems.push(format!(
 								"finalize remove {}: {Why}",
-
 								Each.display()
 							));
 						}
@@ -1225,7 +1134,6 @@ pub fn Recover(Directory:&Path) -> Recovery_Report {
 					if let Err(Why) = std::fs::remove_file(Each) {
 						Report.Problems.push(format!(
 							"finalize remove {}: {Why}",
-
 							Each.display()
 						));
 					}
@@ -1234,7 +1142,7 @@ pub fn Recover(Directory:&Path) -> Recovery_Report {
 
 			Report.Finalized += 1;
 		} else {
-			let mut Problems:Vec<String> = Vec::new();
+			let mut Problems: Vec<String> = Vec::new();
 
 			Rollback_Entries(&Record.Entries, &mut Problems);
 
@@ -1243,7 +1151,6 @@ pub fn Recover(Directory:&Path) -> Recovery_Report {
 					if Why.kind() != std::io::ErrorKind::NotFound {
 						Report.Problems.push(format!(
 							"remove journal {}: {Why}",
-
 							Journal_Path.display()
 						));
 					}

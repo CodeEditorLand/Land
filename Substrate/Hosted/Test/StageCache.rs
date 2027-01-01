@@ -597,7 +597,6 @@ fn Probe_Reports_MissingCorruptOutputsAndPartialRegeneration() {
 
 	let Sentinel = vec![
 		Output_At(&First, &First_Digest),
-
 		Output {
 			At: Second.to_string_lossy().into_owned(),
 
@@ -625,7 +624,6 @@ fn Probe_Reports_MissingCorruptOutputsAndPartialRegeneration() {
 
 	assert_eq!(
 		Probe(&Manager, &Identity, Files_Current).Why(),
-
 		Why_Rebuilt::Output_Missing
 	);
 
@@ -638,7 +636,6 @@ fn Probe_Reports_MissingCorruptOutputsAndPartialRegeneration() {
 
 #[test]
 fn Probe_Reports_InterruptedWriteAndIgnoresTempSiblings() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let Root = Temporary("interrupted");
@@ -651,7 +648,6 @@ fn Probe_Reports_InterruptedWriteAndIgnoresTempSiblings() {
 
 	let Manager = Manager::New(
 		Root.join("cache"),
-
 		Policy::Persistent().With_Limits(Zero_Grace_Limits()),
 	);
 
@@ -669,7 +665,6 @@ fn Probe_Reports_InterruptedWriteAndIgnoresTempSiblings() {
 
 	let Temp_Entry = Parent.join(format!(
 		"{}interrupted.tmp",
-
 		Hosted::Cache::Manager::Temp_Prefix
 	));
 
@@ -747,7 +742,6 @@ fn Probe_Reports_InterruptedWriteAndIgnoresTempSiblings() {
 
 #[test]
 fn Probe_Reports_EvictedEntriesAsMissAndRebuilds() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let Root = Temporary("evict");
@@ -805,7 +799,6 @@ fn Probe_Reports_EvictedEntriesAsMissAndRebuilds() {
 
 	let Capacity = Manager::New(
 		Root.join("capacity"),
-
 		Policy::Persistent().With_Limits(Limits),
 	);
 
@@ -848,7 +841,6 @@ fn Probe_Reports_EvictedEntriesAsMissAndRebuilds() {
 
 #[test]
 fn Probe_Reports_UncacheableIdentity() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let Root = Temporary("uncacheable");
@@ -870,11 +862,8 @@ fn Probe_Reports_UncacheableIdentity() {
 
 	assert!(!Record(
 		&Manager,
-
 		&Root,
-
 		&Incomplete,
-
 		&Marker::New("Test.Stage", &Incomplete, "digest", Vec::new()),
 	));
 
@@ -884,7 +873,6 @@ fn Probe_Reports_UncacheableIdentity() {
 
 	assert_eq!(
 		Probe(&Manager, &Bad_Namespace, Files_Current).Why(),
-
 		Why_Rebuilt::Uncacheable
 	);
 
@@ -894,7 +882,6 @@ fn Probe_Reports_UncacheableIdentity() {
 
 	assert_eq!(
 		Probe(&Manager, &Bad_Name, Files_Current).Why(),
-
 		Why_Rebuilt::Uncacheable
 	);
 
@@ -903,7 +890,6 @@ fn Probe_Reports_UncacheableIdentity() {
 
 #[test]
 fn Probe_Reports_DisabledCacheAndRecordRefuses() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let Root = Temporary("disabled");
@@ -960,7 +946,6 @@ fn Probe_Reports_DisabledCacheAndRecordRefuses() {
 
 #[test]
 fn Digest_Outputs_IsOrderSensitiveAndMatchesRecordedMarker() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let First = Output { At: String::from("a"), Digest: String::from("1") };
@@ -979,14 +964,12 @@ fn Digest_Outputs_IsOrderSensitiveAndMatchesRecordedMarker() {
 
 	assert_eq!(
 		Digest_Outputs(&Forward),
-
 		Hosted::Stage::Digest_Parts(&["a\t1", "b\t2"])
 	);
 }
 
 #[test]
 fn SharedRootResolvesWorktreesAndOverride() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let Base = Temporary("shared-root");
@@ -1011,7 +994,6 @@ fn SharedRootResolvesWorktreesAndOverride() {
 
 	std::fs::write(
 		Linked.join(".git"),
-
 		format!("gitdir: {}\n", Main.join(".git/worktrees/wt").display()),
 	)
 	.expect("gitdir pointer");
@@ -1026,7 +1008,6 @@ fn SharedRootResolvesWorktreesAndOverride() {
 
 	assert_eq!(
 		Hosted::Stage::Cache::Manager_Of(&Main).Root(),
-
 		Hosted::Stage::Cache::Manager_Of(&Linked).Root()
 	);
 
@@ -1051,7 +1032,6 @@ fn SharedRootResolvesWorktreesAndOverride() {
 
 	assert_eq!(
 		Hosted::Cache::Shared::Root(&Linked),
-
 		Main.join("relative-cache")
 	);
 
@@ -1062,7 +1042,6 @@ fn SharedRootResolvesWorktreesAndOverride() {
 
 #[test]
 fn RecordStoresObjectsAndProbeRestoreRepairsAnotherWorktreeRoot() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let Base = Temporary("restore");
@@ -1109,7 +1088,6 @@ fn RecordStoresObjectsAndProbeRestoreRepairsAnotherWorktreeRoot() {
 
 	assert_eq!(
 		Read_Object(&Manager, &Digest).as_deref(),
-
 		Some(Content.as_slice())
 	);
 
@@ -1119,7 +1097,6 @@ fn RecordStoresObjectsAndProbeRestoreRepairsAnotherWorktreeRoot() {
 
 	assert_eq!(
 		Files_Current_At(&Second_Root, &Marker.Outputs),
-
 		Output_State::Missing
 	);
 
@@ -1137,14 +1114,12 @@ fn RecordStoresObjectsAndProbeRestoreRepairsAnotherWorktreeRoot() {
 
 	assert_eq!(
 		std::fs::read(&Second_Output).expect("restored output"),
-
 		Content
 	);
 
 	// A corrupt object never restores and never hits.
 	std::fs::write(
 		Manager.Root().join(Objects_Directory).join(&Digest),
-
 		b"poisoned",
 	)
 	.expect("corrupt object");
@@ -1185,7 +1160,6 @@ fn RecordStoresObjectsAndProbeRestoreRepairsAnotherWorktreeRoot() {
 
 #[test]
 fn CollectRemovesOrphanObjectsAndRespectsLeases() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let Root = Temporary("collect");
@@ -1209,7 +1183,6 @@ fn CollectRemovesOrphanObjectsAndRespectsLeases() {
 
 	let Manager = Manager::New(
 		Root.join("cache"),
-
 		Policy::Persistent().With_Limits(Limits),
 	);
 
@@ -1252,7 +1225,6 @@ fn CollectRemovesOrphanObjectsAndRespectsLeases() {
 
 #[test]
 fn SweepObjectsRemovesOnlyOldUnreferencedCanonicalAndTempFiles() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let Root = Temporary("sweep-objects");
@@ -1329,7 +1301,6 @@ fn SweepObjectsRemovesOnlyOldUnreferencedCanonicalAndTempFiles() {
 
 #[test]
 fn RecordStoresDirectoryManifestAndRestoresAnotherWorktreeRoot() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let Base = Temporary("directory");
@@ -1385,7 +1356,6 @@ fn RecordStoresDirectoryManifestAndRestoresAnotherWorktreeRoot() {
 		Hosted::Digest::Tree::Parse_Manifest(&Manifest)
 			.expect("manifest rows")
 			.len(),
-
 		2
 	);
 
@@ -1397,7 +1367,6 @@ fn RecordStoresDirectoryManifestAndRestoresAnotherWorktreeRoot() {
 
 	assert_eq!(
 		Outputs_Current_At(&Second_Root, &Marker.Outputs),
-
 		Output_State::Missing
 	);
 
@@ -1406,7 +1375,6 @@ fn RecordStoresDirectoryManifestAndRestoresAnotherWorktreeRoot() {
 			Outputs_Current_At(&Second_Root, Outputs)
 		})
 		.Why(),
-
 		Why_Rebuilt::Output_Missing
 	);
 
@@ -1420,13 +1388,11 @@ fn RecordStoresDirectoryManifestAndRestoresAnotherWorktreeRoot() {
 	assert_eq!(
 		std::fs::read(Second_Dir.join("Pages").join("Guide.md"))
 			.expect("restored guide"),
-
 		b"# Guide\n"
 	);
 
 	assert_eq!(
 		Hosted::Digest::Tree::Directory(&Second_Dir).expect("restored tree").0,
-
 		Digest
 	);
 
@@ -1436,7 +1402,6 @@ fn RecordStoresDirectoryManifestAndRestoresAnotherWorktreeRoot() {
 
 	assert_eq!(
 		Outputs_Current_At(&Second_Root, &Marker.Outputs),
-
 		Output_State::Changed
 	);
 
@@ -1449,7 +1414,6 @@ fn RecordStoresDirectoryManifestAndRestoresAnotherWorktreeRoot() {
 
 	assert_eq!(
 		std::fs::read(Second_Dir.join("README.md")).expect("healed readme"),
-
 		b"# Manual\n"
 	);
 
@@ -1472,7 +1436,6 @@ fn RecordStoresDirectoryManifestAndRestoresAnotherWorktreeRoot() {
 
 	std::fs::write(
 		Object_Path(&Manager, &Child).expect("child path"),
-
 		b"poisoned",
 	)
 	.expect("corrupt child");
@@ -1504,7 +1467,6 @@ fn RecordStoresDirectoryManifestAndRestoresAnotherWorktreeRoot() {
 	// A corrupt manifest object never restores; re-recording heals it.
 	std::fs::write(
 		Tree_Object_Path(&Manager, &Digest).expect("tree path"),
-
 		b"poisoned manifest",
 	)
 	.expect("corrupt manifest");
@@ -1534,7 +1496,6 @@ fn RecordStoresDirectoryManifestAndRestoresAnotherWorktreeRoot() {
 
 #[test]
 fn RecordStoresSectionBytesAndProbeRestoreUsesSectionHook() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let Root = Temporary("section");
@@ -1551,7 +1512,6 @@ fn RecordStoresSectionBytesAndProbeRestoreUsesSectionHook() {
 
 	let Marker = Marker_Of(
 		&Identity,
-
 		vec![Output { At: At.to_string(), Digest: Digest.clone() }],
 	);
 
@@ -1561,7 +1521,6 @@ fn RecordStoresSectionBytesAndProbeRestoreUsesSectionHook() {
 
 	assert_eq!(
 		Read_Object(&Manager, &Digest).as_deref(),
-
 		Some(Bytes.as_slice())
 	);
 
@@ -1600,7 +1559,6 @@ fn RecordStoresSectionBytesAndProbeRestoreUsesSectionHook() {
 
 	assert_eq!(
 		Probe(&Manager, &Identity, &Current).Why(),
-
 		Why_Rebuilt::Output_Missing
 	);
 
@@ -1625,7 +1583,6 @@ fn RecordStoresSectionBytesAndProbeRestoreUsesSectionHook() {
 
 	std::fs::write(
 		Object_Path(&Manager, &Digest).expect("object path"),
-
 		b"poisoned",
 	)
 	.expect("corrupt section");
@@ -1657,7 +1614,6 @@ fn RecordStoresSectionBytesAndProbeRestoreUsesSectionHook() {
 
 	let Bad_Marker = Marker_Of(
 		&Other_Identity,
-
 		vec![Output { At: At.to_string(), Digest: Digest.clone() }],
 	);
 
@@ -1674,7 +1630,6 @@ fn RecordStoresSectionBytesAndProbeRestoreUsesSectionHook() {
 
 	let Virtual_Marker = Marker_Of(
 		&Other_Identity,
-
 		vec![Output {
 			At: Virtual_At.to_string(),
 
@@ -1686,13 +1641,9 @@ fn RecordStoresSectionBytesAndProbeRestoreUsesSectionHook() {
 
 	assert!(Record_With(
 		&Manager,
-
 		&Root,
-
 		&Other_Identity,
-
 		&Virtual_Marker,
-
 		|_| {
 			Read_Called.set(true);
 
@@ -1706,7 +1657,6 @@ fn RecordStoresSectionBytesAndProbeRestoreUsesSectionHook() {
 
 	assert_eq!(
 		Outputs_Current_At(&Root, &Virtual_Marker.Outputs),
-
 		Output_State::Missing
 	);
 
@@ -1714,13 +1664,9 @@ fn RecordStoresSectionBytesAndProbeRestoreUsesSectionHook() {
 
 	let _ = Probe_Restore_With(
 		&Manager,
-
 		&Root,
-
 		&Other_Identity,
-
 		|_| Output_State::Missing,
-
 		|_, _| {
 			Virtual_Hook_Called.set(true);
 
@@ -1735,7 +1681,6 @@ fn RecordStoresSectionBytesAndProbeRestoreUsesSectionHook() {
 
 #[test]
 fn RecordStoresFileSectionSelectorAndRestoresWholeFile() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let Root = Temporary("file-section");
@@ -1762,7 +1707,6 @@ fn RecordStoresFileSectionSelectorAndRestoresWholeFile() {
 
 	let Marker = Marker_Of(
 		&Identity,
-
 		vec![Output { At: At.to_string(), Digest: Digest.clone() }],
 	);
 
@@ -1770,13 +1714,11 @@ fn RecordStoresFileSectionSelectorAndRestoresWholeFile() {
 
 	assert_eq!(
 		Read_Object(&Manager, &Digest).as_deref(),
-
 		Some(Content.as_slice())
 	);
 
 	assert_eq!(
 		Outputs_Current_At(&Root, &Marker.Outputs),
-
 		Output_State::Current
 	);
 
@@ -1784,7 +1726,6 @@ fn RecordStoresFileSectionSelectorAndRestoresWholeFile() {
 
 	assert_eq!(
 		Outputs_Current_At(&Root, &Marker.Outputs),
-
 		Output_State::Missing
 	);
 
@@ -1793,7 +1734,6 @@ fn RecordStoresFileSectionSelectorAndRestoresWholeFile() {
 			Outputs_Current_At(&Root, Outputs)
 		})
 		.Why(),
-
 		Why_Rebuilt::Output_Missing
 	);
 
@@ -1810,7 +1750,6 @@ fn RecordStoresFileSectionSelectorAndRestoresWholeFile() {
 
 	assert_eq!(
 		Outputs_Current_At(&Root, &Marker.Outputs),
-
 		Output_State::Changed
 	);
 
@@ -1827,7 +1766,6 @@ fn RecordStoresFileSectionSelectorAndRestoresWholeFile() {
 
 	std::fs::write(
 		Object_Path(&Manager, &Digest).expect("object path"),
-
 		b"poisoned",
 	)
 	.expect("corrupt object");
@@ -1844,7 +1782,6 @@ fn RecordStoresFileSectionSelectorAndRestoresWholeFile() {
 
 #[test]
 fn CollectKeepsDirectoryChildrenAndSectionObjects() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let Root = Temporary("collect-directory-section");
@@ -1881,7 +1818,6 @@ fn CollectKeepsDirectoryChildrenAndSectionObjects() {
 
 	let Manager = Manager::New(
 		Root.join("cache"),
-
 		Policy::Persistent().With_Limits(Limits),
 	);
 
@@ -1893,7 +1829,6 @@ fn CollectKeepsDirectoryChildrenAndSectionObjects() {
 
 			Digest: Dir_Digest.clone(),
 		},
-
 		Output { At: Section_At.to_string(), Digest: Section_Digest.clone() },
 	];
 
@@ -1962,7 +1897,6 @@ fn CollectKeepsDirectoryChildrenAndSectionObjects() {
 
 #[test]
 fn SweepTreesRemovesOnlyOldUnreferencedManifests() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let Root = Temporary("sweep-trees");
@@ -2039,7 +1973,6 @@ fn SweepTreesRemovesOnlyOldUnreferencedManifests() {
 
 #[test]
 fn OutputsCurrentAtChecksFilesFileSectionsAndDirectories() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let Root = Temporary("outputs-current");
@@ -2067,13 +2000,11 @@ fn OutputsCurrentAtChecksFilesFileSectionsAndDirectories() {
 
 			Digest: Hosted::Digest::Bytes::Fn(b"file"),
 		},
-
 		Output {
 			At: Section_At.to_string(),
 
 			Digest: Hosted::Digest::Bytes::Fn(b"policy"),
 		},
-
 		Output {
 			At: Dir_At.to_string(),
 
@@ -2088,28 +2019,24 @@ fn OutputsCurrentAtChecksFilesFileSectionsAndDirectories() {
 	assert_eq!(
 		Outputs_Current_At(
 			&Root,
-
 			&[Output {
 				At: String::from("Target/Knowledge.redb#DerivedStateAuthority"),
 
 				Digest: Hosted::Digest::Bytes::Fn(b"x"),
 			}]
 		),
-
 		Output_State::Missing
 	);
 
 	assert_eq!(
 		Outputs_Current_At(
 			&Root,
-
 			&[Output {
 				At: String::from("derivation:Test#Output"),
 
 				Digest: Hosted::Digest::Bytes::Fn(b"x"),
 			}]
 		),
-
 		Output_State::Missing
 	);
 
@@ -2142,7 +2069,6 @@ fn OutputsCurrentAtChecksFilesFileSectionsAndDirectories() {
 
 #[test]
 fn RecordStreamsLargeFileOutputAndRestoresByteIdentical() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let Root = Temporary("large-stream");
@@ -2171,7 +2097,6 @@ fn RecordStreamsLargeFileOutputAndRestoresByteIdentical() {
 
 	assert!(
 		Record(&Manager, &Work, &Identity, &Marker),
-
 		"record large file output"
 	);
 
@@ -2179,9 +2104,7 @@ fn RecordStreamsLargeFileOutputAndRestoresByteIdentical() {
 
 	assert_eq!(
 		std::fs::read(&Object).expect("streamed object"),
-
 		Bytes,
-
 		"the streamed object holds the exact bytes"
 	);
 
@@ -2200,7 +2123,6 @@ fn RecordStreamsLargeFileOutputAndRestoresByteIdentical() {
 
 	assert!(
 		Record(&Manager, &Work, &Identity, &Marker),
-
 		"re-record heals the corrupt object from the streamed source"
 	);
 
@@ -2211,7 +2133,6 @@ fn RecordStreamsLargeFileOutputAndRestoresByteIdentical() {
 
 #[test]
 fn Parallel_Output_Verification_Matches_Sequential_States() {
-
 	let Root =
 		TestSupport::Scratch::Dir::Fn("land-stage-verify-parallel", "root");
 
@@ -2229,7 +2150,6 @@ fn Parallel_Output_Verification_Matches_Sequential_States() {
 
 			Digest: Hosted::Digest::Bytes::Fn(b"fresh\n"),
 		},
-
 		Output {
 			At: String::from("Changed.txt"),
 
@@ -2255,7 +2175,6 @@ fn Parallel_Output_Verification_Matches_Sequential_States() {
 	for Each in Concurrent {
 		assert_eq!(
 			Each, Sequential_Current,
-
 			"concurrent output verification equals the sequential state"
 		);
 	}
@@ -2266,7 +2185,6 @@ fn Parallel_Output_Verification_Matches_Sequential_States() {
 
 			Digest: Hosted::Digest::Bytes::Fn(b"original\n"),
 		},
-
 		Output {
 			At: String::from("Missing.txt"),
 
@@ -2287,14 +2205,12 @@ fn Parallel_Output_Verification_Matches_Sequential_States() {
 
 #[test]
 fn CollectWithDeadRespectsLeasesKeepAndVirtualReportObjectRetention() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let Root = Temporary("collect-dead-verification");
 
 	let Manager = Manager::New(
 		Root.join("cache"),
-
 		Policy::Persistent().With_Limits(Zero_Grace_Limits()),
 	);
 
@@ -2319,11 +2235,8 @@ fn CollectWithDeadRespectsLeasesKeepAndVirtualReportObjectRetention() {
 
 	let Marker = Marker::New(
 		"Maintain.Validate",
-
 		&Identity,
-
 		&Digest_Outputs(&Outputs),
-
 		Outputs,
 	);
 
@@ -2387,7 +2300,6 @@ fn CollectWithDeadRespectsLeasesKeepAndVirtualReportObjectRetention() {
 
 #[test]
 fn ProbeRecordAndProbeRestoreRecordSharedMetrics() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let Root = Temporary("shared-metrics");
@@ -2396,7 +2308,6 @@ fn ProbeRecordAndProbeRestoreRecordSharedMetrics() {
 
 	let Manager = Manager::New(
 		Root.join("cache"),
-
 		Policy::Persistent().With_Limits(Zero_Grace_Limits()),
 	);
 
@@ -2503,7 +2414,6 @@ fn ProbeRecordAndProbeRestoreRecordSharedMetrics() {
 
 #[test]
 fn CollectWithDeadWritesStageCacheMetadataAndUsage() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let Root = Temporary("collect-metadata");
@@ -2517,10 +2427,8 @@ fn CollectWithDeadWritesStageCacheMetadataAndUsage() {
 
 	assert_eq!(
 		Manager.Root(),
-
 		Hosted::Cache::Layout::Directory(
 			&Root,
-
 			Hosted::Cache::Layout::Kind::Stage
 		)
 	);
@@ -2579,14 +2487,12 @@ fn CollectWithDeadWritesStageCacheMetadataAndUsage() {
 
 #[test]
 fn CollectWithDeadKeepsMultiOutputVirtualReportObjects() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let Root = Temporary("collect-dead-multi-output");
 
 	let Manager = Manager::New(
 		Root.join("cache"),
-
 		Policy::Persistent().With_Limits(Zero_Grace_Limits()),
 	);
 
@@ -2609,7 +2515,6 @@ fn CollectWithDeadKeepsMultiOutputVirtualReportObjects() {
 
 			Digest: Hosted::Digest::Bytes::Fn(b"pass-row"),
 		},
-
 		Output {
 			At: Hosted::Derivation::Output_Identity_At(
 				"ScenarioReport.scenario:hosted-probe",
@@ -2621,11 +2526,8 @@ fn CollectWithDeadKeepsMultiOutputVirtualReportObjects() {
 
 	let Marker = Marker::New(
 		"Maintain.Test",
-
 		&Identity,
-
 		&Digest_Outputs(&Outputs),
-
 		Outputs,
 	);
 
@@ -2685,7 +2587,6 @@ fn CollectWithDeadKeepsMultiOutputVirtualReportObjects() {
 
 #[test]
 fn CollectWithDeadRecordsSharedPrunedAndCorruptRemovals() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let Root = Temporary("collect-shared-pruned");
@@ -2694,7 +2595,6 @@ fn CollectWithDeadRecordsSharedPrunedAndCorruptRemovals() {
 
 	let Manager = Manager::New(
 		Root.join("cache"),
-
 		Policy::Persistent().With_Limits(Zero_Grace_Limits()),
 	);
 
@@ -2742,7 +2642,6 @@ fn CollectWithDeadRecordsSharedPrunedAndCorruptRemovals() {
 
 	std::fs::write(
 		Manager.Root().join(Key_B.Relative_Path()),
-
 		b"corrupt entry",
 	)
 	.expect("corrupt entry");
@@ -2778,14 +2677,12 @@ fn CollectWithDeadRecordsSharedPrunedAndCorruptRemovals() {
 
 #[test]
 fn CollectWithDeadKeepSlotDoesNotBlockOtherDeadEntries() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let Root = Temporary("collect-dead-keep-other");
 
 	let Manager = Manager::New(
 		Root.join("cache"),
-
 		Policy::Persistent().With_Limits(Zero_Grace_Limits()),
 	);
 
@@ -2863,14 +2760,12 @@ fn CollectWithDeadKeepSlotDoesNotBlockOtherDeadEntries() {
 
 #[test]
 fn CollectWithDeadRespectsLeaseAndKeepTogether() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let Root = Temporary("collect-dead-lease-keep");
 
 	let Manager = Manager::New(
 		Root.join("cache"),
-
 		Policy::Persistent().With_Limits(Zero_Grace_Limits()),
 	);
 
@@ -2895,11 +2790,8 @@ fn CollectWithDeadRespectsLeaseAndKeepTogether() {
 
 	let (Leased_Identity, Leased_Digest) = Record_Entry(
 		"leased-slot",
-
 		"generator/leased",
-
 		"leased.txt",
-
 		b"leased",
 	);
 
@@ -2919,7 +2811,6 @@ fn CollectWithDeadRespectsLeaseAndKeepTogether() {
 		Entry.Namespace == "test-stage"
 			&& matches!(
 				Entry.Name.as_str(),
-
 				"leased-slot" | "kept-slot" | "dead-slot"
 			)
 	};
@@ -2989,7 +2880,6 @@ fn CollectWithDeadRespectsLeaseAndKeepTogether() {
 
 #[test]
 fn CollectWithDeadRecordsSharedExpired() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let Root = Temporary("collect-shared-expired");
@@ -3009,7 +2899,6 @@ fn CollectWithDeadRecordsSharedExpired() {
 
 	let Manager = Manager::New(
 		Root.join("cache"),
-
 		Policy::Persistent().With_Limits(Limits),
 	);
 
@@ -3052,14 +2941,12 @@ fn CollectWithDeadRecordsSharedExpired() {
 }
 
 struct Environment_Restore {
-
 	Name: &'static str,
 
 	Saved: Option<std::ffi::OsString>,
 }
 
 impl Drop for Environment_Restore {
-
 	fn drop(&mut self) {
 		// SAFETY: callers hold Serial_Guard and restore the observed value.
 		unsafe {
@@ -3079,7 +2966,6 @@ use std::{
 };
 
 use bbtree::unsync::BBTreeSet;
-
 use Hosted::{
 	Cache::{
 		Manager::{Evict, Manager, Read},

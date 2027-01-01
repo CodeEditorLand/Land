@@ -1,13 +1,12 @@
 //! # LibraryStore::Flow::Stream::Since
 
 /// The steps committed after `After`, ordered by `Seq`.
-pub fn Fn(Store:&Path, After:u64) -> Result<Vec<Step>, String> {
-
+pub fn Fn(Store: &Path, After: u64) -> Result<Vec<Step>, String> {
 	if !Store.exists() {
 		return Ok(Vec::new());
 	}
 
-	let mut Out:Vec<Step> = Vec::new();
+	let mut Out: Vec<Step> = Vec::new();
 
 	for Row in crate::Flow::Commitlog::Read(Store)? {
 		if Row.Seq <= After {
@@ -19,11 +18,11 @@ pub fn Fn(Store:&Path, After:u64) -> Result<Vec<Step>, String> {
 		let Plan = crate::Flow::Fanout::Plan::Fn(Store, &Table)?;
 
 		Out.push(Step {
-			Hooks:Plan.Hooks,
-			Reducer:S!(Row.Reducer.clone() |> Default),
-			Seq:Row.Seq,
+			Hooks: Plan.Hooks,
+			Reducer: S!(Row.Reducer.clone() |> Default),
+			Seq: Row.Seq,
 			Table,
-			Views:Plan.Views,
+			Views: Plan.Views,
 		});
 	}
 

@@ -10,8 +10,7 @@
 //! - Pure arithmetic; no entropy.
 
 /// The pure deterministic step: `SplitMix64` over `Seed` advanced by `Draw`.
-pub fn Fn(Seed:u64, Draw:u64) -> u64 {
-
+pub fn Fn(Seed: u64, Draw: u64) -> u64 {
 	let mut X = Seed.wrapping_add(Draw.wrapping_mul(0x9E37_79B9_7F4A_7C15));
 
 	X = (X ^ (X >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);

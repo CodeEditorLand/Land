@@ -6,15 +6,14 @@
 /// located, so an inlined initialiser that names another candidate is never
 /// copied stale. The loop runs until no binding is eligible.
 pub(in crate::Stage::TypeScript) fn Fn(
-	Source:&str,
+	Source: &str,
 
-	FilePath:&str,
+	FilePath: &str,
 
-	Options:&Options::ContractOptionsRow,
+	Options: &Options::ContractOptionsRow,
 
-	Validate:Option<crate::Stage::TypeScript::Validator::TypeScriptValidator>,
+	Validate: Option<crate::Stage::TypeScript::Validator::TypeScriptValidator>,
 ) -> crate::Contract::Result::ContractResultType<(Option<String>, usize)> {
-
 	match Validate {
 		None => super::Loop::Fn(Source, FilePath, Options, None),
 
@@ -48,11 +47,8 @@ pub(in crate::Stage::TypeScript) fn Fn(
 						false => {
 							super::Loop::Fn(
 								Source,
-
 								FilePath,
-
 								Options,
-
 								Some(Check),
 							)
 						},

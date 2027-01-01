@@ -2,20 +2,19 @@
 //!
 //! ## Contract
 //!
-//! - `UniversalType::New(Descriptor)` uses the descriptor TypeID as its identity
-//!   and copies roles/capabilities; With_Role/With_Capability extend
+//! - `UniversalType::New(Descriptor)` uses the descriptor TypeID as its
+//!   identity and copies roles/capabilities; With_Role/With_Capability extend
 //!   idempotently; Descriptor_Of is `Some` for a resolved view.
 //! - Validation refuses a UniversalType without a descriptor, roles or
 //!   capabilities (L7 absence is Option, never an implicit fallback).
 //! - `CapabilityProfile` validates non-empty roles and capabilities; Container
 //!   and Notice profiles are valid and carry their family roles/capabilities.
 
-use Carrier::Ontology::Capabilities;
-
 use Carrier::{
 	Capability,
 	CapabilityProfile,
 	MetaType,
+	Ontology::Capabilities,
 	TypeCategory,
 	TypeDescriptor,
 	TypeFamily,
@@ -25,16 +24,11 @@ use Carrier::{
 };
 
 fn Descriptor() -> TypeDescriptor {
-
 	TypeDescriptor::New(
 		String::from("Type:Container"),
-
 		String::from("Container"),
-
 		TypeFamily::Enum::Structure,
-
 		TypeCategory::Enum::Container,
-
 		MetaType::Enum::Structure,
 	)
 	.With_Role(TypeRole::Enum::Container)
@@ -43,7 +37,6 @@ fn Descriptor() -> TypeDescriptor {
 
 #[test]
 fn Require_Classification_For_Universal_Type_And_Profiles() {
-
 	let Descriptor = Descriptor();
 
 	let View = UniversalType::New(Descriptor.clone());
@@ -77,7 +70,6 @@ fn Require_Classification_For_Universal_Type_And_Profiles() {
 
 	let Empty = UniversalType::From_Body(
 		String::from("Universal:empty"),
-
 		UniversalTypeRow::Struct::default(),
 	);
 
@@ -123,9 +115,19 @@ fn Require_Classification_For_Universal_Type_And_Profiles() {
 
 	assert!(Profile.Validate().is_ok());
 
-	assert!(CapabilityProfile::Struct::New().With_Role(TypeRole::Enum::Container).Validate().is_err());
+	assert!(
+		CapabilityProfile::Struct::New()
+			.With_Role(TypeRole::Enum::Container)
+			.Validate()
+			.is_err()
+	);
 
-	assert!(CapabilityProfile::Struct::New().With_Capability(Capability::Enum::Contain).Validate().is_err());
+	assert!(
+		CapabilityProfile::Struct::New()
+			.With_Capability(Capability::Enum::Contain)
+			.Validate()
+			.is_err()
+	);
 
 	let Container_Profile = Capabilities::Container_Profile();
 

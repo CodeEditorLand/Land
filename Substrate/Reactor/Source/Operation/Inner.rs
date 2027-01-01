@@ -19,24 +19,22 @@ use std::sync::{Arc, Mutex};
 use tokio::sync::Semaphore;
 
 use super::{Completion, Metrics, Registry};
-
 use crate::Port;
 
 /// State shared by every `Operations` clone and every spawned operation task.
 pub(super) struct Inner<T, E> {
-
 	/// Live operations, keyed by the generational slab.
-	pub(super) registry:Mutex<Registry<T, E>>,
+	pub(super) registry: Mutex<Registry<T, E>>,
 
 	/// In-flight permits; one is held by each spawned operation task.
-	pub(super) permits:Arc<Semaphore>,
+	pub(super) permits: Arc<Semaphore>,
 
 	/// Bounded completion mailbox feeding the proactor.
-	pub(super) mailbox:Port<Completion<T, E>>,
+	pub(super) mailbox: Port<Completion<T, E>>,
 
 	/// Atomic counters.
-	pub(super) metrics:Metrics,
+	pub(super) metrics: Metrics,
 
 	/// Configured in-flight bound.
-	pub(super) max_in_flight:usize,
+	pub(super) max_in_flight: usize,
 }

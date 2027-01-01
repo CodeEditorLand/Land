@@ -13,9 +13,8 @@
 
 /// Every derived kind whose stored schema version differs from the declared
 /// one.
-pub fn Fn(Store:&Path) -> Result<Vec<(String, u32, u32)>, String> {
-
-	let mut Out:Vec<(String, u32, u32)> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<(String, u32, u32)>, String> {
+	let mut Out: Vec<(String, u32, u32)> = Vec::new();
 
 	if !Store.is_file() {
 		return Ok(Out);
@@ -39,5 +38,4 @@ pub fn Fn(Store:&Path) -> Result<Vec<(String, u32, u32)>, String> {
 use std::path::Path;
 
 use super::Stored;
-
 use crate::Derived::{Kind, Schema};

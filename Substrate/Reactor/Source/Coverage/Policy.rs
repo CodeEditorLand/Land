@@ -23,44 +23,42 @@
 /// An ordered rule table with a declared fallback.
 #[derive(Clone, Debug)]
 pub struct Policy {
-
 	/// Rules in declaration order.
-	rules:Vec<Rule>,
+	rules: Vec<Rule>,
 
 	/// Decision used when no rule matches.
-	pub(crate) fallback:Decision,
+	pub(crate) fallback: Decision,
 
 	/// Why the fallback declares its route.
-	pub(crate) fallback_reason:&'static str,
+	pub(crate) fallback_reason: &'static str,
 
 	/// How sure the fallback is.
-	pub(crate) fallback_confidence:Confidence,
+	pub(crate) fallback_confidence: Confidence,
 }
 
 impl Policy {
-
 	/// Build a policy with `rules` and a fallback decision.
-	pub fn new(rules:Vec<Rule>, fallback:Decision) -> Self {
+	pub fn new(rules: Vec<Rule>, fallback: Decision) -> Self {
 		Self {
 			rules,
 
 			fallback,
 
-			fallback_reason:"no rule matched",
+			fallback_reason: "no rule matched",
 
-			fallback_confidence:Confidence::Speculative,
+			fallback_confidence: Confidence::Speculative,
 		}
 	}
 
 	/// Set the static reason reported when the fallback is used.
-	pub fn with_fallback_reason(mut self, reason:&'static str) -> Self {
+	pub fn with_fallback_reason(mut self, reason: &'static str) -> Self {
 		self.fallback_reason = reason;
 
 		self
 	}
 
 	/// Set the confidence reported when the fallback is used.
-	pub fn with_fallback_confidence(mut self, confidence:Confidence) -> Self {
+	pub fn with_fallback_confidence(mut self, confidence: Confidence) -> Self {
 		self.fallback_confidence = confidence;
 
 		self
@@ -82,11 +80,11 @@ impl Policy {
 	pub fn winning_rule(
 		&self,
 
-		method:&str,
+		method: &str,
 
-		flags:Flags,
+		flags: Flags,
 	) -> Option<(usize, &Rule)> {
-		let mut best:Option<(usize, &Rule, (u8, u16))> = None;
+		let mut best: Option<(usize, &Rule, (u8, u16))> = None;
 
 		for (index, rule) in self.rules.iter().enumerate() {
 			let Some(priority) = rule.priority(method, flags) else {
@@ -111,14 +109,12 @@ impl Policy {
 	}
 
 	/// Classify `method` under `flags` without consulting availability.
-	pub fn classify(&self, method:&str, flags:Flags) -> Classification {
+	pub fn classify(&self, method: &str, flags: Flags) -> Classification {
 		match self.winning_rule(method, flags) {
 			Some((_, rule)) => {
 				Classification::direct(
 					rule.decision,
-
 					rule.reason,
-
 					rule.confidence,
 				)
 			},
@@ -126,9 +122,7 @@ impl Policy {
 			None => {
 				Classification::direct(
 					self.fallback,
-
 					self.fallback_reason,
-
 					self.fallback_confidence,
 				)
 			},

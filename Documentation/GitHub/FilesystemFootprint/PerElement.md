@@ -129,7 +129,7 @@ The largest write-site domain. This `Rust` backend owns:
 
 ---
 
-## [Cocoon][Cocoon] 🦋
+## [`Cocoon`][Cocoon] 🦋
 
 The default single-process `Node.js` extension host (`CocoonInProcess`, no child
 spawn). It hosts vanilla VS Code `extensionHostProcess.js` from

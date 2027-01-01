@@ -6,9 +6,9 @@
 //!   process-wide ring.
 //! - `Drain::Fn()` MUST take every captured entry, oldest first, and leave the
 //!   ring empty.
-//! - `Trait::PulseCapture` MUST be the sink contract; `Null::CaptureNull` drops every
-//!   record and `Ring::CaptureRing` (the canonical `Container<CaptureRingKind>` row)
-//!   stores bounded records.
+//! - `Trait::PulseCapture` MUST be the sink contract; `Null::CaptureNull` drops
+//!   every record and `Ring::CaptureRing` (the canonical
+//!   `Container<CaptureRingKind>` row) stores bounded records.
 //!
 //! ## Limits
 //!

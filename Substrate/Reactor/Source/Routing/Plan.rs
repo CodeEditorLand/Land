@@ -11,8 +11,8 @@
 //! - A missing endpoint or an exhausted candidate list MUST return a structured
 //!   `Decision` gap (`UnlistedEndpoint`, `NoAvailableCompatibleImplementation`,
 //!   `DiscardNotAllowedForShape` or `NoSemanticallyCompatibleRoute`).
-//! - `report` MUST count every endpoint exactly once and list every gap endpoint
-//!   name in ascending order.
+//! - `report` MUST count every endpoint exactly once and list every gap
+//!   endpoint name in ascending order.
 //!
 //! ## Limits
 //!
@@ -23,22 +23,19 @@
 //!   probes a candidate.
 
 use super::{Decision, Endpoint, Fidelity, PlanReport, Policy, Route};
-
 use crate::Capability::CapabilitySet;
 
 /// An immutable endpoint catalog sorted by name.
 #[derive(Clone, Debug, Default)]
 pub struct Plan {
-
 	/// Endpoints sorted ascending by name, first declaration wins duplicates.
-	endpoints:Vec<Endpoint>,
+	endpoints: Vec<Endpoint>,
 }
 
 impl Plan {
-
 	/// Build a plan from endpoints, sorting by name and keeping the first of
 	/// duplicate names.
-	pub fn new(mut endpoints:Vec<Endpoint>) -> Self {
+	pub fn new(mut endpoints: Vec<Endpoint>) -> Self {
 		endpoints.sort_by(|left, right| left.name.cmp(right.name));
 
 		endpoints.dedup_by(|later, earlier| later.name == earlier.name);
@@ -56,7 +53,7 @@ impl Plan {
 	pub fn is_empty(&self) -> bool { self.endpoints.is_empty() }
 
 	/// Look up one endpoint by exact name.
-	pub fn find(&self, name:&str) -> Option<&Endpoint> {
+	pub fn find(&self, name: &str) -> Option<&Endpoint> {
 		self.endpoints
 			.binary_search_by(|endpoint| endpoint.name.cmp(name))
 			.ok()
@@ -67,11 +64,11 @@ impl Plan {
 	pub fn resolve(
 		&self,
 
-		name:&str,
+		name: &str,
 
-		available:&CapabilitySet,
+		available: &CapabilitySet,
 
-		policy:&Policy,
+		policy: &Policy,
 	) -> Decision {
 		let Some(endpoint) = self.find(name) else {
 			return Decision::Gap("UnlistedEndpoint");
@@ -101,10 +98,8 @@ impl Plan {
 			}
 
 			if candidate.route.is_discard()
-
 				&& !(endpoint.contract.kind.may_discard()
 					&& policy.allow_discard)
-
 			{
 				saw_discard_blocked = true;
 
@@ -121,11 +116,8 @@ impl Plan {
 
 			return Decision::Chosen(
 				candidate.route,
-
 				candidate.implementation,
-
 				candidate.fidelity,
-
 				"SelectedHighestPriorityCompatibleRoute",
 			);
 		}
@@ -143,9 +135,9 @@ impl Plan {
 	pub fn report(
 		&self,
 
-		available:&CapabilitySet,
+		available: &CapabilitySet,
 
-		policy:&Policy,
+		policy: &Policy,
 	) -> PlanReport {
 		let mut report = PlanReport::default();
 
@@ -185,13 +177,13 @@ impl Plan {
 	/// Whether a candidate route is usable under `endpoint`, `available` and
 	/// `policy`, ignoring health.
 	pub(crate) fn accepts(
-		endpoint:&Endpoint,
+		endpoint: &Endpoint,
 
-		candidate:&super::Candidate,
+		candidate: &super::Candidate,
 
-		available:&CapabilitySet,
+		available: &CapabilitySet,
 
-		policy:&Policy,
+		policy: &Policy,
 	) -> bool {
 		let required = if endpoint.required.rank() >= policy.minimum.rank() {
 			endpoint.required
@@ -200,18 +192,14 @@ impl Plan {
 		};
 
 		if candidate.route.is_unavailable()
-
 			|| candidate.fidelity == Fidelity::Incompatible
 			|| !candidate.fidelity.satisfies(required)
-
 		{
 			return false;
 		}
 
 		if candidate.route.is_discard()
-
 			&& !(endpoint.contract.kind.may_discard() && policy.allow_discard)
-
 		{
 			return false;
 		}
@@ -226,4 +214,4 @@ impl Plan {
 
 // Keep the Route import used by doc-level exhaustive checks without exposing a
 // second route abstraction.
-const _:Option<Route> = None;
+const _: Option<Route> = None;

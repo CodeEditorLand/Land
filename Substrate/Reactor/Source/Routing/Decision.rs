@@ -5,37 +5,35 @@ use super::{Fidelity, Route};
 /// Result of resolving one surface against availability and policy.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Decision {
-
 	/// Selected route, or `None` when this is a gap.
-	pub route:Option<Route>,
+	pub route: Option<Route>,
 
 	/// Selected implementation id, or `None` for a gap or implementation-free
 	/// discard.
-	pub implementation:Option<&'static str>,
+	pub implementation: Option<&'static str>,
 
 	/// Declared fidelity of the selection; `Incompatible` for a gap.
-	pub fidelity:Fidelity,
+	pub fidelity: Fidelity,
 
 	/// Static explanation for reports and diagnostics.
-	pub reason:&'static str,
+	pub reason: &'static str,
 }
 
 impl Decision {
-
 	/// Build a selected decision.
 	pub const fn Chosen(
-		route:Route,
+		route: Route,
 
-		implementation:&'static str,
+		implementation: &'static str,
 
-		fidelity:Fidelity,
+		fidelity: Fidelity,
 
-		reason:&'static str,
+		reason: &'static str,
 	) -> Self {
 		Self {
-			route:Some(route),
+			route: Some(route),
 
-			implementation:Some(implementation),
+			implementation: Some(implementation),
 
 			fidelity,
 
@@ -44,13 +42,13 @@ impl Decision {
 	}
 
 	/// Build a structured gap.
-	pub const fn Gap(reason:&'static str) -> Self {
+	pub const fn Gap(reason: &'static str) -> Self {
 		Self {
-			route:None,
+			route: None,
 
-			implementation:None,
+			implementation: None,
 
-			fidelity:Fidelity::Incompatible,
+			fidelity: Fidelity::Incompatible,
 
 			reason,
 		}

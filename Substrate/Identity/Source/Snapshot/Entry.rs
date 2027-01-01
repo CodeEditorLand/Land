@@ -2,8 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `SnapshotEntryRow` records one package-relative `Path` with `/` separators and the
-//!   `Digest` of its working-tree bytes, or `None` when the path is absent.
+//! - `SnapshotEntryRow` records one package-relative `Path` with `/` separators
+//!   and the `Digest` of its working-tree bytes, or `None` when the path is
+//!   absent.
 //! - `MUST` distinguish an absent path (`None`) from an empty file (the digest
 //!   of no bytes).
 //! - `MUST NOT` carry a modification time, absolute path or directory.
@@ -17,17 +18,20 @@
 /// One path in the working tree, and the digest of its bytes.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SnapshotEntryRow {
-
 	/// The path, relative to the package root, with `/` separators.
-	pub Path:String,
+	pub Path: String,
 
 	/// The digest of the working-tree bytes, or `None` when the path is
 	/// absent.
-	pub Digest:Option<super::super::Digest::IdentityDigest>,
+	pub Digest: Option<super::super::Digest::IdentityDigest>,
 }
 
 // Carrier subject Kind for one snapshot entry row.
-Carrier::Define_Container_Kind!(EntryKind, "IdentitySnapshotEntry", SnapshotEntryRow);
+Carrier::Define_Container_Kind!(
+	EntryKind,
+	"IdentitySnapshotEntry",
+	SnapshotEntryRow
+);
 
 /// Canonical Container row carrying one snapshot entry row as its Body.
 pub type EntryContainer = Carrier::Container<EntryKind>;
@@ -36,7 +40,6 @@ pub type EntryContainer = Carrier::Container<EntryKind>;
 pub type EntryNotice = Carrier::Notice<EntryKind>;
 
 impl SnapshotEntryRow {
-
 	/// Wraps one snapshot entry row in one canonical Container row.
 	pub fn Into_Container(
 		&self,

@@ -10,8 +10,7 @@
 //! - One recipe arm; the dispatcher is `Projector::Render::Fn`.
 
 /// Renders the `Channels` projection from the store rows.
-pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
-
+pub fn Fn(Store: &Path, Element: &str) -> Result<String, String> {
 	let Rows = S!(crate::Contract::Channel::Read(Store) |> Default);
 
 	Ok(Model::Channels::Fn(Element, "working-tree", &Rows))

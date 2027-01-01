@@ -14,7 +14,7 @@
 
 This is the **Reactor variation** of the same route. It keeps the same route, preset, shell and compiler profile as the base build while adding `ReactorBackend` to the Cargo feature list and selecting the **Reactor** (`reactor`) icon. Use the base profile when you want the non-Reactor build.
 
-Use this when you want the bundled workbench layout with Tauri IPC and [Cocoon][Cocoon] 🦋.
+Use this when you want the bundled workbench layout with Tauri IPC and [`Cocoon`][Cocoon] 🦋.
 
 This profile selects the **Bundled** preset and resolves to the `Bundled/Workbench` shell with the **Reactor** icon (`reactor`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Static` [`Rest`][Rest] ⛱️ product.
 

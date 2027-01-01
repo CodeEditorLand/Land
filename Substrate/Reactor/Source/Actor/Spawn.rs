@@ -19,33 +19,26 @@ use super::{Outbox, Reactor, ReactorHandle};
 
 /// Spawn a reactor onto the current Tokio runtime.
 pub fn spawn<R, S>(
-	mut reactor:R,
+	mut reactor: R,
 
-	capacity:usize,
+	capacity: usize,
 
-	sink:S,
+	sink: S,
 ) -> (ReactorHandle<R::Command>, tokio::task::JoinHandle<()>)
-
 where
 	R: Reactor,
-
 	S: FnMut(R::Event) + Send + 'static, {
-
 	let (port, receiver) = crate::bounded::<R::Command>(capacity);
 
 	(
 		ReactorHandle { port },
-
 		Hosted::Execution::Spawn::Owned(
 			Hosted::Execution::Lane::ExecutionLane::Normal,
-
 			super::Runner::run::<R::Command, R::Event, _, _>(
-				move |command:R::Command, out:&mut Outbox<R::Event>| {
+				move |command: R::Command, out: &mut Outbox<R::Event>| {
 					reactor.handle(command, out)
 				},
-
 				receiver,
-
 				sink,
 			),
 		)

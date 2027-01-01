@@ -10,7 +10,6 @@
 //! - O(1) through the underlying `VecDeque`; no snapshot is made.
 
 impl<T> super::Ring<T> {
-
 	/// Borrow the value at oldest-first `index`.
-	pub fn get(&self, index:usize) -> Option<&T> { self.entries.get(index) }
+	pub fn get(&self, index: usize) -> Option<&T> { self.entries.get(index) }
 }

@@ -3,32 +3,30 @@
 /// Consecutive-failure circuit state for one implementation id.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Health {
-
 	/// Consecutive failures since the last success or reset.
-	failures:u32,
+	failures: u32,
 
 	/// Successes recorded while healthy.
-	successes:u64,
+	successes: u64,
 
 	/// Whether the circuit is open and the route should be skipped.
-	open:bool,
+	open: bool,
 
 	/// Consecutive failures needed to open the circuit.
-	threshold:u32,
+	threshold: u32,
 }
 
 impl Health {
-
 	/// Build closed health state with a failure threshold (minimum 1).
-	pub const fn new(threshold:u32) -> Self {
+	pub const fn new(threshold: u32) -> Self {
 		Self {
-			failures:0,
+			failures: 0,
 
-			successes:0,
+			successes: 0,
 
-			open:false,
+			open: false,
 
-			threshold:if threshold == 0 { 1 } else { threshold },
+			threshold: if threshold == 0 { 1 } else { threshold },
 		}
 	}
 

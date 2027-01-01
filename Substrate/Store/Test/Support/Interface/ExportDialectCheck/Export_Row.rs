@@ -5,29 +5,18 @@
 //! - `Fn` provides the `Export_Row` fixture.
 
 /// One export row for the named dialect and operation.
-pub fn Fn(ID:&str, Dialect:&str, Operation:&str) -> Export::Type {
-
+pub fn Fn(ID: &str, Dialect: &str, Operation: &str) -> Export::Type {
 	let Record = Composite::Vocabulary::Export::Export::ExportExport::New(
 		ID,
-
 		"Rest",
-
 		Dialect,
-
 		Operation,
-
 		"Composite/Assembly",
-
 		"0.0.1",
-
 		&[],
-
 		&[],
-
 		&["filesystem"],
-
 		&["transform"],
-
 		"Element/Rest/Configuration/Source/Assembly.rs",
 	);
 

@@ -16,9 +16,9 @@
 //!
 //! - Renders and compares only; the caller writes the file.
 
-/// Render the terminal-state registry from `LibraryStore::Lifecycle::Terminal` rows.
-pub fn Fn(Rows:&[crate::Lifecycle::Terminal::Type]) -> Result<String, String> {
-
+/// Render the terminal-state registry from `LibraryStore::Lifecycle::Terminal`
+/// rows.
+pub fn Fn(Rows: &[crate::Lifecycle::Terminal::Type]) -> Result<String, String> {
 	let mut Table = Hosted::Code::Table::Table::New();
 
 	Table.Add_Column("TERMINAL_ID", Hosted::Code::Table::Column_Kind::Text);
@@ -27,28 +27,26 @@ pub fn Fn(Rows:&[crate::Lifecycle::Terminal::Type]) -> Result<String, String> {
 
 	Table.Add_Column("TERMINAL_KIND", Hosted::Code::Table::Column_Kind::Text);
 
-	Table.Add_Column("TERMINAL_TRIGGER", Hosted::Code::Table::Column_Kind::Text);
+	Table
+		.Add_Column("TERMINAL_TRIGGER", Hosted::Code::Table::Column_Kind::Text);
 
 	Table.Add_Column("TERMINAL_CODE", Hosted::Code::Table::Column_Kind::Text);
 
-	Table.Add_Column("TERMINAL_CLEANUP", Hosted::Code::Table::Column_Kind::Text_List);
+	Table.Add_Column(
+		"TERMINAL_CLEANUP",
+		Hosted::Code::Table::Column_Kind::Text_List,
+	);
 
 	Table.Add_Column("TERMINAL_GATE", Hosted::Code::Table::Column_Kind::Text);
 
 	for Each in Rows {
 		Table.Add_Row(vec![
 			Hosted::Code::Table::Cell::Text(Each.ID.clone()),
-
 			Hosted::Code::Table::Cell::Text(Each.Owner.clone()),
-
 			Hosted::Code::Table::Cell::Text(Each.Kind.clone()),
-
 			Hosted::Code::Table::Cell::Text(Each.Trigger.clone()),
-
 			Hosted::Code::Table::Cell::Text(Each.Code.clone()),
-
 			Hosted::Code::Table::Cell::Text_List(Each.Cleanup.clone()),
-
 			Hosted::Code::Table::Cell::Text(Each.Gate.clone()),
 		])?;
 	}
@@ -69,11 +67,7 @@ pub fn Fn(Rows:&[crate::Lifecycle::Terminal::Type]) -> Result<String, String> {
 		#Build_Tokens
 	};
 
-	Render_Header::Fn(
-		Tokens,
-
-		&Header_Asset::Fn(Terminal_Header_Text::Const),
-	)
+	Render_Header::Fn(Tokens, &Header_Asset::Fn(Terminal_Header_Text::Const))
 }
 
 use super::*;

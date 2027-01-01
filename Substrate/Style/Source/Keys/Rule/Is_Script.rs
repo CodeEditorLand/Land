@@ -10,8 +10,7 @@
 //! - Delegates to `Syntactic::TypeScript::SourceType::Fn::Fn`.
 
 /// Whether the path is a script this pass reads.
-pub fn Fn(Path:&Path) -> bool {
-
+pub fn Fn(Path: &Path) -> bool {
 	Syntactic::TypeScript::SourceType::Fn::Fn(Path).is_some()
 }
 

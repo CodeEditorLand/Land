@@ -183,19 +183,14 @@ pub use SubmitError_Impl::SubmitError;
 /// Carrier subject Kind for one operation completion row.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct OperationCompletionKind<T, E> {
-
 	Marker: std::marker::PhantomData<fn() -> (T, E)>,
 }
 
 impl<T, E> Default for OperationCompletionKind<T, E> {
-
-	fn default() -> Self {
-		Self { Marker: std::marker::PhantomData }
-	}
+	fn default() -> Self { Self { Marker: std::marker::PhantomData } }
 }
 
 impl<T: 'static, E: 'static> Carrier::Kind for OperationCompletionKind<T, E> {
-
 	type Body = Completion<T, E>;
 
 	type Status = Carrier::NoticeStatus::Enum;
@@ -228,36 +223,53 @@ impl<T: 'static, E: 'static> Carrier::Kind for OperationCompletionKind<T, E> {
 
 	type Facets = Carrier::NoFacets;
 
-	const Name:&'static str = "OperationCompletion";
+	const Name: &'static str = "OperationCompletion";
 }
 
 /// Canonical Container row carrying one operation completion row as its Body.
-pub type OperationCompletionContainer<T, E> = Carrier::Container<OperationCompletionKind<T, E>>;
+pub type OperationCompletionContainer<T, E> =
+	Carrier::Container<OperationCompletionKind<T, E>>;
 
 /// Canonical Item-role alias for one operation completion row Container row.
-pub type OperationCompletionNotice<T, E> = Carrier::Notice<OperationCompletionKind<T, E>>;
+pub type OperationCompletionNotice<T, E> =
+	Carrier::Notice<OperationCompletionKind<T, E>>;
 
 impl<T: Clone + 'static, E: Clone + 'static> Completion<T, E> {
-
 	/// Wraps one operation completion row in one canonical Container row.
-	pub fn Into_Container(&self, NoticeID: impl Into<String>) -> OperationCompletionContainer<T, E> {
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> OperationCompletionContainer<T, E> {
 		OperationCompletionContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }
 
 // Carrier subject Kind for one operation metrics snapshot row.
-Carrier::Define_Container_Kind!(OperationMetricsSnapshotKind, "OperationMetricsSnapshot", MetricsSnapshot);
+Carrier::Define_Container_Kind!(
+	OperationMetricsSnapshotKind,
+	"OperationMetricsSnapshot",
+	MetricsSnapshot
+);
 
-/// Canonical Container row carrying one operation metrics snapshot row as its Body.
-pub type OperationMetricsSnapshotContainer = Carrier::Container<OperationMetricsSnapshotKind>;
+/// Canonical Container row carrying one operation metrics snapshot row as its
+/// Body.
+pub type OperationMetricsSnapshotContainer =
+	Carrier::Container<OperationMetricsSnapshotKind>;
 
-/// Canonical Item-role alias for one operation metrics snapshot row Container row.
-pub type OperationMetricsSnapshotNotice = Carrier::Notice<OperationMetricsSnapshotKind>;
+/// Canonical Item-role alias for one operation metrics snapshot row Container
+/// row.
+pub type OperationMetricsSnapshotNotice =
+	Carrier::Notice<OperationMetricsSnapshotKind>;
 
 impl MetricsSnapshot {
-
 	/// Wraps one operation metrics snapshot row in one canonical Container row.
-	pub fn Into_Container(&self, NoticeID: impl Into<String>) -> OperationMetricsSnapshotContainer {
-		OperationMetricsSnapshotContainer::From_Body(NoticeID.into(), self.clone())
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> OperationMetricsSnapshotContainer {
+		OperationMetricsSnapshotContainer::From_Body(
+			NoticeID.into(),
+			self.clone(),
+		)
 	}
 }

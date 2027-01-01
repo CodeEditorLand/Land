@@ -14,11 +14,10 @@
 
 /// Read the stored record bytes for one key, without decoding.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
+	Configuration: &Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
-	Key:&str,
+	Key: &str,
 ) -> Option<Vec<u8>> {
-
 	let Path = super::Path::Fn(Configuration);
 
 	if !Path.is_file() {

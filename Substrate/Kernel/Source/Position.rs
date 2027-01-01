@@ -20,7 +20,8 @@
 //! - A position knows no sequence length: callers check the upper bound.
 //! - No iterator, no allocation, no I/O.
 //!
-//! Schema index: this file holds `Position::KernelPosition` and declares its children.
+//! Schema index: this file holds `Position::KernelPosition` and declares its
+//! children.
 
 pub mod Distance;
 

@@ -4,22 +4,21 @@
 //!
 //! - `Fn` provides the `Row` fixture.
 
-pub fn Fn(Name:&str, Primary:bool, Unique:bool) -> Column::Type {
-
+pub fn Fn(Name: &str, Primary: bool, Unique: bool) -> Column::Type {
 	Column::Type {
-		AutoInc:false,
+		AutoInc: false,
 
-		Default:String::new(),
+		Default: String::new(),
 
-		Name:Name.to_string(),
+		Name: Name.to_string(),
 
-		Position:0,
+		Position: 0,
 
 		Primary,
 
-		Table:"Position".to_string(),
+		Table: "Position".to_string(),
 
-		Type:"number".to_string(),
+		Type: "number".to_string(),
 
 		Unique,
 	}

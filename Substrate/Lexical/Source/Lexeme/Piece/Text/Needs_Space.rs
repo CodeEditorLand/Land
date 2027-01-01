@@ -1,12 +1,10 @@
 //! # Lexical::Lexeme::Piece::Text::Needs_Space: Needs_Space
 
 /// Whether two adjacent pieces need a space between them.
-pub(in crate::Lexeme::Piece) fn Fn(Prev:&Piece, Next:&Piece) -> bool {
-
+pub(in crate::Lexeme::Piece) fn Fn(Prev: &Piece, Next: &Piece) -> bool {
 	if let Piece::Leaf(Leaf) = Prev {
 		if matches!(
 			Leaf.Text.as_str(),
-
 			"(" | "[" | "{" | "." | "#" | "&" | "!" | "@"
 		) {
 			return false;
@@ -16,7 +14,6 @@ pub(in crate::Lexeme::Piece) fn Fn(Prev:&Piece, Next:&Piece) -> bool {
 	if let Piece::Leaf(Leaf) = Next {
 		if matches!(
 			Leaf.Text.as_str(),
-
 			"." | "," | ";" | ":" | ")" | "]" | "}" | "?" | "!"
 		) {
 			return false;
@@ -37,4 +34,7 @@ use proc_macro2::{
 	TokenTree as Pm_Tree,
 };
 
-use crate::Lexeme::Piece::{LexemePiece as Piece, Token::Leaf::TokenLeaf as Leaf};
+use crate::Lexeme::Piece::{
+	LexemePiece as Piece,
+	Token::Leaf::TokenLeaf as Leaf,
+};

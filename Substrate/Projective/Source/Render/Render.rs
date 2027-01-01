@@ -11,28 +11,20 @@
 
 /// Render one projection: a header, a Markdown table, and a content digest.
 pub fn Fn(
-	Element:&str,
+	Element: &str,
 
-	Title:&str,
+	Title: &str,
 
-	Revision:&str,
+	Revision: &str,
 
-	Headers:&[&str],
+	Headers: &[&str],
 
-	Rows:&[Vec<String>],
+	Rows: &[Vec<String>],
 ) -> String {
-
-	let Cells:Vec<Vec<super::Cell::Struct>> = Rows
+	let Cells: Vec<Vec<super::Cell::Struct>> = Rows
 		.iter()
-		.map(|Row| {
-			Row.iter()
-				.cloned()
-				.map(super::Cell::Auto)
-				.collect()
-		})
+		.map(|Row| Row.iter().cloned().map(super::Cell::Auto).collect())
 		.collect();
 
-	super::Render_Cells::Fn(
-		Element, Title, Revision, Headers, &Cells,
-	)
+	super::Render_Cells::Fn(Element, Title, Revision, Headers, &Cells)
 }

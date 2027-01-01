@@ -1,53 +1,49 @@
 //! # Reactor::Conformance::Certificate: earned fidelity for one endpoint family
 
 use crate::Routing::Fidelity;
-
 use super::OracleKind;
 
 /// Fidelity evidence aggregated for one `(endpoint, family)` pair, identified
 /// ASCII case-insensitively.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Certificate {
-
 	/// Canonical endpoint the certificate covers: the `Endpoint::name` of one
-	/// `crate::Routing::Endpoint` (`Reactor::Routing::Endpoint`), or a descriptor
-	/// identity when the checks cover a schema descriptor.
-	pub endpoint:String,
+	/// `crate::Routing::Endpoint` (`Reactor::Routing::Endpoint`), or a
+	/// descriptor identity when the checks cover a schema descriptor.
+	pub endpoint: String,
 
 	/// Domain family the checks belong to.
-	pub family:String,
+	pub family: String,
 
 	/// Contributing suite names, sorted and deduplicated, joined with `", "`.
-	pub suite:String,
+	pub suite: String,
 
 	/// `Behavioural` when at least one contributing suite is behavioural,
 	/// otherwise `Structural`.
-	pub oracle:OracleKind,
+	pub oracle: OracleKind,
 
 	/// Number of checks aggregated.
-	pub checks:usize,
+	pub checks: usize,
 
 	/// Number of passing checks.
-	pub passed:usize,
+	pub passed: usize,
 
 	/// Number of failing checks.
-	pub failed:usize,
+	pub failed: usize,
 
 	/// Number of checks with no oracle.
-	pub unsupported:usize,
+	pub unsupported: usize,
 
 	/// Number of checks with no implementation or route.
-	pub gaps:usize,
+	pub gaps: usize,
 }
 
 impl Certificate {
-
 	/// Whether this certificate earns `Exact`: it has at least one check,
 	/// every check passed, and at least one contributing suite is
 	/// behavioural.
 	pub fn is_exact(&self) -> bool {
 		self.oracle.can_certify_exact()
-
 			&& self.checks > 0
 			&& self.passed == self.checks
 			&& self.failed == 0

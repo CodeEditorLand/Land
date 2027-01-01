@@ -13,9 +13,8 @@
 //! - Alignment is rendered from `Align::TableAlign`.
 
 /// Renders one pipe-table delimiter row at each column's width.
-pub fn Fn(Aligns:&[super::Align::TableAlign], Widths:&[usize]) -> String {
-
-	let mut Parts:Vec<String> = vec![String::from("|")];
+pub fn Fn(Aligns: &[super::Align::TableAlign], Widths: &[usize]) -> String {
+	let mut Parts: Vec<String> = vec![String::from("|")];
 
 	for (Index, Each) in Aligns.iter().enumerate() {
 		let Wide = Widths.get(Index).copied().unwrap_or(0).max(3);
@@ -23,11 +22,17 @@ pub fn Fn(Aligns:&[super::Align::TableAlign], Widths:&[usize]) -> String {
 		let Dashes = match Each {
 			super::Align::TableAlign::Plain => "-".repeat(Wide),
 
-			super::Align::TableAlign::Left => format!(":{}", "-".repeat(Wide - 1)),
+			super::Align::TableAlign::Left => {
+				format!(":{}", "-".repeat(Wide - 1))
+			},
 
-			super::Align::TableAlign::Right => format!("{}:", "-".repeat(Wide - 1)),
+			super::Align::TableAlign::Right => {
+				format!("{}:", "-".repeat(Wide - 1))
+			},
 
-			super::Align::TableAlign::Center => format!(":{}:", "-".repeat(Wide - 2)),
+			super::Align::TableAlign::Center => {
+				format!(":{}:", "-".repeat(Wide - 2))
+			},
 		};
 
 		Parts.push(format!(" {Dashes} |"));

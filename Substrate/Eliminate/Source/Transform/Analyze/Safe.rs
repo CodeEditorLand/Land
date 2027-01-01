@@ -36,8 +36,9 @@
 //!
 //! Implementation detail: `Measure::NodeCounter::MeasureNodeCounter`,
 //! `Measure::NodeCount::Fn`, `Measure::UnsafeDetector::MeasureUnsafeDetector`,
-//! `Measure::ContainsUnsafe::Fn` and `Measure::EffectDetector::MeasureEffectDetector` are the
-//! walks this module alone performs.
+//! `Measure::ContainsUnsafe::Fn` and
+//! `Measure::EffectDetector::MeasureEffectDetector` are the walks this module
+//! alone performs.
 
 mod Support;
 

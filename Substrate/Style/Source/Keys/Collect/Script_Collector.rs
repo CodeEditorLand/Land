@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `CollectScript_Collector` collects object literals whose properties are all static keys.
+//! - `CollectScript_Collector` collects object literals whose properties are
+//!   all static keys.
 //! - `ImplVisit` implements the OXC AST visit.
 //!
 //! ## Limits
@@ -14,10 +15,9 @@ pub mod ImplVisit;
 
 /// The script AST walk: object literals whose properties are all static.
 pub(super) struct CollectScript_Collector<'a> {
+	pub(super) Source: &'a str,
 
-	pub(super) Source:&'a str,
-
-	pub(super) Containers:Vec<Object_Literal::KeysObject_Literal>,
+	pub(super) Containers: Vec<Object_Literal::KeysObject_Literal>,
 }
 
 use super::super::Object_Literal;

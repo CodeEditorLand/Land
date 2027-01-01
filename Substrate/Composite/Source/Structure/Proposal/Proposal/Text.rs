@@ -1,17 +1,15 @@
 //! # Composite::Structure::Proposal::Proposal::Text: Proposal::Text
 
 /// The proposal's canonical text.
-pub fn Fn(Proposal:&super::Struct) -> String {
-
-	let mut Lines:Vec<String> = vec![format!(
+pub fn Fn(Proposal: &super::Struct) -> String {
+	let mut Lines: Vec<String> = vec![format!(
 		"Proposal|{}|{}|{}",
-
 		Proposal.Body.ID, Proposal.Body.Owner, Proposal.Body.Title
 	)];
 
 	Lines.push(format!("Intent|{}", Proposal.Body.Intent));
 
-	let mut Dialects:Vec<&Dialect> = Proposal.Body.Dialects.iter().collect();
+	let mut Dialects: Vec<&Dialect> = Proposal.Body.Dialects.iter().collect();
 
 	Dialects.sort_by(|Left, Right| Left.Name.cmp(&Right.Name));
 
@@ -19,7 +17,7 @@ pub fn Fn(Proposal:&super::Struct) -> String {
 		Lines.push(format!("Dialect|{}", Each.Text()));
 	}
 
-	let mut Exports:Vec<&Export> = Proposal.Body.Exports.iter().collect();
+	let mut Exports: Vec<&Export> = Proposal.Body.Exports.iter().collect();
 
 	Exports.sort_by(|Left, Right| Left.ID.cmp(&Right.ID));
 
@@ -27,7 +25,7 @@ pub fn Fn(Proposal:&super::Struct) -> String {
 		Lines.push(format!("Export|{}", Each.Text()));
 	}
 
-	let mut Nodes:Vec<&Node::Struct> = Proposal.Body.Nodes.iter().collect();
+	let mut Nodes: Vec<&Node::Struct> = Proposal.Body.Nodes.iter().collect();
 
 	Nodes.sort_by(|Left, Right| Left.Body.ID.cmp(&Right.Body.ID));
 
@@ -35,7 +33,8 @@ pub fn Fn(Proposal:&super::Struct) -> String {
 		Lines.push(format!("Node|{}", Node::Text::Fn(Each)));
 	}
 
-	let mut Constraints:Vec<&String> = Proposal.Body.Constraints.iter().collect();
+	let mut Constraints: Vec<&String> =
+		Proposal.Body.Constraints.iter().collect();
 
 	Constraints.sort();
 

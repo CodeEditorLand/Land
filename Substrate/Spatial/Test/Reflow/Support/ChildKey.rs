@@ -1,6 +1,6 @@
 //! # Spatial::Test::Reflow::Support::ChildKey
 
-pub const Const:&str = "0c00000000000000";
+pub const Const: &str = "0c00000000000000";
 
 use Spatial::{
 	Cell::{

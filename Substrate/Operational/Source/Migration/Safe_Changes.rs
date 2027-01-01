@@ -10,20 +10,13 @@
 //!
 //! - A closed allow-list; no migration step is invented.
 
-pub const Const:&[&str] = &[
+pub const Const: &[&str] = &[
 	"AddTable",
-
 	"AddIndex",
-
 	"AddAutoInc",
-
 	"RemoveAutoInc",
-
 	"PrivateToPublic",
-
 	"AddReducer",
-
 	"RemoveUnique",
-
 	"ChangeCachePolicy",
 ];

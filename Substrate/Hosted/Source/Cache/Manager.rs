@@ -77,26 +77,25 @@ use super::{
 	Key::{Key, Valid_Identifier},
 	Lease,
 	Lock,
-	Policy::{Retention, CachePolicyRow as Policy},
+	Policy::{CachePolicyRow as Policy, Retention},
 	Stats::{Counters, Snapshot},
 	Sweep_Temps,
 };
 
 /// Lock file name used for eviction, collection and clearing.
-pub const Lock_File:&str = ".land-cache.lock";
+pub const Lock_File: &str = ".land-cache.lock";
 
 /// Prefix of temporary siblings written by `Manager::Write`.
-pub const Temp_Prefix:&str = ".land-cache-";
+pub const Temp_Prefix: &str = ".land-cache-";
 
 /// Directory below the cache root holding session markers.
-pub const Session_Directory:&str = "sessions";
+pub const Session_Directory: &str = "sessions";
 
-static NEXT:AtomicU64 = AtomicU64::new(0);
+static NEXT: AtomicU64 = AtomicU64::new(0);
 
 /// Result of one typed cache lookup.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Read<Value> {
-
 	/// The entry matched the full key identity and decoded.
 	Hit(Value),
 
@@ -113,7 +112,6 @@ pub enum Read<Value> {
 /// Result of one guarded single-entry eviction.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Evict {
-
 	/// The entry existed and was removed.
 	Removed,
 
@@ -133,21 +131,18 @@ pub enum Evict {
 /// Shared typed cache manager for one root and policy.
 #[derive(Clone)]
 pub struct Manager {
-
-	Inner:Arc<Inner>,
+	Inner: Arc<Inner>,
 }
 
 struct Inner {
+	Root: PathBuf,
 
-	Root:PathBuf,
+	Policy: Policy,
 
-	Policy:Policy,
-
-	Counters:Counters,
+	Counters: Counters,
 }
 
 impl Drop for Inner {
-
 	fn drop(&mut self) {
 		if let Retention::Session(ID) = &self.Policy.Retention {
 			let _ = std::fs::remove_file(Self::Session_Marker(&self.Root, ID));
@@ -156,32 +151,29 @@ impl Drop for Inner {
 }
 
 impl Inner {
-
-	fn Session_Marker(Root:&Path, ID:&str) -> PathBuf {
+	fn Session_Marker(Root: &Path, ID: &str) -> PathBuf {
 		Root.join(Session_Directory).join(format!("{ID}.session"))
 	}
 }
 
 struct Candidate {
+	Updated: u64,
 
-	Updated:u64,
+	Bytes: u64,
 
-	Bytes:u64,
+	Path: PathBuf,
 
-	Path:PathBuf,
+	Slot: String,
 
-	Slot:String,
+	Name: String,
 
-	Name:String,
-
-	Leased:bool,
+	Leased: bool,
 }
 
 impl Manager {
-
 	/// Open a manager for `Root` under `Policy`, creating a session marker when
 	/// session retention is selected.
-	pub fn New(Root:impl Into<PathBuf>, Policy:Policy) -> Manager {
+	pub fn New(Root: impl Into<PathBuf>, Policy: Policy) -> Manager {
 		let Root = Root.into();
 
 		if let Retention::Session(ID) = &Policy.Retention {
@@ -191,7 +183,6 @@ impl Manager {
 				if let Err(Why) = std::fs::create_dir_all(Parent) {
 					crate::BestEffort_Stderr!(
 						"cache session marker directory {}: {Why}\n",
-
 						Parent.display()
 					);
 				}
@@ -200,19 +191,18 @@ impl Manager {
 			if let Err(Why) = std::fs::write(&Marker, b"session\n") {
 				crate::BestEffort_Stderr!(
 					"cache session marker {}: {Why}\n",
-
 					Marker.display()
 				);
 			}
 		}
 
 		Manager {
-			Inner:Arc::new(Inner {
+			Inner: Arc::new(Inner {
 				Root,
 
 				Policy,
 
-				Counters:Counters::default(),
+				Counters: Counters::default(),
 			}),
 		}
 	}
@@ -224,20 +214,24 @@ impl Manager {
 	pub fn Policy(&self) -> &Policy { &self.Inner.Policy }
 
 	/// Store `Value` under `Key` through an atomic temporary sibling rename.
-	pub fn Write<T:Serialize>(&self, Key:&Key, Value:&T) -> Result<(), String> {
+	pub fn Write<T: Serialize>(
+		&self,
+		Key: &Key,
+		Value: &T,
+	) -> Result<(), String> {
 		self.Write_At(Key, Value, Now_Millis())
 	}
 
 	/// Store `Value` under `Key` stamped `Updated_Millis` since the UNIX epoch.
 	/// Used to seed or age an entry with an explicit last-used time.
-	pub fn Write_At<T:Serialize>(
+	pub fn Write_At<T: Serialize>(
 		&self,
 
-		Key:&Key,
+		Key: &Key,
 
-		Value:&T,
+		Value: &T,
 
-		Updated_Millis:u64,
+		Updated_Millis: u64,
 	) -> Result<(), String> {
 		let Payload = serde_json::to_value(Value)
 			.map_err(|Cause| format!("encode cache payload: {Cause}"))?;
@@ -261,7 +255,11 @@ impl Manager {
 	/// streamed as UTF-8 JSON into the manager's sibling temporary, compared in
 	/// bounded chunks with the existing entry, and renamed only when the bytes
 	/// differ; an identical entry is left untouched.
-	fn Write_Envelope(&self, Key:&Key, Entry:&Envelope) -> Result<(), String> {
+	fn Write_Envelope(
+		&self,
+		Key: &Key,
+		Entry: &Envelope,
+	) -> Result<(), String> {
 		let At = self.Inner.Root.join(Key.Relative_Path());
 
 		let Some(Parent) = At.parent() else {
@@ -273,17 +271,15 @@ impl Manager {
 
 		let Temp = Parent.join(format!(
 			"{Temp_Prefix}{}.{}.{}.tmp",
-
 			Key.Slot_Of(),
-
 			std::process::id(),
-
 			NEXT.fetch_add(1, Ordering::Relaxed)
 		));
 
 		let Encoded = (|| -> Result<(), String> {
-			let File = std::fs::File::create(&Temp)
-				.map_err(|Cause| format!("write {}: {Cause}", Temp.display()))?;
+			let File = std::fs::File::create(&Temp).map_err(|Cause| {
+				format!("write {}: {Cause}", Temp.display())
+			})?;
 
 			let mut Writer = std::io::BufWriter::new(File);
 
@@ -295,8 +291,9 @@ impl Manager {
 				}
 			})?;
 
-			std::io::Write::flush(&mut Writer)
-				.map_err(|Cause| format!("write {}: {Cause}", Temp.display()))?;
+			std::io::Write::flush(&mut Writer).map_err(|Cause| {
+				format!("write {}: {Cause}", Temp.display())
+			})?;
 
 			Ok(())
 		})();
@@ -321,7 +318,6 @@ impl Manager {
 
 				return Err(format!(
 					"publish {}: {Cause}; retry: {Again}",
-
 					At.display()
 				));
 			}
@@ -331,7 +327,7 @@ impl Manager {
 	}
 
 	/// Read and validate the typed entry for `Key`.
-	pub fn Read<T:DeserializeOwned>(&self, Key:&Key) -> Read<T> {
+	pub fn Read<T: DeserializeOwned>(&self, Key: &Key) -> Read<T> {
 		match self.Load(Key) {
 			Read::Hit(Entry) => {
 				match serde_json::from_value::<T>(Entry.Payload) {
@@ -364,7 +360,7 @@ impl Manager {
 	}
 
 	/// Read the validated envelope for `Key` without decoding its payload.
-	pub fn Read_Entry(&self, Key:&Key) -> Read<Envelope> {
+	pub fn Read_Entry(&self, Key: &Key) -> Read<Envelope> {
 		match self.Load(Key) {
 			Read::Hit(Entry) => {
 				self.Inner.Counters.Hits.fetch_add(1, Ordering::Relaxed);
@@ -378,7 +374,7 @@ impl Manager {
 
 	/// Read and decode the envelope for `Key`, counting misses, stale and
 	/// corrupt reads; a hit is not counted until the caller accepts it.
-	fn Load(&self, Key:&Key) -> Read<Envelope> {
+	fn Load(&self, Key: &Key) -> Read<Envelope> {
 		let At = self.Inner.Root.join(Key.Relative_Path());
 
 		let File = match std::fs::File::open(&At) {
@@ -420,13 +416,15 @@ impl Manager {
 	pub fn Entries(&self) -> Vec<Envelope> {
 		let mut Files = Vec::new();
 
-		Files.extend(crate::Walk::FilesAny::Fn(&self.Inner.Root.join("entries"), &[]));
+		Files.extend(crate::Walk::FilesAny::Fn(
+			&self.Inner.Root.join("entries"),
+			&[],
+		));
 
 		let mut Out = Vec::new();
 
 		for Path in Files {
 			let Some(Name) = Path.file_name().and_then(|Value| Value.to_str())
-
 			else {
 				continue;
 			};
@@ -439,8 +437,8 @@ impl Manager {
 				continue;
 			};
 
-			let Ok(Entry) = Envelope::Decode_From(std::io::BufReader::new(File))
-
+			let Ok(Entry) =
+				Envelope::Decode_From(std::io::BufReader::new(File))
 			else {
 				continue;
 			};
@@ -459,14 +457,11 @@ impl Manager {
 	/// lock without changing its payload; `false` when absent, stale, corrupt
 	/// or locked. The lock attempt does not wait: a hit refresh is best effort
 	/// and must never delay the caller.
-	pub fn Refresh(&self, Key:&Key) -> bool {
+	pub fn Refresh(&self, Key: &Key) -> bool {
 		let Some(_Guard) = Lock::Acquire(
 			&self.Inner.Root,
-
 			Lock_File,
-
 			std::time::Duration::ZERO,
-
 			self.Inner.Policy.Limits.Lock_Stale,
 		) else {
 			return false;
@@ -479,7 +474,6 @@ impl Manager {
 		};
 
 		let Ok(Entry) = Envelope::Decode_From(std::io::BufReader::new(File))
-
 		else {
 			return false;
 		};
@@ -501,18 +495,16 @@ impl Manager {
 	}
 
 	/// Acquire one advisory lease on `Key`'s slot.
-	pub fn Lease(&self, Key:&Key) -> Option<Lease::Guard> {
+	pub fn Lease(&self, Key: &Key) -> Option<Lease::Guard> {
 		Lease::Acquire(
 			&self.Inner.Root,
-
 			&Key.Slot_Of(),
-
 			self.Inner.Policy.Lease_Ttl,
 		)
 	}
 
 	/// Remove one entry under the cache lock unless leased or locked.
-	pub fn Evict(&self, Key:&Key) -> Evict {
+	pub fn Evict(&self, Key: &Key) -> Evict {
 		let Some(_Guard) = self.Lock() else {
 			self.Inner.Counters.Locked_Refused.fetch_add(1, Ordering::Relaxed);
 
@@ -550,7 +542,7 @@ impl Manager {
 	pub fn Collect(&self) -> Snapshot { self.Collect_At(Now_Millis()) }
 
 	/// Run garbage collection at `Now_Millis` since the UNIX epoch.
-	pub fn Collect_At(&self, Now_Millis:u64) -> Snapshot {
+	pub fn Collect_At(&self, Now_Millis: u64) -> Snapshot {
 		self.Collect_Locked(Now_Millis, None);
 
 		self.Stats()
@@ -558,12 +550,12 @@ impl Manager {
 
 	/// Run garbage collection at the current time while protecting `Keep`'s
 	/// entry from age and cap eviction.
-	pub fn Collect_Keeping(&self, Keep:&Key) -> Snapshot {
+	pub fn Collect_Keeping(&self, Keep: &Key) -> Snapshot {
 		self.Collect_Keeping_At(Keep, Now_Millis())
 	}
 
 	/// `Collect_Keeping` at `Now_Millis` since the UNIX epoch.
-	pub fn Collect_Keeping_At(&self, Keep:&Key, Now_Millis:u64) -> Snapshot {
+	pub fn Collect_Keeping_At(&self, Keep: &Key, Now_Millis: u64) -> Snapshot {
 		let Protected = Keep.Slot_Of();
 
 		self.Collect_Locked(Now_Millis, Some(&Protected));
@@ -583,7 +575,6 @@ impl Manager {
 		if let Retention::Session(ID) = &self.Inner.Policy.Retention {
 			let _ = std::fs::remove_file(Inner::Session_Marker(
 				&self.Inner.Root,
-
 				ID,
 			));
 		}
@@ -597,13 +588,14 @@ impl Manager {
 
 		let mut Files = Vec::new();
 
-		Files.extend(crate::Walk::FilesAny::Fn(&self.Inner.Root.join("entries"), &[]));
+		Files.extend(crate::Walk::FilesAny::Fn(
+			&self.Inner.Root.join("entries"),
+			&[],
+		));
 
 		for Path in Files {
 			if Path.extension().and_then(|Value| Value.to_str())
-
 				!= Some("entry")
-
 			{
 				continue;
 			}
@@ -624,30 +616,26 @@ impl Manager {
 	fn Lock(&self) -> Option<Lock> {
 		Lock::Acquire(
 			&self.Inner.Root,
-
 			Lock_File,
-
 			self.Inner.Policy.Limits.Lock_Wait,
-
 			self.Inner.Policy.Limits.Lock_Stale,
 		)
 	}
 
 	/// Whether an entry's owning session marker is missing or unsafe.
-	fn Session_Closed(&self, Session:&Option<String>) -> bool {
+	fn Session_Closed(&self, Session: &Option<String>) -> bool {
 		match Session {
 			None => false,
 
 			Some(ID) => {
 				!Valid_Identifier(ID)
-
 					|| !Inner::Session_Marker(&self.Inner.Root, ID).is_file()
 			},
 		}
 	}
 
 	/// Remove corrupt, expired, over-cap and temp files under the cache lock.
-	fn Collect_Locked(&self, Now:u64, Keep:Option<&str>) {
+	fn Collect_Locked(&self, Now: u64, Keep: Option<&str>) {
 		let Some(_Guard) = self.Lock() else {
 			self.Inner.Counters.Locked_Refused.fetch_add(1, Ordering::Relaxed);
 
@@ -658,13 +646,15 @@ impl Manager {
 
 		let mut Files = Vec::new();
 
-		Files.extend(crate::Walk::FilesAny::Fn(&self.Inner.Root.join("entries"), &[]));
+		Files.extend(crate::Walk::FilesAny::Fn(
+			&self.Inner.Root.join("entries"),
+			&[],
+		));
 
-		let mut Kept:Vec<Candidate> = Vec::new();
+		let mut Kept: Vec<Candidate> = Vec::new();
 
 		for Path in Files {
 			let Some(Name) = Path.file_name().and_then(|Value| Value.to_str())
-
 			else {
 				continue;
 			};
@@ -681,8 +671,8 @@ impl Manager {
 
 			let Bytes = File.metadata().map(|Meta| Meta.len()).unwrap_or(0);
 
-			let Ok(Entry) = Envelope::Decode_From(std::io::BufReader::new(File))
-
+			let Ok(Entry) =
+				Envelope::Decode_From(std::io::BufReader::new(File))
 			else {
 				if std::fs::remove_file(&Path).is_ok() {
 					self.Inner
@@ -707,9 +697,7 @@ impl Manager {
 
 			let Leased = Lease::Active(
 				&self.Inner.Root,
-
 				&Slot,
-
 				self.Inner.Policy.Lease_Ttl,
 			);
 
@@ -750,7 +738,7 @@ impl Manager {
 			}
 
 			Kept.push(Candidate {
-				Updated:Entry.Updated,
+				Updated: Entry.Updated,
 
 				Bytes,
 
@@ -758,7 +746,7 @@ impl Manager {
 
 				Slot,
 
-				Name:Entry.Name,
+				Name: Entry.Name,
 
 				Leased,
 			});
@@ -772,7 +760,7 @@ impl Manager {
 
 		let mut Count = Kept.len() as u64;
 
-		let mut Total:u64 = Kept.iter().map(|Each| Each.Bytes).sum();
+		let mut Total: u64 = Kept.iter().map(|Each| Each.Bytes).sum();
 
 		let Max_Entries = self.Inner.Policy.Limits.Max_Entries as u64;
 
@@ -794,9 +782,7 @@ impl Manager {
 			if Each.Leased
 				|| Lease::Active(
 					&self.Inner.Root,
-
 					&Each.Slot,
-
 					self.Inner.Policy.Lease_Ttl,
 				) {
 				if !Each.Leased {
@@ -844,11 +830,13 @@ impl Manager {
 
 		let mut Files = Vec::new();
 
-		Files.extend(crate::Walk::FilesAny::Fn(&self.Inner.Root.join("entries"), &[]));
+		Files.extend(crate::Walk::FilesAny::Fn(
+			&self.Inner.Root.join("entries"),
+			&[],
+		));
 
 		for Path in Files {
 			let Some(Name) = Path.file_name().and_then(|Value| Value.to_str())
-
 			else {
 				continue;
 			};
@@ -863,8 +851,8 @@ impl Manager {
 				continue;
 			};
 
-			let Ok(Entry) = Envelope::Decode_From(std::io::BufReader::new(File))
-
+			let Ok(Entry) =
+				Envelope::Decode_From(std::io::BufReader::new(File))
 			else {
 				if std::fs::remove_file(&Path).is_ok() {
 					self.Inner
@@ -889,9 +877,7 @@ impl Manager {
 
 			if Lease::Active(
 				&self.Inner.Root,
-
 				&Slot,
-
 				self.Inner.Policy.Lease_Ttl,
 			) {
 				self.Inner
@@ -932,9 +918,7 @@ impl Manager {
 		for Directory in Directories {
 			Removed += Sweep_Temps::Fn(
 				&Directory,
-
 				Temp_Prefix,
-
 				self.Inner.Policy.Limits.Temp_Grace,
 			);
 		}
@@ -947,8 +931,7 @@ impl Manager {
 fn Now_Millis() -> u64 { crate::Time::Now_Millis::Fn() }
 
 /// Collect `Directory` and every subdirectory below it into `Out`.
-fn Walk_Directories(Directory:&Path, Out:&mut Vec<PathBuf>) {
-
+fn Walk_Directories(Directory: &Path, Out: &mut Vec<PathBuf>) {
 	if !Directory.is_dir() {
 		return;
 	}

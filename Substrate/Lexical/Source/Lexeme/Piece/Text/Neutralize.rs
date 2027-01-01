@@ -3,20 +3,22 @@
 /// Return a copy of the pieces with every leaf span replaced by the call
 /// site. A table cached across proc-macro invocations must not hold spans
 /// from an earlier invocation; call-site spans are valid everywhere.
-pub fn Fn(Pieces:&[Piece]) -> Vec<Piece> {
-
+pub fn Fn(Pieces: &[Piece]) -> Vec<Piece> {
 	Pieces
 		.iter()
 		.map(|Each| {
 			match Each {
 				Piece::Leaf(Leaf) => {
-					Piece::Leaf(Leaf { Span:Span::call_site(), ..Leaf.clone() })
+					Piece::Leaf(Leaf {
+						Span: Span::call_site(),
+						..Leaf.clone()
+					})
 				},
 
 				Piece::Group(Group) => {
 					Piece::Group(Group {
-						Delimiter:Group.Delimiter,
-						Pieces:Fn(&Group.Pieces),
+						Delimiter: Group.Delimiter,
+						Pieces: Fn(&Group.Pieces),
 					})
 				},
 			}

@@ -4,25 +4,26 @@
 /// included; Off → forbidden, plus the capability's tokens when it is
 /// Compiled).
 pub fn Fn(
-	Composition:&crate::Contract::Composition::Type,
+	Composition: &crate::Contract::Composition::Type,
 
-	Rails:&[crate::Flow::Rail::Type],
+	Rails: &[crate::Flow::Rail::Type],
 
-	Capabilities:&[crate::Contract::Capability::Type],
+	Capabilities: &[crate::Contract::Capability::Type],
 
-	Routes:&[crate::Contract::Route::Type],
+	Routes: &[crate::Contract::Route::Type],
 ) -> Type {
+	let mut Included: Vec<String> = Vec::new();
 
-	let mut Included:Vec<String> = Vec::new();
-
-	let mut Forbidden:Vec<String> = Vec::new();
+	let mut Forbidden: Vec<String> = Vec::new();
 
 	// One lookup per rail, not one scan: the loop below asks for a capability
 	// or a route by id once for every rail in the composition.
-	let Capabilities_By_ID:BBTreeMap<&str, &crate::Contract::Capability::Type> =
-		Capabilities.iter().map(|Each| (Each.ID.as_str(), Each)).collect();
+	let Capabilities_By_ID: BBTreeMap<
+		&str,
+		&crate::Contract::Capability::Type,
+	> = Capabilities.iter().map(|Each| (Each.ID.as_str(), Each)).collect();
 
-	let Routes_By_Command:BBTreeMap<&str, &crate::Contract::Route::Type> =
+	let Routes_By_Command: BBTreeMap<&str, &crate::Contract::Route::Type> =
 		Routes.iter().map(|Each| (Each.Command.as_str(), Each)).collect();
 
 	for Rail in Rails {
@@ -46,7 +47,6 @@ pub fn Fn(
 					Some(Route) => {
 						Included.push(format!(
 							"route:{}|{}",
-
 							Route.Command, Route.Handler
 						))
 					},
@@ -71,7 +71,7 @@ pub fn Fn(
 
 	Forbidden.dedup();
 
-	Type { Composition:Composition.ID.clone(), Forbidden, Included }
+	Type { Composition: Composition.ID.clone(), Forbidden, Included }
 }
 
 use super::*;

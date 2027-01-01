@@ -9,10 +9,9 @@
 //!
 //! - Linear scan; no hashing.
 
-impl<T:PartialEq> KernelGroup<T> {
-
+impl<T: PartialEq> KernelGroup<T> {
 	/// Whether an equal item is present.
-	pub fn Contains(&self, One:&T) -> bool { self.Item.contains(One) }
+	pub fn Contains(&self, One: &T) -> bool { self.Item.contains(One) }
 }
 
 use super::KernelGroup;

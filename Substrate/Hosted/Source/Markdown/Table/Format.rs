@@ -40,4 +40,4 @@ mod Text;
 mod Table;
 
 /// Normalise every table of one Markdown text.
-pub fn Fn(Text:&str) -> String { Table::Fn(Text) }
+pub fn Fn(Text: &str) -> String { Table::Fn(Text) }

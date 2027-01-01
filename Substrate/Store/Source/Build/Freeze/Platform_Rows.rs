@@ -21,13 +21,12 @@
 /// Returns the derivation error when a present `platform.ts` no longer
 /// exports a core flag.
 pub(super) fn Fn(
-	Root:Option<&std::path::Path>,
+	Root: Option<&std::path::Path>,
 
-	Variant:&str,
+	Variant: &str,
 
-	Envs:&[crate::Runtime::Env::Type],
+	Envs: &[crate::Runtime::Env::Type],
 ) -> Result<Vec<Type>, String> {
-
 	super::Platform::Rows::Fn(Root, Variant, Envs)
 }
 

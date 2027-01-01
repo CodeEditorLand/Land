@@ -2,10 +2,8 @@
 
 #[test]
 fn Fn() {
-
 	assert_eliminates(
 		"fn f() { let R = match x { 1 => true, _ => false }; use_result(R); }",
-
 		"fn f() { use_result(match x { 1 => true, _ => false }); }",
 	);
 }

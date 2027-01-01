@@ -14,12 +14,10 @@
 //!   manifest metadata rows over the existing families.
 
 /// Seal every shard manifest on an existing store.
-pub fn Fn(Store:&Path) -> Result<usize, String> {
-
+pub fn Fn(Store: &Path) -> Result<usize, String> {
 	if !Store.is_file() {
 		return Err(format!(
 			"store absent: `{}` - nothing to migrate",
-
 			Store.display()
 		));
 	}

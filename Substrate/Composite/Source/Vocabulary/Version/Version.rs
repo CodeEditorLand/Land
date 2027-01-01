@@ -3,15 +3,14 @@
 /// One numeric `major.minor[.patch]` version.
 #[derive(Debug, Clone)]
 pub struct VersionVersion {
-
 	/// Major component.
-	pub Major:u32,
+	pub Major: u32,
 
 	/// Minor component.
-	pub Minor:u32,
+	pub Minor: u32,
 
 	/// Optional patch component; `None` and `Some(0)` compare equal.
-	pub Patch:Option<u32>,
+	pub Patch: Option<u32>,
 }
 
 pub mod Check;

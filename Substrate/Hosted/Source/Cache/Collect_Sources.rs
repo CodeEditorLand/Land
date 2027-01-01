@@ -22,13 +22,12 @@ use std::path::Path;
 /// Returns `<path>: <error>` when a directory cannot be read, one of its
 /// entries cannot be enumerated or a path's metadata cannot be read.
 pub fn Fn(
-	Root:&Path,
+	Root: &Path,
 
-	Directory:&Path,
+	Directory: &Path,
 
-	Out:&mut Vec<String>,
+	Out: &mut Vec<String>,
 ) -> Result<(), String> {
-
 	let Entries = std::fs::read_dir(Directory)
 		.map_err(|Why| format!("{}: {Why}", Directory.display()))?;
 
@@ -53,7 +52,10 @@ pub fn Fn(
 			Fn(Root, &Path, Out)?;
 		} else if Name.ends_with(".rs") {
 			let Some(Relative) = crate::Path::Relative::Fn(Root, &Path) else {
-				return Err(format!("{}: path is outside root", Path.display()));
+				return Err(format!(
+					"{}: path is outside root",
+					Path.display()
+				));
 			};
 
 			Out.push(Relative);

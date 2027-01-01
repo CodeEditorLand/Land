@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(Strip_Suffix("a/b.rs", ".rs"), "a/b");
 
 	assert_eq!(Strip_Suffix("a/b.txt", ".rs"), "a/b.txt");

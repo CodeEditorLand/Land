@@ -10,12 +10,9 @@
 
 /// Every outcome.
 pub fn Fn() -> [super::ActivationOutcomeEnum; 3] {
-
 	[
 		super::ActivationOutcomeEnum::Completed,
-
 		super::ActivationOutcomeEnum::Refused,
-
 		super::ActivationOutcomeEnum::Failed,
 	]
 }

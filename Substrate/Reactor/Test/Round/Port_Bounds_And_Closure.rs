@@ -14,12 +14,10 @@
 //! - Uses the current-thread Tokio test runtime; no real-time timing.
 
 use Reactor::{Port, bounded};
-
 use tokio::sync::mpsc::error::{SendError, TrySendError};
 
 #[tokio::test]
 async fn Bounded_Try_Send_Full_And_Async_Send() {
-
 	let (port, mut receiver) = bounded::<u32>(2);
 
 	assert_eq!(port.max_capacity(), 2);
@@ -57,7 +55,7 @@ async fn Bounded_Try_Send_Full_And_Async_Send() {
 
 	assert_eq!(receiver.recv().await, Some(4));
 
-	let port:Port<u32> = sender.await.unwrap();
+	let port: Port<u32> = sender.await.unwrap();
 
 	drop(receiver);
 
@@ -70,7 +68,6 @@ async fn Bounded_Try_Send_Full_And_Async_Send() {
 
 #[tokio::test]
 async fn Close_Refuses_Further_Sends_From_All_Clones() {
-
 	let (port, mut receiver) = bounded::<&str>(4);
 
 	let clone = port.clone();
@@ -85,7 +82,6 @@ async fn Close_Refuses_Further_Sends_From_All_Clones() {
 
 	assert!(matches!(
 		clone.try_send("late"),
-
 		Err(TrySendError::Closed("late"))
 	));
 
@@ -103,7 +99,6 @@ async fn Close_Refuses_Further_Sends_From_All_Clones() {
 
 #[tokio::test]
 async fn Zero_Capacity_Is_Raised_To_One() {
-
 	let (port, mut receiver) = bounded::<u8>(0);
 
 	assert_eq!(port.max_capacity(), 1);

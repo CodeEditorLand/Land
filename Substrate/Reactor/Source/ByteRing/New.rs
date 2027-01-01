@@ -10,15 +10,14 @@
 //! - A zero capacity is preserved; the ring then retains nothing.
 
 impl super::ByteRing {
-
 	/// Build an empty byte ring bounded to `capacity`.
-	pub fn new(capacity:usize) -> Self {
+	pub fn new(capacity: usize) -> Self {
 		Self {
 			capacity,
 
-			bytes:std::collections::VecDeque::with_capacity(capacity),
+			bytes: std::collections::VecDeque::with_capacity(capacity),
 
-			dropped:0,
+			dropped: 0,
 		}
 	}
 }

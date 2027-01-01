@@ -14,16 +14,14 @@
 /// A strictly monotone integer affine map.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct MonotoneAffine {
+	Factor: i64,
 
-	Factor:i64,
-
-	Offset:i64,
+	Offset: i64,
 }
 
 impl MonotoneAffine {
-
 	/// Builds `a * k + b` with a non-zero factor.
-	pub fn New(Factor:i64, Offset:i64) -> Result<Self, ProjectError> {
+	pub fn New(Factor: i64, Offset: i64) -> Result<Self, ProjectError> {
 		if Factor == 0 {
 			return Err(ProjectError::InvalidKey);
 		}
@@ -33,12 +31,11 @@ impl MonotoneAffine {
 }
 
 impl RemapDescriptor for MonotoneAffine {
-
 	type SourceKey = i64;
 
 	type DestinationKey = i64;
 
-	fn Project(&self, Source:&i64) -> Result<i64, ProjectError> {
+	fn Project(&self, Source: &i64) -> Result<i64, ProjectError> {
 		Source
 			.checked_mul(self.Factor)
 			.and_then(|Value| Value.checked_add(self.Offset))
@@ -49,7 +46,6 @@ impl RemapDescriptor for MonotoneAffine {
 }
 
 impl StructuralInjectivity for MonotoneAffine {
-
 	fn Structural_Proof(&self) -> Result<StructuralProof, Refusal> {
 		Ok(StructuralProof::MonotoneAffine)
 	}

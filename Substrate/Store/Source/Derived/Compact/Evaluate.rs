@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Store>, <Policy>) -> Result<Decision::CompactDecisionRow, String>`: an absent
-//!   store is `Ok(Reason::Absent)` and creates nothing; an existing store is
-//!   measured through `Measure::Fn` (one empty aborted write transaction for
-//!   redb's `DatabaseStats`, never a commit) and decided with
+//! - `Fn(<Store>, <Policy>) -> Result<Decision::CompactDecisionRow, String>`:
+//!   an absent store is `Ok(Reason::Absent)` and creates nothing; an existing
+//!   store is measured through `Measure::Fn` (one empty aborted write
+//!   transaction for redb's `DatabaseStats`, never a commit) and decided with
 //!   `Decision::Decide` and the process-local no-op suppression state from
 //!   `Metrics::Suppressed`.
 //! - `MUST NOT` compact or change any row; the decision is pure after the
@@ -18,18 +18,17 @@
 
 /// Decide whether one database should compact under `Policy`.
 pub fn Fn(
-	Store:&Path,
+	Store: &Path,
 
-	Policy:&Policy::CompactPolicy,
+	Policy: &Policy::CompactPolicy,
 ) -> Result<Decision::CompactDecisionRow, String> {
-
 	if !Store.is_file() {
 		return Ok(Decision::CompactDecisionRow {
-			Compact:false,
+			Compact: false,
 
-			Reason:Reason::Absent,
+			Reason: Reason::Absent,
 
-			Usage:Usage::CompactUsage::default(),
+			Usage: Usage::CompactUsage::default(),
 		});
 	}
 

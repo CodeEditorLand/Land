@@ -13,23 +13,22 @@
 //!   emitted here.
 
 /// `&` as an HTML entity.
-pub const Ampersand:&str = "&amp;";
+pub const Ampersand: &str = "&amp;";
 
 /// `<` as an HTML entity.
-pub const Less_Than:&str = "&lt;";
+pub const Less_Than: &str = "&lt;";
 
 /// `>` as an HTML entity.
-pub const Greater_Than:&str = "&gt;";
+pub const Greater_Than: &str = "&gt;";
 
 /// `"` as an HTML entity.
-pub const Quote:&str = "&quot;";
+pub const Quote: &str = "&quot;";
 
 /// `'` as an HTML numeric entity.
-pub const Apostrophe:&str = "&#39;";
+pub const Apostrophe: &str = "&#39;";
 
 /// The HTML entity for one character, or `None` when it needs no escaping.
-pub fn Fn(Character:char) -> Option<&'static str> {
-
+pub fn Fn(Character: char) -> Option<&'static str> {
 	match Character {
 		'&' => Some(Ampersand),
 

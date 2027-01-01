@@ -1,6 +1,6 @@
 //! # Console::Test::Support::Lock: One lock for every test that reads or writes the process-global switches.
 
-pub static Const:Mutex<()> = Mutex::new(());
+pub static Const: Mutex<()> = Mutex::new(());
 
 use std::{
 	io::{Read, Write},

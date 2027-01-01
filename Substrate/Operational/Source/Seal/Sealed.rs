@@ -10,14 +10,13 @@
 //! - Pure delegation; no store reads.
 
 pub fn Fn(
-	Subject:&str,
+	Subject: &str,
 
-	ID:&str,
+	ID: &str,
 
-	Stored:&str,
+	Stored: &str,
 
-	Computed:&str,
+	Computed: &str,
 ) -> Result<(), String> {
-
 	Kernel::Identity::Sealed::Fn(Subject, ID, Stored, Computed)
 }

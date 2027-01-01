@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `PortKindEnum` names every operation of the typed file-operation port: `Read`,
-//!   `Write`, `Stat`, `Read_Directory`, `Atomic_Replace`, `Glob`, `Canonical`,
-//!   `Exists`, `Create_Directory`, `Delete`, `Rename` and `Copy`.
+//! - `PortKindEnum` names every operation of the typed file-operation port:
+//!   `Read`, `Write`, `Stat`, `Read_Directory`, `Atomic_Replace`, `Glob`,
+//!   `Canonical`, `Exists`, `Create_Directory`, `Delete`, `Rename` and `Copy`.
 //! - `As_Str(&self) -> &'static str` returns the canonical lowercase spelling
 //!   used in diagnostics and error messages.
 //! - `From_Str(&str) -> Option<Self>` maps the canonical spellings back.
@@ -17,7 +17,6 @@
 /// One typed file operation.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum PortKindEnum {
-
 	/// Read the whole file as bytes.
 	Read,
 
@@ -59,7 +58,6 @@ pub enum PortKindEnum {
 }
 
 impl PortKindEnum {
-
 	/// The canonical lowercase spelling.
 	pub const fn As_Str(self) -> &'static str {
 		match self {
@@ -92,7 +90,7 @@ impl PortKindEnum {
 	}
 
 	/// Maps a canonical lowercase spelling back to the operation.
-	pub fn From_Str(Text:&str) -> Option<Self> {
+	pub fn From_Str(Text: &str) -> Option<Self> {
 		match Text {
 			"read" => Some(Self::Read),
 

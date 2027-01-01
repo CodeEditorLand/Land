@@ -19,33 +19,32 @@
 /// Lifecycle counters of one broker, copied into an immutable `Snapshot`.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Counters {
-
 	/// Flights admitted to `Operations` (one per distinct live key).
-	pub submitted:Carrier::ContainerCount,
+	pub submitted: Carrier::ContainerCount,
 
 	/// Duplicate requests that joined an existing in-flight flight.
-	pub coalesced:Carrier::ContainerCount,
+	pub coalesced: Carrier::ContainerCount,
 
 	/// Flights settled `Completed(Ok(_))`.
-	pub completed:Carrier::ContainerCount,
+	pub completed: Carrier::ContainerCount,
 
 	/// Flights settled with a job error (`Failed` or `Degraded`).
-	pub failed:Carrier::ContainerCount,
+	pub failed: Carrier::ContainerCount,
 
 	/// Flights settled `Cancelled`.
-	pub cancelled:Carrier::ContainerCount,
+	pub cancelled: Carrier::ContainerCount,
 
 	/// Flights settled `TimedOut`.
-	pub timed_out:Carrier::ContainerCount,
+	pub timed_out: Carrier::ContainerCount,
 
 	/// Submissions refused because the permit pool was full or the broker was
 	/// closed.
-	pub rejected:Carrier::ContainerCount,
+	pub rejected: Carrier::ContainerCount,
 
 	/// Completions ignored because their operation key or generation was no
 	/// longer live.
-	pub stale:Carrier::ContainerCount,
+	pub stale: Carrier::ContainerCount,
 
 	/// Live flights superseded by `invalidate` or `shutdown`.
-	pub invalidated:Carrier::ContainerCount,
+	pub invalidated: Carrier::ContainerCount,
 }

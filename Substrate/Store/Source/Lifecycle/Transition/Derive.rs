@@ -17,14 +17,13 @@
 
 /// One candidate transition.
 pub struct Row {
+	pub From: String,
 
-	pub From:String,
+	pub Event: String,
 
-	pub Event:String,
+	pub To: String,
 
-	pub To:String,
-
-	pub Guard:String,
+	pub Guard: String,
 }
 
 #[path = "Derive/Candidates.rs"]

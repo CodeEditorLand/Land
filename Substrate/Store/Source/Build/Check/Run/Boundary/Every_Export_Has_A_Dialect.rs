@@ -13,9 +13,8 @@
 //!   list belongs to Exchange.
 
 /// Every export names a dialect that exists and an operation it declares.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	// Every export names a dialect row and an operation that dialect declares.
 	let Dialects = S!(crate::Interface::Dialect::Read(Store) |> Default);
@@ -25,14 +24,10 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			None => {
 				Out.push(One(
 					"Every_Export_Has_A_Dialect",
-
 					&Each.ID,
-
 					"Error",
-
 					&format!(
 						"export names a dialect absent from the Dialect table: {}",
-
 						Each.Dialect
 					),
 				))
@@ -42,14 +37,10 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				if !Dialect.Operations.contains(&Each.Operation) {
 					Out.push(One(
 						"Every_Export_Has_A_Dialect",
-
 						&Each.ID,
-
 						"Error",
-
 						&format!(
 							"export names an operation absent from dialect {}: {}",
-
 							Each.Dialect, Each.Operation
 						),
 					))
@@ -63,4 +54,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::{Diagnostic::CheckDiagnostic as Diagnostic, One::Fn as One};
+use super::super::super::{
+	Diagnostic::CheckDiagnostic as Diagnostic,
+	One::Fn as One,
+};

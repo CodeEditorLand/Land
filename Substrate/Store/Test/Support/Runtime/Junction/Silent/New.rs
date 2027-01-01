@@ -5,9 +5,8 @@
 //! - `New` creates a producer with zero calls.
 
 impl JunctionSilent {
-
 	/// Create a silent producer.
-	pub fn New() -> Self { Self { Calls:Cell::new(0) } }
+	pub fn New() -> Self { Self { Calls: Cell::new(0) } }
 }
 
 use std::cell::Cell;

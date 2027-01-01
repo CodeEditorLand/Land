@@ -6,23 +6,22 @@
 
 /// One host entry row.
 pub fn Fn(
-	Host:&str,
+	Host: &str,
 
-	From:&str,
+	From: &str,
 
-	To:&str,
+	To: &str,
 
-	Mode:&str,
+	Mode: &str,
 ) -> LibraryStore::Interface::Host::Declaration::Entry::Type {
-
 	LibraryStore::Interface::Host::Declaration::Entry::Type {
-		From:String::from(From),
+		From: String::from(From),
 
-		Host:String::from(Host),
+		Host: String::from(Host),
 
-		Mode:String::from(Mode),
+		Mode: String::from(Mode),
 
-		To:String::from(To),
+		To: String::from(To),
 	}
 }
 

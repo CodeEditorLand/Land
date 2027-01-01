@@ -2,14 +2,13 @@
 
 /// Render the host-condition sites (Kind, Expression, Module:Line).
 pub fn Fn(
-	Element:&str,
+	Element: &str,
 
-	Revision:&str,
+	Revision: &str,
 
-	Rows:&[crate::Contract::Condition::Type],
+	Rows: &[crate::Contract::Condition::Type],
 ) -> String {
-
-	let Table:Vec<Vec<String>> = Rows
+	let Table: Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
 			vec![
@@ -22,13 +21,9 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
-
 		"Conditions",
-
 		Revision,
-
 		&["Kind", "Expression", "Module:Line"],
-
 		&Table,
 	)
 }

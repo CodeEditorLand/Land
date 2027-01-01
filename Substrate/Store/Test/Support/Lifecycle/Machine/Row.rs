@@ -6,27 +6,26 @@
 
 /// One transition row of the machine table.
 pub fn Fn(
-	Machine:&str,
+	Machine: &str,
 
-	From:&str,
+	From: &str,
 
-	Event:&str,
+	Event: &str,
 
-	To:&str,
+	To: &str,
 
-	Guard:&str,
+	Guard: &str,
 ) -> Machine::Type {
-
 	Machine::Type {
-		Event:String::from(Event),
+		Event: String::from(Event),
 
-		From:String::from(From),
+		From: String::from(From),
 
-		Guard:String::from(Guard),
+		Guard: String::from(Guard),
 
-		Machine:String::from(Machine),
+		Machine: String::from(Machine),
 
-		To:String::from(To),
+		To: String::from(To),
 	}
 }
 

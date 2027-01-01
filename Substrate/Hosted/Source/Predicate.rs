@@ -2,15 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `HostedPredicateEnum`: recursive predicate form with `Exact`, `Prefix`, `Suffix`, `All`,
-//!   `Any`, `Not` and `Unsupported`; emitted from a dispatcher's own source.
+//! - `HostedPredicateEnum`: recursive predicate form with `Exact`, `Prefix`,
+//!   `Suffix`, `All`, `Any`, `Not` and `Unsupported`; emitted from a
+//!   dispatcher's own source.
 //! - `MUST` keep `All` and `Any` structure; they accept different sets.
 //! - `MUST NOT` add a default accepting variant; an unreadable condition is
 //!   represented as `Unsupported`.
-//! - `Evaluation::PredicateEvaluationEnum`: the three answers (`True`, `False`, `Unknown`) with
-//!   `Unknown` kept distinct from `False`.
-//! - `Evaluate::Fn(&Enum, &str) -> Evaluation::PredicateEvaluationEnum`: evaluates one form
-//!   against one method name.
+//! - `Evaluation::PredicateEvaluationEnum`: the three answers (`True`, `False`,
+//!   `Unknown`) with `Unknown` kept distinct from `False`.
+//! - `Evaluate::Fn(&Enum, &str) -> Evaluation::PredicateEvaluationEnum`:
+//!   evaluates one form against one method name.
 //!
 //! ## Limits
 //!
@@ -25,7 +26,6 @@
 /// One form a domain's `Matches` accepts.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum HostedPredicateEnum {
-
 	/// One exact method name.
 	Exact(String),
 

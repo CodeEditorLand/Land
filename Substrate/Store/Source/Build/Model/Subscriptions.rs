@@ -2,14 +2,13 @@
 
 /// Render the Subscription projection.
 pub fn Fn(
-	Element:&str,
+	Element: &str,
 
-	Revision:&str,
+	Revision: &str,
 
-	Rows:&[crate::Projection::Subscription::Type],
+	Rows: &[crate::Projection::Subscription::Type],
 ) -> String {
-
-	let Table:Vec<Vec<String>> = Rows
+	let Table: Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
 			vec![
@@ -23,13 +22,9 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
-
 		"Subscriptions",
-
 		Revision,
-
 		&["ID", "Rail", "Consumer", "Detail"],
-
 		&Table,
 	)
 }

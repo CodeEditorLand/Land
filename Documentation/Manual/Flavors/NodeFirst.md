@@ -11,7 +11,7 @@
 
 ## When to use this flavor
 
-Use NodeFirst when every routable subsystem should use [Cocoon][Cocoon] 🦋's Node.js waterfall. It is the natural choice for Node and server routes and for isolating Node-side behavior.
+Use NodeFirst when every routable subsystem should use [`Cocoon`][Cocoon] 🦋's Node.js waterfall. It is the natural choice for Node and server routes and for isolating Node-side behavior.
 
 Node-first tier routing: every subsystem routes to Cocoon's Node.js waterfall.
 

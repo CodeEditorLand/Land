@@ -14,7 +14,7 @@
 
 This is the **Reactor variation** of the same route. It keeps the same route, preset, shell and compiler profile as the base build while adding `ReactorBackend` to the Cargo feature list and selecting the **Reactor** (`reactor`) icon. Use the base profile when you want the non-Reactor build.
 
-Use this for packaged release builds of the static workbench and [Cocoon][Cocoon] 🦋 path.
+Use this for packaged release builds of the static workbench and [`Cocoon`][Cocoon] 🦋 path.
 
 This profile selects the **Sidecar** preset and resolves to the `Mountain` shell with the **Reactor** icon (`reactor`). Its shell default flavor list is `RustOnly`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `Static` [`Rest`][Rest] ⛱️ product.
 

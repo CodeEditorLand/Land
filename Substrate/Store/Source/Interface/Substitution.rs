@@ -69,20 +69,19 @@ Family! {
 
 /// The substitutions the store records today.
 fn Defaults_Decl() -> Vec<Type> {
-
 	vec![Type {
-		ID:String::from("Rest-Command-Scan"),
+		ID: String::from("Rest-Command-Scan"),
 
-		Boundary:String::from("VSCode-CommandRegistry"),
+		Boundary: String::from("VSCode-CommandRegistry"),
 
-		Contract:String::from("Substrate/Store::Command"),
+		Contract: String::from("Substrate/Store::Command"),
 
-		Impl:String::from(
+		Impl: String::from(
 			"Element/Rest/Configuration/Source/Fact/Declaration/Commands.rs",
 		),
 
-		Verification:String::from("cargo test -p Rest --test Facts"),
+		Verification: String::from("cargo test -p Rest --test Facts"),
 
-		Retired:false,
+		Retired: false,
 	}]
 }

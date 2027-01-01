@@ -33,19 +33,17 @@ use ::Reactor::Job::{
 	RecordKind,
 	RejectReason,
 };
-
 use tokio::sync::oneshot;
 
 use super::Job_Support::{next, runtime, start};
 
 #[test]
 fn Refuses_Distinct_Key_At_Permit_Bound_But_Coalesces_Same_Key() {
-
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options {
-				max_in_flight:1,
-				ledger:8,
+				max_in_flight: 1,
+				ledger: 8,
 				..Options::default()
 			});
 
@@ -58,7 +56,7 @@ fn Refuses_Distinct_Key_At_Permit_Bound_But_Coalesces_Same_Key() {
 
 			tokio::spawn(async move {
 				handle
-					.submit("alpha", move |_token:CancelToken| {
+					.submit("alpha", move |_token: CancelToken| {
 						async move {
 							let _ = started_tx.send(());
 
@@ -90,7 +88,7 @@ fn Refuses_Distinct_Key_At_Permit_Bound_But_Coalesces_Same_Key() {
 
 			tokio::spawn(async move {
 				handle
-					.submit("alpha", move |_token:CancelToken| {
+					.submit("alpha", move |_token: CancelToken| {
 						async move { Ok::<u32, String>(999) }
 					})
 					.await
@@ -99,8 +97,7 @@ fn Refuses_Distinct_Key_At_Permit_Bound_But_Coalesces_Same_Key() {
 
 		assert_eq!(
 			next(&mut events).await,
-
-			Event::Coalesced { key:"alpha", op:first_op }
+			Event::Coalesced { key: "alpha", op: first_op }
 		);
 
 		// A distinct key is refused immediately without calling its factory.
@@ -109,7 +106,7 @@ fn Refuses_Distinct_Key_At_Permit_Bound_But_Coalesces_Same_Key() {
 		let refused_flag = Arc::clone(&refused_called);
 
 		let refused = handle
-			.submit("beta", move |_token:CancelToken| {
+			.submit("beta", move |_token: CancelToken| {
 				refused_flag.store(true, Ordering::SeqCst);
 
 				async { Ok::<u32, String>(5) }
@@ -122,8 +119,7 @@ fn Refuses_Distinct_Key_At_Permit_Bound_But_Coalesces_Same_Key() {
 
 		assert_eq!(
 			next(&mut events).await,
-
-			Event::Rejected { key:"beta", reason:RejectReason::Overloaded }
+			Event::Rejected { key: "beta", reason: RejectReason::Overloaded }
 		);
 
 		let view = handle.snapshot();
@@ -141,9 +137,7 @@ fn Refuses_Distinct_Key_At_Permit_Bound_But_Coalesces_Same_Key() {
 		assert!(view.ledger.iter().any(|row| {
 			row.kind == RecordKind::Rejected
 				&& row.key == Some("beta")
-
 				&& row.op.is_none()
-
 				&& row.generation == 0
 		}));
 
@@ -155,24 +149,22 @@ fn Refuses_Distinct_Key_At_Permit_Bound_But_Coalesces_Same_Key() {
 
 		assert_eq!(
 			next(&mut events).await,
-
 			Event::Settled {
-				key:"alpha",
-				op:first_op,
-				kind:RecordKind::Completed,
-				cause:RecordCause::Completed,
-				error:None,
+				key: "alpha",
+				op: first_op,
+				kind: RecordKind::Completed,
+				cause: RecordCause::Completed,
+				error: None,
 			}
 		);
 
 		// After a permit is released, the refused key is admitted normally.
 		assert_eq!(
 			handle
-				.submit("beta", |_token:CancelToken| {
+				.submit("beta", |_token: CancelToken| {
 					async { Ok::<u32, String>(5) }
 				})
 				.await,
-
 			Ok(5)
 		);
 
@@ -197,19 +189,18 @@ fn Refuses_Distinct_Key_At_Permit_Bound_But_Coalesces_Same_Key() {
 
 #[test]
 fn Options_Normalize_Every_Bound() {
-
 	let low = Options {
-		capacity:0,
+		capacity: 0,
 
-		completion_capacity:usize::MAX,
+		completion_capacity: usize::MAX,
 
-		max_in_flight:0,
+		max_in_flight: 0,
 
-		timeout:Duration::from_millis(7),
+		timeout: Duration::from_millis(7),
 
-		ledger:usize::MAX,
+		ledger: usize::MAX,
 
-		ledger_rejected:false,
+		ledger_rejected: false,
 	}
 	.normalized();
 
@@ -226,17 +217,17 @@ fn Options_Normalize_Every_Bound() {
 	assert_eq!(low.ledger, 1024);
 
 	let high = Options {
-		capacity:usize::MAX,
+		capacity: usize::MAX,
 
-		completion_capacity:0,
+		completion_capacity: 0,
 
-		max_in_flight:usize::MAX,
+		max_in_flight: usize::MAX,
 
-		timeout:Duration::ZERO,
+		timeout: Duration::ZERO,
 
-		ledger:0,
+		ledger: 0,
 
-		ledger_rejected:true,
+		ledger_rejected: true,
 	}
 	.normalized();
 
@@ -269,13 +260,12 @@ fn Options_Normalize_Every_Bound() {
 
 #[test]
 fn Disabling_Rejected_Rows_Keeps_The_Ledger_For_Admitted_Flights_Only() {
-
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options {
-				max_in_flight:1,
-				ledger:8,
-				ledger_rejected:false,
+				max_in_flight: 1,
+				ledger: 8,
+				ledger_rejected: false,
 				..Options::default()
 			});
 
@@ -288,7 +278,7 @@ fn Disabling_Rejected_Rows_Keeps_The_Ledger_For_Admitted_Flights_Only() {
 
 			tokio::spawn(async move {
 				handle
-					.submit("alpha", move |_token:CancelToken| {
+					.submit("alpha", move |_token: CancelToken| {
 						async move {
 							let _ = started_tx.send(());
 
@@ -308,18 +298,16 @@ fn Disabling_Rejected_Rows_Keeps_The_Ledger_For_Admitted_Flights_Only() {
 
 		assert_eq!(
 			handle
-				.submit("beta", |_token:CancelToken| {
+				.submit("beta", |_token: CancelToken| {
 					async { Ok::<u32, String>(5) }
 				})
 				.await,
-
 			Err(JobError::Overloaded)
 		);
 
 		assert_eq!(
 			next(&mut events).await,
-
-			Event::Rejected { key:"beta", reason:RejectReason::Overloaded }
+			Event::Rejected { key: "beta", reason: RejectReason::Overloaded }
 		);
 
 		let view = handle.snapshot();
@@ -336,7 +324,6 @@ fn Disabling_Rejected_Rows_Keeps_The_Ledger_For_Admitted_Flights_Only() {
 
 		assert_eq!(
 			view.ledger.iter().map(|row| row.kind).collect::<Vec<_>>(),
-
 			vec![RecordKind::Completed]
 		);
 
@@ -355,14 +342,13 @@ fn Disabling_Rejected_Rows_Keeps_The_Ledger_For_Admitted_Flights_Only() {
 
 #[test]
 fn Zero_Bounds_Are_Clamped_When_The_Broker_Starts() {
-
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options {
-				capacity:0,
-				completion_capacity:0,
-				max_in_flight:0,
-				ledger:0,
+				capacity: 0,
+				completion_capacity: 0,
+				max_in_flight: 0,
+				ledger: 0,
 				..Options::default()
 			});
 
@@ -370,11 +356,10 @@ fn Zero_Bounds_Are_Clamped_When_The_Broker_Starts() {
 
 		assert_eq!(
 			handle
-				.submit("alpha", |_token:CancelToken| {
+				.submit("alpha", |_token: CancelToken| {
 					async { Ok::<u32, String>(4) }
 				})
 				.await,
-
 			Ok(4)
 		);
 

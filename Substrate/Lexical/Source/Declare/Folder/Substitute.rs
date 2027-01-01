@@ -14,15 +14,14 @@
 
 /// Replace `#Input` and `#Param` holes in a template.
 pub fn Fn(
-	Template:&[Piece],
+	Template: &[Piece],
 
-	Input:&[Piece],
+	Input: &[Piece],
 
-	Argument:&[(String, Vec<Piece>)],
+	Argument: &[(String, Vec<Piece>)],
 
-	Stamp:Option<Span>,
+	Stamp: Option<Span>,
 ) -> Vec<Piece> {
-
 	let mut Output = Vec::new();
 
 	let mut Index = 0usize;
@@ -56,7 +55,6 @@ pub fn Fn(
 
 						if let Some((_, Replacement)) =
 							Argument.iter().find(|(Each, _)| Each == Name)
-
 						{
 							Output.extend(Replacement.iter().cloned());
 
@@ -81,9 +79,9 @@ pub fn Fn(
 			Piece::Group(Group) => {
 				Output.push(Piece::Group(
 					crate::Lexeme::Piece::Tree::Group::TreeGroup {
-						Delimiter:Group.Delimiter,
+						Delimiter: Group.Delimiter,
 
-						Pieces:Fn(&Group.Pieces, Input, Argument, Stamp),
+						Pieces: Fn(&Group.Pieces, Input, Argument, Stamp),
 					},
 				));
 
@@ -109,4 +107,7 @@ pub fn Fn(
 
 use proc_macro2::Span;
 
-use crate::Lexeme::Piece::{LexemePiece as Piece, Token::Kind::TokenKindEnum as Kind};
+use crate::Lexeme::Piece::{
+	LexemePiece as Piece,
+	Token::Kind::TokenKindEnum as Kind,
+};

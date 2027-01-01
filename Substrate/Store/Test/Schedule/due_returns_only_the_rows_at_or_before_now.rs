@@ -7,15 +7,12 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("due");
 
 	Schedule::Write(
 		&At,
-
 		&[
 			Row("Later", "2099-01-01T00:00:00Z", "Once"),
-
 			Row("Now", "2026-12-18T02:00:00Z", "Once"),
 		],
 	)
@@ -23,7 +20,7 @@ fn Fn() {
 
 	let Due = Schedule::Due::Fn(&At, "2026-12-18T02:00:00Z").expect("due");
 
-	let IDs:Vec<&str> = Due.iter().map(|Each| Each.ID.as_str()).collect();
+	let IDs: Vec<&str> = Due.iter().map(|Each| Each.ID.as_str()).collect();
 
 	assert_eq!(IDs, vec!["Now"]);
 

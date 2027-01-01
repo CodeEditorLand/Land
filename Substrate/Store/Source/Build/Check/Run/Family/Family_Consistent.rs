@@ -11,9 +11,8 @@
 //! - One generic pass; the family owns its validation rule.
 
 /// Run every family's Consistent validation.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	// One generic pass over the declared families: each family's `Consistent`
 	// returns the rows that fail its validation, and the check id is the

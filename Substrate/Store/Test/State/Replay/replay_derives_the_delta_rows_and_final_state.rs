@@ -7,40 +7,38 @@
 
 #[test]
 fn Fn() {
-
 	let Start = Start();
 
 	let Steps = vec![
 		State::Step::StateStepRow {
-			VersionTo:2,
+			VersionTo: 2,
 
-			Changes:vec![Delta::Change {
-				StartLine:0,
+			Changes: vec![Delta::Change {
+				StartLine: 0,
 
-				StartColumn:0,
+				StartColumn: 0,
 
-				EndLine:0,
+				EndLine: 0,
 
-				EndColumn:0,
+				EndColumn: 0,
 
-				RangeLength:0,
+				RangeLength: 0,
 
-				Text:String::from("x"),
+				Text: String::from("x"),
 			}],
 
-			AfterDigest:String::from("d1"),
+			AfterDigest: String::from("d1"),
 
-			Dirty:true,
+			Dirty: true,
 		},
-
 		State::Step::StateStepRow {
-			VersionTo:3,
+			VersionTo: 3,
 
-			Changes:Vec::new(),
+			Changes: Vec::new(),
 
-			AfterDigest:String::from("d1"),
+			AfterDigest: String::from("d1"),
 
-			Dirty:false,
+			Dirty: false,
 		},
 	];
 

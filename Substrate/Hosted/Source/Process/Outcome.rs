@@ -25,35 +25,33 @@
 /// Structured result of one process run.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Outcome {
-
 	/// Why the runner settled.
-	pub Status:Status,
+	pub Status: Status,
 
 	/// The reported exit code, when one exists.
-	pub ExitCode:Option<i32>,
+	pub ExitCode: Option<i32>,
 
 	/// Only `Status::Exited` with code `0`.
-	pub Success:bool,
+	pub Success: bool,
 
 	/// Bounded stdout capture.
-	pub Stdout:Capture,
+	pub Stdout: Capture,
 
 	/// Bounded stderr capture.
-	pub Stderr:Capture,
+	pub Stderr: Capture,
 
 	/// Why writing `Stdin::Bytes` failed, if it did.
-	pub InputError:Option<String>,
+	pub InputError: Option<String>,
 
 	/// Wall time from before spawn until settlement and drain.
-	pub Elapsed:Duration,
+	pub Elapsed: Duration,
 
 	/// Aggregate child usage observed for the run, when the platform exposes
 	/// it.
-	pub Usage:crate::Platform::Process::Usage::Usage,
+	pub Usage: crate::Platform::Process::Usage::Usage,
 }
 
 impl Outcome {
-
 	/// Whether the child exited normally with code `0`.
 	pub fn Is_Success(&self) -> bool { self.Success }
 }

@@ -23,20 +23,17 @@
 //!   ordered sections.
 
 /// Build one canonical module row from ordered typed sections.
-pub fn Build(Sections:Vec<ModuleSection>) -> ModelModule {
-
+pub fn Build(Sections: Vec<ModuleSection>) -> ModelModule {
 	Model::Module::New(Model::Module::Body { Sections })
 }
 
 /// Render one module composed from ordered typed sections.
-pub fn Fn(Sections:Vec<ModuleSection>) -> Result<String, String> {
-
+pub fn Fn(Sections: Vec<ModuleSection>) -> Result<String, String> {
 	Render(&Build(Sections))
 }
 
 /// Render one already-built module through the canonical machine printer.
-pub fn Render(Module:&ModelModule) -> Result<String, String> {
-
+pub fn Render(Module: &ModelModule) -> Result<String, String> {
 	Render_Module(Module)
 }
 

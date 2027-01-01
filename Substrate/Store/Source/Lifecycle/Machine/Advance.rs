@@ -15,15 +15,14 @@
 /// The pure reducer: the state an event leads to from `From`, or a named
 /// refusal.
 pub fn Fn(
-	Row:&[crate::Lifecycle::Machine::Type],
+	Row: &[crate::Lifecycle::Machine::Type],
 
-	Machine:&str,
+	Machine: &str,
 
-	From:&str,
+	From: &str,
 
-	Event:&str,
+	Event: &str,
 ) -> Result<String, String> {
-
 	Row.iter()
 		.find(|Each| {
 			Each.Machine == Machine && Each.From == From && Each.Event == Event

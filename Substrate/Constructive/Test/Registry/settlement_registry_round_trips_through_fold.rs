@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let One = Projective::File::Digest_Of::Fn("a|b\nc|d");
 
 	let Files = vec![(String::from("One.rs"), 2usize, One.clone())];
@@ -15,7 +14,6 @@ fn Fn() {
 
 	assert_eq!(
 		Rows,
-
 		vec![vec![String::from("One.rs"), String::from("2"), One]]
 	);
 }

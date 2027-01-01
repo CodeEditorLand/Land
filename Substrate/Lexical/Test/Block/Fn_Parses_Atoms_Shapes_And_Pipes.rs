@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Parsed = Block_Module::Fn::Fn(&Pieces(
 		r#"
 		atom Key(Key) = quote { #Input.get(#Key) };
@@ -60,7 +59,6 @@ fn Fn() {
 }
 
 use proc_macro2::{Span, TokenStream};
-
 use Lexical::{
 	Declare::{
 		Block as Block_Module,

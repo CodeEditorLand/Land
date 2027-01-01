@@ -2,7 +2,6 @@
 
 #[test]
 fn Requirement_Row_And_Gate_Link_Resolve() {
-
 	let Spec = Constructive::Requirement::Declaration::Spec::DeclarationSpec {
 		ID: "R1",
 

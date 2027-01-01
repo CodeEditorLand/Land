@@ -13,13 +13,12 @@
 /// One capability requirement with the route a plan selected for it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Resolution {
-
 	/// Capability the requirement names.
-	pub capability:super::Capability,
+	pub capability: super::Capability,
 
 	/// Fallback policy declared by the requirement.
-	pub fallback:super::Fallback,
+	pub fallback: super::Fallback,
 
 	/// Route selected for the capability set the plan was assembled with.
-	pub route:super::Route,
+	pub route: super::Route,
 }

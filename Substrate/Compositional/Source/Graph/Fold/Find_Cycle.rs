@@ -2,12 +2,11 @@
 
 /// Find a cycle in the directed graph using a three-colour DFS.
 pub(in crate::Graph) fn Fn(
-	Nodes:&[Node],
+	Nodes: &[Node],
 
-	Connections:&[Connection],
+	Connections: &[Connection],
 ) -> Option<Vec<String>> {
-
-	let mut Adjacency:BBTreeMap<String, Vec<String>> = BBTreeMap::new();
+	let mut Adjacency: BBTreeMap<String, Vec<String>> = BBTreeMap::new();
 
 	for Node in Nodes {
 		Adjacency.entry(Node_Key(Node)).or_default();
@@ -20,14 +19,13 @@ pub(in crate::Graph) fn Fn(
 			.push(Node_Key(&Connection.Body.To));
 	}
 
-	let mut Colour:BBTreeMap<String, u8> = BBTreeMap::new();
+	let mut Colour: BBTreeMap<String, u8> = BBTreeMap::new();
 
 	let mut Path = Vec::new();
 
 	for Node in Adjacency.keys() {
 		if Colour.get(Node).copied().unwrap_or(0) == 0 {
 			if let Some(Cycle) = Visit(Node, &Adjacency, &mut Colour, &mut Path)
-
 			{
 				return Some(Cycle);
 			}

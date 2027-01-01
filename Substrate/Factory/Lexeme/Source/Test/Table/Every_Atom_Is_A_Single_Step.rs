@@ -7,10 +7,9 @@
 
 #[test]
 fn Fn() {
-
 	let Table = Compile::Fn::Fn().expect("the shared lexicon compiles");
 
-	let Name:Vec<&str> =
+	let Name: Vec<&str> =
 		Table.Body.Atom.iter().map(|Each| Each.Name.as_str()).collect();
 
 	assert!(Name.contains(&"Key"));
@@ -25,7 +24,6 @@ fn Fn() {
 
 	assert_eq!(
 		Name.len(),
-
 		Name.iter().collect::<bbtree::unsync::BBTreeSet<_>>().len()
 	);
 }

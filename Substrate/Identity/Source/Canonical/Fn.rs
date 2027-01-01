@@ -18,8 +18,10 @@
 //!   from this string rather than beside it.
 
 /// The canonical serialisation of one sealed value, under one profile.
-pub fn Fn<Each:Value + ?Sized>(Profile:Profile::IdentityProfile, Value:&Each) -> String {
-
+pub fn Fn<Each: Value + ?Sized>(
+	Profile: Profile::IdentityProfile,
+	Value: &Each,
+) -> String {
 	match Profile {
 		Profile::IdentityProfile::Declared => {
 			// Sealed values are fixed structs; serialisation cannot fail.

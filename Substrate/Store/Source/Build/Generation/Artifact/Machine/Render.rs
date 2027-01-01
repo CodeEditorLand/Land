@@ -1,7 +1,6 @@
 //! # LibraryStore::Build::Generation::Artifact::Machine::Render
 
-impl<K:Kind_Trait> ArtifactMachine<K> {
-
+impl<K: Kind_Trait> ArtifactMachine<K> {
 	/// Render the text and enter `Rendered`.
 	///
 	/// # Errors
@@ -31,5 +30,4 @@ impl<K:Kind_Trait> ArtifactMachine<K> {
 }
 
 use super::{super::Kind::ArtifactKindTrait as Kind_Trait, *};
-
 use crate::Build::Generation::Effect;

@@ -4,10 +4,9 @@
 /// the store holds in total.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct JunctionBoard {
+	pub Junctions: Vec<Junction::JunctionJunction>,
 
-	pub Junctions:Vec<Junction::JunctionJunction>,
-
-	pub Published:usize,
+	pub Published: usize,
 }
 
 use super::*;

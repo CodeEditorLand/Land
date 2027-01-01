@@ -102,15 +102,14 @@ Family! {
 /// Replace the requirement rows one derivation produced, recording the
 /// derivation and projection that produced them in the metadata row.
 pub fn Write_With(
-	Store:&Path,
+	Store: &Path,
 
-	Requirement:&[Type],
+	Requirement: &[Type],
 
-	Derivation:&str,
+	Derivation: &str,
 
-	Projection:&str,
+	Projection: &str,
 ) -> Result<usize, String> {
-
 	let Count = Write(Store, Requirement)?;
 
 	let Metadata = serde_json::json!({
@@ -123,9 +122,7 @@ pub fn Write_With(
 
 	crate::Foundation::Family::Write_Metadata::Fn(
 		Store,
-
 		&Table::Metadata_For::Fn(Projection),
-
 		&Metadata,
 	)?;
 
@@ -141,42 +138,37 @@ mod Tests {
 	use super::*;
 
 	#[test]
-	fn Refuse_Incomplete_Requirements_And_Accept_Only_The_Closed_Status_Family() {
+	fn Refuse_Incomplete_Requirements_And_Accept_Only_The_Closed_Status_Family()
+	{
 		let Store = Path::new("");
 
 		let Complete = Type {
-			Element:String::from("Store"),
+			Element: String::from("Store"),
 
-			Expected:String::from("digest"),
+			Expected: String::from("digest"),
 
-			Gate:String::from("Model::Gate"),
+			Gate: String::from("Model::Gate"),
 
-			ID:String::from("Rail_Coverage"),
+			ID: String::from("Rail_Coverage"),
 
-			Predicate:String::from("Projection_Current"),
+			Predicate: String::from("Projection_Current"),
 
-			Source:String::from("plan:Store:Requirement"),
+			Source: String::from("plan:Store:Requirement"),
 
-			Status:String::from("Open"),
+			Status: String::from("Open"),
 
-			Subject:String::from("Substrate/Store/Model/Rails.md"),
+			Subject: String::from("Substrate/Store/Model/Rails.md"),
 		};
 
 		assert!(Validate(Store, &Complete).is_ok());
 
 		for Missing in [
 			"Element",
-
 			"ID",
-
 			"Subject",
-
 			"Predicate",
-
 			"Expected",
-
 			"Gate",
-
 			"Status",
 		] {
 			let mut Each = Complete.clone();
@@ -201,7 +193,6 @@ mod Tests {
 
 			assert!(
 				Validate(Store, &Each).is_err(),
-
 				"a requirement without {Missing} must be refused"
 			);
 		}
@@ -212,7 +203,6 @@ mod Tests {
 
 		assert!(
 			Validate(Store, &Unknown).is_err(),
-
 			"a requirement with an unknown status must be refused"
 		);
 
@@ -223,7 +213,6 @@ mod Tests {
 
 			assert!(
 				Validate(Store, &Each).is_ok(),
-
 				"status {Known} is accepted"
 			);
 		}
@@ -233,4 +222,3 @@ mod Tests {
 		assert!(Carrier::NoticeStatus::From_Str("Perhaps").is_none());
 	}
 }
-

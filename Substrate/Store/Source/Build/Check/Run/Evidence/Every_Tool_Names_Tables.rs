@@ -11,31 +11,23 @@
 //! - Reads the `Tool` rows and the family declarations.
 
 /// Tools read and write only known tables.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	// A tool is a replayable helper: the tables it names must exist.
-	let Known_Tables:bbtree::unsync::BBTreeSet<String> =
+	let Known_Tables: bbtree::unsync::BBTreeSet<String> =
 		crate::Foundation::Family::All::Fn()
 			.iter()
 			.map(|Each| Each.Name())
 			.chain(
 				[
 					"Rail",
-
 					"Touch",
-
 					"Reduction",
-
 					"Selection",
-
 					"Diagnostic",
-
 					"Source",
-
 					"Model",
-
 					"Metadata",
 				]
 				.iter()
@@ -48,11 +40,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Known_Tables.contains(Name) {
 				Out.push(One(
 					"Every_Tool_Names_Tables",
-
 					&Tool.ID,
-
 					"Error",
-
 					&format!("tool names unknown table `{Name}`"),
 				));
 			}

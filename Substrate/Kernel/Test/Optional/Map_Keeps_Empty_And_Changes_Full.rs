@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(Optional::Full(2u8).Map(|Each| Each + 1), Optional::Full(3u8));
 
 	let Empty = Optional::<u8>::Empty().Map(|Each| Each + 1);

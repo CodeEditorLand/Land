@@ -10,8 +10,7 @@
 //! - Face roots have no parent.
 
 /// The parent cell id, or `None` for a face root (level 0).
-pub fn Fn(ID:u64) -> Option<u64> {
-
+pub fn Fn(ID: u64) -> Option<u64> {
 	if super::super::Address::Level::Fn(ID) == 0 {
 		return None;
 	}

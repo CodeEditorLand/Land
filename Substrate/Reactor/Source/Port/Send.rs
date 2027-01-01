@@ -13,9 +13,8 @@
 use tokio::sync::mpsc::error::SendError;
 
 impl<T> super::Port<T> {
-
 	/// Enqueue `value`, waiting for capacity.
-	pub async fn send(&self, value:T) -> Result<(), SendError<T>> {
+	pub async fn send(&self, value: T) -> Result<(), SendError<T>> {
 		if self.closed.load(std::sync::atomic::Ordering::Acquire) {
 			return Err(SendError(value));
 		}

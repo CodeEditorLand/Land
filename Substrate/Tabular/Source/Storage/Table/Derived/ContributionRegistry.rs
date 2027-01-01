@@ -16,7 +16,7 @@
 //!   `Fact::Upstream::Contribution::Projection`.
 
 /// One typed contribution registry row.
-pub const Const:TableDefinition<'static, &'static str, &'static [u8]> =
+pub const Const: TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("DerivedContributionRegistry");
 
 use redb::TableDefinition;

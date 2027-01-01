@@ -2,23 +2,35 @@
 
 #[test]
 fn Fn() {
-
 	assert!(
 		Material::Check::Fn(&Material::New::Fn(
-			"", Division::Notation, "Seal", "token", "digest"
+			"",
+			Division::Notation,
+			"Seal",
+			"token",
+			"digest"
 		))
 		.is_err()
 	);
 
 	assert!(
 		Material::Check::Fn(&Material::New::Fn(
-			"Seal", Division::Notation, "", "token", "digest"
+			"Seal",
+			Division::Notation,
+			"",
+			"token",
+			"digest"
 		))
 		.is_err()
 	);
 
-	let Wrong_Division =
-		Material::New::Fn("Seal", Division::Notation, "Locate", "token", "digest");
+	let Wrong_Division = Material::New::Fn(
+		"Seal",
+		Division::Notation,
+		"Locate",
+		"token",
+		"digest",
+	);
 
 	assert!(Material::Check::Fn(&Wrong_Division).is_err());
 
@@ -26,14 +38,22 @@ fn Fn() {
 
 	assert!(
 		Material::Check::Fn(&Material::New::Fn(
-			"Seal", Division::Notation, "Seal", "", "digest"
+			"Seal",
+			Division::Notation,
+			"Seal",
+			"",
+			"digest"
 		))
 		.is_err()
 	);
 
 	assert!(
 		Material::Check::Fn(&Material::New::Fn(
-			"Seal", Division::Notation, "Seal", "token", ""
+			"Seal",
+			Division::Notation,
+			"Seal",
+			"token",
+			""
 		))
 		.is_err()
 	);
@@ -48,19 +68,25 @@ fn Fn() {
 
 	assert!(
 		Material::Check::Fn(&Material::New::Fn(
-			"Seal|x", Division::Notation, "Seal", "token", "digest"
+			"Seal|x",
+			Division::Notation,
+			"Seal",
+			"token",
+			"digest"
 		))
 		.is_err(),
-
 		"pipe in material name must be refused"
 	);
 
 	assert!(
 		Material::Check::Fn(&Material::New::Fn(
-			"Seal", Division::Notation, "Seal", "to|ken", "digest"
+			"Seal",
+			Division::Notation,
+			"Seal",
+			"to|ken",
+			"digest"
 		))
 		.is_err(),
-
 		"pipe in material input must be refused"
 	);
 }

@@ -12,9 +12,8 @@
 //! - Skips `test/` paths; reads the pinned source only when it exists.
 
 /// Every extension point resolves to an ExtensionPoint row.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	// Every `extensionPoint: '...'` declaration in the pinned source is an
 	// ExtensionPoint row at its module and line.
@@ -31,7 +30,6 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				let Relative = Spatial::Path::Relative_Or::Fn(&Vs, &File);
 
 				if Relative.contains("/test/") || Relative.starts_with("test/")
-
 				{
 					continue;
 				}
@@ -72,11 +70,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					}) {
 						Out.push(One(
 							"Every_Extension_Point_Is_Modelled",
-
 							&format!("{}:{}", Relative, Line_No),
-
 							"Error",
-
 							"extension point is not modelled: add an \
 							 ExtensionPoint row with this module and line",
 						));

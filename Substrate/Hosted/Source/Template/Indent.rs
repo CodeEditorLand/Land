@@ -13,8 +13,7 @@
 //! - No trimming, reflow or tab expansion.
 
 /// Prefixes every non-empty line of `Text` with `Prefix`.
-pub fn Fn(Text:&str, Prefix:&str) -> String {
-
+pub fn Fn(Text: &str, Prefix: &str) -> String {
 	if Text.is_empty() || Prefix.is_empty() {
 		return Text.to_string();
 	}

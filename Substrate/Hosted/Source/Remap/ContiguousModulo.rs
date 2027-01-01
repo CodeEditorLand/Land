@@ -15,23 +15,21 @@
 /// Contiguous modulo on a domain interval shorter than the modulus.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct ContiguousModulo {
+	Modulus: u64,
 
-	Modulus:u64,
+	Lower: u64,
 
-	Lower:u64,
-
-	Upper:u64,
+	Upper: u64,
 }
 
 impl ContiguousModulo {
-
 	/// Builds a bounded modulo descriptor.
 	pub fn New(
-		Modulus:u64,
+		Modulus: u64,
 
-		Lower:u64,
+		Lower: u64,
 
-		Upper:u64,
+		Upper: u64,
 	) -> Result<Self, ProjectError> {
 		if Modulus == 0 || Lower > Upper || Upper - Lower >= Modulus {
 			return Err(ProjectError::InvalidKey);
@@ -42,12 +40,11 @@ impl ContiguousModulo {
 }
 
 impl RemapDescriptor for ContiguousModulo {
-
 	type SourceKey = u64;
 
 	type DestinationKey = u64;
 
-	fn Project(&self, Source:&u64) -> Result<u64, ProjectError> {
+	fn Project(&self, Source: &u64) -> Result<u64, ProjectError> {
 		if *Source < self.Lower || *Source > self.Upper {
 			return Err(ProjectError::OutOfBounds);
 		}
@@ -59,7 +56,6 @@ impl RemapDescriptor for ContiguousModulo {
 }
 
 impl StructuralInjectivity for ContiguousModulo {
-
 	fn Structural_Proof(&self) -> Result<StructuralProof, Refusal> {
 		Ok(StructuralProof::ContiguousModulo)
 	}

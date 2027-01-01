@@ -1,34 +1,33 @@
 //! # LibraryStore::Knowledge::Tree::Acc::New
 
 impl Acc {
-
 	pub(super) fn New() -> Self {
 		Acc {
-			Channels:0,
+			Channels: 0,
 
-			Commands:0,
+			Commands: 0,
 
-			Conditions:0,
+			Conditions: 0,
 
-			Elements:BBTreeMap::new(),
+			Elements: BBTreeMap::new(),
 
-			Events:0,
+			Events: 0,
 
-			ExtensionPoints:0,
+			ExtensionPoints: 0,
 
-			Keybindings:0,
+			Keybindings: 0,
 
-			Menus:0,
+			Menus: 0,
 
-			Prefixes:BBTreeSet::new(),
+			Prefixes: BBTreeSet::new(),
 
-			Proxies:0,
+			Proxies: 0,
 
-			Schemas:0,
+			Schemas: 0,
 
-			Services:0,
+			Services: 0,
 
-			StateFamilies:0,
+			StateFamilies: 0,
 		}
 	}
 }

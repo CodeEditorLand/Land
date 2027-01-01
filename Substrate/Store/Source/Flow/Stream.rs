@@ -16,16 +16,15 @@
 /// One committed transaction's fan-out: its sequence, tables, views, hooks.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Step {
+	pub Seq: u64,
 
-	pub Seq:u64,
+	pub Reducer: String,
 
-	pub Reducer:String,
+	pub Table: Vec<String>,
 
-	pub Table:Vec<String>,
+	pub Views: Vec<String>,
 
-	pub Views:Vec<String>,
-
-	pub Hooks:Vec<String>,
+	pub Hooks: Vec<String>,
 }
 
 #[path = "Stream/Since.rs"]

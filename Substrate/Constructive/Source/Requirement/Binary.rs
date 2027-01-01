@@ -16,9 +16,8 @@
 //! - Child processes with their own working directory can run the result.
 
 /// Resolve one workspace binary under `Root` for a release or debug build.
-pub fn Fn(Name:&str, Root:&Path, Release:bool) -> String {
-
-	let Order:[&str; 2] = match Release {
+pub fn Fn(Name: &str, Root: &Path, Release: bool) -> String {
+	let Order: [&str; 2] = match Release {
 		true => ["release", "debug"],
 
 		false => ["debug", "release"],
@@ -27,7 +26,7 @@ pub fn Fn(Name:&str, Root:&Path, Release:bool) -> String {
 	// Probe the bare name first (POSIX builds, or a caller that already spells
 	// the suffix), then the platform executable suffix so `Rest` finds
 	// `Rest.exe` on Windows. The suffix is empty outside Windows.
-	let mut Names:Vec<String> = vec![Name.to_string()];
+	let mut Names: Vec<String> = vec![Name.to_string()];
 
 	let Suffix = std::env::consts::EXE_SUFFIX;
 
@@ -68,17 +67,16 @@ mod Tests {
 	/// A scratch workspace root under the current directory so the test can
 	/// pass a relative `Root`; removed on drop.
 	struct Fixture {
-		Root:std::path::PathBuf,
+		Root: std::path::PathBuf,
 	}
 
 	impl Fixture {
 		/// Create the scratch root with a `Target/debug` directory.
-		fn New(Name:&str) -> Self {
+		fn New(Name: &str) -> Self {
 			let CWD = std::env::current_dir().expect("current dir");
 
 			let Root = CWD.join("Target").join(format!(
 				"constructive-binary-unit-{}-{Name}",
-
 				std::process::id()
 			));
 
@@ -118,13 +116,11 @@ mod Tests {
 
 		assert!(
 			Path::new(&Found).is_absolute(),
-
 			"a found binary must be absolute even for a relative root: {Found}"
 		);
 
 		assert_eq!(
 			std::path::absolute(&At).expect("absolute"),
-
 			std::path::PathBuf::from(&Found)
 		);
 
@@ -136,7 +132,6 @@ mod Tests {
 	fn Fall_Back_To_Bare_Name_When_Binary_Missing() {
 		assert_eq!(
 			"Rest",
-
 			Fn("Rest", &Fixture::New("missing").Relative(), false)
 		);
 	}
@@ -151,9 +146,11 @@ mod Tests {
 
 		let Debug_At = Fixture.Root.join("Target").join("debug").join(&Name);
 
-		let Release_At = Fixture.Root.join("Target").join("release").join(&Name);
+		let Release_At =
+			Fixture.Root.join("Target").join("release").join(&Name);
 
-		std::fs::create_dir_all(Release_At.parent().expect("release dir")).expect("release dir");
+		std::fs::create_dir_all(Release_At.parent().expect("release dir"))
+			.expect("release dir");
 
 		std::fs::write(&Debug_At, b"debug").expect("write debug");
 
@@ -163,9 +160,14 @@ mod Tests {
 
 		let Release = Fn("Rest", &Fixture.Relative(), true);
 
-		assert_eq!(std::path::PathBuf::from(Debug), std::path::absolute(&Debug_At).expect("absolute debug"));
+		assert_eq!(
+			std::path::PathBuf::from(Debug),
+			std::path::absolute(&Debug_At).expect("absolute debug")
+		);
 
-		assert_eq!(std::path::PathBuf::from(Release), std::path::absolute(&Release_At).expect("absolute release"));
+		assert_eq!(
+			std::path::PathBuf::from(Release),
+			std::path::absolute(&Release_At).expect("absolute release")
+		);
 	}
 }
-

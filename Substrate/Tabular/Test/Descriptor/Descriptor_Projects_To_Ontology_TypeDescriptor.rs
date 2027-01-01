@@ -3,14 +3,14 @@
 //! ## Contract
 //! - `Descriptor::TypeDescriptor` MUST project the family declaration to one
 //!   canonical Ontology `Carrier::TypeDescriptor` Container row: identity
-//!   `Tabular.Family.<Name>`, Structure/Schema/Structure classification, Container
-//!   and Subject roles, typed fields, canonical slots, a StoredIn table relation
-//!   and typed facets for schema/title/projection/visibility/key mode/shard/table.
+//!   `Tabular.Family.<Name>`, Structure/Schema/Structure classification,
+//!   Container and Subject roles, typed fields, canonical slots, a StoredIn
+//!   table relation and typed facets for schema/title/projection/visibility/key
+//!   mode/shard/table.
 //! - The projected row MUST pass the Ontology descriptor validation.
 
 #[test]
 fn Fn() {
-
 	let D = Fixture();
 
 	let Type = D.TypeDescriptor();
@@ -45,7 +45,6 @@ fn Fn() {
 
 	assert_eq!(
 		Type.Body.Relations[0].Relation,
-
 		Carrier::RelationKind::Enum::StoredIn
 	);
 
@@ -56,28 +55,24 @@ fn Fn() {
 	assert_eq!(
 		Type.Facet_Of(Carrier::NoticeFacet::Enum::Metadata)
 			.map(|Each| Each.Body.Value.as_str()),
-
 		Some("Land.Knowledge.Error/dev")
 	);
 
 	assert_eq!(
 		Type.Facet_Of(Carrier::NoticeFacet::Enum::Knowledge)
 			.map(|Each| Each.Body.Value.as_str()),
-
 		Some("errors")
 	);
 
 	assert_eq!(
 		Type.Facet_Of(Carrier::NoticeFacet::Enum::Audit)
 			.map(|Each| Each.Body.Value.as_str()),
-
 		Some("Summary")
 	);
 
 	assert_eq!(
 		Type.Facet_Of(Carrier::NoticeFacet::Enum::Buffer)
 			.map(|Each| Each.Body.Value.as_str()),
-
 		Some("Error")
 	);
 

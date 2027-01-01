@@ -3,15 +3,15 @@
 //! ## Contract
 //!
 //! - `Fn(<Configuration>, <Keep>, <Limit>) -> Result<usize, String>`: `Keep` is
-//!   the per-shard live-key map (`BBTreeMap<Enum, BBTreeSet<String>>`); for each
-//!   shard with a non-empty keep set and an existing shard database, opens that
-//!   shard strictly, runs `Session::Collect_Garbage` in bounded chunks, drops the
-//!   session and schedules compaction for that shard only when it removed
-//!   records. Returns the total removed. An empty map, empty sets or absent
-//!   shards are `Ok(0)` and create nothing; the legacy database is adopted first
-//!   when present.
-//! - `Global(<Configuration>, <Keep>, <Limit>) -> Result<usize, String>`: the same
-//!   GC with one global live-key superset used for every shard database.
+//!   the per-shard live-key map (`BBTreeMap<Enum, BBTreeSet<String>>`); for
+//!   each shard with a non-empty keep set and an existing shard database, opens
+//!   that shard strictly, runs `Session::Collect_Garbage` in bounded chunks,
+//!   drops the session and schedules compaction for that shard only when it
+//!   removed records. Returns the total removed. An empty map, empty sets or
+//!   absent shards are `Ok(0)` and create nothing; the legacy database is
+//!   adopted first when present.
+//! - `Global(<Configuration>, <Keep>, <Limit>) -> Result<usize, String>`: the
+//!   same GC with one global live-key superset used for every shard database.
 //! - A shard open/GC/compaction error is collected while the other shards still
 //!   run and then reported, so a corrupt or locked shard skips only itself;
 //!   `Shard::Metrics::Garbage` records each shard's removals/errors and
@@ -23,15 +23,14 @@
 //!   the byte budget; `Limit > 0` caps the total removals across shards.
 
 fn Clean(
-	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
+	Configuration: &Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
-	Shard:super::FactScanShard,
+	Shard: super::FactScanShard,
 
-	Keep:&BBTreeSet<String>,
+	Keep: &BBTreeSet<String>,
 
-	Limit:usize,
+	Limit: usize,
 ) -> Result<usize, String> {
-
 	if Keep.is_empty() {
 		return Ok(0);
 	}
@@ -59,13 +58,12 @@ fn Clean(
 
 /// Remove unreferenced records per shard using each shard's own live-key set.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
+	Configuration: &Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
-	Keep:&BBTreeMap<super::FactScanShard, BBTreeSet<String>>,
+	Keep: &BBTreeMap<super::FactScanShard, BBTreeSet<String>>,
 
-	Limit:usize,
+	Limit: usize,
 ) -> Result<usize, String> {
-
 	if Keep.values().all(|Each| Each.is_empty()) {
 		return Ok(0);
 	}
@@ -78,7 +76,7 @@ pub fn Fn(
 
 	let mut Removed = 0usize;
 
-	let mut Errors:Vec<String> = Vec::new();
+	let mut Errors: Vec<String> = Vec::new();
 
 	for Shard in super::All::Fn() {
 		if Limit > 0 && Removed >= Limit {
@@ -108,22 +106,18 @@ pub fn Fn(
 		}
 	}
 
-	if Errors.is_empty() {
-		Ok(Removed)
-	} else {
-		Err(Errors.join("; "))
-	}
+	if Errors.is_empty() { Ok(Removed) } else { Err(Errors.join("; ")) }
 }
 
-/// Remove unreferenced records using one global live-key superset for every shard.
+/// Remove unreferenced records using one global live-key superset for every
+/// shard.
 pub fn Global(
-	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
+	Configuration: &Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
-	Keep:&BBTreeSet<String>,
+	Keep: &BBTreeSet<String>,
 
-	Limit:usize,
+	Limit: usize,
 ) -> Result<usize, String> {
-
 	if Keep.is_empty() {
 		return Ok(0);
 	}
@@ -136,7 +130,7 @@ pub fn Global(
 
 	let mut Removed = 0usize;
 
-	let mut Errors:Vec<String> = Vec::new();
+	let mut Errors: Vec<String> = Vec::new();
 
 	for Shard in super::All::Fn() {
 		if Limit > 0 && Removed >= Limit {
@@ -162,11 +156,7 @@ pub fn Global(
 		}
 	}
 
-	if Errors.is_empty() {
-		Ok(Removed)
-	} else {
-		Err(Errors.join("; "))
-	}
+	if Errors.is_empty() { Ok(Removed) } else { Err(Errors.join("; ")) }
 }
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};

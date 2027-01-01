@@ -2,16 +2,11 @@
 
 #[test]
 fn Fn() {
-
 	for Each in [
 		Node::From_Kind::Fn("material", "Seal").expect("material node"),
-
 		Node::From_Kind::Fn("provider", "clock").expect("provider node"),
-
 		Node::From_Kind::Fn("assembly", "Cache").expect("assembly node"),
-
 		Node::From_Kind::Fn("cell", "Build").expect("cell node"),
-
 		Node::From_Kind::Fn("route", "Open").expect("route node"),
 	] {
 		let Key = Node::Key::Fn(&Each);
@@ -23,9 +18,7 @@ fn Fn() {
 
 	let Connection = Connection::New::Fn(
 		Node::From_Kind::Fn("assembly", "Cache").expect("assembly node"),
-
 		Edge::Uses,
-
 		Node::From_Kind::Fn("material", "Seal").expect("material node"),
 	);
 

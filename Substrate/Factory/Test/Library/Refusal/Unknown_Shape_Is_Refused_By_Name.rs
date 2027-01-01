@@ -6,12 +6,9 @@
 
 #[test]
 fn Fn() {
-
 	let Why = Expand::Entry::Fn(
 		"fn f() { let _ = T!(Missing(Value)); }",
-
 		&[],
-
 		"test.rs",
 	)
 	.expect_err("unknown shape must refuse");

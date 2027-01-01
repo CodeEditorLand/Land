@@ -6,8 +6,7 @@
 
 /// A person with a name and an age.
 pub struct LensPerson {
+	pub Name: String,
 
-	pub Name:String,
-
-	pub Age:u8,
+	pub Age: u8,
 }

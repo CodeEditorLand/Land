@@ -42,28 +42,19 @@ use crate::{
 // Closed refusal kinds of the Container measurement algebra.
 crate::Define_Closed_Module!(
 	ContainerMeasureErrorKind,
-
 	Default = ZeroDenominator,
-
 	ZeroDenominator,
-
 	NumeratorExceedsDenominator,
-
 	ImpactExceedsTotal,
-
 	UsageExceedsAllowance,
-
 	ZeroWeight,
-
 	InvalidScore,
-
 	InvalidPayload
 );
 
 /// One measurement law refusal with its typed kind and detail.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ContainerMeasureError {
-
 	/// Closed refusal kind.
 	pub Kind: ContainerMeasureErrorKind::Enum,
 
@@ -72,7 +63,6 @@ pub struct ContainerMeasureError {
 }
 
 impl ContainerMeasureError {
-
 	/// Builds one refusal.
 	pub fn New(
 		Kind: ContainerMeasureErrorKind::Enum,
@@ -87,15 +77,11 @@ impl ContainerMeasureError {
 }
 
 impl std::fmt::Display for ContainerMeasureError {
-
 	fn fmt(&self, Formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		write!(
 			Formatter,
-
 			"container-measure: {}: {}",
-
 			self.Kind.As_Str(),
-
 			self.Detail
 		)
 	}
@@ -112,11 +98,9 @@ fn Validate_Ratio(
 
 	Label: &str,
 ) -> Result<(), ContainerMeasureError> {
-
 	if Denominator.0 == 0 {
 		return Err(ContainerMeasureError::New(
 			ContainerMeasureErrorKind::Enum::ZeroDenominator,
-
 			format!("{Label}: denominator must be positive"),
 		));
 	}
@@ -124,10 +108,8 @@ fn Validate_Ratio(
 	if Numerator.0 > Denominator.0 {
 		return Err(ContainerMeasureError::New(
 			ContainerMeasureErrorKind::Enum::NumeratorExceedsDenominator,
-
 			format!(
 				"{Label}: numerator {} exceeds denominator {} (double counting)",
-
 				Numerator.0, Denominator.0
 			),
 		));
@@ -144,14 +126,11 @@ fn Validate_Allowance(
 
 	Label: &str,
 ) -> Result<(), ContainerMeasureError> {
-
 	if Used.0 > Allowance.0 {
 		return Err(ContainerMeasureError::New(
 			ContainerMeasureErrorKind::Enum::UsageExceedsAllowance,
-
 			format!(
 				"{Label}: used {} exceeds allowance {}",
-
 				Used.0, Allowance.0
 			),
 		));
@@ -164,11 +143,9 @@ fn Validate_Allowance(
 pub fn Validate_Measurement_Algebra(
 	Body: &MeasurementRowFields::Struct,
 ) -> Result<(), ContainerMeasureError> {
-
 	Body.Ratio.Validate().map_err(|Why| {
 		ContainerMeasureError::New(
 			ContainerMeasureErrorKind::Enum::InvalidPayload,
-
 			Why,
 		)
 	})?;
@@ -176,7 +153,6 @@ pub fn Validate_Measurement_Algebra(
 	Body.Score.Validate().map_err(|Why| {
 		ContainerMeasureError::New(
 			ContainerMeasureErrorKind::Enum::InvalidScore,
-
 			Why,
 		)
 	})?;
@@ -184,7 +160,6 @@ pub fn Validate_Measurement_Algebra(
 	Body.Span.Validate().map_err(|Why| {
 		ContainerMeasureError::New(
 			ContainerMeasureErrorKind::Enum::InvalidPayload,
-
 			Why,
 		)
 	})?;
@@ -196,9 +171,7 @@ pub fn Validate_Measurement_Algebra(
 		| ContainerDimension::Enum::Rate => {
 			Validate_Ratio(
 				Body.Ratio.Numerator,
-
 				Body.Ratio.Denominator,
-
 				Body.Dimension.As_Str(),
 			)?
 		},
@@ -207,7 +180,6 @@ pub fn Validate_Measurement_Algebra(
 			if Body.Ratio.Denominator.0 == 0 && Body.Ratio.Numerator.0 > 0 {
 				return Err(ContainerMeasureError::New(
 					ContainerMeasureErrorKind::Enum::ImpactExceedsTotal,
-
 					String::from(
 						"impact: affected Containers exceed a zero total",
 					),
@@ -219,10 +191,8 @@ pub fn Validate_Measurement_Algebra(
 			{
 				return Err(ContainerMeasureError::New(
 					ContainerMeasureErrorKind::Enum::ImpactExceedsTotal,
-
 					format!(
 						"impact: affected {} exceeds total {}",
-
 						Body.Ratio.Numerator.0, Body.Ratio.Denominator.0
 					),
 				));
@@ -234,9 +204,7 @@ pub fn Validate_Measurement_Algebra(
 		| ContainerDimension::Enum::Quota => {
 			Validate_Allowance(
 				Body.Used,
-
 				Body.Allowance,
-
 				Body.Dimension.As_Str(),
 			)?
 		},
@@ -245,7 +213,6 @@ pub fn Validate_Measurement_Algebra(
 			if Body.Weight.0 == 0 {
 				return Err(ContainerMeasureError::New(
 					ContainerMeasureErrorKind::Enum::ZeroWeight,
-
 					String::from("cost: weight must be positive"),
 				));
 			}
@@ -255,7 +222,6 @@ pub fn Validate_Measurement_Algebra(
 			if Body.Weight.0 == 0 && Body.Count.0 > 0 {
 				return Err(ContainerMeasureError::New(
 					ContainerMeasureErrorKind::Enum::ZeroWeight,
-
 					String::from(
 						"weight: positive count requires a positive weight",
 					),
@@ -288,7 +254,6 @@ fn Body_Of(
 
 	Allowance: ContainerCount,
 ) -> Result<MeasurementRowFields::Struct, ContainerMeasureError> {
-
 	let Body = MeasurementRowFields::Struct {
 		Unit: crate::ContainerUnit,
 
@@ -325,20 +290,13 @@ pub fn New_Coverage(
 
 	Required: ContainerCount,
 ) -> Result<ContainerCoverage, ContainerMeasureError> {
-
 	let Body = Body_Of(
 		ContainerDimension::Enum::Coverage,
-
 		Covered,
-
 		ContainerWeight::Zero(),
-
 		ContainerRatio::Coverage(Covered, Required),
-
 		ContainerScore::default(),
-
 		ContainerCount::Zero(),
-
 		ContainerCount::Zero(),
 	)?;
 
@@ -354,20 +312,13 @@ pub fn New_Fulfillment(
 
 	Required: ContainerCount,
 ) -> Result<ContainerFulfillment, ContainerMeasureError> {
-
 	let Body = Body_Of(
 		ContainerDimension::Enum::Fulfillment,
-
 		Fulfilled,
-
 		ContainerWeight::Zero(),
-
 		ContainerRatio::Fulfillment(Fulfilled, Required),
-
 		ContainerScore::default(),
-
 		ContainerCount::Zero(),
-
 		ContainerCount::Zero(),
 	)?;
 
@@ -383,20 +334,13 @@ pub fn New_Impact(
 
 	Total: ContainerCount,
 ) -> Result<ContainerImpact, ContainerMeasureError> {
-
 	let Body = Body_Of(
 		ContainerDimension::Enum::Impact,
-
 		Affected,
-
 		ContainerWeight::Zero(),
-
 		ContainerRatio::New(Affected, Total),
-
 		ContainerScore::default(),
-
 		ContainerCount::Zero(),
-
 		ContainerCount::Zero(),
 	)?;
 
@@ -412,20 +356,13 @@ pub fn New_Progress(
 
 	Total: ContainerCount,
 ) -> Result<ContainerProgress, ContainerMeasureError> {
-
 	let Body = Body_Of(
 		ContainerDimension::Enum::Progress,
-
 		Done,
-
 		ContainerWeight::Zero(),
-
 		ContainerRatio::Progress(Done, Total),
-
 		ContainerScore::default(),
-
 		ContainerCount::Zero(),
-
 		ContainerCount::Zero(),
 	)?;
 
@@ -440,20 +377,13 @@ pub fn New_Capacity(
 
 	Allowance: ContainerCount,
 ) -> Result<ContainerCapacity, ContainerMeasureError> {
-
 	let Body = Body_Of(
 		ContainerDimension::Enum::Capacity,
-
 		Used,
-
 		ContainerWeight::Zero(),
-
 		ContainerRatio::default(),
-
 		ContainerScore::default(),
-
 		Used,
-
 		Allowance,
 	)?;
 
@@ -468,20 +398,13 @@ pub fn New_Budget(
 
 	Allowance: ContainerCount,
 ) -> Result<ContainerBudget, ContainerMeasureError> {
-
 	let Body = Body_Of(
 		ContainerDimension::Enum::Budget,
-
 		Used,
-
 		ContainerWeight::Zero(),
-
 		ContainerRatio::default(),
-
 		ContainerScore::default(),
-
 		Used,
-
 		Allowance,
 	)?;
 
@@ -496,20 +419,13 @@ pub fn New_Quota(
 
 	Allowance: ContainerCount,
 ) -> Result<ContainerQuota, ContainerMeasureError> {
-
 	let Body = Body_Of(
 		ContainerDimension::Enum::Quota,
-
 		Used,
-
 		ContainerWeight::Zero(),
-
 		ContainerRatio::default(),
-
 		ContainerScore::default(),
-
 		Used,
-
 		Allowance,
 	)?;
 
@@ -525,20 +441,13 @@ pub fn New_Cost(
 
 	Weight: ContainerWeight,
 ) -> Result<ContainerCost, ContainerMeasureError> {
-
 	let Body = Body_Of(
 		ContainerDimension::Enum::Cost,
-
 		Used,
-
 		Weight,
-
 		ContainerRatio::default(),
-
 		ContainerScore::default(),
-
 		ContainerCount::Zero(),
-
 		ContainerCount::Zero(),
 	)?;
 
@@ -554,28 +463,20 @@ pub fn New_Score_Row(
 
 	Measured: ContainerCount,
 ) -> Result<ContainerScoreRow, ContainerMeasureError> {
-
 	if Measured.0 == 0 {
 		return Err(ContainerMeasureError::New(
 			ContainerMeasureErrorKind::Enum::ZeroDenominator,
-
 			String::from("score-row: measured count must be positive"),
 		));
 	}
 
 	let Body = Body_Of(
 		ContainerDimension::Enum::Score,
-
 		Measured,
-
 		Score.Weight,
-
 		ContainerRatio::default(),
-
 		Score,
-
 		ContainerCount::Zero(),
-
 		ContainerCount::Zero(),
 	)?;
 
@@ -601,7 +502,6 @@ pub fn New_Measurement(
 
 	Allowance: ContainerCount,
 ) -> Result<ContainerMeasurement, ContainerMeasureError> {
-
 	let Body =
 		Body_Of(Dimension, Count, Weight, Ratio, Score, Used, Allowance)?;
 
@@ -612,20 +512,17 @@ pub fn New_Measurement(
 pub fn Validate_Measurement_Row_Algebra(
 	Body: &MeasurementRowFields::Struct,
 ) -> Result<(), ContainerMeasureError> {
-
 	Validate_Measurement_Algebra(Body)
 }
 
 /// Projects the typed ratio of a canonical measurement row.
 pub fn Ratio_Of(Body: &MeasurementRowFields::Struct) -> Option<ContainerRatio> {
-
 	if Body.Ratio.Denominator.0 == 0 { None } else { Some(Body.Ratio) }
 }
 
 /// Projects the ratio percent of a canonical measurement row (0.0 when no
 /// positive denominator).
 pub fn Percent_Of(Body: &MeasurementRowFields::Struct) -> f64 {
-
 	Ratio_Of(Body).map(|Each| Each.Percent()).unwrap_or(0.0)
 }
 

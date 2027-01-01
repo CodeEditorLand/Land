@@ -36,7 +36,6 @@
 /// Result of one rename pass over one file.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct File_Outcome {
-
 	/// Whether the file text changed.
 	pub Changed: bool,
 
@@ -53,7 +52,6 @@ pub struct File_Outcome {
 /// One projected rename row for one file or module.
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct Row {
-
 	OldName: String,
 
 	CanonicalName: String,
@@ -70,7 +68,6 @@ fn Is_Generic(Name: &str) -> bool { GENERIC.contains(&Name) }
 fn Project(
 	Rows: &[Carrier::Ontology::Migration::Rename::PropagationMap],
 ) -> Vec<Row> {
-
 	let mut Out: Vec<Row> = Vec::new();
 
 	for Each in Rows {
@@ -98,14 +95,12 @@ fn Project(
 fn Normalize(Path: &str) -> String { Path.replace('\\', "/") }
 
 fn Same_File(Row: &Row, Path: &str) -> bool {
-
 	let Normal = Normalize(Path);
 
 	Normal == Row.OldPath || Normal.ends_with(&format!("/{}", Row.OldPath))
 }
 
 fn Module_Ends_With(Module: &str, Scope: &[String]) -> bool {
-
 	if Scope.is_empty() {
 		return true;
 	}
@@ -116,7 +111,6 @@ fn Module_Ends_With(Module: &str, Scope: &[String]) -> bool {
 }
 
 fn Module_Matches(Module: &str, Prefix: &[String]) -> bool {
-
 	let Parts: Vec<&str> = Prefix.iter().map(String::as_str).collect();
 
 	let Clean: Vec<&str> = Parts
@@ -143,7 +137,6 @@ fn Resolve_Row<'a>(
 
 	Scope: &[String],
 ) -> Result<Option<&'a Row>, String> {
-
 	let mut Hits: Vec<&Row> = Vec::new();
 
 	for Each in Rows {
@@ -152,9 +145,7 @@ fn Resolve_Row<'a>(
 		}
 
 		if Module_Matches(&Each.Module, &[Module.to_string()])
-
 			&& Module_Ends_With(&Each.Module, Scope)
-
 		{
 			Hits.push(Each);
 		}
@@ -175,7 +166,6 @@ fn Resolve_Row<'a>(
 		_ => {
 			Err(format!(
 				"rename: ambiguous `{Old}` in module `{Module}` ({} candidates)",
-
 				Canon.len()
 			))
 		},
@@ -183,7 +173,6 @@ fn Resolve_Row<'a>(
 }
 
 fn Line_Col_To_Byte(Source: &str, Line: usize, Column: usize) -> Option<usize> {
-
 	if Line == 0 {
 		return None;
 	}
@@ -214,7 +203,6 @@ fn Line_Col_To_Byte(Source: &str, Line: usize, Column: usize) -> Option<usize> {
 }
 
 fn Span_Range(Source: &str, Span: proc_macro2::Span) -> Option<(usize, usize)> {
-
 	let Start = Span.start();
 
 	let End = Span.end();
@@ -243,18 +231,14 @@ fn Push_Edit(
 
 	Replacement: &str,
 ) -> Result<(), String> {
-
 	let Some((Start, End)) = Span_Range(Source, Span) else {
 		return Ok(());
 	};
 
 	let Edit = crate::Text::Patch::Edit::PatchEdit::New(
 		Source,
-
 		Start,
-
 		End,
-
 		Replacement.to_string(),
 	)
 	.map_err(|Each| format!("rename: invalid span edit: {Each:?}"))?;
@@ -277,7 +261,6 @@ fn Rust_Ident_Range(
 
 	Ident: &syn::Ident,
 ) -> Option<(usize, usize)> {
-
 	Span_Range(Source, Ident.span())
 }
 
@@ -290,7 +273,6 @@ fn Rust_Row_For_Declaration<'a>(
 
 	Scope: &[String],
 ) -> Result<Option<&'a Row>, String> {
-
 	let mut Hits: Vec<&Row> = Vec::new();
 
 	for Each in Rows {
@@ -336,7 +318,6 @@ fn Rust_Collect_Use_Tree(
 
 	Locals: &mut Vec<(String, String)>,
 ) -> Result<(), String> {
-
 	match Tree {
 		syn::UseTree::Path(Each) => {
 			Prefix.push(Each.ident.to_string());
@@ -357,11 +338,8 @@ fn Rust_Collect_Use_Tree(
 				{
 					Push_Edit(
 						Edits,
-
 						Source,
-
 						Each.ident.span(),
-
 						&Found.CanonicalName,
 					)?;
 
@@ -379,11 +357,8 @@ fn Rust_Collect_Use_Tree(
 				{
 					Push_Edit(
 						Edits,
-
 						Source,
-
 						Each.ident.span(),
-
 						&Found.CanonicalName,
 					)?;
 				}
@@ -397,7 +372,6 @@ fn Rust_Collect_Use_Tree(
 				if Module_Matches(&Each.Module, &[Module.clone()]) {
 					Locals.push((
 						Each.OldName.clone(),
-
 						Each.CanonicalName.clone(),
 					));
 				}
@@ -417,7 +391,6 @@ fn Rust_Collect_Use_Tree(
 }
 
 struct Rust_References<'a> {
-
 	Rows: &'a [Row],
 
 	Scope: Vec<String>,
@@ -430,7 +403,6 @@ struct Rust_References<'a> {
 }
 
 impl<'a> syn::visit_mut::VisitMut for Rust_References<'a> {
-
 	fn visit_path_mut(&mut self, Path: &mut syn::Path) {
 		let Segments: Vec<String> =
 			Path.segments.iter().map(|Each| Each.ident.to_string()).collect();
@@ -474,11 +446,8 @@ impl<'a> syn::visit_mut::VisitMut for Rust_References<'a> {
 			if let Some(New) = Canonical {
 				let _ = Push_Edit(
 					self.Edits,
-
 					self.Source,
-
 					Segment.ident.span(),
-
 					&New,
 				);
 			}
@@ -501,7 +470,6 @@ fn Rust_Walk_Items(
 
 	Edits: &mut Vec<crate::Text::Patch::Edit::PatchEdit>,
 ) -> Result<(), String> {
-
 	let mut Locals: Vec<(String, String)> = Vec::new();
 
 	for Item in Items.iter_mut() {
@@ -509,26 +477,19 @@ fn Rust_Walk_Items(
 			syn::Item::Struct(Each) => {
 				if let Some(Found) = Rust_Row_For_Declaration(
 					Rows,
-
 					Path,
-
 					&Each.ident.to_string(),
-
 					Scope,
 				)? {
 					Push_Edit(
 						Edits,
-
 						Source,
-
 						Each.ident.span(),
-
 						&Found.CanonicalName,
 					)?;
 
 					Locals.push((
 						Found.OldName.clone(),
-
 						Found.CanonicalName.clone(),
 					));
 				}
@@ -537,26 +498,19 @@ fn Rust_Walk_Items(
 			syn::Item::Enum(Each) => {
 				if let Some(Found) = Rust_Row_For_Declaration(
 					Rows,
-
 					Path,
-
 					&Each.ident.to_string(),
-
 					Scope,
 				)? {
 					Push_Edit(
 						Edits,
-
 						Source,
-
 						Each.ident.span(),
-
 						&Found.CanonicalName,
 					)?;
 
 					Locals.push((
 						Found.OldName.clone(),
-
 						Found.CanonicalName.clone(),
 					));
 				}
@@ -565,26 +519,19 @@ fn Rust_Walk_Items(
 			syn::Item::Trait(Each) => {
 				if let Some(Found) = Rust_Row_For_Declaration(
 					Rows,
-
 					Path,
-
 					&Each.ident.to_string(),
-
 					Scope,
 				)? {
 					Push_Edit(
 						Edits,
-
 						Source,
-
 						Each.ident.span(),
-
 						&Found.CanonicalName,
 					)?;
 
 					Locals.push((
 						Found.OldName.clone(),
-
 						Found.CanonicalName.clone(),
 					));
 				}
@@ -593,26 +540,19 @@ fn Rust_Walk_Items(
 			syn::Item::Type(Each) => {
 				if let Some(Found) = Rust_Row_For_Declaration(
 					Rows,
-
 					Path,
-
 					&Each.ident.to_string(),
-
 					Scope,
 				)? {
 					Push_Edit(
 						Edits,
-
 						Source,
-
 						Each.ident.span(),
-
 						&Found.CanonicalName,
 					)?;
 
 					Locals.push((
 						Found.OldName.clone(),
-
 						Found.CanonicalName.clone(),
 					));
 				}
@@ -623,19 +563,12 @@ fn Rust_Walk_Items(
 
 				Rust_Collect_Use_Tree(
 					Rows,
-
 					Path,
-
 					Scope,
-
 					&Each.tree,
-
 					&mut Prefix,
-
 					Source,
-
 					Edits,
-
 					&mut Locals,
 				)?;
 
@@ -690,7 +623,6 @@ fn Rust_Rename(
 
 	Rows: &[Row],
 ) -> Result<(String, u64, u64), String> {
-
 	let mut File = syn::parse_file(Source)
 		.map_err(|Each| format!("rename: {Path}: rust parse: {Each}"))?;
 
@@ -700,15 +632,10 @@ fn Rust_Rename(
 
 	Rust_Walk_Items(
 		Rows,
-
 		Path,
-
 		&mut File.items,
-
 		&mut Scope,
-
 		Source,
-
 		&mut Edits,
 	)?;
 
@@ -727,7 +654,6 @@ fn Rust_Rename(
 }
 
 struct Ts_Collector<'a> {
-
 	Old: &'a str,
 
 	New: &'a str,
@@ -736,7 +662,6 @@ struct Ts_Collector<'a> {
 }
 
 impl<'a> Ts_Collector<'a> {
-
 	fn Hit(&mut self, Name: &str, Span: oxc_span::Span) {
 		if Name == self.Old {
 			self.Spans.push(Span);
@@ -745,7 +670,6 @@ impl<'a> Ts_Collector<'a> {
 }
 
 impl<'a> crate::TypeScript::Traverse::Visit<'a> for Ts_Collector<'a> {
-
 	fn visit_binding_identifier(
 		&mut self,
 
@@ -803,7 +727,6 @@ fn Ts_Rename(
 
 	Rows: &[Row],
 ) -> Result<(String, u64, u64), String> {
-
 	let File_Rows: Vec<&Row> =
 		Rows.iter().filter(|Each| Same_File(Each, Path)).collect();
 
@@ -820,7 +743,6 @@ fn Ts_Rename(
 	if !Diagnostics.is_empty() {
 		return Err(format!(
 			"rename: {Path}: typescript parse: {}",
-
 			Diagnostics.join("; ")
 		));
 	}
@@ -843,11 +765,8 @@ fn Ts_Rename(
 		for Span in Collector.Spans {
 			let Edit = crate::Text::Patch::Edit::PatchEdit::New(
 				Source,
-
 				Span.start as usize,
-
 				Span.end as usize,
-
 				Each.CanonicalName.clone(),
 			)
 			.map_err(|Each| {
@@ -886,7 +805,6 @@ pub fn Rename_Text(
 
 	Rows: &[Carrier::Ontology::Migration::Rename::PropagationMap],
 ) -> Result<File_Outcome, String> {
-
 	let Projected = Project(Rows);
 
 	let Normal = Normalize(Path);
@@ -894,17 +812,11 @@ pub fn Rename_Text(
 	let (Text, Tokens, Residual) = if Normal.ends_with(".rs") {
 		Rust_Rename(&Normal, Source, &Projected)?
 	} else if Normal.ends_with(".ts")
-
 		|| Normal.ends_with(".tsx")
-
 		|| Normal.ends_with(".js")
-
 		|| Normal.ends_with(".jsx")
-
 		|| Normal.ends_with(".mjs")
-
 		|| Normal.ends_with(".cjs")
-
 	{
 		Ts_Rename(&Normal, Source, &Projected)?
 	} else {
@@ -931,7 +843,6 @@ pub fn Apply_File(
 
 	Rows: &[Carrier::Ontology::Migration::Rename::PropagationMap],
 ) -> Result<File_Outcome, String> {
-
 	let Path_Text = Path.to_string_lossy().to_string();
 
 	let Source = std::fs::read_to_string(Path)
@@ -943,7 +854,6 @@ pub fn Apply_File(
 		if Outcome.Residual > 0 {
 			return Err(format!(
 				"rename: {Path_Text}: residual {} unresolved old-name occurrences",
-
 				Outcome.Residual
 			));
 		}
@@ -962,7 +872,6 @@ pub fn Verify_File(
 
 	Rows: &[Carrier::Ontology::Migration::Rename::PropagationMap],
 ) -> Result<File_Outcome, String> {
-
 	let Path_Text = Path.to_string_lossy().to_string();
 
 	let Source = std::fs::read_to_string(Path)
@@ -985,7 +894,6 @@ pub fn Apply_Batch(
 
 	Rows: &[Carrier::Ontology::Migration::Rename::PropagationMap],
 ) -> Result<Vec<(std::path::PathBuf, File_Outcome)>, String> {
-
 	let mut Out: Vec<(std::path::PathBuf, File_Outcome)> =
 		Vec::with_capacity(Files.len());
 
@@ -1010,7 +918,6 @@ mod Test {
 	fn Row(Old: &str, New: &str, Module: &str, Path: &str) -> PropagationMap {
 		PropagationMap::From_Body(
 			format!("Propagation/{Module}/{Old}"),
-
 			PropagationMapFields::Struct {
 				OldName: Old.to_string(),
 				CanonicalName: New.to_string(),
@@ -1028,11 +935,8 @@ mod Test {
 	fn RustModuleScopedDeclarationAndReferenceRename() {
 		let Rows = vec![Row(
 			"Struct",
-
 			"ClientAirClient",
-
 			"Client::AirClient",
-
 			"src/AirClient.rs",
 		)];
 
@@ -1058,11 +962,8 @@ mod Test {
 	fn TypeScriptDeclarationAndExportSpecifierRename() {
 		let Rows = vec![Row(
 			"Type",
-
 			"TypeHostingMode",
-
 			"Source::HostingMode",
-
 			"src/HostingMode.ts",
 		)];
 
@@ -1084,7 +985,6 @@ mod Test {
 	fn AmbiguousRowsFailClosed() {
 		let Rows = vec![
 			Row("Struct", "First", "A", "src/A.rs"),
-
 			Row("Struct", "Second", "A", "src/A.rs"),
 		];
 

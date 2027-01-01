@@ -38,15 +38,14 @@ pub mod Substitute;
 
 /// Resolve a block's shapes against its atoms.
 pub struct DeclareFolder<'a> {
-
 	/// The atom declarations.
-	pub Atom:&'a [Declaration],
+	pub Atom: &'a [Declaration],
 
 	/// The shape declarations, in `ID` order.
-	pub Shape:&'a [&'a Declaration],
+	pub Shape: &'a [&'a Declaration],
 
 	/// Name-to-declaration lookup built once for this block.
-	pub Lookup:Index<'a>,
+	pub Lookup: Index<'a>,
 }
 
 use crate::Declare::{

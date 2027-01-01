@@ -15,11 +15,10 @@
 
 /// Read and decode one cache record, or miss on any failure.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
+	Configuration: &Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
-	Key:&str,
+	Key: &str,
 ) -> Option<super::Record::Envelope> {
-
 	let Path = super::Path::Fn(Configuration);
 
 	if !Path.is_file() {

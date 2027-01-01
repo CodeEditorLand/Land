@@ -4,8 +4,8 @@
 //!
 //! - `Fn(<Template>, <Values>, <Mode>) -> Result<String, String>`: escapes
 //!   every value with `Escape::Fn(<Mode>, <Value>)`, then substitutes through
-//!   `Substitute::Fn`. Unknown or malformed holes propagate the
-//!   `Substitute` error.
+//!   `Substitute::Fn`. Unknown or malformed holes propagate the `Substitute`
+//!   error.
 //! - `MUST` be deterministic and never rescan substituted values.
 //!
 //! ## Limits
@@ -15,24 +15,23 @@
 
 /// Escapes each value for `Mode` and renders `Template`.
 pub fn Fn(
-	Template:&str,
+	Template: &str,
 
-	Values:&[(&str, &str)],
+	Values: &[(&str, &str)],
 
-	Mode:&super::Mode::TemplateModeEnum,
+	Mode: &super::Mode::TemplateModeEnum,
 ) -> Result<String, String> {
-
-	let Escaped:Vec<(String, String)> = Values
+	let Escaped: Vec<(String, String)> = Values
 		.iter()
 		.map(|(Key, Value)| {
 			((*Key).to_string(), super::Escape::Fn(Mode, Value))
 		})
 		.collect();
 
-	let Pairs:Vec<(&str, &str)> = Escaped
+	let Pairs: Vec<(&str, &str)> = Escaped
 		.iter()
 		.map(|(Key, Value)| (Key.as_str(), Value.as_str()))
 		.collect();
 
- 	super::Substitute::Fn(Template, &Pairs)
+	super::Substitute::Fn(Template, &Pairs)
 }

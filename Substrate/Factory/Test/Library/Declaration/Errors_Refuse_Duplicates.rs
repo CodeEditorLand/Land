@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Why = Declaration::Errors::Fn(r#"
 		Declare! { Error First { Code: "Land.Maintain.One", Message: "first message" } }
 		Declare! { Error Second { Code: "Land.Maintain.One", Message: "second message" } }

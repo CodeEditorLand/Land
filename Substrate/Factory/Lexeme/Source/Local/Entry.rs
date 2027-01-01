@@ -6,8 +6,7 @@
 //!   refusal as `compile_error!`.
 
 /// Expand one local lexeme call.
-pub(crate) fn Fn(Input:TokenStream) -> TokenStream {
-
+pub(crate) fn Fn(Input: TokenStream) -> TokenStream {
 	match Expand::Fn(Stream::from(Input)) {
 		Ok(Output) => Output.into(),
 
@@ -16,9 +15,7 @@ pub(crate) fn Fn(Input:TokenStream) -> TokenStream {
 }
 
 use proc_macro::TokenStream;
-
 use proc_macro2::TokenStream as Stream;
 
 use crate::Error;
-
 use super::Expand;

@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut Each = Provider();
 
 	Each.Bindings.push(String::from("Invoke=again"));

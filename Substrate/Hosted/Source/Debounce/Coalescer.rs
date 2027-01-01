@@ -51,74 +51,69 @@ use super::{
 	Submit_Outcome,
 	Tick_Outcome,
 };
-
 use crate::Time::{Clock, System_Clock};
 
 /// One pending key: latest value, its sliding deadline and coalesce count.
 struct Entry<Value> {
-
 	/// Latest submitted value.
-	Value:Value,
+	Value: Value,
 
 	/// When this entry becomes ready, as a monotonic clock uptime reading.
-	Deadline:Duration,
+	Deadline: Duration,
 
 	/// How many later submissions replaced this entry's value.
-	Superseded:u64,
+	Superseded: u64,
 }
 
 /// Single owner of bounded latest-value pending work.
 pub struct Coalescer<Key, Value> {
-
 	/// Delay and capacity.
-	Options:Options,
+	Options: Options,
 
 	/// Injected monotonic and wall clock.
-	Clock:Arc<dyn Clock>,
+	Clock: Arc<dyn Clock>,
 
 	/// Pending entries in ascending key order.
-	Entries:BBTreeMap<Key, Entry<Value>>,
+	Entries: BBTreeMap<Key, Entry<Value>>,
 
 	/// Generation the next accepted tick must carry.
-	Generation:u64,
+	Generation: u64,
 
 	/// Permanent closed flag set by `Dispose`.
-	Closed:bool,
+	Closed: bool,
 
 	/// Cumulative counters and mirrored gauges.
-	Counters:Statistics,
+	Counters: Statistics,
 }
 
 impl<Key, Value> Coalescer<Key, Value>
 where
 	Key: Ord + Clone,
-
 {
-
 	/// Creates an open, empty coalescer.
-	pub fn New(Options:Options) -> Self {
+	pub fn New(Options: Options) -> Self {
 		Self::With_Clock(Options, Arc::new(System_Clock::New()))
 	}
 
 	/// Creates an open, empty coalescer over an injected clock.
-	pub fn With_Clock(Options:Options, Clock:Arc<dyn Clock>) -> Self {
+	pub fn With_Clock(Options: Options, Clock: Arc<dyn Clock>) -> Self {
 		Self {
 			Options,
 
 			Clock,
 
-			Entries:BBTreeMap::new(),
+			Entries: BBTreeMap::new(),
 
-			Generation:0,
+			Generation: 0,
 
-			Closed:false,
+			Closed: false,
 
-			Counters:Statistics::default(),
+			Counters: Statistics::default(),
 		}
 	}
 
 	/// Submits the latest value for `Key` observed at the clock's uptime.
-	pub fn Submit(&mut self, Key:Key, Value:Value) -> Submit_Outcome {
+	pub fn Submit(&mut self, Key: Key, Value: Value) -> Submit_Outcome {
 		self.Submit_At(Key, Value, self.Clock.Uptime())
 	}
 
@@ -126,11 +121,11 @@ where
 	pub fn Submit_At(
 		&mut self,
 
-		Key:Key,
+		Key: Key,
 
-		Value:Value,
+		Value: Value,
 
-		Now:Duration,
+		Now: Duration,
 	) -> Submit_Outcome {
 		if self.Closed {
 			self.Counters.Rejected_Closed =
@@ -166,7 +161,7 @@ where
 			return Submit_Outcome::Full;
 		}
 
-		self.Entries.insert(Key, Entry { Value, Deadline, Superseded:0 });
+		self.Entries.insert(Key, Entry { Value, Deadline, Superseded: 0 });
 
 		self.Counters.Accepted = self.Counters.Accepted.saturating_add(1);
 
@@ -187,13 +182,13 @@ where
 			self.Entries.values().map(|Entry| Entry.Deadline).min()?;
 
 		Some(Arm {
-			Delay:Earliest.saturating_sub(Now),
-			Generation:self.Generation,
+			Delay: Earliest.saturating_sub(Now),
+			Generation: self.Generation,
 		})
 	}
 
 	/// Handles one timer tick carrying `Generation` at the clock's uptime.
-	pub fn Tick(&mut self, Generation:u64) -> Tick_Outcome<Key, Value> {
+	pub fn Tick(&mut self, Generation: u64) -> Tick_Outcome<Key, Value> {
 		if self.Closed {
 			return Tick_Outcome::Closed;
 		}
@@ -213,7 +208,7 @@ where
 
 		self.Generation = self.Generation.saturating_add(1);
 
-		let Aged:Vec<Key> = self
+		let Aged: Vec<Key> = self
 			.Entries
 			.iter()
 			.filter(|(_, Entry)| Entry.Deadline <= Now)
@@ -246,7 +241,7 @@ where
 
 		self.Sync_Gauges();
 
-		Tick_Outcome::Ready { Entries:Ready }
+		Tick_Outcome::Ready { Entries: Ready }
 	}
 
 	/// Drains every pending entry in ascending key order and invalidates
@@ -264,7 +259,7 @@ where
 			return Vec::new();
 		}
 
-		let Ready:Vec<(Key, Value)> = std::mem::take(&mut self.Entries)
+		let Ready: Vec<(Key, Value)> = std::mem::take(&mut self.Entries)
 			.into_iter()
 			.map(|(Key, Entry)| (Key, Entry.Value))
 			.collect();
@@ -335,15 +330,13 @@ where
 impl<Key, Value> Coalescer<Key, Value>
 where
 	Key: Ord + Clone,
-
 {
-
 	/// The configured delay (used by tests and owners that report their
 	/// bounds).
 	pub fn Delay(&self) -> Duration { self.Options.Delay }
 
 	/// Read-only view of the pending value for `Key`, if any.
-	pub fn Get(&self, Key:&Key) -> Option<&Value> {
+	pub fn Get(&self, Key: &Key) -> Option<&Value> {
 		self.Entries.get(Key).map(|Entry| &Entry.Value)
 	}
 }

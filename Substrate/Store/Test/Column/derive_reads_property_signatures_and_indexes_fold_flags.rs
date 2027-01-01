@@ -7,29 +7,27 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("derive");
 
 	Schema::Write(
 		&At,
-
 		&[Schema::Type {
-			Derivation:"test".to_string(),
-			Extends:vec![],
-			Holes:vec![],
-			ID:"editor#Position".to_string(),
-			Kind:"interface".to_string(),
-			Line:Some(1),
-			Members:vec![
+			Derivation: "test".to_string(),
+			Extends: vec![],
+			Holes: vec![],
+			ID: "editor#Position".to_string(),
+			Kind: "interface".to_string(),
+			Line: Some(1),
+			Members: vec![
 				Member("line", "property", "readonly line: number;"),
 				Member("column", "property", "readonly column: number;"),
 				Member("wrap", "property", "wrap?: boolean = false;"),
 				Member("toString", "method", "toString(): string;"),
 			],
-			Module:"editor".to_string(),
-			Name:"Position".to_string(),
-			Side:"both".to_string(),
-			SourceSHA256:None,
+			Module: "editor".to_string(),
+			Name: "Position".to_string(),
+			Side: "both".to_string(),
+			SourceSHA256: None,
 		}],
 	)
 	.expect("write schema");

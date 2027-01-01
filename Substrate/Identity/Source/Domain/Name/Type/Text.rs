@@ -9,7 +9,6 @@
 //! - Reads the stored namespace; does not parse it.
 
 impl DomainNameType {
-
 	/// The domain string itself.
 	pub fn Text(&self) -> &str { &self.0 }
 }

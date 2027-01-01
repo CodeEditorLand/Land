@@ -2,8 +2,7 @@
 
 /// Compute the position rows from the source tables: derived facts vs authored
 /// implementations (routes, capabilities, machines).
-pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-
+pub fn Fn(Store: &std::path::Path) -> Result<Vec<Type>, String> {
 	let Commands = S!(crate::Contract::Command::Read(Store) |> Default).len();
 
 	let Routes = S!(crate::Contract::Route::Read(Store) |> Default).len();
@@ -28,19 +27,12 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	Ok(vec![
 		Row::Fn("commands", Commands, Commands, Routes, Routes),
-
 		Row::Fn("services", Services, Services, Capabilities, Capabilities),
-
 		Row::Fn("channels", Channels, Channels, 0, 0),
-
 		Row::Fn("proxies", Proxies, Proxies, 0, 0),
-
 		Row::Fn("schemas", Schemas, Schemas, 0, 0),
-
 		Row::Fn("machines", 0, Machines, Machines, Machines),
-
 		Row::Fn("statefamilies", StateFamilies, StateFamilies, 0, 0),
-
 		Row::Fn("events", Events, Events, 0, 0),
 	])
 }

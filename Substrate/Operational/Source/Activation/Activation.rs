@@ -40,23 +40,21 @@ pub mod Transition;
 /// Typed body of one activation Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Body {
-
 	/// The cue that selected the cell.
-	pub Cue:super::Cue::Struct,
+	pub Cue: super::Cue::Struct,
 
 	/// The guard that allowed or blocked it.
-	pub Guard:super::Guard::Struct,
+	pub Guard: super::Guard::Struct,
 
 	/// The current state.
-	pub State:super::State::ActivationStateEnum,
+	pub State: super::State::ActivationStateEnum,
 
 	/// Why the activation is in this state.
-	pub Reason:super::Reason::ActivationReason,
+	pub Reason: super::Reason::ActivationReason,
 }
 
 /// Validates one activation row body: cue, guard, state and reason agree.
-pub fn Validate_Activation(Body:&Body) -> Result<(), String> {
-
+pub fn Validate_Activation(Body: &Body) -> Result<(), String> {
 	super::Cue::Check::Fn(&Body.Cue)?;
 
 	super::Guard::Check::Fn(&Body.Guard)?;
@@ -66,7 +64,6 @@ pub fn Validate_Activation(Body:&Body) -> Result<(), String> {
 	{
 		return Err(format!(
 			"activation `{}` is idle but claims to be allowed",
-
 			Body.Cue.Body.Name
 		));
 	}
@@ -76,7 +73,6 @@ pub fn Validate_Activation(Body:&Body) -> Result<(), String> {
 	{
 		return Err(format!(
 			"activation `{}` is ready but claims to be blocked",
-
 			Body.Cue.Body.Name
 		));
 	}
@@ -84,7 +80,12 @@ pub fn Validate_Activation(Body:&Body) -> Result<(), String> {
 	Ok(())
 }
 
-::Carrier::Define_Container_Kind!(ActivationKind, "Activation", Body, Validate_Activation);
+::Carrier::Define_Container_Kind!(
+	ActivationKind,
+	"Activation",
+	Body,
+	Validate_Activation
+);
 
 /// Canonical activation Container row alias.
 pub type Struct = ::Carrier::Container<ActivationKind>;

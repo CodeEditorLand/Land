@@ -2,36 +2,26 @@
 
 #[test]
 fn Fn() {
-
 	let Text = Render(
 		"Probe",
-
 		"Escape",
-
 		"r1",
-
 		&["Why"],
-
 		&[
 			vec![String::from("Element/<X>/ prefix")],
-
 			vec![String::from("a * b ~ c \\ d")],
-
 			vec![String::from("a | b")],
-
 			vec![String::from("bare && entity &amp;")],
 		],
 	);
 
 	assert!(
 		Text.contains("Element/&lt;X>/ prefix"),
-
 		"angle brackets become entities: {Text}"
 	);
 
 	assert!(
 		Text.contains("a \\* b \\~ c \\\\ d"),
-
 		"inline punctuation is escaped: {Text}"
 	);
 
@@ -39,7 +29,6 @@ fn Fn() {
 
 	assert!(
 		Text.contains("bare && entity &amp;amp;"),
-
 		"bare && stays readable while entities are neutralised: {Text}"
 	);
 }
@@ -59,7 +48,6 @@ use Projective::{
 		Table::Fn as Table,
 	},
 };
-
 use Tabular::Record::Descriptor::{
 	Key_Mode::DescriptorKey_Mode as Key_Mode,
 	RecordDescriptor as Descriptor,

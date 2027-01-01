@@ -4,25 +4,21 @@
 //!
 //! - `Fn` provides the `Seed_Selection` fixture.
 
-pub fn Fn(At:&std::path::Path) {
-
+pub fn Fn(At: &std::path::Path) {
 	LibraryStore::Contract::Capability::Write(
 		At,
-
 		&LibraryStore::Contract::Capability::Defaults(),
 	)
 	.expect("capabilities");
 
 	LibraryStore::Contract::Composition::Write(
 		At,
-
 		&LibraryStore::Contract::Composition::Defaults(),
 	)
 	.expect("compositions");
 
 	LibraryStore::Contract::Selection::Write(
 		At,
-
 		&LibraryStore::Contract::Selection::Defaults(),
 	)
 	.expect("selection");

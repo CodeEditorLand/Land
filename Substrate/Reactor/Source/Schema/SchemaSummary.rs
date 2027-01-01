@@ -19,46 +19,43 @@
 //!   parity or runtime availability.
 
 use crate::Routing::Kind;
-
 use super::{Mechanism, Plane, ReturnKind, Schema};
 
 /// Deterministic counts over one `Schema`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SchemaSummary {
-
 	/// Number of descriptors in the schema.
-	pub total:usize,
+	pub total: usize,
 
 	/// Descriptor count per plane in `Plane::ALL` order.
-	pub by_plane:Vec<(Plane, usize)>,
+	pub by_plane: Vec<(Plane, usize)>,
 
 	/// Descriptor count per mechanism in `Mechanism::ALL` order.
-	pub by_mechanism:Vec<(Mechanism, usize)>,
+	pub by_mechanism: Vec<(Mechanism, usize)>,
 
 	/// Descriptors that carry a parsed or synthesized signature.
-	pub with_signature:usize,
+	pub with_signature: usize,
 
 	/// Descriptors without a signature.
-	pub without_signature:usize,
+	pub without_signature: usize,
 
 	/// Descriptors whose contract kind is `Event`.
-	pub events:usize,
+	pub events: usize,
 
 	/// Descriptors whose signature return kind is `Thenable`.
-	pub thenables:usize,
+	pub thenables: usize,
 
 	/// Descriptors that declare a required capability.
-	pub descriptors_with_capability:usize,
+	pub descriptors_with_capability: usize,
 }
 
 impl SchemaSummary {
-
 	/// Count a schema's descriptors in deterministic order.
-	pub fn Build(Schema:&Schema) -> Self {
-		let mut By_Plane:Vec<(Plane, usize)> =
+	pub fn Build(Schema: &Schema) -> Self {
+		let mut By_Plane: Vec<(Plane, usize)> =
 			Plane::ALL.iter().map(|Plane| (*Plane, 0usize)).collect();
 
-		let mut By_Mechanism:Vec<(Mechanism, usize)> = Mechanism::ALL
+		let mut By_Mechanism: Vec<(Mechanism, usize)> = Mechanism::ALL
 			.iter()
 			.map(|Mechanism| (*Mechanism, 0usize))
 			.collect();
@@ -77,7 +74,6 @@ impl SchemaSummary {
 			if let Some(Slot) = By_Plane
 				.iter_mut()
 				.find(|(Plane, _)| *Plane == Descriptor.plane)
-
 			{
 				Slot.1 += 1;
 			}
@@ -85,7 +81,6 @@ impl SchemaSummary {
 			if let Some(Slot) = By_Mechanism
 				.iter_mut()
 				.find(|(Mechanism, _)| *Mechanism == Descriptor.mechanism)
-
 			{
 				Slot.1 += 1;
 			}
@@ -112,21 +107,21 @@ impl SchemaSummary {
 		}
 
 		Self {
-			total:Schema.len(),
+			total: Schema.len(),
 
-			by_plane:By_Plane,
+			by_plane: By_Plane,
 
-			by_mechanism:By_Mechanism,
+			by_mechanism: By_Mechanism,
 
-			with_signature:With_Signature,
+			with_signature: With_Signature,
 
-			without_signature:Without_Signature,
+			without_signature: Without_Signature,
 
-			events:Events,
+			events: Events,
 
-			thenables:Thenables,
+			thenables: Thenables,
 
-			descriptors_with_capability:With_Capability,
+			descriptors_with_capability: With_Capability,
 		}
 	}
 }

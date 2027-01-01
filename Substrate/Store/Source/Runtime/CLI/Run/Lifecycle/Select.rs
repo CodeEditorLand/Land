@@ -9,8 +9,7 @@
 //!
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
-pub fn Fn(Arguments:&[String]) {
-
+pub fn Fn(Arguments: &[String]) {
 	// Store select <store> <composition>
 	if Arguments.len() < 3 {
 		super::super::super::Lifecycle::Usage::Fn();
@@ -50,13 +49,9 @@ pub fn Fn(Arguments:&[String]) {
 
 	let (Rails, Touches) = match crate::Flow::Rail::Reduce::Fn(
 		&Capabilities,
-
 		&Compositions,
-
 		&Routes,
-
 		&Arguments[2],
-
 		&Existing,
 	) {
 		Ok(Each) => Each,
@@ -76,11 +71,8 @@ pub fn Fn(Arguments:&[String]) {
 
 	println!(
 		"select	{} \\ {} rail(s), {} touch(es)",
-
 		Arguments[2],
-
 		Rails.len(),
-
 		Touches.len()
 	);
 }

@@ -17,9 +17,8 @@
 //! - Sorts by key; no canonicalisation of keys or bytes.
 
 /// SHA-256 over `(key, bytes)` pairs sorted by key: the canonical row digest.
-pub fn Fn(Rows:&[(String, Vec<u8>)]) -> String {
-
-	let mut Order:Vec<usize> = (0..Rows.len()).collect();
+pub fn Fn(Rows: &[(String, Vec<u8>)]) -> String {
+	let mut Order: Vec<usize> = (0..Rows.len()).collect();
 
 	Order.sort_by(|Left, Right| Rows[*Left].0.cmp(&Rows[*Right].0));
 
@@ -36,17 +35,17 @@ pub fn Fn(Rows:&[(String, Vec<u8>)]) -> String {
 
 /// Incremental canonical digest over rows already in key order.
 pub struct Builder {
-
-	Hasher:super::Stream::DigestStream,
+	Hasher: super::Stream::DigestStream,
 }
 
 impl Builder {
-
 	/// Start an empty canonical digest.
-	pub fn New() -> Self { Builder { Hasher:super::Stream::DigestStream::New() } }
+	pub fn New() -> Self {
+		Builder { Hasher: super::Stream::DigestStream::New() }
+	}
 
 	/// Add one row: key, NUL, encoded bytes and newline.
-	pub fn Row(&mut self, Key:&str, Bytes:&[u8]) {
+	pub fn Row(&mut self, Key: &str, Bytes: &[u8]) {
 		self.Hasher.Update(Key.as_bytes());
 
 		self.Hasher.Update(&[0u8]);
@@ -61,6 +60,5 @@ impl Builder {
 }
 
 impl Default for Builder {
-
 	fn default() -> Self { Self::New() }
 }

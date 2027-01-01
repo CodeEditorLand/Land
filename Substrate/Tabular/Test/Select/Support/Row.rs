@@ -1,7 +1,6 @@
 //! # Tabular::Test::Select::Support::Row
 
-pub fn Fn(ID:&str, Group:&str) -> (String, String) {
-
+pub fn Fn(ID: &str, Group: &str) -> (String, String) {
 	(String::from(ID), String::from(Group))
 }
 

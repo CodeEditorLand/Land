@@ -26,7 +26,6 @@
 
 /// Injectable clock: wall-clock epoch readings plus monotonic uptime.
 pub trait Clock: Send + Sync {
-
 	/// Whole milliseconds since the Unix epoch (wall-clock, may jump).
 	fn Wall_Millis(&self) -> u64;
 
@@ -44,16 +43,15 @@ pub trait Clock: Send + Sync {
 	fn Uptime_Millis(&self) -> u64 { self.Uptime().as_millis() as u64 }
 
 	/// Time left before a monotonic `Deadline` (zero once reached).
-	fn Remaining(&self, Deadline:Duration) -> Duration {
+	fn Remaining(&self, Deadline: Duration) -> Duration {
 		Deadline.saturating_sub(self.Uptime())
 	}
 
 	/// Whether a monotonic `Deadline` has been reached.
-	fn Expired(&self, Deadline:Duration) -> bool { self.Uptime() >= Deadline }
+	fn Expired(&self, Deadline: Duration) -> bool { self.Uptime() >= Deadline }
 }
 
-impl<T:Clock + ?Sized> Clock for std::sync::Arc<T> {
-
+impl<T: Clock + ?Sized> Clock for std::sync::Arc<T> {
 	fn Wall_Millis(&self) -> u64 { (**self).Wall_Millis() }
 
 	fn Wall_Nanos(&self) -> u128 { (**self).Wall_Nanos() }
@@ -64,11 +62,11 @@ impl<T:Clock + ?Sized> Clock for std::sync::Arc<T> {
 
 	fn Uptime_Millis(&self) -> u64 { (**self).Uptime_Millis() }
 
-	fn Remaining(&self, Deadline:Duration) -> Duration {
+	fn Remaining(&self, Deadline: Duration) -> Duration {
 		(**self).Remaining(Deadline)
 	}
 
-	fn Expired(&self, Deadline:Duration) -> bool { (**self).Expired(Deadline) }
+	fn Expired(&self, Deadline: Duration) -> bool { (**self).Expired(Deadline) }
 }
 
 use std::time::Duration;

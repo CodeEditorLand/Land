@@ -14,16 +14,15 @@
 /// Rewrite one container: recursively rewrite each entry, then reorder the
 /// entry texts among the existing slots.
 pub fn Fn(
-	Source:&str,
+	Source: &str,
 
-	Container:&Object_Literal::KeysObject_Literal,
+	Container: &Object_Literal::KeysObject_Literal,
 
-	All:&[Object_Literal::KeysObject_Literal],
+	All: &[Object_Literal::KeysObject_Literal],
 ) -> String {
-
 	let Count = Container.Entries.len();
 
-	let mut Texts:Vec<(String, String, bool)> = Vec::with_capacity(Count);
+	let mut Texts: Vec<(String, String, bool)> = Vec::with_capacity(Count);
 
 	for Each in &Container.Entries {
 		let mut Text =
@@ -48,7 +47,7 @@ pub fn Fn(
 		Texts.push((Each.Key.clone(), Text, Has_Comment));
 	}
 
-	let mut Order:Vec<usize> = (0..Count).collect();
+	let mut Order: Vec<usize> = (0..Count).collect();
 
 	Order.sort_by(|Left, Right| Texts[*Left].0.cmp(&Texts[*Right].0));
 
@@ -64,7 +63,6 @@ pub fn Fn(
 				.as_bytes()
 				.get(At)
 				.is_some_and(|Byte| *Byte == b' ' || *Byte == b'\t')
-
 			{
 				At += 1;
 			}
@@ -100,9 +98,7 @@ pub fn Fn(
 						match Tail.starts_with('\n') {
 							true => {
 								while Each.ends_with(' ')
-
 									|| Each.ends_with('\t')
-
 								{
 									Each.pop();
 								}

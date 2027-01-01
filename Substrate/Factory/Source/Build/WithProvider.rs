@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(<Authored_Dir>, <Out_Directory>, <Roots>, <Provider>) ->
-//!   Result<Tree::Summary::TreeSummaryRow, String>`: expands one crate's authored
-//!   source directory with a build-time provider, reports watch paths to Cargo,
-//!   and returns a summary of changes.
+//!   Result<Tree::Summary::TreeSummaryRow, String>`: expands one crate's
+//!   authored source directory with a build-time provider, reports watch paths
+//!   to Cargo, and returns a summary of changes.
 //! - A missing authored directory MUST yield an empty summary, not an error.
 //!
 //! ## Limits
@@ -15,15 +15,14 @@
 
 /// Expand one crate's authored source directory with a build-time provider.
 pub fn Fn(
-	Authored_Dir:&str,
+	Authored_Dir: &str,
 
-	Out_Directory:&str,
+	Out_Directory: &str,
 
-	Roots:&[&str],
+	Roots: &[&str],
 
-	Provider:&dyn Provider::ProviderProvider,
+	Provider: &dyn Provider::ProviderProvider,
 ) -> Result<Tree::Summary::TreeSummaryRow, String> {
-
 	let Authored = Path::new(Authored_Dir);
 
 	if !Authored.is_dir() {
@@ -42,11 +41,8 @@ pub fn Fn(
 
 	Tree::OutWith::Fn(
 		Authored,
-
 		&Path::new(Out_Directory).join("Factory"),
-
 		Roots,
-
 		Provider,
 	)
 }

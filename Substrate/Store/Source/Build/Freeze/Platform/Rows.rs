@@ -21,37 +21,24 @@ use std::path::Path;
 use bbtree::unsync::BBTreeMap;
 
 /// The pinned VS Code platform module, relative to the Land root.
-pub const SourcePath:&str =
+pub const SourcePath: &str =
 	"Dependency/Microsoft/Dependency/Editor/src/vs/base/common/platform.ts";
 
 /// The target keys the process environment may override.
-const Target_Keys:&[&str] = &[
+const Target_Keys: &[&str] = &[
 	"PlatformOS",
-
 	"TargetOS",
-
 	"CARGO_CFG_TARGET_OS",
-
 	"PlatformHost",
-
 	"Variant",
-
 	"LandPreset",
-
 	"Product",
-
 	"Electron",
-
 	"Browser",
-
 	"PlatformMobile",
-
 	"PlatformIOS",
-
 	"PlatformChromeOS",
-
 	"PlatformLinuxSnap",
-
 	"PlatformCI",
 ];
 
@@ -62,14 +49,13 @@ const Target_Keys:&[&str] = &[
 /// Returns the derivation error when the present `platform.ts` no longer
 /// exports a core flag.
 pub fn Fn(
-	Root:Option<&Path>,
+	Root: Option<&Path>,
 
-	Variant:&str,
+	Variant: &str,
 
-	Envs:&[crate::Runtime::Env::Type],
+	Envs: &[crate::Runtime::Env::Type],
 ) -> Result<Vec<Type>, String> {
-
-	let mut Env:BBTreeMap<String, String> = Envs
+	let mut Env: BBTreeMap<String, String> = Envs
 		.iter()
 		.map(|Each| (Each.Key.clone(), Each.Value.clone()))
 		.collect();
@@ -81,9 +67,9 @@ pub fn Fn(
 	}
 
 	let Input = super::Derivation::Input {
-		Root:Root.map(|Each| Each.to_path_buf()).unwrap_or_default(),
+		Root: Root.map(|Each| Each.to_path_buf()).unwrap_or_default(),
 
-		Variant:Variant.to_string(),
+		Variant: Variant.to_string(),
 
 		Env,
 	};
@@ -95,25 +81,24 @@ pub fn Fn(
 		.into_iter()
 		.map(|Flag| {
 			let mut Row = Type {
-				Derivation:Flag.Derivation,
+				Derivation: Flag.Derivation,
 
-				Digest:String::new(),
+				Digest: String::new(),
 
-				ID:format!(
+				ID: format!(
 					"{Variant}/Platform/vs/base/common/platform/{}",
-
 					Flag.Key
 				),
 
-				Key:Flag.Key,
+				Key: Flag.Key,
 
-				Kind:"Platform".to_string(),
+				Kind: "Platform".to_string(),
 
-				Target:"vs/base/common/platform".to_string(),
+				Target: "vs/base/common/platform".to_string(),
 
-				Value:Flag.Value.to_string(),
+				Value: Flag.Value.to_string(),
 
-				Variant:Variant.to_string(),
+				Variant: Variant.to_string(),
 			};
 
 			Row.Digest = Digest_For::Fn(&Row);

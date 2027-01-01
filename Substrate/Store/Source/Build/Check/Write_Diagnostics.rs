@@ -14,17 +14,22 @@
 //! - Encode before the transaction opens; the write joins the held handle when
 //!   a reducer already owns the transaction.
 
-pub fn Fn(Store:&Path, Rows:&[Diagnostic::CheckDiagnostic]) -> Result<usize, String> {
-
+pub fn Fn(
+	Store: &Path,
+	Rows: &[Diagnostic::CheckDiagnostic],
+) -> Result<usize, String> {
 	// Encode before the transaction opens, then replace through the shared
 	// encoded-row owner: `Check::Run` is a reducer arm of `Cascade::Run`, so
 	// this runs inside the cascade's transaction and must reuse the held handle
 	// instead of opening a second `Database` on the same file in the same
 	// process.
-	let Encoded:Vec<(String, Vec<u8>)> = Rows
+	let Encoded: Vec<(String, Vec<u8>)> = Rows
 		.iter()
 		.map(|Each| {
-			let Bytes = S!(Try(crate::Foundation::Family::Codec::Encode(&Each.Key(), Each)))?;
+			let Bytes = S!(Try(crate::Foundation::Family::Codec::Encode(
+				&Each.Key(),
+				Each
+			)))?;
 
 			Ok((Each.Key(), Bytes))
 		})
@@ -32,9 +37,7 @@ pub fn Fn(Store:&Path, Rows:&[Diagnostic::CheckDiagnostic]) -> Result<usize, Str
 
 	crate::Foundation::Family::Replace_Encoded::Fn(
 		Store,
-
 		Table::Structure::Fault::Diagnostic::Const,
-
 		&Encoded,
 	)
 }

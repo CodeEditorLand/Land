@@ -15,17 +15,16 @@
 
 /// Assembles a URL from its components without validation or normalisation.
 pub fn Fn(
-	Scheme:&str,
+	Scheme: &str,
 
-	Authority:&str,
+	Authority: &str,
 
-	Path:&str,
+	Path: &str,
 
-	Query:&str,
+	Query: &str,
 
-	Fragment:&str,
+	Fragment: &str,
 ) -> String {
-
 	let mut Out = format!("{Scheme}://{Authority}{Path}");
 
 	if !Query.is_empty() {

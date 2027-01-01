@@ -11,4 +11,4 @@
 
 /// Fold text into one canonical line: tabs, newlines and carriage returns
 /// become spaces.
-pub fn Fn(Value:&str) -> String { Evidential::Field::Clean::Fn(Value) }
+pub fn Fn(Value: &str) -> String { Evidential::Field::Clean::Fn(Value) }

@@ -2,34 +2,22 @@
 
 #[test]
 fn Fn() {
-
 	let Text = Render_Cells(
 		"Probe",
-
 		"Cells",
-
 		"r1",
-
 		&["JSON", "Text", "Empty", "Score"],
-
 		&[
 			vec![
 				Cell::New(String::from("[\"a b\"]"), true),
-
 				Cell::New(String::from("two words"), false),
-
 				Cell::New(String::new(), false),
-
 				Cell::New(String::from("7"), false),
 			],
-
 			vec![
 				Cell::New(String::from("{\"k\": 1}"), true),
-
 				Cell::New(String::from("identifier"), false),
-
 				Cell::New(String::from("   "), false),
-
 				Cell::New(String::from("-"), false),
 			],
 		],
@@ -41,7 +29,6 @@ fn Fn() {
 
 	assert!(
 		Body.contains("`{\"k\": 1}`"),
-
 		"JSON object is inline code: {Body}"
 	);
 
@@ -53,7 +40,7 @@ fn Fn() {
 
 	assert!(Body.contains("| - "), "empty cells become dash: {Body}");
 
-	let Lines:Vec<&str> = Body.lines().collect();
+	let Lines: Vec<&str> = Body.lines().collect();
 
 	assert!(Lines.len() >= 4, "header, rule and two rows: {Body}");
 
@@ -61,15 +48,12 @@ fn Fn() {
 
 	assert!(
 		!JSON_Rule.contains(':'),
-
 		"JSON column stays plain-aligned: {JSON_Rule}"
 	);
 
 	assert!(
 		Lines[1].trim_end().ends_with("----: |"),
-
 		"Score column is right-aligned: {}",
-
 		Lines[1]
 	);
 }
@@ -89,7 +73,6 @@ use Projective::{
 		Table::Fn as Table,
 	},
 };
-
 use Tabular::Record::Descriptor::{
 	Key_Mode::DescriptorKey_Mode as Key_Mode,
 	RecordDescriptor as Descriptor,

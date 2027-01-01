@@ -1,15 +1,14 @@
 //! # LibraryStore::Flow::Rail::Rail_Of
 
-pub(super) fn Fn(ID:&str, State:&str, Seq:u64) -> Type {
-
+pub(super) fn Fn(ID: &str, State: &str, Seq: u64) -> Type {
 	Type {
-		Digest:Operational::Seal::Digest::Fn(&[ID, State]),
+		Digest: Operational::Seal::Digest::Fn(&[ID, State]),
 
-		ID:ID.to_string(),
+		ID: ID.to_string(),
 
 		Seq,
 
-		State:State.to_string(),
+		State: State.to_string(),
 	}
 }
 

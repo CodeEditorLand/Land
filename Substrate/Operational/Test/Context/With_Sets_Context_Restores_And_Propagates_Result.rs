@@ -12,7 +12,6 @@
 
 #[test]
 fn Fn() {
-
 	let Outer = Named("outer", 7);
 
 	assert_eq!(Current(), Anonymous());
@@ -26,7 +25,6 @@ fn Fn() {
 			Ok("value")
 		})
 		.expect("work succeeds"),
-
 		"value"
 	);
 
@@ -36,7 +34,6 @@ fn Fn() {
 		With(Outer.clone(), || -> Result<&str, String> {
 			Err(String::from("no"))
 		}),
-
 		Err(String::from("no"))
 	);
 

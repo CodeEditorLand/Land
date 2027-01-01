@@ -10,4 +10,4 @@
 //! - A single byte constant.
 
 /// The double quote byte, spelled numerically so no bare quote is written.
-pub(in crate::Markdown::Table::Format) const Const:u8 = 0x22;
+pub(in crate::Markdown::Table::Format) const Const: u8 = 0x22;

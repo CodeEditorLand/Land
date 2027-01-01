@@ -2,9 +2,13 @@
 
 #[test]
 fn Fn() {
-
-	let M =
-		Material::New::Fn("Seal", Division::Notation, "Seal", "token", "digest");
+	let M = Material::New::Fn(
+		"Seal",
+		Division::Notation,
+		"Seal",
+		"token",
+		"digest",
+	);
 
 	Material::Check::Fn(&M).expect("valid material");
 
@@ -14,11 +18,15 @@ fn Fn() {
 
 	assert_eq!(Material::Parse::Fn(&Material::Text::Fn(&M)), Some(M.clone()));
 
-	assert_eq!(Material::Digest::Fn(&M), Seal::Digest_Of::Fn(&Material::Text::Fn(&M)));
+	assert_eq!(
+		Material::Digest::Fn(&M),
+		Seal::Digest_Of::Fn(&Material::Text::Fn(&M))
+	);
 
 	assert_eq!(
-		Material::Digest::Fn(&Material::Parse::Fn(&Material::Text::Fn(&M)).unwrap()),
-
+		Material::Digest::Fn(
+			&Material::Parse::Fn(&Material::Text::Fn(&M)).unwrap()
+		),
 		Material::Digest::Fn(&M)
 	);
 }

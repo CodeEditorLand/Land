@@ -53,41 +53,41 @@ pub enum Comment {
 pub struct Generator {
 	/// Producer named in the generated-file banner and certificate
 	/// `Generator`.
-	pub ID:String,
+	pub ID: String,
 
 	/// Semantic generator version; empty emits an unversioned banner.
-	pub Version:String,
+	pub Version: String,
 
 	/// Derivation domain id recorded in the certificate.
-	pub Domain:String,
+	pub Domain: String,
 
 	/// Output schema or certificate tag; defaults to `Land.Certificate/1`.
-	pub Schema:String,
+	pub Schema: String,
 
 	/// Exact regeneration command recorded in the certificate and Markdown
 	/// preamble.
-	pub Regen:String,
+	pub Regen: String,
 
 	/// Commit policy (`CheckedIn`, `BuildOnly`, `Mixed`, `DirectiveOnly`).
-	pub Policy:String,
+	pub Policy: String,
 }
 
 impl Generator {
 	/// Build one generator identity with the canonical certificate schema and
 	/// `CheckedIn` commit policy.
-	pub fn New(ID:&str, Version:&str, Domain:&str, Regen:&str) -> Self {
+	pub fn New(ID: &str, Version: &str, Domain: &str, Regen: &str) -> Self {
 		Generator {
-			ID:ID.to_string(),
-			Version:Version.to_string(),
-			Domain:Domain.to_string(),
-			Schema:crate::Certificate::Schema.to_string(),
-			Regen:Regen.to_string(),
-			Policy:String::from("CheckedIn"),
+			ID: ID.to_string(),
+			Version: Version.to_string(),
+			Domain: Domain.to_string(),
+			Schema: crate::Certificate::Schema.to_string(),
+			Regen: Regen.to_string(),
+			Policy: String::from("CheckedIn"),
 		}
 	}
 
 	/// Override the commit policy.
-	pub fn With_Policy(mut self, Policy:&str) -> Self {
+	pub fn With_Policy(mut self, Policy: &str) -> Self {
 		self.Policy = Policy.to_string();
 
 		self
@@ -95,7 +95,7 @@ impl Generator {
 
 	/// The canonical generated-file banner for code (`Markdown == false`) or
 	/// Markdown (`Markdown == true`).
-	pub fn Banner(&self, Markdown:bool) -> String {
+	pub fn Banner(&self, Markdown: bool) -> String {
 		self.Banner_Of(match Markdown {
 			true => Comment::Markdown,
 
@@ -104,7 +104,7 @@ impl Generator {
 	}
 
 	/// The comment syntax selected by the output path extension.
-	pub fn Comment_At(At:&Path) -> Comment {
+	pub fn Comment_At(At: &Path) -> Comment {
 		match At.extension().and_then(|Each| Each.to_str()) {
 			Some("md" | "markdown" | "html" | "htm") => Comment::Markdown,
 
@@ -117,7 +117,7 @@ impl Generator {
 	}
 
 	/// The canonical generated-file banner in the given comment syntax.
-	pub fn Banner_Of(&self, Comment:Comment) -> String {
+	pub fn Banner_Of(&self, Comment: Comment) -> String {
 		if self.Version.is_empty() {
 			match Comment {
 				Comment::Markdown => super::Markdown::Fn(&self.ID),
@@ -144,7 +144,7 @@ impl Generator {
 	}
 
 	/// The canonical generated-file banner for the output at `At`.
-	pub fn Banner_At(&self, At:&Path) -> String {
+	pub fn Banner_At(&self, At: &Path) -> String {
 		self.Banner_Of(Self::Comment_At(At))
 	}
 
@@ -172,8 +172,8 @@ impl Generator {
 	/// line.
 	pub fn Code_Preamble(
 		&self,
-		Digest:Option<&str>,
-		Notes:&[String],
+		Digest: Option<&str>,
+		Notes: &[String],
 	) -> String {
 		let mut Out = self.Banner_Of(Comment::Line);
 
@@ -201,11 +201,11 @@ impl Generator {
 
 /// Build the canonical certificate envelope for one generator input.
 pub fn Draft(
-	Generator:&Generator,
+	Generator: &Generator,
 
-	Input:&Key,
+	Input: &Key,
 
-	Dependencies:&[Dependency],
+	Dependencies: &[Dependency],
 ) -> Certificate {
 	let mut Dependencies = Dependencies.to_vec();
 
@@ -216,43 +216,43 @@ pub fn Draft(
 	let Fold_Key_Value = Fold_Key(Input, &Dependencies);
 
 	Certificate {
-		Schema:Generator.Schema.clone(),
+		Schema: Generator.Schema.clone(),
 
-		Machine:MachineVersion.to_string(),
+		Machine: MachineVersion.to_string(),
 
-		Domain:Generator.Domain.clone(),
+		Domain: Generator.Domain.clone(),
 
-		Generator:Generator.ID.clone(),
+		Generator: Generator.ID.clone(),
 
-		Version:Generator.Version.clone(),
+		Version: Generator.Version.clone(),
 
-		Input:Input.clone(),
+		Input: Input.clone(),
 
-		Key:Fold_Key_Value,
+		Key: Fold_Key_Value,
 
 		Dependencies,
 
-		Stages:Vec::<Stage>::new(),
+		Stages: Vec::<Stage>::new(),
 
-		Inputs:Vec::<DigestRow>::new(),
+		Inputs: Vec::<DigestRow>::new(),
 
-		Outputs:Vec::<DigestRow>::new(),
+		Outputs: Vec::<DigestRow>::new(),
 
-		Findings:Vec::<Finding>::new(),
+		Findings: Vec::<Finding>::new(),
 
-		Invariants:Vec::<Invariant>::new(),
+		Invariants: Vec::<Invariant>::new(),
 
-		Regen:Generator.Regen.clone(),
+		Regen: Generator.Regen.clone(),
 
-		Policy:Generator.Policy.clone(),
+		Policy: Generator.Policy.clone(),
 
-		Metadata:BBTreeMap::new(),
+		Metadata: BBTreeMap::new(),
 	}
 }
 
 /// Stamp the generator identity and provenance fields onto an engine
 /// certificate.
-pub fn Attach(Generator:&Generator, Certificate:&mut Certificate) {
+pub fn Attach(Generator: &Generator, Certificate: &mut Certificate) {
 	Certificate.Schema = Generator.Schema.clone();
 
 	Certificate.Domain = Generator.Domain.clone();
@@ -271,7 +271,7 @@ pub fn Attach(Generator:&Generator, Certificate:&mut Certificate) {
 /// # Errors
 ///
 /// Returns a message when the certificate cannot be serialized.
-pub fn JSON(Certificate:&Certificate) -> Result<String, String> {
+pub fn JSON(Certificate: &Certificate) -> Result<String, String> {
 	Canonical_JSON(Certificate)
 }
 
@@ -314,7 +314,11 @@ mod Test {
 
 		assert_eq!(Certificate.Key, Fold_Key(&Input, &[]));
 
-		assert!(crate::Certificate::Verify(&Certificate).is_empty(), "{:?}", crate::Certificate::Verify(&Certificate));
+		assert!(
+			crate::Certificate::Verify(&Certificate).is_empty(),
+			"{:?}",
+			crate::Certificate::Verify(&Certificate)
+		);
 
 		let Text = JSON(&Certificate).expect("certificate json");
 
@@ -350,7 +354,6 @@ mod Test {
 		assert_eq!(Certificate.Regen, "Maintain Test");
 	}
 }
-
 
 use std::path::Path;
 

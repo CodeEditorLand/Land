@@ -13,11 +13,10 @@
 /// Substitute `{Field}` placeholders from one record value; a missing or null
 /// field is `-`. A substituted JSON array or object makes the cell code.
 pub(in crate::Render) fn Fn(
-	Template:&str,
+	Template: &str,
 
-	Row:&serde_json::Value,
+	Row: &serde_json::Value,
 ) -> super::super::Cell::Struct {
-
 	let mut Out = Hosted::Text::Builder::TextBuilderRow::New();
 
 	let mut Code = false;
@@ -39,7 +38,6 @@ pub(in crate::Render) fn Fn(
 
 		if matches!(
 			Row.get(Field),
-
 			Some(serde_json::Value::Array(_))
 				| Some(serde_json::Value::Object(_))
 		) {

@@ -1,44 +1,41 @@
 //! # Tabular::Test::Descriptor::Support::Fixture
 
 pub fn Fn() -> Descriptor {
-
 	let Type = Tabular::Record::Descriptor::Ontology::Build(
 		Tabular::Record::Descriptor::Ontology::Inputs {
-			Name:"Error",
+			Name: "Error",
 
-			Schema:"Land.Knowledge.Error/dev",
+			Schema: "Land.Knowledge.Error/dev",
 
-			Table:"Error",
+			Table: "Error",
 
-			Subject:"Substrate/Store::Foundation::Error",
+			Subject: "Substrate/Store::Foundation::Error",
 
-			Shard:"Foundation",
+			Shard: "Foundation",
 
-			Reads:&["Error"],
+			Reads: &["Error"],
 
-			Message:"every error names its boundary and code",
+			Message: "every error names its boundary and code",
 
-			Title:"Errors",
+			Title: "Errors",
 
-			Projection:Some("errors"),
+			Projection: Some("errors"),
 
-			Visibility:"Public",
+			Visibility: "Public",
 
-			Event:false,
+			Event: false,
 
-			Field:&["ID", "Code"],
+			Field: &["ID", "Code"],
 
-			Check:"Error_Consistent",
+			Check: "Error_Consistent",
 
-			Key_Mode:"Summary",
+			Key_Mode: "Summary",
 		},
 	);
 
 	Descriptor::New(
 		Type,
-
 		Tabular::Storage::Table::Structure::Fault::Error::Const,
-
 		Tabular::Record::Descriptor::Hooks {
 			Count,
 
@@ -56,7 +53,6 @@ pub fn Fn() -> Descriptor {
 use std::path::Path;
 
 use redb::TableHandle;
-
 use Tabular::Record::Descriptor::RecordDescriptor as Descriptor;
 
 use crate::Support::{

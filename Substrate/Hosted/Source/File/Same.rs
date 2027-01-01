@@ -24,8 +24,7 @@
 //!   valid UTF-8; invalid UTF-8 refuses with the `read_to_string` error text.
 
 /// Whether `Path` currently holds exactly `Bytes`, compared in bounded chunks.
-pub fn Fn(Path:&Path, Bytes:&[u8]) -> bool {
-
+pub fn Fn(Path: &Path, Bytes: &[u8]) -> bool {
 	let Ok(mut File) = std::fs::File::open(Path) else {
 		return false;
 	};
@@ -42,7 +41,6 @@ pub fn Fn(Path:&Path, Bytes:&[u8]) -> bool {
 
 			Ok(Read) => {
 				if Offset + Read > Bytes.len()
-
 					|| &Bytes[Offset..Offset + Read] != &Buffer[..Read]
 				{
 					return false;
@@ -62,8 +60,7 @@ pub fn Fn(Path:&Path, Bytes:&[u8]) -> bool {
 /// chunks; a missing path returns the open `NotFound` error, another read
 /// error or invalid UTF-8 returns its error, and differing valid text answers
 /// `Ok(false)`.
-pub fn Text(Path:&Path, Text:&str) -> std::io::Result<bool> {
-
+pub fn Text(Path: &Path, Text: &str) -> std::io::Result<bool> {
 	let (Digest, Length) = crate::Digest::Stream::Read_Text(Path)?;
 
 	Ok(Length == Text.len() as u64
@@ -72,11 +69,9 @@ pub fn Text(Path:&Path, Text:&str) -> std::io::Result<bool> {
 
 /// Whether two files hold identical bytes, compared in bounded chunks; a
 /// missing or unreadable side answers `false`.
-pub fn Files(Left:&Path, Right:&Path) -> bool {
-
+pub fn Files(Left: &Path, Right: &Path) -> bool {
 	let (Ok(mut Left_File), Ok(mut Right_File)) =
 		(std::fs::File::open(Left), std::fs::File::open(Right))
-
 	else {
 		return false;
 	};
@@ -112,8 +107,7 @@ pub fn Files(Left:&Path, Right:&Path) -> bool {
 
 /// Fill `Buffer` from `File` up to its length or EOF, retrying interrupted
 /// reads.
-fn Fill(File:&mut std::fs::File, Buffer:&mut [u8]) -> std::io::Result<usize> {
-
+fn Fill(File: &mut std::fs::File, Buffer: &mut [u8]) -> std::io::Result<usize> {
 	let mut Offset = 0usize;
 
 	while Offset < Buffer.len() {

@@ -10,32 +10,30 @@
 /// Typed body of one generated declaration patch Container row.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Body {
-
 	/// The declaration the value replaces or introduces.
-	pub Name:String,
+	pub Name: String,
 
 	/// The generated value (Term syntax; interpreted by the machine).
-	pub Value:Value,
+	pub Value: Value,
 
 	/// The declaration class.
-	pub Kind:Kind,
+	pub Kind: Kind,
 
 	/// Whether the declaration carries `export `.
-	pub Export:bool,
+	pub Export: bool,
 
 	/// The raw comment text emitted before the declaration.
-	pub Doc:Option<String>,
+	pub Doc: Option<String>,
 
 	/// The type annotation, declare type or alias right-hand side.
-	pub Type:Option<String>,
+	pub Type: Option<String>,
 
 	/// The raw interface member text, joined with blank lines.
-	pub Members:Vec<String>,
+	pub Members: Vec<String>,
 }
 
 /// Validates one generated declaration patch row body.
-pub fn Validate_Patch(Body:&Body) -> Result<(), String> {
-
+pub fn Validate_Patch(Body: &Body) -> Result<(), String> {
 	if Body.Name.trim().is_empty() {
 		return Err(String::from("TypeScript patch: name must be stated"));
 	}
@@ -43,15 +41,20 @@ pub fn Validate_Patch(Body:&Body) -> Result<(), String> {
 	Ok(())
 }
 
-::Carrier::Define_Container_Kind!(PatchKind, "TypeScriptDeclarePatch", Body, Validate_Patch);
+::Carrier::Define_Container_Kind!(
+	PatchKind,
+	"TypeScriptDeclarePatch",
+	Body,
+	Validate_Patch
+);
 
 /// Canonical generated declaration patch Container row alias.
 pub type DeclarePatch = ::Carrier::Container<PatchKind>;
 
 /// Builds one generated declaration patch row with its canonical identity.
-pub fn New(Body:Body) -> DeclarePatch {
-
-	let ID = format!("TypeScriptDeclarePatch:{}:{}", Body.Kind.Text(), Body.Name);
+pub fn New(Body: Body) -> DeclarePatch {
+	let ID =
+		format!("TypeScriptDeclarePatch:{}:{}", Body.Kind.Text(), Body.Name);
 
 	PatchKind::Row_Of(ID, Body)
 }

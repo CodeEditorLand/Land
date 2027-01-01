@@ -27,11 +27,9 @@ use tokio::task::Id;
 impl<T> super::Supervisor<T>
 where
 	T: Send + 'static,
-
 {
-
 	/// Abort every child and wait up to `timeout` for all of them to finish.
-	pub async fn shutdown(&mut self, timeout:Duration) -> bool {
+	pub async fn shutdown(&mut self, timeout: Duration) -> bool {
 		self.tasks.abort_all();
 
 		if timeout.is_zero() && !self.tasks.is_empty() {
@@ -54,7 +52,6 @@ where
 				Some(at) => {
 					match tokio::time::timeout_at(
 						at,
-
 						self.tasks.join_next_with_id(),
 					)
 					.await
@@ -87,7 +84,7 @@ where
 	}
 
 	/// Drop bookkeeping for one joined task without reporting or restarting.
-	pub(super) fn forget_task(&mut self, task_id:Id) {
+	pub(super) fn forget_task(&mut self, task_id: Id) {
 		let _ = self.untrack(&task_id);
 	}
 }

@@ -4,18 +4,18 @@
 //!
 //! - A derived row is a Container row: `Kind` is the Container subject, `Key`
 //!   the canonical `NoticeID`, `Values` the typed Body slots, and `Provenance`/
-//!   `Source_Digest` the Origin; `Derived::Kind::DerivedKindEnum` is the closed set of
-//!   derived Container subjects and `Derived::Row::Origin` projects
+//!   `Source_Digest` the Origin; `Derived::Kind::DerivedKindEnum` is the closed
+//!   set of derived Container subjects and `Derived::Row::Origin` projects
 //!   `Carrier::OriginFields`.
 //! - `Publish::Fn` MUST replace each derived kind's table in one redb write
 //!   transaction and seal `Metadata/derived/<Kind>` with the kind's schema
 //!   (`Land.Derived.<Kind>/<Version>` rendered from `Schema::All`), scope
-//!   `global`, provenance, row count and the
-//!   canonical row digest (`Hosted::Digest::Rows`, shared with family tables);
-//!   `Publish` applies the shared `Foundation::Family::Row_Diff` changed-key
-//!   pass so unchanged rows and unchanged kinds stay untouched.
-//! - Rows MUST be the typed `Row::DerivedRowType` encoded by `Codec::Encode` as versioned
-//!   compact binary (`LDK1`), never JSON blobs.
+//!   `global`, provenance, row count and the canonical row digest
+//!   (`Hosted::Digest::Rows`, shared with family tables); `Publish` applies the
+//!   shared `Foundation::Family::Row_Diff` changed-key pass so unchanged rows
+//!   and unchanged kinds stay untouched.
+//! - Rows MUST be the typed `Row::DerivedRowType` encoded by `Codec::Encode` as
+//!   versioned compact binary (`LDK1`), never JSON blobs.
 //! - `Schema::All::Fn` MUST declare every kind's closed column set and schema
 //!   version; `Publish`/`Replace` MUST validate every row against its kind's
 //!   declaration, and `Kind::Schema` MUST render the metadata tag from that

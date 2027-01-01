@@ -2,15 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&Struct) -> Digest::IdentityDigest`: the build key of one record under the
-//!   `Declared` profile, delegating to `Under::Fn`.
-//! - `Under::Fn(Profile, &Struct) -> Digest::IdentityDigest`: the build key under a
-//!   stated profile, sealing the whole record under the `Build` question.
+//! - `Fn(&Struct) -> Digest::IdentityDigest`: the build key of one record under
+//!   the `Declared` profile, delegating to `Under::Fn`.
+//! - `Under::Fn(Profile, &Struct) -> Digest::IdentityDigest`: the build key
+//!   under a stated profile, sealing the whole record under the `Build`
+//!   question.
 //! - `MUST` derive the namespace from `Domain::Name::Fn` with the `Build`
 //!   question, the record's schema and the profile (mechanism: fixed call).
 //! - Refuses a short digest, a digest of a digest, a per-domain recomputation
-//!   and a naming input (mechanism: `Digest::IdentityDigest` return; input is only the
-//!   record).
+//!   and a naming input (mechanism: `Digest::IdentityDigest` return; input is
+//!   only the record).
 //!
 //! ## Limits
 //!
@@ -31,9 +32,10 @@ pub mod Under {
 	//!
 	//! ## Contract
 	//!
-	//! - `Fn(Profile:Profile::IdentityProfile, Identity:&super::super::Struct) ->
-	//!   Digest::IdentityDigest`: seal the whole record under the stated profile, with
-	//!   the domain namespace derived from the record's schema and profile.
+	//! - `Fn(Profile:Profile::IdentityProfile, Identity:&super::super::Struct)
+	//!   -> Digest::IdentityDigest`: seal the whole record under the stated
+	//!   profile, with the domain namespace derived from the record's schema
+	//!   and profile.
 	//! - `MUST` derive the namespace from `Domain::Name::Fn(Build, &Schema,
 	//!   Profile)` (mechanism: fixed call).
 	//! - Refuses a profile without a schema, a domain of its own and a
@@ -60,9 +62,7 @@ pub mod Under {
 	) -> Digest::IdentityDigest {
 		let Name = Domain::Name::Fn(
 			Domain::Question::DomainQuestion::Build,
-
 			&Identity.Schema,
-
 			Profile,
 		);
 
@@ -74,7 +74,6 @@ pub mod Under {
 
 /// The full build key of one record, under the `Declared` profile.
 pub fn Fn(Identity: &super::IdentityIdentity) -> Digest::IdentityDigest {
-
 	Under::Fn(Profile::IdentityProfile::Declared, Identity)
 }
 

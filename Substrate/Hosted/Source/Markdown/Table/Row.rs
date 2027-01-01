@@ -13,9 +13,8 @@
 //! - Does not escape cell text.
 
 /// Renders one pipe-table row with every cell padded to its width.
-pub fn Fn(Cells:&[String], Widths:&[usize]) -> String {
-
-	let mut Parts:Vec<String> = vec![String::from("|")];
+pub fn Fn(Cells: &[String], Widths: &[usize]) -> String {
+	let mut Parts: Vec<String> = vec![String::from("|")];
 
 	for (Index, Cell) in Cells.iter().enumerate() {
 		let Width = Widths.get(Index).copied().unwrap_or(0);

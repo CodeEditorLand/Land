@@ -4,16 +4,15 @@
 /// type becomes a column, its type and default parsed from the signature.
 /// Only types whose `Name` is a family table are derived (the typed rows the
 /// store actually holds), so the column set stays bounded to real tables.
-pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-
-	let Families:Vec<String> = crate::Foundation::Family::All::Fn()
+pub fn Fn(Store: &std::path::Path) -> Result<Vec<Type>, String> {
+	let Families: Vec<String> = crate::Foundation::Family::All::Fn()
 		.iter()
 		.map(|Each| Each.Name())
 		.collect();
 
-	let mut Out:Vec<Type> = Vec::new();
+	let mut Out: Vec<Type> = Vec::new();
 
-	let mut Seen:bbtree::unsync::BBTreeSet<(String, String)> =
+	let mut Seen: bbtree::unsync::BBTreeSet<(String, String)> =
 		bbtree::unsync::BBTreeSet::new();
 
 	for Schema in crate::Contract::Schema::Read(Store)? {
@@ -25,7 +24,7 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 			continue;
 		}
 
-		let mut Position:u32 = 0;
+		let mut Position: u32 = 0;
 
 		for Member in &Schema.Members {
 			if Member.Kind != "property" {
@@ -50,7 +49,6 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 				Some((Type_Part, Default_Part)) => {
 					(
 						Type_Part.trim().trim_end_matches([';', ',']).trim(),
-
 						Default_Part.trim().trim_end_matches([';', ',']).trim(),
 					)
 				},
@@ -67,14 +65,14 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 			}
 
 			Out.push(Type {
-				AutoInc:false,
-				Default:Default_Text.to_string(),
-				Name:Name.to_string(),
+				AutoInc: false,
+				Default: Default_Text.to_string(),
+				Name: Name.to_string(),
 				Position,
-				Primary:false,
-				Table:Schema.Name.clone(),
-				Type:Type_Text.to_string(),
-				Unique:false,
+				Primary: false,
+				Table: Schema.Name.clone(),
+				Type: Type_Text.to_string(),
+				Unique: false,
 			});
 
 			Position += 1;

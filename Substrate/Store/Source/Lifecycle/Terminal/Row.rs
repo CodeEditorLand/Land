@@ -1,33 +1,32 @@
 //! # LibraryStore::Lifecycle::Terminal::Row
 
 pub(super) fn Fn(
-	ID:&str,
+	ID: &str,
 
-	Owner:&str,
+	Owner: &str,
 
-	Kind:&str,
+	Kind: &str,
 
-	Trigger:&str,
+	Trigger: &str,
 
-	Code:&str,
+	Code: &str,
 
-	Cleanup:&[&str],
+	Cleanup: &[&str],
 ) -> Type {
-
 	Type {
-		Cleanup:Cleanup.iter().map(|Each| Each.to_string()).collect(),
+		Cleanup: Cleanup.iter().map(|Each| Each.to_string()).collect(),
 
-		Code:String::from(Code),
+		Code: String::from(Code),
 
-		Gate:String::from("cargo test -p Build"),
+		Gate: String::from("cargo test -p Build"),
 
-		ID:String::from(ID),
+		ID: String::from(ID),
 
-		Kind:String::from(Kind),
+		Kind: String::from(Kind),
 
-		Owner:String::from(Owner),
+		Owner: String::from(Owner),
 
-		Trigger:String::from(Trigger),
+		Trigger: String::from(Trigger),
 	}
 }
 

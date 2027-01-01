@@ -2,14 +2,17 @@
 
 #[test]
 fn Fn() {
-
 	assert!(
-		Cue::Check::Fn(&Cue::New::Fn("", Machine::ActivationMachine::Build)).is_err()
+		Cue::Check::Fn(&Cue::New::Fn("", Machine::ActivationMachine::Build))
+			.is_err()
 	);
 
 	assert!(
-		Cue::Check::Fn(&Cue::New::Fn("build.cell", Machine::ActivationMachine::Build))
-			.is_ok()
+		Cue::Check::Fn(&Cue::New::Fn(
+			"build.cell",
+			Machine::ActivationMachine::Build
+		))
+		.is_ok()
 	);
 
 	assert!(Guard::Check::Fn(&Guard::New::Fn("", true)).is_err());

@@ -22,19 +22,18 @@
 //! - No validation of the surrounding URI or scheme.
 
 /// Encodes one URI component like VS Code's `encodeURIComponentFast`.
-pub fn Fn(Text:&str) -> String { Fn_With(Text, false, false, false) }
+pub fn Fn(Text: &str) -> String { Fn_With(Text, false, false, false) }
 
 /// Encodes one URI component with path, authority and minimal-encoding options.
 pub fn Fn_With(
-	Text:&str,
+	Text: &str,
 
-	IsPath:bool,
+	IsPath: bool,
 
-	IsAuthority:bool,
+	IsAuthority: bool,
 
-	SkipEncoding:bool,
+	SkipEncoding: bool,
 ) -> String {
-
 	if SkipEncoding {
 		return Minimal::Fn(Text);
 	}
@@ -51,11 +50,8 @@ pub fn Fn_With(
 
 	for Character in Text.chars() {
 		let Unreserved = Character.is_ascii_alphanumeric()
-
 			|| matches!(Character, '-' | '.' | '_' | '~')
-
 			|| (IsPath && Character == '/')
-
 			|| (IsAuthority && matches!(Character, '[' | ']' | ':'));
 
 		if Unreserved {
@@ -85,8 +81,7 @@ pub fn Fn_With(
 }
 
 /// RFC 3986 reserved-character escape table (`encodeTable`).
-fn Reserved(Character:char) -> Option<&'static str> {
-
+fn Reserved(Character: char) -> Option<&'static str> {
 	match Character {
 		':' => Some("%3A"),
 
@@ -131,9 +126,8 @@ fn Reserved(Character:char) -> Option<&'static str> {
 }
 
 /// Upper-case hex digit for one nibble.
-fn Hex(Nibble:u8) -> char {
-
-	const DIGITS:&[u8; 16] = b"0123456789ABCDEF";
+fn Hex(Nibble: u8) -> char {
+	const DIGITS: &[u8; 16] = b"0123456789ABCDEF";
 
 	DIGITS[(Nibble & 0x0F) as usize] as char
 }

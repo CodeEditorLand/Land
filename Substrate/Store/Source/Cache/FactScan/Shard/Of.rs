@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Relative(Relative:&str) -> Enum`: normalises `\\` to `/`, then:
-//!   a leading `extensions` segment is `Extensions`; the segment immediately
-//!   after a `vs` segment selects `Base`, `Editor`, `Platform`, `Workbench`,
-//!   `Server` or `Code`; every other path is `Other`.
+//! - `Relative(Relative:&str) -> Enum`: normalises `\\` to `/`, then: a leading
+//!   `extensions` segment is `Extensions`; the segment immediately after a `vs`
+//!   segment selects `Base`, `Editor`, `Platform`, `Workbench`, `Server` or
+//!   `Code`; every other path is `Other`.
 //! - An empty path (the index manifest), `vs/product/...` fixtures and unknown
 //!   subtrees MUST map to `Other`.
 //!
@@ -15,11 +15,10 @@
 //!   inspects the filesystem.
 
 /// The source-group shard of one walk-relative record path.
-pub fn Relative(Relative:&str) -> FactScanShard {
-
+pub fn Relative(Relative: &str) -> FactScanShard {
 	let Normalized = Relative.replace('\\', "/");
 
-	let Segments:Vec<&str> = Normalized
+	let Segments: Vec<&str> = Normalized
 		.split('/')
 		.filter(|Each| !Each.is_empty() && *Each != ".")
 		.collect();

@@ -13,7 +13,7 @@
 //!   `Registry` tables and read by the Exchange `Generation` catalog.
 
 /// One typed generation registry row.
-pub const Const:TableDefinition<'static, &'static str, &'static [u8]> =
+pub const Const: TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("DerivedGenerationRegistry");
 
 use redb::TableDefinition;

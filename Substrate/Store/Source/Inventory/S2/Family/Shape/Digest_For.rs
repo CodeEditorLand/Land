@@ -2,23 +2,15 @@
 
 /// SHA-256 over the shape's identity, kind, region, path, arity, emit digest
 /// and status.
-pub fn Fn(Each:&Type) -> String {
-
+pub fn Fn(Each: &Type) -> String {
 	Operational::Seal::Digest::Fn(&[
 		&Each.ID,
-
 		&Each.Name,
-
 		&Each.Kind,
-
 		&Each.Region,
-
 		&Each.Path,
-
 		&Each.Arity.to_string(),
-
 		&Each.Emit_Digest,
-
 		&Each.Status,
 	])
 }

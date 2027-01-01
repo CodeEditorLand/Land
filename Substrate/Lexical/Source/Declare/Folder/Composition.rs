@@ -12,8 +12,7 @@
 //! - Reference table only.
 
 /// The composition text of a shape's body for the reference table.
-pub fn Fn(Body:&Body) -> String {
-
+pub fn Fn(Body: &Body) -> String {
 	match Body {
 		Body::Template(_) => String::from("template"),
 
@@ -21,7 +20,7 @@ pub fn Fn(Body:&Body) -> String {
 			Step_List
 				.iter()
 				.map(|Step| {
-					let Argument:Vec<String> = Step
+					let Argument: Vec<String> = Step
 						.Argument
 						.iter()
 						.map(|Each| Render::Text::Fn(Each))

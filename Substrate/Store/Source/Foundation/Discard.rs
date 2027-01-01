@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Reason::DiscardReasonRow` MUST name why a handler intentionally answers `null`;
-//!   `Ack::Fn(Reason)` / `Ack_With::Fn::<E>(Reason)` is the only intentional
-//!   null acknowledgement.
+//! - `Reason::DiscardReasonRow` MUST name why a handler intentionally answers
+//!   `null`; `Ack::Fn(Reason)` / `Ack_With::Fn::<E>(Reason)` is the only
+//!   intentional null acknowledgement.
 //! - `Unhandled::Fn(Command)` MUST return an error for a channel method no
 //!   handler serves; it MUST NOT answer `null`.
 //! - `Routed::Fn(Outcome, Command)` MUST pass a handler result through and turn
@@ -61,5 +61,4 @@ pub mod Acks;
 pub mod Scanning;
 
 pub use Acks::*;
-
 pub use Scanning::*;

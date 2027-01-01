@@ -23,29 +23,27 @@
 use bbtree::unsync::BBTreeMap;
 
 /// A bounded least-recently-used memo.
-pub struct CacheBounded<Key:Ord, Value> {
+pub struct CacheBounded<Key: Ord, Value> {
+	Capacity: usize,
 
-	Capacity:usize,
+	Entries: BBTreeMap<Key, (u64, Value)>,
 
-	Entries:BBTreeMap<Key, (u64, Value)>,
+	Order: BBTreeMap<u64, Key>,
 
-	Order:BBTreeMap<u64, Key>,
-
-	Tick:u64,
+	Tick: u64,
 }
 
-impl<Key:Ord + Clone, Value:Clone> CacheBounded<Key, Value> {
-
+impl<Key: Ord + Clone, Value: Clone> CacheBounded<Key, Value> {
 	/// Create an empty memo bounded to `Capacity` entries (at least one).
-	pub fn New(Capacity:usize) -> Self {
+	pub fn New(Capacity: usize) -> Self {
 		CacheBounded {
-			Capacity:Capacity.max(1),
+			Capacity: Capacity.max(1),
 
-			Entries:BBTreeMap::new(),
+			Entries: BBTreeMap::new(),
 
-			Order:BBTreeMap::new(),
+			Order: BBTreeMap::new(),
 
-			Tick:0,
+			Tick: 0,
 		}
 	}
 
@@ -67,7 +65,7 @@ impl<Key:Ord + Clone, Value:Clone> CacheBounded<Key, Value> {
 
 	/// Return a clone of the cached value and mark its entry most recently
 	/// used.
-	pub fn Get(&mut self, Key:&Key) -> Option<Value> {
+	pub fn Get(&mut self, Key: &Key) -> Option<Value> {
 		let (Old, Value) = self.Entries.get(Key).cloned()?;
 
 		self.Order.remove(&Old);
@@ -82,7 +80,7 @@ impl<Key:Ord + Clone, Value:Clone> CacheBounded<Key, Value> {
 	}
 
 	/// Insert or replace one entry and mark it most recently used.
-	pub fn Put(&mut self, Key:Key, Value:Value) {
+	pub fn Put(&mut self, Key: Key, Value: Value) {
 		if let Some((Old, _)) = self.Entries.remove(&Key) {
 			self.Order.remove(&Old);
 		}
@@ -113,11 +111,11 @@ impl<Key:Ord + Clone, Value:Clone> CacheBounded<Key, Value> {
 mod Test {
 	use super::CacheBounded;
 
-	/// Access refreshes recency, eviction removes the least recently used entry,
-	/// and the map never exceeds its clamped capacity.
+	/// Access refreshes recency, eviction removes the least recently used
+	/// entry, and the map never exceeds its clamped capacity.
 	#[test]
 	fn Evict_Least_Recently_Used_And_Bound_Entries() {
-		let mut Memo:CacheBounded<String, u32> = CacheBounded::New(2);
+		let mut Memo: CacheBounded<String, u32> = CacheBounded::New(2);
 
 		Memo.Put(String::from("a"), 1);
 
@@ -142,7 +140,7 @@ mod Test {
 	/// removes every entry so later reads report absence.
 	#[test]
 	fn Replace_By_Key_Without_Evicting_And_Clear_To_Absence() {
-		let mut Memo:CacheBounded<String, u32> = CacheBounded::New(2);
+		let mut Memo: CacheBounded<String, u32> = CacheBounded::New(2);
 
 		Memo.Put(String::from("a"), 1);
 
@@ -166,7 +164,7 @@ mod Test {
 	/// Capacity clamps to at least one, so one entry is always retained.
 	#[test]
 	fn Clamp_Capacity_To_At_Least_One() {
-		let mut Memo:CacheBounded<String, u32> = CacheBounded::New(0);
+		let mut Memo: CacheBounded<String, u32> = CacheBounded::New(0);
 
 		assert_eq!(Memo.Capacity(), 1);
 
@@ -179,4 +177,3 @@ mod Test {
 		assert_eq!(Memo.Get(&String::from("b")), Some(2));
 	}
 }
-

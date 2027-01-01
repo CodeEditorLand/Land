@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `ActivationReason` MUST be why an activation happened (or did not): `Requested`,
-//!   `Cued`, `Allowed`, `Blocked`, `Excluded`, `Reused`.
+//! - `ActivationReason` MUST be why an activation happened (or did not):
+//!   `Requested`, `Cued`, `Allowed`, `Blocked`, `Excluded`, `Reused`.
 //!
 //! ## Limits
 //!
@@ -21,7 +21,6 @@ pub mod Parse;
 /// Why an activation happened (or did not).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ActivationReason {
-
 	/// A caller requested it.
 	Requested,
 

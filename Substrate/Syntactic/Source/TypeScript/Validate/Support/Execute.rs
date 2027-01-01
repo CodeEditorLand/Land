@@ -2,16 +2,15 @@
 
 /// Run the compiler once over `Arguments` and collect its report.
 pub(in crate::TypeScript::Validate) fn Fn(
-	Arguments:Vec<String>,
+	Arguments: Vec<String>,
 
-	CWD:String,
+	CWD: String,
 
-	FS:Arc<dyn FS>,
+	FS: Arc<dyn FS>,
 ) -> Report {
-
 	let _Guard = S!(Locked(COMPILER_LOCK));
 
-	let Sys:&'static Capture = Box::leak(Box::new(Capture::New(CWD, FS)));
+	let Sys: &'static Capture = Box::leak(Box::new(Capture::New(CWD, FS)));
 
 	// tsrs's worker-pool installs use Rayon's cross-pool wait: on a Maintain
 	// Rayon worker that wait lets the worker steal another Maintain job while
@@ -65,7 +64,6 @@ pub(in crate::TypeScript::Validate) fn Fn(
 
 	Report::From_Body(
 		String::from("TypeScriptValidateReport"),
-
 		crate::TypeScript::Validate::Report::Body {
 			Diagnostics,
 
@@ -88,16 +86,12 @@ use std::{
 };
 
 use tsrs_ast::Diagnostic as Compiler_Diagnostic;
-
 use tsrs_core::P;
-
 use tsrs_diagnostics::Category;
-
 use tsrs_execute::{
 	execute,
 	tsc::{ReadWriteCloser, System},
 };
-
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
 
 use crate::TypeScript::Validate::{

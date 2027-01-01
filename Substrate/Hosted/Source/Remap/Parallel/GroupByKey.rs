@@ -19,30 +19,23 @@
 
 /// Applies a collision policy with parallel projection and sorting.
 pub fn Fn<R, V, C>(
-	Entries:Vec<Entry<R::SourceKey, V>>,
+	Entries: Vec<Entry<R::SourceKey, V>>,
 
-	Plan:&R,
+	Plan: &R,
 
-	Policy:CollisionPolicy<C>,
+	Policy: CollisionPolicy<C>,
 
-	Pool:super::Pool<'_>,
+	Pool: super::Pool<'_>,
 ) -> Result<
 	BBTreeMap<R::DestinationKey, V>,
-
 	RemapError<R::SourceKey, R::DestinationKey>,
-
 >
 where
 	R: RemapDescriptor + Sync,
-
 	R::DestinationKey: Ord + Send,
-
 	R::SourceKey: Ord + Send,
-
 	V: Send,
-
 	C: Combine<Value = V> + Send + Sync, {
-
 	#[cfg(not(target_family = "wasm"))]
 	{
 		if matches!(&Policy, CollisionPolicy::LastWinsSequential) {
@@ -70,36 +63,26 @@ where
 
 #[cfg(not(target_family = "wasm"))]
 fn GroupByKey_Parallel<R, V, C>(
-	Entries:Vec<Entry<R::SourceKey, V>>,
+	Entries: Vec<Entry<R::SourceKey, V>>,
 
-	Plan:&R,
+	Plan: &R,
 
-	Policy:CollisionPolicy<C>,
+	Policy: CollisionPolicy<C>,
 ) -> Result<
 	BBTreeMap<R::DestinationKey, V>,
-
 	RemapError<R::SourceKey, R::DestinationKey>,
-
 >
 where
 	R: RemapDescriptor + Sync,
-
 	R::DestinationKey: Ord + Send,
-
 	R::SourceKey: Ord + Send,
-
 	V: Send,
-
 	C: Combine<Value = V> + Send + Sync, {
-
-	let Results:Vec<
+	let Results: Vec<
 		Result<
 			(R::DestinationKey, R::SourceKey, V),
-
 			RemapError<R::SourceKey, R::DestinationKey>,
-
 		>,
-
 	> = Entries
 		.into_par_iter()
 		.map(|Entry| {
@@ -120,7 +103,7 @@ where
 		Left.0.cmp(&Right.0).then_with(|| Left.1.cmp(&Right.1))
 	});
 
-	let mut Groups:Vec<Grouped<R::SourceKey, R::DestinationKey, V>> =
+	let mut Groups: Vec<Grouped<R::SourceKey, R::DestinationKey, V>> =
 		Vec::new();
 
 	for (Destination, Source, Value) in Pairs {
@@ -137,7 +120,7 @@ where
 
 	match Policy {
 		CollisionPolicy::Reject => {
-			let mut Out:BBTreeMap<R::DestinationKey, V> = BBTreeMap::new();
+			let mut Out: BBTreeMap<R::DestinationKey, V> = BBTreeMap::new();
 
 			for Group in Groups {
 				let Grouped { Destination, Items } = Group;
@@ -149,9 +132,7 @@ where
 
 					return Err(RemapError::Collision(Collision::New(
 						Destination,
-
 						First,
-
 						Second,
 					)));
 				}
@@ -169,14 +150,11 @@ where
 		},
 
 		CollisionPolicy::Reduce { Combine, Order } => {
-			let Partials:Vec<
+			let Partials: Vec<
 				Result<
 					BBTreeMap<R::DestinationKey, V>,
-
 					RemapError<R::SourceKey, R::DestinationKey>,
-
 				>,
-
 			> = Groups
 				.into_par_iter()
 				.map(|Group| {
@@ -184,7 +162,7 @@ where
 				})
 				.collect();
 
-			let mut Out:BBTreeMap<R::DestinationKey, V> = BBTreeMap::new();
+			let mut Out: BBTreeMap<R::DestinationKey, V> = BBTreeMap::new();
 
 			for Partial in Partials {
 				for (Destination, Value) in Partial? {
@@ -209,7 +187,6 @@ where
 
 #[cfg(not(target_family = "wasm"))]
 use bbtree::unsync::BBTreeMap;
-
 use rayon::prelude::*;
 
 use super::super::{

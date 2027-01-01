@@ -5,13 +5,12 @@
 //! - `Producer::JunctionProducer` publishes the fixture tree and counts calls.
 
 impl Producer_Trait for JunctionRealize {
-
 	fn Produce(
 		&self,
 
-		_Need:LibraryStore::Runtime::Poll::Need::PollNeed<'_>,
+		_Need: LibraryStore::Runtime::Poll::Need::PollNeed<'_>,
 
-		Store:&Path,
+		Store: &Path,
 	) -> Result<(), String> {
 		self.Calls.set(self.Calls.get() + 1);
 

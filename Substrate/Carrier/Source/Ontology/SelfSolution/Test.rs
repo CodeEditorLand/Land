@@ -1,9 +1,9 @@
-//! Behavior tests for the self-solution owner (fixed point, parity, conformance, exactness).
+//! Behavior tests for the self-solution owner (fixed point, parity,
+//! conformance, exactness).
 use super::*;
 
 #[test]
 fn Canonical_Register_Is_Stratified_Digest_Keyed_And_Verification_Pending() {
-
 	let Register = Canonical_Register();
 
 	assert!(Register.Validate().is_ok());
@@ -64,12 +64,13 @@ fn Canonical_Register_Is_Stratified_Digest_Keyed_And_Verification_Pending() {
 
 	assert!(Register.Body.Conformances.values().all(|Each| Each.Body.Holds));
 
-	assert!(Register.Body.Certificates.values().all(|Each| Each.Validate().is_ok()));
+	assert!(
+		Register.Body.Certificates.values().all(|Each| Each.Validate().is_ok())
+	);
 }
 
 #[test]
 fn Solve_Realize_And_Parity_Obligations_Derive_From_Rows() {
-
 	let Register = Canonical_Register();
 
 	let Descriptor = Register.Descriptor_Of("SystemDescriptor:Land").unwrap();
@@ -90,13 +91,23 @@ fn Solve_Realize_And_Parity_Obligations_Derive_From_Rows() {
 
 	let Right = Register.Realization_Of("Realization:VSCodeNode").unwrap();
 
-	let Obligations = Derive_Obligations(Left, Right, crate::RelationKind::Enum::EquivalentTo);
+	let Obligations = Derive_Obligations(
+		Left,
+		Right,
+		crate::RelationKind::Enum::EquivalentTo,
+	);
 
 	assert_eq!(Obligations.len(), Left.Body.Canonical.len());
 
 	assert!(Obligations.iter().all(|Each| Each.Holds && Each.Required));
 
-	let Parity_Row = Parity::New("Parity:Test", &Left.Body.RealizationID, &Right.Body.RealizationID, "Scope:Land", Obligations);
+	let Parity_Row = Parity::New(
+		"Parity:Test",
+		&Left.Body.RealizationID,
+		&Right.Body.RealizationID,
+		"Scope:Land",
+		Obligations,
+	);
 
 	assert!(Parity_Row.Body.Holds);
 
@@ -105,18 +116,26 @@ fn Solve_Realize_And_Parity_Obligations_Derive_From_Rows() {
 
 #[test]
 fn NegativeControlRejectsUnstableFixedPointAndUnprovenParity() {
-
 	let Register = Canonical_Register();
 
-	let Descriptor = Register.Descriptor_Of("SystemDescriptor:Land").unwrap().clone();
+	let Descriptor =
+		Register.Descriptor_Of("SystemDescriptor:Land").unwrap().clone();
 
-	let Realizations:Vec<_> = Register.Body.Realizations.values().cloned().collect();
+	let Realizations: Vec<_> =
+		Register.Body.Realizations.values().cloned().collect();
 
-	let mut Projections:Vec<_> = Register.Body.Projections.values().cloned().collect();
+	let mut Projections: Vec<_> =
+		Register.Body.Projections.values().cloned().collect();
 
 	Projections[0].Body.Digest = String::from("stale");
 
-	let (Verify, Fixed, Certificate) = Verify_Fixed_Point("System:Land", &Descriptor, &Realizations, &Projections, 0);
+	let (Verify, Fixed, Certificate) = Verify_Fixed_Point(
+		"System:Land",
+		&Descriptor,
+		&Realizations,
+		&Projections,
+		0,
+	);
 
 	assert!(!Verify.Body.Holds);
 
@@ -126,17 +145,29 @@ fn NegativeControlRejectsUnstableFixedPointAndUnprovenParity() {
 
 	assert_eq!(Certificate.Body.Holds, Verify.Body.Equivalent);
 
-	let Left = Register.Realization_Of("Realization:VSCodeRust").unwrap().clone();
+	let Left =
+		Register.Realization_Of("Realization:VSCodeRust").unwrap().clone();
 
-	let mut Right = Register.Realization_Of("Realization:VSCodeNode").unwrap().clone();
+	let mut Right =
+		Register.Realization_Of("Realization:VSCodeNode").unwrap().clone();
 
 	Right.Body.Canonical.retain(|Each| Each.as_str() != "Type:Certificate");
 
 	Right.Refresh_Digest();
 
-	let Obligations = Derive_Obligations(&Left, &Right, crate::RelationKind::Enum::EquivalentTo);
+	let Obligations = Derive_Obligations(
+		&Left,
+		&Right,
+		crate::RelationKind::Enum::EquivalentTo,
+	);
 
-	let Parity_Row = Parity::New("Parity:Test", "Realization:VSCodeRust", "Realization:VSCodeNode", "Scope:Land", Obligations);
+	let Parity_Row = Parity::New(
+		"Parity:Test",
+		"Realization:VSCodeRust",
+		"Realization:VSCodeNode",
+		"Scope:Land",
+		Obligations,
+	);
 
 	assert!(!Parity_Row.Body.Holds);
 
@@ -144,15 +175,23 @@ fn NegativeControlRejectsUnstableFixedPointAndUnprovenParity() {
 
 	let mut Broken = Realizations.clone();
 
-	Broken[0] = Broken[0].clone().With_Status(crate::NoticeStatus::Enum::Missing);
+	Broken[0] =
+		Broken[0].clone().With_Status(crate::NoticeStatus::Enum::Missing);
 
-	let (_, Broken_Fixed, _) = Verify_Fixed_Point("System:Land", &Descriptor, &Broken, &Projections, 0);
+	let (_, Broken_Fixed, _) = Verify_Fixed_Point(
+		"System:Land",
+		&Descriptor,
+		&Broken,
+		&Projections,
+		0,
+	);
 
 	assert!(!Broken_Fixed.Body.Stable);
 
 	let mut Stubbed = Canonical_Register();
 
-	let Scope = Stubbed.Body.Scopes.get_mut(&String::from("Scope:Land")).unwrap();
+	let Scope =
+		Stubbed.Body.Scopes.get_mut(&String::from("Scope:Land")).unwrap();
 
 	Scope.Body.Required[0].Status = crate::NoticeStatus::Enum::Stub;
 
@@ -164,15 +203,44 @@ fn NegativeControlRejectsUnstableFixedPointAndUnprovenParity() {
 
 	assert!(!Report.Is_Exact());
 
-	let Evidence_Less = Certificate::New(CertificateFamily::Enum::Parity, "Parity:Test", "Scope:Land", "digest", true, "test", Vec::new(), "test");
+	let Evidence_Less = Certificate::New(
+		CertificateFamily::Enum::Parity,
+		"Parity:Test",
+		"Scope:Land",
+		"digest",
+		true,
+		"test",
+		Vec::new(),
+		"test",
+	);
 
 	assert!(Evidence_Less.Validate().is_err());
 
-	let Self_Scope = SolutionScope::New("Scope:Self", "Self").With_Required(RequiredContainer::Struct::New("Scope:Self", "Self", "TypeDescriptor", "test", "LandRust", crate::NoticeStatus::Enum::Implemented, true));
+	let Self_Scope = SolutionScope::New("Scope:Self", "Self").With_Required(
+		RequiredContainer::Struct::New(
+			"Scope:Self",
+			"Self",
+			"TypeDescriptor",
+			"test",
+			"LandRust",
+			crate::NoticeStatus::Enum::Implemented,
+			true,
+		),
+	);
 
 	assert!(Self_Scope.Validate().is_err());
 
-	let Unstratified = { let mut Row = SystemDescriptor::New("SystemDescriptor:Test", "Test", "Scope:Land", Descriptor.Body.Registry.clone()); Row.Body.MetaLevel = 2; Row.Refresh_Digest(); Row };
+	let Unstratified = {
+		let mut Row = SystemDescriptor::New(
+			"SystemDescriptor:Test",
+			"Test",
+			"Scope:Land",
+			Descriptor.Body.Registry.clone(),
+		);
+		Row.Body.MetaLevel = 2;
+		Row.Refresh_Digest();
+		Row
+	};
 
 	assert!(Unstratified.Validate().is_err());
 
@@ -185,26 +253,41 @@ fn NegativeControlRejectsUnstableFixedPointAndUnprovenParity() {
 
 #[test]
 fn PositiveControlExactWhenEveryRequiredContainerIsVerified() {
-
 	let mut Register = Canonical_Register();
 
 	{
-		let Scope = Register.Body.Scopes.get_mut(&String::from("Scope:Land")).unwrap();
+		let Scope =
+			Register.Body.Scopes.get_mut(&String::from("Scope:Land")).unwrap();
 
-		for Row in Scope.Body.Required.iter_mut() { Row.Status = crate::NoticeStatus::Enum::Verified; }
+		for Row in Scope.Body.Required.iter_mut() {
+			Row.Status = crate::NoticeStatus::Enum::Verified;
+		}
 	}
 
 	Register.Body.ResidualGaps.clear();
 
-	if let Some(System_Row) = Register.Body.Systems.get_mut(&String::from("System:Land")) { System_Row.Body.ResidualGaps.clear(); }
+	if let Some(System_Row) =
+		Register.Body.Systems.get_mut(&String::from("System:Land"))
+	{
+		System_Row.Body.ResidualGaps.clear();
+	}
 
-	let Descriptor = Register.Descriptor_Of("SystemDescriptor:Land").unwrap().clone();
+	let Descriptor =
+		Register.Descriptor_Of("SystemDescriptor:Land").unwrap().clone();
 
-	let Realizations:Vec<_> = Register.Body.Realizations.values().cloned().collect();
+	let Realizations: Vec<_> =
+		Register.Body.Realizations.values().cloned().collect();
 
-	let Projections:Vec<_> = Register.Body.Projections.values().cloned().collect();
+	let Projections: Vec<_> =
+		Register.Body.Projections.values().cloned().collect();
 
-	let (Verify, Fixed, Certificate) = Verify_Fixed_Point("System:Land", &Descriptor, &Realizations, &Projections, 0);
+	let (Verify, Fixed, Certificate) = Verify_Fixed_Point(
+		"System:Land",
+		&Descriptor,
+		&Realizations,
+		&Projections,
+		0,
+	);
 
 	Register.Register_VerifyFixedPoint(Verify);
 
@@ -227,16 +310,37 @@ fn PositiveControlExactWhenEveryRequiredContainerIsVerified() {
 
 #[test]
 fn Closed_Families_Round_Trip_Canonical_Labels() {
+	for Each in RealizationPlane::Enum::ALL {
+		assert_eq!(
+			RealizationPlane::Enum::From_Str(Each.As_Str()),
+			Some(*Each)
+		);
+	}
 
-	for Each in RealizationPlane::Enum::ALL { assert_eq!(RealizationPlane::Enum::From_Str(Each.As_Str()), Some(*Each)); }
+	for Each in RealizationLanguage::Enum::ALL {
+		assert_eq!(
+			RealizationLanguage::Enum::From_Str(Each.As_Str()),
+			Some(*Each)
+		);
+	}
 
-	for Each in RealizationLanguage::Enum::ALL { assert_eq!(RealizationLanguage::Enum::From_Str(Each.As_Str()), Some(*Each)); }
+	for Each in CertificateFamily::Enum::ALL {
+		assert_eq!(
+			CertificateFamily::Enum::From_Str(Each.As_Str()),
+			Some(*Each)
+		);
+	}
 
-	for Each in CertificateFamily::Enum::ALL { assert_eq!(CertificateFamily::Enum::From_Str(Each.As_Str()), Some(*Each)); }
+	for Each in EvidenceFamily::Enum::ALL {
+		assert_eq!(EvidenceFamily::Enum::From_Str(Each.As_Str()), Some(*Each));
+	}
 
-	for Each in EvidenceFamily::Enum::ALL { assert_eq!(EvidenceFamily::Enum::From_Str(Each.As_Str()), Some(*Each)); }
-
-	for Each in ConformanceCheckKind::Enum::ALL { assert_eq!(ConformanceCheckKind::Enum::From_Str(Each.As_Str()), Some(*Each)); }
+	for Each in ConformanceCheckKind::Enum::ALL {
+		assert_eq!(
+			ConformanceCheckKind::Enum::From_Str(Each.As_Str()),
+			Some(*Each)
+		);
+	}
 
 	assert!(RealizationPlane::Enum::VSCodeRust.Is_VSCode());
 

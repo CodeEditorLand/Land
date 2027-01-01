@@ -9,7 +9,6 @@
 //! - Copies the retained window; no view into the ring is exposed.
 
 impl super::ByteRing {
-
 	/// Return the retained bytes oldest-first.
 	pub fn to_vec(&self) -> Vec<u8> { self.bytes.iter().copied().collect() }
 }

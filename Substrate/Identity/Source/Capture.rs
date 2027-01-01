@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&Inventory::IdentityInventory, Lookup) -> Result<(Struct, Evidence)>`: read the
-//!   source snapshot, dependency resolution and configuration from `Inventory`
-//!   and `Lookup`, take each domain's digest, and return the record with its
-//!   readable evidence.
+//! - `Fn(&Inventory::IdentityInventory, Lookup) -> Result<(Struct, Evidence)>`:
+//!   read the source snapshot, dependency resolution and configuration from
+//!   `Inventory` and `Lookup`, take each domain's digest, and return the record
+//!   with its readable evidence.
 //! - `MUST` write `Schema::Current` under the `Declared` profile (mechanism:
 //!   fixed `Schema` and `Profile` locals).
 //! - `MUST` record an unreadable snapshot or dependency as `Unresolved` with no
@@ -46,10 +46,8 @@ pub fn Fn<Lookup: Fn(&str) -> Option<String>>(
 	Lookup: Lookup,
 ) -> super::Error::Result::ErrorResultType<(
 	super::IdentityIdentity,
-
 	super::Evidence::IdentityEvidence,
 )> {
-
 	let Schema = super::Schema::IdentitySchema::Current;
 
 	let Profile = super::Profile::IdentityProfile::Declared;
@@ -62,7 +60,6 @@ pub fn Fn<Lookup: Fn(&str) -> Option<String>>(
 				super::Coverage::IdentityCoverageEnum::Complete(
 					super::Snapshot::Digest::Fn(Schema, Profile, &Each),
 				),
-
 				Some(Each),
 			)
 		},
@@ -72,11 +69,8 @@ pub fn Fn<Lookup: Fn(&str) -> Option<String>>(
 
 	let Dependency = M!(Take_Ok_Or(
 		super::Dependency::Fn(Schema, Profile, Inventory),
-
 		Each,
-
 		_,
-
 		super::Coverage::IdentityCoverageEnum::Unresolved
 	));
 
@@ -85,7 +79,6 @@ pub fn Fn<Lookup: Fn(&str) -> Option<String>>(
 			.unwrap_or_else(|| {
 				(
 					env!("CARGO_PKG_NAME").to_string(),
-
 					env!("CARGO_PKG_VERSION").to_string(),
 				)
 			});
@@ -109,7 +102,6 @@ pub fn Fn<Lookup: Fn(&str) -> Option<String>>(
 
 			Version,
 		},
-
 		super::Evidence::IdentityEvidence {
 			Configuration: Some(Configuration),
 

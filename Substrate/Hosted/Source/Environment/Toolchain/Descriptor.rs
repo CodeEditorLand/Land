@@ -16,7 +16,6 @@
 /// What a capability probe proves about one tool.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Capability {
-
 	/// The executable exists and its version line can be read.
 	Version,
 
@@ -27,33 +26,32 @@ pub enum Capability {
 /// One authored toolchain descriptor row.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Descriptor {
-
 	/// The tool this row describes.
-	pub Tool:Tool,
+	pub Tool: Tool,
 
 	/// Default executable name.
-	pub Program:&'static str,
+	pub Program: &'static str,
 
 	/// Alternate executable names tried after `Program`.
-	pub Alternates:&'static [&'static str],
+	pub Alternates: &'static [&'static str],
 
 	/// Environment variables naming an executable (or MSVC installation root).
-	pub Overrides:&'static [&'static str],
+	pub Overrides: &'static [&'static str],
 
 	/// Environment variables naming an observed version or channel.
-	pub Version_Overrides:&'static [&'static str],
+	pub Version_Overrides: &'static [&'static str],
 
 	/// Probe arguments for the default program.
-	pub Probe_Arguments:&'static [&'static str],
+	pub Probe_Arguments: &'static [&'static str],
 
 	/// Probe arguments when an executable override is used.
-	pub Override_Arguments:&'static [&'static str],
+	pub Override_Arguments: &'static [&'static str],
 
 	/// What the probe proves.
-	pub Capability:Capability,
+	pub Capability: Capability,
 
 	/// One-line documentation.
-	pub Docs:&'static str,
+	pub Docs: &'static str,
 }
 
 use super::Tool::Tool;

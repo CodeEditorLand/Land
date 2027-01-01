@@ -1,7 +1,6 @@
 //! # Syntactic::TypeScript::Machine::Impl::Render_Module: render a module without the tsrs gate
 
 impl super::super::super::TypeScriptMachine {
-
 	/// Render one whole module from typed declarations and authored text
 	/// sections without the tsrs gate; the caller's write stage validates the
 	/// emitted text at its real path.
@@ -10,7 +9,7 @@ impl super::super::super::TypeScriptMachine {
 	///
 	/// Returns the first declaration, parse or malformed-member reason.
 	pub fn Render_Module(
-		Module:&Model::Module::ModelModule,
+		Module: &Model::Module::ModelModule,
 	) -> Result<String, String> {
 		let Source = Module_Source(Module)?;
 
@@ -18,9 +17,7 @@ impl super::super::super::TypeScriptMachine {
 
 		let Parsed = crate::TypeScript::Parse::Fn::Fn(
 			&Allocator,
-
 			&Source,
-
 			SourceType::ts(),
 		);
 
@@ -41,7 +38,9 @@ impl super::super::super::TypeScriptMachine {
 
 		for Each in &Module.Body.Sections {
 			match Each {
-				Model::Module::Section::ModuleSection::Declaration(Declaration) => {
+				Model::Module::Section::ModuleSection::Declaration(
+					Declaration,
+				) => {
 					Apply_Declaration(&mut Program, Declaration, &Allocator)?;
 				},
 
@@ -50,7 +49,6 @@ impl super::super::super::TypeScriptMachine {
 				},
 
 				Model::Module::Section::ModuleSection::Text(_)
-
 				| Model::Module::Section::ModuleSection::Import(_) => {},
 			}
 		}
@@ -64,7 +62,6 @@ impl super::super::super::TypeScriptMachine {
 }
 
 use oxc_allocator::Allocator;
-
 use oxc_span::SourceType;
 
 use crate::TypeScript::{

@@ -41,41 +41,31 @@ pub mod Shape;
 /// Typed body of one compiled lexicon table Container row.
 #[derive(Debug, Clone)]
 pub struct Body {
-
 	/// True for `L! { local ... }`.
-	pub Local:bool,
+	pub Local: bool,
 
 	/// The local macro name, when stated.
-	pub Name:Option<String>,
+	pub Name: Option<String>,
 
 	/// The atom rows.
-	pub Atom:Vec<Atom::TableAtom>,
+	pub Atom: Vec<Atom::TableAtom>,
 
 	/// The shape rows in declaration order.
-	pub Shape:Vec<Shape::TableShapeRow>,
+	pub Shape: Vec<Shape::TableShapeRow>,
 }
 
 /// Validates one compiled lexicon table row body.
-pub fn Validate_Table(Body:&Body) -> Result<(), String> {
-
+pub fn Validate_Table(Body: &Body) -> Result<(), String> {
 	if Body.Atom.is_empty() && Body.Shape.is_empty() {
 		return Err(String::from(
-			"table: a compiled lexicon needs at least one atom or shape"
+			"table: a compiled lexicon needs at least one atom or shape",
 		));
 	}
 
 	Ok(())
 }
 
-::Carrier::Define_Container_Kind!(
-	TableKind,
-
-	"Table",
-
-	Body,
-
-	Validate_Table
-);
+::Carrier::Define_Container_Kind!(TableKind, "Table", Body, Validate_Table);
 
 /// Canonical compiled lexicon table Container row alias.
 pub type PipelineTable = ::Carrier::Container<TableKind>;

@@ -12,9 +12,8 @@
 //! - Reads the `Reference` rows and the declared families.
 
 /// Every family names a reference model or a none reason.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	// Every family names a reference model or an explicit none with a reason.
 	let Referenced = S!(crate::Foundation::Reference::Read(Store) |> Default);
@@ -29,18 +28,14 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		match crate::Foundation::Reference::None_Reference::Const
 			.iter()
 			.find(|(Known, _)| *Known == Name.as_str())
-
 		{
 			Some((_, Why)) if !Why.is_empty() => {},
 
 			Some(_) => {
 				Out.push(One(
 					"Every_Family_Has_A_Reference",
-
 					&Name,
-
 					"Error",
-
 					"the none entry gives no reason",
 				))
 			},
@@ -48,11 +43,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			None => {
 				Out.push(One(
 					"Every_Family_Has_A_Reference",
-
 					&Name,
-
 					"Error",
-
 					"family names no reference model and no none reason",
 				))
 			},

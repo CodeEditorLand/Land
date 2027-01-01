@@ -2,11 +2,10 @@
 
 /// Read one shard's sealed manifest row, or `None` when it is absent.
 pub fn Fn(
-	Store:&Path,
+	Store: &Path,
 
-	Shard:super::super::Enum::StoreShardEnum,
+	Shard: super::super::Enum::StoreShardEnum,
 ) -> Result<Option<super::ShardManifest>, String> {
-
 	let Key = super::Key::Fn(Shard);
 
 	let Some(Bytes) =
@@ -15,7 +14,7 @@ pub fn Fn(
 		return Ok(None);
 	};
 
-	let Value:serde_json::Value = crate::Foundation::Metadata::Decode(&Bytes)
+	let Value: serde_json::Value = crate::Foundation::Metadata::Decode(&Bytes)
 		.map_err(|Why| format!("{Key}: {Why}"))?;
 
 	let Digest = Value
@@ -25,7 +24,7 @@ pub fn Fn(
 		.to_string();
 
 	Ok(Some(super::ShardManifest {
-		Shard:Value
+		Shard: Value
 			.get("Shard")
 			.and_then(serde_json::Value::as_str)
 			.unwrap_or("")
@@ -33,12 +32,12 @@ pub fn Fn(
 
 		Digest,
 
-		Families:Value
+		Families: Value
 			.get("Families")
 			.and_then(serde_json::Value::as_u64)
 			.unwrap_or(0) as usize,
 
-		Schema:Value
+		Schema: Value
 			.get("Schema")
 			.and_then(serde_json::Value::as_str)
 			.unwrap_or("")

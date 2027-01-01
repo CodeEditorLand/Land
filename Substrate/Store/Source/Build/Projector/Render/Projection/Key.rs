@@ -10,8 +10,7 @@
 //! - One recipe arm; the dispatcher is `Projector::Render::Fn`.
 
 /// Renders the `Key` projection from the store rows.
-pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
-
+pub fn Fn(Store: &Path, Element: &str) -> Result<String, String> {
 	let Rows = S!(crate::Inventory::Key::Read(Store) |> Default);
 
 	Ok(Model::Key::Fn(Element, "working-tree", &Rows))

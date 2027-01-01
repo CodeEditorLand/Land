@@ -11,8 +11,7 @@
 //! - Reads the store; the reducer runs in memory.
 
 /// Evaluate one Feature key with provenance.
-pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
-
+pub fn Fn(Store: &Path, ID: &str) -> Result<Value, String> {
 	let Rows = crate::Contract::Feature::Derive::Fn(Store)?;
 
 	let Row = Rows
@@ -24,19 +23,12 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 		"Feature {} element={} capability={} reducer={} macro={} \
 		 checks={} rails={} type={}",
 		Row.ID,
-
 		Row.Element,
-
 		Row.Capability,
-
 		Row.Reducer,
-
 		Row.Macro,
-
 		Row.Checks.join(","),
-
 		Row.Rails.join(","),
-
 		Row.Type
 	);
 
@@ -45,15 +37,14 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 
 		vec![
 			(String::from("Capability"), Snapshot.Digest("Capability")?),
-
 			(String::from("Route"), Snapshot.Digest("Route")?),
 		]
 	};
 
 	Ok(Value {
-		By:String::from("Feature::Derive"),
+		By: String::from("Feature::Derive"),
 
-		Digest:Projective::File::Digest_Of::Fn(&Text),
+		Digest: Projective::File::Digest_Of::Fn(&Text),
 
 		Inputs,
 

@@ -5,7 +5,7 @@
 ///
 /// Keyed by `Element/Kind`, so a consumer asks by name and a second publish
 /// from the same element replaces the first rather than accumulating.
-pub const Const:TableDefinition<'static, &'static str, &'static [u8]> =
+pub const Const: TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Artefact");
 
 use redb::TableDefinition;

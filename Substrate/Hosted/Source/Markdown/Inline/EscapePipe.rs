@@ -10,4 +10,4 @@
 //! - Does not escape any other character.
 
 /// Escapes only `|` for a Markdown table cell.
-pub fn Fn(Text:&str) -> String { Text.replace('|', "\\|") }
+pub fn Fn(Text: &str) -> String { Text.replace('|', "\\|") }

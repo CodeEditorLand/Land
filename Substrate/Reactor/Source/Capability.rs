@@ -84,7 +84,11 @@ mod Route_Impl;
 pub use Route_Impl::Route;
 
 // Carrier subject Kind for one capability requirement row.
-Carrier::Define_Container_Kind!(RequirementKind, "CapabilityRequirement", Requirement);
+Carrier::Define_Container_Kind!(
+	RequirementKind,
+	"CapabilityRequirement",
+	Requirement
+);
 
 /// Canonical Container row carrying one capability requirement row as its Body.
 pub type RequirementContainer = Carrier::Container<RequirementKind>;
@@ -93,15 +97,21 @@ pub type RequirementContainer = Carrier::Container<RequirementKind>;
 pub type RequirementNotice = Carrier::Notice<RequirementKind>;
 
 impl Requirement {
-
 	/// Wraps one capability requirement row in one canonical Container row.
-	pub fn Into_Container(&self, NoticeID: impl Into<String>) -> RequirementContainer {
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> RequirementContainer {
 		RequirementContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }
 
 // Carrier subject Kind for one capability resolution row.
-Carrier::Define_Container_Kind!(ResolutionKind, "CapabilityResolution", Resolution);
+Carrier::Define_Container_Kind!(
+	ResolutionKind,
+	"CapabilityResolution",
+	Resolution
+);
 
 /// Canonical Container row carrying one capability resolution row as its Body.
 pub type ResolutionContainer = Carrier::Container<ResolutionKind>;
@@ -110,9 +120,11 @@ pub type ResolutionContainer = Carrier::Container<ResolutionKind>;
 pub type ResolutionNotice = Carrier::Notice<ResolutionKind>;
 
 impl Resolution {
-
 	/// Wraps one capability resolution row in one canonical Container row.
-	pub fn Into_Container(&self, NoticeID: impl Into<String>) -> ResolutionContainer {
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> ResolutionContainer {
 		ResolutionContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }
@@ -127,7 +139,6 @@ pub type PlanContainer = Carrier::Container<PlanKind>;
 pub type PlanNotice = Carrier::Notice<PlanKind>;
 
 impl Plan {
-
 	/// Wraps one capability plan row in one canonical Container row.
 	pub fn Into_Container(&self, NoticeID: impl Into<String>) -> PlanContainer {
 		PlanContainer::From_Body(NoticeID.into(), self.clone())

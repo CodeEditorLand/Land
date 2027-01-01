@@ -6,14 +6,12 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("fail");
 
 	Seed(&At);
 
 	Connection::Write(
 		&At,
-
 		&[Edge("F", "Tree::Derive", "Nope::Run", "Compose")],
 	)
 	.expect("write connection");

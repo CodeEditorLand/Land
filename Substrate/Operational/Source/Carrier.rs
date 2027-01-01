@@ -22,13 +22,15 @@ pub type ContextKind = crate::Context::Type::ContextKind;
 pub type ContextRow = crate::Context::Type::OperationalContextRow;
 
 /// Canonical activation Kind alias.
-pub type ActivationKind = crate::Activation::Lifecycle::Activation::ActivationKind;
+pub type ActivationKind =
+	crate::Activation::Lifecycle::Activation::ActivationKind;
 
 /// Canonical activation Container row alias.
 pub type ActivationRow = crate::Activation::Lifecycle::Activation::Struct;
 
 /// Canonical invocation Kind alias.
-pub type InvocationKind = crate::Activation::Receipts::Invocation::InvocationKind;
+pub type InvocationKind =
+	crate::Activation::Receipts::Invocation::InvocationKind;
 
 /// Canonical invocation Container row alias.
 pub type InvocationRow = crate::Activation::Receipts::Invocation::Struct;
@@ -57,12 +59,9 @@ pub fn Invocation_Link(
 
 	Invocation: &InvocationRow,
 ) -> ::Carrier::Link<::Carrier::Hosts> {
-
 	::Carrier::Link::New(
 		Activation.NoticeID.clone(),
-
 		Invocation.NoticeID.clone(),
-
 		String::from("invocation"),
 	)
 }
@@ -71,12 +70,9 @@ pub fn Invocation_Link(
 pub fn Receipt_Link(
 	Receipt: &ReceiptRow,
 ) -> ::Carrier::Link<::Carrier::DerivedFrom> {
-
 	::Carrier::Link::New(
 		Receipt.NoticeID.clone(),
-
 		Receipt.Body.Invocation.NoticeID.clone(),
-
 		String::from("receipt"),
 	)
 }

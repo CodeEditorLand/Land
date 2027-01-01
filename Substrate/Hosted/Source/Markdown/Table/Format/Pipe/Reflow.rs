@@ -11,12 +11,11 @@
 
 /// The lines one pipe table renders as.
 pub(in crate::Markdown::Table::Format) fn Fn(
-	Rows:&[Vec<String>],
+	Rows: &[Vec<String>],
 
-	Marker:&[crate::Markdown::Table::Align::TableAlign],
+	Marker: &[crate::Markdown::Table::Align::TableAlign],
 ) -> Vec<String> {
-
-	let mut Widths:Vec<usize> = vec![3; Marker.len()];
+	let mut Widths: Vec<usize> = vec![3; Marker.len()];
 
 	for Row in Rows {
 		for (Index, Cell) in Row.iter().enumerate() {
@@ -28,7 +27,7 @@ pub(in crate::Markdown::Table::Format) fn Fn(
 		}
 	}
 
-	let mut Lines:Vec<String> = Vec::new();
+	let mut Lines: Vec<String> = Vec::new();
 
 	Lines.push(super::Pad::Fn(&Rows[0], &Widths));
 

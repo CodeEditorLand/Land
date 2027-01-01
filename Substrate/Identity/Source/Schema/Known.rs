@@ -9,4 +9,4 @@
 //! - Private to `Schema`; used by `Fn` and `Deserialize` alone.
 
 /// The schema versions this context can read.
-pub(super) const Const:[u32; 2] = [1, 2];
+pub(super) const Const: [u32; 2] = [1, 2];

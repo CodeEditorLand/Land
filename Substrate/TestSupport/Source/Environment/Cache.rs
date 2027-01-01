@@ -12,16 +12,15 @@
 //!   `TestSupport::Serial::Fn`.
 
 /// Isolate the shared stage-cache environment for one scratch root.
-pub fn Fn(Root:&Path, Enabled:bool) -> Cache_Guard {
-
-	let Shared = Root.join("Target/build-reactor").to_string_lossy().into_owned();
+pub fn Fn(Root: &Path, Enabled: bool) -> Cache_Guard {
+	let Shared =
+		Root.join("Target/build-reactor").to_string_lossy().into_owned();
 
 	Cache_Guard {
-		_Shared:Set::Fn("LAND_SHARED_CACHE", Some(&Shared)),
+		_Shared: Set::Fn("LAND_SHARED_CACHE", Some(&Shared)),
 
-		_Reactor:Set::Fn(
+		_Reactor: Set::Fn(
 			"LAND_REACTOR_BUILD",
-
 			Some(match Enabled {
 				true => "1",
 

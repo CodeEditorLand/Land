@@ -8,24 +8,15 @@
 
 #[test]
 fn Fn() {
-
 	let Cases = [
 		(r#"Texted(Param, "commandID", "")"#, "commandID"),
-
 		(r#"Digest(&Prior, "Digest")"#, "Prior"),
-
 		(r#"Digest(&Prior, "Digest")"#, "Digest"),
-
 		("Locked(self.initialized)", "initialized"),
-
 		(r#"Spanned(Result, "{}: {}", "label")"#, "label"),
-
 		("Keyed(Table)", "Table"),
-
 		("Identified(Value)", "Value"),
-
 		("Texted_List(Items)", "Items"),
-
 		("Keyed_List(Items)", "Items"),
 	];
 
@@ -36,7 +27,11 @@ fn Fn() {
 
 		assert!(Expanded.contains(Expected), "{Input} -> {Expanded}");
 
-		assert_eq!(Expanded, Expand(Input), "template expansion is deterministic: {Input}");
+		assert_eq!(
+			Expanded,
+			Expand(Input),
+			"template expansion is deterministic: {Input}"
+		);
 	}
 }
 

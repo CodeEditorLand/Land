@@ -7,22 +7,19 @@
 
 #[test]
 fn Fn() {
-
 	let Composition = Composition {
-		Capabilities:Vec::new(),
+		Capabilities: Vec::new(),
 
-		ID:String::from("Empty"),
+		ID: String::from("Empty"),
 
-		Roots:Vec::new(),
+		Roots: Vec::new(),
 	};
 
 	assert_eq!(
 		Emit::Cfg_Flags::Fn(
 			&Composition,
-
 			&vec![Capability_Row("Gamma", false, "gamma", "")]
 		),
-
 		""
 	);
 

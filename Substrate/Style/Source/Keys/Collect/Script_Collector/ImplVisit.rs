@@ -2,24 +2,26 @@
 //!
 //! ## Contract
 //!
-//! - `impl Visit for Script_Collector::CollectScript_Collector` MUST collect one object literal
-//!   whose properties are all static keys, then walk its children.
+//! - `impl Visit for Script_Collector::CollectScript_Collector` MUST collect
+//!   one object literal whose properties are all static keys, then walk its
+//!   children.
 //!
 //! ## Limits
 //!
 //! - Skips a container with fewer than two entries or a spread/computed key.
 
-impl<'a> Syntactic::TypeScript::Traverse::Visit<'a> for super::CollectScript_Collector<'a> {
-
+impl<'a> Syntactic::TypeScript::Traverse::Visit<'a>
+	for super::CollectScript_Collector<'a>
+{
 	/// Collect one object literal whose properties are all static keys, then
 	/// walk its children.
 	fn visit_object_expression(
 		&mut self,
 
-		Node:&Syntactic::TypeScript::Oxc::Ast::ast::ObjectExpression<'a>,
+		Node: &Syntactic::TypeScript::Oxc::Ast::ast::ObjectExpression<'a>,
 	) {
 		if Node.properties.len() >= 2 {
-			let mut Entries:Vec<super::super::super::Entry::KeysEntryRow> =
+			let mut Entries: Vec<super::super::super::Entry::KeysEntryRow> =
 				Vec::new();
 
 			let mut Valid = true;
@@ -58,22 +60,22 @@ impl<'a> Syntactic::TypeScript::Traverse::Visit<'a> for super::CollectScript_Col
 				};
 
 				Entries.push(super::super::super::Entry::KeysEntryRow {
-					Comment:None,
+					Comment: None,
 
-					End:Property.span.end as usize,
+					End: Property.span.end as usize,
 
 					Key,
 
-					Start:Property.span.start as usize,
+					Start: Property.span.start as usize,
 				});
 			}
 
 			match Valid && Entries.len() >= 2 {
-				true => {
-					self.Containers.push(
-						super::super::super::Object_Literal::KeysObject_Literal { Entries },
-					)
-				},
+				true => self.Containers.push(
+					super::super::super::Object_Literal::KeysObject_Literal {
+						Entries,
+					},
+				),
 
 				false => {},
 			}

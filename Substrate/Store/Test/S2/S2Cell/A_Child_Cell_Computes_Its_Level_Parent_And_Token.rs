@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Root = (1u64 << 60) | (0u64 << 61);
 
 	let ID = Spatial::Cell::Address::Parse_Key::Fn(
@@ -22,30 +21,29 @@ fn Fn() {
 	assert_eq!(
 		Spatial::Cell::Tree::Parent::Fn(ID)
 			.map(Spatial::Cell::Address::Key::Fn),
-
 		Some(Spatial::Cell::Address::Key::Fn(Root))
 	);
 
 	assert_eq!(Spatial::Cell::Address::Token::Fn(ID), "0c");
 
 	let mut Each = S2::Family::Cell::Type {
-		Cell:Spatial::Cell::Address::Key::Fn(ID),
+		Cell: Spatial::Cell::Address::Key::Fn(ID),
 
-		Digest:String::new(),
+		Digest: String::new(),
 
-		Face:0,
+		Face: 0,
 
-		Family:String::from("S2Shape"),
+		Family: String::from("S2Shape"),
 
-		Kind:String::from("Shape"),
+		Kind: String::from("Shape"),
 
-		Level:1,
+		Level: 1,
 
-		Parent:Spatial::Cell::Address::Key::Fn(Root),
+		Parent: Spatial::Cell::Address::Key::Fn(Root),
 
-		Ref:String::from("Shape/1"),
+		Ref: String::from("Shape/1"),
 
-		Token:String::from("0c"),
+		Token: String::from("0c"),
 	};
 
 	Each.Digest = S2::Family::Cell::Digest_For::Fn(&Each);

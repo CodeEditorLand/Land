@@ -2,10 +2,8 @@
 
 #[test]
 fn Fn() {
-
 	let mut Active = Activation::New::Fn(
 		Cue::New::Fn("build.cell", Machine::ActivationMachine::Build),
-
 		Guard::New::Fn("allowed", true),
 	);
 
@@ -13,13 +11,15 @@ fn Fn() {
 
 	assert!(!Activation::Is_Active::Fn(&Active));
 
-	Activation::Transition::Fn(&mut Active, State::ActivationStateEnum::Active).unwrap();
+	Activation::Transition::Fn(&mut Active, State::ActivationStateEnum::Active)
+		.unwrap();
 
 	assert!(Activation::Is_Active::Fn(&Active));
 
 	assert_eq!(
-		Activation::Text::Fn(&Activation::Parse::Fn(&Activation::Text::Fn(&Active)).unwrap()),
-
+		Activation::Text::Fn(
+			&Activation::Parse::Fn(&Activation::Text::Fn(&Active)).unwrap()
+		),
 		Activation::Text::Fn(&Active)
 	);
 
@@ -28,21 +28,26 @@ fn Fn() {
 	Invocation::Check::Fn(&Attempt).unwrap();
 
 	assert_eq!(
-		Invocation::Text::Fn(&Invocation::Parse::Fn(&Invocation::Text::Fn(&Attempt)).unwrap()),
-
+		Invocation::Text::Fn(
+			&Invocation::Parse::Fn(&Invocation::Text::Fn(&Attempt)).unwrap()
+		),
 		Invocation::Text::Fn(&Attempt)
 	);
 
-	let Receipt =
-		Receipt::New::Fn(Attempt, Outcome::ActivationOutcomeEnum::Completed, "digest");
+	let Receipt = Receipt::New::Fn(
+		Attempt,
+		Outcome::ActivationOutcomeEnum::Completed,
+		"digest",
+	);
 
 	Receipt::Check::Fn(&Receipt).unwrap();
 
 	assert!(Receipt::Passed::Fn(&Receipt));
 
 	assert_eq!(
-		Receipt::Text::Fn(&Receipt::Parse::Fn(&Receipt::Text::Fn(&Receipt)).unwrap()),
-
+		Receipt::Text::Fn(
+			&Receipt::Parse::Fn(&Receipt::Text::Fn(&Receipt)).unwrap()
+		),
 		Receipt::Text::Fn(&Receipt)
 	);
 }

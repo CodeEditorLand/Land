@@ -17,5 +17,4 @@ thread_local! {
 use std::{cell::RefCell, rc::Rc};
 
 use bbtree::unsync::BBTreeMap;
-
 use Lexical::Pipeline::Table::PipelineTable as Table;

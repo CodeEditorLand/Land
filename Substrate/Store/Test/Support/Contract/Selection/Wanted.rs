@@ -6,20 +6,19 @@
 
 /// One constraint fixture row: the active constraint set the solver consumes.
 pub fn Fn(
-	Host:&str,
+	Host: &str,
 
-	Required:&[&str],
+	Required: &[&str],
 
-	Forbidden:&[&str],
+	Forbidden: &[&str],
 ) -> LibraryStore::Contract::Constraint::Type {
-
 	LibraryStore::Contract::Constraint::Type {
-		Forbidden:Forbidden.iter().map(|Each| String::from(*Each)).collect(),
+		Forbidden: Forbidden.iter().map(|Each| String::from(*Each)).collect(),
 
-		Host:String::from(Host),
+		Host: String::from(Host),
 
-		ID:String::from("Active"),
+		ID: String::from("Active"),
 
-		Required:Required.iter().map(|Each| String::from(*Each)).collect(),
+		Required: Required.iter().map(|Each| String::from(*Each)).collect(),
 	}
 }

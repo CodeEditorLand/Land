@@ -2,13 +2,12 @@
 
 /// Record one declaration.
 pub(in crate::Rust) fn Fn(
-	Into:&mut Vec<Summary::Item::SummaryItemRow>,
+	Into: &mut Vec<Summary::Item::SummaryItemRow>,
 
-	Kind:&str,
+	Kind: &str,
 
-	Name:String,
+	Name: String,
 ) {
-
 	Into.push(Summary::Item::New(Kind.to_string(), Name));
 }
 

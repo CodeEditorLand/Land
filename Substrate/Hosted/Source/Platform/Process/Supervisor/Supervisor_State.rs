@@ -58,7 +58,6 @@
 /// One generation's lifecycle phase.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Phase {
-
 	/// No child has been started yet.
 	Idle,
 
@@ -82,7 +81,6 @@ pub enum Phase {
 }
 
 impl Phase {
-
 	/// Whether an active child attempt exists (including one being stopped).
 	pub fn Is_Active(&self) -> bool {
 		matches!(self, Self::Starting | Self::Ready | Self::Stopping)
@@ -111,7 +109,6 @@ impl Phase {
 /// Readiness outcome of the current generation.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Readiness_State {
-
 	/// The probe has not succeeded or failed yet.
 	Pending,
 
@@ -125,87 +122,84 @@ pub enum Readiness_State {
 /// Settled facts of one ended generation.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Exit_Facts {
-
 	/// Direct child PID that ended.
-	pub PID:u32,
+	pub PID: u32,
 
 	/// How the runner settled.
-	pub Status:crate::Process::Status,
+	pub Status: crate::Process::Status,
 
 	/// Real exit code when one exists.
-	pub ExitCode:Option<i32>,
+	pub ExitCode: Option<i32>,
 
 	/// Whether the child exited normally with code 0.
-	pub Success:bool,
+	pub Success: bool,
 
 	/// Wall time from before spawn until settlement.
-	pub Elapsed:Duration,
+	pub Elapsed: Duration,
 }
 
 /// Cloneable typed view of one named supervisor.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Supervisor_Snapshot {
-
 	/// Stable child identity.
-	pub Name:String,
+	pub Name: String,
 
 	/// Current lifecycle phase.
-	pub Phase:Phase,
+	pub Phase: Phase,
 
 	/// Direct child PID while running, `None` otherwise.
-	pub PID:Option<u32>,
+	pub PID: Option<u32>,
 
 	/// Monotonic spawn generation.
-	pub Generation:u32,
+	pub Generation: u32,
 
 	/// Correlation key `<Name>#g<Generation>`.
-	pub Correlation:String,
+	pub Correlation: String,
 
 	/// When the current generation started.
-	pub Started_At:Option<tokio::time::Instant>,
+	pub Started_At: Option<tokio::time::Instant>,
 
 	/// When readiness was satisfied.
-	pub Ready_At:Option<tokio::time::Instant>,
+	pub Ready_At: Option<tokio::time::Instant>,
 
 	/// Restart budget count.
-	pub Restart_Attempts:u32,
+	pub Restart_Attempts: u32,
 
 	/// When the last restart was scheduled or recorded.
-	pub Last_Restart:Option<tokio::time::Instant>,
+	pub Last_Restart: Option<tokio::time::Instant>,
 
 	/// Deliberate stop suppression flag.
-	pub Restart_Suppressed:bool,
+	pub Restart_Suppressed: bool,
 
 	/// One-shot forced reload restart flag.
-	pub Force_Restart:bool,
+	pub Force_Restart: bool,
 
 	/// Whether a restart worker is currently launching.
-	pub Restart_In_Progress:bool,
+	pub Restart_In_Progress: bool,
 
 	/// Readiness state of the current generation.
-	pub Readiness:Readiness_State,
+	pub Readiness: Readiness_State,
 
 	/// Last readiness or runner failure text.
-	pub Last_Error:Option<String>,
+	pub Last_Error: Option<String>,
 
 	/// Configured readiness budget of the current generation.
-	pub Readiness_Timeout:Duration,
+	pub Readiness_Timeout: Duration,
 
 	/// Settled facts of the last ended generation.
-	pub Last_Exit:Option<Exit_Facts>,
+	pub Last_Exit: Option<Exit_Facts>,
 
 	/// Shutdown order of the current specification.
-	pub Shutdown_Order:u32,
+	pub Shutdown_Order: u32,
 }
 
 /// What the runtime must do for a stop request.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Stop_Effect {
-
 	/// Cancel the active child attempt (with its last known PID).
 	Cancel_Child {
 		/// Last known direct child PID.
-		PID:Option<u32>,
+		PID: Option<u32>,
 	},
 
 	/// A pending backoff restart was cancelled; no child exists.
@@ -218,102 +212,100 @@ pub(crate) enum Stop_Effect {
 /// Mutable state owned by one named supervisor.
 #[derive(Clone, Debug)]
 pub struct Supervisor_State {
-
 	/// Stable child identity.
-	pub Name:String,
+	pub Name: String,
 
 	/// Current lifecycle phase.
-	pub Phase:Phase,
+	pub Phase: Phase,
 
 	/// Direct child PID while running.
-	pub PID:Option<u32>,
+	pub PID: Option<u32>,
 
 	/// Monotonic spawn generation.
-	pub Generation:u32,
+	pub Generation: u32,
 
 	/// When the current generation started.
-	pub Started_At:Option<tokio::time::Instant>,
+	pub Started_At: Option<tokio::time::Instant>,
 
 	/// When readiness was satisfied.
-	pub Ready_At:Option<tokio::time::Instant>,
+	pub Ready_At: Option<tokio::time::Instant>,
 
 	/// Restart policy installed by the current specification.
-	pub Restart:Restart_Policy,
+	pub Restart: Restart_Policy,
 
 	/// Restart budget count.
-	pub Restart_Attempts:u32,
+	pub Restart_Attempts: u32,
 
 	/// When the last restart was scheduled or recorded.
-	pub Last_Restart:Option<tokio::time::Instant>,
+	pub Last_Restart: Option<tokio::time::Instant>,
 
 	/// Deliberate stop suppression flag.
-	pub Restart_Suppressed:bool,
+	pub Restart_Suppressed: bool,
 
 	/// One-shot forced reload restart flag.
-	pub Force_Restart:bool,
+	pub Force_Restart: bool,
 
 	/// Whether a restart worker is currently launching.
-	pub Restart_In_Progress:bool,
+	pub Restart_In_Progress: bool,
 
 	/// Readiness state of the current generation.
-	pub Readiness:Readiness_State,
+	pub Readiness: Readiness_State,
 
 	/// Last readiness or runner failure text.
-	pub Last_Error:Option<String>,
+	pub Last_Error: Option<String>,
 
 	/// Configured readiness budget of the current generation.
-	pub Readiness_Timeout:Duration,
+	pub Readiness_Timeout: Duration,
 
 	/// Settled facts of the last ended generation.
-	pub Last_Exit:Option<Exit_Facts>,
+	pub Last_Exit: Option<Exit_Facts>,
 
 	/// Shutdown order of the current specification.
-	pub Shutdown_Order:u32,
+	pub Shutdown_Order: u32,
 
 	/// Grace used by the stop fallback.
-	pub Stop_Grace:Duration,
+	pub Stop_Grace: Duration,
 }
 
 impl Supervisor_State {
-
 	/// An idle supervisor state for `Name`.
-	pub fn New(Name:&str) -> Self {
+	pub fn New(Name: &str) -> Self {
 		Self {
-			Name:Name.to_string(),
+			Name: Name.to_string(),
 
-			Phase:Phase::Idle,
+			Phase: Phase::Idle,
 
-			PID:None,
+			PID: None,
 
-			Generation:0,
+			Generation: 0,
 
-			Started_At:None,
+			Started_At: None,
 
-			Ready_At:None,
+			Ready_At: None,
 
-			Restart:Restart_Policy::Never,
+			Restart: Restart_Policy::Never,
 
-			Restart_Attempts:0,
+			Restart_Attempts: 0,
 
-			Last_Restart:None,
+			Last_Restart: None,
 
-			Restart_Suppressed:false,
+			Restart_Suppressed: false,
 
-			Force_Restart:false,
+			Force_Restart: false,
 
-			Restart_In_Progress:false,
+			Restart_In_Progress: false,
 
-			Readiness:Readiness_State::Pending,
+			Readiness: Readiness_State::Pending,
 
-			Last_Error:None,
+			Last_Error: None,
 
-			Readiness_Timeout:Duration::ZERO,
+			Readiness_Timeout: Duration::ZERO,
 
-			Last_Exit:None,
+			Last_Exit: None,
 
-			Shutdown_Order:0,
+			Shutdown_Order: 0,
 
-			Stop_Grace:Duration::from_millis(500),
+			Stop_Grace: Duration::from_millis(500),
 		}
 	}
 
@@ -325,39 +317,39 @@ impl Supervisor_State {
 	/// Cloneable typed snapshot of every field.
 	pub fn Snapshot(&self) -> Supervisor_Snapshot {
 		Supervisor_Snapshot {
-			Name:self.Name.clone(),
+			Name: self.Name.clone(),
 
-			Phase:self.Phase,
+			Phase: self.Phase,
 
-			PID:self.PID,
+			PID: self.PID,
 
-			Generation:self.Generation,
+			Generation: self.Generation,
 
-			Correlation:self.Correlation(),
+			Correlation: self.Correlation(),
 
-			Started_At:self.Started_At,
+			Started_At: self.Started_At,
 
-			Ready_At:self.Ready_At,
+			Ready_At: self.Ready_At,
 
-			Restart_Attempts:self.Restart_Attempts,
+			Restart_Attempts: self.Restart_Attempts,
 
-			Last_Restart:self.Last_Restart,
+			Last_Restart: self.Last_Restart,
 
-			Restart_Suppressed:self.Restart_Suppressed,
+			Restart_Suppressed: self.Restart_Suppressed,
 
-			Force_Restart:self.Force_Restart,
+			Force_Restart: self.Force_Restart,
 
-			Restart_In_Progress:self.Restart_In_Progress,
+			Restart_In_Progress: self.Restart_In_Progress,
 
-			Readiness:self.Readiness,
+			Readiness: self.Readiness,
 
-			Last_Error:self.Last_Error.clone(),
+			Last_Error: self.Last_Error.clone(),
 
-			Readiness_Timeout:self.Readiness_Timeout,
+			Readiness_Timeout: self.Readiness_Timeout,
 
-			Last_Exit:self.Last_Exit.clone(),
+			Last_Exit: self.Last_Exit.clone(),
 
-			Shutdown_Order:self.Shutdown_Order,
+			Shutdown_Order: self.Shutdown_Order,
 		}
 	}
 
@@ -375,9 +367,9 @@ impl Supervisor_State {
 	pub fn Begin_Attempt(
 		&mut self,
 
-		Specification:&ChildSpecification,
+		Specification: &ChildSpecification,
 
-		Now:tokio::time::Instant,
+		Now: tokio::time::Instant,
 	) {
 		self.Generation = self.Generation.saturating_add(1);
 
@@ -408,11 +400,11 @@ impl Supervisor_State {
 	pub fn Note_Spawned(
 		&mut self,
 
-		PID:u32,
+		PID: u32,
 
-		Immediate:bool,
+		Immediate: bool,
 
-		Now:tokio::time::Instant,
+		Now: tokio::time::Instant,
 	) {
 		self.PID = Some(PID);
 
@@ -436,7 +428,7 @@ impl Supervisor_State {
 	}
 
 	/// Marks the current generation ready; stale generations return false.
-	pub fn Note_Ready(&mut self, Now:tokio::time::Instant) -> bool {
+	pub fn Note_Ready(&mut self, Now: tokio::time::Instant) -> bool {
 		if self.Phase != Phase::Starting {
 			return false;
 		}
@@ -451,7 +443,7 @@ impl Supervisor_State {
 	}
 
 	/// Marks readiness failed for a still-starting generation.
-	pub fn Note_Readiness_Failed(&mut self, Error:String) -> bool {
+	pub fn Note_Readiness_Failed(&mut self, Error: String) -> bool {
 		if self.Phase != Phase::Starting {
 			return false;
 		}
@@ -475,7 +467,7 @@ impl Supervisor_State {
 
 				self.Force_Restart = false;
 
-				Stop_Effect::Cancel_Child { PID:self.PID }
+				Stop_Effect::Cancel_Child { PID: self.PID }
 			},
 
 			Phase::Backing_Off => {
@@ -495,14 +487,14 @@ impl Supervisor_State {
 	}
 
 	/// Drops the PID and records the exit facts.
-	pub fn Clear_Child(&mut self, Facts:Exit_Facts) {
+	pub fn Clear_Child(&mut self, Facts: Exit_Facts) {
 		self.PID = None;
 
 		self.Last_Exit = Some(Facts);
 	}
 
 	/// Settles a stop or readiness failure.
-	pub fn Note_Stopped(&mut self, Facts:Option<Exit_Facts>) {
+	pub fn Note_Stopped(&mut self, Facts: Option<Exit_Facts>) {
 		self.PID = None;
 
 		if let Some(Facts) = Facts {
@@ -520,7 +512,7 @@ impl Supervisor_State {
 	pub fn Decide_Restart(
 		&mut self,
 
-		Now:tokio::time::Instant,
+		Now: tokio::time::Instant,
 	) -> Restart_Decision {
 		let Force = self.Force_Restart;
 
@@ -530,7 +522,7 @@ impl Supervisor_State {
 			self.Phase = Phase::Stopped;
 
 			return Restart_Decision::Do_Not_Restart {
-				Reason:Restart_Refusal::Suppressed,
+				Reason: Restart_Refusal::Suppressed,
 			};
 		}
 
@@ -540,7 +532,7 @@ impl Supervisor_State {
 					self.Phase = Phase::Stopped;
 
 					return Restart_Decision::Do_Not_Restart {
-						Reason:Restart_Refusal::Policy_Never,
+						Reason: Restart_Refusal::Policy_Never,
 					};
 				},
 
@@ -581,13 +573,13 @@ impl Supervisor_State {
 			Restart_Decision::Restart_After {
 				Delay,
 
-				Attempt:self.Restart_Attempts,
+				Attempt: self.Restart_Attempts,
 			}
 		} else {
 			self.Phase = Phase::Stopped;
 
 			Restart_Decision::Do_Not_Restart {
-				Reason:Restart_Refusal::Exhausted,
+				Reason: Restart_Refusal::Exhausted,
 			}
 		}
 	}
@@ -622,9 +614,9 @@ impl Supervisor_State {
 	pub fn Schedule_Reload_Restart(
 		&mut self,
 
-		Delay:Duration,
+		Delay: Duration,
 
-		Now:tokio::time::Instant,
+		Now: tokio::time::Instant,
 	) -> Restart_Decision {
 		self.Restart_Suppressed = false;
 
@@ -636,7 +628,10 @@ impl Supervisor_State {
 
 		self.Phase = Phase::Backing_Off;
 
-		Restart_Decision::Restart_After { Delay, Attempt:self.Restart_Attempts }
+		Restart_Decision::Restart_After {
+			Delay,
+			Attempt: self.Restart_Attempts,
+		}
 	}
 
 	/// Atomically asks to begin a respawn; see `Restart_Begin`.
@@ -659,7 +654,7 @@ impl Supervisor_State {
 	}
 
 	/// Finishes a respawn attempt started with `Begin_Restart`.
-	pub fn End_Restart(&mut self, Success:bool) {
+	pub fn End_Restart(&mut self, Success: bool) {
 		if Success {
 			self.Restart_Attempts = 0;
 		}
@@ -676,33 +671,33 @@ mod Test {
 
 	fn State() -> Supervisor_State { Supervisor_State::New("child") }
 
-	fn Now_At(Millis:u64) -> tokio::time::Instant {
+	fn Now_At(Millis: u64) -> tokio::time::Instant {
 		tokio::time::Instant::now() + Duration::from_millis(Millis)
 	}
 
-	fn Facts(PID:u32) -> Exit_Facts {
+	fn Facts(PID: u32) -> Exit_Facts {
 		Exit_Facts {
 			PID,
 
-			Status:crate::Process::Status::Exited,
+			Status: crate::Process::Status::Exited,
 
-			ExitCode:Some(1),
+			ExitCode: Some(1),
 
-			Success:false,
+			Success: false,
 
-			Elapsed:Duration::from_millis(5),
+			Elapsed: Duration::from_millis(5),
 		}
 	}
 
-	fn Backoff(Attempts:u32, Reset_On_Start:bool) -> Restart_Policy {
+	fn Backoff(Attempts: u32, Reset_On_Start: bool) -> Restart_Policy {
 		Restart_Policy::Backoff {
-			Initial:Duration::from_millis(1_000),
+			Initial: Duration::from_millis(1_000),
 
-			Maximum:Duration::from_millis(16_000),
+			Maximum: Duration::from_millis(16_000),
 
-			Maximum_Attempts:Attempts,
+			Maximum_Attempts: Attempts,
 
-			Quiet_Window:Duration::from_secs(300),
+			Quiet_Window: Duration::from_secs(300),
 
 			Reset_On_Start,
 		}
@@ -734,9 +729,8 @@ mod Test {
 
 		assert_eq!(
 			State.Decide_Restart(Now_At(10)),
-
 			Restart_Decision::Do_Not_Restart {
-				Reason:Restart_Refusal::Exhausted
+				Reason: Restart_Refusal::Exhausted
 			}
 		);
 
@@ -751,15 +745,13 @@ mod Test {
 
 		assert!(matches!(
 			State.Decide_Restart(Now_At(0)),
-
 			Restart_Decision::Restart_After { .. }
 		));
 
 		assert!(matches!(
 			State.Decide_Restart(Now_At(1)),
-
 			Restart_Decision::Do_Not_Restart {
-				Reason:Restart_Refusal::Exhausted
+				Reason: Restart_Refusal::Exhausted
 			}
 		));
 
@@ -779,16 +771,14 @@ mod Test {
 
 		assert!(matches!(
 			State.Decide_Restart(Now_At(3)),
-
 			Restart_Decision::Do_Not_Restart {
-				Reason:Restart_Refusal::Exhausted
+				Reason: Restart_Refusal::Exhausted
 			}
 		));
 
 		// A quiet window longer than 300 s resets the budget again.
 		assert!(matches!(
 			State.Decide_Restart(Now_At(300_003)),
-
 			Restart_Decision::Restart_After { .. }
 		));
 	}
@@ -805,9 +795,8 @@ mod Test {
 
 		assert_eq!(
 			State.Decide_Restart(Now_At(0)),
-
 			Restart_Decision::Do_Not_Restart {
-				Reason:Restart_Refusal::Suppressed
+				Reason: Restart_Refusal::Suppressed
 			}
 		);
 
@@ -822,9 +811,8 @@ mod Test {
 
 		assert_eq!(
 			State.Decide_Restart(Now_At(0)),
-
 			Restart_Decision::Do_Not_Restart {
-				Reason:Restart_Refusal::Policy_Never
+				Reason: Restart_Refusal::Policy_Never
 			}
 		);
 	}
@@ -890,8 +878,7 @@ mod Test {
 
 		assert_eq!(
 			State.Request_Stop(),
-
-			Stop_Effect::Cancel_Child { PID:Some(77) }
+			Stop_Effect::Cancel_Child { PID: Some(77) }
 		);
 
 		State.Note_Stopped(Some(Facts(77)));
@@ -929,9 +916,8 @@ mod Test {
 
 		assert_eq!(
 			State.Decide_Restart(Now_At(1)),
-
 			Restart_Decision::Do_Not_Restart {
-				Reason:Restart_Refusal::Suppressed
+				Reason: Restart_Refusal::Suppressed
 			}
 		);
 
@@ -958,8 +944,7 @@ mod Test {
 
 		assert_eq!(
 			State.Request_Stop(),
-
-			Stop_Effect::Cancel_Child { PID:Some(31) }
+			Stop_Effect::Cancel_Child { PID: Some(31) }
 		);
 
 		assert_eq!(State.Phase, Phase::Stopping);
@@ -974,9 +959,8 @@ mod Test {
 
 		assert_eq!(
 			State.Decide_Restart(Now_At(1)),
-
 			Restart_Decision::Do_Not_Restart {
-				Reason:Restart_Refusal::Suppressed
+				Reason: Restart_Refusal::Suppressed
 			}
 		);
 	}
@@ -1101,7 +1085,12 @@ mod Test {
 	fn Emit_Held_Law_Rows_For_Closed_Families_And_Restart_Budget_Coverage() {
 		let mut Rows = Carrier::Contract_Law_Rows();
 
-		Rows.push(Carrier::Verify_Coverage_Monotonicity(Carrier::ContainerCount::New(1), Carrier::ContainerCount::New(2), Carrier::ContainerCount::New(4), "restart budget coverage is monotone over required restarts"));
+		Rows.push(Carrier::Verify_Coverage_Monotonicity(
+			Carrier::ContainerCount::New(1),
+			Carrier::ContainerCount::New(2),
+			Carrier::ContainerCount::New(4),
+			"restart budget coverage is monotone over required restarts",
+		));
 
 		assert!(Carrier::Assert_Held_Laws(&Rows).Validate().is_ok());
 	}

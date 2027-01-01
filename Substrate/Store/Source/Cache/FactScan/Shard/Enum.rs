@@ -16,7 +16,6 @@
 /// One upstream source-group shard of the fact-scan cache.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum FactScanShard {
-
 	/// `vs/base` and its upstream subtree.
 	Base,
 
@@ -43,7 +42,6 @@ pub enum FactScanShard {
 }
 
 impl FactScanShard {
-
 	/// The lowercase directory name of this shard.
 	pub fn Name(&self) -> &'static str {
 		match self {

@@ -7,14 +7,12 @@
 
 #[test]
 fn Fn() {
-
 	let Steps = Settled();
 
 	assert_eq!(Steps.len(), 8, "the plan has eight non-retire steps");
 
 	assert!(
 		Steps.iter().all(|Each| Each.Outcome == "Settled"),
-
 		"every step is Settled"
 	);
 
@@ -29,7 +27,6 @@ fn Fn() {
 
 	assert_eq!(
 		Receipt.Output,
-
 		LibraryStore::Workflow::Procedure::Plan_Digest::Fn(&Steps)
 	);
 
@@ -37,7 +34,7 @@ fn Fn() {
 
 	assert_eq!(Receipt.Verdict, "admitted");
 
-	let Prefix:String = Receipt.Output.chars().take(12).collect();
+	let Prefix: String = Receipt.Output.chars().take(12).collect();
 
 	assert_eq!(Receipt.ID, format!("debug-mountain-{Prefix}"));
 }

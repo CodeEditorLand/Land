@@ -7,9 +7,9 @@
 //!   `Ok(0)` and leaves everything untouched (no directory or shard is
 //!   created).
 //! - When the legacy database exists, every row is copied into its shard: a
-//!   well-formed `LFC1` record routes to `Of::Relative(Envelope.Relative)`;
-//!   an undecodable, foreign or raw row keeps its record bytes in `Other`.
-//!   Each shard is opened strictly, written through `Session::Write_Raw` (so
+//!   well-formed `LFC1` record routes to `Of::Relative(Envelope.Relative)`; an
+//!   undecodable, foreign or raw row keeps its record bytes in `Other`. Each
+//!   shard is opened strictly, written through `Session::Write_Raw` (so
 //!   identical record bytes are an idempotent no-op), flushed explicitly and
 //!   closed, and only after every flush succeeds is the legacy `records.redb`
 //!   file removed.
@@ -31,9 +31,9 @@
 //! ## Limits
 //!
 //! - The legacy database is read once through the shared read-only open; a
-//!   legacy database that is corrupt or locked fails the migration and stays
-//!   in place. Record write timestamps are re-stamped by the shard sessions
-//!   (the cache is advisory and age only drives pruning).
+//!   legacy database that is corrupt or locked fails the migration and stays in
+//!   place. Record write timestamps are re-stamped by the shard sessions (the
+//!   cache is advisory and age only drives pruning).
 //! - A corrupt shard database that fails to open is not deleted (it may be a
 //!   live writer); the migration fails, new shards are rolled back and the
 //!   legacy file stays for a later retry. Rest's migration verifier repairs
@@ -41,16 +41,15 @@
 
 /// Copy a legacy single-database cache into the source-group shards.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
+	Configuration: &Hosted::FactScan::Configuration::FactScanConfigurationRow,
 ) -> Result<usize, String> {
-
 	let Legacy_Path = super::super::Path::Fn(Configuration);
 
 	if !Legacy_Path.is_file() {
 		return Ok(0);
 	}
 
-	let Pre_Existing:BBTreeSet<FactScanShard> = super::All::Fn()
+	let Pre_Existing: BBTreeSet<FactScanShard> = super::All::Fn()
 		.into_iter()
 		.filter(|Shard| super::Path::Fn(Configuration, *Shard).is_file())
 		.collect();
@@ -72,13 +71,9 @@ pub fn Fn(
 	for (Shard, Each) in Tallies {
 		super::Metrics::Migration(
 			Shard,
-
 			Each.Migrated,
-
 			Each.Kept,
-
 			Each.Undecodable,
-
 			0,
 		);
 	}
@@ -86,7 +81,6 @@ pub fn Fn(
 	std::fs::remove_file(&Legacy_Path).map_err(|Why| {
 		format!(
 			"remove migrated legacy cache `{}`: {Why}",
-
 			Legacy_Path.display()
 		)
 	})?;
@@ -96,33 +90,33 @@ pub fn Fn(
 
 #[derive(Default)]
 struct Tally {
+	Migrated: u64,
 
-	Migrated:u64,
+	Kept: u64,
 
-	Kept:u64,
-
-	Undecodable:u64,
+	Undecodable: u64,
 }
 
 /// Copy every legacy row into its shard and flush every touched shard.
 fn Copy(
-	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
+	Configuration: &Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
-	Legacy_Path:&std::path::Path,
+	Legacy_Path: &std::path::Path,
 ) -> Result<(usize, BBTreeMap<FactScanShard, Tally>), String> {
-
 	let Database = Tabular::Storage::Open::Access::Read::Fn(Legacy_Path)?;
 
 	let Read = Database
 		.begin_read()
 		.map_err(|Why| format!("legacy cache begin read: {Why}"))?;
 
-	let mut Shards:BBTreeMap<FactScanShard, super::super::Session::FactScanSession> =
-		BBTreeMap::new();
+	let mut Shards: BBTreeMap<
+		FactScanShard,
+		super::super::Session::FactScanSession,
+	> = BBTreeMap::new();
 
 	let mut Migrated = 0usize;
 
-	let mut Tallies:BBTreeMap<FactScanShard, Tally> = BBTreeMap::new();
+	let mut Tallies: BBTreeMap<FactScanShard, Tally> = BBTreeMap::new();
 
 	match Read.open_table(Tabular::Storage::Table::Cache::FactScan::Const) {
 		Ok(Table) => {
@@ -130,8 +124,9 @@ fn Copy(
 				.iter()
 				.map_err(|Why| format!("legacy cache iterate: {Why}"))?
 			{
-				let (Key, Value) = Each
-					.map_err(|Why| format!("legacy cache iterate row: {Why}"))?;
+				let (Key, Value) = Each.map_err(|Why| {
+					format!("legacy cache iterate row: {Why}")
+				})?;
 
 				let Key = Key.value().to_string();
 
@@ -203,12 +198,11 @@ fn Copy(
 
 /// Remove shard databases created by a failed copy; pre-existing shards stay.
 fn Rollback(
-	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
+	Configuration: &Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
-	Pre_Existing:&BBTreeSet<FactScanShard>,
+	Pre_Existing: &BBTreeSet<FactScanShard>,
 ) -> BBTreeSet<FactScanShard> {
-
-	let mut Rolled_Back:BBTreeSet<FactScanShard> = BBTreeSet::new();
+	let mut Rolled_Back: BBTreeSet<FactScanShard> = BBTreeSet::new();
 
 	for Shard in super::All::Fn() {
 		if Pre_Existing.contains(&Shard) {
@@ -230,7 +224,6 @@ fn Rollback(
 }
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use redb::{ReadableDatabase, ReadableTable};
 
 use super::FactScanShard;

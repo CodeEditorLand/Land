@@ -2,8 +2,7 @@
 
 /// Write the expanded form into `Target` (`OUT_DIR/Expanded/<File>`): the
 /// final expansion the compiler builds from the template in `Generated/`.
-pub(in crate::Registry) fn Fn(File:&str, Text:&str) -> Result<(), String> {
-
+pub(in crate::Registry) fn Fn(File: &str, Text: &str) -> Result<(), String> {
 	Eliminate::Stage::Emit::Write(
 		&Path::new(
 			&Hosted::Environment::Typed::ReadOutDirectory()
@@ -11,9 +10,7 @@ pub(in crate::Registry) fn Fn(File:&str, Text:&str) -> Result<(), String> {
 		)
 		.join("Expanded")
 		.join(File),
-
 		Text,
-
 		Producer,
 	)
 	.map(|_| ())

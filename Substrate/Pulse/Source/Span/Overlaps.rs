@@ -2,14 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&Span::PulseSpan, &Span::PulseSpan) -> bool` MUST report intersecting spans.
+//! - `Fn(&Span::PulseSpan, &Span::PulseSpan) -> bool` MUST report intersecting
+//!   spans.
 //!
 //! ## Limits
 //!
 //! - Touching endpoints do not overlap.
 
 /// Whether two spans overlap in time.
-pub fn Fn(One:&super::PulseSpan, Other:&super::PulseSpan) -> bool {
-
+pub fn Fn(One: &super::PulseSpan, Other: &super::PulseSpan) -> bool {
 	One.Body.Start < Other.Body.End && Other.Body.Start < One.Body.End
 }

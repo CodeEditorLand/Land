@@ -7,16 +7,13 @@
 /// `ExtHostRPC::Split` refuses a method segment containing `/`.
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		ExtHostRPC::Split::Fn("ExtHostRPC/Main"),
-
 		Some(("Main".to_string(), None))
 	);
 
 	assert_eq!(
 		ExtHostRPC::Split::Fn("ExtHostRPC/Main/$foo"),
-
 		Some(("Main".to_string(), Some("$foo".to_string())))
 	);
 

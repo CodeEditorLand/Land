@@ -15,7 +15,6 @@
 
 /// A pure key-and-value projection.
 pub trait EntryDescriptor {
-
 	/// The source key type.
 	type SourceKey: Key;
 
@@ -32,9 +31,9 @@ pub trait EntryDescriptor {
 	fn Project_Entry(
 		&self,
 
-		Key:&Self::SourceKey,
+		Key: &Self::SourceKey,
 
-		Value:Self::SourceValue,
+		Value: Self::SourceValue,
 	) -> Result<(Self::DestinationKey, Self::OutputValue), ProjectError>;
 
 	/// Whether the key projection is affine.

@@ -11,9 +11,8 @@
 //! - Reads the store only; the fix is a migration or a schema bump.
 
 /// Every stored projection schema matches its family.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	// Schema drift: a stored projection whose schema no longer matches the
 	// family's current SCHEMA is a migration that has not been written.
@@ -21,11 +20,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	{
 		Out.push(One(
 			"Schema_Migration_Safe",
-
 			&format!("Schema/{Family}"),
-
 			"Error",
-
 			&format!(
 				"stored schema `{Stored}` != current `{Current}`; write a \
 				 migration or bump the schema"

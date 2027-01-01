@@ -2,14 +2,13 @@
 
 /// Reduce a program body to declarations and imports.
 pub(in crate::TypeScript) fn Fn(
-	Body:&[Statement<'_>],
+	Body: &[Statement<'_>],
 
-	Text:&str,
+	Text: &str,
 ) -> Summary::Type::SyntacticSummaryRow {
+	let mut Items: Vec<Summary::Item::SummaryItemRow> = Vec::new();
 
-	let mut Items:Vec<Summary::Item::SummaryItemRow> = Vec::new();
-
-	let mut Imports:Vec<String> = Vec::new();
+	let mut Imports: Vec<String> = Vec::new();
 
 	for Each in Body {
 		match Each {
@@ -37,9 +36,7 @@ pub(in crate::TypeScript) fn Fn(
 }
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::ast::{Declaration, Statement};
-
 use oxc_span::SourceType as OxcSourceType;
 
 use crate::{Summary, TypeScript::Read::Record::Fn as Record};

@@ -18,11 +18,10 @@ use super::{DFA_Size_Limit, Nest_Limit, Options, Size_Limit};
 
 /// Compiles one bounded regular expression with the given flags.
 pub fn Fn(
-	Pattern:&str,
+	Pattern: &str,
 
-	Options:&Options::CompileOptionsRow,
+	Options: &Options::CompileOptionsRow,
 ) -> Result<regex::Regex, String> {
-
 	regex::RegexBuilder::new(Pattern)
 		.case_insensitive(Options.Case_Insensitive)
 		.multi_line(Options.Multi_Line)

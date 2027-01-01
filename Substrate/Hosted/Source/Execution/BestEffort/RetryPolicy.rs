@@ -34,65 +34,63 @@
 //!   exhaustion.
 
 /// The largest attempt budget any policy can hold.
-pub const MAX_ATTEMPTS:u32 = 16;
+pub const MAX_ATTEMPTS: u32 = 16;
 
 /// A bounded attempt budget with a fixed or exponential backoff between
 /// attempts.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct RetryPolicy {
-
 	/// Clamped attempt bound, at least one.
-	max_attempts:u32,
+	max_attempts: u32,
 
 	/// Fixed delay, or the base delay for an exponential policy.
-	backoff:std::time::Duration,
+	backoff: std::time::Duration,
 
 	/// Largest delay an exponential policy sleeps; equal to `backoff` for a
 	/// fixed policy.
-	max_backoff:std::time::Duration,
+	max_backoff: std::time::Duration,
 
 	/// Whether the delay doubles from `backoff` up to `max_backoff`.
-	exponential:bool,
+	exponential: bool,
 
 	/// Whether a consuming runtime settles exhausted retries as degraded.
-	best_effort:bool,
+	best_effort: bool,
 }
 
 impl RetryPolicy {
-
 	/// Build a policy that tries at most `max_attempts` times (clamped to
 	/// `1..=MAX_ATTEMPTS`) with no backoff.
-	pub const fn new(max_attempts:u32) -> Self {
+	pub const fn new(max_attempts: u32) -> Self {
 		Self {
-			max_attempts:clamp_attempts(max_attempts),
+			max_attempts: clamp_attempts(max_attempts),
 
-			backoff:std::time::Duration::ZERO,
+			backoff: std::time::Duration::ZERO,
 
-			max_backoff:std::time::Duration::ZERO,
+			max_backoff: std::time::Duration::ZERO,
 
-			exponential:false,
+			exponential: false,
 
-			best_effort:false,
+			best_effort: false,
 		}
 	}
 
 	/// Build a policy with a bounded attempt count and a fixed backoff slept
 	/// between attempts.
 	pub const fn with_backoff(
-		max_attempts:u32,
+		max_attempts: u32,
 
-		backoff:std::time::Duration,
+		backoff: std::time::Duration,
 	) -> Self {
 		Self {
-			max_attempts:clamp_attempts(max_attempts),
+			max_attempts: clamp_attempts(max_attempts),
 
 			backoff,
 
-			max_backoff:backoff,
+			max_backoff: backoff,
 
-			exponential:false,
+			exponential: false,
 
-			best_effort:false,
+			best_effort: false,
 		}
 	}
 
@@ -102,22 +100,22 @@ impl RetryPolicy {
 	/// `crate::Backoff::Exponential::Fn`. A zero `base` or zero `maximum`
 	/// sleeps zero, and `base` at or above `maximum` sleeps `maximum`.
 	pub const fn with_exponential_backoff(
-		max_attempts:u32,
+		max_attempts: u32,
 
-		base:std::time::Duration,
+		base: std::time::Duration,
 
-		maximum:std::time::Duration,
+		maximum: std::time::Duration,
 	) -> Self {
 		Self {
-			max_attempts:clamp_attempts(max_attempts),
+			max_attempts: clamp_attempts(max_attempts),
 
-			backoff:base,
+			backoff: base,
 
-			max_backoff:maximum,
+			max_backoff: maximum,
 
-			exponential:true,
+			exponential: true,
 
-			best_effort:false,
+			best_effort: false,
 		}
 	}
 
@@ -149,13 +147,11 @@ impl RetryPolicy {
 	/// then the delay doubles until it reaches
 	/// [`max_backoff`](Self::max_backoff). The computation is total and
 	/// deterministic (no jitter).
-	pub fn backoff_for_attempt(&self, attempt:u32) -> std::time::Duration {
+	pub fn backoff_for_attempt(&self, attempt: u32) -> std::time::Duration {
 		if self.exponential {
 			crate::Backoff::Exponential::Fn(
 				attempt.saturating_sub(1),
-
 				self.backoff,
-
 				self.max_backoff,
 			)
 		} else {
@@ -168,13 +164,11 @@ impl RetryPolicy {
 }
 
 impl Default for RetryPolicy {
-
 	fn default() -> Self { Self::none() }
 }
 
 /// Clamp an attempt request into `1..=MAX_ATTEMPTS`.
-const fn clamp_attempts(max_attempts:u32) -> u32 {
-
+const fn clamp_attempts(max_attempts: u32) -> u32 {
 	if max_attempts < 1 {
 		1
 	} else if max_attempts > MAX_ATTEMPTS {

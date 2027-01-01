@@ -13,13 +13,12 @@
 
 /// The contiguous migration chain for one kind from `From` to `To`.
 pub fn Fn(
-	Kind:Kind::DerivedKindEnum,
+	Kind: Kind::DerivedKindEnum,
 
-	From:u32,
+	From: u32,
 
-	To:u32,
+	To: u32,
 ) -> Result<Vec<Step::MigrationStepType>, String> {
-
 	if From == To {
 		return Ok(Vec::new());
 	}
@@ -27,12 +26,11 @@ pub fn Fn(
 	if From > To {
 		return Err(format!(
 			"derived kind `{}` cannot migrate schema version {From} down to {To}",
-
 			Kind.Name()
 		));
 	}
 
-	let mut Out:Vec<Step::MigrationStepType> = Vec::new();
+	let mut Out: Vec<Step::MigrationStepType> = Vec::new();
 
 	let mut Cursor = From;
 
@@ -43,11 +41,9 @@ pub fn Fn(
 				Each.Kind == Kind && Each.From == Cursor && Each.To > Cursor
 			})
 			.copied()
-
 		else {
 			return Err(format!(
 				"derived kind `{}` has no migration step from schema version {Cursor} to {To}",
-
 				Kind.Name()
 			));
 		};
@@ -55,9 +51,7 @@ pub fn Fn(
 		if Step.To > To {
 			return Err(format!(
 				"derived kind `{}` migration step `{}` overshoots schema version {To}",
-
 				Kind.Name(),
-
 				Step.Change
 			));
 		}
@@ -71,5 +65,4 @@ pub fn Fn(
 }
 
 use super::{All, Step};
-
 use crate::Derived::Kind;

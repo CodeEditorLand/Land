@@ -1,7 +1,6 @@
 //! # Lexical::Declare::Cursor::Next: Next
 
 impl<'a> super::DeclareCursor<'a> {
-
 	/// Consume and return the next non-trivia piece.
 	pub fn Next(&mut self) -> Option<&'a Piece> {
 		self.Skip();

@@ -11,8 +11,7 @@
 //! - Reads the store; the reducer runs in memory.
 
 /// Evaluate one Position key with provenance.
-pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
-
+pub fn Fn(Store: &Path, ID: &str) -> Result<Value, String> {
 	let Rows = crate::Lifecycle::Position::Derive::Fn(Store)?;
 
 	let Row = Rows
@@ -24,17 +23,11 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 		"Position {} family={} discovered={} modelled={} generated={} \
 		 implemented={} gap={}",
 		Row.Family,
-
 		Row.Family,
-
 		Row.Discovered,
-
 		Row.Modelled,
-
 		Row.Generated,
-
 		Row.Implemented,
-
 		Row.Gap
 	);
 
@@ -45,9 +38,9 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 	};
 
 	Ok(Value {
-		By:String::from("Position::Derive"),
+		By: String::from("Position::Derive"),
 
-		Digest:Projective::File::Digest_Of::Fn(&Text),
+		Digest: Projective::File::Digest_Of::Fn(&Text),
 
 		Inputs,
 

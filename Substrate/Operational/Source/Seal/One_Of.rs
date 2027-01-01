@@ -11,16 +11,15 @@
 //! - Pure delegation; no store reads.
 
 pub fn Fn(
-	Subject:&str,
+	Subject: &str,
 
-	ID:&str,
+	ID: &str,
 
-	Field:&str,
+	Field: &str,
 
-	Value:&str,
+	Value: &str,
 
-	Allowed:&[&str],
+	Allowed: &[&str],
 ) -> Result<(), String> {
-
 	Kernel::Identity::OneOf::Fn(Subject, ID, Field, Value, Allowed)
 }

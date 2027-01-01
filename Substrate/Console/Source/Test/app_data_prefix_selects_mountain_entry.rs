@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Root = TestSupport::Scratch::Dir::Fn("ConsoleAppDataProbe", "");
 
 	std::fs::create_dir_all(Root.join("land.editor.mountain-zeta"))
@@ -16,9 +15,7 @@ fn Fn() {
 	assert_eq!(
 		In(&Root.to_string_lossy().into_owned())
 			.expect("a matching entry is found"),
-
 		Root.join("land.editor.mountain-alpha").to_string_lossy().into_owned(),
-
 		"the first matching entry by name is selected"
 	);
 
@@ -28,13 +25,11 @@ fn Fn() {
 
 	assert!(
 		In(&Empty.to_string_lossy()).is_none(),
-
 		"a base with no matching entry yields none"
 	);
 
 	assert!(
 		In(&Root.join("Absent").to_string_lossy()).is_none(),
-
 		"an unreadable base yields none"
 	);
 

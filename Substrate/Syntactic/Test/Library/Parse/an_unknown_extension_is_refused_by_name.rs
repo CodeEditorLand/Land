@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let At = TestSupport::Scratch::File::Fn("syntax", "unknown", "zzz");
 
 	std::fs::write(&At, "whatever").expect("write");
@@ -11,7 +10,10 @@ fn Fn() {
 
 	TestSupport::Scratch::Clean::Fn(&At);
 
-	assert_eq!(Fault, Syntactic::Fault::SyntacticFaultEnum::Unknown(String::from("zzz")));
+	assert_eq!(
+		Fault,
+		Syntactic::Fault::SyntacticFaultEnum::Unknown(String::from("zzz"))
+	);
 }
 
 use std::path::Path;

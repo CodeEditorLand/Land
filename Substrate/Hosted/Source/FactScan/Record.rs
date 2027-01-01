@@ -28,64 +28,62 @@ use serde::{Deserialize, Serialize};
 /// One cache record: an identity envelope and the cached value.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct FactScanRecordRow<Payload> {
-
 	/// Record schema tag (`FactScan::Schema`).
-	pub Schema:String,
+	pub Schema: String,
 
 	/// The content-addressed key that names this record.
-	pub Key:String,
+	pub Key: String,
 
 	/// The collector version the value was produced with.
-	pub Version:String,
+	pub Version: String,
 
 	/// The walk-relative path of the file.
-	pub Relative:String,
+	pub Relative: String,
 
 	/// The SHA-256 of the file content the value was produced from.
-	pub Content_SHA256:String,
+	pub Content_SHA256: String,
 
 	/// The digest of the declared fact kinds (contributions only).
-	pub Kinds_SHA256:String,
+	pub Kinds_SHA256: String,
 
 	/// The digest of the merged enum/const table (contributions only).
-	pub Enums_SHA256:String,
+	pub Enums_SHA256: String,
 
 	/// The cached value.
-	pub Data:Payload,
+	pub Data: Payload,
 }
 
 impl<Payload> FactScanRecordRow<Payload> {
-
 	/// Build a record envelope with the shared schema tag.
 	pub fn New(
-		Key:&str,
+		Key: &str,
 
-		Version:&str,
+		Version: &str,
 
-		Relative:&str,
+		Relative: &str,
 
-		Content_SHA256:&str,
+		Content_SHA256: &str,
 
-		Kinds_SHA256:&str,
+		Kinds_SHA256: &str,
 
-		Enums_SHA256:&str,
+		Enums_SHA256: &str,
 
-		Data:Payload,
+		Data: Payload,
 	) -> Self {
 		FactScanRecordRow {
-			Schema:super::Schema.to_string(),
+			Schema: super::Schema.to_string(),
 
-			Key:Key.to_string(),
+			Key: Key.to_string(),
 
-			Version:Version.to_string(),
+			Version: Version.to_string(),
 
-			Relative:Relative.to_string(),
+			Relative: Relative.to_string(),
 
-			Content_SHA256:Content_SHA256.to_string(),
+			Content_SHA256: Content_SHA256.to_string(),
 
-			Kinds_SHA256:Kinds_SHA256.to_string(),
+			Kinds_SHA256: Kinds_SHA256.to_string(),
 
-			Enums_SHA256:Enums_SHA256.to_string(),
+			Enums_SHA256: Enums_SHA256.to_string(),
 
 			Data,
 		}
@@ -96,13 +94,13 @@ impl<Payload> FactScanRecordRow<Payload> {
 	pub fn Matches_Content(
 		&self,
 
-		Key:&str,
+		Key: &str,
 
-		Version:&str,
+		Version: &str,
 
-		Relative:&str,
+		Relative: &str,
 
-		Content_SHA256:&str,
+		Content_SHA256: &str,
 	) -> bool {
 		self.Schema == super::Schema
 			&& self.Key == Key
@@ -117,7 +115,12 @@ impl<Payload> FactScanRecordRow<Payload> {
 	/// Path-keyed index records are looked up before the file content is read,
 	/// so their content hash is stored in the envelope and checked by the
 	/// producer's payload validation instead of the lookup.
-	pub fn Matches_Path(&self, Key:&str, Version:&str, Relative:&str) -> bool {
+	pub fn Matches_Path(
+		&self,
+		Key: &str,
+		Version: &str,
+		Relative: &str,
+	) -> bool {
 		self.Schema == super::Schema
 			&& self.Key == Key
 			&& self.Version == Version
@@ -129,20 +132,19 @@ impl<Payload> FactScanRecordRow<Payload> {
 	pub fn Matches(
 		&self,
 
-		Key:&str,
+		Key: &str,
 
-		Version:&str,
+		Version: &str,
 
-		Relative:&str,
+		Relative: &str,
 
-		Content_SHA256:&str,
+		Content_SHA256: &str,
 
-		Kinds_SHA256:&str,
+		Kinds_SHA256: &str,
 
-		Enums_SHA256:&str,
+		Enums_SHA256: &str,
 	) -> bool {
 		self.Matches_Content(Key, Version, Relative, Content_SHA256)
-
 			&& self.Kinds_SHA256 == Kinds_SHA256
 			&& self.Enums_SHA256 == Enums_SHA256
 	}
@@ -151,29 +153,24 @@ impl<Payload> FactScanRecordRow<Payload> {
 	pub fn Into_Data(
 		self,
 
-		Key:&str,
+		Key: &str,
 
-		Version:&str,
+		Version: &str,
 
-		Relative:&str,
+		Relative: &str,
 
-		Content_SHA256:&str,
+		Content_SHA256: &str,
 
-		Kinds_SHA256:&str,
+		Kinds_SHA256: &str,
 
-		Enums_SHA256:&str,
+		Enums_SHA256: &str,
 	) -> Option<Payload> {
 		if !self.Matches(
 			Key,
-
 			Version,
-
 			Relative,
-
 			Content_SHA256,
-
 			Kinds_SHA256,
-
 			Enums_SHA256,
 		) {
 			return None;

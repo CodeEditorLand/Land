@@ -12,10 +12,9 @@
 
 /// The cache directory of one source-group shard.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
+	Configuration: &Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
-	Shard:super::FactScanShard,
+	Shard: super::FactScanShard,
 ) -> std::path::PathBuf {
-
 	Configuration.Directory.join(Shard.Name())
 }

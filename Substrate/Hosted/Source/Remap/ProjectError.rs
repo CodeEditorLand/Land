@@ -17,7 +17,6 @@
 /// A projection failure.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum ProjectError {
-
 	/// Checked arithmetic overflowed the destination domain.
 	ArithmeticOverflow,
 
@@ -29,8 +28,7 @@ pub enum ProjectError {
 }
 
 impl fmt::Display for ProjectError {
-
-	fn fmt(&self, Formatter:&mut fmt::Formatter<'_>) -> fmt::Result {
+	fn fmt(&self, Formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
 		Formatter.write_str(match self {
 			Self::ArithmeticOverflow => "remap projection overflowed",
 

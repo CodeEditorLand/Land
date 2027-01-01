@@ -15,7 +15,6 @@
 use std::marker::PhantomData;
 
 use super::super::Actor::{Outbox, Proactor};
-
 use crate::Completion;
 
 /// Forwards `Operations` completions into the session actor's bounded mailbox.
@@ -24,11 +23,8 @@ pub(super) struct Forward<T, E>(pub(super) PhantomData<fn() -> (T, E)>);
 impl<T, E> Proactor for Forward<T, E>
 where
 	T: Send + 'static,
-
 	E: Send + 'static,
-
 {
-
 	type Completion = Completion<T, E>;
 
 	type Event = Completion<T, E>;
@@ -36,9 +32,9 @@ where
 	fn completed(
 		&mut self,
 
-		completion:Self::Completion,
+		completion: Self::Completion,
 
-		out:&mut Outbox<Self::Event>,
+		out: &mut Outbox<Self::Event>,
 	) {
 		out.push(completion);
 	}

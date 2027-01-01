@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut Each = Row();
 
 	Each.Plane = String::from("Nowhere");

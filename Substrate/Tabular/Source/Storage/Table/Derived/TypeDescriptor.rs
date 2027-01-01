@@ -13,7 +13,7 @@
 //!   derives them and `Maintain.Codegen.Transport` publishes them).
 
 /// One typed type-descriptor row.
-pub const Const:TableDefinition<'static, &'static str, &'static [u8]> =
+pub const Const: TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("DerivedTypeDescriptor");
 
 use redb::TableDefinition;

@@ -2,17 +2,12 @@
 
 #[test]
 fn Fn() {
-
 	assert!(
 		Cell::Check::Fn(&Cell::New::Fn(
 			"c".to_string(),
-
 			vec![Port::New::Fn("", Port_Direction::In, Port_Kind::Token)],
-
 			Vec::new(),
-
 			String::new(),
-
 			String::new(),
 		))
 		.is_err()
@@ -20,13 +15,9 @@ fn Fn() {
 
 	let Good = Cell::New::Fn(
 		"c".to_string(),
-
 		vec![Port::New::Fn("in", Port_Direction::In, Port_Kind::Token)],
-
 		vec![Attribute::New::Fn("k", "v")],
-
 		String::new(),
-
 		String::new(),
 	);
 

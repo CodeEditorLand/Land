@@ -11,15 +11,14 @@
 
 #[test]
 fn Fn() {
-
-	let NonLiteral:TokenStream2 = quote::quote! { Rail::when(Window) };
+	let NonLiteral: TokenStream2 = quote::quote! { Rail::when(Window) };
 
 	let Why = Nested_Attribute(&NonLiteral)
 		.expect_err("a non-literal path is refused");
 
 	assert!(Why.contains("expected"), "{Why}");
 
-	let RawFlag:TokenStream2 = quote::quote! { Rail::when("land_cap_window") };
+	let RawFlag: TokenStream2 = quote::quote! { Rail::when("land_cap_window") };
 
 	assert!(
 		Nested_Attribute(&RawFlag)
@@ -27,15 +26,14 @@ fn Fn() {
 			.contains("raw `land_cap_*` flag refused")
 	);
 
-	let BadPath:TokenStream2 = quote::quote! { Rail::when("Window") };
+	let BadPath: TokenStream2 = quote::quote! { Rail::when("Window") };
 
 	assert_eq!(
 		Nested_Attribute(&BadPath),
-
 		Err(String::from("expected a `Capability/<Name>` path"))
 	);
 
-	let BadName:TokenStream2 =
+	let BadName: TokenStream2 =
 		quote::quote! { Rail::when("Capability/Window Close") };
 
 	assert!(

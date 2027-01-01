@@ -1,7 +1,6 @@
 //! # Eliminate::Transform::Apply::Rewrite::Substitutor::Substitute_Tokens: replace inside a macro
 
 impl<'a> RewriteSubstitutor<'a> {
-
 	/// Replace the target inside a macro token stream: an identifier token
 	/// becomes the initialiser, and a `{Name}` format capture inside a string
 	/// literal is renamed only when the initialiser is a bare single-segment
@@ -9,7 +8,7 @@ impl<'a> RewriteSubstitutor<'a> {
 	/// capture grammar accepts an identifier, never a literal or a
 	/// multi-segment path (`{5}` is a positional argument index and
 	/// `{a::B}` an unknown named argument).
-	pub(super) fn Substitute_Tokens(&self, Tokens:&mut TokenStream) -> bool {
+	pub(super) fn Substitute_Tokens(&self, Tokens: &mut TokenStream) -> bool {
 		let mut Out = TokenStream::new();
 
 		let mut Replaced = false;
@@ -26,13 +25,13 @@ impl<'a> RewriteSubstitutor<'a> {
 									match Paren::Need(self.Replacement) {
 										true => {
 											Expr::Paren(syn::ExprParen {
-												attrs:vec![],
+												attrs: vec![],
 
-												expr:Box::new(
+												expr: Box::new(
 													self.Replacement.clone(),
 												),
 
-												paren_token:Default::default(),
+												paren_token: Default::default(),
 											})
 										},
 
@@ -88,18 +87,15 @@ impl<'a> RewriteSubstitutor<'a> {
 									let Renamed = Text
 										.replace(
 											&format!("{{{}}}", self.Target),
-
 											&format!("{{{InitText}}}"),
 										)
 										.replace(
 											&format!("{{{}:", self.Target),
-
 											&format!("{{{InitText}:"),
 										);
 
 									match Renamed
 										.parse::<proc_macro2::Literal>()
-
 									{
 										Ok(New) => {
 											New.to_tokens(&mut Out);
@@ -136,11 +132,8 @@ impl<'a> RewriteSubstitutor<'a> {
 }
 
 use proc_macro2::{Group, TokenStream, TokenTree};
-
 use quote::ToTokens;
-
 use syn::Expr;
 
 use crate::Transform::{Analyze::Live, Decide::Paren};
-
 use super::{super::Typed, RewriteSubstitutor};

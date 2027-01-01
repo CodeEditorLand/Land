@@ -12,17 +12,15 @@
 //!   rolls every stage back.
 
 /// Run the freeze pipeline and record the reduction.
-pub fn Fn(Store:&Path) -> Result<String, String> {
-
+pub fn Fn(Store: &Path) -> Result<String, String> {
 	// One transaction for the whole pipeline: the lock is sealed
 	// against the freezes this run derived (nested `Txn` joins the
 	// active transaction), and a failed verify rolls every stage
 	// back.
 	let Steps = crate::Foundation::Family::Txn::Fn(
 		Store,
-
 		|| -> Result<Vec<String>, String> {
-			let mut Out:Vec<String> = Vec::new();
+			let mut Out: Vec<String> = Vec::new();
 
 			for ID in ["Freeze::Derive", "Lock::Write", "Lock::Verify"] {
 				Out.push(crate::Flow::Reducer::Run(Store, ID)?);
@@ -44,11 +42,8 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	Ok(format!(
 		"reduce Freeze::Run -> {} lock(s), reduction {:?}: {}",
-
 		Locks.len(),
-
 		crate::Flow::Reduction::Append::Fn(Store, "Freeze::Run", &Digest, &[])?,
-
 		Steps.join("; ")
 	))
 }

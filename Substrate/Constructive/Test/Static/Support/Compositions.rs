@@ -1,13 +1,12 @@
 //! # Constructive::Test::Static::Support::Compositions
 
 pub fn Fn() -> Vec<Composition::Type> {
-
 	vec![Composition::Type {
-		ID:String::from("C"),
+		ID: String::from("C"),
 
-		Capabilities:vec![String::from("CommandRelay")],
+		Capabilities: vec![String::from("CommandRelay")],
 
-		Roots:Vec::new(),
+		Roots: Vec::new(),
 	}]
 }
 

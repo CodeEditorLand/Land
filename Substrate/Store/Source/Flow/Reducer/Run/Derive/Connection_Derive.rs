@@ -10,8 +10,7 @@
 //! - Runs inside the caller's transaction (`Family::Txn`).
 
 /// Derive Connection rows.
-pub fn Fn(Store:&Path) -> Result<String, String> {
-
+pub fn Fn(Store: &Path) -> Result<String, String> {
 	let Rows = crate::Flow::Connection::Derive::Fn(Store)?;
 
 	let Count = crate::Flow::Connection::Write(Store, &Rows)?;

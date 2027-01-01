@@ -226,7 +226,7 @@ The `CommandProvider.ExecuteCommand` lookup from step 10 is the same here.
       `ExtHostCommands$ExecuteContributedCommand`, the command id and argument,
       and a 30 s timeout.
 
-13. **[Cocoon][Cocoon] 🦋 Reverse dispatch**
+13. **[`Cocoon`][Cocoon] 🦋 Reverse dispatch**
     ([`Element/Cocoon/Source/Protocol/Reverse/Route/Value/ReverseRequests.ts`][Cocoon2]).
     - **Action:** [`Cocoon`][Cocoon] 🦋's [Vine][Vine] 🌿 gRPC server receives
       the request.

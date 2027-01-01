@@ -9,4 +9,4 @@
 //! - Replaces backslashes only.
 
 /// Normalises path separators to `/`.
-pub fn Fn(Text:&str) -> String { Text.replace('\\', "/") }
+pub fn Fn(Text: &str) -> String { Text.replace('\\', "/") }

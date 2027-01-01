@@ -10,10 +10,11 @@
 //! - An unknown name yields `None`.
 
 /// Parse an outcome from its lowercase or Debug name.
-pub fn Fn(Name:&str) -> Option<super::ActivationOutcomeEnum> {
-
+pub fn Fn(Name: &str) -> Option<super::ActivationOutcomeEnum> {
 	match Name {
-		"completed" | "Completed" => Some(super::ActivationOutcomeEnum::Completed),
+		"completed" | "Completed" => {
+			Some(super::ActivationOutcomeEnum::Completed)
+		},
 
 		"refused" | "Refused" => Some(super::ActivationOutcomeEnum::Refused),
 

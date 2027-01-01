@@ -1,8 +1,7 @@
 //! # Evidential::Record::Join: join a record and its fields with tabs
 
 /// Join a record and its fields with tabs.
-pub fn Fn(Record:&str, Field:&[&str]) -> String {
-
+pub fn Fn(Record: &str, Field: &[&str]) -> String {
 	let mut Out = String::from(Record);
 
 	for Each in Field {

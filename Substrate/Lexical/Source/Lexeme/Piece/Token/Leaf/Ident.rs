@@ -1,17 +1,16 @@
 //! # Lexical::Lexeme::Piece::Token::Leaf::Ident: Ident
 
 impl super::TokenLeaf {
-
 	/// Build a synthetic identifier leaf.
-	pub fn Ident(Text:&str) -> Self {
+	pub fn Ident(Text: &str) -> Self {
 		Self {
-			Joint:false,
+			Joint: false,
 
-			Kind:Kind::Ident,
+			Kind: Kind::Ident,
 
-			Span:Span::call_site(),
+			Span: Span::call_site(),
 
-			Text:Text.to_string(),
+			Text: Text.to_string(),
 		}
 	}
 }

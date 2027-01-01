@@ -9,10 +9,9 @@
 
 #[test]
 fn Fn() {
-
 	let Table = Factory::Global::Compile::Fn().expect("compile shared lexicon");
 
-	let Names:Vec<String> =
+	let Names: Vec<String> =
 		Table.Body.Shape.iter().map(|Each| Each.Name.clone()).collect();
 
 	assert!(!Names.is_empty(), "compiled lexicon declares shapes");
@@ -25,17 +24,28 @@ fn Fn() {
 
 	assert_eq!(Unique.len(), Names.len(), "compiled shape names are unique");
 
-	assert!(Names.iter().all(|Name| !Name.is_empty()), "shape names are non-empty");
+	assert!(
+		Names.iter().all(|Name| !Name.is_empty()),
+		"shape names are non-empty"
+	);
 
-	let Again = Factory::Global::Compile::Fn().expect("compile shared lexicon again");
+	let Again =
+		Factory::Global::Compile::Fn().expect("compile shared lexicon again");
 
-	let Again_Names:Vec<String> =
+	let Again_Names: Vec<String> =
 		Again.Body.Shape.iter().map(|Each| Each.Name.clone()).collect();
 
 	let Rows = vec![
-		Carrier::Verify_Measurement_Additivity(Unique.len(), Names.len(), "unique shape names measure the compiled shape rows"),
-
-		Carrier::Verify_Round_Trip(Names, Again_Names, "compiled lexicon is deterministic"),
+		Carrier::Verify_Measurement_Additivity(
+			Unique.len(),
+			Names.len(),
+			"unique shape names measure the compiled shape rows",
+		),
+		Carrier::Verify_Round_Trip(
+			Names,
+			Again_Names,
+			"compiled lexicon is deterministic",
+		),
 	];
 
 	assert!(Carrier::Assert_Held_Laws(&Rows).Validate().is_ok());

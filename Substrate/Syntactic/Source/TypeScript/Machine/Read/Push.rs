@@ -2,18 +2,17 @@
 
 /// Push one declaration entry.
 pub(in crate::TypeScript::Machine) fn Fn(
-	Model:&mut Model::Source::ModelSourceRow,
+	Model: &mut Model::Source::ModelSourceRow,
 
-	Name:&str,
+	Name: &str,
 
-	Kind:Model::Declare::Kind::DeclareKindEnum,
+	Kind: Model::Declare::Kind::DeclareKindEnum,
 
-	Type:Option<String>,
+	Type: Option<String>,
 ) {
-
 	Model.Body.Declarations.push(Model::Declare::Declaration::New(
 		Model::Declare::Declaration::Body {
-			Name:Name.to_string(),
+			Name: Name.to_string(),
 
 			Kind,
 
@@ -25,7 +24,6 @@ pub(in crate::TypeScript::Machine) fn Fn(
 use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -51,9 +49,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::Model;

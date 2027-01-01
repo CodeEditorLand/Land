@@ -2,8 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `SchemaShapeEnum` MUST stay the closed set of declared column shapes: `Text`, `Flag`,
-//!   `Unsigned` and `TextList`, mirroring `Derived::Value::DerivedValueEnum`.
+//! - `SchemaShapeEnum` MUST stay the closed set of declared column shapes:
+//!   `Text`, `Flag`, `Unsigned` and `TextList`, mirroring
+//!   `Derived::Value::DerivedValueEnum`.
 //! - `Of` and `Of_View` MUST map an owned or borrowed column value to its
 //!   shape; `Name` MUST name the shape in validation messages.
 //!
@@ -15,7 +16,6 @@
 /// One declared column shape.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SchemaShapeEnum {
-
 	/// One text value.
 	Text,
 
@@ -30,8 +30,7 @@ pub enum SchemaShapeEnum {
 }
 
 /// The shape of one column value.
-pub fn Of(Each:&Value::DerivedValueEnum) -> SchemaShapeEnum {
-
+pub fn Of(Each: &Value::DerivedValueEnum) -> SchemaShapeEnum {
 	match Each {
 		Value::DerivedValueEnum::Text(_) => SchemaShapeEnum::Text,
 
@@ -44,8 +43,7 @@ pub fn Of(Each:&Value::DerivedValueEnum) -> SchemaShapeEnum {
 }
 
 /// The shape of one borrowed column value.
-pub fn Of_View(Each:&Codec::Value_View<'_>) -> SchemaShapeEnum {
-
+pub fn Of_View(Each: &Codec::Value_View<'_>) -> SchemaShapeEnum {
 	match Each {
 		Codec::Value_View::Text(_) => SchemaShapeEnum::Text,
 
@@ -58,8 +56,7 @@ pub fn Of_View(Each:&Codec::Value_View<'_>) -> SchemaShapeEnum {
 }
 
 /// The stable name of one shape.
-pub fn Name(Shape:SchemaShapeEnum) -> &'static str {
-
+pub fn Name(Shape: SchemaShapeEnum) -> &'static str {
 	match Shape {
 		SchemaShapeEnum::Text => "Text",
 

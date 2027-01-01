@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Parsed = Parse(
 		r#"
 		atom A(X) = quote { #X };
@@ -19,13 +18,11 @@ fn Fn() {
 
 	assert_eq!(
 		Index.Atom("A", 1).map(|Each| Each.Body.Parameter.clone()),
-
 		Some(vec![String::from("X")])
 	);
 
 	assert_eq!(
 		Index.Atom("A", 2).map(|Each| Each.Body.Parameter.clone()),
-
 		Some(vec![String::from("X"), String::from("Y")])
 	);
 
@@ -39,17 +36,19 @@ fn Fn() {
 }
 
 use proc_macro2::{Span, TokenStream};
-
 use Lexical::{
 	Declare::{
 		Block as Block_Module,
-		Block::{Body::BlockBodyEnumType as Body, Declaration::BlockDeclaration as Declaration},
+		Block::{
+			Body::BlockBodyEnumType as Body,
+			Declaration::BlockDeclaration as Declaration,
+		},
 		Folder::{
 			Argument,
 			Composition,
+			DeclareFolder as Folder,
 			Hole,
 			Strip_Paren,
-			DeclareFolder as Folder,
 			Substitute,
 		},
 		Index::DeclareIndex as Index,

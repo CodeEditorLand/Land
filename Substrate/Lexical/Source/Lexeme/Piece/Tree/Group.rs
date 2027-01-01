@@ -3,12 +3,11 @@
 /// A delimited group of pieces.
 #[derive(Debug, Clone)]
 pub struct TreeGroup {
-
 	/// The delimiter pair.
-	pub Delimiter:Delimiter,
+	pub Delimiter: Delimiter,
 
 	/// The pieces inside the delimiters.
-	pub Pieces:Vec<Piece>,
+	pub Pieces: Vec<Piece>,
 }
 
 use proc_macro2::{

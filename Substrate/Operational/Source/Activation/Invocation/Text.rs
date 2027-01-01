@@ -10,13 +10,12 @@
 //! - Activation text followed by the attempt.
 
 /// The invocation's single-line text form.
-pub fn Fn(Invocation:&super::Struct) -> String {
-
+pub fn Fn(Invocation: &super::Struct) -> String {
 	format!(
 		"{}:{}",
-
-		super::super::super::Lifecycle::Activation::Text::Fn(&Invocation.Body.Activation),
-
+		super::super::super::Lifecycle::Activation::Text::Fn(
+			&Invocation.Body.Activation
+		),
 		Invocation.Body.Attempt
 	)
 }

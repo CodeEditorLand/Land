@@ -16,7 +16,6 @@
 /// Stable machine-readable boundary failure codes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ErrorCode {
-
 	InvalidType,
 
 	MissingField,
@@ -39,25 +38,23 @@ pub enum ErrorCode {
 /// One typed boundary failure.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BoundaryError {
+	pub Code: ErrorCode,
 
-	pub Code:ErrorCode,
+	pub Path: String,
 
-	pub Path:String,
-
-	pub Message:String,
+	pub Message: String,
 }
 
 impl BoundaryError {
-
 	/// Builds one typed failure at `Path`.
 	pub fn New(
-		Code:ErrorCode,
+		Code: ErrorCode,
 
-		Path:impl Into<String>,
+		Path: impl Into<String>,
 
-		Message:impl Into<String>,
+		Message: impl Into<String>,
 	) -> Self {
-		BoundaryError { Code, Path:Path.into(), Message:Message.into() }
+		BoundaryError { Code, Path: Path.into(), Message: Message.into() }
 	}
 
 	/// Maps this failure onto the shared `Hosted::ErrorTaxonomy` serialization
@@ -71,8 +68,7 @@ impl BoundaryError {
 }
 
 impl std::fmt::Display for BoundaryError {
-
-	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, Formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		write!(Formatter, "{}: {}", self.Path, self.Message)
 	}
 }

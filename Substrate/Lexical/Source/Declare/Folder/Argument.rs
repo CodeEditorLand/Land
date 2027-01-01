@@ -13,11 +13,10 @@
 //! - Decided at fold time.
 
 /// Pass a pipe argument into a step.
-pub fn Fn(Value:&[Piece], Shape:&Declaration) -> Vec<Piece> {
-
+pub fn Fn(Value: &[Piece], Shape: &Declaration) -> Vec<Piece> {
 	let Trimmed = Normalize(Value);
 
-	let Significant:Vec<&Piece> = Trimmed
+	let Significant: Vec<&Piece> = Trimmed
 		.iter()
 		.filter(|Each| !matches!(Each, Piece::Leaf(Leaf) if Leaf.Trivia()))
 		.collect();
@@ -26,7 +25,6 @@ pub fn Fn(Value:&[Piece], Shape:&Declaration) -> Vec<Piece> {
 		if let Piece::Leaf(Leaf) = Significant[0] {
 			if Leaf.Kind == Kind::Ident
 				&& Shape.Body.Parameter.iter().any(|Each| Each == &Leaf.Text)
-
 			{
 				return Hole::Fn(&Leaf.Text);
 			}
@@ -37,7 +35,10 @@ pub fn Fn(Value:&[Piece], Shape:&Declaration) -> Vec<Piece> {
 }
 
 use crate::{
-	Declare::{Block::Declaration::BlockDeclaration as Declaration, Folder::Hole},
+	Declare::{
+		Block::Declaration::BlockDeclaration as Declaration,
+		Folder::Hole,
+	},
 	Lexeme::Piece::{
 		LexemePiece as Piece,
 		Text::Normalize::Fn as Normalize,

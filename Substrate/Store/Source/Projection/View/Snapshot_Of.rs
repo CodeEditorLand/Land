@@ -1,11 +1,10 @@
 //! # LibraryStore::Projection::View::Snapshot_Of
 
 pub(super) fn Fn(
-	Store:&std::path::Path,
+	Store: &std::path::Path,
 
-	Each:&Type,
+	Each: &Type,
 ) -> Result<Snapshot, String> {
-
 	let Family_Snapshot = crate::Foundation::Family::Snapshot::Fn(Store)?;
 
 	From_Snapshot(&Family_Snapshot, Each)
@@ -13,22 +12,20 @@ pub(super) fn Fn(
 
 /// Recompute one view's snapshot from an already-open family read snapshot.
 pub(super) fn From_Snapshot(
-	Family_Snapshot:&crate::Foundation::Family::Snapshot::FamilySnapshotType,
+	Family_Snapshot: &crate::Foundation::Family::Snapshot::FamilySnapshotType,
 
-	Each:&Type,
+	Each: &Type,
 ) -> Result<Snapshot, String> {
-
-	let Known:Vec<String> = crate::Foundation::Family::All::Fn()
+	let Known: Vec<String> = crate::Foundation::Family::All::Fn()
 		.iter()
 		.map(|One| One.Name())
 		.collect();
 
-	let mut Reads:Vec<(String, String)> = Vec::new();
+	let mut Reads: Vec<(String, String)> = Vec::new();
 
 	for Table in &Each.Reads {
 		S!(Guard(
 			Known.iter().any(|Name| Name == Table),
-
 			format!("view `{}` reads `{Table}`, which no family owns", Each.ID)
 		));
 
@@ -44,8 +41,8 @@ pub(super) fn From_Snapshot(
 		.join("\n");
 
 	Ok(Snapshot {
-		Digest:Projective::File::Digest_Of::Fn(&Joined),
-		ID:Each.ID.clone(),
+		Digest: Projective::File::Digest_Of::Fn(&Joined),
+		ID: Each.ID.clone(),
 		Reads,
 	})
 }

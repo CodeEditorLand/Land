@@ -86,7 +86,6 @@ fn Worker_Override_Rows_Are_Registered_And_Memory_Probe_Answers() {
 	] {
 		assert!(
 			Hosted::Environment::Registry::Find(Name).is_some(),
-
 			"{Name} must be a typed environment registry row"
 		);
 	}
@@ -99,7 +98,6 @@ fn Worker_Override_Rows_Are_Registered_And_Memory_Probe_Answers() {
 #[cfg(not(target_family = "wasm"))]
 #[test]
 fn Rayon_Map_Preserves_Order_And_Matches_Sequential_Across_Worker_Counts() {
-
 	let Items: Vec<usize> = (0..257).collect();
 
 	let Sequential: Vec<usize> =
@@ -107,9 +105,7 @@ fn Rayon_Map_Preserves_Order_And_Matches_Sequential_Across_Worker_Counts() {
 
 	assert_eq!(
 		Hosted::Execution::Rayon::Map(&Items, |Each| Each * 3 + 1),
-
 		Sequential,
-
 		"process-wide pool map equals the sequential pass"
 	);
 
@@ -117,14 +113,12 @@ fn Rayon_Map_Preserves_Order_And_Matches_Sequential_Across_Worker_Counts() {
 
 	assert!(
 		Hosted::Execution::Rayon::Map(&Empty, |Each| Each * 3).is_empty(),
-
 		"an empty map is empty"
 	);
 
 	for Workers in [1usize, 2, 4, 8] {
 		let Pool = Hosted::Execution::Rayon::Build(
 			Workers,
-
 			Hosted::Execution::Topology::RAYON_STACK_BYTES,
 		)
 		.expect("build bounded pool");
@@ -135,7 +129,6 @@ fn Rayon_Map_Preserves_Order_And_Matches_Sequential_Across_Worker_Counts() {
 
 		assert_eq!(
 			Mapped, Sequential,
-
 			"map on a {Workers}-worker pool equals the sequential pass"
 		);
 	}
@@ -143,16 +136,11 @@ fn Rayon_Map_Preserves_Order_And_Matches_Sequential_Across_Worker_Counts() {
 
 #[test]
 fn Workload_Calibration_Estimate_Matches_Measured_Hook_And_Stays_Bounded() {
-
 	let All = [
 		Workload::Cargo,
-
 		Workload::Compiler,
-
 		Workload::Maintain,
-
 		Workload::Derivation,
-
 		Workload::Asset,
 	];
 
@@ -171,24 +159,17 @@ fn Workload_Calibration_Estimate_Matches_Measured_Hook_And_Stays_Bounded() {
 		// for every workload and resource snapshot.
 		assert_eq!(
 			Resolve(Workload, Reference, None),
-
 			Resolve_Measured(Estimate, Reference, None),
-
 			"declared estimate equals the measured hook for {}",
-
 			Workload.As_Str()
 		);
 
 		for Parallelism in [0usize, 1, 3, 16, usize::MAX] {
 			for Memory in [
 				None,
-
 				Some(0u64),
-
 				Some(64 * MIB),
-
 				Some(2 * 1024 * MIB),
-
 				Some(1024 * 1024 * MIB),
 			] {
 				let Resources =
@@ -203,13 +184,11 @@ fn Workload_Calibration_Estimate_Matches_Measured_Hook_And_Stays_Bounded() {
 
 					let Ceiling = Parallelism.clamp(
 						1,
-
 						Hosted::Execution::Topology::MAX_WORKER_THREADS,
 					);
 
 					assert!(
 						Resolved <= Ceiling,
-
 						"resolve never exceeds clamped CPU parallelism"
 					);
 
@@ -220,7 +199,6 @@ fn Workload_Calibration_Estimate_Matches_Measured_Hook_And_Stays_Bounded() {
 
 						assert_eq!(
 							Resolved, Clamped,
-
 							"positive override is clamped to CPU parallelism"
 						);
 					}
@@ -232,7 +210,6 @@ fn Workload_Calibration_Estimate_Matches_Measured_Hook_And_Stays_Bounded() {
 
 #[test]
 fn Parallel_Map_Preserves_Order_Across_Worker_Counts() {
-
 	use Hosted::Derivation::Incremental::Parallel_Map;
 
 	let Items: Vec<usize> = (0..257).collect();
@@ -246,9 +223,7 @@ fn Parallel_Map_Preserves_Order_Across_Worker_Counts() {
 
 		assert_eq!(
 			Mapped.into_iter().map(|(_, Value)| Value).collect::<Vec<_>>(),
-
 			Sequential,
-
 			"Parallel_Map with {Workers} workers equals the sequential pass"
 		);
 	}
@@ -260,7 +235,6 @@ fn Parallel_Map_Preserves_Order_Across_Worker_Counts() {
 
 #[test]
 fn Parallel_Try_Map_Keeps_Lowest_Index_Error_And_Cancellation() {
-
 	use std::sync::atomic::{AtomicBool, Ordering};
 
 	use Hosted::Derivation::Incremental::{Map_Outcome, Parallel_Try_Map};
@@ -269,17 +243,13 @@ fn Parallel_Try_Map_Keeps_Lowest_Index_Error_And_Cancellation() {
 
 	match Parallel_Try_Map(
 		&Items,
-
 		4,
-
 		|_, Each| Ok::<usize, String>(Each * 2),
-
 		None,
 	) {
 		Map_Outcome::Completed(Values) => {
 			assert_eq!(
 				Values,
-
 				Items.iter().map(|Each| Each * 2).collect::<Vec<_>>()
 			);
 		},
@@ -289,9 +259,7 @@ fn Parallel_Try_Map_Keeps_Lowest_Index_Error_And_Cancellation() {
 
 	match Parallel_Try_Map(
 		&Items,
-
 		4,
-
 		|Index, _| {
 			match Index {
 				3 => Err(String::from("three")),
@@ -301,7 +269,6 @@ fn Parallel_Try_Map_Keeps_Lowest_Index_Error_And_Cancellation() {
 				_ => Ok(Index),
 			}
 		},
-
 		None,
 	) {
 		Map_Outcome::Failed(Why) => {
@@ -315,17 +282,13 @@ fn Parallel_Try_Map_Keeps_Lowest_Index_Error_And_Cancellation() {
 
 	let Cancelled_Outcome = Parallel_Try_Map(
 		&Items,
-
 		4,
-
 		|_, Each| Ok::<usize, String>(*Each),
-
 		Some(&Cancel),
 	);
 
 	assert!(
 		matches!(Cancelled_Outcome, Map_Outcome::Cancelled),
-
 		"pre-set cancel yields Cancelled"
 	);
 
@@ -334,7 +297,6 @@ fn Parallel_Try_Map_Keeps_Lowest_Index_Error_And_Cancellation() {
 
 #[test]
 fn Topology_Resolution_And_Clamping_Stay_Bounded() {
-
 	use Hosted::Execution::Topology::{
 		DEFAULT_MAX_BLOCKING_THREADS,
 		MAX_BLOCKING_THREADS,
@@ -359,13 +321,11 @@ fn Topology_Resolution_And_Clamping_Stay_Bounded() {
 
 	assert_eq!(
 		Tokio::Resolve(Some("999999"), None, 8).WorkerThreads,
-
 		MAX_WORKER_THREADS
 	);
 
 	assert_eq!(
 		Tokio::Resolve(None, Some("999999"), 8).MaxBlockingThreads,
-
 		MAX_BLOCKING_THREADS
 	);
 
@@ -436,7 +396,6 @@ fn Topology_Resolution_And_Clamping_Stay_Bounded() {
 #[cfg(not(target_family = "wasm"))]
 #[test]
 fn Rayon_Build_Clamps_Zero_Workers_And_Keeps_Order() {
-
 	use Hosted::Execution::Topology::{RAYON_STACK_BYTES, Rayon as Shape};
 
 	let Items: Vec<usize> = (0..129).collect();
@@ -447,19 +406,15 @@ fn Rayon_Build_Clamps_Zero_Workers_And_Keeps_Order() {
 	let Pools = [
 		Hosted::Execution::Rayon::Build(0, RAYON_STACK_BYTES)
 			.expect("zero workers clamp to one"),
-
 		Hosted::Execution::Rayon::Build_With(Shape {
 			Workers: 0,
 
 			StackBytes: RAYON_STACK_BYTES,
 		})
 		.expect("zero topology workers clamp to one"),
-
 		Hosted::Execution::Rayon::Build_Named(
 			0,
-
 			RAYON_STACK_BYTES,
-
 			"land-test-zero",
 		)
 		.expect("named zero workers clamp to one"),
@@ -472,7 +427,6 @@ fn Rayon_Build_Clamps_Zero_Workers_And_Keeps_Order() {
 
 		assert_eq!(
 			Mapped, Sequential,
-
 			"clamped pool map equals the sequential pass"
 		);
 	}
@@ -480,7 +434,6 @@ fn Rayon_Build_Clamps_Zero_Workers_And_Keeps_Order() {
 
 #[test]
 fn Spawn_Scoped_Runs_Work_And_Contains_Panics() {
-
 	let Outcome =
 		Hosted::Execution::Spawn::Scoped(2 * 1024 * 1024, || 21usize * 2);
 
@@ -499,21 +452,17 @@ fn Spawn_Scoped_Runs_Work_And_Contains_Panics() {
 
 	assert!(
 		!Hosted::Execution::Runtime::Available(),
-
 		"the test thread runs outside a Tokio runtime"
 	);
 }
 
 #[test]
 fn Capacity_And_Lane_Defaults_Stay_Bounded() {
-
 	use Hosted::Execution::{Capacity, Lane};
 
 	for (Each, Base, Index) in [
 		(Lane::ExecutionLane::Interactive, Capacity::Interactive, 0usize),
-
 		(Lane::ExecutionLane::Normal, Capacity::Normal, 1),
-
 		(Lane::ExecutionLane::Background, Capacity::Background, 2),
 	] {
 		assert_eq!(Each.Index(), Index);
@@ -524,7 +473,6 @@ fn Capacity_And_Lane_Defaults_Stay_Bounded() {
 
 		assert!(
 			Capacity::Fn(Each) >= 1,
-
 			"configured lane capacity is positive"
 		);
 	}
@@ -538,18 +486,15 @@ fn Capacity_And_Lane_Defaults_Stay_Bounded() {
 
 #[test]
 fn Global_Handle_And_Shared_Runtime_Are_Bounded_Singletons() {
-
 	use Hosted::Execution::{Global, Runtime};
 
 	assert!(
 		std::ptr::eq(Global::Fn(), Global::Fn()),
-
 		"the process-wide lane handle is initialized once"
 	);
 
 	assert!(
 		std::ptr::eq(Runtime::Shared(), Runtime::Shared()),
-
 		"the process-wide Tokio runtime is built once"
 	);
 
@@ -561,14 +506,12 @@ fn Global_Handle_And_Shared_Runtime_Are_Bounded_Singletons() {
 
 	assert!(
 		!Runtime::Available(),
-
 		"the test thread is not inside a Tokio runtime"
 	);
 }
 
 #[test]
 fn Lane_Permits_Bound_Admission_And_Release_On_Completion() {
-
 	use Hosted::Execution::{Handle::Handle as Lanes, Lane, Runtime};
 
 	let Owned = Runtime::Current_Thread().expect("current-thread runtime");
@@ -586,7 +529,6 @@ fn Lane_Permits_Bound_Admission_And_Release_On_Completion() {
 
 		assert!(
 			Second.is_err(),
-
 			"a second admission is refused while the permit is held"
 		);
 
@@ -619,7 +561,6 @@ fn Lane_Permits_Bound_Admission_And_Release_On_Completion() {
 
 #[test]
 fn Spawn_Thread_Runs_Named_Work_And_Joins() {
-
 	let Handle =
 		Hosted::Execution::Spawn::Thread("land-test-thread", 0, || {
 			(std::thread::current().name().map(str::to_string), 6usize * 7)
@@ -635,7 +576,6 @@ fn Spawn_Thread_Runs_Named_Work_And_Joins() {
 
 #[test]
 fn Detached_Admission_Refuses_And_Drops_Over_Capacity() {
-
 	use std::sync::{
 		Arc,
 		atomic::{AtomicBool, Ordering},
@@ -675,26 +615,22 @@ fn Detached_Admission_Refuses_And_Drops_Over_Capacity() {
 
 	assert!(
 		Refused,
-
 		"the second detached admission is refused while the lane is full"
 	);
 
 	assert!(
 		Dropped,
-
 		"the refused operation future is dropped, closing its stream"
 	);
 }
 
 #[test]
 fn Spawn_Owned_Requires_A_Runtime_And_Runs_Work() {
-
 	use Hosted::Execution::{Lane, Runtime, Spawn};
 
 	assert!(
 		Spawn::Owned(Lane::ExecutionLane::Background, async { 1usize })
 			.is_err(),
-
 		"owned spawn outside a runtime is refused, never panicking"
 	);
 
@@ -713,7 +649,6 @@ fn Spawn_Owned_Requires_A_Runtime_And_Runs_Work() {
 
 #[test]
 fn Tauri_Spawn_Uses_Registered_Handle_And_Blocking_Joins() {
-
 	use Hosted::Execution::{Lane, Runtime, Spawn};
 
 	let Owned = Runtime::Current_Thread().expect("current-thread runtime");
@@ -743,7 +678,6 @@ fn Tauri_Spawn_Uses_Registered_Handle_And_Blocking_Joins() {
 
 #[test]
 fn Spawn_Blocking_And_Try_Blocking_Run_Work_And_Join() {
-
 	use Hosted::Execution::{Lane, Runtime, Spawn};
 
 	let Owned = Runtime::Current_Thread().expect("current-thread runtime");
@@ -771,11 +705,8 @@ fn Spawn_Blocking_And_Try_Blocking_Run_Work_And_Join() {
 
 		(
 			Blocking,
-
 			Try_Blocking.await.expect("try blocking joins"),
-
 			Async.await.expect("async joins"),
-
 			Try_Async.await.expect("try async joins"),
 		)
 	});

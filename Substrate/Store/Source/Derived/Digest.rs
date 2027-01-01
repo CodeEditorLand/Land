@@ -15,4 +15,4 @@
 //!   `Hosted::Digest::Rows`, `Derived::Publish` and `Derived::Read`.
 
 /// The digest algorithm tag written to derived metadata.
-pub const Algorithm:&str = "Land.Derived.Digest/1";
+pub const Algorithm: &str = "Land.Derived.Digest/1";

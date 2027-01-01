@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `DeclarationErrorDeclaration`: the stable code, message key and extras of one error
-//!   declaration.
+//! - `DeclarationErrorDeclaration`: the stable code, message key and extras of
+//!   one error declaration.
 //!
 //! ## Limits
 //!
@@ -12,16 +12,15 @@
 /// One authored error declaration: the stable code, message key and extras.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DeclarationErrorDeclaration {
-
 	/// The error enum variant name.
-	pub Name:String,
+	pub Name: String,
 
 	/// The stable `Land.Owner.Domain.Condition` code.
-	pub Code:String,
+	pub Code: String,
 
 	/// The kebab-case message id.
-	pub Message:String,
+	pub Message: String,
 
 	/// Every field as authored, including `Code` and `Message`.
-	pub Field:Vec<super::Binding::DeclarationBinding>,
+	pub Field: Vec<super::Binding::DeclarationBinding>,
 }

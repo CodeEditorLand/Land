@@ -18,58 +18,58 @@
 //! - Plain value counters; no atomics, no time window and no reset-on-read.
 //!   Wrap them in a lock or atomics at the call site if shared.
 
-/// Typed counters for best-effort attempts and outcomes (every count is a ContainerCount; 1 event = 1 C).
+/// Typed counters for best-effort attempts and outcomes (every count is a
+/// ContainerCount; 1 event = 1 C).
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct Metrics {
-
 	/// Total attempts spent by retried operations.
-	pub attempts:ContainerCount,
+	pub attempts: ContainerCount,
 
 	/// Outcomes that completed with their value.
-	pub delivered:ContainerCount,
+	pub delivered: ContainerCount,
 
 	/// Outcomes accepted and parked for asynchronous delivery.
-	pub queued:ContainerCount,
+	pub queued: ContainerCount,
 
 	/// Outcomes accepted through a fallback route.
-	pub degraded:ContainerCount,
+	pub degraded: ContainerCount,
 
 	/// Outcomes intentionally not attempted.
-	pub skipped:ContainerCount,
+	pub skipped: ContainerCount,
 
 	/// Outcomes evicted or refused by a bounded capacity.
-	pub dropped:ContainerCount,
+	pub dropped: ContainerCount,
 
 	/// Outcomes that failed after their attempt budget.
-	pub failed:ContainerCount,
+	pub failed: ContainerCount,
 }
 
 impl Metrics {
-
 	/// Build zeroed counters.
 	pub const fn new() -> Self {
 		Self {
-			attempts:ContainerCount::Zero(),
+			attempts: ContainerCount::Zero(),
 
-			delivered:ContainerCount::Zero(),
+			delivered: ContainerCount::Zero(),
 
-			queued:ContainerCount::Zero(),
+			queued: ContainerCount::Zero(),
 
-			degraded:ContainerCount::Zero(),
+			degraded: ContainerCount::Zero(),
 
-			skipped:ContainerCount::Zero(),
+			skipped: ContainerCount::Zero(),
 
-			dropped:ContainerCount::Zero(),
+			dropped: ContainerCount::Zero(),
 
-			failed:ContainerCount::Zero(),
+			failed: ContainerCount::Zero(),
 		}
 	}
 
 	/// Count one outcome in its category.
-	pub fn record<T>(&mut self, outcome:&super::Outcome<T>) {
+	pub fn record<T>(&mut self, outcome: &super::Outcome<T>) {
 		match outcome {
 			super::Outcome::Delivered { .. } => {
-				self.delivered = self.delivered.Saturating_Add(ContainerCount::One());
+				self.delivered =
+					self.delivered.Saturating_Add(ContainerCount::One());
 			},
 
 			super::Outcome::Queued { .. } => {
@@ -77,15 +77,18 @@ impl Metrics {
 			},
 
 			super::Outcome::Degraded { .. } => {
-				self.degraded = self.degraded.Saturating_Add(ContainerCount::One());
+				self.degraded =
+					self.degraded.Saturating_Add(ContainerCount::One());
 			},
 
 			super::Outcome::Skipped { .. } => {
-				self.skipped = self.skipped.Saturating_Add(ContainerCount::One());
+				self.skipped =
+					self.skipped.Saturating_Add(ContainerCount::One());
 			},
 
 			super::Outcome::Dropped { .. } => {
-				self.dropped = self.dropped.Saturating_Add(ContainerCount::One());
+				self.dropped =
+					self.dropped.Saturating_Add(ContainerCount::One());
 			},
 
 			super::Outcome::Failed { .. } => {
@@ -95,15 +98,17 @@ impl Metrics {
 	}
 
 	/// Add `attempts` to the attempt counter.
-	pub fn record_attempts(&mut self, attempts:u32) {
-		self.attempts = self.attempts.Saturating_Add(ContainerCount::New(u64::from(attempts)));
+	pub fn record_attempts(&mut self, attempts: u32) {
+		self.attempts = self
+			.attempts
+			.Saturating_Add(ContainerCount::New(u64::from(attempts)));
 	}
 
 	/// Count both the attempts and the outcome of one `Attempted` result.
 	pub fn record_attempted<T, E>(
 		&mut self,
 
-		attempted:&super::Attempted<T, E>,
+		attempted: &super::Attempted<T, E>,
 	) {
 		self.record_attempts(attempted.attempts);
 
@@ -123,17 +128,11 @@ impl Metrics {
 	/// Whether every counter is zero.
 	pub fn is_empty(&self) -> bool {
 		self.attempts == ContainerCount::Zero()
-
 			&& self.delivered == ContainerCount::Zero()
-
 			&& self.queued == ContainerCount::Zero()
-
 			&& self.degraded == ContainerCount::Zero()
-
 			&& self.skipped == ContainerCount::Zero()
-
 			&& self.dropped == ContainerCount::Zero()
-
 			&& self.failed == ContainerCount::Zero()
 	}
 }

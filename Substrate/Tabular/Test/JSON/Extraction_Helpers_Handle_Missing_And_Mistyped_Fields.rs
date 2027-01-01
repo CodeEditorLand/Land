@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Value = json!({
 		"dependencies": ["not", "an", "object"],
 		"mixed": { "a": "ok", "b": 2, "c": null },
@@ -32,13 +31,11 @@ fn Fn() {
 
 	assert_eq!(
 		String_Map(&Value, "mixed").get("a").map(String::as_str),
-
 		Some("ok")
 	);
 }
 
 use serde_json::json;
-
 use Tabular::Record::JSON::{
 	Decode::{Parse::Fn as Parse, Parse_Optional::Fn as Parse_Optional},
 	Encode::{Pretty::Fn as Pretty, Text::Fn as Text},

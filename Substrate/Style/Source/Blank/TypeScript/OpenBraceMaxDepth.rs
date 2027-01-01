@@ -12,4 +12,4 @@
 ///
 /// One covers `class`, `function`, `interface`, `enum` and `namespace`;
 /// the `if`, `for` and arrow bodies inside one are left alone.
-pub(super) const Const:usize = 1;
+pub(super) const Const: usize = 1;

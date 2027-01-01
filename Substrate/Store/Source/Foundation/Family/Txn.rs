@@ -5,11 +5,10 @@
 /// transaction (redb aborts it) so the whole unit is atomic. A nested call
 /// joins the active transaction instead of opening a second one.
 pub fn Fn<T>(
-	Store:&Path,
+	Store: &Path,
 
-	Work:impl FnOnce() -> Result<T, String>,
+	Work: impl FnOnce() -> Result<T, String>,
 ) -> Result<T, String> {
-
 	if Active.with(|Cell| Cell.borrow().is_some()) {
 		return Work();
 	}

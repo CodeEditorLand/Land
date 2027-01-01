@@ -11,25 +11,19 @@
 
 /// Build a receipt row.
 pub fn Fn(
-	Invocation:super::super::Invocation::Struct,
+	Invocation: super::super::Invocation::Struct,
 
-	Outcome:super::super::Outcome::ActivationOutcomeEnum,
+	Outcome: super::super::Outcome::ActivationOutcomeEnum,
 
-	Evidence:&str,
+	Evidence: &str,
 ) -> super::Struct {
-
 	let mut Row = super::ReceiptKind::Row_Of(
 		String::new(),
-
-		super::Body {
-			Evidence:Evidence.to_string(),
-			Invocation,
-			Outcome,
-		},
+		super::Body { Evidence: Evidence.to_string(), Invocation, Outcome },
 	);
 
 	Row.Origin = ::Carrier::OriginFields {
-		Generator:String::from("Operational::Activation"),
+		Generator: String::from("Operational::Activation"),
 		..Default::default()
 	};
 

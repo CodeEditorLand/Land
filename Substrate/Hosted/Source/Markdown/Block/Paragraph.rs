@@ -11,4 +11,4 @@
 //! - Does not wrap or escape the text.
 
 /// Renders a paragraph with surrounding whitespace trimmed.
-pub fn Fn(Text:&str) -> String { Text.trim().to_string() }
+pub fn Fn(Text: &str) -> String { Text.trim().to_string() }

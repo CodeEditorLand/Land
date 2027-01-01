@@ -2,31 +2,31 @@
 
 #[test]
 fn Fn() {
-
 	let Store = crate::Support::Shared::Scratch::Fn("derived-repair");
 
 	let Valid = Row::DerivedRowType {
-		Kind:Kind::DerivedKindEnum::CrossLanguage,
+		Kind: Kind::DerivedKindEnum::CrossLanguage,
 
-		Key:String::from("Sample"),
+		Key: String::from("Sample"),
 
-		Values:vec![
+		Values: vec![
 			Column::DerivedColumn {
-				Name:String::from("Contract"),
+				Name: String::from("Contract"),
 
-				Value:Value::DerivedValueEnum::Text(String::from("Sample")),
+				Value: Value::DerivedValueEnum::Text(String::from("Sample")),
 			},
-
 			Column::DerivedColumn {
-				Name:String::from("Fields"),
+				Name: String::from("Fields"),
 
-				Value:Value::DerivedValueEnum::TextList(vec![String::from("id:string")]),
+				Value: Value::DerivedValueEnum::TextList(vec![String::from(
+					"id:string",
+				)]),
 			},
 		],
 
-		Provenance:String::from("Test.Derived"),
+		Provenance: String::from("Test.Derived"),
 
-		Source_Digest:String::new(),
+		Source_Digest: String::new(),
 	};
 
 	Publish::Fn(&Store, &[Valid.clone()]).expect("publishes");
@@ -38,13 +38,10 @@ fn Fn() {
 		let Write = DB.begin_write().expect("begins");
 
 		{
-			let Metadata:redb::TableDefinition<
+			let Metadata: redb::TableDefinition<
 				'static,
-
 				&'static str,
-
 				&'static [u8],
-
 			> = redb::TableDefinition::new("Metadata");
 
 			let mut Table = Write.open_table(Metadata).expect("opens");
@@ -69,7 +66,6 @@ fn Fn() {
 			.expect("audits")
 			.iter()
 			.any(|Each| Each.contains("without")),
-
 		"audit reports rows without metadata"
 	);
 
@@ -81,7 +77,6 @@ fn Fn() {
 
 	assert_eq!(
 		Read::Fn(&Store, Kind::DerivedKindEnum::CrossLanguage).expect("reads"),
-
 		vec![Valid]
 	);
 
@@ -94,13 +89,10 @@ fn Fn() {
 		let Write = DB.begin_write().expect("begins");
 
 		{
-			let Metadata:redb::TableDefinition<
+			let Metadata: redb::TableDefinition<
 				'static,
-
 				&'static str,
-
 				&'static [u8],
-
 			> = redb::TableDefinition::new("Metadata");
 
 			let mut Table = Write.open_table(Metadata).expect("opens");
@@ -108,7 +100,6 @@ fn Fn() {
 			Table
 				.insert(
 					"Metadata/derived/RetiredKind",
-
 					b"{\"Schema\":\"Land.Derived.RetiredKind/1\"}".as_slice(),
 				)
 				.expect("writes");
@@ -116,7 +107,6 @@ fn Fn() {
 			Table
 				.insert(
 					"Metadata/derived/RetiredKind/digest",
-
 					b"\"00\"".as_slice(),
 				)
 				.expect("writes");

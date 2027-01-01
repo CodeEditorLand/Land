@@ -9,7 +9,6 @@
 //! - Delegates to `Report::DigestOf::Fn`.
 
 impl ReportManifest {
-
 	/// Stable digest of the rendered manifest.
 	pub fn Digest(&self) -> String { super::super::DigestOf::Fn(&self.Text()) }
 }

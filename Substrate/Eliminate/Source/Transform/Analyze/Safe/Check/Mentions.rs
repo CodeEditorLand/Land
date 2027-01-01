@@ -2,21 +2,20 @@
 
 /// Whether the expression mentions one of the names.
 pub(in crate::Transform::Analyze::Safe) fn Fn(
-	E:&Expr,
+	E: &Expr,
 
-	Names:&[String],
+	Names: &[String],
 ) -> bool {
-
 	struct Walker<'a> {
 		/// The names to look for.
-		Names:&'a [String],
+		Names: &'a [String],
 
 		/// True once one is seen.
-		Found:bool,
+		Found: bool,
 	}
 
 	impl<'ast> Visit<'ast> for Walker<'_> {
-		fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
+		fn visit_expr_path(&mut self, Node: &'ast syn::ExprPath) {
 			if let Some(ID) = Node.path.get_ident() {
 				match self.Names.iter().any(|Each| *Each == ID.to_string()) {
 					true => self.Found = true,
@@ -29,7 +28,7 @@ pub(in crate::Transform::Analyze::Safe) fn Fn(
 		}
 	}
 
-	let mut Walker = Walker { Names, Found:false };
+	let mut Walker = Walker { Names, Found: false };
 
 	Walker.visit_expr(E);
 

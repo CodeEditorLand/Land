@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Fn(File, Needles) -> io::Result<(u64, Vec<bool>)>`: reads one file in
-//!   bounded 64 KiB chunks and returns its total byte length plus, aligned
-//!   with `Needles`, whether each needle occurs as a contiguous byte substring
+//!   bounded 64 KiB chunks and returns its total byte length plus, aligned with
+//!   `Needles`, whether each needle occurs as a contiguous byte substring
 //!   anywhere in the file, including across chunk boundaries.
 //! - An empty needle never occurs (`false`), matching the old in-memory scan.
 //! - `MUST` keep at most one chunk plus `longest_needle - 1` overlap bytes in
@@ -20,12 +20,11 @@
 
 /// Scan one file for every needle in bounded chunks.
 pub(super) fn Fn(
-	File:&Path,
+	File: &Path,
 
-	Needles:&[&str],
+	Needles: &[&str],
 ) -> std::io::Result<(u64, Vec<bool>)> {
-
-	let Encoded:Vec<&[u8]> =
+	let Encoded: Vec<&[u8]> =
 		Needles.iter().map(|Each| Each.as_bytes()).collect();
 
 	let Longest = Encoded.iter().map(|Each| Each.len()).max().unwrap_or(0);
@@ -34,11 +33,11 @@ pub(super) fn Fn(
 
 	let Chunk = 64 * 1024;
 
-	let mut Buffer:Vec<u8> = Vec::with_capacity(Chunk + Overlap);
+	let mut Buffer: Vec<u8> = Vec::with_capacity(Chunk + Overlap);
 
 	let mut Read_Buffer = vec![0u8; Chunk];
 
-	let mut Found:Vec<bool> = vec![false; Encoded.len()];
+	let mut Found: Vec<bool> = vec![false; Encoded.len()];
 
 	let mut Total = 0u64;
 

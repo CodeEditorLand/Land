@@ -7,24 +7,16 @@
 
 #[test]
 fn Fn() {
-
 	let mut Manifest = Factory::Report::Manifest::ReportManifest::New();
 
 	Manifest.Push(Factory::Report::Record::New::Fn(
 		Word::Expanded,
-
 		"Texted",
-
 		3,
-
 		"Source/Library.rs:1:1",
-
 		"Target/Out.rs:1:1",
-
 		"Provider",
-
 		"in",
-
 		"out",
 	));
 
@@ -41,7 +33,9 @@ fn Fn() {
 
 	assert!(Parsed.Check().is_ok());
 
-	assert!(Factory::Report::Manifest::ReportManifest::Parse("bad\tline").is_err());
+	assert!(
+		Factory::Report::Manifest::ReportManifest::Parse("bad\tline").is_err()
+	);
 }
 
 use Evidential::Record::Word::Enum::RecordWord as Word;

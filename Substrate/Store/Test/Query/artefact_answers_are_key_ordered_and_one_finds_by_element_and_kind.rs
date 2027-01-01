@@ -8,16 +8,12 @@
 
 #[test]
 fn Fn() {
-
 	let Database = Database::Store::DatabaseStoreRow::default();
 
 	let Input = Table::QueryTable::new(
 		&Database,
-
 		Vec::new(),
-
 		Vec::new(),
-
 		vec![Row("Sky", "Pages", "bbbb"), Row("Rest", "Tree", "aaaa")],
 	);
 
@@ -29,11 +25,8 @@ fn Fn() {
 
 	let One = Artefact::One::Fn(
 		&Database,
-
 		Input,
-
 		"Rest".to_string(),
-
 		"Tree".to_string(),
 	);
 
@@ -42,11 +35,8 @@ fn Fn() {
 	assert!(
 		Artefact::One::Fn(
 			&Database,
-
 			Input,
-
 			"Rest".to_string(),
-
 			"Pages".to_string()
 		)
 		.is_none()
@@ -56,7 +46,6 @@ fn Fn() {
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use salsa::Setter;
-
 use LibraryStore::{
 	Inventory::Query::{Artefact, Cfg, Database, Table},
 	Runtime::Publish::Published::PublishPublished as Published,

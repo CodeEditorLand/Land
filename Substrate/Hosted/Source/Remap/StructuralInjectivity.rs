@@ -13,7 +13,6 @@
 
 /// A descriptor that can prove its own injectivity structurally.
 pub trait StructuralInjectivity: RemapDescriptor {
-
 	/// Returns the structural proof or a typed refusal.
 	fn Structural_Proof(&self) -> Result<StructuralProof, Refusal>;
 }

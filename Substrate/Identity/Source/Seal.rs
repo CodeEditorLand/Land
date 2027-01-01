@@ -3,10 +3,10 @@
 //! ## Contract
 //!
 //! - `Fn<Each: Canonical::Value + ?Sized>(Profile, &Domain::Name::Type::Type,
-//!   &Each) -> Digest::IdentityDigest`: seals the canonical bytes of one typed value
-//!   under a typed domain namespace.
-//! - `Bytes::Fn(Profile, &[u8], &str) -> Digest::IdentityDigest`: computes SHA-256 over
-//!   the domain, the profile separator and the canonical bytes.
+//!   &Each) -> Digest::IdentityDigest`: seals the canonical bytes of one typed
+//!   value under a typed domain namespace.
+//! - `Bytes::Fn(Profile, &[u8], &str) -> Digest::IdentityDigest`: computes
+//!   SHA-256 over the domain, the profile separator and the canonical bytes.
 //! - `MUST` put exactly one separator byte between the domain and the canonical
 //!   bytes.
 //! - `MUST NOT` return a shortened digest or hash a digest of a digest.
@@ -33,12 +33,9 @@ pub fn Fn<Each: Canonical::Value + ?Sized>(
 
 	Value: &Each,
 ) -> Digest::IdentityDigest {
-
 	Bytes::Fn(
 		Profile,
-
 		Domain.Text().as_bytes(),
-
 		&Canonical::Fn::Fn(Profile, Value),
 	)
 }

@@ -27,19 +27,17 @@ use tokio::task::JoinHandle;
 /// Owned single-shot timer task.
 #[derive(Default)]
 pub struct Timer {
-
 	/// The sleeping task, when armed.
-	Task:Option<JoinHandle<()>>,
+	Task: Option<JoinHandle<()>>,
 
 	/// Generation carried by the armed task.
-	Generation:Option<u64>,
+	Generation: Option<u64>,
 
 	/// Permanent disposed flag set by `Dispose`.
-	Disposed:bool,
+	Disposed: bool,
 }
 
 impl Timer {
-
 	/// An idle timer.
 	pub fn New() -> Self { Self::default() }
 
@@ -47,11 +45,11 @@ impl Timer {
 	pub fn Arm<Wake>(
 		&mut self,
 
-		Delay:Duration,
+		Delay: Duration,
 
-		Generation:u64,
+		Generation: u64,
 
-		Wake:Wake,
+		Wake: Wake,
 	) -> bool
 	where
 		Wake: FnOnce(u64) + Send + 'static, {
@@ -111,6 +109,5 @@ impl Timer {
 }
 
 impl Drop for Timer {
-
 	fn drop(&mut self) { self.Disarm(); }
 }

@@ -16,52 +16,49 @@
 //!   without changing the derivation label (the detected value is recorded).
 
 use bbtree::unsync::BBTreeMap;
-
 use serde::{Deserialize, Serialize};
 
 /// The build target a `platform.ts` flag is frozen for.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Target {
-
 	/// `windows` | `macos` | `linux` | the host's own OS string.
-	pub OS:String,
+	pub OS: String,
 
 	/// `native` | `node` | `web` | `worker` | `electron`.
-	pub Host:String,
+	pub Host: String,
 
 	/// The native `nodeProcess` branch is taken (`native`, `node`,
 	/// `electron`).
-	pub Native:bool,
+	pub Native: bool,
 
 	/// The web `navigator` branch is taken (`web`, `worker`).
-	pub Web:bool,
+	pub Web: bool,
 
 	/// The Electron renderer branch is taken.
-	pub Electron:bool,
+	pub Electron: bool,
 
 	/// A web worker is the runtime.
-	pub Worker:bool,
+	pub Worker: bool,
 
 	/// A CI environment is declared.
-	pub CI:bool,
+	pub CI: bool,
 
 	/// A mobile device is declared (`PlatformMobile`).
-	pub Mobile:bool,
+	pub Mobile: bool,
 
 	/// iOS is declared (`PlatformIOS`).
-	pub IOS:bool,
+	pub IOS: bool,
 
 	/// ChromeOS is declared (`PlatformChromeOS`).
-	pub ChromeOS:bool,
+	pub ChromeOS: bool,
 
 	/// A Linux snap is declared (`PlatformLinuxSnap`).
-	pub LinuxSnap:bool,
+	pub LinuxSnap: bool,
 }
 
 impl Target {
-
 	/// Resolve the target from the merged build environment.
-	pub fn Fn(Env:&BBTreeMap<String, String>) -> Self {
+	pub fn Fn(Env: &BBTreeMap<String, String>) -> Self {
 		let OS = OS_Of(Env);
 
 		let Host = Host_Of(Env);
@@ -74,7 +71,7 @@ impl Target {
 
 		let Native = !Web;
 
-		let Flag = |Key:&str| {
+		let Flag = |Key: &str| {
 			Env.get(Key)
 				.map(|Each| Each.eq_ignore_ascii_case("true"))
 				.unwrap_or(false)
@@ -86,13 +83,13 @@ impl Target {
 		let CI = Flag("PlatformCI");
 
 		Target {
-			LinuxSnap:Flag("PlatformLinuxSnap") && OS == "linux",
+			LinuxSnap: Flag("PlatformLinuxSnap") && OS == "linux",
 
-			ChromeOS:Flag("PlatformChromeOS"),
+			ChromeOS: Flag("PlatformChromeOS"),
 
-			IOS:Flag("PlatformIOS"),
+			IOS: Flag("PlatformIOS"),
 
-			Mobile:Flag("PlatformMobile"),
+			Mobile: Flag("PlatformMobile"),
 
 			CI,
 
@@ -120,8 +117,7 @@ impl Target {
 	}
 }
 
-fn Normalize(Value:&str) -> Option<&'static str> {
-
+fn Normalize(Value: &str) -> Option<&'static str> {
 	match Value.to_ascii_lowercase().as_str() {
 		"windows" | "win32" | "win" => Some("windows"),
 
@@ -133,8 +129,7 @@ fn Normalize(Value:&str) -> Option<&'static str> {
 	}
 }
 
-fn OS_Of(Env:&BBTreeMap<String, String>) -> String {
-
+fn OS_Of(Env: &BBTreeMap<String, String>) -> String {
 	for Key in ["PlatformOS", "TargetOS", "CARGO_CFG_TARGET_OS"] {
 		if let Some(Value) = Env.get(Key) {
 			if let Some(Known) = Normalize(Value) {
@@ -148,8 +143,7 @@ fn OS_Of(Env:&BBTreeMap<String, String>) -> String {
 		.unwrap_or_else(|| std::env::consts::OS.to_string())
 }
 
-fn Host_Of(Env:&BBTreeMap<String, String>) -> String {
-
+fn Host_Of(Env: &BBTreeMap<String, String>) -> String {
 	if let Some(Value) = Env.get("PlatformHost") {
 		match Value.to_ascii_lowercase().as_str() {
 			"native" | "tauri" | "desktop" | "node" => {
@@ -172,18 +166,15 @@ fn Host_Of(Env:&BBTreeMap<String, String>) -> String {
 		}
 	}
 
-	let Is = |Key:&str, Value:&str| {
+	let Is = |Key: &str, Value: &str| {
 		Env.get(Key)
 			.map(|Each| Each.eq_ignore_ascii_case(Value))
 			.unwrap_or(false)
 	};
 
 	if Is("Electron", "true")
-
 		|| Is("Variant", "Electron")
-
 		|| Is("LandPreset", "Electron")
-
 	{
 		return "electron".to_string();
 	}
@@ -212,11 +203,8 @@ fn Host_Of(Env:&BBTreeMap<String, String>) -> String {
 	}
 
 	if Is("Browser", "true")
-
 		|| Is("Variant", "Browser")
-
 		|| Is("Variant", "Bundled/Browser")
-
 	{
 		return "web".to_string();
 	}
@@ -226,11 +214,9 @@ fn Host_Of(Env:&BBTreeMap<String, String>) -> String {
 	}
 
 	if Is("Variant", "Node")
-
 		|| ["Server", "ExtensionHost", "ExtensionHostWorker"]
 			.iter()
 			.any(|Value| Is("Product", Value))
-
 	{
 		return "node".to_string();
 	}

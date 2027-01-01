@@ -2,21 +2,14 @@
 
 #[test]
 fn Fn() {
-
 	let Plan = Plan::New(
 		"Store",
-
 		"Candidates",
-
 		"",
-
 		"",
-
 		&[
 			("ID", "{ID}"),
-
 			("Evidence", "{Evidence}"),
-
 			("Note", "pre {Missing} {Note}"),
 		],
 	);
@@ -27,7 +20,6 @@ fn Fn() {
 			"Evidence":["one two"],
 			"Note":null
 		}),
-
 		serde_json::json!({
 			"ID":"beta",
 			"Evidence":{"k":"v w"},
@@ -49,19 +41,16 @@ fn Fn() {
 
 	assert!(
 		Text.contains("`[\"one two\"]`"),
-
 		"array substitution is code: {Text}"
 	);
 
 	assert!(
 		Text.contains("`{\"k\":\"v w\"}`"),
-
 		"object substitution is code: {Text}"
 	);
 
 	assert!(
 		Text.contains("pre - -"),
-
 		"missing and null fields become dash: {Text}"
 	);
 
@@ -83,7 +72,6 @@ use Projective::{
 		Table::Fn as Table,
 	},
 };
-
 use Tabular::Record::Descriptor::{
 	Key_Mode::DescriptorKey_Mode as Key_Mode,
 	RecordDescriptor as Descriptor,

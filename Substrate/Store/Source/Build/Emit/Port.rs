@@ -5,16 +5,15 @@
 /// same `quote!` + `prettyplease` emitter as the route tables. A procedure's
 /// logic is emitted from the port and its machine rows - declarative, stored,
 /// and hooked into by further transitions.
-pub fn Fn(One:&crate::Workflow::Port::Type) -> Result<String, String> {
-
+pub fn Fn(One: &crate::Workflow::Port::Type) -> Result<String, String> {
 	let ID = &One.ID;
 
 	let Lifecycle = &One.Lifecycle;
 
-	let Hooks:Vec<proc_macro2::TokenStream> =
+	let Hooks: Vec<proc_macro2::TokenStream> =
 		One.Hooks.iter().map(|Each| quote! { #Each }).collect();
 
-	let Transition:Vec<proc_macro2::TokenStream> =
+	let Transition: Vec<proc_macro2::TokenStream> =
 		crate::Workflow::Port::Lifecycle::Fn(One)
 			.iter()
 			.map(|Each| {

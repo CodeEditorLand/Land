@@ -3,24 +3,23 @@
 /// One build script's Cargo directives as data.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct BuildBuild {
-
 	/// Paths Cargo must watch (`cargo:rerun-if-changed=...`).
-	pub Rerun:Vec<String>,
+	pub Rerun: Vec<String>,
 
 	/// Environment names Cargo must watch (`cargo:rerun-if-env-changed=...`).
-	pub Env_Watch:Vec<String>,
+	pub Env_Watch: Vec<String>,
 
 	/// Environment values for the crate (`cargo:rustc-env=K=V`).
-	pub Env:Vec<(String, String)>,
+	pub Env: Vec<(String, String)>,
 
 	/// Enabled cfg flags (`cargo:rustc-cfg=K` or `K="V"`).
-	pub Cfg:Vec<(String, Option<String>)>,
+	pub Cfg: Vec<(String, Option<String>)>,
 
 	/// Known cfg names (`cargo:rustc-check-cfg=cfg(...)`).
-	pub Check:Vec<String>,
+	pub Check: Vec<String>,
 
 	/// Build-script warnings (`cargo:warning=...`).
-	pub Warning:Vec<String>,
+	pub Warning: Vec<String>,
 }
 
 pub mod Cfg_Value;

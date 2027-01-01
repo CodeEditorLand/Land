@@ -30,19 +30,16 @@ pub mod Try_Send;
 
 /// A cloneable typed command handle to a spawned reactor.
 pub struct ReactorHandle<C> {
-
 	/// The bounded command port.
-	pub(super) port:crate::Port<C>,
+	pub(super) port: crate::Port<C>,
 }
 
 impl<C> Clone for ReactorHandle<C> {
-
-	fn clone(&self) -> Self { Self { port:self.port.clone() } }
+	fn clone(&self) -> Self { Self { port: self.port.clone() } }
 }
 
 impl<C> std::fmt::Debug for ReactorHandle<C> {
-
-	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		formatter.debug_tuple("ReactorHandle").field(&self.port).finish()
 	}
 }

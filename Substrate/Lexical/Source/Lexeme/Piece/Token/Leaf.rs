@@ -19,18 +19,17 @@ pub mod Trivia;
 /// One leaf token with its kind, exact text, span and jointness.
 #[derive(Debug, Clone)]
 pub struct TokenLeaf {
-
 	/// The neutral token kind.
-	pub Kind:Kind,
+	pub Kind: Kind,
 
 	/// The exact source spelling.
-	pub Text:String,
+	pub Text: String,
 
 	/// The span the token came from (call site for template tokens).
-	pub Span:Span,
+	pub Span: Span,
 
 	/// Whether a punctuation leaf is joint with the next token.
-	pub Joint:bool,
+	pub Joint: bool,
 }
 
 use proc_macro2::{

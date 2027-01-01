@@ -11,15 +11,14 @@
 //! - Scans the `Reducer/Run/Inner.rs` source text; not a parse.
 
 /// Every Store reducer has a dispatcher arm.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	// A Store-owned reducer the kernel declares but cannot dispatch is a
 	// registered id that fails only when someone runs it. The dispatcher is
 	// the `Reducer::Run::Inner` match: a Store reducer's id appears there as a
 	// match arm (`"ID" =>`), which the declaration tuple does not contain.
-	const Reducer_Source:&str =
+	const Reducer_Source: &str =
 		include_str!("../../../../Flow/Reducer/Run/Inner.rs");
 
 	for Declared in crate::Flow::Reducer::Defaults() {
@@ -30,11 +29,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Reducer_Source.contains(&format!("\"{}\" =>", Declared.ID)) {
 			Out.push(One(
 				"Every_Reducer_Has_A_Dispatcher",
-
 				&Declared.ID,
-
 				"Error",
-
 				"Store reducer has no dispatcher arm in Reducer::Run",
 			));
 		}

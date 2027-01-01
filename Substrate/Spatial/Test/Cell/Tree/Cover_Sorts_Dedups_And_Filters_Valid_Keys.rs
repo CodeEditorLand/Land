@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Root_Key = Key(Root);
 
 	let Child_Key = Key(Child(Root, 1).expect("child"));
@@ -10,16 +9,11 @@ fn Fn() {
 	assert_eq!(
 		Cover(&[
 			Root_Key.clone(),
-
 			Child_Key.clone(),
-
 			Root_Key.clone(),
-
 			String::from("zz"),
-
 			String::new(),
 		]),
-
 		format!("{Child_Key},{Root_Key}")
 	);
 

@@ -4,9 +4,9 @@
 //!
 //! - `Open(<Configuration>) -> Result<Struct, String>` adopts a legacy
 //!   `<Directory>/records.redb` through `Migrate::Fn`, then opens one strict
-//!   single-writer `Session::ShardSessionRow` for every source-group shard under
-//!   `<Directory>/<shard>/records.redb`; an empty cache directory or any shard
-//!   open failure is an error.
+//!   single-writer `Session::ShardSessionRow` for every source-group shard
+//!   under `<Directory>/<shard>/records.redb`; an empty cache directory or any
+//!   shard open failure is an error.
 //! - `Open_Advisory(<Configuration>) -> Result<Struct, String>` is the
 //!   scan-facing open: it adopts the legacy database through `Migrate::Fn` and
 //!   opens each shard through the existing `Session::Open_Advisory`, so a shard
@@ -17,8 +17,8 @@
 //! - `Read(Relative, Key)` / `Read_Raw(Relative, Key)` route to
 //!   `Of::Relative(Relative)`; `Write(Record)` routes by `Record.Relative`;
 //!   `Write_Raw(Relative, Key, Bytes)` and `Remove(Relative, Key)` route by
-//!   `Relative`; each shard keeps the existing bounded batch, healing,
-//!   advisory read-only and flush semantics.
+//!   `Relative`; each shard keeps the existing bounded batch, healing, advisory
+//!   read-only and flush semantics.
 //! - `Is_Writable()` is true when at least one shard session holds a writer.
 //! - `Flush()` commits every shard and sums the written/removed count.
 //! - `Prune_Each(Max_Bytes, Clock)` commits every shard, measures each shard's
@@ -31,20 +31,20 @@
 //! - `Clear_Each`/`Clear` remove every record of every shard when all shard
 //!   sessions are writable (a read-only shard refuses the whole clear); `Count`
 //!   sums shard counts; `Keys` merges every shard's keys in sorted order.
-//! - `Record_Bytes_Each`/`Record_Bytes` measure each shard's stored record bytes
-//!   (and the total) through `Session::Record_Bytes`.
+//! - `Record_Bytes_Each`/`Record_Bytes` measure each shard's stored record
+//!   bytes (and the total) through `Session::Record_Bytes`.
 //! - `Collect_Garbage(Keep, Limit)` runs the existing single-database GC on
 //!   every present shard with the same global live-key superset;
-//!   `Collect_Garbage_By_Shard(Keep, Limit)` uses each shard's own live-key set;
-//!   `Collect_Garbage_Each`/`Collect_Garbage_By_Shard_Each` return the removed
-//!   count per shard; `Collect_Garbage_Shard(Shard, Keep, Limit)` targets one
-//!   shard. A shard error is collected while the other shards still run, then
-//!   reported; a skipped/absent shard never blocks the others.
+//!   `Collect_Garbage_By_Shard(Keep, Limit)` uses each shard's own live-key
+//!   set; `Collect_Garbage_Each`/`Collect_Garbage_By_Shard_Each` return the
+//!   removed count per shard; `Collect_Garbage_Shard(Shard, Keep, Limit)`
+//!   targets one shard. A shard error is collected while the other shards still
+//!   run, then reported; a skipped/absent shard never blocks the others.
 //!
 //! ## Limits
 //!
-//! - All eight shard databases are opened eagerly by `Open`/`Open_Advisory`;
-//!   an unused shard is an empty redb database until a record routes to it.
+//! - All eight shard databases are opened eagerly by `Open`/`Open_Advisory`; an
+//!   unused shard is an empty redb database until a record routes to it.
 //! - Shard routing is by `Relative` only; the same key written under a
 //!   different `Relative` would live in another shard (keys embed `Relative`,
 //!   so normal producers never do this).
@@ -53,17 +53,14 @@
 /// budgets is at most `Max_Bytes` and every shard with `Max_Bytes > 0` gets at
 /// least one byte so stale-generation eviction still runs.
 pub(super) fn Budgets(
-	Bytes_By_Shard:&BBTreeMap<FactScanShard, u64>,
+	Bytes_By_Shard: &BBTreeMap<FactScanShard, u64>,
 
-	Max_Bytes:u64,
+	Max_Bytes: u64,
 ) -> BBTreeMap<FactScanShard, u64> {
+	let Total_Bytes: u64 =
+		Bytes_By_Shard.values().copied().fold(0u64, u64::saturating_add);
 
-	let Total_Bytes:u64 = Bytes_By_Shard
-		.values()
-		.copied()
-		.fold(0u64, u64::saturating_add);
-
-	let mut Budgets:BBTreeMap<FactScanShard, u64> = BBTreeMap::new();
+	let mut Budgets: BBTreeMap<FactScanShard, u64> = BBTreeMap::new();
 
 	for Shard in super::All::Fn() {
 		let Bytes = Bytes_By_Shard.get(&Shard).copied().unwrap_or(0);
@@ -75,7 +72,6 @@ pub(super) fn Budgets(
 		} else {
 			let Scaled = u128::from(Max_Bytes)
 				.saturating_mul(u128::from(Bytes))
-
 				/ u128::from(Total_Bytes);
 
 			u64::try_from(Scaled).unwrap_or(u64::MAX).max(1)
@@ -89,15 +85,14 @@ pub(super) fn Budgets(
 
 /// One held session per upstream source-group shard.
 pub struct ShardSessionRow {
-
-	Shards:BBTreeMap<FactScanShard, Shard_Session>,
+	Shards: BBTreeMap<FactScanShard, Shard_Session>,
 }
 
-/// Open the sharded cache strictly for writing, adopting a legacy database first.
+/// Open the sharded cache strictly for writing, adopting a legacy database
+/// first.
 pub fn Open(
-	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
+	Configuration: &Hosted::FactScan::Configuration::FactScanConfigurationRow,
 ) -> Result<ShardSessionRow, String> {
-
 	if Configuration.Directory.as_os_str().is_empty() {
 		return Err(String::from(
 			"fact cache directory is empty; cannot open the cache database",
@@ -106,10 +101,11 @@ pub fn Open(
 
 	let _ = super::Migrate::Fn(Configuration)?;
 
-	let mut Shards:BBTreeMap<FactScanShard, Shard_Session> = BBTreeMap::new();
+	let mut Shards: BBTreeMap<FactScanShard, Shard_Session> = BBTreeMap::new();
 
 	for Shard in super::All::Fn() {
-		let Shard_Configuration = super::Configuration::Fn(Configuration, Shard);
+		let Shard_Configuration =
+			super::Configuration::Fn(Configuration, Shard);
 
 		let Session = super::super::Session::Open(&Shard_Configuration)?;
 
@@ -120,11 +116,11 @@ pub fn Open(
 }
 
 /// Open the sharded cache for a scan: per-shard strict writer when available,
-/// else that shard's read-only advisory session; adopts a legacy database first.
+/// else that shard's read-only advisory session; adopts a legacy database
+/// first.
 pub fn Open_Advisory(
-	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
+	Configuration: &Hosted::FactScan::Configuration::FactScanConfigurationRow,
 ) -> Result<ShardSessionRow, String> {
-
 	if Configuration.Directory.as_os_str().is_empty() {
 		return Err(String::from(
 			"fact cache directory is empty; cannot open the cache database",
@@ -133,12 +129,13 @@ pub fn Open_Advisory(
 
 	let _ = super::Migrate::Fn(Configuration)?;
 
-	let mut Shards:BBTreeMap<FactScanShard, Shard_Session> = BBTreeMap::new();
+	let mut Shards: BBTreeMap<FactScanShard, Shard_Session> = BBTreeMap::new();
 
-	let mut Errors:Vec<String> = Vec::new();
+	let mut Errors: Vec<String> = Vec::new();
 
 	for Shard in super::All::Fn() {
-		let Shard_Configuration = super::Configuration::Fn(Configuration, Shard);
+		let Shard_Configuration =
+			super::Configuration::Fn(Configuration, Shard);
 
 		match super::super::Session::Open_Advisory(&Shard_Configuration) {
 			Ok(Session) => {
@@ -165,8 +162,7 @@ pub fn Open_Advisory(
 }
 
 impl ShardSessionRow {
-
-	fn Session(&self, Shard:FactScanShard) -> Result<&Shard_Session, String> {
+	fn Session(&self, Shard: FactScanShard) -> Result<&Shard_Session, String> {
 		self.Shards.get(&Shard).ok_or_else(|| {
 			format!("cache shard `{}` is unavailable", Shard.Name())
 		})
@@ -181,17 +177,18 @@ impl ShardSessionRow {
 	pub fn Read(
 		&self,
 
-		Relative:&str,
+		Relative: &str,
 
-		Key:&str,
+		Key: &str,
 	) -> Option<super::super::Record::Envelope> {
 		self.Shards
 			.get(&super::Of::Relative(Relative))
 			.and_then(|Session| Session.Read(Key))
 	}
 
-	/// Read one record's stored bytes from its `Relative` shard, without decoding.
-	pub fn Read_Raw(&self, Relative:&str, Key:&str) -> Option<Vec<u8>> {
+	/// Read one record's stored bytes from its `Relative` shard, without
+	/// decoding.
+	pub fn Read_Raw(&self, Relative: &str, Key: &str) -> Option<Vec<u8>> {
 		self.Shards
 			.get(&super::Of::Relative(Relative))
 			.and_then(|Session| Session.Read_Raw(Key))
@@ -201,7 +198,7 @@ impl ShardSessionRow {
 	pub fn Write(
 		&self,
 
-		Record:&super::super::Record::Envelope,
+		Record: &super::super::Record::Envelope,
 	) -> Result<bool, String> {
 		let Shard = super::Of::Relative(&Record.Relative);
 
@@ -212,11 +209,11 @@ impl ShardSessionRow {
 	pub fn Write_Raw(
 		&self,
 
-		Relative:&str,
+		Relative: &str,
 
-		Key:&str,
+		Key: &str,
 
-		Bytes:&[u8],
+		Bytes: &[u8],
 	) -> Result<bool, String> {
 		let Shard = super::Of::Relative(Relative);
 
@@ -224,7 +221,7 @@ impl ShardSessionRow {
 	}
 
 	/// Remove one record from the shard selected by `Relative`.
-	pub fn Remove(&self, Relative:&str, Key:&str) -> Result<bool, String> {
+	pub fn Remove(&self, Relative: &str, Key: &str) -> Result<bool, String> {
 		let Shard = super::Of::Relative(Relative);
 
 		self.Session(Shard)?.Remove(Key)
@@ -242,8 +239,10 @@ impl ShardSessionRow {
 	}
 
 	/// The stored record bytes of each shard database.
-	pub fn Record_Bytes_Each(&self) -> Result<BBTreeMap<FactScanShard, u64>, String> {
-		let mut Bytes:BBTreeMap<FactScanShard, u64> = BBTreeMap::new();
+	pub fn Record_Bytes_Each(
+		&self,
+	) -> Result<BBTreeMap<FactScanShard, u64>, String> {
+		let mut Bytes: BBTreeMap<FactScanShard, u64> = BBTreeMap::new();
 
 		for Shard in super::All::Fn() {
 			let Each_Bytes = match self.Shards.get(&Shard) {
@@ -270,11 +269,11 @@ impl ShardSessionRow {
 	pub fn Prune_Each(
 		&self,
 
-		Max_Bytes:u64,
+		Max_Bytes: u64,
 
-		Clock:&dyn Hosted::Time::Clock,
+		Clock: &dyn Hosted::Time::Clock,
 	) -> Result<BBTreeMap<FactScanShard, usize>, String> {
-		let mut Removed:BBTreeMap<FactScanShard, usize> = BBTreeMap::new();
+		let mut Removed: BBTreeMap<FactScanShard, usize> = BBTreeMap::new();
 
 		if Max_Bytes == 0 {
 			for Shard in super::All::Fn() {
@@ -288,7 +287,8 @@ impl ShardSessionRow {
 			return Ok(Removed);
 		}
 
-		let mut Bytes_By_Shard:BBTreeMap<FactScanShard, u64> = BBTreeMap::new();
+		let mut Bytes_By_Shard: BBTreeMap<FactScanShard, u64> =
+			BBTreeMap::new();
 
 		for Shard in super::All::Fn() {
 			let Bytes = match self.Shards.get(&Shard) {
@@ -321,9 +321,9 @@ impl ShardSessionRow {
 	pub fn Prune(
 		&self,
 
-		Max_Bytes:u64,
+		Max_Bytes: u64,
 
-		Clock:&dyn Hosted::Time::Clock,
+		Clock: &dyn Hosted::Time::Clock,
 	) -> Result<usize, String> {
 		let Removed = self.Prune_Each(Max_Bytes, Clock)?;
 
@@ -331,12 +331,14 @@ impl ShardSessionRow {
 	}
 
 	/// Clear every shard and return the removed count per shard.
-	pub fn Clear_Each(&self) -> Result<BBTreeMap<FactScanShard, usize>, String> {
+	pub fn Clear_Each(
+		&self,
+	) -> Result<BBTreeMap<FactScanShard, usize>, String> {
 		if self.Shards.values().any(|Each| !Each.Is_Writable()) {
 			return Err(String::from("cache session is read-only"));
 		}
 
-		let mut Removed:BBTreeMap<FactScanShard, usize> = BBTreeMap::new();
+		let mut Removed: BBTreeMap<FactScanShard, usize> = BBTreeMap::new();
 
 		for Shard in super::All::Fn() {
 			let Count = match self.Shards.get(&Shard) {
@@ -371,7 +373,7 @@ impl ShardSessionRow {
 
 	/// Every stored key across every shard, merged in sorted order.
 	pub fn Keys(&self) -> Result<Vec<String>, String> {
-		let mut Keys:Vec<String> = Vec::new();
+		let mut Keys: Vec<String> = Vec::new();
 
 		for Session in self.Shards.values() {
 			Keys.extend(Session.Keys()?);
@@ -389,15 +391,15 @@ impl ShardSessionRow {
 	pub fn Collect_Garbage_Each(
 		&self,
 
-		Keep:&BBTreeSet<String>,
+		Keep: &BBTreeSet<String>,
 
-		Limit:usize,
+		Limit: usize,
 	) -> Result<BBTreeMap<FactScanShard, usize>, String> {
-		let mut Removed:BBTreeMap<FactScanShard, usize> = BBTreeMap::new();
+		let mut Removed: BBTreeMap<FactScanShard, usize> = BBTreeMap::new();
 
 		let mut Total = 0usize;
 
-		let mut Errors:Vec<String> = Vec::new();
+		let mut Errors: Vec<String> = Vec::new();
 
 		for Shard in super::All::Fn() {
 			let mut Count = 0usize;
@@ -429,20 +431,17 @@ impl ShardSessionRow {
 			Removed.insert(Shard, Count);
 		}
 
-		if Errors.is_empty() {
-			Ok(Removed)
-		} else {
-			Err(Errors.join("; "))
-		}
+		if Errors.is_empty() { Ok(Removed) } else { Err(Errors.join("; ")) }
 	}
 
-	/// Remove unreferenced records in every shard using one global live-key set.
+	/// Remove unreferenced records in every shard using one global live-key
+	/// set.
 	pub fn Collect_Garbage(
 		&self,
 
-		Keep:&BBTreeSet<String>,
+		Keep: &BBTreeSet<String>,
 
-		Limit:usize,
+		Limit: usize,
 	) -> Result<usize, String> {
 		let Removed = self.Collect_Garbage_Each(Keep, Limit)?;
 
@@ -454,15 +453,15 @@ impl ShardSessionRow {
 	pub fn Collect_Garbage_By_Shard_Each(
 		&self,
 
-		Keep:&BBTreeMap<FactScanShard, BBTreeSet<String>>,
+		Keep: &BBTreeMap<FactScanShard, BBTreeSet<String>>,
 
-		Limit:usize,
+		Limit: usize,
 	) -> Result<BBTreeMap<FactScanShard, usize>, String> {
-		let mut Removed:BBTreeMap<FactScanShard, usize> = BBTreeMap::new();
+		let mut Removed: BBTreeMap<FactScanShard, usize> = BBTreeMap::new();
 
 		let mut Total = 0usize;
 
-		let mut Errors:Vec<String> = Vec::new();
+		let mut Errors: Vec<String> = Vec::new();
 
 		for Shard in super::All::Fn() {
 			let mut Count = 0usize;
@@ -470,10 +469,10 @@ impl ShardSessionRow {
 			if Limit == 0 || Total < Limit {
 				if let (Some(Session), Some(Shard_Keep)) =
 					(self.Shards.get(&Shard), Keep.get(&Shard))
-
 				{
 					if !Shard_Keep.is_empty() {
-						let Remaining = if Limit > 0 { Limit - Total } else { 0 };
+						let Remaining =
+							if Limit > 0 { Limit - Total } else { 0 };
 
 						match Session.Collect_Garbage(Shard_Keep, Remaining) {
 							Ok(Each) => {
@@ -499,20 +498,16 @@ impl ShardSessionRow {
 			Removed.insert(Shard, Count);
 		}
 
-		if Errors.is_empty() {
-			Ok(Removed)
-		} else {
-			Err(Errors.join("; "))
-		}
+		if Errors.is_empty() { Ok(Removed) } else { Err(Errors.join("; ")) }
 	}
 
 	/// Remove unreferenced records using each shard's own live-key set.
 	pub fn Collect_Garbage_By_Shard(
 		&self,
 
-		Keep:&BBTreeMap<FactScanShard, BBTreeSet<String>>,
+		Keep: &BBTreeMap<FactScanShard, BBTreeSet<String>>,
 
-		Limit:usize,
+		Limit: usize,
 	) -> Result<usize, String> {
 		let Removed = self.Collect_Garbage_By_Shard_Each(Keep, Limit)?;
 
@@ -523,11 +518,11 @@ impl ShardSessionRow {
 	pub fn Collect_Garbage_Shard(
 		&self,
 
-		Shard:FactScanShard,
+		Shard: FactScanShard,
 
-		Keep:&BBTreeSet<String>,
+		Keep: &BBTreeSet<String>,
 
-		Limit:usize,
+		Limit: usize,
 	) -> Result<usize, String> {
 		match self.Session(Shard)?.Collect_Garbage(Keep, Limit) {
 			Ok(Count) => {
@@ -547,6 +542,4 @@ impl ShardSessionRow {
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
 
-use super::FactScanShard;
-
-use super::super::Session::FactScanSession as Shard_Session;
+use super::{super::Session::FactScanSession as Shard_Session, FactScanShard};

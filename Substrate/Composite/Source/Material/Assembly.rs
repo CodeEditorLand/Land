@@ -3,21 +3,20 @@
 /// A named assembly of materials and other assemblies.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct MaterialAssembly {
-
 	/// The assembly's name.
-	pub Name:String,
+	pub Name: String,
 
 	/// Material names in this assembly.
-	pub Materials:Vec<String>,
+	pub Materials: Vec<String>,
 
 	/// Assembly names this assembly composes.
-	pub Assemblies:Vec<String>,
+	pub Assemblies: Vec<String>,
 
 	/// Keys this assembly requires from a provider.
-	pub Requires:Vec<String>,
+	pub Requires: Vec<String>,
 
 	/// Keys this assembly provides.
-	pub Provides:Vec<String>,
+	pub Provides: Vec<String>,
 }
 
 pub mod Check;

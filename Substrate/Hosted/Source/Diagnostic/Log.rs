@@ -55,15 +55,14 @@
 //!   `dev_log!`, which owns that behavior.
 
 /// Maximum characters kept in a verbose trace message.
-const TRACE_MESSAGE_LIMIT:usize = super::MAXIMUM_DIAGNOSTIC_MESSAGE;
+const TRACE_MESSAGE_LIMIT: usize = super::MAXIMUM_DIAGNOSTIC_MESSAGE;
 
 /// Process-wide sink invoked for every emitted diagnostic record.
 pub type Sink = fn(&Record);
 
-static SINK:Mutex<Option<Sink>> = Mutex::new(None);
+static SINK: Mutex<Option<Sink>> = Mutex::new(None);
 
 fn Lock_Sink() -> MutexGuard<'static, Option<Sink>> {
-
 	match SINK.lock() {
 		Ok(Guard) => Guard,
 
@@ -72,15 +71,14 @@ fn Lock_Sink() -> MutexGuard<'static, Option<Sink>> {
 }
 
 /// Install or remove the process-wide diagnostic sink.
-pub fn Set_Sink(Sink:Option<Sink>) { *Lock_Sink() = Sink; }
+pub fn Set_Sink(Sink: Option<Sink>) { *Lock_Sink() = Sink; }
 
 /// Read the currently installed sink without changing it.
 pub fn Current_Sink() -> Option<Sink> { *Lock_Sink() }
 
 /// Forward one already-composed record to the installed sink (or the default
 /// sink when none is installed). A panicking sink is contained.
-pub fn Emit(Record:&Record) {
-
+pub fn Emit(Record: &Record) {
 	let Sink = Current_Sink();
 
 	let Outcome =
@@ -96,8 +94,7 @@ pub fn Emit(Record:&Record) {
 }
 
 /// Record one structured event in the process-global registry and emit it.
-pub fn Event(Code:Code, Message:&str, Fields:&[(&str, &str)]) -> Record {
-
+pub fn Event(Code: Code, Message: &str, Fields: &[(&str, &str)]) -> Record {
 	let Record = super::Record(Code, Message, Fields);
 
 	Emit(&Record);
@@ -107,8 +104,7 @@ pub fn Event(Code:Code, Message:&str, Fields:&[(&str, &str)]) -> Record {
 
 /// Record one structured event whose message is the code's generated default
 /// template filled from `Fields`.
-pub fn Event_Default(Code:Code, Fields:&[(&str, &str)]) -> Record {
-
+pub fn Event_Default(Code: Code, Fields: &[(&str, &str)]) -> Record {
 	let Message = Code.Render_Default(Fields);
 
 	Event(Code, &Message, Fields)
@@ -117,15 +113,14 @@ pub fn Event_Default(Code:Code, Fields:&[(&str, &str)]) -> Record {
 /// Record one correlated structured event in the process-global registry and
 /// emit it.
 pub fn Event_With_Correlation(
-	Correlation:Correlation,
+	Correlation: Correlation,
 
-	Code:Code,
+	Code: Code,
 
-	Message:&str,
+	Message: &str,
 
-	Fields:&[(&str, &str)],
+	Fields: &[(&str, &str)],
 ) -> Record {
-
 	let Record = super::With_Correlation(Correlation, |Registry| {
 		Registry.Record(Code, Message, Fields)
 	});
@@ -137,20 +132,19 @@ pub fn Event_With_Correlation(
 
 /// Compose and emit one developer-trace record without touching registry
 /// counters or the recent ring.
-pub fn Trace(Code:Code, Message:&str, Fields:&[(&str, &str)]) -> Record {
-
+pub fn Trace(Code: Code, Message: &str, Fields: &[(&str, &str)]) -> Record {
 	let Record = Record {
-		TimestampMillis:crate::Time::System_Clock::Wall_Millis_Now(),
+		TimestampMillis: crate::Time::System_Clock::Wall_Millis_Now(),
 
-		Severity:Code.Default_Severity(),
+		Severity: Code.Default_Severity(),
 
 		Code,
 
-		Message:super::Bound_Text(Message, TRACE_MESSAGE_LIMIT),
+		Message: super::Bound_Text(Message, TRACE_MESSAGE_LIMIT),
 
-		Correlation:Correlation::default(),
+		Correlation: Correlation::default(),
 
-		Fields:super::Normalize_Fields(Fields, Limits::default()),
+		Fields: super::Normalize_Fields(Fields, Limits::default()),
 	};
 
 	Emit(&Record);
@@ -160,8 +154,7 @@ pub fn Trace(Code:Code, Message:&str, Fields:&[(&str, &str)]) -> Record {
 
 /// Compose and emit one developer-trace record whose message is the code's
 /// generated default template filled from `Fields`.
-pub fn Trace_Default(Code:Code, Fields:&[(&str, &str)]) -> Record {
-
+pub fn Trace_Default(Code: Code, Fields: &[(&str, &str)]) -> Record {
 	let Message = Code.Render_Default(Fields);
 
 	Trace(Code, &Message, Fields)
@@ -177,8 +170,7 @@ pub fn Reset() { super::Reset() }
 ///
 /// `mountain.<tag>.<event>` yields `Some("<tag>")`; every other code yields
 /// `None`. The code string is the only authored mapping.
-pub fn Legacy_Tag(Code:Code) -> Option<&'static str> {
-
+pub fn Legacy_Tag(Code: Code) -> Option<&'static str> {
 	let Text = Code.As_Str();
 
 	if !Text.starts_with("mountain.") {
@@ -192,8 +184,7 @@ pub fn Legacy_Tag(Code:Code) -> Option<&'static str> {
 
 /// Render the body `dev_log!` prints after `[DEV:<TAG>] `: the structured
 /// severity prefix for warnings and errors, the message and the sorted fields.
-pub fn Render_Legacy_Body(Record:&Record) -> String {
-
+pub fn Render_Legacy_Body(Record: &Record) -> String {
 	let mut Out = String::new();
 
 	match Record.Severity {
@@ -225,8 +216,7 @@ pub fn Render_Legacy_Body(Record:&Record) -> String {
 }
 
 /// Render one record in the legacy `[DEV:<TAG>] <body>` form.
-pub fn Render_Legacy(Record:&Record) -> String {
-
+pub fn Render_Legacy(Record: &Record) -> String {
 	let Tag = Legacy_Tag(Record.Code).unwrap_or("diagnostic");
 
 	format!("[DEV:{}] {}", Tag.to_uppercase(), Render_Legacy_Body(Record))
@@ -235,8 +225,7 @@ pub fn Render_Legacy(Record:&Record) -> String {
 /// Default sink used until a host installs its own: debug builds write the
 /// legacy line for Mountain codes and the text renderer for other codes;
 /// release builds stay silent (the registry counters still record every event).
-pub fn Default_Sink(Record:&Record) {
-
+pub fn Default_Sink(Record: &Record) {
 	if !cfg!(debug_assertions) {
 		return;
 	}
@@ -251,22 +240,18 @@ pub fn Default_Sink(Record:&Record) {
 }
 
 /// Sink that writes one canonical JSON record per line to standard error.
-pub fn Sink_JSON(Record:&Record) {
-
+pub fn Sink_JSON(Record: &Record) {
 	let _ = crate::Stdio::Stderr::Fn(format_args!(
 		"{}\n",
-
 		super::Render_JSON(Record)
 	));
 }
 
 /// Sink that writes one human-readable `[SEVERITY] code "message" ...` line to
 /// standard error.
-pub fn Sink_Text(Record:&Record) {
-
+pub fn Sink_Text(Record: &Record) {
 	let _ = crate::Stdio::Stderr::Fn(format_args!(
 		"{}\n",
-
 		super::Render_Text(Record)
 	));
 }
@@ -394,7 +379,6 @@ macro_rules! Diagnostic_Verbose {
 #[cfg(not(debug_assertions))]
 #[macro_export]
 macro_rules! Diagnostic_Verbose {
-
 	($($Argument:tt)*) => {
 		()
 	};
@@ -406,11 +390,11 @@ mod Test {
 
 	use super::*;
 
-	static TEST_LOCK:TestMutex<()> = TestMutex::new(());
+	static TEST_LOCK: TestMutex<()> = TestMutex::new(());
 
-	static CAPTURED:TestMutex<Vec<Record>> = TestMutex::new(Vec::new());
+	static CAPTURED: TestMutex<Vec<Record>> = TestMutex::new(Vec::new());
 
-	fn Capture(Record:&Record) {
+	fn Capture(Record: &Record) {
 		match CAPTURED.lock() {
 			Ok(mut Guard) => Guard.push(Record.clone()),
 
@@ -418,7 +402,7 @@ mod Test {
 		}
 	}
 
-	fn Panicking_Sink(_Record:&Record) {
+	fn Panicking_Sink(_Record: &Record) {
 		panic!("sink must be contained");
 	}
 
@@ -462,31 +446,26 @@ mod Test {
 
 		assert_eq!(
 			Legacy_Tag(Code::MountainLifecycleStartupFailed),
-
 			Some("lifecycle")
 		);
 
 		assert_eq!(
 			Legacy_Tag(Code::MountainLifecycleShutdownFailed),
-
 			Some("lifecycle")
 		);
 
 		assert_eq!(
 			Legacy_Tag(Code::MountainSkyEmitDeliveryFailed),
-
 			Some("sky-emit")
 		);
 
 		assert_eq!(
 			Legacy_Tag(Code::MountainCommandSaveDocumentWillSaveFailed),
-
 			Some("commands")
 		);
 
 		assert_eq!(
 			Legacy_Tag(Code::MountainLifecycleStartupTrace),
-
 			Some("lifecycle")
 		);
 
@@ -494,7 +473,7 @@ mod Test {
 
 		assert_eq!(Legacy_Tag(Code::MistRequestTimeout), None);
 
-		let mut Seen:Vec<&'static str> = Vec::new();
+		let mut Seen: Vec<&'static str> = Vec::new();
 
 		for &Entry in Code::All {
 			if let Some(Tag) = Legacy_Tag(Entry) {
@@ -544,18 +523,14 @@ mod Test {
 
 		assert_eq!(
 			Record.Message,
-
 			"[SkyEmit] fail channel=sky://statusbar/update"
 		);
 
 		assert_eq!(
 			Record.Fields,
-
 			vec![
 				("bytes".to_string(), "42".to_string()),
-
 				("channel".to_string(), "sky://statusbar/update".to_string()),
-
 				("error".to_string(), "closed".to_string()),
 			]
 		);
@@ -566,7 +541,6 @@ mod Test {
 
 		assert_eq!(
 			Snapshot.Counters,
-
 			vec![(Code::MountainSkyEmitDeliveryFailed, 1)]
 		);
 
@@ -580,7 +554,8 @@ mod Test {
 
 		let JSON = super::super::Render_JSON(&Record);
 
-		let Parsed:serde_json::Value = serde_json::from_str(&JSON).expect("diagnostic JSON parses");
+		let Parsed: serde_json::Value =
+			serde_json::from_str(&JSON).expect("diagnostic JSON parses");
 
 		assert_eq!(Parsed["severity"].as_str(), Some(Record.Severity.As_Str()));
 
@@ -588,13 +563,20 @@ mod Test {
 
 		assert_eq!(Parsed["fields"]["bytes"].as_str(), Some("42"));
 
-		assert_eq!(Parsed["fields"]["channel"].as_str(), Some("sky://statusbar/update"));
+		assert_eq!(
+			Parsed["fields"]["channel"].as_str(),
+			Some("sky://statusbar/update")
+		);
 
 		assert_eq!(Parsed["fields"]["error"].as_str(), Some("closed"));
 
 		let Text = super::super::Render_Text(&Record);
 
-		assert!(Text.starts_with(&format!("[{}] {} ", Record.Severity.As_Str().to_ascii_uppercase(), Record.Code.As_Str())));
+		assert!(Text.starts_with(&format!(
+			"[{}] {} ",
+			Record.Severity.As_Str().to_ascii_uppercase(),
+			Record.Code.As_Str()
+		)));
 
 		assert!(Text.contains("channel=\"sky://statusbar/update\""));
 
@@ -611,7 +593,6 @@ mod Test {
 
 		let Record = Diagnostic_Log!(
 			Code::MountainIPCRequestFallback,
-
 			"Mountain IPC request fell back after a renderer failure"
 		);
 
@@ -664,7 +645,6 @@ mod Test {
 
 		assert_eq!(
 			Snapshot.Counters,
-
 			vec![(Code::MountainNotebookCloseEffectFailed, 2)]
 		);
 
@@ -674,7 +654,6 @@ mod Test {
 
 		assert_eq!(
 			Captured[0].Correlation.RequestID.as_deref(),
-
 			Some("request-3")
 		);
 
@@ -698,21 +677,29 @@ mod Test {
 			"timeoutMs" => 1500usize
 		);
 
-		let Prefix = format!("[DEV:{}] warn:", Legacy_Tag(Code::MountainCommandSaveDocumentWillSaveFailed).expect("commands tag").to_ascii_uppercase());
+		let Prefix = format!(
+			"[DEV:{}] warn:",
+			Legacy_Tag(Code::MountainCommandSaveDocumentWillSaveFailed)
+				.expect("commands tag")
+				.to_ascii_uppercase()
+		);
 
 		let Rendered = Render_Legacy(&Record);
 
-		assert!(Rendered.starts_with(&Prefix), "legacy prefix derives from the canonical tag: {Rendered}");
+		assert!(
+			Rendered.starts_with(&Prefix),
+			"legacy prefix derives from the canonical tag: {Rendered}"
+		);
 
-		assert!(Rendered.contains("command=workspace.save stage=document.willSave timeoutMs=1500"));
+		assert!(Rendered.contains(
+			"command=workspace.save stage=document.willSave timeoutMs=1500"
+		));
 
 		assert!(!super::super::Render_JSON(&Record).contains("warn: "));
 
 		let Error = super::super::Record(
 			Code::MountainCommandTreeViewRevealFailed,
-
 			"Failed to reveal tree item in view 'x': boom",
-
 			&[],
 		);
 
@@ -722,9 +709,7 @@ mod Test {
 
 		let Info = super::super::Record(
 			Code::MountainLifecycleWindShimsSkipped,
-
 			"[Route] Wind shims SKIPPED",
-
 			&[],
 		);
 
@@ -736,14 +721,10 @@ mod Test {
 
 		let Contained = super::super::Record(
 			Code::MountainSkyEmitDeliveryFailed,
-
 			"[SkyEmit] fail target=main channel=sky://output/create error=closed",
-
 			&[
 				("channel", "sky://output/create"),
-
 				("error", "closed"),
-
 				("target", "main"),
 			],
 		);
@@ -762,7 +743,6 @@ mod Test {
 
 		Diagnostic_Log!(
 			Code::MountainSkyEmitDeliveryFailed,
-
 			"actionable failure"
 		);
 
@@ -785,7 +765,6 @@ mod Test {
 
 		assert_eq!(
 			Trace.Message,
-
 			"[SkyEmit] ok channel=sky://output/append bytes=7"
 		);
 
@@ -799,7 +778,6 @@ mod Test {
 
 		assert_eq!(
 			Snapshot.Recent[0].Code,
-
 			Code::MountainSkyEmitDeliveryFailed
 		);
 
@@ -826,7 +804,6 @@ mod Test {
 
 		let Record = Diagnostic_Log!(
 			Code::MountainChannelFrameEmitFailed,
-
 			"frame failed"
 		);
 
@@ -840,7 +817,6 @@ mod Test {
 
 		Diagnostic_Log!(
 			Code::MountainChannelFrameEmitFailed,
-
 			"frame failed again"
 		);
 
@@ -859,13 +835,13 @@ mod Test {
 
 		let Long = "x".repeat(600);
 
-		let Many:Vec<(String, String)> = (0..24)
+		let Many: Vec<(String, String)> = (0..24)
 			.map(|Index| {
 				(format!("key{:02}", Index), format!("value{}", Index))
 			})
 			.collect();
 
-		let Borrowed:Vec<(&str, &str)> = Many
+		let Borrowed: Vec<(&str, &str)> = Many
 			.iter()
 			.map(|(Key, Value)| (Key.as_ref(), Value.as_ref()))
 			.collect();
@@ -875,7 +851,6 @@ mod Test {
 
 		assert_eq!(
 			Record.Message.chars().count(),
-
 			super::super::MAXIMUM_DIAGNOSTIC_MESSAGE
 		);
 
@@ -883,15 +858,12 @@ mod Test {
 
 		let LongField = Event(
 			Code::MountainSkyEmitDeliveryFailed,
-
 			"short",
-
 			&[("error", Long.as_str())],
 		);
 
 		assert_eq!(
 			LongField.Fields[0].1.chars().count(),
-
 			super::super::MAXIMUM_DIAGNOSTIC_FIELD_TEXT
 		);
 
@@ -936,7 +908,6 @@ mod Test {
 
 		Diagnostic_Log!(
 			Code::MountainChannelFrameEmitFailed,
-
 			"standard still records"
 		);
 
@@ -953,25 +924,31 @@ mod Test {
 
 		let Event = Event_Default(
 			Code::MistMalformedReplySuppressed,
-
 			&[("Suppressed", "3")],
 		);
 
 		assert_eq!(
 			Event.Message,
-
-			super::super::MessageCatalog::Render(Code::MistMalformedReplySuppressed.As_Str(), &[("Suppressed", "3")])
+			super::super::MessageCatalog::Render(
+				Code::MistMalformedReplySuppressed.As_Str(),
+				&[("Suppressed", "3")]
+			)
 		);
 
 		assert_eq!(Event.Code, Code::MistMalformedReplySuppressed);
 
 		let Trace = Trace_Default(
 			Code::MountainLifecycleStartupTrace,
-
 			&[("step", "one")],
 		);
 
-		assert_eq!(Trace.Message, super::super::MessageCatalog::Render(Code::MountainLifecycleStartupTrace.As_Str(), &[("step", "one")]));
+		assert_eq!(
+			Trace.Message,
+			super::super::MessageCatalog::Render(
+				Code::MountainLifecycleStartupTrace.As_Str(),
+				&[("step", "one")]
+			)
+		);
 
 		assert_eq!(Read().Total, 1);
 

@@ -12,24 +12,22 @@
 //!   a child does.
 
 impl<T> super::Supervisor<T> {
-
 	/// Build an empty supervisor.
 	pub fn new() -> Self {
 		Self {
-			tasks:tokio::task::JoinSet::new(),
+			tasks: tokio::task::JoinSet::new(),
 
-			children:bbtree::unsync::BBTreeMap::new(),
+			children: bbtree::unsync::BBTreeMap::new(),
 
-			handles:bbtree::unsync::BBTreeMap::new(),
+			handles: bbtree::unsync::BBTreeMap::new(),
 
-			next_id:0,
+			next_id: 0,
 
-			restarts_total:0,
+			restarts_total: 0,
 		}
 	}
 }
 
 impl<T> Default for super::Supervisor<T> {
-
 	fn default() -> Self { Self::new() }
 }

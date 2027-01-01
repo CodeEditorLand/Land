@@ -1,7 +1,6 @@
 //! # Syntactic::TypeScript::Machine::Impl::Module: Module
 
 impl super::super::super::TypeScriptMachine {
-
 	/// Render one whole module from typed declarations and authored text
 	/// sections, parse it with OXC and refuse a diagnostic, a duplicate name or
 	/// a malformed interface member, then type-check it through
@@ -10,7 +9,9 @@ impl super::super::super::TypeScriptMachine {
 	/// # Errors
 	///
 	/// Returns the first declaration, parse or tsrs type-check reason.
-	pub fn Module(Module:&Model::Module::ModelModule) -> Result<String, String> {
+	pub fn Module(
+		Module: &Model::Module::ModelModule,
+	) -> Result<String, String> {
 		Module_At(Module, Path::new("Element/Generated/TypeScript/Module.ts"))
 	}
 }
@@ -18,7 +19,6 @@ impl super::super::super::TypeScriptMachine {
 use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -44,9 +44,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

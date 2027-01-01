@@ -11,8 +11,7 @@
 //! - Reads the whole file into memory.
 
 /// Reads a file as UTF-8 text.
-pub fn Fn(Path:&Path) -> Result<String, String> {
-
+pub fn Fn(Path: &Path) -> Result<String, String> {
 	std::fs::read_to_string(Path)
 		.map_err(|Error| format!("read {}: {Error}", Path.display()))
 }

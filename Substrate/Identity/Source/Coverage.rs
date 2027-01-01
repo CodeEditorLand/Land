@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `IdentityCoverageEnum`: four coverage states: `Complete(Digest)`, `Partial(Digest)`,
-//!   `Unresolved` and `NotApplicable`.
-//! - `Enum::Digest(&self) -> Option<&Digest::IdentityDigest>`: the digest for `Complete`
-//!   and `Partial`, `None` otherwise.
+//! - `IdentityCoverageEnum`: four coverage states: `Complete(Digest)`,
+//!   `Partial(Digest)`, `Unresolved` and `NotApplicable`.
+//! - `Enum::Digest(&self) -> Option<&Digest::IdentityDigest>`: the digest for
+//!   `Complete` and `Partial`, `None` otherwise.
 //! - `Enum::Word(&self) -> &'static str`: the wire word for the variant.
 //! - `MUST` carry a digest only in `Complete` and `Partial` (mechanism: enum
 //!   variants; `Unresolved` and `NotApplicable` have no payload).
@@ -31,7 +31,8 @@
 //! which is why the coverage serialises as its domain rather than a bare
 //! word.
 //!
-//! Schema index: this file holds `Coverage::IdentityCoverageEnum` and declares its children.
+//! Schema index: this file holds `Coverage::IdentityCoverageEnum` and declares
+//! its children.
 
 pub mod Digest;
 
@@ -50,7 +51,6 @@ pub mod Word;
 /// How much of one domain the capture established, with its digest.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum IdentityCoverageEnum {
-
 	/// Every input this domain claims was observed.
 	Complete(super::Digest::IdentityDigest),
 
@@ -65,7 +65,11 @@ pub enum IdentityCoverageEnum {
 }
 
 // Carrier subject Kind for one domain coverage row.
-Carrier::Define_Container_Kind!(CoverageKind, "IdentityCoverage", IdentityCoverageEnum);
+Carrier::Define_Container_Kind!(
+	CoverageKind,
+	"IdentityCoverage",
+	IdentityCoverageEnum
+);
 
 /// Canonical Container row carrying one domain coverage row as its Body.
 pub type CoverageContainer = Carrier::Container<CoverageKind>;
@@ -74,7 +78,6 @@ pub type CoverageContainer = Carrier::Container<CoverageKind>;
 pub type CoverageNotice = Carrier::Notice<CoverageKind>;
 
 impl IdentityCoverageEnum {
-
 	/// Wraps one domain coverage row in one canonical Container row.
 	pub fn Into_Container(
 		&self,

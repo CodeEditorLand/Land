@@ -1,6 +1,6 @@
 //! # Spatial::Test::Cell::Support::Root
 
-pub const Const:u64 = 1u64 << 60;
+pub const Const: u64 = 1u64 << 60;
 
 use Spatial::Cell::{
 	Address::{

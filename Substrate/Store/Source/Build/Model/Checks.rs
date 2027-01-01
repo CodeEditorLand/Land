@@ -2,14 +2,13 @@
 
 /// Render the Checks projection.
 pub fn Fn(
-	Element:&str,
+	Element: &str,
 
-	Revision:&str,
+	Revision: &str,
 
-	Rows:&[crate::Build::Check::Type],
+	Rows: &[crate::Build::Check::Type],
 ) -> String {
-
-	let Table:Vec<Vec<String>> = Rows
+	let Table: Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
 			vec![
@@ -23,13 +22,9 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
-
 		"Checks",
-
 		Revision,
-
 		&["ID", "Subject", "Severity", "Message"],
-
 		&Table,
 	)
 }

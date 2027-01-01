@@ -7,8 +7,7 @@
 
 #[test]
 fn Fn() {
-
-	let Empty:Optional<u8> = Optional::Empty();
+	let Empty: Optional<u8> = Optional::Empty();
 
 	assert!(Empty.Is_Empty());
 

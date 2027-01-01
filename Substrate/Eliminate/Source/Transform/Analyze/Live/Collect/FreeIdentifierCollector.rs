@@ -2,8 +2,7 @@
 
 /// The visitor that collects the bare identifiers an expression reads.
 pub(in crate::Transform::Analyze::Live) struct CollectFreeIdentifierCollector {
-
-	pub(in crate::Transform::Analyze::Live) Identifiers:Vec<String>,
+	pub(in crate::Transform::Analyze::Live) Identifiers: Vec<String>,
 }
 
 mod Visit;

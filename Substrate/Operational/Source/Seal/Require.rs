@@ -9,7 +9,6 @@
 //!
 //! - Pure delegation; no store reads.
 
-pub fn Fn(Subject:&str, Values:&[(&str, &str)]) -> Result<(), String> {
-
+pub fn Fn(Subject: &str, Values: &[(&str, &str)]) -> Result<(), String> {
 	Kernel::Identity::Require::Fn(Subject, Values)
 }

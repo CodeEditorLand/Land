@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `PortVirtual` implements `Provider::PortProvider` over an in-memory tree of files and
-//!   directories protected by a `RwLock`.
+//! - `PortVirtual` implements `Provider::PortProvider` over an in-memory tree
+//!   of files and directories protected by a `RwLock`.
 //! - Paths are normalized lexically to `/`-separated rootless keys; `..`
 //!   segments are refused with `Invalid_Path`, `.` and empty segments are
 //!   dropped, and the empty path is the virtual root.
@@ -23,21 +23,18 @@
 
 #[derive(Default)]
 struct State {
+	Files: BBTreeMap<PathBuf, Vec<u8>>,
 
-	Files:BBTreeMap<PathBuf, Vec<u8>>,
-
-	Directories:BBTreeSet<PathBuf>,
+	Directories: BBTreeSet<PathBuf>,
 }
 
 /// The in-memory adapter.
 #[derive(Default)]
 pub struct PortVirtual {
-
-	State:RwLock<State>,
+	State: RwLock<State>,
 }
 
 impl PortVirtual {
-
 	/// Builds an empty in-memory adapter.
 	pub fn New() -> Self { Self::default() }
 
@@ -55,11 +52,10 @@ impl PortVirtual {
 }
 
 impl Provider::PortProvider for PortVirtual {
-
 	fn Execute(
 		&self,
 
-		Operation:Request::PortRequestEnum,
+		Operation: Request::PortRequestEnum,
 	) -> Result<Response::PortResponseEnum, Error::PortErrorEnum> {
 		match Operation {
 			Request::PortRequestEnum::Read(Path) => {
@@ -68,7 +64,9 @@ impl Provider::PortProvider for PortVirtual {
 				let State = Lock_Read(&self.State);
 
 				if let Some(Bytes) = State.Files.get(&Path) {
-					return Ok(Response::PortResponseEnum::Bytes(Bytes.clone()));
+					return Ok(Response::PortResponseEnum::Bytes(
+						Bytes.clone(),
+					));
 				}
 
 				if Is_Directory(&State, &Path) {
@@ -84,7 +82,6 @@ impl Provider::PortProvider for PortVirtual {
 				if Path.as_os_str().is_empty() {
 					return Err(Invalid(
 						&Path,
-
 						"cannot write the virtual root",
 					));
 				}
@@ -92,9 +89,7 @@ impl Provider::PortProvider for PortVirtual {
 				let mut State = Lock_Write(&self.State);
 
 				if Is_Directory(&State, &Path)
-
 					&& !State.Files.contains_key(&Path)
-
 				{
 					return Err(Error::PortErrorEnum::Is_A_Directory(Path));
 				}
@@ -106,41 +101,46 @@ impl Provider::PortProvider for PortVirtual {
 				Ok(Response::PortResponseEnum::Written)
 			},
 
-			Request::PortRequestEnum::Stat(Path) | Request::PortRequestEnum::Link_Stat(Path) => {
+			Request::PortRequestEnum::Stat(Path)
+			| Request::PortRequestEnum::Link_Stat(Path) => {
 				let Path = Normalize(&Path)?;
 
 				let State = Lock_Read(&self.State);
 
 				if let Some(Bytes) = State.Files.get(&Path) {
-					return Ok(Response::PortResponseEnum::Metadata(Metadata::PortMetadataRow {
-						Kind:Entry_Kind::PortEntry_Kind::File,
+					return Ok(Response::PortResponseEnum::Metadata(
+						Metadata::PortMetadataRow {
+							Kind: Entry_Kind::PortEntry_Kind::File,
 
-						Symlink:false,
+							Symlink: false,
 
-						Size:Bytes.len() as u64,
+							Size: Bytes.len() as u64,
 
-						Creation:None,
+							Creation: None,
 
-						Modification:None,
+							Modification: None,
 
-						Read_Only:false,
-					}));
+							Read_Only: false,
+						},
+					));
 				}
 
 				if Is_Directory(&State, &Path) {
-					return Ok(Response::PortResponseEnum::Metadata(Metadata::PortMetadataRow {
-						Kind:Entry_Kind::PortEntry_Kind::Directory,
+					return Ok(Response::PortResponseEnum::Metadata(
+						Metadata::PortMetadataRow {
+							Kind: Entry_Kind::PortEntry_Kind::Directory,
 
-						Symlink:false,
+							Symlink: false,
 
-						Size:0,
+							Size: 0,
 
-						Creation:None,
+							Creation: None,
 
-						Modification:None,
+							Modification: None,
 
-						Read_Only:false,
-					}));
+							Read_Only: false,
+						},
+					));
 				}
 
 				Err(Error::PortErrorEnum::Not_Found(Path))
@@ -159,8 +159,10 @@ impl Provider::PortProvider for PortVirtual {
 					return Err(Error::PortErrorEnum::Not_Found(Path));
 				}
 
-				let mut Children:BBTreeMap<String, Entry_Kind::PortEntry_Kind> =
-					BBTreeMap::new();
+				let mut Children: BBTreeMap<
+					String,
+					Entry_Kind::PortEntry_Kind,
+				> = BBTreeMap::new();
 
 				for Key in State.Files.keys() {
 					if Key.parent() == Some(Path.as_path()) {
@@ -168,7 +170,6 @@ impl Provider::PortProvider for PortVirtual {
 							Key.file_name()
 								.map(|Each| Each.to_string_lossy().into_owned())
 								.unwrap_or_default(),
-
 							Entry_Kind::PortEntry_Kind::File,
 						);
 					}
@@ -180,7 +181,6 @@ impl Provider::PortProvider for PortVirtual {
 							Key.file_name()
 								.map(|Each| Each.to_string_lossy().into_owned())
 								.unwrap_or_default(),
-
 							Entry_Kind::PortEntry_Kind::Directory,
 						);
 					}
@@ -207,12 +207,12 @@ impl Provider::PortProvider for PortVirtual {
 					return Err(Error::PortErrorEnum::Not_A_Directory(Root));
 				}
 
-				let Pattern_Segments:Vec<&str> = Pattern
+				let Pattern_Segments: Vec<&str> = Pattern
 					.split('/')
 					.filter(|Each| !Each.is_empty())
 					.collect();
 
-				let mut Matches:Vec<PathBuf> = Vec::new();
+				let mut Matches: Vec<PathBuf> = Vec::new();
 
 				for Key in State.Files.keys() {
 					let Ok(Relative) = Key.strip_prefix(&Root) else {
@@ -221,14 +221,13 @@ impl Provider::PortProvider for PortVirtual {
 
 					let Text = Relative.to_string_lossy().replace('\\', "/");
 
-					let Segments:Vec<&str> = Text
+					let Segments: Vec<&str> = Text
 						.split('/')
 						.filter(|Each| !Each.is_empty())
 						.collect();
 
 					if crate::Glob::Match_Segments::Fn(
 						&Pattern_Segments,
-
 						&Segments,
 					) {
 						Matches.push(Key.clone());
@@ -246,9 +245,7 @@ impl Provider::PortProvider for PortVirtual {
 				let State = Lock_Read(&self.State);
 
 				if State.Files.contains_key(&Path)
-
 					|| Is_Directory(&State, &Path)
-
 				{
 					return Ok(Response::PortResponseEnum::Canonical(Path));
 				}
@@ -262,7 +259,6 @@ impl Provider::PortProvider for PortVirtual {
 				let State = Lock_Read(&self.State);
 
 				let Exists = State.Files.contains_key(&Path)
-
 					|| Is_Directory(&State, &Path);
 
 				Ok(Response::PortResponseEnum::Exists(Exists))
@@ -288,9 +284,7 @@ impl Provider::PortProvider for PortVirtual {
 				if !Recursive {
 					if let Some(Parent) = Path.parent() {
 						if !Parent.as_os_str().is_empty()
-
 							&& !Is_Directory(&State, Parent)
-
 						{
 							return Err(Error::PortErrorEnum::Not_Found(
 								Parent.to_path_buf(),
@@ -321,9 +315,9 @@ impl Provider::PortProvider for PortVirtual {
 
 				if !Recursive && Has_Children(&State, &Path) {
 					return Err(Error::PortErrorEnum::IO {
-						Path:Path.clone(),
+						Path: Path.clone(),
 
-						Description:"directory not empty".to_string(),
+						Description: "directory not empty".to_string(),
 					});
 				}
 
@@ -332,7 +326,11 @@ impl Provider::PortProvider for PortVirtual {
 				Ok(Response::PortResponseEnum::Written)
 			},
 
-			Request::PortRequestEnum::Rename { Source, Destination, Overwrite } => {
+			Request::PortRequestEnum::Rename {
+				Source,
+				Destination,
+				Overwrite,
+			} => {
 				let Source = Normalize(&Source)?;
 
 				let Destination = Normalize(&Destination)?;
@@ -340,9 +338,7 @@ impl Provider::PortProvider for PortVirtual {
 				let mut State = Lock_Write(&self.State);
 
 				if !State.Files.contains_key(&Source)
-
 					&& !Is_Directory(&State, &Source)
-
 				{
 					return Err(Error::PortErrorEnum::Not_Found(Source));
 				}
@@ -350,18 +346,17 @@ impl Provider::PortProvider for PortVirtual {
 				if Destination.as_os_str().is_empty() {
 					return Err(Invalid(
 						&Destination,
-
 						"cannot rename to the virtual root",
 					));
 				}
 
 				if State.Files.contains_key(&Destination)
-
 					|| Is_Directory(&State, &Destination)
-
 				{
 					if !Overwrite {
-						return Err(Error::PortErrorEnum::Already_Exists(Destination));
+						return Err(Error::PortErrorEnum::Already_Exists(
+							Destination,
+						));
 					}
 
 					Remove_Subtree(&mut State, &Destination);
@@ -374,7 +369,11 @@ impl Provider::PortProvider for PortVirtual {
 				Ok(Response::PortResponseEnum::Written)
 			},
 
-			Request::PortRequestEnum::Copy { Source, Destination, Overwrite } => {
+			Request::PortRequestEnum::Copy {
+				Source,
+				Destination,
+				Overwrite,
+			} => {
 				let Source = Normalize(&Source)?;
 
 				let Destination = Normalize(&Destination)?;
@@ -382,9 +381,7 @@ impl Provider::PortProvider for PortVirtual {
 				let mut State = Lock_Write(&self.State);
 
 				if !State.Files.contains_key(&Source)
-
 					&& !Is_Directory(&State, &Source)
-
 				{
 					return Err(Error::PortErrorEnum::Not_Found(Source));
 				}
@@ -392,18 +389,17 @@ impl Provider::PortProvider for PortVirtual {
 				if Destination.as_os_str().is_empty() {
 					return Err(Invalid(
 						&Destination,
-
 						"cannot copy to the virtual root",
 					));
 				}
 
 				if State.Files.contains_key(&Destination)
-
 					|| Is_Directory(&State, &Destination)
-
 				{
 					if !Overwrite {
-						return Err(Error::PortErrorEnum::Already_Exists(Destination));
+						return Err(Error::PortErrorEnum::Already_Exists(
+							Destination,
+						));
 					}
 
 					Remove_Subtree(&mut State, &Destination);
@@ -419,11 +415,10 @@ impl Provider::PortProvider for PortVirtual {
 	}
 }
 
-fn Normalize(Path:&Path) -> Result<PathBuf, Error::PortErrorEnum> {
-
+fn Normalize(Path: &Path) -> Result<PathBuf, Error::PortErrorEnum> {
 	let Text = Path.to_string_lossy().replace('\\', "/");
 
-	let mut Parts:Vec<String> = Vec::new();
+	let mut Parts: Vec<String> = Vec::new();
 
 	for Part in Text.split('/') {
 		match Part {
@@ -432,7 +427,6 @@ fn Normalize(Path:&Path) -> Result<PathBuf, Error::PortErrorEnum> {
 			".." => {
 				return Err(Invalid(
 					Path,
-
 					"parent traversal is not allowed in the virtual adapter",
 				));
 			},
@@ -444,27 +438,23 @@ fn Normalize(Path:&Path) -> Result<PathBuf, Error::PortErrorEnum> {
 	Ok(PathBuf::from(Parts.join("/")))
 }
 
-fn Invalid(Path:&Path, Reason:&str) -> Error::PortErrorEnum {
-
+fn Invalid(Path: &Path, Reason: &str) -> Error::PortErrorEnum {
 	Error::PortErrorEnum::Invalid_Path {
-		Path:Path.to_path_buf(),
+		Path: Path.to_path_buf(),
 
-		Reason:Reason.to_string(),
+		Reason: Reason.to_string(),
 	}
 }
 
-fn Lock_Read(State:&RwLock<State>) -> std::sync::RwLockReadGuard<'_, State> {
-
+fn Lock_Read(State: &RwLock<State>) -> std::sync::RwLockReadGuard<'_, State> {
 	State.read().unwrap_or_else(|Poisoned| Poisoned.into_inner())
 }
 
-fn Lock_Write(State:&RwLock<State>) -> std::sync::RwLockWriteGuard<'_, State> {
-
+fn Lock_Write(State: &RwLock<State>) -> std::sync::RwLockWriteGuard<'_, State> {
 	State.write().unwrap_or_else(|Poisoned| Poisoned.into_inner())
 }
 
-fn Is_Directory(State:&State, Path:&Path) -> bool {
-
+fn Is_Directory(State: &State, Path: &Path) -> bool {
 	if Path.as_os_str().is_empty() {
 		return true;
 	}
@@ -474,25 +464,21 @@ fn Is_Directory(State:&State, Path:&Path) -> bool {
 	}
 
 	State.Files.keys().any(|Key| Key.starts_with(Path) && Key.as_path() != Path)
-
 		|| State
 			.Directories
 			.iter()
 			.any(|Key| Key.starts_with(Path) && Key.as_path() != Path)
 }
 
-fn Has_Children(State:&State, Path:&Path) -> bool {
-
+fn Has_Children(State: &State, Path: &Path) -> bool {
 	State.Files.keys().any(|Key| Key.starts_with(Path) && Key.as_path() != Path)
-
 		|| State
 			.Directories
 			.iter()
 			.any(|Key| Key.starts_with(Path) && Key.as_path() != Path)
 }
 
-fn Ensure_Parents(State:&mut State, Path:&Path) {
-
+fn Ensure_Parents(State: &mut State, Path: &Path) {
 	let mut Current = Path.parent();
 
 	while let Some(Parent) = Current {
@@ -506,9 +492,8 @@ fn Ensure_Parents(State:&mut State, Path:&Path) {
 	}
 }
 
-fn Remove_Subtree(State:&mut State, Path:&Path) {
-
-	let Files:Vec<PathBuf> = State
+fn Remove_Subtree(State: &mut State, Path: &Path) {
+	let Files: Vec<PathBuf> = State
 		.Files
 		.keys()
 		.filter(|Key| Key.as_path() == Path || Key.starts_with(Path))
@@ -519,7 +504,7 @@ fn Remove_Subtree(State:&mut State, Path:&Path) {
 		State.Files.remove(&Key);
 	}
 
-	let Directories:Vec<PathBuf> = State
+	let Directories: Vec<PathBuf> = State
 		.Directories
 		.iter()
 		.filter(|Key| Key.as_path() == Path || Key.starts_with(Path))
@@ -531,16 +516,20 @@ fn Remove_Subtree(State:&mut State, Path:&Path) {
 	}
 }
 
-fn Remap_Subtree(State:&mut State, Source:&Path, Destination:&Path, Copy:bool) {
-
-	let Files:Vec<(PathBuf, Vec<u8>)> = State
+fn Remap_Subtree(
+	State: &mut State,
+	Source: &Path,
+	Destination: &Path,
+	Copy: bool,
+) {
+	let Files: Vec<(PathBuf, Vec<u8>)> = State
 		.Files
 		.iter()
 		.filter(|(Key, _)| Key.as_path() == Source || Key.starts_with(Source))
 		.map(|(Key, Bytes)| (Key.clone(), Bytes.clone()))
 		.collect();
 
-	let Directories:Vec<PathBuf> = State
+	let Directories: Vec<PathBuf> = State
 		.Directories
 		.iter()
 		.filter(|Key| Key.as_path() == Source || Key.starts_with(Source))
@@ -570,8 +559,7 @@ fn Remap_Subtree(State:&mut State, Source:&Path, Destination:&Path, Copy:bool) {
 	}
 }
 
-fn Remap(Source:&Path, Destination:&Path, Path:&Path) -> PathBuf {
-
+fn Remap(Source: &Path, Destination: &Path, Path: &Path) -> PathBuf {
 	match Path.strip_prefix(Source) {
 		Ok(Suffix) if Suffix.as_os_str().is_empty() => {
 			Destination.to_path_buf()

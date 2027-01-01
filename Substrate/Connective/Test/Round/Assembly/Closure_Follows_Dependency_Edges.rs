@@ -2,24 +2,28 @@
 
 #[test]
 fn Fn() {
+	let Assembly =
+		Node::From_Kind::Fn("assembly", "Maintain").expect("assembly node");
 
-	let Assembly = Node::From_Kind::Fn("assembly", "Maintain").expect("assembly node");
+	let First =
+		Node::From_Kind::Fn("material", "Build").expect("material node");
 
-	let First = Node::From_Kind::Fn("material", "Build").expect("material node");
+	let Second =
+		Node::From_Kind::Fn("material", "Store").expect("material node");
 
-	let Second = Node::From_Kind::Fn("material", "Store").expect("material node");
-
-	let Detached = Node::From_Kind::Fn("material", "Unrelated").expect("material node");
+	let Detached =
+		Node::From_Kind::Fn("material", "Unrelated").expect("material node");
 
 	let Graph = Connective::Fold::Fn(
 		vec![Assembly.clone(), First.clone(), Second.clone(), Detached.clone()],
-
 		vec![
 			Connection::New::Fn(Assembly.clone(), Edge::Uses, First.clone()),
-
 			Connection::New::Fn(First.clone(), Edge::Requires, Second.clone()),
-
-			Connection::New::Fn(Second.clone(), Edge::Evidences, Detached.clone()),
+			Connection::New::Fn(
+				Second.clone(),
+				Edge::Evidences,
+				Detached.clone(),
+			),
 		],
 	)
 	.expect("fold");
@@ -40,8 +44,9 @@ fn Fn() {
 
 	assert_eq!(Connective::Leaves::Fn(&Graph), vec![&Detached]);
 
-	let Kept = Connective::Subgraph::Fn(&Graph, &[Assembly.clone(), First.clone()])
-		.expect("subgraph");
+	let Kept =
+		Connective::Subgraph::Fn(&Graph, &[Assembly.clone(), First.clone()])
+			.expect("subgraph");
 
 	assert_eq!(Kept.Body.Nodes.len(), 2);
 
@@ -50,13 +55,13 @@ fn Fn() {
 	assert!(Connective::Validate::Fn(&Kept).is_ok());
 
 	let Other = Connective::Fold::Fn(
-		vec![Detached.clone(), Node::From_Kind::Fn("material", "Extra").expect("material node")],
-
+		vec![
+			Detached.clone(),
+			Node::From_Kind::Fn("material", "Extra").expect("material node"),
+		],
 		vec![Connection::New::Fn(
 			Detached.clone(),
-
 			Edge::Evidences,
-
 			Node::From_Kind::Fn("material", "Extra").expect("material node"),
 		)],
 	)

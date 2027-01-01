@@ -3,15 +3,14 @@
 /// Resolve the `.env.Land*` files under `LandRoot` with the strict shell-like
 /// parser: `$`/backticks outside single quotes and malformed lines are refused
 /// with `file:line`, and caller variables win only when `Caller` accepts them.
-pub fn Fn<F:Fn(&str) -> bool>(
-	LandRoot:&Path,
+pub fn Fn<F: Fn(&str) -> bool>(
+	LandRoot: &Path,
 
-	Release:bool,
+	Release: bool,
 
-	Caller:F,
+	Caller: F,
 ) -> Result<BBTreeMap<String, String>, String> {
-
-	let mut Ignore = |_:&Path| {};
+	let mut Ignore = |_: &Path| {};
 
 	Resolve_Files(LandRoot, Release, Caller, &mut Ignore).map(|(Map, _)| Map)
 }
@@ -19,7 +18,6 @@ pub fn Fn<F:Fn(&str) -> bool>(
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use quote::quote;
 
 use crate::{

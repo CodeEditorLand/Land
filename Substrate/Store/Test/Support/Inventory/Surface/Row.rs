@@ -5,37 +5,33 @@
 //! - `Fn` provides the `Row` fixture.
 
 pub fn Fn() -> Surface::Type {
-
 	Surface::Type {
-		Derivation:String::from("test"),
+		Derivation: String::from("test"),
 
-		ID:Surface::ID_Of::Fn(
+		ID: Surface::ID_Of::Fn(
 			"RendererMain",
-
 			"channel-registration",
-
 			"statusbar",
-
 			"",
 		),
 
-		Key:String::from("statusbar"),
+		Key: String::from("statusbar"),
 
-		Mechanism:String::from("channel-registration"),
+		Mechanism: String::from("channel-registration"),
 
-		Method:String::new(),
+		Method: String::new(),
 
-		Owner:String::from("Wind"),
+		Owner: String::from("Wind"),
 
-		Plane:String::from("RendererMain"),
+		Plane: String::from("RendererMain"),
 
-		Provider:String::from("Native"),
+		Provider: String::from("Native"),
 
-		Signature:String::new(),
+		Signature: String::new(),
 
-		Source:String::from("vs/workbench/browser/statusbar.ts:12"),
+		Source: String::from("vs/workbench/browser/statusbar.ts:12"),
 
-		Status:String::from("Derived"),
+		Status: String::from("Derived"),
 	}
 }
 

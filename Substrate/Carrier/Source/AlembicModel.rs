@@ -53,46 +53,29 @@
 // re-modeled.
 crate::Define_Closed_Module!(
 	AlembicTransformation,
-
 	Default = ReModel,
-
 	ReModel,
-
 	Translate,
-
 	Generalize,
-
 	Consolidate,
-
 	Deduplicate,
-
 	Condense,
-
 	Reuse,
-
 	Generate,
-
 	DeleteSuperseded,
-
 	Project,
-
 	Normalize,
-
 	Split,
-
 	Merge,
-
 	Rename
 );
 
 impl AlembicTransformation::Enum {
-
 	/// Whether this transformation generalizes the source into a reusable
 	/// canonical type/framework.
 	pub const fn Is_Generalizing(self) -> bool {
 		matches!(
 			self,
-
 			Self::Generalize
 				| Self::Consolidate
 				| Self::Deduplicate
@@ -108,7 +91,6 @@ impl AlembicTransformation::Enum {
 	pub const fn Is_Removal(self) -> bool {
 		matches!(
 			self,
-
 			Self::DeleteSuperseded
 				| Self::Deduplicate
 				| Self::Condense
@@ -675,7 +657,6 @@ pub mod AlembicRegisterRow {
 pub fn Validate_Alembic_Register(
 	Body: &AlembicRegisterRow::Struct,
 ) -> Result<(), String> {
-
 	if Body.RegisterID.trim().is_empty() {
 		return Err(String::from(
 			"alembic-register: RegisterID must not be empty",
@@ -690,7 +671,6 @@ pub fn Validate_Alembic_Register(
 		if Key != &Flow.Body.FlowID {
 			return Err(format!(
 				"alembic-register: flow {} is keyed by {}",
-
 				Flow.Body.FlowID, Key
 			));
 		}
@@ -703,11 +683,8 @@ pub fn Validate_Alembic_Register(
 
 crate::Define_Container_Kind!(
 	AlembicRegisterKind,
-
 	"AlembicRegister",
-
 	AlembicRegisterRow::Struct,
-
 	Validate_Alembic_Register
 );
 
@@ -716,12 +693,10 @@ crate::Define_Container_Kind!(
 pub type AlembicRegister = crate::Container<AlembicRegisterKind>;
 
 impl AlembicRegister {
-
 	/// Builds an empty canonical alembic register view.
 	pub fn New() -> Self {
 		Self::From_Body(
 			String::from("AlembicRegister:Land"),
-
 			AlembicRegisterRow::Struct {
 				RegisterID: String::from("AlembicRegister:Land"),
 				Name: String::from("Alembic"),
@@ -830,7 +805,6 @@ impl AlembicRegister {
 
 		crate::ContainerRatio::New(
 			crate::ContainerCount::New(Numerator),
-
 			crate::ContainerCount::New(Denominator),
 		)
 	}
@@ -850,7 +824,6 @@ impl AlembicRegister {
 
 		crate::ContainerRatio::New(
 			crate::ContainerCount::New(Numerator),
-
 			crate::ContainerCount::New(Denominator),
 		)
 	}
@@ -868,7 +841,6 @@ impl AlembicRegister {
 
 		crate::ContainerRatio::New(
 			crate::ContainerCount::New(Reused),
-
 			crate::ContainerCount::New(Total),
 		)
 	}
@@ -910,11 +882,8 @@ impl AlembicRegister {
 
 		for Flow in self.Body.Flows.values() {
 			if Flow.Body.Travel.Validate().is_ok()
-
 				&& Flow.Body.GeneticDistance.Validate().is_ok()
-
 				&& !Flow.Body.CanonicalRestatement.trim().is_empty()
-
 			{
 				Covered += 1;
 			}
@@ -946,19 +915,16 @@ impl AlembicRegister {
 
 			Coverage: crate::ContainerRatio::Coverage(
 				crate::ContainerCount::New(Covered),
-
 				crate::ContainerCount::New(Total),
 			),
 
 			Fulfillment: crate::ContainerRatio::Fulfillment(
 				crate::ContainerCount::New(Fulfilled),
-
 				crate::ContainerCount::New(Total),
 			),
 
 			Support_Score: crate::ContainerScore::New(
 				Score,
-
 				crate::ContainerWeight::New(Weight),
 			),
 
@@ -1339,31 +1305,20 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Carrier::ContainerSchema::Container",
-
 				"Carrier::CarrierModel::Carrier",
-
 				crate::RelationKind::Enum::Implements,
-
 				"one row constructor",
 			),
-
 			(
 				"Carrier::ClosedFamilyModel::Define_Closed_Module",
-
 				"Carrier::RelationModel::RelationKind",
-
 				crate::RelationKind::Enum::Generates,
-
 				"closed family",
 			),
-
 			(
 				"Carrier::MeasureModel::ContainerMeasure",
-
 				"Carrier::SchemaModel::MeasurementRowFields",
-
 				crate::RelationKind::Enum::Provides,
-
 				"measure slot",
 			),
 		],
@@ -1376,19 +1331,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Consolidations: &[
 			"Surface-shaped Notice subjects 19 -> 7",
-
 			"9 closed Carrier families on one macro",
-
 			"80+ row kinds on one Define_Container_Row! macro",
 		],
 
 		Deletions: &[
 			"MeasureFields",
-
 			"NoticeCompat/NoticeEdge/NoticeNode/NoticeGap",
-
 			"Surface::Graph/Schema/Closure/SurfaceTaxonomy",
-
 			"TypeShape/State/Measurement/Pattern/Validate duplicates",
 		],
 
@@ -1398,9 +1348,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:TypeScript:ContainerCarrierMirror",
 
 		Name: "TypeScript Container/Carrier/Ontology owner and primitives",
@@ -1409,15 +1357,10 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Common/TypeScript/Interface/Container.ts",
-
 			"Element/Common/TypeScript/Interface/Container/**",
-
 			"Element/Common/TypeScript/Function/Container.ts",
-
 			"Element/Common/TypeScript/Interface/Ontology.ts",
-
 			"Element/Common/TypeScript/Function/Ontology.ts",
-
 			"Element/Common/TypeScript/Function/**",
 		],
 
@@ -1432,21 +1375,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"TS:Interface/Container.ts",
-
 				"Rust:Carrier::ContainerSchema::Container",
-
 				crate::RelationKind::Enum::EquivalentTo,
-
 				"cross-language equivalence",
 			),
-
 			(
 				"TS:Interface/Ontology.ts",
-
 				"Rust:Carrier::Ontology",
-
 				crate::RelationKind::Enum::MapsTo,
-
 				"ontology mirror",
 			),
 		],
@@ -1459,7 +1395,6 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Consolidations: &[
 			"DI Container renamed ServiceContainer",
-
 			"MeasureFields deleted",
 		],
 
@@ -1471,9 +1406,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Framework:RowHelperLawTermConnector",
 
 		Name: "RowHelper, Law, Term, MeasureRow, Connector/Projection and Rename owners",
@@ -1482,23 +1415,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Substrate/Carrier/Source/RowHelperModel.rs",
-
 			"Substrate/Carrier/Source/LawModel.rs",
-
 			"Substrate/Carrier/Source/TermModel.rs",
-
 			"Substrate/Carrier/Source/MeasureRowModel.rs",
-
 			"Substrate/Carrier/Source/ConnectorModel.rs",
-
 			"Substrate/Carrier/Source/ClosedFamilyModel.rs",
-
 			"Substrate/Carrier/Source/RelationModel.rs",
-
 			"Substrate/Carrier/Source/PlaceholderModel.rs",
-
 			"Substrate/Carrier/Source/Library.rs",
-
 			"Substrate/Carrier/Source/Ontology/Migration/Rename.rs",
 		],
 
@@ -1513,31 +1437,20 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Carrier::RowHelperModel::ContainerRow",
-
 				"Carrier::ContainerSchema::Kind",
-
 				crate::RelationKind::Enum::Implements,
-
 				"blanket row helper",
 			),
-
 			(
 				"Carrier::LawModel::LawRow",
-
 				"Carrier::Ontology::Certificate",
-
 				crate::RelationKind::Enum::Provides,
-
 				"law evidence",
 			),
-
 			(
 				"Carrier::Ontology::Rename::PropagationMap",
-
 				"Carrier::Ontology::MigrationRegistry",
-
 				crate::RelationKind::Enum::DependsOn,
-
 				"one manifest",
 			),
 		],
@@ -1550,19 +1463,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Consolidations: &[
 			"~25 closed families deduplicated",
-
 			"duplicate BoundaryModel deleted",
-
 			"duplicate Ontology declarations removed",
 		],
 
 		Deletions: &[
 			"BoundaryModel",
-
 			"per-family ALL/As_Str/From_Str boilerplate",
-
 			"synthetic Template/Value/<Name> identity",
-
 			"dead ModuleSchema _Instances allocation",
 		],
 
@@ -1572,9 +1480,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Tests:TransportManifestRows",
 
 		Name: "TransportManifest row fixtures and behavior tests",
@@ -1583,15 +1489,10 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Common/Test/TransportManifest/Support/BaseEntry.rs",
-
 			"Element/Common/Test/TransportManifest/Support/ChannelEntry.rs",
-
 			"Element/Common/Test/TransportManifest/Support/EventEntry.rs",
-
 			"Element/Common/Test/TransportManifest/Support/BaseChannel.rs",
-
 			"Element/Common/Test/TransportManifest/Validate/Container_Rows_Enforce_Identity_And_Channel_Projections.rs",
-
 			"Element/Maintain/Test/Validate.rs",
 		],
 
@@ -1605,11 +1506,8 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		ReuseLinks: &[(
 			"Common::Test::TransportManifest::Support::BaseEntry",
-
 			"Common::Transport::Manifest::Build_Entry_Row",
-
 			crate::RelationKind::Enum::DependsOn,
-
 			"canonical row constructor",
 		)],
 
@@ -1629,9 +1527,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:AllCrates:CoverageAudit",
 
 		Name: "Workspace crate/package coverage audit in Container units",
@@ -1640,11 +1536,8 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Cargo.toml",
-
 			"package.json",
-
 			"Element/*/Cargo.toml",
-
 			"Substrate/*/Cargo.toml",
 		],
 
@@ -1659,21 +1552,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"WorkspaceTopology::Model::Crate",
-
 				"Carrier::Ontology::MigrationRegistry",
-
 				crate::RelationKind::Enum::MapsTo,
-
 				"crate coverage rows",
 			),
-
 			(
 				"Carrier::MeasureRowModel::ContainerCoverage",
-
 				"Carrier::Ontology::MigrationRegistry",
-
 				crate::RelationKind::Enum::Measures,
-
 				"coverage",
 			),
 		],
@@ -1696,9 +1582,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:EmbeddedTests:BehaviorContracts",
 
 		Name: "Embedded tests converted to typed behavior contracts",
@@ -1717,11 +1601,8 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		ReuseLinks: &[(
 			"Common::Test::Contract::RowIntegrity",
-
 			"Common::Notice::Container",
-
 			crate::RelationKind::Enum::Implements,
-
 			"row integrity contract",
 		)],
 
@@ -1733,9 +1614,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Consolidations: &[
 			"one TS mirror owner + freshness gate",
-
 			"literal operation-class table removed",
-
 			"copied DTO/schema counts derived",
 		],
 
@@ -1749,9 +1628,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:OntologyManifest:MaintainLeafRows",
 
 		Name: "Migration manifest classification for Maintain leaf crates",
@@ -1760,9 +1637,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Substrate/Carrier/Source/Ontology/Migration/Manifest/Maintain.rs",
-
 			"Substrate/Carrier/Source/Ontology/Migration/Modules/Maintain.rs",
-
 			"Substrate/Carrier/Source/Ontology/Migration/Classification.rs",
 		],
 
@@ -1777,21 +1652,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Ontology::Migration::Entry::MigrationEntry",
-
 				"Ontology::Migration::Classification::GROUPS",
-
 				crate::RelationKind::Enum::DependsOn,
-
 				"shared classification",
 			),
-
 			(
 				"Ontology::Migration::Rename::RenameBatch",
-
 				"Ontology::Migration::MigrationRegistry",
-
 				crate::RelationKind::Enum::DependsOn,
-
 				"rename propagation",
 			),
 		],
@@ -1804,21 +1672,15 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Consolidations: &[
 			"129 new Maintain rows classified into 7 existing groups",
-
 			"39 applied rows advanced Mapped -> Migrated",
-
 			"59 KindSeed marker rows in one shared Reviewed_Unchanged_Schema group",
-
 			"20 Maintain rows reuse Reviewed_Unchanged_Container",
 		],
 
 		Deletions: &[
 			"18 stale Mountain path constants/rows",
-
 			"duplicate-token Build canonical names",
-
 			"Water 20-crate archive pruned (612 rows, 601 consts)",
-
 			"6 stale manifest + 19 stale module path consts",
 		],
 
@@ -1828,9 +1690,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:SystemEvolution:RenamePropagation",
 
 		Name: "Manifest-driven rename propagation and verification",
@@ -1839,9 +1699,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Substrate/Carrier/Source/Ontology/Migration/Manifest/**",
-
 			"Element/** (128 files task-136)",
-
 			"Element/** (59 file-token edits task-63)",
 		],
 
@@ -1856,21 +1714,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Ontology::Migration::Rename::PropagationMap",
-
 				"Ontology::Migration::Manifest::Iter",
-
 				crate::RelationKind::Enum::DependsOn,
-
 				"single manifest",
 			),
-
 			(
 				"CodegenContract::Definition",
-
 				"Ontology::Migration::Entry::MigrationEntryRow",
-
 				crate::RelationKind::Enum::EquivalentTo,
-
 				"generated projection derives from manifest",
 			),
 		],
@@ -1893,9 +1744,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Store:TabularDescriptorCodec",
 
 		Name: "Tabular Descriptor over TypeDescriptor and LTF1 row codec",
@@ -1904,23 +1753,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Substrate/Tabular/Source/Record/Descriptor.rs",
-
 			"Substrate/Tabular/Source/Record/Codec.rs",
-
 			"Substrate/Store/Source/**",
-
 			"Element/Maintain/Console",
-
 			"Element/Maintain/Provenance",
-
 			"Element/Maintain/Generator",
-
 			"Element/Projective/Render",
-
 			"Element/Exchange/Atlas",
-
 			"Element/Mountain/Reactor",
-
 			"Element/Rest/SidePassCache",
 		],
 
@@ -1935,21 +1775,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Tabular::Record::Descriptor",
-
 				"Carrier::Ontology::Descriptor::TypeDescriptor",
-
 				crate::RelationKind::Enum::Implements,
-
 				"one metadata model",
 			),
-
 			(
 				"Tabular::Record::Codec",
-
 				"Storage::Row::Digest::Typed",
-
 				crate::RelationKind::Enum::Provides,
-
 				"typed row/digest codec",
 			),
 		],
@@ -1962,13 +1795,11 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Consolidations: &[
 			"one codec owner across families",
-
 			"one descriptor metadata model across Elements",
 		],
 
 		Deletions: &[
 			"15+ duplicated JSON encode/decode sites",
-
 			"parallel stringly metadata fields",
 		],
 
@@ -1978,9 +1809,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Mountain:ProjectionAndCocoonPrune",
 
 		Name: "Mountain canonical projection rows and Cocoon dead-handler prune",
@@ -1989,15 +1818,10 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Mountain/Configuration/Source/Surface/Projection.rs",
-
 			"Element/Mountain/Configuration/Source/ProviderLookup/Resolution/Resolution.rs",
-
 			"Element/Mountain/Configuration/Source/**/ClaimDomain.rs",
-
 			"Element/Mountain/Configuration/Source/**/IsEffectClaims.rs",
-
 			"Element/Mountain/Configuration/Source/** (53 dead Cocoon handler files)",
-
 			"Element/Mountain/Configuration/Source/FeatureAvailability/**",
 		],
 
@@ -2012,21 +1836,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Mountain::Surface::Projection::All_Rows",
-
 				"Common::Notice::SurfaceDescriptor",
-
 				crate::RelationKind::Enum::Provides,
-
 				"canonical row projection",
 			),
-
 			(
 				"Mountain::EffectClaims::Claimed_Exact",
-
 				"Mountain::Lower::ClaimDomainCall",
-
 				crate::RelationKind::Enum::Provides,
-
 				"single exact-claim predicate",
 			),
 		],
@@ -2039,17 +1856,13 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Consolidations: &[
 			"5 local row types removed; 5 Container Kind rows added",
-
 			"Lower Stat reads 2 live realizations instead of 4",
 		],
 
 		Deletions: &[
 			"53 dead Cocoon handler files",
-
 			"ClaimDomain.rs",
-
 			"IsEffectClaims.rs",
-
 			"Resolution::Struct duplicate row",
 		],
 
@@ -2059,9 +1872,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Rest:CLIRegistry",
 
 		Name: "Rest CLI verb/flag registry as one canonical projection",
@@ -2070,15 +1881,10 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Rest/Configuration/Source/** CLI registry",
-
 			"Element/Maintain/Handoff",
-
 			"Element/Maintain/Watch",
-
 			"Element/Maintain/Hook",
-
 			"Element/Maintain/Export",
-
 			"Element/Rest/Configuration/Source/Render/Prepublish",
 		],
 
@@ -2093,21 +1899,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Rest::CLI::Registry",
-
 				"Maintain::Handoff",
-
 				crate::RelationKind::Enum::Implements,
-
 				"consumer",
 			),
-
 			(
 				"Rest::CLI::Registry",
-
 				"Rest::Render::Prepublish",
-
 				crate::RelationKind::Enum::Generates,
-
 				"derived script",
 			),
 		],
@@ -2130,9 +1929,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Substrates:RecordRowUnification",
 
 		Name: "Pulse/Factory/TestSupport/Rail record-row unification over Evidential",
@@ -2141,19 +1938,12 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Substrate/Pulse/Source/Record/Entry.rs",
-
 			"Substrate/Pulse/Source/Carrier.rs",
-
 			"Substrate/Factory/Source/Report/Record.rs",
-
 			"Substrate/TestSupport/Source/Stage.rs",
-
 			"Substrate/Rail/Source/Descriptor.rs",
-
 			"Substrate/Evidential/Source/Record/Row.rs",
-
 			"Substrate/Carrier/Source/Ontology/KindSeed.rs",
-
 			"Substrate/Carrier/Source/Ontology/Seed.rs",
 		],
 
@@ -2168,31 +1958,20 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Pulse::Record::Entry",
-
 				"Evidential::Record::Row::Row",
-
 				crate::RelationKind::Enum::EquivalentTo,
-
 				"row alias",
 			),
-
 			(
 				"Factory::Report::Record",
-
 				"Evidential::Record::Row::Row",
-
 				crate::RelationKind::Enum::EquivalentTo,
-
 				"row alias",
 			),
-
 			(
 				"Substrate::KindMarker",
-
 				"Carrier::Ontology::Registry::TypeRegistry",
-
 				crate::RelationKind::Enum::Implements,
-
 				"one registry seed",
 			),
 		],
@@ -2205,15 +1984,12 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Consolidations: &[
 			"EntryKind/EntryRow aliases to Evidential RecordKind/Row",
-
 			"TestSupport stage rows reuse Hosted::Stage::StageRecordKind",
 		],
 
 		Deletions: &[
 			"6 duplicate files",
-
 			"EntryBody/Validate_Entry/Entry_From",
-
 			"duplicate body/kind/row/from/validator definitions",
 		],
 
@@ -2223,9 +1999,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Exchange:ContainerRowsAndWaterRetirement",
 
 		Name: "Exchange Container rows and Element/Water archive retirement",
@@ -2234,11 +2008,8 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Exchange/**",
-
 			"Cargo.toml",
-
 			"pnpm-workspace.yaml",
-
 			"Element/Common/Configuration/Source/Domain/Route/**",
 		],
 
@@ -2253,21 +2024,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Exchange::Declare::Contract::MaterialRow",
-
 				"Carrier::ContainerSchema::Container",
-
 				crate::RelationKind::Enum::Implements,
-
 				"canonical row",
 			),
-
 			(
 				"Common::Domain::Route",
-
 				"Carrier::ContainerSchema::Container",
-
 				crate::RelationKind::Enum::Implements,
-
 				"canonical route rows",
 			),
 		],
@@ -2284,7 +2048,6 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Deletions: &[
 			"Element/Water archive: 20 crates, 11,878 files",
-
 			"duplicated route dimension literals",
 		],
 
@@ -2294,9 +2057,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:SelfSolution:GenericPlaneFeed",
 
 		Name: "Self-solution generic plane/functionality feed and TS mirror",
@@ -2305,11 +2066,8 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Substrate/Carrier/Source/Ontology/SelfSolution/Description.rs",
-
 			"Substrate/Carrier/Source/Ontology/SelfSolution/Register.rs",
-
 			"Substrate/Carrier/Source/Ontology/SelfSolution/Seed.rs",
-
 			"Element/Common/TypeScript/Interface/Ontology/SelfSolution.ts",
 		],
 
@@ -2324,21 +2082,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Carrier::Ontology::SelfSolution::Extend_Register",
-
 				"Carrier::Ontology::SelfSolution::SelfSolutionRegister",
-
 				crate::RelationKind::Enum::Implements,
-
 				"shared register feed",
 			),
-
 			(
 				"TS:Ontology/SelfSolution.ts",
-
 				"Rust:Carrier::Ontology::SelfSolution",
-
 				crate::RelationKind::Enum::EquivalentTo,
-
 				"canonical names mirrored 1:1",
 			),
 		],
@@ -2351,9 +2102,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Consolidations: &[
 			"one Extend_Register feed for validator, gate and derivation",
-
 			"one canonical seed for tests, validator, gate, derivation and TS rows",
-
 			"SystemDescriptor expanded to every type/module/function/build/product/test/doc/agent/task scope (task-189)",
 		],
 
@@ -2365,9 +2114,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Config:EnvironmentVocabularyAndRegions",
 
 		Name: "Environment vocabulary owner and generated-region splice",
@@ -2376,19 +2123,12 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Substrate/Hosted/Source/Environment/Vocabulary.rs",
-
 			"Substrate/Hosted/Source/Template/EnvironmentLayerDescriptor.rs",
-
 			"Substrate/Hosted/Source/Text/Region.rs",
-
 			"Element/Maintain/Configuration/Source/Format/Exclusion/Project.rs",
-
 			".vscode/land-config.json",
-
 			"rustfmt.toml",
-
 			".vscode/settings.json",
-
 			".gitignore",
 		],
 
@@ -2403,21 +2143,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Hosted::Environment::Vocabulary",
-
 				"Hosted::Environment::Registry",
-
 				crate::RelationKind::Enum::DependsOn,
-
 				"one vocabulary owner",
 			),
-
 			(
 				"Hosted::Text::Region::Fn",
-
 				".vscode/land-config.json",
-
 				crate::RelationKind::Enum::Generates,
-
 				"generated-region splice",
 			),
 		],
@@ -2430,17 +2163,13 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Consolidations: &[
 			"Template inventory 83 rows deleted",
-
 			"local derived-key list deleted",
-
 			"4 old Format walk helper files deleted",
 		],
 
 		Deletions: &[
 			"Template inventory 83 rows",
-
 			"local derived-key list",
-
 			"4 old Format walk helper files",
 		],
 
@@ -2450,9 +2179,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Carrier:ContractModel",
 
 		Name: "Shared typed behavior-contract helpers (ContractModel)",
@@ -2461,9 +2188,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Substrate/Carrier/Source/ContractModel.rs",
-
 			"Substrate/*/Test/** (18 modules)",
-
 			"Substrate/Carrier/Source/Library.rs",
 		],
 
@@ -2478,21 +2203,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Carrier::ContractModel::Row_Integrity",
-
 				"Carrier::ContainerSchema::Container",
-
 				crate::RelationKind::Enum::Implements,
-
 				"generic contract helper",
 			),
-
 			(
 				"Carrier::ContractModel",
-
 				"Substrate::Test::Contract",
-
 				crate::RelationKind::Enum::Provides,
-
 				"18 consumers",
 			),
 		],
@@ -2505,17 +2223,13 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Consolidations: &[
 			"repeated per-file round-trip/absence/ownership/measurement assertions folded into one owner",
-
 			"local closed-family loops/lists deleted in 18 tests",
-
 			"6 source-text/snapshot tests rewritten to typed behavior",
 		],
 
 		Deletions: &[
 			"ad-hoc assertion loops and law labels",
-
 			"per-test family lists",
-
 			"6 redundant source-scan/generated-artifact tests",
 		],
 
@@ -2525,9 +2239,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Mountain:WiringDescriptor",
 
 		Name: "Mountain Wiring graph descriptor owner",
@@ -2536,11 +2248,8 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Mountain/Configuration/Source/Wiring/Descriptor.rs",
-
 			"Element/Mountain/Configuration/Source/Wiring/Constants.rs",
-
 			"Element/Mountain/Configuration/Source/Topology.rs",
-
 			"Element/Mountain/Configuration/Source/Atlas/AtlasNodes.rs",
 		],
 
@@ -2555,21 +2264,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Mountain::Wiring::Descriptor::NODES",
-
 				"Compositional::Graph::Vocabulary",
-
 				crate::RelationKind::Enum::MapsTo,
-
 				"shared graph vocabulary",
 			),
-
 			(
 				"Mountain::Wiring::Descriptor::Atlas_Text",
-
 				"Mountain::Atlas::AtlasNodes::NODES",
-
 				crate::RelationKind::Enum::Generates,
-
 				"checked-in projection",
 			),
 		],
@@ -2586,7 +2288,6 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Deletions: &[
 			"duplicate Wiring::Constants graph literals",
-
 			"parallel Topology node/connection lists",
 		],
 
@@ -2596,9 +2297,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:SelfSolution:DerivationReuse",
 
 		Name: "SelfSolution derivation/catalog/gate reuse of existing machinery",
@@ -2607,9 +2306,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Maintain/Configuration/Source/GeneratorRegistry.rs",
-
 			"Element/Maintain/Configuration/Source/Derivation/SelfSolution.rs",
-
 			"Element/Maintain/Configuration/Source/Gate/Check/SelfSolution.rs",
 		],
 
@@ -2624,21 +2321,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Maintain::Derivation::SelfSolution",
-
 				"Maintain::Derivation::Catalog",
-
 				crate::RelationKind::Enum::Implements,
-
 				"one derivation domain",
 			),
-
 			(
 				"Maintain::Gate::SelfSolutionCheck",
-
 				"Maintain::VerificationMatrix::contract.self-solution",
-
 				crate::RelationKind::Enum::References,
-
 				"shared gate anchor",
 			),
 		],
@@ -2659,9 +2349,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:TypeScript:SyntacticSummaryRows",
 
 		Name: "Syntactic model/summary rows and TS SessionScope/URIScheme reuse",
@@ -2670,15 +2358,10 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Substrate/Syntactic/Source/Model/**",
-
 			"Substrate/Syntactic/Source/Summary/**",
-
 			"Substrate/Syntactic/Source/Carrier.rs (deleted)",
-
 			"Substrate/Syntactic/Test/**",
-
 			"Element/Common/TypeScript/Function/SessionScope.ts",
-
 			"Element/Common/TypeScript/Function/URIScheme.ts",
 		],
 
@@ -2693,21 +2376,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Syntactic::Summary::Row",
-
 				"Carrier::ContainerSchema::Container",
-
 				crate::RelationKind::Enum::Implements,
-
 				"uniform row",
 			),
-
 			(
 				"TS:SessionScope/URIScheme",
-
 				"Carrier::ContainerSchema::Container",
-
 				crate::RelationKind::Enum::MapsTo,
-
 				"cross-language row pattern",
 			),
 		],
@@ -2720,13 +2396,11 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Consolidations: &[
 			"one Summary row owner",
-
 			"Model::Source methods folded to canonical free functions",
 		],
 
 		Deletions: &[
 			"Substrate/Syntactic/Source/Carrier.rs parallel projection",
-
 			"summary JSON round-trip literal",
 		],
 
@@ -2736,9 +2410,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Tests:GeneratorLiteralPrune",
 
 		Name: "Generator-emitted literal fixtures pruned to owner contracts",
@@ -2747,11 +2419,8 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Maintain/Configuration/Source/CodegenContract/Render.rs",
-
 			"Element/Maintain/Configuration/Source/CodegenValueConverters/ValueConverters.rs",
-
 			"Element/Maintain/Configuration/Source/CodegenContract/Tests.rs",
-
 			"Element/Maintain/Test/Validate.rs",
 		],
 
@@ -2766,21 +2435,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Maintain::CodegenContract::Tests",
-
 				"Maintain::CodegenContract::Render",
-
 				crate::RelationKind::Enum::Checks,
-
 				"freshness + negative controls",
 			),
-
 			(
 				"Maintain::Test::Validate",
-
 				"Common::Domain::Route::Profiles::Const",
-
 				crate::RelationKind::Enum::DependsOn,
-
 				"derived count",
 			),
 		],
@@ -2793,13 +2455,11 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Consolidations: &[
 			"per-artifact literal snapshots removed",
-
 			"literal profile count derived",
 		],
 
 		Deletions: &[
 			"generator-emitted literal round-trip fixtures",
-
 			"literal 39/48 profile counts",
 		],
 
@@ -2809,9 +2469,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Store:MetadataCodecAndCertificate",
 
 		Name: "Store metadata codec owner and SelfSolutionCertificate Derived kind",
@@ -2820,17 +2478,11 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Substrate/Tabular/Source/Record/Codec.rs",
-
 			"Substrate/Store/Source/Foundation/Metadata.rs",
-
 			"Substrate/Store/Source/Derived/**",
-
 			"Substrate/Hosted/Source/Derivation",
-
 			"Element/Maintain/Configuration/Source/Facts",
-
 			"Element/Maintain/Configuration/Source/Knowledge",
-
 			"KnowledgeCore",
 		],
 
@@ -2845,21 +2497,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Tabular::Record::Codec",
-
 				"Store::Foundation::Metadata",
-
 				crate::RelationKind::Enum::Implements,
-
 				"one metadata codec",
 			),
-
 			(
 				"Store::Derived::SelfSolutionCertificate",
-
 				"Store::Derived::Publish",
-
 				crate::RelationKind::Enum::Implements,
-
 				"one derived kind",
 			),
 		],
@@ -2882,9 +2527,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Carrier:ContractCoverageGeneration",
 
 		Name: "Procedural closed-family contract coverage from Define_Closed_Module metadata",
@@ -2893,21 +2536,13 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Substrate/Carrier/Source/ContractModel.rs",
-
 			"Substrate/*/Test/** (18 modules)",
-
 			"Element/Maintain/Configuration/Source/Functionality",
-
 			"Element/Factory",
-
 			"Element/Lexeme",
-
 			"Element/Store",
-
 			"Element/Projective",
-
 			"Substrate/Connective",
-
 			"Substrate/Tabular",
 		],
 
@@ -2922,21 +2557,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Carrier::ContractModel::Contract_Coverage",
-
 				"Carrier::ClosedFamilyModel::Define_Closed_Module",
-
 				crate::RelationKind::Enum::DependsOn,
-
 				"generated from closed-family metadata",
 			),
-
 			(
 				"Carrier::ContractModel::Contract_Coverage",
-
 				"Maintain::Functionality::Validate",
-
 				crate::RelationKind::Enum::Provides,
-
 				"Maintain validator/gate integration",
 			),
 		],
@@ -2949,13 +2577,11 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Consolidations: &[
 			"local closed-family loops deleted in 18 tests",
-
 			"6 source-text/snapshot tests rewritten to typed behavior",
 		],
 
 		Deletions: &[
 			"per-test family lists",
-
 			"6 redundant source-scan/generated-artifact tests",
 		],
 
@@ -2965,9 +2591,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Maintain:FunctionalityInversion",
 
 		Name: "Maintain Functionality Catalog/Claims claim view over registry metadata",
@@ -2976,15 +2600,10 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Maintain/Configuration/Source/Functionality/Catalog.rs",
-
 			"Element/Maintain/Configuration/Source/Functionality/Claims.rs",
-
 			"Element/Maintain/Configuration/Source/Registry",
-
 			"Element/Maintain/Configuration/Source/GeneratorRegistry.rs",
-
 			"Element/Maintain/Configuration/Source/Gate/Checks",
-
 			"Element/Maintain/VerificationMatrix/Source/Registry.rs",
 		],
 
@@ -2999,21 +2618,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Maintain::Functionality::Catalog",
-
 				"Maintain::GeneratorRegistry",
-
 				crate::RelationKind::Enum::DependsOn,
-
 				"generator/derivation rows",
 			),
-
 			(
 				"Maintain::Functionality::Claims",
-
 				"Maintain::Gate::Checks",
-
 				crate::RelationKind::Enum::DependsOn,
-
 				"gate anchors",
 			),
 		],
@@ -3034,9 +2646,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Common:IPCChannelRows",
 
 		Name: "Common IPC Channel/SkyEvent/Route tables projected into Container rows",
@@ -3045,11 +2655,8 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Common/Configuration/Source/Workbench/IPC/Channel.rs",
-
 			"Element/Common/Configuration/Source/Workbench/IPC/SkyEvent.rs",
-
 			"Element/Common/Configuration/Source/Workbench/IPC/Route.rs",
-
 			"Element/Common/Configuration/Source/Workbench/IPC/Channel/Route/**",
 		],
 
@@ -3064,21 +2671,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Common::Workbench::IPC::DefineChannels",
-
 				"Carrier::ContainerSchema::Channel",
-
 				crate::RelationKind::Enum::Generates,
-
 				"Notice<ChannelSubject> rows",
 			),
-
 			(
 				"Common::Workbench::IPC::DefineSkyEvents",
-
 				"Carrier::ContainerSchema::Channel",
-
 				crate::RelationKind::Enum::Generates,
-
 				"SkyEvent rows reuse Channel::Row",
 			),
 		],
@@ -3099,9 +2699,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Elements:VineAirGroveWaterRows",
 
 		Name: "Vine/Water/Air/Grove/Exchange remaining rows to Container rows",
@@ -3110,47 +2708,26 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Vine/Source/Route",
-
 			"Element/Vine/Source/Boundary",
-
 			"Element/Vine/Source/Transfer",
-
 			"Element/Water/Source/Policy",
-
 			"Element/Water/Source/Events",
-
 			"Element/Water/Source/Coverage",
-
 			"Element/Water/Source/Schema",
-
 			"Element/Water/Source/Flow",
-
 			"Element/Water/Source/Configurator",
-
 			"Element/Air/Source/ApplicationState",
-
 			"Element/Air/Source/Indexing",
-
 			"Element/Air/Source/HealthCheck",
-
 			"Element/Grove/Source/Binary",
-
 			"Element/Grove/Source/Host",
-
 			"Element/Grove/Source/WASM",
-
 			"Element/Grove/Source/Transport",
-
 			"Element/Grove/Source/Protocol",
-
 			"Element/Grove/Source/Services",
-
 			"Element/Exchange/Source/Declare",
-
 			"Element/Exchange/Source/Checks",
-
 			"Element/Exchange/Source/Dialects",
-
 			"Element/Exchange/Source/Recurse",
 		],
 
@@ -3165,31 +2742,20 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Vine::Route::Record",
-
 				"Carrier::ContainerSchema::Container",
-
 				crate::RelationKind::Enum::Implements,
-
 				"canonical row",
 			),
-
 			(
 				"Air::ApplicationState",
-
 				"Carrier::ContainerSchema::Container",
-
 				crate::RelationKind::Enum::Implements,
-
 				"internal rows",
 			),
-
 			(
 				"Grove::Host::WASM",
-
 				"Carrier::ContainerSchema::Container",
-
 				crate::RelationKind::Enum::Implements,
-
 				"internal rows",
 			),
 		],
@@ -3212,9 +2778,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Mountain:DomainRecordsAndDiagnostics",
 
 		Name: "Mountain ApplicationState/Debug/Keybinding rows and RPC measurement rows",
@@ -3223,17 +2787,11 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Mountain/Configuration/Source/ApplicationState/**",
-
 			"Element/Mountain/Configuration/Source/RPC/ReactorRPC/**",
-
 			"Element/Mountain/Configuration/Source/Debug",
-
 			"Element/Mountain/Configuration/Source/Keybinding",
-
 			"Element/Mountain/Configuration/Source/ExtensionState/**",
-
 			"Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Runtime/Debug/DebugSessionEntry.rs",
-
 			"Element/Mountain/Configuration/Source/ApplicationState/State/FeatureState/Runtime/Debug/ResolvedKeybindingStamp.rs",
 		],
 
@@ -3248,21 +2806,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Mountain::RPC::ReactorRPC::Diagnostics",
-
 				"Carrier::MeasureModel::ContainerMeasure",
-
 				crate::RelationKind::Enum::Implements,
-
 				"measurement rows",
 			),
-
 			(
 				"Mountain::ApplicationState::Records",
-
 				"Carrier::ContainerSchema::Container",
-
 				crate::RelationKind::Enum::Implements,
-
 				"domain records",
 			),
 		],
@@ -3275,13 +2826,11 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Consolidations: &[
 			"one Container row owner for ApplicationState/Debug/Keybinding/ExtensionState records",
-
 			"DebugSessionEntry/ResolvedKeybindingStamp rows converted; StdinSender moved to side session-channel map keyed by SessionID",
 		],
 
 		Deletions: &[
 			"local row structs",
-
 			"inline StdinSender field in DebugSessionEntry row",
 		],
 
@@ -3291,9 +2840,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Substrates:DomainStructsToRows",
 
 		Name: "Substrate domain structs converted to canonical Container rows",
@@ -3302,23 +2849,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Substrate/Constructive/Source/**",
-
 			"Substrate/Projective/Source/**",
-
 			"Substrate/Composite/Source/**",
-
 			"Substrate/Factory/Source/**",
-
 			"Substrate/Eliminate/Source/**",
-
 			"Substrate/Contract/Source/**",
-
 			"Substrate/Options/Source/**",
-
 			"Substrate/Lexical/Source/**",
-
 			"Substrate/Compositional/Source/**",
-
 			"Substrate/Operational/Source/**",
 		],
 
@@ -3332,11 +2870,8 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		ReuseLinks: &[(
 			"Substrate::DomainStructs",
-
 			"Carrier::ContainerSchema::Container",
-
 			crate::RelationKind::Enum::Implements,
-
 			"canonical rows",
 		)],
 
@@ -3358,9 +2893,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Maintain:BuildRouteAndDimensions",
 
 		Name: "Build route counts derived from Common::Domain::Route and Wind route-dimension TS emitted",
@@ -3369,15 +2902,10 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Maintain/Test/Build/Route/**",
-
 			"Element/Maintain/Test/Build/Route.rs",
-
 			"Element/Common/Configuration/Source/Domain/Route/**",
-
 			"Element/Wind route-dimension TS",
-
 			"Element/Maintain/Configuration/Source/Template/EnvironmentLayerDescriptor.rs",
-
 			"Element/Maintain/Configuration/Source/Format/Exclusion",
 		],
 
@@ -3392,21 +2920,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Maintain::Build::Route::Parse::Tables",
-
 				"Common::Domain::Route",
-
 				crate::RelationKind::Enum::DependsOn,
-
 				"direct projection",
 			),
-
 			(
 				"Wind::RouteDimensions",
-
 				"Common::Domain::Route::Project::Dimension_TypeScript",
-
 				crate::RelationKind::Enum::Generates,
-
 				"emitted TS",
 			),
 		],
@@ -3421,7 +2942,6 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Deletions: &[
 			"literal 39/48 counts",
-
 			"hand-written Wind route-dimension TS",
 		],
 
@@ -3431,9 +2951,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:TypeScript:BoundaryAndOwnershipRows",
 
 		Name: "Boundary and ObjectOwnership rows converted to Container rows",
@@ -3442,11 +2960,8 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Substrate/Boundary/Source/**",
-
 			"Element/Common/Configuration/Source/ObjectOwnershipRegistry/**",
-
 			"Element/Common/Configuration/Source/ProviderRegistration/**",
-
 			"Element/Common/TypeScript/Generated/**",
 		],
 
@@ -3461,21 +2976,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Boundary::Limit/Error/Diagnostic",
-
 				"Carrier::ContainerSchema::Container",
-
 				crate::RelationKind::Enum::Implements,
-
 				"canonical rows",
 			),
-
 			(
 				"Common::ObjectOwnershipRegistry",
-
 				"Carrier::ContainerSchema::Container",
-
 				crate::RelationKind::Enum::Implements,
-
 				"canonical rows",
 			),
 		],
@@ -3498,9 +3006,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Maintain:RenameVerifyAndFreshnessTooling",
 
 		Name: "Manifest-driven rename/verify generator, Validate gates and projection freshness",
@@ -3509,13 +3015,9 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Substrate/Carrier/Source/Ontology/Migration/Rename.rs",
-
 			"Element/Maintain/Configuration/Source/Rename",
-
 			"Element/Maintain/Configuration/Source/Validate/Check",
-
 			"Element/Maintain/Configuration/Source/CodegenContract/Definition.rs",
-
 			"Element/** (128 files task-136, 59 edits task-63)",
 		],
 
@@ -3530,21 +3032,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Ontology::Migration::Rename::RenameBatch",
-
 				"Ontology::Migration::MigrationRegistry",
-
 				crate::RelationKind::Enum::DependsOn,
-
 				"one manifest",
 			),
-
 			(
 				"Maintain::Validate::GeneratedProjectionFreshness",
-
 				"Maintain::CodegenContract::Definition",
-
 				crate::RelationKind::Enum::Checks,
-
 				"freshness + Pin_Upstream",
 			),
 		],
@@ -3567,9 +3062,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Maintain:BuildLeafCrates",
 
 		Name: "Maintain Build leaf crates classified and converted",
@@ -3578,17 +3071,11 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Maintain/BuildArgument/Source/**",
-
 			"Element/Maintain/BuildEnvironment/Source/**",
-
 			"Element/Maintain/BuildError/Source/**",
-
 			"Element/Maintain/BuildFallback/Source/**",
-
 			"Element/Maintain/BuildManifest/Source/**",
-
 			"Element/Maintain/BuildVariable/Source/**",
-
 			"Element/Maintain/BuildTarget/Source/**",
 		],
 
@@ -3603,21 +3090,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Maintain::BuildLeaf",
-
 				"Carrier::ContainerSchema::Container",
-
 				crate::RelationKind::Enum::Implements,
-
 				"Container rows/atoms",
 			),
-
 			(
 				"Maintain::BuildLeaf",
-
 				"Ontology::Migration::Classification::GROUPS",
-
 				crate::RelationKind::Enum::DependsOn,
-
 				"shared classification",
 			),
 		],
@@ -3638,9 +3118,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Tests:DocsAndAnchorsPropagation",
 
 		Name: "VerificationMatrix anchors and generated docs propagated from canonical owners",
@@ -3649,17 +3127,11 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Maintain/VerificationMatrix/**",
-
 			"Documentation/GitHub/**",
-
 			"Documentation/GitHub/EnvironmentVariables.md",
-
 			"Documentation/GitHub/ContainerCarrierAlgebra.md",
-
 			"Documentation/Manual/Reactor.md",
-
 			"Element/Mountain/README.md",
-
 			"docs Alembic owner/benchmark units",
 		],
 
@@ -3673,11 +3145,8 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		ReuseLinks: &[(
 			"VerificationMatrix::Registry",
-
 			"canonical owners",
-
 			crate::RelationKind::Enum::References,
-
 			"anchors reference canonical owners",
 		)],
 
@@ -3689,7 +3158,6 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Consolidations: &[
 			"generated docs tables from descriptors",
-
 			"Alembic owner, A1-A8 laws and benchmark units propagated to docs/anchors/owner index",
 		],
 
@@ -3701,9 +3169,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Maintain:FeatureCoreAndCommandRows",
 
 		Name: "Product feature, capability and command registry rows to Container rows",
@@ -3712,13 +3178,9 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Common/Configuration/Source/Domain/FeatureAvailability/**",
-
 			"Element/Common/Configuration/Source/Generated/FeatureCore/**",
-
 			"Element/Mountain/Configuration/Source/Command/Registry/**",
-
 			"Element/Mountain/Configuration/Source/Command/{Bootstrap,Keybinding,LanguageFeature,SourceControlManagement,TreeView}/**",
-
 			"Element/Common/Configuration/Source/Surface/Projection.rs",
 		],
 
@@ -3733,21 +3195,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Common::Domain::FeatureAvailability",
-
 				"Carrier::ContainerSchema::Container",
-
 				crate::RelationKind::Enum::Implements,
-
 				"feature rows",
 			),
-
 			(
 				"Mountain::Command::Registry",
-
 				"Carrier::ContainerSchema::Container",
-
 				crate::RelationKind::Enum::Implements,
-
 				"command rows",
 			),
 		],
@@ -3770,9 +3225,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Maintain:SharedProjectionEmitter",
 
 		Name: "One shared Maintain Container-row projection emitter",
@@ -3781,9 +3234,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Maintain/DeriveTransport/Source/Transport/Project/Projection.rs",
-
 			"Element/Maintain/CodegenProtocol/Source/Protocol/Render.rs",
-
 			"Element/Maintain/CodegenProtocol/Source/Protocol/**",
 		],
 
@@ -3797,11 +3248,8 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		ReuseLinks: &[(
 			"Maintain::DeriveTransport::Projection",
-
 			"Maintain::Generator::Projection",
-
 			crate::RelationKind::Enum::Provides,
-
 			"one emitter",
 		)],
 
@@ -3823,9 +3271,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Config:FormatCheckAndEnvironmentDerivation",
 
 		Name: "Format --Check exclusion freshness and EnvironmentLayerDescriptor derivations",
@@ -3834,15 +3280,10 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Maintain/Configuration/Source/Format/Model/Run.rs",
-
 			"Element/Maintain/Configuration/Source/Format/Exclusion/Project.rs",
-
 			"Element/Maintain/Configuration/Source/Template/EnvironmentLayerDescriptor.rs",
-
 			".gitignore",
-
 			"turbo.json",
-
 			"Documentation/GitHub/EnvironmentVariables.md",
 		],
 
@@ -3857,21 +3298,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Maintain::Format::Check",
-
 				"Maintain::Format::Exclusion::Project",
-
 				crate::RelationKind::Enum::DependsOn,
-
 				"one projection",
 			),
-
 			(
 				"Documentation::EnvironmentVariables",
-
 				"Hosted::Environment::Vocabulary",
-
 				crate::RelationKind::Enum::Generates,
-
 				"generated tables",
 			),
 		],
@@ -3894,9 +3328,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:TypeScript:ConsumerRows",
 
 		Name: "Cocoon/Wind/Sky/Common Configuration first-party TS rows to Container rows",
@@ -3905,55 +3337,30 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Cocoon/Source/FrameDiagnostic",
-
 			"Element/Cocoon/Source/FrameQuarantineRecord",
-
 			"Element/Cocoon/Source/FrameQuarantineSnapshot",
-
 			"Element/Cocoon/Source/ValidatedExtHostFrame",
-
 			"Element/Cocoon/Source/ReplyEnvelope",
-
 			"Element/Cocoon/Source/SCMRelaySnapshot",
-
 			"Element/Cocoon/Source/SchedulerSnapshot",
-
 			"Element/Cocoon/Source/SCMHistoryMethodRow",
-
 			"Element/Cocoon/Source/SurfaceDescriptorMeasurementRow",
-
 			"Element/Cocoon/Source/MainContextShapeRow",
-
 			"Element/Cocoon/Source/RewriteOutcome",
-
 			"Element/Cocoon/Source/ExtHostRequestContext",
-
 			"Element/Cocoon/Source/ReplyRoute",
-
 			"Element/Cocoon/Source/ExtHostFrameHeader",
-
 			"Element/Cocoon/Source/RunIdentity",
-
 			"Element/Cocoon/Source/RunLogRecord",
-
 			"Element/Wind/Source/WatchRegistration",
-
 			"Element/Wind/Source/WatchFileChange",
-
 			"Element/Wind/Source/ForwardFrame",
-
 			"Element/Sky/Source/KeyedRetryQueueStats",
-
 			"Element/Sky/Source/StructuredCoverageReport",
-
 			"Element/Sky/Source/NotificationMessage",
-
 			"Element/Sky/Source/NotificationAction",
-
 			"Element/Sky/Source/NotifyResult",
-
 			"Element/Common/TypeScript/Configuration/ServiceEntry",
-
 			"Element/Common/TypeScript/Configuration/ServiceLayer",
 		],
 
@@ -3968,21 +3375,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"TS:Cocoon/Wind/Sky/Common Configuration rows",
-
 				"TS:Interface/Container.ts",
-
 				crate::RelationKind::Enum::Implements,
-
 				"canonical TS Container rows",
 			),
-
 			(
 				"TS:Sky::KeyedRetryQueueStats",
-
 				"TS:Common::ReadinessGateStats",
-
 				crate::RelationKind::Enum::EquivalentTo,
-
 				"one stats owner",
 			),
 		],
@@ -3995,17 +3395,13 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Consolidations: &[
 			"Sky ServiceGateStats deleted; Common ReadinessGateStats reused",
-
 			"ReplyRoute test fixtures unified through CreateReplyRoute",
-
 			"Sky NotificationAction/NotifyResult Create helpers reused across NotificationMessage Actions and NotifyWorkbench outcomes",
 		],
 
 		Deletions: &[
 			"Sky ServiceGateStats duplicate owner",
-
 			"duplicate ResolveReplyDisposition decision shape",
-
 			"duplicate decision/option/outcome owners",
 		],
 
@@ -4015,9 +3411,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:OntologyManifest:ElementsReconstruction",
 
 		Name: "Ontology Migration Elements manifest/module reconstruction",
@@ -4026,9 +3420,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Substrate/Carrier/Source/Ontology/Migration/Manifest/Elements.rs",
-
 			"Substrate/Carrier/Source/Ontology/Migration/Modules/Elements.rs",
-
 			"Substrate/Carrier/Source/Ontology/Migration/Classification.rs",
 		],
 
@@ -4043,21 +3435,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Ontology::Migration::Elements::Manifest",
-
 				"Ontology::Migration::Classification::GROUPS",
-
 				crate::RelationKind::Enum::DependsOn,
-
 				"shared groups",
 			),
-
 			(
 				"Ontology::Migration::Elements::Manifest",
-
 				"Ontology::Migration::Registry::MigrationRegistry",
-
 				crate::RelationKind::Enum::Implements,
-
 				"reconstructed rows",
 			),
 		],
@@ -4080,9 +3465,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Codegen:FrameworkRouteVerbAndFamilies",
 
 		Name: "Framework register, route projections, verb triples, generator lists and closed families consolidated",
@@ -4091,25 +3474,15 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Carrier::Ontology::Framework (32 FrameworkDescriptor rows)",
-
 			"Element/Common/Configuration/Source/Domain/Route/**",
-
 			"Element/Common/Configuration/Source/Domain/RouteShell/**",
-
 			"Element/Wind route TS projections",
-
 			"Element/Maintain/Configuration/Source/Registry/CodegenVerbs",
-
 			"Element/Maintain/Configuration/Source/Generation/Discover",
-
 			"Element/Maintain/Configuration/Source/Gate/Checks",
-
 			"Element/Common/Configuration/Source/**",
-
 			"Element/Hosted/Source/**",
-
 			"Substrate/Reactor/Source/**",
-
 			"Element/Mountain/Configuration/Source/**",
 		],
 
@@ -4124,31 +3497,20 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Carrier::Ontology::Framework::FrameworkDescriptor",
-
 				"Maintain::Documentation::FrameworkRegister",
-
 				crate::RelationKind::Enum::Provides,
-
 				"1 owner/3 consumers",
 			),
-
 			(
 				"Common::Domain::Route",
-
 				"Wind::RouteProjections",
-
 				crate::RelationKind::Enum::Generates,
-
 				"8 generated TS projections",
 			),
-
 			(
 				"Carrier::ClosedFamilyModel::Define_Closed_Module",
-
 				"Common/Hosted/Reactor/Mountain closed families",
-
 				crate::RelationKind::Enum::Generates,
-
 				"61 macro families",
 			),
 		],
@@ -4161,19 +3523,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Consolidations: &[
 			"3 framework registers -> 1 FrameworkDescriptor table",
-
 			"3 verb declarations -> 1 macro",
-
 			"hand generator lists -> 3 GeneratorRegistry derivation helpers",
-
 			"61 hand closed-family blocks -> macro families",
 		],
 
 		Deletions: &[
 			"4 hand Wind mirror TS files (~800 lines)",
-
 			"3 hand verb declarations",
-
 			"61 hand ALL/As_Str/From_Str/Default blocks",
 		],
 
@@ -4183,9 +3540,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Measurement:ContainerAlgebraAndGateRows",
 
 		Name: "Measurement rows unified on ContainerCount/ContainerMeasure and Gate rows",
@@ -4194,39 +3549,22 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Maintain/Configuration/Source/Provenance/Check/Coverage.rs",
-
 			"Element/Maintain/VerificationMatrix/Source/Coverage.rs",
-
 			"Element/Maintain/Configuration/Source/Performance/Metrics/Impact_Selection.rs",
-
 			"Element/Maintain/Configuration/Source/Performance/Metrics/Stage_Cache_Counts.rs",
-
 			"Substrate/Hosted/Source/Execution/BestEffort/Metrics.rs",
-
 			"Substrate/Reactor/Source/Operation/MetricsSnapshot.rs",
-
 			"Substrate/Reactor/Source/Capability/Coverage.rs",
-
 			"Substrate/Reactor/Source/Coverage/RouteCounts.rs",
-
 			"Element/Mountain/Configuration/Source/ReactorProviders",
-
 			"Element/Mountain/Configuration/Source/InstallProactor",
-
 			"Element/Mountain/Configuration/Source/ReactorBestEffort",
-
 			"Element/Maintain/Configuration/Source/Gate/Checks/GateCheck.rs",
-
 			"Element/Maintain/Configuration/Source/Gate/Outcome/GateOutcome.rs",
-
 			"Element/Maintain/Configuration/Source/Functionality/Registry",
-
 			"Element/Maintain/Configuration/Source/Functionality/Claims.rs",
-
 			"Element/Maintain/Test/Telemetry",
-
 			"Element/Maintain/Test/Shard",
-
 			"Element/Maintain/Test/Telemetry/Scan/Bundle.rs",
 		],
 
@@ -4241,21 +3579,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Measurement rows",
-
 				"Carrier::MeasureModel::ContainerCount",
-
 				crate::RelationKind::Enum::Implements,
-
 				"one measurement algebra",
 			),
-
 			(
 				"Maintain::Gate::Checks::GateCheck",
-
 				"Carrier::ContainerSchema::Container",
-
 				crate::RelationKind::Enum::Implements,
-
 				"canonical row",
 			),
 		],
@@ -4268,7 +3599,6 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Consolidations: &[
 			"one measurement algebra across Provenance/VerificationMatrix/Performance/Hosted/Reactor/Mountain/Test",
-
 			"single-owner Functionality Registry validator",
 		],
 
@@ -4280,9 +3610,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Reactor:CommandRuntimeUnification",
 
 		Name: "IPC ReactorCommands and ReactorDomainCommands unified into CommandRuntime",
@@ -4291,21 +3619,13 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Mountain/Configuration/Source/IPC/ReactorCommands/**",
-
 			"Element/Mountain/Configuration/Source/IPC/ReactorDomainCommands/**",
-
 			"Element/Mountain/Configuration/Source/IPC/ReactorDomainCommands.rs",
-
 			"Element/Mountain/Configuration/Source/IPC/CommandRuntime.rs",
-
 			"Element/Mountain/Configuration/Source/IPC/CommandRuntime/**",
-
 			"Element/Mountain/Configuration/Source/IPC/ReactorConformance",
-
 			"Element/Mountain/Configuration/Source/IPC/ReactorParity",
-
 			"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch/Invoke/MountainIPCInvoke.rs",
-
 			"Element/Mountain/Configuration/Source/IPC/IPC.rs",
 		],
 
@@ -4320,21 +3640,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"IPC::ReactorCommands + ReactorDomainCommands",
-
 				"IPC::CommandRuntime",
-
 				crate::RelationKind::Enum::MapsTo,
-
 				"one runtime owner",
 			),
-
 			(
 				"IPC::CommandRuntime::Decode/Dispatch/Plan",
-
 				"Slice::Trait",
-
 				crate::RelationKind::Enum::DependsOn,
-
 				"slice-generic entry points",
 			),
 		],
@@ -4347,15 +3660,12 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Consolidations: &[
 			"109 old files -> 82 files; ExecutionContext/Proactor/Handle/Capacity/Dispatch/Plan/Decode stacks unified",
-
 			"one Slice::Trait + 2 markers, one Command::Trait + 2 impls",
-
 			"CommandRuntime root file fixed to sibling Source/IPC/CommandRuntime.rs; generated CommandWire.rs 12 file + 158 domain rows/arms match CommandRuntime enums",
 		],
 
 		Deletions: &[
 			"109 deleted files (58 ReactorCommands/** + 50 ReactorDomainCommands/** + 1 ReactorDomainCommands.rs)",
-
 			"duplicate Proactor stack, Handle, Capacity, Dispatch, Plan, Decode implementations",
 		],
 
@@ -4365,9 +3675,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Elements:AirGroveRemainingRows",
 
 		Name: "Air ApplicationState and Grove Binary build-contract rows to Container rows",
@@ -4376,25 +3684,15 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Air/Source/ApplicationState/RequestStatus",
-
 			"Element/Air/Source/ApplicationState/ResourceUsage",
-
 			"Element/Air/Source/ApplicationState/PerformanceMetrics",
-
 			"Element/Air/Source/ApplicationState/ConnectionInfo",
-
 			"Element/Air/Source/ApplicationState/ConnectionHealthReport",
-
 			"Element/Air/Source/ApplicationState/Struct",
-
 			"Element/Grove/Source/Binary/Build/RuntimeBuild",
-
 			"Element/Grove/Source/Binary/Build/ServiceRegister/Contract",
-
 			"Element/Grove/Source/Binary/Main/Entry/Contract/BuildResult",
-
 			"Element/Grove/Source/Binary/Main/Contract/ExtensionInfo",
-
 			"Element/Grove/Source/Binary/Main/Contract/ValidationResult",
 		],
 
@@ -4409,21 +3707,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Air::ApplicationState rows",
-
 				"Common::Notice::Define_Notice_Kind",
-
 				crate::RelationKind::Enum::Implements,
-
 				"Container rows",
 			),
-
 			(
 				"Grove::Binary build-contract rows",
-
 				"Common::Notice::Define_Notice_Kind",
-
 				crate::RelationKind::Enum::Implements,
-
 				"Container rows",
 			),
 		],
@@ -4446,9 +3737,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Carrier:VerbTableMacroAndFrameworkRows",
 
 		Name: "Define_Closed_Verb_Table! macro and FrameworkDescriptor rows",
@@ -4457,13 +3746,9 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Substrate/Carrier/Source/ClosedFamilyModel.rs",
-
 			"Substrate/Carrier/Source/Ontology/Framework.rs",
-
 			"Element/Maintain/Configuration/Source/Registry/CodegenVerbs",
-
 			"Element/Maintain/Configuration/Source/Registry/Operations",
-
 			"Element/Maintain/Configuration/Source/Registry/Verb",
 		],
 
@@ -4478,21 +3763,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Define_Closed_Verb_Table!",
-
 				"Carrier::ClosedFamilyModel::Define_Closed_Module",
-
 				crate::RelationKind::Enum::DependsOn,
-
 				"one declaration emits all",
 			),
-
 			(
 				"Maintain verb/operations/registry triple",
-
 				"Define_Closed_Verb_Table!",
-
 				crate::RelationKind::Enum::Implements,
-
 				"one source",
 			),
 		],
@@ -4505,9 +3783,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Consolidations: &[
 			"one declaration for enum+operations+registry rows",
-
 			"FrameworkDescriptor rows added",
-
 			"Maintain Define_Codegen_Verb_Table! composed with Carrier Define_Closed_Verb_Table!",
 		],
 
@@ -4521,9 +3797,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Console:CarrierContextAndRows",
 
 		Name: "ConsoleViewer Carrier dependency, telemetry Container rows and Docker context",
@@ -4532,11 +3806,8 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"TelemetryStack/ConsoleViewer/Cargo.toml",
-
 			"TelemetryStack/ConsoleViewer/Source/Main.rs",
-
 			"TelemetryStack/ConsoleViewer.Dockerfile",
-
 			"TelemetryStack/ConsoleViewer/Cargo.lock",
 		],
 
@@ -4550,11 +3821,8 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		ReuseLinks: &[(
 			"ConsoleViewer telemetry rows",
-
 			"Carrier::ContainerSchema::Container",
-
 			crate::RelationKind::Enum::Implements,
-
 			"Container rows over OTLP wire bodies",
 		)],
 
@@ -4576,9 +3844,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Tests:ClosedFamilyAndRouteParity",
 
 		Name: "Closed-family ALL slices, MessagePriority macro and canonical route projection parity",
@@ -4587,13 +3853,9 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Substrate/Hosted/Source/Toolchain/Test",
-
 			"Substrate/Hosted/Source/Policy/Test",
-
 			"Substrate/Reactor/Source/BestEffort/Test",
-
 			"Element/Common/Configuration/Source/Workbench/MessagePriority.rs",
-
 			"Element/Wind/Test/Route/**",
 		],
 
@@ -4608,21 +3870,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Hosted/Reactor closed-family tests",
-
 				"Carrier::ClosedFamilyModel::Define_Closed_Module",
-
 				crate::RelationKind::Enum::DependsOn,
-
 				"macro-owned ALL slices",
 			),
-
 			(
 				"Wind route tests",
-
 				"Common::Domain::Route::{Profiles,Overlays,Routes}/RouteShell::Table",
-
 				crate::RelationKind::Enum::DependsOn,
-
 				"canonical parity",
 			),
 		],
@@ -4635,15 +3890,12 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Consolidations: &[
 			"macro-owned ALL slices",
-
 			"canonical profile mappings grove/server-node/sky/vine-grpc/oxc-bundle/swc-bundle/bundled",
 		],
 
 		Deletions: &[
 			"local family tables",
-
 			"hand-written MessagePriority enum+Default",
-
 			"legacy hand-mirror route subsets",
 		],
 
@@ -4653,9 +3905,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Maintain:CommandWireGeneratorPaths",
 
 		Name: "CommandWire generator paths propagated to IPC::CommandRuntime",
@@ -4664,21 +3914,13 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Maintain/Configuration/Source/CommandWire/Facts.rs",
-
 			"Element/Maintain/Configuration/Source/CommandWire/Render.rs",
-
 			"Element/Maintain/Configuration/Source/CommandWire/Compute.rs",
-
 			"Element/Maintain/Configuration/Source/CommandWire/Render/Header.template",
-
 			"Element/Maintain/Configuration/Source/CommandWire.rs",
-
 			"Element/Maintain/GeneratorRegistry/Source/Library.rs",
-
 			"Element/Maintain/Test/CommandWire.rs",
-
 			"Element/Mountain/Configuration/Generated/IPC/CommandWire.rs",
-
 			"Element/Mountain/Configuration/Generated/IPC/CommandWire.certificate.json",
 		],
 
@@ -4693,21 +3935,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Maintain::CommandWire::Facts",
-
 				"Mountain::IPC::CommandRuntime::Command::File",
-
 				crate::RelationKind::Enum::DependsOn,
-
 				"input path",
 			),
-
 			(
 				"Maintain::CommandWire::Render",
-
 				"Mountain::IPC::CommandRuntime::Command::Domain",
-
 				crate::RelationKind::Enum::Generates,
-
 				"wire impl paths",
 			),
 		],
@@ -4732,9 +3967,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Maintain:ModelRowsLanded",
 
 		Name: "Maintain model row bodies converted to canonical Container bodies under Kind subjects",
@@ -4743,9 +3976,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Maintain/** (293 files: Derive*/CodegenDTO extraction models, ToolsCore/Codegen* leaf crates, ConfigurationCore, VerificationMatrix, Configuration/Source/{Tools,Template,Registry})",
-
 			"Element/Maintain/{Scenario,Dependency,ServiceGraph,Oracle,Runtime,Repository,Manual,Format,Icon,Query,Implementation,Facts,FeatureCore,Knowledge,KnowledgeCore,PerformanceCore,PerformanceDocumentation,TemplateCore,Intake,Manifest,Serve,Release,Transfer,DocumentationCore}/Source/**",
-
 			"65 Maintain Cargo.toml Carrier dependencies",
 		],
 
@@ -4760,21 +3991,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Maintain model rows",
-
 				"Carrier::ContainerSchema::Container",
-
 				crate::RelationKind::Enum::Implements,
-
 				"one canonical row pattern",
 			),
-
 			(
 				"Maintain::Registry::Ledger",
-
 				"Container_Rows projections",
-
 				crate::RelationKind::Enum::Provides,
-
 				"Owner/Generator/Artifact/Finding_Rows",
 			),
 		],
@@ -4787,11 +4011,8 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Consolidations: &[
 			"~391 plain row/model structs unified on one Container row pattern",
-
 			"Ledger.rs Owner_Rows/Generator_Rows/Artifact_Rows/Finding_Rows Container projections instead of parallel row views",
-
 			"14 mechanism blocks stripped after Clone audit",
-
 			"3 adapter tests added as Validate negative controls",
 		],
 
@@ -4807,9 +4028,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Owned,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Maintain:FunctionalityAdapters",
 
 		Name: "Generator/validator/gate/verb and VerificationMatrix metadata inverted into Functionality descriptors with behaviour adapters",
@@ -4818,17 +4037,11 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Maintain/GeneratorRegistry/Source/Library.rs",
-
 			"Element/Maintain/Configuration/Source/Registry.rs",
-
 			"Element/Maintain/VerificationMatrix/Source/Registry.rs",
-
 			"Element/Maintain/Configuration/Source/Registry/Projection.rs",
-
 			"Element/Maintain/Configuration/Source/Derivation/Catalog.rs",
-
 			"Element/Maintain/Configuration/Source/Gate/Checks.rs",
-
 			"Element/Maintain/VerificationMatrix/Source/Model.rs",
 		],
 
@@ -4843,21 +4056,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Maintain::GeneratorRegistry::Generators/Derivations",
-
 				"Maintain::Functionality::Catalog",
-
 				crate::RelationKind::Enum::DependsOn,
-
 				"descriptor source",
 			),
-
 			(
 				"Maintain::VerificationMatrix::Registry::Rows",
-
 				"Maintain::Functionality::Claims",
-
 				crate::RelationKind::Enum::DependsOn,
-
 				"claim descriptors",
 			),
 		],
@@ -4880,9 +4086,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Owned,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Codegen:RouteProjectionGroundwork",
 
 		Name: "Route projection groundwork: typed Overlay rows, shell shape dimensions and generated Wind route mirrors",
@@ -4891,19 +4095,12 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/Common/Configuration/Source/Domain/Route/**",
-
 			"Element/Common/Configuration/Source/Domain/RouteShell/**",
-
 			"Element/Maintain/CodegenRoute/**",
-
 			"Element/Maintain/GeneratorRegistry/Source/Library.rs",
-
 			"Element/Wind/RouteCatalog",
-
 			"Element/Wind/RoutePresets",
-
 			"Element/Vine",
-
 			"Element/Mountain",
 		],
 
@@ -4918,21 +4115,14 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Common::Domain::Route::Overlays",
-
 				"Wind::RouteCatalog",
-
 				crate::RelationKind::Enum::Generates,
-
 				"generated projection",
 			),
-
 			(
 				"Common::Domain::RouteShell::Table",
-
 				"Wind::RoutePresets",
-
 				crate::RelationKind::Enum::Generates,
-
 				"generated projection",
 			),
 		],
@@ -4955,9 +4145,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Owned,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Store:DerivedAlembicProjections",
 
 		Name: "Alembic Register persistence, projections and validator gate",
@@ -4966,31 +4154,18 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Substrate/Store/Source/Derived/Alembic.rs",
-
 			"Substrate/Store/Source/Derived/Kind.rs",
-
 			"Substrate/Store/Source/Derived/Schema/All.rs",
-
 			"Substrate/Store/Source/Derived/Codec.rs",
-
 			"Substrate/Tabular/Source/Storage/Table/Derived/AlembicFlow.rs",
-
 			"Substrate/Tabular/Source/Storage/Table/Derived/AlembicBenchmarkReport.rs",
-
 			"Element/Maintain/CodegenFramework/Source/AlembicRegister.rs",
-
 			"Element/Maintain/Configuration/Source/Validate/Check/Alembic_Register.rs",
-
 			"Element/Maintain/Configuration/Source/Gate/Checks.rs",
-
 			"Element/Maintain/Configuration/Source/Registry.rs",
-
 			"Element/Maintain/GeneratorRegistry/Source/Library.rs",
-
 			"Documentation/GitHub/AlembicRegister.md",
-
 			"Element/Common/TypeScript/Interface/Alembic.ts",
-
 			"Element/Common/TypeScript/Function/Alembic.ts",
 		],
 
@@ -5005,31 +4180,20 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Store::Derived::Alembic",
-
 				"Carrier::AlembicModel::Seed_Register",
-
 				crate::RelationKind::Enum::Implements,
-
 				"one register owner",
 			),
-
 			(
 				"Maintain::Validate::Alembic_Register",
-
 				"CodegenFramework::AlembicRegister::Validate_Register",
-
 				crate::RelationKind::Enum::DependsOn,
-
 				"one pure law check",
 			),
-
 			(
 				"CodegenFramework::AlembicRegister",
-
 				"Store::Derived::Publish",
-
 				crate::RelationKind::Enum::Generates,
-
 				"same rows published",
 			),
 		],
@@ -5050,9 +4214,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		State: crate::NoticeStatus::Enum::Implemented,
 	},
-
 	AlembicSeedRow {
-
 		FlowID: "Alembic:Rename:GenericInnerCanonicalization",
 
 		Name: "Module-derived canonical names for generic inner declarations (Rust + TS)",
@@ -5061,15 +4223,10 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Touched: &[
 			"Element/** (12,200+ first-party Rust files)",
-
 			"Element/** (74 TS files)",
-
 			"Substrate/Carrier/Source/Ontology/Migration/Manifest/** (2,488 Rust + 74 TS rows)",
-
 			"Substrate/Syntactic/Source/Rename/**",
-
 			"Element/Common/TypeScript/Function/Rename/**",
-
 			"Element/Common/TypeScript/Generated/** (ProviderType generator/generated surface)",
 		],
 
@@ -5084,31 +4241,20 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		ReuseLinks: &[
 			(
 				"Ontology::Migration::Rename::PropagationMap",
-
 				"Substrate::Syntactic::Rename",
-
 				crate::RelationKind::Enum::DependsOn,
-
 				"Rust syn pass",
 			),
-
 			(
 				"Ontology::Migration::Rename::PropagationMap",
-
 				"TS:Function/Rename (OXC)",
-
 				crate::RelationKind::Enum::DependsOn,
-
 				"TS OXC pass",
 			),
-
 			(
 				"Migration::Rename canonical names",
-
 				"DTO projections",
-
 				crate::RelationKind::Enum::Generates,
-
 				"derived from Mapped/Family strings",
 			),
 		],
@@ -5121,9 +4267,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Consolidations: &[
 			"cfg-alternative duplicate declarations unified onto one base canonical per module",
-
 			"one PropagationMap schema drives Rust syn and TS OXC passes",
-
 			"DTO projections derive from canonical Mapped/Family strings",
 		],
 

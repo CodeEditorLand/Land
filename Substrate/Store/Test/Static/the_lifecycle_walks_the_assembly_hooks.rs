@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let Port = LibraryStore::Workflow::Port::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Procedure/Assembly")
@@ -16,7 +15,7 @@ fn Fn() {
 
 	assert!(!Machine.is_empty(), "the port derives a lifecycle machine");
 
-	let Step = |From:&str, Event:&str| -> String {
+	let Step = |From: &str, Event: &str| -> String {
 		Machine
 			.iter()
 			.find(|Each| Each.From == From && Each.Event == Event)
@@ -41,9 +40,7 @@ fn Fn() {
 	for Each in &Machine {
 		assert!(
 			Port.Hooks.contains(&Each.Event),
-
 			"machine event `{}` is not a port hook",
-
 			Each.Event
 		);
 	}

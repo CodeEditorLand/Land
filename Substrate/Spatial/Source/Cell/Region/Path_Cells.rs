@@ -10,7 +10,6 @@
 //! - Splits on `>` only.
 
 /// The path's cells, in path order.
-pub fn Fn(Path:&str) -> Vec<String> {
-
+pub fn Fn(Path: &str) -> Vec<String> {
 	Path.split('>').filter(|Each| !Each.is_empty()).map(String::from).collect()
 }

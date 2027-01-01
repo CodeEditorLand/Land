@@ -9,9 +9,8 @@
 //! - Joins cells with ` | `; no escaping or padding.
 
 impl TableTableRow {
-
 	/// Adds one body row.
-	pub fn Row(mut self, Cells:&[String]) -> Self {
+	pub fn Row(mut self, Cells: &[String]) -> Self {
 		self.Lines.push(format!("| {} |", Cells.join(" | ")));
 
 		self

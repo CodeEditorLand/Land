@@ -12,33 +12,32 @@
 //!
 //! - Counts are per sample; they do not measure calls or time.
 
-/// Per-route totals for a coverage report (every count is a ContainerCount; 1 sample = 1 C).
+/// Per-route totals for a coverage report (every count is a ContainerCount; 1
+/// sample = 1 C).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct RouteCounts {
-
 	/// Samples routed to `Decision::Native`.
-	pub native:Carrier::ContainerCount,
+	pub native: Carrier::ContainerCount,
 
 	/// Samples routed to `Decision::Alias`.
-	pub alias:Carrier::ContainerCount,
+	pub alias: Carrier::ContainerCount,
 
 	/// Samples routed to `Decision::Generic`.
-	pub generic:Carrier::ContainerCount,
+	pub generic: Carrier::ContainerCount,
 
 	/// Samples routed to `Decision::Delegate`.
-	pub delegate:Carrier::ContainerCount,
+	pub delegate: Carrier::ContainerCount,
 
 	/// Samples routed to `Decision::DiscardAck`.
-	pub discard_ack:Carrier::ContainerCount,
+	pub discard_ack: Carrier::ContainerCount,
 
 	/// Samples routed to `Decision::Unavailable`.
-	pub unavailable:Carrier::ContainerCount,
+	pub unavailable: Carrier::ContainerCount,
 }
 
 impl RouteCounts {
-
 	/// Add one sample to the counter for `decision`.
-	pub fn increment(&mut self, decision:Decision) {
+	pub fn increment(&mut self, decision: Decision) {
 		match decision {
 			Decision::Native => self.native += Carrier::ContainerCount::One(),
 
@@ -46,16 +45,22 @@ impl RouteCounts {
 
 			Decision::Generic => self.generic += Carrier::ContainerCount::One(),
 
-			Decision::Delegate => self.delegate += Carrier::ContainerCount::One(),
+			Decision::Delegate => {
+				self.delegate += Carrier::ContainerCount::One()
+			},
 
-			Decision::DiscardAck => self.discard_ack += Carrier::ContainerCount::One(),
+			Decision::DiscardAck => {
+				self.discard_ack += Carrier::ContainerCount::One()
+			},
 
-			Decision::Unavailable => self.unavailable += Carrier::ContainerCount::One(),
+			Decision::Unavailable => {
+				self.unavailable += Carrier::ContainerCount::One()
+			},
 		}
 	}
 
 	/// The counter for `decision`.
-	pub fn count(&self, decision:Decision) -> Carrier::ContainerCount {
+	pub fn count(&self, decision: Decision) -> Carrier::ContainerCount {
 		match decision {
 			Decision::Native => self.native,
 
@@ -82,7 +87,9 @@ impl RouteCounts {
 	}
 
 	/// Samples covered by a non-`Unavailable` route.
-	pub fn covered(&self) -> Carrier::ContainerCount { self.total().Saturating_Sub(self.unavailable) }
+	pub fn covered(&self) -> Carrier::ContainerCount {
+		self.total().Saturating_Sub(self.unavailable)
+	}
 
 	/// Samples whose route is `Unavailable`.
 	pub fn missing(&self) -> Carrier::ContainerCount { self.unavailable }

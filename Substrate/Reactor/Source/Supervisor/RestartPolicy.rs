@@ -16,24 +16,21 @@
 /// A bounded budget of panic restarts for one supervised child.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct RestartPolicy {
-
 	/// Maximum restarts allowed for the child.
-	max_restarts:u32,
+	max_restarts: u32,
 }
 
 impl RestartPolicy {
-
 	/// No restarts: the first panic is terminal.
-	pub const fn none() -> Self { Self { max_restarts:0 } }
+	pub const fn none() -> Self { Self { max_restarts: 0 } }
 
 	/// Allow at most `max_restarts` restarts after panics.
-	pub const fn up_to(max_restarts:u32) -> Self { Self { max_restarts } }
+	pub const fn up_to(max_restarts: u32) -> Self { Self { max_restarts } }
 
 	/// Return the configured restart bound.
 	pub const fn max_restarts(&self) -> u32 { self.max_restarts }
 }
 
 impl Default for RestartPolicy {
-
 	fn default() -> Self { Self::none() }
 }

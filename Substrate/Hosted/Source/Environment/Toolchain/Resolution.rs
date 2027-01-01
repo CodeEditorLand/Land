@@ -17,7 +17,6 @@
 /// Where a resolved executable came from.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Source {
-
 	/// An environment override variable named the path.
 	Override(&'static str),
 
@@ -29,7 +28,6 @@ pub enum Source {
 }
 
 impl Source {
-
 	/// Stable lowercase source word.
 	pub fn As_Str(self) -> &'static str {
 		match self {
@@ -45,7 +43,6 @@ impl Source {
 /// The outcome of one tool resolution.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Status {
-
 	/// The executable exists and the requirement is satisfied.
 	Present,
 
@@ -60,7 +57,6 @@ pub enum Status {
 }
 
 impl Status {
-
 	/// Stable lowercase status word.
 	pub fn As_Str(self) -> &'static str {
 		match self {
@@ -78,37 +74,35 @@ impl Status {
 /// One complete tool resolution.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Resolution {
-
 	/// The resolved tool.
-	pub Tool:Tool,
+	pub Tool: Tool,
 
 	/// The resolved executable path, when found.
-	pub Program:Option<PathBuf>,
+	pub Program: Option<PathBuf>,
 
 	/// Where the executable came from.
-	pub Source:Source,
+	pub Source: Source,
 
 	/// The normalized observed version, when probed or overridden.
-	pub Version:Option<String>,
+	pub Version: Option<String>,
 
 	/// The first probe line trimmed, when probed.
-	pub Line:Option<String>,
+	pub Line: Option<String>,
 
 	/// The required version this resolution checked.
-	pub Required:Requirement,
+	pub Required: Requirement,
 
 	/// The capability kind of the tool row.
-	pub Capability:Capability,
+	pub Capability: Capability,
 
 	/// The resolution outcome.
-	pub Status:Status,
+	pub Status: Status,
 
 	/// Every diagnostic produced while resolving.
-	pub Diagnostics:Vec<Diagnostic>,
+	pub Diagnostics: Vec<Diagnostic>,
 }
 
 impl Resolution {
-
 	/// Whether the tool is present and satisfies its requirement.
 	pub fn Satisfied(&self) -> bool { self.Status == Status::Present }
 
@@ -124,17 +118,11 @@ impl Resolution {
 
 		format!(
 			"tool={} status={} source={} version={} required={} program={}",
-
 			self.Tool.As_Str(),
-
 			self.Status.As_Str(),
-
 			self.Source.As_Str(),
-
 			Version,
-
 			self.Required.Text(),
-
 			Program
 		)
 	}

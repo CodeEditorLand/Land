@@ -11,7 +11,7 @@
 
 ## When to use this build
 
-Use this when you want the static workbench served by the Tauri sidecar layout with the [Cocoon][Cocoon] 🦋 extension host.
+Use this when you want the static workbench served by the Tauri sidecar layout with the [`Cocoon`][Cocoon] 🦋 extension host.
 
 This profile selects the **Sidecar** preset and resolves to the `Mountain` shell with the **RustOnly** icon (`rustonly`). Its shell default flavor list is `RustOnly`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Static` [`Rest`][Rest] ⛱️ product.
 

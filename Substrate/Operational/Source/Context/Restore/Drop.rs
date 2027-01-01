@@ -2,15 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `impl Drop for Restore::ContextRestore` MUST restore the previous context and draw
-//!   counter.
+//! - `impl Drop for Restore::ContextRestore` MUST restore the previous context
+//!   and draw counter.
 //!
 //! ## Limits
 //!
 //! - Writes the thread-local state only.
 
 impl Drop for super::ContextRestore {
-
 	fn drop(&mut self) {
 		super::super::Local::Draws.with(|Cell| Cell.set(self.Draws));
 

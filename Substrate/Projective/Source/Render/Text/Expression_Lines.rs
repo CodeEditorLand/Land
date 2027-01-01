@@ -15,33 +15,33 @@
 
 /// The expression line breaker behind `When_Lines` and `Key_Lines`.
 pub(in crate::Render) fn Fn(
-	Text:&str,
+	Text: &str,
 
-	Break_Pipe:bool,
+	Break_Pipe: bool,
 ) -> Vec<(usize, String)> {
-
-	let mut Lines:Vec<(usize, String)> = Vec::new();
+	let mut Lines: Vec<(usize, String)> = Vec::new();
 
 	let mut Level = 0usize;
 
 	let mut Current = String::new();
 
-	let mut Quote:Option<char> = None;
+	let mut Quote: Option<char> = None;
 
 	let mut Escaped = false;
 
 	let mut Comment = false;
 
-	let Flush =
-		|Lines:&mut Vec<(usize, String)>, Level:usize, Current:&mut String| {
-			let Trim = Current.trim().to_string();
+	let Flush = |Lines: &mut Vec<(usize, String)>,
+	             Level: usize,
+	             Current: &mut String| {
+		let Trim = Current.trim().to_string();
 
-			if !Trim.is_empty() {
-				Lines.push((Level, Trim));
-			}
+		if !Trim.is_empty() {
+			Lines.push((Level, Trim));
+		}
 
-			Current.clear();
-		};
+		Current.clear();
+	};
 
 	let mut Chars = Text.chars().peekable();
 

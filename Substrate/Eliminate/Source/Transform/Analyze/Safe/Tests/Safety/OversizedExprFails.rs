@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert!(!Fn::Fn(&ParseExpr("a + b + c + d + e + f + g + h"), 5));
 }
 

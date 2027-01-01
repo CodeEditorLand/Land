@@ -16,8 +16,7 @@
 //!   `package.workspace` paths or inspect `Cargo.lock`.
 
 /// The nearest ancestor of `Start` whose `Cargo.toml` declares a workspace.
-pub fn Fn(Start:&Path) -> Option<PathBuf> {
-
+pub fn Fn(Start: &Path) -> Option<PathBuf> {
 	let mut Current = Some(Start);
 
 	while let Some(Dir) = Current {
@@ -53,6 +52,7 @@ pub fn Fn(Start:&Path) -> Option<PathBuf> {
 	None
 }
 
-use std::io::BufRead;
-
-use std::path::{Path, PathBuf};
+use std::{
+	io::BufRead,
+	path::{Path, PathBuf},
+};

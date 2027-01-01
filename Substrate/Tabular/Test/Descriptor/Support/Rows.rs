@@ -1,14 +1,12 @@
 //! # Tabular::Test::Descriptor::Support::Rows
 
-pub fn Fn(_:&Path) -> Result<Vec<serde_json::Value>, String> {
-
+pub fn Fn(_: &Path) -> Result<Vec<serde_json::Value>, String> {
 	Ok(vec![serde_json::json!({ "ID": "Error/E1", "Code": "E1" })])
 }
 
 use std::path::Path;
 
 use redb::TableHandle;
-
 use Tabular::Record::Descriptor::{
 	Key_Mode::DescriptorKey_Mode as Key_Mode,
 	RecordDescriptor as Descriptor,

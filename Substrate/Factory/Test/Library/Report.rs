@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Factory::Report::Manifest::ReportManifest` MUST render, parse and digest back to
-//!   the same manifest and refuse a malformed line.
+//! - `Factory::Report::Manifest::ReportManifest` MUST render, parse and digest
+//!   back to the same manifest and refuse a malformed line.
 //!
 //! ## Limits
 //!

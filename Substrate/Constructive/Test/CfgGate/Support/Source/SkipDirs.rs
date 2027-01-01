@@ -1,16 +1,11 @@
 //! # Constructive::Test::CfgGate::Support::SkipDirs: Directories never treated as product source.
 
-pub const Const:&[&str] = &[
+pub const Const: &[&str] = &[
 	"Target",
-
 	"Documentation",
-
 	"Dependency",
-
 	"node_modules",
-
 	".git",
-
 	"Generated",
 ];
 

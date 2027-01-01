@@ -4,14 +4,13 @@
 //!
 //! - `Fn` provides the `Member` fixture.
 
-pub fn Fn(Name:&str, Kind:&str, Signature:&str) -> Schema::Member {
-
+pub fn Fn(Name: &str, Kind: &str, Signature: &str) -> Schema::Member {
 	Schema::Member {
-		Kind:Kind.to_string(),
+		Kind: Kind.to_string(),
 
-		Name:Name.to_string(),
+		Name: Name.to_string(),
 
-		Signature:Signature.to_string(),
+		Signature: Signature.to_string(),
 	}
 }
 

@@ -2,14 +2,13 @@
 
 /// Render the Machine transitions projection.
 pub fn Fn(
-	Element:&str,
+	Element: &str,
 
-	Revision:&str,
+	Revision: &str,
 
-	Rows:&[crate::Lifecycle::Machine::Type],
+	Rows: &[crate::Lifecycle::Machine::Type],
 ) -> String {
-
-	let Table:Vec<Vec<String>> = Rows
+	let Table: Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
 			vec![
@@ -24,13 +23,9 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
-
 		"Machines",
-
 		Revision,
-
 		&["Machine", "From", "Event", "To", "Guard"],
-
 		&Table,
 	)
 }

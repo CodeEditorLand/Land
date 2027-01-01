@@ -2,12 +2,10 @@
 
 #[test]
 fn Fn() {
-
 	let _Guard = R!(Locked(Lock));
 
 	assert!(
 		Set_Endpoint("  http://127.0.0.1:4318/  ").is_ok(),
-
 		"a URL with padding and a trailing slash is accepted"
 	);
 

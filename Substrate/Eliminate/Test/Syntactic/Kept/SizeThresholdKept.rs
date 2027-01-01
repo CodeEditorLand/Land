@@ -2,16 +2,14 @@
 
 #[test]
 fn Fn() {
-
 	assert!(
 		Transform::Apply::Preserve::Fn(
 			"fn f() { let X = a + b + c + d + e + f + g + h + i + j; \
 			 use_x(X); }",
-		&Options::New::Of(5)
+			&Options::New::Of(5)
 		)
 		.expect("transform")
 		.is_none(),
-
 		"oversized initialiser should not be inlined"
 	);
 }

@@ -5,9 +5,8 @@
 //! - `Compile::Fn::Fn` MUST lex one Rust source string, find every `L!` call
 //!   and compile its token tree into a `Pipeline::Table::PipelineTable`
 //!   Container row.
-//! - `Table::From_Block::Fn` MUST build atom/shape rows, refuse duplicate
-//!   names and forbidden panic tokens; `Table::Reference::Fn` MUST render the
-//!   how-to.
+//! - `Table::From_Block::Fn` MUST build atom/shape rows, refuse duplicate names
+//!   and forbidden panic tokens; `Table::Reference::Fn` MUST render the how-to.
 //! - `Expand::Fn::Fn` MUST expand `Name(Arg, ...)` and `Expr |> Atom |> ...`
 //!   calls, applying atoms first and shapes second.
 //!

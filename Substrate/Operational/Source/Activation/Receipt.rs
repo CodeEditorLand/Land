@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` is the canonical `Carrier::Container<ReceiptKind>` row: its
-//!   typed fields `Invocation`, `Outcome` and `Evidence` live in `Body`, its
-//!   identity is `receipt/<text>` and its provenance lives in the
+//! - `Struct` is the canonical `Carrier::Container<ReceiptKind>` row: its typed
+//!   fields `Invocation`, `Outcome` and `Evidence` live in `Body`, its identity
+//!   is `receipt/<text>` and its provenance lives in the
 //!   `Operational::Activation` origin.
 //! - Its constructors and operations live in child modules.
 //!
@@ -33,20 +33,19 @@ pub mod Text;
 /// Typed body of one receipt Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Body {
-
 	/// The invocation that produced this receipt.
-	pub Invocation:super::Invocation::Struct,
+	pub Invocation: super::Invocation::Struct,
 
 	/// What happened.
-	pub Outcome:super::Outcome::ActivationOutcomeEnum,
+	pub Outcome: super::Outcome::ActivationOutcomeEnum,
 
 	/// A stable evidence/digest string.
-	pub Evidence:String,
+	pub Evidence: String,
 }
 
-/// Validates one receipt row body: valid attempt and named single-line evidence.
-pub fn Validate_Receipt(Body:&Body) -> Result<(), String> {
-
+/// Validates one receipt row body: valid attempt and named single-line
+/// evidence.
+pub fn Validate_Receipt(Body: &Body) -> Result<(), String> {
 	super::Invocation::Check::Fn(&Body.Invocation)?;
 
 	let Cue_Name = &Body.Invocation.Body.Activation.Body.Cue.Body.Name;
@@ -65,7 +64,12 @@ pub fn Validate_Receipt(Body:&Body) -> Result<(), String> {
 	Ok(())
 }
 
-::Carrier::Define_Container_Kind!(ReceiptKind, "Receipt", Body, Validate_Receipt);
+::Carrier::Define_Container_Kind!(
+	ReceiptKind,
+	"Receipt",
+	Body,
+	Validate_Receipt
+);
 
 /// Canonical receipt Container row alias.
 pub type Struct = ::Carrier::Container<ReceiptKind>;

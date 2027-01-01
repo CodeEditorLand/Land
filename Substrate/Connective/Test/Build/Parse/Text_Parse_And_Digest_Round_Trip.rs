@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut Original = Build::New();
 
 	Original.Watch("Source/Build.rs");
@@ -39,9 +38,11 @@ fn Fn() {
 
 	assert_eq!(
 		Parsed.Digest(),
-
 		Compositional::Graph::Fold::Digest_Of::Fn(&Text)
 	);
 }
 
-use Compositional::{Build::Build::BuildBuild as Build, Cfg::Cfg::CfgCfg as Cfg};
+use Compositional::{
+	Build::Build::BuildBuild as Build,
+	Cfg::Cfg::CfgCfg as Cfg,
+};

@@ -3,10 +3,10 @@
 //! ## Contract
 //!
 //! - One whole generated module is the canonical
-//!   `Carrier::Container<ModuleKind>` row; its typed fields live in `Body`
-//!   and hold the ordered verbatim and typed module sections.
-//! - `Section_Links` projects the canonical `Link<Contains>` relation from
-//!   the module row to every typed section row.
+//!   `Carrier::Container<ModuleKind>` row; its typed fields live in `Body` and
+//!   hold the ordered verbatim and typed module sections.
+//! - `Section_Links` projects the canonical `Link<Contains>` relation from the
+//!   module row to every typed section row.
 //!
 //! ## Limits
 //!
@@ -17,19 +17,21 @@ pub mod Section;
 /// Typed body of one generated module Container row.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Body {
-
 	/// The ordered module sections.
-	pub Sections:Vec<Section::ModuleSection>,
+	pub Sections: Vec<Section::ModuleSection>,
 }
 
 /// Validates one generated module row body.
-pub fn Validate_Module_Row(Body:&Body) -> Result<(), String> {
-
+pub fn Validate_Module_Row(Body: &Body) -> Result<(), String> {
 	for Each in &Body.Sections {
 		match Each {
-			Section::ModuleSection::Declaration(Declaration) => Declaration.Validate()?,
+			Section::ModuleSection::Declaration(Declaration) => {
+				Declaration.Validate()?
+			},
 
-			Section::ModuleSection::Type(Declaration) => Declaration.Validate()?,
+			Section::ModuleSection::Type(Declaration) => {
+				Declaration.Validate()?
+			},
 
 			Section::ModuleSection::Import(Import) => Import.Validate()?,
 
@@ -40,41 +42,53 @@ pub fn Validate_Module_Row(Body:&Body) -> Result<(), String> {
 	Ok(())
 }
 
-::Carrier::Define_Container_Kind!(ModuleKind, "TypeScriptModule", Body, Validate_Module_Row);
+::Carrier::Define_Container_Kind!(
+	ModuleKind,
+	"TypeScriptModule",
+	Body,
+	Validate_Module_Row
+);
 
 /// Canonical generated module Container row alias.
 pub type ModelModule = ::Carrier::Container<ModuleKind>;
 
 /// Builds one generated module row with a content-addressed identity.
-pub fn New(Body:Body) -> ModelModule {
-
-	let Digest = Hosted::Digest::Bytes::Fn(format!("{:?}", Body.Sections).as_bytes());
+pub fn New(Body: Body) -> ModelModule {
+	let Digest =
+		Hosted::Digest::Bytes::Fn(format!("{:?}", Body.Sections).as_bytes());
 
 	ModuleKind::Row_Of(format!("TypeScriptModule/{Digest}"), Body)
 }
 
 /// Canonical Contains links from one module row to each typed section row.
-pub fn Section_Links(Module:&ModelModule) -> Vec<::Carrier::Link<::Carrier::Contains>> {
-
+pub fn Section_Links(
+	Module: &ModelModule,
+) -> Vec<::Carrier::Link<::Carrier::Contains>> {
 	Module
 		.Body
 		.Sections
 		.iter()
-		.filter_map(|Each| match Each {
-			Section::ModuleSection::Declaration(Declaration) => Some(Declaration.NoticeID.clone()),
+		.filter_map(|Each| {
+			match Each {
+				Section::ModuleSection::Declaration(Declaration) => {
+					Some(Declaration.NoticeID.clone())
+				},
 
-			Section::ModuleSection::Type(Declaration) => Some(Declaration.NoticeID.clone()),
+				Section::ModuleSection::Type(Declaration) => {
+					Some(Declaration.NoticeID.clone())
+				},
 
-			Section::ModuleSection::Import(Import) => Some(Import.NoticeID.clone()),
+				Section::ModuleSection::Import(Import) => {
+					Some(Import.NoticeID.clone())
+				},
 
-			Section::ModuleSection::Text(_) => None,
+				Section::ModuleSection::Text(_) => None,
+			}
 		})
 		.map(|Each| {
 			::Carrier::Link::New(
 				Module.NoticeID.clone(),
-
 				Each,
-
 				String::from("section"),
 			)
 		})

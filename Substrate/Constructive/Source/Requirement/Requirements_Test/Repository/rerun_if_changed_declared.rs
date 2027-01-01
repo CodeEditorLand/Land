@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
 	let Build = B!(std::fs::read_to_string(Root.join(
@@ -15,9 +14,7 @@ fn Fn() {
 	// absent store is never watched as a missing path, and the directive is
 	// not spelled as a raw `cargo:` line in the file.
 	assert!(
-		Build.contains("Knowledge.redb")
-			&& Build.contains("Watch_Existing("),
-
+		Build.contains("Knowledge.redb") && Build.contains("Watch_Existing("),
 		"Rest/Build.rs must watch Knowledge.redb through \
 		 Directives.Watch_Existing (existing paths only; a missing path reruns \
 		 every build)"

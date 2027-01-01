@@ -2,38 +2,34 @@
 
 #[test]
 fn Fn() {
-
 	let Store = crate::Support::Shared::Scratch::Fn("derived-replace");
 
-	let Make = |Kind:Kind::DerivedKindEnum, Key:&str| {
+	let Make = |Kind: Kind::DerivedKindEnum, Key: &str| {
 		Row::DerivedRowType {
 			Kind,
 
-			Key:Key.to_string(),
+			Key: Key.to_string(),
 
-			Values:vec![Column::DerivedColumn {
-				Name:String::from("Kind"),
+			Values: vec![Column::DerivedColumn {
+				Name: String::from("Kind"),
 
-				Value:Value::DerivedValueEnum::Text(String::from("Test")),
+				Value: Value::DerivedValueEnum::Text(String::from("Test")),
 			}],
 
-			Provenance:String::from("Test.Derived"),
+			Provenance: String::from("Test.Derived"),
 
-			Source_Digest:String::new(),
+			Source_Digest: String::new(),
 		}
 	};
 
 	let First = vec![
 		Make(Kind::DerivedKindEnum::DecisionPolicy, "one"),
-
 		Make(Kind::DerivedKindEnum::DecisionPolicy, "two"),
-
 		Make(Kind::DerivedKindEnum::CrossLanguage, "dto"),
 	];
 
 	assert_eq!(
 		LibraryStore::Derived::Publish::Fn(&Store, &First).expect("publishes"),
-
 		3
 	);
 
@@ -43,27 +39,28 @@ fn Fn() {
 	assert_eq!(
 		LibraryStore::Derived::Replace::Fn(
 			&Store,
-
 			Kind::DerivedKindEnum::DecisionPolicy,
-
 			&Second
 		)
 		.expect("replaces"),
-
 		1
 	);
 
-	let Read =
-		LibraryStore::Derived::Read::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy)
-			.expect("reads");
+	let Read = LibraryStore::Derived::Read::Fn(
+		&Store,
+		Kind::DerivedKindEnum::DecisionPolicy,
+	)
+	.expect("reads");
 
 	assert_eq!(Read.len(), 1);
 
 	assert_eq!(Read[0].Key, "three");
 
-	let Cross =
-		LibraryStore::Derived::Read::Fn(&Store, Kind::DerivedKindEnum::CrossLanguage)
-			.expect("reads cross-language");
+	let Cross = LibraryStore::Derived::Read::Fn(
+		&Store,
+		Kind::DerivedKindEnum::CrossLanguage,
+	)
+	.expect("reads cross-language");
 
 	assert_eq!(Cross.len(), 1);
 
@@ -71,26 +68,25 @@ fn Fn() {
 	assert_eq!(
 		LibraryStore::Derived::Replace::Fn(
 			&Store,
-
 			Kind::DerivedKindEnum::DecisionPolicy,
-
 			&[]
 		)
 		.expect("clears"),
-
 		0
 	);
 
 	assert!(
-		LibraryStore::Derived::Read::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy)
-			.expect("reads empty")
-			.is_empty()
+		LibraryStore::Derived::Read::Fn(
+			&Store,
+			Kind::DerivedKindEnum::DecisionPolicy
+		)
+		.expect("reads empty")
+		.is_empty()
 	);
 
 	// Duplicate keys in one publish are refused.
 	let Duplicate = vec![
 		Make(Kind::DerivedKindEnum::DecisionPolicy, "same"),
-
 		Make(Kind::DerivedKindEnum::DecisionPolicy, "same"),
 	];
 
@@ -100,9 +96,7 @@ fn Fn() {
 	assert!(
 		LibraryStore::Derived::Replace::Fn(
 			&Store,
-
 			Kind::DerivedKindEnum::StateAuthority,
-
 			&[Make(Kind::DerivedKindEnum::DecisionPolicy, "wrong")]
 		)
 		.is_err()
@@ -110,16 +104,17 @@ fn Fn() {
 
 	// The refused calls did not change the stored cross-language row.
 	assert_eq!(
-		LibraryStore::Derived::Read::Fn(&Store, Kind::DerivedKindEnum::CrossLanguage)
-			.expect("reads cross-language")
-			.len(),
-
+		LibraryStore::Derived::Read::Fn(
+			&Store,
+			Kind::DerivedKindEnum::CrossLanguage
+		)
+		.expect("reads cross-language")
+		.len(),
 		1
 	);
 
 	assert_eq!(
 		LibraryStore::Derived::Publish::Fn(&Store, &[]).expect("empty publish"),
-
 		0
 	);
 

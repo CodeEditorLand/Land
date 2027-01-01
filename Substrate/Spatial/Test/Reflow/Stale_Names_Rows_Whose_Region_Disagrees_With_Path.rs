@@ -2,14 +2,14 @@
 
 #[test]
 fn Fn() {
-
 	let Dirty = Record::New("dirty", &format!("{Root_Key}>{Child_Key}"), "");
 
 	let Wrong = Record::New("wrong", Root_Key, Child_Key);
 
 	let Clean = Apply(&Dirty);
 
-	let IDs:Vec<String> = Stale(&[Clean.clone(), Dirty.clone(), Wrong.clone()]);
+	let IDs: Vec<String> =
+		Stale(&[Clean.clone(), Dirty.clone(), Wrong.clone()]);
 
 	assert_eq!(IDs, vec![String::from("dirty"), String::from("wrong")]);
 
@@ -19,7 +19,6 @@ fn Fn() {
 
 	assert_eq!(
 		Stale(&[Record::New("empty", "", "nonempty")]),
-
 		vec![String::from("empty")]
 	);
 }

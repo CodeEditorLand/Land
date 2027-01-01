@@ -2,35 +2,28 @@
 
 #[test]
 fn Fn() {
-
 	let Row = Codec::Row {
-		Key:String::from("Row/1"),
+		Key: String::from("Row/1"),
 
-		Slots:vec![
+		Slots: vec![
 			Slot("Text", Codec::Value::Enum::Text(String::from("hello"))),
-
 			Slot("Flag", Codec::Value::Enum::Flag(true)),
-
 			Slot("Unsigned", Codec::Value::Enum::Unsigned(42)),
-
 			Slot("Signed", Codec::Value::Enum::Signed(-7)),
-
 			Slot(
 				"List",
-
-				Codec::Value::Enum::TextList(vec![String::from("a"), String::from("b")]),
+				Codec::Value::Enum::TextList(vec![
+					String::from("a"),
+					String::from("b"),
+				]),
 			),
-
 			Slot(
 				"Nested",
-
 				Codec::Value::Enum::Struct(vec![Slot(
 					"Inner",
-
 					Codec::Value::Enum::Text(String::from("value")),
 				)]),
 			),
-
 			Slot("Absent", Codec::Value::Enum::Null),
 		],
 	};
@@ -86,16 +79,21 @@ fn Fn() {
 	assert_eq!(Codec::To_Value(&Projected), External);
 
 	let Other = Codec::Row {
-		Key:String::from("Row/0"),
+		Key: String::from("Row/0"),
 
-		Slots:vec![Slot("Name", Codec::Value::Enum::Text(String::from("Zero")))],
+		Slots: vec![Slot(
+			"Name",
+			Codec::Value::Enum::Text(String::from("Zero")),
+		)],
 	};
 
-	let First = Digest::Typed(&[Row.clone(), Other.clone()], |Each| Each.Key.clone())
-		.expect("digest first");
+	let First =
+		Digest::Typed(&[Row.clone(), Other.clone()], |Each| Each.Key.clone())
+			.expect("digest first");
 
-	let Second = Digest::Typed(&[Other.clone(), Row.clone()], |Each| Each.Key.clone())
-		.expect("digest second");
+	let Second =
+		Digest::Typed(&[Other.clone(), Row.clone()], |Each| Each.Key.clone())
+			.expect("digest second");
 
 	assert_eq!(First, Second, "typed digest is order independent");
 
@@ -109,15 +107,8 @@ fn Fn() {
 	assert_ne!(First, Third, "typed digest changes with a typed slot value");
 }
 
-fn Slot(Name:&str, Value:Codec::Value::Enum) -> Codec::Slot {
-
-	Codec::Slot {
-		Name:Name.to_string(),
-
-		Value,
-	}
+fn Slot(Name: &str, Value: Codec::Value::Enum) -> Codec::Slot {
+	Codec::Slot { Name: Name.to_string(), Value }
 }
 
-use Tabular::Record::Codec;
-
-use Tabular::Storage::Row::Digest;
+use Tabular::{Record::Codec, Storage::Row::Digest};

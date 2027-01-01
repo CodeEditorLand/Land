@@ -2,17 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `ContainerMeasurement` rows `{ ID, Subject, Dimension, Unit, Count, Weight,
-//!   Ratio, Score, Provenance, SourceDigest }` MUST record one measurement of a
-//!   Container through the canonical `Carrier` measurement value types: closed
-//!   `ContainerDimension`, single unit `ContainerUnit` (1 C), `ContainerCount`,
-//!   `ContainerWeight`, `ContainerRatio` and `ContainerScore`.
+//! - `ContainerMeasurement` rows `{ ID, Subject, Dimension, Unit, Count,
+//!   Weight, Ratio, Score, Provenance, SourceDigest }` MUST record one
+//!   measurement of a Container through the canonical `Carrier` measurement
+//!   value types: closed `ContainerDimension`, single unit `ContainerUnit` (1
+//!   C), `ContainerCount`, `ContainerWeight`, `ContainerRatio` and
+//!   `ContainerScore`.
 //! - `ID`, `Subject` and `Provenance` MUST be non-empty; the ratio and score
 //!   MUST pass their canonical validators; `SourceDigest` MUST be empty or 64
 //!   hex characters.
 //! - Rows MUST be declared through `Family!` (`Projection:
-//!   "container_measurements"`); a row not matching the declared fields MUST
-//!   be refused at write.
+//!   "container_measurements"`); a row not matching the declared fields MUST be
+//!   refused at write.
 //!
 //! ## Limits
 //!
@@ -108,8 +109,10 @@ Family! {
 }
 
 /// Every measurement row of one Container subject, in key order.
-pub fn For_Subject(Store:&std::path::Path, Subject:&str) -> Result<Vec<Type>, String> {
-
+pub fn For_Subject(
+	Store: &std::path::Path,
+	Subject: &str,
+) -> Result<Vec<Type>, String> {
 	Ok(Read(Store)?
 		.into_iter()
 		.filter(|Each| Each.Subject == Subject)

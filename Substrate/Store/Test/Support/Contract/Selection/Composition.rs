@@ -6,21 +6,20 @@
 
 /// One composition fixture row.
 pub fn Fn(
-	ID:&str,
+	ID: &str,
 
-	Capabilities:&[&str],
+	Capabilities: &[&str],
 
-	Roots:&[&str],
+	Roots: &[&str],
 ) -> LibraryStore::Contract::Composition::Type {
-
 	LibraryStore::Contract::Composition::Type {
-		Capabilities:Capabilities
+		Capabilities: Capabilities
 			.iter()
 			.map(|Each| String::from(*Each))
 			.collect(),
 
-		ID:String::from(ID),
+		ID: String::from(ID),
 
-		Roots:Roots.iter().map(|Each| String::from(*Each)).collect(),
+		Roots: Roots.iter().map(|Each| String::from(*Each)).collect(),
 	}
 }

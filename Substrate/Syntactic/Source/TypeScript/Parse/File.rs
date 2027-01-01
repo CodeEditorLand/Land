@@ -5,25 +5,20 @@
 /// An unknown extension keeps the historical Rest/Maintain fallback:
 /// unambiguous JavaScript.
 pub fn Fn<'a>(
-	Allocator:&'a Allocator,
+	Allocator: &'a Allocator,
 
-	Text:&'a str,
+	Text: &'a str,
 
-	FilePath:&str,
+	FilePath: &str,
 ) -> ParserReturn<'a> {
-
 	crate::TypeScript::Parse::Fn::Fn(
 		Allocator,
-
 		Text,
-
 		crate::TypeScript::SourceType::Fn::Fn(std::path::Path::new(FilePath))
 			.unwrap_or_else(OxcSourceType::unambiguous),
 	)
 }
 
 use oxc_allocator::Allocator;
-
 use oxc_parser::{Parser, ParserReturn};
-
 use oxc_span::SourceType as OxcSourceType;

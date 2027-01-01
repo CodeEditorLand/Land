@@ -2,12 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&super::Inventory::IdentityInventory) -> super::Error::Result::ErrorResultType<Struct>`:
-//!   opens the inventory's repository, reads every semantic package file from
-//!   the `HEAD` tree, overlays the working-tree status entries that strip to
-//!   the package and fall inside the inventory's semantic entries, hashing
-//!   each file's content, and records the `HEAD` reference and commit as
-//!   provenance.
+//! - `Fn(&super::Inventory::IdentityInventory) ->
+//!   super::Error::Result::ErrorResultType<Struct>`: opens the inventory's
+//!   repository, reads every semantic package file from the `HEAD` tree,
+//!   overlays the working-tree status entries that strip to the package and
+//!   fall inside the inventory's semantic entries, hashing each file's content,
+//!   and records the `HEAD` reference and commit as provenance.
 //! - `MUST` keep the package-scoped semantic `Tree` independent of the commit
 //!   hash and reference name: an unrelated-package commit changes only the
 //!   provenance fields and leaves the revision identity stable.
@@ -28,15 +28,14 @@
 ///
 /// # Errors
 ///
-/// Returns `Error::IdentityErrorEnum::Refused` when the inventory names no repository, the
-/// repository has no work tree, or the package is outside it;
-/// `Error::IdentityErrorEnum::Git` when the repository cannot be opened, its status read or
-/// a `HEAD` tree entry read; and `Error::IdentityErrorEnum::IO` when a changed file cannot
-/// be read for a reason other than `NotFound`.
+/// Returns `Error::IdentityErrorEnum::Refused` when the inventory names no
+/// repository, the repository has no work tree, or the package is outside it;
+/// `Error::IdentityErrorEnum::Git` when the repository cannot be opened, its
+/// status read or a `HEAD` tree entry read; and `Error::IdentityErrorEnum::IO`
+/// when a changed file cannot be read for a reason other than `NotFound`.
 pub fn Fn(
-	Inventory:&super::super::Inventory::IdentityInventory,
+	Inventory: &super::super::Inventory::IdentityInventory,
 ) -> super::super::Error::Result::ErrorResultType<IdentitySnapshotRow> {
-
 	let Package = PathBuf::from(&Inventory.Package);
 
 	let Handle = match Inventory.Repository.is_empty() {
@@ -50,7 +49,6 @@ pub fn Fn(
 			Repository::open(&Inventory.Repository).map_err(|Each| {
 				super::super::Error::IdentityErrorEnum::Git(format!(
 					"{} is not a repository the inventory can open: {Each}",
-
 					Inventory.Repository
 				))
 			})?
@@ -67,15 +65,16 @@ pub fn Fn(
 		},
 	};
 
-	let Prefix:PathBuf = match Package.strip_prefix(&Workdir) {
+	let Prefix: PathBuf = match Package.strip_prefix(&Workdir) {
 		Ok(Each) => Each.to_path_buf(),
 
 		Err(_) => {
-			return Err(super::super::Error::IdentityErrorEnum::Refused(format!(
-				"{} is outside the repository's working tree",
-
-				Package.display()
-			)));
+			return Err(super::super::Error::IdentityErrorEnum::Refused(
+				format!(
+					"{} is outside the repository's working tree",
+					Package.display()
+				),
+			));
 		},
 	};
 
@@ -87,7 +86,6 @@ pub fn Fn(
 					.flatten()
 					.unwrap_or("HEAD")
 					.to_string(),
-
 				M!(Each.target().map(|Each| Each.to_string()) |> Default),
 			)
 		},
@@ -98,7 +96,8 @@ pub fn Fn(
 	// Package-scoped semantic tree: every semantic package file at `HEAD`,
 	// keyed by package-relative path and hashed by content. The commit hash and
 	// reference name are provenance only and never enter the tree.
-	let mut Base:BBTreeMap<String, super::super::Digest::IdentityDigest> = BBTreeMap::new();
+	let mut Base: BBTreeMap<String, super::super::Digest::IdentityDigest> =
+		BBTreeMap::new();
 
 	match Handle.head() {
 		Ok(Head) => {
@@ -116,16 +115,12 @@ pub fn Fn(
 
 			let Parts = Prefix_Parts(&Prefix)?;
 
-			Collect_Head(
-				&Handle, &Root, &Parts, "", Inventory, &mut Base,
-			)?;
+			Collect_Head(&Handle, &Root, &Parts, "", Inventory, &mut Base)?;
 		},
 
 		Err(Each)
-
 			if matches!(
 				Each.code(),
-
 				git2::ErrorCode::UnbornBranch | git2::ErrorCode::NotFound
 			) => {},
 
@@ -150,14 +145,13 @@ pub fn Fn(
 		))
 	})?;
 
-	let mut Changed:Vec<super::Entry::SnapshotEntryRow> = Vec::new();
+	let mut Changed: Vec<super::Entry::SnapshotEntryRow> = Vec::new();
 
 	for Each in Statuses.iter() {
 		let Relative = match Each
 			.path()
 			.ok()
 			.and_then(|At| super::Status::Fn(&Prefix, At))
-
 		{
 			Some(Each) => Each,
 
@@ -186,17 +180,15 @@ pub fn Fn(
 			},
 		}
 
-		Changed.push(super::Entry::SnapshotEntryRow { Digest, Path:Text });
+		Changed.push(super::Entry::SnapshotEntryRow { Digest, Path: Text });
 	}
 
 	Changed.sort_by(|Left, Right| Left.Path.cmp(&Right.Path));
 
-	let Entries:Vec<super::Entry::SnapshotEntryRow> = Base
+	let Entries: Vec<super::Entry::SnapshotEntryRow> = Base
 		.into_iter()
-		.map(|(Path, Digest)| super::Entry::SnapshotEntryRow {
-			Digest:Some(Digest),
-
-			Path,
+		.map(|(Path, Digest)| {
+			super::Entry::SnapshotEntryRow { Digest: Some(Digest), Path }
 		})
 		.collect();
 
@@ -207,16 +199,15 @@ pub fn Fn(
 
 		Reference,
 
-		Tree:super::Tree::SnapshotTree { Entries },
+		Tree: super::Tree::SnapshotTree { Entries },
 	})
 }
 
 /// The package prefix as normal path components.
 fn Prefix_Parts(
-	Prefix:&Path,
+	Prefix: &Path,
 ) -> super::super::Error::Result::ErrorResultType<Vec<String>> {
-
-	let mut Parts:Vec<String> = Vec::new();
+	let mut Parts: Vec<String> = Vec::new();
 
 	for Part in Prefix.components() {
 		match Part {
@@ -225,9 +216,11 @@ fn Prefix_Parts(
 					Some(Name) => Parts.push(Name.to_string()),
 
 					None => {
-						return Err(super::super::Error::IdentityErrorEnum::Refused(
-							"the package path is not UTF-8".to_string(),
-						));
+						return Err(
+							super::super::Error::IdentityErrorEnum::Refused(
+								"the package path is not UTF-8".to_string(),
+							),
+						);
 					},
 				}
 			},
@@ -241,19 +234,18 @@ fn Prefix_Parts(
 
 /// Collect every semantic package blob below one `HEAD` tree into `Out`.
 fn Collect_Head(
-	Repository:&Repository,
+	Repository: &Repository,
 
-	Tree:&git2::Tree<'_>,
+	Tree: &git2::Tree<'_>,
 
-	Parts:&[String],
+	Parts: &[String],
 
-	Relative:&str,
+	Relative: &str,
 
-	Inventory:&super::super::Inventory::IdentityInventory,
+	Inventory: &super::super::Inventory::IdentityInventory,
 
-	Out:&mut BBTreeMap<String, super::super::Digest::IdentityDigest>,
+	Out: &mut BBTreeMap<String, super::super::Digest::IdentityDigest>,
 ) -> super::super::Error::Result::ErrorResultType<()> {
-
 	if let Some((First, Rest)) = Parts.split_first() {
 		let Some(Entry) = Tree.get_name(First) else {
 			return Ok(());
@@ -288,18 +280,17 @@ fn Collect_Head(
 		match Entry.kind() {
 			Some(git2::ObjectType::Tree) => {
 				if Relative.is_empty()
-
 					&& !In_Inventory(Inventory, Path::new(&At))
-
 				{
 					continue;
 				}
 
-				let Found = Repository.find_tree(Entry.id()).map_err(|Each| {
-					super::super::Error::IdentityErrorEnum::Git(format!(
-						"HEAD tree `{At}`: {Each}"
-					))
-				})?;
+				let Found =
+					Repository.find_tree(Entry.id()).map_err(|Each| {
+						super::super::Error::IdentityErrorEnum::Git(format!(
+							"HEAD tree `{At}`: {Each}"
+						))
+					})?;
 
 				Collect_Head(Repository, &Found, &[], &At, Inventory, Out)?;
 			},
@@ -309,13 +300,17 @@ fn Collect_Head(
 					continue;
 				}
 
-				let Blob = Repository.find_blob(Entry.id()).map_err(|Each| {
-					super::super::Error::IdentityErrorEnum::Git(format!(
-						"HEAD blob `{At}`: {Each}"
-					))
-				})?;
+				let Blob =
+					Repository.find_blob(Entry.id()).map_err(|Each| {
+						super::super::Error::IdentityErrorEnum::Git(format!(
+							"HEAD blob `{At}`: {Each}"
+						))
+					})?;
 
-				Out.insert(At, super::super::Digest::IdentityDigest::Fn(Blob.content()));
+				Out.insert(
+					At,
+					super::super::Digest::IdentityDigest::Fn(Blob.content()),
+				);
 			},
 
 			_ => {},
@@ -328,7 +323,6 @@ fn Collect_Head(
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::BBTreeMap;
-
 use git2::{Repository, Status, StatusOptions};
 
 use super::IdentitySnapshotRow;
@@ -337,11 +331,10 @@ use super::IdentitySnapshotRow;
 /// entries: the same set the build script watches. A change outside it
 /// (documentation, tests, generated/cache trees) does not move the revision.
 fn In_Inventory(
-	Inventory:&super::super::Inventory::IdentityInventory,
+	Inventory: &super::super::Inventory::IdentityInventory,
 
-	Relative:&Path,
+	Relative: &Path,
 ) -> bool {
-
 	let Text = Hosted::Path::Slash::Fn(&Relative.to_string_lossy());
 
 	if Inventory.Files.iter().any(|Each| Each == &Text) {

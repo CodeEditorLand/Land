@@ -10,8 +10,7 @@
 //! - One literal per variant.
 
 /// The variant's declared literal.
-pub fn Fn(State:&super::ActivationStateEnum) -> &'static str {
-
+pub fn Fn(State: &super::ActivationStateEnum) -> &'static str {
 	match State {
 		super::ActivationStateEnum::Idle => "idle",
 

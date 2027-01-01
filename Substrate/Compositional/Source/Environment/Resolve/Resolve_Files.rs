@@ -4,19 +4,18 @@
 /// use: root, production root, each domain overlay and its production sibling,
 /// then the accepted caller variables last. `On_File` is called for every file
 /// read so a build script can watch it.
-pub(in crate::Environment) fn Fn<F:Fn(&str) -> bool, G:FnMut(&Path)>(
-	LandRoot:&Path,
+pub(in crate::Environment) fn Fn<F: Fn(&str) -> bool, G: FnMut(&Path)>(
+	LandRoot: &Path,
 
-	Release:bool,
+	Release: bool,
 
-	Caller:F,
+	Caller: F,
 
-	On_File:&mut G,
+	On_File: &mut G,
 ) -> Result<(BBTreeMap<String, String>, BBTreeSet<String>), String> {
+	let mut Resolved: BBTreeMap<String, String> = BBTreeMap::new();
 
-	let mut Resolved:BBTreeMap<String, String> = BBTreeMap::new();
-
-	let mut Discovered:BBTreeSet<String> = BBTreeSet::new();
+	let mut Discovered: BBTreeSet<String> = BBTreeSet::new();
 
 	if let Some(At) = Root_File(LandRoot) {
 		On_File(&At);
@@ -60,7 +59,6 @@ pub(in crate::Environment) fn Fn<F:Fn(&str) -> bool, G:FnMut(&Path)>(
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use quote::quote;
 
 use crate::{

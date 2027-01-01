@@ -19,7 +19,8 @@
 //! - No sorting, deduplication or hashing; callers own order and identity.
 //! - Plural names are not a type: a group is `Group<T>`, not `<T>s`.
 //!
-//! Schema index: this file holds `Group::KernelGroup` and declares its children.
+//! Schema index: this file holds `Group::KernelGroup` and declares its
+//! children.
 
 pub mod At;
 
@@ -41,6 +42,5 @@ pub mod Push;
 
 /// A counted group of values in insertion order.
 pub struct KernelGroup<T> {
-
 	Item: Vec<T>,
 }

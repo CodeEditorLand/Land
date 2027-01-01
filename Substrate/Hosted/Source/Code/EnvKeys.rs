@@ -20,14 +20,13 @@
 //! - `process.env.X` keys stop at the first non-alphanumeric/underscore
 //!   character.
 //! - `Read` keeps one collector per open marker occurrence until its closing
-//!   quote/terminator, so memory is bounded by the longest open key rather
-//!   than the file.
+//!   quote/terminator, so memory is bounded by the longest open key rather than
+//!   the file.
 
 /// Collect the literal env keys one text reads in the named namespaces:
 /// `option_env!("X")`, `env!("X")`, `env::var("X")`, `process.env["X"]` and
 /// `process.env.X`.
-pub fn Fn(Text:&str, Prefixes:&[&str], Into:&mut BBTreeSet<String>) {
-
+pub fn Fn(Text: &str, Prefixes: &[&str], Into: &mut BBTreeSet<String>) {
 	for Marker in ["option_env!(\"", "env!(\"", "env::var(\"", "process.env[\""]
 	{
 		let mut Rest = Text;
@@ -52,7 +51,7 @@ pub fn Fn(Text:&str, Prefixes:&[&str], Into:&mut BBTreeSet<String>) {
 	while let Some(At) = Rest.find(Marker) {
 		Rest = &Rest[At + Marker.len()..];
 
-		let Key:String = Rest
+		let Key: String = Rest
 			.chars()
 			.take_while(|Each| Each.is_ascii_alphanumeric() || *Each == '_')
 			.collect();
@@ -71,37 +70,32 @@ pub fn Fn(Text:&str, Prefixes:&[&str], Into:&mut BBTreeSet<String>) {
 /// Returns the underlying I/O error when the file cannot be opened or read as
 /// UTF-8; `Into` is left unchanged in that case.
 pub fn Read(
-	Path:&Path,
+	Path: &Path,
 
-	Prefixes:&[&str],
+	Prefixes: &[&str],
 
-	Into:&mut BBTreeSet<String>,
+	Into: &mut BBTreeSet<String>,
 ) -> io::Result<()> {
-
 	let File = std::fs::File::open(Path)?;
 
 	let mut Reader = std::io::BufReader::new(File);
 
-	let Markers:Vec<(Vec<char>, bool)> = [
+	let Markers: Vec<(Vec<char>, bool)> = [
 		("option_env!(\"", true),
-
 		("env!(\"", true),
-
 		("env::var(\"", true),
-
 		("process.env[\"", true),
-
 		("process.env.", false),
 	]
 	.iter()
 	.map(|(Text, Quote)| (Text.chars().collect::<Vec<char>>(), *Quote))
 	.collect();
 
-	let mut Progress:Vec<usize> = vec![0; Markers.len()];
+	let mut Progress: Vec<usize> = vec![0; Markers.len()];
 
-	let mut Collectors:Vec<(bool, String)> = Vec::new();
+	let mut Collectors: Vec<(bool, String)> = Vec::new();
 
-	let mut Local:BBTreeSet<String> = BBTreeSet::new();
+	let mut Local: BBTreeSet<String> = BBTreeSet::new();
 
 	let mut Line = String::new();
 
@@ -126,7 +120,8 @@ pub fn Read(
 
 						false
 					}
-				} else if Character.is_ascii_alphanumeric() || Character == '_' {
+				} else if Character.is_ascii_alphanumeric() || Character == '_'
+				{
 					Key.push(Character);
 
 					false
@@ -159,7 +154,8 @@ pub fn Read(
 						Progress[Marker_Index] = Next;
 					}
 				} else {
-					Progress[Marker_Index] = if Character == Marker[0] { 1 } else { 0 };
+					Progress[Marker_Index] =
+						if Character == Marker[0] { 1 } else { 0 };
 				}
 			}
 		}

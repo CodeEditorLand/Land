@@ -7,23 +7,22 @@
 
 #[test]
 fn Fn() {
-
 	let mut Row = Transition::Type {
-		Derivation:String::from("test"),
+		Derivation: String::from("test"),
 
-		Digest:String::new(),
+		Digest: String::new(),
 
-		Event:String::from("Fail"),
+		Event: String::from("Fail"),
 
-		From:String::from("Native"),
+		From: String::from("Native"),
 
-		Guard:String::new(),
+		Guard: String::new(),
 
-		ID:String::from("Native-to-Emulated"),
+		ID: String::from("Native-to-Emulated"),
 
-		Surface:String::from("*"),
+		Surface: String::from("*"),
 
-		To:String::from("Emulated"),
+		To: String::from("Emulated"),
 	};
 
 	Row.Digest = Transition::Digest_For::Fn(&Row);
@@ -34,7 +33,6 @@ fn Fn() {
 		Transition::Next::Fn(&Rows, "api", "Native", "Fail")
 			.expect("wildcard surface matches")
 			.To,
-
 		"Emulated"
 	);
 

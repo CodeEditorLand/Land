@@ -11,17 +11,15 @@
 
 /// Compile the crate's local `L! { local ... }` blocks.
 pub(super) fn Fn(
-	Files:&[PathBuf],
+	Files: &[PathBuf],
 ) -> Result<BBTreeMap<PathBuf, Vec<Table>>, String> {
-
-	let mut Output:BBTreeMap<PathBuf, Vec<Table>> = BBTreeMap::new();
+	let mut Output: BBTreeMap<PathBuf, Vec<Table>> = BBTreeMap::new();
 
 	for File in Files {
 		let Path_Text = File.to_string_lossy();
 
 		if !(Path_Text.ends_with("Template.rs")
 			|| Path_Text.ends_with("Lexeme.rs"))
-
 		{
 			continue;
 		}
@@ -49,5 +47,4 @@ pub(super) fn Fn(
 use std::{fs, path::PathBuf};
 
 use bbtree::unsync::BBTreeMap;
-
 use Lexical::Pipeline::Table::PipelineTable as Table;

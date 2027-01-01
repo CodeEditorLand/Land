@@ -1,10 +1,10 @@
 //! # Hosted::Persistence::Record: typed versioned record envelope
 
 /// Envelope format marker written by this owner.
-pub const Format:&str = "land.persistence/1";
+pub const Format: &str = "land.persistence/1";
 
 /// Fallback record schema version for undeclared schema identifiers.
-pub const CurrentVersion:u32 = 1;
+pub const CurrentVersion: u32 = 1;
 
 /// One typed persisted record.
 ///
@@ -19,71 +19,68 @@ pub const CurrentVersion:u32 = 1;
 /// `Migration::Apply`.
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct Record {
-
 	/// Envelope format marker (`Format`).
 	#[serde(rename = "format")]
-	pub Format:String,
+	pub Format: String,
 
 	/// Domain schema identifier bound to the store.
 	#[serde(rename = "schema")]
-	pub Schema:String,
+	pub Schema: String,
 
 	/// Record schema version (the declared domain version after migration).
 	#[serde(rename = "version")]
-	pub Version:u32,
+	pub Version: u32,
 
 	/// Unix epoch milliseconds of the last successful write, or 0 when loaded
 	/// from a legacy record that carried no timestamp.
 	#[serde(rename = "updated")]
-	pub Updated:u64,
+	pub Updated: u64,
 
 	/// Deterministically ordered entry map.
 	#[serde(rename = "entries")]
-	pub Entries:BBTreeMap<String, Value>,
+	pub Entries: BBTreeMap<String, Value>,
 }
 
 /// Result of decoding one persisted payload.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Decoded {
-
 	/// Migrated current-version record.
-	pub Record:Record,
+	pub Record: Record,
 
 	/// Whether a legacy payload or older version was migrated during decode.
-	pub Migrated:bool,
+	pub Migrated: bool,
 }
 
 impl Record {
-
 	/// Creates an empty current-version record for `Schema`.
-	pub fn Empty(Schema:&str) -> Record {
+	pub fn Empty(Schema: &str) -> Record {
 		Record {
-			Format:Format.to_string(),
+			Format: Format.to_string(),
 
-			Schema:Schema.to_string(),
+			Schema: Schema.to_string(),
 
-			Version:Schema_Registry::Resolve(Schema).Version,
+			Version: Schema_Registry::Resolve(Schema).Version,
 
-			Updated:0,
+			Updated: 0,
 
-			Entries:BBTreeMap::new(),
+			Entries: BBTreeMap::new(),
 		}
 	}
 
 	/// Creates a current-version record with `Entries` and `Updated`.
 	pub fn New(
-		Schema:&str,
+		Schema: &str,
 
-		Entries:BBTreeMap<String, Value>,
+		Entries: BBTreeMap<String, Value>,
 
-		Updated:u64,
+		Updated: u64,
 	) -> Record {
 		Record {
-			Format:Format.to_string(),
+			Format: Format.to_string(),
 
-			Schema:Schema.to_string(),
+			Schema: Schema.to_string(),
 
-			Version:Schema_Registry::Resolve(Schema).Version,
+			Version: Schema_Registry::Resolve(Schema).Version,
 
 			Updated,
 
@@ -105,21 +102,20 @@ impl Record {
 	/// than the declared schema version and entries that violate the declared
 	/// domain validation.
 	pub fn Decode(
-		Path:&Path,
+		Path: &Path,
 
-		Text:&str,
+		Text: &str,
 
-		Schema:&str,
+		Schema: &str,
 	) -> Result<Decoded, Error> {
-		let Parsed:Value = serde_json::from_str(Text).map_err(|Cause| {
+		let Parsed: Value = serde_json::from_str(Text).map_err(|Cause| {
 			Error::Serialization {
-				Description:format!(
+				Description: format!(
 					"parse persisted record '{}': {Cause}",
-
 					Path.display()
 				),
 
-				Path:Path.to_path_buf(),
+				Path: Path.to_path_buf(),
 			}
 		})?;
 
@@ -136,44 +132,43 @@ impl Record {
 				unreachable!("envelope detection requires a JSON object")
 			};
 
-			let mut Record:Record = serde_json::from_value(Value::Object(
+			let mut Record: Record = serde_json::from_value(Value::Object(
 				Object,
 			))
 			.map_err(|Cause| {
 				Error::Serialization {
-					Description:format!(
+					Description: format!(
 						"decode persisted record '{}': {Cause}",
-
 						Path.display()
 					),
 
-					Path:Path.to_path_buf(),
+					Path: Path.to_path_buf(),
 				}
 			})?;
 
 			if Record.Format != Format {
 				return Err(Error::UnsupportedFormat {
-					Path:Path.to_path_buf(),
+					Path: Path.to_path_buf(),
 
-					Format:Record.Format,
+					Format: Record.Format,
 				});
 			}
 
 			if Record.Schema != Schema {
 				return Err(Error::SchemaMismatch {
-					Path:Path.to_path_buf(),
+					Path: Path.to_path_buf(),
 
-					Expected:Schema.to_string(),
+					Expected: Schema.to_string(),
 
-					Actual:Record.Schema,
+					Actual: Record.Schema,
 				});
 			}
 
 			if Record.Version > Domain.Version {
 				return Err(Error::UnsupportedVersion {
-					Path:Path.to_path_buf(),
+					Path: Path.to_path_buf(),
 
-					Version:Record.Version,
+					Version: Record.Version,
 				});
 			}
 
@@ -182,9 +177,9 @@ impl Record {
 			Codec::Validate(Domain, &Record.Entries).map_err(
 				|Description| {
 					Error::Validation {
-						Path:Path.to_path_buf(),
+						Path: Path.to_path_buf(),
 
-						Schema:Schema.to_string(),
+						Schema: Schema.to_string(),
 
 						Description,
 					}
@@ -197,39 +192,38 @@ impl Record {
 				Legacy::Map => {
 					let Value::Object(Object) = Parsed else {
 						return Err(Error::Serialization {
-							Description:format!(
+							Description: format!(
 								"persisted record '{}' must be a JSON object",
-
 								Path.display()
 							),
 
-							Path:Path.to_path_buf(),
+							Path: Path.to_path_buf(),
 						});
 					};
 
 					Record {
-						Format:Format.to_string(),
+						Format: Format.to_string(),
 
-						Schema:Schema.to_string(),
+						Schema: Schema.to_string(),
 
-						Version:0,
+						Version: 0,
 
-						Updated:0,
+						Updated: 0,
 
-						Entries:Object.into_iter().collect(),
+						Entries: Object.into_iter().collect(),
 					}
 				},
 
 				Legacy::Array { Entry_Key } => {
 					let Value::Array(Items) = Parsed else {
 						return Err(Error::Serialization {
-							Description:format!(
+							Description: format!(
 								"legacy persisted record '{}' must be a JSON \
 								 array",
 								Path.display()
 							),
 
-							Path:Path.to_path_buf(),
+							Path: Path.to_path_buf(),
 						});
 					};
 
@@ -238,13 +232,13 @@ impl Record {
 					Entries.insert(Entry_Key.to_string(), Value::Array(Items));
 
 					Record {
-						Format:Format.to_string(),
+						Format: Format.to_string(),
 
-						Schema:Schema.to_string(),
+						Schema: Schema.to_string(),
 
-						Version:0,
+						Version: 0,
 
-						Updated:0,
+						Updated: 0,
 
 						Entries,
 					}
@@ -256,16 +250,16 @@ impl Record {
 			Codec::Validate(Domain, &Record.Entries).map_err(
 				|Description| {
 					Error::Validation {
-						Path:Path.to_path_buf(),
+						Path: Path.to_path_buf(),
 
-						Schema:Schema.to_string(),
+						Schema: Schema.to_string(),
 
 						Description,
 					}
 				},
 			)?;
 
-			Ok(Decoded { Record, Migrated:true })
+			Ok(Decoded { Record, Migrated: true })
 		}
 	}
 }
@@ -273,7 +267,6 @@ impl Record {
 use std::path::Path;
 
 use bbtree::unsync::BBTreeMap;
-
 use serde_json::Value;
 
 use super::{Codec, Error::Error, Migration, Schema::Legacy, Schema_Registry};

@@ -14,16 +14,14 @@
 /// One keyed value.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Entry<K, V> {
-
 	/// The source key.
-	pub Key:K,
+	pub Key: K,
 
 	/// The value carried by the key.
-	pub Value:V,
+	pub Value: V,
 }
 
 impl<K, V> Entry<K, V> {
-
 	/// Builds one entry.
-	pub fn New(Key:K, Value:V) -> Self { Self { Key, Value } }
+	pub fn New(Key: K, Value: V) -> Self { Self { Key, Value } }
 }

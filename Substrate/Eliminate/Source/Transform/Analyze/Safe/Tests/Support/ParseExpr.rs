@@ -1,7 +1,6 @@
 //! # Eliminate::Transform::Analyze::Safe::Tests::Support::ParseExpr: Parse one expression from `Source`.
 
-pub fn Fn(Source:&str) -> Expr {
-
+pub fn Fn(Source: &str) -> Expr {
 	syn::parse_str(Source).expect("parse expression")
 }
 

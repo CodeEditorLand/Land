@@ -18,7 +18,6 @@
 /// How one operation settled.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Outcome<T, E> {
-
 	/// The operation produced its value.
 	Completed(T),
 
@@ -36,7 +35,6 @@ pub enum Outcome<T, E> {
 }
 
 impl<T, E> Outcome<T, E> {
-
 	/// Whether this outcome carries a produced result (`Completed`,
 	/// `Failed` or `Degraded`) rather than a control signal (`Cancelled`,
 	/// `TimedOut`).

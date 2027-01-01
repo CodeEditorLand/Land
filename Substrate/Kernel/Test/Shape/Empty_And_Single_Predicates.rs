@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	assert!(Shape::Empty.Is_Empty());
 
 	assert!(!Shape::Empty.Is_Single());

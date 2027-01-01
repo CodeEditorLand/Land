@@ -12,9 +12,7 @@
 //!   renders a certificate artifact.
 
 use bbtree::unsync::BBTreeMap;
-
 use Hosted::Derivation::{Cache, Machine};
-
 use LibraryStore::Build::Freeze::Platform::{
 	Derivation::{Input, PlatformFreeze},
 	Rows,
@@ -39,27 +37,22 @@ export const isFuture = _isWeb && _isWindows;
 export const platform = _platform;
 ";
 
-fn Env(Pairs:&[(&str, &str)]) -> BBTreeMap<String, String> {
-
+fn Env(Pairs: &[(&str, &str)]) -> BBTreeMap<String, String> {
 	Pairs
 		.iter()
 		.map(|(Key, Value)| ((*Key).to_string(), (*Value).to_string()))
 		.collect()
 }
 
-fn Flag<'a>(Flags:&'a [Values::Flag], Key:&str) -> Option<&'a Values::Flag> {
-
+fn Flag<'a>(Flags: &'a [Values::Flag], Key: &str) -> Option<&'a Values::Flag> {
 	Flags.iter().find(|Each| Each.Key == Key)
 }
 
 #[test]
 fn native_target_freezes_native_branch() {
-
 	let Target = Target::Fn(&Env(&[
 		("Product", "Desktop"),
-
 		("Variant", "Mountain"),
-
 		("PlatformOS", "windows"),
 	]));
 
@@ -92,7 +85,6 @@ fn native_target_freezes_native_branch() {
 
 	assert_eq!(
 		Flag(&Flags, "isWindows").expect("isWindows").Derivation,
-
 		"host/windows"
 	);
 
@@ -101,7 +93,6 @@ fn native_target_freezes_native_branch() {
 
 #[test]
 fn web_target_freezes_web_branch() {
-
 	let Target =
 		Target::Fn(&Env(&[("Variant", "Browser"), ("PlatformOS", "linux")]));
 
@@ -126,7 +117,6 @@ fn web_target_freezes_web_branch() {
 
 	assert!(
 		Flag(&Flags, "isChrome").is_none(),
-
 		"a web user-agent probe is not decidable without the browser"
 	);
 
@@ -135,14 +125,10 @@ fn web_target_freezes_web_branch() {
 
 #[test]
 fn worker_and_electron_targets_are_distinct() {
-
 	let Worker = Target::Fn(&Env(&[
 		("LandPreset", "Worker"),
-
 		("Variant", "Mountain"),
-
 		("Product", "Static"),
-
 		("PlatformOS", "linux"),
 	]));
 
@@ -155,7 +141,6 @@ fn worker_and_electron_targets_are_distinct() {
 
 	assert_eq!(
 		Flag(&Worker_Flags, "isWebWorker").expect("isWebWorker").Value,
-
 		true
 	);
 
@@ -173,13 +158,11 @@ fn worker_and_electron_targets_are_distinct() {
 
 	assert_eq!(
 		Flag(&Electron_Flags, "isElectron").expect("isElectron").Value,
-
 		true
 	);
 
 	assert_eq!(
 		Flag(&Electron_Flags, "isNative").expect("isNative").Value,
-
 		true
 	);
 
@@ -189,9 +172,7 @@ fn worker_and_electron_targets_are_distinct() {
 	// worker runtime; `Headless` is the Node server tree.
 	let Worker_Browser = Target::Fn(&Env(&[
 		("LandPreset", "WorkerBrowser"),
-
 		("Variant", "Bundled/Browser"),
-
 		("Product", "Static"),
 	]));
 
@@ -201,9 +182,7 @@ fn worker_and_electron_targets_are_distinct() {
 
 	let Headless = Target::Fn(&Env(&[
 		("LandPreset", "Headless"),
-
 		("Variant", "Node"),
-
 		("Product", "ExtensionHost"),
 	]));
 
@@ -214,7 +193,6 @@ fn worker_and_electron_targets_are_distinct() {
 
 #[test]
 fn node_product_takes_the_native_branch() {
-
 	let Node =
 		Target::Fn(&Env(&[("Product", "Server"), ("PlatformOS", "linux")]));
 
@@ -233,7 +211,6 @@ fn node_product_takes_the_native_branch() {
 
 #[test]
 fn missing_core_flag_is_refused() {
-
 	let Target = Target::Fn(&Env(&[("PlatformOS", "windows")]));
 
 	let Incomplete = "export const isWindows = _isWindows;
@@ -251,7 +228,6 @@ export const isWeb = _isWeb;
 
 #[test]
 fn missing_source_emits_eleven_host_flags() {
-
 	let Target = Target::Fn(&Env(&[("PlatformOS", "windows")]));
 
 	let Flags = Values::Fn(None, &Target, "V").expect("fallback");
@@ -267,7 +243,6 @@ fn missing_source_emits_eleven_host_flags() {
 
 #[test]
 fn rows_carry_digest_variant_and_kind() {
-
 	let Rows = Rows::Fn(None, "IWTNMMMMMM", &[]).expect("rows");
 
 	assert_eq!(Rows.len(), 11);
@@ -281,13 +256,11 @@ fn rows_carry_digest_variant_and_kind() {
 
 		assert_eq!(
 			Row.ID,
-
 			format!("IWTNMMMMMM/Platform/vs/base/common/platform/{}", Row.Key)
 		);
 
 		assert_eq!(
 			Row.Digest,
-
 			LibraryStore::Build::Freeze::Digest_For::Fn(Row)
 		);
 	}
@@ -295,21 +268,18 @@ fn rows_carry_digest_variant_and_kind() {
 
 #[test]
 fn domain_is_callable_through_shared_machine() {
-
 	let Root = TestSupport::Scratch::File::Fn(
 		"land-platform-freeze",
-
 		"absent-root",
-
 		"",
 	);
 
 	let Input = Input {
 		Root,
 
-		Variant:"V".to_string(),
+		Variant: "V".to_string(),
 
-		Env:Env(&[("PlatformOS", "windows")]),
+		Env: Env(&[("PlatformOS", "windows")]),
 	};
 
 	let Machine = Machine::New();
@@ -331,11 +301,11 @@ fn domain_is_callable_through_shared_machine() {
 	assert_eq!(Second.Key, First.Key);
 
 	let Other = Input {
-		Root:Input.Root.clone(),
+		Root: Input.Root.clone(),
 
-		Variant:Input.Variant.clone(),
+		Variant: Input.Variant.clone(),
 
-		Env:Env(&[("PlatformOS", "macos")]),
+		Env: Env(&[("PlatformOS", "macos")]),
 	};
 
 	let Different =
@@ -345,7 +315,6 @@ fn domain_is_callable_through_shared_machine() {
 
 	let Artifacts = <PlatformFreeze as Hosted::Derivation::Domain>::Artifacts(
 		&Input,
-
 		&First.Value,
 	);
 
@@ -355,9 +324,7 @@ fn domain_is_callable_through_shared_machine() {
 		Artifacts[0].Path.ends_with(
 			".config/land/generated/platform-freeze/Certificate.json"
 		),
-
 		"certificate path: {}",
-
 		Artifacts[0].Path.display()
 	);
 
@@ -400,7 +367,6 @@ fn domain_is_callable_through_shared_machine() {
 			.get("Counts")
 			.and_then(|Each| Each.get("Flags"))
 			.and_then(serde_json::Value::as_u64),
-
 		Some(11)
 	);
 
@@ -411,8 +377,8 @@ fn domain_is_callable_through_shared_machine() {
 
 #[test]
 fn large_platform_source_is_streamed_through_scan_text() {
-
-	let Root = TestSupport::Scratch::Dir::Fn("land-platform-freeze-large", "root");
+	let Root =
+		TestSupport::Scratch::Dir::Fn("land-platform-freeze-large", "root");
 
 	let At = Root.join(Rows::SourcePath);
 
@@ -422,20 +388,24 @@ fn large_platform_source_is_streamed_through_scan_text() {
 
 	let Padding = "x".repeat(200_000);
 
-	std::fs::write(&At, format!("// {Padding}\n{Sample}")).expect("write platform.ts");
+	std::fs::write(&At, format!("// {Padding}\n{Sample}"))
+		.expect("write platform.ts");
 
 	let Input = Input {
-		Root:Root.clone(),
+		Root: Root.clone(),
 
-		Variant:"V".to_string(),
+		Variant: "V".to_string(),
 
-		Env:Env(&[("PlatformOS", "windows")]),
+		Env: Env(&[("PlatformOS", "windows")]),
 	};
 
 	let Output =
 		PlatformFreeze::Compute(&Input).expect("compute large platform source");
 
-	assert_eq!(Flag(&Output.Flags, "isWindows").expect("isWindows").Value, true);
+	assert_eq!(
+		Flag(&Output.Flags, "isWindows").expect("isWindows").Value,
+		true
+	);
 
 	assert!(Output.Source.is_some());
 

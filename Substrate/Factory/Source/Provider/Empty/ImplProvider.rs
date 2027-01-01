@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `impl Provider::ProviderProvider for Empty::ProviderEmpty`: default `Resolve` (unknown) and
-//!   `Watch` (none).
+//! - `impl Provider::ProviderProvider for Empty::ProviderEmpty`: default
+//!   `Resolve` (unknown) and `Watch` (none).
 //!
 //! ## Limits
 //!

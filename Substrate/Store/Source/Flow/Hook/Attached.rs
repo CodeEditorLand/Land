@@ -2,14 +2,13 @@
 
 /// The hooks attached to one table and phase, ordered by `Order` then `ID`.
 pub fn Fn(
-	Store:&std::path::Path,
+	Store: &std::path::Path,
 
-	Table:&str,
+	Table: &str,
 
-	Phase:&str,
+	Phase: &str,
 ) -> Result<Vec<Type>, String> {
-
-	let mut Out:Vec<Type> = Read(Store)?
+	let mut Out: Vec<Type> = Read(Store)?
 		.into_iter()
 		.filter(|Each| Each.Table == Table && Each.Phase == Phase)
 		.collect();

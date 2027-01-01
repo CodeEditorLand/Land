@@ -2,8 +2,7 @@
 
 /// The settlement receipt as generated Rust: `DIGEST`, `COUNT`, `ALL` of
 /// `(File, Rows, Digest)` for every settled registry file.
-pub fn Fn(Files:&[(String, usize, String)]) -> Result<String, String> {
-
+pub fn Fn(Files: &[(String, usize, String)]) -> Result<String, String> {
 	let List = Files
 		.iter()
 		.map(|(File, Count, Digest)| format!("{File}|{Count}|{Digest}"))
@@ -14,7 +13,7 @@ pub fn Fn(Files:&[(String, usize, String)]) -> Result<String, String> {
 
 	let Count = Files.len();
 
-	let Pairs:Vec<TokenStream> = Files
+	let Pairs: Vec<TokenStream> = Files
 		.iter()
 		.map(|(File, Rows, Each_Digest)| {
 			quote! { (#File, #Rows, #Each_Digest) }
@@ -31,5 +30,4 @@ pub fn Fn(Files:&[(String, usize, String)]) -> Result<String, String> {
 }
 
 use proc_macro2::TokenStream;
-
 use quote::quote;

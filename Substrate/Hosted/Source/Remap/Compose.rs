@@ -15,26 +15,21 @@
 
 /// Two descriptors applied in order.
 pub struct Compose<A, B> {
+	First: A,
 
-	First:A,
-
-	Second:B,
+	Second: B,
 }
 
 impl<A, B> Compose<A, B> {
-
 	/// Builds `Second` after `First`.
-	pub fn New(First:A, Second:B) -> Self { Self { First, Second } }
+	pub fn New(First: A, Second: B) -> Self { Self { First, Second } }
 }
 
 impl<A, B> RemapDescriptor for Compose<A, B>
 where
 	A: RemapDescriptor,
-
 	B: RemapDescriptor<SourceKey = A::DestinationKey>,
-
 {
-
 	type SourceKey = A::SourceKey;
 
 	type DestinationKey = B::DestinationKey;
@@ -42,7 +37,7 @@ where
 	fn Project(
 		&self,
 
-		Source:&Self::SourceKey,
+		Source: &Self::SourceKey,
 	) -> Result<Self::DestinationKey, ProjectError> {
 		let Middle = self.First.Project(Source)?;
 
@@ -57,11 +52,8 @@ where
 impl<A, B> StructuralInjectivity for Compose<A, B>
 where
 	A: StructuralInjectivity,
-
 	B: StructuralInjectivity<SourceKey = A::DestinationKey>,
-
 {
-
 	fn Structural_Proof(&self) -> Result<StructuralProof, Refusal> {
 		let _First = self.First.Structural_Proof()?;
 

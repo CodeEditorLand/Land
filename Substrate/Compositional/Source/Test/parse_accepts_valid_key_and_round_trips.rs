@@ -2,12 +2,11 @@
 
 #[test]
 fn Fn() {
-
-	let Parsed = Node::Parse::Fn("material:surface").expect("a valid node parses");
+	let Parsed =
+		Node::Parse::Fn("material:surface").expect("a valid node parses");
 
 	assert_eq!(
 		Parsed,
-
 		Node::From_Kind::Fn("material", "surface").expect("material node")
 	);
 

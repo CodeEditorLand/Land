@@ -20,12 +20,11 @@ pub mod Shape;
 
 /// A borrowed lookup over one block's atoms and shapes.
 pub struct DeclareIndex<'a> {
-
 	/// Atoms grouped by name; a name may carry several arities.
-	pub Atom:BBTreeMap<&'a str, Vec<&'a Declaration>>,
+	pub Atom: BBTreeMap<&'a str, Vec<&'a Declaration>>,
 
 	/// Shapes by name.
-	pub Shape:BBTreeMap<&'a str, &'a Declaration>,
+	pub Shape: BBTreeMap<&'a str, &'a Declaration>,
 }
 
 use bbtree::unsync::BBTreeMap;

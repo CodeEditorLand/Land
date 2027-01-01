@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `HTMLAttribute`: one ordered element attribute with a name and an escaped or
-//!   trusted raw value.
+//! - `HTMLAttribute`: one ordered element attribute with a name and an escaped
+//!   or trusted raw value.
 //!
 //! ## Limits
 //!
@@ -12,10 +12,9 @@
 
 /// One ordered element attribute.
 pub struct HTMLAttribute {
-
 	/// Attribute name.
-	pub Name:String,
+	pub Name: String,
 
 	/// Attribute value, already escaped or trusted raw markup.
-	pub Value:String,
+	pub Value: String,
 }

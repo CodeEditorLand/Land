@@ -3,7 +3,6 @@
 /// Outcome of comparing one endpoint behaviour against its oracle.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Verdict {
-
 	/// The implementation matched the oracle.
 	Passed,
 
@@ -19,7 +18,6 @@ pub enum Verdict {
 }
 
 impl Verdict {
-
 	/// Whether the check passed.
 	pub const fn is_passed(&self) -> bool { matches!(self, Self::Passed) }
 
@@ -53,9 +51,7 @@ impl Verdict {
 			Self::Passed => None,
 
 			Self::Failed(detail)
-
 			| Self::Unsupported(detail)
-
 			| Self::Gap(detail) => Some(detail.as_str()),
 		}
 	}

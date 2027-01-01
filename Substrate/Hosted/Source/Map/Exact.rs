@@ -11,8 +11,7 @@
 //! - Borrows the rows; the iterator cannot outlive them.
 
 /// Rows whose `match` is `exact`.
-pub fn Fn<'a>(Rows:&'a [Value]) -> impl Iterator<Item = &'a Value> + 'a {
-
+pub fn Fn<'a>(Rows: &'a [Value]) -> impl Iterator<Item = &'a Value> + 'a {
 	Rows.iter().filter(|Row| super::Match::Fn(*Row) == "exact")
 }
 

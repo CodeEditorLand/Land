@@ -6,8 +6,7 @@
 /// that reads `X` into a struct literal whose earlier field already moved `X`
 /// would read the moved value. Arithmetic operands are skipped: `n + 1`
 /// reads a `Copy` operand or borrows, it does not move it.
-pub fn Fn(Initializer:&Expr, Use:&Stmt) -> bool {
-
+pub fn Fn(Initializer: &Expr, Use: &Stmt) -> bool {
 	let FreeVars = CollectFreeIdentifiers::Fn(Initializer);
 
 	for Name in &FreeVars {

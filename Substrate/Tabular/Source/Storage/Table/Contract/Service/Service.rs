@@ -7,7 +7,7 @@
 /// `Record::Service::Type::Key` reads the store key from it. If the mechanism
 /// changes, the key changes with it - which is why a key change is a schema
 /// major, never a reinterpretation of the values already stored.
-pub const Const:TableDefinition<'static, &'static str, &'static [u8]> =
+pub const Const: TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Service");
 
 use redb::TableDefinition;

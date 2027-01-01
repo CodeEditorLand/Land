@@ -11,7 +11,7 @@
 
 ## When to use this build
 
-Use this as the recommended Tauri development route on the Sidecar preset for day-to-day [Mountain][Mountain] ⛰️ work with the static workbench and [Cocoon][Cocoon] 🦋.
+Use this as the recommended Tauri development route on the Sidecar preset for day-to-day [Mountain][Mountain] ⛰️ work with the static workbench and [`Cocoon`][Cocoon] 🦋.
 
 This profile selects the **Sidecar** preset and resolves to the `Mountain` shell with the **RustOnly** icon (`rustonly`). Its shell default flavor list is `RustOnly`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Static` [`Rest`][Rest] ⛱️ product.
 

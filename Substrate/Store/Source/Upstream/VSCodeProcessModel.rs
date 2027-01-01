@@ -1,13 +1,15 @@
 //! # LibraryStore::Upstream::VSCodeProcessModel: upstream VS Code + Land process-model facts
 //!
 //! ## Contract
-//! - `VSCodeProcessModel` rows record one reflected process-model fact: its source
-//!   `Index`, `Role` (main/renderer/extension host/shared/utility/webview/external/
-//!   daemon), `Process` name, `Kind`, `Owner`, `Host`, `Entry` and `Source`.
+//! - `VSCodeProcessModel` rows record one reflected process-model fact: its
+//!   source `Index`, `Role` (main/renderer/extension
+//!   host/shared/utility/webview/external/ daemon), `Process` name, `Kind`,
+//!   `Owner`, `Host`, `Entry` and `Source`.
 //! - Rows are keyed `{Index:05}`; a row without Role or Process is refused.
 //!
 //! ## Limits
-//! - Reflected facts only; Rest extraction and Maintain Codegen emission own the rows.
+//! - Reflected facts only; Rest extraction and Maintain Codegen emission own
+//!   the rows.
 
 Family! {
 

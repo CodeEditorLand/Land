@@ -1,14 +1,13 @@
 //! # Spatial::Test::Reflow::Support::Record::ImplRow
 
 impl Row for super::SupportRecordRow {
-
 	fn ID(&self) -> &str { &self.ID }
 
 	fn Path(&self) -> &str { &self.Path }
 
 	fn Region(&self) -> &str { &self.Region }
 
-	fn Set_Region(&mut self, Region:String) { self.Region = Region; }
+	fn Set_Region(&mut self, Region: String) { self.Region = Region; }
 
 	fn Reseal(&mut self) { self.Seal = Seal_Of(&self.Region); }
 }

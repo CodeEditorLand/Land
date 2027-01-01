@@ -25,11 +25,9 @@ use super::ChildID;
 impl<T> super::Supervisor<T>
 where
 	T: 'static,
-
 {
-
 	/// Request cancellation of the addressed tracked child.
-	pub fn abort(&mut self, child:ChildID) -> bool {
+	pub fn abort(&mut self, child: ChildID) -> bool {
 		match self.handles.get(&child) {
 			Some(handle) => {
 				handle.abort();

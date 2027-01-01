@@ -5,33 +5,32 @@
 //! - `Fn` provides the `Override_Row` fixture.
 
 pub fn Fn(
-	ID:&str,
+	ID: &str,
 
-	Port:&str,
+	Port: &str,
 
-	Precedence:u32,
+	Precedence: u32,
 
-	Guard:&str,
+	Guard: &str,
 ) -> Host::Dispersion::Override::Type {
-
 	let mut Each = Host::Dispersion::Override::Type {
-		Contract:String::from("Host/Contract"),
+		Contract: String::from("Host/Contract"),
 
-		Derivation:String::from("test"),
+		Derivation: String::from("test"),
 
-		Digest:String::new(),
+		Digest: String::new(),
 
-		Guard:String::from(Guard),
+		Guard: String::from(Guard),
 
-		Host:String::from("Tauri"),
+		Host: String::from("Tauri"),
 
-		ID:String::from(ID),
+		ID: String::from(ID),
 
-		Port:String::from(Port),
+		Port: String::from(Port),
 
 		Precedence,
 
-		Provider:String::from("Tauri"),
+		Provider: String::from("Tauri"),
 	};
 
 	Each.Digest = Host::Dispersion::Override::Digest_For::Fn(&Each);

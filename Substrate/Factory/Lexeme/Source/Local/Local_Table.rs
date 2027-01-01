@@ -7,8 +7,7 @@
 //!   table, neutralises spans and caches it.
 
 /// Load and cache the local table for one macro name.
-pub(super) fn Fn(Name:&str) -> Result<Rc<Table>, String> {
-
+pub(super) fn Fn(Name: &str) -> Result<Rc<Table>, String> {
 	LOCAL.with(|Cell| {
 		if let Some(Table) = Cell.borrow().get(Name) {
 			return Ok(Rc::clone(Table));

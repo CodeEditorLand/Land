@@ -11,6 +11,6 @@
 //!   invalid one.
 
 /// Creates a call-site identifier.
-pub fn Fn(Name:&str) -> IdentToken { IdentToken::new(Name, Span::call_site()) }
+pub fn Fn(Name: &str) -> IdentToken { IdentToken::new(Name, Span::call_site()) }
 
 use proc_macro2::{Ident as IdentToken, Span};

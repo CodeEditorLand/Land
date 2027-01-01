@@ -19,11 +19,10 @@
 /// Result of one `Coalescer::Tick`.
 #[derive(Debug)]
 pub enum Tick_Outcome<Key, Value> {
-
 	/// Aged entries removed by this tick, ascending by key.
 	Ready {
 		/// The aged `(Key, Value)` pairs.
-		Entries:Vec<(Key, Value)>,
+		Entries: Vec<(Key, Value)>,
 	},
 
 	/// Matching generation, but no entry has reached its deadline.

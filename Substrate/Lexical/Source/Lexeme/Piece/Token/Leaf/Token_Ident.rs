@@ -1,10 +1,9 @@
 //! # Lexical::Lexeme::Piece::Token::Leaf::Token_Ident: Token_Ident
 
 impl super::TokenLeaf {
-
 	/// Build a leaf from a proc-macro identifier token.
-	pub fn Token_Ident(Text:String, Span:Span) -> Self {
-		Self { Joint:false, Kind:Kind::Ident, Span, Text }
+	pub fn Token_Ident(Text: String, Span: Span) -> Self {
+		Self { Joint: false, Kind: Kind::Ident, Span, Text }
 	}
 }
 

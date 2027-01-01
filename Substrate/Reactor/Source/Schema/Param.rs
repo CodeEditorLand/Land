@@ -16,16 +16,15 @@
 /// One declared parameter of a signature.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Param {
-
 	/// Parameter name verbatim.
-	pub name:String,
+	pub name: String,
 
 	/// Declared type text verbatim, trimmed.
-	pub ty:String,
+	pub ty: String,
 
 	/// Whether the parameter is marked optional with `?`.
-	pub optional:bool,
+	pub optional: bool,
 
 	/// Whether the parameter is variadic (`...name`).
-	pub rest:bool,
+	pub rest: bool,
 }

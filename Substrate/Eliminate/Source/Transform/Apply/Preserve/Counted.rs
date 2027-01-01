@@ -6,11 +6,10 @@
 ///
 /// Returns `Err` when a preserve pass cannot parse the working text.
 pub fn Fn(
-	Source:&str,
+	Source: &str,
 
-	Options:&Options::ContractOptionsRow,
+	Options: &Options::ContractOptionsRow,
 ) -> Result::ContractResultType<(Option<String>, usize)> {
-
 	let mut Working = Source.to_owned();
 
 	let mut Inlined = 0usize;

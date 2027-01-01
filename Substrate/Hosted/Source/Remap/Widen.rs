@@ -13,22 +13,18 @@
 
 /// Widens a descriptor by appending the source key as a residue.
 pub struct Widen<D> {
-
-	Inner:D,
+	Inner: D,
 }
 
 impl<D> Widen<D> {
-
 	/// Wraps one inner descriptor.
-	pub fn New(Inner:D) -> Self { Self { Inner } }
+	pub fn New(Inner: D) -> Self { Self { Inner } }
 }
 
 impl<D> RemapDescriptor for Widen<D>
 where
 	D: RemapDescriptor,
-
 {
-
 	type SourceKey = D::SourceKey;
 
 	type DestinationKey = (D::DestinationKey, D::SourceKey);
@@ -36,7 +32,7 @@ where
 	fn Project(
 		&self,
 
-		Source:&Self::SourceKey,
+		Source: &Self::SourceKey,
 	) -> Result<Self::DestinationKey, ProjectError> {
 		let Inner = self.Inner.Project(Source)?;
 
@@ -49,9 +45,7 @@ where
 impl<D> StructuralInjectivity for Widen<D>
 where
 	D: RemapDescriptor,
-
 {
-
 	fn Structural_Proof(&self) -> Result<StructuralProof, Refusal> {
 		Ok(StructuralProof::Residue)
 	}

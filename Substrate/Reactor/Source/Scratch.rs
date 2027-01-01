@@ -44,7 +44,6 @@ pub mod With_Capacity;
 /// A safe, reset-able bump allocation arena.
 #[derive(Debug)]
 pub struct Scratch {
-
 	/// The underlying bumpalo arena.
 	arena: bumpalo::Bump,
 
@@ -53,6 +52,5 @@ pub struct Scratch {
 }
 
 impl Default for Scratch {
-
 	fn default() -> Self { Self::new() }
 }

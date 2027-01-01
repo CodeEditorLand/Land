@@ -6,14 +6,11 @@
 
 #[test]
 fn Fn() {
-
 	let (Compositions, Capabilities) = Row();
 
 	let Error = LibraryStore::Contract::Selection::Derive::Fn(
 		&Wanted("", &["Window"], &[]),
-
 		&Compositions,
-
 		&Capabilities,
 	)
 	.expect_err("an empty host is refused");

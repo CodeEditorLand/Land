@@ -9,4 +9,4 @@
 //! - Delegates to `Hosted::Hex::Fn`.
 
 /// One byte slice as lowercase hex.
-pub fn Fn(Bytes:&[u8]) -> String { Hosted::Hex::Fn(Bytes) }
+pub fn Fn(Bytes: &[u8]) -> String { Hosted::Hex::Fn(Bytes) }

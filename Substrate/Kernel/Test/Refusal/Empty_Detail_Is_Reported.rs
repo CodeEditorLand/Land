@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let One = Refusal::New(Kind::Invalid, "");
 
 	assert!(One.Is_Empty());
@@ -14,4 +13,7 @@ fn Fn() {
 	assert_eq!(One.Text(), "invalid: ");
 }
 
-use Kernel::Refusal::{Kind::RefusalKindEnum as Kind, KernelRefusal as Refusal};
+use Kernel::Refusal::{
+	KernelRefusal as Refusal,
+	Kind::RefusalKindEnum as Kind,
+};

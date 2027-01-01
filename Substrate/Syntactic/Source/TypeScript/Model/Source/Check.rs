@@ -7,17 +7,15 @@
 ///
 /// Returns the symbol or schema collision reason.
 pub fn Fn(
-	Source:&super::ModelSourceRow,
+	Source: &super::ModelSourceRow,
 
-	Patch:&Patch,
+	Patch: &Patch,
 
-	Earlier:&[String],
+	Earlier: &[String],
 ) -> Result<(), String> {
-
 	if Earlier.iter().any(|Each| Each == &Patch.Body.Name) {
 		return Err(format!(
 			"duplicate generated declaration `{}`",
-
 			Patch.Body.Name
 		));
 	}
@@ -26,9 +24,7 @@ pub fn Fn(
 		if !Each.Body.Kind.Value() {
 			return Err(format!(
 				"symbol collision: `{}` is already a {}",
-
 				Patch.Body.Name,
-
 				Each.Body.Kind.Text()
 			));
 		}

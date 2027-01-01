@@ -14,7 +14,6 @@
 //! - No escapes (use `Match_Escaped`), character classes or brace alternation.
 
 /// Whether `Text` matches `Pattern`, where `*` is any run and `?` one char.
-pub fn Fn(Pattern:&str, Text:&str) -> bool {
-
+pub fn Fn(Pattern: &str, Text: &str) -> bool {
 	super::Cache::Fn(Pattern, false).Matches(Text)
 }

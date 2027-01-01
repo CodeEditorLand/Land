@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `GenerationEffect`: the closed generation effect set: `Write { Path, Bytes, Producer
-//!   }`, `Delete { Path }`, `Record { Receipt, Produced_By }` and `Watch { Path
-//!   }`.
+//! - `GenerationEffect`: the closed generation effect set: `Write { Path,
+//!   Bytes, Producer }`, `Delete { Path }`, `Record { Receipt, Produced_By }`
+//!   and `Watch { Path }`.
 //! - `Text() -> &'static str`: the canonical effect name for a receipt or log.
 //! - `Path() -> Option<&str>`: the path an effect touches, when it touches one.
 //! - `Apply::Fn`: the interpreter maps each effect to the caller's single write
@@ -32,38 +32,37 @@ pub mod Apply;
 /// One pure generation effect intent.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum GenerationEffect {
-
 	/// Write the bytes at the path with the producer's provenance.
 	Write {
 		/// The output path relative to the Land root.
-		Path:String,
+		Path: String,
 
 		/// The rendered bytes.
-		Bytes:Vec<u8>,
+		Bytes: Vec<u8>,
 
 		/// The provenance producer.
-		Producer:String,
+		Producer: String,
 	},
 
 	/// Delete the file at the path.
 	Delete {
 		/// The path relative to the Land root.
-		Path:String,
+		Path: String,
 	},
 
 	/// Record a receipt for a generation run.
 	Record {
 		/// The receipt identity.
-		Receipt:String,
+		Receipt: String,
 
 		/// The producer the receipt names.
-		Produced_By:String,
+		Produced_By: String,
 	},
 
 	/// Watch the path for drift.
 	Watch {
 		/// The path relative to the Land root.
-		Path:String,
+		Path: String,
 	},
 }
 

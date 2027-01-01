@@ -1,16 +1,15 @@
 //! # Composite::Material::Assembly::From_Materials: Assembly::From_Materials
 
 impl Assembly {
-
 	/// Build one assembly from its name, materials and required/provided keys.
 	pub fn From_Materials(
-		Name:&str,
+		Name: &str,
 
-		Materials:&[Material],
+		Materials: &[Material],
 
-		Requires:&[&str],
+		Requires: &[&str],
 
-		Provides:&[&str],
+		Provides: &[&str],
 	) -> Self {
 		let mut Out = Self::New(Name);
 
@@ -31,5 +30,4 @@ impl Assembly {
 }
 
 use super::MaterialAssembly as Assembly;
-
 use crate::Material::Material::Struct as Material;

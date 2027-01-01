@@ -122,7 +122,7 @@ has its own repository under the `CodeEditorLand` organisation.
 | [**Cache**][Cache] 📦       | Library              | Process-wide caching primitives (`AssetMemoryMap`, `PathCanon`).                                                                                                                                                                                                                                                                                                                                                                |
 | [**Vine**][Vine] 🌿         | Protocol Library     | gRPC protocol definitions for all inter-process communication. Defines `Element/Vine/Proto/Vine.proto` - the service contracts used between [`Mountain`][Mountain] ⛰️ (port 50051) and [`Cocoon`][Cocoon] 🦋 (port 50052), and between [`Mountain`][Mountain] and [`Air`][Air] 🪁 (port 50053). Loopback by default with a per-session token and optional TLS. Compiled stubs are consumed by every Element that speaks `gRPC`. |
 
-#### [Common][Common] 🧑🏻‍🏭: the trait foundation
+#### [`Common`][Common] 🧑🏻‍🏭: the trait foundation
 
 **`Element/Common/Configuration/Source/Workbench/FileSystem/Contract/Reader.rs`**
 
@@ -138,7 +138,7 @@ pub trait Trait: Environment::RuntimeEnvironment + Send + Sync {
 > [`Common`][Common] 🧑🏻‍🏭 declares the contract only; [`Mountain`][Mountain] ⛰️
 > supplies the `tokio`-backed implementation.
 
-#### [Echo][Echo] 📣: priority scheduling
+#### [`Echo`][Echo] 📣: priority scheduling
 
 **`Element/Echo/Configuration/Source/Task/Priority.rs`**
 
@@ -339,7 +339,7 @@ Per-subsystem tier variables (`TierTerminal`, `TierSCM`, `TierDebug`,
 individual channel prefixes.
 
 For example, `TierTasks=Node` is the default even when the global
-`TierIPC=Mountain`, because those handlers live in [Cocoon][Cocoon] 🦋's
+`TierIPC=Mountain`, because those handlers live in [`Cocoon`][Cocoon] 🦋's
 extension host. `TierAuth` defaults to `Mountain`: authentication is served
 natively by Mountain's `Authentication::ContractAuthentication` (`auth:*`), and
 Cocoon has no auth route.
@@ -365,7 +365,7 @@ TierAuth=Mountain
 
 ## Service Layer Design 🧩
 
-### [Common][Common] 🧑🏻‍🏭 Trait Architecture (Rust side) 🧩
+### [`Common`][Common] 🧑🏻‍🏭 Trait Architecture (Rust side) 🧩
 
 The [`Common`][Common] 🧑🏻‍🏭 crate defines application capabilities as async trait
 contracts, grouped by namespace:
@@ -436,7 +436,7 @@ graph LR
 The optional shim layer is selected by `TierShim` (default `None`); with `None`
 the shim modules are dead-code-eliminated from the bundle.
 
-### [Cocoon][Cocoon] 🦋 Bootstrap and Extension Architecture 🚀
+### [`Cocoon`][Cocoon] 🦋 Bootstrap and Extension Architecture 🚀
 
 [`Cocoon`][Cocoon] 🦋's composition root is
 `Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts`. `RunParent()`
@@ -549,7 +549,7 @@ shell-integration nonce injection and nonce-matched `isTrusted`
 cancellation (`startAISettingsSearch` `{ cancel: true, searchID }` during or
 between provider calls; the in-flight provider call is aborted through a watch
 signal -> [Vine][Vine] 🌿 `SendRequest::Cancellable` -> `CancelOperation` ->
-[Cocoon][Cocoon] 🦋 `CancellationTokenStub`), editor-inset view-zone paint
+[`Cocoon`][Cocoon] 🦋 `CancellationTokenStub`), editor-inset view-zone paint
 through the exposed `IWebviewService` (`InstallEditorOperations`), the
 quick-input `sky://quickpick/hide` / `sky://input-box/hide` channels (the
 `sky://` catalog holds 182 wires, including the four `sky://notebook/kernel-*`
@@ -557,7 +557,7 @@ wires) and the per-method `ReverseAudit` allowlist (`WorkbenchOnlyReasons`
 empty; 15 files / 77 methods in `WorkbenchOnlyFileMethods`). Webview serializer
 options are stored on the registration (`WebviewProvider` records the forwarded
 `Options` and emits them on `sky://webview/registerSerializer`; the
-[Common][Common] 🧑🏻‍🏭 trait method accepts `Options: Option<Value>`). Workspace
+[`Common`][Common] 🧑🏻‍🏭 trait method accepts `Options: Option<Value>`). Workspace
 save targeting exists (`workspace.save(uri)`/`saveAs(uri)` target
 `ITextFileService` exposed as `TextFileService`/`textFileService` and
 `InstallEditorAndOutput` resolves the payload URI), extension tab/group close
@@ -597,12 +597,12 @@ checks parity with the live tables and
 `Element/Cocoon/Test/Protocol/ReverseAudit.test.ts` reads the shared policy. The
 [`Sky`][Sky] 🌌 notebook kernel/execution bridge and workbench cell-edit
 forwarding exist (with kind-1 `ModelChange` cell-output buffer revival in
-[Cocoon][Cocoon] 🦋), alongside commenting-range caching with notebook-cell
+[`Cocoon`][Cocoon] 🦋), alongside commenting-range caching with notebook-cell
 handling, end-to-end dialog options, init-data
 `ResolveLanguage`/`ResolveURIScheme`, terminal default-profile init,
 `asExternalUri` tunnel/`UriComponents` replies, SCM unknown-handle refusals,
 Linux `notify-send` toasts, [Maintain][Maintain] 💪🏻 updater minisign
-key-id/thumbprint/API-key notarization, [Cocoon][Cocoon] 🦋 Relay reset on port
+key-id/thumbprint/API-key notarization, [`Cocoon`][Cocoon] 🦋 Relay reset on port
 close, and [`Rest`][Rest] ⛱️ `vsda` omission; the reverse tables hold 347
 notifications / 341 requests (684 keys). [`Mountain`][Mountain] ⛰️ dispatches
 both IPC bridges in

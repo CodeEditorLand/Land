@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("s2-cell");
 
 	S2::Family::Cell::Write(&At, &S2::Family::Cell::Defaults())

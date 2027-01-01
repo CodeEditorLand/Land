@@ -6,8 +6,7 @@
 
 #[test]
 fn Fn() {
-
-	let Who = Person { Age:36, Name:String::from("Ada") };
+	let Who = Person { Age: 36, Name: String::from("Ada") };
 
 	let Name = Name_Lens();
 

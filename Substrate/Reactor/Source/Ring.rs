@@ -77,7 +77,6 @@ use std::collections::VecDeque;
 /// A bounded FIFO ring that drops the oldest value on overflow.
 #[derive(Debug, Clone)]
 pub struct Ring<T> {
-
 	/// Maximum values retained.
 	capacity: usize,
 

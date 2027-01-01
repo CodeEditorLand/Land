@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Rows = Declaration::All::Fn(
 		r#"
 Declare! {
@@ -30,16 +29,14 @@ Declare! {
 
 	assert_eq!(
 		One.Body.Field,
-
 		vec![
 			Declaration::Binding::DeclarationBinding {
-				Name:String::from("Enabled"),
-				Value:String::from("\"yes\""),
+				Name: String::from("Enabled"),
+				Value: String::from("\"yes\""),
 			},
-
 			Declaration::Binding::DeclarationBinding {
-				Name:String::from("Count"),
-				Value:String::from("3"),
+				Name: String::from("Count"),
+				Value: String::from("3"),
 			},
 		]
 	);

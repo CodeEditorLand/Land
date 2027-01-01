@@ -6,20 +6,17 @@
 /// from the token stream and program, so it asks for the same parser with
 /// tokens enabled instead of carrying a hand scanner.
 pub fn Fn<'a>(
-	Allocator:&'a Allocator,
+	Allocator: &'a Allocator,
 
-	Text:&'a str,
+	Text: &'a str,
 
-	Kind:OxcSourceType,
+	Kind: OxcSourceType,
 ) -> ParserReturn<'a> {
-
 	Parser::new(Allocator, Text, Kind)
 		.with_config(oxc_parser::config::TokensParserConfig)
 		.parse()
 }
 
 use oxc_allocator::Allocator;
-
 use oxc_parser::{Parser, ParserReturn};
-
 use oxc_span::SourceType as OxcSourceType;

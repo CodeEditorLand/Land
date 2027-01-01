@@ -12,19 +12,18 @@
 /// write no longer owns) in the same key-sorted order the digest was computed
 /// in. Returns the removed keys and the number of rows inserted or replaced.
 pub(super) fn Fn(
-	At:TableDefinition<'static, &'static str, &'static [u8]>,
+	At: TableDefinition<'static, &'static str, &'static [u8]>,
 
-	Encoded:&[(String, Vec<u8>)],
+	Encoded: &[(String, Vec<u8>)],
 
-	Owners:&Option<bbtree::unsync::BBTreeSet<String>>,
+	Owners: &Option<bbtree::unsync::BBTreeSet<String>>,
 
-	Projection:Option<(&'static str, &'static str)>,
+	Projection: Option<(&'static str, &'static str)>,
 
-	Append:bool,
+	Append: bool,
 
-	Plan:Option<&Row_Diff::Plan>,
+	Plan: Option<&Row_Diff::Plan>,
 ) -> Result<(Vec<String>, usize), String> {
-
 	Active.with(|Cell| {
 		let Borrow = Cell.borrow();
 
@@ -39,7 +38,6 @@ pub(super) fn Fn(
 		// holds exactly these rows.
 		if let (Some((Projection_Name, _)), Some(Incoming_Digest)) =
 			(Projection, Incoming_Digest)
-
 		{
 			let Metadata_Key =
 				Tabular::Storage::Table::Metadata_For::Fn(Projection_Name);
@@ -50,7 +48,7 @@ pub(super) fn Fn(
 				Tabular::Storage::Table::Foundation::Identity::Metadata::Const
 			)))?;
 
-			let Stored_Digest:Option<Vec<u8>> =
+			let Stored_Digest: Option<Vec<u8>> =
 				match S!(Try(Meta.get(Digest_Key.as_str())))? {
 					Some(Value) => Some(Value.value().to_vec()),
 
@@ -82,13 +80,9 @@ pub(super) fn Fn(
 
 		let Outcome = Row_Diff::Apply(
 			&mut Table,
-
 			Encoded,
-
 			Plan.map(|Each| Each.Order()),
-
 			Append,
-
 			Owners.as_ref(),
 		)?;
 
@@ -105,8 +99,10 @@ pub(super) fn Fn(
 
 			let Digest_Key = format!("Metadata/{Projection_Name}/digest");
 
-			let Bytes =
-				S!(Try(crate::Foundation::Metadata::Encode(&Metadata_Key, &Metadata)))?;
+			let Bytes = S!(Try(crate::Foundation::Metadata::Encode(
+				&Metadata_Key,
+				&Metadata
+			)))?;
 
 			// The family's canonical digest: SHA-256 over the table's rows
 			// sorted by key, each as `key \0 json \n`. A replacing write uses
@@ -122,7 +118,7 @@ pub(super) fn Fn(
 				Tabular::Storage::Table::Foundation::Identity::Metadata::Const
 			)))?;
 
-			let Stored_Digest:Option<Vec<u8>> =
+			let Stored_Digest: Option<Vec<u8>> =
 				match S!(Try(Meta.get(Digest_Key.as_str())))? {
 					Some(Value) => Some(Value.value().to_vec()),
 
@@ -156,7 +152,6 @@ pub(super) fn Fn(
 				if let Some(Prior) = Stored_Digest {
 					S!(Try(Meta.insert(
 						format!("Metadata/{Projection_Name}/previous").as_str(),
-
 						Prior.as_slice(),
 					)))?;
 
@@ -167,22 +162,25 @@ pub(super) fn Fn(
 					let History_Key =
 						format!("Metadata/{Projection_Name}/history");
 
-					let mut History:Vec<String> =
+					let mut History: Vec<String> =
 						match S!(Try(Meta.get(History_Key.as_str())))? {
-							Some(Value) => crate::Foundation::Metadata::Decode(
-								Value.value(),
-							)
-							.ok()
-							.and_then(|Each| Each.get("History").cloned())
-							.and_then(|Each| {
-								serde_json::from_value::<Vec<String>>(Each).ok()
-							})
-							.unwrap_or_default(),
+							Some(Value) => {
+								crate::Foundation::Metadata::Decode(
+									Value.value(),
+								)
+								.ok()
+								.and_then(|Each| Each.get("History").cloned())
+								.and_then(|Each| {
+									serde_json::from_value::<Vec<String>>(Each)
+										.ok()
+								})
+								.unwrap_or_default()
+							},
 
 							None => Vec::new(),
 						};
 
-					let Prior_Digest:String = S!(Digest(&Prior, "Digest"));
+					let Prior_Digest: String = S!(Digest(&Prior, "Digest"));
 
 					if !Prior_Digest.is_empty() {
 						History.push(Prior_Digest);
@@ -193,11 +191,11 @@ pub(super) fn Fn(
 							History.drain(..Start);
 						}
 
-						let Bytes = S!(Try(crate::Foundation::Metadata::Encode(
-							&History_Key,
-
-							&serde_json::json!({ "History": History })
-						)))?;
+						let Bytes =
+							S!(Try(crate::Foundation::Metadata::Encode(
+								&History_Key,
+								&serde_json::json!({ "History": History })
+							)))?;
 
 						S!(Try(
 							Meta.insert(History_Key.as_str(), Bytes.as_slice())
@@ -207,11 +205,11 @@ pub(super) fn Fn(
 
 				let Digest_Row = serde_json::json!({ "Digest": Digest });
 
-				let Digest_Bytes = S!(Try(crate::Foundation::Metadata::Encode(
-					&Digest_Key,
-
-					&Digest_Row
-				)))?;
+				let Digest_Bytes =
+					S!(Try(crate::Foundation::Metadata::Encode(
+						&Digest_Key,
+						&Digest_Row
+					)))?;
 
 				S!(Try(
 					Meta.insert(Digest_Key.as_str(), Digest_Bytes.as_slice())

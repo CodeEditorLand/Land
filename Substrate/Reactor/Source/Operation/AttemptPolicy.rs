@@ -29,7 +29,6 @@
 
 /// Policy hook for bounded retries of one operation attempt sequence.
 pub trait AttemptPolicy<E>: Send + Sync + 'static {
-
 	/// Maximum number of attempts; zero is treated as one.
 	fn max_attempts(&self) -> u32;
 
@@ -41,27 +40,26 @@ pub trait AttemptPolicy<E>: Send + Sync + 'static {
 	/// `attempt` is the attempt that just failed (`1` is the delay between the
 	/// first and second attempt). The default returns [`backoff`](Self::backoff)
 	/// for every attempt, preserving fixed-delay behavior.
-	fn backoff_for_attempt(&self, _attempt:u32) -> Duration { self.backoff() }
+	fn backoff_for_attempt(&self, _attempt: u32) -> Duration { self.backoff() }
 
 	/// Whether a failed attempt with `error` should be retried while attempts
 	/// remain.
-	fn should_retry(&self, error:&E) -> bool;
+	fn should_retry(&self, error: &E) -> bool;
 
 	/// Whether the final failure settles as `Degraded` instead of `Failed`.
 	fn is_best_effort(&self) -> bool { false }
 }
 
 impl<E> AttemptPolicy<E> for RetryPolicy {
-
 	fn max_attempts(&self) -> u32 { RetryPolicy::max_attempts(self) }
 
 	fn backoff(&self) -> Duration { RetryPolicy::backoff(self) }
 
-	fn backoff_for_attempt(&self, attempt:u32) -> Duration {
+	fn backoff_for_attempt(&self, attempt: u32) -> Duration {
 		RetryPolicy::backoff_for_attempt(self, attempt)
 	}
 
-	fn should_retry(&self, _error:&E) -> bool { true }
+	fn should_retry(&self, _error: &E) -> bool { true }
 
 	fn is_best_effort(&self) -> bool { RetryPolicy::is_best_effort(self) }
 }

@@ -3,11 +3,11 @@
 //! ## Contract
 //!
 //! - Formally a routing projection of the canonical `Carrier::Container`
-//!   surface row (`Common::Notice::SurfaceDescriptor` = `Container<SurfaceKind>`):
-//!   the canonical Container row owns surface identity and descriptor metadata,
-//!   and this row projects it into the routing schema plane. It is not a
-//!   parallel surface row authority and carries no hand-maintained descriptor
-//!   table.
+//!   surface row (`Common::Notice::SurfaceDescriptor` =
+//!   `Container<SurfaceKind>`): the canonical Container row owns surface
+//!   identity and descriptor metadata, and this row projects it into the
+//!   routing schema plane. It is not a parallel surface row authority and
+//!   carries no hand-maintained descriptor table.
 //! - Every field is public routing metadata; a descriptor never executes
 //!   anything.
 //! - `id` is the canonical routing lookup key (the endpoint name of the
@@ -34,43 +34,41 @@ use crate::{
 	Capability::{Capability, Fallback},
 	Routing::Contract,
 };
-
 use super::{Mechanism, Plane, Signature};
 
 /// One routing projection row of a canonical surface Container.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Descriptor {
-
 	/// Canonical lookup id, for example `authentication.getAccounts`.
-	pub id:String,
+	pub id: String,
 
 	/// Source plane the row was compiled from.
-	pub plane:Plane,
+	pub plane: Plane,
 
 	/// Transport or generation mechanism that declares the surface.
-	pub mechanism:Mechanism,
+	pub mechanism: Mechanism,
 
 	/// Namespace segment of the surface identifier.
-	pub namespace:String,
+	pub namespace: String,
 
 	/// Member or surface name segment of the identifier.
-	pub name:String,
+	pub name: String,
 
 	/// Parsed typed signature when the source declares one.
-	pub signature:Option<Signature>,
+	pub signature: Option<Signature>,
 
 	/// Observable routing contract of the surface.
-	pub contract:Contract,
+	pub contract: Contract,
 
 	/// Capability required by the declared implementation, when any.
-	pub capability:Option<Capability>,
+	pub capability: Option<Capability>,
 
 	/// Policy applied when `capability` is unavailable, when any.
-	pub fallback:Option<Fallback>,
+	pub fallback: Option<Fallback>,
 
 	/// Provider or handler target text verbatim.
-	pub provider:String,
+	pub provider: String,
 
 	/// Fact table or generated file the row came from.
-	pub source:String,
+	pub source: String,
 }

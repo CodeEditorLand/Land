@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(OS, std::env::consts::OS);
 
 	assert_eq!(Arch, std::env::consts::ARCH);

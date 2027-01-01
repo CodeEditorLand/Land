@@ -3,12 +3,11 @@
 /// Recompute every view reading one of `Table` (the changed tables of a
 /// commit, e.g. `Fanout::Plan`), each view once, ordered by `ID`.
 pub fn Fn(
-	Store:&std::path::Path,
+	Store: &std::path::Path,
 
-	Table:&[String],
+	Table: &[String],
 ) -> Result<Vec<Snapshot>, String> {
-
-	let mut Out:Vec<Snapshot> = Vec::new();
+	let mut Out: Vec<Snapshot> = Vec::new();
 
 	let Family_Snapshot = crate::Foundation::Family::Snapshot::Fn(Store)?;
 

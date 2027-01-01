@@ -12,9 +12,8 @@
 //! - Reads the `Machine` and `StateFamily` rows.
 
 /// Machines have transitions, an initial state and a terminal state.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	// Every StateFamily derived from a machine names a machine that has
 	// transitions.
@@ -28,18 +27,15 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Machines.iter().any(|One| One.Machine == Each.Name) {
 			Out.push(One(
 				"Every_StateFamily_Has_A_Machine",
-
 				&Each.Name,
-
 				"Error",
-
 				"machine-derived state family names a machine with no \
 				 transitions",
 			));
 		}
 	}
 
-	let mut Families:BBTreeMap<String, Vec<&crate::Lifecycle::Machine::Type>> =
+	let mut Families: BBTreeMap<String, Vec<&crate::Lifecycle::Machine::Type>> =
 		BBTreeMap::new();
 
 	for One in &Machines {
@@ -47,10 +43,10 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	}
 
 	for (Name, Rows) in &Families {
-		let mut Froms:bbtree::unsync::BBTreeSet<&str> =
+		let mut Froms: bbtree::unsync::BBTreeSet<&str> =
 			bbtree::unsync::BBTreeSet::new();
 
-		let mut Tos:bbtree::unsync::BBTreeSet<&str> =
+		let mut Tos: bbtree::unsync::BBTreeSet<&str> =
 			bbtree::unsync::BBTreeSet::new();
 
 		for One in Rows {
@@ -62,11 +58,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Tos.iter().any(|Each| !Froms.contains(Each)) {
 			Out.push(One(
 				"Machine_Terminal_States",
-
 				Name,
-
 				"Error",
-
 				"machine has no initial state (every state has an outgoing \
 				 transition)",
 			));
@@ -75,11 +68,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Tos.iter().any(|Each| !Froms.contains(Each)) {
 			Out.push(One(
 				"Machine_Terminal_States",
-
 				Name,
-
 				"Error",
-
 				"machine has no terminal state (every state has an outgoing \
 				 transition)",
 			));
@@ -93,4 +83,7 @@ use std::path::Path;
 
 use bbtree::unsync::BBTreeMap;
 
-use super::super::super::{Diagnostic::CheckDiagnostic as Diagnostic, One::Fn as One};
+use super::super::super::{
+	Diagnostic::CheckDiagnostic as Diagnostic,
+	One::Fn as One,
+};

@@ -10,16 +10,14 @@
 //! - The field list starts empty.
 
 /// Build a span row from caller-supplied ticks.
-pub fn Fn(Name:&str, Start:u64, End:u64) -> super::PulseSpan {
-
+pub fn Fn(Name: &str, Start: u64, End: u64) -> super::PulseSpan {
 	let mut Row = super::SpanKind::Row_Of(
 		format!("span/{Name}:{Start}..{End}"),
-
-		super::Body { Name:Name.to_string(), Start, End, Field:Vec::new() },
+		super::Body { Name: Name.to_string(), Start, End, Field: Vec::new() },
 	);
 
 	Row.Origin = ::Carrier::OriginFields {
-		Generator:String::from("Pulse::Span"),
+		Generator: String::from("Pulse::Span"),
 		..Default::default()
 	};
 

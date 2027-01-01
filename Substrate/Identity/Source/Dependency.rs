@@ -3,10 +3,10 @@
 //! ## Contract
 //!
 //! - `Fn(Schema, Profile, &Inventory::IdentityInventory) ->
-//!   Error::Result::ErrorResultType<Coverage::IdentityCoverageEnum>`: read the lockfile text named by
-//!   `Inventory.Lock`, resolve the package's own dependency closure from the
-//!   lockfile, seal that closure under the `Dependency` question, and return
-//!   `Complete` coverage.
+//!   Error::Result::ErrorResultType<Coverage::IdentityCoverageEnum>`: read the
+//!   lockfile text named by `Inventory.Lock`, resolve the package's own
+//!   dependency closure from the lockfile, seal that closure under the
+//!   `Dependency` question, and return `Complete` coverage.
 //! - `MUST` make the dependency digest package-scoped: the package's own
 //!   resolved dependency closure (direct and transitive `[[package]]` rows with
 //!   name, version, source and checksum, sorted) is sealed, so an
@@ -50,7 +50,6 @@ pub fn Fn(
 
 	Inventory: &Inventory::IdentityInventory,
 ) -> super::Error::Result::ErrorResultType<Coverage::IdentityCoverageEnum> {
-
 	let At = match &Inventory.Lock {
 		Some(Each) => std::path::PathBuf::from(Each),
 
@@ -94,24 +93,19 @@ pub fn Fn(
 
 	let Name = Domain::Name::Fn(
 		Domain::Question::DomainQuestion::Dependency,
-
 		&Schema,
-
 		Profile,
 	);
 
 	Ok(Coverage::IdentityCoverageEnum::Complete(Seal::Fn(
 		Profile,
-
 		&Name,
-
 		Closure.as_str(),
 	)))
 }
 
 /// One `[[package]]` row of the lockfile.
 struct Lock_Package {
-
 	Name: String,
 
 	Version: String,
@@ -125,7 +119,6 @@ struct Lock_Package {
 
 /// The package name from `<Package>/Cargo.toml` (`[package].name`).
 fn Package_Name(Package: &str) -> Option<String> {
-
 	let Text = std::fs::read_to_string(
 		std::path::Path::new(Package).join("Cargo.toml"),
 	)
@@ -140,7 +133,6 @@ fn Package_Name(Package: &str) -> Option<String> {
 /// valid TOML or its package table is malformed. A lockfile with no package
 /// rows yields an empty list.
 fn Lock_Packages(Text: &str) -> Option<Vec<Lock_Package>> {
-
 	let Value: toml::Value = toml::from_str(Text).ok()?;
 
 	let Packages = match Value.get("package") {
@@ -204,7 +196,6 @@ fn Closure_Rows(
 
 	Root_Name: &str,
 ) -> Option<Vec<String>> {
-
 	let mut Roots: Vec<usize> = Packages
 		.iter()
 		.enumerate()
@@ -254,7 +245,6 @@ fn Closure_Rows(
 
 			format!(
 				"{}\t{}\t{}\t{}",
-
 				Each.Name, Each.Version, Each.Source, Each.Checksum
 			)
 		})
@@ -270,7 +260,6 @@ fn Closure_Rows(
 /// Resolve one lockfile dependency string (`name`, `name version` or
 /// `name version (source)`) to matching package indices.
 fn Resolve(Packages: &[Lock_Package], Dependency: &str) -> Vec<usize> {
-
 	let Tokens: Vec<&str> = Dependency.split_whitespace().collect();
 
 	let Some(Name) = Tokens.first().copied() else {
@@ -295,7 +284,6 @@ fn Resolve(Packages: &[Lock_Package], Dependency: &str) -> Vec<usize> {
 		.filter(|(_, Each)| {
 			Each.Name == Name
 				&& Version.is_none_or(|Expected| Each.Version == Expected)
-
 				&& Source.is_none_or(|Expected| Each.Source == Expected)
 		})
 		.map(|(Index, _)| Index)

@@ -15,18 +15,15 @@
 
 /// Verifies that no two entries share a destination key.
 pub fn Fn<R, V>(
-	Plan:&R,
+	Plan: &R,
 
-	Entries:&[Entry<R::SourceKey, V>],
+	Entries: &[Entry<R::SourceKey, V>],
 ) -> Result<(), RemapError<R::SourceKey, R::DestinationKey>>
 where
 	R: RemapDescriptor,
-
 	R::DestinationKey: Ord,
-
 	R::SourceKey: Ord, {
-
-	let mut Pairs:Vec<(R::DestinationKey, R::SourceKey)> =
+	let mut Pairs: Vec<(R::DestinationKey, R::SourceKey)> =
 		Vec::with_capacity(Entries.len());
 
 	for Entry in Entries {
@@ -44,9 +41,7 @@ where
 		if Pair[0].0 == Pair[1].0 {
 			return Err(RemapError::Collision(Collision::New(
 				Pair[0].0.clone(),
-
 				Pair[0].1.clone(),
-
 				Pair[1].1.clone(),
 			)));
 		}

@@ -12,13 +12,12 @@
 //! - Does not recurse.
 
 /// Lists the direct children of `Dir`, sorted.
-pub fn Fn(Dir:&Path) -> Vec<PathBuf> {
-
+pub fn Fn(Dir: &Path) -> Vec<PathBuf> {
 	let Ok(Items) = std::fs::read_dir(Dir) else {
 		return Vec::new();
 	};
 
-	let mut Out:Vec<PathBuf> =
+	let mut Out: Vec<PathBuf> =
 		Items.flatten().map(|Item| Item.path()).collect();
 
 	Out.sort();

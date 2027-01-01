@@ -10,13 +10,12 @@
 /// statement that temporary lives to the end of the statement, across the
 /// await point.
 pub(in super::super::super) fn Fn(
-	Initializer:&Expr,
+	Initializer: &Expr,
 
-	Use:&Stmt,
+	Use: &Stmt,
 
-	Read:proc_macro2::Span,
+	Read: proc_macro2::Span,
 ) -> bool {
-
 	match Temporary::Fn(Initializer) && ContainsAwait::Fn(Use) {
 		true => return true,
 

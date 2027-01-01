@@ -16,7 +16,6 @@
 /// The table is shared behind an `Rc`, so each expansion borrows it instead of
 /// cloning every atom and shape.
 pub fn Fn() -> Result<Rc<Table>, String> {
-
 	super::Cache::GLOBAL.with(|Cell| {
 		let mut Borrow = Cell.borrow_mut();
 

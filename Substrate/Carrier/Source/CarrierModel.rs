@@ -44,32 +44,20 @@ pub type LinkRef = String;
 // Closed sort family indexing the carrier algebra.
 crate::Define_Closed_Module!(
 	SortKind,
-
 	Default = Schema,
-
 	Schema,
-
 	Value,
-
 	Entity,
-
 	Ref,
-
 	Graph,
-
 	Quantity,
-
 	Operation,
-
 	Effect,
-
 	Process,
-
 	Universe
 );
 
 impl SortKind::Enum {
-
 	/// Stratification level of this sort (Universe is the highest).
 	pub const fn Level(self) -> u8 {
 		match self {
@@ -98,7 +86,6 @@ impl SortKind::Enum {
 
 /// Sort trait: each sort names its carrier payload and stratification level.
 pub trait Sort: 'static {
-
 	/// Canonical sort label.
 	const Name: &'static str;
 

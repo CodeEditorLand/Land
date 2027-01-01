@@ -9,12 +9,11 @@
 //! - Requires `T: Clone`; preserves order.
 
 impl<T> KernelGroup<T> {
-
 	/// Build a group by cloning a slice.
-	pub fn From_Slice(Item:&[T]) -> Self
+	pub fn From_Slice(Item: &[T]) -> Self
 	where
 		T: Clone, {
-		Self { Item:Item.to_vec() }
+		Self { Item: Item.to_vec() }
 	}
 }
 

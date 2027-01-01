@@ -4,11 +4,11 @@
 //!
 //! - `New(Program)` starts from the safe defaults: no arguments, inherited
 //!   working directory and environment, null stdin, captured stdout/stderr, no
-//!   deadline, a 1 MiB per-stream capture limit, a 250 ms kill grace, a
-//!   hidden console on Windows, its own Unix process group, and no memory
-//!   limit, parent-death signal or macOS sandbox profile. `Stdin` may be set
-//!   to `Null`, `Inherit`, `Bytes` (written to a piped stdin and then
-//!   closed) or `Piped` (piped and kept open, nothing written).
+//!   deadline, a 1 MiB per-stream capture limit, a 250 ms kill grace, a hidden
+//!   console on Windows, its own Unix process group, and no memory limit,
+//!   parent-death signal or macOS sandbox profile. `Stdin` may be set to
+//!   `Null`, `Inherit`, `Bytes` (written to a piped stdin and then closed) or
+//!   `Piped` (piped and kept open, nothing written).
 //! - `With_Arguments`, `With_WorkingDirectory`, `With_Environment`,
 //!   `With_Stdin`, `With_Stdout`, `With_Stderr`, `With_Timeout`,
 //!   `With_OutputLimit`, `With_Process_Group`, `With_Memory_Limit`,
@@ -17,9 +17,9 @@
 //! - `Process_Group` (default `true`) makes the Unix command builder call
 //!   `process_group(0)`; `Memory_Limit_Bytes` applies `RLIMIT_AS` in the child
 //!   before `exec` on Unix; `Parent_Death_Signal` applies
-//!   `PR_SET_PDEATHSIG(SIGKILL)` on Linux/Android; `Sandbox_Profile` makes
-//!   the macOS command builder wrap the program in
-//!   `/usr/bin/sandbox-exec -p <profile> <program>`.
+//!   `PR_SET_PDEATHSIG(SIGKILL)` on Linux/Android; `Sandbox_Profile` makes the
+//!   macOS command builder wrap the program in `/usr/bin/sandbox-exec -p
+//!   <profile> <program>`.
 //! - `Stdout` and `Stderr` are `Capture`, `Inherit`, `Null`, `Discard` or
 //!   `Stream`. `Run::Await` executes those modes itself; `Spawn::Live` creates
 //!   the same pipes and either exposes them through `Child::Take_Stdout` /
@@ -49,110 +49,107 @@
 //!   as a piped stdin there because the live caller owns the write end.
 
 /// Default per-stream capture limit: 1 MiB.
-pub const DEFAULT_OUTPUT_LIMIT:usize = 1024 * 1024;
+pub const DEFAULT_OUTPUT_LIMIT: usize = 1024 * 1024;
 
 /// Default grace between graceful and forced tree termination.
-pub const DEFAULT_KILL_GRACE:Duration = Duration::from_millis(250);
+pub const DEFAULT_KILL_GRACE: Duration = Duration::from_millis(250);
 
 /// One command and every bound the runner applies.
 #[derive(Debug, Clone)]
 pub struct Specification {
-
 	/// Executable to run.
-	pub Program:PathBuf,
+	pub Program: PathBuf,
 
 	/// Arguments passed verbatim.
-	pub Arguments:Vec<String>,
+	pub Arguments: Vec<String>,
 
 	/// Working directory; `None` inherits the parent's.
-	pub WorkingDirectory:Option<PathBuf>,
+	pub WorkingDirectory: Option<PathBuf>,
 
 	/// Extra environment entries added to the inherited environment.
-	pub Environment:Vec<(String, String)>,
+	pub Environment: Vec<(String, String)>,
 
 	/// Clear the inherited environment before applying `Environment`.
-	pub ClearEnvironment:bool,
+	pub ClearEnvironment: bool,
 
 	/// Stdin handling.
-	pub Stdin:Stdin,
+	pub Stdin: Stdin,
 
 	/// Stdout handling.
-	pub Stdout:Output,
+	pub Stdout: Output,
 
 	/// Stderr handling.
-	pub Stderr:Output,
+	pub Stderr: Output,
 
 	/// Total deadline from before spawn; `None` waits until exit or cancel.
-	pub Timeout:Option<Duration>,
+	pub Timeout: Option<Duration>,
 
 	/// Per-stream kept-byte limit for `Output::Capture`.
-	pub OutputLimit:usize,
+	pub OutputLimit: usize,
 
 	/// Unix grace between `SIGTERM` and `SIGKILL`.
-	pub KillGrace:Duration,
+	pub KillGrace: Duration,
 
 	/// Suppress a console window on Windows.
-	pub HideConsole:bool,
+	pub HideConsole: bool,
 
 	/// Start the child in its own Unix process group (`process_group(0)`).
-	pub Process_Group:bool,
+	pub Process_Group: bool,
 
 	/// Unix address-space limit in bytes applied through `RLIMIT_AS` before
 	/// `exec`; `None` leaves the inherited limit.
-	pub Memory_Limit_Bytes:Option<u64>,
+	pub Memory_Limit_Bytes: Option<u64>,
 
 	/// Send `SIGKILL` to the child when its parent dies
 	/// (`PR_SET_PDEATHSIG`) on Linux/Android.
-	pub Parent_Death_Signal:bool,
+	pub Parent_Death_Signal: bool,
 
 	/// macOS `sandbox-exec` SBPL profile text.
-	pub Sandbox_Profile:Option<String>,
+	pub Sandbox_Profile: Option<String>,
 }
 
 impl Specification {
-
 	/// A specification for `Program` with the documented defaults.
-	pub fn New(Program:impl Into<PathBuf>) -> Self {
+	pub fn New(Program: impl Into<PathBuf>) -> Self {
 		Self {
-			Program:Program.into(),
+			Program: Program.into(),
 
-			Arguments:Vec::new(),
+			Arguments: Vec::new(),
 
-			WorkingDirectory:None,
+			WorkingDirectory: None,
 
-			Environment:Vec::new(),
+			Environment: Vec::new(),
 
-			ClearEnvironment:false,
+			ClearEnvironment: false,
 
-			Stdin:Stdin::Null,
+			Stdin: Stdin::Null,
 
-			Stdout:Output::Capture,
+			Stdout: Output::Capture,
 
-			Stderr:Output::Capture,
+			Stderr: Output::Capture,
 
-			Timeout:None,
+			Timeout: None,
 
-			OutputLimit:DEFAULT_OUTPUT_LIMIT,
+			OutputLimit: DEFAULT_OUTPUT_LIMIT,
 
-			KillGrace:DEFAULT_KILL_GRACE,
+			KillGrace: DEFAULT_KILL_GRACE,
 
-			HideConsole:true,
+			HideConsole: true,
 
-			Process_Group:true,
+			Process_Group: true,
 
-			Memory_Limit_Bytes:None,
+			Memory_Limit_Bytes: None,
 
-			Parent_Death_Signal:false,
+			Parent_Death_Signal: false,
 
-			Sandbox_Profile:None,
+			Sandbox_Profile: None,
 		}
 	}
 
 	/// Replaces the argument list.
-	pub fn With_Arguments<I, S>(mut self, Arguments:I) -> Self
+	pub fn With_Arguments<I, S>(mut self, Arguments: I) -> Self
 	where
 		I: IntoIterator<Item = S>,
-
 		S: Into<String>, {
 		self.Arguments = Arguments.into_iter().map(Into::into).collect();
 
@@ -163,7 +160,7 @@ impl Specification {
 	pub fn With_WorkingDirectory(
 		mut self,
 
-		Directory:impl Into<PathBuf>,
+		Directory: impl Into<PathBuf>,
 	) -> Self {
 		self.WorkingDirectory = Some(Directory.into());
 
@@ -171,12 +168,10 @@ impl Specification {
 	}
 
 	/// Replaces the extra environment entries.
-	pub fn With_Environment<I, K, V>(mut self, Environment:I) -> Self
+	pub fn With_Environment<I, K, V>(mut self, Environment: I) -> Self
 	where
 		I: IntoIterator<Item = (K, V)>,
-
 		K: Into<String>,
-
 		V: Into<String>, {
 		self.Environment = Environment
 			.into_iter()
@@ -187,63 +182,66 @@ impl Specification {
 	}
 
 	/// Replaces the stdin mode.
-	pub fn With_Stdin(mut self, Stdin:Stdin) -> Self {
+	pub fn With_Stdin(mut self, Stdin: Stdin) -> Self {
 		self.Stdin = Stdin;
 
 		self
 	}
 
 	/// Replaces the stdout mode.
-	pub fn With_Stdout(mut self, Stdout:Output) -> Self {
+	pub fn With_Stdout(mut self, Stdout: Output) -> Self {
 		self.Stdout = Stdout;
 
 		self
 	}
 
 	/// Replaces the stderr mode.
-	pub fn With_Stderr(mut self, Stderr:Output) -> Self {
+	pub fn With_Stderr(mut self, Stderr: Output) -> Self {
 		self.Stderr = Stderr;
 
 		self
 	}
 
 	/// Sets one total deadline.
-	pub fn With_Timeout(mut self, Timeout:Duration) -> Self {
+	pub fn With_Timeout(mut self, Timeout: Duration) -> Self {
 		self.Timeout = Some(Timeout);
 
 		self
 	}
 
 	/// Sets the per-stream capture limit.
-	pub fn With_OutputLimit(mut self, OutputLimit:usize) -> Self {
+	pub fn With_OutputLimit(mut self, OutputLimit: usize) -> Self {
 		self.OutputLimit = OutputLimit;
 
 		self
 	}
 
 	/// Replaces whether the child starts in its own Unix process group.
-	pub fn With_Process_Group(mut self, Process_Group:bool) -> Self {
+	pub fn With_Process_Group(mut self, Process_Group: bool) -> Self {
 		self.Process_Group = Process_Group;
 
 		self
 	}
 
 	/// Replaces the Unix address-space limit in bytes.
-	pub fn With_Memory_Limit(mut self, Bytes:Option<u64>) -> Self {
+	pub fn With_Memory_Limit(mut self, Bytes: Option<u64>) -> Self {
 		self.Memory_Limit_Bytes = Bytes;
 
 		self
 	}
 
 	/// Replaces the Linux/Android parent-death signal policy.
-	pub fn With_Parent_Death_Signal(mut self, Parent_Death_Signal:bool) -> Self {
+	pub fn With_Parent_Death_Signal(
+		mut self,
+		Parent_Death_Signal: bool,
+	) -> Self {
 		self.Parent_Death_Signal = Parent_Death_Signal;
 
 		self
 	}
 
 	/// Replaces the macOS `sandbox-exec` profile.
-	pub fn With_Sandbox_Profile(mut self, Profile:Option<String>) -> Self {
+	pub fn With_Sandbox_Profile(mut self, Profile: Option<String>) -> Self {
 		self.Sandbox_Profile = Profile;
 
 		self

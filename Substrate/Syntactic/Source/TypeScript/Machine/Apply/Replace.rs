@@ -2,13 +2,12 @@
 
 /// Replace one declaration's initialiser at its parsed span.
 pub(in crate::TypeScript::Machine) fn Fn(
-	Source:&str,
+	Source: &str,
 
-	Name:&str,
+	Name: &str,
 
-	Value:&Model::Value::ModelValueEnum,
+	Value: &Model::Value::ModelValueEnum,
 ) -> Result<String, String> {
-
 	let Allocator = Allocator::default();
 
 	let Parsed =
@@ -49,7 +48,6 @@ pub(in crate::TypeScript::Machine) fn Fn(
 use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -75,9 +73,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

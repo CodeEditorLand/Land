@@ -1,8 +1,7 @@
 //! # Lexical::Lexeme::Piece::Convert::Group_Of: Group_Of
 
 /// Build a group from a delimiter and pieces.
-pub fn Fn(Delimiter:Delimiter, Pieces:Vec<Piece>) -> Group {
-
+pub fn Fn(Delimiter: Delimiter, Pieces: Vec<Piece>) -> Group {
 	Group { Delimiter, Pieces }
 }
 

@@ -2,15 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Take()` returns `Some(<Value>)` for a full optional and `None` for
-//!   empty.
+//! - `Take()` returns `Some(<Value>)` for a full optional and `None` for empty.
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Optional::Full(String::from("a")).Take(),
-
 		Some(String::from("a"))
 	);
 

@@ -38,38 +38,30 @@ use super::{
 	Session_Impl::Session,
 	Snapshot_Impl::Snapshot,
 };
-
 use crate::{Actor::spawn, Latest, spawn_operations};
 
 /// Spawn one job broker on the current Tokio runtime.
 pub fn start<K, T, E>(
-	options:Options,
+	options: Options,
 
-	sink:impl FnMut(Event<K, E>) + Send + 'static,
+	sink: impl FnMut(Event<K, E>) + Send + 'static,
 ) -> (Handle<K, T, E>, JoinHandle<()>)
-
 where
 	K: Clone + Ord + Send + Sync + 'static,
-
 	T: Clone + Send + 'static,
-
 	E: Clone + Send + Sync + 'static, {
-
 	let options = options.normalized();
 
 	let capacity = options.capacity;
 
-	let slot:ActorSlot<K, T, E> = Arc::new(Mutex::new(None));
+	let slot: ActorSlot<K, T, E> = Arc::new(Mutex::new(None));
 
 	let slot_for_sink = Arc::clone(&slot);
 
 	let (operations, forward_task) = spawn_operations::<T, E, Forward<T, E>, _>(
 		Forward(PhantomData),
-
 		options.completion_capacity,
-
 		options.max_in_flight,
-
 		move |completion| {
 			let target = lock_slot(&slot_for_sink).clone();
 
@@ -87,7 +79,6 @@ where
 					// bounded fallback: each admitted operation settles once.
 					let _ = Hosted::Execution::Spawn::Owned(
 						Hosted::Execution::Lane::ExecutionLane::Background,
-
 						async move {
 							let _ = retry.send(pending).await;
 						},
@@ -99,32 +90,26 @@ where
 		},
 	);
 
-	let view:Latest<Arc<Snapshot<K, E>>> = Latest::new(Arc::new(Snapshot {
-		generation:0,
-		in_flight:0,
-		closed:false,
-		max_in_flight:options.max_in_flight,
-		counters:Default::default(),
-		ledger:Vec::new(),
-		ledger_dropped:0,
-		runtime:Some(operations.metrics()),
+	let view: Latest<Arc<Snapshot<K, E>>> = Latest::new(Arc::new(Snapshot {
+		generation: 0,
+		in_flight: 0,
+		closed: false,
+		max_in_flight: options.max_in_flight,
+		counters: Default::default(),
+		ledger: Vec::new(),
+		ledger_dropped: 0,
+		runtime: Some(operations.metrics()),
 	}));
 
 	let (actor, task) = spawn(
 		Session::new(
 			options,
-
 			operations,
-
 			forward_task,
-
 			Arc::clone(&slot),
-
 			view.clone(),
 		),
-
 		capacity,
-
 		sink,
 	);
 

@@ -11,7 +11,6 @@
 
 #[test]
 fn Fn() {
-
 	let Rows = vec![(2, "two"), (1, "one"), (2, "other")];
 
 	let First = By_Key(Rows.clone(), |Row| Row.0);
@@ -20,7 +19,7 @@ fn Fn() {
 
 	assert_eq!(First, vec![(1, "one"), (2, "two")]);
 
-	let Empty:Vec<(i32, &str)> = Vec::new();
+	let Empty: Vec<(i32, &str)> = Vec::new();
 
 	assert!(By_Key(Empty, |Row| Row.0).is_empty());
 }

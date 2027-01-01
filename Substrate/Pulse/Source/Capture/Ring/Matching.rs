@@ -2,8 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&Ring::CaptureRing, &Record::Watch::RecordWatch) -> Vec<&Record::Entry::Struct>`
-//!   MUST select entries by `Word` and/or `Contains` substring, oldest first.
+//! - `Fn(&Ring::CaptureRing, &Record::Watch::RecordWatch) ->
+//!   Vec<&Record::Entry::Struct>` MUST select entries by `Word` and/or
+//!   `Contains` substring, oldest first.
 //!
 //! ## Limits
 //!
@@ -11,11 +12,10 @@
 
 /// Retained entries matching a watch, oldest first.
 pub fn Fn<'a>(
-	Ring:&'a super::CaptureRing,
+	Ring: &'a super::CaptureRing,
 
-	Watch:&crate::Record::Watch::RecordWatch,
+	Watch: &crate::Record::Watch::RecordWatch,
 ) -> Vec<&'a crate::Record::Entry::Struct> {
-
 	Ring.Body
 		.Entries
 		.iter()

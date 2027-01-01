@@ -2,18 +2,15 @@
 
 #[test]
 fn no_land_cap_string_literals_outside_owner_crates() {
-
 	let (Root, Files) = All_Product_Files();
 
-	let mut Bad:Vec<String> = Vec::new();
+	let mut Bad: Vec<String> = Vec::new();
 
 	for Path in &Files {
 		let Rel = Relative(&Root, Path);
 
 		if Rel.starts_with("Substrate/Compositional/")
-
 			|| Rel.starts_with("Substrate/Rail/")
-
 		{
 			continue;
 		}
@@ -31,7 +28,6 @@ fn no_land_cap_string_literals_outside_owner_crates() {
 
 	assert!(
 		Bad.is_empty(),
-
 		"`land_cap_` appears in code outside Substrate/Compositional and \
 		 Substrate/Rail: {Bad:#?}"
 	);

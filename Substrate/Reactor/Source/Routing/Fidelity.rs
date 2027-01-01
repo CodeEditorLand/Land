@@ -3,7 +3,6 @@
 /// How closely a candidate route preserves the required observable semantics.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Fidelity {
-
 	/// The route cannot preserve the contract and must never be selected.
 	Incompatible,
 
@@ -21,7 +20,6 @@ pub enum Fidelity {
 }
 
 impl Fidelity {
-
 	/// Numeric strength used for requirement checks.
 	pub const fn rank(self) -> u8 {
 		match self {
@@ -38,7 +36,7 @@ impl Fidelity {
 	}
 
 	/// Whether this fidelity meets `required`.
-	pub const fn satisfies(self, required:Self) -> bool {
+	pub const fn satisfies(self, required: Self) -> bool {
 		self.rank() >= required.rank()
 	}
 

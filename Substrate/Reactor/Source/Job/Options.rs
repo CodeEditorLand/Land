@@ -19,50 +19,47 @@ use std::time::Duration;
 /// Bounds and deadline of one job broker.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Options {
-
 	/// Bounded command mailbox of the session actor (clamped `1..=4096`).
-	pub capacity:usize,
+	pub capacity: usize,
 
 	/// Bounded completion mailbox of the forwarding proactor (clamped
 	/// `1..=4096`).
-	pub completion_capacity:usize,
+	pub completion_capacity: usize,
 
 	/// Maximum admitted jobs holding a permit (clamped `1..=64`).
-	pub max_in_flight:usize,
+	pub max_in_flight: usize,
 
 	/// Total deadline of one admitted job, including every wait it performs.
-	pub timeout:Duration,
+	pub timeout: Duration,
 
 	/// Bounded ledger capacity (`0..=1024`; zero retains nothing and counts
 	/// every record as dropped).
-	pub ledger:usize,
+	pub ledger: usize,
 
 	/// Whether a refused submission appends a `Rejected` ledger row. Counters
 	/// and `Event::Rejected` are updated either way.
-	pub ledger_rejected:bool,
+	pub ledger_rejected: bool,
 }
 
 impl Default for Options {
-
 	fn default() -> Self {
 		Self {
-			capacity:64,
+			capacity: 64,
 
-			completion_capacity:64,
+			completion_capacity: 64,
 
-			max_in_flight:2,
+			max_in_flight: 2,
 
-			timeout:Duration::from_secs(3600),
+			timeout: Duration::from_secs(3600),
 
-			ledger:32,
+			ledger: 32,
 
-			ledger_rejected:true,
+			ledger_rejected: true,
 		}
 	}
 }
 
 impl Options {
-
 	/// Clamp every bound into its documented range.
 	pub fn normalized(mut self) -> Self {
 		self.capacity = self.capacity.clamp(1, 4096);

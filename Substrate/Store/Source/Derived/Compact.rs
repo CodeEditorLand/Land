@@ -56,12 +56,10 @@ pub mod Schedule;
 pub mod Usage;
 
 /// Compact the store file under the default scheduler policy.
-pub fn Fn(Store:&Path) -> Result<bool, String> {
-
+pub fn Fn(Store: &Path) -> Result<bool, String> {
 	if !Store.is_file() {
 		return Err(format!(
 			"store absent: `{}` - nothing to compact",
-
 			Store.display()
 		));
 	}

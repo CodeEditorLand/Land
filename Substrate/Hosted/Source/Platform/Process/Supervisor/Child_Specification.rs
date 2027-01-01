@@ -30,109 +30,107 @@
 /// Declarative specification of one supervised child process.
 #[derive(Clone)]
 pub struct ChildSpecification {
-
 	/// Stable child identity: lease registry name, snapshot key and log
 	/// correlation prefix.
-	pub Name:String,
+	pub Name: String,
 
 	/// Command, arguments, environment, working directory and kill grace.
-	pub Command:crate::Process::Specification,
+	pub Command: crate::Process::Specification,
 
 	/// Declarative readiness probe evaluated after spawn.
-	pub Readiness:Readiness_Probe,
+	pub Readiness: Readiness_Probe,
 
 	/// Restart and backoff policy applied when the child exits on its own.
-	pub Restart:Restart_Policy,
+	pub Restart: Restart_Policy,
 
 	/// Lower values stop first in `Supervisor::Stop_All`.
-	pub Shutdown_Order:u32,
+	pub Shutdown_Order: u32,
 
 	/// Whether the child is owned by the host lifetime.
-	pub Ownership:Policy,
+	pub Ownership: Policy,
 
 	/// Grace passed to the owned lease and the tree-termination fallback.
-	pub Lease_Grace:Duration,
+	pub Lease_Grace: Duration,
 
 	/// Bounded chunk capacity of each log stream channel.
-	pub Log_Capacity:usize,
+	pub Log_Capacity: usize,
 
 	/// Synchronous sink for correlated logs and lifecycle events.
-	pub Event_Sink:Event_Sink,
+	pub Event_Sink: Event_Sink,
 }
 
 impl ChildSpecification {
-
 	/// A specification for `Name` running `Command` with documented defaults.
 	pub fn New(
-		Name:impl Into<String>,
+		Name: impl Into<String>,
 
-		Command:crate::Process::Specification,
+		Command: crate::Process::Specification,
 	) -> Self {
 		Self {
-			Name:Name.into(),
+			Name: Name.into(),
 
 			Command,
 
-			Readiness:Readiness_Probe::Immediate,
+			Readiness: Readiness_Probe::Immediate,
 
-			Restart:Restart_Policy::Never,
+			Restart: Restart_Policy::Never,
 
-			Shutdown_Order:0,
+			Shutdown_Order: 0,
 
-			Ownership:Policy::Owned,
+			Ownership: Policy::Owned,
 
-			Lease_Grace:Duration::from_millis(500),
+			Lease_Grace: Duration::from_millis(500),
 
-			Log_Capacity:256,
+			Log_Capacity: 256,
 
-			Event_Sink:Arc::new(|_Event| {}),
+			Event_Sink: Arc::new(|_Event| {}),
 		}
 	}
 
 	/// Replaces the readiness probe.
-	pub fn With_Readiness(mut self, Readiness:Readiness_Probe) -> Self {
+	pub fn With_Readiness(mut self, Readiness: Readiness_Probe) -> Self {
 		self.Readiness = Readiness;
 
 		self
 	}
 
 	/// Replaces the restart and backoff policy.
-	pub fn With_Restart(mut self, Restart:Restart_Policy) -> Self {
+	pub fn With_Restart(mut self, Restart: Restart_Policy) -> Self {
 		self.Restart = Restart;
 
 		self
 	}
 
 	/// Replaces the shutdown order.
-	pub fn With_Shutdown_Order(mut self, Shutdown_Order:u32) -> Self {
+	pub fn With_Shutdown_Order(mut self, Shutdown_Order: u32) -> Self {
 		self.Shutdown_Order = Shutdown_Order;
 
 		self
 	}
 
 	/// Replaces the ownership policy.
-	pub fn With_Ownership(mut self, Ownership:Policy) -> Self {
+	pub fn With_Ownership(mut self, Ownership: Policy) -> Self {
 		self.Ownership = Ownership;
 
 		self
 	}
 
 	/// Replaces the lease grace.
-	pub fn With_Lease_Grace(mut self, Lease_Grace:Duration) -> Self {
+	pub fn With_Lease_Grace(mut self, Lease_Grace: Duration) -> Self {
 		self.Lease_Grace = Lease_Grace;
 
 		self
 	}
 
 	/// Replaces the bounded log channel capacity.
-	pub fn With_Log_Capacity(mut self, Log_Capacity:usize) -> Self {
+	pub fn With_Log_Capacity(mut self, Log_Capacity: usize) -> Self {
 		self.Log_Capacity = Log_Capacity;
 
 		self
 	}
 
 	/// Replaces the correlated event and log sink.
-	pub fn With_Event_Sink(mut self, Event_Sink:Event_Sink) -> Self {
+	pub fn With_Event_Sink(mut self, Event_Sink: Event_Sink) -> Self {
 		self.Event_Sink = Event_Sink;
 
 		self
@@ -140,8 +138,7 @@ impl ChildSpecification {
 }
 
 impl std::fmt::Debug for ChildSpecification {
-
-	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, Formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter
 			.debug_struct("ChildSpecification")
 			.field("Name", &self.Name)
@@ -159,5 +156,4 @@ impl std::fmt::Debug for ChildSpecification {
 use std::{sync::Arc, time::Duration};
 
 use super::{Event_Sink, Readiness_Probe, Restart_Policy};
-
 use crate::Platform::Process::Policy;

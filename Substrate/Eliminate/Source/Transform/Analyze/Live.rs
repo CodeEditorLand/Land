@@ -30,11 +30,12 @@
 //! - Is conservative: keeping a safe binding is preferred to inlining one whose
 //!   free variable has been moved.
 //!
-//! Implementation detail: `Collect::FreeIdentifierCollector::CollectFreeIdentifierCollector`,
+//! Implementation detail:
+//! `Collect::FreeIdentifierCollector::CollectFreeIdentifierCollector`,
 //! `Collect::CollectFreeIdentifiers::Fn`, `Collect::CollectTokenNames::Fn`,
 //! `Collect::CollectFormatNames::Fn`, `Collect::PushName::Fn`,
-//! `Move::IsMovedInStmts::Fn` and `Move::MoveDetector::MoveMoveDetector` are the walks
-//! this module alone performs.
+//! `Move::IsMovedInStmts::Fn` and `Move::MoveDetector::MoveMoveDetector` are
+//! the walks this module alone performs.
 
 pub mod AtUse;
 

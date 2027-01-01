@@ -2,14 +2,12 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("fallback");
 
 	let Release = Fixture.Put("release", "Rest");
 
 	assert_eq!(
 		Constructive::Requirement::Binary::Fn("Rest", &Fixture.Root, false),
-
 		Release
 	);
 
@@ -17,7 +15,6 @@ fn Fn() {
 
 	assert_eq!(
 		Constructive::Requirement::Binary::Fn("Maintain", &Fixture.Root, true),
-
 		Debug
 	);
 }

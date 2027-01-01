@@ -20,15 +20,14 @@
 pub struct Skip;
 
 impl Skip {
-
 	/// Pass `value` through when `condition` holds, otherwise skip it with
 	/// `reason`.
 	pub fn guard<T>(
-		condition:bool,
+		condition: bool,
 
-		value:T,
+		value: T,
 
-		reason:impl Into<String>,
+		reason: impl Into<String>,
 	) -> super::Outcome<T> {
 		if condition {
 			super::Outcome::delivered(value)
@@ -40,11 +39,11 @@ impl Skip {
 	/// Pass `value` through when `predicate(&value)` holds, otherwise skip it
 	/// with `reason`.
 	pub fn filter<T, P>(
-		value:T,
+		value: T,
 
-		predicate:P,
+		predicate: P,
 
-		reason:impl Into<String>,
+		reason: impl Into<String>,
 	) -> super::Outcome<T>
 	where
 		P: FnOnce(&T) -> bool, {

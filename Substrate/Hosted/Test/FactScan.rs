@@ -44,15 +44,12 @@ use Hosted::{
 	FactScan::{Digest, Key, Lock, Parallel, Record, Stats, Version},
 	Time::{Manual_Clock, System_Clock},
 };
-
 use serde::{Deserialize, Serialize};
-
 use TestSupport::Scratch;
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "Kind", content = "Value")]
 enum Payload {
-
 	Contribution(Vec<String>),
 
 	Symbols { Enums: Vec<(String, String)>, Consts: Vec<(String, String)> },
@@ -61,7 +58,6 @@ enum Payload {
 /// Spawns a short-lived child, waits for it to exit and returns its now-dead
 /// PID so dead-holder takeover is proven through the real OS liveness probe.
 fn Dead_PID() -> u32 {
-
 	#[cfg(windows)]
 	let mut Child = std::process::Command::new("cmd")
 		.args(["/C", "exit", "0"])
@@ -80,7 +76,6 @@ fn Dead_PID() -> u32 {
 
 	assert!(
 		!Hosted::Platform::Process::Is_Alive(PID),
-
 		"spawned child PID {PID} must be dead"
 	);
 
@@ -89,7 +84,6 @@ fn Dead_PID() -> u32 {
 
 #[test]
 fn Key_Material_Is_Ordered_And_NUL_Separated() {
-
 	let Material =
 		"land.fact-cache/1\0contribution\0v1\0vs/a.ts\0abc\0kinds\0enums";
 
@@ -98,60 +92,41 @@ fn Key_Material_Is_Ordered_And_NUL_Separated() {
 	assert_eq!(
 		Key::Of(
 			"land.fact-cache/1",
-
 			"contribution",
-
 			"v1",
-
 			"vs/a.ts",
-
 			"abc",
-
 			&["kinds", "enums"]
 		),
-
 		Expected
 	);
 
 	assert_ne!(
 		Key::Of(
 			"land.fact-cache/1",
-
 			"contribution",
-
 			"v1",
-
 			"vs/a.ts",
-
 			"abc",
-
 			&["enums", "kinds"]
 		),
-
 		Expected
 	);
 
 	assert_ne!(
 		Key::Of(
 			"land.fact-cache/1",
-
 			"symbols",
-
 			"v1",
-
 			"vs/a.ts",
-
 			"abc",
-
 			&["kinds", "enums"]
 		),
-
 		Expected
 	);
 
 	assert_eq!(
 		Key::Of("land.fact-cache/1", "symbols", "v1", "vs/a.ts", "abc", &[]),
-
 		Hosted::Digest::Bytes::Fn(
 			b"land.fact-cache/1\0symbols\0v1\0vs/a.ts\0abc"
 		)
@@ -160,32 +135,23 @@ fn Key_Material_Is_Ordered_And_NUL_Separated() {
 	assert_ne!(
 		Key::Of(
 			"land.fact-cache/2",
-
 			"contribution",
-
 			"v1",
-
 			"vs/a.ts",
-
 			"abc",
-
 			&["kinds", "enums"]
 		),
-
 		Expected,
-
 		"a schema bump changes every key"
 	);
 }
 
 #[test]
 fn Digest_JSON_And_Pairs_Match_Their_Material() {
-
 	let Values = vec![String::from("a"), String::from("b")];
 
 	assert_eq!(
 		Digest::JSON::Fn(&Values),
-
 		Some(Hosted::Digest::Bytes::Fn(br#"["a","b"]"#))
 	);
 
@@ -197,7 +163,6 @@ fn Digest_JSON_And_Pairs_Match_Their_Material() {
 
 	assert_eq!(
 		Digest::Pairs::Fn(&Table),
-
 		Hosted::Digest::Bytes::Fn(b"1:A3:one1:B3:two")
 	);
 
@@ -214,7 +179,6 @@ fn Digest_JSON_And_Pairs_Match_Their_Material() {
 
 	assert_eq!(
 		Digest::JSON::Fn(&Many),
-
 		Some(Hosted::Digest::Bytes::Fn(&serde_json::to_vec(&Many).unwrap()))
 	);
 
@@ -236,28 +200,20 @@ fn Digest_JSON_And_Pairs_Match_Their_Material() {
 
 	assert_eq!(
 		Digest::Pairs::Fn(&Big),
-
 		Hosted::Digest::Bytes::Fn(Material.as_bytes())
 	);
 }
 
 #[test]
 fn Record_Envelope_Roundtrips_And_Rejects_Foreign_Identity() {
-
 	let Record: Record::FactScanRecordRow<Payload> =
 		Record::FactScanRecordRow::New(
 			"key-1",
-
 			"v1",
-
 			"vs/a.ts",
-
 			"content-sha",
-
 			"kinds-sha",
-
 			"enums-sha",
-
 			Payload::Contribution(vec![String::from("row")]),
 		);
 
@@ -275,15 +231,10 @@ fn Record_Envelope_Roundtrips_And_Rejects_Foreign_Identity() {
 
 	assert!(Decoded.Matches(
 		"key-1",
-
 		"v1",
-
 		"vs/a.ts",
-
 		"content-sha",
-
 		"kinds-sha",
-
 		"enums-sha"
 	));
 
@@ -291,102 +242,66 @@ fn Record_Envelope_Roundtrips_And_Rejects_Foreign_Identity() {
 
 	assert!(!Decoded.Matches(
 		"key-2",
-
 		"v1",
-
 		"vs/a.ts",
-
 		"content-sha",
-
 		"kinds-sha",
-
 		"enums-sha"
 	));
 
 	assert!(!Decoded.Matches(
 		"key-1",
-
 		"v2",
-
 		"vs/a.ts",
-
 		"content-sha",
-
 		"kinds-sha",
-
 		"enums-sha"
 	));
 
 	assert!(!Decoded.Matches(
 		"key-1",
-
 		"v1",
-
 		"vs/b.ts",
-
 		"content-sha",
-
 		"kinds-sha",
-
 		"enums-sha"
 	));
 
 	assert!(!Decoded.Matches(
 		"key-1",
-
 		"v1",
-
 		"vs/a.ts",
-
 		"other-sha",
-
 		"kinds-sha",
-
 		"enums-sha"
 	));
 
 	assert!(!Decoded.Matches(
 		"key-1",
-
 		"v1",
-
 		"vs/a.ts",
-
 		"content-sha",
-
 		"other-kinds",
-
 		"enums-sha"
 	));
 
 	assert!(!Decoded.Matches(
 		"key-1",
-
 		"v1",
-
 		"vs/a.ts",
-
 		"content-sha",
-
 		"kinds-sha",
-
 		"other-enums"
 	));
 
 	let Rejected: Record::FactScanRecordRow<Payload> =
 		Record::FactScanRecordRow::New(
 			"key-1",
-
 			"v1",
-
 			"vs/a.ts",
-
 			"content-sha",
-
 			"kinds-sha",
-
 			"enums-sha",
-
 			Payload::Contribution(vec![String::from("row")]),
 		);
 
@@ -394,15 +309,10 @@ fn Record_Envelope_Roundtrips_And_Rejects_Foreign_Identity() {
 		Rejected
 			.Into_Data(
 				"key-1",
-
 				"v1",
-
 				"vs/a.ts",
-
 				"content-sha",
-
 				"kinds-sha",
-
 				"other-enums"
 			)
 			.is_none()
@@ -411,15 +321,10 @@ fn Record_Envelope_Roundtrips_And_Rejects_Foreign_Identity() {
 	let Accepted = Decoded
 		.Into_Data(
 			"key-1",
-
 			"v1",
-
 			"vs/a.ts",
-
 			"content-sha",
-
 			"kinds-sha",
-
 			"enums-sha",
 		)
 		.expect("matching identity is accepted");
@@ -435,35 +340,25 @@ fn Record_Envelope_Roundtrips_And_Rejects_Foreign_Identity() {
 
 	assert!(!Foreign.Matches(
 		"key-1",
-
 		"v1",
-
 		"vs/a.ts",
-
 		"content-sha",
-
 		"kinds-sha",
-
 		"enums-sha"
 	));
 }
 
 #[test]
 fn Exclusive_Lock_Is_RAII_Refuses_Live_Stale_And_Cancelled() {
-
 	let Root = Scratch::Dir::Fn("hosted-factscan", "lock");
 
 	let Path = Root.join("cache.lock");
 
 	let Live = Lock::Exclusive::Fn(
 		&Path,
-
 		Duration::from_millis(50),
-
 		Duration::from_secs(3600),
-
 		None,
-
 		&System_Clock::New(),
 	)
 	.expect("first lock");
@@ -472,13 +367,9 @@ fn Exclusive_Lock_Is_RAII_Refuses_Live_Stale_And_Cancelled() {
 
 	let Held = Lock::Exclusive::Fn(
 		&Path,
-
 		Duration::from_millis(25),
-
 		Duration::from_secs(3600),
-
 		None,
-
 		&System_Clock::New(),
 	);
 
@@ -486,7 +377,6 @@ fn Exclusive_Lock_Is_RAII_Refuses_Live_Stale_And_Cancelled() {
 
 	assert!(
 		Held.err().expect("held error").contains("held by another run"),
-
 		"refusal names the live holder"
 	);
 
@@ -498,13 +388,9 @@ fn Exclusive_Lock_Is_RAII_Refuses_Live_Stale_And_Cancelled() {
 
 	let Cancelled = Lock::Exclusive::Fn(
 		&Path,
-
 		Duration::from_millis(25),
-
 		Duration::from_secs(3600),
-
 		Some(&Cancel),
-
 		&System_Clock::New(),
 	);
 
@@ -517,13 +403,9 @@ fn Exclusive_Lock_Is_RAII_Refuses_Live_Stale_And_Cancelled() {
 
 	let Taken = Lock::Exclusive::Fn(
 		&Path,
-
 		Duration::from_millis(25),
-
 		Duration::ZERO,
-
 		None,
-
 		&System_Clock::New(),
 	)
 	.expect("stale lock is taken over");
@@ -539,7 +421,6 @@ fn Exclusive_Lock_Is_RAII_Refuses_Live_Stale_And_Cancelled() {
 
 #[test]
 fn Exclusive_Lock_Refuses_Live_Holder_And_Foreign_Lock_Until_Age_Fallback() {
-
 	let Root = Scratch::Dir::Fn("hosted-factscan", "lock-live");
 
 	let Path = Root.join("cache.lock");
@@ -552,13 +433,9 @@ fn Exclusive_Lock_Refuses_Live_Holder_And_Foreign_Lock_Until_Age_Fallback() {
 
 	let Held = Lock::Exclusive::Fn(
 		&Path,
-
 		Duration::ZERO,
-
 		Duration::from_secs(3600),
-
 		None,
-
 		&Manual_Clock::New(0),
 	);
 
@@ -568,9 +445,7 @@ fn Exclusive_Lock_Refuses_Live_Holder_And_Foreign_Lock_Until_Age_Fallback() {
 
 	assert_eq!(
 		std::fs::read_to_string(&Path).expect("lock text"),
-
 		Live,
-
 		"refusal leaves the live holder's lock untouched"
 	);
 
@@ -581,13 +456,9 @@ fn Exclusive_Lock_Refuses_Live_Holder_And_Foreign_Lock_Until_Age_Fallback() {
 
 		let Refused = Lock::Exclusive::Fn(
 			&Path,
-
 			Duration::ZERO,
-
 			Duration::from_secs(3600),
-
 			None,
-
 			&Manual_Clock::New(0),
 		);
 
@@ -600,13 +471,9 @@ fn Exclusive_Lock_Refuses_Live_Holder_And_Foreign_Lock_Until_Age_Fallback() {
 
 	let Taken = Lock::Exclusive::Fn(
 		&Path,
-
 		Duration::ZERO,
-
 		Duration::from_secs(3600),
-
 		None,
-
 		&Manual_Clock::New(10_000_000_000_000_000),
 	)
 	.expect("mtime age fallback takes over an unparseable lock");
@@ -615,7 +482,6 @@ fn Exclusive_Lock_Refuses_Live_Holder_And_Foreign_Lock_Until_Age_Fallback() {
 		std::fs::read_to_string(&Path)
 			.expect("lock text")
 			.contains(&format!("pid={}", std::process::id())),
-
 		"the new holder records its PID"
 	);
 
@@ -628,7 +494,6 @@ fn Exclusive_Lock_Refuses_Live_Holder_And_Foreign_Lock_Until_Age_Fallback() {
 
 #[test]
 fn Exclusive_Lock_Takes_Over_A_Dead_PID_Despite_Fresh_Mtime() {
-
 	let Root = Scratch::Dir::Fn("hosted-factscan", "lock-dead");
 
 	let Path = Root.join("cache.lock");
@@ -643,13 +508,9 @@ fn Exclusive_Lock_Takes_Over_A_Dead_PID_Despite_Fresh_Mtime() {
 	// provably dead recorded PID makes this lock stale.
 	let Taken = Lock::Exclusive::Fn(
 		&Path,
-
 		Duration::ZERO,
-
 		Duration::from_secs(3600),
-
 		None,
-
 		&Manual_Clock::New(0),
 	)
 	.expect("dead holder lock is taken over immediately");
@@ -658,13 +519,11 @@ fn Exclusive_Lock_Takes_Over_A_Dead_PID_Despite_Fresh_Mtime() {
 
 	assert!(
 		Text.contains(&format!("pid={}", std::process::id())),
-
 		"new holder records its PID: {Text}"
 	);
 
 	assert!(
 		!Text.contains(&format!("pid={Dead} ")),
-
 		"dead holder PID is replaced: {Text}"
 	);
 
@@ -677,7 +536,6 @@ fn Exclusive_Lock_Takes_Over_A_Dead_PID_Despite_Fresh_Mtime() {
 
 #[test]
 fn Exclusive_Lock_Cancellation_Leaves_A_Dead_Holder_Lock_Untouched() {
-
 	let Root = Scratch::Dir::Fn("hosted-factscan", "lock-cancel");
 
 	let Path = Root.join("cache.lock");
@@ -692,13 +550,9 @@ fn Exclusive_Lock_Cancellation_Leaves_A_Dead_Holder_Lock_Untouched() {
 
 	let Cancelled = Lock::Exclusive::Fn(
 		&Path,
-
 		Duration::ZERO,
-
 		Duration::from_secs(3600),
-
 		Some(&Cancel),
-
 		&Manual_Clock::New(0),
 	);
 
@@ -708,9 +562,7 @@ fn Exclusive_Lock_Cancellation_Leaves_A_Dead_Holder_Lock_Untouched() {
 
 	assert_eq!(
 		std::fs::read_to_string(&Path).expect("lock text"),
-
 		Seeded,
-
 		"cancellation must not remove an existing lock, even a dead-holder one"
 	);
 
@@ -719,20 +571,15 @@ fn Exclusive_Lock_Cancellation_Leaves_A_Dead_Holder_Lock_Untouched() {
 
 #[test]
 fn Manual_Clock_Drives_Lock_Wait_And_Stale_Takeover_Without_Sleeping() {
-
 	let Root = Scratch::Dir::Fn("hosted-factscan", "manual-lock");
 
 	let Path = Root.join("cache.lock");
 
 	let Live = Lock::Exclusive::Fn(
 		&Path,
-
 		Duration::from_millis(50),
-
 		Duration::from_secs(3600),
-
 		None,
-
 		&Manual_Clock::New(1_700_000_000_000),
 	)
 	.expect("first lock");
@@ -741,13 +588,9 @@ fn Manual_Clock_Drives_Lock_Wait_And_Stale_Takeover_Without_Sleeping() {
 	// refused immediately without the real 25 ms poll sleep.
 	let Refused = Lock::Exclusive::Fn(
 		&Path,
-
 		Duration::ZERO,
-
 		Duration::from_secs(3600),
-
 		None,
-
 		&Manual_Clock::New(1_700_000_000_000),
 	);
 
@@ -767,13 +610,9 @@ fn Manual_Clock_Drives_Lock_Wait_And_Stale_Takeover_Without_Sleeping() {
 
 	let Taken = Lock::Exclusive::Fn(
 		&Path,
-
 		Duration::ZERO,
-
 		Duration::from_secs(3600),
-
 		None,
-
 		&Future,
 	)
 	.expect("stale lock is taken over on manual wall time");
@@ -782,7 +621,6 @@ fn Manual_Clock_Drives_Lock_Wait_And_Stale_Takeover_Without_Sleeping() {
 
 	assert!(
 		Text.contains(&format!("at={}", Future.Wall_Seconds())),
-
 		"lock timestamp comes from the injected clock: {Text}"
 	);
 
@@ -793,7 +631,6 @@ fn Manual_Clock_Drives_Lock_Wait_And_Stale_Takeover_Without_Sleeping() {
 
 #[test]
 fn Parallel_Helpers_Preserve_Order_And_Clamp_Workers() {
-
 	assert_eq!(Parallel::Threads(1), 1);
 
 	assert_eq!(Parallel::Threads(4), 4);
@@ -817,7 +654,6 @@ fn Parallel_Helpers_Preserve_Order_And_Clamp_Workers() {
 
 #[test]
 fn Stats_Render_The_Diagnostic_Line_And_Version_Is_Stamped() {
-
 	let Stats = Stats::FactScanStatsRow {
 		Files: 2,
 
@@ -874,7 +710,6 @@ fn Stats_Render_The_Diagnostic_Line_And_Version_Is_Stamped() {
 
 	assert_eq!(
 		Stats.Line(),
-
 		"files=2 scanned=1 skipped=1 cached=1 parsed=1 symbols_cached=0 \
 		 symbols_parsed=0 bytes_read=10 bytes_cached=5 cache_writes=1 \
 		 cache_errors=0 pruned=0 cache=on cache_read_only=off threads=2 \
@@ -905,7 +740,6 @@ fn Stats_Render_The_Diagnostic_Line_And_Version_Is_Stamped() {
 
 	assert!(
 		!Stamped.contains(':'),
-
 		"the semantic version must not embed an executable size:mtime stamp: {Stamped}"
 	);
 
@@ -917,7 +751,6 @@ fn Stats_Render_The_Diagnostic_Line_And_Version_Is_Stamped() {
 
 #[test]
 fn Configuration_Resolve_Reads_Gate_And_Overrides() {
-
 	use Hosted::FactScan::Configuration::{
 		Default_Batch_Bytes,
 		Default_Batch_Records,
@@ -937,13 +770,9 @@ fn Configuration_Resolve_Reads_Gate_And_Overrides() {
 
 	let Names = [
 		Gate_Env,
-
 		Directory_Env,
-
 		Max_Bytes_Env,
-
 		Threads_Env,
-
 		"CARGO_TARGET_DIR",
 	];
 
@@ -988,7 +817,6 @@ fn Configuration_Resolve_Reads_Gate_And_Overrides() {
 
 	assert!(
 		!Resolve::Fn(&Fallback, "v1-off").Enabled,
-
 		"an explicit false value disables the cache"
 	);
 
@@ -1034,7 +862,6 @@ fn Configuration_Resolve_Reads_Gate_And_Overrides() {
 
 	assert_eq!(
 		Target.Directory,
-
 		PathBuf::from("target-root").join("fact-cache")
 	);
 
@@ -1056,7 +883,6 @@ fn Configuration_Resolve_Reads_Gate_And_Overrides() {
 
 #[test]
 fn FactSnapshot_Streams_Large_Table_And_Input_Files() {
-
 	use Hosted::FactSnapshot::Manifest;
 
 	let Dir = Scratch::Dir::Fn("hosted-factsnapshot", "stream");
@@ -1094,7 +920,6 @@ fn FactSnapshot_Streams_Large_Table_And_Input_Files() {
 
 	assert_eq!(
 		Manifest.Inputs.get(&String::from("input.bin")).map(String::as_str),
-
 		Some(Expected_Input.as_str())
 	);
 
@@ -1125,7 +950,6 @@ fn FactSnapshot_Streams_Large_Table_And_Input_Files() {
 
 #[test]
 fn FactSnapshot_Parallel_Table_And_Input_Verification_Is_Ordered_And_Repeats() {
-
 	use Hosted::FactSnapshot::Manifest;
 
 	let Dir = Scratch::Dir::Fn("hosted-factsnapshot", "parallel");
@@ -1194,9 +1018,7 @@ fn FactSnapshot_Parallel_Table_And_Input_Verification_Is_Ordered_And_Repeats() {
 	assert!(
 		Sequential.0[0].Detail.starts_with("alpha.json:")
 			&& Sequential.0[1].Detail.starts_with("gamma.json:"),
-
 		"table problems keep BBTreeMap key order: {:?}",
-
 		Sequential.0
 	);
 
@@ -1208,9 +1030,7 @@ fn FactSnapshot_Parallel_Table_And_Input_Verification_Is_Ordered_And_Repeats() {
 	assert!(
 		Input_Problems[0].Detail.starts_with("first.bin:")
 			&& Input_Problems[1].Detail.starts_with("third.bin:"),
-
 		"input problems keep BBTreeMap key order: {:?}",
-
 		Input_Problems
 	);
 
@@ -1233,13 +1053,11 @@ fn FactSnapshot_Parallel_Table_And_Input_Verification_Is_Ordered_And_Repeats() {
 
 		assert_eq!(
 			Tables, Sequential,
-
 			"concurrent table verification equals the sequential pass"
 		);
 
 		assert_eq!(
 			Inputs, Input_Problems,
-
 			"concurrent input verification equals the sequential pass"
 		);
 	}

@@ -2,10 +2,7 @@
 //!
 //! original if nothing changed).
 
-pub fn Fn(Source:&str) -> String {
-
-	transform_with(Source, Options::New::Fn())
-}
+pub fn Fn(Source: &str) -> String { transform_with(Source, Options::New::Fn()) }
 
 use Eliminate::{Contract::Options, Transform};
 

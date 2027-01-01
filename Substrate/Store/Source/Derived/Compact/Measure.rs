@@ -2,11 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Store>) -> Result<Usage::CompactUsage, String>` MUST refuse an absent store
-//!   without creating it, open the shared single-writer handle through
-//!   `Tabular::Storage::Open::Access::Write`, begin one empty write transaction,
-//!   read redb's `DatabaseStats`, abort the transaction without committing and
-//!   drop the handle; it never changes a row, commits or compacts.
+//! - `Fn(<Store>) -> Result<Usage::CompactUsage, String>` MUST refuse an absent
+//!   store without creating it, open the shared single-writer handle through
+//!   `Tabular::Storage::Open::Access::Write`, begin one empty write
+//!   transaction, read redb's `DatabaseStats`, abort the transaction without
+//!   committing and drop the handle; it never changes a row, commits or
+//!   compacts.
 //! - The on-disk file length plus the measured page usage derive
 //!   `Usage::CompactUsage`.
 //!
@@ -22,8 +23,7 @@
 //!   databases avoid the compaction itself.
 
 /// Measure one redb database's on-disk usage and free-page estimate.
-pub fn Fn(Store:&Path) -> Result<Usage::CompactUsage, String> {
-
+pub fn Fn(Store: &Path) -> Result<Usage::CompactUsage, String> {
 	if !Store.is_file() {
 		return Err(format!("store absent: `{}`", Store.display()));
 	}
@@ -61,14 +61,12 @@ pub fn Fn(Store:&Path) -> Result<Usage::CompactUsage, String> {
 
 	let Free_Basis_Points = Hosted::Stage::Budget::Ratio_Basis_Points(
 		File_Bytes,
-
 		Reclaimable_Bytes,
 	);
 
 	let Write_Amplification_Basis_Points =
 		Hosted::Stage::Budget::Ratio_Basis_Points(
 			Reclaimable_Bytes,
-
 			Allocated_Bytes,
 		);
 

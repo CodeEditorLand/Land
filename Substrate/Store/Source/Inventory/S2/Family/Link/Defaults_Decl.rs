@@ -2,17 +2,16 @@
 
 /// The stored seed link: the boot program file to its control-flow template.
 pub(super) fn Fn() -> Vec<Type> {
-
 	let mut Row = Type {
-		Digest:String::new(),
+		Digest: String::new(),
 
-		From:String::from(
+		From: String::from(
 			"Element/Rest/Configuration/Source/Rewrite/Program/Boot/Main.ts",
 		),
 
-		Kind:String::from("File"),
+		Kind: String::from("File"),
 
-		To:String::from("ControlFlow/Boot.Advance"),
+		To: String::from("ControlFlow/Boot.Advance"),
 	};
 
 	Row.Digest = Digest_For::Fn(&Row);

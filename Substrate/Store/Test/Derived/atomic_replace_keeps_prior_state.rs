@@ -1,41 +1,39 @@
 //! # LibraryStore::Test::Derived::atomic_replace_keeps_prior_state: a refused replace leaves rows and metadata intact
 
-fn Make(Key:&str) -> Row::DerivedRowType {
-
+fn Make(Key: &str) -> Row::DerivedRowType {
 	Row::DerivedRowType {
-		Kind:Kind::DerivedKindEnum::DecisionPolicy,
+		Kind: Kind::DerivedKindEnum::DecisionPolicy,
 
-		Key:Key.to_string(),
+		Key: Key.to_string(),
 
-		Values:vec![
+		Values: vec![
 			Column::DerivedColumn {
-				Name:String::from("Kind"),
+				Name: String::from("Kind"),
 
-				Value:Value::DerivedValueEnum::Text(String::from("OperationClass")),
+				Value: Value::DerivedValueEnum::Text(String::from(
+					"OperationClass",
+				)),
 			},
-
 			Column::DerivedColumn {
-				Name:String::from("Key"),
+				Name: String::from("Key"),
 
-				Value:Value::DerivedValueEnum::Text(Key.to_string()),
+				Value: Value::DerivedValueEnum::Text(Key.to_string()),
 			},
-
 			Column::DerivedColumn {
-				Name:String::from("Reason"),
+				Name: String::from("Reason"),
 
-				Value:Value::DerivedValueEnum::Text(String::from("sample")),
+				Value: Value::DerivedValueEnum::Text(String::from("sample")),
 			},
 		],
 
-		Provenance:String::from("Test.Derived"),
+		Provenance: String::from("Test.Derived"),
 
-		Source_Digest:String::new(),
+		Source_Digest: String::new(),
 	}
 }
 
 #[test]
 fn Fn() {
-
 	let Store = crate::Support::Shared::Scratch::Fn("derived-atomic");
 
 	let First = vec![Make("one"), Make("two")];
@@ -67,16 +65,18 @@ fn Fn() {
 	let mut Bad = Make("three");
 
 	Bad.Values.push(Column::DerivedColumn {
-		Name:String::from("Owner"),
+		Name: String::from("Owner"),
 
-		Value:Value::DerivedValueEnum::Text(String::from("Sky")),
+		Value: Value::DerivedValueEnum::Text(String::from("Sky")),
 	});
 
-	assert!(Replace::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy, &[Bad]).is_err());
+	assert!(
+		Replace::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy, &[Bad])
+			.is_err()
+	);
 
 	assert_eq!(
 		Read::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy).expect("reads"),
-
 		First
 	);
 
@@ -108,14 +108,13 @@ fn Fn() {
 
 	assert_eq!(
 		Read::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy).expect("reads"),
-
 		First
 	);
 
 	// Replacing with an empty set clears the table and seals zero-row metadata.
 	assert_eq!(
-		Replace::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy, &[]).expect("clears"),
-
+		Replace::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy, &[])
+			.expect("clears"),
 		0
 	);
 
@@ -131,7 +130,6 @@ fn Fn() {
 }
 
 use redb::{ReadableDatabase, ReadableTable};
-
 use LibraryStore::Derived::{
 	Audit,
 	Column,

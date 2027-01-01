@@ -10,7 +10,6 @@
 //! - Returns the single buffer; no second join copy is made.
 
 impl TextBuilderRow {
-
 	/// Consumes the builder and returns the accumulated text.
 	pub fn Finish(self) -> String { self.Buffer }
 }

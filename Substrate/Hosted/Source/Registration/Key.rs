@@ -3,7 +3,6 @@
 /// One registration key: a numeric handle, a stable identifier or a selector.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Key {
-
 	/// Numeric provider handle.
 	Handle(u64),
 
@@ -15,7 +14,6 @@ pub enum Key {
 }
 
 impl Key {
-
 	/// Returns the key kind.
 	pub fn Kind(&self) -> Key_Kind {
 		match self {
@@ -52,8 +50,7 @@ impl Key {
 }
 
 impl std::fmt::Display for Key {
-
-	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, Formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter.write_str(&self.As_Str())
 	}
 }

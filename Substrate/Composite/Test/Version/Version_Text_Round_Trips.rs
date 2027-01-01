@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	for Text in ["0.1", "1.2", "0.1.0", "1.2.3", "10.20.30"] {
 		let Each = Version::Parse(Text).expect("valid version parses");
 

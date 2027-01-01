@@ -25,16 +25,14 @@ use super::{BytePort, BytePortReceiver};
 
 /// Build a byte-budgeted typed port and its matching receiver.
 pub fn byte_bounded<T, F>(
-	capacity:usize,
+	capacity: usize,
 
-	max_bytes:usize,
+	max_bytes: usize,
 
-	cost:F,
+	cost: F,
 ) -> (BytePort<T>, BytePortReceiver<T>)
-
 where
 	F: Fn(&T) -> usize + Send + Sync + 'static, {
-
 	let capacity = capacity.clamp(1, Semaphore::MAX_PERMITS);
 
 	let max_bytes =
@@ -44,21 +42,20 @@ where
 
 	let bytes = Arc::new(Semaphore::new(max_bytes));
 
-	let cost:Arc<dyn Fn(&T) -> usize + Send + Sync + 'static> = Arc::new(cost);
+	let cost: Arc<dyn Fn(&T) -> usize + Send + Sync + 'static> = Arc::new(cost);
 
 	(
 		BytePort {
 			sender,
 
-			bytes:bytes.clone(),
+			bytes: bytes.clone(),
 
-			cost:cost.clone(),
+			cost: cost.clone(),
 
-			closed:Arc::new(AtomicBool::new(false)),
+			closed: Arc::new(AtomicBool::new(false)),
 
 			max_bytes,
 		},
-
 		BytePortReceiver { receiver, bytes, cost },
 	)
 }

@@ -3,16 +3,14 @@
 /// Move one candidate to a new status (`Admitted`, `Refused`, `Retired`);
 /// returns the row. Admission is a separate actor's act, recorded here.
 pub fn Fn(
-	Store:&std::path::Path,
+	Store: &std::path::Path,
 
-	ID:&str,
+	ID: &str,
 
-	Status:&str,
+	Status: &str,
 ) -> Result<Type, String> {
-
 	S!(Guard(
 		["Proposed", "Admitted", "Refused", "Retired"].contains(&Status),
-
 		format!("unknown candidate status `{Status}`")
 	));
 

@@ -13,8 +13,7 @@
 //! - Does not write the module; the generator owns the write decision.
 
 /// Render the build info as TypeScript constants.
-pub fn Fn(Info:&Struct) -> String {
-
+pub fn Fn(Info: &Struct) -> String {
 	let mut Out = String::from(
 		"// Single source of truth: Element/Sky/Public/product.json and the resolved build environment.\n//\n// Every TypeScript consumer imports this module instead of hardcoding build\n// version metadata.\n\n",
 	);
@@ -64,9 +63,7 @@ pub fn Fn(Info:&Struct) -> String {
 	for (Key, Value) in Attributes(Info) {
 		Out.push_str(&format!(
 			"\t{{ key: {}, value: {} }},\n",
-
 			Quote(Key),
-
 			Quote(&Value)
 		));
 	}
@@ -86,25 +83,19 @@ pub fn Fn(Info:&Struct) -> String {
 	Out
 }
 
-fn Field(Out:&mut String, Name:&str, Value:&str) {
-
+fn Field(Out: &mut String, Name: &str, Value: &str) {
 	Out.push_str(&format!("\t{Name}: {Value},\n"));
 }
 
-fn Quote(Value:&str) -> String {
-
+fn Quote(Value: &str) -> String {
 	serde_json::to_string(Value).unwrap_or_else(|_| String::from("\"\""))
 }
 
-fn Attributes(Info:&Struct) -> Vec<(&'static str, String)> {
-
+fn Attributes(Info: &Struct) -> Vec<(&'static str, String)> {
 	vec![
 		("service.version", Info.Version.clone()),
-
 		("land.build.channel", Info.Channel.clone()),
-
 		("land.build.kind", Info.Build_Kind.clone()),
-
 		("land.build.platform", Info.Platform.clone()),
 	]
 }

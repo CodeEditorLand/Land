@@ -1,8 +1,7 @@
 //! # Eliminate::Contract::Language::Of: the extension table
 
 /// The source kind a path's extension names, or `None` for an asset.
-pub fn Fn(Path:&Path) -> Option<ContractLanguage> {
-
+pub fn Fn(Path: &Path) -> Option<ContractLanguage> {
 	match Path.extension().and_then(|Each| Each.to_str()).unwrap_or("") {
 		"rs" => Some(ContractLanguage::Rust),
 

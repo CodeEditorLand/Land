@@ -6,8 +6,7 @@
 /// # Errors
 ///
 /// Returns the first declaration, parse or malformed-member reason.
-pub fn Fn(Module:&Model::Module::ModelModule) -> Result<String, String> {
-
+pub fn Fn(Module: &Model::Module::ModelModule) -> Result<String, String> {
 	Machine::Render_Module(Module)
 }
 

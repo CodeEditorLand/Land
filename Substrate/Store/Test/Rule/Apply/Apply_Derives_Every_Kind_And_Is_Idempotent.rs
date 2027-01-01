@@ -7,25 +7,20 @@
 
 #[test]
 fn Fn() {
-
 	let Existing = vec![Rail_Row("Rail/A", "On"), Rail_Row("Rail/B", "Off")];
 
 	let Rules = vec![
 		Rule_Row("All", "Rail/All", "All", &["Rail/A", "Rail/B"]),
-
 		Rule_Row("Any", "Rail/Any", "Any", &["Rail/A", "Rail/B"]),
-
 		Rule_Row("Not", "Rail/Not", "Not", &["Rail/B"]),
-
 		Rule_Row("Implies", "Rail/Implies", "Implies", &["Rail/A", "Rail/B"]),
-
 		Rule_Row("Unless", "Rail/Unless", "Unless", &["Rail/A", "Rail/B"]),
 	];
 
 	let (Rails, Touches) =
 		Rule::Apply::Fn(&Existing, &Rules, 4).expect("folds");
 
-	let State = |ID:&str| {
+	let State = |ID: &str| {
 		Rails.iter().find(|Each| Each.ID == ID).map(|Each| Each.State.clone())
 	};
 

@@ -3,7 +3,6 @@
 use std::sync::LazyLock;
 
 use bbtree::unsync::BBTreeSet;
-
 use Reactor::Capability::{
 	Capability,
 	CapabilitySet,
@@ -13,21 +12,19 @@ use Reactor::Capability::{
 	Route,
 };
 
-static DEFAULT_PLAN:LazyLock<Plan> = LazyLock::new(|| {
+static DEFAULT_PLAN: LazyLock<Plan> = LazyLock::new(|| {
 	let alpha = Capability::new("alpha");
 
 	let beta = Capability::new("beta");
 
 	Plan::assemble(
 		&[Requirement::Legacy(alpha), Requirement::Degraded(beta)],
-
 		&CapabilitySet::from(&[alpha][..]),
 	)
 });
 
 #[test]
 fn Fn() {
-
 	let alpha = Capability::new("alpha");
 
 	let beta = Capability::new("beta");
@@ -82,15 +79,14 @@ fn Fn() {
 		CapabilitySet::from(&[gamma, alpha, gamma][..])
 			.iter()
 			.collect::<Vec<_>>(),
-
 		vec![alpha, gamma]
 	);
 
-	let collected:CapabilitySet = [delta, alpha, delta].into_iter().collect();
+	let collected: CapabilitySet = [delta, alpha, delta].into_iter().collect();
 
 	assert_eq!(collected.as_slice(), &[alpha, delta]);
 
-	let hashed:BBTreeSet<Capability> = [gamma, alpha].into_iter().collect();
+	let hashed: BBTreeSet<Capability> = [gamma, alpha].into_iter().collect();
 
 	assert!(hashed.contains(&alpha));
 
@@ -107,17 +103,13 @@ fn Fn() {
 
 	assert_eq!(
 		Route::Resolve(false, Fallback::Unavailable),
-
 		Route::Unavailable
 	);
 
 	let requirements = [
 		Requirement::Legacy(alpha),
-
 		Requirement::Degraded(beta),
-
 		Requirement::Unavailable(gamma),
-
 		Requirement::new(delta, Fallback::Legacy),
 	];
 
@@ -136,14 +128,12 @@ fn Fn() {
 			.iter()
 			.map(|resolution| resolution.capability)
 			.collect::<Vec<_>>(),
-
 		vec![alpha, beta, delta, gamma]
 	);
 
 	for requirement in &requirements {
 		assert_eq!(
 			complete.resolve(requirement.capability),
-
 			Some(Route::Native)
 		);
 	}
@@ -274,7 +264,7 @@ fn Fn() {
 	assert_eq!(coverage.missing_capabilities, vec![alpha, beta, delta, gamma]);
 
 	// Assembly is deterministic regardless of requirement order.
-	let reversed:Vec<Requirement> =
+	let reversed: Vec<Requirement> =
 		requirements.iter().rev().copied().collect();
 
 	assert_eq!(Plan::assemble(&reversed, &without_beta), adjusted);
@@ -293,11 +283,9 @@ fn Fn() {
 	assert_eq!(
 		Plan::assemble(
 			&[Requirement::Legacy(alpha), Requirement::Unavailable(alpha)],
-
 			&CapabilitySet::new()
 		)
 		.resolve(alpha),
-
 		Some(Route::Legacy)
 	);
 
@@ -323,19 +311,17 @@ fn Fn() {
 	// A static default plan is assembled once from compiled-in availability.
 	assert_eq!(
 		DEFAULT_PLAN.resolve(Capability::new("alpha")),
-
 		Some(Route::Native)
 	);
 
 	assert_eq!(
 		DEFAULT_PLAN.resolve(Capability::new("beta")),
-
 		Some(Route::Degraded)
 	);
 
-	let first:&'static Plan = &DEFAULT_PLAN;
+	let first: &'static Plan = &DEFAULT_PLAN;
 
-	let second:&'static Plan = &DEFAULT_PLAN;
+	let second: &'static Plan = &DEFAULT_PLAN;
 
 	assert!(std::ptr::eq(first, second));
 }

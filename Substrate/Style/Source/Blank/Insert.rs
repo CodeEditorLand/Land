@@ -16,15 +16,14 @@
 
 /// Whether a blank line follows a line that ended with `Last`.
 pub fn Fn(
-	State:&super::State::BlankStateRow,
+	State: &super::State::BlankStateRow,
 
-	Last:Option<char>,
+	Last: Option<char>,
 
-	Next:&str,
+	Next: &str,
 
-	OpenBraceMaxDepth:usize,
+	OpenBraceMaxDepth: usize,
 ) -> bool {
-
 	let Last = match Last {
 		Some(Last) => Last,
 

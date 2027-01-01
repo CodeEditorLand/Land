@@ -23,11 +23,9 @@ use super::{ChildID, ChildRecord, Factory};
 impl<T> super::Supervisor<T>
 where
 	T: Send + 'static,
-
 {
-
 	/// Spawn one plain child task and return its supervisor-local id.
-	pub fn spawn<F>(&mut self, future:F) -> ChildID
+	pub fn spawn<F>(&mut self, future: F) -> ChildID
 	where
 		F: Future<Output = T> + Send + 'static, {
 		let abort = self.tasks.spawn(future);
@@ -39,11 +37,11 @@ where
 	pub(super) fn register(
 		&mut self,
 
-		abort:AbortHandle,
+		abort: AbortHandle,
 
-		factory:Option<Factory<T>>,
+		factory: Option<Factory<T>>,
 
-		max_restarts:u32,
+		max_restarts: u32,
 	) -> ChildID {
 		let id = ChildID::new(self.next_id);
 
@@ -51,11 +49,8 @@ where
 
 		self.track(
 			abort.id(),
-
 			id,
-
-			ChildRecord { id, factory, restarts:0, max_restarts },
-
+			ChildRecord { id, factory, restarts: 0, max_restarts },
 			abort,
 		);
 

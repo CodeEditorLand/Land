@@ -17,25 +17,23 @@
 /// A checked dense layout.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct Layout {
+	Dims: Vec<usize>,
 
-	Dims:Vec<usize>,
+	Strides: Vec<usize>,
 
-	Strides:Vec<usize>,
+	Offset: usize,
 
-	Offset:usize,
-
-	Length:usize,
+	Length: usize,
 }
 
 impl Layout {
-
 	/// Builds a layout from explicit dimensions, strides and offset.
 	pub fn New(
-		Dims:Vec<usize>,
+		Dims: Vec<usize>,
 
-		Strides:Vec<usize>,
+		Strides: Vec<usize>,
 
-		Offset:usize,
+		Offset: usize,
 	) -> Result<Self, ProjectError> {
 		if Dims.len() != Strides.len() {
 			return Err(ProjectError::InvalidKey);
@@ -49,7 +47,7 @@ impl Layout {
 	}
 
 	/// Builds a row-major layout with the last axis contiguous.
-	pub fn RowMajor(Dims:Vec<usize>) -> Result<Self, ProjectError> {
+	pub fn RowMajor(Dims: Vec<usize>) -> Result<Self, ProjectError> {
 		let Length = Product(&Dims)?;
 
 		let mut Strides = vec![1usize; Dims.len()];
@@ -62,7 +60,7 @@ impl Layout {
 			}
 		}
 
-		Ok(Self { Dims, Strides, Offset:0, Length })
+		Ok(Self { Dims, Strides, Offset: 0, Length })
 	}
 
 	/// Returns the dimensions.
@@ -84,7 +82,7 @@ impl Layout {
 	pub fn Is_Affine(&self) -> bool { true }
 
 	/// Converts coordinates into one checked linear index.
-	pub fn Index(&self, Coordinates:&[usize]) -> Result<usize, ProjectError> {
+	pub fn Index(&self, Coordinates: &[usize]) -> Result<usize, ProjectError> {
 		if Coordinates.len() != self.Dims.len() {
 			return Err(ProjectError::OutOfBounds);
 		}
@@ -120,7 +118,7 @@ impl Layout {
 	}
 
 	/// Permutes dimensions and strides without touching data.
-	pub fn Permute_Axes(&self, Order:&[usize]) -> Result<Self, ProjectError> {
+	pub fn Permute_Axes(&self, Order: &[usize]) -> Result<Self, ProjectError> {
 		if Order.len() != self.Dims.len() {
 			return Err(ProjectError::InvalidKey);
 		}
@@ -139,12 +137,11 @@ impl Layout {
 
 		let Strides = Order.iter().map(|Axis| self.Strides[*Axis]).collect();
 
-		Ok(Self { Dims, Strides, Offset:self.Offset, Length:self.Length })
+		Ok(Self { Dims, Strides, Offset: self.Offset, Length: self.Length })
 	}
 }
 
-fn Product(Dims:&[usize]) -> Result<usize, ProjectError> {
-
+fn Product(Dims: &[usize]) -> Result<usize, ProjectError> {
 	let mut Value = 1usize;
 
 	for Dim in Dims {

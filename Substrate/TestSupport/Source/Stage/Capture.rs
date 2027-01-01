@@ -7,8 +7,8 @@
 //!   previous sink when the guard drops.
 //! - `All::Fn() -> Vec<Record>`: clones every captured record in capture order.
 //! - `Clear::Fn()`: empties the capture list.
-//! - `Last::Fn(<Stage>) -> Record`: clones the most recent captured record whose
-//!   `Stage` matches, panicking when absent.
+//! - `Last::Fn(<Stage>) -> Record`: clones the most recent captured record
+//!   whose `Stage` matches, panicking when absent.
 //! - `Rows::Fn() -> Vec<RecordRow>`: projects every captured record into its
 //!   canonical `Carrier::Container<Hosted::Stage::StageRecordKind>` row.
 //!
@@ -38,10 +38,9 @@ pub type RecordKind = Hosted::Stage::StageRecordKind;
 /// Canonical Container row for one captured stage record.
 pub type RecordRow = Hosted::Stage::StageRecordContainer;
 
-static CAPTURED:Mutex<Vec<Record>> = Mutex::new(Vec::new());
+static CAPTURED: Mutex<Vec<Record>> = Mutex::new(Vec::new());
 
-fn Capture(Record:&Record) {
-
+fn Capture(Record: &Record) {
 	CAPTURED
 		.lock()
 		.unwrap_or_else(|Each| Each.into_inner())

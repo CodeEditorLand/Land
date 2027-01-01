@@ -11,9 +11,8 @@
 //! - Reads the `Route` and `Decision` rows.
 
 /// Every stub route has a Stub decision.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	let Routes = crate::Contract::Route::Read(Store)?;
 
@@ -31,15 +30,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Decisions
 			.iter()
 			.any(|Each| Each.Kind == "Stub" && Each.Subject == Subject)
-
 		{
 			Out.push(One(
 				"Every_Stub_Route_Has_A_Decision",
-
 				&Route.Command,
-
 				"Error",
-
 				"stub route has no Stub decision naming it",
 			));
 		}
@@ -50,4 +45,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::{Diagnostic::CheckDiagnostic as Diagnostic, One::Fn as One};
+use super::super::super::{
+	Diagnostic::CheckDiagnostic as Diagnostic,
+	One::Fn as One,
+};

@@ -12,13 +12,12 @@
 //!   families.
 
 /// Evaluate an Element name to the rows it owns.
-pub fn Fn(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
-
+pub fn Fn(Store: &Path, Element: &str, Only: &str) -> Result<String, String> {
 	// Element names are ASCII identifiers, so `eq_ignore_ascii_case` matches
 	// what `to_lowercase()` did without allocating per row.
-	let Want = |Family:&str| Only == "all" || Only == Family;
+	let Want = |Family: &str| Only == "all" || Only == Family;
 
-	let Features:Vec<_> = if Want("features") {
+	let Features: Vec<_> = if Want("features") {
 		crate::Contract::Feature::Read(Store)?
 			.into_iter()
 			.filter(|Each| Each.Element.eq_ignore_ascii_case(Element))
@@ -27,7 +26,7 @@ pub fn Fn(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 		Vec::new()
 	};
 
-	let Reducers:Vec<_> = if Want("reducers") {
+	let Reducers: Vec<_> = if Want("reducers") {
 		crate::Flow::Reducer::Read(Store)?
 			.into_iter()
 			.filter(|Each| Each.Element.eq_ignore_ascii_case(Element))
@@ -36,7 +35,7 @@ pub fn Fn(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 		Vec::new()
 	};
 
-	let Routes:Vec<_> = if Want("routes") {
+	let Routes: Vec<_> = if Want("routes") {
 		crate::Contract::Route::Read(Store)?
 			.into_iter()
 			.filter(|Each| Each.Owner.eq_ignore_ascii_case(Element))
@@ -45,7 +44,7 @@ pub fn Fn(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 		Vec::new()
 	};
 
-	let Capabilities:Vec<_> = if Want("capabilities") {
+	let Capabilities: Vec<_> = if Want("capabilities") {
 		crate::Contract::Capability::Read(Store)?
 			.into_iter()
 			.filter(|Each| Each.Provided_By.eq_ignore_ascii_case(Element))
@@ -54,7 +53,7 @@ pub fn Fn(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 		Vec::new()
 	};
 
-	let Requirement:Vec<_> = if Want("requirement") {
+	let Requirement: Vec<_> = if Want("requirement") {
 		crate::Projection::Requirement::Read(Store)?
 			.into_iter()
 			.filter(|Each| Each.Element.eq_ignore_ascii_case(Element))
@@ -64,13 +63,9 @@ pub fn Fn(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 	};
 
 	let Total = Features.len()
-
 		+ Reducers.len()
-
 		+ Routes.len()
-
 		+ Capabilities.len()
-
 		+ Requirement.len();
 
 	if Total == 0 {

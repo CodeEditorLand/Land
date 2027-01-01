@@ -1,34 +1,32 @@
 //! # Constructive::Test::Static::Support::Capabilities
 
 pub fn Fn() -> Vec<Capability::Type> {
-
 	vec![
 		Capability::Type {
-			ID:String::from("CommandRelay"),
+			ID: String::from("CommandRelay"),
 
-			Provided_By:String::from("Store"),
+			Provided_By: String::from("Store"),
 
-			Compiled:true,
+			Compiled: true,
 
-			Feature:String::from("command_relay"),
+			Feature: String::from("command_relay"),
 
-			Tree:String::from("commands"),
+			Tree: String::from("commands"),
 
-			Tokens:Vec::new(),
+			Tokens: Vec::new(),
 		},
-
 		Capability::Type {
-			ID:String::from("Window"),
+			ID: String::from("Window"),
 
-			Provided_By:String::from("Store"),
+			Provided_By: String::from("Store"),
 
-			Compiled:true,
+			Compiled: true,
 
-			Feature:String::from("window"),
+			Feature: String::from("window"),
 
-			Tree:String::from("windows"),
+			Tree: String::from("windows"),
 
-			Tokens:Vec::new(),
+			Tokens: Vec::new(),
 		},
 	]
 }

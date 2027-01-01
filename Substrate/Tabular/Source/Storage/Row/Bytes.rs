@@ -2,11 +2,10 @@
 
 /// Every row of one table: its key and its value, owned.
 pub fn Fn(
-	Read:&ReadTransaction,
+	Read: &ReadTransaction,
 
-	At:TableDefinition<'static, &'static str, &'static [u8]>,
+	At: TableDefinition<'static, &'static str, &'static [u8]>,
 ) -> Result<Vec<(String, Vec<u8>)>, String> {
-
 	let Opened = match Read.open_table(At) {
 		Ok(Opened) => Opened,
 
@@ -16,7 +15,7 @@ pub fn Fn(
 		Err(Problem) => return Err(format!("{Problem}")),
 	};
 
-	let mut Out:Vec<(String, Vec<u8>)> =
+	let mut Out: Vec<(String, Vec<u8>)> =
 		Vec::with_capacity(Opened.len().unwrap_or(0) as usize);
 
 	for Each in S!((Opened.iter()) |> Text)? {
@@ -29,7 +28,6 @@ pub fn Fn(
 }
 
 use rayon::prelude::*;
-
 use redb::{
 	ReadTransaction,
 	ReadableTable,

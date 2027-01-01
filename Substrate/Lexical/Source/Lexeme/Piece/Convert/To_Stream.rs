@@ -1,8 +1,7 @@
 //! # Lexical::Lexeme::Piece::Convert::To_Stream: To_Stream
 
 /// Convert Lexical pieces back into a proc-macro token stream.
-pub fn Fn(Pieces:&[Piece]) -> Stream {
-
+pub fn Fn(Pieces: &[Piece]) -> Stream {
 	let mut Output = Stream::new();
 
 	for (Index, Each) in Pieces.iter().enumerate() {
@@ -16,7 +15,6 @@ pub fn Fn(Pieces:&[Piece]) -> Stream {
 
 						Delimiter::Bracket => Pm_Delimiter::Bracket,
 					},
-
 					Fn(&Group.Pieces),
 				))));
 			},
@@ -52,7 +50,7 @@ pub fn Fn(Pieces:&[Piece]) -> Stream {
 					continue;
 				}
 
-				let Chars:Vec<char> = Leaf.Text.chars().collect();
+				let Chars: Vec<char> = Leaf.Text.chars().collect();
 
 				for (At, Char) in Chars.iter().enumerate() {
 					let mut Punct = Pm_Punct::new(

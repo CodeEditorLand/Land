@@ -2,15 +2,13 @@
 
 /// Parse the provider's `Port=Expression` bindings into `(port, expression)`
 /// pairs, sorted by port.
-pub fn Fn(Each:&Type) -> Result<Vec<(String, String)>, String> {
-
-	let mut Out:Vec<(String, String)> = Vec::new();
+pub fn Fn(Each: &Type) -> Result<Vec<(String, String)>, String> {
+	let mut Out: Vec<(String, String)> = Vec::new();
 
 	for Binding in &Each.Bindings {
 		let Some((Port, Expr)) = Binding.split_once('=') else {
 			return Err(format!(
 				"host provider `{}` binding `{Binding}` is not Port=Expression",
-
 				Each.ID
 			));
 		};

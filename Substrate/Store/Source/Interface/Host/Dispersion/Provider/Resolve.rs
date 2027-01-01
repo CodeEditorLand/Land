@@ -3,13 +3,12 @@
 /// Resolve one port against the active providers of a contract: exactly one
 /// active provider binds it, or the call refuses by name.
 pub fn Fn(
-	Contract:&str,
+	Contract: &str,
 
-	Port:&str,
+	Port: &str,
 
-	Providers:&[Type],
+	Providers: &[Type],
 ) -> Result<String, String> {
-
 	Binding::Fn(Active::Fn(Contract, Providers)?, Port)
 }
 

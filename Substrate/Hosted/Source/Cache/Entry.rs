@@ -9,8 +9,8 @@
 //! - `New(Key, Session, Payload, Updated)`: builds an envelope for one key.
 //! - `Encode`: serializes to UTF-8 JSON bytes.
 //! - `Decode`: parses bytes and rejects a foreign schema or missing field as a
-//!   corrupt record. `Decode_From`: the same validation while reading UTF-8 JSON
-//!   from a reader in bounded buffers (no raw-byte copy beside the decoded
+//!   corrupt record. `Decode_From`: the same validation while reading UTF-8
+//!   JSON from a reader in bounded buffers (no raw-byte copy beside the decoded
 //!   value).
 //! - `Matches(Key)`: true only when every identity field equals the key.
 //!
@@ -24,59 +24,57 @@ use serde::{Deserialize, Serialize};
 use super::Key::Key;
 
 /// Envelope schema tag shared by every managed cache entry.
-pub const Schema:&str = "land.cache-entry/1";
+pub const Schema: &str = "land.cache-entry/1";
 
 /// One managed cache entry: identity, retention stamp and typed payload.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Entry {
-
 	/// Envelope schema tag (`Schema`).
-	pub Schema:String,
+	pub Schema: String,
 
 	/// Cache namespace.
-	pub Namespace:String,
+	pub Namespace: String,
 
 	/// Logical slot name.
-	pub Name:String,
+	pub Name: String,
 
 	/// Producer digest the payload was produced with.
-	pub Producer:String,
+	pub Producer: String,
 
 	/// Source digest the payload was produced from.
-	pub Source:String,
+	pub Source: String,
 
 	/// Owning session when written under session retention.
-	pub Session:Option<String>,
+	pub Session: Option<String>,
 
 	/// Last write time in milliseconds since the UNIX epoch.
-	pub Updated:u64,
+	pub Updated: u64,
 
 	/// Typed payload value.
-	pub Payload:serde_json::Value,
+	pub Payload: serde_json::Value,
 }
 
 impl Entry {
-
 	/// Build an envelope for `Key` at `Updated` milliseconds.
 	pub fn New(
-		Key:&Key,
+		Key: &Key,
 
-		Session:Option<String>,
+		Session: Option<String>,
 
-		Payload:serde_json::Value,
+		Payload: serde_json::Value,
 
-		Updated:u64,
+		Updated: u64,
 	) -> Entry {
 		Entry {
-			Schema:Schema.to_string(),
+			Schema: Schema.to_string(),
 
-			Namespace:Key.Namespace.clone(),
+			Namespace: Key.Namespace.clone(),
 
-			Name:Key.Name.clone(),
+			Name: Key.Name.clone(),
 
-			Producer:Key.Producer.clone(),
+			Producer: Key.Producer.clone(),
 
-			Source:Key.Source.clone(),
+			Source: Key.Source.clone(),
 
 			Session,
 
@@ -93,31 +91,30 @@ impl Entry {
 	}
 
 	/// Decode bytes, rejecting a foreign schema or malformed envelope.
-	pub fn Decode(Bytes:&[u8]) -> Result<Entry, String> {
-		let Entry:Entry = serde_json::from_slice(Bytes)
+	pub fn Decode(Bytes: &[u8]) -> Result<Entry, String> {
+		let Entry: Entry = serde_json::from_slice(Bytes)
 			.map_err(|Cause| format!("decode cache entry: {Cause}"))?;
 
 		Self::Validate(Entry)
 	}
 
-	/// Decode a UTF-8 JSON envelope from a reader, rejecting a foreign schema or
-	/// malformed envelope; the reader is consumed in bounded buffers, so a large
-	/// payload is never buffered as raw bytes beside the decoded value.
-	pub fn Decode_From<Source:std::io::Read>(
-		Source:Source,
+	/// Decode a UTF-8 JSON envelope from a reader, rejecting a foreign schema
+	/// or malformed envelope; the reader is consumed in bounded buffers, so a
+	/// large payload is never buffered as raw bytes beside the decoded value.
+	pub fn Decode_From<Source: std::io::Read>(
+		Source: Source,
 	) -> Result<Entry, String> {
-		let Entry:Entry = serde_json::from_reader(Source)
+		let Entry: Entry = serde_json::from_reader(Source)
 			.map_err(|Cause| format!("decode cache entry: {Cause}"))?;
 
 		Self::Validate(Entry)
 	}
 
 	/// Reject a foreign schema.
-	fn Validate(Entry:Entry) -> Result<Entry, String> {
+	fn Validate(Entry: Entry) -> Result<Entry, String> {
 		if Entry.Schema != Schema {
 			return Err(format!(
 				"foreign cache entry schema: {}",
-
 				Entry.Schema
 			));
 		}
@@ -126,7 +123,7 @@ impl Entry {
 	}
 
 	/// Whether every identity field equals `Key`.
-	pub fn Matches(&self, Key:&Key) -> bool {
+	pub fn Matches(&self, Key: &Key) -> bool {
 		Key.Matches(&self.Namespace, &self.Name, &self.Producer, &self.Source)
 	}
 

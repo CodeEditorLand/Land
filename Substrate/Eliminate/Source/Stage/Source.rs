@@ -2,19 +2,21 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Source:&str, FilePath:&str, Options:&Contract::Options::ContractOptionsRow) ->
+//! - `Fn(Source:&str, FilePath:&str,
+//!   Options:&Contract::Options::ContractOptionsRow) ->
 //!   Contract::Result::ContractResultType<Option<String>>`: inline the text by
 //!   `Contract::Language::Of::Fn`: `Rust` runs
 //!   `Transform::Apply::Preserve::Fn`; any script kind runs
 //!   `Stage::TypeScript::Fn::Fn`; any other extension returns `Ok(None)`.
-//! - `Checked::Fn(..., Validate:Stage::TypeScript::Validator::TypeScriptValidator) ->
-//!   Contract::Result::ContractResultType<Option<String>>`: the same with the script
-//!   error-count guard through `Stage::TypeScript::Checked::Fn`.
+//! - `Checked::Fn(...,
+//!   Validate:Stage::TypeScript::Validator::TypeScriptValidator) ->
+//!   Contract::Result::ContractResultType<Option<String>>`: the same with the
+//!   script error-count guard through `Stage::TypeScript::Checked::Fn`.
 //! - `MUST` return `Ok(None)` when the text already has no eligible binding
 //!   (mechanism: both branches return `Option`).
-//! - Refuses a parse failure as `Contract::Error::ContractErrorEnum::Parse` for Rust and
-//!   `Contract::Error::ContractErrorEnum::Script` for a script (mechanism:
-//!   `Contract::Result`).
+//! - Refuses a parse failure as `Contract::Error::ContractErrorEnum::Parse` for
+//!   Rust and `Contract::Error::ContractErrorEnum::Script` for a script
+//!   (mechanism: `Contract::Result`).
 //!
 //! ## Limits
 //!
@@ -30,21 +32,19 @@
 ///
 /// # Errors
 ///
-/// Returns `Error::ContractErrorEnum::Parse` for Rust source and `Error::ContractErrorEnum::Script` for
-/// a script that does not parse.
+/// Returns `Error::ContractErrorEnum::Parse` for Rust source and
+/// `Error::ContractErrorEnum::Script` for a script that does not parse.
 pub fn Fn(
-	Source:&str,
+	Source: &str,
 
-	FilePath:&str,
+	FilePath: &str,
 
-	Options:&Options::ContractOptionsRow,
+	Options: &Options::ContractOptionsRow,
 ) -> Result::ContractResultType<Option<String>> {
-
 	match crate::Contract::Language::Of::Fn(std::path::Path::new(FilePath)) {
 		Some(crate::Contract::Language::ContractLanguage::Rust) => {
 			Stamp::Fn(
 				FilePath,
-
 				crate::Transform::Apply::Preserve::Fn(Source, Options),
 			)
 		},

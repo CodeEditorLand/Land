@@ -4,36 +4,32 @@
 /// and the active composition. Idempotent: only rails whose state changed
 /// produce a touch.
 pub fn Fn(
-	Capabilities:&[crate::Contract::Capability::Type],
+	Capabilities: &[crate::Contract::Capability::Type],
 
-	Compositions:&[crate::Contract::Composition::Type],
+	Compositions: &[crate::Contract::Composition::Type],
 
-	Routes:&[crate::Contract::Route::Type],
+	Routes: &[crate::Contract::Route::Type],
 
-	Active:&str,
+	Active: &str,
 
-	Existing:&[Type],
+	Existing: &[Type],
 ) -> Result<(Vec<Type>, Vec<Touch>), String> {
-
 	let Composition = Compositions
 		.iter()
 		.find(|Each| Each.ID == Active)
 		.ok_or_else(|| format!("composition `{Active}` is absent"))?;
 
-	let mut Desired:Vec<Type> = Vec::new();
+	let mut Desired: Vec<Type> = Vec::new();
 
 	for Capability in Capabilities {
 		let Present = crate::Contract::Composition::Provides_Capability::Fn(
 			Composition,
-
 			Capability,
 		);
 
 		Desired.push(Rail_Of::Fn(
 			&format!("Capability/{}", Capability.ID),
-
 			if Present { "On" } else { "Off" },
-
 			0,
 		));
 	}
@@ -41,29 +37,25 @@ pub fn Fn(
 	for Route in Routes {
 		let Present = crate::Contract::Composition::Provides_With::Fn(
 			Capabilities,
-
 			Composition,
-
 			&Route.Capability,
 		) && Route.State != "Refused";
 
 		Desired.push(Rail_Of::Fn(
 			&format!("Route/{}", Route.Command),
-
 			if Present { "On" } else { "Off" },
-
 			0,
 		));
 	}
 
-	let mut Rails:Vec<Type> = Vec::new();
+	let mut Rails: Vec<Type> = Vec::new();
 
-	let mut Touches:Vec<Touch> = Vec::new();
+	let mut Touches: Vec<Touch> = Vec::new();
 
 	// The rails already in the store, by id: the loop below asks for the same
 	// id once per desired rail, so an indexed lookup replaces a scan of the
 	// whole table for each one.
-	let Existing_By_ID:BBTreeMap<&str, &Type> =
+	let Existing_By_ID: BBTreeMap<&str, &Type> =
 		Existing.iter().map(|Each| (Each.ID.as_str(), Each)).collect();
 
 	for mut One in Desired {
@@ -89,19 +81,19 @@ pub fn Fn(
 
 		if Changed {
 			Touches.push(Touch {
-				By:String::from("Rail::Reduce"),
+				By: String::from("Rail::Reduce"),
 
-				Event:String::from(if Previous.is_none() {
+				Event: String::from(if Previous.is_none() {
 					"Born"
 				} else {
 					"Changed"
 				}),
 
-				Rail:One.ID.clone(),
+				Rail: One.ID.clone(),
 
 				Seq,
 
-				State:One.State.clone(),
+				State: One.State.clone(),
 			});
 		}
 

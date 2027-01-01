@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let At = Position::New(7);
 
 	assert_eq!(At.Index(), 7);

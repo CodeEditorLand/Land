@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Text = Seal::Canonical::Fn("one	two\nthree");
 
 	assert_eq!(Text, "one two three");
@@ -20,7 +19,10 @@ use Composite::{
 		Delta::Delta::DeltaDelta as Delta,
 		Seal,
 	},
-	Material::{Assembly::MaterialAssembly as Assembly, Material::Struct as Material},
+	Material::{
+		Assembly::MaterialAssembly as Assembly,
+		Material::Struct as Material,
+	},
 	Structure::Level::Level::LevelLevelEnum as Level,
 	Vocabulary::{
 		Catalogue::Division::CatalogueDivision as Division,

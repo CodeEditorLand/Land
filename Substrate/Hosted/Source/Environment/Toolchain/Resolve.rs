@@ -22,14 +22,13 @@
 //! - A probe timeout or non-zero exit is `Probe_Failed`, not an error return.
 
 /// The one total deadline for a capability probe.
-pub const PROBE_TIMEOUT:Duration = Duration::from_secs(5);
+pub const PROBE_TIMEOUT: Duration = Duration::from_secs(5);
 
 /// Resolve one tool without a version requirement.
-pub fn Probe(Tool:Tool) -> Resolution { Fn(Tool, Requirement::Any) }
+pub fn Probe(Tool: Tool) -> Resolution { Fn(Tool, Requirement::Any) }
 
 /// Resolve one tool and check its required version.
-pub fn Fn(Tool:Tool, Required:Requirement) -> Resolution {
-
+pub fn Fn(Tool: Tool, Required: Requirement) -> Resolution {
 	let Row = match Table::Find(Tool) {
 		Some(Row) => Row,
 
@@ -37,21 +36,21 @@ pub fn Fn(Tool:Tool, Required:Requirement) -> Resolution {
 			return Resolution {
 				Tool,
 
-				Program:None,
+				Program: None,
 
-				Source:Source::Unresolved,
+				Source: Source::Unresolved,
 
-				Version:None,
+				Version: None,
 
-				Line:None,
+				Line: None,
 
 				Required,
 
-				Capability:Capability::Presence,
+				Capability: Capability::Presence,
 
-				Status:Status::Missing,
+				Status: Status::Missing,
 
-				Diagnostics:vec![Diagnostic::Missing(Tool, "?", &[])],
+				Diagnostics: vec![Diagnostic::Missing(Tool, "?", &[])],
 			};
 		},
 	};
@@ -64,28 +63,26 @@ pub fn Fn(Tool:Tool, Required:Requirement) -> Resolution {
 		None => {
 			Diagnostics.push(Diagnostic::Missing(
 				Tool,
-
 				Row.Program,
-
 				Row.Overrides,
 			));
 
 			return Resolution {
 				Tool,
 
-				Program:None,
+				Program: None,
 
-				Source:Source::Unresolved,
+				Source: Source::Unresolved,
 
-				Version:None,
+				Version: None,
 
-				Line:None,
+				Line: None,
 
 				Required,
 
-				Capability:Row.Capability,
+				Capability: Row.Capability,
 
-				Status:Status::Missing,
+				Status: Status::Missing,
 
 				Diagnostics,
 			};
@@ -99,9 +96,7 @@ pub fn Fn(Tool:Tool, Required:Requirement) -> Resolution {
 			_ => {
 				Diagnostics.push(Diagnostic::Version_Mismatch(
 					Tool,
-
 					"presence-only",
-
 					Required,
 				));
 
@@ -112,17 +107,17 @@ pub fn Fn(Tool:Tool, Required:Requirement) -> Resolution {
 		return Resolution {
 			Tool,
 
-			Program:Some(Program),
+			Program: Some(Program),
 
 			Source,
 
-			Version:None,
+			Version: None,
 
-			Line:None,
+			Line: None,
 
 			Required,
 
-			Capability:Row.Capability,
+			Capability: Row.Capability,
 
 			Status,
 
@@ -138,28 +133,26 @@ pub fn Fn(Tool:Tool, Required:Requirement) -> Resolution {
 		Err(Detail) => {
 			Diagnostics.push(Diagnostic::Probe_Failed(
 				Tool,
-
 				&Program.display().to_string(),
-
 				&Detail,
 			));
 
 			return Resolution {
 				Tool,
 
-				Program:Some(Program),
+				Program: Some(Program),
 
 				Source,
 
-				Version:None,
+				Version: None,
 
-				Line:None,
+				Line: None,
 
 				Required,
 
-				Capability:Row.Capability,
+				Capability: Row.Capability,
 
-				Status:Status::Probe_Failed,
+				Status: Status::Probe_Failed,
 
 				Diagnostics,
 			};
@@ -177,28 +170,26 @@ pub fn Fn(Tool:Tool, Required:Requirement) -> Resolution {
 
 		Diagnostics.push(Diagnostic::Probe_Failed(
 			Tool,
-
 			&Program.display().to_string(),
-
 			&Detail,
 		));
 
 		return Resolution {
 			Tool,
 
-			Program:Some(Program),
+			Program: Some(Program),
 
 			Source,
 
-			Version:None,
+			Version: None,
 
-			Line:None,
+			Line: None,
 
 			Required,
 
-			Capability:Row.Capability,
+			Capability: Row.Capability,
 
-			Status:Status::Probe_Failed,
+			Status: Status::Probe_Failed,
 
 			Diagnostics,
 		};
@@ -224,17 +215,17 @@ pub fn Fn(Tool:Tool, Required:Requirement) -> Resolution {
 	Resolution {
 		Tool,
 
-		Program:Some(Program),
+		Program: Some(Program),
 
 		Source,
 
-		Version:Some(Observed),
+		Version: Some(Observed),
 
-		Line:Some(Line),
+		Line: Some(Line),
 
 		Required,
 
-		Capability:Row.Capability,
+		Capability: Row.Capability,
 
 		Status,
 
@@ -243,8 +234,7 @@ pub fn Fn(Tool:Tool, Required:Requirement) -> Resolution {
 }
 
 /// The normalized host version text for one tool.
-pub fn Version_Text(Tool:Tool) -> Option<String> {
-
+pub fn Version_Text(Tool: Tool) -> Option<String> {
 	let Row = Table::Find(Tool)?;
 
 	for Name in Row.Version_Overrides {
@@ -283,8 +273,7 @@ pub fn Version_Text(Tool:Tool) -> Option<String> {
 }
 
 /// The first trimmed line of one tool's version probe.
-pub fn Version_Line(Tool:Tool) -> Option<String> {
-
+pub fn Version_Line(Tool: Tool) -> Option<String> {
 	let Row = Table::Find(Tool)?;
 
 	if Row.Capability == Capability::Presence {
@@ -313,16 +302,14 @@ pub fn Version_Line(Tool:Tool) -> Option<String> {
 }
 
 /// The resolved executable path for one tool.
-pub fn Program_Path(Tool:Tool) -> Option<PathBuf> {
-
+pub fn Program_Path(Tool: Tool) -> Option<PathBuf> {
 	let Row = Table::Find(Tool)?;
 
 	Locate(Row).0.map(|(Program, _)| Program)
 }
 
 /// The resolved executable spelling, else the row's default program.
-pub fn Program(Tool:Tool) -> String {
-
+pub fn Program(Tool: Tool) -> String {
 	match Program_Path(Tool) {
 		Some(Path) => Path.to_string_lossy().into_owned(),
 
@@ -337,13 +324,12 @@ pub fn Program(Tool:Tool) -> String {
 }
 
 /// Whether one tool's executable resolves.
-pub fn Has(Tool:Tool) -> bool { Program_Path(Tool).is_some() }
+pub fn Has(Tool: Tool) -> bool { Program_Path(Tool).is_some() }
 
 /// Locate one row's executable, collecting override diagnostics.
 fn Locate(
-	Row:&Descriptor,
+	Row: &Descriptor,
 ) -> (Option<(PathBuf, Source)>, Vec<super::Diagnostic::Diagnostic>) {
-
 	let mut Diagnostics = Vec::new();
 
 	for Name in Row.Overrides {
@@ -371,7 +357,6 @@ fn Locate(
 
 	for Candidate in
 		std::iter::once(Row.Program).chain(Row.Alternates.iter().copied())
-
 	{
 		if let Some(Program) = Search::Path(Candidate) {
 			return (Some((Program, Source::Search_Path)), Diagnostics);
@@ -382,8 +367,10 @@ fn Locate(
 }
 
 /// The probe arguments appropriate to the executable source.
-fn Probe_Arguments(Row:&Descriptor, Source:Source) -> &'static [&'static str] {
-
+fn Probe_Arguments(
+	Row: &Descriptor,
+	Source: Source,
+) -> &'static [&'static str] {
 	match Source {
 		Source::Override(_) => Row.Override_Arguments,
 
@@ -393,11 +380,10 @@ fn Probe_Arguments(Row:&Descriptor, Source:Source) -> &'static [&'static str] {
 
 /// Run one bounded capability probe.
 fn Run_Probe(
-	Program:&Standard_Path,
+	Program: &Standard_Path,
 
-	Arguments:&[&str],
+	Arguments: &[&str],
 ) -> Result<(bool, String, String), String> {
-
 	let Specification = Specification::New(Program.to_path_buf())
 		.With_Arguments(Arguments.iter().copied())
 		.With_Timeout(PROBE_TIMEOUT);
@@ -426,7 +412,6 @@ use super::{
 	Tool::Tool,
 	Version::Version,
 };
-
 use crate::{
 	Process::{Run, Specification},
 	Time::Cancellation,

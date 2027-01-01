@@ -1,13 +1,12 @@
 //! # Lexical::Declare::Block::Fn: Fn
 
 /// Parse the pieces inside one `L! { ... }` group.
-pub fn Fn(Pieces:&[Piece]) -> Result<Block, String> {
-
+pub fn Fn(Pieces: &[Piece]) -> Result<Block, String> {
 	let mut Cursor = Cursor::DeclareCursor::New(Pieces);
 
 	let mut Local = false;
 
-	let mut Name:Option<String> = None;
+	let mut Name: Option<String> = None;
 
 	if Cursor.Peek_Ident() == Some("local") {
 		Cursor.Eat_Ident("local");

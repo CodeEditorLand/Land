@@ -82,32 +82,31 @@ pub mod Of;
 pub mod Derive;
 
 struct Acc {
+	Prefixes: BBTreeSet<String>,
 
-	Prefixes:BBTreeSet<String>,
+	Elements: BBTreeMap<String, u64>,
 
-	Elements:BBTreeMap<String, u64>,
+	Services: u64,
 
-	Services:u64,
+	Channels: u64,
 
-	Channels:u64,
+	Proxies: u64,
 
-	Proxies:u64,
+	Schemas: u64,
 
-	Schemas:u64,
+	Commands: u64,
 
-	Commands:u64,
+	Conditions: u64,
 
-	Conditions:u64,
+	Events: u64,
 
-	Events:u64,
+	StateFamilies: u64,
 
-	StateFamilies:u64,
+	Keybindings: u64,
 
-	Keybindings:u64,
+	ExtensionPoints: u64,
 
-	ExtensionPoints:u64,
-
-	Menus:u64,
+	Menus: u64,
 }
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};

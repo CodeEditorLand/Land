@@ -6,7 +6,7 @@
 /// single-writer lock for the length of its store write; a nested step that
 /// needs the same store retries with bounded exponential backoff instead of
 /// aborting on the first refusal.
-pub(in crate::Storage::Open) const Const:usize = 12;
+pub(in crate::Storage::Open) const Const: usize = 12;
 
 use std::{
 	ops::Deref,

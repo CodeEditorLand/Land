@@ -13,28 +13,26 @@
 
 /// Build one expansion record row.
 pub fn Fn(
-	Word:Evidential::Record::Word::Enum::RecordWord,
+	Word: Evidential::Record::Word::Enum::RecordWord,
 
-	Shape:&str,
+	Shape: &str,
 
-	ID:u16,
+	ID: u16,
 
-	Here:&str,
+	Here: &str,
 
-	There:&str,
+	There: &str,
 
-	Origin:&str,
+	Origin: &str,
 
-	Input:&str,
+	Input: &str,
 
-	Output:&str,
+	Output: &str,
 ) -> super::Struct {
-
 	let ID_Text = ID.to_string();
 
 	Evidential::Record::Row::New(
 		Word,
-
 		&[Shape, &ID_Text, Here, There, Origin, Input, Output],
 	)
 }

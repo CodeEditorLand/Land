@@ -3,7 +3,6 @@
 /// What a junction is doing.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum JunctionStateEnum {
-
 	/// A matching artefact exists and its bytes hash to the recorded digest.
 	Closed,
 

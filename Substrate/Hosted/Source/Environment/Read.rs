@@ -25,10 +25,10 @@
 
 /// The raw value of one environment variable, or `None` when unset or not
 /// Unicode.
-pub fn String(Name:&str) -> Option<String> { std::env::var(Name).ok() }
+pub fn String(Name: &str) -> Option<String> { std::env::var(Name).ok() }
 
 /// The raw OS value of one environment variable, or `None` when unset.
-pub fn OS(Name:&str) -> Option<std::ffi::OsString> { std::env::var_os(Name) }
+pub fn OS(Name: &str) -> Option<std::ffi::OsString> { std::env::var_os(Name) }
 
 /// Every process environment entry as name/value pairs.
 pub fn Vars() -> Vec<(String, String)> { std::env::vars().collect() }
@@ -36,13 +36,11 @@ pub fn Vars() -> Vec<(String, String)> { std::env::vars().collect() }
 /// Every process environment entry as raw OS name/value pairs, preserving
 /// non-Unicode values for callers that lossy-convert themselves.
 pub fn Variables_OS() -> Vec<(std::ffi::OsString, std::ffi::OsString)> {
-
 	std::env::vars_os().collect()
 }
 
 /// A boolean switch: recognised true/false spellings, else `Default`.
-pub fn Boolean(Name:&str, Default:bool) -> bool {
-
+pub fn Boolean(Name: &str, Default: bool) -> bool {
 	match String(Name) {
 		Some(Value) => {
 			match Value.trim().to_ascii_lowercase().as_str() {
@@ -59,20 +57,18 @@ pub fn Boolean(Name:&str, Default:bool) -> bool {
 }
 
 /// An unsigned integer value, or `None` when unset or unparsable.
-pub fn Integer(Name:&str) -> Option<u64> {
-
+pub fn Integer(Name: &str) -> Option<u64> {
 	String(Name).and_then(|Value| Value.trim().parse::<u64>().ok())
 }
 
 /// One of the allowed string values, else `Default`.
 pub fn Enum(
-	Name:&str,
+	Name: &str,
 
-	Allowed:&[&'static str],
+	Allowed: &[&'static str],
 
-	Default:&'static str,
+	Default: &'static str,
 ) -> &'static str {
-
 	String(Name)
 		.and_then(|Value| {
 			let Trimmed = Value.trim();

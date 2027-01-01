@@ -1,22 +1,23 @@
 //! # Lexical::Test::Folder::Support::Pieces
 
-pub fn Fn(Source:&str) -> Vec<Piece> {
-
+pub fn Fn(Source: &str) -> Vec<Piece> {
 	From_Stream(Source.parse::<TokenStream>().expect("source lexes"))
 }
 
 use proc_macro2::{Span, TokenStream};
-
 use Lexical::{
 	Declare::{
 		Block as Block_Module,
-		Block::{Body::BlockBodyEnumType as Body, Declaration::BlockDeclaration as Declaration},
+		Block::{
+			Body::BlockBodyEnumType as Body,
+			Declaration::BlockDeclaration as Declaration,
+		},
 		Folder::{
 			Argument,
 			Composition,
+			DeclareFolder as Folder,
 			Hole,
 			Strip_Paren,
-			DeclareFolder as Folder,
 			Substitute,
 		},
 		Index::DeclareIndex as Index,

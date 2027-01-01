@@ -7,11 +7,10 @@
 /// threads are bounded to the machine's parallelism rather than to a chunk
 /// count, and a slow file on one worker is stolen around by the others.
 pub(super) fn Fn(
-	Root:&Path,
+	Root: &Path,
 
-	Files:&[std::path::PathBuf],
+	Files: &[std::path::PathBuf],
 ) -> Result<Vec<(String, String)>, String> {
-
 	if Files.is_empty() {
 		return Ok(Vec::new());
 	}
@@ -35,7 +34,7 @@ pub(super) fn Fn(
 		})
 		.collect();
 
-	let mut Out:Vec<(String, String)> = Vec::with_capacity(Files.len());
+	let mut Out: Vec<(String, String)> = Vec::with_capacity(Files.len());
 
 	for Each in Done {
 		Out.push(Each?);

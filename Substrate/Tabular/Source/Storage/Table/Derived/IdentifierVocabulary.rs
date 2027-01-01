@@ -15,7 +15,7 @@
 //!   Identity`.
 
 /// One typed identifier row of the derived vocabulary table.
-pub const Const:TableDefinition<'static, &'static str, &'static [u8]> =
+pub const Const: TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("DerivedIdentifierVocabulary");
 
 use redb::TableDefinition;

@@ -5,12 +5,11 @@
 /// keys include uncommitted writes; outside it, the active read scope's
 /// snapshot or a read-only snapshot answers.
 pub fn Fn(
-	Store:&Path,
+	Store: &Path,
 
-	At:TableDefinition<'static, &'static str, &'static [u8]>,
+	At: TableDefinition<'static, &'static str, &'static [u8]>,
 ) -> Result<Vec<String>, String> {
-
-	let mut Out:Vec<String> = Vec::new();
+	let mut Out: Vec<String> = Vec::new();
 
 	if Active.with(|Cell| Cell.borrow().is_some()) {
 		Active.with(|Cell| {
@@ -37,7 +36,7 @@ pub fn Fn(
 	}
 
 	Snapshot::With_Read(Store, |Read| {
-		let mut Out:Vec<String> = Vec::new();
+		let mut Out: Vec<String> = Vec::new();
 
 		let Ok(Table) = Read.open_table(At) else {
 			return Ok(Out);

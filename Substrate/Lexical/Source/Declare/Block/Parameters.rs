@@ -2,9 +2,8 @@
 
 /// Parse a comma-separated parameter identifier list.
 pub(in crate::Declare::Block) fn Fn(
-	Pieces:&[Piece],
+	Pieces: &[Piece],
 ) -> Result<Vec<String>, String> {
-
 	let mut Cursor = Cursor::DeclareCursor::New(Pieces);
 
 	let mut Output = Vec::new();
@@ -18,7 +17,6 @@ pub(in crate::Declare::Block) fn Fn(
 			Some(Piece::Leaf(Leaf)) => {
 				return Err(format!(
 					"expected a parameter name, got `{}`",
-
 					Leaf.Text
 				));
 			},

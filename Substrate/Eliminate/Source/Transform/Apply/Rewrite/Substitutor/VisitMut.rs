@@ -1,8 +1,7 @@
 //! # Eliminate::Transform::Apply::Rewrite::Substitutor::VisitMut: the replacement walk
 
 impl<'a> VisitMut for RewriteSubstitutor<'a> {
-
-	fn visit_expr_mut(&mut self, Node:&mut Expr) {
+	fn visit_expr_mut(&mut self, Node: &mut Expr) {
 		match self.Substituted {
 			true => return,
 
@@ -20,15 +19,14 @@ impl<'a> VisitMut for RewriteSubstitutor<'a> {
 				*Node = match self.Type.is_none()
 					&& self.InOperandPosition
 					&& Paren::Need(self.Replacement)
-
 				{
 					true => {
 						Expr::Paren(syn::ExprParen {
-							attrs:vec![],
+							attrs: vec![],
 
-							expr:Box::new(Core),
+							expr: Box::new(Core),
 
-							paren_token:Default::default(),
+							paren_token: Default::default(),
 						})
 					},
 
@@ -279,7 +277,7 @@ impl<'a> VisitMut for RewriteSubstitutor<'a> {
 
 	/// A macro invocation reads the target through its token stream, which the
 	/// AST visitor never walks: substitute the token and mark the pass done.
-	fn visit_stmt_mut(&mut self, Node:&mut Stmt) {
+	fn visit_stmt_mut(&mut self, Node: &mut Stmt) {
 		match self.Substituted {
 			true => return,
 
@@ -314,7 +312,7 @@ impl<'a> VisitMut for RewriteSubstitutor<'a> {
 	/// A shorthand field (`Type { X }`) renders as `X` alone while its
 	/// colon is absent; replacing its value must add the colon so the
 	/// replacement is not dropped when the struct is rendered.
-	fn visit_field_value_mut(&mut self, Node:&mut syn::FieldValue) {
+	fn visit_field_value_mut(&mut self, Node: &mut syn::FieldValue) {
 		match self.Substituted {
 			true => return,
 
@@ -355,7 +353,7 @@ impl<'a> VisitMut for RewriteSubstitutor<'a> {
 	}
 
 	// Skip an inner block that shadows the target, mirroring the count.
-	fn visit_block_mut(&mut self, Block:&mut syn::Block) {
+	fn visit_block_mut(&mut self, Block: &mut syn::Block) {
 		match Count::Block_Shadows::Fn(&Block.stmts, self.Target) {
 			true => {},
 
@@ -364,7 +362,7 @@ impl<'a> VisitMut for RewriteSubstitutor<'a> {
 	}
 
 	// Skip a closure whose parameter shadows the target.
-	fn visit_expr_closure_mut(&mut self, Node:&mut syn::ExprClosure) {
+	fn visit_expr_closure_mut(&mut self, Node: &mut syn::ExprClosure) {
 		match Count::Closure_Shadows::Fn(Node, self.Target) {
 			true => {},
 
@@ -374,7 +372,7 @@ impl<'a> VisitMut for RewriteSubstitutor<'a> {
 
 	// Skip a match arm whose pattern binds the target: its body reads the
 	// inner binding, not the outer one.
-	fn visit_arm_mut(&mut self, Node:&mut syn::Arm) {
+	fn visit_arm_mut(&mut self, Node: &mut syn::Arm) {
 		match self.Substituted {
 			true => return,
 
@@ -391,7 +389,7 @@ impl<'a> VisitMut for RewriteSubstitutor<'a> {
 	// Visit the scrutinee of an `if let` in the outer scope, then skip the
 	// then-branch when the pattern binds the target; the else-branch is
 	// outside the binding's scope.
-	fn visit_expr_if_mut(&mut self, Node:&mut syn::ExprIf) {
+	fn visit_expr_if_mut(&mut self, Node: &mut syn::ExprIf) {
 		match self.Substituted {
 			true => return,
 
@@ -425,7 +423,7 @@ impl<'a> VisitMut for RewriteSubstitutor<'a> {
 
 	// Skip a `for` body whose pattern binds the target; the iterable is still
 	// evaluated in the outer scope.
-	fn visit_expr_for_loop_mut(&mut self, Node:&mut syn::ExprForLoop) {
+	fn visit_expr_for_loop_mut(&mut self, Node: &mut syn::ExprForLoop) {
 		match self.Substituted {
 			true => return,
 
@@ -441,7 +439,7 @@ impl<'a> VisitMut for RewriteSubstitutor<'a> {
 
 	// Visit the scrutinee of a `while let` in the outer scope and skip the
 	// loop body when the pattern binds the target.
-	fn visit_expr_while_mut(&mut self, Node:&mut syn::ExprWhile) {
+	fn visit_expr_while_mut(&mut self, Node: &mut syn::ExprWhile) {
 		match self.Substituted {
 			true => return,
 
@@ -461,15 +459,14 @@ impl<'a> VisitMut for RewriteSubstitutor<'a> {
 
 	// A block-level item is its own scope and cannot capture an outer local,
 	// so a name inside it never reads the outer binding.
-	fn visit_item_mut(&mut self, _Node:&mut syn::Item) {}
+	fn visit_item_mut(&mut self, _Node: &mut syn::Item) {}
 }
 
 impl<'a> RewriteSubstitutor<'a> {
-
 	// Visit a condition in evaluation order. A `let` pattern's own binding
 	// shadows the rest of the chain, but its initialiser is still an outer
 	// read. Returns true when the target became bound in the condition.
-	fn visit_condition_mut(&mut self, E:&mut syn::Expr) -> bool {
+	fn visit_condition_mut(&mut self, E: &mut syn::Expr) -> bool {
 		match E {
 			syn::Expr::Let(Let) => {
 				self.visit_expr_mut(&mut Let.expr);
@@ -478,7 +475,6 @@ impl<'a> RewriteSubstitutor<'a> {
 			},
 
 			syn::Expr::Binary(Binary)
-
 				if matches!(Binary.op, syn::BinOp::And(_)) =>
 			{
 				let Bound = self.visit_condition_mut(&mut Binary.left);
@@ -508,9 +504,7 @@ impl<'a> RewriteSubstitutor<'a> {
 }
 
 use proc_macro2::{Group, TokenStream, TokenTree};
-
 use quote::{ToTokens, quote};
-
 use syn::{
 	Expr,
 	Stmt,
@@ -521,7 +515,6 @@ use crate::Transform::{
 	Analyze::{Count, Live},
 	Decide::Paren,
 };
-
 use super::{
 	super::{IsTargetIdentifier, Typed},
 	RewriteSubstitutor,

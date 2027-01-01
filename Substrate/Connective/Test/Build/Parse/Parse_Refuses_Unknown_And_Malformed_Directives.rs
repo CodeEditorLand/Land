@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert!(Build::Parse("cargo:not-a-directive=x").is_err());
 
 	assert!(Build::Parse("cargo:rustc-env=LAND_MODE").is_err());
@@ -12,4 +11,7 @@ fn Fn() {
 	assert!(Build::Parse("cargo:rustc-check-cfg=cfg()").is_err());
 }
 
-use Compositional::{Build::Build::BuildBuild as Build, Cfg::Cfg::CfgCfg as Cfg};
+use Compositional::{
+	Build::Build::BuildBuild as Build,
+	Cfg::Cfg::CfgCfg as Cfg,
+};

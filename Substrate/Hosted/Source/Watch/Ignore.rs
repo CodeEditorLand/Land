@@ -23,54 +23,37 @@
 //!   needles are.
 
 /// The default build and metadata segments skipped by every watcher.
-pub const Default_Segments:&[&str] = &[
+pub const Default_Segments: &[&str] = &[
 	"target",
-
 	"Target",
-
 	"node_modules",
-
 	".git/objects",
-
 	".git/lfs",
-
 	".DS_Store",
-
 	"dist",
-
 	".next",
-
 	".turbo",
-
 	".astro",
-
 	".parcel-cache",
-
 	".vite",
-
 	".cache",
-
 	"coverage",
-
 	"__snapshots__",
 ];
 
 /// Whether `Path` contains one of `Segments` at a separator boundary.
-pub fn Fn(Path:&std::path::Path, Segments:&[&str]) -> bool {
-
+pub fn Fn(Path: &std::path::Path, Segments: &[&str]) -> bool {
 	Match(Path, Segments)
 }
 
 /// Owned-list counterpart of `Fn` for segment lists resolved at runtime (for
 /// example a process-environment override).
-pub fn Fn_Owned(Path:&std::path::Path, Segments:&[String]) -> bool {
-
+pub fn Fn_Owned(Path: &std::path::Path, Segments: &[String]) -> bool {
 	Match(Path, Segments)
 }
 
 /// Shared boundary matcher over borrowed or owned segment text.
-fn Match<S:AsRef<str>>(Path:&std::path::Path, Segments:&[S]) -> bool {
-
+fn Match<S: AsRef<str>>(Path: &std::path::Path, Segments: &[S]) -> bool {
 	if Segments.is_empty() {
 		return false;
 	}
@@ -86,7 +69,7 @@ fn Match<S:AsRef<str>>(Path:&std::path::Path, Segments:&[S]) -> bool {
 	};
 
 	Segments.iter().any(|Each| {
-		let Each_Text:&str = Each.as_ref();
+		let Each_Text: &str = Each.as_ref();
 
 		let Needle = Each_Text.replace('\\', "/");
 
@@ -104,12 +87,10 @@ fn Match<S:AsRef<str>>(Path:&std::path::Path, Segments:&[S]) -> bool {
 
 		Candidate == Needle
 			|| Candidate.ends_with(&format!("/{Needle}"))
-
 			|| Candidate.starts_with(&format!("{Needle}/"))
-
 			|| Candidate.contains(&format!("/{Needle}/"))
 	})
 }
 
 /// Whether `Path` is skipped by the default segments.
-pub fn Default(Path:&std::path::Path) -> bool { Fn(Path, Default_Segments) }
+pub fn Default(Path: &std::path::Path) -> bool { Fn(Path, Default_Segments) }

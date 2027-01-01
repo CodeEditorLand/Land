@@ -10,8 +10,8 @@
 //!   `Address` and `Resolve` MUST agree on those addresses and MUST refuse
 //!   unknown or malformed ones with `None`/`false` (mechanism:
 //!   `Option`/`bool`).
-//! - `Material::Check::Fn()` MUST refuse an empty name, operation, input or output
-//!   and an operation outside its division (mechanism: `Result`);
+//! - `Material::Check::Fn()` MUST refuse an empty name, operation, input or
+//!   output and an operation outside its division (mechanism: `Result`);
 //!   `Material::Text::Fn()` and `Material::Parse::Fn()` MUST round-trip.
 //! - `Assembly::Check()` MUST refuse an empty name or empty assembly and MUST
 //!   refuse duplicate materials, assemblies, requires or provides (mechanism:

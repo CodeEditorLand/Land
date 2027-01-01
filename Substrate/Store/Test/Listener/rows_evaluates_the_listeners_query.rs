@@ -6,37 +6,33 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("rows");
 
 	Listener::Write(
 		&At,
-
 		&[Listener::Type {
-			ID:"HostEntry/Tauri".to_string(),
-			Table:"Host_Entry".to_string(),
-			View:"HostEntries.md".to_string(),
-			Where:"Host=Tauri".to_string(),
+			ID: "HostEntry/Tauri".to_string(),
+			Table: "Host_Entry".to_string(),
+			View: "HostEntries.md".to_string(),
+			Where: "Host=Tauri".to_string(),
 		}],
 	)
 	.expect("write listener");
 
 	LibraryStore::Interface::Host::Declaration::Entry::Write(
 		&At,
-
 		&[
 			LibraryStore::Interface::Host::Declaration::Entry::Type {
-				From:"a".to_string(),
-				Host:"Tauri".to_string(),
-				Mode:"Disk".to_string(),
-				To:"b".to_string(),
+				From: "a".to_string(),
+				Host: "Tauri".to_string(),
+				Mode: "Disk".to_string(),
+				To: "b".to_string(),
 			},
-
 			LibraryStore::Interface::Host::Declaration::Entry::Type {
-				From:"c".to_string(),
-				Host:"VSCode".to_string(),
-				Mode:"Disk".to_string(),
-				To:"d".to_string(),
+				From: "c".to_string(),
+				Host: "VSCode".to_string(),
+				Mode: "Disk".to_string(),
+				To: "d".to_string(),
 			},
 		],
 	)

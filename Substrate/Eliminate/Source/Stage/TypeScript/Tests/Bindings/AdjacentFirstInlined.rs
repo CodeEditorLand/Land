@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert!(
 		Run(r#"function f(Here: string) {
 	const Name = process.platform === "win32" ? "Rest.exe" : "Rest";

@@ -31,13 +31,14 @@ Land comprises 17 Elements: [`Air`][Air] 🪁, [`Cache`][Cache] 📦,
   Canonical Type Ontology layer at `Substrate/Carrier/Source/Ontology.rs` +
   `Source/Ontology/**`
   (`TypeDescriptor`/`TypeRegistry`/`TypeGraph`/`TypeRelation`). See
-  [Container / Carrier Algebra](ContainerCarrierAlgebra.md).
+  [Container / Carrier Algebra][ContainerCarrierAlgebra].
 - [**Wind**][Wind] 🍃 is the `Electron`→`Tauri` compatibility layer; it owns the
   route manifest in `Element/Wind/Source/Configuration/{Route,RouteCatalog}.ts`,
   which [`Sky`][Sky] 🌌 consumes through `@codeeditorland/wind`, and the tracked
   shim in `Element/Wind/Source/Shim/`.
 - [**Sky**][Sky] 🌌 has 10 shells, one shared `CSP.ts` and a `SkyBridge` with
-  182 `sky://` channels in the generated `SkyChannels.ts`.
+  185 unique `sky://` channels in the generated `SkyChannels.ts`
+  (`SkyChannelCount`).
 - `Maintain Codegen Protocol`/`Surface`/`LanguageFeatureSurface` emit
   [Mountain][Mountain] ⛰️'s `Configuration/Generated/Surface/` and
   `Configuration/Override/Surface/` tables and [Vine][Vine] 🌿's
@@ -102,17 +103,19 @@ interactions.
 
 | Document                                                         | Lines | Topics                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | ---------------------------------------------------------------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`Architecture.md`](Architecture.md)                             | 710+  | Process model, component map, IPC architecture, service layers, data flow patterns                                                                                                                                                                                                                                                                                                                                                             |
-| [`EditorCore.md`](EditorCore.md)                                 | 620+  | Workbench adaptation, [`Wind`][Wind] 🍃 compatibility layer, service composition, command dispatch, workbench variants                                                                                                                                                                                                                                                                                                                         |
-| [`Polyfills.md`](Polyfills.md)                                   | 480+  | Preload shim, SkyBridge, [Cocoon][Cocoon] 🦋 prelude, [`Rest`][Rest] ⛱️ pipeline, [Worker][Worker] 🍩 service worker, LandFix diagnostics, OTLP telemetry bridge                                                                                                                                                                                                                                                                                 |
-| [`RustInfrastructure.md`](RustInfrastructure.md)                 | 690+  | Substrate and [Common][Common] 🧑🏻‍🏭 contracts, [Echo][Echo] 📣 scheduler, [Mountain][Mountain] ⛰️ internals, [Mist][Mist] 🌫️ DNS, [`Air`][Air] 🪁 daemon, [`Rest`][Rest] ⛱️ OXC, [SideCar][SideCar] 🚃, [Grove][Grove] 🌳                                                                                                                                                                                                                            |
-| [`ContainerCarrierAlgebra.md`](ContainerCarrierAlgebra.md)       | 240+  | Canonical `Carrier`/`Container`/`Notice`/`Link`/`Facet`/`Channel`/`Placeholder` primitives, measurement algebra, laws L1–L14, Canonical Type Ontology (`TypeDescriptor`/`TypeRegistry`/`TypeGraph`/`TypeRelation`), ownership and conversion rules                                                                                                                                                                                             |
-| [`AlembicRegister.md`](AlembicRegister.md)                       | 1100+ | Generated Alembic register from `Carrier::AlembicModel::Seed_Register()`: benchmark ratios, flows, laws A1-A8, `Store::Derived::Alembic` persistence and `Maintain.Codegen.Alembic` projections                                                                                                                                                                                                                                                |
-| [`InterComponentProtocol.md`](InterComponentProtocol.md)         | 770+  | Tauri IPC catalog, [Vine][Vine] 🌿 gRPC proto definitions, MainContext relay, connection lifecycle, health monitoring                                                                                                                                                                                                                                                                                                                          |
-| [`RestSkyBundleProtocol.md`](RestSkyBundleProtocol.md)           | 500+  | [`Rest`][Rest] ⛱️–[`Sky`][Sky] 🌌 bundle protocol, manifests, asset rules and import rewriting                                                                                                                                                                                                                                                                                                                                                     |
-| [`Shim.md`](Shim.md)                                             | 320+  | Tracked [`Wind`][Wind] 🍃 and [Mountain][Mountain] ⛰️ shim modules, TierShim levels, decision matrix                                                                                                                                                                                                                                                                                                                                           |
-| [`VSCode-API-Coverage-Matrix.md`](VSCode-API-Coverage-Matrix.md) | 580+  | Authoritative map of every top-level `vscode.*` API surface and its implementation split across [`Sky`][Sky] 🌌, [Cocoon][Cocoon] 🦋 and [Mountain][Mountain] ⛰️; Track A vs Track B strategy; 105 tracked operations (55 Working, 6 Working with limits, 1 Working as always undefined, 43 Partial)                                                                                                                                             |
-| [`FilesystemFootprint.md`](FilesystemFootprint.md)               | 350+  | Index + ownership domains + bundle-identifier story. Six sub-documents: [`UserDotfile`](FilesystemFootprint/UserDotfile.md), [`PlatformPaths`](FilesystemFootprint/PlatformPaths.md) (macOS / Linux / Windows), [`PerElement`](FilesystemFootprint/PerElement.md), [`EnvironmentVariables`](FilesystemFootprint/EnvironmentVariables.md), [`Cleanup`](FilesystemFootprint/Cleanup.md), [`Encapsulation`](FilesystemFootprint/Encapsulation.md) |
+| [`Architecture.md`][Architecture]                             | 710+  | Process model, component map, IPC architecture, service layers, data flow patterns                                                                                                                                                                                                                                                                                                                                                             |
+| [`EditorCore.md`][EditorCore]                                 | 620+  | Workbench adaptation, [`Wind`][Wind] 🍃 compatibility layer, service composition, command dispatch, workbench variants                                                                                                                                                                                                                                                                                                                         |
+| [`Polyfills.md`][Polyfills]                                   | 480+  | Preload shim, SkyBridge, [`Cocoon`][Cocoon] 🦋 prelu[`Echo`][Echo][Rest] ⛱️ pipeline, [Worker][Worker] 🍩 service worker, LandFix diagnostics, OTLP telemetry bridge                                                                                                                                                                                                                                                                                 |
+| [`RustInfrastructure.md`][RustInfrastructure]                 | 690+  | Substrate and [`Common`][Common] 🧑🏻‍🏭 contracts, [Echo][Echo] 📣 scheduler, [Mountain][Mountain] ⛰️ internals, [Mist][Mist] 🌫️ DNS, [`Air`][Air] 🪁 daemon, [`Rest`][Rest] ⛱️ OXC, [SideCar][SideCar] 🚃, [Grove][Grove] 🌳                                                                                                                                                                                                                            |
+| [`ContainerCarrierAlgebra.md`][ContainerCarrierAlgebra]       | 240+  | Canonical `Carrier`/`Container`/`Notice`/`Link`/`Facet`/`Channel`/`Placeholder` primitives, measurement algebra, laws L1–L14, Canonical Type Ontology (`TypeDescriptor`/`TypeRegistry`/`TypeGraph`/`TypeRelation`), ownership and conversion rules                                                                                                                                                                                             |
+| [`AlembicRegister.md`][AlembicRegister]                       | 1100+ | Generated Alembic register from `Carrier::AlembicModel::Seed_Register()`: benchmark ratios, flows, laws A1-A8, `Store::Derived::Alembic` persistence and `Maintain.Codegen.Alembic` projections                                                                                                                                                                                                                                                |
+| [`InterComponentProtocol.md`][InterComponentProtocol]         | 770+  | Tauri IPC catalog, [Vine][Vine] 🌿 gRPC proto definitions, MainContext relay, connection lifecycle, health monitoring                                                                                                                                                                                                                                                                                                                          |
+| [`RestSkyBundleProtocol.md`][RestSkyBundleProtocol]           | 500+  | [`Rest`][Rest] ⛱️–[`Sky`][Sky] 🌌 bundle protocol, manifests, asset rules and import rewriting                                                                                                                                                                                                                                                                                                                                                     |
+| [`Shim.md`][Shim]                                             | 320+  | Tracked [`Wind`][Wind] 🍃 and [Mountain][Mountain] ⛰️ shim modules, TierShim levels, decision matrix                                                                                                                                                                                                                                                                                                                                           |
+| [`VSCode-API-Coverage-Matrix.md`][VSCodeAPICoverageMatrix] | 754  | Authoritative map of every top-level `vscode.*` API surface and its implementation split across [`Sky`][Sky] 🌌, [`Cocoon`][Cocoon] 🦋 and [Mountain][Mountain] ⛰️; Track A vs Track B strategy; 105 tracked operations (55 Working, 6 Working with limits, 1 Working as always undefined, 43 Partial); sections 1-6 cover the operation table, routing strategy, extension-host protocol, native acceleration, verification and the gap register; body regenerated from typed rows by `Maintain Tools CoverageMatrix --Fix`                                                                                                                                             |
+| [`Derivation.md`][Derivation]                             | 300+  | `Hosted::Derivation` compile-time derivation engine: `Derive`/`Emit`/`Check`, content-addressed keys, predecessor folding, persistent store cache, certificate and provenance contract, domain authoring, domain inventory  |
+| [`Ownership/SharedPrimitives.md`][SharedPrimitives]       | 270+  | Ownership map for the domain-neutral `Substrate/Hosted` primitives every Element calls instead of re-implementing: canonical Container / Carrier schema owner, MIME, glob, backoff and the per-mechanism owner table  |
+| [`FilesystemFootprint.md`][FilesystemFootprint]               | 350+  | Index + ownership domains + bundle-identifier story. Six sub-documents: [`UserDotfile`][FilesystemFootprintUserDotfile], [`PlatformPaths`][FilesystemFootprintPlatformPaths] (macOS / Linux / Windows), [`PerElement`][FilesystemFootprintPerElement], [`EnvironmentVariables`][FilesystemFootprintEnvironmentVariables], [`Cleanup`][FilesystemFootprintCleanup], [`Encapsulation`][FilesystemFootprintEncapsulation] |
 
 ---
 
@@ -123,14 +126,14 @@ profiles.
 
 | Document                                               | Lines | Topics                                                                                                                                                                                                                 |
 | ------------------------------------------------------ | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`Building.md`](Building.md)                           | 540+  | Prerequisites, [Maintain][Maintain] 💪🏻 Build flow, 48 route profiles plus 48 Reactor variations and 25 presets (23 named + 2 extra), shell variants, GitHub release channels, running the application, troubleshooting |
-| [`BuildMatrix.md`](BuildMatrix.md)                     | 340+  | `.env.Land*` overlays, per-Element build systems, environment variable mapping                                                                                                                                         |
-| [`EnvironmentVariables.md`](EnvironmentVariables.md)   | 780+  | Complete env var catalog, multi-file `.env.Land*` system, sourcing cascade, capability table                                                                                                                           |
-| [`BuildPipeline.md`](BuildPipeline.md)                 | 630+  | Build stages, env propagation to each Element, profile system, artifact layout, [`Rest`][Rest] ⛱️ compilation, [Worker][Worker] 🍩 build, [SideCar][SideCar] 🚃 staging                                                  |
-| [`ContinuousIntegration.md`](ContinuousIntegration.md) | -     | Checked-in workflows, validation gate commands, tests, cleanliness guard, regeneration and deferred checks                                                                                                             |
-| [`ReleaseChannels.md`](ReleaseChannels.md)             | -     | 96-profile GitHub release channels: exact profile-name tags, `Land - <profile>` titles, zero-asset publication and later asset attachment                                                                              |
-| [`CLI.md`](CLI.md)                                     | 270+  | One parser tree, PascalCase verbs and flags, lowercase aliases, standard flag vocabulary, help and README tutorial shape, migration inventory                                                                          |
-| [`../Manual/README.md`](../Manual/README.md)           | -     | Generated manual: every profile, flavor, shell, preset and icon, plus the [Reactor and Proactor core reference](../Manual/Reactor.md), with build and launch guidance                                                  |
+| [`Building.md`][Building]                           | 540+  | Prerequisites, [Maintain][Maintain] 💪🏻 Build flow, 48 route profiles plus 48 Reactor variations and 25 presets (23 named + 2 extra), shell variants, GitHub release channels, running the application, troubleshooting |
+| [`BuildMatrix.md`][BuildMatrix]                     | 340+  | `.env.Land*` overlays, per-Element build systems, environment variable mapping                                                                                                                                         |
+| [`EnvironmentVariables.md`][EnvironmentVariables]   | 780+  | Complete env var catalog, multi-file `.env.Land*` system, sourcing cascade, capability table                                                                                                                           |
+| [`BuildPipeline.md`][BuildPipeline]                 | 630+  | Build stages, env propagation to each Element, profile system, artifact layout, [`Rest`][Rest] ⛱️ compilation, [Worker][Worker] 🍩 build, [SideCar][SideCar] 🚃 staging                                                  |
+| [`ContinuousIntegration.md`][ContinuousIntegration] | -     | Checked-in workflows, validation gate commands, tests, cleanliness guard, regeneration and deferred checks                                                                                                             |
+| [`ReleaseChannels.md`][ReleaseChannels]             | -     | 96-profile GitHub release channels: exact profile-name tags, `Land - <profile>` titles, zero-asset publication and later asset attachment                                                                              |
+| [`CLI.md`][CLI]                                     | 270+  | One parser tree, PascalCase verbs and flags, lowercase aliases, standard flag vocabulary, help and README tutorial shape, migration inventory                                                                          |
+| [`../Manual/README.md`][ManualREADME]           | -     | Generated manual: every profile, flavor, shell, preset and icon, plus the [Reactor and Proactor core reference][ManualReactor], with build and launch guidance                                                  |
 
 ---
 
@@ -141,17 +144,17 @@ operations.
 
 | Document                                                                                                                   | Topics                                                                                                                                             |
 | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`Workflow.md`](Workflow.md)                                                                                               | Workflow catalogue, process model and per-Element reference table                                                                                  |
-| [`Workflow/ApplicationStartupAndHandshake.md`](Workflow/ApplicationStartupAndHandshake.md)                                 | [Mountain][Mountain] ⛰️ setup, [Vine][Vine] 🌿 server, [Cocoon][Cocoon] 🦋 spawn and Ready→InitData→Initialized handshake, Sky/Wind workbench load |
-| [`Workflow/OpeningAFileFromTheUI.md`](Workflow/OpeningAFileFromTheUI.md)                                                   | File explorer click to [`Rest`][Rest] ⛱️ workbench editor, [`Wind`][Wind] 🍃 filesystem provider and [Mountain][Mountain] ⛰️ `file:read`             |
-| [`Workflow/InvokingALanguageFeatureHoverProvider.md`](Workflow/InvokingALanguageFeatureHoverProvider.md)                   | Extension hover provider registration, [Mountain][Mountain] ⛰️ Track/LanguageFeatureProvider dispatch and [`Sky`][Sky] 🌌 UI                         |
-| [`Workflow/SavingAFileWithSaveParticipants.md`](Workflow/SavingAFileWithSaveParticipants.md)                               | Save interception with ExtHostSaveParticipant, workspace applyEdit and [Mountain][Mountain] ⛰️ file write                                          |
-| [`Workflow/ExecutingACommandFromTheCommandPalette.md`](Workflow/ExecutingACommandFromTheCommandPalette.md)                 | Command registry, CommandProvider Native/Relay/Proxied dispatch                                                                                    |
-| [`Workflow/CreatingAndInteractingWithAWebviewPanel.md`](Workflow/CreatingAndInteractingWithAWebviewPanel.md)               | Extension webview panel lifecycle, serializer options and [`Sky`][Sky] 🌌 InstallWebView                                                             |
-| [`Workflow/CreatingAndInteractingWithAnIntegratedTerminal.md`](Workflow/CreatingAndInteractingWithAnIntegratedTerminal.md) | PTY process management, localPty routes and terminal bridge                                                                                        |
-| [`Workflow/UserDataSynchronization.md`](Workflow/UserDataSynchronization.md)                                               | Current no-provider state, storage router, memento hydration and secret encryption                                                                 |
-| [`Workflow/RunningExtensionTests.md`](Workflow/RunningExtensionTests.md)                                                   | Testing API flow, TestProvider, [`Sky`][Sky] 🌌 tests bridge and result publication                                                                  |
-| [`Workflow/TierGatedImplementationSelection.md`](Workflow/TierGatedImplementationSelection.md)                             | Tier gating across [Maintain][Maintain] 💪🏻, [`Wind`][Wind] 🍃, [Cocoon][Cocoon] 🦋, [Mountain][Mountain] ⛰️ and [`Sky`][Sky] 🌌                      |
+| [`Workflow.md`][Workflow]                                                                                               | Workflow catalogue, process model and per-Element reference table                                                                                  |
+| [`Workflow/ApplicationStartupAndHandshake.md`][WorkflowApplicationStartupAndHandshake]                                 | [Mountain][Mountain] ⛰️ setup, [Vine][Vine] 🌿 server, [`Cocoon`][Cocoon] 🦋 spawn and Ready→InitData→Initialized handshake, Sky/Wind workbench load |
+| [`Workflow/OpeningAFileFromTheUI.md`][WorkflowOpeningAFileFromTheUI]                                                   | File explorer click to [`Rest`][Rest] ⛱️ workbench editor, [`Wind`][Wind] 🍃 filesystem provider and [Mountain][Mountain] ⛰️ `file:read`             |
+| [`Workflow/InvokingALanguageFeatureHoverProvider.md`][WorkflowInvokingALanguageFeatureHoverProvider]                   | Extension hover provider registration, [Mountain][Mountain] ⛰️ Track/LanguageFeatureProvider dispatch and [`Sky`][Sky] 🌌 UI                         |
+| [`Workflow/SavingAFileWithSaveParticipants.md`][WorkflowSavingAFileWithSaveParticipants]                               | Save interception with ExtHostSaveParticipant, workspace applyEdit and [Mountain][Mountain] ⛰️ file write                                          |
+| [`Workflow/ExecutingACommandFromTheCommandPalette.md`][WorkflowExecutingACommandFromTheCommandPalette]                 | Command registry, CommandProvider Native/Relay/Proxied dispatch                                                                                    |
+| [`Workflow/CreatingAndInteractingWithAWebviewPanel.md`][WorkflowCreatingAndInteractingWithAWebviewPanel]               | Extension webview panel lifecycle, serializer options and [`Sky`][Sky] 🌌 InstallWebView                                                             |
+| [`Workflow/CreatingAndInteractingWithAnIntegratedTerminal.md`][WorkflowCreatingAndInteractingWithAnIntegratedTerminal] | PTY process management, localPty routes and terminal bridge                                                                                        |
+| [`Workflow/UserDataSynchronization.md`][WorkflowUserDataSynchronization]                                               | Current no-provider state, storage router, memento hydration and secret encryption                                                                 |
+| [`Workflow/RunningExtensionTests.md`][WorkflowRunningExtensionTests]                                                   | Testing API flow, TestProvider, [`Sky`][Sky] 🌌 tests bridge and result publication                                                                  |
+| [`Workflow/TierGatedImplementationSelection.md`][WorkflowTierGatedImplementationSelection]                             | Tier gating across [Maintain][Maintain] 💪🏻, [`Wind`][Wind] 🍃, [`Cocoon`][Cocoon] 🦋, [Mountain][Mountain] ⛰️ and [`Sky`][Sky] 🌌                      |
 
 ---
 
@@ -159,10 +162,10 @@ operations.
 
 | Document                                                                  | Lines | Purpose                                                     |
 | ------------------------------------------------------------------------- | ----- | ----------------------------------------------------------- |
-| [`Module/Telemetry/Overview.md`](../Module/Telemetry/Overview.md)         | 180+  | OTLP pipe, event names, configuration and bring-up sequence |
-| [`Module/Telemetry/Effect-OTel.md`](../Module/Telemetry/Effect-OTel.md)   | 260+  | OpenTelemetry integration pattern across the tiers          |
-| [`Module/Telemetry/Sidecars.md`](../Module/Telemetry/Sidecars.md)         | 250+  | Per-tier Rust sidecar telemetry wiring                      |
-| [`Module/Telemetry/Tree-Shaking.md`](../Module/Telemetry/Tree-Shaking.md) | 220+  | Production-zero telemetry contract                          |
+| [`Module/Telemetry/Overview.md`][TelemetryOverview]         | 180+  | OTLP pipe, event names, configuration and bring-up sequence |
+| [`Module/Telemetry/Effect-OTel.md`][TelemetryEffectOTel]   | 260+  | OpenTelemetry integration pattern across the tiers          |
+| [`Module/Telemetry/Sidecars.md`][TelemetrySidecars]         | 250+  | Per-tier Rust sidecar telemetry wiring                      |
+| [`Module/Telemetry/Tree-Shaking.md`][TelemetryTreeShaking] | 220+  | Production-zero telemetry contract                          |
 
 ---
 
@@ -251,13 +254,18 @@ Some Elements contain additional documentation beyond `DeepDive.md` and
 
 ## Related Documentation 📖
 
-- [`Documentation/INDEX.md`](../INDEX.md) - master index for the whole set
-- [`Documentation/Module/Telemetry/`](../Module/Telemetry/) - Telemetry system
+- [`Documentation/INDEX.md`][DocumentationINDEX] - master index for the whole set
+- [`Documentation/Module/Telemetry/`][TelemetryDirectory] - Telemetry system
   docs (OTLP, integration pattern, sidecars, tree-shaking)
 - `CHANGELOG.md` - Project changelog
 - `CONTRIBUTING.md` - Contribution guidelines
-- [`Building.md`](Building.md) - Build instructions and prerequisites
-- [`Workflow.md`](Workflow.md) - Workflow document index
+- [`Building.md`][Building] - Build instructions and prerequisites
+- [`Workflow.md`][Workflow] - Workflow document index
+- [`Derivation.md`][Derivation] - shared compile-time derivation engine
+- [`Ownership/SharedPrimitives.md`][SharedPrimitives] - canonical owner map for
+  shared primitives
+- [`VSCode-API-Coverage-Matrix.md`][VSCodeAPICoverageMatrix] - per-operation
+  `vscode.*` coverage matrix
 
 ---
 
@@ -274,7 +282,7 @@ Some Elements contain additional documentation beyond `DeepDive.md` and
 > | Partial                    | 43         |
 >
 > Full per-namespace breakdown in
-> [`VSCode-API-Coverage-Matrix.md`](VSCode-API-Coverage-Matrix.md).
+> [`VSCode-API-Coverage-Matrix.md`][VSCodeAPICoverageMatrix].
 
 ---
 
@@ -297,7 +305,7 @@ application-service interception. The tracked shim modules live in
 | `Preempt`  | Land controls `BrowserMain.open()`       |
 
 > [!NOTE] Gated behind the `TierShim` environment variable (default: `None`).
-> See [Shim.md](Shim.md) and [EnvironmentVariables.md](EnvironmentVariables.md).
+> See [Shim.md][Shim] and [EnvironmentVariables.md][EnvironmentVariables].
 
 ---
 
@@ -329,3 +337,48 @@ application-service interception. The tracked shim modules live in
 [Wind]: https://github.com/CodeEditorLand/Wind
 [Worker]: https://github.com/CodeEditorLand/Worker
 [Water]: https://github.com/CodeEditorLand/Water
+[Architecture]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Architecture.md
+[EditorCore]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/EditorCore.md
+[Polyfills]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Polyfills.md
+[RustInfrastructure]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/RustInfrastructure.md
+[ContainerCarrierAlgebra]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/ContainerCarrierAlgebra.md
+[AlembicRegister]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/AlembicRegister.md
+[InterComponentProtocol]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/InterComponentProtocol.md
+[RestSkyBundleProtocol]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/RestSkyBundleProtocol.md
+[Shim]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Shim.md
+[VSCodeAPICoverageMatrix]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/VSCode-API-Coverage-Matrix.md
+[FilesystemFootprint]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint.md
+[FilesystemFootprintUserDotfile]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md
+[FilesystemFootprintPlatformPaths]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/PlatformPaths.md
+[FilesystemFootprintPerElement]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md
+[FilesystemFootprintEnvironmentVariables]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/EnvironmentVariables.md
+[FilesystemFootprintCleanup]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/Cleanup.md
+[FilesystemFootprintEncapsulation]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/Encapsulation.md
+[Derivation]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Derivation.md
+[SharedPrimitives]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Ownership/SharedPrimitives.md
+[Building]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Building.md
+[BuildMatrix]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/BuildMatrix.md
+[EnvironmentVariables]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/EnvironmentVariables.md
+[BuildPipeline]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/BuildPipeline.md
+[ContinuousIntegration]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/ContinuousIntegration.md
+[ReleaseChannels]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/ReleaseChannels.md
+[CLI]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/CLI.md
+[ManualREADME]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/Manual/README.md
+[ManualReactor]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/Manual/Reactor.md
+[Workflow]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow.md
+[WorkflowApplicationStartupAndHandshake]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/ApplicationStartupAndHandshake.md
+[WorkflowOpeningAFileFromTheUI]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/OpeningAFileFromTheUI.md
+[WorkflowInvokingALanguageFeatureHoverProvider]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/InvokingALanguageFeatureHoverProvider.md
+[WorkflowSavingAFileWithSaveParticipants]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/SavingAFileWithSaveParticipants.md
+[WorkflowExecutingACommandFromTheCommandPalette]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/ExecutingACommandFromTheCommandPalette.md
+[WorkflowCreatingAndInteractingWithAWebviewPanel]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/CreatingAndInteractingWithAWebviewPanel.md
+[WorkflowCreatingAndInteractingWithAnIntegratedTerminal]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/CreatingAndInteractingWithAnIntegratedTerminal.md
+[WorkflowUserDataSynchronization]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/UserDataSynchronization.md
+[WorkflowRunningExtensionTests]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/RunningExtensionTests.md
+[WorkflowTierGatedImplementationSelection]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/TierGatedImplementationSelection.md
+[TelemetryOverview]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/Module/Telemetry/Overview.md
+[TelemetryEffectOTel]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/Module/Telemetry/Effect-OTel.md
+[TelemetrySidecars]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/Module/Telemetry/Sidecars.md
+[TelemetryTreeShaking]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/Module/Telemetry/Tree-Shaking.md
+[TelemetryDirectory]: https://github.com/CodeEditorLand/Land/tree/Current/Documentation/Module/Telemetry/
+[DocumentationINDEX]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/INDEX.md

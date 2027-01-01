@@ -6,8 +6,9 @@
 ///
 /// Returns the name of the first empty required field (`product`, `version`,
 /// `channel`, `commit`).
-pub fn Fn(Input:&super::Input::BuildInfoInputRow) -> Result<super::Model::Struct, String> {
-
+pub fn Fn(
+	Input: &super::Input::BuildInfoInputRow,
+) -> Result<super::Model::Struct, String> {
 	let Product = Required("product", &Input.Product)?;
 
 	let Version = Required("version", &Input.Version)?;
@@ -26,7 +27,7 @@ pub fn Fn(Input:&super::Input::BuildInfoInputRow) -> Result<super::Model::Struct
 		format!("{}-{}", std::env::consts::OS, std::env::consts::ARCH)
 	});
 
-	let mut Features:Vec<String> = Input
+	let mut Features: Vec<String> = Input
 		.Features
 		.iter()
 		.map(|Each| Each.trim().to_string())
@@ -38,7 +39,7 @@ pub fn Fn(Input:&super::Input::BuildInfoInputRow) -> Result<super::Model::Struct
 	Features.dedup();
 
 	Ok(super::Model::Struct {
-		Schema:super::Model::Schema_ID.to_string(),
+		Schema: super::Model::Schema_ID.to_string(),
 
 		Product,
 
@@ -58,8 +59,7 @@ pub fn Fn(Input:&super::Input::BuildInfoInputRow) -> Result<super::Model::Struct
 	})
 }
 
-fn Required(Field:&str, Value:&str) -> Result<String, String> {
-
+fn Required(Field: &str, Value: &str) -> Result<String, String> {
 	let Trimmed = Value.trim();
 
 	if Trimmed.is_empty() {
@@ -69,7 +69,6 @@ fn Required(Field:&str, Value:&str) -> Result<String, String> {
 	Ok(Trimmed.to_string())
 }
 
-fn Non_Empty(Value:Option<&str>) -> Option<String> {
-
+fn Non_Empty(Value: Option<&str>) -> Option<String> {
 	Value.map(str::trim).filter(|Each| !Each.is_empty()).map(str::to_string)
 }

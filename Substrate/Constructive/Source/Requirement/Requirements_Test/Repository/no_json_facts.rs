@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Root = Path::new(env!("CARGO_MANIFEST_DIR"))
 		.join("../..")
 		.canonicalize()
@@ -10,23 +9,20 @@ fn Fn() {
 			Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
 		});
 
-	let mut All:Vec<std::path::PathBuf> = Vec::new();
+	let mut All: Vec<std::path::PathBuf> = Vec::new();
 
 	for Base in ["Substrate", "Element"] {
 		Files(&Root.join(Base), &mut All);
 	}
 
-	let Bad:Vec<String> = All
+	let Bad: Vec<String> = All
 		.iter()
 		.filter(|Path| B!(Extension(Path)) == Some("json"))
 		.map(|Path| Hosted::Path::Slash::Fn(&B!(Path |> Lossy)))
 		.filter(|Text| {
 			Text.contains("/Model/")
-
 				|| Text.contains("/Store/Facts/")
-
 				|| Text.contains("/Substrate/")
-
 				|| Text.contains("/Plan/")
 		})
 		.collect();

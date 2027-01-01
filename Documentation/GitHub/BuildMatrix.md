@@ -141,7 +141,7 @@ graph TB
   `__DEV__`, `__INCREMENT__`, `__TRACK_DISPOSABLES__`,
   `import.meta.env.{Capture,Emit,Pipe,Trace,Render,Smoke,Disable,DisableUIFixes}`.
   [`Cocoon`][Cocoon] 🦋's `Element/Cocoon/Source/Configuration/BundlePlan.ts`
-  merges `CocoonTierDefine`, `ResolveDefines`, and the [Cocoon][Cocoon] 🦋
+  merges `CocoonTierDefine`, `ResolveDefines`, and the [`Cocoon`][Cocoon] 🦋
   build/hosting/transport defines.
 - [`Wind`][Wind] 🍃's `Element/Wind/Source/Utility/Tier.ts` resolves tiers from
   `globalThis.__LandTiers`, then `import.meta.env.Tier*`, then the hard-coded

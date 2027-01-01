@@ -18,11 +18,12 @@
 //!   `File::Same::Fn` MUST compare a large multi-chunk target in bounded chunks
 //!   and `File::WriteChangedBytes::Fn` MUST skip identical large bytes and
 //!   replace differing large bytes exactly.
-//! - `CopyChanged_Streams_Compare_Copy_And_Text_Validation`: `File::CopyChanged`
-//!   MUST stream copy-if-changed bytes and UTF-8 text in bounded chunks, keep
-//!   identical targets untouched, preserve a character split at a chunk
-//!   boundary, and refuse invalid UTF-8 without touching the target; a new
-//!   target inherits source permissions while an existing target keeps its own.
+//! - `CopyChanged_Streams_Compare_Copy_And_Text_Validation`:
+//!   `File::CopyChanged` MUST stream copy-if-changed bytes and UTF-8 text in
+//!   bounded chunks, keep identical targets untouched, preserve a character
+//!   split at a chunk boundary, and refuse invalid UTF-8 without touching the
+//!   target; a new target inherits source permissions while an existing target
+//!   keeps its own.
 //! - `Clear_Removes_And_Recreates`: `File::Clear::Fn` MUST remove a stale tree,
 //!   recreate the directory empty and treat a missing directory as clear.
 //! - `Workspace_Root_Finds_Workspace_Ancestor`: `File::Workspace_Root::Fn` MUST

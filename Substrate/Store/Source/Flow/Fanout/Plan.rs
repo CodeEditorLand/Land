@@ -2,11 +2,10 @@
 
 /// Fan a write-set out to the views reading those tables and the hooks
 /// attached to their writes (`After`).
-pub fn Fn(Store:&Path, Table:&[String]) -> Result<FlowFanout, String> {
+pub fn Fn(Store: &Path, Table: &[String]) -> Result<FlowFanout, String> {
+	let mut Views: Vec<String> = Vec::new();
 
-	let mut Views:Vec<String> = Vec::new();
-
-	let mut Hooks:Vec<String> = Vec::new();
+	let mut Hooks: Vec<String> = Vec::new();
 
 	for One in Table {
 		for Each in crate::Projection::View::Reading::Fn(Store, One)? {
@@ -26,7 +25,7 @@ pub fn Fn(Store:&Path, Table:&[String]) -> Result<FlowFanout, String> {
 
 	Hooks.sort();
 
-	Ok(FlowFanout { Hooks, Table:Table.to_vec(), Views })
+	Ok(FlowFanout { Hooks, Table: Table.to_vec(), Views })
 }
 
 use super::*;

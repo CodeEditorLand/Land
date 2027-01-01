@@ -21,8 +21,7 @@ pub mod Entity;
 pub mod With_Apostrophe;
 
 /// Escapes HTML special characters in text.
-pub fn Fn(Text:&str) -> String {
-
+pub fn Fn(Text: &str) -> String {
 	let mut Out = String::with_capacity(Text.len());
 
 	for Each in Text.chars() {

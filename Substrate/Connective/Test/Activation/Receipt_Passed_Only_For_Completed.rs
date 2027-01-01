@@ -2,42 +2,28 @@
 
 #[test]
 fn Fn() {
-
 	let Attempt = Invocation::New::Fn(Activation::New::Fn(
 		Cue::New::Fn("build.cell", Machine::ActivationMachine::Build),
-
 		Guard::New::Fn("allowed", true),
 	));
 
-	assert!(
-		Receipt::Passed::Fn(&Receipt::New::Fn(
-			Attempt.clone(),
+	assert!(Receipt::Passed::Fn(&Receipt::New::Fn(
+		Attempt.clone(),
+		Outcome::ActivationOutcomeEnum::Completed,
+		"ok"
+	)));
 
-			Outcome::ActivationOutcomeEnum::Completed,
+	assert!(!Receipt::Passed::Fn(&Receipt::New::Fn(
+		Attempt.clone(),
+		Outcome::ActivationOutcomeEnum::Refused,
+		"no"
+	)));
 
-			"ok"
-		))
-	);
-
-	assert!(
-		!Receipt::Passed::Fn(&Receipt::New::Fn(
-			Attempt.clone(),
-
-			Outcome::ActivationOutcomeEnum::Refused,
-
-			"no"
-		))
-	);
-
-	assert!(
-		!Receipt::Passed::Fn(&Receipt::New::Fn(
-			Attempt,
-
-			Outcome::ActivationOutcomeEnum::Failed,
-
-			"err"
-		))
-	);
+	assert!(!Receipt::Passed::Fn(&Receipt::New::Fn(
+		Attempt,
+		Outcome::ActivationOutcomeEnum::Failed,
+		"err"
+	)));
 }
 
 use Operational::Activation::{

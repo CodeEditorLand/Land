@@ -9,7 +9,6 @@
 
 #[test]
 fn Fn() {
-
 	let Try_Anyhow = Expand_Only(
 		r#"fn f(V:Result<u32, String>) -> anyhow::Result<u32> {
 	T!(Try_Anyhow(V, "failed"))
@@ -19,10 +18,8 @@ fn Fn() {
 	assert!(
 		Has(
 			&Try_Anyhow,
-
 			"(V).map_err(|Each| ::anyhow::anyhow!(\"failed\", Each))"
 		),
-
 		"{Try_Anyhow}"
 	);
 
@@ -35,10 +32,8 @@ fn Fn() {
 	assert!(
 		Has(
 			&Require_Anyhow,
-
 			"(V).ok_or_else(|| ::anyhow::anyhow!(\"missing\"))"
 		),
-
 		"{Require_Anyhow}"
 	);
 
@@ -50,7 +45,6 @@ fn Fn() {
 
 	assert!(
 		Has(&New, "(V).ok_or_else(|| ::anyhow::anyhow!(\"missing\"))"),
-
 		"{New}"
 	);
 
@@ -63,10 +57,8 @@ fn Fn() {
 	assert!(
 		Has(
 			&Context,
-
 			"(V).map_err(|__Context_Cause| { format!(\"{}: {}\", \"context\", __Context_Cause) })"
 		),
-
 		"{Context}"
 	);
 
@@ -79,10 +71,8 @@ fn Fn() {
 	assert!(
 		Has(
 			&Context_Anyhow,
-
 			"(V).map_err(|Each| ::anyhow::Error::new(Each).context(\"context\"))"
 		),
-
 		"{Context_Anyhow}"
 	);
 
@@ -94,7 +84,6 @@ fn Fn() {
 
 	assert!(
 		Has(&Require_With, "(V).ok_or_else(|| String::from(\"missing\"))"),
-
 		"{Require_With}"
 	);
 
@@ -114,7 +103,6 @@ fn Fn() {
 
 	assert!(
 		Has(&Read, "(V).read().unwrap_or_else(|Each| Each.into_inner())"),
-
 		"{Read}"
 	);
 
@@ -126,7 +114,6 @@ fn Fn() {
 
 	assert!(
 		Has(&Write, "(V).write().unwrap_or_else(|Each| Each.into_inner())"),
-
 		"{Write}"
 	);
 
@@ -147,7 +134,6 @@ fn Fn() {
 
 	assert!(
 		Has(&Parented, "(P).parent().and_then(|Each| Each.parent())"),
-
 		"{Parented}"
 	);
 }

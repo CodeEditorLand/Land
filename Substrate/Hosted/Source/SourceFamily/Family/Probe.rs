@@ -9,4 +9,4 @@
 //! - A label only; classification lives in `Classify::Fn`.
 
 /// Runtime probe family (`Harness/Events.json`).
-pub const Const:&str = "Probe";
+pub const Const: &str = "Probe";

@@ -1,14 +1,12 @@
 //! # Tabular::Test::JSON::Support::Failing::ImplSerialize
 
 impl serde::Serialize for super::SupportFailing {
-
-	fn serialize<S:serde::Serializer>(&self, _:S) -> Result<S::Ok, S::Error> {
+	fn serialize<S: serde::Serializer>(&self, _: S) -> Result<S::Ok, S::Error> {
 		Err(serde::ser::Error::custom("cannot render"))
 	}
 }
 
 use serde_json::json;
-
 use Tabular::Record::JSON::{
 	Decode::{Parse::Fn as Parse, Parse_Optional::Fn as Parse_Optional},
 	Encode::{Pretty::Fn as Pretty, Text::Fn as Text},

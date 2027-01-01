@@ -6,12 +6,13 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Refusal::New(Kind::Missing, "store absent").Text(),
-
 		"missing: store absent"
 	);
 }
 
-use Kernel::Refusal::{Kind::RefusalKindEnum as Kind, KernelRefusal as Refusal};
+use Kernel::Refusal::{
+	KernelRefusal as Refusal,
+	Kind::RefusalKindEnum as Kind,
+};

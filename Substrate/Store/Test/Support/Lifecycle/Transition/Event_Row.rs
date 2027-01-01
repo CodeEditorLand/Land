@@ -4,18 +4,17 @@
 //!
 //! - `Fn` provides the `Event_Row` fixture.
 
-pub fn Fn(Module:&str, Name:&str) -> Event::Type {
-
+pub fn Fn(Module: &str, Name: &str) -> Event::Type {
 	Event::Type {
-		Line:2,
+		Line: 2,
 
-		Module:String::from(Module),
+		Module: String::from(Module),
 
-		Name:String::from(Name),
+		Name: String::from(Name),
 
-		Service:String::from("Doc"),
+		Service: String::from("Doc"),
 
-		Signature:String::from("run(): void"),
+		Signature: String::from("run(): void"),
 	}
 }
 

@@ -18,7 +18,6 @@
 
 #[test]
 fn Fn() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let Root =
@@ -33,7 +32,6 @@ fn Fn() {
 	{
 		let _Set = TestSupport::Environment::Set::Fn(
 			"TEST_SUPPORT_PROBE",
-
 			Some("value"),
 		);
 
@@ -81,7 +79,6 @@ fn Fn() {
 
 	let Temp = TestSupport::Scratch::Temp::Fn(
 		"test-support-environment",
-
 		"temp-guard",
 	);
 

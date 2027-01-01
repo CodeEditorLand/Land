@@ -16,16 +16,15 @@
 
 /// One requirement of the store, declared with its gate.
 pub struct Spec {
+	pub ID: &'static str,
 
-	pub ID:&'static str,
+	pub Subject: &'static str,
 
-	pub Subject:&'static str,
+	pub Predicate: &'static str,
 
-	pub Predicate:&'static str,
+	pub Expected: &'static str,
 
-	pub Expected:&'static str,
-
-	pub Gate:&'static str,
+	pub Gate: &'static str,
 }
 
 #[path = "Spec/All.rs"]

@@ -2,9 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Type::Anonymous::Fn()` MUST clear every descriptive field and set
-//!   `Seed` to zero; `Current::Fn()` outside any `With` MUST return
-//!   `Anonymous`.
+//! - `Type::Anonymous::Fn()` MUST clear every descriptive field and set `Seed`
+//!   to zero; `Current::Fn()` outside any `With` MUST return `Anonymous`.
 //!
 //! ## Limits
 //!
@@ -12,7 +11,6 @@
 
 #[test]
 fn Fn() {
-
 	let Out = Anonymous();
 
 	assert!(Out.Body.Sender.is_empty());

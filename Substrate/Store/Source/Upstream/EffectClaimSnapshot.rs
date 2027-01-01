@@ -5,11 +5,11 @@
 //! - `EffectClaimSnapshot` rows MUST record one published snapshot of the Land
 //!   wire/domain-policy EffectClaim table: its stable `Key`
 //!   (`Rest.Fact.EffectClaims`), the upstream `Version`/`Digest` provenance it
-//!   was classified against, the `SourceDigest` of the policy inputs, the stable
-//!   `RowDigest` of the sorted claim row lines, the parity counts
-//!   (`Total`, `Exact`, `MainThread`) and the origin counts
-//!   (`ProtocolMethod`, `ApiDeclaration`, `LandPolicy`, `Unknown`), plus the
-//!   classification `Findings` observed for the snapshot.
+//!   was classified against, the `SourceDigest` of the policy inputs, the
+//!   stable `RowDigest` of the sorted claim row lines, the parity counts
+//!   (`Total`, `Exact`, `MainThread`) and the origin counts (`ProtocolMethod`,
+//!   `ApiDeclaration`, `LandPolicy`, `Unknown`), plus the classification
+//!   `Findings` observed for the snapshot.
 //! - The row key MUST be `Key`.
 //! - A row without a key MUST be refused.
 //!
@@ -25,13 +25,13 @@
 #[serde(default)]
 pub struct EffectClaimSnapshotFinding {
 	/// Finding code (`effect-claim-unclassified`, ...).
-	pub Code:String,
+	pub Code: String,
 
 	/// Finding subject (`<domain>:<method>`).
-	pub Subject:String,
+	pub Subject: String,
 
 	/// Finding detail text.
-	pub Detail:String,
+	pub Detail: String,
 }
 
 Family! {
@@ -108,7 +108,7 @@ Family! {
 }
 
 /// Active snapshot row key.
-pub const Active_Key:&str = "Rest.Fact.EffectClaims";
+pub const Active_Key: &str = "Rest.Fact.EffectClaims";
 
 /// Read the active effect-claim snapshot row.
 ///
@@ -116,7 +116,7 @@ pub const Active_Key:&str = "Rest.Fact.EffectClaims";
 ///
 /// Returns a message when the snapshot row is absent or the table cannot be
 /// read.
-pub fn Read_Current(Store:&std::path::Path) -> Result<Type, String> {
+pub fn Read_Current(Store: &std::path::Path) -> Result<Type, String> {
 	let Rows = Read(Store)?;
 
 	Rows

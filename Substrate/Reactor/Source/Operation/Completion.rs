@@ -13,16 +13,14 @@
 //!   one.
 
 use super::Outcome;
-
 use crate::RequestKey;
 
 /// A typed completion sent to a proactor when an operation settles.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Completion<T, E> {
-
 	/// The generational key of the operation that settled.
-	pub key:RequestKey,
+	pub key: RequestKey,
 
 	/// How the operation settled, carrying its value or final error.
-	pub outcome:Outcome<T, E>,
+	pub outcome: Outcome<T, E>,
 }

@@ -25,16 +25,14 @@
 
 /// A certified descriptor.
 pub struct Verified<R> {
+	Plan: R,
 
-	Plan:R,
-
-	Proof:StructuralProof,
+	Proof: StructuralProof,
 }
 
-impl<R:StructuralInjectivity> Verified<R> {
-
+impl<R: StructuralInjectivity> Verified<R> {
 	/// Certifies a descriptor through its structural proof.
-	pub fn Certify(Plan:R) -> Result<Self, Refusal> {
+	pub fn Certify(Plan: R) -> Result<Self, Refusal> {
 		let Proof = Plan.Structural_Proof()?;
 
 		Ok(Self { Plan, Proof })

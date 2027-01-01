@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Kind::RefusalKindEnum` names the refusal class: `Missing`, `Invalid`, `Conflict` or
-//!   `Unsupported`.
-//! - `KernelRefusal` pairs one `Kind::RefusalKindEnum` with a non-empty `Detail`;
-//!   `New::Fn(<Kind>, <Detail>)` MUST keep both unchanged.
+//! - `Kind::RefusalKindEnum` names the refusal class: `Missing`, `Invalid`,
+//!   `Conflict` or `Unsupported`.
+//! - `KernelRefusal` pairs one `Kind::RefusalKindEnum` with a non-empty
+//!   `Detail`; `New::Fn(<Kind>, <Detail>)` MUST keep both unchanged.
 //! - `Text::Fn()` MUST render `<Kind>: <Detail>` (lowercase kind name, colon,
 //!   space).
 //! - `IsEmpty::Fn()` MUST be true iff `Detail` is empty; callers SHOULD refuse
@@ -17,7 +17,8 @@
 //! - No `Display`/`Error` trait implementation; callers format their own line.
 //! - No allocation beyond the owned detail string.
 //!
-//! Schema index: this file holds `Refusal::KernelRefusal` and declares its children.
+//! Schema index: this file holds `Refusal::KernelRefusal` and declares its
+//! children.
 
 pub mod IsEmpty;
 
@@ -30,7 +31,6 @@ pub mod Text;
 /// One refusal: a kind and its detail.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct KernelRefusal {
-
 	/// The refusal class.
 	pub Kind: Kind::RefusalKindEnum,
 

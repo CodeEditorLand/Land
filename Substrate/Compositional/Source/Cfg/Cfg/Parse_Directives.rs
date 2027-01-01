@@ -1,10 +1,9 @@
 //! # Cfg::Cfg::Parse_Directives: Cfg::Parse_Directives
 
 impl Cfg {
-
 	/// Parse a mixed stream of `cargo:rustc-check-cfg=` and `cargo:rustc-cfg=`
 	/// directives into the check set and the value set, validating both.
-	pub fn Parse_Directives(Text:&str) -> Result<(Self, Self), String> {
+	pub fn Parse_Directives(Text: &str) -> Result<(Self, Self), String> {
 		let mut Checks = Self::New();
 
 		let mut Values = Self::New();

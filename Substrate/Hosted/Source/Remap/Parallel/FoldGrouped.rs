@@ -17,23 +17,19 @@
 
 /// Folds groups in parallel and merges the deterministic results.
 pub fn Fn<S, D, V, C>(
-	Groups:Vec<Grouped<S, D, V>>,
+	Groups: Vec<Grouped<S, D, V>>,
 
-	Combine:&C,
+	Combine: &C,
 
-	Order:FoldOrder,
+	Order: FoldOrder,
 
-	Pool:super::Pool<'_>,
+	Pool: super::Pool<'_>,
 ) -> Result<BBTreeMap<D, V>, RemapError<S, D>>
 where
 	D: Ord + Send,
-
 	S: Ord + Send,
-
 	V: Send,
-
 	C: Combine<Value = V> + Sync, {
-
 	#[cfg(not(target_family = "wasm"))]
 	{
 		if Pool.is_none() {
@@ -55,27 +51,24 @@ where
 
 #[cfg(not(target_family = "wasm"))]
 fn FoldGrouped_Parallel<S, D, V, C>(
-	Groups:Vec<Grouped<S, D, V>>,
+	Groups: Vec<Grouped<S, D, V>>,
 
-	Combine:&C,
+	Combine: &C,
 
-	Order:FoldOrder,
+	Order: FoldOrder,
 ) -> Result<BBTreeMap<D, V>, RemapError<S, D>>
 where
 	D: Ord + Send,
-
 	S: Ord + Send,
-
 	V: Send,
-
 	C: Combine<Value = V> + Sync, {
+	let Partials: Vec<Result<Option<(D, Option<V>)>, RemapError<S, D>>> =
+		Groups
+			.into_par_iter()
+			.map(|Group| Fold_Group(Group, Combine, Order))
+			.collect();
 
-	let Partials:Vec<Result<Option<(D, Option<V>)>, RemapError<S, D>>> = Groups
-		.into_par_iter()
-		.map(|Group| Fold_Group(Group, Combine, Order))
-		.collect();
-
-	let mut Tracked:BBTreeMap<D, Option<V>> = BBTreeMap::new();
+	let mut Tracked: BBTreeMap<D, Option<V>> = BBTreeMap::new();
 
 	for Partial in Partials {
 		if let Some((Destination, Value)) = Partial? {
@@ -93,7 +86,7 @@ where
 		}
 	}
 
-	let mut Out:BBTreeMap<D, V> = BBTreeMap::new();
+	let mut Out: BBTreeMap<D, V> = BBTreeMap::new();
 
 	for (Destination, Value) in Tracked {
 		if let Some(Value) = Value {
@@ -106,19 +99,16 @@ where
 
 #[cfg(not(target_family = "wasm"))]
 fn Fold_Group<S, D, V, C>(
-	Group:Grouped<S, D, V>,
+	Group: Grouped<S, D, V>,
 
-	Combine:&C,
+	Combine: &C,
 
-	Order:FoldOrder,
+	Order: FoldOrder,
 ) -> Result<Option<(D, Option<V>)>, RemapError<S, D>>
 where
 	D: Ord,
-
 	S: Ord,
-
 	C: Combine<Value = V>, {
-
 	if Group.Items.is_empty() {
 		return Ok(Some((Group.Destination, None)));
 	}
@@ -133,7 +123,6 @@ where
 
 #[cfg(not(target_family = "wasm"))]
 use bbtree::unsync::{BBTreeMap, bbtree_map::Entry};
-
 use rayon::prelude::*;
 
 use super::super::{

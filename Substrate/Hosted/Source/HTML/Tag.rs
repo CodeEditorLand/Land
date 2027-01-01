@@ -12,13 +12,12 @@
 
 /// Renders one element with ordered attributes and raw child markup.
 pub fn Fn(
-	Tag:&str,
+	Tag: &str,
 
-	Attrs:&[super::Attribute::HTMLAttribute],
+	Attrs: &[super::Attribute::HTMLAttribute],
 
-	Children:&str,
+	Children: &str,
 ) -> String {
-
 	let mut Out = String::new();
 
 	Out.push('<');

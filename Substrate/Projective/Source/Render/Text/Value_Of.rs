@@ -10,8 +10,7 @@
 //! - Reads the record value only.
 
 /// One field of a record value as text.
-pub(in crate::Render) fn Fn(Row:&serde_json::Value, Field:&str) -> String {
-
+pub(in crate::Render) fn Fn(Row: &serde_json::Value, Field: &str) -> String {
 	match Row.get(Field) {
 		Some(serde_json::Value::String(Each)) => Each.clone(),
 

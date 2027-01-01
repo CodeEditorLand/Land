@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&Inventory::IdentityInventory) -> Vec<String>`: return the `cargo:` directive
-//!   lines for one inventory: `rerun-if-changed` for every file, directory and
-//!   repository reference, and `rerun-if-env-changed` for every `External`
-//!   environment name.
+//! - `Fn(&Inventory::IdentityInventory) -> Vec<String>`: return the `cargo:`
+//!   directive lines for one inventory: `rerun-if-changed` for every file,
+//!   directory and repository reference, and `rerun-if-env-changed` for every
+//!   `External` environment name.
 //! - `MUST` emit one line per inventory entry in inventory order and keep
 //!   duplicates (mechanism: loop over the chained lists and `Out.Lines()`).
 //! - `MUST` emit nothing for a `Cargo` class environment name and for an absent
@@ -24,8 +24,7 @@
 //! so editing one list cannot leave the other out of date.
 
 /// The Cargo directives one inventory produces.
-pub fn Fn(Inventory:&super::IdentityInventory) -> Vec<String> {
-
+pub fn Fn(Inventory: &super::IdentityInventory) -> Vec<String> {
 	let mut Out = Compositional::Build::Build::BuildBuild::New();
 
 	for Each in Inventory
@@ -33,7 +32,6 @@ pub fn Fn(Inventory:&super::IdentityInventory) -> Vec<String> {
 		.iter()
 		.chain(Inventory.Directories.iter())
 		.chain(Inventory.References.iter())
-
 	{
 		Out.Watch_Exact(Each);
 	}

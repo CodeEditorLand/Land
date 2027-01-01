@@ -14,4 +14,4 @@
 //!   path; does not check that the path exists.
 
 /// Whether `Text` is a `file:` URL that converts to a native path.
-pub fn Fn(Text:&str) -> bool { super::To_Path::Fn(Text).is_some() }
+pub fn Fn(Text: &str) -> bool { super::To_Path::Fn(Text).is_some() }

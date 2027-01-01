@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Program>) -> Error::Result::ErrorResultType<String>`: the compiler's release and
-//!   commit, as `rustc -vV` reports them.
+//! - `Fn(<Program>) -> Error::Result::ErrorResultType<String>`: the compiler's
+//!   release and commit, as `rustc -vV` reports them.
 //! - Refuses a spawn failure or a missing release line.
 //!
 //! ## Limits
@@ -12,9 +12,8 @@
 
 /// The compiler's release and commit, as `rustc -vV` reports them.
 pub(super) fn Fn(
-	Program:&str,
+	Program: &str,
 ) -> super::super::super::Error::Result::ErrorResultType<String> {
-
 	let Specification =
 		Hosted::Process::Specification::New(Program).With_Arguments(["-vV"]);
 
@@ -49,9 +48,9 @@ pub(super) fn Fn(
 
 	match Release.is_empty() {
 		true => {
-			Err(super::super::super::Error::IdentityErrorEnum::Command(format!(
-				"{Program} -vV named no release"
-			)))
+			Err(super::super::super::Error::IdentityErrorEnum::Command(
+				format!("{Program} -vV named no release"),
+			))
 		},
 
 		false => Ok(format!("{Release} {Commit}").trim().to_string()),

@@ -13,8 +13,7 @@
 //! - The shared lexicon lives in `Factory::Definition`, not here.
 
 /// Compile a local block into a forwarding wrapper token stream.
-pub(crate) fn Fn(Pieces:&[Piece]) -> Result<Stream, String> {
-
+pub(crate) fn Fn(Pieces: &[Piece]) -> Result<Stream, String> {
 	let Block = Lexical::Declare::Block::Fn::Fn(Pieces)?;
 
 	if !Block.Body.Local {
@@ -26,8 +25,10 @@ pub(crate) fn Fn(Pieces:&[Piece]) -> Result<Stream, String> {
 
 	let Table = Lexical::Pipeline::Table::From_Block::Fn(Block)?;
 
-	let Macro_Name =
-		Pm_Ident::new(Table.Body.Name.as_deref().unwrap_or("T"), Span::call_site());
+	let Macro_Name = Pm_Ident::new(
+		Table.Body.Name.as_deref().unwrap_or("T"),
+		Span::call_site(),
+	);
 
 	let Tokens = Pm_Ident::new("Tokens", Span::call_site());
 
@@ -50,7 +51,5 @@ use proc_macro2::{
 	Span,
 	TokenStream as Stream,
 };
-
 use quote::quote;
-
 use Lexical::Lexeme::Piece::LexemePiece as Piece;

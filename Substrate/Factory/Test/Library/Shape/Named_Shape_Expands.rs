@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Out = Expand_Only(
 		r#"//! doc
 use Factory::T;
@@ -23,11 +22,9 @@ fn f(Param:&serde_json::Value) -> &str {
 	assert!(
 		Has(
 			&Out,
-
 			"(Param).get(\"commandID\").and_then(::serde_json::Value::as_str).\
 			 unwrap_or(\"\")"
 		),
-
 		"{Out}"
 	);
 }

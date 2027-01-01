@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Jobs) -> Contract::Result::ContractResultType<Vec<bool>>`: emits every `(At, Text,
-//!   Producer)` job through the one write stage (`super::Write`, so
+//! - `Fn(Jobs) -> Contract::Result::ContractResultType<Vec<bool>>`: emits every
+//!   `(At, Text, Producer)` job through the one write stage (`super::Write`, so
 //!   `LAND_REACTOR_BUILD=1` keeps using the content-addressed emit cache) and
 //!   returns each job's `changed` flag **in input order**. The first error in
 //!   input order is returned, so a batch names the same failing file a
@@ -48,10 +48,10 @@
 //! while using the idle cores.
 
 /// Largest worker count honoured from `LAND_REACTOR_BUILD_PARALLEL`.
-const MAX_WORKERS:usize = 32;
+const MAX_WORKERS: usize = 32;
 
 /// The environment knob that enables parallel emit.
-const PARALLEL_ENV:&str = "LAND_REACTOR_BUILD_PARALLEL";
+const PARALLEL_ENV: &str = "LAND_REACTOR_BUILD_PARALLEL";
 
 /// Emit every independent job with bounded worker parallelism.
 ///
@@ -60,16 +60,14 @@ const PARALLEL_ENV:&str = "LAND_REACTOR_BUILD_PARALLEL";
 /// Returns the first job error in input order (parse, script or write),
 /// unchanged from `super::Write`.
 pub fn Fn(
-	Jobs:&[(&std::path::Path, &str, &str)],
+	Jobs: &[(&std::path::Path, &str, &str)],
 ) -> crate::Contract::Result::ContractResultType<Vec<bool>> {
-
 	Fn_With(Jobs, Workers())
 }
 
 /// Parse the worker count from one environment value: unset, malformed or `0`
 /// means one worker; larger values are clamped to `MAX_WORKERS`.
-pub(crate) fn Parse_Workers(Value:Option<&str>) -> usize {
-
+pub(crate) fn Parse_Workers(Value: Option<&str>) -> usize {
 	match Value.map(str::trim).and_then(|Each| Each.parse::<usize>().ok()) {
 		Some(Count) if Count > 0 => Count.min(MAX_WORKERS),
 
@@ -79,7 +77,6 @@ pub(crate) fn Parse_Workers(Value:Option<&str>) -> usize {
 
 /// The configured worker count for this process.
 fn Workers() -> usize {
-
 	Parse_Workers(Hosted::Environment::Read::String(PARALLEL_ENV).as_deref())
 }
 
@@ -87,13 +84,12 @@ fn Workers() -> usize {
 /// Callers that do not need an explicit count use `Fn`, which reads
 /// `LAND_REACTOR_BUILD_PARALLEL` and clamps it to `MAX_WORKERS`.
 pub fn Fn_With(
-	Jobs:&[(&std::path::Path, &str, &str)],
+	Jobs: &[(&std::path::Path, &str, &str)],
 
-	Workers:usize,
+	Workers: usize,
 ) -> crate::Contract::Result::ContractResultType<Vec<bool>> {
-
 	if Workers <= 1 || Jobs.len() <= 1 || Duplicates(Jobs) {
-		let mut Out:Vec<bool> = Vec::with_capacity(Jobs.len());
+		let mut Out: Vec<bool> = Vec::with_capacity(Jobs.len());
 
 		for (At, Text, Producer) in Jobs {
 			Out.push(super::Write(At, Text, Producer)?);
@@ -106,9 +102,8 @@ pub fn Fn_With(
 
 	let Next = std::sync::atomic::AtomicUsize::new(0);
 
-	let Results:std::sync::Mutex<
+	let Results: std::sync::Mutex<
 		Vec<Option<Result<bool, crate::Contract::Error::ContractErrorEnum>>>,
-
 	> = std::sync::Mutex::new(
 		std::iter::repeat_with(|| None).take(Jobs.len()).collect(),
 	);
@@ -141,7 +136,7 @@ pub fn Fn_With(
 	let mut Slots =
 		Results.into_inner().unwrap_or_else(Hosted::Poison::Recover::Fn);
 
-	let mut Out:Vec<bool> = Vec::with_capacity(Jobs.len());
+	let mut Out: Vec<bool> = Vec::with_capacity(Jobs.len());
 
 	for (Index, Slot) in Slots.drain(..).enumerate() {
 		match Slot {
@@ -151,12 +146,12 @@ pub fn Fn_With(
 
 			None => {
 				return Err(crate::Contract::Error::ContractErrorEnum::Write {
-					Path:Jobs
+					Path: Jobs
 						.get(Index)
 						.map(|(At, ..)| At.display().to_string())
 						.unwrap_or_default(),
 
-					Source:String::from(
+					Source: String::from(
 						"emit worker finished without recording an outcome",
 					),
 				});
@@ -170,9 +165,8 @@ pub fn Fn_With(
 /// Whether two jobs name the same output path after lexical cleanup; compared
 /// case-insensitively so Windows spellings cannot alias two workers onto one
 /// file.
-fn Duplicates(Jobs:&[(&std::path::Path, &str, &str)]) -> bool {
-
-	let mut Seen:bbtree::unsync::BBTreeSet<String> =
+fn Duplicates(Jobs: &[(&std::path::Path, &str, &str)]) -> bool {
+	let mut Seen: bbtree::unsync::BBTreeSet<String> =
 		bbtree::unsync::BBTreeSet::new();
 
 	for (At, ..) in Jobs {
@@ -185,8 +179,7 @@ fn Duplicates(Jobs:&[(&std::path::Path, &str, &str)]) -> bool {
 }
 
 /// Lexically remove `.` and `..` components without touching the filesystem.
-fn Clean(At:&std::path::Path) -> std::path::PathBuf {
-
+fn Clean(At: &std::path::Path) -> std::path::PathBuf {
 	let mut Out = std::path::PathBuf::new();
 
 	for Component in At.components() {

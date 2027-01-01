@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `FileScratch` records a per-test scratch root under the system temp directory,
-//!   removed on drop.
+//! - `FileScratch` records a per-test scratch root under the system temp
+//!   directory, removed on drop.
 //!
 //! ## Limits
 //!
@@ -19,8 +19,7 @@ pub mod New;
 pub mod Path;
 
 pub(super) struct FileScratch {
-
-	pub(super) Root:PathBuf,
+	pub(super) Root: PathBuf,
 }
 
 use std::path::PathBuf;

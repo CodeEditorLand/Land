@@ -1,11 +1,10 @@
 //! # Eliminate::Transform::Analyze::Live::Move::MoveDetector::Borrowed: visit a borrowed operand
 
 impl<'ast> MoveMoveDetector<'ast> {
-
 	/// Visit a borrowed operand: a bare path, field or index chain borrows its
 	/// base, while a call or method call inside it is still evaluated and its
 	/// arguments may move the target.
-	pub(super) fn Borrowed(&mut self, E:&'ast Expr) {
+	pub(super) fn Borrowed(&mut self, E: &'ast Expr) {
 		match self.Found {
 			true => return,
 
@@ -71,5 +70,4 @@ impl<'ast> MoveMoveDetector<'ast> {
 use syn::{Expr, visit::Visit};
 
 use crate::Transform::Analyze::Splice::BorrowMethod;
-
 use super::MoveMoveDetector;

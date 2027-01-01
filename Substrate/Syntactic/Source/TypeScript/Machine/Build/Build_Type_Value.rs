@@ -2,16 +2,15 @@
 
 /// Build the OXC type for one union value.
 pub(in crate::TypeScript::Machine) fn Fn<'a>(
-	Value:&Model::Value::ModelValueEnum,
+	Value: &Model::Value::ModelValueEnum,
 
-	Allocator:&'a Allocator,
+	Allocator: &'a Allocator,
 ) -> Result<TSType<'a>, String> {
-
 	let Builder = AstBuilder::new(Allocator);
 
 	match Value {
 		Model::Value::ModelValueEnum::Union(Items) => {
-			let mut Types:oxc_allocator::Vec<'a, TSType<'a>> =
+			let mut Types: oxc_allocator::Vec<'a, TSType<'a>> =
 				oxc_allocator::Vec::new_in(&Builder);
 
 			for Each in Items {
@@ -19,11 +18,8 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 					Model::Value::ModelValueEnum::String(Text) => {
 						TSLiteral::new_string_literal(
 							SPAN,
-
 							Allocator.alloc_str(Text),
-
 							None,
-
 							&Builder,
 						)
 					},
@@ -59,7 +55,6 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -85,9 +80,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::Model;

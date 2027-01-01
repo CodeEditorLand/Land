@@ -46,16 +46,16 @@
 //!   canonical tree resolver. Generators whose rows use a non-canonical digest
 //!   convention (for example `Target/Knowledge.redb#<Section>` rows) pass their
 //!   resolver through `Verify_With`.
-//! - Cached certificate verification: `Certificate_Verification_Identity`
-//!   folds the committed certificate content digest, the fresh emitted
-//!   certificate digest, the current input/output Merkle section roots through
+//! - Cached certificate verification: `Certificate_Verification_Identity` folds
+//!   the committed certificate content digest, the fresh emitted certificate
+//!   digest, the current input/output Merkle section roots through
 //!   `Hosted::Certificate::Current_Section_Root` and the authority/policy
-//!   vocabulary; `Verify_Certificate_Cached` / `Verify_With_Cached` / `Verify_Cached`
-//!   consult a caller-supplied `Certificate_Outcome_Cache` (the Maintain
-//!   `Validate::Certificate` wrapper implements it over the one shared
+//!   vocabulary; `Verify_Certificate_Cached` / `Verify_With_Cached` /
+//!   `Verify_Cached` consult a caller-supplied `Certificate_Outcome_Cache` (the
+//!   Maintain `Validate::Certificate` wrapper implements it over the one shared
 //!   `Validate::Incremental` ledger), return no finding on a prior pass of the
-//!   exact identity, and record only a zero-finding verification. The
-//!   committed certificate is parsed through the shared persistent
+//!   exact identity, and record only a zero-finding verification. The committed
+//!   certificate is parsed through the shared persistent
 //!   `Hosted::Scan::File::Parsed` cache and its content digest through the
 //!   persistent stamp-validated file-digest owner, so an unchanged certificate
 //!   needs no JSON parse or byte read across runs.
@@ -133,7 +133,7 @@ impl Kind {
 }
 
 impl fmt::Display for Kind {
-	fn fmt(&self, Formatter:&mut fmt::Formatter<'_>) -> fmt::Result {
+	fn fmt(&self, Formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
 		Formatter.write_str(self.As_Str())
 	}
 }
@@ -146,42 +146,42 @@ impl fmt::Display for Kind {
 )]
 pub struct Finding {
 	/// Closed drift class.
-	pub Kind:Kind,
+	pub Kind: Kind,
 
 	/// Repository-relative path, `Table#Key` row identity, certificate path or
 	/// finding subject.
-	pub Subject:String,
+	pub Subject: String,
 
 	/// Human-readable detail with recorded and current values and the exact
 	/// regeneration command.
-	pub Detail:String,
+	pub Detail: String,
 
 	/// Exact regeneration command for the owning generator.
-	pub Regen:String,
+	pub Regen: String,
 }
 
 impl Finding {
 	/// Build one drift finding.
 	pub fn New(
-		Kind:Kind,
+		Kind: Kind,
 
-		Subject:impl Into<String>,
+		Subject: impl Into<String>,
 
-		Detail:impl Into<String>,
+		Detail: impl Into<String>,
 
-		Regen:&str,
+		Regen: &str,
 	) -> Self {
 		Finding {
 			Kind,
-			Subject:Subject.into(),
-			Detail:Detail.into(),
-			Regen:Regen.to_string(),
+			Subject: Subject.into(),
+			Detail: Detail.into(),
+			Regen: Regen.to_string(),
 		}
 	}
 }
 
 impl fmt::Display for Finding {
-	fn fmt(&self, Formatter:&mut fmt::Formatter<'_>) -> fmt::Result {
+	fn fmt(&self, Formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
 		Formatter.write_str(&self.Detail)
 	}
 }
@@ -191,9 +191,9 @@ impl fmt::Display for Finding {
 pub enum State {
 	Fresh,
 
-	Stale { Committed:u64, Fresh:u64 },
+	Stale { Committed: u64, Fresh: u64 },
 
-	Missing { Reason:String },
+	Missing { Reason: String },
 
 	Extra,
 }
@@ -201,15 +201,15 @@ pub enum State {
 /// One artifact compared against the bytes on disk.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ArtifactState {
-	pub Path:PathBuf,
+	pub Path: PathBuf,
 
-	pub State:State,
+	pub State: State,
 
 	/// `Hosted::Digest::Bytes` of the committed bytes; empty when missing.
-	pub Committed_Digest:String,
+	pub Committed_Digest: String,
 
 	/// `Hosted::Digest::Bytes` of the fresh rendered text.
-	pub Fresh_Digest:String,
+	pub Fresh_Digest: String,
 }
 
 /// One declared redb row set: row key -> canonical row text.
@@ -217,41 +217,41 @@ pub struct ArtifactState {
 pub struct RowSet {
 	/// Logical table or row-set name (for example `DerivedFeatureGraph` or
 	/// `DerivedKnowledgeDCEPlan`).
-	pub Table:String,
+	pub Table: String,
 
 	/// Fresh rows produced by the derivation.
-	pub Expected:BBTreeMap<String, String>,
+	pub Expected: BBTreeMap<String, String>,
 
 	/// Rows currently stored in `Target/Knowledge.redb`.
-	pub Actual:BBTreeMap<String, String>,
+	pub Actual: BBTreeMap<String, String>,
 }
 
 impl RowSet {
 	/// Start one empty row set declaration.
-	pub fn New(Table:&str) -> Self {
+	pub fn New(Table: &str) -> Self {
 		RowSet {
-			Table:Table.to_string(),
-			Expected:BBTreeMap::new(),
-			Actual:BBTreeMap::new(),
+			Table: Table.to_string(),
+			Expected: BBTreeMap::new(),
+			Actual: BBTreeMap::new(),
 		}
 	}
 
 	/// Declare the fresh expected rows.
-	pub fn With_Expected(mut self, Rows:BBTreeMap<String, String>) -> Self {
+	pub fn With_Expected(mut self, Rows: BBTreeMap<String, String>) -> Self {
 		self.Expected = Rows;
 
 		self
 	}
 
 	/// Declare the rows currently read from the store.
-	pub fn With_Actual(mut self, Rows:BBTreeMap<String, String>) -> Self {
+	pub fn With_Actual(mut self, Rows: BBTreeMap<String, String>) -> Self {
 		self.Actual = Rows;
 
 		self
 	}
 
 	/// Digest one row map as sorted `Key NUL value-digest LF` rows.
-	pub fn Digest(Rows:&BBTreeMap<String, String>) -> String {
+	pub fn Digest(Rows: &BBTreeMap<String, String>) -> String {
 		let mut Stream = String::new();
 
 		for (Key, Value) in Rows {
@@ -278,108 +278,108 @@ impl RowSet {
 #[derive(Clone, Debug)]
 pub struct Declaration {
 	/// Land root every relative path resolves under.
-	pub Root:PathBuf,
+	pub Root: PathBuf,
 
 	/// Producer identity; `Regen` is the regeneration command on every finding
 	/// and `Domain`/`ID` are the certificate authority.
-	pub Generator:Generator,
+	pub Generator: Generator,
 
 	/// Noun used in artifact findings (for example `asset-table artifact`);
 	/// empty means `artifact`.
-	pub Label:String,
+	pub Label: String,
 
 	/// Fresh rendered artifacts (absolute paths under `Root` + fresh text).
-	pub Outputs:Vec<Artifact>,
+	pub Outputs: Vec<Artifact>,
 
 	/// Root-relative output directories or globs owned by this generator;
 	/// files under them that are not declared outputs are `ExtraOutput`.
-	pub Scopes:Vec<String>,
+	pub Scopes: Vec<String>,
 
 	/// Declared input digest rows; re-digested through `Hosted::Digest::Tree`.
-	pub Inputs:Vec<DigestRow>,
+	pub Inputs: Vec<DigestRow>,
 
 	/// Declared redb row sets compared with the store rows.
-	pub Rows:Vec<RowSet>,
+	pub Rows: Vec<RowSet>,
 
 	/// Root-relative committed certificate path to verify structurally and
 	/// against `Fresh_Certificate` through `Hosted::Provenance::Emit`.
-	pub Certificate:Option<String>,
+	pub Certificate: Option<String>,
 
 	/// Fresh engine certificate for the committed certificate comparison.
-	pub Fresh_Certificate:Option<Certificate>,
+	pub Fresh_Certificate: Option<Certificate>,
 
 	/// Error-severity findings of the derivation, folded into the report.
-	pub Findings:Vec<DerivationFinding>,
+	pub Findings: Vec<DerivationFinding>,
 }
 
 impl Declaration {
 	/// Start one declaration for `Generator` under `Root`.
-	pub fn New(Root:&Path, Generator:&Generator) -> Self {
+	pub fn New(Root: &Path, Generator: &Generator) -> Self {
 		Declaration {
-			Root:Root.to_path_buf(),
-			Generator:Generator.clone(),
-			Label:String::new(),
-			Outputs:Vec::new(),
-			Scopes:Vec::new(),
-			Inputs:Vec::new(),
-			Rows:Vec::new(),
-			Certificate:None,
-			Fresh_Certificate:None,
-			Findings:Vec::new(),
+			Root: Root.to_path_buf(),
+			Generator: Generator.clone(),
+			Label: String::new(),
+			Outputs: Vec::new(),
+			Scopes: Vec::new(),
+			Inputs: Vec::new(),
+			Rows: Vec::new(),
+			Certificate: None,
+			Fresh_Certificate: None,
+			Findings: Vec::new(),
 		}
 	}
 
 	/// Set the artifact noun used in findings.
-	pub fn With_Label(mut self, Label:&str) -> Self {
+	pub fn With_Label(mut self, Label: &str) -> Self {
 		self.Label = Label.to_string();
 
 		self
 	}
 
 	/// Declare the fresh rendered artifacts.
-	pub fn With_Outputs(mut self, Outputs:Vec<Artifact>) -> Self {
+	pub fn With_Outputs(mut self, Outputs: Vec<Artifact>) -> Self {
 		self.Outputs = Outputs;
 
 		self
 	}
 
 	/// Declare owned output directories or globs for extra detection.
-	pub fn With_Scopes(mut self, Scopes:&[&str]) -> Self {
+	pub fn With_Scopes(mut self, Scopes: &[&str]) -> Self {
 		self.Scopes = Scopes.iter().map(|Each| (*Each).to_string()).collect();
 
 		self
 	}
 
 	/// Declare input digest rows.
-	pub fn With_Inputs(mut self, Inputs:Vec<DigestRow>) -> Self {
+	pub fn With_Inputs(mut self, Inputs: Vec<DigestRow>) -> Self {
 		self.Inputs = Inputs;
 
 		self
 	}
 
 	/// Declare redb row sets.
-	pub fn With_Rows(mut self, Rows:Vec<RowSet>) -> Self {
+	pub fn With_Rows(mut self, Rows: Vec<RowSet>) -> Self {
 		self.Rows = Rows;
 
 		self
 	}
 
 	/// Declare the root-relative committed certificate artifact.
-	pub fn With_Certificate(mut self, Relative:&str) -> Self {
+	pub fn With_Certificate(mut self, Relative: &str) -> Self {
 		self.Certificate = Some(Relative.to_string());
 
 		self
 	}
 
 	/// Supply the fresh engine certificate for the certificate check.
-	pub fn With_Fresh_Certificate(mut self, Fresh:Certificate) -> Self {
+	pub fn With_Fresh_Certificate(mut self, Fresh: Certificate) -> Self {
 		self.Fresh_Certificate = Some(Fresh);
 
 		self
 	}
 
 	/// Fold the derivation's error findings into the drift report.
-	pub fn With_Findings(mut self, Findings:&[DerivationFinding]) -> Self {
+	pub fn With_Findings(mut self, Findings: &[DerivationFinding]) -> Self {
 		self.Findings = Findings.to_vec();
 
 		self
@@ -390,13 +390,13 @@ impl Declaration {
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Report {
 	/// Every stale/missing/extra/certificate finding in deterministic order.
-	pub Findings:Vec<Finding>,
+	pub Findings: Vec<Finding>,
 
 	/// One state per declared output artifact.
-	pub Artifacts:Vec<ArtifactState>,
+	pub Artifacts: Vec<ArtifactState>,
 
 	/// The declared redb row sets with their expected/actual digests.
-	pub Rows:Vec<RowSet>,
+	pub Rows: Vec<RowSet>,
 }
 
 impl Report {
@@ -426,9 +426,9 @@ impl Report {
 ///
 /// Returns a message naming the unreadable path.
 pub fn Digest_Row(
-	Root:&Path,
+	Root: &Path,
 
-	Row:&DigestRow,
+	Row: &DigestRow,
 ) -> Result<Option<(String, u64)>, String> {
 	match Row.Kind.as_str() {
 		"Symbolic" => Ok(None),
@@ -467,7 +467,7 @@ pub fn Digest_Row(
 	}
 }
 
-fn Scope_Files(Root:&Path, Scope:&str) -> Vec<String> {
+fn Scope_Files(Root: &Path, Scope: &str) -> Vec<String> {
 	let Has_Glob =
 		Scope.contains('*') || Scope.contains('?') || Scope.contains('[');
 
@@ -480,8 +480,10 @@ fn Scope_Files(Root:&Path, Scope:&str) -> Vec<String> {
 
 		let Files = crate::Walk::FilesAny::Fn(&Base, &[]);
 
-		let mut Out:Vec<String> =
-			Files.iter().filter_map(|Path| crate::Path::Relative::Fn(Root, Path)).collect();
+		let mut Out: Vec<String> = Files
+			.iter()
+			.filter_map(|Path| crate::Path::Relative::Fn(Root, Path))
+			.collect();
 
 		Out.sort();
 
@@ -516,7 +518,7 @@ fn Scope_Files(Root:&Path, Scope:&str) -> Vec<String> {
 
 	let Files = crate::Walk::FilesAny::Fn(&Base, &[]);
 
-	let mut Out:Vec<String> = Files
+	let mut Out: Vec<String> = Files
 		.iter()
 		.filter_map(|Path| crate::Path::Relative::Fn(Root, Path))
 		.filter(|Relative| Matcher.is_match(Relative.as_str()))
@@ -528,28 +530,26 @@ fn Scope_Files(Root:&Path, Scope:&str) -> Vec<String> {
 }
 
 /// Compare one fresh rendered artifact with the bytes on disk.
-fn Compare_One(Each:&Artifact) -> ArtifactState {
+fn Compare_One(Each: &Artifact) -> ArtifactState {
 	let Fresh_Digest = crate::Digest::Bytes::Fn(Each.Text.as_bytes());
 
 	match crate::Digest::Stream::Read(&Each.Path) {
 		Ok((Committed_Digest, Committed_Bytes)) => {
-			let State = match crate::File::Same::Fn(
-				&Each.Path,
-				Each.Text.as_bytes(),
-			) {
-				true => State::Fresh,
+			let State =
+				match crate::File::Same::Fn(&Each.Path, Each.Text.as_bytes()) {
+					true => State::Fresh,
 
-				false => {
-					State::Stale {
-						Committed:Committed_Bytes,
+					false => {
+						State::Stale {
+							Committed: Committed_Bytes,
 
-						Fresh:Each.Text.len() as u64,
-					}
-				},
-			};
+							Fresh: Each.Text.len() as u64,
+						}
+					},
+				};
 
 			ArtifactState {
-				Path:Each.Path.clone(),
+				Path: Each.Path.clone(),
 				State,
 				Committed_Digest,
 				Fresh_Digest,
@@ -558,11 +558,11 @@ fn Compare_One(Each:&Artifact) -> ArtifactState {
 
 		Err(Why) => {
 			ArtifactState {
-				Path:Each.Path.clone(),
+				Path: Each.Path.clone(),
 
-				State:State::Missing { Reason:Why.to_string() },
+				State: State::Missing { Reason: Why.to_string() },
 
-				Committed_Digest:String::new(),
+				Committed_Digest: String::new(),
 
 				Fresh_Digest,
 			}
@@ -571,7 +571,7 @@ fn Compare_One(Each:&Artifact) -> ArtifactState {
 }
 
 /// Compare fresh rendered artifacts with the bytes on disk.
-pub fn Compare_Outputs(Artifacts:&[Artifact]) -> Vec<ArtifactState> {
+pub fn Compare_Outputs(Artifacts: &[Artifact]) -> Vec<ArtifactState> {
 	#[cfg(not(target_family = "wasm"))]
 	{
 		return crate::Execution::Rayon::Map(Artifacts, Compare_One);
@@ -585,11 +585,11 @@ pub fn Compare_Outputs(Artifacts:&[Artifact]) -> Vec<ArtifactState> {
 
 /// `Machine::Check` projection: one `Emitted` row per artifact with
 /// `Changed: true` when the file is missing or stale.
-pub fn Check_Artifacts(Artifacts:&[Artifact]) -> Vec<Emitted> {
+pub fn Check_Artifacts(Artifacts: &[Artifact]) -> Vec<Emitted> {
 	Compare_Outputs(Artifacts)
 		.into_iter()
 		.map(|Each| {
-			Emitted { Path:Each.Path, Changed:Each.State != State::Fresh }
+			Emitted { Path: Each.Path, Changed: Each.State != State::Fresh }
 		})
 		.collect()
 }
@@ -600,13 +600,13 @@ pub fn Check_Artifacts(Artifacts:&[Artifact]) -> Vec<Emitted> {
 /// check that receives the committed artifact from its caller) use this one
 /// comparison instead of spelling their own stale message.
 pub fn Verify_Text(
-	Subject:&str,
+	Subject: &str,
 
-	Committed:&str,
+	Committed: &str,
 
-	Fresh:&str,
+	Fresh: &str,
 
-	Regen:&str,
+	Regen: &str,
 ) -> Option<Finding> {
 	if Committed == Fresh {
 		return None;
@@ -625,7 +625,7 @@ pub fn Verify_Text(
 	))
 }
 
-fn Artifact_Label<'a>(Declaration:&'a Declaration) -> &'a str {
+fn Artifact_Label<'a>(Declaration: &'a Declaration) -> &'a str {
 	match Declaration.Label.is_empty() {
 		true => "artifact",
 
@@ -635,19 +635,19 @@ fn Artifact_Label<'a>(Declaration:&'a Declaration) -> &'a str {
 
 /// Verify only declared outputs and owned scopes.
 pub fn Verify_Outputs(
-	Root:&Path,
+	Root: &Path,
 
-	Outputs:&[Artifact],
+	Outputs: &[Artifact],
 
-	Scopes:&[String],
+	Scopes: &[String],
 
-	Label:&str,
+	Label: &str,
 
-	Regen:&str,
+	Regen: &str,
 ) -> Vec<Finding> {
-	let mut Findings:Vec<Finding> = Vec::new();
+	let mut Findings: Vec<Finding> = Vec::new();
 
-	let mut Declared:BBTreeSet<String> = BBTreeSet::new();
+	let mut Declared: BBTreeSet<String> = BBTreeSet::new();
 
 	for Each in Outputs {
 		Declared.insert(crate::Path::Relative_Or::Fn(Root, &Each.Path));
@@ -697,11 +697,11 @@ pub fn Verify_Outputs(
 	// Each owned scope's file walk is independent; walk the scopes
 	// concurrently and fold in scope order below.
 	#[cfg(not(target_family = "wasm"))]
-	let Scope_Files_By_Scope:Vec<Vec<String>> =
+	let Scope_Files_By_Scope: Vec<Vec<String>> =
 		crate::Execution::Rayon::Map(Scopes, |Scope| Scope_Files(Root, Scope));
 
 	#[cfg(target_family = "wasm")]
-	let Scope_Files_By_Scope:Vec<Vec<String>> =
+	let Scope_Files_By_Scope: Vec<Vec<String>> =
 		Scopes.iter().map(|Scope| Scope_Files(Root, Scope)).collect();
 
 	for Files in Scope_Files_By_Scope {
@@ -730,11 +730,11 @@ pub fn Verify_Outputs(
 /// Re-digest declared input rows through `Hosted::Digest::Tree` and report
 /// missing, unreadable, changed and unexpectedly present inputs.
 pub fn Verify_Inputs(
-	Root:&Path,
+	Root: &Path,
 
-	Inputs:&[DigestRow],
+	Inputs: &[DigestRow],
 
-	Regen:&str,
+	Regen: &str,
 ) -> Vec<Finding> {
 	Verify_Inputs_With(Root, Inputs, Regen, |_, _| None)
 }
@@ -744,23 +744,23 @@ pub fn Verify_Inputs(
 /// `Hosted::Digest::Tree`; it has the same shape as
 /// `Verify_Certificate_With`.
 pub fn Verify_Inputs_With<F>(
-	Root:&Path,
+	Root: &Path,
 
-	Inputs:&[DigestRow],
+	Inputs: &[DigestRow],
 
-	Regen:&str,
+	Regen: &str,
 
-	Resolve:F,
+	Resolve: F,
 ) -> Vec<Finding>
 where
 	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync, {
-	let mut Findings:Vec<Finding> = Vec::new();
+	let mut Findings: Vec<Finding> = Vec::new();
 
 	// Each row's digest verification reads only its own declared input, so the
 	// rows verify concurrently and fold below; findings are sorted and
 	// deduplicated after the fold.
-	let Check_Row = |Row:&DigestRow| -> Vec<Finding> {
-		let mut Local:Vec<Finding> = Vec::new();
+	let Check_Row = |Row: &DigestRow| -> Vec<Finding> {
+		let mut Local: Vec<Finding> = Vec::new();
 
 		match Row.Kind.as_str() {
 			"Symbolic" => {},
@@ -846,16 +846,15 @@ where
 			_ => {},
 		}
 
-
 		Local
 	};
 
 	#[cfg(not(target_family = "wasm"))]
-	let Per_Row:Vec<Vec<Finding>> =
+	let Per_Row: Vec<Vec<Finding>> =
 		crate::Execution::Rayon::Map(Inputs, |Row| Check_Row(Row));
 
 	#[cfg(target_family = "wasm")]
-	let Per_Row:Vec<Vec<Finding>> =
+	let Per_Row: Vec<Vec<Finding>> =
 		Inputs.iter().map(|Row| Check_Row(Row)).collect();
 
 	for Local in Per_Row {
@@ -870,8 +869,8 @@ where
 }
 
 /// Compare one declared redb row set against the store rows.
-fn Verify_Row_Set(Set:&RowSet, Regen:&str) -> Vec<Finding> {
-	let mut Findings:Vec<Finding> = Vec::new();
+fn Verify_Row_Set(Set: &RowSet, Regen: &str) -> Vec<Finding> {
+	let mut Findings: Vec<Finding> = Vec::new();
 
 	for (Key, Expected) in &Set.Expected {
 		let Expected_Digest = crate::Digest::Bytes::Fn(Expected.as_bytes());
@@ -931,19 +930,19 @@ fn Verify_Row_Set(Set:&RowSet, Regen:&str) -> Vec<Finding> {
 
 /// Compare declared redb row sets against the store rows: missing keys,
 /// stale values and extra store keys.
-pub fn Verify_Rows(Rows:&[RowSet], Regen:&str) -> Vec<Finding> {
+pub fn Verify_Rows(Rows: &[RowSet], Regen: &str) -> Vec<Finding> {
 	// Each row set's expected/actual digest comparison is independent; compare
 	// sets concurrently on the shared Hosted Rayon pool (wasm sequential) and
 	// fold below before the existing deterministic sort/dedup.
 	#[cfg(not(target_family = "wasm"))]
-	let Per_Set:Vec<Vec<Finding>> =
+	let Per_Set: Vec<Vec<Finding>> =
 		crate::Execution::Rayon::Map(Rows, |Set| Verify_Row_Set(Set, Regen));
 
 	#[cfg(target_family = "wasm")]
-	let Per_Set:Vec<Vec<Finding>> =
+	let Per_Set: Vec<Vec<Finding>> =
 		Rows.iter().map(|Set| Verify_Row_Set(Set, Regen)).collect();
 
-	let mut Findings:Vec<Finding> = Vec::new();
+	let mut Findings: Vec<Finding> = Vec::new();
 
 	for Local in Per_Set {
 		Findings.extend(Local);
@@ -960,13 +959,13 @@ pub fn Verify_Rows(Rows:&[RowSet], Regen:&str) -> Vec<Finding> {
 /// `Fresh`, generator/domain `Verify_Authority`, and canonical-byte equality
 /// with `Fresh` rendered through `Hosted::Provenance::Emit::JSON`.
 pub fn Verify_Certificate(
-	Root:&Path,
+	Root: &Path,
 
-	Relative:&str,
+	Relative: &str,
 
-	Fresh:&Certificate,
+	Fresh: &Certificate,
 
-	Generator:&Generator,
+	Generator: &Generator,
 ) -> Vec<Finding> {
 	Verify_Certificate_With(Root, Relative, Fresh, Generator, |_, _| None)
 }
@@ -976,21 +975,21 @@ pub fn Verify_Certificate(
 /// `Hosted::Digest::Tree`; it has the same shape as
 /// `Hosted::Certificate::Fresh_With`.
 pub fn Verify_Certificate_With<F>(
-	Root:&Path,
+	Root: &Path,
 
-	Relative:&str,
+	Relative: &str,
 
-	Fresh:&Certificate,
+	Fresh: &Certificate,
 
-	Generator:&Generator,
+	Generator: &Generator,
 
-	Resolve:F,
+	Resolve: F,
 ) -> Vec<Finding>
 where
 	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync, {
 	let Regen = Generator.Regen.as_str();
 
-	let mut Findings:Vec<Finding> = Vec::new();
+	let mut Findings: Vec<Finding> = Vec::new();
 
 	let Committed = match crate::Certificate::Read(Root, Relative) {
 		Ok(Committed) => Committed,
@@ -1010,7 +1009,7 @@ where
 		},
 	};
 
-	let Push = |Findings:&mut Vec<Finding>, Problem:Problem| {
+	let Push = |Findings: &mut Vec<Finding>, Problem: Problem| {
 		let Subject = match Problem.Path.is_empty() {
 			true => Relative.to_string(),
 
@@ -1090,16 +1089,19 @@ where
 /// implements this trait; Hosted never owns a second cache.
 pub trait Certificate_Outcome_Cache {
 	/// Whether a prior passing verification exists for `Identity`.
-	fn Probe(&self, Identity:&str) -> bool;
+	fn Probe(&self, Identity: &str) -> bool;
 
 	/// Record one passing verification for `Identity`.
-	fn Record(&self, Identity:&str);
+	fn Record(&self, Identity: &str);
 }
 
-fn Persistent_File_Digest(Root:&Path, At:&Path) -> Option<(String, u64)> {
+fn Persistent_File_Digest(Root: &Path, At: &Path) -> Option<(String, u64)> {
 	if crate::Cache::Enabled::Fn() {
 		let Policy = crate::Derivation::Incremental::Policy::With_Root(
-			crate::Cache::Layout::Resolve(Root, crate::Cache::Layout::Kind::Scan),
+			crate::Cache::Layout::Resolve(
+				Root,
+				crate::Cache::Layout::Kind::Scan,
+			),
 		);
 
 		crate::Derivation::Incremental::File_Digest_With(&Policy, At).ok()
@@ -1116,19 +1118,18 @@ fn Persistent_File_Digest(Root:&Path, At:&Path) -> Option<(String, u64)> {
 /// the fresh certificate cannot be emitted, so those failures always run
 /// uncached.
 pub fn Certificate_Verification_Identity<F>(
-	Root:&Path,
+	Root: &Path,
 
-	Relative:&str,
+	Relative: &str,
 
-	Fresh:&Certificate,
+	Fresh: &Certificate,
 
-	Generator:&Generator,
+	Generator: &Generator,
 
-	Resolve:&F,
+	Resolve: &F,
 ) -> Option<String>
 where
-	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync,
-{
+	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync, {
 	let At = Root.join(Relative);
 
 	// Cross-run content digest through the persistent stamp-validated
@@ -1138,11 +1139,11 @@ where
 	// Cross-run parsed certificate through the shared persistent scan cache:
 	// an unchanged certificate stamp returns the parsed rows without reading
 	// or parsing the JSON again.
-	let Parsed = crate::Scan::File::Parsed::<Option<crate::Derivation::Certificate>>(
-		"provenance.certificate",
-		&At,
-		|Text| crate::Certificate::Parse(Text).ok(),
-	)
+	let Parsed = crate::Scan::File::Parsed::<
+		Option<crate::Derivation::Certificate>,
+	>("provenance.certificate", &At, |Text| {
+		crate::Certificate::Parse(Text).ok()
+	})
 	.ok()?;
 
 	let Committed = Parsed.as_ref().clone()?;
@@ -1151,18 +1152,19 @@ where
 
 	let Fresh_Digest = crate::Digest::Bytes::Fn(Fresh_Text.as_bytes());
 
-	let Inputs =
-		crate::Certificate::Current_Section_Root(Root, &Committed.Inputs, Resolve);
-
-	let Outputs = crate::Certificate::Current_Section_Root(
+	let Inputs = crate::Certificate::Current_Section_Root(
 		Root,
-
-		&Committed.Outputs,
-
+		&Committed.Inputs,
 		Resolve,
 	);
 
-	let Parts:Vec<&str> = vec![
+	let Outputs = crate::Certificate::Current_Section_Root(
+		Root,
+		&Committed.Outputs,
+		Resolve,
+	);
+
+	let Parts: Vec<&str> = vec![
 		"land.certificate-verification/1",
 		crate::Certificate::Schema,
 		crate::Derivation::MachineVersion,
@@ -1188,25 +1190,21 @@ where
 /// readability, structure, freshness, authority and canonical equality); a
 /// miss runs the existing verifier and records only a zero-finding result.
 pub fn Verify_Certificate_Cached<F, C>(
-	Root:&Path,
+	Root: &Path,
 
-	Relative:&str,
+	Relative: &str,
 
-	Fresh:&Certificate,
+	Fresh: &Certificate,
 
-	Generator:&Generator,
+	Generator: &Generator,
 
-	Resolve:F,
+	Resolve: F,
 
-	Cache:&C,
+	Cache: &C,
 ) -> Vec<Finding>
 where
 	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync,
-
-	C: Certificate_Outcome_Cache + ?Sized,
-
-{
-
+	C: Certificate_Outcome_Cache + ?Sized, {
 	match Certificate_Verification_Identity(
 		Root, Relative, Fresh, Generator, &Resolve,
 	) {
@@ -1232,47 +1230,36 @@ where
 
 /// Verify one full declaration: outputs and scopes, declared inputs, redb row
 /// sets, derivation error findings and the committed certificate.
-pub fn Verify(Declaration:&Declaration) -> Report {
-
+pub fn Verify(Declaration: &Declaration) -> Report {
 	Verify_With(Declaration, |_, _| None)
 }
 
 /// Verify every non-certificate part of one declaration into `Findings`.
 fn Verify_Pre_Certificate<F>(
-	Declaration:&Declaration,
+	Declaration: &Declaration,
 
-	Resolve:&F,
+	Resolve: &F,
 ) -> Vec<Finding>
 where
-	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync,
-
-{
-
+	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync, {
 	let Regen = Declaration.Generator.Regen.as_str();
 
 	let Label = Artifact_Label(Declaration);
 
-	let mut Findings:Vec<Finding> = Vec::new();
+	let mut Findings: Vec<Finding> = Vec::new();
 
 	Findings.extend(Verify_Outputs(
 		&Declaration.Root,
-
 		&Declaration.Outputs,
-
 		&Declaration.Scopes,
-
 		Label,
-
 		Regen,
 	));
 
 	Findings.extend(Verify_Inputs_With(
 		&Declaration.Root,
-
 		&Declaration.Inputs,
-
 		Regen,
-
 		Resolve,
 	));
 
@@ -1282,15 +1269,11 @@ where
 		if Each.Severity == Severity::Error {
 			Findings.push(Finding::New(
 				Kind::FindingError,
-
 				Each.Subject.clone().unwrap_or_default(),
-
 				format!(
 					"{Label} finding {}: {}; regenerate with: {Regen}",
-
 					Each.Code, Each.Message
 				),
-
 				Regen,
 			));
 		}
@@ -1303,25 +1286,19 @@ where
 /// convention is owned by the generator instead of `Hosted::Digest::Tree`
 /// (for example `Target/Knowledge.redb#<Section>` certificate inputs); the
 /// resolver is applied to declared input rows and the committed certificate.
-pub fn Verify_With<F>(Declaration:&Declaration, Resolve:F) -> Report
+pub fn Verify_With<F>(Declaration: &Declaration, Resolve: F) -> Report
 where
 	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync, {
-
 	let mut Findings = Verify_Pre_Certificate(Declaration, &Resolve);
 
 	if let (Some(Relative), Some(Fresh)) =
 		(&Declaration.Certificate, &Declaration.Fresh_Certificate)
-
 	{
 		Findings.extend(Verify_Certificate_With(
 			&Declaration.Root,
-
 			Relative,
-
 			Fresh,
-
 			&Declaration.Generator,
-
 			&Resolve,
 		));
 	}
@@ -1333,9 +1310,9 @@ where
 	Report {
 		Findings,
 
-		Artifacts:Compare_Outputs(&Declaration.Outputs),
+		Artifacts: Compare_Outputs(&Declaration.Outputs),
 
-		Rows:Declaration.Rows.clone(),
+		Rows: Declaration.Rows.clone(),
 	}
 }
 
@@ -1343,36 +1320,26 @@ where
 /// certificate check; outputs, inputs, rows and derivation findings keep the
 /// existing uncached verification.
 pub fn Verify_With_Cached<F, C>(
-	Declaration:&Declaration,
+	Declaration: &Declaration,
 
-	Resolve:F,
+	Resolve: F,
 
-	Cache:&C,
+	Cache: &C,
 ) -> Report
 where
 	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync,
-
-	C: Certificate_Outcome_Cache + ?Sized,
-
-{
-
+	C: Certificate_Outcome_Cache + ?Sized, {
 	let mut Findings = Verify_Pre_Certificate(Declaration, &Resolve);
 
 	if let (Some(Relative), Some(Fresh)) =
 		(&Declaration.Certificate, &Declaration.Fresh_Certificate)
-
 	{
 		Findings.extend(Verify_Certificate_Cached(
 			&Declaration.Root,
-
 			Relative,
-
 			Fresh,
-
 			&Declaration.Generator,
-
 			&Resolve,
-
 			Cache,
 		));
 	}
@@ -1384,20 +1351,17 @@ where
 	Report {
 		Findings,
 
-		Artifacts:Compare_Outputs(&Declaration.Outputs),
+		Artifacts: Compare_Outputs(&Declaration.Outputs),
 
-		Rows:Declaration.Rows.clone(),
+		Rows: Declaration.Rows.clone(),
 	}
 }
 
 /// `Verify` with one caller-supplied pass-outcome cache for the certificate
 /// check and the canonical tree resolver.
-pub fn Verify_Cached<C>(Declaration:&Declaration, Cache:&C) -> Report
+pub fn Verify_Cached<C>(Declaration: &Declaration, Cache: &C) -> Report
 where
-	C: Certificate_Outcome_Cache + ?Sized,
-
-{
-
+	C: Certificate_Outcome_Cache + ?Sized, {
 	Verify_With_Cached(Declaration, |_, _| None, Cache)
 }
 
@@ -1405,7 +1369,7 @@ where
 mod Test {
 	use super::*;
 
-	fn Scratch(Name:&str) -> PathBuf {
+	fn Scratch(Name: &str) -> PathBuf {
 		let Root = std::env::temp_dir()
 			.join(format!("hosted-drift-{}-{Name}", std::process::id()));
 
@@ -1419,11 +1383,8 @@ mod Test {
 	fn Sample() -> Generator {
 		Generator::New(
 			"Maintain Test",
-
 			"test/1",
-
 			"Maintain.Test",
-
 			"Maintain Test",
 		)
 	}
@@ -1451,9 +1412,7 @@ mod Test {
 
 		let Outputs = vec![
 			Artifact::New(&Fresh_Path, "fresh\n"),
-
 			Artifact::New(&Stale_Path, "new\n"),
-
 			Artifact::New(&Missing_Path, "missing\n"),
 		];
 
@@ -1465,7 +1424,7 @@ mod Test {
 				.With_Scopes(&["Generated"]),
 		);
 
-		let Kinds:Vec<Kind> =
+		let Kinds: Vec<Kind> =
 			Report.Findings.iter().map(|Each| Each.Kind).collect();
 
 		assert!(Kinds.contains(&Kind::StaleOutput));
@@ -1480,7 +1439,6 @@ mod Test {
 				.iter()
 				.filter(|Each| Each.Kind == Kind::StaleOutput)
 				.count(),
-
 			1
 		);
 
@@ -1525,7 +1483,7 @@ mod Test {
 
 		let Findings = Verify_Rows(&[Set], "Maintain Test");
 
-		let Kinds:Vec<Kind> = Findings.iter().map(|Each| Each.Kind).collect();
+		let Kinds: Vec<Kind> = Findings.iter().map(|Each| Each.Kind).collect();
 
 		assert!(Kinds.contains(&Kind::StaleRows));
 
@@ -1558,15 +1516,15 @@ mod Test {
 		assert_eq!(Stale[0].Kind, Kind::StaleInput);
 
 		let Missing = DigestRow {
-			Path:String::from("Absent.txt"),
+			Path: String::from("Absent.txt"),
 
-			Kind:String::from("File"),
+			Kind: String::from("File"),
 
-			SHA256:crate::Digest::Bytes::Fn(b"x"),
+			SHA256: crate::Digest::Bytes::Fn(b"x"),
 
-			Bytes:1,
+			Bytes: 1,
 
-			Policy:String::new(),
+			Policy: String::new(),
 		};
 
 		let Gone = Verify_Inputs(&Root, &[Missing], "Maintain Test");
@@ -1598,11 +1556,11 @@ mod Test {
 		];
 
 		Certificate.Invariants = vec![crate::Certificate::Invariant {
-			ID:String::from("ok"),
+			ID: String::from("ok"),
 
-			Ok:true,
+			Ok: true,
 
-			Detail:String::from("ok"),
+			Detail: String::from("ok"),
 		}];
 
 		let Text = crate::Provenance::Emit::JSON(&Certificate)
@@ -1630,7 +1588,6 @@ mod Test {
 			Drifted_Fresh
 				.iter()
 				.any(|Each| Each.Kind == Kind::CertificateDrift),
-
 			"{Drifted_Fresh:?}"
 		);
 
@@ -1641,7 +1598,6 @@ mod Test {
 
 		assert!(
 			Drifted.iter().any(|Each| Each.Kind == Kind::CertificateProblem),
-
 			"{Drifted:?}"
 		);
 
@@ -1663,15 +1619,15 @@ mod Test {
 		let SHA = crate::Digest::Bytes::Fn(Resolved_Bytes);
 
 		let Row = DigestRow {
-			Path:Section.clone(),
+			Path: Section.clone(),
 
-			Kind:String::from("File"),
+			Kind: String::from("File"),
 
-			SHA256:SHA.clone(),
+			SHA256: SHA.clone(),
 
-			Bytes:0,
+			Bytes: 0,
 
-			Policy:String::new(),
+			Policy: String::new(),
 		};
 
 		let mut Certificate =
@@ -1680,11 +1636,11 @@ mod Test {
 		Certificate.Inputs = vec![Row.clone()];
 
 		Certificate.Invariants = vec![crate::Certificate::Invariant {
-			ID:String::from("ok"),
+			ID: String::from("ok"),
 
-			Ok:true,
+			Ok: true,
 
-			Detail:String::from("ok"),
+			Detail: String::from("ok"),
 		}];
 
 		let Text = crate::Provenance::Emit::JSON(&Certificate)
@@ -1705,14 +1661,12 @@ mod Test {
 				Each.Kind == Kind::CertificateProblem
 					&& Each.Detail.contains("MissingInput")
 			}),
-
 			"without a resolver a section row is a missing file: {:?}",
-
 			Canonical.Findings
 		);
 
 		let Resolved =
-			Verify_With(&Declaration, |Candidate:&DigestRow, _:&Path| {
+			Verify_With(&Declaration, |Candidate: &DigestRow, _: &Path| {
 				match Candidate.Path == Section {
 					true => {
 						Some(Ok((SHA.clone(), Resolved_Bytes.len() as u64)))
@@ -1733,9 +1687,7 @@ mod Test {
 				Each.Kind == Kind::CertificateProblem
 					&& Each.Detail.contains("StaleInput")
 			}),
-
 			"{:?}",
-
 			Wrong.Findings
 		);
 
@@ -1747,12 +1699,9 @@ mod Test {
 			Unreadable.Findings.iter().any(|Each| {
 				Each.Kind == Kind::CertificateProblem
 					&& Each.Detail.contains("UnreadableInput")
-
 					&& Each.Detail.contains("contribution fact is absent")
 			}),
-
 			"{:?}",
-
 			Unreadable.Findings
 		);
 
@@ -1766,14 +1715,12 @@ mod Test {
 				.Findings
 				.iter()
 				.any(|Each| Each.Kind == Kind::MissingInput),
-
 			"{:?}",
-
 			Canonical_Input.Findings
 		);
 
 		let Resolved_Input =
-			Verify_With(&Input_Only, |Candidate:&DigestRow, _:&Path| {
+			Verify_With(&Input_Only, |Candidate: &DigestRow, _: &Path| {
 				match Candidate.Path == Section {
 					true => {
 						Some(Ok((SHA.clone(), Resolved_Bytes.len() as u64)))
@@ -1789,12 +1736,12 @@ mod Test {
 	}
 
 	struct Memory_Cache {
-		Passes:std::sync::Mutex<Vec<String>>,
+		Passes: std::sync::Mutex<Vec<String>>,
 	}
 
 	impl Memory_Cache {
 		fn New() -> Self {
-			Memory_Cache { Passes:std::sync::Mutex::new(Vec::new()) }
+			Memory_Cache { Passes: std::sync::Mutex::new(Vec::new()) }
 		}
 
 		fn Count(&self) -> usize {
@@ -1803,7 +1750,7 @@ mod Test {
 	}
 
 	impl Certificate_Outcome_Cache for Memory_Cache {
-		fn Probe(&self, Identity:&str) -> bool {
+		fn Probe(&self, Identity: &str) -> bool {
 			self.Passes
 				.lock()
 				.expect("cache lock")
@@ -1811,11 +1758,8 @@ mod Test {
 				.any(|Each| Each == Identity)
 		}
 
-		fn Record(&self, Identity:&str) {
-			self.Passes
-				.lock()
-				.expect("cache lock")
-				.push(Identity.to_string());
+		fn Record(&self, Identity: &str) {
+			self.Passes.lock().expect("cache lock").push(Identity.to_string());
 		}
 	}
 
@@ -1827,70 +1771,72 @@ mod Test {
 
 		let Row = DigestRow::From_File(&Root, "Input.txt").expect("input row");
 
-		let Input_Key = crate::Derivation::Key::Of(&[b"drift-cache-test".as_slice()]);
+		let Input_Key =
+			crate::Derivation::Key::Of(&[b"drift-cache-test".as_slice()]);
 
 		let Key = crate::Derivation::Machine::Fold_Key(&Input_Key, &[]);
 
 		let Fresh = Certificate {
-			Schema:crate::Certificate::Schema.to_string(),
+			Schema: crate::Certificate::Schema.to_string(),
 
-			Machine:crate::Derivation::MachineVersion.to_string(),
+			Machine: crate::Derivation::MachineVersion.to_string(),
 
-			Domain:String::from("Maintain.Test"),
+			Domain: String::from("Maintain.Test"),
 
-			Generator:String::from("Maintain Test"),
+			Generator: String::from("Maintain Test"),
 
-			Version:String::from("test/1"),
+			Version: String::from("test/1"),
 
-			Input:Input_Key,
+			Input: Input_Key,
 
 			Key,
 
-			Dependencies:Vec::new(),
+			Dependencies: Vec::new(),
 
-			Stages:Vec::new(),
+			Stages: Vec::new(),
 
-			Inputs:vec![Row],
+			Inputs: vec![Row],
 
-			Outputs:Vec::new(),
+			Outputs: Vec::new(),
 
-			Findings:Vec::new(),
+			Findings: Vec::new(),
 
-			Invariants:Vec::new(),
+			Invariants: Vec::new(),
 
-			Regen:String::from("Maintain Test"),
+			Regen: String::from("Maintain Test"),
 
-			Policy:String::from("CheckedIn"),
+			Policy: String::from("CheckedIn"),
 
-			Metadata:Default::default(),
+			Metadata: Default::default(),
 		};
 
-		let Text = crate::Certificate::JSON(&Fresh).expect("render certificate");
+		let Text =
+			crate::Certificate::JSON(&Fresh).expect("render certificate");
 
-		std::fs::write(Root.join("Cert.json"), &Text).expect("write certificate");
+		std::fs::write(Root.join("Cert.json"), &Text)
+			.expect("write certificate");
 
-		let Generator =
-			Generator::New("Maintain Test", "test/1", "Maintain.Test", "Maintain Test");
+		let Generator = Generator::New(
+			"Maintain Test",
+			"test/1",
+			"Maintain.Test",
+			"Maintain Test",
+		);
 
-		let Resolve = |_:&DigestRow, _:&Path| -> Option<
-			Result<(String, u64), String>,
-
-		> { None };
+		let Resolve =
+			|_: &DigestRow,
+			 _: &Path|
+			 -> Option<Result<(String, u64), String>> { None };
 
 		let Cache = Memory_Cache::New();
 
 		let Check = || {
 			Verify_Certificate_Cached(
 				&Root,
-
 				"Cert.json",
-
 				&Fresh,
-
 				&Generator,
-
 				Resolve,
-
 				&Cache,
 			)
 		};
@@ -1904,7 +1850,8 @@ mod Test {
 		assert_eq!(Cache.Count(), 1);
 
 		// A changed input row misses and never records a failing outcome.
-		std::fs::write(Root.join("Input.txt"), "changed\n").expect("change input");
+		std::fs::write(Root.join("Input.txt"), "changed\n")
+			.expect("change input");
 
 		assert!(!Check().is_empty());
 
@@ -1913,7 +1860,8 @@ mod Test {
 		let _ = std::fs::remove_dir_all(&Root);
 	}
 
-	/// Contract law rows: closed Carrier families consumed by the drift verifier.
+	/// Contract law rows: closed Carrier families consumed by the drift
+	/// verifier.
 	#[test]
 	fn Emit_Held_Law_Rows_For_Closed_Drift_Families() {
 		assert!(Carrier::Assert_Contract_Coverage().Validate().is_ok());
@@ -1926,7 +1874,6 @@ use std::{
 };
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use serde::{Deserialize, Serialize};
 
 use crate::{

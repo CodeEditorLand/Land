@@ -4,12 +4,13 @@
 ///
 /// `Fault` is the caller's own wording for a row that will not parse, so a
 /// store read keeps naming the record it could not read.
-pub fn Fn<T, F>(Row:Vec<(String, Vec<u8>)>, Fault:F) -> Result<Vec<T>, String>
+pub fn Fn<T, F>(
+	Row: Vec<(String, Vec<u8>)>,
+	Fault: F,
+) -> Result<Vec<T>, String>
 where
 	T: Send,
-
 	F: Fn(&str, &[u8]) -> Result<T, String> + Sync + Send, {
-
 	// A small table (rails, subscriptions, selections: tens of rows) parses
 	// faster inline than through a rayon dispatch.
 	if Row.len() < 128 {
@@ -23,7 +24,6 @@ where
 }
 
 use rayon::prelude::*;
-
 use redb::{ReadTransaction, ReadableTable, TableDefinition};
 
 use crate::Storage::Row::Bytes::Fn as Bytes;

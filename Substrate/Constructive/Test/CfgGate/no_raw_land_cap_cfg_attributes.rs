@@ -2,17 +2,16 @@
 
 #[test]
 fn no_raw_land_cap_cfg_attributes() {
-
 	let (Root, Files) = All_Product_Files();
 
-	let mut Bad:Vec<String> = Vec::new();
+	let mut Bad: Vec<String> = Vec::new();
 
 	for Path in &Files {
 		let Ok(Text) = std::fs::read_to_string(Path) else {
 			continue;
 		};
 
-		let Code:String =
+		let Code: String =
 			Text.lines().map(Strip_Comment).collect::<Vec<_>>().join("\n");
 
 		let Rel = Relative(&Root, Path);
@@ -29,7 +28,6 @@ fn no_raw_land_cap_cfg_attributes() {
 
 				Bad.push(format!(
 					"{Rel}:{Line}: {}",
-
 					Attribute.replace('\n', " ")
 				));
 			}
@@ -38,7 +36,6 @@ fn no_raw_land_cap_cfg_attributes() {
 
 	assert!(
 		Bad.is_empty(),
-
 		"raw #[cfg(...land_cap_...)] attribute sites in product source: \
 		 {Bad:#?}"
 	);

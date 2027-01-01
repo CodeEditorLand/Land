@@ -12,8 +12,7 @@
 //! - Does not preserve permissions metadata beyond `std::fs::copy`.
 
 /// Copies `From` to `To`, creating the destination parent.
-pub fn Fn(From:&Path, To:&Path) -> Result<(), String> {
-
+pub fn Fn(From: &Path, To: &Path) -> Result<(), String> {
 	if let Some(Parent) = To.parent() {
 		if !Parent.as_os_str().is_empty() {
 			std::fs::create_dir_all(Parent).map_err(|Error| {

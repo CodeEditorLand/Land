@@ -3,37 +3,36 @@
 /// Derive a `HostProvider` row from a host template: same host id, contract,
 /// bindings and state, with the caller's requires, tokens and owner.
 pub fn Fn(
-	Template:&Type,
+	Template: &Type,
 
-	Contract:&str,
+	Contract: &str,
 
-	Requires:&[String],
+	Requires: &[String],
 
-	Tokens:&[String],
+	Tokens: &[String],
 
-	Owner:&str,
+	Owner: &str,
 ) -> crate::Interface::Host::Dispersion::Provider::Type {
-
 	let mut Out = crate::Interface::Host::Dispersion::Provider::Type {
-		Bindings:Template.Bindings.clone(),
+		Bindings: Template.Bindings.clone(),
 
-		Contract:String::from(Contract),
+		Contract: String::from(Contract),
 
-		Digest:String::new(),
+		Digest: String::new(),
 
-		ID:Template.Host.clone(),
+		ID: Template.Host.clone(),
 
-		Owner:String::from(Owner),
+		Owner: String::from(Owner),
 
-		Requires:Requires.to_vec(),
+		Requires: Requires.to_vec(),
 
-		State:match Template.State.as_str() {
+		State: match Template.State.as_str() {
 			"Active" => String::from("Active"),
 
 			_ => String::from("Retired"),
 		},
 
-		Tokens:Tokens.to_vec(),
+		Tokens: Tokens.to_vec(),
 	};
 
 	Out.Digest =

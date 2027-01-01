@@ -8,11 +8,10 @@
 /// in the same process is refused by redb even though this thread already
 /// holds the transaction, so the held handle is reused instead.
 pub fn Fn<T>(
-	Store:&Path,
+	Store: &Path,
 
-	Work:impl FnOnce(&redb::WriteTransaction) -> Result<T, String>,
+	Work: impl FnOnce(&redb::WriteTransaction) -> Result<T, String>,
 ) -> Result<T, String> {
-
 	Txn::Fn(Store, || {
 		Active.with(|Cell| {
 			let Borrow = Cell.borrow();

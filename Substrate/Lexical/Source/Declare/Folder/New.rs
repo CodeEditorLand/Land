@@ -1,9 +1,8 @@
 //! # Lexical::Declare::Folder::New: New
 
 impl<'a> super::DeclareFolder<'a> {
-
 	/// Build a folder and its lookup index.
-	pub fn New(Atom:&'a [Declaration], Shape:&'a [&'a Declaration]) -> Self {
+	pub fn New(Atom: &'a [Declaration], Shape: &'a [&'a Declaration]) -> Self {
 		let Lookup = Index::New(Atom, Shape);
 
 		Self { Atom, Lookup, Shape }

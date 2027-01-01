@@ -18,26 +18,20 @@
 
 /// Widens entries into a nested map, in parallel when a pool is supplied.
 pub fn Fn<D, V>(
-	Entries:Vec<Entry<D::SourceKey, V>>,
+	Entries: Vec<Entry<D::SourceKey, V>>,
 
-	Plan:&WidenToken<D>,
+	Plan: &WidenToken<D>,
 
-	Pool:super::Pool<'_>,
+	Pool: super::Pool<'_>,
 ) -> Result<
 	BBTreeMap<D::DestinationKey, BBTreeMap<D::SourceKey, V>>,
-
 	RemapError<D::SourceKey, (D::DestinationKey, D::SourceKey)>,
-
 >
 where
 	D: RemapDescriptor + Sync,
-
 	D::DestinationKey: Ord + Send,
-
 	D::SourceKey: Ord + Send,
-
 	V: Send, {
-
 	#[cfg(not(target_family = "wasm"))]
 	{
 		if Pool.is_none() {
@@ -58,23 +52,18 @@ where
 }
 
 fn Widen_Sequential<D, V>(
-	Entries:Vec<Entry<D::SourceKey, V>>,
+	Entries: Vec<Entry<D::SourceKey, V>>,
 
-	Plan:&WidenToken<D>,
+	Plan: &WidenToken<D>,
 ) -> Result<
 	BBTreeMap<D::DestinationKey, BBTreeMap<D::SourceKey, V>>,
-
 	RemapError<D::SourceKey, (D::DestinationKey, D::SourceKey)>,
-
 >
 where
 	D: RemapDescriptor,
-
 	D::DestinationKey: Ord,
-
 	D::SourceKey: Ord, {
-
-	let mut Out:BBTreeMap<D::DestinationKey, BBTreeMap<D::SourceKey, V>> =
+	let mut Out: BBTreeMap<D::DestinationKey, BBTreeMap<D::SourceKey, V>> =
 		BBTreeMap::new();
 
 	for Entry in Entries {
@@ -93,32 +82,23 @@ where
 
 #[cfg(not(target_family = "wasm"))]
 fn Widen_Parallel<D, V>(
-	Entries:Vec<Entry<D::SourceKey, V>>,
+	Entries: Vec<Entry<D::SourceKey, V>>,
 
-	Plan:&WidenToken<D>,
+	Plan: &WidenToken<D>,
 ) -> Result<
 	BBTreeMap<D::DestinationKey, BBTreeMap<D::SourceKey, V>>,
-
 	RemapError<D::SourceKey, (D::DestinationKey, D::SourceKey)>,
-
 >
 where
 	D: RemapDescriptor + Sync,
-
 	D::DestinationKey: Ord + Send,
-
 	D::SourceKey: Ord + Send,
-
 	V: Send, {
-
-	let Results:Vec<
+	let Results: Vec<
 		Result<
 			(D::DestinationKey, D::SourceKey, V),
-
 			RemapError<D::SourceKey, (D::DestinationKey, D::SourceKey)>,
-
 		>,
-
 	> = Entries
 		.into_par_iter()
 		.map(|Entry| {
@@ -129,7 +109,7 @@ where
 		})
 		.collect();
 
-	let mut Out:BBTreeMap<D::DestinationKey, BBTreeMap<D::SourceKey, V>> =
+	let mut Out: BBTreeMap<D::DestinationKey, BBTreeMap<D::SourceKey, V>> =
 		BBTreeMap::new();
 
 	for Item in Results {
@@ -147,7 +127,6 @@ where
 
 #[cfg(not(target_family = "wasm"))]
 use bbtree::unsync::BBTreeMap;
-
 use rayon::prelude::*;
 
 use super::super::{

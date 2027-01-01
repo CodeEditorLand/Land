@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `SupportFlags`: a provider with `enabled` resolving to `true`, `boom` failing
-//!   with `boom: provider offline`, and `Feature.txt` watched.
+//! - `SupportFlags`: a provider with `enabled` resolving to `true`, `boom`
+//!   failing with `boom: provider offline`, and `Feature.txt` watched.
 
 pub mod ImplProvider;
 

@@ -2,10 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - Algebra::New carries name, closed carrier sort and typed operations; Arity equals the
-//!   declared operation count and Is_Empty is true iff no operation is declared.
+//! - Algebra::New carries name, closed carrier sort and typed operations; Arity
+//!   equals the declared operation count and Is_Empty is true iff no operation
+//!   is declared.
 //! - Algebra::default is the empty signature.
-//! - IdentityMorphism maps every source carrier value to an equal value for the same sort.
+//! - IdentityMorphism maps every source carrier value to an equal value for the
+//!   same sort.
 
 use Carrier::{
 	Algebra,
@@ -21,7 +23,6 @@ use Carrier::{
 
 #[test]
 fn Report_Algebra_Arity_And_Map_Identity_Morphism() {
-
 	let Operation = OperationFields::Struct {
 		Name: String::from("Map"),
 
@@ -34,7 +35,8 @@ fn Report_Algebra_Arity_And_Map_Identity_Morphism() {
 		Owner: String::from("Carrier"),
 	};
 
-	let Signature = Algebra::New("Probe", SortKind::Enum::Value, vec![Operation.clone()]);
+	let Signature =
+		Algebra::New("Probe", SortKind::Enum::Value, vec![Operation.clone()]);
 
 	assert_eq!(Signature.Name, "Probe");
 

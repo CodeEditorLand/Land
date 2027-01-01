@@ -2,19 +2,20 @@
 //!
 //! ## Contract
 //!
-//! - `Schema index:` declares the identity child modules and owns `IdentityIdentity`.
+//! - `Schema index:` declares the identity child modules and owns
+//!   `IdentityIdentity`.
 //! - `Template` declares the local `M!` lexeme (shared Factory shapes only).
 //! - `Manifest::Fn(Package)`: reads `[package].name` and `[package].version`
 //!   from `<Package>/Cargo.toml`.
-//! - `IdentityIdentity`: the record a build states about itself, with schema, product,
-//!   version and the four domain coverages.
+//! - `IdentityIdentity`: the record a build states about itself, with schema,
+//!   product, version and the four domain coverages.
 //! - `IdentityKind`/`IdentityContainer`: the build identity record is the Body
 //!   of one canonical `Carrier::Container<IdentityKind>` row;
 //!   `Struct::Into_Container` wraps it with its identity and canonical Carrier
 //!   slots (no parallel row root).
 //! - Canonical Container rows (`Carrier::Container<Kind>` with `Container` and
-//!   `Notice` aliases and `Into_Container`): `IdentityIdentity` (`IdentityKind`),
-//!   `Evidence::IdentityEvidence` (`EvidenceKind`),
+//!   `Notice` aliases and `Into_Container`): `IdentityIdentity`
+//!   (`IdentityKind`), `Evidence::IdentityEvidence` (`EvidenceKind`),
 //!   `Snapshot::IdentitySnapshotRow` (`SnapshotKind`),
 //!   `Snapshot::Entry::SnapshotEntryRow` (`EntryKind`),
 //!   `Snapshot::Tree::SnapshotTree` (`TreeKind`),
@@ -32,9 +33,9 @@
 //!   `Domain::Question::DomainQuestion`, `Inventory::Class::InventoryClass`,
 //!   `Render::Projection::RenderProjection` and `Error::IdentityErrorEnum` are
 //!   closed typed vocabularies; `Canonical::Value` and `sealed::Sealed` are the
-//!   sealing contract; `Capture`, `Dependency`, `Fingerprint`, `Seal`, `Digest`,
-//!   `Domain::Name`, `Manifest`, `Hex`, `Render` and `Emit` are the capture,
-//!   sealing and rendering mechanisms.
+//!   sealing contract; `Capture`, `Dependency`, `Fingerprint`, `Seal`,
+//!   `Digest`, `Domain::Name`, `Manifest`, `Hex`, `Render` and `Emit` are the
+//!   capture, sealing and rendering mechanisms.
 //! - `Emit::Fn(Directives, Package)`: captures the identity for `Package` and
 //!   sets the `LAND_BUILD_IDENTITY`/`_JSON` directives.
 //! - `MUST` keep the field declaration order canonical: `Canonical` serialises

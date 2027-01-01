@@ -15,21 +15,19 @@
 //!   columns stay literal `&'static [&'static str]` row arrays; no manual
 //!   `push_str` source text is produced.
 //! - `MUST` refuse a row whose cell count or kind disagrees with the columns,
-//!   an empty column set, an unparseable tuple type and a pool above
-//!   `u16::MAX` entries.
+//!   an empty column set, an unparseable tuple type and a pool above `u16::MAX`
+//!   entries.
 //!
 //! ## Limits
 //!
-//! - Schema-free projection rows only; row derivation, validation and naming
-//!   of the public `ALL`/lookup items stay with the owning generator.
-//! - Numeric columns are `u64`, flags are `bool` and text lists are
-//!   `&'static [&'static str]`; other column types use a typed generator
-//!   projection.
+//! - Schema-free projection rows only; row derivation, validation and naming of
+//!   the public `ALL`/lookup items stay with the owning generator.
+//! - Numeric columns are `u64`, flags are `bool` and text lists are `&'static
+//!   [&'static str]`; other column types use a typed generator projection.
 
 /// One typed table cell.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Cell {
-
 	/// One pooled string value.
 	Text(String),
 
@@ -46,7 +44,6 @@ pub enum Cell {
 /// One table column kind.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Column_Kind {
-
 	/// A string packed into the shared `STRINGS` pool.
 	Text,
 
@@ -63,37 +60,32 @@ pub enum Column_Kind {
 /// One ordered generated table backed by a shared string pool.
 #[derive(Debug, Default)]
 pub struct Table {
+	Columns: Vec<(String, Column_Kind)>,
 
-	Columns:Vec<(String, Column_Kind)>,
-
-	Rows:Vec<Vec<Cell>>,
+	Rows: Vec<Vec<Cell>>,
 }
 
 impl Table {
-
 	/// An empty table with no columns and no rows.
-	pub fn New() -> Self { Self { Columns:Vec::new(), Rows:Vec::new() } }
+	pub fn New() -> Self { Self { Columns: Vec::new(), Rows: Vec::new() } }
 
 	/// Append one named column of the given kind.
-	pub fn Add_Column(&mut self, Name:&str, Kind:Column_Kind) {
+	pub fn Add_Column(&mut self, Name: &str, Kind: Column_Kind) {
 		self.Columns.push((Name.to_string(), Kind));
 	}
 
 	/// Append one row after validating its arity and cell kinds.
-	pub fn Add_Row(&mut self, Cells:Vec<Cell>) -> Result<(), String> {
+	pub fn Add_Row(&mut self, Cells: Vec<Cell>) -> Result<(), String> {
 		if Cells.len() != self.Columns.len() {
 			return Err(format!(
 				"table row has {} cells for {} columns",
-
 				Cells.len(),
-
 				self.Columns.len()
 			));
 		}
 
 		for (Index, (Cell, (Name, Kind))) in
 			Cells.iter().zip(self.Columns.iter()).enumerate()
-
 		{
 			let Matched = match (Cell, Kind) {
 				(Cell::Text(_), Column_Kind::Text) => true,
@@ -126,7 +118,11 @@ impl Table {
 	pub fn Count(&self) -> usize { self.Rows.len() }
 
 	/// Emit the pool, packed columns, `Text` decoder and `Build_*` const fn.
-	pub fn Render(&self, Build_Name:&str, Tuple_Type:&str) -> Result<TokenStream, String> {
+	pub fn Render(
+		&self,
+		Build_Name: &str,
+		Tuple_Type: &str,
+	) -> Result<TokenStream, String> {
 		if self.Columns.is_empty() {
 			return Err(String::from("table needs at least one column"));
 		}
@@ -139,27 +135,30 @@ impl Table {
 
 		let mut Pool = Pool::Empty();
 
-		let mut Column_Tokens:Vec<TokenStream> = Vec::new();
+		let mut Column_Tokens: Vec<TokenStream> = Vec::new();
 
-		let mut Accessors:Vec<TokenStream> = Vec::new();
+		let mut Accessors: Vec<TokenStream> = Vec::new();
 
-		let mut Defaults:Vec<TokenStream> = Vec::new();
+		let mut Defaults: Vec<TokenStream> = Vec::new();
 
 		let mut Has_Text = false;
 
 		for (Position, (Name, Kind)) in self.Columns.iter().enumerate() {
-			let Ident = proc_macro2::Ident::new(Name, proc_macro2::Span::call_site());
+			let Ident =
+				proc_macro2::Ident::new(Name, proc_macro2::Span::call_site());
 
 			match Kind {
 				Column_Kind::Text => {
 					Has_Text = true;
 
-					let Values:Vec<String> = self
+					let Values: Vec<String> = self
 						.Rows
 						.iter()
-						.map(|Row| match &Row[Position] {
-							Cell::Text(Text) => Text.clone(),
-							_ => String::new(),
+						.map(|Row| {
+							match &Row[Position] {
+								Cell::Text(Text) => Text.clone(),
+								_ => String::new(),
+							}
 						})
 						.collect();
 
@@ -173,17 +172,22 @@ impl Table {
 				},
 
 				Column_Kind::Unsigned => {
-					let Values:Vec<Literal> = self
+					let Values: Vec<Literal> = self
 						.Rows
 						.iter()
-						.map(|Row| match &Row[Position] {
-							Cell::Unsigned(Value) => Literal::u64_unsuffixed(*Value),
-							_ => Literal::u64_unsuffixed(0),
+						.map(|Row| {
+							match &Row[Position] {
+								Cell::Unsigned(Value) => {
+									Literal::u64_unsuffixed(*Value)
+								},
+								_ => Literal::u64_unsuffixed(0),
+							}
 						})
 						.collect();
 
-					Column_Tokens
-						.push(quote! { const #Ident:&[u64] = &[ #(#Values),* ]; });
+					Column_Tokens.push(
+						quote! { const #Ident:&[u64] = &[ #(#Values),* ]; },
+					);
 
 					Accessors.push(quote! { #Ident[Index] });
 
@@ -191,17 +195,20 @@ impl Table {
 				},
 
 				Column_Kind::Flag => {
-					let Values:Vec<bool> = self
+					let Values: Vec<bool> = self
 						.Rows
 						.iter()
-						.map(|Row| match &Row[Position] {
-							Cell::Flag(Value) => *Value,
-							_ => false,
+						.map(|Row| {
+							match &Row[Position] {
+								Cell::Flag(Value) => *Value,
+								_ => false,
+							}
 						})
 						.collect();
 
-					Column_Tokens
-						.push(quote! { const #Ident:&[bool] = &[ #(#Values),* ]; });
+					Column_Tokens.push(
+						quote! { const #Ident:&[bool] = &[ #(#Values),* ]; },
+					);
 
 					Accessors.push(quote! { #Ident[Index] });
 
@@ -209,18 +216,22 @@ impl Table {
 				},
 
 				Column_Kind::Text_List => {
-					let Values:Vec<TokenStream> = self
+					let Values: Vec<TokenStream> = self
 						.Rows
 						.iter()
-						.map(|Row| match &Row[Position] {
-							Cell::Text_List(Items) => {
-								let Literals:Vec<Literal> =
-									Items.iter().map(|Each| Literal::string(Each)).collect();
+						.map(|Row| {
+							match &Row[Position] {
+								Cell::Text_List(Items) => {
+									let Literals: Vec<Literal> = Items
+										.iter()
+										.map(|Each| Literal::string(Each))
+										.collect();
 
-								quote! { &[ #(#Literals),* ] }
-							},
+									quote! { &[ #(#Literals),* ] }
+								},
 
-							_ => quote! { &[] },
+								_ => quote! { &[] },
+							}
 						})
 						.collect();
 
@@ -235,7 +246,8 @@ impl Table {
 			}
 		}
 
-		let Build_Ident = proc_macro2::Ident::new(Build_Name, proc_macro2::Span::call_site());
+		let Build_Ident =
+			proc_macro2::Ident::new(Build_Name, proc_macro2::Span::call_site());
 
 		let Pool_Tokens = match Has_Text {
 			true => {
@@ -270,7 +282,6 @@ impl Table {
 }
 
 use proc_macro2::{Literal, TokenStream};
-
 use quote::quote;
 
 use super::Pool::Pool;

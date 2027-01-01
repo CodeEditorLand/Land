@@ -14,8 +14,7 @@
 //! - Does not report whether the read is inside a loop or closure.
 
 /// The index of the first statement that reads `Target`.
-pub fn Fn(Stmts:&[Stmt], Target:&str) -> usize {
-
+pub fn Fn(Stmts: &[Stmt], Target: &str) -> usize {
 	for (Index, Statement) in Stmts.iter().enumerate() {
 		let (Refs, ..) = Count::Fn(Target, std::slice::from_ref(Statement));
 

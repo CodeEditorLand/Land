@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	// Point the parsers at a real Element's own source: Rest is a Rust
 	// Element, and its `Source/` is the tree every consumer reads.
 	let Root = Path::new(env!("CARGO_MANIFEST_DIR"))

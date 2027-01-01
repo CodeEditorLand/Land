@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `JunctionRealize`: a producer that publishes the fixture tree as `Rest/Tree`,
-//!   counting calls.
+//! - `JunctionRealize`: a producer that publishes the fixture tree as
+//!   `Rest/Tree`, counting calls.
 
 #[path = "Realize/ImplProducer.rs"]
 pub mod ImplProducer;
@@ -13,10 +13,9 @@ pub mod New;
 
 /// A producer that publishes the fixture tree as `Rest/Tree`, counting calls.
 pub struct JunctionRealize {
+	pub Tree: String,
 
-	pub Tree:String,
-
-	pub Calls:Cell<usize>,
+	pub Calls: Cell<usize>,
 }
 
 use std::cell::Cell;

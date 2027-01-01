@@ -24,10 +24,8 @@ pub type SpanRow = crate::Span::PulseSpan;
 
 /// Projects a span row's ticks onto the canonical Container range.
 pub fn Span_Range(Span: &SpanRow) -> ::Carrier::ContainerRange {
-
 	::Carrier::ContainerRange::New(
 		::Carrier::ContainerCount::New(Span.Body.Start),
-
 		::Carrier::ContainerCount::New(Span.Body.End),
 	)
 }
@@ -53,6 +51,5 @@ pub type CaptureRingRow = crate::Capture::Ring::CaptureRing;
 
 /// Capacity of a ring row as a canonical Container count (1 Container = 1 C).
 pub fn Ring_Capacity(Ring: &CaptureRingRow) -> ::Carrier::ContainerCount {
-
 	::Carrier::ContainerCount::New(Ring.Body.Capacity as u64)
 }

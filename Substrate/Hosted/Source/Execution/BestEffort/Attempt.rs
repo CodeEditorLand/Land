@@ -41,28 +41,22 @@
 pub struct Attempt;
 
 impl Attempt {
-
 	/// Run `operation` under `policy`, retrying only `Retryable` errors.
 	pub async fn run<T, E, F, Fut>(
-		policy:super::RetryPolicy,
+		policy: super::RetryPolicy,
 
-		operation:F,
+		operation: F,
 	) -> super::Attempted<T, E>
 	where
 		E: super::Retryable + std::fmt::Display,
-
 		F: FnMut(u32) -> Fut,
-
 		Fut: std::future::Future<Output = Result<T, E>>, {
 		let Cancellation = Cancellation::New();
 
 		Self::run_with_cancellation(
 			policy,
-
 			&Cancellation,
-
-			|error:&E| error.is_retryable(),
-
+			|error: &E| error.is_retryable(),
 			operation,
 		)
 		.await
@@ -71,29 +65,23 @@ impl Attempt {
 	/// Run `operation` under `policy`, retrying only errors for which
 	/// `is_retryable` returns true.
 	pub async fn run_with<T, E, C, F, Fut>(
-		policy:super::RetryPolicy,
+		policy: super::RetryPolicy,
 
-		is_retryable:C,
+		is_retryable: C,
 
-		operation:F,
+		operation: F,
 	) -> super::Attempted<T, E>
 	where
 		E: std::fmt::Display,
-
 		C: FnMut(&E) -> bool,
-
 		F: FnMut(u32) -> Fut,
-
 		Fut: std::future::Future<Output = Result<T, E>>, {
 		let Cancellation = Cancellation::New();
 
 		Self::run_with_cancellation(
 			policy,
-
 			&Cancellation,
-
 			is_retryable,
-
 			operation,
 		)
 		.await
@@ -102,21 +90,18 @@ impl Attempt {
 	/// Run `operation` under `policy`, stopping a backoff wait when
 	/// `cancellation` is cancelled.
 	pub async fn run_with_cancellation<T, E, C, F, Fut>(
-		policy:super::RetryPolicy,
+		policy: super::RetryPolicy,
 
-		cancellation:&Cancellation,
+		cancellation: &Cancellation,
 
-		mut is_retryable:C,
+		mut is_retryable: C,
 
-		mut operation:F,
+		mut operation: F,
 	) -> super::Attempted<T, E>
 	where
 		E: std::fmt::Display,
-
 		C: FnMut(&E) -> bool,
-
 		F: FnMut(u32) -> Fut,
-
 		Fut: std::future::Future<Output = Result<T, E>>, {
 		let max_attempts = policy.max_attempts();
 
@@ -128,11 +113,11 @@ impl Attempt {
 			match operation(attempt).await {
 				Ok(value) => {
 					return super::Attempted {
-						outcome:super::Outcome::delivered(value),
+						outcome: super::Outcome::delivered(value),
 
-						attempts:attempt,
+						attempts: attempt,
 
-						last_error:None,
+						last_error: None,
 					};
 				},
 
@@ -146,19 +131,18 @@ impl Attempt {
 						if !backoff.is_zero() {
 							if matches!(
 								Sleep(backoff, cancellation).await,
-
 								Sleep_Outcome::Cancelled
 							) {
 								let detail = error.to_string();
 
 								return super::Attempted {
-									outcome:super::Outcome::failed(
+									outcome: super::Outcome::failed(
 										detail, attempt,
 									),
 
-									attempts:attempt,
+									attempts: attempt,
 
-									last_error:Some(error),
+									last_error: Some(error),
 								};
 							}
 						}
@@ -169,11 +153,11 @@ impl Attempt {
 					let detail = error.to_string();
 
 					return super::Attempted {
-						outcome:super::Outcome::failed(detail, attempt),
+						outcome: super::Outcome::failed(detail, attempt),
 
-						attempts:attempt,
+						attempts: attempt,
 
-						last_error:Some(error),
+						last_error: Some(error),
 					};
 				},
 			}

@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Out = Run("const Value = tag`x`;\nexport const Out = Value;\n")
 		.expect("inlined");
 

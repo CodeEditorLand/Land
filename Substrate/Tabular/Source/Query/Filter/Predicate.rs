@@ -6,15 +6,16 @@
 //!   canonical Container slot, typed descriptor field and typed facet terms.
 //! - `Type::Allows` MUST evaluate a conjunction of typed terms against one
 //!   canonical `Carrier::TypeDescriptor` Container row: every term must hold, a
-//!   missing slot/field/facet fails both operators, and an empty predicate fails.
+//!   missing slot/field/facet fails both operators, and an empty predicate
+//!   fails.
 //! - `Type::Parse` MUST turn a boundary `Field=Value`/`Field!=Value` expression
 //!   into typed terms: a closed core slot label becomes a slot term, any other
 //!   non-empty name becomes a typed field term; a malformed term yields `None`.
 //!
 //! ## Limits
 //!
-//! - Pure predicate evaluation over canonical Container rows; JSON encoding stays
-//!   at the Record::JSON wire boundary.
+//! - Pure predicate evaluation over canonical Container rows; JSON encoding
+//!   stays at the Record::JSON wire boundary.
 
 /// Closed predicate operator.
 pub mod Operator {
@@ -43,66 +44,64 @@ pub mod Operator {
 /// One typed predicate term over a canonical Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Term {
-
 	/// Compare one closed core Container slot to a text value.
 	Slot {
 		/// Closed core slot.
-		Slot:Carrier::Slot::Enum,
+		Slot: Carrier::Slot::Enum,
 
 		/// Comparison operator.
-		Operator:Operator::Enum,
+		Operator: Operator::Enum,
 
 		/// Expected text.
-		Value:String,
+		Value: String,
 	},
 
 	/// Compare one typed descriptor field's referenced type to a text value.
 	Field {
 		/// Typed field name.
-		Name:String,
+		Name: String,
 
 		/// Comparison operator.
-		Operator:Operator::Enum,
+		Operator: Operator::Enum,
 
 		/// Expected text.
-		Value:String,
+		Value: String,
 	},
 
 	/// Compare one typed facet row's value to a text value.
 	Facet {
 		/// Closed facet family.
-		Facet:Carrier::NoticeFacet::Enum,
+		Facet: Carrier::NoticeFacet::Enum,
 
 		/// Facet row name, or empty for any row of the family.
-		Name:String,
+		Name: String,
 
 		/// Comparison operator.
-		Operator:Operator::Enum,
+		Operator: Operator::Enum,
 
 		/// Expected text.
-		Value:String,
+		Value: String,
 	},
 }
 
 /// Conjunction of typed predicate terms over canonical Container rows.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Type {
-
 	/// Typed conjunction terms.
-	pub Terms:Vec<Term>,
+	pub Terms: Vec<Term>,
 }
 
 impl Type {
-
 	/// Builds one typed predicate from its terms.
-	pub fn New(Terms:Vec<Term>) -> Self { Self { Terms } }
+	pub fn New(Terms: Vec<Term>) -> Self { Self { Terms } }
 
 	/// Whether the predicate carries no terms.
 	pub fn Is_Empty(&self) -> bool { self.Terms.is_empty() }
 
-	/// Parses a boundary predicate expression into typed terms; `None` when malformed.
-	pub fn Parse(Expr:&str) -> Option<Self> {
-		let mut Terms:Vec<Term> = Vec::new();
+	/// Parses a boundary predicate expression into typed terms; `None` when
+	/// malformed.
+	pub fn Parse(Expr: &str) -> Option<Self> {
+		let mut Terms: Vec<Term> = Vec::new();
 
 		for Raw in Expr.split("&&") {
 			let Raw = Raw.trim();
@@ -125,20 +124,18 @@ impl Type {
 			}
 
 			let Term = match Carrier::Slot::Enum::From_Str(Name) {
-				Some(Slot) => Term::Slot {
-					Slot,
-
-					Operator,
-
-					Value:Expected.to_string(),
+				Some(Slot) => {
+					Term::Slot { Slot, Operator, Value: Expected.to_string() }
 				},
 
-				None => Term::Field {
-					Name:Name.to_string(),
+				None => {
+					Term::Field {
+						Name: Name.to_string(),
 
-					Operator,
+						Operator,
 
-					Value:Expected.to_string(),
+						Value: Expected.to_string(),
+					}
 				},
 			};
 
@@ -149,7 +146,7 @@ impl Type {
 	}
 
 	/// Whether one canonical Container row satisfies every typed term.
-	pub fn Allows(&self, Row:&Carrier::TypeDescriptor) -> bool {
+	pub fn Allows(&self, Row: &Carrier::TypeDescriptor) -> bool {
 		if self.Terms.is_empty() {
 			return false;
 		}
@@ -182,8 +179,10 @@ impl Type {
 	}
 }
 
-fn Slot_Text(Row:&Carrier::TypeDescriptor, Slot:Carrier::Slot::Enum) -> Option<String> {
-
+fn Slot_Text(
+	Row: &Carrier::TypeDescriptor,
+	Slot: Carrier::Slot::Enum,
+) -> Option<String> {
 	match Slot {
 		Carrier::Slot::Enum::Identity => Some(Row.NoticeID.clone()),
 
@@ -199,8 +198,7 @@ fn Slot_Text(Row:&Carrier::TypeDescriptor, Slot:Carrier::Slot::Enum) -> Option<S
 	}
 }
 
-fn Field_Text(Row:&Carrier::TypeDescriptor, Name:&str) -> Option<String> {
-
+fn Field_Text(Row: &Carrier::TypeDescriptor, Name: &str) -> Option<String> {
 	Row.Body
 		.Fields
 		.iter()
@@ -209,13 +207,12 @@ fn Field_Text(Row:&Carrier::TypeDescriptor, Name:&str) -> Option<String> {
 }
 
 fn Facet_Text(
-	Row:&Carrier::TypeDescriptor,
+	Row: &Carrier::TypeDescriptor,
 
-	Facet:Carrier::NoticeFacet::Enum,
+	Facet: Carrier::NoticeFacet::Enum,
 
-	Name:&str,
+	Name: &str,
 ) -> Option<String> {
-
 	let Facet_Row = Row.Facets.Get(Facet)?;
 
 	if !Name.is_empty() && Facet_Row.Body.Name != Name {

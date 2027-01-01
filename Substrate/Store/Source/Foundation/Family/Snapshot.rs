@@ -29,48 +29,43 @@
 /// A single-open read snapshot over every declared family table.
 #[derive(Clone)]
 pub struct FamilySnapshotType {
-
 	Tables: Rc<
 		BBTreeMap<
 			String,
-
 			TableDefinition<'static, &'static str, &'static [u8]>,
-
 		>,
-
 	>,
 
-	Source:Source,
+	Source: Source,
 }
 
 #[derive(Clone)]
 enum Source {
-
 	Read(Rc<Read_State>),
 
 	Active,
 }
 
 struct Read_State {
-
 	// Keeps the database's transaction tracker alive beside the read
 	// transaction.
-	_Database:redb::ReadOnlyDatabase,
+	_Database: redb::ReadOnlyDatabase,
 
-	Read:redb::ReadTransaction,
+	Read: redb::ReadTransaction,
 }
 
 /// Open the store read-only once and index every declared family table, or
 /// join the active write transaction/read scope.
-pub fn Fn(Store:&Path) -> Result<FamilySnapshotType, String> {
-
+pub fn Fn(Store: &Path) -> Result<FamilySnapshotType, String> {
 	if Active.with(|Cell| Cell.borrow().is_some()) {
-		return Ok(FamilySnapshotType { Source:Source::Active, Tables:Tables() });
+		return Ok(FamilySnapshotType {
+			Source: Source::Active,
+			Tables: Tables(),
+		});
 	}
 
 	if let Some(Shared) =
 		Read_Active.with(|Cell| Cell.borrow().as_ref().cloned())
-
 	{
 		return Ok(Shared);
 	}
@@ -82,9 +77,9 @@ pub fn Fn(Store:&Path) -> Result<FamilySnapshotType, String> {
 		.map_err(|Problem| format!("begin family snapshot read: {Problem}"))?;
 
 	Ok(FamilySnapshotType {
-		Source:Source::Read(Rc::new(Read_State { _Database:Database, Read })),
+		Source: Source::Read(Rc::new(Read_State { _Database: Database, Read })),
 
-		Tables:Tables(),
+		Tables: Tables(),
 	})
 }
 
@@ -93,17 +88,15 @@ pub fn Fn(Store:&Path) -> Result<FamilySnapshotType, String> {
 /// transaction every read already joins that transaction, so no read handle is
 /// opened.
 pub struct Read_Scope {
+	Previous: Option<FamilySnapshotType>,
 
-	Previous:Option<FamilySnapshotType>,
-
-	Installed:bool,
+	Installed: bool,
 }
 
 impl Read_Scope {
-
-	pub fn Enter(Store:&Path) -> Result<Read_Scope, String> {
+	pub fn Enter(Store: &Path) -> Result<Read_Scope, String> {
 		if Active.with(|Cell| Cell.borrow().is_some()) {
-			return Ok(Read_Scope { Installed:false, Previous:None });
+			return Ok(Read_Scope { Installed: false, Previous: None });
 		}
 
 		let Snapshot = Fn(Store)?;
@@ -111,12 +104,11 @@ impl Read_Scope {
 		let Previous =
 			Read_Active.with(|Cell| Cell.borrow_mut().replace(Snapshot));
 
-		Ok(Read_Scope { Installed:true, Previous })
+		Ok(Read_Scope { Installed: true, Previous })
 	}
 }
 
 impl Drop for Read_Scope {
-
 	fn drop(&mut self) {
 		if self.Installed {
 			Read_Active.with(|Cell| {
@@ -127,10 +119,8 @@ impl Drop for Read_Scope {
 }
 
 fn Tables()
-
 -> Rc<BBTreeMap<String, TableDefinition<'static, &'static str, &'static [u8]>>>
 {
-
 	let mut Tables = BBTreeMap::new();
 
 	for One in All::Fn() {
@@ -141,7 +131,6 @@ fn Tables()
 }
 
 fn Shared_Read() -> Option<Rc<Read_State>> {
-
 	Read_Active.with(|Cell| {
 		Cell.borrow().as_ref().and_then(|Snapshot| {
 			match &Snapshot.Source {
@@ -156,11 +145,10 @@ fn Shared_Read() -> Option<Rc<Read_State>> {
 /// Run `Work` with the shared read transaction when a read scope is active,
 /// else with one freshly opened read-only database and transaction.
 pub(super) fn With_Read<T>(
-	Store:&Path,
+	Store: &Path,
 
-	Work:impl FnOnce(&redb::ReadTransaction) -> Result<T, String>,
+	Work: impl FnOnce(&redb::ReadTransaction) -> Result<T, String>,
 ) -> Result<T, String> {
-
 	if let Some(State) = Shared_Read() {
 		return Work(&State.Read);
 	}
@@ -175,11 +163,10 @@ pub(super) fn With_Read<T>(
 /// Every row of one table as `(key, bytes)`: from the active write
 /// transaction when one is held, else from the shared/fresh read snapshot.
 pub fn Rows(
-	Store:&Path,
+	Store: &Path,
 
-	At:TableDefinition<'static, &'static str, &'static [u8]>,
+	At: TableDefinition<'static, &'static str, &'static [u8]>,
 ) -> Result<Vec<(String, Vec<u8>)>, String> {
-
 	if Active.with(|Cell| Cell.borrow().is_some()) {
 		return Active.with(|Cell| {
 			let Borrow = Cell.borrow();
@@ -198,7 +185,7 @@ pub fn Rows(
 				Err(Problem) => return Err(format!("{Problem}")),
 			};
 
-			let mut Out:Vec<(String, Vec<u8>)> =
+			let mut Out: Vec<(String, Vec<u8>)> =
 				Vec::with_capacity(Opened.len().unwrap_or(0) as usize);
 
 			for Each in S!(Try(Opened.iter()))? {
@@ -215,11 +202,10 @@ pub fn Rows(
 }
 
 impl FamilySnapshotType {
-
 	fn Table(
 		&self,
 
-		Name:&str,
+		Name: &str,
 	) -> Result<TableDefinition<'static, &'static str, &'static [u8]>, String>
 	{
 		self.Tables
@@ -230,7 +216,7 @@ impl FamilySnapshotType {
 
 	/// The canonical digest of one family's table (empty when the table is
 	/// absent), computed in one streaming pass without copying rows.
-	pub fn Digest(&self, Name:&str) -> Result<String, String> {
+	pub fn Digest(&self, Name: &str) -> Result<String, String> {
 		let At = self.Table(Name)?;
 
 		match &self.Source {
@@ -277,7 +263,7 @@ impl FamilySnapshotType {
 	}
 
 	/// How many rows one family table holds, without decoding a row.
-	pub fn Count(&self, Name:&str) -> Result<usize, String> {
+	pub fn Count(&self, Name: &str) -> Result<usize, String> {
 		let At = self.Table(Name)?;
 
 		match &self.Source {
@@ -331,7 +317,7 @@ impl FamilySnapshotType {
 
 	/// Every stored key of one family table in key order, without decoding any
 	/// row.
-	pub fn Keys(&self, Name:&str) -> Result<Vec<String>, String> {
+	pub fn Keys(&self, Name: &str) -> Result<Vec<String>, String> {
 		let At = self.Table(Name)?;
 
 		match &self.Source {
@@ -350,7 +336,7 @@ impl FamilySnapshotType {
 					},
 				};
 
-				let mut Out:Vec<String> =
+				let mut Out: Vec<String> =
 					Vec::with_capacity(Table.len().unwrap_or(0) as usize);
 
 				for Each in Table.iter().map_err(|Problem| {
@@ -390,7 +376,7 @@ impl FamilySnapshotType {
 						},
 					};
 
-					let mut Out:Vec<String> =
+					let mut Out: Vec<String> =
 						Vec::with_capacity(Table.len().unwrap_or(0) as usize);
 
 					for Each in Table.iter().map_err(|Problem| {
@@ -410,7 +396,7 @@ impl FamilySnapshotType {
 	}
 
 	/// The digest recorded in `Metadata/<Name>/digest`, if any.
-	pub fn Stored_Digest(&self, Name:&str) -> Result<Option<String>, String> {
+	pub fn Stored_Digest(&self, Name: &str) -> Result<Option<String>, String> {
 		match &self.Source {
 			Source::Read(State) => {
 				let Meta = match State.Read.open_table(
@@ -464,7 +450,6 @@ impl FamilySnapshotType {
 use std::rc::Rc;
 
 use bbtree::unsync::BBTreeMap;
-
 use redb::ReadableTableMetadata;
 
 use super::*;

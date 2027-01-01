@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let A = Count;
 
 	let C = Arity;
@@ -18,4 +17,7 @@ fn Fn() {
 
 use Kernel::{Algebra::Algebra, Coalgebra::Coalgebra};
 
-use crate::Support::Algebra::{Arity::AlgebraArity as Arity, Count::AlgebraCount as Count};
+use crate::Support::Algebra::{
+	Arity::AlgebraArity as Arity,
+	Count::AlgebraCount as Count,
+};

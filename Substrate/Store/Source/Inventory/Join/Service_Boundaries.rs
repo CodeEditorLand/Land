@@ -2,12 +2,11 @@
 
 /// One surface per boundary joined to its service.
 pub fn Fn(
-	Boundaries:&[Boundary::Type],
+	Boundaries: &[Boundary::Type],
 
-	Services:&[Service::Type],
+	Services: &[Service::Type],
 ) -> Vec<Surface::Type> {
-
-	let mut Out:Vec<Surface::Type> = Vec::new();
+	let mut Out: Vec<Surface::Type> = Vec::new();
 
 	let Plane = String::from("Boundary");
 
@@ -16,36 +15,34 @@ pub fn Fn(
 	for Each in Boundaries {
 		let Service = S!(Let_Some(
 			Services.iter().find(|One| One.ID == Each.Service),
-
 			Service,
-
 			{
 				continue;
 			}
 		));
 
 		Out.push(Surface::Type {
-			Derivation:String::from("join:service-boundary"),
+			Derivation: String::from("join:service-boundary"),
 
-			ID:Surface::ID_Of::Fn(&Plane, &Mechanism, &Each.Service, ""),
+			ID: Surface::ID_Of::Fn(&Plane, &Mechanism, &Each.Service, ""),
 
-			Key:Each.Service.clone(),
+			Key: Each.Service.clone(),
 
-			Mechanism:Mechanism.clone(),
+			Mechanism: Mechanism.clone(),
 
-			Method:String::new(),
+			Method: String::new(),
 
-			Owner:Service.Symbol.clone(),
+			Owner: Service.Symbol.clone(),
 
-			Plane:Plane.clone(),
+			Plane: Plane.clone(),
 
-			Provider:String::from("Unknown"),
+			Provider: String::from("Unknown"),
 
-			Signature:Each.Channels.join(","),
+			Signature: Each.Channels.join(","),
 
-			Source:format!("{}:{}", Service.Module, Service.Line.unwrap_or(0)),
+			Source: format!("{}:{}", Service.Module, Service.Line.unwrap_or(0)),
 
-			Status:String::from("Derived"),
+			Status: String::from("Derived"),
 		});
 	}
 

@@ -31,46 +31,44 @@
 /// How the supervisor decides that a spawned child is ready.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Readiness_Probe {
-
 	/// Ready immediately after spawn.
 	Immediate,
 
 	/// Ready once a TCP connection to `Host:Port` succeeds.
 	TCP {
 		/// Host name or address.
-		Host:String,
+		Host: String,
 
 		/// TCP port.
-		Port:u16,
+		Port: u16,
 
 		/// Delay between attempts.
-		Interval:Duration,
+		Interval: Duration,
 
 		/// Total readiness budget.
-		Timeout:Duration,
+		Timeout: Duration,
 
 		/// Bound for one connect attempt.
-		Request_Timeout:Duration,
+		Request_Timeout: Duration,
 	},
 
 	/// Ready once `URL` answers with a 2xx or 3xx status line.
 	HTTP {
 		/// Plain `http://` URL to poll.
-		URL:String,
+		URL: String,
 
 		/// Delay between attempts.
-		Interval:Duration,
+		Interval: Duration,
 
 		/// Total readiness budget.
-		Timeout:Duration,
+		Timeout: Duration,
 
 		/// Bound for one request/response exchange.
-		Request_Timeout:Duration,
+		Request_Timeout: Duration,
 	},
 }
 
 impl Readiness_Probe {
-
 	/// Total readiness budget; zero for `Immediate`.
 	pub fn Timeout(&self) -> Duration {
 		match self {
@@ -119,22 +117,20 @@ impl Readiness_Probe {
 /// Why a supervised child did not become ready within its budget.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Readiness_Failure {
-
 	/// Configured total readiness budget.
-	pub Timeout:Duration,
+	pub Timeout: Duration,
 
 	/// Last observed probe failure or termination reason.
-	pub Last_Error:String,
+	pub Last_Error: String,
 }
 
 /// Performs one HTTP/1.1 GET exchange against `URL`, bounded by
 /// `Request_Timeout`, and accepts a 2xx or 3xx status line.
 pub async fn Probe_HTTP(
-	URL:&str,
+	URL: &str,
 
-	Request_Timeout:Duration,
+	Request_Timeout: Duration,
 ) -> Result<(), String> {
-
 	let (Host, Port, Path) = Parse_HTTP_URL(URL)?;
 
 	let Exchange = async {
@@ -173,7 +169,6 @@ pub async fn Probe_HTTP(
 			Buffer.extend_from_slice(&Chunk[..Read]);
 
 			if Buffer.windows(4).any(|Window| Window == b"\r\n\r\n")
-
 				|| Buffer.len() >= 16 * 1024
 			{
 				break;
@@ -202,8 +197,7 @@ pub async fn Probe_HTTP(
 }
 
 /// Extracts the numeric status code from an HTTP response status line.
-pub fn Parse_Status_Code(Line:&str) -> Option<u16> {
-
+pub fn Parse_Status_Code(Line: &str) -> Option<u16> {
 	let mut Parts = Line.split_whitespace();
 
 	let Version = Parts.next()?;
@@ -216,8 +210,7 @@ pub fn Parse_Status_Code(Line:&str) -> Option<u16> {
 }
 
 /// Splits a plain `http://host[:port][/path]` URL into `(Host, Port, Path)`.
-pub fn Parse_HTTP_URL(URL:&str) -> Result<(String, u16, String), String> {
-
+pub fn Parse_HTTP_URL(URL: &str) -> Result<(String, u16, String), String> {
 	let Rest = URL
 		.strip_prefix("http://")
 		.ok_or_else(|| format!("unsupported readiness URL scheme: {URL}"))?;
@@ -272,7 +265,6 @@ mod Test {
 
 		assert_eq!(
 			Parse_Status_Code("HTTP/1.1 503 Service Unavailable"),
-
 			Some(503)
 		);
 
@@ -287,19 +279,16 @@ mod Test {
 	fn Parse_HTTP_URL_Into_Host_Port_And_Path_And_Refuse_Invalid() {
 		assert_eq!(
 			Parse_HTTP_URL("http://127.0.0.1:4123/"),
-
 			Ok((String::from("127.0.0.1"), 4123, String::from("/")))
 		);
 
 		assert_eq!(
 			Parse_HTTP_URL("http://localhost/health?x=1"),
-
 			Ok((String::from("localhost"), 80, String::from("/health?x=1")))
 		);
 
 		assert_eq!(
 			Parse_HTTP_URL("http://[::1]:9000/"),
-
 			Ok((String::from("::1"), 9000, String::from("/")))
 		);
 

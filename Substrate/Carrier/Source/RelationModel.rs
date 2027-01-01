@@ -27,86 +27,47 @@
 // Closed relation family.
 crate::Define_Closed_Module!(
 	RelationKind,
-
 	Default = Owns,
-
 	Owns,
-
 	Derives,
-
 	Encodes,
-
 	Routes,
-
 	Guards,
-
 	Verifies,
-
 	Projects,
-
 	Implements,
-
 	Contains,
-
 	Migrates,
-
 	Profiles,
-
 	Versions,
-
 	Measures,
-
 	Hosts,
-
 	Runs,
-
 	Supports,
-
 	PartOf,
-
 	Provides,
-
 	Requires,
-
 	MapsTo,
-
 	Generates,
-
 	Checks,
-
 	Resolves,
-
 	RefersTo,
-
 	Issues,
-
 	Describes,
-
 	StoredIn,
-
 	Notifies,
-
 	IsA,
-
 	InstanceOf,
-
 	DerivedFrom,
-
 	EmanatesFrom,
-
 	TransformsInto,
-
 	DependsOn,
-
 	EquivalentTo,
-
 	Opposes,
-
 	References
 );
 
 impl RelationKind::Enum {
-
 	/// Whether the relation is a containment relation (Contains or PartOf).
 	pub const fn Is_Containment(self) -> bool {
 		matches!(self, Self::Contains | Self::PartOf)
@@ -115,14 +76,12 @@ impl RelationKind::Enum {
 
 /// A typed relation marker.
 pub trait Relation: 'static {
-
 	/// The closed relation of this marker.
 	const Relation: RelationKind::Enum;
 }
 
 /// Declares one closed relation marker struct.
 macro_rules! Define_Relation {
-
 	($Name:ident, $Relation:ident) => {
 		/// Closed relation marker.
 		#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]

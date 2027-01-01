@@ -33,7 +33,6 @@ pub mod ScheduleBody {
 pub fn Validate_Schedule(
 	Body: &ScheduleBody::CarrierScheduleBody,
 ) -> Result<(), String> {
-
 	if Body.At.trim().is_empty() {
 		return Err(String::from("schedule: expression must not be empty"));
 	}
@@ -43,11 +42,8 @@ pub fn Validate_Schedule(
 
 ::Carrier::Define_Container_Kind!(
 	ScheduleKind,
-
 	"Schedule",
-
 	ScheduleBody::CarrierScheduleBody,
-
 	Validate_Schedule
 );
 
@@ -56,10 +52,8 @@ pub type ScheduleRow = ::Carrier::Container<ScheduleKind>;
 
 /// Projects one schedule expression into its canonical Container row.
 pub fn Schedule_From(At: &str) -> ScheduleRow {
-
 	ScheduleKind::Row_Of(
 		At.to_string(),
-
 		ScheduleBody::CarrierScheduleBody {
 			At: At.to_string(),
 			Interval: crate::Schedule::Interval::Fn(At),
@@ -72,7 +66,6 @@ pub fn Schedule_From(At: &str) -> ScheduleRow {
 pub fn Schedule_Range(
 	Schedule: &ScheduleRow,
 ) -> Option<::Carrier::ContainerRange> {
-
 	let Seconds = Schedule.Body.Interval?;
 
 	if Seconds < 0 {
@@ -81,14 +74,12 @@ pub fn Schedule_Range(
 
 	Some(::Carrier::ContainerRange::New(
 		::Carrier::ContainerCount::Zero(),
-
 		::Carrier::ContainerCount::New(Seconds as u64),
 	))
 }
 
 /// Whether the schedule row is due at `Now`.
 pub fn Schedule_Is_Due(Schedule: &ScheduleRow, Now: &str) -> bool {
-
 	crate::Schedule::Due::Is_Due::Fn(&Schedule.Body.At, Now)
 }
 

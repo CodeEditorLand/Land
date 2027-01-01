@@ -26,25 +26,21 @@ pub mod Text;
 /// Typed body of one cue Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Body {
-
 	/// The cue name.
-	pub Name:String,
+	pub Name: String,
 
 	/// The machine that received it.
-	pub Machine:super::Machine::ActivationMachine,
+	pub Machine: super::Machine::ActivationMachine,
 }
 
 /// Validates one cue row body: named without key delimiters.
-pub fn Validate_Cue(Body:&Body) -> Result<(), String> {
-
+pub fn Validate_Cue(Body: &Body) -> Result<(), String> {
 	if Body.Name.is_empty() {
 		return Err(String::from("activation cue has no name"));
 	}
 
 	if Body.Name.contains(':')
-
 		|| !Evidential::Field::Single_Line::Fn(&Body.Name)
-
 	{
 		return Err(String::from(
 			"activation cue name contains a colon, tab, newline or \

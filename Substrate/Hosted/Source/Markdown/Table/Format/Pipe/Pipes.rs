@@ -10,11 +10,10 @@
 //! - Leaves a ragged row as authored.
 
 /// The text with every pipe table padded and its delimiter rows rebuilt.
-pub(in crate::Markdown::Table::Format) fn Fn(Text:&str) -> String {
+pub(in crate::Markdown::Table::Format) fn Fn(Text: &str) -> String {
+	let Lines: Vec<&str> = Text.split('\n').collect();
 
-	let Lines:Vec<&str> = Text.split('\n').collect();
-
-	let mut Out:Vec<String> = Vec::new();
+	let mut Out: Vec<String> = Vec::new();
 
 	let mut At = 0usize;
 
@@ -47,7 +46,7 @@ pub(in crate::Markdown::Table::Format) fn Fn(Text:&str) -> String {
 			continue;
 		}
 
-		let mut Rows:Vec<Vec<String>> = vec![Header];
+		let mut Rows: Vec<Vec<String>> = vec![Header];
 
 		let mut Stop = At + 2;
 

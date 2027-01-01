@@ -13,13 +13,12 @@
 
 /// Serialize `Value`, deserialize it back and assert the canonical text is
 /// unchanged.
-pub fn Fn<T>(Value:&T) -> String
+pub fn Fn<T>(Value: &T) -> String
 where
 	T: Serialize + DeserializeOwned, {
-
 	let First = serde_json::to_string(Value).expect("serialize");
 
-	let Parsed:T = serde_json::from_str(&First).expect("deserialize");
+	let Parsed: T = serde_json::from_str(&First).expect("deserialize");
 
 	let Second =
 		serde_json::to_string(&Parsed).expect("reserialize parsed value");

@@ -24,7 +24,6 @@
 /// Why the scheduler chose a verdict for one database.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Reason {
-
 	/// The database file does not exist.
 	Absent,
 
@@ -57,7 +56,6 @@ pub enum Reason {
 }
 
 impl Reason {
-
 	/// Stable tab-free token naming this verdict.
 	pub fn Name(&self) -> &'static str {
 		match self {
@@ -91,37 +89,33 @@ impl Reason {
 /// One scheduler decision and the usage it was made from.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct CompactDecisionRow {
-
 	/// Whether compaction should run.
-	pub Compact:bool,
+	pub Compact: bool,
 
 	/// Why this verdict was chosen.
-	pub Reason:Reason,
+	pub Reason: Reason,
 
 	/// The measured usage the decision was made from.
-	pub Usage:Usage::CompactUsage,
+	pub Usage: Usage::CompactUsage,
 }
 
 /// Apply the policy thresholds to one measured usage.
 pub fn Decide(
-	Usage:&Usage::CompactUsage,
+	Usage: &Usage::CompactUsage,
 
-	Policy:&Policy::CompactPolicy,
+	Policy: &Policy::CompactPolicy,
 
-	Suppressed:bool,
+	Suppressed: bool,
 ) -> CompactDecisionRow {
-
 	let Reason = if Usage.Reclaimable_Bytes == 0 {
 		Reason::Nothing_Reclaimable
 	} else if Usage.Reclaimable_Bytes < Policy.Minimum_Reclaimable_Bytes {
 		Reason::Below_Reclaimable_Threshold
 	} else if Usage.Free_Basis_Points.unwrap_or(0)
-
 		< Policy.Minimum_Free_Basis_Points
 	{
 		Reason::Below_Free_Page_Ratio
 	} else if Usage.Write_Amplification_Basis_Points.unwrap_or(u32::MAX)
-
 		> Policy.Maximum_Write_Amplification_Basis_Points
 	{
 		Reason::Write_Amplification_Too_High
@@ -131,7 +125,11 @@ pub fn Decide(
 		Reason::Eligible
 	};
 
-	CompactDecisionRow { Compact:Reason == Reason::Eligible, Reason, Usage:*Usage }
+	CompactDecisionRow {
+		Compact: Reason == Reason::Eligible,
+		Reason,
+		Usage: *Usage,
+	}
 }
 
 use super::{Policy, Usage};

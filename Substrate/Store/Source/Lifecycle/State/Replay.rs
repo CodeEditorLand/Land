@@ -15,37 +15,34 @@
 /// Derive the `Delta` rows and the final `State` from a starting state and the
 /// ordered steps.
 pub fn Fn(
-	Start:&crate::Lifecycle::State::Type,
+	Start: &crate::Lifecycle::State::Type,
 
-	Steps:&[crate::Lifecycle::State::Step::StateStepRow],
+	Steps: &[crate::Lifecycle::State::Step::StateStepRow],
 ) -> Result<
 	(crate::Lifecycle::State::Type, Vec<crate::Lifecycle::Delta::Type>),
-
 	String,
-
 > {
-
 	let mut One = Start.clone();
 
-	let mut Out:Vec<crate::Lifecycle::Delta::Type> = Vec::new();
+	let mut Out: Vec<crate::Lifecycle::Delta::Type> = Vec::new();
 
 	for Step in Steps {
 		let Delta = crate::Lifecycle::Delta::Type {
-			AfterDigest:Step.AfterDigest.clone(),
+			AfterDigest: Step.AfterDigest.clone(),
 
-			BeforeDigest:One.ContentDigest.clone(),
+			BeforeDigest: One.ContentDigest.clone(),
 
-			Changes:Step.Changes.clone(),
+			Changes: Step.Changes.clone(),
 
-			DirtyFrom:One.Dirty,
+			DirtyFrom: One.Dirty,
 
-			DirtyTo:Step.Dirty,
+			DirtyTo: Step.Dirty,
 
-			State:One.Key(),
+			State: One.Key(),
 
-			VersionFrom:One.Version,
+			VersionFrom: One.Version,
 
-			VersionTo:Step.VersionTo,
+			VersionTo: Step.VersionTo,
 		};
 
 		One = crate::Lifecycle::State::Apply::Fn(&One, &Delta)?;

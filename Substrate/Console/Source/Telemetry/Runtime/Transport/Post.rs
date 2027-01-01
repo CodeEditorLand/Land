@@ -1,8 +1,7 @@
 //! # Telemetry::Runtime::Transport::Post: Post
 
 /// One raw HTTP POST to the collector; returns whether it succeeded.
-pub(crate) fn Fn(Base:&str, Path:&str, Body:&str) -> bool {
-
+pub(crate) fn Fn(Base: &str, Path: &str, Body: &str) -> bool {
 	let WithoutScheme = R!(Base.strip_prefix("http://") |> Or(Base));
 
 	let HostPort = match WithoutScheme.split_once('/') {
@@ -26,7 +25,6 @@ pub(crate) fn Fn(Base:&str, Path:&str, Body:&str) -> bool {
 	for Address in Addresses {
 		if let Ok(Stream) =
 			TcpStream::connect_timeout(&Address, Connect_Timeout)
-
 		{
 			Connected = Some(Stream);
 
@@ -50,15 +48,12 @@ pub(crate) fn Fn(Base:&str, Path:&str, Body:&str) -> bool {
 				"POST {} HTTP/1.1\r\nHost: {}\r\nContent-Type: \
 		 application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
 				Path,
-
 				HostPort,
-
 				Body.len()
 			)
 			.as_bytes(),
 		)
 		.is_err()
-
 	{
 		FAILED.fetch_add(1, Ordering::Relaxed);
 
@@ -73,7 +68,7 @@ pub(crate) fn Fn(Base:&str, Path:&str, Body:&str) -> bool {
 
 	let mut Buffer = [0u8; 128];
 
-	let mut Received:Vec<u8> = Vec::new();
+	let mut Received: Vec<u8> = Vec::new();
 
 	loop {
 		match Stream.read(&mut Buffer) {
@@ -83,9 +78,7 @@ pub(crate) fn Fn(Base:&str, Path:&str, Body:&str) -> bool {
 				Received.extend_from_slice(&Buffer[..Count]);
 
 				if Received.windows(2).any(|Each| Each == b"\r\n")
-
 					|| Received.contains(&b'\n')
-
 					|| Received.len() >= 64
 				{
 					break;

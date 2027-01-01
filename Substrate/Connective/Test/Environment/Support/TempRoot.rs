@@ -1,7 +1,6 @@
 //! # Connective::Test::Environment::Support::TempRoot
 
-pub fn Fn(Name:&str) -> PathBuf {
-
+pub fn Fn(Name: &str) -> PathBuf {
 	TestSupport::Scratch::Dir::Fn("land-environment-test", Name)
 }
 

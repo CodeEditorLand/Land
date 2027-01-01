@@ -10,7 +10,6 @@
 //! - Delegates to `Kernel::Identity::DigestOf::Fn`.
 
 /// Stable digest of the invocation text, outcome and evidence.
-pub fn Fn(Receipt:&super::Struct) -> Kernel::Identity::Digest::IdentityDigest {
-
+pub fn Fn(Receipt: &super::Struct) -> Kernel::Identity::Digest::IdentityDigest {
 	Kernel::Identity::DigestOf::Fn(&super::Text::Fn(Receipt))
 }

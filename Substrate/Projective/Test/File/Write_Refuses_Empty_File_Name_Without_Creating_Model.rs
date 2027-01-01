@@ -10,7 +10,6 @@
 
 #[test]
 fn Fn() {
-
 	let Scratch = Scratch::New("empty");
 
 	let Failure = Write(Scratch.Path(), "", "text")
@@ -20,7 +19,6 @@ fn Fn() {
 
 	assert!(
 		!Scratch.Path().join("Model").exists(),
-
 		"an empty name must not create the model directory"
 	);
 }

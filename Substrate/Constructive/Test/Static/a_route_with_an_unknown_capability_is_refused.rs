@@ -2,21 +2,20 @@
 
 #[test]
 fn Fn() {
-
 	let Capabilities = Capabilities();
 
 	let Compositions = Compositions();
 
 	let Routes = vec![Route::Type {
-		Command:String::from("bad.route"),
+		Command: String::from("bad.route"),
 
-		Handler:String::from("H"),
+		Handler: String::from("H"),
 
-		Owner:String::from("Sky"),
+		Owner: String::from("Sky"),
 
-		Capability:String::from("Absent"),
+		Capability: String::from("Absent"),
 
-		State:String::from("Routed"),
+		State: String::from("Routed"),
 	}];
 
 	let (Rails, _) =
@@ -26,7 +25,6 @@ fn Fn() {
 	assert!(
 		Emit::Route_Registration_For::Fn(&Rails, &Routes, &Capabilities)
 			.is_err(),
-
 		"a route naming an unknown capability is refused"
 	);
 }

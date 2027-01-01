@@ -57,8 +57,7 @@ Family! {
 
 /// Derive one boundary per service row from the service, channel, proxy and
 /// schema tables; the boundary's service field is the service row's key.
-pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-
+pub fn Derive(Store: &std::path::Path) -> Result<Vec<Type>, String> {
 	let Services = crate::Contract::Service::Read(Store)?;
 
 	let Channels = S!(crate::Contract::Channel::Read(Store) |> Default);
@@ -70,13 +69,13 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	let mut Out = Vec::new();
 
 	for Service in &Services {
-		let Own_Channels:Vec<String> = Channels
+		let Own_Channels: Vec<String> = Channels
 			.iter()
 			.filter(|Each| Each.Service == Service.ID)
 			.map(|Each| Each.ID.clone())
 			.collect();
 
-		let Own_Proxies:Vec<String> = Proxies
+		let Own_Proxies: Vec<String> = Proxies
 			.iter()
 			.filter(|Each| Each.Interface == Service.Symbol)
 			.map(|Each| Each.ID.clone())
@@ -86,7 +85,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 			Rest.chars().next().map(|Each| Each.is_uppercase()).unwrap_or(false)
 		});
 
-		let Own_Schemas:Vec<&crate::Contract::Schema::Type> = Schemas
+		let Own_Schemas: Vec<&crate::Contract::Schema::Type> = Schemas
 			.iter()
 			.filter(|Each| {
 				Each.Name == Service.Symbol
@@ -95,26 +94,25 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 						None => false,
 					}
-
 					|| (!Service.Type.is_empty() && Each.Name == Service.Type)
 			})
 			.collect();
 
 		Out.push(Type {
-			Channels:Own_Channels,
+			Channels: Own_Channels,
 
-			Holes:{
-				let Eliminated:usize =
+			Holes: {
+				let Eliminated: usize =
 					Own_Schemas.iter().map(|Each| Each.Holes.len()).sum();
 
 				Eliminated
 			},
 
-			Proxies:Own_Proxies,
+			Proxies: Own_Proxies,
 
-			Schemas:Own_Schemas.iter().map(|Each| Each.ID.clone()).collect(),
+			Schemas: Own_Schemas.iter().map(|Each| Each.ID.clone()).collect(),
 
-			Service:Service.Key(),
+			Service: Service.Key(),
 		});
 	}
 

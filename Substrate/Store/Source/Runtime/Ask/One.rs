@@ -20,19 +20,16 @@
 /// Returns the absent-store refusal, the store open error, or the row parse
 /// error from `Ask::Row::One`.
 pub fn Fn(
-	Store:&Path,
+	Store: &Path,
 
-	Element:&str,
+	Element: &str,
 
-	Kind:&str,
+	Kind: &str,
 ) -> Result<Option<Published>, String> {
-
 	S!(Guard(
 		Store.is_file(),
-
 		format!(
 			"store absent: `{}` - nothing has published yet",
-
 			Store.display()
 		)
 	));
@@ -49,5 +46,4 @@ use std::path::Path;
 use redb::ReadableDatabase;
 
 use crate::Runtime::Publish::Published::PublishPublished as Published;
-
 use super::Row;

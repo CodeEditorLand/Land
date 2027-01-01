@@ -25,48 +25,39 @@
 /// Process-local scheduler counters and last outcomes.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct CompactMetricsRow {
-
 	/// Total scheduler evaluations recorded.
-	pub Evaluations:u64,
+	pub Evaluations: u64,
 
 	/// Evaluations where compaction made progress.
-	pub Compacted:u64,
+	pub Compacted: u64,
 
 	/// Evaluations where redb made no progress and the file did not shrink.
-	pub No_Progress:u64,
+	pub No_Progress: u64,
 
 	/// Evaluations skipped by thresholds, no-op suppression or absence.
-	pub Skipped:u64,
+	pub Skipped: u64,
 
 	/// Evaluations that failed to open or compact.
-	pub Failed:u64,
+	pub Failed: u64,
 
 	/// Total measured file bytes reclaimed by compaction.
-	pub Reclaimed_Bytes:u64,
+	pub Reclaimed_Bytes: u64,
 
 	/// Last outcome per database path, sorted by path.
-	pub Last:Vec<Outcome::CompactOutcomeRow>,
+	pub Last: Vec<Outcome::CompactOutcomeRow>,
 }
 
 impl CompactMetricsRow {
-
 	/// One tab-free aggregate `key=value` line.
 	pub fn Line(&self) -> String {
 		format!(
 			"evaluations={} compactions={} no_progress={} skipped={} failed={} reclaimed_bytes={} databases={}",
-
 			self.Evaluations,
-
 			self.Compacted,
-
 			self.No_Progress,
-
 			self.Skipped,
-
 			self.Failed,
-
 			self.Reclaimed_Bytes,
-
 			self.Last.len(),
 		)
 	}
@@ -74,34 +65,32 @@ impl CompactMetricsRow {
 
 #[derive(Default)]
 struct State {
+	Evaluations: u64,
 
-	Evaluations:u64,
+	Compacted: u64,
 
-	Compacted:u64,
+	No_Progress: u64,
 
-	No_Progress:u64,
+	Skipped: u64,
 
-	Skipped:u64,
+	Failed: u64,
 
-	Failed:u64,
+	Reclaimed_Bytes: u64,
 
-	Reclaimed_Bytes:u64,
+	Last: Option<Outcome::CompactOutcomeRow>,
 
-	Last:Option<Outcome::CompactOutcomeRow>,
-
-	Last_No_Progress:Option<Usage::CompactUsage>,
+	Last_No_Progress: Option<Usage::CompactUsage>,
 }
 
 fn Registry() -> &'static Mutex<BBTreeMap<String, State>> {
-
-	static Registry:OnceLock<Mutex<BBTreeMap<String, State>>> = OnceLock::new();
+	static Registry: OnceLock<Mutex<BBTreeMap<String, State>>> =
+		OnceLock::new();
 
 	Registry.get_or_init(|| Mutex::new(BBTreeMap::new()))
 }
 
 /// Whether the same measured usage already produced a redb no-progress result.
-pub fn Suppressed(Store:&Path, Usage:&Usage::CompactUsage) -> bool {
-
+pub fn Suppressed(Store: &Path, Usage: &Usage::CompactUsage) -> bool {
 	let Guard =
 		Registry().lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -112,8 +101,7 @@ pub fn Suppressed(Store:&Path, Usage:&Usage::CompactUsage) -> bool {
 
 /// Record one scheduler outcome in the per-path state and the shared cache
 /// metrics.
-pub fn Record(Outcome:&Outcome::CompactOutcomeRow) {
-
+pub fn Record(Outcome: &Outcome::CompactOutcomeRow) {
 	let Kind = if Outcome.Reason == Reason::Failed {
 		Compaction_Verdict::Failed
 	} else if Outcome.Compacted {
@@ -164,16 +152,13 @@ pub fn Record(Outcome:&Outcome::CompactOutcomeRow) {
 
 	Hosted::Cache::Metrics::Shared().Compaction(
 		Kind,
-
 		Outcome.Before.Reclaimable_Bytes,
-
 		Outcome.Reclaimed_Bytes,
 	);
 }
 
 /// Aggregate counters and the last outcome per database path.
 pub fn Snapshot() -> CompactMetricsRow {
-
 	let Guard =
 		Registry().lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -202,8 +187,7 @@ pub fn Snapshot() -> CompactMetricsRow {
 }
 
 /// The last recorded outcome for one database path.
-pub fn Last(Store:&Path) -> Option<Outcome::CompactOutcomeRow> {
-
+pub fn Last(Store: &Path) -> Option<Outcome::CompactOutcomeRow> {
 	let Guard =
 		Registry().lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -218,7 +202,6 @@ use std::{
 };
 
 use bbtree::unsync::BBTreeMap;
-
 use Hosted::Cache::Metrics::Compaction_Verdict;
 
 use super::{Decision::Reason, Outcome, Usage};

@@ -3,22 +3,20 @@
 /// One validated range edit.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PatchEdit {
-
 	/// The first byte of the span.
-	pub Start:usize,
+	pub Start: usize,
 
 	/// The byte after the span.
-	pub End:usize,
+	pub End: usize,
 
 	/// The bytes the span must hold before the edit applies.
-	pub Expected:String,
+	pub Expected: String,
 
 	/// The bytes that replace the span.
-	pub Replacement:String,
+	pub Replacement: String,
 }
 
 impl PatchEdit {
-
 	/// Build one edit from a source slice.
 	///
 	/// # Errors
@@ -26,13 +24,13 @@ impl PatchEdit {
 	/// Returns `Refusal::Range` for a reversed or out-of-range span and
 	/// `Refusal::Boundary` when a span splits a UTF-8 code point.
 	pub fn New(
-		Source:&str,
+		Source: &str,
 
-		Start:usize,
+		Start: usize,
 
-		End:usize,
+		End: usize,
 
-		Replacement:impl Into<String>,
+		Replacement: impl Into<String>,
 	) -> Result<Self, Refusal> {
 		if Start > End || End > Source.len() {
 			return Err(Refusal::Range);
@@ -45,8 +43,8 @@ impl PatchEdit {
 		Ok(Self {
 			Start,
 			End,
-			Expected:Source[Start..End].to_string(),
-			Replacement:Replacement.into(),
+			Expected: Source[Start..End].to_string(),
+			Replacement: Replacement.into(),
 		})
 	}
 }

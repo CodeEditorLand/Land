@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `SupportDefaults`: a provider that uses the trait defaults for `Resolve` and
-//!   `Watch`.
+//! - `SupportDefaults`: a provider that uses the trait defaults for `Resolve`
+//!   and `Watch`.
 
 pub mod ImplProvider;
 

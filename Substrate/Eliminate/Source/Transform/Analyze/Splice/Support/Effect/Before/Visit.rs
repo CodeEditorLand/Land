@@ -1,8 +1,7 @@
 //! # Eliminate::Transform::Analyze::Splice::Support::Effect::Before::Visit: the pre-read effect walk
 
 impl<'ast> Visit<'ast> for EffectBefore {
-
-	fn visit_expr(&mut self, Node:&'ast Expr) {
+	fn visit_expr(&mut self, Node: &'ast Expr) {
 		match self.Found {
 			true => return,
 

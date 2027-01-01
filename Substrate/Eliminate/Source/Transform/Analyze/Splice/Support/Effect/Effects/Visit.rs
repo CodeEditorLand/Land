@@ -1,8 +1,7 @@
 //! # Eliminate::Transform::Analyze::Splice::Support::Effect::Effects::Visit: the effectful walk
 
 impl<'ast> Visit<'ast> for EffectEffects {
-
-	fn visit_expr(&mut self, Node:&'ast Expr) {
+	fn visit_expr(&mut self, Node: &'ast Expr) {
 		match self.Found {
 			true => return,
 
@@ -18,7 +17,7 @@ impl<'ast> Visit<'ast> for EffectEffects {
 
 	/// A statement macro expands to arbitrary code and can move or mutate a
 	/// free variable, so no impure initialiser may cross it.
-	fn visit_stmt_macro(&mut self, _Node:&'ast syn::StmtMacro) {
+	fn visit_stmt_macro(&mut self, _Node: &'ast syn::StmtMacro) {
 		self.Found = true;
 	}
 }

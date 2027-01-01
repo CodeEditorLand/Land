@@ -29,18 +29,16 @@ use ::Reactor::Job::{
 	RecordCause,
 	RecordKind,
 };
-
 use tokio::sync::oneshot;
 
 use super::Job_Support::{eventually, next, runtime, start};
 
 #[test]
 fn Invalidate_Supersedes_Live_Flights_And_Late_Completions_Are_Stale() {
-
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options {
-				max_in_flight:2,
+				max_in_flight: 2,
 				..Options::default()
 			});
 
@@ -53,7 +51,7 @@ fn Invalidate_Supersedes_Live_Flights_And_Late_Completions_Are_Stale() {
 
 			tokio::spawn(async move {
 				handle
-					.submit("alpha", move |_token:CancelToken| {
+					.submit("alpha", move |_token: CancelToken| {
 						async move {
 							let _ = started_tx.send(());
 
@@ -87,8 +85,7 @@ fn Invalidate_Supersedes_Live_Flights_And_Late_Completions_Are_Stale() {
 
 		assert_eq!(
 			next(&mut events).await,
-
-			Event::Invalidated { generation:1, superseded:1 }
+			Event::Invalidated { generation: 1, superseded: 1 }
 		);
 
 		// The superseded operation settles as cancelled in the runtime and its
@@ -97,7 +94,7 @@ fn Invalidate_Supersedes_Live_Flights_And_Late_Completions_Are_Stale() {
 
 		eventually(|| release_tx.is_closed()).await;
 
-		assert_eq!(next(&mut events).await, Event::Stale { op:old_op });
+		assert_eq!(next(&mut events).await, Event::Stale { op: old_op });
 
 		let view = handle.snapshot();
 
@@ -117,7 +114,6 @@ fn Invalidate_Supersedes_Live_Flights_And_Late_Completions_Are_Stale() {
 
 		assert_eq!(
 			view.ledger.iter().map(|row| row.kind).collect::<Vec<_>>(),
-
 			vec![RecordKind::Invalidated, RecordKind::Stale]
 		);
 
@@ -141,11 +137,10 @@ fn Invalidate_Supersedes_Live_Flights_And_Late_Completions_Are_Stale() {
 		// runs normally.
 		assert_eq!(
 			handle
-				.submit("alpha", |_token:CancelToken| {
+				.submit("alpha", |_token: CancelToken| {
 					async { Ok::<u32, String>(5) }
 				})
 				.await,
-
 			Ok(5)
 		);
 
@@ -165,13 +160,12 @@ fn Invalidate_Supersedes_Live_Flights_And_Late_Completions_Are_Stale() {
 
 		assert_eq!(
 			next(&mut events).await,
-
 			Event::Settled {
-				key:"alpha",
-				op:new_op,
-				kind:RecordKind::Completed,
-				cause:RecordCause::Completed,
-				error:None,
+				key: "alpha",
+				op: new_op,
+				kind: RecordKind::Completed,
+				cause: RecordCause::Completed,
+				error: None,
 			}
 		);
 
@@ -196,7 +190,6 @@ fn Invalidate_Supersedes_Live_Flights_And_Late_Completions_Are_Stale() {
 
 #[test]
 fn Invalidate_With_No_Live_Flights_Still_Bumps_The_Generation() {
-
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options::default());
@@ -205,8 +198,7 @@ fn Invalidate_With_No_Live_Flights_Still_Bumps_The_Generation() {
 
 		assert_eq!(
 			next(&mut events).await,
-
-			Event::Invalidated { generation:1, superseded:0 }
+			Event::Invalidated { generation: 1, superseded: 0 }
 		);
 
 		let view = handle.snapshot();
@@ -223,8 +215,7 @@ fn Invalidate_With_No_Live_Flights_Still_Bumps_The_Generation() {
 
 		assert_eq!(
 			next(&mut events).await,
-
-			Event::Invalidated { generation:2, superseded:0 }
+			Event::Invalidated { generation: 2, superseded: 0 }
 		);
 
 		assert_eq!(handle.snapshot().generation, 2);
@@ -240,11 +231,10 @@ fn Invalidate_With_No_Live_Flights_Still_Bumps_The_Generation() {
 
 #[test]
 fn Stale_Operation_Key_Cannot_Cancel_A_Newer_Generation_Flight() {
-
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options {
-				max_in_flight:1,
+				max_in_flight: 1,
 				..Options::default()
 			});
 
@@ -255,7 +245,7 @@ fn Stale_Operation_Key_Cannot_Cancel_A_Newer_Generation_Flight() {
 
 			tokio::spawn(async move {
 				handle
-					.submit("alpha", move |_token:CancelToken| {
+					.submit("alpha", move |_token: CancelToken| {
 						async move {
 							let _ = first_started_tx.send(());
 
@@ -283,19 +273,21 @@ fn Stale_Operation_Key_Cannot_Cancel_A_Newer_Generation_Flight() {
 
 		assert_eq!(
 			next(&mut events).await,
-
-			Event::Invalidated { generation:1, superseded:1 }
+			Event::Invalidated { generation: 1, superseded: 1 }
 		);
 
 		eventually(|| handle.snapshot().counters.stale.Value() == 1).await;
 
-		assert_eq!(next(&mut events).await, Event::Stale { op:old_op });
+		assert_eq!(next(&mut events).await, Event::Stale { op: old_op });
 
 		// Wait until the superseded operation released its permit.
 		eventually(|| handle.snapshot().in_flight == 0).await;
 
 		eventually(|| {
-			handle.snapshot().runtime.is_some_and(|runtime| runtime.active.Value() == 0)
+			handle
+				.snapshot()
+				.runtime
+				.is_some_and(|runtime| runtime.active.Value() == 0)
 		})
 		.await;
 
@@ -308,7 +300,7 @@ fn Stale_Operation_Key_Cannot_Cancel_A_Newer_Generation_Flight() {
 
 			tokio::spawn(async move {
 				handle
-					.submit("alpha", move |_token:CancelToken| {
+					.submit("alpha", move |_token: CancelToken| {
 						async move {
 							let _ = second_started_tx.send(());
 
@@ -351,13 +343,12 @@ fn Stale_Operation_Key_Cannot_Cancel_A_Newer_Generation_Flight() {
 
 		assert_eq!(
 			next(&mut events).await,
-
 			Event::Settled {
-				key:"alpha",
-				op:new_op,
-				kind:RecordKind::Cancelled,
-				cause:RecordCause::Cancelled,
-				error:None,
+				key: "alpha",
+				op: new_op,
+				kind: RecordKind::Cancelled,
+				cause: RecordCause::Cancelled,
+				error: None,
 			}
 		);
 

@@ -13,7 +13,7 @@
 //!   `Maintain.Codegen.Surface`.
 
 /// One typed surface row.
-pub const Const:TableDefinition<'static, &'static str, &'static [u8]> =
+pub const Const: TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("DerivedSurface");
 
 use redb::TableDefinition;

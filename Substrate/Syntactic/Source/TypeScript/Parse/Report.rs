@@ -1,22 +1,19 @@
 //! # Syntactic::TypeScript::Parse::Report: structured parse diagnostics
 
 /// One parse report as structured diagnostics.
-pub fn Fn(Return:&ParserReturn<'_>) -> Vec<Diagnostic> {
-
+pub fn Fn(Return: &ParserReturn<'_>) -> Vec<Diagnostic> {
 	Diagnostics(&Return.diagnostics)
 }
 
 /// Project a diagnostics collection returned by an OXC expression parse.
 pub fn Diagnostics(
-	Diagnostics:&oxc_diagnostics::Diagnostics,
+	Diagnostics: &oxc_diagnostics::Diagnostics,
 ) -> Vec<Diagnostic> {
-
 	Diagnostics.iter().map(One).collect()
 }
 
 /// Project one OXC diagnostic, keeping its first label as a byte span.
-pub fn One(Each:&oxc_diagnostics::OxcDiagnostic) -> Diagnostic {
-
+pub fn One(Each: &oxc_diagnostics::OxcDiagnostic) -> Diagnostic {
 	let (Start, End) = Each
 		.labels
 		.first()
@@ -31,19 +28,18 @@ pub fn One(Each:&oxc_diagnostics::OxcDiagnostic) -> Diagnostic {
 
 	Diagnostic::From_Body(
 		format!("TypeScriptParseDiagnostic:{Start}:{End}:{Severity}"),
-
 		crate::TypeScript::Parse::Diagnostic::Body {
-			Message:Each.message.to_string(),
+			Message: Each.message.to_string(),
 
 			Severity,
 
-			Code:Each.code.is_some().then(|| Each.code.to_string()),
+			Code: Each.code.is_some().then(|| Each.code.to_string()),
 
 			Start,
 
 			End,
 
-			Help:Each.help.as_ref().map(|Each| Each.to_string()),
+			Help: Each.help.as_ref().map(|Each| Each.to_string()),
 		},
 	)
 }

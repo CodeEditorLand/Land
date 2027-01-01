@@ -2,11 +2,10 @@
 
 /// Expand one call or pipe against one table.
 pub fn Fn(
-	Table:&super::PipelineTable,
+	Table: &super::PipelineTable,
 
-	Input:&[Piece::LexemePiece],
+	Input: &[Piece::LexemePiece],
 ) -> Result<Vec<Piece::LexemePiece>, String> {
-
 	Expand::Fn::Fn(Table, Input)
 }
 

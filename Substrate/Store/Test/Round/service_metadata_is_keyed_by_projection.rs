@@ -6,52 +6,46 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("metadata");
 
 	let Row = LibraryStore::Contract::Service::Type {
-		Dependents:572,
+		Dependents: 572,
 
-		Derivation:String::from("oxc:createDecorator"),
+		Derivation: String::from("oxc:createDecorator"),
 
-		ID:String::from("fileService"),
+		ID: String::from("fileService"),
 
-		Line:Some(26),
+		Line: Some(26),
 
-		Module:String::from("vs/platform/files/common/files.ts"),
+		Module: String::from("vs/platform/files/common/files.ts"),
 
-		Resolution:LibraryStore::Contract::Service::Resolution {
-			Evidence:String::from("createDecorator('fileService')"),
+		Resolution: LibraryStore::Contract::Service::Resolution {
+			Evidence: String::from("createDecorator('fileService')"),
 
-			Key:String::from("ID"),
+			Key: String::from("ID"),
 
-			Mechanism:String::from("createDecorator"),
+			Mechanism: String::from("createDecorator"),
 
-			Module:String::from(
+			Module: String::from(
 				"vs/platform/instantiation/common/instantiation.ts",
 			),
 		},
 
-		Side:String::from("both"),
+		Side: String::from("both"),
 
-		SourceSHA256:Some(String::from("abc")),
+		SourceSHA256: Some(String::from("abc")),
 
-		Symbol:String::from("IFileService"),
+		Symbol: String::from("IFileService"),
 
-		Type:String::new(),
+		Type: String::new(),
 	};
 
 	LibraryStore::Contract::Service::Write_With::Fn(
 		&Fixture.Store(),
-
 		&[Row.clone()],
-
 		1,
-
 		0,
-
 		"test",
-
 		"services",
 	)
 	.expect("writes services");
@@ -82,15 +76,10 @@ fn Fn() {
 	// projection.
 	LibraryStore::Contract::Service::Write_With::Fn(
 		&Fixture.Store(),
-
 		&[Row],
-
 		1,
-
 		0,
-
 		"test",
-
 		"services",
 	)
 	.expect("rewrites services");
@@ -112,7 +101,6 @@ fn Fn() {
 		.expect("reads")
 		.expect("other projection's metadata survives")
 		.value(),
-
 		br#"{"Schema":"Other/0"}"#
 	);
 
@@ -120,7 +108,6 @@ fn Fn() {
 		At.get(Tabular::Storage::Table::Metadata_For::Fn("services").as_str())
 			.expect("reads")
 			.is_some(),
-
 		"the service projection's metadata is keyed by its projection"
 	);
 }

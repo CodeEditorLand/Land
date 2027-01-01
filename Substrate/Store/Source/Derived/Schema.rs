@@ -2,8 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `All::Fn` MUST declare one schema for every `Kind::DerivedKindEnum`: the kind, its
-//!   schema version and the closed set of columns producers may write.
+//! - `All::Fn` MUST declare one schema for every `Kind::DerivedKindEnum`: the
+//!   kind, its schema version and the closed set of columns producers may
+//!   write.
 //! - `For::Fn` MUST return the declaration of one kind; `Validate::Fn` MUST
 //!   refuse an undeclared column or a column value shape outside the declared
 //!   shapes.

@@ -9,10 +9,9 @@
 //!
 //! - Panics on an I/O failure; the caller removes the root.
 
-/// Write `<Text>` to `<Root>/<Relative>`, creating parents as needed, and return
-/// the path.
-pub fn Fn(Root:&Path, Relative:&str, Text:&str) -> PathBuf {
-
+/// Write `<Text>` to `<Root>/<Relative>`, creating parents as needed, and
+/// return the path.
+pub fn Fn(Root: &Path, Relative: &str, Text: &str) -> PathBuf {
 	let At = Root.join(Relative);
 
 	if let Some(Parent) = At.parent() {

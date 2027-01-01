@@ -11,9 +11,8 @@
 //! - Runs only under the Land root (`Parented`).
 
 /// Every Land env key read by the source is declared.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	// Every key the source reads in a Land-owned namespace (`Tier*`,
 	// `Product*`, `Network*`) must be declared in a `.env.Land*` file.
@@ -21,11 +20,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		for Key in crate::Runtime::Env::Undeclared::Fn(Store, Root) {
 			Out.push(One(
 				"Every_Read_Key_Is_Declared",
-
 				&Key,
-
 				"Error",
-
 				&format!(
 					"env key `{Key}` is read by the source but not declared \
 					 in a .env.Land* file"
@@ -39,4 +35,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::{Diagnostic::CheckDiagnostic as Diagnostic, One::Fn as One};
+use super::super::super::{
+	Diagnostic::CheckDiagnostic as Diagnostic,
+	One::Fn as One,
+};

@@ -1,6 +1,6 @@
 //! # Constructive::Test::Registry::Support::Toggle
 
-pub static Const:std::sync::atomic::AtomicUsize =
+pub static Const: std::sync::atomic::AtomicUsize =
 	std::sync::atomic::AtomicUsize::new(0);
 
 use Constructive::Registry::Fixpoint::{

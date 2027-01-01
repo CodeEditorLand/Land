@@ -6,8 +6,7 @@
 //!   directory, removed first when it exists and recreated empty.
 
 /// A fresh scratch root keyed by process id.
-pub fn Fn(Name:&str) -> PathBuf {
-
+pub fn Fn(Name: &str) -> PathBuf {
 	TestSupport::Scratch::Dir::Fn("FactoryExpand", Name)
 }
 

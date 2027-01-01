@@ -17,33 +17,37 @@
 
 /// A typed in-memory view: kind -> key -> row.
 pub struct DerivedViewType {
-
-	Rows:BBTreeMap<Kind::DerivedKindEnum, BBTreeMap<String, Row::DerivedRowType>>,
+	Rows: BBTreeMap<
+		Kind::DerivedKindEnum,
+		BBTreeMap<String, Row::DerivedRowType>,
+	>,
 }
 
 /// Read every derived kind into one BBTreeMap-backed view.
-pub fn Fn(Store:&Path) -> Result<DerivedViewType, String> {
-
+pub fn Fn(Store: &Path) -> Result<DerivedViewType, String> {
 	Ok(From_Rows(&super::Read::All::Fn(Store)?))
 }
 
 /// Build a view from typed rows, without touching redb.
-pub fn From_Rows(Rows:&[Row::DerivedRowType]) -> DerivedViewType {
-
-	let mut Index:BBTreeMap<Kind::DerivedKindEnum, BBTreeMap<String, Row::DerivedRowType>> =
-		BBTreeMap::new();
+pub fn From_Rows(Rows: &[Row::DerivedRowType]) -> DerivedViewType {
+	let mut Index: BBTreeMap<
+		Kind::DerivedKindEnum,
+		BBTreeMap<String, Row::DerivedRowType>,
+	> = BBTreeMap::new();
 
 	for Row in Rows {
 		Index.entry(Row.Kind).or_default().insert(Row.Key.clone(), Row.clone());
 	}
 
-	DerivedViewType { Rows:Index }
+	DerivedViewType { Rows: Index }
 }
 
 impl DerivedViewType {
-
 	/// Every row of one kind, sorted by key.
-	pub fn Rows(&self, Kind:Kind::DerivedKindEnum) -> Vec<&Row::DerivedRowType> {
+	pub fn Rows(
+		&self,
+		Kind: Kind::DerivedKindEnum,
+	) -> Vec<&Row::DerivedRowType> {
 		self.Rows
 			.get(&Kind)
 			.map(|Each| Each.values().collect())
@@ -51,12 +55,16 @@ impl DerivedViewType {
 	}
 
 	/// One row by kind and key.
-	pub fn Get(&self, Kind:Kind::DerivedKindEnum, Key:&str) -> Option<&Row::DerivedRowType> {
+	pub fn Get(
+		&self,
+		Kind: Kind::DerivedKindEnum,
+		Key: &str,
+	) -> Option<&Row::DerivedRowType> {
 		self.Rows.get(&Kind).and_then(|Each| Each.get(Key))
 	}
 
 	/// How many rows one kind holds.
-	pub fn Len(&self, Kind:Kind::DerivedKindEnum) -> usize {
+	pub fn Len(&self, Kind: Kind::DerivedKindEnum) -> usize {
 		self.Rows.get(&Kind).map(|Each| Each.len()).unwrap_or(0)
 	}
 
@@ -72,11 +80,12 @@ impl DerivedViewType {
 	pub fn Index(
 		&self,
 
-		Kind:Kind::DerivedKindEnum,
+		Kind: Kind::DerivedKindEnum,
 
-		Column:&str,
+		Column: &str,
 	) -> BBTreeMap<String, Vec<&Row::DerivedRowType>> {
-		let mut Out:BBTreeMap<String, Vec<&Row::DerivedRowType>> = BBTreeMap::new();
+		let mut Out: BBTreeMap<String, Vec<&Row::DerivedRowType>> =
+			BBTreeMap::new();
 
 		for Row in self.Rows(Kind) {
 			for Each in &Row.Values {

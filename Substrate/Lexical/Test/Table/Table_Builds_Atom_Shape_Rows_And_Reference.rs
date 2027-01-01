@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Table = Compile_Source(
 		r#"
 		atom Key(Key) = quote { #Input.get(#Key) };
@@ -21,7 +20,10 @@ fn Fn() {
 
 	assert_eq!(Table.Body.Atom[0].Parameter, vec![String::from("Key")]);
 
-	assert_eq!(Render::Text::Fn(&Table.Body.Atom[0].Template), "#Input.get(#Key)");
+	assert_eq!(
+		Render::Text::Fn(&Table.Body.Atom[0].Template),
+		"#Input.get(#Key)"
+	);
 
 	assert_eq!(Table.Body.Shape.len(), 2);
 
@@ -39,7 +41,10 @@ fn Fn() {
 
 	assert_eq!(Table.Body.Shape[1].Composition, "X |> Key(\"k\")");
 
-	assert_eq!(Render::Text::Fn(&Table.Body.Shape[1].Template), "(#X).get(\"k\")");
+	assert_eq!(
+		Render::Text::Fn(&Table.Body.Shape[1].Template),
+		"(#X).get(\"k\")"
+	);
 
 	let Reference = Lexical::Pipeline::Table::Reference::Fn(&Table);
 
@@ -61,11 +66,13 @@ fn Fn() {
 
 	assert_eq!(Neutral.Body.Shape.len(), 2);
 
-	assert_eq!(Render::Text::Fn(&Neutral.Body.Shape[1].Template), "(#X).get(\"k\")");
+	assert_eq!(
+		Render::Text::Fn(&Neutral.Body.Shape[1].Template),
+		"(#X).get(\"k\")"
+	);
 }
 
 use proc_macro2::TokenStream;
-
 use Lexical::{
 	Lexeme::Render,
 	Pipeline::{Compile, Expand, Table},

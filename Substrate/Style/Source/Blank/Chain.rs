@@ -10,4 +10,4 @@
 //! - Leading whitespace only.
 
 /// Whether `Line` begins with a chain call.
-pub fn Fn(Line:&str) -> bool { Line.trim_start().starts_with('.') }
+pub fn Fn(Line: &str) -> bool { Line.trim_start().starts_with('.') }

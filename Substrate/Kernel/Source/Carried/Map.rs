@@ -10,14 +10,13 @@
 //! - Use for a projection that does not change identity.
 
 impl<Identity, Item> KernelCarried<Identity, Item> {
-
 	/// Transform the carried item while keeping the identity unchanged.
 	pub fn Map<Out>(
 		self,
 
-		Fn:impl FnOnce(Item) -> Out,
+		Fn: impl FnOnce(Item) -> Out,
 	) -> KernelCarried<Identity, Out> {
-		KernelCarried { Identity:self.Identity, Item:Fn(self.Item) }
+		KernelCarried { Identity: self.Identity, Item: Fn(self.Item) }
 	}
 }
 

@@ -23,53 +23,51 @@
 /// The predictable outcome of one best-effort operation.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Outcome<T> {
-
 	/// The work completed and produced its value.
-	Delivered { value:T },
+	Delivered { value: T },
 
 	/// The work was accepted and parked for asynchronous delivery.
-	Queued { value:T },
+	Queued { value: T },
 
 	/// The work was accepted through a documented fallback instead of the
 	/// primary route; `fallback` names that route.
-	Degraded { value:T, fallback:String },
+	Degraded { value: T, fallback: String },
 
 	/// The work was intentionally not attempted.
-	Skipped { reason:String },
+	Skipped { reason: String },
 
 	/// The work was evicted or refused by a bounded capacity.
-	Dropped { reason:String },
+	Dropped { reason: String },
 
 	/// The work failed after `attempts` attempts.
-	Failed { error:String, attempts:u32 },
+	Failed { error: String, attempts: u32 },
 }
 
 impl<T> Outcome<T> {
-
 	/// Build a `Delivered` outcome.
-	pub fn delivered(value:T) -> Self { Self::Delivered { value } }
+	pub fn delivered(value: T) -> Self { Self::Delivered { value } }
 
 	/// Build a `Queued` outcome.
-	pub fn queued(value:T) -> Self { Self::Queued { value } }
+	pub fn queued(value: T) -> Self { Self::Queued { value } }
 
 	/// Build a `Degraded` outcome with the fallback detail.
-	pub fn degraded(value:T, fallback:impl Into<String>) -> Self {
-		Self::Degraded { value, fallback:fallback.into() }
+	pub fn degraded(value: T, fallback: impl Into<String>) -> Self {
+		Self::Degraded { value, fallback: fallback.into() }
 	}
 
 	/// Build a `Skipped` outcome with the reason.
-	pub fn skipped(reason:impl Into<String>) -> Self {
-		Self::Skipped { reason:reason.into() }
+	pub fn skipped(reason: impl Into<String>) -> Self {
+		Self::Skipped { reason: reason.into() }
 	}
 
 	/// Build a `Dropped` outcome with the bounded-overflow reason.
-	pub fn dropped(reason:impl Into<String>) -> Self {
-		Self::Dropped { reason:reason.into() }
+	pub fn dropped(reason: impl Into<String>) -> Self {
+		Self::Dropped { reason: reason.into() }
 	}
 
 	/// Build a `Failed` outcome with the error detail and attempts spent.
-	pub fn failed(error:impl Into<String>, attempts:u32) -> Self {
-		Self::Failed { error:error.into(), attempts }
+	pub fn failed(error: impl Into<String>, attempts: u32) -> Self {
+		Self::Failed { error: error.into(), attempts }
 	}
 
 	/// The category of this outcome for counters and labels.
@@ -94,7 +92,6 @@ impl<T> Outcome<T> {
 	pub fn is_ok(&self) -> bool {
 		matches!(
 			self,
-
 			Self::Delivered { .. }
 				| Self::Queued { .. }
 				| Self::Degraded { .. }
@@ -114,9 +111,7 @@ impl<T> Outcome<T> {
 	pub fn value(&self) -> Option<&T> {
 		match self {
 			Self::Delivered { value }
-
 			| Self::Queued { value }
-
 			| Self::Degraded { value, .. } => Some(value),
 
 			_ => None,
@@ -127,9 +122,7 @@ impl<T> Outcome<T> {
 	pub fn into_value(self) -> Option<T> {
 		match self {
 			Self::Delivered { value }
-
 			| Self::Queued { value }
-
 			| Self::Degraded { value, .. } => Some(value),
 
 			_ => None,

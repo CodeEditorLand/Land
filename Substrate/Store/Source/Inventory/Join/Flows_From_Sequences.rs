@@ -4,37 +4,36 @@
 /// cover are the sequence's, its element the sequence's plane (the
 /// `S2Sequence/` prefix stripped).
 pub fn Fn(
-	Sequences:&[S2::Family::Sequence::Type],
+	Sequences: &[S2::Family::Sequence::Type],
 ) -> Vec<S2::Family::Flow::Type> {
-
-	let mut Out:Vec<S2::Family::Flow::Type> = Vec::new();
+	let mut Out: Vec<S2::Family::Flow::Type> = Vec::new();
 
 	for Each in Sequences {
 		let Plane =
 			Each.ID.strip_prefix("S2Sequence/").unwrap_or(&Each.ID).to_string();
 
 		let mut Flow = S2::Family::Flow::Type {
-			Checks:Vec::new(),
+			Checks: Vec::new(),
 
-			Digest:String::new(),
+			Digest: String::new(),
 
-			Element:String::from("Rest"),
+			Element: String::from("Rest"),
 
-			ID:format!("S2Flow/{Plane}"),
+			ID: format!("S2Flow/{Plane}"),
 
-			Inputs:Vec::new(),
+			Inputs: Vec::new(),
 
-			Outputs:Vec::new(),
+			Outputs: Vec::new(),
 
-			Parent:String::new(),
+			Parent: String::new(),
 
-			Path:Each.Path.clone(),
+			Path: Each.Path.clone(),
 
-			Reducer:String::from("FlowProjection::Project"),
+			Reducer: String::from("FlowProjection::Project"),
 
-			Region:Each.Region.clone(),
+			Region: Each.Region.clone(),
 
-			Steps:vec![Each.ID.clone()],
+			Steps: vec![Each.ID.clone()],
 		};
 
 		Flow.Digest = S2::Family::Flow::Digest_For::Fn(&Flow);

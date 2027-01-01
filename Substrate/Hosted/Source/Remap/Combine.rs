@@ -12,10 +12,9 @@
 
 /// A binary value combination.
 pub trait Combine {
-
 	/// The value type being combined.
 	type Value;
 
 	/// Combines two values.
-	fn Combine(&self, Left:Self::Value, Right:Self::Value) -> Self::Value;
+	fn Combine(&self, Left: Self::Value, Right: Self::Value) -> Self::Value;
 }

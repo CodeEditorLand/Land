@@ -1,15 +1,19 @@
 //! # Lexical::Pipeline::Table::From_Block: From_Block
 
 /// Compile one parsed block into a table.
-pub fn Fn(Block:Block) -> Result<Table, String> {
+pub fn Fn(Block: Block) -> Result<Table, String> {
+	let Atom_List: Vec<Declaration> = Block
+		.Body
+		.Entry
+		.iter()
+		.filter(|Each| Each.Body.Is_Atom)
+		.cloned()
+		.collect();
 
-	let Atom_List:Vec<Declaration> =
-		Block.Body.Entry.iter().filter(|Each| Each.Body.Is_Atom).cloned().collect();
-
-	let Shape_List:Vec<&Declaration> =
+	let Shape_List: Vec<&Declaration> =
 		Block.Body.Entry.iter().filter(|Each| !Each.Body.Is_Atom).collect();
 
-	let mut Atom_Seen:Vec<(&str, usize)> = Vec::new();
+	let mut Atom_Seen: Vec<(&str, usize)> = Vec::new();
 
 	for Each in &Atom_List {
 		let Key = (Each.Body.Name.as_str(), Each.Body.Parameter.len());
@@ -17,9 +21,7 @@ pub fn Fn(Block:Block) -> Result<Table, String> {
 		if Atom_Seen.contains(&Key) {
 			return Err(format!(
 				"atom `{}` with {} parameters is declared more than once",
-
 				Each.Body.Name,
-
 				Each.Body.Parameter.len()
 			));
 		}
@@ -27,13 +29,12 @@ pub fn Fn(Block:Block) -> Result<Table, String> {
 		Atom_Seen.push(Key);
 	}
 
-	let mut Shape_Seen:Vec<&str> = Vec::new();
+	let mut Shape_Seen: Vec<&str> = Vec::new();
 
 	for Each in &Shape_List {
 		if Shape_Seen.contains(&Each.Body.Name.as_str()) {
 			return Err(format!(
 				"shape `{}` is declared more than once",
-
 				Each.Body.Name
 			));
 		}
@@ -51,17 +52,16 @@ pub fn Fn(Block:Block) -> Result<Table, String> {
 		let Body::Template(Template) = &Each.Body.Body else {
 			return Err(format!(
 				"atom `{}` must be a `quote {{ ... }}` template",
-
 				Each.Body.Name
 			));
 		};
 
 		Atom.push(Atom {
-			Name:Each.Body.Name.clone(),
+			Name: Each.Body.Name.clone(),
 
-			Parameter:Each.Body.Parameter.clone(),
+			Parameter: Each.Body.Parameter.clone(),
 
-			Template:Template.clone(),
+			Template: Template.clone(),
 		});
 	}
 
@@ -73,13 +73,13 @@ pub fn Fn(Block:Block) -> Result<Table, String> {
 		let Template = Folder.Fold(Each)?;
 
 		Shape.push(Shape {
-			Composition:Composition::Fn(&Each.Body.Body),
+			Composition: Composition::Fn(&Each.Body.Body),
 
-			ID:(Index + 1) as u16,
+			ID: (Index + 1) as u16,
 
-			Name:Each.Body.Name.clone(),
+			Name: Each.Body.Name.clone(),
 
-			Parameter:Each.Body.Parameter.clone(),
+			Parameter: Each.Body.Parameter.clone(),
 
 			Template,
 		});
@@ -100,7 +100,7 @@ use crate::{
 	Pipeline::Table::{
 		Atom::TableAtom as Atom,
 		Check_Declaration::Fn as Check_Declaration,
-		Shape::TableShapeRow as Shape,
 		PipelineTable as Table,
+		Shape::TableShapeRow as Shape,
 	},
 };

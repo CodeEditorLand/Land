@@ -12,13 +12,12 @@
 
 /// Collect every file under `Root` (Rust and assets).
 pub(super) fn Fn(
-	Root:&Path,
+	Root: &Path,
 
-	Directory:&Path,
+	Directory: &Path,
 
-	Files:&mut Vec<PathBuf>,
+	Files: &mut Vec<PathBuf>,
 ) -> Result<(), String> {
-
 	let Entries = fs::read_dir(Directory)
 		.map_err(|Why| format!("{}: {Why}", Directory.display()))?;
 
@@ -41,7 +40,6 @@ pub(super) fn Fn(
 		if File_Type.is_dir() {
 			if matches!(
 				Name.as_str(),
-
 				"Dependency"
 					| "Target"
 					| "target"

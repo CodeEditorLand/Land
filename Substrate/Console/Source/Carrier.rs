@@ -42,7 +42,6 @@ pub mod TelemetrySpanBody {
 pub fn Validate_Telemetry_Span(
 	Body: &TelemetrySpanBody::CarrierTelemetrySpanBody,
 ) -> Result<(), String> {
-
 	if Body.Name.trim().is_empty() {
 		return Err(String::from("telemetry-span: name must not be empty"));
 	}
@@ -52,11 +51,8 @@ pub fn Validate_Telemetry_Span(
 
 ::Carrier::Define_Container_Kind!(
 	TelemetrySpanKind,
-
 	"TelemetrySpan",
-
 	TelemetrySpanBody::CarrierTelemetrySpanBody,
-
 	Validate_Telemetry_Span
 );
 
@@ -86,7 +82,6 @@ pub mod TelemetryEventBody {
 pub fn Validate_Telemetry_Event(
 	Body: &TelemetryEventBody::CarrierTelemetryEventBody,
 ) -> Result<(), String> {
-
 	if Body.Name.trim().is_empty() {
 		return Err(String::from("telemetry-event: name must not be empty"));
 	}
@@ -96,11 +91,8 @@ pub fn Validate_Telemetry_Event(
 
 ::Carrier::Define_Container_Kind!(
 	TelemetryEventKind,
-
 	"TelemetryEvent",
-
 	TelemetryEventBody::CarrierTelemetryEventBody,
-
 	Validate_Telemetry_Event
 );
 
@@ -136,7 +128,6 @@ pub mod TelemetryMetricBody {
 pub fn Validate_Telemetry_Metric(
 	Body: &TelemetryMetricBody::CarrierTelemetryMetricBody,
 ) -> Result<(), String> {
-
 	if Body.Name.trim().is_empty() {
 		return Err(String::from("telemetry-metric: name must not be empty"));
 	}
@@ -146,11 +137,8 @@ pub fn Validate_Telemetry_Metric(
 
 ::Carrier::Define_Container_Kind!(
 	TelemetryMetricKind,
-
 	"TelemetryMetric",
-
 	TelemetryMetricBody::CarrierTelemetryMetricBody,
-
 	Validate_Telemetry_Metric
 );
 
@@ -161,7 +149,6 @@ pub type TelemetryMetricRow = ::Carrier::Container<TelemetryMetricKind>;
 pub fn Metric_Measure(
 	Metric: &TelemetryMetricRow,
 ) -> ::Carrier::ContainerMeasure {
-
 	let mut Measure = ::Carrier::ContainerMeasure::New();
 
 	Measure.Count = Metric.Body.Count;

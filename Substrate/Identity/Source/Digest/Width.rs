@@ -10,4 +10,4 @@
 //! - Private to `Digest`; used by `Parse` alone.
 
 /// The number of lowercase hexadecimal characters a SHA-256 digest has.
-pub(super) const Const:usize = 64;
+pub(super) const Const: usize = 64;

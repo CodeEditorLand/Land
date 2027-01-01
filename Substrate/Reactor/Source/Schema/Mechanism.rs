@@ -14,10 +14,20 @@
 //!   which implementation serves it.
 
 // How a descriptor's surface is declared or carried.
-Carrier::Define_Closed_Enum!(Mechanism, VSCodeAPI, ChannelCall, ChannelEvent, ExtHostRPC, Command, Contribution, EffectClaim, Descriptor, Unknown);
+Carrier::Define_Closed_Enum!(
+	Mechanism,
+	VSCodeAPI,
+	ChannelCall,
+	ChannelEvent,
+	ExtHostRPC,
+	Command,
+	Contribution,
+	EffectClaim,
+	Descriptor,
+	Unknown
+);
 
 impl Mechanism {
-
 	/// Stable label for reports and diagnostics.
 	pub const fn as_str(self) -> &'static str {
 		match self {
@@ -42,7 +52,7 @@ impl Mechanism {
 	}
 
 	/// Map a report label or Rest fact label to a mechanism.
-	pub fn From_Label(Label:&str) -> Self {
+	pub fn From_Label(Label: &str) -> Self {
 		match Label {
 			"VSCodeAPI" | "vscode-api" => Self::VSCodeAPI,
 

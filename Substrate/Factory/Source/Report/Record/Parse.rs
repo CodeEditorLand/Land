@@ -10,9 +10,8 @@
 //! - Requires exactly eight fields and a valid word and identity.
 
 /// Parse one record from its tab-separated line.
-pub fn Fn(Text:&str) -> Option<super::Struct> {
-
-	let Parts:Vec<&str> = Text.split('\t').collect();
+pub fn Fn(Text: &str) -> Option<super::Struct> {
+	let Parts: Vec<&str> = Text.split('\t').collect();
 
 	if Parts.len() != 8 {
 		return None;

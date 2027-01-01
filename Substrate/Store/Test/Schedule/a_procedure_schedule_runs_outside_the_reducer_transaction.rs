@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("procedure");
 
 	let mut Proc = Row("Proc", "2026-12-18T02:00:00Z", "Once");
@@ -20,7 +19,6 @@ fn Fn() {
 		Schedule::Run_Due::Fn(&At, "2026-12-18T02:00:00Z")
 			.expect("run due")
 			.len(),
-
 		1
 	);
 

@@ -9,6 +9,5 @@
 //! - Borrows the root path.
 
 impl super::FileScratch {
-
 	pub(crate) fn Path(&self) -> &std::path::Path { &self.Root }
 }

@@ -9,4 +9,4 @@
 //! - No trailing whitespace is trimmed and no line is wrapped.
 
 /// Joins lines with one newline.
-pub fn Fn(Lines:&[String]) -> String { Lines.join("\n") }
+pub fn Fn(Lines: &[String]) -> String { Lines.join("\n") }

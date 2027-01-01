@@ -10,7 +10,6 @@
 //! - Borrows the ring; does not change `len` or `dropped_bytes`.
 
 impl super::ByteRing {
-
 	/// Borrow the oldest retained byte without removing it.
 	pub fn peek_front(&self) -> Option<&u8> { self.bytes.front() }
 }

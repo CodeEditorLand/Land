@@ -122,7 +122,7 @@ Communication between components:
   `http://127.0.0.1:4318`), `Emit`, `Capture`, `Trace`, and `Record`; the
   overlay sets `Emit=false`, `Capture=false`, `Trace=` (empty), and `Record=0`,
   while provider and [`Cocoon`][Cocoon] 🦋 fallbacks are `true`/`true`/`all` and
-  [Common][Common] 🧑🏻‍🏭's runtime loader falls back to `false`/`false`. `Record`
+  [`Common`][Common] 🧑🏻‍🏭's runtime loader falls back to `false`/`false`. `Record`
   gates [`Mountain`][Mountain] ⛰️'s dev-log file sink.
 
 ---

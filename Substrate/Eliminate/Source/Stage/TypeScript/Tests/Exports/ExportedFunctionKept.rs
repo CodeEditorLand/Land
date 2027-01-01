@@ -2,11 +2,9 @@
 
 #[test]
 fn Fn() {
-
 	assert!(
 		Run("export function F(): number {\n	return 1;\n}\nconst Out = F();\n")
 			.is_none(),
-
 		"exported function must not inline"
 	);
 }

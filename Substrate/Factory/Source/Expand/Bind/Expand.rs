@@ -14,13 +14,12 @@
 /// Expand one lexeme call, resolving a whole-call `Bind("key")` through the
 /// provider first.
 pub(crate) fn Fn(
-	Table:&Table,
+	Table: &Table,
 
-	Pieces:&[Piece],
+	Pieces: &[Piece],
 
-	Provider:&dyn Provider::ProviderProvider,
+	Provider: &dyn Provider::ProviderProvider,
 ) -> Result<Vec<Piece>, String> {
-
 	if let Some(Key) = super::Key::Fn(Pieces)? {
 		return match Provider.Resolve(&Key)? {
 			Some(Value) => Ok(Value),

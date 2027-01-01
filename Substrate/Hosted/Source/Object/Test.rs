@@ -1,11 +1,10 @@
 use super::*;
 
-fn Owner_Of(Name:&str) -> Owner { Owner::New(Name) }
+fn Owner_Of(Name: &str) -> Owner { Owner::New(Name) }
 
 #[test]
 fn Register_Refuses_Duplicate_And_Counts() {
-
-	let Ledger:Registry = Registry::New();
+	let Ledger: Registry = Registry::New();
 
 	let First = Ledger
 		.Register("status-item", "entry-1", Owner_Of("extension:one"), ())
@@ -15,11 +14,8 @@ fn Register_Refuses_Duplicate_And_Counts() {
 
 	let Second = Ledger.Register(
 		"status-item",
-
 		"entry-1",
-
 		Owner_Of("extension:two"),
-
 		(),
 	);
 
@@ -50,24 +46,19 @@ fn Register_Refuses_Duplicate_And_Counts() {
 
 	assert_eq!(
 		Ledger.Owner_Of("status-item", "entry-1"),
-
 		Some(Owner_Of("extension:one"))
 	);
 }
 
 #[test]
 fn Upsert_Replaces_Same_Owner_And_Refuses_Another_Owner() {
-
-	let Ledger:Registry<String> = Registry::New();
+	let Ledger: Registry<String> = Registry::New();
 
 	let First = Ledger
 		.Upsert(
 			"command",
-
 			"workbench.action.save",
-
 			Owner_Of("extension:one"),
-
 			"first".to_string(),
 		)
 		.expect("first upsert registers");
@@ -75,11 +66,8 @@ fn Upsert_Replaces_Same_Owner_And_Refuses_Another_Owner() {
 	let Second = Ledger
 		.Upsert(
 			"command",
-
 			"workbench.action.save",
-
 			Owner_Of("extension:one"),
-
 			"second".to_string(),
 		)
 		.expect("same-owner upsert updates");
@@ -88,17 +76,13 @@ fn Upsert_Replaces_Same_Owner_And_Refuses_Another_Owner() {
 
 	assert_eq!(
 		Ledger.Get("command", "workbench.action.save").map(|Entry| Entry.Value),
-
 		Some("second".to_string())
 	);
 
 	let Refused = Ledger.Upsert(
 		"command",
-
 		"workbench.action.save",
-
 		Owner_Of("extension:two"),
-
 		"third".to_string(),
 	);
 
@@ -113,8 +97,7 @@ fn Upsert_Replaces_Same_Owner_And_Refuses_Another_Owner() {
 
 #[test]
 fn Update_And_Dispose_Require_The_Owner() {
-
-	let Ledger:Registry<u32> = Registry::New();
+	let Ledger: Registry<u32> = Registry::New();
 
 	Ledger
 		.Register("webview", "panel-1", Owner_Of("extension:one"), 1)
@@ -156,8 +139,7 @@ fn Update_And_Dispose_Require_The_Owner() {
 
 #[test]
 fn Dispose_Owner_Removes_Only_That_Owners_Objects() {
-
-	let Ledger:Registry = Registry::New();
+	let Ledger: Registry = Registry::New();
 
 	Ledger
 		.Register("terminal", "1", Owner_Of("extension:one"), ())
@@ -179,7 +161,6 @@ fn Dispose_Owner_Removes_Only_That_Owners_Objects() {
 
 	assert_eq!(
 		Ledger.Owner_Of("terminal", "3"),
-
 		Some(Owner_Of("extension:two"))
 	);
 
@@ -188,8 +169,7 @@ fn Dispose_Owner_Removes_Only_That_Owners_Objects() {
 
 #[test]
 fn Dom_Association_Is_Unique_And_Audit_Reports_Orphans_Missing_Duplicates() {
-
-	let Ledger:Registry = Registry::New();
+	let Ledger: Registry = Registry::New();
 
 	Ledger
 		.Register("scm-provider", "0", Owner_Of("stock:renderer"), ())
@@ -229,7 +209,6 @@ fn Dom_Association_Is_Unique_And_Audit_Reports_Orphans_Missing_Duplicates() {
 
 	assert_eq!(
 		Ledger.Dom_Handle_Of("scm-provider", "0"),
-
 		Some("scm0".to_string())
 	);
 
@@ -239,9 +218,7 @@ fn Dom_Association_Is_Unique_And_Audit_Reports_Orphans_Missing_Duplicates() {
 
 	let Audit = Ledger.Audit_Dom(&[
 		"scm1".to_string(),
-
 		"scm1".to_string(),
-
 		"scm9".to_string(),
 	]);
 
@@ -271,30 +248,25 @@ fn Dom_Association_Is_Unique_And_Audit_Reports_Orphans_Missing_Duplicates() {
 
 #[test]
 fn Invalid_Key_Owner_And_Dom_Are_Refused() {
-
-	let Ledger:Registry = Registry::New();
+	let Ledger: Registry = Registry::New();
 
 	assert!(matches!(
 		Ledger.Register("", "id", Owner_Of("extension:one"), ()),
-
 		Err(Rejection::Invalid_Key { .. })
 	));
 
 	assert!(matches!(
 		Ledger.Register("Status Item", "id", Owner_Of("extension:one"), ()),
-
 		Err(Rejection::Invalid_Key { .. })
 	));
 
 	assert!(matches!(
 		Ledger.Register("status-item", "bad id", Owner_Of("extension:one"), ()),
-
 		Err(Rejection::Invalid_Key { .. })
 	));
 
 	assert!(matches!(
 		Ledger.Register("status-item", "id", Owner_Of("   "), ()),
-
 		Err(Rejection::Invalid_Owner { .. })
 	));
 
@@ -305,14 +277,10 @@ fn Invalid_Key_Owner_And_Dom_Are_Refused() {
 	assert!(matches!(
 		Ledger.Attach_Dom(
 			"status-item",
-
 			"id",
-
 			&Owner_Of("extension:one"),
-
 			"bad handle"
 		),
-
 		Err(Rejection::Invalid_Dom { .. })
 	));
 
@@ -321,8 +289,7 @@ fn Invalid_Key_Owner_And_Dom_Are_Refused() {
 
 #[test]
 fn Clear_Keeps_Sequence_Monotonic_And_Disposes_Dom() {
-
-	let Ledger:Registry = Registry::New();
+	let Ledger: Registry = Registry::New();
 
 	let Owner = Owner_Of("extension:one");
 
@@ -347,8 +314,7 @@ fn Clear_Keeps_Sequence_Monotonic_And_Disposes_Dom() {
 
 #[test]
 fn Entries_Are_Ordered_And_Filtered_By_Family_Owner() {
-
-	let Ledger:Registry<u32> = Registry::New();
+	let Ledger: Registry<u32> = Registry::New();
 
 	Ledger
 		.Register("webview", "b", Owner_Of("extension:one"), 2)
@@ -362,7 +328,7 @@ fn Entries_Are_Ordered_And_Filtered_By_Family_Owner() {
 		.Register("webview", "a", Owner_Of("extension:two"), 3)
 		.expect("register");
 
-	let Keys:Vec<String> =
+	let Keys: Vec<String> =
 		Ledger.Entries().into_iter().map(|Entry| Entry.Key.Text()).collect();
 
 	assert_eq!(Keys, vec!["command:a", "webview:a", "webview:b"]);
@@ -382,15 +348,32 @@ fn Entries_Are_Ordered_And_Filtered_By_Family_Owner() {
 /// the closed status family.
 #[test]
 fn Emit_Held_Law_Rows_For_Ownership_Replace_And_Absence() {
-
-	let Ledger:Registry<u32> = Registry::New();
+	let Ledger: Registry<u32> = Registry::New();
 
 	let mut Rows = Carrier::Contract_Law_Rows();
 
-	Rows.push(Carrier::Verify_Replace_By_Key("status-item/entry-1", 1u32, 2u32, |Key, Value| { let (Family, ID) = Key.split_once('/').expect("family/id"); Ledger.Upsert(Family, ID, Owner_Of("extension:one"), Value).expect("upsert"); }, |Key| { let (Family, ID) = Key.split_once('/').expect("family/id"); Ledger.Get(Family, ID).map(|Each| Each.Value) }, || Ledger.Len(), "object registry replaces a key without growing"));
+	Rows.push(Carrier::Verify_Replace_By_Key(
+		"status-item/entry-1",
+		1u32,
+		2u32,
+		|Key, Value| {
+			let (Family, ID) = Key.split_once('/').expect("family/id");
+			Ledger
+				.Upsert(Family, ID, Owner_Of("extension:one"), Value)
+				.expect("upsert");
+		},
+		|Key| {
+			let (Family, ID) = Key.split_once('/').expect("family/id");
+			Ledger.Get(Family, ID).map(|Each| Each.Value)
+		},
+		|| Ledger.Len(),
+		"object registry replaces a key without growing",
+	));
 
-	Rows.push(Carrier::Verify_Absence(Ledger.Get("status-item", "missing").map(|Each| Each.Value), "unknown object is absent"));
+	Rows.push(Carrier::Verify_Absence(
+		Ledger.Get("status-item", "missing").map(|Each| Each.Value),
+		"unknown object is absent",
+	));
 
 	assert!(Carrier::Assert_Held_Laws(&Rows).Validate().is_ok());
 }
-

@@ -1,8 +1,7 @@
 //! # Lexical::Lexeme::Render::Text: Text
 
 /// Render a piece slice to text.
-pub fn Fn(Pieces:&[Piece]) -> String {
-
+pub fn Fn(Pieces: &[Piece]) -> String {
 	let mut Output = Hosted::Text::Builder::TextBuilderRow::New();
 
 	for Each in Pieces {

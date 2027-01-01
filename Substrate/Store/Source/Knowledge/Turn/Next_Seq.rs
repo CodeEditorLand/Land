@@ -1,8 +1,7 @@
 //! # LibraryStore::Knowledge::Turn::Next_Seq
 
 /// The next sequence number for one session.
-pub fn Fn(Store:&std::path::Path, Session:&str) -> Result<u64, String> {
-
+pub fn Fn(Store: &std::path::Path, Session: &str) -> Result<u64, String> {
 	let Row = S!(Read(Store) |> Default);
 
 	Ok(Row

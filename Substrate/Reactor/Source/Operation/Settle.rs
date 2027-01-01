@@ -30,22 +30,19 @@ use super::{
 	Outcome,
 	Pending,
 };
-
 use crate::RequestKey;
 
 /// Claim a live operation and deliver its outcome, or reject a stale key.
 pub(super) async fn settle<T, E>(
-	inner:&Arc<Inner<T, E>>,
+	inner: &Arc<Inner<T, E>>,
 
-	key:RequestKey,
+	key: RequestKey,
 
-	outcome:Outcome<T, E>,
+	outcome: Outcome<T, E>,
 ) -> CompletionStatus
 where
 	T: Clone + Send + 'static,
-
 	E: Clone + Send + 'static, {
-
 	let pending = {
 		let mut registry = super::Lock_Impl::lock(&inner.registry);
 
@@ -73,18 +70,16 @@ where
 
 /// Deliver `outcome` for an already-claimed pending operation.
 pub(super) async fn deliver<T, E>(
-	inner:&Arc<Inner<T, E>>,
+	inner: &Arc<Inner<T, E>>,
 
-	key:RequestKey,
+	key: RequestKey,
 
-	pending:Pending<T, E>,
+	pending: Pending<T, E>,
 
-	outcome:Outcome<T, E>,
+	outcome: Outcome<T, E>,
 ) where
 	T: Clone + Send + 'static,
-
 	E: Clone + Send + 'static, {
-
 	// Wake a still-running task so it drops its future and releases its permit.
 	// A deadline settlement carries the typed deadline reason; every other
 	// settlement cancels the scope with the default request reason.

@@ -1,32 +1,31 @@
 //! # LibraryStore::Interface::Export::From_Export
 
 /// The store row for one pure declaration, with its digest computed.
-pub fn Fn(Each:&Composite::Vocabulary::Export::Export::ExportExport) -> Type {
-
+pub fn Fn(Each: &Composite::Vocabulary::Export::Export::ExportExport) -> Type {
 	let mut Row = Type {
-		ID:Each.ID.clone(),
+		ID: Each.ID.clone(),
 
-		Owner:Each.Owner.clone(),
+		Owner: Each.Owner.clone(),
 
-		Dialect:Each.Dialect.clone(),
+		Dialect: Each.Dialect.clone(),
 
-		Operation:Each.Operation.clone(),
+		Operation: Each.Operation.clone(),
 
-		Schema:Each.Schema.clone(),
+		Schema: Each.Schema.clone(),
 
-		Version:Each.Version.clone(),
+		Version: Each.Version.clone(),
 
-		Inputs:Each.Inputs.clone(),
+		Inputs: Each.Inputs.clone(),
 
-		Outputs:Each.Outputs.clone(),
+		Outputs: Each.Outputs.clone(),
 
-		Requires:Each.Requires.clone(),
+		Requires: Each.Requires.clone(),
 
-		Provides:Each.Provides.clone(),
+		Provides: Each.Provides.clone(),
 
-		Source:Each.Source.clone(),
+		Source: Each.Source.clone(),
 
-		Digest:String::new(),
+		Digest: String::new(),
 	};
 
 	Row.Digest = Digest_For::Fn(&Row);

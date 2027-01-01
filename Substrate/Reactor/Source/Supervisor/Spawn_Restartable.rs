@@ -26,22 +26,19 @@ use super::{ChildID, Factory, RestartPolicy};
 impl<T> super::Supervisor<T>
 where
 	T: Send + 'static,
-
 {
-
 	/// Spawn a child whose factory may be invoked again after panics.
 	pub fn spawn_restartable<F, Fut>(
 		&mut self,
 
-		mut factory:F,
+		mut factory: F,
 
-		policy:RestartPolicy,
+		policy: RestartPolicy,
 	) -> ChildID
 	where
 		F: FnMut() -> Fut + Send + 'static,
-
 		Fut: Future<Output = T> + Send + 'static, {
-		let mut factory:Factory<T> = Box::new(
+		let mut factory: Factory<T> = Box::new(
 			move || -> Pin<Box<dyn Future<Output = T> + Send + 'static>> {
 				Box::pin(factory())
 			},

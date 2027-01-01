@@ -3,8 +3,7 @@
 /// A per-span id: FNV-1a 64-bit (`Hosted::Digest::Fnv64::Value`) over the
 /// big-endian process id, wall-clock nanoseconds and process counter.
 pub(in crate::Telemetry) fn Fn() -> u64 {
-
-	let mut Material:Vec<u8> = Vec::with_capacity(24);
+	let mut Material: Vec<u8> = Vec::with_capacity(24);
 
 	Material.extend_from_slice(&u64::from(std::process::id()).to_be_bytes());
 

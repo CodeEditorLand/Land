@@ -6,25 +6,19 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("waiting");
 
 	LibraryStore::Runtime::Publish::Fn(
 		&Fixture.Store(),
-
 		"Rest",
-
 		"Tree",
-
 		&Fixture.Tree(),
-
 		"Server",
 	)
 	.expect("publishes");
 
 	let Readiness = LibraryStore::Runtime::Poll::Fn(
 		&Fixture.Store(),
-
 		&[Need("Rest", "Tree", ""), Need("Sky", "Pages", "")],
 	)
 	.expect("polls");

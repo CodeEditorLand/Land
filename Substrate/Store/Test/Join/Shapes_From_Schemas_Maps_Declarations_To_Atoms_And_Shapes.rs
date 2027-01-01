@@ -7,59 +7,58 @@
 
 #[test]
 fn Fn() {
-
 	let Interface = Schema::Type {
-		Derivation:String::from("oxc:schema"),
+		Derivation: String::from("oxc:schema"),
 
-		Extends:Vec::new(),
+		Extends: Vec::new(),
 
-		Holes:Vec::new(),
+		Holes: Vec::new(),
 
-		ID:String::from("src/statusbar.ts#IStatusbar"),
+		ID: String::from("src/statusbar.ts#IStatusbar"),
 
-		Kind:String::from("interface"),
+		Kind: String::from("interface"),
 
-		Line:Some(1),
+		Line: Some(1),
 
-		Members:vec![Schema::Member {
-			Name:String::from("setEntry"),
+		Members: vec![Schema::Member {
+			Name: String::from("setEntry"),
 
-			Kind:String::from("method"),
+			Kind: String::from("method"),
 
-			Signature:String::from("setEntry(e: Entry): void"),
+			Signature: String::from("setEntry(e: Entry): void"),
 		}],
 
-		Module:String::from("src/statusbar.ts"),
+		Module: String::from("src/statusbar.ts"),
 
-		Name:String::from("IStatusbar"),
+		Name: String::from("IStatusbar"),
 
-		Side:String::from("browser"),
+		Side: String::from("browser"),
 
-		SourceSHA256:Some(String::from("abc")),
+		SourceSHA256: Some(String::from("abc")),
 	};
 
 	let Enum = Schema::Type {
-		Derivation:String::from("oxc:schema"),
+		Derivation: String::from("oxc:schema"),
 
-		Extends:Vec::new(),
+		Extends: Vec::new(),
 
-		Holes:Vec::new(),
+		Holes: Vec::new(),
 
-		ID:String::from("src/statusbar.ts#EntryKind"),
+		ID: String::from("src/statusbar.ts#EntryKind"),
 
-		Kind:String::from("enum"),
+		Kind: String::from("enum"),
 
-		Line:Some(9),
+		Line: Some(9),
 
-		Members:Vec::new(),
+		Members: Vec::new(),
 
-		Module:String::from("src/statusbar.ts"),
+		Module: String::from("src/statusbar.ts"),
 
-		Name:String::from("EntryKind"),
+		Name: String::from("EntryKind"),
 
-		Side:String::from("browser"),
+		Side: String::from("browser"),
 
-		SourceSHA256:None,
+		SourceSHA256: None,
 	};
 
 	let Rows = LibraryStore::Inventory::Join::Shapes_From_Schemas::Fn(&[
@@ -79,7 +78,6 @@ fn Fn() {
 	assert!(
 		LibraryStore::Inventory::S2::Family::Shape::Validate(
 			Path::new(""),
-
 			Shape
 		)
 		.is_ok()

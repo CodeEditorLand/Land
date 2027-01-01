@@ -8,13 +8,12 @@
 /// tried; more than one candidate names the ambiguity and the candidate ids
 /// rather than picking by order.
 pub fn Fn(
-	Wanted:&crate::Contract::Constraint::Type,
+	Wanted: &crate::Contract::Constraint::Type,
 
-	Compositions:&[crate::Contract::Composition::Type],
+	Compositions: &[crate::Contract::Composition::Type],
 
-	Capabilities:&[crate::Contract::Capability::Type],
+	Capabilities: &[crate::Contract::Capability::Type],
 ) -> Result<Type, String> {
-
 	if Wanted.Host.is_empty() {
 		return Err(String::from("a selection needs a host"));
 	}
@@ -25,27 +24,23 @@ pub fn Fn(
 		.collect::<Vec<_>>()
 		.join(", ");
 
-	let Satisfies = |Each:&crate::Contract::Composition::Type| {
+	let Satisfies = |Each: &crate::Contract::Composition::Type| {
 		Wanted.Required.iter().all(|ID| {
 			crate::Contract::Composition::Provides_With::Fn(
 				Capabilities,
-
 				Each,
-
 				ID,
 			)
 		}) && Wanted.Forbidden.iter().all(|ID| {
 			!crate::Contract::Composition::Provides_With::Fn(
 				Capabilities,
-
 				Each,
-
 				ID,
 			)
 		})
 	};
 
-	let Candidates:Vec<&crate::Contract::Composition::Type> =
+	let Candidates: Vec<&crate::Contract::Composition::Type> =
 		Compositions.iter().filter(|Each| Satisfies(Each)).collect();
 
 	if Candidates.is_empty() {
@@ -56,12 +51,9 @@ pub fn Fn(
 			.find(|ID| {
 				!Compositions.iter().any(|Each| {
 					Satisfies(Each)
-
 						&& crate::Contract::Composition::Provides_With::Fn(
 							Capabilities,
-
 							Each,
-
 							ID,
 						)
 				})
@@ -70,12 +62,9 @@ pub fn Fn(
 				Wanted.Forbidden.iter().map(|ID| ID.as_str()).find(|ID| {
 					!Compositions.iter().any(|Each| {
 						Satisfies(Each)
-
 							&& !crate::Contract::Composition::Provides_With::Fn(
 								Capabilities,
-
 								Each,
-
 								ID,
 							)
 					})
@@ -104,11 +93,11 @@ pub fn Fn(
 	}
 
 	Ok(Type {
-		Composition:Candidates[0].ID.clone(),
+		Composition: Candidates[0].ID.clone(),
 
-		Host:Wanted.Host.clone(),
+		Host: Wanted.Host.clone(),
 
-		ID:String::from("Active"),
+		ID: String::from("Active"),
 	})
 }
 

@@ -1,8 +1,7 @@
 //! # Environment::Manifest::Declared_Features: Declared_Features
 
 /// The feature names a crate declares in its own `Cargo.toml`.
-pub fn Fn(Manifest:&Path) -> BBTreeSet<String> {
-
+pub fn Fn(Manifest: &Path) -> BBTreeSet<String> {
 	let Ok(Text) = std::fs::read_to_string(Manifest) else {
 		return BBTreeSet::new();
 	};
@@ -21,7 +20,6 @@ pub fn Fn(Manifest:&Path) -> BBTreeSet<String> {
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use quote::quote;
 
 use crate::Build::Build::BuildBuild as Build;

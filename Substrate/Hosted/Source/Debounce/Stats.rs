@@ -23,46 +23,45 @@
 /// Snapshot of one coalescer's cumulative counters and current gauges.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct Stats {
-
 	/// New keys admitted.
-	pub Accepted:u64,
+	pub Accepted: u64,
 
 	/// Submissions that replaced a pending key's value.
-	pub Coalesced:u64,
+	pub Coalesced: u64,
 
 	/// New keys refused at capacity.
-	pub Rejected_Full:u64,
+	pub Rejected_Full: u64,
 
 	/// Submissions refused after dispose.
-	pub Rejected_Closed:u64,
+	pub Rejected_Closed: u64,
 
 	/// Accepted ticks.
-	pub Ticks:u64,
+	pub Ticks: u64,
 
 	/// Ticks rejected for a generation mismatch.
-	pub Stale_Ticks:u64,
+	pub Stale_Ticks: u64,
 
 	/// Accepted ticks that found nothing ready.
-	pub Idle_Ticks:u64,
+	pub Idle_Ticks: u64,
 
 	/// Timer ticks that produced at least one ready entry.
-	pub Flushes:u64,
+	pub Flushes: u64,
 
 	/// Manual flushes that produced at least one entry.
-	pub Manual_Flushes:u64,
+	pub Manual_Flushes: u64,
 
 	/// Entries removed by any flush.
-	pub Flushed_Entries:u64,
+	pub Flushed_Entries: u64,
 
 	/// Pending entries discarded by dispose.
-	pub Discarded_Entries:u64,
+	pub Discarded_Entries: u64,
 
 	/// Current pending key count.
-	pub Pending:usize,
+	pub Pending: usize,
 
 	/// Current generation.
-	pub Generation:u64,
+	pub Generation: u64,
 
 	/// Whether the coalescer has been disposed.
-	pub Closed:bool,
+	pub Closed: bool,
 }

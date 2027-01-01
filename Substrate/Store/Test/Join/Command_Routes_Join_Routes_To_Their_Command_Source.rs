@@ -7,23 +7,22 @@
 
 #[test]
 fn Fn() {
-
 	let Routes = Route::Defaults();
 
 	let Command = Command::Type {
-		Derivation:String::from("oxc:command"),
+		Derivation: String::from("oxc:command"),
 
-		ID:String::from("workbench.action.files.openFile"),
+		ID: String::from("workbench.action.files.openFile"),
 
-		Line:Some(40),
+		Line: Some(40),
 
-		Module:String::from(
+		Module: String::from(
 			"src/vs/workbench/browser/actions/workspaceActions.ts",
 		),
 
-		Side:String::from("browser"),
+		Side: String::from("browser"),
 
-		SourceSHA256:None,
+		SourceSHA256: None,
 	};
 
 	let Rows =
@@ -39,7 +38,6 @@ fn Fn() {
 
 	assert_eq!(
 		Rows[0].Source,
-
 		"src/vs/workbench/browser/actions/workspaceActions.ts:40"
 	);
 }

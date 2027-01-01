@@ -2,16 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Out>, <Value>) -> Error::Result::ErrorResultType<()>`: writes one value, in
-//!   canonical order, into the output.
+//! - `Fn(<Out>, <Value>) -> Error::Result::ErrorResultType<()>`: writes one
+//!   value, in canonical order, into the output.
 //!
 //! ## Limits
 //!
 //! - Refuses non-integer numbers, non-portable integers and non-ASCII keys.
 
 /// Write one value, in canonical order, into the output.
-pub(super) fn Fn(Out:&mut String, Value:&Value) -> Error::Result::ErrorResultType<()> {
-
+pub(super) fn Fn(
+	Out: &mut String,
+	Value: &Value,
+) -> Error::Result::ErrorResultType<()> {
 	match Value {
 		Value::Null => Out.push_str("null"),
 
@@ -62,7 +64,7 @@ pub(super) fn Fn(Out:&mut String, Value:&Value) -> Error::Result::ErrorResultTyp
 		},
 
 		Value::Object(Each) => {
-			let mut Keys:Vec<&String> = Each.keys().collect();
+			let mut Keys: Vec<&String> = Each.keys().collect();
 
 			Keys.sort();
 
@@ -73,9 +75,9 @@ pub(super) fn Fn(Out:&mut String, Value:&Value) -> Error::Result::ErrorResultTyp
 					true => {},
 
 					false => {
-						return Err(Error::IdentityErrorEnum::Refused(format!(
-							"{Key:?} is not an ASCII object key"
-						)));
+						return Err(Error::IdentityErrorEnum::Refused(
+							format!("{Key:?} is not an ASCII object key"),
+						));
 					},
 				}
 

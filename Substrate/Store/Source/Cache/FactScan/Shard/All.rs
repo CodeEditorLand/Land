@@ -12,22 +12,14 @@
 
 /// Every source-group shard in fixed order.
 pub fn Fn() -> Vec<FactScanShard> {
-
 	vec![
 		FactScanShard::Base,
-
 		FactScanShard::Editor,
-
 		FactScanShard::Platform,
-
 		FactScanShard::Workbench,
-
 		FactScanShard::Extensions,
-
 		FactScanShard::Server,
-
 		FactScanShard::Code,
-
 		FactScanShard::Other,
 	]
 }

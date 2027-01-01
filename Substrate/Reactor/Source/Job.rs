@@ -157,19 +157,14 @@ pub use Start_Impl::start;
 /// Carrier subject Kind for one job outcome-ledger record row.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct JobRecordKind<K, E = ()> {
-
 	Marker: std::marker::PhantomData<fn() -> (K, E)>,
 }
 
 impl<K, E> Default for JobRecordKind<K, E> {
-
-	fn default() -> Self {
-		Self { Marker: std::marker::PhantomData }
-	}
+	fn default() -> Self { Self { Marker: std::marker::PhantomData } }
 }
 
 impl<K: 'static, E: 'static> Carrier::Kind for JobRecordKind<K, E> {
-
 	type Body = Record<K, E>;
 
 	type Status = Carrier::NoticeStatus::Enum;
@@ -202,19 +197,24 @@ impl<K: 'static, E: 'static> Carrier::Kind for JobRecordKind<K, E> {
 
 	type Facets = Carrier::NoFacets;
 
-	const Name:&'static str = "JobRecord";
+	const Name: &'static str = "JobRecord";
 }
 
-/// Canonical Container row carrying one job outcome-ledger record row as its Body.
-pub type JobRecordContainer<K, E = ()> = Carrier::Container<JobRecordKind<K, E>>;
+/// Canonical Container row carrying one job outcome-ledger record row as its
+/// Body.
+pub type JobRecordContainer<K, E = ()> =
+	Carrier::Container<JobRecordKind<K, E>>;
 
-/// Canonical Item-role alias for one job outcome-ledger record row Container row.
+/// Canonical Item-role alias for one job outcome-ledger record row Container
+/// row.
 pub type JobRecordNotice<K, E = ()> = Carrier::Notice<JobRecordKind<K, E>>;
 
 impl<K: Clone + 'static, E: Clone + 'static> Record<K, E> {
-
 	/// Wraps one job outcome-ledger record row in one canonical Container row.
-	pub fn Into_Container(&self, NoticeID: impl Into<String>) -> JobRecordContainer<K, E> {
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> JobRecordContainer<K, E> {
 		JobRecordContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }
@@ -222,19 +222,14 @@ impl<K: Clone + 'static, E: Clone + 'static> Record<K, E> {
 /// Carrier subject Kind for one job broker snapshot row.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct JobSnapshotKind<K, E = ()> {
-
 	Marker: std::marker::PhantomData<fn() -> (K, E)>,
 }
 
 impl<K, E> Default for JobSnapshotKind<K, E> {
-
-	fn default() -> Self {
-		Self { Marker: std::marker::PhantomData }
-	}
+	fn default() -> Self { Self { Marker: std::marker::PhantomData } }
 }
 
 impl<K: 'static, E: 'static> Carrier::Kind for JobSnapshotKind<K, E> {
-
 	type Body = Snapshot<K, E>;
 
 	type Status = Carrier::NoticeStatus::Enum;
@@ -267,19 +262,22 @@ impl<K: 'static, E: 'static> Carrier::Kind for JobSnapshotKind<K, E> {
 
 	type Facets = Carrier::NoFacets;
 
-	const Name:&'static str = "JobSnapshot";
+	const Name: &'static str = "JobSnapshot";
 }
 
 /// Canonical Container row carrying one job broker snapshot row as its Body.
-pub type JobSnapshotContainer<K, E = ()> = Carrier::Container<JobSnapshotKind<K, E>>;
+pub type JobSnapshotContainer<K, E = ()> =
+	Carrier::Container<JobSnapshotKind<K, E>>;
 
 /// Canonical Item-role alias for one job broker snapshot row Container row.
 pub type JobSnapshotNotice<K, E = ()> = Carrier::Notice<JobSnapshotKind<K, E>>;
 
 impl<K: Clone + 'static, E: Clone + 'static> Snapshot<K, E> {
-
 	/// Wraps one job broker snapshot row in one canonical Container row.
-	pub fn Into_Container(&self, NoticeID: impl Into<String>) -> JobSnapshotContainer<K, E> {
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> JobSnapshotContainer<K, E> {
 		JobSnapshotContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }
@@ -287,19 +285,14 @@ impl<K: Clone + 'static, E: Clone + 'static> Snapshot<K, E> {
 /// Carrier subject Kind for one job transition event row.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct JobEventKind<K, E = ()> {
-
 	Marker: std::marker::PhantomData<fn() -> (K, E)>,
 }
 
 impl<K, E> Default for JobEventKind<K, E> {
-
-	fn default() -> Self {
-		Self { Marker: std::marker::PhantomData }
-	}
+	fn default() -> Self { Self { Marker: std::marker::PhantomData } }
 }
 
 impl<K: 'static, E: 'static> Carrier::Kind for JobEventKind<K, E> {
-
 	type Body = Event<K, E>;
 
 	type Status = Carrier::NoticeStatus::Enum;
@@ -332,7 +325,7 @@ impl<K: 'static, E: 'static> Carrier::Kind for JobEventKind<K, E> {
 
 	type Facets = Carrier::NoFacets;
 
-	const Name:&'static str = "JobEvent";
+	const Name: &'static str = "JobEvent";
 }
 
 /// Canonical Container row carrying one job transition event row as its Body.
@@ -342,9 +335,11 @@ pub type JobEventContainer<K, E = ()> = Carrier::Container<JobEventKind<K, E>>;
 pub type JobEventNotice<K, E = ()> = Carrier::Notice<JobEventKind<K, E>>;
 
 impl<K: Clone + 'static, E: Clone + 'static> Event<K, E> {
-
 	/// Wraps one job transition event row in one canonical Container row.
-	pub fn Into_Container(&self, NoticeID: impl Into<String>) -> JobEventContainer<K, E> {
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> JobEventContainer<K, E> {
 		JobEventContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }

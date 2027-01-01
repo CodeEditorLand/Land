@@ -1,8 +1,7 @@
 //! # Eliminate::Transform::Apply::Rewrite::IsTargetIdentifier: a bare path to the target
 
 /// Whether the expression is a bare path naming the target.
-pub(super) fn Fn(E:&Expr, Target:&str) -> bool {
-
+pub(super) fn Fn(E: &Expr, Target: &str) -> bool {
 	match E {
 		Expr::Path(Path) => {
 			match Path.qself.is_none() {

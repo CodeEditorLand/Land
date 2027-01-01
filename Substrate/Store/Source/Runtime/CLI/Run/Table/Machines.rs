@@ -9,8 +9,7 @@
 //!
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
-pub fn Fn(Arguments:&[String]) {
-
+pub fn Fn(Arguments: &[String]) {
 	if Arguments.len() < 2 {
 		super::super::super::Lifecycle::Usage::Fn();
 	}
@@ -19,7 +18,7 @@ pub fn Fn(Arguments:&[String]) {
 		Ok(Rows) => {
 			println!("{} transition(s)", Rows.len());
 
-			let mut Names:Vec<String> =
+			let mut Names: Vec<String> =
 				Rows.iter().map(|Each| Each.Machine.clone()).collect();
 
 			Names.sort();
@@ -32,9 +31,7 @@ pub fn Fn(Arguments:&[String]) {
 
 				println!(
 					"  {Name}: {} state(s), {} transition(s)",
-
 					States.len(),
-
 					Rows.iter().filter(|Each| Each.Machine == Name).count()
 				);
 			}

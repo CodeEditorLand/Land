@@ -8,7 +8,6 @@
 
 #[test]
 fn Fn() {
-
 	let Texted = Expand_Only(
 		r#"fn f(Param:&serde_json::Value) -> &str { T!(Texted(Param, "k", "")) }"#,
 	);
@@ -16,10 +15,8 @@ fn Fn() {
 	assert!(
 		Has(
 			&Texted,
-
 			"(Param).get(\"k\").and_then(::serde_json::Value::as_str).unwrap_or(\"\")"
 		),
-
 		"{Texted}"
 	);
 
@@ -30,10 +27,8 @@ fn Fn() {
 	assert!(
 		Has(
 			&Owned,
-
 			".and_then(::serde_json::Value::as_str).unwrap_or(\"\").to_string()"
 		),
-
 		"{Owned}"
 	);
 
@@ -43,7 +38,6 @@ fn Fn() {
 
 	assert!(
 		Has(&Numbered, ".and_then(::serde_json::Value::as_u64).unwrap_or(0)"),
-
 		"{Numbered}"
 	);
 
@@ -54,10 +48,8 @@ fn Fn() {
 	assert!(
 		Has(
 			&Flagged,
-
 			".and_then(::serde_json::Value::as_bool).unwrap_or(false)"
 		),
-
 		"{Flagged}"
 	);
 
@@ -67,7 +59,6 @@ fn Fn() {
 
 	assert!(
 		Has(&Valued, ".cloned().unwrap_or(::serde_json::Value::Null)"),
-
 		"{Valued}"
 	);
 
@@ -77,7 +68,6 @@ fn Fn() {
 
 	assert!(
 		Has(&Child, ".get(\"files\").and_then(|Each| Each.get(\"icon\"))"),
-
 		"{Child}"
 	);
 
@@ -88,10 +78,8 @@ fn Fn() {
 	assert!(
 		Has(
 			&First,
-
 			".first().and_then(::serde_json::Value::as_str).unwrap_or(\"\").to_string()"
 		),
-
 		"{First}"
 	);
 
@@ -102,10 +90,8 @@ fn Fn() {
 	assert!(
 		Has(
 			&OrElse,
-
 			".get(\"providerModule\").or_else(|| Object.get(\"provider\")).and_then(::serde_json::Value::as_str)"
 		),
-
 		"{OrElse}"
 	);
 
@@ -116,10 +102,8 @@ fn Fn() {
 	assert!(
 		Has(
 			&Cloned,
-
 			".get(\"categories\").and_then(::serde_json::Value::as_array).cloned().unwrap_or_default()"
 		),
-
 		"{Cloned}"
 	);
 
@@ -129,7 +113,6 @@ fn Fn() {
 
 	assert!(
 		Has(&Texted_List, ".iter().map(|Each| Each.to_string()).collect()"),
-
 		"{Texted_List}"
 	);
 }

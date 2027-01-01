@@ -1,14 +1,13 @@
 //! # Composite::Structure::Atlas::Atlas::Parse_Nodes: Atlas::Parse_Nodes
 
 impl Atlas {
-
 	/// Parse canonical node lines, with an optional parent for empty parents.
 	pub fn Parse_Nodes(
-		Text:&str,
+		Text: &str,
 
-		Base:Option<&str>,
+		Base: Option<&str>,
 	) -> Result<Vec<Node::Struct>, String> {
-		let mut Nodes:Vec<Node::Struct> = Vec::new();
+		let mut Nodes: Vec<Node::Struct> = Vec::new();
 
 		for Line in Text.lines() {
 			let Line = Line.trim();
@@ -17,13 +16,13 @@ impl Atlas {
 				continue;
 			}
 
-			let Parts:Vec<&str> = Line.splitn(4, '|').collect();
+			let Parts: Vec<&str> = Line.splitn(4, '|').collect();
 
 			if Parts.len() != 4 {
 				return Err(format!("malformed atlas line: {Line}"));
 			}
 
-			let mut Attributes:Vec<(&str, &str)> = Vec::new();
+			let mut Attributes: Vec<(&str, &str)> = Vec::new();
 
 			if !Parts[3].is_empty() {
 				for Pair in Parts[3].split(',') {
@@ -51,5 +50,4 @@ impl Atlas {
 }
 
 use super::AtlasAtlas as Atlas;
-
 use crate::Structure::Atlas::Node;

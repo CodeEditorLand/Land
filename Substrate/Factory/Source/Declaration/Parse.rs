@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Pieces>) -> Result<Declaration::FactoryDeclaration, String>`: parses one `Kind
-//!   Name { Field: value, ... }` body.
+//! - `Fn(<Pieces>) -> Result<Declaration::FactoryDeclaration, String>`: parses
+//!   one `Kind Name { Field: value, ... }` body.
 //! - A block not `Kind Name { ... }` MUST be refused with the expected shape.
 //!
 //! ## Limits
@@ -11,9 +11,8 @@
 //! - Delegates field parsing to `ParseFields::Fn`.
 
 /// Parse one `Kind Name { Field: value, ... }` body.
-pub fn Fn(Pieces:&[Piece]) -> Result<super::FactoryDeclaration, String> {
-
-	let Significant:Vec<&Piece> = Pieces
+pub fn Fn(Pieces: &[Piece]) -> Result<super::FactoryDeclaration, String> {
+	let Significant: Vec<&Piece> = Pieces
 		.iter()
 		.filter(|Each| {
 			match Each {

@@ -31,8 +31,7 @@ pub mod Seal;
 pub mod Inner;
 
 /// Dispatch one reducer by id, tracking the running stack.
-pub fn Fn(Store:&Path, ID:&str) -> Result<String, String> {
-
+pub fn Fn(Store: &Path, ID: &str) -> Result<String, String> {
 	super::Running.with(|Cell| Cell.borrow_mut().push(ID.to_string()));
 
 	let Outcome = Inner::Fn(Store, ID);

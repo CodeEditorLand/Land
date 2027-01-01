@@ -1,9 +1,11 @@
 //! # LibraryStore::Knowledge::ProducedBy::For_Artifact
 
 /// The producer edges of one artefact, ordered by `ID`.
-pub fn Fn(Store:&std::path::Path, Artifact:&str) -> Result<Vec<Type>, String> {
-
-	let mut Out:Vec<Type> = Read(Store)?
+pub fn Fn(
+	Store: &std::path::Path,
+	Artifact: &str,
+) -> Result<Vec<Type>, String> {
+	let mut Out: Vec<Type> = Read(Store)?
 		.into_iter()
 		.filter(|Each| Each.Artifact == Artifact)
 		.collect();

@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `ContributionLanguage` rows MUST record one built-in extension manifest's
-//!   `contributes.languages` declaration: the owning `ExtensionID`, the language
-//!   `Language` id and its `Aliases`, `Extensions` (with leading dot),
+//!   `contributes.languages` declaration: the owning `ExtensionID`, the
+//!   language `Language` id and its `Aliases`, `Extensions` (with leading dot),
 //!   `Filenames`, `FilenamePatterns` and `Mimetypes` in manifest order.
 //! - The row key MUST be `<ExtensionID>/<Language>`.
 //! - A row without an extension id or language id MUST be refused.

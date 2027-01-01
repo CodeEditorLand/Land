@@ -19,7 +19,11 @@ pub mod Text;
 pub struct DomainNameType(pub(super) String);
 
 // Carrier subject Kind for one domain name row.
-Carrier::Define_Container_Kind!(DomainNameKind, "IdentityDomainName", DomainNameType);
+Carrier::Define_Container_Kind!(
+	DomainNameKind,
+	"IdentityDomainName",
+	DomainNameType
+);
 
 /// Canonical Container row carrying one domain name row as its Body.
 pub type DomainNameContainer = Carrier::Container<DomainNameKind>;
@@ -28,7 +32,6 @@ pub type DomainNameContainer = Carrier::Container<DomainNameKind>;
 pub type DomainNameNotice = Carrier::Notice<DomainNameKind>;
 
 impl DomainNameType {
-
 	/// Wraps one domain name row in one canonical Container row.
 	pub fn Into_Container(
 		&self,

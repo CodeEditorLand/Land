@@ -10,9 +10,8 @@
 //! - Delegates parsing to `Parse::Fn`.
 
 impl ReportManifest {
-
 	/// Read a manifest from a file.
-	pub fn Read(Path:&std::path::Path) -> Result<Self, String> {
+	pub fn Read(Path: &std::path::Path) -> Result<Self, String> {
 		let Text = std::fs::read_to_string(Path).map_err(|Why| {
 			format!("cannot read `{}`: {Why}", Path.display())
 		})?;

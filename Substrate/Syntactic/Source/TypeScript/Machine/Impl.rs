@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - Each method file holds one `impl Machine::TypeScriptMachine` method: `Read`,
-//!   `Compose`, `Validate`, `Render`, `Diff`, `Commit`, `Module`, `Module_At`,
-//!   `Render_Module`, `Declare` and `Round_Trip`.
+//! - Each method file holds one `impl Machine::TypeScriptMachine` method:
+//!   `Read`, `Compose`, `Validate`, `Render`, `Diff`, `Commit`, `Module`,
+//!   `Module_At`, `Render_Module`, `Declare` and `Round_Trip`.
 //!
 //! ## Limits
 //!
@@ -24,5 +24,4 @@ pub mod Analysis;
 pub mod Emission;
 
 pub use Analysis::*;
-
 pub use Emission::*;

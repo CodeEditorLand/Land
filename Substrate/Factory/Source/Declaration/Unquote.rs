@@ -10,8 +10,7 @@
 //! - Trims outer whitespace; a literal without both quotes is returned trimmed.
 
 /// Strip one pair of surrounding quotes from a declaration literal.
-pub(super) fn Fn(Value:&str) -> String {
-
+pub(super) fn Fn(Value: &str) -> String {
 	let Trimmed = Value.trim();
 
 	match Trimmed.strip_prefix('"').and_then(|Each| Each.strip_suffix('"')) {

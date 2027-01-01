@@ -4,12 +4,11 @@
 /// row per referrer module (the declaring module itself excluded), with the
 /// context taken from the referrer's path.
 pub fn Fn(
-	Services:&[crate::Contract::Service::Type],
+	Services: &[crate::Contract::Service::Type],
 
-	References:&BBTreeMap<String, BBTreeSet<String>>,
+	References: &BBTreeMap<String, BBTreeSet<String>>,
 ) -> Vec<Type> {
-
-	let mut Out:Vec<Type> = Vec::new();
+	let mut Out: Vec<Type> = Vec::new();
 
 	for One in Services {
 		let Files = S!(Let_Some(References.get(&One.Symbol), Files, {
@@ -24,13 +23,13 @@ pub fn Fn(
 			}
 
 			Out.push(Type {
-				Context:String::from(Context_Of::Fn(File)),
+				Context: String::from(Context_Of::Fn(File)),
 
-				Module:File.clone(),
+				Module: File.clone(),
 
-				Service:Key.clone(),
+				Service: Key.clone(),
 
-				Symbol:One.Symbol.clone(),
+				Symbol: One.Symbol.clone(),
 			});
 		}
 	}

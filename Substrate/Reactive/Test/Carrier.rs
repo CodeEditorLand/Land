@@ -2,7 +2,6 @@
 
 #[test]
 fn Schedule_Row_Projects_Typed_Range() {
-
 	let Row = Reactive::Carrier::Schedule_From("Every:30");
 
 	assert!(Row.Validate().is_ok());

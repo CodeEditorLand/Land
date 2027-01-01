@@ -2,13 +2,12 @@
 
 /// Every file under one root, in walk order; the caller sorts.
 pub(super) fn Fn(
-	Base:&Path,
+	Base: &Path,
 
-	One:&Path,
+	One: &Path,
 
-	Into:&mut Vec<std::path::PathBuf>,
+	Into: &mut Vec<std::path::PathBuf>,
 ) -> Result<(), String> {
-
 	for Each in S!((std::fs::read_dir(One)) |> Context(One.display()))? {
 		let Each = S!((Each) |> Context(One.display()))?;
 

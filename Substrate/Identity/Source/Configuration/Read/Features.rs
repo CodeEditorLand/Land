@@ -10,9 +10,8 @@
 //! - Splits on `,`; drops empty entries.
 
 /// The enabled target features, sorted and deduplicated.
-pub(super) fn Fn(Value:&str) -> Vec<String> {
-
-	let mut Out:Vec<String> = Value
+pub(super) fn Fn(Value: &str) -> Vec<String> {
+	let mut Out: Vec<String> = Value
 		.split(',')
 		.filter(|Each| !Each.is_empty())
 		.map(|Each| Each.to_string())

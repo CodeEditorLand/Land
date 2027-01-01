@@ -20,23 +20,21 @@ use super::{Descriptor, Mechanism, Plane, SchemaSummary};
 /// Sorted, duplicate-free collection of schema descriptors.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Schema {
-
 	/// Descriptors sorted by `id`, unique by `id`.
-	descriptors:Vec<Descriptor>,
+	descriptors: Vec<Descriptor>,
 }
 
 impl Schema {
-
 	/// Build a schema: sort by id, keeping the first descriptor per duplicate
 	/// id.
-	pub fn new(mut Descriptors:Vec<Descriptor>) -> Self {
+	pub fn new(mut Descriptors: Vec<Descriptor>) -> Self {
 		Descriptors.sort_by(|Left, Right| Left.id.cmp(&Right.id));
 
 		// `dedup_by` passes the later element first, so the earlier (first)
 		// descriptor with an id is the one kept.
 		Descriptors.dedup_by(|Later, Earlier| Later.id == Earlier.id);
 
-		Self { descriptors:Descriptors }
+		Self { descriptors: Descriptors }
 	}
 
 	/// Number of descriptors.
@@ -51,7 +49,7 @@ impl Schema {
 	}
 
 	/// Look up one descriptor by exact id.
-	pub fn find(&self, ID:&str) -> Option<&Descriptor> {
+	pub fn find(&self, ID: &str) -> Option<&Descriptor> {
 		self.descriptors
 			.binary_search_by(|Descriptor| Descriptor.id.as_str().cmp(ID))
 			.ok()
@@ -62,7 +60,7 @@ impl Schema {
 	pub fn by_plane(
 		&self,
 
-		Plane:Plane,
+		Plane: Plane,
 	) -> impl Iterator<Item = &Descriptor> + '_ {
 		self.descriptors
 			.iter()
@@ -73,7 +71,7 @@ impl Schema {
 	pub fn by_mechanism(
 		&self,
 
-		Mechanism:Mechanism,
+		Mechanism: Mechanism,
 	) -> impl Iterator<Item = &Descriptor> + '_ {
 		self.descriptors
 			.iter()
@@ -84,7 +82,7 @@ impl Schema {
 	pub fn by_namespace<'a>(
 		&'a self,
 
-		Namespace:&'a str,
+		Namespace: &'a str,
 	) -> impl Iterator<Item = &'a Descriptor> + 'a {
 		self.descriptors
 			.iter()

@@ -1,16 +1,15 @@
 //! # Spatial::Test::Reflow::Support::Record::New
 
 impl super::SupportRecordRow {
-
-	pub fn New(ID:&str, Path:&str, Region:&str) -> Self {
+	pub fn New(ID: &str, Path: &str, Region: &str) -> Self {
 		Self {
-			ID:ID.to_string(),
+			ID: ID.to_string(),
 
-			Path:Path.to_string(),
+			Path: Path.to_string(),
 
-			Region:Region.to_string(),
+			Region: Region.to_string(),
 
-			Seal:Seal_Of(Region),
+			Seal: Seal_Of(Region),
 		}
 	}
 }

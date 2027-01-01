@@ -7,7 +7,6 @@ pub mod Value;
 /// The declaration classes the source model recognises.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DeclareKindEnum {
-
 	/// `interface Name { ... }`.
 	Interface,
 

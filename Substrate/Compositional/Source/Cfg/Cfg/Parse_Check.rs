@@ -1,10 +1,9 @@
 //! # Cfg::Cfg::Parse_Check: Cfg::Parse_Check
 
 impl Cfg {
-
 	/// Parse rendered `cargo:rustc-check-cfg` declarations back into bare
 	/// flags.
-	pub fn Parse_Check(Text:&str) -> Result<Self, String> {
+	pub fn Parse_Check(Text: &str) -> Result<Self, String> {
 		let mut Out = Self::New();
 
 		for Line in Text.lines() {

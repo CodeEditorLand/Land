@@ -7,12 +7,11 @@
 /// variant-specific consumer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct PollNeed<'a> {
+	pub From: &'a str,
 
-	pub From:&'a str,
+	pub Kind: &'a str,
 
-	pub Kind:&'a str,
-
-	pub Variant:&'a str,
+	pub Variant: &'a str,
 }
 
 use super::*;

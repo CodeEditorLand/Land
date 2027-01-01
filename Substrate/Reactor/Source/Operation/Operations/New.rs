@@ -24,36 +24,32 @@ use super::{
 	super::{Completion, Inner, Metrics, Registry},
 	Operations,
 };
-
 use crate::Actor::ProactorHandle;
 
 impl<T, E> Operations<T, E>
 where
 	T: Clone + Send + 'static,
-
 	E: Clone + Send + 'static,
-
 {
-
 	/// Build a runtime that routes completions to `proactor` and admits at
 	/// most `max_in_flight` operations at a time (clamped to
 	/// `1..=Semaphore::MAX_PERMITS`).
 	pub fn new(
-		proactor:ProactorHandle<Completion<T, E>>,
+		proactor: ProactorHandle<Completion<T, E>>,
 
-		max_in_flight:usize,
+		max_in_flight: usize,
 	) -> Self {
 		let max_in_flight = max_in_flight.clamp(1, Semaphore::MAX_PERMITS);
 
 		Self {
-			inner:Arc::new(Inner {
-				registry:Mutex::new(Registry::new()),
+			inner: Arc::new(Inner {
+				registry: Mutex::new(Registry::new()),
 
-				permits:Arc::new(Semaphore::new(max_in_flight)),
+				permits: Arc::new(Semaphore::new(max_in_flight)),
 
-				mailbox:proactor.port().clone(),
+				mailbox: proactor.port().clone(),
 
-				metrics:Metrics::new(),
+				metrics: Metrics::new(),
 
 				max_in_flight,
 			}),

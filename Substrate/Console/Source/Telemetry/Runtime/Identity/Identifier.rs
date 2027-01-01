@@ -2,9 +2,8 @@
 
 /// A nonzero random 64-bit identifier, for span and trace ids.
 pub fn Fn() -> u64 {
-
 	loop {
-		let Value:u64 = rand::random();
+		let Value: u64 = rand::random();
 
 		if Value != 0 {
 			return Value;

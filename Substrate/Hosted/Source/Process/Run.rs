@@ -55,45 +55,42 @@
 //!   reader aborted and its partial capture returned.
 
 /// Bytes requested from one pipe read; also the maximum forwarded chunk.
-const CHUNK:usize = 8192;
+const CHUNK: usize = 8192;
 
 /// How long readers may keep draining after the child or tree is gone.
-pub(crate) const DRAIN_GRACE:Duration = Duration::from_millis(200);
+pub(crate) const DRAIN_GRACE: Duration = Duration::from_millis(200);
 
 /// Runs `Specification` to a structured outcome asynchronously.
 pub async fn Await(
-	Specification:&Specification,
+	Specification: &Specification,
 
-	Cancel:&Cancellation,
+	Cancel: &Cancellation,
 ) -> Result<Outcome, Error> {
-
-	Await_Observed(Specification, Cancel, &|_PID:u32| {}).await
+	Await_Observed(Specification, Cancel, &|_PID: u32| {}).await
 }
 
 /// Runs `Specification` and reports the spawned PID to `Observed` immediately
 /// after a successful spawn.
 pub async fn Await_Observed(
-	Specification:&Specification,
+	Specification: &Specification,
 
-	Cancel:&Cancellation,
+	Cancel: &Cancellation,
 
-	Observed:&(dyn Fn(u32) + Send + Sync),
+	Observed: &(dyn Fn(u32) + Send + Sync),
 ) -> Result<Outcome, Error> {
-
 	let Started = Instant::now();
 
 	#[cfg(all(unix, not(target_family = "wasm")))]
 	let Before_Children = crate::Platform::Process::Usage::Read_Children();
 
-	let mut Spawn =
-		Command::from(super::Spawn::Build_Command(Specification)?);
+	let mut Spawn = Command::from(super::Spawn::Build_Command(Specification)?);
 
 	Spawn.kill_on_drop(true);
 
 	let mut Child = Spawn.spawn().map_err(|Cause| {
 		Error::Spawn {
-			Program:Specification.Program.display().to_string(),
-			Message:Cause.to_string(),
+			Program: Specification.Program.display().to_string(),
+			Message: Cause.to_string(),
 		}
 	})?;
 
@@ -111,9 +108,7 @@ pub async fn Await_Observed(
 	let Process_Lease = PID.and_then(|PID| {
 		crate::Platform::Process::Lease::Attach(
 			PID,
-
 			crate::Platform::Process::Policy::Owned,
-
 			Specification.KillGrace,
 		)
 		.ok()
@@ -129,9 +124,7 @@ pub async fn Await_Observed(
 
 			_ => Input_Handle.take(),
 		},
-
 		&Specification.Stdin,
-
 		Arc::clone(&Input_Error),
 	);
 
@@ -145,21 +138,15 @@ pub async fn Await_Observed(
 
 	let mut Stdout_Task = Spawn_Reader(
 		Child.stdout.take(),
-
 		Specification.Stdout.clone(),
-
 		Specification.OutputLimit,
-
 		Arc::clone(&Stdout),
 	);
 
 	let mut Stderr_Task = Spawn_Reader(
 		Child.stderr.take(),
-
 		Specification.Stderr.clone(),
-
 		Specification.OutputLimit,
-
 		Arc::clone(&Stderr),
 	);
 
@@ -238,7 +225,7 @@ pub async fn Await_Observed(
 	Drain(&mut Stdout_Task, &mut Stderr_Task, &mut Input_Task).await;
 
 	let Exit =
-		Exit.map_err(|Cause| Error::Wait { Message:Cause.to_string() })?;
+		Exit.map_err(|Cause| Error::Wait { Message: Cause.to_string() })?;
 
 	let ExitCode = Exit.code();
 
@@ -260,7 +247,6 @@ pub async fn Await_Observed(
 	#[cfg(all(unix, not(target_family = "wasm")))]
 	let Usage = crate::Platform::Process::Usage::Subtract(
 		Before_Children,
-
 		crate::Platform::Process::Usage::Read_Children(),
 	);
 
@@ -268,24 +254,23 @@ pub async fn Await_Observed(
 	let Usage = crate::Platform::Process::Usage::Usage::default();
 
 	Ok(Outcome {
-		Status:Settled,
+		Status: Settled,
 		ExitCode,
 		Success,
 		Stdout,
 		Stderr,
 		InputError,
-		Elapsed:Started.elapsed(),
+		Elapsed: Started.elapsed(),
 		Usage,
 	})
 }
 
 /// Runs `Specification` on a private runtime thread and blocks for the outcome.
 pub fn Block(
-	Specification:&Specification,
+	Specification: &Specification,
 
-	Cancel:&Cancellation,
+	Cancel: &Cancellation,
 ) -> Result<Outcome, Error> {
-
 	let Owned_Specification = Specification.clone();
 
 	let Owned_Cancel = Cancel.clone();
@@ -297,19 +282,19 @@ pub fn Block(
 				.enable_all()
 				.build()
 				.map_err(|Cause| {
-					Error::Runtime { Message:Cause.to_string() }
+					Error::Runtime { Message: Cause.to_string() }
 				})?;
 
 			Runtime.block_on(Await(&Owned_Specification, &Owned_Cancel))
 		})
-		.map_err(|Cause| Error::Runtime { Message:Cause.to_string() })?;
+		.map_err(|Cause| Error::Runtime { Message: Cause.to_string() })?;
 
 	match Worker.join() {
 		Ok(Result) => Result,
 
 		Err(_) => {
 			Err(Error::Runtime {
-				Message:String::from("blocking process worker panicked"),
+				Message: String::from("blocking process worker panicked"),
 			})
 		},
 	}
@@ -317,22 +302,19 @@ pub fn Block(
 
 /// Owns one reader task and aborts it if the run future is dropped.
 struct Abort_On_Drop {
-
 	/// Reader task, if this stream is piped.
-	Task:Option<JoinHandle<()>>,
+	Task: Option<JoinHandle<()>>,
 }
 
 impl Abort_On_Drop {
-
 	/// A slot with no task (inherited stream).
-	fn Empty() -> Self { Self { Task:None } }
+	fn Empty() -> Self { Self { Task: None } }
 
 	/// Takes the task handle out, leaving the slot empty.
 	fn Take(&mut self) -> Option<JoinHandle<()>> { self.Task.take() }
 }
 
 impl Drop for Abort_On_Drop {
-
 	fn drop(&mut self) {
 		if let Some(Task) = self.Task.take() {
 			Task.abort();
@@ -342,17 +324,16 @@ impl Drop for Abort_On_Drop {
 
 /// Spawns a reader for one piped stream; inherited streams have no task.
 fn Spawn_Reader<R>(
-	Stream:Option<R>,
+	Stream: Option<R>,
 
-	Mode:Output,
+	Mode: Output,
 
-	Limit:usize,
+	Limit: usize,
 
-	Capture:Arc<Mutex<Capture>>,
+	Capture: Arc<Mutex<Capture>>,
 ) -> Abort_On_Drop
 where
 	R: AsyncRead + Unpin + Send + 'static, {
-
 	let Some(Reader) = Stream else {
 		return Abort_On_Drop::Empty();
 	};
@@ -361,18 +342,17 @@ where
 		Read_All(Reader, Mode, Limit, Capture).await;
 	});
 
-	Abort_On_Drop { Task:Some(Task) }
+	Abort_On_Drop { Task: Some(Task) }
 }
 
 /// Spawns the stdin writer for `Stdin::Bytes`; other modes have no task.
 fn Spawn_Writer(
-	Sink:Option<tokio::process::ChildStdin>,
+	Sink: Option<tokio::process::ChildStdin>,
 
-	Mode:&Stdin,
+	Mode: &Stdin,
 
-	Slot:Arc<Mutex<Option<String>>>,
+	Slot: Arc<Mutex<Option<String>>>,
 ) -> Abort_On_Drop {
-
 	let Stdin::Bytes(Bytes) = Mode else {
 		return Abort_On_Drop::Empty();
 	};
@@ -393,21 +373,20 @@ fn Spawn_Writer(
 		let _ = Sink.shutdown().await;
 	});
 
-	Abort_On_Drop { Task:Some(Task) }
+	Abort_On_Drop { Task: Some(Task) }
 }
 
 /// Reads one stream to EOF, applying the capture limit and stream forwarding.
 pub(crate) async fn Read_All<R>(
-	mut Reader:R,
+	mut Reader: R,
 
-	Mode:Output,
+	Mode: Output,
 
-	Limit:usize,
+	Limit: usize,
 
-	Capture:Arc<Mutex<Capture>>,
+	Capture: Arc<Mutex<Capture>>,
 ) where
 	R: AsyncRead + Unpin, {
-
 	let mut Buffer = vec![0u8; CHUNK];
 
 	let mut Sender = match &Mode {
@@ -450,13 +429,12 @@ pub(crate) async fn Read_All<R>(
 /// Waits for reader and writer tasks up to `DRAIN_GRACE`, then aborts what
 /// remains.
 async fn Drain(
-	Stdout:&mut Abort_On_Drop,
+	Stdout: &mut Abort_On_Drop,
 
-	Stderr:&mut Abort_On_Drop,
+	Stderr: &mut Abort_On_Drop,
 
-	Input:&mut Abort_On_Drop,
+	Input: &mut Abort_On_Drop,
 ) {
-
 	let Wait = async {
 		if let Some(Task) = Stdout.Task.as_mut() {
 			let _ = Task.await;
@@ -515,5 +493,4 @@ use super::{
 	Stdin,
 	Terminate,
 };
-
 use crate::Poison::Recover::Fn as Recover;

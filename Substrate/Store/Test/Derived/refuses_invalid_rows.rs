@@ -2,39 +2,37 @@
 
 #[test]
 fn Fn() {
-
 	let Valid = Row::DerivedRowType {
-		Kind:Kind::DerivedKindEnum::MainThreadProtocol,
+		Kind: Kind::DerivedKindEnum::MainThreadProtocol,
 
-		Key:String::from("protocol.request"),
+		Key: String::from("protocol.request"),
 
-		Values:vec![
+		Values: vec![
 			Column::DerivedColumn {
-				Name:String::from("Direction"),
+				Name: String::from("Direction"),
 
-				Value:Value::DerivedValueEnum::Text(String::from("CocoonToMain")),
+				Value: Value::DerivedValueEnum::Text(String::from(
+					"CocoonToMain",
+				)),
 			},
-
 			Column::DerivedColumn {
-				Name:String::from("ParameterShape"),
+				Name: String::from("ParameterShape"),
 
-				Value:Value::DerivedValueEnum::TextList(vec![
+				Value: Value::DerivedValueEnum::TextList(vec![
 					String::from("id"),
-
 					String::from("payload"),
 				]),
 			},
-
 			Column::DerivedColumn {
-				Name:String::from("Event"),
+				Name: String::from("Event"),
 
-				Value:Value::DerivedValueEnum::Flag(true),
+				Value: Value::DerivedValueEnum::Flag(true),
 			},
 		],
 
-		Provenance:String::from("Test.Derived"),
+		Provenance: String::from("Test.Derived"),
 
-		Source_Digest:"0123456789abcdef".repeat(4),
+		Source_Digest: "0123456789abcdef".repeat(4),
 	};
 
 	let Encoded = Codec::Encode(&Valid).expect("encodes");
@@ -131,9 +129,9 @@ fn Fn() {
 	let mut Duplicate_Column = Valid.clone();
 
 	Duplicate_Column.Values.push(Column::DerivedColumn {
-		Name:String::from("Arity"),
+		Name: String::from("Arity"),
 
-		Value:Value::DerivedValueEnum::Unsigned(3),
+		Value: Value::DerivedValueEnum::Unsigned(3),
 	});
 
 	assert!(Duplicate_Column.Validate().is_err());
@@ -164,8 +162,11 @@ fn Fn() {
 	}
 
 	assert!(
-		LibraryStore::Derived::Read::Fn(&Raw, Kind::DerivedKindEnum::MainThreadProtocol)
-			.is_err()
+		LibraryStore::Derived::Read::Fn(
+			&Raw,
+			Kind::DerivedKindEnum::MainThreadProtocol
+		)
+		.is_err()
 	);
 
 	let _ = std::fs::remove_file(&Raw);
@@ -182,13 +183,10 @@ fn Fn() {
 		let Write = DB.begin_write().expect("begins");
 
 		{
-			let Metadata:redb::TableDefinition<
+			let Metadata: redb::TableDefinition<
 				'static,
-
 				&'static str,
-
 				&'static [u8],
-
 			> = redb::TableDefinition::new("Metadata");
 
 			let mut Table = Write.open_table(Metadata).expect("opens");
@@ -206,9 +204,11 @@ fn Fn() {
 		Write.commit().expect("commits");
 	}
 
-	let Problem =
-		LibraryStore::Derived::Read::Fn(&Store, Kind::DerivedKindEnum::MainThreadProtocol)
-			.expect_err("schema mismatch is refused");
+	let Problem = LibraryStore::Derived::Read::Fn(
+		&Store,
+		Kind::DerivedKindEnum::MainThreadProtocol,
+	)
+	.expect_err("schema mismatch is refused");
 
 	assert!(Problem.contains("schema"), "problem was: {Problem}");
 

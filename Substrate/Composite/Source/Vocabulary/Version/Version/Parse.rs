@@ -1,12 +1,11 @@
 //! # Composite::Vocabulary::Version::Version::Parse: Version::Parse
 
 impl Version {
-
 	/// Parse a canonical `major.minor[.patch]` version.
 	///
 	/// Components are ASCII decimal digits without a leading zero (except `0`),
 	/// and each must fit in a `u32`.
-	pub fn Parse(Text:&str) -> Option<Self> {
+	pub fn Parse(Text: &str) -> Option<Self> {
 		let mut Parts = Text.split('.');
 
 		let Major = Parse_Part(Parts.next()?)?;
@@ -28,5 +27,4 @@ impl Version {
 }
 
 use super::VersionVersion as Version;
-
 use crate::Vocabulary::Version::Parse_Part::Fn as Parse_Part;

@@ -2,9 +2,8 @@
 
 /// Read one parsed type tail back into a model type.
 pub(in crate::TypeScript::Machine) fn Fn(
-	Type:&TSType<'_>,
+	Type: &TSType<'_>,
 ) -> Option<Model::Type::TypeScriptModelEnum> {
-
 	match Type {
 		TSType::TSTypeReference(Ref) => {
 			let Name = match &Ref.type_name {
@@ -15,13 +14,16 @@ pub(in crate::TypeScript::Machine) fn Fn(
 
 			match &Ref.type_arguments {
 				Some(Arguments) => {
-					let mut Params:Vec<Model::Type::TypeScriptModelEnum> = Vec::new();
+					let mut Params: Vec<Model::Type::TypeScriptModelEnum> =
+						Vec::new();
 
 					for Each in &Arguments.params {
 						Params.push(Fn(Each)?);
 					}
 
-					Some(Model::Type::TypeScriptModelEnum::Generic(Name, Params))
+					Some(Model::Type::TypeScriptModelEnum::Generic(
+						Name, Params,
+					))
 				},
 
 				None => Some(Model::Type::TypeScriptModelEnum::Named(Name)),
@@ -29,18 +31,16 @@ pub(in crate::TypeScript::Machine) fn Fn(
 		},
 
 		TSType::TSTypeOperatorType(Operator)
-
 			if matches!(
 				Operator.operator,
-
 				TSTypeOperatorOperator::Readonly
 			) =>
 		{
 			match &Operator.type_annotation {
 				TSType::TSArrayType(Array) => {
-					Some(Model::Type::TypeScriptModelEnum::ReadonlyArray(Box::new(Fn(
-						&Array.element_type,
-					)?)))
+					Some(Model::Type::TypeScriptModelEnum::ReadonlyArray(
+						Box::new(Fn(&Array.element_type)?),
+					))
 				},
 
 				_ => None,
@@ -80,7 +80,9 @@ pub(in crate::TypeScript::Machine) fn Fn(
 		},
 
 		TSType::TSUndefinedKeyword(_) => {
-			Some(Model::Type::TypeScriptModelEnum::Named("undefined".to_string()))
+			Some(Model::Type::TypeScriptModelEnum::Named(
+				"undefined".to_string(),
+			))
 		},
 
 		TSType::TSObjectKeyword(_) => {
@@ -96,11 +98,14 @@ pub(in crate::TypeScript::Machine) fn Fn(
 		},
 
 		TSType::TSArrayType(Array) => {
-			Some(Model::Type::TypeScriptModelEnum::Array(Box::new(Fn(&Array.element_type)?)))
+			Some(Model::Type::TypeScriptModelEnum::Array(Box::new(Fn(
+				&Array.element_type
+			)?)))
 		},
 
 		TSType::TSTupleType(Tuple) => {
-			let mut Elements:Vec<Model::Type::TypeScriptModelEnum> = Vec::new();
+			let mut Elements: Vec<Model::Type::TypeScriptModelEnum> =
+				Vec::new();
 
 			for Each in &Tuple.element_types {
 				Elements.push(Fn(Each.as_ts_type()?)?);
@@ -110,7 +115,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 		},
 
 		TSType::TSUnionType(Union) => {
-			let mut Types:Vec<Model::Type::TypeScriptModelEnum> = Vec::new();
+			let mut Types: Vec<Model::Type::TypeScriptModelEnum> = Vec::new();
 
 			for Each in &Union.types {
 				Types.push(Fn(Each)?);
@@ -138,7 +143,6 @@ pub(in crate::TypeScript::Machine) fn Fn(
 use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -164,9 +168,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::Model;

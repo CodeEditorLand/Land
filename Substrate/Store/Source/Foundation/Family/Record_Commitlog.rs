@@ -2,9 +2,8 @@
 
 /// Append one `Commitlog` row for the transaction's write set before commit.
 /// A transaction with no writes (read-only) appends nothing.
-pub(super) fn Fn(Write:&redb::WriteTransaction) -> Result<(), String> {
-
-	let Writes:Vec<String> =
+pub(super) fn Fn(Write: &redb::WriteTransaction) -> Result<(), String> {
+	let Writes: Vec<String> =
 		Pending_Writes.with(|Cell| Cell.borrow_mut().drain(..).collect());
 
 	if Writes.is_empty() {
@@ -17,7 +16,7 @@ pub(super) fn Fn(Write:&redb::WriteTransaction) -> Result<(), String> {
 		Tabular::Storage::Table::Foundation::Store::Commitlog::Const
 	)))?;
 
-	let mut Seq:u64 = 1;
+	let mut Seq: u64 = 1;
 
 	if let Some((Last, _)) = S!(Try(Table.last()))? {
 		if let Ok(Prev) = Last.value().parse::<u64>() {
@@ -28,16 +27,17 @@ pub(super) fn Fn(Write:&redb::WriteTransaction) -> Result<(), String> {
 	let Row = crate::Flow::Commitlog::Type {
 		Digest,
 
-		Outcome:Some(String::from("Ok")),
+		Outcome: Some(String::from("Ok")),
 
-		Reducer:Some(crate::Flow::Reducer::Active::Fn()),
+		Reducer: Some(crate::Flow::Reducer::Active::Fn()),
 
 		Seq,
 
 		Writes,
 	};
 
-	let Bytes = S!(Try(crate::Foundation::Family::Codec::Encode(&Row.Key(), &Row)))?;
+	let Bytes =
+		S!(Try(crate::Foundation::Family::Codec::Encode(&Row.Key(), &Row)))?;
 
 	S!(Try(Table.insert(Row.Key().as_str(), Bytes.as_slice())))?;
 
@@ -54,13 +54,11 @@ pub(super) fn Fn(Write:&redb::WriteTransaction) -> Result<(), String> {
 
 	let Schema_Bytes = S!(Try(crate::Foundation::Metadata::Encode(
 		&Tabular::Storage::Table::Metadata_For::Fn("commitlog"),
-
 		&Schema_Row
 	)))?;
 
 	S!(Try(Meta.insert(
 		Tabular::Storage::Table::Metadata_For::Fn("commitlog").as_str(),
-
 		Schema_Bytes.as_slice(),
 	)))?;
 
@@ -68,11 +66,8 @@ pub(super) fn Fn(Write:&redb::WriteTransaction) -> Result<(), String> {
 
 	let Digest_Row = serde_json::json!({ "Digest": Table_Digest });
 
-	let Digest_Bytes = S!(Try(crate::Foundation::Metadata::Encode(
-		&Digest_Key,
-
-		&Digest_Row
-	)))?;
+	let Digest_Bytes =
+		S!(Try(crate::Foundation::Metadata::Encode(&Digest_Key, &Digest_Row)))?;
 
 	S!(Try(Meta.insert(Digest_Key.as_str(), Digest_Bytes.as_slice())))?;
 

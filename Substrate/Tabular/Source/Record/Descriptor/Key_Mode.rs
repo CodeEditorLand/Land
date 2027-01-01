@@ -2,7 +2,6 @@
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DescriptorKey_Mode {
-
 	/// One key per row (the default).
 	Full,
 
@@ -14,7 +13,6 @@ pub enum DescriptorKey_Mode {
 }
 
 impl DescriptorKey_Mode {
-
 	/// Canonical key mode label.
 	pub const fn As_Str(self) -> &'static str {
 		match self {

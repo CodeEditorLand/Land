@@ -8,8 +8,8 @@
 //!   free-page ratio and write amplification cap) and returns whether
 //!   compaction made progress (redb moved pages or the file shrank); an absent
 //!   database is `Ok(false)` and creates nothing, and thresholds or no-op
-//!   suppression skip the compaction itself (measurement uses one empty
-//!   aborted write transaction for redb's `DatabaseStats`).
+//!   suppression skip the compaction itself (measurement uses one empty aborted
+//!   write transaction for redb's `DatabaseStats`).
 //! - `MUST` run only after every session on the database has been dropped: redb
 //!   refuses compaction while a read or write transaction is open, and the
 //!   shared single-writer open refuses a second writer in the same process.
@@ -28,16 +28,13 @@
 /// Compact the cache database, reclaiming freed pages when the scheduler allows
 /// it.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
+	Configuration: &Hosted::FactScan::Configuration::FactScanConfigurationRow,
 ) -> Result<bool, String> {
-
 	let Path = super::Path::Fn(Configuration);
 
 	let Outcome = crate::Derived::Compact::Schedule::Fn(
 		&Path,
-
 		"fact-cache",
-
 		&crate::Derived::Compact::Policy::Default(),
 	)?;
 

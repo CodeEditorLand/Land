@@ -12,7 +12,6 @@
 //! - Pure conversion; does not check that the path exists.
 
 /// Canonical `file://` URL for an absolute filesystem path, if representable.
-pub fn Fn(Path:&std::path::Path) -> Option<String> {
-
+pub fn Fn(Path: &std::path::Path) -> Option<String> {
 	url::Url::from_file_path(Path).ok().map(|URL| URL.to_string())
 }

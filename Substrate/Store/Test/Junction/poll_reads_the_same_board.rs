@@ -6,25 +6,19 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("poll");
 
 	LibraryStore::Runtime::Publish::Fn(
 		&Fixture.Store(),
-
 		"Rest",
-
 		"Tree",
-
 		&Fixture.Tree(),
-
 		"Server",
 	)
 	.expect("publishes");
 
 	let Ready = LibraryStore::Runtime::Poll::Fn(
 		&Fixture.Store(),
-
 		&[Need("Rest", "Tree", "")],
 	)
 	.expect("polls");
@@ -38,7 +32,6 @@ fn Fn() {
 
 	let Stale = LibraryStore::Runtime::Poll::Fn(
 		&Fixture.Store(),
-
 		&[Need("Rest", "Tree", "Server")],
 	)
 	.expect("polls");
@@ -47,9 +40,7 @@ fn Fn() {
 
 	assert!(
 		Stale.Waiting[0].contains("digest mismatch"),
-
 		"the refusal must name the mismatch, got: {:?}",
-
 		Stale.Waiting
 	);
 }

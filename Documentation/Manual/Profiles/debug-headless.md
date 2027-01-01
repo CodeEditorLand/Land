@@ -11,7 +11,7 @@
 
 ## When to use this build
 
-Use this when you need the Node shell and the [Cocoon][Cocoon] 🦋 extension host without any workbench UI.
+Use this when you need the Node shell and the [`Cocoon`][Cocoon] 🦋 extension host without any workbench UI.
 
 This profile selects the **Headless** preset and resolves to the `Node` shell with the **NodeFirst** icon (`nodefirst`). Its shell default flavor list is `NodeFirst`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `ExtensionHost` [`Rest`][Rest] ⛱️ product.
 

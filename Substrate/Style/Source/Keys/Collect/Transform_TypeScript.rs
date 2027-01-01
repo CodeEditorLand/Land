@@ -10,8 +10,7 @@
 //! - Replaces only the entry spans through `Sort::Fn`.
 
 /// Sort the keys of one script source.
-pub fn Fn(Source:&str, Path:&Path) -> String {
-
+pub fn Fn(Source: &str, Path: &Path) -> String {
 	let Language = match super::Language::Fn(Path) {
 		Some(Each) => Each,
 
@@ -29,12 +28,14 @@ pub fn Fn(Source:&str, Path:&Path) -> String {
 		false => return Source.to_string(),
 	}
 
-	let mut Collector =
-		super::Script_Collector::CollectScript_Collector { Source, Containers:Vec::new() };
+	let mut Collector = super::Script_Collector::CollectScript_Collector {
+		Source,
+		Containers: Vec::new(),
+	};
 
 	Syntactic::TypeScript::Traverse::Fn(&Parsed.program, &mut Collector);
 
-	let Comments:Vec<(usize, usize)> = Parsed
+	let Comments: Vec<(usize, usize)> = Parsed
 		.program
 		.comments
 		.iter()

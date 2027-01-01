@@ -2,10 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `DecideEligible`: one eligible binding (`Candidate`) and the `Site` index of the
-//!   statement that reads it, relative to the statements after the binding.
-//! - `Fn::Fn(Block:&Block, Options:&Contract::Options::ContractOptionsRow) -> Vec<Struct>`:
-//!   every eligible binding in `Block`, in statement order.
+//! - `DecideEligible`: one eligible binding (`Candidate`) and the `Site` index
+//!   of the statement that reads it, relative to the statements after the
+//!   binding.
+//! - `Fn::Fn(Block:&Block, Options:&Contract::Options::ContractOptionsRow) ->
+//!   Vec<Struct>`: every eligible binding in `Block`, in statement order.
 //! - `MUST` accept a binding only when `Analyze::Safe::Fn::Fn` passes,
 //!   `Analyze::Count::Fn` reports exactly one read, a loop read has a literal
 //!   initialiser (or a crossable one whose free names are unused after the
@@ -35,13 +36,12 @@
 /// One binding that passed every predicate and the statement that reads it.
 #[derive(Debug, Clone)]
 pub struct DecideEligible {
-
 	/// The binding: its name, statement index and cloned initialiser.
-	pub Candidate:Candidate::DecideCandidate,
+	pub Candidate: Candidate::DecideCandidate,
 
 	/// The index of the reading statement, relative to the statements after
 	/// the binding.
-	pub Site:usize,
+	pub Site: usize,
 }
 
 pub mod Fn;

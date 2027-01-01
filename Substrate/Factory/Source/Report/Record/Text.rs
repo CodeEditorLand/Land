@@ -10,7 +10,6 @@
 //! - Delegates joining and cleaning to the canonical record row.
 
 /// Render the record as one tab-separated line.
-pub fn Fn(Record:&super::Struct) -> String {
-
+pub fn Fn(Record: &super::Struct) -> String {
 	Evidential::Record::Row::Line(Record)
 }

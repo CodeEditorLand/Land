@@ -19,7 +19,8 @@
 //!
 //! Implementation detail: `Known` is used by `Fn` and `Deserialize` alone.
 //!
-//! Schema index: this file holds `Schema::IdentitySchema` and declares its children.
+//! Schema index: this file holds `Schema::IdentitySchema` and declares its
+//! children.
 
 pub mod Current;
 
@@ -49,7 +50,6 @@ pub type SchemaContainer = Carrier::Container<SchemaKind>;
 pub type SchemaNotice = Carrier::Notice<SchemaKind>;
 
 impl IdentitySchema {
-
 	/// Wraps one identity schema row in one canonical Container row.
 	pub fn Into_Container(
 		&self,

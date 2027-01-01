@@ -16,8 +16,8 @@
 //! - The per-verb helpers below still read an argv-shaped `Arguments` slice
 //!   built by `Fn` from the typed `CLI::Verb` fields.
 //!
-//! Because: an exhaustive `match` over `CLI::Verb::CLIVerbEnum` means a new verb
-//! cannot be parsed and then silently ignored.
+//! Because: an exhaustive `match` over `CLI::Verb::CLIVerbEnum` means a new
+//! verb cannot be parsed and then silently ignored.
 //!
 //! ## Leaves
 //!
@@ -46,8 +46,7 @@ pub mod Action;
 /// # Errors
 ///
 /// Returns a message when no verb was given.
-pub fn Fn(Verb:Option<CLIVerbEnum>) -> Result<(), String> {
-
+pub fn Fn(Verb: Option<CLIVerbEnum>) -> Result<(), String> {
 	macro_rules! Args {
 		($($Word:expr),+ $(,)?) => {
 			vec![$(String::from($Word)),+]
@@ -61,7 +60,9 @@ pub fn Fn(Verb:Option<CLIVerbEnum>) -> Result<(), String> {
 			));
 		},
 
-		Some(CLIVerbEnum::Ask { Store }) => Query::Ask::Fn(&Args!("ask", Store)),
+		Some(CLIVerbEnum::Ask { Store }) => {
+			Query::Ask::Fn(&Args!("ask", Store))
+		},
 
 		Some(CLIVerbEnum::Poll { Store, Need }) => {
 			let mut Arguments = Args!("poll", Store);
@@ -93,7 +94,9 @@ pub fn Fn(Verb:Option<CLIVerbEnum>) -> Result<(), String> {
 			Table::Machines::Fn(&Args!("machines", Store))
 		},
 
-		Some(CLIVerbEnum::Plans { Store }) => Table::Plans::Fn(&Args!("plans", Store)),
+		Some(CLIVerbEnum::Plans { Store }) => {
+			Table::Plans::Fn(&Args!("plans", Store))
+		},
 
 		Some(CLIVerbEnum::PlanShow { Store, ID }) => {
 			Table::Plan_Show::Fn(&Args!("plan-show", Store, ID))
@@ -169,7 +172,9 @@ pub fn Fn(Verb:Option<CLIVerbEnum>) -> Result<(), String> {
 			Table::Routes::Fn(&Args!("routes", Store))
 		},
 
-		Some(CLIVerbEnum::Rails { Store }) => Table::Rails::Fn(&Args!("rails", Store)),
+		Some(CLIVerbEnum::Rails { Store }) => {
+			Table::Rails::Fn(&Args!("rails", Store))
+		},
 
 		Some(CLIVerbEnum::Project { Store, Element, Dir }) => {
 			Action::Project::Fn(&Args!("project", Store, Element, Dir))
@@ -271,7 +276,9 @@ pub fn Fn(Verb:Option<CLIVerbEnum>) -> Result<(), String> {
 			Query::Eval::Fn(&Args!("eval", Store, Key))
 		},
 
-		Some(CLIVerbEnum::Route { Store }) => Table::Route::Fn(&Args!("route", Store)),
+		Some(CLIVerbEnum::Route { Store }) => {
+			Table::Route::Fn(&Args!("route", Store))
+		},
 
 		Some(CLIVerbEnum::Plan { Store, ID, File, Revision, Derivation }) => {
 			Table::Plan::Fn(&Args!(
@@ -299,7 +306,6 @@ pub fn Fn(Verb:Option<CLIVerbEnum>) -> Result<(), String> {
 		}) => {
 			Lifecycle::Change::Fn(&Args!(
 				"change", Store, Path, Before, After, Predicate, Gate, Verdict,
-
 				At
 			))
 		},

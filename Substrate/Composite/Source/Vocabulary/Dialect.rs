@@ -4,8 +4,8 @@
 //!
 //! - `Dialect` carries `Name`, `Version` and `Operations`.
 //! - `Operation` is the closed assembly-operation family: `DialectOperation`
-//!   exposes the canonical `capability` and `material` labels (`ALL`,
-//!   `As_Str`, `From_Str`) read by the Exchange dialect catalog and exports.
+//!   exposes the canonical `capability` and `material` labels (`ALL`, `As_Str`,
+//!   `From_Str`) read by the Exchange dialect catalog and exports.
 //! - `Check` MUST refuse an empty name, version or operation list, a name
 //!   without a namespace dot, whitespace in any name, and duplicate operations.
 //! - `Has` MUST answer whether the dialect declares one operation.

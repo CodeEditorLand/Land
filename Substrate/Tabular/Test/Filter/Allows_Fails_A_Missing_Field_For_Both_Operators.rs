@@ -2,16 +2,11 @@
 
 #[test]
 fn Fn() {
-
 	let Row = Carrier::TypeDescriptor::New(
 		String::from("Tabular.Family.Example"),
-
 		String::from("Example"),
-
 		Carrier::TypeFamily::Enum::Structure,
-
 		Carrier::TypeCategory::Enum::Schema,
-
 		Carrier::MetaType::Enum::Structure,
 	)
 	.With_Role(Carrier::TypeRole::Enum::Container)

@@ -11,6 +11,5 @@
 
 /// The interval of an `Every:<seconds>` (or `Every:<seconds>@<instant>`) time.
 pub fn Fn(At: &str) -> Option<i64> {
-
 	At.strip_prefix("Every:")?.split('@').next()?.parse::<i64>().ok()
 }

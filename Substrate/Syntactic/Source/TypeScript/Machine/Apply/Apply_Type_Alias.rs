@@ -2,13 +2,12 @@
 
 /// Apply one generated type alias to a parsed alias declaration.
 pub(in crate::TypeScript::Machine) fn Fn<'a>(
-	Decl:&mut TSTypeAliasDeclaration<'a>,
+	Decl: &mut TSTypeAliasDeclaration<'a>,
 
-	Declaration:&Model::Declare::Patch::DeclarePatch,
+	Declaration: &Model::Declare::Patch::DeclarePatch,
 
-	Allocator:&'a Allocator,
+	Allocator: &'a Allocator,
 ) -> Result<(), String> {
-
 	Decl.type_annotation = match &Declaration.Body.Type {
 		Some(Type) => Parse_Type(Type, Allocator)?,
 
@@ -21,7 +20,6 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -47,9 +45,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

@@ -13,7 +13,8 @@
 //!   Placeholder hole with its closed PlaceholderState.
 //! - `ContainerMeasurement` MUST persist one Container-typed measurement with a
 //!   closed ContainerDimension and the single unit `C`.
-//! - Every row is declared through `Family!`; no parallel table or cache exists.
+//! - Every row is declared through `Family!`; no parallel table or cache
+//!   exists.
 //!
 //! ## Limits
 //!

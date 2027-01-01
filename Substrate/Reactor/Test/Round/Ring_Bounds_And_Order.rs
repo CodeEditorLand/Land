@@ -15,7 +15,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut ring = Ring::new(3);
 
 	assert_eq!(ring.capacity(), 3);
@@ -108,7 +107,6 @@ fn Fn() {
 
 #[test]
 fn Zero_Capacity_Retains_Nothing() {
-
 	let mut ring = Ring::<u32>::new(0);
 
 	assert_eq!(ring.capacity(), 0);

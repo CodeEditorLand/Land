@@ -8,15 +8,14 @@
 /// static declaration names `From`, or `Fault::Refusal` when the edits
 /// overlap or drift.
 pub fn Fn(
-	Source:&str,
+	Source: &str,
 
-	FilePath:&str,
+	FilePath: &str,
 
-	From:&str,
+	From: &str,
 
-	To:&str,
+	To: &str,
 ) -> Result<String, Fault> {
-
 	let From = From.to_string();
 
 	let To = To.to_string();
@@ -25,19 +24,16 @@ pub fn Fn(
 
 	crate::TypeScript::Rewrite::Fn::Fn(
 		Source,
-
 		FilePath,
-
 		move |Program, Edits| {
 			let mut Collector =
-				Collector { From:From.clone(), Spans:Vec::new() };
+				Collector { From: From.clone(), Spans: Vec::new() };
 
 			Traverse::Fn(Program, &mut Collector);
 
 			if Collector.Spans.is_empty() {
 				return Err(Fault::Missing(format!(
 					"module source `{}`",
-
 					Collector.From
 				)));
 			}
@@ -61,15 +57,13 @@ pub fn Fn(
 
 /// The module-source literal spans one walk found.
 struct Collector {
+	From: String,
 
-	From:String,
-
-	Spans:Vec<Span>,
+	Spans: Vec<Span>,
 }
 
 impl<'a> Visit<'a> for Collector {
-
-	fn visit_import_declaration(&mut self, It:&ImportDeclaration<'a>) {
+	fn visit_import_declaration(&mut self, It: &ImportDeclaration<'a>) {
 		if It.source.value.as_str() == Some(self.From.as_str()) {
 			self.Spans.push(It.source.span);
 		}
@@ -77,7 +71,10 @@ impl<'a> Visit<'a> for Collector {
 		walk::walk_import_declaration(self, It);
 	}
 
-	fn visit_export_from_declaration(&mut self, It:&ExportFromDeclaration<'a>) {
+	fn visit_export_from_declaration(
+		&mut self,
+		It: &ExportFromDeclaration<'a>,
+	) {
 		if It.source.value.as_str() == Some(self.From.as_str()) {
 			self.Spans.push(It.source.span);
 		}
@@ -85,7 +82,7 @@ impl<'a> Visit<'a> for Collector {
 		walk::walk_export_from_declaration(self, It);
 	}
 
-	fn visit_export_all_declaration(&mut self, It:&ExportAllDeclaration<'a>) {
+	fn visit_export_all_declaration(&mut self, It: &ExportAllDeclaration<'a>) {
 		if It.source.value.as_str() == Some(self.From.as_str()) {
 			self.Spans.push(It.source.span);
 		}
@@ -99,7 +96,6 @@ use oxc_ast::ast::{
 	ExportFromDeclaration,
 	ImportDeclaration,
 };
-
 use oxc_span::Span;
 
 use crate::TypeScript::{

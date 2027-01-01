@@ -3,13 +3,12 @@
 /// Type-check `Source` as if it were at `Path` over the shared overlay and
 /// capture system, appending the overlay path to `Arguments`.
 pub(in crate::TypeScript::Validate) fn Fn(
-	Source:&str,
+	Source: &str,
 
-	Path:&Path,
+	Path: &Path,
 
-	mut Arguments:Vec<String>,
+	mut Arguments: Vec<String>,
 ) -> Result<Report, String> {
-
 	let CWD = Current()?;
 
 	let Absolute = match Path.is_absolute() {
@@ -29,7 +28,7 @@ pub(in crate::TypeScript::Validate) fn Fn(
 		.map(|Each| Normalise(&Each.display().to_string()))
 		.unwrap_or_default();
 
-	let Inner:&'static dyn FS =
+	let Inner: &'static dyn FS =
 		Box::leak(Box::new(bundled::wrap_fs(osvfs::fs())));
 
 	let Replacement = Source.to_string();
@@ -48,46 +47,42 @@ pub(in crate::TypeScript::Validate) fn Fn(
 
 	let Wrapped = wrapvfs::wrap(
 		Inner,
-
 		wrapvfs::Replacements {
-			directory_exists:Some({
+			directory_exists: Some({
 				let ParentKey = Parent.clone();
 
-				Box::new(move |Name:&str| {
+				Box::new(move |Name: &str| {
 					(!ParentKey.is_empty() && Normalise(Name) == ParentKey)
-
 						|| Inner.directory_exists(Name)
 				})
 			}),
 
-			file_exists:Some({
+			file_exists: Some({
 				let OverlayKey = OverlayKey.clone();
 
 				let CanonicalKey = CanonicalKey.clone();
 
-				Box::new(move |Name:&str| {
+				Box::new(move |Name: &str| {
 					let Clean = Normalise(Name);
 
 					Clean == OverlayKey
 						|| (!CanonicalKey.is_empty() && Clean == CanonicalKey)
-
 						|| Inner.file_exists(Name)
 				})
 			}),
 
-			read_file:Some({
+			read_file: Some({
 				let OverlayKey = OverlayKey.clone();
 
 				let CanonicalKey = CanonicalKey.clone();
 
 				let Replacement = Replacement.clone();
 
-				Box::new(move |Name:&str| {
+				Box::new(move |Name: &str| {
 					let Clean = Normalise(Name);
 
 					match Clean == OverlayKey
 						|| (!CanonicalKey.is_empty() && Clean == CanonicalKey)
-
 					{
 						true => Some(Replacement.clone()),
 
@@ -96,19 +91,18 @@ pub(in crate::TypeScript::Validate) fn Fn(
 				})
 			}),
 
-			stat:Some({
+			stat: Some({
 				let OverlayKey = OverlayKey.clone();
 
 				let CanonicalKey = CanonicalKey.clone();
 
 				let Name = Name.clone();
 
-				Box::new(move |Name_At:&str| {
+				Box::new(move |Name_At: &str| {
 					let Clean = Normalise(Name_At);
 
 					match Clean == OverlayKey
 						|| (!CanonicalKey.is_empty() && Clean == CanonicalKey)
-
 					{
 						true => {
 							match Inner.stat(Name_At) {
@@ -116,13 +110,13 @@ pub(in crate::TypeScript::Validate) fn Fn(
 
 								None => {
 									Some(FileInfo {
-										name:Name.clone(),
+										name: Name.clone(),
 
-										size:Size,
+										size: Size,
 
-										mode:FileMode::None,
+										mode: FileMode::None,
 
-										mod_time:None,
+										mod_time: None,
 									})
 								},
 							}
@@ -150,16 +144,12 @@ use std::{
 };
 
 use tsrs_ast::Diagnostic as Compiler_Diagnostic;
-
 use tsrs_core::P;
-
 use tsrs_diagnostics::Category;
-
 use tsrs_execute::{
 	execute,
 	tsc::{ReadWriteCloser, System},
 };
-
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
 
 use crate::TypeScript::Validate::{

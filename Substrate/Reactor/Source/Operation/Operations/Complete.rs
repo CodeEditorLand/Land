@@ -23,24 +23,20 @@ use super::{
 	super::{CompletionStatus, Outcome, Settle_Impl},
 	Operations,
 };
-
 use crate::RequestKey;
 
 impl<T, E> Operations<T, E>
 where
 	T: Clone + Send + 'static,
-
 	E: Clone + Send + 'static,
-
 {
-
 	/// Deliver an externally produced outcome for `key`.
 	pub async fn complete(
 		&self,
 
-		key:RequestKey,
+		key: RequestKey,
 
-		outcome:Outcome<T, E>,
+		outcome: Outcome<T, E>,
 	) -> CompletionStatus {
 		Settle_Impl::settle(&self.inner, key, outcome).await
 	}

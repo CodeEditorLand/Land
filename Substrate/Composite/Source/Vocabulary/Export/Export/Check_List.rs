@@ -1,14 +1,13 @@
 //! # Composite::Vocabulary::Export::Export::Check_List: Export::Check_List
 
 impl Export {
-
 	/// Check one list for empty and duplicate entries.
 	pub(super) fn Check_List(
-		ID:&str,
+		ID: &str,
 
-		Label:&str,
+		Label: &str,
 
-		List:&[String],
+		List: &[String],
 	) -> Result<(), String> {
 		let mut Seen = bbtree::unsync::BBTreeSet::new();
 
@@ -18,13 +17,9 @@ impl Export {
 			}
 
 			if Each.contains(',')
-
 				|| Each.contains('|')
-
 				|| Each.contains('\n')
-
 				|| Each.contains('\r')
-
 			{
 				return Err(format!(
 					"export `{ID}` {Label} `{Each}` contains a delimiter"

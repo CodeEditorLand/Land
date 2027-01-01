@@ -2,13 +2,12 @@
 
 /// Collect every declarator of one variable declaration.
 pub(in crate::TypeScript::Machine) fn Fn(
-	Decl:&VariableDeclaration<'_>,
+	Decl: &VariableDeclaration<'_>,
 
-	Model:&mut Model::Source::ModelSourceRow,
+	Model: &mut Model::Source::ModelSourceRow,
 
-	Source:&str,
+	Source: &str,
 ) {
-
 	for Each in &Decl.declarations {
 		let Some(ID) = Each.id.get_identifier_name() else {
 			continue;
@@ -30,11 +29,8 @@ pub(in crate::TypeScript::Machine) fn Fn(
 
 		Push(
 			Model,
-
 			&Name,
-
 			Kind,
-
 			Each.type_annotation.as_ref().and_then(|Annotation| {
 				let Span = Annotation.type_annotation.span();
 
@@ -49,7 +45,6 @@ pub(in crate::TypeScript::Machine) fn Fn(
 use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -75,9 +70,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

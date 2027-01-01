@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Declarations = Schema::All::Fn();
 
 	assert_eq!(Declarations.len(), Kind::All().len());
@@ -14,9 +13,7 @@ fn Fn() {
 
 		assert!(
 			!Declared.Producer.is_empty(),
-
 			"{} declares its producer",
-
 			Each_Kind.Name()
 		);
 
@@ -24,7 +21,6 @@ fn Fn() {
 
 		assert_eq!(
 			Declared.Tag(),
-
 			format!("Land.Derived.{}/{}", Each_Kind.Name(), Declared.Version)
 		);
 
@@ -34,22 +30,17 @@ fn Fn() {
 
 		assert!(
 			!Declared.Columns.is_empty(),
-
 			"{} declares columns",
-
 			Each_Kind.Name()
 		);
 
-		let mut Seen:BBTreeSet<&str> = BBTreeSet::new();
+		let mut Seen: BBTreeSet<&str> = BBTreeSet::new();
 
 		for Each_Column in Declared.Columns {
 			assert!(
 				Seen.insert(Each_Column.Name),
-
 				"{} repeats column {}",
-
 				Each_Kind.Name(),
-
 				Each_Column.Name
 			);
 
@@ -59,27 +50,28 @@ fn Fn() {
 
 	// A row with declared columns validates.
 	let Valid = Row::DerivedRowType {
-		Kind:Kind::DerivedKindEnum::CrossLanguage,
+		Kind: Kind::DerivedKindEnum::CrossLanguage,
 
-		Key:String::from("Sample"),
+		Key: String::from("Sample"),
 
-		Values:vec![
+		Values: vec![
 			Column::DerivedColumn {
-				Name:String::from("Contract"),
+				Name: String::from("Contract"),
 
-				Value:Value::DerivedValueEnum::Text(String::from("Sample")),
+				Value: Value::DerivedValueEnum::Text(String::from("Sample")),
 			},
-
 			Column::DerivedColumn {
-				Name:String::from("Fields"),
+				Name: String::from("Fields"),
 
-				Value:Value::DerivedValueEnum::TextList(vec![String::from("id:string")]),
+				Value: Value::DerivedValueEnum::TextList(vec![String::from(
+					"id:string",
+				)]),
 			},
 		],
 
-		Provenance:String::from("Test.Derived"),
+		Provenance: String::from("Test.Derived"),
 
-		Source_Digest:String::new(),
+		Source_Digest: String::new(),
 	};
 
 	Schema::Validate::Fn(&Valid).expect("declared columns validate");
@@ -88,9 +80,9 @@ fn Fn() {
 	let mut Undeclared = Valid.clone();
 
 	Undeclared.Values.push(Column::DerivedColumn {
-		Name:String::from("Owner"),
+		Name: String::from("Owner"),
 
-		Value:Value::DerivedValueEnum::Text(String::from("Sky")),
+		Value: Value::DerivedValueEnum::Text(String::from("Sky")),
 	});
 
 	let Problem =
@@ -110,23 +102,24 @@ fn Fn() {
 
 	// FeatureGraph::Reactor is declared text on feature rows and flag on
 	// profile rows; both shapes validate.
-	for Shape in
-		[Value::DerivedValueEnum::Text(String::from("Reactor")), Value::DerivedValueEnum::Flag(true)]
-	{
+	for Shape in [
+		Value::DerivedValueEnum::Text(String::from("Reactor")),
+		Value::DerivedValueEnum::Flag(true),
+	] {
 		let Row = Row::DerivedRowType {
-			Kind:Kind::DerivedKindEnum::FeatureGraph,
+			Kind: Kind::DerivedKindEnum::FeatureGraph,
 
-			Key:String::from("Feature/Mountain::Sample"),
+			Key: String::from("Feature/Mountain::Sample"),
 
-			Values:vec![Column::DerivedColumn {
-				Name:String::from("Reactor"),
+			Values: vec![Column::DerivedColumn {
+				Name: String::from("Reactor"),
 
-				Value:Shape,
+				Value: Shape,
 			}],
 
-			Provenance:String::from("Test.Derived"),
+			Provenance: String::from("Test.Derived"),
 
-			Source_Digest:String::new(),
+			Source_Digest: String::new(),
 		};
 
 		Schema::Validate::Fn(&Row).expect("Reactor accepts text and flag");
@@ -134,5 +127,4 @@ fn Fn() {
 }
 
 use bbtree::unsync::BBTreeSet;
-
 use LibraryStore::Derived::{Column, Kind, Row, Schema, Value};

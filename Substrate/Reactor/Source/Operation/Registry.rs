@@ -16,28 +16,25 @@
 //!   slab entry it names.
 
 use crate::{RequestKey, RequestSlab};
-
 use super::Pending;
 
 /// The live-operation table: a generational slab plus its current keys.
 pub(super) struct Registry<T, E> {
-
 	/// Generational slot storage; stale keys are rejected by the slab.
-	pub(super) slab:RequestSlab<Pending<T, E>>,
+	pub(super) slab: RequestSlab<Pending<T, E>>,
 
 	/// Keys currently present in `slab` (used by `cancel_all`).
-	pub(super) live:Vec<RequestKey>,
+	pub(super) live: Vec<RequestKey>,
 }
 
 impl<T, E> Registry<T, E> {
-
 	/// Build an empty registry.
 	pub(super) fn new() -> Self {
-		Self { slab:RequestSlab::new(), live:Vec::new() }
+		Self { slab: RequestSlab::new(), live: Vec::new() }
 	}
 
 	/// Insert one pending operation and return its fresh key.
-	pub(super) fn insert(&mut self, pending:Pending<T, E>) -> RequestKey {
+	pub(super) fn insert(&mut self, pending: Pending<T, E>) -> RequestKey {
 		let key = self.slab.insert(pending);
 
 		self.live.push(key);
@@ -46,7 +43,7 @@ impl<T, E> Registry<T, E> {
 	}
 
 	/// Remove the pending operation addressed by `key`, or `None` when stale.
-	pub(super) fn remove(&mut self, key:RequestKey) -> Option<Pending<T, E>> {
+	pub(super) fn remove(&mut self, key: RequestKey) -> Option<Pending<T, E>> {
 		let pending = self.slab.remove(key)?;
 
 		if let Some(index) = self.live.iter().position(|live| *live == key) {

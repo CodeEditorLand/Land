@@ -4,14 +4,15 @@
 //!
 //! - `Counters`: process-local holder of the latest completed scan's typed
 //!   `Stats::FactScanStatsRow`; clones share nothing.
-//! - `Record(&Stats::FactScanStatsRow)`: replace the shared snapshot with one completed
-//!   scan's statistics (last writer wins).
-//! - `Snapshot() -> Option<Stats::FactScanStatsRow>`: clone the latest recorded scan, or
-//!   `None` when no scan has recorded statistics in this process.
+//! - `Record(&Stats::FactScanStatsRow)`: replace the shared snapshot with one
+//!   completed scan's statistics (last writer wins).
+//! - `Snapshot() -> Option<Stats::FactScanStatsRow>`: clone the latest recorded
+//!   scan, or `None` when no scan has recorded statistics in this process.
 //! - `Clear()`: forget the recorded snapshot.
 //! - `Shared() -> &'static Counters`: the one process-global instance the Rest
-//!   fact scan records into and `Maintain::Performance::Metrics::Process_Sample`
-//!   reads when no explicit scan statistics are supplied.
+//!   fact scan records into and
+//!   `Maintain::Performance::Metrics::Process_Sample` reads when no explicit
+//!   scan statistics are supplied.
 //! - `MUST` recover a poisoned lock through `Hosted::Poison::Recover` and never
 //!   panic.
 //!
@@ -25,24 +26,19 @@ use std::sync::{Mutex, OnceLock};
 /// Process-local holder of the latest fact scan statistics.
 #[derive(Default)]
 pub struct Counters {
-
-	Latest:Mutex<Option<super::Stats::FactScanStatsRow>>,
+	Latest: Mutex<Option<super::Stats::FactScanStatsRow>>,
 }
 
 impl Counters {
-
 	/// Replace the shared snapshot with one completed scan's statistics.
-	pub fn Record(&self, Stats:&super::Stats::FactScanStatsRow) {
+	pub fn Record(&self, Stats: &super::Stats::FactScanStatsRow) {
 		*self.Latest.lock().unwrap_or_else(crate::Poison::Recover::Fn) =
 			Some(Stats.clone());
 	}
 
 	/// Clone the latest recorded scan statistics, when any scan recorded them.
 	pub fn Snapshot(&self) -> Option<super::Stats::FactScanStatsRow> {
-		self.Latest
-			.lock()
-			.unwrap_or_else(crate::Poison::Recover::Fn)
-			.clone()
+		self.Latest.lock().unwrap_or_else(crate::Poison::Recover::Fn).clone()
 	}
 
 	/// Forget the recorded snapshot.
@@ -53,8 +49,7 @@ impl Counters {
 
 /// The one process-global fact-scan metrics holder.
 pub fn Shared() -> &'static Counters {
-
-	static Instance:OnceLock<Counters> = OnceLock::new();
+	static Instance: OnceLock<Counters> = OnceLock::new();
 
 	Instance.get_or_init(Counters::default)
 }
@@ -70,9 +65,9 @@ mod Test {
 		assert!(Metrics.Snapshot().is_none());
 
 		let First_Record = super::super::Stats::FactScanStatsRow {
-			Files:1,
+			Files: 1,
 
-			Index_Misses:3,
+			Index_Misses: 3,
 
 			..Default::default()
 		};
@@ -85,11 +80,17 @@ mod Test {
 
 		assert_eq!(First.Index_Misses, First_Record.Index_Misses);
 
-		let Second_Record = super::super::Stats::FactScanStatsRow { Files:2, ..Default::default() };
+		let Second_Record = super::super::Stats::FactScanStatsRow {
+			Files: 2,
+			..Default::default()
+		};
 
 		Metrics.Record(&Second_Record);
 
-		assert_eq!(Metrics.Snapshot().expect("snapshot").Files, Second_Record.Files);
+		assert_eq!(
+			Metrics.Snapshot().expect("snapshot").Files,
+			Second_Record.Files
+		);
 
 		Metrics.Clear();
 

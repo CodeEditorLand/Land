@@ -2,14 +2,15 @@
 
 /// Read one rendered expression back into a model value.
 pub(in crate::TypeScript::Machine) fn Fn(
-	Each:&Expression<'_>,
+	Each: &Expression<'_>,
 
-	Allocator:&Allocator,
+	Allocator: &Allocator,
 ) -> Option<Model::Value::ModelValueEnum> {
-
 	match Each {
 		Expression::StringLiteral(One) => {
-			Some(Model::Value::ModelValueEnum::String(One.value.as_str()?.to_string()))
+			Some(Model::Value::ModelValueEnum::String(
+				One.value.as_str()?.to_string(),
+			))
 		},
 
 		Expression::BooleanLiteral(One) => {
@@ -40,7 +41,9 @@ pub(in crate::TypeScript::Machine) fn Fn(
 			let Inner = Fn(&One.expression, Allocator)?;
 
 			match Is_Const(&One.type_annotation) {
-				true => Some(Model::Value::ModelValueEnum::AsConst(Box::new(Inner))),
+				true => {
+					Some(Model::Value::ModelValueEnum::AsConst(Box::new(Inner)))
+				},
 
 				false => None,
 			}
@@ -62,22 +65,20 @@ pub(in crate::TypeScript::Machine) fn Fn(
 /// bare identifier, every type argument renders canonically through OXC and
 /// every argument is itself a model expression.
 fn From_Call(
-	One:&oxc_ast::ast::CallExpression<'_>,
+	One: &oxc_ast::ast::CallExpression<'_>,
 
-	Allocator:&Allocator,
+	Allocator: &Allocator,
 ) -> Option<Model::Value::ModelValueEnum> {
-
 	if One.optional {
 		return None;
 	}
 
 	let Expression::Identifier(Callee) = One.callee.without_parentheses()
-
 	else {
 		return None;
 	};
 
-	let mut Generic:Vec<String> = Vec::new();
+	let mut Generic: Vec<String> = Vec::new();
 
 	if let Some(Arguments) = &One.type_arguments {
 		for Each in &Arguments.params {
@@ -85,14 +86,14 @@ fn From_Call(
 		}
 	}
 
-	let mut Args:Vec<Model::Value::ModelValueEnum> = Vec::new();
+	let mut Args: Vec<Model::Value::ModelValueEnum> = Vec::new();
 
 	for Each in &One.arguments {
 		Args.push(Fn(Each.as_expression()?, Allocator)?);
 	}
 
 	Some(Model::Value::ModelValueEnum::Call {
-		Name:Callee.name.to_string(),
+		Name: Callee.name.to_string(),
 
 		Generic,
 
@@ -101,7 +102,6 @@ fn From_Call(
 }
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -127,9 +127,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

@@ -12,24 +12,19 @@
 //! - A probe that refuses for another reason passes.
 
 /// Every derived key family has an evaluator.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	// Every derived key family has an evaluator: probing an impossible id
 	// must be refused as absent, never as "no derived evaluator".
 	for Family in crate::Lifecycle::Derived::Families::Const {
 		match crate::Lifecycle::Derived::Eval::Fn(Store, Family, "___probe___")
-
 		{
 			Ok(_) => {
 				Out.push(One(
 					"Every_Derived_Key_Has_An_Evaluator",
-
 					Family,
-
 					"Error",
-
 					"a probe id unexpectedly resolved to a derived value",
 				))
 			},
@@ -37,11 +32,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			Err(Why) if Why.contains("has no derived evaluator") => {
 				Out.push(One(
 					"Every_Derived_Key_Has_An_Evaluator",
-
 					Family,
-
 					"Error",
-
 					"derived family has no evaluator in Derived::Eval",
 				))
 			},
@@ -55,4 +47,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::{Diagnostic::CheckDiagnostic as Diagnostic, One::Fn as One};
+use super::super::super::{
+	Diagnostic::CheckDiagnostic as Diagnostic,
+	One::Fn as One,
+};

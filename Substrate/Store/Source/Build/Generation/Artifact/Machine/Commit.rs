@@ -1,13 +1,15 @@
 //! # LibraryStore::Build::Generation::Artifact::Machine::Commit
 
-impl<K:Kind_Trait> ArtifactMachine<K> {
-
+impl<K: Kind_Trait> ArtifactMachine<K> {
 	/// Return the commit effect intent and enter `Written` or `Unchanged`.
 	///
 	/// # Errors
 	///
 	/// Returns a lifecycle refusal or an invalid effect refusal.
-	pub fn Commit(&mut self, DryRun:bool) -> Result<Effect::GenerationEffect, String> {
+	pub fn Commit(
+		&mut self,
+		DryRun: bool,
+	) -> Result<Effect::GenerationEffect, String> {
 		let Plan = self
 			.Plan
 			.as_ref()
@@ -24,21 +26,19 @@ impl<K:Kind_Trait> ArtifactMachine<K> {
 		let Intent = match Write {
 			true => {
 				Effect::GenerationEffect::Write {
-					Path:self.Kind.Target(Plan),
+					Path: self.Kind.Target(Plan),
 
-					Bytes:self.Rendered.clone().into_bytes(),
+					Bytes: self.Rendered.clone().into_bytes(),
 
-					Producer:self.Kind.Producer().to_string(),
+					Producer: self.Kind.Producer().to_string(),
 				}
 			},
 
 			false => {
 				Effect::GenerationEffect::Record {
-					Receipt:format!(
+					Receipt: format!(
 						"{}:{}",
-
 						self.Kind.Target(Plan),
-
 						match self.Changed {
 							true => "dry-run",
 
@@ -46,7 +46,7 @@ impl<K:Kind_Trait> ArtifactMachine<K> {
 						}
 					),
 
-					Produced_By:self.Kind.Producer().to_string(),
+					Produced_By: self.Kind.Producer().to_string(),
 				}
 			},
 		};
@@ -60,5 +60,4 @@ impl<K:Kind_Trait> ArtifactMachine<K> {
 }
 
 use super::{super::Kind::ArtifactKindTrait as Kind_Trait, *};
-
 use crate::Build::Generation::Effect;

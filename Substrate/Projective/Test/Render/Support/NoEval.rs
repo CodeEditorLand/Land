@@ -1,6 +1,6 @@
 //! # Projective::Test::Render::Support::NoEval
 
-pub fn Fn(_:&Path, _:&str) -> Result<Option<String>, String> { Ok(None) }
+pub fn Fn(_: &Path, _: &str) -> Result<Option<String>, String> { Ok(None) }
 
 use std::path::Path;
 
@@ -17,7 +17,6 @@ use Projective::{
 		Table::Fn as Table,
 	},
 };
-
 use Tabular::Record::Descriptor::{
 	Key_Mode::DescriptorKey_Mode as Key_Mode,
 	RecordDescriptor as Descriptor,

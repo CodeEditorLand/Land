@@ -12,21 +12,18 @@
 
 #[test]
 fn Fn() {
-
 	// Type identity: these signatures only compile when the facade re-exports
 	// are the upstream types, not look-alike wrappers.
-	let Same_Program:fn(
+	let Same_Program: fn(
 		&Syntactic::TypeScript::Oxc::Ast::ast::Program<'_>,
 	) -> usize = Takes_Upstream;
 
-	let Allocator:Syntactic::TypeScript::Oxc::Allocator =
+	let Allocator: Syntactic::TypeScript::Oxc::Allocator =
 		oxc_allocator::Allocator::default();
 
 	let Parsed = Parse::Fn::Fn(
 		&Allocator,
-
 		"const A = 1 + 2;\n",
-
 		Syntactic::TypeScript::Oxc::SourceType::mjs(),
 	);
 
@@ -34,7 +31,7 @@ fn Fn() {
 
 	assert_eq!(Same_Program(&Parsed.program), 1);
 
-	let mut Counter = Counter { Count:0 };
+	let mut Counter = Counter { Count: 0 };
 
 	Traverse::Fn(&Parsed.program, &mut Counter);
 
@@ -42,7 +39,6 @@ fn Fn() {
 
 	let Printed = Emit::Node::Fn(
 		&Parsed.program.body[0],
-
 		Syntactic::TypeScript::Oxc::Codegen::Context::default()
 			.with_typescript(),
 	);
@@ -50,33 +46,28 @@ fn Fn() {
 	assert_eq!(Printed.trim(), "const A = 1 + 2;");
 }
 
-fn Takes_Upstream(Program:&oxc_ast::ast::Program<'_>) -> usize {
-
+fn Takes_Upstream(Program: &oxc_ast::ast::Program<'_>) -> usize {
 	Program.body.len()
 }
 
 fn Same_CSS<'i>(
-	Sheet:Syntactic::TypeScript::Oxc::CSS::stylesheet::StyleSheet<'i>,
+	Sheet: Syntactic::TypeScript::Oxc::CSS::stylesheet::StyleSheet<'i>,
 ) -> lightningcss::stylesheet::StyleSheet<'i> {
-
 	Sheet
 }
 
 fn Same_Diagnostic(
-	Diagnostic:Syntactic::TypeScript::Oxc::Tsrs::Ast::Diagnostic,
+	Diagnostic: Syntactic::TypeScript::Oxc::Tsrs::Ast::Diagnostic,
 ) -> tsrs_ast::Diagnostic {
-
 	Diagnostic
 }
 
 struct Counter {
-
-	Count:usize,
+	Count: usize,
 }
 
 impl<'a> Visit<'a> for Counter {
-
-	fn visit_numeric_literal(&mut self, It:&NumericLiteral<'a>) {
+	fn visit_numeric_literal(&mut self, It: &NumericLiteral<'a>) {
 		self.Count += 1;
 
 		walk::walk_numeric_literal(self, It);

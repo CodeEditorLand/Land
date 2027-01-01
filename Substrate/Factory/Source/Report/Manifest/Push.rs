@@ -9,9 +9,8 @@
 //! - Appends in call order; no deduplication.
 
 impl ReportManifest {
-
 	/// Append one record.
-	pub fn Push(&mut self, Record:super::super::Record::Struct) {
+	pub fn Push(&mut self, Record: super::super::Record::Struct) {
 		self.Entries.push(Record);
 	}
 }

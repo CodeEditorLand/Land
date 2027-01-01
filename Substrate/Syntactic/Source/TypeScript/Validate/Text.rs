@@ -9,20 +9,17 @@
 ///
 /// Returns `Err` when the current directory cannot be read.
 pub fn Fn(
-	Source:&str,
+	Source: &str,
 
-	Path:&Path,
+	Path: &Path,
 
-	Fast:bool,
+	Fast: bool,
 
-	SkipLibCheck:bool,
+	SkipLibCheck: bool,
 ) -> Result<Report, String> {
-
 	let mut Arguments = vec![
 		"--noEmit".to_string(),
-
 		"--pretty".to_string(),
-
 		"false".to_string(),
 	];
 
@@ -51,16 +48,12 @@ use std::{
 };
 
 use tsrs_ast::Diagnostic as Compiler_Diagnostic;
-
 use tsrs_core::P;
-
 use tsrs_diagnostics::Category;
-
 use tsrs_execute::{
 	execute,
 	tsc::{ReadWriteCloser, System},
 };
-
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
 
 use crate::TypeScript::Validate::{

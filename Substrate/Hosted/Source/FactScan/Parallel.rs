@@ -20,8 +20,7 @@
 
 /// Run `Work` on the scan's bounded pool.
 #[cfg(not(target_family = "wasm"))]
-pub fn Run<R:Send>(Threads:usize, Work:impl FnOnce() -> R + Send) -> R {
-
+pub fn Run<R: Send>(Threads: usize, Work: impl FnOnce() -> R + Send) -> R {
 	let Threads = Threads.min(super::Configuration::Max_Threads);
 
 	if Threads == 0 || Threads == rayon::current_num_threads() {
@@ -30,7 +29,6 @@ pub fn Run<R:Send>(Threads:usize, Work:impl FnOnce() -> R + Send) -> R {
 
 	match crate::Execution::Rayon::Build(
 		Threads,
-
 		crate::Execution::Topology::RAYON_STACK_BYTES,
 	) {
 		Ok(Pool) => Pool.install(Work),
@@ -41,8 +39,7 @@ pub fn Run<R:Send>(Threads:usize, Work:impl FnOnce() -> R + Send) -> R {
 
 /// The worker count a scan with `Configured` threads actually uses.
 #[cfg(not(target_family = "wasm"))]
-pub fn Threads(Configured:usize) -> usize {
-
+pub fn Threads(Configured: usize) -> usize {
 	if Configured == 0 {
 		rayon::current_num_threads()
 	} else {
@@ -52,11 +49,10 @@ pub fn Threads(Configured:usize) -> usize {
 
 /// Run `Work` sequentially on a wasm target (no thread pool).
 #[cfg(target_family = "wasm")]
-pub fn Run<R:Send>(_Threads:usize, Work:impl FnOnce() -> R + Send) -> R {
-
+pub fn Run<R: Send>(_Threads: usize, Work: impl FnOnce() -> R + Send) -> R {
 	Work()
 }
 
 /// A wasm scan uses one worker.
 #[cfg(target_family = "wasm")]
-pub fn Threads(_Configured:usize) -> usize { 1 }
+pub fn Threads(_Configured: usize) -> usize { 1 }

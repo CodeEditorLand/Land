@@ -16,9 +16,9 @@
 /// Resolves the directory holding one of `Markers`: `Dir` itself when any
 /// marker file exists directly under it, else `Dir/Subdir` when any marker
 /// exists there, else `Dir`.
-pub fn Fn(Dir:&Path, Subdir:&str, Markers:&[&str]) -> PathBuf {
-
-	let Has = |Base:&Path| Markers.iter().any(|Name| Base.join(Name).is_file());
+pub fn Fn(Dir: &Path, Subdir: &str, Markers: &[&str]) -> PathBuf {
+	let Has =
+		|Base: &Path| Markers.iter().any(|Name| Base.join(Name).is_file());
 
 	if Has(Dir) {
 		return Dir.to_path_buf();

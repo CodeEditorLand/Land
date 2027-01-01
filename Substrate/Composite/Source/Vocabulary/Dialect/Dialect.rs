@@ -3,15 +3,14 @@
 /// One namespaced, versioned vocabulary.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DialectDialect {
-
 	/// Dialect name, e.g. `rest.assembly`.
-	pub Name:String,
+	pub Name: String,
 
 	/// Dialect version, e.g. `0.1`.
-	pub Version:String,
+	pub Version: String,
 
 	/// Closed operation names.
-	pub Operations:Vec<String>,
+	pub Operations: Vec<String>,
 }
 
 pub mod Check;

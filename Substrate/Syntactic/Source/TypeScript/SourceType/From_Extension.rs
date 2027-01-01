@@ -6,8 +6,7 @@
 /// is CommonJS TypeScript (so a `.cts` fragment keeps top-level `return`
 /// semantics); `mjs`/`cjs` keep their explicit module kind, `jsx`/`tsx`
 /// enable JSX, and `js` is unambiguous.
-pub fn Fn(Extension:&str) -> Option<OxcSourceType> {
-
+pub fn Fn(Extension: &str) -> Option<OxcSourceType> {
 	match Extension {
 		"ts" => Some(OxcSourceType::ts()),
 

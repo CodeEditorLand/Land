@@ -19,11 +19,11 @@
 )]
 #[serde(default)]
 pub struct VSCodeSchemaField {
-	pub Name:String,
+	pub Name: String,
 
-	pub Type:String,
+	pub Type: String,
 
-	pub Readonly:bool,
+	pub Readonly: bool,
 }
 
 Family! {

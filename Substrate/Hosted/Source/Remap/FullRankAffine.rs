@@ -16,19 +16,17 @@
 /// A full-rank integer affine map over fixed-size vectors.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct FullRankAffine<const N: usize> {
+	Matrix: [[i64; N]; N],
 
-	Matrix:[[i64; N]; N],
-
-	Offset:[i64; N],
+	Offset: [i64; N],
 }
 
 impl<const N: usize> FullRankAffine<N> {
-
 	/// Builds `A * k + b` when `A` has full column rank.
 	pub fn New(
-		Matrix:[[i64; N]; N],
+		Matrix: [[i64; N]; N],
 
-		Offset:[i64; N],
+		Offset: [i64; N],
 	) -> Result<Self, ProjectError> {
 		if N == 0 {
 			return Err(ProjectError::InvalidKey);
@@ -46,12 +44,11 @@ impl<const N: usize> FullRankAffine<N> {
 }
 
 impl<const N: usize> RemapDescriptor for FullRankAffine<N> {
-
 	type SourceKey = [i64; N];
 
 	type DestinationKey = [i64; N];
 
-	fn Project(&self, Source:&[i64; N]) -> Result<[i64; N], ProjectError> {
+	fn Project(&self, Source: &[i64; N]) -> Result<[i64; N], ProjectError> {
 		let mut Out = [0i64; N];
 
 		for Row in 0..N {
@@ -78,14 +75,12 @@ impl<const N: usize> RemapDescriptor for FullRankAffine<N> {
 }
 
 impl<const N: usize> StructuralInjectivity for FullRankAffine<N> {
-
 	fn Structural_Proof(&self) -> Result<StructuralProof, Refusal> {
 		Ok(StructuralProof::FullRankAffine)
 	}
 }
 
-fn Determinant<const N: usize>(Matrix:&[[i64; N]; N]) -> Option<i128> {
-
+fn Determinant<const N: usize>(Matrix: &[[i64; N]; N]) -> Option<i128> {
 	if N == 0 {
 		return Some(1);
 	}
@@ -98,9 +93,9 @@ fn Determinant<const N: usize>(Matrix:&[[i64; N]; N]) -> Option<i128> {
 		}
 	}
 
-	let mut Sign:i128 = 1;
+	let mut Sign: i128 = 1;
 
-	let mut Previous:i128 = 1;
+	let mut Previous: i128 = 1;
 
 	for Pivot in 0..N.saturating_sub(1) {
 		let mut Row = Pivot;

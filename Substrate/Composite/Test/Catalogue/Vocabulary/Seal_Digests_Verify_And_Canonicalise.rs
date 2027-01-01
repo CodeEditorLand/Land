@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Text = "Land|Shared|Composite";
 
 	let Digest = Seal::Digest_Of::Fn(Text);
@@ -34,7 +33,10 @@ use Composite::{
 		Delta::Delta::DeltaDelta as Delta,
 		Seal,
 	},
-	Material::{Assembly::MaterialAssembly as Assembly, Material::Struct as Material},
+	Material::{
+		Assembly::MaterialAssembly as Assembly,
+		Material::Struct as Material,
+	},
 	Structure::Level::Level::LevelLevelEnum as Level,
 	Vocabulary::{
 		Catalogue::{self, Division::CatalogueDivision as Division},

@@ -3,13 +3,12 @@
 /// Append one new declaration built as a typed OXC AST node and rendered
 /// through the shared program emitter.
 pub(in crate::TypeScript::Machine) fn Fn(
-	Source:&str,
+	Source: &str,
 
-	Name:&str,
+	Name: &str,
 
-	Value:&Model::Value::ModelValueEnum,
+	Value: &Model::Value::ModelValueEnum,
 ) -> Result<String, String> {
-
 	let Allocator = Allocator::default();
 
 	let Init = Build(Value, &Allocator)?;
@@ -22,19 +21,12 @@ pub(in crate::TypeScript::Machine) fn Fn(
 
 	let Program = Program::new(
 		SPAN,
-
 		SourceType::ts(),
-
 		"",
-
 		[],
-
 		None,
-
 		[],
-
 		[Export],
-
 		&Builder,
 	);
 
@@ -46,12 +38,10 @@ pub(in crate::TypeScript::Machine) fn Fn(
 }
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{Program, Statement},
 	builder::AstBuilder,
 };
-
 use oxc_span::{SPAN, SourceType};
 
 use crate::TypeScript::{

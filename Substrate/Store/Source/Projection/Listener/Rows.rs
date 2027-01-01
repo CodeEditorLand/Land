@@ -4,11 +4,10 @@
 /// filtered by `Where` (`Filter::Allows`) when non-empty. A listener whose
 /// table is not a family is refused by name.
 pub fn Fn(
-	Store:&std::path::Path,
+	Store: &std::path::Path,
 
-	ID:&str,
+	ID: &str,
 ) -> Result<Vec<serde_json::Value>, String> {
-
 	let One = Read(Store)?
 		.into_iter()
 		.find(|Each| Each.ID == ID)
@@ -20,20 +19,17 @@ pub fn Fn(
 		.ok_or_else(|| {
 			format!(
 				"listener `{ID}` watches `{}`, which no family owns",
-
 				One.Table
 			)
 		})?;
 
 	let Rows = (Family.Hooks.Rows)(Store)?;
 
-	let mut Out:Vec<serde_json::Value> = Vec::new();
+	let mut Out: Vec<serde_json::Value> = Vec::new();
 
 	for Row in Rows {
 		if !One.Where.is_empty()
-
 			&& !crate::Projection::Filter::Allows::Fn(&One.Where, &Row)
-
 		{
 			continue;
 		}

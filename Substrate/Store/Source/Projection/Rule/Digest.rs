@@ -12,17 +12,13 @@
 //! - One digest rule: `Rule::Digest::Fn` is the only spelling.
 
 /// SHA-256 over the rule's identity and inputs.
-pub fn Fn(Each:&crate::Projection::Rule::Type) -> String {
-
+pub fn Fn(Each: &crate::Projection::Rule::Type) -> String {
 	let Inputs = Each.Inputs.join(",");
 
 	Operational::Seal::Digest::Fn(&[
 		&Each.ID,
-
 		&Each.Target,
-
 		&Each.Kind,
-
 		&Inputs,
 	])
 }

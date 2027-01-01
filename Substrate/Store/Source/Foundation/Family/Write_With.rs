@@ -4,23 +4,22 @@
 /// changed rows) and record the scan counters in the projection's metadata row
 /// when that metadata changed. Returns the number of rows inserted or replaced.
 pub fn Fn<T>(
-	Store:&Path,
+	Store: &Path,
 
-	Row:&[T],
+	Row: &[T],
 
-	Schema:&str,
+	Schema: &str,
 
-	Scanned:usize,
+	Scanned: usize,
 
-	Skipped:usize,
+	Skipped: usize,
 
-	Derivation:&str,
+	Derivation: &str,
 
-	Projection:&str,
+	Projection: &str,
 
-	Write_Rows:fn(&Path, &[T]) -> Result<usize, String>,
+	Write_Rows: fn(&Path, &[T]) -> Result<usize, String>,
 ) -> Result<usize, String> {
-
 	let Count = Write_Rows(Store, Row)?;
 
 	let Metadata = serde_json::json!({
@@ -34,9 +33,7 @@ pub fn Fn<T>(
 
 	Write_Metadata::Fn(
 		Store,
-
 		&Tabular::Storage::Table::Metadata_For::Fn(Projection),
-
 		&Metadata,
 	)?;
 

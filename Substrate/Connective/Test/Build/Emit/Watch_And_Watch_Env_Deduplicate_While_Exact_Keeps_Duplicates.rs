@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut Record = Build::New();
 
 	Record.Watch("Source/Build.rs");
@@ -30,4 +29,7 @@ fn Fn() {
 	assert!(!Record.Is_Empty());
 }
 
-use Compositional::{Build::Build::BuildBuild as Build, Cfg::Cfg::CfgCfg as Cfg};
+use Compositional::{
+	Build::Build::BuildBuild as Build,
+	Cfg::Cfg::CfgCfg as Cfg,
+};

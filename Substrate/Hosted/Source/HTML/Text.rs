@@ -9,4 +9,4 @@
 //! - Escapes only through `Escape::HTML`.
 
 /// Escaped text content through `Escape::HTML`.
-pub fn Fn(Text:&str) -> String { crate::Escape::HTML::Fn(Text) }
+pub fn Fn(Text: &str) -> String { crate::Escape::HTML::Fn(Text) }

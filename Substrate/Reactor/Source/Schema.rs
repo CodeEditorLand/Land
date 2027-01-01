@@ -62,11 +62,8 @@ pub use Descriptor_Impl::Descriptor;
 mod DescriptorKind_Impl;
 
 pub use DescriptorKind_Impl::{
-
 	DescriptorContainer,
-
 	DescriptorKind,
-
 	DescriptorNotice,
 };
 

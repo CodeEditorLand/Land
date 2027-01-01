@@ -3,20 +3,18 @@
 /// Typed body of one cell port Container row.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Body {
-
 	/// The port name.
-	pub Name:String,
+	pub Name: String,
 
 	/// The direction from the cell's point of view.
-	pub Direction:Port_Direction,
+	pub Direction: Port_Direction,
 
 	/// What the port carries.
-	pub Kind:Port_Kind,
+	pub Kind: Port_Kind,
 }
 
 /// Validates one cell port row body.
-pub fn Validate_Port(Body:&Body) -> Result<(), String> {
-
+pub fn Validate_Port(Body: &Body) -> Result<(), String> {
 	if Body.Name.is_empty() {
 		return Err(String::from("cell port has no name"));
 	}
@@ -24,7 +22,6 @@ pub fn Validate_Port(Body:&Body) -> Result<(), String> {
 	if !Evidential::Field::Single_Line::Fn(&Body.Name) {
 		return Err(format!(
 			"cell port `{}` contains a tab, newline or carriage return",
-
 			Body.Name
 		));
 	}

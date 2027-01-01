@@ -14,11 +14,10 @@
 /// Quotes are tracked because a `>` inside an attribute value is legal
 /// markup and is not the end of the tag.
 pub(in crate::Markdown::Table::Format) fn Fn(
-	Source:&str,
+	Source: &str,
 
-	At:usize,
+	At: usize,
 ) -> Option<usize> {
-
 	let Bytes = Source.as_bytes();
 
 	let mut At = At;

@@ -2,16 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&Watch::RecordWatch, &Entry::Struct) -> bool` MUST match by `Word` and/or
-//!   `Contains` substring.
+//! - `Fn(&Watch::RecordWatch, &Entry::Struct) -> bool` MUST match by `Word`
+//!   and/or `Contains` substring.
 //!
 //! ## Limits
 //!
 //! - An empty watch matches every entry.
 
 /// Whether an entry matches the watch.
-pub fn Fn(Watch:&super::RecordWatch, Entry:&crate::Record::Entry::Struct) -> bool {
-
+pub fn Fn(
+	Watch: &super::RecordWatch,
+	Entry: &crate::Record::Entry::Struct,
+) -> bool {
 	if let Some(Word) = Watch.Body.Word {
 		if Entry.Body.Word != Word {
 			return false;

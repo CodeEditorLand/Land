@@ -16,8 +16,7 @@
 //! - Physical verification and repair only; derived metadata reconciliation
 //!   stays with `LibraryStore::Derived::Repair`.
 
-pub fn Fn(Store:&Path) -> Result<bool, String> {
-
+pub fn Fn(Store: &Path) -> Result<bool, String> {
 	let Key = Canonical(Store);
 
 	if Open_Set().lock().map(|Set| Set.contains(&Key)).unwrap_or(false) {
@@ -51,7 +50,7 @@ pub fn Fn(Store:&Path) -> Result<bool, String> {
 					Set.insert(Key.clone());
 				}
 
-				let mut Handle = Write_Db { Inner, Key:Key.clone() };
+				let mut Handle = Write_Db { Inner, Key: Key.clone() };
 
 				let Outcome = Handle.check_integrity();
 

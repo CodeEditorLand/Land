@@ -9,4 +9,4 @@
 //! - Performs no escaping; the caller guarantees the markup is safe.
 
 /// Trusted raw markup content.
-pub fn Fn(Text:&str) -> String { Text.to_string() }
+pub fn Fn(Text: &str) -> String { Text.to_string() }

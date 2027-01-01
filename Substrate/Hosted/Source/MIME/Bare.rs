@@ -12,8 +12,7 @@
 //!   or validate arbitrary media-type syntax.
 
 /// The media type without its `; charset=...` or other parameters.
-pub fn Fn(MediaType:&'static str) -> &'static str {
-
+pub fn Fn(MediaType: &'static str) -> &'static str {
 	match MediaType.split_once(';') {
 		Some((Base, _)) => Base.trim_end(),
 

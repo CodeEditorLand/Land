@@ -7,26 +7,18 @@
 
 #[test]
 fn Fn() {
-
 	let Root = Temp_Root("Manifest");
 
 	let mut Manifest = Report::Manifest::ReportManifest::New();
 
 	Manifest.Push(Report::Record::New::Fn(
 		Word::Expanded,
-
 		"file",
-
 		0,
-
 		"Authored/Library.rs",
-
 		"Library.rs",
-
 		"authored",
-
 		"in",
-
 		"out",
 	));
 
@@ -38,7 +30,8 @@ fn Fn() {
 
 	assert_eq!(fs::read_to_string(&Path).expect("read text"), Manifest.Text());
 
-	let Read = Report::Manifest::ReportManifest::Read(&Path).expect("read manifest");
+	let Read =
+		Report::Manifest::ReportManifest::Read(&Path).expect("read manifest");
 
 	assert_eq!(Read, Manifest);
 
@@ -57,7 +50,6 @@ fn Fn() {
 use std::fs;
 
 use Evidential::Record::Word::Enum::RecordWord as Word;
-
 use Factory::Report;
 
 use crate::Support::TempRoot::Fn as Temp_Root;

@@ -11,7 +11,6 @@
 
 #[test]
 fn Fn() {
-
 	let Now = "2026-12-21T00:00:00Z";
 
 	// 00:00 at -05:00 is 05:00 UTC, after Now.

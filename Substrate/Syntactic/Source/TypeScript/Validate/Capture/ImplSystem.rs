@@ -1,14 +1,13 @@
 //! # Syntactic::TypeScript::Validate::Capture::ImplSystem: ImplSystem
 
 impl System for super::ValidateCapture {
-
 	fn fs(&self) -> Arc<dyn FS> { Arc::clone(&self.FS) }
 
 	fn default_library_path(&self) -> &str { &self.Library }
 
 	fn get_current_directory(&self) -> &str { &self.CWD }
 
-	fn write(&self, Text:&str) {
+	fn write(&self, Text: &str) {
 		match self.Buffer.lock() {
 			Ok(mut Each) => Each.push_str(Text),
 
@@ -16,7 +15,7 @@ impl System for super::ValidateCapture {
 		}
 	}
 
-	fn write_error(&self, Text:&str) {
+	fn write_error(&self, Text: &str) {
 		match self.Buffer.lock() {
 			Ok(mut Each) => Each.push_str(Text),
 
@@ -28,18 +27,18 @@ impl System for super::ValidateCapture {
 
 	fn write_output_is_tty(&self) -> bool { false }
 
-	fn get_environment_variable(&self, Name:&str) -> Option<String> {
+	fn get_environment_variable(&self, Name: &str) -> Option<String> {
 		Hosted::Environment::Read::String(Name)
 	}
 
 	fn spawn(
 		&self,
 
-		Command:&[String],
+		Command: &[String],
 
-		Dir:&str,
+		Dir: &str,
 
-		Stderr:Option<Box<dyn Write + Send>>,
+		Stderr: Option<Box<dyn Write + Send>>,
 	) -> Result<ReadWriteCloser, String> {
 		tsrs_contentmapper::spawn_process(Command, Dir, Stderr)
 	}
@@ -66,16 +65,12 @@ use std::{
 };
 
 use tsrs_ast::Diagnostic as Compiler_Diagnostic;
-
 use tsrs_core::P;
-
 use tsrs_diagnostics::Category;
-
 use tsrs_execute::{
 	execute,
 	tsc::{ReadWriteCloser, System},
 };
-
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
 
 use crate::TypeScript::Validate::{

@@ -1,25 +1,24 @@
 //! # LibraryStore::Inventory::Surface::Census
 
 /// Count surfaces per mechanism and status, sorted by mechanism.
-pub fn Fn(Store:&std::path::Path) -> Result<Vec<Census_Row>, String> {
-
-	let mut By:bbtree::unsync::BBTreeMap<String, Census_Row> =
+pub fn Fn(Store: &std::path::Path) -> Result<Vec<Census_Row>, String> {
+	let mut By: bbtree::unsync::BBTreeMap<String, Census_Row> =
 		bbtree::unsync::BBTreeMap::new();
 
 	for Each in Read(Store)? {
 		let Entry = By.entry(Each.Mechanism.clone()).or_insert_with(|| {
 			Census_Row {
-				Declared:0,
+				Declared: 0,
 
-				Derived:0,
+				Derived: 0,
 
-				Hole:0,
+				Hole: 0,
 
-				Mechanism:Each.Mechanism.clone(),
+				Mechanism: Each.Mechanism.clone(),
 
-				Observed:0,
+				Observed: 0,
 
-				Total:0,
+				Total: 0,
 			}
 		});
 

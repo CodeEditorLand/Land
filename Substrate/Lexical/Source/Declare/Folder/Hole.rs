@@ -11,9 +11,11 @@
 //! - One builder; no second hole spelling.
 
 /// Build the `#Name` hole pieces a template interpolates.
-pub fn Fn(Name:&str) -> Vec<Piece> {
-
+pub fn Fn(Name: &str) -> Vec<Piece> {
 	vec![Piece::Leaf(Leaf::Punct("#")), Piece::Leaf(Leaf::Ident(Name))]
 }
 
-use crate::Lexeme::Piece::{LexemePiece as Piece, Token::Leaf::TokenLeaf as Leaf};
+use crate::Lexeme::Piece::{
+	LexemePiece as Piece,
+	Token::Leaf::TokenLeaf as Leaf,
+};

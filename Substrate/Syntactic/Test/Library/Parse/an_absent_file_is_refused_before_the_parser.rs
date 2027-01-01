@@ -2,13 +2,11 @@
 
 #[test]
 fn Fn() {
-
 	let Fault =
 		Syntactic::Fn::Fn(Path::new("/definitely/not/here.rs")).unwrap_err();
 
 	assert!(
 		matches!(Fault, Syntactic::Fault::SyntacticFaultEnum::Missing(_)),
-
 		"got {Fault:?}"
 	);
 }

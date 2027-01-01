@@ -5,8 +5,7 @@
 /// The cached tag list is already lowercased once at load, so the per-call
 /// comparison is ASCII case-insensitive without allocating a lowercased copy
 /// of `Tag` on every `dev_log!` check.
-pub fn Fn(Tag:&str) -> bool {
-
+pub fn Fn(Tag: &str) -> bool {
 	let Tags = EnabledTags();
 
 	if Tags.is_empty() {

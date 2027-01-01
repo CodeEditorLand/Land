@@ -116,7 +116,7 @@ otel_span!(&SpanName, OTLPStart, &[("ipc.command", command.as_str())]);
 
 High-frequency IPC commands skip the span.
 
-### [Cocoon][Cocoon] 🦋 (Node) 🔌
+### [`Cocoon`][Cocoon] 🦋 (Node) 🔌
 
 `Element/Cocoon/Source/Telemetry/OTLPBridge.ts` is the Node bridge. It
 re-exports:

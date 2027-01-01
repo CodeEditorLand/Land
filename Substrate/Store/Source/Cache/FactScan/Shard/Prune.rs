@@ -6,15 +6,15 @@
 //!   database and no legacy database exists, returns `Ok(0)` and creates
 //!   nothing; when the legacy database exists it is adopted through
 //!   `Migrate::Fn` first. Each existing shard is opened strictly on its own; a
-//!   corrupt, locked or unopenable shard is isolated (`Shard::Metrics::Isolated`)
-//!   while the other shards still prune, and its error is reported at the end.
-//!   Each measured shard receives its proportional share of `Max_Bytes`
-//!   (`Shard::Session::Budgets`, total retained record bytes at most
-//!   `Max_Bytes`), stale generations are evicted per shard, and only shards
-//!   that removed records are scheduled through `Shard::Compact::Fn`; returns
-//!   the total removed.
-//! - `MUST` not create a shard database when neither legacy nor shard
-//!   databases exist.
+//!   corrupt, locked or unopenable shard is isolated
+//!   (`Shard::Metrics::Isolated`) while the other shards still prune, and its
+//!   error is reported at the end. Each measured shard receives its
+//!   proportional share of `Max_Bytes` (`Shard::Session::Budgets`, total
+//!   retained record bytes at most `Max_Bytes`), stale generations are evicted
+//!   per shard, and only shards that removed records are scheduled through
+//!   `Shard::Compact::Fn`; returns the total removed.
+//! - `MUST` not create a shard database when neither legacy nor shard databases
+//!   exist.
 //!
 //! ## Limits
 //!
@@ -24,24 +24,26 @@
 /// Prune every shard database to the proportional byte budget, isolating
 /// corrupt/unopenable shards and compacting the shards with removals.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
+	Configuration: &Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
-	Clock:&dyn Hosted::Time::Clock,
+	Clock: &dyn Hosted::Time::Clock,
 ) -> Result<usize, String> {
-
 	let _ = super::Migrate::Fn(Configuration)?;
 
 	if !super::Present::Fn(Configuration) {
 		return Ok(0);
 	}
 
-	let mut Sessions:BBTreeMap<super::FactScanShard, super::super::Session::FactScanSession> =
-		BBTreeMap::new();
+	let mut Sessions: BBTreeMap<
+		super::FactScanShard,
+		super::super::Session::FactScanSession,
+	> = BBTreeMap::new();
 
-	let mut Errors:Vec<String> = Vec::new();
+	let mut Errors: Vec<String> = Vec::new();
 
 	for Shard in super::All::Fn() {
-		let Shard_Configuration = super::Configuration::Fn(Configuration, Shard);
+		let Shard_Configuration =
+			super::Configuration::Fn(Configuration, Shard);
 
 		let Path = super::super::Path::Fn(&Shard_Configuration);
 
@@ -63,16 +65,13 @@ pub fn Fn(
 	}
 
 	if Sessions.is_empty() {
-		return if Errors.is_empty() {
-			Ok(0)
-		} else {
-			Err(Errors.join("; "))
-		};
+		return if Errors.is_empty() { Ok(0) } else { Err(Errors.join("; ")) };
 	}
 
-	let mut Bytes_By_Shard:BBTreeMap<super::FactScanShard, u64> = BBTreeMap::new();
+	let mut Bytes_By_Shard: BBTreeMap<super::FactScanShard, u64> =
+		BBTreeMap::new();
 
-	let mut Failed:BBTreeSet<super::FactScanShard> = BBTreeSet::new();
+	let mut Failed: BBTreeSet<super::FactScanShard> = BBTreeSet::new();
 
 	for (Shard, Session) in Sessions.iter() {
 		match Session.Record_Bytes() {
@@ -90,11 +89,12 @@ pub fn Fn(
 		}
 	}
 
-	let Shares = super::Session::Budgets(&Bytes_By_Shard, Configuration.Max_Bytes);
+	let Shares =
+		super::Session::Budgets(&Bytes_By_Shard, Configuration.Max_Bytes);
 
 	let mut Removed = 0usize;
 
-	let mut Mutated:BBTreeSet<super::FactScanShard> = BBTreeSet::new();
+	let mut Mutated: BBTreeSet<super::FactScanShard> = BBTreeSet::new();
 
 	for (Shard, Session) in Sessions.iter() {
 		if Failed.contains(Shard) {
@@ -128,11 +128,7 @@ pub fn Fn(
 		}
 	}
 
-	if Errors.is_empty() {
-		Ok(Removed)
-	} else {
-		Err(Errors.join("; "))
-	}
+	if Errors.is_empty() { Ok(Removed) } else { Err(Errors.join("; ")) }
 }
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};

@@ -5,25 +5,24 @@
 //! - `Fn` provides the `Start` fixture.
 
 pub fn Fn() -> State::Type {
-
 	State::Type {
-		ContentDigest:String::from("d0"),
+		ContentDigest: String::from("d0"),
 
-		Dirty:false,
+		Dirty: false,
 
-		Encoding:String::from("utf8"),
+		Encoding: String::from("utf8"),
 
-		Family:String::from("Document"),
+		Family: String::from("Document"),
 
-		ID:String::from("file:///test/a.txt"),
+		ID: String::from("file:///test/a.txt"),
 
-		LanguageID:String::from("plaintext"),
+		LanguageID: String::from("plaintext"),
 
-		Orphaned:false,
+		Orphaned: false,
 
-		Readonly:false,
+		Readonly: false,
 
-		Version:1,
+		Version: 1,
 	}
 }
 

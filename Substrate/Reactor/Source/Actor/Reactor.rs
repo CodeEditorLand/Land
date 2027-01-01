@@ -16,7 +16,6 @@ use super::Outbox;
 
 /// A typed command/event state machine driven by `spawn`.
 pub trait Reactor: Sized + Send + 'static {
-
 	/// A command sent into the reactor.
 	type Command: Send + 'static;
 
@@ -24,10 +23,10 @@ pub trait Reactor: Sized + Send + 'static {
 	type Event: Send + 'static;
 
 	/// Handle one command and push any resulting events into `out`.
-	fn handle(&mut self, command:Self::Command, out:&mut Outbox<Self::Event>);
+	fn handle(&mut self, command: Self::Command, out: &mut Outbox<Self::Event>);
 
 	/// Consume one of this reactor's own events when composing manually.
-	fn on_event(&mut self, event:Self::Event, out:&mut Outbox<Self::Event>) {
+	fn on_event(&mut self, event: Self::Event, out: &mut Outbox<Self::Event>) {
 		let _ = (event, out);
 	}
 }

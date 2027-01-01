@@ -4,7 +4,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eliminates(
 		r#"async fn f(Environment: &Env) {
             let Provider: Arc<dyn Trait> = Environment.Require();

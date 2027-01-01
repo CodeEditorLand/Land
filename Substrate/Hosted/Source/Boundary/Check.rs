@@ -20,15 +20,14 @@
 
 /// Validates one parsed JSON value against `Limit`.
 pub fn Fn(
-	Value:&serde_json::Value,
+	Value: &serde_json::Value,
 
-	Limit:&super::Limit::BoundaryLimit,
+	Limit: &super::Limit::BoundaryLimit,
 ) -> Result<(), super::Error::BoundaryError> {
-
-	let Forbidden:BBTreeSet<&str> =
+	let Forbidden: BBTreeSet<&str> =
 		Limit.ForbiddenKeys.iter().map(String::as_str).collect();
 
-	let mut Pending:Vec<(&serde_json::Value, String, usize)> =
+	let mut Pending: Vec<(&serde_json::Value, String, usize)> =
 		vec![(Value, "$".to_string(), 0)];
 
 	let mut Nodes = 0usize;
@@ -37,9 +36,7 @@ pub fn Fn(
 		if Depth > Limit.MaxDepth {
 			return Err(super::Error::BoundaryError::New(
 				super::Error::ErrorCode::DepthExceeded,
-
 				Path,
-
 				format!("JSON depth exceeds limit {}", Limit.MaxDepth),
 			));
 		}
@@ -49,9 +46,7 @@ pub fn Fn(
 		if Nodes > Limit.MaxNodes {
 			return Err(super::Error::BoundaryError::New(
 				super::Error::ErrorCode::NodeCountExceeded,
-
 				Path,
-
 				format!("JSON node count exceeds limit {}", Limit.MaxNodes),
 			));
 		}
@@ -63,9 +58,7 @@ pub fn Fn(
 				if Number.as_f64().map_or(true, |Item| !Item.is_finite()) {
 					return Err(super::Error::BoundaryError::New(
 						super::Error::ErrorCode::InvalidType,
-
 						Path,
-
 						"expected a finite JSON number",
 					));
 				}
@@ -75,12 +68,9 @@ pub fn Fn(
 				if Text.len() > Limit.MaxStringLength {
 					return Err(super::Error::BoundaryError::New(
 						super::Error::ErrorCode::SizeExceeded,
-
 						Path,
-
 						format!(
 							"string length exceeds limit {}",
-
 							Limit.MaxStringLength
 						),
 					));
@@ -91,12 +81,9 @@ pub fn Fn(
 				if Items.len() > Limit.MaxArrayLength {
 					return Err(super::Error::BoundaryError::New(
 						super::Error::ErrorCode::SizeExceeded,
-
 						Path,
-
 						format!(
 							"array length exceeds limit {}",
-
 							Limit.MaxArrayLength
 						),
 					));
@@ -111,12 +98,9 @@ pub fn Fn(
 				if Fields.len() > Limit.MaxObjectKeys {
 					return Err(super::Error::BoundaryError::New(
 						super::Error::ErrorCode::SizeExceeded,
-
 						Path,
-
 						format!(
 							"object key count exceeds limit {}",
-
 							Limit.MaxObjectKeys
 						),
 					));
@@ -128,9 +112,7 @@ pub fn Fn(
 					if Forbidden.contains(Key.as_str()) {
 						return Err(super::Error::BoundaryError::New(
 							super::Error::ErrorCode::ForbiddenKey,
-
 							KeyPath,
-
 							format!("forbidden key \"{Key}\""),
 						));
 					}
@@ -138,12 +120,9 @@ pub fn Fn(
 					if Key.len() > Limit.MaxStringLength {
 						return Err(super::Error::BoundaryError::New(
 							super::Error::ErrorCode::SizeExceeded,
-
 							KeyPath,
-
 							format!(
 								"key length exceeds limit {}",
-
 								Limit.MaxStringLength
 							),
 						));
@@ -160,22 +139,17 @@ pub fn Fn(
 
 /// Validates only the UTF-8 byte size of JSON text against `Limit::MaxBytes`.
 pub fn Text(
-	Text:&str,
+	Text: &str,
 
-	Limit:&super::Limit::BoundaryLimit,
+	Limit: &super::Limit::BoundaryLimit,
 ) -> Result<(), super::Error::BoundaryError> {
-
 	if Text.len() > Limit.MaxBytes {
 		return Err(super::Error::BoundaryError::New(
 			super::Error::ErrorCode::SizeExceeded,
-
 			"$",
-
 			format!(
 				"JSON text is {} bytes, exceeds limit {}",
-
 				Text.len(),
-
 				Limit.MaxBytes
 			),
 		));

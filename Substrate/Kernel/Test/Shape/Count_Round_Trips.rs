@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(Shape::Empty.Count(), 0);
 
 	assert_eq!(Shape::One.Count(), 1);

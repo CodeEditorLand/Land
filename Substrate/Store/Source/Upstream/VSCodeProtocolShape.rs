@@ -11,8 +11,8 @@
 //! ## Limits
 //!
 //! - Method signatures live in `VSCodeProtocolMethod` rows keyed by
-//!   `OwnerKind@Owner@Method`; heritage names are source-spelled `extends`
-//!   type names, so imported bases without a shape row expand to no methods.
+//!   `OwnerKind@Owner@Method`; heritage names are source-spelled `extends` type
+//!   names, so imported bases without a shape row expand to no methods.
 
 Family! {
 

@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `TableAlign`: `Plain` (no colon), `Left` (leading colon), `Right` (trailing
-//!   colon) or `Center` (colon at both ends).
+//! - `TableAlign`: `Plain` (no colon), `Left` (leading colon), `Right`
+//!   (trailing colon) or `Center` (colon at both ends).
 //!
 //! ## Limits
 //!
@@ -12,7 +12,6 @@
 /// One table column's alignment, as its delimiter cell states it.
 #[derive(Clone, Copy)]
 pub enum TableAlign {
-
 	/// No colon: left-aligned by default.
 	Plain,
 

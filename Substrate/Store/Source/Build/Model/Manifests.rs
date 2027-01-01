@@ -2,14 +2,13 @@
 
 /// Render the Manifest projection.
 pub fn Fn(
-	Element:&str,
+	Element: &str,
 
-	Revision:&str,
+	Revision: &str,
 
-	Rows:&[crate::Build::Manifest::Type],
+	Rows: &[crate::Build::Manifest::Type],
 ) -> String {
-
-	let Table:Vec<Vec<String>> = Rows
+	let Table: Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
 			vec![
@@ -22,13 +21,9 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
-
 		"Manifests",
-
 		Revision,
-
 		&["Composition", "Included", "Forbidden"],
-
 		&Table,
 	)
 }

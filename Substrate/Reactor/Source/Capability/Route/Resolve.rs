@@ -12,12 +12,11 @@
 //! - The decision depends only on availability and the declared policy.
 
 impl super::Route {
-
 	/// Resolve the route for one requirement.
 	pub const fn Resolve(
-		available:bool,
+		available: bool,
 
-		fallback:super::super::Fallback,
+		fallback: super::super::Fallback,
 	) -> Self {
 		if available {
 			return Self::Native;

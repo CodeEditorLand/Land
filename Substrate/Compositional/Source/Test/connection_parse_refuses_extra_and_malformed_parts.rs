@@ -2,12 +2,9 @@
 
 #[test]
 fn Fn() {
-
 	let Valid = Connection::New::Fn(
 		Node::From_Kind::Fn("material", "a").expect("material node"),
-
 		Edge::Uses,
-
 		Node::From_Kind::Fn("provider", "b").expect("provider node"),
 	);
 

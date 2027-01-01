@@ -217,7 +217,7 @@ flowchart TD
 
 ---
 
-## [Cocoon][Cocoon] 🦋 Initialization Prelude 🚀
+## [`Cocoon`][Cocoon] 🦋 Initialization Prelude 🚀
 
 [`Cocoon`][Cocoon] 🦋 is the `Node.js` host of the vanilla `VS Code` extension
 host; its default `CocoonInProcess` plan is single-process. Its composition root
@@ -359,7 +359,7 @@ workbench), and its stylesheet now lives in `Program/Payload/PartZIndex.css`,
 embedded with `include_str!` by `Shapes/Payload/Entry/Part_Z.rs`. Remove
 `"PartZIndex"` from `Disabled` to re-enable it.
 
-### [Cocoon][Cocoon] 🦋 `console.*` Replacement 🧩
+### [`Cocoon`][Cocoon] 🦋 `console.*` Replacement 🧩
 
 Production [`Cocoon`][Cocoon] 🦋 diagnostics go through `CocoonDevLog`
 (`Element/Cocoon/Source/Services/Dev/Log/Function/CocoonDevLog.ts`), which

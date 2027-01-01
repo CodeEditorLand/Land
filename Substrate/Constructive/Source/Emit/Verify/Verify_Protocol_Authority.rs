@@ -2,13 +2,12 @@
 
 /// Compare a shipped protocol copy against its owner checkout when present.
 pub fn Fn(
-	Directives:&mut Build,
+	Directives: &mut Build,
 
-	Local:&Path,
+	Local: &Path,
 
-	Owner:&Path,
+	Owner: &Path,
 ) -> Result<(), String> {
-
 	if !Owner.exists() {
 		Directives.Warn(
 			"Vine is not checked out beside Mountain; `Proto/Vine.proto` was \

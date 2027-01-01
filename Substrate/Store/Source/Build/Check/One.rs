@@ -1,27 +1,26 @@
 //! # LibraryStore::Build::Check::One
 
 pub(super) fn Fn(
-	Check:&str,
+	Check: &str,
 
-	Subject:&str,
+	Subject: &str,
 
-	Severity:&str,
+	Severity: &str,
 
-	Message:&str,
+	Message: &str,
 ) -> Diagnostic::CheckDiagnostic {
-
 	Diagnostic::CheckDiagnostic {
-		Check:Check.to_string(),
+		Check: Check.to_string(),
 
-		Digest:Operational::Seal::Digest::Fn(&[
+		Digest: Operational::Seal::Digest::Fn(&[
 			Check, Subject, Severity, Message,
 		]),
 
-		Message:Message.to_string(),
+		Message: Message.to_string(),
 
-		Severity:Severity.to_string(),
+		Severity: Severity.to_string(),
 
-		Subject:Subject.to_string(),
+		Subject: Subject.to_string(),
 	}
 }
 

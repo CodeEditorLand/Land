@@ -2,32 +2,31 @@
 
 /// Resolve one need against an already-read artefact table.
 pub(super) fn Fn(
-	Store:&Path,
+	Store: &Path,
 
-	Artefacts:&[crate::Runtime::Publish::Published::PublishPublished],
+	Artefacts: &[crate::Runtime::Publish::Published::PublishPublished],
 
-	Need:&Need<'_>,
+	Need: &Need<'_>,
 ) -> Junction::JunctionJunction {
+	let One = |State_Value: State::JunctionStateEnum,
 
-	let One = |State_Value:State::JunctionStateEnum,
+	           At: Option<String>,
 
-	           At:Option<String>,
+	           Digest: Option<String>,
 
-	           Digest:Option<String>,
-
-	           Why:Option<String>| {
+	           Why: Option<String>| {
 		Junction::JunctionJunction {
 			At,
 
 			Digest,
 
-			From:Need.From.to_string(),
+			From: Need.From.to_string(),
 
-			Kind:Need.Kind.to_string(),
+			Kind: Need.Kind.to_string(),
 
-			State:State_Value,
+			State: State_Value,
 
-			Variant:Need.Variant.to_string(),
+			Variant: Need.Variant.to_string(),
 
 			Why,
 		}
@@ -55,11 +54,8 @@ pub(super) fn Fn(
 		Ok(()) => {
 			One(
 				State::JunctionStateEnum::Closed,
-
 				Some(Found.At.clone()),
-
 				Some(Found.Digest.clone()),
-
 				None,
 			)
 		},
@@ -67,11 +63,8 @@ pub(super) fn Fn(
 		Err(Why) => {
 			One(
 				State::JunctionStateEnum::Stale,
-
 				Some(Found.At.clone()),
-
 				Some(Found.Digest.clone()),
-
 				Some(Why),
 			)
 		},

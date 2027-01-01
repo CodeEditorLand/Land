@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - One whole `L!` block is the canonical `Carrier::Container<BlockKind>`
-//!   row; its typed fields `Local`, `Name` and `Entry` live in
-//!   `DeclareBlockBody`, its identity derives from the local flag and macro
-//!   name, and its provenance lives in the canonical `Origin` slot.
+//! - One whole `L!` block is the canonical `Carrier::Container<BlockKind>` row;
+//!   its typed fields `Local`, `Name` and `Entry` live in `DeclareBlockBody`,
+//!   its identity derives from the local flag and macro name, and its
+//!   provenance lives in the canonical `Origin` slot.
 //! - The grammar MUST parse optional `local`/macro name, `atom Name(Params) =
 //!   quote { ... };` and `shape Name(Params) = quote { ... } | pipe;` from
 //!   `proc_macro2` pieces.
@@ -40,23 +40,20 @@ pub mod Step;
 /// Typed body of one declaration block Container row.
 #[derive(Debug, Clone)]
 pub struct DeclareBlockBody {
-
 	/// True for `L! { local ... }`.
-	pub Local:bool,
+	pub Local: bool,
 
 	/// The local macro name (`local V`), when one is stated.
-	pub Name:Option<String>,
+	pub Name: Option<String>,
 
 	/// Every declaration in source order.
-	pub Entry:Vec<Declaration::BlockDeclaration>,
+	pub Entry: Vec<Declaration::BlockDeclaration>,
 }
 
 /// Validates one declaration block row body.
-pub fn Validate_Block(Body:&DeclareBlockBody) -> Result<(), String> {
-
+pub fn Validate_Block(Body: &DeclareBlockBody) -> Result<(), String> {
 	if Body.Local
 		&& Body.Name.as_deref().is_some_and(|Name| Name.trim().is_empty())
-
 	{
 		return Err(String::from("block: local macro name must not be empty"));
 	}
@@ -66,11 +63,8 @@ pub fn Validate_Block(Body:&DeclareBlockBody) -> Result<(), String> {
 
 ::Carrier::Define_Container_Kind!(
 	BlockKind,
-
 	"Block",
-
 	DeclareBlockBody,
-
 	Validate_Block
 );
 
@@ -79,9 +73,8 @@ pub type DeclareBlock = ::Carrier::Container<BlockKind>;
 
 /// Canonical Contains links from one block row to each declaration row.
 pub fn Entry_Links(
-	Block:&DeclareBlock,
+	Block: &DeclareBlock,
 ) -> Vec<::Carrier::Link<::Carrier::Contains>> {
-
 	Block
 		.Body
 		.Entry
@@ -89,9 +82,7 @@ pub fn Entry_Links(
 		.map(|Each| {
 			::Carrier::Link::New(
 				Block.NoticeID.clone(),
-
 				Each.NoticeID.clone(),
-
 				String::from("declares"),
 			)
 		})
@@ -99,8 +90,7 @@ pub fn Entry_Links(
 }
 
 /// Counts the declaration rows carried by one block row.
-pub fn Entry_Count(Block:&DeclareBlock) -> ::Carrier::ContainerCount {
-
+pub fn Entry_Count(Block: &DeclareBlock) -> ::Carrier::ContainerCount {
 	DeclarationKind::Row_Count(&Block.Body.Entry)
 }
 

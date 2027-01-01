@@ -10,9 +10,8 @@
 //! - `O(n)` because the sorted `Vec` shifts on insert.
 
 impl super::CapabilitySet {
-
 	/// Insert `capability`; return `true` only when it was not already present.
-	pub fn insert(&mut self, capability:super::super::Capability) -> bool {
+	pub fn insert(&mut self, capability: super::super::Capability) -> bool {
 		match self.ids.binary_search(&capability) {
 			Ok(_) => false,
 

@@ -7,68 +7,66 @@
 
 #[test]
 fn Fn() {
-
 	let Proxy = Proxy::Type {
-		Derivation:String::from("oxc:proxy"),
+		Derivation: String::from("oxc:proxy"),
 
-		ID:String::from("MainThreadStatusbar"),
+		ID: String::from("MainThreadStatusbar"),
 
-		Interface:String::from("IStatusbar"),
+		Interface: String::from("IStatusbar"),
 
-		Line:Some(12),
+		Line: Some(12),
 
-		Module:String::from("src/vs/workbench/api/common/extHostStatusbar.ts"),
+		Module: String::from("src/vs/workbench/api/common/extHostStatusbar.ts"),
 
-		Side:String::from("browser"),
+		Side: String::from("browser"),
 
-		SourceSHA256:None,
+		SourceSHA256: None,
 	};
 
 	let Schema = Schema::Type {
-		Derivation:String::from("oxc:schema"),
+		Derivation: String::from("oxc:schema"),
 
-		Extends:Vec::new(),
+		Extends: Vec::new(),
 
-		Holes:Vec::new(),
+		Holes: Vec::new(),
 
-		ID:String::from(
+		ID: String::from(
 			"src/vs/workbench/services/statusbar/common/statusbar.ts#\
 			 IStatusbar",
 		),
 
-		Kind:String::from("interface"),
+		Kind: String::from("interface"),
 
-		Line:Some(4),
+		Line: Some(4),
 
-		Members:vec![
+		Members: vec![
 			Schema::Member {
-				Name:String::from("setEntry"),
+				Name: String::from("setEntry"),
 
-				Kind:String::from("method"),
+				Kind: String::from("method"),
 
-				Signature:String::from(
+				Signature: String::from(
 					"setEntry(entry: IStatusbarEntry): void",
 				),
 			},
-
 			Schema::Member {
-				Name:String::from("isVisible"),
+				Name: String::from("isVisible"),
 
-				Kind:String::from("property"),
+				Kind: String::from("property"),
 
-				Signature:String::from("isVisible: boolean"),
+				Signature: String::from("isVisible: boolean"),
 			},
 		],
 
-		Module:String::from(
+		Module: String::from(
 			"src/vs/workbench/services/statusbar/common/statusbar.ts",
 		),
 
-		Name:String::from("IStatusbar"),
+		Name: String::from("IStatusbar"),
 
-		Side:String::from("browser"),
+		Side: String::from("browser"),
 
-		SourceSHA256:None,
+		SourceSHA256: None,
 	};
 
 	let Rows =
@@ -76,11 +74,8 @@ fn Fn() {
 
 	assert_eq!(
 		Rows.len(),
-
 		1,
-
 		"only method members become surfaces: {:?}",
-
 		Rows.iter().map(|Each| &Each.ID).collect::<Vec<_>>()
 	);
 
@@ -95,7 +90,6 @@ fn Fn() {
 	assert!(
 		LibraryStore::Inventory::Mechanism::Planes::Const
 			.contains(&Rows[0].Plane.as_str()),
-
 		"Proxy plane must be in Mechanism::Planes"
 	);
 
@@ -103,7 +97,6 @@ fn Fn() {
 		LibraryStore::Inventory::Mechanism::Defaults().iter().any(|Each| {
 			Each.ID == Rows[0].Mechanism && Each.Plane == Rows[0].Plane
 		}),
-
 		"proxy-method must be a declared Mechanism row"
 	);
 }

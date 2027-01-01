@@ -3,16 +3,15 @@
 /// Build one node row with sorted attributes and the `Composite::Structure`
 /// origin.
 pub fn Fn(
-	ID:&str,
+	ID: &str,
 
-	Kind:&str,
+	Kind: &str,
 
-	Parent:Option<&str>,
+	Parent: Option<&str>,
 
-	Attributes:&[(&str, &str)],
+	Attributes: &[(&str, &str)],
 ) -> super::Struct {
-
-	let mut Attributes:Vec<(String, String)> = Attributes
+	let mut Attributes: Vec<(String, String)> = Attributes
 		.iter()
 		.map(|(Key, Value)| (Key.to_string(), Value.to_string()))
 		.collect();
@@ -21,20 +20,19 @@ pub fn Fn(
 
 	let mut Row = super::AtlasNodeKind::Row_Of(
 		ID.to_string(),
-
 		super::Body {
-			ID:ID.to_string(),
+			ID: ID.to_string(),
 
-			Kind:Kind.to_string(),
+			Kind: Kind.to_string(),
 
-			Parent:Parent.map(ToString::to_string),
+			Parent: Parent.map(ToString::to_string),
 
 			Attributes,
 		},
 	);
 
 	Row.Origin = ::Carrier::OriginFields {
-		Generator:String::from("Composite::Structure"),
+		Generator: String::from("Composite::Structure"),
 		..Default::default()
 	};
 

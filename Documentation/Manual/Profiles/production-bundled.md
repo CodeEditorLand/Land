@@ -11,7 +11,7 @@
 
 ## When to use this build
 
-Use this to ship the pre-bundled workbench with the Tauri IPC and [Cocoon][Cocoon] 🦋 extension-host path.
+Use this to ship the pre-bundled workbench with the Tauri IPC and [`Cocoon`][Cocoon] 🦋 extension-host path.
 
 This profile selects the **Bundled** preset and resolves to the `Bundled/Workbench` shell with the **Bundled** icon (`bundled`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `Static` [`Rest`][Rest] ⛱️ product.
 

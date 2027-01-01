@@ -13,9 +13,10 @@
 //!   authored `Generation` rows through `Machine::Advance::Fn` and delegates
 //!   the artifact work to `Kind`; a transition out of order is refused by the
 //!   machine row lookup.
-//! - `Commit(DryRun) -> Effect::GenerationEffect`: returns `Write { Path, Bytes, Producer
-//!   }` for a changed non-dry run, and `Record { Receipt, Produced_By }` for an
-//!   unchanged or dry run; it MUST NOT write (mechanism: pure return value).
+//! - `Commit(DryRun) -> Effect::GenerationEffect`: returns `Write { Path,
+//!   Bytes, Producer }` for a changed non-dry run, and `Record { Receipt,
+//!   Produced_By }` for an unchanged or dry run; it MUST NOT write (mechanism:
+//!   pure return value).
 //! - `MUST` keep the artifact kind generic over its input and plan types and
 //!   delegate rendering to `Kind` (`tsrs`, Rust or JSON renderers) (mechanism:
 //!   associated types and `Kind::Render`).

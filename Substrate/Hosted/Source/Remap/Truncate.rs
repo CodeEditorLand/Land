@@ -26,22 +26,19 @@
 
 /// A truncating descriptor with its required reducer and order.
 pub struct Truncate<D, C> {
+	Inner: D,
 
-	Inner:D,
+	Combine: C,
 
-	Combine:C,
-
-	Order:FoldOrder,
+	Order: FoldOrder,
 }
 
 impl<D, C> Truncate<D, C>
 where
 	C: Combine,
-
 {
-
 	/// Builds a truncation that must reduce collisions.
-	pub fn New(Inner:D, Combine:C, Order:FoldOrder) -> Self {
+	pub fn New(Inner: D, Combine: C, Order: FoldOrder) -> Self {
 		Self { Inner, Combine, Order }
 	}
 
@@ -53,18 +50,15 @@ where
 
 	/// Consumes the truncation into its explicit reduce policy.
 	pub fn Policy(self) -> CollisionPolicy<C> {
-		CollisionPolicy::Reduce { Combine:self.Combine, Order:self.Order }
+		CollisionPolicy::Reduce { Combine: self.Combine, Order: self.Order }
 	}
 }
 
 impl<D, C> RemapDescriptor for Truncate<D, C>
 where
 	D: RemapDescriptor,
-
 	C: Combine,
-
 {
-
 	type SourceKey = D::SourceKey;
 
 	type DestinationKey = D::DestinationKey;
@@ -72,7 +66,7 @@ where
 	fn Project(
 		&self,
 
-		Source:&Self::SourceKey,
+		Source: &Self::SourceKey,
 	) -> Result<Self::DestinationKey, ProjectError> {
 		self.Inner.Project(Source)
 	}

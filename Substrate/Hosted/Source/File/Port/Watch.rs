@@ -25,30 +25,28 @@
 
 /// One watch scope attached to a file-operation root.
 pub struct PortWatch {
+	Root: PathBuf,
 
-	Root:PathBuf,
+	Recursive: bool,
 
-	Recursive:bool,
+	Pattern: Option<Vec<String>>,
 
-	Pattern:Option<Vec<String>>,
-
-	Session:Session,
+	Session: Session,
 }
 
 impl PortWatch {
-
 	/// Opens one filtered watch scope.
 	pub fn New(
-		Root:impl Into<PathBuf>,
+		Root: impl Into<PathBuf>,
 
-		Recursive:bool,
+		Recursive: bool,
 
-		Pattern:Option<String>,
+		Pattern: Option<String>,
 
-		Options:Options,
+		Options: Options,
 	) -> Self {
 		let Pattern = Pattern.and_then(|Text| {
-			let Segments:Vec<String> = Text
+			let Segments: Vec<String> = Text
 				.split('/')
 				.filter(|Each| !Each.is_empty())
 				.map(str::to_string)
@@ -58,13 +56,13 @@ impl PortWatch {
 		});
 
 		Self {
-			Root:Root.into(),
+			Root: Root.into(),
 
 			Recursive,
 
 			Pattern,
 
-			Session:Session::New(Options),
+			Session: Session::New(Options),
 		}
 	}
 
@@ -72,7 +70,7 @@ impl PortWatch {
 	pub fn Root(&self) -> &Path { &self.Root }
 
 	/// Whether `Path` is inside this scope and matches its pattern.
-	pub fn Accepts(&self, Path:&Path) -> bool {
+	pub fn Accepts(&self, Path: &Path) -> bool {
 		let Ok(Relative) = Path.strip_prefix(&self.Root) else {
 			return false;
 		};
@@ -87,10 +85,10 @@ impl PortWatch {
 			Some(Segments) => {
 				let Text = Relative.to_string_lossy().replace('\\', "/");
 
-				let Entry:Vec<&str> =
+				let Entry: Vec<&str> =
 					Text.split('/').filter(|Each| !Each.is_empty()).collect();
 
-				let Pattern:Vec<&str> =
+				let Pattern: Vec<&str> =
 					Segments.iter().map(String::as_str).collect();
 
 				crate::Glob::Match_Segments::Fn(&Pattern, &Entry)
@@ -99,16 +97,16 @@ impl PortWatch {
 	}
 
 	/// Submits one raw change through the scope filter.
-	pub fn Notify(&mut self, Path:&Path, Kind:Kind) -> Submit_Outcome {
+	pub fn Notify(&mut self, Path: &Path, Kind: Kind) -> Submit_Outcome {
 		if !self.Accepts(Path) {
 			return Submit_Outcome::Ignored;
 		}
 
-		self.Session.Submit(Event { Path:Path.to_path_buf(), Kind })
+		self.Session.Submit(Event { Path: Path.to_path_buf(), Kind })
 	}
 
 	/// Advances the generation and returns aged events.
-	pub fn Drain(&mut self, Generation:u64) -> Tick_Outcome {
+	pub fn Drain(&mut self, Generation: u64) -> Tick_Outcome {
 		self.Session.Tick(Generation)
 	}
 

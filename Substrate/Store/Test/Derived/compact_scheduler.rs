@@ -14,82 +14,76 @@
 //!   redb no-progress result is remembered for the same measured usage and the
 //!   next schedule reports `Unchanged_Since_No_Op`.
 //! - `Metrics::Last`, `Metrics::Snapshot().Line()` and
-//!   `Hosted::Cache::Metrics::Shared().Snapshot()` count the evaluations, skips,
-//!   compactions and reclaimed bytes and name the last verdict per database.
+//!   `Hosted::Cache::Metrics::Shared().Snapshot()` count the evaluations,
+//!   skips, compactions and reclaimed bytes and name the last verdict per
+//!   database.
 //!
 //! ## Limits
 //!
 //! - Scratch stores only; the metrics registry is process-local, so aggregate
 //!   assertions use monotonic before/after comparisons and per-path outcomes.
 
-fn Make(Index:usize) -> Row::DerivedRowType {
-
+fn Make(Index: usize) -> Row::DerivedRowType {
 	Row::DerivedRowType {
-		Kind:Kind::DerivedKindEnum::DecisionPolicy,
+		Kind: Kind::DerivedKindEnum::DecisionPolicy,
 
-		Key:format!("Row/{Index:03}"),
+		Key: format!("Row/{Index:03}"),
 
-		Values:vec![
+		Values: vec![
 			Column::DerivedColumn {
-				Name:String::from("Kind"),
+				Name: String::from("Kind"),
 
-				Value:Value::DerivedValueEnum::Text(String::from("OperationClass")),
+				Value: Value::DerivedValueEnum::Text(String::from(
+					"OperationClass",
+				)),
 			},
-
 			Column::DerivedColumn {
-				Name:String::from("Key"),
+				Name: String::from("Key"),
 
-				Value:Value::DerivedValueEnum::Text(format!("Row/{Index:03}")),
+				Value: Value::DerivedValueEnum::Text(format!("Row/{Index:03}")),
 			},
-
 			Column::DerivedColumn {
-				Name:String::from("Value"),
+				Name: String::from("Value"),
 
-				Value:Value::DerivedValueEnum::Text(format!(
+				Value: Value::DerivedValueEnum::Text(format!(
 					"TimeoutMs={Index:04}{}",
-
 					"x".repeat(1024)
 				)),
 			},
-
 			Column::DerivedColumn {
-				Name:String::from("Reason"),
+				Name: String::from("Reason"),
 
-				Value:Value::DerivedValueEnum::Text(String::from("sample")),
+				Value: Value::DerivedValueEnum::Text(String::from("sample")),
 			},
 		],
 
-		Provenance:String::from("Test.Derived"),
+		Provenance: String::from("Test.Derived"),
 
-		Source_Digest:String::new(),
+		Source_Digest: String::new(),
 	}
 }
 
 #[test]
 fn Fn() {
-
 	let Store =
 		crate::Support::Shared::Scratch::Fn("derived-compact-scheduler");
 
-	let Many:Vec<Row::DerivedRowType> = (0..64).map(Make).collect();
+	let Many: Vec<Row::DerivedRowType> = (0..64).map(Make).collect();
 
 	Publish::Fn(&Store, &Many).expect("publishes many");
 
 	let Few = vec![Make(100), Make(101)];
 
-	Replace::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy, &Few).expect("replaces");
+	Replace::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy, &Few)
+		.expect("replaces");
 
 	let Usage = Compact::Measure::Fn(&Store).expect("measures");
 
 	assert!(
 		Usage.Reclaimable_Bytes > 0,
-
 		"reclaimable bytes {} file {} allocated {}",
-
 		Usage.Reclaimable_Bytes,
-
 		Usage.File_Bytes,
-
 		Usage.Allocated_Bytes
 	);
 
@@ -115,9 +109,7 @@ fn Fn() {
 
 	let Absent_Outcome = Compact::Schedule::Fn(
 		&Absent,
-
 		"shard-absent",
-
 		&Compact::Policy::Default(),
 	)
 	.expect("schedules absent");
@@ -143,34 +135,32 @@ fn Fn() {
 	assert_eq!(Default_Decision.Reason, Reason::Below_Reclaimable_Threshold);
 
 	let Ratio_Policy = Compact::Policy::CompactPolicy {
-		Minimum_Reclaimable_Bytes:1,
+		Minimum_Reclaimable_Bytes: 1,
 
-		Minimum_Free_Basis_Points:10_000,
+		Minimum_Free_Basis_Points: 10_000,
 
-		Maximum_Write_Amplification_Basis_Points:u32::MAX,
+		Maximum_Write_Amplification_Basis_Points: u32::MAX,
 	};
 
 	assert_eq!(
 		Compact::Evaluate::Fn(&Store, &Ratio_Policy)
 			.expect("evaluates ratio")
 			.Reason,
-
 		Reason::Below_Free_Page_Ratio
 	);
 
 	let Amplification_Policy = Compact::Policy::CompactPolicy {
-		Minimum_Reclaimable_Bytes:1,
+		Minimum_Reclaimable_Bytes: 1,
 
-		Minimum_Free_Basis_Points:1,
+		Minimum_Free_Basis_Points: 1,
 
-		Maximum_Write_Amplification_Basis_Points:0,
+		Maximum_Write_Amplification_Basis_Points: 0,
 	};
 
 	assert_eq!(
 		Compact::Evaluate::Fn(&Store, &Amplification_Policy)
 			.expect("evaluates amplification")
 			.Reason,
-
 		Reason::Write_Amplification_Too_High
 	);
 
@@ -199,7 +189,6 @@ fn Fn() {
 
 	assert_eq!(
 		Read::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy).expect("reads"),
-
 		Few
 	);
 
@@ -222,20 +211,25 @@ fn Fn() {
 
 	let Hosted_Skipped = Hosted::Cache::Metrics::Shared().Snapshot();
 
-	assert!(Hosted_Skipped.Compaction_Evaluations > Hosted_Before.Compaction_Evaluations);
+	assert!(
+		Hosted_Skipped.Compaction_Evaluations
+			> Hosted_Before.Compaction_Evaluations
+	);
 
-	assert!(Hosted_Skipped.Compaction_Skipped > Hosted_Before.Compaction_Skipped);
+	assert!(
+		Hosted_Skipped.Compaction_Skipped > Hosted_Before.Compaction_Skipped
+	);
 
 	assert!(Hosted_Skipped.Line().contains("compaction_skipped="));
 
 	// 4. A permissive policy compacts, preserves rows and reports reclaimed
 	//    bytes.
 	let Permissive = Compact::Policy::CompactPolicy {
-		Minimum_Reclaimable_Bytes:1,
+		Minimum_Reclaimable_Bytes: 1,
 
-		Minimum_Free_Basis_Points:1,
+		Minimum_Free_Basis_Points: 1,
 
-		Maximum_Write_Amplification_Basis_Points:u32::MAX,
+		Maximum_Write_Amplification_Basis_Points: u32::MAX,
 	};
 
 	let Compacted = Compact::Schedule::Fn(&Store, "shard-a", &Permissive)
@@ -243,9 +237,7 @@ fn Fn() {
 
 	assert!(
 		Compacted.Compacted,
-
 		"reason {:?} before {:?} after {:?}",
-
 		Compacted.Reason, Compacted.Before, Compacted.After
 	);
 
@@ -265,13 +257,11 @@ fn Fn() {
 
 	assert_eq!(
 		std::fs::metadata(&Store).expect("metadata").len(),
-
 		After.File_Bytes
 	);
 
 	assert_eq!(
 		Read::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy).expect("reads"),
-
 		Few
 	);
 
@@ -310,7 +300,6 @@ fn Fn() {
 
 	assert_eq!(
 		std::fs::metadata(&Store).expect("metadata").len(),
-
 		After.File_Bytes
 	);
 
@@ -318,13 +307,13 @@ fn Fn() {
 
 	assert_eq!(
 		Read::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy).expect("reads"),
-
 		Few
 	);
 
 	// 6. A corrupt database fails evaluation and records Failed metrics.
-	let Corrupt =
-		crate::Support::Shared::Scratch::Fn("derived-compact-scheduler-corrupt");
+	let Corrupt = crate::Support::Shared::Scratch::Fn(
+		"derived-compact-scheduler-corrupt",
+	);
 
 	std::fs::write(&Corrupt, b"not a redb database").expect("corrupt store");
 
@@ -333,16 +322,13 @@ fn Fn() {
 	let Hosted_Failed_Before =
 		Hosted::Cache::Metrics::Shared().Snapshot().Compaction_Failed;
 
-	assert!(Compact::Schedule::Fn(
-		&Corrupt,
+	assert!(
+		Compact::Schedule::Fn(&Corrupt, "corrupt", &Compact::Policy::Default())
+			.is_err()
+	);
 
-		"corrupt",
-
-		&Compact::Policy::Default()
-	)
-	.is_err());
-
-	let Last = Compact::Metrics::Last(&Corrupt).expect("failed outcome recorded");
+	let Last =
+		Compact::Metrics::Last(&Corrupt).expect("failed outcome recorded");
 
 	assert_eq!(Last.Reason, Reason::Failed);
 

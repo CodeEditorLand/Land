@@ -2,9 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - Law codes round-trip through From_Str, are unique, and unknown/empty codes refuse.
-//! - Every law has a non-empty Name and Statement and belongs to exactly one closed family.
-//! - Family matches the canonical code prefix (C carrier, L graph/container, N nesting).
+//! - Law codes round-trip through From_Str, are unique, and unknown/empty codes
+//!   refuse.
+//! - Every law has a non-empty Name and Statement and belongs to exactly one
+//!   closed family.
+//! - Family matches the canonical code prefix (C carrier, L graph/container, N
+//!   nesting).
 //! - Every family declares at least one law and family labels round-trip.
 
 use std::collections::BTreeSet;
@@ -13,7 +16,6 @@ use Carrier::{LawFamily, LawKind};
 
 #[test]
 fn Round_Trip_Law_Kind_Codes_And_Families() {
-
 	let mut Codes = BTreeSet::new();
 
 	let mut Families = BTreeSet::new();

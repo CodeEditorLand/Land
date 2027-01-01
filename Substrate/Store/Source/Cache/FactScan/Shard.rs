@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` is the closed set of upstream source-group shards (`Base`, `Editor`,
-//!   `Platform`, `Workbench`, `Extensions`, `Server`, `Code`, `Other`);
-//!   `Name()` is its lowercase directory name and `All::Fn()` returns every
-//!   shard in fixed order.
+//! - `Enum` is the closed set of upstream source-group shards (`Base`,
+//!   `Editor`, `Platform`, `Workbench`, `Extensions`, `Server`, `Code`,
+//!   `Other`); `Name()` is its lowercase directory name and `All::Fn()` returns
+//!   every shard in fixed order.
 //! - `Of::Relative(&str) -> Enum` derives the shard from one record's
 //!   walk-relative path: the segment after `vs` selects Base, Editor, Platform,
 //!   Workbench, Server or Code; a leading `extensions` segment selects
@@ -16,8 +16,8 @@
 //!   `Configuration::Fn` clones the caller configuration with that shard
 //!   directory so every existing single-database owner (`Session`, `Compact`,
 //!   `Prune`, `Clear`, `Garbage_Collect`) operates on one shard unchanged.
-//! - `Session` owns one existing single-writer `Session::ShardSessionRow` per shard,
-//!   routes `Read`/`Read_Raw` by `(Relative, Key)` and `Write` by
+//! - `Session` owns one existing single-writer `Session::ShardSessionRow` per
+//!   shard, routes `Read`/`Read_Raw` by `(Relative, Key)` and `Write` by
 //!   `Record.Relative`, keeps per-shard advisory read-only fallback and exposes
 //!   `Is_Writable`, `Flush`, `Prune` (proportional per-shard budget, total at
 //!   most `Max_Bytes`), `Clear`, `Count`, `Keys` (merged sorted), `Remove` and
@@ -26,10 +26,10 @@
 //!   database into the shards (decodable records by `Relative`, undecodable or
 //!   foreign records into Other), flushes every shard and removes the legacy
 //!   file; shard databases newly created by a failed copy/flush are rolled back
-//!   while pre-existing shards and the legacy file stay for an idempotent retry;
-//!   an absent legacy is untouched and the migration is idempotent. Rest's
-//!   `Cache::Migration::Migrate`/`Verify` additionally repair per-shard index
-//!   records and the manifest from valid legacy/shard expectations.
+//!   while pre-existing shards and the legacy file stay for an idempotent
+//!   retry; an absent legacy is untouched and the migration is idempotent.
+//!   Rest's `Cache::Migration::Migrate`/`Verify` additionally repair per-shard
+//!   index records and the manifest from valid legacy/shard expectations.
 //! - `Prune::Fn`, `Clear::Fn`, `Garbage_Collect::Fn` are the stateless sharded
 //!   leaves; each opens existing shards independently, isolates corrupt/locked/
 //!   unopenable shards (recording `Shard::Metrics::Isolated`) while the other

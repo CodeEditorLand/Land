@@ -2,22 +2,18 @@
 
 /// Build the OXC expression for one model value.
 pub(in crate::TypeScript::Machine) fn Fn<'a>(
-	Value:&Model::Value::ModelValueEnum,
+	Value: &Model::Value::ModelValueEnum,
 
-	Allocator:&'a Allocator,
+	Allocator: &'a Allocator,
 ) -> Result<Expression<'a>, String> {
-
 	let Builder = AstBuilder::new(Allocator);
 
 	match Value {
 		Model::Value::ModelValueEnum::String(Text) => {
 			Ok(Expression::new_string_literal(
 				SPAN,
-
 				Allocator.alloc_str(Text),
-
 				None,
-
 				&Builder,
 			))
 		},
@@ -35,21 +31,18 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 		},
 
 		Model::Value::ModelValueEnum::Array(Items)
-
 		| Model::Value::ModelValueEnum::Array_Inline(Items)
-
-		| Model::Value::ModelValueEnum::InlineArray(Items) => Build_Array(Items, Allocator),
+		| Model::Value::ModelValueEnum::InlineArray(Items) => {
+			Build_Array(Items, Allocator)
+		},
 
 		Model::Value::ModelValueEnum::Object(Members) => {
 			Build_Object(Members, false, Allocator)
 		},
 
 		Model::Value::ModelValueEnum::Object_Compact(Members)
-
 		| Model::Value::ModelValueEnum::Object_Spaced(Members)
-
 		| Model::Value::ModelValueEnum::InlineObject(Members)
-
 		| Model::Value::ModelValueEnum::InlineObject_Optional(Members) => {
 			Build_Object(Members, true, Allocator)
 		},
@@ -59,17 +52,12 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 
 			let Const = TSType::new_ts_type_reference(
 				SPAN,
-
 				TSTypeName::new_identifier_reference(
 					SPAN,
-
 					Allocator.alloc_str("const"),
-
 					&Builder,
 				),
-
 				None,
-
 				&Builder,
 			);
 
@@ -89,9 +77,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 		Model::Value::ModelValueEnum::Reference(Name) => {
 			Ok(Expression::new_identifier(
 				SPAN,
-
 				Allocator.alloc_str(Name),
-
 				&Builder,
 			))
 		},
@@ -99,9 +85,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 		Model::Value::ModelValueEnum::Call { Name, Generic, Args } => {
 			let Callee = Expression::new_identifier(
 				SPAN,
-
 				Allocator.alloc_str(Name),
-
 				&Builder,
 			);
 
@@ -109,7 +93,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 				true => None,
 
 				false => {
-					let mut Params:oxc_allocator::Vec<'a, TSType<'a>> =
+					let mut Params: oxc_allocator::Vec<'a, TSType<'a>> =
 						oxc_allocator::Vec::new_in(&Builder);
 
 					for Each in Generic {
@@ -122,7 +106,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 				},
 			};
 
-			let mut Arguments:oxc_allocator::Vec<'a, Argument<'a>> =
+			let mut Arguments: oxc_allocator::Vec<'a, Argument<'a>> =
 				oxc_allocator::Vec::new_in(&Builder);
 
 			for Each in Args {
@@ -131,20 +115,17 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 
 			Ok(Expression::new_call_expression(
 				SPAN,
-
 				Callee,
-
 				Type_Arguments,
-
 				Arguments,
-
 				false,
-
 				&Builder,
 			))
 		},
 
-		Model::Value::ModelValueEnum::Raw(Text) => Parse_Expression(Text, Allocator),
+		Model::Value::ModelValueEnum::Raw(Text) => {
+			Parse_Expression(Text, Allocator)
+		},
 
 		Model::Value::ModelValueEnum::Union(_) => {
 			Err(String::from(
@@ -157,7 +138,6 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -183,9 +163,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

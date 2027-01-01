@@ -2,9 +2,8 @@
 
 /// Emit the profile sentinel (`Profile`, `Pack`, `Bundle`, `Compiler`) from the
 /// resolved environment, watching the keys that select them.
-pub fn Fn(Directives:&mut Build, Environment:&BBTreeMap<String, String>) {
-
-	let Get = |Key:&str| Environment.get(Key).cloned().unwrap_or_default();
+pub fn Fn(Directives: &mut Build, Environment: &BBTreeMap<String, String>) {
+	let Get = |Key: &str| Environment.get(Key).cloned().unwrap_or_default();
 
 	let Browser = Get("Browser");
 
@@ -67,7 +66,6 @@ pub fn Fn(Directives:&mut Build, Environment:&BBTreeMap<String, String>) {
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use quote::quote;
 
 use crate::Build::Build::BuildBuild as Build;

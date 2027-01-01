@@ -10,8 +10,7 @@
 //! - Pure; other identity fields stay unchanged.
 
 /// Clone the identity with a changed input digest.
-pub fn Fn(Identity:&Identity) -> Identity {
-
+pub fn Fn(Identity: &Identity) -> Identity {
 	let mut Bumped = Identity.clone();
 
 	Bumped.Input_Digest.push_str("+next");

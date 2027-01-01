@@ -24,14 +24,12 @@ use std::{
 };
 
 use ::Reactor::Job::{CancelToken, Event, Options, RecordCause, RecordKind};
-
 use tokio::sync::oneshot;
 
 use super::Job_Support::{next, runtime, start};
 
 #[test]
 fn Coalesces_Duplicate_Key_Into_One_Flight_And_Replies_To_Every_Waiter() {
-
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options::default());
@@ -49,7 +47,7 @@ fn Coalesces_Duplicate_Key_Into_One_Flight_And_Replies_To_Every_Waiter() {
 
 			tokio::spawn(async move {
 				handle
-					.submit("alpha", move |_token:CancelToken| {
+					.submit("alpha", move |_token: CancelToken| {
 						let first_calls = Arc::clone(&first_calls);
 
 						async move {
@@ -90,7 +88,7 @@ fn Coalesces_Duplicate_Key_Into_One_Flight_And_Replies_To_Every_Waiter() {
 
 			tokio::spawn(async move {
 				handle
-					.submit("alpha", move |_token:CancelToken| {
+					.submit("alpha", move |_token: CancelToken| {
 						let second_calls = Arc::clone(&second_calls);
 
 						async move {
@@ -105,8 +103,7 @@ fn Coalesces_Duplicate_Key_Into_One_Flight_And_Replies_To_Every_Waiter() {
 
 		assert_eq!(
 			next(&mut events).await,
-
-			Event::Coalesced { key:"alpha", op }
+			Event::Coalesced { key: "alpha", op }
 		);
 
 		// The second caller joined the live flight without a second permit or
@@ -131,13 +128,12 @@ fn Coalesces_Duplicate_Key_Into_One_Flight_And_Replies_To_Every_Waiter() {
 
 		assert_eq!(
 			next(&mut events).await,
-
 			Event::Settled {
-				key:"alpha",
+				key: "alpha",
 				op,
-				kind:RecordKind::Completed,
-				cause:RecordCause::Completed,
-				error:None,
+				kind: RecordKind::Completed,
+				cause: RecordCause::Completed,
+				error: None,
 			}
 		);
 
@@ -172,11 +168,10 @@ fn Coalesces_Duplicate_Key_Into_One_Flight_And_Replies_To_Every_Waiter() {
 
 #[test]
 fn Different_Keys_Run_Independently_And_Settled_Results_Are_Not_Cached() {
-
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options {
-				max_in_flight:2,
+				max_in_flight: 2,
 				..Options::default()
 			});
 
@@ -193,7 +188,7 @@ fn Different_Keys_Run_Independently_And_Settled_Results_Are_Not_Cached() {
 
 			tokio::spawn(async move {
 				handle
-					.submit("left", move |_token:CancelToken| {
+					.submit("left", move |_token: CancelToken| {
 						async move {
 							let _ = left_started_tx.send(());
 
@@ -216,7 +211,7 @@ fn Different_Keys_Run_Independently_And_Settled_Results_Are_Not_Cached() {
 
 			tokio::spawn(async move {
 				handle
-					.submit("right", move |_token:CancelToken| {
+					.submit("right", move |_token: CancelToken| {
 						async move {
 							let _ = right_started_tx.send(());
 
@@ -288,7 +283,7 @@ fn Different_Keys_Run_Independently_And_Settled_Results_Are_Not_Cached() {
 
 		assert_eq!(
 			handle
-				.submit("alpha", move |_token:CancelToken| {
+				.submit("alpha", move |_token: CancelToken| {
 					let first_calls = Arc::clone(&first_calls);
 
 					async move {
@@ -298,7 +293,6 @@ fn Different_Keys_Run_Independently_And_Settled_Results_Are_Not_Cached() {
 					}
 				})
 				.await,
-
 			Ok(1)
 		);
 
@@ -306,7 +300,7 @@ fn Different_Keys_Run_Independently_And_Settled_Results_Are_Not_Cached() {
 
 		assert_eq!(
 			handle
-				.submit("alpha", move |_token:CancelToken| {
+				.submit("alpha", move |_token: CancelToken| {
 					let second_calls = Arc::clone(&second_calls);
 
 					async move {
@@ -316,7 +310,6 @@ fn Different_Keys_Run_Independently_And_Settled_Results_Are_Not_Cached() {
 					}
 				})
 				.await,
-
 			Ok(2)
 		);
 

@@ -19,5 +19,4 @@ pub mod Adapter;
 pub mod Exchange;
 
 pub use Adapter::*;
-
 pub use Exchange::*;

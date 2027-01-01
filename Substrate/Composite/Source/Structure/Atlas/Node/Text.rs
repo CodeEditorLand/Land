@@ -1,9 +1,8 @@
 //! # Composite::Structure::Atlas::Node::Text: Node::Text
 
 /// The node's canonical single-line form.
-pub fn Fn(Node:&super::Struct) -> String {
-
-	let Attributes:Vec<String> = Node
+pub fn Fn(Node: &super::Struct) -> String {
+	let Attributes: Vec<String> = Node
 		.Body
 		.Attributes
 		.iter()
@@ -12,13 +11,9 @@ pub fn Fn(Node:&super::Struct) -> String {
 
 	format!(
 		"{}|{}|{}|{}",
-
 		Node.Body.ID,
-
 		Node.Body.Kind,
-
 		Node.Body.Parent.as_deref().unwrap_or(""),
-
 		Attributes.join(",")
 	)
 }

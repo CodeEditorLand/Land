@@ -9,7 +9,6 @@
 //!
 //! - Pure delegation; no store reads.
 
-pub fn Fn(Rows:Vec<(String, Vec<u8>)>) -> String {
-
+pub fn Fn(Rows: Vec<(String, Vec<u8>)>) -> String {
 	Kernel::Identity::DigestRows::Fn(Rows)
 }

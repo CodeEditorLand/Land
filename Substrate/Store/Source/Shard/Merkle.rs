@@ -20,8 +20,8 @@
 //! - `Changed_Shards(<Recorded>, <Current>)`: sorted shard names whose recorded
 //!   and current Merkle roots differ, including shards present on only one
 //!   side; the per-shard form of a full shard comparison.
-//! - `MUST NOT` change `Digest::Fn`, `Seal::Fn` or manifest bytes: Merkle
-//!   roots are additional verification identities and are never written into a
+//! - `MUST NOT` change `Digest::Fn`, `Seal::Fn` or manifest bytes: Merkle roots
+//!   are additional verification identities and are never written into a
 //!   manifest, certificate or artifact.
 //!
 //! ## Limits
@@ -32,21 +32,19 @@
 //!   outcome ledger reuses unchanged shard outcomes.
 
 /// Schema tag folded into one shard Merkle leaf digest.
-pub const Leaf_Schema:&str = "land.shard-merkle-leaf/1";
+pub const Leaf_Schema: &str = "land.shard-merkle-leaf/1";
 
 /// Schema tag folded into one shard Merkle node digest.
-pub const Node_Schema:&str = "land.shard-merkle-node/1";
+pub const Node_Schema: &str = "land.shard-merkle-node/1";
 
 /// Canonical leaf digest of one shard member.
-pub fn Leaf(Member:&str, Digest:&str) -> String {
-
+pub fn Leaf(Member: &str, Digest: &str) -> String {
 	Hosted::Stage::Digest_Parts(&[Leaf_Schema, Member, Digest])
 }
 
 /// Canonical node digest over one scoped child digest list.
-fn Node(Scope:&str, Children:&[String]) -> String {
-
-	let mut Parts:Vec<&str> = Vec::with_capacity(Children.len() + 2);
+fn Node(Scope: &str, Children: &[String]) -> String {
+	let mut Parts: Vec<&str> = Vec::with_capacity(Children.len() + 2);
 
 	Parts.push(Node_Schema);
 
@@ -61,21 +59,17 @@ fn Node(Scope:&str, Children:&[String]) -> String {
 
 /// The `(member, digest)` pairs of one shard, in member order.
 pub fn Members(
-	Store:&Path,
+	Store: &Path,
 
-	Shard:super::Enum::StoreShardEnum,
+	Shard: super::Enum::StoreShardEnum,
 ) -> Result<Vec<(String, String)>, String> {
-
 	super::Digest::Members(Store, Shard)
 }
 
 /// Merkle root over already-computed shard member digests.
-pub fn Root_From_Members(Members:&[(String, String)]) -> String {
-
-	let mut Leaves:Vec<String> = Members
-		.iter()
-		.map(|(Name, Digest)| Leaf(Name, Digest))
-		.collect();
+pub fn Root_From_Members(Members: &[(String, String)]) -> String {
+	let mut Leaves: Vec<String> =
+		Members.iter().map(|(Name, Digest)| Leaf(Name, Digest)).collect();
 
 	Leaves.sort();
 
@@ -83,20 +77,20 @@ pub fn Root_From_Members(Members:&[(String, String)]) -> String {
 }
 
 /// Merkle root over the sorted member leaves of one shard.
-pub fn Root(Store:&Path, Shard:super::Enum::StoreShardEnum) -> Result<String, String> {
-
+pub fn Root(
+	Store: &Path,
+	Shard: super::Enum::StoreShardEnum,
+) -> Result<String, String> {
 	let Members = Members(Store, Shard)?;
 
 	Ok(Root_From_Members(&Members))
 }
 
 /// Every shard's Merkle root in `Shard::All` order.
-pub fn Roots(Store:&Path) -> Result<Vec<(String, String)>, String> {
+pub fn Roots(Store: &Path) -> Result<Vec<(String, String)>, String> {
+	let _Scope = crate::Foundation::Family::Snapshot::Read_Scope::Enter(Store)?;
 
-	let _Scope =
-		crate::Foundation::Family::Snapshot::Read_Scope::Enter(Store)?;
-
-	let mut Out:Vec<(String, String)> =
+	let mut Out: Vec<(String, String)> =
 		Vec::with_capacity(super::All::Fn().len());
 
 	for Shard in super::All::Fn() {
@@ -107,12 +101,9 @@ pub fn Roots(Store:&Path) -> Result<Vec<(String, String)>, String> {
 }
 
 /// Merkle root over the sorted `shard\troot` rows of `Roots`.
-pub fn Root_All_From_Roots(Roots:&[(String, String)]) -> String {
-
-	let mut Children:Vec<String> = Roots
-		.iter()
-		.map(|(Name, Root)| format!("{Name}\t{Root}"))
-		.collect();
+pub fn Root_All_From_Roots(Roots: &[(String, String)]) -> String {
+	let mut Children: Vec<String> =
+		Roots.iter().map(|(Name, Root)| format!("{Name}\t{Root}")).collect();
 
 	Children.sort();
 
@@ -120,8 +111,7 @@ pub fn Root_All_From_Roots(Roots:&[(String, String)]) -> String {
 }
 
 /// Merkle root over the sorted `shard\troot` rows of `Roots`.
-pub fn Root_All(Store:&Path) -> Result<String, String> {
-
+pub fn Root_All(Store: &Path) -> Result<String, String> {
 	let Roots = Roots(Store)?;
 
 	Ok(Root_All_From_Roots(&Roots))
@@ -130,26 +120,22 @@ pub fn Root_All(Store:&Path) -> Result<String, String> {
 /// Shard names whose recorded and current Merkle roots differ, sorted;
 /// shards present on only one side are included.
 pub fn Changed_Shards(
-	Recorded:&[(String, String)],
+	Recorded: &[(String, String)],
 
-	Current:&[(String, String)],
+	Current: &[(String, String)],
 ) -> Vec<String> {
+	let Left: BBTreeMap<String, String> = Recorded.iter().cloned().collect();
 
-	let Left:BBTreeMap<String, String> = Recorded.iter().cloned().collect();
+	let Right: BBTreeMap<String, String> = Current.iter().cloned().collect();
 
-	let Right:BBTreeMap<String, String> = Current.iter().cloned().collect();
-
-	let mut Names:Vec<String> =
+	let mut Names: Vec<String> =
 		Left.keys().chain(Right.keys()).cloned().collect();
 
 	Names.sort();
 
 	Names.dedup();
 
-	Names
-		.into_iter()
-		.filter(|Name| Left.get(Name) != Right.get(Name))
-		.collect()
+	Names.into_iter().filter(|Name| Left.get(Name) != Right.get(Name)).collect()
 }
 
 use std::path::Path;

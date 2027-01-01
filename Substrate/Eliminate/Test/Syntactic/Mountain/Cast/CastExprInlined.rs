@@ -2,10 +2,8 @@
 
 #[test]
 fn Fn() {
-
 	assert_eliminates(
 		"fn f() { let Code = raw_val() as i32; app_exit(Code); }",
-
 		"fn f() { app_exit(raw_val() as i32); }",
 	);
 }

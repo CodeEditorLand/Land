@@ -1,10 +1,8 @@
 //! # Composite::Foundation::Coordinate::Coordinate::Starts_With: Coordinate::Starts_With
 
 /// Whether this coordinate begins with every segment of a prefix.
-pub fn Fn(Coordinate:&super::Struct, Head:&super::Struct) -> bool {
-
+pub fn Fn(Coordinate: &super::Struct, Head: &super::Struct) -> bool {
 	Coordinate.Body.Segments.len() >= Head.Body.Segments.len()
-
 		&& Head
 			.Body
 			.Segments

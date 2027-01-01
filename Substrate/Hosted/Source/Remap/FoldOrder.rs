@@ -19,7 +19,6 @@
 /// The order used to fold a group.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum FoldOrder {
-
 	/// Fold grouped items in supplied order; `FoldCanonical` uses this order.
 	SourceOrder,
 

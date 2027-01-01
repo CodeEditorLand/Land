@@ -10,9 +10,8 @@
 //! - The returned borrow keeps the arena mutably borrowed.
 
 impl super::Scratch {
-
 	/// Copy `source` into the arena and return it.
-	pub fn alloc_str(&mut self, source:&str) -> &str {
+	pub fn alloc_str(&mut self, source: &str) -> &str {
 		let length = source.len();
 
 		let allocated = self.arena.alloc_str(source);

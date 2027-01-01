@@ -11,7 +11,7 @@
 //!   `LibraryStore::Derived::Alembic`.
 
 /// One typed AlembicFlow row.
-pub const Const:TableDefinition<'static, &'static str, &'static [u8]> =
+pub const Const: TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("DerivedAlembicFlow");
 
 use redb::TableDefinition;

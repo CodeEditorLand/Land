@@ -2,23 +2,22 @@
 
 #[test]
 fn Fn() {
-
 	let Store = crate::Support::Shared::Scratch::Fn("derived-collect");
 
 	let Valid = Row::DerivedRowType {
-		Kind:Kind::DerivedKindEnum::CrossLanguage,
+		Kind: Kind::DerivedKindEnum::CrossLanguage,
 
-		Key:String::from("Sample"),
+		Key: String::from("Sample"),
 
-		Values:vec![Column::DerivedColumn {
-			Name:String::from("Contract"),
+		Values: vec![Column::DerivedColumn {
+			Name: String::from("Contract"),
 
-			Value:Value::DerivedValueEnum::Text(String::from("Sample")),
+			Value: Value::DerivedValueEnum::Text(String::from("Sample")),
 		}],
 
-		Provenance:String::from("Test.Derived"),
+		Provenance: String::from("Test.Derived"),
 
-		Source_Digest:String::new(),
+		Source_Digest: String::new(),
 	};
 
 	Publish::Fn(&Store, &[Valid.clone()]).expect("publishes");
@@ -30,13 +29,10 @@ fn Fn() {
 		let Write = DB.begin_write().expect("begins");
 
 		{
-			let Metadata:redb::TableDefinition<
+			let Metadata: redb::TableDefinition<
 				'static,
-
 				&'static str,
-
 				&'static [u8],
-
 			> = redb::TableDefinition::new("Metadata");
 
 			let mut Table = Write.open_table(Metadata).expect("opens");
@@ -44,7 +40,6 @@ fn Fn() {
 			Table
 				.insert(
 					"Metadata/derived/RetiredKind",
-
 					b"{\"Schema\":\"Land.Derived.RetiredKind/1\"}".as_slice(),
 				)
 				.expect("writes");
@@ -52,20 +47,16 @@ fn Fn() {
 			Table
 				.insert(
 					"Metadata/derived/RetiredKind/digest",
-
 					b"\"00\"".as_slice(),
 				)
 				.expect("writes");
 		}
 
 		{
-			let Retired:redb::TableDefinition<
+			let Retired: redb::TableDefinition<
 				'static,
-
 				&'static str,
-
 				&'static [u8],
-
 			> = redb::TableDefinition::new("DerivedRetiredKind");
 
 			let mut Table = Write.open_table(Retired).expect("opens");
@@ -80,13 +71,11 @@ fn Fn() {
 
 	assert!(
 		Issues.iter().any(|Each| Each.contains("orphan metadata")),
-
 		"audit reports orphan metadata: {Issues:?}"
 	);
 
 	assert!(
 		Issues.iter().any(|Each| Each.contains("orphan derived table")),
-
 		"audit reports the retired table: {Issues:?}"
 	);
 
@@ -101,7 +90,6 @@ fn Fn() {
 	// The registered kind is untouched.
 	assert_eq!(
 		Read::Fn(&Store, Kind::DerivedKindEnum::CrossLanguage).expect("reads"),
-
 		vec![Valid]
 	);
 

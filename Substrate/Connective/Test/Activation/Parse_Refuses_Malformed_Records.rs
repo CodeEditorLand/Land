@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert!(Activation::Parse::Fn("bad").is_none());
 
 	assert!(Invocation::Parse::Fn("bad").is_none());

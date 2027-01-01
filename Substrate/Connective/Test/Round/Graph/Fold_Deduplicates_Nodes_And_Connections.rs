@@ -2,16 +2,16 @@
 
 #[test]
 fn Fn() {
-
 	let Assembly = Node::From_Kind::Fn("assembly", "A").expect("assembly node");
 
-	let Material = Node::From_Kind::Fn("material", "Seal").expect("material node");
+	let Material =
+		Node::From_Kind::Fn("material", "Seal").expect("material node");
 
-	let Connection = Connection::New::Fn(Assembly.clone(), Edge::Uses, Material.clone());
+	let Connection =
+		Connection::New::Fn(Assembly.clone(), Edge::Uses, Material.clone());
 
 	let Graph = Connective::Fold::Fn(
 		vec![Assembly.clone(), Material.clone(), Assembly.clone()],
-
 		vec![Connection.clone(), Connection],
 	)
 	.expect("fold");

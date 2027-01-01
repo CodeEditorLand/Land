@@ -22,54 +22,44 @@
 
 #[test]
 fn Allow_Requires_Every_Source() {
-
 	let Permissions = vec![String::from("file.read")];
 
-	let Capabilities = [ProfileCapability { Name:"WebSocket", Value:"Mist" }];
+	let Capabilities = [ProfileCapability { Name: "WebSocket", Value: "Mist" }];
 
 	let Commands = ["DebugREPLResult", "dns_resolve"];
 
 	let Granted = ["core:event:allow-emit"];
 
 	let Policy = Policy {
-		ManifestPermissions:&Permissions,
+		ManifestPermissions: &Permissions,
 
-		ProfileCapabilities:&Capabilities,
+		ProfileCapabilities: &Capabilities,
 
-		WorkspaceTrusted:Some(true),
+		WorkspaceTrusted: Some(true),
 
-		ManifestUntrustedWorkspace:WorkspaceSupport::Supported,
+		ManifestUntrustedWorkspace: WorkspaceSupport::Supported,
 
-		UserConsent:UserConsent::Granted,
+		UserConsent: UserConsent::Granted,
 
-		SignatureTrust:SignatureTrust::Trusted,
+		SignatureTrust: SignatureTrust::Trusted,
 
-		WebviewContentSecurityPolicy:ContentSecurityPolicy::Present,
+		WebviewContentSecurityPolicy: ContentSecurityPolicy::Present,
 
-		TauriAllowedCommands:&Commands,
+		TauriAllowedCommands: &Commands,
 
-		TauriGrantedPermissions:&Granted,
+		TauriGrantedPermissions: &Granted,
 	};
 
 	let Requirements = [
 		Requirement::ManifestPermission("file.read"),
-
-		Requirement::ProfileCapability { Name:"WebSocket", Value:"Mist" },
-
+		Requirement::ProfileCapability { Name: "WebSocket", Value: "Mist" },
 		Requirement::ProfileCapabilityEnabled("WebSocket"),
-
 		Requirement::WorkspaceTrust,
-
 		Requirement::ExtensionWorkspaceTrust,
-
 		Requirement::UserConsent,
-
 		Requirement::TrustedSignature,
-
 		Requirement::WebviewContentSecurityPolicy,
-
 		Requirement::TauriCommand("DebugREPLResult"),
-
 		Requirement::TauriPermission("core:event:allow-emit"),
 	];
 
@@ -92,14 +82,11 @@ fn Allow_Requires_Every_Source() {
 
 #[test]
 fn Deny_Outranks_Prompt_And_Reports_First_Refusal() {
-
 	let Policy = Policy::default();
 
 	let Requirements = [
 		Requirement::WorkspaceTrust,
-
 		Requirement::ManifestPermission("missing.permission"),
-
 		Requirement::TauriCommand("NotACommand"),
 	];
 
@@ -107,9 +94,8 @@ fn Deny_Outranks_Prompt_And_Reports_First_Refusal() {
 
 	assert_eq!(
 		Outcome.Decision,
-
 		Decision::Deny(DenyReason::ManifestPermissionUndeclared {
-			Permission:String::from("missing.permission"),
+			Permission: String::from("missing.permission"),
 		})
 	);
 
@@ -124,14 +110,11 @@ fn Deny_Outranks_Prompt_And_Reports_First_Refusal() {
 
 #[test]
 fn Prompt_Reports_First_Prompt_When_Nothing_Refuses() {
-
 	let Policy = Policy::default();
 
 	let Requirements = [
 		Requirement::WorkspaceTrust,
-
 		Requirement::UserConsent,
-
 		Requirement::WebviewContentSecurityPolicy,
 	];
 
@@ -139,7 +122,6 @@ fn Prompt_Reports_First_Prompt_When_Nothing_Refuses() {
 
 	assert_eq!(
 		Outcome.Decision,
-
 		Decision::Prompt(PromptReason::WorkspaceTrustRequired)
 	);
 
@@ -150,36 +132,32 @@ fn Prompt_Reports_First_Prompt_When_Nothing_Refuses() {
 
 #[test]
 fn Workspace_Trust_Prompts_Until_Trusted() {
-
-	let Unknown = Policy { WorkspaceTrusted:None, ..Default::default() };
+	let Unknown = Policy { WorkspaceTrusted: None, ..Default::default() };
 
 	assert_eq!(
 		Decide(&[Requirement::WorkspaceTrust], &Unknown),
-
 		Decision::Prompt(PromptReason::WorkspaceTrustRequired)
 	);
 
 	let Untrusted =
-		Policy { WorkspaceTrusted:Some(false), ..Default::default() };
+		Policy { WorkspaceTrusted: Some(false), ..Default::default() };
 
 	assert_eq!(
 		Decide(&[Requirement::WorkspaceTrust], &Untrusted),
-
 		Decision::Prompt(PromptReason::WorkspaceTrustRequired)
 	);
 
-	let Trusted = Policy { WorkspaceTrusted:Some(true), ..Default::default() };
+	let Trusted = Policy { WorkspaceTrusted: Some(true), ..Default::default() };
 
 	assert!(Permits(&[Requirement::WorkspaceTrust], &Trusted));
 }
 
 #[test]
 fn Extension_Workspace_Trust_Uses_Manifest_Support() {
-
 	let Trusted = Policy {
-		WorkspaceTrusted:Some(true),
+		WorkspaceTrusted: Some(true),
 
-		ManifestUntrustedWorkspace:WorkspaceSupport::Unsupported,
+		ManifestUntrustedWorkspace: WorkspaceSupport::Unsupported,
 
 		..Default::default()
 	};
@@ -187,9 +165,9 @@ fn Extension_Workspace_Trust_Uses_Manifest_Support() {
 	assert!(Permits(&[Requirement::ExtensionWorkspaceTrust], &Trusted));
 
 	let Supported = Policy {
-		WorkspaceTrusted:Some(false),
+		WorkspaceTrusted: Some(false),
 
-		ManifestUntrustedWorkspace:WorkspaceSupport::Supported,
+		ManifestUntrustedWorkspace: WorkspaceSupport::Supported,
 
 		..Default::default()
 	};
@@ -197,73 +175,64 @@ fn Extension_Workspace_Trust_Uses_Manifest_Support() {
 	assert!(Permits(&[Requirement::ExtensionWorkspaceTrust], &Supported));
 
 	let Limited = Policy {
-		WorkspaceTrusted:Some(false),
+		WorkspaceTrusted: Some(false),
 
-		ManifestUntrustedWorkspace:WorkspaceSupport::Limited,
+		ManifestUntrustedWorkspace: WorkspaceSupport::Limited,
 
 		..Default::default()
 	};
 
 	assert_eq!(
 		Decide(&[Requirement::ExtensionWorkspaceTrust], &Limited),
-
 		Decision::Prompt(PromptReason::WorkspaceTrustRequired)
 	);
 
 	let Unsupported = Policy {
-		WorkspaceTrusted:Some(false),
+		WorkspaceTrusted: Some(false),
 
-		ManifestUntrustedWorkspace:WorkspaceSupport::Unsupported,
+		ManifestUntrustedWorkspace: WorkspaceSupport::Unsupported,
 
 		..Default::default()
 	};
 
 	assert_eq!(
 		Decide(&[Requirement::ExtensionWorkspaceTrust], &Unsupported),
-
 		Decision::Deny(DenyReason::ManifestWorkspaceTrustUnsupported)
 	);
 }
 
 #[test]
 fn User_Consent_Unset_Prompts_And_Denied_Refuses() {
-
 	let Unset = Policy::default();
 
 	assert_eq!(
 		Decide(&[Requirement::UserConsent], &Unset),
-
 		Decision::Prompt(PromptReason::UserConsentRequired)
 	);
 
 	let Denied =
-		Policy { UserConsent:UserConsent::Denied, ..Default::default() };
+		Policy { UserConsent: UserConsent::Denied, ..Default::default() };
 
 	assert_eq!(
 		Decide(&[Requirement::UserConsent], &Denied),
-
 		Decision::Deny(DenyReason::UserConsentDenied)
 	);
 
 	let Granted =
-		Policy { UserConsent:UserConsent::Granted, ..Default::default() };
+		Policy { UserConsent: UserConsent::Granted, ..Default::default() };
 
 	assert!(Permits(&[Requirement::UserConsent], &Granted));
 }
 
 #[test]
 fn Signature_Trust_Requires_Trusted_Anchor() {
-
 	for State in [
 		SignatureTrust::IntegrityVerified,
-
 		SignatureTrust::Untrusted,
-
 		SignatureTrust::Unsigned,
-
 		SignatureTrust::NotEvaluated,
 	] {
-		let Policy = Policy { SignatureTrust:State, ..Default::default() };
+		let Policy = Policy { SignatureTrust: State, ..Default::default() };
 
 		let Outcome = Evaluate(&[Requirement::TrustedSignature], &Policy);
 
@@ -278,19 +247,21 @@ fn Signature_Trust_Requires_Trusted_Anchor() {
 		}
 	}
 
-	let Policy =
-		Policy { SignatureTrust:SignatureTrust::Trusted, ..Default::default() };
+	let Policy = Policy {
+		SignatureTrust: SignatureTrust::Trusted,
+		..Default::default()
+	};
 
 	assert!(Permits(&[Requirement::TrustedSignature], &Policy));
 }
 
 #[test]
-fn Manifest_Permissions_Project_Capabilities_And_Proposals_Are_Compatibility_Owned() {
-
+fn Manifest_Permissions_Project_Capabilities_And_Proposals_Are_Compatibility_Owned()
+ {
 	let Manifest = Manifest {
-		EnabledAPIProposals:vec![String::from("workspaceFolderLocations")],
+		EnabledAPIProposals: vec![String::from("workspaceFolderLocations")],
 
-		Capabilities:Some(json!({
+		Capabilities: Some(json!({
 			"permissions": ["file.read", "workspace.write"],
 			"untrustedWorkspaces": {"description": "partial", "supported": "limited"},
 			"virtualWorkspaces": true
@@ -303,12 +274,7 @@ fn Manifest_Permissions_Project_Capabilities_And_Proposals_Are_Compatibility_Own
 
 	assert_eq!(
 		Facts.Permissions,
-
-		vec![
-			String::from("file.read"),
-
-			String::from("workspace.write"),
-		]
+		vec![String::from("file.read"), String::from("workspace.write"),]
 	);
 
 	assert_eq!(Facts.UntrustedWorkspaces, WorkspaceSupport::Limited);
@@ -322,27 +288,21 @@ fn Manifest_Permissions_Project_Capabilities_And_Proposals_Are_Compatibility_Own
 	assert_eq!(
 		crate::ExtensionCompatibility::Evaluate_Proposals(
 			&Declared,
-
 			&[String::from("workspaceFolderLocations")],
-
 			&[String::from("workspaceFolderLocations")],
 		),
-
 		crate::ExtensionCompatibility::Compatibility::Compatible
 	);
 
 	assert_eq!(
 		crate::ExtensionCompatibility::Evaluate_Proposals(
 			&Declared,
-
 			&[],
-
 			&[String::from("workspaceFolderLocations")],
 		),
-
 		crate::ExtensionCompatibility::Compatibility::Refuse(
 			crate::ExtensionCompatibility::Refusal::ProposalNotGranted {
-				Proposal:String::from("workspaceFolderLocations"),
+				Proposal: String::from("workspaceFolderLocations"),
 			}
 		)
 	);
@@ -358,7 +318,6 @@ fn Manifest_Permissions_Project_Capabilities_And_Proposals_Are_Compatibility_Own
 
 #[test]
 fn Read_Manifest_Projects_Parsed_Manifest_And_Denies_Undeclared_Permission() {
-
 	let Source = json!({
 		"capabilities": {
 			"permissions": ["file.read"],
@@ -375,30 +334,23 @@ fn Read_Manifest_Projects_Parsed_Manifest_And_Denies_Undeclared_Permission() {
 
 	let Facts = Read_Manifest(&Parsed);
 
-	assert_eq!(
-		Facts.Permissions,
-
-		vec![String::from("file.read")]
-	);
+	assert_eq!(Facts.Permissions, vec![String::from("file.read")]);
 
 	assert_eq!(Facts.UntrustedWorkspaces, WorkspaceSupport::Limited);
 
 	assert_eq!(Facts.VirtualWorkspaces, WorkspaceSupport::Unsupported);
 
-	let Policy =
-		Policy { ManifestPermissions:&Facts.Permissions, ..Default::default() };
+	let Policy = Policy {
+		ManifestPermissions: &Facts.Permissions,
+		..Default::default()
+	};
 
 	assert!(Permits(&[Requirement::ManifestPermission("file.read")], &Policy));
 
 	assert_eq!(
-		Decide(
-			&[Requirement::ManifestPermission("workspace.write")],
-
-			&Policy
-		),
-
+		Decide(&[Requirement::ManifestPermission("workspace.write")], &Policy),
 		Decision::Deny(DenyReason::ManifestPermissionUndeclared {
-			Permission:String::from("workspace.write"),
+			Permission: String::from("workspace.write"),
 		})
 	);
 
@@ -409,15 +361,12 @@ fn Read_Manifest_Projects_Parsed_Manifest_And_Denies_Undeclared_Permission() {
 	assert_eq!(
 		crate::ExtensionCompatibility::Evaluate_Proposals(
 			&Declared,
-
 			&[],
-
 			&[String::from("workspaceFolderLocations")],
 		),
-
 		crate::ExtensionCompatibility::Compatibility::Refuse(
 			crate::ExtensionCompatibility::Refusal::ProposalNotGranted {
-				Proposal:String::from("workspaceFolderLocations"),
+				Proposal: String::from("workspaceFolderLocations"),
 			}
 		)
 	);
@@ -425,15 +374,12 @@ fn Read_Manifest_Projects_Parsed_Manifest_And_Denies_Undeclared_Permission() {
 	assert_eq!(
 		crate::ExtensionCompatibility::Evaluate_Proposals(
 			&Declared,
-
 			&[String::from("workspaceFolderLocations")],
-
 			&[String::from("chatParticipantPrivate")],
 		),
-
 		crate::ExtensionCompatibility::Compatibility::Refuse(
 			crate::ExtensionCompatibility::Refusal::ProposalNotDeclared {
-				Proposal:String::from("chatParticipantPrivate"),
+				Proposal: String::from("chatParticipantPrivate"),
 			}
 		)
 	);
@@ -441,36 +387,30 @@ fn Read_Manifest_Projects_Parsed_Manifest_And_Denies_Undeclared_Permission() {
 
 #[test]
 fn Workspace_Support_Reads_Boolean_And_Object_Shapes() {
-
 	assert_eq!(Workspace_Support(None), WorkspaceSupport::Unsupported);
 
 	assert_eq!(
 		Workspace_Support(Some(&json!(true))),
-
 		WorkspaceSupport::Supported
 	);
 
 	assert_eq!(
 		Workspace_Support(Some(&json!(false))),
-
 		WorkspaceSupport::Unsupported
 	);
 
 	assert_eq!(
 		Workspace_Support(Some(&json!("limited"))),
-
 		WorkspaceSupport::Limited
 	);
 
 	assert_eq!(
 		Workspace_Support(Some(&json!({"supported": true}))),
-
 		WorkspaceSupport::Supported
 	);
 
 	assert_eq!(
 		Workspace_Support(Some(&json!({"supported": "limited"}))),
-
 		WorkspaceSupport::Limited
 	);
 
@@ -478,90 +418,79 @@ fn Workspace_Support_Reads_Boolean_And_Object_Shapes() {
 		Workspace_Support(Some(
 			&json!({"supported": false, "description": "no"})
 		)),
-
 		WorkspaceSupport::Unsupported
 	);
 
 	assert_eq!(
 		Workspace_Support(Some(&json!({"description": "missing"}))),
-
 		WorkspaceSupport::Unsupported
 	);
 }
 
 #[test]
 fn Profile_Capability_Exact_And_Enabled() {
-
 	let Capabilities = [
-		ProfileCapability { Name:"WebSocket", Value:"Mist" },
-
-		ProfileCapability { Name:"TierIPC", Value:"Disabled" },
+		ProfileCapability { Name: "WebSocket", Value: "Mist" },
+		ProfileCapability { Name: "TierIPC", Value: "Disabled" },
 	];
 
 	let Policy =
-		Policy { ProfileCapabilities:&Capabilities, ..Default::default() };
+		Policy { ProfileCapabilities: &Capabilities, ..Default::default() };
 
 	assert!(Permits(
-		&[Requirement::ProfileCapability { Name:"WebSocket", Value:"Mist" }],
-
+		&[Requirement::ProfileCapability { Name: "WebSocket", Value: "Mist" }],
 		&Policy
 	));
 
 	assert_eq!(
 		Decide(
 			&[Requirement::ProfileCapability {
-				Name:"WebSocket",
-				Value:"Disabled"
+				Name: "WebSocket",
+				Value: "Disabled"
 			}],
-
 			&Policy
 		),
-
 		Decision::Deny(DenyReason::ProfileCapabilityUnavailable {
-			Capability:String::from("WebSocket"),
+			Capability: String::from("WebSocket"),
 
-			Required:String::from("Disabled"),
+			Required: String::from("Disabled"),
 		})
 	);
 
 	assert!(Permits(
 		&[Requirement::ProfileCapabilityEnabled("WebSocket")],
-
 		&Policy
 	));
 
 	assert_eq!(
 		Decide(&[Requirement::ProfileCapabilityEnabled("TierIPC")], &Policy),
-
 		Decision::Deny(DenyReason::ProfileCapabilityUnavailable {
-			Capability:String::from("TierIPC"),
+			Capability: String::from("TierIPC"),
 
-			Required:String::from("enabled"),
+			Required: String::from("enabled"),
 		})
 	);
 
 	assert_eq!(
 		Decide(&[Requirement::ProfileCapabilityEnabled("Unknown")], &Policy),
-
 		Decision::Deny(DenyReason::ProfileCapabilityUnavailable {
-			Capability:String::from("Unknown"),
+			Capability: String::from("Unknown"),
 
-			Required:String::from("enabled"),
+			Required: String::from("enabled"),
 		})
 	);
 }
 
 #[test]
 fn Tauri_Command_And_Permission_Use_Sorted_Tables() {
-
 	let Commands = ["DebugREPLResult", "dns_resolve"];
 
 	let Permissions = ["core:event:allow-emit", "core:window:allow-close"];
 
 	let Policy = Policy {
-		TauriAllowedCommands:&Commands,
+		TauriAllowedCommands: &Commands,
 
-		TauriGrantedPermissions:&Permissions,
+		TauriGrantedPermissions: &Permissions,
 
 		..Default::default()
 	};
@@ -570,66 +499,57 @@ fn Tauri_Command_And_Permission_Use_Sorted_Tables() {
 
 	assert!(Permits(
 		&[Requirement::TauriPermission("core:event:allow-emit")],
-
 		&Policy
 	));
 
 	assert_eq!(
 		Decide(&[Requirement::TauriCommand("Debugreplresult")], &Policy),
-
 		Decision::Deny(DenyReason::TauriCommandNotAllowed {
-			Command:String::from("Debugreplresult"),
+			Command: String::from("Debugreplresult"),
 		})
 	);
 
 	assert_eq!(
 		Decide(&[Requirement::TauriCommand("DebugREPLResult ")], &Policy),
-
 		Decision::Deny(DenyReason::TauriCommandNotAllowed {
-			Command:String::from("DebugREPLResult "),
+			Command: String::from("DebugREPLResult "),
 		})
 	);
 
 	assert_eq!(
 		Decide(&[Requirement::TauriCommand("")], &Policy),
-
 		Decision::Deny(DenyReason::TauriCommandNotAllowed {
-			Command:String::new(),
+			Command: String::new(),
 		})
 	);
 
 	assert_eq!(
 		Decide(
 			&[Requirement::TauriPermission("core:process:allow-exit")],
-
 			&Policy
 		),
-
 		Decision::Deny(DenyReason::TauriPermissionNotGranted {
-			Permission:String::from("core:process:allow-exit"),
+			Permission: String::from("core:process:allow-exit"),
 		})
 	);
 }
 
 #[test]
 fn Webview_Content_Security_Policy_Detects_Token() {
-
 	assert_eq!(
 		ContentSecurityPolicy::Detect(
 			"<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'\">"
 		),
-
 		ContentSecurityPolicy::Present
 	);
 
 	assert_eq!(
 		ContentSecurityPolicy::Detect("<html><body>no policy</body></html>"),
-
 		ContentSecurityPolicy::Missing
 	);
 
 	let Present = Policy {
-		WebviewContentSecurityPolicy:ContentSecurityPolicy::Present,
+		WebviewContentSecurityPolicy: ContentSecurityPolicy::Present,
 
 		..Default::default()
 	};
@@ -640,16 +560,14 @@ fn Webview_Content_Security_Policy_Detects_Token() {
 
 	assert_eq!(
 		Decide(&[Requirement::WebviewContentSecurityPolicy], &Missing),
-
 		Decision::Prompt(PromptReason::WebviewContentSecurityPolicyMissing)
 	);
 }
 
 #[test]
 fn Audit_Carries_Decision_Reason_And_Requirements() {
-
 	let Policy =
-		Policy { UserConsent:UserConsent::Denied, ..Default::default() };
+		Policy { UserConsent: UserConsent::Denied, ..Default::default() };
 
 	let Outcome = Evaluate(&[Requirement::UserConsent], &Policy);
 
@@ -657,7 +575,6 @@ fn Audit_Carries_Decision_Reason_And_Requirements() {
 
 	assert_eq!(
 		Outcome.Audit.Message,
-
 		"Authorization deny: user consent was denied"
 	);
 
@@ -671,12 +588,11 @@ fn Audit_Carries_Decision_Reason_And_Requirements() {
 
 	assert_eq!(
 		Outcome.Audit.Code.Default_Severity(),
-
 		Diagnostic::Severity::Warn
 	);
 
 	let Granted =
-		Policy { UserConsent:UserConsent::Granted, ..Default::default() };
+		Policy { UserConsent: UserConsent::Granted, ..Default::default() };
 
 	let Allowed = Evaluate(&[Requirement::UserConsent], &Granted);
 
@@ -690,7 +606,6 @@ fn Audit_Carries_Decision_Reason_And_Requirements() {
 
 	assert_eq!(
 		Allowed.Audit.Code.Default_Severity(),
-
 		Diagnostic::Severity::Info
 	);
 
@@ -714,27 +629,20 @@ fn Audit_Carries_Decision_Reason_And_Requirements() {
 
 #[test]
 fn Deny_Reason_Detail_And_Code_Are_Stable() {
-
 	let Reasons = [
 		DenyReason::ManifestPermissionUndeclared {
-			Permission:String::from("x"),
+			Permission: String::from("x"),
 		},
-
 		DenyReason::ProfileCapabilityUnavailable {
-			Capability:String::from("x"),
+			Capability: String::from("x"),
 
-			Required:String::from("y"),
+			Required: String::from("y"),
 		},
-
 		DenyReason::UserConsentDenied,
-
 		DenyReason::ManifestWorkspaceTrustUnsupported,
-
-		DenyReason::SignatureUntrusted { Detail:String::from("x") },
-
-		DenyReason::TauriCommandNotAllowed { Command:String::from("x") },
-
-		DenyReason::TauriPermissionNotGranted { Permission:String::from("x") },
+		DenyReason::SignatureUntrusted { Detail: String::from("x") },
+		DenyReason::TauriCommandNotAllowed { Command: String::from("x") },
+		DenyReason::TauriPermissionNotGranted { Permission: String::from("x") },
 	];
 
 	for Reason in Reasons {
@@ -745,7 +653,6 @@ fn Deny_Reason_Detail_And_Code_Are_Stable() {
 
 	assert_eq!(
 		PromptReason::UserConsentRequired.As_Str(),
-
 		"UserConsentRequired"
 	);
 
@@ -755,7 +662,6 @@ fn Deny_Reason_Detail_And_Code_Are_Stable() {
 
 	assert_eq!(
 		Decision::Prompt(PromptReason::UserConsentRequired).As_Str(),
-
 		"prompt"
 	);
 
@@ -769,25 +675,33 @@ fn Deny_Reason_Detail_And_Code_Are_Stable() {
 use serde_json::json;
 
 use crate::Diagnostic;
-
 use super::*;
 
 /// Contract law rows: closed status family, allowed-decision absence of a
 /// refusal, and deterministic evaluation round-trip.
 #[test]
 fn Emit_Held_Law_Rows_For_Closed_Status_And_Allowed_Decision_Absence() {
+	let Permissions: Vec<String> = Vec::new();
 
-	let Permissions:Vec<String> = Vec::new();
+	let Capabilities: Vec<ProfileCapability<'_>> = Vec::new();
 
-	let Capabilities:Vec<ProfileCapability<'_>> = Vec::new();
+	let Commands: [&str; 0] = [];
 
-	let Commands:[&str; 0] = [];
+	let Granted: [&str; 0] = [];
 
-	let Granted:[&str; 0] = [];
+	let Policy = Policy {
+		ManifestPermissions: &Permissions,
+		ProfileCapabilities: &Capabilities,
+		WorkspaceTrusted: Some(true),
+		ManifestUntrustedWorkspace: WorkspaceSupport::Supported,
+		UserConsent: UserConsent::Granted,
+		SignatureTrust: SignatureTrust::Trusted,
+		WebviewContentSecurityPolicy: ContentSecurityPolicy::Present,
+		TauriAllowedCommands: &Commands,
+		TauriGrantedPermissions: &Granted,
+	};
 
-	let Policy = Policy { ManifestPermissions:&Permissions, ProfileCapabilities:&Capabilities, WorkspaceTrusted:Some(true), ManifestUntrustedWorkspace:WorkspaceSupport::Supported, UserConsent:UserConsent::Granted, SignatureTrust:SignatureTrust::Trusted, WebviewContentSecurityPolicy:ContentSecurityPolicy::Present, TauriAllowedCommands:&Commands, TauriGrantedPermissions:&Granted };
-
-	let Requirements:[Requirement<'_>; 0] = [];
+	let Requirements: [Requirement<'_>; 0] = [];
 
 	let Outcome = Evaluate(&Requirements, &Policy);
 
@@ -797,10 +711,20 @@ fn Emit_Held_Law_Rows_For_Closed_Status_And_Allowed_Decision_Absence() {
 
 	let mut Rows = Carrier::Contract_Law_Rows();
 
-	Rows.push(Carrier::Verify_Absence(if Outcome.Decision.Is_Allowed() { None } else { Some(Outcome.Decision.clone()) }, "an allowed authorization has no refusal decision"));
+	Rows.push(Carrier::Verify_Absence(
+		if Outcome.Decision.Is_Allowed() {
+			None
+		} else {
+			Some(Outcome.Decision.clone())
+		},
+		"an allowed authorization has no refusal decision",
+	));
 
-	Rows.push(Carrier::Verify_Round_Trip(Outcome, Replayed, "authorization evaluation is deterministic"));
+	Rows.push(Carrier::Verify_Round_Trip(
+		Outcome,
+		Replayed,
+		"authorization evaluation is deterministic",
+	));
 
 	assert!(Carrier::Assert_Held_Laws(&Rows).Validate().is_ok());
 }
-

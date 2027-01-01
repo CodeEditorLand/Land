@@ -11,7 +11,6 @@
 //! - Holds a message only, not the path; the caller adds the path prefix.
 
 impl CoverageErrorEnum {
-
 	/// The underlying failure message without a path prefix.
 	pub fn Message(&self) -> &str {
 		match self {

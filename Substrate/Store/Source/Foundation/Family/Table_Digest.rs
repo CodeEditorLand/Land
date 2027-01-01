@@ -5,8 +5,7 @@
 /// materializing the rows. Inside an active transaction the digest reads that
 /// transaction's rows (including uncommitted writes); outside it, the active
 /// read scope's snapshot or a read-only snapshot answers, matching `Read_Rows`.
-pub fn Fn(Store:&Path, Name:&str) -> Result<String, String> {
-
+pub fn Fn(Store: &Path, Name: &str) -> Result<String, String> {
 	let Families = All::Fn();
 
 	let One =
@@ -42,10 +41,9 @@ pub fn Fn(Store:&Path, Name:&str) -> Result<String, String> {
 /// The canonical digest of an already-open family table, streamed in the
 /// table's key order through the shared `Hosted::Digest::Rows::Builder`: key,
 /// NUL, value bytes and newline per row.
-pub(super) fn From_Table<T:ReadableTable<&'static str, &'static [u8]>>(
-	Table:&T,
+pub(super) fn From_Table<T: ReadableTable<&'static str, &'static [u8]>>(
+	Table: &T,
 ) -> Result<String, String> {
-
 	let mut Builder = Hosted::Digest::Rows::Builder::New();
 
 	for Each in S!(Try(Table.iter()))? {

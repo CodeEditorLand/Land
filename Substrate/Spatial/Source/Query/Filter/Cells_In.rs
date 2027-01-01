@@ -11,11 +11,10 @@
 
 /// Read rows whose key lies inside `Cell` through the caller's range reader.
 pub fn Fn<T>(
-	Read:impl FnOnce(&str, &str) -> Result<Vec<T>, String>,
+	Read: impl FnOnce(&str, &str) -> Result<Vec<T>, String>,
 
-	Cell:u64,
+	Cell: u64,
 ) -> Result<Vec<T>, String> {
-
 	let (Min, Max) = crate::Cell::Tree::Range::Fn(Cell);
 
 	Read(&Min, &Max)

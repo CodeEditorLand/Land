@@ -7,11 +7,12 @@
 //!
 //! ## Limits
 //!
-//! - Definition only; rows are projected from `Maintain::Functionality::Catalog`
-//!   and published by the Maintain derivation graph.
+//! - Definition only; rows are projected from
+//!   `Maintain::Functionality::Catalog` and published by the Maintain
+//!   derivation graph.
 
 /// One typed functionality registry row.
-pub const Const:TableDefinition<'static, &'static str, &'static [u8]> =
+pub const Const: TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("DerivedFunctionalityRegistry");
 
 use redb::TableDefinition;

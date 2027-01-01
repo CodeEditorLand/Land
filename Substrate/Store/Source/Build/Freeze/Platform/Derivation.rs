@@ -36,9 +36,7 @@
 use std::path::PathBuf;
 
 use bbtree::unsync::BBTreeMap;
-
 use serde::{Deserialize, Serialize};
-
 use Hosted::Derivation::{
 	Artifact,
 	Context,
@@ -48,28 +46,27 @@ use Hosted::Derivation::{
 };
 
 /// Stable domain id.
-pub const ID:&str = "Store.Freeze.Platform";
+pub const ID: &str = "Store.Freeze.Platform";
 
 /// Semantic version of the derivation.
-pub const VERSION:&str = "1";
+pub const VERSION: &str = "1";
 
 /// Certificate schema tag (canonical `Land.Certificate/1`).
-pub const SCHEMA:&str = Hosted::Certificate::Schema;
+pub const SCHEMA: &str = Hosted::Certificate::Schema;
 
 /// Certificate generator name.
-pub const GENERATOR:&str = "Store.Build.Freeze.Platform";
+pub const GENERATOR: &str = "Store.Build.Freeze.Platform";
 
 /// Exact command that materializes the certificate artifact.
-pub const REGEN:&str =
+pub const REGEN: &str =
 	"cargo run -q -p Maintain -- Derivations Emit --Only Store.Freeze.Platform";
 
 /// Certificate path relative to the Land root.
-pub const Artifact_Path:&str =
+pub const Artifact_Path: &str =
 	".config/land/generated/platform-freeze/Certificate.json";
 
 /// The shared provenance identity of this generator.
 fn Provenance_Generator() -> Hosted::Provenance::Emit::Generator {
-
 	Hosted::Provenance::Emit::Generator::New(GENERATOR, VERSION, ID, REGEN)
 		.With_Policy("BuildOnly")
 }
@@ -77,94 +74,88 @@ fn Provenance_Generator() -> Hosted::Provenance::Emit::Generator {
 /// The typed input of one platform-freeze derivation.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Input {
-
 	/// The Land root the pinned `platform.ts` is read from.
-	pub Root:PathBuf,
+	pub Root: PathBuf,
 
 	/// The freeze variant key (usually `ProductFlavor`).
-	pub Variant:String,
+	pub Variant: String,
 
 	/// The resolved build environment.
-	pub Env:BBTreeMap<String, String>,
+	pub Env: BBTreeMap<String, String>,
 }
 
 /// One frozen platform flag in the typed output.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Flag {
-
 	/// The `platform.ts` export name.
-	pub Key:String,
+	pub Key: String,
 
 	/// The frozen boolean value.
-	pub Value:bool,
+	pub Value: bool,
 
 	/// The target label.
-	pub Derivation:String,
+	pub Derivation: String,
 }
 
 /// The typed result of one platform-freeze derivation.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Output {
-
 	/// The freeze variant key.
-	pub Variant:String,
+	pub Variant: String,
 
 	/// The resolved target axes.
-	pub Target:super::Target::Target,
+	pub Target: super::Target::Target,
 
 	/// The absolute source path when `platform.ts` was present.
-	pub Source:Option<String>,
+	pub Source: Option<String>,
 
 	/// SHA-256 of the source text when present.
-	pub Source_Digest:Option<String>,
+	pub Source_Digest: Option<String>,
 
 	/// The target label written on every row.
-	pub Label:String,
+	pub Label: String,
 
 	/// The derived flags in source order.
-	pub Flags:Vec<Flag>,
+	pub Flags: Vec<Flag>,
 }
 
 /// Source provenance recorded in the certificate.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Source_Info {
-
 	/// The pinned source path relative to the Land root.
-	pub Path:String,
+	pub Path: String,
 
 	/// SHA-256 of the source text when present.
-	pub SHA256:Option<String>,
+	pub SHA256: Option<String>,
 
 	/// Whether the source was present.
-	pub Present:bool,
+	pub Present: bool,
 }
 
 /// Flag counts recorded in the certificate `Metadata`.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Counts {
-
 	/// Total frozen flags.
-	pub Flags:usize,
+	pub Flags: usize,
 
 	/// Flags frozen `true`.
-	pub True:usize,
+	pub True: usize,
 
 	/// Flags frozen `false`.
-	pub False:usize,
+	pub False: usize,
 }
 
 /// The `Hosted::Derivation` domain type for platform flags.
 pub struct PlatformFreeze;
 
 impl PlatformFreeze {
-
 	/// The direct callable entry point: compute the flags and provenance.
 	///
 	/// # Errors
 	///
 	/// Returns the derivation error when a present `platform.ts` no longer
 	/// exports a core flag.
-	pub fn Compute(Input:&Input) -> Result<Output, String> {
+	pub fn Compute(Input: &Input) -> Result<Output, String> {
 		let Source_Path = Input.Root.join(super::Rows::SourcePath);
 
 		let Text = match Input.Root.as_os_str().is_empty() {
@@ -191,7 +182,7 @@ impl PlatformFreeze {
 		};
 
 		Ok(Output {
-			Variant:Input.Variant.clone(),
+			Variant: Input.Variant.clone(),
 
 			Target,
 
@@ -201,15 +192,15 @@ impl PlatformFreeze {
 
 			Label,
 
-			Flags:Flags
+			Flags: Flags
 				.into_iter()
 				.map(|Each| {
 					Flag {
-						Key:Each.Key,
+						Key: Each.Key,
 
-						Value:Each.Value,
+						Value: Each.Value,
 
-						Derivation:Each.Derivation,
+						Derivation: Each.Derivation,
 					}
 				})
 				.collect(),
@@ -226,9 +217,9 @@ impl PlatformFreeze {
 	/// `Source`, `Flags`, `Counts`, `Digest`). `Outputs` stays empty because
 	/// the only emitted artifact is the certificate itself.
 	pub fn Stamp(
-		Output:&Output,
+		Output: &Output,
 
-		Certificate:&mut Hosted::Derivation::Certificate,
+		Certificate: &mut Hosted::Derivation::Certificate,
 	) {
 		use Hosted::Certificate::{DigestRow, Invariant};
 
@@ -237,28 +228,26 @@ impl PlatformFreeze {
 
 		let Digest = Operational::Seal::Digest::Fn(&[
 			Output.Variant.as_str(),
-
 			Output.Label.as_str(),
-
 			Flags_Text.as_str(),
 		]);
 
 		let True_Count = Output.Flags.iter().filter(|Each| Each.Value).count();
 
 		let Counts = Counts {
-			Flags:Output.Flags.len(),
+			Flags: Output.Flags.len(),
 
-			True:True_Count,
+			True: True_Count,
 
-			False:Output.Flags.len() - True_Count,
+			False: Output.Flags.len() - True_Count,
 		};
 
 		let Source = Source_Info {
-			Path:super::Rows::SourcePath.to_string(),
+			Path: super::Rows::SourcePath.to_string(),
 
-			SHA256:Output.Source_Digest.clone(),
+			SHA256: Output.Source_Digest.clone(),
 
-			Present:Output.Source.is_some(),
+			Present: Output.Source.is_some(),
 		};
 
 		// Build-time artifact: emitted per build target/variant by
@@ -266,83 +255,73 @@ impl PlatformFreeze {
 		// Store.Freeze.Platform`), never a committed file.
 		Hosted::Provenance::Emit::Attach(&Provenance_Generator(), Certificate);
 
-		let Source_Row = |Digest:Option<(String, u64)>| {
+		let Source_Row = |Digest: Option<(String, u64)>| {
 			match Digest {
 				Some((SHA256, Bytes)) => {
 					DigestRow {
-						Path:super::Rows::SourcePath.to_string(),
+						Path: super::Rows::SourcePath.to_string(),
 
-						Kind:String::from("File"),
+						Kind: String::from("File"),
 
 						SHA256,
 
 						Bytes,
 
-						Policy:String::new(),
+						Policy: String::new(),
 					}
 				},
 
 				None => {
 					DigestRow {
-						Path:super::Rows::SourcePath.to_string(),
+						Path: super::Rows::SourcePath.to_string(),
 
-						Kind:String::from("Missing"),
+						Kind: String::from("Missing"),
 
-						SHA256:String::new(),
+						SHA256: String::new(),
 
-						Bytes:0,
+						Bytes: 0,
 
-						Policy:String::new(),
+						Policy: String::new(),
 					}
 				},
 			}
 		};
 
-		Certificate.Inputs = vec![Source_Row(
-			Output
-				.Source
-				.as_ref()
-				.and_then(|At| {
-					Hosted::Digest::Stream::Read(std::path::Path::new(At.as_str()))
-						.ok()
-				}),
-		)];
+		Certificate.Inputs =
+			vec![Source_Row(Output.Source.as_ref().and_then(|At| {
+				Hosted::Digest::Stream::Read(std::path::Path::new(At.as_str()))
+					.ok()
+			}))];
 
 		Certificate.Invariants = vec![
 			Invariant {
-				ID:String::from("Flags"),
+				ID: String::from("Flags"),
 
-				Ok:Counts.Flags == Output.Flags.len()
-
+				Ok: Counts.Flags == Output.Flags.len()
 					&& Counts.True + Counts.False == Counts.Flags,
 
-				Detail:format!(
+				Detail: format!(
 					"flags={} true={} false={}",
-
 					Counts.Flags, Counts.True, Counts.False
 				),
 			},
-
 			Invariant {
-				ID:String::from("Source"),
+				ID: String::from("Source"),
 
-				Ok:Output.Source.is_some() == Output.Source_Digest.is_some(),
+				Ok: Output.Source.is_some() == Output.Source_Digest.is_some(),
 
-				Detail:format!(
+				Detail: format!(
 					"present={} source={}",
-
 					Output.Source.is_some(),
-
 					super::Rows::SourcePath
 				),
 			},
-
 			Invariant {
-				ID:String::from("Digest"),
+				ID: String::from("Digest"),
 
-				Ok:!Digest.is_empty(),
+				Ok: !Digest.is_empty(),
 
-				Detail:Digest.clone(),
+				Detail: Digest.clone(),
 			},
 		];
 
@@ -350,33 +329,28 @@ impl PlatformFreeze {
 
 		Metadata.insert(
 			String::from("Variant"),
-
 			serde_json::Value::String(Output.Variant.clone()),
 		);
 
 		Metadata.insert(
 			String::from("Target"),
-
 			serde_json::to_value(&Output.Target)
 				.unwrap_or(serde_json::Value::Null),
 		);
 
 		Metadata.insert(
 			String::from("Source"),
-
 			serde_json::to_value(&Source).unwrap_or(serde_json::Value::Null),
 		);
 
 		Metadata.insert(
 			String::from("Flags"),
-
 			serde_json::to_value(&Output.Flags)
 				.unwrap_or(serde_json::Value::Null),
 		);
 
 		Metadata.insert(
 			String::from("Counts"),
-
 			serde_json::to_value(&Counts).unwrap_or(serde_json::Value::Null),
 		);
 
@@ -389,9 +363,9 @@ impl PlatformFreeze {
 	/// Build the canonical `Land.Certificate/1` certificate for one output:
 	/// engine identity (machine, domain, version, base key) plus `Stamp`.
 	pub fn Certificate(
-		Input:&Input,
+		Input: &Input,
 
-		Output:&Output,
+		Output: &Output,
 	) -> Hosted::Derivation::Certificate {
 		let Key = Hosted::Derivation::Machine::New()
 			.Key_Of::<Self>(Input)
@@ -406,7 +380,7 @@ impl PlatformFreeze {
 	}
 
 	/// Render the canonical certificate document as deterministic pretty JSON.
-	pub fn Render_Certificate(Input:&Input, Output:&Output) -> String {
+	pub fn Render_Certificate(Input: &Input, Output: &Output) -> String {
 		Hosted::Provenance::Emit::JSON(&Self::Certificate(Input, Output))
 			.unwrap_or_default()
 	}
@@ -418,23 +392,22 @@ impl PlatformFreeze {
 	///
 	/// Returns the engine's derivation or emit error.
 	pub fn Emit(
-		Input:&Input,
+		Input: &Input,
 	) -> Result<Hosted::Derivation::Emission<Output>, Error> {
 		Hosted::Derivation::Machine::New().Emit::<Self>(Input)
 	}
 }
 
 impl DomainTrait for PlatformFreeze {
-
 	type Input = Input;
 
 	type Output = Output;
 
-	const ID:&'static str = "Store.Freeze.Platform";
+	const ID: &'static str = "Store.Freeze.Platform";
 
-	const VERSION:&'static str = "1";
+	const VERSION: &'static str = "1";
 
-	fn Fingerprint(Input:&Input) -> Result<Fingerprint, Error> {
+	fn Fingerprint(Input: &Input) -> Result<Fingerprint, Error> {
 		let mut Fp = Fingerprint::New();
 
 		Fp.Text(Self::ID);
@@ -475,39 +448,38 @@ impl DomainTrait for PlatformFreeze {
 	}
 
 	fn Derive(
-		Input:&Self::Input,
+		Input: &Self::Input,
 
-		_Context:&Context<'_>,
+		_Context: &Context<'_>,
 	) -> Result<Self::Output, Error> {
 		Self::Compute(Input).map_err(|Why| Error::Fn(Self::ID, Why))
 	}
 
-	fn Encode(Output:&Self::Output) -> Option<Vec<u8>> {
+	fn Encode(Output: &Self::Output) -> Option<Vec<u8>> {
 		let Value = serde_json::to_value(Output).ok()?;
 
 		crate::Foundation::Metadata::Encode("Derivation", &Value).ok()
 	}
 
-	fn Decode(Bytes:&[u8]) -> Option<Self::Output> {
+	fn Decode(Bytes: &[u8]) -> Option<Self::Output> {
 		let Value = crate::Foundation::Metadata::Decode(Bytes).ok()?;
 
 		serde_json::from_value::<Self::Output>(Value).ok()
 	}
 
 	fn Provenance(
-		_Input:&Self::Input,
+		_Input: &Self::Input,
 
-		Output:&Self::Output,
+		Output: &Self::Output,
 
-		Certificate:&mut Hosted::Derivation::Certificate,
+		Certificate: &mut Hosted::Derivation::Certificate,
 	) {
 		Self::Stamp(Output, Certificate);
 	}
 
-	fn Artifacts(Input:&Self::Input, Output:&Self::Output) -> Vec<Artifact> {
+	fn Artifacts(Input: &Self::Input, Output: &Self::Output) -> Vec<Artifact> {
 		vec![Artifact::New(
 			Input.Root.join(Artifact_Path),
-
 			Self::Render_Certificate(Input, Output),
 		)]
 	}

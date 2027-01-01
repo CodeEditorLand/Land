@@ -3,15 +3,14 @@
 /// Append a reduction if its output digest changed; returns the new sequence
 /// number.
 pub fn Fn(
-	Store:&Path,
+	Store: &Path,
 
-	Reducer:&str,
+	Reducer: &str,
 
-	Output_Digest:&str,
+	Output_Digest: &str,
 
-	Touches:&[String],
+	Touches: &[String],
 ) -> Result<Option<u64>, String> {
-
 	if Reducer.is_empty() {
 		return Err(String::from("a reduction needs a reducer id"));
 	}
@@ -33,15 +32,14 @@ pub fn Fn(
 
 	Write(
 		Store,
-
 		&[Type {
-			Output_Digest:Output_Digest.to_string(),
+			Output_Digest: Output_Digest.to_string(),
 
-			Reducer:Reducer.to_string(),
+			Reducer: Reducer.to_string(),
 
 			Seq,
 
-			Touches:Touches.to_vec(),
+			Touches: Touches.to_vec(),
 		}],
 	)?;
 

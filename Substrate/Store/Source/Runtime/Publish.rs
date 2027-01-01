@@ -35,17 +35,16 @@ pub mod Published;
 
 /// Publish one artefact and return the record that was written.
 pub fn Fn(
-	Store:&Path,
+	Store: &Path,
 
-	Element:&str,
+	Element: &str,
 
-	Kind:&str,
+	Kind: &str,
 
-	At:&str,
+	At: &str,
 
-	Variant:&str,
+	Variant: &str,
 ) -> Result<Published::PublishPublished, String> {
-
 	if Element.is_empty() || Kind.is_empty() {
 		return Err(String::from(
 			"publish needs an element and a kind: an artefact nobody names \
@@ -93,20 +92,19 @@ pub fn Fn(
 	S!(Try(Write.commit()))?;
 
 	Ok(Published::PublishPublished {
-		At:Relative,
+		At: Relative,
 
 		Digest,
 
-		Element:Element.to_string(),
+		Element: Element.to_string(),
 
-		Kind:Kind.to_string(),
+		Kind: Kind.to_string(),
 
-		Variant:Variant.to_string(),
+		Variant: Variant.to_string(),
 	})
 }
 
 use std::path::Path;
 
 use rayon::prelude::*;
-
 use Tabular::Storage::Table;

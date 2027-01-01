@@ -15,23 +15,24 @@
 //!   verification of derived rows.
 
 /// The `Kind|Digest` pairs of every derived kind from its sealed metadata row.
-pub fn Pairs(Store:&Path) -> Result<Vec<(String, String)>, String> {
-
-	let mut Pairs:Vec<(String, String)> = Vec::new();
+pub fn Pairs(Store: &Path) -> Result<Vec<(String, String)>, String> {
+	let mut Pairs: Vec<(String, String)> = Vec::new();
 
 	for Kind in crate::Derived::Kind::All() {
 		let Key = format!("Metadata/derived/{}/digest", Kind.Name());
 
 		let Digest =
 			match crate::Foundation::Family::Read_Metadata::Fn(Store, &Key)? {
-				Some(Bytes) => crate::Foundation::Metadata::Decode(&Bytes)
-					.ok()
-					.and_then(|Each| {
-						Each.get("Digest")
-							.and_then(serde_json::Value::as_str)
-							.map(str::to_string)
-					})
-					.unwrap_or_default(),
+				Some(Bytes) => {
+					crate::Foundation::Metadata::Decode(&Bytes)
+						.ok()
+						.and_then(|Each| {
+							Each.get("Digest")
+								.and_then(serde_json::Value::as_str)
+								.map(str::to_string)
+						})
+						.unwrap_or_default()
+				},
 
 				None => String::new(),
 			};

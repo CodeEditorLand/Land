@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let F = Fixture::New("freeze-derive");
 
 	let At = F.Dir("Target").join("Knowledge.redb");
@@ -16,31 +15,28 @@ fn Fn() {
 
 	F.File(
 		"Element/Sky/Public/product.json",
-
 		"{\n	\"dataFolderName\": \".from-file\",\n	\"enableTelemetry\": \
 		 false,\n	\"quality\": \"stable\"\n}\n",
 	);
 
-	let Env = |Key:&str, Value:&str| {
+	let Env = |Key: &str, Value: &str| {
 		LibraryStore::Runtime::Env::Type {
-			Key:Key.to_string(),
+			Key: Key.to_string(),
 
-			Profiles:vec!["test".to_string()],
+			Profiles: vec!["test".to_string()],
 
-			Reader:"test".to_string(),
+			Reader: "test".to_string(),
 
-			Value:Value.to_string(),
+			Value: Value.to_string(),
 
-			Verdict:"Read".to_string(),
+			Verdict: "Read".to_string(),
 		}
 	};
 
 	LibraryStore::Runtime::Env::Write(
 		&At,
-
 		&[
 			Env("ProductFlavor", "macos-arm64-desktop"),
-
 			Env("ProductDataFolderName", ".from-env"),
 		],
 	)
@@ -48,7 +44,7 @@ fn Fn() {
 
 	let Rows = Freeze::Derive::Fn(&At).expect("derive");
 
-	let Find = |Key:&str| Rows.iter().find(|Each| Each.Key == Key).cloned();
+	let Find = |Key: &str| Rows.iter().find(|Each| Each.Key == Key).cloned();
 
 	let Folder = Find("dataFolderName").expect("dataFolderName row");
 
@@ -74,15 +70,12 @@ fn Fn() {
 
 	assert_eq!(
 		Rows.iter().filter(|Each| Each.Kind == "Platform").count(),
-
 		11,
-
 		"one platform freeze per flag"
 	);
 
 	assert_eq!(
 		Find("isMacintosh").expect("isMacintosh row").Value,
-
 		match std::env::consts::OS == "macos" {
 			true => "true",
 

@@ -1,15 +1,14 @@
 //! # Environment::Parse::Literal_Strict: Literal_Strict
 
 pub(in crate::Environment) fn Fn(
-	At:&Path,
+	At: &Path,
 
-	Line:usize,
+	Line: usize,
 
-	Key:&str,
+	Key: &str,
 
-	Raw:&str,
+	Raw: &str,
 ) -> Result<String, String> {
-
 	let Where = format!("{}:{Line}", At.display());
 
 	let Quote = '"';
@@ -82,7 +81,6 @@ pub(in crate::Environment) fn Fn(
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use quote::quote;
 
 use crate::{

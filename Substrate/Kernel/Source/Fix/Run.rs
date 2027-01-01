@@ -6,9 +6,10 @@
 //!   `<Step>(<State>, <Pass>)` until the returned state equals the previous
 //!   state (fixed point) or `<Max_Passes>` passes run; returns the settled
 //!   state and the pass where equality held.
-//! - `MUST` return `Error::FixErrorEnum::Step(<Fault>)` on the first step error.
-//! - `MUST` return `Error::FixErrorEnum::Oscillates { Passes, State }` when a state
-//!   repeats an earlier pass (a cycle, not a fixed point).
+//! - `MUST` return `Error::FixErrorEnum::Step(<Fault>)` on the first step
+//!   error.
+//! - `MUST` return `Error::FixErrorEnum::Oscillates { Passes, State }` when a
+//!   state repeats an earlier pass (a cycle, not a fixed point).
 //! - `MUST` return `Error::FixErrorEnum::Unsettled { Passes, State }` when
 //!   `<Max_Passes>` passes finish without equality or repetition.
 //! - `<Max_Passes>` of `0` returns `Unsettled` with `Passes: 0`.
@@ -23,20 +24,20 @@
 /// Run `Step` from `Initial` until it returns a state equal to the previous
 /// one (fixed point), repeats an earlier state (oscillation), or `Max_Passes`
 /// passes run.
-pub fn Fn<State:Clone + PartialEq, Fault>(
-	Initial:State,
+pub fn Fn<State: Clone + PartialEq, Fault>(
+	Initial: State,
 
-	Max_Passes:usize,
+	Max_Passes: usize,
 
-	mut Step:impl FnMut(&State, usize) -> Result<State, Fault>,
+	mut Step: impl FnMut(&State, usize) -> Result<State, Fault>,
 ) -> Result<(State, usize), super::Error::FixErrorEnum<State, Fault>> {
-
 	let mut Current = Initial;
 
-	let mut Seen:Group<State> = Group::New(vec![Current.clone()]);
+	let mut Seen: Group<State> = Group::New(vec![Current.clone()]);
 
 	for Pass in 1..=Max_Passes {
-		let Next = Step(&Current, Pass).map_err(super::Error::FixErrorEnum::Step)?;
+		let Next =
+			Step(&Current, Pass).map_err(super::Error::FixErrorEnum::Step)?;
 
 		if Next == Current {
 			return Ok((Next, Pass));
@@ -44,8 +45,8 @@ pub fn Fn<State:Clone + PartialEq, Fault>(
 
 		if Seen.Contains(&Next) {
 			return Err(super::Error::FixErrorEnum::Oscillates {
-				Passes:Pass,
-				State:Next,
+				Passes: Pass,
+				State: Next,
 			});
 		}
 
@@ -54,7 +55,10 @@ pub fn Fn<State:Clone + PartialEq, Fault>(
 		Current = Next;
 	}
 
-	Err(super::Error::FixErrorEnum::Unsettled { Passes:Max_Passes, State:Current })
+	Err(super::Error::FixErrorEnum::Unsettled {
+		Passes: Max_Passes,
+		State: Current,
+	})
 }
 
 use crate::Group::KernelGroup as Group;

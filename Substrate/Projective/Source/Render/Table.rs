@@ -11,21 +11,20 @@
 
 /// Render one declared plan's table from its descriptor row.
 pub fn Fn(
-	Plan:&super::Plan::RenderPlanRow,
+	Plan: &super::Plan::RenderPlanRow,
 
-	Revision:&str,
+	Revision: &str,
 
-	Rows:&[serde_json::Value],
+	Rows: &[serde_json::Value],
 ) -> String {
-
-	let Headers:Vec<&str> = Plan
+	let Headers: Vec<&str> = Plan
 		.Body
 		.Columns
 		.iter()
 		.map(|Each| Each.Body.Header.as_str())
 		.collect();
 
-	let Table:Vec<Vec<super::Cell::Struct>> = Rows
+	let Table: Vec<Vec<super::Cell::Struct>> = Rows
 		.iter()
 		.map(|Row| {
 			Plan.Body
@@ -38,13 +37,9 @@ pub fn Fn(
 
 	super::Render_Cells::Fn(
 		&Plan.Body.Element,
-
 		&Plan.Body.Title,
-
 		Revision,
-
 		&Headers,
-
 		&Table,
 	)
 }

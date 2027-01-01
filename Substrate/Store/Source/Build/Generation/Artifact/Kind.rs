@@ -2,7 +2,6 @@
 
 /// One artifact kind the generic machine drives.
 pub trait ArtifactKindTrait {
-
 	/// The typed generator input (facts, ledgers, assembly records).
 	type Input;
 
@@ -14,14 +13,14 @@ pub trait ArtifactKindTrait {
 	/// # Errors
 	///
 	/// Returns the generator's refusal.
-	fn Plan(&self, Input:&Self::Input) -> Result<Self::Plan, String>;
+	fn Plan(&self, Input: &Self::Input) -> Result<Self::Plan, String>;
 
 	/// Derive the typed model from the plan.
 	///
 	/// # Errors
 	///
 	/// Returns the generator's refusal.
-	fn Model(&self, Plan:&Self::Plan) -> Result<String, String>;
+	fn Model(&self, Plan: &Self::Plan) -> Result<String, String>;
 
 	/// Render the artifact text from the model and the current text.
 	///
@@ -31,11 +30,11 @@ pub trait ArtifactKindTrait {
 	fn Render(
 		&self,
 
-		Plan:&Self::Plan,
+		Plan: &Self::Plan,
 
-		Model:&str,
+		Model: &str,
 
-		Current:&str,
+		Current: &str,
 	) -> Result<String, String>;
 
 	/// Verify the rendered text parses and passes the artifact checks.
@@ -43,10 +42,10 @@ pub trait ArtifactKindTrait {
 	/// # Errors
 	///
 	/// Returns the verifier's refusal.
-	fn Verify(&self, Plan:&Self::Plan, Text:&str) -> Result<(), String>;
+	fn Verify(&self, Plan: &Self::Plan, Text: &str) -> Result<(), String>;
 
 	/// The output path relative to the Land root.
-	fn Target(&self, Plan:&Self::Plan) -> String;
+	fn Target(&self, Plan: &Self::Plan) -> String;
 
 	/// The provenance producer stamped on the output.
 	fn Producer(&self) -> &'static str;

@@ -158,9 +158,8 @@ pub mod Read_Row;
 
 /// The compile-time table name of one family table definition.
 pub fn Table_Name(
-	Table:TableDefinition<'static, &'static str, &'static [u8]>,
+	Table: TableDefinition<'static, &'static str, &'static [u8]>,
 ) -> &'static str {
-
 	String::leak(Table.name().to_string())
 }
 
@@ -404,5 +403,4 @@ macro_rules! Family {
 use std::{cell::RefCell, path::Path, sync::OnceLock};
 
 use redb::{ReadableDatabase, ReadableTable, TableDefinition, TableHandle};
-
 use serde::{Serialize, de::DeserializeOwned};

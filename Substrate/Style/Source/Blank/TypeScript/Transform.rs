@@ -10,8 +10,8 @@
 //!   (mechanism: `Parse`, `Read`, `Info`).
 //! - `MUST` fence `import`/`export { ... }` declaration blocks and comment-only
 //!   lines so neither earns a blank line.
-//! - `MUST` keep the line rule itself in `Style::Blank` (`State::BlankStateRow`,
-//!   `Scan::BlankScan`, `Step::Fn`, `Insert::Fn`).
+//! - `MUST` keep the line rule itself in `Style::Blank`
+//!   (`State::BlankStateRow`, `Scan::BlankScan`, `Step::Fn`, `Insert::Fn`).
 //!
 //! ## Limits
 //!
@@ -20,9 +20,8 @@
 //!   diagnostic; formatting never refuses a file.
 
 /// The source with a blank line after every boundary that earns one.
-pub fn Fn(Source:&str) -> String {
-
-	let Lines:Vec<&str> = Source.split('\n').collect();
+pub fn Fn(Source: &str) -> String {
+	let Lines: Vec<&str> = Source.split('\n').collect();
 
 	let Starts = super::Starts::Fn(&Lines);
 
@@ -31,9 +30,7 @@ pub fn Fn(Source:&str) -> String {
 
 		let First = Syntactic::TypeScript::Parse::Tokens::Fn(
 			&Allocator,
-
 			Source,
-
 			SourceType::ts(),
 		);
 
@@ -44,9 +41,7 @@ pub fn Fn(Source:&str) -> String {
 
 			let Second = Syntactic::TypeScript::Parse::Tokens::Fn(
 				&Allocator,
-
 				Source,
-
 				SourceType::tsx(),
 			);
 
@@ -54,7 +49,7 @@ pub fn Fn(Source:&str) -> String {
 		}
 	};
 
-	let mut Out:Vec<&str> = Vec::with_capacity(Lines.len() * 2);
+	let mut Out: Vec<&str> = Vec::with_capacity(Lines.len() * 2);
 
 	let mut State = super::super::State::BlankStateRow::default();
 
@@ -66,17 +61,16 @@ pub fn Fn(Source:&str) -> String {
 		if !State.Block && !One.String {
 			super::super::Step::Fn(
 				&mut State,
-
 				&super::super::Scan::BlankScan {
-					Paren:One.Paren,
+					Paren: One.Paren,
 
-					Brace:One.Brace,
+					Brace: One.Brace,
 
-					Last:One.Last,
+					Last: One.Last,
 
-					Block:One.Block,
+					Block: One.Block,
 
-					String:One.String,
+					String: One.String,
 				},
 			);
 		}
@@ -97,11 +91,8 @@ pub fn Fn(Source:&str) -> String {
 
 		if super::super::Insert::Fn(
 			&State,
-
 			One.Last,
-
 			Lines[Index + 1],
-
 			super::OpenBraceMaxDepth::Const,
 		) {
 			Out.push("");

@@ -6,9 +6,9 @@
 //!   the `LDK1` magic, the Container subject kind tag, the canonical `NoticeID`
 //!   (`Key`), every typed Body slot in order, the Origin provenance and source
 //!   digest, all lengths as little-endian `u32`.
-//! - `Decode(<Bytes>) -> Result<Row::DerivedRowType, String>` MUST refuse a wrong magic,
-//!   unknown kind or value tag, truncated input, invalid UTF-8, trailing bytes
-//!   and a row failing `Row::Validate`.
+//! - `Decode(<Bytes>) -> Result<Row::DerivedRowType, String>` MUST refuse a
+//!   wrong magic, unknown kind or value tag, truncated input, invalid UTF-8,
+//!   trailing bytes and a row failing `Row::Validate`.
 //! - `Decode_View(<Bytes>) -> Result<View, String>` MUST decode the same row
 //!   shape as a borrowed view over the bytes without allocating text, applying
 //!   the same validation in `View::Validate`.
@@ -21,11 +21,10 @@
 //! - String lengths and list counts are bounded by `u32` and by the input
 //!   length on decode.
 
-const Magic:&[u8; 4] = b"LDK1";
+const Magic: &[u8; 4] = b"LDK1";
 
 /// Encode one typed row to its versioned binary value.
-pub fn Encode(Row:&Row::DerivedRowType) -> Result<Vec<u8>, String> {
-
+pub fn Encode(Row: &Row::DerivedRowType) -> Result<Vec<u8>, String> {
 	Row.Validate()?;
 
 	let mut Capacity = 21usize
@@ -61,7 +60,7 @@ pub fn Encode(Row:&Row::DerivedRowType) -> Result<Vec<u8>, String> {
 		}
 	}
 
-	let mut Out:Vec<u8> = Vec::with_capacity(Capacity);
+	let mut Out: Vec<u8> = Vec::with_capacity(Capacity);
 
 	Out.extend_from_slice(Magic);
 
@@ -113,8 +112,7 @@ pub fn Encode(Row:&Row::DerivedRowType) -> Result<Vec<u8>, String> {
 }
 
 /// Decode one typed row from its versioned binary value.
-pub fn Decode(Bytes:&[u8]) -> Result<Row::DerivedRowType, String> {
-
+pub fn Decode(Bytes: &[u8]) -> Result<Row::DerivedRowType, String> {
 	let mut Cursor = Cursor::New(Bytes, "derived row");
 
 	if Cursor.Take(4)? != Magic.as_slice() {
@@ -127,7 +125,8 @@ pub fn Decode(Bytes:&[u8]) -> Result<Row::DerivedRowType, String> {
 
 	let Count = Cursor.Count()?;
 
-	let mut Values:Vec<Column::DerivedColumn> = Vec::with_capacity(Count.min(1024));
+	let mut Values: Vec<Column::DerivedColumn> =
+		Vec::with_capacity(Count.min(1024));
 
 	for _ in 0..Count {
 		let Name = Cursor.Text()?;
@@ -154,7 +153,7 @@ pub fn Decode(Bytes:&[u8]) -> Result<Row::DerivedRowType, String> {
 			4 => {
 				let Items = Cursor.Count()?;
 
-				let mut List:Vec<String> = Vec::with_capacity(Items.min(1024));
+				let mut List: Vec<String> = Vec::with_capacity(Items.min(1024));
 
 				for _ in 0..Items {
 					List.push(Cursor.Text()?);
@@ -178,12 +177,12 @@ pub fn Decode(Bytes:&[u8]) -> Result<Row::DerivedRowType, String> {
 	if Cursor.Remaining() != 0 {
 		return Err(format!(
 			"derived row: {} trailing byte(s)",
-
 			Cursor.Remaining()
 		));
 	}
 
-	let Row = Row::DerivedRowType { Kind, Key, Values, Provenance, Source_Digest };
+	let Row =
+		Row::DerivedRowType { Kind, Key, Values, Provenance, Source_Digest };
 
 	Row.Validate()?;
 
@@ -192,17 +191,15 @@ pub fn Decode(Bytes:&[u8]) -> Result<Row::DerivedRowType, String> {
 
 /// One borrowed column of a decoded derived row.
 pub struct Column_View<'a> {
-
 	/// The column name, borrowed from the encoded bytes.
-	pub Name:&'a str,
+	pub Name: &'a str,
 
 	/// The borrowed typed value.
-	pub Value:Value_View<'a>,
+	pub Value: Value_View<'a>,
 }
 
 /// One borrowed column value.
 pub enum Value_View<'a> {
-
 	/// One text value.
 	Text(&'a str),
 
@@ -218,32 +215,29 @@ pub enum Value_View<'a> {
 
 /// One borrowed decoded derived row: every text points into the encoded bytes.
 pub struct View<'a> {
-
 	/// The derivation kind that owns the row.
-	pub Kind:Kind::DerivedKindEnum,
+	pub Kind: Kind::DerivedKindEnum,
 
 	/// The semantic identity of the row within its kind.
-	pub Key:&'a str,
+	pub Key: &'a str,
 
 	/// The typed columns of the row.
-	pub Values:Vec<Column_View<'a>>,
+	pub Values: Vec<Column_View<'a>>,
 
 	/// The producing verb or binary.
-	pub Provenance:&'a str,
+	pub Provenance: &'a str,
 
 	/// SHA-256 of the derivation inputs, or empty.
-	pub Source_Digest:&'a str,
+	pub Source_Digest: &'a str,
 }
 
 impl<'a> View<'a> {
-
 	/// Validate identity, provenance, digest shape and unique column names
 	/// without allocating.
 	pub fn Validate(&self) -> Result<(), String> {
 		if self.Key.is_empty() {
 			return Err(format!(
 				"a derived `{}` row needs a key",
-
 				self.Kind.Name()
 			));
 		}
@@ -251,23 +245,19 @@ impl<'a> View<'a> {
 		if self.Provenance.is_empty() {
 			return Err(format!(
 				"derived row `{}` needs a provenance",
-
 				self.Key
 			));
 		}
 
 		if !self.Source_Digest.is_empty()
-
 			&& (self.Source_Digest.len() != 64
 				|| !self
 					.Source_Digest
 					.bytes()
 					.all(|Each| Each.is_ascii_hexdigit()))
-
 		{
 			return Err(format!(
 				"derived row `{}` source digest must be 64 hex characters or empty",
-
 				self.Key
 			));
 		}
@@ -276,7 +266,6 @@ impl<'a> View<'a> {
 			if Each.Name.is_empty() {
 				return Err(format!(
 					"derived row `{}` has an unnamed column",
-
 					self.Key
 				));
 			}
@@ -284,11 +273,9 @@ impl<'a> View<'a> {
 			if self.Values[..Index]
 				.iter()
 				.any(|Previous| Previous.Name == Each.Name)
-
 			{
 				return Err(format!(
 					"derived row `{}` repeats column `{}`",
-
 					self.Key, Each.Name
 				));
 			}
@@ -301,8 +288,7 @@ impl<'a> View<'a> {
 }
 
 /// Decode one typed row as a borrowed view over its encoded bytes.
-pub fn Decode_View(Bytes:&[u8]) -> Result<View<'_>, String> {
-
+pub fn Decode_View(Bytes: &[u8]) -> Result<View<'_>, String> {
 	let mut Cursor = Cursor::New(Bytes, "derived row");
 
 	if Cursor.Take(4)? != Magic.as_slice() {
@@ -315,7 +301,7 @@ pub fn Decode_View(Bytes:&[u8]) -> Result<View<'_>, String> {
 
 	let Count = Cursor.Count()?;
 
-	let mut Values:Vec<Column_View> = Vec::with_capacity(Count.min(1024));
+	let mut Values: Vec<Column_View> = Vec::with_capacity(Count.min(1024));
 
 	for _ in 0..Count {
 		let Name = Cursor.Borrowed_Text()?;
@@ -342,7 +328,7 @@ pub fn Decode_View(Bytes:&[u8]) -> Result<View<'_>, String> {
 			4 => {
 				let Items = Cursor.Count()?;
 
-				let mut List:Vec<&str> = Vec::with_capacity(Items.min(1024));
+				let mut List: Vec<&str> = Vec::with_capacity(Items.min(1024));
 
 				for _ in 0..Items {
 					List.push(Cursor.Borrowed_Text()?);
@@ -366,7 +352,6 @@ pub fn Decode_View(Bytes:&[u8]) -> Result<View<'_>, String> {
 	if Cursor.Remaining() != 0 {
 		return Err(format!(
 			"derived row: {} trailing byte(s)",
-
 			Cursor.Remaining()
 		));
 	}
@@ -378,8 +363,7 @@ pub fn Decode_View(Bytes:&[u8]) -> Result<View<'_>, String> {
 	Ok(Row)
 }
 
-fn Kind_Tag(Kind:Kind::DerivedKindEnum) -> u8 {
-
+fn Kind_Tag(Kind: Kind::DerivedKindEnum) -> u8 {
 	match Kind {
 		Kind::DerivedKindEnum::DecisionPolicy => 1,
 
@@ -435,8 +419,7 @@ fn Kind_Tag(Kind:Kind::DerivedKindEnum) -> u8 {
 	}
 }
 
-fn Kind_From_Tag(Tag:u8) -> Result<Kind::DerivedKindEnum, String> {
-
+fn Kind_From_Tag(Tag: u8) -> Result<Kind::DerivedKindEnum, String> {
 	match Tag {
 		1 => Ok(Kind::DerivedKindEnum::DecisionPolicy),
 
@@ -495,5 +478,4 @@ fn Kind_From_Tag(Tag:u8) -> Result<Kind::DerivedKindEnum, String> {
 }
 
 use super::{Column, Kind, Row, Slot, Value};
-
 use crate::Foundation::Codec::{Cursor, Put_Count, Put_Text};

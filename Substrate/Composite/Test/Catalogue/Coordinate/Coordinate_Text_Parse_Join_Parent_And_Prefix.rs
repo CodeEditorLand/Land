@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Root = Coordinate::Parse::Fn("");
 
 	assert!(Coordinate::Is_Root::Fn(&Root));
@@ -41,13 +40,11 @@ fn Fn() {
 
 	assert!(!Coordinate::Starts_With::Fn(
 		&Child,
-
 		&Coordinate::Parse::Fn("Land/Other")
 	));
 
 	assert_eq!(
 		Coordinate::Digest::Fn(&Coord),
-
 		Seal::Digest_Of::Fn(&Coordinate::Text::Fn(&Coord))
 	);
 }
@@ -58,7 +55,10 @@ use Composite::{
 		Delta::Delta::DeltaDelta as Delta,
 		Seal,
 	},
-	Material::{Assembly::MaterialAssembly as Assembly, Material::Struct as Material},
+	Material::{
+		Assembly::MaterialAssembly as Assembly,
+		Material::Struct as Material,
+	},
 	Structure::Level::Level::LevelLevelEnum as Level,
 	Vocabulary::{
 		Catalogue::{self, Division::CatalogueDivision as Division},

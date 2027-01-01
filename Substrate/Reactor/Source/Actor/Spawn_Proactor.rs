@@ -18,33 +18,26 @@ use super::{Outbox, Proactor, ProactorHandle};
 
 /// Spawn a proactor onto the current Tokio runtime.
 pub fn spawn_proactor<P, S>(
-	mut proactor:P,
+	mut proactor: P,
 
-	capacity:usize,
+	capacity: usize,
 
-	sink:S,
+	sink: S,
 ) -> (ProactorHandle<P::Completion>, tokio::task::JoinHandle<()>)
-
 where
 	P: Proactor,
-
 	S: FnMut(P::Event) + Send + 'static, {
-
 	let (port, receiver) = crate::bounded::<P::Completion>(capacity);
 
 	(
 		ProactorHandle::<P::Completion> { port },
-
 		Hosted::Execution::Spawn::Owned(
 			Hosted::Execution::Lane::ExecutionLane::Normal,
-
 			super::Runner::run::<P::Completion, P::Event, _, _>(
-				move |completion:P::Completion, out:&mut Outbox<P::Event>| {
+				move |completion: P::Completion, out: &mut Outbox<P::Event>| {
 					proactor.completed(completion, out)
 				},
-
 				receiver,
-
 				sink,
 			),
 		)

@@ -71,34 +71,26 @@ Family! {
 /// Replace the keybinding table with the records one derivation produced and
 /// record the scan counters in the projection's metadata row.
 pub fn Write_With(
-	Store:&std::path::Path,
+	Store: &std::path::Path,
 
-	Keybindings:&[Type],
+	Keybindings: &[Type],
 
-	Scanned:usize,
+	Scanned: usize,
 
-	Skipped:usize,
+	Skipped: usize,
 
-	Derivation:&str,
+	Derivation: &str,
 
-	Projection:&str,
+	Projection: &str,
 ) -> Result<usize, String> {
-
 	crate::Foundation::Family::Write_With::Fn(
 		Store,
-
 		Keybindings,
-
 		SCHEMA,
-
 		Scanned,
-
 		Skipped,
-
 		Derivation,
-
 		Projection,
-
 		Write,
 	)
 }

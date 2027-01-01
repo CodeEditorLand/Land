@@ -8,35 +8,30 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("symbol");
 
 	let Store = Fixture.Store();
 
 	LibraryStore::Contract::Capability::Write(
 		&Store,
-
 		&LibraryStore::Contract::Capability::Defaults(),
 	)
 	.expect("writes capabilities");
 
 	LibraryStore::Contract::Composition::Write(
 		&Store,
-
 		&LibraryStore::Contract::Composition::Defaults(),
 	)
 	.expect("writes compositions");
 
 	LibraryStore::Contract::Route::Write(
 		&Store,
-
 		&LibraryStore::Contract::Route::Defaults(),
 	)
 	.expect("writes routes");
 
 	LibraryStore::Contract::Selection::Write(
 		&Store,
-
 		&LibraryStore::Contract::Selection::Defaults(),
 	)
 	.expect("writes selections");
@@ -45,36 +40,34 @@ fn Fn() {
 
 	LibraryStore::Contract::Service::Write(
 		&Store,
-
 		&[Row("agentHostStateManager", "IAgentHostStateManager", Module)],
 	)
 	.expect("writes services");
 
 	LibraryStore::Contract::Schema::Write(
 		&Store,
-
 		&[LibraryStore::Contract::Schema::Type {
-			Derivation:String::from("test"),
+			Derivation: String::from("test"),
 
-			Extends:Vec::new(),
+			Extends: Vec::new(),
 
-			Holes:Vec::new(),
+			Holes: Vec::new(),
 
-			ID:format!("{Module}#AgentHostStateManager"),
+			ID: format!("{Module}#AgentHostStateManager"),
 
-			Kind:String::from("class"),
+			Kind: String::from("class"),
 
-			Line:Some(375),
+			Line: Some(375),
 
-			Members:Vec::new(),
+			Members: Vec::new(),
 
-			Module:String::from(Module),
+			Module: String::from(Module),
 
-			Name:String::from("AgentHostStateManager"),
+			Name: String::from("AgentHostStateManager"),
 
-			Side:String::from("node"),
+			Side: String::from("node"),
 
-			SourceSHA256:None,
+			SourceSHA256: None,
 		}],
 	)
 	.expect("writes schemas");
@@ -88,9 +81,7 @@ fn Fn() {
 			})
 			.expect("the service has a boundary")
 			.Schemas,
-
 		vec![format!("{Module}#AgentHostStateManager")],
-
 		"a service whose symbol is `I<Class>` attaches the `<Class>` schema"
 	);
 
@@ -101,9 +92,7 @@ fn Fn() {
 
 	let mut Decorator = Row(
 		"platformCustomizationMarketplaceService",
-
 		"IPlatformCustomizationMarketplaceService",
-
 		Other,
 	);
 
@@ -114,32 +103,31 @@ fn Fn() {
 
 	LibraryStore::Contract::Schema::Write(
 		&Store,
-
 		&[LibraryStore::Contract::Schema::Type {
-			Derivation:String::from("test"),
+			Derivation: String::from("test"),
 
-			Extends:Vec::new(),
+			Extends: Vec::new(),
 
-			Holes:Vec::new(),
+			Holes: Vec::new(),
 
-			ID:format!("{Other}#ICustomizationMarketplaceService"),
+			ID: format!("{Other}#ICustomizationMarketplaceService"),
 
-			Kind:String::from("interface"),
+			Kind: String::from("interface"),
 
-			Line:Some(1),
+			Line: Some(1),
 
-			Members:Vec::new(),
+			Members: Vec::new(),
 
-			Module:String::from(
+			Module: String::from(
 				"vs/platform/customizationMarketplace/common/\
 				 customizationMarketplaceService.ts",
 			),
 
-			Name:String::from("ICustomizationMarketplaceService"),
+			Name: String::from("ICustomizationMarketplaceService"),
 
-			Side:String::from("both"),
+			Side: String::from("both"),
 
-			SourceSHA256:None,
+			SourceSHA256: None,
 		}],
 	)
 	.expect("writes the schema");
@@ -156,9 +144,7 @@ fn Fn() {
 			})
 			.expect("the decorator-typed service has a boundary")
 			.Schemas,
-
 		vec![format!("{Other}#ICustomizationMarketplaceService")],
-
 		"a service whose decorator type argument names an interface attaches \
 		 its schema"
 	);

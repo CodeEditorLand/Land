@@ -21,15 +21,17 @@
 //!   cache keys.
 
 /// Format one raw FNV-1a 64-bit value as lowercase 16-character hex.
-pub fn Format(Value:u64) -> String { format!("{:016x}", Value) }
+pub fn Format(Value: u64) -> String { format!("{:016x}", Value) }
 
 /// Lowercase 16-character FNV-1a 64-bit hex digest of `Bytes`.
-pub fn Fn(Bytes:&[u8]) -> String { Format(Value::Fn(Bytes)) }
+pub fn Fn(Bytes: &[u8]) -> String { Format(Value::Fn(Bytes)) }
 
 /// Stream one file's raw bytes into `Stream` in bounded chunks; returns the
 /// byte count.
-pub fn Read_Into(Path:&Path, Stream:&mut Fnv64ValueRow) -> std::io::Result<u64> {
-
+pub fn Read_Into(
+	Path: &Path,
+	Stream: &mut Fnv64ValueRow,
+) -> std::io::Result<u64> {
 	crate::Digest::Stream::Read_Chunks(Path, |Chunk| {
 		Stream.Update(Chunk);
 

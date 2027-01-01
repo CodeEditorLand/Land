@@ -18,12 +18,11 @@
 
 /// The S2 rows derived from one surface inventory.
 pub struct Surface_S2 {
-
 	/// One invocation per derived surface, ordered per plane.
-	pub Invocations:Vec<S2::Family::Invocation::Type>,
+	pub Invocations: Vec<S2::Family::Invocation::Type>,
 
 	/// One sequence per plane, its steps the plane's invocation ids.
-	pub Sequences:Vec<S2::Family::Sequence::Type>,
+	pub Sequences: Vec<S2::Family::Sequence::Type>,
 }
 
 #[path = "Join/S2_From_Surfaces.rs"]

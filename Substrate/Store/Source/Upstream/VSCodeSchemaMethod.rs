@@ -19,13 +19,13 @@
 )]
 #[serde(default)]
 pub struct VSCodeSchemaParam {
-	pub Name:String,
+	pub Name: String,
 
-	pub Type:String,
+	pub Type: String,
 
-	pub Optional:bool,
+	pub Optional: bool,
 
-	pub Rest:bool,
+	pub Rest: bool,
 }
 
 Family! {

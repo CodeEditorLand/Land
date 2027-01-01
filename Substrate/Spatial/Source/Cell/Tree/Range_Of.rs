@@ -10,11 +10,9 @@
 //! - Delegates to `Range::Fn` and `Embed::Cell_Of_Hash::Fn`.
 
 /// The inclusive key bounds of `Text`'s subtree at `Levels` levels.
-pub fn Fn(Text:&str, Levels:u8) -> (String, String) {
-
+pub fn Fn(Text: &str, Levels: u8) -> (String, String) {
 	super::Range::Fn(super::super::Embed::Cell_Of_Hash::Fn(
 		super::super::Embed::Hash::Fn(Text),
-
 		Levels,
 	))
 }

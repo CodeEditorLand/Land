@@ -21,32 +21,26 @@ use super::{Outbox, Reactor, ReactorHandle};
 
 /// Spawn a reactor runner into an existing `JoinSet`.
 pub fn spawn_in<R, S>(
-	mut reactor:R,
+	mut reactor: R,
 
-	capacity:usize,
+	capacity: usize,
 
-	sink:S,
+	sink: S,
 
-	tasks:&mut tokio::task::JoinSet<()>,
+	tasks: &mut tokio::task::JoinSet<()>,
 ) -> (ReactorHandle<R::Command>, tokio::task::AbortHandle)
-
 where
 	R: Reactor,
-
 	S: FnMut(R::Event) + Send + 'static, {
-
 	let (port, receiver) = crate::bounded::<R::Command>(capacity);
 
 	(
 		ReactorHandle { port },
-
 		tasks.spawn(super::Runner::run::<R::Command, R::Event, _, _>(
-			move |command:R::Command, out:&mut Outbox<R::Event>| {
+			move |command: R::Command, out: &mut Outbox<R::Event>| {
 				reactor.handle(command, out)
 			},
-
 			receiver,
-
 			sink,
 		)),
 	)

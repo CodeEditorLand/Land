@@ -3,13 +3,12 @@
 /// Run every hook attached to `(Table, Phase)` in order through
 /// `Reducer::Run`. Returns `(Hook.ID, reducer output)` for each hook that ran.
 pub fn Fn(
-	Store:&std::path::Path,
+	Store: &std::path::Path,
 
-	Table:&str,
+	Table: &str,
 
-	Phase:&str,
+	Phase: &str,
 ) -> Result<Vec<(String, String)>, String> {
-
 	let At = Depth.with(|Each| Each.get());
 
 	if At >= Limit::Const {

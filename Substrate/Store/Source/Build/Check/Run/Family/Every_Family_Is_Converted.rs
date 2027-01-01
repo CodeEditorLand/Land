@@ -11,9 +11,8 @@
 //! - A signature scan, not a parse; an absent directory skips the check.
 
 /// No family module hand-rolls Write or Read.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	// No family module hand-rolls Write/Read outside Family!.
 	if let Some(Root) = S!(Parented(Store)) {
@@ -35,20 +34,14 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			};
 
 			if Text.contains("\npub fn Write(Store:&Path, Rows:&[Type])")
-
 				|| Text.contains("\npub fn Write(Store:&Path, Changes:&[Type])")
-
 				|| Text
 					.contains("\npub fn Read(Store:&Path) -> Result<Vec<Type>")
-
 			{
 				Out.push(One(
 					"Every_Family_Is_Converted",
-
 					&Name,
-
 					"Error",
-
 					"family module hand-rolls Write/Read outside Family!",
 				));
 			}

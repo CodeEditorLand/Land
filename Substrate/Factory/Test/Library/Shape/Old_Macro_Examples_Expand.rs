@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Texted = Expand_Only(
 		r#"fn f(P:&serde_json::Value) { let _ = T!(Texted(P, "k", "")); }"#,
 	);
@@ -15,10 +14,8 @@ fn Fn() {
 	assert!(
 		Has(
 			&Texted,
-
 			".get(\"k\").and_then(::serde_json::Value::as_str).unwrap_or(\"\")"
 		),
-
 		"{Texted}"
 	);
 
@@ -28,10 +25,8 @@ fn Fn() {
 	assert!(
 		Has(
 			&Digest,
-
 			"::serde_json::from_slice::<::serde_json::Value>(&P).ok()"
 		),
-
 		"{Digest}"
 	);
 
@@ -41,7 +36,6 @@ fn Fn() {
 
 	assert!(
 		Has(&Locked, ".lock().unwrap_or_else(|Each| Each.into_inner())"),
-
 		"{Locked}"
 	);
 
@@ -59,7 +53,6 @@ fn Fn() {
 
 	assert!(
 		Has(&Spanned, "format!(\"diagnostic `{}`: {}\", \"K\", Problem)"),
-
 		"{Spanned}"
 	);
 }

@@ -1,6 +1,6 @@
 //! # Constructive::Test::CfgGate::Support::ExpectedDeclarations: The capability declarations that must exist (the authored rows).
 
-pub const Const:&[&str] = &["Window", "CommandRelay", "DocumentService"];
+pub const Const: &[&str] = &["Window", "CommandRelay", "DocumentService"];
 
 use std::path::{Path, PathBuf};
 

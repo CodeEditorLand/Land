@@ -3,9 +3,8 @@
 /// Fold `View` rows into listeners: one listener per view (`ID`
 /// `View/<view.ID>`, `Table` its first read, `Where` empty, `View` its
 /// output). Existing listeners win; sorted by `ID`.
-pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-
-	let mut Out:Vec<Type> = Read(Store)?;
+pub fn Fn(Store: &std::path::Path) -> Result<Vec<Type>, String> {
+	let mut Out: Vec<Type> = Read(Store)?;
 
 	for Each in crate::Projection::View::Read(Store)? {
 		let Table = S!(Let_Some(Each.Reads.first(), Table, {
@@ -20,9 +19,9 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 		Out.push(Type {
 			ID,
-			Table:Table.clone(),
-			View:Each.Output.clone(),
-			Where:String::new(),
+			Table: Table.clone(),
+			View: Each.Output.clone(),
+			Where: String::new(),
 		});
 	}
 

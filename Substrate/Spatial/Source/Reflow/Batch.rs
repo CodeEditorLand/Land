@@ -10,10 +10,9 @@
 //! - In-memory only; no store writes.
 
 /// Reflow a batch and count the rows that changed.
-pub fn Fn<T:super::Row::ReflowRowTrait + Clone + PartialEq>(
-	Rows:&[T],
+pub fn Fn<T: super::Row::ReflowRowTrait + Clone + PartialEq>(
+	Rows: &[T],
 ) -> (Vec<T>, usize) {
-
 	let mut Changed = 0usize;
 
 	let Out = Rows

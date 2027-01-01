@@ -8,4 +8,4 @@
 //!
 //! - Lowercase hex, zero-padded to 16 digits.
 
-pub fn Fn(ID:u64) -> String { format!("{ID:016x}") }
+pub fn Fn(ID: u64) -> String { format!("{ID:016x}") }

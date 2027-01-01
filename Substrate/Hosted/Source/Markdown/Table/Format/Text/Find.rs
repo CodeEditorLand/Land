@@ -11,12 +11,11 @@
 
 /// The first position of `Pattern` at or after `From`.
 pub(in crate::Markdown::Table::Format) fn Fn(
-	Text:&str,
+	Text: &str,
 
-	From:usize,
+	From: usize,
 
-	Pattern:&str,
+	Pattern: &str,
 ) -> Option<usize> {
-
 	Text[From..].find(Pattern).map(|At| From + At)
 }

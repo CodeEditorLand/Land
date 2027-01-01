@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `PortProvider` declares `Execute(&self, Request) -> Result<Response, Error>` and
-//!   typed convenience methods for every operation (`Read`, `Write`, `Stat`,
-//!   `Read_Directory`, `Atomic_Replace`, `Glob`, `Canonical`, `Exists`,
-//!   `Create_Directory`, `Delete`, `Rename`, `Copy`).
+//! - `PortProvider` declares `Execute(&self, Request) -> Result<Response,
+//!   Error>` and typed convenience methods for every operation (`Read`,
+//!   `Write`, `Stat`, `Read_Directory`, `Atomic_Replace`, `Glob`, `Canonical`,
+//!   `Exists`, `Create_Directory`, `Delete`, `Rename`, `Copy`).
 //! - The convenience methods decode the response shape and return
 //!   `Error::Unexpected_Response` when an adapter returns the wrong shape.
 //! - Every adapter (`Local`, `Virtual`, `Remote`) implements this one trait;
@@ -20,17 +20,18 @@
 
 /// The one typed file-operation contract.
 pub trait PortProvider {
-
 	/// Executes one typed request.
 	fn Execute(
 		&self,
 
-		Request:Request::PortRequestEnum,
+		Request: Request::PortRequestEnum,
 	) -> Result<Response::PortResponseEnum, Error::PortErrorEnum>;
 
 	/// Reads the whole file as bytes.
-	fn Read(&self, Path:&Path) -> Result<Vec<u8>, Error::PortErrorEnum> {
-		match self.Execute(Request::PortRequestEnum::Read(Path.to_path_buf()))? {
+	fn Read(&self, Path: &Path) -> Result<Vec<u8>, Error::PortErrorEnum> {
+		match self
+			.Execute(Request::PortRequestEnum::Read(Path.to_path_buf()))?
+		{
 			Response::PortResponseEnum::Bytes(Bytes) => Ok(Bytes),
 
 			_ => Err(Unexpected(Kind::PortKindEnum::Read, "bytes")),
@@ -38,11 +39,15 @@ pub trait PortProvider {
 	}
 
 	/// Writes bytes directly, creating missing parents.
-	fn Write(&self, Path:&Path, Bytes:&[u8]) -> Result<(), Error::PortErrorEnum> {
+	fn Write(
+		&self,
+		Path: &Path,
+		Bytes: &[u8],
+	) -> Result<(), Error::PortErrorEnum> {
 		match self.Execute(Request::PortRequestEnum::Write {
-			Path:Path.to_path_buf(),
+			Path: Path.to_path_buf(),
 
-			Bytes:Bytes.to_vec(),
+			Bytes: Bytes.to_vec(),
 		})? {
 			Response::PortResponseEnum::Written => Ok(()),
 
@@ -51,8 +56,13 @@ pub trait PortProvider {
 	}
 
 	/// Reads metadata for one path.
-	fn Stat(&self, Path:&Path) -> Result<Metadata::PortMetadataRow, Error::PortErrorEnum> {
-		match self.Execute(Request::PortRequestEnum::Stat(Path.to_path_buf()))? {
+	fn Stat(
+		&self,
+		Path: &Path,
+	) -> Result<Metadata::PortMetadataRow, Error::PortErrorEnum> {
+		match self
+			.Execute(Request::PortRequestEnum::Stat(Path.to_path_buf()))?
+		{
 			Response::PortResponseEnum::Metadata(Metadata) => Ok(Metadata),
 
 			_ => Err(Unexpected(Kind::PortKindEnum::Stat, "metadata")),
@@ -60,8 +70,13 @@ pub trait PortProvider {
 	}
 
 	/// Reads metadata for one path without following a symbolic link.
-	fn Link_Stat(&self, Path:&Path) -> Result<Metadata::PortMetadataRow, Error::PortErrorEnum> {
-		match self.Execute(Request::PortRequestEnum::Link_Stat(Path.to_path_buf()))? {
+	fn Link_Stat(
+		&self,
+		Path: &Path,
+	) -> Result<Metadata::PortMetadataRow, Error::PortErrorEnum> {
+		match self
+			.Execute(Request::PortRequestEnum::Link_Stat(Path.to_path_buf()))?
+		{
 			Response::PortResponseEnum::Metadata(Metadata) => Ok(Metadata),
 
 			_ => Err(Unexpected(Kind::PortKindEnum::Link_Stat, "metadata")),
@@ -72,9 +87,11 @@ pub trait PortProvider {
 	fn Read_Directory(
 		&self,
 
-		Path:&Path,
+		Path: &Path,
 	) -> Result<Vec<Entry::PortEntryRow>, Error::PortErrorEnum> {
-		match self.Execute(Request::PortRequestEnum::Read_Directory(Path.to_path_buf()))? {
+		match self.Execute(Request::PortRequestEnum::Read_Directory(
+			Path.to_path_buf(),
+		))? {
 			Response::PortResponseEnum::Entries(Entries) => Ok(Entries),
 
 			_ => Err(Unexpected(Kind::PortKindEnum::Read_Directory, "entries")),
@@ -85,14 +102,14 @@ pub trait PortProvider {
 	fn Atomic_Replace(
 		&self,
 
-		Path:&Path,
+		Path: &Path,
 
-		Bytes:&[u8],
+		Bytes: &[u8],
 	) -> Result<(), Error::PortErrorEnum> {
 		match self.Execute(Request::PortRequestEnum::Atomic_Replace {
-			Path:Path.to_path_buf(),
+			Path: Path.to_path_buf(),
 
-			Bytes:Bytes.to_vec(),
+			Bytes: Bytes.to_vec(),
 		})? {
 			Response::PortResponseEnum::Written => Ok(()),
 
@@ -104,14 +121,14 @@ pub trait PortProvider {
 	fn Glob(
 		&self,
 
-		Root:&Path,
+		Root: &Path,
 
-		Pattern:&str,
+		Pattern: &str,
 	) -> Result<Vec<PathBuf>, Error::PortErrorEnum> {
 		match self.Execute(Request::PortRequestEnum::Glob {
-			Root:Root.to_path_buf(),
+			Root: Root.to_path_buf(),
 
-			Pattern:Pattern.to_string(),
+			Pattern: Pattern.to_string(),
 		})? {
 			Response::PortResponseEnum::Matches(Matches) => Ok(Matches),
 
@@ -120,17 +137,23 @@ pub trait PortProvider {
 	}
 
 	/// Resolves a path to its canonical form.
-	fn Canonical(&self, Path:&Path) -> Result<PathBuf, Error::PortErrorEnum> {
-		match self.Execute(Request::PortRequestEnum::Canonical(Path.to_path_buf()))? {
+	fn Canonical(&self, Path: &Path) -> Result<PathBuf, Error::PortErrorEnum> {
+		match self
+			.Execute(Request::PortRequestEnum::Canonical(Path.to_path_buf()))?
+		{
 			Response::PortResponseEnum::Canonical(Canonical) => Ok(Canonical),
 
-			_ => Err(Unexpected(Kind::PortKindEnum::Canonical, "canonical path")),
+			_ => {
+				Err(Unexpected(Kind::PortKindEnum::Canonical, "canonical path"))
+			},
 		}
 	}
 
 	/// Probes whether a path exists.
-	fn Exists(&self, Path:&Path) -> Result<bool, Error::PortErrorEnum> {
-		match self.Execute(Request::PortRequestEnum::Exists(Path.to_path_buf()))? {
+	fn Exists(&self, Path: &Path) -> Result<bool, Error::PortErrorEnum> {
+		match self
+			.Execute(Request::PortRequestEnum::Exists(Path.to_path_buf()))?
+		{
 			Response::PortResponseEnum::Exists(Exists) => Ok(Exists),
 
 			_ => Err(Unexpected(Kind::PortKindEnum::Exists, "existence")),
@@ -141,25 +164,31 @@ pub trait PortProvider {
 	fn Create_Directory(
 		&self,
 
-		Path:&Path,
+		Path: &Path,
 
-		Recursive:bool,
+		Recursive: bool,
 	) -> Result<(), Error::PortErrorEnum> {
 		match self.Execute(Request::PortRequestEnum::Create_Directory {
-			Path:Path.to_path_buf(),
+			Path: Path.to_path_buf(),
 
 			Recursive,
 		})? {
 			Response::PortResponseEnum::Written => Ok(()),
 
-			_ => Err(Unexpected(Kind::PortKindEnum::Create_Directory, "written")),
+			_ => {
+				Err(Unexpected(Kind::PortKindEnum::Create_Directory, "written"))
+			},
 		}
 	}
 
 	/// Deletes a file or directory.
-	fn Delete(&self, Path:&Path, Recursive:bool) -> Result<(), Error::PortErrorEnum> {
+	fn Delete(
+		&self,
+		Path: &Path,
+		Recursive: bool,
+	) -> Result<(), Error::PortErrorEnum> {
 		match self.Execute(Request::PortRequestEnum::Delete {
-			Path:Path.to_path_buf(),
+			Path: Path.to_path_buf(),
 
 			Recursive,
 		})? {
@@ -173,16 +202,16 @@ pub trait PortProvider {
 	fn Rename(
 		&self,
 
-		Source:&Path,
+		Source: &Path,
 
-		Destination:&Path,
+		Destination: &Path,
 
-		Overwrite:bool,
+		Overwrite: bool,
 	) -> Result<(), Error::PortErrorEnum> {
 		match self.Execute(Request::PortRequestEnum::Rename {
-			Source:Source.to_path_buf(),
+			Source: Source.to_path_buf(),
 
-			Destination:Destination.to_path_buf(),
+			Destination: Destination.to_path_buf(),
 
 			Overwrite,
 		})? {
@@ -196,16 +225,16 @@ pub trait PortProvider {
 	fn Copy(
 		&self,
 
-		Source:&Path,
+		Source: &Path,
 
-		Destination:&Path,
+		Destination: &Path,
 
-		Overwrite:bool,
+		Overwrite: bool,
 	) -> Result<(), Error::PortErrorEnum> {
 		match self.Execute(Request::PortRequestEnum::Copy {
-			Source:Source.to_path_buf(),
+			Source: Source.to_path_buf(),
 
-			Destination:Destination.to_path_buf(),
+			Destination: Destination.to_path_buf(),
 
 			Overwrite,
 		})? {
@@ -216,8 +245,10 @@ pub trait PortProvider {
 	}
 }
 
-fn Unexpected(Operation:Kind::PortKindEnum, Expected:&'static str) -> Error::PortErrorEnum {
-
+fn Unexpected(
+	Operation: Kind::PortKindEnum,
+	Expected: &'static str,
+) -> Error::PortErrorEnum {
 	Error::PortErrorEnum::Unexpected_Response { Operation, Expected }
 }
 

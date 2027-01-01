@@ -1,7 +1,7 @@
 //! # Cfg::Capability::Capability_Flag: Capability_Flag
 
 /// The cfg flag of a capability name (`Window` -> `land_cap_window`).
-pub fn Fn(Name:&str) -> String { Capability_Name(&Capability_Feature(Name)) }
+pub fn Fn(Name: &str) -> String { Capability_Name(&Capability_Feature(Name)) }
 
 use crate::Cfg::Capability::{
 	Capability_Feature::Fn as Capability_Feature,

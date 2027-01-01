@@ -11,12 +11,10 @@
 //! - Private to `Expand`; a braced list, glob or `as` alias is left untouched.
 
 /// Match a lexeme import at `Start`, returning the index one past its `;`.
-pub(super) fn Fn(Tokens:&[Pm_Tree], Start:usize) -> Option<usize> {
-
+pub(super) fn Fn(Tokens: &[Pm_Tree], Start: usize) -> Option<usize> {
 	let mut Index = Start;
 
 	if matches!(Tokens.get(Index), Some(Pm_Tree::Ident(Each)) if Each == "pub")
-
 	{
 		Index += 1;
 
@@ -26,14 +24,13 @@ pub(super) fn Fn(Tokens:&[Pm_Tree], Start:usize) -> Option<usize> {
 	}
 
 	if !matches!(Tokens.get(Index), Some(Pm_Tree::Ident(Each)) if Each == "use")
-
 	{
 		return None;
 	}
 
 	Index += 1;
 
-	let mut Parts:Vec<String> = Vec::new();
+	let mut Parts: Vec<String> = Vec::new();
 
 	let mut Saw_Lexeme = false;
 
@@ -62,7 +59,6 @@ pub(super) fn Fn(Tokens:&[Pm_Tree], Start:usize) -> Option<usize> {
 			Pm_Tree::Punct(Each) if Each.as_char() == ';' => {
 				return match Saw_Lexeme
 					&& (Parts.last().map(String::as_str) == Some("L"))
-
 				{
 					true => Some(Index + 1),
 

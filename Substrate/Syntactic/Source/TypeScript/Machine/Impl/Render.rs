@@ -1,7 +1,6 @@
 //! # Syntactic::TypeScript::Machine::Impl::Render: Render
 
 impl super::super::super::TypeScriptMachine {
-
 	/// Render every patch through OXC codegen, round-trip it and enter
 	/// `Render`.
 	///
@@ -12,7 +11,6 @@ impl super::super::super::TypeScriptMachine {
 		if self.State != State::Validate {
 			return Err(format!(
 				"TypeScript machine: Render is not legal from {:?}",
-
 				self.State
 			));
 		}
@@ -20,7 +18,8 @@ impl super::super::super::TypeScriptMachine {
 		let mut Output = self.Source.clone();
 
 		for Each in &self.Patches {
-			Output = match Model::Source::Find::Fn(&self.Model, &Each.Body.Name) {
+			Output = match Model::Source::Find::Fn(&self.Model, &Each.Body.Name)
+			{
 				Some(_) => Replace(&Output, &Each.Body.Name, &Each.Body.Value)?,
 
 				None => Append(&Output, &Each.Body.Name, &Each.Body.Value)?,
@@ -40,7 +39,6 @@ impl super::super::super::TypeScriptMachine {
 use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -66,9 +64,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

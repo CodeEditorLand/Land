@@ -10,8 +10,7 @@
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
 /// The store path argument every verb takes.
-pub fn Fn(Arguments:&[String]) -> &std::path::Path {
-
+pub fn Fn(Arguments: &[String]) -> &std::path::Path {
 	if Arguments.len() < 2 {
 		super::super::super::Lifecycle::Usage::Fn();
 	}

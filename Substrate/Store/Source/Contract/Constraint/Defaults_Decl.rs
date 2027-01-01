@@ -2,21 +2,18 @@
 
 /// The authored default constraints for the active desktop build.
 pub(super) fn Fn() -> Vec<Type> {
-
 	vec![Type {
-		ID:String::from("Active"),
+		ID: String::from("Active"),
 
-		Host:String::from("Desktop"),
+		Host: String::from("Desktop"),
 
-		Required:vec![
+		Required: vec![
 			String::from("CommandRelay"),
-
 			String::from("Window"),
-
 			String::from("DocumentService"),
 		],
 
-		Forbidden:Vec::new(),
+		Forbidden: Vec::new(),
 	}]
 }
 

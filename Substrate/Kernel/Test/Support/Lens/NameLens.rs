@@ -6,7 +6,6 @@
 
 /// The lens over `Person.Name`.
 pub fn Fn() -> Lens<Person, String> {
-
 	Lens::New(|Each| Each.Name.clone(), |Each, Value| Each.Name = Value)
 }
 

@@ -6,29 +6,28 @@
 
 /// One active native provider row, sealed with its digest.
 pub fn Fn() -> Provider::Type {
-
 	let mut Each = Provider::Type {
-		Channel:String::from("statusbar:set"),
+		Channel: String::from("statusbar:set"),
 
-		Checks:Vec::new(),
+		Checks: Vec::new(),
 
-		Digest:String::new(),
+		Digest: String::new(),
 
-		Handler:String::new(),
+		Handler: String::new(),
 
-		ID:Provider::ID_Of::Fn("RendererMain", "statusbar:set", ""),
+		ID: Provider::ID_Of::Fn("RendererMain", "statusbar:set", ""),
 
-		Kind:String::from("Native"),
+		Kind: String::from("Native"),
 
-		Method:String::new(),
+		Method: String::new(),
 
-		Mock:String::new(),
+		Mock: String::new(),
 
-		Owner:String::from("Wind"),
+		Owner: String::from("Wind"),
 
-		Plane:String::from("RendererMain"),
+		Plane: String::from("RendererMain"),
 
-		State:String::from("Active"),
+		State: String::from("Active"),
 	};
 
 	Each.Digest = Provider::Digest_For::Fn(&Each);

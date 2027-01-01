@@ -2,16 +2,8 @@
 
 #[test]
 fn Atlas_Node_Row_And_Parent_Link_Resolve() {
-
-	let Node = Composite::Structure::Atlas::Node::New::Fn(
-		"n",
-
-		"k",
-
-		Some("p"),
-
-		&[],
-	);
+	let Node =
+		Composite::Structure::Atlas::Node::New::Fn("n", "k", Some("p"), &[]);
 
 	assert!(Node.Validate().is_ok());
 

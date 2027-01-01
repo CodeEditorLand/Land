@@ -17,7 +17,6 @@
 /// Result of one `Coalescer::Submit`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Submit_Outcome {
-
 	/// A new key was admitted.
 	Accepted,
 

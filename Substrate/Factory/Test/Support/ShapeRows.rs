@@ -6,8 +6,7 @@
 //!   declaration order.
 
 /// The shape `(ID, Name)` rows of one compiled table.
-pub fn Fn(Table:&Table) -> Vec<(u16, String)> {
-
+pub fn Fn(Table: &Table) -> Vec<(u16, String)> {
 	Table.Body.Shape.iter().map(|Each| (Each.ID, Each.Name.clone())).collect()
 }
 

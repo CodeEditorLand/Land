@@ -11,8 +11,7 @@
 //! - Returns the raw string; it does not validate the kind against a set.
 
 /// The row's `match` kind, defaulting to `none`.
-pub fn Fn(Row:&Value) -> &str {
-
+pub fn Fn(Row: &Value) -> &str {
 	crate::JSON::Field::Str::Fn(Row, "match").unwrap_or("none")
 }
 

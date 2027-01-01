@@ -1,4 +1,4 @@
-# Sidecar Telemetry - [`Air`][Air] 🪁 / [Echo][Echo] 📣 / [`Rest`][Rest] ⛱️ / [Grove][Grove] 🌳 / [Mist][Mist] 🌫️ / [SideCar][SideCar] 🚃 / [Worker][Worker] 🍩
+# Sidecar Telemetry - [`Air`][Air] 🪁 / [`Echo`][Echo] 📣 / [`Rest`][Rest] ⛱️ / [Grove][Grove] 🌳 / [Mist][Mist] 🌫️ / [SideCar][SideCar] 🚃 / [Worker][Worker] 🍩
 
 Every `Rust` sidecar and the [`Worker`][Worker] 🍩 service worker emit through
 the same `land:<tier>:*` namespace. Each span carries `land.tier` so a collector

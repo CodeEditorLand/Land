@@ -1,14 +1,12 @@
 //! # Console::Test::Support::ServeCapture: Accept one HTTP POST on a loopback port and return the raw request bytes.
 
 pub fn Fn() -> (u16, std::thread::JoinHandle<String>) {
-
 	let Listener = TcpListener::bind("127.0.0.1:0").expect("bind loopback");
 
 	let Port = Listener.local_addr().expect("local address").port();
 
 	(
 		Port,
-
 		std::thread::spawn(move || {
 			let (mut Stream, _) = Listener.accept().expect("accept one client");
 
@@ -29,7 +27,6 @@ pub fn Fn() -> (u16, std::thread::JoinHandle<String>) {
 
 				if let Some(Head) =
 					Buffer.windows(4).position(|Each| Each == b"\r\n\r\n")
-
 				{
 					let Length = String::from_utf8_lossy(&Buffer[..Head])
 						.lines()

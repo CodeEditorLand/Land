@@ -3,45 +3,44 @@
 /// Append a `Proposed` candidate (review's write path): id, subject, kind,
 /// why, evidence and gate; the status starts at `Proposed`.
 pub fn Fn(
-	Store:&std::path::Path,
+	Store: &std::path::Path,
 
-	ID:&str,
+	ID: &str,
 
-	Subject:&str,
+	Subject: &str,
 
-	Kind:&str,
+	Kind: &str,
 
-	Why:&str,
+	Why: &str,
 
-	Evidence:&[String],
+	Evidence: &[String],
 
-	Gate:&str,
+	Gate: &str,
 ) -> Result<Type, String> {
-
 	let One = Type {
-		Evidence:Evidence.to_vec(),
+		Evidence: Evidence.to_vec(),
 
-		Gate:Gate.to_string(),
+		Gate: Gate.to_string(),
 
-		ID:ID.to_string(),
+		ID: ID.to_string(),
 
-		Input:String::new(),
+		Input: String::new(),
 
-		Kind:Kind.to_string(),
+		Kind: Kind.to_string(),
 
-		Output:String::new(),
+		Output: String::new(),
 
-		Phase:String::from("review"),
+		Phase: String::from("review"),
 
-		Score:0,
+		Score: 0,
 
-		Status:String::from("Proposed"),
+		Status: String::from("Proposed"),
 
-		Subject:Subject.to_string(),
+		Subject: Subject.to_string(),
 
-		Tool:String::new(),
+		Tool: String::new(),
 
-		Why:Why.to_string(),
+		Why: Why.to_string(),
 	};
 
 	let mut Row = S!(Read(Store) |> Default);

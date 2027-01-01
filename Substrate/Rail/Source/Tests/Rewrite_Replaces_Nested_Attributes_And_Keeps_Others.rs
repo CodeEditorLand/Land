@@ -11,9 +11,8 @@
 
 #[test]
 fn Fn() {
-
 	let Out = Rewrite({
-		let Eliminated:TokenStream2 = quote::quote! {
+		let Eliminated: TokenStream2 = quote::quote! {
 			#[Rail::when("Capability/Window")]
 			#[serde(rename = "x")]
 			fn Sample() {}

@@ -11,8 +11,7 @@
 
 /// List the node-declared services joined with their consumer counts and
 /// boundary holes (`store surface <store>`).
-pub fn Fn(Arguments:&[String]) {
-
+pub fn Fn(Arguments: &[String]) {
 	if Arguments.len() < 2 {
 		super::super::super::Lifecycle::Usage::Fn();
 	}
@@ -21,55 +20,42 @@ pub fn Fn(Arguments:&[String]) {
 
 	let Services = S!(Take_Ok(
 		crate::Contract::Service::Read(Path),
-
 		Rows,
-
 		Why,
-
 		Compositional::Fatal!("store: {Why}", 1)
 	));
 
 	let Consumers = S!(Take_Ok(
 		crate::Projection::Consumer::Read(Path),
-
 		Rows,
-
 		Why,
-
 		Compositional::Fatal!("store: {Why}", 1)
 	));
 
 	let Boundaries = S!(Take_Ok(
 		crate::Interface::Boundary::Read(Path),
-
 		Rows,
-
 		Why,
-
 		Compositional::Fatal!("store: {Why}", 1)
 	));
 
-	let Holes:BBTreeMap<String, usize> = Boundaries
+	let Holes: BBTreeMap<String, usize> = Boundaries
 		.iter()
 		.map(|Each| (Each.Service.clone(), Each.Holes))
 		.collect();
 
 	let Channels = S!(Take_Ok(
 		crate::Contract::Channel::Read(Path),
-
 		Rows,
-
 		Why,
-
 		Compositional::Fatal!("store: {Why}", 1)
 	));
 
-	let Reached:BBTreeMap<String, usize> = {
-		let mut Map:BBTreeMap<String, usize> = BBTreeMap::new();
+	let Reached: BBTreeMap<String, usize> = {
+		let mut Map: BBTreeMap<String, usize> = BBTreeMap::new();
 
 		for (_, Service) in
 			crate::Contract::Channel::Reach::Fn(&Channels, &Services)
-
 		{
 			*Map.entry(Service).or_default() += 1;
 		}
@@ -77,7 +63,7 @@ pub fn Fn(Arguments:&[String]) {
 		Map
 	};
 
-	let mut Counts:BBTreeMap<String, BBTreeMap<String, usize>> =
+	let mut Counts: BBTreeMap<String, BBTreeMap<String, usize>> =
 		BBTreeMap::new();
 
 	for Row in &Consumers {
@@ -88,7 +74,7 @@ pub fn Fn(Arguments:&[String]) {
 			.or_default() += 1;
 	}
 
-	let mut Ranked:Vec<(&crate::Contract::Service::Type, usize, usize)> =
+	let mut Ranked: Vec<(&crate::Contract::Service::Type, usize, usize)> =
 		Services
 			.iter()
 			.filter(|Each| Each.Side == "node")

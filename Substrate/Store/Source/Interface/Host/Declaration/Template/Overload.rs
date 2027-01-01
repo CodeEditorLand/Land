@@ -4,31 +4,30 @@
 /// keeps the port list, takes the given bindings and implementation, and is
 /// marked `Overload` until admitted.
 pub fn Fn(
-	One:&Type,
+	One: &Type,
 
-	Host:&str,
+	Host: &str,
 
-	Bindings:&[String],
+	Bindings: &[String],
 
-	Implementation:&str,
+	Implementation: &str,
 ) -> Type {
-
 	let mut Out = Type {
-		Bindings:Bindings.to_vec(),
+		Bindings: Bindings.to_vec(),
 
-		Contract:One.Contract.clone(),
+		Contract: One.Contract.clone(),
 
-		Digest:String::new(),
+		Digest: String::new(),
 
-		Host:String::from(Host),
+		Host: String::from(Host),
 
-		ID:ID_Of::Fn(Host, &One.Contract),
+		ID: ID_Of::Fn(Host, &One.Contract),
 
-		Implementation:String::from(Implementation),
+		Implementation: String::from(Implementation),
 
-		Ports:One.Ports.clone(),
+		Ports: One.Ports.clone(),
 
-		State:String::from("Overload"),
+		State: String::from("Overload"),
 	};
 
 	Out.Digest = Digest_For::Fn(&Out);

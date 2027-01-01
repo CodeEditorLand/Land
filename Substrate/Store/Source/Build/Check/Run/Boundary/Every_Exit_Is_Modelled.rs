@@ -16,45 +16,33 @@
 //! - Line scan, not a parse; the patterns are the fixed list in this file.
 
 /// The fixed exit-shaped call patterns this line scan recognises.
-const Patterns:[&str; 9] = [
+const Patterns: [&str; 9] = [
 	"process::exit(",
-
 	"process.exit(",
-
 	"ApplicationHandle.exit(",
-
 	"app_handle.exit(",
-
 	"app_handle_clone.exit(",
-
 	"ExitRequested",
-
 	"start_kill(",
-
 	"expect(\"FATAL",
-
 	"Shutdown::Exit::Fn(",
 ];
 
 /// Whether one source line carries an exit-shaped call pattern.
-pub fn Is_Exit_Shaped(Line:&str) -> bool {
-
+pub fn Is_Exit_Shaped(Line: &str) -> bool {
 	Patterns.iter().any(|Each| Line.contains(*Each))
 }
 
 /// Every exit-shaped call resolves to a Terminal row.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	let Terminals = S!(crate::Lifecycle::Terminal::Read(Store) |> Default);
 
 	if let Some(Root) = S!(Parented(Store)) {
 		for Element in [
 			"Element/Mountain/Configuration/Source",
-
 			"Element/Cocoon/Source",
-
 			"Element/SideCar/Configuration/Source",
 		] {
 			let Files =
@@ -63,10 +51,10 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			// Every source file is its own read and line scan, so the checks
 			// run on rayon's pool and the diagnostics are collected in walk
 			// order.
-			let Checked:Vec<Vec<Diagnostic>> = Files
+			let Checked: Vec<Vec<Diagnostic>> = Files
 				.par_iter()
-				.map(|File:&std::path::PathBuf| -> Vec<Diagnostic> {
-					let mut Found:Vec<Diagnostic> = Vec::new();
+				.map(|File: &std::path::PathBuf| -> Vec<Diagnostic> {
+					let mut Found: Vec<Diagnostic> = Vec::new();
 
 					let Ok(Text) = Hosted::Scan::File::Text(File) else {
 						return Found;
@@ -93,15 +81,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 							let At = format!("{}:{}", Relative, Index + 1);
 
 							if !Terminals.iter().any(|Each| Each.Trigger == At)
-
 							{
 								Found.push(One(
 									"Every_Exit_Is_Modelled",
-
 									&At,
-
 									"Error",
-
 									"exit boundary is not modelled: add a \
 									 Terminal row with this trigger",
 								));
@@ -126,4 +110,7 @@ use std::path::Path;
 
 use rayon::prelude::*;
 
-use super::super::super::{Diagnostic::CheckDiagnostic as Diagnostic, One::Fn as One};
+use super::super::super::{
+	Diagnostic::CheckDiagnostic as Diagnostic,
+	One::Fn as One,
+};

@@ -29,39 +29,36 @@
 /// Bounds for one transient-lock retry operation.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Policy {
-
 	/// Total attempts, including the first; values below one run once.
-	pub Attempts:u32,
+	pub Attempts: u32,
 
 	/// Delay after the first failed attempt.
-	pub Initial:Duration,
+	pub Initial: Duration,
 
 	/// Ceiling for the doubled delay.
-	pub Maximum:Duration,
+	pub Maximum: Duration,
 }
 
 impl Default for Policy {
-
 	fn default() -> Self {
 		Self {
-			Attempts:13,
+			Attempts: 13,
 
-			Initial:Duration::from_millis(25),
+			Initial: Duration::from_millis(25),
 
-			Maximum:Duration::from_millis(200),
+			Maximum: Duration::from_millis(200),
 		}
 	}
 }
 
 /// Runs `Operation`, retrying only errors `Transient` accepts.
 pub fn Fn<T, E>(
-	mut Operation:impl FnMut() -> Result<T, E>,
+	mut Operation: impl FnMut() -> Result<T, E>,
 
-	Transient:impl Fn(&E) -> bool,
+	Transient: impl Fn(&E) -> bool,
 
-	Policy:Policy,
+	Policy: Policy,
 ) -> Result<T, E> {
-
 	let Total = Policy.Attempts.max(1);
 
 	let mut Attempt = 0u32;
@@ -77,9 +74,7 @@ pub fn Fn<T, E>(
 
 				let Delay = crate::Backoff::Exponential::Fn(
 					Attempt,
-
 					Policy.Initial,
-
 					Policy.Maximum,
 				);
 
@@ -94,11 +89,9 @@ pub fn Fn<T, E>(
 }
 
 /// Whether `Error` is a transient sharing, mapping or busy lock error.
-pub fn Is_Transient(Error:&std::io::Error) -> bool {
-
+pub fn Is_Transient(Error: &std::io::Error) -> bool {
 	if matches!(
 		Error.kind(),
-
 		std::io::ErrorKind::Interrupted | std::io::ErrorKind::WouldBlock
 	) {
 		return true;
@@ -116,14 +109,12 @@ pub fn Is_Transient(Error:&std::io::Error) -> bool {
 }
 
 /// Writes `Bytes` to `At`, retrying transient mapping/sharing locks.
-pub fn Write(At:&Path, Bytes:&[u8]) -> std::io::Result<()> {
-
+pub fn Write(At: &Path, Bytes: &[u8]) -> std::io::Result<()> {
 	Fn(|| std::fs::write(At, Bytes), Is_Transient, Policy::default())
 }
 
 /// Renames `From` to `To`, retrying transient mapping/sharing locks.
-pub fn Rename(From:&Path, To:&Path) -> std::io::Result<()> {
-
+pub fn Rename(From: &Path, To: &Path) -> std::io::Result<()> {
 	Fn(|| std::fs::rename(From, To), Is_Transient, Policy::default())
 }
 

@@ -2,17 +2,17 @@
 
 /// Expand one named shape call.
 pub(in crate::Pipeline::Expand) fn Fn(
-	Table:&Table,
+	Table: &Table,
 
-	Name:&str,
+	Name: &str,
 
-	Span:Span,
+	Span: Span,
 
-	Argument:&[Vec<Piece>],
+	Argument: &[Vec<Piece>],
 ) -> Result<Vec<Piece>, String> {
-
-	let Some(Shape) = Table.Body.Shape.iter().find(|Each| Each.Name == Name) else {
-		let Known:Vec<String> = Table
+	let Some(Shape) = Table.Body.Shape.iter().find(|Each| Each.Name == Name)
+	else {
+		let Known: Vec<String> = Table
 			.Body
 			.Shape
 			.iter()
@@ -21,7 +21,6 @@ pub(in crate::Pipeline::Expand) fn Fn(
 
 		return Err(format!(
 			"unknown shape `{Name}`; known shapes: {}",
-
 			Known.join(", ")
 		));
 	};
@@ -29,14 +28,12 @@ pub(in crate::Pipeline::Expand) fn Fn(
 	if Argument.len() != Shape.Parameter.len() {
 		return Err(format!(
 			"shape `{Name}` expects {} arguments, got {}",
-
 			Shape.Parameter.len(),
-
 			Argument.len()
 		));
 	}
 
-	let Pairs:Vec<(String, Vec<Piece>)> = Shape
+	let Pairs: Vec<(String, Vec<Piece>)> = Shape
 		.Parameter
 		.iter()
 		.zip(Argument.iter())

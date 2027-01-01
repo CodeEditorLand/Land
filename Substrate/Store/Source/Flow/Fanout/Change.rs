@@ -4,12 +4,11 @@
 /// the keys removed.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct FanoutChangeRow {
+	pub Table: String,
 
-	pub Table:String,
+	pub Added: Vec<String>,
 
-	pub Added:Vec<String>,
-
-	pub Removed:Vec<String>,
+	pub Removed: Vec<String>,
 }
 
 use super::*;

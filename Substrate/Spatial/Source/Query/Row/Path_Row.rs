@@ -10,7 +10,6 @@
 
 /// One row carrying a `>`-joined S2 path and an id.
 pub trait RowPath_Row {
-
 	fn ID(&self) -> &str;
 
 	fn Path(&self) -> &str;

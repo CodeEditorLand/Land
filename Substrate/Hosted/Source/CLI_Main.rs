@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `CLI_Main!(CLI)`: expands `fn main()` that parses `CLI::Root::CLIRootRow` via
-//!   `clap::Parser`, calls `CLI::Run::Fn(Parsed.Verb)`, and prints `Error:
+//! - `CLI_Main!(CLI)`: expands `fn main()` that parses `CLI::Root::CLIRootRow`
+//!   via `clap::Parser`, calls `CLI::Run::Fn(Parsed.Verb)`, and prints `Error:
 //!   {cause}` to stderr best-effort then exits 1 on `Err`.
 //! - `MUST` ignore a closed or broken stderr pipe (mechanism:
 //!   `$crate::Stdio::Stderr::Fn`), so a launcher that closed the inherited
@@ -25,7 +25,6 @@
 /// Expands the standard CLI `main` for the named `CLI` module.
 #[macro_export]
 macro_rules! CLI_Main {
-
 	($CLI:ident) => {
 		fn main() {
 			let Worker = std::thread::Builder::new()
@@ -58,7 +57,6 @@ macro_rules! CLI_Main {
 				Err(Cause) => {
 					let _ = $crate::Stdio::Stderr::Fn(::std::format_args!(
 						"Error: failed to start CLI thread: {}\n",
-
 						Cause
 					));
 

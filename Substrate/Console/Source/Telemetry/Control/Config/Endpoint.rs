@@ -3,7 +3,6 @@
 /// The collector base URL, resolved once from the environment and mutable
 /// in-session through `Set_Endpoint`.
 pub fn Fn() -> String {
-
 	let Store = ENDPOINT.get_or_init(|| Mutex::new(Resolve_Endpoint()));
 
 	R!(Locked(Store)).clone()

@@ -4,12 +4,12 @@
 //!
 //! - `Fn(<From>, <To>) -> Result<bool, Fault>`: copies `<From>` to `<To>` in
 //!   bounded chunks when their bytes differ; creates `<To>`'s parent directory,
-//!   writes through `Hosted::File::WriteAtomicStream` (unique sibling temporary,
-//!   atomic rename) and returns `true` when the target changed and `false` when
-//!   the target already holds the identical bytes (left untouched, mtime
-//!   preserved). An unreadable or absent target counts as different. An existing
-//!   target keeps its own permissions (`WriteAtomicStream` rule); a newly
-//!   created target receives the source file's permissions, matching
+//!   writes through `Hosted::File::WriteAtomicStream` (unique sibling
+//!   temporary, atomic rename) and returns `true` when the target changed and
+//!   `false` when the target already holds the identical bytes (left untouched,
+//!   mtime preserved). An unreadable or absent target counts as different. An
+//!   existing target keeps its own permissions (`WriteAtomicStream` rule); a
+//!   newly created target receives the source file's permissions, matching
 //!   `std::fs::copy` for new files.
 //! - `Text(<From>, <To>) -> Result<bool, Fault>`: the same copy, additionally
 //!   validating that `<From>` is UTF-8 in streaming chunks (multi-byte
@@ -31,29 +31,27 @@
 //!   failed replace after removing the target can leave `<To>` absent).
 
 /// Chunk size of the bounded comparison and copy.
-const CHUNK_BYTES:usize = 64 * 1024;
+const CHUNK_BYTES: usize = 64 * 1024;
 
 /// Sentinel carried by a UTF-8 validation read error so the copy pass can
 /// classify the failure as `Fault::Not_Utf8` instead of `Fault::Write`.
-const UTF8_SENTINEL:&str = "land.copy-changed: invalid UTF-8: ";
+const UTF8_SENTINEL: &str = "land.copy-changed: invalid UTF-8: ";
 
 /// One refused copy-if-changed operation.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Fault {
-
 	/// The source file could not be opened or read.
-	Read { Path:PathBuf, Why:String },
+	Read { Path: PathBuf, Why: String },
 
 	/// The source file is not valid UTF-8 (`Text` only).
-	Not_Utf8 { Path:PathBuf, Why:String },
+	Not_Utf8 { Path: PathBuf, Why: String },
 
 	/// The destination could not be written or replaced.
-	Write { Path:PathBuf, Why:String },
+	Write { Path: PathBuf, Why: String },
 }
 
 impl std::fmt::Display for Fault {
-
-	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, Formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		match self {
 			Fault::Read { Path, Why } => {
 				write!(Formatter, "read {}: {Why}", Path.display())
@@ -71,13 +69,16 @@ impl std::fmt::Display for Fault {
 }
 
 /// Copy `From` to `To` when their bytes differ, streaming in bounded chunks.
-pub fn Fn(From:&Path, To:&Path) -> Result<bool, Fault> { Copy(From, To, false) }
+pub fn Fn(From: &Path, To: &Path) -> Result<bool, Fault> {
+	Copy(From, To, false)
+}
 
 /// Copy `From` to `To` when their bytes differ, refusing non-UTF-8 sources.
-pub fn Text(From:&Path, To:&Path) -> Result<bool, Fault> { Copy(From, To, true) }
+pub fn Text(From: &Path, To: &Path) -> Result<bool, Fault> {
+	Copy(From, To, true)
+}
 
-fn Copy(From:&Path, To:&Path, Utf8:bool) -> Result<bool, Fault> {
-
+fn Copy(From: &Path, To: &Path, Utf8: bool) -> Result<bool, Fault> {
 	if Same(From, To, Utf8)? {
 		return Ok(false);
 	}
@@ -87,27 +88,24 @@ fn Copy(From:&Path, To:&Path, Utf8:bool) -> Result<bool, Fault> {
 
 	let Target_Existed = To.exists();
 
-	let File = std::fs::File::open(From).map_err(|Why| Fault::Read {
-		Path:From.to_path_buf(),
-
-		Why:Why.to_string(),
+	let File = std::fs::File::open(From).map_err(|Why| {
+		Fault::Read { Path: From.to_path_buf(), Why: Why.to_string() }
 	})?;
 
-	let mut Reader = Copy_Reader {
-		Inner:File,
-
-		Utf8:Utf8.then(Utf8_Stream::New),
-	};
+	let mut Reader =
+		Copy_Reader { Inner: File, Utf8: Utf8.then(Utf8_Stream::New) };
 
 	match crate::File::WriteAtomicStream::Fn(To, &mut Reader) {
 		Ok(_) => {
 			if !Target_Existed {
 				if let Some(Permissions) = Source_Permissions {
 					std::fs::set_permissions(To, Permissions).map_err(
-						|Why| Fault::Write {
-							Path:To.to_path_buf(),
+						|Why| {
+							Fault::Write {
+								Path: To.to_path_buf(),
 
-							Why:format!("set permissions: {Why}"),
+								Why: format!("set permissions: {Why}"),
+							}
 						},
 					)?;
 				}
@@ -119,25 +117,22 @@ fn Copy(From:&Path, To:&Path, Utf8:bool) -> Result<bool, Fault> {
 		Err(Why) => {
 			if let Some(At) = Why.find(UTF8_SENTINEL) {
 				return Err(Fault::Not_Utf8 {
-					Path:From.to_path_buf(),
+					Path: From.to_path_buf(),
 
-					Why:Why[At + UTF8_SENTINEL.len()..].to_string(),
+					Why: Why[At + UTF8_SENTINEL.len()..].to_string(),
 				});
 			}
 
-			Err(Fault::Write { Path:To.to_path_buf(), Why })
+			Err(Fault::Write { Path: To.to_path_buf(), Why })
 		},
 	}
 }
 
 /// Whether `From` and `To` hold identical bytes, validating `From` as UTF-8
 /// while it is compared when `Utf8` is set.
-fn Same(From:&Path, To:&Path, Utf8:bool) -> Result<bool, Fault> {
-
-	let mut Source = std::fs::File::open(From).map_err(|Why| Fault::Read {
-		Path:From.to_path_buf(),
-
-		Why:Why.to_string(),
+fn Same(From: &Path, To: &Path, Utf8: bool) -> Result<bool, Fault> {
+	let mut Source = std::fs::File::open(From).map_err(|Why| {
+		Fault::Read { Path: From.to_path_buf(), Why: Why.to_string() }
 	})?;
 
 	let mut Target = match std::fs::File::open(To) {
@@ -154,7 +149,7 @@ fn Same(From:&Path, To:&Path, Utf8:bool) -> Result<bool, Fault> {
 
 	loop {
 		let Read = Fill(&mut Source, &mut Source_Buffer).map_err(|Why| {
-			Fault::Read { Path:From.to_path_buf(), Why:Why.to_string() }
+			Fault::Read { Path: From.to_path_buf(), Why: Why.to_string() }
 		})?;
 
 		let Target_Read = match Fill(&mut Target, &mut Target_Buffer) {
@@ -165,7 +160,7 @@ fn Same(From:&Path, To:&Path, Utf8:bool) -> Result<bool, Fault> {
 
 		if Utf8 && Read > 0 {
 			Validator.Feed(&Source_Buffer[..Read]).map_err(|Why| {
-				Fault::Not_Utf8 { Path:From.to_path_buf(), Why }
+				Fault::Not_Utf8 { Path: From.to_path_buf(), Why }
 			})?;
 		}
 
@@ -177,10 +172,8 @@ fn Same(From:&Path, To:&Path, Utf8:bool) -> Result<bool, Fault> {
 
 		if Read == 0 {
 			if Utf8 {
-				Validator.Finish().map_err(|Why| Fault::Not_Utf8 {
-					Path:From.to_path_buf(),
-
-					Why,
+				Validator.Finish().map_err(|Why| {
+					Fault::Not_Utf8 { Path: From.to_path_buf(), Why }
 				})?;
 			}
 
@@ -191,8 +184,7 @@ fn Same(From:&Path, To:&Path, Utf8:bool) -> Result<bool, Fault> {
 
 /// Fill `Buffer` from `File` up to its length or EOF, retrying interrupted
 /// reads.
-fn Fill(File:&mut std::fs::File, Buffer:&mut [u8]) -> std::io::Result<usize> {
-
+fn Fill(File: &mut std::fs::File, Buffer: &mut [u8]) -> std::io::Result<usize> {
 	let mut Offset = 0usize;
 
 	while Offset < Buffer.len() {
@@ -215,19 +207,16 @@ fn Fill(File:&mut std::fs::File, Buffer:&mut [u8]) -> std::io::Result<usize> {
 /// Incremental UTF-8 validation over arbitrary chunk boundaries; the error
 /// text matches `std::str::Utf8Error`'s display with the absolute byte index.
 struct Utf8_Stream {
+	Carry: Vec<u8>,
 
-	Carry:Vec<u8>,
-
-	Validated:usize,
+	Validated: usize,
 }
 
 impl Utf8_Stream {
+	fn New() -> Self { Utf8_Stream { Carry: Vec::new(), Validated: 0 } }
 
-	fn New() -> Self { Utf8_Stream { Carry:Vec::new(), Validated:0 } }
-
-	fn Feed(&mut self, Chunk:&[u8]) -> Result<(), String> {
-		let mut Combined =
-			Vec::with_capacity(self.Carry.len() + Chunk.len());
+	fn Feed(&mut self, Chunk: &[u8]) -> Result<(), String> {
+		let mut Combined = Vec::with_capacity(self.Carry.len() + Chunk.len());
 
 		Combined.extend_from_slice(&self.Carry);
 
@@ -246,7 +235,6 @@ impl Utf8_Stream {
 				if let Some(Length) = Why.error_len() {
 					Err(format!(
 						"invalid utf-8 sequence of {Length} bytes from index {}",
-
 						self.Validated + Why.valid_up_to()
 					))
 				} else {
@@ -268,7 +256,6 @@ impl Utf8_Stream {
 		} else {
 			Err(format!(
 				"incomplete utf-8 byte sequence from index {}",
-
 				self.Validated
 			))
 		}
@@ -277,15 +264,13 @@ impl Utf8_Stream {
 
 /// Source reader that validates UTF-8 while the atomic copy streams it.
 struct Copy_Reader {
+	Inner: std::fs::File,
 
-	Inner:std::fs::File,
-
-	Utf8:Option<Utf8_Stream>,
+	Utf8: Option<Utf8_Stream>,
 }
 
 impl std::io::Read for Copy_Reader {
-
-	fn read(&mut self, Buffer:&mut [u8]) -> std::io::Result<usize> {
+	fn read(&mut self, Buffer: &mut [u8]) -> std::io::Result<usize> {
 		let Read = std::io::Read::read(&mut self.Inner, Buffer)?;
 
 		if let Some(Utf8) = self.Utf8.as_mut() {
@@ -298,7 +283,6 @@ impl std::io::Read for Copy_Reader {
 			if let Err(Why) = Checked {
 				return Err(std::io::Error::new(
 					std::io::ErrorKind::InvalidData,
-
 					format!("{UTF8_SENTINEL}{Why}"),
 				));
 			}

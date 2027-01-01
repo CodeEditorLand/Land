@@ -22,10 +22,27 @@
 //!   to `Policy` and `Decide`.
 
 // How a failed operation may be recovered.
-Carrier::Define_Closed_Enum!(Failure_Class, Labels = ["not-committed", "transient", "timeout", "overloaded", "cancelled", "permanent", "internal"], Not_Committed, Transient, Timeout, Overloaded, Cancelled, Permanent, Internal);
+Carrier::Define_Closed_Enum!(
+	Failure_Class,
+	Labels = [
+		"not-committed",
+		"transient",
+		"timeout",
+		"overloaded",
+		"cancelled",
+		"permanent",
+		"internal"
+	],
+	Not_Committed,
+	Transient,
+	Timeout,
+	Overloaded,
+	Cancelled,
+	Permanent,
+	Internal
+);
 
 impl Failure_Class {
-
 	/// The lowercase label of this class.
 	pub const fn as_str(self) -> &'static str {
 		match self {
@@ -49,7 +66,6 @@ impl Failure_Class {
 	pub const fn is_retryable(self) -> bool {
 		matches!(
 			self,
-
 			Self::Not_Committed
 				| Self::Transient
 				| Self::Timeout
@@ -79,7 +95,7 @@ impl Failure_Class {
 	}
 
 	/// Classify a standard I/O error using the shared retryable kinds.
-	pub fn Of_IO(Error:&std::io::Error) -> Self {
+	pub fn Of_IO(Error: &std::io::Error) -> Self {
 		match Error.kind() {
 			std::io::ErrorKind::TimedOut => Self::Timeout,
 
@@ -96,7 +112,7 @@ impl Failure_Class {
 
 	/// Classify one stable `Hosted::ErrorTaxonomy` code; unknown codes resolve
 	/// to `Internal` rather than failing.
-	pub fn Of_Code(Code:&str) -> Self {
+	pub fn Of_Code(Code: &str) -> Self {
 		match Code {
 			"common.transport.timeout" => Self::Timeout,
 

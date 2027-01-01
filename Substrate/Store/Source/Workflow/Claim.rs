@@ -27,26 +27,23 @@ pub mod SCHEMA;
 /// One subscription.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct WorkflowClaim {
-
-	pub Schema:String,
+	pub Schema: String,
 
 	/// The Element that needs it.
-	pub Element:String,
+	pub Element: String,
 
 	/// The Element that must produce it.
-	pub From:String,
+	pub From: String,
 
 	/// What kind of artefact it needs: `Tree`, `Pages`, `File`, `Sidecar`.
-	pub Kind:String,
+	pub Kind: String,
 
 	/// The variant it needs it for, or empty when any variant will do.
-	pub Variant:String,
+	pub Variant: String,
 }
 
 use std::path::Path;
 
 use redb::ReadableDatabase;
-
 use serde::{Deserialize, Serialize};
-
 use Tabular::Storage::Table;

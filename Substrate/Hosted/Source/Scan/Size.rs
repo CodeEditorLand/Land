@@ -15,8 +15,7 @@
 //!   between listing and measuring yields the newer size, never a wrong total.
 
 /// Total bytes of a file or a tree.
-pub fn Bytes(At:&std::path::Path) -> std::io::Result<u64> {
-
+pub fn Bytes(At: &std::path::Path) -> std::io::Result<u64> {
 	let Meta = std::fs::metadata(At)?;
 
 	if Meta.is_file() {
@@ -26,25 +25,25 @@ pub fn Bytes(At:&std::path::Path) -> std::io::Result<u64> {
 	let _ = std::fs::read_dir(At)?;
 
 	let Options = super::Options::ScanOptionsRow {
-		Extensions:&[],
+		Extensions: &[],
 
-		Suffixes:&[],
+		Suffixes: &[],
 
-		Skip_Directories:&[],
+		Skip_Directories: &[],
 
-		Skip_Directory_Prefix:&[],
+		Skip_Directory_Prefix: &[],
 
-		Skip_File:None,
+		Skip_File: None,
 
-		Excluded:&[],
+		Excluded: &[],
 
-		Root:None,
+		Root: None,
 
-		Max_Bytes:None,
+		Max_Bytes: None,
 
-		Follow_Links:true,
+		Follow_Links: true,
 
-		Refuse_Errors:false,
+		Refuse_Errors: false,
 	};
 
 	let mut Total = 0u64;

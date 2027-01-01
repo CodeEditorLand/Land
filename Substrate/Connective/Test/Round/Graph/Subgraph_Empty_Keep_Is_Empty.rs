@@ -2,10 +2,8 @@
 
 #[test]
 fn Fn() {
-
 	let Graph = Connective::Fold::Fn(
 		vec![Node::From_Kind::Fn("assembly", "Cache").expect("assembly node")],
-
 		Vec::new(),
 	)
 	.expect("fold");
@@ -19,7 +17,4 @@ fn Fn() {
 	assert!(Connective::Validate::Fn(&Empty).is_ok());
 }
 
-use Compositional::Graph::{
-	Structure::Connective,
-	Vocabulary::Node,
-};
+use Compositional::Graph::{Structure::Connective, Vocabulary::Node};

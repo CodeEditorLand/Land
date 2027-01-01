@@ -33,8 +33,8 @@
 //!   through `Machine::Entry::Render_Module::Fn`; `Section::*` MUST construct
 //!   sections from the canonical `Model::Declare` rows (`Import_Decl`,
 //!   `Type_Decl`, `Type_Member`, `Patch`) so generators never hand-print a
-//!   declaration wrapper; raw text sections are only authored headers,
-//!   comments and separators.
+//!   declaration wrapper; raw text sections are only authored headers, comments
+//!   and separators.
 //!
 //! ## Limits
 //!

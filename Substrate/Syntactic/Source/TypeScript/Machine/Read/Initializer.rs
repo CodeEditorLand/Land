@@ -2,11 +2,10 @@
 
 /// Find one named initialiser in one statement.
 pub(in crate::TypeScript::Machine) fn Fn<'a, 'b>(
-	Stmt:&'b Statement<'a>,
+	Stmt: &'b Statement<'a>,
 
-	Name:&str,
+	Name: &str,
 ) -> Option<&'b Expression<'a>> {
-
 	if Name == "default" {
 		return match Stmt {
 			Statement::ExportDefaultDeclaration(Export) => {
@@ -45,7 +44,6 @@ pub(in crate::TypeScript::Machine) fn Fn<'a, 'b>(
 use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -71,7 +69,5 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};

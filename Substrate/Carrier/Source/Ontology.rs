@@ -65,120 +65,65 @@ pub mod Migration;
 pub mod SelfSolution;
 
 pub use SelfSolution::*;
-
 pub use Identity::{FamilyID, TypeID, TypeName};
-
 pub use Classification::{MetaType, TypeCategory, TypeFamily, TypeRole};
-
 pub use Capabilities::{Capability, CapabilityProfile};
-
 pub use Descriptor::{
-
 	FieldDescriptor,
-
 	Slot,
-
 	SlotDescriptor,
-
 	TypeDescriptor,
-
 	TypeDescriptorKind,
-
 	TypeDescriptorRow,
-
 	TypeField,
 };
-
 pub use Framework::{
-
 	FrameworkDescriptor,
-
 	FrameworkDescriptorKind,
-
 	FrameworkDescriptorRow,
-
 	FrameworkStatus,
-
 	Seed_Descriptors as Seed_Framework_Descriptors,
-
 	Validate_Register as Validate_Framework_Register,
 };
-
 pub use Relations::{
-
 	TypeEdge,
-
 	TypeLink,
-
 	TypeLinkRow,
-
 	TypeRelation,
-
 	TypeRelationRow,
 };
-
 pub use Instances::{TypeInstance, TypeInstanceID, TypeSchema, TypeSchemaRow};
-
 pub use Registry::{
-
 	TypeGraph,
-
 	TypeGraphKind,
-
 	TypeGraphRow,
-
 	TypeRegistry,
-
 	TypeRegistryKind,
-
 	TypeRegistryRow,
 };
-
 pub use Seed::{
-
 	Aliases_Of,
-
 	Builtin_Descriptors,
-
 	Builtin_Graph,
-
 	Builtin_Registry,
-
 	Profile_Of,
 };
-
 pub use KindSeed::{
-
 	Descriptor_Of,
-
 	Kind_Descriptors,
-
 	Kind_Markers,
-
 	KindMarkerRow,
-
 	Validate_Kind_Completeness,
 };
-
 pub use UniversalType::{UniversalTypeKind, UniversalTypeRow};
-
 pub use Migration::{
-
 	CompatibilityRequirement,
-
 	DeclarationKind,
-
 	FieldChange,
-
 	FieldTransitionRow,
-
 	MigrationClassification,
-
 	MigrationEntry,
-
 	MigrationEntryRow,
-
 	MigrationRegistry,
-
 	MigrationStatus,
 };

@@ -5,16 +5,15 @@
 /// capability (empty under `#[Rail::unless(...)]`), and `Routes()` combining
 /// them.
 pub fn Fn(
-	Rails:&[crate::Flow::Rail::Type],
+	Rails: &[crate::Flow::Rail::Type],
 
-	Rows:&[crate::Contract::Route::Type],
+	Rows: &[crate::Contract::Route::Type],
 
-	Capabilities:&[crate::Contract::Capability::Type],
+	Capabilities: &[crate::Contract::Capability::Type],
 ) -> Result<String, String> {
+	let mut Base: Vec<TokenStream> = Vec::new();
 
-	let mut Base:Vec<TokenStream> = Vec::new();
-
-	let mut Per_Cap:Vec<(String, String, String, Vec<TokenStream>)> =
+	let mut Per_Cap: Vec<(String, String, String, Vec<TokenStream>)> =
 		Vec::new();
 
 	for Each in Rows {
@@ -45,31 +44,26 @@ pub fn Fn(
 
 		S!(Guard(
 			Found.Compiled && !Found.Feature.is_empty(),
-
 			format!(
 				"route `{Command}` depends on capability `{Capability}`, \
 				 which is not compiled"
 			)
 		));
 
-		let Name:String = Capability
+		let Name: String = Capability
 			.chars()
 			.map(|Each| if Each.is_alphanumeric() { Each } else { '_' })
 			.collect();
 
 		match Per_Cap.iter_mut().find(|(Feature, ..)| *Feature == Found.Feature)
-
 		{
 			Some((_, _, _, Triples)) => Triples.push(Triple),
 
 			None => {
 				Per_Cap.push((
 					Found.Feature.clone(),
-
 					Found.ID.clone(),
-
 					Name,
-
 					vec![Triple],
 				))
 			},
@@ -85,13 +79,9 @@ pub fn Fn(
 
 			format!(
 				"{}|{}|{}|{}",
-
 				Each.Command,
-
 				Each.Handler,
-
 				Each.Capability,
-
 				Rails.iter().any(|One| One.ID == ID && One.State == "On")
 			)
 		})
@@ -100,13 +90,13 @@ pub fn Fn(
 
 	let Digest = Projective::File::Digest_Of::Fn(&List);
 
-	let mut Items:Vec<TokenStream> = Vec::new();
+	let mut Items: Vec<TokenStream> = Vec::new();
 
 	Items.push(quote! {
 		pub const ROUTES_BASE:&[(&str, &str, &str, &str)] = &[ #(#Base),* ];
 	});
 
-	let mut Names:Vec<Ident> = Vec::new();
+	let mut Names: Vec<Ident> = Vec::new();
 
 	for (_Feature, ID, Name, Triples) in &Per_Cap {
 		let Const = Ident::new(&format!("ROUTES_{Name}"), Span::call_site());
@@ -140,7 +130,6 @@ pub fn Fn(
 
 			#(#Items)*
 		},
-
 		&Header_Asset::Fn(Route_Header_Text::Const),
 	)
 }

@@ -2,15 +2,15 @@
 //!
 //! ## Contract
 //!
-//! - `State::BlankStateRow`: the depth one line leaves behind: `Block`, `Paren`,
-//!   `Brace`, `Import`, `InImport` and the `Stack` of brace depths at each open
-//!   parenthesis.
+//! - `State::BlankStateRow`: the depth one line leaves behind: `Block`,
+//!   `Paren`, `Brace`, `Import`, `InImport` and the `Stack` of brace depths at
+//!   each open parenthesis.
 //! - `Scan::BlankScan`: what one line did: `Paren` and `Brace` deltas, the last
 //!   code character `Last`, and whether it ends inside a `Block` comment or a
 //!   `String`.
-//! - `Step::Fn(State:&mut State::BlankStateRow, Scan:&Scan::BlankScan)`: apply one line's
-//!   deltas to the depth state, recording the brace depth at each open
-//!   parenthesis before the line's own brace delta.
+//! - `Step::Fn(State:&mut State::BlankStateRow, Scan:&Scan::BlankScan)`: apply
+//!   one line's deltas to the depth state, recording the brace depth at each
+//!   open parenthesis before the line's own brace delta.
 //! - `Insert::Fn(State:&State::BlankStateRow, Last:Option<char>, Next:&str,
 //!   OpenBraceMaxDepth:usize) -> bool`: whether a blank line follows a line
 //!   that ended with `Last` before `Next`.

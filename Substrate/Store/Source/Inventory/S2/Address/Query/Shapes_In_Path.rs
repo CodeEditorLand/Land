@@ -2,11 +2,10 @@
 
 /// The shapes inside the cell of `Parts` (`S2::Family::Cell::Cell_Of_Path`).
 pub fn Fn<'a>(
-	Shapes:&'a [S2::Family::Shape::Type],
+	Shapes: &'a [S2::Family::Shape::Type],
 
-	Parts:&[&str],
+	Parts: &[&str],
 ) -> Result<Vec<&'a S2::Family::Shape::Type>, String> {
-
 	Spatial::Query::Filter::In_Path::Fn(Shapes, Parts)
 }
 

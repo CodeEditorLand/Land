@@ -2,9 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Cue>, <Guard>, <State>, <Reason>) -> Struct` MUST build an
-//!   activation Container row from its four parts with its canonical identity
-//!   and origin.
+//! - `Fn(<Cue>, <Guard>, <State>, <Reason>) -> Struct` MUST build an activation
+//!   Container row from its four parts with its canonical identity and origin.
 //!
 //! ## Limits
 //!
@@ -12,23 +11,21 @@
 
 /// Build an activation row from its four parts.
 pub fn Fn(
-	Cue:super::super::Cue::Struct,
+	Cue: super::super::Cue::Struct,
 
-	Guard:super::super::Guard::Struct,
+	Guard: super::super::Guard::Struct,
 
-	State:super::super::State::ActivationStateEnum,
+	State: super::super::State::ActivationStateEnum,
 
-	Reason:super::super::Reason::ActivationReason,
+	Reason: super::super::Reason::ActivationReason,
 ) -> super::Struct {
-
 	let mut Row = super::ActivationKind::Row_Of(
 		String::new(),
-
 		super::Body { Cue, Guard, Reason, State },
 	);
 
 	Row.Origin = ::Carrier::OriginFields {
-		Generator:String::from("Operational::Activation"),
+		Generator: String::from("Operational::Activation"),
 		..Default::default()
 	};
 

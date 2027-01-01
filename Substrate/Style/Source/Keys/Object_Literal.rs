@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `KeysObject_Literal` holds one object-like literal's entries in source order.
+//! - `KeysObject_Literal` holds one object-like literal's entries in source
+//!   order.
 //!
 //! ## Limits
 //!
@@ -11,7 +12,6 @@
 
 /// One object-like literal: its entries in source order.
 pub struct KeysObject_Literal {
-
 	/// The literal's entries, in source order.
-	pub Entries:Vec<super::Entry::KeysEntryRow>,
+	pub Entries: Vec<super::Entry::KeysEntryRow>,
 }

@@ -16,13 +16,12 @@
 /// A terminal exit reported by `Supervisor::join_next` or `wait_all`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ChildExit<T> {
-
 	/// The supervisor-local id of the child that ended.
-	pub child:super::ChildID,
+	pub child: super::ChildID,
 
 	/// How the child ended.
-	pub outcome:super::ChildOutcome<T>,
+	pub outcome: super::ChildOutcome<T>,
 
 	/// Restarts spent on this child before this terminal exit.
-	pub restarts:u32,
+	pub restarts: u32,
 }

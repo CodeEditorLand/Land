@@ -10,8 +10,7 @@
 //! - One literal per variant.
 
 /// The outcome's lowercase name.
-pub fn Fn(Outcome:&super::ActivationOutcomeEnum) -> &'static str {
-
+pub fn Fn(Outcome: &super::ActivationOutcomeEnum) -> &'static str {
 	match Outcome {
 		super::ActivationOutcomeEnum::Completed => "completed",
 

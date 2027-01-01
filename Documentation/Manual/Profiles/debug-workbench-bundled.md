@@ -11,7 +11,7 @@
 
 ## When to use this build
 
-Use this when you want the bundled workbench layout with Tauri IPC and [Cocoon][Cocoon] 🦋.
+Use this when you want the bundled workbench layout with Tauri IPC and [`Cocoon`][Cocoon] 🦋.
 
 This profile selects the **Bundled** preset and resolves to the `Bundled/Workbench` shell with the **Bundled** icon (`bundled`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Static` [`Rest`][Rest] ⛱️ product.
 

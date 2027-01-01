@@ -11,10 +11,9 @@
 
 /// The delimiter row, rebuilt at each column's width.
 pub(in crate::Markdown::Table::Format) fn Fn(
-	Marker:&[crate::Markdown::Table::Align::TableAlign],
+	Marker: &[crate::Markdown::Table::Align::TableAlign],
 
-	Widths:&[usize],
+	Widths: &[usize],
 ) -> String {
-
 	crate::Markdown::Table::Rule::Fn(Marker, Widths)
 }

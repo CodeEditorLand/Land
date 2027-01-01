@@ -3,13 +3,13 @@
 //! ## Contract
 //!
 //! - `Fn(Source:&str, Options:&Options::ContractOptionsRow) ->
-//!   Result::ContractResultType<Option<String>>`: parse the source, run `Rewrite::Fn` to a
-//!   fixed point, and render the whole file with `prettyplease` when anything
-//!   moved; `Ok(None)` when nothing moved.
+//!   Result::ContractResultType<Option<String>>`: parse the source, run
+//!   `Rewrite::Fn` to a fixed point, and render the whole file with
+//!   `prettyplease` when anything moved; `Ok(None)` when nothing moved.
 //! - `MUST` return `Ok(None)` for a clean file so it is never rewritten
 //!   (mechanism: `AnyChanged`).
-//! - Refuses a parse failure as `Error::ContractErrorEnum::Parse` with an empty `Path`
-//!   (mechanism: `Result`).
+//! - Refuses a parse failure as `Error::ContractErrorEnum::Parse` with an empty
+//!   `Path` (mechanism: `Result`).
 //!
 //! ## Limits
 //!
@@ -21,16 +21,15 @@
 ///
 /// # Errors
 ///
-/// Returns `Error::ContractErrorEnum::Parse` with an empty `Path` when the source does not
-/// parse.
+/// Returns `Error::ContractErrorEnum::Parse` with an empty `Path` when the
+/// source does not parse.
 pub fn Fn(
-	Source:&str,
+	Source: &str,
 
-	Options:&Options::ContractOptionsRow,
+	Options: &Options::ContractOptionsRow,
 ) -> Result::ContractResultType<Option<String>> {
-
-	let mut AST:syn::File = syn::parse_str(Source).map_err(|Cause| {
-		Error::ContractErrorEnum::Parse { Path:String::new(), Source:Cause }
+	let mut AST: syn::File = syn::parse_str(Source).map_err(|Cause| {
+		Error::ContractErrorEnum::Parse { Path: String::new(), Source: Cause }
 	})?;
 
 	let mut AnyChanged = false;
@@ -51,5 +50,4 @@ pub fn Fn(
 }
 
 use crate::Contract::{Error, Options, Result};
-
 use super::Rewrite;

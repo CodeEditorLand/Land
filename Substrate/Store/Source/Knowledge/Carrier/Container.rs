@@ -3,23 +3,24 @@
 //! ## Contract
 //!
 //! - `Container` rows `{ ID, Kind, Body, Status, Authority, Rule, Origin,
-//!   Measure, Context, Channel, Link, Ability, View, Store, Layout, Wire, Shape,
-//!   Facets, Provenance, SourceDigest }` MUST record one persisted Container row:
-//!   the universal `Carrier::Container<Subject: Kind>` constructor with every
-//!   canonical typed slot, its closed `Carrier::NoticeStatus::Enum`, typed facet
-//!   rows, provenance and optional source digest.
+//!   Measure, Context, Channel, Link, Ability, View, Store, Layout, Wire,
+//!   Shape, Facets, Provenance, SourceDigest }` MUST record one persisted
+//!   Container row: the universal `Carrier::Container<Subject: Kind>`
+//!   constructor with every canonical typed slot, its closed
+//!   `Carrier::NoticeStatus::Enum`, typed facet rows, provenance and optional
+//!   source digest.
 //! - `ID`, `Kind` and `Provenance` MUST be non-empty; `SourceDigest` MUST be
 //!   empty or 64 hex characters; every carried facet row MUST name this
 //!   Container as its `Subject` when set and carry an id and a name.
-//! - Rows MUST be declared through `Family!` (`Projection: "containers"`); a row
-//!   not matching the declared fields MUST be refused at write.
+//! - Rows MUST be declared through `Family!` (`Projection: "containers"`); a
+//!   row not matching the declared fields MUST be refused at write.
 //!
 //! ## Limits
 //!
 //! - Declaration only; `Family!` derives the typed read/write surface.
 //! - One owner per concept: Carrier owns the Container slots and closed enums;
-//!   SurfaceDescriptor, Process and other subjects are projections of Container,
-//!   never parallel rows.
+//!   SurfaceDescriptor, Process and other subjects are projections of
+//!   Container, never parallel rows.
 
 Family! {
 
@@ -153,10 +154,9 @@ Family! {
 }
 
 /// Every Container row of one subject Kind label, in key order.
-pub fn For_Kind(Store:&std::path::Path, Kind:&str) -> Result<Vec<Type>, String> {
-
-	Ok(Read(Store)?
-		.into_iter()
-		.filter(|Each| Each.Kind == Kind)
-		.collect())
+pub fn For_Kind(
+	Store: &std::path::Path,
+	Kind: &str,
+) -> Result<Vec<Type>, String> {
+	Ok(Read(Store)?.into_iter().filter(|Each| Each.Kind == Kind).collect())
 }

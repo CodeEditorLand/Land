@@ -14,4 +14,4 @@
 //!   are owned by `Syntactic::TypeScript::Emit::Regex`.
 
 /// Escapes literal text so it matches itself as a Rust regular expression.
-pub fn Fn(Text:&str) -> String { regex::escape(Text) }
+pub fn Fn(Text: &str) -> String { regex::escape(Text) }

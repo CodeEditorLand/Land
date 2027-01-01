@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("refusals");
 
 	let Store = Fixture.Store();
@@ -18,7 +17,7 @@ fn Fn() {
 		.expect("default constraint row");
 
 	let No_Host = LibraryStore::Contract::Constraint::Type {
-		Host:String::new(),
+		Host: String::new(),
 		..Base.clone()
 	};
 
@@ -28,7 +27,7 @@ fn Fn() {
 	assert!(Error.contains("host"), "error names the host: {Error}");
 
 	let Both = LibraryStore::Contract::Constraint::Type {
-		Forbidden:vec![String::from("Window")],
+		Forbidden: vec![String::from("Window")],
 		..Base.clone()
 	};
 
@@ -37,7 +36,6 @@ fn Fn() {
 
 	assert!(
 		Error.contains("Window"),
-
 		"error names the conflicting id: {Error}"
 	);
 }

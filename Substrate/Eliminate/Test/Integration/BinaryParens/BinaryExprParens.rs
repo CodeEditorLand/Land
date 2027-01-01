@@ -2,10 +2,8 @@
 
 #[test]
 fn BinaryExprParens() {
-
 	crate::Support::TransformSupport::AssertEliminates::Fn(
 		"fn f() { let X = A + B; let _ = Y * X; }",
-
 		"fn f() { let _ = Y * (A + B); }",
 	);
 }

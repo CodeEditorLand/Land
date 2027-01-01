@@ -23,7 +23,6 @@
 use std::path::Path;
 
 /// Writes `Text` to `At` through a unique sibling temporary file and a rename.
-pub fn Fn(At:&Path, Text:&str) -> Result<(), String> {
-
+pub fn Fn(At: &Path, Text: &str) -> Result<(), String> {
 	super::WriteAtomicBytes::Fn(At, Text.as_bytes())
 }

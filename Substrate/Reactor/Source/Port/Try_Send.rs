@@ -12,9 +12,8 @@
 use tokio::sync::mpsc::error::TrySendError;
 
 impl<T> super::Port<T> {
-
 	/// Enqueue `value` if there is room, without waiting.
-	pub fn try_send(&self, value:T) -> Result<(), TrySendError<T>> {
+	pub fn try_send(&self, value: T) -> Result<(), TrySendError<T>> {
 		if self.closed.load(std::sync::atomic::Ordering::Acquire) {
 			return Err(TrySendError::Closed(value));
 		}

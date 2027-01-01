@@ -9,9 +9,9 @@
 //!   -> Result<bool, String>` removes one path and answers whether it existed.
 //! - `Outcome`: one applied effect: its canonical name, touched path, changed
 //!   answer, receipt identity and producer.
-//! - `Fn(<Effect>, <DryRun>, <Store>, <Stage>) -> Result<Outcome::ApplyOutcomeRow,
-//!   String>`: validates through `Effect::GenerationEffect::Validate`, then maps each
-//!   effect:
+//! - `Fn(<Effect>, <DryRun>, <Store>, <Stage>) ->
+//!   Result<Outcome::ApplyOutcomeRow, String>`: validates through
+//!   `Effect::GenerationEffect::Validate`, then maps each effect:
 //!   - `Write`: a dry run calls `Stage::Changed`; a real run calls
 //!     `Stage::Write`; the stage stamps provenance, never this module.
 //!   - `Delete`: a dry run checks existence without removing; a real run calls
@@ -50,15 +50,14 @@ pub mod Outcome;
 /// Returns an invalid-effect refusal, a stage refusal or a receipt-store
 /// refusal.
 pub fn Fn(
-	Effect:&GenerationEffect,
+	Effect: &GenerationEffect,
 
-	DryRun:bool,
+	DryRun: bool,
 
-	Store:Option<&Path>,
+	Store: Option<&Path>,
 
-	Stage:&dyn Stage::ApplyStageTrait,
+	Stage: &dyn Stage::ApplyStageTrait,
 ) -> Result<Outcome::ApplyOutcomeRow, String> {
-
 	Effect.Validate()?;
 
 	let Name = Effect.Text().to_string();
@@ -74,15 +73,15 @@ pub fn Fn(
 			};
 
 			Ok(Outcome::ApplyOutcomeRow {
-				Effect:Name,
+				Effect: Name,
 
-				Path:Some(Path.clone()),
+				Path: Some(Path.clone()),
 
 				Changed,
 
-				Receipt:None,
+				Receipt: None,
 
-				Producer:Some(Producer.clone()),
+				Producer: Some(Producer.clone()),
 			})
 		},
 
@@ -95,7 +94,6 @@ pub fn Fn(
 						Ok(Meta) => Meta.is_file(),
 
 						Err(Cause)
-
 							if Cause.kind() == std::io::ErrorKind::NotFound =>
 						{
 							false
@@ -111,15 +109,15 @@ pub fn Fn(
 			};
 
 			Ok(Outcome::ApplyOutcomeRow {
-				Effect:Name,
+				Effect: Name,
 
-				Path:Some(Path.clone()),
+				Path: Some(Path.clone()),
 
-				Changed:Existed,
+				Changed: Existed,
 
-				Receipt:None,
+				Receipt: None,
 
-				Producer:None,
+				Producer: None,
 			})
 		},
 
@@ -134,53 +132,50 @@ pub fn Fn(
 
 				crate::Workflow::Receipt::Write_With(
 					Store,
-
 					&[crate::Workflow::Receipt::Type {
-						Element:Produced_By.clone(),
+						Element: Produced_By.clone(),
 
-						Gate:String::from("Generation::Effect::Record"),
+						Gate: String::from("Generation::Effect::Record"),
 
-						ID:Receipt.clone(),
+						ID: Receipt.clone(),
 
-						Output:Projective::File::Digest_Of::Fn(Receipt),
+						Output: Projective::File::Digest_Of::Fn(Receipt),
 
-						Revision:String::from("working-tree"),
+						Revision: String::from("working-tree"),
 
-						Rule:String::from("generation:record"),
+						Rule: String::from("generation:record"),
 
-						Verdict:String::from("recorded"),
+						Verdict: String::from("recorded"),
 					}],
-
 					"generation:record",
-
 					"receipts",
 				)?;
 			}
 
 			Ok(Outcome::ApplyOutcomeRow {
-				Effect:Name,
+				Effect: Name,
 
-				Path:None,
+				Path: None,
 
-				Changed:false,
+				Changed: false,
 
-				Receipt:Some(Receipt.clone()),
+				Receipt: Some(Receipt.clone()),
 
-				Producer:Some(Produced_By.clone()),
+				Producer: Some(Produced_By.clone()),
 			})
 		},
 
 		GenerationEffect::Watch { Path } => {
 			Ok(Outcome::ApplyOutcomeRow {
-				Effect:Name,
+				Effect: Name,
 
-				Path:Some(Path.clone()),
+				Path: Some(Path.clone()),
 
-				Changed:false,
+				Changed: false,
 
-				Receipt:None,
+				Receipt: None,
 
-				Producer:None,
+				Producer: None,
 			})
 		},
 	}

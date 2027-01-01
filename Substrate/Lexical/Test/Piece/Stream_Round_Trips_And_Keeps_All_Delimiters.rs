@@ -2,8 +2,7 @@
 
 #[test]
 fn Fn() {
-
-	let Stream:TokenStream =
+	let Stream: TokenStream =
 		"foo(bar, 1) + [x] { y }".parse().expect("source lexes");
 
 	let Pieces = From_Stream(Stream.clone());
@@ -12,7 +11,7 @@ fn Fn() {
 
 	assert_eq!(To_Stream(&Pieces).to_string(), Stream.to_string());
 
-	let Delimiters:Vec<Delimiter> = Pieces
+	let Delimiters: Vec<Delimiter> = Pieces
 		.iter()
 		.filter_map(|Each| {
 			match Each {
@@ -25,7 +24,6 @@ fn Fn() {
 
 	assert_eq!(
 		Delimiters,
-
 		vec![Delimiter::Parenthesis, Delimiter::Bracket, Delimiter::Brace]
 	);
 
@@ -43,7 +41,6 @@ fn Fn() {
 }
 
 use proc_macro2::{Span, TokenStream, TokenTree};
-
 use Lexical::Lexeme::{
 	Piece::{
 		Convert::{

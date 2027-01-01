@@ -3,15 +3,14 @@
 /// Builds one source-file summary Container row from its typed parts with a
 /// content-addressed identity and the canonical `Syntactic::Summary` origin.
 pub fn Fn(
-	Language:&str,
+	Language: &str,
 
-	Items:Vec<Item>,
+	Items: Vec<Item>,
 
-	Imports:Vec<String>,
+	Imports: Vec<String>,
 
-	Bytes:usize,
+	Bytes: usize,
 ) -> super::SyntacticSummaryRow {
-
 	let Item_Text = Items
 		.iter()
 		.map(|Each| format!("{}:{}", Each.Body.Kind, Each.Body.Name))
@@ -22,20 +21,13 @@ pub fn Fn(
 
 	let Digest = Hosted::Digest::Bytes::Fn(Text.as_bytes());
 
-	let Body = super::Body {
-		Language:Language.to_string(),
-
-		Items,
-
-		Imports,
-
-		Bytes,
-	};
+	let Body =
+		super::Body { Language: Language.to_string(), Items, Imports, Bytes };
 
 	let mut Row = super::SummaryKind::Row_Of(format!("summary/{Digest}"), Body);
 
 	Row.Origin = ::Carrier::OriginFields {
-		Generator:String::from("Syntactic::Summary"),
+		Generator: String::from("Syntactic::Summary"),
 		..Default::default()
 	};
 

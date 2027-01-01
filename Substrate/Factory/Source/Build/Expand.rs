@@ -3,8 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(<Authored_Dir>, <Out_Directory>, <Roots>) ->
-//!   Result<Tree::Summary::TreeSummaryRow, String>`: expands one crate's authored
-//!   source directory into `$OUT_DIR/Factory` with no build-time provider.
+//!   Result<Tree::Summary::TreeSummaryRow, String>`: expands one crate's
+//!   authored source directory into `$OUT_DIR/Factory` with no build-time
+//!   provider.
 //!
 //! ## Limits
 //!
@@ -12,14 +13,18 @@
 
 /// Expand one crate's authored source directory into `$OUT_DIR/Factory`.
 pub fn Fn(
-	Authored_Dir:&str,
+	Authored_Dir: &str,
 
-	Out_Directory:&str,
+	Out_Directory: &str,
 
-	Roots:&[&str],
+	Roots: &[&str],
 ) -> Result<Tree::Summary::TreeSummaryRow, String> {
-
-	super::WithProvider::Fn(Authored_Dir, Out_Directory, Roots, &Empty::ProviderEmpty)
+	super::WithProvider::Fn(
+		Authored_Dir,
+		Out_Directory,
+		Roots,
+		&Empty::ProviderEmpty,
+	)
 }
 
 use crate::{

@@ -4,14 +4,13 @@
 /// removed in the watched table.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ListenerDelta {
+	pub Seq: u64,
 
-	pub Seq:u64,
+	pub Listener: String,
 
-	pub Listener:String,
+	pub Inserts: Vec<String>,
 
-	pub Inserts:Vec<String>,
-
-	pub Deletes:Vec<String>,
+	pub Deletes: Vec<String>,
 }
 
 use super::*;

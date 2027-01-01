@@ -1,9 +1,8 @@
 //! # LibraryStore::Build::Model::Receipts
 
 /// Render the Receipts projection for one owner.
-pub fn Fn(Element:&str, Revision:&str, Rows:&[Receipt::Type]) -> String {
-
-	let Table:Vec<Vec<String>> = Rows
+pub fn Fn(Element: &str, Revision: &str, Rows: &[Receipt::Type]) -> String {
+	let Table: Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
 			vec![
@@ -19,13 +18,9 @@ pub fn Fn(Element:&str, Revision:&str, Rows:&[Receipt::Type]) -> String {
 
 	Projective::Render::Render::Fn(
 		Element,
-
 		"Receipts",
-
 		Revision,
-
 		&["ID", "Rule", "Revision", "Output", "Gate", "Verdict"],
-
 		&Table,
 	)
 }

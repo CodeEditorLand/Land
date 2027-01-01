@@ -10,7 +10,6 @@
 //! - Delegates to `Pipe::Pipes::Fn` then `Markup::Blocks::Fn`.
 
 /// The text with every pipe table aligned and every markup table rendered.
-pub(super) fn Fn(Text:&str) -> String {
-
+pub(super) fn Fn(Text: &str) -> String {
 	super::Markup::Blocks::Fn(&super::Pipe::Pipes::Fn(Text))
 }

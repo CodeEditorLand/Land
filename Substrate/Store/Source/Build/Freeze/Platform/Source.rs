@@ -17,18 +17,16 @@
 /// One boolean-looking `platform.ts` export.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Export {
-
 	/// The exported identifier (`isWindows`, `isWebWorker`, ...).
-	pub Name:String,
+	pub Name: String,
 
 	/// The initializer expression, without the trailing `;`.
-	pub Expression:String,
+	pub Expression: String,
 }
 
 /// Scan `platform.ts` text for boolean-looking exports.
-pub fn Exports(Text:&str) -> Vec<Export> {
-
-	let mut Out:Vec<Export> = Vec::new();
+pub fn Exports(Text: &str) -> Vec<Export> {
+	let mut Out: Vec<Export> = Vec::new();
 
 	for Line in Text.lines() {
 		let Line = Line.trim();
@@ -59,9 +57,9 @@ pub fn Exports(Text:&str) -> Vec<Export> {
 		}
 
 		Out.push(Export {
-			Name:Name.to_string(),
+			Name: Name.to_string(),
 
-			Expression:Value.trim().trim_end_matches(';').trim().to_string(),
+			Expression: Value.trim().trim_end_matches(';').trim().to_string(),
 		});
 	}
 

@@ -193,7 +193,7 @@ phase.
 [`Cocoon`][Cocoon] 🦋, [`Mountain`][Mountain] ⛰️, [`Sky`][Sky] 🌌 and
 [`Wind`][Wind] 🍃 own this phase.
 
-6. **[Cocoon][Cocoon] 🦋 terminal reverse routes
+6. **[`Cocoon`][Cocoon] 🦋 terminal reverse routes
    (`Element/Cocoon/Source/Protocol/Reverse.ts`).**
     - **Action:** [`Cocoon`][Cocoon] 🦋 receives terminal notifications from
       [`Mountain`][Mountain] ⛰️.

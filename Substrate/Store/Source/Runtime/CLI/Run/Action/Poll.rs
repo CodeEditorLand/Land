@@ -9,8 +9,7 @@
 //!
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
-pub fn Fn(Arguments:&[String]) {
-
+pub fn Fn(Arguments: &[String]) {
 	if Arguments.len() < 2 {
 		super::super::super::Lifecycle::Usage::Fn();
 	}
@@ -19,16 +18,14 @@ pub fn Fn(Arguments:&[String]) {
 
 	// `From/Kind` or `From/Kind/Variant`; the strings are static because the
 	// need outlives the call.
-	let Parsed:Vec<(String, String, String)> = Arguments[2..]
+	let Parsed: Vec<(String, String, String)> = Arguments[2..]
 		.iter()
 		.map(|Each| {
-			let Parts:Vec<&str> = Each.split('/').collect();
+			let Parts: Vec<&str> = Each.split('/').collect();
 
 			(
 				Parts.first().copied().unwrap_or("").to_string(),
-
 				Parts.get(1).copied().unwrap_or("").to_string(),
-
 				Parts.get(2).copied().unwrap_or("").to_string(),
 			)
 		})
@@ -36,15 +33,15 @@ pub fn Fn(Arguments:&[String]) {
 
 	// `Need` borrows its strings, so the parsed arguments are used directly -
 	// no leaked allocation for a CLI that lives for milliseconds.
-	let Needs:Vec<crate::Runtime::Poll::Need::PollNeed<'_>> = Parsed
+	let Needs: Vec<crate::Runtime::Poll::Need::PollNeed<'_>> = Parsed
 		.iter()
 		.map(|(From, Kind, Variant)| {
 			crate::Runtime::Poll::Need::PollNeed {
-				From:From.as_str(),
+				From: From.as_str(),
 
-				Kind:Kind.as_str(),
+				Kind: Kind.as_str(),
 
-				Variant:Variant.as_str(),
+				Variant: Variant.as_str(),
 			}
 		})
 		.collect();
@@ -54,7 +51,6 @@ pub fn Fn(Arguments:&[String]) {
 			if Readiness.Ready {
 				println!(
 					"ready: {} artefact(s) published",
-
 					Readiness.Published
 				);
 			} else {

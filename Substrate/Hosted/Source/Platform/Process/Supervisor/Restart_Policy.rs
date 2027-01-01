@@ -26,38 +26,35 @@
 /// How a supervised child is restarted after a natural exit.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Restart_Policy {
-
 	/// Never restart.
 	Never,
 
 	/// Exponential backoff with a bounded crash-loop budget.
 	Backoff {
 		/// First delay.
-		Initial:Duration,
+		Initial: Duration,
 
 		/// Ceiling for any delay.
-		Maximum:Duration,
+		Maximum: Duration,
 
 		/// Maximum restarts scheduled while the budget is below it.
-		Maximum_Attempts:u32,
+		Maximum_Attempts: u32,
 
 		/// Quiet time after the last restart that resets the budget.
-		Quiet_Window:Duration,
+		Quiet_Window: Duration,
 
 		/// Reset the budget after a successful spawn as well.
-		Reset_On_Start:bool,
+		Reset_On_Start: bool,
 	},
 }
 
 impl Default for Restart_Policy {
-
 	fn default() -> Self { Self::Never }
 }
 
 /// Why a restart was refused.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Restart_Refusal {
-
 	/// The policy is `Never`.
 	Policy_Never,
 
@@ -71,27 +68,25 @@ pub enum Restart_Refusal {
 /// The pure result of one exit or reload-restart decision.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Restart_Decision {
-
 	/// Restart after `Delay`; `Attempt` is the 1-based restart budget count.
 	Restart_After {
 		/// Backoff delay to wait before the fresh spawn.
-		Delay:Duration,
+		Delay: Duration,
 
 		/// Restart budget count after this decision.
-		Attempt:u32,
+		Attempt: u32,
 	},
 
 	/// Do not restart.
 	Do_Not_Restart {
 		/// Why the restart was refused.
-		Reason:Restart_Refusal,
+		Reason: Restart_Refusal,
 	},
 }
 
 /// Answer to a restart worker's atomic request to respawn a named child.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Restart_Begin {
-
 	/// The caller now owns the respawn attempt; clear it with `End_Restart`.
 	Started,
 

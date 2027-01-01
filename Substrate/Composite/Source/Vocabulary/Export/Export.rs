@@ -3,39 +3,38 @@
 /// One Element-agnostic export declaration.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ExportExport {
-
 	/// Stable identity `Owner/Name`.
-	pub ID:String,
+	pub ID: String,
 
 	/// The owning Element or owner namespace.
-	pub Owner:String,
+	pub Owner: String,
 
 	/// The dialect name, e.g. `rest.assembly`.
-	pub Dialect:String,
+	pub Dialect: String,
 
 	/// The operation within the dialect, e.g. `capability`.
-	pub Operation:String,
+	pub Operation: String,
 
 	/// The contract schema or Composite address.
-	pub Schema:String,
+	pub Schema: String,
 
 	/// The schema version.
-	pub Version:String,
+	pub Version: String,
 
 	/// Accepted input kinds.
-	pub Inputs:Vec<String>,
+	pub Inputs: Vec<String>,
 
 	/// Emitted output kinds.
-	pub Outputs:Vec<String>,
+	pub Outputs: Vec<String>,
 
 	/// Capabilities required from other owners.
-	pub Requires:Vec<String>,
+	pub Requires: Vec<String>,
 
 	/// Capabilities provided to other owners.
-	pub Provides:Vec<String>,
+	pub Provides: Vec<String>,
 
 	/// The declaration site.
-	pub Source:String,
+	pub Source: String,
 }
 
 pub mod Check;

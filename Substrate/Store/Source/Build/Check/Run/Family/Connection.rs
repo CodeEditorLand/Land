@@ -12,9 +12,8 @@
 //! - Reads the `Connection` and `Reducer` rows.
 
 /// Connections name real reducers and stay acyclic.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	let Reducers = S!(crate::Flow::Reducer::Read(Store) |> Default);
 
@@ -22,7 +21,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// a reducer nothing declares fails only when someone reads it.
 	let Connections = S!(crate::Flow::Connection::Read(Store) |> Default);
 
-	let Known_Reducers:bbtree::unsync::BBTreeSet<String> =
+	let Known_Reducers: bbtree::unsync::BBTreeSet<String> =
 		match Reducers.is_empty() {
 			true => {
 				crate::Flow::Reducer::Defaults()
@@ -39,11 +38,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Known_Reducers.contains(End) {
 				Out.push(One(
 					"Every_Connection_Names_A_Reducer",
-
 					&Each.ID,
-
 					"Error",
-
 					&format!(
 						"connection names reducer `{End}` that does not exist"
 					),
@@ -54,10 +50,10 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// A cycle over the declared edges is a loop with no fixed point, even when
 	// the Reads/Writes graph the cascade orders is acyclic.
-	let mut Edges:bbtree::unsync::BBTreeMap<String, Vec<String>> =
+	let mut Edges: bbtree::unsync::BBTreeMap<String, Vec<String>> =
 		bbtree::unsync::BBTreeMap::new();
 
-	let mut Nodes:bbtree::unsync::BBTreeSet<String> =
+	let mut Nodes: bbtree::unsync::BBTreeSet<String> =
 		bbtree::unsync::BBTreeSet::new();
 
 	for Each in &Connections {
@@ -68,7 +64,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		Nodes.insert(Each.To.clone());
 	}
 
-	let mut Incoming:bbtree::unsync::BBTreeMap<String, usize> =
+	let mut Incoming: bbtree::unsync::BBTreeMap<String, usize> =
 		Nodes.iter().map(|Each| (Each.clone(), 0)).collect();
 
 	for To in Edges.values().flatten() {
@@ -81,7 +77,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
-	let mut Ready:Vec<String> = Incoming
+	let mut Ready: Vec<String> = Incoming
 		.iter()
 		.filter(|(_, Count)| **Count == 0)
 		.map(|(Name, _)| Name.clone())
@@ -114,7 +110,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	}
 
 	if Seen < Nodes.len() {
-		let Cyclic:Vec<String> = Incoming
+		let Cyclic: Vec<String> = Incoming
 			.iter()
 			.filter(|(_, Count)| **Count > 0)
 			.map(|(Name, _)| Name.clone())
@@ -122,14 +118,10 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 		Out.push(One(
 			"Connection_Acyclic",
-
 			"Connection",
-
 			"Error",
-
 			&format!(
 				"connection graph has a cycle among: {}",
-
 				Cyclic.join(", ")
 			),
 		));

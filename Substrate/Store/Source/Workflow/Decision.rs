@@ -61,54 +61,51 @@ Family! {
 
 /// The decisions the store records today.
 fn Defaults_Decl() -> Vec<Type> {
-
 	vec![
 		Type {
-			ID:String::from("Rest-Services-Wave"),
+			ID: String::from("Rest-Services-Wave"),
 
-			Subject:String::from("Substrate/Store::Service"),
+			Subject: String::from("Substrate/Store::Service"),
 
-			Kind:String::from("Waiver"),
+			Kind: String::from("Waiver"),
 
-			Why:String::from(
+			Why: String::from(
 				"the Service fact is derived by Rest; the store holds the \
 				 rows, not the scanner",
 			),
 
-			Gate:String::from("cargo test -p Rest --test Model"),
+			Gate: String::from("cargo test -p Rest --test Model"),
 		},
-
 		Type {
-			ID:String::from("Enclosing-Enums"),
+			ID: String::from("Enclosing-Enums"),
 
-			Subject:String::from("Substrate/Store::State"),
+			Subject: String::from("Substrate/Store::State"),
 
-			Kind:String::from("Mapping"),
+			Kind: String::from("Mapping"),
 
-			Why:String::from(
+			Why: String::from(
 				"State/Delta replay is the document edit flow, mapped from \
 				 textfiles.ts and textModel.ts",
 			),
 
-			Gate:String::from("cargo test -p Store --test State"),
+			Gate: String::from("cargo test -p Store --test State"),
 		},
-
 		Type {
-			ID:String::from("Route-OpenWalkthrough-Stub"),
+			ID: String::from("Route-OpenWalkthrough-Stub"),
 
-			Subject:String::from(
+			Subject: String::from(
 				"Substrate/Store::Route::workbench.action.openWalkthrough",
 			),
 
-			Kind:String::from("Stub"),
+			Kind: String::from("Stub"),
 
-			Why:String::from(
+			Why: String::from(
 				"Mountain's CommandOpenWalkthrough is a native no-op: the \
 				 walkthrough UI is a webview contribution not yet realised, \
 				 so the route stays Stub rather than claiming Routed",
 			),
 
-			Gate:String::from("cargo test -p Store --test Model"),
+			Gate: String::from("cargo test -p Store --test Model"),
 		},
 	]
 }

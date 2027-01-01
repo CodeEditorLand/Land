@@ -11,8 +11,7 @@
 //!   activation.
 
 /// Parse an activation from its single-line text form.
-pub fn Fn(Text:&str) -> Option<super::Struct> {
-
+pub fn Fn(Text: &str) -> Option<super::Struct> {
 	let mut Parts = Text.split(':');
 
 	let Cue_Name = Parts.next()?;
@@ -39,11 +38,8 @@ pub fn Fn(Text:&str) -> Option<super::Struct> {
 
 	let Out = super::New_With::Fn(
 		super::super::Cue::New::Fn(Cue_Name, Machine),
-
 		super::super::Guard::New::Fn(Guard_Name, Allow),
-
 		State,
-
 		Reason,
 	);
 

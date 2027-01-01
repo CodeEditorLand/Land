@@ -2,14 +2,13 @@
 
 /// Render the Route projection: command id, handler, owner, capability, state.
 pub fn Fn(
-	Element:&str,
+	Element: &str,
 
-	Revision:&str,
+	Revision: &str,
 
-	Rows:&[crate::Contract::Route::Type],
+	Rows: &[crate::Contract::Route::Type],
 ) -> String {
-
-	let Table:Vec<Vec<String>> = Rows
+	let Table: Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
 			vec![
@@ -24,13 +23,9 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
-
 		"Routes",
-
 		Revision,
-
 		&["Command", "Handler", "Owner", "Capability", "State"],
-
 		&Table,
 	)
 }

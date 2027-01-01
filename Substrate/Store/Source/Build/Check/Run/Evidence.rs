@@ -21,5 +21,4 @@ pub mod Corpus;
 pub mod Mining;
 
 pub use Corpus::*;
-
 pub use Mining::*;

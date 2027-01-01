@@ -12,9 +12,8 @@
 
 /// Every stored content-addressed record key.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
+	Configuration: &Hosted::FactScan::Configuration::FactScanConfigurationRow,
 ) -> Result<Vec<String>, String> {
-
 	let Path = super::Path::Fn(Configuration);
 
 	if !Path.is_file() {
@@ -29,7 +28,6 @@ pub fn Fn(
 
 	let Table = match Read
 		.open_table(Tabular::Storage::Table::Cache::FactScan::Const)
-
 	{
 		Ok(Table) => Table,
 
@@ -38,7 +36,7 @@ pub fn Fn(
 		Err(Why) => return Err(format!("cache open table: {Why}")),
 	};
 
-	let mut Keys:Vec<String> = Vec::new();
+	let mut Keys: Vec<String> = Vec::new();
 
 	for Each in Table.iter().map_err(|Why| format!("cache iterate: {Why}"))? {
 		let (Key, _) =

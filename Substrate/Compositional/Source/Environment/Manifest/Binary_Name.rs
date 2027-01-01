@@ -2,8 +2,7 @@
 
 /// The binary name a crate builds, read from its own `Cargo.toml`
 /// (`[[bin]] name`, falling back to `[package] name`).
-pub fn Fn(Manifest:&Path) -> Option<String> {
-
+pub fn Fn(Manifest: &Path) -> Option<String> {
 	let Text = std::fs::read_to_string(Manifest).ok()?;
 
 	let Value = toml::from_str::<toml::Value>(&Text).ok()?;
@@ -27,7 +26,6 @@ pub fn Fn(Manifest:&Path) -> Option<String> {
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use quote::quote;
 
 use crate::Build::Build::BuildBuild as Build;

@@ -1,33 +1,32 @@
 //! # LibraryStore::Foundation::Error::Row
 
 pub(super) fn Fn(
-	ID:&str,
+	ID: &str,
 
-	Boundary:&str,
+	Boundary: &str,
 
-	Kind:&str,
+	Kind: &str,
 
-	Code:&str,
+	Code: &str,
 
-	When:&str,
+	When: &str,
 
-	Recovery:&str,
+	Recovery: &str,
 ) -> Type {
-
 	Type {
-		Boundary:String::from(Boundary),
+		Boundary: String::from(Boundary),
 
-		Code:String::from(Code),
+		Code: String::from(Code),
 
-		Gate:String::from("cargo test -p Build"),
+		Gate: String::from("cargo test -p Build"),
 
-		ID:String::from(ID),
+		ID: String::from(ID),
 
-		Kind:String::from(Kind),
+		Kind: String::from(Kind),
 
-		Recovery:String::from(Recovery),
+		Recovery: String::from(Recovery),
 
-		When:String::from(When),
+		When: String::from(When),
 	}
 }
 

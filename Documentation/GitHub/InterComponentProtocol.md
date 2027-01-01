@@ -16,7 +16,7 @@ telemetry out. `.env.Land.Telemetry` exposes `Pipe` (default
 `http://127.0.0.1:4318`), `Emit`, `Capture`, `Trace` and `Record` (`0`); the
 tracked overlay sets `Emit=false`, `Capture=false` and an empty `Trace`.
 Provider and [`Cocoon`][Cocoon] 🦋 fallbacks are `Emit=true`, `Capture=true` and
-`Trace=all`; [Common][Common] 🧑🏻‍🏭's runtime loader falls back to `false`/`false`.
+`Trace=all`; [`Common`][Common] 🧑🏻‍🏭's runtime loader falls back to `false`/`false`.
 `Record` gates [Mountain][Mountain] ⛰️'s dev-log file sink.
 
 ---
@@ -91,10 +91,10 @@ required to switch tiers.
 | Value                     | Behaviour                                                                                                                   |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | [`Mountain`][Mountain] ⛰️ | All calls route to [Mountain][Mountain] (default)                                                                           |
-| `NodeDeferred`            | [Mountain][Mountain] ⛰️ first; on miss or `undefined` result, falls back to [Cocoon][Cocoon] 🦋 via `cocoon:request` bridge |
-| `Node`                    | All calls bypass [Mountain][Mountain] ⛰️ and route directly to [Cocoon][Cocoon] 🦋 via `cocoon:request`                     |
+| `NodeDeferred`            | [Mountain][Mountain] ⛰️ first; on miss or `undefined` result, falls back to [`Cocoon`][Cocoon] 🦋 via `cocoon:request` bridge |
+| `Node`                    | All calls bypass [Mountain][Mountain] ⛰️ and route directly to [`Cocoon`][Cocoon] 🦋 via `cocoon:request`                     |
 
-Both [Cocoon][Cocoon] 🦋 bridges are dispatched by [Mountain][Mountain] ⛰️'s
+Both [`Cocoon`][Cocoon] 🦋 bridges are dispatched by [Mountain][Mountain] ⛰️'s
 `MountainIPCInvoke` handler
 (`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch.rs`):
 
@@ -107,7 +107,7 @@ Both [Cocoon][Cocoon] 🦋 bridges are dispatched by [Mountain][Mountain] �
   waits up to 5 s for `cocoon-main` to connect, sends a request with a 30 s
   reply timeout and returns the reply.
 
-On the [Cocoon][Cocoon] 🦋 side the method name is resolved by
+On the [`Cocoon`][Cocoon] 🦋 side the method name is resolved by
 `Element/Cocoon/Source/Protocol/Reverse.ts`, which maps Sky/Mountain calls into
 the hosted ext-host `ExtHostContext` proxies (`webview.message`,
 `webview.dispose`, `webview.viewState`, `webview.resolveView`,
@@ -190,7 +190,7 @@ checks parity with the live tables. `env.openExternal` routes external schemes
 `_workbench.open`; `showTextDocument` normalizes `[uri, options]`/object
 payloads (0-based `position` to 1-based `viewColumn`), replies with the
 workbench `editorId` and the URI/view column/preserve focus, and
-[Cocoon][Cocoon] 🦋's `Relay` maps the URI reply to the ext-host
+[`Cocoon`][Cocoon] 🦋's `Relay` maps the URI reply to the ext-host
 `land-editor-<n>` id; message actions keep their order and return the numeric
 `handle`/index or `null` on dismissal; `debug.removeBreakpoints` matches by
 preserved id, then URI + line or column (or function/data identity); and
@@ -202,7 +202,7 @@ notebook cell status-bar `cacheId`s are released through
 `ExtHostNotebookKernels$executeCells`/`$cancelCells` execution bridge; workbench
 notebook cell edits are forwarded through
 `ExtHostNotebookDocuments$acceptModelChanged` and kind-1 `ModelChange`
-cell-output `valueBytes` is revived in the [Cocoon][Cocoon] 🦋 override;
+cell-output `valueBytes` is revived in the [`Cocoon`][Cocoon] 🦋 override;
 `ExtHostComments$provideCommentingRanges` ranges are cached per
 controller/document with notebook-cell handling; dialog options are mapped
 end-to-end for `open`/`save`/`input`/`message` (filters/`filterList` and
@@ -224,12 +224,12 @@ the pure `createSourceControl` decision tile;
 with no Mountain implementation); Linux `notify-send` runs for
 `nativeHost:showToast`; [Maintain][Maintain] 💪🏻 updater `.sig` minisign key ids,
 certificate-store thumbprints and API-key notarization are verified;
-[Cocoon][Cocoon] 🦋 Relay state is reset on port close; and the stub `vsda` is
+[`Cocoon`][Cocoon] 🦋 Relay state is reset on port close; and the stub `vsda` is
 omitted from the [`Rest`][Rest] ⛱️ runtime. Unmapped methods answer explicit
 `Cocoon:Reverse:UnmappedRequest/Notification:<method>` errors.
 
 Limits: kernel selection/execution stay workbench-owned in [`Sky`][Sky] 🌌; the
-[Cocoon][Cocoon] 🦋 override revives only kind-1 `ModelChange` and kinds 8/9
+[`Cocoon`][Cocoon] 🦋 override revives only kind-1 `ModelChange` and kinds 8/9
 output items; the notebook execution projection handles `updateExecution`
 outputs (`editType` 1/2) and execution state (`editType` 3) into stored cells,
 writes the merged state to the cell's `executionSummary`, emits kind 8/9/12 raw
@@ -251,7 +251,7 @@ extension). Webview custom protocols are navigation-policy state, Tauri 2.13
 exposes no screenshot/thumbnail API, and offline mode is provider state plus a
 content-script event. [`Air`][Air] 🪁 runs native-executable plugin entries only;
 JavaScript/TypeScript/WASM and other non-executable entries are manifest-only
-and their lifecycle hooks refuse explicitly. [Cocoon][Cocoon] 🦋's reverse
+and their lifecycle hooks refuse explicitly. [`Cocoon`][Cocoon] 🦋's reverse
 limits: `test.startContinuousRun` is capped by the 30 s `cocoon:request` timeout
 (the per-request token cancels the ext-host run), a token in a non-final
 argument position (e.g. `tree.handleDrop`) serializes as a plain cancellation
@@ -261,7 +261,7 @@ field needs a workspace seeded from `LAND_INIT_DATA_FILE`. Chat and
 language-model state is intentionally not forwarded to [`Sky`][Sky] 🌌: no
 `sky://chat/*` or `sky://languageModel/*` channel exists because [`Sky`][Sky] 🌌
 has no chat/LM UI bridge; the workbench reads its own services and the ext-host
-callbacks travel through [Cocoon][Cocoon] 🦋 reverse routes.
+callbacks travel through [`Cocoon`][Cocoon] 🦋 reverse routes.
 
 Individual subsystems have their own tier constants (e.g. `TierTerminal`,
 `TierStorage`, `TierSearch`) baked at compile time from `.env.Land`. A runtime
@@ -357,7 +357,7 @@ secret".
 | `file:exists`    | `[path: string]`                      | `boolean`    | Check existence                                                             |
 
 `file:open` / `file:close` are classified as high-frequency and short-circuit
-the [Echo][Echo] 📣 scheduler.
+the [`Echo`][Echo] 📣 scheduler.
 
 #### Terminal
 
@@ -368,8 +368,8 @@ the [Echo][Echo] 📣 scheduler.
 | `localPty:attachToProcess`         | `[id: number]`                         | `{ id, pid }` | Reconnect workbench to an existing live PTY after window reload                                                                                                  |
 | `localPty:detachFromProcess`       | `[id: number]`                         | `void`        | Detach the workbench from a PTY without killing the process                                                                                                      |
 | `localPty:reviveTerminalProcesses` | `[states: TerminalState[]]`            | `void`        | Re-spawn terminals from serialised state after reload; populates id-remap table                                                                                  |
-| `localPty:shellExecutionStart`     | `[{ id, commandLine, cwd }]`           | `void`        | Fired by [`Sky`][Sky] 🌌 on OSC 633 ;C (command output begins); forwards `$acceptTerminalShellExecutionStart` to [Cocoon][Cocoon] 🦋                               |
-| `localPty:shellExecutionEnd`       | `[{ id, commandLine, cwd, exitCode }]` | `void`        | Fired by [`Sky`][Sky] 🌌 on OSC 633 ;D (command finished); fans out `$acceptTerminalShellExecutionEnd` and `$acceptExecutedTerminalCommand` to [Cocoon][Cocoon] 🦋 |
+| `localPty:shellExecutionStart`     | `[{ id, commandLine, cwd }]`           | `void`        | Fired by [`Sky`][Sky] 🌌 on OSC 633 ;C (command output begins); forwards `$acceptTerminalShellExecutionStart` to [`Cocoon`][Cocoon] 🦋                               |
+| `localPty:shellExecutionEnd`       | `[{ id, commandLine, cwd, exitCode }]` | `void`        | Fired by [`Sky`][Sky] 🌌 on OSC 633 ;D (command finished); fans out `$acceptTerminalShellExecutionEnd` and `$acceptExecutedTerminalCommand` to [`Cocoon`][Cocoon] 🦋 |
 | `localPty:freePortKillProcess`     | `[port: number]`                       | `void`        | Find process owning a port (lsof) and SIGKILL it                                                                                                                 |
 | `localPty:getDefaultShell`         | `[]`                                   | `string`      | Return the user's default login shell path                                                                                                                       |
 | `localPty:getEnvironment`          | `[]`                                   | `object`      | Return the login-shell environment variables                                                                                                                     |
@@ -460,10 +460,10 @@ the [Echo][Echo] 📣 scheduler.
 | `keybinding:add` / `keybinding:remove` / `keybinding:lookup`                                                                                                                               | Keybinding registry                                                                                                                                                                                                                                                                                                                |
 | `lifecycle:getPhase` / `lifecycle:whenPhase`                                                                                                                                               | Workbench lifecycle phase queries                                                                                                                                                                                                                                                                                                  |
 | `model:open` / `model:get` / `model:updateContent` / `model:close` / `model:revert` / `model:setEncoding` / `model:setReadonly`                                                            | Text model management (revert, encoding and readonly routes)                                                                                                                                                                                                                                                                       |
-| `search:findFiles` / `search:findInFiles`                                                                                                                                                  | File search (routes to [Cocoon][Cocoon] 🦋 when `TierSearch=Node`)                                                                                                                                                                                                                                                                 |
+| `search:findFiles` / `search:findInFiles`                                                                                                                                                  | File search (routes to [`Cocoon`][Cocoon] 🦋 when `TierSearch=Node`)                                                                                                                                                                                                                                                                 |
 | `update:checkForUpdates` / `update:downloadUpdate` / `update:applyUpdate` / `update:quitAndInstall` / `update:_applySpecificUpdate` / `update:_getInitialState` / `update:isLatestVersion` | Update service backed by the GitHub release feed; apply/quit select the highest-version cached installer (refusing one not newer than the running build), `_applySpecificUpdate` stages and opens the chosen package, all three verify cache containment and an optional `.sha256` sidecar, and `quitAndInstall` requests app exit |
-| `auth:getSessions` / `auth:createSession` / `auth:removeSession`                                                                                                                           | Authentication (routes to [Cocoon][Cocoon] 🦋)                                                                                                                                                                                                                                                                                     |
-| `tasks:executeTask` / `tasks:getTasks`                                                                                                                                                     | Task execution (routes to [Cocoon][Cocoon] 🦋)                                                                                                                                                                                                                                                                                     |
+| `auth:getSessions` / `auth:createSession` / `auth:removeSession`                                                                                                                           | Authentication (routes to [`Cocoon`][Cocoon] 🦋)                                                                                                                                                                                                                                                                                     |
+| `tasks:executeTask` / `tasks:getTasks`                                                                                                                                                     | Task execution (routes to [`Cocoon`][Cocoon] 🦋)                                                                                                                                                                                                                                                                                     |
 | `scm:createSourceControl` / `scm:getSourceControls`                                                                                                                                        | Source control management                                                                                                                                                                                                                                                                                                          |
 | `debug:startDebugging` / `debug:getSessions` / `debug:addBreakpoints`                                                                                                                      | Debug session management                                                                                                                                                                                                                                                                                                           |
 
@@ -610,7 +610,7 @@ Used for [`Mountain`][Mountain] ⛰️ -> [`Cocoon`][Cocoon] 🦋 communicat
 > `Element/Sky/Source/Function/Generated/SkyChannels.ts` records each channel's
 > `EmittedFrom` sources, and the live dispatch routes only
 > `terminal.sendText|show|hide|dispose`, while terminal open/close reaches the
-> workbench through the [Cocoon][Cocoon] 🦋 reverse
+> workbench through the [`Cocoon`][Cocoon] 🦋 reverse
 > `$acceptTerminalOpened`/`$acceptTerminalClosed` callbacks. The webview
 > find-in-frame rows name their live
 > `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Editor/Webview.rs`
@@ -675,7 +675,7 @@ message CancelOperationRequest {
 message Empty {}
 ```
 
-[Common][Common] 🧑🏻‍🏭 types used across messages:
+[`Common`][Common] 🧑🏻‍🏭 types used across messages:
 
 ```protobuf
 message Position {
@@ -706,7 +706,7 @@ message Location { /* ... */ }
 | Service                                 | Element                | Port    | Transport |
 | --------------------------------------- | ---------------------- | ------- | --------- |
 | [Mountain][Mountain] ⛰️ [Vine][Vine] 🌿 | [`Mountain`][Mountain] | `50051` | TCP       |
-| [Cocoon][Cocoon] 🦋 [Vine][Vine] 🌿     | [`Cocoon`][Cocoon]     | `50052` | TCP       |
+| [`Cocoon`][Cocoon] 🦋 [Vine][Vine] 🌿     | [`Cocoon`][Cocoon]     | `50052` | TCP       |
 | [`Air`][Air] 🪁 [Vine][Vine] 🌿           | [`Air`][Air]           | `50053` | TCP       |
 
 [Vine][Vine] 🌿's default addresses are loopback (`[::1]:50051`, `[::1]:50052`,
@@ -774,15 +774,15 @@ dispatcher.
 
 ### Mountain-Cocoon Connection 🔌
 
-**Bootstrap order (critical):** [Cocoon][Cocoon] 🦋's gRPC server (port 50052)
-binds beside the ext-host socket listener before [Cocoon][Cocoon] 🦋 attempts to
+**Bootstrap order (critical):** [`Cocoon`][Cocoon] 🦋's gRPC server (port 50052)
+binds beside the ext-host socket listener before [`Cocoon`][Cocoon] 🦋 attempts to
 connect to [Mountain][Mountain] ⛰️'s gRPC server (port 50051).
 [Mountain][Mountain] ⛰️ allows a 30-second connection budget; reversing this
-order causes [Mountain][Mountain] ⛰️ to time out before [Cocoon][Cocoon] 🦋 is
+order causes [Mountain][Mountain] ⛰️ to time out before [`Cocoon`][Cocoon] 🦋 is
 ready to accept the handshake. [Mountain][Mountain] ⛰️ writes the workspace
 folders, extensions and configuration it already knows to `CocoonInitData.json`
 in its app-data directory and passes the path as `LAND_INIT_DATA_FILE`;
-[Cocoon][Cocoon] 🦋's `BuildInitData` uses that file instead of synthesizing
+[`Cocoon`][Cocoon] 🦋's `BuildInitData` uses that file instead of synthesizing
 empty `InitData` (a missing/unreadable file falls back to synthesis).
 
 ```mermaid
@@ -898,7 +898,7 @@ Protocol definitions live in these locations:
 | `Vine.proto`  | `Element/Vine/Proto/Vine.proto`                                                                                                                                                                                                                                 | Core [`Mountain`][Mountain] ⛰️<->[`Cocoon`][Cocoon] 🦋 and renderer `gRPC` services                                                                          |
 | `Grove.proto` | `Element/Grove/Proto/Grove.proto`                                                                                                                                                                                                                               | Grove-specific WASM hosting extensions                                                                                                                       |
 | Server impl   | `Element/Mountain/Configuration/Source/Vine/`                                                                                                                                                                                                                   | Rust `gRPC` server (`tonic`, consumes [Vine][Vine] 🌿 stubs; `RendererService` mounted in `Element/Mountain/Configuration/Source/Vine/Server/Initialize.rs`) |
-| Client impl   | `Element/Cocoon/Source/Protocol/Relay.ts`, `Element/Cocoon/Source/Protocol/Server.ts`, `Element/Wind/Source/Service/gRPCChannelClient.ts`                                                                                                                       | TypeScript `gRPC` clients ([Cocoon][Cocoon] 🦋<->[Mountain][Mountain] ⛰️ and renderer->[Mountain][Mountain])                                                 |
+| Client impl   | `Element/Cocoon/Source/Protocol/Relay.ts`, `Element/Cocoon/Source/Protocol/Server.ts`, `Element/Wind/Source/Service/gRPCChannelClient.ts`                                                                                                                       | TypeScript `gRPC` clients ([`Cocoon`][Cocoon] 🦋<->[Mountain][Mountain] ⛰️ and renderer->[Mountain][Mountain])                                                 |
 | Route record  | `Element/Mountain/Configuration/Source/Route.rs` (mirrored by `Element/Vine/Configuration/Source/Route.rs`, `Element/Wind/Source/Configuration/Route.ts` + `Element/Wind/Source/Configuration/RouteCatalog.ts`, `Element/Cocoon/Source/Configuration/Route.ts`) | Single Route/Variant record and R1-R43 catalog; presets, profiles and overlays preserved                                                                     |
 
 ### Code Generation ⚙️
@@ -920,7 +920,7 @@ tonic_prost_build::configure()
 
 The TypeScript side shares one hand-written generic proto3 codec and gRPC
 framing module, `Element/Wind/Source/Transport/Codec.ts` (imported by
-[Cocoon][Cocoon] 🦋's `Element/Cocoon/Source/Protocol/Relay.ts` and
+[`Cocoon`][Cocoon] 🦋's `Element/Cocoon/Source/Protocol/Relay.ts` and
 `Element/Cocoon/Source/Protocol/Server.ts` as
 `@codeeditorland/wind/Target/Transport/Codec.js` and by [Wind][Wind] 🍃's
 `Element/Wind/Source/Service/gRPCChannelClient.ts`); there is no generated

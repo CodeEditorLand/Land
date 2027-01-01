@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Punct = Leaf::Punct("=>");
 
 	assert_eq!(Punct.Kind, Kind::Punct);
@@ -27,26 +26,26 @@ fn Fn() {
 
 	assert!(
 		Leaf {
-			Joint:false,
+			Joint: false,
 
-			Kind:Kind::Punct,
+			Kind: Kind::Punct,
 
-			Span:Span::call_site(),
+			Span: Span::call_site(),
 
-			Text:String::from("_"),
+			Text: String::from("_"),
 		}
 		.Is_Ident()
 	);
 
 	assert!(
 		Leaf {
-			Joint:false,
+			Joint: false,
 
-			Kind:Kind::Literal,
+			Kind: Kind::Literal,
 
-			Span:Span::call_site(),
+			Span: Span::call_site(),
 
-			Text:String::from("1u8"),
+			Text: String::from("1u8"),
 		}
 		.Is_Literal()
 	);
@@ -55,7 +54,6 @@ fn Fn() {
 }
 
 use proc_macro2::{Span, TokenStream, TokenTree};
-
 use Lexical::Lexeme::{
 	Piece::{
 		Convert::{

@@ -31,16 +31,15 @@ mod Parse;
 /// A signature split into typed parameters, verbatim return type and kind.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Signature {
-
 	/// Parameters in declaration order.
-	pub params:Vec<Param>,
+	pub params: Vec<Param>,
 
 	/// Return type text verbatim, trimmed; empty when absent or malformed.
-	pub returns:String,
+	pub returns: String,
 
 	/// Coarse classification of `returns`.
-	pub return_kind:ReturnKind,
+	pub return_kind: ReturnKind,
 
 	/// Original signature text verbatim.
-	pub raw:String,
+	pub raw: String,
 }

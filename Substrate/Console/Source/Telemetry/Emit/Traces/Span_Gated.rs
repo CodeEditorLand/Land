@@ -5,28 +5,26 @@
 /// `Allowed::OTLP` check) passes `Gate = true` instead of flipping the
 /// process-wide switch.
 pub fn Fn(
-	Name:&str,
+	Name: &str,
 
-	Tier:&str,
+	Tier: &str,
 
-	Start:u64,
+	Start: u64,
 
-	End:u64,
+	End: u64,
 
-	Attributes:&[(&str, &str)],
+	Attributes: &[(&str, &str)],
 
-	Error:Option<&str>,
+	Error: Option<&str>,
 
-	Gate:bool,
+	Gate: bool,
 ) {
-
 	Pulse::Capture::Fn::Fn(
 		match Error {
 			None => Evidential::Record::Word::Enum::RecordWord::Pass,
 
 			Some(_) => Evidential::Record::Word::Enum::RecordWord::Fail,
 		},
-
 		&[Name, Tier],
 	);
 
@@ -34,7 +32,7 @@ pub fn Fn(
 		return;
 	}
 
-	let mut AttributeList:Vec<serde_json::Value> =
+	let mut AttributeList: Vec<serde_json::Value> =
 		R!(Mapped(Attributes, |(Key, Value)| {
 			serde_json::json!({
 				"key": Key,

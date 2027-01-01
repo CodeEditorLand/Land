@@ -15,9 +15,8 @@
 //!   the evicted value when it is still needed.
 
 impl<T> super::Ring<T> {
-
 	/// Prepend at the front, evicting and returning the back value when full.
-	pub fn push_front(&mut self, value:T) -> Option<T> {
+	pub fn push_front(&mut self, value: T) -> Option<T> {
 		if self.capacity == 0 {
 			self.dropped += 1;
 

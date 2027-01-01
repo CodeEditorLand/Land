@@ -9,11 +9,9 @@
 //! - Deterministic: the same record yields identical text.
 
 /// Render the Tauri configuration projection.
-pub fn Fn(Info:&Struct) -> String {
-
+pub fn Fn(Info: &Struct) -> String {
 	format!(
 		"{{\n\t\"version\": {}\n}}\n",
-
 		serde_json::to_string(&Info.Version)
 			.unwrap_or_else(|_| String::from("\"\""))
 	)

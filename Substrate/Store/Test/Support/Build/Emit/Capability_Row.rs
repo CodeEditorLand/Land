@@ -4,20 +4,19 @@
 //!
 //! - `Fn` provides the `Capability_Row` fixture.
 
-pub fn Fn(ID:&str, Compiled:bool, Feature:&str, Tree:&str) -> Capability {
-
+pub fn Fn(ID: &str, Compiled: bool, Feature: &str, Tree: &str) -> Capability {
 	Capability {
 		Compiled,
 
-		Feature:String::from(Feature),
+		Feature: String::from(Feature),
 
-		ID:String::from(ID),
+		ID: String::from(ID),
 
-		Provided_By:String::from("Store"),
+		Provided_By: String::from("Store"),
 
-		Tokens:vec![String::from("token")],
+		Tokens: vec![String::from("token")],
 
-		Tree:String::from(Tree),
+		Tree: String::from(Tree),
 	}
 }
 

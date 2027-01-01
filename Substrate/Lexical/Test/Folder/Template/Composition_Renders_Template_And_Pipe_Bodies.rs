@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Parsed = Parse(
 		r#"
 		shape Template(X) = quote { #X };
@@ -14,21 +13,26 @@ fn Fn() {
 
 	assert_eq!(Composition::Fn(&Shape[0].Body.Body), "template");
 
-	assert_eq!(Composition::Fn(&Shape[1].Body.Body), "X |> A |> B(\"k\", f(x))");
+	assert_eq!(
+		Composition::Fn(&Shape[1].Body.Body),
+		"X |> A |> B(\"k\", f(x))"
+	);
 }
 
 use proc_macro2::{Span, TokenStream};
-
 use Lexical::{
 	Declare::{
 		Block as Block_Module,
-		Block::{Body::BlockBodyEnumType as Body, Declaration::BlockDeclaration as Declaration},
+		Block::{
+			Body::BlockBodyEnumType as Body,
+			Declaration::BlockDeclaration as Declaration,
+		},
 		Folder::{
 			Argument,
 			Composition,
+			DeclareFolder as Folder,
 			Hole,
 			Strip_Paren,
-			DeclareFolder as Folder,
 			Substitute,
 		},
 		Index::DeclareIndex as Index,

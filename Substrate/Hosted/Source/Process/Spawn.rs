@@ -44,8 +44,7 @@
 //!   sets `Stdin::Inherit`, `Output::Inherit` or `Output::Null` explicitly.
 
 /// Returns the Windows creation flags applied for `HideConsole`.
-pub fn Creation_Flags(HideConsole:bool) -> u32 {
-
+pub fn Creation_Flags(HideConsole: bool) -> u32 {
 	#[cfg(windows)]
 	{
 		if HideConsole { super::Terminate::CREATE_NO_WINDOW } else { 0 }
@@ -61,9 +60,8 @@ pub fn Creation_Flags(HideConsole:bool) -> u32 {
 
 /// Builds the one `std::process::Command` shared by `Run` and `Spawn`.
 pub(crate) fn Build_Command(
-	Specification:&Specification,
+	Specification: &Specification,
 ) -> Result<std::process::Command, Error> {
-
 	#[cfg(target_os = "macos")]
 	let mut Command = match &Specification.Sandbox_Profile {
 		Some(Profile) => {
@@ -82,9 +80,9 @@ pub(crate) fn Build_Command(
 	let mut Command = {
 		if Specification.Sandbox_Profile.is_some() {
 			return Err(Error::Spawn {
-				Program:Specification.Program.display().to_string(),
+				Program: Specification.Program.display().to_string(),
 
-				Message:String::from(
+				Message: String::from(
 					"sandbox profile requires macOS sandbox-exec",
 				),
 			});
@@ -148,7 +146,6 @@ pub(crate) fn Build_Command(
 						if Parent_Death_Signal
 							&& libc::prctl(
 								libc::PR_SET_PDEATHSIG,
-
 								libc::SIGKILL,
 							) != 0
 						{
@@ -156,7 +153,10 @@ pub(crate) fn Build_Command(
 						}
 					}
 
-					#[cfg(not(any(target_os = "linux", target_os = "android")))]
+					#[cfg(not(any(
+						target_os = "linux",
+						target_os = "android"
+					)))]
 					{
 						let _ = Parent_Death_Signal;
 					}
@@ -170,8 +170,7 @@ pub(crate) fn Build_Command(
 
 						if libc::setrlimit(
 							libc::RLIMIT_AS,
-
-							&libc::rlimit { rlim_cur:Limit, rlim_max:Limit },
+							&libc::rlimit { rlim_cur: Limit, rlim_max: Limit },
 						) != 0
 						{
 							return Err(std::io::Error::last_os_error());
@@ -188,8 +187,7 @@ pub(crate) fn Build_Command(
 }
 
 /// Maps a stdin mode to `Stdio`.
-pub(crate) fn Stdio_From_Stdin(Mode:&Stdin) -> Stdio {
-
+pub(crate) fn Stdio_From_Stdin(Mode: &Stdin) -> Stdio {
 	match Mode {
 		Stdin::Null => Stdio::null(),
 
@@ -200,8 +198,7 @@ pub(crate) fn Stdio_From_Stdin(Mode:&Stdin) -> Stdio {
 }
 
 /// Maps an output mode to `Stdio`.
-pub(crate) fn Stdio_Of(Mode:&Output) -> Stdio {
-
+pub(crate) fn Stdio_Of(Mode: &Output) -> Stdio {
 	match Mode {
 		Output::Inherit => Stdio::inherit(),
 
@@ -213,22 +210,21 @@ pub(crate) fn Stdio_Of(Mode:&Output) -> Stdio {
 
 /// Synchronously spawns one live child under `Ownership`.
 pub fn Live(
-	Specification:&Specification,
+	Specification: &Specification,
 
-	Ownership:Policy,
+	Ownership: Policy,
 
-	Cancel:Option<&Cancellation>,
+	Cancel: Option<&Cancellation>,
 ) -> Result<Child, Error> {
-
 	let Started = Instant::now();
 
 	let mut Command = Build_Command(Specification)?;
 
 	let Process = Command.spawn().map_err(|Cause| {
 		Error::Spawn {
-			Program:Specification.Program.display().to_string(),
+			Program: Specification.Program.display().to_string(),
 
-			Message:Cause.to_string(),
+			Message: Cause.to_string(),
 		}
 	})?;
 
@@ -236,8 +232,7 @@ pub fn Live(
 }
 
 /// Spawns a detached child and immediately drops its handle.
-pub fn Detached(Specification:&Specification) -> Result<(), Error> {
-
+pub fn Detached(Specification: &Specification) -> Result<(), Error> {
 	let Child = Live(Specification, Policy::Detached, None)?;
 
 	drop(Child);
@@ -248,5 +243,4 @@ pub fn Detached(Specification:&Specification) -> Result<(), Error> {
 use std::{process::Stdio, time::Instant};
 
 use super::{Cancellation, Child, Error, Output, Specification, Stdin};
-
 use crate::Platform::Process::Policy;

@@ -11,7 +11,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut Each = Ring::New::Fn(4);
 
 	Ring::Push::Fn(&mut Each, Word::Done, &["build", "ok"]);
@@ -20,7 +19,6 @@ fn Fn() {
 
 	assert_eq!(
 		Ring::Matching::Fn(&Each, &Watch::New(Some(Word::Fail), None)).len(),
-
 		1
 	);
 
@@ -32,5 +30,4 @@ fn Fn() {
 }
 
 use Evidential::Record::Word::Enum::RecordWord as Word;
-
 use Pulse::{Capture::Ring, Record::Watch};

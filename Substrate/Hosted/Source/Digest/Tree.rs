@@ -37,28 +37,24 @@
 use std::path::Path;
 
 /// SHA-256 and byte length of one file.
-pub fn File(Path:&Path) -> Result<(String, u64), String> {
-
+pub fn File(Path: &Path) -> Result<(String, u64), String> {
 	crate::Scan::Tree::File(Path)
 }
 
 /// Digest one directory tree.
-pub fn Directory(Dir:&Path) -> Result<(String, u64), String> {
-
+pub fn Directory(Dir: &Path) -> Result<(String, u64), String> {
 	crate::Scan::Tree::Directory(Dir)
 }
 
 /// The canonical manifest bytes of one directory tree: the exact bytes
 /// `Directory` hashes.
-pub fn Manifest(Dir:&Path) -> Result<Vec<u8>, String> {
-
+pub fn Manifest(Dir: &Path) -> Result<Vec<u8>, String> {
 	crate::Scan::Tree::Manifest(Dir)
 }
 
 /// Parse canonical directory manifest bytes into sorted `(relative-path,
 /// file-sha256)` rows; strict inverse of `Manifest`.
-pub fn Parse_Manifest(Bytes:&[u8]) -> Result<Vec<(String, String)>, String> {
-
+pub fn Parse_Manifest(Bytes: &[u8]) -> Result<Vec<(String, String)>, String> {
 	if Bytes.is_empty() {
 		return Ok(Vec::new());
 	}
@@ -74,13 +70,13 @@ pub fn Parse_Manifest(Bytes:&[u8]) -> Result<Vec<(String, String)>, String> {
 		return Err(String::from("manifest: empty row"));
 	}
 
-	let Lines:Vec<&str> = Body.split('\n').collect();
+	let Lines: Vec<&str> = Body.split('\n').collect();
 
 	// Every row's separator, safe-path and canonical-digest validation is
 	// independent; validate rows concurrently on the shared Hosted Rayon pool
 	// (wasm sequential) and fold in row order below so the first error and the
 	// strict sorted check match a sequential pass.
-	let Check_Line = |Line:&str| -> Result<(String, String), String> {
+	let Check_Line = |Line: &str| -> Result<(String, String), String> {
 		let (Relative, SHA) = Line
 			.split_once('\0')
 			.ok_or_else(|| String::from("manifest: row has no separator"))?;
@@ -97,16 +93,16 @@ pub fn Parse_Manifest(Bytes:&[u8]) -> Result<Vec<(String, String)>, String> {
 	};
 
 	#[cfg(not(target_family = "wasm"))]
-	let Parsed:Vec<Result<(String, String), String>> =
+	let Parsed: Vec<Result<(String, String), String>> =
 		crate::Execution::Rayon::Map(&Lines, |Line| Check_Line(Line));
 
 	#[cfg(target_family = "wasm")]
-	let Parsed:Vec<Result<(String, String), String>> =
+	let Parsed: Vec<Result<(String, String), String>> =
 		Lines.iter().map(|Line| Check_Line(Line)).collect();
 
-	let mut Out:Vec<(String, String)> = Vec::new();
+	let mut Out: Vec<(String, String)> = Vec::new();
 
-	let mut Previous:Option<String> = None;
+	let mut Previous: Option<String> = None;
 
 	for Each in Parsed {
 		let (Relative, SHA) = Each?;
@@ -128,18 +124,12 @@ pub fn Parse_Manifest(Bytes:&[u8]) -> Result<Vec<(String, String)>, String> {
 }
 
 /// Whether a manifest row names one safe forward-slashed relative path.
-fn Safe_Relative(Relative:&str) -> bool {
-
+fn Safe_Relative(Relative: &str) -> bool {
 	if Relative.is_empty()
-
 		|| Relative.starts_with('/')
-
 		|| Relative.contains('\\')
-
 		|| Relative.contains(':')
-
 		|| Relative.contains('\0')
-
 	{
 		return false;
 	}
@@ -150,7 +140,6 @@ fn Safe_Relative(Relative:&str) -> bool {
 }
 
 /// Digest the files matched by one root-relative glob pattern.
-pub fn Glob(Root:&Path, Pattern:&str) -> Result<(String, u64), String> {
-
+pub fn Glob(Root: &Path, Pattern: &str) -> Result<(String, u64), String> {
 	crate::Scan::Tree::Glob(Root, Pattern)
 }

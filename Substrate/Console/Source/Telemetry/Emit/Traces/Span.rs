@@ -4,19 +4,18 @@
 /// (`land-editor-<Tier>`) and scope (`land.<Tier>`); the span hangs under the
 /// session root when one is open.
 pub fn Fn(
-	Name:&str,
+	Name: &str,
 
-	Tier:&str,
+	Tier: &str,
 
-	Start:u64,
+	Start: u64,
 
-	End:u64,
+	End: u64,
 
-	Attributes:&[(&str, &str)],
+	Attributes: &[(&str, &str)],
 
-	Error:Option<&str>,
+	Error: Option<&str>,
 ) {
-
 	Span_Gated(Name, Tier, Start, End, Attributes, Error, false);
 }
 

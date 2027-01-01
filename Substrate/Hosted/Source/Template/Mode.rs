@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `TemplateModeEnum`: `Raw` inserts the value unchanged; `Rust` escapes a Rust
-//!   string-literal body; `JSON` escapes a JSON string body.
+//! - `TemplateModeEnum`: `Raw` inserts the value unchanged; `Rust` escapes a
+//!   Rust string-literal body; `JSON` escapes a JSON string body.
 //!
 //! ## Limits
 //!
@@ -18,7 +18,6 @@
 /// Escaping context for substituted placeholder values.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TemplateModeEnum {
-
 	/// Insert the value unchanged.
 	Raw,
 

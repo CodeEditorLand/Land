@@ -5,13 +5,12 @@
 /// files concurrently on native targets through `Hosted::Execution::Rayon::Map`
 /// (wasm sequential) and folds hits in source order, so rows are identical to
 /// a sequential pass.
-pub fn Fn(Root:&std::path::Path) -> Result<Vec<Type>, String> {
-
+pub fn Fn(Root: &std::path::Path) -> Result<Vec<Type>, String> {
 	let Ok(Entries) = std::fs::read_dir(Root) else {
 		return Ok(Vec::new());
 	};
 
-	let mut Files:Vec<(String, std::path::PathBuf)> = Vec::new();
+	let mut Files: Vec<(String, std::path::PathBuf)> = Vec::new();
 
 	for Entry in Entries.flatten() {
 		let Name = S!(Entry.file_name() |> Lossy);
@@ -23,7 +22,7 @@ pub fn Fn(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	Files.sort_by(|A, B| A.0.cmp(&B.0));
 
-	let mut Row:bbtree::unsync::BBTreeMap<String, (Vec<String>, String)> =
+	let mut Row: bbtree::unsync::BBTreeMap<String, (Vec<String>, String)> =
 		bbtree::unsync::BBTreeMap::new();
 
 	for (Name, At) in Files {
@@ -33,7 +32,7 @@ pub fn Fn(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 
 		let mut Reader = std::io::BufReader::new(File);
 
-		let mut Pairs:Vec<(String, String)> = Vec::new();
+		let mut Pairs: Vec<(String, String)> = Vec::new();
 
 		let mut Line = String::new();
 
@@ -69,11 +68,9 @@ pub fn Fn(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 			let Key = Key.trim();
 
 			if Key.is_empty()
-
 				|| !Key
 					.chars()
 					.all(|Each| Each.is_alphanumeric() || Each == '_')
-
 			{
 				continue;
 			}
@@ -88,9 +85,8 @@ pub fn Fn(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 		}
 
 		for (Key, Value) in Pairs {
-			let Entry = Row
-				.entry(Key)
-				.or_insert_with(|| (Vec::new(), String::new()));
+			let Entry =
+				Row.entry(Key).or_insert_with(|| (Vec::new(), String::new()));
 
 			if !Entry.0.contains(&Name) {
 				Entry.0.push(Name.clone());
@@ -104,16 +100,16 @@ pub fn Fn(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	// One walk over the source for readers: the shared source list is the one
 	// definition of which files the reader scan visits.
-	let mut Readers:bbtree::unsync::BBTreeMap<String, String> =
+	let mut Readers: bbtree::unsync::BBTreeMap<String, String> =
 		bbtree::unsync::BBTreeMap::new();
 
-	let Source:Vec<std::path::PathBuf> = super::Sources::Fn(Root);
+	let Source: Vec<std::path::PathBuf> = super::Sources::Fn(Root);
 
 	// Every source file is read independently; native targets scan the files
 	// concurrently on the shared Hosted Rayon pool (wasm sequential) and fold
 	// the hits in Source order below, so the first reader of each key and the
 	// derived rows are identical to the sequential pass.
-	let Scan = |At:&std::path::PathBuf| -> Vec<(String, String)> {
+	let Scan = |At: &std::path::PathBuf| -> Vec<(String, String)> {
 		let Ok(File) = std::fs::File::open(At) else {
 			return Vec::new();
 		};
@@ -122,7 +118,7 @@ pub fn Fn(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 
 		let mut Reader = std::io::BufReader::new(File);
 
-		let mut Found:Vec<String> = Vec::new();
+		let mut Found: Vec<String> = Vec::new();
 
 		let mut Line = String::new();
 
@@ -152,11 +148,11 @@ pub fn Fn(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 	};
 
 	#[cfg(not(target_family = "wasm"))]
-	let Scanned:Vec<Vec<(String, String)>> =
+	let Scanned: Vec<Vec<(String, String)>> =
 		Hosted::Execution::Rayon::Map(&Source, |At| Scan(At));
 
 	#[cfg(target_family = "wasm")]
-	let Scanned:Vec<Vec<(String, String)>> =
+	let Scanned: Vec<Vec<(String, String)>> =
 		Source.iter().map(|At| Scan(At)).collect();
 
 	for Hits in Scanned {

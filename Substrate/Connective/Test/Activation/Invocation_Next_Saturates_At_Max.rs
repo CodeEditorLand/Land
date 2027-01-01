@@ -2,10 +2,8 @@
 
 #[test]
 fn Fn() {
-
 	let First = Invocation::New::Fn(Activation::New::Fn(
 		Cue::New::Fn("build.cell", Machine::ActivationMachine::Build),
-
 		Guard::New::Fn("allowed", true),
 	));
 

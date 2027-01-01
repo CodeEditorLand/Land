@@ -103,7 +103,9 @@ pub fn Render_TypeScript() -> String {
 
 	Out.push_str("import { BuildErrorMessageCatalog, CreateMessageCatalogRow, CreateMessageFieldDescriptor, CreateMessageLogProjection, CreateMessageTelemetryProjection, MessageLogTag, type MessageCatalogRow, type MessageFieldDescriptor, type MessageLogProjection } from \"./ErrorTaxonomy.js\";\n\n");
 
-	Out.push_str("import { RenderMessageTemplate } from \"./ErrorTaxonomy/Constants.js\";\n\n");
+	Out.push_str(
+		"import { RenderMessageTemplate } from \"./ErrorTaxonomy/Constants.js\";\n\n",
+	);
 
 	Out.push_str("import { DiagnosticDefaultTemplate, DiagnosticEvent, type DiagnosticEventCode, type DiagnosticSeverity } from \"./DiagnosticRegistry/Constants.js\";\n\n");
 
@@ -195,7 +197,9 @@ pub fn Render_TypeScript_Constants() -> String {
 
 	Out.push_str("/** Default severity values in authored registry order (same order as `DiagnosticEvent`). */\n");
 
-	Out.push_str("const DiagnosticEventSeverityValues: readonly DiagnosticSeverity[] = [\n");
+	Out.push_str(
+		"const DiagnosticEventSeverityValues: readonly DiagnosticSeverity[] = [\n",
+	);
 
 	for Entry in super::REGISTRY {
 		Out.push_str(&format!("\t{:?},\n", Entry.Severity.As_Str()));
@@ -205,7 +209,9 @@ pub fn Render_TypeScript_Constants() -> String {
 
 	Out.push_str("/** Default message template values in authored registry order (same order as `DiagnosticEvent`). */\n");
 
-	Out.push_str("const DiagnosticDefaultTemplateValues: readonly string[] = [\n");
+	Out.push_str(
+		"const DiagnosticDefaultTemplateValues: readonly string[] = [\n",
+	);
 
 	for Entry in super::REGISTRY {
 		let Template = super::MessageCatalog::Find(Entry.Text)

@@ -15,30 +15,28 @@
 /// One parsed tool version.
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub struct Version {
-
 	/// Major component.
-	pub Major:u32,
+	pub Major: u32,
 
 	/// Minor component, zero when absent.
-	pub Minor:u32,
+	pub Minor: u32,
 
 	/// Patch component, zero when absent.
-	pub Patch:u32,
+	pub Patch: u32,
 
 	/// Prerelease word after `-`, empty when absent.
-	pub Pre:String,
+	pub Pre: String,
 }
 
 impl Version {
-
 	/// Parse the first version-like token of one probe line.
-	pub fn Parse(Text:&str) -> Option<Version> {
-		let Start = Text.find(|Each:char| Each.is_ascii_digit())?;
+	pub fn Parse(Text: &str) -> Option<Version> {
+		let Start = Text.find(|Each: char| Each.is_ascii_digit())?;
 
 		let Rest = &Text[Start..];
 
 		let End = Rest
-			.find(|Each:char| !Each.is_ascii_digit() && Each != '.')
+			.find(|Each: char| !Each.is_ascii_digit() && Each != '.')
 			.unwrap_or(Rest.len());
 
 		let (Core, Tail) = Rest.split_at(End);
@@ -61,7 +59,7 @@ impl Version {
 
 		let Pre = match Tail.strip_prefix('-') {
 			Some(Rest) => {
-				Rest.split(|Each:char| {
+				Rest.split(|Each: char| {
 					Each.is_whitespace() || Each == '(' || Each == '+'
 				})
 				.next()
@@ -83,7 +81,6 @@ impl Version {
 			false => {
 				format!(
 					"{}.{}.{}-{}",
-
 					self.Major, self.Minor, self.Patch, self.Pre
 				)
 			},
@@ -92,8 +89,7 @@ impl Version {
 }
 
 impl fmt::Display for Version {
-
-	fn fmt(&self, Formatter:&mut fmt::Formatter<'_>) -> fmt::Result {
+	fn fmt(&self, Formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
 		Formatter.write_str(&self.Text())
 	}
 }

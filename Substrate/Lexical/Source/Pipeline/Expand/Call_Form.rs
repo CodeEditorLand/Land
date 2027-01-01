@@ -2,9 +2,8 @@
 
 /// Parse `Name(Arg, ...)` when the whole input is one call.
 pub(in crate::Pipeline::Expand) fn Fn(
-	Input:&[Piece],
+	Input: &[Piece],
 ) -> Option<(String, Span, Vec<Vec<Piece>>)> {
-
 	let mut Cursor = Cursor::DeclareCursor::New(Input);
 
 	let Name = Cursor.Peek_Ident()?.to_string();
@@ -43,6 +42,9 @@ use crate::{
 	Declare::Cursor,
 	Lexeme::Piece::{
 		LexemePiece as Piece,
-		Token::{Delimiter::TokenDelimiter as Delimiter, Kind::TokenKindEnum as Kind},
+		Token::{
+			Delimiter::TokenDelimiter as Delimiter,
+			Kind::TokenKindEnum as Kind,
+		},
 	},
 };

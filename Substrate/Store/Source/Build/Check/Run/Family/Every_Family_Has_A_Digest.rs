@@ -13,9 +13,8 @@
 //! - Empty families are skipped.
 
 /// Every non-empty family records its table digest.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	let Snapshot = crate::Foundation::Family::Snapshot::Fn(Store)?;
 
@@ -37,11 +36,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			Some(Stored) => {
 				Out.push(One(
 					"Every_Family_Has_A_Digest",
-
 					&Name,
-
 					"Error",
-
 					&format!(
 						"stored digest {Stored} differs from table digest \
 						 {Actual}"
@@ -52,11 +48,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			None => {
 				Out.push(One(
 					"Every_Family_Has_A_Digest",
-
 					&Name,
-
 					"Error",
-
 					"family has rows but records no Metadata/<Family>/digest",
 				))
 			},

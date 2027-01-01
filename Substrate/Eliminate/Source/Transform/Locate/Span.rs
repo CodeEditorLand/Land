@@ -22,8 +22,7 @@
 //!   checks the bytes with `Edit::Fn::Fn`.
 
 /// The byte range a span covers in the source, when it carries one.
-pub fn Fn(Each:Macro_Span, Source:&str) -> Option<(usize, usize)> {
-
+pub fn Fn(Each: Macro_Span, Source: &str) -> Option<(usize, usize)> {
 	let Start = Each.start();
 
 	let End = Each.end();

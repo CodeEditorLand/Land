@@ -9,8 +9,7 @@
 //!
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
-pub fn Fn(Arguments:&[String]) {
-
+pub fn Fn(Arguments: &[String]) {
 	if Arguments.len() < 2 {
 		super::super::super::Lifecycle::Usage::Fn();
 	}
@@ -19,7 +18,7 @@ pub fn Fn(Arguments:&[String]) {
 		Ok(Rows) => {
 			let Filter = Arguments.get(2).map(|Each| Each.as_str());
 
-			let Shown:Vec<&crate::Contract::Channel::Type> = Rows
+			let Shown: Vec<&crate::Contract::Channel::Type> = Rows
 				.iter()
 				.filter(|Each| {
 					match Filter {
@@ -33,7 +32,7 @@ pub fn Fn(Arguments:&[String]) {
 			println!("{} channel(s)", Shown.len());
 
 			for Each in Shown.iter().take(20) {
-				let Target:String = Each
+				let Target: String = Each
 					.Target
 					.chars()
 					.take(70)
@@ -42,7 +41,6 @@ pub fn Fn(Arguments:&[String]) {
 
 				println!(
 					"  {:<32} {:<24} {:<8} {:<44} {}",
-
 					Each.ID, Each.Service, Each.Side, Each.Module, Target
 				);
 			}

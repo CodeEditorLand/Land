@@ -1,8 +1,7 @@
 //! # Spatial::Test::Query::Support::Row
 
-pub fn Fn(ID:&str, Path:&str) -> Path_Item {
-
-	Path_Item { ID:ID.to_string(), Path:Path.to_string() }
+pub fn Fn(ID: &str, Path: &str) -> Path_Item {
+	Path_Item { ID: ID.to_string(), Path: Path.to_string() }
 }
 
 use Spatial::{

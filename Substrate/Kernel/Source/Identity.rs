@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `DigestOf::Fn(<Text>) -> <Digest::IdentityDigest>`: SHA-256 of UTF-8 `<Text>`, 64
-//!   lowercase hex chars.
+//! - `DigestOf::Fn(<Text>) -> <Digest::IdentityDigest>`: SHA-256 of UTF-8
+//!   `<Text>`, 64 lowercase hex chars.
 //! - `Hex::Fn(<Bytes>) -> <Text>`: one byte slice as lowercase hex.
 //! - `DigestParts::Fn(<Parts>) -> <Digest::IdentityDigest>`:
 //!   `Digest_Of(<Parts>.join("|"))`.

@@ -21,7 +21,6 @@
 use std::sync::atomic::Ordering;
 
 impl<T> super::BytePort<T> {
-
 	/// Return the item room currently available without waiting.
 	pub fn capacity(&self) -> usize { self.sender.capacity() }
 
@@ -35,7 +34,7 @@ impl<T> super::BytePort<T> {
 	pub fn max_bytes(&self) -> usize { self.max_bytes }
 
 	/// Return the byte cost this port charges for `value`.
-	pub fn cost_of(&self, value:&T) -> usize { (self.cost)(value) }
+	pub fn cost_of(&self, value: &T) -> usize { (self.cost)(value) }
 
 	/// Mark this port and its clones closed to further sends.
 	pub fn close(&self) { self.closed.store(true, Ordering::Release); }

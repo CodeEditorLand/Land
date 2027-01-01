@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `OptionsKind` is owned by `Contract::Options` (its `CarrierFailureBody` is the
-//!   Kind::Body); `OptionsRow` re-exports the canonical row alias.
+//! - `OptionsKind` is owned by `Contract::Options` (its `CarrierFailureBody` is
+//!   the Kind::Body); `OptionsRow` re-exports the canonical row alias.
 //! - `FailureKind` is the canonical Container subject for one inlining failure;
-//!   `Failure_From(&Contract::Error::ContractErrorEnum)` projects the closed error into its
-//!   canonical row; each row is countable as 1 C.
+//!   `Failure_From(&Contract::Error::ContractErrorEnum)` projects the closed
+//!   error into its canonical row; each row is countable as 1 C.
 //!
 //! ## Limits
 //!
@@ -42,7 +42,6 @@ pub mod FailureBody {
 pub fn Validate_Failure(
 	Body: &FailureBody::CarrierFailureBody,
 ) -> Result<(), String> {
-
 	if Body.Path.trim().is_empty() || Body.Stage.trim().is_empty() {
 		return Err(String::from("failure: path and stage must not be empty"));
 	}
@@ -52,11 +51,8 @@ pub fn Validate_Failure(
 
 ::Carrier::Define_Container_Kind!(
 	FailureKind,
-
 	"Failure",
-
 	FailureBody::CarrierFailureBody,
-
 	Validate_Failure
 );
 
@@ -67,7 +63,6 @@ pub type FailureRow = ::Carrier::Container<FailureKind>;
 pub fn Failure_From(
 	Failure: &crate::Contract::Error::ContractErrorEnum,
 ) -> FailureRow {
-
 	let (Path, Stage, Source) = match Failure {
 		crate::Contract::Error::ContractErrorEnum::Parse { Path, Source } => {
 			(Path.clone(), "Parse", format!("{Source}"))
@@ -84,7 +79,6 @@ pub fn Failure_From(
 
 	FailureKind::Row_Of(
 		format!("{Stage}:{Path}"),
-
 		FailureBody::CarrierFailureBody {
 			Path,
 			Stage: Stage.to_string(),

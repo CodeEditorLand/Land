@@ -6,12 +6,9 @@
 
 /// One valid dialect row.
 pub fn Fn() -> Dialect::Type {
-
 	let Record = Composite::Vocabulary::Dialect::Dialect::DialectDialect::New(
 		"rest.assembly",
-
 		"0.1",
-
 		&["capability", "material"],
 	);
 

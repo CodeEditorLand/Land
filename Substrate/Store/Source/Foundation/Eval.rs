@@ -20,8 +20,7 @@ pub mod Value;
 pub mod Kind;
 
 /// Evaluate one key to its value text.
-pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
-
+pub fn Fn(Store: &Path, Key: &str) -> Result<String, String> {
 	let (Family, ID) = match Key.split_once('/') {
 		Some((Left, Right)) => (Left, Right),
 

@@ -16,7 +16,6 @@
 
 /// One recursor's action on a fact.
 pub trait Recursor<Fact> {
-
 	/// What the recursor produces for the fact.
 	type Out;
 

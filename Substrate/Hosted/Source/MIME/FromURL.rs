@@ -14,8 +14,7 @@
 //!   the final segment. A dot in the host never leaks into the extension.
 
 /// Media type for the final path segment of a URL, or `None` when unknown.
-pub fn Fn(URL:&str) -> Option<&'static str> {
-
+pub fn Fn(URL: &str) -> Option<&'static str> {
 	let WithoutSuffix = URL.split(['?', '#']).next().unwrap_or(URL);
 
 	let Segment = WithoutSuffix.rsplit(['/', '\\']).next().unwrap_or("");

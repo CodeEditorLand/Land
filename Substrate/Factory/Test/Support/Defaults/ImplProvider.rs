@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Provider::ProviderProvider` for `Struct` with every method left at its default.
+//! - `Provider::ProviderProvider` for `Struct` with every method left at its
+//!   default.
 
 impl Provider::ProviderProvider for SupportDefaults {}
 

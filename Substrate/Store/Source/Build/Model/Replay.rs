@@ -2,14 +2,13 @@
 
 /// Render the Replay projection: the state digest and the inputs it came from.
 pub fn Fn(
-	Element:&str,
+	Element: &str,
 
-	Revision:&str,
+	Revision: &str,
 
-	State:&crate::Foundation::Replay::State::ReplayStateRow,
+	State: &crate::Foundation::Replay::State::ReplayStateRow,
 ) -> String {
-
-	let Rows:Vec<Vec<String>> = State
+	let Rows: Vec<Vec<String>> = State
 		.Inputs
 		.iter()
 		.map(|(Name, Digest)| vec![Name.clone(), Digest.clone()])
@@ -17,13 +16,9 @@ pub fn Fn(
 
 	let Table = Projective::Render::Render::Fn(
 		Element,
-
 		"Replay",
-
 		Revision,
-
 		&["Input", "Digest"],
-
 		&Rows,
 	);
 

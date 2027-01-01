@@ -2,8 +2,7 @@
 
 /// Whether the expression is itself a call whose value the outer method
 /// borrows, so the outer call is a chain over a temporary.
-pub(in super::super::super) fn Fn(E:&Expr) -> bool {
-
+pub(in super::super::super) fn Fn(E: &Expr) -> bool {
 	match E {
 		Expr::MethodCall(_) | Expr::Call(_) | Expr::Try(_) => true,
 

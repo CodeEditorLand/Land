@@ -12,53 +12,52 @@
 //!   carry no envelope version and stay subject to oldest-first budget eviction
 //!   only.
 
-fn Configuration(Directory:PathBuf) -> Configuration::FactScanConfigurationRow {
-
+fn Configuration(
+	Directory: PathBuf,
+) -> Configuration::FactScanConfigurationRow {
 	Configuration::FactScanConfigurationRow {
-		Enabled:true,
+		Enabled: true,
 
 		Directory,
 
-		Max_Bytes:0,
+		Max_Bytes: 0,
 
-		Batch_Records:Hosted::FactScan::Configuration::Default_Batch_Records,
+		Batch_Records: Hosted::FactScan::Configuration::Default_Batch_Records,
 
-		Batch_Bytes:Hosted::FactScan::Configuration::Default_Batch_Bytes,
+		Batch_Bytes: Hosted::FactScan::Configuration::Default_Batch_Bytes,
 
-		Version:String::from("store-factscan-test/2"),
+		Version: String::from("store-factscan-test/2"),
 
-		Threads:0,
+		Threads: 0,
 	}
 }
 
 fn Envelope(
-	Key:&str,
+	Key: &str,
 
-	Version:&str,
+	Version: &str,
 ) -> LibraryStore::Cache::FactScan::Record::Envelope {
-
 	LibraryStore::Cache::FactScan::Record::Envelope {
-		Schema:Hosted::FactScan::Schema.to_string(),
+		Schema: Hosted::FactScan::Schema.to_string(),
 
-		Key:Key.to_string(),
+		Key: Key.to_string(),
 
-		Version:Version.to_string(),
+		Version: Version.to_string(),
 
-		Relative:String::from("vs/a.ts"),
+		Relative: String::from("vs/a.ts"),
 
-		Content_SHA256:String::from("content-sha"),
+		Content_SHA256: String::from("content-sha"),
 
-		Kinds_SHA256:String::from("kinds-sha"),
+		Kinds_SHA256: String::from("kinds-sha"),
 
-		Enums_SHA256:String::from("enums-sha"),
+		Enums_SHA256: String::from("enums-sha"),
 
-		Payload:b"payload".to_vec(),
+		Payload: b"payload".to_vec(),
 	}
 }
 
 #[test]
 fn Fn() {
-
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "prune-stale");
 
 	let Cache = Root.join("cache");
@@ -95,9 +94,7 @@ fn Fn() {
 
 			for (Key, Record, Written) in [
 				("current", Current, 100u64),
-
 				("raw", Raw, 200u64),
-
 				("stale", Stale, 300u64),
 			] {
 				let Value = LibraryStore::Cache::FactScan::Record::Wrap(
@@ -131,7 +128,6 @@ fn Fn() {
 
 	assert_eq!(
 		Session.Keys().expect("keys"),
-
 		vec![String::from("current"), String::from("raw")]
 	);
 

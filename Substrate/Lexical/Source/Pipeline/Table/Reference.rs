@@ -1,15 +1,11 @@
 //! # Lexical::Pipeline::Table::Reference: Reference
 
 /// Render the lexicon reference table.
-pub fn Fn(Table:&super::PipelineTable) -> String {
-
+pub fn Fn(Table: &super::PipelineTable) -> String {
 	let mut Rows = Hosted::Markdown::Table::Table::TableTableRow::New(&[
 		"ID",
-
 		"Lexeme",
-
 		"Parameter",
-
 		"Composition",
 	])
 	.Align(&["---:", "---", "---", "---"]);
@@ -17,11 +13,8 @@ pub fn Fn(Table:&super::PipelineTable) -> String {
 	for Each in &Table.Body.Shape {
 		Rows = Rows.Row(&[
 			Each.ID.to_string(),
-
 			format!("`{}`", Each.Name),
-
 			format!("`{}`", Each.Parameter.join(", ")),
-
 			format!("`{}`", Each.Composition),
 		]);
 	}
@@ -42,13 +35,7 @@ pub fn Fn(Table:&super::PipelineTable) -> String {
 					true => Each.Name.clone(),
 
 					false => {
-						format!(
-							"{}({})",
-
-							Each.Name,
-
-							Each.Parameter.join(", ")
-						)
+						format!("{}({})", Each.Name, Each.Parameter.join(", "))
 					},
 				}
 			})
@@ -65,9 +52,7 @@ pub fn Fn(Table:&super::PipelineTable) -> String {
 	for Each in &Table.Body.Shape {
 		Output.Line(&format!(
 			"- `T!({}({}))`",
-
 			Each.Name,
-
 			Each.Parameter.join(", ")
 		));
 	}

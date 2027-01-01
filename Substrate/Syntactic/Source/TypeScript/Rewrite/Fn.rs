@@ -7,15 +7,14 @@
 /// Returns `Fault::Parse` with structured diagnostics, the pass's own fault,
 /// or `Fault::Refusal` when the collected edits cannot be applied.
 pub fn Fn<'a, R>(
-	Source:&'a str,
+	Source: &'a str,
 
-	FilePath:&str,
+	FilePath: &str,
 
-	Rewrite:R,
+	Rewrite: R,
 ) -> Result<String, Fault>
 where
 	R: for<'p> FnOnce(&Program<'p>, &mut Edits<'a>) -> Result<(), Fault>, {
-
 	let Allocator = Allocator::default();
 
 	let Parsed = Parse::File::Fn(&Allocator, Source, FilePath);
@@ -34,7 +33,6 @@ where
 }
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::ast::Program;
 
 use crate::TypeScript::{

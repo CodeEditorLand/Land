@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Authored>, <Out>, <Roots>, <Provider>) -> Result<Summary::TreeSummaryRow,
-//!   String>`: expands an authored tree with a build-time provider, mirroring
-//!   every file.
+//! - `Fn(<Authored>, <Out>, <Roots>, <Provider>) ->
+//!   Result<Summary::TreeSummaryRow, String>`: expands an authored tree with a
+//!   build-time provider, mirroring every file.
 //! - An unreadable directory/file, uncompilable local block or failed expansion
 //!   MUST be returned with the path.
 //!
@@ -14,18 +14,17 @@
 
 /// Expand an authored tree with a build-time provider.
 pub fn Fn(
-	Authored:&Path,
+	Authored: &Path,
 
-	Out:&Path,
+	Out: &Path,
 
-	Roots:&[&str],
+	Roots: &[&str],
 
-	Provider:&dyn Provider::ProviderProvider,
+	Provider: &dyn Provider::ProviderProvider,
 ) -> Result<super::Summary::TreeSummaryRow, String> {
-
 	let mut Summary = super::Summary::TreeSummaryRow::default();
 
-	let mut Files:Vec<PathBuf> = Vec::new();
+	let mut Files: Vec<PathBuf> = Vec::new();
 
 	super::Walk::Fn(Authored, Authored, &mut Files)?;
 
@@ -57,7 +56,7 @@ pub fn Fn(
 
 				let Crate_Root = super::Crate::Fn(File);
 
-				let Table:Vec<Table> =
+				let Table: Vec<Table> =
 					Local.get(&Crate_Root).cloned().unwrap_or_default();
 
 				let Expanded = crate::Expand::WithProvider::Fn(
@@ -66,19 +65,12 @@ pub fn Fn(
 
 				Summary.Manifest.Push(crate::Report::Record::New::Fn(
 					Evidential::Record::Word::Enum::RecordWord::Expanded,
-
 					"file",
-
 					0,
-
 					Text.as_ref(),
-
 					&Relative_Text,
-
 					"authored",
-
 					&crate::Report::DigestOf::Fn(&Source),
-
 					&crate::Report::DigestOf::Fn(&Expanded),
 				));
 

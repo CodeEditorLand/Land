@@ -6,8 +6,8 @@
 //!   whose `Ticks::Fn` is `End - Start`, `Live::Fn` is true for a forward span
 //!   and `Overlaps::Fn` is true for intersecting spans.
 //! - `Record::Entry::Struct` is the canonical `Evidential::Record::Row::Row`;
-//!   `Evidential::Record::Row::Line(&Row::New(<Word>, <Fields>))` MUST render
-//!   a tab-separated line.
+//!   `Evidential::Record::Row::Line(&Row::New(<Word>, <Fields>))` MUST render a
+//!   tab-separated line.
 //!
 //! ## Limits
 //!
@@ -15,7 +15,6 @@
 
 #[test]
 fn Fn() {
-
 	let One = Span::New::Fn("build", 10, 20);
 
 	assert_eq!(Span::Ticks::Fn(&One), 10);
@@ -27,12 +26,13 @@ fn Fn() {
 	assert!(!Span::Overlaps::Fn(&One, &Span::New::Fn("late", 30, 40)));
 
 	assert_eq!(
-		Evidential::Record::Row::Line(&Evidential::Record::Row::New(Word::Done, &["a"])),
-
+		Evidential::Record::Row::Line(&Evidential::Record::Row::New(
+			Word::Done,
+			&["a"]
+		)),
 		"done\ta"
 	);
 }
 
 use Evidential::Record::Word::Enum::RecordWord as Word;
-
 use Pulse::Span;

@@ -15,11 +15,10 @@
 
 /// Applies sorted byte edits, refusing overlap or an out-of-range span.
 pub fn Fn(
-	Source:&str,
+	Source: &str,
 
-	Edits:&[(usize, usize, String)],
+	Edits: &[(usize, usize, String)],
 ) -> Result<String, String> {
-
 	let mut Last = 0usize;
 
 	let mut Last_Empty = false;
@@ -28,13 +27,9 @@ pub fn Fn(
 		match *Start < Last
 			|| *End < *Start
 			|| *End > Source.len()
-
 			|| (*Start == *End && *Start == Last && Last_Empty)
-
 			|| !Source.is_char_boundary(*Start)
-
 			|| !Source.is_char_boundary(*End)
-
 		{
 			true => return Err("overlapping or out-of-range edit".to_string()),
 

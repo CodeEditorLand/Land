@@ -16,4 +16,4 @@
 //! Because: the flag and the fallback must be one literal, not two spellings.
 
 /// The glob pattern used when no explicit pattern is supplied.
-pub const Const:&str = "**/*.{rs,ts,tsx,js,jsx,mjs,cjs}";
+pub const Const: &str = "**/*.{rs,ts,tsx,js,jsx,mjs,cjs}";

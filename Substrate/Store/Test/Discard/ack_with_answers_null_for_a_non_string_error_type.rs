@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	#[derive(Debug)]
 	enum Other {
 		_Unused,

@@ -20,21 +20,19 @@
 
 /// Validates entries against the domain validator declared by `Schema`.
 pub fn Validate(
-	Schema:&Schema,
+	Schema: &Schema,
 
-	Entries:&BBTreeMap<String, Value>,
+	Entries: &BBTreeMap<String, Value>,
 ) -> Result<(), String> {
-
 	(Schema.Validate)(Entries)
 }
 
 /// Validates entries for writing: fixed fields first, then domain validation.
 pub fn Validate_Write(
-	Schema:&Schema,
+	Schema: &Schema,
 
-	Entries:&BBTreeMap<String, Value>,
+	Entries: &BBTreeMap<String, Value>,
 ) -> Result<(), String> {
-
 	for Field in Schema.Fields {
 		match Entries.get(Field.Name) {
 			Some(Value) => Check_Field(Field, Value)?,
@@ -42,7 +40,6 @@ pub fn Validate_Write(
 			None if Field.Required => {
 				return Err(format!(
 					"required entry '{}' is missing",
-
 					Field.Name
 				));
 			},
@@ -56,11 +53,10 @@ pub fn Validate_Write(
 
 /// Encodes entries as pretty JSON after write validation.
 pub fn Encode(
-	Schema:&Schema,
+	Schema: &Schema,
 
-	Entries:&BBTreeMap<String, Value>,
+	Entries: &BBTreeMap<String, Value>,
 ) -> Result<String, String> {
-
 	Validate_Write(Schema, Entries)?;
 
 	serde_json::to_string_pretty(Entries)
@@ -69,27 +65,25 @@ pub fn Encode(
 
 /// Decodes a JSON object of entries and validates them against `Schema`.
 pub fn Decode(
-	Schema:&Schema,
+	Schema: &Schema,
 
-	Text:&str,
+	Text: &str,
 ) -> Result<BBTreeMap<String, Value>, String> {
-
-	let Parsed:Value = serde_json::from_str(Text)
+	let Parsed: Value = serde_json::from_str(Text)
 		.map_err(|Cause| format!("parse persisted entries: {Cause}"))?;
 
 	let Value::Object(Object) = Parsed else {
 		return Err("persisted entries must be a JSON object".to_string());
 	};
 
-	let Entries:BBTreeMap<String, Value> = Object.into_iter().collect();
+	let Entries: BBTreeMap<String, Value> = Object.into_iter().collect();
 
 	Validate(Schema, &Entries)?;
 
 	Ok(Entries)
 }
 
-fn Check_Field(Field:&Field, Value:&Value) -> Result<(), String> {
-
+fn Check_Field(Field: &Field, Value: &Value) -> Result<(), String> {
 	let Matches = match Field.Kind {
 		Field_Kind::Any => true,
 
@@ -112,7 +106,6 @@ fn Check_Field(Field:&Field, Value:&Value) -> Result<(), String> {
 }
 
 use bbtree::unsync::BBTreeMap;
-
 use serde_json::Value;
 
 use super::Schema::{Field, Field_Kind, Schema};

@@ -15,12 +15,11 @@
 ///
 /// This is the only call site of the lookup: a name the inventory does not list
 /// is never asked for, and a field read below can only answer from this list.
-pub(super) fn Fn<Lookup:Fn(&str) -> Option<String>>(
-	Inventory:&Inventory::IdentityInventory,
+pub(super) fn Fn<Lookup: Fn(&str) -> Option<String>>(
+	Inventory: &Inventory::IdentityInventory,
 
-	Lookup:&Lookup,
+	Lookup: &Lookup,
 ) -> Vec<(String, Option<String>)> {
-
 	Inventory
 		.Environment
 		.iter()

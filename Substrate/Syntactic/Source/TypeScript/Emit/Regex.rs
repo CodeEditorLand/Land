@@ -16,4 +16,4 @@
 //!   intentionally not escaped.
 
 /// Escape a value for the body of a regular-expression literal.
-pub fn Fn(Value:&str) -> String { Hosted::Regex::Escape_JavaScript::Fn(Value) }
+pub fn Fn(Value: &str) -> String { Hosted::Regex::Escape_JavaScript::Fn(Value) }

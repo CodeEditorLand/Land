@@ -21,13 +21,13 @@
 )]
 #[serde(default)]
 pub struct ExtensionMenu {
-	pub Menu:String,
+	pub Menu: String,
 
-	pub Command:String,
+	pub Command: String,
 
-	pub When:String,
+	pub When: String,
 
-	pub Group:String,
+	pub Group: String,
 }
 
 /// One manifest keybinding entry.
@@ -36,13 +36,13 @@ pub struct ExtensionMenu {
 )]
 #[serde(default)]
 pub struct ExtensionKeybinding {
-	pub Command:String,
+	pub Command: String,
 
-	pub Key:String,
+	pub Key: String,
 
-	pub When:String,
+	pub When: String,
 
-	pub Platform:String,
+	pub Platform: String,
 }
 
 /// One manifest configuration default (`contributes.configurationDefaults`).
@@ -51,9 +51,9 @@ pub struct ExtensionKeybinding {
 )]
 #[serde(default)]
 pub struct ExtensionConfigurationDefault {
-	pub Key:String,
+	pub Key: String,
 
-	pub Value:serde_json::Value,
+	pub Value: serde_json::Value,
 }
 
 /// One manifest configuration property (`contributes.configuration`).
@@ -62,25 +62,25 @@ pub struct ExtensionConfigurationDefault {
 )]
 #[serde(default)]
 pub struct ExtensionConfiguration {
-	pub Key:String,
+	pub Key: String,
 
-	pub Type:String,
-
-	#[serde(skip_serializing_if = "Option::is_none")]
-	pub Default:Option<serde_json::Value>,
-
-	pub Description:String,
-
-	pub MarkdownDescription:String,
-
-	pub Scope:String,
-
-	pub Enum:Vec<serde_json::Value>,
+	pub Type: String,
 
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub Items:Option<serde_json::Value>,
+	pub Default: Option<serde_json::Value>,
 
-	pub Tags:Vec<String>,
+	pub Description: String,
+
+	pub MarkdownDescription: String,
+
+	pub Scope: String,
+
+	pub Enum: Vec<serde_json::Value>,
+
+	#[serde(skip_serializing_if = "Option::is_none")]
+	pub Items: Option<serde_json::Value>,
+
+	pub Tags: Vec<String>,
 }
 
 /// One manifest view (`contributes.views`).
@@ -89,13 +89,13 @@ pub struct ExtensionConfiguration {
 )]
 #[serde(default)]
 pub struct ExtensionView {
-	pub ID:String,
+	pub ID: String,
 
-	pub Container:String,
+	pub Container: String,
 
-	pub Name:String,
+	pub Name: String,
 
-	pub When:String,
+	pub When: String,
 }
 
 /// One manifest view container (`contributes.viewsContainers`).
@@ -104,11 +104,11 @@ pub struct ExtensionView {
 )]
 #[serde(default)]
 pub struct ExtensionViewContainer {
-	pub ID:String,
+	pub ID: String,
 
-	pub Location:String,
+	pub Location: String,
 
-	pub Title:String,
+	pub Title: String,
 }
 
 /// One manifest language declaration (`contributes.languages`).
@@ -117,24 +117,24 @@ pub struct ExtensionViewContainer {
 )]
 #[serde(default)]
 pub struct ExtensionLanguage {
-	pub ID:String,
+	pub ID: String,
 
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub Aliases:Option<Vec<String>>,
+	pub Aliases: Option<Vec<String>>,
 
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub Extensions:Option<Vec<String>>,
+	pub Extensions: Option<Vec<String>>,
 
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub Filenames:Option<Vec<String>>,
+	pub Filenames: Option<Vec<String>>,
 
 	#[serde(skip_serializing_if = "Option::is_none")]
-	pub FilenamePatterns:Option<Vec<String>>,
+	pub FilenamePatterns: Option<Vec<String>>,
 
 	/// Upstream `contributes.languages[].mimetypes` in manifest order; `None`
 	/// for a pre-mimetypes contribution fact.
 	#[serde(default, skip_serializing_if = "Option::is_none")]
-	pub Mimetypes:Option<Vec<String>>,
+	pub Mimetypes: Option<Vec<String>>,
 }
 
 /// One manifest grammar declaration (`contributes.grammars`).
@@ -143,11 +143,11 @@ pub struct ExtensionLanguage {
 )]
 #[serde(default)]
 pub struct ExtensionGrammar {
-	pub Language:String,
+	pub Language: String,
 
-	pub ScopeName:String,
+	pub ScopeName: String,
 
-	pub Path:String,
+	pub Path: String,
 }
 
 /// One manifest theme declaration (`contributes.themes`).
@@ -156,15 +156,15 @@ pub struct ExtensionGrammar {
 )]
 #[serde(default)]
 pub struct ExtensionTheme {
-	pub ID:String,
+	pub ID: String,
 
-	pub Kind:String,
+	pub Kind: String,
 
-	pub Label:String,
+	pub Label: String,
 
-	pub UITheme:String,
+	pub UITheme: String,
 
-	pub Path:String,
+	pub Path: String,
 }
 
 /// One manifest section count (`Sections`).
@@ -173,9 +173,9 @@ pub struct ExtensionTheme {
 )]
 #[serde(default)]
 pub struct ExtensionSection {
-	pub Name:String,
+	pub Name: String,
 
-	pub Count:u32,
+	pub Count: u32,
 }
 
 /// One typed contributes section entry (`SectionEntries`): the classified
@@ -187,15 +187,15 @@ pub struct ExtensionSection {
 )]
 #[serde(default)]
 pub struct ExtensionSectionEntry {
-	pub Section:String,
+	pub Section: String,
 
-	pub Group:String,
+	pub Group: String,
 
-	pub Index:u32,
+	pub Index: u32,
 
-	pub ID:String,
+	pub ID: String,
 
-	pub Value:serde_json::Value,
+	pub Value: serde_json::Value,
 }
 
 Family! {

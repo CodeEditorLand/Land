@@ -26,25 +26,21 @@ pub mod Text;
 /// Typed body of one guard Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Body {
-
 	/// The guard name.
-	pub Name:String,
+	pub Name: String,
 
 	/// Whether the guard allows the activation.
-	pub Allow:bool,
+	pub Allow: bool,
 }
 
 /// Validates one guard row body: named without key delimiters.
-pub fn Validate_Guard(Body:&Body) -> Result<(), String> {
-
+pub fn Validate_Guard(Body: &Body) -> Result<(), String> {
 	if Body.Name.is_empty() {
 		return Err(String::from("activation guard has no name"));
 	}
 
 	if Body.Name.contains(':')
-
 		|| !Evidential::Field::Single_Line::Fn(&Body.Name)
-
 	{
 		return Err(String::from(
 			"activation guard name contains a colon, tab, newline or \

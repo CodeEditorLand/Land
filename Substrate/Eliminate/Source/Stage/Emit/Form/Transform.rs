@@ -2,15 +2,14 @@
 
 /// Transform by extension, then stamp provenance.
 pub(super) fn Fn(
-	At:&Path,
+	At: &Path,
 
-	Text:&str,
+	Text: &str,
 
-	Validate:Option<TypeScript::Validator::TypeScriptValidator>,
+	Validate: Option<TypeScript::Validator::TypeScriptValidator>,
 
-	Producer:&str,
+	Producer: &str,
 ) -> Result::ContractResultType<String> {
-
 	let Options = Options::New::Fn();
 
 	let FilePath = At.to_string_lossy();
@@ -39,7 +38,7 @@ pub(super) fn Fn(
 		},
 	};
 
-	let Formed:Cow<'_, str> = match Done {
+	let Formed: Cow<'_, str> = match Done {
 		Some(Formed) => Cow::Owned(Formed),
 
 		None => Cow::Borrowed(Text),
@@ -48,16 +47,14 @@ pub(super) fn Fn(
 	if At.extension().and_then(|Each| Each.to_str()) == Some("ts") {
 		Syntactic::TypeScript::Validate::Gate::Fn(
 			"Eliminate::Stage::Emit",
-
 			&Formed,
-
 			At,
 		)
 		.map_err(|Why| {
 			crate::Contract::Error::ContractErrorEnum::Script {
-				Path:At.display().to_string(),
+				Path: At.display().to_string(),
 
-				Source:Why,
+				Source: Why,
 			}
 		})?;
 	}

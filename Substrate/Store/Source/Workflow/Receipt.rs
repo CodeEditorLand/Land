@@ -74,15 +74,14 @@ Family! {
 /// Record derivation runs (upsert by key: the journal grows, it is not
 /// replaced) and name the derivation and projection that produced them.
 pub fn Write_With(
-	Store:&Path,
+	Store: &Path,
 
-	Receipts:&[Type],
+	Receipts: &[Type],
 
-	Derivation:&str,
+	Derivation: &str,
 
-	Projection:&str,
+	Projection: &str,
 ) -> Result<usize, String> {
-
 	let Count = Write(Store, Receipts)?;
 
 	let Metadata = serde_json::json!({
@@ -94,9 +93,7 @@ pub fn Write_With(
 
 	crate::Foundation::Family::Write_Metadata::Fn(
 		Store,
-
 		&Table::Metadata_For::Fn(Projection),
-
 		&Metadata,
 	)?;
 

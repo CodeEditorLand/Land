@@ -13,7 +13,7 @@
 //!   `Maintain.Codegen.Protocol`.
 
 /// One typed RPC protocol row.
-pub const Const:TableDefinition<'static, &'static str, &'static [u8]> =
+pub const Const: TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("DerivedProtocol");
 
 use redb::TableDefinition;

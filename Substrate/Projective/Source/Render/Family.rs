@@ -9,40 +9,33 @@
 //!
 //! - Reads the family descriptor only; no store access.
 
-/// Render one family's rows as a table using the canonical Ontology TypeDescriptor projection.
+/// Render one family's rows as a table using the canonical Ontology
+/// TypeDescriptor projection.
 pub fn Fn(
-	Element:&str,
+	Element: &str,
 
-	Revision:&str,
+	Revision: &str,
 
-	Family:&Descriptor,
+	Family: &Descriptor,
 
-	Rows:&[serde_json::Value],
+	Rows: &[serde_json::Value],
 ) -> String {
-
 	let Names = Family.Field();
 
-	let Headers:Vec<&str> = Names.iter().map(|Each| Each.as_str()).collect();
+	let Headers: Vec<&str> = Names.iter().map(|Each| Each.as_str()).collect();
 
-	let Table:Vec<Vec<super::Cell::Struct>> = Rows
+	let Table: Vec<Vec<super::Cell::Struct>> = Rows
 		.iter()
 		.map(|Row| {
-			Headers
-				.iter()
-				.map(|Field| super::Cell_Of::Fn(Row, Field))
-				.collect()
+			Headers.iter().map(|Field| super::Cell_Of::Fn(Row, Field)).collect()
 		})
 		.collect();
 
 	super::Render_Cells::Fn(
 		Element,
-
 		&Family.Title(),
-
 		Revision,
-
 		&Headers,
-
 		&Table,
 	)
 }

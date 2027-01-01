@@ -10,9 +10,8 @@
 //! - Forward only; `None` when `Other < Self`.
 
 impl KernelPosition {
-
 	/// The distance from this position to `Other`, when `Other >= Self`.
-	pub fn Distance(self, Other:Self) -> Option<usize> {
+	pub fn Distance(self, Other: Self) -> Option<usize> {
 		Other.0.checked_sub(self.0)
 	}
 }

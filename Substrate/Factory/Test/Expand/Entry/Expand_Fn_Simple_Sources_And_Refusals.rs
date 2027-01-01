@@ -8,13 +8,10 @@
 
 #[test]
 fn Fn() {
-
 	// Plain Rust with no lexeme call passes through unchanged in meaning.
 	let Plain = Factory::Expand::Entry::Fn(
 		"pub fn Add(A:i32, B:i32) -> i32 { A + B }",
-
 		&[],
-
 		"probe.rs",
 	)
 	.expect("plain source expands");
@@ -30,9 +27,7 @@ fn Fn() {
 	// A global lexeme call expands.
 	let Out = Factory::Expand::Entry::Fn(
 		r#"fn f(P:&serde_json::Value) { let _ = T!(Or(P, "x")); }"#,
-
 		&[],
-
 		"probe.rs",
 	)
 	.expect("global lexeme expands");
@@ -44,9 +39,7 @@ fn Fn() {
 	// A qualified lexeme path expands too.
 	let Qualified = Factory::Expand::Entry::Fn(
 		"fn f() -> i32 { Lexeme::T!(Or(Some(1), 0)) }",
-
 		&[],
-
 		"probe.rs",
 	)
 	.expect("qualified lexeme expands");
@@ -76,9 +69,7 @@ L! {
 
 	let Local_Out = Factory::Expand::Entry::Fn(
 		"fn f() { let _ = V!(Twice(2)); }",
-
 		&Local,
-
 		"probe.rs",
 	)
 	.expect("local lexeme expands");
@@ -89,9 +80,7 @@ L! {
 
 	let Why = Factory::Expand::Entry::Fn(
 		"fn f() { let _ = V!(Missing(1)); }",
-
 		&Local,
-
 		"probe.rs",
 	)
 	.expect_err("unknown shape must refuse");
@@ -106,9 +95,7 @@ L! {
 	// shape name.
 	let Why = Factory::Expand::Entry::Fn(
 		"fn f() { let _ = T!(Nope(1)); }",
-
 		&[],
-
 		"probe.rs",
 	)
 	.expect_err("unknown global shape must refuse");

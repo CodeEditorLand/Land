@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Struct` is the canonical `Evidential::Record::Row` Container row: the
-//!   closed word and ordered fields; construction, validation and rendering
-//!   are owned by `Evidential::Record::Row` and `Evidential::Record`.
+//!   closed word and ordered fields; construction, validation and rendering are
+//!   owned by `Evidential::Record::Row` and `Evidential::Record`.
 //!
 //! ## Limits
 //!

@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("consistent");
 
 	let Store = Fixture.Store();
@@ -26,7 +25,6 @@ fn Fn() {
 			.find(|Each| Each.Name() == "Step")
 			.expect("the step family is registered")
 			.Check(),
-
 		"Step_Consistent"
 	);
 }

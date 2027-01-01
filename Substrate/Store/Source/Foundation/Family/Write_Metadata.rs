@@ -4,13 +4,12 @@
 /// when one exists, otherwise in its own committed transaction. The row is
 /// skipped when the stored bytes already equal the encoded bytes.
 pub fn Fn(
-	Store:&Path,
+	Store: &Path,
 
-	Key:&str,
+	Key: &str,
 
-	Value:&serde_json::Value,
+	Value: &serde_json::Value,
 ) -> Result<(), String> {
-
 	let Bytes = S!(Try(crate::Foundation::Metadata::Encode(Key, Value)))?;
 
 	if Active.with(|Cell| Cell.borrow().is_some()) {

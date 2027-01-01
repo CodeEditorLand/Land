@@ -5,29 +5,28 @@
 //! - `Fn` provides the `Sub_Row` fixture.
 
 pub fn Fn(
-	ID:&str,
+	ID: &str,
 
-	From:&str,
+	From: &str,
 
-	To:&str,
+	To: &str,
 
-	State:&str,
+	State: &str,
 ) -> Host::Dispersion::Substitution::Type {
-
 	let mut Each = Host::Dispersion::Substitution::Type {
-		Contract:String::from("Host/Contract"),
+		Contract: String::from("Host/Contract"),
 
-		Digest:String::new(),
+		Digest: String::new(),
 
-		From:String::from(From),
+		From: String::from(From),
 
-		ID:String::from(ID),
+		ID: String::from(ID),
 
-		State:String::from(State),
+		State: String::from(State),
 
-		To:String::from(To),
+		To: String::from(To),
 
-		Verification:String::from("cargo test -p Store --test HostOverride"),
+		Verification: String::from("cargo test -p Store --test HostOverride"),
 	};
 
 	Each.Digest = Host::Dispersion::Substitution::Digest_For::Fn(&Each);

@@ -43,50 +43,47 @@ use super::{
 /// Entries, DOM associations, sequence and counters protected by one mutex.
 #[derive(Debug)]
 struct State<Value> {
-
 	/// Owned objects in ascending key order.
-	Entries:BBTreeMap<Key, Entry<Value>>,
+	Entries: BBTreeMap<Key, Entry<Value>>,
 
 	/// DOM handle to owning key.
-	Dom:BBTreeMap<String, Key>,
+	Dom: BBTreeMap<String, Key>,
 
 	/// Last issued registration instance sequence.
-	Next_Sequence:u64,
+	Next_Sequence: u64,
 
 	/// Lifetime counters.
-	Counters:Counters,
+	Counters: Counters,
 }
 
 /// One ordered, thread-safe per-object ownership ledger.
 #[derive(Debug)]
 pub struct Registry<Value = ()> {
-
 	/// Ledger state under one lock.
-	State:Mutex<State<Value>>,
+	State: Mutex<State<Value>>,
 }
 
 impl<Value> Registry<Value> {
-
 	/// Creates an empty ledger.
 	pub const fn New() -> Self {
 		Self {
-			State:Mutex::new(State {
-				Entries:BBTreeMap::new(),
+			State: Mutex::new(State {
+				Entries: BBTreeMap::new(),
 
-				Dom:BBTreeMap::new(),
+				Dom: BBTreeMap::new(),
 
-				Next_Sequence:0,
+				Next_Sequence: 0,
 
-				Counters:Counters {
-					Registrations:0,
+				Counters: Counters {
+					Registrations: 0,
 
-					Updates:0,
+					Updates: 0,
 
-					Disposals:0,
+					Disposals: 0,
 
-					Duplicates_Refused:0,
+					Duplicates_Refused: 0,
 
-					Orphans_Detected:0,
+					Orphans_Detected: 0,
 				},
 			}),
 		}
@@ -98,7 +95,7 @@ impl<Value> Registry<Value> {
 	}
 
 	/// Validates the key, returning the typed refusal on failure.
-	fn Valid_Key(Family:&str, ID:&str) -> Result<Key, Rejection> {
+	fn Valid_Key(Family: &str, ID: &str) -> Result<Key, Rejection> {
 		let Key = Key::New(Family, ID);
 
 		if Key.Is_Valid() {
@@ -106,11 +103,11 @@ impl<Value> Registry<Value> {
 		}
 
 		Err(Rejection::Invalid_Key {
-			Family:Family.to_string(),
+			Family: Family.to_string(),
 
-			ID:ID.to_string(),
+			ID: ID.to_string(),
 
-			Reason:if !Family_Is_Valid(Family) {
+			Reason: if !Family_Is_Valid(Family) {
 				"family must be a non-empty lowercase kebab slug"
 			} else if !ID_Is_Valid(ID) {
 				"id must be non-empty printable text without path separators"
@@ -121,12 +118,12 @@ impl<Value> Registry<Value> {
 	}
 
 	/// Validates the owner, returning the typed refusal on failure.
-	fn Valid_Owner(Owner:&Owner) -> Result<(), Rejection> {
+	fn Valid_Owner(Owner: &Owner) -> Result<(), Rejection> {
 		if Owner.Is_Valid() {
 			return Ok(());
 		}
 
-		Err(Rejection::Invalid_Owner { Owner:Owner.As_Str().to_string() })
+		Err(Rejection::Invalid_Owner { Owner: Owner.As_Str().to_string() })
 	}
 
 	/// Registers a new object exclusively.
@@ -138,13 +135,13 @@ impl<Value> Registry<Value> {
 	pub fn Register(
 		&self,
 
-		Family:&str,
+		Family: &str,
 
-		ID:&str,
+		ID: &str,
 
-		Owner:Owner,
+		Owner: Owner,
 
-		Value:Value,
+		Value: Value,
 	) -> Result<Receipt, Rejection> {
 		let Key = Self::Valid_Key(Family, ID)?;
 
@@ -158,13 +155,13 @@ impl<Value> Registry<Value> {
 			State.Counters.Duplicates_Refused += 1;
 
 			return Err(Rejection::Duplicate {
-				Family:Family.to_string(),
+				Family: Family.to_string(),
 
-				ID:ID.to_string(),
+				ID: ID.to_string(),
 
-				Existing_Owner:Existing.Owner.As_Str().to_string(),
+				Existing_Owner: Existing.Owner.As_Str().to_string(),
 
-				Attempting_Owner:Owner.As_Str().to_string(),
+				Attempting_Owner: Owner.As_Str().to_string(),
 			});
 		}
 
@@ -174,15 +171,14 @@ impl<Value> Registry<Value> {
 
 		State.Entries.insert(
 			Key.clone(),
-
 			Entry {
-				Key:Key.clone(),
+				Key: Key.clone(),
 
-				Owner:Owner.clone(),
+				Owner: Owner.clone(),
 
 				Value,
 
-				Dom_Handle:None,
+				Dom_Handle: None,
 
 				Sequence,
 			},
@@ -190,7 +186,7 @@ impl<Value> Registry<Value> {
 
 		State.Counters.Registrations += 1;
 
-		Ok(Receipt { Key, Owner, Sequence, Created:true })
+		Ok(Receipt { Key, Owner, Sequence, Created: true })
 	}
 
 	/// Registers the object or replaces the value of the same owner.
@@ -203,13 +199,13 @@ impl<Value> Registry<Value> {
 	pub fn Upsert(
 		&self,
 
-		Family:&str,
+		Family: &str,
 
-		ID:&str,
+		ID: &str,
 
-		Owner:Owner,
+		Owner: Owner,
 
-		Value:Value,
+		Value: Value,
 	) -> Result<Receipt, Rejection> {
 		let Key = Self::Valid_Key(Family, ID)?;
 
@@ -226,13 +222,13 @@ impl<Value> Registry<Value> {
 				State.Counters.Duplicates_Refused += 1;
 
 				return Err(Rejection::Duplicate {
-					Family:Family.to_string(),
+					Family: Family.to_string(),
 
-					ID:ID.to_string(),
+					ID: ID.to_string(),
 
 					Existing_Owner,
 
-					Attempting_Owner:Owner.As_Str().to_string(),
+					Attempting_Owner: Owner.As_Str().to_string(),
 				});
 			}
 
@@ -242,7 +238,7 @@ impl<Value> Registry<Value> {
 
 			State.Counters.Updates += 1;
 
-			return Ok(Receipt { Key, Owner, Sequence, Created:false });
+			return Ok(Receipt { Key, Owner, Sequence, Created: false });
 		}
 
 		State.Next_Sequence = State.Next_Sequence.wrapping_add(1);
@@ -251,15 +247,14 @@ impl<Value> Registry<Value> {
 
 		State.Entries.insert(
 			Key.clone(),
-
 			Entry {
-				Key:Key.clone(),
+				Key: Key.clone(),
 
-				Owner:Owner.clone(),
+				Owner: Owner.clone(),
 
 				Value,
 
-				Dom_Handle:None,
+				Dom_Handle: None,
 
 				Sequence,
 			},
@@ -267,7 +262,7 @@ impl<Value> Registry<Value> {
 
 		State.Counters.Registrations += 1;
 
-		Ok(Receipt { Key, Owner, Sequence, Created:true })
+		Ok(Receipt { Key, Owner, Sequence, Created: true })
 	}
 
 	/// Replaces the value of a registered object owned by `Owner`.
@@ -279,13 +274,13 @@ impl<Value> Registry<Value> {
 	pub fn Update(
 		&self,
 
-		Family:&str,
+		Family: &str,
 
-		ID:&str,
+		ID: &str,
 
-		Owner:&Owner,
+		Owner: &Owner,
 
-		Value:Value,
+		Value: Value,
 	) -> Result<Receipt, Rejection> {
 		let Key = Self::Valid_Key(Family, ID)?;
 
@@ -300,9 +295,9 @@ impl<Value> Registry<Value> {
 
 			None => {
 				return Err(Rejection::Unknown {
-					Family:Family.to_string(),
+					Family: Family.to_string(),
 
-					ID:ID.to_string(),
+					ID: ID.to_string(),
 				});
 			},
 		};
@@ -311,13 +306,13 @@ impl<Value> Registry<Value> {
 			let Existing_Owner = Existing.Owner.As_Str().to_string();
 
 			return Err(Rejection::Not_Owner {
-				Family:Family.to_string(),
+				Family: Family.to_string(),
 
-				ID:ID.to_string(),
+				ID: ID.to_string(),
 
 				Existing_Owner,
 
-				Attempting_Owner:Owner.As_Str().to_string(),
+				Attempting_Owner: Owner.As_Str().to_string(),
 			});
 		}
 
@@ -327,7 +322,7 @@ impl<Value> Registry<Value> {
 
 		State.Counters.Updates += 1;
 
-		Ok(Receipt { Key, Owner:Owner.clone(), Sequence, Created:false })
+		Ok(Receipt { Key, Owner: Owner.clone(), Sequence, Created: false })
 	}
 
 	/// Removes a registered object when `Owner` is its owner.
@@ -339,11 +334,11 @@ impl<Value> Registry<Value> {
 	pub fn Dispose(
 		&self,
 
-		Family:&str,
+		Family: &str,
 
-		ID:&str,
+		ID: &str,
 
-		Owner:&Owner,
+		Owner: &Owner,
 	) -> Result<Entry<Value>, Rejection> {
 		let Key = Self::Valid_Key(Family, ID)?;
 
@@ -358,21 +353,21 @@ impl<Value> Registry<Value> {
 
 			Some(Existing) => {
 				return Err(Rejection::Not_Owner {
-					Family:Family.to_string(),
+					Family: Family.to_string(),
 
-					ID:ID.to_string(),
+					ID: ID.to_string(),
 
-					Existing_Owner:Existing.Owner.As_Str().to_string(),
+					Existing_Owner: Existing.Owner.As_Str().to_string(),
 
-					Attempting_Owner:Owner.As_Str().to_string(),
+					Attempting_Owner: Owner.As_Str().to_string(),
 				});
 			},
 
 			None => {
 				return Err(Rejection::Unknown {
-					Family:Family.to_string(),
+					Family: Family.to_string(),
 
-					ID:ID.to_string(),
+					ID: ID.to_string(),
 				});
 			},
 		}
@@ -382,9 +377,9 @@ impl<Value> Registry<Value> {
 
 			None => {
 				return Err(Rejection::Unknown {
-					Family:Family.to_string(),
+					Family: Family.to_string(),
 
-					ID:ID.to_string(),
+					ID: ID.to_string(),
 				});
 			},
 		};
@@ -399,12 +394,12 @@ impl<Value> Registry<Value> {
 	}
 
 	/// Removes every object owned by `Owner`; returns how many were removed.
-	pub fn Dispose_Owner(&self, Owner:&Owner) -> usize {
+	pub fn Dispose_Owner(&self, Owner: &Owner) -> usize {
 		let mut Guard = self.Lock();
 
 		let State = &mut *Guard;
 
-		let Keys:Vec<Key> = State
+		let Keys: Vec<Key> = State
 			.Entries
 			.iter()
 			.filter(|(_, Entry)| &Entry.Owner == Owner)
@@ -454,13 +449,13 @@ impl<Value> Registry<Value> {
 	pub fn Attach_Dom(
 		&self,
 
-		Family:&str,
+		Family: &str,
 
-		ID:&str,
+		ID: &str,
 
-		Owner:&Owner,
+		Owner: &Owner,
 
-		Handle:&str,
+		Handle: &str,
 	) -> Result<(), Rejection> {
 		let Key = Self::Valid_Key(Family, ID)?;
 
@@ -468,9 +463,9 @@ impl<Value> Registry<Value> {
 
 		if !Handle_Is_Valid(Handle) {
 			return Err(Rejection::Invalid_Dom {
-				Handle:Handle.to_string(),
+				Handle: Handle.to_string(),
 
-				Reason:"handle must be ASCII letters, digits, '.', '-', '_' or ':'",
+				Reason: "handle must be ASCII letters, digits, '.', '-', '_' or ':'",
 			});
 		}
 
@@ -483,21 +478,21 @@ impl<Value> Registry<Value> {
 
 			Some(Existing) => {
 				return Err(Rejection::Not_Owner {
-					Family:Family.to_string(),
+					Family: Family.to_string(),
 
-					ID:ID.to_string(),
+					ID: ID.to_string(),
 
-					Existing_Owner:Existing.Owner.As_Str().to_string(),
+					Existing_Owner: Existing.Owner.As_Str().to_string(),
 
-					Attempting_Owner:Owner.As_Str().to_string(),
+					Attempting_Owner: Owner.As_Str().to_string(),
 				});
 			},
 
 			None => {
 				return Err(Rejection::Unknown {
-					Family:Family.to_string(),
+					Family: Family.to_string(),
 
-					ID:ID.to_string(),
+					ID: ID.to_string(),
 				});
 			},
 		}
@@ -505,15 +500,15 @@ impl<Value> Registry<Value> {
 		if let Some(Existing_Key) = State.Dom.get(Handle) {
 			if Existing_Key != &Key {
 				return Err(Rejection::Dom_Conflict {
-					Handle:Handle.to_string(),
+					Handle: Handle.to_string(),
 
-					Existing_Family:Existing_Key.Family.clone(),
+					Existing_Family: Existing_Key.Family.clone(),
 
-					Existing_ID:Existing_Key.ID.clone(),
+					Existing_ID: Existing_Key.ID.clone(),
 
-					Attempting_Family:Family.to_string(),
+					Attempting_Family: Family.to_string(),
 
-					Attempting_ID:ID.to_string(),
+					Attempting_ID: ID.to_string(),
 				});
 			}
 		}
@@ -546,11 +541,11 @@ impl<Value> Registry<Value> {
 	pub fn Detach_Dom(
 		&self,
 
-		Family:&str,
+		Family: &str,
 
-		ID:&str,
+		ID: &str,
 
-		Owner:&Owner,
+		Owner: &Owner,
 	) -> Result<Option<String>, Rejection> {
 		let Key = Self::Valid_Key(Family, ID)?;
 
@@ -565,21 +560,21 @@ impl<Value> Registry<Value> {
 
 			Some(Existing) => {
 				return Err(Rejection::Not_Owner {
-					Family:Family.to_string(),
+					Family: Family.to_string(),
 
-					ID:ID.to_string(),
+					ID: ID.to_string(),
 
-					Existing_Owner:Existing.Owner.As_Str().to_string(),
+					Existing_Owner: Existing.Owner.As_Str().to_string(),
 
-					Attempting_Owner:Owner.As_Str().to_string(),
+					Attempting_Owner: Owner.As_Str().to_string(),
 				});
 			},
 
 			None => {
 				return Err(Rejection::Unknown {
-					Family:Family.to_string(),
+					Family: Family.to_string(),
 
-					ID:ID.to_string(),
+					ID: ID.to_string(),
 				});
 			},
 		}
@@ -597,7 +592,7 @@ impl<Value> Registry<Value> {
 	}
 
 	/// Returns the registered object under the key, if any.
-	pub fn Get(&self, Family:&str, ID:&str) -> Option<Entry<Value>>
+	pub fn Get(&self, Family: &str, ID: &str) -> Option<Entry<Value>>
 	where
 		Value: Clone, {
 		let Key = Key::New(Family, ID);
@@ -606,12 +601,12 @@ impl<Value> Registry<Value> {
 	}
 
 	/// Reports whether an object is registered under the key.
-	pub fn Contains(&self, Family:&str, ID:&str) -> bool {
+	pub fn Contains(&self, Family: &str, ID: &str) -> bool {
 		self.Lock().Entries.contains_key(&Key::New(Family, ID))
 	}
 
 	/// Returns the owner of the object under the key, if any.
-	pub fn Owner_Of(&self, Family:&str, ID:&str) -> Option<Owner> {
+	pub fn Owner_Of(&self, Family: &str, ID: &str) -> Option<Owner> {
 		self.Lock()
 			.Entries
 			.get(&Key::New(Family, ID))
@@ -619,7 +614,7 @@ impl<Value> Registry<Value> {
 	}
 
 	/// Returns the DOM handle associated with the object, if any.
-	pub fn Dom_Handle_Of(&self, Family:&str, ID:&str) -> Option<String> {
+	pub fn Dom_Handle_Of(&self, Family: &str, ID: &str) -> Option<String> {
 		self.Lock()
 			.Entries
 			.get(&Key::New(Family, ID))
@@ -640,7 +635,7 @@ impl<Value> Registry<Value> {
 	pub fn Is_Empty(&self) -> bool { self.Lock().Entries.is_empty() }
 
 	/// Returns how many objects `Owner` currently owns.
-	pub fn Count_For_Owner(&self, Owner:&Owner) -> usize {
+	pub fn Count_For_Owner(&self, Owner: &Owner) -> usize {
 		self.Lock()
 			.Entries
 			.values()
@@ -649,7 +644,7 @@ impl<Value> Registry<Value> {
 	}
 
 	/// Returns how many objects the family currently owns.
-	pub fn Count_For_Family(&self, Family:&str) -> usize {
+	pub fn Count_For_Family(&self, Family: &str) -> usize {
 		self.Lock().Entries.keys().filter(|Key| Key.Family == Family).count()
 	}
 
@@ -658,7 +653,7 @@ impl<Value> Registry<Value> {
 
 	/// Removes an object without an owner check; used by an owning state on
 	/// teardown. Returns the removed entry, if any.
-	pub fn Release(&self, Family:&str, ID:&str) -> Option<Entry<Value>> {
+	pub fn Release(&self, Family: &str, ID: &str) -> Option<Entry<Value>> {
 		let mut Guard = self.Lock();
 
 		let State = &mut *Guard;
@@ -684,32 +679,32 @@ impl<Value> Registry<Value> {
 	/// `Observed` is the caller's observed DOM handle list; the result lists
 	/// orphans (observed but unowned), missing (registered but not observed)
 	/// and duplicate observed handles, all sorted and unique.
-	pub fn Audit_Dom(&self, Observed:&[String]) -> Dom_Audit {
+	pub fn Audit_Dom(&self, Observed: &[String]) -> Dom_Audit {
 		let mut Guard = self.Lock();
 
 		let State = &mut *Guard;
 
-		let Registered:BBTreeSet<String> = State.Dom.keys().cloned().collect();
+		let Registered: BBTreeSet<String> = State.Dom.keys().cloned().collect();
 
-		let mut Seen:BBTreeMap<String, usize> = BBTreeMap::new();
+		let mut Seen: BBTreeMap<String, usize> = BBTreeMap::new();
 
 		for Handle in Observed {
 			*Seen.entry(Handle.clone()).or_insert(0) += 1;
 		}
 
-		let Orphans:Vec<String> = Seen
+		let Orphans: Vec<String> = Seen
 			.keys()
 			.filter(|Handle| !Registered.contains(*Handle))
 			.cloned()
 			.collect();
 
-		let Missing:Vec<String> = Registered
+		let Missing: Vec<String> = Registered
 			.iter()
 			.filter(|Handle| !Seen.contains_key(*Handle))
 			.cloned()
 			.collect();
 
-		let Duplicates:Vec<String> = Seen
+		let Duplicates: Vec<String> = Seen
 			.iter()
 			.filter(|(_, Count)| **Count > 1)
 			.map(|(Handle, _)| Handle.clone())
@@ -722,6 +717,5 @@ impl<Value> Registry<Value> {
 }
 
 impl<Value> Default for Registry<Value> {
-
 	fn default() -> Self { Self::New() }
 }

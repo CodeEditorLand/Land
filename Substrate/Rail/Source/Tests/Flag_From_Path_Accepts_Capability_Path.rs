@@ -12,14 +12,14 @@
 
 #[test]
 fn Fn() {
-
 	let Window = Flag_From_Path("Capability/Window").expect("window ability");
 
 	assert_eq!(Window.Name, "Window");
 
 	assert_eq!(Window.Flag, "land_cap_window");
 
-	let Relay = Flag_From_Path("Capability/CommandRelay").expect("relay ability");
+	let Relay =
+		Flag_From_Path("Capability/CommandRelay").expect("relay ability");
 
 	assert_eq!(Relay.Name, "CommandRelay");
 

@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `impl Deserialize for Coverage::IdentityCoverageEnum`: decodes through `Digest::Parse`.
+//! - `impl Deserialize for Coverage::IdentityCoverageEnum`: decodes through
+//!   `Digest::Parse`.
 //! - Refuses a non-digest under `Complete` or `Partial`, a non-empty digest
 //!   under `Unresolved` or `NotApplicable`, and an unknown coverage word.
 //!
@@ -11,9 +12,8 @@
 //! - Accepts exactly the four published words.
 
 impl<'De> Deserialize<'De> for super::IdentityCoverageEnum {
-
-	fn deserialize<Each:Deserializer<'De>>(
-		Deserializer:Each,
+	fn deserialize<Each: Deserializer<'De>>(
+		Deserializer: Each,
 	) -> Result<super::IdentityCoverageEnum, Each::Error> {
 		let super::Wire::CoverageWire { Digest, Coverage } =
 			super::Wire::CoverageWire::deserialize(Deserializer)?;

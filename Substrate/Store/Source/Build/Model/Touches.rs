@@ -2,14 +2,13 @@
 
 /// Render the Touch journal projection.
 pub fn Fn(
-	Element:&str,
+	Element: &str,
 
-	Revision:&str,
+	Revision: &str,
 
-	Rows:&[crate::Flow::Rail::Touch],
+	Rows: &[crate::Flow::Rail::Touch],
 ) -> String {
-
-	let Table:Vec<Vec<String>> = Rows
+	let Table: Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
 			vec![
@@ -24,13 +23,9 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
-
 		"Touches",
-
 		Revision,
-
 		&["Rail", "By", "Event", "State", "Seq"],
-
 		&Table,
 	)
 }

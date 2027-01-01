@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(Drive_End("/C:/src/a.rs"), Some(3));
 
 	assert_eq!(Drive_End("/C:"), Some(3));

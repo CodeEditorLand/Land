@@ -5,8 +5,7 @@
 //! `otel` -> `OTel`, `github` -> `GitHub`).
 
 /// Splits on `-`/`_` and capitalises each part with canonical acronym casing.
-pub fn Fn(Text:&str) -> String {
-
+pub fn Fn(Text: &str) -> String {
 	let mut Out = Hosted::Text::Builder::TextBuilderRow::New();
 
 	for Part in Text.split(['-', '_']) {
@@ -21,9 +20,8 @@ pub fn Fn(Text:&str) -> String {
 }
 
 /// Splits a capitalised part at camelCase word boundaries.
-fn Words(Text:&str) -> Vec<&str> {
-
-	let Chars:Vec<(usize, char)> = Text.char_indices().collect();
+fn Words(Text: &str) -> Vec<&str> {
+	let Chars: Vec<(usize, char)> = Text.char_indices().collect();
 
 	let mut Out = Vec::new();
 
@@ -37,7 +35,6 @@ fn Words(Text:&str) -> Vec<&str> {
 		let Next = Chars.get(Index + 1).map(|Each| Each.1);
 
 		let Boundary = Character.is_uppercase()
-
 			&& (Previous.is_lowercase()
 				|| Previous.is_ascii_digit()
 				|| (Previous.is_uppercase()
@@ -58,8 +55,7 @@ fn Words(Text:&str) -> Vec<&str> {
 }
 
 /// Canonicalises one word, including a plural `s` suffix.
-fn Canonical(Word:&str) -> String {
-
+fn Canonical(Word: &str) -> String {
 	let Lower = Word.to_lowercase();
 
 	if let Some(Canonical) = Lookup(&Lower) {
@@ -76,8 +72,7 @@ fn Canonical(Word:&str) -> String {
 }
 
 /// The canonical acronym for a lowercase word, when it is one.
-fn Lookup(Word:&str) -> Option<&'static str> {
-
+fn Lookup(Word: &str) -> Option<&'static str> {
 	match Word {
 		"aes" => Some("AES"),
 

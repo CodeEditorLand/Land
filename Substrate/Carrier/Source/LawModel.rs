@@ -23,15 +23,10 @@
 // Closed law family.
 crate::Define_Closed_Module!(
 	LawFamily,
-
 	Default = Carrier,
-
 	Carrier,
-
 	Graph,
-
 	Nesting,
-
 	Alembic
 );
 
@@ -39,94 +34,52 @@ crate::Define_Closed_Module!(
 // N1-N8 Nesting laws, A1-A8 Alembic laws.
 crate::Define_Closed_Module!(
 	LawKind,
-
 	Labels = [
 		"C1", "C2", "C3", "C4", "C5", "C6", "L1", "L2", "L3", "L4", "L5", "L6",
-
 		"L7", "L8", "L9", "L10", "L11", "L12", "L13", "L14", "N1", "N2", "N3",
-
 		"N4", "N5", "N6", "N7", "N8", "A1", "A2", "A3", "A4", "A5", "A6", "A7",
-
 		"A8"
 	],
-
 	Default = CarrierSortTyping,
-
 	CarrierSortTyping,
-
 	CarrierInterpretHomomorphism,
-
 	CarrierStratifiedLevels,
-
 	CarrierNoErasedValue,
-
 	CarrierSyntaxSemanticsDistinction,
-
 	CarrierOneOwnerPerElement,
-
 	GraphTypedSchema,
-
 	GraphIdentityUniqueness,
-
 	GraphWellFoundedContainment,
-
 	GraphAcyclicContainment,
-
 	GraphSlotFacetExclusivity,
-
 	GraphMinimalAtomBasis,
-
 	GraphAbsenceLaw,
-
 	GraphMeasurementAdditivity,
-
 	GraphSingleGraphSource,
-
 	GraphProjectionFunctoriality,
-
 	GraphOperationsSeparateFromEntities,
-
 	GraphNoParallelRoots,
-
 	GraphCompositionAssociativity,
-
 	GraphCoverageMonotonicity,
-
 	NestingSelfSimilarity,
-
 	NestingUniformNodeType,
-
 	NestingTypedContainment,
-
 	NestingIdentityViaRowsAndLinks,
-
 	NestingWellFoundedness,
-
 	NestingSubtreeMeasurement,
-
 	NestingSingleMembersView,
-
 	NestingMostNestableContainer,
-
 	AlembicSemanticPreservation,
-
 	AlembicCanonicalRestatement,
-
 	AlembicReuseMaximality,
-
 	AlembicGeneticDistanceMinimality,
-
 	AlembicConsolidationMonotonicity,
-
 	AlembicBenchmarkMeasurability,
-
 	AlembicFollowUpCompleteness,
-
 	AlembicEquivalenceCertificate
 );
 
 impl LawKind::Enum {
-
 	/// Descriptive law name.
 	pub const fn Name(self) -> &'static str {
 		match self {

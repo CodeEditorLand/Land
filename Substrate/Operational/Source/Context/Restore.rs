@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `ContextRestore` MUST restore the previous context and draw counter when the scope
-//!   ends, even while unwinding from a panic.
+//! - `ContextRestore` MUST restore the previous context and draw counter when
+//!   the scope ends, even while unwinding from a panic.
 //!
 //! ## Limits
 //!
@@ -13,8 +13,8 @@
 pub mod Drop;
 
 pub(in crate::Context) struct ContextRestore {
+	pub(in crate::Context) Previous:
+		Option<super::super::Type::OperationalContextRow>,
 
-	pub(in crate::Context) Previous:Option<super::super::Type::OperationalContextRow>,
-
-	pub(in crate::Context) Draws:u64,
+	pub(in crate::Context) Draws: u64,
 }

@@ -11,36 +11,32 @@
 /// `Replacement` is not one complete expression, `Fault::Missing` when no call
 /// matches, or `Fault::Refusal` when the edits overlap or drift.
 pub fn Fn(
-	Source:&str,
+	Source: &str,
 
-	FilePath:&str,
+	FilePath: &str,
 
-	Callee:&str,
+	Callee: &str,
 
-	Index:usize,
+	Index: usize,
 
-	Replacement:&str,
+	Replacement: &str,
 ) -> Result<String, Fault> {
-
 	let Replacement = Emit::Expression::Fn(Replacement).map_err(Fault::Emit)?;
 
 	let Callee = Callee.to_string();
 
 	crate::TypeScript::Rewrite::Fn::Fn(
 		Source,
-
 		FilePath,
-
 		move |Program, Edits| {
 			let mut Collector =
-				Collector { Callee:Callee.clone(), Index, Spans:Vec::new() };
+				Collector { Callee: Callee.clone(), Index, Spans: Vec::new() };
 
 			Traverse::Fn(Program, &mut Collector);
 
 			if Collector.Spans.is_empty() {
 				return Err(Fault::Missing(format!(
 					"call `{}` argument {}",
-
 					Collector.Callee, Collector.Index
 				)));
 			}
@@ -56,17 +52,15 @@ pub fn Fn(
 
 /// The argument spans one walk found.
 struct Collector {
+	Callee: String,
 
-	Callee:String,
+	Index: usize,
 
-	Index:usize,
-
-	Spans:Vec<Span>,
+	Spans: Vec<Span>,
 }
 
 impl<'a> Visit<'a> for Collector {
-
-	fn visit_call_expression(&mut self, It:&CallExpression<'a>) {
+	fn visit_call_expression(&mut self, It: &CallExpression<'a>) {
 		let Name = match &It.callee {
 			Expression::Identifier(Each) => Some(Each.name.as_str()),
 
@@ -88,7 +82,6 @@ impl<'a> Visit<'a> for Collector {
 }
 
 use oxc_ast::ast::{CallExpression, Expression};
-
 use oxc_span::{GetSpan, Span};
 
 use crate::TypeScript::{

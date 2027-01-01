@@ -11,14 +11,12 @@
 //! - Reads the `Requirement` rows only.
 
 /// Evaluate a Requirement key.
-pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
-
+pub fn Fn(Store: &Path, Key: &str) -> Result<String, String> {
 	let mut Out = Hosted::Text::Builder::TextBuilderRow::New();
 
 	match crate::Projection::Requirement::Read(Store)?
 		.iter()
 		.find(|Each| Each.Key() == Key)
-
 	{
 		Some(One) => {
 			Out.Text("Requirement ");

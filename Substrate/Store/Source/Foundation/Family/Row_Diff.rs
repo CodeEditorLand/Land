@@ -27,26 +27,23 @@
 
 /// The key order and canonical digest of one encoded row set.
 pub struct Plan {
+	Order: Vec<usize>,
 
-	Order:Vec<usize>,
-
-	Digest:String,
+	Digest: String,
 }
 
 /// What one changed-key pass inserted or removed.
 pub struct Outcome {
-
 	/// Keys removed because the write no longer owns them, in table key order.
-	pub Removed:Vec<String>,
+	pub Removed: Vec<String>,
 
 	/// Rows inserted or replaced because their stored bytes differed.
-	pub Written:usize,
+	pub Written: usize,
 }
 
 impl Plan {
-
 	/// Sort the encoded rows by key once and stream the canonical digest.
-	pub fn New(Encoded:&[(String, Vec<u8>)]) -> Self {
+	pub fn New(Encoded: &[(String, Vec<u8>)]) -> Self {
 		let Order = Order_Keys(Encoded);
 
 		let mut Builder = Hosted::Digest::Rows::Builder::New();
@@ -57,7 +54,7 @@ impl Plan {
 			Builder.Row(Key, Bytes);
 		}
 
-		Plan { Order, Digest:Builder.Finish() }
+		Plan { Order, Digest: Builder.Finish() }
 	}
 
 	/// The canonical digest of the encoded rows.
@@ -70,13 +67,13 @@ impl Plan {
 	pub fn Apply<'a>(
 		&self,
 
-		Table:&mut redb::Table<'a, &'static str, &'static [u8]>,
+		Table: &mut redb::Table<'a, &'static str, &'static [u8]>,
 
-		Encoded:&[(String, Vec<u8>)],
+		Encoded: &[(String, Vec<u8>)],
 
-		Append:bool,
+		Append: bool,
 
-		Owners:Option<&bbtree::unsync::BBTreeSet<String>>,
+		Owners: Option<&bbtree::unsync::BBTreeSet<String>>,
 	) -> Result<Outcome, String> {
 		Apply(Table, Encoded, Some(&self.Order), Append, Owners)
 	}
@@ -85,17 +82,16 @@ impl Plan {
 /// Apply encoded rows to one open table, inserting only changed rows and
 /// removing stale keys.
 pub fn Apply<'a>(
-	Table:&mut redb::Table<'a, &'static str, &'static [u8]>,
+	Table: &mut redb::Table<'a, &'static str, &'static [u8]>,
 
-	Encoded:&[(String, Vec<u8>)],
+	Encoded: &[(String, Vec<u8>)],
 
-	Order:Option<&[usize]>,
+	Order: Option<&[usize]>,
 
-	Append:bool,
+	Append: bool,
 
-	Owners:Option<&bbtree::unsync::BBTreeSet<String>>,
+	Owners: Option<&bbtree::unsync::BBTreeSet<String>>,
 ) -> Result<Outcome, String> {
-
 	let Existing_Count = Table
 		.len()
 		.map_err(|Problem| format!("count table rows: {Problem}"))?;
@@ -120,7 +116,7 @@ pub fn Apply<'a>(
 		},
 	}
 
-	let mut Removed:Vec<String> = Vec::new();
+	let mut Removed: Vec<String> = Vec::new();
 
 	if !Append {
 		// A key-sorted index is the only membership structure needed: a digest
@@ -129,7 +125,7 @@ pub fn Apply<'a>(
 		let Owned_Order =
 			if Order.is_none() { Some(Order_Keys(Encoded)) } else { None };
 
-		let Sorted_Order:&[usize] =
+		let Sorted_Order: &[usize] =
 			Order.or(Owned_Order.as_deref()).unwrap_or(&[]);
 
 		match Owners {
@@ -139,9 +135,7 @@ pub fn Apply<'a>(
 						let First = One.split('/').next().unwrap_or("");
 
 						if Owners.contains(First)
-
 							&& !Contains(Encoded, Sorted_Order, One)
-
 						{
 							Removed.push(One.to_string());
 
@@ -183,17 +177,16 @@ pub fn Apply<'a>(
 }
 
 fn Apply_Row<'a>(
-	Table:&mut redb::Table<'a, &'static str, &'static [u8]>,
+	Table: &mut redb::Table<'a, &'static str, &'static [u8]>,
 
-	Key:&str,
+	Key: &str,
 
-	Bytes:&[u8],
+	Bytes: &[u8],
 
-	Written:&mut usize,
+	Written: &mut usize,
 
-	Missing:&mut usize,
+	Missing: &mut usize,
 ) -> Result<(), String> {
-
 	let (Unchanged, Found) = match Table
 		.get(Key)
 		.map_err(|Problem| format!("read row `{Key}`: {Problem}"))?
@@ -220,17 +213,15 @@ fn Apply_Row<'a>(
 	Ok(())
 }
 
-fn Order_Keys(Encoded:&[(String, Vec<u8>)]) -> Vec<usize> {
-
-	let mut Order:Vec<usize> = (0..Encoded.len()).collect();
+fn Order_Keys(Encoded: &[(String, Vec<u8>)]) -> Vec<usize> {
+	let mut Order: Vec<usize> = (0..Encoded.len()).collect();
 
 	Order.sort_by(|Left, Right| Encoded[*Left].0.cmp(&Encoded[*Right].0));
 
 	Order
 }
 
-fn Contains(Encoded:&[(String, Vec<u8>)], Order:&[usize], Key:&str) -> bool {
-
+fn Contains(Encoded: &[(String, Vec<u8>)], Order: &[usize], Key: &str) -> bool {
 	Order.binary_search_by(|Index| Encoded[*Index].0.as_str().cmp(Key)).is_ok()
 }
 

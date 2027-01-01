@@ -1,6 +1,6 @@
 //! # Projective::Test::Render::Support::ZeroCount
 
-pub fn Fn(_:&Path) -> Result<usize, String> { Ok(0) }
+pub fn Fn(_: &Path) -> Result<usize, String> { Ok(0) }
 
 use std::path::Path;
 
@@ -17,7 +17,6 @@ use Projective::{
 		Table::Fn as Table,
 	},
 };
-
 use Tabular::Record::Descriptor::{
 	Key_Mode::DescriptorKey_Mode as Key_Mode,
 	RecordDescriptor as Descriptor,

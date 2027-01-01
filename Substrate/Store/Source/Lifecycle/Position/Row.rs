@@ -1,17 +1,16 @@
 //! # LibraryStore::Lifecycle::Position::Row
 
 pub(super) fn Fn(
-	Family:&str,
+	Family: &str,
 
-	Discovered:usize,
+	Discovered: usize,
 
-	Modelled:usize,
+	Modelled: usize,
 
-	Generated:usize,
+	Generated: usize,
 
-	Implemented:usize,
+	Implemented: usize,
 ) -> Type {
-
 	let Discovered = Discovered as u64;
 
 	let Implemented = Implemented as u64;
@@ -19,15 +18,15 @@ pub(super) fn Fn(
 	Type {
 		Discovered,
 
-		Family:String::from(Family),
+		Family: String::from(Family),
 
-		Gap:Discovered.saturating_sub(Implemented),
+		Gap: Discovered.saturating_sub(Implemented),
 
-		Generated:Generated as u64,
+		Generated: Generated as u64,
 
 		Implemented,
 
-		Modelled:Modelled as u64,
+		Modelled: Modelled as u64,
 	}
 }
 

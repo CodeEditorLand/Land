@@ -11,17 +11,14 @@
 //! - Private to `Expand`; recurses into nested groups.
 
 /// Whether the stream holds an `L!` block or a lexeme import to prune.
-pub(super) fn Fn(Stream:&Stream) -> bool {
-
-	let Tokens:Vec<Pm_Tree> = Stream.clone().into_iter().collect();
+pub(super) fn Fn(Stream: &Stream) -> bool {
+	let Tokens: Vec<Pm_Tree> = Stream.clone().into_iter().collect();
 
 	let mut Index = 0usize;
 
 	while Index < Tokens.len() {
 		if super::LAt::Fn(&Tokens, Index).is_some()
-
 			|| super::ImportAt::Fn(&Tokens, Index).is_some()
-
 		{
 			return true;
 		}

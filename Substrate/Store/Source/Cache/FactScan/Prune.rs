@@ -31,11 +31,10 @@
 
 /// Prune the cache database to its record-byte budget and reclaim freed pages.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
+	Configuration: &Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
-	Clock:&dyn Hosted::Time::Clock,
+	Clock: &dyn Hosted::Time::Clock,
 ) -> Result<usize, String> {
-
 	if !super::Path::Fn(Configuration).is_file() {
 		return Ok(0);
 	}

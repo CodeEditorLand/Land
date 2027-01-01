@@ -2,11 +2,10 @@
 
 /// Resolves a router's optional outcome; `None` is an explicit unhandled error.
 pub fn Fn(
-	Outcome:Option<Result<Value, String>>,
+	Outcome: Option<Result<Value, String>>,
 
-	Command:&str,
+	Command: &str,
 ) -> Result<Value, String> {
-
 	match Outcome {
 		Some(Result) => Result,
 

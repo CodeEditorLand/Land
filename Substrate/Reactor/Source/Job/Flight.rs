@@ -16,21 +16,19 @@
 use tokio::sync::oneshot;
 
 use super::{CancelToken_Impl::CancelToken, JobError_Impl::JobError};
-
 use crate::RequestKey;
 
 /// One live flight plus every caller coalesced onto it.
 pub(super) struct Flight<T, E> {
-
 	/// Generational key of the admitted operation.
-	pub(super) op:RequestKey,
+	pub(super) op: RequestKey,
 
 	/// Session generation the flight was admitted under.
-	pub(super) generation:u64,
+	pub(super) generation: u64,
 
 	/// Cooperative cancellation token passed to the job factory.
-	pub(super) token:CancelToken,
+	pub(super) token: CancelToken,
 
 	/// Reply channels of every caller coalesced onto this flight.
-	pub(super) waiters:Vec<oneshot::Sender<Result<T, JobError<E>>>>,
+	pub(super) waiters: Vec<oneshot::Sender<Result<T, JobError<E>>>>,
 }

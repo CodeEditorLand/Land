@@ -5,19 +5,18 @@
 //! - `Fn` provides the `Capability` fixture.
 
 /// One capability fixture row.
-pub fn Fn(ID:&str, Tree:&str) -> LibraryStore::Contract::Capability::Type {
-
+pub fn Fn(ID: &str, Tree: &str) -> LibraryStore::Contract::Capability::Type {
 	LibraryStore::Contract::Capability::Type {
-		Compiled:false,
+		Compiled: false,
 
-		Feature:String::new(),
+		Feature: String::new(),
 
-		ID:String::from(ID),
+		ID: String::from(ID),
 
-		Provided_By:String::from("Fixture"),
+		Provided_By: String::from("Fixture"),
 
-		Tokens:Vec::new(),
+		Tokens: Vec::new(),
 
-		Tree:String::from(Tree),
+		Tree: String::from(Tree),
 	}
 }

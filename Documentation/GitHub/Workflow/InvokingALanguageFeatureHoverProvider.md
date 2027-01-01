@@ -108,7 +108,7 @@ sequenceDiagram
 
 [`Mountain`][Mountain] ⛰️ owns this phase.
 
-3. **[Cocoon][Cocoon] 🦋 Relay**
+3. **[`Cocoon`][Cocoon] 🦋 Relay**
    ([`Element/Cocoon/Source/Protocol/Relay.ts`][Cocoon2]).
     - **Action:** [`Cocoon`][Cocoon] 🦋 forwards the `MainContext` call.
     - `Protocol/Relay` maps the shape-qualified method to
@@ -221,7 +221,7 @@ phase.
 
 [`Cocoon`][Cocoon] 🦋 owns this phase.
 
-10. **[Cocoon][Cocoon] 🦋 [Vine][Vine] 🌿 server and Reverse dispatcher**
+10. **[`Cocoon`][Cocoon] 🦋 [Vine][Vine] 🌿 server and Reverse dispatcher**
     ([`Element/Cocoon/Source/Protocol/Reverse/Language/Route/LanguageFeatureRoutes.ts`][Cocoon3]).
     - **Action:** [`Cocoon`][Cocoon] 🦋's [Vine][Vine] 🌿 gRPC server receives
       the `$provideHover` request.

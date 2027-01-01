@@ -19,7 +19,6 @@ pub mod ImplDB;
 #[salsa::db]
 #[derive(Default, Clone)]
 pub struct DatabaseStoreRow {
-
 	/// Salsa's own storage for this database.
-	pub storage:salsa::Storage<Self>,
+	pub storage: salsa::Storage<Self>,
 }

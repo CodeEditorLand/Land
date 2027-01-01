@@ -6,13 +6,12 @@
 
 #[test]
 fn Fn() {
-
-	let Refused:Vec<LibraryStore::Workflow::Step::Type> = Ran()
+	let Refused: Vec<LibraryStore::Workflow::Step::Type> = Ran()
 		.into_iter()
 		.map(|Each| {
 			if Each.ID == "Procedure/Export/compile" {
 				LibraryStore::Workflow::Step::Type {
-					Outcome:String::from("Refused"),
+					Outcome: String::from("Refused"),
 					..Each
 				}
 			} else {
@@ -23,14 +22,12 @@ fn Fn() {
 
 	let Fault = LibraryStore::Workflow::Procedure::Settle::Fn(
 		&Refused,
-
 		"debug-mountain-abc",
 	)
 	.unwrap_err();
 
 	assert!(
 		Fault.contains("Procedure/Export/compile") && Fault.contains("Refused"),
-
 		"the refusal must name the step and outcome, got: {Fault}"
 	);
 }

@@ -62,14 +62,13 @@ Family! {
 
 /// The needs the system declares today.
 fn Defaults_Decl() -> Vec<Type> {
-
 	vec![Type {
-		Tool:String::from("ast-grep"),
+		Tool: String::from("ast-grep"),
 
-		Use:String::from("Use::ast_grep"),
+		Use: String::from("Use::ast_grep"),
 
-		Reason:String::from("structural AST search and rewrite queries"),
+		Reason: String::from("structural AST search and rewrite queries"),
 
-		Gate:String::from("cargo test -p Build"),
+		Gate: String::from("cargo test -p Build"),
 	}]
 }

@@ -5,8 +5,7 @@
 //! - `Fn(<Value>) -> bool` is true only for 64 lowercase ASCII hex digits.
 
 /// Whether the value is 64 lowercase ASCII hex digits.
-pub fn Fn(Value:&str) -> bool {
-
+pub fn Fn(Value: &str) -> bool {
 	Value.len() == 64
 		&& Value
 			.chars()

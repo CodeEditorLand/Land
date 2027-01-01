@@ -6,9 +6,10 @@
 //!   `<Step>(<State>, <Pass>)` until the returned state equals the previous
 //!   state (fixed point) or `<Max_Passes>` passes run; returns the settled
 //!   state and the pass where equality held.
-//! - `MUST` return `Error::FixErrorEnum::Step(<Fault>)` on the first step error.
-//! - `MUST` return `Error::FixErrorEnum::Oscillates { Passes, State }` when a state
-//!   repeats an earlier pass (a cycle, not a fixed point).
+//! - `MUST` return `Error::FixErrorEnum::Step(<Fault>)` on the first step
+//!   error.
+//! - `MUST` return `Error::FixErrorEnum::Oscillates { Passes, State }` when a
+//!   state repeats an earlier pass (a cycle, not a fixed point).
 //! - `MUST` return `Error::FixErrorEnum::Unsettled { Passes, State }` when
 //!   `<Max_Passes>` passes finish without equality or repetition.
 //! - `<Max_Passes>` of `0` returns `Unsettled` with `Passes: 0`.

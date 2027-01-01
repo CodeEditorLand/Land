@@ -25,46 +25,35 @@ use serde::{Deserialize, Serialize};
 use super::Target::Target;
 
 /// The flags a present `platform.ts` must export for the fold to be sound.
-pub const Core:&[&str] =
+pub const Core: &[&str] =
 	&["isWindows", "isMacintosh", "isLinux", "isNative", "isElectron", "isWeb"];
 
 /// The flags emitted when the pinned source is absent (scratch stores).
-pub const Fallback:&[&str] = &[
+pub const Fallback: &[&str] = &[
 	"isWindows",
-
 	"isMacintosh",
-
 	"isLinux",
-
 	"isLinuxSnap",
-
 	"isChromeOS",
-
 	"isNative",
-
 	"isElectron",
-
 	"isWeb",
-
 	"isIOS",
-
 	"isMobile",
-
 	"isCI",
 ];
 
 /// One frozen platform flag.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Flag {
-
 	/// The `platform.ts` export name.
-	pub Key:String,
+	pub Key: String,
 
 	/// The frozen boolean value.
-	pub Value:bool,
+	pub Value: bool,
 
 	/// The target label (`host/windows`, `web/linux`, ...).
-	pub Derivation:String,
+	pub Derivation: String,
 }
 
 /// Evaluate the boolean exports for one target.
@@ -74,13 +63,12 @@ pub struct Flag {
 /// Returns a message naming the missing export when a present source no
 /// longer exports a core flag.
 pub fn Fn(
-	Source:Option<&str>,
+	Source: Option<&str>,
 
-	Target:&Target,
+	Target: &Target,
 
-	_Variant:&str,
+	_Variant: &str,
 ) -> Result<Vec<Flag>, String> {
-
 	let Label = Target.Label();
 
 	match Source {
@@ -96,19 +84,18 @@ pub fn Fn(
 				}
 			}
 
-			let mut Out:Vec<Flag> = Vec::new();
+			let mut Out: Vec<Flag> = Vec::new();
 
 			for Export in Exports {
 				if let Some(Value) =
 					Decide(&Export.Name, &Export.Expression, Target)
-
 				{
 					Out.push(Flag {
-						Key:Export.Name,
+						Key: Export.Name,
 
 						Value,
 
-						Derivation:Label.clone(),
+						Derivation: Label.clone(),
 					});
 				}
 			}
@@ -122,11 +109,11 @@ pub fn Fn(
 				.filter_map(|Name| {
 					Decide(Name, Name, Target).map(|Value| {
 						Flag {
-							Key:(*Name).to_string(),
+							Key: (*Name).to_string(),
 
 							Value,
 
-							Derivation:Label.clone(),
+							Derivation: Label.clone(),
 						}
 					})
 				})
@@ -135,8 +122,7 @@ pub fn Fn(
 	}
 }
 
-fn Decide(Name:&str, Expression:&str, Target:&Target) -> Option<bool> {
-
+fn Decide(Name: &str, Expression: &str, Target: &Target) -> Option<bool> {
 	if Name == "isWebWorker" && Expression.contains("importScripts") {
 		return Some(Target.Worker);
 	}
@@ -148,8 +134,7 @@ fn Decide(Name:&str, Expression:&str, Target:&Target) -> Option<bool> {
 	By_Name(Name, Target)
 }
 
-fn By_Name(Name:&str, Target:&Target) -> Option<bool> {
-
+fn By_Name(Name: &str, Target: &Target) -> Option<bool> {
 	match Name {
 		"isWindows" => Some(Target.OS == "windows"),
 
@@ -194,7 +179,6 @@ fn By_Name(Name:&str, Target:&Target) -> Option<bool> {
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 enum Token {
-
 	Ident(String),
 
 	And,
@@ -208,13 +192,12 @@ enum Token {
 	Right,
 }
 
-fn Tokenize(Text:&str) -> Option<Vec<Token>> {
-
+fn Tokenize(Text: &str) -> Option<Vec<Token>> {
 	let Bytes = Text.as_bytes();
 
 	let mut Index = 0usize;
 
-	let mut Out:Vec<Token> = Vec::new();
+	let mut Out: Vec<Token> = Vec::new();
 
 	while Index < Bytes.len() {
 		let Byte = Bytes[Index];
@@ -299,16 +282,14 @@ fn Tokenize(Text:&str) -> Option<Vec<Token>> {
 }
 
 struct Parser<'a> {
+	Tokens: &'a [Token],
 
-	Tokens:&'a [Token],
+	At: usize,
 
-	At:usize,
-
-	Axes:&'a Target,
+	Axes: &'a Target,
 }
 
 impl Parser<'_> {
-
 	fn Or(&mut self) -> Option<bool> {
 		let mut Left = self.And()?;
 
@@ -373,7 +354,7 @@ impl Parser<'_> {
 		}
 	}
 
-	fn Value(&self, Name:&str) -> Option<bool> {
+	fn Value(&self, Name: &str) -> Option<bool> {
 		match Name {
 			"_isWindows" | "isWindows" => Some(self.Axes.OS == "windows"),
 
@@ -408,15 +389,14 @@ impl Parser<'_> {
 	}
 }
 
-fn Evaluate(Expression:&str, Target:&Target) -> Option<bool> {
-
+fn Evaluate(Expression: &str, Target: &Target) -> Option<bool> {
 	let Tokens = Tokenize(Expression)?;
 
 	if Tokens.is_empty() {
 		return None;
 	}
 
-	let mut Parser = Parser { Tokens:&Tokens, At:0, Axes:Target };
+	let mut Parser = Parser { Tokens: &Tokens, At: 0, Axes: Target };
 
 	let Value = Parser.Or()?;
 

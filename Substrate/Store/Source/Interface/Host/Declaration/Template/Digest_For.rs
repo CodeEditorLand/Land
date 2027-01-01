@@ -2,8 +2,7 @@
 
 /// SHA-256 over the template's identity, contract, host, ports, bindings,
 /// implementation and state.
-pub fn Fn(Each:&Type) -> String {
-
+pub fn Fn(Each: &Type) -> String {
 	let mut Bindings = Each.Bindings.clone();
 
 	Bindings.sort();
@@ -12,17 +11,11 @@ pub fn Fn(Each:&Type) -> String {
 
 	Operational::Seal::Digest::Fn(&[
 		&Each.ID,
-
 		&Each.Contract,
-
 		&Each.Host,
-
 		&Each.Ports.join(","),
-
 		&Bindings,
-
 		&Each.Implementation,
-
 		&Each.State,
 	])
 }

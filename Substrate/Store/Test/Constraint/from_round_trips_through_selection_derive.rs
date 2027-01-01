@@ -7,23 +7,19 @@
 
 #[test]
 fn Fn() {
-
 	let Compositions = LibraryStore::Contract::Composition::Defaults();
 
 	let Capabilities = LibraryStore::Contract::Capability::Defaults();
 
 	let Mountain = LibraryStore::Contract::Constraint::From::Fn(
 		"Mountain",
-
 		&[(String::from("tauri_ipc"), true)],
 	)
 	.expect("Mountain maps to a constraint row");
 
 	let Derived = LibraryStore::Contract::Selection::Derive::Fn(
 		&Mountain,
-
 		&Compositions,
-
 		&Capabilities,
 	)
 	.expect("Mountain row derives a selection");
@@ -34,10 +30,8 @@ fn Fn() {
 
 	let Web_Browser = LibraryStore::Contract::Constraint::From::Fn(
 		"Browser",
-
 		&[
 			(String::from("tauri_ipc"), false),
-
 			(String::from("mountain_providers"), false),
 		],
 	)
@@ -45,9 +39,7 @@ fn Fn() {
 
 	let Derived = LibraryStore::Contract::Selection::Derive::Fn(
 		&Web_Browser,
-
 		&Compositions,
-
 		&Capabilities,
 	)
 	.expect("web-browser row derives a selection");

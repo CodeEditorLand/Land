@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Root = Temp_Root("Tree");
 
 	let Authored = Root.join("Authored");
@@ -33,7 +32,6 @@ pub fn Fallback() -> i32 { T!(Or(None, 7)) }
 
 	fs::write(
 		Authored.join("Cargo.toml"),
-
 		"[package]\nname = \"Probe\"\nversion = \"0.0.0\"\n",
 	)
 	.expect("cargo");
@@ -44,7 +42,6 @@ pub fn Fallback() -> i32 { T!(Or(None, 7)) }
 
 	fs::write(
 		Authored.join("Source/Template.rs"),
-
 		r#"use Lexeme::L;
 L! {
 	local V
@@ -105,7 +102,6 @@ pub(crate) use V;
 
 	assert_eq!(
 		fs::read(Out.join("Assets/Data.txt")).expect("asset out"),
-
 		Asset_Bytes
 	);
 
@@ -117,30 +113,27 @@ pub(crate) use V;
 
 	assert_eq!(Report_Text, Summary.Manifest.Text());
 
-	let Parsed =
-		Report::Manifest::ReportManifest::Parse(&Report_Text).expect("report parses");
+	let Parsed = Report::Manifest::ReportManifest::Parse(&Report_Text)
+		.expect("report parses");
 
 	assert_eq!(Parsed, Summary.Manifest);
 
 	assert_eq!(Parsed.Len(), 3);
 
 	assert_eq!(
-		Report::Manifest::ReportManifest::Read(&Report_Path).expect("report reads"),
-
+		Report::Manifest::ReportManifest::Read(&Report_Path)
+			.expect("report reads"),
 		Summary.Manifest
 	);
 
-	let Theres:Vec<String> =
+	let Theres: Vec<String> =
 		Parsed.Entries.iter().map(|Each| Each.There.clone()).collect();
 
 	assert_eq!(
 		Theres,
-
 		vec![
 			String::from("Consumer.rs"),
-
 			String::from("Library.rs"),
-
 			String::from("Source/Template.rs")
 		]
 	);
@@ -195,7 +188,6 @@ pub(crate) use V;
 
 	assert_eq!(
 		fs::read_to_string(&Report_Path).expect("report text again"),
-
 		Report_Text
 	);
 
@@ -213,7 +205,6 @@ pub(crate) use V;
 use std::fs;
 
 use Evidential::Record::Word::Enum::RecordWord as Word;
-
 use Factory::{Report, Tree};
 
 use crate::Support::{

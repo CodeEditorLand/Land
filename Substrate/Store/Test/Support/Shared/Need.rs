@@ -6,12 +6,11 @@
 
 /// A need with no variant constraint.
 pub fn Fn(
-	From:&'static str,
+	From: &'static str,
 
-	Kind:&'static str,
+	Kind: &'static str,
 
-	Variant:&'static str,
+	Variant: &'static str,
 ) -> LibraryStore::Runtime::Poll::Need::PollNeed<'static> {
-
 	LibraryStore::Runtime::Poll::Need::PollNeed { From, Kind, Variant }
 }

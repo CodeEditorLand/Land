@@ -6,19 +6,18 @@
 
 /// One host row.
 pub fn Fn(
-	ID:&str,
+	ID: &str,
 
-	Root:&str,
+	Root: &str,
 
-	FrontendDist:&str,
+	FrontendDist: &str,
 ) -> LibraryStore::Interface::Host::Type {
-
 	LibraryStore::Interface::Host::Type {
-		FrontendDist:String::from(FrontendDist),
+		FrontendDist: String::from(FrontendDist),
 
-		ID:String::from(ID),
+		ID: String::from(ID),
 
-		Root:String::from(Root),
+		Root: String::from(Root),
 	}
 }
 

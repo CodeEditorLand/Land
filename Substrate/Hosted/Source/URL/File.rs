@@ -14,4 +14,4 @@
 //!   for callers that already hold a URI path string.
 
 /// Renders a `file://` URL for a path.
-pub fn Fn(Path:&str) -> String { format!("file://{Path}") }
+pub fn Fn(Path: &str) -> String { format!("file://{Path}") }

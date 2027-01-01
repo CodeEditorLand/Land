@@ -4,14 +4,14 @@
 /// `Scope::Baked` build-only rows: only `pub const ALL: &[(&str, &str)] =
 /// &[...]`. The resolver (`Get`, `Resolve`, `Expand`, `Tiers`) is owned by
 /// `Hosted::Environment::Baked::Snapshot`, which the consuming crate binds to
-/// `ALL`. The body is tokens rendered through `Compositional::Build::Render::Fn`
-/// (`quote!` + `prettyplease`), never string concatenation.
+/// `ALL`. The body is tokens rendered through
+/// `Compositional::Build::Render::Fn` (`quote!` + `prettyplease`), never string
+/// concatenation.
 pub fn Fn(
-	Environment:&BBTreeMap<String, String>,
+	Environment: &BBTreeMap<String, String>,
 
-	Discovered:&BBTreeSet<String>,
+	Discovered: &BBTreeSet<String>,
 ) -> String {
-
 	let Rows = Prewarm_Rows(Environment, Discovered);
 
 	let Pairs = Rows.iter().map(|(Key, Value)| quote! { (#Key, #Value) });
@@ -35,7 +35,6 @@ pub fn Fn(
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use quote::quote;
 
 use crate::{

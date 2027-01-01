@@ -6,17 +6,13 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("edges");
 
 	Connection::Write(
 		&At,
-
 		&[
 			Row("B", "Tree::Derive", "Key::Collect", "After", 2),
-
 			Row("A", "Tree::Derive", "Check::Run", "After", 1),
-
 			Row("Other", "Cascade::Run", "Check::Run", "Compose", 1),
 		],
 	)
@@ -24,7 +20,7 @@ fn Fn() {
 
 	let Edges = Connection::Edges::Fn(&At, "Tree::Derive").expect("edges");
 
-	let IDs:Vec<&str> = Edges.iter().map(|Each| Each.ID.as_str()).collect();
+	let IDs: Vec<&str> = Edges.iter().map(|Each| Each.ID.as_str()).collect();
 
 	assert_eq!(IDs, vec!["A", "B"]);
 

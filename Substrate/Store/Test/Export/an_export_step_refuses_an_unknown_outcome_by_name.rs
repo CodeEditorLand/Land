@@ -7,13 +7,12 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("outcome");
 
 	let Store = Fixture.Store();
 
 	let Unknown = LibraryStore::Workflow::Step::Type {
-		Outcome:String::from("Bogus"),
+		Outcome: String::from("Bogus"),
 		..Step()
 	};
 
@@ -22,21 +21,18 @@ fn Fn() {
 
 	assert!(
 		Fault.contains("Bogus"),
-
 		"the refusal must name the outcome, got: {Fault}"
 	);
 
 	assert!(
 		LibraryStore::Workflow::Step::Write(
 			&Store,
-
 			&[LibraryStore::Workflow::Step::Type {
-				Outcome:String::new(),
+				Outcome: String::new(),
 				..Step()
 			}]
 		)
 		.is_err(),
-
 		"an empty outcome is refused at write"
 	);
 }

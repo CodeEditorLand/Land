@@ -21,344 +21,312 @@ use super::{
 	Policy_Row,
 	Retryability,
 };
-
 use crate::Backoff::Policy::OperationClass as Backoff_Class;
 
 /// The one authored recovery policy per operation class.
-pub const Policies:&[Policy_Row] = &[
+pub const Policies: &[Policy_Row] = &[
 	Policy_Row {
+		Class: OperationClass::IPC_Request,
 
-		Class:OperationClass::IPC_Request,
+		Action: Action::Retry,
 
-		Action:Action::Retry,
+		Exhausted: Action::Report,
 
-		Exhausted:Action::Report,
+		Retryability: Retryability::Retryable,
 
-		Retryability:Retryability::Retryable,
+		Idempotency: Idempotency::Not_Idempotent,
 
-		Idempotency:Idempotency::Not_Idempotent,
+		Backoff_Class: Backoff_Class::Interactive,
 
-		Backoff_Class:Backoff_Class::Interactive,
+		Jitter: Jitter::None,
 
-		Jitter:Jitter::None,
+		Diagnostic_Code: "common.transport.unavailable",
 
-		Diagnostic_Code:"common.transport.unavailable",
-
-		Fallback_Route:"",
+		Fallback_Route: "",
 	},
-
 	Policy_Row {
+		Class: OperationClass::IPC_Notification,
 
-		Class:OperationClass::IPC_Notification,
+		Action: Action::Retry,
 
-		Action:Action::Retry,
+		Exhausted: Action::Degrade,
 
-		Exhausted:Action::Degrade,
+		Retryability: Retryability::Retryable,
 
-		Retryability:Retryability::Retryable,
+		Idempotency: Idempotency::Idempotent,
 
-		Idempotency:Idempotency::Idempotent,
+		Backoff_Class: Backoff_Class::Interactive,
 
-		Backoff_Class:Backoff_Class::Interactive,
+		Jitter: Jitter::None,
 
-		Jitter:Jitter::None,
+		Diagnostic_Code: "common.transport.unavailable",
 
-		Diagnostic_Code:"common.transport.unavailable",
-
-		Fallback_Route:"",
+		Fallback_Route: "",
 	},
-
 	Policy_Row {
+		Class: OperationClass::File_Read,
 
-		Class:OperationClass::File_Read,
+		Action: Action::Retry,
 
-		Action:Action::Retry,
+		Exhausted: Action::Report,
 
-		Exhausted:Action::Report,
+		Retryability: Retryability::Retryable,
 
-		Retryability:Retryability::Retryable,
+		Idempotency: Idempotency::Idempotent,
 
-		Idempotency:Idempotency::Idempotent,
+		Backoff_Class: Backoff_Class::Background,
 
-		Backoff_Class:Backoff_Class::Background,
+		Jitter: Jitter::None,
 
-		Jitter:Jitter::None,
+		Diagnostic_Code: "common.filesystem.io",
 
-		Diagnostic_Code:"common.filesystem.io",
-
-		Fallback_Route:"",
+		Fallback_Route: "",
 	},
-
 	Policy_Row {
+		Class: OperationClass::File_Write,
 
-		Class:OperationClass::File_Write,
+		Action: Action::Report,
 
-		Action:Action::Report,
+		Exhausted: Action::Report,
 
-		Exhausted:Action::Report,
+		Retryability: Retryability::Retryable,
 
-		Retryability:Retryability::Retryable,
+		Idempotency: Idempotency::Not_Idempotent,
 
-		Idempotency:Idempotency::Not_Idempotent,
+		Backoff_Class: Backoff_Class::Background,
 
-		Backoff_Class:Backoff_Class::Background,
+		Jitter: Jitter::None,
 
-		Jitter:Jitter::None,
+		Diagnostic_Code: "common.filesystem.io",
 
-		Diagnostic_Code:"common.filesystem.io",
-
-		Fallback_Route:"",
+		Fallback_Route: "",
 	},
-
 	Policy_Row {
+		Class: OperationClass::Configuration_Update,
 
-		Class:OperationClass::Configuration_Update,
+		Action: Action::Refuse,
 
-		Action:Action::Refuse,
+		Exhausted: Action::Refuse,
 
-		Exhausted:Action::Refuse,
+		Retryability: Retryability::Permanent,
 
-		Retryability:Retryability::Permanent,
+		Idempotency: Idempotency::Not_Idempotent,
 
-		Idempotency:Idempotency::Not_Idempotent,
+		Backoff_Class: Backoff_Class::Interactive,
 
-		Backoff_Class:Backoff_Class::Interactive,
+		Jitter: Jitter::None,
 
-		Jitter:Jitter::None,
+		Diagnostic_Code: "common.configuration.update",
 
-		Diagnostic_Code:"common.configuration.update",
-
-		Fallback_Route:"",
+		Fallback_Route: "",
 	},
-
 	Policy_Row {
+		Class: OperationClass::Storage_Update,
 
-		Class:OperationClass::Storage_Update,
+		Action: Action::Retry,
 
-		Action:Action::Retry,
+		Exhausted: Action::Report,
 
-		Exhausted:Action::Report,
+		Retryability: Retryability::Retryable,
 
-		Retryability:Retryability::Retryable,
+		Idempotency: Idempotency::Idempotent,
 
-		Idempotency:Idempotency::Idempotent,
+		Backoff_Class: Backoff_Class::Background,
 
-		Backoff_Class:Backoff_Class::Background,
+		Jitter: Jitter::None,
 
-		Jitter:Jitter::None,
+		Diagnostic_Code: "common.internal.unknown",
 
-		Diagnostic_Code:"common.internal.unknown",
-
-		Fallback_Route:"",
+		Fallback_Route: "",
 	},
-
 	Policy_Row {
+		Class: OperationClass::Process_Spawn,
 
-		Class:OperationClass::Process_Spawn,
+		Action: Action::Report,
 
-		Action:Action::Report,
+		Exhausted: Action::Report,
 
-		Exhausted:Action::Report,
+		Retryability: Retryability::Permanent,
 
-		Retryability:Retryability::Permanent,
+		Idempotency: Idempotency::Not_Idempotent,
 
-		Idempotency:Idempotency::Not_Idempotent,
+		Backoff_Class: Backoff_Class::Interactive,
 
-		Backoff_Class:Backoff_Class::Interactive,
+		Jitter: Jitter::None,
 
-		Jitter:Jitter::None,
+		Diagnostic_Code: "common.external-service.failed",
 
-		Diagnostic_Code:"common.external-service.failed",
-
-		Fallback_Route:"",
+		Fallback_Route: "",
 	},
-
 	Policy_Row {
+		Class: OperationClass::Search_Run,
 
-		Class:OperationClass::Search_Run,
+		Action: Action::Degrade,
 
-		Action:Action::Degrade,
+		Exhausted: Action::Degrade,
 
-		Exhausted:Action::Degrade,
+		Retryability: Retryability::Permanent,
 
-		Retryability:Retryability::Permanent,
+		Idempotency: Idempotency::Idempotent,
 
-		Idempotency:Idempotency::Idempotent,
+		Backoff_Class: Backoff_Class::Background,
 
-		Backoff_Class:Backoff_Class::Background,
+		Jitter: Jitter::None,
 
-		Jitter:Jitter::None,
+		Diagnostic_Code: "common.transport.timeout",
 
-		Diagnostic_Code:"common.transport.timeout",
-
-		Fallback_Route:"",
+		Fallback_Route: "",
 	},
-
 	Policy_Row {
+		Class: OperationClass::Terminal_Write,
 
-		Class:OperationClass::Terminal_Write,
+		Action: Action::Degrade,
 
-		Action:Action::Degrade,
+		Exhausted: Action::Degrade,
 
-		Exhausted:Action::Degrade,
+		Retryability: Retryability::Permanent,
 
-		Retryability:Retryability::Permanent,
+		Idempotency: Idempotency::Idempotent,
 
-		Idempotency:Idempotency::Idempotent,
+		Backoff_Class: Backoff_Class::Interactive,
 
-		Backoff_Class:Backoff_Class::Interactive,
+		Jitter: Jitter::None,
 
-		Jitter:Jitter::None,
+		Diagnostic_Code: "common.transport.unavailable",
 
-		Diagnostic_Code:"common.transport.unavailable",
-
-		Fallback_Route:"",
+		Fallback_Route: "",
 	},
-
 	Policy_Row {
+		Class: OperationClass::Provider_Request,
 
-		Class:OperationClass::Provider_Request,
+		Action: Action::Fallback,
 
-		Action:Action::Fallback,
+		Exhausted: Action::Fallback,
 
-		Exhausted:Action::Fallback,
+		Retryability: Retryability::Retryable,
 
-		Retryability:Retryability::Retryable,
+		Idempotency: Idempotency::Idempotent,
 
-		Idempotency:Idempotency::Idempotent,
+		Backoff_Class: Backoff_Class::Activation,
 
-		Backoff_Class:Backoff_Class::Activation,
+		Jitter: Jitter::None,
 
-		Jitter:Jitter::None,
+		Diagnostic_Code: "common.provider.invocation",
 
-		Diagnostic_Code:"common.provider.invocation",
-
-		Fallback_Route:"builtin",
+		Fallback_Route: "builtin",
 	},
-
 	Policy_Row {
+		Class: OperationClass::Extension_Activate,
 
-		Class:OperationClass::Extension_Activate,
+		Action: Action::Report,
 
-		Action:Action::Report,
+		Exhausted: Action::Report,
 
-		Exhausted:Action::Report,
+		Retryability: Retryability::Permanent,
 
-		Retryability:Retryability::Permanent,
+		Idempotency: Idempotency::Not_Idempotent,
 
-		Idempotency:Idempotency::Not_Idempotent,
+		Backoff_Class: Backoff_Class::Activation,
 
-		Backoff_Class:Backoff_Class::Activation,
+		Jitter: Jitter::None,
 
-		Jitter:Jitter::None,
+		Diagnostic_Code: "common.provider.registration",
 
-		Diagnostic_Code:"common.provider.registration",
-
-		Fallback_Route:"",
+		Fallback_Route: "",
 	},
-
 	Policy_Row {
+		Class: OperationClass::Telemetry_Capture,
 
-		Class:OperationClass::Telemetry_Capture,
+		Action: Action::Retry,
 
-		Action:Action::Retry,
+		Exhausted: Action::Degrade,
 
-		Exhausted:Action::Degrade,
+		Retryability: Retryability::Retryable,
 
-		Retryability:Retryability::Retryable,
+		Idempotency: Idempotency::Idempotent,
 
-		Idempotency:Idempotency::Idempotent,
+		Backoff_Class: Backoff_Class::Background,
 
-		Backoff_Class:Backoff_Class::Background,
+		Jitter: Jitter::None,
 
-		Jitter:Jitter::None,
+		Diagnostic_Code: "common.transport.unavailable",
 
-		Diagnostic_Code:"common.transport.unavailable",
-
-		Fallback_Route:"",
+		Fallback_Route: "",
 	},
-
 	Policy_Row {
+		Class: OperationClass::State_Recovery,
 
-		Class:OperationClass::State_Recovery,
+		Action: Action::Retry,
 
-		Action:Action::Retry,
+		Exhausted: Action::Report,
 
-		Exhausted:Action::Report,
+		Retryability: Retryability::Retryable,
 
-		Retryability:Retryability::Retryable,
+		Idempotency: Idempotency::Idempotent,
 
-		Idempotency:Idempotency::Idempotent,
+		Backoff_Class: Backoff_Class::Background,
 
-		Backoff_Class:Backoff_Class::Background,
+		Jitter: Jitter::None,
 
-		Jitter:Jitter::None,
+		Diagnostic_Code: "common.state.lock-poisoned",
 
-		Diagnostic_Code:"common.state.lock-poisoned",
-
-		Fallback_Route:"",
+		Fallback_Route: "",
 	},
-
 	Policy_Row {
+		Class: OperationClass::Stream_Open,
 
-		Class:OperationClass::Stream_Open,
+		Action: Action::Refuse,
 
-		Action:Action::Refuse,
+		Exhausted: Action::Refuse,
 
-		Exhausted:Action::Refuse,
+		Retryability: Retryability::Retryable,
 
-		Retryability:Retryability::Retryable,
+		Idempotency: Idempotency::Not_Idempotent,
 
-		Idempotency:Idempotency::Not_Idempotent,
+		Backoff_Class: Backoff_Class::Stream,
 
-		Backoff_Class:Backoff_Class::Stream,
+		Jitter: Jitter::None,
 
-		Jitter:Jitter::None,
+		Diagnostic_Code: "common.transport.unavailable",
 
-		Diagnostic_Code:"common.transport.unavailable",
-
-		Fallback_Route:"",
+		Fallback_Route: "",
 	},
-
 	Policy_Row {
+		Class: OperationClass::Build_Operation,
 
-		Class:OperationClass::Build_Operation,
+		Action: Action::Fatal,
 
-		Action:Action::Fatal,
+		Exhausted: Action::Fatal,
 
-		Exhausted:Action::Fatal,
+		Retryability: Retryability::Permanent,
 
-		Retryability:Retryability::Permanent,
+		Idempotency: Idempotency::Not_Idempotent,
 
-		Idempotency:Idempotency::Not_Idempotent,
+		Backoff_Class: Backoff_Class::Background,
 
-		Backoff_Class:Backoff_Class::Background,
+		Jitter: Jitter::None,
 
-		Jitter:Jitter::None,
+		Diagnostic_Code: "common.internal.unknown",
 
-		Diagnostic_Code:"common.internal.unknown",
-
-		Fallback_Route:"",
+		Fallback_Route: "",
 	},
-
 	Policy_Row {
+		Class: OperationClass::Readiness_Probe,
 
-		Class:OperationClass::Readiness_Probe,
+		Action: Action::Retry,
 
-		Action:Action::Retry,
+		Exhausted: Action::Report,
 
-		Exhausted:Action::Report,
+		Retryability: Retryability::Retryable,
 
-		Retryability:Retryability::Retryable,
+		Idempotency: Idempotency::Idempotent,
 
-		Idempotency:Idempotency::Idempotent,
+		Backoff_Class: Backoff_Class::Activation,
 
-		Backoff_Class:Backoff_Class::Activation,
+		Jitter: Jitter::Equal,
 
-		Jitter:Jitter::Equal,
+		Diagnostic_Code: "common.transport.unavailable",
 
-		Diagnostic_Code:"common.transport.unavailable",
-
-		Fallback_Route:"",
+		Fallback_Route: "",
 	},
 ];

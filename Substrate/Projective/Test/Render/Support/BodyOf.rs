@@ -1,6 +1,6 @@
 //! # Projective::Test::Render::Support::BodyOf
 
-pub fn Fn(Text:&str) -> &str { Text.split("\n\n").nth(4).unwrap_or("") }
+pub fn Fn(Text: &str) -> &str { Text.split("\n\n").nth(4).unwrap_or("") }
 
 use std::path::Path;
 
@@ -17,7 +17,6 @@ use Projective::{
 		Table::Fn as Table,
 	},
 };
-
 use Tabular::Record::Descriptor::{
 	Key_Mode::DescriptorKey_Mode as Key_Mode,
 	RecordDescriptor as Descriptor,

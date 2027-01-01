@@ -20,11 +20,11 @@
 )]
 #[serde(default)]
 pub struct VSCodeTypeMember {
-	pub Name:String,
+	pub Name: String,
 
-	pub Kind:String,
+	pub Kind: String,
 
-	pub Signature:String,
+	pub Signature: String,
 }
 
 /// One unresolved type hole of a declared type.
@@ -33,9 +33,9 @@ pub struct VSCodeTypeMember {
 )]
 #[serde(default)]
 pub struct VSCodeTypeHole {
-	pub Expected:String,
+	pub Expected: String,
 
-	pub Text:String,
+	pub Text: String,
 }
 
 Family! {

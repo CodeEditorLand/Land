@@ -59,11 +59,10 @@ Family! {
 }
 
 /// Collect every key family from the tables that already hold them.
-pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
+pub fn Collect(Store: &Path) -> Result<Vec<Type>, String> {
+	let mut Out: Vec<Type> = Vec::new();
 
-	let mut Out:Vec<Type> = Vec::new();
-
-	let mut Elements:BBTreeSet<String> = BBTreeSet::new();
+	let mut Elements: BBTreeSet<String> = BBTreeSet::new();
 
 	for Each in crate::Contract::Capability::Read(Store)? {
 		if !Each.Provided_By.is_empty() {
@@ -87,16 +86,17 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 	// read-only store tables; read them concurrently on the shared Hosted Rayon
 	// pool (wasm sequential) and fold in family order below; Out is sorted by
 	// key afterwards.
-	let Families:Vec<Tabular::Record::Descriptor::RecordDescriptor> =
+	let Families: Vec<Tabular::Record::Descriptor::RecordDescriptor> =
 		crate::Foundation::Family::All::Fn()
 			.into_iter()
 			.filter(|Family| Family.Visibility() != "Internal")
 			.collect();
 
-	let Read_Family = |Family:&Tabular::Record::Descriptor::RecordDescriptor| -> Vec<Type> {
-		let Name = Family.Name();
+	let Read_Family =
+		|Family: &Tabular::Record::Descriptor::RecordDescriptor| -> Vec<Type> {
+			let Name = Family.Name();
 
-		match Family.Key_Mode() {
+			match Family.Key_Mode() {
 			Tabular::Record::Descriptor::Key_Mode::DescriptorKey_Mode::None => Vec::new(),
 
 			Tabular::Record::Descriptor::Key_Mode::DescriptorKey_Mode::Summary => {
@@ -126,29 +126,27 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 					.collect()
 			},
 		}
-	};
+		};
 
 	#[cfg(not(target_family = "wasm"))]
-	let Family_Rows:Vec<Vec<Type>> =
+	let Family_Rows: Vec<Vec<Type>> =
 		Hosted::Execution::Rayon::Map(&Families, |Family| Read_Family(Family));
 
 	#[cfg(target_family = "wasm")]
-	let Family_Rows:Vec<Vec<Type>> = Families
-		.iter()
-		.map(|Family| Read_Family(Family))
-		.collect();
+	let Family_Rows: Vec<Vec<Type>> =
+		Families.iter().map(|Family| Read_Family(Family)).collect();
 
 	for Rows in Family_Rows {
 		Out.extend(Rows);
 	}
 
-	let mut Push = |Family:&str, ID:&str, Source:&str| {
+	let mut Push = |Family: &str, ID: &str, Source: &str| {
 		Out.push(Type {
-			Family:Family.to_string(),
+			Family: Family.to_string(),
 
-			ID:ID.to_string(),
+			ID: ID.to_string(),
 
-			Source:Source.to_string(),
+			Source: Source.to_string(),
 		});
 	};
 
@@ -164,7 +162,7 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 
 	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
 
-	let mut Seen:BBTreeSet<String> = BBTreeSet::new();
+	let mut Seen: BBTreeSet<String> = BBTreeSet::new();
 
 	for Each in &Out {
 		if Each.Family.is_empty() || Each.ID.is_empty() {
@@ -173,7 +171,6 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 
 		S!(Guard(
 			Seen.insert(Each.Key()),
-
 			format!("duplicate key `{}`", Each.Key())
 		));
 	}

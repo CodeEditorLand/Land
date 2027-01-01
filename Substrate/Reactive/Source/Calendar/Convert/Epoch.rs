@@ -11,8 +11,7 @@
 //! - `YYYY-MM-DDTHH:MM:SSZ` and optional offsets only.
 
 /// Seconds since the Unix epoch for an ISO-8601 instant.
-pub fn Fn(At:&str) -> Option<i64> {
-
+pub fn Fn(At: &str) -> Option<i64> {
 	let Text = At.trim();
 
 	let Sign_At = Text
@@ -41,16 +40,14 @@ pub fn Fn(At:&str) -> Option<i64> {
 			if Hours_Text.len() != 2
 				|| Minutes_Text.len() != 2
 				|| !Hours_Text.bytes().all(|Byte| Byte.is_ascii_digit())
-
 				|| !Minutes_Text.bytes().all(|Byte| Byte.is_ascii_digit())
-
 			{
 				return None;
 			}
 
-			let Hours:i64 = Hours_Text.parse().ok()?;
+			let Hours: i64 = Hours_Text.parse().ok()?;
 
-			let Minutes:i64 = Minutes_Text.parse().ok()?;
+			let Minutes: i64 = Minutes_Text.parse().ok()?;
 
 			if Hours > 23 || Minutes > 59 {
 				return None;
@@ -68,11 +65,11 @@ pub fn Fn(At:&str) -> Option<i64> {
 
 	let mut Parts = Date.split('-');
 
-	let Year:i64 = Parts.next()?.parse().ok()?;
+	let Year: i64 = Parts.next()?.parse().ok()?;
 
-	let Month:i64 = Parts.next()?.parse().ok()?;
+	let Month: i64 = Parts.next()?.parse().ok()?;
 
-	let Day:i64 = Parts.next()?.parse().ok()?;
+	let Day: i64 = Parts.next()?.parse().ok()?;
 
 	if Parts.next().is_some() || !(1..=12).contains(&Month) {
 		return None;
@@ -84,24 +81,20 @@ pub fn Fn(At:&str) -> Option<i64> {
 
 	let mut Clock = Time.split(':');
 
-	let Hour:i64 = Clock.next()?.parse().ok()?;
+	let Hour: i64 = Clock.next()?.parse().ok()?;
 
-	let Minute:i64 = Clock.next()?.parse().ok()?;
+	let Minute: i64 = Clock.next()?.parse().ok()?;
 
-	let Second:i64 = match Clock.next() {
+	let Second: i64 = match Clock.next() {
 		Some(Text) => Text.parse().ok()?,
 
 		None => 0,
 	};
 
 	if Clock.next().is_some()
-
 		|| !(0..=23).contains(&Hour)
-
 		|| !(0..=59).contains(&Minute)
-
 		|| !(0..=59).contains(&Second)
-
 	{
 		return None;
 	}

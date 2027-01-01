@@ -16,8 +16,7 @@
 //!   `Context::default().with_typescript()`); no option is guessed here.
 
 /// Print one OXC AST node through `oxc_codegen` with the given context.
-pub fn Fn<T:Gen>(Node:&T, Context:Context) -> String {
-
+pub fn Fn<T: Gen>(Node: &T, Context: Context) -> String {
 	let mut Generator = Codegen::new();
 
 	Node.print(&mut Generator, Context);

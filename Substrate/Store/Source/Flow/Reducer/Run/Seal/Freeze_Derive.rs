@@ -10,8 +10,7 @@
 //! - Runs inside the caller's transaction (`Family::Txn`).
 
 /// Derive Freeze rows.
-pub fn Fn(Store:&Path) -> Result<String, String> {
-
+pub fn Fn(Store: &Path) -> Result<String, String> {
 	let Rows = crate::Build::Freeze::Derive::Fn(Store)?;
 
 	let Count = crate::Build::Freeze::Write(Store, &Rows)?;

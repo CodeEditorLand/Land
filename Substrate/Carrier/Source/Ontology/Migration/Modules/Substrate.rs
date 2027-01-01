@@ -2,19 +2,20 @@
 //!
 //! ## Contract
 //!
-//! - File-granular module inventory rows for module files owned by Substrate (Hosted/Reactor/Store/Tabular/Fact and other Substrates);
-//!   each row records the file path, its inline module names and the shared namespace classification.
+//! - File-granular module inventory rows for module files owned by Substrate
+//!   (Hosted/Reactor/Store/Tabular/Fact and other Substrates); each row records
+//!   the file path, its inline module names and the shared namespace
+//!   classification.
 //!
 //! ## Limits
 //!
 //! - Data only; validation lives in `Validation::Validate_Modules`.
-use super::ModuleFileRow;
-
-use super::super::Entry::DeclarationOrigin;
+use super::{super::Entry::DeclarationOrigin, ModuleFileRow};
 
 const P0: &str = "Substrate/Composite/Source/Carrier.rs";
 
-const P1: &str = "Substrate/Composite/Source/Foundation/Coordinate/Coordinate.rs";
+const P1: &str =
+	"Substrate/Composite/Source/Foundation/Coordinate/Coordinate.rs";
 
 const P2: &str = "Substrate/Composite/Source/Foundation/Coordinate.rs";
 
@@ -24,9 +25,11 @@ const P4: &str = "Substrate/Composite/Source/Foundation/Delta.rs";
 
 const P5: &str = "Substrate/Composite/Source/Foundation/Native/Contract.rs";
 
-const P6: &str = "Substrate/Composite/Source/Foundation/Native/Double/Empty_Environment.rs";
+const P6: &str =
+	"Substrate/Composite/Source/Foundation/Native/Double/Empty_Environment.rs";
 
-const P7: &str = "Substrate/Composite/Source/Foundation/Native/Double/Fixed_Clock.rs";
+const P7: &str =
+	"Substrate/Composite/Source/Foundation/Native/Double/Fixed_Clock.rs";
 
 const P8: &str = "Substrate/Composite/Source/Foundation/Native/Double.rs";
 
@@ -46,7 +49,8 @@ const P15: &str = "Substrate/Composite/Source/Material/Provider/Empty.rs";
 
 const P16: &str = "Substrate/Composite/Source/Material/Provider/Provider.rs";
 
-const P17: &str = "Substrate/Composite/Source/Material/Provider/Qualification.rs";
+const P17: &str =
+	"Substrate/Composite/Source/Material/Provider/Qualification.rs";
 
 const P18: &str = "Substrate/Composite/Source/Material/Provider.rs";
 
@@ -82,23 +86,30 @@ const P33: &str = "Substrate/Composite/Source/Vocabulary/Export/Export.rs";
 
 const P34: &str = "Substrate/Composite/Source/Vocabulary/Export.rs";
 
-const P35: &str = "Substrate/Composite/Source/Vocabulary/Predicate/Compose/All.rs";
+const P35: &str =
+	"Substrate/Composite/Source/Vocabulary/Predicate/Compose/All.rs";
 
-const P36: &str = "Substrate/Composite/Source/Vocabulary/Predicate/Compose/Any.rs";
+const P36: &str =
+	"Substrate/Composite/Source/Vocabulary/Predicate/Compose/Any.rs";
 
-const P37: &str = "Substrate/Composite/Source/Vocabulary/Predicate/Compose/Not.rs";
+const P37: &str =
+	"Substrate/Composite/Source/Vocabulary/Predicate/Compose/Not.rs";
 
 const P38: &str = "Substrate/Composite/Source/Vocabulary/Predicate/Compose.rs";
 
 const P39: &str = "Substrate/Composite/Source/Vocabulary/Predicate/Contract.rs";
 
-const P40: &str = "Substrate/Composite/Source/Vocabulary/Predicate/Match/Contains.rs";
+const P40: &str =
+	"Substrate/Composite/Source/Vocabulary/Predicate/Match/Contains.rs";
 
-const P41: &str = "Substrate/Composite/Source/Vocabulary/Predicate/Match/Equals.rs";
+const P41: &str =
+	"Substrate/Composite/Source/Vocabulary/Predicate/Match/Equals.rs";
 
-const P42: &str = "Substrate/Composite/Source/Vocabulary/Predicate/Match/Prefix.rs";
+const P42: &str =
+	"Substrate/Composite/Source/Vocabulary/Predicate/Match/Prefix.rs";
 
-const P43: &str = "Substrate/Composite/Source/Vocabulary/Predicate/Match/Suffix.rs";
+const P43: &str =
+	"Substrate/Composite/Source/Vocabulary/Predicate/Match/Suffix.rs";
 
 const P44: &str = "Substrate/Composite/Source/Vocabulary/Predicate/Match.rs";
 
@@ -166,7 +177,8 @@ const P75: &str = "Substrate/Compositional/Source/Environment/Manifest.rs";
 
 const P76: &str = "Substrate/Compositional/Source/Environment/Parse.rs";
 
-const P77: &str = "Substrate/Compositional/Source/Environment/Prewarm/Prewarm_Rows.rs";
+const P77: &str =
+	"Substrate/Compositional/Source/Environment/Prewarm/Prewarm_Rows.rs";
 
 const P78: &str = "Substrate/Compositional/Source/Environment/Prewarm.rs";
 
@@ -192,11 +204,14 @@ const P88: &str = "Substrate/Compositional/Source/Graph/Structure/Attribute.rs";
 
 const P89: &str = "Substrate/Compositional/Source/Graph/Structure/Cell.rs";
 
-const P90: &str = "Substrate/Compositional/Source/Graph/Structure/Connection.rs";
+const P90: &str =
+	"Substrate/Compositional/Source/Graph/Structure/Connection.rs";
 
-const P91: &str = "Substrate/Compositional/Source/Graph/Structure/Connective.rs";
+const P91: &str =
+	"Substrate/Compositional/Source/Graph/Structure/Connective.rs";
 
-const P92: &str = "Substrate/Compositional/Source/Graph/Structure/Fold_Error.rs";
+const P92: &str =
+	"Substrate/Compositional/Source/Graph/Structure/Fold_Error.rs";
 
 const P93: &str = "Substrate/Compositional/Source/Graph/Structure/Port.rs";
 
@@ -206,9 +221,11 @@ const P95: &str = "Substrate/Compositional/Source/Graph/Vocabulary/Edge.rs";
 
 const P96: &str = "Substrate/Compositional/Source/Graph/Vocabulary/Node.rs";
 
-const P97: &str = "Substrate/Compositional/Source/Graph/Vocabulary/Port_Direction.rs";
+const P97: &str =
+	"Substrate/Compositional/Source/Graph/Vocabulary/Port_Direction.rs";
 
-const P98: &str = "Substrate/Compositional/Source/Graph/Vocabulary/Port_Kind.rs";
+const P98: &str =
+	"Substrate/Compositional/Source/Graph/Vocabulary/Port_Kind.rs";
 
 const P99: &str = "Substrate/Compositional/Source/Graph/Vocabulary.rs";
 
@@ -284,7 +301,8 @@ const P139: &str = "Substrate/Console/Source/Telemetry/Emit.rs";
 
 const P140: &str = "Substrate/Console/Source/Telemetry/Runtime/Diagnostics.rs";
 
-const P141: &str = "Substrate/Console/Source/Telemetry/Runtime/Identity/Clock.rs";
+const P141: &str =
+	"Substrate/Console/Source/Telemetry/Runtime/Identity/Clock.rs";
 
 const P142: &str = "Substrate/Console/Source/Telemetry/Runtime/Identity.rs";
 
@@ -322,15 +340,18 @@ const P158: &str = "Substrate/Constructive/Source/Library.rs";
 
 const P159: &str = "Substrate/Constructive/Source/Registry/Contract.rs";
 
-const P160: &str = "Substrate/Constructive/Source/Registry/Fixpoint/Expanded.rs";
+const P160: &str =
+	"Substrate/Constructive/Source/Registry/Fixpoint/Expanded.rs";
 
-const P161: &str = "Substrate/Constructive/Source/Registry/Fixpoint/Fold/Fold_Registry.rs";
+const P161: &str =
+	"Substrate/Constructive/Source/Registry/Fixpoint/Fold/Fold_Registry.rs";
 
 const P162: &str = "Substrate/Constructive/Source/Registry/Fixpoint/Fold.rs";
 
 const P163: &str = "Substrate/Constructive/Source/Registry/Fixpoint/Settle.rs";
 
-const P164: &str = "Substrate/Constructive/Source/Registry/Fixpoint/Settlement.rs";
+const P164: &str =
+	"Substrate/Constructive/Source/Registry/Fixpoint/Settlement.rs";
 
 const P165: &str = "Substrate/Constructive/Source/Registry/Fixpoint.rs";
 
@@ -342,21 +363,28 @@ const P168: &str = "Substrate/Constructive/Source/Registry.rs";
 
 const P169: &str = "Substrate/Constructive/Source/Requirement/Binary.rs";
 
-const P170: &str = "Substrate/Constructive/Source/Requirement/Declaration/Table.rs";
+const P170: &str =
+	"Substrate/Constructive/Source/Requirement/Declaration/Table.rs";
 
-const P171: &str = "Substrate/Constructive/Source/Requirement/Declaration/Validate.rs";
+const P171: &str =
+	"Substrate/Constructive/Source/Requirement/Declaration/Validate.rs";
 
 const P172: &str = "Substrate/Constructive/Source/Requirement/Declaration.rs";
 
-const P175: &str = "Substrate/Constructive/Source/Requirement/Requirements_Test/Models.rs";
+const P175: &str =
+	"Substrate/Constructive/Source/Requirement/Requirements_Test/Models.rs";
 
-const P176: &str = "Substrate/Constructive/Source/Requirement/Requirements_Test/Repository.rs";
+const P176: &str =
+	"Substrate/Constructive/Source/Requirement/Requirements_Test/Repository.rs";
 
-const P177: &str = "Substrate/Constructive/Source/Requirement/Requirements_Test/Store.rs";
+const P177: &str =
+	"Substrate/Constructive/Source/Requirement/Requirements_Test/Store.rs";
 
-const P178: &str = "Substrate/Constructive/Source/Requirement/Requirements_Test/Support.rs";
+const P178: &str =
+	"Substrate/Constructive/Source/Requirement/Requirements_Test/Support.rs";
 
-const P179: &str = "Substrate/Constructive/Source/Requirement/Requirements_Test.rs";
+const P179: &str =
+	"Substrate/Constructive/Source/Requirement/Requirements_Test.rs";
 
 const P180: &str = "Substrate/Constructive/Source/Requirement.rs";
 
@@ -404,9 +432,11 @@ const P201: &str = "Substrate/Eliminate/Source/Stage/Emit.rs";
 
 const P202: &str = "Substrate/Eliminate/Source/Stage/Source.rs";
 
-const P203: &str = "Substrate/Eliminate/Source/Stage/TypeScript/Analysis/Counter.rs";
+const P203: &str =
+	"Substrate/Eliminate/Source/Stage/TypeScript/Analysis/Counter.rs";
 
-const P204: &str = "Substrate/Eliminate/Source/Stage/TypeScript/Analysis/Scan.rs";
+const P204: &str =
+	"Substrate/Eliminate/Source/Stage/TypeScript/Analysis/Scan.rs";
 
 const P205: &str = "Substrate/Eliminate/Source/Stage/TypeScript/Analysis.rs";
 
@@ -420,21 +450,28 @@ const P209: &str = "Substrate/Eliminate/Source/Stage/TypeScript/Function.rs";
 
 const P210: &str = "Substrate/Eliminate/Source/Stage/TypeScript/Support.rs";
 
-const P211: &str = "Substrate/Eliminate/Source/Stage/TypeScript/Tests/Bindings.rs";
+const P211: &str =
+	"Substrate/Eliminate/Source/Stage/TypeScript/Tests/Bindings.rs";
 
-const P212: &str = "Substrate/Eliminate/Source/Stage/TypeScript/Tests/Exports.rs";
+const P212: &str =
+	"Substrate/Eliminate/Source/Stage/TypeScript/Tests/Exports.rs";
 
-const P213: &str = "Substrate/Eliminate/Source/Stage/TypeScript/Tests/FreeNames.rs";
+const P213: &str =
+	"Substrate/Eliminate/Source/Stage/TypeScript/Tests/FreeNames.rs";
 
-const P214: &str = "Substrate/Eliminate/Source/Stage/TypeScript/Tests/Functions/Call.rs";
+const P214: &str =
+	"Substrate/Eliminate/Source/Stage/TypeScript/Tests/Functions/Call.rs";
 
 const P215: &str = "Substrate/Eliminate/Source/Stage/TypeScript/Tests/Functions/Expressions.rs";
 
-const P216: &str = "Substrate/Eliminate/Source/Stage/TypeScript/Tests/Functions/Kept.rs";
+const P216: &str =
+	"Substrate/Eliminate/Source/Stage/TypeScript/Tests/Functions/Kept.rs";
 
-const P217: &str = "Substrate/Eliminate/Source/Stage/TypeScript/Tests/Functions.rs";
+const P217: &str =
+	"Substrate/Eliminate/Source/Stage/TypeScript/Tests/Functions.rs";
 
-const P218: &str = "Substrate/Eliminate/Source/Stage/TypeScript/Tests/Support.rs";
+const P218: &str =
+	"Substrate/Eliminate/Source/Stage/TypeScript/Tests/Support.rs";
 
 const P219: &str = "Substrate/Eliminate/Source/Stage/TypeScript/Tests.rs";
 
@@ -442,49 +479,63 @@ const P220: &str = "Substrate/Eliminate/Source/Stage/TypeScript.rs";
 
 const P221: &str = "Substrate/Eliminate/Source/Stage.rs";
 
-const P222: &str = "Substrate/Eliminate/Source/Transform/Analyze/Count/ExprCounter.rs";
+const P222: &str =
+	"Substrate/Eliminate/Source/Transform/Analyze/Count/ExprCounter.rs";
 
 const P223: &str = "Substrate/Eliminate/Source/Transform/Analyze/Count.rs";
 
 const P224: &str = "Substrate/Eliminate/Source/Transform/Analyze/Live/Before/BeforeIdentifiers.rs";
 
-const P225: &str = "Substrate/Eliminate/Source/Transform/Analyze/Live/Before.rs";
+const P225: &str =
+	"Substrate/Eliminate/Source/Transform/Analyze/Live/Before.rs";
 
 const P226: &str = "Substrate/Eliminate/Source/Transform/Analyze/Live/Collect/FreeIdentifierCollector.rs";
 
-const P227: &str = "Substrate/Eliminate/Source/Transform/Analyze/Live/Collect.rs";
+const P227: &str =
+	"Substrate/Eliminate/Source/Transform/Analyze/Live/Collect.rs";
 
-const P228: &str = "Substrate/Eliminate/Source/Transform/Analyze/Live/Move/MoveDetector.rs";
+const P228: &str =
+	"Substrate/Eliminate/Source/Transform/Analyze/Live/Move/MoveDetector.rs";
 
 const P229: &str = "Substrate/Eliminate/Source/Transform/Analyze/Live/Move.rs";
 
 const P230: &str = "Substrate/Eliminate/Source/Transform/Analyze/Live.rs";
 
-const P231: &str = "Substrate/Eliminate/Source/Transform/Analyze/Safe/Check/FreeNames.rs";
+const P231: &str =
+	"Substrate/Eliminate/Source/Transform/Analyze/Safe/Check/FreeNames.rs";
 
-const P232: &str = "Substrate/Eliminate/Source/Transform/Analyze/Safe/Check/MentionCheck.rs";
+const P232: &str =
+	"Substrate/Eliminate/Source/Transform/Analyze/Safe/Check/MentionCheck.rs";
 
-const P233: &str = "Substrate/Eliminate/Source/Transform/Analyze/Safe/Check/QuietCheck.rs";
+const P233: &str =
+	"Substrate/Eliminate/Source/Transform/Analyze/Safe/Check/QuietCheck.rs";
 
 const P234: &str = "Substrate/Eliminate/Source/Transform/Analyze/Safe/Check.rs";
 
 const P235: &str = "Substrate/Eliminate/Source/Transform/Analyze/Safe/Measure/EffectDetector.rs";
 
-const P236: &str = "Substrate/Eliminate/Source/Transform/Analyze/Safe/Measure/NodeCounter.rs";
+const P236: &str =
+	"Substrate/Eliminate/Source/Transform/Analyze/Safe/Measure/NodeCounter.rs";
 
 const P237: &str = "Substrate/Eliminate/Source/Transform/Analyze/Safe/Measure/UnsafeDetector.rs";
 
-const P238: &str = "Substrate/Eliminate/Source/Transform/Analyze/Safe/Measure.rs";
+const P238: &str =
+	"Substrate/Eliminate/Source/Transform/Analyze/Safe/Measure.rs";
 
-const P239: &str = "Substrate/Eliminate/Source/Transform/Analyze/Safe/Support.rs";
+const P239: &str =
+	"Substrate/Eliminate/Source/Transform/Analyze/Safe/Support.rs";
 
-const P240: &str = "Substrate/Eliminate/Source/Transform/Analyze/Safe/Tests/Count.rs";
+const P240: &str =
+	"Substrate/Eliminate/Source/Transform/Analyze/Safe/Tests/Count.rs";
 
-const P241: &str = "Substrate/Eliminate/Source/Transform/Analyze/Safe/Tests/Liveness.rs";
+const P241: &str =
+	"Substrate/Eliminate/Source/Transform/Analyze/Safe/Tests/Liveness.rs";
 
-const P242: &str = "Substrate/Eliminate/Source/Transform/Analyze/Safe/Tests/Safety.rs";
+const P242: &str =
+	"Substrate/Eliminate/Source/Transform/Analyze/Safe/Tests/Safety.rs";
 
-const P243: &str = "Substrate/Eliminate/Source/Transform/Analyze/Safe/Tests/Support.rs";
+const P243: &str =
+	"Substrate/Eliminate/Source/Transform/Analyze/Safe/Tests/Support.rs";
 
 const P244: &str = "Substrate/Eliminate/Source/Transform/Analyze/Safe/Tests.rs";
 
@@ -494,17 +545,21 @@ const P246: &str = "Substrate/Eliminate/Source/Transform/Analyze/Splice/Support/
 
 const P247: &str = "Substrate/Eliminate/Source/Transform/Analyze/Splice/Support/Await/AwaitFinder.rs";
 
-const P248: &str = "Substrate/Eliminate/Source/Transform/Analyze/Splice/Support/Await.rs";
+const P248: &str =
+	"Substrate/Eliminate/Source/Transform/Analyze/Splice/Support/Await.rs";
 
 const P249: &str = "Substrate/Eliminate/Source/Transform/Analyze/Splice/Support/Effect/Before.rs";
 
 const P250: &str = "Substrate/Eliminate/Source/Transform/Analyze/Splice/Support/Effect/Effects.rs";
 
-const P251: &str = "Substrate/Eliminate/Source/Transform/Analyze/Splice/Support/Effect.rs";
+const P251: &str =
+	"Substrate/Eliminate/Source/Transform/Analyze/Splice/Support/Effect.rs";
 
-const P252: &str = "Substrate/Eliminate/Source/Transform/Analyze/Splice/Support/Value.rs";
+const P252: &str =
+	"Substrate/Eliminate/Source/Transform/Analyze/Splice/Support/Value.rs";
 
-const P253: &str = "Substrate/Eliminate/Source/Transform/Analyze/Splice/Support.rs";
+const P253: &str =
+	"Substrate/Eliminate/Source/Transform/Analyze/Splice/Support.rs";
 
 const P254: &str = "Substrate/Eliminate/Source/Transform/Analyze/Splice.rs";
 
@@ -512,17 +567,22 @@ const P255: &str = "Substrate/Eliminate/Source/Transform/Analyze.rs";
 
 const P256: &str = "Substrate/Eliminate/Source/Transform/Apply/Preserve.rs";
 
-const P257: &str = "Substrate/Eliminate/Source/Transform/Apply/PreservePass/Locator.rs";
+const P257: &str =
+	"Substrate/Eliminate/Source/Transform/Apply/PreservePass/Locator.rs";
 
-const P258: &str = "Substrate/Eliminate/Source/Transform/Apply/PreservePass/Struct.rs";
+const P258: &str =
+	"Substrate/Eliminate/Source/Transform/Apply/PreservePass/Struct.rs";
 
 const P259: &str = "Substrate/Eliminate/Source/Transform/Apply/PreservePass.rs";
 
-const P260: &str = "Substrate/Eliminate/Source/Transform/Apply/Rewrite/Replacer.rs";
+const P260: &str =
+	"Substrate/Eliminate/Source/Transform/Apply/Rewrite/Replacer.rs";
 
-const P261: &str = "Substrate/Eliminate/Source/Transform/Apply/Rewrite/Struct.rs";
+const P261: &str =
+	"Substrate/Eliminate/Source/Transform/Apply/Rewrite/Struct.rs";
 
-const P262: &str = "Substrate/Eliminate/Source/Transform/Apply/Rewrite/Substitutor.rs";
+const P262: &str =
+	"Substrate/Eliminate/Source/Transform/Apply/Rewrite/Substitutor.rs";
 
 const P263: &str = "Substrate/Eliminate/Source/Transform/Apply/Rewrite.rs";
 
@@ -536,7 +596,8 @@ const P267: &str = "Substrate/Eliminate/Source/Transform/Decide.rs";
 
 const P268: &str = "Substrate/Eliminate/Source/Transform/Locate/Edit.rs";
 
-const P269: &str = "Substrate/Eliminate/Source/Transform/Locate/Find/Struct_Finder.rs";
+const P269: &str =
+	"Substrate/Eliminate/Source/Transform/Locate/Find/Struct_Finder.rs";
 
 const P270: &str = "Substrate/Eliminate/Source/Transform/Locate/Find.rs";
 
@@ -548,7 +609,8 @@ const P273: &str = "Substrate/Eliminate/Source/Transform/Test/Inlined/Basic.rs";
 
 const P274: &str = "Substrate/Eliminate/Source/Transform/Test/Inlined/Clone.rs";
 
-const P275: &str = "Substrate/Eliminate/Source/Transform/Test/Inlined/Container.rs";
+const P275: &str =
+	"Substrate/Eliminate/Source/Transform/Test/Inlined/Container.rs";
 
 const P276: &str = "Substrate/Eliminate/Source/Transform/Test/Inlined/Field.rs";
 
@@ -570,15 +632,19 @@ const P284: &str = "Substrate/Eliminate/Test/Integration/BinaryParens.rs";
 
 const P285: &str = "Substrate/Eliminate/Test/Integration/Chaining/Chain.rs";
 
-const P286: &str = "Substrate/Eliminate/Test/Integration/Chaining/ClosureCaptureKept.rs";
+const P286: &str =
+	"Substrate/Eliminate/Test/Integration/Chaining/ClosureCaptureKept.rs";
 
-const P287: &str = "Substrate/Eliminate/Test/Integration/Chaining/MtimeChain.rs";
+const P287: &str =
+	"Substrate/Eliminate/Test/Integration/Chaining/MtimeChain.rs";
 
 const P288: &str = "Substrate/Eliminate/Test/Integration/Chaining.rs";
 
-const P289: &str = "Substrate/Eliminate/Test/Integration/Control/MatchScrutinee.rs";
+const P289: &str =
+	"Substrate/Eliminate/Test/Integration/Control/MatchScrutinee.rs";
 
-const P290: &str = "Substrate/Eliminate/Test/Integration/Control/TypeAnnotation.rs";
+const P290: &str =
+	"Substrate/Eliminate/Test/Integration/Control/TypeAnnotation.rs";
 
 const P291: &str = "Substrate/Eliminate/Test/Integration/Control.rs";
 
@@ -586,19 +652,24 @@ const P292: &str = "Substrate/Eliminate/Test/Integration/Kept/MultiUseKept.rs";
 
 const P293: &str = "Substrate/Eliminate/Test/Integration/Kept.rs";
 
-const P294: &str = "Substrate/Eliminate/Test/Integration/Literal/BorrowInline.rs";
+const P294: &str =
+	"Substrate/Eliminate/Test/Integration/Literal/BorrowInline.rs";
 
 const P295: &str = "Substrate/Eliminate/Test/Integration/Literal/CastExpr.rs";
 
-const P296: &str = "Substrate/Eliminate/Test/Integration/Literal/StructLiteral.rs";
+const P296: &str =
+	"Substrate/Eliminate/Test/Integration/Literal/StructLiteral.rs";
 
 const P297: &str = "Substrate/Eliminate/Test/Integration/Literal.rs";
 
-const P298: &str = "Substrate/Eliminate/Test/Integration/Support/CompileSupport/ScratchDir.rs";
+const P298: &str =
+	"Substrate/Eliminate/Test/Integration/Support/CompileSupport/ScratchDir.rs";
 
-const P299: &str = "Substrate/Eliminate/Test/Integration/Support/CompileSupport.rs";
+const P299: &str =
+	"Substrate/Eliminate/Test/Integration/Support/CompileSupport.rs";
 
-const P300: &str = "Substrate/Eliminate/Test/Integration/Support/TransformSupport.rs";
+const P300: &str =
+	"Substrate/Eliminate/Test/Integration/Support/TransformSupport.rs";
 
 const P301: &str = "Substrate/Eliminate/Test/Integration/Support.rs";
 
@@ -614,9 +685,11 @@ const P306: &str = "Substrate/Eliminate/Test/Syntactic/Kept.rs";
 
 const P307: &str = "Substrate/Eliminate/Test/Syntactic/Mountain/Await.rs";
 
-const P308: &str = "Substrate/Eliminate/Test/Syntactic/Mountain/Binding/Argument.rs";
+const P308: &str =
+	"Substrate/Eliminate/Test/Syntactic/Mountain/Binding/Argument.rs";
 
-const P309: &str = "Substrate/Eliminate/Test/Syntactic/Mountain/Binding/Scope.rs";
+const P309: &str =
+	"Substrate/Eliminate/Test/Syntactic/Mountain/Binding/Scope.rs";
 
 const P310: &str = "Substrate/Eliminate/Test/Syntactic/Mountain/Binding.rs";
 
@@ -888,11 +961,14 @@ const P443: &str = "Substrate/Hosted/Source/Persistence.rs";
 
 const P444: &str = "Substrate/Hosted/Source/Platform/Memory.rs";
 
-const P445: &str = "Substrate/Hosted/Source/Platform/Process/Supervisor/Log_Record.rs";
+const P445: &str =
+	"Substrate/Hosted/Source/Platform/Process/Supervisor/Log_Record.rs";
 
-const P446: &str = "Substrate/Hosted/Source/Platform/Process/Supervisor/Readiness_Probe.rs";
+const P446: &str =
+	"Substrate/Hosted/Source/Platform/Process/Supervisor/Readiness_Probe.rs";
 
-const P447: &str = "Substrate/Hosted/Source/Platform/Process/Supervisor/Supervisor_State.rs";
+const P447: &str =
+	"Substrate/Hosted/Source/Platform/Process/Supervisor/Supervisor_State.rs";
 
 const P448: &str = "Substrate/Hosted/Source/Platform/Process/Supervisor.rs";
 
@@ -1426,7 +1502,8 @@ const P716: &str = "Substrate/Store/Source/Build/Check/Run/Family.rs";
 
 const P717: &str = "Substrate/Store/Source/Build/Check/Run/Key.rs";
 
-const P718: &str = "Substrate/Store/Source/Build/Check/Run/Model/Projections.rs";
+const P718: &str =
+	"Substrate/Store/Source/Build/Check/Run/Model/Projections.rs";
 
 const P719: &str = "Substrate/Store/Source/Build/Check/Run/Model/Sources.rs";
 
@@ -1448,7 +1525,8 @@ const P727: &str = "Substrate/Store/Source/Build/Freeze/Platform.rs";
 
 const P728: &str = "Substrate/Store/Source/Build/Freeze.rs";
 
-const P729: &str = "Substrate/Store/Source/Build/Generation/Artifact/Machine.rs";
+const P729: &str =
+	"Substrate/Store/Source/Build/Generation/Artifact/Machine.rs";
 
 const P730: &str = "Substrate/Store/Source/Build/Generation/Artifact.rs";
 
@@ -1466,19 +1544,24 @@ const P736: &str = "Substrate/Store/Source/Build/Migration.rs";
 
 const P737: &str = "Substrate/Store/Source/Build/Model.rs";
 
-const P738: &str = "Substrate/Store/Source/Build/Projector/Render/Inventory/Catalog.rs";
+const P738: &str =
+	"Substrate/Store/Source/Build/Projector/Render/Inventory/Catalog.rs";
 
-const P739: &str = "Substrate/Store/Source/Build/Projector/Render/Inventory/Surface.rs";
+const P739: &str =
+	"Substrate/Store/Source/Build/Projector/Render/Inventory/Surface.rs";
 
 const P740: &str = "Substrate/Store/Source/Build/Projector/Render/Inventory.rs";
 
 const P741: &str = "Substrate/Store/Source/Build/Projector/Render/Lifecycle.rs";
 
-const P742: &str = "Substrate/Store/Source/Build/Projector/Render/Projection/Contract.rs";
+const P742: &str =
+	"Substrate/Store/Source/Build/Projector/Render/Projection/Contract.rs";
 
-const P743: &str = "Substrate/Store/Source/Build/Projector/Render/Projection/Recipe.rs";
+const P743: &str =
+	"Substrate/Store/Source/Build/Projector/Render/Projection/Recipe.rs";
 
-const P744: &str = "Substrate/Store/Source/Build/Projector/Render/Projection.rs";
+const P744: &str =
+	"Substrate/Store/Source/Build/Projector/Render/Projection.rs";
 
 const P745: &str = "Substrate/Store/Source/Build/Projector/Render.rs";
 
@@ -1610,17 +1693,22 @@ const P808: &str = "Substrate/Store/Source/Interface/Exchange.rs";
 
 const P809: &str = "Substrate/Store/Source/Interface/Export.rs";
 
-const P810: &str = "Substrate/Store/Source/Interface/Host/Declaration/Contract.rs";
+const P810: &str =
+	"Substrate/Store/Source/Interface/Host/Declaration/Contract.rs";
 
-const P811: &str = "Substrate/Store/Source/Interface/Host/Declaration/Template.rs";
+const P811: &str =
+	"Substrate/Store/Source/Interface/Host/Declaration/Template.rs";
 
 const P812: &str = "Substrate/Store/Source/Interface/Host/Declaration.rs";
 
-const P813: &str = "Substrate/Store/Source/Interface/Host/Dispersion/Override.rs";
+const P813: &str =
+	"Substrate/Store/Source/Interface/Host/Dispersion/Override.rs";
 
-const P814: &str = "Substrate/Store/Source/Interface/Host/Dispersion/Provider.rs";
+const P814: &str =
+	"Substrate/Store/Source/Interface/Host/Dispersion/Provider.rs";
 
-const P815: &str = "Substrate/Store/Source/Interface/Host/Dispersion/Substitution.rs";
+const P815: &str =
+	"Substrate/Store/Source/Interface/Host/Dispersion/Substitution.rs";
 
 const P816: &str = "Substrate/Store/Source/Interface/Host/Dispersion.rs";
 
@@ -1650,7 +1738,8 @@ const P828: &str = "Substrate/Store/Source/Inventory/Query.rs";
 
 const P829: &str = "Substrate/Store/Source/Inventory/S2/Address/Gate.rs";
 
-const P830: &str = "Substrate/Store/Source/Inventory/S2/Address/Query/Filters.rs";
+const P830: &str =
+	"Substrate/Store/Source/Inventory/S2/Address/Query/Filters.rs";
 
 const P831: &str = "Substrate/Store/Source/Inventory/S2/Address/Query/Rows.rs";
 
@@ -1766,15 +1855,18 @@ const P886: &str = "Substrate/Store/Source/Runtime/CLI/Run/Action/Mutate.rs";
 
 const P887: &str = "Substrate/Store/Source/Runtime/CLI/Run/Action.rs";
 
-const P888: &str = "Substrate/Store/Source/Runtime/CLI/Run/Inspect/Observations.rs";
+const P888: &str =
+	"Substrate/Store/Source/Runtime/CLI/Run/Inspect/Observations.rs";
 
 const P889: &str = "Substrate/Store/Source/Runtime/CLI/Run/Inspect/Records.rs";
 
 const P890: &str = "Substrate/Store/Source/Runtime/CLI/Run/Inspect.rs";
 
-const P891: &str = "Substrate/Store/Source/Runtime/CLI/Run/Lifecycle/Mutation.rs";
+const P891: &str =
+	"Substrate/Store/Source/Runtime/CLI/Run/Lifecycle/Mutation.rs";
 
-const P892: &str = "Substrate/Store/Source/Runtime/CLI/Run/Lifecycle/Support.rs";
+const P892: &str =
+	"Substrate/Store/Source/Runtime/CLI/Run/Lifecycle/Support.rs";
 
 const P893: &str = "Substrate/Store/Source/Runtime/CLI/Run/Lifecycle.rs";
 
@@ -1786,7 +1878,8 @@ const P896: &str = "Substrate/Store/Source/Runtime/CLI/Run/Query.rs";
 
 const P897: &str = "Substrate/Store/Source/Runtime/CLI/Run/Table/Catalogue.rs";
 
-const P898: &str = "Substrate/Store/Source/Runtime/CLI/Run/Table/Derivations.rs";
+const P898: &str =
+	"Substrate/Store/Source/Runtime/CLI/Run/Table/Derivations.rs";
 
 const P899: &str = "Substrate/Store/Source/Runtime/CLI/Run/Table.rs";
 
@@ -2000,7 +2093,8 @@ const P1003: &str = "Substrate/Store/Test/Support/Interface/DialectFamily.rs";
 
 const P1004: &str = "Substrate/Store/Test/Support/Interface/Export.rs";
 
-const P1005: &str = "Substrate/Store/Test/Support/Interface/ExportDialectCheck.rs";
+const P1005: &str =
+	"Substrate/Store/Test/Support/Interface/ExportDialectCheck.rs";
 
 const P1006: &str = "Substrate/Store/Test/Support/Interface/ExportFamily.rs";
 
@@ -2132,9 +2226,11 @@ const P1070: &str = "Substrate/Syntactic/Source/TypeScript/Machine/Convert.rs";
 
 const P1071: &str = "Substrate/Syntactic/Source/TypeScript/Machine/Entry.rs";
 
-const P1072: &str = "Substrate/Syntactic/Source/TypeScript/Machine/Impl/Analysis.rs";
+const P1072: &str =
+	"Substrate/Syntactic/Source/TypeScript/Machine/Impl/Analysis.rs";
 
-const P1073: &str = "Substrate/Syntactic/Source/TypeScript/Machine/Impl/Emission.rs";
+const P1073: &str =
+	"Substrate/Syntactic/Source/TypeScript/Machine/Impl/Emission.rs";
 
 const P1074: &str = "Substrate/Syntactic/Source/TypeScript/Machine/Impl.rs";
 
@@ -2144,7 +2240,8 @@ const P1076: &str = "Substrate/Syntactic/Source/TypeScript/Machine/Render.rs";
 
 const P1077: &str = "Substrate/Syntactic/Source/TypeScript/Machine.rs";
 
-const P1078: &str = "Substrate/Syntactic/Source/TypeScript/Model/Declare/Kind.rs";
+const P1078: &str =
+	"Substrate/Syntactic/Source/TypeScript/Model/Declare/Kind.rs";
 
 const P1079: &str = "Substrate/Syntactic/Source/TypeScript/Model/Declare.rs";
 
@@ -2228,23 +2325,29 @@ const P1118: &str = "Substrate/Tabular/Source/Storage/Row.rs";
 
 const P1119: &str = "Substrate/Tabular/Source/Storage/Table/Cache.rs";
 
-const P1120: &str = "Substrate/Tabular/Source/Storage/Table/Contract/Capability.rs";
+const P1120: &str =
+	"Substrate/Tabular/Source/Storage/Table/Contract/Capability.rs";
 
-const P1121: &str = "Substrate/Tabular/Source/Storage/Table/Contract/Command.rs";
+const P1121: &str =
+	"Substrate/Tabular/Source/Storage/Table/Contract/Command.rs";
 
 const P1122: &str = "Substrate/Tabular/Source/Storage/Table/Contract/Fact.rs";
 
-const P1123: &str = "Substrate/Tabular/Source/Storage/Table/Contract/Service.rs";
+const P1123: &str =
+	"Substrate/Tabular/Source/Storage/Table/Contract/Service.rs";
 
 const P1124: &str = "Substrate/Tabular/Source/Storage/Table/Contract.rs";
 
 const P1125: &str = "Substrate/Tabular/Source/Storage/Table/Derived.rs";
 
-const P1126: &str = "Substrate/Tabular/Source/Storage/Table/Foundation/Identity.rs";
+const P1126: &str =
+	"Substrate/Tabular/Source/Storage/Table/Foundation/Identity.rs";
 
-const P1127: &str = "Substrate/Tabular/Source/Storage/Table/Foundation/Runtime.rs";
+const P1127: &str =
+	"Substrate/Tabular/Source/Storage/Table/Foundation/Runtime.rs";
 
-const P1128: &str = "Substrate/Tabular/Source/Storage/Table/Foundation/Store.rs";
+const P1128: &str =
+	"Substrate/Tabular/Source/Storage/Table/Foundation/Store.rs";
 
 const P1129: &str = "Substrate/Tabular/Source/Storage/Table/Foundation.rs";
 
@@ -2276,7 +2379,8 @@ const P1142: &str = "Substrate/Tabular/Source/Storage/Table/Structure/Fault.rs";
 
 const P1143: &str = "Substrate/Tabular/Source/Storage/Table/Structure/Flow.rs";
 
-const P1144: &str = "Substrate/Tabular/Source/Storage/Table/Structure/Record.rs";
+const P1144: &str =
+	"Substrate/Tabular/Source/Storage/Table/Structure/Record.rs";
 
 const P1145: &str = "Substrate/Tabular/Source/Storage/Table/Structure.rs";
 
@@ -2338,7 +2442,8 @@ const P1173: &str = "Substrate/Hosted/Source/Execution/Spawn.rs";
 
 const P1174: &str = "Substrate/Hosted/Source/Identity.rs";
 
-const P1175: &str = "Substrate/Hosted/Source/Platform/Process/Supervisor/Runtime.rs";
+const P1175: &str =
+	"Substrate/Hosted/Source/Platform/Process/Supervisor/Runtime.rs";
 
 const P1176: &str = "Substrate/Tabular/Source/Query/Filter/Predicate.rs";
 
@@ -2451,2441 +2556,8591 @@ const P1229: &str = "Substrate/Factory/Source/Tree/Summary.rs";
 const P1230: &str = "Substrate/Factory/Source/Tree/Walk.rs";
 
 pub static FILES: &[ModuleFileRow::Struct] = &[
-	ModuleFileRow::Struct { Path: P0, Modules: &["AtlasNodeBody", "CoordinateBody", "MaterialBody", "ProposalBody"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P2, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P3, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P4, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P5, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P6, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P7, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P8, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P9, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P10, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P11, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P12, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P13, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P14, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P15, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P16, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P17, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P18, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P19, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P20, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P21, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P22, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P23, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P24, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P25, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P26, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P27, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P28, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P29, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P30, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P31, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P32, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P33, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P34, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P35, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P36, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P37, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P38, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P39, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P40, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P41, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P42, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P43, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P44, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P45, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P46, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P47, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P48, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P49, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P50, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P51, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P52, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P53, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P54, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P55, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P56, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P57, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P58, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P59, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P60, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P61, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P62, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P63, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P64, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P65, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P66, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P67, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P68, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P69, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P70, Modules: &["GraphAttributeBody", "GraphCellBody", "GraphConnectionBody", "GraphConnectiveBody", "GraphNodeBody", "GraphPortBody"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P71, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P72, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P73, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P74, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P75, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P76, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P77, Modules: &["Tests"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P78, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P79, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P80, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P81, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P82, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P83, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P84, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P85, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P86, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P87, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P88, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P89, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P90, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P91, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P92, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P93, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P94, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P95, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P96, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P97, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P98, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P99, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P100, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P101, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P102, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P103, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P104, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P105, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P106, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P107, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P108, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P109, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P110, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P111, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P112, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P118, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P119, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P120, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P121, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P122, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P123, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P124, Modules: &["TelemetryEventBody", "TelemetryMetricBody", "TelemetrySpanBody"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P125, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P126, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P127, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P128, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P129, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P130, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P131, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P132, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P133, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P134, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P135, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P136, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P137, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P138, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P139, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P140, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P141, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P142, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P143, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P144, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P145, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P146, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P147, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P148, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P149, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P150, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P151, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P152, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P153, Modules: &["RequirementBody"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P154, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P155, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P156, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P157, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P158, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P159, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P160, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P161, Modules: &["Tests"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P162, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P163, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P164, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P165, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P166, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P167, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P168, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P169, Modules: &["Tests"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P170, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P171, Modules: &["Tests"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P172, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P175, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P176, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P177, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P178, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P179, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P180, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P181, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P182, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P183, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P184, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P185, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P186, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P187, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P188, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P189, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P190, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P191, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P192, Modules: &["FailureBody", "OptionsBody"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P193, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P194, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P195, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P196, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P197, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P198, Modules: &["Tests"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P199, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P200, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P201, Modules: &["Tests"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P202, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P203, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P204, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P205, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P206, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P207, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P208, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P209, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P210, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P211, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P212, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P213, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P214, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P215, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P216, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P217, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P218, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P219, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P220, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P221, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P222, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P223, Modules: &["Tests"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P224, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P225, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P226, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P227, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P228, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P229, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P230, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P231, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P232, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P233, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P234, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P235, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P236, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P237, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P238, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P239, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P240, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P241, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P242, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P243, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P244, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P245, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P246, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P247, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P248, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P249, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P250, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P251, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P252, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P253, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P254, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P255, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P256, Modules: &["Tests"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P257, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P258, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P259, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P260, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P261, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P262, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P263, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P264, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P265, Modules: &["Tests"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P266, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P267, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P268, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P269, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P270, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P271, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P272, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P273, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P274, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P275, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P276, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P277, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P278, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P279, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P280, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P281, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P282, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P283, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P284, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P285, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P286, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P287, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P288, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P289, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P290, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P291, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P292, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P293, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P294, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P295, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P296, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P297, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P298, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P299, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P300, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P301, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P302, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P303, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P304, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P305, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P306, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P307, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P308, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P309, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P310, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P311, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P312, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P313, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P314, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P315, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P316, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P317, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P318, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P319, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P320, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P321, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P322, Modules: &["RecordFields"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P323, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P324, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P325, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P326, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P327, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P328, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P329, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P330, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P331, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P332, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P333, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P334, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P335, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P336, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P337, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P338, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P339, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P340, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P341, Modules: &["DeclarationBody"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P342, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P343, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P344, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P345, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P346, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P347, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P348, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P349, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P350, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P351, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P352, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P353, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P354, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P355, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P356, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P357, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P358, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P359, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P360, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P361, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P362, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P363, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P364, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P365, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P366, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P367, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P368, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P369, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P370, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P371, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P372, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P373, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P374, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P375, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P376, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P377, Modules: &["Tests"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P378, Modules: &["Tests"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P379, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P380, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P381, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P382, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P383, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P384, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P385, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P386, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P387, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P388, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P389, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P390, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P391, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P392, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P393, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P394, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P395, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P396, Modules: &["Message_Catalog_Test", "Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P397, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P398, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P399, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P400, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P401, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P402, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P403, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P404, Modules: &["Tests"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P405, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P406, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P407, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P408, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P409, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P410, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P411, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P412, Modules: &["Tests"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P413, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P414, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P415, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P416, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P417, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P418, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P419, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P420, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P421, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P422, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P423, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P424, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P425, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P426, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P427, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P428, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P429, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P430, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P431, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P432, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P433, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P434, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P435, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P436, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P437, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P438, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P439, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P440, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P441, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P442, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P443, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P444, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P445, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P446, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P447, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P448, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P449, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P450, Modules: &["Registry", "Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P451, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P452, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P453, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P454, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P455, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P456, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P457, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P458, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P459, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P460, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P461, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P462, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P463, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P464, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P465, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P466, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P467, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P468, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P469, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P470, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P471, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P472, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P473, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P474, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P475, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P476, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P477, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P478, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P479, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P480, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P481, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P482, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P483, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P484, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P485, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P486, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P487, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P488, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P489, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P490, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P491, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P492, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P493, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P494, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P495, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P496, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P497, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P498, Modules: &["Recovery"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P499, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P500, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P501, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P502, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P503, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P504, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P505, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P506, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P507, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P508, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P509, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P510, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P511, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P512, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P513, Modules: &["Result"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P514, Modules: &["Under"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P515, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P516, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P517, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P518, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P519, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P520, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P521, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P522, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P523, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P524, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P525, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P526, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P527, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P530, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P531, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P532, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P533, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P534, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P535, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P536, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P537, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P538, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P539, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P540, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P541, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P542, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P543, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P544, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P545, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P546, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P547, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P548, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P549, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P550, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P551, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P552, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P553, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P554, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P555, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P556, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P557, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P558, Modules: &["BlockBody", "DeclarationBody", "TableBody"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P559, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P560, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P561, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P562, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P563, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P564, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P565, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P566, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P567, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P568, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P569, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P570, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P571, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P572, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P573, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P574, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P575, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P576, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P577, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P578, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P579, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P580, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P581, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P582, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P583, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P584, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P585, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P586, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P587, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P588, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P589, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P590, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P591, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P592, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P593, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P594, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P595, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P596, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P597, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P598, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P599, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P600, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P601, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P602, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P603, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P604, Modules: &["ActivationBody", "ContextBody", "CueBody", "GuardBody", "InvocationBody", "ReceiptBody"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P605, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P606, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P607, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P608, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P609, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P610, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P611, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P612, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P613, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P614, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P615, Modules: &["ProjectionBody", "ProjectionColumnBody", "ProjectionPlanBody", "RenderCellBody"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P616, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P617, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P620, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P621, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P622, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P623, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P624, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P625, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P626, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P627, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P628, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P629, Modules: &["CaptureRingBody", "EntryBody", "SpanBody", "WatchBody"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P630, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P631, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P632, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P633, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P634, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P635, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P636, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P637, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P638, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P639, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P640, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P641, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P642, Modules: &["ScheduleBody"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P643, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P644, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P645, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P646, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P647, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P648, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P649, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P650, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P651, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P652, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P653, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P654, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P655, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P656, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P657, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P658, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P659, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P660, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P661, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P662, Modules: &["Tests"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P663, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P664, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P665, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P666, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P667, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P668, Modules: &["Tests"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P669, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P670, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P671, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P672, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P673, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P674, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P675, Modules: &["Tests"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P676, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P677, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P678, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P679, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P680, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P681, Modules: &["Grouped_Leading", "Split"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P682, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P683, Modules: &["CellBody"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P684, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P685, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P686, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P687, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P688, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P689, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P690, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P691, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P692, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P693, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P694, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P695, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P696, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P697, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P698, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P699, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P700, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P701, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P702, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P703, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P704, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P705, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P706, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P707, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P708, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P709, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P710, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P711, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P712, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P713, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P714, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P715, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P716, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P717, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P718, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P719, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P720, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P721, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P722, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P723, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P724, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P725, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P726, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P727, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P728, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P729, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P730, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P731, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P732, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P733, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P734, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P735, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P736, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P737, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P738, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P739, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P740, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P741, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P742, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P743, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P744, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P745, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P746, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P747, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P748, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P749, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P750, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P751, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P752, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P753, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P754, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P755, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P756, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P757, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P758, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P759, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P760, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P761, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P762, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P763, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P764, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P765, Modules: &["Body", "Tests"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P766, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P767, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P768, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P769, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P770, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P771, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P772, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P773, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P774, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P775, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P776, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P777, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P778, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P779, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P780, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P781, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P782, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P783, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P784, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P785, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P786, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P787, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P788, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P789, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P790, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P791, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P792, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P793, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P794, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P795, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P796, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P797, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P798, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P799, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P800, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P801, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P802, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P803, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P804, Modules: &["Collector", "IPC", "Marker", "Mechanism", "Plane", "Provider", "Status"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P805, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P806, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P807, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P808, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P809, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P810, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P811, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P812, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P813, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P814, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P815, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P816, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P817, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P818, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P819, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P820, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P821, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P822, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P823, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P824, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P825, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P826, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P827, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P828, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P829, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P830, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P831, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P832, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P833, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P834, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P835, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P836, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P837, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P838, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P839, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P840, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P841, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P842, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P843, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P844, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P845, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P846, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P847, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P848, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P849, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P850, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P851, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P852, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P853, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P854, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P855, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P856, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P857, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P858, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P859, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P860, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P861, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P862, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P863, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P864, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P865, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P866, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P867, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P868, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P869, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P870, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P871, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P872, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P873, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P874, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P875, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P876, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P877, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P878, Modules: &["Tests"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P879, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P880, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P881, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P882, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P883, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P884, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P885, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P886, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P887, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P888, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P889, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P890, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P891, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P892, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P893, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P894, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P895, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P896, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P897, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P898, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P899, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P900, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P901, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P902, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P903, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P904, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P905, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P906, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P907, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P908, Modules: &["Tests"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P909, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P910, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P911, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P912, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P913, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P914, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P915, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P916, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P917, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P918, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P919, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P920, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P921, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P922, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P923, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P924, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P925, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P926, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P927, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P928, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P929, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P930, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P931, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P932, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P933, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P934, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P935, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P936, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P937, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P938, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P939, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P940, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P941, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P942, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P943, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P944, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P945, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P946, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P947, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P948, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P949, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P950, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P951, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P952, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P953, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P954, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P955, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P956, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P957, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P958, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P959, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P960, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P961, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P962, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P963, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P964, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P965, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P966, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P967, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P968, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P969, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P970, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P971, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P972, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P973, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P974, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P975, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P976, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P977, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P978, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P979, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P980, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P981, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P982, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P983, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P984, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P985, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P986, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P987, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P988, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P989, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P990, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P991, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P992, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P993, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P994, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P995, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P996, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P997, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P998, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P999, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1000, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1001, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1002, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1003, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1004, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1005, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1006, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1007, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1008, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1009, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1010, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1011, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1012, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1013, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1014, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1015, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1016, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1017, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1018, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1019, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1020, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1021, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1022, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1023, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1024, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1025, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1026, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1027, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1028, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1029, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1030, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1031, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1032, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1033, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1034, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1035, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1036, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1037, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1038, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1039, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1040, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1041, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1042, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1043, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1044, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1045, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1046, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1047, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1048, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1049, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1050, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1051, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1052, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1053, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1054, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1056, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1057, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1058, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1059, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1060, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1061, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1062, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1063, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1064, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1065, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1066, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1067, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1068, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1069, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1070, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1071, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1072, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1073, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1074, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1075, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1076, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1077, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1078, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1079, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1080, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1081, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1082, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1083, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1084, Modules: &["Ast", "CSS", "Codegen", "Diagnostics", "Parser", "Semantic", "SourceMap", "Syntax", "Transformer", "Tsrs", "Tsrs::Ast", "Tsrs::Contentmapper", "Tsrs::Core", "Tsrs::Diagnostics", "Tsrs::Execute", "Tsrs::Scanner", "Tsrs::Vfs"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1085, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1086, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1087, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1088, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1089, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1090, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1091, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1092, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1093, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1094, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1095, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1096, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1097, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1098, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1099, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1100, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1101, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1102, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1103, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1104, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1105, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1106, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1107, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1108, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1109, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1110, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1111, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1112, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1113, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1114, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1115, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1116, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1117, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1118, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1119, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1120, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1121, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1122, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1123, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1124, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1125, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1126, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1127, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1128, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1129, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1130, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1131, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1132, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1133, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1134, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1135, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1136, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1137, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1138, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1139, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1140, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1141, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1142, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1143, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1144, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1145, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1146, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1147, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1148, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1149, Modules: &["Tests"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1150, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1151, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1152, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1153, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1154, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1155, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1156, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1157, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1158, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1159, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1160, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1161, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1162, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1163, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1164, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1165, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1166, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1167, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1168, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1169, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1170, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1171, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1172, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1173, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1174, Modules: &["Random", "UUID"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1175, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1176, Modules: &["Operator"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1177, Modules: &["Value"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1178, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-
-	ModuleFileRow::Struct { Path: P1179, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1180, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1181, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1182, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1183, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1184, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1185, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1186, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1187, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1188, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1189, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1190, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1191, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1192, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1193, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1194, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1195, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1196, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1197, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1198, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1199, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1200, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1201, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1202, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1203, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1204, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1205, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1206, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1207, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1208, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1209, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1210, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1211, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1212, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1213, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1214, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1215, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1216, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1217, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1218, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1219, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1220, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1221, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1222, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1223, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1224, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1225, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1226, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1227, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1228, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1229, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-
-	ModuleFileRow::Struct { Path: P1230, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
+	ModuleFileRow::Struct {
+		Path: P0,
+		Modules: &[
+			"AtlasNodeBody",
+			"CoordinateBody",
+			"MaterialBody",
+			"ProposalBody",
+		],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P2,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P3,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P4,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P5,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P6,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P7,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P8,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P9,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P10,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P11,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P12,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P13,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P14,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P15,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P16,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P17,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P18,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P19,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P20,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P21,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P22,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P23,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P24,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P25,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P26,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P27,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P28,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P29,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P30,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P31,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P32,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P33,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P34,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P35,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P36,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P37,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P38,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P39,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P40,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P41,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P42,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P43,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P44,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P45,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P46,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P47,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P48,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P49,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P50,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P51,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P52,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P53,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P54,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P55,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P56,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P57,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P58,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P59,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P60,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P61,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P62,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P63,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P64,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P65,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P66,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P67,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P68,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P69,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P70,
+		Modules: &[
+			"GraphAttributeBody",
+			"GraphCellBody",
+			"GraphConnectionBody",
+			"GraphConnectiveBody",
+			"GraphNodeBody",
+			"GraphPortBody",
+		],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P71,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P72,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P73,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P74,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P75,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P76,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P77,
+		Modules: &["Tests"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P78,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P79,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P80,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P81,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P82,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P83,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P84,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P85,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P86,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P87,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P88,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P89,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P90,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P91,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P92,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P93,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P94,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P95,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P96,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P97,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P98,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P99,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P100,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P101,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P102,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P103,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P104,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P105,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P106,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P107,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P108,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P109,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P110,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P111,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P112,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P118,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P119,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P120,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P121,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P122,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P123,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P124,
+		Modules: &[
+			"TelemetryEventBody",
+			"TelemetryMetricBody",
+			"TelemetrySpanBody",
+		],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P125,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P126,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P127,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P128,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P129,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P130,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P131,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P132,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P133,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P134,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P135,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P136,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P137,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P138,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P139,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P140,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P141,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P142,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P143,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P144,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P145,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P146,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P147,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P148,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P149,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P150,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P151,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P152,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P153,
+		Modules: &["RequirementBody"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P154,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P155,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P156,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P157,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P158,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P159,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P160,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P161,
+		Modules: &["Tests"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P162,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P163,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P164,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P165,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P166,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P167,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P168,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P169,
+		Modules: &["Tests"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P170,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P171,
+		Modules: &["Tests"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P172,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P175,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P176,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P177,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P178,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P179,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P180,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P181,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P182,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P183,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P184,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P185,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P186,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P187,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P188,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P189,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P190,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P191,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P192,
+		Modules: &["FailureBody", "OptionsBody"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P193,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P194,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P195,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P196,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P197,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P198,
+		Modules: &["Tests"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P199,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P200,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P201,
+		Modules: &["Tests"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P202,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P203,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P204,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P205,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P206,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P207,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P208,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P209,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P210,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P211,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P212,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P213,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P214,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P215,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P216,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P217,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P218,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P219,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P220,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P221,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P222,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P223,
+		Modules: &["Tests"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P224,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P225,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P226,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P227,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P228,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P229,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P230,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P231,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P232,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P233,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P234,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P235,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P236,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P237,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P238,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P239,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P240,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P241,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P242,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P243,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P244,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P245,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P246,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P247,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P248,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P249,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P250,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P251,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P252,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P253,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P254,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P255,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P256,
+		Modules: &["Tests"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P257,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P258,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P259,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P260,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P261,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P262,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P263,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P264,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P265,
+		Modules: &["Tests"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P266,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P267,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P268,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P269,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P270,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P271,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P272,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P273,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P274,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P275,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P276,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P277,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P278,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P279,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P280,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P281,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P282,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P283,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P284,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P285,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P286,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P287,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P288,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P289,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P290,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P291,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P292,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P293,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P294,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P295,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P296,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P297,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P298,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P299,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P300,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P301,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P302,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P303,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P304,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P305,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P306,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P307,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P308,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P309,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P310,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P311,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P312,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P313,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P314,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P315,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P316,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P317,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P318,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P319,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P320,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P321,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P322,
+		Modules: &["RecordFields"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P323,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P324,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P325,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P326,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P327,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P328,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P329,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P330,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P331,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P332,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P333,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P334,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P335,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P336,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P337,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P338,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P339,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P340,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P341,
+		Modules: &["DeclarationBody"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P342,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P343,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P344,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P345,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P346,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P347,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P348,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P349,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P350,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P351,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P352,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P353,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P354,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P355,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P356,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P357,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P358,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P359,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P360,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P361,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P362,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P363,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P364,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P365,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P366,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P367,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P368,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P369,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P370,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P371,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P372,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P373,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P374,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P375,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P376,
+		Modules: &["Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P377,
+		Modules: &["Tests"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P378,
+		Modules: &["Tests"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P379,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P380,
+		Modules: &["Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P381,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P382,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P383,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P384,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P385,
+		Modules: &["Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P386,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P387,
+		Modules: &["Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P388,
+		Modules: &["Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P389,
+		Modules: &["Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P390,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P391,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P392,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P393,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P394,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P395,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P396,
+		Modules: &["Message_Catalog_Test", "Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P397,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P398,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P399,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P400,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P401,
+		Modules: &["Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P402,
+		Modules: &["Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P403,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P404,
+		Modules: &["Tests"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P405,
+		Modules: &["Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P406,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P407,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P408,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P409,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P410,
+		Modules: &["Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P411,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P412,
+		Modules: &["Tests"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P413,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P414,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P415,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P416,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P417,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P418,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P419,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P420,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P421,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P422,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P423,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P424,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P425,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P426,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P427,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P428,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P429,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P430,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P431,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P432,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P433,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P434,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P435,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P436,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P437,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P438,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P439,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P440,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P441,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P442,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P443,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P444,
+		Modules: &["Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P445,
+		Modules: &["Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P446,
+		Modules: &["Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P447,
+		Modules: &["Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P448,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P449,
+		Modules: &["Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P450,
+		Modules: &["Registry", "Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P451,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P452,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P453,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P454,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P455,
+		Modules: &["Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P456,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P457,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P458,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P459,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P460,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P461,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P462,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P463,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P464,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P465,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P466,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P467,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P468,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P469,
+		Modules: &["Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P470,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P471,
+		Modules: &["Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P472,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P473,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P474,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P475,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P476,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P477,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P478,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P479,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P480,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P481,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P482,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P483,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P484,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P485,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P486,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P487,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P488,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P489,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P490,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P491,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P492,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P493,
+		Modules: &["Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P494,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P495,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P496,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P497,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P498,
+		Modules: &["Recovery"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P499,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P500,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P501,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P502,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P503,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P504,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P505,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P506,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P507,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P508,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P509,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P510,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P511,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P512,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P513,
+		Modules: &["Result"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P514,
+		Modules: &["Under"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P515,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P516,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P517,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P518,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P519,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P520,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P521,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P522,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P523,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P524,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P525,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P526,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P527,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P530,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P531,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P532,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P533,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P534,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P535,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P536,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P537,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P538,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P539,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P540,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P541,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P542,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P543,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P544,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P545,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P546,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P547,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P548,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P549,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P550,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P551,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P552,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P553,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P554,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P555,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P556,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P557,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P558,
+		Modules: &["BlockBody", "DeclarationBody", "TableBody"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P559,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P560,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P561,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P562,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P563,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P564,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P565,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P566,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P567,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P568,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P569,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P570,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P571,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P572,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P573,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P574,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P575,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P576,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P577,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P578,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P579,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P580,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P581,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P582,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P583,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P584,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P585,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P586,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P587,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P588,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P589,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P590,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P591,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P592,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P593,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P594,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P595,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P596,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P597,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P598,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P599,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P600,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P601,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P602,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P603,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P604,
+		Modules: &[
+			"ActivationBody",
+			"ContextBody",
+			"CueBody",
+			"GuardBody",
+			"InvocationBody",
+			"ReceiptBody",
+		],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P605,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P606,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P607,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P608,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P609,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P610,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P611,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P612,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P613,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P614,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P615,
+		Modules: &[
+			"ProjectionBody",
+			"ProjectionColumnBody",
+			"ProjectionPlanBody",
+			"RenderCellBody",
+		],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P616,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P617,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P620,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P621,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P622,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P623,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P624,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P625,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P626,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P627,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P628,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P629,
+		Modules: &["CaptureRingBody", "EntryBody", "SpanBody", "WatchBody"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P630,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P631,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P632,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P633,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P634,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P635,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P636,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P637,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P638,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P639,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P640,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P641,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P642,
+		Modules: &["ScheduleBody"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P643,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P644,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P645,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P646,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P647,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P648,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P649,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P650,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P651,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P652,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P653,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P654,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P655,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P656,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P657,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P658,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P659,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P660,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P661,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P662,
+		Modules: &["Tests"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P663,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P664,
+		Modules: &["Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P665,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P666,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P667,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P668,
+		Modules: &["Tests"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P669,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P670,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P671,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P672,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P673,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P674,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P675,
+		Modules: &["Tests"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P676,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P677,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P678,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P679,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P680,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P681,
+		Modules: &["Grouped_Leading", "Split"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P682,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P683,
+		Modules: &["CellBody"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P684,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P685,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P686,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P687,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P688,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P689,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P690,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P691,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P692,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P693,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P694,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P695,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P696,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P697,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P698,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P699,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P700,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P701,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P702,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P703,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P704,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P705,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P706,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P707,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P708,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P709,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P710,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P711,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P712,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P713,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P714,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P715,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P716,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P717,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P718,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P719,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P720,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P721,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P722,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P723,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P724,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P725,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P726,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P727,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P728,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P729,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P730,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P731,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P732,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P733,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P734,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P735,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P736,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P737,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P738,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P739,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P740,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P741,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P742,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P743,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P744,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P745,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P746,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P747,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P748,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P749,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P750,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P751,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P752,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P753,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P754,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P755,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P756,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P757,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P758,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P759,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P760,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P761,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P762,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P763,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P764,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P765,
+		Modules: &["Body", "Tests"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P766,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P767,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P768,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P769,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P770,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P771,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P772,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P773,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P774,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P775,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P776,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P777,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P778,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P779,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P780,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P781,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P782,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P783,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P784,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P785,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P786,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P787,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P788,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P789,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P790,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P791,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P792,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P793,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P794,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P795,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P796,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P797,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P798,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P799,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P800,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P801,
+		Modules: &["Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P802,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P803,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P804,
+		Modules: &[
+			"Collector",
+			"IPC",
+			"Marker",
+			"Mechanism",
+			"Plane",
+			"Provider",
+			"Status",
+		],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P805,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P806,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P807,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P808,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P809,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P810,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P811,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P812,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P813,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P814,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P815,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P816,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P817,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P818,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P819,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P820,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P821,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P822,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P823,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P824,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P825,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P826,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P827,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P828,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P829,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P830,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P831,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P832,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P833,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P834,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P835,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P836,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P837,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P838,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P839,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P840,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P841,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P842,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P843,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P844,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P845,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P846,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P847,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P848,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P849,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P850,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P851,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P852,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P853,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P854,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P855,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P856,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P857,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P858,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P859,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P860,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P861,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P862,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P863,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P864,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P865,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P866,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P867,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P868,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P869,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P870,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P871,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P872,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P873,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P874,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P875,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P876,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P877,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P878,
+		Modules: &["Tests"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P879,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P880,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P881,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P882,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P883,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P884,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P885,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P886,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P887,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P888,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P889,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P890,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P891,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P892,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P893,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P894,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P895,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P896,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P897,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P898,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P899,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P900,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P901,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P902,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P903,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P904,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P905,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P906,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P907,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P908,
+		Modules: &["Tests"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P909,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P910,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P911,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P912,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P913,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P914,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P915,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P916,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P917,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P918,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P919,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P920,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P921,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P922,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P923,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P924,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P925,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P926,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P927,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P928,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P929,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P930,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P931,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P932,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P933,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P934,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P935,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P936,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P937,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P938,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P939,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P940,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P941,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P942,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P943,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P944,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P945,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P946,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P947,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P948,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P949,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P950,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P951,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P952,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P953,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P954,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P955,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P956,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P957,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P958,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P959,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P960,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P961,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P962,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P963,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P964,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P965,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P966,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P967,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P968,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P969,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P970,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P971,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P972,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P973,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P974,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P975,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P976,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P977,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P978,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P979,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P980,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P981,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P982,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P983,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P984,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P985,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P986,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P987,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P988,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P989,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P990,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P991,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P992,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P993,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P994,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P995,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P996,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P997,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P998,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P999,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1000,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1001,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1002,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1003,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1004,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1005,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1006,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1007,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1008,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1009,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1010,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1011,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1012,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1013,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1014,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1015,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1016,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1017,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1018,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1019,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1020,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1021,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1022,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1023,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1024,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1025,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1026,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1027,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1028,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1029,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1030,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1031,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1032,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1033,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1034,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1035,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1036,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1037,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1038,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1039,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1040,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1041,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1042,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1043,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1044,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1045,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1046,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1047,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1048,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1049,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1050,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1051,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1052,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1053,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1054,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1056,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1057,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1058,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1059,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1060,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1061,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1062,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1063,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1064,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1065,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1066,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1067,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1068,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1069,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1070,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1071,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1072,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1073,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1074,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1075,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1076,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1077,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1078,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1079,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1080,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1081,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1082,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1083,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1084,
+		Modules: &[
+			"Ast",
+			"CSS",
+			"Codegen",
+			"Diagnostics",
+			"Parser",
+			"Semantic",
+			"SourceMap",
+			"Syntax",
+			"Transformer",
+			"Tsrs",
+			"Tsrs::Ast",
+			"Tsrs::Contentmapper",
+			"Tsrs::Core",
+			"Tsrs::Diagnostics",
+			"Tsrs::Execute",
+			"Tsrs::Scanner",
+			"Tsrs::Vfs",
+		],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1085,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1086,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1087,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1088,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1089,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1090,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1091,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1092,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1093,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1094,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1095,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1096,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1097,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1098,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1099,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1100,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1101,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1102,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1103,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1104,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1105,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1106,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1107,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1108,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1109,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1110,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1111,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1112,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1113,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1114,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1115,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1116,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1117,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1118,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1119,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1120,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1121,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1122,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1123,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1124,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1125,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1126,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1127,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1128,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1129,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1130,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1131,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1132,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1133,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1134,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1135,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1136,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1137,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1138,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1139,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1140,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1141,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1142,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1143,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1144,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1145,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1146,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1147,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1148,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1149,
+		Modules: &["Tests"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1150,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1151,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1152,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1153,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1154,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1155,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1156,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1157,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1158,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1159,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1160,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1161,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1162,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1163,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1164,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1165,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1166,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1167,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1168,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1169,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1170,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1171,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1172,
+		Modules: &["Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1173,
+		Modules: &["Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1174,
+		Modules: &["Random", "UUID"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1175,
+		Modules: &["Test"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1176,
+		Modules: &["Operator"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1177,
+		Modules: &["Value"],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1178,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Test,
+	},
+	ModuleFileRow::Struct {
+		Path: P1179,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1180,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1181,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1182,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1183,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1184,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1185,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1186,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1187,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1188,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1189,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1190,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1191,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1192,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1193,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1194,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1195,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1196,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1197,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1198,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1199,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1200,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1201,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1202,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1203,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1204,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1205,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1206,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1207,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1208,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1209,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1210,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1211,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1212,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1213,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1214,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1215,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1216,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1217,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1218,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1219,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1220,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1221,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1222,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1223,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1224,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1225,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1226,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1227,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1228,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1229,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
+	ModuleFileRow::Struct {
+		Path: P1230,
+		Modules: &[],
+		Classification: "NamespaceModule",
+		NewPath: None,
+		Origin: DeclarationOrigin::Enum::Authored,
+	},
 ];

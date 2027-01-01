@@ -1,8 +1,7 @@
 //! # Eliminate::Transform::Apply::PreservePass::Struct::Visit: walk blocks innermost first
 
 impl<'a, 'ast> Visit<'ast> for ApplyPreservePass<'a> {
-
-	fn visit_block(&mut self, Block:&'ast syn::Block) {
+	fn visit_block(&mut self, Block: &'ast syn::Block) {
 		match self.Found {
 			Some(_) => return,
 
@@ -39,5 +38,4 @@ impl<'a, 'ast> Visit<'ast> for ApplyPreservePass<'a> {
 use syn::visit::{self, Visit};
 
 use crate::Transform::Decide::Eligible;
-
 use super::ApplyPreservePass;

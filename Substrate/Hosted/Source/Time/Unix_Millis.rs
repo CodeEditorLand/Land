@@ -13,16 +13,13 @@
 //! - Truncates sub-millisecond precision.
 
 /// Whole milliseconds since the Unix epoch for `Time`, or `0` pre-epoch.
-pub fn Fn(Time:std::time::SystemTime) -> u64 {
-
+pub fn Fn(Time: std::time::SystemTime) -> u64 {
 	Time.duration_since(std::time::UNIX_EPOCH).unwrap_or_default().as_millis()
-
 		as u64
 }
 
 /// Whole milliseconds since the Unix epoch for `Time`, or `None` pre-epoch.
-pub fn Checked(Time:std::time::SystemTime) -> Option<u64> {
-
+pub fn Checked(Time: std::time::SystemTime) -> Option<u64> {
 	Time.duration_since(std::time::UNIX_EPOCH)
 		.ok()
 		.map(|Each| Each.as_millis() as u64)

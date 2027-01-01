@@ -47,15 +47,14 @@
 
 /// Whether the initialiser may be spliced at the read.
 pub fn Fn(
-	Initializer:&Expr,
+	Initializer: &Expr,
 
-	Use:&Stmt,
+	Use: &Stmt,
 
-	Found:&Find::LocateFind,
+	Found: &Find::LocateFind,
 
-	Typed:bool,
+	Typed: bool,
 ) -> bool {
-
 	match Typed && (Found.Literal || Found.Macro) {
 		true => return false,
 
@@ -75,7 +74,6 @@ pub fn Fn(
 						.as_deref()
 						.map(Support::Effect::MacroAllowed::Fn)
 						.unwrap_or(false)
-
 						&& First
 						&& !Found.MacroPrefix
 					{
@@ -109,9 +107,7 @@ pub fn Fn(
 	}
 
 	match !Safe::Pure::Fn(Initializer)
-
 		&& Support::Await::Awaiting::Fn(Initializer, Use, Found.Span)
-
 	{
 		true => return false,
 
@@ -138,5 +134,4 @@ pub(in crate::Transform::Analyze) mod PureMethod;
 use syn::{Expr, Stmt};
 
 use crate::Transform::Locate::Find;
-
 use super::{Live, Safe};

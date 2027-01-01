@@ -12,15 +12,14 @@
 
 /// Verify a self-sealing row: the stored digest equals the computed one.
 pub fn Fn(
-	Subject:&str,
+	Subject: &str,
 
-	ID:&str,
+	ID: &str,
 
-	Stored:&str,
+	Stored: &str,
 
-	Computed:&str,
+	Computed: &str,
 ) -> Result<(), String> {
-
 	if Stored == Computed {
 		return Ok(());
 	}

@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Value = json!({
 		"dependencies": { "a": "1.0.0", "b": 2 },
 		"name": "water",
@@ -21,13 +20,11 @@ fn Fn() {
 
 	assert_eq!(
 		String_Map(&Value, "dependencies").get("a").map(String::as_str),
-
 		Some("1.0.0")
 	);
 }
 
 use serde_json::json;
-
 use Tabular::Record::JSON::{
 	Decode::{Parse::Fn as Parse, Parse_Optional::Fn as Parse_Optional},
 	Encode::{Pretty::Fn as Pretty, Text::Fn as Text},

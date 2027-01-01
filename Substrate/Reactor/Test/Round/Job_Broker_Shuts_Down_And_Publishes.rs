@@ -30,14 +30,12 @@ use ::Reactor::Job::{
 	RecordKind,
 	RejectReason,
 };
-
 use tokio::sync::oneshot;
 
 use super::Job_Support::{eventually, next, runtime, start, wait_for};
 
 #[test]
 fn Dropping_Last_Handle_Shuts_Down_Gracefully_And_Ends_The_Session() {
-
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options::default());
@@ -46,11 +44,10 @@ fn Dropping_Last_Handle_Shuts_Down_Gracefully_And_Ends_The_Session() {
 
 		assert_eq!(
 			handle
-				.submit("alpha", |_token:CancelToken| {
+				.submit("alpha", |_token: CancelToken| {
 					async { Ok::<u32, String>(3) }
 				})
 				.await,
-
 			Ok(3)
 		);
 
@@ -58,7 +55,10 @@ fn Dropping_Last_Handle_Shuts_Down_Gracefully_And_Ends_The_Session() {
 
 		let _settled = next(&mut events).await;
 
-		wait_for(&mut view, |snapshot| snapshot.counters.completed.Value() == 1).await;
+		wait_for(&mut view, |snapshot| {
+			snapshot.counters.completed.Value() == 1
+		})
+		.await;
 
 		drop(handle);
 
@@ -67,7 +67,7 @@ fn Dropping_Last_Handle_Shuts_Down_Gracefully_And_Ends_The_Session() {
 			.expect("session task ends")
 			.expect("session task did not panic");
 
-		assert_eq!(next(&mut events).await, Event::Shutdown { cancelled:0 });
+		assert_eq!(next(&mut events).await, Event::Shutdown { cancelled: 0 });
 
 		let final_view = view.borrow().clone();
 
@@ -85,7 +85,6 @@ fn Dropping_Last_Handle_Shuts_Down_Gracefully_And_Ends_The_Session() {
 
 		assert_eq!(
 			final_view.ledger.iter().map(|row| row.kind).collect::<Vec<_>>(),
-
 			vec![RecordKind::Completed]
 		);
 	});
@@ -93,11 +92,10 @@ fn Dropping_Last_Handle_Shuts_Down_Gracefully_And_Ends_The_Session() {
 
 #[test]
 fn Explicit_Shutdown_Supersedes_Flights_And_Refuses_New_Submissions() {
-
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options {
-				max_in_flight:2,
+				max_in_flight: 2,
 				..Options::default()
 			});
 
@@ -112,7 +110,7 @@ fn Explicit_Shutdown_Supersedes_Flights_And_Refuses_New_Submissions() {
 
 			tokio::spawn(async move {
 				handle
-					.submit("alpha", move |_token:CancelToken| {
+					.submit("alpha", move |_token: CancelToken| {
 						async move {
 							let _ = started_tx.send(());
 
@@ -144,7 +142,7 @@ fn Explicit_Shutdown_Supersedes_Flights_And_Refuses_New_Submissions() {
 
 		assert_eq!(waiter.await.unwrap(), Err(JobError::Shutdown));
 
-		assert_eq!(next(&mut events).await, Event::Shutdown { cancelled:1 });
+		assert_eq!(next(&mut events).await, Event::Shutdown { cancelled: 1 });
 
 		wait_for(&mut view, |snapshot| snapshot.closed).await;
 
@@ -164,7 +162,6 @@ fn Explicit_Shutdown_Supersedes_Flights_And_Refuses_New_Submissions() {
 
 		assert_eq!(
 			closed_view.ledger.iter().map(|row| row.kind).collect::<Vec<_>>(),
-
 			vec![RecordKind::Invalidated]
 		);
 
@@ -179,18 +176,16 @@ fn Explicit_Shutdown_Supersedes_Flights_And_Refuses_New_Submissions() {
 		// New submissions are refused as closed and never run their factory.
 		assert_eq!(
 			handle
-				.submit("beta", |_token:CancelToken| {
+				.submit("beta", |_token: CancelToken| {
 					async { Ok::<u32, String>(9) }
 				})
 				.await,
-
 			Err(JobError::Closed)
 		);
 
 		assert_eq!(
 			next(&mut events).await,
-
-			Event::Rejected { key:"beta", reason:RejectReason::Closed }
+			Event::Rejected { key: "beta", reason: RejectReason::Closed }
 		);
 
 		let refused_view = handle.snapshot();
@@ -200,7 +195,6 @@ fn Explicit_Shutdown_Supersedes_Flights_And_Refuses_New_Submissions() {
 		assert!(refused_view.ledger.iter().any(|row| {
 			row.kind == RecordKind::Rejected
 				&& row.key == Some("beta")
-
 				&& row.op.is_none()
 		}));
 
@@ -226,12 +220,11 @@ fn Explicit_Shutdown_Supersedes_Flights_And_Refuses_New_Submissions() {
 
 #[test]
 fn Publishes_Snapshots_Through_Latest_And_Bounds_The_Ledger() {
-
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options {
-				ledger:2,
-				max_in_flight:2,
+				ledger: 2,
+				max_in_flight: 2,
 				..Options::default()
 			});
 
@@ -246,7 +239,7 @@ fn Publishes_Snapshots_Through_Latest_And_Bounds_The_Ledger() {
 
 			tokio::spawn(async move {
 				handle
-					.submit("gated", move |_token:CancelToken| {
+					.submit("gated", move |_token: CancelToken| {
 						async move {
 							let _ = started_tx.send(());
 
@@ -282,21 +275,19 @@ fn Publishes_Snapshots_Through_Latest_And_Bounds_The_Ledger() {
 
 		assert_eq!(
 			handle
-				.submit("one", |_token:CancelToken| {
+				.submit("one", |_token: CancelToken| {
 					async { Ok::<u32, String>(1) }
 				})
 				.await,
-
 			Ok(1)
 		);
 
 		assert_eq!(
 			handle
-				.submit("two", |_token:CancelToken| {
+				.submit("two", |_token: CancelToken| {
 					async { Ok::<u32, String>(2) }
 				})
 				.await,
-
 			Ok(2)
 		);
 
@@ -314,7 +305,6 @@ fn Publishes_Snapshots_Through_Latest_And_Bounds_The_Ledger() {
 				.iter()
 				.map(|row| row.key.clone())
 				.collect::<Vec<_>>(),
-
 			vec![Some("one"), Some("two")]
 		);
 
@@ -333,13 +323,12 @@ fn Publishes_Snapshots_Through_Latest_And_Bounds_The_Ledger() {
 
 #[test]
 fn Failed_Job_Records_Failed_And_Replies_With_Its_Error() {
-
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options::default());
 
 		let result = handle
-			.submit("bad", |_token:CancelToken| {
+			.submit("bad", |_token: CancelToken| {
 				async { Err::<u32, String>(String::from("boom")) }
 			})
 			.await;
@@ -358,13 +347,12 @@ fn Failed_Job_Records_Failed_And_Replies_With_Its_Error() {
 
 		assert_eq!(
 			next(&mut events).await,
-
 			Event::Settled {
-				key:"bad",
+				key: "bad",
 				op,
-				kind:RecordKind::Failed,
-				cause:RecordCause::Failed,
-				error:Some(String::from("boom")),
+				kind: RecordKind::Failed,
+				cause: RecordCause::Failed,
+				error: Some(String::from("boom")),
 			}
 		);
 

@@ -4,20 +4,15 @@ use super::*;
 
 crate::Define_Container_Kind!(
 	ProbeKind,
-
 	"Probe",
-
 	String,
-
 	Columns = ["ID", "Body"]
 );
 
 #[test]
 fn Container_Row_Roles_And_Slots_Round_Trip() {
-
 	let Row = Container::<ProbeKind>::From_Body(
 		String::from("probe:1"),
-
 		String::from("body"),
 	);
 
@@ -46,7 +41,6 @@ fn Container_Row_Roles_And_Slots_Round_Trip() {
 
 #[test]
 fn Substrate_Kind_Markers_Register_Complete_Classification() {
-
 	assert!(Ontology::Validate_Kind_Completeness().is_ok());
 
 	let Registry = Ontology::Builtin_Registry();
@@ -91,12 +85,9 @@ fn Substrate_Kind_Markers_Register_Complete_Classification() {
 
 #[test]
 fn Link_Relation_Markers_And_Link_New_Resolve() {
-
 	let Edge: Link<Contains> = Link::<Contains>::New(
 		String::from("parent"),
-
 		String::from("child"),
-
 		String::from("contains"),
 	);
 
@@ -125,10 +116,8 @@ fn Link_Relation_Markers_And_Link_New_Resolve() {
 
 #[test]
 fn Facet_Collection_And_Facet_Relations_Stay_Typed() {
-
 	let Row = Facet::From_Body(
 		String::from("facet:metadata"),
-
 		FacetRow::Struct {
 			ID: String::from("facet:metadata"),
 			Facet: NoticeFacet::Enum::Metadata,
@@ -155,20 +144,17 @@ fn Facet_Collection_And_Facet_Relations_Stay_Typed() {
 
 	assert_eq!(
 		NoticeFacet::Enum::Metadata.Relation(),
-
 		RelationKind::Enum::Contains
 	);
 
 	assert_eq!(
 		NoticeFacet::Enum::Metadata.Inverse_Relation(),
-
 		RelationKind::Enum::PartOf
 	);
 }
 
 #[test]
 fn Channel_Projects_Route_And_Delivery() {
-
 	let ChannelRow = Channel {
 		ChannelKind: ChannelKind::Enum::RequestResponse,
 
@@ -187,7 +173,6 @@ fn Channel_Projects_Route_And_Delivery() {
 
 #[test]
 fn Members_Derive_From_Contains_And_PartOf_Links_Only() {
-
 	let Links = vec![
 		RelationRow::Struct {
 			From: String::from("a"),
@@ -198,7 +183,6 @@ fn Members_Derive_From_Contains_And_PartOf_Links_Only() {
 
 			Label: String::new(),
 		},
-
 		RelationRow::Struct {
 			From: String::from("c"),
 
@@ -208,7 +192,6 @@ fn Members_Derive_From_Contains_And_PartOf_Links_Only() {
 
 			Label: String::new(),
 		},
-
 		RelationRow::Struct {
 			From: String::from("a"),
 
@@ -233,9 +216,7 @@ fn Members_Derive_From_Contains_And_PartOf_Links_Only() {
 	let Graph = ContainerGraph {
 		Containers: vec![
 			ContainerRef::Resolved(String::from("a"), String::from("Probe")),
-
 			ContainerRef::Resolved(String::from("b"), String::from("Probe")),
-
 			ContainerRef::Resolved(String::from("c"), String::from("Probe")),
 		],
 
@@ -253,11 +234,9 @@ fn Members_Derive_From_Contains_And_PartOf_Links_Only() {
 
 #[test]
 fn Container_Graph_Rejects_Cycles_And_Missing_Endpoints() {
-
 	let Cyclic = ContainerGraph {
 		Containers: vec![
 			ContainerRef::Resolved(String::from("a"), String::new()),
-
 			ContainerRef::Resolved(String::from("b"), String::new()),
 		],
 
@@ -271,7 +250,6 @@ fn Container_Graph_Rejects_Cycles_And_Missing_Endpoints() {
 
 				Label: String::new(),
 			},
-
 			RelationRow::Struct {
 				From: String::from("b"),
 
@@ -291,7 +269,6 @@ fn Container_Graph_Rejects_Cycles_And_Missing_Endpoints() {
 	let Missing = ContainerGraph {
 		Containers: vec![ContainerRef::Resolved(
 			String::from("a"),
-
 			String::new(),
 		)],
 
@@ -311,10 +288,8 @@ fn Container_Graph_Rejects_Cycles_And_Missing_Endpoints() {
 
 #[test]
 fn Placeholder_States_Count_And_Resolve() {
-
 	let Hole: Placeholder = Placeholder::From_Body(
 		String::from("placeholder:1"),
-
 		PlaceholderFields::Struct {
 			Slot: String::from("Body"),
 			Expected: String::from("Entity"),
@@ -346,7 +321,6 @@ fn Placeholder_States_Count_And_Resolve() {
 
 	let Invalid: Placeholder = Placeholder::From_Body(
 		String::from("placeholder:2"),
-
 		PlaceholderFields::Struct {
 			Slot: String::from("Body"),
 			State: PlaceholderState::Enum::Resolved,
@@ -363,7 +337,6 @@ fn Placeholder_States_Count_And_Resolve() {
 
 #[test]
 fn Measurement_Algebra_Is_Typed_And_Validated() {
-
 	let Measure = ContainerMeasure {
 		Unit: ContainerUnit::One(),
 
@@ -373,13 +346,11 @@ fn Measurement_Algebra_Is_Typed_And_Validated() {
 
 		Coverage: ContainerRatio::Coverage(
 			ContainerCount::New(3),
-
 			ContainerCount::New(4),
 		),
 
 		Fulfillment: ContainerRatio::Fulfillment(
 			ContainerCount::New(4),
-
 			ContainerCount::New(4),
 		),
 
@@ -396,7 +367,6 @@ fn Measurement_Algebra_Is_Typed_And_Validated() {
 
 	assert_eq!(
 		Measure.Coverage,
-
 		ContainerRatio::New(ContainerCount::New(3), ContainerCount::New(4))
 	);
 
@@ -424,11 +394,9 @@ fn Measurement_Algebra_Is_Typed_And_Validated() {
 	assert_eq!(
 		ContainerRatio::Coverage(
 			ContainerCount::New(1),
-
 			ContainerCount::New(2)
 		)
 		.Percent(),
-
 		50.0
 	);
 
@@ -437,7 +405,6 @@ fn Measurement_Algebra_Is_Typed_And_Validated() {
 	assert_eq!(
 		ContainerRange::New(ContainerCount::New(2), ContainerCount::New(5))
 			.Len(),
-
 		ContainerCount::New(3)
 	);
 
@@ -450,37 +417,29 @@ fn Measurement_Algebra_Is_Typed_And_Validated() {
 	assert_eq!(
 		ContainerDelta::New(
 			ContainerCount::New(1),
-
 			ContainerCount::New(2),
-
 			ContainerCount::New(3)
 		)
 		.Total(),
-
 		ContainerCount::New(6)
 	);
 
 	assert_eq!(
 		ContainerDelta::New(
 			ContainerCount::New(1),
-
 			ContainerCount::New(2),
-
 			ContainerCount::New(3)
 		)
 		.Net(),
-
 		-1
 	);
 
 	assert_eq!(
 		ContainerQuantity::<CoverageDimension>::New(
 			ContainerCount::New(1),
-
 			ContainerWeight::New(2)
 		)
 		.Dimension(),
-
 		ContainerDimension::Enum::Coverage
 	);
 
@@ -488,14 +447,12 @@ fn Measurement_Algebra_Is_Typed_And_Validated() {
 
 	assert_eq!(
 		ContainerCount::New(2).Saturating_Add(ContainerCount::New(3)),
-
 		ContainerCount::New(5)
 	);
 }
 
 #[test]
 fn Carrier_Sorts_Entity_Atom_And_Universe_Exclude_Self() {
-
 	assert!(UniverseSort::Level > EntitySort::Level);
 
 	assert!(EntitySort::Level > ValueSort::Level);
@@ -516,13 +473,11 @@ fn Carrier_Sorts_Entity_Atom_And_Universe_Exclude_Self() {
 
 	assert_eq!(
 		Atom::List(vec![Atom::Text(String::from("x")), Atom::Bool(true)]),
-
 		Atom::List(vec![Atom::Text(String::from("x")), Atom::Bool(true)])
 	);
 
 	let SelfMember = Universe::From_Body(
 		String::from("universe:root"),
-
 		UniverseFields::Struct {
 			CarrierSorts: vec![
 				SortKind::Enum::Entity,
@@ -530,7 +485,6 @@ fn Carrier_Sorts_Entity_Atom_And_Universe_Exclude_Self() {
 			],
 			Members: vec![ContainerRef::Resolved(
 				String::from("universe:root"),
-
 				String::new(),
 			)],
 			..Default::default()
@@ -543,7 +497,6 @@ fn Carrier_Sorts_Entity_Atom_And_Universe_Exclude_Self() {
 
 	let ValidUniverse = Universe::From_Body(
 		String::from("universe:root"),
-
 		UniverseFields::Struct {
 			CarrierSorts: vec![
 				SortKind::Enum::Entity,
@@ -551,7 +504,6 @@ fn Carrier_Sorts_Entity_Atom_And_Universe_Exclude_Self() {
 			],
 			Members: vec![ContainerRef::Resolved(
 				String::from("entity:1"),
-
 				String::new(),
 			)],
 			..Default::default()
@@ -569,7 +521,6 @@ fn Carrier_Sorts_Entity_Atom_And_Universe_Exclude_Self() {
 
 #[test]
 fn Closed_Families_Round_Trip_Canonical_Labels() {
-
 	for Each in NoticeStatus::Enum::ALL {
 		assert_eq!(NoticeStatus::Enum::From_Str(Each.As_Str()), Some(*Each));
 	}
@@ -589,7 +540,6 @@ fn Closed_Families_Round_Trip_Canonical_Labels() {
 	for Each in PlaceholderState::Enum::ALL {
 		assert_eq!(
 			PlaceholderState::Enum::From_Str(Each.As_Str()),
-
 			Some(*Each)
 		);
 	}
@@ -597,7 +547,6 @@ fn Closed_Families_Round_Trip_Canonical_Labels() {
 	for Each in ContainerDimension::Enum::ALL {
 		assert_eq!(
 			ContainerDimension::Enum::From_Str(Each.As_Str()),
-
 			Some(*Each)
 		);
 	}
@@ -613,7 +562,6 @@ fn Closed_Families_Round_Trip_Canonical_Labels() {
 
 #[test]
 fn Expanded_Measurement_Rows_Project_From_ContainerMeasure() {
-
 	let Measure = ContainerMeasure {
 		Unit: ContainerUnit::One(),
 
@@ -623,7 +571,6 @@ fn Expanded_Measurement_Rows_Project_From_ContainerMeasure() {
 
 		Coverage: ContainerRatio::Coverage(
 			ContainerCount::New(3),
-
 			ContainerCount::New(4),
 		),
 
@@ -635,7 +582,6 @@ fn Expanded_Measurement_Rows_Project_From_ContainerMeasure() {
 
 	let Row: ContainerMeasurement = ContainerMeasurement::From_Body(
 		String::from("measurement:1"),
-
 		MeasurementRowFields::From_Measure(&Measure),
 	);
 
@@ -651,12 +597,10 @@ fn Expanded_Measurement_Rows_Project_From_ContainerMeasure() {
 
 	let Coverage: ContainerCoverage = ContainerCoverage::From_Body(
 		String::from("coverage:1"),
-
 		MeasurementRowFields::Struct {
 			Dimension: ContainerDimension::Enum::Coverage,
 			Ratio: ContainerRatio::Coverage(
 				ContainerCount::New(3),
-
 				ContainerCount::New(4),
 			),
 			..Default::default()
@@ -667,12 +611,10 @@ fn Expanded_Measurement_Rows_Project_From_ContainerMeasure() {
 
 	let Invalid: ContainerCoverage = ContainerCoverage::From_Body(
 		String::from("coverage:2"),
-
 		MeasurementRowFields::Struct {
 			Dimension: ContainerDimension::Enum::Coverage,
 			Ratio: ContainerRatio::New(
 				ContainerCount::New(1),
-
 				ContainerCount::Zero(),
 			),
 			..Default::default()
@@ -684,10 +626,8 @@ fn Expanded_Measurement_Rows_Project_From_ContainerMeasure() {
 
 #[test]
 fn Expanded_Operation_Boundary_Runtime_Collection_Rows_Validate() {
-
 	let Task: ContainerTask = ContainerTask::From_Body(
 		String::from("task:1"),
-
 		OperationRowFields::Struct {
 			Name: String::from("Build"),
 			Kind: String::from("Task"),
@@ -699,7 +639,6 @@ fn Expanded_Operation_Boundary_Runtime_Collection_Rows_Validate() {
 
 	let UnnamedTask: ContainerTask = ContainerTask::From_Body(
 		String::from("task:2"),
-
 		OperationRowFields::Struct::default(),
 	);
 
@@ -707,7 +646,6 @@ fn Expanded_Operation_Boundary_Runtime_Collection_Rows_Validate() {
 
 	let Boundary: ContainerBoundary = ContainerBoundary::From_Body(
 		String::from("boundary:1"),
-
 		BoundaryRowFields::Struct {
 			Name: String::from("IPC"),
 			..Default::default()
@@ -718,7 +656,6 @@ fn Expanded_Operation_Boundary_Runtime_Collection_Rows_Validate() {
 
 	let Runtime: ContainerRuntime = ContainerRuntime::From_Body(
 		String::from("runtime:1"),
-
 		RuntimeRowFields::Struct {
 			Name: String::from("Mountain"),
 			..Default::default()
@@ -729,7 +666,6 @@ fn Expanded_Operation_Boundary_Runtime_Collection_Rows_Validate() {
 
 	let Collection: ContainerRegistry = ContainerRegistry::From_Body(
 		String::from("registry:1"),
-
 		CollectionRowFields::Struct {
 			Name: String::from("Types"),
 			Count: ContainerCount::New(2),
@@ -742,7 +678,6 @@ fn Expanded_Operation_Boundary_Runtime_Collection_Rows_Validate() {
 
 	let Instrument: ContainerCounter = ContainerCounter::From_Body(
 		String::from("counter:1"),
-
 		InstrumentRowFields::Struct {
 			Name: String::from("Containers"),
 			Dimension: ContainerDimension::Enum::Count,
@@ -754,7 +689,6 @@ fn Expanded_Operation_Boundary_Runtime_Collection_Rows_Validate() {
 
 	let AtomRow: AtomContainer = AtomContainer::From_Body(
 		String::from("atom:1"),
-
 		Atom::Text(String::from("x")),
 	);
 

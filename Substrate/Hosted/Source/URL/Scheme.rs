@@ -15,8 +15,7 @@
 //!   the same scheme.
 
 /// Extracts and ASCII-lowercases a syntactically valid URI scheme.
-pub fn Fn(Text:&str) -> Option<String> {
-
+pub fn Fn(Text: &str) -> Option<String> {
 	let Trimmed = Text.trim();
 
 	if Trimmed.is_empty() {
@@ -39,7 +38,6 @@ pub fn Fn(Text:&str) -> Option<String> {
 
 	if !Characters.all(|Character| {
 		Character.is_ascii_alphanumeric()
-
 			|| matches!(Character, '+' | '-' | '.')
 	}) {
 		return None;

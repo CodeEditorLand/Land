@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Fix(0u32, 5, |Current, Pass| -> Result<u32, String> {
 			if Pass == 2 {
@@ -15,7 +14,6 @@ fn Fn() {
 
 			Ok(*Current + 1)
 		}),
-
 		Err(Fix_Error::Step(String::from("boom")))
 	);
 }

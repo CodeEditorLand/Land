@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Cue = Cue::New::Fn("build.cell", Machine::ActivationMachine::Build);
 
 	assert_eq!(Cue::Parse::Fn(&Cue::Text::Fn(&Cue)), Some(Cue));

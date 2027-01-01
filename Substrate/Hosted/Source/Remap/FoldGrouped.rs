@@ -19,20 +19,17 @@
 
 /// Folds grouped values into one value per destination.
 pub fn Fn<S, D, V, C>(
-	Groups:Vec<Grouped<S, D, V>>,
+	Groups: Vec<Grouped<S, D, V>>,
 
-	Combine:&C,
+	Combine: &C,
 
-	Order:FoldOrder,
+	Order: FoldOrder,
 ) -> Result<BBTreeMap<D, V>, RemapError<S, D>>
 where
 	D: Ord,
-
 	S: Ord,
-
 	C: Combine<Value = V>, {
-
-	let mut Tracked:BBTreeMap<D, Option<V>> = BBTreeMap::new();
+	let mut Tracked: BBTreeMap<D, Option<V>> = BBTreeMap::new();
 
 	for Group in Groups {
 		let Grouped { Destination, Items } = Group;
@@ -53,12 +50,13 @@ where
 			Items.sort_by(|Left, Right| Left.0.cmp(&Right.0));
 		}
 
-		let Values:Vec<V> = Items.into_iter().map(|(_, Value)| Value).collect();
+		let Values: Vec<V> =
+			Items.into_iter().map(|(_, Value)| Value).collect();
 
 		*Value_Slot = super::FoldCanonical::Fn(Values, Combine, Order);
 	}
 
-	let mut Folded:BBTreeMap<D, V> = BBTreeMap::new();
+	let mut Folded: BBTreeMap<D, V> = BBTreeMap::new();
 
 	for (Destination, Value) in Tracked {
 		if let Some(Value) = Value {

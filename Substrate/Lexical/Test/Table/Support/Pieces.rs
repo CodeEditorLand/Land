@@ -1,14 +1,12 @@
 //! # Lexical::Test::Table::Support::Pieces
 
-pub fn Fn(Source:&str) -> Vec<Lexical::Lexeme::Piece::LexemePiece> {
-
+pub fn Fn(Source: &str) -> Vec<Lexical::Lexeme::Piece::LexemePiece> {
 	Lexical::Lexeme::Piece::Convert::From_Stream::Fn(
 		Source.parse::<TokenStream>().expect("source lexes"),
 	)
 }
 
 use proc_macro2::TokenStream;
-
 use Lexical::{
 	Lexeme::Render,
 	Pipeline::{Compile, Expand, Table},

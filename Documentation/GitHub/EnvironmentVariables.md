@@ -215,7 +215,7 @@ graph TB
 7. Build-time vs runtime: Variables set during the cascade are available at:
     - Build time: Read by [`Mountain`][Mountain] ⛰️'s build script for
       `cargo:rustc-env`, [`Rest`][Rest] ⛱️/`Astro`/`Vite` `define`
-      substitutions, and the [Cocoon][Cocoon] 🦋 `BundlePlan.ts` define file.
+      substitutions, and the [`Cocoon`][Cocoon] 🦋 `BundlePlan.ts` define file.
     - Runtime: Read by [`Mountain`][Mountain] ⛰️ (`LandFixTier::Resolve` /
       `std::env::var`), [`Cocoon`][Cocoon] 🦋 (`process.env` and the compiled
       defines), [`Wind`][Wind] 🍃 (`import.meta.env` /
@@ -841,7 +841,7 @@ output (if `Trace` is also set).
 
 ## Appendices 📖
 
-### A. [Common][Common] 🧑🏻‍🏭 Trace Tags 🏷️
+### A. [`Common`][Common] 🧑🏻‍🏭 Trace Tags 🏷️
 
 When `Trace` is set in `.env.Land.Diagnostics` (or `.env.Land.Telemetry`), these
 are the most common tag values:

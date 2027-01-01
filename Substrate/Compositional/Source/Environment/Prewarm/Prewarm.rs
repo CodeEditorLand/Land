@@ -3,13 +3,12 @@
 /// Emit every prewarm row as a build directive and return the generated
 /// `Environment.rs` text for the caller to write into `OUT_DIR`.
 pub fn Fn(
-	Directives:&mut Build,
+	Directives: &mut Build,
 
-	Environment:&BBTreeMap<String, String>,
+	Environment: &BBTreeMap<String, String>,
 
-	Discovered:&BBTreeSet<String>,
+	Discovered: &BBTreeSet<String>,
 ) -> String {
-
 	for (Key, Value) in Prewarm_Rows(Environment, Discovered) {
 		Directives.Set(&Key, &Value);
 
@@ -22,7 +21,6 @@ pub fn Fn(
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use quote::quote;
 
 use crate::{

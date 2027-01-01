@@ -8,8 +8,9 @@
 //! - `Table::From_Block::Fn` MUST build atom/shape rows, refuse duplicates and
 //!   panic tokens, and `Table::PipelineTable::Reference`/`Neutral`/`Merge` MUST
 //!   preserve rows.
-//! - `Table::PipelineTable::Expand` MUST expand calls and pipes and refuse unknown
-//!   steps, wrong arity, zero-parameter pipe shapes and trailing tokens.
+//! - `Table::PipelineTable::Expand` MUST expand calls and pipes and refuse
+//!   unknown steps, wrong arity, zero-parameter pipe shapes and trailing
+//!   tokens.
 //!
 //! ## Limits
 //!

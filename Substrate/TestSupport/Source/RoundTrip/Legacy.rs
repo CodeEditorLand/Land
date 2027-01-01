@@ -13,22 +13,20 @@
 //! - Panics when the legacy spelling is refused or decodes to another value.
 
 /// Deserialize `Legacy` and assert it decodes to the same value as `Expected`.
-pub fn Fn<T>(Legacy:Value, Expected:&T) -> Value
+pub fn Fn<T>(Legacy: Value, Expected: &T) -> Value
 where
 	T: Serialize + DeserializeOwned, {
-
-	let Parsed:T =
+	let Parsed: T =
 		serde_json::from_value(Legacy).expect("legacy spelling deserializes");
 
-	let Canonical:Value =
+	let Canonical: Value =
 		serde_json::to_value(&Parsed).expect("reserialize legacy value");
 
-	let Expected_JSON:Value =
+	let Expected_JSON: Value =
 		serde_json::to_value(Expected).expect("reserialize expected value");
 
 	assert_eq!(
 		Canonical, Expected_JSON,
-
 		"legacy spelling decoded to another value"
 	);
 
@@ -36,5 +34,4 @@ where
 }
 
 use serde::{Serialize, de::DeserializeOwned};
-
 use serde_json::Value;

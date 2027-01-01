@@ -2,10 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Path>) -> Result<Value, Error::DictionaryErrorEnum>`: reads `<Path>` and parses its
-//!   JSON value.
-//! - Refuses an unreadable file as `Error::DictionaryErrorEnum::Read` and a parse failure as
-//!   `Error::DictionaryErrorEnum::Parse` (mechanism: `Result`/`map_err`).
+//! - `Fn(<Path>) -> Result<Value, Error::DictionaryErrorEnum>`: reads `<Path>`
+//!   and parses its JSON value.
+//! - Refuses an unreadable file as `Error::DictionaryErrorEnum::Read` and a
+//!   parse failure as `Error::DictionaryErrorEnum::Parse` (mechanism:
+//!   `Result`/`map_err`).
 //!
 //! ## Limits
 //!
@@ -14,10 +15,10 @@
 //! - Reads the whole file into memory.
 
 /// Reads `Path` and parses its JSON value.
-pub fn Fn(Path:&Path) -> Result<Value, super::Error::DictionaryErrorEnum> {
-
+pub fn Fn(Path: &Path) -> Result<Value, super::Error::DictionaryErrorEnum> {
 	crate::JSON::Parse::Fn(
-		&crate::File::Read::Fn(Path).map_err(super::Error::DictionaryErrorEnum::Read)?,
+		&crate::File::Read::Fn(Path)
+			.map_err(super::Error::DictionaryErrorEnum::Read)?,
 	)
 	.map_err(super::Error::DictionaryErrorEnum::Parse)
 }

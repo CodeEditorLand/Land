@@ -70,7 +70,6 @@ pub const MAXIMUM_RECENT: usize = 64;
 /// Cache outcome of one stage.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Cache_Status {
-
 	/// Reused existing outputs without running the stage body.
 	Hit,
 
@@ -89,7 +88,6 @@ pub enum Cache_Status {
 }
 
 impl Cache_Status {
-
 	/// Canonical kebab-case word used in JSON and text renderings.
 	pub fn As_Str(self) -> &'static str {
 		match self {
@@ -107,7 +105,6 @@ impl Cache_Status {
 }
 
 impl serde::Serialize for Cache_Status {
-
 	fn serialize<S>(&self, Serializer: S) -> Result<S::Ok, S::Error>
 	where
 		S: serde::Serializer, {
@@ -116,7 +113,6 @@ impl serde::Serialize for Cache_Status {
 }
 
 impl<'de> serde::Deserialize<'de> for Cache_Status {
-
 	fn deserialize<D>(Deserializer: D) -> Result<Self, D::Error>
 	where
 		D: serde::Deserializer<'de>, {
@@ -136,7 +132,6 @@ impl<'de> serde::Deserialize<'de> for Cache_Status {
 			Other => {
 				Err(serde::de::Error::unknown_variant(
 					Other,
-
 					&["hit", "repair", "miss", "skip", "uncached"],
 				))
 			},
@@ -147,7 +142,6 @@ impl<'de> serde::Deserialize<'de> for Cache_Status {
 /// Explicit reason the stage ran or its outputs were rebuilt.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Why_Rebuilt {
-
 	/// No in-memory or persistent cache entry existed for this input key.
 	Cold,
 
@@ -188,7 +182,6 @@ pub enum Why_Rebuilt {
 }
 
 impl Why_Rebuilt {
-
 	/// Canonical kebab-case word used in JSON and text renderings.
 	pub fn As_Str(self) -> &'static str {
 		match self {
@@ -220,7 +213,6 @@ impl Why_Rebuilt {
 }
 
 impl serde::Serialize for Why_Rebuilt {
-
 	fn serialize<S>(&self, Serializer: S) -> Result<S::Ok, S::Error>
 	where
 		S: serde::Serializer, {
@@ -229,7 +221,6 @@ impl serde::Serialize for Why_Rebuilt {
 }
 
 impl<'de> serde::Deserialize<'de> for Why_Rebuilt {
-
 	fn deserialize<D>(Deserializer: D) -> Result<Self, D::Error>
 	where
 		D: serde::Deserializer<'de>, {
@@ -263,30 +254,18 @@ impl<'de> serde::Deserialize<'de> for Why_Rebuilt {
 			Other => {
 				Err(serde::de::Error::unknown_variant(
 					Other,
-
 					&[
 						"cold",
-
 						"input-changed",
-
 						"output-missing",
-
 						"output-changed",
-
 						"generator-changed",
-
 						"configuration-changed",
-
 						"cache-disabled",
-
 						"uncacheable",
-
 						"lock-busy",
-
 						"always-run",
-
 						"current",
-
 						"unknown",
 					],
 				))
@@ -298,7 +277,6 @@ impl<'de> serde::Deserialize<'de> for Why_Rebuilt {
 /// Caller-supplied outcome fields of one stage run.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Detail {
-
 	/// SHA-256 of the stage's canonical input material, when exposed.
 	pub Input_Digest: Option<String>,
 
@@ -319,7 +297,6 @@ pub struct Detail {
 }
 
 impl Default for Detail {
-
 	fn default() -> Self {
 		Detail {
 			Input_Digest: None,
@@ -338,7 +315,6 @@ impl Default for Detail {
 }
 
 impl Detail {
-
 	/// Build a detail with the given cache outcome and why-rebuilt reason.
 	pub fn New(Cache: Cache_Status, Why: Why_Rebuilt) -> Self {
 		Detail { Cache, Why, ..Detail::default() }
@@ -376,7 +352,6 @@ impl Detail {
 /// Wall and resource measurements captured around one stage body.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Measured {
-
 	/// Wall-clock milliseconds since the Unix epoch when the stage started.
 	pub Start_Millis: u64,
 
@@ -399,7 +374,6 @@ pub struct Measured {
 /// One typed stage telemetry record.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, serde::Deserialize)]
 pub struct Record {
-
 	/// Canonical stage identifier (for example `Maintain.Provenance`).
 	pub Stage: String,
 
@@ -450,7 +424,6 @@ pub type StageRecordContainer = Carrier::Container<StageRecordKind>;
 pub type StageRecordNotice = Carrier::Notice<StageRecordKind>;
 
 impl Record {
-
 	/// Wraps this stage telemetry record in one canonical Container row.
 	pub fn Into_Container(
 		&self,
@@ -462,7 +435,6 @@ impl Record {
 }
 
 impl Record {
-
 	/// Join a measurement with the caller's stage identity and outcome detail.
 	pub fn From(
 		Stage: impl Into<String>,
@@ -503,7 +475,6 @@ impl Record {
 
 /// Run one stage body and capture its wall time and own-process resource use.
 pub fn Measure<T>(Run: impl FnOnce() -> T) -> (T, Measured) {
-
 	let Clock = crate::Time::System_Clock::New();
 
 	let Start_Uptime = Clock.Uptime();
@@ -529,7 +500,6 @@ pub fn Measure<T>(Run: impl FnOnce() -> T) -> (T, Measured) {
 
 	(
 		Value,
-
 		Measured {
 			Start_Millis,
 
@@ -549,7 +519,6 @@ pub fn Measure<T>(Run: impl FnOnce() -> T) -> (T, Measured) {
 pub async fn Measure_Async<T>(
 	Run: impl std::future::Future<Output = T>,
 ) -> (T, Measured) {
-
 	let Clock = crate::Time::System_Clock::New();
 
 	let Start_Uptime = Clock.Uptime();
@@ -575,7 +544,6 @@ pub async fn Measure_Async<T>(
 
 	(
 		Value,
-
 		Measured {
 			Start_Millis,
 
@@ -600,7 +568,6 @@ pub async fn Measure_Async<T>(
 pub fn Measure_Child<T>(
 	Run: impl FnOnce() -> (T, crate::Platform::Process::Usage::Usage),
 ) -> (T, Measured) {
-
 	let Clock = crate::Time::System_Clock::New();
 
 	let Start_Uptime = Clock.Uptime();
@@ -636,7 +603,6 @@ pub fn Measure_Child<T>(
 
 	(
 		Value,
-
 		Measured {
 			Start_Millis,
 
@@ -653,7 +619,6 @@ pub fn Measure_Child<T>(
 
 #[cfg(not(target_family = "wasm"))]
 fn Process_Usage() -> (Option<u64>, Option<u64>) {
-
 	let Usage = crate::Platform::Process::Usage::Read();
 
 	(Usage.CPU_Millis, Usage.Peak_Memory_Bytes)
@@ -664,13 +629,11 @@ fn Process_Usage() -> (Option<u64>, Option<u64>) { (None, None) }
 
 /// SHA-256 of UTF-8 text through the shared digest owner.
 pub fn Digest_Text(Text: &str) -> String {
-
 	crate::Digest::Bytes::Fn(Text.as_bytes())
 }
 
 /// SHA-256 of an ordered list of length-prefixed text parts.
 pub fn Digest_Parts(Parts: &[&str]) -> String {
-
 	let mut Material = Vec::new();
 
 	Material.extend_from_slice(b"land.stage-parts/1\0");
@@ -686,19 +649,14 @@ pub fn Digest_Parts(Parts: &[&str]) -> String {
 
 /// SHA-256 of certificate digest rows in sorted order.
 pub fn Digest_Rows(Rows: &[crate::Certificate::DigestRow]) -> String {
-
 	let mut Sorted: Vec<&crate::Certificate::DigestRow> = Rows.iter().collect();
 
 	Sorted.sort_by(|Left, Right| {
 		(&Left.Path, &Left.Kind, &Left.SHA256, Left.Bytes, &Left.Policy).cmp(&(
 			&Right.Path,
-
 			&Right.Kind,
-
 			&Right.SHA256,
-
 			Right.Bytes,
-
 			&Right.Policy,
 		))
 	});
@@ -739,7 +697,6 @@ pub fn Derivation(
 
 	Changed: bool,
 ) -> (Cache_Status, Why_Rebuilt) {
-
 	let Status = match Cache {
 		crate::Derivation::Cache::Computed => Cache_Status::Miss,
 
@@ -766,7 +723,6 @@ static SINK: Mutex<Option<Sink>> = Mutex::new(None);
 static RECENT: Mutex<VecDeque<Record>> = Mutex::new(VecDeque::new());
 
 fn Lock_Sink() -> MutexGuard<'static, Option<Sink>> {
-
 	match SINK.lock() {
 		Ok(Guard) => Guard,
 
@@ -775,7 +731,6 @@ fn Lock_Sink() -> MutexGuard<'static, Option<Sink>> {
 }
 
 fn Lock_Recent() -> MutexGuard<'static, VecDeque<Record>> {
-
 	match RECENT.lock() {
 		Ok(Guard) => Guard,
 
@@ -791,7 +746,6 @@ pub fn Current_Sink() -> Option<Sink> { *Lock_Sink() }
 
 /// Record one stage in the bounded ring and forward it to the sink.
 pub fn Emit(Record: Record) -> Record {
-
 	{
 		let mut Recent = Lock_Recent();
 
@@ -827,7 +781,6 @@ pub fn Reset() { Lock_Recent().clear(); }
 /// Default sink: one canonical JSON line to standard error when the reactor
 /// build switch is enabled; silent otherwise.
 pub fn Default_Sink(Record: &Record) {
-
 	if !crate::Cache::Enabled::Fn() {
 		return;
 	}
@@ -839,14 +792,12 @@ pub fn Default_Sink(Record: &Record) {
 
 /// Render one record as a single-line canonical JSON object.
 pub fn Render_JSON(Record: &Record) -> String {
-
 	serde_json::to_string(Record)
 		.unwrap_or_else(|_| String::from("{\"Stage\":\"unknown\"}"))
 }
 
 /// Render one record as a human-readable line.
 pub fn Render_Text(Record: &Record) -> String {
-
 	let CPU = match Record.CPU_Millis {
 		Some(Value) => format!("{Value}ms"),
 
@@ -865,34 +816,22 @@ pub fn Render_Text(Record: &Record) -> String {
 
 	format!(
 		"[stage] {} wall={}ms cpu={} peak={} cache={} why={} changed={} success={} input={} output={} owner={}",
-
 		Record.Stage,
-
 		Record.Wall_Millis,
-
 		CPU,
-
 		Memory,
-
 		Record.Cache.As_Str(),
-
 		Record.Why_Rebuilt.As_Str(),
-
 		Record.Changed,
-
 		Record.Success,
-
 		Input,
-
 		Output,
-
 		Record.Owner,
 	)
 }
 
 /// Render records as canonical JSON lines (the structured stage-trace format).
 pub fn Render_Trace(Records: &[Record]) -> String {
-
 	let mut Out = String::new();
 
 	for Each in Records {
@@ -906,7 +845,6 @@ pub fn Render_Trace(Records: &[Record]) -> String {
 
 /// Parse canonical JSON lines produced by `Render_Trace`.
 pub fn Parse_Trace(Text: &str) -> Result<Vec<Record>, String> {
-
 	let mut Out: Vec<Record> = Vec::new();
 
 	for (Index, Line) in Text.lines().enumerate() {
@@ -933,13 +871,11 @@ pub fn Write_Trace(
 
 	Records: &[Record],
 ) -> Result<(), String> {
-
 	crate::File::WriteAtomic::Fn(At, &Render_Trace(Records))
 }
 
 /// Read one structured stage trace through the shared file owner.
 pub fn Read_Trace(At: &std::path::Path) -> Result<Vec<Record>, String> {
-
 	let Text = crate::File::Read::Fn(At)?;
 
 	Parse_Trace(&Text)
@@ -1089,7 +1025,6 @@ mod Test {
 
 		assert_eq!(
 			Parsed["Why_Rebuilt"].as_str(),
-
 			Some(Emitted.Why_Rebuilt.As_Str())
 		);
 
@@ -1102,19 +1037,16 @@ mod Test {
 	fn Map_Shared_Cache_Outcome_To_Stage_Status() {
 		assert_eq!(
 			Derivation(crate::Derivation::Cache::Computed, true),
-
 			(Cache_Status::Miss, Why_Rebuilt::Output_Changed)
 		);
 
 		assert_eq!(
 			Derivation(crate::Derivation::Cache::Memory, false),
-
 			(Cache_Status::Hit, Why_Rebuilt::Current)
 		);
 
 		assert_eq!(
 			Derivation(crate::Derivation::Cache::Persistent, true),
-
 			(Cache_Status::Hit, Why_Rebuilt::Output_Changed)
 		);
 	}
@@ -1132,11 +1064,8 @@ mod Test {
 
 		let Row = Record::From(
 			"Test.Stage",
-
 			"Test.Owner",
-
 			Measured::default(),
-
 			Detail::default(),
 		)
 		.Into_Container("stage/law");
@@ -1145,17 +1074,13 @@ mod Test {
 
 		Rows.push(Carrier::Verify_Round_Trip(
 			Digest_Rows(&[Left.clone(), Right.clone()]),
-
 			Digest_Rows(&[Right, Left]),
-
 			"digest rows are order independent",
 		));
 
 		Rows.push(Carrier::Verify_Present(
 			Some(Row.NoticeID.clone()),
-
 			String::from("stage/law"),
-
 			"stage row keeps its canonical identity",
 		));
 

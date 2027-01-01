@@ -5,28 +5,27 @@
 //! - `Fn` provides the `Channel_Row` fixture.
 
 pub fn Fn(
-	ID:&str,
+	ID: &str,
 
-	Service:&str,
+	Service: &str,
 
-	Target:&str,
+	Target: &str,
 ) -> LibraryStore::Contract::Channel::Type {
-
 	LibraryStore::Contract::Channel::Type {
-		Derivation:String::from("test"),
+		Derivation: String::from("test"),
 
-		ID:String::from(ID),
+		ID: String::from(ID),
 
-		Line:Some(1),
+		Line: Some(1),
 
-		Module:String::from("vs/x.ts"),
+		Module: String::from("vs/x.ts"),
 
-		Service:String::from(Service),
+		Service: String::from(Service),
 
-		Side:String::from("both"),
+		Side: String::from("both"),
 
-		SourceSHA256:None,
+		SourceSHA256: None,
 
-		Target:String::from(Target),
+		Target: String::from(Target),
 	}
 }

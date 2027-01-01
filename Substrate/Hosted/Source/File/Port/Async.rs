@@ -5,10 +5,10 @@
 //! - `Trait::Execute(&self, Request) -> Box_Future<Result<Response, Error>>` is
 //!   the asynchronous form of the one typed file-operation contract, with the
 //!   same convenience methods as the synchronous `Provider::PortProvider`.
-//! - `Adapter::Struct<P>::New(P)` wraps any synchronous `Provider::PortProvider`
-//!   (local, virtual or synchronous remote) and runs each request on Tokio's
-//!   blocking pool, so asynchronous Element code never blocks the executor on
-//!   `std::fs`.
+//! - `Adapter::Struct<P>::New(P)` wraps any synchronous
+//!   `Provider::PortProvider` (local, virtual or synchronous remote) and runs
+//!   each request on Tokio's blocking pool, so asynchronous Element code never
+//!   blocks the executor on `std::fs`.
 //! - `Transport::Trait` is the asynchronous remote seam and
 //!   `Remote::PortRemoteRow::New(Arc<dyn Transport::Trait>)` adapts it to the
 //!   asynchronous contract for bridge-backed providers.
@@ -28,19 +28,18 @@ pub type Box_Future<'a, Value> =
 
 /// The asynchronous form of the one typed file-operation contract.
 pub trait PortAsync: Send + Sync {
-
 	/// Executes one typed request.
 	fn Execute<'a>(
 		&'a self,
 
-		Request:Request::PortRequestEnum,
+		Request: Request::PortRequestEnum,
 	) -> Box_Future<'a, Result<Response::PortResponseEnum, Error::PortErrorEnum>>;
 
 	/// Reads the whole file as bytes.
 	fn Read<'a>(
 		&'a self,
 
-		Path:&'a Path,
+		Path: &'a Path,
 	) -> Box_Future<'a, Result<Vec<u8>, Error::PortErrorEnum>> {
 		let Operation = Request::PortRequestEnum::Read(Path.to_path_buf());
 
@@ -57,14 +56,14 @@ pub trait PortAsync: Send + Sync {
 	fn Write<'a>(
 		&'a self,
 
-		Path:&'a Path,
+		Path: &'a Path,
 
-		Bytes:&'a [u8],
+		Bytes: &'a [u8],
 	) -> Box_Future<'a, Result<(), Error::PortErrorEnum>> {
 		let Operation = Request::PortRequestEnum::Write {
-			Path:Path.to_path_buf(),
+			Path: Path.to_path_buf(),
 
-			Bytes:Bytes.to_vec(),
+			Bytes: Bytes.to_vec(),
 		};
 
 		Box::pin(async move {
@@ -80,8 +79,9 @@ pub trait PortAsync: Send + Sync {
 	fn Stat<'a>(
 		&'a self,
 
-		Path:&'a Path,
-	) -> Box_Future<'a, Result<Metadata::PortMetadataRow, Error::PortErrorEnum>> {
+		Path: &'a Path,
+	) -> Box_Future<'a, Result<Metadata::PortMetadataRow, Error::PortErrorEnum>>
+	{
 		let Operation = Request::PortRequestEnum::Stat(Path.to_path_buf());
 
 		Box::pin(async move {
@@ -97,8 +97,9 @@ pub trait PortAsync: Send + Sync {
 	fn Link_Stat<'a>(
 		&'a self,
 
-		Path:&'a Path,
-	) -> Box_Future<'a, Result<Metadata::PortMetadataRow, Error::PortErrorEnum>> {
+		Path: &'a Path,
+	) -> Box_Future<'a, Result<Metadata::PortMetadataRow, Error::PortErrorEnum>>
+	{
 		let Operation = Request::PortRequestEnum::Link_Stat(Path.to_path_buf());
 
 		Box::pin(async move {
@@ -114,15 +115,22 @@ pub trait PortAsync: Send + Sync {
 	fn Read_Directory<'a>(
 		&'a self,
 
-		Path:&'a Path,
-	) -> Box_Future<'a, Result<Vec<Entry::PortEntryRow>, Error::PortErrorEnum>> {
-		let Operation = Request::PortRequestEnum::Read_Directory(Path.to_path_buf());
+		Path: &'a Path,
+	) -> Box_Future<'a, Result<Vec<Entry::PortEntryRow>, Error::PortErrorEnum>>
+	{
+		let Operation =
+			Request::PortRequestEnum::Read_Directory(Path.to_path_buf());
 
 		Box::pin(async move {
 			match self.Execute(Operation).await? {
 				Response::PortResponseEnum::Entries(Entries) => Ok(Entries),
 
-				_ => Err(Unexpected(Kind::PortKindEnum::Read_Directory, "entries")),
+				_ => {
+					Err(Unexpected(
+						Kind::PortKindEnum::Read_Directory,
+						"entries",
+					))
+				},
 			}
 		})
 	}
@@ -131,21 +139,26 @@ pub trait PortAsync: Send + Sync {
 	fn Atomic_Replace<'a>(
 		&'a self,
 
-		Path:&'a Path,
+		Path: &'a Path,
 
-		Bytes:&'a [u8],
+		Bytes: &'a [u8],
 	) -> Box_Future<'a, Result<(), Error::PortErrorEnum>> {
 		let Operation = Request::PortRequestEnum::Atomic_Replace {
-			Path:Path.to_path_buf(),
+			Path: Path.to_path_buf(),
 
-			Bytes:Bytes.to_vec(),
+			Bytes: Bytes.to_vec(),
 		};
 
 		Box::pin(async move {
 			match self.Execute(Operation).await? {
 				Response::PortResponseEnum::Written => Ok(()),
 
-				_ => Err(Unexpected(Kind::PortKindEnum::Atomic_Replace, "written")),
+				_ => {
+					Err(Unexpected(
+						Kind::PortKindEnum::Atomic_Replace,
+						"written",
+					))
+				},
 			}
 		})
 	}
@@ -154,14 +167,14 @@ pub trait PortAsync: Send + Sync {
 	fn Glob<'a>(
 		&'a self,
 
-		Root:&'a Path,
+		Root: &'a Path,
 
-		Pattern:&'a str,
+		Pattern: &'a str,
 	) -> Box_Future<'a, Result<Vec<PathBuf>, Error::PortErrorEnum>> {
 		let Operation = Request::PortRequestEnum::Glob {
-			Root:Root.to_path_buf(),
+			Root: Root.to_path_buf(),
 
-			Pattern:Pattern.to_string(),
+			Pattern: Pattern.to_string(),
 		};
 
 		Box::pin(async move {
@@ -177,15 +190,22 @@ pub trait PortAsync: Send + Sync {
 	fn Canonical<'a>(
 		&'a self,
 
-		Path:&'a Path,
+		Path: &'a Path,
 	) -> Box_Future<'a, Result<PathBuf, Error::PortErrorEnum>> {
 		let Operation = Request::PortRequestEnum::Canonical(Path.to_path_buf());
 
 		Box::pin(async move {
 			match self.Execute(Operation).await? {
-				Response::PortResponseEnum::Canonical(Canonical) => Ok(Canonical),
+				Response::PortResponseEnum::Canonical(Canonical) => {
+					Ok(Canonical)
+				},
 
-				_ => Err(Unexpected(Kind::PortKindEnum::Canonical, "canonical path")),
+				_ => {
+					Err(Unexpected(
+						Kind::PortKindEnum::Canonical,
+						"canonical path",
+					))
+				},
 			}
 		})
 	}
@@ -194,7 +214,7 @@ pub trait PortAsync: Send + Sync {
 	fn Exists<'a>(
 		&'a self,
 
-		Path:&'a Path,
+		Path: &'a Path,
 	) -> Box_Future<'a, Result<bool, Error::PortErrorEnum>> {
 		let Operation = Request::PortRequestEnum::Exists(Path.to_path_buf());
 
@@ -211,12 +231,12 @@ pub trait PortAsync: Send + Sync {
 	fn Create_Directory<'a>(
 		&'a self,
 
-		Path:&'a Path,
+		Path: &'a Path,
 
-		Recursive:bool,
+		Recursive: bool,
 	) -> Box_Future<'a, Result<(), Error::PortErrorEnum>> {
 		let Operation = Request::PortRequestEnum::Create_Directory {
-			Path:Path.to_path_buf(),
+			Path: Path.to_path_buf(),
 
 			Recursive,
 		};
@@ -225,7 +245,12 @@ pub trait PortAsync: Send + Sync {
 			match self.Execute(Operation).await? {
 				Response::PortResponseEnum::Written => Ok(()),
 
-				_ => Err(Unexpected(Kind::PortKindEnum::Create_Directory, "written")),
+				_ => {
+					Err(Unexpected(
+						Kind::PortKindEnum::Create_Directory,
+						"written",
+					))
+				},
 			}
 		})
 	}
@@ -234,12 +259,14 @@ pub trait PortAsync: Send + Sync {
 	fn Delete<'a>(
 		&'a self,
 
-		Path:&'a Path,
+		Path: &'a Path,
 
-		Recursive:bool,
+		Recursive: bool,
 	) -> Box_Future<'a, Result<(), Error::PortErrorEnum>> {
-		let Operation =
-			Request::PortRequestEnum::Delete { Path:Path.to_path_buf(), Recursive };
+		let Operation = Request::PortRequestEnum::Delete {
+			Path: Path.to_path_buf(),
+			Recursive,
+		};
 
 		Box::pin(async move {
 			match self.Execute(Operation).await? {
@@ -254,16 +281,16 @@ pub trait PortAsync: Send + Sync {
 	fn Rename<'a>(
 		&'a self,
 
-		Source:&'a Path,
+		Source: &'a Path,
 
-		Destination:&'a Path,
+		Destination: &'a Path,
 
-		Overwrite:bool,
+		Overwrite: bool,
 	) -> Box_Future<'a, Result<(), Error::PortErrorEnum>> {
 		let Operation = Request::PortRequestEnum::Rename {
-			Source:Source.to_path_buf(),
+			Source: Source.to_path_buf(),
 
-			Destination:Destination.to_path_buf(),
+			Destination: Destination.to_path_buf(),
 
 			Overwrite,
 		};
@@ -281,16 +308,16 @@ pub trait PortAsync: Send + Sync {
 	fn Copy<'a>(
 		&'a self,
 
-		Source:&'a Path,
+		Source: &'a Path,
 
-		Destination:&'a Path,
+		Destination: &'a Path,
 
-		Overwrite:bool,
+		Overwrite: bool,
 	) -> Box_Future<'a, Result<(), Error::PortErrorEnum>> {
 		let Operation = Request::PortRequestEnum::Copy {
-			Source:Source.to_path_buf(),
+			Source: Source.to_path_buf(),
 
-			Destination:Destination.to_path_buf(),
+			Destination: Destination.to_path_buf(),
 
 			Overwrite,
 		};
@@ -307,34 +334,30 @@ pub trait PortAsync: Send + Sync {
 
 /// The asynchronous adapter over any synchronous provider.
 pub struct Adapter<Provider_Type> {
-
-	Inner:Arc<Provider_Type>,
+	Inner: Arc<Provider_Type>,
 }
 
 impl<Provider_Type> Adapter<Provider_Type>
 where
 	Provider_Type: Provider::PortProvider + Send + Sync + 'static,
-
 {
-
 	/// Wraps one synchronous provider.
-	pub fn New(Inner:Provider_Type) -> Self { Self { Inner:Arc::new(Inner) } }
+	pub fn New(Inner: Provider_Type) -> Self { Self { Inner: Arc::new(Inner) } }
 
 	/// Wraps one already-shared synchronous provider.
-	pub fn From_Arc(Inner:Arc<Provider_Type>) -> Self { Self { Inner } }
+	pub fn From_Arc(Inner: Arc<Provider_Type>) -> Self { Self { Inner } }
 }
 
 impl<Provider_Type> PortAsync for Adapter<Provider_Type>
 where
 	Provider_Type: Provider::PortProvider + Send + Sync + 'static,
-
 {
-
 	fn Execute<'a>(
 		&'a self,
 
-		Request:Request::PortRequestEnum,
-	) -> Box_Future<'a, Result<Response::PortResponseEnum, Error::PortErrorEnum>> {
+		Request: Request::PortRequestEnum,
+	) -> Box_Future<'a, Result<Response::PortResponseEnum, Error::PortErrorEnum>>
+	{
 		let Inner = Arc::clone(&self.Inner);
 
 		Box::pin(async move {
@@ -345,9 +368,9 @@ where
 
 				Err(Why) => {
 					Err(Error::PortErrorEnum::IO {
-						Path:PathBuf::new(),
+						Path: PathBuf::new(),
 
-						Description:format!(
+						Description: format!(
 							"blocking file operation failed: {Why}"
 						),
 					})
@@ -359,42 +382,41 @@ where
 
 /// One asynchronous remote transport.
 pub trait Transport_Trait: Send + Sync {
-
 	/// Executes one typed request against the remote provider.
 	fn Execute<'a>(
 		&'a self,
 
-		Request:Request::PortRequestEnum,
+		Request: Request::PortRequestEnum,
 	) -> Box_Future<'a, Result<Response::PortResponseEnum, Error::PortErrorEnum>>;
 }
 
 /// The asynchronous remote adapter.
 pub struct Remote {
-
-	Transport:Arc<dyn Transport_Trait>,
+	Transport: Arc<dyn Transport_Trait>,
 }
 
 impl Remote {
-
 	/// Builds an asynchronous remote adapter over one transport.
-	pub fn New(Transport:Arc<dyn Transport_Trait>) -> Self {
+	pub fn New(Transport: Arc<dyn Transport_Trait>) -> Self {
 		Self { Transport }
 	}
 }
 
 impl PortAsync for Remote {
-
 	fn Execute<'a>(
 		&'a self,
 
-		Request:Request::PortRequestEnum,
-	) -> Box_Future<'a, Result<Response::PortResponseEnum, Error::PortErrorEnum>> {
+		Request: Request::PortRequestEnum,
+	) -> Box_Future<'a, Result<Response::PortResponseEnum, Error::PortErrorEnum>>
+	{
 		self.Transport.Execute(Request)
 	}
 }
 
-fn Unexpected(Operation:Kind::PortKindEnum, Expected:&'static str) -> Error::PortErrorEnum {
-
+fn Unexpected(
+	Operation: Kind::PortKindEnum,
+	Expected: &'static str,
+) -> Error::PortErrorEnum {
 	Error::PortErrorEnum::Unexpected_Response { Operation, Expected }
 }
 

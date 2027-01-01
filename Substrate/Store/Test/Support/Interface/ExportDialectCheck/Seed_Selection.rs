@@ -5,25 +5,21 @@
 //! - `Fn` provides the `Seed_Selection` fixture.
 
 /// The active selection `Check::Run` reads.
-pub fn Fn(At:&Path) {
-
+pub fn Fn(At: &Path) {
 	LibraryStore::Contract::Capability::Write(
 		At,
-
 		&LibraryStore::Contract::Capability::Defaults(),
 	)
 	.expect("capabilities");
 
 	LibraryStore::Contract::Composition::Write(
 		At,
-
 		&LibraryStore::Contract::Composition::Defaults(),
 	)
 	.expect("compositions");
 
 	LibraryStore::Contract::Selection::Write(
 		At,
-
 		&LibraryStore::Contract::Selection::Defaults(),
 	)
 	.expect("selection");

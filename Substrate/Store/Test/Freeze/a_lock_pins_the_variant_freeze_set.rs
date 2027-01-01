@@ -6,46 +6,30 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("lock");
 
 	Freeze::Write(
 		&At,
-
 		&[
 			Row(
 				"macos-arm64-desktop",
-
 				"Platform",
-
 				"vs/base/common/platform",
-
 				"isMacintosh",
-
 				"true",
 			),
-
 			Row(
 				"macos-arm64-desktop",
-
 				"Product",
-
 				"product",
-
 				"dataFolderName",
-
 				"\".fiddee\"",
 			),
-
 			Row(
 				"Server",
-
 				"Platform",
-
 				"vs/base/common/platform",
-
 				"isMacintosh",
-
 				"false",
 			),
 		],
@@ -58,15 +42,15 @@ fn Fn() {
 	assert_eq!(Rows.len(), 2);
 
 	let Lock_Row = Lock::Type {
-		Count:Rows.len() as u32,
+		Count: Rows.len() as u32,
 
-		Derivation:"Maintain".to_string(),
+		Derivation: "Maintain".to_string(),
 
-		Digest:Freeze::Set_Digest::Fn(&Rows),
+		Digest: Freeze::Set_Digest::Fn(&Rows),
 
-		ID:"macos-arm64-desktop/Release".to_string(),
+		ID: "macos-arm64-desktop/Release".to_string(),
 
-		Variant:"macos-arm64-desktop".to_string(),
+		Variant: "macos-arm64-desktop".to_string(),
 	};
 
 	Lock::Write(&At, &[Lock_Row.clone()]).expect("write lock");

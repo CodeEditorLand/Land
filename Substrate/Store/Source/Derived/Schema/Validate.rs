@@ -11,17 +11,14 @@
 //! - Pure validation; publish-time use lives in `Derived::Publish::Write`.
 
 /// Validate one derived row against its kind's declared schema.
-pub fn Fn(Row:&Row::DerivedRowType) -> Result<(), String> {
-
+pub fn Fn(Row: &Row::DerivedRowType) -> Result<(), String> {
 	For::Fn(Row.Kind).Validate(Row)
 }
 
 /// Validate one borrowed row view against its kind's declared schema.
-pub fn Inspect(Row:&Codec::View<'_>) -> Result<(), String> {
-
+pub fn Inspect(Row: &Codec::View<'_>) -> Result<(), String> {
 	For::Fn(Row.Kind).Validate_View(Row)
 }
 
 use super::For;
-
 use crate::Derived::{Codec, Row};

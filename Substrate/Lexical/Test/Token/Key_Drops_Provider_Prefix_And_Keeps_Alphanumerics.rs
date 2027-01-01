@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(Key("ProvideDefinition"), "definition");
 
 	assert_eq!(Key("PrepareCallHierarchy"), "callhierarchy");

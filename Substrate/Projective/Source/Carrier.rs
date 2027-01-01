@@ -6,8 +6,9 @@
 //!   projection; `Projection_From(Dir, File, Text)` derives the digest through
 //!   `File::Digest_Of` and builds one row.
 //! - `ProjectionPlanKind`/`ProjectionColumnKind`/`RenderCellKind` are owned by
-//!   `Render::Plan`/`Render::Column`/`Render::Cell` (their `CarrierProjectionBody` is the
-//!   Kind::Body); the aliases here re-export them without a parallel body copy.
+//!   `Render::Plan`/`Render::Column`/`Render::Cell` (their
+//!   `CarrierProjectionBody` is the Kind::Body); the aliases here re-export
+//!   them without a parallel body copy.
 //!
 //! ## Limits
 //!
@@ -40,7 +41,6 @@ pub mod ProjectionBody {
 pub fn Validate_Projection(
 	Body: &ProjectionBody::CarrierProjectionBody,
 ) -> Result<(), String> {
-
 	if Body.File.trim().is_empty() {
 		return Err(String::from("projection: file name must not be empty"));
 	}
@@ -50,11 +50,8 @@ pub fn Validate_Projection(
 
 ::Carrier::Define_Container_Kind!(
 	ProjectionKind,
-
 	"Projection",
-
 	ProjectionBody::CarrierProjectionBody,
-
 	Validate_Projection
 );
 
@@ -70,10 +67,8 @@ pub fn Projection_From(
 
 	Text: &str,
 ) -> ProjectionRow {
-
 	ProjectionKind::Row_Of(
 		format!("{Directory}/{File}"),
-
 		ProjectionBody::CarrierProjectionBody {
 			Directory: Directory.to_string(),
 			File: File.to_string(),

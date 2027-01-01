@@ -17,31 +17,31 @@
 #[path = "Coverage/Is_Complete.rs"]
 pub mod Is_Complete;
 
-/// Diagnostic coverage summary for an assembled plan (every count is a ContainerCount; 1 requirement = 1 C).
+/// Diagnostic coverage summary for an assembled plan (every count is a
+/// ContainerCount; 1 requirement = 1 C).
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Coverage {
-
 	/// Number of planned requirements.
-	pub total:Carrier::ContainerCount,
+	pub total: Carrier::ContainerCount,
 
 	/// Requirements resolved to `Route::Native`.
-	pub available:Carrier::ContainerCount,
+	pub available: Carrier::ContainerCount,
 
 	/// Requirements whose capability is absent (`total - available`).
-	pub missing:Carrier::ContainerCount,
+	pub missing: Carrier::ContainerCount,
 
 	/// Missing requirements with a declared alternative (`legacy + degraded`).
-	pub fallback:Carrier::ContainerCount,
+	pub fallback: Carrier::ContainerCount,
 
 	/// Missing requirements resolved to `Route::Legacy`.
-	pub legacy:Carrier::ContainerCount,
+	pub legacy: Carrier::ContainerCount,
 
 	/// Missing requirements resolved to `Route::Degraded`.
-	pub degraded:Carrier::ContainerCount,
+	pub degraded: Carrier::ContainerCount,
 
 	/// Missing requirements resolved to `Route::Unavailable`.
-	pub unavailable:Carrier::ContainerCount,
+	pub unavailable: Carrier::ContainerCount,
 
 	/// Capability ids that resolved to a non-native route, sorted ascending.
-	pub missing_capabilities:Vec<super::Capability>,
+	pub missing_capabilities: Vec<super::Capability>,
 }

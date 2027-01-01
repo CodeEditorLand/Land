@@ -13,11 +13,10 @@
 /// Result of one `Coalescer::Dispose`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Dispose_Outcome {
-
 	/// Closed for the first time, discarding this many pending entries.
 	Disposed {
 		/// Number of pending entries cleared.
-		Discarded:usize,
+		Discarded: usize,
 	},
 
 	/// The coalescer was already closed.

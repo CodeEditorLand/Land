@@ -11,7 +11,6 @@
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum StoreShardEnum {
-
 	Foundation,
 
 	Contract,
@@ -40,7 +39,6 @@ pub enum StoreShardEnum {
 }
 
 impl StoreShardEnum {
-
 	/// The canonical shard name.
 	pub fn Name(&self) -> &'static str {
 		match self {

@@ -2,10 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Build::BuildBuild` MUST hold `rerun-if-changed` paths, `rerun-if-env-changed`
-//!   names, `rustc-env` pairs, `rustc-cfg` flags, `rustc-check-cfg` names and
-//!   `cargo:warning` messages; `Build::Lines` MUST be the only renderer of
-//!   Cargo directives; `Build::Emit` MUST validate and print.
+//! - `Build::BuildBuild` MUST hold `rerun-if-changed` paths,
+//!   `rerun-if-env-changed` names, `rustc-env` pairs, `rustc-cfg` flags,
+//!   `rustc-check-cfg` names and `cargo:warning` messages; `Build::Lines` MUST
+//!   be the only renderer of Cargo directives; `Build::Emit` MUST validate and
+//!   print.
 //! - A direct `println!` in a build script MUST be refused.
 //! - `Watch_Existing` MUST record a path only when it exists on disk: Cargo
 //!   treats a watched missing path as stale on every build, so optional or

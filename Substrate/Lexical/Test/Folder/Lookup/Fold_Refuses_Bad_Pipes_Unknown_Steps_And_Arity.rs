@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Parsed = Parse(
 		r#"
 		atom Key(Key) = quote { #Input.get(#Key) };
@@ -22,7 +21,7 @@ fn Fn() {
 
 	let Folder = Folder::New(&Atom, &Shape);
 
-	let By_Name = |Name:&str| {
+	let By_Name = |Name: &str| {
 		Shape
 			.iter()
 			.find(|Each| Each.Body.Name == Name)
@@ -46,7 +45,6 @@ fn Fn() {
 
 	assert!(
 		Wrong_Atom.contains("atom `Key` expects 1 arguments, got 2"),
-
 		"{Wrong_Atom}"
 	);
 
@@ -56,7 +54,6 @@ fn Fn() {
 		Wrong_Shape.contains(
 			"shape `Inner` expects 1 arguments after the input, got 2"
 		),
-
 		"{Wrong_Shape}"
 	);
 
@@ -66,17 +63,19 @@ fn Fn() {
 }
 
 use proc_macro2::{Span, TokenStream};
-
 use Lexical::{
 	Declare::{
 		Block as Block_Module,
-		Block::{Body::BlockBodyEnumType as Body, Declaration::BlockDeclaration as Declaration},
+		Block::{
+			Body::BlockBodyEnumType as Body,
+			Declaration::BlockDeclaration as Declaration,
+		},
 		Folder::{
 			Argument,
 			Composition,
+			DeclareFolder as Folder,
 			Hole,
 			Strip_Paren,
-			DeclareFolder as Folder,
 			Substitute,
 		},
 		Index::DeclareIndex as Index,

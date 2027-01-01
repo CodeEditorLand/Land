@@ -12,12 +12,10 @@
 /// How many distinct files in `Files` reference the name, excluding the
 /// declaring file itself. The caller selects the file set for a name; the
 /// reducer stays independent of the map type the caller uses.
-pub fn Fn<I, S>(Files:I, Own:&str) -> usize
+pub fn Fn<I, S>(Files: I, Own: &str) -> usize
 where
 	I: IntoIterator<Item = S>,
-
 	S: AsRef<str>, {
-
 	let mut Seen = bbtree::unsync::BBTreeSet::new();
 
 	for File in Files {

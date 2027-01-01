@@ -1,8 +1,7 @@
 //! # Graph::Structure::Cell::Parse: Cell::Parse
 
 /// Parse a cell row from its canonical description.
-pub fn Fn(Text:&str) -> Option<super::Struct> {
-
+pub fn Fn(Text: &str) -> Option<super::Struct> {
 	let mut Lines = Text.lines();
 
 	let ID = Lines.next()?.strip_prefix("cell\t")?.to_string();
@@ -16,15 +15,13 @@ pub fn Fn(Text:&str) -> Option<super::Struct> {
 	let mut Bitstream = None;
 
 	for Line in Lines {
-		let Parts:Vec<&str> = Line.split('\t').collect();
+		let Parts: Vec<&str> = Line.split('\t').collect();
 
 		match Parts.as_slice() {
 			["port", Name, Direction, Kind] => {
 				Ports.push(Port::New::Fn(
 					Name,
-
 					Port_Direction::From_Str(Direction)?,
-
 					Port_Kind::From_Str(Kind)?,
 				));
 			},

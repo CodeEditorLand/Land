@@ -2,9 +2,8 @@
 
 /// Parse the steps after the first pipe separator.
 pub(in crate::Pipeline::Expand) fn Fn(
-	Steps:&[Piece],
+	Steps: &[Piece],
 ) -> Result<Vec<Step>, String> {
-
 	let mut Cursor = Cursor::DeclareCursor::New(Steps);
 
 	let mut Output = Vec::new();
@@ -38,7 +37,6 @@ pub(in crate::Pipeline::Expand) fn Fn(
 		Output.push(Step { Argument, Name, Span });
 
 		let Is_Bar = Cursor.Peek_Text("|")
-
 			&& matches!(
 				Cursor.Peek_N(1),
 
@@ -68,7 +66,10 @@ use crate::{
 	Declare::Cursor,
 	Lexeme::Piece::{
 		LexemePiece as Piece,
-		Token::{Delimiter::TokenDelimiter as Delimiter, Kind::TokenKindEnum as Kind},
+		Token::{
+			Delimiter::TokenDelimiter as Delimiter,
+			Kind::TokenKindEnum as Kind,
+		},
 	},
 	Pipeline::Expand::Step::ExpandStepRow as Step,
 };

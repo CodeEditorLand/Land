@@ -8,13 +8,12 @@
 /// Returns the first read, collision, render, round-trip or tsrs type-check
 /// refusal.
 pub fn Fn(
-	Source:&str,
+	Source: &str,
 
-	Patches:&[(String, Model::Value::ModelValueEnum)],
+	Patches: &[(String, Model::Value::ModelValueEnum)],
 
-	At:&Path,
+	At: &Path,
 ) -> Result<String, String> {
-
 	let Output = super::Render::Fn(Source, Patches)?;
 
 	Validate::Gate::Fn("generated TypeScript", &Output, At)?;

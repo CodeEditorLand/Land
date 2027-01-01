@@ -13,36 +13,27 @@
 
 /// Widens entries by deriving an outer group from key and value.
 pub struct WidenBy<K, V, G, F> {
+	Group: F,
 
-	Group:F,
-
-	Marker:PhantomData<fn(&K, &V) -> G>,
+	Marker: PhantomData<fn(&K, &V) -> G>,
 }
 
 impl<K, V, G, F> WidenBy<K, V, G, F>
 where
 	K: Key,
-
 	G: Key,
-
 	F: Fn(&K, &V) -> Result<G, ProjectError>,
-
 {
-
 	/// Wraps one group function.
-	pub fn New(Group:F) -> Self { Self { Group, Marker:PhantomData } }
+	pub fn New(Group: F) -> Self { Self { Group, Marker: PhantomData } }
 }
 
 impl<K, V, G, F> EntryDescriptor for WidenBy<K, V, G, F>
 where
 	K: Key,
-
 	G: Key,
-
 	F: Fn(&K, &V) -> Result<G, ProjectError>,
-
 {
-
 	type SourceKey = K;
 
 	type SourceValue = V;
@@ -54,9 +45,9 @@ where
 	fn Project_Entry(
 		&self,
 
-		Key:&K,
+		Key: &K,
 
-		Value:V,
+		Value: V,
 	) -> Result<((G, K), V), ProjectError> {
 		let Group = (self.Group)(Key, &Value)?;
 

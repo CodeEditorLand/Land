@@ -1,8 +1,10 @@
 //! # Graph::Fold::Canonical: Canonical
 
 /// Canonical text for a sorted graph.
-pub(in crate::Graph) fn Fn(Nodes:&[Node], Connections:&[Connection]) -> String {
-
+pub(in crate::Graph) fn Fn(
+	Nodes: &[Node],
+	Connections: &[Connection],
+) -> String {
 	let mut Text = Hosted::Text::Builder::TextBuilderRow::New();
 
 	for Node in Nodes {

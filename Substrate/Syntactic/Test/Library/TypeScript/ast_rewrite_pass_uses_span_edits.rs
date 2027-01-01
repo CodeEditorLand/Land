@@ -2,16 +2,15 @@
 
 #[test]
 fn Fn() {
-
 	let Source = "const A = 1;\nconst B = 2;\n";
 
 	let Next = Rewrite::Fn::Fn(Source, "entry.js", |Program, Edits| {
 		struct Collector {
-			Spans:Vec<Span>,
+			Spans: Vec<Span>,
 		}
 
 		impl<'a> Visit<'a> for Collector {
-			fn visit_numeric_literal(&mut self, It:&NumericLiteral<'a>) {
+			fn visit_numeric_literal(&mut self, It: &NumericLiteral<'a>) {
 				if It.value == 1.0 {
 					self.Spans.push(It.span);
 				}
@@ -20,7 +19,7 @@ fn Fn() {
 			}
 		}
 
-		let mut Collector = Collector { Spans:Vec::new() };
+		let mut Collector = Collector { Spans: Vec::new() };
 
 		Traverse::Fn(Program, &mut Collector);
 
@@ -42,9 +41,7 @@ fn Fn() {
 }
 
 use oxc_ast::ast::NumericLiteral;
-
 use oxc_span::Span;
-
 use Syntactic::TypeScript::{
 	Rewrite,
 	Traverse::{self, Visit, walk},

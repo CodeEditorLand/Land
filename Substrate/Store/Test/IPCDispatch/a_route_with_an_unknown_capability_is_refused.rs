@@ -7,21 +7,19 @@
 
 #[test]
 fn Fn() {
-
 	let mut Routes = LibraryStore::Contract::Route::Defaults();
 
 	Routes.push(LibraryStore::Contract::Route::Type {
-		Capability:String::from("NoSuch"),
-		Command:String::from("x.y"),
-		Handler:String::from("X"),
-		Owner:String::from("Mountain"),
-		State:String::from("Routed"),
+		Capability: String::from("NoSuch"),
+		Command: String::from("x.y"),
+		Handler: String::from("X"),
+		Owner: String::from("Mountain"),
+		State: String::from("Routed"),
 	});
 
 	assert!(
 		Emit::Route_Dispatch::Fn(
 			&Routes,
-
 			&LibraryStore::Contract::Capability::Defaults()
 		)
 		.is_err()

@@ -25,7 +25,6 @@ use Hosted::Stage::{
 	Record,
 	Why_Rebuilt,
 };
-
 use TestSupport::Stage::{
 	Bumped_Configuration,
 	Bumped_Generator,
@@ -38,7 +37,6 @@ use TestSupport::Stage::{
 
 #[test]
 fn Fn() {
-
 	let Root = TestSupport::Scratch::Dir::Fn("test-support-stage", "marker");
 
 	let _Environment = TestSupport::Environment::Cache::Fn(&Root, true);
@@ -59,11 +57,8 @@ fn Fn() {
 
 	let Recorded = Marker::New(
 		"Test.Stage",
-
 		&Identity,
-
 		&Digest_Outputs(&Outputs),
-
 		Outputs,
 	);
 
@@ -123,7 +118,6 @@ fn Fn() {
 
 #[test]
 fn Capture() {
-
 	let _Serial = TestSupport::Serial::Fn();
 
 	let _Guard = Capture::Guard::Install();

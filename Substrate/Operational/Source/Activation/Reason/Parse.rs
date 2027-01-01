@@ -2,16 +2,15 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Name>) -> Option<ActivationReason>` MUST parse the declared
-//!   lowercase name.
+//! - `Fn(<Name>) -> Option<ActivationReason>` MUST parse the declared lowercase
+//!   name.
 //!
 //! ## Limits
 //!
 //! - An unknown name yields `None`.
 
 /// Parse the variant from its declared literal.
-pub fn Fn(Name:&str) -> Option<super::ActivationReason> {
-
+pub fn Fn(Name: &str) -> Option<super::ActivationReason> {
 	match Name {
 		"requested" => Some(super::ActivationReason::Requested),
 

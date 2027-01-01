@@ -3,29 +3,26 @@
 /// The stored projection of the boot `Advance` template for the desktop
 /// selection: the rails are on, the output is a token.
 pub(super) fn Fn() -> Vec<Type> {
-
 	let mut Row = Type {
-		Digest:String::new(),
+		Digest: String::new(),
 
-		ID:ID_Of::Fn("ControlFlow/Boot.Advance", "Desktop"),
+		ID: ID_Of::Fn("ControlFlow/Boot.Advance", "Desktop"),
 
-		Output_Digest:String::from("pending"),
+		Output_Digest: String::from("pending"),
 
-		Output_Kind:String::from("Token"),
+		Output_Kind: String::from("Token"),
 
-		Rails:vec![
+		Rails: vec![
 			String::from("Rail/Capability.TauriIPC=On"),
-
 			String::from("Rail/Feature.Telemetry.Marks=On"),
-
 			String::from("Rail/Policy.Catch=On"),
 		],
 
-		Selection:String::from("Desktop"),
+		Selection: String::from("Desktop"),
 
-		Status:String::from("Stale"),
+		Status: String::from("Stale"),
 
-		Template:String::from("ControlFlow/Boot.Advance"),
+		Template: String::from("ControlFlow/Boot.Advance"),
 	};
 
 	Row.Digest = Digest_For::Fn(&Row);

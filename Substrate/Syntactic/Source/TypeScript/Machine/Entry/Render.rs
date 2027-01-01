@@ -7,11 +7,10 @@
 ///
 /// Returns the first read, collision, render or round-trip refusal.
 pub fn Fn(
-	Source:&str,
+	Source: &str,
 
-	Patches:&[(String, Model::Value::ModelValueEnum)],
+	Patches: &[(String, Model::Value::ModelValueEnum)],
 ) -> Result<String, String> {
-
 	let mut Machine = Machine::Read(Source)?;
 
 	for (Name, Value) in Patches {

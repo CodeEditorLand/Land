@@ -15,14 +15,13 @@
 
 /// Validated `surfaces` extraction: a missing `surfaces` array or a non-string
 /// entry refuses with the canonical message.
-pub fn Fn(Value:&Value) -> Result<BBTreeSet<String>, String> {
-
+pub fn Fn(Value: &Value) -> Result<BBTreeSet<String>, String> {
 	let Items = Value
 		.get("surfaces")
 		.and_then(|Item| Item.as_array())
 		.ok_or_else(|| "missing `surfaces` array".to_string())?;
 
-	let mut Out:BBTreeSet<String> = BBTreeSet::new();
+	let mut Out: BBTreeSet<String> = BBTreeSet::new();
 
 	for Item in Items.iter() {
 		let Name = Item
@@ -38,5 +37,4 @@ pub fn Fn(Value:&Value) -> Result<BBTreeSet<String>, String> {
 }
 
 use bbtree::unsync::BBTreeSet;
-
 use serde_json::Value;

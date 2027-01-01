@@ -11,16 +11,15 @@
 //! - Reads each named module once and caches its lines.
 
 /// Every Event row matches its source line.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	// Every Event row still names a real `onDid*` member at its module and line
 	// in the pinned source.
 	if let Some(Root) = S!(Parented(Store)) {
 		let Vs = Root.join("Dependency/Microsoft/Dependency/Editor/src");
 
-		let mut Cache:bbtree::unsync::BBTreeMap<String, Vec<String>> =
+		let mut Cache: bbtree::unsync::BBTreeMap<String, Vec<String>> =
 			bbtree::unsync::BBTreeMap::new();
 
 		for Each in S!(crate::Lifecycle::Event::Read(Store) |> Default) {
@@ -35,15 +34,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				})
 				.get(Each.Line.saturating_sub(1) as usize)
 				.is_some_and(|Line| Line.contains(&Each.Name))
-
 			{
 				Out.push(One(
 					"Every_State_Event_Is_Modelled",
-
 					&format!("{}:{}#{}", Each.Module, Each.Line, Each.Name),
-
 					"Error",
-
 					"event row does not match the source at its module and \
 					 line",
 				));

@@ -4,61 +4,68 @@
 /// command ids that occur under its prefixes (length >= 4, no whitespace,
 /// capped at 16).
 pub(super) fn Fn(
-	Store:&std::path::Path,
+	Store: &std::path::Path,
 
-	Tree:&crate::Knowledge::Tree::Type,
+	Tree: &crate::Knowledge::Tree::Type,
 ) -> Vec<String> {
-
-	let Owned = |Module:&str| {
+	let Owned = |Module: &str| {
 		Tree.Prefixes.iter().any(|Prefix| {
 			Module == Prefix || Module.starts_with(&format!("{Prefix}/"))
 		})
 	};
 
-	let mut Tokens:bbtree::unsync::BBTreeSet<String> =
+	let mut Tokens: bbtree::unsync::BBTreeSet<String> =
 		bbtree::unsync::BBTreeSet::new();
 
 	// The four source tables are independent read-only snapshots; read them
 	// concurrently on the shared Hosted Rayon pool (wasm sequential) and fold
 	// the candidate tokens into the set below; the set order and 16-token cap
 	// are unchanged.
-	let Read_Table = |Which:u8| -> Vec<String> {
+	let Read_Table = |Which: u8| -> Vec<String> {
 		match Which {
-			0 => S!(crate::Contract::Service::Read(Store) |> Default)
-				.into_iter()
-				.filter(|Each| Owned(&Each.Module))
-				.flat_map(|Each| [Each.ID, Each.Symbol])
-				.collect(),
+			0 => {
+				S!(crate::Contract::Service::Read(Store) |> Default)
+					.into_iter()
+					.filter(|Each| Owned(&Each.Module))
+					.flat_map(|Each| [Each.ID, Each.Symbol])
+					.collect()
+			},
 
-			1 => S!(crate::Contract::Channel::Read(Store) |> Default)
-				.into_iter()
-				.filter(|Each| Owned(&Each.Module))
-				.map(|Each| Each.ID)
-				.collect(),
+			1 => {
+				S!(crate::Contract::Channel::Read(Store) |> Default)
+					.into_iter()
+					.filter(|Each| Owned(&Each.Module))
+					.map(|Each| Each.ID)
+					.collect()
+			},
 
-			2 => S!(crate::Contract::Proxy::Read(Store) |> Default)
-				.into_iter()
-				.filter(|Each| Owned(&Each.Module))
-				.map(|Each| Each.ID)
-				.collect(),
+			2 => {
+				S!(crate::Contract::Proxy::Read(Store) |> Default)
+					.into_iter()
+					.filter(|Each| Owned(&Each.Module))
+					.map(|Each| Each.ID)
+					.collect()
+			},
 
-			_ => S!(crate::Contract::Command::Read(Store) |> Default)
-				.into_iter()
-				.filter(|Each| Owned(&Each.Module))
-				.map(|Each| Each.ID)
-				.collect(),
+			_ => {
+				S!(crate::Contract::Command::Read(Store) |> Default)
+					.into_iter()
+					.filter(|Each| Owned(&Each.Module))
+					.map(|Each| Each.ID)
+					.collect()
+			},
 		}
 	};
 
 	#[cfg(not(target_family = "wasm"))]
-	let Per_Table:Vec<Vec<String>> =
-		Hosted::Execution::Rayon::Map(&[0u8, 1, 2, 3], |Which| Read_Table(*Which));
+	let Per_Table: Vec<Vec<String>> =
+		Hosted::Execution::Rayon::Map(&[0u8, 1, 2, 3], |Which| {
+			Read_Table(*Which)
+		});
 
 	#[cfg(target_family = "wasm")]
-	let Per_Table:Vec<Vec<String>> = [0u8, 1, 2, 3]
-		.iter()
-		.map(|Which| Read_Table(*Which))
-		.collect();
+	let Per_Table: Vec<Vec<String>> =
+		[0u8, 1, 2, 3].iter().map(|Which| Read_Table(*Which)).collect();
 
 	for Candidates in Per_Table {
 		for Token in Candidates {

@@ -7,22 +7,14 @@
 
 #[test]
 fn Fn() {
-
 	let One = Report::Record::New::Fn(
 		Word::Expanded,
-
 		"Texted",
-
 		3,
-
 		"Source/Library.rs:1:1",
-
 		"Out/Library.rs:1:1",
-
 		"Provider",
-
 		"in",
-
 		"out",
 	);
 
@@ -30,7 +22,7 @@ fn Fn() {
 
 	let Text = Report::Record::Text::Fn(&One);
 
-	let Parts:Vec<&str> = Text.split('\t').collect();
+	let Parts: Vec<&str> = Text.split('\t').collect();
 
 	assert_eq!(Parts.len(), 8, "{Text}");
 
@@ -61,7 +53,6 @@ fn Fn() {
 		Report::Record::Parse::Fn(
 			"expanded\tTexted\t3\there\tthere\torigin\tin"
 		),
-
 		None
 	);
 
@@ -69,7 +60,6 @@ fn Fn() {
 		Report::Record::Parse::Fn(
 			"expanded\tTexted\t3\there\tthere\torigin\tin\tout\textra"
 		),
-
 		None
 	);
 
@@ -78,7 +68,6 @@ fn Fn() {
 		Report::Record::Parse::Fn(
 			"bogus\tTexted\t3\there\tthere\torigin\tin\tout"
 		),
-
 		None
 	);
 
@@ -86,7 +75,6 @@ fn Fn() {
 		Report::Record::Parse::Fn(
 			"expanded\tTexted\tx\there\tthere\torigin\tin\tout"
 		),
-
 		None
 	);
 
@@ -94,7 +82,6 @@ fn Fn() {
 		Report::Record::Parse::Fn(
 			"expanded\tTexted\t70000\there\tthere\torigin\tin\tout"
 		),
-
 		None
 	);
 
@@ -103,7 +90,6 @@ fn Fn() {
 		Report::Record::Parse::Fn(
 			"expanded\t\t3\there\tthere\torigin\tin\tout"
 		),
-
 		None
 	);
 
@@ -111,51 +97,38 @@ fn Fn() {
 		Report::Record::Parse::Fn(
 			"expanded\tTexted\t3\t\tthere\torigin\tin\tout"
 		),
-
 		None
 	);
 
 	let No_Shape = Report::Record::New::Fn(
 		Word::Expanded,
-
 		"",
-
 		0,
-
 		"Here.rs:1:1",
-
 		"",
-
 		"",
-
 		"in",
-
 		"out",
 	);
 
-	let Why = Report::Record::Check::Fn(&No_Shape).expect_err("empty shape must refuse");
+	let Why = Report::Record::Check::Fn(&No_Shape)
+		.expect_err("empty shape must refuse");
 
 	assert!(Why.contains("no shape name"), "{Why}");
 
 	let No_Here = Report::Record::New::Fn(
 		Word::Expanded,
-
 		"Shape",
-
 		0,
-
 		"",
-
 		"",
-
 		"",
-
 		"in",
-
 		"out",
 	);
 
-	let Why = Report::Record::Check::Fn(&No_Here).expect_err("empty call site must refuse");
+	let Why = Report::Record::Check::Fn(&No_Here)
+		.expect_err("empty call site must refuse");
 
 	assert!(Why.contains("no call-site path"), "{Why}");
 
@@ -163,5 +136,4 @@ fn Fn() {
 }
 
 use Evidential::Record::Word::Enum::RecordWord as Word;
-
 use Factory::Report;

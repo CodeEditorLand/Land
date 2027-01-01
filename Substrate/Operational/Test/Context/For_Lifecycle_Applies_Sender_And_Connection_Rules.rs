@@ -12,7 +12,6 @@
 
 #[test]
 fn Fn() {
-
 	for Phase in ["Init", "Upgrade"] {
 		let Out = For_Lifecycle(Phase, "store-owner", "conn-1");
 
@@ -30,7 +29,10 @@ fn Fn() {
 
 		assert_eq!(Out.Body.Database, "store-owner");
 
-		assert_eq!(Out.Body.Connection, "conn-9", "{Phase} keeps the connection");
+		assert_eq!(
+			Out.Body.Connection, "conn-9",
+			"{Phase} keeps the connection"
+		);
 	}
 
 	let Scheduled = For_Lifecycle("Scheduled", "store-owner", "conn-9");

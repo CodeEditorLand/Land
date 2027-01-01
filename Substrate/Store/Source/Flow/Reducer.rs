@@ -114,8 +114,7 @@ pub mod External_For;
 /// caller. A reducer the table knows but this build does not implement is
 /// refused by name, naming its Element and Kind; an id the table does not know
 /// is refused too.
-pub fn Run(Store:&Path, ID:&str) -> Result<String, String> {
-
+pub fn Run(Store: &Path, ID: &str) -> Result<String, String> {
 	Run::Fn(Store, ID)
 }
 

@@ -6,8 +6,8 @@
 //!   `Cell::Region::Cover::Fn`/`Path_Cells::Fn`, then reseal it; `Batch::Fn`
 //!   MUST reflow a slice and count changed rows; `Stale::Fn` MUST return ids
 //!   whose region disagrees with their path's cover.
-//! - A row implementing `Row::ReflowRowTrait` MUST supply id, path, region, region
-//!   setter and reseal.
+//! - A row implementing `Row::ReflowRowTrait` MUST supply id, path, region,
+//!   region setter and reseal.
 //!
 //! ## Limits
 //!

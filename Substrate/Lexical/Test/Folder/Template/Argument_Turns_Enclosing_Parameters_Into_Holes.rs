@@ -2,14 +2,10 @@
 
 #[test]
 fn Fn() {
-
 	let Shape = Block_Module::Declaration::New::Fn(
 		false,
-
 		String::from("S"),
-
 		vec![String::from("X"), String::from("Y")],
-
 		Body::Pipe(Vec::new()),
 	);
 
@@ -17,13 +13,11 @@ fn Fn() {
 
 	assert_eq!(
 		Render::Text::Fn(&Argument::Fn(&[Word("Other")], &Shape)),
-
 		"Other"
 	);
 
 	assert_eq!(
 		Render::Text::Fn(&Argument::Fn(&Pieces("f(X)"), &Shape)),
-
 		"f(X)"
 	);
 
@@ -31,47 +25,45 @@ fn Fn() {
 		Render::Text::Fn(&Argument::Fn(
 			&[
 				Piece::Leaf(Leaf {
-					Joint:false,
+					Joint: false,
 
-					Kind:Kind::Trivia,
+					Kind: Kind::Trivia,
 
-					Span:Span::call_site(),
+					Span: Span::call_site(),
 
-					Text:String::from(" "),
+					Text: String::from(" "),
 				}),
-
 				Word("Y"),
-
 				Piece::Leaf(Leaf {
-					Joint:false,
+					Joint: false,
 
-					Kind:Kind::Trivia,
+					Kind: Kind::Trivia,
 
-					Span:Span::call_site(),
+					Span: Span::call_site(),
 
-					Text:String::from(" "),
+					Text: String::from(" "),
 				}),
 			],
-
 			&Shape,
 		)),
-
 		"#Y"
 	);
 }
 
 use proc_macro2::{Span, TokenStream};
-
 use Lexical::{
 	Declare::{
 		Block as Block_Module,
-		Block::{Body::BlockBodyEnumType as Body, Declaration::BlockDeclaration as Declaration},
+		Block::{
+			Body::BlockBodyEnumType as Body,
+			Declaration::BlockDeclaration as Declaration,
+		},
 		Folder::{
 			Argument,
 			Composition,
+			DeclareFolder as Folder,
 			Hole,
 			Strip_Paren,
-			DeclareFolder as Folder,
 			Substitute,
 		},
 		Index::DeclareIndex as Index,

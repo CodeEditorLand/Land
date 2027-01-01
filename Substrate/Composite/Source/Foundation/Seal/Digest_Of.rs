@@ -1,7 +1,7 @@
 //! # Composite::Foundation::Seal::Digest_Of: Digest_Of
 
 /// SHA-256 of UTF-8 text as lowercase hex.
-pub fn Fn(Text:&str) -> Digest { Kernel::Identity::DigestOf::Fn(Text) }
+pub fn Fn(Text: &str) -> Digest { Kernel::Identity::DigestOf::Fn(Text) }
 
 use crate::Foundation::Seal::{
 	Digest::SealDigest as Digest,

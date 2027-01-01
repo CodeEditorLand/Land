@@ -2,12 +2,11 @@
 //!
 //! input when nothing moved.
 
-pub fn Fn(Source:&str) -> String {
-
+pub fn Fn(Source: &str) -> String {
 	crate::Transform::Apply::Run::Fn(Source, &Options::New::Fn())
 		.expect("transform failed")
 		.unwrap_or_else(|| {
-			let AST:syn::File = syn::parse_str(Source).unwrap();
+			let AST: syn::File = syn::parse_str(Source).unwrap();
 
 			prettyplease::unparse(&AST)
 		})

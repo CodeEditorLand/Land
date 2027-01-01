@@ -1,8 +1,7 @@
 //! # Eliminate::Transform::Analyze::Splice::Support::Await::AwaitCheck::Visit: the unrelated-await walk
 
 impl<'ast> Visit<'ast> for AwaitAwaitCheck {
-
-	fn visit_expr_await(&mut self, Node:&'ast syn::ExprAwait) {
+	fn visit_expr_await(&mut self, Node: &'ast syn::ExprAwait) {
 		match self.Found {
 			true => return,
 

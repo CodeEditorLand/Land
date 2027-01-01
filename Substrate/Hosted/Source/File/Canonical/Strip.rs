@@ -11,13 +11,11 @@
 
 /// The path without its `\\?\` prefix, when the remainder names the same file
 /// in the regular Windows form.
-pub(super) fn Fn(At:&Path) -> Option<String> {
-
+pub(super) fn Fn(At: &Path) -> Option<String> {
 	let mut Parts = At.components();
 
 	match Parts.next() {
 		Some(Component::Prefix(Kind))
-
 			if matches!(Kind.kind(), Prefix::VerbatimDisk(..)) => {},
 
 		_ => return None,

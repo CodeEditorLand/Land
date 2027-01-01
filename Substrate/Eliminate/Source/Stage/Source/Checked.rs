@@ -4,23 +4,21 @@
 ///
 /// # Errors
 ///
-/// Returns `Error::ContractErrorEnum::Parse` for Rust source and `Error::ContractErrorEnum::Script` for
-/// a script that does not parse.
+/// Returns `Error::ContractErrorEnum::Parse` for Rust source and
+/// `Error::ContractErrorEnum::Script` for a script that does not parse.
 pub fn Fn(
-	Source:&str,
+	Source: &str,
 
-	FilePath:&str,
+	FilePath: &str,
 
-	Options:&Options::ContractOptionsRow,
+	Options: &Options::ContractOptionsRow,
 
-	Validate:TypeScript::Validator::TypeScriptValidator,
+	Validate: TypeScript::Validator::TypeScriptValidator,
 ) -> Result::ContractResultType<Option<String>> {
-
 	match crate::Contract::Language::Of::Fn(std::path::Path::new(FilePath)) {
 		Some(crate::Contract::Language::ContractLanguage::Rust) => {
 			super::Stamp::Fn(
 				FilePath,
-
 				crate::Transform::Apply::Preserve::Fn(Source, Options),
 			)
 		},

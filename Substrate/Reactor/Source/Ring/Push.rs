@@ -14,9 +14,8 @@
 //! - Only one value is evicted per push.
 
 impl<T> super::Ring<T> {
-
 	/// Append at the back, evicting and returning the oldest value when full.
-	pub fn push(&mut self, value:T) -> Option<T> {
+	pub fn push(&mut self, value: T) -> Option<T> {
 		if self.capacity == 0 {
 			self.dropped += 1;
 

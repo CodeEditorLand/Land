@@ -1,31 +1,30 @@
 //! # LibraryStore::Build::Generation::Artifact::Machine: one generic artifact generation run
 
 /// One generic artifact generation run.
-pub struct ArtifactMachine<K:Kind_Trait> {
-
+pub struct ArtifactMachine<K: Kind_Trait> {
 	/// The current authored lifecycle state.
-	pub State:String,
+	pub State: String,
 
 	/// The artifact kind.
-	pub Kind:K,
+	pub Kind: K,
 
 	/// The planned artifact, after `Plan`.
-	pub Plan:Option<K::Plan>,
+	pub Plan: Option<K::Plan>,
 
 	/// The derived model, after `Model`.
-	pub Model:Option<String>,
+	pub Model: Option<String>,
 
 	/// The text currently on disk (or the empty string for a new file).
-	pub Current:String,
+	pub Current: String,
 
 	/// The rendered text, after `Render`.
-	pub Rendered:String,
+	pub Rendered: String,
 
 	/// Whether `Rendered` differs from `Current`.
-	pub Changed:bool,
+	pub Changed: bool,
 
 	/// The authored `Generation` machine rows.
-	pub Rows:Vec<crate::Lifecycle::Machine::Type>,
+	pub Rows: Vec<crate::Lifecycle::Machine::Type>,
 }
 
 pub mod New;

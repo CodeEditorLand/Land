@@ -17,15 +17,15 @@
 //!   digests hold a shared read scope (`Family::Snapshot::Read_Scope`).
 
 /// The canonical content digest of one shard.
-pub fn Fn(Store:&Path, Shard:super::Enum::StoreShardEnum) -> Result<String, String> {
-
+pub fn Fn(
+	Store: &Path,
+	Shard: super::Enum::StoreShardEnum,
+) -> Result<String, String> {
 	let Pairs = Members(Store, Shard)?;
 
 	Ok(crate::Foundation::Family::Set_Digest::Fn(
 		&Pairs,
-
 		|Each| Each.0.as_str(),
-
 		|Each| Each.1.as_str(),
 	))
 }
@@ -35,38 +35,37 @@ pub fn Fn(Store:&Path, Shard:super::Enum::StoreShardEnum) -> Result<String, Stri
 /// digests for `Derived`. Shared by `Digest::Fn`, `Seal::Fn` and
 /// `Shard::Merkle` so membership and member digests have one source.
 pub(super) fn Members(
-	Store:&Path,
+	Store: &Path,
 
-	Shard:super::Enum::StoreShardEnum,
+	Shard: super::Enum::StoreShardEnum,
 ) -> Result<Vec<(String, String)>, String> {
+	let Pairs: Vec<(String, String)> =
+		if Shard == super::Enum::StoreShardEnum::Derived {
+			super::Derived::Pairs(Store)?
+		} else {
+			let Members = super::Family::Fn(Shard);
 
-	let Pairs:Vec<(String, String)> = if Shard == super::Enum::StoreShardEnum::Derived {
-		super::Derived::Pairs(Store)?
-	} else {
-		let Members = super::Family::Fn(Shard);
+			let mut Pairs: Vec<(String, String)> =
+				Vec::with_capacity(Members.len());
 
-		let mut Pairs:Vec<(String, String)> = Vec::with_capacity(Members.len());
+			for Member in &Members {
+				let Digest = crate::Foundation::Family::Table_Digest::Fn(
+					Store,
+					&Member.Name(),
+				)?;
 
-		for Member in &Members {
-			let Digest = crate::Foundation::Family::Table_Digest::Fn(
-				Store,
+				Pairs.push((Member.Name().to_string(), Canonical(&Digest)));
+			}
 
-				&Member.Name(),
-			)?;
-
-			Pairs.push((Member.Name().to_string(), Canonical(&Digest)));
-		}
-
-		Pairs
-	};
+			Pairs
+		};
 
 	Ok(Pairs)
 }
 
 /// Normalize an absent-table digest to the digest of an empty row set so the
 /// sealed and verified shard digests agree before and after a table exists.
-pub(super) fn Canonical(Digest:&str) -> String {
-
+pub(super) fn Canonical(Digest: &str) -> String {
 	if Digest.is_empty() {
 		Hosted::Digest::Bytes::Fn(b"")
 	} else {

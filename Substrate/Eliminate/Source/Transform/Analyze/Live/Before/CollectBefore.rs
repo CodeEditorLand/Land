@@ -3,13 +3,12 @@
 /// Collect identifiers and format captures inside tokens that end before the
 /// read.
 pub(in crate::Transform::Analyze::Live) fn Fn(
-	Tokens:&TokenStream,
+	Tokens: &TokenStream,
 
-	Read:(usize, usize),
+	Read: (usize, usize),
 
-	Out:&mut Vec<String>,
+	Out: &mut Vec<String>,
 ) {
-
 	for Tree in Tokens.clone() {
 		match Tree {
 			TokenTree::Ident(Identifier) => {
@@ -44,7 +43,6 @@ pub(in crate::Transform::Analyze::Live) fn Fn(
 }
 
 use proc_macro2::{Group, TokenStream, TokenTree};
-
 use syn::spanned::Spanned;
 
 use crate::Transform::Analyze::Live::Collect::{CollectFormatNames, PushName};

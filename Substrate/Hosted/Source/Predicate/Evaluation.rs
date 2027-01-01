@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `PredicateEvaluationEnum`: `True` accepts the method, `False` rejects it and `Unknown` means
-//!   part of the predicate could not be read.
+//! - `PredicateEvaluationEnum`: `True` accepts the method, `False` rejects it
+//!   and `Unknown` means part of the predicate could not be read.
 //! - `MUST` keep `Unknown` distinct from `False`.
 //! - Refuses a boolean collapse: no variant turns `Unknown` into `False`
 //!   (mechanism: three-variant `enum`).
@@ -15,7 +15,6 @@
 /// The answer an evaluation can give.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PredicateEvaluationEnum {
-
 	/// The predicate accepts the method.
 	True,
 

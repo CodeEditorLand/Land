@@ -11,13 +11,12 @@
 //! - Runs inside the caller's transaction (`Family::Txn`).
 
 /// Derive Feature rows and report the holes.
-pub fn Fn(Store:&Path) -> Result<String, String> {
-
+pub fn Fn(Store: &Path) -> Result<String, String> {
 	let Rows = crate::Contract::Feature::Derive::Fn(Store)?;
 
 	crate::Contract::Feature::Write(Store, &Rows)?;
 
-	let Holes:Vec<&str> = S!(
+	let Holes: Vec<&str> = S!(
 		Rows
 			|> Iterate
 			|> Filtered(|Each| Each.Type.is_empty())
@@ -37,18 +36,12 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 		"derive Feature::Derive -> {} feature(s), {} hole(s) \
 		 [{}], reduction {:?}",
 		Rows.len(),
-
 		Holes.len(),
-
 		Holes.join(", "),
-
 		crate::Flow::Reduction::Append::Fn(
 			Store,
-
 			"Feature::Derive",
-
 			&Digest,
-
 			&[]
 		)?
 	))

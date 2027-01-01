@@ -3,20 +3,16 @@
 /// Write every expanded-only registry in one pass (the list lives in
 /// `Expanded_Registries`). Returns how many files were written.
 pub fn Fn(
-	Directives:&mut Build,
+	Directives: &mut Build,
 
-	Knowledge:&Path,
+	Knowledge: &Path,
 
-	Dir:Option<&Path>,
+	Dir: Option<&Path>,
 ) -> Result<usize, String> {
-
 	crate::Registry::Fixpoint::Expanded::Settle_Expanded::Fn(
 		Directives,
-
 		Knowledge,
-
 		Dir,
-
 		&super::Expanded_Table::Expanded_Registries(),
 	)
 }

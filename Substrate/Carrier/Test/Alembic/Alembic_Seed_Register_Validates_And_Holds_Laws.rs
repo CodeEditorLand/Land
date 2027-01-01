@@ -2,21 +2,27 @@
 //!
 //! ## Contract
 //!
-//! - `Seed_Flows()`/`Seed_Register()` produce unique, preserved flows that validate and project
-//!   to valid TypeDescriptor, TypeRegistry, TypeGraph, Equivalence and Parity rows; complete
-//!   flows are implemented and in-progress flows name shared follow-ups (A7).
-//! - Every closed Alembic law A1-A8 is present and holds; Law_Coverage is measured over the
-//!   closed law set and matches the distinct held laws.
-//! - The seed benchmark validates, is complete and aligned (travel high, genetic distance low),
-//!   and the closed transformation family round-trips.
+//! - `Seed_Flows()`/`Seed_Register()` produce unique, preserved flows that
+//!   validate and project to valid TypeDescriptor, TypeRegistry, TypeGraph,
+//!   Equivalence and Parity rows; complete flows are implemented and
+//!   in-progress flows name shared follow-ups (A7).
+//! - Every closed Alembic law A1-A8 is present and holds; Law_Coverage is
+//!   measured over the closed law set and matches the distinct held laws.
+//! - The seed benchmark validates, is complete and aligned (travel high,
+//!   genetic distance low), and the closed transformation family round-trips.
 
 use std::collections::BTreeSet;
 
-use Carrier::{AlembicTransformation, LawFamily, LawKind, Seed_Flows, Seed_Register};
+use Carrier::{
+	AlembicTransformation,
+	LawFamily,
+	LawKind,
+	Seed_Flows,
+	Seed_Register,
+};
 
 #[test]
 fn Validate_Alembic_Seed_Register_And_Hold_Laws() {
-
 	let Flows = Seed_Flows();
 
 	let Register = Seed_Register();
@@ -39,7 +45,11 @@ fn Validate_Alembic_Seed_Register_And_Hold_Laws() {
 		if Flow.Is_Complete() {
 			Complete_Count += 1;
 		} else {
-			assert!(!Flow.Body.FollowUps.is_empty(), "in-progress flow {} names shared follow-ups", Flow.Body.FlowID);
+			assert!(
+				!Flow.Body.FollowUps.is_empty(),
+				"in-progress flow {} names shared follow-ups",
+				Flow.Body.FlowID
+			);
 		}
 
 		assert!(Flow.Body.Preserved && !Flow.Body.Witness.trim().is_empty());
@@ -65,23 +75,41 @@ fn Validate_Alembic_Seed_Register_And_Hold_Laws() {
 
 	assert!(Carrier::Evaluate_Law_Rows(&Laws).is_empty());
 
-	let Alembic_Laws:Vec<LawKind::Enum> = LawKind::Enum::ALL.iter().copied().filter(|Each| Each.Family() == LawFamily::Enum::Alembic).collect();
+	let Alembic_Laws: Vec<LawKind::Enum> = LawKind::Enum::ALL
+		.iter()
+		.copied()
+		.filter(|Each| Each.Family() == LawFamily::Enum::Alembic)
+		.collect();
 
 	assert!(!Alembic_Laws.is_empty());
 
 	for Law in &Alembic_Laws {
-		assert!(Laws.iter().any(|Each| Each.Body.Law == *Law && Each.Body.Holds), "law {} holds", Law.As_Str());
+		assert!(
+			Laws.iter().any(|Each| Each.Body.Law == *Law && Each.Body.Holds),
+			"law {} holds",
+			Law.As_Str()
+		);
 	}
 
 	let Coverage = Carrier::Law_Coverage(&Laws).expect("law coverage");
 
 	assert!(Coverage.Validate().is_ok());
 
-	assert_eq!(Coverage.Body.Ratio.Denominator, Carrier::ContainerCount::New(LawKind::Enum::ALL.len() as u64));
+	assert_eq!(
+		Coverage.Body.Ratio.Denominator,
+		Carrier::ContainerCount::New(LawKind::Enum::ALL.len() as u64)
+	);
 
-	let Distinct:BTreeSet<String> = Laws.iter().filter(|Each| Each.Body.Holds).map(|Each| Each.Body.Law.As_Str().to_string()).collect();
+	let Distinct: BTreeSet<String> = Laws
+		.iter()
+		.filter(|Each| Each.Body.Holds)
+		.map(|Each| Each.Body.Law.As_Str().to_string())
+		.collect();
 
-	assert_eq!(Coverage.Body.Ratio.Numerator, Carrier::ContainerCount::New(Distinct.len() as u64));
+	assert_eq!(
+		Coverage.Body.Ratio.Numerator,
+		Carrier::ContainerCount::New(Distinct.len() as u64)
+	);
 
 	let Registry = Register.To_TypeRegistry();
 
@@ -120,6 +148,9 @@ fn Validate_Alembic_Seed_Register_And_Hold_Laws() {
 	assert!(Register.Measure().Validate().is_ok());
 
 	for Transformation in AlembicTransformation::Enum::ALL {
-		assert_eq!(AlembicTransformation::Enum::From_Str(Transformation.As_Str()), Some(*Transformation));
+		assert_eq!(
+			AlembicTransformation::Enum::From_Str(Transformation.As_Str()),
+			Some(*Transformation)
+		);
 	}
 }

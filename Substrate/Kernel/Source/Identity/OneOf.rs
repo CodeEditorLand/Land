@@ -13,17 +13,16 @@
 /// Require a value to be one of the allowed names:
 /// `` `<Subject>` `<ID>` has unknown `<Field>` `<Value>` ``.
 pub fn Fn(
-	Subject:&str,
+	Subject: &str,
 
-	ID:&str,
+	ID: &str,
 
-	Field:&str,
+	Field: &str,
 
-	Value:&str,
+	Value: &str,
 
-	Allowed:&[&str],
+	Allowed: &[&str],
 ) -> Result<(), String> {
-
 	if Allowed.contains(&Value) {
 		return Ok(());
 	}

@@ -1,30 +1,29 @@
 //! # LibraryStore::Interface::Export::To_Export
 
 /// The pure declaration behind one store row.
-pub fn Fn(Each:&Type) -> Composite::Vocabulary::Export::Export::ExportExport {
-
+pub fn Fn(Each: &Type) -> Composite::Vocabulary::Export::Export::ExportExport {
 	Composite::Vocabulary::Export::Export::ExportExport {
-		ID:Each.ID.clone(),
+		ID: Each.ID.clone(),
 
-		Owner:Each.Owner.clone(),
+		Owner: Each.Owner.clone(),
 
-		Dialect:Each.Dialect.clone(),
+		Dialect: Each.Dialect.clone(),
 
-		Operation:Each.Operation.clone(),
+		Operation: Each.Operation.clone(),
 
-		Schema:Each.Schema.clone(),
+		Schema: Each.Schema.clone(),
 
-		Version:Each.Version.clone(),
+		Version: Each.Version.clone(),
 
-		Inputs:Each.Inputs.clone(),
+		Inputs: Each.Inputs.clone(),
 
-		Outputs:Each.Outputs.clone(),
+		Outputs: Each.Outputs.clone(),
 
-		Requires:Each.Requires.clone(),
+		Requires: Each.Requires.clone(),
 
-		Provides:Each.Provides.clone(),
+		Provides: Each.Provides.clone(),
 
-		Source:Each.Source.clone(),
+		Source: Each.Source.clone(),
 	}
 }
 

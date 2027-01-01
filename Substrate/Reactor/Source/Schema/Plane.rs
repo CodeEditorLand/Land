@@ -14,10 +14,19 @@
 //!   implementation ownership.
 
 // The surface family a descriptor was compiled from.
-Carrier::Define_Closed_Enum!(Plane, VSCodeAPI, RendererMain, RendererExtHost, ExtHostRPC, Wind, Contribution, State, Unknown);
+Carrier::Define_Closed_Enum!(
+	Plane,
+	VSCodeAPI,
+	RendererMain,
+	RendererExtHost,
+	ExtHostRPC,
+	Wind,
+	Contribution,
+	State,
+	Unknown
+);
 
 impl Plane {
-
 	/// Stable label for reports and diagnostics.
 	pub const fn as_str(self) -> &'static str {
 		match self {
@@ -40,7 +49,7 @@ impl Plane {
 	}
 
 	/// Map a report label or Rest fact label to a plane.
-	pub fn From_Label(Label:&str) -> Self {
+	pub fn From_Label(Label: &str) -> Self {
 		match Label {
 			"VSCodeAPI" | "vscode-api" => Self::VSCodeAPI,
 

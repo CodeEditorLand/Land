@@ -1,9 +1,8 @@
 //! # Evidential::Message::Code: check a stable error code
 
 /// Check a stable `Land.Owner.Domain.Condition` error code.
-pub fn Fn(Code:&str) -> Result<(), String> {
-
-	let Segments:Vec<&str> = Code.split('.').collect();
+pub fn Fn(Code: &str) -> Result<(), String> {
+	let Segments: Vec<&str> = Code.split('.').collect();
 
 	if Segments.len() < 3 {
 		return Err(format!(

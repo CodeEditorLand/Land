@@ -1,8 +1,7 @@
 //! # Telemetry::Runtime::Transport::Spawn: Spawn
 
 /// Spawn one export job and keep its handle so `Flush` can wait on it.
-pub fn Fn<Job:FnOnce() + Send + 'static>(Job:Job) {
-
+pub fn Fn<Job: FnOnce() + Send + 'static>(Job: Job) {
 	let Mutex = PENDING.get_or_init(|| Mutex::new(Vec::new()));
 
 	let mut Guard = R!(Locked(Mutex));

@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(Level::Composite.Depth(), 0);
 
 	assert!(Level::Assemblies.Depth() > Level::Composite.Depth());
@@ -16,7 +15,10 @@ use Composite::{
 		Delta::Delta::DeltaDelta as Delta,
 		Seal,
 	},
-	Material::{Assembly::MaterialAssembly as Assembly, Material::Struct as Material},
+	Material::{
+		Assembly::MaterialAssembly as Assembly,
+		Material::Struct as Material,
+	},
 	Structure::Level::Level::LevelLevelEnum as Level,
 	Vocabulary::{
 		Catalogue::Division::CatalogueDivision as Division,

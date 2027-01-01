@@ -10,8 +10,7 @@
 //! - Private to `HTML`; scans only the reference shape.
 
 /// Whether `Chars[Start..]` is `#<digits>;` or `<alphanumeric>;`.
-pub(in super::super) fn Fn(Chars:&[char], Start:usize) -> bool {
-
+pub(in super::super) fn Fn(Chars: &[char], Start: usize) -> bool {
 	let mut At = Start;
 
 	if Chars.get(At) == Some(&'#') {

@@ -11,7 +11,7 @@
 
 ## When to use this build
 
-Use this for packaged release builds of the static workbench and [Cocoon][Cocoon] 🦋 path.
+Use this for packaged release builds of the static workbench and [`Cocoon`][Cocoon] 🦋 path.
 
 This profile selects the **Sidecar** preset and resolves to the `Mountain` shell with the **RustOnly** icon (`rustonly`). Its shell default flavor list is `RustOnly`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `Static` [`Rest`][Rest] ⛱️ product.
 

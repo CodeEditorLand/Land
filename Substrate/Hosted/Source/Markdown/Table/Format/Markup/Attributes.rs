@@ -11,8 +11,7 @@
 
 /// One element's attributes, every value quoted, in source order.
 pub(in crate::Markdown::Table::Format) fn Fn(
-	Attrs:&[(String, String)],
+	Attrs: &[(String, String)],
 ) -> String {
-
 	crate::Markdown::Inline::Attributes::Fn(Attrs)
 }

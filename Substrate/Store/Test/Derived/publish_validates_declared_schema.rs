@@ -2,38 +2,37 @@
 
 #[test]
 fn Fn() {
-
 	let Store = crate::Support::Shared::Scratch::Fn("derived-schema-validate");
 
 	let Valid = Row::DerivedRowType {
-		Kind:Kind::DerivedKindEnum::CrossLanguage,
+		Kind: Kind::DerivedKindEnum::CrossLanguage,
 
-		Key:String::from("Sample"),
+		Key: String::from("Sample"),
 
-		Values:vec![
+		Values: vec![
 			Column::DerivedColumn {
-				Name:String::from("Contract"),
+				Name: String::from("Contract"),
 
-				Value:Value::DerivedValueEnum::Text(String::from("Sample")),
+				Value: Value::DerivedValueEnum::Text(String::from("Sample")),
 			},
-
 			Column::DerivedColumn {
-				Name:String::from("Fields"),
+				Name: String::from("Fields"),
 
-				Value:Value::DerivedValueEnum::TextList(vec![String::from("id:string")]),
+				Value: Value::DerivedValueEnum::TextList(vec![String::from(
+					"id:string",
+				)]),
 			},
 		],
 
-		Provenance:String::from("Test.Derived"),
+		Provenance: String::from("Test.Derived"),
 
-		Source_Digest:String::new(),
+		Source_Digest: String::new(),
 	};
 
 	assert_eq!(Publish::Fn(&Store, &[Valid.clone()]).expect("publishes"), 1);
 
 	assert_eq!(
 		Read::Fn(&Store, Kind::DerivedKindEnum::CrossLanguage).expect("reads"),
-
 		vec![Valid.clone()]
 	);
 
@@ -60,20 +59,19 @@ fn Fn() {
 		Bytes
 	};
 
-	let Metadata:serde_json::Value =
-		LibraryStore::Foundation::Metadata::Decode(&Bytes).expect("decodes metadata");
+	let Metadata: serde_json::Value =
+		LibraryStore::Foundation::Metadata::Decode(&Bytes)
+			.expect("decodes metadata");
 
 	let Expected_Schema = Kind::DerivedKindEnum::CrossLanguage.Schema();
 
 	assert_eq!(
 		Metadata.get("Schema").and_then(|Each| Each.as_str()),
-
 		Some(Expected_Schema.as_str())
 	);
 
 	assert_eq!(
 		Metadata.get("DigestAlgorithm").and_then(|Each| Each.as_str()),
-
 		Some("Land.Derived.Digest/1")
 	);
 
@@ -84,7 +82,6 @@ fn Fn() {
 			.get("Digest")
 			.and_then(|Each| Each.as_str())
 			.map(|Each| Each.len()),
-
 		Some(64)
 	);
 
@@ -94,9 +91,9 @@ fn Fn() {
 	Undeclared.Key = String::from("Other");
 
 	Undeclared.Values.push(Column::DerivedColumn {
-		Name:String::from("Owner"),
+		Name: String::from("Owner"),
 
-		Value:Value::DerivedValueEnum::Text(String::from("Sky")),
+		Value: Value::DerivedValueEnum::Text(String::from("Sky")),
 	});
 
 	let Problem = Publish::Fn(&Store, &[Undeclared])
@@ -118,7 +115,6 @@ fn Fn() {
 
 	assert_eq!(
 		Read::Fn(&Store, Kind::DerivedKindEnum::CrossLanguage).expect("reads"),
-
 		vec![Valid]
 	);
 
@@ -126,5 +122,4 @@ fn Fn() {
 }
 
 use redb::{ReadableDatabase, ReadableTable};
-
 use LibraryStore::Derived::{Column, Kind, Publish, Read, Row, Value};

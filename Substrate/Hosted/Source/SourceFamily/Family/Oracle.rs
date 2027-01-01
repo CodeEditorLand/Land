@@ -9,4 +9,4 @@
 //! - A label only; classification lives in `Classify::Fn`.
 
 /// Bounded oracle family (`OracleExecution.json`).
-pub const Const:&str = "Oracle";
+pub const Const: &str = "Oracle";

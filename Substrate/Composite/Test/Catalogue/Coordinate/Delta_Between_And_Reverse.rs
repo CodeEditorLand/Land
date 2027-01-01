@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(Delta::Between("a", "a"), Delta::<&str>::Unchanged);
 
 	assert!(Delta::Between("a", "a").Is_Unchanged());
@@ -11,14 +10,12 @@ fn Fn() {
 
 	assert_eq!(
 		Delta::Between("a", "b"),
-
-		Delta::Replaced { Before:"a", After:"b" }
+		Delta::Replaced { Before: "a", After: "b" }
 	);
 
 	assert_eq!(
 		Delta::Between("a", "b").Reverse(),
-
-		Delta::Replaced { Before:"b", After:"a" }
+		Delta::Replaced { Before: "b", After: "a" }
 	);
 
 	assert_eq!(Delta::Unchanged.Reverse(), Delta::<&str>::Unchanged);
@@ -38,7 +35,10 @@ use Composite::{
 		Delta::Delta::DeltaDelta as Delta,
 		Seal,
 	},
-	Material::{Assembly::MaterialAssembly as Assembly, Material::Struct as Material},
+	Material::{
+		Assembly::MaterialAssembly as Assembly,
+		Material::Struct as Material,
+	},
 	Structure::Level::Level::LevelLevelEnum as Level,
 	Vocabulary::{
 		Catalogue::{self, Division::CatalogueDivision as Division},

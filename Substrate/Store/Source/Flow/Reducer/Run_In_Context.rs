@@ -2,13 +2,12 @@
 
 /// Run `ID` with `Context` as the current invocation context.
 pub fn Fn(
-	Store:&Path,
+	Store: &Path,
 
-	ID:&str,
+	ID: &str,
 
-	Context:&Operational::Context::Type::OperationalContextRow,
+	Context: &Operational::Context::Type::OperationalContextRow,
 ) -> Result<String, String> {
-
 	Operational::Context::With::Fn(Context.clone(), || Run(Store, ID))
 }
 

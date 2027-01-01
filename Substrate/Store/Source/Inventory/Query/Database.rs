@@ -2,8 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - One salsa store (`Store::DatabaseStoreRow`) and the `Trait::QueryDatabase` trait MUST back
-//!   every query; query signatures name `&dyn Trait::QueryDatabase`.
+//! - One salsa store (`Store::DatabaseStoreRow`) and the `Trait::QueryDatabase`
+//!   trait MUST back every query; query signatures name `&dyn
+//!   Trait::QueryDatabase`.
 //! - A durable cache MUST be refused; nothing here is written to disk; a second
 //!   database type MUST be refused.
 //!

@@ -2,8 +2,7 @@
 
 /// Emit one log record for any Element/tier. `Level` is `debug`, `info`,
 /// `warn` or `error`.
-pub fn Fn(Message:&str, Tier:&str, Level:&str, Attributes:&[(&str, &str)]) {
-
+pub fn Fn(Message: &str, Tier: &str, Level: &str, Attributes: &[(&str, &str)]) {
 	let CaptureWord = match Level.to_lowercase().as_str() {
 		"error" | "warn" | "warning" => {
 			Evidential::Record::Word::Enum::RecordWord::Warn
@@ -28,7 +27,7 @@ pub fn Fn(Message:&str, Tier:&str, Level:&str, Attributes:&[(&str, &str)]) {
 		_ => (9, "INFO"),
 	};
 
-	let mut AttributeList:Vec<serde_json::Value> =
+	let mut AttributeList: Vec<serde_json::Value> =
 		R!(Mapped(Attributes, |(Key, Value)| {
 			serde_json::json!({
 				"key": Key,

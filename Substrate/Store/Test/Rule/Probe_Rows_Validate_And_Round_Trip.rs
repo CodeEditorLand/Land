@@ -6,17 +6,16 @@
 
 #[test]
 fn Fn() {
-
 	let Each = Probe::Type {
-		ID:String::from("Boot.Advance.Sent"),
+		ID: String::from("Boot.Advance.Sent"),
 
-		Point:String::from("sent"),
+		Point: String::from("sent"),
 
-		Rail:String::from("Rail/Feature/Telemetry.Marks"),
+		Rail: String::from("Rail/Feature/Telemetry.Marks"),
 
-		Tag:String::from("land:wb:phase:{Phase}:sent"),
+		Tag: String::from("land:wb:phase:{Phase}:sent"),
 
-		Template:String::from("ControlFlow/Boot.Advance"),
+		Template: String::from("ControlFlow/Boot.Advance"),
 	};
 
 	assert!(Probe::Validate(Path::new(""), &Each).is_ok());

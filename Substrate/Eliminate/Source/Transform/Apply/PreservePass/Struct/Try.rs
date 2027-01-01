@@ -1,26 +1,22 @@
 //! # Eliminate::Transform::Apply::PreservePass::Struct::Try: edit one eligible binding
 
 impl<'a> ApplyPreservePass<'a> {
-
 	/// Build and apply the two edits for one eligible binding, or refuse it.
 	pub(super) fn Try(
 		&self,
 
-		Block:&syn::Block,
+		Block: &syn::Block,
 
-		Each:&Eligible::DecideEligible,
+		Each: &Eligible::DecideEligible,
 	) -> Option<String> {
 		let Found = Find::Fn::Fn(
 			Block.stmts.get(Each.Candidate.StmtIndex + 1 + Each.Site)?,
-
 			&Each.Candidate.Identifier,
-
 			&Each.Candidate.Initializer,
 		)?;
 
 		let (LetStart, LetEnd) = Span::Tokens::Fn(
 			Block.stmts.get(Each.Candidate.StmtIndex)?,
-
 			self.Working,
 		)?;
 
@@ -31,7 +27,7 @@ impl<'a> ApplyPreservePass<'a> {
 
 		match Leading {
 			Some(_) => {
-		match self.Options.Body.InlineComments {
+				match self.Options.Body.InlineComments {
 					true => {},
 
 					false => return None,
@@ -58,7 +54,6 @@ impl<'a> ApplyPreservePass<'a> {
 				|| Head.contains("/*")
 				|| Tail.contains("//")
 				|| Tail.contains("/*"))
-
 		{
 			true => return None,
 
@@ -74,12 +69,10 @@ impl<'a> ApplyPreservePass<'a> {
 				Literal
 					.replace(
 						&format!("{{{}}}", Each.Candidate.Identifier),
-
 						&format!("{{{InitText}}}"),
 					)
 					.replace(
 						&format!("{{{}:", Each.Candidate.Identifier),
-
 						&format!("{{{InitText}:"),
 					)
 			},
@@ -126,13 +119,13 @@ impl<'a> ApplyPreservePass<'a> {
 		};
 
 		let UseEdit = Edit::LocateEdit {
-			End:UseEnd,
+			End: UseEnd,
 
-			Expected:self.Working.get(UseStart..UseEnd)?.to_string(),
+			Expected: self.Working.get(UseStart..UseEnd)?.to_string(),
 
 			Replacement,
 
-			Start:UseStart,
+			Start: UseStart,
 		};
 
 		let (DeleteStart, DeleteEnd) =
@@ -140,20 +133,19 @@ impl<'a> ApplyPreservePass<'a> {
 
 		let mut Edits = vec![
 			UseEdit,
-
 			Edit::LocateEdit {
-				End:DeleteEnd,
+				End: DeleteEnd,
 
-				Expected:self.Working.get(DeleteStart..DeleteEnd)?.to_string(),
+				Expected: self.Working.get(DeleteStart..DeleteEnd)?.to_string(),
 
-				Replacement:String::new(),
+				Replacement: String::new(),
 
-				Start:DeleteStart,
+				Start: DeleteStart,
 			},
 		];
 
 		if let Some((BlockStart, BlockEnd)) = Leading {
-		match self.Options.Body.InlineComments {
+			match self.Options.Body.InlineComments {
 				true => {
 					let CommentText =
 						self.Working.get(BlockStart..BlockEnd)?.to_string();
@@ -166,23 +158,23 @@ impl<'a> ApplyPreservePass<'a> {
 						.unwrap_or(0);
 
 					Edits.push(Edit::LocateEdit {
-						Start:BlockStart,
+						Start: BlockStart,
 
-						End:BlockEnd,
+						End: BlockEnd,
 
-						Expected:CommentText.clone(),
+						Expected: CommentText.clone(),
 
-						Replacement:String::new(),
+						Replacement: String::new(),
 					});
 
 					Edits.push(Edit::LocateEdit {
-						Start:UseLine,
+						Start: UseLine,
 
-						End:UseLine,
+						End: UseLine,
 
-						Expected:String::new(),
+						Expected: String::new(),
 
-						Replacement:CommentText,
+						Replacement: CommentText,
 					});
 				},
 
@@ -198,5 +190,4 @@ use crate::Transform::{
 	Decide::Eligible,
 	Locate::{Edit, Find, Span},
 };
-
 use super::ApplyPreservePass;

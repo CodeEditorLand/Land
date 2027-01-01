@@ -5,9 +5,8 @@
 /// Source adapters that supply trivia use this to collapse whitespace runs;
 /// the proc-macro token stream already has no trivia, so this is mostly a
 /// recursive copy.
-pub fn Fn(Pieces:&[Piece]) -> Vec<Piece> {
-
-	let mut Output:Vec<Piece> = Vec::new();
+pub fn Fn(Pieces: &[Piece]) -> Vec<Piece> {
+	let mut Output: Vec<Piece> = Vec::new();
 
 	let mut Pending = false;
 
@@ -24,13 +23,13 @@ pub fn Fn(Pieces:&[Piece]) -> Vec<Piece> {
 					if let Some(Last) = Output.last() {
 						if Needs_Space(Last, &Current) {
 							Output.push(Piece::Leaf(Leaf {
-								Joint:false,
+								Joint: false,
 
-								Kind:Kind::Trivia,
+								Kind: Kind::Trivia,
 
-								Span:Span::call_site(),
+								Span: Span::call_site(),
 
-								Text:String::from(" "),
+								Text: String::from(" "),
 							}));
 						}
 					}
@@ -43,22 +42,22 @@ pub fn Fn(Pieces:&[Piece]) -> Vec<Piece> {
 
 			Piece::Group(Group) => {
 				let Current = Piece::Group(Group {
-					Delimiter:Group.Delimiter,
+					Delimiter: Group.Delimiter,
 
-					Pieces:Fn(&Group.Pieces),
+					Pieces: Fn(&Group.Pieces),
 				});
 
 				if Pending {
 					if let Some(Last) = Output.last() {
 						if Needs_Space(Last, &Current) {
 							Output.push(Piece::Leaf(Leaf {
-								Joint:false,
+								Joint: false,
 
-								Kind:Kind::Trivia,
+								Kind: Kind::Trivia,
 
-								Span:Span::call_site(),
+								Span: Span::call_site(),
 
-								Text:String::from(" "),
+								Text: String::from(" "),
 							}));
 						}
 					}

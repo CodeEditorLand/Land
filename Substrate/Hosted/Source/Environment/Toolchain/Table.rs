@@ -12,226 +12,215 @@
 
 /// Every toolchain descriptor in authored order.
 pub fn Rows() -> &'static [Descriptor] {
-
-	static ROWS:&[Descriptor] = &[
+	static ROWS: &[Descriptor] = &[
 		Descriptor {
-			Tool:Tool::Cargo,
+			Tool: Tool::Cargo,
 
-			Program:"cargo",
+			Program: "cargo",
 
-			Alternates:&[],
+			Alternates: &[],
 
-			Overrides:&["CARGO"],
+			Overrides: &["CARGO"],
 
-			Version_Overrides:&["RUSTUP_TOOLCHAIN"],
+			Version_Overrides: &["RUSTUP_TOOLCHAIN"],
 
-			Probe_Arguments:&["--version"],
+			Probe_Arguments: &["--version"],
 
-			Override_Arguments:&["--version"],
+			Override_Arguments: &["--version"],
 
-			Capability:Capability::Version,
+			Capability: Capability::Version,
 
-			Docs:"Cargo build driver; RUSTUP_TOOLCHAIN overrides the selected channel.",
+			Docs: "Cargo build driver; RUSTUP_TOOLCHAIN overrides the selected channel.",
 		},
-
 		Descriptor {
-			Tool:Tool::Rustc,
+			Tool: Tool::Rustc,
 
-			Program:"rustc",
+			Program: "rustc",
 
-			Alternates:&[],
+			Alternates: &[],
 
-			Overrides:&["RUSTC"],
+			Overrides: &["RUSTC"],
 
-			Version_Overrides:&["RUSTUP_TOOLCHAIN"],
+			Version_Overrides: &["RUSTUP_TOOLCHAIN"],
 
-			Probe_Arguments:&["--version"],
+			Probe_Arguments: &["--version"],
 
-			Override_Arguments:&["--version"],
+			Override_Arguments: &["--version"],
 
-			Capability:Capability::Version,
+			Capability: Capability::Version,
 
-			Docs:"Rust compiler; RUSTUP_TOOLCHAIN overrides the selected channel.",
+			Docs: "Rust compiler; RUSTUP_TOOLCHAIN overrides the selected channel.",
 		},
-
 		Descriptor {
-			Tool:Tool::Rustdoc,
+			Tool: Tool::Rustdoc,
 
-			Program:"rustdoc",
+			Program: "rustdoc",
 
-			Alternates:&[],
+			Alternates: &[],
 
-			Overrides:&["RUSTDOC"],
+			Overrides: &["RUSTDOC"],
 
-			Version_Overrides:&["RUSTUP_TOOLCHAIN"],
+			Version_Overrides: &["RUSTUP_TOOLCHAIN"],
 
-			Probe_Arguments:&["--version"],
+			Probe_Arguments: &["--version"],
 
-			Override_Arguments:&["--version"],
+			Override_Arguments: &["--version"],
 
-			Capability:Capability::Version,
+			Capability: Capability::Version,
 
-			Docs:"Rust documentation renderer; RUSTUP_TOOLCHAIN overrides the selected channel.",
+			Docs: "Rust documentation renderer; RUSTUP_TOOLCHAIN overrides the selected channel.",
 		},
-
 		Descriptor {
-			Tool:Tool::Node,
+			Tool: Tool::Node,
 
-			Program:"node",
+			Program: "node",
 
-			Alternates:&[],
+			Alternates: &[],
 
-			Overrides:&["Node"],
+			Overrides: &["Node"],
 
-			Version_Overrides:&["LAND_NODE_VERSION"],
+			Version_Overrides: &["LAND_NODE_VERSION"],
 
-			Probe_Arguments:&["--version"],
+			Probe_Arguments: &["--version"],
 
-			Override_Arguments:&["--version"],
+			Override_Arguments: &["--version"],
 
-			Capability:Capability::Version,
+			Capability: Capability::Version,
 
-			Docs:"Node.js runtime; LAND_NODE_VERSION overrides the host version.",
+			Docs: "Node.js runtime; LAND_NODE_VERSION overrides the host version.",
 		},
-
 		Descriptor {
-			Tool:Tool::Npm,
+			Tool: Tool::Npm,
 
-			Program:"npm",
+			Program: "npm",
 
-			Alternates:&[],
+			Alternates: &[],
 
-			Overrides:&["NPM"],
+			Overrides: &["NPM"],
 
-			Version_Overrides:&["LAND_NPM_VERSION"],
+			Version_Overrides: &["LAND_NPM_VERSION"],
 
-			Probe_Arguments:&["--version"],
+			Probe_Arguments: &["--version"],
 
-			Override_Arguments:&["--version"],
+			Override_Arguments: &["--version"],
 
-			Capability:Capability::Version,
+			Capability: Capability::Version,
 
-			Docs:"npm package manager; LAND_NPM_VERSION overrides the host version.",
+			Docs: "npm package manager; LAND_NPM_VERSION overrides the host version.",
 		},
-
 		Descriptor {
-			Tool:Tool::Pnpm,
+			Tool: Tool::Pnpm,
 
-			Program:"pnpm",
+			Program: "pnpm",
 
-			Alternates:&[],
+			Alternates: &[],
 
-			Overrides:&["PNPM"],
+			Overrides: &["PNPM"],
 
-			Version_Overrides:&[],
+			Version_Overrides: &[],
 
-			Probe_Arguments:&["--version"],
+			Probe_Arguments: &["--version"],
 
-			Override_Arguments:&["--version"],
+			Override_Arguments: &["--version"],
 
-			Capability:Capability::Version,
+			Capability: Capability::Version,
 
-			Docs:"pnpm package manager.",
+			Docs: "pnpm package manager.",
 		},
-
 		Descriptor {
-			Tool:Tool::Linker,
+			Tool: Tool::Linker,
 
-			Program:"rust-lld",
+			Program: "rust-lld",
 
-			Alternates:&["lld-link", "link"],
+			Alternates: &["lld-link", "link"],
 
-			Overrides:&["LAND_LINKER"],
+			Overrides: &["LAND_LINKER"],
 
-			Version_Overrides:&[],
+			Version_Overrides: &[],
 
-			Probe_Arguments:&[],
+			Probe_Arguments: &[],
 
-			Override_Arguments:&[],
+			Override_Arguments: &[],
 
-			Capability:Capability::Presence,
+			Capability: Capability::Presence,
 
-			Docs:"Native linker; rust-lld is the workspace Windows linker.",
+			Docs: "Native linker; rust-lld is the workspace Windows linker.",
 		},
-
 		Descriptor {
-			Tool:Tool::Protoc,
+			Tool: Tool::Protoc,
 
-			Program:"protoc",
+			Program: "protoc",
 
-			Alternates:&[],
+			Alternates: &[],
 
-			Overrides:&["PROTOC"],
+			Overrides: &["PROTOC"],
 
-			Version_Overrides:&[],
+			Version_Overrides: &[],
 
-			Probe_Arguments:&["--version"],
+			Probe_Arguments: &["--version"],
 
-			Override_Arguments:&["--version"],
+			Override_Arguments: &["--version"],
 
-			Capability:Capability::Version,
+			Capability: Capability::Version,
 
-			Docs:"Protocol Buffer compiler.",
+			Docs: "Protocol Buffer compiler.",
 		},
-
 		Descriptor {
-			Tool:Tool::TauriCLI,
+			Tool: Tool::TauriCLI,
 
-			Program:"pnpm",
+			Program: "pnpm",
 
-			Alternates:&[],
+			Alternates: &[],
 
-			Overrides:&["TAURI_CLI"],
+			Overrides: &["TAURI_CLI"],
 
-			Version_Overrides:&[],
+			Version_Overrides: &[],
 
-			Probe_Arguments:&["tauri", "--version"],
+			Probe_Arguments: &["tauri", "--version"],
 
-			Override_Arguments:&["--version"],
+			Override_Arguments: &["--version"],
 
-			Capability:Capability::Version,
+			Capability: Capability::Version,
 
-			Docs:"Tauri CLI invoked through pnpm tauri.",
+			Docs: "Tauri CLI invoked through pnpm tauri.",
 		},
-
 		Descriptor {
-			Tool:Tool::MSVC,
+			Tool: Tool::MSVC,
 
-			Program:"cl",
+			Program: "cl",
 
-			Alternates:&["link"],
+			Alternates: &["link"],
 
-			Overrides:&["VCINSTALLDIR", "VSINSTALLDIR", "VCToolsInstallDir"],
+			Overrides: &["VCINSTALLDIR", "VSINSTALLDIR", "VCToolsInstallDir"],
 
-			Version_Overrides:&[],
+			Version_Overrides: &[],
 
-			Probe_Arguments:&[],
+			Probe_Arguments: &[],
 
-			Override_Arguments:&[],
+			Override_Arguments: &[],
 
-			Capability:Capability::Presence,
+			Capability: Capability::Presence,
 
-			Docs:"Microsoft Visual C++ toolchain; VCINSTALLDIR, VSINSTALLDIR or VCToolsInstallDir names the installation root.",
+			Docs: "Microsoft Visual C++ toolchain; VCINSTALLDIR, VSINSTALLDIR or VCToolsInstallDir names the installation root.",
 		},
-
 		Descriptor {
-			Tool:Tool::LLVM,
+			Tool: Tool::LLVM,
 
-			Program:"llvm-config",
+			Program: "llvm-config",
 
-			Alternates:&["clang"],
+			Alternates: &["clang"],
 
-			Overrides:&["LLVM_CONFIG"],
+			Overrides: &["LLVM_CONFIG"],
 
-			Version_Overrides:&[],
+			Version_Overrides: &[],
 
-			Probe_Arguments:&["--version"],
+			Probe_Arguments: &["--version"],
 
-			Override_Arguments:&["--version"],
+			Override_Arguments: &["--version"],
 
-			Capability:Capability::Version,
+			Capability: Capability::Version,
 
-			Docs:"LLVM toolchain through llvm-config or clang.",
+			Docs: "LLVM toolchain through llvm-config or clang.",
 		},
 	];
 
@@ -239,8 +228,7 @@ pub fn Rows() -> &'static [Descriptor] {
 }
 
 /// The descriptor row for one tool.
-pub fn Find(Tool:Tool) -> Option<&'static Descriptor> {
-
+pub fn Find(Tool: Tool) -> Option<&'static Descriptor> {
 	Rows().iter().find(|Each| Each.Tool == Tool)
 }
 

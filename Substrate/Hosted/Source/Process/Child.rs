@@ -6,8 +6,8 @@
 //!   `PID()` is the direct child process ID captured at spawn; `Ownership()`
 //!   reports `Policy::Owned` or `Policy::Detached`; on Windows `Raw_Handle()`
 //!   exposes the direct child process handle for post-spawn Job Object
-//!   attachment while the child is live; `Debug` renders the PID, ownership
-//!   and kill grace.
+//!   attachment while the child is live; `Debug` renders the PID, ownership and
+//!   kill grace.
 //! - `Take_Stdin`, `Take_Stdout` and `Take_Stderr` move out the blocking pipe
 //!   ends; `Take_Stdin_Async`, `Take_Stdout_Async` and `Take_Stderr_Async`
 //!   convert the same pipe to the Tokio asynchronous pipe type. A pipe can be
@@ -52,83 +52,81 @@
 //!   `Terminate::Tree`.
 
 /// Stop reason stored by the live child watcher.
-const STOP_NONE:u8 = 0;
+const STOP_NONE: u8 = 0;
 
 /// The cancellation token won.
-const STOP_CANCELLED:u8 = 1;
+const STOP_CANCELLED: u8 = 1;
 
 /// The total deadline elapsed.
-const STOP_TIMED_OUT:u8 = 2;
+const STOP_TIMED_OUT: u8 = 2;
 
 /// Poll interval for the async wait of a live child.
-const WAIT_POLL:Duration = Duration::from_millis(10);
+const WAIT_POLL: Duration = Duration::from_millis(10);
 
 /// Monotonic source for unique named leases of live children.
-static CHILD_SEQUENCE:crate::Identity::Counter =
+static CHILD_SEQUENCE: crate::Identity::Counter =
 	crate::Identity::Counter::New();
 
 /// Live handle for one spawned child process.
 pub struct Child {
-
 	/// Direct child process.
-	Process:Option<std::process::Child>,
+	Process: Option<std::process::Child>,
 
 	/// Direct child PID captured at spawn.
-	PID:u32,
+	PID: u32,
 
 	/// Whether the host owns this child or allows it to outlive the host.
-	Ownership:Policy,
+	Ownership: Policy,
 
 	/// Grace between graceful and forced tree termination.
-	KillGrace:Duration,
+	KillGrace: Duration,
 
 	/// Instant the spawn started, used for `Outcome::Elapsed`.
-	Started:Instant,
+	Started: Instant,
 
 	/// Stdout mode used by async `Wait` for an untaken pipe.
-	Stdout_Mode:Output,
+	Stdout_Mode: Output,
 
 	/// Stderr mode used by async `Wait` for an untaken pipe.
-	Stderr_Mode:Output,
+	Stderr_Mode: Output,
 
 	/// Per-stream kept-byte limit for `Output::Capture`.
-	OutputLimit:usize,
+	OutputLimit: usize,
 
 	/// Unique registry name of the held lease, when attachment succeeded.
-	Lease_Name:Option<String>,
+	Lease_Name: Option<String>,
 
 	/// Armed drop guard for the owned tree-kill fallback.
-	Guard:Option<Terminate::Guard>,
+	Guard: Option<Terminate::Guard>,
 
 	/// Shared reason written by the timeout/cancellation watcher.
-	Stop_Reason:Arc<AtomicU8>,
+	Stop_Reason: Arc<AtomicU8>,
 
 	/// Shared settlement flag checked by the watcher before it terminates.
-	Finished:Arc<AtomicBool>,
+	Finished: Arc<AtomicBool>,
 
 	/// Timeout/cancellation watcher task.
-	Watcher:Option<JoinHandle<()>>,
+	Watcher: Option<JoinHandle<()>>,
 
 	/// Cached settlement outcome after the direct child has been reaped.
-	Outcome:Option<Outcome>,
+	Outcome: Option<Outcome>,
 
 	/// Whether `Terminate` already killed the owned tree.
-	Terminated:bool,
+	Terminated: bool,
 }
 
 impl Child {
-
 	/// Adopts a freshly spawned process under `Ownership`.
 	pub(crate) fn Adopt(
-		Process:std::process::Child,
+		Process: std::process::Child,
 
-		Specification:&Specification,
+		Specification: &Specification,
 
-		Ownership:Policy,
+		Ownership: Policy,
 
-		Started:Instant,
+		Started: Instant,
 
-		Cancellation:Option<&Cancellation>,
+		Cancellation: Option<&Cancellation>,
 	) -> Result<Self, Error> {
 		let PID = Process.id();
 
@@ -145,41 +143,39 @@ impl Child {
 		let Lease_Name = Attach_Lease(PID, Ownership, Specification.KillGrace);
 
 		let mut Child = Self {
-			Process:Some(Process),
+			Process: Some(Process),
 
 			PID,
 
 			Ownership,
 
-			KillGrace:Specification.KillGrace,
+			KillGrace: Specification.KillGrace,
 
 			Started,
 
-			Stdout_Mode:Specification.Stdout.clone(),
+			Stdout_Mode: Specification.Stdout.clone(),
 
-			Stderr_Mode:Specification.Stderr.clone(),
+			Stderr_Mode: Specification.Stderr.clone(),
 
-			OutputLimit:Specification.OutputLimit,
+			OutputLimit: Specification.OutputLimit,
 
-			Lease_Name:Lease_Name.clone(),
+			Lease_Name: Lease_Name.clone(),
 
 			Guard,
 
-			Stop_Reason:Arc::clone(&Stop_Reason),
+			Stop_Reason: Arc::clone(&Stop_Reason),
 
-			Finished:Arc::clone(&Finished),
+			Finished: Arc::clone(&Finished),
 
-			Watcher:None,
+			Watcher: None,
 
-			Outcome:None,
+			Outcome: None,
 
-			Terminated:false,
+			Terminated: false,
 		};
 
 		if matches!(Ownership, Policy::Owned)
-
 			&& (Specification.Timeout.is_some() || Cancellation.is_some())
-
 		{
 			let Watcher_Cancel = Cancellation.cloned();
 
@@ -197,21 +193,14 @@ impl Child {
 
 			let Task = crate::Execution::Spawn::Owned(
 				crate::Execution::Lane::ExecutionLane::Background,
-
 				async move {
 					Watch(
 						Watcher_PID,
-
 						Watcher_Grace,
-
 						Watcher_Lease,
-
 						Watcher_Timeout,
-
 						Watcher_Cancel,
-
 						Watcher_Reason,
-
 						Watcher_Finished,
 					)
 					.await;
@@ -219,7 +208,7 @@ impl Child {
 			)
 			.map_err(|_| {
 				Error::Runtime {
-					Message:String::from(
+					Message: String::from(
 						"no Tokio runtime is current to arm the live child watcher",
 					),
 				}
@@ -310,7 +299,7 @@ impl Child {
 
 			Ok(None) => Ok(None),
 
-			Err(Cause) => Err(Error::Wait { Message:Cause.to_string() }),
+			Err(Cause) => Err(Error::Wait { Message: Cause.to_string() }),
 		}
 	}
 
@@ -325,13 +314,13 @@ impl Child {
 
 			None => {
 				return Err(Error::Wait {
-					Message:String::from("live child handle has no process"),
+					Message: String::from("live child handle has no process"),
 				});
 			},
 		};
 
 		let Exit =
-			Wait.map_err(|Cause| Error::Wait { Message:Cause.to_string() })?;
+			Wait.map_err(|Cause| Error::Wait { Message: Cause.to_string() })?;
 
 		Ok(self.Settle(Exit))
 	}
@@ -456,7 +445,7 @@ impl Child {
 
 				None => {
 					return Err(Error::Wait {
-						Message:String::from(
+						Message: String::from(
 							"live child handle has no process",
 						),
 					});
@@ -469,7 +458,7 @@ impl Child {
 				Ok(None) => tokio::time::sleep(WAIT_POLL).await,
 
 				Err(Cause) => {
-					return Err(Error::Wait { Message:Cause.to_string() });
+					return Err(Error::Wait { Message: Cause.to_string() });
 				},
 			}
 		}
@@ -479,9 +468,9 @@ impl Child {
 	fn Spawn_Reader(
 		&mut self,
 
-		Stdout:bool,
+		Stdout: bool,
 
-		Capture:Arc<Mutex<Capture>>,
+		Capture: Arc<Mutex<Capture>>,
 	) -> Result<Option<JoinHandle<()>>, Error> {
 		let Mode = if Stdout {
 			self.Stdout_Mode.clone()
@@ -491,7 +480,6 @@ impl Child {
 
 		if !matches!(
 			&Mode,
-
 			Output::Capture | Output::Discard | Output::Stream(_)
 		) {
 			return Ok(None);
@@ -502,25 +490,23 @@ impl Child {
 		if Stdout {
 			let Some(Pipe) =
 				self.Process.as_mut().and_then(|Process| Process.stdout.take())
-
 			else {
 				return Ok(None);
 			};
 
 			let Reader = tokio::process::ChildStdout::from_std(Pipe).map_err(
-				|Cause| Error::Runtime { Message:Cause.to_string() },
+				|Cause| Error::Runtime { Message: Cause.to_string() },
 			)?;
 
 			let Task = crate::Execution::Spawn::Owned(
 				crate::Execution::Lane::ExecutionLane::Background,
-
 				async move {
 					Run::Read_All(Reader, Mode, Limit, Capture).await;
 				},
 			)
 			.map_err(|_| {
 				Error::Runtime {
-					Message:String::from(
+					Message: String::from(
 						"no Tokio runtime is current to read live child stdout",
 					),
 				}
@@ -530,25 +516,23 @@ impl Child {
 		} else {
 			let Some(Pipe) =
 				self.Process.as_mut().and_then(|Process| Process.stderr.take())
-
 			else {
 				return Ok(None);
 			};
 
 			let Reader = tokio::process::ChildStderr::from_std(Pipe).map_err(
-				|Cause| Error::Runtime { Message:Cause.to_string() },
+				|Cause| Error::Runtime { Message: Cause.to_string() },
 			)?;
 
 			let Task = crate::Execution::Spawn::Owned(
 				crate::Execution::Lane::ExecutionLane::Background,
-
 				async move {
 					Run::Read_All(Reader, Mode, Limit, Capture).await;
 				},
 			)
 			.map_err(|_| {
 				Error::Runtime {
-					Message:String::from(
+					Message: String::from(
 						"no Tokio runtime is current to read live child stderr",
 					),
 				}
@@ -559,7 +543,7 @@ impl Child {
 	}
 
 	/// Settles the handle after the direct child exited.
-	fn Settle(&mut self, Exit:std::process::ExitStatus) -> Outcome {
+	fn Settle(&mut self, Exit: std::process::ExitStatus) -> Outcome {
 		if let Some(Outcome) = &self.Outcome {
 			return Outcome.clone();
 		}
@@ -599,15 +583,15 @@ impl Child {
 
 			Success,
 
-			Stdout:Capture::New(),
+			Stdout: Capture::New(),
 
-			Stderr:Capture::New(),
+			Stderr: Capture::New(),
 
-			InputError:None,
+			InputError: None,
 
-			Elapsed:self.Started.elapsed(),
+			Elapsed: self.Started.elapsed(),
 
-			Usage:crate::Platform::Process::Usage::Usage::default(),
+			Usage: crate::Platform::Process::Usage::Usage::default(),
 		};
 
 		self.Outcome = Some(Outcome.clone());
@@ -626,8 +610,7 @@ impl Child {
 }
 
 impl std::fmt::Debug for Child {
-
-	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, Formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter
 			.debug_struct("Child")
 			.field("PID", &self.PID)
@@ -638,7 +621,6 @@ impl std::fmt::Debug for Child {
 }
 
 impl Drop for Child {
-
 	fn drop(&mut self) {
 		self.Finished.store(true, Ordering::SeqCst);
 
@@ -681,7 +663,6 @@ impl Drop for Child {
 					// best-effort during teardown
 					let _ = crate::Execution::Spawn::Owned(
 						crate::Execution::Lane::ExecutionLane::Background,
-
 						async move {
 							// swallow-policy: justified: blocking reap spawn is
 							// best-effort inside the detached teardown task
@@ -707,8 +688,11 @@ impl Drop for Child {
 }
 
 /// Attaches and registers one lease under a unique live-child name.
-fn Attach_Lease(PID:u32, Ownership:Policy, Grace:Duration) -> Option<String> {
-
+fn Attach_Lease(
+	PID: u32,
+	Ownership: Policy,
+	Grace: Duration,
+) -> Option<String> {
 	let Name = format!("HostedProcessChild:{}:{PID}", CHILD_SEQUENCE.Next());
 
 	match Lease::Attach(PID, Ownership, Grace) {
@@ -726,21 +710,20 @@ fn Attach_Lease(PID:u32, Ownership:Policy, Grace:Duration) -> Option<String> {
 
 /// Waits for the owned child's cancellation or deadline, then terminates it.
 async fn Watch(
-	PID:u32,
+	PID: u32,
 
-	Grace:Duration,
+	Grace: Duration,
 
-	Lease_Name:Option<String>,
+	Lease_Name: Option<String>,
 
-	Timeout:Option<Duration>,
+	Timeout: Option<Duration>,
 
-	Cancellation:Option<Cancellation>,
+	Cancellation: Option<Cancellation>,
 
-	Stop_Reason:Arc<AtomicU8>,
+	Stop_Reason: Arc<AtomicU8>,
 
-	Finished:Arc<AtomicBool>,
+	Finished: Arc<AtomicBool>,
 ) {
-
 	let Deadline = Timeout
 		.and_then(|Limit| tokio::time::Instant::now().checked_add(Limit));
 
@@ -814,7 +797,6 @@ use super::{
 	Status,
 	Terminate,
 };
-
 use crate::{
 	Platform::Process::{Lease, Policy, Registry},
 	Poison::Recover::Fn as Recover,

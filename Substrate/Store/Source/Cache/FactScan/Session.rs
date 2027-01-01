@@ -2,11 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `FactScanSession` holds the one `Tabular::Storage::Open::Access::Write::Fn` handle
-//!   of the cache database for the lifetime of one scan; `Open` creates the
-//!   configured cache directory and database when absent and refuses an empty
-//!   directory. `Open` is strict: when another writer holds the database the
-//!   shared bounded single-writer wait applies and a refusal is an error.
+//! - `FactScanSession` holds the one
+//!   `Tabular::Storage::Open::Access::Write::Fn` handle of the cache database
+//!   for the lifetime of one scan; `Open` creates the configured cache
+//!   directory and database when absent and refuses an empty directory. `Open`
+//!   is strict: when another writer holds the database the shared bounded
+//!   single-writer wait applies and a refusal is an error.
 //! - `Open_Advisory` is the scan-facing open: it tries the strict writer `Open`
 //!   first, and when that fails while the cache database file exists it opens
 //!   the database read-only (`Tabular::Storage::Open::Access::Read`) as an
@@ -56,16 +57,16 @@
 //!   producer reference set never mass-deletes), raw/corrupt/foreign records
 //!   and stale-generation records are left to the byte budget and `Prune`, and
 //!   a failed chunk commit leaves earlier unreferenced removals committed and
-//!   the rest for the next call (every removal is safe to lose: an
-//!   unreferenced record only costs recomputation). A read-only advisory
-//!   session returns `Ok(0)`.
+//!   the rest for the next call (every removal is safe to lose: an unreferenced
+//!   record only costs recomputation). A read-only advisory session returns
+//!   `Ok(0)`.
 //! - `Clear()` commits the buffered records, removes every record and returns
 //!   the number removed.
 //! - `Count()` commits the buffered records and returns the number of stored
 //!   records; `Keys()` commits them and returns every stored key.
-//! - `Record_Bytes()` commits the buffered records and returns the total
-//!   stored record bytes (envelope + payload, excluding the stored write
-//!   timestamp) for proportional shard budgets; an absent table is `Ok(0)`.
+//! - `Record_Bytes()` commits the buffered records and returns the total stored
+//!   record bytes (envelope + payload, excluding the stored write timestamp)
+//!   for proportional shard budgets; an absent table is `Ok(0)`.
 //! - Parallel workers share `&Session`; the pending batch is synchronized, one
 //!   worker commits a batch while the others wait, and redb allows concurrent
 //!   read transactions with the writer.
@@ -92,46 +93,45 @@
 
 /// The held handle of one fact-scan cache database.
 pub struct FactScanSession {
+	Inner: Inner,
 
-	Inner:Inner,
+	Pending: Mutex<Pending>,
 
-	Pending:Mutex<Pending>,
+	Batch_Records: usize,
 
-	Batch_Records:usize,
+	Batch_Bytes: usize,
 
-	Batch_Bytes:usize,
-
-	Version:String,
+	Version: String,
 }
 
 enum Inner {
-
 	Write(Tabular::Storage::Open::Access::Write_Db::AccessWrite_Db),
 
 	Read(redb::ReadOnlyDatabase),
 }
 
 struct Pending {
+	Records: BBTreeMap<String, Vec<u8>>,
 
-	Records:BBTreeMap<String, Vec<u8>>,
+	Removed: BBTreeSet<String>,
 
-	Removed:BBTreeSet<String>,
-
-	Bytes:usize,
+	Bytes: usize,
 }
 
 impl Pending {
-
 	fn New() -> Self {
-		Pending { Records:BBTreeMap::new(), Removed:BBTreeSet::new(), Bytes:0 }
+		Pending {
+			Records: BBTreeMap::new(),
+			Removed: BBTreeSet::new(),
+			Bytes: 0,
+		}
 	}
 }
 
 /// Open (creating when absent) the cache database and hold its writer handle.
 pub fn Open(
-	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
+	Configuration: &Hosted::FactScan::Configuration::FactScanConfigurationRow,
 ) -> Result<FactScanSession, String> {
-
 	if Configuration.Directory.as_os_str().is_empty() {
 		return Err(String::from(
 			"fact cache directory is empty; cannot open the cache database",
@@ -141,7 +141,6 @@ pub fn Open(
 	std::fs::create_dir_all(&Configuration.Directory).map_err(|Why| {
 		format!(
 			"fact cache directory {}: {Why}",
-
 			Configuration.Directory.display()
 		)
 	})?;
@@ -156,9 +155,8 @@ pub fn Open(
 /// Open the cache database for a scan: the strict writer when available, else
 /// a read-only advisory session over the existing database.
 pub fn Open_Advisory(
-	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
+	Configuration: &Hosted::FactScan::Configuration::FactScanConfigurationRow,
 ) -> Result<FactScanSession, String> {
-
 	match Open(Configuration) {
 		Ok(Session) => Ok(Session),
 
@@ -179,37 +177,36 @@ pub fn Open_Advisory(
 				})?;
 
 			Ok(FactScanSession {
-				Inner:Inner::Read(Inner),
+				Inner: Inner::Read(Inner),
 
-				Pending:Mutex::new(Pending::New()),
+				Pending: Mutex::new(Pending::New()),
 
-				Batch_Records:Configuration.Batch_Records,
+				Batch_Records: Configuration.Batch_Records,
 
-				Batch_Bytes:Configuration.Batch_Bytes,
+				Batch_Bytes: Configuration.Batch_Bytes,
 
-				Version:Configuration.Version.clone(),
+				Version: Configuration.Version.clone(),
 			})
 		},
 	}
 }
 
 impl FactScanSession {
-
 	fn From_Write(
-		Inner:Tabular::Storage::Open::Access::Write_Db::AccessWrite_Db,
+		Inner: Tabular::Storage::Open::Access::Write_Db::AccessWrite_Db,
 
 		Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 	) -> Self {
 		FactScanSession {
-			Inner:Inner::Write(Inner),
+			Inner: Inner::Write(Inner),
 
-			Pending:Mutex::new(Pending::New()),
+			Pending: Mutex::new(Pending::New()),
 
-			Batch_Records:Configuration.Batch_Records,
+			Batch_Records: Configuration.Batch_Records,
 
-			Batch_Bytes:Configuration.Batch_Bytes,
+			Batch_Bytes: Configuration.Batch_Bytes,
 
-			Version:Configuration.Version.clone(),
+			Version: Configuration.Version.clone(),
 		}
 	}
 
@@ -250,14 +247,14 @@ impl FactScanSession {
 	}
 
 	/// Read and decode one record, or miss on any failure.
-	pub fn Read(&self, Key:&str) -> Option<super::Record::Envelope> {
+	pub fn Read(&self, Key: &str) -> Option<super::Record::Envelope> {
 		let Bytes = self.Read_Raw(Key)?;
 
 		super::Record::Decode(&Bytes, Key)
 	}
 
 	/// The stored record bytes for one key, without decoding.
-	pub fn Read_Raw(&self, Key:&str) -> Option<Vec<u8>> {
+	pub fn Read_Raw(&self, Key: &str) -> Option<Vec<u8>> {
 		let Buffered = {
 			let Pending = self.Pending_Lock();
 
@@ -275,12 +272,11 @@ impl FactScanSession {
 		self.Stored_Raw(Key)
 	}
 
-	fn Stored_Raw(&self, Key:&str) -> Option<Vec<u8>> {
+	fn Stored_Raw(&self, Key: &str) -> Option<Vec<u8>> {
 		let Read = self.Begin_Read().ok()?;
 
 		let Table = match Read
 			.open_table(Tabular::Storage::Table::Cache::FactScan::Const)
-
 		{
 			Ok(Table) => Table,
 
@@ -298,7 +294,7 @@ impl FactScanSession {
 	pub fn Write(
 		&self,
 
-		Record:&super::Record::Envelope,
+		Record: &super::Record::Envelope,
 	) -> Result<bool, String> {
 		let Bytes = super::Record::Encode(Record)?;
 
@@ -306,7 +302,7 @@ impl FactScanSession {
 	}
 
 	/// Write raw record bytes under one content-addressed key.
-	pub fn Write_Raw(&self, Key:&str, Bytes:&[u8]) -> Result<bool, String> {
+	pub fn Write_Raw(&self, Key: &str, Bytes: &[u8]) -> Result<bool, String> {
 		if Key.is_empty() {
 			return Err(String::from("cache record needs a key"));
 		}
@@ -342,7 +338,6 @@ impl FactScanSession {
 		if let Some(Stored) = self.Stored_Raw(Key) {
 			if super::Record::Record_Bytes(&Stored)
 				.is_some_and(|Stored| Stored == Bytes)
-
 			{
 				return Ok(false);
 			}
@@ -362,7 +357,7 @@ impl FactScanSession {
 	/// Remove one record; `Ok(true)` when a buffered or stored record was
 	/// removed, `Ok(false)` when the key was absent or the session is
 	/// read-only.
-	pub fn Remove(&self, Key:&str) -> Result<bool, String> {
+	pub fn Remove(&self, Key: &str) -> Result<bool, String> {
 		if Key.is_empty() {
 			return Err(String::from("cache record needs a key"));
 		}
@@ -400,15 +395,14 @@ impl FactScanSession {
 		Ok(true)
 	}
 
-	fn Batch_Full(&self, Pending:&Pending) -> bool {
+	fn Batch_Full(&self, Pending: &Pending) -> bool {
 		(self.Batch_Records > 0
 			&& Pending.Records.len() + Pending.Removed.len()
 				>= self.Batch_Records)
-
 			|| (self.Batch_Bytes > 0 && Pending.Bytes >= self.Batch_Bytes)
 	}
 
-	fn Flush_Pending(&self, Pending:&mut Pending) -> Result<usize, String> {
+	fn Flush_Pending(&self, Pending: &mut Pending) -> Result<usize, String> {
 		if Pending.Records.is_empty() && Pending.Removed.is_empty() {
 			return Ok(0);
 		}
@@ -469,9 +463,9 @@ impl FactScanSession {
 	pub fn Prune(
 		&self,
 
-		Max_Bytes:u64,
+		Max_Bytes: u64,
 
-		Clock:&dyn Hosted::Time::Clock,
+		Clock: &dyn Hosted::Time::Clock,
 	) -> Result<usize, String> {
 		let _Now = Clock.Wall_Millis();
 
@@ -492,9 +486,9 @@ impl FactScanSession {
 				.open_table(Tabular::Storage::Table::Cache::FactScan::Const)
 				.map_err(|Why| format!("cache open table: {Why}"))?;
 
-			let mut Entries:Vec<(String, u64, u64, bool)> = Vec::new();
+			let mut Entries: Vec<(String, u64, u64, bool)> = Vec::new();
 
-			let mut Total:u64 = 0;
+			let mut Total: u64 = 0;
 
 			for Each in
 				Table.iter().map_err(|Why| format!("cache iterate: {Why}"))?
@@ -519,7 +513,7 @@ impl FactScanSession {
 				Entries.push((Key, Written, Length, Stale));
 			}
 
-			let mut Remaining:Vec<(String, u64, u64)> = Vec::new();
+			let mut Remaining: Vec<(String, u64, u64)> = Vec::new();
 
 			let mut Removed = 0usize;
 
@@ -614,7 +608,6 @@ impl FactScanSession {
 
 		let Table = match Read
 			.open_table(Tabular::Storage::Table::Cache::FactScan::Const)
-
 		{
 			Ok(Table) => Table,
 
@@ -637,7 +630,6 @@ impl FactScanSession {
 
 		let Table = match Read
 			.open_table(Tabular::Storage::Table::Cache::FactScan::Const)
-
 		{
 			Ok(Table) => Table,
 
@@ -648,7 +640,7 @@ impl FactScanSession {
 			Err(Why) => return Err(format!("cache open table: {Why}")),
 		};
 
-		let mut Keys:Vec<String> = Vec::new();
+		let mut Keys: Vec<String> = Vec::new();
 
 		for Each in
 			Table.iter().map_err(|Why| format!("cache iterate: {Why}"))?
@@ -671,7 +663,6 @@ impl FactScanSession {
 
 		let Table = match Read
 			.open_table(Tabular::Storage::Table::Cache::FactScan::Const)
-
 		{
 			Ok(Table) => Table,
 
@@ -708,9 +699,9 @@ impl FactScanSession {
 	pub fn Collect_Garbage(
 		&self,
 
-		Keep:&BBTreeSet<String>,
+		Keep: &BBTreeSet<String>,
 
-		Limit:usize,
+		Limit: usize,
 	) -> Result<usize, String> {
 		if !self.Is_Writable() || Keep.is_empty() {
 			return Ok(0);
@@ -718,12 +709,11 @@ impl FactScanSession {
 
 		self.Flush()?;
 
-		let Candidates:Vec<String> = {
+		let Candidates: Vec<String> = {
 			let Read = self.Begin_Read()?;
 
 			let Table = match Read
 				.open_table(Tabular::Storage::Table::Cache::FactScan::Const)
-
 			{
 				Ok(Table) => Table,
 
@@ -734,14 +724,13 @@ impl FactScanSession {
 				},
 			};
 
-			let mut Candidates:Vec<String> = Vec::new();
+			let mut Candidates: Vec<String> = Vec::new();
 
-			for Each in Table
-				.iter()
-				.map_err(|Why| format!("cache iterate: {Why}"))?
+			for Each in
+				Table.iter().map_err(|Why| format!("cache iterate: {Why}"))?
 			{
-				let (Key, Value) = Each
-					.map_err(|Why| format!("cache iterate row: {Why}"))?;
+				let (Key, Value) =
+					Each.map_err(|Why| format!("cache iterate row: {Why}"))?;
 
 				let Key = Key.value().to_string();
 
@@ -749,17 +738,13 @@ impl FactScanSession {
 					continue;
 				}
 
-				let Some(Bytes) =
-					super::Record::Record_Bytes(Value.value())
-
+				let Some(Bytes) = super::Record::Record_Bytes(Value.value())
 				else {
 					continue;
 				};
 
 				if super::Record::Record_Version(Bytes, &Key)
-
 					== Some(self.Version.as_str())
-
 				{
 					Candidates.push(Key);
 				}
@@ -821,18 +806,15 @@ impl FactScanSession {
 }
 
 impl Drop for FactScanSession {
-
 	fn drop(&mut self) { let _ = self.Flush(); }
 }
 
 /// Write-transaction chunk size when the configured record batch bound is
 /// disabled (`Batch_Records == 0`).
-const Default_Garbage_Chunk:usize = 256;
+const Default_Garbage_Chunk: usize = 256;
 
 use std::sync::{Mutex, MutexGuard};
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use redb::{ReadableDatabase, ReadableTable, ReadableTableMetadata};
-
 use Hosted::Time::Clock;

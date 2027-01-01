@@ -11,13 +11,12 @@
 //! - Runs inside the caller's transaction (`Family::Txn`).
 
 /// Collect keys and record the reduction.
-pub fn Fn(Store:&Path) -> Result<String, String> {
-
+pub fn Fn(Store: &Path) -> Result<String, String> {
 	let Rows = crate::Inventory::Key::Collect(Store)?;
 
 	crate::Inventory::Key::Write(Store, &Rows)?;
 
-	let Families:BBTreeSet<&str> =
+	let Families: BBTreeSet<&str> =
 		Rows.iter().map(|Each| Each.Family.as_str()).collect();
 
 	let Digest = Projective::File::Digest_Of::Fn(
@@ -28,16 +27,11 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 		"derive Key::Collect -> {} key(s) in {} families, \
 		 reduction {:?}",
 		Rows.len(),
-
 		Families.len(),
-
 		crate::Flow::Reduction::Append::Fn(
 			Store,
-
 			"Key::Collect",
-
 			&Digest,
-
 			&[]
 		)?
 	))

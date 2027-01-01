@@ -11,10 +11,9 @@
 
 /// Read rows inside the cell of `Parts` through the caller's range reader.
 pub fn Fn<T>(
-	Read:impl FnOnce(&str, &str) -> Result<Vec<T>, String>,
+	Read: impl FnOnce(&str, &str) -> Result<Vec<T>, String>,
 
-	Parts:&[&str],
+	Parts: &[&str],
 ) -> Result<Vec<T>, String> {
-
 	super::Cells_In::Fn(Read, crate::Cell::Embed::Cell_Of_Path::Fn(Parts)?)
 }

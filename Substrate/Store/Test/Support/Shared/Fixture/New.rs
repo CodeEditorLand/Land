@@ -6,13 +6,12 @@
 //!   `tree/one.js`.
 
 impl SharedFixture {
-
 	/// Create a fresh fixture directory with a seeded `tree/one.js`.
 	///
 	/// # Panics
 	///
 	/// Panics when the scratch directory or seed file cannot be created.
-	pub fn New(Name:&str) -> Self {
+	pub fn New(Name: &str) -> Self {
 		let Root = TestSupport::Scratch::Dir::Fn("land-fixture", Name);
 
 		std::fs::create_dir_all(Root.join("tree")).expect("scratch directory");

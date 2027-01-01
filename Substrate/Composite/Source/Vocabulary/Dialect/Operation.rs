@@ -16,4 +16,10 @@
 //!   payload stay with the dialect and export owners.
 
 // Closed assembly-operation family (`Dialect::Operations` labels).
-::Carrier::Define_Closed_Module!(DialectOperation, Labels = ["capability", "material"], Default = Capability, Capability, Material);
+::Carrier::Define_Closed_Module!(
+	DialectOperation,
+	Labels = ["capability", "material"],
+	Default = Capability,
+	Capability,
+	Material
+);

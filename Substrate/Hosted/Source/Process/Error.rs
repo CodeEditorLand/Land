@@ -22,32 +22,30 @@
 /// Runner failure that prevented a structured outcome.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Error {
-
 	/// The child could not be spawned.
 	Spawn {
 		/// Program text as requested.
-		Program:String,
+		Program: String,
 
 		/// Operating-system error text.
-		Message:String,
+		Message: String,
 	},
 
 	/// The child could not be waited for.
 	Wait {
 		/// Operating-system error text.
-		Message:String,
+		Message: String,
 	},
 
 	/// The blocking worker runtime could not be created or did not return.
 	Runtime {
 		/// Setup or worker failure text.
-		Message:String,
+		Message: String,
 	},
 }
 
 impl fmt::Display for Error {
-
-	fn fmt(&self, Formatter:&mut fmt::Formatter<'_>) -> fmt::Result {
+	fn fmt(&self, Formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
 		match self {
 			Self::Spawn { Program, Message } => {
 				write!(Formatter, "spawn {Program}: {Message}")

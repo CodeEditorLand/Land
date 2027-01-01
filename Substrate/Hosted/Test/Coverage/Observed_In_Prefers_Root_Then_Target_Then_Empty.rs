@@ -9,7 +9,6 @@
 /// an empty set.
 #[test]
 fn Fn() {
-
 	let Root = crate::Support::Root::Fn("HostedCoverageDir");
 
 	std::fs::create_dir_all(Root.join("Target")).unwrap();
@@ -18,7 +17,6 @@ fn Fn() {
 
 	Hosted::JSON::Write::Fn(
 		&Root.join("Target").join("Coverage.json"),
-
 		&serde_json::json!({ "observed": ["Target/Only"] }),
 	)
 	.unwrap();
@@ -27,7 +25,6 @@ fn Fn() {
 
 	Hosted::JSON::Write::Fn(
 		&Root.join("Coverage.json"),
-
 		&serde_json::json!({ "observed": ["Root/Only"] }),
 	)
 	.unwrap();

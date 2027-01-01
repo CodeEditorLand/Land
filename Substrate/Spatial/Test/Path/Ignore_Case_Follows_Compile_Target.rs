@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	#[cfg(target_os = "linux")]
 	assert!(!Ignore_Case);
 

@@ -12,17 +12,16 @@
 //!   `Derived::Migration::Apply`).
 
 /// Apply a validated step chain to one row.
-pub fn Fn(Row:&mut Row::DerivedRowType, Steps:&[Step::MigrationStepType]) -> Result<(), String> {
-
+pub fn Fn(
+	Row: &mut Row::DerivedRowType,
+	Steps: &[Step::MigrationStepType],
+) -> Result<(), String> {
 	for Step in Steps {
 		if Step.Kind != Row.Kind {
 			return Err(format!(
 				"migration step `{}` for kind `{}` cannot transform a `{}` row",
-
 				Step.Change,
-
 				Step.Kind.Name(),
-
 				Row.Kind.Name()
 			));
 		}
@@ -34,5 +33,4 @@ pub fn Fn(Row:&mut Row::DerivedRowType, Steps:&[Step::MigrationStepType]) -> Res
 }
 
 use super::Step;
-
 use crate::Derived::Row;

@@ -2,19 +2,18 @@
 
 /// Render one projection from record values and a plan.
 pub fn Fn(
-	Element:&str,
+	Element: &str,
 
-	Title:&str,
+	Title: &str,
 
-	File:&str,
+	File: &str,
 
-	ElementDir:&Path,
+	ElementDir: &Path,
 
-	_Revision:&str,
+	_Revision: &str,
 
-	Expected:&str,
+	Expected: &str,
 ) -> Projection_Requirement::Type {
-
 	let Subject = format!("Element/{Element}/Model/{File}");
 
 	let Digest = Projective::File::Digest_Of::Fn(Expected);
@@ -26,19 +25,19 @@ pub fn Fn(
 	};
 
 	Projection_Requirement::Type {
-		Element:Element.to_string(),
+		Element: Element.to_string(),
 
-		Expected:Digest,
+		Expected: Digest,
 
-		Gate:String::from("Model::Gate"),
+		Gate: String::from("Model::Gate"),
 
-		ID:format!("{Title}.Projection_Current"),
+		ID: format!("{Title}.Projection_Current"),
 
-		Predicate:String::from("Projection_Current"),
+		Predicate: String::from("Projection_Current"),
 
-		Source:format!("plan:{Element}:{Title}"),
+		Source: format!("plan:{Element}:{Title}"),
 
-		Status:String::from(Status),
+		Status: String::from(Status),
 
 		Subject,
 	}

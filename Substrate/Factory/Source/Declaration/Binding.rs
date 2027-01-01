@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `DeclarationBinding`: one field of a declaration, a name and its literal/token text.
+//! - `DeclarationBinding`: one field of a declaration, a name and its
+//!   literal/token text.
 //!
 //! ## Limits
 //!
@@ -11,8 +12,7 @@
 /// One field of a declaration: a name and its literal/token text.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DeclarationBinding {
+	pub Name: String,
 
-	pub Name:String,
-
-	pub Value:String,
+	pub Value: String,
 }

@@ -15,8 +15,9 @@
 
 /// Reads `<Dir>/Coverage.json`, otherwise `<Dir>/Target/Coverage.json`; a
 /// missing file yields an empty set.
-pub fn Fn(Dir:&Path) -> Result<BBTreeSet<String>, super::Error::CoverageErrorEnum> {
-
+pub fn Fn(
+	Dir: &Path,
+) -> Result<BBTreeSet<String>, super::Error::CoverageErrorEnum> {
 	let Primary = Dir.join("Coverage.json");
 
 	if Primary.is_file() {

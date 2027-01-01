@@ -40,17 +40,17 @@ pub mod Validate;
 /// Typed body of one coordinate Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Body {
-
 	/// Path segments from the root to the addressed material.
-	pub Segments:Vec<String>,
+	pub Segments: Vec<String>,
 }
 
 /// Validates one coordinate row body.
-pub fn Validate_Coordinate(Body:&Body) -> Result<(), String> {
-
+pub fn Validate_Coordinate(Body: &Body) -> Result<(), String> {
 	for Segment in &Body.Segments {
 		if Segment.is_empty() {
-			return Err(String::from("materia coordinate has an empty segment"));
+			return Err(String::from(
+				"materia coordinate has an empty segment",
+			));
 		}
 
 		if Segment.contains('/') {
@@ -69,7 +69,12 @@ pub fn Validate_Coordinate(Body:&Body) -> Result<(), String> {
 	Ok(())
 }
 
-::Carrier::Define_Container_Kind!(CoordinateKind, "Coordinate", Body, Validate_Coordinate);
+::Carrier::Define_Container_Kind!(
+	CoordinateKind,
+	"Coordinate",
+	Body,
+	Validate_Coordinate
+);
 
 /// Canonical coordinate Container row alias.
 pub type Struct = ::Carrier::Container<CoordinateKind>;

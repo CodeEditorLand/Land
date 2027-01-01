@@ -11,19 +11,17 @@
 
 /// List the consumer rows: the total and the top services with their context
 /// mix.
-pub fn Fn(Arguments:&[String]) {
-
+pub fn Fn(Arguments: &[String]) {
 	if Arguments.len() < 2 {
 		super::super::super::Lifecycle::Usage::Fn();
 	}
 
 	match crate::Projection::Consumer::Read(std::path::Path::new(&Arguments[1]))
-
 	{
 		Ok(Rows) => {
 			let Filter = Arguments.get(2).map(|Each| Each.as_str());
 
-			let Rows:Vec<&crate::Projection::Consumer::Type> = Rows
+			let Rows: Vec<&crate::Projection::Consumer::Type> = Rows
 				.iter()
 				.filter(|Each| {
 					match Filter {
@@ -36,9 +34,9 @@ pub fn Fn(Arguments:&[String]) {
 
 			println!("{} consumer(s)", Rows.len());
 
-			let mut Context_Totals:BBTreeMap<String, usize> = BBTreeMap::new();
+			let mut Context_Totals: BBTreeMap<String, usize> = BBTreeMap::new();
 
-			let mut By_Service:BBTreeMap<String, BBTreeMap<String, usize>> =
+			let mut By_Service: BBTreeMap<String, BBTreeMap<String, usize>> =
 				BBTreeMap::new();
 
 			for Row in &Rows {
@@ -59,7 +57,7 @@ pub fn Fn(Arguments:&[String]) {
 
 			println!("contexts	{Contexts}");
 
-			let mut Ranked:Vec<(String, usize)> = By_Service
+			let mut Ranked: Vec<(String, usize)> = By_Service
 				.iter()
 				.map(|(Key, Mix)| (Key.clone(), Mix.values().sum::<usize>()))
 				.collect();

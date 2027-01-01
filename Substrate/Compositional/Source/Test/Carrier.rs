@@ -2,21 +2,19 @@
 
 #[test]
 fn Fn() {
+	let Node =
+		crate::Graph::Vocabulary::Node::From_Kind::Fn("material", "surface")
+			.expect("material node");
 
-	let Node = crate::Graph::Vocabulary::Node::From_Kind::Fn("material", "surface")
-		.expect("material node");
-
-	let Provider = crate::Graph::Vocabulary::Node::From_Kind::Fn("provider", "clock")
-		.expect("provider node");
+	let Provider =
+		crate::Graph::Vocabulary::Node::From_Kind::Fn("provider", "clock")
+			.expect("provider node");
 
 	let Graph = crate::Graph::Structure::Connective::Fold::Fn(
 		vec![Node.clone(), Provider.clone()],
-
 		vec![crate::Graph::Structure::Connection::New::Fn(
 			Node,
-
 			crate::Graph::Vocabulary::Edge::VocabularyEdge::Uses,
-
 			Provider,
 		)],
 	)
@@ -34,7 +32,6 @@ fn Fn() {
 		crate::Carrier::Edge_Relation(
 			crate::Graph::Vocabulary::Edge::VocabularyEdge::Uses
 		),
-
 		::Carrier::RelationKind::Enum::References
 	);
 }

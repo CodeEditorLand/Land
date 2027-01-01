@@ -22,58 +22,49 @@
 
 /// Scatters entries through a structurally verified dense descriptor.
 pub fn Verified<R, V>(
-	Entries:&[Entry<R::SourceKey, V>],
+	Entries: &[Entry<R::SourceKey, V>],
 
-	Plan:&VerifiedToken<R>,
+	Plan: &VerifiedToken<R>,
 
-	Layout:&Layout,
+	Layout: &Layout,
 
-	Pool:super::Pool<'_>,
+	Pool: super::Pool<'_>,
 ) -> Result<Vec<Option<V>>, RemapError<R::SourceKey, R::DestinationKey>>
 where
 	R: RemapDescriptor + StructuralInjectivity + Sync,
-
 	R::DestinationKey: DenseKey,
-
 	V: Clone + Send + Sync, {
-
 	Scatter(Entries, Plan.Plan(), Layout, Pool)
 }
 
 /// Scatters entries through a runtime-scanned dense descriptor.
 pub fn Scanned<'a, R, V>(
-	Scan:&ScannedToken<'a, R, V>,
+	Scan: &ScannedToken<'a, R, V>,
 
-	Layout:&Layout,
+	Layout: &Layout,
 
-	Pool:super::Pool<'_>,
+	Pool: super::Pool<'_>,
 ) -> Result<Vec<Option<V>>, RemapError<R::SourceKey, R::DestinationKey>>
 where
 	R: RemapDescriptor + Sync,
-
 	R::DestinationKey: DenseKey,
-
 	V: Clone + Send + Sync, {
-
 	Scatter(Scan.Entries(), Scan.Plan(), Layout, Pool)
 }
 
 fn Scatter<'a, R, V>(
-	Entries:&'a [Entry<R::SourceKey, V>],
+	Entries: &'a [Entry<R::SourceKey, V>],
 
-	Plan:&R,
+	Plan: &R,
 
-	Layout:&Layout,
+	Layout: &Layout,
 
-	Pool:super::Pool<'_>,
+	Pool: super::Pool<'_>,
 ) -> Result<Vec<Option<V>>, RemapError<R::SourceKey, R::DestinationKey>>
 where
 	R: RemapDescriptor + Sync,
-
 	R::DestinationKey: DenseKey,
-
 	V: Clone + Send + Sync, {
-
 	#[cfg(not(target_family = "wasm"))]
 	{
 		if Pool.is_none() {
@@ -94,22 +85,19 @@ where
 }
 
 fn Scatter_Sequential<R, V>(
-	Entries:&[Entry<R::SourceKey, V>],
+	Entries: &[Entry<R::SourceKey, V>],
 
-	Plan:&R,
+	Plan: &R,
 
-	Layout:&Layout,
+	Layout: &Layout,
 ) -> Result<Vec<Option<V>>, RemapError<R::SourceKey, R::DestinationKey>>
 where
 	R: RemapDescriptor,
-
 	R::DestinationKey: DenseKey,
-
 	V: Clone, {
-
 	let Length = Layout.Length();
 
-	let mut Slots:Vec<usize> = Vec::with_capacity(Entries.len());
+	let mut Slots: Vec<usize> = Vec::with_capacity(Entries.len());
 
 	for Entry in Entries {
 		let Destination =
@@ -131,7 +119,7 @@ where
 		Slots.push(Slot);
 	}
 
-	let mut Winners:Vec<usize> = Vec::new();
+	let mut Winners: Vec<usize> = Vec::new();
 
 	Winners.try_reserve_exact(Length).map_err(|_| {
 		RemapError::InvalidPlan("dense destination allocation failed")
@@ -147,7 +135,7 @@ where
 		Winners[*Slot] = Index;
 	}
 
-	let mut Out:Vec<Option<V>> = Vec::new();
+	let mut Out: Vec<Option<V>> = Vec::new();
 
 	Out.try_reserve_exact(Length).map_err(|_| {
 		RemapError::InvalidPlan("dense destination allocation failed")
@@ -166,24 +154,20 @@ where
 
 #[cfg(not(target_family = "wasm"))]
 fn Scatter_Parallel<R, V>(
-	Entries:&[Entry<R::SourceKey, V>],
+	Entries: &[Entry<R::SourceKey, V>],
 
-	Plan:&R,
+	Plan: &R,
 
-	Layout:&Layout,
+	Layout: &Layout,
 ) -> Result<Vec<Option<V>>, RemapError<R::SourceKey, R::DestinationKey>>
 where
 	R: RemapDescriptor + Sync,
-
 	R::DestinationKey: DenseKey,
-
 	V: Clone + Send + Sync, {
-
 	let Length = Layout.Length();
 
-	let Results:Vec<
+	let Results: Vec<
 		Result<usize, RemapError<R::SourceKey, R::DestinationKey>>,
-
 	> = Entries
 		.par_iter()
 		.map(|Entry| {
@@ -205,13 +189,13 @@ where
 		})
 		.collect();
 
-	let mut Slots:Vec<usize> = Vec::with_capacity(Results.len());
+	let mut Slots: Vec<usize> = Vec::with_capacity(Results.len());
 
 	for Item in Results {
 		Slots.push(Item?);
 	}
 
-	let mut Winners:Vec<AtomicUsize> = Vec::new();
+	let mut Winners: Vec<AtomicUsize> = Vec::new();
 
 	Winners.try_reserve_exact(Length).map_err(|_| {
 		RemapError::InvalidPlan("dense destination allocation failed")
@@ -227,15 +211,11 @@ where
 		if Winners[*Slot]
 			.compare_exchange(
 				usize::MAX,
-
 				Index,
-
 				Ordering::Relaxed,
-
 				Ordering::Relaxed,
 			)
 			.is_err()
-
 		{
 			Collision.store(true, Ordering::Relaxed);
 		}
@@ -245,7 +225,7 @@ where
 		return Err(RemapError::InvalidPlan("dense scatter collision"));
 	}
 
-	let mut Out:Vec<Option<V>> = Vec::new();
+	let mut Out: Vec<Option<V>> = Vec::new();
 
 	Out.try_reserve_exact(Length).map_err(|_| {
 		RemapError::InvalidPlan("dense destination allocation failed")

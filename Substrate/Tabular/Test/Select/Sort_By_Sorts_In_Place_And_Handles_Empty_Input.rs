@@ -2,14 +2,13 @@
 
 #[test]
 fn Fn() {
-
 	let mut Rows = vec![Row("b", "x"), Row("c", "x"), Row("a", "x")];
 
 	Sort_By(&mut Rows, |Each| Each.0.clone());
 
 	assert_eq!(Rows, vec![Row("a", "x"), Row("b", "x"), Row("c", "x")]);
 
-	let mut Empty:Vec<(String, String)> = Vec::new();
+	let mut Empty: Vec<(String, String)> = Vec::new();
 
 	Sort_By(&mut Empty, |Each| Each.0.clone());
 

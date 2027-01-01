@@ -1,6 +1,8 @@
 //! # Spatial::Test::Query::Support::Link
 
-pub fn Fn(Target:&str) -> Link_Item { Link_Item { Target:Target.to_string() } }
+pub fn Fn(Target: &str) -> Link_Item {
+	Link_Item { Target: Target.to_string() }
+}
 
 use Spatial::{
 	Cell::{

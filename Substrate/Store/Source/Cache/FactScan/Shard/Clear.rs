@@ -6,10 +6,10 @@
 //!   database and no legacy database exists, returns `Ok(0)` and creates
 //!   nothing; when the legacy database exists it is adopted through
 //!   `Migrate::Fn` first. Each existing shard is opened strictly on its own; a
-//!   corrupt, locked or unopenable shard is isolated (`Shard::Metrics::Isolated`)
-//!   while the other shards still clear, and its error is reported at the end.
-//!   Only shards that removed records are scheduled through
-//!   `Shard::Compact::Fn`; returns the total removed.
+//!   corrupt, locked or unopenable shard is isolated
+//!   (`Shard::Metrics::Isolated`) while the other shards still clear, and its
+//!   error is reported at the end. Only shards that removed records are
+//!   scheduled through `Shard::Compact::Fn`; returns the total removed.
 //!
 //! ## Limits
 //!
@@ -19,11 +19,10 @@
 /// Clear every shard database, isolating corrupt/unopenable shards and
 /// compacting the shards with removals.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
+	Configuration: &Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
-	Clock:&dyn Hosted::Time::Clock,
+	Clock: &dyn Hosted::Time::Clock,
 ) -> Result<usize, String> {
-
 	let _Now = Clock.Wall_Millis();
 
 	let _ = super::Migrate::Fn(Configuration)?;
@@ -32,13 +31,16 @@ pub fn Fn(
 		return Ok(0);
 	}
 
-	let mut Sessions:BBTreeMap<super::FactScanShard, super::super::Session::FactScanSession> =
-		BBTreeMap::new();
+	let mut Sessions: BBTreeMap<
+		super::FactScanShard,
+		super::super::Session::FactScanSession,
+	> = BBTreeMap::new();
 
-	let mut Errors:Vec<String> = Vec::new();
+	let mut Errors: Vec<String> = Vec::new();
 
 	for Shard in super::All::Fn() {
-		let Shard_Configuration = super::Configuration::Fn(Configuration, Shard);
+		let Shard_Configuration =
+			super::Configuration::Fn(Configuration, Shard);
 
 		let Path = super::super::Path::Fn(&Shard_Configuration);
 
@@ -61,7 +63,7 @@ pub fn Fn(
 
 	let mut Removed = 0usize;
 
-	let mut Mutated:BBTreeSet<super::FactScanShard> = BBTreeSet::new();
+	let mut Mutated: BBTreeSet<super::FactScanShard> = BBTreeSet::new();
 
 	for (Shard, Session) in Sessions.iter() {
 		match Session.Clear() {
@@ -89,13 +91,8 @@ pub fn Fn(
 		}
 	}
 
-	if Errors.is_empty() {
-		Ok(Removed)
-	} else {
-		Err(Errors.join("; "))
-	}
+	if Errors.is_empty() { Ok(Removed) } else { Err(Errors.join("; ")) }
 }
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use Hosted::Time::Clock;

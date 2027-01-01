@@ -2,11 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Path>) -> Result<BBTreeSet<String>, Error::DictionaryErrorEnum>`: reads and parses
-//!   `Dictionary.json`, then extracts its `surfaces` entries through
-//!   `Surfaces::Fn`.
-//! - Refuses an unreadable or unparsable file as `Error::DictionaryErrorEnum::Read` /
-//!   `Error::DictionaryErrorEnum::Parse` (mechanism: `Result`).
+//! - `Fn(<Path>) -> Result<BBTreeSet<String>, Error::DictionaryErrorEnum>`:
+//!   reads and parses `Dictionary.json`, then extracts its `surfaces` entries
+//!   through `Surfaces::Fn`.
+//! - Refuses an unreadable or unparsable file as
+//!   `Error::DictionaryErrorEnum::Read` / `Error::DictionaryErrorEnum::Parse`
+//!   (mechanism: `Result`).
 //!
 //! ## Limits
 //!
@@ -14,8 +15,9 @@
 //! - The shape error variant is never produced here.
 
 /// Reads `Dictionary.json` and extracts its `surfaces` entries leniently.
-pub fn Fn(Path:&Path) -> Result<BBTreeSet<String>, super::Error::DictionaryErrorEnum> {
-
+pub fn Fn(
+	Path: &Path,
+) -> Result<BBTreeSet<String>, super::Error::DictionaryErrorEnum> {
 	let Value = super::Value::Fn(Path)?;
 
 	Ok(super::Surfaces::Fn(&Value))

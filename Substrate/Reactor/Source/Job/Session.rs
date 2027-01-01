@@ -33,7 +33,6 @@
 use std::sync::Arc;
 
 use bbtree::unsync::BBTreeMap;
-
 use tokio::{sync::oneshot, task::JoinHandle};
 
 use super::{
@@ -49,7 +48,6 @@ use super::{
 	RecordKind_Impl::RecordKind,
 	Snapshot_Impl::Snapshot,
 };
-
 use crate::{
 	Actor::{Outbox, Reactor as ReactorTrait},
 	Completion,
@@ -63,103 +61,98 @@ use crate::{
 
 /// The single owner of job broker state.
 pub(super) struct Session<K, T, E> {
-
 	/// Normalized bounds and deadline.
-	options:Options,
+	options: Options,
 
 	/// Operation runtime while the session is alive.
-	operations:Option<Operations<T, E>>,
+	operations: Option<Operations<T, E>>,
 
 	/// Forwarding proactor task aborted on shutdown.
-	forward_task:Option<JoinHandle<()>>,
+	forward_task: Option<JoinHandle<()>>,
 
 	/// Slot shared with the forwarding sink, holding the session's own handle.
-	actor_slot:ActorSlot<K, T, E>,
+	actor_slot: ActorSlot<K, T, E>,
 
 	/// Latest published snapshot.
-	view:Latest<Arc<Snapshot<K, E>>>,
+	view: Latest<Arc<Snapshot<K, E>>>,
 
 	/// Live flights by logical key.
-	in_flight:BBTreeMap<K, Flight<T, E>>,
+	in_flight: BBTreeMap<K, Flight<T, E>>,
 
 	/// Current session generation.
-	generation:u64,
+	generation: u64,
 
 	/// Bounded outcome ledger.
-	ledger:Ring<Record<K, E>>,
+	ledger: Ring<Record<K, E>>,
 
 	/// Cumulative lifecycle counters.
-	counters:Counters,
+	counters: Counters,
 
 	/// Whether shutdown was processed.
-	closed:bool,
+	closed: bool,
 }
 
 impl<K, T, E> Session<K, T, E>
 where
 	K: Clone + Ord + Send + Sync + 'static,
-
 	T: Clone + Send + 'static,
-
 	E: Clone + Send + Sync + 'static,
-
 {
-
 	/// Build a session over an already-spawned operation runtime.
 	pub(super) fn new(
-		options:Options,
+		options: Options,
 
-		operations:Operations<T, E>,
+		operations: Operations<T, E>,
 
-		forward_task:JoinHandle<()>,
+		forward_task: JoinHandle<()>,
 
-		actor_slot:ActorSlot<K, T, E>,
+		actor_slot: ActorSlot<K, T, E>,
 
-		view:Latest<Arc<Snapshot<K, E>>>,
+		view: Latest<Arc<Snapshot<K, E>>>,
 	) -> Self {
 		let ledger = Ring::new(options.ledger);
 
 		Self {
 			options,
 
-			operations:Some(operations),
+			operations: Some(operations),
 
-			forward_task:Some(forward_task),
+			forward_task: Some(forward_task),
 
 			actor_slot,
 
 			view,
 
-			in_flight:BBTreeMap::new(),
+			in_flight: BBTreeMap::new(),
 
-			generation:0,
+			generation: 0,
 
 			ledger,
 
-			counters:Counters::default(),
+			counters: Counters::default(),
 
-			closed:false,
+			closed: false,
 		}
 	}
 
 	/// Publish a fresh immutable snapshot after every state transition.
 	fn publish(&self) {
 		let snapshot = Snapshot {
-			generation:self.generation,
+			generation: self.generation,
 
-			in_flight:self.in_flight.len(),
+			in_flight: self.in_flight.len(),
 
-			closed:self.closed,
+			closed: self.closed,
 
-			max_in_flight:self.options.max_in_flight,
+			max_in_flight: self.options.max_in_flight,
 
-			counters:self.counters,
+			counters: self.counters,
 
-			ledger:self.ledger.iter().cloned().collect(),
+			ledger: self.ledger.iter().cloned().collect(),
 
-			ledger_dropped:self.ledger.dropped(),
+			ledger_dropped: self.ledger.dropped(),
 
-			runtime:self
+			runtime: self
 				.operations
 				.as_ref()
 				.map(|operations| operations.metrics()),
@@ -169,7 +162,7 @@ where
 	}
 
 	/// Append one row to the bounded outcome ledger.
-	fn record(&mut self, record:Record<K, E>) {
+	fn record(&mut self, record: Record<K, E>) {
 		let _ = self.ledger.push(record);
 	}
 
@@ -177,19 +170,19 @@ where
 	fn stale_completion(
 		&mut self,
 
-		op:RequestKey,
+		op: RequestKey,
 
-		out:&mut Outbox<Event<K, E>>,
+		out: &mut Outbox<Event<K, E>>,
 	) {
 		self.counters.stale += Carrier::ContainerCount::One();
 
 		self.record(Record {
-			key:None,
-			op:Some(op),
-			generation:self.generation,
-			kind:RecordKind::Stale,
-			cause:RecordCause::Stale,
-			error:None,
+			key: None,
+			op: Some(op),
+			generation: self.generation,
+			kind: RecordKind::Stale,
+			cause: RecordCause::Stale,
+			error: None,
 		});
 
 		out.push(Event::Stale { op });
@@ -201,13 +194,13 @@ where
 	fn reject(
 		&mut self,
 
-		key:K,
+		key: K,
 
-		reason:RejectReason,
+		reason: RejectReason,
 
-		reply:oneshot::Sender<Result<T, JobError<E>>>,
+		reply: oneshot::Sender<Result<T, JobError<E>>>,
 
-		out:&mut Outbox<Event<K, E>>,
+		out: &mut Outbox<Event<K, E>>,
 	) {
 		self.counters.rejected += Carrier::ContainerCount::One();
 
@@ -219,12 +212,12 @@ where
 			};
 
 			self.record(Record {
-				key:Some(key.clone()),
-				op:None,
-				generation:self.generation,
-				kind:RecordKind::Rejected,
+				key: Some(key.clone()),
+				op: None,
+				generation: self.generation,
+				kind: RecordKind::Rejected,
 				cause,
-				error:None,
+				error: None,
 			});
 		}
 
@@ -247,13 +240,13 @@ where
 	fn settle(
 		&mut self,
 
-		key:K,
+		key: K,
 
-		flight:Flight<T, E>,
+		flight: Flight<T, E>,
 
-		outcome:OperationOutcome<T, E>,
+		outcome: OperationOutcome<T, E>,
 
-		out:&mut Outbox<Event<K, E>>,
+		out: &mut Outbox<Event<K, E>>,
 	) {
 		let (kind, cause, error, reply) = match outcome {
 			OperationOutcome::Completed(value) => {
@@ -263,11 +256,8 @@ where
 			OperationOutcome::Failed(failure) => {
 				(
 					RecordKind::Failed,
-
 					RecordCause::Failed,
-
 					Some(failure.clone()),
-
 					Err(JobError::Failed(failure)),
 				)
 			},
@@ -275,11 +265,8 @@ where
 			OperationOutcome::Degraded(failure) => {
 				(
 					RecordKind::Failed,
-
 					RecordCause::Failed,
-
 					Some(failure.clone()),
-
 					Err(JobError::Degraded(failure)),
 				)
 			},
@@ -287,11 +274,8 @@ where
 			OperationOutcome::Cancelled => {
 				(
 					RecordKind::Cancelled,
-
 					RecordCause::Cancelled,
-
 					None,
-
 					Err(JobError::Cancelled),
 				)
 			},
@@ -299,38 +283,43 @@ where
 			OperationOutcome::TimedOut => {
 				(
 					RecordKind::TimedOut,
-
 					RecordCause::TimedOut,
-
 					None,
-
 					Err(JobError::TimedOut),
 				)
 			},
 		};
 
 		match kind {
-			RecordKind::Completed => self.counters.completed += Carrier::ContainerCount::One(),
+			RecordKind::Completed => {
+				self.counters.completed += Carrier::ContainerCount::One()
+			},
 
-			RecordKind::Failed => self.counters.failed += Carrier::ContainerCount::One(),
+			RecordKind::Failed => {
+				self.counters.failed += Carrier::ContainerCount::One()
+			},
 
-			RecordKind::Cancelled => self.counters.cancelled += Carrier::ContainerCount::One(),
+			RecordKind::Cancelled => {
+				self.counters.cancelled += Carrier::ContainerCount::One()
+			},
 
-			RecordKind::TimedOut => self.counters.timed_out += Carrier::ContainerCount::One(),
+			RecordKind::TimedOut => {
+				self.counters.timed_out += Carrier::ContainerCount::One()
+			},
 
 			_ => {},
 		}
 
 		self.record(Record {
-			key:Some(key.clone()),
-			op:Some(flight.op),
-			generation:flight.generation,
+			key: Some(key.clone()),
+			op: Some(flight.op),
+			generation: flight.generation,
 			kind,
 			cause,
-			error:error.clone(),
+			error: error.clone(),
 		});
 
-		out.push(Event::Settled { key, op:flight.op, kind, cause, error });
+		out.push(Event::Settled { key, op: flight.op, kind, cause, error });
 
 		for waiter in flight.waiters {
 			let _ = waiter.send(reply.clone());
@@ -343,13 +332,13 @@ where
 	fn submit(
 		&mut self,
 
-		key:K,
+		key: K,
 
-		job:JobFactory<T, E>,
+		job: JobFactory<T, E>,
 
-		reply:oneshot::Sender<Result<T, JobError<E>>>,
+		reply: oneshot::Sender<Result<T, JobError<E>>>,
 
-		out:&mut Outbox<Event<K, E>>,
+		out: &mut Outbox<Event<K, E>>,
 	) {
 		if self.closed {
 			self.reject(key, RejectReason::Closed, reply, out);
@@ -394,7 +383,7 @@ where
 
 		// The guard cancels the token when the admitted future is dropped by
 		// cancellation, timeout, supersession or runtime teardown.
-		let future:JobFuture<T, E> = Box::pin(async move {
+		let future: JobFuture<T, E> = Box::pin(async move {
 			let _guard = CancelGuard::new(guard_token);
 
 			job(token).await
@@ -411,12 +400,11 @@ where
 
 				self.in_flight.insert(
 					key.clone(),
-
 					Flight {
 						op,
-						generation:self.generation,
-						token:flight_token,
-						waiters:vec![reply],
+						generation: self.generation,
+						token: flight_token,
+						waiters: vec![reply],
 					},
 				);
 
@@ -425,7 +413,7 @@ where
 				out.push(Event::Started {
 					key,
 					op,
-					generation:self.generation,
+					generation: self.generation,
 				});
 
 				self.publish();
@@ -443,8 +431,8 @@ where
 
 	/// Supersede every live flight with `error`, recording `Invalidated` rows,
 	/// signalling tokens, replying to waiters and spawning operation cancels.
-	fn supersede(&mut self, error:JobError<E>, cause:RecordCause) -> usize {
-		let flights:Vec<(K, Flight<T, E>)> =
+	fn supersede(&mut self, error: JobError<E>, cause: RecordCause) -> usize {
+		let flights: Vec<(K, Flight<T, E>)> =
 			std::mem::take(&mut self.in_flight).into_iter().collect();
 
 		let count = flights.len();
@@ -455,12 +443,12 @@ where
 			self.counters.invalidated += Carrier::ContainerCount::One();
 
 			self.record(Record {
-				key:Some(key),
-				op:Some(flight.op),
-				generation:flight.generation,
-				kind:RecordKind::Invalidated,
+				key: Some(key),
+				op: Some(flight.op),
+				generation: flight.generation,
+				kind: RecordKind::Invalidated,
 				cause,
-				error:None,
+				error: None,
 			});
 
 			flight.token.cancel_with(match cause {
@@ -480,7 +468,6 @@ where
 			if let Some(operations) = operations.clone() {
 				let _ = Hosted::Execution::Spawn::Owned(
 					Hosted::Execution::Lane::ExecutionLane::Background,
-
 					async move {
 						let _ = operations.cancel(flight.op).await;
 					},
@@ -492,7 +479,7 @@ where
 	}
 
 	/// Spawn one `Operations::cancel(op)` and reply with whether it was live.
-	fn spawn_cancel(&self, op:RequestKey, reply:oneshot::Sender<bool>) {
+	fn spawn_cancel(&self, op: RequestKey, reply: oneshot::Sender<bool>) {
 		let Some(operations) = self.operations.clone() else {
 			let _ = reply.send(false);
 
@@ -502,7 +489,6 @@ where
 		if Hosted::Execution::Runtime::Available() {
 			let _ = Hosted::Execution::Spawn::Owned(
 				Hosted::Execution::Lane::ExecutionLane::Background,
-
 				async move {
 					let won = operations.cancel(op).await;
 
@@ -515,7 +501,7 @@ where
 	}
 
 	/// Spawn `Operations::cancel_all()` and reply with the cancelled count.
-	fn spawn_cancel_all(&self, reply:oneshot::Sender<usize>) {
+	fn spawn_cancel_all(&self, reply: oneshot::Sender<usize>) {
 		let Some(operations) = self.operations.clone() else {
 			let _ = reply.send(0);
 
@@ -525,7 +511,6 @@ where
 		if Hosted::Execution::Runtime::Available() {
 			let _ = Hosted::Execution::Spawn::Owned(
 				Hosted::Execution::Lane::ExecutionLane::Background,
-
 				async move {
 					let count = operations.cancel_all().await;
 
@@ -541,13 +526,9 @@ where
 impl<K, T, E> ReactorTrait for Session<K, T, E>
 where
 	K: Clone + Ord + Send + Sync + 'static,
-
 	T: Clone + Send + 'static,
-
 	E: Clone + Send + Sync + 'static,
-
 {
-
 	type Command = Command<K, T, E>;
 
 	type Event = Event<K, E>;
@@ -555,9 +536,9 @@ where
 	fn handle(
 		&mut self,
 
-		message:Command<K, T, E>,
+		message: Command<K, T, E>,
 
-		out:&mut Outbox<Event<K, E>>,
+		out: &mut Outbox<Event<K, E>>,
 	) {
 		match message {
 			Command::Submit { key, reply, job } => {
@@ -569,7 +550,6 @@ where
 					self.in_flight.iter().find_map(|(key, flight)| {
 						(flight.op == op).then(|| key.clone())
 					})
-
 				else {
 					self.stale_completion(op, out);
 
@@ -630,7 +610,7 @@ where
 					.supersede(JobError::Superseded, RecordCause::Superseded);
 
 				out.push(Event::Invalidated {
-					generation:self.generation,
+					generation: self.generation,
 					superseded,
 				});
 

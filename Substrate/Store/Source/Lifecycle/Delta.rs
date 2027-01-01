@@ -17,18 +17,17 @@
 /// One text change in a delta: the range replaced and the new text.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Change {
+	pub StartLine: u32,
 
-	pub StartLine:u32,
+	pub StartColumn: u32,
 
-	pub StartColumn:u32,
+	pub EndLine: u32,
 
-	pub EndLine:u32,
+	pub EndColumn: u32,
 
-	pub EndColumn:u32,
+	pub RangeLength: u32,
 
-	pub RangeLength:u32,
-
-	pub Text:String,
+	pub Text: String,
 }
 
 Family! {

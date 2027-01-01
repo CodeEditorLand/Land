@@ -6,14 +6,13 @@
 //!   creating parents as needed, and returns the path.
 
 impl SharedFixture {
-
 	/// Write `<Text>` to `<Root>/<Relative>`, creating parents as needed, and
 	/// return the path.
 	///
 	/// # Panics
 	///
 	/// Panics when the parent directory or file cannot be created or written.
-	pub fn File(&self, Relative:&str, Text:&str) -> PathBuf {
+	pub fn File(&self, Relative: &str, Text: &str) -> PathBuf {
 		let At = self.Root.join(Relative);
 
 		if let Some(Parent) = At.parent() {

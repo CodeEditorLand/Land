@@ -10,7 +10,6 @@
 //! - Consumes the optional.
 
 impl<T> KernelOptional<T> {
-
 	/// Consume the optional and return its value.
 	pub fn Take(self) -> Option<T> {
 		match self {

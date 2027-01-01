@@ -2,7 +2,6 @@
 
 #[test]
 fn Options_And_Failure_Rows_Are_Canonical() {
-
 	let Options = Eliminate::Contract::Options::New::Of(10);
 
 	assert!(Options.Validate().is_ok());

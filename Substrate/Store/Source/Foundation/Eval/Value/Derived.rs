@@ -11,8 +11,7 @@
 //! - Reads the derived value only; the reducer is not run here.
 
 /// Evaluate a derived key to its value text.
-pub fn Fn(Store:&Path, Family:&str, ID:&str) -> Result<String, String> {
-
+pub fn Fn(Store: &Path, Family: &str, ID: &str) -> Result<String, String> {
 	let Value = crate::Lifecycle::Derived::Eval::Fn(Store, Family, ID)?;
 
 	let mut Inputs = Hosted::Text::Builder::TextBuilderRow::New();

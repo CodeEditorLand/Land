@@ -6,16 +6,15 @@
 ///
 /// Returns `Refusal` when a span is out of range, split, overlapping,
 /// ambiguous, drifted from `Expected`, or the realised length overflows.
-pub fn Fn(Source:&str, Edits:&[Edit]) -> Result<String, Refusal> {
-
-	let mut Sorted:Vec<&Edit> = Edits.iter().collect();
+pub fn Fn(Source: &str, Edits: &[Edit]) -> Result<String, Refusal> {
+	let mut Sorted: Vec<&Edit> = Edits.iter().collect();
 
 	Sorted.sort_by_key(|Each| (Each.Start, Each.End));
 
 	// The output length is the source length plus each edit's delta. Compute it
 	// before allocating: an expanding transformation must not reallocate, and a
 	// sum that overflows must be refused rather than wrapped.
-	let mut Length:usize = Source.len();
+	let mut Length: usize = Source.len();
 
 	for Each in &Sorted {
 		match Each.End > Source.len() {
@@ -37,7 +36,6 @@ pub fn Fn(Source:&str, Edits:&[Edit]) -> Result<String, Refusal> {
 		Length = match Length
 			.checked_sub(Original)
 			.and_then(|Remaining| Remaining.checked_add(Each.Replacement.len()))
-
 		{
 			Some(Each) => Each,
 
@@ -49,7 +47,7 @@ pub fn Fn(Source:&str, Edits:&[Edit]) -> Result<String, Refusal> {
 
 	let mut Cursor = 0;
 
-	let mut Previous:Option<&Edit> = None;
+	let mut Previous: Option<&Edit> = None;
 
 	let mut Result = String::with_capacity(Length);
 
@@ -63,9 +61,7 @@ pub fn Fn(Source:&str, Edits:&[Edit]) -> Result<String, Refusal> {
 		}
 
 		match Source.is_char_boundary(Each.Start)
-
 			&& Source.is_char_boundary(Each.End)
-
 		{
 			true => {},
 
@@ -85,9 +81,7 @@ pub fn Fn(Source:&str, Edits:&[Edit]) -> Result<String, Refusal> {
 		match Previous {
 			Some(Before) => {
 				match (Before.End == Each.Start)
-
 					&& (Before.Start == Before.End || Each.Start == Each.End)
-
 				{
 					true => {
 						return Err(Refusal::AmbiguousInsertion);

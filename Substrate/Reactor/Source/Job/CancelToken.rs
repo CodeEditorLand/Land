@@ -31,15 +31,13 @@ use Hosted::Time::{Cancel_Reason, Scope};
 /// A cloneable cooperative cancellation view passed to every admitted job.
 #[derive(Clone, Debug)]
 pub struct CancelToken {
-
 	/// Single cancellation/disposal scope owner.
-	Scope:Scope,
+	Scope: Scope,
 }
 
 impl CancelToken {
-
 	/// Create a fresh uncancelled token.
-	pub fn new() -> Self { Self { Scope:Scope::New() } }
+	pub fn new() -> Self { Self { Scope: Scope::New() } }
 
 	/// Whether cancellation has been signalled.
 	pub fn is_cancelled(&self) -> bool { self.Scope.Is_Cancelled() }
@@ -48,7 +46,7 @@ impl CancelToken {
 	pub fn cancel(&self) { let _ = self.Scope.Cancel(); }
 
 	/// Signal cancellation with a typed reason; first reason wins.
-	pub fn cancel_with(&self, Reason:Cancel_Reason) {
+	pub fn cancel_with(&self, Reason: Cancel_Reason) {
 		let _ = self.Scope.Cancel_With(Reason);
 	}
 
@@ -63,25 +61,21 @@ impl CancelToken {
 }
 
 impl Default for CancelToken {
-
 	fn default() -> Self { Self::new() }
 }
 
 /// Cancels a token when the admitted job future is dropped.
 pub(super) struct CancelGuard {
-
 	/// Token cancelled on drop.
-	token:CancelToken,
+	token: CancelToken,
 }
 
 impl CancelGuard {
-
 	/// Arm a guard for `token`.
-	pub(super) fn new(token:CancelToken) -> Self { Self { token } }
+	pub(super) fn new(token: CancelToken) -> Self { Self { token } }
 }
 
 impl Drop for CancelGuard {
-
 	fn drop(&mut self) { self.token.cancel(); }
 }
 
@@ -114,4 +108,3 @@ mod Test {
 		assert_eq!(Token.reason(), Some(Cancel_Reason::Superseded));
 	}
 }
-

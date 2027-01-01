@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(Emit::String::Fn("a\"b\n\u{2028}"), "\"a\\\"b\\n\\u2028\"");
 
 	assert_eq!(Emit::String::Quote::Fn("a'b", true), "'a\\'b'");
@@ -23,7 +22,6 @@ fn Fn() {
 
 	assert_eq!(
 		Emit::HTML_Text::Fn("<a & \"b\">"),
-
 		"&lt;a &amp; &quot;b&quot;&gt;"
 	);
 
@@ -31,7 +29,6 @@ fn Fn() {
 
 	assert_eq!(
 		Emit::Template::Fn("a`b${c}\\d\ne\r\t\u{2028}\u{2029}$"),
-
 		"a\\`b\\${c}\\\\d\\ne\\r\\t\\u2028\\u2029\\$"
 	);
 
@@ -39,13 +36,11 @@ fn Fn() {
 
 	assert_eq!(
 		Emit::Regex::Fn("vscode-file://vscode-app/Static/Application/"),
-
 		"vscode-file:\\/\\/vscode-app\\/Static\\/Application\\/"
 	);
 
 	assert_eq!(
 		Emit::Regex::Fn("a.b*c?d+e(f)[g]{h}|i^j$k\\l"),
-
 		"a\\.b\\*c\\?d\\+e\\(f\\)\\[g\\]\\{h\\}\\|i\\^j\\$k\\\\l"
 	);
 

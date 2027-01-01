@@ -8,6 +8,6 @@
 /// not write), but `dev` is not a compatibility promise - a stable release will
 /// name its major, and older records are refused by name rather than
 /// reinterpreted.
-pub const Const:&str = "Land.Knowledge.Artefact/dev";
+pub const Const: &str = "Land.Knowledge.Artefact/dev";
 
 use super::*;

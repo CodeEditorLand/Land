@@ -12,9 +12,8 @@
 //! - Reads the `Consumer` and `Service` rows.
 
 /// Consumer rows name a real service and a known context.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	// Every consumer row names a service row key that exists and a known
 	// context; an empty table (no facts pass yet) is fine.
@@ -24,7 +23,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Rows.is_empty() {
 			let Services = S!(crate::Contract::Service::Read(Store) |> Default);
 
-			let Keys:bbtree::unsync::BBTreeSet<String> = Services
+			let Keys: bbtree::unsync::BBTreeSet<String> = Services
 				.iter()
 				.map(|Each| format!("{}@{}", Each.ID, Each.Module))
 				.collect();
@@ -33,18 +32,14 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				if !Keys.contains(&Row.Service) {
 					Out.push(One(
 						"Every_Consumer_Names_A_Service",
-
 						&format!("{}/{}", Row.Service, Row.Module),
-
 						"Error",
-
 						"consumer names a service row that does not exist",
 					));
 				}
 
 				if !matches!(
 					Row.Context.as_str(),
-
 					"node"
 						| "electron-main"
 						| "electron-utility"
@@ -54,11 +49,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				) {
 					Out.push(One(
 						"Every_Consumer_Names_A_Context",
-
 						&format!("{}/{}", Row.Service, Row.Module),
-
 						"Error",
-
 						"consumer has an unknown context",
 					));
 				}
@@ -71,4 +63,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::{Diagnostic::CheckDiagnostic as Diagnostic, One::Fn as One};
+use super::super::super::{
+	Diagnostic::CheckDiagnostic as Diagnostic,
+	One::Fn as One,
+};

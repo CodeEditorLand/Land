@@ -7,9 +7,8 @@
 /// Anything that calls, indexes, constructs a temporary, branches or opens a
 /// block is refused: inlining it can shorten a temporary's lifetime or
 /// reorder its effects.
-pub fn Fn(E:&Expr) -> bool {
-
-	let mut Detector = EffectDetector::MeasureEffectDetector { Pure:true };
+pub fn Fn(E: &Expr) -> bool {
+	let mut Detector = EffectDetector::MeasureEffectDetector { Pure: true };
 
 	Detector.visit_expr(E);
 

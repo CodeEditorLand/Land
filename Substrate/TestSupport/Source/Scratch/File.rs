@@ -13,8 +13,7 @@
 
 /// A fresh `<temp>/<Prefix>-<Name>-<pid>.<Extension>` path with any leftover
 /// file removed first.
-pub fn Fn(Prefix:&str, Name:&str, Extension:&str) -> PathBuf {
-
+pub fn Fn(Prefix: &str, Name: &str, Extension: &str) -> PathBuf {
 	let Leaf = match Extension.is_empty() {
 		true => format!("{Prefix}-{Name}-{}", std::process::id()),
 

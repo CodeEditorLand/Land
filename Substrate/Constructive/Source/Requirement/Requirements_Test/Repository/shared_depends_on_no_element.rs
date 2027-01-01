@@ -2,10 +2,9 @@
 
 #[test]
 fn Fn() {
-
 	let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
-	let mut Manifests:Vec<std::path::PathBuf> = Vec::new();
+	let mut Manifests: Vec<std::path::PathBuf> = Vec::new();
 
 	let Ok(Entries) = std::fs::read_dir(Root.join("Substrate")) else {
 		return;
@@ -19,7 +18,7 @@ fn Fn() {
 		}
 	}
 
-	let Bad:Vec<String> = Manifests
+	let Bad: Vec<String> = Manifests
 		.iter()
 		.filter_map(|Path| {
 			let Text = B!(std::fs::read_to_string(Path) |> Ok)?;
@@ -34,7 +33,6 @@ fn Fn() {
 
 	assert!(
 		Bad.is_empty(),
-
 		"Substrate crates depending on an Element: {Bad:?}"
 	);
 }

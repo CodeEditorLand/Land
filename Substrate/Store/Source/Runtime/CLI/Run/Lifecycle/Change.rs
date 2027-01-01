@@ -9,8 +9,7 @@
 //!
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
-pub fn Fn(Arguments:&[String]) {
-
+pub fn Fn(Arguments: &[String]) {
 	// Store change <store> <path> <before> <after> <predicate> <gate> <verdict>
 	// <at>
 	if Arguments.len() < 9 {
@@ -18,24 +17,23 @@ pub fn Fn(Arguments:&[String]) {
 	}
 
 	let One = crate::Knowledge::Change::Type {
-		After:Arguments[4].clone(),
+		After: Arguments[4].clone(),
 
-		At:Arguments[8].clone(),
+		At: Arguments[8].clone(),
 
-		Before:Arguments[3].clone(),
+		Before: Arguments[3].clone(),
 
-		Gate:Arguments[6].clone(),
+		Gate: Arguments[6].clone(),
 
-		Path:Arguments[2].clone(),
+		Path: Arguments[2].clone(),
 
-		Predicate:Arguments[5].clone(),
+		Predicate: Arguments[5].clone(),
 
-		Verdict:Arguments[7].clone(),
+		Verdict: Arguments[7].clone(),
 	};
 
 	match crate::Knowledge::Change::Write(
 		std::path::Path::new(&Arguments[1]),
-
 		&[One],
 	) {
 		Ok(Count) => println!("change\t{Count} record(s) written"),

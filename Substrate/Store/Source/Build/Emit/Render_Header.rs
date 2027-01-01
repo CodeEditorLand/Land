@@ -17,8 +17,7 @@
 //!   write decision.
 
 /// Render tokens as formatted Rust under an explicit documented header.
-pub fn Fn(Tokens:TokenStream, Banner:&str) -> Result<String, String> {
-
+pub fn Fn(Tokens: TokenStream, Banner: &str) -> Result<String, String> {
 	let Body = Hosted::Code::Try_Pretty::Fn(Tokens)?;
 
 	Ok(match Banner.is_empty() {

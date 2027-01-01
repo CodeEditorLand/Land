@@ -5,33 +5,32 @@
 //! - `Fn` provides the `Step` fixture.
 
 pub fn Fn(
-	From:i64,
+	From: i64,
 
-	To:i64,
+	To: i64,
 
-	Before:&str,
+	Before: &str,
 
-	After:&str,
+	After: &str,
 
-	DirtyTo:bool,
+	DirtyTo: bool,
 ) -> Delta::Type {
-
 	Delta::Type {
-		AfterDigest:String::from(After),
+		AfterDigest: String::from(After),
 
-		BeforeDigest:String::from(Before),
+		BeforeDigest: String::from(Before),
 
-		Changes:Vec::new(),
+		Changes: Vec::new(),
 
-		DirtyFrom:false,
+		DirtyFrom: false,
 
 		DirtyTo,
 
-		State:Start().Key(),
+		State: Start().Key(),
 
-		VersionFrom:From,
+		VersionFrom: From,
 
-		VersionTo:To,
+		VersionTo: To,
 	}
 }
 

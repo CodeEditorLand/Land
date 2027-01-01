@@ -22,7 +22,6 @@
 use std::{path::PathBuf, sync::Arc};
 
 use super::{Event, Ignore, Kind, Submit_Outcome, Tick_Outcome};
-
 use crate::{
 	Debounce::{
 		Arm,
@@ -38,28 +37,26 @@ use crate::{
 
 /// One debounced watch scope with the shared skip predicate applied.
 pub struct Session {
-
 	/// Bounded pending map keyed by path.
-	Pending:Coalescer<PathBuf, Kind>,
+	Pending: Coalescer<PathBuf, Kind>,
 
 	/// Events dropped by the skip predicate.
-	Filtered:u64,
+	Filtered: u64,
 }
 
 impl Session {
-
 	/// Builds an open, empty session.
-	pub fn New(Options:Options) -> Self {
+	pub fn New(Options: Options) -> Self {
 		Self::With_Clock(Options, Arc::new(System_Clock::New()))
 	}
 
 	/// Builds an open, empty session over an injected clock.
-	pub fn With_Clock(Options:Options, Clock:Arc<dyn Clock>) -> Self {
-		Self { Pending:Coalescer::With_Clock(Options, Clock), Filtered:0 }
+	pub fn With_Clock(Options: Options, Clock: Arc<dyn Clock>) -> Self {
+		Self { Pending: Coalescer::With_Clock(Options, Clock), Filtered: 0 }
 	}
 
 	/// Submits one event at the clock's uptime.
-	pub fn Submit(&mut self, Event:Event) -> Submit_Outcome {
+	pub fn Submit(&mut self, Event: Event) -> Submit_Outcome {
 		if Ignore::Default(&Event.Path) {
 			self.Filtered = self.Filtered.saturating_add(1);
 
@@ -82,11 +79,11 @@ impl Session {
 
 	/// Advances the generation and returns aged events, or `Pending`/`Stale`/
 	/// `Closed`.
-	pub fn Tick(&mut self, Generation:u64) -> Tick_Outcome {
+	pub fn Tick(&mut self, Generation: u64) -> Tick_Outcome {
 		match self.Pending.Tick(Generation) {
 			Coalescer_Tick::Ready { Entries } => {
 				Tick_Outcome::Ready {
-					Events:Entries
+					Events: Entries
 						.into_iter()
 						.map(|(Path, Kind)| Event { Path, Kind })
 						.collect(),

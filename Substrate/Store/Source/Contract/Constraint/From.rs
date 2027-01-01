@@ -4,8 +4,10 @@
 /// names the host, the feature flags decide whether a browser build still
 /// needs the desktop shell. A profile with no features has no host; `Electron`
 /// has no destination yet; any other workbench is refused by name.
-pub fn Fn(Workbench:&str, Features:&[(String, bool)]) -> Result<Type, String> {
-
+pub fn Fn(
+	Workbench: &str,
+	Features: &[(String, bool)],
+) -> Result<Type, String> {
 	if Features.is_empty() {
 		return Err(String::from(
 			"profile declares no features: a bundler profile has no host",
@@ -14,17 +16,15 @@ pub fn Fn(Workbench:&str, Features:&[(String, bool)]) -> Result<Type, String> {
 
 	let Desktop = || {
 		Type {
-			Forbidden:Vec::new(),
+			Forbidden: Vec::new(),
 
-			Host:String::from("Desktop"),
+			Host: String::from("Desktop"),
 
-			ID:String::from("Active"),
+			ID: String::from("Active"),
 
-			Required:vec![
+			Required: vec![
 				String::from("CommandRelay"),
-
 				String::from("Window"),
-
 				String::from("DocumentService"),
 			],
 		}
@@ -34,7 +34,7 @@ pub fn Fn(Workbench:&str, Features:&[(String, bool)]) -> Result<Type, String> {
 		"Mountain" => Ok(Desktop()),
 
 		"Browser" => {
-			let Feature = |Name:&str| {
+			let Feature = |Name: &str| {
 				Features
 					.iter()
 					.find(|Each| Each.0 == Name)
@@ -44,13 +44,13 @@ pub fn Fn(Workbench:&str, Features:&[(String, bool)]) -> Result<Type, String> {
 
 			if !Feature("tauri_ipc") && !Feature("mountain_providers") {
 				Ok(Type {
-					Forbidden:vec![String::from("Window")],
+					Forbidden: vec![String::from("Window")],
 
-					Host:String::from("Server"),
+					Host: String::from("Server"),
 
-					ID:String::from("Active"),
+					ID: String::from("Active"),
 
-					Required:vec![String::from("DocumentService")],
+					Required: vec![String::from("DocumentService")],
 				})
 			} else {
 				Ok(Desktop())

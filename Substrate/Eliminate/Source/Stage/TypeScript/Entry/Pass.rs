@@ -2,13 +2,12 @@
 
 /// Inline the first eligible binding in the source, or report none.
 pub(in crate::Stage::TypeScript) fn Fn(
-	Source:&str,
+	Source: &str,
 
-	FilePath:&str,
+	FilePath: &str,
 
-	Options:&Options::ContractOptionsRow,
+	Options: &Options::ContractOptionsRow,
 ) -> crate::Contract::Result::ContractResultType<Option<String>> {
-
 	let Language = super::LanguageOf::Fn(FilePath)?;
 
 	let Allocator = Allocator::default();
@@ -21,9 +20,9 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 		false => {
 			return Err(crate::Contract::Error::ContractErrorEnum::Script {
-				Path:FilePath.to_string(),
+				Path: FilePath.to_string(),
 
-				Source:Syntactic::TypeScript::Parse::Diagnostics::Fn(&Parsed)
+				Source: Syntactic::TypeScript::Parse::Diagnostics::Fn(&Parsed)
 					.join("; "),
 			});
 		},
@@ -39,7 +38,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 	let Nodes = Semantic.nodes();
 
-	let mut Scanner = Scan::AnalysisScan { Effects:vec![], Names:vec![] };
+	let mut Scanner = Scan::AnalysisScan { Effects: vec![], Names: vec![] };
 
 	Syntactic::TypeScript::Traverse::Fn(&Program, &mut Scanner);
 
@@ -85,11 +84,8 @@ pub(in crate::Stage::TypeScript) fn Fn(
 		let Reference = Scoping.get_reference(References[0]);
 
 		match Reference.is_read()
-
 			&& !Reference.is_write()
-
 			&& !Reference.is_type()
-
 		{
 			true => {},
 
@@ -118,7 +114,6 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 		match GrandNode.kind() {
 			AstKind::ExportNamedDeclaration(_)
-
 			| AstKind::ExportDefaultDeclaration(_) => {
 				continue;
 			},
@@ -142,7 +137,6 @@ pub(in crate::Stage::TypeScript) fn Fn(
 		match Hazards.Writes.iter().chain(Hazards.Bindings.iter()).any(
 			|(Name, Span)| {
 				Free.iter().any(|Each| Each == Name)
-
 					&& Span.start >= DeclSpan.end
 					&& Span.end <= RefSpan.start
 			},
@@ -152,7 +146,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 			false => {},
 		}
 
-		let mut Counter = Counter::AnalysisCounter { Nodes:0 };
+		let mut Counter = Counter::AnalysisCounter { Nodes: 0 };
 
 		Counter.visit_expression(Init);
 
@@ -169,7 +163,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 		match Leading {
 			Some(_) => {
-		match Options.Body.InlineComments {
+				match Options.Body.InlineComments {
 					true => {},
 
 					false => continue,
@@ -195,13 +189,9 @@ pub(in crate::Stage::TypeScript) fn Fn(
 					.unwrap_or("");
 
 				match Head.contains("//")
-
 					|| Head.contains("/*")
-
 					|| Tail.contains("//")
-
 					|| Tail.contains("/*")
-
 				{
 					true => continue,
 
@@ -234,7 +224,6 @@ pub(in crate::Stage::TypeScript) fn Fn(
 				let ContainerID = Nodes.parent_id(DeclParent.id());
 
 				let Some(Spans) = Statements::Fn(&Nodes.kind(ContainerID))
-
 				else {
 					continue;
 				};
@@ -243,21 +232,18 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 				let Some(DeclIndex) =
 					Spans.iter().position(|Each| *Each == DeclSpan)
-
 				else {
 					continue;
 				};
 
 				let Some(UseSpan) =
 					EnclosingStatement::Fn(Nodes, RefNodeID, ContainerID)
-
 				else {
 					continue;
 				};
 
 				let Some(UseIndex) =
 					Spans.iter().position(|Each| *Each == UseSpan)
-
 				else {
 					continue;
 				};
@@ -268,7 +254,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 					false => continue,
 				}
 
-				let Before = |Each:&Span| {
+				let Before = |Each: &Span| {
 					Each.start >= UseSpan.start && Each.end <= RefSpan.start
 				};
 
@@ -303,7 +289,6 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 				let TypeText = match Source
 					.get(TypeSpan.start as usize..TypeSpan.end as usize)
-
 				{
 					Some(Text) => Text,
 
@@ -322,7 +307,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 			},
 		};
 
-		let mut Edits:Vec<(usize, usize, String)> =
+		let mut Edits: Vec<(usize, usize, String)> =
 			vec![(RefSpan.start as usize, RefSpan.end as usize, Replacement)];
 
 		match VarDecl.declarations.len() == 1 {
@@ -344,7 +329,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 		}
 
 		if let Some((BlockStart, BlockEnd)) = Leading {
-		match Options.Body.InlineComments {
+			match Options.Body.InlineComments {
 				true => {
 					let CommentText = Source
 						.get(BlockStart..BlockEnd)
@@ -368,9 +353,9 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 		let Next = Apply::Fn(Source, Edits).map_err(|Cause| {
 			crate::Contract::Error::ContractErrorEnum::Script {
-				Path:FilePath.to_string(),
+				Path: FilePath.to_string(),
 
-				Source:Cause,
+				Source: Cause,
 			}
 		})?;
 

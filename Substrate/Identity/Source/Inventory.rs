@@ -2,14 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `IdentityInventory`: the package and repository, package-relative files and
-//!   directories, declared environment names with their class, repository
+//! - `IdentityInventory`: the package and repository, package-relative files
+//!   and directories, declared environment names with their class, repository
 //!   revision references (`HEAD`, `refs`, `packed-refs`; never the volatile
 //!   `.git/index`), the absolute lockfile and recorded absent paths.
-//! - `Read::Fn(&Path) -> Error::Result::ErrorResultType<Struct>`: read the package root,
-//!   skip git-ignored entries, probe the nearest lockfile above the package,
-//!   record the repository revision references `HEAD`, `refs` and `packed-refs`
-//!   and declare the fixed environment names.
+//! - `Read::Fn(&Path) -> Error::Result::ErrorResultType<Struct>`: read the
+//!   package root, skip git-ignored entries, probe the nearest lockfile above
+//!   the package, record the repository revision references `HEAD`, `refs` and
+//!   `packed-refs` and declare the fixed environment names.
 //! - `MUST` declare the lockfile once: in `Files` when found or in `Absent`
 //!   when absent (mechanism: `Lockfile` probe; `Cargo.lock` skipped in the root
 //!   loop).
@@ -41,7 +41,8 @@
 //!
 //! Implementation detail: `Variable` and `Lockfile` are used by `Fn` alone.
 //!
-//! Schema index: this file holds `Inventory::IdentityInventory` and declares its children.
+//! Schema index: this file holds `Inventory::IdentityInventory` and declares
+//! its children.
 
 pub mod Class;
 
@@ -63,7 +64,6 @@ pub mod Tests;
 /// Everything one capture reads.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct IdentityInventory {
-
 	/// The absolute package directory the capture reads from.
 	pub Package: String,
 
@@ -95,7 +95,11 @@ pub struct IdentityInventory {
 }
 
 // Carrier subject Kind for one inventory row.
-Carrier::Define_Container_Kind!(InventoryKind, "IdentityInventory", IdentityInventory);
+Carrier::Define_Container_Kind!(
+	InventoryKind,
+	"IdentityInventory",
+	IdentityInventory
+);
 
 /// Canonical Container row carrying one inventory row as its Body.
 pub type InventoryContainer = Carrier::Container<InventoryKind>;
@@ -104,7 +108,6 @@ pub type InventoryContainer = Carrier::Container<InventoryKind>;
 pub type InventoryNotice = Carrier::Notice<InventoryKind>;
 
 impl IdentityInventory {
-
 	/// Wraps one inventory row in one canonical Container row.
 	pub fn Into_Container(
 		&self,

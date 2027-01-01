@@ -1,11 +1,10 @@
 //! # LibraryStore::Lifecycle::Transition::Derive::Candidates
 
 /// Derive the candidate transitions of one state family.
-pub fn Fn(Store:&Path, Family:&str) -> Result<Vec<Row>, String> {
-
+pub fn Fn(Store: &Path, Family: &str) -> Result<Vec<Row>, String> {
 	let Families = crate::Lifecycle::StateFamily::Read(Store)?;
 
-	let Families:Vec<&crate::Lifecycle::StateFamily::Type> =
+	let Families: Vec<&crate::Lifecycle::StateFamily::Type> =
 		Families.iter().filter(|Each| Each.Name == Family).collect();
 
 	if Families.is_empty() {
@@ -20,13 +19,13 @@ pub fn Fn(Store:&Path, Family:&str) -> Result<Vec<Row>, String> {
 		for Event in Events.iter().filter(|Each| Each.Module == One.Module) {
 			for From in &One.Members {
 				Out.push(Row {
-					Event:Event.Name.clone(),
+					Event: Event.Name.clone(),
 
-					From:From.clone(),
+					From: From.clone(),
 
-					Guard:Event.Name.clone(),
+					Guard: Event.Name.clone(),
 
-					To:String::from("Any"),
+					To: String::from("Any"),
 				});
 			}
 		}

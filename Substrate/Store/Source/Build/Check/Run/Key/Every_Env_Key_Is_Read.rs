@@ -10,9 +10,8 @@
 //! - Reads the `Env` rows only.
 
 /// Every declared env key has a reader.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	// A declared env key with no reader is a knob with no owner: the `Env`
 	// derivation records the first reader it found, and an empty reader is
@@ -21,16 +20,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if Each.Verdict == "Orphan" {
 			Out.push(One(
 				"Every_Env_Key_Is_Read",
-
 				&Each.Key,
-
 				"Error",
-
 				&format!(
 					"env key `{}` is declared in {} but no source reads it",
-
 					Each.Key,
-
 					Each.Profiles.join(", ")
 				),
 			));
@@ -42,4 +36,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::{Diagnostic::CheckDiagnostic as Diagnostic, One::Fn as One};
+use super::super::super::{
+	Diagnostic::CheckDiagnostic as Diagnostic,
+	One::Fn as One,
+};

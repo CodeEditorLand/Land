@@ -119,7 +119,7 @@ sequenceDiagram
     - `Workspace.Save` reads the URI from the request; `CommandSaveDocument`
       takes an explicit URI from the argument or the active document state.
 
-5. **[Cocoon][Cocoon] 🦋 receives `document.willSave`**
+5. **[`Cocoon`][Cocoon] 🦋 receives `document.willSave`**
    ([`Element/Cocoon/Source/Protocol/Reverse/Route/Value/ReverseNotifications.ts`][Cocoon2]).
     - **Action:** [`Cocoon`][Cocoon] 🦋's [Vine][Vine] 🌿 gRPC server receives
       the notification.

@@ -8,15 +8,14 @@
 /// rows), not the size of the incoming row set; a stale row is removed without
 /// being counted as an insert.
 pub fn Fn(
-	Store:&Path,
+	Store: &Path,
 
-	At:TableDefinition<'static, &'static str, &'static [u8]>,
+	At: TableDefinition<'static, &'static str, &'static [u8]>,
 
-	Encoded:&[(String, Vec<u8>)],
+	Encoded: &[(String, Vec<u8>)],
 ) -> Result<usize, String> {
-
 	crate::Foundation::Family::Txn_Write::Fn(Store, |_Write| {
-		let No_Owners:Option<bbtree::unsync::BBTreeSet<String>> = None;
+		let No_Owners: Option<bbtree::unsync::BBTreeSet<String>> = None;
 
 		let (_, Written) =
 			Write_Active::Fn(At, Encoded, &No_Owners, None, false, None)?;

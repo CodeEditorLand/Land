@@ -39,7 +39,6 @@ pub type GraphConnectiveRow = crate::Graph::Structure::Connective::Struct;
 pub fn Edge_Relation(
 	Edge: crate::Graph::Vocabulary::Edge::VocabularyEdge,
 ) -> ::Carrier::RelationKind::Enum {
-
 	use crate::Graph::Vocabulary::Edge::VocabularyEdge as Edge;
 
 	match Edge {
@@ -79,11 +78,11 @@ pub fn Edge_Relation(
 	}
 }
 
-/// Projects the folded connective graph row into the canonical `ContainerGraph`.
+/// Projects the folded connective graph row into the canonical
+/// `ContainerGraph`.
 pub fn Container_Graph(
-	Graph:&crate::Graph::Structure::Connective::Struct,
+	Graph: &crate::Graph::Structure::Connective::Struct,
 ) -> ::Carrier::ContainerGraph {
-
 	let Containers: Vec<::Carrier::ContainerRef> = Graph
 		.Body
 		.Nodes
@@ -91,7 +90,6 @@ pub fn Container_Graph(
 		.map(|Each| {
 			::Carrier::ContainerRef::Resolved(
 				crate::Graph::Vocabulary::Node::Key::Fn(Each),
-
 				crate::Graph::Vocabulary::Node::Kind::Fn(Each).to_string(),
 			)
 		})

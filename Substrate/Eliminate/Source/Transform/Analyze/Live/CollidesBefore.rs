@@ -8,8 +8,7 @@
 /// `match` arm after the scrutinee reads `A` after it and is harmless. Only
 /// expressions ending before the read are compared, so a later mention of the
 /// same name no longer refuses the splice.
-pub fn Fn(Initializer:&Expr, Use:&Stmt, Read:proc_macro2::Span) -> bool {
-
+pub fn Fn(Initializer: &Expr, Use: &Stmt, Read: proc_macro2::Span) -> bool {
 	let FreeVars = CollectFreeIdentifiers::Fn(Initializer);
 
 	match FreeVars.is_empty() {
@@ -21,9 +20,9 @@ pub fn Fn(Initializer:&Expr, Use:&Stmt, Read:proc_macro2::Span) -> bool {
 	let Start = Read.start();
 
 	let mut Collector = BeforeIdentifiers::BeforeBeforeIdentifiers {
-		Names:vec![],
+		Names: vec![],
 
-		Read:(Start.line, Start.column),
+		Read: (Start.line, Start.column),
 	};
 
 	Collector.visit_stmt(Use);

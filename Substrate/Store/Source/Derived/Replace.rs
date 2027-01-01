@@ -12,30 +12,29 @@
 
 /// Replace one derived kind with the given rows.
 pub fn Fn(
-	Store:&Path,
+	Store: &Path,
 
-	Kind:Kind::DerivedKindEnum,
+	Kind: Kind::DerivedKindEnum,
 
-	Rows:&[Row::DerivedRowType],
+	Rows: &[Row::DerivedRowType],
 ) -> Result<usize, String> {
-
 	for Row in Rows {
 		Row.Validate()?;
 
 		if Row.Kind != Kind {
 			return Err(format!(
 				"row `{}` belongs to derived kind `{}`, not `{}`",
-
 				Row.Key,
-
 				Row.Kind.Name(),
-
 				Kind.Name()
 			));
 		}
 	}
 
-	let mut By_Kind:BBTreeMap<Kind::DerivedKindEnum, Vec<&Row::DerivedRowType>> = BBTreeMap::new();
+	let mut By_Kind: BBTreeMap<
+		Kind::DerivedKindEnum,
+		Vec<&Row::DerivedRowType>,
+	> = BBTreeMap::new();
 
 	By_Kind.insert(Kind, Rows.iter().collect());
 

@@ -11,8 +11,11 @@
 //! - Read-only; an absent or undecodable entry is `None`.
 
 /// Read the recorded marker and rebuilt identity for one stage slot.
-pub fn Fn(Root:&Path, Namespace:&str, Name:&str) -> Option<(Identity, Marker)> {
-
+pub fn Fn(
+	Root: &Path,
+	Namespace: &str,
+	Name: &str,
+) -> Option<(Identity, Marker)> {
 	let Manager = Manager_Of(Root);
 
 	let Entry = Manager
@@ -20,7 +23,7 @@ pub fn Fn(Root:&Path, Namespace:&str, Name:&str) -> Option<(Identity, Marker)> {
 		.into_iter()
 		.find(|Each| Each.Namespace == Namespace && Each.Name == Name)?;
 
-	let Marker:Marker = serde_json::from_value(Entry.Payload).ok()?;
+	let Marker: Marker = serde_json::from_value(Entry.Payload).ok()?;
 
 	let Identity =
 		Identity::New(&Entry.Namespace, &Entry.Name, &Marker.Generator)

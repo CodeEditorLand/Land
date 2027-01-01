@@ -32,11 +32,10 @@
 
 /// Builds one Rayon pool with the clamped worker count and stack size.
 pub fn Build(
-	Workers:usize,
+	Workers: usize,
 
-	StackBytes:usize,
+	StackBytes: usize,
 ) -> Result<rayon::ThreadPool, rayon::ThreadPoolBuildError> {
-
 	rayon::ThreadPoolBuilder::new()
 		.num_threads(Workers.max(1))
 		.stack_size(StackBytes.max(1))
@@ -45,9 +44,8 @@ pub fn Build(
 
 /// Builds one Rayon pool from a resolved `Topology::Rayon`.
 pub fn Build_With(
-	Shape:super::Topology::Rayon,
+	Shape: super::Topology::Rayon,
 ) -> Result<rayon::ThreadPool, rayon::ThreadPoolBuildError> {
-
 	let Shape = Shape.Clamped();
 
 	Build(Shape.Workers, Shape.StackBytes)
@@ -55,13 +53,12 @@ pub fn Build_With(
 
 /// Builds one Rayon pool with worker threads named `{ThreadName}-{Index}`.
 pub fn Build_Named(
-	Workers:usize,
+	Workers: usize,
 
-	StackBytes:usize,
+	StackBytes: usize,
 
-	ThreadName:&'static str,
+	ThreadName: &'static str,
 ) -> Result<rayon::ThreadPool, rayon::ThreadPoolBuildError> {
-
 	rayon::ThreadPoolBuilder::new()
 		.num_threads(Workers.max(1))
 		.stack_size(StackBytes.max(1))
@@ -70,12 +67,10 @@ pub fn Build_Named(
 }
 
 /// Runs `Work` inside `Pool`, or sequentially when no pool exists.
-pub fn Install<F, R>(Pool:Option<&rayon::ThreadPool>, Work:F) -> R
+pub fn Install<F, R>(Pool: Option<&rayon::ThreadPool>, Work: F) -> R
 where
 	F: FnOnce() -> R + Send,
-
 	R: Send, {
-
 	match Pool {
 		Some(Pool) => Pool.install(Work),
 
@@ -89,19 +84,19 @@ where
 /// callers inside an installed Maintain/Codegen pool share that pool, and
 /// callers outside it share the process-wide Rayon pool; wasm callers keep
 /// their sequential loop instead of calling this native-only module.
-pub fn Map<Item, Out>(Items:&[Item], Work:impl Fn(&Item) -> Out + Sync) -> Vec<Out>
+pub fn Map<Item, Out>(
+	Items: &[Item],
+	Work: impl Fn(&Item) -> Out + Sync,
+) -> Vec<Out>
 where
 	Item: Sync,
-
 	Out: Send, {
-
 	Items.par_iter().map(|Each| Work(Each)).collect()
 }
 
 /// Initializes the process-wide Rayon pool once from `Shape`.
-pub fn Ensure_Global(Shape:super::Topology::Rayon) -> bool {
-
-	static INITIALIZED:std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+pub fn Ensure_Global(Shape: super::Topology::Rayon) -> bool {
+	static INITIALIZED: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
 
 	*INITIALIZED.get_or_init(|| {
 		let Shape = Shape.Clamped();

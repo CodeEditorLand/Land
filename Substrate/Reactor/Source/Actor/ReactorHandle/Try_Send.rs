@@ -10,12 +10,11 @@
 //! - Never waits and never drops the command silently.
 
 impl<C> super::ReactorHandle<C> {
-
 	/// Enqueue `command` if there is room, without waiting.
 	pub fn try_send(
 		&self,
 
-		command:C,
+		command: C,
 	) -> Result<(), tokio::sync::mpsc::error::TrySendError<C>> {
 		self.port.try_send(command)
 	}

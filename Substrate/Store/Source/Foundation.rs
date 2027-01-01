@@ -22,5 +22,4 @@ pub mod Metadata;
 pub mod State;
 
 pub use Contracts::*;
-
 pub use State::*;

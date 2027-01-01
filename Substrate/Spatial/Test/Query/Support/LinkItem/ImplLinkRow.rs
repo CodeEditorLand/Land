@@ -1,7 +1,6 @@
 //! # Spatial::Test::Query::Support::LinkItem::ImplLinkRow
 
 impl Spatial::Query::Row::Link_Row::RowLink_Row for super::SupportLinkItem {
-
 	fn Target(&self) -> &str { &self.Target }
 }
 

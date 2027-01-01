@@ -7,25 +7,18 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("reading");
 
 	View::Write(
 		&At,
-
 		&[
 			Row(
 				"Store/Services",
-
 				"Store",
-
 				&["Service", "Boundary"],
-
 				"Services.md",
 			),
-
 			Row("Store/Schemas", "Store", &["Schema"], "Schemas.md"),
-
 			Row("Store/Both", "Store", &["Schema", "Service"], "Both.md"),
 		],
 	)
@@ -33,7 +26,8 @@ fn Fn() {
 
 	let By_Schema = View::Reading::Fn(&At, "Schema").expect("reading schema");
 
-	let IDs:Vec<&str> = By_Schema.iter().map(|Each| Each.ID.as_str()).collect();
+	let IDs: Vec<&str> =
+		By_Schema.iter().map(|Each| Each.ID.as_str()).collect();
 
 	assert_eq!(IDs, vec!["Store/Both", "Store/Schemas"]);
 

@@ -115,7 +115,11 @@ mod Router_Impl;
 pub use Router_Impl::Router;
 
 // Carrier subject Kind for one routing plan report row.
-Carrier::Define_Container_Kind!(PlanReportKind, "RoutingPlanReport", PlanReport);
+Carrier::Define_Container_Kind!(
+	PlanReportKind,
+	"RoutingPlanReport",
+	PlanReport
+);
 
 /// Canonical Container row carrying one routing plan report row as its Body.
 pub type PlanReportContainer = Carrier::Container<PlanReportKind>;
@@ -124,15 +128,21 @@ pub type PlanReportContainer = Carrier::Container<PlanReportKind>;
 pub type PlanReportNotice = Carrier::Notice<PlanReportKind>;
 
 impl PlanReport {
-
 	/// Wraps one routing plan report row in one canonical Container row.
-	pub fn Into_Container(&self, NoticeID: impl Into<String>) -> PlanReportContainer {
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> PlanReportContainer {
 		PlanReportContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }
 
 // Carrier subject Kind for one routing observation row.
-Carrier::Define_Container_Kind!(ObservationKind, "RoutingObservation", Observation);
+Carrier::Define_Container_Kind!(
+	ObservationKind,
+	"RoutingObservation",
+	Observation
+);
 
 /// Canonical Container row carrying one routing observation row as its Body.
 pub type ObservationContainer = Carrier::Container<ObservationKind>;
@@ -141,26 +151,36 @@ pub type ObservationContainer = Carrier::Container<ObservationKind>;
 pub type ObservationNotice = Carrier::Notice<ObservationKind>;
 
 impl Observation {
-
 	/// Wraps one routing observation row in one canonical Container row.
-	pub fn Into_Container(&self, NoticeID: impl Into<String>) -> ObservationContainer {
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> ObservationContainer {
 		ObservationContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }
 
 // Carrier subject Kind for one routing observation report row.
-Carrier::Define_Container_Kind!(ObservationReportKind, "RoutingObservationReport", ObservationReport);
+Carrier::Define_Container_Kind!(
+	ObservationReportKind,
+	"RoutingObservationReport",
+	ObservationReport
+);
 
-/// Canonical Container row carrying one routing observation report row as its Body.
+/// Canonical Container row carrying one routing observation report row as its
+/// Body.
 pub type ObservationReportContainer = Carrier::Container<ObservationReportKind>;
 
-/// Canonical Item-role alias for one routing observation report row Container row.
+/// Canonical Item-role alias for one routing observation report row Container
+/// row.
 pub type ObservationReportNotice = Carrier::Notice<ObservationReportKind>;
 
 impl ObservationReport {
-
 	/// Wraps one routing observation report row in one canonical Container row.
-	pub fn Into_Container(&self, NoticeID: impl Into<String>) -> ObservationReportContainer {
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> ObservationReportContainer {
 		ObservationReportContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }

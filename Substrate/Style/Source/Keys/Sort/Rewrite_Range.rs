@@ -13,20 +13,19 @@
 
 /// Rewrite one range of the source, handling containers at this level.
 pub fn Fn(
-	Source:&str,
+	Source: &str,
 
-	Start:usize,
+	Start: usize,
 
-	End:usize,
+	End: usize,
 
-	All:&[Object_Literal::KeysObject_Literal],
+	All: &[Object_Literal::KeysObject_Literal],
 ) -> String {
-
 	let Range = Source.get(Start..End).unwrap_or("");
 
 	let mut Cursor = Start;
 
-	let mut Edits:Vec<(usize, usize, String)> = Vec::new();
+	let mut Edits: Vec<(usize, usize, String)> = Vec::new();
 
 	for Each in All {
 		let First = Each.Entries[0].Start;
@@ -43,7 +42,6 @@ pub fn Fn(
 					.as_bytes()
 					.get(At)
 					.is_some_and(|Byte| *Byte == b' ' || *Byte == b'\t')
-
 				{
 					At += 1;
 				}
@@ -64,9 +62,7 @@ pub fn Fn(
 
 		Edits.push((
 			First - Start,
-
 			Last - Start,
-
 			super::Rewrite_Container::Fn(Source, Each, All),
 		));
 

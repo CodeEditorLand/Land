@@ -33,17 +33,15 @@ pub mod Text;
 /// Typed body of one invocation Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Body {
-
 	/// The activation being invoked.
-	pub Activation:super::super::Lifecycle::Activation::Struct,
+	pub Activation: super::super::Lifecycle::Activation::Struct,
 
 	/// The attempt number, starting at one.
-	pub Attempt:u32,
+	pub Attempt: u32,
 }
 
 /// Validates one invocation row body: valid activation and a real attempt.
-pub fn Validate_Invocation(Body:&Body) -> Result<(), String> {
-
+pub fn Validate_Invocation(Body: &Body) -> Result<(), String> {
 	super::super::Lifecycle::Activation::Check::Fn(&Body.Activation)?;
 
 	if Body.Attempt == 0 {
@@ -53,7 +51,12 @@ pub fn Validate_Invocation(Body:&Body) -> Result<(), String> {
 	Ok(())
 }
 
-::Carrier::Define_Container_Kind!(InvocationKind, "Invocation", Body, Validate_Invocation);
+::Carrier::Define_Container_Kind!(
+	InvocationKind,
+	"Invocation",
+	Body,
+	Validate_Invocation
+);
 
 /// Canonical invocation Container row alias.
 pub type Struct = ::Carrier::Container<InvocationKind>;

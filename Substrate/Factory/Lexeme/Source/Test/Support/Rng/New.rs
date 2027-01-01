@@ -6,9 +6,8 @@
 //!   `<Seed>`.
 
 impl SupportRng {
-
 	/// Build a deterministic generator from one seed.
-	pub fn New(Seed:u64) -> Self { Self(Seed) }
+	pub fn New(Seed: u64) -> Self { Self(Seed) }
 }
 
 use super::SupportRng;

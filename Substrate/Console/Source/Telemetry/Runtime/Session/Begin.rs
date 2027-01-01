@@ -3,7 +3,6 @@
 /// Open the session: remember when the Console started and mint the root span
 /// id.
 pub fn Fn() {
-
 	let _ = SESSION_START.set(Now());
 
 	let _ = SESSION.get_or_init(|| format!("{:016x}", Next()));

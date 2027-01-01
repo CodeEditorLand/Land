@@ -7,22 +7,14 @@
 
 #[test]
 fn Fn() {
-
 	let Dirty = Report::Record::New::Fn(
 		Word::Expanded,
-
 		"Shape\tName",
-
 		0,
-
 		"Here\nPath",
-
 		"There\tSite",
-
 		"Origin",
-
 		"in",
-
 		"out",
 	);
 
@@ -30,8 +22,7 @@ fn Fn() {
 
 	assert_eq!(Text.lines().count(), 1, "{Text}");
 
-	let Parsed =
-		Report::Record::Parse::Fn(&Text).expect("folded line parses");
+	let Parsed = Report::Record::Parse::Fn(&Text).expect("folded line parses");
 
 	assert_eq!(Report::Record::Shape(&Parsed), "Shape Name");
 
@@ -43,5 +34,4 @@ fn Fn() {
 }
 
 use Evidential::Record::Word::Enum::RecordWord as Word;
-
 use Factory::Report;

@@ -36,9 +36,11 @@
 //! - Metadata provenance is the sorted set of row provenances, comma-joined.
 
 /// Publish rows for every kind present, replacing each kind's table.
-pub fn Fn(Store:&Path, Rows:&[Row::DerivedRowType]) -> Result<usize, String> {
-
-	let mut By_Kind:BBTreeMap<Kind::DerivedKindEnum, Vec<&Row::DerivedRowType>> = BBTreeMap::new();
+pub fn Fn(Store: &Path, Rows: &[Row::DerivedRowType]) -> Result<usize, String> {
+	let mut By_Kind: BBTreeMap<
+		Kind::DerivedKindEnum,
+		Vec<&Row::DerivedRowType>,
+	> = BBTreeMap::new();
 
 	for Row in Rows {
 		Row.Validate()?;
@@ -52,29 +54,27 @@ pub fn Fn(Store:&Path, Rows:&[Row::DerivedRowType]) -> Result<usize, String> {
 /// One kind's encoded rows, digest plan and sealed metadata bytes, computed
 /// before the write transaction opens.
 struct Kind_Write {
+	Encoded: Vec<(String, Vec<u8>)>,
 
-	Encoded:Vec<(String, Vec<u8>)>,
+	Plan: Row_Diff::Plan,
 
-	Plan:Row_Diff::Plan,
+	Metadata_Bytes: Vec<u8>,
 
-	Metadata_Bytes:Vec<u8>,
-
-	Digest_Bytes:Vec<u8>,
+	Digest_Bytes: Vec<u8>,
 }
 
 /// Replace the named kinds with the given rows in one transaction.
 pub(super) fn Write(
-	Store:&Path,
+	Store: &Path,
 
-	By_Kind:&BBTreeMap<Kind::DerivedKindEnum, Vec<&Row::DerivedRowType>>,
+	By_Kind: &BBTreeMap<Kind::DerivedKindEnum, Vec<&Row::DerivedRowType>>,
 ) -> Result<usize, String> {
-
 	// Every kind's schema validation, duplicate-key refusal, codec encode,
 	// canonical digest plan and metadata bytes are pure and independent of the
 	// other kinds and of the store, so they run concurrently on rayon's
 	// work-stealing pool in kind order; the fold below keeps the lowest kind
 	// order error and the single write transaction stays serial.
-	let Entries:Vec<(&Kind::DerivedKindEnum, &Vec<&Row::DerivedRowType>)> =
+	let Entries: Vec<(&Kind::DerivedKindEnum, &Vec<&Row::DerivedRowType>)> =
 		By_Kind.into_iter().collect();
 
 	let Done:Vec<Result<(Kind::DerivedKindEnum, Kind_Write), String>> = Entries
@@ -152,7 +152,8 @@ pub(super) fn Write(
 		})
 		.collect();
 
-	let mut Write_By_Kind:BBTreeMap<Kind::DerivedKindEnum, Kind_Write> = BBTreeMap::new();
+	let mut Write_By_Kind: BBTreeMap<Kind::DerivedKindEnum, Kind_Write> =
+		BBTreeMap::new();
 
 	for Each in Done {
 		let (Kind, Each) = Each?;
@@ -244,11 +245,8 @@ pub(super) fn Write(
 use std::path::Path;
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use rayon::prelude::*;
-
 use redb::{ReadableTable, ReadableTableMetadata};
 
 use super::{Codec, Digest, Kind, Row, Schema};
-
 use crate::Foundation::Family::Row_Diff;

@@ -1,13 +1,12 @@
 //! # LibraryStore::Build::Projector::Record
 
 /// Record the run as a Receipt: the digest of every file the run wrote.
-pub(super) fn Fn(Store:&Path, Element:&str, Files:&[PathBuf]) {
-
+pub(super) fn Fn(Store: &Path, Element: &str, Files: &[PathBuf]) {
 	if Files.is_empty() {
 		return;
 	}
 
-	let mut Parts:Vec<String> = Vec::new();
+	let mut Parts: Vec<String> = Vec::new();
 
 	for At in Files {
 		let Name = S!(At |> Name |> Or("Model"));
@@ -30,37 +29,33 @@ pub(super) fn Fn(Store:&Path, Element:&str, Files:&[PathBuf]) {
 
 	Parts.push(format!(
 		"Selection={}",
-
 		Projective::File::Digest_Of::Fn(&Selection)
 	));
 
 	let Output = Projective::File::Digest_Of::Fn(&Parts.join(";"));
 
-	let Short:String = Output.chars().take(12).collect();
+	let Short: String = Output.chars().take(12).collect();
 
 	let Projection = format!("Element/{Element}/Model");
 
 	if let Err(Why) = crate::Workflow::Receipt::Write_With(
 		Store,
-
 		&[crate::Workflow::Receipt::Type {
-			Element:Element.to_string(),
+			Element: Element.to_string(),
 
-			Gate:String::from("cargo test -p Build"),
+			Gate: String::from("cargo test -p Build"),
 
-			ID:format!("project:{Short}"),
+			ID: format!("project:{Short}"),
 
 			Output,
 
-			Revision:String::from("working-tree"),
+			Revision: String::from("working-tree"),
 
-			Rule:String::from("store:project"),
+			Rule: String::from("store:project"),
 
-			Verdict:String::from("projected"),
+			Verdict: String::from("projected"),
 		}],
-
 		"store:project",
-
 		&Projection,
 	) {
 		Hosted::BestEffort_Stderr!("store: receipt refused: {Why}");

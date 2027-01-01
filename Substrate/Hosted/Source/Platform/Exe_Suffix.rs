@@ -10,10 +10,10 @@
 
 /// The executable filename suffix for the compile target.
 #[cfg(windows)]
-pub const Const:&str = ".exe";
+pub const Const: &str = ".exe";
 
 /// The executable filename suffix for the compile target.
 #[cfg(not(windows))]
-pub const Const:&str = "";
+pub const Const: &str = "";
 
-const _:() = assert!(Const.len() == if cfg!(windows) { 4 } else { 0 });
+const _: () = assert!(Const.len() == if cfg!(windows) { 4 } else { 0 });

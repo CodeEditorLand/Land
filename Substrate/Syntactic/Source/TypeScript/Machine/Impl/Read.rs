@@ -1,21 +1,18 @@
 //! # Syntactic::TypeScript::Machine::Impl::Read: Read
 
 impl super::super::super::TypeScriptMachine {
-
 	/// Read and parse one module, collect its inventory and enter `Compose`.
 	///
 	/// # Errors
 	///
 	/// Returns a parse diagnostic, a duplicate declaration, or a malformed
 	/// declaration inventory.
-	pub fn Read(Text:&str) -> Result<Self, String> {
+	pub fn Read(Text: &str) -> Result<Self, String> {
 		let Allocator = Allocator::default();
 
 		let Parsed = crate::TypeScript::Parse::Fn::Fn(
 			&Allocator,
-
 			Text,
-
 			SourceType::ts(),
 		);
 
@@ -32,24 +29,25 @@ impl super::super::super::TypeScriptMachine {
 			));
 		}
 
-		let mut Model = Model::Source::New(Text, Model::Source::Body::default());
+		let mut Model =
+			Model::Source::New(Text, Model::Source::Body::default());
 
 		Collect(&Parsed.program, &mut Model, Text);
 
 		Model::Source::Collisions::Fn(&Model)?;
 
 		Ok(Self {
-			State:State::Compose,
+			State: State::Compose,
 
-			Source:Text.to_string(),
+			Source: Text.to_string(),
 
 			Model,
 
-			Patches:Vec::new(),
+			Patches: Vec::new(),
 
-			Output:Text.to_string(),
+			Output: Text.to_string(),
 
-			Changed:false,
+			Changed: false,
 		})
 	}
 }
@@ -57,7 +55,6 @@ impl super::super::super::TypeScriptMachine {
 use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -83,9 +80,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

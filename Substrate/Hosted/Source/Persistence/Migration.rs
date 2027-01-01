@@ -8,11 +8,10 @@
 /// schema's `Migrate(Entries, From)` to upgrade one version until the declared
 /// version is reached.
 pub fn Apply(
-	Record:&mut super::Record::Record,
+	Record: &mut super::Record::Record,
 
-	Schema:&str,
+	Schema: &str,
 ) -> Result<bool, super::Error::Error> {
-
 	let Domain = super::Schema_Registry::Resolve(Schema);
 
 	let Original = Record.Version;
@@ -29,7 +28,7 @@ pub fn Apply(
 				super::Error::Error::Migration {
 					From,
 
-					To:From.saturating_add(1),
+					To: From.saturating_add(1),
 
 					Description,
 				}

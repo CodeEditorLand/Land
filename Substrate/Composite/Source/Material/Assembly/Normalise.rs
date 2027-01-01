@@ -1,7 +1,6 @@
 //! # Composite::Material::Assembly::Normalise: Assembly::Normalise
 
 impl Assembly {
-
 	/// The assembly with every list in canonical order.
 	pub fn Normalise(&self) -> Self {
 		let mut Out = self.clone();

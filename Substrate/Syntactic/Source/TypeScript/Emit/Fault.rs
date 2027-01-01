@@ -5,7 +5,6 @@ pub mod ImplDisplay;
 /// What stopped structured emission.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum EmitFaultEnum {
-
 	/// An expression did not parse as TypeScript.
 	Parse(Vec<Diagnostic>),
 

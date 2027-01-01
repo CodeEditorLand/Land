@@ -16,14 +16,13 @@
 /// One member of a declaration.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Member {
-
-	pub Name:String,
+	pub Name: String,
 
 	/// `method` | `property` | `call` | `construct` | `index` | `enum`.
-	pub Kind:String,
+	pub Kind: String,
 
 	/// The signature as source text (whitespace-normalised), the evidence.
-	pub Signature:String,
+	pub Signature: String,
 }
 
 #[path = "Schema/Write_With.rs"]
@@ -92,5 +91,4 @@ Family! {
 use std::path::Path;
 
 use serde::{Deserialize, Serialize};
-
 use Tabular::Storage::Table;

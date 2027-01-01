@@ -11,28 +11,21 @@
 //! - Reads the `Event` rows only.
 
 /// Every event names a service, module and onDid/onWill member.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	// Every event names a service and a module, and is an onDid*/onWill*
 	// member.
 	for Each in S!(crate::Lifecycle::Event::Read(Store) |> Default) {
 		if Each.Service.is_empty()
-
 			|| Each.Module.is_empty()
-
 			|| !(Each.Name.starts_with("onDid")
 				|| Each.Name.starts_with("onWill"))
-
 		{
 			Out.push(One(
 				"Every_Event_Names_A_StateFamily",
-
 				&format!("{}/{}", Each.Service, Each.Name),
-
 				"Error",
-
 				"event needs a service, a module and an onDid*/onWill* name",
 			));
 		}
@@ -43,4 +36,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::{Diagnostic::CheckDiagnostic as Diagnostic, One::Fn as One};
+use super::super::super::{
+	Diagnostic::CheckDiagnostic as Diagnostic,
+	One::Fn as One,
+};

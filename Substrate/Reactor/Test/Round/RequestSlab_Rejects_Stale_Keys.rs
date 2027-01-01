@@ -15,8 +15,7 @@ use Reactor::{RequestKey, RequestSlab};
 
 #[test]
 fn Fn() {
-
-	let mut slab:RequestSlab<String> = RequestSlab::new();
+	let mut slab: RequestSlab<String> = RequestSlab::new();
 
 	assert!(slab.is_empty());
 
@@ -70,7 +69,7 @@ fn Fn() {
 	assert_eq!(slab.get(third).map(String::as_str), Some("changed"));
 
 	// Repeated insert/remove cycles never revive an older key.
-	let mut stale:Vec<RequestKey> = Vec::new();
+	let mut stale: Vec<RequestKey> = Vec::new();
 
 	for round in 0..8 {
 		let key = slab.insert(format!("round-{round}"));
@@ -102,7 +101,7 @@ fn Fn() {
 	}
 
 	// Default builds an empty slab.
-	let mut default:RequestSlab<u8> = RequestSlab::default();
+	let mut default: RequestSlab<u8> = RequestSlab::default();
 
 	let key = default.insert(9);
 

@@ -7,7 +7,6 @@
 
 /// The shared lexicon table for this thread, compiled on first use.
 pub(crate) fn Fn() -> Result<Rc<Table>, String> {
-
 	SHARED.with(|Cell| {
 		if let Some(Table) = Cell.borrow().as_ref() {
 			return Ok(Rc::clone(Table));
@@ -23,6 +22,9 @@ pub(crate) fn Fn() -> Result<Rc<Table>, String> {
 
 use std::rc::Rc;
 
-use Lexical::Pipeline::Table::{Neutral::Fn as Neutral_Table, PipelineTable as Table};
+use Lexical::Pipeline::Table::{
+	Neutral::Fn as Neutral_Table,
+	PipelineTable as Table,
+};
 
 use super::Cache::SHARED;

@@ -22,8 +22,7 @@
 //!   back to the lexically absolute spelling.
 
 /// Returns the canonical comparison key for `At`.
-pub fn Fn(At:&Path) -> String {
-
+pub fn Fn(At: &Path) -> String {
 	let Resolved = Resolve_Nearest(At);
 
 	let Text = Resolved.to_string_lossy();
@@ -35,16 +34,15 @@ pub fn Fn(At:&Path) -> String {
 
 /// Whether `Left` and `Right` name the same local path under the target's
 /// comparison policy.
-pub fn Same(Left:&Path, Right:&Path) -> bool { Fn(Left) == Fn(Right) }
+pub fn Same(Left: &Path, Right: &Path) -> bool { Fn(Left) == Fn(Right) }
 
 /// Resolves `At`, or its longest existing ancestor with the tail appended.
-fn Resolve_Nearest(At:&Path) -> PathBuf {
-
+fn Resolve_Nearest(At: &Path) -> PathBuf {
 	let Absolute = Absolute_Path(At);
 
 	let mut Existing = Absolute.as_path();
 
-	let mut Tail:Vec<OsString> = Vec::new();
+	let mut Tail: Vec<OsString> = Vec::new();
 
 	loop {
 		if let Ok(Real) = crate::File::Canonical::Resolve(Existing) {
@@ -72,8 +70,7 @@ fn Resolve_Nearest(At:&Path) -> PathBuf {
 }
 
 /// Makes `At` absolute and collapses `.` and `..` without touching the disk.
-fn Absolute_Path(At:&Path) -> PathBuf {
-
+fn Absolute_Path(At: &Path) -> PathBuf {
 	let Base = if At.is_absolute() {
 		At.to_path_buf()
 	} else {
@@ -106,8 +103,7 @@ fn Absolute_Path(At:&Path) -> PathBuf {
 }
 
 /// `/`-separated text without a Windows verbatim prefix.
-fn Plain_Text(Text:&str) -> String {
-
+fn Plain_Text(Text: &str) -> String {
 	#[cfg(windows)]
 	{
 		let Slashed = Text.replace('\\', "/");

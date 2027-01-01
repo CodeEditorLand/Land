@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Value = "land_cap_window";
 
 	assert!(Equals(Value.to_string()).Matches(Value));
@@ -22,7 +21,10 @@ use Composite::{
 		Delta::Delta::DeltaDelta as Delta,
 		Seal,
 	},
-	Material::{Assembly::MaterialAssembly as Assembly, Material::Struct as Material},
+	Material::{
+		Assembly::MaterialAssembly as Assembly,
+		Material::Struct as Material,
+	},
 	Structure::Level::Level::LevelLevelEnum as Level,
 	Vocabulary::{
 		Catalogue::Division::CatalogueDivision as Division,

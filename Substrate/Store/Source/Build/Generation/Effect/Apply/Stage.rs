@@ -2,7 +2,6 @@
 
 /// The single write stage the interpreter drives.
 pub trait ApplyStageTrait {
-
 	/// Form and write `Bytes` at `At` under `Producer`; answer whether the
 	/// file changed.
 	///
@@ -12,11 +11,11 @@ pub trait ApplyStageTrait {
 	fn Write(
 		&self,
 
-		At:&Path,
+		At: &Path,
 
-		Bytes:&[u8],
+		Bytes: &[u8],
 
-		Producer:&str,
+		Producer: &str,
 	) -> Result<bool, String>;
 
 	/// Form `Bytes` at `At` under `Producer` and compare with the file on disk
@@ -28,11 +27,11 @@ pub trait ApplyStageTrait {
 	fn Changed(
 		&self,
 
-		At:&Path,
+		At: &Path,
 
-		Bytes:&[u8],
+		Bytes: &[u8],
 
-		Producer:&str,
+		Producer: &str,
 	) -> Result<bool, String>;
 
 	/// Remove `At`; answer whether it existed.
@@ -40,7 +39,7 @@ pub trait ApplyStageTrait {
 	/// # Errors
 	///
 	/// Returns the stage's refusal.
-	fn Delete(&self, At:&Path) -> Result<bool, String>;
+	fn Delete(&self, At: &Path) -> Result<bool, String>;
 }
 
 use super::*;

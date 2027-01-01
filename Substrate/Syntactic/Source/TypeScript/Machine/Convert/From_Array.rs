@@ -2,12 +2,11 @@
 
 /// Read one rendered array back into a model value.
 pub(in crate::TypeScript::Machine) fn Fn(
-	One:&oxc_ast::ast::ArrayExpression<'_>,
+	One: &oxc_ast::ast::ArrayExpression<'_>,
 
-	Allocator:&Allocator,
+	Allocator: &Allocator,
 ) -> Option<Model::Value::ModelValueEnum> {
-
-	let mut Items:Vec<Model::Value::ModelValueEnum> = Vec::new();
+	let mut Items: Vec<Model::Value::ModelValueEnum> = Vec::new();
 
 	for Each in &One.elements {
 		Items.push(From_Expression(Each.as_expression()?, Allocator)?);
@@ -17,7 +16,6 @@ pub(in crate::TypeScript::Machine) fn Fn(
 }
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -43,9 +41,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

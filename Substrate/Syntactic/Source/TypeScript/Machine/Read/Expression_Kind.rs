@@ -3,13 +3,16 @@
 /// Classify one initialiser by its outer shape, unwrapping `as const` and
 /// `satisfies` wrappers.
 pub(in crate::TypeScript::Machine) fn Fn(
-	Expression:&Expression,
+	Expression: &Expression,
 ) -> Model::Declare::Kind::DeclareKindEnum {
-
 	match Expression {
-		Expression::ObjectExpression(_) => Model::Declare::Kind::DeclareKindEnum::Object,
+		Expression::ObjectExpression(_) => {
+			Model::Declare::Kind::DeclareKindEnum::Object
+		},
 
-		Expression::ArrayExpression(_) => Model::Declare::Kind::DeclareKindEnum::Array,
+		Expression::ArrayExpression(_) => {
+			Model::Declare::Kind::DeclareKindEnum::Array
+		},
 
 		Expression::TSAsExpression(Inner) => Fn(&Inner.expression),
 
@@ -22,7 +25,6 @@ pub(in crate::TypeScript::Machine) fn Fn(
 use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -48,9 +50,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::Model;

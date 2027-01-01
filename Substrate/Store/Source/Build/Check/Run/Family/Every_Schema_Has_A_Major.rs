@@ -11,25 +11,20 @@
 //! - Reads the family declarations only.
 
 /// Every family schema names a major suffix.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	// Every family's record schema names a major (`/dev` or `/N`).
 	for Family in crate::Foundation::Family::All::Fn() {
 		let Schema = Family.Schema();
 
-		let Major =
-			S!(Or_Map(Schema.rsplit_once('/'), |(_, Each)| Each, ""));
+		let Major = S!(Or_Map(Schema.rsplit_once('/'), |(_, Each)| Each, ""));
 
 		if Major.is_empty() {
 			Out.push(One(
 				"Every_Schema_Has_A_Major",
-
 				&Family.Name(),
-
 				"Error",
-
 				"family schema id has no major suffix after `/`",
 			));
 		}

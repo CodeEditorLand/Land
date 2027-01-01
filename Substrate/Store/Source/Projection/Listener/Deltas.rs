@@ -5,14 +5,13 @@
 /// (`Fanout::Changes_Of`). A listener's own `Where` predicate is not applied
 /// (keys carry no row values); `Rows` evaluates the query.
 pub fn Fn(
-	Store:&std::path::Path,
+	Store: &std::path::Path,
 
-	After:u64,
+	After: u64,
 ) -> Result<Vec<Delta::ListenerDelta>, String> {
-
 	let Listeners = Read(Store)?;
 
-	let mut Out:Vec<Delta::ListenerDelta> = Vec::new();
+	let mut Out: Vec<Delta::ListenerDelta> = Vec::new();
 
 	for Row in crate::Flow::Commitlog::Read(Store)? {
 		if Row.Seq <= After {
@@ -22,9 +21,9 @@ pub fn Fn(
 		let Changes = crate::Flow::Fanout::Changes_Of::Fn(&Row.Writes);
 
 		for Each in &Listeners {
-			let mut Inserts:Vec<String> = Vec::new();
+			let mut Inserts: Vec<String> = Vec::new();
 
-			let mut Deletes:Vec<String> = Vec::new();
+			let mut Deletes: Vec<String> = Vec::new();
 
 			for Change in &Changes {
 				if Change.Table != Each.Table {
@@ -47,8 +46,8 @@ pub fn Fn(
 			Out.push(Delta::ListenerDelta {
 				Deletes,
 				Inserts,
-				Listener:Each.ID.clone(),
-				Seq:Row.Seq,
+				Listener: Each.ID.clone(),
+				Seq: Row.Seq,
 			});
 		}
 	}

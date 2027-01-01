@@ -6,11 +6,12 @@
 //!   &'static [u8]>`; names are compile-time constants.
 //! - Keys MUST be the semantic identity string. Family tables hold canonical
 //!   typed binary rows of `Tabular::Record::Codec` (`LTF1`, written through
-//!   `LibraryStore::Foundation::Family::Codec`), never JSON text; `Derived` tables
-//!   hold the versioned compact binary row of `LibraryStore::Derived::Codec`,
-//!   never JSON; `Cache` tables hold the typed binary cache records of
-//!   `LibraryStore::Cache`, never JSON. JSON encode/decode lives only in
-//!   `Tabular::Record::JSON` at external wire boundaries.
+//!   `LibraryStore::Foundation::Family::Codec`), never JSON text; `Derived`
+//!   tables hold the versioned compact binary row of
+//!   `LibraryStore::Derived::Codec`, never JSON; `Cache` tables hold the typed
+//!   binary cache records of `LibraryStore::Cache`, never JSON. JSON
+//!   encode/decode lives only in `Tabular::Record::JSON` at external wire
+//!   boundaries.
 //! - Adding or renaming a table MUST be treated as a migration of the stored
 //!   format.
 //! - `Metadata_For::Fn` MUST build the per-projection metadata key.

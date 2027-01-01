@@ -33,8 +33,7 @@
 
 /// Streams `Source` into `At` through a unique sibling temporary file and a
 /// rename.
-pub fn Fn<Source:Read>(At:&Path, mut Source:Source) -> Result<u64, String> {
-
+pub fn Fn<Source: Read>(At: &Path, mut Source: Source) -> Result<u64, String> {
 	if let Some(Parent) = At.parent() {
 		if !Parent.as_os_str().is_empty() {
 			std::fs::create_dir_all(Parent).map_err(|Error| {
@@ -80,13 +79,11 @@ pub fn Fn<Source:Read>(At:&Path, mut Source:Source) -> Result<u64, String> {
 	if let Ok(Metadata) = std::fs::metadata(At) {
 		if let Err(Error) =
 			std::fs::set_permissions(&Temp, Metadata.permissions())
-
 		{
 			let _ = std::fs::remove_file(&Temp);
 
 			return Err(format!(
 				"preserve permissions {}: {Error}",
-
 				At.display()
 			));
 		}
@@ -99,11 +96,9 @@ pub fn Fn<Source:Read>(At:&Path, mut Source:Source) -> Result<u64, String> {
 
 /// Whether `Name` is one of this writer's sibling temporary file names:
 /// `.<target>.<pid>.<unique>.tmp`.
-pub fn Is_Temp(Name:&str) -> bool {
-
+pub fn Is_Temp(Name: &str) -> bool {
 	let Some(Body) =
 		Name.strip_prefix('.').and_then(|Each| Each.strip_suffix(".tmp"))
-
 	else {
 		return false;
 	};
@@ -119,20 +114,15 @@ pub fn Is_Temp(Name:&str) -> bool {
 	};
 
 	!Target.is_empty()
-
 		&& !Unique.is_empty()
-
 		&& !PID.is_empty()
-
 		&& Unique.chars().all(|Each| Each.is_ascii_digit())
-
 		&& PID.chars().all(|Each| Each.is_ascii_digit())
 }
 
 /// Rename `Temp` over `At`, replacing an existing target once when the first
 /// rename is refused; remove `Temp` on failure.
-fn Publish(Temp:&Path, At:&Path) -> Result<(), String> {
-
+fn Publish(Temp: &Path, At: &Path) -> Result<(), String> {
 	match std::fs::rename(Temp, At) {
 		Ok(()) => Ok(()),
 
@@ -159,7 +149,6 @@ fn Publish(Temp:&Path, At:&Path) -> Result<(), String> {
 
 					Err(format!(
 						"replace {}: rename failed: {First}; retry: {Second}",
-
 						At.display()
 					))
 				},
@@ -169,9 +158,8 @@ fn Publish(Temp:&Path, At:&Path) -> Result<(), String> {
 }
 
 /// A collision-free temporary sibling beside `At`.
-fn Temp_Path(At:&Path) -> PathBuf {
-
-	static NEXT:AtomicU64 = AtomicU64::new(0);
+fn Temp_Path(At: &Path) -> PathBuf {
+	static NEXT: AtomicU64 = AtomicU64::new(0);
 
 	let Name = At
 		.file_name()

@@ -35,7 +35,6 @@ mod Analyze;
 /// A structural, JSON-validating approximation of one TypeScript-ish type.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Shape {
-
 	/// Accepts every JSON value.
 	Any,
 
@@ -112,18 +111,17 @@ pub enum Shape {
 }
 
 impl Shape {
-
 	/// Parse type text into a shape without panicking.
-	pub fn Parse(Text:&str) -> Self { Parse::Parse(Text) }
+	pub fn Parse(Text: &str) -> Self { Parse::Parse(Text) }
 
 	/// Alias for [`Shape::Parse`].
-	pub fn From_Type(Text:&str) -> Self { Self::Parse(Text) }
+	pub fn From_Type(Text: &str) -> Self { Self::Parse(Text) }
 
 	/// Render the stable text form of this shape.
 	pub fn Describe(&self) -> String { Describe::Describe(self) }
 
 	/// Validate a JSON value at the root path.
-	pub fn Validate(&self, Value:&Value) -> Result<(), CodecError> {
+	pub fn Validate(&self, Value: &Value) -> Result<(), CodecError> {
 		Validate::Validate(self, Value)
 	}
 
@@ -131,15 +129,15 @@ impl Shape {
 	pub fn Validate_At(
 		&self,
 
-		Value:&Value,
+		Value: &Value,
 
-		Path:&[String],
+		Path: &[String],
 	) -> Result<(), CodecError> {
 		Validate::Validate_At(self, Value, Path)
 	}
 
 	/// Whether the value passes validation.
-	pub fn Accepts_JSON(&self, Value:&Value) -> bool {
+	pub fn Accepts_JSON(&self, Value: &Value) -> bool {
 		self.Validate(Value).is_ok()
 	}
 
@@ -154,8 +152,7 @@ impl Shape {
 }
 
 impl std::fmt::Display for Shape {
-
-	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, Formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter.write_str(&self.Describe())
 	}
 }

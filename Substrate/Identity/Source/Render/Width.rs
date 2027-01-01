@@ -10,4 +10,4 @@
 //! - Private to `Render`; used by `Short` alone.
 
 /// How many hexadecimal characters a projection shows of the build key.
-pub(super) const Const:usize = 12;
+pub(super) const Const: usize = 12;

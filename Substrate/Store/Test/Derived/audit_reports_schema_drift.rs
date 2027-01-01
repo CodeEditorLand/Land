@@ -2,23 +2,22 @@
 
 #[test]
 fn Fn() {
-
 	let Store = crate::Support::Shared::Scratch::Fn("derived-audit-drift");
 
 	let Valid = Row::DerivedRowType {
-		Kind:Kind::DerivedKindEnum::CrossLanguage,
+		Kind: Kind::DerivedKindEnum::CrossLanguage,
 
-		Key:String::from("Sample"),
+		Key: String::from("Sample"),
 
-		Values:vec![Column::DerivedColumn {
-			Name:String::from("Contract"),
+		Values: vec![Column::DerivedColumn {
+			Name: String::from("Contract"),
 
-			Value:Value::DerivedValueEnum::Text(String::from("Sample")),
+			Value: Value::DerivedValueEnum::Text(String::from("Sample")),
 		}],
 
-		Provenance:String::from("Test.Derived"),
+		Provenance: String::from("Test.Derived"),
 
-		Source_Digest:String::new(),
+		Source_Digest: String::new(),
 	};
 
 	Publish::Fn(&Store, &[Valid]).expect("publishes");
@@ -30,13 +29,10 @@ fn Fn() {
 		let Write = DB.begin_write().expect("begins");
 
 		{
-			let Metadata:redb::TableDefinition<
+			let Metadata: redb::TableDefinition<
 				'static,
-
 				&'static str,
-
 				&'static [u8],
-
 			> = redb::TableDefinition::new("Metadata");
 
 			let mut Table = Write.open_table(Metadata).expect("opens");
@@ -58,7 +54,6 @@ fn Fn() {
 
 	assert!(
 		Issues.iter().any(|Each| Each.contains("family `View` schema drift")),
-
 		"audit reports family drift: {Issues:?}"
 	);
 
@@ -85,7 +80,7 @@ fn Fn() {
 		Bytes
 	};
 
-	let mut Ahead:serde_json::Value =
+	let mut Ahead: serde_json::Value =
 		LibraryStore::Foundation::Metadata::Decode(&Original).expect("decodes");
 
 	Ahead["Schema"] =
@@ -97,13 +92,10 @@ fn Fn() {
 		let Write = DB.begin_write().expect("begins");
 
 		{
-			let Metadata:redb::TableDefinition<
+			let Metadata: redb::TableDefinition<
 				'static,
-
 				&'static str,
-
 				&'static [u8],
-
 			> = redb::TableDefinition::new("Metadata");
 
 			let mut Table = Write.open_table(Metadata).expect("opens");
@@ -111,7 +103,6 @@ fn Fn() {
 			Table
 				.insert(
 					"Metadata/derived/CrossLanguage",
-
 					serde_json::to_vec(&Ahead).expect("encodes").as_slice(),
 				)
 				.expect("writes");
@@ -129,7 +120,6 @@ fn Fn() {
 
 	assert!(
 		Issues.iter().any(|Each| Each.contains("schema drift")),
-
 		"audit reports derived schema drift"
 	);
 
@@ -137,7 +127,7 @@ fn Fn() {
 	// concurrent calls must return the identical ordered report.
 	assert_eq!(Audit::Fn(&Store).expect("repeated audit"), Issues);
 
-	let Handles:Vec<_> = (0..4)
+	let Handles: Vec<_> = (0..4)
 		.map(|_| {
 			let Store = Store.clone();
 
@@ -150,9 +140,7 @@ fn Fn() {
 	for Handle in Handles {
 		assert_eq!(
 			Handle.join().expect("audit worker"),
-
 			Issues,
-
 			"concurrent audit equals the sequential report"
 		);
 	}
@@ -161,5 +149,4 @@ fn Fn() {
 }
 
 use redb::{ReadableDatabase, ReadableTable};
-
 use LibraryStore::Derived::{Audit, Column, Kind, Publish, Read, Row, Value};

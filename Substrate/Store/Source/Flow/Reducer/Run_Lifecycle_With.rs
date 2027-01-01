@@ -4,15 +4,14 @@
 /// `Owner` is the store's own identity, `Connection` the connection id for
 /// `Connected`/`Disconnected`.
 pub fn Fn(
-	Store:&Path,
+	Store: &Path,
 
-	Which:&str,
+	Which: &str,
 
-	Owner:&str,
+	Owner: &str,
 
-	Connection:&str,
+	Connection: &str,
 ) -> Result<Vec<(String, String)>, String> {
-
 	let Rows = With_Lifecycle::Fn(Store, Which)?;
 
 	if Rows.is_empty() {
@@ -20,14 +19,13 @@ pub fn Fn(
 	}
 
 	crate::Foundation::Family::Txn::Fn(Store, || {
-		let mut Ran:Vec<(String, String)> = Vec::new();
+		let mut Ran: Vec<(String, String)> = Vec::new();
 
 		for Each in &Rows {
 			let Outcome = Operational::Context::With::Fn(
 				Operational::Context::For_Lifecycle::Fn(
 					Which, Owner, Connection,
 				),
-
 				|| Run(Store, &Each.ID),
 			)?;
 

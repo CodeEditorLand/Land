@@ -1,13 +1,11 @@
 //! # Constructive::Test::Registry::Support::Generated
 
-pub fn Fn(Count:usize, Digest:&str, Rows:&[(&str, &str)]) -> String {
-
-	let Pairs:Vec<String> =
+pub fn Fn(Count: usize, Digest: &str, Rows: &[(&str, &str)]) -> String {
+	let Pairs: Vec<String> =
 		Rows.iter().map(|(A, B)| format!("({A:?}, {B:?})")).collect();
 
 	format!(
 		"pub const DIGEST:&str = {Digest:?};\n\npub const COUNT:usize = {Count};\n\npub const ALL:&[(&str, &str)] = &[{}];\n",
-
 		Pairs.join(", ")
 	)
 }

@@ -12,11 +12,10 @@
 
 /// Build a new activation row after evaluating its guard.
 pub fn Fn(
-	Cue:super::super::Cue::Struct,
+	Cue: super::super::Cue::Struct,
 
-	Guard:super::super::Guard::Struct,
+	Guard: super::super::Guard::Struct,
 ) -> super::Struct {
-
 	let State = match Guard.Body.Allow {
 		true => super::super::State::ActivationStateEnum::Ready,
 

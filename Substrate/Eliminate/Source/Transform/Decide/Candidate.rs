@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `DecideCandidate`: one value binding (`let` or block `const`) that passed the
-//!   structural filter: its `Identifier` name, the `StmtIndex` of its statement
-//!   in the block, a cloned `Initializer` and an optional `Type` annotation.
+//! - `DecideCandidate`: one value binding (`let` or block `const`) that passed
+//!   the structural filter: its `Identifier` name, the `StmtIndex` of its
+//!   statement in the block, a cloned `Initializer` and an optional `Type`
+//!   annotation.
 //! - `MUST` hold a plain identifier name (optionally wrapped in a `Pat::Type`
 //!   annotation), an index inside the block and an owned clone of the
 //!   initialiser (mechanism: `Collect::Fn` builds the value only for a
@@ -23,17 +24,16 @@
 /// A `let` binding that may be inlinable.
 #[derive(Debug, Clone)]
 pub struct DecideCandidate {
-
 	/// The identifier name, e.g. `URI`.
-	pub Identifier:String,
+	pub Identifier: String,
 
 	/// Index of this `Stmt::Local` within the block's statements.
-	pub StmtIndex:usize,
+	pub StmtIndex: usize,
 
 	/// A clone of the initialiser expression.
-	pub Initializer:syn::Expr,
+	pub Initializer: syn::Expr,
 
 	/// The type annotation the binding carried, if any; the inliner emits it
 	/// around the replacement so generic inference still resolves.
-	pub Type:Option<syn::Type>,
+	pub Type: Option<syn::Type>,
 }

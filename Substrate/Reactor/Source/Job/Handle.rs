@@ -35,62 +35,47 @@ use super::{
 	JobError_Impl::JobError,
 	Snapshot_Impl::Snapshot,
 };
-
 use crate::{Actor::ReactorHandle, Latest, RequestKey};
 
 /// Cheap cloneable handle to one running job broker.
 pub struct Handle<K, T, E>
 where
 	K: Send + Sync + 'static,
-
 	T: Send + 'static,
-
 	E: Send + Sync + 'static, {
-
 	/// Shared actor handle and view.
-	inner:Arc<HandleInner<K, T, E>>,
+	inner: Arc<HandleInner<K, T, E>>,
 }
 
 /// State shared by every clone of one handle.
 struct HandleInner<K, T, E>
 where
 	K: Send + Sync + 'static,
-
 	T: Send + 'static,
-
 	E: Send + Sync + 'static, {
-
 	/// Bounded command mailbox of the session actor.
-	actor:ReactorHandle<Command<K, T, E>>,
+	actor: ReactorHandle<Command<K, T, E>>,
 
 	/// Latest published snapshot.
-	view:Latest<Arc<Snapshot<K, E>>>,
+	view: Latest<Arc<Snapshot<K, E>>>,
 }
 
 impl<K, T, E> Clone for Handle<K, T, E>
 where
 	K: Send + Sync + 'static,
-
 	T: Send + 'static,
-
 	E: Send + Sync + 'static,
-
 {
-
-	fn clone(&self) -> Self { Self { inner:self.inner.clone() } }
+	fn clone(&self) -> Self { Self { inner: self.inner.clone() } }
 }
 
 impl<K, T, E> std::fmt::Debug for Handle<K, T, E>
 where
 	K: Send + Sync + 'static,
-
 	T: Send + 'static,
-
 	E: Send + Sync + 'static,
-
 {
-
-	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		formatter
 			.debug_struct("Job::Handle")
 			.field("closed", &self.is_closed())
@@ -101,13 +86,9 @@ where
 impl<K, T, E> Drop for HandleInner<K, T, E>
 where
 	K: Send + Sync + 'static,
-
 	T: Send + 'static,
-
 	E: Send + Sync + 'static,
-
 {
-
 	fn drop(&mut self) {
 		if self.actor.is_closed() || self.view.borrow().closed {
 			return;
@@ -120,7 +101,6 @@ where
 
 			let _ = Hosted::Execution::Spawn::Owned(
 				Hosted::Execution::Lane::ExecutionLane::Background,
-
 				async move {
 					let _ = actor.send(Command::Shutdown { reply }).await;
 				},
@@ -134,13 +114,9 @@ where
 impl<K, T, E> Handle<K, T, E>
 where
 	K: Send + Sync + 'static,
-
 	T: Send + 'static,
-
 	E: Send + Sync + 'static,
-
 {
-
 	/// Subscribe to every published snapshot (latest value wins).
 	pub fn subscribe(&self) -> watch::Receiver<Arc<Snapshot<K, E>>> {
 		self.inner.view.subscribe()
@@ -155,20 +131,16 @@ where
 impl<K, T, E> Handle<K, T, E>
 where
 	K: Clone + Ord + Send + Sync + 'static,
-
 	T: Clone + Send + 'static,
-
 	E: Clone + Send + Sync + 'static,
-
 {
-
 	/// Build a handle over an actor and its published view.
 	pub(super) fn new(
-		actor:ReactorHandle<Command<K, T, E>>,
+		actor: ReactorHandle<Command<K, T, E>>,
 
-		view:Latest<Arc<Snapshot<K, E>>>,
+		view: Latest<Arc<Snapshot<K, E>>>,
 	) -> Self {
-		Self { inner:Arc::new(HandleInner { actor, view }) }
+		Self { inner: Arc::new(HandleInner { actor, view }) }
 	}
 
 	/// The newest published broker snapshot (lock-free, never awaits).
@@ -177,13 +149,16 @@ where
 	}
 
 	/// Submit a job for `key`, joining the live flight when one exists.
-	pub async fn submit<F, Fut>(&self, key:K, job:F) -> Result<T, JobError<E>>
+	pub async fn submit<F, Fut>(
+		&self,
+		key: K,
+		job: F,
+	) -> Result<T, JobError<E>>
 	where
 		F: FnOnce(CancelToken) -> Fut + Send + 'static,
-
 		Fut: Future<Output = Result<T, E>> + Send + 'static, {
-		let factory:JobFactory<T, E> =
-			Box::new(move |token:CancelToken| -> JobFuture<T, E> {
+		let factory: JobFactory<T, E> =
+			Box::new(move |token: CancelToken| -> JobFuture<T, E> {
 				Box::pin(job(token))
 			});
 
@@ -191,7 +166,7 @@ where
 
 		self.inner
 			.actor
-			.send(Command::Submit { key, reply, job:factory })
+			.send(Command::Submit { key, reply, job: factory })
 			.await
 			.map_err(|_| JobError::Closed)?;
 
@@ -203,7 +178,7 @@ where
 	}
 
 	/// Cancel one live operation by its generational key.
-	pub async fn cancel(&self, op:RequestKey) -> Result<bool, JobError<E>> {
+	pub async fn cancel(&self, op: RequestKey) -> Result<bool, JobError<E>> {
 		let (reply, response) = oneshot::channel();
 
 		self.inner
@@ -216,7 +191,7 @@ where
 	}
 
 	/// Cancel the live flight for a logical key.
-	pub async fn cancel_key(&self, key:K) -> Result<bool, JobError<E>> {
+	pub async fn cancel_key(&self, key: K) -> Result<bool, JobError<E>> {
 		let (reply, response) = oneshot::channel();
 
 		self.inner

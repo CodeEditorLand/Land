@@ -6,17 +6,16 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("round-value");
 
 	let One = LibraryStore::Flow::Rail::Type {
-		Digest:String::from("d1"),
+		Digest: String::from("d1"),
 
-		ID:String::from("cap/One"),
+		ID: String::from("cap/One"),
 
-		Seq:1,
+		Seq: 1,
 
-		State:String::from("On"),
+		State: String::from("On"),
 	};
 
 	LibraryStore::Flow::Rail::Write(&Fixture.Store(), &[One])
@@ -33,13 +32,13 @@ fn Fn() {
 	assert_eq!(Second.State, First.State);
 
 	let Changed = LibraryStore::Flow::Rail::Type {
-		Digest:String::from("d2"),
+		Digest: String::from("d2"),
 
-		ID:String::from("cap/One"),
+		ID: String::from("cap/One"),
 
-		Seq:2,
+		Seq: 2,
 
-		State:String::from("Off"),
+		State: String::from("Off"),
 	};
 
 	LibraryStore::Flow::Rail::Write(&Fixture.Store(), &[Changed])

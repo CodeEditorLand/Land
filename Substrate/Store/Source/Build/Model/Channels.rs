@@ -2,14 +2,13 @@
 
 /// Render the Channel projection.
 pub fn Fn(
-	Element:&str,
+	Element: &str,
 
-	Revision:&str,
+	Revision: &str,
 
-	Rows:&[crate::Contract::Channel::Type],
+	Rows: &[crate::Contract::Channel::Type],
 ) -> String {
-
-	let Table:Vec<Vec<String>> = Rows
+	let Table: Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
 			vec![
@@ -23,13 +22,9 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
-
 		"Channels",
-
 		Revision,
-
 		&["ID", "Service", "Side", "Module:Line"],
-
 		&Table,
 	)
 }

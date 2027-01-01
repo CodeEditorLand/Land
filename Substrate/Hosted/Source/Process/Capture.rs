@@ -23,24 +23,22 @@
 /// Bounded captured bytes plus the totals that explain truncation.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Capture {
-
 	/// Bytes kept, at most the configured limit.
-	pub Bytes:Vec<u8>,
+	pub Bytes: Vec<u8>,
 
 	/// Every byte read from the stream, kept or not.
-	pub Total:u64,
+	pub Total: u64,
 
 	/// Whether any byte was dropped because the limit was reached.
-	pub Truncated:bool,
+	pub Truncated: bool,
 }
 
 impl Capture {
-
 	/// An empty capture.
 	pub fn New() -> Self { Self::default() }
 
 	/// Appends `Bytes` under a total kept-bytes `Limit`.
-	pub fn Push(&mut self, Bytes:&[u8], Limit:usize) {
+	pub fn Push(&mut self, Bytes: &[u8], Limit: usize) {
 		self.Total = self.Total.saturating_add(Bytes.len() as u64);
 
 		let Room = Limit.saturating_sub(self.Bytes.len());
@@ -63,7 +61,7 @@ impl Capture {
 	}
 
 	/// Counts `Bytes` in `Total` without keeping or truncating any bytes.
-	pub fn Count(&mut self, Bytes:&[u8]) {
+	pub fn Count(&mut self, Bytes: &[u8]) {
 		self.Total = self.Total.saturating_add(Bytes.len() as u64);
 	}
 

@@ -5,23 +5,22 @@
 //! - `Fn` provides the `Row` fixture.
 
 pub fn Fn(
-	Service:&str,
+	Service: &str,
 
-	Symbol:&str,
+	Symbol: &str,
 
-	Module:&str,
+	Module: &str,
 
-	Context:&str,
+	Context: &str,
 ) -> LibraryStore::Projection::Consumer::Type {
-
 	LibraryStore::Projection::Consumer::Type {
-		Context:String::from(Context),
+		Context: String::from(Context),
 
-		Module:String::from(Module),
+		Module: String::from(Module),
 
-		Service:String::from(Service),
+		Service: String::from(Service),
 
-		Symbol:String::from(Symbol),
+		Symbol: String::from(Symbol),
 	}
 }
 

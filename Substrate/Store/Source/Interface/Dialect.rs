@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Dialect` rows `{ Name, Version, Operations, Digest }` MUST be a valid
-//!   `Composite::Vocabulary::Dialect::Dialect::DialectDialect` and carry the digest of
-//!   their own text form.
+//!   `Composite::Vocabulary::Dialect::Dialect::DialectDialect` and carry the
+//!   digest of their own text form.
 //! - A row without a name, version, operation list or digest, a name without a
 //!   namespace dot, a duplicate operation, or a stale digest MUST be refused.
 //!

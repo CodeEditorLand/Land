@@ -6,8 +6,7 @@
 /// `.unwrap(`, `panic!`, `todo!`, `unimplemented!` or `unreachable!`: a
 /// refusal is returned by the expander instead. The explicit `Fatal` and
 /// `Invariant` declarations are the only allowlisted names.
-pub(in crate::Pipeline::Table) fn Fn(Each:&Declaration) -> Result<(), String> {
-
+pub(in crate::Pipeline::Table) fn Fn(Each: &Declaration) -> Result<(), String> {
 	if matches!(Each.Body.Name.as_str(), "Fatal" | "Invariant") {
 		return Ok(());
 	}
@@ -28,6 +27,9 @@ pub(in crate::Pipeline::Table) fn Fn(Each:&Declaration) -> Result<(), String> {
 }
 
 use crate::{
-	Declare::Block::{Body::BlockBodyEnumType as Body, Declaration::BlockDeclaration as Declaration},
+	Declare::Block::{
+		Body::BlockBodyEnumType as Body,
+		Declaration::BlockDeclaration as Declaration,
+	},
 	Pipeline::Table::Check_Panic::Fn as Check_Panic,
 };

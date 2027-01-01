@@ -2,18 +2,15 @@
 
 /// Render one model type tail through OXC and return its text.
 pub(in crate::TypeScript::Machine) fn Fn(
-	Type:&Model::Type::TypeScriptModelEnum,
+	Type: &Model::Type::TypeScriptModelEnum,
 
-	Allocator:&Allocator,
+	Allocator: &Allocator,
 ) -> Result<String, String> {
-
 	let Built = Build_Type(Type, Allocator)?;
 
 	let mut Parsed = crate::TypeScript::Parse::Fn::Fn(
 		Allocator,
-
 		"type __Tail = 0;",
-
 		SourceType::ts(),
 	);
 
@@ -39,7 +36,6 @@ pub(in crate::TypeScript::Machine) fn Fn(
 use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -65,9 +61,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

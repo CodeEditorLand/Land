@@ -4,7 +4,7 @@
 ///
 /// Keyed by `Element/From/Kind`, so re-declaring the same need replaces it and
 /// two different needs for one kind from different producers can coexist.
-pub const Const:TableDefinition<'static, &'static str, &'static [u8]> =
+pub const Const: TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Claim");
 
 use redb::TableDefinition;

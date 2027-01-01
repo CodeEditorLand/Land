@@ -13,28 +13,25 @@
 /// The single item whose id matches, `None` when empty, or a refusal naming
 /// the subject, noun and matching ids when more than one matches.
 pub fn Fn<'a, T>(
-	Items:&'a [T],
+	Items: &'a [T],
 
-	ID:impl Fn(&T) -> &str,
+	ID: impl Fn(&T) -> &str,
 
-	Subject:&str,
+	Subject: &str,
 
-	Noun:&str,
+	Noun: &str,
 ) -> Result<Option<&'a T>, String> {
-
 	match Items {
 		[] => Ok(None),
 
 		[One] => Ok(Some(One)),
 
 		Many => {
-			let IDs:Vec<&str> = Many.iter().map(|Each| ID(Each)).collect();
+			let IDs: Vec<&str> = Many.iter().map(|Each| ID(Each)).collect();
 
 			Err(format!(
 				"{Subject} has {} {Noun}: {}",
-
 				Many.len(),
-
 				IDs.join(", ")
 			))
 		},

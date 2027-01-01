@@ -2,16 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `env_derive_streams_large_sources_and_skips_invalid` case as authored.
+//! - `Fn` pins the `env_derive_streams_large_sources_and_skips_invalid` case as
+//!   authored.
 
 #[test]
 fn Fn() {
-
 	let F = Fixture::New("env-stream");
 
 	let Root = &F.Root;
 
-	let mut Env = String::from("# header\nProductFlavor=macos-arm64-desktop\nTierDataFolderName=\".from-env\"\nProductInvalidOnly=bad\n");
+	let mut Env = String::from(
+		"# header\nProductFlavor=macos-arm64-desktop\nTierDataFolderName=\".from-env\"\nProductInvalidOnly=bad\n",
+	);
 
 	for Index in 0..3000 {
 		Env.push_str(&format!("# filler {Index}\n"));
@@ -23,7 +25,6 @@ fn Fn() {
 
 	std::fs::write(
 		Root.join(".env.LandBroken"),
-
 		b"ProductBroken=1\n\xff\xfe\n",
 	)
 	.expect("broken env file");
@@ -51,14 +52,14 @@ fn Fn() {
 
 	std::fs::write(
 		&Invalid,
-
 		b"const Bad = env!(\"ProductInvalidOnly\");\n\xff\xfe\n",
 	)
 	.expect("invalid source file");
 
-	let Rows = LibraryStore::Runtime::Env::Derive::Fn(Root).expect("derive env");
+	let Rows =
+		LibraryStore::Runtime::Env::Derive::Fn(Root).expect("derive env");
 
-	let Find = |Key:&str| Rows.iter().find(|Each| Each.Key == Key).cloned();
+	let Find = |Key: &str| Rows.iter().find(|Each| Each.Key == Key).cloned();
 
 	let Flavor = Find("ProductFlavor").expect("ProductFlavor row");
 
@@ -66,29 +67,27 @@ fn Fn() {
 
 	assert_eq!(Flavor.Profiles, vec!["LandLocal".to_string()]);
 
-	assert_eq!(
-		Flavor.Reader,
-
-		"Element/Alpha/Configuration/Source/Large.ts"
-	);
+	assert_eq!(Flavor.Reader, "Element/Alpha/Configuration/Source/Large.ts");
 
 	assert_eq!(Flavor.Verdict, "Read");
 
 	assert_eq!(
 		Find("TierDataFolderName").expect("TierDataFolderName row").Value,
-
 		".from-env"
 	);
 
 	assert_eq!(
 		Find("ProductTail").expect("ProductTail row").Reader,
-
 		"Element/Alpha/Configuration/Source/Large.ts"
 	);
 
-	assert!(Find("ProductBroken").is_none(), "invalid UTF-8 env file must be skipped whole");
+	assert!(
+		Find("ProductBroken").is_none(),
+		"invalid UTF-8 env file must be skipped whole"
+	);
 
-	let Invalid_Only = Find("ProductInvalidOnly").expect("ProductInvalidOnly row");
+	let Invalid_Only =
+		Find("ProductInvalidOnly").expect("ProductInvalidOnly row");
 
 	assert_eq!(Invalid_Only.Reader, "");
 
@@ -104,21 +103,19 @@ fn Fn() {
 
 	assert!(
 		!Keys.iter().any(|Each| Each == "ProductInvalidOnly"),
-
 		"invalid UTF-8 source must contribute no keys"
 	);
 
 	// The source scan runs concurrently on native targets; repeated and
 	// concurrent derivations must return the identical ordered rows.
 	assert_eq!(
-		LibraryStore::Runtime::Env::Derive::Fn(Root).expect("repeated derive env"),
-
+		LibraryStore::Runtime::Env::Derive::Fn(Root)
+			.expect("repeated derive env"),
 		Rows,
-
 		"repeated env derivation equals the first pass"
 	);
 
-	let Handles:Vec<_> = (0..4)
+	let Handles: Vec<_> = (0..4)
 		.map(|_| {
 			let Root = Root.to_path_buf();
 
@@ -132,9 +129,7 @@ fn Fn() {
 	for Handle in Handles {
 		assert_eq!(
 			Handle.join().expect("env derive worker"),
-
 			Rows,
-
 			"concurrent env derivation equals the sequential rows"
 		);
 	}

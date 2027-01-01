@@ -3,19 +3,18 @@
 /// The stored seed sequence: the boot `Advance` invocation under the face-0
 /// root.
 pub(super) fn Fn() -> Vec<Type> {
-
 	let Root = Spatial::Cell::Address::Key::Fn(1u64 << 60);
 
 	let mut Row = Type {
-		Digest:String::new(),
+		Digest: String::new(),
 
-		ID:String::from("S2Sequence/Boot.Advance"),
+		ID: String::from("S2Sequence/Boot.Advance"),
 
-		Path:Root.clone(),
+		Path: Root.clone(),
 
-		Region:Root,
+		Region: Root,
 
-		Steps:vec![String::from("Boot.Advance.Invoke")],
+		Steps: vec![String::from("Boot.Advance.Invoke")],
 	};
 
 	Row.Digest = Digest_For::Fn(&Row);

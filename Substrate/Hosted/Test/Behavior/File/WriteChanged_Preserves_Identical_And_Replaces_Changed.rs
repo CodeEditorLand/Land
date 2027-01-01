@@ -11,7 +11,6 @@
 /// the target, then replaces differing bytes atomically.
 #[test]
 fn Fn() {
-
 	let Root = crate::Support::Root::Fn("HostedWriteChanged");
 
 	let At = Root.join("nested").join("table.json");
@@ -19,13 +18,11 @@ fn Fn() {
 	assert!(
 		Hosted::File::WriteChanged::Fn(&At, "{\"first\":1}")
 			.expect("first write must succeed"),
-
 		"a missing target must be written"
 	);
 
 	assert_eq!(
 		std::fs::read_to_string(&At).expect("read first"),
-
 		"{\"first\":1}"
 	);
 
@@ -48,7 +45,6 @@ fn Fn() {
 	assert!(
 		!Hosted::File::WriteChanged::Fn(&At, "{\"first\":1}")
 			.expect("identical write must succeed"),
-
 		"identical bytes must report unchanged"
 	);
 
@@ -61,24 +57,21 @@ fn Fn() {
 
 	assert_eq!(
 		std::fs::read_to_string(&At).expect("read identical"),
-
 		"{\"first\":1}"
 	);
 
 	assert!(
 		Hosted::File::WriteChanged::Fn(&At, "{\"second\":2}")
 			.expect("changed write must succeed"),
-
 		"differing bytes must report changed"
 	);
 
 	assert_eq!(
 		std::fs::read_to_string(&At).expect("read second"),
-
 		"{\"second\":2}"
 	);
 
-	let Leftovers:Vec<_> = std::fs::read_dir(At.parent().expect("parent"))
+	let Leftovers: Vec<_> = std::fs::read_dir(At.parent().expect("parent"))
 		.expect("list")
 		.filter_map(|Entry| Entry.ok())
 		.filter(|Entry| Entry.file_name().to_string_lossy().ends_with(".tmp"))

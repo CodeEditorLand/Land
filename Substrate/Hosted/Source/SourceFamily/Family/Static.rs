@@ -9,4 +9,4 @@
 //! - A label only; classification lives in `Classify::Fn`.
 
 /// Static witness family (`Policy.json` / `Unobservable.json`).
-pub const Const:&str = "Static";
+pub const Const: &str = "Static";

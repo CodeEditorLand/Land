@@ -291,7 +291,7 @@ WebSocket transport, gated off by default. | |
 timeout race. | | `Element/Wind/Source/IPC/ChannelRoute.ts` | Maps a VS Code
 channel name to a [`Mountain`][Mountain] ⛰️ route prefix. | |
 `Element/Wind/Source/IPC/ChannelRouteMap.ts` | Generated alias, tier and swallow
-mirrors of the [Common][Common] 🧑🏻‍🏭 channel registry. | |
+mirrors of the [`Common`][Common] 🧑🏻‍🏭 channel registry. | |
 `Element/Wind/Source/IPC/Channel.ts`, `Element/Wind/Source/IPC/ChannelRoute.ts`
 | Refusal sentinel: there is no stub table; every channel routes to
 [`Mountain`][Mountain] ⛰️ or [`Cocoon`][Cocoon] 🦋, and an unhandled channel
@@ -425,7 +425,7 @@ individual channels route independently.
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | [`Mountain`][Mountain] ⛰️ | Default. All `channel.call()` invocations route to [Mountain][Mountain] via Tauri `MountainIPCInvoke`.                           |
 | `NodeDeferred`            | [Mountain][Mountain] ⛰️ first; if [Mountain][Mountain] returns `undefined` or has no handler, falls through to `cocoon:request`. |
-| `Node`                    | All calls bypass [Mountain][Mountain] ⛰️ and go directly to [Cocoon][Cocoon] 🦋 via the `cocoon:request` gRPC bridge.            |
+| `Node`                    | All calls bypass [Mountain][Mountain] ⛰️ and go directly to [`Cocoon`][Cocoon] 🦋 via the `cocoon:request` gRPC bridge.            |
 
 Per-subsystem tier variables (all default to [`Mountain`][Mountain] ⛰️ unless
 noted):

@@ -26,18 +26,15 @@ use super::{
 impl<T, E> Operations<T, E>
 where
 	T: Clone + Send + 'static,
-
 	E: Clone + Send + 'static,
-
 {
-
 	/// Admit `future` as an operation bounded by `timeout`.
 	pub async fn submit_timeout<Fut>(
 		&self,
 
-		future:Fut,
+		future: Fut,
 
-		timeout:Duration,
+		timeout: Duration,
 	) -> Result<OperationHandle<T, E>, SubmitError<Fut>>
 	where
 		Fut: Future<Output = Result<T, E>> + Send + 'static, {
@@ -59,15 +56,11 @@ where
 
 		Ok(Admit_Impl::admit(
 			&self.inner,
-
 			permit,
-
-			move |_attempt:u32| {
+			move |_attempt: u32| {
 				slot.take().expect("a single-attempt operation is polled once")
 			},
-
 			RetryPolicy::none(),
-
 			Some(timeout),
 		))
 	}

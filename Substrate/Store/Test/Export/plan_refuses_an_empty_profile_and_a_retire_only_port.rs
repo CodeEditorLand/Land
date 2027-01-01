@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Port = LibraryStore::Workflow::Port::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Procedure/Export")
@@ -16,26 +15,22 @@ fn Fn() {
 	assert_eq!(
 		LibraryStore::Workflow::Procedure::Plan::Fn(&Port, "", "input-abc")
 			.unwrap_err(),
-
 		"a procedure plan needs a profile"
 	);
 
 	assert_eq!(
 		LibraryStore::Workflow::Procedure::Plan::Fn(
 			&LibraryStore::Workflow::Port::Type {
-				Hooks:vec![String::from("retire")],
+				Hooks: vec![String::from("retire")],
 
-				ID:String::from("Procedure/Retire"),
+				ID: String::from("Procedure/Retire"),
 
 				..Port.clone()
 			},
-
 			"debug-mountain",
-
 			"input-abc",
 		)
 		.unwrap_err(),
-
 		"port `Procedure/Retire` declares no steps"
 	);
 }

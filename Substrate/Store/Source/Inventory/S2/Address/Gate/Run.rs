@@ -1,8 +1,7 @@
 //! # LibraryStore::Inventory::S2::Address::Gate::Run
 
 /// Read the five S2 tables from the store and run the closure check.
-pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
-
+pub fn Fn(Store: &Path) -> Result<Vec<String>, String> {
 	let Shapes = S2::Family::Shape::Read(Store)?;
 
 	let Invocations = S2::Family::Invocation::Read(Store)?;

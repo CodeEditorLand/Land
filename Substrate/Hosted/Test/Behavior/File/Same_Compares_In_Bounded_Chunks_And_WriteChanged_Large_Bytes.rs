@@ -16,19 +16,17 @@
 /// for large multi-chunk targets.
 #[test]
 fn Fn() {
-
 	let Root = crate::Support::Root::Fn("HostedFileSameLarge");
 
 	let At = Root.join("large.bin");
 
-	let Bytes:Vec<u8> =
+	let Bytes: Vec<u8> =
 		(0..200_000usize).map(|Index| ((Index * 17) % 253) as u8).collect();
 
 	std::fs::write(&At, &Bytes).unwrap();
 
 	assert!(
 		Hosted::File::Same::Fn(&At, &Bytes),
-
 		"identical large bytes compare equal"
 	);
 
@@ -38,13 +36,11 @@ fn Fn() {
 
 	assert!(
 		!Hosted::File::Same::Fn(&At, &Differing),
-
 		"a differing chunk is detected"
 	);
 
 	assert!(
 		!Hosted::File::Same::Fn(&At, &Bytes[..Bytes.len() - 1]),
-
 		"a longer target is detected"
 	);
 
@@ -52,33 +48,29 @@ fn Fn() {
 
 	assert!(
 		!Hosted::File::Same::Fn(&At, &Longer),
-
 		"a shorter target is detected"
 	);
 
 	assert!(
 		!Hosted::File::Same::Fn(&Root.join("missing.bin"), b"x"),
-
 		"a missing target is not equal"
 	);
 
 	assert!(
 		!Hosted::File::WriteChangedBytes::Fn(&At, &Bytes)
 			.expect("identical large write"),
-
 		"identical large bytes report unchanged"
 	);
 
 	assert!(
 		Hosted::File::WriteChangedBytes::Fn(&At, &Differing)
 			.expect("differing large write"),
-
 		"differing large bytes report changed"
 	);
 
 	assert_eq!(std::fs::read(&At).expect("read changed"), Differing);
 
-	let Leftovers:Vec<_> = std::fs::read_dir(&Root)
+	let Leftovers: Vec<_> = std::fs::read_dir(&Root)
 		.expect("list")
 		.filter_map(|Entry| Entry.ok())
 		.filter(|Entry| Entry.file_name().to_string_lossy().ends_with(".tmp"))
@@ -93,7 +85,6 @@ fn Fn() {
 /// UTF-8 with the same error kind as `read_to_string`.
 #[test]
 fn Text() {
-
 	let Root = crate::Support::Root::Fn("HostedFileSameText");
 
 	let At = Root.join("large.txt");
@@ -104,7 +95,6 @@ fn Text() {
 
 	assert!(
 		Hosted::File::Same::Text(&At, &Text).expect("equal text"),
-
 		"identical large text compares equal"
 	);
 
@@ -112,20 +102,18 @@ fn Text() {
 
 	assert!(
 		!Hosted::File::Same::Text(&At, &Differing).expect("differing text"),
-
 		"differing text is detected"
 	);
 
 	assert!(
 		!Hosted::File::Same::Text(&At, &Text[..Text.len() - 1])
 			.expect("shorter text"),
-
 		"a longer target is detected"
 	);
 
 	assert!(
-		!Hosted::File::Same::Text(&At, &format!("{Text}x")).expect("longer text"),
-
+		!Hosted::File::Same::Text(&At, &format!("{Text}x"))
+			.expect("longer text"),
 		"a shorter target is detected"
 	);
 
@@ -138,7 +126,7 @@ fn Text() {
 
 	let mut Bad = vec![b'a'; 190_000];
 
-	Bad.push(0xff);
+	Bad.push(0xFF);
 
 	std::fs::write(&Invalid, &Bad).unwrap();
 

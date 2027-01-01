@@ -2,13 +2,12 @@
 
 /// Digest of a table's rows read through its `Read`: the same canonical form
 /// as `Family::Table_Digest` for families not registered in `Family::All()`.
-pub(super) fn Fn<T:serde::Serialize>(
-	Rows:&[T],
+pub(super) fn Fn<T: serde::Serialize>(
+	Rows: &[T],
 
-	Key:impl Fn(&T) -> String,
+	Key: impl Fn(&T) -> String,
 ) -> String {
-
-	let Typed:Vec<Tabular::Record::Codec::Row> = Rows
+	let Typed: Vec<Tabular::Record::Codec::Row> = Rows
 		.iter()
 		.filter_map(|Each| {
 			crate::Foundation::Family::Codec::Project(&Key(Each), Each).ok()

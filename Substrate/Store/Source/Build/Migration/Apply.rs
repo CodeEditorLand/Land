@@ -6,18 +6,16 @@
 /// unlisted change is refused by name; a matching or absent schema is a no-op
 /// (`Ok(false)`).
 pub fn Fn(
-	Store:&Path,
+	Store: &Path,
 
-	Projection:&str,
+	Projection: &str,
 
-	Declared:&str,
+	Declared: &str,
 
-	Change:&str,
+	Change: &str,
 ) -> Result<bool, String> {
-
 	S!(Guard(
 		Operational::Migration::Safe::Fn(Change),
-
 		format!("schema change `{Change}` is not on the safe allow-list")
 	));
 
@@ -30,9 +28,7 @@ pub fn Fn(
 
 	crate::Foundation::Family::Write_Metadata::Fn(
 		Store,
-
 		&Tabular::Storage::Table::Metadata_For::Fn(Projection),
-
 		&serde_json::json!({ "Schema": Declared, "Scope": "global" }),
 	)?;
 

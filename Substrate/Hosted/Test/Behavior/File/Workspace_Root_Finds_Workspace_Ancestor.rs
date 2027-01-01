@@ -10,7 +10,6 @@
 /// `File::Workspace_Root::Fn` walks up to the `[workspace]` manifest.
 #[test]
 fn Fn() {
-
 	let Root = crate::Support::Root::Fn("HostedWorkspaceRoot");
 
 	let Nested = Root.join("Element").join("Nested");
@@ -26,7 +25,6 @@ fn Fn() {
 
 	std::fs::write(
 		Root.join("Cargo.toml"),
-
 		format!("# {Padding}\n[workspace]\nmembers = []\n"),
 	)
 	.expect("write large workspace manifest");
@@ -35,7 +33,7 @@ fn Fn() {
 
 	let mut Invalid = b"[workspace]\n".to_vec();
 
-	Invalid.extend_from_slice(&[0xffu8; 4]);
+	Invalid.extend_from_slice(&[0xFFu8; 4]);
 
 	std::fs::write(Nested.join("Cargo.toml"), Invalid)
 		.expect("write invalid nested manifest");
@@ -44,7 +42,6 @@ fn Fn() {
 
 	std::fs::write(
 		Nested.join("Cargo.toml"),
-
 		"[workspace.dependencies]\nfoo = \"1\"\n",
 	)
 	.expect("write dependency-only nested manifest");

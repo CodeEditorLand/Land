@@ -2,12 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Store>, <Label>, <Policy>) -> Result<Outcome::CompactOutcomeRow, String>`: an
-//!   absent database is `Ok(Reason::Absent)` and creates nothing; otherwise it
-//!   measures through `Evaluate::Fn` (one empty aborted write transaction for
-//!   redb's `DatabaseStats`, never a commit), records the skip outcome when
-//!   the policy thresholds or no-op suppression refuse compaction, and only for
-//!   an eligible database opens the single-writer handle through
+//! - `Fn(<Store>, <Label>, <Policy>) -> Result<Outcome::CompactOutcomeRow,
+//!   String>`: an absent database is `Ok(Reason::Absent)` and creates nothing;
+//!   otherwise it measures through `Evaluate::Fn` (one empty aborted write
+//!   transaction for redb's `DatabaseStats`, never a commit), records the skip
+//!   outcome when the policy thresholds or no-op suppression refuse compaction,
+//!   and only for an eligible database opens the single-writer handle through
 //!   `Tabular::Storage::Open::Access::Write` and calls redb
 //!   `Database::compact(CompactionMode::Balanced)`.
 //! - `Compacted` MUST be true when redb returned `true` or the measured file
@@ -28,31 +28,30 @@
 
 /// Evaluate and, when the thresholds pass, compact one redb database.
 pub fn Fn(
-	Store:&Path,
+	Store: &Path,
 
-	Label:&str,
+	Label: &str,
 
-	Policy:&Policy::CompactPolicy,
+	Policy: &Policy::CompactPolicy,
 ) -> Result<Outcome::CompactOutcomeRow, String> {
-
 	let Decision = match Evaluate::Fn(Store, Policy) {
 		Ok(Decision) => Decision,
 
 		Err(Problem) => {
 			let Outcome = Outcome::CompactOutcomeRow {
-				Path:Store.display().to_string(),
+				Path: Store.display().to_string(),
 
-				Label:Label.to_string(),
+				Label: Label.to_string(),
 
-				Reason:Reason::Failed,
+				Reason: Reason::Failed,
 
-				Compacted:false,
+				Compacted: false,
 
-				Reclaimed_Bytes:0,
+				Reclaimed_Bytes: 0,
 
-				Before:Usage::CompactUsage::default(),
+				Before: Usage::CompactUsage::default(),
 
-				After:None,
+				After: None,
 			};
 
 			Metrics::Record(&Outcome);
@@ -71,15 +70,15 @@ pub fn Fn(
 
 			Label,
 
-			Reason:Decision.Reason,
+			Reason: Decision.Reason,
 
-			Compacted:false,
+			Compacted: false,
 
-			Reclaimed_Bytes:0,
+			Reclaimed_Bytes: 0,
 
-			Before:Decision.Usage,
+			Before: Decision.Usage,
 
-			After:None,
+			After: None,
 		};
 
 		Metrics::Record(&Outcome);
@@ -98,15 +97,15 @@ pub fn Fn(
 
 				Label,
 
-				Reason:Reason::Failed,
+				Reason: Reason::Failed,
 
-				Compacted:false,
+				Compacted: false,
 
-				Reclaimed_Bytes:0,
+				Reclaimed_Bytes: 0,
 
 				Before,
 
-				After:None,
+				After: None,
 			};
 
 			Metrics::Record(&Outcome);
@@ -126,15 +125,15 @@ pub fn Fn(
 
 				Label,
 
-				Reason:Reason::Failed,
+				Reason: Reason::Failed,
 
-				Compacted:false,
+				Compacted: false,
 
-				Reclaimed_Bytes:0,
+				Reclaimed_Bytes: 0,
 
 				Before,
 
-				After:None,
+				After: None,
 			};
 
 			Metrics::Record(&Outcome);
@@ -162,7 +161,7 @@ pub fn Fn(
 
 		Reason,
 
-		Compacted:Progress,
+		Compacted: Progress,
 
 		Reclaimed_Bytes,
 
@@ -178,4 +177,12 @@ pub fn Fn(
 
 use std::path::Path;
 
-use super::{Decision::Reason, Evaluate, Measure, Metrics, Outcome, Policy, Usage};
+use super::{
+	Decision::Reason,
+	Evaluate,
+	Measure,
+	Metrics,
+	Outcome,
+	Policy,
+	Usage,
+};

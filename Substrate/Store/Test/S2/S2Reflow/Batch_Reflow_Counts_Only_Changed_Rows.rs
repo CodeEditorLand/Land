@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let Clean = S2::Family::Sequence::Defaults();
 
 	let mut Dirty = S2::Family::Flow::Defaults().remove(0);
@@ -15,9 +14,7 @@ fn Fn() {
 
 	let Outcome = S2::Address::Reflow::All::Fn(
 		&Clean,
-
 		&[Dirty],
-
 		&S2::Family::Shape::Defaults(),
 	);
 

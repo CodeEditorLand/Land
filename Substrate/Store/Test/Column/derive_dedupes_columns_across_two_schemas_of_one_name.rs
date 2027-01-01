@@ -7,59 +7,50 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("dedupe");
 
-	let Row = |ID:&str, Module:&str, Members:Vec<Schema::Member>| {
+	let Row = |ID: &str, Module: &str, Members: Vec<Schema::Member>| {
 		Schema::Type {
-			Derivation:"test".to_string(),
+			Derivation: "test".to_string(),
 
-			Extends:vec![],
+			Extends: vec![],
 
-			Holes:vec![],
+			Holes: vec![],
 
-			ID:ID.to_string(),
+			ID: ID.to_string(),
 
-			Kind:"interface".to_string(),
+			Kind: "interface".to_string(),
 
-			Line:Some(1),
+			Line: Some(1),
 
 			Members,
 
-			Module:Module.to_string(),
+			Module: Module.to_string(),
 
-			Name:"Position".to_string(),
+			Name: "Position".to_string(),
 
-			Side:"both".to_string(),
+			Side: "both".to_string(),
 
-			SourceSHA256:None,
+			SourceSHA256: None,
 		}
 	};
 
 	Schema::Write(
 		&At,
-
 		&[
 			Row(
 				"a#Position",
-
 				"a",
-
 				vec![
 					Member("line", "property", "readonly line: number;"),
-
 					Member("column", "property", "readonly column: number;"),
 				],
 			),
-
 			Row(
 				"b#Position",
-
 				"b",
-
 				vec![
 					Member("line", "property", "readonly line: number;"),
-
 					Member("offset", "property", "readonly offset: number;"),
 				],
 			),
@@ -73,7 +64,7 @@ fn Fn() {
 
 	assert_eq!(Column::Write(&At, &Rows).expect("writes deduped columns"), 3);
 
-	let Names:Vec<String> = Column::Columns::Fn(&At, "Position")
+	let Names: Vec<String> = Column::Columns::Fn(&At, "Position")
 		.expect("columns")
 		.into_iter()
 		.map(|Each| Each.Name)

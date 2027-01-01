@@ -16,47 +16,36 @@
 
 /// Scatters verified injective entries into a sparse destination map.
 pub fn Verified<R, V>(
-	Entries:&[Entry<R::SourceKey, V>],
+	Entries: &[Entry<R::SourceKey, V>],
 
-	Plan:&VerifiedToken<R>,
+	Plan: &VerifiedToken<R>,
 
-	Pool:super::Pool<'_>,
+	Pool: super::Pool<'_>,
 ) -> Result<
 	BBTreeMap<R::DestinationKey, V>,
-
 	RemapError<R::SourceKey, R::DestinationKey>,
-
 >
 where
 	R: RemapDescriptor + StructuralInjectivity + Sync,
-
 	R::DestinationKey: Ord + Send,
-
 	R::SourceKey: Ord + Send,
-
 	V: Clone + Send + Sync, {
-
 	super::GroupByKey::Fn(
 		Entries.to_vec(),
-
 		Plan.Plan(),
-
 		CollisionPolicy::<NeverCombine<V>>::Reject,
-
 		Pool,
 	)
 }
 
 struct NeverCombine<V> {
-
-	Marker:PhantomData<fn() -> V>,
+	Marker: PhantomData<fn() -> V>,
 }
 
 impl<V> Combine for NeverCombine<V> {
-
 	type Value = V;
 
-	fn Combine(&self, _Left:V, _Right:V) -> V {
+	fn Combine(&self, _Left: V, _Right: V) -> V {
 		unreachable!("Reject never combines")
 	}
 }

@@ -2,10 +2,9 @@
 
 #[test]
 fn Fn() {
-
 	let Manual = Manual_Clock::New(1_700_000_000_000);
 
-	let Clock:&dyn Clock = &Manual;
+	let Clock: &dyn Clock = &Manual;
 
 	assert_eq!(Clock.Wall_Millis(), 1_700_000_000_000);
 
@@ -66,19 +65,16 @@ fn Fn() {
 
 	assert_eq!(
 		Format::UTC_Millis(1_700_000_000_000),
-
 		"2023-11-14T22:13:20.000Z"
 	);
 
 	assert_eq!(
 		Format::Local_Millis(1_700_000_000_000, 120),
-
 		"2023-11-15T00:13:20.000+02:00"
 	);
 
 	assert_eq!(
 		Format::Local_Millis(1_700_000_000_000, -300),
-
 		"2023-11-14T17:13:20.000-05:00"
 	);
 
@@ -88,7 +84,6 @@ fn Fn() {
 
 	assert_eq!(
 		Format::UTC_Millis(1_709_164_800_000),
-
 		"2024-02-29T00:00:00.000Z"
 	);
 
@@ -99,12 +94,10 @@ fn Fn() {
 
 #[tokio::test]
 async fn Sleep_Resolves_Elapsed_Or_Cancelled() {
-
 	let Open = Cancellation::New();
 
 	assert_eq!(
 		Sleep(Duration::from_millis(5), &Open).await,
-
 		Sleep_Outcome::Elapsed
 	);
 
@@ -116,7 +109,6 @@ async fn Sleep_Resolves_Elapsed_Or_Cancelled() {
 
 	assert_eq!(
 		Sleep(Duration::from_secs(60), &Already).await,
-
 		Sleep_Outcome::Cancelled
 	);
 
@@ -132,7 +124,6 @@ async fn Sleep_Resolves_Elapsed_Or_Cancelled() {
 
 	let Outcome = tokio::time::timeout(
 		Duration::from_secs(2),
-
 		Sleep(Duration::from_secs(60), &During),
 	)
 	.await

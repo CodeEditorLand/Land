@@ -61,12 +61,11 @@ Family! {
 
 /// The host adapters the tree disperses for.
 fn Defaults_Decl() -> Vec<Type> {
-
 	vec![
 		Type {
-			ID:String::from("Tauri"),
+			ID: String::from("Tauri"),
 
-			Root:String::from("Contents/Resources"),
+			Root: String::from("Contents/Resources"),
 
 			// A directory, not a URL: the window loads the localhost plugin's
 			// dynamic URL (`WindowBuild`), and `tauri-plugin-localhost` serves
@@ -78,25 +77,22 @@ fn Defaults_Decl() -> Vec<Type> {
 			// `index.html`, `_astro` and `Static/Application/*` and a
 			// concurrent Sky rebuild cannot wipe them mid-compile; the Disk
 			// resources remain for `vscode-file://`, Cocoon and Worker.
-			FrontendDist:String::from("Target/frontend"),
+			FrontendDist: String::from("Target/frontend"),
 		},
-
 		Type {
-			ID:String::from("Tauri-Embed"),
+			ID: String::from("Tauri-Embed"),
 
-			Root:String::from("Contents/Resources"),
+			Root: String::from("Contents/Resources"),
 
-			FrontendDist:String::from("Target/frontend"),
+			FrontendDist: String::from("Target/frontend"),
 		},
-
 		Type {
-			ID:String::from("Node"),
+			ID: String::from("Node"),
 
-			Root:String::from("Element/Rest/Target/Microsoft/VSCode"),
+			Root: String::from("Element/Rest/Target/Microsoft/VSCode"),
 
-			FrontendDist:String::new(),
+			FrontendDist: String::new(),
 		},
-
 		// Tauri-Server: the `Server` route (`Workbench=Server`,
 		// `ExtensionHost=ServerNode`) and the `Remote` route
 		// (`Workbench=RemoteWeb`, whose window loads the local server URL when
@@ -107,19 +103,18 @@ fn Defaults_Decl() -> Vec<Type> {
 		// server URL (`ServerManagement`), so nothing is embedded in the
 		// binary and the shell stays small.
 		Type {
-			ID:String::from("Tauri-Server"),
+			ID: String::from("Tauri-Server"),
 
-			Root:String::from("Contents/Resources"),
+			Root: String::from("Contents/Resources"),
 
-			FrontendDist:String::from("http://127.0.0.1:8129/"),
+			FrontendDist: String::from("http://127.0.0.1:8129/"),
 		},
-
 		Type {
-			ID:String::from("Sky"),
+			ID: String::from("Sky"),
 
-			Root:String::from("/Static/Application"),
+			Root: String::from("/Static/Application"),
 
-			FrontendDist:String::new(),
+			FrontendDist: String::new(),
 		},
 	]
 }

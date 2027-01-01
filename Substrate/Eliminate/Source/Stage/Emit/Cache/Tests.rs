@@ -3,8 +3,7 @@
 use super::*;
 
 /// A fresh scratch root with an `out/` directory for one test.
-fn Scratch(Name:&str) -> PathBuf {
-
+fn Scratch(Name: &str) -> PathBuf {
 	let Root = TestSupport::Scratch::Dir::Fn("eliminate-emit-cache", Name);
 
 	let _ = std::fs::create_dir_all(Root.join("out"));
@@ -13,43 +12,40 @@ fn Scratch(Name:&str) -> PathBuf {
 }
 
 /// A cache context rooted at `Root` with explicit limits and fresh counters.
-fn Context_With(Root:&Path, Limits:Limits) -> Context {
-
+fn Context_With(Root: &Path, Limits: Limits) -> Context {
 	Context {
-		Dir:Root.join("cache"),
+		Dir: Root.join("cache"),
 
-		CWD:Root.to_path_buf(),
+		CWD: Root.to_path_buf(),
 
-		Workspace:Root.to_path_buf(),
+		Workspace: Root.to_path_buf(),
 
 		Limits,
 
-		Counters:Arc::new(Counters::default()),
+		Counters: Arc::new(Counters::default()),
 	}
 }
 
 /// A cache context rooted at `Root` with `Root/cache` as the cache directory.
-fn Context_For(Root:&Path) -> Context { Context_With(Root, Limits::default()) }
+fn Context_For(Root: &Path) -> Context { Context_With(Root, Limits::default()) }
 
 /// Limits with every size/age/entry cap disabled and immediate hit refresh.
 fn Uncapped() -> Limits {
-
 	Limits {
-		Max_Entries:0,
+		Max_Entries: 0,
 
-		Max_Age:None,
+		Max_Age: None,
 
-		Max_Bytes:None,
+		Max_Bytes: None,
 
-		Refresh:std::time::Duration::ZERO,
+		Refresh: std::time::Duration::ZERO,
 		..Limits::default()
 	}
 }
 
 /// Write one passthrough `.json` output through the cache; its bytes equal the
 /// input exactly, so tests control output sizes.
-fn Emit(Context:&Context, Root:&Path, Name:&str, Input:&str) -> PathBuf {
-
+fn Emit(Context: &Context, Root: &Path, Name: &str, Input: &str) -> PathBuf {
 	let At = Root.join("out").join(Name);
 
 	Write_At(Context, &At, Input, "Test").expect("emit");
@@ -58,14 +54,12 @@ fn Emit(Context:&Context, Root:&Path, Name:&str, Input:&str) -> PathBuf {
 }
 
 /// Read the record row for `Path`.
-fn Row(Context:&Context, Path:&str) -> Entry {
-
+fn Row(Context: &Context, Path: &str) -> Entry {
 	Read(&Context.Dir).get(Path).cloned().expect("row")
 }
 
 /// Set one row's last-used timestamp directly.
-fn Set_Used(Context:&Context, Path:&str, Used:u64) {
-
+fn Set_Used(Context: &Context, Path: &str, Used: u64) {
 	let Row = Read(&Context.Dir).get(Path).cloned().expect("row");
 
 	let Manager = Manager_For(Context);
@@ -76,17 +70,14 @@ fn Set_Used(Context:&Context, Path:&str, Used:u64) {
 	Manager
 		.Write_At(
 			&Key,
-
-			&Payload { Input:Row.Input.clone(), Output:Row.Output.clone() },
-
+			&Payload { Input: Row.Input.clone(), Output: Row.Output.clone() },
 			Used,
 		)
 		.expect("rewrite row");
 }
 
 /// Set a file's modification time to `Age` seconds before now.
-fn Age_File(At:&Path, Age:u64) {
-
+fn Age_File(At: &Path, Age: u64) {
 	std::fs::OpenOptions::new()
 		.write(true)
 		.open(At)
@@ -98,12 +89,11 @@ fn Age_File(At:&Path, Age:u64) {
 }
 
 /// A hex digest of `Byte` repeated 64 times.
-fn Digest_Of(Byte:char) -> String { std::iter::repeat_n(Byte, 64).collect() }
+fn Digest_Of(Byte: char) -> String { std::iter::repeat_n(Byte, 64).collect() }
 
 /// Every factor of the key changes the input digest; path spelling does not.
 #[test]
 fn Change_Key_With_Input_Path_And_Producer() {
-
 	let Root = Scratch("key");
 
 	let Context = Context_For(&Root);
@@ -126,7 +116,6 @@ fn Change_Key_With_Input_Path_And_Producer() {
 
 	assert_ne!(
 		Base.Input,
-
 		Key_Of(&At, "fn f() { let X = 6; g(X); }\n", "Test", &Context)
 			.expect("key")
 			.Input
@@ -134,13 +123,11 @@ fn Change_Key_With_Input_Path_And_Producer() {
 
 	assert_ne!(
 		Base.Input,
-
 		Key_Of(&At, Source, "Other", &Context).expect("key").Input
 	);
 
 	assert_ne!(
 		Base.Input,
-
 		Key_Of(&Root.join("out/Other.rs"), Source, "Test", &Context)
 			.expect("key")
 			.Input
@@ -155,7 +142,6 @@ fn Change_Key_With_Input_Path_And_Producer() {
 
 	assert_eq!(
 		Key_Of(&At, Source, "Test", &Context).expect("key").Input,
-
 		Base.Input
 	);
 
@@ -166,7 +152,6 @@ fn Change_Key_With_Input_Path_And_Producer() {
 /// corrupt or invalid payloads.
 #[test]
 fn Round_Trip_Sorted_Manifest_And_Recover_Corruption() {
-
 	let Root = Scratch("records");
 
 	let Context = Context_For(&Root);
@@ -175,11 +160,13 @@ fn Round_Trip_Sorted_Manifest_And_Recover_Corruption() {
 
 	assert!(Read(&Dir).is_empty());
 
-	let First = Entry { Input:Digest_Of('a'), Output:Digest_Of('b'), Used:11 };
+	let First =
+		Entry { Input: Digest_Of('a'), Output: Digest_Of('b'), Used: 11 };
 
-	let Last = Entry { Input:Digest_Of('c'), Output:Digest_Of('d'), Used:33 };
+	let Last =
+		Entry { Input: Digest_Of('c'), Output: Digest_Of('d'), Used: 33 };
 
-	let Mid = Entry { Input:Digest_Of('e'), Output:Digest_Of('f'), Used:22 };
+	let Mid = Entry { Input: Digest_Of('e'), Output: Digest_Of('f'), Used: 22 };
 
 	let Manager = Manager_For(&Context);
 
@@ -193,9 +180,10 @@ fn Round_Trip_Sorted_Manifest_And_Recover_Corruption() {
 		Manager
 			.Write_At(
 				&Key,
-
-				&Payload { Input:Row.Input.clone(), Output:Row.Output.clone() },
-
+				&Payload {
+					Input: Row.Input.clone(),
+					Output: Row.Output.clone(),
+				},
 				Row.Used,
 			)
 			.expect("write record");
@@ -205,7 +193,6 @@ fn Round_Trip_Sorted_Manifest_And_Recover_Corruption() {
 
 	assert_eq!(
 		Entries.keys().map(String::as_str).collect::<Vec<_>>(),
-
 		vec!["a/First.rs", "m/Mid.rs", "z/Last.rs"]
 	);
 
@@ -218,11 +205,8 @@ fn Round_Trip_Sorted_Manifest_And_Recover_Corruption() {
 	// Wrongly typed payload is ignored.
 	let First_Key = Hosted::Cache::Key::Key::Of(
 		NAMESPACE,
-
 		"a/First.rs",
-
 		FORMAT,
-
 		&First.Input,
 	)
 	.expect("key");
@@ -241,8 +225,7 @@ fn Round_Trip_Sorted_Manifest_And_Recover_Corruption() {
 	Manager
 		.Write(
 			&First_Key,
-
-			&Payload { Input:"not-hex".to_string(), Output:Digest_Of('b') },
+			&Payload { Input: "not-hex".to_string(), Output: Digest_Of('b') },
 		)
 		.expect("bad digest");
 
@@ -265,7 +248,6 @@ fn Round_Trip_Sorted_Manifest_And_Recover_Corruption() {
 /// behind, and a corrupt entry is a miss that is rewritten.
 #[test]
 fn Write_Manifest_Atomically_And_Recover_Tamper() {
-
 	let Root = Scratch("manifest");
 
 	let Context = Context_For(&Root);
@@ -276,9 +258,9 @@ fn Write_Manifest_Atomically_And_Recover_Tamper() {
 
 	let Manager = Manager_For(&Context);
 
-	let A = Entry { Input:Digest_Of('1'), Output:Digest_Of('2'), Used:7 };
+	let A = Entry { Input: Digest_Of('1'), Output: Digest_Of('2'), Used: 7 };
 
-	let B = Entry { Input:Digest_Of('3'), Output:Digest_Of('4'), Used:8 };
+	let B = Entry { Input: Digest_Of('3'), Output: Digest_Of('4'), Used: 8 };
 
 	for (Path, Row) in [("out/A.rs", &A), ("out/B.rs", &B)] {
 		let Key =
@@ -288,9 +270,10 @@ fn Write_Manifest_Atomically_And_Recover_Tamper() {
 		Manager
 			.Write_At(
 				&Key,
-
-				&Payload { Input:Row.Input.clone(), Output:Row.Output.clone() },
-
+				&Payload {
+					Input: Row.Input.clone(),
+					Output: Row.Output.clone(),
+				},
 				Row.Used,
 			)
 			.expect("write");
@@ -304,7 +287,7 @@ fn Write_Manifest_Atomically_And_Recover_Tamper() {
 
 	assert_eq!(Entries["out/B.rs"], B);
 
-	let Leftovers:Vec<String> = std::fs::read_dir(&Dir)
+	let Leftovers: Vec<String> = std::fs::read_dir(&Dir)
 		.expect("dir")
 		.flatten()
 		.map(|Each| Each.file_name().to_string_lossy().into_owned())
@@ -333,10 +316,10 @@ fn Write_Manifest_Atomically_And_Recover_Tamper() {
 /// existing output file.
 #[test]
 fn Require_All_Three_Freshness_Conditions() {
+	let Key = Key { Path: "out/A.rs".to_string(), Input: Digest_Of('a') };
 
-	let Key = Key { Path:"out/A.rs".to_string(), Input:Digest_Of('a') };
-
-	let Entry = Entry { Input:Digest_Of('a'), Output:Digest_Of('b'), Used:0 };
+	let Entry =
+		Entry { Input: Digest_Of('a'), Output: Digest_Of('b'), Used: 0 };
 
 	assert!(Fresh(Some(&Entry), &Key, Some(&Digest_Of('b'))));
 
@@ -347,10 +330,8 @@ fn Require_All_Three_Freshness_Conditions() {
 	assert!(!Fresh(None, &Key, Some(&Digest_Of('b'))));
 
 	assert!(!Fresh(
-		Some(&Entry { Input:Digest_Of('d'), Output:Digest_Of('b'), Used:0 }),
-
+		Some(&Entry { Input: Digest_Of('d'), Output: Digest_Of('b'), Used: 0 }),
 		&Key,
-
 		Some(&Digest_Of('b'))
 	));
 }
@@ -359,7 +340,6 @@ fn Require_All_Three_Freshness_Conditions() {
 /// changed input or a changed producer recomputes.
 #[test]
 fn Skip_Work_On_Hit_And_Recompute_On_Change() {
-
 	let Root = Scratch("flow");
 
 	let Context = Context_For(&Root);
@@ -395,7 +375,6 @@ fn Skip_Work_On_Hit_And_Recompute_On_Change() {
 
 	assert!(
 		!Write_At(&Context, &At, Input, "Test").expect("hit"),
-
 		"a cache hit reports unchanged"
 	);
 
@@ -457,7 +436,6 @@ fn Skip_Work_On_Hit_And_Recompute_On_Change() {
 /// answered from the recorded entry and output digest.
 #[test]
 fn Skip_Inliner_On_Hit_Even_For_Unparseable_Input() {
-
 	let Root = Scratch("skip-inliner");
 
 	let Context = Context_For(&Root);
@@ -479,19 +457,16 @@ fn Skip_Inliner_On_Hit_Even_For_Unparseable_Input() {
 	Manager
 		.Write_At(
 			&Manager_Key,
-
 			&Payload {
-				Input:Key.Input.clone(),
-				Output:Hosted::Digest::Bytes::Fn(Output.as_bytes()),
+				Input: Key.Input.clone(),
+				Output: Hosted::Digest::Bytes::Fn(Output.as_bytes()),
 			},
-
 			1,
 		)
 		.expect("seed record");
 
 	assert!(
 		!Write_At(&Context, &At, Input, "Test").expect("hit must not parse"),
-
 		"a hit reports unchanged"
 	);
 
@@ -504,7 +479,6 @@ fn Skip_Inliner_On_Hit_Even_For_Unparseable_Input() {
 /// existing path and never fails the emit.
 #[test]
 fn Fall_Back_On_Corrupt_Manifest_And_Unwritable_Cache() {
-
 	let Root = Scratch("fallback");
 
 	let Context = Context_For(&Root);
@@ -536,13 +510,11 @@ fn Fall_Back_On_Corrupt_Manifest_And_Unwritable_Cache() {
 
 	assert!(
 		!Begin_At(&Context, &At, Input, "Test").expect("plan").Hit,
-
 		"a corrupt entry is a plain miss"
 	);
 
 	assert!(
 		!Write_At(&Context, &At, Input, "Test").expect("rewrite"),
-
 		"the corrupt entry is rewritten and the identical output reports unchanged"
 	);
 
@@ -558,17 +530,14 @@ fn Fall_Back_On_Corrupt_Manifest_And_Unwritable_Cache() {
 	assert!(
 		Write_At(
 			&Context {
-				Dir:Blocked.join("cache"),
-				CWD:Blocked.clone(),
-				Workspace:Blocked.clone(),
-				Limits:Limits::default(),
-				Counters:Arc::new(Counters::default()),
+				Dir: Blocked.join("cache"),
+				CWD: Blocked.clone(),
+				Workspace: Blocked.clone(),
+				Limits: Limits::default(),
+				Counters: Arc::new(Counters::default()),
 			},
-
 			&Blocked_At,
-
 			Input,
-
 			"Test"
 		)
 		.expect("cache failure must not fail emit")
@@ -587,7 +556,6 @@ fn Fall_Back_On_Corrupt_Manifest_And_Unwritable_Cache() {
 /// gets its own sorted row and an existing output stays a hit.
 #[test]
 fn Give_Path_Change_Its_Own_Row_And_Miss_Removed_Output() {
-
 	let Root = Scratch("paths");
 
 	let Context = Context_For(&Root);
@@ -612,7 +580,6 @@ fn Give_Path_Change_Its_Own_Row_And_Miss_Removed_Output() {
 
 	assert_eq!(
 		Entries.keys().map(String::as_str).collect::<Vec<_>>(),
-
 		vec!["out/A.rs", "out/B.rs"]
 	);
 
@@ -627,8 +594,7 @@ fn Give_Path_Change_Its_Own_Row_And_Miss_Removed_Output() {
 
 /// One parity check: the cached path's first emit (a miss) and second emit (a
 /// hit) both match the uncached `Form` + `Save` bytes exactly.
-fn Parity(Name:&str, File:&str, Input:&str) {
-
+fn Parity(Name: &str, File: &str, Input: &str) {
 	let Root = Scratch(Name);
 
 	let Context = Context_For(&Root);
@@ -650,9 +616,7 @@ fn Parity(Name:&str, File:&str, Input:&str) {
 
 	assert_eq!(
 		std::fs::read(&Cached).expect("cached"),
-
 		std::fs::read(&Default).expect("default"),
-
 		"first cached emit must be byte-identical to the default path"
 	);
 
@@ -660,15 +624,12 @@ fn Parity(Name:&str, File:&str, Input:&str) {
 
 	assert!(
 		!Write_At(&Context, &Cached, Input, "Test").expect("cached hit"),
-
 		"second emit must report unchanged"
 	);
 
 	assert_eq!(
 		std::fs::read(&Cached).expect("cached"),
-
 		std::fs::read(&Default).expect("default"),
-
 		"hit must leave identical bytes"
 	);
 
@@ -679,12 +640,9 @@ fn Parity(Name:&str, File:&str, Input:&str) {
 /// the default path on both a miss and a hit.
 #[test]
 fn Match_Default_Form_And_Save_Path() {
-
 	Parity(
 		"parity-rust",
-
 		"Out.rs",
-
 		"//! # Generated module\n//! Docs.\n\
 		 pub fn First() -> usize {\n    let Alpha = 1usize;\n    let Beta = 2usize;\n    let Sum = Alpha + Beta;\n    Sum * 2\n}\n\
 		 pub fn Second() -> usize {\n    let Shared = 7usize;\n    Shared + Shared\n}\n",
@@ -709,7 +667,6 @@ fn Match_Default_Form_And_Save_Path() {
 /// repaired output, stays byte-identical to the uncached `Form` + `Save` path.
 #[test]
 fn Track_Hit_Miss_Repair_And_Parity_Counters() {
-
 	let Root = Scratch("counters");
 
 	let Context = Context_For(&Root);
@@ -728,7 +685,6 @@ fn Track_Hit_Miss_Repair_And_Parity_Counters() {
 
 	assert_eq!(
 		(Stats.Hits, Stats.Misses, Stats.Repairs, Stats.Pruned),
-
 		(0, 1, 0, 0)
 	);
 
@@ -738,7 +694,6 @@ fn Track_Hit_Miss_Repair_And_Parity_Counters() {
 
 	assert_eq!(
 		(Stats.Hits, Stats.Misses, Stats.Repairs, Stats.Pruned),
-
 		(1, 1, 0, 0)
 	);
 
@@ -753,7 +708,6 @@ fn Track_Hit_Miss_Repair_And_Parity_Counters() {
 
 	assert_eq!(
 		(Stats.Hits, Stats.Misses, Stats.Repairs, Stats.Pruned),
-
 		(1, 2, 1, 0)
 	);
 
@@ -768,7 +722,6 @@ fn Track_Hit_Miss_Repair_And_Parity_Counters() {
 
 	assert_eq!(
 		(Stats.Hits, Stats.Misses, Stats.Repairs, Stats.Pruned),
-
 		(1, 3, 2, 0)
 	);
 
@@ -782,7 +735,6 @@ fn Track_Hit_Miss_Repair_And_Parity_Counters() {
 
 	assert_eq!(
 		(Stats.Hits, Stats.Misses, Stats.Repairs, Stats.Pruned),
-
 		(1, 4, 2, 0)
 	);
 
@@ -797,7 +749,6 @@ fn Track_Hit_Miss_Repair_And_Parity_Counters() {
 
 	assert_eq!(
 		std::fs::read(&At).expect("cached"),
-
 		std::fs::read(&Default).expect("default")
 	);
 
@@ -809,17 +760,15 @@ fn Track_Hit_Miss_Repair_And_Parity_Counters() {
 /// path simply misses and re-emits identical bytes.
 #[test]
 fn Evict_By_Entries_And_Keep_Recently_Used() {
-
 	let Root = Scratch("evict-entries");
 
 	let Context = Context_With(
 		&Root,
-
 		Limits {
-			Max_Entries:2,
-			Max_Age:None,
-			Max_Bytes:None,
-			Refresh:std::time::Duration::ZERO,
+			Max_Entries: 2,
+			Max_Age: None,
+			Max_Bytes: None,
+			Refresh: std::time::Duration::ZERO,
 			..Limits::default()
 		},
 	);
@@ -858,7 +807,6 @@ fn Evict_By_Entries_And_Keep_Recently_Used() {
 
 	assert_eq!(
 		(Stats.Hits, Stats.Misses, Stats.Evicted, Stats.Pruned),
-
 		(1, 3, 1, 1)
 	);
 
@@ -888,17 +836,15 @@ fn Evict_By_Entries_And_Keep_Recently_Used() {
 /// always keeps the row just recorded even when it alone exceeds the cap.
 #[test]
 fn Evict_By_Bytes_Keeping_Newest_And_Outputs() {
-
 	let Root = Scratch("evict-bytes");
 
 	let Context = Context_With(
 		&Root,
-
 		Limits {
-			Max_Entries:0,
-			Max_Age:None,
-			Max_Bytes:Some(25),
-			Refresh:std::time::Duration::ZERO,
+			Max_Entries: 0,
+			Max_Age: None,
+			Max_Bytes: Some(25),
+			Refresh: std::time::Duration::ZERO,
 			..Limits::default()
 		},
 	);
@@ -957,17 +903,15 @@ fn Evict_By_Bytes_Keeping_Newest_And_Outputs() {
 /// a retired TSV manifest is inert and never read.
 #[test]
 fn Evict_By_Age_And_Prune_Legacy_Rows() {
-
 	let Root = Scratch("evict-age");
 
 	let Context = Context_With(
 		&Root,
-
 		Limits {
-			Max_Entries:0,
-			Max_Age:Some(std::time::Duration::from_secs(60)),
-			Max_Bytes:None,
-			Refresh:std::time::Duration::ZERO,
+			Max_Entries: 0,
+			Max_Age: Some(std::time::Duration::from_secs(60)),
+			Max_Bytes: None,
+			Refresh: std::time::Duration::ZERO,
 			..Limits::default()
 		},
 	);
@@ -1000,9 +944,7 @@ fn Evict_By_Age_And_Prune_Legacy_Rows() {
 	// The retired TSV manifest is inert: its rows are never read as entries.
 	let Legacy = format!(
 		"# land-emit-cache manifest v2\n{}\t{}\tout/Legacy.json\t0\n",
-
 		Digest_Of('a'),
-
 		Digest_Of('b')
 	);
 
@@ -1032,7 +974,6 @@ fn Evict_By_Age_And_Prune_Legacy_Rows() {
 /// their grace period and foreign files in the cache directory are untouched.
 #[test]
 fn Prune_Stale_Temps_And_Leave_Foreign_Files() {
-
 	let Root = Scratch("temps");
 
 	let Context = Context_With(&Root, Uncapped());
@@ -1082,7 +1023,7 @@ fn Prune_Stale_Temps_And_Leave_Foreign_Files() {
 	assert_eq!((Stats.Temps, Stats.Pruned), (2, 2));
 
 	// Our own writes leave no lock or manifest temp behind.
-	let Leftovers:Vec<String> = std::fs::read_dir(&Context.Dir)
+	let Leftovers: Vec<String> = std::fs::read_dir(&Context.Dir)
 		.expect("dir")
 		.flatten()
 		.map(|Each| Each.file_name().to_string_lossy().into_owned())
@@ -1098,16 +1039,14 @@ fn Prune_Stale_Temps_And_Leave_Foreign_Files() {
 /// output write; a stale lock is stolen by collection and removed.
 #[test]
 fn Skip_Recording_On_Lock_Contention_And_Steal_Stale_Lock() {
-
 	let Root = Scratch("lock");
 
 	let Context = Context_With(
 		&Root,
-
 		Limits {
-			Lock_Wait:std::time::Duration::from_millis(40),
-			Lock_Stale:std::time::Duration::from_secs(300),
-			Refresh:std::time::Duration::ZERO,
+			Lock_Wait: std::time::Duration::from_millis(40),
+			Lock_Stale: std::time::Duration::from_secs(300),
+			Refresh: std::time::Duration::ZERO,
 			..Uncapped()
 		},
 	);
@@ -1129,15 +1068,12 @@ fn Skip_Recording_On_Lock_Contention_And_Steal_Stale_Lock() {
 
 	assert!(
 		Read(&Context.Dir).contains_key("out/Out.json"),
-
 		"atomic record never waits on the collection lock"
 	);
 
 	assert_eq!(
 		std::fs::read_to_string(&Lock_Path).expect("lock"),
-
 		"other\t1\n",
-
 		"the other owner's lock is left alone"
 	);
 
@@ -1172,18 +1108,16 @@ fn Skip_Recording_On_Lock_Contention_And_Steal_Stale_Lock() {
 /// manifest stays bounded, well formed and free of temp/lock leftovers.
 #[test]
 fn Keep_Concurrent_Emits_Consistent_Under_Eviction() {
-
 	let Root = Scratch("concurrent");
 
 	let Context = Context_With(
 		&Root,
-
 		Limits {
-			Max_Entries:2,
-			Max_Age:None,
-			Max_Bytes:None,
-			Lock_Wait:std::time::Duration::from_secs(5),
-			Refresh:std::time::Duration::ZERO,
+			Max_Entries: 2,
+			Max_Age: None,
+			Max_Bytes: None,
+			Lock_Wait: std::time::Duration::from_secs(5),
+			Refresh: std::time::Duration::ZERO,
 			..Limits::default()
 		},
 	);
@@ -1192,7 +1126,7 @@ fn Keep_Concurrent_Emits_Consistent_Under_Eviction() {
 
 	let Rounds = 8usize;
 
-	let Handles:Vec<_> = (0..Workers)
+	let Handles: Vec<_> = (0..Workers)
 		.map(|Worker| {
 			let Worker_Context = Context.clone();
 
@@ -1211,7 +1145,6 @@ fn Keep_Concurrent_Emits_Consistent_Under_Eviction() {
 
 					assert_eq!(
 						std::fs::read_to_string(&At).expect("read"),
-
 						Input
 					);
 				}
@@ -1229,9 +1162,7 @@ fn Keep_Concurrent_Emits_Consistent_Under_Eviction() {
 		assert_eq!(
 			std::fs::read_to_string(Root.join(&format!("out/W{Worker}.json")))
 				.expect("final"),
-
 			Expected,
-
 			"every worker's final output is intact"
 		);
 	}
@@ -1246,7 +1177,7 @@ fn Keep_Concurrent_Emits_Consistent_Under_Eviction() {
 		assert!(Root.join(Path).exists(), "row points at existing output");
 	}
 
-	let Names:Vec<String> = std::fs::read_dir(&Context.Dir)
+	let Names: Vec<String> = std::fs::read_dir(&Context.Dir)
 		.expect("dir")
 		.flatten()
 		.map(|Each| Each.file_name().to_string_lossy().into_owned())
@@ -1254,7 +1185,6 @@ fn Keep_Concurrent_Emits_Consistent_Under_Eviction() {
 
 	assert!(
 		!Names.iter().any(|Name| Name.contains("tmp") || Name.contains("lock")),
-
 		"leftovers: {Names:?}"
 	);
 
@@ -1273,7 +1203,6 @@ fn Keep_Concurrent_Emits_Consistent_Under_Eviction() {
 /// rewrites a valid entry.
 #[test]
 fn Treat_Corrupt_Manifest_As_Miss_And_Rewrite() {
-
 	let Root = Scratch("corrupt-counters");
 
 	let Context = Context_For(&Root);
@@ -1306,7 +1235,6 @@ fn Treat_Corrupt_Manifest_As_Miss_And_Rewrite() {
 
 	assert_eq!(
 		(Stats.Hits, Stats.Misses, Stats.Repairs, Stats.Pruned),
-
 		(0, 1, 0, 0)
 	);
 
@@ -1323,7 +1251,6 @@ fn Treat_Corrupt_Manifest_As_Miss_And_Rewrite() {
 /// share a record.
 #[test]
 fn Separate_Checked_And_Unchecked_Keys_By_Variant() {
-
 	let Root = Scratch("variant-key");
 
 	let Context = Context_For(&Root);
@@ -1347,7 +1274,6 @@ fn Separate_Checked_And_Unchecked_Keys_By_Variant() {
 
 	assert_eq!(
 		Checked.Input,
-
 		Key_Of_Variant(&At, Input, "Test", "checked/1", &Context)
 			.expect("same key")
 			.Input
@@ -1358,7 +1284,6 @@ fn Separate_Checked_And_Unchecked_Keys_By_Variant() {
 /// another variant and another input both miss.
 #[test]
 fn Record_And_Hit_Through_Variant_Begin_Commit() {
-
 	let Root = Scratch("variant-decide");
 
 	let Context = Context_For(&Root);
@@ -1383,7 +1308,6 @@ fn Record_And_Hit_Through_Variant_Begin_Commit() {
 		Begin_At_Variant(&Context, &At, Input, "Test", "checked/1", true)
 			.expect("plan")
 			.Hit,
-
 		"the same input and existing output digest hit"
 	);
 
@@ -1391,27 +1315,20 @@ fn Record_And_Hit_Through_Variant_Begin_Commit() {
 		!Begin_At_Variant(&Context, &At, Input, "Test", "checked/2", true)
 			.expect("plan")
 			.Hit,
-
 		"another variant misses"
 	);
 
 	assert!(
 		!Begin_At_Variant(
 			&Context,
-
 			&At,
-
 			"{\"A\":2}\n",
-
 			"Test",
-
 			"checked/1",
-
 			true
 		)
 		.expect("plan")
 		.Hit,
-
 		"another input misses"
 	);
 
@@ -1421,7 +1338,6 @@ fn Record_And_Hit_Through_Variant_Begin_Commit() {
 /// A read-only hit never refreshes the entry timestamp; a write-path hit does.
 #[test]
 fn Keep_Timestamp_On_Read_Only_Hit() {
-
 	let Root = Scratch("variant-refresh");
 
 	let Context = Context_With(&Root, Uncapped());
@@ -1450,9 +1366,7 @@ fn Keep_Timestamp_On_Read_Only_Hit() {
 
 	assert_eq!(
 		Row(&Context, "out/Out.json").Used,
-
 		0,
-
 		"a read-only hit leaves the entry timestamp untouched"
 	);
 
@@ -1464,7 +1378,6 @@ fn Keep_Timestamp_On_Read_Only_Hit() {
 
 	assert!(
 		Row(&Context, "out/Out.json").Used > 0,
-
 		"a write-path hit refreshes the entry timestamp"
 	);
 
@@ -1475,7 +1388,6 @@ fn Keep_Timestamp_On_Read_Only_Hit() {
 /// still keys emits instead of making every emit uncacheable.
 #[test]
 fn Contribute_Empty_Material_For_Absent_Source_Trees() {
-
 	let Root = Scratch("absent-trees");
 
 	assert_eq!(Source_Fingerprint(&Root).expect("absent trees succeed"), "");
@@ -1486,7 +1398,6 @@ fn Contribute_Empty_Material_For_Absent_Source_Trees() {
 
 	assert!(
 		Key_Of(&At, "{\"A\":1}\n", "Test", &Context).is_some(),
-
 		"an absent tree must not make the emit unkeyable"
 	);
 
@@ -1497,7 +1408,6 @@ fn Contribute_Empty_Material_For_Absent_Source_Trees() {
 /// trees stay empty, so fully present trees keep a stable key.
 #[test]
 fn Digest_Present_Source_Trees_And_Keep_Absent_Siblings_Empty() {
-
 	let Root = Scratch("present-trees");
 
 	let Source = Root
@@ -1518,9 +1428,7 @@ fn Digest_Present_Source_Trees_And_Keep_Absent_Siblings_Empty() {
 
 	assert_eq!(
 		Source_Fingerprint(&Root).expect("repeat"),
-
 		First,
-
 		"an unchanged tree keeps its digest"
 	);
 
@@ -1529,9 +1437,7 @@ fn Digest_Present_Source_Trees_And_Keep_Absent_Siblings_Empty() {
 
 	assert_ne!(
 		Source_Fingerprint(&Root).expect("edited tree"),
-
 		First,
-
 		"an edited source file changes the digest"
 	);
 
@@ -1542,7 +1448,6 @@ fn Digest_Present_Source_Trees_And_Keep_Absent_Siblings_Empty() {
 /// fingerprint errors instead of keying on a partial tree.
 #[test]
 fn Refuse_Non_Directory_Source_Tree() {
-
 	let Root = Scratch("blocked-tree");
 
 	std::fs::create_dir_all(Root.join("Substrate").join("Eliminate"))
@@ -1550,7 +1455,6 @@ fn Refuse_Non_Directory_Source_Tree() {
 
 	std::fs::write(
 		Root.join("Substrate").join("Eliminate").join("Source"),
-
 		"not a directory",
 	)
 	.expect("blocked source tree");
@@ -1560,7 +1464,6 @@ fn Refuse_Non_Directory_Source_Tree() {
 
 	assert!(
 		Error.contains("Eliminate"),
-
 		"error names the blocked tree: {Error}"
 	);
 
@@ -1571,23 +1474,34 @@ fn Refuse_Non_Directory_Source_Tree() {
 /// status family.
 #[test]
 fn Emit_Held_Law_Rows_For_Cache_Capacity_And_Counter_Additivity() {
-
 	let Root = Scratch("contract-laws");
 
-	let Context = Context_With(&Root, Limits { Max_Entries:2, ..Uncapped() });
+	let Context = Context_With(&Root, Limits { Max_Entries: 2, ..Uncapped() });
 
 	for Index in 0..4 {
-		let _ = Emit(&Context, &Root, &format!("out/{Index}.json"), &format!("{{\"Index\":{Index}}}"));
+		let _ = Emit(
+			&Context,
+			&Root,
+			&format!("out/{Index}.json"),
+			&format!("{{\"Index\":{Index}}}"),
+		);
 	}
 
 	let Snapshot = Context.Counters.Snapshot().expect("snapshot");
 
 	let mut Rows = Carrier::Contract_Law_Rows();
 
-	Rows.push(Carrier::Verify_Bounded_Capacity(Read(&Context.Dir).len(), Context.Limits.Max_Entries, "cache retains at most its entry cap"));
+	Rows.push(Carrier::Verify_Bounded_Capacity(
+		Read(&Context.Dir).len(),
+		Context.Limits.Max_Entries,
+		"cache retains at most its entry cap",
+	));
 
-	Rows.push(Carrier::Verify_Measurement_Additivity(Snapshot.Hits + Snapshot.Misses + Snapshot.Repairs, 4u64, "cache decisions sum to emits"));
+	Rows.push(Carrier::Verify_Measurement_Additivity(
+		Snapshot.Hits + Snapshot.Misses + Snapshot.Repairs,
+		4u64,
+		"cache decisions sum to emits",
+	));
 
 	assert!(Carrier::Assert_Held_Laws(&Rows).Validate().is_ok());
 }
-

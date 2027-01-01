@@ -8,24 +8,19 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("round");
 
 	let Store = Fixture.Store();
 
 	let One = Row(
 		"IThing@vs/platform/thing/common/thing.ts",
-
 		"IThing",
-
 		"vs/workbench/contrib/a/browser/a.ts",
-
 		"browser/common",
 	);
 
 	assert_eq!(
 		One.Key(),
-
 		"IThing@vs/platform/thing/common/thing.ts/vs/workbench/contrib/a/\
 		 browser/a.ts"
 	);
@@ -36,35 +31,30 @@ fn Fn() {
 	assert_eq!(
 		LibraryStore::Projection::Consumer::Read(&Store)
 			.expect("reads consumers"),
-
 		vec![One.clone()]
 	);
 
 	assert!(
 		LibraryStore::Projection::Consumer::Write(
 			&Store,
-
 			&[LibraryStore::Projection::Consumer::Type {
-				Service:String::new(),
+				Service: String::new(),
 				..One.clone()
 			}]
 		)
 		.is_err(),
-
 		"a consumer needs a service"
 	);
 
 	assert!(
 		LibraryStore::Projection::Consumer::Write(
 			&Store,
-
 			&[LibraryStore::Projection::Consumer::Type {
-				Module:String::new(),
+				Module: String::new(),
 				..One.clone()
 			}]
 		)
 		.is_err(),
-
 		"a consumer needs a module"
 	);
 }

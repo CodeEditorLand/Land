@@ -11,15 +11,13 @@
 
 /// Transition to a new state, refusing an illegal edge.
 pub fn Fn(
-	Activation:&mut super::Struct,
+	Activation: &mut super::Struct,
 
-	To:super::super::State::ActivationStateEnum,
+	To: super::super::State::ActivationStateEnum,
 ) -> Result<(), String> {
-
 	if !super::super::State::Can_Transition::Fn(Activation.Body.State, To) {
 		return Err(format!(
 			"activation `{}` cannot move from `{:?}` to `{:?}`",
-
 			Activation.Body.Cue.Body.Name, Activation.Body.State, To
 		));
 	}

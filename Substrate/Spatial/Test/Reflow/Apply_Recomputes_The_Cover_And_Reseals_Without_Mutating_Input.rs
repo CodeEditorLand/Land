@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Input = Record::New("row", &format!("{Root_Key}>{Child_Key}"), "");
 
 	let Output = Apply(&Input);
@@ -26,7 +25,6 @@ fn Fn() {
 	assert_eq!(
 		Apply(&Record::New("row", &format!("{Root_Key}>zz>{Child_Key}"), ""))
 			.Region,
-
 		format!("{Child_Key},{Root_Key}")
 	);
 

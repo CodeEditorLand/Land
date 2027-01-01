@@ -4,8 +4,8 @@
 //!
 //! - `Fn(<Path>) -> Result<Value, Error::MapErrorEnum>`: reads and parses
 //!   `Map/Mountain.json`.
-//! - Refuses an unreadable file as `Error::MapErrorEnum::Read` and a parse failure as
-//!   `Error::MapErrorEnum::Parse` (mechanism: `Result`/`map_err`).
+//! - Refuses an unreadable file as `Error::MapErrorEnum::Read` and a parse
+//!   failure as `Error::MapErrorEnum::Parse` (mechanism: `Result`/`map_err`).
 //!
 //! ## Limits
 //!
@@ -13,10 +13,10 @@
 //! - Reads the whole file into memory.
 
 /// Reads and parses a map file.
-pub fn Fn(Path:&Path) -> Result<Value, super::Error::MapErrorEnum> {
-
+pub fn Fn(Path: &Path) -> Result<Value, super::Error::MapErrorEnum> {
 	crate::JSON::Parse::Fn(
-		&crate::File::Read::Fn(Path).map_err(super::Error::MapErrorEnum::Read)?,
+		&crate::File::Read::Fn(Path)
+			.map_err(super::Error::MapErrorEnum::Read)?,
 	)
 	.map_err(super::Error::MapErrorEnum::Parse)
 }

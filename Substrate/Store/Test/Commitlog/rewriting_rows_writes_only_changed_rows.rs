@@ -12,23 +12,22 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("incremental-rows");
 
 	let First = Entry();
 
 	let Second = LibraryStore::Interface::Host::Declaration::Entry::Type {
-		From:"c".to_string(),
+		From: "c".to_string(),
 
-		Host:"Tauri".to_string(),
+		Host: "Tauri".to_string(),
 
-		Mode:"Disk".to_string(),
+		Mode: "Disk".to_string(),
 
-		To:"d".to_string(),
+		To: "d".to_string(),
 	};
 
 	let Write =
-		|Rows:&[LibraryStore::Interface::Host::Declaration::Entry::Type]| {
+		|Rows: &[LibraryStore::Interface::Host::Declaration::Entry::Type]| {
 			LibraryStore::Interface::Host::Declaration::Entry::Write(&At, Rows)
 				.expect("write host entry")
 		};
@@ -44,31 +43,25 @@ fn Fn() {
 
 	assert_eq!(
 		Write(&[First.clone(), Second.clone()]),
-
 		0,
-
 		"identical rows are not rewritten"
 	);
 
 	assert_eq!(
 		Digest(),
-
 		Initial,
-
 		"an identical rewrite keeps the canonical digest"
 	);
 
 	let Mutated = LibraryStore::Interface::Host::Declaration::Entry::Type {
-		To:"z".to_string(),
+		To: "z".to_string(),
 
 		..Second.clone()
 	};
 
 	assert_eq!(
 		Write(&[First.clone(), Mutated.clone()]),
-
 		1,
-
 		"only the changed row is inserted"
 	);
 

@@ -5,37 +5,41 @@ use super::{Fidelity, ResultKind, Route};
 /// One runtime outcome for an endpoint and route.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Observation {
-
 	/// Endpoint name; dynamic unknown names are allowed.
-	pub endpoint:String,
+	pub endpoint: String,
 
 	/// Route that ran, or `Unavailable` for a gap.
-	pub route:Route,
+	pub route: Route,
 
 	/// Implementation id that ran, or `""` for a gap/discard.
-	pub implementation:&'static str,
+	pub implementation: &'static str,
 
 	/// Declared fidelity of the route.
-	pub fidelity:Fidelity,
+	pub fidelity: Fidelity,
 
 	/// Outcome category.
-	pub result:ResultKind,
+	pub result: ResultKind,
 }
 
 impl Observation {
-
 	/// Build an observation from a routing decision and an outcome.
 	pub fn new(
-		endpoint:impl Into<String>,
+		endpoint: impl Into<String>,
 
-		route:Route,
+		route: Route,
 
-		implementation:&'static str,
+		implementation: &'static str,
 
-		fidelity:Fidelity,
+		fidelity: Fidelity,
 
-		result:ResultKind,
+		result: ResultKind,
 	) -> Self {
-		Self { endpoint:endpoint.into(), route, implementation, fidelity, result }
+		Self {
+			endpoint: endpoint.into(),
+			route,
+			implementation,
+			fidelity,
+			result,
+		}
 	}
 }

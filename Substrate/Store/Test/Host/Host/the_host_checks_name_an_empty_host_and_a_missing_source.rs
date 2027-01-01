@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("checks");
 
 	let Store = Fixture.Store();
@@ -16,28 +15,24 @@ fn Fn() {
 	// the default composition chain.
 	LibraryStore::Contract::Capability::Write(
 		&Store,
-
 		&LibraryStore::Contract::Capability::Defaults(),
 	)
 	.expect("writes capabilities");
 
 	LibraryStore::Contract::Composition::Write(
 		&Store,
-
 		&LibraryStore::Contract::Composition::Defaults(),
 	)
 	.expect("writes compositions");
 
 	LibraryStore::Contract::Route::Write(
 		&Store,
-
 		&LibraryStore::Contract::Route::Defaults(),
 	)
 	.expect("writes routes");
 
 	LibraryStore::Contract::Selection::Write(
 		&Store,
-
 		&LibraryStore::Contract::Selection::Defaults(),
 	)
 	.expect("writes selections");
@@ -48,17 +43,14 @@ fn Fn() {
 
 	LibraryStore::Interface::Host::Write(
 		&Store,
-
 		&[Host("Tauri", "Contents/Resources", ""), Host("Empty", "Out", "")],
 	)
 	.expect("writes hosts");
 
 	LibraryStore::Interface::Host::Declaration::Entry::Write(
 		&Store,
-
 		&[
 			Entry("Tauri", "tree/one.js", "one.js", "Disk"),
-
 			Entry("Tauri", "tree/missing.js", "missing.js", "Disk"),
 		],
 	)
@@ -67,13 +59,14 @@ fn Fn() {
 	let Diagnostics =
 		LibraryStore::Build::Check::Run::Fn(&Store).expect("runs checks");
 
-	let Bad:Vec<&LibraryStore::Build::Check::Diagnostic::CheckDiagnostic> = Diagnostics
-		.iter()
-		.filter(|Each| {
-			Each.Check == "Every_Host_Has_An_Entry"
-				|| Each.Check == "Every_Host_Entry_Points_At_An_Artefact"
-		})
-		.collect();
+	let Bad: Vec<&LibraryStore::Build::Check::Diagnostic::CheckDiagnostic> =
+		Diagnostics
+			.iter()
+			.filter(|Each| {
+				Each.Check == "Every_Host_Has_An_Entry"
+					|| Each.Check == "Every_Host_Entry_Points_At_An_Artefact"
+			})
+			.collect();
 
 	assert_eq!(Bad.len(), 2, "one empty host and one missing source: {Bad:?}");
 
@@ -91,10 +84,13 @@ fn Fn() {
 	let Diagnostics =
 		LibraryStore::Build::Check::Run::Fn(&Store).expect("runs checks");
 
-	let Bad:Vec<&LibraryStore::Build::Check::Diagnostic::CheckDiagnostic> = Diagnostics
-		.iter()
-		.filter(|Each| Each.Check == "Every_Host_Entry_Points_At_An_Artefact")
-		.collect();
+	let Bad: Vec<&LibraryStore::Build::Check::Diagnostic::CheckDiagnostic> =
+		Diagnostics
+			.iter()
+			.filter(|Each| {
+				Each.Check == "Every_Host_Entry_Points_At_An_Artefact"
+			})
+			.collect();
 
 	assert!(Bad.is_empty(), "the source exists now: {Bad:?}");
 }

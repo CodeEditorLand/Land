@@ -2,8 +2,7 @@
 
 /// The reducers registered with one lifecycle (`Init`, `Connected`,
 /// `Disconnected`, `Upgrade`).
-pub fn Fn(Store:&Path, Which:&str) -> Result<Vec<Type>, String> {
-
+pub fn Fn(Store: &Path, Which: &str) -> Result<Vec<Type>, String> {
 	Ok(Read(Store)?
 		.into_iter()
 		.filter(|Each| Each.Lifecycle == Which)

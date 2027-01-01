@@ -1,8 +1,7 @@
 //! # Lexical::Lexeme::Piece::Convert::From_Group: From_Group
 
 /// Convert one proc-macro group into a Lexical group.
-pub fn Fn(Group:&Pm_Group) -> Group {
-
+pub fn Fn(Group: &Pm_Group) -> Group {
 	let Delimiter = match Group.delimiter() {
 		Pm_Delimiter::Parenthesis => Delimiter::Parenthesis,
 

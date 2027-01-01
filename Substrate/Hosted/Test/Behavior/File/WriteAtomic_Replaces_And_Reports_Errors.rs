@@ -10,7 +10,6 @@
 /// existing target and reports a blocked parent without leaving temporaries.
 #[test]
 fn Fn() {
-
 	let Root = crate::Support::Root::Fn("HostedWriteAtomic");
 
 	let At = Root.join("nested").join("settings.json");
@@ -19,7 +18,6 @@ fn Fn() {
 
 	assert_eq!(
 		std::fs::read_to_string(&At).expect("read first"),
-
 		"{\"first\":1}"
 	);
 
@@ -27,11 +25,10 @@ fn Fn() {
 
 	assert_eq!(
 		std::fs::read_to_string(&At).expect("read second"),
-
 		"{\"second\":2}"
 	);
 
-	let Leftovers:Vec<_> = std::fs::read_dir(At.parent().expect("parent"))
+	let Leftovers: Vec<_> = std::fs::read_dir(At.parent().expect("parent"))
 		.expect("list")
 		.filter_map(|Entry| Entry.ok())
 		.filter(|Entry| Entry.file_name().to_string_lossy().ends_with(".tmp"))
@@ -50,7 +47,6 @@ fn Fn() {
 
 	assert!(
 		Error.contains("blocked"),
-
 		"error must name the failing parent: {Error}"
 	);
 

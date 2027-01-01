@@ -2,26 +2,25 @@
 //!
 //! ## Contract
 //!
-//! - Hold_Law/Violate_Law build one typed LawRow with NoticeID Law:<code> and Body
-//!   {Law, Holds, Witness}; Validate accepts it.
-//! - Evaluate_Law returns the holding row or a typed LawViolation; LawViolation exposes
-//!   code/statement and a non-empty Display.
+//! - Hold_Law/Violate_Law build one typed LawRow with NoticeID Law:<code> and
+//!   Body {Law, Holds, Witness}; Validate accepts it.
+//! - Evaluate_Law returns the holding row or a typed LawViolation; LawViolation
+//!   exposes code/statement and a non-empty Display.
 //! - Evaluate_Law_Rows reports every violated row and nothing for holding rows.
-//! - Law_Coverage counts distinct held laws over the closed law set and is monotone over
-//!   added held laws; empty rows yield zero coverage.
+//! - Law_Coverage counts distinct held laws over the closed law set and is
+//!   monotone over added held laws; empty rows yield zero coverage.
 
 use Carrier::{
 	Evaluate_Law,
 	Evaluate_Law_Rows,
 	Hold_Law,
-	LawKind,
 	Law_Coverage,
+	LawKind,
 	Violate_Law,
 };
 
 #[test]
 fn Hold_Violate_Evaluate_Law_Rows_And_Measure_Coverage() {
-
 	let Held = Hold_Law(LawKind::Enum::GraphAcyclicContainment, "witness");
 
 	assert_eq!(Held.NoticeID, "Law:L4");
@@ -42,10 +41,14 @@ fn Hold_Violate_Evaluate_Law_Rows_And_Measure_Coverage() {
 
 	assert_eq!(Violated.Body.Witness, "cycle");
 
-	assert!(Evaluate_Law(LawKind::Enum::GraphAcyclicContainment, true, "ok").is_ok());
+	assert!(
+		Evaluate_Law(LawKind::Enum::GraphAcyclicContainment, true, "ok")
+			.is_ok()
+	);
 
-	let Error = Evaluate_Law(LawKind::Enum::GraphAcyclicContainment, false, "cycle")
-		.expect_err("violated law must be refused");
+	let Error =
+		Evaluate_Law(LawKind::Enum::GraphAcyclicContainment, false, "cycle")
+			.expect_err("violated law must be refused");
 
 	assert_eq!(Error.Law, LawKind::Enum::GraphAcyclicContainment);
 
@@ -75,12 +78,12 @@ fn Hold_Violate_Evaluate_Law_Rows_And_Measure_Coverage() {
 
 	assert!(Empty.Validate().is_ok());
 
-	let One = Law_Coverage(&[Hold_Law(LawKind::Enum::GraphTypedSchema, "schema")])
-		.expect("one held law");
+	let One =
+		Law_Coverage(&[Hold_Law(LawKind::Enum::GraphTypedSchema, "schema")])
+			.expect("one held law");
 
 	let Two = Law_Coverage(&[
 		Hold_Law(LawKind::Enum::GraphTypedSchema, "schema"),
-
 		Hold_Law(LawKind::Enum::GraphAcyclicContainment, "acyclic"),
 	])
 	.expect("two held laws");
@@ -95,14 +98,15 @@ fn Hold_Violate_Evaluate_Law_Rows_And_Measure_Coverage() {
 
 	let Duplicate = Law_Coverage(&[
 		Hold_Law(LawKind::Enum::GraphTypedSchema, "schema"),
-
 		Hold_Law(LawKind::Enum::GraphTypedSchema, "schema-again"),
-
 		Violate_Law(LawKind::Enum::GraphAcyclicContainment, "cycle"),
 	])
 	.expect("duplicate held laws deduplicate");
 
 	assert_eq!(Duplicate.Body.Ratio.Numerator.0, 1);
 
-	assert_eq!(Duplicate.Body.Ratio.Denominator.0, LawKind::Enum::ALL.len() as u64);
+	assert_eq!(
+		Duplicate.Body.Ratio.Denominator.0,
+		LawKind::Enum::ALL.len() as u64
+	);
 }

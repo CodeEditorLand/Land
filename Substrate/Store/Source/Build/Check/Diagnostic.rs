@@ -3,16 +3,15 @@
 /// One diagnostic produced by a check.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct CheckDiagnostic {
+	pub Check: String,
 
-	pub Check:String,
+	pub Subject: String,
 
-	pub Subject:String,
+	pub Severity: String,
 
-	pub Severity:String,
+	pub Message: String,
 
-	pub Message:String,
-
-	pub Digest:String,
+	pub Digest: String,
 }
 
 pub mod Key;

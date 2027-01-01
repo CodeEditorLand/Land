@@ -12,10 +12,13 @@
 //!   character) and `Region` (replace the body of one marker-delimited
 //!   generated region inside a hand-authored host file, preserving every byte
 //!   outside the markers).
-//! - Owns the `Builder::TextBuilderRow` accumulator: `Builder::TextBuilderRow::New()`,
-//!   `Builder::TextBuilderRow::Text(<Value>)`, `Builder::TextBuilderRow::Line(<Value>)`,
-//!   `Builder::TextBuilderRow::Char(<Value>)` and `Builder::TextBuilderRow::Finish() ->
-//!   String`; every fragment appends to one owned `String` buffer in place.
+//! - Owns the `Builder::TextBuilderRow` accumulator:
+//!   `Builder::TextBuilderRow::New()`,
+//!   `Builder::TextBuilderRow::Text(<Value>)`,
+//!   `Builder::TextBuilderRow::Line(<Value>)`,
+//!   `Builder::TextBuilderRow::Char(<Value>)` and
+//!   `Builder::TextBuilderRow::Finish() -> String`; every fragment appends to
+//!   one owned `String` buffer in place.
 //! - `MUST` refuse overlapping or out-of-range splice spans (mechanism:
 //!   `Splice::Fn`).
 //!

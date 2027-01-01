@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `ActivationStateEnum` MUST be the state of one activation: `Idle`, `Ready`, `Active`,
-//!   `Suspended`, `Stopped`, `Failed`.
+//! - `ActivationStateEnum` MUST be the state of one activation: `Idle`,
+//!   `Ready`, `Active`, `Suspended`, `Stopped`, `Failed`.
 //!
 //! ## Limits
 //!
@@ -25,7 +25,6 @@ pub mod Parse;
 /// The state of one activation.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum ActivationStateEnum {
-
 	/// No cue has arrived.
 	Idle,
 

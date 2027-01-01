@@ -4,12 +4,13 @@
 //!
 //! - `Schema` is the record envelope schema tag (`land.fact-cache/1`); a record
 //!   with any other tag is a miss.
-//! - `Configuration::FactScanConfigurationRow` holds whether the cache is enabled, its directory,
-//!   its byte budget (`0` disables pruning), the collector version every key
-//!   carries, the scan thread count (`0` = the process-wide rayon pool) and the
-//!   bounded commit batch (`Batch_Records`, `Batch_Bytes`; `0` disables that
-//!   bound). `Configuration::Resolve::Fn(Fallback_Directory, Version)` reads
-//!   the environment gate and overrides with safe defaults (on, the configured
+//! - `Configuration::FactScanConfigurationRow` holds whether the cache is
+//!   enabled, its directory, its byte budget (`0` disables pruning), the
+//!   collector version every key carries, the scan thread count (`0` = the
+//!   process-wide rayon pool) and the bounded commit batch (`Batch_Records`,
+//!   `Batch_Bytes`; `0` disables that bound).
+//!   `Configuration::Resolve::Fn(Fallback_Directory, Version)` reads the
+//!   environment gate and overrides with safe defaults (on, the configured
 //!   target's `fact-cache` directory, 512 MiB, the supplied version, the global
 //!   pool and the portable batch bounds).
 //! - `Version::Fn(Collector_Version, Codec_Version)` stamps the purely semantic
@@ -22,8 +23,8 @@
 //! - `Key::Of(Schema, Kind, Version, Relative, Content_SHA256, Extras)` is the
 //!   one NUL-separated content-addressed key owner; `Digest::JSON` and
 //!   `Digest::Pairs` are the shared digest helpers for structured key material.
-//! - `Record::FactScanRecordRow<Payload>` is the generic identity envelope (`Schema`,
-//!   `Key`, `Version`, `Relative`, `Content_SHA256`, `Kinds_SHA256`,
+//! - `Record::FactScanRecordRow<Payload>` is the generic identity envelope
+//!   (`Schema`, `Key`, `Version`, `Relative`, `Content_SHA256`, `Kinds_SHA256`,
 //!   `Enums_SHA256`, `Data`); a decoded record is accepted only when every
 //!   identity field equals the lookup that produced it. Payload validation
 //!   stays with the producer. `Matches_Path` checks the path identity alone
@@ -39,13 +40,13 @@
 //! - `Parallel::{Run, Threads}` bound a scan's rayon pool to
 //!   `1..=Configuration::Max_Threads` and fall back to the process-wide pool
 //!   when a local pool cannot be built.
-//! - `Stats::FactScanStatsRow` is the typed, plain-data counter and timing snapshot of
-//!   one scan pass (including per-file index hits/misses/updates, manifest
-//!   writes, and removed/renamed index entries); `Stats::Line` renders one
-//!   tab-free `key=value` diagnostic line.
+//! - `Stats::FactScanStatsRow` is the typed, plain-data counter and timing
+//!   snapshot of one scan pass (including per-file index hits/misses/updates,
+//!   manifest writes, and removed/renamed index entries); `Stats::Line` renders
+//!   one tab-free `key=value` diagnostic line.
 //! - `Metrics::Shared` is the one process-local snapshot holder for the latest
-//!   completed scan's `Stats::FactScanStatsRow`; Rest's fact scan records into it and
-//!   Maintain's `Performance::Metrics::Process_Sample` reads it when no
+//!   completed scan's `Stats::FactScanStatsRow`; Rest's fact scan records into
+//!   it and Maintain's `Performance::Metrics::Process_Sample` reads it when no
 //!   explicit scan statistics are supplied.
 //! - This owner is storage-agnostic: it owns the content-addressed key, the
 //!   record identity envelope, the collector version, the cross-process lock,

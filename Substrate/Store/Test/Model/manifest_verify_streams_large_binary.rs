@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let File = Scratch("manifest-verify-stream");
 
 	let Capabilities = LibraryStore::Contract::Capability::Defaults();
@@ -20,13 +19,11 @@ fn Fn() {
 
 	let Manifest = LibraryStore::Build::Manifest::Derive::Fn(
 		&Headless,
-
 		&Capabilities,
-
 		&Routes,
 	);
 
-	let Clean = |Skip_Route:Option<&str>| {
+	let Clean = |Skip_Route: Option<&str>| {
 		let mut Text = String::new();
 
 		for Item in &Manifest.Included {
@@ -46,7 +43,6 @@ fn Fn() {
 				.Included
 				.iter()
 				.any(|Each| *Each == format!("cap:{}", Capability.ID))
-
 			{
 				for Token in &Capability.Tokens {
 					Text.push_str(Token);
@@ -59,7 +55,7 @@ fn Fn() {
 		Text
 	};
 
-	let Filler = |Size:usize| vec![b'#'; Size];
+	let Filler = |Size: usize| vec![b'#'; Size];
 
 	let mut Bytes = Filler(64 * 1024 - 3);
 
@@ -71,9 +67,7 @@ fn Fn() {
 
 	let Report = LibraryStore::Build::Manifest::Verify::Fn(
 		&Manifest,
-
 		&Capabilities,
-
 		&File,
 	)
 	.expect("verifies large clean binary");
@@ -94,37 +88,32 @@ fn Fn() {
 
 	let Report = LibraryStore::Build::Manifest::Verify::Fn(
 		&Manifest,
-
 		&Capabilities,
-
 		&File,
 	)
 	.expect("verifies leaking binary");
 
 	assert!(
 		Report.Forbidden_Hits.iter().any(|Each| Each == Leak),
-
 		"token spanning a chunk boundary must be named: {Report:?}"
 	);
 
 	assert_eq!(Report.Binary_Bytes, Leaking.len() as u64);
 
-	let Tokens:Vec<String> = vec![
+	let Tokens: Vec<String> = vec![
 		String::from(Leak),
-
 		String::from("AbsentToken"),
-
 		String::from("sky://command/execute"),
-
 		String::new(),
 	];
 
-	let Reference:Vec<String> = Tokens
+	let Reference: Vec<String> = Tokens
 		.iter()
 		.filter(|Token| {
 			!Token.is_empty()
-
-				&& Leaking.windows(Token.len()).any(|Each| Each == Token.as_bytes())
+				&& Leaking
+					.windows(Token.len())
+					.any(|Each| Each == Token.as_bytes())
 		})
 		.cloned()
 		.collect();
@@ -132,7 +121,6 @@ fn Fn() {
 	assert_eq!(
 		LibraryStore::Build::Manifest::Scan_Binary::Fn(&File, &Tokens)
 			.expect("scans large binary"),
-
 		Reference
 	);
 
@@ -153,16 +141,13 @@ fn Fn() {
 
 	let Report = LibraryStore::Build::Manifest::Verify::Fn(
 		&Manifest,
-
 		&Capabilities,
-
 		&File,
 	)
 	.expect("verifies missing binary");
 
 	assert!(
 		Report.Missing_Included.iter().any(|Each| Each == &First_Route),
-
 		"missing included route must be named: {Report:?}"
 	);
 
@@ -170,9 +155,7 @@ fn Fn() {
 
 	let Error = LibraryStore::Build::Manifest::Verify::Fn(
 		&Manifest,
-
 		&Capabilities,
-
 		&Absent,
 	)
 	.expect_err("missing binary refused");
@@ -181,7 +164,6 @@ fn Fn() {
 
 	assert!(
 		Error.starts_with(Prefix.as_str()),
-
 		"error must keep path context, got: {Error}"
 	);
 }

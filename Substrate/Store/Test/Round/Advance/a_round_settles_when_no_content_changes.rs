@@ -6,20 +6,18 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("round-settled");
 
 	LibraryStore::Flow::Rail::Write(
 		&Fixture.Store(),
-
 		&[LibraryStore::Flow::Rail::Type {
-			Digest:String::from("d1"),
+			Digest: String::from("d1"),
 
-			ID:String::from("cap/One"),
+			ID: String::from("cap/One"),
 
-			Seq:1,
+			Seq: 1,
 
-			State:String::from("On"),
+			State: String::from("On"),
 		}],
 	)
 	.expect("write rail");

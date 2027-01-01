@@ -1,20 +1,19 @@
 //! # Syntactic::TypeScript::Validate::Capture::New: New
 
 impl super::ValidateCapture {
-
 	/// Build the capture system for one compiler run in `CWD` over `FS`.
 	pub(in crate::TypeScript::Validate) fn New(
-		CWD:String,
+		CWD: String,
 
-		FS:Arc<dyn FS>,
+		FS: Arc<dyn FS>,
 	) -> Self {
-		let Diagnostics:Arc<Mutex<Vec<Diagnostic>>> =
+		let Diagnostics: Arc<Mutex<Vec<Diagnostic>>> =
 			Arc::new(Mutex::new(Vec::new()));
 
 		let Collected = Arc::clone(&Diagnostics);
 
 		Self {
-			Buffer:Arc::new(Mutex::new(String::new())),
+			Buffer: Arc::new(Mutex::new(String::new())),
 
 			CWD,
 
@@ -22,9 +21,9 @@ impl super::ValidateCapture {
 
 			FS,
 
-			Library:bundled::default_lib_path(),
+			Library: bundled::default_lib_path(),
 
-			Sink:Box::new(move |Each:P<Compiler_Diagnostic>| {
+			Sink: Box::new(move |Each: P<Compiler_Diagnostic>| {
 				match Collected.lock() {
 					Ok(mut List) => List.push(Convert(&Each)),
 
@@ -32,7 +31,7 @@ impl super::ValidateCapture {
 				}
 			}),
 
-			Start:Hosted::Time::System_Clock::Instant_Now(),
+			Start: Hosted::Time::System_Clock::Instant_Now(),
 		}
 	}
 }
@@ -45,16 +44,12 @@ use std::{
 };
 
 use tsrs_ast::Diagnostic as Compiler_Diagnostic;
-
 use tsrs_core::P;
-
 use tsrs_diagnostics::Category;
-
 use tsrs_execute::{
 	execute,
 	tsc::{ReadWriteCloser, System},
 };
-
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
 
 use crate::TypeScript::Validate::{

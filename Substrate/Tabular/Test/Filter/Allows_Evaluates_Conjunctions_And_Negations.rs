@@ -2,32 +2,27 @@
 
 #[test]
 fn Fn() {
-
 	let Row = Carrier::TypeDescriptor::New(
 		String::from("Tabular.Family.Example"),
-
 		String::from("Example"),
-
 		Carrier::TypeFamily::Enum::Structure,
-
 		Carrier::TypeCategory::Enum::Schema,
-
 		Carrier::MetaType::Enum::Structure,
 	)
 	.With_Role(Carrier::TypeRole::Enum::Container)
 	.With_Capability(Carrier::Capability::Enum::Contain)
 	.With_Field(Carrier::TypeField {
-		Name:String::from("ID"),
+		Name: String::from("ID"),
 
-		Type:String::from("String"),
+		Type: String::from("String"),
 
-		Role:Carrier::TypeRole::Enum::Subject,
+		Role: Carrier::TypeRole::Enum::Subject,
 
-		Required:true,
+		Required: true,
 
-		Cardinality:1,
+		Cardinality: 1,
 
-		Facet:Carrier::NoticeFacet::Enum::Metadata,
+		Facet: Carrier::NoticeFacet::Enum::Metadata,
 	});
 
 	assert!(Allows("Identity=Tabular.Family.Example", &Row));
@@ -42,11 +37,7 @@ fn Fn() {
 
 	assert!(!Allows("ID=Number", &Row));
 
-	assert!(Allows(
-		"Name=Example && Status=Declared && ID!=Number",
-
-		&Row
-	));
+	assert!(Allows("Name=Example && Status=Declared && ID!=Number", &Row));
 
 	assert!(!Allows("Name=Example && ID=Number", &Row));
 

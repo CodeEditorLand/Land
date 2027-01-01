@@ -9,10 +9,8 @@
 /// lists.
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Markdown::Table::Row::Fn(&["a".to_string(), "b".to_string()], &[5]),
-
 		"| a     | b |"
 	);
 
@@ -20,13 +18,10 @@ fn Fn() {
 		Markdown::Table::Rule::Fn(
 			&[
 				Markdown::Table::Align::TableAlign::Plain,
-
 				Markdown::Table::Align::TableAlign::Center
 			],
-
 			&[5]
 		),
-
 		"| ----- | :-: |"
 	);
 }

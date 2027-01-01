@@ -12,21 +12,20 @@
 
 #[test]
 fn Fn() {
-
 	let Rows = vec![LibraryStore::Contract::Proxy::Type {
-		ID:String::from("MainThreadCommands"),
+		ID: String::from("MainThreadCommands"),
 
-		Interface:String::from("MainThreadCommandsShape"),
+		Interface: String::from("MainThreadCommandsShape"),
 
-		Module:String::from("vs/workbench/api/common/extHostCommands"),
+		Module: String::from("vs/workbench/api/common/extHostCommands"),
 
-		Line:Some(1),
+		Line: Some(1),
 
-		SourceSHA256:None,
+		SourceSHA256: None,
 
-		Side:String::from("both"),
+		Side: String::from("both"),
 
-		Derivation:String::from("test"),
+		Derivation: String::from("test"),
 	}];
 
 	let Text =
@@ -36,7 +35,6 @@ fn Fn() {
 		Compact(&Text).contains(
 			"constfnBuild_All()->[(&'staticstr,&'staticstr,&'staticstr,&'staticstr);1]{"
 		),
-
 		"{Text}"
 	);
 
@@ -52,13 +50,11 @@ fn Fn() {
 		Compact(&Text).contains(
 			"Tuple=(&'staticstr,&'staticstr,&'staticstr,&'staticstr)"
 		),
-
 		"{Text}"
 	);
 
 	assert!(
 		!Text.contains("(&str"),
-
 		"elided lifetime leaked into the table template: {Text}"
 	);
 
@@ -69,13 +65,11 @@ fn Fn() {
 		Compact(&Empty).contains(
 			"constfnBuild_All()->[(&'staticstr,&'staticstr,&'staticstr,bool);0]{"
 		),
-
 		"{Empty}"
 	);
 
 	assert!(
 		!Empty.contains("(&str"),
-
 		"elided lifetime leaked into the empty table template: {Empty}"
 	);
 
@@ -86,25 +80,20 @@ fn Fn() {
 		Compact(&Compact_Text).contains(
 			"pubconstALL:&[(&'staticstr,&'staticstr,&'staticstr,&'staticstr)]=&[];"
 		),
-
 		"{Compact_Text}"
 	);
 }
 
 #[test]
 fn Long_Tuple() {
-
 	let Header = Emit::Table_Header::Fn(
 		"Hooks",
-
 		"(&'static str, &'static str, &'static str, &'static str, &'static str,\n&'static str, u32)",
-
 		"Known",
 	);
 
 	assert!(
 		Header.lines().all(|Line| Line.starts_with("//")),
-
 		"newline escaped the header comment: {Header}"
 	);
 
@@ -121,9 +110,7 @@ fn Long_Tuple() {
 
 	assert_eq!(
 		Hooks.lines().take_while(|Line| Line.starts_with("//")).count(),
-
 		19,
-
 		"header lines must stay comments: {Hooks}"
 	);
 
@@ -145,7 +132,6 @@ fn Long_Tuple() {
 
 	assert!(
 		!Hooks.contains("str,\n&'static"),
-
 		"tuple wrapped in hook template: {Hooks}"
 	);
 
@@ -154,9 +140,7 @@ fn Long_Tuple() {
 
 	assert_eq!(
 		Freezes.lines().take_while(|Line| Line.starts_with("//")).count(),
-
 		19,
-
 		"header lines must stay comments: {Freezes}"
 	);
 
@@ -169,9 +153,9 @@ fn Long_Tuple() {
 	);
 }
 
-/// Collapse whitespace so formatting (line wraps) does not hide the token sequence.
-fn Compact(Text:&str) -> String {
-
+/// Collapse whitespace so formatting (line wraps) does not hide the token
+/// sequence.
+fn Compact(Text: &str) -> String {
 	Text.chars().filter(|Each| !Each.is_whitespace()).collect()
 }
 
@@ -184,4 +168,3 @@ use LibraryStore::{
 	Flow::Rail::Type as Rail,
 	Projection::Subscription::Type as Subscription,
 };
-

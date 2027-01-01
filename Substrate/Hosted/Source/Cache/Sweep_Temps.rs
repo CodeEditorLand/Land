@@ -16,8 +16,7 @@
 use std::{path::Path, time::Duration};
 
 /// Remove leftover temp files with `Prefix` older than `Grace`.
-pub fn Fn(Dir:&Path, Prefix:&str, Grace:Duration) -> u64 {
-
+pub fn Fn(Dir: &Path, Prefix: &str, Grace: Duration) -> u64 {
 	let Ok(Entries) = std::fs::read_dir(Dir) else {
 		return 0;
 	};
@@ -30,9 +29,7 @@ pub fn Fn(Dir:&Path, Prefix:&str, Grace:Duration) -> u64 {
 		}
 
 		if super::Object::Older_Than(&Entry.path(), Grace)
-
 			&& std::fs::remove_file(Entry.path()).is_ok()
-
 		{
 			Removed += 1;
 		}
@@ -40,4 +37,3 @@ pub fn Fn(Dir:&Path, Prefix:&str, Grace:Duration) -> u64 {
 
 	Removed
 }
-

@@ -2,15 +2,14 @@
 
 /// Whether the intervening statements neither write nor shadow a free name of
 /// the initialiser.
-pub fn Fn(E:&Expr, Stmts:&[Stmt]) -> bool {
-
+pub fn Fn(E: &Expr, Stmts: &[Stmt]) -> bool {
 	let mut Names = Vec::new();
 
-	let mut Collector = FreeNames::CheckFreeNames { Names:&mut Names };
+	let mut Collector = FreeNames::CheckFreeNames { Names: &mut Names };
 
 	Collector.visit_expr(E);
 
-	let mut Check = QuietCheck::CheckQuietCheck { Names:&Names, Quiet:true };
+	let mut Check = QuietCheck::CheckQuietCheck { Names: &Names, Quiet: true };
 
 	for Statement in Stmts {
 		Check.visit_stmt(Statement);

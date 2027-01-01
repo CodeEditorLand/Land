@@ -36,19 +36,17 @@ use ::Reactor::Job::{
 	RecordCause,
 	RecordKind,
 };
-
 use tokio::sync::oneshot;
 
 use super::Job_Support::{eventually, next, runtime, start};
 
 #[test]
 fn Zero_Timeout_Settles_TimedOut_Without_Polling_The_Job() {
-
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options {
-				timeout:Duration::ZERO,
-				max_in_flight:1,
+				timeout: Duration::ZERO,
+				max_in_flight: 1,
 				..Options::default()
 			});
 
@@ -57,7 +55,7 @@ fn Zero_Timeout_Settles_TimedOut_Without_Polling_The_Job() {
 		let job_polled = Arc::clone(&polled);
 
 		let result = handle
-			.submit("alpha", move |_token:CancelToken| {
+			.submit("alpha", move |_token: CancelToken| {
 				let job_polled = Arc::clone(&job_polled);
 
 				async move {
@@ -84,13 +82,12 @@ fn Zero_Timeout_Settles_TimedOut_Without_Polling_The_Job() {
 
 		assert_eq!(
 			next(&mut events).await,
-
 			Event::Settled {
-				key:"alpha",
+				key: "alpha",
 				op,
-				kind:RecordKind::TimedOut,
-				cause:RecordCause::TimedOut,
-				error:None,
+				kind: RecordKind::TimedOut,
+				cause: RecordCause::TimedOut,
+				error: None,
 			}
 		);
 
@@ -119,23 +116,22 @@ fn Zero_Timeout_Settles_TimedOut_Without_Polling_The_Job() {
 
 #[test]
 fn Timeout_Signals_Cooperative_Token_And_Reclaims_The_Permit() {
-
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options {
-				timeout:Duration::from_millis(25),
-				max_in_flight:1,
+				timeout: Duration::from_millis(25),
+				max_in_flight: 1,
 				..Options::default()
 			});
 
-		let seen:Arc<Mutex<Option<CancelToken>>> = Arc::new(Mutex::new(None));
+		let seen: Arc<Mutex<Option<CancelToken>>> = Arc::new(Mutex::new(None));
 
 		let seen_in_job = Arc::clone(&seen);
 
 		let (started_tx, started_rx) = oneshot::channel();
 
 		let result = handle
-			.submit("alpha", move |token:CancelToken| {
+			.submit("alpha", move |token: CancelToken| {
 				*seen_in_job.lock().unwrap() = Some(token.clone());
 
 				async move {
@@ -163,7 +159,10 @@ fn Timeout_Signals_Cooperative_Token_And_Reclaims_The_Permit() {
 		.await;
 
 		eventually(|| {
-			handle.snapshot().runtime.is_some_and(|runtime| runtime.active.Value() == 0)
+			handle
+				.snapshot()
+				.runtime
+				.is_some_and(|runtime| runtime.active.Value() == 0)
 		})
 		.await;
 
@@ -175,13 +174,12 @@ fn Timeout_Signals_Cooperative_Token_And_Reclaims_The_Permit() {
 
 		assert_eq!(
 			next(&mut events).await,
-
 			Event::Settled {
-				key:"alpha",
+				key: "alpha",
 				op,
-				kind:RecordKind::TimedOut,
-				cause:RecordCause::TimedOut,
-				error:None,
+				kind: RecordKind::TimedOut,
+				cause: RecordCause::TimedOut,
+				error: None,
 			}
 		);
 
@@ -194,11 +192,10 @@ fn Timeout_Signals_Cooperative_Token_And_Reclaims_The_Permit() {
 		// The permit was reclaimed, so the same key is admitted again.
 		assert_eq!(
 			handle
-				.submit("alpha", |_token:CancelToken| {
+				.submit("alpha", |_token: CancelToken| {
 					async { Ok::<u32, String>(8) }
 				})
 				.await,
-
 			Ok(8)
 		);
 
@@ -210,7 +207,6 @@ fn Timeout_Signals_Cooperative_Token_And_Reclaims_The_Permit() {
 
 		assert_eq!(
 			view.ledger.iter().map(|row| row.kind).collect::<Vec<_>>(),
-
 			vec![RecordKind::TimedOut, RecordKind::Completed]
 		);
 
@@ -225,11 +221,10 @@ fn Timeout_Signals_Cooperative_Token_And_Reclaims_The_Permit() {
 
 #[test]
 fn Cancel_By_Operation_Key_And_Logical_Key_Rejects_Stale_Keys() {
-
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options {
-				max_in_flight:1,
+				max_in_flight: 1,
 				..Options::default()
 			});
 
@@ -242,7 +237,7 @@ fn Cancel_By_Operation_Key_And_Logical_Key_Rejects_Stale_Keys() {
 
 			tokio::spawn(async move {
 				handle
-					.submit("alpha", move |_token:CancelToken| {
+					.submit("alpha", move |_token: CancelToken| {
 						async move {
 							let _ = started_tx.send(());
 
@@ -276,13 +271,12 @@ fn Cancel_By_Operation_Key_And_Logical_Key_Rejects_Stale_Keys() {
 
 		assert_eq!(
 			next(&mut events).await,
-
 			Event::Settled {
-				key:"alpha",
+				key: "alpha",
 				op,
-				kind:RecordKind::Cancelled,
-				cause:RecordCause::Cancelled,
-				error:None,
+				kind: RecordKind::Cancelled,
+				cause: RecordCause::Cancelled,
+				error: None,
 			}
 		);
 
@@ -314,7 +308,7 @@ fn Cancel_By_Operation_Key_And_Logical_Key_Rejects_Stale_Keys() {
 
 			tokio::spawn(async move {
 				handle
-					.submit("alpha", move |_token:CancelToken| {
+					.submit("alpha", move |_token: CancelToken| {
 						async move {
 							let _ = started_tx.send(());
 
@@ -355,13 +349,12 @@ fn Cancel_By_Operation_Key_And_Logical_Key_Rejects_Stale_Keys() {
 
 		assert_eq!(
 			next(&mut events).await,
-
 			Event::Settled {
-				key:"alpha",
-				op:new_op,
-				kind:RecordKind::Cancelled,
-				cause:RecordCause::Cancelled,
-				error:None,
+				key: "alpha",
+				op: new_op,
+				kind: RecordKind::Cancelled,
+				cause: RecordCause::Cancelled,
+				error: None,
 			}
 		);
 
@@ -378,11 +371,10 @@ fn Cancel_By_Operation_Key_And_Logical_Key_Rejects_Stale_Keys() {
 
 #[test]
 fn Cancel_All_Cancels_Every_Live_Flight() {
-
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options {
-				max_in_flight:2,
+				max_in_flight: 2,
 				..Options::default()
 			});
 
@@ -397,7 +389,7 @@ fn Cancel_All_Cancels_Every_Live_Flight() {
 
 			waiters.push(tokio::spawn(async move {
 				handle_for_task
-					.submit(key, move |_token:CancelToken| {
+					.submit(key, move |_token: CancelToken| {
 						async move {
 							let _ = started_tx.send(());
 
@@ -472,13 +464,12 @@ fn Cancel_All_Cancels_Every_Live_Flight() {
 
 #[test]
 fn Panicking_Job_Settles_Cancelled_And_Broker_Keeps_Serving() {
-
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options::default());
 
 		let result = handle
-			.submit("boom", |_token:CancelToken| {
+			.submit("boom", |_token: CancelToken| {
 				async move {
 					std::future::poll_fn(
 						|_| -> std::task::Poll<Result<u32, String>> {
@@ -504,13 +495,12 @@ fn Panicking_Job_Settles_Cancelled_And_Broker_Keeps_Serving() {
 
 		assert_eq!(
 			next(&mut events).await,
-
 			Event::Settled {
-				key:"boom",
+				key: "boom",
 				op,
-				kind:RecordKind::Cancelled,
-				cause:RecordCause::Cancelled,
-				error:None,
+				kind: RecordKind::Cancelled,
+				cause: RecordCause::Cancelled,
+				error: None,
 			}
 		);
 
@@ -525,11 +515,10 @@ fn Panicking_Job_Settles_Cancelled_And_Broker_Keeps_Serving() {
 		// The panicking job did not leak its slot or permit.
 		assert_eq!(
 			handle
-				.submit("ok", |_token:CancelToken| {
+				.submit("ok", |_token: CancelToken| {
 					async { Ok::<u32, String>(3) }
 				})
 				.await,
-
 			Ok(3)
 		);
 

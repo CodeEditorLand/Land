@@ -10,8 +10,7 @@
 //! - Refuses a non-numeric attempt or an invalid invocation.
 
 /// Parse an invocation from its single-line text form.
-pub fn Fn(Text:&str) -> Option<super::Struct> {
-
+pub fn Fn(Text: &str) -> Option<super::Struct> {
 	let (Activation_Text, Attempt_Text) = Text.rsplit_once(':')?;
 
 	let Attempt = Attempt_Text.parse::<u32>().ok()?;

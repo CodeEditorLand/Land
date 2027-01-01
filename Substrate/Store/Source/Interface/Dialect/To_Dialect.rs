@@ -1,14 +1,15 @@
 //! # LibraryStore::Interface::Dialect::To_Dialect
 
 /// The pure descriptor behind one store row.
-pub fn Fn(Each:&Type) -> Composite::Vocabulary::Dialect::Dialect::DialectDialect {
-
+pub fn Fn(
+	Each: &Type,
+) -> Composite::Vocabulary::Dialect::Dialect::DialectDialect {
 	Composite::Vocabulary::Dialect::Dialect::DialectDialect {
-		Name:Each.Name.clone(),
+		Name: Each.Name.clone(),
 
-		Version:Each.Version.clone(),
+		Version: Each.Version.clone(),
 
-		Operations:Each.Operations.clone(),
+		Operations: Each.Operations.clone(),
 	}
 }
 

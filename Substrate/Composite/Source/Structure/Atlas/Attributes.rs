@@ -1,8 +1,7 @@
 //! # Composite::Structure::Atlas::Attributes: Attributes
 
 /// Attributes as a map for callers that need lookups.
-pub fn Fn(Node:&Node) -> BBTreeMap<String, String> {
-
+pub fn Fn(Node: &Node) -> BBTreeMap<String, String> {
 	Node.Body.Attributes.iter().cloned().collect()
 }
 

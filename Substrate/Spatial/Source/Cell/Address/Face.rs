@@ -9,4 +9,4 @@
 //! - Face 0..=5 only for valid ids.
 
 /// The S2 face of a cell id (top three bits).
-pub fn Fn(ID:u64) -> u8 { (ID >> 61) as u8 }
+pub fn Fn(ID: u64) -> u8 { (ID >> 61) as u8 }

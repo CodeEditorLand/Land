@@ -2,14 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Rows) -> Result<String, String>`: renders the expanded command registry
-//!   from `LibraryStore::Contract::Command` rows through `quote!` tokens and
-//!   `Render_Header::Fn` (strict `Hosted::Code::Try_Pretty`): `DIGEST`,
-//!   `COUNT`, `ALL`, `Known` and the `ID::*` constants; `ALL` and the pool are
-//!   emitted by the canonical `Hosted::Code::Table` over the sorted,
+//! - `Fn(Rows) -> Result<String, String>`: renders the expanded command
+//!   registry from `LibraryStore::Contract::Command` rows through `quote!`
+//!   tokens and `Render_Header::Fn` (strict `Hosted::Code::Try_Pretty`):
+//!   `DIGEST`, `COUNT`, `ALL`, `Known` and the `ID::*` constants; `ALL` and the
+//!   pool are emitted by the canonical `Hosted::Code::Table` over the sorted,
 //!   deduplicated `(ID, Side)` rows.
-//! - `MUST` keep constant names unique case-insensitively: a later colliding
-//!   id receives a numeric suffix; each constant holds its quoted id value.
+//! - `MUST` keep constant names unique case-insensitively: a later colliding id
+//!   receives a numeric suffix; each constant holds its quoted id value.
 //! - `MUST` sort and deduplicate by `(ID, Side)` before rendering and compute
 //!   `DIGEST` over the sorted `ID|Side` lines, so output is independent of
 //!   input order.
@@ -22,9 +22,8 @@
 //! - Renders and compares only; the caller writes the file.
 
 /// The command registry as generated Rust.
-pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
-
-	let mut IDs:Vec<(String, String)> = Rows
+pub fn Fn(Rows: &[crate::Contract::Command::Type]) -> Result<String, String> {
+	let mut IDs: Vec<(String, String)> = Rows
 		.iter()
 		.filter(|Each| !Each.ID.is_empty())
 		.map(|Each| (Each.ID.clone(), Each.Side.clone()))
@@ -53,7 +52,6 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 	for (ID, Side) in &IDs {
 		Table.Add_Row(vec![
 			Hosted::Code::Table::Cell::Text(ID.clone()),
-
 			Hosted::Code::Table::Cell::Text(Side.clone()),
 		])?;
 	}
@@ -65,10 +63,10 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 
 	let mut Emitted = bbtree::unsync::BBTreeSet::new();
 
-	let mut Consts:Vec<TokenStream> = Vec::new();
+	let mut Consts: Vec<TokenStream> = Vec::new();
 
 	for (ID, _) in &IDs {
-		let Name:String = ID
+		let Name: String = ID
 			.chars()
 			.map(|Each| if Each.is_alphanumeric() { Each } else { '_' })
 			.collect();
@@ -78,7 +76,6 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 			.next()
 			.map(|Each| Each.is_ascii_digit())
 			.unwrap_or(true)
-
 		{
 			format!("_{Name}")
 		} else {

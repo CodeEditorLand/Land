@@ -16,8 +16,7 @@
 use crate::Derived::Kind;
 
 /// Re-encode one legacy derived row as canonical Container slot columns.
-fn Canonicalize(Each:&mut Row::DerivedRowType) -> Result<(), String> {
-
+fn Canonicalize(Each: &mut Row::DerivedRowType) -> Result<(), String> {
 	let Container = Each.Container();
 
 	*Each = Row::DerivedRowType::From_Container(Each.Kind, &Container);
@@ -25,350 +24,297 @@ fn Canonicalize(Each:&mut Row::DerivedRowType) -> Result<(), String> {
 	Ok(())
 }
 
-static STEPS:[Step::MigrationStepType; 26] = [
+static STEPS: [Step::MigrationStepType; 26] = [
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::DecisionPolicy,
 
-		Kind:Kind::DerivedKindEnum::DecisionPolicy,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::StateAuthority,
 
-		Kind:Kind::DerivedKindEnum::StateAuthority,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::CrossLanguage,
 
-		Kind:Kind::DerivedKindEnum::CrossLanguage,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::MainThreadProtocol,
 
-		Kind:Kind::DerivedKindEnum::MainThreadProtocol,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::ConfigurationModel,
 
-		Kind:Kind::DerivedKindEnum::ConfigurationModel,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::FeatureGraph,
 
-		Kind:Kind::DerivedKindEnum::FeatureGraph,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::KnowledgeDCEPlan,
 
-		Kind:Kind::DerivedKindEnum::KnowledgeDCEPlan,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::KnowledgeDCEState,
 
-		Kind:Kind::DerivedKindEnum::KnowledgeDCEState,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::ContributionGraphReport,
 
-		Kind:Kind::DerivedKindEnum::ContributionGraphReport,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::ProvenanceLedger,
 
-		Kind:Kind::DerivedKindEnum::ProvenanceLedger,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::IdentifierVocabulary,
 
-		Kind:Kind::DerivedKindEnum::IdentifierVocabulary,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::ContributionRegistry,
 
-		Kind:Kind::DerivedKindEnum::ContributionRegistry,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::ImplementationState,
 
-		Kind:Kind::DerivedKindEnum::ImplementationState,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::ReactorConformanceCertificate,
 
-		Kind:Kind::DerivedKindEnum::ReactorConformanceCertificate,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::GenerationRegistry,
 
-		Kind:Kind::DerivedKindEnum::GenerationRegistry,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::Protocol,
 
-		Kind:Kind::DerivedKindEnum::Protocol,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::Surface,
 
-		Kind:Kind::DerivedKindEnum::Surface,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::Container,
 
-		Kind:Kind::DerivedKindEnum::Container,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::Process,
 
-		Kind:Kind::DerivedKindEnum::Process,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::SelfSolutionCertificate,
 
-		Kind:Kind::DerivedKindEnum::SelfSolutionCertificate,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::AlembicFlow,
 
-		Kind:Kind::DerivedKindEnum::AlembicFlow,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::AlembicBenchmarkReport,
 
-		Kind:Kind::DerivedKindEnum::AlembicBenchmarkReport,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::FunctionalityRegistry,
 
-		Kind:Kind::DerivedKindEnum::FunctionalityRegistry,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::TypeDescriptor,
 
-		Kind:Kind::DerivedKindEnum::TypeDescriptor,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::FeatureArea,
 
-		Kind:Kind::DerivedKindEnum::FeatureArea,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::FeatureCoverage,
 
-		Kind:Kind::DerivedKindEnum::FeatureCoverage,
+		From: 1,
 
-		From:1,
+		To: 2,
 
-		To:2,
+		Change: "CanonicalSlots",
 
-		Change:"CanonicalSlots",
-
-		Apply:Canonicalize,
+		Apply: Canonicalize,
 	},
-
 ];
 
 /// Every registered migration step.
 pub fn Fn() -> &'static [Step::MigrationStepType] { &STEPS }
 
 use super::Step;
-
 use crate::Derived::Row;

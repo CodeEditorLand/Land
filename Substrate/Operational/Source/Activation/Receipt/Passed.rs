@@ -9,7 +9,7 @@
 //! - Only `Completed` passes.
 
 /// Whether the invocation succeeded.
-pub fn Fn(Receipt:&super::Struct) -> bool {
-
-	Receipt.Body.Outcome == super::super::Outcome::ActivationOutcomeEnum::Completed
+pub fn Fn(Receipt: &super::Struct) -> bool {
+	Receipt.Body.Outcome
+		== super::super::Outcome::ActivationOutcomeEnum::Completed
 }

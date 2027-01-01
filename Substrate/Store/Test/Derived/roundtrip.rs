@@ -2,106 +2,111 @@
 
 #[test]
 fn Fn() {
-
 	let Store = crate::Support::Shared::Scratch::Fn("derived-roundtrip");
 
 	let Digest = "a".repeat(64);
 
 	let Rows = vec![
 		Row::DerivedRowType {
-			Kind:Kind::DerivedKindEnum::DecisionPolicy,
+			Kind: Kind::DerivedKindEnum::DecisionPolicy,
 
-			Key:String::from("z.method"),
+			Key: String::from("z.method"),
 
-			Values:vec![
+			Values: vec![
 				Column::DerivedColumn {
-					Name:String::from("Kind"),
+					Name: String::from("Kind"),
 
-					Value:Value::DerivedValueEnum::Text(String::from("OperationClass")),
+					Value: Value::DerivedValueEnum::Text(String::from(
+						"OperationClass",
+					)),
 				},
-
 				Column::DerivedColumn {
-					Name:String::from("Key"),
+					Name: String::from("Key"),
 
-					Value:Value::DerivedValueEnum::Text(String::from("z.method")),
+					Value: Value::DerivedValueEnum::Text(String::from(
+						"z.method",
+					)),
 				},
-
 				Column::DerivedColumn {
-					Name:String::from("Value"),
+					Name: String::from("Value"),
 
-					Value:Value::DerivedValueEnum::Text(String::from("TimeoutMs=1")),
+					Value: Value::DerivedValueEnum::Text(String::from(
+						"TimeoutMs=1",
+					)),
 				},
-
 				Column::DerivedColumn {
-					Name:String::from("Reason"),
+					Name: String::from("Reason"),
 
-					Value:Value::DerivedValueEnum::Text(String::from("sample")),
+					Value: Value::DerivedValueEnum::Text(String::from(
+						"sample",
+					)),
 				},
 			],
 
-			Provenance:String::from(
+			Provenance: String::from(
 				"Maintain.DecisionPolicy@decision-policy/1",
 			),
 
-			Source_Digest:Digest.clone(),
+			Source_Digest: Digest.clone(),
 		},
-
 		Row::DerivedRowType {
-			Kind:Kind::DerivedKindEnum::DecisionPolicy,
+			Kind: Kind::DerivedKindEnum::DecisionPolicy,
 
-			Key:String::from("a.method"),
+			Key: String::from("a.method"),
 
-			Values:vec![
+			Values: vec![
 				Column::DerivedColumn {
-					Name:String::from("Kind"),
+					Name: String::from("Kind"),
 
-					Value:Value::DerivedValueEnum::Text(String::from("OperationClass")),
+					Value: Value::DerivedValueEnum::Text(String::from(
+						"OperationClass",
+					)),
 				},
-
 				Column::DerivedColumn {
-					Name:String::from("Key"),
+					Name: String::from("Key"),
 
-					Value:Value::DerivedValueEnum::Text(String::from("a.method")),
+					Value: Value::DerivedValueEnum::Text(String::from(
+						"a.method",
+					)),
 				},
-
 				Column::DerivedColumn {
-					Name:String::from("Value"),
+					Name: String::from("Value"),
 
-					Value:Value::DerivedValueEnum::Text(String::from(
+					Value: Value::DerivedValueEnum::Text(String::from(
 						"TimeoutMs=2;RetryMs=3",
 					)),
 				},
-
 				Column::DerivedColumn {
-					Name:String::from("Reason"),
+					Name: String::from("Reason"),
 
-					Value:Value::DerivedValueEnum::Text(String::from("sample")),
+					Value: Value::DerivedValueEnum::Text(String::from(
+						"sample",
+					)),
 				},
 			],
 
-			Provenance:String::from(
+			Provenance: String::from(
 				"Maintain.DecisionPolicy@decision-policy/1",
 			),
 
-			Source_Digest:String::new(),
+			Source_Digest: String::new(),
 		},
-
 		Row::DerivedRowType {
-			Kind:Kind::DerivedKindEnum::StateAuthority,
+			Kind: Kind::DerivedKindEnum::StateAuthority,
 
-			Key:String::from("terminal"),
+			Key: String::from("terminal"),
 
-			Values:vec![Column::DerivedColumn {
-				Name:String::from("Authority"),
+			Values: vec![Column::DerivedColumn {
+				Name: String::from("Authority"),
 
-				Value:Value::DerivedValueEnum::Text(String::from("Mountain")),
+				Value: Value::DerivedValueEnum::Text(String::from("Mountain")),
 			}],
 
-			Provenance:String::from(
+			Provenance: String::from(
 				"Maintain.StateAuthority@state-authority/1",
 			),
 
-			Source_Digest:Digest.clone(),
+			Source_Digest: Digest.clone(),
 		},
 	];
 
@@ -110,9 +115,11 @@ fn Fn() {
 
 	assert_eq!(Count, 3);
 
-	let Read =
-		LibraryStore::Derived::Read::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy)
-			.expect("reads DecisionPolicy");
+	let Read = LibraryStore::Derived::Read::Fn(
+		&Store,
+		Kind::DerivedKindEnum::DecisionPolicy,
+	)
+	.expect("reads DecisionPolicy");
 
 	assert_eq!(Read.len(), 2);
 
@@ -145,18 +152,18 @@ fn Fn() {
 			.iter()
 			.map(|Row| Row.Key.as_str())
 			.collect::<Vec<_>>(),
-
 		vec!["a.method", "z.method"]
 	);
 
 	assert_eq!(
 		View.Get(Kind::DerivedKindEnum::DecisionPolicy, "z.method")
 			.map(|Row| Row.Key.as_str()),
-
 		Some("z.method")
 	);
 
-	assert!(View.Get(Kind::DerivedKindEnum::DecisionPolicy, "absent").is_none());
+	assert!(
+		View.Get(Kind::DerivedKindEnum::DecisionPolicy, "absent").is_none()
+	);
 
 	let Indexed = View.Index(Kind::DerivedKindEnum::DecisionPolicy, "Kind");
 

@@ -31,46 +31,41 @@ pub mod Key;
 pub mod Wait;
 
 use tokio::sync::oneshot;
-
 use Hosted::Time::Cancellation;
 
 use super::OperationError;
-
 use crate::RequestKey;
 
 /// The caller's handle to one submitted operation.
 pub struct OperationHandle<T, E> {
-
 	/// Generational key of the operation in the runtime's slab.
-	key:RequestKey,
+	key: RequestKey,
 
 	/// Receives the caller's result.
-	receiver:oneshot::Receiver<Result<T, OperationError<E>>>,
+	receiver: oneshot::Receiver<Result<T, OperationError<E>>>,
 
 	/// Cancellation scope shared with the pending slot and the task.
-	cancel:Cancellation,
+	cancel: Cancellation,
 
 	/// Whether dropping this handle should signal cancellation.
-	armed:bool,
+	armed: bool,
 }
 
 impl<T, E> OperationHandle<T, E> {
-
 	/// Build an armed handle for an admitted operation.
 	pub(super) fn new(
-		key:RequestKey,
+		key: RequestKey,
 
-		receiver:oneshot::Receiver<Result<T, OperationError<E>>>,
+		receiver: oneshot::Receiver<Result<T, OperationError<E>>>,
 
-		cancel:Cancellation,
+		cancel: Cancellation,
 	) -> Self {
-		Self { key, receiver, cancel, armed:true }
+		Self { key, receiver, cancel, armed: true }
 	}
 }
 
 impl<T, E> std::fmt::Debug for OperationHandle<T, E> {
-
-	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		formatter
 			.debug_struct("OperationHandle")
 			.field("key", &self.key)

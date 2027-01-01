@@ -22,62 +22,65 @@ pub mod Key_Mode;
 
 pub mod Ontology;
 
-/// Operational hooks of one record family (L11: operations separate from the descriptor row).
+/// Operational hooks of one record family (L11: operations separate from the
+/// descriptor row).
 #[derive(Clone, Copy)]
 pub struct Hooks {
-
 	/// Number of rows the family currently holds.
-	pub Count:fn(&Path) -> Result<usize, String>,
+	pub Count: fn(&Path) -> Result<usize, String>,
 
 	/// The keys the family contributes to `Key::Collect`.
-	pub IDs:fn(&Path) -> Result<Vec<String>, String>,
+	pub IDs: fn(&Path) -> Result<Vec<String>, String>,
 
 	/// The rows as JSON values, for the generic `Model::Family` renderer.
-	pub Rows:fn(&Path) -> Result<Vec<serde_json::Value>, String>,
+	pub Rows: fn(&Path) -> Result<Vec<serde_json::Value>, String>,
 
 	/// One row formatted as `Family key field=value ...`, for `Eval`.
-	pub Eval:fn(&Path, &str) -> Result<Option<String>, String>,
+	pub Eval: fn(&Path, &str) -> Result<Option<String>, String>,
 
 	/// Every row that fails validation, as `(subject, reason)`.
-	pub Consistent:fn(&Path) -> Result<Vec<(String, String)>, String>,
+	pub Consistent: fn(&Path) -> Result<Vec<(String, String)>, String>,
 }
 
-/// One family's declaration: canonical Ontology TypeDescriptor row plus operational hooks.
+/// One family's declaration: canonical Ontology TypeDescriptor row plus
+/// operational hooks.
 pub struct RecordDescriptor {
-
-	/// Canonical Ontology TypeDescriptor Container row (the one metadata owner).
-	pub Type:Carrier::TypeDescriptor,
+	/// Canonical Ontology TypeDescriptor Container row (the one metadata
+	/// owner).
+	pub Type: Carrier::TypeDescriptor,
 
 	/// Operational storage handle: the redb table the family rows live in.
-	pub Table:redb::TableDefinition<'static, &'static str, &'static [u8]>,
+	pub Table: redb::TableDefinition<'static, &'static str, &'static [u8]>,
 
 	/// Operational hooks (Count, IDs, Rows, Eval, Consistent).
-	pub Hooks:Hooks,
+	pub Hooks: Hooks,
 }
 
 impl RecordDescriptor {
-
-	/// Builds one family declaration from its canonical TypeDescriptor, table handle and hooks.
+	/// Builds one family declaration from its canonical TypeDescriptor, table
+	/// handle and hooks.
 	pub fn New(
-		Type:Carrier::TypeDescriptor,
+		Type: Carrier::TypeDescriptor,
 
-		Table:redb::TableDefinition<'static, &'static str, &'static [u8]>,
+		Table: redb::TableDefinition<'static, &'static str, &'static [u8]>,
 
-		Hooks:Hooks,
+		Hooks: Hooks,
 	) -> Self {
 		Self { Type, Table, Hooks }
 	}
 
 	/// The canonical Ontology TypeDescriptor Container row.
-	pub fn TypeDescriptor(&self) -> Carrier::TypeDescriptor { self.Type.clone() }
+	pub fn TypeDescriptor(&self) -> Carrier::TypeDescriptor {
+		self.Type.clone()
+	}
 
 	/// One typed facet value from the canonical Ontology projection.
 	pub fn Facet_Value(
 		&self,
 
-		Facet:Carrier::NoticeFacet::Enum,
+		Facet: Carrier::NoticeFacet::Enum,
 
-		Name:&str,
+		Name: &str,
 	) -> Option<String> {
 		self.Type
 			.Facet_Of(Facet)
@@ -103,7 +106,8 @@ impl RecordDescriptor {
 	/// Owning crate path label read from the canonical descriptor body.
 	pub fn Subject(&self) -> String { self.Type.Body.Module.clone() }
 
-	/// Knowledge shard label read from the canonical Ontology Observation facet.
+	/// Knowledge shard label read from the canonical Ontology Observation
+	/// facet.
 	pub fn Shard(&self) -> String {
 		self.Facet_Value(Carrier::NoticeFacet::Enum::Observation, "Shard")
 			.unwrap_or_default()
@@ -111,10 +115,11 @@ impl RecordDescriptor {
 
 	/// Tables the check reads, from the canonical Ontology Composition facet.
 	pub fn Reads(&self) -> Vec<String> {
-		match self.Facet_Value(Carrier::NoticeFacet::Enum::Composition, "Reads") {
+		match self.Facet_Value(Carrier::NoticeFacet::Enum::Composition, "Reads")
+		{
 			Some(Value) if !Value.is_empty() => {
 				Value.split(',').map(|Each| Each.to_string()).collect()
-			}
+			},
 
 			_ => Vec::new(),
 		}
@@ -132,7 +137,8 @@ impl RecordDescriptor {
 			.unwrap_or_else(|| self.Type.Body.Name.clone())
 	}
 
-	/// Projection stem from the canonical Ontology Knowledge facet, when declared.
+	/// Projection stem from the canonical Ontology Knowledge facet, when
+	/// declared.
 	pub fn Projection(&self) -> Option<String> {
 		self.Facet_Value(Carrier::NoticeFacet::Enum::Knowledge, "Projection")
 			.filter(|Each| !Each.is_empty())
@@ -148,18 +154,12 @@ impl RecordDescriptor {
 	pub fn Event(&self) -> bool {
 		self.Facet_Value(Carrier::NoticeFacet::Enum::Lifecycle, "Event")
 			.as_deref()
-
 			== Some("Event")
 	}
 
 	/// Declared field names read from the canonical Ontology typed fields.
 	pub fn Field(&self) -> Vec<String> {
-		self.Type
-			.Body
-			.Fields
-			.iter()
-			.map(|Each| Each.Name.clone())
-			.collect()
+		self.Type.Body.Fields.iter().map(|Each| Each.Name.clone()).collect()
 	}
 
 	/// Check id from the canonical Ontology TestEvidence facet.
@@ -173,7 +173,6 @@ impl RecordDescriptor {
 		match self
 			.Facet_Value(Carrier::NoticeFacet::Enum::Audit, "KeyMode")
 			.as_deref()
-
 		{
 			Some("Summary") => Key_Mode::DescriptorKey_Mode::Summary,
 

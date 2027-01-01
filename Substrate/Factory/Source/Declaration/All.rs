@@ -2,20 +2,19 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Source>) -> Result<Vec<Declaration::FactoryDeclaration>, String>`: every
-//!   `Declare!` block in one source string, in source order.
+//! - `Fn(<Source>) -> Result<Vec<Declaration::FactoryDeclaration>, String>`:
+//!   every `Declare!` block in one source string, in source order.
 //!
 //! ## Limits
 //!
 //! - A lexing failure is returned with the lexer's message.
 
 /// Every `Declare!` block in one source string, in source order.
-pub fn Fn(Source:&str) -> Result<Vec<super::FactoryDeclaration>, String> {
-
+pub fn Fn(Source: &str) -> Result<Vec<super::FactoryDeclaration>, String> {
 	let Stream =
 		Source.parse::<Stream>().map_err(|Why| format!("lex error: {Why}"))?;
 
-	let mut Groups:Vec<Pm_Group> = Vec::new();
+	let mut Groups: Vec<Pm_Group> = Vec::new();
 
 	super::Collect::Fn(&Stream, &mut Groups);
 

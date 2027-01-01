@@ -3,8 +3,7 @@
 /// Whether the statement's value can carry a borrow of the replacement out of
 /// the statement: a `let` initialiser or a tail expression whose value is not
 /// unit-like.
-pub(in super::super::super) fn Fn(Use:&Stmt) -> bool {
-
+pub(in super::super::super) fn Fn(Use: &Stmt) -> bool {
 	match Use {
 		Stmt::Local(_) => true,
 

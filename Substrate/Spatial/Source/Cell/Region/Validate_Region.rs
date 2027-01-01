@@ -10,8 +10,7 @@
 //! - Refuses on the first invalid key.
 
 /// Parse every cell in a comma-joined region, refusing the first bad key.
-pub fn Fn(Region:&str) -> Result<(), String> {
-
+pub fn Fn(Region: &str) -> Result<(), String> {
 	for Cell in Region.split(',').filter(|Each| !Each.is_empty()) {
 		super::super::Address::Parse_Key::Fn(Cell)?;
 	}

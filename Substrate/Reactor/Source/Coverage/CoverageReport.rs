@@ -17,18 +17,16 @@
 /// A coverage summary: per-route totals and the missing methods.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct CoverageReport {
-
 	/// Per-route totals.
-	pub counts:RouteCounts,
+	pub counts: RouteCounts,
 
 	/// Methods whose final decision was `Unavailable`, in sample order.
-	pub missing:Vec<String>,
+	pub missing: Vec<String>,
 }
 
 impl CoverageReport {
-
 	/// Build a report from counts and missing method names.
-	pub fn new(counts:RouteCounts, missing:Vec<String>) -> Self {
+	pub fn new(counts: RouteCounts, missing: Vec<String>) -> Self {
 		Self { counts, missing }
 	}
 
@@ -42,7 +40,7 @@ impl CoverageReport {
 	pub fn covered(&self) -> Carrier::ContainerCount { self.counts.covered() }
 
 	/// The number of samples routed to `decision`.
-	pub fn count(&self, decision:Decision) -> Carrier::ContainerCount {
+	pub fn count(&self, decision: Decision) -> Carrier::ContainerCount {
 		self.counts.count(decision)
 	}
 
@@ -50,10 +48,14 @@ impl CoverageReport {
 	pub fn missing(&self) -> &[String] { &self.missing }
 
 	/// The number of unavailable samples.
-	pub fn gap_count(&self) -> Carrier::ContainerCount { self.counts.unavailable }
+	pub fn gap_count(&self) -> Carrier::ContainerCount {
+		self.counts.unavailable
+	}
 
 	/// Whether no sample was unavailable.
-	pub fn is_complete(&self) -> bool { self.gap_count() == Carrier::ContainerCount::Zero() }
+	pub fn is_complete(&self) -> bool {
+		self.gap_count() == Carrier::ContainerCount::Zero()
+	}
 }
 
 use super::{Decision, RouteCounts};

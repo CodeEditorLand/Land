@@ -91,7 +91,6 @@ use std::{
 };
 
 use bbtree::unsync::BBTreeMap;
-
 use serde::{Deserialize, Serialize};
 
 pub mod Drift;
@@ -102,7 +101,6 @@ pub mod Incremental;
 pub const MachineVersion: &str = "land-derivation/1";
 
 fn Lock<T>(Value: &Mutex<T>) -> MutexGuard<'_, T> {
-
 	Value.lock().unwrap_or_else(crate::Poison::Recover::Fn)
 }
 
@@ -352,7 +350,11 @@ pub struct Dependency {
 }
 
 // Carrier subject Kind for one derivation dependency row.
-Carrier::Define_Container_Kind!(DependencyKind, "DerivationDependency", Dependency);
+Carrier::Define_Container_Kind!(
+	DependencyKind,
+	"DerivationDependency",
+	Dependency
+);
 /// Canonical Container row carrying one derivation dependency row as its Body.
 pub type DependencyContainer = Carrier::Container<DependencyKind>;
 /// Canonical Item-role alias for one derivation dependency row Container row.
@@ -425,9 +427,11 @@ pub struct Artifact {
 
 // Carrier subject Kind for one derivation text artifact row.
 Carrier::Define_Container_Kind!(ArtifactKind, "DerivationArtifact", Artifact);
-/// Canonical Container row carrying one derivation text artifact row as its Body.
+/// Canonical Container row carrying one derivation text artifact row as its
+/// Body.
 pub type ArtifactContainer = Carrier::Container<ArtifactKind>;
-/// Canonical Item-role alias for one derivation text artifact row Container row.
+/// Canonical Item-role alias for one derivation text artifact row Container
+/// row.
 pub type ArtifactNotice = Carrier::Notice<ArtifactKind>;
 impl Artifact {
 	/// Wraps one derivation text artifact row in one canonical Container row.
@@ -488,12 +492,15 @@ pub struct Emitted {
 
 // Carrier subject Kind for one derivation emitted artifact row.
 Carrier::Define_Container_Kind!(EmittedKind, "DerivationEmitted", Emitted);
-/// Canonical Container row carrying one derivation emitted artifact row as its Body.
+/// Canonical Container row carrying one derivation emitted artifact row as its
+/// Body.
 pub type EmittedContainer = Carrier::Container<EmittedKind>;
-/// Canonical Item-role alias for one derivation emitted artifact row Container row.
+/// Canonical Item-role alias for one derivation emitted artifact row Container
+/// row.
 pub type EmittedNotice = Carrier::Notice<EmittedKind>;
 impl Emitted {
-	/// Wraps one derivation emitted artifact row in one canonical Container row.
+	/// Wraps one derivation emitted artifact row in one canonical Container
+	/// row.
 	pub fn Into_Container(
 		&self,
 		NoticeID: impl Into<String>,
@@ -989,7 +996,6 @@ impl Machine {
 		}
 
 		if Self::Fold_Key(&Certificate.Input, &Certificate.Dependencies)
-
 			!= Certificate.Key
 		{
 			return None;
@@ -1095,9 +1101,7 @@ impl Machine {
 		if Path.iter().any(|Each| Each == &Base) {
 			return Err(Error::New(
 				D::ID,
-
 				ErrorKind::Cycle,
-
 				format!("derivation cycle at {}", Base.As_Str()),
 			));
 		}
@@ -1313,7 +1317,6 @@ impl Machine {
 }
 
 impl Default for Machine {
-
 	fn default() -> Self { Self::New() }
 }
 
@@ -1322,13 +1325,11 @@ impl Default for Machine {
 /// Free-function form for certificate verifiers and stage composers; equivalent
 /// to `Machine::Fold_Key`.
 pub fn Fold_Key(Base: &Key, Dependencies: &[Dependency]) -> Key {
-
 	Machine::Fold_Key(Base, Dependencies)
 }
 
 /// Per-derivation context: nested typed derivations, findings and dependencies.
 pub struct Context<'a> {
-
 	Machine: &'a Machine,
 
 	Path: Vec<Key>,
@@ -1341,7 +1342,6 @@ pub struct Context<'a> {
 }
 
 impl<'a> Context<'a> {
-
 	fn New(Machine: &'a Machine, Path: Vec<Key>, Domain: &'static str) -> Self {
 		Context {
 			Machine,

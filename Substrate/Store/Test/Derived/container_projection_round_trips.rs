@@ -2,36 +2,32 @@
 //!
 //! ## Contract
 //!
-//! - `Row::DerivedRowType::Container` MUST project identity, Body slots, Origin,
-//!   closed Status, Measure counts/weight/score and NoticeFacet-named facet rows;
-//!   `From_Container` MUST canonicalize the legacy row into canonical slot
-//!   columns whose `Container` projection preserves the slot values.
-//! - `Declaration::Validate_Container` MUST accept the projected Container row and
-//!   refuse an undeclared Body slot.
+//! - `Row::DerivedRowType::Container` MUST project identity, Body slots,
+//!   Origin, closed Status, Measure counts/weight/score and NoticeFacet-named
+//!   facet rows; `From_Container` MUST canonicalize the legacy row into
+//!   canonical slot columns whose `Container` projection preserves the slot
+//!   values.
+//! - `Declaration::Validate_Container` MUST accept the projected Container row
+//!   and refuse an undeclared Body slot.
 
 #[test]
 fn Fn() {
-
 	let Row = Row::DerivedRowType {
-		Kind:Kind::DerivedKindEnum::Container,
+		Kind: Kind::DerivedKindEnum::Container,
 
-		Key:String::from("SurfaceDescriptor:x.y"),
+		Key: String::from("SurfaceDescriptor:x.y"),
 
-		Values:vec![
+		Values: vec![
 			Text("Status", "Verified"),
-
 			Unsigned("Weight", 3),
-
 			Unsigned("Total", 5),
-
 			Text("SupportScore", "87.50"),
-
 			Text("Knowledge", "facet-value"),
 		],
 
-		Provenance:String::from("Maintain.Codegen.Transport"),
+		Provenance: String::from("Maintain.Codegen.Transport"),
 
-		Source_Digest:String::from(
+		Source_Digest: String::from(
 			"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
 		),
 	};
@@ -52,17 +48,25 @@ fn Fn() {
 
 	assert_eq!(Container.Measure.Count.Value(), 5);
 
-	assert!((Container.Measure.Support_Score.Value() - 87.5).abs() < f64::EPSILON);
+	assert!(
+		(Container.Measure.Support_Score.Value() - 87.5).abs() < f64::EPSILON
+	);
 
 	assert_eq!(Container.Facets.len(), 1);
 
-	assert_eq!(Container.Facets[0].Facet, Carrier::NoticeFacet::Enum::Knowledge);
+	assert_eq!(
+		Container.Facets[0].Facet,
+		Carrier::NoticeFacet::Enum::Knowledge
+	);
 
 	assert_eq!(Container.Facets[0].Subject, "SurfaceDescriptor:x.y");
 
 	assert!(Container.Validate().is_ok());
 
-	let Back = Row::DerivedRowType::From_Container(Kind::DerivedKindEnum::Container, &Container);
+	let Back = Row::DerivedRowType::From_Container(
+		Kind::DerivedKindEnum::Container,
+		&Container,
+	);
 
 	assert!(Back.Validate().is_ok(), "canonicalized row validates");
 
@@ -88,9 +92,11 @@ fn Fn() {
 
 	assert!(
 		Schema::For::Fn(Kind::DerivedKindEnum::Container)
-			.Validate_Container(Kind::DerivedKindEnum::Container, &Bad.Container())
+			.Validate_Container(
+				Kind::DerivedKindEnum::Container,
+				&Bad.Container()
+			)
 			.is_err(),
-
 		"an undeclared Body slot is refused"
 	);
 
@@ -98,28 +104,22 @@ fn Fn() {
 
 	Plain.Values.retain(|Each| Each.Name != "Status");
 
-	assert_eq!(
-		Plain.Container().Status,
-
-		Carrier::NoticeStatus::Enum::Declared
-	);
+	assert_eq!(Plain.Container().Status, Carrier::NoticeStatus::Enum::Declared);
 }
 
-fn Text(Name:&str, Value:&str) -> Column::DerivedColumn {
-
+fn Text(Name: &str, Value: &str) -> Column::DerivedColumn {
 	Column::DerivedColumn {
-		Name:Name.to_string(),
+		Name: Name.to_string(),
 
-		Value:Value::DerivedValueEnum::Text(Value.to_string()),
+		Value: Value::DerivedValueEnum::Text(Value.to_string()),
 	}
 }
 
-fn Unsigned(Name:&str, Value:u64) -> Column::DerivedColumn {
-
+fn Unsigned(Name: &str, Value: u64) -> Column::DerivedColumn {
 	Column::DerivedColumn {
-		Name:Name.to_string(),
+		Name: Name.to_string(),
 
-		Value:Value::DerivedValueEnum::Unsigned(Value),
+		Value: Value::DerivedValueEnum::Unsigned(Value),
 	}
 }
 

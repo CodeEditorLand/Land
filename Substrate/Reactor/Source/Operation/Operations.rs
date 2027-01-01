@@ -73,19 +73,16 @@ use super::Inner;
 
 /// A cloneable handle to one operation runtime.
 pub struct Operations<T, E> {
-
 	/// Shared runtime state.
-	pub(super) inner:Arc<Inner<T, E>>,
+	pub(super) inner: Arc<Inner<T, E>>,
 }
 
 impl<T, E> Clone for Operations<T, E> {
-
-	fn clone(&self) -> Self { Self { inner:self.inner.clone() } }
+	fn clone(&self) -> Self { Self { inner: self.inner.clone() } }
 }
 
 impl<T, E> std::fmt::Debug for Operations<T, E> {
-
-	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		formatter
 			.debug_struct("Operations")
 			.field("max_in_flight", &self.inner.max_in_flight)

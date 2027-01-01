@@ -2,10 +2,8 @@
 
 #[test]
 fn ContainerCrossesEffectfulStatement() {
-
 	AssertEliminates(
 		"fn f() { let X = [A.b, C.d]; log(); g(X); }",
-
 		"fn f() { log(); g([A.b, C.d]); }",
 	);
 }

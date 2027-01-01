@@ -1,15 +1,14 @@
 //! # Composite::Structure::Proposal::Proposal::Parse: Proposal::Parse
 
 /// Parse one proposal from its canonical text.
-pub fn Fn(Text:&str) -> Result<super::Struct, String> {
-
+pub fn Fn(Text: &str) -> Result<super::Struct, String> {
 	let mut Lines = Text.lines();
 
 	let Some(First) = Lines.next() else {
 		return Err(String::from("empty proposal text"));
 	};
 
-	let Parts:Vec<&str> = First.splitn(4, '|').collect();
+	let Parts: Vec<&str> = First.splitn(4, '|').collect();
 
 	if Parts.len() != 4 || Parts[0] != "Proposal" {
 		return Err(format!("malformed proposal header: {First}"));
@@ -23,13 +22,13 @@ pub fn Fn(Text:&str) -> Result<super::Struct, String> {
 
 	let mut Intent = String::new();
 
-	let mut Dialects:Vec<Dialect> = Vec::new();
+	let mut Dialects: Vec<Dialect> = Vec::new();
 
-	let mut Exports:Vec<Export> = Vec::new();
+	let mut Exports: Vec<Export> = Vec::new();
 
-	let mut Nodes:Vec<Node> = Vec::new();
+	let mut Nodes: Vec<Node> = Vec::new();
 
-	let mut Constraints:Vec<String> = Vec::new();
+	let mut Constraints: Vec<String> = Vec::new();
 
 	for Line in Lines {
 		let Some((Tag, Value)) = Line.split_once('|') else {
@@ -56,9 +55,7 @@ pub fn Fn(Text:&str) -> Result<super::Struct, String> {
 					crate::Structure::Atlas::Atlas::AtlasAtlas::Parse_Nodes(
 						Value, None,
 					)
-					.map_err(|Why| {
-						format!("invalid proposal node: {Why}")
-					})?;
+					.map_err(|Why| format!("invalid proposal node: {Why}"))?;
 
 				if Parsed.len() != 1 {
 					return Err(format!(
@@ -77,19 +74,12 @@ pub fn Fn(Text:&str) -> Result<super::Struct, String> {
 
 	super::New::Fn(
 		ID,
-
 		Title,
-
 		&Intent,
-
 		Owner,
-
 		Dialects,
-
 		Exports,
-
 		Nodes,
-
 		Constraints,
 	)
 }

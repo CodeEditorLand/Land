@@ -11,13 +11,12 @@
 
 /// A captured stage sink that restores the previous sink on drop.
 pub struct Guard {
-
-	Previous:Option<Sink>,
+	Previous: Option<Sink>,
 }
 
 impl Guard {
-
-	/// Install the capturing sink and return a guard restoring the previous sink.
+	/// Install the capturing sink and return a guard restoring the previous
+	/// sink.
 	pub fn Install() -> Self {
 		let Previous = Current_Sink();
 
@@ -28,16 +27,13 @@ impl Guard {
 }
 
 impl Drop for Guard {
-
 	fn drop(&mut self) { Set_Sink(self.Previous); }
 }
 
 /// Install the capturing sink and return a guard restoring the previous sink.
 ///
-/// Module-level entry point for `TestSupport::Stage::Capture::Guard::Install()`.
-pub fn Install() -> Guard {
-
-	Guard::Install()
-}
+/// Module-level entry point for
+/// `TestSupport::Stage::Capture::Guard::Install()`.
+pub fn Install() -> Guard { Guard::Install() }
 
 use Hosted::Stage::{Current_Sink, Set_Sink, Sink};

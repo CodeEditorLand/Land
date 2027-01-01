@@ -58,9 +58,9 @@ Family! {
 	Message: "every container placeholder names its id, slot, expected entity, closed state, constraints, origin and provenance",
 }
 
-/// Every unresolved placeholder row (Missing, Stub, Unresolved, Deferred or FallbackOnly).
-pub fn Unresolved(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-
+/// Every unresolved placeholder row (Missing, Stub, Unresolved, Deferred or
+/// FallbackOnly).
+pub fn Unresolved(Store: &std::path::Path) -> Result<Vec<Type>, String> {
 	Ok(Read(Store)?
 		.into_iter()
 		.filter(|Each| Each.Placeholder.State.Is_Unresolved())
@@ -68,8 +68,7 @@ pub fn Unresolved(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 }
 
 /// Every placeholder row gates count as Missing or Stub.
-pub fn Missing_Or_Stub(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-
+pub fn Missing_Or_Stub(Store: &std::path::Path) -> Result<Vec<Type>, String> {
 	Ok(Read(Store)?
 		.into_iter()
 		.filter(|Each| Each.Placeholder.State.Is_Missing_Or_Stub())

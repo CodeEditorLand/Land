@@ -11,13 +11,11 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(
 		Script(
 			"const S = {\n  alpha: null, zeta: null, // trailing\n  beta: \
 			 null, gamma: null,\n};\n"
 		),
-
 		"const S = {\n  alpha: null, beta: null,\n  gamma: null, zeta: null, \
 		 // trailing\n};\n"
 	);

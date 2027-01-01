@@ -2,13 +2,12 @@
 
 /// The invocations whose sequence's path cell lies inside `Cell`.
 pub fn Fn<'a>(
-	Invocations:&'a [S2::Family::Invocation::Type],
+	Invocations: &'a [S2::Family::Invocation::Type],
 
-	Sequences:&[S2::Family::Sequence::Type],
+	Sequences: &[S2::Family::Sequence::Type],
 
-	Cell:u64,
+	Cell: u64,
 ) -> Vec<&'a S2::Family::Invocation::Type> {
-
 	Spatial::Query::Filter::Linked_In::Fn(Invocations, Sequences, Cell)
 }
 

@@ -1,8 +1,7 @@
 //! # LibraryStore::Flow::Stream::Cursor
 
 /// The highest committed sequence number, or 0 when the log is empty.
-pub fn Fn(Store:&Path) -> Result<u64, String> {
-
+pub fn Fn(Store: &Path) -> Result<u64, String> {
 	if !Store.exists() {
 		return Ok(0);
 	}

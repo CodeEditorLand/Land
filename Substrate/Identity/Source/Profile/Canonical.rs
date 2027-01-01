@@ -2,16 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `Enum::Canonical(&self, <Value>) -> Error::Result::ErrorResultType<String>`: encodes
-//!   a JSON tree under the profile; `Declared` serialises it as it stands and
-//!   `Sorted` uses `Encoding::Fn`.
+//! - `Enum::Canonical(&self, <Value>) ->
+//!   Error::Result::ErrorResultType<String>`: encodes a JSON tree under the
+//!   profile; `Declared` serialises it as it stands and `Sorted` uses
+//!   `Encoding::Fn`.
 //!
 //! ## Limits
 //!
 //! - `Declared` does not sort object keys or validate portable integers.
 
 impl IdentityProfile {
-
 	/// The profile's canonical bytes of a JSON tree.
 	///
 	/// The Declared arm serialises the tree as it stands: declaration order is
@@ -20,12 +20,13 @@ impl IdentityProfile {
 	///
 	/// # Errors
 	///
-	/// Returns `Error::IdentityErrorEnum::Refused` when the `Sorted` encoding refuses the
-	/// tree or when `serde_json` cannot serialise the `Declared` form.
+	/// Returns `Error::IdentityErrorEnum::Refused` when the `Sorted` encoding
+	/// refuses the tree or when `serde_json` cannot serialise the `Declared`
+	/// form.
 	pub fn Canonical(
 		&self,
 
-		Value:&serde_json::Value,
+		Value: &serde_json::Value,
 	) -> super::super::Error::Result::ErrorResultType<String> {
 		match self {
 			IdentityProfile::Declared => {

@@ -6,12 +6,11 @@
 /// text, or whose id stem (the id without a trailing `Service`, six characters
 /// or longer) equals the channel id, with or without a `Service` suffix.
 pub fn Fn(
-	Channels:&[Type],
+	Channels: &[Type],
 
-	Services:&[crate::Contract::Service::Type],
+	Services: &[crate::Contract::Service::Type],
 ) -> Vec<(String, String)> {
-
-	let mut Out:Vec<(String, String)> = Vec::new();
+	let mut Out: Vec<(String, String)> = Vec::new();
 
 	for One in Channels {
 		for Service in Services {
@@ -37,7 +36,6 @@ pub fn Fn(
 
 			let Pair = (
 				format!("{}@{}", One.ID, One.Module),
-
 				format!("{}@{}", Service.ID, Service.Module),
 			);
 

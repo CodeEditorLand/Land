@@ -16,12 +16,11 @@ use std::sync::{Arc, atomic::AtomicBool};
 
 /// Build a bounded typed port and its matching receiver.
 pub fn bounded<T>(
-	capacity:usize,
+	capacity: usize,
 ) -> (super::Port<T>, tokio::sync::mpsc::Receiver<T>) {
-
 	let capacity = capacity.clamp(1, tokio::sync::Semaphore::MAX_PERMITS);
 
 	let (sender, receiver) = tokio::sync::mpsc::channel(capacity);
 
-	(super::Port { sender, closed:Arc::new(AtomicBool::new(false)) }, receiver)
+	(super::Port { sender, closed: Arc::new(AtomicBool::new(false)) }, receiver)
 }

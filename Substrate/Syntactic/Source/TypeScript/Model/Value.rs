@@ -7,7 +7,6 @@ pub mod ImplPartialEq;
 /// One TypeScript value a generator composes.
 #[derive(Debug, Clone)]
 pub enum ModelValueEnum {
-
 	/// A string literal.
 	String(String),
 
@@ -38,13 +37,13 @@ pub enum ModelValueEnum {
 	/// A generic call `Name<Generic>(Args)` (`Pick<Tier...>("...", "...")`).
 	Call {
 		/// The callee name.
-		Name:String,
+		Name: String,
 
 		/// The generic type arguments.
-		Generic:Vec<String>,
+		Generic: Vec<String>,
 
 		/// The call arguments.
-		Args:Vec<ModelValueEnum>,
+		Args: Vec<ModelValueEnum>,
 	},
 
 	/// Verbatim expression text validated by the machine.

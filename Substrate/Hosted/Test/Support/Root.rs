@@ -12,6 +12,6 @@
 
 /// A fresh `<temp>/<Prefix>-<pid>` directory, removed first and recreated
 /// empty.
-pub fn Fn(Prefix:&str) -> PathBuf { TestSupport::Scratch::Dir::Fn(Prefix, "") }
+pub fn Fn(Prefix: &str) -> PathBuf { TestSupport::Scratch::Dir::Fn(Prefix, "") }
 
 use std::path::PathBuf;

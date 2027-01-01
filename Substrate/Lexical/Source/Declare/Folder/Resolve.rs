@@ -1,13 +1,12 @@
 //! # Lexical::Declare::Folder::Resolve: Resolve
 
 impl<'a> super::DeclareFolder<'a> {
-
 	pub(in crate::Declare::Folder) fn Resolve(
 		&self,
 
-		Shape:&Declaration,
+		Shape: &Declaration,
 
-		Stack:&mut Vec<String>,
+		Stack: &mut Vec<String>,
 	) -> Result<Vec<Piece>, String> {
 		let Name = Shape.Body.Name.clone();
 
@@ -18,7 +17,6 @@ impl<'a> super::DeclareFolder<'a> {
 
 			return Err(format!(
 				"shape `{Name}` folds into itself: {}",
-
 				Path.join(" -> ")
 			));
 		}
@@ -45,7 +43,10 @@ impl<'a> super::DeclareFolder<'a> {
 
 use crate::{
 	Declare::{
-		Block::{Body::BlockBodyEnumType as Body, Declaration::BlockDeclaration as Declaration},
+		Block::{
+			Body::BlockBodyEnumType as Body,
+			Declaration::BlockDeclaration as Declaration,
+		},
 		Folder::Max_Depth::Const as Max_Depth,
 	},
 	Lexeme::Piece::LexemePiece as Piece,

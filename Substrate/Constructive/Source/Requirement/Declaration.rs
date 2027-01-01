@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Spec::DeclarationSpec` is one declared requirement with its subject, predicate,
-//!   expected statement and gate.
+//! - `Spec::DeclarationSpec` is one declared requirement with its subject,
+//!   predicate, expected statement and gate.
 //! - `Table::Spec::Const` is the complete declaration, each entry gated by a
 //!   real test or check.
 //! - `Records::Fn` projects every entry with a subject and a gate to a

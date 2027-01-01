@@ -17,19 +17,18 @@
 /// How the container resolves a service: the derivation behind the key.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Resolution {
-
 	/// The mechanism that registers and resolves services (named by the
 	/// producer).
-	pub Mechanism:String,
+	pub Mechanism: String,
 
 	/// The module in the pinned source that defines the mechanism.
-	pub Module:String,
+	pub Module: String,
 
 	/// Which field the mechanism resolves by: `ID`, `Symbol`, or another name.
-	pub Key:String,
+	pub Key: String,
 
 	/// The syntactic form that was found, so the fact can be re-checked.
-	pub Evidence:String,
+	pub Evidence: String,
 }
 
 Family! {

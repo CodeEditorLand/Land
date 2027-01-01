@@ -82,12 +82,11 @@ Family! {
 /// combined digest over them.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Snapshot {
+	pub ID: String,
 
-	pub ID:String,
+	pub Reads: Vec<(String, String)>,
 
-	pub Reads:Vec<(String, String)>,
-
-	pub Digest:String,
+	pub Digest: String,
 }
 
 #[path = "View/Refresh.rs"]

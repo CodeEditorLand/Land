@@ -29,64 +29,62 @@
 //!   unbounded topology.
 
 /// Upper bound for the Tokio worker-thread count.
-pub const MAX_WORKER_THREADS:usize = 512;
+pub const MAX_WORKER_THREADS: usize = 512;
 
 /// Upper bound for the Tokio blocking-pool cap.
-pub const MAX_BLOCKING_THREADS:usize = 512;
+pub const MAX_BLOCKING_THREADS: usize = 512;
 
 /// Blocking-pool cap when no override is set.
-pub const DEFAULT_MAX_BLOCKING_THREADS:usize = 64;
+pub const DEFAULT_MAX_BLOCKING_THREADS: usize = 64;
 
 /// Thread name for an owned Mountain boot runtime.
-pub const THREAD_NAME:&str = "land-runtime";
+pub const THREAD_NAME: &str = "land-runtime";
 
 /// Thread name for the process-wide shared execution runtime.
-pub const SHARED_THREAD_NAME:&str = "land-execution";
+pub const SHARED_THREAD_NAME: &str = "land-execution";
 
 /// Worker count of the process-wide shared execution runtime.
-pub const SHARED_WORKERS:usize = 2;
+pub const SHARED_WORKERS: usize = 2;
 
 /// Blocking-pool cap of the process-wide shared execution runtime.
-pub const SHARED_MAX_BLOCKING_THREADS:usize = 512;
+pub const SHARED_MAX_BLOCKING_THREADS: usize = 512;
 
 /// Stack size of every Rayon worker (virtual, committed lazily).
-pub const RAYON_STACK_BYTES:usize = 64 * 1024 * 1024;
+pub const RAYON_STACK_BYTES: usize = 64 * 1024 * 1024;
 
 /// A multi-thread Tokio runtime topology.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Tokio {
-
 	/// Number of async worker threads.
-	pub WorkerThreads:usize,
+	pub WorkerThreads: usize,
 
 	/// Maximum number of blocking-pool threads.
-	pub MaxBlockingThreads:usize,
+	pub MaxBlockingThreads: usize,
 
 	/// Name assigned to every worker and blocking-pool thread.
-	pub ThreadName:&'static str,
+	pub ThreadName: &'static str,
 }
 
 impl Tokio {
-
 	/// Tokio's stock multi-thread shape under the canonical thread name.
 	pub fn Stock() -> Self {
 		Self {
-			WorkerThreads:super::Environment::Available_Parallelism(),
+			WorkerThreads: super::Environment::Available_Parallelism(),
 
-			MaxBlockingThreads:MAX_BLOCKING_THREADS,
+			MaxBlockingThreads: MAX_BLOCKING_THREADS,
 
-			ThreadName:SHARED_THREAD_NAME,
+			ThreadName: SHARED_THREAD_NAME,
 		}
 	}
 
 	/// The process-wide shared runtime shape (2 workers, 512 blocking cap).
 	pub const fn Shared() -> Self {
 		Self {
-			WorkerThreads:SHARED_WORKERS,
+			WorkerThreads: SHARED_WORKERS,
 
-			MaxBlockingThreads:SHARED_MAX_BLOCKING_THREADS,
+			MaxBlockingThreads: SHARED_MAX_BLOCKING_THREADS,
 
-			ThreadName:SHARED_THREAD_NAME,
+			ThreadName: SHARED_THREAD_NAME,
 		}
 	}
 
@@ -98,26 +96,25 @@ impl Tokio {
 	/// `DEFAULT_MAX_BLOCKING_THREADS`). Both clamp to `[1, 512]`; an unset,
 	/// empty or unparsable value falls back to the default.
 	pub fn Resolve(
-		WorkersEnv:Option<&str>,
+		WorkersEnv: Option<&str>,
 
-		MaxBlockingEnv:Option<&str>,
+		MaxBlockingEnv: Option<&str>,
 
-		AvailableParallelism:usize,
+		AvailableParallelism: usize,
 	) -> Self {
 		let WorkerDefault = AvailableParallelism.clamp(1, MAX_WORKER_THREADS);
 
 		Self {
-			WorkerThreads:Parse_Override(WorkersEnv, MAX_WORKER_THREADS)
+			WorkerThreads: Parse_Override(WorkersEnv, MAX_WORKER_THREADS)
 				.unwrap_or(WorkerDefault),
 
-			MaxBlockingThreads:Parse_Override(
+			MaxBlockingThreads: Parse_Override(
 				MaxBlockingEnv,
-
 				MAX_BLOCKING_THREADS,
 			)
 			.unwrap_or(DEFAULT_MAX_BLOCKING_THREADS),
 
-			ThreadName:THREAD_NAME,
+			ThreadName: THREAD_NAME,
 		}
 	}
 
@@ -127,17 +124,15 @@ impl Tokio {
 	/// Keeps every count inside its valid range.
 	pub const fn Clamped(self) -> Self {
 		Self {
-			WorkerThreads:clamp(self.WorkerThreads, 1, MAX_WORKER_THREADS),
+			WorkerThreads: clamp(self.WorkerThreads, 1, MAX_WORKER_THREADS),
 
-			MaxBlockingThreads:clamp(
+			MaxBlockingThreads: clamp(
 				self.MaxBlockingThreads,
-
 				1,
-
 				MAX_BLOCKING_THREADS,
 			),
 
-			ThreadName:self.ThreadName,
+			ThreadName: self.ThreadName,
 		}
 	}
 }
@@ -145,22 +140,20 @@ impl Tokio {
 /// A Rayon pool topology.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Rayon {
-
 	/// Number of Rayon worker threads.
-	pub Workers:usize,
+	pub Workers: usize,
 
 	/// Stack size of every Rayon worker in bytes.
-	pub StackBytes:usize,
+	pub StackBytes: usize,
 }
 
 impl Rayon {
-
 	/// The default Rayon topology: machine worker count, 64 MiB stack.
 	pub fn Default() -> Self {
 		Self {
-			Workers:super::Environment::Available_Parallelism(),
+			Workers: super::Environment::Available_Parallelism(),
 
-			StackBytes:RAYON_STACK_BYTES,
+			StackBytes: RAYON_STACK_BYTES,
 		}
 	}
 
@@ -170,31 +163,30 @@ impl Rayon {
 	/// uses `AvailableParallelism`. The stack size is always
 	/// `RAYON_STACK_BYTES`.
 	pub fn Resolve(
-		WorkersEnv:Option<&str>,
+		WorkersEnv: Option<&str>,
 
-		AvailableParallelism:usize,
+		AvailableParallelism: usize,
 	) -> Self {
 		let Machine = AvailableParallelism.max(1);
 
 		let Workers = match WorkersEnv
 			.map(str::trim)
 			.and_then(|Raw| Raw.parse::<usize>().ok())
-
 		{
 			Some(0) | None => Machine,
 
 			Some(Count) => Count,
 		};
 
-		Self { Workers:Workers.max(1), StackBytes:RAYON_STACK_BYTES }
+		Self { Workers: Workers.max(1), StackBytes: RAYON_STACK_BYTES }
 	}
 
 	/// Keeps every count at least one.
 	pub const fn Clamped(self) -> Self {
 		Self {
-			Workers:if self.Workers < 1 { 1 } else { self.Workers },
+			Workers: if self.Workers < 1 { 1 } else { self.Workers },
 
-			StackBytes:if self.StackBytes < 1 { 1 } else { self.StackBytes },
+			StackBytes: if self.StackBytes < 1 { 1 } else { self.StackBytes },
 		}
 	}
 }
@@ -202,29 +194,27 @@ impl Rayon {
 /// The paired Tokio and Rayon topology for one execution owner.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Topology {
-
 	/// Tokio runtime shape.
-	pub Tokio:Tokio,
+	pub Tokio: Tokio,
 
 	/// Rayon pool shape.
-	pub Rayon:Rayon,
+	pub Rayon: Rayon,
 }
 
 impl Topology {
-
 	/// Stock Tokio shape plus the default Rayon shape.
 	pub fn Stock() -> Self {
-		Self { Tokio:Tokio::Stock(), Rayon:Rayon::Default() }
+		Self { Tokio: Tokio::Stock(), Rayon: Rayon::Default() }
 	}
 
 	/// Shared runtime shape plus the default Rayon shape.
 	pub fn Shared() -> Self {
-		Self { Tokio:Tokio::Shared(), Rayon:Rayon::Default() }
+		Self { Tokio: Tokio::Shared(), Rayon: Rayon::Default() }
 	}
 
 	/// Mountain boot tuning plus the default Rayon shape.
 	pub fn Mountain() -> Self {
-		Self { Tokio:Tokio::Mountain(), Rayon:Rayon::Default() }
+		Self { Tokio: Tokio::Mountain(), Rayon: Rayon::Default() }
 	}
 
 	/// Maintain sizing: memory-aware `Worker` resolution with the
@@ -233,30 +223,28 @@ impl Topology {
 		let Workers = super::Environment::Maintain_Workers();
 
 		Self {
-			Tokio:Tokio {
-				WorkerThreads:Workers,
+			Tokio: Tokio {
+				WorkerThreads: Workers,
 
-				MaxBlockingThreads:Workers,
+				MaxBlockingThreads: Workers,
 
-				ThreadName:THREAD_NAME,
+				ThreadName: THREAD_NAME,
 			},
 
-			Rayon:Rayon { Workers, StackBytes:RAYON_STACK_BYTES },
+			Rayon: Rayon { Workers, StackBytes: RAYON_STACK_BYTES },
 		}
 	}
 }
 
 /// Parses one integer override and clamps it to `[1, Max]`.
-fn Parse_Override(Raw:Option<&str>, Max:usize) -> Option<usize> {
-
+fn Parse_Override(Raw: Option<&str>, Max: usize) -> Option<usize> {
 	let Parsed = Raw?.trim().parse::<usize>().ok()?;
 
 	Some(Parsed.clamp(1, Max))
 }
 
 /// Clamps `Value` into `[Min, Max]`.
-const fn clamp(Value:usize, Min:usize, Max:usize) -> usize {
-
+const fn clamp(Value: usize, Min: usize, Max: usize) -> usize {
 	if Value < Min {
 		Min
 	} else if Value > Max {
@@ -306,7 +294,6 @@ mod Test {
 
 		assert_eq!(
 			Tokio::Resolve(Some("6"), Some("12"), 8).MaxBlockingThreads,
-
 			12
 		);
 
@@ -314,13 +301,11 @@ mod Test {
 
 		assert_eq!(
 			Tokio::Resolve(Some("999999"), None, 8).WorkerThreads,
-
 			MAX_WORKER_THREADS
 		);
 
 		assert_eq!(
 			Tokio::Resolve(None, Some("999999"), 8).MaxBlockingThreads,
-
 			MAX_BLOCKING_THREADS
 		);
 
@@ -331,7 +316,6 @@ mod Test {
 
 			assert_eq!(
 				Resolved.MaxBlockingThreads,
-
 				DEFAULT_MAX_BLOCKING_THREADS
 			);
 		}
@@ -366,11 +350,11 @@ mod Test {
 	#[test]
 	fn Clamp_Counts_To_At_Least_One() {
 		let Tokio = Tokio {
-			WorkerThreads:0,
+			WorkerThreads: 0,
 
-			MaxBlockingThreads:0,
+			MaxBlockingThreads: 0,
 
-			ThreadName:THREAD_NAME,
+			ThreadName: THREAD_NAME,
 		}
 		.Clamped();
 
@@ -378,7 +362,7 @@ mod Test {
 
 		assert_eq!(Tokio.MaxBlockingThreads, 1);
 
-		let Rayon = Rayon { Workers:0, StackBytes:0 }.Clamped();
+		let Rayon = Rayon { Workers: 0, StackBytes: 0 }.Clamped();
 
 		assert_eq!(Rayon.Workers, 1);
 

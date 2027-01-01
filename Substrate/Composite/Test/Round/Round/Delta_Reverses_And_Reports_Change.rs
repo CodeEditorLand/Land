@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Same = Delta::Between(1, 1);
 
 	assert!(Same.Is_Unchanged());
@@ -13,7 +12,7 @@ fn Fn() {
 
 	assert!(Changed.Changed());
 
-	assert_eq!(Changed.Reverse(), Delta::Replaced { Before:2, After:1 });
+	assert_eq!(Changed.Reverse(), Delta::Replaced { Before: 2, After: 1 });
 
 	assert_eq!(Delta::Added(3).Reverse(), Delta::Removed(3));
 }
@@ -24,7 +23,10 @@ use Composite::{
 		Delta::Delta::DeltaDelta as Delta,
 		Seal,
 	},
-	Material::{Assembly::MaterialAssembly as Assembly, Material::Struct as Material},
+	Material::{
+		Assembly::MaterialAssembly as Assembly,
+		Material::Struct as Material,
+	},
 	Structure::Level::Level::LevelLevelEnum as Level,
 	Vocabulary::{
 		Catalogue::Division::CatalogueDivision as Division,

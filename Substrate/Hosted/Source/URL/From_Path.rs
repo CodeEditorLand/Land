@@ -14,8 +14,7 @@
 //!   distinguish failure use `Try_From_Path::Fn` directly.
 
 /// Canonical `file://` URL for a filesystem path, with a literal fallback.
-pub fn Fn(Path:&std::path::Path) -> String {
-
+pub fn Fn(Path: &std::path::Path) -> String {
 	super::Try_From_Path::Fn(Path)
 		.unwrap_or_else(|| format!("file://{}", Path.to_string_lossy()))
 }

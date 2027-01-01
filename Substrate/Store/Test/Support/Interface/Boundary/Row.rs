@@ -6,43 +6,42 @@
 
 /// One service row: the same id and symbol, declared in a given module.
 pub fn Fn(
-	ID:&str,
+	ID: &str,
 
-	Symbol:&str,
+	Symbol: &str,
 
-	Module:&str,
+	Module: &str,
 ) -> LibraryStore::Contract::Service::Type {
-
 	LibraryStore::Contract::Service::Type {
-		Dependents:0,
+		Dependents: 0,
 
-		Derivation:String::from("test"),
+		Derivation: String::from("test"),
 
-		ID:String::from(ID),
+		ID: String::from(ID),
 
-		Line:Some(1),
+		Line: Some(1),
 
-		Module:String::from(Module),
+		Module: String::from(Module),
 
-		Resolution:LibraryStore::Contract::Service::Resolution {
-			Evidence:String::from("createDecorator('...')"),
+		Resolution: LibraryStore::Contract::Service::Resolution {
+			Evidence: String::from("createDecorator('...')"),
 
-			Key:String::from("ID"),
+			Key: String::from("ID"),
 
-			Mechanism:String::from("createDecorator"),
+			Mechanism: String::from("createDecorator"),
 
-			Module:String::from(
+			Module: String::from(
 				"vs/platform/instantiation/common/instantiation.ts",
 			),
 		},
 
-		Side:String::from("both"),
+		Side: String::from("both"),
 
-		SourceSHA256:None,
+		SourceSHA256: None,
 
-		Symbol:String::from(Symbol),
+		Symbol: String::from(Symbol),
 
-		Type:String::new(),
+		Type: String::new(),
 	}
 }
 

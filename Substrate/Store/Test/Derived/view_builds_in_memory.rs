@@ -2,50 +2,48 @@
 
 #[test]
 fn Fn() {
-
 	let Rows = vec![
 		Row::DerivedRowType {
-			Kind:Kind::DerivedKindEnum::ConfigurationModel,
+			Kind: Kind::DerivedKindEnum::ConfigurationModel,
 
-			Key:String::from("editor.fontSize"),
+			Key: String::from("editor.fontSize"),
 
-			Values:vec![
+			Values: vec![
 				Column::DerivedColumn {
-					Name:String::from("Type"),
+					Name: String::from("Type"),
 
-					Value:Value::DerivedValueEnum::Text(String::from("number")),
+					Value: Value::DerivedValueEnum::Text(String::from(
+						"number",
+					)),
 				},
-
 				Column::DerivedColumn {
-					Name:String::from("Scope"),
+					Name: String::from("Scope"),
 
-					Value:Value::DerivedValueEnum::TextList(vec![
+					Value: Value::DerivedValueEnum::TextList(vec![
 						String::from("user"),
-
 						String::from("workspace"),
 					]),
 				},
 			],
 
-			Provenance:String::from("Test.Derived"),
+			Provenance: String::from("Test.Derived"),
 
-			Source_Digest:String::new(),
+			Source_Digest: String::new(),
 		},
-
 		Row::DerivedRowType {
-			Kind:Kind::DerivedKindEnum::ConfigurationModel,
+			Kind: Kind::DerivedKindEnum::ConfigurationModel,
 
-			Key:String::from("editor.tabSize"),
+			Key: String::from("editor.tabSize"),
 
-			Values:vec![Column::DerivedColumn {
-				Name:String::from("Type"),
+			Values: vec![Column::DerivedColumn {
+				Name: String::from("Type"),
 
-				Value:Value::DerivedValueEnum::Text(String::from("number")),
+				Value: Value::DerivedValueEnum::Text(String::from("number")),
 			}],
 
-			Provenance:String::from("Test.Derived"),
+			Provenance: String::from("Test.Derived"),
 
-			Source_Digest:String::new(),
+			Source_Digest: String::new(),
 		},
 	];
 
@@ -64,26 +62,26 @@ fn Fn() {
 			.iter()
 			.map(|Row| Row.Key.as_str())
 			.collect::<Vec<_>>(),
-
 		vec!["editor.fontSize", "editor.tabSize"]
 	);
 
 	assert_eq!(
 		View.Get(Kind::DerivedKindEnum::ConfigurationModel, "editor.tabSize")
 			.map(|Row| Row.Key.as_str()),
-
 		Some("editor.tabSize")
 	);
 
 	assert!(
-		View.Get(Kind::DerivedKindEnum::ConfigurationModel, "editor.absent").is_none()
+		View.Get(Kind::DerivedKindEnum::ConfigurationModel, "editor.absent")
+			.is_none()
 	);
 
 	let By_Type = View.Index(Kind::DerivedKindEnum::ConfigurationModel, "Type");
 
 	assert_eq!(By_Type.get("number").map(|Each| Each.len()), Some(2));
 
-	let By_Scope = View.Index(Kind::DerivedKindEnum::ConfigurationModel, "Scope");
+	let By_Scope =
+		View.Index(Kind::DerivedKindEnum::ConfigurationModel, "Scope");
 
 	assert_eq!(By_Scope.get("user").map(|Each| Each.len()), Some(1));
 

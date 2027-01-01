@@ -3,15 +3,14 @@
 /// One artefact by element and kind.
 #[salsa::tracked]
 pub fn Fn(
-	Database:&dyn super::super::Database::Trait::QueryDatabase,
+	Database: &dyn super::super::Database::Trait::QueryDatabase,
 
-	Input:super::super::Table::QueryTable,
+	Input: super::super::Table::QueryTable,
 
-	Element:String,
+	Element: String,
 
-	Kind:String,
+	Kind: String,
 ) -> Option<Published> {
-
 	All::Fn(Database, Input)
 		.iter()
 		.find(|Each| Each.Element == Element && Each.Kind == Kind)

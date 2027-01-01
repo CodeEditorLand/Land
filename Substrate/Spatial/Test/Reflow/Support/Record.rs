@@ -2,14 +2,13 @@
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SupportRecordRow {
+	pub ID: String,
 
-	pub ID:String,
+	pub Path: String,
 
-	pub Path:String,
+	pub Region: String,
 
-	pub Region:String,
-
-	pub Seal:u32,
+	pub Seal: u32,
 }
 
 #[path = "Record/ImplRow.rs"]

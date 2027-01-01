@@ -4,16 +4,15 @@
 //!
 //! - `Fn` provides the `Family` fixture.
 
-pub fn Fn(Name:&str, Module:&str, Members:&[&str]) -> StateFamily::Type {
-
+pub fn Fn(Name: &str, Module: &str, Members: &[&str]) -> StateFamily::Type {
 	StateFamily::Type {
-		Line:1,
+		Line: 1,
 
-		Members:Members.iter().map(|Each| String::from(*Each)).collect(),
+		Members: Members.iter().map(|Each| String::from(*Each)).collect(),
 
-		Module:String::from(Module),
+		Module: String::from(Module),
 
-		Name:String::from(Name),
+		Name: String::from(Name),
 	}
 }
 

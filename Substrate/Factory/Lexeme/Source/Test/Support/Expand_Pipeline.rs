@@ -6,4 +6,4 @@
 //!   other source.
 
 /// Expand a pipeline source.
-pub fn Fn(Source:&str) -> String { super::Expand::Fn(Source) }
+pub fn Fn(Source: &str) -> String { super::Expand::Fn(Source) }

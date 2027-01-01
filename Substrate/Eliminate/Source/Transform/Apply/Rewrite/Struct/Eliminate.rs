@@ -1,9 +1,8 @@
 //! # Eliminate::Transform::Apply::Rewrite::Struct::Eliminate: remove one block's bindings
 
 impl<'a> ApplyRewrite<'a> {
-
 	/// Remove bindings from one block until none is eligible.
-	pub(super) fn Eliminate(&mut self, Block:&mut syn::Block) {
+	pub(super) fn Eliminate(&mut self, Block: &mut syn::Block) {
 		loop {
 			let Candidates = Eligible::Fn::Fn(Block, self.Options);
 
@@ -13,11 +12,8 @@ impl<'a> ApplyRewrite<'a> {
 				let Done = {
 					Substitute::Fn(
 						&mut Block.stmts[Each.Candidate.StmtIndex + 1..],
-
 						&Each.Candidate.Identifier,
-
 						&Each.Candidate.Initializer,
-
 						Each.Candidate.Type.as_ref(),
 					)
 				};
@@ -47,5 +43,4 @@ impl<'a> ApplyRewrite<'a> {
 }
 
 use crate::Transform::Decide::Eligible;
-
 use super::{super::Substitute, ApplyRewrite};

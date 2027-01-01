@@ -5,12 +5,11 @@
 /// rolls the whole unit back. `Before` edges are returned by `Of_Kind` for a
 /// dispatcher to run before `From`.
 pub fn Fn(
-	Store:&std::path::Path,
+	Store: &std::path::Path,
 
-	From:&str,
+	From: &str,
 ) -> Result<Vec<(String, String)>, String> {
-
-	let Outgoing:Vec<Type> = Edges::Fn(Store, From)?
+	let Outgoing: Vec<Type> = Edges::Fn(Store, From)?
 		.into_iter()
 		.filter(|Each| Each.Kind == "Compose" || Each.Kind == "After")
 		.collect();
@@ -20,7 +19,7 @@ pub fn Fn(
 	}
 
 	crate::Foundation::Family::Txn::Fn(Store, || {
-		let mut Ran:Vec<(String, String)> = Vec::new();
+		let mut Ran: Vec<(String, String)> = Vec::new();
 
 		for Each in &Outgoing {
 			let Outcome = crate::Flow::Reducer::Run(Store, &Each.To)?;

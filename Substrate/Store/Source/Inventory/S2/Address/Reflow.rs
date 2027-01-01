@@ -19,14 +19,13 @@
 
 /// The outcome of reflowing a batch: the resealed rows and how many changed.
 pub struct Outcome {
+	pub Sequences: Vec<S2::Family::Sequence::Type>,
 
-	pub Sequences:Vec<S2::Family::Sequence::Type>,
+	pub Flows: Vec<S2::Family::Flow::Type>,
 
-	pub Flows:Vec<S2::Family::Flow::Type>,
+	pub Shapes: Vec<S2::Family::Shape::Type>,
 
-	pub Shapes:Vec<S2::Family::Shape::Type>,
-
-	pub Changed:usize,
+	pub Changed: usize,
 }
 
 #[path = "Reflow/ImplRow_Sequence.rs"]

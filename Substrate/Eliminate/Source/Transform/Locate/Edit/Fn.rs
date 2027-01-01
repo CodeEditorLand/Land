@@ -1,8 +1,7 @@
 //! # Eliminate::Transform::Locate::Edit::Fn: apply the edits in one pass
 
 /// Apply the edits in one pass, or refuse the whole set.
-pub fn Fn(Source:&str, Edits:&[LocateEdit]) -> Option<String> {
-
+pub fn Fn(Source: &str, Edits: &[LocateEdit]) -> Option<String> {
 	let mut Sorted = Edits.to_vec();
 
 	Sorted.sort_by_key(|Each| Each.Start);
@@ -13,7 +12,7 @@ pub fn Fn(Source:&str, Edits:&[LocateEdit]) -> Option<String> {
 
 	let mut Cursor = 0usize;
 
-	let mut LastStart:Option<usize> = None;
+	let mut LastStart: Option<usize> = None;
 
 	for Each in &Sorted {
 		match Each.Start > Each.End || Each.End > Bytes.len() {
@@ -23,9 +22,7 @@ pub fn Fn(Source:&str, Edits:&[LocateEdit]) -> Option<String> {
 		}
 
 		match Source.is_char_boundary(Each.Start)
-
 			&& Source.is_char_boundary(Each.End)
-
 		{
 			true => {},
 

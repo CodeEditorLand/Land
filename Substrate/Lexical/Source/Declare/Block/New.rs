@@ -3,29 +3,25 @@
 /// Builds one declaration block Container row from its typed parts with a
 /// canonical identity and the `Lexical::Declare` origin.
 pub fn Fn(
-	Local:bool,
+	Local: bool,
 
-	Name:Option<String>,
+	Name: Option<String>,
 
-	Entry:Vec<Declaration>,
+	Entry: Vec<Declaration>,
 ) -> super::DeclareBlock {
-
 	let ID = format!(
 		"block/{}/{}",
-
 		if Local { "local" } else { "shared" },
-
 		Name.clone().unwrap_or_else(|| String::from("lexeme"))
 	);
 
 	let mut Row = super::BlockKind::Row_Of(
 		ID,
-
 		super::DeclareBlockBody { Entry, Local, Name },
 	);
 
 	Row.Origin = ::Carrier::OriginFields {
-		Generator:String::from("Lexical::Declare"),
+		Generator: String::from("Lexical::Declare"),
 		..Default::default()
 	};
 

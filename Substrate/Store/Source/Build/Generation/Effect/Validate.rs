@@ -1,7 +1,6 @@
 //! # LibraryStore::Build::Generation::Effect::Validate
 
 impl GenerationEffect {
-
 	pub fn Validate(&self) -> Result<(), String> {
 		match self {
 			GenerationEffect::Write { Path, Producer, .. } => {

@@ -3,8 +3,7 @@
 /// The transitive dependency closure of a node: the node itself plus every
 /// node reachable from it through `Requires`, `Uses`, `Includes` or
 /// `Provides` edges.
-pub fn Fn(Connective:&super::Struct, Start:&Node) -> Vec<Node> {
-
+pub fn Fn(Connective: &super::Struct, Start: &Node) -> Vec<Node> {
 	let mut Seen = vec![Start.clone()];
 
 	let mut Index = 0;
@@ -21,11 +20,7 @@ pub fn Fn(Connective:&super::Struct, Start:&Node) -> Vec<Node> {
 
 			if !matches!(
 				Each.Body.Edge,
-
-				Edge::Requires
-					| Edge::Uses
-					| Edge::Includes
-					| Edge::Provides
+				Edge::Requires | Edge::Uses | Edge::Includes | Edge::Provides
 			) {
 				continue;
 			}
@@ -39,4 +34,7 @@ pub fn Fn(Connective:&super::Struct, Start:&Node) -> Vec<Node> {
 	Seen
 }
 
-use crate::Graph::Vocabulary::{Edge::VocabularyEdge as Edge, Node::Struct as Node};
+use crate::Graph::Vocabulary::{
+	Edge::VocabularyEdge as Edge,
+	Node::Struct as Node,
+};

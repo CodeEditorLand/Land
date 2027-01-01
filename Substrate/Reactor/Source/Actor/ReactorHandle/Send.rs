@@ -10,12 +10,11 @@
 //! - Takes `&self`; the handle is not consumed.
 
 impl<C> super::ReactorHandle<C> {
-
 	/// Enqueue `command`, waiting for capacity.
 	pub async fn send(
 		&self,
 
-		command:C,
+		command: C,
 	) -> Result<(), tokio::sync::mpsc::error::SendError<C>> {
 		self.port.send(command).await
 	}

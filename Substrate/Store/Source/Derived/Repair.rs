@@ -25,24 +25,21 @@
 /// What one repair changed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Outcome {
-
 	/// Whether redb's integrity check found the file clean.
-	pub Integrity_Clean:bool,
+	pub Integrity_Clean: bool,
 
 	/// Number of registered kind metadata rows re-sealed from their tables.
-	pub Kinds_Sealed:usize,
+	pub Kinds_Sealed: usize,
 
 	/// Number of orphan or stale metadata rows removed.
-	pub Metadata_Removed:usize,
+	pub Metadata_Removed: usize,
 }
 
 /// Verify and repair the store file, then re-seal derived metadata from rows.
-pub fn Fn(Store:&Path) -> Result<Outcome, String> {
-
+pub fn Fn(Store: &Path) -> Result<Outcome, String> {
 	if !Store.is_file() {
 		return Err(format!(
 			"store absent: `{}` - nothing to repair",
-
 			Store.display()
 		));
 	}
@@ -59,17 +56,17 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 		.begin_write()
 		.map_err(|Problem| format!("begin repair write: {Problem}"))?;
 
-	let Tables:Vec<redb::UntypedTableHandle> = Write
+	let Tables: Vec<redb::UntypedTableHandle> = Write
 		.list_tables()
 		.map_err(|Problem| format!("list repair tables: {Problem}"))?
 		.collect();
 
-	let Names:BBTreeSet<String> =
+	let Names: BBTreeSet<String> =
 		Tables.iter().map(|Each| Each.name().to_string()).collect();
 
 	let Prefix = "Metadata/derived/";
 
-	let mut Existing:BBTreeMap<String, Vec<u8>> = BBTreeMap::new();
+	let mut Existing: BBTreeMap<String, Vec<u8>> = BBTreeMap::new();
 
 	if Names.contains("Metadata") {
 		let Metadata = Write
@@ -93,9 +90,9 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 		}
 	}
 
-	let mut Remove:BBTreeSet<String> = BBTreeSet::new();
+	let mut Remove: BBTreeSet<String> = BBTreeSet::new();
 
-	let mut Writes:BBTreeMap<String, Vec<u8>> = BBTreeMap::new();
+	let mut Writes: BBTreeMap<String, Vec<u8>> = BBTreeMap::new();
 
 	for Kind in Kind::All() {
 		let Metadata_Key = format!("Metadata/derived/{}", Kind.Name());
@@ -124,16 +121,13 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 					.unwrap_or("");
 
 				if let Ok(Version) = super::Migration::Version::Fn(Kind, Stored)
-
 				{
 					let Current = Schema::For::Fn(Kind).Version;
 
 					if Version > Current {
 						return Err(format!(
 							"derived kind `{}` metadata schema `{Stored}` is newer than `{}`",
-
 							Kind.Name(),
-
 							Kind.Schema()
 						));
 					}
@@ -141,9 +135,7 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 					if Version < Current {
 						return Err(format!(
 							"derived kind `{}` metadata schema `{Stored}` is behind `{}`; run the derived migration before repair",
-
 							Kind.Name(),
-
 							Kind.Schema()
 						));
 					}
@@ -155,7 +147,7 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 
 		let mut Hasher = Hosted::Digest::Rows::Builder::New();
 
-		let mut Provenance:BBTreeSet<String> = BBTreeSet::new();
+		let mut Provenance: BBTreeSet<String> = BBTreeSet::new();
 
 		{
 			let Table = Write.open_table(Kind.Table()).map_err(|Problem| {
@@ -176,9 +168,7 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 				let Row = Codec::Decode_View(Raw).map_err(|Problem| {
 					format!(
 						"derived table `{}` row `{}`: {Problem}",
-
 						Kind.Name(),
-
 						Key
 					)
 				})?;
@@ -186,11 +176,8 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 				if Row.Kind != Kind {
 					return Err(format!(
 						"derived table `{}` holds a `{}` row at `{}`",
-
 						Kind.Name(),
-
 						Row.Kind.Name(),
-
 						Key
 					));
 				}
@@ -198,11 +185,8 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 				if Row.Key != Key {
 					return Err(format!(
 						"derived table `{}` key `{}` does not match row key `{}`",
-
 						Kind.Name(),
-
 						Key,
-
 						Row.Key
 					));
 				}
@@ -230,18 +214,17 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 			"Scope": "global",
 		});
 
-		let Metadata_Bytes = crate::Foundation::Metadata::Encode(
-			&Metadata_Key,
-
-			&Metadata,
-		)
-		.map_err(|Problem| {
-			format!("encode derived metadata `{}`: {Problem}", Kind.Name())
-		})?;
+		let Metadata_Bytes =
+			crate::Foundation::Metadata::Encode(&Metadata_Key, &Metadata)
+				.map_err(|Problem| {
+					format!(
+						"encode derived metadata `{}`: {Problem}",
+						Kind.Name()
+					)
+				})?;
 
 		let Digest_Bytes = crate::Foundation::Metadata::Encode(
 			&Digest_Key,
-
 			&serde_json::json!({ "Digest": Row_Digest }),
 		)
 		.map_err(|Problem| {
@@ -299,7 +282,6 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 use std::path::Path;
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use redb::{ReadableTable, TableHandle};
 
 use super::{Codec, Digest, Kind, Schema};

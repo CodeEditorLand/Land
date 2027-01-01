@@ -16,19 +16,17 @@
 
 /// Folds values, parallelizing only the canonical balanced tree.
 pub fn Fn<V, C>(
-	Values:Vec<V>,
+	Values: Vec<V>,
 
-	Combine:&C,
+	Combine: &C,
 
-	Order:FoldOrder,
+	Order: FoldOrder,
 
-	Pool:super::Pool<'_>,
+	Pool: super::Pool<'_>,
 ) -> Option<V>
 where
 	V: Send,
-
 	C: Combine<Value = V> + Sync, {
-
 	#[cfg(not(target_family = "wasm"))]
 	{
 		if Pool.is_some() && matches!(Order, FoldOrder::BalancedTree) {
@@ -51,12 +49,10 @@ where
 }
 
 #[cfg(not(target_family = "wasm"))]
-fn Reduce_Parallel<V, C>(Values:Vec<V>, Combine:&C) -> Option<V>
+fn Reduce_Parallel<V, C>(Values: Vec<V>, Combine: &C) -> Option<V>
 where
 	V: Send,
-
 	C: Combine<Value = V> + Sync, {
-
 	if Values.is_empty() {
 		return None;
 	}
@@ -73,7 +69,6 @@ where
 
 	let (Left_Value, Right_Value) = rayon::join(
 		|| Reduce_Parallel(Left, Combine),
-
 		|| Reduce_Parallel(Right, Combine),
 	);
 
@@ -85,8 +80,7 @@ where
 }
 
 #[cfg(not(target_family = "wasm"))]
-fn Split_At(Count:usize) -> usize {
-
+fn Split_At(Count: usize) -> usize {
 	let mut Split = 1usize;
 
 	while Split.saturating_mul(2) < Count {

@@ -2,7 +2,6 @@
 
 #[test]
 fn Span_Watch_Ring_And_Entry_Rows_Are_Canonical() {
-
 	let Span = Pulse::Span::New::Fn("gate", 1, 5);
 
 	assert!(Span.Validate().is_ok());
@@ -23,7 +22,6 @@ fn Span_Watch_Ring_And_Entry_Rows_Are_Canonical() {
 
 	assert_eq!(
 		Pulse::Carrier::Ring_Capacity(&Ring),
-
 		Carrier::ContainerCount::New(2)
 	);
 

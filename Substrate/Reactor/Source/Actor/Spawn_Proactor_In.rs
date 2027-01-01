@@ -22,32 +22,26 @@ use super::{Outbox, Proactor, ProactorHandle};
 
 /// Spawn a proactor runner into an existing `JoinSet`.
 pub fn spawn_proactor_in<P, S>(
-	mut proactor:P,
+	mut proactor: P,
 
-	capacity:usize,
+	capacity: usize,
 
-	sink:S,
+	sink: S,
 
-	tasks:&mut tokio::task::JoinSet<()>,
+	tasks: &mut tokio::task::JoinSet<()>,
 ) -> (ProactorHandle<P::Completion>, tokio::task::AbortHandle)
-
 where
 	P: Proactor,
-
 	S: FnMut(P::Event) + Send + 'static, {
-
 	let (port, receiver) = crate::bounded::<P::Completion>(capacity);
 
 	(
 		ProactorHandle::<P::Completion> { port },
-
 		tasks.spawn(super::Runner::run::<P::Completion, P::Event, _, _>(
-			move |completion:P::Completion, out:&mut Outbox<P::Event>| {
+			move |completion: P::Completion, out: &mut Outbox<P::Event>| {
 				proactor.completed(completion, out)
 			},
-
 			receiver,
-
 			sink,
 		)),
 	)

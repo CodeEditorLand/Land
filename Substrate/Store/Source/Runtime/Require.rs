@@ -62,13 +62,11 @@ Family! {
 
 /// Derive the requirement rows from `Require/Binaries.json` and
 /// `Require/Packages.json` below `Root`.
-pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
-
-	let mut Out:Vec<Type> = Vec::new();
+pub fn Derive(Root: &std::path::Path) -> Result<Vec<Type>, String> {
+	let mut Out: Vec<Type> = Vec::new();
 
 	for (File, List, Kind) in [
 		("Require/Binaries.json", "binaries", "Binary"),
-
 		("Require/Packages.json", "packages", "Package"),
 	] {
 		let At = Root.join(File);
@@ -87,9 +85,8 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 			},
 		};
 
-		let Value:serde_json::Value = S!(Context(
+		let Value: serde_json::Value = S!(Context(
 			serde_json::from_reader(std::io::BufReader::new(Handle)),
-
 			At.display()
 		))?;
 
@@ -99,9 +96,9 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 
 		for Item in Items {
 			let Text =
-				|Key:&str| -> String { S!(Texted(Item, Key, "")).to_string() };
+				|Key: &str| -> String { S!(Texted(Item, Key, "")).to_string() };
 
-			let Probe:Vec<String> = S!(Item
+			let Probe: Vec<String> = S!(Item
 				|> Key("probe")
 				|> Listed
 				|> Map(|Each| {
@@ -114,7 +111,7 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 				})
 				|> Default);
 
-			let mut Installers:Vec<String> = S!(Item
+			let mut Installers: Vec<String> = S!(Item
 				|> Key("installers")
 				|> Objected
 				|> Map(|Each| {
@@ -135,15 +132,15 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 			Out.push(Type {
 				Installers,
 
-				Kind:String::from(Kind),
+				Kind: String::from(Kind),
 
-				Name:Text("name"),
+				Name: Text("name"),
 
 				Probe,
 
-				Version:Text("version"),
+				Version: Text("version"),
 
-				Why:Text("why"),
+				Why: Text("why"),
 			});
 		}
 	}
@@ -161,11 +158,8 @@ mod Tests {
 
 	#[test]
 	fn Derive_Requirements_From_Inventory_And_Report_Malformed() {
-		let Root = std::env::temp_dir().join(format!(
-			"land-store-require-{}",
-
-			std::process::id()
-		));
+		let Root = std::env::temp_dir()
+			.join(format!("land-store-require-{}", std::process::id()));
 
 		let _ = std::fs::remove_dir_all(&Root);
 
@@ -184,9 +178,14 @@ mod Tests {
 
 		assert_eq!(Rows.iter().filter(|Each| Each.Name == "git").count(), 1);
 
-		assert!(Rows.iter().all(|Each| !Each.Kind.is_empty() && !Each.Name.is_empty()));
+		assert!(
+			Rows.iter()
+				.all(|Each| !Each.Kind.is_empty() && !Each.Name.is_empty())
+		);
 
-		assert!(Rows.iter().any(|Each| Each.Probe == vec![String::from("git")]));
+		assert!(
+			Rows.iter().any(|Each| Each.Probe == vec![String::from("git")])
+		);
 
 		std::fs::write(Root.join("Require/Binaries.json"), b"{not json")
 			.expect("malformed write");
@@ -195,7 +194,6 @@ mod Tests {
 
 		assert!(
 			Error.contains("Binaries.json"),
-
 			"error names the inventory: {Error}"
 		);
 
@@ -207,4 +205,3 @@ mod Tests {
 		let _ = std::fs::remove_dir_all(&Root);
 	}
 }
-

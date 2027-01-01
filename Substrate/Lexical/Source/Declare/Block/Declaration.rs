@@ -14,23 +14,21 @@ pub mod New;
 /// Typed body of one declaration Container row.
 #[derive(Debug, Clone)]
 pub struct Body {
-
 	/// True for an `atom`, false for a `shape`.
-	pub Is_Atom:bool,
+	pub Is_Atom: bool,
 
 	/// The declared name.
-	pub Name:String,
+	pub Name: String,
 
 	/// The declared parameter names.
-	pub Parameter:Vec<String>,
+	pub Parameter: Vec<String>,
 
 	/// The declared body.
-	pub Body:crate::Declare::Block::Body::BlockBodyEnumType,
+	pub Body: crate::Declare::Block::Body::BlockBodyEnumType,
 }
 
 /// Validates one declaration row body.
-pub fn Validate_Declaration(Body:&Body) -> Result<(), String> {
-
+pub fn Validate_Declaration(Body: &Body) -> Result<(), String> {
 	if Body.Name.trim().is_empty() {
 		return Err(String::from("declaration: name must not be empty"));
 	}
@@ -40,11 +38,8 @@ pub fn Validate_Declaration(Body:&Body) -> Result<(), String> {
 
 ::Carrier::Define_Container_Kind!(
 	DeclarationKind,
-
 	"Declaration",
-
 	Body,
-
 	Validate_Declaration
 );
 

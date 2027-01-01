@@ -2,8 +2,7 @@
 
 #[derive(Debug)]
 pub struct SupportLinkItem {
-
-	pub Target:String,
+	pub Target: String,
 }
 
 #[path = "LinkItem/ImplLinkRow.rs"]

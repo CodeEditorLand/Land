@@ -9,14 +9,14 @@
 //!   script's incremental script-transpile manifest cache).
 //! - `Directory(Kind)`: the family's child directory below the shared cache
 //!   base: `stage-cache`, `emit-cache`, `fact-cache`, `rest-build-cache`,
-//!   `rest-test-compile`, `frontend-cache`, `bundle-cache`,
-//!   `registry-cache`, `scan-cache` and `land-build-reactor`.
+//!   `rest-test-compile`, `frontend-cache`, `bundle-cache`, `registry-cache`,
+//!   `scan-cache` and `land-build-reactor`.
 //! - `Namespace(Kind)`: the family's fixed `Hosted::Cache::Manager` namespace
 //!   when it owns one (`eliminate-emit`, `rest-test-compile`,
 //!   `maintain-frontend`, `maintain-bundle`, `maintain-registry`,
-//!   `collector-scan`, `mountain-script`); `None` for
-//!   families whose namespaces are caller-chosen or that store a redb database
-//!   (`Stage`, `Fact`, `Rest_Build`).
+//!   `collector-scan`, `mountain-script`); `None` for families whose namespaces
+//!   are caller-chosen or that store a redb database (`Stage`, `Fact`,
+//!   `Rest_Build`).
 //! - `Limits_Prefix(Kind)`: the environment prefix `Limits::From_Env` reads for
 //!   the family (`LAND_STAGE_CACHE`, `LAND_REACTOR_EMIT_CACHE`,
 //!   `LAND_REACTOR_REST_CACHE`, `LAND_REACTOR_FRONTEND_CACHE`,
@@ -29,7 +29,8 @@
 //!   `LAND_REACTOR_FRONTEND_CACHE`, `LAND_REACTOR_BUNDLE_CACHE`,
 //!   `LAND_REACTOR_REGISTRY_CACHE`).
 //! - `Limits(Kind) -> Limits`: the family's shared limits policy: `From_Env` of
-//!   `Limits_Prefix(Kind)` when the family has one, otherwise `Limits::default`.
+//!   `Limits_Prefix(Kind)` when the family has one, otherwise
+//!   `Limits::default`.
 //! - `Knob(Kind, Suffix) -> Option<u64>`: one family-specific numeric knob read
 //!   as `{Limits_Prefix(Kind)}_{Suffix}` (for example `TEMP_GRACE_SECS` or
 //!   `MAX_RECORDS`), so cache owners never spell a family environment prefix
@@ -60,7 +61,6 @@ use std::path::{Path, PathBuf};
 /// One shared cache family under `Hosted::Cache::Shared::Root`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Kind {
-
 	Stage,
 
 	Emit,
@@ -83,7 +83,6 @@ pub enum Kind {
 }
 
 impl Kind {
-
 	/// Child directory name below the shared cache base.
 	pub fn Directory(&self) -> &'static str {
 		match self {
@@ -177,36 +176,25 @@ impl Kind {
 
 /// Every shared cache family in stable order.
 pub fn All() -> &'static [Kind] {
-
 	&[
 		Kind::Stage,
-
 		Kind::Emit,
-
 		Kind::Fact,
-
 		Kind::Rest_Build,
-
 		Kind::Rest_Test_Compile,
-
 		Kind::Frontend,
-
 		Kind::Bundle,
-
 		Kind::Registry,
-
 		Kind::Scan,
-
 		Kind::Mountain_Script,
 	]
 }
 
 /// The shared cache base for the checkout owning `Root`.
-pub fn Root(Root:&Path) -> PathBuf { super::Shared::Root(Root) }
+pub fn Root(Root: &Path) -> PathBuf { super::Shared::Root(Root) }
 
 /// The shared limits policy for `Kind` from its layout environment prefix.
-pub fn Limits(Kind:Kind) -> super::Limits {
-
+pub fn Limits(Kind: Kind) -> super::Limits {
 	match Kind.Limits_Prefix() {
 		Some(Prefix) => super::Limits::From_Env(Prefix),
 
@@ -215,8 +203,7 @@ pub fn Limits(Kind:Kind) -> super::Limits {
 }
 
 /// Read one numeric family knob as `{Limits_Prefix(Kind)}_{Suffix}`.
-pub fn Knob(Kind:Kind, Suffix:&str) -> Option<u64> {
-
+pub fn Knob(Kind: Kind, Suffix: &str) -> Option<u64> {
 	let Prefix = Kind.Limits_Prefix()?;
 
 	crate::Environment::Read::String(&format!("{Prefix}_{Suffix}"))?
@@ -226,14 +213,12 @@ pub fn Knob(Kind:Kind, Suffix:&str) -> Option<u64> {
 }
 
 /// The default directory of `Kind` for the checkout owning `Root`.
-pub fn Directory(Root:&Path, Kind:Kind) -> PathBuf {
-
+pub fn Directory(Root: &Path, Kind: Kind) -> PathBuf {
 	super::Shared::Root(Root).join(Kind.Directory())
 }
 
 /// The directory of `Kind` with its typed location override applied.
-pub fn Resolve(Root:&Path, Kind:Kind) -> PathBuf {
-
+pub fn Resolve(Root: &Path, Kind: Kind) -> PathBuf {
 	let Default = Directory(Root, Kind);
 
 	let Some(Name) = Kind.Override_Env() else {

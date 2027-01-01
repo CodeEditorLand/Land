@@ -20,14 +20,12 @@
 //!   form would name a different file (see `File::Canonical`).
 
 /// Resolves `At` to its physical path, simplifying a safe verbatim prefix.
-pub fn Fn(At:&Path) -> std::io::Result<PathBuf> {
-
+pub fn Fn(At: &Path) -> std::io::Result<PathBuf> {
 	crate::File::Canonical::Resolve(At)
 }
 
 /// Whether `Left` and `Right` both resolve and name the same path.
-pub fn Same(Left:&Path, Right:&Path) -> bool {
-
+pub fn Same(Left: &Path, Right: &Path) -> bool {
 	match (Fn(Left), Fn(Right)) {
 		(Ok(Left_Real), Ok(Right_Real)) => {
 			super::Path_Key::Fn(&Left_Real) == super::Path_Key::Fn(&Right_Real)

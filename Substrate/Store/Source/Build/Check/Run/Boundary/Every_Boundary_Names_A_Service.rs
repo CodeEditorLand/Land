@@ -11,13 +11,12 @@
 //! - Reads the `Boundary` and `Service` rows.
 
 /// Every boundary names an existing service.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	// Every boundary names a service that exists in the Service table.
 	{
-		let Services:bbtree::unsync::BBTreeSet<String> = S!(crate::Contract::Service::Read(Store)
+		let Services: bbtree::unsync::BBTreeSet<String> = S!(crate::Contract::Service::Read(Store)
 			|> Default
 			|> Into
 			|> Map(|Each| Each.Key())
@@ -27,11 +26,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Services.contains(&Each.Service) {
 				Out.push(One(
 					"Every_Boundary_Names_A_Service",
-
 					&Each.Service,
-
 					"Error",
-
 					"boundary names a service absent from the Service table",
 				));
 			}
@@ -43,4 +39,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::{Diagnostic::CheckDiagnostic as Diagnostic, One::Fn as One};
+use super::super::super::{
+	Diagnostic::CheckDiagnostic as Diagnostic,
+	One::Fn as One,
+};

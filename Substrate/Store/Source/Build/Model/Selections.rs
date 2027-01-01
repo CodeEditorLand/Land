@@ -2,14 +2,13 @@
 
 /// Render the Selection projection.
 pub fn Fn(
-	Element:&str,
+	Element: &str,
 
-	Revision:&str,
+	Revision: &str,
 
-	Rows:&[crate::Contract::Selection::Type],
+	Rows: &[crate::Contract::Selection::Type],
 ) -> String {
-
-	let Table:Vec<Vec<String>> = Rows
+	let Table: Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
 			vec![Each.ID.clone(), Each.Composition.clone(), Each.Host.clone()]
@@ -18,13 +17,9 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
-
 		"Selections",
-
 		Revision,
-
 		&["ID", "Composition", "Host"],
-
 		&Table,
 	)
 }

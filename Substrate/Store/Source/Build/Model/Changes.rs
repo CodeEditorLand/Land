@@ -2,14 +2,13 @@
 
 /// Render the Change journal projection (one row per landed edit).
 pub fn Fn(
-	Element:&str,
+	Element: &str,
 
-	Revision:&str,
+	Revision: &str,
 
-	Rows:&[crate::Knowledge::Change::Type],
+	Rows: &[crate::Knowledge::Change::Type],
 ) -> String {
-
-	let Table:Vec<Vec<String>> = Rows
+	let Table: Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
 			vec![
@@ -24,13 +23,9 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
-
 		"Changes",
-
 		Revision,
-
 		&["ID", "Subject", "Predicate", "Status", "Gate"],
-
 		&Table,
 	)
 }

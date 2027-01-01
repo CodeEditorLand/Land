@@ -6,21 +6,16 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("keys");
 
 	let Store = Fixture.Store();
 
 	LibraryStore::Projection::Consumer::Write(
 		&Store,
-
 		&[Row(
 			"terminalService@vs/platform/terminal/common/terminal.ts",
-
 			"ITerminalService",
-
 			"vs/platform/terminal/node/terminalProcess.ts",
-
 			"node",
 		)],
 	)
@@ -29,14 +24,12 @@ fn Fn() {
 	let Keys =
 		LibraryStore::Inventory::Key::Collect(&Store).expect("collects keys");
 
-	let Consumer_Keys:Vec<&LibraryStore::Inventory::Key::Type> =
+	let Consumer_Keys: Vec<&LibraryStore::Inventory::Key::Type> =
 		Keys.iter().filter(|Each| Each.Family == "Consumer").collect();
 
 	assert_eq!(
 		Consumer_Keys.len(),
-
 		1,
-
 		"one consumer key is collected: {Consumer_Keys:?}"
 	);
 

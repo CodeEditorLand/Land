@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `ActivationOutcomeEnum` MUST be the outcome of one invocation: `Completed`, `Refused`,
-//!   `Failed`.
+//! - `ActivationOutcomeEnum` MUST be the outcome of one invocation:
+//!   `Completed`, `Refused`, `Failed`.
 //!
 //! ## Limits
 //!
@@ -21,7 +21,6 @@ pub mod Parse;
 /// The outcome of one invocation.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum ActivationOutcomeEnum {
-
 	/// The invocation completed.
 	Completed,
 

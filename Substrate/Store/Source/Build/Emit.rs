@@ -89,8 +89,8 @@ pub mod Terminal_Header_Text;
 ///   Repeated string values in any column are interned once in one shared
 ///   `STRINGS` pool and referenced through `u16` index columns; all-unique
 ///   string columns remain inline.
-/// - Every `Registry!`/`Compact_Registry!` template MUST build its Rust items as
-///   `quote!` tokens through `Render_Header` and `Hosted::Code::Pool`; no
+/// - Every `Registry!`/`Compact_Registry!` template MUST build its Rust items
+///   as `quote!` tokens through `Render_Header` and `Hosted::Code::Pool`; no
 ///   `.push_str` source text is assembled.
 macro_rules! Registry {
 
@@ -514,8 +514,12 @@ macro_rules! Compact_Registry {
 
 /// The row-free generated table text: semantic count and digest over the
 /// sorted `|`-joined rows, with no compiled row data.
-fn Compact_Text(Table:&str, Tuple:&str, Digest:&str, Count:usize) -> Result<String, String> {
-
+fn Compact_Text(
+	Table: &str,
+	Tuple: &str,
+	Digest: &str,
+	Count: usize,
+) -> Result<String, String> {
 	let Tuple_Type = syn::parse_str::<syn::Type>(Tuple)
 		.map_err(|Why| format!("compact table tuple does not parse: {Why}"))?;
 
@@ -1313,9 +1317,6 @@ Registry! {
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::BBTreeMap;
-
 use proc_macro2::{Ident, Span, TokenStream};
-
 use quote::quote;
-
 use Cell_Token::EmitCell_Token as _;

@@ -13,8 +13,7 @@
 //!   identical; no schema validation is performed.
 
 /// Renders `Value` as pretty JSON and writes it to `Path`.
-pub fn Fn<T:Serialize + ?Sized>(Path:&Path, Value:&T) -> Result<(), String> {
-
+pub fn Fn<T: Serialize + ?Sized>(Path: &Path, Value: &T) -> Result<(), String> {
 	let Text = serde_json::to_string_pretty(Value)
 		.map_err(|Error| format!("serialize {}: {Error}", Path.display()))?;
 

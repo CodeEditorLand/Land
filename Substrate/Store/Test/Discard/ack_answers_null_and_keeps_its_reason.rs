@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let Reason = Discard::Reason::DiscardReasonRow::New("Test:NoOp");
 
 	assert_eq!(Reason.As_Str(), "Test:NoOp");

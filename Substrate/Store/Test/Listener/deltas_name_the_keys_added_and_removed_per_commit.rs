@@ -7,37 +7,33 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("deltas");
 
 	Listener::Write(
 		&At,
-
 		&[Listener::Type {
-			ID:"L1".to_string(),
-			Table:"Host_Entry".to_string(),
-			View:"HostEntries.md".to_string(),
-			Where:String::new(),
+			ID: "L1".to_string(),
+			Table: "Host_Entry".to_string(),
+			View: "HostEntries.md".to_string(),
+			Where: String::new(),
 		}],
 	)
 	.expect("write listener");
 
 	LibraryStore::Interface::Host::Declaration::Entry::Write(
 		&At,
-
 		&[
 			LibraryStore::Interface::Host::Declaration::Entry::Type {
-				From:"a".to_string(),
-				Host:"Tauri".to_string(),
-				Mode:"Disk".to_string(),
-				To:"b".to_string(),
+				From: "a".to_string(),
+				Host: "Tauri".to_string(),
+				Mode: "Disk".to_string(),
+				To: "b".to_string(),
 			},
-
 			LibraryStore::Interface::Host::Declaration::Entry::Type {
-				From:"c".to_string(),
-				Host:"VSCode".to_string(),
-				Mode:"Disk".to_string(),
-				To:"d".to_string(),
+				From: "c".to_string(),
+				Host: "VSCode".to_string(),
+				Mode: "Disk".to_string(),
+				To: "d".to_string(),
 			},
 		],
 	)
@@ -55,12 +51,11 @@ fn Fn() {
 
 	LibraryStore::Interface::Host::Declaration::Entry::Write(
 		&At,
-
 		&[LibraryStore::Interface::Host::Declaration::Entry::Type {
-			From:"a".to_string(),
-			Host:"Tauri".to_string(),
-			Mode:"Disk".to_string(),
-			To:"b".to_string(),
+			From: "a".to_string(),
+			Host: "Tauri".to_string(),
+			Mode: "Disk".to_string(),
+			To: "b".to_string(),
 		}],
 	)
 	.expect("replace host entries");

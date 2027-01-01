@@ -20,26 +20,23 @@
 //!   `PercentDecode` / `To_Path`.
 
 /// Computes `fsPath` with the drive letter lowercased.
-pub fn Fn(Scheme:&str, Authority:&str, Path:&str) -> String {
-
+pub fn Fn(Scheme: &str, Authority: &str, Path: &str) -> String {
 	Fn_With(Scheme, Authority, Path, false)
 }
 
 /// Computes `fsPath`, optionally keeping the drive letter case.
 pub fn Fn_With(
-	Scheme:&str,
+	Scheme: &str,
 
-	Authority:&str,
+	Authority: &str,
 
-	Path:&str,
+	Path: &str,
 
-	KeepDriveLetterCase:bool,
+	KeepDriveLetterCase: bool,
 ) -> String {
-
-	let mut Value_:String;
+	let mut Value_: String;
 
 	if !Authority.is_empty()
-
 		&& Path.encode_utf16().count() > 1
 		&& Scheme == "file"
 	{
@@ -52,9 +49,7 @@ pub fn Fn_With(
 
 			Value_ = format!(
 				"{}{}",
-
 				(Bytes[1] as char).to_ascii_lowercase(),
-
 				&Path[2..]
 			);
 		}

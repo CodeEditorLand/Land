@@ -2,7 +2,6 @@
 
 #[test]
 fn InlineIntoJSONMacro() {
-
 	AssertEliminates(
 		r#"fn f() {
 			let DataString = compute_data();

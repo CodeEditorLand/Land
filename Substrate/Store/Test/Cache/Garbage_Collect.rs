@@ -19,31 +19,29 @@ use std::path::PathBuf;
 use Hosted::FactScan::Configuration;
 
 fn Configuration(
-	Directory:PathBuf,
+	Directory: PathBuf,
 
-	Batch_Records:usize,
+	Batch_Records: usize,
 ) -> Configuration::FactScanConfigurationRow {
-
 	Configuration::FactScanConfigurationRow {
-		Enabled:true,
+		Enabled: true,
 
 		Directory,
 
-		Max_Bytes:0,
+		Max_Bytes: 0,
 
 		Batch_Records,
 
-		Batch_Bytes:0,
+		Batch_Bytes: 0,
 
-		Version:String::from("store-factscan-test/1"),
+		Version: String::from("store-factscan-test/1"),
 
-		Threads:0,
+		Threads: 0,
 	}
 }
 
 #[test]
 fn Fn() {
-
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "garbage");
 
 	let Cache = Root.join("cache");
@@ -74,11 +72,10 @@ fn Fn() {
 
 	assert_eq!(Session.Flush(), Ok(1));
 
-	let Live_Bytes =
-		LibraryStore::Cache::FactScan::Record::Encode(&crate::Build_Envelope(
-			"live-1",
-		))
-		.expect("encode live envelope");
+	let Live_Bytes = LibraryStore::Cache::FactScan::Record::Encode(
+		&crate::Build_Envelope("live-1"),
+	)
+	.expect("encode live envelope");
 
 	assert_eq!(Session.Write_Raw("swapped-1", &Live_Bytes), Ok(true));
 
@@ -151,9 +148,15 @@ fn Fn() {
 		let Session = LibraryStore::Cache::FactScan::Session::Open(&Leaf)
 			.expect("leaf opens");
 
-		assert_eq!(Session.Write(&crate::Build_Envelope("leaf-live")), Ok(true));
+		assert_eq!(
+			Session.Write(&crate::Build_Envelope("leaf-live")),
+			Ok(true)
+		);
 
-		assert_eq!(Session.Write(&crate::Build_Envelope("leaf-dead")), Ok(true));
+		assert_eq!(
+			Session.Write(&crate::Build_Envelope("leaf-dead")),
+			Ok(true)
+		);
 
 		assert_eq!(Session.Flush(), Ok(2));
 	}
@@ -163,8 +166,9 @@ fn Fn() {
 	Leaf_Keep.insert(String::from("leaf-live"));
 
 	assert_eq!(
-		LibraryStore::Cache::FactScan::Garbage_Collect::Fn(&Leaf, &Leaf_Keep, 0),
-
+		LibraryStore::Cache::FactScan::Garbage_Collect::Fn(
+			&Leaf, &Leaf_Keep, 0
+		),
 		Ok(1)
 	);
 
@@ -175,7 +179,8 @@ fn Fn() {
 	);
 
 	assert!(
-		LibraryStore::Cache::FactScan::Read_Raw::Fn(&Leaf, "leaf-dead").is_none()
+		LibraryStore::Cache::FactScan::Read_Raw::Fn(&Leaf, "leaf-dead")
+			.is_none()
 	);
 
 	// An absent database or an empty Keep creates nothing and removes nothing.
@@ -183,13 +188,8 @@ fn Fn() {
 
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Garbage_Collect::Fn(
-			&Missing,
-
-			&Leaf_Keep,
-
-			0,
+			&Missing, &Leaf_Keep, 0,
 		),
-
 		Ok(0)
 	);
 
@@ -197,7 +197,6 @@ fn Fn() {
 
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Garbage_Collect::Fn(&Leaf, &Empty, 0),
-
 		Ok(0)
 	);
 

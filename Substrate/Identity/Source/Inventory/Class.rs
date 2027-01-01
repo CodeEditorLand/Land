@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `InventoryClass`: the two classes of environment name: `Cargo` sets the value per
-//!   build, `External` arrives from outside Cargo.
+//! - `InventoryClass`: the two classes of environment name: `Cargo` sets the
+//!   value per build, `External` arrives from outside Cargo.
 //! - `MUST` classify every declared name as one of the two (mechanism: closed
 //!   enum carried by `Environment::InventoryEnvironment`).
 //! - Refuses a third class and an unclassified name (mechanism: enum with no

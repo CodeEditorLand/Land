@@ -21,9 +21,9 @@
 )]
 #[serde(default)]
 pub struct FactSnapshotTable {
-	pub Rows:usize,
+	pub Rows: usize,
 
-	pub SHA256:String,
+	pub SHA256: String,
 }
 
 Family! {
@@ -95,11 +95,11 @@ Family! {
 	Message: "every fact snapshot row names its key, generator, upstream identity and input digests",
 }
 
-	/// Active snapshot row key.
-pub const Active_Key:&str = "Rest.Fact";
+/// Active snapshot row key.
+pub const Active_Key: &str = "Rest.Fact";
 
 /// Versioned snapshot row key for one upstream version.
-pub fn Version_Key(Version:&str) -> String {
+pub fn Version_Key(Version: &str) -> String {
 	let Trimmed = Version.trim();
 
 	if Trimmed.is_empty() {
@@ -109,44 +109,44 @@ pub fn Version_Key(Version:&str) -> String {
 	}
 }
 
-fn From_Row(Row:Type) -> Hosted::FactSnapshot::Manifest {
+fn From_Row(Row: Type) -> Hosted::FactSnapshot::Manifest {
 	Hosted::FactSnapshot::Manifest {
-		Schema:Row.Schema,
+		Schema: Row.Schema,
 
-		Generator:Row.Generator,
+		Generator: Row.Generator,
 
-		Version:Row.Version,
+		Version: Row.Version,
 
-		Upstream:Hosted::FactSnapshot::Upstream {
-			Root:Row.UpstreamRoot,
+		Upstream: Hosted::FactSnapshot::Upstream {
+			Root: Row.UpstreamRoot,
 
-			Version:Row.UpstreamVersion,
+			Version: Row.UpstreamVersion,
 
-			Commit:Row.UpstreamCommit,
+			Commit: Row.UpstreamCommit,
 
-			Digest:Row.UpstreamDigest,
+			Digest: Row.UpstreamDigest,
 
-			Scanned:Row.Scanned,
+			Scanned: Row.Scanned,
 
-			Skipped:Row.Skipped,
+			Skipped: Row.Skipped,
 		},
 
-		Tables:Row
+		Tables: Row
 			.Tables
 			.into_iter()
 			.map(|(Name, Table)| {
 				(
 					Name,
 					Hosted::FactSnapshot::Table {
-						Rows:Table.Rows,
+						Rows: Table.Rows,
 
-						SHA256:Table.SHA256,
+						SHA256: Table.SHA256,
 					},
 				)
 			})
 			.collect(),
 
-		Inputs:Row.Inputs,
+		Inputs: Row.Inputs,
 	}
 }
 
@@ -158,7 +158,7 @@ fn From_Row(Row:Type) -> Hosted::FactSnapshot::Manifest {
 /// Returns a message when the snapshot row is absent or a table cannot be
 /// read.
 pub fn Read_Manifest(
-	Store:&std::path::Path,
+	Store: &std::path::Path,
 ) -> Result<Hosted::FactSnapshot::Manifest, String> {
 	let Rows = Read(Store)?;
 
@@ -182,16 +182,16 @@ pub fn Read_Manifest(
 ///
 /// Returns a message when no row exists for `Version_Key(Version)`.
 pub fn Read_Version_Manifest(
-	Store:&std::path::Path,
+	Store: &std::path::Path,
 
-	Version:&str,
+	Version: &str,
 ) -> Result<Hosted::FactSnapshot::Manifest, String> {
 	let Key = Version_Key(Version);
 
-	let Row = Read(Store)?
-		.into_iter()
-		.find(|Each| Each.Key == Key)
-		.ok_or_else(|| format!("fact snapshot row `{Key}` is absent from the store"))?;
+	let Row =
+		Read(Store)?.into_iter().find(|Each| Each.Key == Key).ok_or_else(
+			|| format!("fact snapshot row `{Key}` is absent from the store"),
+		)?;
 
 	Ok(From_Row(Row))
 }
@@ -202,64 +202,64 @@ pub fn Read_Version_Manifest(
 ///
 /// Returns a message when the table cannot be read.
 pub fn List_Manifests(
-	Store:&std::path::Path,
+	Store: &std::path::Path,
 ) -> Result<Vec<Hosted::FactSnapshot::Manifest>, String> {
 	Ok(Read(Store)?.into_iter().map(From_Row).collect())
 }
 
-fn To_Row(Key:&str, Manifest:&Hosted::FactSnapshot::Manifest) -> Type {
+fn To_Row(Key: &str, Manifest: &Hosted::FactSnapshot::Manifest) -> Type {
 	Type {
-		Key:Key.to_string(),
+		Key: Key.to_string(),
 
-		Schema:Manifest.Schema.clone(),
+		Schema: Manifest.Schema.clone(),
 
-		Generator:Manifest.Generator.clone(),
+		Generator: Manifest.Generator.clone(),
 
-		Version:Manifest.Version.clone(),
+		Version: Manifest.Version.clone(),
 
-		UpstreamRoot:Manifest.Upstream.Root.clone(),
+		UpstreamRoot: Manifest.Upstream.Root.clone(),
 
-		UpstreamVersion:Manifest.Upstream.Version.clone(),
+		UpstreamVersion: Manifest.Upstream.Version.clone(),
 
-		UpstreamCommit:Manifest.Upstream.Commit.clone(),
+		UpstreamCommit: Manifest.Upstream.Commit.clone(),
 
-		UpstreamDigest:Manifest.Upstream.Digest.clone(),
+		UpstreamDigest: Manifest.Upstream.Digest.clone(),
 
-		Scanned:Manifest.Upstream.Scanned,
+		Scanned: Manifest.Upstream.Scanned,
 
-		Skipped:Manifest.Upstream.Skipped,
+		Skipped: Manifest.Upstream.Skipped,
 
-		Tables:Manifest
+		Tables: Manifest
 			.Tables
 			.iter()
 			.map(|(Name, Table)| {
 				(
 					Name.clone(),
 					FactSnapshotTable {
-						Rows:Table.Rows,
+						Rows: Table.Rows,
 
-						SHA256:Table.SHA256.clone(),
+						SHA256: Table.SHA256.clone(),
 					},
 				)
 			})
 			.collect(),
 
-		Inputs:Manifest.Inputs.clone(),
+		Inputs: Manifest.Inputs.clone(),
 	}
 }
 
 /// Publish the shared `Hosted::FactSnapshot` manifest value as the active row,
-/// plus an archived `Rest.Fact@<version>` row when the upstream version is known;
-/// archived rows for other versions are preserved so old-version overlays can
-/// compare them.
+/// plus an archived `Rest.Fact@<version>` row when the upstream version is
+/// known; archived rows for other versions are preserved so old-version
+/// overlays can compare them.
 ///
 /// # Errors
 ///
 /// Returns a message when the row cannot be written.
 pub fn Write_Manifest(
-	Store:&std::path::Path,
+	Store: &std::path::Path,
 
-	Manifest:&Hosted::FactSnapshot::Manifest,
+	Manifest: &Hosted::FactSnapshot::Manifest,
 ) -> Result<usize, String> {
 	let Active = To_Row(Active_Key, Manifest);
 
@@ -269,13 +269,15 @@ pub fn Write_Manifest(
 		Some(Version_Key(&Manifest.Upstream.Version))
 	};
 
-	let mut Rows:Vec<Type> = Read(Store)
+	let mut Rows: Vec<Type> = Read(Store)
 		.unwrap_or_default()
 		.into_iter()
-		.filter(|Row| match &Versioned_Key {
-			Some(Key) => Row.Key != Active_Key && Row.Key != *Key,
+		.filter(|Row| {
+			match &Versioned_Key {
+				Some(Key) => Row.Key != Active_Key && Row.Key != *Key,
 
-			None => Row.Key != Active_Key,
+				None => Row.Key != Active_Key,
+			}
 		})
 		.collect();
 
@@ -285,9 +287,11 @@ pub fn Write_Manifest(
 		Rows.push(To_Row(Key, Manifest));
 	}
 
-	crate::Shard::Publish::Fn(Store, crate::Shard::Enum::StoreShardEnum::Upstream, || {
-		Write(Store, &Rows)
-	})
+	crate::Shard::Publish::Fn(
+		Store,
+		crate::Shard::Enum::StoreShardEnum::Upstream,
+		|| Write(Store, &Rows),
+	)
 }
 
 use std::path::Path;

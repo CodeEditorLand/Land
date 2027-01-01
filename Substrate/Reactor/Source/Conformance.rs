@@ -7,10 +7,9 @@
 //! - A `Check` compares one named case of one `endpoint` in one `family`.
 //!   `endpoint` is the canonical `Routing::Endpoint::name` (or a descriptor
 //!   identity when the check covers a schema descriptor), never a free-form
-//!   surface label; `Certificate::endpoint` and `Report::fidelity_for(endpoint)`
-//!   use the same identity.
-//!   `Suite::is_exact` is true only when the suite has at least one check and
-//!   every check passed.
+//!   surface label; `Certificate::endpoint` and
+//!   `Report::fidelity_for(endpoint)` use the same identity. `Suite::is_exact`
+//!   is true only when the suite has at least one check and every check passed.
 //! - A `Suite` is behavioural by default; `.structural()` marks routing, schema
 //!   or coverage invariants. Structural checks prove structure and MUST NOT
 //!   certify `Exact` fidelity.
@@ -41,8 +40,9 @@
 //! - A certificate records the verdicts it was given. It does not prove that a
 //!   behavioural suite exercised every behaviour of its endpoint, only that
 //!   every check the suite ran passed.
-//! - Structural coverage can block `Exact` for an endpoint (a failing structural
-//!   check is still a non-passing check) but can never grant it on its own.
+//! - Structural coverage can block `Exact` for an endpoint (a failing
+//!   structural check is still a non-passing check) but can never grant it on
+//!   its own.
 //! - `Certificate::suite` joins the names of every contributing suite, sorted
 //!   and deduplicated, so aggregation across suites is order-independent.
 //!
@@ -78,11 +78,8 @@ pub use Certificate_Impl::Certificate;
 mod CertificateKind_Impl;
 
 pub use CertificateKind_Impl::{
-
 	CertificateContainer,
-
 	CertificateKind,
-
 	CertificateNotice,
 };
 
@@ -101,9 +98,11 @@ pub type CheckContainer = Carrier::Container<CheckKind>;
 pub type CheckNotice = Carrier::Notice<CheckKind>;
 
 impl Check {
-
 	/// Wraps one conformance check row in one canonical Container row.
-	pub fn Into_Container(&self, NoticeID: impl Into<String>) -> CheckContainer {
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> CheckContainer {
 		CheckContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }
@@ -118,9 +117,11 @@ pub type SuiteContainer = Carrier::Container<SuiteKind>;
 pub type SuiteNotice = Carrier::Notice<SuiteKind>;
 
 impl Suite {
-
 	/// Wraps one conformance suite row in one canonical Container row.
-	pub fn Into_Container(&self, NoticeID: impl Into<String>) -> SuiteContainer {
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> SuiteContainer {
 		SuiteContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }
@@ -135,9 +136,11 @@ pub type ReportContainer = Carrier::Container<ReportKind>;
 pub type ReportNotice = Carrier::Notice<ReportKind>;
 
 impl Report {
-
 	/// Wraps one conformance report row in one canonical Container row.
-	pub fn Into_Container(&self, NoticeID: impl Into<String>) -> ReportContainer {
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> ReportContainer {
 		ReportContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }

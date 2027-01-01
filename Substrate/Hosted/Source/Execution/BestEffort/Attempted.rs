@@ -16,19 +16,17 @@
 /// The result of running an operation under a bounded retry policy.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Attempted<T, E> {
-
 	/// What the bounded operation produced.
-	pub outcome:super::Outcome<T>,
+	pub outcome: super::Outcome<T>,
 
 	/// How many attempts were spent, at least one.
-	pub attempts:u32,
+	pub attempts: u32,
 
 	/// The final error when the outcome is `Failed`.
-	pub last_error:Option<E>,
+	pub last_error: Option<E>,
 }
 
 impl<T, E> Attempted<T, E> {
-
 	/// The number of attempts spent.
 	pub fn attempts(&self) -> u32 { self.attempts }
 

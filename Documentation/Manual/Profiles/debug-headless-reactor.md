@@ -14,7 +14,7 @@
 
 This is the **Reactor variation** of the same route. It keeps the same route, preset, shell and compiler profile as the base build while adding `ReactorBackend` to the Cargo feature list and selecting the **Reactor** (`reactor`) icon. Use the base profile when you want the non-Reactor build.
 
-Use this when you need the Node shell and the [Cocoon][Cocoon] 🦋 extension host without any workbench UI.
+Use this when you need the Node shell and the [`Cocoon`][Cocoon] 🦋 extension host without any workbench UI.
 
 This profile selects the **Headless** preset and resolves to the `Node` shell with the **Reactor** icon (`reactor`). Its shell default flavor list is `NodeFirst`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `ExtensionHost` [`Rest`][Rest] ⛱️ product.
 

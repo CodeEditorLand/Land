@@ -2,11 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&Predicate::HostedPredicateEnum, &str) -> Evaluation::PredicateEvaluationEnum`: evaluates `Exact`,
-//!   `Prefix` and `Suffix` directly; `All` is `False` on the first `False` and
-//!   `Unknown` if any part is `Unknown`; `Any` is `True` on the first `True`
-//!   and `Unknown` if any part is `Unknown`; `Not` flips `True`/`False` and
-//!   preserves `Unknown`.
+//! - `Fn(&Predicate::HostedPredicateEnum, &str) ->
+//!   Evaluation::PredicateEvaluationEnum`: evaluates `Exact`, `Prefix` and
+//!   `Suffix` directly; `All` is `False` on the first `False` and `Unknown` if
+//!   any part is `Unknown`; `Any` is `True` on the first `True` and `Unknown`
+//!   if any part is `Unknown`; `Not` flips `True`/`False` and preserves
+//!   `Unknown`.
 //! - `MUST` answer `Unknown` for `Unsupported` for every method.
 //! - Refuses to hide an unknown: `All` and `Any` return a definite answer only
 //!   when every part they depend on was read (mechanism: `match` with the
@@ -18,8 +19,10 @@
 //!   rejection.
 
 /// Evaluate one form against one method name.
-pub fn Fn(Form:&Predicate, Method:&str) -> Evaluation::PredicateEvaluationEnum {
-
+pub fn Fn(
+	Form: &Predicate,
+	Method: &str,
+) -> Evaluation::PredicateEvaluationEnum {
 	match Form {
 		Predicate::Exact(Text) => {
 			match Text == Method {
@@ -95,16 +98,24 @@ pub fn Fn(Form:&Predicate, Method:&str) -> Evaluation::PredicateEvaluationEnum {
 
 		Predicate::Not(One) => {
 			match Fn(One, Method) {
-				Evaluation::PredicateEvaluationEnum::True => Evaluation::PredicateEvaluationEnum::False,
+				Evaluation::PredicateEvaluationEnum::True => {
+					Evaluation::PredicateEvaluationEnum::False
+				},
 
-				Evaluation::PredicateEvaluationEnum::False => Evaluation::PredicateEvaluationEnum::True,
+				Evaluation::PredicateEvaluationEnum::False => {
+					Evaluation::PredicateEvaluationEnum::True
+				},
 
-				Evaluation::PredicateEvaluationEnum::Unknown => Evaluation::PredicateEvaluationEnum::Unknown,
+				Evaluation::PredicateEvaluationEnum::Unknown => {
+					Evaluation::PredicateEvaluationEnum::Unknown
+				},
 			}
 		},
 
-		Predicate::Unsupported(_) => Evaluation::PredicateEvaluationEnum::Unknown,
+		Predicate::Unsupported(_) => {
+			Evaluation::PredicateEvaluationEnum::Unknown
+		},
 	}
 }
 
-use super::{HostedPredicateEnum as Predicate, Evaluation};
+use super::{Evaluation, HostedPredicateEnum as Predicate};

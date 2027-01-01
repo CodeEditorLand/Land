@@ -2,11 +2,15 @@
 //!
 //! ## Contract
 //!
-//! - Every closed Term constructor (Record/Rel/Facet/Channel/Hole/Atom/Reflect) interprets to the
-//!   matching Entity variant; Reify_Entity maps it back to the same canonical Term (L/C2).
-//! - Open and compound Terms (Var/Abs/Apply/Pair/Left/Right/Product/Coproduct/Quote/Effect/
-//!   Rewrite/Proof) have no interpretation: Interpret is None and Is_Closed is false (L7).
-//! - Round_Trip holds for closed terms and trivially for open terms (None == None).
+//! - Every closed Term constructor (Record/Rel/Facet/Channel/Hole/Atom/Reflect)
+//!   interprets to the matching Entity variant; Reify_Entity maps it back to
+//!   the same canonical Term (L/C2).
+//! - Open and compound Terms
+//!   (Var/Abs/Apply/Pair/Left/Right/Product/Coproduct/Quote/Effect/
+//!   Rewrite/Proof) have no interpretation: Interpret is None and Is_Closed is
+//!   false (L7).
+//! - Round_Trip holds for closed terms and trivially for open terms (None ==
+//!   None).
 
 use Carrier::{
 	Atom,
@@ -33,10 +37,8 @@ use Carrier::{
 };
 
 fn Closed_Terms() -> Vec<(Term, EntityKind::Enum)> {
-
 	let Record = Nest::From_Body(
 		String::from("Container:root"),
-
 		ContainerFields::Struct {
 			Kind: String::from("Container"),
 			Label: String::from("root"),
@@ -45,15 +47,12 @@ fn Closed_Terms() -> Vec<(Term, EntityKind::Enum)> {
 
 	let Link_Row = Link::<Contains>::New(
 		String::from("Container:root"),
-
 		String::from("Entity:child"),
-
 		String::from("member"),
 	);
 
 	let Facet_Row = Facet::From_Body(
 		String::from("Facet:Security"),
-
 		FacetRow::Struct {
 			ID: String::from("Facet:Security"),
 			Facet: NoticeFacet::Enum::Security,
@@ -66,12 +65,13 @@ fn Closed_Terms() -> Vec<(Term, EntityKind::Enum)> {
 		},
 	);
 
-	let Channel_Row =
-		ChannelNotice::From_Body(String::from("Channel:probe"), Channel::default());
+	let Channel_Row = ChannelNotice::From_Body(
+		String::from("Channel:probe"),
+		Channel::default(),
+	);
 
 	let Placeholder_Row = Placeholder::From_Body(
 		String::from("Placeholder:Member"),
-
 		PlaceholderFields::Struct {
 			Slot: String::from("Member"),
 			State: PlaceholderState::Enum::Missing,
@@ -81,22 +81,16 @@ fn Closed_Terms() -> Vec<(Term, EntityKind::Enum)> {
 
 	vec![
 		(Term::Record(Record), EntityKind::Enum::Container),
-
 		(Term::Rel(Link_Row.Body), EntityKind::Enum::Link),
-
 		(Term::Facet(Facet_Row), EntityKind::Enum::Facet),
-
 		(Term::Channel(Channel_Row), EntityKind::Enum::Channel),
-
 		(Term::Hole(Placeholder_Row), EntityKind::Enum::Placeholder),
-
 		(Term::Atom(Atom::Text(String::from("x"))), EntityKind::Enum::Atom),
 	]
 }
 
 #[test]
 fn Interpret_Reify_And_Round_Trip_Closed_Terms() {
-
 	for (Term_Value, Kind) in Closed_Terms() {
 		assert!(Term_Value.Is_Closed());
 
@@ -123,27 +117,28 @@ fn Interpret_Reify_And_Round_Trip_Closed_Terms() {
 
 	let Open = vec![
 		Term::Var(String::from("x")),
-
 		Term::Abs(String::from("x"), Box::new(Term::Atom(Atom::Null))),
-
-		Term::Apply(Box::new(Term::Atom(Atom::Null)), Box::new(Term::Atom(Atom::Null))),
-
-		Term::Pair(Box::new(Term::Atom(Atom::Null)), Box::new(Term::Atom(Atom::Null))),
-
+		Term::Apply(
+			Box::new(Term::Atom(Atom::Null)),
+			Box::new(Term::Atom(Atom::Null)),
+		),
+		Term::Pair(
+			Box::new(Term::Atom(Atom::Null)),
+			Box::new(Term::Atom(Atom::Null)),
+		),
 		Term::Left(Box::new(Term::Atom(Atom::Null))),
-
 		Term::Right(Box::new(Term::Atom(Atom::Null))),
-
-		Term::Product(Box::new(Term::Atom(Atom::Null)), Box::new(Term::Atom(Atom::Null))),
-
-		Term::Coproduct(Box::new(Term::Atom(Atom::Null)), Box::new(Term::Atom(Atom::Null))),
-
+		Term::Product(
+			Box::new(Term::Atom(Atom::Null)),
+			Box::new(Term::Atom(Atom::Null)),
+		),
+		Term::Coproduct(
+			Box::new(Term::Atom(Atom::Null)),
+			Box::new(Term::Atom(Atom::Null)),
+		),
 		Term::Quote(Box::new(Term::Atom(Atom::Null))),
-
 		Term::Effect(TermEffect::Struct::default()),
-
 		Term::Rewrite(TermRewrite::Struct::default()),
-
 		Term::Proof(TermProof::Struct::default()),
 	];
 

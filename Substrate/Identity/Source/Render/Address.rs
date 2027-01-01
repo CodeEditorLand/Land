@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `RenderAddress` carries the five readable axes of one build address: `Form`,
-//!   `Edition`, `Evaluation`, `Target` and `ArtifactRole`.
+//! - `RenderAddress` carries the five readable axes of one build address:
+//!   `Form`, `Edition`, `Evaluation`, `Target` and `ArtifactRole`.
 //! - `MUST` state every axis explicitly; no axis has a default (mechanism: type
 //!   requires all five fields).
 //! - `MUST` hold each axis as a word from the standard rather than deriving it
@@ -19,26 +19,29 @@
 /// The readable axes of one build address.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RenderAddress {
-
 	/// Desktop, Server, Agent, Web, CLI or Library.
-	pub Form:String,
+	pub Form: String,
 
 	/// Stock, Native, Hybrid or Custom.
-	pub Edition:String,
+	pub Edition: String,
 
 	/// Reference, Candidate, Mock, Probe or Release.
-	pub Evaluation:String,
+	pub Evaluation: String,
 
 	/// The target triple the build was made for.
-	pub Target:String,
+	pub Target: String,
 
 	/// Installer, Portable, Executable, Symbols, Manifest, SBOM, Provenance,
 	/// EvaluationReport or Delta.
-	pub ArtifactRole:String,
+	pub ArtifactRole: String,
 }
 
 // Carrier subject Kind for one render address row.
-Carrier::Define_Container_Kind!(RenderAddressKind, "IdentityRenderAddress", RenderAddress);
+Carrier::Define_Container_Kind!(
+	RenderAddressKind,
+	"IdentityRenderAddress",
+	RenderAddress
+);
 
 /// Canonical Container row carrying one render address row as its Body.
 pub type RenderAddressContainer = Carrier::Container<RenderAddressKind>;
@@ -47,7 +50,6 @@ pub type RenderAddressContainer = Carrier::Container<RenderAddressKind>;
 pub type RenderAddressNotice = Carrier::Notice<RenderAddressKind>;
 
 impl RenderAddress {
-
 	/// Wraps one render address row in one canonical Container row.
 	pub fn Into_Container(
 		&self,

@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Fixture = Fixture::New("suffix");
 
 	let Name = format!("Rest{}", std::env::consts::EXE_SUFFIX);
@@ -11,7 +10,6 @@ fn Fn() {
 
 	assert_eq!(
 		Constructive::Requirement::Binary::Fn("Rest", &Fixture.Root, false),
-
 		Found
 	);
 }

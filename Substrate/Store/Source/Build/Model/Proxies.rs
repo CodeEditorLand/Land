@@ -2,14 +2,13 @@
 
 /// Render the Proxy projection.
 pub fn Fn(
-	Element:&str,
+	Element: &str,
 
-	Revision:&str,
+	Revision: &str,
 
-	Rows:&[crate::Contract::Proxy::Type],
+	Rows: &[crate::Contract::Proxy::Type],
 ) -> String {
-
-	let Table:Vec<Vec<String>> = Rows
+	let Table: Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
 			vec![
@@ -23,13 +22,9 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
-
 		"Proxies",
-
 		Revision,
-
 		&["ID", "Interface", "Side", "Module:Line"],
-
 		&Table,
 	)
 }

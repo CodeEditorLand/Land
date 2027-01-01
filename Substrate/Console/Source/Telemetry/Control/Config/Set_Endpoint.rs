@@ -1,8 +1,7 @@
 //! # Telemetry::Control::Config::Set_Endpoint: Set_Endpoint
 
 /// Point the pipe at another collector for the rest of the session.
-pub fn Fn(URL:&str) -> Result<(), String> {
-
+pub fn Fn(URL: &str) -> Result<(), String> {
 	let URL = URL.trim().trim_end_matches('/');
 
 	if URL.is_empty() {

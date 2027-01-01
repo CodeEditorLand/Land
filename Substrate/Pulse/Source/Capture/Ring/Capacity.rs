@@ -9,4 +9,4 @@
 //! - The capacity never changes after construction.
 
 /// The ring's fixed capacity.
-pub fn Fn(Ring:&super::CaptureRing) -> usize { Ring.Body.Capacity }
+pub fn Fn(Ring: &super::CaptureRing) -> usize { Ring.Body.Capacity }

@@ -1,8 +1,7 @@
 //! # Eliminate::Transform::Apply::Rewrite::Replacer::VisitMut: replace one expression
 
 impl VisitMut for RewriteReplacer {
-
-	fn visit_expr_mut(&mut self, Node:&mut Expr) {
+	fn visit_expr_mut(&mut self, Node: &mut Expr) {
 		match self.Done {
 			true => return,
 

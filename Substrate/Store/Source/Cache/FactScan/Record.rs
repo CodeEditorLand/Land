@@ -32,50 +32,45 @@
 //! - Lengths are `u32` little-endian; a payload larger than `u32::MAX` bytes is
 //!   refused.
 
-const Magic:&[u8; 4] = b"LFC1";
+const Magic: &[u8; 4] = b"LFC1";
 
 /// Bytes of the stored write timestamp header.
-pub const Header_Bytes:usize = 8;
+pub const Header_Bytes: usize = 8;
 
 /// One typed cache record: identity fields plus the producer's payload bytes.
 pub struct Envelope {
-
 	/// Record schema tag (`Hosted::FactScan::Schema`).
-	pub Schema:String,
+	pub Schema: String,
 
 	/// The content-addressed key that names this record.
-	pub Key:String,
+	pub Key: String,
 
 	/// The collector version the value was produced with.
-	pub Version:String,
+	pub Version: String,
 
 	/// The walk-relative path of the file.
-	pub Relative:String,
+	pub Relative: String,
 
 	/// The SHA-256 of the file content the value was produced from.
-	pub Content_SHA256:String,
+	pub Content_SHA256: String,
 
 	/// The digest of the declared fact kinds (contributions only).
-	pub Kinds_SHA256:String,
+	pub Kinds_SHA256: String,
 
 	/// The digest of the merged enum/const table (contributions only).
-	pub Enums_SHA256:String,
+	pub Enums_SHA256: String,
 
 	/// The producer-encoded payload bytes.
-	pub Payload:Vec<u8>,
+	pub Payload: Vec<u8>,
 }
 
 /// Encode one typed record envelope.
-pub fn Encode(Record:&Envelope) -> Result<Vec<u8>, String> {
-
+pub fn Encode(Record: &Envelope) -> Result<Vec<u8>, String> {
 	if Record.Schema != Hosted::FactScan::Schema {
 		return Err(format!(
 			"cache record {} has schema {} not {}",
-
 			Record.Key,
-
 			Record.Schema,
-
 			Hosted::FactScan::Schema
 		));
 	}
@@ -84,7 +79,7 @@ pub fn Encode(Record:&Envelope) -> Result<Vec<u8>, String> {
 		return Err(String::from("cache record needs a key"));
 	}
 
-	let mut Out:Vec<u8> = Vec::with_capacity(64 + Record.Payload.len());
+	let mut Out: Vec<u8> = Vec::with_capacity(64 + Record.Payload.len());
 
 	Out.extend_from_slice(Magic);
 
@@ -110,8 +105,7 @@ pub fn Encode(Record:&Envelope) -> Result<Vec<u8>, String> {
 }
 
 /// Decode one typed record envelope, or miss on any structural failure.
-pub fn Decode(Bytes:&[u8], Key:&str) -> Option<Envelope> {
-
+pub fn Decode(Bytes: &[u8], Key: &str) -> Option<Envelope> {
 	let (mut Cursor, Version) = Header(Bytes, Key)?;
 
 	let Relative = Cursor.Text().ok()?;
@@ -131,11 +125,11 @@ pub fn Decode(Bytes:&[u8], Key:&str) -> Option<Envelope> {
 	}
 
 	Some(Envelope {
-		Schema:Hosted::FactScan::Schema.to_string(),
+		Schema: Hosted::FactScan::Schema.to_string(),
 
-		Key:Key.to_string(),
+		Key: Key.to_string(),
 
-		Version:Version.to_string(),
+		Version: Version.to_string(),
 
 		Relative,
 
@@ -151,15 +145,13 @@ pub fn Decode(Bytes:&[u8], Key:&str) -> Option<Envelope> {
 
 /// The stored envelope `Version` of one record when its magic, schema and key
 /// match, borrowed from the record bytes without decoding the payload.
-pub fn Record_Version<'a>(Bytes:&'a [u8], Key:&str) -> Option<&'a str> {
-
+pub fn Record_Version<'a>(Bytes: &'a [u8], Key: &str) -> Option<&'a str> {
 	Header(Bytes, Key).map(|(_, Version)| Version)
 }
 
 /// Parse the shared `LFC1` prefix (magic, schema, stored key, version) and
 /// return the cursor positioned after the version plus the borrowed version.
-fn Header<'a>(Bytes:&'a [u8], Key:&str) -> Option<(Cursor<'a>, &'a str)> {
-
+fn Header<'a>(Bytes: &'a [u8], Key: &str) -> Option<(Cursor<'a>, &'a str)> {
 	let mut Cursor = Cursor::New(Bytes, "cache record");
 
 	if Cursor.Take(4).ok()? != Magic.as_slice() {
@@ -180,9 +172,9 @@ fn Header<'a>(Bytes:&'a [u8], Key:&str) -> Option<(Cursor<'a>, &'a str)> {
 }
 
 /// Prefix record bytes with the stored write timestamp.
-pub fn Wrap(Record_Bytes:&[u8], Written_Millis:u64) -> Vec<u8> {
-
-	let mut Out:Vec<u8> = Vec::with_capacity(Header_Bytes + Record_Bytes.len());
+pub fn Wrap(Record_Bytes: &[u8], Written_Millis: u64) -> Vec<u8> {
+	let mut Out: Vec<u8> =
+		Vec::with_capacity(Header_Bytes + Record_Bytes.len());
 
 	Out.extend_from_slice(&Written_Millis.to_le_bytes());
 
@@ -192,8 +184,7 @@ pub fn Wrap(Record_Bytes:&[u8], Written_Millis:u64) -> Vec<u8> {
 }
 
 /// Split one stored value into its write timestamp and record bytes.
-pub fn Unwrap(Value:&[u8]) -> Option<(u64, &[u8])> {
-
+pub fn Unwrap(Value: &[u8]) -> Option<(u64, &[u8])> {
 	if Value.len() < Header_Bytes {
 		return None;
 	}
@@ -206,8 +197,7 @@ pub fn Unwrap(Value:&[u8]) -> Option<(u64, &[u8])> {
 }
 
 /// The record bytes of one stored value, without the timestamp header.
-pub fn Record_Bytes(Value:&[u8]) -> Option<&[u8]> {
-
+pub fn Record_Bytes(Value: &[u8]) -> Option<&[u8]> {
 	Unwrap(Value).map(|(_, Bytes)| Bytes)
 }
 

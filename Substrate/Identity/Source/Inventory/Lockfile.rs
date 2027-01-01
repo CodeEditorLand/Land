@@ -17,11 +17,10 @@
 /// stated its absence is no longer the identity of the build. The directive
 /// writer does not watch them, because Cargo reruns forever on a declared path
 /// that does not exist.
-pub(super) fn Fn(Package:&Path) -> (Option<String>, Vec<String>) {
-
+pub(super) fn Fn(Package: &Path) -> (Option<String>, Vec<String>) {
 	let mut At = Package.to_path_buf();
 
-	let mut Absent:Vec<String> = Vec::new();
+	let mut Absent: Vec<String> = Vec::new();
 
 	loop {
 		let Lock = At.join("Cargo.lock");

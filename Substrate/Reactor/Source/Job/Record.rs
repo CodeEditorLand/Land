@@ -21,28 +21,26 @@
 //!   with `ledger_rejected` disabled is not appended for refused submissions.
 
 use super::{RecordCause_Impl::RecordCause, RecordKind_Impl::RecordKind};
-
 use crate::RequestKey;
 
 /// One bounded outcome-ledger row.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Record<K, E = ()> {
-
 	/// Logical single-flight key, when one is known.
-	pub key:Option<K>,
+	pub key: Option<K>,
 
 	/// Generational operation key, when an operation was admitted.
-	pub op:Option<RequestKey>,
+	pub op: Option<RequestKey>,
 
 	/// Session generation the row belongs to.
-	pub generation:u64,
+	pub generation: u64,
 
 	/// Closed outcome kind of the row.
-	pub kind:RecordKind,
+	pub kind: RecordKind,
 
 	/// Closed cause refining `kind`.
-	pub cause:RecordCause,
+	pub cause: RecordCause,
 
 	/// The job error for `Failed` rows; `None` for every other row.
-	pub error:Option<E>,
+	pub error: Option<E>,
 }

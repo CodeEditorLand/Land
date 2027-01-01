@@ -2,12 +2,13 @@
 
 #[test]
 fn Fn() {
-
-	let Items = vec![Summary::Item::New(String::from("mod"), String::from("Alpha"))];
+	let Items =
+		vec![Summary::Item::New(String::from("mod"), String::from("Alpha"))];
 
 	let Imports = vec![String::from("std::fmt")];
 
-	let One = Summary::Type::New::Fn("Rust", Items.clone(), Imports.clone(), 17);
+	let One =
+		Summary::Type::New::Fn("Rust", Items.clone(), Imports.clone(), 17);
 
 	let Same = Summary::Type::New::Fn("Rust", Items, Imports, 17);
 
@@ -19,7 +20,6 @@ fn Fn() {
 
 	assert_ne!(
 		One.NoticeID, Other.NoticeID,
-
 		"different bodies have different identities"
 	);
 
@@ -35,7 +35,6 @@ fn Fn() {
 
 	assert_eq!(
 		Item_Links[0].Body.Relation,
-
 		::Carrier::RelationKind::Enum::Contains
 	);
 
@@ -49,7 +48,6 @@ fn Fn() {
 
 	assert_eq!(
 		Import_Links[0].Body.Relation,
-
 		::Carrier::RelationKind::Enum::References
 	);
 }

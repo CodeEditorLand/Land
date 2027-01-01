@@ -10,7 +10,6 @@
 //! - Refuses idle+allowed and ready+blocked combinations.
 
 /// Check that the activation names its cue and guard.
-pub fn Fn(Activation:&super::Struct) -> Result<(), String> {
-
+pub fn Fn(Activation: &super::Struct) -> Result<(), String> {
 	super::Validate_Activation(&Activation.Body)
 }

@@ -2,8 +2,7 @@
 
 /// The node counter behind the size ceiling.
 pub(in crate::Stage::TypeScript) struct AnalysisCounter {
-
-	pub(in crate::Stage::TypeScript) Nodes:usize,
+	pub(in crate::Stage::TypeScript) Nodes: usize,
 }
 
 #[path = "Counter/Visit.rs"]

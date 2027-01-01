@@ -12,9 +12,8 @@
 
 /// Parse comma-separated `Name: value` fields inside the braces.
 pub(super) fn Fn(
-	Pieces:&[Piece],
+	Pieces: &[Piece],
 ) -> Result<Vec<super::Binding::DeclarationBinding>, String> {
-
 	let mut Field = Vec::new();
 
 	let mut Index = 0usize;
@@ -50,7 +49,7 @@ pub(super) fn Fn(
 
 				Index += 1;
 
-				let mut Value:Vec<Piece> = Vec::new();
+				let mut Value: Vec<Piece> = Vec::new();
 
 				while Index < Pieces.len() {
 					match &Pieces[Index] {
@@ -78,7 +77,10 @@ pub(super) fn Fn(
 					));
 				}
 
-				Field.push(super::Binding::DeclarationBinding { Name, Value:Text });
+				Field.push(super::Binding::DeclarationBinding {
+					Name,
+					Value: Text,
+				});
 			},
 
 			_ => {

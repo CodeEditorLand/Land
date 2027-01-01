@@ -16,19 +16,16 @@
 
 /// Validates and renders one JSON value as compact text.
 pub fn Fn(
-	Value:&serde_json::Value,
+	Value: &serde_json::Value,
 
-	Limit:&super::Limit::BoundaryLimit,
+	Limit: &super::Limit::BoundaryLimit,
 ) -> Result<String, super::Error::BoundaryError> {
-
 	super::Check::Fn(Value, Limit)?;
 
 	let Text = serde_json::to_string(Value).map_err(|Error| {
 		super::Error::BoundaryError::New(
 			super::Error::ErrorCode::NotSerializable,
-
 			"$",
-
 			Error.to_string(),
 		)
 	})?;

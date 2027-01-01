@@ -2,10 +2,8 @@
 
 #[test]
 fn Fn() {
-
 	let Graph = Connective::Fold::Fn(
 		vec![Node::From_Kind::Fn("assembly", "Cache").expect("assembly node")],
-
 		Vec::new(),
 	)
 	.expect("fold");
@@ -14,9 +12,7 @@ fn Fn() {
 
 	Broken.Body.Connections.push(Connection::New::Fn(
 		Node::From_Kind::Fn("assembly", "Cache").expect("assembly node"),
-
 		Edge::Uses,
-
 		Node::From_Kind::Fn("material", "Missing").expect("material node"),
 	));
 

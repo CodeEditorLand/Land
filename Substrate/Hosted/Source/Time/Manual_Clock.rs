@@ -21,36 +21,33 @@
 /// Deterministic clock advanced only by explicit calls.
 #[derive(Debug)]
 pub struct Manual_Clock {
-
 	/// Guarded wall and monotonic readings.
-	State:Mutex<State>,
+	State: Mutex<State>,
 }
 
 /// Mutable readings owned by a `Manual_Clock`.
 #[derive(Debug)]
 struct State {
-
 	/// Wall-clock duration since the Unix epoch.
-	Wall:Duration,
+	Wall: Duration,
 
 	/// Monotonic duration since the clock's origin.
-	Uptime:Duration,
+	Uptime: Duration,
 }
 
 impl Manual_Clock {
-
 	/// Creates a manual clock at `Wall_Millis` with zero uptime.
-	pub fn New(Wall_Millis:u64) -> Self {
+	pub fn New(Wall_Millis: u64) -> Self {
 		Self {
-			State:Mutex::new(State {
-				Wall:Duration::from_millis(Wall_Millis),
-				Uptime:Duration::ZERO,
+			State: Mutex::new(State {
+				Wall: Duration::from_millis(Wall_Millis),
+				Uptime: Duration::ZERO,
 			}),
 		}
 	}
 
 	/// Advances wall time and monotonic uptime by `Amount`.
-	pub fn Advance(&self, Amount:Duration) {
+	pub fn Advance(&self, Amount: Duration) {
 		let mut State = self.Lock();
 
 		State.Wall = State.Wall.saturating_add(Amount);
@@ -59,12 +56,12 @@ impl Manual_Clock {
 	}
 
 	/// Advances both readings by `Millis` whole milliseconds.
-	pub fn Advance_Millis(&self, Millis:u64) {
+	pub fn Advance_Millis(&self, Millis: u64) {
 		self.Advance(Duration::from_millis(Millis));
 	}
 
 	/// Moves only the wall clock; monotonic uptime is unchanged.
-	pub fn Set_Wall_Millis(&self, Wall_Millis:u64) {
+	pub fn Set_Wall_Millis(&self, Wall_Millis: u64) {
 		self.Lock().Wall = Duration::from_millis(Wall_Millis);
 	}
 
@@ -90,12 +87,10 @@ impl Manual_Clock {
 }
 
 impl Default for Manual_Clock {
-
 	fn default() -> Self { Self::New(0) }
 }
 
 impl Clock for Manual_Clock {
-
 	fn Wall_Millis(&self) -> u64 { Manual_Clock::Wall_Millis(self) }
 
 	fn Wall_Nanos(&self) -> u128 { Manual_Clock::Wall_Nanos(self) }

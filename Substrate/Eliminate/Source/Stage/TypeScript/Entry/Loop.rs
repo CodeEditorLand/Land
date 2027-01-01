@@ -5,22 +5,21 @@
 /// a rewrite that adds an error code the original did not have stops the loop
 /// at the last good text.
 pub(in crate::Stage::TypeScript) fn Fn(
-	Source:&str,
+	Source: &str,
 
-	FilePath:&str,
+	FilePath: &str,
 
-	Options:&Options::ContractOptionsRow,
+	Options: &Options::ContractOptionsRow,
 
-	Validate:Option<crate::Stage::TypeScript::Validator::TypeScriptValidator>,
+	Validate: Option<crate::Stage::TypeScript::Validator::TypeScriptValidator>,
 ) -> crate::Contract::Result::ContractResultType<(Option<String>, usize)> {
-
 	let mut Working = Source.to_string();
 
 	let mut Inlined = 0usize;
 
 	let Path = std::path::Path::new(FilePath);
 
-	let mut Baseline:Option<Option<bbtree::unsync::BBTreeMap<String, usize>>> =
+	let mut Baseline: Option<Option<bbtree::unsync::BBTreeMap<String, usize>>> =
 		None;
 
 	loop {

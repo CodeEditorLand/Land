@@ -1,16 +1,15 @@
 //! # LibraryStore::Interface::Reading::New
 
 /// Build one reading row and compute its digest.
-pub fn Fn(Proposal:&str, Placement:&str, Text:&str) -> Type {
-
+pub fn Fn(Proposal: &str, Placement: &str, Text: &str) -> Type {
 	let mut Row = Type {
-		Proposal:Proposal.to_string(),
+		Proposal: Proposal.to_string(),
 
-		Placement:Placement.to_string(),
+		Placement: Placement.to_string(),
 
-		Text:Text.to_string(),
+		Text: Text.to_string(),
 
-		Digest:String::new(),
+		Digest: String::new(),
 	};
 
 	Row.Digest = Digest_For::Fn(&Row);

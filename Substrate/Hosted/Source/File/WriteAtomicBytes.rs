@@ -26,8 +26,7 @@
 //!   callers that need rollback keep their own backup.
 
 /// Writes `Bytes` to `At` through a unique sibling temporary file and a rename.
-pub fn Fn(At:&Path, Bytes:&[u8]) -> Result<(), String> {
-
+pub fn Fn(At: &Path, Bytes: &[u8]) -> Result<(), String> {
 	super::WriteAtomicStream::Fn(At, Bytes).map(|_| ())
 }
 

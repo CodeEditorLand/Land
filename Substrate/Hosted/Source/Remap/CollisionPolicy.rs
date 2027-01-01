@@ -15,17 +15,16 @@
 /// What to do when two sources reach one destination.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum CollisionPolicy<C> {
-
 	/// Reject the remap with a deterministic collision.
 	Reject,
 
 	/// Combine colliding values with the supplied reducer and order.
 	Reduce {
 		/// The reducer.
-		Combine:C,
+		Combine: C,
 
 		/// The fold order.
-		Order:FoldOrder,
+		Order: FoldOrder,
 	},
 
 	/// Overwrite in input order; sequential only.

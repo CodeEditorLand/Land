@@ -2,35 +2,33 @@
 
 /// Build one material Container row.
 pub fn Fn(
-	Name:&str,
+	Name: &str,
 
-	Division:Division,
+	Division: Division,
 
-	Operation:&str,
+	Operation: &str,
 
-	Input:&str,
+	Input: &str,
 
-	Output:&str,
+	Output: &str,
 ) -> super::Struct {
-
 	let mut Row = super::MaterialKind::Row_Of(
 		Name.to_string(),
-
 		super::Body {
-			Name:Name.to_string(),
+			Name: Name.to_string(),
 
 			Division,
 
-			Operation:Operation.to_string(),
+			Operation: Operation.to_string(),
 
-			Input:Input.to_string(),
+			Input: Input.to_string(),
 
-			Output:Output.to_string(),
+			Output: Output.to_string(),
 		},
 	);
 
 	Row.Origin = ::Carrier::OriginFields {
-		Generator:String::from("Composite::Material"),
+		Generator: String::from("Composite::Material"),
 		..Default::default()
 	};
 

@@ -4,14 +4,13 @@
 /// Transaction-aware like `Read_Rows`: inside an active transaction the row
 /// includes uncommitted writes; outside it, the active read scope's snapshot or
 /// a read-only snapshot answers.
-pub fn Fn<T:DeserializeOwned>(
-	Store:&Path,
+pub fn Fn<T: DeserializeOwned>(
+	Store: &Path,
 
-	At:TableDefinition<'static, &'static str, &'static [u8]>,
+	At: TableDefinition<'static, &'static str, &'static [u8]>,
 
-	Key:&str,
+	Key: &str,
 ) -> Result<Option<T>, String> {
-
 	if Active.with(|Cell| Cell.borrow().is_some()) {
 		return Active.with(|Cell| {
 			let Borrow = Cell.borrow();
@@ -26,8 +25,9 @@ pub fn Fn<T:DeserializeOwned>(
 				return Ok(None);
 			};
 
-			let Row:T = crate::Foundation::Family::Codec::Decode(Bytes.value())
-				.map_err(|Problem| format!("row `{Key}`: {Problem}"))?;
+			let Row: T =
+				crate::Foundation::Family::Codec::Decode(Bytes.value())
+					.map_err(|Problem| format!("row `{Key}`: {Problem}"))?;
 
 			Ok(Some(Row))
 		});
@@ -42,7 +42,7 @@ pub fn Fn<T:DeserializeOwned>(
 			return Ok(None);
 		};
 
-		let Row:T = crate::Foundation::Family::Codec::Decode(Bytes.value())
+		let Row: T = crate::Foundation::Family::Codec::Decode(Bytes.value())
 			.map_err(|Problem| format!("row `{Key}`: {Problem}"))?;
 
 		Ok(Some(Row))

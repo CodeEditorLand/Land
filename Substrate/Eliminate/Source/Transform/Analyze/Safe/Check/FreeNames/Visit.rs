@@ -1,8 +1,7 @@
 //! # Eliminate::Transform::Analyze::Safe::Check::FreeNames::Visit: the free-name walk
 
 impl<'ast> Visit<'ast> for CheckFreeNames<'_> {
-
-	fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
+	fn visit_expr_path(&mut self, Node: &'ast syn::ExprPath) {
 		if let Some(ID) = Node.path.get_ident() {
 			let Name = ID.to_string();
 

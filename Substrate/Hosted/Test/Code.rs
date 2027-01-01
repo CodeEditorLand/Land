@@ -29,33 +29,27 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(Code::Ident::Fn("Hosted_Node").to_string(), "Hosted_Node");
 
 	assert_eq!(
 		Code::Render::Fn(
 			quote::quote! { pub const A:&str = "a"; },
-
 			"// header",
 		),
-
 		"// header\npub const A : & str = \"a\" ;\n"
 	);
 
 	assert_eq!(
 		Code::Pretty::Fn(
 			quote::quote! { pub const A:&str = "a"; },
-
 			"// header",
 		),
-
 		"// header\npub const A: &str = \"a\";\n"
 	);
 
 	assert_eq!(
 		Code::Const::Fn("pub const TILE:&str = \"Hosted/A\";\n", "TILE")
 			.as_deref(),
-
 		Some("Hosted/A")
 	);
 
@@ -64,7 +58,6 @@ fn Fn() {
 
 #[test]
 fn Env_Keys_Read_Streams_Equivalently() {
-
 	use bbtree::unsync::BBTreeSet;
 
 	let Dir = TestSupport::Scratch::Dir::Fn("hosted-envkeys", "root");
@@ -123,35 +116,29 @@ fn Env_Keys_Read_Streams_Equivalently() {
 
 #[test]
 fn Strict_Pretty_Literal_Pool_And_Table() {
-
 	assert_eq!(
 		Code::Pretty::Fn(
 			quote::quote! { pub const A:&str = "a"; },
-
 			"// header",
 		),
-
 		"// header\npub const A: &str = \"a\";\n"
 	);
 
 	assert_eq!(
 		Code::Try_Pretty::Fn(quote::quote! { pub const A:&str = "a"; })
 			.as_deref(),
-
 		Ok("pub const A: &str = \"a\";\n")
 	);
 
 	assert!(
 		Code::Try_Pretty::Fn(quote::quote! { pub const Broken:&str = ; })
 			.is_err(),
-
 		"strict parse failure is an error"
 	);
 
 	assert!(
 		Code::Pretty::Fn(
 			quote::quote! { pub const Broken:&str = ; },
-
 			"// header",
 		)
 		.starts_with("// header\n")
@@ -159,13 +146,11 @@ fn Strict_Pretty_Literal_Pool_And_Table() {
 
 	assert_eq!(
 		Code::Literal::Fn("a\"b\\c\n\t\u{0001}"),
-
 		"\"a\\\"b\\\\c\\n\\t\\u0001\""
 	);
 
 	assert_eq!(
 		Code::Literal::TypeScript_Fn("a\"b\\c\n\r\t"),
-
 		"\"a\\\"b\\\\c\\n\\r\\t\""
 	);
 
@@ -198,7 +183,6 @@ fn Strict_Pretty_Literal_Pool_And_Table() {
 	Table
 		.Add_Row(vec![
 			Code::Table::Cell::Text(String::from("Beta")),
-
 			Code::Table::Cell::Text_List(vec![String::from("x")]),
 		])
 		.expect("row");
@@ -206,7 +190,6 @@ fn Strict_Pretty_Literal_Pool_And_Table() {
 	Table
 		.Add_Row(vec![
 			Code::Table::Cell::Text(String::from("Alpha")),
-
 			Code::Table::Cell::Text_List(Vec::new()),
 		])
 		.expect("row");
@@ -232,15 +215,10 @@ fn Strict_Pretty_Literal_Pool_And_Table() {
 
 	assert!(
 		Invalid.Add_Row(vec![Code::Table::Cell::Flag(true)]).is_err(),
-
 		"wrong cell kind is refused"
 	);
 
-	assert!(
-		Invalid.Add_Row(Vec::new()).is_err(),
-
-		"wrong arity is refused"
-	);
+	assert!(Invalid.Add_Row(Vec::new()).is_err(), "wrong arity is refused");
 }
 
 use Hosted::Code;

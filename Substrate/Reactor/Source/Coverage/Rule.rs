@@ -20,33 +20,35 @@
 /// One classification rule and the fallback decisions it declares.
 #[derive(Clone, Debug)]
 pub struct Rule {
-
 	/// How the rule matches a method name.
-	pub kind:RuleKind,
+	pub kind: RuleKind,
 
 	/// The primary route the rule asks for.
-	pub decision:Decision,
+	pub decision: Decision,
 
 	/// Why the rule declares this route.
-	pub reason:&'static str,
+	pub reason: &'static str,
 
 	/// How sure the rule is about the route.
-	pub confidence:Confidence,
+	pub confidence: Confidence,
 
 	/// Implementation id required by the primary decision, if any.
-	pub requires:Option<&'static str>,
+	pub requires: Option<&'static str>,
 
 	/// Flags that must all be set for the rule to match.
-	pub required_flags:Flags,
+	pub required_flags: Flags,
 
 	/// Fallback decisions tried in order when an implementation is missing.
-	pub fallbacks:Vec<Decision>,
+	pub fallbacks: Vec<Decision>,
 }
 
 impl Rule {
-
 	/// Build a rule with `Certain` confidence, no requirement and no fallback.
-	pub fn new(kind:RuleKind, decision:Decision, reason:&'static str) -> Self {
+	pub fn new(
+		kind: RuleKind,
+		decision: Decision,
+		reason: &'static str,
+	) -> Self {
 		Self {
 			kind,
 
@@ -54,105 +56,103 @@ impl Rule {
 
 			reason,
 
-			confidence:Confidence::Certain,
+			confidence: Confidence::Certain,
 
-			requires:None,
+			requires: None,
 
-			required_flags:Flags::EMPTY,
+			required_flags: Flags::EMPTY,
 
-			fallbacks:Vec::new(),
+			fallbacks: Vec::new(),
 		}
 	}
 
 	/// Build an exact-match rule.
 	pub fn exact(
-		method:&'static str,
+		method: &'static str,
 
-		decision:Decision,
+		decision: Decision,
 
-		reason:&'static str,
+		reason: &'static str,
 	) -> Self {
 		Self::new(RuleKind::Exact(method), decision, reason)
 	}
 
 	/// Build a namespace-match rule.
 	pub fn namespace(
-		namespace:&'static str,
+		namespace: &'static str,
 
-		decision:Decision,
+		decision: Decision,
 
-		reason:&'static str,
+		reason: &'static str,
 	) -> Self {
 		Self::new(RuleKind::Namespace(namespace), decision, reason)
 	}
 
 	/// Build a prefix-match rule.
 	pub fn prefix(
-		prefix:&'static str,
+		prefix: &'static str,
 
-		decision:Decision,
+		decision: Decision,
 
-		reason:&'static str,
+		reason: &'static str,
 	) -> Self {
 		Self::new(RuleKind::Prefix(prefix), decision, reason)
 	}
 
 	/// Build a suffix-match rule.
 	pub fn suffix(
-		suffix:&'static str,
+		suffix: &'static str,
 
-		decision:Decision,
+		decision: Decision,
 
-		reason:&'static str,
+		reason: &'static str,
 	) -> Self {
 		Self::new(RuleKind::Suffix(suffix), decision, reason)
 	}
 
 	/// Build a predicate-match rule.
 	pub fn predicate(
-		predicate:fn(&str, Flags) -> bool,
+		predicate: fn(&str, Flags) -> bool,
 
-		decision:Decision,
+		decision: Decision,
 
-		reason:&'static str,
+		reason: &'static str,
 	) -> Self {
 		Self::new(RuleKind::Predicate(predicate), decision, reason)
 	}
 
 	/// Set the rule's confidence.
-	pub fn with_confidence(mut self, confidence:Confidence) -> Self {
+	pub fn with_confidence(mut self, confidence: Confidence) -> Self {
 		self.confidence = confidence;
 
 		self
 	}
 
 	/// Require `implementation` for the primary decision.
-	pub fn requires(mut self, implementation:&'static str) -> Self {
+	pub fn requires(mut self, implementation: &'static str) -> Self {
 		self.requires = Some(implementation);
 
 		self
 	}
 
 	/// Require every bit of `flags` for the rule to match.
-	pub fn requiring(mut self, flags:Flags) -> Self {
+	pub fn requiring(mut self, flags: Flags) -> Self {
 		self.required_flags = flags;
 
 		self
 	}
 
 	/// Append one fallback decision.
-	pub fn or(mut self, fallback:Decision) -> Self {
+	pub fn or(mut self, fallback: Decision) -> Self {
 		self.fallbacks.push(fallback);
 
 		self
 	}
 
 	/// The match specificity when the rule applies to `method` and `flags`.
-	pub fn matches(&self, method:&str, flags:Flags) -> Option<u16> {
+	pub fn matches(&self, method: &str, flags: Flags) -> Option<u16> {
 		if !self.required_flags.is_empty()
-
 			&& !flags.contains(self.required_flags)
-
 		{
 			return None;
 		}
@@ -161,7 +161,7 @@ impl Rule {
 	}
 
 	/// The `(tier, specificity)` priority when the rule applies.
-	pub fn priority(&self, method:&str, flags:Flags) -> Option<(u8, u16)> {
+	pub fn priority(&self, method: &str, flags: Flags) -> Option<(u8, u16)> {
 		self.matches(method, flags)
 			.map(|specificity| (self.kind.tier(), specificity))
 	}

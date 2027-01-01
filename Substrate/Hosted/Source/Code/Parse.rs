@@ -15,8 +15,7 @@
 //!   cache; the text is cached, not streamed.
 
 /// Reads and parses one Rust file, naming the path in every error.
-pub fn Fn(Path:&std::path::Path) -> Result<syn::File, Vec<String>> {
-
+pub fn Fn(Path: &std::path::Path) -> Result<syn::File, Vec<String>> {
 	let Text = match crate::Scan::File::Text(Path) {
 		Ok(Text) => Text,
 

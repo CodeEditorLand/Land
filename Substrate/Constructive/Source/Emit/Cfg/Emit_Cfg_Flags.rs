@@ -4,8 +4,8 @@
 //!
 //! - `Fn(Directives, Knowledge) -> Result<(), String>`: watch `Knowledge` only
 //!   when the store file exists, read the snapshot when present and emit the
-//!   `land_cap_*` cfg directives; an absent or unseeded store falls back to
-//!   the compiled-in defaults and emits no missing-path watch.
+//!   `land_cap_*` cfg directives; an absent or unseeded store falls back to the
+//!   compiled-in defaults and emits no missing-path watch.
 //!
 //! ## Limits
 //!
@@ -15,14 +15,13 @@
 //!   on every build).
 
 /// Emit cfg flags from the store's rails and subscriptions.
-pub fn Fn(Directives:&mut Build, Knowledge:&Path) -> Result<(), String> {
-
+pub fn Fn(Directives: &mut Build, Knowledge: &Path) -> Result<(), String> {
 	Directives.Watch_Existing(&Knowledge.to_string_lossy());
 
 	// Store-less (R17) and unseeded stores fall back to the compiled-in
 	// defaults: the default selection (`Active`) picks the default
 	// composition, whose provided capabilities decide the `land_cap_*` flags.
-	let Emit_Defaults = |Directives:&mut Build| -> Result<(), String> {
+	let Emit_Defaults = |Directives: &mut Build| -> Result<(), String> {
 		let Capabilities = Store::Contract::Capability::Defaults();
 
 		let Compositions = Store::Contract::Composition::Defaults();
@@ -30,14 +29,12 @@ pub fn Fn(Directives:&mut Build, Knowledge:&Path) -> Result<(), String> {
 		let Selection = Store::Contract::Selection::Defaults();
 
 		let Some(Active) = Selection.iter().find(|Each| Each.ID == "Active")
-
 		else {
 			return Ok(());
 		};
 
 		let Some(Composition) =
 			Compositions.iter().find(|Each| Each.ID == Active.Composition)
-
 		else {
 			return Ok(());
 		};
@@ -88,39 +85,31 @@ pub fn Fn(Directives:&mut Build, Knowledge:&Path) -> Result<(), String> {
 	let Compositions = Snapshot.Compositions;
 
 	let Rails = if Compositions.iter().any(|Each| Each.ID == Active.Composition)
-
 	{
 		Store::Flow::Rail::Reduce::Fn(
 			&Capabilities,
-
 			&Compositions,
-
 			&Snapshot.Routes,
-
 			&Active.Composition,
-
 			&Rails,
 		)?
 		.0
 	} else {
 		Directives.Warn(&format!(
 			"composition `{}` is absent from Knowledge.redb; keeping stored rails",
-
 			Active.Composition
 		));
 
 		Rails
 	};
 
-	let Database = Store::Inventory::Query::Database::Store::DatabaseStoreRow::default();
+	let Database =
+		Store::Inventory::Query::Database::Store::DatabaseStoreRow::default();
 
 	let Input = Store::Inventory::Query::Table::QueryTable::new(
 		&Database,
-
 		Rails,
-
 		Subscriptions,
-
 		Vec::new(),
 	);
 

@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Type::OperationalContextRow` `{ Sender, Timestamp, Connection, Auth, Database, Seed }`
-//!   MUST describe the caller, time, connection, auth, store identity and RNG
-//!   seed.
+//! - `Type::OperationalContextRow` `{ Sender, Timestamp, Connection, Auth,
+//!   Database, Seed }` MUST describe the caller, time, connection, auth, store
+//!   identity and RNG seed.
 //! - `With::Fn(Context, Work)` MUST make one context current for `Work` and
 //!   restore the previous one; `Current::Fn()` MUST return it or `Anonymous`
 //!   outside any `With`.

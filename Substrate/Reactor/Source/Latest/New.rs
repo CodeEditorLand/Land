@@ -8,10 +8,9 @@
 //!
 //! - The cell stays live even with no receivers.
 
-impl<T:Clone> super::Latest<T> {
-
+impl<T: Clone> super::Latest<T> {
 	/// Build a cell holding `initial`.
-	pub fn new(initial:T) -> Self {
+	pub fn new(initial: T) -> Self {
 		let (sender, _) = tokio::sync::watch::channel(initial);
 
 		Self { sender }

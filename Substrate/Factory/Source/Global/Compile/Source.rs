@@ -14,8 +14,7 @@
 //! - Pure compile; no caching, no I/O.
 
 /// Compile one shared lexicon source's first `L!` block.
-pub fn Fn(Source:&str) -> Result<Table, String> {
-
+pub fn Fn(Source: &str) -> Result<Table, String> {
 	Lexical::Pipeline::Compile::Fn::Fn(Source)
 }
 

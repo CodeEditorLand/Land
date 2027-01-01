@@ -3,13 +3,12 @@
 /// Close one junction: resolve; when it is not closed, ask the producer to
 /// realize it once; resolve again; refuse by name when it is still not closed.
 pub fn Fn(
-	Store:&Path,
+	Store: &Path,
 
-	Need:&Need<'_>,
+	Need: &Need<'_>,
 
-	Producer:&dyn Producer::JunctionProducer,
+	Producer: &dyn Producer::JunctionProducer,
 ) -> Result<Junction::JunctionJunction, String> {
-
 	let First = super::Fn(Store, Need)?;
 
 	if First.State == State::JunctionStateEnum::Closed {
@@ -26,9 +25,7 @@ pub fn Fn(
 
 	Err(format!(
 		"junction `{}` is still {} after the producer ran",
-
 		Second.Sentence(),
-
 		Second.State.Word()
 	))
 }

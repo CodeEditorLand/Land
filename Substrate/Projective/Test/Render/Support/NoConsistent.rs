@@ -1,6 +1,6 @@
 //! # Projective::Test::Render::Support::NoConsistent
 
-pub fn Fn(_:&Path) -> Result<Vec<(String, String)>, String> { Ok(Vec::new()) }
+pub fn Fn(_: &Path) -> Result<Vec<(String, String)>, String> { Ok(Vec::new()) }
 
 use std::path::Path;
 
@@ -17,7 +17,6 @@ use Projective::{
 		Table::Fn as Table,
 	},
 };
-
 use Tabular::Record::Descriptor::{
 	Key_Mode::DescriptorKey_Mode as Key_Mode,
 	RecordDescriptor as Descriptor,

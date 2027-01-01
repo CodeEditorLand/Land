@@ -10,8 +10,7 @@
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
 /// List the channel -> service reach pairs (`store reach <store>`).
-pub fn Fn(Arguments:&[String]) {
-
+pub fn Fn(Arguments: &[String]) {
 	if Arguments.len() < 2 {
 		super::super::super::Lifecycle::Usage::Fn();
 	}
@@ -20,25 +19,19 @@ pub fn Fn(Arguments:&[String]) {
 
 	let Channels = S!(Take_Ok(
 		crate::Contract::Channel::Read(Path),
-
 		Rows,
-
 		Why,
-
 		Compositional::Fatal!("store: {Why}", 1)
 	));
 
 	let Services = S!(Take_Ok(
 		crate::Contract::Service::Read(Path),
-
 		Rows,
-
 		Why,
-
 		Compositional::Fatal!("store: {Why}", 1)
 	));
 
-	let Pairs:Vec<(String, String)> =
+	let Pairs: Vec<(String, String)> =
 		crate::Contract::Channel::Reach::Fn(&Channels, &Services)
 			.into_iter()
 			.filter(|(Channel, Service)| {

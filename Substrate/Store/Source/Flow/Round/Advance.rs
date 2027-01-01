@@ -23,8 +23,7 @@
 /// remaining family's row count; the row is appended and returned. `Settled`
 /// is true when the state hash equals the previous round's (the fixed point
 /// was reached).
-pub fn Fn(Store:&std::path::Path) -> Result<crate::Flow::Round::Type, String> {
-
+pub fn Fn(Store: &std::path::Path) -> Result<crate::Flow::Round::Type, String> {
 	let Existing = crate::Flow::Round::Read(Store)?;
 
 	let Previous = Existing.last().cloned();
@@ -45,7 +44,7 @@ pub fn Fn(Store:&std::path::Path) -> Result<crate::Flow::Round::Type, String> {
 		false => None,
 	};
 
-	let mut Table:Vec<(String, String)> = Vec::new();
+	let mut Table: Vec<(String, String)> = Vec::new();
 
 	for Each in &Families {
 		let Name = Each.Name();
@@ -73,7 +72,7 @@ pub fn Fn(Store:&std::path::Path) -> Result<crate::Flow::Round::Type, String> {
 
 	let Input = Projective::File::Digest_Of::Fn(&Table_Text);
 
-	let mut Count_Parts:Vec<String> = Vec::new();
+	let mut Count_Parts: Vec<String> = Vec::new();
 
 	for Each in &Families {
 		let Name = Each.Name();

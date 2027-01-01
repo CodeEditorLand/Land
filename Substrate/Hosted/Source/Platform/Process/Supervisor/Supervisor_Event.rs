@@ -46,65 +46,64 @@ pub type Event_Sink = Arc<dyn Fn(Supervisor_Event) + Send + Sync>;
 /// One typed event emitted by a supervised child.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Supervisor_Event {
-
 	/// The child spawned and its lease was attached (or failed).
 	Spawned {
 		/// Stable child identity.
-		Name:String,
+		Name: String,
 
 		/// Direct child PID.
-		PID:u32,
+		PID: u32,
 
 		/// Monotonic spawn generation.
-		Generation:u32,
+		Generation: u32,
 
 		/// Correlation key `<Name>#g<Generation>`.
-		Correlation:String,
+		Correlation: String,
 
 		/// Whether the owned lease was attached to the named registry.
-		Lease_Attached:bool,
+		Lease_Attached: bool,
 	},
 
 	/// The owned lease could not be attached to the child.
 	Lease_Failed {
 		/// Stable child identity.
-		Name:String,
+		Name: String,
 
 		/// Direct child PID.
-		PID:u32,
+		PID: u32,
 
 		/// Why attachment failed.
-		Message:String,
+		Message: String,
 	},
 
 	/// The readiness probe is satisfied.
 	Ready {
 		/// Stable child identity.
-		Name:String,
+		Name: String,
 
 		/// Direct child PID.
-		PID:u32,
+		PID: u32,
 
 		/// Monotonic spawn generation.
-		Generation:u32,
+		Generation: u32,
 	},
 
 	/// The readiness budget expired and the child is being terminated.
 	Readiness_Failed {
 		/// Stable child identity.
-		Name:String,
+		Name: String,
 
 		/// Direct child PID.
-		PID:u32,
+		PID: u32,
 
 		/// Monotonic spawn generation.
-		Generation:u32,
+		Generation: u32,
 
 		/// Configured readiness budget.
-		Timeout:Duration,
+		Timeout: Duration,
 
 		/// Last observed probe failure.
-		Last_Error:String,
+		Last_Error: String,
 	},
 
 	/// One correlated log line.
@@ -113,73 +112,73 @@ pub enum Supervisor_Event {
 	/// The child ended on its own.
 	Exited {
 		/// Stable child identity.
-		Name:String,
+		Name: String,
 
 		/// Direct child PID.
-		PID:u32,
+		PID: u32,
 
 		/// Monotonic spawn generation.
-		Generation:u32,
+		Generation: u32,
 
 		/// How the runner settled.
-		Status:crate::Process::Status,
+		Status: crate::Process::Status,
 
 		/// Real exit code when one exists.
-		ExitCode:Option<i32>,
+		ExitCode: Option<i32>,
 
 		/// Whether the child exited normally with code 0.
-		Success:bool,
+		Success: bool,
 
 		/// Wall time from before spawn until settlement and reader drain.
-		Elapsed:Duration,
+		Elapsed: Duration,
 	},
 
 	/// A restart was scheduled after the given delay.
 	Restart_Scheduled {
 		/// Stable child identity.
-		Name:String,
+		Name: String,
 
 		/// Restart budget count after this decision.
-		Attempt:u32,
+		Attempt: u32,
 
 		/// Backoff delay before the fresh spawn.
-		Delay:Duration,
+		Delay: Duration,
 	},
 
 	/// A restart was refused by policy or suppression.
 	Restart_Refused {
 		/// Stable child identity.
-		Name:String,
+		Name: String,
 
 		/// Why the restart was refused.
-		Reason:super::Restart_Refusal,
+		Reason: super::Restart_Refusal,
 	},
 
 	/// The child settled after a stop request or readiness failure.
 	Stopped {
 		/// Stable child identity.
-		Name:String,
+		Name: String,
 
 		/// Last known direct child PID.
-		PID:Option<u32>,
+		PID: Option<u32>,
 
 		/// Monotonic spawn generation.
-		Generation:u32,
+		Generation: u32,
 	},
 
 	/// The runner failed after spawn or before reporting a spawn.
 	Failed {
 		/// Stable child identity.
-		Name:String,
+		Name: String,
 
 		/// Last known direct child PID.
-		PID:Option<u32>,
+		PID: Option<u32>,
 
 		/// Monotonic spawn generation.
-		Generation:u32,
+		Generation: u32,
 
 		/// Failure text.
-		Message:String,
+		Message: String,
 	},
 }
 

@@ -2,10 +2,9 @@
 
 /// Rolling dedup state for consecutive identical lines.
 pub struct StateDedupState {
-
 	/// The key (tag and message) of the last printed line.
-	pub LastKey:String,
+	pub LastKey: String,
 
 	/// How many times the current key has been collapsed.
-	pub Count:u64,
+	pub Count: u64,
 }

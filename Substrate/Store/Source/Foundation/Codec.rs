@@ -2,17 +2,27 @@
 //!
 //! ## Contract
 //!
-//! - `Put_Count(Out, Count, Context)` writes one little-endian `u32` count; `Put_Text(Out, Text, Context)` writes a length-prefixed UTF-8 string; both refuse a count above `u32::MAX` with `"<Context>: count exceeds u32"`.
-//! - `Cursor::New(Bytes, Context)` reads little-endian `u32`/`u64` integers and length-prefixed slices/text with bounds checks; `Remaining()` reports unread bytes; every failure is a `String` prefixed with `Context` (`length overflow`, `truncated`, `count exceeds remaining bytes`, `invalid UTF-8`).
-//! - `MUST NOT` panic on corrupt bytes; every length and count is checked against the remaining input.
+//! - `Put_Count(Out, Count, Context)` writes one little-endian `u32` count;
+//!   `Put_Text(Out, Text, Context)` writes a length-prefixed UTF-8 string; both
+//!   refuse a count above `u32::MAX` with `"<Context>: count exceeds u32"`.
+//! - `Cursor::New(Bytes, Context)` reads little-endian `u32`/`u64` integers and
+//!   length-prefixed slices/text with bounds checks; `Remaining()` reports
+//!   unread bytes; every failure is a `String` prefixed with `Context` (`length
+//!   overflow`, `truncated`, `count exceeds remaining bytes`, `invalid UTF-8`).
+//! - `MUST NOT` panic on corrupt bytes; every length and count is checked
+//!   against the remaining input.
 //!
 //! ## Limits
 //!
-//! - No compression, schema evolution, magic or field validation; each codec owns its magic, kind tags and row validation.
+//! - No compression, schema evolution, magic or field validation; each codec
+//!   owns its magic, kind tags and row validation.
 
 /// Write one little-endian `u32` length/count prefix.
-pub fn Put_Count(Out:&mut Vec<u8>, Count:usize, Context:&str) -> Result<(), String> {
-
+pub fn Put_Count(
+	Out: &mut Vec<u8>,
+	Count: usize,
+	Context: &str,
+) -> Result<(), String> {
 	let Count = u32::try_from(Count)
 		.map_err(|_| format!("{Context}: count exceeds u32"))?;
 
@@ -22,8 +32,11 @@ pub fn Put_Count(Out:&mut Vec<u8>, Count:usize, Context:&str) -> Result<(), Stri
 }
 
 /// Write one length-prefixed UTF-8 string.
-pub fn Put_Text(Out:&mut Vec<u8>, Text:&str, Context:&str) -> Result<(), String> {
-
+pub fn Put_Text(
+	Out: &mut Vec<u8>,
+	Text: &str,
+	Context: &str,
+) -> Result<(), String> {
 	Put_Count(Out, Text.len(), Context)?;
 
 	Out.extend_from_slice(Text.as_bytes());
@@ -33,26 +46,25 @@ pub fn Put_Text(Out:&mut Vec<u8>, Text:&str, Context:&str) -> Result<(), String>
 
 /// Bounds-checked reader over one encoded byte slice.
 pub struct Cursor<'a> {
+	Bytes: &'a [u8],
 
-	Bytes:&'a [u8],
+	Position: usize,
 
-	Position:usize,
-
-	Context:&'static str,
+	Context: &'static str,
 }
 
 impl<'a> Cursor<'a> {
-
-	/// Open a cursor at the start of `Bytes`, prefixing failures with `Context`.
-	pub fn New(Bytes:&'a [u8], Context:&'static str) -> Self {
-		Cursor { Bytes, Position:0, Context }
+	/// Open a cursor at the start of `Bytes`, prefixing failures with
+	/// `Context`.
+	pub fn New(Bytes: &'a [u8], Context: &'static str) -> Self {
+		Cursor { Bytes, Position: 0, Context }
 	}
 
 	/// Bytes not yet consumed.
 	pub fn Remaining(&self) -> usize { self.Bytes.len() - self.Position }
 
 	/// Consume exactly `Count` bytes.
-	pub fn Take(&mut self, Count:usize) -> Result<&'a [u8], String> {
+	pub fn Take(&mut self, Count: usize) -> Result<&'a [u8], String> {
 		let End = self
 			.Position
 			.checked_add(Count)
@@ -97,7 +109,6 @@ impl<'a> Cursor<'a> {
 		if Count > self.Remaining() {
 			return Err(format!(
 				"{}: count exceeds remaining bytes",
-
 				self.Context
 			));
 		}

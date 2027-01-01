@@ -15,13 +15,12 @@
 /// comment-only lines directly above it (leading) and a same-line comment
 /// after it (trailing), so comments travel with the key they document.
 pub fn Fn(
-	Source:&str,
+	Source: &str,
 
-	Comments:&[(usize, usize)],
+	Comments: &[(usize, usize)],
 
-	Entries:&mut [Entry::KeysEntryRow],
+	Entries: &mut [Entry::KeysEntryRow],
 ) {
-
 	let Count = Entries.len();
 
 	for Index in 0..Count {
@@ -34,7 +33,7 @@ pub fn Fn(
 		let mut Start = Entries[Index].Start;
 
 		loop {
-			let mut Found:Option<usize> = None;
+			let mut Found: Option<usize> = None;
 
 			for (Begin, End) in Comments {
 				match *End > Start || *Begin < Floor {
@@ -47,9 +46,7 @@ pub fn Fn(
 
 				match (Gap.chars().all(|Each| Each.is_whitespace())
 					&& Gap.matches('\n').count() <= 1)
-
 					&& super::super::Rule::Own_Line::Fn(Source, *Begin)
-
 				{
 					true => Found = Some(*Begin),
 
@@ -80,7 +77,6 @@ pub fn Fn(
 				.unwrap_or("")
 				.chars()
 				.all(|Each| Each == ',' || Each == ' ' || Each == '\t')
-
 			{
 				true => {
 					Entries[Index].Comment = Some((*Begin, *Finish));

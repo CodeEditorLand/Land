@@ -2,14 +2,13 @@
 
 /// The contract operations a provider does not bind: the named holes.
 pub fn Fn(
-	Contract:&crate::Interface::Host::Declaration::Contract::Type,
+	Contract: &crate::Interface::Host::Declaration::Contract::Type,
 
-	Provider:&Type,
+	Provider: &Type,
 ) -> Result<Vec<String>, String> {
-
 	let Bound = Bindings_Of::Fn(Provider)?;
 
-	let mut Out:Vec<String> = Vec::new();
+	let mut Out: Vec<String> = Vec::new();
 
 	for Operation in &Contract.Operations {
 		if !Bound.iter().any(|(Port, _)| Port == Operation) {

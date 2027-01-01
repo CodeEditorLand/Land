@@ -2,9 +2,8 @@
 //!
 //! with like.
 
-pub fn Fn(Source:&str) -> String {
-
-	let AST:syn::File = syn::parse_str(Source).unwrap();
+pub fn Fn(Source: &str) -> String {
+	let AST: syn::File = syn::parse_str(Source).unwrap();
 
 	prettyplease::unparse(&AST)
 }

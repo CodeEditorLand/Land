@@ -6,10 +6,10 @@
 //!   shards in one transaction and seal every touched shard manifest once in
 //!   the same commit. Joins an active transaction when one exists.
 //! - Nested `Publish::Fn`/`Publish::Group` calls join the active transaction
-//!   and defer their shard seals to this outermost group; the final seal set
-//!   is the union of the listed shards and every nested publish's shard, sorted
-//!   by shard order. A failed `Work` or seal drops the transaction so neither
-//!   rows nor manifests change.
+//!   and defer their shard seals to this outermost group; the final seal set is
+//!   the union of the listed shards and every nested publish's shard, sorted by
+//!   shard order. A failed `Work` or seal drops the transaction so neither rows
+//!   nor manifests change.
 //!
 //! ## Limits
 //!
@@ -20,13 +20,12 @@
 /// Run publish work that spans several shards in one transaction and seal
 /// every touched shard manifest once in the same commit.
 pub fn Fn<T>(
-	Store:&Path,
+	Store: &Path,
 
-	Shards:&[super::super::Enum::StoreShardEnum],
+	Shards: &[super::super::Enum::StoreShardEnum],
 
-	Work:impl FnOnce() -> Result<T, String>,
+	Work: impl FnOnce() -> Result<T, String>,
 ) -> Result<T, String> {
-
 	if super::super::Publish::In_Group() {
 		for Shard in Shards {
 			super::super::Publish::Add_Shard(*Shard);

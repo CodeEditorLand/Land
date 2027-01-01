@@ -4,16 +4,15 @@
 //!
 //! - `Fn` provides the `Subscription_Row` fixture.
 
-pub fn Fn(ID:&str, Rail:&str, Consumer:&str, Detail:&str) -> Subscription {
-
+pub fn Fn(ID: &str, Rail: &str, Consumer: &str, Detail: &str) -> Subscription {
 	Subscription {
-		Consumer:String::from(Consumer),
+		Consumer: String::from(Consumer),
 
-		Detail:String::from(Detail),
+		Detail: String::from(Detail),
 
-		ID:String::from(ID),
+		ID: String::from(ID),
 
-		Rail:String::from(Rail),
+		Rail: String::from(Rail),
 	}
 }
 

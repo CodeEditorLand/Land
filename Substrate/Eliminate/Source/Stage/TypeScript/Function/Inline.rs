@@ -7,19 +7,18 @@
 /// declaration's own parameter list, return type and body; the declaration
 /// statement is removed.
 pub(in crate::Stage::TypeScript) fn Fn(
-	Source:&str,
+	Source: &str,
 
-	FilePath:&str,
+	FilePath: &str,
 
-	Options:&Options::ContractOptionsRow,
+	Options: &Options::ContractOptionsRow,
 
-	Semantic:&Syntactic::TypeScript::Oxc::Semantic::Semantic<'_>,
+	Semantic: &Syntactic::TypeScript::Oxc::Semantic::Semantic<'_>,
 
-	SymbolId:SymbolId,
+	SymbolId: SymbolId,
 
 	Hazards:&crate::Stage::TypeScript::Support::Analysis::Hazards::AnalysisHazards,
 ) -> Option<String> {
-
 	let Scoping = Semantic.scoping();
 
 	let Nodes = Semantic.nodes();
@@ -41,10 +40,8 @@ pub(in crate::Stage::TypeScript) fn Fn(
 	// A generic, generator, `this`-parameterised or overloaded declaration
 	// has no single arrow form that keeps its signature.
 	match Func.type_parameters.is_some()
-
 		|| Func.generator
 		|| Func.this_param.is_some()
-
 		|| Scoping.symbol_declarations(SymbolId).count() != 1
 	{
 		true => return None,
@@ -101,13 +98,9 @@ pub(in crate::Stage::TypeScript) fn Fn(
 		},
 
 		AstKind::StaticMemberExpression(_)
-
 		| AstKind::ComputedMemberExpression(_)
-
 		| AstKind::PrivateFieldExpression(_)
-
 		| AstKind::NewExpression(_)
-
 		| AstKind::Class(_) => false,
 
 		_ => true,
@@ -148,7 +141,6 @@ pub(in crate::Stage::TypeScript) fn Fn(
 			false => {
 				Hazards.Bindings.iter().any(|(Name, Bound)| {
 					Free.iter().any(|Each| Each == Name)
-
 						&& Bound.start >= Span.start
 						&& Bound.end <= Span.end
 				})
@@ -188,7 +180,6 @@ pub(in crate::Stage::TypeScript) fn Fn(
 				Some(Annotation) => {
 					(
 						Annotation.span.start as usize,
-
 						Annotation.span.end as usize,
 					)
 				},
@@ -210,7 +201,6 @@ pub(in crate::Stage::TypeScript) fn Fn(
 			match [Head, Mid, Gap, Tail]
 				.iter()
 				.any(|Text| Text.contains("//") || Text.contains("/*"))
-
 			{
 				true => return None,
 
@@ -221,7 +211,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 		false => {},
 	}
 
-	let mut Counter = Counter::AnalysisCounter { Nodes:0 };
+	let mut Counter = Counter::AnalysisCounter { Nodes: 0 };
 
 	Counter.visit_function_body(Body);
 
@@ -264,9 +254,8 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 	let (Start, End) = LineRange::Fn(Source, Func.span);
 
-	let mut Edits:Vec<(usize, usize, String)> = vec![
+	let mut Edits: Vec<(usize, usize, String)> = vec![
 		(RefSpan.start as usize, RefSpan.end as usize, Replacement),
-
 		(Start, End, String::new()),
 	];
 

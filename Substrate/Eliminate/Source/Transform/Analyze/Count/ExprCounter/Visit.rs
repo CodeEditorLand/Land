@@ -1,8 +1,7 @@
 //! # Eliminate::Transform::Analyze::Count::ExprCounter::Visit: the identifier-counting walk
 
 impl<'ast> Visit<'ast> for CountExprCounter<'ast> {
-
-	fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
+	fn visit_expr_path(&mut self, Node: &'ast syn::ExprPath) {
 		match Node.path.get_ident() {
 			Some(Identifier) => {
 				match Identifier == self.Target {
@@ -24,10 +23,9 @@ impl<'ast> Visit<'ast> for CountExprCounter<'ast> {
 		}
 	}
 
-	fn visit_expr_macro(&mut self, Node:&'ast syn::ExprMacro) {
+	fn visit_expr_macro(&mut self, Node: &'ast syn::ExprMacro) {
 		let Found = super::super::CountIdentifiersInTokenStream::Fn(
 			&Node.mac.tokens,
-
 			self.Target,
 		);
 
@@ -46,10 +44,9 @@ impl<'ast> Visit<'ast> for CountExprCounter<'ast> {
 		}
 	}
 
-	fn visit_stmt_macro(&mut self, Node:&'ast syn::StmtMacro) {
+	fn visit_stmt_macro(&mut self, Node: &'ast syn::StmtMacro) {
 		let Found = super::super::CountIdentifiersInTokenStream::Fn(
 			&Node.mac.tokens,
-
 			self.Target,
 		);
 
@@ -68,7 +65,7 @@ impl<'ast> Visit<'ast> for CountExprCounter<'ast> {
 		}
 	}
 
-	fn visit_block(&mut self, Node:&'ast syn::Block) {
+	fn visit_block(&mut self, Node: &'ast syn::Block) {
 		// A block-level item is in scope for the whole block, so its shadow
 		// applies to every statement, not only the ones after it.
 		match Node.stmts.iter().any(|Each| {
@@ -110,7 +107,7 @@ impl<'ast> Visit<'ast> for CountExprCounter<'ast> {
 
 	/// A `match` arm whose pattern binds the target reads the inner binding,
 	/// not the outer one, in its body.
-	fn visit_arm(&mut self, Node:&'ast syn::Arm) {
+	fn visit_arm(&mut self, Node: &'ast syn::Arm) {
 		match super::super::Pat_Binds::Fn(&Node.pat, self.Target) {
 			true => {},
 
@@ -121,7 +118,7 @@ impl<'ast> Visit<'ast> for CountExprCounter<'ast> {
 	/// An `if let` condition whose pattern binds the target shadows the
 	/// then-branch; the scrutinee is still evaluated in the outer scope and
 	/// the else-branch is outside the binding's scope.
-	fn visit_expr_if(&mut self, Node:&'ast syn::ExprIf) {
+	fn visit_expr_if(&mut self, Node: &'ast syn::ExprIf) {
 		let Bound = self.visit_condition(&Node.cond);
 
 		match Bound {
@@ -135,7 +132,7 @@ impl<'ast> Visit<'ast> for CountExprCounter<'ast> {
 		}
 	}
 
-	fn visit_expr_closure(&mut self, Node:&'ast syn::ExprClosure) {
+	fn visit_expr_closure(&mut self, Node: &'ast syn::ExprClosure) {
 		match super::super::Closure_Shadows::Fn(Node, self.Target) {
 			true => {},
 
@@ -163,7 +160,7 @@ impl<'ast> Visit<'ast> for CountExprCounter<'ast> {
 
 	/// An `async` block captures like a closure: moving a read into it changes
 	/// when the initialiser runs and what it moves.
-	fn visit_expr_async(&mut self, Node:&'ast syn::ExprAsync) {
+	fn visit_expr_async(&mut self, Node: &'ast syn::ExprAsync) {
 		let Before = self.Count;
 
 		visit::visit_expr_async(self, Node);
@@ -181,7 +178,7 @@ impl<'ast> Visit<'ast> for CountExprCounter<'ast> {
 
 	/// A `for` pattern that binds the target shadows the loop body; the
 	/// iterable is still evaluated in the outer scope.
-	fn visit_expr_for_loop(&mut self, Node:&'ast syn::ExprForLoop) {
+	fn visit_expr_for_loop(&mut self, Node: &'ast syn::ExprForLoop) {
 		match super::super::Pat_Binds::Fn(&Node.pat, self.Target) {
 			true => self.visit_expr(&*Node.expr),
 
@@ -200,7 +197,7 @@ impl<'ast> Visit<'ast> for CountExprCounter<'ast> {
 	/// A `while let` condition whose pattern binds the target shadows the
 	/// rest of the condition and the loop body; the scrutinee is an outer
 	/// read and is still evaluated on every iteration.
-	fn visit_expr_while(&mut self, Node:&'ast syn::ExprWhile) {
+	fn visit_expr_while(&mut self, Node: &'ast syn::ExprWhile) {
 		let Saved = self.InsideLoop;
 
 		self.InsideLoop = true;
@@ -216,7 +213,7 @@ impl<'ast> Visit<'ast> for CountExprCounter<'ast> {
 		self.InsideLoop = Saved;
 	}
 
-	fn visit_expr_loop(&mut self, Node:&'ast syn::ExprLoop) {
+	fn visit_expr_loop(&mut self, Node: &'ast syn::ExprLoop) {
 		let Saved = self.InsideLoop;
 
 		self.InsideLoop = true;
@@ -228,11 +225,10 @@ impl<'ast> Visit<'ast> for CountExprCounter<'ast> {
 }
 
 impl<'ast> CountExprCounter<'ast> {
-
 	/// Visit a condition in evaluation order. A `let` pattern's own binding
 	/// shadows the rest of the chain, but its initialiser is still an outer
 	/// read. Returns true when the target became bound in the condition.
-	fn visit_condition(&mut self, E:&'ast syn::Expr) -> bool {
+	fn visit_condition(&mut self, E: &'ast syn::Expr) -> bool {
 		match E {
 			syn::Expr::Let(Let) => {
 				self.visit_expr(&Let.expr);
@@ -241,7 +237,6 @@ impl<'ast> CountExprCounter<'ast> {
 			},
 
 			syn::Expr::Binary(Binary)
-
 				if matches!(Binary.op, syn::BinOp::And(_)) =>
 			{
 				let Bound = self.visit_condition(&Binary.left);

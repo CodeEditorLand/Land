@@ -12,8 +12,10 @@
 //! - Read-only; no migration is applied.
 
 /// The stored schema version of one derived kind.
-pub fn Fn(Store:&Path, Kind:Kind::DerivedKindEnum) -> Result<Option<u32>, String> {
-
+pub fn Fn(
+	Store: &Path,
+	Kind: Kind::DerivedKindEnum,
+) -> Result<Option<u32>, String> {
 	if !Store.is_file() {
 		return Ok(None);
 	}
@@ -45,8 +47,9 @@ pub fn Fn(Store:&Path, Kind:Kind::DerivedKindEnum) -> Result<Option<u32>, String
 		return Ok(None);
 	};
 
-	let Metadata:serde_json::Value = crate::Foundation::Metadata::Decode(&Bytes)
-		.map_err(|Problem| format!("decode `{Key}`: {Problem}"))?;
+	let Metadata: serde_json::Value =
+		crate::Foundation::Metadata::Decode(&Bytes)
+			.map_err(|Problem| format!("decode `{Key}`: {Problem}"))?;
 
 	let Stored =
 		Metadata.get("Schema").and_then(|Each| Each.as_str()).unwrap_or("");

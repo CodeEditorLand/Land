@@ -15,33 +15,31 @@
 /// One retained gap method with its route, reason and repeat count.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct GapEntry {
-
 	/// The unhandled or unavailable method name.
-	pub method:String,
+	pub method: String,
 
 	/// The route that failed to cover the method.
-	pub route:Decision,
+	pub route: Decision,
 
 	/// Why the classification produced that route.
-	pub reason:&'static str,
+	pub reason: &'static str,
 
 	/// Times the method was recorded while retained.
-	pub count:u64,
+	pub count: u64,
 }
 
 impl GapEntry {
-
 	/// Build a gap entry snapshot.
 	pub fn new(
-		method:&str,
+		method: &str,
 
-		route:Decision,
+		route: Decision,
 
-		reason:&'static str,
+		reason: &'static str,
 
-		count:u64,
+		count: u64,
 	) -> Self {
-		Self { method:method.to_string(), route, reason, count }
+		Self { method: method.to_string(), route, reason, count }
 	}
 
 	/// The unhandled or unavailable method name.

@@ -2,7 +2,6 @@
 
 #[test]
 fn NestedFnParameterShadowKept() {
-
 	AssertUnchanged("fn f() { let X = 5; fn helper(X: i32) { g(X); } }");
 }
 

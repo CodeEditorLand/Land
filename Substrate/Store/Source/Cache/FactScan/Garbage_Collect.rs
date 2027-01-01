@@ -29,13 +29,12 @@
 
 /// Remove unreferenced current-generation records, then schedule compaction.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
+	Configuration: &Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
-	Keep:&bbtree::unsync::BBTreeSet<String>,
+	Keep: &bbtree::unsync::BBTreeSet<String>,
 
-	Limit:usize,
+	Limit: usize,
 ) -> Result<usize, String> {
-
 	if Keep.is_empty() || !super::Path::Fn(Configuration).is_file() {
 		return Ok(0);
 	}

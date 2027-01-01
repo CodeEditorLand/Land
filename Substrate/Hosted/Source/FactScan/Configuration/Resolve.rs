@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Fallback_Directory, Version) -> Configuration::FactScanConfigurationRow`: the cache is
-//!   on unless `LAND_FACT_CACHE` names a false value (`0`, `false`, `off`,
-//!   `no`, `disabled`); the gate default comes from the typed
+//! - `Fn(Fallback_Directory, Version) ->
+//!   Configuration::FactScanConfigurationRow`: the cache is on unless
+//!   `LAND_FACT_CACHE` names a false value (`0`, `false`, `off`, `no`,
+//!   `disabled`); the gate default comes from the typed
 //!   `Hosted::Environment::Typed::ReadLandFactCache` owner so the environment
 //!   registry and the resolver share one default. `LAND_FACT_CACHE_DIR`
 //!   overrides the directory; `LAND_FACT_CACHE_MAX_BYTES` overrides the byte
@@ -24,8 +25,10 @@
 use std::path::{Path, PathBuf};
 
 /// Resolve the cache configuration from the environment.
-pub fn Fn(Fallback_Directory:&Path, Version:&str) -> super::FactScanConfigurationRow {
-
+pub fn Fn(
+	Fallback_Directory: &Path,
+	Version: &str,
+) -> super::FactScanConfigurationRow {
 	let Enabled = crate::Environment::Typed::ReadLandFactCache();
 
 	let Directory = crate::Environment::Read::OS(super::Directory_Env)
@@ -50,22 +53,20 @@ pub fn Fn(Fallback_Directory:&Path, Version:&str) -> super::FactScanConfiguratio
 
 		Max_Bytes,
 
-		Batch_Records:super::Default_Batch_Records,
+		Batch_Records: super::Default_Batch_Records,
 
-		Batch_Bytes:super::Default_Batch_Bytes,
+		Batch_Bytes: super::Default_Batch_Bytes,
 
-		Version:Version.to_string(),
+		Version: Version.to_string(),
 
 		Threads,
 	}
 }
 
 /// The default cache directory under the configured target.
-fn Default_Directory(Fallback:&Path) -> PathBuf {
-
+fn Default_Directory(Fallback: &Path) -> PathBuf {
 	if let Some(Target) = crate::Environment::Read::OS("CARGO_TARGET_DIR")
 		.filter(|Each| !Each.is_empty())
-
 	{
 		return PathBuf::from(Target).join("fact-cache");
 	}

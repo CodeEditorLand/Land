@@ -3,15 +3,14 @@
 /// Write every expanded-only registry in one pass: render each table's rows
 /// and write the file into `Dir` (or `OUT_DIR`). Returns how many were written.
 pub fn Fn(
-	Directives:&mut Build,
+	Directives: &mut Build,
 
-	Knowledge:&Path,
+	Knowledge: &Path,
 
-	Dir:Option<&Path>,
+	Dir: Option<&Path>,
 
-	Spec:&[(&'static str, Registry_Render)],
+	Spec: &[(&'static str, Registry_Render)],
 ) -> Result<usize, String> {
-
 	Directives.Watch_Existing(&Knowledge.to_string_lossy());
 
 	let mut Written = 0usize;

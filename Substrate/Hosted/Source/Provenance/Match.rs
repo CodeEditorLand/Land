@@ -15,8 +15,7 @@
 //! - Checks one line; callers search their own banner window.
 
 /// Whether `Line` is a banner for `Producer` and `Version`.
-pub fn Fn(Line:&str, Producer:&str, Version:Option<&str>) -> bool {
-
+pub fn Fn(Line: &str, Producer: &str, Version: Option<&str>) -> bool {
 	if let Some(Banner) = super::Parse::Fn(Line) {
 		if Banner.Producer == Producer {
 			return match (Banner.Version.as_deref(), Version) {

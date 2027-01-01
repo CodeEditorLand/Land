@@ -30,32 +30,29 @@
 /// The complete typed protocol fact read from the store.
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct Fact {
+	pub Channels: Vec<super::VSCodeProtocolChannel::Type>,
 
-	pub Channels:Vec<super::VSCodeProtocolChannel::Type>,
+	pub Shapes: Vec<super::VSCodeProtocolShape::Type>,
 
-	pub Shapes:Vec<super::VSCodeProtocolShape::Type>,
+	pub Methods: Vec<super::VSCodeProtocolMethod::Type>,
 
-	pub Methods:Vec<super::VSCodeProtocolMethod::Type>,
+	pub Aliases: Vec<super::VSCodeProtocolAlias::Type>,
 
-	pub Aliases:Vec<super::VSCodeProtocolAlias::Type>,
+	pub ProxyOrder: Vec<super::VSCodeProtocolProxyOrder::Type>,
 
-	pub ProxyOrder:Vec<super::VSCodeProtocolProxyOrder::Type>,
+	pub Proxies: Vec<super::VSCodeProtocolProxy::Type>,
 
-	pub Proxies:Vec<super::VSCodeProtocolProxy::Type>,
-
-	pub Inventory:super::VSCodeProtocolInventory::Type,
+	pub Inventory: super::VSCodeProtocolInventory::Type,
 }
 
 impl Fact {
-
 	/// The shape's method rows in the shape's declared method order.
 	pub fn Shape_Methods(
 		&self,
 
-		Shape:&str,
+		Shape: &str,
 	) -> Vec<&super::VSCodeProtocolMethod::Type> {
 		let Some(Row) = self.Shapes.iter().find(|Each| Each.Name == Shape)
-
 		else {
 			return Vec::new();
 		};
@@ -74,9 +71,9 @@ impl Fact {
 	pub fn Method(
 		&self,
 
-		Shape:&str,
+		Shape: &str,
 
-		Method:&str,
+		Method: &str,
 	) -> Option<&super::VSCodeProtocolMethod::Type> {
 		self.Methods
 			.iter()
@@ -87,7 +84,7 @@ impl Fact {
 	pub fn Channel(
 		&self,
 
-		Name:&str,
+		Name: &str,
 	) -> Option<&super::VSCodeProtocolChannel::Type> {
 		self.Channels.iter().find(|Each| Each.Name == Name)
 	}
@@ -98,11 +95,12 @@ impl Fact {
 	}
 
 	/// The ordered heritage interface names of one shape: each `Extends` name
-	/// in source order followed by its own heritage depth-first, cycles stopped.
-	pub fn Shape_Heritage_Chain(&self, Shape:&str) -> Vec<String> {
-		let mut Chain:Vec<String> = Vec::new();
+	/// in source order followed by its own heritage depth-first, cycles
+	/// stopped.
+	pub fn Shape_Heritage_Chain(&self, Shape: &str) -> Vec<String> {
+		let mut Chain: Vec<String> = Vec::new();
 
-		let mut Visited:BBTreeSet<String> = BBTreeSet::new();
+		let mut Visited: BBTreeSet<String> = BBTreeSet::new();
 
 		Visited.insert(Shape.to_string());
 
@@ -116,11 +114,11 @@ impl Fact {
 	pub fn Effective_Shape_Methods(
 		&self,
 
-		Shape:&str,
+		Shape: &str,
 	) -> Vec<&super::VSCodeProtocolMethod::Type> {
-		let mut Methods:Vec<&super::VSCodeProtocolMethod::Type> = Vec::new();
+		let mut Methods: Vec<&super::VSCodeProtocolMethod::Type> = Vec::new();
 
-		let mut Seen:BBTreeSet<String> = BBTreeSet::new();
+		let mut Seen: BBTreeSet<String> = BBTreeSet::new();
 
 		for Method in self.Shape_Methods(Shape) {
 			if Seen.insert(Method.Method.clone()) {
@@ -140,7 +138,7 @@ impl Fact {
 	}
 
 	/// The interface declaring one effective method of a shape, when known.
-	pub fn Declaring_Shape(&self, Shape:&str, Method:&str) -> Option<String> {
+	pub fn Declaring_Shape(&self, Shape: &str, Method: &str) -> Option<String> {
 		if self.Method(Shape, Method).is_some() {
 			return Some(Shape.to_string());
 		}
@@ -155,17 +153,17 @@ impl Fact {
 	}
 }
 
-/// Push one shape's `Extends` heritage names and their own heritage depth-first.
+/// Push one shape's `Extends` heritage names and their own heritage
+/// depth-first.
 fn Push_Heritage(
-	Facts:&Fact,
+	Facts: &Fact,
 
-	Shape:&str,
+	Shape: &str,
 
-	Visited:&mut BBTreeSet<String>,
+	Visited: &mut BBTreeSet<String>,
 
-	Chain:&mut Vec<String>,
+	Chain: &mut Vec<String>,
 ) {
-
 	let Some(Row) = Facts.Shapes.iter().find(|Each| Each.Name == Shape) else {
 		return;
 	};
@@ -187,8 +185,7 @@ fn Push_Heritage(
 ///
 /// Returns a message when the inventory row is absent or any family cannot be
 /// read or decoded.
-pub fn Read(Store:&std::path::Path) -> Result<Fact, String> {
-
+pub fn Read(Store: &std::path::Path) -> Result<Fact, String> {
 	let Inventory = super::VSCodeProtocolInventory::Read(Store)?;
 
 	let Some(Inventory) = Inventory.into_iter().next() else {
@@ -198,17 +195,17 @@ pub fn Read(Store:&std::path::Path) -> Result<Fact, String> {
 	};
 
 	Ok(Fact {
-		Channels:super::VSCodeProtocolChannel::Read(Store)?,
+		Channels: super::VSCodeProtocolChannel::Read(Store)?,
 
-		Shapes:super::VSCodeProtocolShape::Read(Store)?,
+		Shapes: super::VSCodeProtocolShape::Read(Store)?,
 
-		Methods:super::VSCodeProtocolMethod::Read(Store)?,
+		Methods: super::VSCodeProtocolMethod::Read(Store)?,
 
-		Aliases:super::VSCodeProtocolAlias::Read(Store)?,
+		Aliases: super::VSCodeProtocolAlias::Read(Store)?,
 
-		ProxyOrder:super::VSCodeProtocolProxyOrder::Read(Store)?,
+		ProxyOrder: super::VSCodeProtocolProxyOrder::Read(Store)?,
 
-		Proxies:super::VSCodeProtocolProxy::Read(Store)?,
+		Proxies: super::VSCodeProtocolProxy::Read(Store)?,
 
 		Inventory,
 	})
@@ -219,8 +216,7 @@ pub fn Read(Store:&std::path::Path) -> Result<Fact, String> {
 /// # Errors
 ///
 /// Returns a message when the fact is absent or cannot be serialized.
-pub fn Canonical_Text(Store:&std::path::Path) -> Result<String, String> {
-
+pub fn Canonical_Text(Store: &std::path::Path) -> Result<String, String> {
 	let Fact = Read(Store)?;
 
 	serde_json::to_string(&Fact)

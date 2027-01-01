@@ -15,15 +15,14 @@
 /// The rows one capture read, tracked.
 #[salsa::input]
 pub struct QueryTable {
-
 	/// Every rail row, as `Rail::Read` returned it.
-	pub Rails:Vec<Rail::Type>,
+	pub Rails: Vec<Rail::Type>,
 
 	/// Every subscription row, as `Subscription::Read` returned it.
-	pub Subscriptions:Vec<Subscription::Type>,
+	pub Subscriptions: Vec<Subscription::Type>,
 
 	/// Every published artefact, as `Ask::Fn` returned it.
-	pub Artefacts:Vec<Published>,
+	pub Artefacts: Vec<Published>,
 }
 
 use crate::{

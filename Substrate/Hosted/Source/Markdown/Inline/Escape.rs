@@ -13,8 +13,7 @@
 //! - Does not escape HTML.
 
 /// Escapes Markdown inline punctuation for a prose cell.
-pub fn Fn(Text:&str) -> String {
-
+pub fn Fn(Text: &str) -> String {
 	Text.chars()
 		.flat_map(|Each| {
 			match Each {

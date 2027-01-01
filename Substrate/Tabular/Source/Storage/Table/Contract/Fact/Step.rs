@@ -2,7 +2,7 @@
 
 /// One procedure step: procedure, profile, input, digest, command, gate,
 /// outcome.
-pub const Const:TableDefinition<'static, &'static str, &'static [u8]> =
+pub const Const: TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Step");
 
 use redb::TableDefinition;

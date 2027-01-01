@@ -64,16 +64,15 @@ pub mod Derive_From_Rails;
 /// The measured comparison of a built binary against an expected manifest.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Report {
+	pub Composition: String,
 
-	pub Composition:String,
+	pub Binary_Bytes: u64,
 
-	pub Binary_Bytes:u64,
+	pub Forbidden_Hits: Vec<String>,
 
-	pub Forbidden_Hits:Vec<String>,
+	pub Missing_Included: Vec<String>,
 
-	pub Missing_Included:Vec<String>,
-
-	pub Missing_Tokens:Vec<String>,
+	pub Missing_Tokens: Vec<String>,
 }
 
 use std::path::Path;

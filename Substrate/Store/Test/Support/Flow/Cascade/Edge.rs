@@ -4,18 +4,17 @@
 //!
 //! - `Fn` provides the `Edge` fixture.
 
-pub fn Fn(ID:&str, From:&str, To:&str, Kind:&str) -> Connection::Type {
-
+pub fn Fn(ID: &str, From: &str, To: &str, Kind: &str) -> Connection::Type {
 	Connection::Type {
-		From:From.to_string(),
+		From: From.to_string(),
 
-		ID:ID.to_string(),
+		ID: ID.to_string(),
 
-		Kind:Kind.to_string(),
+		Kind: Kind.to_string(),
 
-		Order:1,
+		Order: 1,
 
-		To:To.to_string(),
+		To: To.to_string(),
 	}
 }
 

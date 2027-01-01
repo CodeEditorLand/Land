@@ -7,9 +7,9 @@
 //!   `Empty` starts with no entries; `With_Absent` is an explicit alias of
 //!   `New`.
 //! - `Render_Strings`/`Render_Column_u16`/`Render_Column_u8`/`Render_Text_Fn`
-//!   emit `quote!` tokens for the `STRINGS` pool, packed columns and the
-//!   `const fn Text` decoder; callers compose the tokens into one Rust file
-//!   rendered through `Hosted::Code::Try_Pretty`/`Render`.
+//!   emit `quote!` tokens for the `STRINGS` pool, packed columns and the `const
+//!   fn Text` decoder; callers compose the tokens into one Rust file rendered
+//!   through `Hosted::Code::Try_Pretty`/`Render`.
 //! - `Render_Const_Pool` and `Render_Const_Column` are the compatibility text
 //!   forms used by the Maintain Container projection emitter; they render the
 //!   same token declarations through `Pretty::Fn` (no manual string splicing).
@@ -25,30 +25,30 @@
 /// One shared string pool with a `u16` index per distinct string.
 #[derive(Debug, Default)]
 pub struct Pool {
-
 	/// Interned strings; index 0 is the empty string when `New` seeded it.
-	pub Strings:Vec<String>,
+	pub Strings: Vec<String>,
 
 	/// Index by string value.
-	pub Seen:BBTreeMap<String, u16>,
+	pub Seen: BBTreeMap<String, u16>,
 }
 
 impl Pool {
-
 	/// An empty pool seeded with the absent-value index 0 (the empty string).
 	pub fn New() -> Self {
-		let mut Seen:BBTreeMap<String, u16> = BBTreeMap::new();
+		let mut Seen: BBTreeMap<String, u16> = BBTreeMap::new();
 
 		Seen.insert(String::new(), 0);
 
-		Self { Strings:vec![String::new()], Seen }
+		Self { Strings: vec![String::new()], Seen }
 	}
 
 	/// An explicit absent-value pool alias for `New`.
 	pub fn With_Absent() -> Self { Self::New() }
 
 	/// A pool with no entries; the first interned string receives index 0.
-	pub fn Empty() -> Self { Self { Strings:Vec::new(), Seen:BBTreeMap::new() } }
+	pub fn Empty() -> Self {
+		Self { Strings: Vec::new(), Seen: BBTreeMap::new() }
+	}
 
 	/// The interned strings in index order.
 	pub fn Strings(&self) -> &[String] { &self.Strings }
@@ -57,7 +57,7 @@ impl Pool {
 	pub fn Len(&self) -> usize { self.Strings.len() }
 
 	/// Intern one string and return its `u16` index.
-	pub fn Intern(&mut self, Text:&str) -> u16 {
+	pub fn Intern(&mut self, Text: &str) -> u16 {
 		if let Some(Index) = self.Seen.get(Text) {
 			return *Index;
 		}
@@ -73,19 +73,19 @@ impl Pool {
 	}
 
 	/// Pack one column of strings into interned indices.
-	pub fn Column(&mut self, Values:impl IntoIterator<Item = String>) -> Vec<u16> {
+	pub fn Column(
+		&mut self,
+		Values: impl IntoIterator<Item = String>,
+	) -> Vec<u16> {
 		Values.into_iter().map(|Each| self.Intern(&Each)).collect()
 	}
 
 	/// Emit the `const <Name>: &[&'static str]` pool declaration as tokens.
-	pub fn Render_Strings(&self, Name:&str) -> TokenStream {
+	pub fn Render_Strings(&self, Name: &str) -> TokenStream {
 		let Ident = Column_Ident(Name);
 
-		let Values:Vec<Literal> = self
-			.Strings
-			.iter()
-			.map(|Each| Literal::string(Each))
-			.collect();
+		let Values: Vec<Literal> =
+			self.Strings.iter().map(|Each| Literal::string(Each)).collect();
 
 		quote! {
 			const #Ident:&[&'static str] = &[ #(#Values),* ];
@@ -93,13 +93,11 @@ impl Pool {
 	}
 
 	/// Emit one packed `u16` column declaration as tokens.
-	pub fn Render_Column_u16(Name:&str, Values:&[u16]) -> TokenStream {
+	pub fn Render_Column_u16(Name: &str, Values: &[u16]) -> TokenStream {
 		let Ident = Column_Ident(Name);
 
-		let Values:Vec<Literal> = Values
-			.iter()
-			.map(|Each| Literal::u16_unsuffixed(*Each))
-			.collect();
+		let Values: Vec<Literal> =
+			Values.iter().map(|Each| Literal::u16_unsuffixed(*Each)).collect();
 
 		quote! {
 			const #Ident:&[u16] = &[ #(#Values),* ];
@@ -107,13 +105,11 @@ impl Pool {
 	}
 
 	/// Emit one packed `u8` column declaration as tokens.
-	pub fn Render_Column_u8(Name:&str, Values:&[u8]) -> TokenStream {
+	pub fn Render_Column_u8(Name: &str, Values: &[u8]) -> TokenStream {
 		let Ident = Column_Ident(Name);
 
-		let Values:Vec<Literal> = Values
-			.iter()
-			.map(|Each| Literal::u8_unsuffixed(*Each))
-			.collect();
+		let Values: Vec<Literal> =
+			Values.iter().map(|Each| Literal::u8_unsuffixed(*Each)).collect();
 
 		quote! {
 			const #Ident:&[u8] = &[ #(#Values),* ];
@@ -121,7 +117,7 @@ impl Pool {
 	}
 
 	/// Emit the `const fn <Name>` decoder for one packed string column.
-	pub fn Render_Text_Fn(Name:&str) -> TokenStream {
+	pub fn Render_Text_Fn(Name: &str) -> TokenStream {
 		let Ident = Column_Ident(Name);
 
 		quote! {
@@ -138,19 +134,19 @@ impl Pool {
 	}
 
 	/// Compatibility text form of one uppercase `u16` column declaration.
-	pub fn Render_Const_Column(Name:&str, Indices:&[u16]) -> String {
-		super::Pretty::Fn(Self::Render_Column_u16(&Name.to_uppercase(), Indices), "")
+	pub fn Render_Const_Column(Name: &str, Indices: &[u16]) -> String {
+		super::Pretty::Fn(
+			Self::Render_Column_u16(&Name.to_uppercase(), Indices),
+			"",
+		)
 	}
 }
 
 /// Parse one generated column identifier for token interpolation.
-fn Column_Ident(Name:&str) -> proc_macro2::Ident {
-
+fn Column_Ident(Name: &str) -> proc_macro2::Ident {
 	proc_macro2::Ident::new(Name, proc_macro2::Span::call_site())
 }
 
 use bbtree::unsync::BBTreeMap;
-
 use proc_macro2::{Literal, TokenStream};
-
 use quote::quote;

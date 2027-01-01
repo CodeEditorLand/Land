@@ -6,14 +6,13 @@
 /// available, so a local lexeme (`A!`, `V!`) can use both its own shapes
 /// and the shared Factory shapes in one call or pipe.
 pub fn Fn(
-	Base:&super::PipelineTable,
+	Base: &super::PipelineTable,
 
-	Local:&super::PipelineTable,
+	Local: &super::PipelineTable,
 ) -> super::PipelineTable {
-
 	let mut Atom = Local.Body.Atom.clone();
 
-	let mut Atom_Names:Vec<String> =
+	let mut Atom_Names: Vec<String> =
 		Atom.iter().map(|Each| Each.Name.clone()).collect();
 
 	for Each in &Base.Body.Atom {
@@ -26,7 +25,7 @@ pub fn Fn(
 
 	let mut Shape = Local.Body.Shape.clone();
 
-	let mut Shape_Names:Vec<String> =
+	let mut Shape_Names: Vec<String> =
 		Shape.iter().map(|Each| Each.Name.clone()).collect();
 
 	for Each in &Base.Body.Shape {

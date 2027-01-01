@@ -8,29 +8,19 @@
 //! - Deterministic: the same record yields identical text.
 
 /// Render the HTML meta projection.
-pub fn Fn(Info:&Struct) -> String {
-
+pub fn Fn(Info: &Struct) -> String {
 	let Features = Info.Features.join(",");
 
 	format!(
 		"<meta name=\"land-build-info\" content=\"product={};version={};channel={};commit={};buildDate={};buildKind={};platform={};features={}\" />\n<meta name=\"land-product-version\" content=\"{}\" />\n",
-
 		Escape(&Info.Product),
-
 		Escape(&Info.Version),
-
 		Escape(&Info.Channel),
-
 		Escape(&Info.Commit),
-
 		Escape(&Info.Build_Date),
-
 		Escape(&Info.Build_Kind),
-
 		Escape(&Info.Platform),
-
 		Escape(&Features),
-
 		Escape(&Info.Version),
 	)
 }

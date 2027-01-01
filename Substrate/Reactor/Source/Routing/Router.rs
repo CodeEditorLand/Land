@@ -43,28 +43,25 @@ use super::{
 	ResultKind,
 	Route,
 };
-
 use crate::Capability::CapabilitySet;
 
 /// A plan with failure-aware route selection and bounded observation history.
 pub struct Router {
-
 	/// Immutable endpoint catalog.
-	plan:Plan,
+	plan: Plan,
 
 	/// Failure threshold per implementation.
-	threshold:u32,
+	threshold: u32,
 
 	/// Circuit state keyed by implementation id.
-	health:BBTreeMap<&'static str, Health>,
+	health: BBTreeMap<&'static str, Health>,
 
 	/// Bounded runtime observation ledger.
-	ledger:Ledger,
+	ledger: Ledger,
 }
 
 impl std::fmt::Debug for Router {
-
-	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		formatter
 			.debug_struct("Router")
 			.field("threshold", &self.threshold)
@@ -73,17 +70,16 @@ impl std::fmt::Debug for Router {
 }
 
 impl Router {
-
 	/// Build a router with the given failure threshold and ledger capacity.
-	pub fn new(plan:Plan, threshold:u32, ledger_capacity:usize) -> Self {
+	pub fn new(plan: Plan, threshold: u32, ledger_capacity: usize) -> Self {
 		Self {
 			plan,
 
 			threshold,
 
-			health:BBTreeMap::new(),
+			health: BBTreeMap::new(),
 
-			ledger:Ledger::new(ledger_capacity),
+			ledger: Ledger::new(ledger_capacity),
 		}
 	}
 
@@ -93,15 +89,16 @@ impl Router {
 	/// The observation ledger.
 	pub fn ledger(&self) -> &Ledger { &self.ledger }
 
-	/// Resolve an endpoint while skipping implementations whose circuit is open.
+	/// Resolve an endpoint while skipping implementations whose circuit is
+	/// open.
 	pub fn resolve(
 		&self,
 
-		name:&str,
+		name: &str,
 
-		available:&CapabilitySet,
+		available: &CapabilitySet,
 
-		policy:&Policy,
+		policy: &Policy,
 	) -> Decision {
 		let Some(endpoint) = self.plan.find(name) else {
 			return Decision::Gap("UnlistedEndpoint");
@@ -118,7 +115,6 @@ impl Router {
 				.health
 				.read(candidate.implementation, |_, state| state.is_open())
 				.unwrap_or(false)
-
 			{
 				saw_open = true;
 
@@ -127,11 +123,8 @@ impl Router {
 
 			return Decision::Chosen(
 				candidate.route,
-
 				candidate.implementation,
-
 				candidate.fidelity,
-
 				"SelectedHighestPriorityHealthyRoute",
 			);
 		}
@@ -144,13 +137,11 @@ impl Router {
 	}
 
 	/// Record one outcome, updating circuit health and the bounded ledger.
-	pub fn record(&self, observation:&Observation) {
+	pub fn record(&self, observation: &Observation) {
 		self.ledger.record(observation);
 
 		if observation.implementation.is_empty()
-
 			|| matches!(observation.result, ResultKind::Gap)
-
 		{
 			return;
 		}
@@ -163,20 +154,18 @@ impl Router {
 		// recorded the observation.
 		let _ = self.health.update_or_insert(
 			observation.implementation,
-
 			Fresh,
-
 			|_, state, _| apply_result(state, observation.result),
 		);
 	}
 
 	/// Current health of one implementation, if it has been observed.
-	pub fn health(&self, implementation:&str) -> Option<Health> {
+	pub fn health(&self, implementation: &str) -> Option<Health> {
 		self.health.get_copied(implementation)
 	}
 
 	/// Close an open circuit and clear its consecutive failures for a probe.
-	pub fn reset_health(&self, implementation:&str) {
+	pub fn reset_health(&self, implementation: &str) {
 		let _ = self.health.update(implementation, |_, state| state.reset());
 	}
 
@@ -185,8 +174,7 @@ impl Router {
 }
 
 /// Apply one observation's outcome to a circuit health state.
-fn apply_result(state:&mut Health, result:ResultKind) {
-
+fn apply_result(state: &mut Health, result: ResultKind) {
 	match result {
 		ResultKind::Delivered | ResultKind::Degraded => state.record_success(),
 
@@ -199,13 +187,12 @@ fn apply_result(state:&mut Health, result:ResultKind) {
 /// Produce the same structured gap reason as `Plan::resolve` when health is
 /// not the limiting factor.
 fn decision_reason_without_health(
-	endpoint:&Endpoint,
+	endpoint: &Endpoint,
 
-	available:&CapabilitySet,
+	available: &CapabilitySet,
 
-	policy:&Policy,
+	policy: &Policy,
 ) -> Decision {
-
 	let required = if endpoint.required.rank() >= policy.minimum.rank() {
 		endpoint.required
 	} else {
@@ -220,15 +207,12 @@ fn decision_reason_without_health(
 		if candidate.route == Route::Unavailable
 			|| candidate.fidelity == Fidelity::Incompatible
 			|| !candidate.fidelity.satisfies(required)
-
 		{
 			continue;
 		}
 
 		if candidate.route.is_discard()
-
 			&& !(endpoint.contract.kind.may_discard() && policy.allow_discard)
-
 		{
 			saw_discard_blocked = true;
 

@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut A = Assembly::New("Core");
 
 	A.Material("Zeta")
@@ -18,13 +17,11 @@ fn Fn() {
 
 	assert_eq!(
 		Normalised.Materials,
-
 		vec!["Alpha".to_string(), "Zeta".to_string()]
 	);
 
 	assert_eq!(
 		Normalised.Assemblies,
-
 		vec!["First".to_string(), "Second".to_string()]
 	);
 
@@ -43,7 +40,10 @@ use Composite::{
 		Delta::Delta::DeltaDelta as Delta,
 		Seal,
 	},
-	Material::{Assembly::MaterialAssembly as Assembly, Material::Struct as Material},
+	Material::{
+		Assembly::MaterialAssembly as Assembly,
+		Material::Struct as Material,
+	},
 	Structure::Level::Level::LevelLevelEnum as Level,
 	Vocabulary::{
 		Catalogue::{self, Division::CatalogueDivision as Division},

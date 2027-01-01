@@ -18,7 +18,6 @@
 /// A typed remap failure.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum RemapError<K1, K2> {
-
 	/// Two sources reached one destination.
 	Collision(Collision<K1, K2>),
 
@@ -31,10 +30,10 @@ pub enum RemapError<K1, K2> {
 	/// A destination key lies outside its bounded domain.
 	DestinationOutOfBounds {
 		/// The rejected destination key.
-		Destination:K2,
+		Destination: K2,
 
 		/// The destination domain length.
-		Length:usize,
+		Length: usize,
 	},
 
 	/// A source value is not finite for rekeying.
@@ -47,20 +46,15 @@ pub enum RemapError<K1, K2> {
 	PolicyNotSupported(&'static str),
 }
 
-impl<K1:fmt::Debug, K2:fmt::Debug> fmt::Display for RemapError<K1, K2> {
-
-	fn fmt(&self, Formatter:&mut fmt::Formatter<'_>) -> fmt::Result {
+impl<K1: fmt::Debug, K2: fmt::Debug> fmt::Display for RemapError<K1, K2> {
+	fn fmt(&self, Formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
 		match self {
 			Self::Collision(Collision) => {
 				write!(
 					Formatter,
-
 					"destination {:?} collides: {:?} and {:?}",
-
 					Collision.Destination,
-
 					Collision.FirstSource,
-
 					Collision.SecondSource
 				)
 			},
@@ -68,9 +62,7 @@ impl<K1:fmt::Debug, K2:fmt::Debug> fmt::Display for RemapError<K1, K2> {
 			Self::Refused(Refusal) => {
 				write!(
 					Formatter,
-
 					"remap refused: {:?} (repair {:?})",
-
 					Refusal.Reason, Refusal.Repair
 				)
 			},
@@ -82,9 +74,7 @@ impl<K1:fmt::Debug, K2:fmt::Debug> fmt::Display for RemapError<K1, K2> {
 			Self::DestinationOutOfBounds { Destination, Length } => {
 				write!(
 					Formatter,
-
 					"destination {:?} out of bounds (length {Length})",
-
 					Destination
 				)
 			},
@@ -104,7 +94,7 @@ impl<K1:fmt::Debug, K2:fmt::Debug> fmt::Display for RemapError<K1, K2> {
 	}
 }
 
-impl<K1:fmt::Debug, K2:fmt::Debug> std::error::Error for RemapError<K1, K2> {}
+impl<K1: fmt::Debug, K2: fmt::Debug> std::error::Error for RemapError<K1, K2> {}
 
 use std::fmt;
 

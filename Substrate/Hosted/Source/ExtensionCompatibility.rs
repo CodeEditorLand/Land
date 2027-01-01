@@ -56,7 +56,6 @@
 /// One typed refusal reason.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Refusal {
-
 	/// `engines.vscode` is not a range the VS Code grammar accepts.
 	EngineRangeUnparseable { Range: String },
 
@@ -104,13 +103,11 @@ pub enum Refusal {
 }
 
 impl std::fmt::Display for Refusal {
-
 	fn fmt(&self, Formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		match self {
 			Self::EngineRangeUnparseable { Range } => {
 				write!(
 					Formatter,
-
 					"engines.vscode range `{Range}` cannot be parsed"
 				)
 			},
@@ -118,7 +115,6 @@ impl std::fmt::Display for Refusal {
 			Self::ProductVersionUnparseable { Version } => {
 				write!(
 					Formatter,
-
 					"product version `{Version}` cannot be parsed"
 				)
 			},
@@ -126,7 +122,6 @@ impl std::fmt::Display for Refusal {
 			Self::EngineRangeNotSpecific { Range } => {
 				write!(
 					Formatter,
-
 					"engines.vscode range `{Range}` is not specific enough"
 				)
 			},
@@ -134,7 +129,6 @@ impl std::fmt::Display for Refusal {
 			Self::EngineMismatch { Range, Product } => {
 				write!(
 					Formatter,
-
 					"extension requires `{Range}` but the product is `{Product}`"
 				)
 			},
@@ -142,7 +136,6 @@ impl std::fmt::Display for Refusal {
 			Self::ManifestFieldMissing { Field } => {
 				write!(
 					Formatter,
-
 					"manifest field `{Field}` is missing or empty"
 				)
 			},
@@ -162,7 +155,6 @@ impl std::fmt::Display for Refusal {
 			Self::PlatformMismatch { Extension, Host } => {
 				write!(
 					Formatter,
-
 					"extension platform `{Extension}` does not match host `{Host}`"
 				)
 			},
@@ -182,7 +174,6 @@ impl std::fmt::Display for Refusal {
 			Self::DependencyMissing { Extension } => {
 				write!(
 					Formatter,
-
 					"extension dependency `{Extension}` is missing"
 				)
 			},
@@ -190,7 +181,6 @@ impl std::fmt::Display for Refusal {
 			Self::DependencyInvalid { Extension } => {
 				write!(
 					Formatter,
-
 					"extension dependency `{Extension}` is invalid"
 				)
 			},
@@ -198,7 +188,6 @@ impl std::fmt::Display for Refusal {
 			Self::PinMismatch { Field, Expected, Actual } => {
 				write!(
 					Formatter,
-
 					"built-in pin {Field} `{Expected}` does not match `{Actual}`"
 				)
 			},
@@ -209,7 +198,6 @@ impl std::fmt::Display for Refusal {
 /// The typed compatibility answer.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Compatibility {
-
 	/// Every evaluated rule accepted the extension.
 	Compatible,
 
@@ -218,7 +206,6 @@ pub enum Compatibility {
 }
 
 impl Compatibility {
-
 	/// Whether the compatibility answer is an unconditional accept.
 	pub fn Is_Compatible(&self) -> bool { matches!(self, Self::Compatible) }
 
@@ -255,7 +242,6 @@ impl Compatibility {
 /// One manifest's VSIX identity fields.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ManifestFacts {
-
 	/// Publisher name from the manifest.
 	pub Publisher: String,
 
@@ -269,7 +255,6 @@ pub struct ManifestFacts {
 /// The typed request for one extension compatibility decision.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Request {
-
 	/// Product version to compare against `engines.vscode`.
 	pub Product_Version: String,
 
@@ -302,7 +287,6 @@ pub struct Request {
 }
 
 impl Default for Request {
-
 	fn default() -> Self {
 		Self {
 			Product_Version: String::new(),
@@ -331,13 +315,11 @@ impl Default for Request {
 /// Whether two extension identifiers name the same extension
 /// (case-insensitive, matching VS Code's `areSameExtensions`).
 pub fn Same_Extension_ID(Left: &str, Right: &str) -> bool {
-
 	Left.trim().eq_ignore_ascii_case(Right.trim())
 }
 
 /// Parse the numeric `major.minor.patch` core of one version string.
 pub fn Parse_Version_Core(Version: &str) -> Option<(u64, u64, u64)> {
-
 	let Core = Version.trim().split(['-', '+']).next()?;
 
 	let mut Parts = Core.split('.');
@@ -352,7 +334,6 @@ pub fn Parse_Version_Core(Version: &str) -> Option<(u64, u64, u64)> {
 /// Compare two registry version strings in semver order (prerelease below the
 /// matching release, numeric segments numerically, non-numeric lexically).
 pub fn Compare_Version(Left: &str, Right: &str) -> Ordering {
-
 	let (Left_Core, Left_Pre) = match Left.split_once('-') {
 		Some((Core, Pre)) => (Core, Some(Pre)),
 
@@ -384,7 +365,6 @@ pub fn Compare_Version(Left: &str, Right: &str) -> Ordering {
 
 /// Compare the dot-separated numeric core of two versions.
 fn Compare_Core(Left: &str, Right: &str) -> Ordering {
-
 	let mut LeftParts = Left.split('.');
 
 	let mut RightParts = Right.split('.');
@@ -399,7 +379,6 @@ fn Compare_Core(Left: &str, Right: &str) -> Ordering {
 
 			(Some(Left), Some(Right)) => {
 				let Compared = match (Left.parse::<u64>(), Right.parse::<u64>())
-
 				{
 					(Ok(Left), Ok(Right)) => Left.cmp(&Right),
 
@@ -416,7 +395,6 @@ fn Compare_Core(Left: &str, Right: &str) -> Ordering {
 
 /// Compare prerelease suffixes (numeric identifiers below non-numeric ones).
 fn Compare_Pre(Left: &str, Right: &str) -> Ordering {
-
 	let mut LeftParts = Left.split('.');
 
 	let mut RightParts = Right.split('.');
@@ -431,7 +409,6 @@ fn Compare_Pre(Left: &str, Right: &str) -> Ordering {
 
 			(Some(Left), Some(Right)) => {
 				let Compared = match (Left.parse::<u64>(), Right.parse::<u64>())
-
 				{
 					(Ok(Left), Ok(Right)) => Left.cmp(&Right),
 
@@ -453,7 +430,6 @@ fn Compare_Pre(Left: &str, Right: &str) -> Ordering {
 /// Whether a version string carries a semver pre-release suffix
 /// (`1.2.3-beta.1`); build metadata (`+build`) does not count.
 pub fn Is_PreRelease(Version: &str) -> bool {
-
 	let Core = Version.split('+').next().unwrap_or(Version);
 
 	Core.split_once('-').is_some()
@@ -462,7 +438,6 @@ pub fn Is_PreRelease(Version: &str) -> bool {
 /// Whether `Version` is a syntactically valid three-component semantic
 /// version, optionally with prerelease/build metadata.
 pub fn Is_Valid_Semantic_Version(Version: &str) -> bool {
-
 	let Text = Version.trim();
 
 	if Text.is_empty() || Text != Version {
@@ -472,11 +447,9 @@ pub fn Is_Valid_Semantic_Version(Version: &str) -> bool {
 	let Without_Build = match Text.split_once('+') {
 		Some((Before, Build)) => {
 			if Build.is_empty()
-
 				|| !Build
 					.split('.')
 					.all(|Part| !Part.is_empty() && Is_Semver_Identifier(Part))
-
 			{
 				return false;
 			}
@@ -511,11 +484,9 @@ pub fn Is_Valid_Semantic_Version(Version: &str) -> bool {
 
 	if let Some(Pre) = Pre {
 		if Pre.is_empty()
-
 			|| !Pre
 				.split('.')
 				.all(|Part| !Part.is_empty() && Is_Semver_Identifier(Part))
-
 		{
 			return false;
 		}
@@ -525,7 +496,6 @@ pub fn Is_Valid_Semantic_Version(Version: &str) -> bool {
 }
 
 fn Is_Semver_Identifier(Part: &str) -> bool {
-
 	Part.bytes().all(|Byte| Byte.is_ascii_alphanumeric() || Byte == b'-')
 }
 
@@ -535,7 +505,6 @@ fn Is_Semver_Identifier(Part: &str) -> bool {
 /// A parsed three-component version used by the npm range matcher.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 struct Range_Version {
-
 	Major: u64,
 
 	Minor: u64,
@@ -546,7 +515,6 @@ struct Range_Version {
 /// One primitive comparison an npm range expands into.
 #[derive(Clone, Copy, Debug)]
 enum Prim {
-
 	Ge(Range_Version),
 
 	Gt(Range_Version),
@@ -561,7 +529,6 @@ enum Prim {
 /// Whether `Version_Text` satisfies the npm-style `Range`, or `None` when
 /// either cannot be interpreted.
 pub fn Satisfies(Range: &str, Version_Text: &str) -> Option<bool> {
-
 	let Host = Parse_Range_Host(Version_Text)?;
 
 	let Range = Range.trim();
@@ -591,7 +558,6 @@ pub fn Satisfies(Range: &str, Version_Text: &str) -> Option<bool> {
 
 /// A trimmed range; an empty range is unconstrained.
 pub fn Normalize_Range(Range: &str) -> String {
-
 	let Trimmed = Range.trim();
 
 	match Trimmed.is_empty() {
@@ -604,7 +570,6 @@ pub fn Normalize_Range(Range: &str) -> String {
 /// Whether `Range` accepts the installed `Version`; an unparseable range or
 /// an unversioned package is accepted conservatively.
 pub fn Accepts(Range: &str, Version: Option<&str>) -> bool {
-
 	match Version {
 		Some(Version) => Satisfies(Range, Version).unwrap_or(true),
 
@@ -616,7 +581,6 @@ pub fn Accepts(Range: &str, Version: Option<&str>) -> bool {
 /// a leading `=` or `v`), so a prerelease pin such as `0.0.2-205` prefers
 /// `0.0.2-205` over another suffix with the same numeric core.
 pub fn Exact_Pin(Range: &str, Version: &str) -> bool {
-
 	let Range = Range.trim();
 
 	let Range = Range.strip_prefix('=').unwrap_or(Range).trim();
@@ -628,7 +592,6 @@ pub fn Exact_Pin(Range: &str, Version: &str) -> bool {
 
 /// Order two installed version strings for placement candidate selection.
 pub fn Version_Order(A: &str, B: &str) -> Ordering {
-
 	let Key = |Text: &str| -> Option<(u64, u64, u64, Option<String>)> {
 		let Text = Text.trim().trim_start_matches(['v', '=']);
 
@@ -696,7 +659,6 @@ pub fn Version_Order(A: &str, B: &str) -> Ordering {
 					(Some(APart), Some(BPart)) => {
 						let Order = match (
 							APart.parse::<u64>(),
-
 							BPart.parse::<u64>(),
 						) {
 							(Ok(APart), Ok(BPart)) => APart.cmp(&BPart),
@@ -715,7 +677,6 @@ pub fn Version_Order(A: &str, B: &str) -> Ordering {
 }
 
 fn Parse_Range_Host(Text: &str) -> Option<Range_Version> {
-
 	let Parts = Range_Components(Text)?;
 
 	Some(Range_Version {
@@ -728,7 +689,6 @@ fn Parse_Range_Host(Text: &str) -> Option<Range_Version> {
 }
 
 fn Range_Components(Text: &str) -> Option<Vec<Option<u64>>> {
-
 	let Text = Text.trim().trim_start_matches(['v', '=']);
 
 	let Text = Text.split(['-', '+']).next()?;
@@ -765,7 +725,6 @@ fn Range_Components(Text: &str) -> Option<Vec<Option<u64>>> {
 }
 
 fn Range_Check(Prim: Prim, Host: Range_Version) -> bool {
-
 	match Prim {
 		Prim::Ge(Each) => Host >= Each,
 
@@ -780,7 +739,6 @@ fn Range_Check(Prim: Prim, Host: Range_Version) -> bool {
 }
 
 fn Range_Split_Op(Token: &str) -> (&str, &str) {
-
 	for Op in [">=", "<=", "==", ">", "<", "=", "^", "~"] {
 		if let Some(Rest) = Token.strip_prefix(Op) {
 			return (Op, Rest);
@@ -797,7 +755,6 @@ fn Range_Expand(
 
 	Out: &mut Vec<Prim>,
 ) -> Option<()> {
-
 	let Some(Major) = Parts.first().copied().flatten() else {
 		return match Op {
 			"" | "=" | "==" | ">=" | "<=" | "^" | "~" => Some(()),
@@ -941,7 +898,6 @@ fn Range_Expand(
 }
 
 fn Range_Alternative(Text: &str) -> Option<Vec<Prim>> {
-
 	let Tokens: Vec<&str> = Text.split_whitespace().collect();
 
 	let mut Prims: Vec<Prim> = Vec::new();
@@ -1030,7 +986,6 @@ fn Range_Alternative(Text: &str) -> Option<Vec<Prim>> {
 /// `*`, `^x.y.z`, `>=x.y.z`, `x.y.z` with `x` wildcards).
 #[derive(Clone, Debug, PartialEq, Eq)]
 struct Engine_Range {
-
 	Caret: bool,
 
 	Minimum: bool,
@@ -1051,7 +1006,6 @@ struct Engine_Range {
 }
 
 fn Parse_Engine_Range(Text: &str) -> Option<Engine_Range> {
-
 	let Trimmed = Text.trim();
 
 	if Trimmed == "*" {
@@ -1130,7 +1084,6 @@ fn Parse_Engine_Range(Text: &str) -> Option<Engine_Range> {
 }
 
 fn Parse_Engine_NotBefore(Suffix: &str) -> Option<(u16, u8, u8, u8, u8)> {
-
 	let Digits = Suffix.trim();
 
 	if !Digits.chars().all(|Character| Character.is_ascii_digit()) {
@@ -1152,13 +1105,9 @@ fn Parse_Engine_NotBefore(Suffix: &str) -> Option<(u16, u8, u8, u8, u8)> {
 
 	Some((
 		Year,
-
 		Month,
-
 		Day,
-
 		Hour,
-
 		Digits
 			.get(10..12)
 			.and_then(|Text| Text.parse::<u8>().ok())
@@ -1167,7 +1116,6 @@ fn Parse_Engine_NotBefore(Suffix: &str) -> Option<(u16, u8, u8, u8, u8)> {
 }
 
 fn Parse_Product_Date(Text: &str) -> Option<(u16, u8, u8, u8, u8)> {
-
 	let Digits: String =
 		Text.chars().filter(|Character| Character.is_ascii_digit()).collect();
 
@@ -1186,13 +1134,9 @@ fn Parse_Product_Date(Text: &str) -> Option<(u16, u8, u8, u8, u8)> {
 
 	Some((
 		Year,
-
 		Month,
-
 		Day,
-
 		Hour,
-
 		Digits
 			.get(10..12)
 			.and_then(|Part| Part.parse::<u8>().ok())
@@ -1207,7 +1151,6 @@ fn Engine_Range_Matches(
 
 	ProductParts: Option<(u16, u8, u8, u8, u8)>,
 ) -> bool {
-
 	let (Current_Major, Current_Minor, Current_Patch) = Current;
 
 	let mut MajorBase = Parsed.Major;
@@ -1254,7 +1197,6 @@ fn Engine_Range_Matches(
 		}
 
 		if let (Some(Parts), Some(NotBefore)) = (ProductParts, Parsed.NotBefore)
-
 		{
 			if Parts < NotBefore {
 				return false;
@@ -1268,7 +1210,6 @@ fn Engine_Range_Matches(
 	if Current_Major == 1
 		&& MajorBase == 0
 		&& (!MajorEqual || !MinorEqual || !PatchEqual)
-
 	{
 		MajorBase = 1;
 
@@ -1325,7 +1266,6 @@ pub fn Evaluate_Engine_Range_At(
 
 	ProductDate: Option<&str>,
 ) -> Compatibility {
-
 	let Range = Range.trim();
 
 	if Range == "*" {
@@ -1380,13 +1320,11 @@ pub fn Engine_Range_Allows_At(
 
 	ProductDate: Option<&str>,
 ) -> bool {
-
 	Evaluate_Engine_Range_At(Range, ProductVersion, ProductDate).Is_Compatible()
 }
 
 /// `Engine_Range_Allows_At` without the product-date check.
 pub fn Engine_Range_Allows(Range: &str, ProductVersion: &str) -> bool {
-
 	Engine_Range_Allows_At(Range, ProductVersion, None)
 }
 
@@ -1401,7 +1339,6 @@ pub fn Evaluate_Engine_At(
 
 	ProductDate: Option<&str>,
 ) -> Compatibility {
-
 	let Product = ProductVersion.trim();
 
 	if Product.is_empty() {
@@ -1430,13 +1367,11 @@ pub fn Is_Engine_Compatible_At(
 
 	ProductDate: Option<&str>,
 ) -> bool {
-
 	Evaluate_Engine_At(Engines, ProductVersion, ProductDate).Is_Compatible()
 }
 
 /// `Is_Engine_Compatible_At` without the product-date check.
 pub fn Is_Engine_Compatible(Engines: &Value, ProductVersion: &str) -> bool {
-
 	Is_Engine_Compatible_At(Engines, ProductVersion, None)
 }
 
@@ -1445,7 +1380,6 @@ pub fn Is_Engine_Compatible(Engines: &Value, ProductVersion: &str) -> bool {
 
 /// The host platform in VS Code's `TargetPlatform` spelling.
 pub fn Current_Target_Platform() -> String {
-
 	let OS = match crate::Platform::OS::Const {
 		"macos" => "darwin",
 
@@ -1469,14 +1403,12 @@ pub fn Current_Target_Platform() -> String {
 /// cache filename: non-empty, not a dot segment, ASCII alphanumerics plus
 /// `-_.+`, no separators, whitespace or control characters.
 pub fn Is_Safe_Registry_Segment(Text: &str) -> bool {
-
 	if Text.is_empty() || Text.len() > 128 || Text == "." || Text == ".." {
 		return false;
 	}
 
 	Text.chars().all(|Character| {
 		Character.is_ascii_alphanumeric()
-
 			|| matches!(Character, '-' | '_' | '.' | '+')
 	})
 }
@@ -1484,7 +1416,6 @@ pub fn Is_Safe_Registry_Segment(Text: &str) -> bool {
 /// Normalise a requested target platform; empty, `undefined`, `unknown` or
 /// unsafe values fall back to the host platform.
 pub fn Preferred_Platform(Wanted: &str) -> String {
-
 	let Requested = Wanted.trim().to_lowercase();
 
 	match Requested.as_str() {
@@ -1499,16 +1430,12 @@ pub fn Preferred_Platform(Wanted: &str) -> String {
 /// Orders a version's platform row: exact match first, universal second, other
 /// platforms last.
 pub fn Platform_Rank(Platform: &str, Wanted: &str) -> u8 {
-
 	if !Wanted.is_empty()
-
 		&& Wanted != "undefined"
 		&& Platform.eq_ignore_ascii_case(Wanted)
-
 	{
 		0
 	} else if Platform.is_empty() || Platform.eq_ignore_ascii_case("universal")
-
 	{
 		1
 	} else {
@@ -1520,13 +1447,10 @@ pub fn Platform_Rank(Platform: &str, Wanted: &str) -> u8 {
 /// `universal`, `undefined`, `unknown` and unsafe values are treated as
 /// universal (`None`).
 pub fn Normalize_Target_Platform(Raw: &str) -> Option<String> {
-
 	let Text = Raw.trim().to_lowercase();
 
 	if Text.is_empty()
-
 		|| matches!(Text.as_str(), "universal" | "undefined" | "unknown")
-
 	{
 		return None;
 	}
@@ -1534,7 +1458,6 @@ pub fn Normalize_Target_Platform(Raw: &str) -> Option<String> {
 	if Text.len() > 64
 		|| !Text.chars().all(|Character| {
 			Character.is_ascii_alphanumeric()
-
 				|| matches!(Character, '-' | '_' | '.')
 		}) {
 		return None;
@@ -1551,15 +1474,12 @@ pub fn Target_Platform_Compatible(
 
 	Host: &str,
 ) -> Compatibility {
-
 	let Extension = Extension.trim().to_lowercase();
 
 	let Host = Preferred_Platform(Host).to_lowercase();
 
 	if Extension.is_empty()
-
 		|| matches!(Extension.as_str(), "undefined" | "universal")
-
 	{
 		return Compatibility::Compatible;
 	}
@@ -1604,7 +1524,6 @@ pub fn Target_Platform_Compatible(
 /// The platform stamped into a manifest's `__metadata.targetPlatform`, when
 /// present and concrete.
 pub fn Target_Platform_From_Manifest(Manifest: &Value) -> Option<String> {
-
 	Manifest
 		.get("__metadata")
 		.and_then(|Metadata| Metadata.get("targetPlatform"))
@@ -1621,7 +1540,6 @@ pub fn Target_Platform_From_Folder(
 
 	Version: &str,
 ) -> Option<String> {
-
 	if Identifier.is_empty() || Version.is_empty() {
 		return None;
 	}
@@ -1643,7 +1561,6 @@ pub fn Target_Platform_From_Folder(
 /// `<publisher>.<name>-<version>@<platform>` or VS Code's download
 /// `<publisher>.<name>-<version>-<platform>`.
 pub fn Target_Platform_From_File_Name(Stem: &str) -> Option<String> {
-
 	if let Some((_, Platform)) = Stem.rsplit_once('@') {
 		if let Some(Platform) = Normalize_Target_Platform(Platform) {
 			return Some(Platform);
@@ -1662,7 +1579,6 @@ pub fn Target_Platform_From_File_Name(Stem: &str) -> Option<String> {
 		if ["win32-", "linux-", "darwin-", "alpine-", "freebsd-", "web"]
 			.iter()
 			.any(|Prefix| Platform.starts_with(*Prefix))
-
 		{
 			return Some(Platform);
 		}
@@ -1677,7 +1593,6 @@ pub fn Target_Platform_From_File_Name(Stem: &str) -> Option<String> {
 /// The `enabledApiProposals` a manifest value declares, sorted and
 /// deduplicated. Accepts the array form and the object-keys form.
 pub fn Proposals_Of(Manifest: &Value) -> Vec<String> {
-
 	let mut Enabled: Vec<String> = match Manifest.get("enabledApiProposals") {
 		Some(Value::Array(Items)) => {
 			Items
@@ -1703,7 +1618,6 @@ pub fn Proposals_Of(Manifest: &Value) -> Vec<String> {
 pub fn Declared_Proposals(
 	Manifest: &crate::ExtensionManifest::Manifest,
 ) -> Vec<String> {
-
 	Manifest.EnabledAPIProposals.clone()
 }
 
@@ -1716,7 +1630,6 @@ pub fn Proposal_Allowed(
 
 	Proposal: &str,
 ) -> Compatibility {
-
 	if !Declared.iter().any(|Each| Each == Proposal) {
 		return Compatibility::Refuse(Refusal::ProposalNotDeclared {
 			Proposal: Proposal.to_string(),
@@ -1741,7 +1654,6 @@ pub fn Evaluate_Proposals(
 
 	Requested: &[String],
 ) -> Compatibility {
-
 	let mut Outcome = Compatibility::Compatible;
 
 	for Proposal in Requested {
@@ -1758,7 +1670,6 @@ pub fn Evaluate_Proposals(
 /// The extension dependency strings declared by a raw manifest value,
 /// preserving declaration order (non-string entries are skipped).
 pub fn Declared_Dependencies_Of(Manifest: &Value) -> Vec<String> {
-
 	Manifest
 		.get("extensionDependencies")
 		.and_then(Value::as_array)
@@ -1774,7 +1685,6 @@ pub fn Declared_Dependencies_Of(Manifest: &Value) -> Vec<String> {
 /// The extension pack strings declared by a raw manifest value, preserving
 /// declaration order.
 pub fn Declared_Pack_Of(Manifest: &Value) -> Vec<String> {
-
 	Manifest
 		.get("extensionPack")
 		.and_then(Value::as_array)
@@ -1791,7 +1701,6 @@ pub fn Declared_Pack_Of(Manifest: &Value) -> Vec<String> {
 pub fn Declared_Dependencies(
 	Manifest: &crate::ExtensionManifest::Manifest,
 ) -> Vec<String> {
-
 	Manifest.ExtensionDependencies.clone()
 }
 
@@ -1799,13 +1708,11 @@ pub fn Declared_Dependencies(
 pub fn Declared_Pack(
 	Manifest: &crate::ExtensionManifest::Manifest,
 ) -> Vec<String> {
-
 	Manifest.ExtensionPack.clone()
 }
 
 /// Whether an extension identifier has the `publisher.name` shape.
 pub fn Is_Valid_Extension_ID(Identifier: &str) -> bool {
-
 	let Identifier = Identifier.trim();
 
 	let Some((Publisher, Name)) = Identifier.split_once('.') else {
@@ -1813,11 +1720,8 @@ pub fn Is_Valid_Extension_ID(Identifier: &str) -> bool {
 	};
 
 	!Publisher.is_empty()
-
 		&& !Name.is_empty()
-
 		&& !Name.contains('.')
-
 		&& Identifier.chars().all(|Character| {
 			!Character.is_whitespace() && !Character.is_control()
 		})
@@ -1830,7 +1734,6 @@ pub fn Missing_Dependencies(
 
 	Installed: &[String],
 ) -> Vec<String> {
-
 	Manifest
 		.ExtensionDependencies
 		.iter()
@@ -1848,7 +1751,6 @@ pub fn Evaluate_Dependencies(
 
 	Installed: &[String],
 ) -> Compatibility {
-
 	let mut Outcome = Compatibility::Compatible;
 
 	for Dependency in Missing_Dependencies(Manifest, Installed) {
@@ -1875,9 +1777,7 @@ pub fn Evaluate_Dependencies(
 /// non-empty, unpadded, not a dot segment, no control/reserved characters,
 /// at most 200 bytes and not ending with a dot.
 pub fn Is_Safe_Field(Value: &str) -> bool {
-
 	if Value.is_empty()
-
 		|| Value.trim() != Value
 		|| Value == "."
 		|| Value == ".."
@@ -1887,10 +1787,8 @@ pub fn Is_Safe_Field(Value: &str) -> bool {
 
 	if Value.chars().any(|Character| {
 		Character.is_control()
-
 			|| matches!(
 				Character,
-
 				'/' | '\\' | '<' | '>' | ':' | '"' | '|' | '?' | '*'
 			)
 	}) {
@@ -1902,7 +1800,6 @@ pub fn Is_Safe_Field(Value: &str) -> bool {
 
 /// Validate one VSIX manifest field, returning a typed refusal.
 pub fn Validate_Field(Field: &'static str, Value: &str) -> Result<(), Refusal> {
-
 	if Is_Safe_Field(Value) {
 		Ok(())
 	} else {
@@ -1913,14 +1810,11 @@ pub fn Validate_Field(Field: &'static str, Value: &str) -> Result<(), Refusal> {
 /// Whether `Value` is one safe product-pin segment: non-empty ASCII letters,
 /// digits, `.`, `-` or `_`, and not `.` or `..`.
 pub fn Is_Safe_Pin_Segment(Value: &str) -> bool {
-
 	!Value.is_empty()
-
 		&& Value != "."
 		&& Value != ".."
 		&& Value.bytes().all(|Byte| {
 			Byte.is_ascii_alphanumeric()
-
 				|| Byte == b'.'
 				|| Byte == b'-'
 				|| Byte == b'_'
@@ -1930,7 +1824,6 @@ pub fn Is_Safe_Pin_Segment(Value: &str) -> bool {
 /// Read and validate the VSIX identity fields (`publisher`, `name`, `version`)
 /// from one manifest value.
 pub fn Manifest_Facts(Manifest: &Value) -> Result<ManifestFacts, Refusal> {
-
 	let Publisher = Manifest
 		.get("publisher")
 		.and_then(Value::as_str)
@@ -1970,7 +1863,6 @@ pub fn Pin_Matches_Manifest(
 
 	Manifest: &crate::ExtensionManifest::Manifest,
 ) -> Compatibility {
-
 	let mut Outcome = Compatibility::Compatible;
 
 	if !Pin_Name.eq_ignore_ascii_case(Manifest.ID.trim()) {
@@ -2008,7 +1900,6 @@ pub fn Resolve(
 
 	Request: &Request,
 ) -> Compatibility {
-
 	let mut Outcome = Compatibility::Compatible;
 
 	let Declarative = Manifest.Main.is_none() && Manifest.Browser.is_none();
@@ -2016,30 +1907,23 @@ pub fn Resolve(
 	if Request.Require_Engine {
 		Outcome = Outcome.Combine(Evaluate_Engine_At(
 			&Manifest.Engines,
-
 			&Request.Product_Version,
-
 			Request.Product_Date.as_deref(),
 		));
 	} else if !Request.Builtin && !Declarative {
 		Outcome = Outcome.Combine(Evaluate_Engine_At(
 			&Manifest.Engines,
-
 			&Request.Product_Version,
-
 			Request.Product_Date.as_deref(),
 		));
 	}
 
 	if let Some(Extension_Platform) = &Request.Extension_Platform {
 		if !Extension_Platform.trim().is_empty()
-
 			&& !Request.Host_Platform.trim().is_empty()
-
 		{
 			Outcome = Outcome.Combine(Target_Platform_Compatible(
 				Extension_Platform,
-
 				&Request.Host_Platform,
 			));
 		}
@@ -2048,9 +1932,7 @@ pub fn Resolve(
 	if !Request.Requested_Proposals.is_empty() {
 		Outcome = Outcome.Combine(Evaluate_Proposals(
 			&Manifest.EnabledAPIProposals,
-
 			&Request.Granted_Proposals,
-
 			&Request.Requested_Proposals,
 		));
 	}
@@ -2058,7 +1940,6 @@ pub fn Resolve(
 	if Request.Check_Dependencies {
 		Outcome = Outcome.Combine(Evaluate_Dependencies(
 			Manifest,
-
 			&Request.Installed_Extensions,
 		));
 	}
@@ -2075,7 +1956,6 @@ pub fn Parse_And_Resolve(
 
 	Request: &Request,
 ) -> (crate::ExtensionManifest::Manifest, Compatibility) {
-
 	let Manifest = crate::ExtensionManifest::Parse(Directory, Value);
 
 	let Outcome = Resolve(&Manifest, Request);
@@ -2093,63 +1973,44 @@ mod Tests {
 	fn Allow_Engine_Ranges_With_Shared_Semantics() {
 		for (Range, Product, Expected) in [
 			("*", "1.152.0", true),
-
 			("^1.80.0", "1.152.0", true),
-
 			("^1.80.0", "2.0.0", false),
-
 			("^1.80.0", "1.79.9", false),
-
 			(">=1.80.0", "1.152.0", true),
-
 			(">=1.80.0", "1.79.9", false),
-
 			("1.x.x", "1.152.0", true),
-
 			("1.152.x", "1.152.3", true),
-
 			("^1.152.0-20250101", "1.152.0", true),
-
 			("^1.152.0-20250101", "1.152.0", true),
-
 			("^0.10.0", "0.10.9", true),
-
 			("^0.10.0", "0.11.0", false),
 		] {
 			assert_eq!(
 				Engine_Range_Allows(Range, Product),
-
 				Expected,
-
 				"{Range} against {Product}"
 			);
 		}
 
 		assert!(Engine_Range_Allows_At(
 			"^1.152.0-20260101",
-
 			"1.152.0",
-
 			Some("2026-01-02")
 		));
 
 		assert!(!Engine_Range_Allows_At(
 			"^1.152.0-20260101",
-
 			"1.152.0",
-
 			Some("2025-12-31")
 		));
 
 		assert_eq!(
 			Evaluate_Engine_Range_At("^1.80.0", "1.152.0", None),
-
 			Compatibility::Compatible
 		);
 
 		assert_eq!(
 			Evaluate_Engine_Range_At("not-a-range", "1.152.0", None),
-
 			Compatibility::Refused(vec![Refusal::EngineRangeUnparseable {
 				Range: String::from("not-a-range"),
 			}])
@@ -2157,7 +2018,6 @@ mod Tests {
 
 		assert_eq!(
 			Evaluate_Engine_Range_At("x.x.x", "1.152.0", None),
-
 			Compatibility::Refused(vec![Refusal::EngineRangeNotSpecific {
 				Range: String::from("x.x.x"),
 			}])
@@ -2165,7 +2025,6 @@ mod Tests {
 
 		assert_eq!(
 			Evaluate_Engine_Range_At("^1.80.0", "1.0.0", None),
-
 			Compatibility::Refused(vec![Refusal::EngineMismatch {
 				Range: String::from("^1.80.0"),
 
@@ -2193,62 +2052,35 @@ mod Tests {
 	fn Preserve_Package_Placement_Semantics_In_NPM_Ranges() {
 		for (Range, Version, Expected) in [
 			(">=18", "20.11.1", true),
-
 			(">=18", "16.20.0", false),
-
 			("^18.0.0", "18.20.4", true),
-
 			("^18.0.0", "19.0.0", false),
-
 			("~20.11.0", "20.11.5", true),
-
 			("~20.11.0", "20.12.0", false),
-
 			("18.x", "18.2.0", true),
-
 			("18.x", "19.0.0", false),
-
 			(">=16 <19", "18.0.0", true),
-
 			(">=16 <19", "20.0.0", false),
-
 			("^0.2.3", "0.2.9", true),
-
 			("^0.2.3", "0.3.0", false),
-
 			("^0.0.3", "0.0.3", true),
-
 			("^0.0.3", "0.0.4", false),
-
 			("20 || 22", "22.0.0", true),
-
 			("20 || 22", "21.0.0", false),
-
 			("18.0.0 - 20.0.0", "19.0.0", true),
-
 			("18.0.0 - 20.0.0", "21.0.0", false),
-
 			("<=18.2", "18.2.9", true),
-
 			("<=18.2", "18.3.0", false),
-
 			("=18.2.3", "18.2.3", true),
-
 			("=18.2.3", "18.2.4", false),
-
 			(">18.2", "18.3.0", true),
-
 			(">18.2", "18.2.9", false),
-
 			(">= 18.0.0", "18.0.1", true),
-
 			("^18.0.0", "v18.19.0", true),
 		] {
 			assert_eq!(
 				Satisfies(Range, Version),
-
 				Some(Expected),
-
 				"{Range} against {Version}"
 			);
 		}
@@ -2282,7 +2114,6 @@ mod Tests {
 
 		assert_eq!(
 			Compare_Version("2.0.0-beta.2", "2.0.0-beta.10"),
-
 			Ordering::Less
 		);
 
@@ -2325,7 +2156,6 @@ mod Tests {
 
 		assert_eq!(
 			Normalize_Target_Platform("Win32-X64"),
-
 			Some(String::from("win32-x64"))
 		);
 
@@ -2356,31 +2186,25 @@ mod Tests {
 			Target_Platform_From_Manifest(&json!({
 				"__metadata": { "targetPlatform": "darwin-arm64" }
 			})),
-
 			Some(String::from("darwin-arm64"))
 		);
 
 		assert_eq!(
 			Target_Platform_From_Folder(
 				"publisher.ext-1.2.3-win32-x64",
-
 				"publisher.ext",
-
 				"1.2.3"
 			),
-
 			Some(String::from("win32-x64"))
 		);
 
 		assert_eq!(
 			Target_Platform_From_File_Name("publisher.ext-1.2.3@linux-x64"),
-
 			Some(String::from("linux-x64"))
 		);
 
 		assert_eq!(
 			Target_Platform_From_File_Name("publisher.ext-1.2.3-win32-x64"),
-
 			Some(String::from("win32-x64"))
 		);
 
@@ -2395,7 +2219,6 @@ mod Tests {
 			Proposals_Of(&json!({
 				"enabledApiProposals": ["b", "a", "a"]
 			})),
-
 			vec![String::from("a"), String::from("b")]
 		);
 
@@ -2403,7 +2226,6 @@ mod Tests {
 			Proposals_Of(&json!({
 				"enabledApiProposals": { "a": true, "b": true }
 			})),
-
 			vec![String::from("a"), String::from("b")]
 		);
 
@@ -2419,16 +2241,13 @@ mod Tests {
 
 		assert_eq!(
 			Declared_Proposals(&Parsed),
-
 			vec![String::from("workspaceFolderLocations")]
 		);
 
 		assert!(
 			Proposal_Allowed(
 				&Parsed.EnabledAPIProposals,
-
 				&[String::from("workspaceFolderLocations")],
-
 				"workspaceFolderLocations"
 			)
 			.Is_Compatible()
@@ -2437,9 +2256,7 @@ mod Tests {
 		assert!(
 			Evaluate_Proposals(
 				&Parsed.EnabledAPIProposals,
-
 				&[],
-
 				&[String::from("workspaceFolderLocations")]
 			)
 			.Refusals()
@@ -2450,9 +2267,7 @@ mod Tests {
 		assert!(
 			Evaluate_Proposals(
 				&Parsed.EnabledAPIProposals,
-
 				&[String::from("other")],
-
 				&[String::from("other")]
 			)
 			.Refusals()
@@ -2469,12 +2284,9 @@ mod Tests {
 
 		assert_eq!(
 			Declared_Dependencies_Of(&Value),
-
 			vec![
 				String::from("vscode.b"),
-
 				String::from("vscode.a"),
-
 				String::from("vscode.b")
 			]
 		);
@@ -2491,14 +2303,12 @@ mod Tests {
 
 		assert_eq!(
 			Missing_Dependencies(&Parsed, &[String::from("VSCODE.B")]),
-
 			vec![String::from("vscode.a")]
 		);
 
 		assert!(
 			Evaluate_Dependencies(
 				&Parsed,
-
 				&[String::from("vscode.b"), String::from("vscode.a")]
 			)
 			.Is_Compatible()
@@ -2521,7 +2331,6 @@ mod Tests {
 		for Bad in ["", "..", "../evil", "a/b", "a\\b", "a:b", "trailing."] {
 			assert!(
 				Validate_Field("name", Bad).is_err(),
-
 				"{Bad} must be refused"
 			);
 		}
@@ -2545,13 +2354,11 @@ mod Tests {
 
 		assert_eq!(
 			Manifest_Facts(&json!({ "publisher": "p", "version": "1.0.0" })),
-
 			Err(Refusal::ManifestFieldMissing { Field: "name" })
 		);
 
 		let Parsed = crate::ExtensionManifest::Parse(
 			"ms-vscode.js-debug",
-
 			&json!({
 				"name": "js-debug",
 				"publisher": "ms-vscode",
@@ -2659,9 +2466,7 @@ mod Tests {
 	fn Emit_Held_Law_Rows_For_Engine_Compatibility_Coverage() {
 		let Ranges = [
 			("*", "1.152.0", true),
-
 			("^1.80.0", "1.152.0", true),
-
 			("^1.80.0", "2.0.0", false),
 		];
 
@@ -2676,19 +2481,14 @@ mod Tests {
 
 		Rows.push(Carrier::Verify_Measurement_Additivity(
 			Accepted + Refused,
-
 			Ranges.len(),
-
 			"accepted and refused verdicts partition the range set",
 		));
 
 		Rows.push(Carrier::Verify_Coverage_Monotonicity(
 			Carrier::ContainerCount::New(2),
-
 			Carrier::ContainerCount::New(4),
-
 			Carrier::ContainerCount::New(8),
-
 			"compatibility coverage is monotone over required engines",
 		));
 

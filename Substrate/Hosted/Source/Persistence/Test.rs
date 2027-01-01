@@ -11,11 +11,10 @@
 //! - Scratch files live under the OS temp directory; tests serialize on one
 //!   module lock because the store registry is process-wide.
 
-static Test_Lock:Mutex<()> = Mutex::new(());
+static Test_Lock: Mutex<()> = Mutex::new(());
 
 #[test]
 fn Migrate_Legacy_Map_And_Save_Versioned_Envelope() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -55,7 +54,7 @@ fn Migrate_Legacy_Map_And_Save_Versioned_Envelope() {
 
 	assert_eq!(Saved.Format, Format);
 
-	let Raw:Value = serde_json::from_str(
+	let Raw: Value = serde_json::from_str(
 		&fs::read_to_string(&Path).expect("read saved record"),
 	)
 	.expect("parse saved record");
@@ -66,7 +65,6 @@ fn Migrate_Legacy_Map_And_Save_Versioned_Envelope() {
 
 	assert_eq!(
 		Raw.get("version").and_then(Value::as_u64),
-
 		Some(u64::from(CurrentVersion))
 	);
 
@@ -74,7 +72,6 @@ fn Migrate_Legacy_Map_And_Save_Versioned_Envelope() {
 		Raw.get("entries")
 			.and_then(Value::as_object)
 			.map(|Entries| Entries.len()),
-
 		Some(3)
 	);
 
@@ -99,7 +96,6 @@ fn Migrate_Legacy_Map_And_Save_Versioned_Envelope() {
 
 #[test]
 fn Back_Up_Corrupt_Payload_And_Refuse_Future_Version() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -120,7 +116,7 @@ fn Back_Up_Corrupt_Payload_And_Refuse_Future_Version() {
 
 	assert!(matches!(Cause, Error::Serialization { .. }));
 
-	let Backups:Vec<String> = fs::read_dir(&Parent)
+	let Backups: Vec<String> = fs::read_dir(&Parent)
 		.expect("read temp directory")
 		.flatten()
 		.map(|Entry| Entry.file_name().to_string_lossy().into_owned())
@@ -131,7 +127,6 @@ fn Back_Up_Corrupt_Payload_And_Refuse_Future_Version() {
 
 	assert_eq!(
 		fs::read_to_string(Parent.join(&Backups[0])).expect("read backup"),
-
 		"{ not json"
 	);
 
@@ -141,7 +136,6 @@ fn Back_Up_Corrupt_Payload_And_Refuse_Future_Version() {
 
 	fs::write(
 		&Future_Path,
-
 		serde_json::to_string(&json!({
 			"entries": {},
 			"format": Format,
@@ -158,13 +152,11 @@ fn Back_Up_Corrupt_Payload_And_Refuse_Future_Version() {
 
 	assert!(matches!(
 		Future_Store.Load(),
-
 		Err(Error::UnsupportedVersion { .. })
 	));
 
 	assert!(matches!(
 		Store::Open(&Path, Options::New("other-schema")),
-
 		Err(Error::SchemaMismatch { .. })
 	));
 
@@ -173,7 +165,6 @@ fn Back_Up_Corrupt_Payload_And_Refuse_Future_Version() {
 
 #[test]
 fn Report_Set_And_Clear_Change_Notifications() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -265,7 +256,6 @@ fn Report_Set_And_Clear_Change_Notifications() {
 
 	assert!(
 		Receiver.try_recv().is_err(),
-
 		"unchanged snapshot must not emit a change event"
 	);
 
@@ -274,7 +264,6 @@ fn Report_Set_And_Clear_Change_Notifications() {
 
 #[test]
 fn Coalesce_Latest_Snapshot_And_Keep_Save_Ahead_Of_Stale_Queue() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -290,7 +279,6 @@ fn Coalesce_Latest_Snapshot_And_Keep_Save_Ahead_Of_Stale_Queue() {
 	Runtime.block_on(async {
 		let Store = Store::Open(
 			&Path,
-
 			Options::New("memento").With_Debounce_Millis(60_000),
 		)
 		.expect("open store");
@@ -324,7 +312,6 @@ fn Coalesce_Latest_Snapshot_And_Keep_Save_Ahead_Of_Stale_Queue() {
 
 		assert!(
 			Store.Flush().expect("flush stale snapshot").is_none(),
-
 			"stale queued snapshot must be skipped"
 		);
 
@@ -340,7 +327,6 @@ fn Coalesce_Latest_Snapshot_And_Keep_Save_Ahead_Of_Stale_Queue() {
 
 #[test]
 fn Share_Ordering_And_Notifications_Per_Path() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -366,7 +352,6 @@ fn Share_Ordering_And_Notifications_Per_Path() {
 
 	assert!(matches!(
 		Store::Open(&Path, Options::New("other-schema")),
-
 		Err(Error::SchemaMismatch { .. })
 	));
 
@@ -375,7 +360,6 @@ fn Share_Ordering_And_Notifications_Per_Path() {
 
 #[test]
 fn Read_Lazy_Queue_Snapshot_At_Flush_Time() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -391,7 +375,6 @@ fn Read_Lazy_Queue_Snapshot_At_Flush_Time() {
 	Runtime.block_on(async {
 		let Store = Store::Open(
 			&Path,
-
 			Options::New("memento").With_Debounce_Millis(60_000),
 		)
 		.expect("open store");
@@ -423,7 +406,6 @@ fn Read_Lazy_Queue_Snapshot_At_Flush_Time() {
 
 #[test]
 fn Flush_All_Pending_Live_Stores() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -439,7 +421,6 @@ fn Flush_All_Pending_Live_Stores() {
 	Runtime.block_on(async {
 		let Store = Store::Open(
 			&Path,
-
 			Options::New("memento").With_Debounce_Millis(60_000),
 		)
 		.expect("open store");
@@ -460,8 +441,7 @@ fn Flush_All_Pending_Live_Stores() {
 
 #[test]
 fn Keep_Schema_Registry_Identifiers_Unique_And_Resolvable() {
-
-	let mut Unique:BBTreeSet<&str> = BBTreeSet::new();
+	let mut Unique: BBTreeSet<&str> = BBTreeSet::new();
 
 	for Schema in Schema_Registry::All {
 		assert!(!Schema.Identifier.is_empty());
@@ -470,7 +450,8 @@ fn Keep_Schema_Registry_Identifiers_Unique_And_Resolvable() {
 
 		assert!(Unique.insert(Schema.Identifier));
 
-		let Found = Schema_Registry::Find(Schema.Identifier).expect("declared schema");
+		let Found =
+			Schema_Registry::Find(Schema.Identifier).expect("declared schema");
 
 		assert_eq!(Found.Version, Schema.Version);
 	}
@@ -482,7 +463,6 @@ fn Keep_Schema_Registry_Identifiers_Unique_And_Resolvable() {
 
 #[test]
 fn Round_Trip_And_Validate_Schema_Codec_Entries() {
-
 	let Schema = Schema_Registry::Resolve("sync-userdata");
 
 	let Valid =
@@ -509,7 +489,6 @@ fn Round_Trip_And_Validate_Schema_Codec_Entries() {
 
 #[test]
 fn Migrate_Legacy_Keybinding_Array_And_Refuse_Non_Array() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -533,7 +512,6 @@ fn Migrate_Legacy_Keybinding_Array_And_Refuse_Non_Array() {
 
 	assert_eq!(
 		Loaded.Record.Entries.get("bindings"),
-
 		Some(&json!([{"command":"alpha","key":"ctrl+a"}]))
 	);
 
@@ -541,13 +519,12 @@ fn Migrate_Legacy_Keybinding_Array_And_Refuse_Non_Array() {
 
 	assert_eq!(Saved.Version, 1);
 
-	let Raw:Value =
+	let Raw: Value =
 		serde_json::from_str(&fs::read_to_string(&Path).expect("read saved"))
 			.expect("parse saved");
 
 	assert_eq!(
 		Raw.get("schema").and_then(Value::as_str),
-
 		Some("dynamic-keybindings")
 	);
 
@@ -556,7 +533,6 @@ fn Migrate_Legacy_Keybinding_Array_And_Refuse_Non_Array() {
 			.and_then(|Entries| Entries.get("bindings"))
 			.and_then(Value::as_array)
 			.map(Vec::len),
-
 		Some(1)
 	);
 
@@ -576,7 +552,6 @@ fn Migrate_Legacy_Keybinding_Array_And_Refuse_Non_Array() {
 
 	assert!(matches!(
 		Store.Save(&Missing_Bindings),
-
 		Err(Error::Validation { .. })
 	));
 
@@ -585,7 +560,6 @@ fn Migrate_Legacy_Keybinding_Array_And_Refuse_Non_Array() {
 
 #[test]
 fn Validate_And_Save_Sync_Userdata_Typed_Record() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -597,7 +571,6 @@ fn Validate_And_Save_Sync_Userdata_Typed_Record() {
 
 	fs::write(
 		&Path,
-
 		r#"{ "data": {"theme":"dark"}, "updatedAt": 1700000000 }"#,
 	)
 	.expect("write legacy sync envelope");
@@ -613,25 +586,22 @@ fn Validate_And_Save_Sync_Userdata_Typed_Record() {
 
 	assert_eq!(
 		Loaded.Record.Entries.get("data"),
-
 		Some(&json!({"theme":"dark"}))
 	);
 
 	assert_eq!(
 		Loaded.Record.Entries.get("updatedAt"),
-
 		Some(&json!(1700000000))
 	);
 
 	let Next = Entries(&[
 		("data", json!({"theme":"light"})),
-
 		("updatedAt", json!(1700000001u64)),
 	]);
 
 	Store.Save(&Next).expect("save typed sync record");
 
-	let Raw:Value =
+	let Raw: Value =
 		serde_json::from_str(&fs::read_to_string(&Path).expect("read saved"))
 			.expect("parse saved");
 
@@ -639,13 +609,11 @@ fn Validate_And_Save_Sync_Userdata_Typed_Record() {
 
 	assert_eq!(
 		Raw.get("schema").and_then(Value::as_str),
-
 		Some("sync-userdata")
 	);
 
 	assert_eq!(
 		Raw.get("entries").and_then(|Entries| Entries.get("data")),
-
 		Some(&json!({"theme":"light"}))
 	);
 
@@ -660,7 +628,6 @@ fn Validate_And_Save_Sync_Userdata_Typed_Record() {
 
 	assert!(matches!(
 		Invalid_Stamp_Store.Load(),
-
 		Err(Error::Validation { .. })
 	));
 
@@ -674,7 +641,6 @@ fn Validate_And_Save_Sync_Userdata_Typed_Record() {
 
 #[test]
 fn Run_Atomic_Read_Modify_Write_And_Report_Changes() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -731,7 +697,6 @@ fn Run_Atomic_Read_Modify_Write_And_Report_Changes() {
 
 	assert!(
 		Receiver.try_recv().is_err(),
-
 		"an unchanged mutation must not emit a change event"
 	);
 
@@ -739,7 +704,6 @@ fn Run_Atomic_Read_Modify_Write_And_Report_Changes() {
 
 	assert_eq!(
 		Reloaded.Record.Entries.get("workspaces"),
-
 		Some(&json!(["/workspace"]))
 	);
 
@@ -748,7 +712,6 @@ fn Run_Atomic_Read_Modify_Write_And_Report_Changes() {
 
 #[test]
 fn Keep_Every_Update_Under_Concurrent_Modify() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -777,7 +740,6 @@ fn Keep_Every_Update_Under_Concurrent_Modify() {
 						if let Some(Array) = Entries
 							.get_mut("workspaces")
 							.and_then(Value::as_array_mut)
-
 						{
 							Array.push(json!(format!("{Index}-{Step}")));
 						}
@@ -802,7 +764,6 @@ fn Keep_Every_Update_Under_Concurrent_Modify() {
 			.get("workspaces")
 			.and_then(Value::as_array)
 			.map(Vec::len),
-
 		Some(80)
 	);
 
@@ -811,7 +772,6 @@ fn Keep_Every_Update_Under_Concurrent_Modify() {
 
 #[test]
 fn Start_Empty_And_Leave_Record_On_Validation_Error() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -857,7 +817,6 @@ fn Start_Empty_And_Leave_Record_On_Validation_Error() {
 
 #[test]
 fn Migrate_UI_State_Schema_From_Version_One_To_Two() {
-
 	let _Guard =
 		Test_Lock.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner());
 
@@ -869,7 +828,6 @@ fn Migrate_UI_State_Schema_From_Version_One_To_Two() {
 
 	fs::write(
 		&Path,
-
 		serde_json::to_string(&json!({
 			"entries": { "workbench.panel.height": 300 },
 			"format": Format,
@@ -892,13 +850,11 @@ fn Migrate_UI_State_Schema_From_Version_One_To_Two() {
 
 	assert_eq!(
 		Loaded.Record.Entries.get("$land.schemaVersion"),
-
 		Some(&json!(2))
 	);
 
 	assert_eq!(
 		Loaded.Record.Entries.get("workbench.panel.height"),
-
 		Some(&json!(300))
 	);
 
@@ -906,7 +862,6 @@ fn Migrate_UI_State_Schema_From_Version_One_To_Two() {
 
 	fs::write(
 		&Invalid_Marker,
-
 		serde_json::to_string(&json!({
 			"entries": { "$land.schemaVersion": 1 },
 			"format": Format,
@@ -924,30 +879,26 @@ fn Migrate_UI_State_Schema_From_Version_One_To_Two() {
 
 	assert!(matches!(
 		Invalid_Marker_Store.Load(),
-
 		Err(Error::Validation { .. })
 	));
 
 	let _ = fs::remove_dir_all(&Parent);
 }
 
-fn Temp_Path(Name:&str) -> PathBuf {
-
-	static Next:AtomicU64 = AtomicU64::new(0);
+fn Temp_Path(Name: &str) -> PathBuf {
+	static Next: AtomicU64 = AtomicU64::new(0);
 
 	let ID = Next.fetch_add(1, Ordering::Relaxed);
 
 	let Directory = std::env::temp_dir().join(format!(
 		"land-hosted-persistence-{Name}-{}-{ID}",
-
 		std::process::id()
 	));
 
 	Directory.join("record.json")
 }
 
-fn Entries(Pairs:&[(&str, Value)]) -> BBTreeMap<String, Value> {
-
+fn Entries(Pairs: &[(&str, Value)]) -> BBTreeMap<String, Value> {
 	Pairs
 		.iter()
 		.map(|(Key, Value)| ((*Key).to_string(), Value.clone()))
@@ -965,7 +916,6 @@ use std::{
 };
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-
 use serde_json::{Value, json};
 
 use super::{
@@ -982,10 +932,10 @@ use super::{
 /// the closed status family.
 #[test]
 fn Emit_Held_Law_Rows_For_Codec_Round_Trip_And_Schema_Absence() {
-
 	let Schema = Schema_Registry::Resolve("sync-userdata");
 
-	let Valid = Entries(&[("data", json!({"theme":"dark"})), ("updatedAt", json!(10))]);
+	let Valid =
+		Entries(&[("data", json!({"theme":"dark"})), ("updatedAt", json!(10))]);
 
 	let Text = Codec::Encode(Schema, &Valid).expect("encode entries");
 
@@ -993,10 +943,16 @@ fn Emit_Held_Law_Rows_For_Codec_Round_Trip_And_Schema_Absence() {
 
 	let mut Rows = Carrier::Contract_Law_Rows();
 
-	Rows.push(Carrier::Verify_Round_Trip(Valid, Decoded, "schema codec round-trip preserves entries"));
+	Rows.push(Carrier::Verify_Round_Trip(
+		Valid,
+		Decoded,
+		"schema codec round-trip preserves entries",
+	));
 
-	Rows.push(Carrier::Verify_Absence(Schema_Registry::Find("undeclared").map(|Each| Each.Identifier), "undeclared schema is absent"));
+	Rows.push(Carrier::Verify_Absence(
+		Schema_Registry::Find("undeclared").map(|Each| Each.Identifier),
+		"undeclared schema is absent",
+	));
 
 	assert!(Carrier::Assert_Held_Laws(&Rows).Validate().is_ok());
 }
-

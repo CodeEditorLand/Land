@@ -12,10 +12,18 @@
 //! - A label only; the policy row decides which action applies to a failure.
 
 // The recovery action chosen for a failed operation.
-Carrier::Define_Closed_Enum!(Action, Labels = ["retry", "fallback", "degrade", "refuse", "report", "fatal"], Retry, Fallback, Degrade, Refuse, Report, Fatal);
+Carrier::Define_Closed_Enum!(
+	Action,
+	Labels = ["retry", "fallback", "degrade", "refuse", "report", "fatal"],
+	Retry,
+	Fallback,
+	Degrade,
+	Refuse,
+	Report,
+	Fatal
+);
 
 impl Action {
-
 	/// The lowercase label of this action.
 	pub const fn as_str(self) -> &'static str {
 		match self {
@@ -55,8 +63,7 @@ impl Action {
 }
 
 impl std::fmt::Display for Action {
-
-	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, Formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter.write_str(self.as_str())
 	}
 }

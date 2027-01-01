@@ -15,22 +15,21 @@
 /// Render one projection from typed cells: a header, a Markdown table, and a
 /// content digest.
 pub fn Fn(
-	Element:&str,
+	Element: &str,
 
-	Title:&str,
+	Title: &str,
 
-	Revision:&str,
+	Revision: &str,
 
-	Headers:&[&str],
+	Headers: &[&str],
 
-	Rows:&[Vec<super::Cell::Struct>],
+	Rows: &[Vec<super::Cell::Struct>],
 ) -> String {
-
 	let mut Table = Hosted::Markdown::Table::Table::TableTableRow::New(Headers);
 
 	// A column whose cells are all numbers is right-aligned; every other
 	// column is left-aligned. GitHub reads the alignment from the separator.
-	let Align:Vec<&str> = Headers
+	let Align: Vec<&str> = Headers
 		.iter()
 		.enumerate()
 		.map(|(Index, _)| {
@@ -53,7 +52,6 @@ pub fn Fn(
 
 					Number
 				}))
-
 				&& Numeric
 			{
 				true => "---:",
@@ -67,7 +65,7 @@ pub fn Fn(
 
 	for Row in Rows {
 		Table = Table.Row(&{
-			let Eliminated:Vec<String> = Row
+			let Eliminated: Vec<String> = Row
 				.iter()
 				.enumerate()
 				.map(|(Index, Each)| {
@@ -76,7 +74,7 @@ pub fn Fn(
 					// A cell is one line: collapse embedded whitespace (a
 					// multi-line expression in the pinned source carried CRLF
 					// and tabs into the table and broke every row it touched).
-					let Flat:String =
+					let Flat: String =
 						Raw.split_whitespace().collect::<Vec<_>>().join(" ");
 
 					if Flat.is_empty() {
@@ -102,9 +100,7 @@ pub fn Fn(
 							// A chord's continuation (`| ...`) sits one
 							// tab deeper than the part it continues.
 							let Depth = match Column == Some("Key")
-
 								&& Line.starts_with('|')
-
 							{
 								true => *Level + 1,
 
@@ -115,7 +111,6 @@ pub fn Fn(
 
 							format!(
 								"{Pad}{}",
-
 								Hosted::Markdown::Inline::InlineCode::Fn(
 									&Line.replace('|', "\\|")
 								)
@@ -129,7 +124,8 @@ pub fn Fn(
 					// scalar) is rendered as inline code so GitHub shows it in
 					// monospace; prose stays plain. A typed JSON array/object
 					// is code by its type, spaces or not.
-					let Code_Cell = Each.Body.Is_Code || super::Text::Is_Code::Fn(&Flat);
+					let Code_Cell =
+						Each.Body.Is_Code || super::Text::Is_Code::Fn(&Flat);
 
 					let Escaped = Flat.replace('|', "\\|");
 

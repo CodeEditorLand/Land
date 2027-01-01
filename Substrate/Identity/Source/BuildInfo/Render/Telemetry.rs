@@ -8,15 +8,11 @@
 //! - Deterministic: the same record yields identical text.
 
 /// Render the OTLP resource attribute projection.
-pub fn Fn(Info:&Struct) -> String {
-
-	let Rows:Vec<serde_json::Value> = vec![
+pub fn Fn(Info: &Struct) -> String {
+	let Rows: Vec<serde_json::Value> = vec![
 		("service.version", &Info.Version),
-
 		("land.build.channel", &Info.Channel),
-
 		("land.build.kind", &Info.Build_Kind),
-
 		("land.build.platform", &Info.Platform),
 	]
 	.into_iter()

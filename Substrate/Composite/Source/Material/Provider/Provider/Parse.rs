@@ -1,9 +1,8 @@
 //! # Composite::Material::Provider::Provider::Parse: Provider::Parse
 
 impl Provider {
-
 	/// Parse a provider from its single-line text form.
-	pub fn Parse(Text:&str) -> Option<Self> {
+	pub fn Parse(Text: &str) -> Option<Self> {
 		let mut Parts = Text.split('|');
 
 		let Name = Parts.next()?;
@@ -14,9 +13,7 @@ impl Provider {
 
 		let Qualification = Qualification::Parse(&format!(
 			"{}|{}",
-
 			Parts.next()?,
-
 			Parts.next()?
 		))?;
 
@@ -33,5 +30,4 @@ impl Provider {
 }
 
 use super::ProviderProvider as Provider;
-
 use crate::Material::Provider::Qualification::ProviderQualification as Qualification;

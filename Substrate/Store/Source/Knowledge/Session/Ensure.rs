@@ -2,34 +2,32 @@
 
 /// Ensure a session row exists (idempotent); returns the row.
 pub fn Fn(
-	Store:&std::path::Path,
+	Store: &std::path::Path,
 
-	ID:&str,
+	ID: &str,
 
-	Started:&str,
+	Started: &str,
 
-	Revision:&str,
+	Revision: &str,
 
-	Selection:&str,
+	Selection: &str,
 ) -> Result<Type, String> {
-
 	if let Some(One) =
 		S!(Read(Store) |> Default).iter().find(|Each| Each.ID == ID)
-
 	{
 		return Ok(One.clone());
 	}
 
 	let One = Type {
-		Ended:String::new(),
+		Ended: String::new(),
 
-		ID:ID.to_string(),
+		ID: ID.to_string(),
 
-		Revision:Revision.to_string(),
+		Revision: Revision.to_string(),
 
-		Selection:Selection.to_string(),
+		Selection: Selection.to_string(),
 
-		Started:Started.to_string(),
+		Started: Started.to_string(),
 	};
 
 	Write(Store, &[One.clone()])?;

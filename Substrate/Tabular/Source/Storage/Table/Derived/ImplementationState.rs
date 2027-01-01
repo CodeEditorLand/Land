@@ -14,7 +14,7 @@
 //!   `Derive::Implementation::Derive::Rows`.
 
 /// One typed implementation-state ledger row.
-pub const Const:TableDefinition<'static, &'static str, &'static [u8]> =
+pub const Const: TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("DerivedImplementationState");
 
 use redb::TableDefinition;

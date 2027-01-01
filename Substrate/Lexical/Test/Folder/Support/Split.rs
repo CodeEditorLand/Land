@@ -1,12 +1,11 @@
 //! # Lexical::Test::Folder::Support::Split
 
 pub fn Fn(
-	Block:&Block_Module::DeclareBlock,
+	Block: &Block_Module::DeclareBlock,
 ) -> (Vec<Declaration>, Vec<&Declaration>) {
-
 	(
 		{
-			let Eliminated:Vec<Declaration> = Block
+			let Eliminated: Vec<Declaration> = Block
 				.Body
 				.Entry
 				.iter()
@@ -16,9 +15,8 @@ pub fn Fn(
 
 			Eliminated
 		},
-
 		{
-			let Eliminated:Vec<&Declaration> = Block
+			let Eliminated: Vec<&Declaration> = Block
 				.Body
 				.Entry
 				.iter()
@@ -31,17 +29,19 @@ pub fn Fn(
 }
 
 use proc_macro2::{Span, TokenStream};
-
 use Lexical::{
 	Declare::{
 		Block as Block_Module,
-		Block::{Body::BlockBodyEnumType as Body, Declaration::BlockDeclaration as Declaration},
+		Block::{
+			Body::BlockBodyEnumType as Body,
+			Declaration::BlockDeclaration as Declaration,
+		},
 		Folder::{
 			Argument,
 			Composition,
+			DeclareFolder as Folder,
 			Hole,
 			Strip_Paren,
-			DeclareFolder as Folder,
 			Substitute,
 		},
 		Index::DeclareIndex as Index,

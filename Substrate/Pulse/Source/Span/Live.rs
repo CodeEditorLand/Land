@@ -9,4 +9,4 @@
 //! - A zero-length or inverted span is not live.
 
 /// Whether the span has a non-zero duration.
-pub fn Fn(Span:&super::PulseSpan) -> bool { Span.Body.End > Span.Body.Start }
+pub fn Fn(Span: &super::PulseSpan) -> bool { Span.Body.End > Span.Body.Start }

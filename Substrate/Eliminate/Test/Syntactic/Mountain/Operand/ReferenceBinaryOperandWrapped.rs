@@ -4,7 +4,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eliminates(
 		r#"fn f() {
             let X = &a;

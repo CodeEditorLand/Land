@@ -1,9 +1,8 @@
 //! # Lexical::Test::Piece::Support::Punct
 
-pub fn Fn(Text:&str) -> Piece { Piece::Leaf(Leaf::Punct(Text)) }
+pub fn Fn(Text: &str) -> Piece { Piece::Leaf(Leaf::Punct(Text)) }
 
 use proc_macro2::{Span, TokenStream, TokenTree};
-
 use Lexical::Lexeme::{
 	Piece::{
 		Convert::{

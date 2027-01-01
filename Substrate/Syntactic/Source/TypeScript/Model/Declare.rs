@@ -3,8 +3,9 @@
 //! ## Contract
 //!
 //! - `Kind::Enum` is the declaration class; `Declaration::DeclareDeclaration`,
-//!   `Type_Member::DeclareType_Member`, `Type_Decl::DeclareType_Decl`, `Import_Decl::DeclareImport_Decl`,
-//!   `Import::DeclareImport` and `Patch::DeclarePatch` are the typed declaration rows.
+//!   `Type_Member::DeclareType_Member`, `Type_Decl::DeclareType_Decl`,
+//!   `Import_Decl::DeclareImport_Decl`, `Import::DeclareImport` and
+//!   `Patch::DeclarePatch` are the typed declaration rows.
 //!
 //! ## Limits
 //!

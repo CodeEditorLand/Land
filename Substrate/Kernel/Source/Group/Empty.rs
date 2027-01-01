@@ -9,9 +9,8 @@
 //! - Holds no items.
 
 impl<T> KernelGroup<T> {
-
 	/// An empty group.
-	pub fn Empty() -> Self { Self { Item:Vec::new() } }
+	pub fn Empty() -> Self { Self { Item: Vec::new() } }
 }
 
 use super::KernelGroup;

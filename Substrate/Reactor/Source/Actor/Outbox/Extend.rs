@@ -9,9 +9,8 @@
 //! - Accepts any `IntoIterator<Item = E>`.
 
 impl<E> super::Outbox<E> {
-
 	/// Append every event yielded by `events`.
-	pub fn extend<I:IntoIterator<Item = E>>(&mut self, events:I) {
+	pub fn extend<I: IntoIterator<Item = E>>(&mut self, events: I) {
 		self.events.extend(events);
 	}
 }

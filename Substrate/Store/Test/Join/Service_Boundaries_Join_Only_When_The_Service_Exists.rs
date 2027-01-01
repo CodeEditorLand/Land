@@ -7,65 +7,62 @@
 
 #[test]
 fn Fn() {
-
 	let Boundary = LibraryStore::Interface::Boundary::Type {
-		Channels:vec![String::from("statusbar:set")],
+		Channels: vec![String::from("statusbar:set")],
 
-		Holes:0,
+		Holes: 0,
 
-		Proxies:Vec::new(),
+		Proxies: Vec::new(),
 
-		Schemas:Vec::new(),
+		Schemas: Vec::new(),
 
-		Service:String::from("Svc/Statusbar"),
+		Service: String::from("Svc/Statusbar"),
 	};
 
 	assert!(
 		LibraryStore::Inventory::Join::Service_Boundaries::Fn(
 			&[Boundary.clone()],
-
 			&[]
 		)
 		.is_empty()
 	);
 
 	let Service = Service::Type {
-		Dependents:0,
+		Dependents: 0,
 
-		Derivation:String::from("oxc:service"),
+		Derivation: String::from("oxc:service"),
 
-		ID:String::from("Svc/Statusbar"),
+		ID: String::from("Svc/Statusbar"),
 
-		Line:Some(9),
+		Line: Some(9),
 
-		Module:String::from(
+		Module: String::from(
 			"src/vs/workbench/services/statusbar/common/statusbar.ts",
 		),
 
-		Resolution:Service::Resolution {
-			Evidence:String::from("registerSingleton(...)"),
+		Resolution: Service::Resolution {
+			Evidence: String::from("registerSingleton(...)"),
 
-			Key:String::from("ID"),
+			Key: String::from("ID"),
 
-			Mechanism:String::from("registerSingleton"),
+			Mechanism: String::from("registerSingleton"),
 
-			Module:String::from(
+			Module: String::from(
 				"vs/platform/instantiation/common/instantiation.ts",
 			),
 		},
 
-		Side:String::from("browser"),
+		Side: String::from("browser"),
 
-		SourceSHA256:None,
+		SourceSHA256: None,
 
-		Symbol:String::from("StatusbarService"),
+		Symbol: String::from("StatusbarService"),
 
-		Type:String::new(),
+		Type: String::new(),
 	};
 
 	let Rows = LibraryStore::Inventory::Join::Service_Boundaries::Fn(
 		&[Boundary],
-
 		&[Service],
 	);
 

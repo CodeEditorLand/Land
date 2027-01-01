@@ -5,28 +5,28 @@ use std::path::PathBuf;
 
 use Hosted::FactScan::Configuration;
 
-fn Configuration(Directory:PathBuf) -> Configuration::FactScanConfigurationRow {
-
+fn Configuration(
+	Directory: PathBuf,
+) -> Configuration::FactScanConfigurationRow {
 	Configuration::FactScanConfigurationRow {
-		Enabled:true,
+		Enabled: true,
 
 		Directory,
 
-		Max_Bytes:0,
+		Max_Bytes: 0,
 
-		Batch_Records:Hosted::FactScan::Configuration::Default_Batch_Records,
+		Batch_Records: Hosted::FactScan::Configuration::Default_Batch_Records,
 
-		Batch_Bytes:Hosted::FactScan::Configuration::Default_Batch_Bytes,
+		Batch_Bytes: Hosted::FactScan::Configuration::Default_Batch_Bytes,
 
-		Version:String::from("store-factscan-test/1"),
+		Version: String::from("store-factscan-test/1"),
 
-		Threads:0,
+		Threads: 0,
 	}
 }
 
 #[test]
 fn Fn() {
-
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "prune");
 
 	let Cache = Root.join("cache");

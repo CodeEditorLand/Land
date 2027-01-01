@@ -23,9 +23,8 @@ use ::Reactor::{ByteRing, Ring};
 struct Lcg(u64);
 
 impl Lcg {
-
 	/// Advance the generator and return a value in `0..bound`.
-	fn below(&mut self, bound:u64) -> u64 {
+	fn below(&mut self, bound: u64) -> u64 {
 		self.0 = self
 			.0
 			.wrapping_mul(6364136223846793005)
@@ -37,8 +36,7 @@ impl Lcg {
 
 #[test]
 fn Ring_Helpers_Peek_Get_Full_And_IntoIter() {
-
-	let mut ring:Ring<u32> = Ring::new(4);
+	let mut ring: Ring<u32> = Ring::new(4);
 
 	assert!(ring.is_empty());
 
@@ -81,7 +79,7 @@ fn Ring_Helpers_Peek_Get_Full_And_IntoIter() {
 	// Borrowed iteration, `&Ring` IntoIterator and `iter` agree.
 	assert_eq!(ring.iter().copied().collect::<Vec<_>>(), vec![2, 3, 4, 5]);
 
-	let borrowed:Vec<u32> = (&ring).into_iter().copied().collect();
+	let borrowed: Vec<u32> = (&ring).into_iter().copied().collect();
 
 	assert_eq!(borrowed, vec![2, 3, 4, 5]);
 
@@ -94,11 +92,11 @@ fn Ring_Helpers_Peek_Get_Full_And_IntoIter() {
 
 	assert_eq!(ring.iter().copied().collect::<Vec<_>>(), vec![2, 3, 4, 5]);
 
-	let owned:Vec<u32> = ring.into_iter().collect();
+	let owned: Vec<u32> = ring.into_iter().collect();
 
 	assert_eq!(owned, vec![2, 3, 4, 5]);
 
-	let empty:Ring<u32> = Ring::new(0);
+	let empty: Ring<u32> = Ring::new(0);
 
 	assert!(!empty.is_full());
 
@@ -113,17 +111,16 @@ fn Ring_Helpers_Peek_Get_Full_And_IntoIter() {
 
 #[test]
 fn Ring_Matches_Reference_Model_Under_Random_Operations() {
-
 	let mut rng = Lcg(0x5EED_1234_ABCD_9876);
 
 	for capacity in [0usize, 1, 2, 3, 7] {
-		let mut ring:Ring<u32> = Ring::new(capacity);
+		let mut ring: Ring<u32> = Ring::new(capacity);
 
-		let mut model:VecDeque<u32> = VecDeque::new();
+		let mut model: VecDeque<u32> = VecDeque::new();
 
-		let mut dropped:u64 = 0;
+		let mut dropped: u64 = 0;
 
-		let mut next_value:u32 = 0;
+		let mut next_value: u32 = 0;
 
 		for _ in 0..500 {
 			match rng.below(5) {
@@ -206,9 +203,9 @@ fn Ring_Matches_Reference_Model_Under_Random_Operations() {
 
 			assert_eq!(ring.get(model.len()), None);
 
-			let actual:Vec<u32> = ring.iter().copied().collect();
+			let actual: Vec<u32> = ring.iter().copied().collect();
 
-			let expected:Vec<u32> = model.iter().copied().collect();
+			let expected: Vec<u32> = model.iter().copied().collect();
 
 			assert_eq!(actual, expected);
 		}
@@ -217,17 +214,16 @@ fn Ring_Matches_Reference_Model_Under_Random_Operations() {
 
 #[test]
 fn ByteRing_Matches_Reference_Model_Under_Random_Chunks() {
-
 	let mut rng = Lcg(0x0BAD_F00D_DEAD_BEEF);
 
 	for capacity in [0usize, 1, 3, 8, 16] {
 		let mut ring = ByteRing::new(capacity);
 
-		let mut model:VecDeque<u8> = VecDeque::new();
+		let mut model: VecDeque<u8> = VecDeque::new();
 
-		let mut dropped:u64 = 0;
+		let mut dropped: u64 = 0;
 
-		let mut byte:u8 = 0;
+		let mut byte: u8 = 0;
 
 		for _ in 0..300 {
 			let length = rng.below(10) as usize;
@@ -266,9 +262,9 @@ fn ByteRing_Matches_Reference_Model_Under_Random_Chunks() {
 
 			assert_eq!(ring.peek_back(), model.back());
 
-			let actual:Vec<u8> = ring.iter().copied().collect();
+			let actual: Vec<u8> = ring.iter().copied().collect();
 
-			let expected:Vec<u8> = model.iter().copied().collect();
+			let expected: Vec<u8> = model.iter().copied().collect();
 
 			assert_eq!(actual, expected);
 

@@ -4,7 +4,7 @@
 ///
 /// Keyed by the constant `ClockKey`, because there is exactly one clock per
 /// store: a second one would be a second answer to "what round is it".
-pub const Const:TableDefinition<'static, &'static str, &'static [u8]> =
+pub const Const: TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Clock");
 
 use redb::TableDefinition;

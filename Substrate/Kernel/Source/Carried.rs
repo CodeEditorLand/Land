@@ -23,7 +23,8 @@
 //!   payload (address + bytes, key + node, coordinate + material); a record
 //!   that already stores its key does not need wrapping.
 //!
-//! Schema index: this file holds `Carried::KernelCarried` and declares its children.
+//! Schema index: this file holds `Carried::KernelCarried` and declares its
+//! children.
 
 pub mod IntoParts;
 
@@ -38,7 +39,6 @@ pub mod Verify;
 /// An identity paired with the item it carries.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct KernelCarried<Identity, Item> {
-
 	/// The identity the item is carried under.
 	pub Identity: Identity,
 

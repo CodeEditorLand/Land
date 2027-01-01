@@ -30,11 +30,10 @@ use std::{
 
 /// Recursively list files under `Directory`, ignoring scan errors.
 pub fn Fn(
-	Directory:&Path,
+	Directory: &Path,
 
-	Options:&super::Options::ScanOptionsRow<'_>,
+	Options: &super::Options::ScanOptionsRow<'_>,
 ) -> Vec<PathBuf> {
-
 	match Try(Directory, Options) {
 		Ok(Files) => Files,
 
@@ -44,12 +43,11 @@ pub fn Fn(
 
 /// Recursively list files under `Directory` in depth-first name-sorted order.
 pub fn Try(
-	Directory:&Path,
+	Directory: &Path,
 
-	Options:&super::Options::ScanOptionsRow<'_>,
+	Options: &super::Options::ScanOptionsRow<'_>,
 ) -> Result<Vec<PathBuf>, String> {
-
-	let mut Found:Vec<PathBuf> = Vec::new();
+	let mut Found: Vec<PathBuf> = Vec::new();
 
 	Visit(Directory, Options, &mut Found)?;
 
@@ -57,17 +55,16 @@ pub fn Try(
 }
 
 fn Visit(
-	Directory:&Path,
+	Directory: &Path,
 
-	Options:&super::Options::ScanOptionsRow<'_>,
+	Options: &super::Options::ScanOptionsRow<'_>,
 
-	Found:&mut Vec<PathBuf>,
+	Found: &mut Vec<PathBuf>,
 ) -> Result<(), String> {
-
 	let Entries = std::fs::read_dir(Directory)
 		.map_err(|Why| format!("{}: {Why}", Directory.display()))?;
 
-	let mut Paths:Vec<(OsString, PathBuf)> = Entries
+	let mut Paths: Vec<(OsString, PathBuf)> = Entries
 		.flatten()
 		.map(|Entry| (Entry.file_name(), Entry.path()))
 		.collect();
@@ -112,7 +109,6 @@ fn Visit(
 				.Skip_Directories
 				.iter()
 				.any(|Each| *Each == Name.as_str())
-
 			{
 				continue;
 			}
@@ -121,19 +117,15 @@ fn Visit(
 				.Skip_Directory_Prefix
 				.iter()
 				.any(|Prefix| Name.starts_with(*Prefix))
-
 			{
 				continue;
 			}
 
 			if let Some(Root) = Options.Root {
 				if !Options.Excluded.is_empty()
-
 					&& crate::Workspace::Excludes_Path(
 						Root,
-
 						Options.Excluded,
-
 						&Full,
 					) {
 					continue;
@@ -169,9 +161,7 @@ fn Visit(
 		}
 
 		if !Options.Suffixes.is_empty()
-
 			&& !Options.Suffixes.iter().any(|Suffix| Name.ends_with(*Suffix))
-
 		{
 			continue;
 		}

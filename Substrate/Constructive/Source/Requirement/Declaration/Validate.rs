@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Specs:&[Spec::DeclarationSpec]) -> Result<(), String>`: refuse an entry whose
-//!   `ID`, `Subject`, `Predicate`, `Expected` or `Gate` is empty or
+//! - `Fn(Specs:&[Spec::DeclarationSpec]) -> Result<(), String>`: refuse an
+//!   entry whose `ID`, `Subject`, `Predicate`, `Expected` or `Gate` is empty or
 //!   whitespace-only, and refuse a duplicate `ID`; the refusal names the
 //!   offending requirement and field.
 //! - `MUST` accept the complete, unique table (`Table::Spec::Const`).
@@ -14,27 +14,21 @@
 //!   test's question.
 
 /// Refuse an incomplete or duplicate requirement declaration.
-pub fn Fn(Specs:&[super::Spec::DeclarationSpec]) -> Result<(), String> {
-
+pub fn Fn(Specs: &[super::Spec::DeclarationSpec]) -> Result<(), String> {
 	let mut Seen = bbtree::unsync::BBTreeSet::new();
 
 	for Each in Specs {
 		for (Field, Value) in [
 			("ID", Each.ID),
-
 			("Subject", Each.Subject),
-
 			("Predicate", Each.Predicate),
-
 			("Expected", Each.Expected),
-
 			("Gate", Each.Gate),
 		] {
 			match Value.trim().is_empty() {
 				true => {
 					return Err(format!(
 						"requirement `{}` has an empty {Field}",
-
 						Each.ID
 					));
 				},
@@ -49,7 +43,6 @@ pub fn Fn(Specs:&[super::Spec::DeclarationSpec]) -> Result<(), String> {
 			false => {
 				return Err(format!(
 					"requirement `{}` is declared twice",
-
 					Each.ID
 				));
 			},
@@ -61,20 +54,23 @@ pub fn Fn(Specs:&[super::Spec::DeclarationSpec]) -> Result<(), String> {
 
 #[cfg(test)]
 mod Tests {
-	use super::super::{Spec::DeclarationSpec as Spec, Table::Spec::Const as Declared};
+	use super::super::{
+		Spec::DeclarationSpec as Spec,
+		Table::Spec::Const as Declared,
+	};
 
 	/// One complete requirement with the given id.
-	fn Valid(ID:&'static str) -> Spec {
+	fn Valid(ID: &'static str) -> Spec {
 		Spec {
 			ID,
 
-			Subject:"Build/test",
+			Subject: "Build/test",
 
-			Predicate:"P",
+			Predicate: "P",
 
-			Expected:"E",
+			Expected: "E",
 
-			Gate:"cargo test -p Build",
+			Gate: "cargo test -p Build",
 		}
 	}
 
@@ -108,15 +104,11 @@ mod Tests {
 	#[test]
 	fn Refuse_Empty_Fields_By_Name() {
 		for (Field, Each) in [
-			("Subject", Spec { Subject:"   ", ..Valid("No_Subject") }),
-
-			("Gate", Spec { Gate:"", ..Valid("No_Gate") }),
-
-			("ID", Spec { ID:"", ..Valid("x") }),
-
-			("Predicate", Spec { Predicate:" ", ..Valid("P") }),
-
-			("Expected", Spec { Expected:"\t", ..Valid("E") }),
+			("Subject", Spec { Subject: "   ", ..Valid("No_Subject") }),
+			("Gate", Spec { Gate: "", ..Valid("No_Gate") }),
+			("ID", Spec { ID: "", ..Valid("x") }),
+			("Predicate", Spec { Predicate: " ", ..Valid("P") }),
+			("Expected", Spec { Expected: "\t", ..Valid("E") }),
 		] {
 			let Row = crate::Carrier::Requirement_From(&Each);
 

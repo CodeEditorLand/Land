@@ -2,14 +2,13 @@
 
 /// Render the Terminal projection.
 pub fn Fn(
-	Element:&str,
+	Element: &str,
 
-	Revision:&str,
+	Revision: &str,
 
-	Rows:&[crate::Lifecycle::Terminal::Type],
+	Rows: &[crate::Lifecycle::Terminal::Type],
 ) -> String {
-
-	let Table:Vec<Vec<String>> = Rows
+	let Table: Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
 			vec![
@@ -25,13 +24,9 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
-
 		"Terminals",
-
 		Revision,
-
 		&["ID", "Owner", "Kind", "Trigger", "Code", "Cleanup"],
-
 		&Table,
 	)
 }

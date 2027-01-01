@@ -18,11 +18,9 @@
 ///
 /// Returns an error message when a character is not hexadecimal or the digit
 /// count is odd.
-pub fn Fn(Content:&str) -> Result<Vec<u8>, String> {
-
+pub fn Fn(Content: &str) -> Result<Vec<u8>, String> {
 	if let Some(Character) =
 		Content.chars().find(|Each| !Each.is_ascii_hexdigit())
-
 	{
 		return Err(format!("invalid hex digit '{Character}'"));
 	}

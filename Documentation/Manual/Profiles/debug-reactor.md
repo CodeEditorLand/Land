@@ -14,7 +14,7 @@
 
 This is the **Reactor variation** of the same route. It keeps the same route, preset, shell and compiler profile as the base build while adding `ReactorBackend` to the Cargo feature list and selecting the **Reactor** (`reactor`) icon. Use the base profile when you want the non-Reactor build.
 
-Use this as the general debug route on the Sidecar preset when you want a straightforward Tauri development build with the static workbench and the [Cocoon][Cocoon] 🦋 extension host.
+Use this as the general debug route on the Sidecar preset when you want a straightforward Tauri development build with the static workbench and the [`Cocoon`][Cocoon] 🦋 extension host.
 
 This profile selects the **Sidecar** preset and resolves to the `Mountain` shell with the **Reactor** icon (`reactor`). Its shell default flavor list is `RustOnly`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Static` [`Rest`][Rest] ⛱️ product.
 

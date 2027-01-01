@@ -29,9 +29,9 @@
 //!      the root through `Object::Sweep_Temps`;
 //!   5. records the shared `Metadata` summary for the root (best effort).
 //! - Every pass records corrupt entries removed by collection in the shared
-//!   process-local `Hosted::Cache::Metrics::Shared()` (`Observe_Corrupt_Removed`)
-//!   and expired entries (`Observe_Expired`) so corruption and expiry removals
-//!   are observable across every cache family.
+//!   process-local `Hosted::Cache::Metrics::Shared()`
+//!   (`Observe_Corrupt_Removed`) and expired entries (`Observe_Expired`) so
+//!   corruption and expiry removals are observable across every cache family.
 //! - Leased entries and the `Keep` entry are never evicted by any step;
 //!   non-canonical files are never touched; collection is best effort and a
 //!   contended lock leaves the cache intact.
@@ -57,74 +57,70 @@ use super::{
 /// Referenced content of one surviving entry set.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Content {
-
 	/// Content digests referenced below `objects/`.
-	pub Objects:BBTreeSet<String>,
+	pub Objects: BBTreeSet<String>,
 
 	/// Tree-manifest digests referenced below `trees/`.
-	pub Trees:BBTreeSet<String>,
+	pub Trees: BBTreeSet<String>,
 
 	/// Total referenced bytes the byte cap bounds.
-	pub Bytes:u64,
+	pub Bytes: u64,
 }
 
 /// What one collection pass removed and what remains.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Report {
-
 	/// Post-collection manager stats (on-disk entries, bytes and leases).
-	pub Snapshot:Snapshot,
+	pub Snapshot: Snapshot,
 
 	/// Dead entries evicted by the `Dead` predicate.
-	pub Dead:u64,
+	pub Dead: u64,
 
 	/// Dead, expired, corrupt-removed and over-cap entries evicted.
-	pub Evicted:u64,
+	pub Evicted: u64,
 
 	/// Entries expired by age or a closed session.
-	pub Expired:u64,
+	pub Expired: u64,
 
 	/// Corrupt entries removed by the manager collection.
-	pub Corrupt_Removed:u64,
+	pub Corrupt_Removed: u64,
 
 	/// Stale manager and atomic-write temp files removed.
-	pub Temps_Removed:u64,
+	pub Temps_Removed: u64,
 
 	/// Unreferenced content objects and manifests removed.
-	pub Objects_Removed:u64,
+	pub Objects_Removed: u64,
 
 	/// Referenced bytes remaining after collection.
-	pub Bytes:u64,
+	pub Bytes: u64,
 
 	/// Total records, temp files and objects removed.
-	pub Pruned:u64,
+	pub Pruned: u64,
 }
 
 /// Caller policy for one collection pass.
 pub struct Options<'a> {
-
 	/// Cache family label recorded in the shared metadata summary.
-	pub Label:&'a str,
+	pub Label: &'a str,
 
 	/// Protected entry key never evicted by the pass.
-	pub Keep:Option<&'a Key>,
+	pub Keep: Option<&'a Key>,
 
 	/// Entries whose backing output is gone and may be evicted immediately.
-	pub Dead:Option<&'a dyn Fn(&Envelope) -> bool>,
+	pub Dead: Option<&'a dyn Fn(&Envelope) -> bool>,
 
 	/// Decodes surviving entries into referenced content.
-	pub Content:&'a dyn Fn(&[Envelope]) -> Content,
+	pub Content: &'a dyn Fn(&[Envelope]) -> Content,
 
 	/// Sweep unreferenced canonical files below `objects/`.
-	pub Sweep_Objects:bool,
+	pub Sweep_Objects: bool,
 
 	/// Sweep unreferenced canonical manifests below `trees/`.
-	pub Sweep_Trees:bool,
+	pub Sweep_Trees: bool,
 }
 
 /// Run one bounded eviction, GC and orphan sweep pass.
-pub fn Run(Manager:&Manager, Options:Options<'_>) -> Report {
-
+pub fn Run(Manager: &Manager, Options: Options<'_>) -> Report {
 	let Limits = Manager.Policy().Limits;
 
 	let Root = Manager.Root().to_path_buf();
@@ -134,7 +130,7 @@ pub fn Run(Manager:&Manager, Options:Options<'_>) -> Report {
 	let mut Dead = 0u64;
 
 	if let Some(Predicate) = Options.Dead {
-		let mut Victims:Vec<Key> = Vec::new();
+		let mut Victims: Vec<Key> = Vec::new();
 
 		for Envelope in Manager.Entries() {
 			let Ok(Entry_Key) = Envelope.Key() else {
@@ -153,7 +149,6 @@ pub fn Run(Manager:&Manager, Options:Options<'_>) -> Report {
 		for Victim in Victims {
 			if matches!(
 				Manager.Evict(&Victim),
-
 				super::Manager::Evict::Removed | super::Manager::Evict::Absent
 			) {
 				Dead = Dead.saturating_add(1);
@@ -164,11 +159,11 @@ pub fn Run(Manager:&Manager, Options:Options<'_>) -> Report {
 	// Manager collection with the entry-byte cap disabled: `Max_Bytes` bounds
 	// referenced content enforced below, not entry envelope bytes.
 	let Count_Policy = Policy {
-		Limits:super::Limits { Max_Bytes:None, ..Limits },
+		Limits: super::Limits { Max_Bytes: None, ..Limits },
 
 		// The helper manager only runs collection; persistent retention keeps
 		// its drop from removing the owning manager's session marker.
-		Retention:super::Policy::Retention::Persistent,
+		Retention: super::Policy::Retention::Persistent,
 
 		..Manager.Policy().clone()
 	};
@@ -192,7 +187,7 @@ pub fn Run(Manager:&Manager, Options:Options<'_>) -> Report {
 
 	if let Some(Max_Bytes) = Limits.Max_Bytes {
 		if Content.Bytes > Max_Bytes {
-			let mut Order:Vec<(u64, String, Key)> = Entries
+			let mut Order: Vec<(u64, String, Key)> = Entries
 				.iter()
 				.filter_map(|Envelope| {
 					let Key = Envelope.Key().ok()?;
@@ -232,11 +227,8 @@ pub fn Run(Manager:&Manager, Options:Options<'_>) -> Report {
 	if Options.Sweep_Objects {
 		let Swept = super::Object::Sweep_In(
 			&Root,
-
 			super::Object::Directory,
-
 			&Content.Objects,
-
 			Limits.Temp_Grace,
 		);
 
@@ -248,11 +240,8 @@ pub fn Run(Manager:&Manager, Options:Options<'_>) -> Report {
 	if Options.Sweep_Trees {
 		let Swept = super::Object::Sweep_In(
 			&Root,
-
 			super::Object::Trees_Directory,
-
 			&Content.Trees,
-
 			Limits.Temp_Grace,
 		);
 
@@ -266,15 +255,13 @@ pub fn Run(Manager:&Manager, Options:Options<'_>) -> Report {
 
 	let _ = super::Metadata::Record(
 		&Root,
-
 		Options.Label,
-
 		&super::Metadata::Last {
 			Evicted,
 
-			Expired:Snapshot.Expired,
+			Expired: Snapshot.Expired,
 
-			Corrupt_Removed:Snapshot.Corrupt_Removed,
+			Corrupt_Removed: Snapshot.Corrupt_Removed,
 
 			Temps_Removed,
 
@@ -283,7 +270,8 @@ pub fn Run(Manager:&Manager, Options:Options<'_>) -> Report {
 	);
 
 	if Snapshot.Corrupt_Removed > 0 {
-		crate::Cache::Metrics::Shared().Observe_Corrupt_Removed(Snapshot.Corrupt_Removed);
+		crate::Cache::Metrics::Shared()
+			.Observe_Corrupt_Removed(Snapshot.Corrupt_Removed);
 	}
 
 	if Snapshot.Expired > 0 {
@@ -291,23 +279,23 @@ pub fn Run(Manager:&Manager, Options:Options<'_>) -> Report {
 	}
 
 	Report {
-		Snapshot:Manager.Stats(),
+		Snapshot: Manager.Stats(),
 
 		Dead,
 
 		Evicted,
 
-		Expired:Snapshot.Expired,
+		Expired: Snapshot.Expired,
 
-		Corrupt_Removed:Snapshot.Corrupt_Removed,
+		Corrupt_Removed: Snapshot.Corrupt_Removed,
 
 		Temps_Removed,
 
 		Objects_Removed,
 
-		Bytes:Content.Bytes,
+		Bytes: Content.Bytes,
 
-		Pruned:Evicted
+		Pruned: Evicted
 			.saturating_add(Temps_Removed)
 			.saturating_add(Objects_Removed),
 	}

@@ -2,10 +2,9 @@
 
 #[derive(Debug)]
 pub struct SupportKeyedItem {
+	pub Key: String,
 
-	pub Key:String,
-
-	pub Value:String,
+	pub Value: String,
 }
 
 #[path = "KeyedItem/ImplKeyedRow.rs"]

@@ -12,8 +12,7 @@
 //! - Does not format the tokens; `Pretty::Fn` parses and formats.
 
 /// Renders a token stream under a header comment.
-pub fn Fn(Tokens:TokenStream, Header:&str) -> String {
-
+pub fn Fn(Tokens: TokenStream, Header: &str) -> String {
 	match Header.is_empty() {
 		true => format!("{Tokens}\n"),
 

@@ -2,8 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Schema, Profile, &Struct) -> Digest::IdentityDigest`: seal the configuration
-//!   value under the `Configuration` question, the schema and the profile.
+//! - `Fn(Schema, Profile, &Struct) -> Digest::IdentityDigest`: seal the
+//!   configuration value under the `Configuration` question, the schema and the
+//!   profile.
 //! - `MUST` derive the namespace from `Domain::Name::Fn` with the
 //!   `Configuration` question (mechanism: fixed call).
 //! - Refuses a rendered summary: the digest is taken over the value (mechanism:
@@ -23,18 +24,15 @@
 
 /// The configuration digest of one value.
 pub fn Fn(
-	Schema:Schema::IdentitySchema,
+	Schema: Schema::IdentitySchema,
 
-	Profile:Profile::IdentityProfile,
+	Profile: Profile::IdentityProfile,
 
-	Configuration:&super::IdentityConfigurationRow,
+	Configuration: &super::IdentityConfigurationRow,
 ) -> Digest::IdentityDigest {
-
 	let Name = Domain::Name::Fn(
 		Domain::Question::DomainQuestion::Configuration,
-
 		&Schema,
-
 		Profile,
 	);
 

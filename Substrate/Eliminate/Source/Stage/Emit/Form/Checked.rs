@@ -7,15 +7,14 @@
 ///
 /// Returns `Error::ContractErrorEnum::Parse`/`Script` for unparseable source.
 pub fn Fn(
-	At:&Path,
+	At: &Path,
 
-	Text:&str,
+	Text: &str,
 
-	Validate:TypeScript::Validator::TypeScriptValidator,
+	Validate: TypeScript::Validator::TypeScriptValidator,
 
-	Producer:&str,
+	Producer: &str,
 ) -> Result::ContractResultType<String> {
-
 	super::Transform::Fn(At, Text, Some(Validate), Producer)
 }
 

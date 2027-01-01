@@ -104,15 +104,14 @@ Recipes! {
 /// `Element/*` and `Substrate/Store`; otherwise `Dir` is the Element's crate
 /// directory and its `Model/*.md` files are the projection list.
 pub fn Fn(
-	Store:&Path,
+	Store: &Path,
 
-	Element:&str,
+	Element: &str,
 
-	Dir:&Path,
+	Dir: &Path,
 ) -> Result<Vec<PathBuf>, String> {
-
 	if Element == "All" || Element == "all" {
-		let mut All:Vec<PathBuf> = Vec::new();
+		let mut All: Vec<PathBuf> = Vec::new();
 
 		for (Name, At) in Discover::Fn(Dir)? {
 			All.extend(Fn(Store, &Name, &At)?);
@@ -125,15 +124,13 @@ pub fn Fn(
 
 	S!(Guard(
 		ModelDir.is_dir(),
-
 		format!(
 			"element `{Element}` has no Model directory at {}",
-
 			ModelDir.display()
 		)
 	));
 
-	let mut Files:Vec<(String, Recipe)> = Vec::new();
+	let mut Files: Vec<(String, Recipe)> = Vec::new();
 
 	for Entry in S!(Context(std::fs::read_dir(&ModelDir), ModelDir.display()))?
 	{
@@ -169,16 +166,16 @@ pub fn Fn(
 	// Each Model file is its own store read, render and write, so the files
 	// run on rayon's pool; the outputs are collected in file order and the
 	// receipt is recorded once, after every write landed.
-	let Rendered:Vec<Result<PathBuf, String>> = Files
+	let Rendered: Vec<Result<PathBuf, String>> = Files
 		.par_iter()
-		.map(|(File, Recipe):&(String, Recipe)| -> Result<PathBuf, String> {
+		.map(|(File, Recipe): &(String, Recipe)| -> Result<PathBuf, String> {
 			let Text = Render::Fn(Store, Element, Recipe.clone())?;
 
 			Projective::File::Write::Fn(Dir, File.as_str(), &Text)
 		})
 		.collect();
 
-	let mut Out:Vec<PathBuf> = Vec::new();
+	let mut Out: Vec<PathBuf> = Vec::new();
 
 	for Each in Rendered {
 		Out.push(Each?);

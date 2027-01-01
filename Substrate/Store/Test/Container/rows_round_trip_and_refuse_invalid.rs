@@ -2,65 +2,64 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("carrier-container");
 
 	let Row = Container::Type {
-		ID:String::from("container:test"),
+		ID: String::from("container:test"),
 
-		Kind:String::from("SurfaceDescriptor"),
+		Kind: String::from("SurfaceDescriptor"),
 
-		Body:String::from("body"),
+		Body: String::from("body"),
 
-		Status:Carrier::NoticeStatus::Enum::Verified,
+		Status: Carrier::NoticeStatus::Enum::Verified,
 
-		Authority:String::from("Owner"),
+		Authority: String::from("Owner"),
 
-		Rule:Carrier::RuleFields::default(),
+		Rule: Carrier::RuleFields::default(),
 
-		Origin:Carrier::OriginFields::default(),
+		Origin: Carrier::OriginFields::default(),
 
-		Measure:Carrier::ContainerMeasure::default(),
+		Measure: Carrier::ContainerMeasure::default(),
 
-		Context:Carrier::ContextFields::default(),
+		Context: Carrier::ContextFields::default(),
 
-		Channel:Carrier::Channel::default(),
+		Channel: Carrier::Channel::default(),
 
-		Link:Carrier::LinkFields::default(),
+		Link: Carrier::LinkFields::default(),
 
-		Ability:Carrier::AbilityFields::default(),
+		Ability: Carrier::AbilityFields::default(),
 
-		View:Carrier::ViewFields::default(),
+		View: Carrier::ViewFields::default(),
 
-		Store:Carrier::StoreFields::default(),
+		Store: Carrier::StoreFields::default(),
 
-		Layout:Carrier::LayoutFields::default(),
+		Layout: Carrier::LayoutFields::default(),
 
-		Wire:Carrier::WireFields::default(),
+		Wire: Carrier::WireFields::default(),
 
-		Shape:Carrier::ShapeFields::default(),
+		Shape: Carrier::ShapeFields::default(),
 
-		Facets:vec![Carrier::FacetRow::Struct {
-			ID:String::from("container:test/Identity"),
+		Facets: vec![Carrier::FacetRow::Struct {
+			ID: String::from("container:test/Identity"),
 
-			Facet:Carrier::NoticeFacet::Enum::Identity,
+			Facet: Carrier::NoticeFacet::Enum::Identity,
 
-			Subject:String::from("container:test"),
+			Subject: String::from("container:test"),
 
-			Name:String::from("Identity"),
+			Name: String::from("Identity"),
 
-			Value:String::from("x"),
+			Value: String::from("x"),
 
-			Source:String::from("test"),
+			Source: String::from("test"),
 
-			Provenance:String::from("Maintain.Test"),
+			Provenance: String::from("Maintain.Test"),
 
-			Weight:1,
+			Weight: 1,
 		}],
 
-		Provenance:String::from("Maintain.Test"),
+		Provenance: String::from("Maintain.Test"),
 
-		SourceDigest:String::new(),
+		SourceDigest: String::new(),
 	};
 
 	Container::Write(&At, &[Row.clone()]).expect("write");
@@ -77,7 +76,6 @@ fn Fn() {
 
 	assert!(
 		Container::Write(&At, &[Bad]).is_err(),
-
 		"a facet naming another subject is refused"
 	);
 
@@ -88,28 +86,26 @@ fn Fn() {
 	assert!(
 		ContainerChannel::Write(
 			&At,
-
 			&[ContainerChannel::Type {
-				ID:String::from("channel:test"),
+				ID: String::from("channel:test"),
 
 				Channel,
 
-				Provenance:String::from("test"),
+				Provenance: String::from("test"),
 			}],
 		)
 		.is_err(),
-
 		"a channel whose ChannelID differs from the row id is refused"
 	);
 
 	let Placeholder = Carrier::PlaceholderFields::Struct {
-		Slot:String::from("slot"),
+		Slot: String::from("slot"),
 
-		State:Carrier::PlaceholderState::Enum::Resolved,
+		State: Carrier::PlaceholderState::Enum::Resolved,
 
-		Resolution:String::new(),
+		Resolution: String::new(),
 
-		Provenance:String::from("test"),
+		Provenance: String::from("test"),
 
 		..Carrier::PlaceholderFields::Struct::default()
 	};
@@ -117,47 +113,46 @@ fn Fn() {
 	assert!(
 		ContainerPlaceholder::Write(
 			&At,
-
 			&[ContainerPlaceholder::Type {
-				ID:String::from("placeholder:test"),
+				ID: String::from("placeholder:test"),
 
 				Placeholder,
 			}],
 		)
 		.is_err(),
-
 		"a resolved placeholder without a resolution identity is refused"
 	);
 
 	let Measurement = ContainerMeasurement::Type {
-		ID:String::from("measurement:test"),
+		ID: String::from("measurement:test"),
 
-		Subject:String::from("container:test"),
+		Subject: String::from("container:test"),
 
-		Dimension:Carrier::ContainerDimension::Enum::Coverage,
+		Dimension: Carrier::ContainerDimension::Enum::Coverage,
 
-		Unit:Carrier::ContainerUnit,
+		Unit: Carrier::ContainerUnit,
 
-		Count:Carrier::ContainerCount::One(),
+		Count: Carrier::ContainerCount::One(),
 
-		Weight:Carrier::ContainerWeight::Zero(),
+		Weight: Carrier::ContainerWeight::Zero(),
 
-		Ratio:Carrier::ContainerRatio::Coverage(
+		Ratio: Carrier::ContainerRatio::Coverage(
 			Carrier::ContainerCount::One(),
-
 			Carrier::ContainerCount::Zero(),
 		),
 
-		Score:Carrier::ContainerScore::New(100.0, Carrier::ContainerWeight::Zero()),
+		Score: Carrier::ContainerScore::New(
+			100.0,
+			Carrier::ContainerWeight::Zero(),
+		),
 
-		Provenance:String::from("test"),
+		Provenance: String::from("test"),
 
-		SourceDigest:String::new(),
+		SourceDigest: String::new(),
 	};
 
 	assert!(
 		ContainerMeasurement::Write(&At, &[Measurement.clone()]).is_err(),
-
 		"a positive numerator without a denominator is refused"
 	);
 
@@ -165,21 +160,21 @@ fn Fn() {
 
 	Good.Ratio = Carrier::ContainerRatio::Coverage(
 		Carrier::ContainerCount::One(),
-
 		Carrier::ContainerCount::One(),
 	);
 
-	ContainerMeasurement::Write(&At, &[Good.clone()]).expect("valid measurement");
+	ContainerMeasurement::Write(&At, &[Good.clone()])
+		.expect("valid measurement");
 
 	let mut Bad_Score = Good.clone();
 
 	Bad_Score.ID = String::from("measurement:score");
 
-	Bad_Score.Score = Carrier::ContainerScore::New(200.0, Carrier::ContainerWeight::Zero());
+	Bad_Score.Score =
+		Carrier::ContainerScore::New(200.0, Carrier::ContainerWeight::Zero());
 
 	assert!(
 		ContainerMeasurement::Write(&At, &[Bad_Score]).is_err(),
-
 		"a score outside 0..=100 is refused"
 	);
 
@@ -188,6 +183,11 @@ fn Fn() {
 
 use std::path::PathBuf;
 
-use LibraryStore::Knowledge::{Container, ContainerChannel, ContainerMeasurement, ContainerPlaceholder};
+use LibraryStore::Knowledge::{
+	Container,
+	ContainerChannel,
+	ContainerMeasurement,
+	ContainerPlaceholder,
+};
 
 use crate::Support::Shared::Scratch::Fn as Scratch;

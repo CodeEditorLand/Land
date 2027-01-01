@@ -4,16 +4,15 @@
 //!
 //! - `Fn` provides the `Rail_Row` fixture.
 
-pub fn Fn(ID:&str, State:&str) -> Rail {
-
+pub fn Fn(ID: &str, State: &str) -> Rail {
 	Rail {
-		Digest:String::from("digest"),
+		Digest: String::from("digest"),
 
-		ID:String::from(ID),
+		ID: String::from(ID),
 
-		Seq:1,
+		Seq: 1,
 
-		State:String::from(State),
+		State: String::from(State),
 	}
 }
 

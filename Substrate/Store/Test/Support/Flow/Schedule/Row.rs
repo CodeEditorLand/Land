@@ -4,18 +4,17 @@
 //!
 //! - `Fn` provides the `Row` fixture.
 
-pub fn Fn(ID:&str, At:&str, Repeat:&str) -> Schedule::Type {
-
+pub fn Fn(ID: &str, At: &str, Repeat: &str) -> Schedule::Type {
 	Schedule::Type {
-		At:At.to_string(),
+		At: At.to_string(),
 
-		ID:ID.to_string(),
+		ID: ID.to_string(),
 
-		Kind:"Reducer".to_string(),
+		Kind: "Reducer".to_string(),
 
-		Repeat:Repeat.to_string(),
+		Repeat: Repeat.to_string(),
 
-		Target:"Key::Collect".to_string(),
+		Target: "Key::Collect".to_string(),
 	}
 }
 

@@ -1,7 +1,6 @@
 //! # LibraryStore::Test::Derived::digest_compatibility: legacy metadata stays readable, tampering is refused
 
-fn Metadata_Value(Store:&std::path::Path, Key:&str) -> Option<Vec<u8>> {
-
+fn Metadata_Value(Store: &std::path::Path, Key: &str) -> Option<Vec<u8>> {
 	let DB = redb::Database::open(Store).expect("opens");
 
 	let Read = DB.begin_read().expect("begins");
@@ -17,20 +16,16 @@ fn Metadata_Value(Store:&std::path::Path, Key:&str) -> Option<Vec<u8>> {
 	Table.get(Key).expect("gets").map(|Guard| Guard.value().to_vec())
 }
 
-fn Put_Metadata(Store:&std::path::Path, Key:&str, Bytes:&[u8]) {
-
+fn Put_Metadata(Store: &std::path::Path, Key: &str, Bytes: &[u8]) {
 	let DB = redb::Database::open(Store).expect("opens");
 
 	let Write = DB.begin_write().expect("begins");
 
 	{
-		let Metadata:redb::TableDefinition<
+		let Metadata: redb::TableDefinition<
 			'static,
-
 			&'static str,
-
 			&'static [u8],
-
 		> = redb::TableDefinition::new("Metadata");
 
 		let mut Table = Write.open_table(Metadata).expect("opens");
@@ -41,20 +36,16 @@ fn Put_Metadata(Store:&std::path::Path, Key:&str, Bytes:&[u8]) {
 	Write.commit().expect("commits");
 }
 
-fn Remove_Metadata(Store:&std::path::Path, Key:&str) {
-
+fn Remove_Metadata(Store: &std::path::Path, Key: &str) {
 	let DB = redb::Database::open(Store).expect("opens");
 
 	let Write = DB.begin_write().expect("begins");
 
 	{
-		let Metadata:redb::TableDefinition<
+		let Metadata: redb::TableDefinition<
 			'static,
-
 			&'static str,
-
 			&'static [u8],
-
 		> = redb::TableDefinition::new("Metadata");
 
 		let mut Table = Write.open_table(Metadata).expect("opens");
@@ -65,8 +56,7 @@ fn Remove_Metadata(Store:&std::path::Path, Key:&str) {
 	Write.commit().expect("commits");
 }
 
-fn Put_Row(Store:&std::path::Path, Key:&str, Bytes:&[u8]) {
-
+fn Put_Row(Store: &std::path::Path, Key: &str, Bytes: &[u8]) {
 	let DB = redb::Database::open(Store).expect("opens");
 
 	let Write = DB.begin_write().expect("begins");
@@ -86,44 +76,45 @@ fn Put_Row(Store:&std::path::Path, Key:&str, Bytes:&[u8]) {
 
 #[test]
 fn Fn() {
-
 	let Store = crate::Support::Shared::Scratch::Fn("derived-digest");
 
 	let Valid = Row::DerivedRowType {
-		Kind:Kind::DerivedKindEnum::MainThreadProtocol,
+		Kind: Kind::DerivedKindEnum::MainThreadProtocol,
 
-		Key:String::from("protocol.sample"),
+		Key: String::from("protocol.sample"),
 
-		Values:vec![
+		Values: vec![
 			Column::DerivedColumn {
-				Name:String::from("Direction"),
+				Name: String::from("Direction"),
 
-				Value:Value::DerivedValueEnum::Text(String::from("CocoonToMain")),
+				Value: Value::DerivedValueEnum::Text(String::from(
+					"CocoonToMain",
+				)),
 			},
-
 			Column::DerivedColumn {
-				Name:String::from("ParameterShape"),
+				Name: String::from("ParameterShape"),
 
-				Value:Value::DerivedValueEnum::TextList(vec![String::from("id")]),
+				Value: Value::DerivedValueEnum::TextList(vec![String::from(
+					"id",
+				)]),
 			},
-
 			Column::DerivedColumn {
-				Name:String::from("Event"),
+				Name: String::from("Event"),
 
-				Value:Value::DerivedValueEnum::Flag(true),
+				Value: Value::DerivedValueEnum::Flag(true),
 			},
 		],
 
-		Provenance:String::from("Test.Derived"),
+		Provenance: String::from("Test.Derived"),
 
-		Source_Digest:String::new(),
+		Source_Digest: String::new(),
 	};
 
 	Publish::Fn(&Store, &[Valid.clone()]).expect("publishes");
 
 	assert_eq!(
-		Read::Fn(&Store, Kind::DerivedKindEnum::MainThreadProtocol).expect("reads"),
-
+		Read::Fn(&Store, Kind::DerivedKindEnum::MainThreadProtocol)
+			.expect("reads"),
 		vec![Valid.clone()]
 	);
 
@@ -132,7 +123,7 @@ fn Fn() {
 			.expect("metadata row");
 
 	// Legacy metadata without Digest, DigestAlgorithm or Rows stays readable.
-	let mut Legacy:serde_json::Value =
+	let mut Legacy: serde_json::Value =
 		LibraryStore::Foundation::Metadata::Decode(&Original).expect("decodes");
 
 	if let Some(Object) = Legacy.as_object_mut() {
@@ -145,30 +136,25 @@ fn Fn() {
 
 	Put_Metadata(
 		&Store,
-
 		"Metadata/derived/MainThreadProtocol",
-
 		&serde_json::to_vec(&Legacy).expect("encodes"),
 	);
 
 	assert_eq!(
 		Read::Fn(&Store, Kind::DerivedKindEnum::MainThreadProtocol)
 			.expect("legacy metadata readable"),
-
 		vec![Valid.clone()]
 	);
 
 	// A digest mismatch is refused by Read and reported by Audit.
-	let mut Bad_Digest:serde_json::Value =
+	let mut Bad_Digest: serde_json::Value =
 		LibraryStore::Foundation::Metadata::Decode(&Original).expect("decodes");
 
 	Bad_Digest["Digest"] = serde_json::Value::String("0".repeat(64));
 
 	Put_Metadata(
 		&Store,
-
 		"Metadata/derived/MainThreadProtocol",
-
 		&serde_json::to_vec(&Bad_Digest).expect("encodes"),
 	);
 
@@ -182,12 +168,11 @@ fn Fn() {
 			.expect("audits")
 			.iter()
 			.any(|Each| Each.contains("digest")),
-
 		"audit reports the digest mismatch"
 	);
 
 	// An unknown digest algorithm is refused by Read and reported by Audit.
-	let mut Bad_Algorithm:serde_json::Value =
+	let mut Bad_Algorithm: serde_json::Value =
 		LibraryStore::Foundation::Metadata::Decode(&Original).expect("decodes");
 
 	Bad_Algorithm["DigestAlgorithm"] =
@@ -195,9 +180,7 @@ fn Fn() {
 
 	Put_Metadata(
 		&Store,
-
 		"Metadata/derived/MainThreadProtocol",
-
 		&serde_json::to_vec(&Bad_Algorithm).expect("encodes"),
 	);
 
@@ -211,21 +194,18 @@ fn Fn() {
 			.expect("audits")
 			.iter()
 			.any(|Each| Each.contains("digest algorithm")),
-
 		"audit reports the unknown algorithm"
 	);
 
 	// A row-count mismatch is refused by Read and reported by Audit.
-	let mut Bad_Count:serde_json::Value =
+	let mut Bad_Count: serde_json::Value =
 		LibraryStore::Foundation::Metadata::Decode(&Original).expect("decodes");
 
 	Bad_Count["Rows"] = serde_json::Value::from(2u64);
 
 	Put_Metadata(
 		&Store,
-
 		"Metadata/derived/MainThreadProtocol",
-
 		&serde_json::to_vec(&Bad_Count).expect("encodes"),
 	);
 
@@ -239,7 +219,6 @@ fn Fn() {
 			.expect("audits")
 			.iter()
 			.any(|Each| Each.contains("metadata rows")),
-
 		"audit reports the row-count mismatch"
 	);
 
@@ -260,7 +239,6 @@ fn Fn() {
 			.expect("audits")
 			.iter()
 			.any(|Each| Each.contains("does not decode")),
-
 		"audit reports the corrupted row"
 	);
 
@@ -281,7 +259,6 @@ fn Fn() {
 	assert_eq!(
 		Read::Fn(&Store, Kind::DerivedKindEnum::MainThreadProtocol)
 			.expect("reads after repair"),
-
 		vec![Valid]
 	);
 
@@ -291,7 +268,6 @@ fn Fn() {
 }
 
 use redb::{ReadableDatabase, ReadableTable};
-
 use LibraryStore::Derived::{
 	Audit,
 	Codec,

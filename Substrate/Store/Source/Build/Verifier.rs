@@ -16,20 +16,17 @@
 
 /// Verify one binary against one composition's manifest; returns (clean, text).
 pub fn Fn(
-	Store:&Path,
+	Store: &Path,
 
-	Composition:&str,
+	Composition: &str,
 
-	Binary:&Path,
+	Binary: &Path,
 ) -> Result<(bool, String), String> {
-
 	let Manifests = crate::Build::Manifest::Read(Store)?;
 
 	let Manifest = S!(Let_Some(
 		Manifests.iter().find(|Each| Each.Composition == Composition),
-
 		Manifest,
-
 		{
 			return Err(format!("manifest `{Composition}` is absent"));
 		}
@@ -52,37 +49,30 @@ pub fn Fn(
 
 	let Digest = Operational::Seal::Digest::Fn(&[
 		&Report.Composition,
-
 		&Bytes,
-
 		&Hits,
-
 		&Included,
-
 		&Tokens,
 	]);
 
 	crate::Workflow::Receipt::Write_With(
 		Store,
-
 		&[crate::Workflow::Receipt::Type {
-			Element:String::from("Build"),
+			Element: String::from("Build"),
 
-			Gate:String::from("Manifest::Verify"),
+			Gate: String::from("Manifest::Verify"),
 
-			ID:format!("manifest:{}", Report.Composition),
+			ID: format!("manifest:{}", Report.Composition),
 
-			Output:Digest,
+			Output: Digest,
 
-			Revision:Report.Composition.clone(),
+			Revision: Report.Composition.clone(),
 
-			Rule:String::from("manifest:verify"),
+			Rule: String::from("manifest:verify"),
 
-			Verdict:String::from(if Clean { "admitted" } else { "refused" }),
+			Verdict: String::from(if Clean { "admitted" } else { "refused" }),
 		}],
-
 		"manifest:verify",
-
 		"receipts",
 	)?;
 
@@ -92,15 +82,10 @@ pub fn Fn(
 		"verify	{} bytes {} forbidden_hits {} missing_included {} \
 		 missing_tokens {} => {}",
 		Report.Composition,
-
 		Report.Binary_Bytes,
-
 		Report.Forbidden_Hits.len(),
-
 		Report.Missing_Included.len(),
-
 		Report.Missing_Tokens.len(),
-
 		if Clean { "admitted" } else { "refused" }
 	));
 

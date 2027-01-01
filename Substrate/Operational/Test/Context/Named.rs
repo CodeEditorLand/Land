@@ -2,15 +2,15 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Name>, <Seed>) -> Type::OperationalContextRow` MUST build an anonymous context row
-//!   named for the test with `Database = "store-owner"` and the given seed.
+//! - `Fn(<Name>, <Seed>) -> Type::OperationalContextRow` MUST build an
+//!   anonymous context row named for the test with `Database = "store-owner"`
+//!   and the given seed.
 //!
 //! ## Limits
 //!
 //! - Test helper only.
 
-pub(super) fn Fn(Name:&str, Seed:u64) -> Type {
-
+pub(super) fn Fn(Name: &str, Seed: u64) -> Type {
 	let mut Out = Anonymous::Fn();
 
 	Out.Body.Sender = Name.to_string();

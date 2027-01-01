@@ -4,17 +4,16 @@
 /// the input/output digests observed at admission. An admitted candidate
 /// without provenance is refused by `Candidate_Admitted_Has_Digests`.
 pub fn Fn(
-	Store:&std::path::Path,
+	Store: &std::path::Path,
 
-	ID:&str,
+	ID: &str,
 
-	Tool:&str,
+	Tool: &str,
 
-	Input:&str,
+	Input: &str,
 
-	Output:&str,
+	Output: &str,
 ) -> Result<Type, String> {
-
 	if Tool.is_empty() || Input.is_empty() || Output.is_empty() {
 		return Err(String::from(
 			"admission needs a tool, an input digest and an output digest",

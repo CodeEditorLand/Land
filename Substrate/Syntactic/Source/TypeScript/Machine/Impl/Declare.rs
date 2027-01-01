@@ -1,14 +1,15 @@
 //! # Syntactic::TypeScript::Machine::Impl::Declare: Declare
 
 impl super::super::super::TypeScriptMachine {
-
 	/// Parse one authored `declare var Name: Type;` declaration into a typed
 	/// patch.
 	///
 	/// # Errors
 	///
 	/// Returns a refusal when the text is not a parseable `declare var`.
-	pub fn Declare(Text:&str) -> Result<Model::Declare::Patch::DeclarePatch, String> {
+	pub fn Declare(
+		Text: &str,
+	) -> Result<Model::Declare::Patch::DeclarePatch, String> {
 		if !Text.trim_start().starts_with("declare var ") {
 			return Err(format!(
 				"TypeScript machine: `{Text}` is not a declare var declaration"
@@ -19,9 +20,7 @@ impl super::super::super::TypeScriptMachine {
 
 		let Parsed = crate::TypeScript::Parse::Fn::Fn(
 			&Allocator,
-
 			Text,
-
 			SourceType::ts(),
 		);
 
@@ -83,15 +82,17 @@ impl super::super::super::TypeScriptMachine {
 				continue;
 			}
 
-			return Ok(Model::Declare::Patch::New(Model::Declare::Patch::Body {
-				Name:ID.to_string(),
-				Value:Model::Value::ModelValueEnum::Raw(String::new()),
-				Kind:Model::Declare::Kind::DeclareKindEnum::Declare,
-				Export:false,
-				Doc:None,
-				Type:Some(Type),
-				Members:Vec::new(),
-			}));
+			return Ok(Model::Declare::Patch::New(
+				Model::Declare::Patch::Body {
+					Name: ID.to_string(),
+					Value: Model::Value::ModelValueEnum::Raw(String::new()),
+					Kind: Model::Declare::Kind::DeclareKindEnum::Declare,
+					Export: false,
+					Doc: None,
+					Type: Some(Type),
+					Members: Vec::new(),
+				},
+			));
 		}
 
 		Err(format!(
@@ -103,7 +104,6 @@ impl super::super::super::TypeScriptMachine {
 use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -129,9 +129,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{Machine::Entry::Declare::Fn as Declare, Model};

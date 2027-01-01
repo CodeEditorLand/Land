@@ -19,7 +19,8 @@
 //!   `Option<Value>`); it is not the universal `Carrier::Container<Subject:
 //!   Kind>` row.
 //!
-//! Schema index: this file holds `Optional::KernelOptional` and declares its children.
+//! Schema index: this file holds `Optional::KernelOptional` and declares its
+//! children.
 
 pub mod Get;
 
@@ -34,7 +35,6 @@ pub mod Take;
 /// An optional holding zero or one owned value.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum KernelOptional<T> {
-
 	Empty(),
 
 	Full(T),

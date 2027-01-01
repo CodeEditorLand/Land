@@ -15,26 +15,20 @@
 
 /// Validate one rule row at write.
 pub fn Fn(
-	_Store:&std::path::Path,
+	_Store: &std::path::Path,
 
-	Each:&crate::Projection::Rule::Type,
+	Each: &crate::Projection::Rule::Type,
 ) -> Result<(), String> {
-
 	Operational::Seal::Require::Fn(
 		"a rule",
-
 		&[("ID", &Each.ID), ("Target", &Each.Target), ("Kind", &Each.Kind)],
 	)?;
 
 	Operational::Seal::One_Of::Fn(
 		"rule",
-
 		&Each.ID,
-
 		"kind",
-
 		&Each.Kind,
-
 		&["All", "Any", "Not", "Implies", "Unless"],
 	)?;
 
@@ -52,11 +46,8 @@ pub fn Fn(
 		if Each.Inputs.len() != Needed {
 			return Err(format!(
 				"rule `{}` kind `{}` needs {Needed} input(s), got {}",
-
 				Each.ID,
-
 				Each.Kind,
-
 				Each.Inputs.len()
 			));
 		}
@@ -64,11 +55,8 @@ pub fn Fn(
 
 	Operational::Seal::Sealed::Fn(
 		"rule",
-
 		&Each.ID,
-
 		&Each.Digest,
-
 		&crate::Projection::Rule::Digest::Fn(Each),
 	)?;
 

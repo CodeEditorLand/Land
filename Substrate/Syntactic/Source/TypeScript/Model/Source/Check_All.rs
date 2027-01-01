@@ -5,9 +5,11 @@
 /// # Errors
 ///
 /// Returns the first collision reason.
-pub fn Fn(Source:&super::ModelSourceRow, Patches:&[Patch]) -> Result<(), String> {
-
-	let mut Earlier:Vec<String> = Vec::new();
+pub fn Fn(
+	Source: &super::ModelSourceRow,
+	Patches: &[Patch],
+) -> Result<(), String> {
+	let mut Earlier: Vec<String> = Vec::new();
 
 	for Each in Patches {
 		super::Check::Fn(Source, Each, &Earlier)?;

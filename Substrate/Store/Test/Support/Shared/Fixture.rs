@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `SharedFixture` holds the fixture root; `New`, `Store`, `Tree`, `Dir` and `File`
-//!   create and address its scratch store, seeded `tree/` and files.
+//! - `SharedFixture` holds the fixture root; `New`, `Store`, `Tree`, `Dir` and
+//!   `File` create and address its scratch store, seeded `tree/` and files.
 //! - `Drop` removes the fixture directory tree.
 //!
 //! ## Limits
@@ -32,9 +32,8 @@ pub mod Tree;
 /// A scratch directory with a seeded `tree/` and a store path, removed when the
 /// value drops: the shared shape the fixture-based tests used to repeat.
 pub struct SharedFixture {
-
 	/// The fixture's scratch root directory; removed when the value drops.
-	pub Root:PathBuf,
+	pub Root: PathBuf,
 }
 
 use std::path::PathBuf;

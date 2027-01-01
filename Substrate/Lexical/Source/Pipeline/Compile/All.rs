@@ -1,12 +1,11 @@
 //! # Lexical::Pipeline::Compile::All: All
 
 /// Every `L!` block in one source file, compiled in source order.
-pub fn Fn(Source:&str) -> Result<Vec<Table>, String> {
-
+pub fn Fn(Source: &str) -> Result<Vec<Table>, String> {
 	let Stream =
 		Source.parse::<Stream>().map_err(|Why| format!("lex error: {Why}"))?;
 
-	let mut Groups:Vec<Pm_Group> = Vec::new();
+	let mut Groups: Vec<Pm_Group> = Vec::new();
 
 	Collect(&Stream, &mut Groups);
 

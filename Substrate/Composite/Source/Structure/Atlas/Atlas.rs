@@ -3,12 +3,11 @@
 /// One sorted node set with its digest.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AtlasAtlas {
-
 	/// Nodes sorted by id.
-	pub Nodes:Vec<Node::Struct>,
+	pub Nodes: Vec<Node::Struct>,
 
 	/// SHA-256 over the canonical text.
-	pub Digest:String,
+	pub Digest: String,
 }
 
 pub mod Check;

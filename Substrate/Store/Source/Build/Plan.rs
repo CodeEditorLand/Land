@@ -59,34 +59,32 @@ Family! {
 
 /// Ingest a plan file into the store: read the text, digest it, upsert the row.
 pub fn Ingest(
-	Store:&Path,
+	Store: &Path,
 
-	ID:&str,
+	ID: &str,
 
-	File:&Path,
+	File: &Path,
 
-	Revision:&str,
+	Revision: &str,
 
-	Derivation:&str,
+	Derivation: &str,
 ) -> Result<usize, String> {
-
 	let Text = S!(Context(std::fs::read_to_string(File), File.display()))?;
 
 	let Digest = Projective::File::Digest_Of::Fn(&Text);
 
 	Write(
 		Store,
-
 		&[Type {
-			Derivation:Derivation.to_string(),
+			Derivation: Derivation.to_string(),
 
 			Digest,
 
-			ID:ID.to_string(),
+			ID: ID.to_string(),
 
-			Revision:Revision.to_string(),
+			Revision: Revision.to_string(),
 
-			Schema:String::from("Land.BehaviouralIR/0"),
+			Schema: String::from("Land.BehaviouralIR/0"),
 
 			Text,
 		}],

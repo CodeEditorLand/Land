@@ -3,13 +3,12 @@
 /// Whether a composition provides a capability named by id, looking the
 /// capability up for its tree.
 pub fn Fn(
-	Capabilities:&[crate::Contract::Capability::Type],
+	Capabilities: &[crate::Contract::Capability::Type],
 
-	Composition:&Type,
+	Composition: &Type,
 
-	ID:&str,
+	ID: &str,
 ) -> bool {
-
 	if Provides::Fn(Composition, ID) {
 		return true;
 	}

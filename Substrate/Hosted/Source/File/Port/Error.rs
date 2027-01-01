@@ -28,17 +28,16 @@
 /// One typed file-operation failure.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum PortErrorEnum {
-
 	/// The path does not exist.
 	Not_Found(PathBuf),
 
 	/// The operation was refused by the OS permission model.
 	Permission_Denied {
 		/// The path the operation touched.
-		Path:PathBuf,
+		Path: PathBuf,
 
 		/// The OS or provider reason.
-		Reason:String,
+		Reason: String,
 	},
 
 	/// The path already exists and the operation refused to replace it.
@@ -53,51 +52,50 @@ pub enum PortErrorEnum {
 	/// Any other I/O failure.
 	IO {
 		/// The path the operation touched.
-		Path:PathBuf,
+		Path: PathBuf,
 
 		/// The formatted OS or adapter description.
-		Description:String,
+		Description: String,
 	},
 
 	/// The path is syntactically unusable by this adapter.
 	Invalid_Path {
 		/// The rejected path.
-		Path:PathBuf,
+		Path: PathBuf,
 
 		/// Why the path was rejected.
-		Reason:String,
+		Reason: String,
 	},
 
 	/// The adapter does not implement the operation.
 	Not_Supported {
 		/// The refused operation.
-		Operation:Operation,
+		Operation: Operation,
 
 		/// Why the operation is unavailable.
-		Reason:String,
+		Reason: String,
 	},
 
 	/// A remote transport failed or returned a provider error.
 	Remote {
 		/// The operation that failed.
-		Operation:Operation,
+		Operation: Operation,
 
 		/// The remote error text.
-		Description:String,
+		Description: String,
 	},
 
 	/// The adapter returned a response shape the operation does not produce.
 	Unexpected_Response {
 		/// The operation that produced the response.
-		Operation:Operation,
+		Operation: Operation,
 
 		/// The expected response shape.
-		Expected:&'static str,
+		Expected: &'static str,
 	},
 }
 
 impl PortErrorEnum {
-
 	/// The stable `Hosted::ErrorTaxonomy` code for this error.
 	pub fn Code(&self) -> &'static str {
 		match self {
@@ -129,43 +127,35 @@ impl PortErrorEnum {
 	pub fn Path(&self) -> Option<&Path> {
 		match self {
 			Self::Not_Found(Path)
-
 			| Self::Already_Exists(Path)
-
 			| Self::Not_A_Directory(Path)
-
 			| Self::Is_A_Directory(Path)
-
 			| Self::Permission_Denied { Path, .. }
-
 			| Self::IO { Path, .. }
-
 			| Self::Invalid_Path { Path, .. } => Some(Path.as_path()),
 
 			Self::Not_Supported { .. }
-
 			| Self::Remote { .. }
-
 			| Self::Unexpected_Response { .. } => None,
 		}
 	}
 
 	/// Maps one OS error to the typed taxonomy.
 	pub fn From_IO(
-		Error:&std::io::Error,
+		Error: &std::io::Error,
 
-		Path:&Path,
+		Path: &Path,
 
-		Operation:Operation,
+		Operation: Operation,
 	) -> Self {
 		match Error.kind() {
 			std::io::ErrorKind::NotFound => Self::Not_Found(Path.to_path_buf()),
 
 			std::io::ErrorKind::PermissionDenied => {
 				Self::Permission_Denied {
-					Path:Path.to_path_buf(),
+					Path: Path.to_path_buf(),
 
-					Reason:Error.to_string(),
+					Reason: Error.to_string(),
 				}
 			},
 
@@ -183,13 +173,11 @@ impl PortErrorEnum {
 
 			_ => {
 				Self::IO {
-					Path:Path.to_path_buf(),
+					Path: Path.to_path_buf(),
 
-					Description:format!(
+					Description: format!(
 						"Operation '{}' failed: {}",
-
 						Operation.As_Str(),
-
 						Error
 					),
 				}
@@ -199,8 +187,7 @@ impl PortErrorEnum {
 }
 
 impl std::fmt::Display for PortErrorEnum {
-
-	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, Formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		match self {
 			Self::Not_Found(Path) => {
 				write!(Formatter, "Resource not found: {}", Path.display())
@@ -209,11 +196,8 @@ impl std::fmt::Display for PortErrorEnum {
 			Self::Permission_Denied { Path, Reason } => {
 				write!(
 					Formatter,
-
 					"Permission denied for operation on '{}': {}",
-
 					Path.display(),
-
 					Reason
 				)
 			},
@@ -229,9 +213,7 @@ impl std::fmt::Display for PortErrorEnum {
 			Self::Is_A_Directory(Path) => {
 				write!(
 					Formatter,
-
 					"Path is a directory (expected a file): {}",
-
 					Path.display()
 				)
 			},
@@ -239,11 +221,8 @@ impl std::fmt::Display for PortErrorEnum {
 			Self::IO { Path, Description } => {
 				write!(
 					Formatter,
-
 					"FileSystem I/O error for '{}': {}",
-
 					Path.display(),
-
 					Description
 				)
 			},
@@ -251,11 +230,8 @@ impl std::fmt::Display for PortErrorEnum {
 			Self::Invalid_Path { Path, Reason } => {
 				write!(
 					Formatter,
-
 					"Invalid path '{}': {}",
-
 					Path.display(),
-
 					Reason
 				)
 			},
@@ -263,11 +239,8 @@ impl std::fmt::Display for PortErrorEnum {
 			Self::Not_Supported { Operation, Reason } => {
 				write!(
 					Formatter,
-
 					"Operation '{}' is not supported: {}",
-
 					Operation.As_Str(),
-
 					Reason
 				)
 			},
@@ -275,11 +248,8 @@ impl std::fmt::Display for PortErrorEnum {
 			Self::Remote { Operation, Description } => {
 				write!(
 					Formatter,
-
 					"Remote operation '{}' failed: {}",
-
 					Operation.As_Str(),
-
 					Description
 				)
 			},
@@ -287,11 +257,8 @@ impl std::fmt::Display for PortErrorEnum {
 			Self::Unexpected_Response { Operation, Expected } => {
 				write!(
 					Formatter,
-
 					"Operation '{}' returned an unexpected response; expected {}",
-
 					Operation.As_Str(),
-
 					Expected
 				)
 			},

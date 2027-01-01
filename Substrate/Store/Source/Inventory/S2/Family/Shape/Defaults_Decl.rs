@@ -2,27 +2,26 @@
 
 /// The stored seed shape: the `Texted` lexeme, at the face-0 root cell.
 pub(super) fn Fn() -> Vec<Type> {
-
 	let Root = S2Root::Fn();
 
 	let mut Row = Type {
-		Arity:3,
+		Arity: 3,
 
-		Digest:String::new(),
+		Digest: String::new(),
 
-		Emit_Digest:String::from("pending"),
+		Emit_Digest: String::from("pending"),
 
-		ID:String::from("S2Shape/Texted"),
+		ID: String::from("S2Shape/Texted"),
 
-		Kind:String::from("Shape"),
+		Kind: String::from("Shape"),
 
-		Name:String::from("Texted"),
+		Name: String::from("Texted"),
 
-		Path:Root.clone(),
+		Path: Root.clone(),
 
-		Region:Root.clone(),
+		Region: Root.clone(),
 
-		Status:String::from("Draft"),
+		Status: String::from("Draft"),
 	};
 
 	Row.Digest = Digest_For::Fn(&Row);

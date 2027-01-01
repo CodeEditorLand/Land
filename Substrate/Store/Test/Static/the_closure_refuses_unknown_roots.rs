@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let Capabilities = LibraryStore::Contract::Capability::Defaults();
 
 	let Compositions = LibraryStore::Contract::Composition::Defaults();
@@ -30,67 +29,58 @@ fn Fn() {
 		LibraryStore::Contract::Composition::Provides_Capability::Fn(
 			Headless, Doc
 		),
-
 		"the files root provides DocumentService"
 	);
 
 	let Unknown = LibraryStore::Contract::Composition::Type {
-		Capabilities:Vec::new(),
+		Capabilities: Vec::new(),
 
-		ID:String::from("Unknown"),
+		ID: String::from("Unknown"),
 
-		Roots:vec![String::from("nope")],
+		Roots: vec![String::from("nope")],
 	};
 
 	assert!(
 		!LibraryStore::Contract::Composition::Provides_Capability::Fn(
 			&Unknown, Doc
 		),
-
 		"an unknown root provides nothing"
 	);
 
 	assert!(!LibraryStore::Contract::Composition::Provides_With::Fn(
 		&Capabilities,
-
 		&Unknown,
-
 		"DocumentService"
 	));
 
 	assert!(LibraryStore::Contract::Composition::Provides_With::Fn(
 		&Capabilities,
-
 		&Desktop,
-
 		"DocumentService"
 	));
 
 	assert!(
 		!LibraryStore::Contract::Composition::Provides_Capability::Fn(
 			&Unknown,
-
 			&LibraryStore::Contract::Capability::Type {
-				Compiled:false,
+				Compiled: false,
 
-				Feature:String::from("treeless"),
+				Feature: String::from("treeless"),
 
-				ID:String::from("Treeless"),
+				ID: String::from("Treeless"),
 
-				Provided_By:String::from("Store"),
+				Provided_By: String::from("Store"),
 
-				Tokens:Vec::new(),
+				Tokens: Vec::new(),
 
-				Tree:String::new(),
+				Tree: String::new(),
 			}
 		),
-
 		"a capability without a tree is not provided by roots"
 	);
 
 	assert!(
 		LibraryStore::Contract::Composition::Provides::Fn(&Unknown, ""),
-
 		"an empty capability id is always provided"
 	);
 }

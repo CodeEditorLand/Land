@@ -1,9 +1,8 @@
 //! # Composite::Vocabulary::Dialect::Dialect::Parse: Dialect::Parse
 
 impl Dialect {
-
 	/// Parse one descriptor from its single-line text form.
-	pub fn Parse(Text:&str) -> Option<Self> {
+	pub fn Parse(Text: &str) -> Option<Self> {
 		let (Left, Operations) = Text.split_once('|')?;
 
 		let (Name, Version) = Left.split_once('@')?;
@@ -13,11 +12,14 @@ impl Dialect {
 		}
 
 		let Out = Self {
-			Name:Name.to_string(),
+			Name: Name.to_string(),
 
-			Version:Version.to_string(),
+			Version: Version.to_string(),
 
-			Operations:Operations.split(',').map(ToString::to_string).collect(),
+			Operations: Operations
+				.split(',')
+				.map(ToString::to_string)
+				.collect(),
 		};
 
 		Out.Check().ok()?;
@@ -27,5 +29,4 @@ impl Dialect {
 }
 
 use super::DialectDialect as Dialect;
-
 use crate::Vocabulary::Version::Version::VersionVersion as Version;

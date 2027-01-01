@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let Row = S2::Family::Policy::Defaults();
 
 	assert_eq!(Row.len(), 3);
@@ -14,9 +13,7 @@ fn Fn() {
 	for Each in &Row {
 		assert!(
 			S2::Family::Policy::Validate(Path::new(""), Each).is_ok(),
-
 			"policy `{}` validates",
-
 			Each.Rail
 		);
 

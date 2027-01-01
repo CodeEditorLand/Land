@@ -18,13 +18,12 @@ pub mod Rewrite_Range;
 
 /// Sort every collected container, nested ones included.
 pub fn Fn(
-	Source:&str,
+	Source: &str,
 
-	Comments:&[(usize, usize)],
+	Comments: &[(usize, usize)],
 
-	mut Containers:Vec<super::Object_Literal::KeysObject_Literal>,
+	mut Containers: Vec<super::Object_Literal::KeysObject_Literal>,
 ) -> String {
-
 	for Each in &mut Containers {
 		Attach_Comments::Fn(Source, Comments, &mut Each.Entries);
 	}

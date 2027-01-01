@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eliminates(
 		r#"fn f() {
             let Dark = *DARK_MODE.get_or_init(detect_dark_mode);

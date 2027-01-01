@@ -1,8 +1,7 @@
 //! # Lexical::Lexeme::Piece::Text::Is_Punct: Is_Punct
 
 /// Whether a piece is a punctuation leaf with this spelling.
-pub fn Fn(Piece:&Piece, Text:&str) -> bool {
-
+pub fn Fn(Piece: &Piece, Text: &str) -> bool {
 	match Piece {
 		Piece::Leaf(Leaf) => Leaf.Kind != Kind::Ident && Leaf.Text == Text,
 

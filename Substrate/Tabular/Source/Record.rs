@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Descriptor::RecordDescriptor` MUST describe one family; `Key_Mode::DescriptorKey_Mode` drives key
-//!   collection.
+//! - `Descriptor::RecordDescriptor` MUST describe one family;
+//!   `Key_Mode::DescriptorKey_Mode` drives key collection.
 //! - `JSON::Decode::Parse::Fn`/`Parse_Optional::Fn` MUST parse JSON text;
 //!   `Encode::*::Fn` MUST render it; `Field::*::Fn` MUST extract string fields
 //!   without panicking on a missing or mistyped field.

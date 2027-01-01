@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `ContainerChannel` rows `{ ID, Channel, Provenance }` MUST record one
-//!   core `Carrier::Channel` row: the typed route/transport/delivery model with
-//!   its closed `ChannelKind`.
+//! - `ContainerChannel` rows `{ ID, Channel, Provenance }` MUST record one core
+//!   `Carrier::Channel` row: the typed route/transport/delivery model with its
+//!   closed `ChannelKind`.
 //! - `ID` and `Provenance` MUST be non-empty; a set `Channel.ChannelID` MUST
 //!   equal `ID` (one identity).
 //! - Rows MUST be declared through `Family!` (`Projection:

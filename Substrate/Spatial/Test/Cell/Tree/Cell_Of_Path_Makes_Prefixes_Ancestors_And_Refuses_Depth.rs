@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(Cell_Of_Path(&[]), Ok(Root));
 
 	let Module = Cell_Of_Path(&["src/statusbar.ts"]).expect("one part fits");
@@ -18,7 +17,6 @@ fn Fn() {
 
 	assert_eq!(
 		Key_Of_Path(&["src/statusbar.ts", "IStatusbar"]).expect("path key"),
-
 		Key(Declaration)
 	);
 

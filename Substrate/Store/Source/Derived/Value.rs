@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `DerivedValueEnum` MUST stay the closed set of column value shapes: `Text`, `Flag`,
-//!   `Unsigned` and `TextList`.
+//! - `DerivedValueEnum` MUST stay the closed set of column value shapes:
+//!   `Text`, `Flag`, `Unsigned` and `TextList`.
 //! - `Index_Keys` MUST return the sorted index keys a value contributes to: one
 //!   key for a scalar and one key per list item for a text list.
 //!
@@ -15,7 +15,6 @@
 /// One typed column value of a derived row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum DerivedValueEnum {
-
 	/// One text value.
 	Text(String),
 
@@ -30,8 +29,7 @@ pub enum DerivedValueEnum {
 }
 
 /// The index keys a value contributes to.
-pub fn Index_Keys(Value:&DerivedValueEnum) -> Vec<String> {
-
+pub fn Index_Keys(Value: &DerivedValueEnum) -> Vec<String> {
 	match Value {
 		DerivedValueEnum::Text(Text) => vec![Text.clone()],
 

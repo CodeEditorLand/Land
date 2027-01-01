@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let F = Arity;
 
 	assert_eq!(F.Unfold(0), Shape::Empty);

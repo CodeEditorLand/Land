@@ -1,168 +1,145 @@
 //! # LibraryStore::Foundation::Spec::All
 
 /// The store's requirements, each gated by a real test or check.
-pub const Const:&[Spec] = &[
+pub const Const: &[Spec] = &[
 	Spec {
+		Expected: "Write then Read returns the rows",
 
-		Expected:"Write then Read returns the rows",
+		Gate: "cargo test -p Store",
 
-		Gate:"cargo test -p Store",
+		ID: "Service_Roundtrip",
 
-		ID:"Service_Roundtrip",
+		Predicate: "RoundTrip",
 
-		Predicate:"RoundTrip",
-
-		Subject:"Substrate/Store::Service",
+		Subject: "Substrate/Store::Service",
 	},
-
 	Spec {
+		Expected: "refusal names both majors",
 
-		Expected:"refusal names both majors",
+		Gate: "a_record_from_an_older_schema_is_refused",
 
-		Gate:"a_record_from_an_older_schema_is_refused",
+		ID: "Schema_Refusal",
 
-		ID:"Schema_Refusal",
+		Predicate: "Refuses_Older_Schema",
 
-		Predicate:"Refuses_Older_Schema",
-
-		Subject:"Substrate/Store::Ask",
+		Subject: "Substrate/Store::Ask",
 	},
-
 	Spec {
+		Expected: "stale bytes are waiting with digest mismatch",
 
-		Expected:"stale bytes are waiting with digest mismatch",
+		Gate: "a_tree_changed_after_publish_does_not_satisfy_a_need",
 
-		Gate:"a_tree_changed_after_publish_does_not_satisfy_a_need",
+		ID: "Verify_Before_Use",
 
-		ID:"Verify_Before_Use",
+		Predicate: "Digest_Verified",
 
-		Predicate:"Digest_Verified",
-
-		Subject:"Substrate/Store::Poll",
+		Subject: "Substrate/Store::Poll",
 	},
-
 	Spec {
+		Expected: "another projection survives a write",
 
-		Expected:"another projection survives a write",
+		Gate: "service_metadata_is_keyed_by_projection",
 
-		Gate:"service_metadata_is_keyed_by_projection",
+		ID: "Metadata_Per_Projection",
 
-		ID:"Metadata_Per_Projection",
+		Predicate: "Keyed_By_Projection",
 
-		Predicate:"Keyed_By_Projection",
-
-		Subject:"Substrate/Store::Metadata",
+		Subject: "Substrate/Store::Metadata",
 	},
-
 	Spec {
+		Expected: "Services, Claims, Artefacts in one open",
 
-		Expected:"Services, Claims, Artefacts in one open",
+		Gate: "snapshot_loads_every_table_in_one_open",
 
-		Gate:"snapshot_loads_every_table_in_one_open",
+		ID: "Snapshot_One_Open",
 
-		ID:"Snapshot_One_Open",
+		Predicate: "Loads_All_Tables",
 
-		Predicate:"Loads_All_Tables",
-
-		Subject:"Substrate/Store::Snapshot",
+		Subject: "Substrate/Store::Snapshot",
 	},
-
 	Spec {
+		Expected: "addresses are repo-relative and inside Land",
 
-		Expected:"addresses are repo-relative and inside Land",
+		Gate: "publishing_an_address_outside_the_land_root_is_refused",
 
-		Gate:"publishing_an_address_outside_the_land_root_is_refused",
+		ID: "Address_Repo_Relative",
 
-		ID:"Address_Repo_Relative",
+		Predicate: "Refuses_Outside_Root",
 
-		Predicate:"Refuses_Outside_Root",
-
-		Subject:"Substrate/Store::Address",
+		Subject: "Substrate/Store::Address",
 	},
-
 	Spec {
-
-		Expected:"Capability/<ID> rail exists; a Cfg subscription names its \
+		Expected: "Capability/<ID> rail exists; a Cfg subscription names its \
 		          flag; Reduce is pure and idempotent",
 
-		Gate:"cargo test -p Store",
+		Gate: "cargo test -p Store",
 
-		ID:"Rail_Coverage",
+		ID: "Rail_Coverage",
 
-		Predicate:"Every_Compiled_Capability_Has_Rail_And_Cfg_Subscription",
+		Predicate: "Every_Compiled_Capability_Has_Rail_And_Cfg_Subscription",
 
-		Subject:"Substrate/Store::Rail",
+		Subject: "Substrate/Store::Rail",
 	},
-
 	Spec {
-
-		Expected:"Compiled capability absent from a composition => its \
+		Expected: "Compiled capability absent from a composition => its \
 		          tokens, route ids and handler names are forbidden; \
 		          Scan_Binary names any hit",
 
-		Gate:"cargo test -p Store",
+		Gate: "cargo test -p Store",
 
-		ID:"Compiled_Absence",
+		ID: "Compiled_Absence",
 
-		Predicate:"Absent_Capability_Is_Forbidden_In_Binary",
+		Predicate: "Absent_Capability_Is_Forbidden_In_Binary",
 
-		Subject:"Substrate/Store::Manifest",
+		Subject: "Substrate/Store::Manifest",
 	},
-
 	Spec {
-
-		Expected:"command -> handler, owner and required capability (empty \
+		Expected: "command -> handler, owner and required capability (empty \
 		          when always present)",
 
-		Gate:"cargo test -p Store",
+		Gate: "cargo test -p Store",
 
-		ID:"Route_Ownership",
+		ID: "Route_Ownership",
 
-		Predicate:"Every_Route_Names_Owner_Handler_Capability",
+		Predicate: "Every_Route_Names_Owner_Handler_Capability",
 
-		Subject:"Substrate/Store::Route",
+		Subject: "Substrate/Store::Route",
 	},
-
 	Spec {
-
-		Expected:"every transition names a guard; Advance refuses an event \
+		Expected: "every transition names a guard; Advance refuses an event \
 		          with no transition",
 
-		Gate:"cargo test -p Store",
+		Gate: "cargo test -p Store",
 
-		ID:"Machines_Declared",
+		ID: "Machines_Declared",
 
-		Predicate:"Transitions_Gated",
+		Predicate: "Transitions_Gated",
 
-		Subject:"Substrate/Store::Machine",
+		Subject: "Substrate/Store::Machine",
 	},
-
 	Spec {
-
-		Expected:"path, before/after digest, the predicate (what the owner \
+		Expected: "path, before/after digest, the predicate (what the owner \
 		          requested), gate and verdict in the Change journal",
 
-		Gate:"store change",
+		Gate: "store change",
 
-		ID:"Source_Change_Recorded",
+		ID: "Source_Change_Recorded",
 
-		Predicate:"Every_Landed_Edit_Is_A_Row",
+		Predicate: "Every_Landed_Edit_Is_A_Row",
 
-		Subject:"Substrate/Store::Change",
+		Subject: "Substrate/Store::Change",
 	},
-
 	Spec {
-
-		Expected:"no domain-specific decorator or channel grammar in Store \
+		Expected: "no domain-specific decorator or channel grammar in Store \
 		          code",
 
-		Gate:"cargo test -p Store",
+		Gate: "cargo test -p Store",
 
-		ID:"No_Domain_Names",
+		ID: "No_Domain_Names",
 
-		Predicate:"No_Domain_Knowledge",
+		Predicate: "No_Domain_Knowledge",
 
-		Subject:"Substrate/Store",
+		Subject: "Substrate/Store",
 	},
 ];
 

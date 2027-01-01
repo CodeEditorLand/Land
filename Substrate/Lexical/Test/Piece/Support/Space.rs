@@ -1,20 +1,18 @@
 //! # Lexical::Test::Piece::Support::Space
 
 pub fn Fn() -> Piece {
-
 	Piece::Leaf(Leaf {
-		Joint:false,
+		Joint: false,
 
-		Kind:Kind::Trivia,
+		Kind: Kind::Trivia,
 
-		Span:Span::call_site(),
+		Span: Span::call_site(),
 
-		Text:String::from(" "),
+		Text: String::from(" "),
 	})
 }
 
 use proc_macro2::{Span, TokenStream, TokenTree};
-
 use Lexical::Lexeme::{
 	Piece::{
 		Convert::{

@@ -2,14 +2,13 @@
 
 /// Render the VSCode declarations table (ID, Kind, Side, Module:Line).
 pub fn Fn(
-	Element:&str,
+	Element: &str,
 
-	Revision:&str,
+	Revision: &str,
 
-	Rows:&[crate::Contract::Schema::Type],
+	Rows: &[crate::Contract::Schema::Type],
 ) -> String {
-
-	let Table:Vec<Vec<String>> = Rows
+	let Table: Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
 			vec![
@@ -23,13 +22,9 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
-
 		"Schemas",
-
 		Revision,
-
 		&["ID", "Kind", "Side", "Module:Line"],
-
 		&Table,
 	)
 }

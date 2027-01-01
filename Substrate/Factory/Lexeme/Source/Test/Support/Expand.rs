@@ -5,7 +5,6 @@
 //! - `Fn(<Source>) -> String` expands `<Source>` and panics when it refuses.
 
 /// Expand one source, panicking on refusal.
-pub fn Fn(Source:&str) -> String {
-
+pub fn Fn(Source: &str) -> String {
 	super::Expand_Result::Fn(Source).expect("emits")
 }

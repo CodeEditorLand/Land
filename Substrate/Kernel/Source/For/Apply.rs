@@ -13,9 +13,7 @@
 impl<Recursor, Fact> KernelFor<Recursor, Fact>
 where
 	Recursor: crate::Recursor::Recursor<Fact>,
-
 {
-
 	/// Run the recursor on the fact.
 	pub fn Apply(self) -> <Recursor as crate::Recursor::Recursor<Fact>>::Out {
 		self.Recursor.Apply(self.Fact)

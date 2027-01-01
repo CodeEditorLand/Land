@@ -2,7 +2,6 @@
 
 #[test]
 fn PreCloneClosureValueInlined() {
-
 	crate::Support::TransformSupport::AssertEliminates::Fn(
 		r#"fn f(val: i32) -> i32 {
             let Clone = val.wrapping_add(1);

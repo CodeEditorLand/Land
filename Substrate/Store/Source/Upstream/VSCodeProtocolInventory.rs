@@ -74,5 +74,4 @@ Family! {
 use std::path::Path;
 
 use bbtree::unsync::BBTreeMap;
-
 use Tabular::Storage::Table;

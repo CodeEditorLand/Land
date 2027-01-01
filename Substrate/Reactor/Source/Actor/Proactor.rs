@@ -18,7 +18,6 @@ use super::Outbox;
 
 /// A typed completion/event state machine driven by `spawn_proactor`.
 pub trait Proactor: Sized + Send + 'static {
-
 	/// A completion sent into the proactor.
 	type Completion: Send + 'static;
 
@@ -29,8 +28,8 @@ pub trait Proactor: Sized + Send + 'static {
 	fn completed(
 		&mut self,
 
-		completion:Self::Completion,
+		completion: Self::Completion,
 
-		out:&mut Outbox<Self::Event>,
+		out: &mut Outbox<Self::Event>,
 	);
 }

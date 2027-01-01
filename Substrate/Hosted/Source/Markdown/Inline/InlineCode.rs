@@ -13,8 +13,7 @@
 //!   modified.
 
 /// Wraps text in a backtick delimiter longer than any backtick run inside it.
-pub fn Fn(Text:&str) -> String {
-
+pub fn Fn(Text: &str) -> String {
 	let mut Longest = 0usize;
 
 	let mut Run = 0usize;

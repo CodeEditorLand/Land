@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Type<T>`: `std::result::Result<T, Eliminate::Contract::Error::ContractErrorEnum>`.
-//! - `MUST` keep the error type fixed to `Eliminate::Contract::Error::ContractErrorEnum`
-//!   (mechanism: type alias).
+//! - `Type<T>`: `std::result::Result<T,
+//!   Eliminate::Contract::Error::ContractErrorEnum>`.
+//! - `MUST` keep the error type fixed to
+//!   `Eliminate::Contract::Error::ContractErrorEnum` (mechanism: type alias).
 //!
 //! ## Limits
 //!
@@ -14,4 +15,5 @@
 //! matches without following the enum.
 
 /// The result every inlining pass returns.
-pub type ContractResultType<T> = std::result::Result<T, super::Error::ContractErrorEnum>;
+pub type ContractResultType<T> =
+	std::result::Result<T, super::Error::ContractErrorEnum>;

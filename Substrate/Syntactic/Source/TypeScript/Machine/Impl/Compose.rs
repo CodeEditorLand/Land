@@ -1,7 +1,6 @@
 //! # Syntactic::TypeScript::Machine::Impl::Compose: Compose
 
 impl super::super::super::TypeScriptMachine {
-
 	/// Compose one generated declaration into the model.
 	///
 	/// # Errors
@@ -10,39 +9,35 @@ impl super::super::super::TypeScriptMachine {
 	pub fn Compose(
 		&mut self,
 
-		Name:&str,
+		Name: &str,
 
-		Value:Model::Value::ModelValueEnum,
+		Value: Model::Value::ModelValueEnum,
 	) -> Result<(), String> {
 		if self.State != State::Compose {
 			return Err(format!(
 				"TypeScript machine: Compose is not legal from {:?}",
-
 				self.State
 			));
 		}
 
 		let Patch = Model::Declare::Patch::New(Model::Declare::Patch::Body {
-			Name:Name.to_string(),
+			Name: Name.to_string(),
 
 			Value,
 
-			Kind:Model::Declare::Kind::DeclareKindEnum::Const,
+			Kind: Model::Declare::Kind::DeclareKindEnum::Const,
 
-			Export:true,
+			Export: true,
 
-			Doc:None,
+			Doc: None,
 
-			Type:None,
+			Type: None,
 
-			Members:Vec::new(),
+			Members: Vec::new(),
 		});
 
-		let Earlier:Vec<String> = self
-			.Patches
-			.iter()
-			.map(|Each| Each.Body.Name.clone())
-			.collect();
+		let Earlier: Vec<String> =
+			self.Patches.iter().map(|Each| Each.Body.Name.clone()).collect();
 
 		Model::Source::Check::Fn(&self.Model, &Patch, &Earlier)?;
 
@@ -55,7 +50,6 @@ impl super::super::super::TypeScriptMachine {
 use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -81,9 +75,10 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
-use crate::TypeScript::{Machine::Contract::State::ContractStateEnum as State, Model};
+use crate::TypeScript::{
+	Machine::Contract::State::ContractStateEnum as State,
+	Model,
+};

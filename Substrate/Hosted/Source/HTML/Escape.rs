@@ -12,11 +12,10 @@
 //!   HTML syntax is left to the caller.
 
 /// Escapes `<` and entity-leading `&` in prose text.
-pub fn Fn(Text:&str) -> String {
+pub fn Fn(Text: &str) -> String {
+	let Chars: Vec<char> = Text.chars().collect();
 
-	let Chars:Vec<char> = Text.chars().collect();
-
-	let mut Parts:Vec<String> = Vec::new();
+	let mut Parts: Vec<String> = Vec::new();
 
 	let mut At = 0usize;
 

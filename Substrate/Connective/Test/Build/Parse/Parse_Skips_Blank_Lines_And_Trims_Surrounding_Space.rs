@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Parsed = Build::Parse(
 		"\n  cargo:rerun-if-changed=Source/Build.rs  \n\n  \
 		 cargo:warning=hello  \n",
@@ -14,4 +13,7 @@ fn Fn() {
 	assert_eq!(Parsed.Warning, vec!["hello"]);
 }
 
-use Compositional::{Build::Build::BuildBuild as Build, Cfg::Cfg::CfgCfg as Cfg};
+use Compositional::{
+	Build::Build::BuildBuild as Build,
+	Cfg::Cfg::CfgCfg as Cfg,
+};

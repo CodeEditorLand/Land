@@ -12,10 +12,9 @@
 //! - Does not interpret a schema version or choose its canonical profile.
 
 impl IdentitySchema {
-
 	/// The schema this number names, or none when it names one this context
 	/// has not defined.
-	pub fn Fn(Value:u32) -> Option<IdentitySchema> {
+	pub fn Fn(Value: u32) -> Option<IdentitySchema> {
 		match super::Known::Const.contains(&Value) {
 			true => Some(IdentitySchema(Value)),
 

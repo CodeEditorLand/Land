@@ -10,8 +10,7 @@
 //! - An unknown name yields `None`.
 
 /// Parse the variant from its declared literal.
-pub fn Fn(Name:&str) -> Option<super::ActivationMachine> {
-
+pub fn Fn(Name: &str) -> Option<super::ActivationMachine> {
 	match Name {
 		"build" => Some(super::ActivationMachine::Build),
 

@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("order");
 
 	Hook::Write(&At, &[Row("B", 2), Row("A", 1)]).expect("write hooks");
@@ -14,7 +13,7 @@ fn Fn() {
 	let Rows =
 		Hook::Attached::Fn(&At, "Host_Entry", "After").expect("attached");
 
-	let IDs:Vec<&str> = Rows.iter().map(|Each| Each.ID.as_str()).collect();
+	let IDs: Vec<&str> = Rows.iter().map(|Each| Each.ID.as_str()).collect();
 
 	assert_eq!(IDs, vec!["A", "B"]);
 

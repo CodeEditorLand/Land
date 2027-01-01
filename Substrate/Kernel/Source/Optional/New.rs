@@ -9,9 +9,8 @@
 //! - `Some` becomes `Full`, `None` becomes `Empty`.
 
 impl<T> KernelOptional<T> {
-
 	/// Build from an optional value.
-	pub fn New(Value:Option<T>) -> Self {
+	pub fn New(Value: Option<T>) -> Self {
 		match Value {
 			Some(Value) => Self::Full(Value),
 

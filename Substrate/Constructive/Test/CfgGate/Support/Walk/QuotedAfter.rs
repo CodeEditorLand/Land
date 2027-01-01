@@ -1,7 +1,6 @@
 //! # Constructive::Test::CfgGate::Support::QuotedAfter: The quoted value following `Marker` in `Text`.
 
-pub fn Fn(Text:&str, Marker:&str) -> Option<String> {
-
+pub fn Fn(Text: &str, Marker: &str) -> Option<String> {
 	let Start = Text.find(Marker)? + Marker.len();
 
 	let Rest = &Text[Start..];

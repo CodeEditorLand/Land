@@ -16,9 +16,8 @@
 /// - Any step not `Settled`: refused, naming the first such step and its
 ///   outcome.
 pub fn Fn(
-	Steps:&[crate::Workflow::Step::Type],
+	Steps: &[crate::Workflow::Step::Type],
 ) -> Result<crate::Workflow::Receipt::Type, String> {
-
 	if Steps.is_empty() {
 		return Err(String::from("a procedure receipt needs steps"));
 	}
@@ -27,7 +26,6 @@ pub fn Fn(
 		if Step.Outcome != "Settled" {
 			return Err(format!(
 				"step `{}` is {}: only a settled plan has a receipt",
-
 				Step.ID, Step.Outcome
 			));
 		}
@@ -35,22 +33,22 @@ pub fn Fn(
 
 	let Output = Plan_Digest::Fn(Steps);
 
-	let Prefix:String = Output.chars().take(12).collect();
+	let Prefix: String = Output.chars().take(12).collect();
 
 	Ok(crate::Workflow::Receipt::Type {
-		Element:String::from("Maintain"),
+		Element: String::from("Maintain"),
 
-		Gate:String::from("Every_Settled_Step_Has_A_Receipt"),
+		Gate: String::from("Every_Settled_Step_Has_A_Receipt"),
 
-		ID:format!("{}-{}", Steps[0].Profile, Prefix),
+		ID: format!("{}-{}", Steps[0].Profile, Prefix),
 
 		Output,
 
-		Revision:Steps[0].Input.clone(),
+		Revision: Steps[0].Input.clone(),
 
-		Rule:Steps[0].Procedure.clone(),
+		Rule: Steps[0].Procedure.clone(),
 
-		Verdict:String::from("admitted"),
+		Verdict: String::from("admitted"),
 	})
 }
 

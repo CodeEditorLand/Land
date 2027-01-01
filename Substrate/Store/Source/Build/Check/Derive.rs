@@ -1,20 +1,19 @@
 //! # LibraryStore::Build::Check::Derive
 
 pub fn Fn() -> Vec<Type> {
-
 	crate::Foundation::Family::All::Fn()
 		.into_iter()
 		.map(|Each| {
 			Type {
-				ID:Each.Check(),
+				ID: Each.Check(),
 
-				Message:Each.Message(),
+				Message: Each.Message(),
 
-				Reads:Each.Reads(),
+				Reads: Each.Reads(),
 
-				Severity:String::from("Error"),
+				Severity: String::from("Error"),
 
-				Subject:Each.Subject(),
+				Subject: Each.Subject(),
 			}
 		})
 		.collect()

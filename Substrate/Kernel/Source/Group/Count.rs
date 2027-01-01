@@ -9,7 +9,6 @@
 //! - Reads the vector length only.
 
 impl<T> KernelGroup<T> {
-
 	/// How many items the group holds.
 	pub fn Count(&self) -> usize { self.Item.len() }
 

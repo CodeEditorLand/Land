@@ -10,8 +10,7 @@
 //! - Clones the activation row and re-derives the invocation identity.
 
 /// The next invocation attempt row, saturating at the maximum attempt.
-pub fn Fn(Invocation:&super::Struct) -> super::Struct {
-
+pub fn Fn(Invocation: &super::Struct) -> super::Struct {
 	let mut Out = Invocation.clone();
 
 	Out.Body.Attempt = Invocation.Body.Attempt.saturating_add(1);

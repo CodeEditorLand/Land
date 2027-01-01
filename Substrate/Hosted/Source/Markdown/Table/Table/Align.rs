@@ -9,9 +9,8 @@
 //! - Uses the align cells as given; no validation.
 
 impl TableTableRow {
-
 	/// Adds the alignment separator row.
-	pub fn Align(mut self, Aligns:&[&str]) -> Self {
+	pub fn Align(mut self, Aligns: &[&str]) -> Self {
 		self.Lines.push(format!("|{}|", Aligns.join("|")));
 
 		self

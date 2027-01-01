@@ -1,17 +1,16 @@
 //! # Lexical::Lexeme::Piece::Token::Leaf::Punct: Punct
 
 impl super::TokenLeaf {
-
 	/// Build a synthetic punctuation leaf.
-	pub fn Punct(Text:&str) -> Self {
+	pub fn Punct(Text: &str) -> Self {
 		Self {
-			Joint:false,
+			Joint: false,
 
-			Kind:Kind::Punct,
+			Kind: Kind::Punct,
 
-			Span:Span::call_site(),
+			Span: Span::call_site(),
 
-			Text:Text.to_string(),
+			Text: Text.to_string(),
 		}
 	}
 }

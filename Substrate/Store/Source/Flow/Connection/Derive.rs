@@ -6,8 +6,7 @@
 /// forward edges in the cascade order (then the declaration order) are
 /// emitted, so the derived graph is acyclic. Existing rows win; the result is
 /// sorted by `ID`.
-pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-
+pub fn Fn(Store: &std::path::Path) -> Result<Vec<Type>, String> {
 	let Stored = crate::Flow::Reducer::Read(Store)?;
 
 	let Reducers = if Stored.is_empty() {
@@ -20,10 +19,9 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	let Cascade = S!(crate::Flow::Cascade::Run::Order::Fn(Store) |> Default);
 
-	let Rank = |ID:&str| -> usize {
+	let Rank = |ID: &str| -> usize {
 		S!(Take_Some_Or(Cascade.iter().position(|Each| Each == ID), At, {
 			Cascade.len()
-
 				+ Defaults
 					.iter()
 					.position(|Each| Each.ID == ID)
@@ -31,7 +29,7 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		}))
 	};
 
-	let mut Out:Vec<Type> = Read(Store)?;
+	let mut Out: Vec<Type> = Read(Store)?;
 
 	for A in &Reducers {
 		for B in &Reducers {
@@ -52,11 +50,11 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 			}
 
 			Out.push(Type {
-				From:A.ID.clone(),
-				ID:format!("{}->{}", A.ID, B.ID),
-				Kind:String::from("Order"),
-				Order:0,
-				To:B.ID.clone(),
+				From: A.ID.clone(),
+				ID: format!("{}->{}", A.ID, B.ID),
+				Kind: String::from("Order"),
+				Order: 0,
+				To: B.ID.clone(),
 			});
 		}
 	}

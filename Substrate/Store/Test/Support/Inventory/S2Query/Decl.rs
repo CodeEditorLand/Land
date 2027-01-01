@@ -4,30 +4,29 @@
 //!
 //! - `Fn` provides the `Decl` fixture.
 
-pub fn Fn(Module:&str, Name:&str) -> Schema::Type {
-
+pub fn Fn(Module: &str, Name: &str) -> Schema::Type {
 	Schema::Type {
-		Derivation:String::from("test"),
+		Derivation: String::from("test"),
 
-		Extends:Vec::new(),
+		Extends: Vec::new(),
 
-		Holes:Vec::new(),
+		Holes: Vec::new(),
 
-		ID:format!("{Module}#{Name}"),
+		ID: format!("{Module}#{Name}"),
 
-		Kind:String::from("interface"),
+		Kind: String::from("interface"),
 
-		Line:Some(1),
+		Line: Some(1),
 
-		Members:Vec::new(),
+		Members: Vec::new(),
 
-		Module:String::from(Module),
+		Module: String::from(Module),
 
-		Name:String::from(Name),
+		Name: String::from(Name),
 
-		Side:String::from("browser"),
+		Side: String::from("browser"),
 
-		SourceSHA256:None,
+		SourceSHA256: None,
 	}
 }
 

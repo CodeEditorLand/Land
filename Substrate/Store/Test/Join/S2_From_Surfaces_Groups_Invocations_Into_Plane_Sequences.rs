@@ -7,8 +7,7 @@
 
 #[test]
 fn Fn() {
-
-	let Row = |Plane:&str, Mechanism:&str, Key:&str, Method:&str| {
+	let Row = |Plane: &str, Mechanism: &str, Key: &str, Method: &str| {
 		let Plane = String::from(Plane);
 
 		let Mechanism = String::from(Mechanism);
@@ -18,9 +17,9 @@ fn Fn() {
 		let Method = String::from(Method);
 
 		LibraryStore::Inventory::Surface::Type {
-			Derivation:String::from("test"),
+			Derivation: String::from("test"),
 
-			ID:LibraryStore::Inventory::Surface::ID_Of::Fn(
+			ID: LibraryStore::Inventory::Surface::ID_Of::Fn(
 				&Plane, &Mechanism, &Key, &Method,
 			),
 
@@ -30,25 +29,23 @@ fn Fn() {
 
 			Method,
 
-			Owner:String::new(),
+			Owner: String::new(),
 
 			Plane,
 
-			Provider:String::from("Unknown"),
+			Provider: String::from("Unknown"),
 
-			Signature:String::new(),
+			Signature: String::new(),
 
-			Source:String::from("fixture.ts:1"),
+			Source: String::from("fixture.ts:1"),
 
-			Status:String::from("Derived"),
+			Status: String::from("Derived"),
 		}
 	};
 
 	let Surfaces = vec![
 		Row("RendererMain", "ipcRenderer", "vscode:message", "invoke"),
-
 		Row("RendererMain", "channel-call", "statusbar:set", ""),
-
 		Row("RendererExtHost", "vscode-api", "workspace.openTextDocument", ""),
 	];
 
@@ -69,11 +66,9 @@ fn Fn() {
 	assert!(
 		LibraryStore::Inventory::S2::Family::Sequence::Validate(
 			Path::new(""),
-
 			Main
 		)
 		.is_ok(),
-
 		"the derived sequence validates"
 	);
 
@@ -90,18 +85,15 @@ fn Fn() {
 
 	assert_eq!(
 		Invocation.Args,
-
 		vec![String::from("vscode:message"), String::from("invoke")]
 	);
 
 	assert!(
 		LibraryStore::Inventory::S2::Family::Invocation::Validate(
 			Path::new(""),
-
 			Invocation
 		)
 		.is_ok(),
-
 		"the derived invocation validates"
 	);
 
@@ -124,11 +116,9 @@ fn Fn() {
 	assert!(
 		LibraryStore::Inventory::S2::Family::Flow::Validate(
 			Path::new(""),
-
 			Flow
 		)
 		.is_ok(),
-
 		"the derived flow validates"
 	);
 }

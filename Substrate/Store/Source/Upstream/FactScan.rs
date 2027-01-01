@@ -19,9 +19,9 @@
 )]
 #[serde(default)]
 pub struct FactScanMatch {
-	pub ID:String,
+	pub ID: String,
 
-	pub Count:usize,
+	pub Count: usize,
 }
 
 Family! {

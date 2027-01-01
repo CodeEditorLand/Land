@@ -2,14 +2,15 @@
 //!
 //! ## Contract
 //!
-//! - `IdentitySnapshotRow` records the `HEAD` reference and the commit it resolves to (empty
-//!   when unborn) as provenance, every changed `Entry` sorted by `Path`, and
-//!   the package-scoped semantic `Tree` the revision digest seals.
+//! - `IdentitySnapshotRow` records the `HEAD` reference and the commit it
+//!   resolves to (empty when unborn) as provenance, every changed `Entry`
+//!   sorted by `Path`, and the package-scoped semantic `Tree` the revision
+//!   digest seals.
 //! - `Read::Fn(&super::Inventory::IdentityInventory) ->
-//!   super::Error::Result::ErrorResultType<Struct>`: opens the inventory's repository,
-//!   reads every semantic package file from the `HEAD` tree, overlays the
-//!   working-tree status entries that strip to the package, and hashes file
-//!   content.
+//!   super::Error::Result::ErrorResultType<Struct>`: opens the inventory's
+//!   repository, reads every semantic package file from the `HEAD` tree,
+//!   overlays the working-tree status entries that strip to the package, and
+//!   hashes file content.
 //! - `MUST` record only package-relative paths and content byte digests; `MUST
 //!   NOT` record a modification time, size or which side of the index a change
 //!   was on.
@@ -38,9 +39,11 @@
 //!
 //! Implementation detail: `Status` and `File` are used by `Fn` alone.
 //!
-//! Cohesive mechanism: `IdentitySnapshotRow` and `Fn` are the snapshot value and its reader.
+//! Cohesive mechanism: `IdentitySnapshotRow` and `Fn` are the snapshot value
+//! and its reader.
 //!
-//! Schema index: this file holds `Snapshot::IdentitySnapshotRow` and declares its children.
+//! Schema index: this file holds `Snapshot::IdentitySnapshotRow` and declares
+//! its children.
 
 pub mod Digest;
 
@@ -61,7 +64,6 @@ pub mod Tree;
 /// The source of one build, as a value.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct IdentitySnapshotRow {
-
 	/// The reference `HEAD` names, or `HEAD` itself when it is detached.
 	pub Reference: String,
 
@@ -79,7 +81,11 @@ pub struct IdentitySnapshotRow {
 }
 
 // Carrier subject Kind for one source snapshot row.
-Carrier::Define_Container_Kind!(SnapshotKind, "IdentitySnapshot", IdentitySnapshotRow);
+Carrier::Define_Container_Kind!(
+	SnapshotKind,
+	"IdentitySnapshot",
+	IdentitySnapshotRow
+);
 
 /// Canonical Container row carrying one source snapshot row as its Body.
 pub type SnapshotContainer = Carrier::Container<SnapshotKind>;
@@ -88,7 +94,6 @@ pub type SnapshotContainer = Carrier::Container<SnapshotKind>;
 pub type SnapshotNotice = Carrier::Notice<SnapshotKind>;
 
 impl IdentitySnapshotRow {
-
 	/// Wraps one source snapshot row in one canonical Container row.
 	pub fn Into_Container(
 		&self,

@@ -12,7 +12,6 @@
 //!   one route should call `resolve`.
 
 impl super::Plan {
-
 	/// Summarize how this plan covers its requirements.
 	pub fn coverage(&self) -> super::super::Coverage {
 		let mut available = Carrier::ContainerCount::Zero();
@@ -27,7 +26,9 @@ impl super::Plan {
 
 		for resolution in &self.resolutions {
 			match resolution.route {
-				super::super::Route::Native => available += Carrier::ContainerCount::One(),
+				super::super::Route::Native => {
+					available += Carrier::ContainerCount::One()
+				},
 
 				super::super::Route::Legacy => {
 					legacy += Carrier::ContainerCount::One();
@@ -56,9 +57,9 @@ impl super::Plan {
 
 			available,
 
-			missing:total.Saturating_Sub(available),
+			missing: total.Saturating_Sub(available),
 
-			fallback:legacy + degraded,
+			fallback: legacy + degraded,
 
 			legacy,
 

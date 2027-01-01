@@ -5,15 +5,14 @@
 /// visible to hooks); outside it, from the active read scope's snapshot or a
 /// read-only snapshot. The output vector reserves redb's stored row count
 /// first, so a large table materializes without repeated growth copies.
-pub fn Fn<T:DeserializeOwned>(
-	Store:&Path,
+pub fn Fn<T: DeserializeOwned>(
+	Store: &Path,
 
-	At:TableDefinition<'static, &'static str, &'static [u8]>,
+	At: TableDefinition<'static, &'static str, &'static [u8]>,
 
-	_Key:impl Fn(&T) -> String,
+	_Key: impl Fn(&T) -> String,
 ) -> Result<Vec<T>, String> {
-
-	let mut Out:Vec<T> = Vec::new();
+	let mut Out: Vec<T> = Vec::new();
 
 	if Active.with(|Cell| Cell.borrow().is_some()) {
 		Active.with(|Cell| {
@@ -30,12 +29,18 @@ pub fn Fn<T:DeserializeOwned>(
 					let (RowKey, Bytes) = S!((Each) |> Text)?;
 
 					Out.push({
-						let Eliminated:T = crate::Foundation::Family::Codec::Decode(
-							Bytes.value(),
-						)
-						.map_err(|Problem| {
-							format!("row `{}`: {Problem}", RowKey.value())
-						})?;
+						let Eliminated: T =
+							crate::Foundation::Family::Codec::Decode(
+								Bytes.value(),
+							)
+							.map_err(
+								|Problem| {
+									format!(
+										"row `{}`: {Problem}",
+										RowKey.value()
+									)
+								},
+							)?;
 
 						Eliminated
 					});
@@ -53,12 +58,18 @@ pub fn Fn<T:DeserializeOwned>(
 					let (RowKey, Bytes) = S!((Each) |> Text)?;
 
 					Out.push({
-						let Eliminated:T = crate::Foundation::Family::Codec::Decode(
-							Bytes.value(),
-						)
-						.map_err(|Problem| {
-							format!("row `{}`: {Problem}", RowKey.value())
-						})?;
+						let Eliminated: T =
+							crate::Foundation::Family::Codec::Decode(
+								Bytes.value(),
+							)
+							.map_err(
+								|Problem| {
+									format!(
+										"row `{}`: {Problem}",
+										RowKey.value()
+									)
+								},
+							)?;
 
 						Eliminated
 					});

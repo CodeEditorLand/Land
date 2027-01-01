@@ -16,40 +16,39 @@
 /// - A port with no hooks left after excluding `retire`: refused, naming the
 ///   port.
 pub fn Fn(
-	Port:&crate::Workflow::Port::Type,
+	Port: &crate::Workflow::Port::Type,
 
-	Profile:&str,
+	Profile: &str,
 
-	Input:&str,
+	Input: &str,
 ) -> Result<Vec<crate::Workflow::Step::Type>, String> {
-
 	if Profile.is_empty() {
 		return Err(String::from("a procedure plan needs a profile"));
 	}
 
-	let Steps:Vec<crate::Workflow::Step::Type> = Port
+	let Steps: Vec<crate::Workflow::Step::Type> = Port
 		.Hooks
 		.iter()
 		.filter(|Each| Each.as_str() != "retire")
 		.map(|Hook| {
 			crate::Workflow::Step::Type {
-				Command:String::new(),
+				Command: String::new(),
 
-				Digest:Operational::Seal::Digest::Fn(&[Profile, Input, Hook]),
+				Digest: Operational::Seal::Digest::Fn(&[Profile, Input, Hook]),
 
-				Gate:String::new(),
+				Gate: String::new(),
 
-				ID:format!("{}/{}", Port.ID, Hook),
+				ID: format!("{}/{}", Port.ID, Hook),
 
-				Input:Input.to_string(),
+				Input: Input.to_string(),
 
-				Outcome:String::from("Pending"),
+				Outcome: String::from("Pending"),
 
-				Procedure:Port.ID.clone(),
+				Procedure: Port.ID.clone(),
 
-				Profile:Profile.to_string(),
+				Profile: Profile.to_string(),
 
-				Receipt:String::new(),
+				Receipt: String::new(),
 			}
 		})
 		.collect();

@@ -5,15 +5,14 @@
 ///
 /// ASCII tags (every in-tree tag) are uppercased into a stack buffer, so an
 /// enabled log line does not allocate a temporary uppercase tag.
-pub fn Fn(Tag:&str, Message:&str) {
-
+pub fn Fn(Tag: &str, Message: &str) {
 	if !IsEnabled(Tag) {
 		return;
 	}
 
 	let mut UpperBuffer = [0u8; 48];
 
-	let TagUpper:Cow<'_, str> =
+	let TagUpper: Cow<'_, str> =
 		if Tag.is_ascii() && Tag.len() <= UpperBuffer.len() {
 			UpperBuffer[..Tag.len()].copy_from_slice(Tag.as_bytes());
 

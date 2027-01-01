@@ -3,17 +3,16 @@
 /// A pure change record.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum DeltaDelta<T> {
-
 	/// The value did not change.
 	Unchanged,
 
 	/// The value was replaced.
 	Replaced {
 		/// The value before the change.
-		Before:T,
+		Before: T,
 
 		/// The value after the change.
-		After:T,
+		After: T,
 	},
 
 	/// A value was added.

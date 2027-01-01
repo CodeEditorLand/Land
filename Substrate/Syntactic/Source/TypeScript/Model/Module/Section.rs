@@ -3,7 +3,6 @@
 /// One section of a generated module.
 #[derive(Debug, Clone, PartialEq)]
 pub enum ModuleSection {
-
 	/// Verbatim authored text (a header, a between-declaration tail or a final
 	/// newline).
 	Text(String),

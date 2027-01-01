@@ -36,183 +36,103 @@
 
 /// The canonical mixed-case acronym mappings used by generated command
 /// identifiers (`Fn`) and by every first-party naming check.
-pub const Registry_Mappings:&[(&str, &str)] = &[
+pub const Registry_Mappings: &[(&str, &str)] = &[
 	("Websocket", "WebSocket"),
-
 	("Github", "GitHub"),
-
 	("Vscode", "VSCode"),
-
 	("Ascii", "ASCII"),
-
 	("Https", "HTTPS"),
-
 	("Oauth", "OAuth"),
-
 	("Grpc", "gRPC"),
-
 	("Html", "HTML"),
-
 	("Http", "HTTP"),
-
 	("Jpeg", "JPEG"),
-
 	("Json", "JSON"),
-
 	("Mime", "MIME"),
-
 	("Otel", "OTel"),
-
 	("Rgba", "RGBA"),
-
 	("Toml", "TOML"),
-
 	("Uuid", "UUID"),
-
 	("Wasm", "WASM"),
-
 	("Yaml", "YAML"),
-
 	("Aes", "AES"),
-
 	("Api", "API"),
-
 	("Cli", "CLI"),
-
 	("Cpu", "CPU"),
-
 	("Crc", "CRC"),
-
 	("Css", "CSS"),
-
 	("Dns", "DNS"),
-
 	("Dto", "DTO"),
-
 	("Gpu", "GPU"),
-
 	("Icp", "ICP"),
-
 	("Ipc", "IPC"),
-
 	("Jwt", "JWT"),
-
 	("Lsp", "LSP"),
-
 	("Mcp", "MCP"),
-
 	("Pdf", "PDF"),
-
 	("Pem", "PEM"),
-
 	("Png", "PNG"),
-
 	("Pty", "PTY"),
-
 	("Rgb", "RGB"),
-
 	("Rpc", "RPC"),
-
 	("Rsa", "RSA"),
-
 	("Sdk", "SDK"),
-
 	("Sha", "SHA"),
-
 	("Sql", "SQL"),
-
 	("Ssl", "SSL"),
-
 	("Svg", "SVG"),
-
 	("Tcp", "TCP"),
-
 	("Tls", "TLS"),
-
 	("Tty", "TTY"),
-
 	("Udp", "UDP"),
-
 	("Uri", "URI"),
-
 	("Url", "URL"),
-
 	("Utf", "UTF"),
-
 	("Xhr", "XHR"),
-
 	("Xml", "XML"),
-
 	("Fs", "FS"),
-
 	("Id", "ID"),
-
 	("Io", "IO"),
-
 	("Ip", "IP"),
-
 	("Os", "OS"),
-
 	("Ui", "UI"),
 ];
 
 /// First-party internal acronym tokens outside the registry baseline.
-pub const Internal_Mappings:&[(&str, &str)] = &[
+pub const Internal_Mappings: &[(&str, &str)] = &[
 	("Scm", "SCM"),
-
 	("Llm", "LLM"),
-
 	("Ai", "AI"),
-
 	("Ml", "ML"),
-
 	("Mlir", "MLIR"),
-
 	("Dce", "DCE"),
-
 	("Nls", "NLS"),
-
 	("Dap", "DAP"),
-
 	("Ffi", "FFI"),
-
 	("Utc", "UTC"),
-
 	("Rfc", "RFC"),
-
 	("Pid", "PID"),
-
 	("Cwd", "CWD"),
-
 	("Jsonc", "JSONC"),
-
 	("GraphQl", "GraphQL"),
-
 	("Acl", "ACL"),
 ];
 
 /// All-caps improper variants that normalize to the same canonical forms.
-pub const All_Caps_Improper:&[(&str, &str)] = &[
+pub const All_Caps_Improper: &[(&str, &str)] = &[
 	("GRPC", "gRPC"),
-
 	("OTEL", "OTel"),
-
 	("VSCODE", "VSCode"),
-
 	("GITHUB", "GitHub"),
-
 	("WEBSOCKET", "WebSocket"),
-
 	("OAUTH", "OAuth"),
-
 	("GRAPHQL", "GraphQL"),
 ];
 
 /// Normalise acronym segments in one generated command identifier using the
 /// registry mappings only; output stays byte-identical to the generator
 /// contract.
-pub fn Fn(Name:&str) -> String {
-
+pub fn Fn(Name: &str) -> String {
 	let mut Current = Name.to_string();
 
 	for (Old, New) in Registry_Mappings {
@@ -227,8 +147,7 @@ pub fn Fn(Name:&str) -> String {
 }
 
 /// Whether the acronym occurrence ends at an identifier boundary.
-pub fn Valid(Bytes:&[u8], Index:usize, End:usize, Old:&str) -> bool {
-
+pub fn Valid(Bytes: &[u8], Index: usize, End: usize, Old: &str) -> bool {
 	if End == Bytes.len() {
 		return !(Old == "Os"
 			&& Index > 0
@@ -240,9 +159,7 @@ pub fn Valid(Bytes:&[u8], Index:usize, End:usize, Old:&str) -> bool {
 	if Character == b'_'
 		|| Character == b'.'
 		|| Character.is_ascii_digit()
-
 		|| Character.is_ascii_uppercase()
-
 	{
 		return true;
 	}
@@ -255,11 +172,9 @@ pub fn Valid(Bytes:&[u8], Index:usize, End:usize, Old:&str) -> bool {
 		let After = End + 1;
 
 		return After == Bytes.len()
-
 			|| Bytes[After] == b'_'
 			|| Bytes[After] == b'.'
 			|| Bytes[After].is_ascii_digit()
-
 			|| Bytes[After].is_ascii_uppercase();
 	}
 
@@ -267,8 +182,7 @@ pub fn Valid(Bytes:&[u8], Index:usize, End:usize, Old:&str) -> bool {
 }
 
 /// Replace every boundary-valid occurrence of `Old` with `New`.
-pub fn Replace(Name:&str, Old:&str, New:&str) -> String {
-
+pub fn Replace(Name: &str, Old: &str, New: &str) -> String {
 	if !Name.contains(Old) {
 		return Name.to_string();
 	}
@@ -295,7 +209,6 @@ pub fn Replace(Name:&str, Old:&str, New:&str) -> String {
 		}
 
 		let Some((Character, Width)) = Hosted::Text::Next_Char::Fn(Name, Index)
-
 		else {
 			break;
 		};
@@ -310,15 +223,13 @@ pub fn Replace(Name:&str, Old:&str, New:&str) -> String {
 
 /// The first non-canonical acronym token in `Identifier`, with its canonical
 /// replacement; `None` when the identifier is canonical.
-pub fn Find_Improper(Identifier:&str) -> Option<(&'static str, &'static str)> {
-
+pub fn Find_Improper(Identifier: &str) -> Option<(&'static str, &'static str)> {
 	let Bytes = Identifier.as_bytes();
 
 	for (Old, New) in Registry_Mappings
 		.iter()
 		.chain(Internal_Mappings.iter())
 		.chain(All_Caps_Improper.iter())
-
 	{
 		let OldBytes = Old.as_bytes();
 
@@ -326,9 +237,7 @@ pub fn Find_Improper(Identifier:&str) -> Option<(&'static str, &'static str)> {
 
 		while Index + OldBytes.len() <= Bytes.len() {
 			if Bytes[Index..].starts_with(OldBytes)
-
 				&& Valid(Bytes, Index, Index + OldBytes.len(), Old)
-
 			{
 				return Some((*Old, *New));
 			}
@@ -341,8 +250,7 @@ pub fn Find_Improper(Identifier:&str) -> Option<(&'static str, &'static str)> {
 }
 
 /// Normalize one identifier with every mapping table until stable.
-pub fn Normalize(Identifier:&str) -> String {
-
+pub fn Normalize(Identifier: &str) -> String {
 	let mut Current = Identifier.to_string();
 
 	for _ in 0..8 {
@@ -352,7 +260,6 @@ pub fn Normalize(Identifier:&str) -> String {
 			.iter()
 			.chain(Internal_Mappings.iter())
 			.chain(All_Caps_Improper.iter())
-
 		{
 			Next = Replace(&Next, Old, New);
 		}

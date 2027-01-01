@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `IdentityDigest`: a SHA-256 digest spelled as exactly 64 lowercase hexadecimal
-//!   characters.
+//! - `IdentityDigest`: a SHA-256 digest spelled as exactly 64 lowercase
+//!   hexadecimal characters.
 //! - `Type::Fn(&[u8]) -> Type`: hash the bytes through the shared
 //!   `Hosted::Digest::Bytes::Fn` (SHA-256, lowercase hexadecimal).
 //! - `Type::Parse(&str) -> Option<Type>`: accept exactly 64 lowercase
@@ -25,7 +25,8 @@
 //!
 //! Implementation detail: `Width` is used by `Parse` alone.
 //!
-//! Schema index: this file holds `Digest::IdentityDigest` and declares its children.
+//! Schema index: this file holds `Digest::IdentityDigest` and declares its
+//! children.
 
 pub mod Fn;
 
@@ -55,7 +56,6 @@ pub type DigestContainer = Carrier::Container<DigestKind>;
 pub type DigestNotice = Carrier::Notice<DigestKind>;
 
 impl IdentityDigest {
-
 	/// Wraps one identity digest row in one canonical Container row.
 	pub fn Into_Container(
 		&self,

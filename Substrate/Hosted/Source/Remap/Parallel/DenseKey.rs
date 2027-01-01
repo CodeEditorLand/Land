@@ -13,21 +13,18 @@
 
 /// A destination key addressable in a dense destination.
 pub trait DenseKey: Key {
-
 	/// Converts the key into an index below `Length`.
-	fn Index(&self, Length:usize) -> Result<usize, ProjectError>;
+	fn Index(&self, Length: usize) -> Result<usize, ProjectError>;
 }
 
 impl DenseKey for usize {
-
-	fn Index(&self, Length:usize) -> Result<usize, ProjectError> {
+	fn Index(&self, Length: usize) -> Result<usize, ProjectError> {
 		if *self < Length { Ok(*self) } else { Err(ProjectError::OutOfBounds) }
 	}
 }
 
 impl DenseKey for u32 {
-
-	fn Index(&self, Length:usize) -> Result<usize, ProjectError> {
+	fn Index(&self, Length: usize) -> Result<usize, ProjectError> {
 		let Index =
 			usize::try_from(*self).map_err(|_| ProjectError::OutOfBounds)?;
 
@@ -36,8 +33,7 @@ impl DenseKey for u32 {
 }
 
 impl DenseKey for u64 {
-
-	fn Index(&self, Length:usize) -> Result<usize, ProjectError> {
+	fn Index(&self, Length: usize) -> Result<usize, ProjectError> {
 		let Index =
 			usize::try_from(*self).map_err(|_| ProjectError::OutOfBounds)?;
 

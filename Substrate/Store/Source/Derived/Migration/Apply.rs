@@ -16,8 +16,7 @@
 //! - One kind per call; `Derived::Migration::Run` migrates every kind.
 
 /// Persist the pending migration of one derived kind.
-pub fn Fn(Store:&Path, Kind:Kind::DerivedKindEnum) -> Result<bool, String> {
-
+pub fn Fn(Store: &Path, Kind: Kind::DerivedKindEnum) -> Result<bool, String> {
 	let Current = Schema::For::Fn(Kind).Version;
 
 	let Some(Stored) = Stored::Fn(Store, Kind)? else {
@@ -31,7 +30,6 @@ pub fn Fn(Store:&Path, Kind:Kind::DerivedKindEnum) -> Result<bool, String> {
 	if Stored > Current {
 		return Err(format!(
 			"derived kind `{}` metadata schema version {Stored} is newer than declared schema version {Current}",
-
 			Kind.Name()
 		));
 	}
@@ -41,7 +39,6 @@ pub fn Fn(Store:&Path, Kind:Kind::DerivedKindEnum) -> Result<bool, String> {
 	if Steps.is_empty() {
 		return Err(format!(
 			"derived kind `{}` metadata schema version {Stored} is behind declared schema version {Current} and has no migration step",
-
 			Kind.Name()
 		));
 	}
@@ -56,5 +53,4 @@ pub fn Fn(Store:&Path, Kind:Kind::DerivedKindEnum) -> Result<bool, String> {
 use std::path::Path;
 
 use super::{Steps, Stored};
-
 use crate::Derived::{Kind, Schema};

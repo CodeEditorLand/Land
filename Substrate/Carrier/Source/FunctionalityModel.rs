@@ -16,8 +16,8 @@
 //! - `FunctionalityFields::Struct` carries typed slots only: identity, name,
 //!   family, plane, owner, primitive, source, generation, lifecycle state
 //!   (`NoticeStatus::Enum`, never a parallel status enum), capabilities
-//!   (`Ontology::Capability::SchemeCapabilityEnum`), portable weight, evidence and optional
-//!   surface link.
+//!   (`Ontology::Capability::SchemeCapabilityEnum`), portable weight, evidence
+//!   and optional surface link.
 //! - `FunctionalityRegistry = Container<FunctionalityRegistryKind>` is one
 //!   typed view over `Functionality` rows keyed by ID in an ordered
 //!   `BBTreeMap`; `To_TypeRegistry` projects every functionality to a canonical
@@ -39,68 +39,38 @@
 
 crate::Define_Closed_Module!(
 	FunctionalityFamily,
-
 	Default = Command,
-
 	Command,
-
 	Query,
-
 	Handler,
-
 	Provider,
-
 	Service,
-
 	Effect,
-
 	State,
-
 	View,
-
 	Renderer,
-
 	Compiler,
-
 	Scheduler,
-
 	Transport,
-
 	Validator,
-
 	Generator,
-
 	Test,
-
 	Tooling,
-
 	Build,
-
 	Projection,
-
 	Store,
-
 	Resolver,
-
 	Channel,
-
 	Policy,
-
 	Extension,
-
 	Agency,
-
 	Workbench,
-
 	Component,
-
 	Format,
-
 	Documentation
 );
 
 impl FunctionalityFamily::Enum {
-
 	/// Canonical Ontology meta-type of this family.
 	pub const fn MetaType(self) -> crate::Ontology::MetaType::Enum {
 		match self {
@@ -641,87 +611,53 @@ impl FunctionalityFamily::Enum {
 
 crate::Define_Closed_Module!(
 	FunctionalityPrimitive,
-
 	Default = Container,
-
 	Container,
-
 	Link,
-
 	Facet,
-
 	Channel,
-
 	Placeholder,
-
 	Atom,
-
 	Measurement,
-
 	Queue,
-
 	Lane,
-
 	Scheduler,
-
 	Cache,
-
 	Store,
-
 	Validator,
-
 	Gate,
-
 	Generator,
-
 	Projector,
-
 	Resolver,
-
 	Cursor,
-
 	Router,
-
 	Dispatcher
 );
 
 crate::Define_Closed_Module!(
 	FunctionalityPlane,
-
 	Default = Build,
-
 	Build,
-
 	Product,
-
 	Crate,
-
 	Element,
-
 	Substrate
 );
 
 crate::Define_Closed_Module!(
 	FunctionalityGeneration,
-
 	Default = Declared,
-
 	Declared,
-
 	Derived,
-
 	Generated,
-
 	Runtime
 );
 
 impl FunctionalityGeneration::Enum {
-
 	/// Whether this generation mode is procedurally produced.
 	pub const fn Is_Procedural(self) -> bool {
 		matches!(
 			self,
-
 			FunctionalityGeneration::Enum::Derived
 				| FunctionalityGeneration::Enum::Generated
 		)

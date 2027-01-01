@@ -10,11 +10,10 @@
 //! - First match only.
 
 /// The value of the first row whose key matches, or `None`.
-pub fn Fn<'a, T:super::super::Row::Keyed_Row::RowKeyed_Row>(
-	Rows:&'a [T],
+pub fn Fn<'a, T: super::super::Row::Keyed_Row::RowKeyed_Row>(
+	Rows: &'a [T],
 
-	Key:&str,
+	Key: &str,
 ) -> Option<&'a str> {
-
 	Rows.iter().find(|Each| Each.Key() == Key).map(|Each| Each.Value())
 }

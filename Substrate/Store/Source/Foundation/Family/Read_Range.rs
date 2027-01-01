@@ -4,17 +4,16 @@
 /// `Start..=End`, from the active transaction when there is one else from a
 /// read scope's snapshot or a read-only snapshot. The caller sorts or filters
 /// as needed.
-pub fn Fn<T:DeserializeOwned>(
-	Store:&Path,
+pub fn Fn<T: DeserializeOwned>(
+	Store: &Path,
 
-	At:TableDefinition<'static, &'static str, &'static [u8]>,
+	At: TableDefinition<'static, &'static str, &'static [u8]>,
 
-	Start:&str,
+	Start: &str,
 
-	End:&str,
+	End: &str,
 ) -> Result<Vec<T>, String> {
-
-	let mut Out:Vec<T> = Vec::new();
+	let mut Out: Vec<T> = Vec::new();
 
 	if Active.with(|Cell| Cell.borrow().is_some()) {
 		Active.with(|Cell| {
@@ -31,12 +30,18 @@ pub fn Fn<T:DeserializeOwned>(
 					let (RowKey, Bytes) = S!((Each) |> Text)?;
 
 					Out.push({
-						let Eliminated:T = crate::Foundation::Family::Codec::Decode(
-							Bytes.value(),
-						)
-						.map_err(|Problem| {
-							format!("row `{}`: {Problem}", RowKey.value())
-						})?;
+						let Eliminated: T =
+							crate::Foundation::Family::Codec::Decode(
+								Bytes.value(),
+							)
+							.map_err(
+								|Problem| {
+									format!(
+										"row `{}`: {Problem}",
+										RowKey.value()
+									)
+								},
+							)?;
 
 						Eliminated
 					});
@@ -54,12 +59,18 @@ pub fn Fn<T:DeserializeOwned>(
 					let (RowKey, Bytes) = S!((Each) |> Text)?;
 
 					Out.push({
-						let Eliminated:T = crate::Foundation::Family::Codec::Decode(
-							Bytes.value(),
-						)
-						.map_err(|Problem| {
-							format!("row `{}`: {Problem}", RowKey.value())
-						})?;
+						let Eliminated: T =
+							crate::Foundation::Family::Codec::Decode(
+								Bytes.value(),
+							)
+							.map_err(
+								|Problem| {
+									format!(
+										"row `{}`: {Problem}",
+										RowKey.value()
+									)
+								},
+							)?;
 
 						Eliminated
 					});

@@ -2,14 +2,13 @@
 
 /// Discover the Elements from Cargo's own workspace manifest: the members of
 /// `<Root>/Cargo.toml` whose crate directory holds a projector-owned `Model/`.
-pub(super) fn Fn(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
-
+pub(super) fn Fn(Root: &Path) -> Result<Vec<(String, PathBuf)>, String> {
 	let Manifest = Root.join("Cargo.toml");
 
 	let Text =
 		S!(Context(Hosted::Scan::File::Text(&Manifest), Manifest.display()))?;
 
-	let Parsed:toml::Value =
+	let Parsed: toml::Value =
 		S!(Context(toml::from_str(&Text), Manifest.display()))?;
 
 	let Members = S!(Require(
@@ -17,11 +16,10 @@ pub(super) fn Fn(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 			.get("workspace")
 			.and_then(|Each| Each.get("members"))
 			.and_then(|Each| Each.as_array()),
-
 		format!("{}: no [workspace] members", Manifest.display())
 	))?;
 
-	let mut Out:Vec<(String, PathBuf)> = Vec::new();
+	let mut Out: Vec<(String, PathBuf)> = Vec::new();
 
 	for Member in Members {
 		let Relative = S!(Let_Some(Member.as_str(), Relative, {
@@ -51,7 +49,6 @@ pub(super) fn Fn(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 					let Path = Each.path();
 
 					S!(Extension(Path)) != Some("md")
-
 						|| Recipe_Of(&S!(Path.file_stem()
 								|> Map(|Each| S!(Each.to_str() |> Default))
 								|> Default))
@@ -67,7 +64,6 @@ pub(super) fn Fn(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 				} else {
 					S!(Or(Trimmed.rsplit('/').next(), Trimmed)).to_string()
 				},
-
 				At,
 			));
 		}

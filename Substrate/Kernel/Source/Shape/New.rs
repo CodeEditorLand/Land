@@ -10,9 +10,8 @@
 //! - Never produces `Many(0)` or `Many(1)`.
 
 impl KernelShapeEnum {
-
 	/// Build the shape for `Count`.
-	pub fn New(Count:usize) -> Self {
+	pub fn New(Count: usize) -> Self {
 		match Count {
 			0 => KernelShapeEnum::Empty,
 
@@ -23,19 +22,19 @@ impl KernelShapeEnum {
 	}
 
 	/// Build the shape for a canonical Container count (1 Container = 1 C).
-	pub fn From_Container_Count(Count:Carrier::ContainerCount) -> Self {
+	pub fn From_Container_Count(Count: Carrier::ContainerCount) -> Self {
 		Self::New(Count.Value() as usize)
 	}
 }
 
 impl From<Carrier::ContainerCount> for KernelShapeEnum {
-
-	fn from(Count:Carrier::ContainerCount) -> Self { Self::From_Container_Count(Count) }
+	fn from(Count: Carrier::ContainerCount) -> Self {
+		Self::From_Container_Count(Count)
+	}
 }
 
 impl From<KernelShapeEnum> for Carrier::ContainerCount {
-
-	fn from(Shape:KernelShapeEnum) -> Self { Shape.Container_Count() }
+	fn from(Shape: KernelShapeEnum) -> Self { Shape.Container_Count() }
 }
 
 use super::KernelShapeEnum;

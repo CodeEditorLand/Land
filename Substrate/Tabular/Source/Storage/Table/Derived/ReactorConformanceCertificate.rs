@@ -14,7 +14,7 @@
 //!   `Derivation::Conformance` reader.
 
 /// One typed Reactor conformance certificate row.
-pub const Const:TableDefinition<'static, &'static str, &'static [u8]> =
+pub const Const: TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("DerivedReactorConformanceCertificate");
 
 use redb::TableDefinition;

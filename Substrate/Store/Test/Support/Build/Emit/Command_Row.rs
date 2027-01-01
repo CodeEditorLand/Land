@@ -4,20 +4,19 @@
 //!
 //! - `Fn` provides the `Command_Row` fixture.
 
-pub fn Fn(ID:&str) -> LibraryStore::Contract::Command::Type {
-
+pub fn Fn(ID: &str) -> LibraryStore::Contract::Command::Type {
 	LibraryStore::Contract::Command::Type {
-		ID:String::from(ID),
+		ID: String::from(ID),
 
-		Module:String::from("Test"),
+		Module: String::from("Test"),
 
-		Line:Some(1),
+		Line: Some(1),
 
-		SourceSHA256:None,
+		SourceSHA256: None,
 
-		Side:String::from("both"),
+		Side: String::from("both"),
 
-		Derivation:String::from("test"),
+		Derivation: String::from("test"),
 	}
 }
 

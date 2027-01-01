@@ -10,20 +10,19 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("diagnostics-diff-write");
 
-	let Diagnostic = |Subject:&str, Message:&str| {
+	let Diagnostic = |Subject: &str, Message: &str| {
 		LibraryStore::Build::Check::Diagnostic::CheckDiagnostic {
-			Check:"Sample_Check".to_string(),
+			Check: "Sample_Check".to_string(),
 
-			Digest:format!("digest-{Subject}-{Message}"),
+			Digest: format!("digest-{Subject}-{Message}"),
 
-			Message:Message.to_string(),
+			Message: Message.to_string(),
 
-			Severity:"Error".to_string(),
+			Severity: "Error".to_string(),
 
-			Subject:Subject.to_string(),
+			Subject: Subject.to_string(),
 		}
 	};
 
@@ -31,10 +30,11 @@ fn Fn() {
 
 	let Second = Diagnostic("beta", "second");
 
-	let Write = |Rows:&[LibraryStore::Build::Check::Diagnostic::CheckDiagnostic]| {
-		LibraryStore::Build::Check::Write_Diagnostics::Fn(&At, Rows)
-			.expect("write diagnostics")
-	};
+	let Write =
+		|Rows: &[LibraryStore::Build::Check::Diagnostic::CheckDiagnostic]| {
+			LibraryStore::Build::Check::Write_Diagnostics::Fn(&At, Rows)
+				.expect("write diagnostics")
+		};
 
 	let Read = || {
 		LibraryStore::Build::Check::Read_Diagnostics::Fn(&At)
@@ -45,9 +45,7 @@ fn Fn() {
 
 	assert_eq!(
 		Write(&[First.clone(), Second.clone()]),
-
 		0,
-
 		"an unchanged rewrite writes zero rows"
 	);
 
@@ -57,9 +55,7 @@ fn Fn() {
 
 	assert_eq!(
 		Write(&[First.clone(), Mutated.clone()]),
-
 		1,
-
 		"only the changed row is written"
 	);
 

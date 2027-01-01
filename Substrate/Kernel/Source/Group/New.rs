@@ -9,9 +9,8 @@
 //! - Preserves insertion order.
 
 impl<T> KernelGroup<T> {
-
 	/// Build a group from its items.
-	pub fn New(Item:Vec<T>) -> Self { Self { Item } }
+	pub fn New(Item: Vec<T>) -> Self { Self { Item } }
 }
 
 use super::KernelGroup;

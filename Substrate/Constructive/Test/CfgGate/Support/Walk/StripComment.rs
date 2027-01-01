@@ -3,13 +3,12 @@
 //! intact enough to find comment markers. Doc comments (`///`, `//!`) are
 //! comments too, so examples in docs do not trip the gate.
 
-pub fn Fn(Line:&str) -> &str {
-
+pub fn Fn(Line: &str) -> &str {
 	let Bytes = Line.as_bytes();
 
 	let mut Index = 0;
 
-	let mut In_Quote:Option<u8> = None;
+	let mut In_Quote: Option<u8> = None;
 
 	while Index < Bytes.len() {
 		let Each = Bytes[Index];

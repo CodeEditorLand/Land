@@ -12,9 +12,8 @@
 //! - Line ranges only; it does not check the binding's command or keys.
 
 /// Keybinding and menu rows name real source lines.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	// Every Keybinding and Menu row names a module in the pinned source and a
 	// line within that file.
@@ -22,9 +21,9 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		let Vs = Root.join("Dependency/Microsoft/Dependency/Editor/src");
 
 		if Vs.is_dir() {
-			let mut Lines:BBTreeMap<String, usize> = BBTreeMap::new();
+			let mut Lines: BBTreeMap<String, usize> = BBTreeMap::new();
 
-			let mut Lines_Of = |Module:&str| -> Option<usize> {
+			let mut Lines_Of = |Module: &str| -> Option<usize> {
 				if let Some(Count) = Lines.get(Module) {
 					return Some(*Count);
 				}
@@ -41,24 +40,18 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			};
 
 			for Each in S!(crate::Inventory::Keybinding::Read(Store) |> Default)
-
 			{
 				let Line = Each.Line.unwrap_or(0) as usize;
 
 				if !S!(Or_Map(
 					Lines_Of(&Each.Module),
-
 					|Count| Line >= 1 && Line <= Count,
-
 					false
 				)) {
 					Out.push(One(
 						"Every_Keybinding_Is_Modelled",
-
 						&format!("{}:{}", Each.Module, Line),
-
 						"Error",
-
 						"keybinding row names a module or line absent from \
 						 the pinned source",
 					));
@@ -70,18 +63,13 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 				if !S!(Or_Map(
 					Lines_Of(&Each.Module),
-
 					|Count| Line >= 1 && Line <= Count,
-
 					false
 				)) {
 					Out.push(One(
 						"Every_Menu_Is_Modelled",
-
 						&format!("{}:{}", Each.Module, Line),
-
 						"Error",
-
 						"menu row names a module or line absent from the \
 						 pinned source",
 					));

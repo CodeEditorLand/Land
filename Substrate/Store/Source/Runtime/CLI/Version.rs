@@ -11,8 +11,8 @@
 //!
 //! - Does not format the value; `clap` prints it after the program name.
 //!
-//! Because: the CLI layer owns the version line, so `CLI::Root::CLIRootRow` names
-//! one constant instead of repeating `env!` in its attribute.
+//! Because: the CLI layer owns the version line, so `CLI::Root::CLIRootRow`
+//! names one constant instead of repeating `env!` in its attribute.
 
 /// The version string `--version` prints after the program name.
-pub const Identity:&str = env!("CARGO_PKG_VERSION");
+pub const Identity: &str = env!("CARGO_PKG_VERSION");

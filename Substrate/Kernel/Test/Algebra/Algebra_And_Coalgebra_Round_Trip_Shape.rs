@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let A = Count;
 
 	for Counted in 0..5 {
@@ -16,4 +15,7 @@ fn Fn() {
 
 use Kernel::{Algebra::Algebra, Coalgebra::Coalgebra};
 
-use crate::Support::Algebra::{Arity::AlgebraArity as Arity, Count::AlgebraCount as Count};
+use crate::Support::Algebra::{
+	Arity::AlgebraArity as Arity,
+	Count::AlgebraCount as Count,
+};

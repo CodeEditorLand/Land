@@ -1,6 +1,6 @@
 //! # LibraryStore::Runtime::Publish::Hex
 
 /// Lowercase hex, so the digest is comparable as text.
-pub(super) fn Fn(Bytes:&[u8]) -> String { Kernel::Identity::Hex::Fn(Bytes) }
+pub(super) fn Fn(Bytes: &[u8]) -> String { Kernel::Identity::Hex::Fn(Bytes) }
 
 use super::*;

@@ -13,22 +13,18 @@
 
 /// A projection that may be many-to-one.
 pub struct Project<D> {
-
-	Inner:D,
+	Inner: D,
 }
 
 impl<D> Project<D> {
-
 	/// Wraps one descriptor.
-	pub fn New(Inner:D) -> Self { Self { Inner } }
+	pub fn New(Inner: D) -> Self { Self { Inner } }
 }
 
 impl<D> RemapDescriptor for Project<D>
 where
 	D: RemapDescriptor,
-
 {
-
 	type SourceKey = D::SourceKey;
 
 	type DestinationKey = D::DestinationKey;
@@ -36,7 +32,7 @@ where
 	fn Project(
 		&self,
 
-		Source:&Self::SourceKey,
+		Source: &Self::SourceKey,
 	) -> Result<Self::DestinationKey, ProjectError> {
 		self.Inner.Project(Source)
 	}

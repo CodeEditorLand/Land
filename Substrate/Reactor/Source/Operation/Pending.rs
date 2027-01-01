@@ -14,17 +14,15 @@
 //!   retained after the operation ends.
 
 use tokio::sync::oneshot;
-
 use Hosted::Time::Cancellation;
 
 use super::OperationError;
 
 /// The runtime's record for one in-flight operation.
 pub(super) struct Pending<T, E> {
-
 	/// Cancellation scope handle; cancelling it wakes the operation task.
-	pub(super) cancel:Cancellation,
+	pub(super) cancel: Cancellation,
 
 	/// The caller's reply slot, taken by the settlement that claims the key.
-	pub(super) reply:oneshot::Sender<Result<T, OperationError<E>>>,
+	pub(super) reply: oneshot::Sender<Result<T, OperationError<E>>>,
 }

@@ -6,35 +6,32 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("plan");
 
 	View::Write(
 		&At,
-
 		&[View::Type {
-			Anonymous:false,
-			Derivation:"test".to_string(),
-			Element:"Store".to_string(),
-			ID:"Store/HostEntries".to_string(),
-			Key:String::new(),
-			Output:"HostEntries.md".to_string(),
-			Reads:vec!["Host_Entry".to_string()],
+			Anonymous: false,
+			Derivation: "test".to_string(),
+			Element: "Store".to_string(),
+			ID: "Store/HostEntries".to_string(),
+			Key: String::new(),
+			Output: "HostEntries.md".to_string(),
+			Reads: vec!["Host_Entry".to_string()],
 		}],
 	)
 	.expect("write view");
 
 	Hook::Write(
 		&At,
-
 		&[Hook::Type {
-			Event:"Write".to_string(),
-			ID:"Store/Host_Entry/Keys".to_string(),
-			Module:"Store".to_string(),
-			Order:1,
-			Phase:"After".to_string(),
-			Reducer:"Key::Collect".to_string(),
-			Table:"Host_Entry".to_string(),
+			Event: "Write".to_string(),
+			ID: "Store/Host_Entry/Keys".to_string(),
+			Module: "Store".to_string(),
+			Order: 1,
+			Phase: "After".to_string(),
+			Reducer: "Key::Collect".to_string(),
+			Table: "Host_Entry".to_string(),
 		}],
 	)
 	.expect("write hook");

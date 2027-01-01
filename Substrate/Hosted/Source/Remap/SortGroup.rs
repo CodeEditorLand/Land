@@ -15,23 +15,18 @@
 
 /// Sorts entries into deterministic destination groups.
 pub fn Fn<R, V>(
-	Entries:Vec<Entry<R::SourceKey, V>>,
+	Entries: Vec<Entry<R::SourceKey, V>>,
 
-	Plan:&R,
+	Plan: &R,
 ) -> Result<
 	Vec<Grouped<R::SourceKey, R::DestinationKey, V>>,
-
 	RemapError<R::SourceKey, R::DestinationKey>,
-
 >
 where
 	R: RemapDescriptor,
-
 	R::DestinationKey: Ord,
-
 	R::SourceKey: Ord, {
-
-	let mut Pairs:Vec<(R::DestinationKey, R::SourceKey, V)> =
+	let mut Pairs: Vec<(R::DestinationKey, R::SourceKey, V)> =
 		Vec::with_capacity(Entries.len());
 
 	for Entry in Entries {
@@ -45,7 +40,7 @@ where
 		Left.0.cmp(&Right.0).then_with(|| Left.1.cmp(&Right.1))
 	});
 
-	let mut Groups:Vec<Grouped<R::SourceKey, R::DestinationKey, V>> =
+	let mut Groups: Vec<Grouped<R::SourceKey, R::DestinationKey, V>> =
 		Vec::new();
 
 	for (Destination, Source, Value) in Pairs {

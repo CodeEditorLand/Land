@@ -30,19 +30,16 @@ use Hosted::File::Transaction::{
 };
 
 fn Scratch(Name: &str) -> PathBuf {
-
 	TestSupport::Scratch::Dir::Fn("hosted-transaction", Name)
 }
 
 fn Clean(Root: &Path) { TestSupport::Scratch::Clean::Fn(Root); }
 
 fn Read(At: &Path) -> String {
-
 	std::fs::read_to_string(At).expect("read target")
 }
 
 fn Leftovers(Root: &Path) -> Vec<PathBuf> {
-
 	Hosted::Walk::FilesAnySkipping::Fn(Root, &[], &[])
 		.into_iter()
 		.filter(|Each| {
@@ -55,7 +52,6 @@ fn Leftovers(Root: &Path) -> Vec<PathBuf> {
 
 #[test]
 fn Commit_Replaces_All_Targets_And_Skips_Unchanged() {
-
 	let Root = Scratch("commit");
 
 	let A = Root.join("a.txt");
@@ -109,7 +105,6 @@ fn Commit_Replaces_All_Targets_And_Skips_Unchanged() {
 
 #[test]
 fn Commit_Rolls_Back_When_Rename_Fails() {
-
 	let Root = Scratch("rollback");
 
 	let Targets: Vec<PathBuf> = ["a.txt", "b.txt", "c.txt"]
@@ -154,7 +149,6 @@ fn Commit_Rolls_Back_When_Rename_Fails() {
 
 #[test]
 fn Commit_Rolls_Back_New_Targets_On_Failure() {
-
 	let Root = Scratch("new-target");
 
 	let A = Root.join("a.txt");
@@ -198,7 +192,6 @@ fn Commit_Rolls_Back_New_Targets_On_Failure() {
 
 #[test]
 fn Commit_Rolls_Back_On_Staging_Failure() {
-
 	let Root = Scratch("staging-failure");
 
 	let Good = Root.join("good.txt");
@@ -232,7 +225,6 @@ fn Commit_Rolls_Back_On_Staging_Failure() {
 
 #[test]
 fn Stage_Rejects_Duplicate_Targets() {
-
 	let Root = Scratch("duplicate");
 
 	let At = Root.join("a.txt");
@@ -248,7 +240,6 @@ fn Stage_Rejects_Duplicate_Targets() {
 
 #[test]
 fn Durable_Commit_Succeeds() {
-
 	let Root = Scratch("durable");
 
 	let At = Root.join("a.txt");
@@ -272,7 +263,6 @@ fn Durable_Commit_Succeeds() {
 
 #[test]
 fn Recover_Rolls_Back_Prepared_Journal_And_Finalizes_Committed() {
-
 	let Root = Scratch("recover");
 
 	// Uncommitted transaction: target holds new bytes, backup holds old bytes,
@@ -309,7 +299,6 @@ fn Recover_Rolls_Back_Prepared_Journal_And_Finalizes_Committed() {
 
 	std::fs::write(
 		&Prepared_Journal,
-
 		serde_json::to_vec(&Prepared).expect("journal json"),
 	)
 	.expect("write prepared journal");
@@ -351,7 +340,6 @@ fn Recover_Rolls_Back_Prepared_Journal_And_Finalizes_Committed() {
 
 	std::fs::write(
 		&Committed_Journal,
-
 		serde_json::to_vec(&Committed).expect("journal json"),
 	)
 	.expect("write committed journal");

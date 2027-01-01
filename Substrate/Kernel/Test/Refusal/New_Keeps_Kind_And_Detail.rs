@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let One = Refusal::New(Kind::Conflict, "two writers");
 
 	assert_eq!(One.Kind, Kind::Conflict);
@@ -16,4 +15,7 @@ fn Fn() {
 	assert!(!One.Is_Empty());
 }
 
-use Kernel::Refusal::{Kind::RefusalKindEnum as Kind, KernelRefusal as Refusal};
+use Kernel::Refusal::{
+	KernelRefusal as Refusal,
+	Kind::RefusalKindEnum as Kind,
+};

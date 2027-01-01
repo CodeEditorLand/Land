@@ -2,11 +2,10 @@
 
 /// Build and fold a graph row. Order of inputs does not change the output.
 pub fn Fn(
-	Nodes:Vec<Node>,
+	Nodes: Vec<Node>,
 
-	Connections:Vec<Connection>,
+	Connections: Vec<Connection>,
 ) -> Result<super::Struct, Fold_Error> {
-
 	let mut Nodes = Nodes;
 
 	Nodes.sort_by_key(Node_Key);
@@ -45,17 +44,18 @@ pub fn Fn(
 
 	let mut Row = super::ConnectiveKind::Row_Of(
 		Digest.clone(),
-
 		super::Body { Connections, Digest, Nodes },
 	);
 
 	Row.Origin = ::Carrier::OriginFields {
-		Generator:String::from("Compositional::Graph::Structure::Connective"),
+		Generator: String::from("Compositional::Graph::Structure::Connective"),
 		..Default::default()
 	};
 
 	Ok(Row)
 }
+
+use ::Carrier::ContainerRow;
 
 use crate::Graph::{
 	Fold::{
@@ -73,5 +73,3 @@ use crate::Graph::{
 		Struct as Node,
 	},
 };
-
-use ::Carrier::ContainerRow;

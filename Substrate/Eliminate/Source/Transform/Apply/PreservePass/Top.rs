@@ -6,13 +6,12 @@
 /// stream, a type position or a pattern mention counts too, so a const used
 /// anywhere but a single expression path is refused.
 pub(super) fn Fn(
-	Working:&str,
+	Working: &str,
 
-	Options:&Options::ContractOptionsRow,
+	Options: &Options::ContractOptionsRow,
 
-	AST:&syn::File,
+	AST: &syn::File,
 ) -> Option<String> {
-
 	for Item in &AST.items {
 		let syn::Item::Const(Const) = Item else {
 			continue;
@@ -24,7 +23,7 @@ pub(super) fn Fn(
 			_ => continue,
 		}
 
-	match !Options.Body.InlineComments && !Const.attrs.is_empty() {
+		match !Options.Body.InlineComments && !Const.attrs.is_empty() {
 			true => continue,
 
 			false => {},
@@ -50,7 +49,7 @@ pub(super) fn Fn(
 			_ => continue,
 		}
 
-	match Safe::Fn::Fn(&Const.expr, Options.Body.MaxSize) {
+		match Safe::Fn::Fn(&Const.expr, Options.Body.MaxSize) {
 			true => {},
 
 			false => continue,
@@ -64,7 +63,7 @@ pub(super) fn Fn(
 
 		match Leading {
 			Some(_) => {
-	match Options.Body.InlineComments {
+				match Options.Body.InlineComments {
 					true => {},
 
 					false => continue,
@@ -74,8 +73,11 @@ pub(super) fn Fn(
 			None => {},
 		}
 
-		let mut Locator =
-			Locator::PreservePassLocator { Name:&Name, Init:&Const.expr, Found:None };
+		let mut Locator = Locator::PreservePassLocator {
+			Name: &Name,
+			Init: &Const.expr,
+			Found: None,
+		};
 
 		Locator.visit_file(AST);
 
@@ -83,15 +85,10 @@ pub(super) fn Fn(
 
 		match Splice::Fn(
 			Working,
-
 			Const,
-
 			&Name,
-
 			&Found,
-
 			Leading,
-
 			Options.Body.InlineComments,
 		) {
 			Some(Next) => return Some(Next),
@@ -109,5 +106,4 @@ use crate::{
 	Contract::Options,
 	Transform::{Analyze::Safe, Locate::Span},
 };
-
 use super::{super::PreservePass::Occurrences, Locator, Splice};

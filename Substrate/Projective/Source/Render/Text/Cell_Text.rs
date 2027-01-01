@@ -9,7 +9,6 @@
 //! - Borrows the cell text.
 
 /// The text of one cell before rendering.
-pub(in crate::Render) fn Fn(Cell:&super::super::Cell::Struct) -> &str {
-
+pub(in crate::Render) fn Fn(Cell: &super::super::Cell::Struct) -> &str {
 	&Cell.Body.Text
 }

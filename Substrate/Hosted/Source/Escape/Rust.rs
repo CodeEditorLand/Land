@@ -15,8 +15,7 @@
 //! - Hex escapes are lowercase (`\u000b`).
 
 /// Escapes `Text` into the body of a Rust string literal.
-pub fn Fn(Text:&str) -> String {
-
+pub fn Fn(Text: &str) -> String {
 	let mut Out = String::with_capacity(Text.len());
 
 	for Each in Text.chars() {

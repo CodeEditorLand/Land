@@ -17,56 +17,54 @@
 //! - Scratch cache only; metrics assertions use the per-path last outcome,
 //!   never global counter totals.
 
-const Payload_Bytes:usize = 256;
+const Payload_Bytes: usize = 256;
 
-fn Configuration(Directory:PathBuf) -> Configuration::FactScanConfigurationRow {
-
+fn Configuration(
+	Directory: PathBuf,
+) -> Configuration::FactScanConfigurationRow {
 	Configuration::FactScanConfigurationRow {
-		Enabled:true,
+		Enabled: true,
 
 		Directory,
 
-		Max_Bytes:0,
+		Max_Bytes: 0,
 
-		Batch_Records:1_000,
+		Batch_Records: 1_000,
 
-		Batch_Bytes:0,
+		Batch_Bytes: 0,
 
-		Version:String::from("store-factscan-test/1"),
+		Version: String::from("store-factscan-test/1"),
 
-		Threads:0,
+		Threads: 0,
 	}
 }
 
-fn Envelope(Key:&str) -> LibraryStore::Cache::FactScan::Record::Envelope {
-
+fn Envelope(Key: &str) -> LibraryStore::Cache::FactScan::Record::Envelope {
 	LibraryStore::Cache::FactScan::Record::Envelope {
-		Schema:Hosted::FactScan::Schema.to_string(),
+		Schema: Hosted::FactScan::Schema.to_string(),
 
-		Key:Key.to_string(),
+		Key: Key.to_string(),
 
-		Version:String::from("store-factscan-test/1"),
+		Version: String::from("store-factscan-test/1"),
 
-		Relative:String::from("vs/a.ts"),
+		Relative: String::from("vs/a.ts"),
 
-		Content_SHA256:String::from("content-sha"),
+		Content_SHA256: String::from("content-sha"),
 
-		Kinds_SHA256:String::from("kinds-sha"),
+		Kinds_SHA256: String::from("kinds-sha"),
 
-		Enums_SHA256:String::from("enums-sha"),
+		Enums_SHA256: String::from("enums-sha"),
 
-		Payload:vec![b'x'; Payload_Bytes],
+		Payload: vec![b'x'; Payload_Bytes],
 	}
 }
 
-fn Bytes(Path:&Path) -> u64 {
-
+fn Bytes(Path: &Path) -> u64 {
 	std::fs::metadata(Path).map(|Each| Each.len()).unwrap_or(0)
 }
 
 #[test]
 fn Fn() {
-
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "compact-skip");
 
 	let Cache = Root.join("cache");
@@ -92,7 +90,6 @@ fn Fn() {
 
 	assert_eq!(
 		Missing_Outcome.Reason,
-
 		LibraryStore::Derived::Compact::Decision::Reason::Absent
 	);
 
@@ -106,7 +103,6 @@ fn Fn() {
 		for Index in 0..4 {
 			assert_eq!(
 				Session.Write(&Envelope(&format!("small-{Index}"))),
-
 				Ok(true)
 			);
 		}

@@ -13,8 +13,7 @@
 
 /// Parses one boolean switch token, returning `None` when it is not a
 /// recognised truth or falsehood.
-pub fn Parse(Value:&str) -> Option<bool> {
-
+pub fn Parse(Value: &str) -> Option<bool> {
 	match Value.trim().to_ascii_lowercase().as_str() {
 		"true" | "1" | "on" | "yes" => Some(true),
 

@@ -126,7 +126,6 @@ pub mod Usage;
 /// How an owned process relates to its host lifetime.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Policy {
-
 	/// Killed with its whole tree when the lease is dropped or the host exits.
 	Owned,
 
@@ -137,48 +136,44 @@ pub enum Policy {
 /// The verified-owner description used to classify a listener candidate.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Expected {
-
 	/// Required executable basename (for example `node.exe`).
-	pub Image:String,
+	pub Image: String,
 
 	/// Command-line fragments that must all occur in the observed command
 	/// line.
-	pub Command_Line_Fragments:Vec<String>,
+	pub Command_Line_Fragments: Vec<String>,
 
 	/// Candidate creation time (epoch milliseconds) must be strictly below
 	/// this bound. Callers pass `Current_Created_At()` of the host process.
-	pub Created_Before:u64,
+	pub Created_Before: u64,
 }
 
 /// One observed process identity; `None` fields could not be queried.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Observed {
-
 	/// Process ID the identity was read for.
-	pub PID:u32,
+	pub PID: u32,
 
 	/// Executable path or basename reported by the OS.
-	pub Image:Option<String>,
+	pub Image: Option<String>,
 
 	/// Full command line reported by the OS.
-	pub Command_Line:Option<String>,
+	pub Command_Line: Option<String>,
 
 	/// Creation time in epoch milliseconds.
-	pub Created_At:Option<u64>,
+	pub Created_At: Option<u64>,
 }
 
 impl Observed {
-
 	/// An identity snapshot whose fields could not be read.
-	pub fn Missing(PID:u32) -> Self {
-		Self { PID, Image:None, Command_Line:None, Created_At:None }
+	pub fn Missing(PID: u32) -> Self {
+		Self { PID, Image: None, Command_Line: None, Created_At: None }
 	}
 }
 
 /// The ownership decision for one observed process.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Verdict {
-
 	/// Matches every verified-owner check and may be terminated.
 	Stale,
 
@@ -201,7 +196,6 @@ pub enum Verdict {
 }
 
 impl Verdict {
-
 	/// Stable lowercase-free label for logs and reports.
 	pub fn Label(&self) -> &'static str {
 		match self {
@@ -226,42 +220,42 @@ impl Verdict {
 /// One listener candidate examined by `Sweep_Listener`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Sweep_Candidate {
-
 	/// Listening process ID.
-	pub PID:u32,
+	pub PID: u32,
 
 	/// Observed executable path or basename, when readable.
-	pub Image:Option<String>,
+	pub Image: Option<String>,
 
 	/// Ownership decision.
-	pub Verdict:Verdict,
+	pub Verdict: Verdict,
 
 	/// Whether termination was issued and the process was no longer alive.
-	pub Terminated:bool,
+	pub Terminated: bool,
 }
 
 /// The result of one verified stale-owner sweep.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Sweep_Report {
-
 	/// Port that was inspected.
-	pub Port:u16,
+	pub Port: u16,
 
 	/// Every listener found on the port, in ascending PID order.
-	pub Candidates:Vec<Sweep_Candidate>,
+	pub Candidates: Vec<Sweep_Candidate>,
 }
 
 /// Returns the basename of an image path or bare image name.
-pub fn File_Name(Value:&str) -> String {
-
+pub fn File_Name(Value: &str) -> String {
 	let Trimmed = Value.trim().trim_matches('"');
 
 	Trimmed.rsplit(['\\', '/']).next().unwrap_or("").to_string()
 }
 
 /// Compares expected and observed image basenames.
-pub fn Image_Matches(Expected:&str, Observed:&str, Ignore_Case:bool) -> bool {
-
+pub fn Image_Matches(
+	Expected: &str,
+	Observed: &str,
+	Ignore_Case: bool,
+) -> bool {
 	let Left = File_Name(Expected);
 
 	let Right = File_Name(Observed);
@@ -274,8 +268,11 @@ pub fn Image_Matches(Expected:&str, Observed:&str, Ignore_Case:bool) -> bool {
 }
 
 /// Whether `Haystack` contains `Needle`, optionally folding ASCII case.
-pub fn Contains_Fragment(Haystack:&str, Needle:&str, Ignore_Case:bool) -> bool {
-
+pub fn Contains_Fragment(
+	Haystack: &str,
+	Needle: &str,
+	Ignore_Case: bool,
+) -> bool {
 	if Needle.is_empty() {
 		return true;
 	}
@@ -289,13 +286,12 @@ pub fn Contains_Fragment(Haystack:&str, Needle:&str, Ignore_Case:bool) -> bool {
 
 /// Whether the observed command line contains every non-empty fragment.
 pub fn Command_Line_Matches(
-	Command_Line:&str,
+	Command_Line: &str,
 
-	Fragments:&[String],
+	Fragments: &[String],
 
-	Ignore_Case:bool,
+	Ignore_Case: bool,
 ) -> bool {
-
 	Fragments
 		.iter()
 		.filter(|Fragment| !Fragment.is_empty())
@@ -303,11 +299,13 @@ pub fn Command_Line_Matches(
 }
 
 /// Decodes a Windows `MIB_TCPROW_OWNER_PID.dwLocalPort` network-order value.
-pub fn Port_From_Network_Order(Value:u32) -> u16 { u16::from_be(Value as u16) }
+pub fn Port_From_Network_Order(Value: u32) -> u16 { u16::from_be(Value as u16) }
 
 /// Selects the owning PIDs of LISTEN rows on `Port`.
-pub fn Select_Listener_PIDs(Entries:&[(u16, u32, u32)], Port:u16) -> Vec<u32> {
-
+pub fn Select_Listener_PIDs(
+	Entries: &[(u16, u32, u32)],
+	Port: u16,
+) -> Vec<u32> {
 	let mut PIDs = BBTreeSet::new();
 
 	for &(Local_Port, State, PID) in Entries {
@@ -320,9 +318,8 @@ pub fn Select_Listener_PIDs(Entries:&[(u16, u32, u32)], Port:u16) -> Vec<u32> {
 }
 
 /// Collects every descendant of `Root` from `(PID, Parent_PID)` rows.
-pub fn Collect_Descendants(Rows:&[(u32, u32)], Root:u32) -> Vec<u32> {
-
-	let mut Children:BBTreeMap<u32, Vec<u32>> = BBTreeMap::new();
+pub fn Collect_Descendants(Rows: &[(u32, u32)], Root: u32) -> Vec<u32> {
+	let mut Children: BBTreeMap<u32, Vec<u32>> = BBTreeMap::new();
 
 	for &(PID, Parent) in Rows {
 		if PID != 0 && PID != Parent {
@@ -352,8 +349,7 @@ pub fn Collect_Descendants(Rows:&[(u32, u32)], Root:u32) -> Vec<u32> {
 }
 
 /// Converts a Windows `FILETIME` 100-nanosecond count to epoch milliseconds.
-pub fn File_Time_To_Unix_Millis(Raw:u64) -> Option<u64> {
-
+pub fn File_Time_To_Unix_Millis(Raw: u64) -> Option<u64> {
 	if Raw == 0 {
 		return None;
 	}
@@ -363,15 +359,14 @@ pub fn File_Time_To_Unix_Millis(Raw:u64) -> Option<u64> {
 
 /// Pure ownership decision for one observed process.
 pub fn Classify(
-	Observed:&Observed,
+	Observed: &Observed,
 
-	Expected:&Expected,
+	Expected: &Expected,
 
-	Self_PID:u32,
+	Self_PID: u32,
 
-	Ignore_Case:bool,
+	Ignore_Case: bool,
 ) -> Verdict {
-
 	if Observed.PID == Self_PID {
 		return Verdict::Self_Process;
 	}
@@ -400,9 +395,7 @@ pub fn Classify(
 
 		if !Command_Line_Matches(
 			Command_Line,
-
 			&Expected.Command_Line_Fragments,
-
 			Ignore_Case,
 		) {
 			return Verdict::Foreign_Command_Line;
@@ -426,19 +419,17 @@ pub fn Classify(
 /// closed, which triggers `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`; on Unix the
 /// process group is terminated. A detached lease is only a PID record.
 pub struct Lease {
+	PID: u32,
 
-	PID:u32,
+	Policy: Policy,
 
-	Policy:Policy,
-
-	Grace:Duration,
+	Grace: Duration,
 
 	#[cfg(windows)]
-	Job:usize,
+	Job: usize,
 }
 
 impl Lease {
-
 	/// Attaches `PID` under `Policy`.
 	///
 	/// # Errors
@@ -447,11 +438,11 @@ impl Lease {
 	/// object cannot be created, configured or assigned to `PID`; `PID` zero is
 	/// always refused. Unix attachment cannot fail for a non-zero PID.
 	pub fn Attach(
-		PID:u32,
+		PID: u32,
 
-		Policy:Policy,
+		Policy: Policy,
 
-		Grace:Duration,
+		Grace: Duration,
 	) -> Result<Self, String> {
 		if PID == 0 {
 			return Err(String::from("cannot attach a process lease to PID 0"));
@@ -467,7 +458,7 @@ impl Lease {
 					Grace,
 
 					#[cfg(windows)]
-					Job:0,
+					Job: 0,
 				})
 			},
 
@@ -557,7 +548,6 @@ impl Lease {
 }
 
 impl Drop for Lease {
-
 	fn drop(&mut self) {
 		if self.Is_Detached() {
 			return;
@@ -588,17 +578,17 @@ impl Drop for Lease {
 
 /// Process-wide named lease table.
 pub mod Registry {
-	static Held:Mutex<BBTreeMap<String, super::Lease>> =
+	static Held: Mutex<BBTreeMap<String, super::Lease>> =
 		Mutex::new(BBTreeMap::new());
 
 	/// Stores `Lease` under `Name`, returning the previous lease (dropping it
 	/// terminates the previous owned process).
-	pub fn Hold(Name:&str, Lease:super::Lease) -> Option<super::Lease> {
+	pub fn Hold(Name: &str, Lease: super::Lease) -> Option<super::Lease> {
 		Lock().insert(Name.to_string(), Lease)
 	}
 
 	/// Removes and drops the named lease; returns whether one existed.
-	pub fn Release(Name:&str) -> bool {
+	pub fn Release(Name: &str) -> bool {
 		let Taken = { Lock().remove(Name) };
 
 		match Taken {
@@ -614,7 +604,7 @@ pub mod Registry {
 
 	/// Removes and drops the named lease only when it still names `PID`;
 	/// returns whether a matching lease existed.
-	pub fn Release_PID(Name:&str, PID:u32) -> bool {
+	pub fn Release_PID(Name: &str, PID: u32) -> bool {
 		let Taken = {
 			let mut Guard = Lock();
 
@@ -654,10 +644,10 @@ pub mod Registry {
 	}
 
 	/// Whether a lease is currently held under `Name`.
-	pub fn Has(Name:&str) -> bool { Lock().contains_key(Name) }
+	pub fn Has(Name: &str) -> bool { Lock().contains_key(Name) }
 
 	/// The PID of the lease held under `Name`.
-	pub fn PID(Name:&str) -> Option<u32> {
+	pub fn PID(Name: &str) -> Option<u32> {
 		Lock().get(Name).map(super::Lease::PID)
 	}
 
@@ -679,8 +669,7 @@ pub mod Registry {
 /// leases are released before the previous hook runs or the process exits.
 /// Safe to call more than once; only the first call installs the hooks.
 pub fn Install_Exit_Hook() {
-
-	static INSTALLED:Once = Once::new();
+	static INSTALLED: Once = Once::new();
 
 	INSTALLED.call_once(|| {
 		let Previous = std::panic::take_hook();
@@ -707,8 +696,7 @@ pub fn Install_Exit_Hook() {
 extern "C" fn Unix_At_Exit() { let _ = Registry::Release_All(); }
 
 /// Reads one process identity snapshot.
-pub fn Observe(PID:u32) -> Observed {
-
+pub fn Observe(PID: u32) -> Observed {
 	#[cfg(windows)]
 	{
 		Windows_Observe(PID)
@@ -732,8 +720,7 @@ pub fn Observe(PID:u32) -> Observed {
 /// dead, and any other probe error is conservatively alive/unknown. Windows
 /// treats `OpenProcess` `ERROR_ACCESS_DENIED` as alive and an exited handle as
 /// dead.
-pub fn Is_Alive(PID:u32) -> bool {
-
+pub fn Is_Alive(PID: u32) -> bool {
 	if PID == 0 {
 		return false;
 	}
@@ -756,7 +743,6 @@ pub fn Is_Alive(PID:u32) -> bool {
 
 /// This process's creation time in epoch milliseconds.
 pub fn Current_Created_At() -> Option<u64> {
-
 	#[cfg(windows)]
 	{
 		Windows_Current_Created_At()
@@ -775,8 +761,7 @@ pub fn Current_Created_At() -> Option<u64> {
 
 /// Terminates the process tree rooted at `PID`, returning how many processes
 /// were signalled. PID `0` and the current process are refused.
-pub fn Terminate_Tree(PID:u32, Grace:Duration) -> usize {
-
+pub fn Terminate_Tree(PID: u32, Grace: Duration) -> usize {
 	if PID == 0 || PID == std::process::id() {
 		return 0;
 	}
@@ -802,8 +787,7 @@ pub fn Terminate_Tree(PID:u32, Grace:Duration) -> usize {
 }
 
 /// The PIDs listening on TCP `Port`.
-pub fn Listener_PIDs(Port:u16) -> Vec<u32> {
-
+pub fn Listener_PIDs(Port: u16) -> Vec<u32> {
 	#[cfg(windows)]
 	{
 		Windows_Listener_PIDs(Port)
@@ -825,13 +809,12 @@ pub fn Listener_PIDs(Port:u16) -> Vec<u32> {
 /// Discovers listeners on `Port`, verifies each against `Expected`, and
 /// terminates only verified `Stale` owners.
 pub fn Sweep_Listener(
-	Port:u16,
+	Port: u16,
 
-	Expected:&Expected,
+	Expected: &Expected,
 
-	Grace:Duration,
+	Grace: Duration,
 ) -> Sweep_Report {
-
 	let Self_PID = std::process::id();
 
 	let Ignore_Case = cfg!(windows);
@@ -854,7 +837,7 @@ pub fn Sweep_Listener(
 		Candidates.push(Sweep_Candidate {
 			PID,
 
-			Image:Observed.Image,
+			Image: Observed.Image,
 
 			Verdict,
 
@@ -866,16 +849,15 @@ pub fn Sweep_Listener(
 }
 
 /// State value used by Windows `MIB_TCPROW_OWNER_PID.dwState` for LISTEN.
-const TCP_STATE_LISTEN:u32 = 2;
+const TCP_STATE_LISTEN: u32 = 2;
 
 /// Seconds between the Windows `FILETIME` epoch (1601-01-01) and the Unix
 /// epoch (1970-01-01), in 100-nanosecond ticks.
-const WINDOWS_EPOCH_DIFFERENCE:u64 = 116_444_736_000_000_000;
+const WINDOWS_EPOCH_DIFFERENCE: u64 = 116_444_736_000_000_000;
 
 /// Creates, configures and assigns a kill-on-close job object to `PID`.
 #[cfg(windows)]
-fn Windows_Attach(PID:u32) -> Result<usize, String> {
-
+fn Windows_Attach(PID: u32) -> Result<usize, String> {
 	// SAFETY: null attributes and a null name request an unnamed job with
 	// default security; the returned handle is owned by the caller.
 	let Raw =
@@ -884,7 +866,6 @@ fn Windows_Attach(PID:u32) -> Result<usize, String> {
 	if Raw.is_null() {
 		return Err(format!(
 			"CreateJobObjectW failed with Windows error {}",
-
 			Windows_Last_Error()
 		));
 	}
@@ -892,8 +873,8 @@ fn Windows_Attach(PID:u32) -> Result<usize, String> {
 	let Job = Raw as usize;
 
 	let Extended = Job_Extended_Limit_Information {
-		BasicLimitInformation:Job_Basic_Limit_Information {
-			LimitFlags:JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
+		BasicLimitInformation: Job_Basic_Limit_Information {
+			LimitFlags: JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
 
 			..Default::default()
 		},
@@ -906,11 +887,8 @@ fn Windows_Attach(PID:u32) -> Result<usize, String> {
 	let Configured = unsafe {
 		SetInformationJobObject(
 			Raw,
-
 			JOB_OBJECT_EXTENDED_LIMIT_INFORMATION_CLASS,
-
 			(&Extended as *const Job_Extended_Limit_Information).cast(),
-
 			std::mem::size_of::<Job_Extended_Limit_Information>() as u32,
 		)
 	};
@@ -964,8 +942,7 @@ fn Windows_Attach(PID:u32) -> Result<usize, String> {
 
 /// Closes one raw handle when non-zero.
 #[cfg(windows)]
-fn Windows_Close_Handle(Handle:usize) {
-
+fn Windows_Close_Handle(Handle: usize) {
 	if Handle != 0 {
 		// SAFETY: the handle is an owned job or snapshot handle closed once.
 		unsafe {
@@ -976,8 +953,7 @@ fn Windows_Close_Handle(Handle:usize) {
 
 /// Terminates every process in the job with exit code 1.
 #[cfg(windows)]
-fn Windows_Terminate_Job(Handle:usize) {
-
+fn Windows_Terminate_Job(Handle: usize) {
 	if Handle != 0 {
 		// SAFETY: the handle is an owned job object.
 		unsafe {
@@ -989,15 +965,13 @@ fn Windows_Terminate_Job(Handle:usize) {
 /// The calling thread's last Windows error code.
 #[cfg(windows)]
 fn Windows_Last_Error() -> u32 {
-
 	// SAFETY: GetLastError reads thread-local state and has no preconditions.
 	unsafe { GetLastError() }
 }
 
 /// Reads image, command line and creation time for `PID`.
 #[cfg(windows)]
-fn Windows_Observe(PID:u32) -> Observed {
-
+fn Windows_Observe(PID: u32) -> Observed {
 	if PID == 0 {
 		return Observed::Missing(PID);
 	}
@@ -1026,8 +1000,7 @@ fn Windows_Observe(PID:u32) -> Observed {
 
 /// Queries the full executable path of an open process.
 #[cfg(windows)]
-fn Windows_Image_Path(Process:*mut std::ffi::c_void) -> Option<String> {
-
+fn Windows_Image_Path(Process: *mut std::ffi::c_void) -> Option<String> {
 	let mut Buffer = vec![0u16; 32_768];
 
 	let mut Size = Buffer.len() as u32;
@@ -1047,8 +1020,7 @@ fn Windows_Image_Path(Process:*mut std::ffi::c_void) -> Option<String> {
 /// Queries the command line of an open process through
 /// `ProcessCommandLineInformation` (class 60).
 #[cfg(windows)]
-fn Windows_Command_Line(Process:*mut std::ffi::c_void) -> Option<String> {
-
+fn Windows_Command_Line(Process: *mut std::ffi::c_void) -> Option<String> {
 	let mut Buffer = vec![0u8; 4096];
 
 	let mut Returned = 0u32;
@@ -1057,13 +1029,9 @@ fn Windows_Command_Line(Process:*mut std::ffi::c_void) -> Option<String> {
 	let mut Status = unsafe {
 		NtQueryInformationProcess(
 			Process,
-
 			PROCESS_COMMAND_LINE_INFORMATION,
-
 			Buffer.as_mut_ptr().cast(),
-
 			Buffer.len() as u32,
-
 			&mut Returned,
 		)
 	};
@@ -1083,13 +1051,9 @@ fn Windows_Command_Line(Process:*mut std::ffi::c_void) -> Option<String> {
 		Status = unsafe {
 			NtQueryInformationProcess(
 				Process,
-
 				PROCESS_COMMAND_LINE_INFORMATION,
-
 				Buffer.as_mut_ptr().cast(),
-
 				Buffer.len() as u32,
-
 				&mut Returned,
 			)
 		};
@@ -1138,8 +1102,7 @@ fn Windows_Command_Line(Process:*mut std::ffi::c_void) -> Option<String> {
 
 /// Reads the creation time of an open process as epoch milliseconds.
 #[cfg(windows)]
-fn Windows_Creation_Time(Process:*mut std::ffi::c_void) -> Option<u64> {
-
+fn Windows_Creation_Time(Process: *mut std::ffi::c_void) -> Option<u64> {
 	let mut Creation = File_Time::default();
 
 	let mut Exit = File_Time::default();
@@ -1152,13 +1115,9 @@ fn Windows_Creation_Time(Process:*mut std::ffi::c_void) -> Option<u64> {
 	let Succeeded = unsafe {
 		GetProcessTimes(
 			Process,
-
 			&mut Creation,
-
 			&mut Exit,
-
 			&mut Kernel,
-
 			&mut User,
 		)
 	};
@@ -1168,7 +1127,6 @@ fn Windows_Creation_Time(Process:*mut std::ffi::c_void) -> Option<u64> {
 	}
 
 	let Raw = ((Creation.dwHighDateTime as u64) << 32)
-
 		| Creation.dwLowDateTime as u64;
 
 	File_Time_To_Unix_Millis(Raw)
@@ -1177,7 +1135,6 @@ fn Windows_Creation_Time(Process:*mut std::ffi::c_void) -> Option<u64> {
 /// Creation time of this process.
 #[cfg(windows)]
 fn Windows_Current_Created_At() -> Option<u64> {
-
 	// SAFETY: GetCurrentProcess returns a valid pseudo handle for this process.
 	let Current = unsafe { GetCurrentProcess() };
 
@@ -1186,8 +1143,7 @@ fn Windows_Current_Created_At() -> Option<u64> {
 
 /// Whether an open process is still running.
 #[cfg(windows)]
-fn Windows_Is_Alive(PID:u32) -> bool {
-
+fn Windows_Is_Alive(PID: u32) -> bool {
 	// SAFETY: OpenProcess returns an owned handle or null.
 	let Process = unsafe {
 		OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, 0, PID)
@@ -1211,7 +1167,6 @@ fn Windows_Is_Alive(PID:u32) -> bool {
 /// Snapshot of `(PID, Parent_PID)` rows for every process on the machine.
 #[cfg(windows)]
 fn Windows_Process_Rows() -> Vec<(u32, u32)> {
-
 	// SAFETY: CreateToolhelp32Snapshot returns an owned handle or
 	// INVALID_HANDLE_VALUE.
 	let Snapshot = unsafe { CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0) };
@@ -1222,7 +1177,7 @@ fn Windows_Process_Rows() -> Vec<(u32, u32)> {
 
 	// SAFETY: PROCESSENTRY32W is a plain-old-data struct; zero is a valid
 	// starting state before dwSize is set.
-	let mut Entry:Process_Entry = unsafe { std::mem::zeroed() };
+	let mut Entry: Process_Entry = unsafe { std::mem::zeroed() };
 
 	Entry.dwSize = std::mem::size_of::<Process_Entry>() as u32;
 
@@ -1249,8 +1204,7 @@ fn Windows_Process_Rows() -> Vec<(u32, u32)> {
 
 /// Terminates `PID` and all of its descendants via `TerminateProcess`.
 #[cfg(windows)]
-fn Windows_Terminate_Tree(PID:u32) -> usize {
-
+fn Windows_Terminate_Tree(PID: u32) -> usize {
 	if PID == 0 || PID == std::process::id() {
 		return 0;
 	}
@@ -1277,8 +1231,7 @@ fn Windows_Terminate_Tree(PID:u32) -> usize {
 
 /// Terminates one process and waits up to one second for it to exit.
 #[cfg(windows)]
-fn Windows_Terminate_PID(PID:u32) -> bool {
-
+fn Windows_Terminate_PID(PID: u32) -> bool {
 	if PID == 0 || PID == std::process::id() {
 		return false;
 	}
@@ -1311,8 +1264,7 @@ fn Windows_Terminate_PID(PID:u32) -> bool {
 
 /// Resolves listening PIDs for `Port` from the Windows TCP owner tables.
 #[cfg(windows)]
-fn Windows_Listener_PIDs(Port:u16) -> Vec<u32> {
-
+fn Windows_Listener_PIDs(Port: u16) -> Vec<u32> {
 	let mut Rows = Vec::new();
 
 	Rows.extend(Windows_TCP_Rows(AF_INET));
@@ -1324,23 +1276,17 @@ fn Windows_Listener_PIDs(Port:u16) -> Vec<u32> {
 
 /// Reads one IPv4 or IPv6 `TCP_TABLE_OWNER_PID_LISTENER` table.
 #[cfg(windows)]
-fn Windows_TCP_Rows(Family:u32) -> Vec<(u16, u32, u32)> {
-
+fn Windows_TCP_Rows(Family: u32) -> Vec<(u16, u32, u32)> {
 	let mut Size = 0u32;
 
 	// SAFETY: a null table with zero size asks for the required buffer size.
 	let First = unsafe {
 		GetExtendedTcpTable(
 			std::ptr::null_mut(),
-
 			&mut Size,
-
 			0,
-
 			Family,
-
 			TCP_TABLE_OWNER_PID_LISTENER,
-
 			0,
 		)
 	};
@@ -1364,15 +1310,10 @@ fn Windows_TCP_Rows(Family:u32) -> Vec<(u16, u32, u32)> {
 	let Status = unsafe {
 		GetExtendedTcpTable(
 			Buffer.as_mut_ptr().cast(),
-
 			&mut Length,
-
 			0,
-
 			Family,
-
 			TCP_TABLE_OWNER_PID_LISTENER,
-
 			0,
 		)
 	};
@@ -1430,93 +1371,92 @@ fn Windows_TCP_Rows(Family:u32) -> Vec<(u16, u32, u32)> {
 
 /// The `PROCESS_COMMAND_LINE_INFORMATION` information class.
 #[cfg(windows)]
-const PROCESS_COMMAND_LINE_INFORMATION:u32 = 60;
+const PROCESS_COMMAND_LINE_INFORMATION: u32 = 60;
 
 /// `NTSTATUS` for a buffer that is too small for the requested information.
 #[cfg(windows)]
-const STATUS_INFO_LENGTH_MISMATCH:i32 = 0xC000_0004u32 as i32;
+const STATUS_INFO_LENGTH_MISMATCH: i32 = 0xC000_0004u32 as i32;
 
 /// `NTSTATUS` for a buffer too small for the returned structure.
 #[cfg(windows)]
-const STATUS_BUFFER_TOO_SMALL:i32 = 0xC000_0023u32 as i32;
+const STATUS_BUFFER_TOO_SMALL: i32 = 0xC000_0023u32 as i32;
 
 /// `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`: closing the last job handle kills
 /// every process still associated with the job.
 #[cfg(windows)]
-const JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE:u32 = 0x0000_2000;
+const JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE: u32 = 0x0000_2000;
 
 /// `JobObjectExtendedLimitInformation` information class.
 #[cfg(windows)]
-const JOB_OBJECT_EXTENDED_LIMIT_INFORMATION_CLASS:u32 = 9;
+const JOB_OBJECT_EXTENDED_LIMIT_INFORMATION_CLASS: u32 = 9;
 
 /// `PROCESS_SET_QUOTA` access right.
 #[cfg(windows)]
-const PROCESS_SET_QUOTA:u32 = 0x0100;
+const PROCESS_SET_QUOTA: u32 = 0x0100;
 
 /// `PROCESS_TERMINATE` access right.
 #[cfg(windows)]
-const PROCESS_TERMINATE:u32 = 0x0001;
+const PROCESS_TERMINATE: u32 = 0x0001;
 
 /// `PROCESS_QUERY_LIMITED_INFORMATION` access right.
 #[cfg(windows)]
-const PROCESS_QUERY_LIMITED_INFORMATION:u32 = 0x1000;
+const PROCESS_QUERY_LIMITED_INFORMATION: u32 = 0x1000;
 
 /// `SYNCHRONIZE` access right.
 #[cfg(windows)]
-const SYNCHRONIZE:u32 = 0x0010_0000;
+const SYNCHRONIZE: u32 = 0x0010_0000;
 
 /// `TH32CS_SNAPPROCESS` snapshot flag.
 #[cfg(windows)]
-const TH32CS_SNAPPROCESS:u32 = 0x0000_0002;
+const TH32CS_SNAPPROCESS: u32 = 0x0000_0002;
 
 /// `ERROR_INSUFFICIENT_BUFFER` from `GetExtendedTcpTable`.
 #[cfg(windows)]
-const ERROR_INSUFFICIENT_BUFFER:u32 = 122;
+const ERROR_INSUFFICIENT_BUFFER: u32 = 122;
 
 /// `ERROR_ACCESS_DENIED`, used as evidence a process exists when `OpenProcess`
 /// refuses access.
 #[cfg(windows)]
-const ERROR_ACCESS_DENIED:u32 = 5;
+const ERROR_ACCESS_DENIED: u32 = 5;
 
 /// `WaitForSingleObject` result for an exited object.
 #[cfg(windows)]
-const WAIT_TIMEOUT:u32 = 0x0000_0102;
+const WAIT_TIMEOUT: u32 = 0x0000_0102;
 
 /// `AF_INET` address family.
 #[cfg(windows)]
-const AF_INET:u32 = 2;
+const AF_INET: u32 = 2;
 
 /// `AF_INET6` address family.
 #[cfg(windows)]
-const AF_INET6:u32 = 23;
+const AF_INET6: u32 = 23;
 
 /// `TCP_TABLE_OWNER_PID_LISTENER` table class.
 #[cfg(windows)]
-const TCP_TABLE_OWNER_PID_LISTENER:u32 = 3;
+const TCP_TABLE_OWNER_PID_LISTENER: u32 = 3;
 
 /// `JOBOBJECT_BASIC_LIMIT_INFORMATION` layout from the Windows SDK.
 #[cfg(windows)]
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
 struct Job_Basic_Limit_Information {
+	PerProcessUserTimeLimit: i64,
 
-	PerProcessUserTimeLimit:i64,
+	PerJobUserTimeLimit: i64,
 
-	PerJobUserTimeLimit:i64,
+	LimitFlags: u32,
 
-	LimitFlags:u32,
+	MinimumWorkingSetSize: usize,
 
-	MinimumWorkingSetSize:usize,
+	MaximumWorkingSetSize: usize,
 
-	MaximumWorkingSetSize:usize,
+	ActiveProcessLimit: u32,
 
-	ActiveProcessLimit:u32,
+	Affinity: usize,
 
-	Affinity:usize,
+	PriorityClass: u32,
 
-	PriorityClass:u32,
-
-	SchedulingClass:u32,
+	SchedulingClass: u32,
 }
 
 /// `IO_COUNTERS` layout from the Windows SDK.
@@ -1524,18 +1464,17 @@ struct Job_Basic_Limit_Information {
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
 struct Job_IO_Counters {
+	ReadOperationCount: u64,
 
-	ReadOperationCount:u64,
+	WriteOperationCount: u64,
 
-	WriteOperationCount:u64,
+	OtherOperationCount: u64,
 
-	OtherOperationCount:u64,
+	ReadTransferCount: u64,
 
-	ReadTransferCount:u64,
+	WriteTransferCount: u64,
 
-	WriteTransferCount:u64,
-
-	OtherTransferCount:u64,
+	OtherTransferCount: u64,
 }
 
 /// `JOBOBJECT_EXTENDED_LIMIT_INFORMATION` layout from the Windows SDK.
@@ -1543,18 +1482,17 @@ struct Job_IO_Counters {
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
 struct Job_Extended_Limit_Information {
+	BasicLimitInformation: Job_Basic_Limit_Information,
 
-	BasicLimitInformation:Job_Basic_Limit_Information,
+	IOInfo: Job_IO_Counters,
 
-	IOInfo:Job_IO_Counters,
+	ProcessMemoryLimit: usize,
 
-	ProcessMemoryLimit:usize,
+	JobMemoryLimit: usize,
 
-	JobMemoryLimit:usize,
+	PeakProcessMemoryUsed: usize,
 
-	PeakProcessMemoryUsed:usize,
-
-	PeakJobMemoryUsed:usize,
+	PeakJobMemoryUsed: usize,
 }
 
 /// `FILETIME` layout from the Windows SDK.
@@ -1562,48 +1500,45 @@ struct Job_Extended_Limit_Information {
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
 struct File_Time {
+	dwLowDateTime: u32,
 
-	dwLowDateTime:u32,
-
-	dwHighDateTime:u32,
+	dwHighDateTime: u32,
 }
 
 /// `UNICODE_STRING` layout from the Windows SDK.
 #[cfg(windows)]
 #[repr(C)]
 struct Unicode_String {
+	Length: u16,
 
-	Length:u16,
+	MaximumLength: u16,
 
-	MaximumLength:u16,
-
-	Buffer:*mut u16,
+	Buffer: *mut u16,
 }
 
 /// `PROCESSENTRY32W` layout from the Windows SDK.
 #[cfg(windows)]
 #[repr(C)]
 struct Process_Entry {
+	dwSize: u32,
 
-	dwSize:u32,
+	cntUsage: u32,
 
-	cntUsage:u32,
+	th32ProcessID: u32,
 
-	th32ProcessID:u32,
+	th32DefaultHeapID: usize,
 
-	th32DefaultHeapID:usize,
+	th32ModuleID: u32,
 
-	th32ModuleID:u32,
+	cntThreads: u32,
 
-	cntThreads:u32,
+	th32ParentProcessID: u32,
 
-	th32ParentProcessID:u32,
+	pcPriClassBase: i32,
 
-	pcPriClassBase:i32,
+	dwFlags: u32,
 
-	dwFlags:u32,
-
-	szExeFile:[u16; 260],
+	szExeFile: [u16; 260],
 }
 
 #[cfg(windows)]
@@ -1611,87 +1546,88 @@ struct Process_Entry {
 unsafe extern "system" {
 
 	fn CreateJobObjectW(
-		lpJobAttributes:*mut std::ffi::c_void,
+		lpJobAttributes: *mut std::ffi::c_void,
 
-		lpName:*const u16,
+		lpName: *const u16,
 	) -> *mut std::ffi::c_void;
 
 	fn SetInformationJobObject(
-		hJob:*mut std::ffi::c_void,
+		hJob: *mut std::ffi::c_void,
 
-		JobObjectInformationClass:u32,
+		JobObjectInformationClass: u32,
 
-		lpJobObjectInformation:*const std::ffi::c_void,
+		lpJobObjectInformation: *const std::ffi::c_void,
 
-		cbJobObjectInformationLength:u32,
+		cbJobObjectInformationLength: u32,
 	) -> i32;
 
 	fn AssignProcessToJobObject(
-		hJob:*mut std::ffi::c_void,
+		hJob: *mut std::ffi::c_void,
 
-		hProcess:*mut std::ffi::c_void,
+		hProcess: *mut std::ffi::c_void,
 	) -> i32;
 
-	fn TerminateJobObject(hJob:*mut std::ffi::c_void, uExitCode:u32) -> i32;
+	fn TerminateJobObject(hJob: *mut std::ffi::c_void, uExitCode: u32) -> i32;
 
-	fn CloseHandle(hObject:*mut std::ffi::c_void) -> i32;
+	fn CloseHandle(hObject: *mut std::ffi::c_void) -> i32;
 
 	fn GetLastError() -> u32;
 
 	fn OpenProcess(
-		dwDesiredAccess:u32,
+		dwDesiredAccess: u32,
 
-		bInheritHandle:i32,
+		bInheritHandle: i32,
 
-		dwProcessId:u32,
+		dwProcessId: u32,
 	) -> *mut std::ffi::c_void;
 
-	fn TerminateProcess(hProcess:*mut std::ffi::c_void, uExitCode:u32) -> i32;
+	fn TerminateProcess(hProcess: *mut std::ffi::c_void, uExitCode: u32)
+	-> i32;
 
 	fn WaitForSingleObject(
-		hHandle:*mut std::ffi::c_void,
+		hHandle: *mut std::ffi::c_void,
 
-		dwMilliseconds:u32,
+		dwMilliseconds: u32,
 	) -> u32;
 
 	fn GetProcessTimes(
-		hProcess:*mut std::ffi::c_void,
+		hProcess: *mut std::ffi::c_void,
 
-		lpCreationTime:*mut File_Time,
+		lpCreationTime: *mut File_Time,
 
-		lpExitTime:*mut File_Time,
+		lpExitTime: *mut File_Time,
 
-		lpKernelTime:*mut File_Time,
+		lpKernelTime: *mut File_Time,
 
-		lpUserTime:*mut File_Time,
+		lpUserTime: *mut File_Time,
 	) -> i32;
 
 	fn QueryFullProcessImageNameW(
-		hProcess:*mut std::ffi::c_void,
+		hProcess: *mut std::ffi::c_void,
 
-		dwFlags:u32,
+		dwFlags: u32,
 
-		lpExeName:*mut u16,
+		lpExeName: *mut u16,
 
-		lpdwSize:*mut u32,
+		lpdwSize: *mut u32,
 	) -> i32;
 
 	fn CreateToolhelp32Snapshot(
-		dwFlags:u32,
+		dwFlags: u32,
 
-		th32ProcessID:u32,
+		th32ProcessID: u32,
 	) -> *mut std::ffi::c_void;
 
 	fn Process32FirstW(
-		hSnapshot:*mut std::ffi::c_void,
+		hSnapshot: *mut std::ffi::c_void,
 
-		lppe:*mut Process_Entry,
+		lppe: *mut Process_Entry,
 	) -> i32;
 
 	fn Process32NextW(
-		hSnapshot:*mut std::ffi::c_void,
+		hSnapshot: *mut std::ffi::c_void,
 
-		lppe:*mut Process_Entry,
+		lppe: *mut Process_Entry,
 	) -> i32;
 
 	fn GetCurrentProcess() -> *mut std::ffi::c_void;
@@ -1702,15 +1638,15 @@ unsafe extern "system" {
 unsafe extern "system" {
 
 	fn NtQueryInformationProcess(
-		ProcessHandle:*mut std::ffi::c_void,
+		ProcessHandle: *mut std::ffi::c_void,
 
-		ProcessInformationClass:u32,
+		ProcessInformationClass: u32,
 
-		ProcessInformation:*mut std::ffi::c_void,
+		ProcessInformation: *mut std::ffi::c_void,
 
-		ProcessInformationLength:u32,
+		ProcessInformationLength: u32,
 
-		ReturnLength:*mut u32,
+		ReturnLength: *mut u32,
 	) -> i32;
 }
 
@@ -1719,17 +1655,17 @@ unsafe extern "system" {
 unsafe extern "system" {
 
 	fn GetExtendedTcpTable(
-		pTcpTable:*mut std::ffi::c_void,
+		pTcpTable: *mut std::ffi::c_void,
 
-		pdwSize:*mut u32,
+		pdwSize: *mut u32,
 
-		bOrder:i32,
+		bOrder: i32,
 
-		ulAf:u32,
+		ulAf: u32,
 
-		TableClass:u32,
+		TableClass: u32,
 
-		Reserved:u32,
+		Reserved: u32,
 	) -> u32;
 }
 
@@ -1739,8 +1675,7 @@ unsafe extern "system" {
 /// `ESRCH` means no such process or process group and is dead; any other error
 /// leaves liveness unknown and is conservatively reported alive.
 #[cfg(unix)]
-pub fn Unix_Is_Alive_From_Error(Error:i32) -> bool {
-
+pub fn Unix_Is_Alive_From_Error(Error: i32) -> bool {
 	if Error == libc::EPERM {
 		return true;
 	}
@@ -1754,8 +1689,7 @@ pub fn Unix_Is_Alive_From_Error(Error:i32) -> bool {
 
 /// Probes a Unix PID or negative process-group ID with signal `0`.
 #[cfg(unix)]
-fn Unix_Probe_Alive(Target:i32) -> bool {
-
+fn Unix_Probe_Alive(Target: i32) -> bool {
 	// SAFETY: signal 0 only probes existence of a plain integer target.
 	if unsafe { libc::kill(Target, 0) } == 0 {
 		return true;
@@ -1768,8 +1702,7 @@ fn Unix_Probe_Alive(Target:i32) -> bool {
 
 /// Whether `PID` still names a live Unix process.
 #[cfg(unix)]
-fn Unix_Is_Alive(PID:u32) -> bool {
-
+fn Unix_Is_Alive(PID: u32) -> bool {
 	if PID == 0 {
 		return false;
 	}
@@ -1780,8 +1713,7 @@ fn Unix_Is_Alive(PID:u32) -> bool {
 /// Terminates the Unix process group/PID and its descendants with `SIGTERM`,
 /// waits up to `Grace`, then sends `SIGKILL`.
 #[cfg(unix)]
-fn Unix_Terminate_Tree(PID:u32, Grace:Duration) -> usize {
-
+fn Unix_Terminate_Tree(PID: u32, Grace: Duration) -> usize {
 	if PID == 0 || PID == std::process::id() {
 		return 0;
 	}
@@ -1815,7 +1747,6 @@ fn Unix_Terminate_Tree(PID:u32, Grace:Duration) -> usize {
 
 	loop {
 		let Alive = Targets.iter().any(|&Target| Unix_Is_Alive(Target))
-
 			|| (Group_Valid && Unix_Probe_Alive(Group));
 
 		if !Alive || std::time::Instant::now() >= Deadline {
@@ -1844,8 +1775,7 @@ fn Unix_Terminate_Tree(PID:u32, Grace:Duration) -> usize {
 
 /// Descendant PIDs of `PID` on Linux, from `/proc/<pid>/stat` parent fields.
 #[cfg(target_os = "linux")]
-fn Unix_Descendants_Of(PID:u32) -> Vec<u32> {
-
+fn Unix_Descendants_Of(PID: u32) -> Vec<u32> {
 	let mut Rows = Vec::new();
 
 	if let Ok(Processes) = std::fs::read_dir("/proc") {
@@ -1862,15 +1792,13 @@ fn Unix_Descendants_Of(PID:u32) -> Vec<u32> {
 
 			if let Ok(Stat) =
 				std::fs::read_to_string(Process.path().join("stat"))
-
 			{
 				if let Some(Close) = Stat.rfind(')') {
-					let Rest:Vec<&str> =
+					let Rest: Vec<&str> =
 						Stat[Close + 1..].split_whitespace().collect();
 
 					if let Some(Parent) =
 						Rest.get(1).and_then(|Value| Value.parse::<u32>().ok())
-
 					{
 						Rows.push((Child, Parent));
 					}
@@ -1884,8 +1812,7 @@ fn Unix_Descendants_Of(PID:u32) -> Vec<u32> {
 
 /// Descendant PIDs are not enumerated on non-Linux Unix platforms.
 #[cfg(all(unix, not(target_os = "linux")))]
-fn Unix_Descendants_Of(PID:u32) -> Vec<u32> {
-
+fn Unix_Descendants_Of(PID: u32) -> Vec<u32> {
 	let _ = PID;
 
 	Vec::new()
@@ -1893,8 +1820,7 @@ fn Unix_Descendants_Of(PID:u32) -> Vec<u32> {
 
 /// Reads image, command line and creation time from `/proc/<pid>`.
 #[cfg(target_os = "linux")]
-fn Unix_Observe(PID:u32) -> Observed {
-
+fn Unix_Observe(PID: u32) -> Observed {
 	if PID == 0 {
 		return Observed::Missing(PID);
 	}
@@ -1928,13 +1854,12 @@ fn Unix_Observe(PID:u32) -> Observed {
 /// Reads a Linux process start time from `/proc/<pid>/stat` plus
 /// `/proc/stat` `btime`.
 #[cfg(target_os = "linux")]
-fn Linux_Process_Created_At(PID:u32) -> Option<u64> {
-
+fn Linux_Process_Created_At(PID: u32) -> Option<u64> {
 	let Stat = std::fs::read_to_string(format!("/proc/{PID}/stat")).ok()?;
 
 	let Close = Stat.rfind(')')?;
 
-	let Rest:Vec<&str> = Stat[Close + 1..].split_whitespace().collect();
+	let Rest: Vec<&str> = Stat[Close + 1..].split_whitespace().collect();
 
 	// Field 3 is state (index 0 after `)`), so field 22 (starttime) is index
 	// 19.
@@ -1963,8 +1888,7 @@ fn Linux_Process_Created_At(PID:u32) -> Option<u64> {
 /// Resolves listening PIDs on Linux from `/proc/net/tcp{,6}` socket inodes
 /// matched against `/proc/<pid>/fd` links.
 #[cfg(target_os = "linux")]
-fn Linux_Listener_PIDs(Port:u16) -> Vec<u32> {
-
+fn Linux_Listener_PIDs(Port: u16) -> Vec<u32> {
 	let mut Inodes = BBTreeSet::new();
 
 	for Table in ["/proc/net/tcp", "/proc/net/tcp6"] {
@@ -1973,7 +1897,7 @@ fn Linux_Listener_PIDs(Port:u16) -> Vec<u32> {
 		};
 
 		for Line in Text.lines().skip(1) {
-			let Fields:Vec<&str> = Line.split_whitespace().collect();
+			let Fields: Vec<&str> = Line.split_whitespace().collect();
 
 			if Fields.len() < 10 {
 				continue;
@@ -2030,7 +1954,6 @@ fn Linux_Listener_PIDs(Port:u16) -> Vec<u32> {
 					if let Some(Inode) = Rest
 						.strip_suffix(']')
 						.and_then(|Value| Value.parse::<u64>().ok())
-
 					{
 						if Inodes.contains(&Inode) {
 							PIDs.insert(PID);
@@ -2052,25 +1975,25 @@ mod Test {
 
 	fn Expected_Node() -> Expected {
 		Expected {
-			Image:String::from("node.exe"),
+			Image: String::from("node.exe"),
 
-			Command_Line_Fragments:vec![String::from("bootstrap-cocoon.js")],
+			Command_Line_Fragments: vec![String::from("bootstrap-cocoon.js")],
 
-			Created_Before:1_000_000,
+			Created_Before: 1_000_000,
 		}
 	}
 
 	fn Observed_Stale() -> Observed {
 		Observed {
-			PID:4242,
+			PID: 4242,
 
-			Image:Some(String::from(r"C:\Program Files\nodejs\node.exe")),
+			Image: Some(String::from(r"C:\Program Files\nodejs\node.exe")),
 
-			Command_Line:Some(String::from(
+			Command_Line: Some(String::from(
 				"\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Land\\bootstrap-cocoon.js\"",
 			)),
 
-			Created_At:Some(500_000),
+			Created_At: Some(500_000),
 		}
 	}
 
@@ -2078,7 +2001,6 @@ mod Test {
 	fn Classify_Accepts_Only_A_Verified_Older_Owner() {
 		assert_eq!(
 			Classify(&Observed_Stale(), &Expected_Node(), 100, true),
-
 			Verdict::Stale
 		);
 
@@ -2097,65 +2019,46 @@ mod Test {
 
 		assert_eq!(
 			Classify(&Self_Process, &Expected, 100, true),
-
 			Verdict::Self_Process
 		);
 
-		let Mutations:[(&str, fn(&mut Observed), Verdict); 7] = [
+		let Mutations: [(&str, fn(&mut Observed), Verdict); 7] = [
 			("missing image", |Value| Value.Image = None, Verdict::Unverified),
-
 			(
 				"missing command line",
-
 				|Value| Value.Command_Line = None,
-
 				Verdict::Unverified,
 			),
-
 			(
 				"missing creation time",
-
 				|Value| Value.Created_At = None,
-
 				Verdict::Unverified,
 			),
-
 			(
 				"foreign image",
-
 				|Value| {
 					Value.Image =
 						Some(String::from(r"C:\Windows\System32\svchost.exe"))
 				},
-
 				Verdict::Foreign_Image,
 			),
-
 			(
 				"foreign command line",
-
 				|Value| {
 					Value.Command_Line = Some(String::from(
 						"\"C:\\Program Files\\nodejs\\node.exe\" server.js",
 					))
 				},
-
 				Verdict::Foreign_Command_Line,
 			),
-
 			(
 				"newer than bound",
-
 				|Value| Value.Created_At = Some(1_000_000),
-
 				Verdict::Newer_Than_Bound,
 			),
-
 			(
 				"later than bound",
-
 				|Value| Value.Created_At = Some(1_000_001),
-
 				Verdict::Newer_Than_Bound,
 			),
 		];
@@ -2167,24 +2070,21 @@ mod Test {
 
 			assert_eq!(
 				Classify(&Candidate, &Expected, 100, true),
-
 				Wanted,
-
 				"{Name}"
 			);
 		}
 
 		let Empty = Expected {
-			Image:String::new(),
+			Image: String::new(),
 
-			Command_Line_Fragments:Vec::new(),
+			Command_Line_Fragments: Vec::new(),
 
-			Created_Before:1_000_000,
+			Created_Before: 1_000_000,
 		};
 
 		assert_eq!(
 			Classify(&Observed_Stale(), &Empty, 100, true),
-
 			Verdict::Unverified
 		);
 	}
@@ -2200,13 +2100,11 @@ mod Test {
 
 		assert_eq!(
 			Classify(&Upper, &Expected_Node(), 100, true),
-
 			Verdict::Stale
 		);
 
 		assert_eq!(
 			Classify(&Upper, &Expected_Node(), 100, false),
-
 			Verdict::Foreign_Image
 		);
 	}
@@ -2215,9 +2113,7 @@ mod Test {
 	fn Match_Image_By_Basename_Only() {
 		assert!(Image_Matches(
 			"node.exe",
-
 			r"C:\Program Files\nodejs\node.exe",
-
 			true
 		));
 
@@ -2238,33 +2134,25 @@ mod Test {
 	fn Match_Command_Line_Requiring_Every_Non_Empty_Fragment() {
 		let Fragments = vec![
 			String::from("bootstrap-cocoon.js"),
-
 			String::from("--inspect"),
-
 			String::new(),
 		];
 
 		assert!(Command_Line_Matches(
 			"node BOOTSTRAP-COCOON.JS --inspect=0",
-
 			&Fragments,
-
 			true
 		));
 
 		assert!(!Command_Line_Matches(
 			"node BOOTSTRAP-COCOON.JS",
-
 			&Fragments,
-
 			true
 		));
 
 		assert!(!Command_Line_Matches(
 			"node BOOTSTRAP-COCOON.JS --inspect=0",
-
 			&Fragments,
-
 			false
 		));
 
@@ -2286,15 +2174,10 @@ mod Test {
 	fn Select_Listener_PIDs_Filtering_Port_State_Zero_And_Duplicates() {
 		let Entries = [
 			(50_052u16, 2u32, 70u32),
-
 			(50_052, 2, 70),
-
 			(50_052, 2, 60),
-
 			(50_052, 1, 80),
-
 			(50_052, 2, 0),
-
 			(50_051, 2, 90),
 		];
 
@@ -2307,23 +2190,17 @@ mod Test {
 	fn Collect_Descendants_Without_Cycles() {
 		let Rows = [
 			(10, 1),
-
 			(11, 10),
-
 			(12, 10),
-
 			(13, 11),
-
 			(14, 99),
-
 			(15, 15),
-
 			(16, 15),
 		];
 
 		let Descendants = Collect_Descendants(&Rows, 10);
 
-		let Unique:BBTreeSet<u32> = Descendants.iter().copied().collect();
+		let Unique: BBTreeSet<u32> = Descendants.iter().copied().collect();
 
 		assert_eq!(Unique, BBTreeSet::from([11, 12, 13]));
 
@@ -2350,13 +2227,11 @@ mod Test {
 
 		assert_eq!(
 			File_Time_To_Unix_Millis(WINDOWS_EPOCH_DIFFERENCE + 15_000),
-
 			Some(1)
 		);
 
 		assert_eq!(
 			File_Time_To_Unix_Millis(WINDOWS_EPOCH_DIFFERENCE + 12_345_678_900),
-
 			Some(1_234_567)
 		);
 	}
@@ -2378,9 +2253,7 @@ mod Test {
 		// Names are unique to this test process.
 		let Detached_One = Lease::Attach(
 			std::process::id(),
-
 			Policy::Detached,
-
 			Duration::from_millis(10),
 		)
 		.expect("detached lease");
@@ -2393,9 +2266,7 @@ mod Test {
 
 		let Detached_Two = Lease::Attach(
 			std::process::id(),
-
 			Policy::Detached,
-
 			Duration::from_millis(10),
 		)
 		.expect("replacement detached lease");
@@ -2414,9 +2285,7 @@ mod Test {
 
 		let Another = Lease::Attach(
 			std::process::id(),
-
 			Policy::Detached,
-
 			Duration::from_millis(10),
 		)
 		.expect("detached lease");
@@ -2425,9 +2294,7 @@ mod Test {
 
 		let Guarded = Lease::Attach(
 			std::process::id(),
-
 			Policy::Detached,
-
 			Duration::from_millis(10),
 		)
 		.expect("detached lease");
@@ -2436,7 +2303,6 @@ mod Test {
 
 		assert!(!Registry::Release_PID(
 			"hosted-test-pid",
-
 			std::process::id() + 1
 		));
 
@@ -2461,19 +2327,14 @@ mod Test {
 	}
 
 	#[cfg(windows)]
-	fn Windows_Script_Command(Script:&str) -> std::process::Child {
+	fn Windows_Script_Command(Script: &str) -> std::process::Child {
 		std::process::Command::new("powershell")
 			.args([
 				"-NoProfile",
-
 				"-NonInteractive",
-
 				"-WindowStyle",
-
 				"Hidden",
-
 				"-Command",
-
 				Script,
 			])
 			.stdin(std::process::Stdio::null())
@@ -2484,12 +2345,12 @@ mod Test {
 	}
 
 	#[cfg(windows)]
-	fn Windows_Sleep_Command(Marker:&str) -> std::process::Child {
+	fn Windows_Sleep_Command(Marker: &str) -> std::process::Child {
 		Windows_Script_Command(&format!("Start-Sleep -Seconds 30 # {Marker}"))
 	}
 
 	#[cfg(windows)]
-	fn Wait_Dead(PID:u32) -> bool {
+	fn Wait_Dead(PID: u32) -> bool {
 		let Deadline = std::time::Instant::now() + Duration::from_secs(5);
 
 		loop {
@@ -2508,7 +2369,7 @@ mod Test {
 	/// Polls for at least one descendant of `PID` to appear in the process
 	/// snapshot.
 	#[cfg(windows)]
-	fn Wait_For_Descendants(PID:u32) -> Vec<u32> {
+	fn Wait_For_Descendants(PID: u32) -> Vec<u32> {
 		let Deadline = std::time::Instant::now() + Duration::from_secs(15);
 
 		loop {
@@ -2526,7 +2387,7 @@ mod Test {
 	/// A powershell tree script: the outer shell starts a hidden grandchild and
 	/// then sleeps; `Marker` is kept in a trailing comment.
 	#[cfg(windows)]
-	fn Tree_Marker_Script(Marker:&str) -> String {
+	fn Tree_Marker_Script(Marker: &str) -> String {
 		format!(
 			"$p = Start-Process -FilePath powershell -ArgumentList \
 			 '-NoProfile','-NonInteractive','-Command','Start-Sleep -Seconds 60' \
@@ -2554,9 +2415,7 @@ mod Test {
 					Image.to_ascii_lowercase().ends_with("powershell.exe")
 				})
 				.unwrap_or(false),
-
 			"image was {:?}",
-
 			Observed.Image
 		);
 
@@ -2566,9 +2425,7 @@ mod Test {
 				.as_deref()
 				.map(|Line| Line.contains(Marker))
 				.unwrap_or(false),
-
 			"command line was {:?}",
-
 			Observed.Command_Line
 		);
 
@@ -2578,17 +2435,16 @@ mod Test {
 			Current_Created_At().expect("current process creation time");
 
 		let Expected = Expected {
-			Image:String::from("PowerShell.EXE"),
+			Image: String::from("PowerShell.EXE"),
 
-			Command_Line_Fragments:vec![String::from(Marker)],
+			Command_Line_Fragments: vec![String::from(Marker)],
 
-			Created_Before:Bound,
+			Created_Before: Bound,
 		};
 
 		// The helper was created after this process, so it is never stale.
 		assert_eq!(
 			Classify(&Observed, &Expected, std::process::id(), true),
-
 			Verdict::Newer_Than_Bound
 		);
 
@@ -2618,7 +2474,6 @@ mod Test {
 
 		assert!(
 			!Descendants.is_empty(),
-
 			"outer powershell should have a grandchild"
 		);
 
@@ -2629,7 +2484,6 @@ mod Test {
 		for Grandchild in Descendants {
 			assert!(
 				Wait_Dead(Grandchild),
-
 				"grandchild {Grandchild} survived lease drop"
 			);
 		}
@@ -2650,7 +2504,6 @@ mod Test {
 
 		assert!(
 			!Descendants.is_empty(),
-
 			"outer powershell should have a grandchild"
 		);
 
@@ -2658,7 +2511,6 @@ mod Test {
 
 		assert!(
 			Signalled >= 2,
-
 			"expected root and grandchild, got {Signalled}"
 		);
 
@@ -2667,7 +2519,6 @@ mod Test {
 		for Grandchild in Descendants {
 			assert!(
 				Wait_Dead(Grandchild),
-
 				"grandchild {Grandchild} survived Terminate_Tree"
 			);
 		}
@@ -2679,7 +2530,6 @@ mod Test {
 
 		assert_eq!(
 			Terminate_Tree(std::process::id(), Duration::from_millis(10)),
-
 			0
 		);
 	}
@@ -2718,9 +2568,7 @@ mod Test {
 
 			assert!(
 				std::time::Instant::now() < Deadline,
-
 				"child listener on port {Port} did not appear; saw {:?}",
-
 				Listener_PIDs(Port)
 			);
 
@@ -2729,11 +2577,11 @@ mod Test {
 
 		// A foreign expected image must leave the listener alone.
 		let Foreign = Expected {
-			Image:String::from("node.exe"),
+			Image: String::from("node.exe"),
 
-			Command_Line_Fragments:vec![String::from(Marker)],
+			Command_Line_Fragments: vec![String::from(Marker)],
 
-			Created_Before:u64::MAX,
+			Created_Before: u64::MAX,
 		};
 
 		let Refused = Sweep_Listener(Port, &Foreign, Duration::from_millis(50));
@@ -2752,11 +2600,11 @@ mod Test {
 
 		// A foreign command line must leave it alone too.
 		let Wrong_Command = Expected {
-			Image:String::from("powershell.exe"),
+			Image: String::from("powershell.exe"),
 
-			Command_Line_Fragments:vec![String::from("some-other-script.js")],
+			Command_Line_Fragments: vec![String::from("some-other-script.js")],
 
-			Created_Before:u64::MAX,
+			Created_Before: u64::MAX,
 		};
 
 		let Refused =
@@ -2774,11 +2622,11 @@ mod Test {
 
 		// A creation bound older than the child refuses it as newer.
 		let Too_Old = Expected {
-			Image:String::from("powershell.exe"),
+			Image: String::from("powershell.exe"),
 
-			Command_Line_Fragments:vec![String::from(Marker)],
+			Command_Line_Fragments: vec![String::from(Marker)],
 
-			Created_Before:1,
+			Created_Before: 1,
 		};
 
 		let Refused = Sweep_Listener(Port, &Too_Old, Duration::from_millis(50));
@@ -2795,11 +2643,11 @@ mod Test {
 
 		// The full verified identity terminates the stale listener tree.
 		let Verified = Expected {
-			Image:String::from("powershell.exe"),
+			Image: String::from("powershell.exe"),
 
-			Command_Line_Fragments:vec![String::from(Marker)],
+			Command_Line_Fragments: vec![String::from(Marker)],
 
-			Created_Before:u64::MAX,
+			Created_Before: u64::MAX,
 		};
 
 		let Swept = Sweep_Listener(Port, &Verified, Duration::from_millis(100));
@@ -2827,9 +2675,16 @@ mod Test {
 	fn Emit_Held_Law_Rows_For_Descendant_Additivity_And_Absence() {
 		let mut Rows = Carrier::Contract_Law_Rows();
 
-		Rows.push(Carrier::Verify_Measurement_Additivity(Collect_Descendants(&[(10u32, 1u32), (11, 10), (12, 10)], 10).len(), 2usize, "descendants count adds child rows"));
+		Rows.push(Carrier::Verify_Measurement_Additivity(
+			Collect_Descendants(&[(10u32, 1u32), (11, 10), (12, 10)], 10).len(),
+			2usize,
+			"descendants count adds child rows",
+		));
 
-		Rows.push(Carrier::Verify_Absence(Collect_Descendants(&[(10u32, 1u32)], 1234).first().copied(), "unknown root has no descendants"));
+		Rows.push(Carrier::Verify_Absence(
+			Collect_Descendants(&[(10u32, 1u32)], 1234).first().copied(),
+			"unknown root has no descendants",
+		));
 
 		assert!(Carrier::Assert_Held_Laws(&Rows).Validate().is_ok());
 	}

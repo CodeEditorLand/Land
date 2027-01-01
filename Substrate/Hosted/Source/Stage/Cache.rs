@@ -56,9 +56,9 @@
 //!   the output list is empty, or an output differs), `Unknown` (a poisoned
 //!   marker whose identity or output digest does not match the key/rows),
 //!   `Uncacheable` (incomplete or invalid identity) or `Cache_Disabled`
-//!   (`Hosted::Cache::Enabled::Fn` is off). `Probe` records the decision in
-//!   the shared process-local `Hosted::Cache::Metrics::Shared()` (`Hit`,
-//!   `Miss`, or `Skip` for disabled/uncached; a corrupt read also records
+//!   (`Hosted::Cache::Enabled::Fn` is off). `Probe` records the decision in the
+//!   shared process-local `Hosted::Cache::Metrics::Shared()` (`Hit`, `Miss`, or
+//!   `Skip` for disabled/uncached; a corrupt read also records
 //!   `Observe_Corrupt`).
 //! - `Record(Manager, Root, Identity, Marker) -> bool` and
 //!   `Record_With(Manager, Root, Identity, Marker, Read_Section) -> bool`:
@@ -145,9 +145,9 @@
 //!   orphan object and tree sweep plus shared metadata update; leased entries
 //!   and their objects are never removed and non-canonical names are untouched.
 //!   Canonical digests of virtual output rows are counted as referenced so a
-//!   verification report object recorded under a `derivation:VerificationReport`
-//!   row stays alive while its marker survives. Every pass records
-//!   `Pruned(Evicted, Temps_Removed, Objects_Removed)` in
+//!   verification report object recorded under a
+//!   `derivation:VerificationReport` row stays alive while its marker survives.
+//!   Every pass records `Pruned(Evicted, Temps_Removed, Objects_Removed)` in
 //!   `Hosted::Cache::Metrics::Shared()`, and removed corrupt entries are
 //!   recorded by `Hosted::Cache::Collect::Run` through
 //!   `Observe_Corrupt_Removed`, so stage, package, verification and
@@ -162,8 +162,8 @@
 //! - `Probe::Cache`, `Probe::Why`, `Probe::Is_Hit`, `Probe::Marker`: read the
 //!   decision for `Hosted::Stage::Detail`.
 //!
-//! - `Verification::{Schema, Outcome_At, Outcome_Digest, Pass_Output}`: the
-//!   one shared verification pass-outcome layout owner used by
+//! - `Verification::{Schema, Outcome_At, Outcome_Digest, Pass_Output}`: the one
+//!   shared verification pass-outcome layout owner used by
 //!   `Validate::Incremental`, `Scenario::Cache` and every verification outcome
 //!   cache.
 //! ## Limits
@@ -235,32 +235,30 @@
 pub mod Verification;
 
 /// Schema tag of one stage-cache marker.
-pub const Schema:&str = "land.stage-cache/1";
+pub const Schema: &str = "land.stage-cache/1";
 
 /// One recorded stage output and its digest.
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Output {
-
 	/// Output location: a repository-relative or absolute path,
 	/// `Target/Knowledge.redb#<Section>` for derived rows, or a virtual
 	/// non-file row such as `derivation:<Domain>#Output` for a verified
 	/// derivation output digest.
-	pub At:String,
+	pub At: String,
 
 	/// Digest recorded for this output when the stage ran.
-	pub Digest:String,
+	pub Digest: String,
 }
 
 /// Canonical digest of the recorded output rows: one `At\tDigest` part per
 /// output in recorded order through `Hosted::Stage::Digest_Parts`.
-pub fn Digest_Outputs(Outputs:&[Output]) -> String {
-
-	let Parts:Vec<String> = Outputs
+pub fn Digest_Outputs(Outputs: &[Output]) -> String {
+	let Parts: Vec<String> = Outputs
 		.iter()
 		.map(|Each| format!("{}\t{}", Each.At, Each.Digest))
 		.collect();
 
-	let Refs:Vec<&str> = Parts.iter().map(String::as_str).collect();
+	let Refs: Vec<&str> = Parts.iter().map(String::as_str).collect();
 
 	super::Digest_Parts(&Refs)
 }
@@ -268,63 +266,61 @@ pub fn Digest_Outputs(Outputs:&[Output]) -> String {
 /// Typed stage-cache record stored under the stage's manager slot.
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Marker {
-
 	/// Schema tag (`Schema`).
-	pub Schema:String,
+	pub Schema: String,
 
 	/// Canonical stage identifier (for example `Maintain.Provenance`).
-	pub Stage:String,
+	pub Stage: String,
 
 	/// Generator or owner version identity.
-	pub Generator:String,
+	pub Generator: String,
 
 	/// Digest of the stage's inputs.
-	pub Input_Digest:String,
+	pub Input_Digest: String,
 
 	/// Digest of the configuration relevant to the stage's outputs.
-	pub Configuration_Digest:String,
+	pub Configuration_Digest: String,
 
 	/// Digest of the recorded output rows.
-	pub Output_Digest:String,
+	pub Output_Digest: String,
 
 	/// Recorded outputs.
-	pub Outputs:Vec<Output>,
+	pub Outputs: Vec<Output>,
 }
 
 impl Marker {
-
 	/// Build one marker for `Identity` from a successful stage run.
 	///
 	/// `Output_Digest` must equal `Digest_Outputs(&Outputs)`; `Probe` and
 	/// `Record` reject a marker whose recorded digest does not match its rows.
 	pub fn New(
-		Stage:&str,
+		Stage: &str,
 
-		Identity:&Identity,
+		Identity: &Identity,
 
-		Output_Digest:&str,
+		Output_Digest: &str,
 
-		Outputs:Vec<Output>,
+		Outputs: Vec<Output>,
 	) -> Self {
 		Marker {
-			Schema:Schema.to_string(),
+			Schema: Schema.to_string(),
 
-			Stage:Stage.to_string(),
+			Stage: Stage.to_string(),
 
-			Generator:Identity.Generator.clone(),
+			Generator: Identity.Generator.clone(),
 
-			Input_Digest:Identity.Input_Digest.clone(),
+			Input_Digest: Identity.Input_Digest.clone(),
 
-			Configuration_Digest:Identity.Configuration_Digest.clone(),
+			Configuration_Digest: Identity.Configuration_Digest.clone(),
 
-			Output_Digest:Output_Digest.to_string(),
+			Output_Digest: Output_Digest.to_string(),
 
 			Outputs,
 		}
 	}
 
 	/// Whether the marker schema and every identity field match `Identity`.
-	pub fn Matches(&self, Identity:&Identity) -> bool {
+	pub fn Matches(&self, Identity: &Identity) -> bool {
 		self.Schema == Schema
 			&& self.Generator == Identity.Generator
 			&& self.Input_Digest == Identity.Input_Digest
@@ -336,51 +332,49 @@ impl Marker {
 /// and relevant configuration digest.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Identity {
-
 	/// Safe cache namespace (lowercase ASCII letters, digits, `-`, `_`, `.`).
-	pub Namespace:String,
+	pub Namespace: String,
 
 	/// Logical slot name inside the namespace.
-	pub Name:String,
+	pub Name: String,
 
 	/// Generator or owner version identity.
-	pub Generator:String,
+	pub Generator: String,
 
 	/// Digest of the stage's inputs.
-	pub Input_Digest:String,
+	pub Input_Digest: String,
 
 	/// Digest of the configuration relevant to the stage's outputs.
-	pub Configuration_Digest:String,
+	pub Configuration_Digest: String,
 }
 
 impl Identity {
-
 	/// Start an identity for `Namespace`/`Name` with a generator identity;
 	/// input and configuration digests start empty and must be set with
 	/// `With_Input` and `With_Configuration`.
-	pub fn New(Namespace:&str, Name:&str, Generator:&str) -> Self {
+	pub fn New(Namespace: &str, Name: &str, Generator: &str) -> Self {
 		Identity {
-			Namespace:Namespace.to_string(),
+			Namespace: Namespace.to_string(),
 
-			Name:Name.to_string(),
+			Name: Name.to_string(),
 
-			Generator:Generator.to_string(),
+			Generator: Generator.to_string(),
 
-			Input_Digest:String::new(),
+			Input_Digest: String::new(),
 
-			Configuration_Digest:String::new(),
+			Configuration_Digest: String::new(),
 		}
 	}
 
 	/// Set the input digest.
-	pub fn With_Input(mut self, Input_Digest:&str) -> Self {
+	pub fn With_Input(mut self, Input_Digest: &str) -> Self {
 		self.Input_Digest = Input_Digest.to_string();
 
 		self
 	}
 
 	/// Set the relevant configuration digest.
-	pub fn With_Configuration(mut self, Configuration_Digest:&str) -> Self {
+	pub fn With_Configuration(mut self, Configuration_Digest: &str) -> Self {
 		self.Configuration_Digest = Configuration_Digest.to_string();
 
 		self
@@ -389,15 +383,10 @@ impl Identity {
 	/// Whether every identity field is present and the namespace is safe.
 	pub fn Valid(&self) -> bool {
 		crate::Cache::Key::Valid_Identifier(&self.Namespace)
-
 			&& !self.Name.is_empty()
-
 			&& !self.Name.contains('\0')
-
 			&& !self.Generator.is_empty()
-
 			&& !self.Input_Digest.is_empty()
-
 			&& !self.Configuration_Digest.is_empty()
 	}
 
@@ -406,36 +395,27 @@ impl Identity {
 		if !self.Valid() {
 			return Err(format!(
 				"invalid stage cache identity {}/{}",
-
 				self.Namespace, self.Name
 			));
 		}
 
 		let Producer = super::Digest_Parts(&[
 			"land.stage-cache-producer/1",
-
 			&self.Namespace,
-
 			&self.Name,
-
 			&self.Generator,
 		]);
 
 		let Source = super::Digest_Parts(&[
 			"land.stage-cache-source/1",
-
 			&self.Input_Digest,
-
 			&self.Configuration_Digest,
 		]);
 
 		crate::Cache::Key::Key::Of(
 			&self.Namespace,
-
 			&self.Name,
-
 			&Producer,
-
 			&Source,
 		)
 	}
@@ -444,7 +424,6 @@ impl Identity {
 /// Result of checking recorded outputs against the current tree.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Output_State {
-
 	/// Every recorded output exists and matches its recorded digest.
 	Current,
 
@@ -458,16 +437,14 @@ pub enum Output_State {
 /// Result of one stage-cache probe.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Probe {
-
 	/// Key matched and every recorded output is current: skip the stage body.
 	Hit(Marker),
 
 	/// The stage body must run; `Cache` and `Why` describe the decision.
-	Miss { Cache:super::Cache_Status, Why:super::Why_Rebuilt },
+	Miss { Cache: super::Cache_Status, Why: super::Why_Rebuilt },
 }
 
 impl Probe {
-
 	/// Cache outcome of the probe.
 	pub fn Cache(&self) -> super::Cache_Status {
 		match self {
@@ -500,11 +477,9 @@ impl Probe {
 }
 
 /// The stage-cache manager for one Land root.
-pub fn Manager_Of(Root:&std::path::Path) -> crate::Cache::Manager::Manager {
-
+pub fn Manager_Of(Root: &std::path::Path) -> crate::Cache::Manager::Manager {
 	crate::Cache::Manager::Manager::New(
 		crate::Cache::Layout::Resolve(Root, crate::Cache::Layout::Kind::Stage),
-
 		crate::Cache::Policy::CachePolicyRow::Persistent().With_Limits(
 			crate::Cache::Layout::Limits(crate::Cache::Layout::Kind::Stage),
 		),
@@ -512,19 +487,18 @@ pub fn Manager_Of(Root:&std::path::Path) -> crate::Cache::Manager::Manager {
 }
 
 /// Directory below the manager root holding content-addressed output objects.
-pub const Objects_Directory:&str = crate::Cache::Object::Directory;
+pub const Objects_Directory: &str = crate::Cache::Object::Directory;
 
 /// Directory below the manager root holding content-addressed directory
 /// manifests (`Hosted::Digest::Tree::Manifest` bytes keyed by tree digest).
-pub const Trees_Directory:&str = crate::Cache::Object::Trees_Directory;
+pub const Trees_Directory: &str = crate::Cache::Object::Trees_Directory;
 
 /// Path of the content-addressed object for a canonical digest.
 pub fn Object_Path(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Digest:&str,
+	Digest: &str,
 ) -> Option<std::path::PathBuf> {
-
 	crate::Cache::Object::Path(Manager.Root(), Digest)
 }
 
@@ -535,34 +509,31 @@ pub fn Object_Path(
 /// `Digest` is accepted without a rewrite, while a corrupt object is replaced
 /// atomically with the verified bytes. Delegates to `Hosted::Cache::Object`.
 pub fn Store_Object(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Digest:&str,
+	Digest: &str,
 
-	Bytes:&[u8],
+	Bytes: &[u8],
 ) -> bool {
-
 	crate::Cache::Object::Store(Manager.Root(), Digest, Bytes)
 }
 
 /// Read and verify the content-addressed object `Digest`; `None` when absent,
 /// non-canonical or corrupt. Delegates to `Hosted::Cache::Object`.
 pub fn Read_Object(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Digest:&str,
+	Digest: &str,
 ) -> Option<Vec<u8>> {
-
 	crate::Cache::Object::Read(Manager.Root(), Digest)
 }
 
 /// Path of the content-addressed directory manifest for a canonical digest.
 pub fn Tree_Object_Path(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Digest:&str,
+	Digest: &str,
 ) -> Option<std::path::PathBuf> {
-
 	crate::Cache::Object::Tree_Path(Manager.Root(), Digest)
 }
 
@@ -572,24 +543,22 @@ pub fn Tree_Object_Path(
 /// or a failed atomic write; a corrupt existing manifest is replaced atomically
 /// with the verified bytes. Delegates to `Hosted::Cache::Object`.
 pub fn Store_Tree_Object(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Digest:&str,
+	Digest: &str,
 
-	Bytes:&[u8],
+	Bytes: &[u8],
 ) -> bool {
-
 	crate::Cache::Object::Store_Tree(Manager.Root(), Digest, Bytes)
 }
 
 /// Read and verify the directory manifest `Digest`; `None` when absent,
 /// non-canonical or corrupt. Delegates to `Hosted::Cache::Object`.
 pub fn Read_Tree_Object(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Digest:&str,
+	Digest: &str,
 ) -> Option<Vec<u8>> {
-
 	crate::Cache::Object::Read_Tree(Manager.Root(), Digest)
 }
 
@@ -601,13 +570,12 @@ pub fn Read_Tree_Object(
 /// are never touched. Returns how many files were removed. Delegates to
 /// `Hosted::Cache::Object::Sweep`.
 pub fn Sweep_Objects(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Referenced:&BBTreeSet<String>,
+	Referenced: &BBTreeSet<String>,
 
-	Grace:std::time::Duration,
+	Grace: std::time::Duration,
 ) -> u64 {
-
 	crate::Cache::Object::Sweep(Manager.Root(), Referenced, Grace).Total()
 }
 
@@ -616,13 +584,12 @@ pub fn Sweep_Objects(
 /// referenced manifests and non-canonical names are never touched. Delegates to
 /// `Hosted::Cache::Object::Sweep_Trees`.
 pub fn Sweep_Trees(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Referenced:&BBTreeSet<String>,
+	Referenced: &BBTreeSet<String>,
 
-	Grace:std::time::Duration,
+	Grace: std::time::Duration,
 ) -> u64 {
-
 	crate::Cache::Object::Sweep_Trees(Manager.Root(), Referenced, Grace).Total()
 }
 
@@ -632,11 +599,10 @@ pub fn Sweep_Trees(
 /// absolute path inside `Root` (normalized to its root-relative form). Refuses
 /// section (`#`), empty, parent-traversal and outside-root paths.
 pub fn Output_Path(
-	Root:&std::path::Path,
+	Root: &std::path::Path,
 
-	At:&str,
+	At: &str,
 ) -> Option<std::path::PathBuf> {
-
 	if At.is_empty() || At.contains('#') {
 		return None;
 	}
@@ -677,7 +643,6 @@ pub fn Output_Path(
 /// Output location class derived from the recorded `At` selector.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Output_Class {
-
 	File,
 
 	File_Section,
@@ -693,8 +658,7 @@ enum Output_Class {
 /// are stored through `Record_With`'s section reader and referenced by
 /// `Collect`, and only the owning caller's output checker verifies them; they
 /// are never restored generically.
-pub fn Outcome_Section(At:&str) -> bool {
-
+pub fn Outcome_Section(At: &str) -> bool {
 	let Some((Head, Field)) = At.split_once('#') else {
 		return false;
 	};
@@ -713,7 +677,6 @@ pub fn Outcome_Section(At:&str) -> bool {
 
 	matches!(
 		(Kind, Field),
-
 		("gate", "Outcome") | ("validate", "Report") | ("impact", "Outcome")
 	)
 }
@@ -722,8 +685,7 @@ pub fn Outcome_Section(At:&str) -> bool {
 /// `derivation:<Domain>#Output` or `fact:<Name>#Output`. Virtual rows are
 /// never object-stored or restored; the owning caller verifies their digest
 /// against current state on every probe.
-pub fn Virtual_Identity(At:&str) -> bool {
-
+pub fn Virtual_Identity(At: &str) -> bool {
 	if crate::Derivation::Output_Identity_Domain(At).is_some() {
 		return true;
 	}
@@ -743,8 +705,7 @@ pub fn Virtual_Identity(At:&str) -> bool {
 	Kind == "fact" && !Name.is_empty() && !Name.contains(':')
 }
 
-fn Classify(At:&str) -> Output_Class {
-
+fn Classify(At: &str) -> Output_Class {
 	if Virtual_Identity(At) {
 		return Output_Class::Virtual;
 	}
@@ -761,8 +722,7 @@ fn Classify(At:&str) -> Output_Class {
 }
 
 /// The plain file path of a file or file-section output below `Root`.
-fn File_Path(Root:&std::path::Path, At:&str) -> Option<std::path::PathBuf> {
-
+fn File_Path(Root: &std::path::Path, At: &str) -> Option<std::path::PathBuf> {
 	match Classify(At) {
 		Output_Class::File => Output_Path(Root, At),
 
@@ -783,19 +743,14 @@ fn File_Path(Root:&std::path::Path, At:&str) -> Option<std::path::PathBuf> {
 /// Join one manifest relative path below `Base`, refusing traversal,
 /// absolute, drive, backslash and empty components.
 fn Safe_Join(
-	Base:&std::path::Path,
+	Base: &std::path::Path,
 
-	Relative:&str,
+	Relative: &str,
 ) -> Option<std::path::PathBuf> {
-
 	if Relative.is_empty()
-
 		|| Relative.starts_with('/')
-
 		|| Relative.contains('\\')
-
 		|| Relative.contains(':')
-
 	{
 		return None;
 	}
@@ -816,21 +771,18 @@ fn Safe_Join(
 /// Restore one missing or altered file or file-section output from its
 /// verified content-addressed object.
 fn Restore_File(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Root:&std::path::Path,
+	Root: &std::path::Path,
 
-	Each:&Output,
+	Each: &Output,
 ) -> bool {
-
 	let Some(Path) = File_Path(Root, &Each.At) else {
 		return false;
 	};
 
 	if crate::Digest::File::Fn(&Path).ok().as_deref()
-
 		== Some(Each.Digest.as_str())
-
 	{
 		return false;
 	}
@@ -849,13 +801,12 @@ fn Restore_File(
 /// Restore one directory output from its verified manifest and child objects;
 /// the complete tree digest must equal the recorded digest after writing.
 fn Restore_Directory(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Each:&Output,
+	Each: &Output,
 
-	Dir:&std::path::Path,
+	Dir: &std::path::Path,
 ) -> bool {
-
 	let Some(Manifest) = Read_Tree_Object(Manager, &Each.Digest) else {
 		return false;
 	};
@@ -878,7 +829,6 @@ fn Restore_Directory(
 		};
 
 		if crate::Digest::File::Fn(&At).ok().as_deref() == Some(Digest.as_str())
-
 		{
 			continue;
 		}
@@ -892,7 +842,6 @@ fn Restore_Directory(
 		}
 
 		if crate::Digest::File::Fn(&At).ok().as_deref() != Some(Digest.as_str())
-
 		{
 			return false;
 		}
@@ -909,13 +858,12 @@ fn Restore_Directory(
 
 /// Restore one plain file or directory output from verified objects.
 fn Restore_Plain_Output(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Root:&std::path::Path,
+	Root: &std::path::Path,
 
-	Each:&Output,
+	Each: &Output,
 ) -> bool {
-
 	let Some(At) = Output_Path(Root, &Each.At) else {
 		return false;
 	};
@@ -950,17 +898,16 @@ fn Restore_Plain_Output(
 }
 
 fn Restore_Outputs<F>(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Root:&std::path::Path,
+	Root: &std::path::Path,
 
-	Outputs:&[Output],
+	Outputs: &[Output],
 
-	Restore_Section:&F,
+	Restore_Section: &F,
 ) -> usize
 where
 	F: Fn(&Output, &[u8]) -> bool, {
-
 	let mut Restored = 0usize;
 
 	for Each in Outputs {
@@ -1008,20 +955,18 @@ where
 /// `Hosted::Digest::Tree::Directory` digest to equal the recorded digest after
 /// writing every manifest row.
 pub fn Restore(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Root:&std::path::Path,
+	Root: &std::path::Path,
 
-	Outputs:&[Output],
+	Outputs: &[Output],
 ) -> usize {
-
 	Restore_Outputs(Manager, Root, Outputs, &|_, _| false)
 }
 
 /// One output's independent verification outcome.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Verified_Output {
-
 	Current,
 
 	Changed,
@@ -1033,37 +978,32 @@ enum Verified_Output {
 /// wasm keeps the sequential loop.
 #[cfg(not(target_family = "wasm"))]
 fn Parallel_States<Item, Out>(
-	Items:&[Item],
+	Items: &[Item],
 
-	Work:impl Fn(&Item) -> Out + Sync,
+	Work: impl Fn(&Item) -> Out + Sync,
 ) -> Vec<Out>
 where
 	Item: Sync,
-
 	Out: Send, {
-
 	crate::Execution::Rayon::Map(Items, Work)
 }
 
 /// Ordered parallel map over outputs: wasm has no Rayon pool.
 #[cfg(target_family = "wasm")]
 fn Parallel_States<Item, Out>(
-	Items:&[Item],
+	Items: &[Item],
 
-	Work:impl Fn(&Item) -> Out + Sync,
+	Work: impl Fn(&Item) -> Out + Sync,
 ) -> Vec<Out>
 where
 	Item: Sync,
-
 	Out: Send, {
-
 	Items.iter().map(|Each| Work(Each)).collect()
 }
 
 /// Fold per-output states in input order: any missing output makes the set
 /// missing, otherwise any changed output makes it changed, otherwise current.
-fn Fold_States(States:Vec<Verified_Output>) -> Output_State {
-
+fn Fold_States(States: Vec<Verified_Output>) -> Output_State {
 	let mut Changed = false;
 
 	for State in States {
@@ -1084,8 +1024,7 @@ fn Fold_States(States:Vec<Verified_Output>) -> Output_State {
 }
 
 /// Whether every recorded plain file output exists and matches its digest.
-pub fn Files_Current(Outputs:&[Output]) -> Output_State {
-
+pub fn Files_Current(Outputs: &[Output]) -> Output_State {
 	if Outputs.is_empty() {
 		return Output_State::Missing;
 	}
@@ -1119,11 +1058,10 @@ pub fn Files_Current(Outputs:&[Output]) -> Output_State {
 /// before outputs became root-relative) is `Missing`, so a shared marker can
 /// never hit on files that exist only in a different worktree.
 pub fn Files_Current_At(
-	Root:&std::path::Path,
+	Root: &std::path::Path,
 
-	Outputs:&[Output],
+	Outputs: &[Output],
 ) -> Output_State {
-
 	if Outputs.is_empty() {
 		return Output_State::Missing;
 	}
@@ -1170,11 +1108,10 @@ pub fn Files_Current_At(
 /// `Missing`; their owning callers use Maintain's declared-output checker or
 /// `Hosted::Derivation::Verify_Stage_Outputs`.
 pub fn Outputs_Current_At(
-	Root:&std::path::Path,
+	Root: &std::path::Path,
 
-	Outputs:&[Output],
+	Outputs: &[Output],
 ) -> Output_State {
-
 	if Outputs.is_empty() {
 		return Output_State::Missing;
 	}
@@ -1249,13 +1186,12 @@ pub fn Outputs_Current_At(
 /// `Output_Digest` equals `Digest_Outputs(&Outputs)`, and `Outputs_Current`
 /// accepts every recorded output. Never writes and never panics.
 pub fn Probe(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Identity:&Identity,
+	Identity: &Identity,
 
-	Outputs_Current:impl Fn(&[Output]) -> Output_State,
+	Outputs_Current: impl Fn(&[Output]) -> Output_State,
 ) -> Probe {
-
 	let Outcome = Probe_Unrecorded(Manager, Identity, Outputs_Current);
 
 	Record_Probe(&Outcome);
@@ -1264,8 +1200,7 @@ pub fn Probe(
 }
 
 /// Record one probe decision in the shared process-local cache metrics.
-fn Record_Probe(Outcome:&Probe) {
-
+fn Record_Probe(Outcome: &Probe) {
 	match Outcome.Cache() {
 		super::Cache_Status::Hit => crate::Cache::Metrics::Shared().Hit(),
 
@@ -1281,18 +1216,17 @@ fn Record_Probe(Outcome:&Probe) {
 
 /// Probe without recording process-local decision counters.
 fn Probe_Unrecorded(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Identity:&Identity,
+	Identity: &Identity,
 
-	Outputs_Current:impl Fn(&[Output]) -> Output_State,
+	Outputs_Current: impl Fn(&[Output]) -> Output_State,
 ) -> Probe {
-
 	if !crate::Cache::Enabled::Fn() {
 		return Probe::Miss {
-			Cache:super::Cache_Status::Uncached,
+			Cache: super::Cache_Status::Uncached,
 
-			Why:super::Why_Rebuilt::Cache_Disabled,
+			Why: super::Why_Rebuilt::Cache_Disabled,
 		};
 	}
 
@@ -1301,9 +1235,9 @@ fn Probe_Unrecorded(
 
 		Err(_) => {
 			return Probe::Miss {
-				Cache:super::Cache_Status::Miss,
+				Cache: super::Cache_Status::Miss,
 
-				Why:super::Why_Rebuilt::Uncacheable,
+				Why: super::Why_Rebuilt::Uncacheable,
 			};
 		},
 	};
@@ -1312,25 +1246,25 @@ fn Probe_Unrecorded(
 		crate::Cache::Manager::Read::Hit(Record) => {
 			if !Record.Matches(Identity) {
 				return Probe::Miss {
-					Cache:super::Cache_Status::Miss,
+					Cache: super::Cache_Status::Miss,
 
-					Why:super::Why_Rebuilt::Unknown,
+					Why: super::Why_Rebuilt::Unknown,
 				};
 			}
 
 			if Record.Outputs.is_empty() {
 				return Probe::Miss {
-					Cache:super::Cache_Status::Miss,
+					Cache: super::Cache_Status::Miss,
 
-					Why:super::Why_Rebuilt::Output_Missing,
+					Why: super::Why_Rebuilt::Output_Missing,
 				};
 			}
 
 			if Record.Output_Digest != Digest_Outputs(&Record.Outputs) {
 				return Probe::Miss {
-					Cache:super::Cache_Status::Miss,
+					Cache: super::Cache_Status::Miss,
 
-					Why:super::Why_Rebuilt::Unknown,
+					Why: super::Why_Rebuilt::Unknown,
 				};
 			}
 
@@ -1339,17 +1273,17 @@ fn Probe_Unrecorded(
 
 				Output_State::Missing => {
 					Probe::Miss {
-						Cache:super::Cache_Status::Miss,
+						Cache: super::Cache_Status::Miss,
 
-						Why:super::Why_Rebuilt::Output_Missing,
+						Why: super::Why_Rebuilt::Output_Missing,
 					}
 				},
 
 				Output_State::Changed => {
 					Probe::Miss {
-						Cache:super::Cache_Status::Miss,
+						Cache: super::Cache_Status::Miss,
 
-						Why:super::Why_Rebuilt::Output_Changed,
+						Why: super::Why_Rebuilt::Output_Changed,
 					}
 				},
 			}
@@ -1357,9 +1291,9 @@ fn Probe_Unrecorded(
 
 		crate::Cache::Manager::Read::Miss => {
 			Probe::Miss {
-				Cache:super::Cache_Status::Miss,
+				Cache: super::Cache_Status::Miss,
 
-				Why:super::Why_Rebuilt::Cold,
+				Why: super::Why_Rebuilt::Cold,
 			}
 		},
 
@@ -1382,16 +1316,16 @@ fn Probe_Unrecorded(
 				None => super::Why_Rebuilt::Unknown,
 			};
 
-			Probe::Miss { Cache:super::Cache_Status::Miss, Why }
+			Probe::Miss { Cache: super::Cache_Status::Miss, Why }
 		},
 
 		crate::Cache::Manager::Read::Corrupt => {
 			crate::Cache::Metrics::Shared().Observe_Corrupt();
 
 			Probe::Miss {
-				Cache:super::Cache_Status::Miss,
+				Cache: super::Cache_Status::Miss,
 
-				Why:super::Why_Rebuilt::Cold,
+				Why: super::Why_Rebuilt::Cold,
 			}
 		},
 	}
@@ -1401,11 +1335,10 @@ fn Probe_Unrecorded(
 /// overwrites it (for example to explain a stale key or delete superseded
 /// outputs); only a decodable payload with the current schema is returned.
 pub fn Previous(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Identity:&Identity,
+	Identity: &Identity,
 ) -> Option<Marker> {
-
 	Manager
 		.Entries()
 		.into_iter()
@@ -1428,15 +1361,14 @@ pub fn Previous(
 /// every section row. Never records; use only on write paths (check paths keep
 /// `Probe` so they never mutate the tree).
 pub fn Probe_Restore(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Root:&std::path::Path,
+	Root: &std::path::Path,
 
-	Identity:&Identity,
+	Identity: &Identity,
 
-	Outputs_Current:impl Fn(&[Output]) -> Output_State,
+	Outputs_Current: impl Fn(&[Output]) -> Output_State,
 ) -> Probe {
-
 	Probe_Restore_With(Manager, Root, Identity, Outputs_Current, |_, _| false)
 }
 
@@ -1450,28 +1382,23 @@ pub fn Probe_Restore(
 /// write path after a valid matching marker and an `Output_Missing` or
 /// `Output_Changed` miss.
 pub fn Probe_Restore_With<F>(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Root:&std::path::Path,
+	Root: &std::path::Path,
 
-	Identity:&Identity,
+	Identity: &Identity,
 
-	Outputs_Current:impl Fn(&[Output]) -> Output_State,
+	Outputs_Current: impl Fn(&[Output]) -> Output_State,
 
-	Restore_Section:F,
+	Restore_Section: F,
 ) -> Probe
 where
 	F: Fn(&Output, &[u8]) -> bool, {
-
 	let (Outcome, Repaired) = Probe_Restore_Unrecorded(
 		Manager,
-
 		Root,
-
 		Identity,
-
 		Outputs_Current,
-
 		Restore_Section,
 	);
 
@@ -1487,20 +1414,18 @@ where
 /// `Probe_Restore_With` without recording process-local decision counters;
 /// returns whether a verified restore made the outputs current.
 fn Probe_Restore_Unrecorded<F>(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Root:&std::path::Path,
+	Root: &std::path::Path,
 
-	Identity:&Identity,
+	Identity: &Identity,
 
-	Outputs_Current:impl Fn(&[Output]) -> Output_State,
+	Outputs_Current: impl Fn(&[Output]) -> Output_State,
 
-	Restore_Section:F,
+	Restore_Section: F,
 ) -> (Probe, bool)
-
 where
 	F: Fn(&Output, &[u8]) -> bool, {
-
 	let Key = match (crate::Cache::Enabled::Fn(), Identity.Key()) {
 		(true, Ok(Key)) => Some(Key),
 
@@ -1519,7 +1444,6 @@ where
 
 	if !matches!(
 		Why,
-
 		super::Why_Rebuilt::Output_Missing | super::Why_Rebuilt::Output_Changed
 	) {
 		return (First, false);
@@ -1531,11 +1455,8 @@ where
 
 	let Record = match Manager.Read::<Marker>(&Key) {
 		crate::Cache::Manager::Read::Hit(Record)
-
 			if Record.Matches(Identity)
-
 				&& !Record.Outputs.is_empty()
-
 				&& Record.Output_Digest == Digest_Outputs(&Record.Outputs) =>
 		{
 			Record
@@ -1554,11 +1475,10 @@ where
 		Output_State::Missing => {
 			(
 				Probe::Miss {
-					Cache:super::Cache_Status::Miss,
+					Cache: super::Cache_Status::Miss,
 
-					Why:super::Why_Rebuilt::Output_Missing,
+					Why: super::Why_Rebuilt::Output_Missing,
 				},
-
 				false,
 			)
 		},
@@ -1566,11 +1486,10 @@ where
 		Output_State::Changed => {
 			(
 				Probe::Miss {
-					Cache:super::Cache_Status::Miss,
+					Cache: super::Cache_Status::Miss,
 
-					Why:super::Why_Rebuilt::Output_Changed,
+					Why: super::Why_Rebuilt::Output_Changed,
 				},
-
 				false,
 			)
 		},
@@ -1586,11 +1505,10 @@ where
 /// are never removed; non-canonical names are untouched. Best effort: lock
 /// contention or filesystem failures leave the cache intact.
 pub fn Collect(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Keep:Option<&crate::Cache::Key::Key>,
+	Keep: Option<&crate::Cache::Key::Key>,
 ) -> crate::Cache::Stats::Snapshot {
-
 	Collect_With_Dead(Manager, Keep, &|_| false).Snapshot
 }
 
@@ -1606,46 +1524,42 @@ pub fn Collect(
 /// `Hosted::Cache::Metrics::Shared().Pruned(...)`, so every stage, package,
 /// verification and documentation GC feeds the one aggregate cache snapshot.
 pub fn Collect_With_Dead(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Keep:Option<&crate::Cache::Key::Key>,
+	Keep: Option<&crate::Cache::Key::Key>,
 
-	Dead:&dyn Fn(&crate::Cache::Entry::Entry) -> bool,
+	Dead: &dyn Fn(&crate::Cache::Entry::Entry) -> bool,
 ) -> crate::Cache::Collect::Report {
-
 	let Root = Manager.Root().to_path_buf();
 
-	let Content = |Entries:&[crate::Cache::Entry::Entry]| {
+	let Content = |Entries: &[crate::Cache::Entry::Entry]| {
 		Referenced_Content(&Root, Entries)
 	};
 
-	let Content_Ref:&dyn Fn(
+	let Content_Ref: &dyn Fn(
 		&[crate::Cache::Entry::Entry],
 	) -> crate::Cache::Collect::Content = &Content;
 
 	let Report = crate::Cache::Collect::Run(
 		Manager,
-
 		crate::Cache::Collect::Options {
-			Label:crate::Cache::Layout::Kind::Stage.Directory(),
+			Label: crate::Cache::Layout::Kind::Stage.Directory(),
 
 			Keep,
 
-			Dead:Some(Dead),
+			Dead: Some(Dead),
 
-			Content:Content_Ref,
+			Content: Content_Ref,
 
-			Sweep_Objects:true,
+			Sweep_Objects: true,
 
-			Sweep_Trees:true,
+			Sweep_Trees: true,
 		},
 	);
 
 	crate::Cache::Metrics::Shared().Pruned(
 		Report.Evicted,
-
 		Report.Temps_Removed,
-
 		Report.Objects_Removed,
 	);
 
@@ -1655,11 +1569,10 @@ pub fn Collect_With_Dead(
 /// Referenced content digests and total on-disk bytes across file/section
 /// objects and directory manifests, including manifest child files.
 fn Referenced_Content(
-	Root:&std::path::Path,
+	Root: &std::path::Path,
 
-	Entries:&[crate::Cache::Entry::Entry],
+	Entries: &[crate::Cache::Entry::Entry],
 ) -> crate::Cache::Collect::Content {
-
 	let Objects = Root.join(Objects_Directory);
 
 	let Trees = Root.join(Trees_Directory);
@@ -1675,7 +1588,6 @@ fn Referenced_Content(
 
 		let Ok(Record) =
 			serde_json::from_value::<Marker>(Entry.Payload.clone())
-
 		else {
 			continue;
 		};
@@ -1691,9 +1603,10 @@ fn Referenced_Content(
 
 			match Classify(&Each.At) {
 				// Virtual rows are never object-stored themselves, but a report
-				// row (derivation:VerificationReport.*#Output) records the digest
-				// of the report object stored under objects/<digest>; referencing
-				// it keeps that object alive while the marker survives.
+				// row (derivation:VerificationReport.*#Output) records the
+				// digest of the report object stored under objects/<digest>;
+				// referencing it keeps that object alive while the marker
+				// survives.
 				Output_Class::Virtual => {
 					Object_Refs.insert(Each.Digest.clone());
 				},
@@ -1712,11 +1625,9 @@ fn Referenced_Content(
 
 						if let Some(Manifest) =
 							crate::Cache::Object::Read_Tree(Root, &Each.Digest)
-
 						{
 							if let Ok(Rows) =
 								crate::Digest::Tree::Parse_Manifest(&Manifest)
-
 							{
 								for (_, Child) in Rows {
 									Object_Refs.insert(Child);
@@ -1746,11 +1657,11 @@ fn Referenced_Content(
 	}
 
 	crate::Cache::Collect::Content {
-		Objects:Object_Refs,
+		Objects: Object_Refs,
 
-		Trees:Tree_Refs,
+		Trees: Tree_Refs,
 
-		Bytes:Total,
+		Bytes: Total,
 	}
 }
 
@@ -1760,25 +1671,23 @@ fn Referenced_Content(
 /// copied through a hashing reader into the atomic object writer, removing an
 /// object whose copied bytes no longer hash to `Digest`.
 fn Store_Path_Object(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Path:&std::path::Path,
+	Path: &std::path::Path,
 
-	Digest:&str,
+	Digest: &str,
 ) -> bool {
-
 	crate::Cache::Object::Store_Path(Manager.Root(), Digest, Path)
 }
 
 /// Store one file or file-section output as a verified object.
 fn Store_File_Object(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Root:&std::path::Path,
+	Root: &std::path::Path,
 
-	Each:&Output,
+	Each: &Output,
 ) -> bool {
-
 	let Some(Path) = File_Path(Root, &Each.At) else {
 		return false;
 	};
@@ -1788,13 +1697,12 @@ fn Store_File_Object(
 
 /// Store one directory output as its verified manifest and child objects.
 fn Store_Directory_Objects(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Dir:&std::path::Path,
+	Dir: &std::path::Path,
 
-	Digest:&str,
+	Digest: &str,
 ) -> bool {
-
 	let Ok(Manifest) = crate::Digest::Tree::Manifest(Dir) else {
 		return false;
 	};
@@ -1821,17 +1729,16 @@ fn Store_Directory_Objects(
 }
 
 fn Store_Output_Object<F>(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Root:&std::path::Path,
+	Root: &std::path::Path,
 
-	Each:&Output,
+	Each: &Output,
 
-	Read_Section:&F,
+	Read_Section: &F,
 ) -> bool
 where
 	F: Fn(&Output) -> Option<Vec<u8>>, {
-
 	match Classify(&Each.At) {
 		Output_Class::Virtual => false,
 
@@ -1878,15 +1785,14 @@ where
 /// identity, a mismatched marker, an empty output list, an inconsistent output
 /// digest or a storage failure is `false` and never fails the stage.
 pub fn Record(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Root:&std::path::Path,
+	Root: &std::path::Path,
 
-	Identity:&Identity,
+	Identity: &Identity,
 
-	Marker:&Marker,
+	Marker: &Marker,
 ) -> bool {
-
 	Record_With(Manager, Root, Identity, Marker, |_| None)
 }
 
@@ -1900,19 +1806,18 @@ pub fn Record(
 /// probes stay governed by the caller's output checker and a fresh tree
 /// re-derives locally.
 pub fn Record_With<F>(
-	Manager:&crate::Cache::Manager::Manager,
+	Manager: &crate::Cache::Manager::Manager,
 
-	Root:&std::path::Path,
+	Root: &std::path::Path,
 
-	Identity:&Identity,
+	Identity: &Identity,
 
-	Marker:&Marker,
+	Marker: &Marker,
 
-	Read_Section:F,
+	Read_Section: F,
 ) -> bool
 where
 	F: Fn(&Output) -> Option<Vec<u8>>, {
-
 	if !crate::Cache::Enabled::Fn() {
 		return false;
 	}
@@ -1928,9 +1833,7 @@ where
 	}
 
 	if Marker.Outputs.is_empty()
-
 		|| Marker.Output_Digest != Digest_Outputs(&Marker.Outputs)
-
 	{
 		return false;
 	}

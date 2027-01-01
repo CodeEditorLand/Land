@@ -5,20 +5,19 @@
 /// included capabilities must be present. Plain Rust byte scan streamed in
 /// bounded chunks, no external tool.
 pub fn Fn(
-	Manifest:&Type,
+	Manifest: &Type,
 
-	Capabilities:&[crate::Contract::Capability::Type],
+	Capabilities: &[crate::Contract::Capability::Type],
 
-	Binary:&Path,
+	Binary: &Path,
 ) -> Result<Report, String> {
-
-	let mut Needles:Vec<&str> = Vec::new();
+	let mut Needles: Vec<&str> = Vec::new();
 
 	for Token in &Manifest.Forbidden {
 		Needles.push(Token.as_str());
 	}
 
-	let mut Routes:Vec<(String, usize)> = Vec::new();
+	let mut Routes: Vec<(String, usize)> = Vec::new();
 
 	for Item in &Manifest.Included {
 		if let Some(Rest) = Item.strip_prefix("route:") {
@@ -30,14 +29,13 @@ pub fn Fn(
 		}
 	}
 
-	let mut Capability_Tokens:Vec<(String, usize)> = Vec::new();
+	let mut Capability_Tokens: Vec<(String, usize)> = Vec::new();
 
 	for Capability in Capabilities {
 		if !Manifest
 			.Included
 			.iter()
 			.any(|Each| *Each == format!("cap:{}", Capability.ID))
-
 		{
 			continue;
 		}
@@ -54,7 +52,7 @@ pub fn Fn(
 	let (Binary_Bytes, Found) =
 		S!(Context(Scan_Token::Fn(Binary, &Needles), Binary.display()))?;
 
-	let Forbidden_Hits:Vec<String> = Manifest
+	let Forbidden_Hits: Vec<String> = Manifest
 		.Forbidden
 		.iter()
 		.enumerate()
@@ -62,13 +60,13 @@ pub fn Fn(
 		.map(|(_, Token)| Token.clone())
 		.collect();
 
-	let Missing_Included:Vec<String> = Routes
+	let Missing_Included: Vec<String> = Routes
 		.iter()
 		.filter(|(_, Index)| !Found[*Index])
 		.map(|(Item, _)| Item.clone())
 		.collect();
 
-	let Missing_Tokens:Vec<String> = Capability_Tokens
+	let Missing_Tokens: Vec<String> = Capability_Tokens
 		.iter()
 		.filter(|(_, Index)| !Found[*Index])
 		.map(|(Token, _)| Token.clone())
@@ -77,7 +75,7 @@ pub fn Fn(
 	Ok(Report {
 		Binary_Bytes,
 
-		Composition:Manifest.Composition.clone(),
+		Composition: Manifest.Composition.clone(),
 
 		Forbidden_Hits,
 

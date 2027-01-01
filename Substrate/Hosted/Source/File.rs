@@ -48,5 +48,4 @@ pub mod Writes;
 pub mod Port;
 
 pub use Reads::*;
-
 pub use Writes::*;

@@ -2,14 +2,13 @@
 
 /// Render the Requirement projection for one owner.
 pub fn Fn(
-	Element:&str,
+	Element: &str,
 
-	Revision:&str,
+	Revision: &str,
 
-	Rows:&[Projection_Requirement::Type],
+	Rows: &[Projection_Requirement::Type],
 ) -> String {
-
-	let Table:Vec<Vec<String>> = Rows
+	let Table: Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
 			vec![
@@ -24,13 +23,9 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
-
 		"Requirement",
-
 		Revision,
-
 		&["ID", "Subject", "Predicate", "Status", "Gate"],
-
 		&Table,
 	)
 }

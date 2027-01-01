@@ -3,54 +3,50 @@
 use bbtree::unsync::BBTreeMap;
 
 use crate::Routing::Fidelity;
-
 use super::{Certificate, OracleKind, Suite, Verdict};
 
 /// One suite's contribution to a `(endpoint, family)` certificate.
 struct Aggregate {
-
-	/// Canonical endpoint spelling of the group: the lexicographically smallest
-	/// raw spelling that contributed a check.
-	endpoint:String,
+	/// Canonical endpoint spelling of the group: the lexicographically
+	/// smallest raw spelling that contributed a check.
+	endpoint: String,
 
 	/// Canonical family spelling of the group: the lexicographically smallest
 	/// raw spelling that contributed a check.
-	family:String,
+	family: String,
 
 	/// Contributing suite names, kept unique.
-	suites:Vec<String>,
+	suites: Vec<String>,
 
 	/// `Behavioural` as soon as one contributing suite is behavioural.
-	oracle:OracleKind,
+	oracle: OracleKind,
 
 	/// Total checks aggregated.
-	checks:usize,
+	checks: usize,
 
 	/// Passing checks aggregated.
-	passed:usize,
+	passed: usize,
 
 	/// Failing checks aggregated.
-	failed:usize,
+	failed: usize,
 
 	/// Checks with no oracle aggregated.
-	unsupported:usize,
+	unsupported: usize,
 
 	/// Checks with no implementation or route aggregated.
-	gaps:usize,
+	gaps: usize,
 }
 
 /// A collection of conformance suites that yields certificates and fidelity.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Report {
-
 	/// Suites in the order they were added.
-	pub suites:Vec<Suite>,
+	pub suites: Vec<Suite>,
 }
 
 impl Report {
-
 	/// Build a report from suites.
-	pub fn new(suites:Vec<Suite>) -> Self { Self { suites } }
+	pub fn new(suites: Vec<Suite>) -> Self { Self { suites } }
 
 	/// Suites in report order.
 	pub fn suites(&self) -> &[Suite] { &self.suites }
@@ -87,9 +83,7 @@ impl Report {
 	/// suites alone never grant it.
 	pub fn is_exact(&self) -> bool {
 		!self.suites.is_empty()
-
 			&& self.suites.iter().any(Suite::is_behavioural)
-
 			&& self
 				.suites
 				.iter()
@@ -111,28 +105,27 @@ impl Report {
 	/// stay counted. The group reports the lexicographically smallest raw
 	/// endpoint and family spelling among its checks.
 	pub fn certificates(&self) -> Vec<Certificate> {
-		let mut Aggregates:BBTreeMap<(String, String), Aggregate> =
+		let mut Aggregates: BBTreeMap<(String, String), Aggregate> =
 			BBTreeMap::new();
 
 		for suite in &self.suites {
 			for check in &suite.checks {
 				let Key = (
 					check.endpoint.to_ascii_lowercase(),
-
 					check.family.to_ascii_lowercase(),
 				);
 
 				let Aggregate = Aggregates.entry(Key).or_insert_with(|| {
 					Aggregate {
-						endpoint:check.endpoint.clone(),
-						family:check.family.clone(),
-						suites:Vec::new(),
-						oracle:OracleKind::Structural,
-						checks:0,
-						passed:0,
-						failed:0,
-						unsupported:0,
-						gaps:0,
+						endpoint: check.endpoint.clone(),
+						family: check.family.clone(),
+						suites: Vec::new(),
+						oracle: OracleKind::Structural,
+						checks: 0,
+						passed: 0,
+						failed: 0,
+						unsupported: 0,
+						gaps: 0,
 					}
 				});
 
@@ -166,10 +159,14 @@ impl Report {
 			}
 		}
 
-		let mut Rows:Vec<(String, String, Aggregate)> = Aggregates
+		let mut Rows: Vec<(String, String, Aggregate)> = Aggregates
 			.into_iter()
 			.map(|(_, Aggregate)| {
-				(Aggregate.endpoint.clone(), Aggregate.family.clone(), Aggregate)
+				(
+					Aggregate.endpoint.clone(),
+					Aggregate.family.clone(),
+					Aggregate,
+				)
 			})
 			.collect();
 
@@ -186,13 +183,13 @@ impl Report {
 				Certificate {
 					endpoint,
 					family,
-					suite:Suites.join(", "),
-					oracle:Aggregate.oracle,
-					checks:Aggregate.checks,
-					passed:Aggregate.passed,
-					failed:Aggregate.failed,
-					unsupported:Aggregate.unsupported,
-					gaps:Aggregate.gaps,
+					suite: Suites.join(", "),
+					oracle: Aggregate.oracle,
+					checks: Aggregate.checks,
+					passed: Aggregate.passed,
+					failed: Aggregate.failed,
+					unsupported: Aggregate.unsupported,
+					gaps: Aggregate.gaps,
 				}
 			})
 			.collect()
@@ -200,7 +197,7 @@ impl Report {
 
 	/// Certificates whose family equals `family` under ASCII case-insensitive
 	/// comparison, sorted like `certificates()`.
-	pub fn certificates_for_family(&self, family:&str) -> Vec<Certificate> {
+	pub fn certificates_for_family(&self, family: &str) -> Vec<Certificate> {
 		self.certificates()
 			.into_iter()
 			.filter(|certificate| {
@@ -213,7 +210,7 @@ impl Report {
 	/// ASCII case-insensitively: `Exact` only when at least one check covers
 	/// the endpoint, every check for it passed, and at least one behavioural
 	/// suite covers it; otherwise `Unverified`.
-	pub fn fidelity_for(&self, endpoint:&str) -> Fidelity {
+	pub fn fidelity_for(&self, endpoint: &str) -> Fidelity {
 		let mut Checks = 0usize;
 
 		let mut All_Passed = true;
@@ -246,17 +243,17 @@ impl Report {
 	}
 
 	/// First suite with the exact `name`, if any.
-	pub fn suite(&self, name:&str) -> Option<&Suite> {
+	pub fn suite(&self, name: &str) -> Option<&Suite> {
 		self.suites.iter().find(|suite| suite.name == name)
 	}
 
 	/// Append every suite from `suites`.
-	pub fn extend(&mut self, suites:impl IntoIterator<Item = Suite>) {
+	pub fn extend(&mut self, suites: impl IntoIterator<Item = Suite>) {
 		self.suites.extend(suites);
 	}
 
 	/// Append every suite of `other` to this report.
-	pub fn merge(mut self, other:Self) -> Self {
+	pub fn merge(mut self, other: Self) -> Self {
 		self.suites.extend(other.suites);
 
 		self

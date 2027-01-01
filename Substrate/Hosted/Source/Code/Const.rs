@@ -14,8 +14,7 @@
 //! - Returns the first matching top-level const.
 
 /// Reads the string literal value of const `Name` from Rust source text.
-pub fn Fn(Text:&str, Name:&str) -> Option<String> {
-
+pub fn Fn(Text: &str, Name: &str) -> Option<String> {
 	let File = syn::parse_file(Text).ok()?;
 
 	for Item in File.items {

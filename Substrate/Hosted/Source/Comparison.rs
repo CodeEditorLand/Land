@@ -25,7 +25,6 @@ pub fn Pair(
 
 	Feasible: bool,
 ) -> Value {
-
 	let Proven = Independent && Feasible;
 
 	json!({

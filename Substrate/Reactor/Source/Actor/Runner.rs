@@ -18,21 +18,17 @@ use super::Outbox;
 
 /// Run the bounded batching loop over a typed item channel.
 pub(super) async fn run<C, E, H, S>(
-	mut handler:H,
+	mut handler: H,
 
-	mut receiver:tokio::sync::mpsc::Receiver<C>,
+	mut receiver: tokio::sync::mpsc::Receiver<C>,
 
-	mut sink:S,
+	mut sink: S,
 ) where
 	C: Send + 'static,
-
 	E: Send + 'static,
-
 	H: FnMut(C, &mut Outbox<E>),
-
 	S: FnMut(E), {
-
-	let mut batch:Vec<C> = Vec::with_capacity(64);
+	let mut batch: Vec<C> = Vec::with_capacity(64);
 
 	loop {
 		batch.clear();

@@ -9,7 +9,6 @@
 //! - Reads the detail only.
 
 impl KernelRefusal {
-
 	/// Whether the detail is empty.
 	pub fn Is_Empty(&self) -> bool { self.Detail.is_empty() }
 }

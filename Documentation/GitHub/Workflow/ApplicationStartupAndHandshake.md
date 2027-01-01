@@ -136,7 +136,7 @@ sequenceDiagram
       serves `MountainVinegRPCService`, `CocoonServiceImpl`, and
       `RendererService` on `127.0.0.1:50051` with HTTP/1.1 accepted, gRPC-Web
       support, a 4 MB message limit, the session-token interceptor, and
-      connection limits. The [Cocoon][Cocoon] 🦋 address (`127.0.0.1:50052`) is
+      connection limits. The [`Cocoon`][Cocoon] 🦋 address (`127.0.0.1:50052`) is
       validated as the remote endpoint only.
     - **Stage 3:** the [`Cocoon`][Cocoon] 🦋 and [`Air`][Air] 🪁 sidecars start
       in parallel. [`Cocoon`][Cocoon] 🦋 is skipped when the route does not
@@ -144,7 +144,7 @@ sequenceDiagram
     - The lifecycle advances to `Ready`, and `Restored` / `Eventually` fallbacks
       are scheduled at 8 s and 15 s.
 
-4. **Spawning [Cocoon][Cocoon] 🦋**
+4. **Spawning [`Cocoon`][Cocoon] 🦋**
    ([`ProcessManagement/CocoonManagement/Lifecycle/InitializeCocoon.rs`][Mountain7],
    [`Launch/LaunchAndManageCocoonSideCar.rs`][Mountain8]).
     - **Action:** `CocoonStart::Fn` calls `InitializeCocoon`, which skips when
@@ -157,7 +157,7 @@ sequenceDiagram
     - It clears the extension file-system provider registry and the reserved
       subscription registry so a fresh extension host starts with no stale
       scheme entries or listener handles.
-    - It sweeps stale [Cocoon][Cocoon] 🦋 processes, resolves Node through
+    - It sweeps stale [`Cocoon`][Cocoon] 🦋 processes, resolves Node through
       `NodeResolver`, and builds the child environment in
       [`BuildCocoonEnvironment.rs`][Mountain10].
     - It constructs the extension-host initialization payload through
@@ -170,18 +170,18 @@ sequenceDiagram
     - A detached task calls
       `Vine::Client::Connection::ConnectToSideCar("cocoon-main", "http://127.0.0.1:50052")`
       and lets the [Vine][Vine] 🌿 client own the retry/backoff loop until
-      [Cocoon][Cocoon] 🦋 binds. Once connected, it pushes `$acceptLanguageIds`
+      [`Cocoon`][Cocoon] 🦋 binds. Once connected, it pushes `$acceptLanguageIds`
       so `vscode.languages.getLanguages()` is populated, and
       `$acceptDefaultProfile` so the extension host has the real default shell;
       both idempotent pushes repeat across the handshake window.
 
 ---
 
-## Phase 2: [Cocoon][Cocoon] 🦋 and the Extension-Host Handshake 🤝
+## Phase 2: [`Cocoon`][Cocoon] 🦋 and the Extension-Host Handshake 🤝
 
 [`Cocoon`][Cocoon] 🦋 owns this phase.
 
-5. **[Cocoon][Cocoon] 🦋 Bootstrap**
+5. **[`Cocoon`][Cocoon] 🦋 Bootstrap**
    ([`Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts`][Cocoon2]).
     - **Action:** The [`Cocoon`][Cocoon] 🦋 process runs its composition root.
     - `ResolveOut` resolves the [`Rest`][Rest] ⛱️ output tree that holds
@@ -202,7 +202,7 @@ sequenceDiagram
       `LAND_EXTHOST_SOCKET`; `InheritedSocket`, `MessagePort`, and `Stdio` are
       the other rows. [Mountain][Mountain] ⛰️ pins
       `LAND_EXTHOST_TRANSPORT=Pipe`.
-    - [Cocoon][Cocoon] 🦋 listens on the named pipe or socket, starts its
+    - [`Cocoon`][Cocoon] 🦋 listens on the named pipe or socket, starts its
       [Vine][Vine] 🌿 gRPC server on `127.0.0.1:${COCOON_GRPC_PORT || 50052}`,
       and installs the connection handler.
 
@@ -212,9 +212,9 @@ sequenceDiagram
     - **Action:** The extension host connects back to the pipe, and the
       Ready/InitData/Initialized handshake runs.
     - The vanilla extension host sends `Ready` (`MessageType.Ready`).
-    - [Cocoon][Cocoon] 🦋 sends the InitData payload as JSON bytes.
+    - [`Cocoon`][Cocoon] 🦋 sends the InitData payload as JSON bytes.
     - The extension host sends `Initialized` (`MessageType.Initialized`).
-    - [Cocoon][Cocoon] 🦋 creates `RPCProtocol` from
+    - [`Cocoon`][Cocoon] 🦋 creates `RPCProtocol` from
       `vs/workbench/services/extensions/common/rpcProtocol.js`, loads
       `MainContext` and `ExtHostContext` from
       `vs/workbench/api/common/extHost.protocol.js`, and calls `StartHost`.
@@ -233,7 +233,7 @@ sequenceDiagram
       host.
 
 7. **Hosting the Vanilla Extension Host** ([`Main.ts`][Cocoon2]).
-    - **Action:** On the default `CocoonInProcess` path, [Cocoon][Cocoon] 🦋
+    - **Action:** On the default `CocoonInProcess` path, [`Cocoon`][Cocoon] 🦋
       sets `LAND_VSCODE_OUT`, `VSCODE_EXTHOST_IPC_HOOK`, `VSCODE_PARENT_PID`,
       and `_VSCODE_FILE_ROOT`, installs the exit gate, and imports
       `vs/workbench/api/node/extensionHostProcess.js` in-process.
@@ -352,7 +352,7 @@ sequenceDiagram
 | Reverse calls            | [Vine][Vine] 🌿 gRPC requests and notifications dispatch through `Protocol/Reverse.ts`; unmapped methods answer `Unmapped*`.                                         |
 | [Vine][Vine] 🌿 gRPC     | Loopback only, per-session `x-vine-auth-token`, optional TLS; [`Mountain`][Mountain] ⛰️ binds `127.0.0.1:50051`, [`Cocoon`][Cocoon] 🦋 binds `127.0.0.1:50052`.      |
 | InitData                 | [`Mountain`][Mountain] ⛰️ writes `CocoonInitData.json` and sets `LAND_INIT_DATA_FILE`; [`Cocoon`][Cocoon] 🦋 reads and normalizes it, or synthesizes it when absent. |
-| Startup degradation      | A failed [Cocoon][Cocoon] 🦋 launch is logged and the workbench continues without extensions; [`Air`][Air] 🪁 failures are non-fatal.                                |
+| Startup degradation      | A failed [`Cocoon`][Cocoon] 🦋 launch is logged and the workbench continues without extensions; [`Air`][Air] 🪁 failures are non-fatal.                                |
 
 ---
 

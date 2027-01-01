@@ -2,9 +2,13 @@
 
 #[test]
 fn Fn() {
-
-	let M =
-		Material::New::Fn("Seal", Division::Notation, "Seal", "token", "digest");
+	let M = Material::New::Fn(
+		"Seal",
+		Division::Notation,
+		"Seal",
+		"token",
+		"digest",
+	);
 
 	let Parsed = Material::Parse::Fn(&Material::Text::Fn(&M)).expect("parse");
 

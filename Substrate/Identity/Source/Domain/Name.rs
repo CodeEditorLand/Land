@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Type::DomainNameType`: the domain string one question is separated by.
-//! - `Fn(Question, &Schema::IdentitySchema, Profile) -> Type::DomainNameType`: build
-//!   `Land.Identity.<Question>.v1` for schema 1 under `Declared`, and
+//! - `Fn(Question, &Schema::IdentitySchema, Profile) -> Type::DomainNameType`:
+//!   build `Land.Identity.<Question>.v1` for schema 1 under `Declared`, and
 //!   `Land.Identity.<Question>.v<Schema>.<Profile>` for every other
 //!   combination.
 //! - `Type::DomainNameType::Text(&self) -> &str`: the domain string itself.
@@ -32,13 +32,12 @@ pub mod Type;
 
 /// The namespace of one question, at one schema, under one profile.
 pub fn Fn(
-	Question:super::Question::DomainQuestion,
+	Question: super::Question::DomainQuestion,
 
-	Schema:&Schema::IdentitySchema,
+	Schema: &Schema::IdentitySchema,
 
-	Profile:Profile::IdentityProfile,
+	Profile: Profile::IdentityProfile,
 ) -> Type::DomainNameType {
-
 	let Name = match (Schema.Value(), Profile) {
 		(1, Profile::IdentityProfile::Declared) => {
 			format!("Land.Identity.{}.v1", Question.Text())
@@ -47,9 +46,7 @@ pub fn Fn(
 		(Value, Profile) => {
 			format!(
 				"Land.Identity.{}.v{Value}.{}",
-
 				Question.Text(),
-
 				Profile.Name()
 			)
 		},

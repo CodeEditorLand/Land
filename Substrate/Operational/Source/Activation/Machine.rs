@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `ActivationMachine` MUST be one of the four machines that may activate a cell: `Build`,
-//!   `Runtime`, `Dev`, `Recovery`.
+//! - `ActivationMachine` MUST be one of the four machines that may activate a
+//!   cell: `Build`, `Runtime`, `Dev`, `Recovery`.
 //!
 //! ## Limits
 //!
@@ -21,7 +21,6 @@ pub mod Parse;
 /// One of the four machines that may activate a cell.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum ActivationMachine {
-
 	/// The build/expansion machine.
 	Build,
 

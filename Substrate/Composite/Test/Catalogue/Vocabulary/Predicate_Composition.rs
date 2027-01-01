@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Equals_Land = Equals(String::from("Land"));
 
 	assert!(Equals_Land.Matches("Land"));
@@ -19,7 +18,6 @@ fn Fn() {
 
 	let Both = All(vec![
 		Box::new(Prefix(String::from("Land"))),
-
 		Box::new(Suffix(String::from("Shared"))),
 	]);
 
@@ -29,7 +27,6 @@ fn Fn() {
 
 	let Either = Any(vec![
 		Box::new(Equals(String::from("Land"))),
-
 		Box::new(Suffix(String::from("Shared"))),
 	]);
 
@@ -56,7 +53,10 @@ use Composite::{
 		Delta::Delta::DeltaDelta as Delta,
 		Seal,
 	},
-	Material::{Assembly::MaterialAssembly as Assembly, Material::Struct as Material},
+	Material::{
+		Assembly::MaterialAssembly as Assembly,
+		Material::Struct as Material,
+	},
 	Structure::Level::Level::LevelLevelEnum as Level,
 	Vocabulary::{
 		Catalogue::{self, Division::CatalogueDivision as Division},

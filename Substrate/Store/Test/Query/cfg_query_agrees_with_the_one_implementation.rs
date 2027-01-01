@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Database = Database::Store::DatabaseStoreRow::default();
 
 	let Input =
@@ -15,7 +14,6 @@ fn Fn() {
 
 	assert_eq!(
 		Cfg::Fn(&Database, Input).as_str(),
-
 		LibraryStore::Build::Emit::Cfg_Flags_From::Fn(&[], &[]).as_str()
 	);
 }
@@ -23,7 +21,6 @@ fn Fn() {
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use salsa::Setter;
-
 use LibraryStore::{
 	Inventory::Query::{Artefact, Cfg, Database, Table},
 	Runtime::Publish::Published::PublishPublished as Published,

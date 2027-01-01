@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Addresses =
 		Composite::Vocabulary::Catalogue::Lookup::All_Addresses::Fn();
 
@@ -20,8 +19,10 @@ fn Fn() {
 	}
 
 	let Division =
-		Composite::Vocabulary::Catalogue::Division::CatalogueDivision::Find("Archive")
-			.expect("division");
+		Composite::Vocabulary::Catalogue::Division::CatalogueDivision::Find(
+			"Archive",
+		)
+		.expect("division");
 
 	assert_eq!(Division.Number(), "03");
 
@@ -34,7 +35,6 @@ fn Fn() {
 	assert!(
 		Composite::Vocabulary::Catalogue::Lookup::Address::Fn(
 			Division,
-
 			Division.Operations()[0]
 		)
 		.is_some()
@@ -59,7 +59,10 @@ use Composite::{
 		Delta::Delta::DeltaDelta as Delta,
 		Seal,
 	},
-	Material::{Assembly::MaterialAssembly as Assembly, Material::Struct as Material},
+	Material::{
+		Assembly::MaterialAssembly as Assembly,
+		Material::Struct as Material,
+	},
 	Structure::Level::Level::LevelLevelEnum as Level,
 	Vocabulary::{
 		Catalogue::Division::CatalogueDivision as Division,

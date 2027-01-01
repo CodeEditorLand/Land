@@ -11,24 +11,23 @@ use Carrier::Define_Container_Kind;
 /// Typed body of one tsrs diagnostic Container row.
 #[derive(Debug, Clone)]
 pub struct Body {
-
 	/// The file the diagnostic points at.
-	pub Path:String,
+	pub Path: String,
 
 	/// One-based line.
-	pub Line:usize,
+	pub Line: usize,
 
 	/// One-based column.
-	pub Column:usize,
+	pub Column: usize,
 
 	/// The diagnostic code, `TS` followed by digits.
-	pub Code:String,
+	pub Code: String,
 
 	/// `error`, `warning`, `suggestion` or `message`.
-	pub Severity:String,
+	pub Severity: String,
 
 	/// The diagnostic text.
-	pub Message:String,
+	pub Message: String,
 }
 
 Define_Container_Kind!(DiagnosticKind, "TypeScriptValidateDiagnostic", Body);

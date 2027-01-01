@@ -4,20 +4,19 @@
 //!
 //! - `Fn` provides the `Rule_Row` fixture.
 
-pub fn Fn(ID:&str, Target:&str, Kind:&str, Inputs:&[&str]) -> Rule::Type {
-
+pub fn Fn(ID: &str, Target: &str, Kind: &str, Inputs: &[&str]) -> Rule::Type {
 	let mut Each = Rule::Type {
-		Derivation:String::from("test"),
+		Derivation: String::from("test"),
 
-		Digest:String::new(),
+		Digest: String::new(),
 
-		ID:String::from(ID),
+		ID: String::from(ID),
 
-		Inputs:Inputs.iter().map(|Each| String::from(*Each)).collect(),
+		Inputs: Inputs.iter().map(|Each| String::from(*Each)).collect(),
 
-		Kind:String::from(Kind),
+		Kind: String::from(Kind),
 
-		Target:String::from(Target),
+		Target: String::from(Target),
 	};
 
 	Each.Digest = Rule::Digest::Fn(&Each);

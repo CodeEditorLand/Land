@@ -22,69 +22,54 @@ use std::path::Path;
 /// Measured on-disk usage of one cache root.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct CacheUsageRow {
+	pub Entries: u64,
 
-	pub Entries:u64,
+	pub Entry_Bytes: u64,
 
-	pub Entry_Bytes:u64,
+	pub Objects: u64,
 
-	pub Objects:u64,
+	pub Object_Bytes: u64,
 
-	pub Object_Bytes:u64,
+	pub Trees: u64,
 
-	pub Trees:u64,
+	pub Tree_Bytes: u64,
 
-	pub Tree_Bytes:u64,
+	pub Leases: u64,
 
-	pub Leases:u64,
+	pub Lease_Bytes: u64,
 
-	pub Lease_Bytes:u64,
+	pub Other: u64,
 
-	pub Other:u64,
+	pub Other_Bytes: u64,
 
-	pub Other_Bytes:u64,
+	pub Total_Files: u64,
 
-	pub Total_Files:u64,
-
-	pub Total_Bytes:u64,
+	pub Total_Bytes: u64,
 }
 
 impl CacheUsageRow {
-
 	/// Render one tab-free `key=value` diagnostic line.
 	pub fn Line(&self) -> String {
 		format!(
 			"entries={} entry_bytes={} objects={} object_bytes={} trees={} tree_bytes={} leases={} lease_bytes={} other={} other_bytes={} total_files={} total_bytes={}",
-
 			self.Entries,
-
 			self.Entry_Bytes,
-
 			self.Objects,
-
 			self.Object_Bytes,
-
 			self.Trees,
-
 			self.Tree_Bytes,
-
 			self.Leases,
-
 			self.Lease_Bytes,
-
 			self.Other,
-
 			self.Other_Bytes,
-
 			self.Total_Files,
-
 			self.Total_Bytes,
 		)
 	}
 }
 
 /// Measure the on-disk usage of one cache root.
-pub fn Scan(Root:&Path) -> CacheUsageRow {
-
+pub fn Scan(Root: &Path) -> CacheUsageRow {
 	let mut Out = CacheUsageRow::default();
 
 	let Ok(Entries) = std::fs::read_dir(Root) else {
@@ -172,8 +157,7 @@ pub fn Scan(Root:&Path) -> CacheUsageRow {
 
 /// Count regular files and their bytes below `Directory` without following
 /// symlinks.
-fn Walk(Directory:&Path, Visit:&mut dyn FnMut(u64)) {
-
+fn Walk(Directory: &Path, Visit: &mut dyn FnMut(u64)) {
 	let Ok(Entries) = std::fs::read_dir(Directory) else {
 		return;
 	};

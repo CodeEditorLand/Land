@@ -13,9 +13,10 @@
 //!   interpretation (absence is explicit).
 //! - `Algebra` reports arity/emptiness over typed operations;
 //!   `IdentityMorphism` maps every sort value to itself.
-//! - `Connector`/`Projection` descriptors carry closed `ConnectorKind`/`ProjectionKind`
-//!   families; `Validate_Connector` refuses empty source/target/protocol and
-//!   `Validate_Projection` refuses empty source/target/generator/realization/digest.
+//! - `Connector`/`Projection` descriptors carry closed
+//!   `ConnectorKind`/`ProjectionKind` families; `Validate_Connector` refuses
+//!   empty source/target/protocol and `Validate_Projection` refuses empty
+//!   source/target/generator/realization/digest.
 //! - Measurement row constructors refuse invalid measurement laws with closed
 //!   error kinds.
 //!

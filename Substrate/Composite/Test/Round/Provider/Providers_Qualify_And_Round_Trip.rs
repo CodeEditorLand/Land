@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Qualification =
 		Composite::Material::Provider::Qualification::ProviderQualification::New(
 			"Notation/Seal",
@@ -20,15 +19,13 @@ fn Fn() {
 		Some(Qualification.clone())
 	);
 
-	let Provider = Composite::Material::Provider::Provider::ProviderProvider::New(
-		"SealProvider",
-
-		"Notation/Seal",
-
-		"Land::Composite::Seal",
-
-		Qualification,
-	);
+	let Provider =
+		Composite::Material::Provider::Provider::ProviderProvider::New(
+			"SealProvider",
+			"Notation/Seal",
+			"Land::Composite::Seal",
+			Qualification,
+		);
 
 	Provider.Check().unwrap();
 
@@ -39,7 +36,6 @@ fn Fn() {
 			&Provider.Text()
 		)
 		.expect("parse"),
-
 		Provider
 	);
 
@@ -49,7 +45,6 @@ fn Fn() {
 	assert!(
 		Composite::Material::Provider::Providers_Qualified::Fn(&[
 			Provider.clone(),
-
 			Provider
 		])
 		.is_err()
@@ -62,7 +57,10 @@ use Composite::{
 		Delta::Delta::DeltaDelta as Delta,
 		Seal,
 	},
-	Material::{Assembly::MaterialAssembly as Assembly, Material::Struct as Material},
+	Material::{
+		Assembly::MaterialAssembly as Assembly,
+		Material::Struct as Material,
+	},
 	Structure::Level::Level::LevelLevelEnum as Level,
 	Vocabulary::{
 		Catalogue::Division::CatalogueDivision as Division,

@@ -2,53 +2,53 @@
 
 #[test]
 fn Fn() {
-
 	let Store = crate::Support::Shared::Scratch::Fn("derived-parallel-publish");
 
-	let Policy = |Key:&str| {
+	let Policy = |Key: &str| {
 		Row::DerivedRowType {
-			Kind:Kind::DerivedKindEnum::DecisionPolicy,
+			Kind: Kind::DerivedKindEnum::DecisionPolicy,
 
-			Key:Key.to_string(),
+			Key: Key.to_string(),
 
-			Values:vec![Column::DerivedColumn {
-				Name:String::from("Kind"),
+			Values: vec![Column::DerivedColumn {
+				Name: String::from("Kind"),
 
-				Value:Value::DerivedValueEnum::Text(String::from("Test")),
+				Value: Value::DerivedValueEnum::Text(String::from("Test")),
 			}],
 
-			Provenance:String::from("Test.Derived"),
+			Provenance: String::from("Test.Derived"),
 
-			Source_Digest:String::new(),
+			Source_Digest: String::new(),
 		}
 	};
 
-	let Cross = |Key:&str, Columns:Vec<Column::DerivedColumn>| {
+	let Cross = |Key: &str, Columns: Vec<Column::DerivedColumn>| {
 		Row::DerivedRowType {
-			Kind:Kind::DerivedKindEnum::CrossLanguage,
+			Kind: Kind::DerivedKindEnum::CrossLanguage,
 
-			Key:Key.to_string(),
+			Key: Key.to_string(),
 
-			Values:Columns,
+			Values: Columns,
 
-			Provenance:String::from("Test.Derived"),
+			Provenance: String::from("Test.Derived"),
 
-			Source_Digest:String::new(),
+			Source_Digest: String::new(),
 		}
 	};
 
 	let Valid_Columns = || {
 		vec![
 			Column::DerivedColumn {
-				Name:String::from("Contract"),
+				Name: String::from("Contract"),
 
-				Value:Value::DerivedValueEnum::Text(String::from("Sample")),
+				Value: Value::DerivedValueEnum::Text(String::from("Sample")),
 			},
-
 			Column::DerivedColumn {
-				Name:String::from("Fields"),
+				Name: String::from("Fields"),
 
-				Value:Value::DerivedValueEnum::TextList(vec![String::from("id:string")]),
+				Value: Value::DerivedValueEnum::TextList(vec![String::from(
+					"id:string",
+				)]),
 			},
 		]
 	};
@@ -60,8 +60,8 @@ fn Fn() {
 	assert_eq!(Publish::Fn(&Store, &First).expect("publishes"), 2);
 
 	assert_eq!(
-		Read::Fn(&Store, Kind::DerivedKindEnum::CrossLanguage).expect("reads cross"),
-
+		Read::Fn(&Store, Kind::DerivedKindEnum::CrossLanguage)
+			.expect("reads cross"),
 		vec![Cross("dto", Valid_Columns())]
 	);
 
@@ -74,9 +74,9 @@ fn Fn() {
 	let mut Undeclared = Valid_Columns();
 
 	Undeclared.push(Column::DerivedColumn {
-		Name:String::from("Owner"),
+		Name: String::from("Owner"),
 
-		Value:Value::DerivedValueEnum::Text(String::from("Sky")),
+		Value: Value::DerivedValueEnum::Text(String::from("Sky")),
 	});
 
 	let Invalid =
@@ -88,7 +88,6 @@ fn Fn() {
 	assert!(
 		First_Error.contains("duplicate key")
 			&& First_Error.contains("DecisionPolicy"),
-
 		"the first failure in kind order wins: {First_Error}"
 	);
 
@@ -98,16 +97,15 @@ fn Fn() {
 	assert_eq!(First_Error, Second_Error, "refusal is deterministic");
 
 	assert_eq!(
-		Read::Fn(&Store, Kind::DerivedKindEnum::CrossLanguage).expect("reads cross"),
-
+		Read::Fn(&Store, Kind::DerivedKindEnum::CrossLanguage)
+			.expect("reads cross"),
 		vec![Cross("dto", Valid_Columns())],
-
 		"refused publish leaves the stored kind untouched"
 	);
 
 	assert_eq!(
-		Read::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy).expect("reads policy"),
-
+		Read::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy)
+			.expect("reads policy"),
 		vec![Policy("policy")]
 	);
 

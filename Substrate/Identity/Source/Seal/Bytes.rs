@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Profile, &[u8], &str) -> Digest::IdentityDigest`: computes SHA-256 over the
-//!   domain, the profile separator and the canonical bytes.
+//! - `Fn(Profile, &[u8], &str) -> Digest::IdentityDigest`: computes SHA-256
+//!   over the domain, the profile separator and the canonical bytes.
 //!
 //! ## Limits
 //!
@@ -11,13 +11,12 @@
 
 /// The domain-separated digest of a recorded foreign domain and canonical text.
 pub(crate) fn Fn(
-	Profile:Profile::IdentityProfile,
+	Profile: Profile::IdentityProfile,
 
-	Domain:&[u8],
+	Domain: &[u8],
 
-	Canonical:&str,
+	Canonical: &str,
 ) -> Digest::IdentityDigest {
-
 	let mut Preimage = Vec::with_capacity(Domain.len() + 1 + Canonical.len());
 
 	Preimage.extend_from_slice(Domain);

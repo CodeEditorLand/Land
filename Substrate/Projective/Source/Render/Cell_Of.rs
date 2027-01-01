@@ -12,11 +12,9 @@
 /// One field of a record value as a typed cell row: a JSON array or object is
 /// code by its type (its strings may carry spaces); every other value is
 /// decided from its text.
-pub fn Fn(Row:&serde_json::Value, Field:&str) -> super::Cell::Struct {
-
+pub fn Fn(Row: &serde_json::Value, Field: &str) -> super::Cell::Struct {
 	match Row.get(Field) {
 		Some(serde_json::Value::Array(_))
-
 		| Some(serde_json::Value::Object(_)) => {
 			super::Cell::Code(super::Text::Value_Of::Fn(Row, Field))
 		},

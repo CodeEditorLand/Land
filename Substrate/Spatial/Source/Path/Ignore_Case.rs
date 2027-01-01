@@ -13,10 +13,10 @@
 
 /// Whether local filesystem path comparisons fold ASCII case on this target.
 #[cfg(target_os = "linux")]
-pub const Const:bool = false;
+pub const Const: bool = false;
 
 /// Whether local filesystem path comparisons fold ASCII case on this target.
 #[cfg(not(target_os = "linux"))]
-pub const Const:bool = true;
+pub const Const: bool = true;
 
-const _:() = assert!(Const == !cfg!(target_os = "linux"));
+const _: () = assert!(Const == !cfg!(target_os = "linux"));

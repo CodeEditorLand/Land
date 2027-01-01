@@ -48,15 +48,14 @@
 //! - No caching: each call reads the current resources and override.
 
 /// Numerator of the usable-memory fraction.
-pub const HEADROOM_NUMERATOR:u64 = 3;
+pub const HEADROOM_NUMERATOR: u64 = 3;
 
 /// Denominator of the usable-memory fraction.
-pub const HEADROOM_DENOMINATOR:u64 = 4;
+pub const HEADROOM_DENOMINATOR: u64 = 4;
 
 /// One bounded build/compile fan-out class.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Workload {
-
 	/// One Cargo, rustc or linker build job.
 	Cargo,
 
@@ -74,7 +73,6 @@ pub enum Workload {
 }
 
 impl Workload {
-
 	/// Canonical lowercase spelling used in diagnostics.
 	pub fn As_Str(self) -> &'static str {
 		match self {
@@ -97,7 +95,7 @@ impl Workload {
 	/// through `Hosted::Stage` and recalibrates these portable bounds; they
 	/// are not machine-specific values.
 	pub const fn Per_Worker_Bytes(self) -> u64 {
-		const MIB:u64 = 1024 * 1024;
+		const MIB: u64 = 1024 * 1024;
 
 		match self {
 			Workload::Cargo => 1536 * MIB,
@@ -116,22 +114,20 @@ impl Workload {
 /// Host resources available to one bounded pool.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct Resources {
-
 	/// Process-visible CPU parallelism (logical processors), at least one.
-	pub Parallelism:usize,
+	pub Parallelism: usize,
 
 	/// Available physical memory in bytes, when the platform exposes it.
-	pub Available_Memory_Bytes:Option<u64>,
+	pub Available_Memory_Bytes: Option<u64>,
 }
 
 impl Resources {
-
 	/// Read the current host resources.
 	pub fn Read() -> Self {
 		Resources {
-			Parallelism:super::Environment::Available_Parallelism(),
+			Parallelism: super::Environment::Available_Parallelism(),
 
-			Available_Memory_Bytes:crate::Platform::Memory::Available_Bytes(),
+			Available_Memory_Bytes: crate::Platform::Memory::Available_Bytes(),
 		}
 	}
 }
@@ -139,13 +135,12 @@ impl Resources {
 /// Resolve a worker count from measured per-worker memory, resources and an
 /// explicit override.
 pub fn Resolve_Measured(
-	Per_Worker_Bytes:u64,
+	Per_Worker_Bytes: u64,
 
-	Resources:Resources,
+	Resources: Resources,
 
-	Override:Option<u64>,
+	Override: Option<u64>,
 ) -> usize {
-
 	let Parallelism =
 		Resources.Parallelism.clamp(1, super::Topology::MAX_WORKER_THREADS);
 
@@ -154,7 +149,6 @@ pub fn Resolve_Measured(
 	let Adaptive = match Resources.Available_Memory_Bytes {
 		Some(Available) => {
 			let Usable = Available.saturating_mul(HEADROOM_NUMERATOR)
-
 				/ HEADROOM_DENOMINATOR;
 
 			let Memory_Bound = (Usable / Per_Worker).max(1);
@@ -181,25 +175,23 @@ pub fn Resolve_Measured(
 
 /// Resolve a worker count for `Workload` from its declared per-worker estimate.
 pub fn Resolve(
-	Workload:Workload,
+	Workload: Workload,
 
-	Resources:Resources,
+	Resources: Resources,
 
-	Override:Option<u64>,
+	Override: Option<u64>,
 ) -> usize {
-
 	Resolve_Measured(Workload.Per_Worker_Bytes(), Resources, Override)
 }
 
 /// Resolve a worker count from raw override text and host resources.
 pub fn Resolve_Raw(
-	Workload:Workload,
+	Workload: Workload,
 
-	Resources:Resources,
+	Resources: Resources,
 
-	Raw:Option<&str>,
+	Raw: Option<&str>,
 ) -> usize {
-
 	let Override = Raw
 		.map(str::trim)
 		.and_then(|Each| Each.parse::<u64>().ok())
@@ -209,8 +201,7 @@ pub fn Resolve_Raw(
 }
 
 /// Resolve a worker count from a parsed override and live host resources.
-pub fn Resolve_Environment(Workload:Workload, Override:Option<u64>) -> usize {
-
+pub fn Resolve_Environment(Workload: Workload, Override: Option<u64>) -> usize {
 	Resolve(Workload, Resources::Read(), Override)
 }
 
@@ -222,8 +213,7 @@ pub fn Resolve_Environment(Workload:Workload, Override:Option<u64>) -> usize {
 /// invalid uses the memory-aware Cargo workload default. Build owners pass
 /// the result to their single Cargo child so the build lease remains
 /// single-builder.
-pub fn Cargo_Jobs_From(Override:Option<&str>) -> usize {
-
+pub fn Cargo_Jobs_From(Override: Option<&str>) -> usize {
 	let Raw = match Override {
 		Some(Value) => Some(Value.to_string()),
 
@@ -250,7 +240,7 @@ mod Test {
 	#[test]
 	fn Use_CPU_Parallelism_When_Memory_Is_Unknown() {
 		let Resources =
-			Resources { Parallelism:8, Available_Memory_Bytes:None };
+			Resources { Parallelism: 8, Available_Memory_Bytes: None };
 
 		assert_eq!(Resolve(Workload::Compiler, Resources, None), 8);
 	}
@@ -259,9 +249,9 @@ mod Test {
 	fn Bound_Adaptive_Default_By_Available_Memory_Headroom() {
 		// 2 GiB available -> 1.5 GiB usable; Compiler is 256 MiB per worker.
 		let Resources = Resources {
-			Parallelism:16,
+			Parallelism: 16,
 
-			Available_Memory_Bytes:Some(2 * 1024 * 1024 * 1024),
+			Available_Memory_Bytes: Some(2 * 1024 * 1024 * 1024),
 		};
 
 		assert_eq!(Resolve(Workload::Compiler, Resources, None), 6);
@@ -270,7 +260,7 @@ mod Test {
 	#[test]
 	fn Keep_Adaptive_Default_At_Least_One_Worker() {
 		let Resources =
-			Resources { Parallelism:16, Available_Memory_Bytes:Some(1024) };
+			Resources { Parallelism: 16, Available_Memory_Bytes: Some(1024) };
 
 		assert_eq!(Resolve(Workload::Cargo, Resources, None), 1);
 
@@ -278,13 +268,11 @@ mod Test {
 	}
 
 	#[test]
-	fn Clamp_Explicit_Override_To_Parallelism_Above_Memory_Default()
-
-	 {
+	fn Clamp_Explicit_Override_To_Parallelism_Above_Memory_Default() {
 		let Resources = Resources {
-			Parallelism:8,
+			Parallelism: 8,
 
-			Available_Memory_Bytes:Some(512 * 1024 * 1024),
+			Available_Memory_Bytes: Some(512 * 1024 * 1024),
 		};
 
 		assert_eq!(Resolve(Workload::Cargo, Resources, None), 1);
@@ -299,13 +287,12 @@ mod Test {
 	#[test]
 	fn Parse_Raw_Override_And_Ignore_Invalid_Text() {
 		let Resources =
-			Resources { Parallelism:6, Available_Memory_Bytes:None };
+			Resources { Parallelism: 6, Available_Memory_Bytes: None };
 
 		assert_eq!(Resolve_Raw(Workload::Compiler, Resources, Some(" 4 ")), 4);
 
 		assert_eq!(
 			Resolve_Raw(Workload::Compiler, Resources, Some("999999")),
-
 			6
 		);
 
@@ -319,16 +306,15 @@ mod Test {
 	#[test]
 	fn Clamp_Zero_And_Huge_Parallelism_To_Shared_Ceiling() {
 		let None_Memory =
-			Resources { Parallelism:0, Available_Memory_Bytes:None };
+			Resources { Parallelism: 0, Available_Memory_Bytes: None };
 
 		assert_eq!(Resolve(Workload::Compiler, None_Memory, None), 1);
 
 		let Huge =
-			Resources { Parallelism:usize::MAX, Available_Memory_Bytes:None };
+			Resources { Parallelism: usize::MAX, Available_Memory_Bytes: None };
 
 		assert_eq!(
 			Resolve(Workload::Compiler, Huge, None),
-
 			super::super::Topology::MAX_WORKER_THREADS
 		);
 	}

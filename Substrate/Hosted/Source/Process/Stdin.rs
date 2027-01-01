@@ -23,7 +23,6 @@
 /// Standard input mode for a child command.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Stdin {
-
 	/// A null device (immediate end-of-file).
 	Null,
 

@@ -10,8 +10,7 @@
 //! - Reads the status line alone; headers and body are not inspected.
 
 /// Whether an HTTP status line reports a successful (2xx) response.
-pub(super) fn Fn(Line:&str) -> bool {
-
+pub(super) fn Fn(Line: &str) -> bool {
 	let mut Parts = Line.split_whitespace();
 
 	if !Parts.next().unwrap_or("").starts_with("HTTP/") {

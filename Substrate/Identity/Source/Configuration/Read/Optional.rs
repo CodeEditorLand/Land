@@ -12,10 +12,9 @@
 /// One optional variable, or none when the inventory omits or does not state
 /// it.
 pub(super) fn Fn(
-	Stated:&[(String, Option<String>)],
+	Stated: &[(String, Option<String>)],
 
-	Name:&str,
+	Name: &str,
 ) -> Option<String> {
-
 	Stated.iter().find(|Each| Each.0 == Name).and_then(|Each| Each.1.clone())
 }

@@ -3,20 +3,18 @@
 /// Typed body of one folded connective graph Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Body {
-
 	/// Every node, sorted by canonical key.
-	pub Nodes:Vec<Node::Struct>,
+	pub Nodes: Vec<Node::Struct>,
 
 	/// Every connection, sorted by canonical key.
-	pub Connections:Vec<Connection::Struct>,
+	pub Connections: Vec<Connection::Struct>,
 
 	/// The digest of the canonical graph text.
-	pub Digest:Digest,
+	pub Digest: Digest,
 }
 
 /// Validates one folded connective graph row body.
-pub fn Validate_Connective(Body:&Body) -> Result<(), String> {
-
+pub fn Validate_Connective(Body: &Body) -> Result<(), String> {
 	for Each in &Body.Nodes {
 		Node::Check::Fn(Each)?;
 	}
@@ -28,11 +26,9 @@ pub fn Validate_Connective(Body:&Body) -> Result<(), String> {
 			.Nodes
 			.iter()
 			.any(|Known| Node::Key::Fn(Known) == Node::Key::Fn(&Each.Body.From))
-
 		{
 			return Err(format!(
 				"connection from `{}` starts at a missing node",
-
 				Node::Key::Fn(&Each.Body.From)
 			));
 		}
@@ -41,11 +37,9 @@ pub fn Validate_Connective(Body:&Body) -> Result<(), String> {
 			.Nodes
 			.iter()
 			.any(|Known| Node::Key::Fn(Known) == Node::Key::Fn(&Each.Body.To))
-
 		{
 			return Err(format!(
 				"connection to `{}` ends at a missing node",
-
 				Node::Key::Fn(&Each.Body.To)
 			));
 		}
@@ -54,7 +48,12 @@ pub fn Validate_Connective(Body:&Body) -> Result<(), String> {
 	Ok(())
 }
 
-::Carrier::Define_Container_Kind!(ConnectiveKind, "GraphConnective", Body, Validate_Connective);
+::Carrier::Define_Container_Kind!(
+	ConnectiveKind,
+	"GraphConnective",
+	Body,
+	Validate_Connective
+);
 
 /// Canonical folded connective graph Container row alias.
 pub type Struct = ::Carrier::Container<ConnectiveKind>;

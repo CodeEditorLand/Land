@@ -69,7 +69,8 @@
 //! - `MUST` treat every external-data failure as a miss on read; a failed write
 //!   or GC is reported to the caller, which counts it and keeps the computed
 //!   value.
-//! - `Shard` owns the upstream source-group sharded cache: `Enum`/`Of::Relative`/
+//! - `Shard` owns the upstream source-group sharded cache:
+//!   `Enum`/`Of::Relative`/
 //!   `All::Fn`/`Directory::Fn`/`Path::Fn`/`Configuration::Fn`, the sharded
 //!   `Session` (one existing single-writer session per shard, routed by
 //!   `Relative`), legacy `Migrate::Fn`, stateless per-shard `Prune`/`Clear`/

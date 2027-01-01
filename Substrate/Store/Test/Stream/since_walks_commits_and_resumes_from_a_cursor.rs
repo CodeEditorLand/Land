@@ -7,19 +7,17 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("since");
 
 	assert_eq!(Stream::Cursor::Fn(&At).expect("cursor"), 0);
 
 	LibraryStore::Interface::Host::Declaration::Entry::Write(
 		&At,
-
 		&[LibraryStore::Interface::Host::Declaration::Entry::Type {
-			From:"a".to_string(),
-			Host:"Tauri".to_string(),
-			Mode:"Disk".to_string(),
-			To:"b".to_string(),
+			From: "a".to_string(),
+			Host: "Tauri".to_string(),
+			Mode: "Disk".to_string(),
+			To: "b".to_string(),
 		}],
 	)
 	.expect("write host entry");

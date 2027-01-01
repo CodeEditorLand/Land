@@ -128,7 +128,7 @@ phase.
       controller id.
     - The adapter's `runTests`, `startContinuousRun`, `refreshTests`,
       `syncTests`, `configureRunProfile`, `expandTest` and `getRelatedCode` call
-      the [Cocoon][Cocoon] 🦋 reverse routes `test.runTests`,
+      the [`Cocoon`][Cocoon] 🦋 reverse routes `test.runTests`,
       `test.startContinuousRun`, `test.refreshTests`, `test.syncTests`,
       `test.configureRunProfile`, `test.expandTest` and `test.getRelatedCode`.
     - Profiles arrive on `sky://tests/profile` and are registered through

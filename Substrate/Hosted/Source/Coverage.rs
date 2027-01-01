@@ -6,8 +6,9 @@
 //!   (whether a surface name is canonical), `Observed` (lenient `observed`
 //!   extraction), `ReadObserved` and `ObservedIn` (the two file-reading
 //!   entries).
-//! - `MUST` refuse unreadable or malformed coverage files with an `Error::CoverageErrorEnum`
-//!   carrying the exact underlying message (mechanism: `Result`).
+//! - `MUST` refuse unreadable or malformed coverage files with an
+//!   `Error::CoverageErrorEnum` carrying the exact underlying message
+//!   (mechanism: `Result`).
 //! - `MUST` skip empty and non-canonical names and deduplicate/sort observed
 //!   names (mechanism: `Observed::Fn`).
 //!

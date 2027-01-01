@@ -6,18 +6,16 @@
 
 #[test]
 fn Fn() {
-
 	let At = Scratch("plain");
 
 	Write(&At, false).expect("write plain");
 
 	assert_eq!(
-		Family::Read_Rows::Fn::<String>(&At, Probe, |Each:&String| {
+		Family::Read_Rows::Fn::<String>(&At, Probe, |Each: &String| {
 			Each.clone()
 		})
 		.expect("read probe")
 		.len(),
-
 		2
 	);
 
@@ -27,7 +25,6 @@ fn Fn() {
 use std::path::PathBuf;
 
 use redb::TableDefinition;
-
 use LibraryStore::Foundation::Family;
 
 use crate::Support::{

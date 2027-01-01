@@ -10,57 +10,55 @@
 //!   non-empty removal, so the file shrinks with the rows.
 //! - Compacting an absent cache database is `Ok(false)` and creates nothing.
 
-const Payload_Bytes:usize = 64 * 1024;
+const Payload_Bytes: usize = 64 * 1024;
 
-const Records:usize = 64;
+const Records: usize = 64;
 
-fn Configuration(Directory:PathBuf) -> Configuration::FactScanConfigurationRow {
-
+fn Configuration(
+	Directory: PathBuf,
+) -> Configuration::FactScanConfigurationRow {
 	Configuration::FactScanConfigurationRow {
-		Enabled:true,
+		Enabled: true,
 
 		Directory,
 
-		Max_Bytes:0,
+		Max_Bytes: 0,
 
-		Batch_Records:1_000,
+		Batch_Records: 1_000,
 
-		Batch_Bytes:0,
+		Batch_Bytes: 0,
 
-		Version:String::from("store-factscan-test/1"),
+		Version: String::from("store-factscan-test/1"),
 
-		Threads:0,
+		Threads: 0,
 	}
 }
 
-fn Envelope(Key:&str) -> LibraryStore::Cache::FactScan::Record::Envelope {
-
+fn Envelope(Key: &str) -> LibraryStore::Cache::FactScan::Record::Envelope {
 	LibraryStore::Cache::FactScan::Record::Envelope {
-		Schema:Hosted::FactScan::Schema.to_string(),
+		Schema: Hosted::FactScan::Schema.to_string(),
 
-		Key:Key.to_string(),
+		Key: Key.to_string(),
 
-		Version:String::from("store-factscan-test/1"),
+		Version: String::from("store-factscan-test/1"),
 
-		Relative:String::from("vs/a.ts"),
+		Relative: String::from("vs/a.ts"),
 
-		Content_SHA256:String::from("content-sha"),
+		Content_SHA256: String::from("content-sha"),
 
-		Kinds_SHA256:String::from("kinds-sha"),
+		Kinds_SHA256: String::from("kinds-sha"),
 
-		Enums_SHA256:String::from("enums-sha"),
+		Enums_SHA256: String::from("enums-sha"),
 
-		Payload:vec![b'x'; Payload_Bytes],
+		Payload: vec![b'x'; Payload_Bytes],
 	}
 }
 
-fn Bytes(Path:&Path) -> u64 {
-
+fn Bytes(Path: &Path) -> u64 {
 	std::fs::metadata(Path).map(|Each| Each.len()).unwrap_or(0)
 }
 
-fn Seed(Session:&LibraryStore::Cache::FactScan::Session::FactScanSession) {
-
+fn Seed(Session: &LibraryStore::Cache::FactScan::Session::FactScanSession) {
 	for Index in 0..Records {
 		let Record = Envelope(&format!("record-{Index:02}"));
 
@@ -72,7 +70,6 @@ fn Seed(Session:&LibraryStore::Cache::FactScan::Session::FactScanSession) {
 
 #[test]
 fn Fn() {
-
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "compact");
 
 	let Cache = Root.join("cache");
@@ -102,7 +99,6 @@ fn Fn() {
 
 	assert_eq!(
 		Session.Prune(2 * Payload_Bytes as u64, &Clock),
-
 		Ok(Records - 2)
 	);
 
@@ -112,7 +108,6 @@ fn Fn() {
 
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Keys::Fn(&Config).expect("keys"),
-
 		vec![String::from("record-62"), String::from("record-63")]
 	);
 
@@ -123,7 +118,6 @@ fn Fn() {
 
 	assert!(
 		After < Before / 4,
-
 		"compacted database is {After} bytes, seeded {Before}"
 	);
 
@@ -149,13 +143,11 @@ fn Fn() {
 
 	assert!(
 		Before_Clear >= 2 * 1024 * 1024,
-
 		"seeded database is {Before_Clear} bytes"
 	);
 
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Clear::Fn(&Config, &Clock),
-
 		Ok(34)
 	);
 
@@ -165,7 +157,6 @@ fn Fn() {
 
 	assert!(
 		After_Clear < Before_Clear / 4,
-
 		"cleared database is {After_Clear} bytes, seeded {Before_Clear}"
 	);
 
@@ -183,7 +174,6 @@ fn Fn() {
 
 	assert!(
 		Before_Prune >= 4 * 1024 * 1024,
-
 		"seeded database is {Before_Prune} bytes"
 	);
 
@@ -193,7 +183,6 @@ fn Fn() {
 
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Prune::Fn(&Budget, &Clock),
-
 		Ok(Records - 2)
 	);
 
@@ -203,7 +192,6 @@ fn Fn() {
 
 	assert!(
 		After_Prune < Before_Prune / 4,
-
 		"pruned database is {After_Prune} bytes, seeded {Before_Prune}"
 	);
 

@@ -7,7 +7,6 @@
 
 #[test]
 fn Fn() {
-
 	let Root = TestSupport::Scratch::Dir::Fn("FactoryLocalProbe", "");
 
 	let Source = Root.join("Source/Template.rs");
@@ -16,7 +15,6 @@ fn Fn() {
 
 	std::fs::write(
 		&Source,
-
 		r#"use Lexeme::L;
 L! {
 	local V

@@ -10,17 +10,14 @@
 
 #[test]
 fn Fn() {
-
 	let mut Machine = Machine::Read("export const Existing = 1;\n")
 		.expect("reads the source");
 
 	Machine
 		.Compose(
 			"Added",
-
 			Value::Object(vec![(
 				String::from("Key"),
-
 				Value::String(String::from("Value")),
 			)]),
 		)
@@ -29,7 +26,6 @@ fn Fn() {
 	Machine
 		.Compose(
 			"Conditional",
-
 			Value::Raw(String::from(
 				"typeof globalThis === \"object\" ? 1 : 2",
 			)),
@@ -44,7 +40,6 @@ fn Fn() {
 
 	assert!(
 		Output.contains("export const Added = { \"Key\": \"Value\" };"),
-
 		"the appended declaration is built and printed by OXC: {Output}"
 	);
 
@@ -52,13 +47,11 @@ fn Fn() {
 		Output.contains(
 			"export const Conditional = typeof globalThis === \"object\" ? 1 : 2;"
 		),
-
 		"the raw conditional renders in initializer position: {Output}"
 	);
 
 	assert!(
 		!Output.contains("= 0;"),
-
 		"no stub initializer survives into the rendered source: {Output}"
 	);
 }

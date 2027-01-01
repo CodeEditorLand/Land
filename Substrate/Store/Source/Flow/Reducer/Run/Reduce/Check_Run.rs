@@ -11,11 +11,10 @@
 //! - The digest is sorted so a hash-ordered finding set settles the cascade.
 
 /// Run the checks and record the diagnostic digest.
-pub fn Fn(Store:&Path) -> Result<String, String> {
-
+pub fn Fn(Store: &Path) -> Result<String, String> {
 	let Diagnostics = crate::Build::Check::Run::Fn(Store)?;
 
-	let mut Diagnostic_Parts:Vec<String> = S!(Mapped(Diagnostics, |Each| {
+	let mut Diagnostic_Parts: Vec<String> = S!(Mapped(Diagnostics, |Each| {
 		format!("{}@{}", Each.Check, Each.Subject)
 	}));
 
@@ -37,22 +36,16 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	Out.Text(&format!(
 		"reduce Check::Run -> {} diagnostic(s), reduction {:?}",
-
 		Diagnostics.len(),
-
 		Seq
 	));
 
 	for Each in &Diagnostics {
 		Out.Text(&format!(
 			"\n{}[{}]: {} at {}",
-
 			Each.Severity.to_lowercase(),
-
 			Each.Check,
-
 			Each.Message,
-
 			Each.Subject
 		));
 	}

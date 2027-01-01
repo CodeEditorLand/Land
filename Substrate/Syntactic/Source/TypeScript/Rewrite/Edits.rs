@@ -2,18 +2,16 @@
 
 /// Edits collected while walking one parsed source.
 pub struct RewriteEdits<'a> {
-
 	/// The source revision the spans belong to.
-	pub Source:&'a str,
+	pub Source: &'a str,
 
 	/// The edits in collection order; `Apply` sorts them by span.
-	pub Items:Vec<Edit>,
+	pub Items: Vec<Edit>,
 }
 
 impl<'a> RewriteEdits<'a> {
-
 	/// Start an empty edit set for one source revision.
-	pub fn New(Source:&'a str) -> Self { Self { Source, Items:Vec::new() } }
+	pub fn New(Source: &'a str) -> Self { Self { Source, Items: Vec::new() } }
 
 	/// Replace one parsed span with already-emitted replacement text.
 	///
@@ -23,17 +21,14 @@ impl<'a> RewriteEdits<'a> {
 	pub fn Replace(
 		&mut self,
 
-		Span:Span,
+		Span: Span,
 
-		Replacement:impl Into<String>,
+		Replacement: impl Into<String>,
 	) -> Result<(), Fault> {
 		let Item = Edit::New(
 			self.Source,
-
 			Span.start as usize,
-
 			Span.end as usize,
-
 			Replacement,
 		)
 		.map_err(Fault::Refusal)?;
@@ -48,7 +43,7 @@ impl<'a> RewriteEdits<'a> {
 	/// # Errors
 	///
 	/// Returns `Fault::Refusal` when the span is invalid for this source.
-	pub fn Remove(&mut self, Span:Span) -> Result<(), Fault> {
+	pub fn Remove(&mut self, Span: Span) -> Result<(), Fault> {
 		self.Replace(Span, String::new())
 	}
 
@@ -61,9 +56,9 @@ impl<'a> RewriteEdits<'a> {
 	pub fn Insert(
 		&mut self,
 
-		At:usize,
+		At: usize,
 
-		Text:impl Into<String>,
+		Text: impl Into<String>,
 	) -> Result<(), Fault> {
 		let Item =
 			Edit::New(self.Source, At, At, Text).map_err(Fault::Refusal)?;

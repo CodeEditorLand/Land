@@ -20,11 +20,10 @@
 
 /// Remove every record of the cache database.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
+	Configuration: &Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
-	Clock:&dyn Hosted::Time::Clock,
+	Clock: &dyn Hosted::Time::Clock,
 ) -> Result<usize, String> {
-
 	let _Now = Clock.Wall_Millis();
 
 	if !super::Path::Fn(Configuration).is_file() {

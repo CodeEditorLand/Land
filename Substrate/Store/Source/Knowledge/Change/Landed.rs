@@ -6,23 +6,22 @@
 /// an edit (or its build step does), so the change journal needs no separate
 /// digest tool.
 pub fn Fn(
-	Store:&Path,
+	Store: &Path,
 
-	Root:&Path,
+	Root: &Path,
 
-	Path:&str,
+	Path: &str,
 
-	Before:&str,
+	Before: &str,
 
-	Predicate:&str,
+	Predicate: &str,
 
-	Gate:&str,
+	Gate: &str,
 
-	Verdict:&str,
+	Verdict: &str,
 
-	At:&str,
+	At: &str,
 ) -> Result<usize, String> {
-
 	let At_Path = Root.join(Path);
 
 	let (After, _) = Hosted::Digest::Stream::Read_Text(&At_Path)
@@ -30,21 +29,20 @@ pub fn Fn(
 
 	Write(
 		Store,
-
 		&[Type {
 			After,
 
-			At:At.to_string(),
+			At: At.to_string(),
 
-			Before:Before.to_string(),
+			Before: Before.to_string(),
 
-			Gate:Gate.to_string(),
+			Gate: Gate.to_string(),
 
-			Path:Path.to_string(),
+			Path: Path.to_string(),
 
-			Predicate:Predicate.to_string(),
+			Predicate: Predicate.to_string(),
 
-			Verdict:Verdict.to_string(),
+			Verdict: Verdict.to_string(),
 		}],
 	)
 }

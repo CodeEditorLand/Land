@@ -10,4 +10,4 @@
 //! - Does not strip `-->` from the text; a caller must not pass one.
 
 /// Renders an HTML comment block.
-pub fn Fn(Text:&str) -> String { format!("<!-- {} -->", Text.trim()) }
+pub fn Fn(Text: &str) -> String { format!("<!-- {} -->", Text.trim()) }

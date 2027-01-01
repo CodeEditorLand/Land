@@ -15,16 +15,14 @@
 /// A borrowed dense view.
 #[derive(Clone, Debug)]
 pub struct DenseView<'a, T> {
+	Data: &'a [T],
 
-	Data:&'a [T],
-
-	Layout:Layout,
+	Layout: Layout,
 }
 
 impl<'a, T> DenseView<'a, T> {
-
 	/// Binds data to a layout when the whole span is in bounds.
-	pub fn New(Data:&'a [T], Layout:Layout) -> Result<Self, ProjectError> {
+	pub fn New(Data: &'a [T], Layout: Layout) -> Result<Self, ProjectError> {
 		let End = Layout
 			.Offset()
 			.checked_add(Layout.Length())
@@ -47,17 +45,17 @@ impl<'a, T> DenseView<'a, T> {
 	pub fn Is_Empty(&self) -> bool { self.Layout.Length() == 0 }
 
 	/// Reads one element by checked coordinates.
-	pub fn Get(&self, Coordinates:&[usize]) -> Result<&'a T, ProjectError> {
+	pub fn Get(&self, Coordinates: &[usize]) -> Result<&'a T, ProjectError> {
 		let Index = self.Layout.Index(Coordinates)?;
 
-		let Data:&'a [T] = self.Data;
+		let Data: &'a [T] = self.Data;
 
 		Data.get(Index).ok_or(ProjectError::OutOfBounds)
 	}
 
 	/// Permutes axes without copying data.
-	pub fn Permute_Axes(&self, Order:&[usize]) -> Result<Self, ProjectError> {
-		Ok(Self { Data:self.Data, Layout:self.Layout.Permute_Axes(Order)? })
+	pub fn Permute_Axes(&self, Order: &[usize]) -> Result<Self, ProjectError> {
+		Ok(Self { Data: self.Data, Layout: self.Layout.Permute_Axes(Order)? })
 	}
 }
 

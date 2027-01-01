@@ -21,14 +21,12 @@
 /// A compiled wildcard pattern.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Pattern {
-
-	Tokens:Vec<Token>,
+	Tokens: Vec<Token>,
 }
 
 /// One compiled pattern token.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Token {
-
 	/// A literal Unicode scalar value.
 	Literal(char),
 
@@ -40,9 +38,8 @@ enum Token {
 }
 
 /// Compiles `Pattern` into a reusable matcher.
-pub fn Fn(Pattern:&str, Escaped:bool) -> Pattern {
-
-	let mut Tokens:Vec<Token> = Vec::new();
+pub fn Fn(Pattern: &str, Escaped: bool) -> Pattern {
+	let mut Tokens: Vec<Token> = Vec::new();
 
 	let mut Characters = Pattern.chars();
 
@@ -74,15 +71,14 @@ pub fn Fn(Pattern:&str, Escaped:bool) -> Pattern {
 }
 
 impl Pattern {
-
 	/// Whether `Text` matches this compiled pattern in full.
-	pub fn Matches(&self, Text:&str) -> bool {
+	pub fn Matches(&self, Text: &str) -> bool {
 		let Width = self.Tokens.len();
 
 		// `Current[Index]` is whether the first `Index` tokens match the text
 		// prefix consumed so far. A `Star` may consume zero characters, so it
 		// inherits the previous token's reachability before any text is read.
-		let mut Current:Vec<bool> = vec![false; Width + 1];
+		let mut Current: Vec<bool> = vec![false; Width + 1];
 
 		Current[0] = true;
 
@@ -92,7 +88,7 @@ impl Pattern {
 			}
 		}
 
-		let mut Next:Vec<bool> = vec![false; Width + 1];
+		let mut Next: Vec<bool> = vec![false; Width + 1];
 
 		for Character in Text.chars() {
 			Next[0] = false;

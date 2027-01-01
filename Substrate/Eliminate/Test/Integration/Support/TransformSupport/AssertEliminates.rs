@@ -1,7 +1,6 @@
 //! # Eliminate::Test::Integration::Support::AssertEliminates: Assert the transformation output matches `Expected`.
 
-pub fn Fn(Input:&str, Expected:&str) {
-
+pub fn Fn(Input: &str, Expected: &str) {
 	assert_eq!(transform(Input), norm(Expected));
 }
 

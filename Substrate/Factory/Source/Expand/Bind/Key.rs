@@ -10,9 +10,8 @@
 //! - Private to `Expand::Bind`; accepts one parenthesised string literal.
 
 /// Extract the key from a whole-call `Bind("key")`, if that is the call.
-pub(super) fn Fn(Pieces:&[Piece]) -> Result<Option<String>, String> {
-
-	let Significant:Vec<&Piece> = Pieces
+pub(super) fn Fn(Pieces: &[Piece]) -> Result<Option<String>, String> {
+	let Significant: Vec<&Piece> = Pieces
 		.iter()
 		.filter(|Each| {
 			match Each {
@@ -35,7 +34,6 @@ pub(super) fn Fn(Pieces:&[Piece]) -> Result<Option<String>, String> {
 
 	let Group = match Significant.get(1) {
 		Some(Piece::Group(Group))
-
 			if matches!(Group.Delimiter, Delimiter::Parenthesis) =>
 		{
 			Group
@@ -48,7 +46,7 @@ pub(super) fn Fn(Pieces:&[Piece]) -> Result<Option<String>, String> {
 		},
 	};
 
-	let Inner:Vec<&Piece> = Group
+	let Inner: Vec<&Piece> = Group
 		.Pieces
 		.iter()
 		.filter(|Each| {

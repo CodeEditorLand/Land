@@ -14,14 +14,12 @@
 /// Checked Euclidean affine packing of two coordinates.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct AffinePacking {
-
-	Width:usize,
+	Width: usize,
 }
 
 impl AffinePacking {
-
 	/// Builds a packing with `Width > 0`.
-	pub fn New(Width:usize) -> Result<Self, ProjectError> {
+	pub fn New(Width: usize) -> Result<Self, ProjectError> {
 		if Width == 0 {
 			return Err(ProjectError::InvalidKey);
 		}
@@ -34,12 +32,11 @@ impl AffinePacking {
 }
 
 impl RemapDescriptor for AffinePacking {
-
 	type SourceKey = (usize, usize);
 
 	type DestinationKey = usize;
 
-	fn Project(&self, Source:&(usize, usize)) -> Result<usize, ProjectError> {
+	fn Project(&self, Source: &(usize, usize)) -> Result<usize, ProjectError> {
 		if Source.1 >= self.Width {
 			return Err(ProjectError::OutOfBounds);
 		}
@@ -55,7 +52,6 @@ impl RemapDescriptor for AffinePacking {
 }
 
 impl StructuralInjectivity for AffinePacking {
-
 	fn Structural_Proof(&self) -> Result<StructuralProof, Refusal> {
 		Ok(StructuralProof::AffinePacking)
 	}

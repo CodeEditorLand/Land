@@ -16,7 +16,6 @@
 
 #[test]
 fn Fn() {
-
 	// The streaming family digest keeps the historical canonical material:
 	// sorted by key, key, NUL, encoded bytes and newline per row.
 	let Encoded =
@@ -24,7 +23,6 @@ fn Fn() {
 
 	assert_eq!(
 		Hosted::Digest::Rows::Fn(&Encoded),
-
 		Hosted::Digest::Bytes::Fn(b"a\0\x01\nb\0\x02\n")
 	);
 
@@ -32,9 +30,7 @@ fn Fn() {
 		LibraryStore::Foundation::Family::Row_Diff::Plan::New(&Encoded)
 			.Digest()
 			.to_string(),
-
 		Hosted::Digest::Rows::Fn(&Encoded),
-
 		"the row-diff plan digest is the canonical Hosted row digest"
 	);
 
@@ -46,9 +42,7 @@ fn Fn() {
 
 	assert_eq!(
 		Builder.Finish(),
-
 		Hosted::Digest::Rows::Fn(&Encoded),
-
 		"the streaming builder equals the sorted digest"
 	);
 
@@ -56,15 +50,15 @@ fn Fn() {
 
 	let Full = Scratch("incremental-full");
 
-	let Row = |From:&str, To:&str| {
+	let Row = |From: &str, To: &str| {
 		LibraryStore::Interface::Host::Declaration::Entry::Type {
-			From:From.to_string(),
+			From: From.to_string(),
 
-			Host:String::from("Tauri"),
+			Host: String::from("Tauri"),
 
-			Mode:String::from("Disk"),
+			Mode: String::from("Disk"),
 
-			To:To.to_string(),
+			To: To.to_string(),
 		}
 	};
 
@@ -85,25 +79,24 @@ fn Fn() {
 			.expect("write host entries")
 	};
 
-	let Read = |At:&std::path::Path| {
+	let Read = |At: &std::path::Path| {
 		LibraryStore::Interface::Host::Declaration::Entry::Read(At)
 			.expect("read host entries")
 	};
 
-	let Digest = |At:&std::path::Path| {
+	let Digest = |At: &std::path::Path| {
 		LibraryStore::Foundation::Family::Table_Digest::Fn(At, "Host_Entry")
 			.expect("digest host entries")
 	};
 
-	let Stored = |At:&std::path::Path| {
+	let Stored = |At: &std::path::Path| {
 		LibraryStore::Foundation::Family::Stored_Digest::Fn(At, "host_entries")
 			.expect("stored digest")
 	};
 
-	let Metadata = |At:&std::path::Path| {
+	let Metadata = |At: &std::path::Path| {
 		LibraryStore::Foundation::Family::Read_Metadata::Fn(
 			At,
-
 			&Tabular::Storage::Table::Metadata_For::Fn("host_entries"),
 		)
 		.expect("read projection metadata")
@@ -119,9 +112,7 @@ fn Fn() {
 
 	assert_eq!(
 		Write(&Partial, &[A.clone(), Mutated_B.clone(), C.clone()]),
-
 		1,
-
 		"only the changed row is inserted"
 	);
 
@@ -153,7 +144,6 @@ fn Fn() {
 			.expect("partial snapshot")
 			.Digest("Host_Entry")
 			.expect("partial snapshot digest"),
-
 		LibraryStore::Foundation::Family::Snapshot::Fn(&Full)
 			.expect("full snapshot")
 			.Digest("Host_Entry")
@@ -179,7 +169,6 @@ fn Fn() {
 
 	assert_eq!(
 		Host.Removed,
-
 		vec!["Tauri/a".to_string(), "Tauri/c".to_string()]
 	);
 
@@ -213,33 +202,32 @@ fn Fn() {
 
 	let Full_Derived = Scratch("derived-incremental-full");
 
-	let Make = |Key:&str, Provenance:&str| {
+	let Make = |Key: &str, Provenance: &str| {
 		LibraryStore::Derived::Row::DerivedRowType {
-			Kind:LibraryStore::Derived::Kind::DerivedKindEnum::DecisionPolicy,
+			Kind: LibraryStore::Derived::Kind::DerivedKindEnum::DecisionPolicy,
 
-			Key:Key.to_string(),
+			Key: Key.to_string(),
 
-			Values:vec![
+			Values: vec![
 				LibraryStore::Derived::Column::DerivedColumn {
-					Name:String::from("Kind"),
+					Name: String::from("Kind"),
 
-					Value:LibraryStore::Derived::Value::DerivedValueEnum::Text(
+					Value: LibraryStore::Derived::Value::DerivedValueEnum::Text(
 						String::from("Test"),
 					),
 				},
-
 				LibraryStore::Derived::Column::DerivedColumn {
-					Name:String::from("Key"),
+					Name: String::from("Key"),
 
-					Value:LibraryStore::Derived::Value::DerivedValueEnum::Text(
+					Value: LibraryStore::Derived::Value::DerivedValueEnum::Text(
 						Key.to_string(),
 					),
 				},
 			],
 
-			Provenance:Provenance.to_string(),
+			Provenance: Provenance.to_string(),
 
-			Source_Digest:String::new(),
+			Source_Digest: String::new(),
 		}
 	};
 
@@ -254,60 +242,50 @@ fn Fn() {
 	assert_eq!(
 		LibraryStore::Derived::Publish::Fn(
 			&Partial_Derived,
-
 			&[One.clone(), Two.clone()]
 		)
 		.expect("publish derived"),
-
 		2
 	);
 
 	assert_eq!(
 		LibraryStore::Derived::Publish::Fn(
 			&Partial_Derived,
-
 			&[One.clone(), Two.clone()]
 		)
 		.expect("republish derived"),
-
 		2
 	);
 
 	assert_eq!(
 		LibraryStore::Derived::Publish::Fn(
 			&Partial_Derived,
-
 			&[One.clone(), Changed_Two.clone(), Three.clone()]
 		)
 		.expect("publish changed derived"),
-
 		3
 	);
 
 	assert_eq!(
 		LibraryStore::Derived::Publish::Fn(&Partial_Derived, &[Three.clone()])
 			.expect("publish reduced derived"),
-
 		1
 	);
 
 	assert_eq!(
 		LibraryStore::Derived::Publish::Fn(&Full_Derived, &[Three.clone()])
 			.expect("publish full derived"),
-
 		1
 	);
 
 	let Partial_Rows = LibraryStore::Derived::Read::Fn(
 		&Partial_Derived,
-
 		LibraryStore::Derived::Kind::DerivedKindEnum::DecisionPolicy,
 	)
 	.expect("read partial derived");
 
 	let Full_Rows = LibraryStore::Derived::Read::Fn(
 		&Full_Derived,
-
 		LibraryStore::Derived::Kind::DerivedKindEnum::DecisionPolicy,
 	)
 	.expect("read full derived");
@@ -318,14 +296,12 @@ fn Fn() {
 
 	let Partial_Metadata = LibraryStore::Foundation::Family::Read_Metadata::Fn(
 		&Partial_Derived,
-
 		"Metadata/derived/DecisionPolicy",
 	)
 	.expect("read partial derived metadata");
 
 	let Full_Metadata = LibraryStore::Foundation::Family::Read_Metadata::Fn(
 		&Full_Derived,
-
 		"Metadata/derived/DecisionPolicy",
 	)
 	.expect("read full derived metadata");
@@ -334,7 +310,7 @@ fn Fn() {
 
 	// Derived metadata seals the same canonical digest owner the family tables
 	// use, and the algorithm tag stays the derived contract tag.
-	let Metadata_Value:serde_json::Value =
+	let Metadata_Value: serde_json::Value =
 		LibraryStore::Foundation::Metadata::Decode(
 			Partial_Metadata.as_deref().expect("derived metadata bytes"),
 		)
@@ -345,27 +321,22 @@ fn Fn() {
 
 	assert_eq!(
 		Metadata_Value["Digest"].as_str().map(str::to_string),
-
 		Some(Hosted::Digest::Rows::Fn(&[(Three.Key.clone(), Three_Bytes,)]))
 	);
 
 	assert_eq!(
 		Metadata_Value["DigestAlgorithm"].as_str(),
-
 		Some(LibraryStore::Derived::Digest::Algorithm)
 	);
 
 	assert_eq!(
 		LibraryStore::Foundation::Family::Read_Metadata::Fn(
 			&Partial_Derived,
-
 			"Metadata/derived/DecisionPolicy/digest",
 		)
 		.expect("read partial derived digest"),
-
 		LibraryStore::Foundation::Family::Read_Metadata::Fn(
 			&Full_Derived,
-
 			"Metadata/derived/DecisionPolicy/digest",
 		)
 		.expect("read full derived digest")
@@ -375,36 +346,30 @@ fn Fn() {
 	assert_eq!(
 		LibraryStore::Derived::Publish::Fn(&Partial_Derived, &[Three.clone()])
 			.expect("republish final derived"),
-
 		1
 	);
 
 	assert_eq!(
 		LibraryStore::Derived::Publish::Fn(&Full_Derived, &[Three])
 			.expect("republish final full derived"),
-
 		1
 	);
 
 	assert_eq!(
 		LibraryStore::Foundation::Family::Read_Metadata::Fn(
 			&Partial_Derived,
-
 			"Metadata/derived/DecisionPolicy",
 		)
 		.expect("reread partial derived metadata"),
-
 		Partial_Metadata
 	);
 
 	assert_eq!(
 		LibraryStore::Foundation::Family::Read_Metadata::Fn(
 			&Full_Derived,
-
 			"Metadata/derived/DecisionPolicy",
 		)
 		.expect("reread full derived metadata"),
-
 		Full_Metadata
 	);
 

@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let mut Set = Cfg::From_Names(&["alpha", "beta"]);
 
 	Set.Remove("alpha");

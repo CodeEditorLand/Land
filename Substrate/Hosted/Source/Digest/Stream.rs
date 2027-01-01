@@ -13,15 +13,15 @@
 //!   bytes; it never loads the whole file into memory.
 //! - `Read_Into(<Path>, <&mut Struct>) -> io::Result<u64>`: streams one file's
 //!   raw bytes into a caller-owned stream (for length-prefixed framing hashers)
-//!   in the same bounded chunks and returns the byte count; it never buffers the
-//!   file whole.
+//!   in the same bounded chunks and returns the byte count; it never buffers
+//!   the file whole.
 //! - `Read_Chunks(<Path>, <Sink>) -> io::Result<u64>`: streams one file's raw
 //!   bytes in bounded chunks into a fallible sink and returns the byte count;
 //!   it never buffers the file whole.
 //! - `Read_Text(<Path>) -> io::Result<(String, u64)>`: streams one UTF-8 text
-//!   file through SHA-256 in bounded chunks while validating UTF-8 across
-//!   chunk boundaries and returns the lowercase digest and byte length; valid
-//!   text equals `Bytes::Fn` over its bytes and invalid UTF-8 is refused with
+//!   file through SHA-256 in bounded chunks while validating UTF-8 across chunk
+//!   boundaries and returns the lowercase digest and byte length; valid text
+//!   equals `Bytes::Fn` over its bytes and invalid UTF-8 is refused with
 //!   `InvalidData` ("stream did not contain valid UTF-8") like
 //!   `std::fs::read_to_string`; it never buffers the file whole.
 //! - `Writer::New()` / `Writer::Finish()` is an `io::Write` adapter that hashes
@@ -45,21 +45,19 @@
 use sha2::Digest as _;
 
 /// Chunk size of the streaming file reader.
-const CHUNK_BYTES:usize = 64 * 1024;
+const CHUNK_BYTES: usize = 64 * 1024;
 
 /// Incremental SHA-256 hasher.
 pub struct DigestStream {
-
-	Inner:sha2::Sha256,
+	Inner: sha2::Sha256,
 }
 
 impl DigestStream {
-
 	/// An empty SHA-256 stream.
-	pub fn New() -> Self { Self { Inner:sha2::Sha256::new() } }
+	pub fn New() -> Self { Self { Inner: sha2::Sha256::new() } }
 
 	/// Hash the next chunk in order.
-	pub fn Update(&mut self, Bytes:&[u8]) -> &mut Self {
+	pub fn Update(&mut self, Bytes: &[u8]) -> &mut Self {
 		self.Inner.update(Bytes);
 
 		self
@@ -70,14 +68,12 @@ impl DigestStream {
 }
 
 impl Default for DigestStream {
-
 	fn default() -> Self { Self::New() }
 }
 
 /// Lowercase SHA-256 hex digest and byte length of one file, streamed in
 /// bounded chunks.
-pub fn Read(Path:&Path) -> io::Result<(String, u64)> {
-
+pub fn Read(Path: &Path) -> io::Result<(String, u64)> {
 	let mut Stream = DigestStream::New();
 
 	let Total = Read_Chunks(Path, |Chunk| {
@@ -91,9 +87,9 @@ pub fn Read(Path:&Path) -> io::Result<(String, u64)> {
 
 /// Stream one file's raw bytes in bounded chunks into `Sink`; returns the byte
 /// count.
-pub fn Read_Chunks<Sink>(Path:&Path, mut Sink:Sink) -> io::Result<u64>
-where Sink:FnMut(&[u8]) -> io::Result<()> {
-
+pub fn Read_Chunks<Sink>(Path: &Path, mut Sink: Sink) -> io::Result<u64>
+where
+	Sink: FnMut(&[u8]) -> io::Result<()>, {
 	let mut File = std::fs::File::open(Path)?;
 
 	let mut Buffer = vec![0u8; CHUNK_BYTES];
@@ -123,8 +119,7 @@ where Sink:FnMut(&[u8]) -> io::Result<()> {
 
 /// Stream one file's raw bytes into `Stream` in bounded chunks; returns the
 /// byte count.
-pub fn Read_Into(Path:&Path, Stream:&mut DigestStream) -> io::Result<u64> {
-
+pub fn Read_Into(Path: &Path, Stream: &mut DigestStream) -> io::Result<u64> {
 	Read_Chunks(Path, |Chunk| {
 		Stream.Update(Chunk);
 
@@ -136,11 +131,10 @@ pub fn Read_Into(Path:&Path, Stream:&mut DigestStream) -> io::Result<u64> {
 /// UTF-8 across chunk boundaries; returns the lowercase hex digest and byte
 /// length. Invalid UTF-8 refuses with the same `InvalidData` error text as
 /// `std::fs::read_to_string`.
-pub fn Read_Text(Path:&Path) -> io::Result<(String, u64)> {
-
+pub fn Read_Text(Path: &Path) -> io::Result<(String, u64)> {
 	let mut Stream = DigestStream::New();
 
-	let mut Carry:Vec<u8> = Vec::new();
+	let mut Carry: Vec<u8> = Vec::new();
 
 	let Total = Read_Chunks(Path, |Chunk| {
 		Stream.Update(Chunk);
@@ -156,21 +150,18 @@ pub fn Read_Text(Path:&Path) -> io::Result<(String, u64)> {
 }
 
 fn Refuse_Invalid_Text() -> io::Error {
-
 	io::Error::new(
 		io::ErrorKind::InvalidData,
-
 		"stream did not contain valid UTF-8",
 	)
 }
 
-fn Validate_Text_Chunk(Carry:&mut Vec<u8>, Chunk:&[u8]) -> io::Result<()> {
-
+fn Validate_Text_Chunk(Carry: &mut Vec<u8>, Chunk: &[u8]) -> io::Result<()> {
 	if Carry.is_empty() {
 		return Validate_Text_Bytes(Carry, Chunk);
 	}
 
-	let mut Joined:Vec<u8> = Vec::with_capacity(Carry.len() + Chunk.len());
+	let mut Joined: Vec<u8> = Vec::with_capacity(Carry.len() + Chunk.len());
 
 	Joined.extend_from_slice(Carry);
 
@@ -181,8 +172,7 @@ fn Validate_Text_Chunk(Carry:&mut Vec<u8>, Chunk:&[u8]) -> io::Result<()> {
 	Validate_Text_Bytes(Carry, &Joined)
 }
 
-fn Validate_Text_Bytes(Carry:&mut Vec<u8>, Bytes:&[u8]) -> io::Result<()> {
-
+fn Validate_Text_Bytes(Carry: &mut Vec<u8>, Bytes: &[u8]) -> io::Result<()> {
 	match std::str::from_utf8(Bytes) {
 		Ok(_) => Ok(()),
 
@@ -206,27 +196,23 @@ fn Validate_Text_Bytes(Carry:&mut Vec<u8>, Bytes:&[u8]) -> io::Result<()> {
 
 /// An `io::Write` adapter that hashes every written chunk.
 pub struct Writer {
-
-	Inner:DigestStream,
+	Inner: DigestStream,
 }
 
 impl Writer {
-
 	/// An empty hashing writer.
-	pub fn New() -> Self { Writer { Inner:DigestStream::New() } }
+	pub fn New() -> Self { Writer { Inner: DigestStream::New() } }
 
 	/// Consume the writer and return its lowercase SHA-256 hex digest.
 	pub fn Finish(self) -> String { self.Inner.Finish() }
 }
 
 impl Default for Writer {
-
 	fn default() -> Self { Self::New() }
 }
 
 impl io::Write for Writer {
-
-	fn write(&mut self, Bytes:&[u8]) -> io::Result<usize> {
+	fn write(&mut self, Bytes: &[u8]) -> io::Result<usize> {
 		self.Inner.Update(Bytes);
 
 		Ok(Bytes.len())
@@ -236,31 +222,26 @@ impl io::Write for Writer {
 }
 
 /// A hashing `io::Read` adapter that updates one SHA-256 stream.
-pub struct Reader<Source:io::Read> {
+pub struct Reader<Source: io::Read> {
+	Inner: Source,
 
-	Inner:Source,
+	Stream: DigestStream,
 
-	Stream:DigestStream,
-
-	Bytes:u64,
+	Bytes: u64,
 }
 
-impl<Source:io::Read> Reader<Source> {
-
+impl<Source: io::Read> Reader<Source> {
 	/// Wrap `Inner` so every read chunk is hashed.
-	pub fn New(Inner:Source) -> Self {
-		Reader { Inner, Stream:DigestStream::New(), Bytes:0 }
+	pub fn New(Inner: Source) -> Self {
+		Reader { Inner, Stream: DigestStream::New(), Bytes: 0 }
 	}
 
 	/// Consume the reader and return its lowercase digest and bytes read.
-	pub fn Finish(self) -> (String, u64) {
-		(self.Stream.Finish(), self.Bytes)
-	}
+	pub fn Finish(self) -> (String, u64) { (self.Stream.Finish(), self.Bytes) }
 }
 
-impl<Source:io::Read> io::Read for Reader<Source> {
-
-	fn read(&mut self, Buffer:&mut [u8]) -> io::Result<usize> {
+impl<Source: io::Read> io::Read for Reader<Source> {
+	fn read(&mut self, Buffer: &mut [u8]) -> io::Result<usize> {
 		let Read = io::Read::read(&mut self.Inner, Buffer)?;
 
 		if Read > 0 {

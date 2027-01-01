@@ -6,11 +6,9 @@
 
 #[test]
 fn Fn() {
-
 	assert!(
 		Rule::Validate::Fn(
 			Path::new(""),
-
 			&Rule_Row("R", "Rail/T", "Maybe", &["Rail/A"])
 		)
 		.is_err()
@@ -19,7 +17,6 @@ fn Fn() {
 	assert!(
 		Rule::Validate::Fn(
 			Path::new(""),
-
 			&Rule_Row("R", "Rail/T", "Not", &["Rail/A", "Rail/B"])
 		)
 		.is_err()
@@ -28,7 +25,6 @@ fn Fn() {
 	assert!(
 		Rule::Validate::Fn(
 			Path::new(""),
-
 			&Rule_Row("R", "Rail/T", "Implies", &["Rail/A"])
 		)
 		.is_err()

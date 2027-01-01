@@ -21,19 +21,17 @@
 //!   review the reported hits.
 
 /// One raw JSON token hit on a source line.
-#[derive(
-	Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize,
-)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Hit {
-	pub Line:usize,
+	pub Line: usize,
 
-	pub Token:String,
+	pub Token: String,
 
-	pub Text:String,
+	pub Text: String,
 }
 
 /// Tokens banned from protocol handlers outside the boundary runtime.
-pub const DefaultTokens:&[&str] = &[
+pub const DefaultTokens: &[&str] = &[
 	"JSON.parse(",
 	"JSON.stringify(",
 	"serde_json::json!",
@@ -43,11 +41,10 @@ pub const DefaultTokens:&[&str] = &[
 ];
 
 /// Comment marker that opts one line out of the scan.
-pub const AllowMarker:&str = "boundary-runtime";
+pub const AllowMarker: &str = "boundary-runtime";
 
 /// Scans `Text` for each token and returns line-numbered hits.
-pub fn Fn(Text:&str, Tokens:&[&str]) -> Vec<Hit> {
-
+pub fn Fn(Text: &str, Tokens: &[&str]) -> Vec<Hit> {
 	let mut Hits = Vec::new();
 
 	for (Index, RawLine) in Text.lines().enumerate() {
@@ -60,9 +57,9 @@ pub fn Fn(Text:&str, Tokens:&[&str]) -> Vec<Hit> {
 		for Token in Tokens {
 			if Code.contains(Token) {
 				Hits.push(Hit {
-					Line:Index + 1,
-					Token:(*Token).to_string(),
-					Text:RawLine.trim().to_string(),
+					Line: Index + 1,
+					Token: (*Token).to_string(),
+					Text: RawLine.trim().to_string(),
 				});
 			}
 		}

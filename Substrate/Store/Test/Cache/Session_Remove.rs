@@ -19,31 +19,29 @@ use std::path::PathBuf;
 use Hosted::FactScan::Configuration;
 
 fn Configuration(
-	Directory:PathBuf,
+	Directory: PathBuf,
 
-	Batch_Records:usize,
+	Batch_Records: usize,
 ) -> Configuration::FactScanConfigurationRow {
-
 	Configuration::FactScanConfigurationRow {
-		Enabled:true,
+		Enabled: true,
 
 		Directory,
 
-		Max_Bytes:0,
+		Max_Bytes: 0,
 
 		Batch_Records,
 
-		Batch_Bytes:0,
+		Batch_Bytes: 0,
 
-		Version:String::from("store-factscan-test/1"),
+		Version: String::from("store-factscan-test/1"),
 
-		Threads:0,
+		Threads: 0,
 	}
 }
 
 #[test]
 fn Fn() {
-
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "remove");
 
 	let Cache = Root.join("cache");
@@ -76,7 +74,6 @@ fn Fn() {
 
 	assert_eq!(
 		Session.Keys().expect("keys"),
-
 		vec![String::from("key-1"), String::from("key-3")]
 	);
 
@@ -114,7 +111,6 @@ fn Fn() {
 
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Keys::Fn(&Config).expect("keys"),
-
 		vec![String::from("key-3")]
 	);
 
@@ -146,7 +142,6 @@ fn Fn() {
 
 	assert_eq!(
 		Session.Read("key-3").expect("replaced record").Payload,
-
 		b"replacement"
 	);
 
@@ -163,7 +158,6 @@ fn Fn() {
 
 	assert_eq!(
 		Bounded_Session.Write(&crate::Build_Envelope("bounded")),
-
 		Ok(true)
 	);
 

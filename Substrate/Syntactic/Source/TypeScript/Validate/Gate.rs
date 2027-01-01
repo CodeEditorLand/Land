@@ -8,38 +8,23 @@
 /// Returns `Err` with the label and every structured error diagnostic for the
 /// generated file when the compiler reports an error or a non-success status,
 /// and when the checker cannot run.
-pub fn Fn(Label:&str, Source:&str, Path:&Path) -> Result<(), String> {
-
+pub fn Fn(Label: &str, Source: &str, Path: &Path) -> Result<(), String> {
 	let Report = Run_Overlay(
 		Source,
-
 		Path,
-
 		vec![
 			"--noEmit".to_string(),
-
 			"--pretty".to_string(),
-
 			"false".to_string(),
-
 			"--skipLibCheck".to_string(),
-
 			"--target".to_string(),
-
 			"esnext".to_string(),
-
 			"--module".to_string(),
-
 			"esnext".to_string(),
-
 			"--moduleResolution".to_string(),
-
 			"bundler".to_string(),
-
 			"--jsx".to_string(),
-
 			"preserve".to_string(),
-
 			"--ignoreConfig".to_string(),
 		],
 	)
@@ -51,7 +36,7 @@ pub fn Fn(Label:&str, Source:&str, Path:&Path) -> Result<(), String> {
 		.unwrap_or_default()
 		.to_string();
 
-	let Failures:Vec<String> = Report
+	let Failures: Vec<String> = Report
 		.Body
 		.Diagnostics
 		.iter()
@@ -67,8 +52,11 @@ pub fn Fn(Label:&str, Source:&str, Path:&Path) -> Result<(), String> {
 		.map(|Each| {
 			format!(
 				"{} {}:{}:{}: {}",
-
-				Each.Body.Code, Each.Body.Path, Each.Body.Line, Each.Body.Column, Each.Body.Message
+				Each.Body.Code,
+				Each.Body.Path,
+				Each.Body.Line,
+				Each.Body.Column,
+				Each.Body.Message
 			)
 		})
 		.collect();
@@ -95,9 +83,7 @@ pub fn Fn(Label:&str, Source:&str, Path:&Path) -> Result<(), String> {
 
 	Err(format!(
 		"{Label}: tsrs type-check failed: {} error(s): {}",
-
 		Failures.len(),
-
 		Failures.join("; ")
 	))
 }
@@ -110,16 +96,12 @@ use std::{
 };
 
 use tsrs_ast::Diagnostic as Compiler_Diagnostic;
-
 use tsrs_core::P;
-
 use tsrs_diagnostics::Category;
-
 use tsrs_execute::{
 	execute,
 	tsc::{ReadWriteCloser, System},
 };
-
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
 
 use crate::TypeScript::Validate::{

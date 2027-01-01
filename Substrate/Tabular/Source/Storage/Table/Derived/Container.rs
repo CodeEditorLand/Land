@@ -6,7 +6,8 @@
 //!   `Carrier::Container<SurfaceKind>` (SurfaceDescriptor) derived by
 //!   `DeriveTransport::Transport::Project::SurfaceDescriptor` and emitted by
 //!   `Maintain Codegen Transport`, keyed by `<SurfaceKind>:<Shape>.<Member>`
-//!   plus one `Summary` measurement row; encoded by `LibraryStore::Derived::Codec`.
+//!   plus one `Summary` measurement row; encoded by
+//!   `LibraryStore::Derived::Codec`.
 //!
 //! ## Limits
 //!
@@ -14,7 +15,7 @@
 //!   owner and row validation lives in `Common::Surface::Validate`.
 
 /// One typed Container row.
-pub const Const:TableDefinition<'static, &'static str, &'static [u8]> =
+pub const Const: TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("DerivedContainer");
 
 use redb::TableDefinition;

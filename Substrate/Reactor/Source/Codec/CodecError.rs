@@ -22,40 +22,38 @@ use std::fmt::{Display, Formatter};
 /// One structured validation failure with its path and expected shape.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct CodecError {
-
 	/// Location of the failing value from the root.
-	pub path:Vec<String>,
+	pub path: Vec<String>,
 
 	/// Stable description of the expected shape.
-	pub expected:String,
+	pub expected: String,
 
 	/// Short deterministic description of the offending value.
-	pub actual:String,
+	pub actual: String,
 
 	/// Specific explanation of the failure.
-	pub message:String,
+	pub message: String,
 }
 
 impl CodecError {
-
 	/// Build a structured error at `Path`.
 	pub fn new(
-		Path:&[String],
+		Path: &[String],
 
-		Expected:&str,
+		Expected: &str,
 
-		Actual:&str,
+		Actual: &str,
 
-		Message:&str,
+		Message: &str,
 	) -> Self {
 		Self {
-			path:Path.to_vec(),
+			path: Path.to_vec(),
 
-			expected:Expected.to_string(),
+			expected: Expected.to_string(),
 
-			actual:Actual.to_string(),
+			actual: Actual.to_string(),
 
-			message:Message.to_string(),
+			message: Message.to_string(),
 		}
 	}
 
@@ -64,27 +62,20 @@ impl CodecError {
 }
 
 impl Display for CodecError {
-
-	fn fmt(&self, Formatter:&mut Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, Formatter: &mut Formatter<'_>) -> std::fmt::Result {
 		write!(
 			Formatter,
-
 			"at {}: expected {}, got {}: {}",
-
 			Render_Path(&self.path),
-
 			self.expected,
-
 			self.actual,
-
 			self.message
 		)
 	}
 }
 
 /// Render a path as `field`, `args[0].name` or `$` at the root.
-fn Render_Path(Path:&[String]) -> String {
-
+fn Render_Path(Path: &[String]) -> String {
 	let mut Out = String::new();
 
 	for Segment in Path {

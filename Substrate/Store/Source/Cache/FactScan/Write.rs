@@ -17,11 +17,10 @@
 
 /// Write one record atomically, healing a differing record under the same key.
 pub fn Fn(
-	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
+	Configuration: &Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
-	Record:&super::Record::Envelope,
+	Record: &super::Record::Envelope,
 ) -> Result<bool, String> {
-
 	let Session = super::Session::Open(Configuration)?;
 
 	let Changed = Session.Write(Record)?;

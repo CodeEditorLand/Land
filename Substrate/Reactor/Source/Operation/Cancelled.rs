@@ -14,7 +14,6 @@
 use Hosted::Time::Cancellation;
 
 /// Resolve when the scope is cancelled.
-pub(super) async fn cancelled(cancel:&Cancellation) {
-
+pub(super) async fn cancelled(cancel: &Cancellation) {
 	cancel.Cancelled().await;
 }

@@ -1,7 +1,6 @@
 //! # Eliminate::Transform::Test::Support::AssertEliminates: Assert the inliner rewrites `Input` to the rendering of `Expected`.
 
-pub fn Fn(Input:&str, Expected:&str) {
-
+pub fn Fn(Input: &str, Expected: &str) {
 	assert_eq!(Transform(Input), Normalise(Expected));
 }
 

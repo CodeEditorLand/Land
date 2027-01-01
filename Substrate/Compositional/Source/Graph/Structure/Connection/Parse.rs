@@ -1,8 +1,7 @@
 //! # Graph::Structure::Connection::Parse: Connection::Parse
 
 /// Parse a connection row from the canonical key form.
-pub fn Fn(Text:&str) -> Option<super::Struct> {
-
+pub fn Fn(Text: &str) -> Option<super::Struct> {
 	let mut Parts = Text.split('|');
 
 	let From = Node_Parse(Parts.next()?)?;

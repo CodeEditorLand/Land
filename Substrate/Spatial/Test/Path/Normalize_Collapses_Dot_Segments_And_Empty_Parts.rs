@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert_eq!(Normalize("a/b/../c"), "a/c");
 
 	assert_eq!(Normalize("./a//b/./"), "a/b");

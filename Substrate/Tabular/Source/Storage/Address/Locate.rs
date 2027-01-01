@@ -7,8 +7,7 @@
 /// path. A stored address is resolved against the Land root, never against the
 /// reader's working directory - the reader is another Element, running
 /// somewhere else.
-pub fn Fn(Store:&Path, Relative:&str) -> Result<PathBuf, String> {
-
+pub fn Fn(Store: &Path, Relative: &str) -> Result<PathBuf, String> {
 	if Relative.is_empty() {
 		return Err(String::from("a record carries no address"));
 	}
@@ -21,11 +20,9 @@ pub fn Fn(Store:&Path, Relative:&str) -> Result<PathBuf, String> {
 	// segment is a record this build cannot trust, and resolving it would read
 	// bytes outside the workspace.
 	if One.is_absolute()
-
 		|| One.components().any(|Each| {
 			matches!(
 				Each,
-
 				Component::ParentDir
 					| Component::RootDir
 					| Component::Prefix(_)

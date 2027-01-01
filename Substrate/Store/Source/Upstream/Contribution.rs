@@ -22,30 +22,29 @@
 /// The complete typed contribution fact read from the store.
 #[derive(Debug, Clone)]
 pub struct Fact {
+	pub Schema: String,
 
-	pub Schema:String,
+	pub Scanned: u64,
 
-	pub Scanned:u64,
+	pub Skipped: u64,
 
-	pub Skipped:u64,
+	pub SkippedDirectories: Vec<String>,
 
-	pub SkippedDirectories:Vec<String>,
+	pub Extensions: Vec<super::ContributionExtension::Type>,
 
-	pub Extensions:Vec<super::ContributionExtension::Type>,
+	pub Languages: Vec<super::ContributionLanguage::Type>,
 
-	pub Languages:Vec<super::ContributionLanguage::Type>,
+	pub ConfigurationKeys: Vec<super::ContributionConfigurationKey::Type>,
 
-	pub ConfigurationKeys:Vec<super::ContributionConfigurationKey::Type>,
+	pub Views: Vec<super::ContributionView::Type>,
 
-	pub Views:Vec<super::ContributionView::Type>,
+	pub ViewContainers: Vec<super::ContributionViewContainer::Type>,
 
-	pub ViewContainers:Vec<super::ContributionViewContainer::Type>,
+	pub ContextKeys: Vec<super::ContributionContextKey::Type>,
 
-	pub ContextKeys:Vec<super::ContributionContextKey::Type>,
+	pub APIProposals: Vec<super::ContributionAPIProposal::Type>,
 
-	pub APIProposals:Vec<super::ContributionAPIProposal::Type>,
-
-	pub WorkbenchModules:Vec<super::ContributionWorkbenchModule::Type>,
+	pub WorkbenchModules: Vec<super::ContributionWorkbenchModule::Type>,
 }
 
 /// Read the typed contribution fact from the knowledge store.
@@ -54,8 +53,7 @@ pub struct Fact {
 ///
 /// Returns a message when the metadata row is absent or any family cannot be
 /// read or decoded.
-pub fn Read(Store:&std::path::Path) -> Result<Fact, String> {
-
+pub fn Read(Store: &std::path::Path) -> Result<Fact, String> {
 	let Meta = super::ContributionMeta::Read(Store)?;
 
 	let Some(Meta) = Meta.into_iter().next() else {
@@ -65,29 +63,29 @@ pub fn Read(Store:&std::path::Path) -> Result<Fact, String> {
 	};
 
 	Ok(Fact {
-		Schema:Meta.Schema,
+		Schema: Meta.Schema,
 
-		Scanned:Meta.Scanned,
+		Scanned: Meta.Scanned,
 
-		Skipped:Meta.Skipped,
+		Skipped: Meta.Skipped,
 
-		SkippedDirectories:Meta.SkippedDirectories,
+		SkippedDirectories: Meta.SkippedDirectories,
 
-		Extensions:super::ContributionExtension::Read(Store)?,
+		Extensions: super::ContributionExtension::Read(Store)?,
 
-		Languages:super::ContributionLanguage::Read(Store)?,
+		Languages: super::ContributionLanguage::Read(Store)?,
 
-		ConfigurationKeys:super::ContributionConfigurationKey::Read(Store)?,
+		ConfigurationKeys: super::ContributionConfigurationKey::Read(Store)?,
 
-		Views:super::ContributionView::Read(Store)?,
+		Views: super::ContributionView::Read(Store)?,
 
-		ViewContainers:super::ContributionViewContainer::Read(Store)?,
+		ViewContainers: super::ContributionViewContainer::Read(Store)?,
 
-		ContextKeys:super::ContributionContextKey::Read(Store)?,
+		ContextKeys: super::ContributionContextKey::Read(Store)?,
 
-		APIProposals:super::ContributionAPIProposal::Read(Store)?,
+		APIProposals: super::ContributionAPIProposal::Read(Store)?,
 
-		WorkbenchModules:super::ContributionWorkbenchModule::Read(Store)?,
+		WorkbenchModules: super::ContributionWorkbenchModule::Read(Store)?,
 	})
 }
 
@@ -97,8 +95,7 @@ pub fn Read(Store:&std::path::Path) -> Result<Fact, String> {
 /// # Errors
 ///
 /// Returns a message when the fact is absent or cannot be serialized.
-pub fn Value(Store:&std::path::Path) -> Result<serde_json::Value, String> {
-
+pub fn Value(Store: &std::path::Path) -> Result<serde_json::Value, String> {
 	let Fact = Read(Store)?;
 
 	let mut Object = serde_json::Map::new();
@@ -112,23 +109,16 @@ pub fn Value(Store:&std::path::Path) -> Result<serde_json::Value, String> {
 
 	Object.insert(
 		String::from("SkippedDirectories"),
-
 		serde_json::json!(Fact.SkippedDirectories),
 	);
 
 	for (Name, Value) in [
 		("Extensions", serde_json::json!(Fact.Extensions)),
-
 		("ConfigurationKeys", serde_json::json!(Fact.ConfigurationKeys)),
-
 		("Views", serde_json::json!(Fact.Views)),
-
 		("ViewContainers", serde_json::json!(Fact.ViewContainers)),
-
 		("ContextKeys", serde_json::json!(Fact.ContextKeys)),
-
 		("APIProposals", serde_json::json!(Fact.APIProposals)),
-
 		("WorkbenchModules", serde_json::json!(Fact.WorkbenchModules)),
 	] {
 		Object.insert(String::from(Name), Value);

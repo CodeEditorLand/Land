@@ -19,17 +19,16 @@
 //!   reads them once on first use.
 
 /// Default permit count for the `Interactive` lane.
-pub const Interactive:usize = 64;
+pub const Interactive: usize = 64;
 
 /// Default permit count for the `Normal` lane.
-pub const Normal:usize = 128;
+pub const Normal: usize = 128;
 
 /// Default permit count for the `Background` lane.
-pub const Background:usize = 32;
+pub const Background: usize = 32;
 
 /// Returns the compiled default permit count for `Lane`.
-pub fn Base(Lane:Lane) -> usize {
-
+pub fn Base(Lane: Lane) -> usize {
 	match Lane {
 		Lane::Interactive => Interactive,
 
@@ -40,6 +39,6 @@ pub fn Base(Lane:Lane) -> usize {
 }
 
 /// Returns the configured permit count for `Lane`.
-pub fn Fn(Lane:Lane) -> usize { super::Environment::Lane_Capacity(Lane) }
+pub fn Fn(Lane: Lane) -> usize { super::Environment::Lane_Capacity(Lane) }
 
 use super::Lane::ExecutionLane as Lane;

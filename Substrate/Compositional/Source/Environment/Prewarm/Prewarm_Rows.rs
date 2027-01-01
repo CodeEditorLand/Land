@@ -8,17 +8,16 @@
 /// `ProductRouter::Identity`, `Generated_FeatureCore::Runtime`), so they are
 /// never baked here.
 pub fn Fn(
-	Environment:&BBTreeMap<String, String>,
+	Environment: &BBTreeMap<String, String>,
 
-	_Discovered:&BBTreeSet<String>,
+	_Discovered: &BBTreeSet<String>,
 ) -> Vec<(String, String)> {
-
-	let mut Rows:Vec<(String, String)> = Environment
+	let mut Rows: Vec<(String, String)> = Environment
 		.iter()
 		.filter(|(Key, _)| {
-			Hosted::Environment::Registry::Find(Key.as_str()).is_some_and(|Row| {
-				Row.Scope == Hosted::Environment::Registry::Scope::Baked
-			})
+			Hosted::Environment::Registry::Find(Key.as_str()).is_some_and(
+				|Row| Row.Scope == Hosted::Environment::Registry::Scope::Baked,
+			)
 		})
 		.map(|(Key, Value)| (Key.clone(), Value.clone()))
 		.collect();
@@ -41,19 +40,14 @@ mod Tests {
 	/// product identity and tier capabilities, and selection is deterministic.
 	#[test]
 	fn Select_Only_Registry_Baked_Inputs_In_Sorted_Order() {
-		let mut Environment:BBTreeMap<String, String> = BBTreeMap::new();
+		let mut Environment: BBTreeMap<String, String> = BBTreeMap::new();
 
 		for (Key, Value) in [
 			("MistDNS", "Enabled"),
-
 			("TierCommandEventBroadcast", "On"),
-
 			("ProductVersion", "9.9.9"),
-
 			("TierIPC", "Node"),
-
 			("TierWebSocket", "Mist"),
-
 			("NetworkMountainPort", "50051"),
 		] {
 			Environment.insert(Key.to_string(), Value.to_string());
@@ -68,12 +62,16 @@ mod Tests {
 
 			assert_eq!(
 				Hosted::Environment::Registry::Find(Key).map(|Row| Row.Scope),
-
 				Some(Hosted::Environment::Registry::Scope::Baked)
 			);
 		}
 
-		for Excluded in ["ProductVersion", "TierIPC", "TierWebSocket", "NetworkMountainPort"] {
+		for Excluded in [
+			"ProductVersion",
+			"TierIPC",
+			"TierWebSocket",
+			"NetworkMountainPort",
+		] {
 			assert!(Rows.iter().all(|(Key, _)| Key != Excluded));
 		}
 
@@ -82,4 +80,3 @@ mod Tests {
 		assert_eq!(Rows, Fn(&Environment, &BBTreeSet::new()));
 	}
 }
-

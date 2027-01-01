@@ -1,8 +1,7 @@
 //! # Graph::Structure::Connective::Roots: Connective::Roots
 
 /// Nodes with no incoming connection.
-pub fn Fn(Connective:&super::Struct) -> Vec<&Node> {
-
+pub fn Fn(Connective: &super::Struct) -> Vec<&Node> {
 	Connective
 		.Body
 		.Nodes

@@ -11,17 +11,15 @@
 
 /// Start the first invocation attempt for an activation row.
 pub fn Fn(
-	Activation:super::super::super::Lifecycle::Activation::Struct,
+	Activation: super::super::super::Lifecycle::Activation::Struct,
 ) -> super::Struct {
-
 	let mut Row = super::InvocationKind::Row_Of(
 		String::new(),
-
-		super::Body { Activation, Attempt:1 },
+		super::Body { Activation, Attempt: 1 },
 	);
 
 	Row.Origin = ::Carrier::OriginFields {
-		Generator:String::from("Operational::Activation"),
+		Generator: String::from("Operational::Activation"),
 		..Default::default()
 	};
 

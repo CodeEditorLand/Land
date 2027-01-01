@@ -9,11 +9,10 @@
 /// diagnostic whose message is `invalid type `<Text>``; a valid parse that
 /// yields no alias is refused with `no type parsed for `<Text>``.
 pub fn Fn<'a>(
-	Allocator:&'a Allocator,
+	Allocator: &'a Allocator,
 
-	Text:&str,
+	Text: &str,
 ) -> Result<TSType<'a>, Vec<Diagnostic>> {
-
 	let Stub = Allocator.alloc_str(&format!("type __Tail = {Text};"));
 
 	let Parsed =
@@ -22,19 +21,18 @@ pub fn Fn<'a>(
 	if !Parsed.diagnostics.is_empty() {
 		return Err(vec![Diagnostic::From_Body(
 			format!("TypeScriptParseDiagnostic:invalid-type:{Text}"),
-
 			crate::TypeScript::Parse::Diagnostic::Body {
-				Message:format!("invalid type `{Text}`"),
+				Message: format!("invalid type `{Text}`"),
 
-				Severity:String::from("error"),
+				Severity: String::from("error"),
 
-				Code:None,
+				Code: None,
 
-				Start:0,
+				Start: 0,
 
-				End:0,
+				End: 0,
 
-				Help:None,
+				Help: None,
 			},
 		)]);
 	}
@@ -47,27 +45,24 @@ pub fn Fn<'a>(
 
 	Err(vec![Diagnostic::From_Body(
 		format!("TypeScriptParseDiagnostic:no-type:{Text}"),
-
 		crate::TypeScript::Parse::Diagnostic::Body {
-			Message:format!("no type parsed for `{Text}`"),
+			Message: format!("no type parsed for `{Text}`"),
 
-			Severity:String::from("error"),
+			Severity: String::from("error"),
 
-			Code:None,
+			Code: None,
 
-			Start:0,
+			Start: 0,
 
-			End:0,
+			End: 0,
 
-			Help:None,
+			Help: None,
 		},
 	)])
 }
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::ast::{Statement, TSType};
-
 use oxc_span::SourceType;
 
 use crate::TypeScript::Parse::Diagnostic::ParseDiagnostic as Diagnostic;

@@ -1,25 +1,30 @@
 //! # Identity::BuildInfo::Tests: pure tests for collection and every projection
 
-/// Collect normalizes, deduplicates and sorts features and fills declared defaults.
+/// Collect normalizes, deduplicates and sorts features and fills declared
+/// defaults.
 #[test]
 fn Collect_Normalizes_Deduplicates_And_Defaults_Features() {
-
 	let Input = super::Input::BuildInfoInputRow {
-		Product:String::from("FIDDEE"),
+		Product: String::from("FIDDEE"),
 
-		Version:String::from("1.118.0"),
+		Version: String::from("1.118.0"),
 
-		Channel:String::from("development"),
+		Channel: String::from("development"),
 
-		Commit:String::from("dev"),
+		Commit: String::from("dev"),
 
-		Build_Date:None,
+		Build_Date: None,
 
-		Build_Kind:None,
+		Build_Kind: None,
 
-		Platform:None,
+		Platform: None,
 
-		Features:vec![String::from("Reactor"), String::from(" MistWebSocket "), String::from("Reactor"), String::new()],
+		Features: vec![
+			String::from("Reactor"),
+			String::from(" MistWebSocket "),
+			String::from("Reactor"),
+			String::new(),
+		],
 	};
 
 	let Info = super::Collect::Fn(&Input).expect("valid input");
@@ -30,7 +35,10 @@ fn Collect_Normalizes_Deduplicates_And_Defaults_Features() {
 
 	assert_eq!(Info.Build_Kind, "product");
 
-	assert_eq!(Info.Platform, format!("{}-{}", std::env::consts::OS, std::env::consts::ARCH));
+	assert_eq!(
+		Info.Platform,
+		format!("{}-{}", std::env::consts::OS, std::env::consts::ARCH)
+	);
 
 	assert!(Info.Features.windows(2).all(|Pair| Pair[0] < Pair[1]));
 
@@ -42,26 +50,26 @@ fn Collect_Normalizes_Deduplicates_And_Defaults_Features() {
 /// Collect refuses an empty required field and names it.
 #[test]
 fn Collect_Refuses_Empty_Required_Field() {
-
 	let Input = super::Input::BuildInfoInputRow {
-		Product:String::from("FIDDEE"),
+		Product: String::from("FIDDEE"),
 
-		Version:String::from("  "),
+		Version: String::from("  "),
 
-		Channel:String::from("development"),
+		Channel: String::from("development"),
 
-		Commit:String::from("dev"),
+		Commit: String::from("dev"),
 
-		Build_Date:None,
+		Build_Date: None,
 
-		Build_Kind:None,
+		Build_Kind: None,
 
-		Platform:None,
+		Platform: None,
 
-		Features:Vec::new(),
+		Features: Vec::new(),
 	};
 
-	let Error = super::Collect::Fn(&Input).expect_err("empty version is refused");
+	let Error =
+		super::Collect::Fn(&Input).expect_err("empty version is refused");
 
 	assert!(Error.contains("version"));
 }
@@ -70,12 +78,14 @@ fn Collect_Refuses_Empty_Required_Field() {
 /// record values through their wire form.
 #[test]
 fn Render_Deterministically_And_Preserve_Record_In_Structured_Projections() {
-
 	let Info = Fixture();
 
 	assert_eq!(super::Render::Rust::Fn(&Info), super::Render::Rust::Fn(&Info));
 
-	assert_eq!(super::Render::TypeScript::Fn(&Info), super::Render::TypeScript::Fn(&Info));
+	assert_eq!(
+		super::Render::TypeScript::Fn(&Info),
+		super::Render::TypeScript::Fn(&Info)
+	);
 
 	assert_eq!(super::Render::JSON::Fn(&Info), super::Render::JSON::Fn(&Info));
 
@@ -83,13 +93,24 @@ fn Render_Deterministically_And_Preserve_Record_In_Structured_Projections() {
 
 	assert_eq!(super::Render::Docs::Fn(&Info), super::Render::Docs::Fn(&Info));
 
-	assert_eq!(super::Render::Tauri::Fn(&Info), super::Render::Tauri::Fn(&Info));
+	assert_eq!(
+		super::Render::Tauri::Fn(&Info),
+		super::Render::Tauri::Fn(&Info)
+	);
 
-	assert_eq!(super::Render::Telemetry::Fn(&Info), super::Render::Telemetry::Fn(&Info));
+	assert_eq!(
+		super::Render::Telemetry::Fn(&Info),
+		super::Render::Telemetry::Fn(&Info)
+	);
 
-	assert_eq!(super::Render::Update::Fn(&Info), super::Render::Update::Fn(&Info));
+	assert_eq!(
+		super::Render::Update::Fn(&Info),
+		super::Render::Update::Fn(&Info)
+	);
 
-	let JSON:serde_json::Value = serde_json::from_str(&super::Render::JSON::Fn(&Info)).expect("valid JSON projection");
+	let JSON: serde_json::Value =
+		serde_json::from_str(&super::Render::JSON::Fn(&Info))
+			.expect("valid JSON projection");
 
 	assert_eq!(JSON["schema"], Info.Schema);
 
@@ -97,15 +118,21 @@ fn Render_Deterministically_And_Preserve_Record_In_Structured_Projections() {
 
 	assert_eq!(JSON["features"][0], Info.Features[0]);
 
-	let Tauri:serde_json::Value = serde_json::from_str(&super::Render::Tauri::Fn(&Info)).expect("valid Tauri projection");
+	let Tauri: serde_json::Value =
+		serde_json::from_str(&super::Render::Tauri::Fn(&Info))
+			.expect("valid Tauri projection");
 
 	assert_eq!(Tauri["version"], Info.Version);
 
-	let Telemetry:serde_json::Value = serde_json::from_str(&super::Render::Telemetry::Fn(&Info)).expect("valid telemetry projection");
+	let Telemetry: serde_json::Value =
+		serde_json::from_str(&super::Render::Telemetry::Fn(&Info))
+			.expect("valid telemetry projection");
 
 	assert_eq!(Telemetry[0]["value"]["stringValue"], Info.Version);
 
-	let Update:serde_json::Value = serde_json::from_str(&super::Render::Update::Fn(&Info)).expect("valid update projection");
+	let Update: serde_json::Value =
+		serde_json::from_str(&super::Render::Update::Fn(&Info))
+			.expect("valid update projection");
 
 	assert_eq!(Update["currentVersion"], Info.Version);
 
@@ -115,7 +142,6 @@ fn Render_Deterministically_And_Preserve_Record_In_Structured_Projections() {
 /// HTML escaping keeps a hostile commit or product from breaking the tag.
 #[test]
 fn Escape_Hostile_HTML_Attribute_Values() {
-
 	let mut Info = Fixture();
 
 	Info.Commit = String::from("a\"b<c>&d");
@@ -128,24 +154,23 @@ fn Escape_Hostile_HTML_Attribute_Values() {
 }
 
 fn Fixture() -> super::Model::Struct {
-
 	super::Model::Struct {
-		Schema:String::from("land.build-info/1"),
+		Schema: String::from("land.build-info/1"),
 
-		Product:String::from("FIDDEE"),
+		Product: String::from("FIDDEE"),
 
-		Version:String::from("1.118.0"),
+		Version: String::from("1.118.0"),
 
-		Channel:String::from("stable"),
+		Channel: String::from("stable"),
 
-		Commit:String::from("abc123"),
+		Commit: String::from("abc123"),
 
-		Build_Date:String::from("2026-12-28T00:00:00Z"),
+		Build_Date: String::from("2026-12-28T00:00:00Z"),
 
-		Build_Kind:String::from("product"),
+		Build_Kind: String::from("product"),
 
-		Platform:String::from("windows-x86_64"),
+		Platform: String::from("windows-x86_64"),
 
-		Features:vec![String::from("Reactor")],
+		Features: vec![String::from("Reactor")],
 	}
 }

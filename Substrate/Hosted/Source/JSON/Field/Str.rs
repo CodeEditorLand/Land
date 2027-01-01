@@ -10,8 +10,7 @@
 //! - Returns `None` for non-string fields (numbers, booleans, objects).
 
 /// The string field `Key` of `Value`, if present and a string.
-pub fn Fn<'a>(Value:&'a Value, Key:&str) -> Option<&'a str> {
-
+pub fn Fn<'a>(Value: &'a Value, Key: &str) -> Option<&'a str> {
 	Value.get(Key).and_then(|Item| Item.as_str())
 }
 

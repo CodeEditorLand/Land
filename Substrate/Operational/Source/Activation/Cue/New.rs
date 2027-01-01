@@ -10,18 +10,23 @@
 //! - Copies the name into an owned `String`.
 
 /// Build a cue row for one machine.
-pub fn Fn(Name:&str, Machine:super::super::Machine::ActivationMachine) -> super::Struct {
-
-	let Body = super::Body { Machine, Name:Name.to_string() };
+pub fn Fn(
+	Name: &str,
+	Machine: super::super::Machine::ActivationMachine,
+) -> super::Struct {
+	let Body = super::Body { Machine, Name: Name.to_string() };
 
 	let mut Row = super::CueKind::Row_Of(
-		format!("cue/{}:{}", Body.Name, super::super::Machine::Name::Fn(&Body.Machine)),
-
+		format!(
+			"cue/{}:{}",
+			Body.Name,
+			super::super::Machine::Name::Fn(&Body.Machine)
+		),
 		Body,
 	);
 
 	Row.Origin = ::Carrier::OriginFields {
-		Generator:String::from("Operational::Activation"),
+		Generator: String::from("Operational::Activation"),
 		..Default::default()
 	};
 

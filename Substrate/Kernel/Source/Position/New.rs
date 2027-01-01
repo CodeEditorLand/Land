@@ -10,9 +10,8 @@
 //! - No bounds check.
 
 impl KernelPosition {
-
 	/// Build a position at `Index`.
-	pub fn New(Index:usize) -> Self { Self(Index) }
+	pub fn New(Index: usize) -> Self { Self(Index) }
 }
 
 use super::KernelPosition;

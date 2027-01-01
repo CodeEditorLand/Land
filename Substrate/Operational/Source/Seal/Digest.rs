@@ -9,4 +9,4 @@
 //!
 //! - Pure delegation; no store reads.
 
-pub fn Fn(Parts:&[&str]) -> String { Kernel::Identity::DigestParts::Fn(Parts) }
+pub fn Fn(Parts: &[&str]) -> String { Kernel::Identity::DigestParts::Fn(Parts) }

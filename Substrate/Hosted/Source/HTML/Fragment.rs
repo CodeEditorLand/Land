@@ -9,4 +9,4 @@
 //! - No wrapping element and no validation.
 
 /// Concatenates child markup in order.
-pub fn Fn(Children:&[String]) -> String { Children.concat() }
+pub fn Fn(Children: &[String]) -> String { Children.concat() }

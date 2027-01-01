@@ -2,14 +2,15 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` pins the `streamed_publish_digest_matches_bytes_for_large_files` case as authored.
+//! - `Fn` pins the `streamed_publish_digest_matches_bytes_for_large_files` case
+//!   as authored.
 
 #[test]
 fn Fn() {
+	let Root =
+		TestSupport::Scratch::Dir::Fn("land-store-streamed-publish", "tree");
 
-	let Root = TestSupport::Scratch::Dir::Fn("land-store-streamed-publish", "tree");
-
-	let Bytes:Vec<u8> =
+	let Bytes: Vec<u8> =
 		(0..(3 * 64 * 1024 + 123)).map(|Index| (Index % 251) as u8).collect();
 
 	let File = Root.join("large.bin");
@@ -20,7 +21,6 @@ fn Fn() {
 
 	assert_eq!(
 		LibraryStore::Runtime::Publish::Digest::Fn(&File).expect("file digest"),
-
 		Expected
 	);
 

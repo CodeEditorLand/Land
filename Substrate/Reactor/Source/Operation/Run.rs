@@ -48,7 +48,6 @@ use std::{
 };
 
 use tokio::{sync::OwnedSemaphorePermit, time::Instant};
-
 use Hosted::Time::Cancellation;
 
 use super::{
@@ -62,30 +61,25 @@ use super::{
 
 /// Drive one admitted operation to its single settlement.
 pub(super) async fn run<T, E, F, Fut, P>(
-	inner:Arc<Inner<T, E>>,
+	inner: Arc<Inner<T, E>>,
 
-	key:crate::RequestKey,
+	key: crate::RequestKey,
 
-	permit:OwnedSemaphorePermit,
+	permit: OwnedSemaphorePermit,
 
-	cancel:Cancellation,
+	cancel: Cancellation,
 
-	mut factory:F,
+	mut factory: F,
 
-	policy:P,
+	policy: P,
 
-	timeout:Option<Duration>,
+	timeout: Option<Duration>,
 ) where
 	T: Clone + Send + 'static,
-
 	E: Clone + Send + 'static,
-
 	F: FnMut(u32) -> Fut + Send + 'static,
-
 	Fut: Future<Output = Result<T, E>> + Send + 'static,
-
 	P: AttemptPolicy<E>, {
-
 	// Released only when this task returns, after settlement has completed.
 	let _permit = permit;
 
@@ -192,12 +186,11 @@ pub(super) async fn run<T, E, F, Fut, P>(
 
 /// Poll `future` on wake-ups, converting a panic into `Err(payload)`.
 async fn poll_catching<Fut>(
-	mut future:Pin<&mut Fut>,
+	mut future: Pin<&mut Fut>,
 ) -> Result<Fut::Output, Box<dyn Any + Send>>
 where
 	Fut: Future, {
-
-	std::future::poll_fn(|cx:&mut Context<'_>| {
+	std::future::poll_fn(|cx: &mut Context<'_>| {
 		match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
 			future.as_mut().poll(cx)
 		})) {
@@ -212,8 +205,7 @@ where
 }
 
 /// Sleep until `deadline`, or forever when there is no deadline.
-async fn deadline_at(deadline:Option<Instant>) {
-
+async fn deadline_at(deadline: Option<Instant>) {
 	match deadline {
 		Some(at) => tokio::time::sleep_until(at).await,
 

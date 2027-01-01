@@ -12,9 +12,8 @@
 //! - Reads the `Step` and `Receipt` rows.
 
 /// A settled procedure plan has its receipt.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	// A fully settled procedure plan has a receipt whose output is its plan
 	// digest and whose rule is the procedure: a plan that ran every hook has
@@ -23,7 +22,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	{
 		let Rows = S!(crate::Workflow::Step::Read(Store) |> Default);
 
-		let Procedures:Vec<String> = Rows
+		let Procedures: Vec<String> = Rows
 			.iter()
 			.map(|Each| Each.Procedure.clone())
 			.collect::<bbtree::unsync::BBTreeSet<_>>()
@@ -31,37 +30,32 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			.collect();
 
 		for Procedure in Procedures {
-			let Plan:Vec<&crate::Workflow::Step::Type> = Rows
+			let Plan: Vec<&crate::Workflow::Step::Type> = Rows
 				.iter()
 				.filter(|Each| Each.Procedure == Procedure)
 				.collect();
 
 			if !(!Plan.is_empty()
 				&& Plan.iter().all(|Each| Each.Outcome == "Settled"))
-
 			{
 				continue;
 			}
 
-			let Plan:Vec<crate::Workflow::Step::Type> =
+			let Plan: Vec<crate::Workflow::Step::Type> =
 				Plan.into_iter().cloned().collect();
 
 			let Digest = crate::Workflow::Procedure::Plan_Digest::Fn(&Plan);
 
-			let Prefix:String = Digest.chars().take(12).collect();
+			let Prefix: String = Digest.chars().take(12).collect();
 
 			if !S!(crate::Workflow::Receipt::Read(Store) |> Default)
 				.iter()
 				.any(|Each| Each.Rule == Procedure && Each.Output == Digest)
-
 			{
 				Out.push(One(
 					"Every_Settled_Step_Has_A_Receipt",
-
 					&format!("{Procedure}/{Prefix}"),
-
 					"Error",
-
 					&format!(
 						"settled plan of `{Procedure}` has no receipt for \
 						 digest {Prefix}"
@@ -76,4 +70,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::{Diagnostic::CheckDiagnostic as Diagnostic, One::Fn as One};
+use super::super::super::{
+	Diagnostic::CheckDiagnostic as Diagnostic,
+	One::Fn as One,
+};

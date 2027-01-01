@@ -2,21 +2,20 @@
 
 /// The names a function body reads but does not declare: the names whose
 /// resolution must stay the same when the body moves to the call site.
-pub(in crate::Stage::TypeScript) fn Fn(Body:&FunctionBody) -> Vec<String> {
-
+pub(in crate::Stage::TypeScript) fn Fn(Body: &FunctionBody) -> Vec<String> {
 	struct Collector {
 		/// Names referenced in the body, in visit order.
-		Names:Vec<String>,
+		Names: Vec<String>,
 
 		/// Names the body itself declares.
-		Locals:Vec<String>,
+		Locals: Vec<String>,
 	}
 
 	impl<'a> Visit<'a> for Collector {
 		fn visit_identifier_reference(
 			&mut self,
 
-			Each:&IdentifierReference<'a>,
+			Each: &IdentifierReference<'a>,
 		) {
 			let Name = Each.name.to_string();
 
@@ -27,7 +26,7 @@ pub(in crate::Stage::TypeScript) fn Fn(Body:&FunctionBody) -> Vec<String> {
 			}
 		}
 
-		fn visit_binding_identifier(&mut self, Each:&BindingIdentifier<'a>) {
+		fn visit_binding_identifier(&mut self, Each: &BindingIdentifier<'a>) {
 			let Name = Each.name.to_string();
 
 			match self.Locals.contains(&Name) {
@@ -38,7 +37,7 @@ pub(in crate::Stage::TypeScript) fn Fn(Body:&FunctionBody) -> Vec<String> {
 		}
 	}
 
-	let mut Collector = Collector { Names:vec![], Locals:vec![] };
+	let mut Collector = Collector { Names: vec![], Locals: vec![] };
 
 	Collector.visit_function_body(Body);
 

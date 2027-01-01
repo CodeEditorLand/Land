@@ -2,13 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Fn::Fn(Source:&str, FilePath:&str, Options:&Options::ContractOptionsRow) ->
-//!   Result::ContractResultType<(Option<String>, usize)>` and `Checked::Fn(...,
-//!   Validator::TypeScriptValidator)`: parse one script file with OXC, resolve every symbol
-//!   through the semantic model, and inline the first eligible `const`/`let`
-//!   declaration per pass until none is left; return the new text and how many
-//!   bindings moved, or `(None, 0)`. `Checked::Fn` runs the supplied error-code
-//!   counter on the original and each candidate.
+//! - `Fn::Fn(Source:&str, FilePath:&str, Options:&Options::ContractOptionsRow)
+//!   -> Result::ContractResultType<(Option<String>, usize)>` and
+//!   `Checked::Fn(..., Validator::TypeScriptValidator)`: parse one script file
+//!   with OXC, resolve every symbol through the semantic model, and inline the
+//!   first eligible `const`/`let` declaration per pass until none is left;
+//!   return the new text and how many bindings moved, or `(None, 0)`.
+//!   `Checked::Fn` runs the supplied error-code counter on the original and
+//!   each candidate.
 //! - `MUST` inline only a binding that is not mutated, declared with a
 //!   `BindingIdentifier`, has an initialiser, has exactly one resolved
 //!   reference that is a read and not a write or type reference, is not

@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Base = Compile_Source(
 		r#"
 		atom Base() = quote { base };
@@ -28,14 +27,14 @@ fn Fn() {
 
 	assert_eq!(Merged.Body.Name.as_deref(), Some("V"));
 
-	let Atom_Names:Vec<&str> =
+	let Atom_Names: Vec<&str> =
 		Merged.Body.Atom.iter().map(|Each| Each.Name.as_str()).collect();
 
 	assert_eq!(Atom_Names, vec!["Local", "Shared", "Base"]);
 
 	assert_eq!(Render::Text::Fn(&Merged.Body.Atom[1].Template), "local");
 
-	let Shape_Names:Vec<&str> =
+	let Shape_Names: Vec<&str> =
 		Merged.Body.Shape.iter().map(|Each| Each.Name.as_str()).collect();
 
 	assert_eq!(Shape_Names, vec!["Shared", "Local_Only", "Base_Only"]);
@@ -50,7 +49,6 @@ fn Fn() {
 }
 
 use proc_macro2::TokenStream;
-
 use Lexical::{
 	Lexeme::Render,
 	Pipeline::{Compile, Expand, Table},

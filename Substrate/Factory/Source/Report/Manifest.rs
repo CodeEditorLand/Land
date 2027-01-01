@@ -34,7 +34,6 @@ pub mod Write;
 /// The compile-time expansion manifest: every record emitted by one build.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct ReportManifest {
-
 	/// Records in emission order.
-	pub Entries:Vec<super::Record::Struct>,
+	pub Entries: Vec<super::Record::Struct>,
 }

@@ -70,7 +70,7 @@ graph TB
 
 ---
 
-## [Common][Common] 🧑🏻‍🏭: Abstract Core Library 📚
+## [`Common`][Common] 🧑🏻‍🏭: Abstract Core Library 📚
 
 The [`Common`][Common] 🧑🏻‍🏭 crate is the shared contract layer of
 [**Land**][Land] 🏞️'s native backend. It declares what the system can do, not
@@ -137,7 +137,7 @@ export type Async<T, E extends string = string> = AsyncResult<T, E>;
 export { default as Async } from "./EffectSmol/Value/Async.js";
 ```
 
-Effects flow: **[Cocoon][Cocoon] 🦋 (extension host)** --`gRPC` `Relay`-->
+Effects flow: **[`Cocoon`][Cocoon] 🦋 (extension host)** --`gRPC` `Relay`-->
 [**Mountain**][Mountain] ⛰️ --execute contract--> **result** --`gRPC`-->
 [**Cocoon**][Cocoon] 🦋. Extensions request native operations without knowing
 whether the implementation runs in `Rust`, `Node.js`, or `WASM`.
@@ -191,7 +191,7 @@ Ontology layer (`TypeDescriptor` = Container row with
 `Substrate/Carrier/Source/Ontology/Migration.rs` + `Migration/**`. See
 [Container / Carrier Algebra][ContainerCarrierAlgebraDoc].
 
-### [Common][Common] 🧑🏻‍🏭 Error Type 🔬
+### [`Common`][Common] 🧑🏻‍🏭 Error Type 🔬
 
 `Error::Common::ErrorCommon` is the shared error type for every contract:
 
@@ -209,7 +209,7 @@ pub enum Enum {
 
 ---
 
-## [Echo][Echo] 📣: Work-Stealing Task Scheduler ⚡
+## [`Echo`][Echo] 📣: Work-Stealing Task Scheduler ⚡
 
 [`Echo`][Echo] 📣 is a bounded work-stealing task scheduler designed as the core
 execution engine for [`Mountain`][Mountain] ⛰️'s async workloads.
@@ -398,7 +398,7 @@ pub async fn MountainProvideHover(
 `Element/Mountain/Configuration/Source/ProcessManagement/` handles the lifecycle
 of sidecar processes:
 
-**[Cocoon][Cocoon] 🦋 Management:**
+**[`Cocoon`][Cocoon] 🦋 Management:**
 
 - Writes the runtime `CocoonInitData.json` payload and passes
   `LAND_INIT_DATA_FILE` to the sidecar

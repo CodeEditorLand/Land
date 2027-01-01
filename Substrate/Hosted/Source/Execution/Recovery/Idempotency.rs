@@ -17,10 +17,14 @@
 use super::Failure_Class;
 
 // Whether replaying a failed operation can duplicate its effect.
-Carrier::Define_Closed_Enum!(Idempotency, Labels = ["idempotent", "not-idempotent"], Idempotent, Not_Idempotent);
+Carrier::Define_Closed_Enum!(
+	Idempotency,
+	Labels = ["idempotent", "not-idempotent"],
+	Idempotent,
+	Not_Idempotent
+);
 
 impl Idempotency {
-
 	/// The lowercase label of this idempotency class.
 	pub const fn as_str(self) -> &'static str {
 		match self {
@@ -31,7 +35,7 @@ impl Idempotency {
 	}
 
 	/// Whether replaying after `Failure` is safe for this idempotency class.
-	pub const fn allows_replay(self, Failure:Failure_Class) -> bool {
+	pub const fn allows_replay(self, Failure: Failure_Class) -> bool {
 		match Failure {
 			Failure_Class::Not_Committed => true,
 

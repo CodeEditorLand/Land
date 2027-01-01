@@ -16,11 +16,10 @@
 use std::time::Duration;
 
 /// Largest exponent applied: `2^30`, so the factor fits in `u32`.
-pub const MAX_SHIFT:u32 = 30;
+pub const MAX_SHIFT: u32 = 30;
 
 /// `Base * 2^min(Attempt, 30)` clamped to `Maximum`, saturating on overflow.
-pub fn Fn(Attempt:u32, Base:Duration, Maximum:Duration) -> Duration {
-
+pub fn Fn(Attempt: u32, Base: Duration, Maximum: Duration) -> Duration {
 	if Base.is_zero() || Maximum.is_zero() {
 		return Duration::ZERO;
 	}

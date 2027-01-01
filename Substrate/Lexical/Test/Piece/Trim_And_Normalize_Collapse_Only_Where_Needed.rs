@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	let Pieces = vec![Space(), Word("a"), Space(), Space(), Word("b"), Space()];
 
 	assert_eq!(Trim(&Pieces).len(), 4);
@@ -12,56 +11,42 @@ fn Fn() {
 	assert_eq!(
 		Render::Text::Fn(&Normalize(&vec![
 			Word("foo"),
-
 			Space(),
-
 			Punct("."),
-
 			Space(),
-
 			Word("bar")
 		])),
-
 		"foo.bar"
 	);
 
 	assert_eq!(
 		Render::Text::Fn(&Normalize(&vec![
 			Word("if"),
-
 			Space(),
-
 			Piece::Group(Group_Of(Delimiter::Parenthesis, vec![Word("x")])),
 		])),
-
 		"if (x)"
 	);
 
 	assert_eq!(
 		Render::Text::Fn(&Normalize(&vec![
 			Punct("!"),
-
 			Space(),
-
 			Piece::Group(Group_Of(Delimiter::Parenthesis, vec![Word("x")])),
 		])),
-
 		"!(x)"
 	);
 
 	assert_eq!(
 		Render::Text::Fn(&Normalize(&vec![Piece::Group(Group_Of(
 			Delimiter::Parenthesis,
-
 			vec![Word("a"), Space(), Word("b")],
 		))])),
-
 		"(a b)"
 	);
 }
 
 use proc_macro2::{Span, TokenStream, TokenTree};
-
 use Lexical::Lexeme::{
 	Piece::{
 		Convert::{

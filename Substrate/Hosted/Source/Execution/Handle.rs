@@ -48,59 +48,52 @@
 /// A shared registry of the three bounded execution lanes.
 #[derive(Clone)]
 pub struct Handle {
-
-	State:Arc<State>,
+	State: Arc<State>,
 }
 
 struct State {
+	Lanes: [LaneState; 3],
 
-	Lanes:[LaneState; 3],
-
-	Tracked:AtomicUsize,
+	Tracked: AtomicUsize,
 }
 
 struct LaneState {
+	Semaphore: Arc<Semaphore>,
 
-	Semaphore:Arc<Semaphore>,
+	Capacity: usize,
 
-	Capacity:usize,
+	Waiting: AtomicU64,
 
-	Waiting:AtomicU64,
+	Submitted: AtomicU64,
 
-	Submitted:AtomicU64,
+	Completed: AtomicU64,
 
-	Completed:AtomicU64,
+	Panicked: AtomicU64,
 
-	Panicked:AtomicU64,
+	Dropped: AtomicU64,
 
-	Dropped:AtomicU64,
+	Rejected: AtomicU64,
 
-	Rejected:AtomicU64,
+	Blocking: AtomicU64,
 
-	Blocking:AtomicU64,
-
-	Direct:AtomicU64,
+	Direct: AtomicU64,
 }
 
 /// A lane refused a try-admission because all permits were held.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct Overloaded {
-
 	/// The saturated lane.
-	pub Lane:Lane,
+	pub Lane: Lane,
 
 	/// The lane's configured permit count.
-	pub Capacity:usize,
+	pub Capacity: usize,
 }
 
 impl std::fmt::Display for Overloaded {
-
-	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, Formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		write!(
 			Formatter,
-
 			"execution lane {:?} is at capacity {}",
-
 			self.Lane, self.Capacity
 		)
 	}
@@ -113,8 +106,7 @@ impl std::error::Error for Overloaded {}
 pub struct Unavailable;
 
 impl std::fmt::Display for Unavailable {
-
-	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+	fn fmt(&self, Formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter.write_str("no Tokio runtime is current for this spawn")
 	}
 }
@@ -122,53 +114,51 @@ impl std::fmt::Display for Unavailable {
 impl std::error::Error for Unavailable {}
 
 impl Handle {
-
 	/// Builds a handle with explicit `[Interactive, Normal, Background]`
 	/// capacities.
 	///
 	/// # Panics
 	///
 	/// Panics when any capacity is zero.
-	pub fn New(Capacities:[usize; 3]) -> Self {
+	pub fn New(Capacities: [usize; 3]) -> Self {
 		assert!(
 			Capacities.iter().all(|Each| *Each > 0),
-
 			"Hosted::Execution lane capacities must be positive"
 		);
 
 		Self {
-			State:Arc::new(State {
-				Lanes:std::array::from_fn(|Index| {
+			State: Arc::new(State {
+				Lanes: std::array::from_fn(|Index| {
 					LaneState {
-						Semaphore:Arc::new(Semaphore::new(Capacities[Index])),
+						Semaphore: Arc::new(Semaphore::new(Capacities[Index])),
 
-						Capacity:Capacities[Index],
+						Capacity: Capacities[Index],
 
-						Waiting:AtomicU64::new(0),
+						Waiting: AtomicU64::new(0),
 
-						Submitted:AtomicU64::new(0),
+						Submitted: AtomicU64::new(0),
 
-						Completed:AtomicU64::new(0),
+						Completed: AtomicU64::new(0),
 
-						Panicked:AtomicU64::new(0),
+						Panicked: AtomicU64::new(0),
 
-						Dropped:AtomicU64::new(0),
+						Dropped: AtomicU64::new(0),
 
-						Rejected:AtomicU64::new(0),
+						Rejected: AtomicU64::new(0),
 
-						Blocking:AtomicU64::new(0),
+						Blocking: AtomicU64::new(0),
 
-						Direct:AtomicU64::new(0),
+						Direct: AtomicU64::new(0),
 					}
 				}),
 
-				Tracked:AtomicUsize::new(0),
+				Tracked: AtomicUsize::new(0),
 			}),
 		}
 	}
 
 	/// Returns the configured permit count of `Lane`.
-	pub fn Capacity(&self, Lane:Lane) -> usize {
+	pub fn Capacity(&self, Lane: Lane) -> usize {
 		self.State.Lanes[Lane.Index()].Capacity
 	}
 
@@ -176,13 +166,12 @@ impl Handle {
 	pub async fn Submit<F>(
 		&self,
 
-		Lane:Lane,
+		Lane: Lane,
 
-		Operation:F,
+		Operation: F,
 	) -> JoinHandle<F::Output>
 	where
 		F: Future + Send + 'static,
-
 		F::Output: Send + 'static, {
 		let Permit = self.Acquire(Lane).await;
 
@@ -193,17 +182,16 @@ impl Handle {
 	pub fn Try_Submit<F>(
 		&self,
 
-		Lane:Lane,
+		Lane: Lane,
 
-		Operation:F,
+		Operation: F,
 	) -> Result<JoinHandle<F::Output>, Overloaded>
 	where
 		F: Future + Send + 'static,
-
 		F::Output: Send + 'static, {
 		let Permit = self
 			.Try_Acquire(Lane)
-			.ok_or(Overloaded { Lane, Capacity:self.Capacity(Lane) })?;
+			.ok_or(Overloaded { Lane, Capacity: self.Capacity(Lane) })?;
 
 		Ok(self.Spawn_Admitted(Lane, Permit, Operation))
 	}
@@ -212,13 +200,12 @@ impl Handle {
 	pub async fn Submit_Blocking<F, T>(
 		&self,
 
-		Lane:Lane,
+		Lane: Lane,
 
-		Work:F,
+		Work: F,
 	) -> JoinHandle<T>
 	where
 		F: FnOnce() -> T + Send + 'static,
-
 		T: Send + 'static, {
 		let Permit = self.Acquire(Lane).await;
 
@@ -229,17 +216,16 @@ impl Handle {
 	pub fn Try_Submit_Blocking<F, T>(
 		&self,
 
-		Lane:Lane,
+		Lane: Lane,
 
-		Work:F,
+		Work: F,
 	) -> Result<JoinHandle<T>, Overloaded>
 	where
 		F: FnOnce() -> T + Send + 'static,
-
 		T: Send + 'static, {
 		let Permit = self
 			.Try_Acquire(Lane)
-			.ok_or(Overloaded { Lane, Capacity:self.Capacity(Lane) })?;
+			.ok_or(Overloaded { Lane, Capacity: self.Capacity(Lane) })?;
 
 		Ok(self.Spawn_Blocking_Admitted(Lane, Permit, Work))
 	}
@@ -248,15 +234,15 @@ impl Handle {
 	pub fn Detached<F>(
 		&self,
 
-		Lane:Lane,
+		Lane: Lane,
 
-		Operation:F,
+		Operation: F,
 	) -> Result<(), Overloaded>
 	where
 		F: Future<Output = ()> + Send + 'static, {
 		let Permit = self
 			.Try_Acquire(Lane)
-			.ok_or(Overloaded { Lane, Capacity:self.Capacity(Lane) })?;
+			.ok_or(Overloaded { Lane, Capacity: self.Capacity(Lane) })?;
 
 		let _Joined = self.Spawn_Admitted(Lane, Permit, Operation);
 
@@ -271,13 +257,12 @@ impl Handle {
 	pub fn Owned<F>(
 		&self,
 
-		Lane:Lane,
+		Lane: Lane,
 
-		Operation:F,
+		Operation: F,
 	) -> Option<JoinHandle<F::Output>>
 	where
 		F: Future + Send + 'static,
-
 		F::Output: Send + 'static, {
 		let Runtime = super::Runtime::Current()?;
 
@@ -288,21 +273,20 @@ impl Handle {
 
 	/// Spawns on an explicit runtime handle without a lane permit.
 	///
-	/// Used by `Hosted::Execution::Spawn::Tauri` for work scheduled on the runtime
-	/// handle registered with Tauri's async runtime, which may be called outside a
-	/// current Tokio context.
+	/// Used by `Hosted::Execution::Spawn::Tauri` for work scheduled on the
+	/// runtime handle registered with Tauri's async runtime, which may be
+	/// called outside a current Tokio context.
 	pub fn Owned_On<F>(
 		&self,
 
-		Lane:Lane,
+		Lane: Lane,
 
-		Runtime:&tokio::runtime::Handle,
+		Runtime: &tokio::runtime::Handle,
 
-		Operation:F,
+		Operation: F,
 	) -> JoinHandle<F::Output>
 	where
 		F: Future + Send + 'static,
-
 		F::Output: Send + 'static, {
 		self.State.Lanes[Lane.Index()].Direct.fetch_add(1, Ordering::Relaxed);
 
@@ -313,15 +297,14 @@ impl Handle {
 	pub async fn Submit_With<F>(
 		&self,
 
-		Lane:Lane,
+		Lane: Lane,
 
-		Backpressure:super::Spawn::Backpressure,
+		Backpressure: super::Spawn::Backpressure,
 
-		Operation:F,
+		Operation: F,
 	) -> Result<JoinHandle<F::Output>, Overloaded>
 	where
 		F: Future + Send + 'static,
-
 		F::Output: Send + 'static, {
 		match Backpressure {
 			super::Spawn::Backpressure::Wait => {
@@ -336,7 +319,7 @@ impl Handle {
 
 	/// Returns a snapshot of lane admission and settlement metrics.
 	pub fn Metrics(&self) -> Metrics::Snapshot {
-		let Lane_Snapshot = |Index:usize| {
+		let Lane_Snapshot = |Index: usize| {
 			let LaneState = &self.State.Lanes[Index];
 
 			let Active = LaneState
@@ -344,23 +327,23 @@ impl Handle {
 				.saturating_sub(LaneState.Semaphore.available_permits());
 
 			Metrics::LaneSnapshot {
-				Capacity:LaneState.Capacity,
+				Capacity: LaneState.Capacity,
 
 				Active,
 
-				Waiting:LaneState.Waiting.load(Ordering::Relaxed) as usize,
+				Waiting: LaneState.Waiting.load(Ordering::Relaxed) as usize,
 
-				Submitted:LaneState.Submitted.load(Ordering::Relaxed),
+				Submitted: LaneState.Submitted.load(Ordering::Relaxed),
 
-				Completed:LaneState.Completed.load(Ordering::Relaxed),
+				Completed: LaneState.Completed.load(Ordering::Relaxed),
 
-				Panicked:LaneState.Panicked.load(Ordering::Relaxed),
+				Panicked: LaneState.Panicked.load(Ordering::Relaxed),
 
-				Dropped:LaneState.Dropped.load(Ordering::Relaxed),
+				Dropped: LaneState.Dropped.load(Ordering::Relaxed),
 
-				Rejected:LaneState.Rejected.load(Ordering::Relaxed),
+				Rejected: LaneState.Rejected.load(Ordering::Relaxed),
 
-				Blocking:LaneState.Blocking.load(Ordering::Relaxed),
+				Blocking: LaneState.Blocking.load(Ordering::Relaxed),
 			}
 		};
 
@@ -372,20 +355,20 @@ impl Handle {
 			.sum();
 
 		Metrics::Snapshot {
-			Interactive:Lane_Snapshot(Lane::Interactive.Index()),
+			Interactive: Lane_Snapshot(Lane::Interactive.Index()),
 
-			Normal:Lane_Snapshot(Lane::Normal.Index()),
+			Normal: Lane_Snapshot(Lane::Normal.Index()),
 
-			Background:Lane_Snapshot(Lane::Background.Index()),
+			Background: Lane_Snapshot(Lane::Background.Index()),
 
-			Tracked:self.State.Tracked.load(Ordering::Relaxed),
+			Tracked: self.State.Tracked.load(Ordering::Relaxed),
 
 			Direct,
 		}
 	}
 
 	/// Awaits one permit, counting the waiter until admission or cancellation.
-	async fn Acquire(&self, Lane:Lane) -> OwnedSemaphorePermit {
+	async fn Acquire(&self, Lane: Lane) -> OwnedSemaphorePermit {
 		let LaneState = &self.State.Lanes[Lane.Index()];
 
 		LaneState.Waiting.fetch_add(1, Ordering::Relaxed);
@@ -405,7 +388,7 @@ impl Handle {
 	}
 
 	/// Tries one permit immediately; counts `Rejected` on refusal.
-	fn Try_Acquire(&self, Lane:Lane) -> Option<OwnedSemaphorePermit> {
+	fn Try_Acquire(&self, Lane: Lane) -> Option<OwnedSemaphorePermit> {
 		let LaneState = &self.State.Lanes[Lane.Index()];
 
 		match Arc::clone(&LaneState.Semaphore).try_acquire_owned() {
@@ -423,15 +406,14 @@ impl Handle {
 	fn Spawn_Admitted<F>(
 		&self,
 
-		Lane:Lane,
+		Lane: Lane,
 
-		Permit:OwnedSemaphorePermit,
+		Permit: OwnedSemaphorePermit,
 
-		Operation:F,
+		Operation: F,
 	) -> JoinHandle<F::Output>
 	where
 		F: Future + Send + 'static,
-
 		F::Output: Send + 'static, {
 		self.State.Lanes[Lane.Index()]
 			.Submitted
@@ -439,8 +421,11 @@ impl Handle {
 
 		self.State.Tracked.fetch_add(1, Ordering::Relaxed);
 
-		let Guard =
-			SettleGuard { State:Arc::clone(&self.State), Lane, Finished:false };
+		let Guard = SettleGuard {
+			State: Arc::clone(&self.State),
+			Lane,
+			Finished: false,
+		};
 
 		tokio::spawn(super::InLane::Scope(async move {
 			let mut Guard = Guard;
@@ -461,15 +446,14 @@ impl Handle {
 	fn Spawn_Blocking_Admitted<F, T>(
 		&self,
 
-		Lane:Lane,
+		Lane: Lane,
 
-		Permit:OwnedSemaphorePermit,
+		Permit: OwnedSemaphorePermit,
 
-		Work:F,
+		Work: F,
 	) -> JoinHandle<T>
 	where
 		F: FnOnce() -> T + Send + 'static,
-
 		T: Send + 'static, {
 		let LaneState = &self.State.Lanes[Lane.Index()];
 
@@ -479,8 +463,11 @@ impl Handle {
 
 		self.State.Tracked.fetch_add(1, Ordering::Relaxed);
 
-		let Guard =
-			SettleGuard { State:Arc::clone(&self.State), Lane, Finished:false };
+		let Guard = SettleGuard {
+			State: Arc::clone(&self.State),
+			Lane,
+			Finished: false,
+		};
 
 		tokio::task::spawn_blocking(move || {
 			let mut Guard = Guard;
@@ -501,21 +488,18 @@ impl Handle {
 struct WaitingGuard<'a>(&'a AtomicU64);
 
 impl Drop for WaitingGuard<'_> {
-
 	fn drop(&mut self) { self.0.fetch_sub(1, Ordering::Relaxed); }
 }
 
 struct SettleGuard {
+	State: Arc<State>,
 
-	State:Arc<State>,
+	Lane: Lane,
 
-	Lane:Lane,
-
-	Finished:bool,
+	Finished: bool,
 }
 
 impl Drop for SettleGuard {
-
 	fn drop(&mut self) {
 		let LaneState = &self.State.Lanes[self.Lane.Index()];
 
@@ -538,7 +522,6 @@ mod Test {
 	use tokio::sync::Semaphore;
 
 	use super::Handle;
-
 	use crate::Execution::{InLane, Lane::ExecutionLane as Lane};
 
 	#[tokio::test]
@@ -547,7 +530,6 @@ mod Test {
 
 		assert_eq!(
 			Lanes.Submit(Lane::Normal, async { 7_u32 }).await.await.unwrap(),
-
 			7
 		);
 

@@ -2,15 +2,14 @@
 
 #[test]
 fn Fn() {
-
 	let Each = Sample();
 
 	assert!(Proposal::Check::Fn(&Each).is_ok());
 
 	assert_eq!(Each.Body.Digest.len(), 64);
 
-	let Parsed =
-		Proposal::Parse::Fn(&Proposal::Text::Fn(&Each)).expect("parse proposal");
+	let Parsed = Proposal::Parse::Fn(&Proposal::Text::Fn(&Each))
+		.expect("parse proposal");
 
 	assert_eq!(Each, Parsed);
 
@@ -18,10 +17,7 @@ fn Fn() {
 }
 
 use Composite::{
-	Structure::{
-		Atlas::Node::Struct as Node,
-		Proposal::Proposal as Proposal,
-	},
+	Structure::{Atlas::Node::Struct as Node, Proposal::Proposal},
 	Vocabulary::{
 		Dialect::Dialect::DialectDialect as Dialect,
 		Export::Export::ExportExport as Export,

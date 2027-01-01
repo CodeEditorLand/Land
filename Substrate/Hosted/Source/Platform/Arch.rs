@@ -10,4 +10,4 @@
 //! - Fixed at compile time; never probes the runtime host.
 
 /// The compile target's architecture (`std::env::consts::ARCH`).
-pub const Const:&str = std::env::consts::ARCH;
+pub const Const: &str = std::env::consts::ARCH;

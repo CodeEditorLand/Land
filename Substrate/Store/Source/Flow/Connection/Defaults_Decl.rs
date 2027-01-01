@@ -7,42 +7,39 @@
 /// the pipeline is inspectable, replayable and gated by
 /// `Every_Connection_Names_A_Reducer` and `Connection_Acyclic`.
 pub(super) fn Fn() -> Vec<Type> {
-
 	vec![
 		Type {
-			ID:String::from("Freeze::Run/Freeze::Derive"),
+			ID: String::from("Freeze::Run/Freeze::Derive"),
 
-			From:String::from("Freeze::Run"),
+			From: String::from("Freeze::Run"),
 
-			To:String::from("Freeze::Derive"),
+			To: String::from("Freeze::Derive"),
 
-			Kind:String::from("Compose"),
+			Kind: String::from("Compose"),
 
-			Order:1,
+			Order: 1,
 		},
-
 		Type {
-			ID:String::from("Freeze::Run/Lock::Write"),
+			ID: String::from("Freeze::Run/Lock::Write"),
 
-			From:String::from("Freeze::Run"),
+			From: String::from("Freeze::Run"),
 
-			To:String::from("Lock::Write"),
+			To: String::from("Lock::Write"),
 
-			Kind:String::from("Compose"),
+			Kind: String::from("Compose"),
 
-			Order:2,
+			Order: 2,
 		},
-
 		Type {
-			ID:String::from("Freeze::Run/Lock::Verify"),
+			ID: String::from("Freeze::Run/Lock::Verify"),
 
-			From:String::from("Freeze::Run"),
+			From: String::from("Freeze::Run"),
 
-			To:String::from("Lock::Verify"),
+			To: String::from("Lock::Verify"),
 
-			Kind:String::from("Compose"),
+			Kind: String::from("Compose"),
 
-			Order:3,
+			Order: 3,
 		},
 	]
 }

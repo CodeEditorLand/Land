@@ -1,15 +1,17 @@
 //! # LibraryStore::Runtime::Junction::All
 
 /// Resolve every need against the store, reading the artefact table once.
-pub fn Fn(Store:&Path, Needs:&[Need<'_>]) -> Result<Board::JunctionBoard, String> {
-
+pub fn Fn(
+	Store: &Path,
+	Needs: &[Need<'_>],
+) -> Result<Board::JunctionBoard, String> {
 	let Artefacts = crate::Runtime::Ask::Fn(Store)?;
 
 	let Published = Artefacts.len();
 
 	Ok(Board::JunctionBoard {
-		Junctions:{
-			let Eliminated:Vec<Junction::JunctionJunction> = Needs
+		Junctions: {
+			let Eliminated: Vec<Junction::JunctionJunction> = Needs
 				.iter()
 				.map(|Each| Resolve::Fn(Store, &Artefacts, Each))
 				.collect();

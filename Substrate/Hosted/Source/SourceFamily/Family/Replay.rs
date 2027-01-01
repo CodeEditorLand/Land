@@ -9,4 +9,4 @@
 //! - A label only; classification lives in `Classify::Fn`.
 
 /// Replay family (`Replay.json`), derived from the runtime probe ledger.
-pub const Const:&str = "Replay";
+pub const Const: &str = "Replay";

@@ -11,8 +11,7 @@
 
 /// Require every named field to be non-empty:
 /// `<Subject> needs a <Field>`.
-pub fn Fn(Subject:&str, Values:&[(&str, &str)]) -> Result<(), String> {
-
+pub fn Fn(Subject: &str, Values: &[(&str, &str)]) -> Result<(), String> {
 	for (Field, Value) in Values {
 		if Value.is_empty() {
 			return Err(format!("{Subject} needs a {Field}"));

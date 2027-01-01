@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `IdentityConfigurationRow`: one compilation's parameters - target, host, profile,
-//!   optimisation, debug, panic strategy, target features, rustflags, compiler
-//!   identity and the unresolved inputs.
+//! - `IdentityConfigurationRow`: one compilation's parameters - target, host,
+//!   profile, optimisation, debug, panic strategy, target features, rustflags,
+//!   compiler identity and the unresolved inputs.
 //! - `MUST` carry the inputs the capture could not observe in `Unresolved`
 //!   rather than omit them (mechanism: field `Unresolved:Vec<String>`).
 //! - Refuses a guessed parameter, a wall clock and a local path (mechanism:
@@ -21,8 +21,8 @@
 //! target, optimisation or panic strategy, so those parameters belong in the
 //! identity.
 //!
-//! Schema index: this file holds `Configuration::IdentityConfigurationRow` and declares its
-//! children.
+//! Schema index: this file holds `Configuration::IdentityConfigurationRow` and
+//! declares its children.
 
 pub mod Digest;
 
@@ -35,7 +35,6 @@ pub mod Read;
 /// One compilation's parameters, as a value.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct IdentityConfigurationRow {
-
 	/// The target triple the build was made for.
 	pub Target: String,
 
@@ -68,16 +67,21 @@ pub struct IdentityConfigurationRow {
 }
 
 // Carrier subject Kind for one compilation configuration row.
-Carrier::Define_Container_Kind!(ConfigurationKind, "IdentityConfiguration", IdentityConfigurationRow);
+Carrier::Define_Container_Kind!(
+	ConfigurationKind,
+	"IdentityConfiguration",
+	IdentityConfigurationRow
+);
 
-/// Canonical Container row carrying one compilation configuration row as its Body.
+/// Canonical Container row carrying one compilation configuration row as its
+/// Body.
 pub type ConfigurationContainer = Carrier::Container<ConfigurationKind>;
 
-/// Canonical Item-role alias for one compilation configuration row Container row.
+/// Canonical Item-role alias for one compilation configuration row Container
+/// row.
 pub type ConfigurationNotice = Carrier::Notice<ConfigurationKind>;
 
 impl IdentityConfigurationRow {
-
 	/// Wraps one compilation configuration row in one canonical Container row.
 	pub fn Into_Container(
 		&self,

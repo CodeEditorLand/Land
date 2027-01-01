@@ -23,7 +23,6 @@
 use std::sync::Arc;
 
 use super::{Event, Session, Submit_Outcome, Tick_Outcome};
-
 use crate::{
 	Debounce::{Arm, Dispose_Outcome, Options},
 	Time::Clock,
@@ -33,48 +32,45 @@ use crate::{
 pub struct Adapter<Deliver>
 where
 	Deliver: FnMut(Event), {
-
 	/// The debounced, skip-filtered session.
-	Session:Session,
+	Session: Session,
 
 	/// Callback invoked for every ready event.
-	Deliver:Deliver,
+	Deliver: Deliver,
 
 	/// Events handed to `Deliver`.
-	Delivered:u64,
+	Delivered: u64,
 }
 
 impl<Deliver> Adapter<Deliver>
 where
 	Deliver: FnMut(Event),
-
 {
-
 	/// Builds an adapter with an open session.
-	pub fn New(Options:Options, Deliver:Deliver) -> Self {
-		Self { Session:Session::New(Options), Deliver, Delivered:0 }
+	pub fn New(Options: Options, Deliver: Deliver) -> Self {
+		Self { Session: Session::New(Options), Deliver, Delivered: 0 }
 	}
 
 	/// Builds an adapter whose session reads an injected clock.
 	pub fn With_Clock(
-		Options:Options,
+		Options: Options,
 
-		Clock:Arc<dyn Clock>,
+		Clock: Arc<dyn Clock>,
 
-		Deliver:Deliver,
+		Deliver: Deliver,
 	) -> Self {
 		Self {
-			Session:Session::With_Clock(Options, Clock),
+			Session: Session::With_Clock(Options, Clock),
 
 			Deliver,
 
-			Delivered:0,
+			Delivered: 0,
 		}
 	}
 
 	/// Submits one event; ignored, coalesced, full and closed outcomes pass
 	/// through unchanged.
-	pub fn Notify(&mut self, Event:Event) -> Submit_Outcome {
+	pub fn Notify(&mut self, Event: Event) -> Submit_Outcome {
 		self.Session.Submit(Event)
 	}
 
@@ -82,7 +78,7 @@ where
 	pub fn Arm_After(&self) -> Option<Arm> { self.Session.Arm_After() }
 
 	/// Ticks the session and delivers every ready event to the callback.
-	pub fn Drain(&mut self, Generation:u64) -> Tick_Outcome {
+	pub fn Drain(&mut self, Generation: u64) -> Tick_Outcome {
 		let Outcome = self.Session.Tick(Generation);
 
 		if let Tick_Outcome::Ready { Events } = &Outcome {

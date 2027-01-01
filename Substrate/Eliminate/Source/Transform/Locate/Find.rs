@@ -32,48 +32,47 @@
 /// Where the one read sits, and whether its replacement must be wrapped.
 #[derive(Debug, Clone)]
 pub struct LocateFind {
-
 	/// The span of the identifier token that is the read.
-	pub Span:Span,
+	pub Span: Span,
 
 	/// True when the read sits in an operand position (a binary or unary
 	/// operand, a receiver, a field base, an index base, a callee, a `?`
 	/// base, an await base, a cast base or a reference base) and the
 	/// initialiser must be parenthesised.
-	pub Wrap:bool,
+	pub Wrap: bool,
 
 	/// True when the read is a shorthand struct field (`Type { X }`), whose
 	/// replacement must be written `X: <init>` instead of a bare expression.
-	pub Shorthand:bool,
+	pub Shorthand: bool,
 
 	/// True when the read is a `{X}` format capture inside a string literal:
 	/// the span covers the whole literal and the replacement is the literal
 	/// text with the capture renamed.
-	pub Literal:bool,
+	pub Literal: bool,
 
 	/// True when the read sits in a borrowing position (a method receiver, a
 	/// field or index base, a reference base or a deref): an impure
 	/// initialiser must not be spliced there, or its temporary dies before
 	/// the borrow does.
-	pub Borrow:bool,
+	pub Borrow: bool,
 
 	/// True when the read sits inside a macro token stream: the macro's own
 	/// expansion decides how it borrows or captures the value, so only a
 	/// literal or a bare path may be spliced there.
-	pub Macro:bool,
+	pub Macro: bool,
 
 	/// The last path segment of the macro whose token stream holds the read,
 	/// when `Macro` is true.
-	pub MacroPath:Option<String>,
+	pub MacroPath: Option<String>,
 
 	/// True when the macro token stream has an identifier or named format
 	/// capture before the read: an impure initialiser moved to this read
 	/// would then be evaluated after that earlier token.
-	pub MacroPrefix:bool,
+	pub MacroPrefix: bool,
 
 	/// True when the read sits in an operand position where a block
 	/// replacement needs parentheses to stay one expression.
-	pub Operand:bool,
+	pub Operand: bool,
 }
 
 pub mod Fn;

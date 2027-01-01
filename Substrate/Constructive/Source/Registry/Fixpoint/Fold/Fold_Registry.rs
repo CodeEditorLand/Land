@@ -25,19 +25,18 @@
 /// `COUNT`, `DIGEST` and `ALL`, and verify that `COUNT` matches the row count
 /// and `DIGEST` matches the `|`-joined cells. A mismatch is a failed
 /// settlement.
-pub fn Fn(Text:&str) -> Result<(usize, String, Vec<Vec<String>>), String> {
-
+pub fn Fn(Text: &str) -> Result<(usize, String, Vec<Vec<String>>), String> {
 	let File = syn::parse_file(Text).map_err(|Each| {
 		format!("fold: generated text does not parse: {Each}")
 	})?;
 
-	let mut Count:Option<usize> = None;
+	let mut Count: Option<usize> = None;
 
-	let mut Digest:Option<String> = None;
+	let mut Digest: Option<String> = None;
 
-	let mut Rows:Option<Vec<Vec<String>>> = None;
+	let mut Rows: Option<Vec<Vec<String>>> = None;
 
-	let mut Stored:Option<bool> = None;
+	let mut Stored: Option<bool> = None;
 
 	for Item in File.items {
 		let Item = match Item {
@@ -129,7 +128,7 @@ pub fn Fn(Text:&str) -> Result<(usize, String, Vec<Vec<String>>), String> {
 					return Err("fold: ALL is not an array literal".to_string());
 				};
 
-				let mut Folded:Vec<Vec<String>> = Vec::new();
+				let mut Folded: Vec<Vec<String>> = Vec::new();
 
 				for Elem in Each.elems {
 					let syn::Expr::Tuple(Cells) = Elem else {
@@ -139,7 +138,7 @@ pub fn Fn(Text:&str) -> Result<(usize, String, Vec<Vec<String>>), String> {
 						);
 					};
 
-					let mut Row:Vec<String> = Vec::new();
+					let mut Row: Vec<String> = Vec::new();
 
 					for Cell in Cells.elems {
 						match Cell {
@@ -233,7 +232,6 @@ pub fn Fn(Text:&str) -> Result<(usize, String, Vec<Vec<String>>), String> {
 	if Count != Rows.len() {
 		return Err(format!(
 			"fold: COUNT {Count} does not match {} folded rows",
-
 			Rows.len()
 		));
 	}
@@ -249,7 +247,7 @@ pub fn Fn(Text:&str) -> Result<(usize, String, Vec<Vec<String>>), String> {
 mod Tests {
 	/// A generated registry whose `DIGEST` is the digest of `List` and whose
 	/// `ALL` array holds `Array` verbatim.
-	fn Generated(Count:usize, List:&str, Array:&str) -> String {
+	fn Generated(Count: usize, List: &str, Array: &str) -> String {
 		let Digest = Projective::File::Digest_Of::Fn(List);
 
 		format!(
@@ -269,9 +267,20 @@ mod Tests {
 
 		assert_eq!(Count, Rows.len());
 
-		assert_eq!(Rows, vec![vec![String::from("a"), String::from("1"), String::from("true")]]);
+		assert_eq!(
+			Rows,
+			vec![vec![
+				String::from("a"),
+				String::from("1"),
+				String::from("true")
+			]]
+		);
 
-		let List = Rows.iter().map(|Cells| Cells.join("|")).collect::<Vec<_>>().join("\n");
+		let List = Rows
+			.iter()
+			.map(|Cells| Cells.join("|"))
+			.collect::<Vec<_>>()
+			.join("\n");
 
 		assert_eq!(Digest, Projective::File::Digest_Of::Fn(&List));
 	}
@@ -282,12 +291,20 @@ mod Tests {
 	fn Refuse_Mismatched_Count_Or_Digest() {
 		let Wrong_Count = Generated(2, "a|1|true", r#"("a", 1usize, true)"#);
 
-		assert!(super::Fn(&Wrong_Count).expect_err("count mismatch refused").contains("COUNT"));
+		assert!(
+			super::Fn(&Wrong_Count)
+				.expect_err("count mismatch refused")
+				.contains("COUNT")
+		);
 
 		let Wrong_Digest = Generated(1, "a|1|true", r#"("a", 1usize, true)"#)
 			.replace("DIGEST:&str = \"", "DIGEST:&str = \"tampered");
 
-		assert!(super::Fn(&Wrong_Digest).expect_err("digest mismatch refused").contains("DIGEST"));
+		assert!(
+			super::Fn(&Wrong_Digest)
+				.expect_err("digest mismatch refused")
+				.contains("DIGEST")
+		);
 	}
 
 	/// Malformed registry shapes are refused by name: non-tuple element,
@@ -321,15 +338,16 @@ mod Tests {
 
 		for (Name, Extra) in [
 			("COUNT", "pub const COUNT:usize = 0;\n"),
-
 			("DIGEST", "pub const DIGEST:&str = \"x\";\n"),
-
 			("ALL", "pub const ALL:&[(&str, &str)] = &[];\n"),
 		] {
 			let Fault = super::Fn(&format!("{Base}{Extra}"))
 				.expect_err("duplicate declaration refused");
 
-			assert!(Fault.contains(Name) && Fault.contains("more than once"), "{Name}: {Fault}");
+			assert!(
+				Fault.contains(Name) && Fault.contains("more than once"),
+				"{Name}: {Fault}"
+			);
 		}
 	}
 
@@ -343,7 +361,8 @@ mod Tests {
 			"pub const DIGEST:&str = \"{Digest}\";\npub const COUNT:usize = 3usize;\npub const STORED:bool = true;\npub const ALL:&[(&str, &str)] = &[];\n"
 		);
 
-		let (Count, Folded, Rows) = super::Fn(&Text).expect("stored table folds");
+		let (Count, Folded, Rows) =
+			super::Fn(&Text).expect("stored table folds");
 
 		assert_eq!(Count, 3);
 
@@ -358,4 +377,3 @@ mod Tests {
 		assert!(Fault.contains("must not carry compiled rows"), "{Fault}");
 	}
 }
-

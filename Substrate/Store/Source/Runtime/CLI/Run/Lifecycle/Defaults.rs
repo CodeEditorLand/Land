@@ -16,8 +16,7 @@
 /// subscription) are what the build script and the reducers read. Each
 /// family is written only when its table is empty, so running this twice is
 /// safe.
-pub fn Fn(Arguments:&[String]) {
-
+pub fn Fn(Arguments: &[String]) {
 	if Arguments.len() < 2 {
 		super::super::super::Lifecycle::Usage::Fn();
 	}
@@ -27,15 +26,12 @@ pub fn Fn(Arguments:&[String]) {
 	macro_rules! Seed {
 		($Module:ident) => {
 			if $Module::Read(Path).map(|Rows| Rows.is_empty()).unwrap_or(false)
-
 			{
 				match $Module::Write(Path, &$Module::Defaults()) {
 					Ok(Count) => {
 						println!(
 							"seed	{}	{} row(s)",
-
 							stringify!($Module),
-
 							Count
 						);
 					},
@@ -43,9 +39,7 @@ pub fn Fn(Arguments:&[String]) {
 					Err(Why) => {
 						eprintln!(
 							"seed	{}	refused: {}",
-
 							stringify!($Module),
-
 							Why
 						);
 					},
@@ -148,11 +142,9 @@ pub fn Fn(Arguments:&[String]) {
 	if crate::Interface::Host::Read(Path)
 		.map(|Rows| Rows.is_empty())
 		.unwrap_or(false)
-
 	{
 		match crate::Interface::Host::Write(
 			Path,
-
 			&crate::Interface::Host::Defaults(),
 		) {
 			Ok(Count) => println!("seed	Host	{Count} row(s)"),
@@ -164,11 +156,9 @@ pub fn Fn(Arguments:&[String]) {
 	if crate::Interface::Host::Declaration::Entry::Read(Path)
 		.map(|Rows| Rows.is_empty())
 		.unwrap_or(false)
-
 	{
 		match crate::Interface::Host::Declaration::Entry::Write(
 			Path,
-
 			&crate::Interface::Host::Declaration::Entry::Defaults(),
 		) {
 			Ok(Count) => println!("seed	Host_Entry	{Count} row(s)"),

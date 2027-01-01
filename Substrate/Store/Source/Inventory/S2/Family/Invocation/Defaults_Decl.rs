@@ -2,23 +2,22 @@
 
 /// The stored seed invocation: the boot `Advance` call of the `Texted` shape.
 pub(super) fn Fn() -> Vec<Type> {
-
 	let mut Row = Type {
-		Args:vec![String::from("Phase")],
+		Args: vec![String::from("Phase")],
 
-		Digest:String::new(),
+		Digest: String::new(),
 
-		ID:String::from("Boot.Advance.Invoke"),
+		ID: String::from("Boot.Advance.Invoke"),
 
-		Result:String::from("pending"),
+		Result: String::from("pending"),
 
-		Seq:1,
+		Seq: 1,
 
-		Sequence:String::from("S2Sequence/Boot.Advance"),
+		Sequence: String::from("S2Sequence/Boot.Advance"),
 
-		Shape:String::from("S2Shape/Texted"),
+		Shape: String::from("S2Shape/Texted"),
 
-		Site:String::from(
+		Site: String::from(
 			"Element/Rest/Configuration/Source/Rewrite/Program/Boot/Main.ts:\
 			 51",
 		),

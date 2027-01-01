@@ -1,7 +1,6 @@
 //! # Build::Build::Lines: Build::Lines
 
 impl Build {
-
 	/// Render the Cargo directive lines in stable order.
 	pub fn Lines(&self) -> Vec<String> {
 		let mut Out = Vec::new();

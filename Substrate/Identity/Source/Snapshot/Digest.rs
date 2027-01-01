@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Schema::IdentitySchema, Profile::IdentityProfile, &super::Struct) -> Digest::IdentityDigest`: seals
-//!   one snapshot's package-scoped `Tree` under the `Revision` question, the
-//!   given schema and profile.
+//! - `Fn(Schema::IdentitySchema, Profile::IdentityProfile, &super::Struct) ->
+//!   Digest::IdentityDigest`: seals one snapshot's package-scoped `Tree` under
+//!   the `Revision` question, the given schema and profile.
 //! - `MUST NOT` take the digest under the build key's domain.
 //! - `MUST` derive the domain name from `Domain::Name` so a schema-2 digest
 //!   names its profile.
@@ -18,15 +18,17 @@
 
 /// The revision digest of one snapshot.
 pub fn Fn(
-	Schema:Schema::IdentitySchema,
+	Schema: Schema::IdentitySchema,
 
-	Profile:Profile::IdentityProfile,
+	Profile: Profile::IdentityProfile,
 
-	Snapshot:&super::IdentitySnapshotRow,
+	Snapshot: &super::IdentitySnapshotRow,
 ) -> Digest::IdentityDigest {
-
-	let Name =
-		Domain::Name::Fn(Domain::Question::DomainQuestion::Revision, &Schema, Profile);
+	let Name = Domain::Name::Fn(
+		Domain::Question::DomainQuestion::Revision,
+		&Schema,
+		Profile,
+	);
 
 	Seal::Fn(Profile, &Name, &Snapshot.Tree)
 }

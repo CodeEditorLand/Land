@@ -4,12 +4,11 @@
 /// evidence that admitted it.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct ProviderQualification {
-
 	/// The `Division/Operation` address the qualification covers.
-	pub Operation:String,
+	pub Operation: String,
 
 	/// The evidence (receipt, gate or digest) that qualified the provider.
-	pub Evidence:String,
+	pub Evidence: String,
 }
 
 pub mod Check;

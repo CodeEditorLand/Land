@@ -10,11 +10,10 @@
 //! - Refuses a path deeper than the 30 levels.
 
 /// Rows inside the cell of `Parts` (`Cell::Cell_Of_Path`).
-pub fn Fn<'a, T:super::super::Row::Path_Row::RowPath_Row>(
-	Rows:&'a [T],
+pub fn Fn<'a, T: super::super::Row::Path_Row::RowPath_Row>(
+	Rows: &'a [T],
 
-	Parts:&[&str],
+	Parts: &[&str],
 ) -> Result<Vec<&'a T>, String> {
-
 	Ok(super::In::Fn(Rows, crate::Cell::Embed::Cell_Of_Path::Fn(Parts)?))
 }

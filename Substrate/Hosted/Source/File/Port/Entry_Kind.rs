@@ -16,7 +16,6 @@
 /// The kind of one filesystem entry.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum PortEntry_Kind {
-
 	/// A regular file.
 	File,
 
@@ -31,7 +30,6 @@ pub enum PortEntry_Kind {
 }
 
 impl PortEntry_Kind {
-
 	/// The canonical lowercase spelling.
 	pub const fn As_Str(self) -> &'static str {
 		match self {
@@ -46,7 +44,7 @@ impl PortEntry_Kind {
 	}
 
 	/// Maps an OS file type without following symbolic links.
-	pub fn From_File_Type(File_Type:&std::fs::FileType) -> Self {
+	pub fn From_File_Type(File_Type: &std::fs::FileType) -> Self {
 		if File_Type.is_symlink() {
 			Self::Symbolic_Link
 		} else if File_Type.is_dir() {

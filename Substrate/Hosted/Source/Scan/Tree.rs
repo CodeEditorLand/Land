@@ -23,8 +23,8 @@
 //!   (`Target`, `target`, `node_modules`, `.git`, `bin`, `obj`, `dist`, `out`).
 //! - `MUST` keep every digest text and manifest byte identical to the raw
 //!   `Hosted::Digest::Bytes` computation over the same rows; `Build` streams
-//!   each row into the SHA-256 hasher while filling the manifest buffer, so
-//!   the manifest is hashed in one pass.
+//!   each row into the SHA-256 hasher while filling the manifest buffer, so the
+//!   manifest is hashed in one pass.
 //!
 //! ## Limits
 //!
@@ -52,62 +52,59 @@ use crate::Derivation::Incremental::{
 	Workers,
 };
 
-const SKIP_DIRECTORIES:&[&str] =
+const SKIP_DIRECTORIES: &[&str] =
 	&["Target", "target", "node_modules", ".git", "bin", "obj", "dist", "out"];
 
 #[derive(serde::Serialize, serde::Deserialize)]
 struct Directory_Payload {
+	Manifest: String,
 
-	Manifest:String,
+	SHA256: String,
 
-	SHA256:String,
-
-	Bytes:u64,
+	Bytes: u64,
 }
 
-fn Count(Counter:&AtomicU64) { Counter.fetch_add(1, Ordering::Relaxed); }
+fn Count(Counter: &AtomicU64) { Counter.fetch_add(1, Ordering::Relaxed); }
 
 /// SHA-256 and byte length of one file.
-pub fn File(Path:&Path) -> Result<(String, u64), String> {
-
+pub fn File(Path: &Path) -> Result<(String, u64), String> {
 	super::File::Digest(Path)
 		.map_err(|Why| format!("{}: {Why}", Path.display()))
 }
 
-fn Files_Of(Base:&Path) -> Result<Vec<(String, PathBuf)>, String> {
-
+fn Files_Of(Base: &Path) -> Result<Vec<(String, PathBuf)>, String> {
 	let Options = super::Options::ScanOptionsRow {
-		Extensions:&[],
+		Extensions: &[],
 
-		Suffixes:&[],
+		Suffixes: &[],
 
-		Skip_Directories:SKIP_DIRECTORIES,
+		Skip_Directories: SKIP_DIRECTORIES,
 
-		Skip_Directory_Prefix:&[],
+		Skip_Directory_Prefix: &[],
 
-		Skip_File:None,
+		Skip_File: None,
 
-		Excluded:&[],
+		Excluded: &[],
 
-		Root:None,
+		Root: None,
 
-		Max_Bytes:None,
+		Max_Bytes: None,
 
-		Follow_Links:false,
+		Follow_Links: false,
 
-		Refuse_Errors:true,
+		Refuse_Errors: true,
 	};
 
 	let Paths = super::Files::Try(Base, &Options)?;
 
-	let mut Out:Vec<(String, PathBuf)> = Vec::with_capacity(Paths.len());
+	let mut Out: Vec<(String, PathBuf)> = Vec::with_capacity(Paths.len());
 
 	for Path in Paths {
 		let Relative = Path
 			.strip_prefix(Base)
 			.map_err(|Why| format!("{}: {Why}", Path.display()))?;
 
-		let Parts:Vec<String> = Relative
+		let Parts: Vec<String> = Relative
 			.components()
 			.map(|Each| Each.as_os_str().to_string_lossy().into_owned())
 			.collect();
@@ -122,8 +119,7 @@ fn Files_Of(Base:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 
 /// The directory fingerprint digest over sorted `(relative-path, Stamp)` rows,
 /// or `None` when a stamp is untrusted.
-pub fn Fingerprint_Of(Directory:&Path) -> Result<Option<String>, String> {
-
+pub fn Fingerprint_Of(Directory: &Path) -> Result<Option<String>, String> {
 	let Files = Files_Of(Directory)?;
 
 	Fingerprint(&Files)
@@ -131,8 +127,7 @@ pub fn Fingerprint_Of(Directory:&Path) -> Result<Option<String>, String> {
 
 /// The digest of every `(relative-path, Stamp)` row, or `None` when a stamp is
 /// untrusted (then the directory result is never cached).
-fn Fingerprint(Files:&[(String, PathBuf)]) -> Result<Option<String>, String> {
-
+fn Fingerprint(Files: &[(String, PathBuf)]) -> Result<Option<String>, String> {
 	let mut Builder = crate::Digest::Stream::DigestStream::New();
 
 	for (Relative, Path) in Files {
@@ -143,8 +138,9 @@ fn Fingerprint(Files:&[(String, PathBuf)]) -> Result<Option<String>, String> {
 			return Ok(None);
 		}
 
-		let Row = crate::FactScan::Digest::JSON::Fn(&(Relative.as_str(), &Stamp))
-			.unwrap_or_default();
+		let Row =
+			crate::FactScan::Digest::JSON::Fn(&(Relative.as_str(), &Stamp))
+				.unwrap_or_default();
 
 		Builder.Update(Row.as_bytes());
 
@@ -155,12 +151,10 @@ fn Fingerprint(Files:&[(String, PathBuf)]) -> Result<Option<String>, String> {
 }
 
 fn Build(
-	Files:&[(String, PathBuf)],
+	Files: &[(String, PathBuf)],
 ) -> Result<super::Cache::Directory_Record, String> {
-
 	let Digests =
 		match Parallel_Try_Map(Files, Workers(), |_, Each| File(&Each.1), None)
-
 		{
 			Map_Outcome::Completed(Values) => Values,
 
@@ -171,11 +165,11 @@ fn Build(
 			},
 		};
 
-	let mut Buffer:Vec<u8> = Vec::new();
+	let mut Buffer: Vec<u8> = Vec::new();
 
 	let mut Stream = crate::Digest::Stream::DigestStream::New();
 
-	let mut Total:u64 = 0;
+	let mut Total: u64 = 0;
 
 	for ((Relative, _), (SHA, Bytes)) in Files.iter().zip(Digests) {
 		Buffer.extend_from_slice(Relative.as_bytes());
@@ -200,25 +194,23 @@ fn Build(
 	let SHA256 = Stream.Finish();
 
 	Ok(super::Cache::Directory_Record {
-		Fingerprint:String::new(),
+		Fingerprint: String::new(),
 
-		Manifest:Arc::new(Buffer),
+		Manifest: Arc::new(Buffer),
 
 		SHA256,
 
-		Bytes:Total,
+		Bytes: Total,
 	})
 }
 
-fn Rows(Files:&[(String, PathBuf)]) -> Result<(String, u64), String> {
-
+fn Rows(Files: &[(String, PathBuf)]) -> Result<(String, u64), String> {
 	let Record = Build(Files)?;
 
 	Ok((Record.SHA256, Record.Bytes))
 }
 
-fn Record(Dir:&Path) -> Result<super::Cache::Directory_Record, String> {
-
+fn Record(Dir: &Path) -> Result<super::Cache::Directory_Record, String> {
 	let Files = Files_Of(Dir)?;
 
 	let Fingerprint = match Fingerprint(&Files)? {
@@ -239,13 +231,13 @@ fn Record(Dir:&Path) -> Result<super::Cache::Directory_Record, String> {
 				Count(&super::Metrics::Shared().Directory_Hits);
 
 				return Ok(super::Cache::Directory_Record {
-					Fingerprint:Fingerprint.clone(),
+					Fingerprint: Fingerprint.clone(),
 
-					Manifest:Record.Manifest.clone(),
+					Manifest: Record.Manifest.clone(),
 
-					SHA256:Record.SHA256.clone(),
+					SHA256: Record.SHA256.clone(),
 
-					Bytes:Record.Bytes,
+					Bytes: Record.Bytes,
 				});
 			}
 		}
@@ -263,11 +255,8 @@ fn Record(Dir:&Path) -> Result<super::Cache::Directory_Record, String> {
 
 			match crate::Cache::Key::Key::Of(
 				super::Cache::Namespace,
-
 				&Name,
-
 				super::Cache::Directory_Producer,
-
 				&Fingerprint,
 			) {
 				Ok(Key) => Some(Key),
@@ -289,30 +278,28 @@ fn Record(Dir:&Path) -> Result<super::Cache::Directory_Record, String> {
 				Count(&super::Metrics::Shared().Directory_Persisted_Hits);
 
 				let Record = super::Cache::Directory_Record {
-					Fingerprint:Fingerprint.clone(),
+					Fingerprint: Fingerprint.clone(),
 
-					Manifest:Arc::new(Payload.Manifest.into_bytes()),
+					Manifest: Arc::new(Payload.Manifest.into_bytes()),
 
-					SHA256:Payload.SHA256,
+					SHA256: Payload.SHA256,
 
-					Bytes:Payload.Bytes,
+					Bytes: Payload.Bytes,
 				};
 
 				let mut State = super::Cache::Lock();
 
 				super::Cache::Put_Directory(
 					&mut State,
-
 					Dir.to_path_buf(),
-
 					super::Cache::Directory_Record {
-						Fingerprint:Record.Fingerprint.clone(),
+						Fingerprint: Record.Fingerprint.clone(),
 
-						Manifest:Record.Manifest.clone(),
+						Manifest: Record.Manifest.clone(),
 
-						SHA256:Record.SHA256.clone(),
+						SHA256: Record.SHA256.clone(),
 
-						Bytes:Record.Bytes,
+						Bytes: Record.Bytes,
 					},
 				);
 
@@ -334,29 +321,27 @@ fn Record(Dir:&Path) -> Result<super::Cache::Directory_Record, String> {
 
 		super::Cache::Put_Directory(
 			&mut State,
-
 			Dir.to_path_buf(),
-
 			super::Cache::Directory_Record {
-				Fingerprint:Fingerprint.clone(),
+				Fingerprint: Fingerprint.clone(),
 
-				Manifest:Record.Manifest.clone(),
+				Manifest: Record.Manifest.clone(),
 
-				SHA256:Record.SHA256.clone(),
+				SHA256: Record.SHA256.clone(),
 
-				Bytes:Record.Bytes,
+				Bytes: Record.Bytes,
 			},
 		);
 	}
 
 	if let (Some(Manager), Some(Key)) = (&Persistent, &Persistent_Key) {
 		let Payload = Directory_Payload {
-			Manifest:String::from_utf8_lossy(Record.Manifest.as_slice())
+			Manifest: String::from_utf8_lossy(Record.Manifest.as_slice())
 				.into_owned(),
 
-			SHA256:Record.SHA256.clone(),
+			SHA256: Record.SHA256.clone(),
 
-			Bytes:Record.Bytes,
+			Bytes: Record.Bytes,
 		};
 
 		match Manager.Write(Key, &Payload) {
@@ -370,8 +355,7 @@ fn Record(Dir:&Path) -> Result<super::Cache::Directory_Record, String> {
 }
 
 /// Digest one directory tree.
-pub fn Directory(Dir:&Path) -> Result<(String, u64), String> {
-
+pub fn Directory(Dir: &Path) -> Result<(String, u64), String> {
 	let Record = Record(Dir)?;
 
 	Ok((Record.SHA256, Record.Bytes))
@@ -379,16 +363,14 @@ pub fn Directory(Dir:&Path) -> Result<(String, u64), String> {
 
 /// The canonical manifest bytes of one directory tree: the exact bytes
 /// `Directory` hashes.
-pub fn Manifest(Dir:&Path) -> Result<Vec<u8>, String> {
-
+pub fn Manifest(Dir: &Path) -> Result<Vec<u8>, String> {
 	let Record = Record(Dir)?;
 
 	Ok(Record.Manifest.as_ref().clone())
 }
 
 /// Digest the files matched by one root-relative glob pattern.
-pub fn Glob(Root:&Path, Pattern:&str) -> Result<(String, u64), String> {
-
+pub fn Glob(Root: &Path, Pattern: &str) -> Result<(String, u64), String> {
 	let Glob = globset::Glob::new(Pattern)
 		.map_err(|Why| format!("glob `{Pattern}`: {Why}"))?;
 
@@ -412,7 +394,7 @@ pub fn Glob(Root:&Path, Pattern:&str) -> Result<(String, u64), String> {
 		return Ok((String::new(), 0));
 	}
 
-	let mut Matched:Vec<(String, PathBuf)> = Vec::new();
+	let mut Matched: Vec<(String, PathBuf)> = Vec::new();
 
 	for (Relative, Path) in Files_Of(&Base)? {
 		let Full = match Base_Relative.is_empty() {

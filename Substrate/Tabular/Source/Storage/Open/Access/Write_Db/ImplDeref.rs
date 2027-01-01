@@ -1,7 +1,6 @@
 //! # Tabular::Storage::Open::Access::Write_Db::ImplDeref: ImplDeref
 
 impl Deref for super::AccessWrite_Db {
-
 	type Target = Database;
 
 	fn deref(&self) -> &Database { &self.Inner }

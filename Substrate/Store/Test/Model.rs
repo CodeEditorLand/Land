@@ -12,8 +12,8 @@
 //!   files, and skip a file whose UTF-8 read fails whole.
 //! - The generated requirements projection, the Store source domain-name scan
 //!   (`store-domain-names`) and the Tabular template lexeme gate
-//!   (`tabular-template-lexeme`) are owned by Maintain Validate, not by
-//!   ad-hoc source-text tests here.
+//!   (`tabular-template-lexeme`) are owned by Maintain Validate, not by ad-hoc
+//!   source-text tests here.
 //!
 //! ## Limits
 //!

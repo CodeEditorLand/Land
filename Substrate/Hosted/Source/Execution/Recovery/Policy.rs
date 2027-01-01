@@ -29,67 +29,64 @@ use super::{
 	Policies,
 	Retryability,
 };
-
 use crate::Backoff::Policy::Policy as Backoff_Policy;
 
 /// One resolved recovery policy for an operation class.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Policy {
-
 	/// Operation family that owns this policy.
-	pub Class:OperationClass,
+	pub Class: OperationClass,
 
 	/// Recovery action for a failure.
-	pub Action:Action,
+	pub Action: Action,
 
 	/// Recovery action when retry is unavailable or exhausted.
-	pub Exhausted:Action,
+	pub Exhausted: Action,
 
 	/// Whether this class permits automatic retries at all.
-	pub Retryability:Retryability,
+	pub Retryability: Retryability,
 
 	/// Whether replaying a failed operation can duplicate its effect.
-	pub Idempotency:Idempotency,
+	pub Idempotency: Idempotency,
 
 	/// Shared backoff budget, timeout and attempt ceilings.
-	pub Budget:Backoff_Policy,
+	pub Budget: Backoff_Policy,
 
 	/// Jitter applied to the bounded backoff delay.
-	pub Jitter:Jitter,
+	pub Jitter: Jitter,
 
 	/// Stable taxonomy code reported with the decision.
-	pub Diagnostic_Code:&'static str,
+	pub Diagnostic_Code: &'static str,
 
 	/// Documented fallback route; empty when the class has none.
-	pub Fallback_Route:&'static str,
+	pub Fallback_Route: &'static str,
 }
 
 impl Policy {
-
 	/// Resolve the one authored policy for `Class`.
-	pub fn Resolve(Class:OperationClass) -> Self {
+	pub fn Resolve(Class: OperationClass) -> Self {
 		let Row = Policies.iter().find(|Each| Each.Class == Class).expect(
 			"every recovery operation class has one authored policy row",
 		);
 
 		Self {
-			Class:Row.Class,
+			Class: Row.Class,
 
-			Action:Row.Action,
+			Action: Row.Action,
 
-			Exhausted:Row.Exhausted,
+			Exhausted: Row.Exhausted,
 
-			Retryability:Row.Retryability,
+			Retryability: Row.Retryability,
 
-			Idempotency:Row.Idempotency,
+			Idempotency: Row.Idempotency,
 
-			Budget:Backoff_Policy::Resolve(Row.Backoff_Class),
+			Budget: Backoff_Policy::Resolve(Row.Backoff_Class),
 
-			Jitter:Row.Jitter,
+			Jitter: Row.Jitter,
 
-			Diagnostic_Code:Row.Diagnostic_Code,
+			Diagnostic_Code: Row.Diagnostic_Code,
 
-			Fallback_Route:Row.Fallback_Route,
+			Fallback_Route: Row.Fallback_Route,
 		}
 	}
 
@@ -97,12 +94,12 @@ impl Policy {
 	pub fn Max_Attempts(&self) -> u32 { self.Budget.MaxAttempts }
 
 	/// The shared exponential backoff after the 1-based failed attempt.
-	pub fn Backoff(&self, Failed_Attempt:u32) -> Duration {
+	pub fn Backoff(&self, Failed_Attempt: u32) -> Duration {
 		self.Budget.Backoff(Failed_Attempt.max(1))
 	}
 
 	/// The jittered delay after the 1-based failed attempt.
-	pub fn Delay(&self, Failed_Attempt:u32, Seed:u64) -> Duration {
+	pub fn Delay(&self, Failed_Attempt: u32, Seed: u64) -> Duration {
 		let Attempt = Failed_Attempt.max(1);
 
 		self.Jitter.Apply(self.Budget.Backoff(Attempt), Attempt, Seed)
@@ -113,15 +110,14 @@ impl Policy {
 	pub fn Should_Retry(
 		&self,
 
-		Failure:Failure_Class,
+		Failure: Failure_Class,
 
-		Attempts_Used:u32,
+		Attempts_Used: u32,
 	) -> bool {
 		self.Action == Action::Retry
 			&& self.Retryability == Retryability::Retryable
 			&& Attempts_Used < self.Budget.MaxAttempts
 			&& Failure.is_retryable()
-
 			&& self.Idempotency.allows_replay(Failure)
 	}
 }

@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Group::TreeGroup` MUST carry the delimiter and child pieces; `Piece::LexemePiece`
-//!   MUST be either one leaf or one group.
+//! - `Group::TreeGroup` MUST carry the delimiter and child pieces;
+//!   `Piece::LexemePiece` MUST be either one leaf or one group.
 //!
 //! ## Limits
 //!

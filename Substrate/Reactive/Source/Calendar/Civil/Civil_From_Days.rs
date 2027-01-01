@@ -8,8 +8,7 @@
 //!
 //! - Proleptic Gregorian arithmetic only.
 
-pub fn Fn(Days:i64) -> (i64, i64, i64) {
-
+pub fn Fn(Days: i64) -> (i64, i64, i64) {
 	let Z = Days + 719_468;
 
 	let Era = if Z >= 0 { Z } else { Z - 146_096 } / 146_097;

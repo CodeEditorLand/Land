@@ -12,15 +12,14 @@
 //! - An unreadable snapshot skips the check.
 
 /// Every claim's needs are published and poll.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	// Every claim in the store has its needs satisfied: Poll answers whether
 	// the producer's artefact is published and its bytes still match the
 	// record's digest.
 	if let Ok(Snapshot) = crate::Foundation::Snapshot::Load::Fn(Store) {
-		let mut Elements:Vec<String> =
+		let mut Elements: Vec<String> =
 			Snapshot.Claims.iter().map(|Each| Each.Element.clone()).collect();
 
 		Elements.sort();
@@ -28,17 +27,17 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		Elements.dedup();
 
 		for Element in Elements {
-			let Needs:Vec<crate::Runtime::Poll::Need::PollNeed> = Snapshot
+			let Needs: Vec<crate::Runtime::Poll::Need::PollNeed> = Snapshot
 				.Claims
 				.iter()
 				.filter(|Each| Each.Element == Element)
 				.map(|Each| {
 					crate::Runtime::Poll::Need::PollNeed {
-						From:Each.From.as_str(),
+						From: Each.From.as_str(),
 
-						Kind:Each.Kind.as_str(),
+						Kind: Each.Kind.as_str(),
 
-						Variant:Each.Variant.as_str(),
+						Variant: Each.Variant.as_str(),
 					}
 				})
 				.collect();
@@ -48,14 +47,10 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					if !Readiness.Ready {
 						Out.push(One(
 							"Every_Element_Publishes_And_Polls",
-
 							&Element,
-
 							"Error",
-
 							&format!(
 								"needs not published: {}",
-
 								Readiness.Waiting.join(", ")
 							),
 						));
@@ -65,11 +60,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				Err(Why) => {
 					Out.push(One(
 						"Every_Element_Publishes_And_Polls",
-
 						&Element,
-
 						"Error",
-
 						&Why,
 					))
 				},

@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	assert!(Position::New(0).Is_Start());
 
 	assert!(!Position::New(1).Is_Start());

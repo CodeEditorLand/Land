@@ -2,25 +2,23 @@
 
 /// Collect every write target and every binding declaration in the program.
 pub(in crate::Stage::TypeScript) fn Fn(
-	Semantic:&Semantic<'_>,
+	Semantic: &Semantic<'_>,
 ) -> Hazards::AnalysisHazards {
-
 	let Scoping = Semantic.scoping();
 
 	let Nodes = Semantic.nodes();
 
-	let mut Writes:Vec<(String, Span)> = Vec::new();
+	let mut Writes: Vec<(String, Span)> = Vec::new();
 
-	let mut Bindings:Vec<(String, Span)> = Vec::new();
+	let mut Bindings: Vec<(String, Span)> = Vec::new();
 
-	let mut Refs:Vec<(String, Span)> = Vec::new();
+	let mut Refs: Vec<(String, Span)> = Vec::new();
 
 	for SymbolId in Scoping.symbol_ids() {
 		let Name = Scoping.symbol_name(SymbolId).to_string();
 
 		Bindings.push((
 			Name.clone(),
-
 			Nodes.get_node(Scoping.symbol_declaration(SymbolId)).span(),
 		));
 

@@ -10,18 +10,17 @@
 
 /// One text node.
 pub(in crate::Markdown::Table::Format) fn Fn(
-	Text:String,
+	Text: String,
 ) -> super::Node::MarkupNode {
-
 	super::Node::MarkupNode {
-		Attrs:Vec::new(),
+		Attrs: Vec::new(),
 
-		Children:Vec::new(),
+		Children: Vec::new(),
 
-		Name:String::new(),
+		Name: String::new(),
 
-		SelfClosing:false,
+		SelfClosing: false,
 
-		Text:Some(Text),
+		Text: Some(Text),
 	}
 }

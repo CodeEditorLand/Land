@@ -3,9 +3,8 @@
 /// One `S2Shape` per schema declaration: interfaces/types/classes become
 /// `Shape`, enums become `Atom`; arity is the member count, the cover/path is
 /// the name's level-4 cell, the emit digest is the declaration's identity.
-pub fn Fn(Schemas:&[Schema::Type]) -> Vec<S2::Family::Shape::Type> {
-
-	let mut Out:Vec<S2::Family::Shape::Type> = Vec::new();
+pub fn Fn(Schemas: &[Schema::Type]) -> Vec<S2::Family::Shape::Type> {
+	let mut Out: Vec<S2::Family::Shape::Type> = Vec::new();
 
 	for Each in Schemas {
 		let Kind = match Each.Kind.as_str() {
@@ -16,9 +15,7 @@ pub fn Fn(Schemas:&[Schema::Type]) -> Vec<S2::Family::Shape::Type> {
 
 		let Emit = Operational::Seal::Digest::Fn(&[
 			&Each.ID,
-
 			&Each.Name,
-
 			Each.SourceSHA256.as_deref().unwrap_or(""),
 		]);
 
@@ -29,23 +26,23 @@ pub fn Fn(Schemas:&[Schema::Type]) -> Vec<S2::Family::Shape::Type> {
 				});
 
 		let mut Shape = S2::Family::Shape::Type {
-			Arity:Each.Members.len() as u16,
+			Arity: Each.Members.len() as u16,
 
-			Digest:String::new(),
+			Digest: String::new(),
 
-			Emit_Digest:Emit,
+			Emit_Digest: Emit,
 
-			ID:format!("S2Shape/{}", Each.Name),
+			ID: format!("S2Shape/{}", Each.Name),
 
-			Kind:String::from(Kind),
+			Kind: String::from(Kind),
 
-			Name:Each.Name.clone(),
+			Name: Each.Name.clone(),
 
-			Path:Cell.clone(),
+			Path: Cell.clone(),
 
-			Region:Cell.clone(),
+			Region: Cell.clone(),
 
-			Status:String::from("Draft"),
+			Status: String::from("Draft"),
 		};
 
 		Shape.Digest = S2::Family::Shape::Digest_For::Fn(&Shape);

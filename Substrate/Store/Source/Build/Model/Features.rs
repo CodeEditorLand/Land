@@ -2,14 +2,13 @@
 
 /// Render the Features projection.
 pub fn Fn(
-	Element:&str,
+	Element: &str,
 
-	Revision:&str,
+	Revision: &str,
 
-	Rows:&[crate::Contract::Feature::Type],
+	Rows: &[crate::Contract::Feature::Type],
 ) -> String {
-
-	let Table:Vec<Vec<String>> = Rows
+	let Table: Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
 			vec![
@@ -30,13 +29,9 @@ pub fn Fn(
 
 	Projective::Render::Render::Fn(
 		Element,
-
 		"Features",
-
 		Revision,
-
 		&["ID", "Element", "Capability", "Reducer", "Macro", "Type", "Rails"],
-
 		&Table,
 	)
 }

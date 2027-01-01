@@ -2,54 +2,51 @@
 
 #[test]
 fn Fn() {
-
 	let Type = Tabular::Record::Descriptor::Ontology::Build(
 		Tabular::Record::Descriptor::Ontology::Inputs {
-			Name:"Probe",
+			Name: "Probe",
 
-			Schema:"Probe@1",
+			Schema: "Probe@1",
 
-			Table:"Source",
+			Table: "Source",
 
-			Subject:"Test",
+			Subject: "Test",
 
-			Shard:"Foundation",
+			Shard: "Foundation",
 
-			Reads:&[],
+			Reads: &[],
 
-			Message:"none",
+			Message: "none",
 
-			Title:"Probes",
+			Title: "Probes",
 
-			Projection:None,
+			Projection: None,
 
-			Visibility:"Public",
+			Visibility: "Public",
 
-			Event:false,
+			Event: false,
 
-			Field:&["ID", "Tags"],
+			Field: &["ID", "Tags"],
 
-			Check:"Probe_Consistent",
+			Check: "Probe_Consistent",
 
-			Key_Mode:"Full",
+			Key_Mode: "Full",
 		},
 	);
 
 	let Family_Descriptor = Descriptor::New(
 		Type,
-
 		Tabular::Storage::Table::Structure::Record::Source::Const,
-
 		Tabular::Record::Descriptor::Hooks {
-			Count:Zero_Count,
+			Count: Zero_Count,
 
-			IDs:No_IDs,
+			IDs: No_IDs,
 
-			Rows:No_Rows,
+			Rows: No_Rows,
 
-			Eval:No_Eval,
+			Eval: No_Eval,
 
-			Consistent:No_Consistent,
+			Consistent: No_Consistent,
 		},
 	);
 
@@ -83,7 +80,6 @@ use Projective::{
 		Table::Fn as Table,
 	},
 };
-
 use Tabular::Record::Descriptor::RecordDescriptor as Descriptor;
 
 use crate::Support::{

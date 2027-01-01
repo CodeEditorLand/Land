@@ -6,28 +6,23 @@
 ///
 /// Returns the same structured faults as `Call::Argument::Fn`.
 pub fn Fn(
-	Source:&str,
+	Source: &str,
 
-	FilePath:&str,
+	FilePath: &str,
 
-	Callee:&str,
+	Callee: &str,
 
-	Index:usize,
+	Index: usize,
 
-	Value:&str,
+	Value: &str,
 ) -> Result<String, Fault> {
-
 	let Replacement = Emit::String::Fn(Value);
 
 	crate::TypeScript::Rewrite::Call::Argument::Fn(
 		Source,
-
 		FilePath,
-
 		Callee,
-
 		Index,
-
 		&Replacement,
 	)
 }

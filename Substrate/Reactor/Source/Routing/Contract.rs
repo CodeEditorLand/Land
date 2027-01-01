@@ -5,97 +5,95 @@ use super::Kind;
 /// Behavioural requirements for one surface.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Contract {
-
 	/// Request, notification, event or stream shape.
-	pub kind:Kind,
+	pub kind: Kind,
 
 	/// Whether relative delivery order is observable.
-	pub ordered:bool,
+	pub ordered: bool,
 
 	/// Whether the operation supports cooperative cancellation.
-	pub cancellable:bool,
+	pub cancellable: bool,
 
 	/// Whether the operation may change observable state.
-	pub mutating:bool,
+	pub mutating: bool,
 
 	/// Whether repeating the operation has the same effect as doing it once.
-	pub idempotent:bool,
+	pub idempotent: bool,
 }
 
 impl Contract {
-
 	/// A conservative unary request contract.
 	pub const fn Request() -> Self {
 		Self {
-			kind:Kind::Request,
+			kind: Kind::Request,
 
-			ordered:false,
+			ordered: false,
 
-			cancellable:true,
+			cancellable: true,
 
-			mutating:true,
+			mutating: true,
 
-			idempotent:false,
+			idempotent: false,
 		}
 	}
 
 	/// A read-only request that may safely be repeated.
 	pub const fn ReadOnlyRequest() -> Self {
 		Self {
-			kind:Kind::Request,
+			kind: Kind::Request,
 
-			ordered:false,
+			ordered: false,
 
-			cancellable:true,
+			cancellable: true,
 
-			mutating:false,
+			mutating: false,
 
-			idempotent:true,
+			idempotent: true,
 		}
 	}
 
 	/// A fire-and-forget notification.
 	pub const fn Notification() -> Self {
 		Self {
-			kind:Kind::Notification,
+			kind: Kind::Notification,
 
-			ordered:true,
+			ordered: true,
 
-			cancellable:false,
+			cancellable: false,
 
-			mutating:true,
+			mutating: true,
 
-			idempotent:false,
+			idempotent: false,
 		}
 	}
 
 	/// A one-way event broadcast.
 	pub const fn Event() -> Self {
 		Self {
-			kind:Kind::Event,
+			kind: Kind::Event,
 
-			ordered:true,
+			ordered: true,
 
-			cancellable:false,
+			cancellable: false,
 
-			mutating:false,
+			mutating: false,
 
-			idempotent:true,
+			idempotent: true,
 		}
 	}
 
 	/// A streaming request.
 	pub const fn Stream() -> Self {
 		Self {
-			kind:Kind::Stream,
+			kind: Kind::Stream,
 
-			ordered:true,
+			ordered: true,
 
-			cancellable:true,
+			cancellable: true,
 
-			mutating:true,
+			mutating: true,
 
-			idempotent:false,
+			idempotent: false,
 		}
 	}
 
@@ -103,28 +101,28 @@ impl Contract {
 	pub const fn retry_safe(&self) -> bool { self.idempotent }
 
 	/// Return a copy with the ordering requirement replaced.
-	pub const fn ordered(mut self, ordered:bool) -> Self {
+	pub const fn ordered(mut self, ordered: bool) -> Self {
 		self.ordered = ordered;
 
 		self
 	}
 
 	/// Return a copy with the cancellation requirement replaced.
-	pub const fn cancellable(mut self, cancellable:bool) -> Self {
+	pub const fn cancellable(mut self, cancellable: bool) -> Self {
 		self.cancellable = cancellable;
 
 		self
 	}
 
 	/// Return a copy with the mutation requirement replaced.
-	pub const fn mutating(mut self, mutating:bool) -> Self {
+	pub const fn mutating(mut self, mutating: bool) -> Self {
 		self.mutating = mutating;
 
 		self
 	}
 
 	/// Return a copy with the idempotence property replaced.
-	pub const fn idempotent(mut self, idempotent:bool) -> Self {
+	pub const fn idempotent(mut self, idempotent: bool) -> Self {
 		self.idempotent = idempotent;
 
 		self

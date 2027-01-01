@@ -19,13 +19,12 @@
 //!   entry on `/` themselves.
 
 /// Whether `/`-split `Entry` matches `Pattern`, where `**` spans segments.
-pub fn Fn(Pattern:&[&str], Entry:&[&str]) -> bool {
-
+pub fn Fn(Pattern: &[&str], Entry: &[&str]) -> bool {
 	let Width = Pattern.len();
 
 	// `Current[Index]` is whether the first `Index` pattern segments match the
 	// entry prefix consumed so far. A `**` segment may consume zero entries.
-	let mut Current:Vec<bool> = vec![false; Width + 1];
+	let mut Current: Vec<bool> = vec![false; Width + 1];
 
 	Current[0] = true;
 
@@ -35,7 +34,7 @@ pub fn Fn(Pattern:&[&str], Entry:&[&str]) -> bool {
 		}
 	}
 
-	let mut Next:Vec<bool> = vec![false; Width + 1];
+	let mut Next: Vec<bool> = vec![false; Width + 1];
 
 	for Segment in Entry {
 		Next[0] = false;

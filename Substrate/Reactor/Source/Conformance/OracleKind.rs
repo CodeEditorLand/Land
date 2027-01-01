@@ -3,7 +3,6 @@
 /// The kind of oracle that produced a suite's checks.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum OracleKind {
-
 	/// Routing, schema or coverage invariants: proves structure, never
 	/// behaviour, and can never grant `Exact` on its own.
 	Structural,
@@ -14,7 +13,6 @@ pub enum OracleKind {
 }
 
 impl OracleKind {
-
 	/// Stable label for reports and diagnostics.
 	pub const fn as_str(self) -> &'static str {
 		match self {

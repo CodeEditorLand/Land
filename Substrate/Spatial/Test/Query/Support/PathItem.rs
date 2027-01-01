@@ -2,10 +2,9 @@
 
 #[derive(Debug)]
 pub struct SupportPathItem {
+	pub ID: String,
 
-	pub ID:String,
-
-	pub Path:String,
+	pub Path: String,
 }
 
 #[path = "PathItem/ImplPathRow.rs"]

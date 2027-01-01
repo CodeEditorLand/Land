@@ -3,18 +3,16 @@
 // Implementation detail: evaluate one rule against the current rail states;
 // `On` is `true`, `Off` is `false`, an absent input is refused by name.
 pub(super) fn Fn(
-	One:&crate::Projection::Rule::Type,
+	One: &crate::Projection::Rule::Type,
 
-	States:&BBTreeMap<String, bool>,
+	States: &BBTreeMap<String, bool>,
 ) -> Result<bool, String> {
-
-	let mut Values:Vec<bool> = Vec::new();
+	let mut Values: Vec<bool> = Vec::new();
 
 	for Input in &One.Inputs {
 		Values.push(*S!(Let_Some(States.get(Input), Value, {
 			return Err(format!(
 				"rule `{}` names absent rail `{Input}` (Unknown refuses)",
-
 				One.ID
 			));
 		})));

@@ -20,21 +20,18 @@
 /// What one garbage collection removed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Outcome {
-
 	/// Number of orphan or stale metadata rows removed.
-	pub Metadata_Removed:usize,
+	pub Metadata_Removed: usize,
 
 	/// Number of retired `Derived*` tables dropped.
-	pub Tables_Dropped:usize,
+	pub Tables_Dropped: usize,
 }
 
 /// Remove orphan derived metadata and retired derived tables.
-pub fn Fn(Store:&Path) -> Result<Outcome, String> {
-
+pub fn Fn(Store: &Path) -> Result<Outcome, String> {
 	if !Store.is_file() {
 		return Err(format!(
 			"store absent: `{}` - nothing to collect",
-
 			Store.display()
 		));
 	}
@@ -45,22 +42,22 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 		.begin_write()
 		.map_err(|Problem| format!("begin collect write: {Problem}"))?;
 
-	let Tables:Vec<redb::UntypedTableHandle> = Write
+	let Tables: Vec<redb::UntypedTableHandle> = Write
 		.list_tables()
 		.map_err(|Problem| format!("list collect tables: {Problem}"))?
 		.collect();
 
-	let Known:BBTreeSet<String> =
+	let Known: BBTreeSet<String> =
 		Kind::All().into_iter().map(|Each| Each.Name().to_string()).collect();
 
-	let Known_Tables:BBTreeSet<String> = Kind::All()
+	let Known_Tables: BBTreeSet<String> = Kind::All()
 		.into_iter()
 		.map(|Each| Each.Table().name().to_string())
 		.collect();
 
 	let Prefix = "Metadata/derived/";
 
-	let mut Metadata_Keys:Vec<String> = Vec::new();
+	let mut Metadata_Keys: Vec<String> = Vec::new();
 
 	if Tables.iter().any(|Each| Each.name() == "Metadata") {
 		let Metadata = Write
@@ -84,7 +81,7 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 		}
 	}
 
-	let mut Remove:BBTreeSet<String> = BBTreeSet::new();
+	let mut Remove: BBTreeSet<String> = BBTreeSet::new();
 
 	for Key in &Metadata_Keys {
 		let Suffix = &Key[Prefix.len()..];
@@ -149,7 +146,6 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 use std::path::Path;
 
 use bbtree::unsync::BBTreeSet;
-
 use redb::{ReadableTable, TableHandle};
 
 use super::Kind;

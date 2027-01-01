@@ -17,7 +17,8 @@
 //! - `Many(0)` and `Many(1)` are representable but `New` never produces them;
 //!   callers compare through `Count`/`Is_Empty`/`Is_Single` instead.
 //!
-//! Schema index: this file holds `Shape::KernelShapeEnum` and declares its children.
+//! Schema index: this file holds `Shape::KernelShapeEnum` and declares its
+//! children.
 
 pub mod Add;
 
@@ -32,7 +33,6 @@ pub mod New;
 /// The arity shape of a value.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum KernelShapeEnum {
-
 	Empty,
 
 	One,

@@ -4,22 +4,21 @@
 //!
 //! - `Fn` provides the `Row` fixture.
 
-pub fn Fn(ID:&str, Element:&str, Reads:&[&str], Output:&str) -> View::Type {
-
+pub fn Fn(ID: &str, Element: &str, Reads: &[&str], Output: &str) -> View::Type {
 	View::Type {
-		Anonymous:false,
+		Anonymous: false,
 
-		Derivation:"test".to_string(),
+		Derivation: "test".to_string(),
 
-		Element:Element.to_string(),
+		Element: Element.to_string(),
 
-		ID:ID.to_string(),
+		ID: ID.to_string(),
 
-		Key:String::new(),
+		Key: String::new(),
 
-		Output:Output.to_string(),
+		Output: Output.to_string(),
 
-		Reads:Reads.iter().map(|Each| Each.to_string()).collect(),
+		Reads: Reads.iter().map(|Each| Each.to_string()).collect(),
 	}
 }
 

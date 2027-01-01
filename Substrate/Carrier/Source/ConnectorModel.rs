@@ -11,9 +11,8 @@
 //! - `Projection = Container<ProjectionSubject>` is the projection descriptor:
 //!   `ProjectionFields::Struct { Kind, Source, Target, Generator, Realization,
 //!   Idempotent, Digest }`; projections are homomorphisms of the Notice/Link
-//!   graph and never hand-maintained inventories.
-//!   `Validate_Projection` refuses an empty source, target, generator,
-//!   realization or digest.
+//!   graph and never hand-maintained inventories. `Validate_Projection` refuses
+//!   an empty source, target, generator, realization or digest.
 //! - Closed families `ConnectorKind::Enum` and `ProjectionKind::Enum` carry
 //!   ALL/As_Str/From_Str.
 //!
@@ -25,23 +24,14 @@
 // Closed connector kind.
 crate::Define_Closed_Module!(
 	ConnectorKind,
-
 	Default = Relation,
-
 	Relation,
-
 	Transport,
-
 	Channel,
-
 	Protocol,
-
 	Projection,
-
 	Generator,
-
 	Validator,
-
 	Resolver
 );
 

@@ -2,19 +2,18 @@
 
 /// Build and apply the two edits for the located read and the const item.
 pub(super) fn Fn(
-	Working:&str,
+	Working: &str,
 
-	Const:&syn::ItemConst,
+	Const: &syn::ItemConst,
 
-	Name:&str,
+	Name: &str,
 
-	Found:&Find::LocateFind,
+	Found: &Find::LocateFind,
 
-	Leading:Option<(usize, usize)>,
+	Leading: Option<(usize, usize)>,
 
-	InlineComments:bool,
+	InlineComments: bool,
 ) -> Option<String> {
-
 	let (UseStart, UseEnd) = Span::Fn(Found.Span, Working)?;
 
 	let (InitStart, InitEnd) = Span::Tokens::Fn(&Const.expr, Working)?;
@@ -53,13 +52,13 @@ pub(super) fn Fn(
 	};
 
 	let UseEdit = Edit::LocateEdit {
-		End:UseEnd,
+		End: UseEnd,
 
-		Expected:Working.get(UseStart..UseEnd)?.to_string(),
+		Expected: Working.get(UseStart..UseEnd)?.to_string(),
 
 		Replacement,
 
-		Start:UseStart,
+		Start: UseStart,
 	};
 
 	let (ItemStart, ItemEnd) = Span::Tokens::Fn(Const, Working)?;
@@ -78,7 +77,6 @@ pub(super) fn Fn(
 			|| Head.contains("/*")
 			|| Tail.contains("//")
 			|| Tail.contains("/*"))
-
 	{
 		true => return None,
 
@@ -87,15 +85,14 @@ pub(super) fn Fn(
 
 	let mut Edits = vec![
 		UseEdit,
-
 		Edit::LocateEdit {
-			End:DeleteEnd,
+			End: DeleteEnd,
 
-			Expected:Working.get(DeleteStart..DeleteEnd)?.to_string(),
+			Expected: Working.get(DeleteStart..DeleteEnd)?.to_string(),
 
-			Replacement:String::new(),
+			Replacement: String::new(),
 
-			Start:DeleteStart,
+			Start: DeleteStart,
 		},
 	];
 
@@ -112,23 +109,23 @@ pub(super) fn Fn(
 					.unwrap_or(0);
 
 				Edits.push(Edit::LocateEdit {
-					Start:BlockStart,
+					Start: BlockStart,
 
-					End:BlockEnd,
+					End: BlockEnd,
 
-					Expected:CommentText.clone(),
+					Expected: CommentText.clone(),
 
-					Replacement:String::new(),
+					Replacement: String::new(),
 				});
 
 				Edits.push(Edit::LocateEdit {
-					Start:UseLine,
+					Start: UseLine,
 
-					End:UseLine,
+					End: UseLine,
 
-					Expected:String::new(),
+					Expected: String::new(),
 
-					Replacement:CommentText,
+					Replacement: CommentText,
 				});
 			},
 

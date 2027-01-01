@@ -5,20 +5,16 @@
 /// the expanded forms into `Target`. Returns the number of passes the
 /// settlement took.
 pub fn Fn(
-	Directives:&mut Build,
+	Directives: &mut Build,
 
-	Knowledge:&Path,
+	Knowledge: &Path,
 
-	Dir:Option<&Path>,
+	Dir: Option<&Path>,
 ) -> Result<usize, String> {
-
 	crate::Registry::Fixpoint::Settle::Fn(
 		Directives,
-
 		Knowledge,
-
 		Dir,
-
 		&super::Table::Registries(),
 	)
 }

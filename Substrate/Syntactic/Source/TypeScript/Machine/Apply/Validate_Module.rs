@@ -3,11 +3,10 @@
 /// Parse a rendered module and refuse a diagnostic, a duplicate declaration
 /// name or a malformed interface member.
 pub(in crate::TypeScript::Machine) fn Fn(
-	Text:&str,
+	Text: &str,
 
-	Module:&Model::Module::ModelModule,
+	Module: &Model::Module::ModelModule,
 ) -> Result<(), String> {
-
 	let Allocator = Allocator::default();
 
 	let Parsed =
@@ -24,7 +23,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 		return Err(format!("generated TypeScript does not parse: {Messages}"));
 	}
 
-	let mut Names:BBTreeSet<String> = BBTreeSet::new();
+	let mut Names: BBTreeSet<String> = BBTreeSet::new();
 
 	for Each in &Module.Body.Sections {
 		match Each {
@@ -32,7 +31,6 @@ pub(in crate::TypeScript::Machine) fn Fn(
 				if !Names.insert(Declaration.Body.Name.clone()) {
 					return Err(format!(
 						"duplicate generated declaration `{}`",
-
 						Declaration.Body.Name
 					));
 				}
@@ -44,19 +42,17 @@ pub(in crate::TypeScript::Machine) fn Fn(
 				if !Names.insert(Declaration.Body.Name.clone()) {
 					return Err(format!(
 						"duplicate generated declaration `{}`",
-
 						Declaration.Body.Name
 					));
 				}
 
 				if Declaration.Body.Alias.is_none() {
-					let mut Members:BBTreeSet<&str> = BBTreeSet::new();
+					let mut Members: BBTreeSet<&str> = BBTreeSet::new();
 
 					for Member in &Declaration.Body.Members {
 						if !Members.insert(Member.Body.Name.as_str()) {
 							return Err(format!(
 								"duplicate interface member `{}` in `{}`",
-
 								Member.Body.Name, Declaration.Body.Name
 							));
 						}
@@ -65,7 +61,6 @@ pub(in crate::TypeScript::Machine) fn Fn(
 			},
 
 			Model::Module::Section::ModuleSection::Text(_)
-
 			| Model::Module::Section::ModuleSection::Import(_) => {},
 		}
 	}
@@ -76,9 +71,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 use std::path::Path;
 
 use bbtree::unsync::BBTreeSet;
-
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -104,9 +97,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

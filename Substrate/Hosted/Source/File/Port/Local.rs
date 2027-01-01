@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `PortLocal` implements `Provider::PortProvider` over the local filesystem using
-//!   `std::fs` for every operation.
+//! - `PortLocal` implements `Provider::PortProvider` over the local filesystem
+//!   using `std::fs` for every operation.
 //! - `Atomic_Replace` delegates to `Hosted::File::WriteAtomicBytes::Fn`, so the
 //!   shared sibling-temporary-and-rename writer is the one atomic replace
 //!   implementation for every Element.
@@ -32,22 +32,24 @@
 pub struct PortLocal;
 
 impl PortLocal {
-
 	/// Builds the local-disk adapter.
 	pub const fn New() -> Self { Self }
 }
 
 impl Provider::PortProvider for PortLocal {
-
 	fn Execute(
 		&self,
 
-		Operation:Request::PortRequestEnum,
+		Operation: Request::PortRequestEnum,
 	) -> Result<Response::PortResponseEnum, Error::PortErrorEnum> {
 		match Operation {
 			Request::PortRequestEnum::Read(Path) => {
 				let Metadata = std::fs::metadata(&Path).map_err(|Error| {
-					Error::PortErrorEnum::From_IO(&Error, &Path, Kind::PortKindEnum::Read)
+					Error::PortErrorEnum::From_IO(
+						&Error,
+						&Path,
+						Kind::PortKindEnum::Read,
+					)
 				})?;
 
 				if Metadata.is_dir() {
@@ -55,7 +57,11 @@ impl Provider::PortProvider for PortLocal {
 				}
 
 				let Bytes = std::fs::read(&Path).map_err(|Error| {
-					Error::PortErrorEnum::From_IO(&Error, &Path, Kind::PortKindEnum::Read)
+					Error::PortErrorEnum::From_IO(
+						&Error,
+						&Path,
+						Kind::PortKindEnum::Read,
+					)
 				})?;
 
 				Ok(Response::PortResponseEnum::Bytes(Bytes))
@@ -65,7 +71,11 @@ impl Provider::PortProvider for PortLocal {
 				Create_Parent(&Path, Kind::PortKindEnum::Write)?;
 
 				std::fs::write(&Path, &Bytes).map_err(|Error| {
-					Error::PortErrorEnum::From_IO(&Error, &Path, Kind::PortKindEnum::Write)
+					Error::PortErrorEnum::From_IO(
+						&Error,
+						&Path,
+						Kind::PortKindEnum::Write,
+					)
 				})?;
 
 				Ok(Response::PortResponseEnum::Written)
@@ -73,18 +83,26 @@ impl Provider::PortProvider for PortLocal {
 
 			Request::PortRequestEnum::Stat(Path) => {
 				let Followed = std::fs::metadata(&Path).map_err(|Error| {
-					Error::PortErrorEnum::From_IO(&Error, &Path, Kind::PortKindEnum::Stat)
+					Error::PortErrorEnum::From_IO(
+						&Error,
+						&Path,
+						Kind::PortKindEnum::Stat,
+					)
 				})?;
 
 				let Symlink = std::fs::symlink_metadata(&Path)
 					.map(|Each| Each.file_type().is_symlink())
 					.map_err(|Error| {
-						Error::PortErrorEnum::From_IO(&Error, &Path, Kind::PortKindEnum::Stat)
+						Error::PortErrorEnum::From_IO(
+							&Error,
+							&Path,
+							Kind::PortKindEnum::Stat,
+						)
 					})?;
 
-				Ok(Response::PortResponseEnum::Metadata(Metadata::PortMetadataRow::From_Std(
-					&Followed, Symlink,
-				)))
+				Ok(Response::PortResponseEnum::Metadata(
+					Metadata::PortMetadataRow::From_Std(&Followed, Symlink),
+				))
 			},
 
 			Request::PortRequestEnum::Link_Stat(Path) => {
@@ -92,27 +110,23 @@ impl Provider::PortProvider for PortLocal {
 					std::fs::symlink_metadata(&Path).map_err(|Error| {
 						Error::PortErrorEnum::From_IO(
 							&Error,
-
 							&Path,
-
 							Kind::PortKindEnum::Link_Stat,
 						)
 					})?;
 
 				let Symlink = Link.file_type().is_symlink();
 
-				Ok(Response::PortResponseEnum::Metadata(Metadata::PortMetadataRow::From_Std(
-					&Link, Symlink,
-				)))
+				Ok(Response::PortResponseEnum::Metadata(
+					Metadata::PortMetadataRow::From_Std(&Link, Symlink),
+				))
 			},
 
 			Request::PortRequestEnum::Read_Directory(Path) => {
 				let Metadata = std::fs::metadata(&Path).map_err(|Error| {
 					Error::PortErrorEnum::From_IO(
 						&Error,
-
 						&Path,
-
 						Kind::PortKindEnum::Read_Directory,
 					)
 				})?;
@@ -124,33 +138,31 @@ impl Provider::PortProvider for PortLocal {
 				let Iterator = std::fs::read_dir(&Path).map_err(|Error| {
 					Error::PortErrorEnum::From_IO(
 						&Error,
-
 						&Path,
-
 						Kind::PortKindEnum::Read_Directory,
 					)
 				})?;
 
-				let mut Entries:Vec<Entry::PortEntryRow> = Vec::new();
+				let mut Entries: Vec<Entry::PortEntryRow> = Vec::new();
 
 				for Each in Iterator {
 					let Each = Each.map_err(|Error| {
 						Error::PortErrorEnum::From_IO(
 							&Error,
-
 							&Path,
-
 							Kind::PortKindEnum::Read_Directory,
 						)
 					})?;
 
 					let Kind = Each
 						.file_type()
-						.map(|Type| Entry_Kind::PortEntry_Kind::From_File_Type(&Type))
+						.map(|Type| {
+							Entry_Kind::PortEntry_Kind::From_File_Type(&Type)
+						})
 						.unwrap_or(Entry_Kind::PortEntry_Kind::Unknown);
 
 					Entries.push(Entry::PortEntryRow {
-						Name:Each.file_name().to_string_lossy().into_owned(),
+						Name: Each.file_name().to_string_lossy().into_owned(),
 
 						Kind,
 					});
@@ -164,7 +176,10 @@ impl Provider::PortProvider for PortLocal {
 			Request::PortRequestEnum::Atomic_Replace { Path, Bytes } => {
 				super::super::WriteAtomicBytes::Fn(&Path, &Bytes).map_err(
 					|Description| {
-						Error::PortErrorEnum::IO { Path:Path.clone(), Description }
+						Error::PortErrorEnum::IO {
+							Path: Path.clone(),
+							Description,
+						}
 					},
 				)?;
 
@@ -173,37 +188,41 @@ impl Provider::PortProvider for PortLocal {
 
 			Request::PortRequestEnum::Glob { Root, Pattern } => {
 				let Metadata = std::fs::metadata(&Root).map_err(|Error| {
-					Error::PortErrorEnum::From_IO(&Error, &Root, Kind::PortKindEnum::Glob)
+					Error::PortErrorEnum::From_IO(
+						&Error,
+						&Root,
+						Kind::PortKindEnum::Glob,
+					)
 				})?;
 
 				if !Metadata.is_dir() {
 					return Err(Error::PortErrorEnum::Not_A_Directory(Root));
 				}
 
-				let Pattern_Segments:Vec<&str> = Pattern
+				let Pattern_Segments: Vec<&str> = Pattern
 					.split('/')
 					.filter(|Each| !Each.is_empty())
 					.collect();
 
 				let Files = crate::Walk::Files::Fn(&Root, None);
 
-				// Each walked file's relative-segment match is independent; match
-				// concurrently on the shared Hosted Rayon pool (wasm sequential)
-				// and sort below as before.
+				// Each walked file's relative-segment match is independent;
+				// match concurrently on the shared Hosted Rayon pool (wasm
+				// sequential) and sort below as before.
 				let Match_One =
-					|File:&std::path::PathBuf| -> Option<std::path::PathBuf> {
+					|File: &std::path::PathBuf| -> Option<std::path::PathBuf> {
 						let Relative = File.strip_prefix(&Root).ok()?;
 
-						let Text = Relative.to_string_lossy().replace('\\', "/");
+						let Text =
+							Relative.to_string_lossy().replace('\\', "/");
 
-						let Segments:Vec<&str> = Text
+						let Segments: Vec<&str> = Text
 							.split('/')
 							.filter(|Each| !Each.is_empty())
 							.collect();
 
 						match crate::Glob::Match_Segments::Fn(
 							&Pattern_Segments,
-
 							&Segments,
 						) {
 							true => Some(File.clone()),
@@ -213,14 +232,16 @@ impl Provider::PortProvider for PortLocal {
 					};
 
 				#[cfg(not(target_family = "wasm"))]
-				let Matches:Vec<std::path::PathBuf> =
-					crate::Execution::Rayon::Map(&Files, |File| Match_One(File))
-						.into_iter()
-						.flatten()
-						.collect();
+				let Matches: Vec<std::path::PathBuf> =
+					crate::Execution::Rayon::Map(&Files, |File| {
+						Match_One(File)
+					})
+					.into_iter()
+					.flatten()
+					.collect();
 
 				#[cfg(target_family = "wasm")]
-				let Matches:Vec<std::path::PathBuf> =
+				let Matches: Vec<std::path::PathBuf> =
 					Files.iter().filter_map(|File| Match_One(File)).collect();
 
 				let mut Matches = Matches;
@@ -235,9 +256,7 @@ impl Provider::PortProvider for PortLocal {
 					.map_err(|Error| {
 						Error::PortErrorEnum::From_IO(
 							&Error,
-
 							&Path,
-
 							Kind::PortKindEnum::Canonical,
 						)
 					})?;
@@ -247,7 +266,11 @@ impl Provider::PortProvider for PortLocal {
 
 			Request::PortRequestEnum::Exists(Path) => {
 				let Exists = Path.try_exists().map_err(|Error| {
-					Error::PortErrorEnum::From_IO(&Error, &Path, Kind::PortKindEnum::Exists)
+					Error::PortErrorEnum::From_IO(
+						&Error,
+						&Path,
+						Kind::PortKindEnum::Exists,
+					)
 				})?;
 
 				Ok(Response::PortResponseEnum::Exists(Exists))
@@ -258,9 +281,7 @@ impl Provider::PortProvider for PortLocal {
 					std::fs::create_dir_all(&Path).map_err(|Error| {
 						Error::PortErrorEnum::From_IO(
 							&Error,
-
 							&Path,
-
 							Kind::PortKindEnum::Create_Directory,
 						)
 					})?;
@@ -268,9 +289,7 @@ impl Provider::PortProvider for PortLocal {
 					std::fs::create_dir(&Path).map_err(|Error| {
 						Error::PortErrorEnum::From_IO(
 							&Error,
-
 							&Path,
-
 							Kind::PortKindEnum::Create_Directory,
 						)
 					})?;
@@ -282,7 +301,11 @@ impl Provider::PortProvider for PortLocal {
 			Request::PortRequestEnum::Delete { Path, Recursive } => {
 				let Metadata =
 					std::fs::symlink_metadata(&Path).map_err(|Error| {
-						Error::PortErrorEnum::From_IO(&Error, &Path, Kind::PortKindEnum::Delete)
+						Error::PortErrorEnum::From_IO(
+							&Error,
+							&Path,
+							Kind::PortKindEnum::Delete,
+						)
 					})?;
 
 				if Metadata.is_dir() {
@@ -290,9 +313,7 @@ impl Provider::PortProvider for PortLocal {
 						std::fs::remove_dir_all(&Path).map_err(|Error| {
 							Error::PortErrorEnum::From_IO(
 								&Error,
-
 								&Path,
-
 								Kind::PortKindEnum::Delete,
 							)
 						})?;
@@ -300,45 +321,65 @@ impl Provider::PortProvider for PortLocal {
 						std::fs::remove_dir(&Path).map_err(|Error| {
 							Error::PortErrorEnum::From_IO(
 								&Error,
-
 								&Path,
-
 								Kind::PortKindEnum::Delete,
 							)
 						})?;
 					}
 				} else {
 					std::fs::remove_file(&Path).map_err(|Error| {
-						Error::PortErrorEnum::From_IO(&Error, &Path, Kind::PortKindEnum::Delete)
+						Error::PortErrorEnum::From_IO(
+							&Error,
+							&Path,
+							Kind::PortKindEnum::Delete,
+						)
 					})?;
 				}
 
 				Ok(Response::PortResponseEnum::Written)
 			},
 
-			Request::PortRequestEnum::Rename { Source, Destination, Overwrite } => {
+			Request::PortRequestEnum::Rename {
+				Source,
+				Destination,
+				Overwrite,
+			} => {
 				if !Overwrite && std::fs::symlink_metadata(&Destination).is_ok()
-
 				{
-					return Err(Error::PortErrorEnum::Already_Exists(Destination));
+					return Err(Error::PortErrorEnum::Already_Exists(
+						Destination,
+					));
 				}
 
 				std::fs::rename(&Source, &Destination).map_err(|Error| {
-					Error::PortErrorEnum::From_IO(&Error, &Source, Kind::PortKindEnum::Rename)
+					Error::PortErrorEnum::From_IO(
+						&Error,
+						&Source,
+						Kind::PortKindEnum::Rename,
+					)
 				})?;
 
 				Ok(Response::PortResponseEnum::Written)
 			},
 
-			Request::PortRequestEnum::Copy { Source, Destination, Overwrite } => {
+			Request::PortRequestEnum::Copy {
+				Source,
+				Destination,
+				Overwrite,
+			} => {
 				if !Overwrite && std::fs::symlink_metadata(&Destination).is_ok()
-
 				{
-					return Err(Error::PortErrorEnum::Already_Exists(Destination));
+					return Err(Error::PortErrorEnum::Already_Exists(
+						Destination,
+					));
 				}
 
 				let Metadata = std::fs::metadata(&Source).map_err(|Error| {
-					Error::PortErrorEnum::From_IO(&Error, &Source, Kind::PortKindEnum::Copy)
+					Error::PortErrorEnum::From_IO(
+						&Error,
+						&Source,
+						Kind::PortKindEnum::Copy,
+					)
 				})?;
 
 				Create_Parent(&Destination, Kind::PortKindEnum::Copy)?;
@@ -347,7 +388,11 @@ impl Provider::PortProvider for PortLocal {
 					Copy_Directory(&Source, &Destination, Overwrite)?;
 				} else {
 					std::fs::copy(&Source, &Destination).map_err(|Error| {
-						Error::PortErrorEnum::From_IO(&Error, &Source, Kind::PortKindEnum::Copy)
+						Error::PortErrorEnum::From_IO(
+							&Error,
+							&Source,
+							Kind::PortKindEnum::Copy,
+						)
 					})?;
 				}
 
@@ -357,8 +402,10 @@ impl Provider::PortProvider for PortLocal {
 	}
 }
 
-fn Create_Parent(Path:&Path, Operation:Kind::PortKindEnum) -> Result<(), Error::PortErrorEnum> {
-
+fn Create_Parent(
+	Path: &Path,
+	Operation: Kind::PortKindEnum,
+) -> Result<(), Error::PortErrorEnum> {
 	if let Some(Parent) = Path.parent() {
 		if !Parent.as_os_str().is_empty() {
 			std::fs::create_dir_all(Parent).map_err(|Error| {
@@ -371,20 +418,23 @@ fn Create_Parent(Path:&Path, Operation:Kind::PortKindEnum) -> Result<(), Error::
 }
 
 fn Copy_Directory(
-	Source:&Path,
+	Source: &Path,
 
-	Destination:&Path,
+	Destination: &Path,
 
-	Overwrite:bool,
+	Overwrite: bool,
 ) -> Result<(), Error::PortErrorEnum> {
-
 	if !Destination.exists() {
 		std::fs::create_dir(Destination).map_err(|Error| {
-			Error::PortErrorEnum::From_IO(&Error, Destination, Kind::PortKindEnum::Copy)
+			Error::PortErrorEnum::From_IO(
+				&Error,
+				Destination,
+				Kind::PortKindEnum::Copy,
+			)
 		})?;
 	}
 
-	let mut Stack:Vec<(PathBuf, PathBuf)> =
+	let mut Stack: Vec<(PathBuf, PathBuf)> =
 		vec![(Source.to_path_buf(), Destination.to_path_buf())];
 
 	while let Some((Source_Directory, Destination_Directory)) = Stack.pop() {
@@ -392,9 +442,7 @@ fn Copy_Directory(
 			std::fs::read_dir(&Source_Directory).map_err(|Error| {
 				Error::PortErrorEnum::From_IO(
 					&Error,
-
 					&Source_Directory,
-
 					Kind::PortKindEnum::Copy,
 				)
 			})?;
@@ -403,9 +451,7 @@ fn Copy_Directory(
 			let Each = Each.map_err(|Error| {
 				Error::PortErrorEnum::From_IO(
 					&Error,
-
 					&Source_Directory,
-
 					Kind::PortKindEnum::Copy,
 				)
 			})?;
@@ -417,7 +463,11 @@ fn Copy_Directory(
 			let Destination_Path = Destination_Directory.join(&Name);
 
 			let File_Type = Each.file_type().map_err(|Error| {
-				Error::PortErrorEnum::From_IO(&Error, &Source_Path, Kind::PortKindEnum::Copy)
+				Error::PortErrorEnum::From_IO(
+					&Error,
+					&Source_Path,
+					Kind::PortKindEnum::Copy,
+				)
 			})?;
 
 			if File_Type.is_dir() {
@@ -426,9 +476,7 @@ fn Copy_Directory(
 						|Error| {
 							Error::PortErrorEnum::From_IO(
 								&Error,
-
 								&Destination_Path,
-
 								Kind::PortKindEnum::Copy,
 							)
 						},
@@ -438,16 +486,16 @@ fn Copy_Directory(
 				Stack.push((Source_Path, Destination_Path));
 			} else {
 				if !Overwrite && Destination_Path.exists() {
-					return Err(Error::PortErrorEnum::Already_Exists(Destination_Path));
+					return Err(Error::PortErrorEnum::Already_Exists(
+						Destination_Path,
+					));
 				}
 
 				std::fs::copy(&Source_Path, &Destination_Path).map_err(
 					|Error| {
 						Error::PortErrorEnum::From_IO(
 							&Error,
-
 							&Source_Path,
-
 							Kind::PortKindEnum::Copy,
 						)
 					},

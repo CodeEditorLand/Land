@@ -17,43 +17,41 @@
 /// The outcome of classifying one method.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Classification {
-
 	/// The final route chosen.
-	pub decision:Decision,
+	pub decision: Decision,
 
 	/// The route the winning rule or fallback asked for first.
-	pub requested:Decision,
+	pub requested: Decision,
 
 	/// Why the winning rule or fallback declares this route.
-	pub reason:&'static str,
+	pub reason: &'static str,
 
 	/// How sure the winning rule or fallback is.
-	pub confidence:Confidence,
+	pub confidence: Confidence,
 
 	/// Whether an unavailable implementation forced a fallback decision.
-	pub fell_back:bool,
+	pub fell_back: bool,
 }
 
 impl Classification {
-
 	/// A classification that used its requested decision directly.
 	pub fn direct(
-		decision:Decision,
+		decision: Decision,
 
-		reason:&'static str,
+		reason: &'static str,
 
-		confidence:Confidence,
+		confidence: Confidence,
 	) -> Self {
 		Self {
 			decision,
 
-			requested:decision,
+			requested: decision,
 
 			reason,
 
 			confidence,
 
-			fell_back:false,
+			fell_back: false,
 		}
 	}
 
@@ -61,13 +59,13 @@ impl Classification {
 	/// `fell_back` is true only when the final decision differs from the
 	/// requested one.
 	pub fn fallback(
-		requested:Decision,
+		requested: Decision,
 
-		decision:Decision,
+		decision: Decision,
 
-		reason:&'static str,
+		reason: &'static str,
 
-		confidence:Confidence,
+		confidence: Confidence,
 	) -> Self {
 		Self {
 			decision,
@@ -78,7 +76,7 @@ impl Classification {
 
 			confidence,
 
-			fell_back:requested != decision,
+			fell_back: requested != decision,
 		}
 	}
 

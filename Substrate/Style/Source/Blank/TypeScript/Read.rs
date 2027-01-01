@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Source, Lines, Starts, Parsed) -> Vec<Info::TypeScriptInfo>` MUST read every
-//!   line's delimiters, string/comment spans and fences from OXC.
+//! - `Fn(Source, Lines, Starts, Parsed) -> Vec<Info::TypeScriptInfo>` MUST read
+//!   every line's delimiters, string/comment spans and fences from OXC.
 //!
 //! ## Limits
 //!
@@ -11,16 +11,15 @@
 
 /// Read every line's delimiters, string/comment spans and fences from OXC.
 pub(super) fn Fn(
-	Source:&str,
+	Source: &str,
 
-	Lines:&[&str],
+	Lines: &[&str],
 
-	Starts:&[usize],
+	Starts: &[usize],
 
-	Parsed:&ParserReturn<'_>,
+	Parsed: &ParserReturn<'_>,
 ) -> Vec<super::Info::TypeScriptInfo> {
-
-	let mut Info:Vec<super::Info::TypeScriptInfo> =
+	let mut Info: Vec<super::Info::TypeScriptInfo> =
 		vec![super::Info::TypeScriptInfo::default(); Lines.len()];
 
 	for Token in &Parsed.tokens {
@@ -98,7 +97,6 @@ pub(super) fn Fn(
 
 		let Block = matches!(
 			Comment.kind,
-
 			CommentKind::SingleLineBlock | CommentKind::MultiLineBlock
 		);
 
@@ -124,9 +122,9 @@ pub(super) fn Fn(
 	for (Index, Line) in Lines.iter().enumerate() {
 		let LineStart = Starts[Index];
 
-		let mut First:Option<usize> = None;
+		let mut First: Option<usize> = None;
 
-		let mut Last:Option<usize> = None;
+		let mut Last: Option<usize> = None;
 
 		for (Offset, Character) in Line.char_indices() {
 			if Character.is_whitespace() {
@@ -143,7 +141,7 @@ pub(super) fn Fn(
 		}
 
 		if let (Some(First), Some(Last)) = (First, Last) {
-			let Covered = |At:usize| {
+			let Covered = |At: usize| {
 				Parsed.program.comments.iter().any(|Each| {
 					(Each.span.start as usize) <= At
 						&& At < (Each.span.end as usize)

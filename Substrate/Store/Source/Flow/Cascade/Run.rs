@@ -28,8 +28,7 @@ pub mod Order;
 
 /// Run the cascade until a pass appends nothing; returns the steps that
 /// changed.
-pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
-
+pub fn Fn(Store: &Path) -> Result<Vec<String>, String> {
 	let Result = Kernel::Fix::Run::Fn(Vec::new(), 4, |Steps, _Pass| {
 		let mut Next = Steps.clone();
 

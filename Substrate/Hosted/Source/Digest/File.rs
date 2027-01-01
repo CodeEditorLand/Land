@@ -25,8 +25,7 @@
 /// # Errors
 ///
 /// Returns `<path>: read <path>: <error>` when the file cannot be read.
-pub fn Fn(Path:&Path) -> Result<String, String> {
-
+pub fn Fn(Path: &Path) -> Result<String, String> {
 	crate::Scan::File::Digest(Path).map(|(SHA, _)| SHA).map_err(|Error| {
 		format!("{}: read {}: {Error}", Path.display(), Path.display())
 	})

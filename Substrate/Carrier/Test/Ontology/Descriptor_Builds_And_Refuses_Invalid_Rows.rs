@@ -20,6 +20,7 @@ use Carrier::{
 	FacetRow,
 	MetaType,
 	NoticeFacet,
+	Ontology::Validation::{Validate_Descriptor, Validate_Relation_Row},
 	Slot,
 	SlotDescriptor,
 	TypeCategory,
@@ -32,10 +33,7 @@ use Carrier::{
 	TypeRole,
 };
 
-use Carrier::Ontology::Validation::{Validate_Descriptor, Validate_Relation_Row};
-
 fn Field(Name: &str, Type: &str) -> TypeField {
-
 	TypeField {
 		Name: Name.to_string(),
 
@@ -52,7 +50,6 @@ fn Field(Name: &str, Type: &str) -> TypeField {
 }
 
 fn Slot_Descriptor(Slot: Slot::Enum, Type: &str) -> SlotDescriptor {
-
 	SlotDescriptor {
 		Slot,
 
@@ -67,16 +64,11 @@ fn Slot_Descriptor(Slot: Slot::Enum, Type: &str) -> SlotDescriptor {
 }
 
 fn Probe() -> TypeDescriptor {
-
 	TypeDescriptor::New(
 		String::from("Type:Probe"),
-
 		String::from("Probe"),
-
 		TypeFamily::Enum::Structure,
-
 		TypeCategory::Enum::Container,
-
 		MetaType::Enum::Structure,
 	)
 	.With_Role(TypeRole::Enum::Container)
@@ -87,18 +79,14 @@ fn Probe() -> TypeDescriptor {
 	.With_Slot(Slot_Descriptor(Slot::Enum::Body, "Type:Text"))
 	.With_Relation(TypeRelationRow::Struct::New(
 		String::from("Type:Probe"),
-
 		String::from("Type:Other"),
-
 		TypeRelation::Enum::Contains,
-
 		String::from("contains"),
 	))
 }
 
 #[test]
 fn Build_Descriptor_And_Refuse_Invalid_Rows() {
-
 	let Descriptor = Probe();
 
 	assert_eq!(Descriptor.NoticeID, "Type:Probe");
@@ -147,7 +135,6 @@ fn Build_Descriptor_And_Refuse_Invalid_Rows() {
 
 	With_Facet.With_Facet(Facet::From_Body(
 		String::from("Facet:Security"),
-
 		FacetRow::Struct {
 			ID: String::from("Facet:Security"),
 			Facet: NoticeFacet::Enum::Security,
@@ -170,170 +157,166 @@ fn Build_Descriptor_And_Refuse_Invalid_Rows() {
 
 	assert_eq!(Instance.NoticeID, "Type:Probe");
 
-	assert!(TypeDescriptor::New(
-		String::new(),
+	assert!(
+		TypeDescriptor::New(
+			String::new(),
+			String::from("Name"),
+			TypeFamily::Enum::Structure,
+			TypeCategory::Enum::Container,
+			MetaType::Enum::Structure,
+		)
+		.With_Role(TypeRole::Enum::Container)
+		.With_Capability(Capability::Enum::Contain)
+		.Validate()
+		.is_err()
+	);
 
-		String::from("Name"),
+	assert!(
+		TypeDescriptor::New(
+			String::from("Type:EmptyName"),
+			String::new(),
+			TypeFamily::Enum::Structure,
+			TypeCategory::Enum::Container,
+			MetaType::Enum::Structure,
+		)
+		.With_Role(TypeRole::Enum::Container)
+		.With_Capability(Capability::Enum::Contain)
+		.Validate()
+		.is_err()
+	);
 
-		TypeFamily::Enum::Structure,
+	assert!(
+		TypeDescriptor::New(
+			String::from("Type:NoProfile"),
+			String::from("NoProfile"),
+			TypeFamily::Enum::Structure,
+			TypeCategory::Enum::Container,
+			MetaType::Enum::Structure,
+		)
+		.Validate()
+		.is_err()
+	);
 
-		TypeCategory::Enum::Container,
+	assert!(
+		TypeDescriptor::New(
+			String::from("Type:RoleOnly"),
+			String::from("RoleOnly"),
+			TypeFamily::Enum::Structure,
+			TypeCategory::Enum::Container,
+			MetaType::Enum::Structure,
+		)
+		.With_Role(TypeRole::Enum::Container)
+		.Validate()
+		.is_err()
+	);
 
-		MetaType::Enum::Structure,
-	)
-	.With_Role(TypeRole::Enum::Container)
-	.With_Capability(Capability::Enum::Contain)
-	.Validate()
-	.is_err());
+	assert!(
+		TypeDescriptor::New(
+			String::from("Type:CapabilityOnly"),
+			String::from("CapabilityOnly"),
+			TypeFamily::Enum::Structure,
+			TypeCategory::Enum::Container,
+			MetaType::Enum::Structure,
+		)
+		.With_Capability(Capability::Enum::Contain)
+		.Validate()
+		.is_err()
+	);
 
-	assert!(TypeDescriptor::New(
-		String::from("Type:EmptyName"),
+	assert!(
+		TypeDescriptor::New(
+			String::from("Type:Mismatch"),
+			String::from("Mismatch"),
+			TypeFamily::Enum::Structure,
+			TypeCategory::Enum::Entity,
+			MetaType::Enum::Structure,
+		)
+		.With_Role(TypeRole::Enum::Container)
+		.With_Capability(Capability::Enum::Contain)
+		.Validate()
+		.is_err()
+	);
 
-		String::new(),
-
-		TypeFamily::Enum::Structure,
-
-		TypeCategory::Enum::Container,
-
-		MetaType::Enum::Structure,
-	)
-	.With_Role(TypeRole::Enum::Container)
-	.With_Capability(Capability::Enum::Contain)
-	.Validate()
-	.is_err());
-
-	assert!(TypeDescriptor::New(
-		String::from("Type:NoProfile"),
-
-		String::from("NoProfile"),
-
-		TypeFamily::Enum::Structure,
-
-		TypeCategory::Enum::Container,
-
-		MetaType::Enum::Structure,
-	)
-	.Validate()
-	.is_err());
-
-	assert!(TypeDescriptor::New(
-		String::from("Type:RoleOnly"),
-
-		String::from("RoleOnly"),
-
-		TypeFamily::Enum::Structure,
-
-		TypeCategory::Enum::Container,
-
-		MetaType::Enum::Structure,
-	)
-	.With_Role(TypeRole::Enum::Container)
-	.Validate()
-	.is_err());
-
-	assert!(TypeDescriptor::New(
-		String::from("Type:CapabilityOnly"),
-
-		String::from("CapabilityOnly"),
-
-		TypeFamily::Enum::Structure,
-
-		TypeCategory::Enum::Container,
-
-		MetaType::Enum::Structure,
-	)
-	.With_Capability(Capability::Enum::Contain)
-	.Validate()
-	.is_err());
-
-	assert!(TypeDescriptor::New(
-		String::from("Type:Mismatch"),
-
-		String::from("Mismatch"),
-
-		TypeFamily::Enum::Structure,
-
-		TypeCategory::Enum::Entity,
-
-		MetaType::Enum::Structure,
-	)
-	.With_Role(TypeRole::Enum::Container)
-	.With_Capability(Capability::Enum::Contain)
-	.Validate()
-	.is_err());
-
-	assert!(Probe().With_Parent(String::from("Type:Probe")).Validate().is_err());
+	assert!(
+		Probe().With_Parent(String::from("Type:Probe")).Validate().is_err()
+	);
 
 	assert!(Probe().With_Field(Field("Name", "Type:Text")).Validate().is_err());
 
-	assert!(Probe().With_Slot(Slot_Descriptor(Slot::Enum::Body, "Type:Text")).Validate().is_err());
+	assert!(
+		Probe()
+			.With_Slot(Slot_Descriptor(Slot::Enum::Body, "Type:Text"))
+			.Validate()
+			.is_err()
+	);
 
 	assert!(Probe().With_Field(Field("", "Type:Text")).Validate().is_err());
 
 	assert!(Probe().With_Field(Field("Other", "")).Validate().is_err());
 
-	assert!(Probe().With_Slot(Slot_Descriptor(Slot::Enum::Wire, "")).Validate().is_err());
+	assert!(
+		Probe()
+			.With_Slot(Slot_Descriptor(Slot::Enum::Wire, ""))
+			.Validate()
+			.is_err()
+	);
 
-	assert!(Probe()
-		.With_Relation(TypeRelationRow::Struct::New(
-			String::from("Other"),
+	assert!(
+		Probe()
+			.With_Relation(TypeRelationRow::Struct::New(
+				String::from("Other"),
+				String::from("Type:Other"),
+				TypeRelation::Enum::Contains,
+				String::from("wrong-source"),
+			))
+			.Validate()
+			.is_err()
+	);
 
-			String::from("Type:Other"),
+	assert!(
+		Probe()
+			.With_Relation(TypeRelationRow::Struct::New(
+				String::from("Type:Probe"),
+				String::new(),
+				TypeRelation::Enum::Contains,
+				String::from("null-target"),
+			))
+			.Validate()
+			.is_err()
+	);
 
-			TypeRelation::Enum::Contains,
-
-			String::from("wrong-source"),
-		))
-		.Validate()
-		.is_err());
-
-	assert!(Probe()
-		.With_Relation(TypeRelationRow::Struct::New(
+	assert!(
+		Validate_Relation_Row(&TypeRelationRow::Struct::New(
 			String::from("Type:Probe"),
-
-			String::new(),
-
+			String::from("Type:Probe"),
 			TypeRelation::Enum::Contains,
-
-			String::from("null-target"),
+			String::from("self"),
 		))
-		.Validate()
-		.is_err());
+		.is_err()
+	);
 
-	assert!(Validate_Relation_Row(&TypeRelationRow::Struct::New(
-		String::from("Type:Probe"),
+	assert!(
+		Validate_Relation_Row(&TypeRelationRow::Struct::New(
+			String::from("Type:Probe"),
+			String::from("Type:Probe"),
+			TypeRelation::Enum::IsA,
+			String::from("self"),
+		))
+		.is_err()
+	);
 
-		String::from("Type:Probe"),
+	assert!(
+		Validate_Relation_Row(&TypeRelationRow::Struct::New(
+			String::from("Type:Probe"),
+			String::from("Type:Probe"),
+			TypeRelation::Enum::RefersTo,
+			String::from("self"),
+		))
+		.is_ok()
+	);
 
-		TypeRelation::Enum::Contains,
-
-		String::from("self"),
-	))
-	.is_err());
-
-	assert!(Validate_Relation_Row(&TypeRelationRow::Struct::New(
-		String::from("Type:Probe"),
-
-		String::from("Type:Probe"),
-
-		TypeRelation::Enum::IsA,
-
-		String::from("self"),
-	))
-	.is_err());
-
-	assert!(Validate_Relation_Row(&TypeRelationRow::Struct::New(
-		String::from("Type:Probe"),
-
-		String::from("Type:Probe"),
-
-		TypeRelation::Enum::RefersTo,
-
-		String::from("self"),
-	))
-	.is_ok());
-
-	let Mismatched = TypeDescriptor::From_Body(String::from("Other"), Probe().Body);
+	let Mismatched =
+		TypeDescriptor::From_Body(String::from("Other"), Probe().Body);
 
 	assert!(Mismatched.Validate().is_ok());
 

@@ -2,19 +2,24 @@
 //!
 //! ## Contract
 //!
-//! - `CertificateKind` implements canonical `Carrier::Kind` with `Body = Certificate`;
-//!   `CertificateContainer = Carrier::Container<CertificateKind>` is the canonical
-//!   Container row carrying one conformance certificate, and `CertificateNotice` is its
-//!   Item-role alias.
-//! - `Certificate::Into_Container(NoticeID)` wraps one certificate body with its identity
-//!   and canonical Carrier slots; no parallel certificate row root exists.
+//! - `CertificateKind` implements canonical `Carrier::Kind` with `Body =
+//!   Certificate`; `CertificateContainer = Carrier::Container<CertificateKind>`
+//!   is the canonical Container row carrying one conformance certificate, and
+//!   `CertificateNotice` is its Item-role alias.
+//! - `Certificate::Into_Container(NoticeID)` wraps one certificate body with
+//!   its identity and canonical Carrier slots; no parallel certificate row root
+//!   exists.
 //!
 //! ## Limits
 //!
-//! - Domain body row only; persistence and generated projections stay with Store::Derived
-//!   and Maintain.
+//! - Domain body row only; persistence and generated projections stay with
+//!   Store::Derived and Maintain.
 
-Carrier::Define_Container_Kind!(CertificateKind, "ConformanceCertificate", Certificate);
+Carrier::Define_Container_Kind!(
+	CertificateKind,
+	"ConformanceCertificate",
+	Certificate
+);
 
 /// Canonical Container row carrying one conformance certificate as its Body.
 pub type CertificateContainer = Carrier::Container<CertificateKind>;
@@ -23,9 +28,11 @@ pub type CertificateContainer = Carrier::Container<CertificateKind>;
 pub type CertificateNotice = Carrier::Notice<CertificateKind>;
 
 impl Certificate {
-
 	/// Wraps this certificate in one canonical Container row with its identity.
-	pub fn Into_Container(&self, NoticeID:impl Into<String>) -> CertificateContainer {
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> CertificateContainer {
 		CertificateContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }

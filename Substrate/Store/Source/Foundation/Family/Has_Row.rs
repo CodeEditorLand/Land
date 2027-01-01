@@ -4,13 +4,12 @@
 /// Transaction-aware like `Read_Rows`; outside a transaction the active read
 /// scope's snapshot or a read-only snapshot answers.
 pub fn Fn(
-	Store:&Path,
+	Store: &Path,
 
-	At:TableDefinition<'static, &'static str, &'static [u8]>,
+	At: TableDefinition<'static, &'static str, &'static [u8]>,
 
-	Key:&str,
+	Key: &str,
 ) -> Result<bool, String> {
-
 	if Active.with(|Cell| Cell.borrow().is_some()) {
 		return Active.with(|Cell| {
 			let Borrow = Cell.borrow();

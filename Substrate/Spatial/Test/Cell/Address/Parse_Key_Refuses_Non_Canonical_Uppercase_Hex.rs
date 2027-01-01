@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert!(Parse_Key("0c00000000000000").is_ok());
 
 	// `Key` always renders lowercase hex; an uppercase spelling is not the
@@ -18,10 +17,8 @@ fn Fn() {
 	assert_eq!(
 		Cover(&[
 			String::from("0c00000000000000"),
-
 			String::from("0C00000000000000"),
 		]),
-
 		String::from("0c00000000000000")
 	);
 }

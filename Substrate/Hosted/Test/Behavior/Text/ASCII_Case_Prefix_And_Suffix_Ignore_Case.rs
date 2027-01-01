@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert!(!Ends("editor.land", ".EDITOR.LAND"));
 
 	assert!(Ends("www.editor.land", ".EDITOR.LAND"));

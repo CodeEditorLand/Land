@@ -17,4 +17,4 @@
 //! computation the reader expected once.
 
 /// The default maximum AST node count for an inlinable initialiser.
-pub const Const:usize = 1000;
+pub const Const: usize = 1000;

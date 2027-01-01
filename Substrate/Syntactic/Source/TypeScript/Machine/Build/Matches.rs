@@ -5,15 +5,14 @@
 /// `Raw` value by its canonical OXC rendering, a reference and a generic call
 /// by their shape, and the type tail by text.
 pub(in crate::TypeScript::Machine) fn Fn(
-	Expected:&Model::Value::ModelValueEnum,
+	Expected: &Model::Value::ModelValueEnum,
 
-	Actual:&Expression<'_>,
+	Actual: &Expression<'_>,
 
-	Output:&str,
+	Output: &str,
 
-	Allocator:&Allocator,
+	Allocator: &Allocator,
 ) -> bool {
-
 	if let Expression::ParenthesizedExpression(One) = Actual {
 		return Fn(Expected, &One.expression, Output, Allocator);
 	}
@@ -33,7 +32,6 @@ pub(in crate::TypeScript::Machine) fn Fn(
 					let Span = One.type_annotation.span();
 
 					Output.get(Span.start as usize..Span.end as usize)
-
 						== Some(Text.as_str())
 				},
 
@@ -47,28 +45,23 @@ pub(in crate::TypeScript::Machine) fn Fn(
 			};
 
 			Is_Const(&One.type_annotation)
-
 				&& Fn(Inner, &One.expression, Output, Allocator)
 		},
 
-		Model::Value::ModelValueEnum::Raw(Text) => Raw_Matches(Text, Actual, Output),
+		Model::Value::ModelValueEnum::Raw(Text) => {
+			Raw_Matches(Text, Actual, Output)
+		},
 
 		Model::Value::ModelValueEnum::Object(Members)
-
 		| Model::Value::ModelValueEnum::Object_Compact(Members)
-
 		| Model::Value::ModelValueEnum::Object_Spaced(Members)
-
 		| Model::Value::ModelValueEnum::InlineObject(Members)
-
 		| Model::Value::ModelValueEnum::InlineObject_Optional(Members) => {
 			Object_Matches(Members, Actual, Output, Allocator)
 		},
 
 		Model::Value::ModelValueEnum::Array(Items)
-
 		| Model::Value::ModelValueEnum::Array_Inline(Items)
-
 		| Model::Value::ModelValueEnum::InlineArray(Items) => {
 			Array_Matches(Items, Actual, Output, Allocator)
 		},
@@ -93,12 +86,10 @@ pub(in crate::TypeScript::Machine) fn Fn(
 
 /// Whether a raw expression text denotes the actual expression: both render
 /// through the same OXC codegen, so spacing and quoting normalize identically.
-fn Raw_Matches(Text:&str, Actual:&Expression<'_>, Output:&str) -> bool {
-
+fn Raw_Matches(Text: &str, Actual: &Expression<'_>, Output: &str) -> bool {
 	let Span = Actual.span();
 
 	let Some(Actual_Text) = Output.get(Span.start as usize..Span.end as usize)
-
 	else {
 		return false;
 	};
@@ -112,15 +103,14 @@ fn Raw_Matches(Text:&str, Actual:&Expression<'_>, Output:&str) -> bool {
 
 /// Match one expected object's members, in order, against the actual object.
 fn Object_Matches(
-	Members:&[(String, Model::Value::ModelValueEnum)],
+	Members: &[(String, Model::Value::ModelValueEnum)],
 
-	Actual:&Expression<'_>,
+	Actual: &Expression<'_>,
 
-	Output:&str,
+	Output: &str,
 
-	Allocator:&Allocator,
+	Allocator: &Allocator,
 ) -> bool {
-
 	let Expression::ObjectExpression(One) = Actual else {
 		return false;
 	};
@@ -136,7 +126,6 @@ fn Object_Matches(
 
 		if !(match (
 			&Property.key,
-
 			Key.strip_prefix('[').and_then(|Each| Each.strip_suffix(']')),
 		) {
 			(PropertyKey::Identifier(ID), Some(Inner)) => {
@@ -153,7 +142,6 @@ fn Object_Matches(
 
 			_ => false,
 		}) || !Fn(Value, &Property.value, Output, Allocator)
-
 		{
 			return false;
 		}
@@ -164,15 +152,14 @@ fn Object_Matches(
 
 /// Match one expected array's items, in order, against the actual array.
 fn Array_Matches(
-	Items:&[Model::Value::ModelValueEnum],
+	Items: &[Model::Value::ModelValueEnum],
 
-	Actual:&Expression<'_>,
+	Actual: &Expression<'_>,
 
-	Output:&str,
+	Output: &str,
 
-	Allocator:&Allocator,
+	Allocator: &Allocator,
 ) -> bool {
-
 	let Expression::ArrayExpression(One) = Actual else {
 		return false;
 	};
@@ -196,19 +183,18 @@ fn Array_Matches(
 
 /// Match one expected generic call against the actual call expression.
 fn Call_Matches(
-	Name:&str,
+	Name: &str,
 
-	Generic:&[String],
+	Generic: &[String],
 
-	Args:&[Model::Value::ModelValueEnum],
+	Args: &[Model::Value::ModelValueEnum],
 
-	Actual:&Expression<'_>,
+	Actual: &Expression<'_>,
 
-	Output:&str,
+	Output: &str,
 
-	Allocator:&Allocator,
+	Allocator: &Allocator,
 ) -> bool {
-
 	let Expression::CallExpression(One) = Actual else {
 		return false;
 	};
@@ -218,7 +204,6 @@ fn Call_Matches(
 	}
 
 	let Expression::Identifier(Callee) = One.callee.without_parentheses()
-
 	else {
 		return false;
 	};
@@ -227,7 +212,7 @@ fn Call_Matches(
 		return false;
 	}
 
-	let Actual_Generic:Vec<&str> = match &One.type_arguments {
+	let Actual_Generic: Vec<&str> = match &One.type_arguments {
 		Some(Arguments) => {
 			let mut Out = Vec::new();
 
@@ -236,7 +221,6 @@ fn Call_Matches(
 
 				let Some(Text) =
 					Output.get(Span.start as usize..Span.end as usize)
-
 				else {
 					return false;
 				};
@@ -278,13 +262,11 @@ fn Call_Matches(
 }
 
 /// One type text without whitespace, so authored and codegen spacing agree.
-fn Squash(Text:&str) -> String {
-
+fn Squash(Text: &str) -> String {
 	Text.chars().filter(|Each| !Each.is_whitespace()).collect()
 }
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -310,9 +292,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
-
 use oxc_codegen::Codegen;
-
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

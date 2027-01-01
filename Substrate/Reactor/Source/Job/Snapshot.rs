@@ -20,35 +20,33 @@
 //!   independently and are not a transactional snapshot across counters.
 
 use super::{Counters_Impl::Counters, Record_Impl::Record};
-
 use crate::MetricsSnapshot;
 
 /// Immutable point-in-time view published through `Latest`.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Snapshot<K, E = ()> {
-
 	/// Current session generation.
-	pub generation:u64,
+	pub generation: u64,
 
 	/// Number of live flights.
-	pub in_flight:usize,
+	pub in_flight: usize,
 
 	/// Whether the broker processed shutdown.
-	pub closed:bool,
+	pub closed: bool,
 
 	/// Normalized permit bound.
-	pub max_in_flight:usize,
+	pub max_in_flight: usize,
 
 	/// Cumulative lifecycle counters.
-	pub counters:Counters,
+	pub counters: Counters,
 
 	/// Retained ledger rows, oldest first.
-	pub ledger:Vec<Record<K, E>>,
+	pub ledger: Vec<Record<K, E>>,
 
 	/// Cumulative ledger evictions.
-	pub ledger_dropped:u64,
+	pub ledger_dropped: u64,
 
 	/// `Operations::metrics()` while the runtime is alive; `None` after
 	/// shutdown.
-	pub runtime:Option<MetricsSnapshot>,
+	pub runtime: Option<MetricsSnapshot>,
 }

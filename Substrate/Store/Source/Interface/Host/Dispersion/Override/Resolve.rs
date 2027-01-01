@@ -4,16 +4,15 @@
 /// `(Contract, Port)` wins when it names an active provider; otherwise the
 /// active provider's binding is used. Returns `(provider id, expression)`.
 pub fn Fn(
-	Contract:&str,
+	Contract: &str,
 
-	Port:&str,
+	Port: &str,
 
-	Overrides:&[Type],
+	Overrides: &[Type],
 
-	Providers:&[crate::Interface::Host::Dispersion::Provider::Type],
+	Providers: &[crate::Interface::Host::Dispersion::Provider::Type],
 ) -> Result<(String, String), String> {
-
-	let Matches:Vec<&Type> = Overrides
+	let Matches: Vec<&Type> = Overrides
 		.iter()
 		.filter(|Each| Each.Contract == Contract && Each.Port == Port)
 		.collect();
@@ -33,16 +32,13 @@ pub fn Fn(
 
 	let Top = Matches.iter().map(|Each| Each.Precedence).max().unwrap_or(0);
 
-	let Winners:Vec<&Type> =
+	let Winners: Vec<&Type> =
 		Matches.iter().filter(|Each| Each.Precedence == Top).copied().collect();
 
 	let One = Kernel::Identity::Unique::Fn(
 		&Winners,
-
 		|Each| Each.ID.as_str(),
-
 		&format!("port `{Port}` of `{Contract}`"),
-
 		&format!("overrides at precedence {Top}"),
 	)?
 	.ok_or_else(|| {
@@ -57,7 +53,6 @@ pub fn Fn(
 		.ok_or_else(|| {
 			format!(
 				"host override `{}` names absent provider `{}`",
-
 				One.ID, One.Provider
 			)
 		})?;
@@ -65,7 +60,6 @@ pub fn Fn(
 	if Provider.State != "Active" {
 		return Err(format!(
 			"host override `{}` names provider `{}` which is {}",
-
 			One.ID, Provider.ID, Provider.State
 		));
 	}

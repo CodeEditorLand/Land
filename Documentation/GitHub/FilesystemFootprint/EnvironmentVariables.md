@@ -247,7 +247,7 @@ recipes that target `land.editor.binary*` cover every profile naturally. There
 is no need to enumerate per-variable.
 
 `Compiler` defaults to [`Rest`][Rest] ⛱️: the current build pipeline is
-`Rest Compile` (`OXC`) plus `Rest Bundle` (`Rolldown`); [Cocoon][Cocoon] 🦋
+`Rest Compile` (`OXC`) plus `Rest Bundle` (`Rolldown`); [`Cocoon`][Cocoon] 🦋
 builds through that path.
 
 ---

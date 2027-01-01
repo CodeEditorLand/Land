@@ -3,44 +3,39 @@
 /// Typed body of one graph cell Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Body {
-
 	/// Stable identity (usually an ARRT path or a manifest name).
-	pub ID:String,
+	pub ID: String,
 
 	/// Typed ports borrowed from the fabric.
-	pub Ports:Vec<crate::Graph::Structure::Port::Struct>,
+	pub Ports: Vec<crate::Graph::Structure::Port::Struct>,
 
 	/// Declarative attributes (cfg feature, policy, tags, gate, error code).
-	pub Attributes:Vec<crate::Graph::Structure::Attribute::Struct>,
+	pub Attributes: Vec<crate::Graph::Structure::Attribute::Struct>,
 
 	/// The forward template/body.
-	pub Body:String,
+	pub Body: String,
 
 	/// The emitted tokens/text/paths/cargo lines.
-	pub Bitstream:String,
+	pub Bitstream: String,
 }
 
 /// Validates one graph cell row body.
-pub fn Validate_Cell(Body:&Body) -> Result<(), String> {
-
+pub fn Validate_Cell(Body: &Body) -> Result<(), String> {
 	if Body.ID.is_empty() {
 		return Err(String::from("cell has no identity"));
 	}
 
-	if (|Value:&str| !Evidential::Field::Single_Line::Fn(&Value))(&Body.ID) {
+	if (|Value: &str| !Evidential::Field::Single_Line::Fn(&Value))(&Body.ID) {
 		return Err(String::from(
 			"cell identity contains a tab, newline or carriage return",
 		));
 	}
 
 	if !Evidential::Field::Single_Line::Fn(&Body.Body)
-
 		|| !Evidential::Field::Single_Line::Fn(&Body.Bitstream)
-
 	{
 		return Err(format!(
 			"cell `{}` body or bitstream contains a tab, newline or carriage return",
-
 			Body.ID
 		));
 	}
@@ -53,7 +48,6 @@ pub fn Validate_Cell(Body:&Body) -> Result<(), String> {
 		if !Ports.insert(Port.Body.Name.as_str()) {
 			return Err(format!(
 				"cell `{}` repeats port `{}`",
-
 				Body.ID, Port.Body.Name
 			));
 		}
@@ -67,7 +61,6 @@ pub fn Validate_Cell(Body:&Body) -> Result<(), String> {
 		if !Attributes.insert(Attribute.Body.Name.as_str()) {
 			return Err(format!(
 				"cell `{}` repeats attribute `{}`",
-
 				Body.ID, Attribute.Body.Name
 			));
 		}

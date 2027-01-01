@@ -9,8 +9,7 @@
 //!
 //! - Offsets before the first line start map to line zero.
 
-pub(super) fn Fn(Starts:&[usize], At:usize) -> usize {
-
+pub(super) fn Fn(Starts: &[usize], At: usize) -> usize {
 	match Starts.partition_point(|Each| *Each <= At) {
 		0 => 0,
 

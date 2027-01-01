@@ -10,4 +10,4 @@
 //! - Does not trim or escape the parts; an empty separator concatenates.
 
 /// Joins text parts with one separator.
-pub fn Fn(Parts:&[String], Separator:&str) -> String { Parts.join(Separator) }
+pub fn Fn(Parts: &[String], Separator: &str) -> String { Parts.join(Separator) }

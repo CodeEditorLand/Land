@@ -24,7 +24,6 @@
 
 /// Machine parallelism, clamped to at least one.
 pub fn Available_Parallelism() -> usize {
-
 	std::thread::available_parallelism()
 		.map(|Count| Count.get())
 		.unwrap_or(1)
@@ -33,39 +32,37 @@ pub fn Available_Parallelism() -> usize {
 
 /// Resolves the Mountain boot runtime topology from the process environment.
 pub fn Runtime_Topology() -> super::Topology::Tokio {
-
 	let Workers = Read::String("LAND_RUNTIME_WORKERS");
 
 	let MaxBlocking = Read::String("LAND_RUNTIME_MAX_BLOCKING");
 
 	super::Topology::Tokio::Resolve(
 		Workers.as_deref(),
-
 		MaxBlocking.as_deref(),
-
 		Available_Parallelism(),
 	)
 }
 
 /// Resolves the Maintain worker limit from `MAINTAIN_WORKERS`.
 pub fn Maintain_Workers() -> usize {
-
 	super::Worker::Resolve_Environment(
 		super::Worker::Workload::Maintain,
-
 		crate::Environment::Typed::ReadMaintainWorkers(),
 	)
 }
 
 /// Resolves the configured capacity for `Lane`.
-pub fn Lane_Capacity(Lane:Lane::ExecutionLane) -> usize {
-
+pub fn Lane_Capacity(Lane: Lane::ExecutionLane) -> usize {
 	let Name = match Lane {
-		Lane::ExecutionLane::Interactive => "LAND_REACTOR_LANES_INTERACTIVE_CAPACITY",
+		Lane::ExecutionLane::Interactive => {
+			"LAND_REACTOR_LANES_INTERACTIVE_CAPACITY"
+		},
 
 		Lane::ExecutionLane::Normal => "LAND_REACTOR_LANES_NORMAL_CAPACITY",
 
-		Lane::ExecutionLane::Background => "LAND_REACTOR_LANES_BACKGROUND_CAPACITY",
+		Lane::ExecutionLane::Background => {
+			"LAND_REACTOR_LANES_BACKGROUND_CAPACITY"
+		},
 	};
 
 	Read::String(Name)
@@ -75,5 +72,4 @@ pub fn Lane_Capacity(Lane:Lane::ExecutionLane) -> usize {
 }
 
 use crate::Environment::Read;
-
 use super::{Capacity, Lane};

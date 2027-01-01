@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `impl Trait::QueryDatabase for Store::DatabaseStoreRow` MUST make the store the database
-//!   every tracked query runs against.
+//! - `impl Trait::QueryDatabase for Store::DatabaseStoreRow` MUST make the
+//!   store the database every tracked query runs against.
 //!
 //! ## Limits
 //!

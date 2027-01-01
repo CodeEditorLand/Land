@@ -16,12 +16,11 @@
 /// Whether a row exists in a table by key; an absent store answers `false`
 /// (the caller turns that into a refusal naming the row).
 pub fn Known(
-	Store:&std::path::Path,
+	Store: &std::path::Path,
 
-	Table:redb::TableDefinition<'static, &'static str, &'static [u8]>,
+	Table: redb::TableDefinition<'static, &'static str, &'static [u8]>,
 
-	ID:&str,
+	ID: &str,
 ) -> bool {
-
 	crate::Foundation::Family::Has_Row::Fn(Store, Table, ID).unwrap_or(false)
 }

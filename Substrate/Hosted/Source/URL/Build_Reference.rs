@@ -17,17 +17,16 @@
 /// Assembles a raw reference-form URI
 /// (`scheme:[//authority]path[?query][#fragment]`).
 pub fn Fn(
-	Scheme:&str,
+	Scheme: &str,
 
-	Authority:&str,
+	Authority: &str,
 
-	Path:&str,
+	Path: &str,
 
-	Query:&str,
+	Query: &str,
 
-	Fragment:&str,
+	Fragment: &str,
 ) -> String {
-
 	let mut Out = String::with_capacity(
 		Scheme.len()
 			+ Authority.len()

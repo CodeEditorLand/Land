@@ -16,7 +16,6 @@
 
 /// A pure key projection.
 pub trait RemapDescriptor {
-
 	/// The source key type.
 	type SourceKey: Key;
 
@@ -27,7 +26,7 @@ pub trait RemapDescriptor {
 	fn Project(
 		&self,
 
-		Source:&Self::SourceKey,
+		Source: &Self::SourceKey,
 	) -> Result<Self::DestinationKey, ProjectError>;
 
 	/// Whether linear stride-stepping consumers may treat this map as affine.

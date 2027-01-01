@@ -22,28 +22,26 @@ use std::{
 	time::Duration,
 };
 
-static NEXT:AtomicU64 = AtomicU64::new(0);
+static NEXT: AtomicU64 = AtomicU64::new(0);
 
 /// The held cache lock; removes its file on drop only while it still carries
 /// this acquisition's token.
 pub struct Lock {
+	At: PathBuf,
 
-	At:PathBuf,
-
-	Token:String,
+	Token: String,
 }
 
 impl Lock {
-
 	/// Acquire the per-directory cache lock, waiting at most `Wait`.
 	pub fn Acquire(
-		Dir:&Path,
+		Dir: &Path,
 
-		Lock_File:&str,
+		Lock_File: &str,
 
-		Wait:Duration,
+		Wait: Duration,
 
-		Stale:Duration,
+		Stale: Duration,
 	) -> Option<Lock> {
 		std::fs::create_dir_all(Dir).ok()?;
 
@@ -58,20 +56,16 @@ impl Lock {
 				.write(true)
 				.create_new(true)
 				.open(&At)
-
 			{
 				Ok(mut File) => {
 					let Token = format!(
 						"{}\t{}\n",
-
 						std::process::id(),
-
 						NEXT.fetch_add(1, Ordering::Relaxed)
 					);
 
 					if std::io::Write::write_all(&mut File, Token.as_bytes())
 						.is_err()
-
 					{
 						let _ = std::fs::remove_file(&At);
 
@@ -92,7 +86,6 @@ impl Lock {
 						})
 						.map(|Age| Age >= Stale)
 						.unwrap_or(false)
-
 					{
 						let _ = std::fs::remove_file(&At);
 
@@ -113,7 +106,6 @@ impl Lock {
 }
 
 impl Drop for Lock {
-
 	fn drop(&mut self) {
 		if crate::File::Same::Fn(&self.At, self.Token.as_bytes()) {
 			let _ = std::fs::remove_file(&self.At);

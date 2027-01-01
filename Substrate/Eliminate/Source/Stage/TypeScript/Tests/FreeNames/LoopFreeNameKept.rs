@@ -2,7 +2,6 @@
 
 #[test]
 fn Fn() {
-
 	assert!(Run("let A = 1;\nconst X = A;\nuse(A);\nA = 2;\nfor (let I = 0; I < 2; I++) {\n	use(X);\n}\n").is_none(), "loop free name must not inline");
 }
 

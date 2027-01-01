@@ -11,9 +11,8 @@
 //! - Reads both sides once; the key sets are compared by difference.
 
 /// The Key table equals Key::Collect.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	// The keys table is read once, here: the check below compares it with the
 	// derived keys, and reading the table inside the loop reopened the store
@@ -22,19 +21,16 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	let Derived = S!(crate::Inventory::Key::Collect(Store) |> Default);
 
-	let Stored_Keys:bbtree::unsync::BBTreeSet<String> = S!(Keyed_List(Stored));
+	let Stored_Keys: bbtree::unsync::BBTreeSet<String> = S!(Keyed_List(Stored));
 
-	let Derived_Keys:bbtree::unsync::BBTreeSet<String> =
+	let Derived_Keys: bbtree::unsync::BBTreeSet<String> =
 		S!(Keyed_List(Derived));
 
 	for Missing in Derived_Keys.difference(&Stored_Keys) {
 		Out.push(One(
 			"Key_Consistent",
-
 			Missing,
-
 			"Error",
-
 			"key is derived but not in the Keys table",
 		));
 	}
@@ -42,11 +38,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	for Stale in Stored_Keys.difference(&Derived_Keys) {
 		Out.push(One(
 			"Key_Consistent",
-
 			Stale,
-
 			"Error",
-
 			"key is in the Keys table but no longer derived",
 		));
 	}
@@ -56,4 +49,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 use std::path::Path;
 
-use super::super::super::{Diagnostic::CheckDiagnostic as Diagnostic, One::Fn as One};
+use super::super::super::{
+	Diagnostic::CheckDiagnostic as Diagnostic,
+	One::Fn as One,
+};

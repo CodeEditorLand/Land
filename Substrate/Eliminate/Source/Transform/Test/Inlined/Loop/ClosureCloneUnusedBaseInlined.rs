@@ -4,10 +4,8 @@
 
 #[test]
 fn ClosureCloneUnusedBaseInlined() {
-
 	AssertEliminates(
 		"fn f() { let X = A.clone(); call(|| g(X)); }",
-
 		"fn f() { call(|| g(A.clone())); }",
 	);
 }

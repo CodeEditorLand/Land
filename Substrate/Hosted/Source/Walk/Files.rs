@@ -13,8 +13,7 @@
 //! - An extension is compared without the leading dot.
 
 /// Recursively lists files under `Dir`, optionally keeping one extension.
-pub fn Fn(Dir:&Path, Extension:Option<&str>) -> Vec<PathBuf> {
-
+pub fn Fn(Dir: &Path, Extension: Option<&str>) -> Vec<PathBuf> {
 	match Extension {
 		Some(Ext) => super::FilesAny::Fn(Dir, &[Ext]),
 

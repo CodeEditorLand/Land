@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `TableTableRow`: a compact pipe table being assembled header, separator and rows.
+//! - `TableTableRow`: a compact pipe table being assembled header, separator
+//!   and rows.
 //! - `New::Fn`, `Align::Fn`, `Row::Fn`, `Text::Fn`: the builder methods.
 //!
 //! ## Limits
@@ -19,6 +20,5 @@ pub mod Text;
 
 /// A compact pipe table being assembled header, separator and rows.
 pub struct TableTableRow {
-
-	Lines:Vec<String>,
+	Lines: Vec<String>,
 }

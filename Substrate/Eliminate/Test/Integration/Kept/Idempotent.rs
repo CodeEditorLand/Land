@@ -17,12 +17,10 @@
 /// Assert the transform is idempotent and its first-pass output compiles.
 #[test]
 fn Idempotent() {
-
 	let ResolvedOptions = Options::New::Fn();
 
 	let First = Transform::Apply::Preserve::Fn(
 		r#"fn f() -> i32 { let X = 5i32; X }"#,
-
 		&ResolvedOptions,
 	)
 	.unwrap()
@@ -32,9 +30,7 @@ fn Idempotent() {
 		Transform::Apply::Preserve::Fn(&First, &ResolvedOptions)
 			.unwrap()
 			.is_none(),
-
 		"second pass must be a no-op:\n{}",
-
 		First
 	);
 
@@ -44,7 +40,6 @@ fn Idempotent() {
 
 	crate::Support::CompileSupport::Compile::Fn(
 		&Code,
-
 		"Idempotent__Idempotent",
 	);
 }

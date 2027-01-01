@@ -13,12 +13,11 @@
 //! - Counts `|` outside backslash escapes; not a Markdown parse.
 
 /// Generated model tables are well formed.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	if let Some(Root) = S!(Parented(Store)) {
-		let mut Files:Vec<std::path::PathBuf> = Vec::new();
+		let mut Files: Vec<std::path::PathBuf> = Vec::new();
 
 		for Dir in ["Element", "Substrate/Store/Model"] {
 			let Base = Root.join(Dir);
@@ -34,7 +33,6 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 									.path()
 									.extension()
 									.is_some_and(|Each| Each == "md")
-
 								{
 									Files.push(File.path());
 								}
@@ -45,7 +43,6 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			} else if let Ok(Files_In) = std::fs::read_dir(&Base) {
 				for File in Files_In.flatten() {
 					if File.path().extension().is_some_and(|Each| Each == "md")
-
 					{
 						Files.push(File.path());
 					}
@@ -58,16 +55,16 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		// Every model file is its own read and line scan, so the checks run on
 		// rayon's pool and the diagnostics are collected in file order, which
 		// is the order a sequential pass produced.
-		let Checked:Vec<Vec<Diagnostic>> = Files
+		let Checked: Vec<Vec<Diagnostic>> = Files
 			.par_iter()
-			.map(|File:&std::path::PathBuf| -> Vec<Diagnostic> {
-				let mut Found:Vec<Diagnostic> = Vec::new();
+			.map(|File: &std::path::PathBuf| -> Vec<Diagnostic> {
+				let mut Found: Vec<Diagnostic> = Vec::new();
 
 				let Ok(Text) = Hosted::Scan::File::Text(File) else {
 					return Found;
 				};
 
-				let Count = |Line:&str| -> usize {
+				let Count = |Line: &str| -> usize {
 					let mut Total = 0usize;
 
 					let mut Escaped = false;
@@ -89,7 +86,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					Total
 				};
 
-				let mut Expected:Option<usize> = None;
+				let mut Expected: Option<usize> = None;
 
 				for (Index, Line) in Text.lines().enumerate() {
 					if !Line.starts_with('|') {
@@ -104,17 +101,12 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 						Some(Want) if Pipes != Want => {
 							Found.push(One(
 								"Projection_Tables",
-
 								&format!(
 									"{}:{}",
-
 									Spatial::Path::Relative_Or::Fn(&Root, File),
-
 									Index + 1
 								),
-
 								"Error",
-
 								&format!(
 									"table row has {Pipes} unescaped pipes, \
 									 header has {Want}"

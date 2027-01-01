@@ -1,8 +1,7 @@
 //! # Constructive::Test::Binary::Support::Fixture: A scratch workspace root, removed when the test ends.
 
 pub struct SupportFixtureRow {
-
-	pub Root:PathBuf,
+	pub Root: PathBuf,
 }
 
 #[path = "Fixture/ImplDrop.rs"]

@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `PortRequestEnum` is the one request type every adapter executes: `Read`, `Write`,
-//!   `Stat`, `Read_Directory`, `Atomic_Replace`, `Glob`, `Canonical`, `Exists`,
-//!   `Create_Directory`, `Delete`, `Rename` and `Copy`.
+//! - `PortRequestEnum` is the one request type every adapter executes: `Read`,
+//!   `Write`, `Stat`, `Read_Directory`, `Atomic_Replace`, `Glob`, `Canonical`,
+//!   `Exists`, `Create_Directory`, `Delete`, `Rename` and `Copy`.
 //! - `Kind(&self) -> Kind::Enum` names the operation.
 //! - `Path(&self) -> &Path` returns the primary path for single-path operations
 //!   and the source path for `Rename`/`Copy`.
@@ -17,17 +17,16 @@
 /// One typed file operation.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum PortRequestEnum {
-
 	/// Read the whole file as bytes.
 	Read(PathBuf),
 
 	/// Create or overwrite a file directly.
 	Write {
 		/// The target path.
-		Path:PathBuf,
+		Path: PathBuf,
 
 		/// The bytes to write.
-		Bytes:Vec<u8>,
+		Bytes: Vec<u8>,
 	},
 
 	/// Read metadata for a path.
@@ -42,20 +41,20 @@ pub enum PortRequestEnum {
 	/// Replace a file through a sibling temporary and a rename.
 	Atomic_Replace {
 		/// The target path.
-		Path:PathBuf,
+		Path: PathBuf,
 
 		/// The bytes to write.
-		Bytes:Vec<u8>,
+		Bytes: Vec<u8>,
 	},
 
 	/// Match paths below a root against a `/`-separated glob pattern.
 	Glob {
 		/// The directory to walk.
-		Root:PathBuf,
+		Root: PathBuf,
 
 		/// The glob pattern (`**` spans segments; `*`, `?` and `\` work
 		/// within a segment).
-		Pattern:String,
+		Pattern: String,
 	},
 
 	/// Resolve a path to its canonical form.
@@ -67,48 +66,47 @@ pub enum PortRequestEnum {
 	/// Create a directory, recursively when requested.
 	Create_Directory {
 		/// The directory to create.
-		Path:PathBuf,
+		Path: PathBuf,
 
 		/// Whether missing parents are created too.
-		Recursive:bool,
+		Recursive: bool,
 	},
 
 	/// Remove a file or directory.
 	Delete {
 		/// The path to remove.
-		Path:PathBuf,
+		Path: PathBuf,
 
 		/// Whether a non-empty directory is removed recursively.
-		Recursive:bool,
+		Recursive: bool,
 	},
 
 	/// Rename a file or directory.
 	Rename {
 		/// The existing path.
-		Source:PathBuf,
+		Source: PathBuf,
 
 		/// The new path.
-		Destination:PathBuf,
+		Destination: PathBuf,
 
 		/// Whether an existing destination is replaced.
-		Overwrite:bool,
+		Overwrite: bool,
 	},
 
 	/// Copy a file or directory.
 	Copy {
 		/// The existing path.
-		Source:PathBuf,
+		Source: PathBuf,
 
 		/// The new path.
-		Destination:PathBuf,
+		Destination: PathBuf,
 
 		/// Whether an existing destination is replaced.
-		Overwrite:bool,
+		Overwrite: bool,
 	},
 }
 
 impl PortRequestEnum {
-
 	/// The operation this request names.
 	pub fn Kind(&self) -> Kind {
 		match self {
@@ -144,23 +142,14 @@ impl PortRequestEnum {
 	pub fn Path(&self) -> &Path {
 		match self {
 			Self::Read(Path)
-
 			| Self::Stat(Path)
-
 			| Self::Link_Stat(Path)
-
 			| Self::Read_Directory(Path)
-
 			| Self::Canonical(Path)
-
 			| Self::Exists(Path)
-
 			| Self::Write { Path, .. }
-
 			| Self::Atomic_Replace { Path, .. }
-
 			| Self::Create_Directory { Path, .. }
-
 			| Self::Delete { Path, .. } => Path,
 
 			Self::Glob { Root, .. } => Root,

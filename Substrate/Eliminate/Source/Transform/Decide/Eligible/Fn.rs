@@ -1,14 +1,16 @@
 //! # Eliminate::Transform::Decide::Eligible::Fn: every eligible binding in a block
 
 /// Every eligible binding in `Block`, in statement order.
-pub fn Fn(Block:&syn::Block, Options:&Options::ContractOptionsRow) -> Vec<DecideEligible> {
-
+pub fn Fn(
+	Block: &syn::Block,
+	Options: &Options::ContractOptionsRow,
+) -> Vec<DecideEligible> {
 	let Candidates = Collect::Fn(Block, Options.Body.InlineComments);
 
 	let mut Found = Vec::new();
 
 	for Candidate in Candidates {
-	match Safe::Fn::Fn(&Candidate.Initializer, Options.Body.MaxSize) {
+		match Safe::Fn::Fn(&Candidate.Initializer, Options.Body.MaxSize) {
 			true => {},
 
 			false => continue,
@@ -27,22 +29,18 @@ pub fn Fn(Block:&syn::Block, Options:&Options::ContractOptionsRow) -> Vec<Decide
 			Count::Fn(&Candidate.Identifier, StmtsAfter);
 
 		let Unused = Safe::Crossable::Fn(&Candidate.Initializer)
-
 			&& Safe::Unused::Fn(&Candidate.Initializer, StmtsAfter);
 
 		match RefCount != 1
 			|| (InClosure
 				&& !matches!(
 					&Candidate.Initializer,
-
 					syn::Expr::Lit(_) | syn::Expr::Path(_)
 				)
 				&& !(Unused && !InMove))
-
 			|| (InLoop
 				&& !matches!(&Candidate.Initializer, syn::Expr::Lit(_))
 				&& !Unused)
-
 		{
 			true => continue,
 
@@ -69,7 +67,6 @@ pub fn Fn(Block:&syn::Block, Options:&Options::ContractOptionsRow) -> Vec<Decide
 							|| (Safe::Crossable::Fn(&Candidate.Initializer)
 								&& Safe::Quiet::Fn(
 									&Candidate.Initializer,
-
 									&StmtsAfter[..Site],
 								)))
 					},
@@ -103,9 +100,7 @@ pub fn Fn(Block:&syn::Block, Options:&Options::ContractOptionsRow) -> Vec<Decide
 
 		let Some(Located) = Find::Fn::Fn(
 			UseStmt,
-
 			&Candidate.Identifier,
-
 			&Candidate.Initializer,
 		) else {
 			continue;
@@ -113,11 +108,8 @@ pub fn Fn(Block:&syn::Block, Options:&Options::ContractOptionsRow) -> Vec<Decide
 
 		match Splice::Fn(
 			&Candidate.Initializer,
-
 			UseStmt,
-
 			&Located,
-
 			Candidate.Type.is_some(),
 		) {
 			true => {},
@@ -139,5 +131,4 @@ use crate::{
 		Locate::{Find, Site},
 	},
 };
-
 use super::DecideEligible;

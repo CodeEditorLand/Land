@@ -2,10 +2,7 @@
 //!
 //! Returns the normalised *original* when no transformation was applied.
 
-pub fn Fn(Source:&str) -> String {
-
-	transform_with(Source, Options::New::Fn())
-}
+pub fn Fn(Source: &str) -> String { transform_with(Source, Options::New::Fn()) }
 
 use Eliminate::{Contract::Options, Transform};
 

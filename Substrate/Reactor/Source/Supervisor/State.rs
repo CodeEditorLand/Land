@@ -20,7 +20,6 @@
 use super::ChildID;
 
 impl<T> super::Supervisor<T> {
-
 	/// Number of child tasks still tracked by the set.
 	pub fn len(&self) -> usize { self.tasks.len() }
 
@@ -31,7 +30,7 @@ impl<T> super::Supervisor<T> {
 	pub fn restarts(&self) -> u64 { self.restarts_total }
 
 	/// Whether `child` is currently tracked by this supervisor.
-	pub fn contains(&self, child:ChildID) -> bool {
+	pub fn contains(&self, child: ChildID) -> bool {
 		self.handles.contains_key(&child)
 	}
 }

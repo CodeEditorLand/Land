@@ -47,7 +47,7 @@ mod Test;
 
 /// Expand one lexeme call or pipe through the shared lexicon.
 #[proc_macro]
-pub fn T(Input:TokenStream) -> TokenStream {
+pub fn T(Input: TokenStream) -> TokenStream {
 	let Stream = Stream::from(Input);
 
 	match Compile::Fn::Fn()
@@ -61,14 +61,15 @@ pub fn T(Input:TokenStream) -> TokenStream {
 
 /// Expand one local lexeme call `Local!(V, Name(...))`.
 #[proc_macro]
-pub fn Local(Input:TokenStream) -> TokenStream { Local::Entry::Fn(Input) }
+pub fn Local(Input: TokenStream) -> TokenStream { Local::Entry::Fn(Input) }
 
 /// Emit the shared lexicon's reference table (derived from the table).
 #[proc_macro]
-pub fn reference(_Input:TokenStream) -> TokenStream {
+pub fn reference(_Input: TokenStream) -> TokenStream {
 	match Compile::Fn::Fn() {
 		Ok(Table) => {
-			let Literal = proc_macro2::Literal::string(&Reference_Table(&Table));
+			let Literal =
+				proc_macro2::Literal::string(&Reference_Table(&Table));
 
 			quote! { pub const Reference:&str = #Literal; }.into()
 		},
@@ -79,7 +80,7 @@ pub fn reference(_Input:TokenStream) -> TokenStream {
 
 /// Compile a local `L! { local V ... }` block into a forwarding wrapper.
 #[proc_macro]
-pub fn L(Input:TokenStream) -> TokenStream {
+pub fn L(Input: TokenStream) -> TokenStream {
 	match Define::Fn(&From_Stream(Stream::from(Input))) {
 		Ok(Output) => Output.into(),
 
@@ -90,11 +91,13 @@ pub fn L(Input:TokenStream) -> TokenStream {
 use proc_macro::TokenStream;
 use proc_macro2::TokenStream as Stream;
 use quote::quote;
-use Lexical::Lexeme::Piece::Convert::{
-	From_Stream::Fn as From_Stream,
-	To_Stream::Fn as To_Stream,
-};
-use Lexical::Pipeline::Table::{
-	Expand::Fn as Expand_Table,
-	Reference::Fn as Reference_Table,
+use Lexical::{
+	Lexeme::Piece::Convert::{
+		From_Stream::Fn as From_Stream,
+		To_Stream::Fn as To_Stream,
+	},
+	Pipeline::Table::{
+		Expand::Fn as Expand_Table,
+		Reference::Fn as Reference_Table,
+	},
 };

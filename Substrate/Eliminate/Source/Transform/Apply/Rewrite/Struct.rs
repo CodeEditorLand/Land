@@ -2,11 +2,10 @@
 
 /// The transformer that removes single-use bindings.
 pub(super) struct ApplyRewrite<'a> {
-
 	/// True when at least one binding was removed.
-	pub(super) Changed:bool,
+	pub(super) Changed: bool,
 
-	pub(super) Options:&'a Options::ContractOptionsRow,
+	pub(super) Options: &'a Options::ContractOptionsRow,
 }
 
 mod Eliminate;

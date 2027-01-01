@@ -12,8 +12,7 @@
 //! - Empty input yields an empty string.
 
 /// Renders a bullet list with one `- ` item per entry.
-pub fn Fn(Items:&[&str]) -> String {
-
+pub fn Fn(Items: &[&str]) -> String {
 	Items
 		.iter()
 		.map(|Item| format!("- {}", Item.trim()))

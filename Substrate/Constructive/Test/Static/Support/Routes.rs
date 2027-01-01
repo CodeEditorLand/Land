@@ -1,30 +1,28 @@
 //! # Constructive::Test::Static::Support::Routes
 
 pub fn Fn() -> Vec<Route::Type> {
-
 	vec![
 		Route::Type {
-			Command:String::from("a.b"),
+			Command: String::from("a.b"),
 
-			Handler:String::from("H"),
+			Handler: String::from("H"),
 
-			Owner:String::from("Sky"),
+			Owner: String::from("Sky"),
 
-			Capability:String::from("CommandRelay"),
+			Capability: String::from("CommandRelay"),
 
-			State:String::from("Routed"),
+			State: String::from("Routed"),
 		},
-
 		Route::Type {
-			Command:String::from("c.d"),
+			Command: String::from("c.d"),
 
-			Handler:String::from("H2"),
+			Handler: String::from("H2"),
 
-			Owner:String::from("Sky"),
+			Owner: String::from("Sky"),
 
-			Capability:String::from("Window"),
+			Capability: String::from("Window"),
 
-			State:String::from("Routed"),
+			State: String::from("Routed"),
 		},
 	]
 }

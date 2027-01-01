@@ -12,8 +12,7 @@
 /// The variant's `Platform` flags are derived from the pinned VS Code
 /// `platform.ts` for the resolved build target (OS, host mode, CI and mobile
 /// axes from the build environment) through `Platform_Rows`/`Platform`.
-pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-
+pub fn Fn(Store: &std::path::Path) -> Result<Vec<Type>, String> {
 	let Envs = crate::Runtime::Env::Read(Store)?;
 
 	let Root = Tabular::Storage::Address::Root::Fn(Store).ok();
@@ -25,7 +24,7 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		.filter(|Each| !Each.is_empty())
 		.unwrap_or_else(|| "Default".to_string());
 
-	let mut Fields:bbtree::unsync::BBTreeMap<String, (String, String)> =
+	let mut Fields: bbtree::unsync::BBTreeMap<String, (String, String)> =
 		bbtree::unsync::BBTreeMap::new();
 
 	// The product descriptor, when the store sits in a Land tree.
@@ -38,27 +37,21 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 			format!("product descriptor {}: {Cause}", Descriptor.display())
 		})?;
 
-		let Eliminated:serde_json::Value =
-			serde_json::from_reader(std::io::BufReader::new(File)).map_err(
-				|Cause| {
-					format!(
-						"product descriptor {}: {Cause}",
-
-						Descriptor.display()
-					)
-				},
-			)?;
+		let Eliminated: serde_json::Value = serde_json::from_reader(
+			std::io::BufReader::new(File),
+		)
+		.map_err(|Cause| {
+			format!("product descriptor {}: {Cause}", Descriptor.display())
+		})?;
 
 		match Eliminated {
 			serde_json::Value::Object(Object) => {
 				for (Key, Field) in Object {
 					Fields.insert(
 						Key,
-
 						(
 							serde_json::to_string(&Field)
 								.unwrap_or_else(|_| String::from("null")),
-
 							String::from("Element/Sky/Public/product.json"),
 						),
 					);
@@ -68,7 +61,6 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 			_ => {
 				return Err(format!(
 					"product descriptor {} is not an object",
-
 					Descriptor.display()
 				));
 			},
@@ -80,35 +72,33 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		Fields.insert(
 			S!(Take_Some_Or(Field_Of::Fn(&Each.Key), Each, continue))
 				.to_string(),
-
 			(
 				serde_json::to_string(&Each.Value)
 					.unwrap_or_else(|_| String::from("\"\"")),
-
 				format!("Env/{}", Each.Key),
 			),
 		);
 	}
 
-	let mut Rows:Vec<Type> = Fields
+	let mut Rows: Vec<Type> = Fields
 		.into_iter()
 		.map(|(Key, (Value, Derivation))| {
 			let mut Row = Type {
 				Derivation,
 
-				Digest:String::new(),
+				Digest: String::new(),
 
-				ID:format!("{Variant}/Product/product/{Key}"),
+				ID: format!("{Variant}/Product/product/{Key}"),
 
 				Key,
 
-				Kind:"Product".to_string(),
+				Kind: "Product".to_string(),
 
-				Target:"product".to_string(),
+				Target: "product".to_string(),
 
 				Value,
 
-				Variant:Variant.clone(),
+				Variant: Variant.clone(),
 			};
 
 			Row.Digest = Digest_For::Fn(&Row);

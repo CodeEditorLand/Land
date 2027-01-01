@@ -29,9 +29,7 @@ use super::{ChildExit, ChildOutcome};
 impl<T> super::Supervisor<T>
 where
 	T: Send + 'static,
-
 {
-
 	/// Await the next terminal child exit after applying restarts.
 	pub async fn join_next(&mut self) -> Option<ChildExit<T>> {
 		loop {
@@ -48,18 +46,18 @@ where
 	pub(super) fn settle_joined(
 		&mut self,
 
-		joined:Result<(Id, T), JoinError>,
+		joined: Result<(Id, T), JoinError>,
 	) -> Option<ChildExit<T>> {
 		match joined {
 			Ok((task_id, value)) => {
 				let record = self.untrack(&task_id)?;
 
 				Some(ChildExit {
-					child:record.id,
+					child: record.id,
 
-					outcome:ChildOutcome::Completed(value),
+					outcome: ChildOutcome::Completed(value),
 
-					restarts:record.restarts,
+					restarts: record.restarts,
 				})
 			},
 
@@ -69,10 +67,8 @@ where
 				let mut record = self.untrack(&task_id)?;
 
 				if error.is_panic()
-
 					&& record.restarts < record.max_restarts
 					&& record.factory.is_some()
-
 				{
 					record.restarts += 1;
 
@@ -87,11 +83,11 @@ where
 
 						Err(_) => {
 							return Some(ChildExit {
-								child:record.id,
+								child: record.id,
 
-								outcome:ChildOutcome::Panicked,
+								outcome: ChildOutcome::Panicked,
 
-								restarts:record.restarts,
+								restarts: record.restarts,
 							});
 						},
 					};
@@ -106,15 +102,15 @@ where
 				}
 
 				Some(ChildExit {
-					child:record.id,
+					child: record.id,
 
-					outcome:if error.is_panic() {
+					outcome: if error.is_panic() {
 						ChildOutcome::Panicked
 					} else {
 						ChildOutcome::Cancelled
 					},
 
-					restarts:record.restarts,
+					restarts: record.restarts,
 				})
 			},
 		}

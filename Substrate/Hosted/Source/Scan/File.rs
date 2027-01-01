@@ -15,10 +15,10 @@
 //!   metadata of one file; on a trusted unchanged `Stamp` the cached value for
 //!   `(Kind, path)` is returned without reading or parsing again. A process
 //!   miss consults the bound persistent shared cache (`Hosted::Scan::Cache::
-//!   Persistent`, `Hosted::Cache::Manager` namespace `collector-scan`) under the
-//!   file's stamp digest before reading text and running `Parse`; a hit fills
-//!   the process cache, a miss/stale/corrupt record recomputes and writes the
-//!   new value. `T` is serializable so parsed rows (TOML/JSON/TS/source AST
+//!   Persistent`, `Hosted::Cache::Manager` namespace `collector-scan`) under
+//!   the file's stamp digest before reading text and running `Parse`; a hit
+//!   fills the process cache, a miss/stale/corrupt record recomputes and writes
+//!   the new value. `T` is serializable so parsed rows (TOML/JSON/TS/source AST
 //!   rows) persist across runs; `Kind` is a stable static tag unique to the
 //!   producer's value type.
 //! - A record is used only when `Stamp.Is_File && Stamp.Trusted` and every
@@ -49,11 +49,10 @@ use std::{
 
 use crate::Derivation::Incremental::Stamp;
 
-fn Count(Counter:&AtomicU64) { Counter.fetch_add(1, Ordering::Relaxed); }
+fn Count(Counter: &AtomicU64) { Counter.fetch_add(1, Ordering::Relaxed); }
 
 /// Lowercase SHA-256 hex digest and byte length of one file.
-pub fn Digest(Path:&Path) -> io::Result<(String, u64)> {
-
+pub fn Digest(Path: &Path) -> io::Result<(String, u64)> {
 	let Stamp = Stamp::Read(Path)?;
 
 	let Trusted = Stamp.Is_File && Stamp.Trusted;
@@ -125,15 +124,13 @@ pub fn Digest(Path:&Path) -> io::Result<(String, u64)> {
 
 		super::Cache::Put_File(
 			&mut State,
-
 			Path.to_path_buf(),
-
 			super::Cache::File_Record {
 				Stamp,
 
 				Size,
 
-				SHA256:Some(SHA256.clone()),
+				SHA256: Some(SHA256.clone()),
 
 				Text,
 			},
@@ -144,8 +141,7 @@ pub fn Digest(Path:&Path) -> io::Result<(String, u64)> {
 }
 
 /// The UTF-8 text of one file, cached by stamp.
-pub fn Text(Path:&Path) -> io::Result<Arc<str>> {
-
+pub fn Text(Path: &Path) -> io::Result<Arc<str>> {
 	let Stamp = Stamp::Read(Path)?;
 
 	let Trusted = Stamp.Is_File && Stamp.Trusted;
@@ -166,9 +162,9 @@ pub fn Text(Path:&Path) -> io::Result<Arc<str>> {
 
 	Count(&super::Metrics::Shared().Text_Misses);
 
-	let Text:String = std::fs::read_to_string(Path)?;
+	let Text: String = std::fs::read_to_string(Path)?;
 
-	let Text:Arc<str> = Arc::from(Text.as_str());
+	let Text: Arc<str> = Arc::from(Text.as_str());
 
 	if Trusted {
 		let mut State = super::Cache::Lock();
@@ -185,9 +181,7 @@ pub fn Text(Path:&Path) -> io::Result<Arc<str>> {
 
 		super::Cache::Put_File(
 			&mut State,
-
 			Path.to_path_buf(),
-
 			super::Cache::File_Record {
 				Stamp,
 
@@ -195,7 +189,7 @@ pub fn Text(Path:&Path) -> io::Result<Arc<str>> {
 
 				SHA256,
 
-				Text:Some(Text.clone()),
+				Text: Some(Text.clone()),
 			},
 		);
 	}
@@ -205,17 +199,14 @@ pub fn Text(Path:&Path) -> io::Result<Arc<str>> {
 
 /// Parsed metadata of one file, cached by `(Kind, path)` and stamp.
 pub fn Parsed<T>(
-	Kind:&'static str,
+	Kind: &'static str,
 
-	Path:&Path,
+	Path: &Path,
 
-	Parse:impl FnOnce(&str) -> T,
+	Parse: impl FnOnce(&str) -> T,
 ) -> io::Result<Arc<T>>
 where
-	T:serde::Serialize + serde::de::DeserializeOwned + Send + Sync + 'static,
-
-{
-
+	T: serde::Serialize + serde::de::DeserializeOwned + Send + Sync + 'static, {
 	let Stamp = Stamp::Read(Path)?;
 
 	let Trusted = Stamp.Is_File && Stamp.Trusted;
@@ -252,11 +243,8 @@ where
 
 			match crate::Cache::Key::Key::Of(
 				super::Cache::Namespace,
-
 				&Name,
-
 				super::Cache::Parsed_Producer,
-
 				&Source,
 			) {
 				Ok(Key) => Some(Key),
@@ -277,20 +265,14 @@ where
 			crate::Cache::Manager::Read::Hit(Value) => {
 				Count(&super::Metrics::Shared().Parsed_Persisted_Hits);
 
-				let Value:Arc<T> = Arc::new(Value);
+				let Value: Arc<T> = Arc::new(Value);
 
 				let mut State = super::Cache::Lock();
 
 				super::Cache::Put_Parsed(
 					&mut State,
-
 					(Kind, Path.to_path_buf()),
-
-					super::Cache::Parsed_Record {
-						Stamp,
-
-						Value:Value.clone(),
-					},
+					super::Cache::Parsed_Record { Stamp, Value: Value.clone() },
 				);
 
 				return Ok(Value);
@@ -306,17 +288,15 @@ where
 
 	let Text = Text(Path)?;
 
-	let Value:Arc<T> = Arc::new(Parse(&Text));
+	let Value: Arc<T> = Arc::new(Parse(&Text));
 
 	if Trusted {
 		let mut State = super::Cache::Lock();
 
 		super::Cache::Put_Parsed(
 			&mut State,
-
 			Key,
-
-			super::Cache::Parsed_Record { Stamp, Value:Value.clone() },
+			super::Cache::Parsed_Record { Stamp, Value: Value.clone() },
 		);
 
 		if let (Some(Manager), Some(Key)) = (&Persistent, &Persistent_Key) {

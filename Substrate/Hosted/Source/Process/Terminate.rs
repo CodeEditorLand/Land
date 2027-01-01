@@ -36,22 +36,20 @@
 use std::time::Duration;
 
 #[cfg(windows)]
-pub(crate) const CREATE_NO_WINDOW:u32 = 0x0800_0000;
+pub(crate) const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
 /// Armed tree-termination guard for one spawned direct child.
 pub(crate) struct Guard {
-
 	/// Process ID of the direct child; `None` when already reaped or absent.
-	PID:Option<u32>,
+	PID: Option<u32>,
 
 	/// Unix grace between `SIGTERM` and `SIGKILL`.
-	Grace:Duration,
+	Grace: Duration,
 }
 
 impl Guard {
-
 	/// Arms a guard for `PID`.
-	pub(crate) fn New(PID:Option<u32>, Grace:Duration) -> Self {
+	pub(crate) fn New(PID: Option<u32>, Grace: Duration) -> Self {
 		Self { PID, Grace }
 	}
 
@@ -60,7 +58,6 @@ impl Guard {
 }
 
 impl Drop for Guard {
-
 	fn drop(&mut self) {
 		if let Some(PID) = self.PID.take() {
 			Tree(PID, self.Grace);
@@ -69,20 +66,18 @@ impl Drop for Guard {
 }
 
 /// Synchronously terminates the process tree rooted at `PID`.
-pub fn Tree(PID:u32, Grace:Duration) {
-
+pub fn Tree(PID: u32, Grace: Duration) {
 	let _ = crate::Platform::Process::Terminate_Tree(PID, Grace);
 }
 
 /// Async cancellation/timeout termination: kill the tree and reap the child.
 pub(crate) async fn Stop_Async(
-	Child:&mut tokio::process::Child,
+	Child: &mut tokio::process::Child,
 
-	PID:Option<u32>,
+	PID: Option<u32>,
 
-	Grace:Duration,
+	Grace: Duration,
 ) -> std::io::Result<std::process::ExitStatus> {
-
 	#[cfg(unix)]
 	{
 		let _ = Grace;
@@ -145,8 +140,7 @@ pub(crate) async fn Stop_Async(
 }
 
 /// After a natural exit, removes remaining members of the child's group.
-pub(crate) fn Reap(PID:Option<u32>) {
-
+pub(crate) fn Reap(PID: Option<u32>) {
 	#[cfg(unix)]
 	if let Some(PID) = PID {
 		// SAFETY: plain integer syscall on the child's process group.

@@ -2,29 +2,25 @@
 
 /// The authored compositions.
 pub(super) fn Fn() -> Vec<Type> {
-
 	vec![
 		Type {
-			ID:String::from("Desktop+Sky"),
+			ID: String::from("Desktop+Sky"),
 
-			Capabilities:vec![
+			Capabilities: vec![
 				String::from("CommandRelay"),
-
 				String::from("Window"),
-
 				String::from("DocumentService"),
 			],
 
-			Roots:Vec::new(),
+			Roots: Vec::new(),
 		},
-
 		Type {
-			ID:String::from("Headless"),
+			ID: String::from("Headless"),
 
-			Capabilities:Vec::new(),
+			Capabilities: Vec::new(),
 
 			// Provided by closure: the `files` tree owns DocumentService.
-			Roots:vec![String::from("files")],
+			Roots: vec![String::from("files")],
 		},
 	]
 }

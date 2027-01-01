@@ -6,7 +6,6 @@
 
 #[test]
 fn Fn() {
-
 	let F = Fixture::New("freeze-derive-stream");
 
 	let At = F.Dir("Target").join("Knowledge.redb");
@@ -21,26 +20,24 @@ fn Fn() {
 
 	let Descriptor = F.File("Element/Sky/Public/product.json", &Json);
 
-	let Env = |Key:&str, Value:&str| {
+	let Env = |Key: &str, Value: &str| {
 		LibraryStore::Runtime::Env::Type {
-			Key:Key.to_string(),
+			Key: Key.to_string(),
 
-			Profiles:vec!["test".to_string()],
+			Profiles: vec!["test".to_string()],
 
-			Reader:"test".to_string(),
+			Reader: "test".to_string(),
 
-			Value:Value.to_string(),
+			Value: Value.to_string(),
 
-			Verdict:"Read".to_string(),
+			Verdict: "Read".to_string(),
 		}
 	};
 
 	LibraryStore::Runtime::Env::Write(
 		&At,
-
 		&[
 			Env("ProductFlavor", "macos-arm64-desktop"),
-
 			Env("ProductDataFolderName", ".from-env"),
 		],
 	)
@@ -48,7 +45,7 @@ fn Fn() {
 
 	let Rows = Freeze::Derive::Fn(&At).expect("derive large descriptor");
 
-	let Find = |Key:&str| Rows.iter().find(|Each| Each.Key == Key).cloned();
+	let Find = |Key: &str| Rows.iter().find(|Each| Each.Key == Key).cloned();
 
 	let Large_Row = Find("large").expect("large row");
 
@@ -64,9 +61,7 @@ fn Fn() {
 
 	let Expected = format!(
 		"product descriptor {}: {}",
-
 		Descriptor.display(),
-
 		serde_json::from_str::<serde_json::Value>(Malformed)
 			.expect_err("malformed reference")
 	);

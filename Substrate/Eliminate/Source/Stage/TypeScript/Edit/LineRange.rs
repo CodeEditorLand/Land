@@ -3,11 +3,10 @@
 /// The byte range to delete for a statement: the whole line when only
 /// whitespace surrounds it, otherwise the statement alone.
 pub(in crate::Stage::TypeScript) fn Fn(
-	Source:&str,
+	Source: &str,
 
-	Span:Span,
+	Span: Span,
 ) -> (usize, usize) {
-
 	let Bytes = Source.as_bytes();
 
 	let Start = Span.start as usize;
@@ -27,7 +26,6 @@ pub(in crate::Stage::TypeScript) fn Fn(
 	}
 
 	let Alone = Source.get(LineStart..Start).unwrap_or("").trim().is_empty()
-
 		&& Source.get(End..LineEnd).unwrap_or("").trim().is_empty();
 
 	match Alone {
@@ -42,9 +40,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 			let mut Next = After;
 
 			while Next < Bytes.len()
-
 				&& (Bytes[Next] == b' ' || Bytes[Next] == b'\t')
-
 			{
 				Next += 1;
 			}

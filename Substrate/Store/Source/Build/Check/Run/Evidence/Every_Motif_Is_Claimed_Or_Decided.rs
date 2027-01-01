@@ -11,13 +11,12 @@
 //! - Reads the `Mined` and `Decision` rows.
 
 /// Every mined motif is claimed or ignored.
-pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
-	let mut Out:Vec<Diagnostic> = Vec::new();
+pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic>, String> {
+	let mut Out: Vec<Diagnostic> = Vec::new();
 
 	// Every mined motif is claimed or explicitly ignored: the catalogue has no
 	// silent unclaimed entry.
-	let Ignored:bbtree::unsync::BBTreeSet<String> =
+	let Ignored: bbtree::unsync::BBTreeSet<String> =
 		S!(crate::Workflow::Decision::Read(Store) |> Default)
 			.into_iter()
 			.filter(|Each| Each.Kind == "Ignore")
@@ -28,11 +27,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Motif.Claimed && !Ignored.contains(&Motif.Motif) {
 			Out.push(One(
 				"Every_Motif_Is_Claimed_Or_Decided",
-
 				&Motif.Motif,
-
 				"Error",
-
 				"mined motif is neither claimed nor ignored",
 			));
 		}

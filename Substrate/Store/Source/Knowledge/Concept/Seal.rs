@@ -5,29 +5,28 @@
 /// set digest) so a `Lock` covers the concepts with the rest of the
 /// variant's freezes.
 pub fn Fn(
-	Store:&std::path::Path,
+	Store: &std::path::Path,
 ) -> Result<crate::Build::Freeze::Type, String> {
-
 	let Rows = Read(Store)?;
 
 	let Value = Set_Digest::Fn(&Rows);
 
 	let mut Row = crate::Build::Freeze::Type {
-		Derivation:String::from("Concept::Seal"),
+		Derivation: String::from("Concept::Seal"),
 
-		Digest:String::new(),
+		Digest: String::new(),
 
-		ID:String::from("Build/Concept/concepts/Set"),
+		ID: String::from("Build/Concept/concepts/Set"),
 
-		Key:String::from("Set"),
+		Key: String::from("Set"),
 
-		Kind:String::from("Concept"),
+		Kind: String::from("Concept"),
 
-		Target:String::from("concepts"),
+		Target: String::from("concepts"),
 
 		Value,
 
-		Variant:String::from("Build"),
+		Variant: String::from("Build"),
 	};
 
 	Row.Digest = crate::Build::Freeze::Digest_For::Fn(&Row);

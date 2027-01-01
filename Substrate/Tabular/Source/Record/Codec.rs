@@ -2,22 +2,24 @@
 //!
 //! ## Contract
 //!
-//! - `Row { Key, Slots: Vec<Slot> }` is the canonical typed family row: identity plus
-//!   ordered named typed slots; `Value::Enum` is closed: Text, Flag, Unsigned, Signed,
-//!   TextList, Struct and Null.
-//! - `Encode` MUST validate key/slot names (non-empty, unique) and write the `LTF1`
-//!   magic, the key, the slot count and every typed slot as little-endian lengths.
-//! - `Decode` MUST refuse a wrong magic, unknown tag, truncated input, trailing bytes,
-//!   invalid UTF-8, an invalid flag tag, duplicate/empty slot names, an empty key and
-//!   nesting deeper than 64.
-//! - `From_Value`/`To_Value` convert between typed rows and JSON values only at the
-//!   external wire boundary (`Record::JSON`); internal table/digest encoding is
-//!   `Encode`/`Decode`, never JSON text.
+//! - `Row { Key, Slots: Vec<Slot> }` is the canonical typed family row:
+//!   identity plus ordered named typed slots; `Value::Enum` is closed: Text,
+//!   Flag, Unsigned, Signed, TextList, Struct and Null.
+//! - `Encode` MUST validate key/slot names (non-empty, unique) and write the
+//!   `LTF1` magic, the key, the slot count and every typed slot as
+//!   little-endian lengths.
+//! - `Decode` MUST refuse a wrong magic, unknown tag, truncated input, trailing
+//!   bytes, invalid UTF-8, an invalid flag tag, duplicate/empty slot names, an
+//!   empty key and nesting deeper than 64.
+//! - `From_Value`/`To_Value` convert between typed rows and JSON values only at
+//!   the external wire boundary (`Record::JSON`); internal table/digest
+//!   encoding is `Encode`/`Decode`, never JSON text.
 //!
 //! ## Limits
-//! - One row per value; no compression and no schema evolution beyond the `LTF1` magic.
+//! - One row per value; no compression and no schema evolution beyond the
+//!   `LTF1` magic.
 
-const Magic:&[u8; 4] = b"LTF1";
+const Magic: &[u8; 4] = b"LTF1";
 
 /// Closed typed slot value of one family row.
 pub mod Value {
@@ -50,31 +52,28 @@ pub mod Value {
 /// One named typed slot of a family row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Slot {
-
 	/// Slot name, unique within its row or struct.
-	pub Name:String,
+	pub Name: String,
 
 	/// Typed slot value.
-	pub Value:Value::Enum,
+	pub Value: Value::Enum,
 }
 
 /// One canonical typed binary family row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Row {
-
 	/// Semantic row identity.
-	pub Key:String,
+	pub Key: String,
 
 	/// Ordered typed slots.
-	pub Slots:Vec<Slot>,
+	pub Slots: Vec<Slot>,
 }
 
 /// Encode one typed family row to its canonical binary value.
-pub fn Encode(Row:&Row) -> Result<Vec<u8>, String> {
-
+pub fn Encode(Row: &Row) -> Result<Vec<u8>, String> {
 	Validate_Row(Row)?;
 
-	let mut Out:Vec<u8> = Vec::with_capacity(32);
+	let mut Out: Vec<u8> = Vec::with_capacity(32);
 
 	Out.extend_from_slice(Magic);
 
@@ -86,8 +85,7 @@ pub fn Encode(Row:&Row) -> Result<Vec<u8>, String> {
 }
 
 /// Decode one typed family row from its canonical binary value.
-pub fn Decode(Bytes:&[u8]) -> Result<Row, String> {
-
+pub fn Decode(Bytes: &[u8]) -> Result<Row, String> {
 	let mut Cursor = Cursor::New(Bytes);
 
 	if Cursor.Take(4)? != Magic.as_slice() {
@@ -101,7 +99,6 @@ pub fn Decode(Bytes:&[u8]) -> Result<Row, String> {
 	if Cursor.Remaining() != 0 {
 		return Err(format!(
 			"family row: {} trailing byte(s)",
-
 			Cursor.Remaining()
 		));
 	}
@@ -113,15 +110,18 @@ pub fn Decode(Bytes:&[u8]) -> Result<Row, String> {
 	Ok(Row)
 }
 
-/// Encode one external JSON object row as canonical typed binary `LTF1` bytes (boundary bridge).
-pub fn Encode_Value(Key:&str, Value:&serde_json::Value) -> Result<Vec<u8>, String> {
-
+/// Encode one external JSON object row as canonical typed binary `LTF1` bytes
+/// (boundary bridge).
+pub fn Encode_Value(
+	Key: &str,
+	Value: &serde_json::Value,
+) -> Result<Vec<u8>, String> {
 	Encode(&From_Value(Key, Value)?)
 }
 
-/// Decode canonical `LTF1` bytes back to an external JSON value; legacy JSON bytes stay readable.
-pub fn Decode_Value(Bytes:&[u8]) -> Result<serde_json::Value, String> {
-
+/// Decode canonical `LTF1` bytes back to an external JSON value; legacy JSON
+/// bytes stay readable.
+pub fn Decode_Value(Bytes: &[u8]) -> Result<serde_json::Value, String> {
 	if Bytes.starts_with(b"LTF1") {
 		Ok(To_Value(&Decode(Bytes)?))
 	} else {
@@ -130,24 +130,22 @@ pub fn Decode_Value(Bytes:&[u8]) -> Result<serde_json::Value, String> {
 	}
 }
 
-/// Project one external JSON row value into the canonical typed row (boundary only).
-pub fn From_Value(Key:&str, Value:&serde_json::Value) -> Result<Row, String> {
-
+/// Project one external JSON row value into the canonical typed row (boundary
+/// only).
+pub fn From_Value(Key: &str, Value: &serde_json::Value) -> Result<Row, String> {
 	let Some(Map) = Value.as_object() else {
-		return Err(String::from("family row: an external row must be an object"));
+		return Err(String::from(
+			"family row: an external row must be an object",
+		));
 	};
 
-	let mut Slots:Vec<Slot> = Vec::with_capacity(Map.len());
+	let mut Slots: Vec<Slot> = Vec::with_capacity(Map.len());
 
 	for (Name, Each) in Map {
-		Slots.push(Slot {
-			Name:Name.clone(),
-
-			Value:Value_Of(Each, 0)?,
-		});
+		Slots.push(Slot { Name: Name.clone(), Value: Value_Of(Each, 0)? });
 	}
 
-	let Row = Row { Key:Key.to_string(), Slots };
+	let Row = Row { Key: Key.to_string(), Slots };
 
 	Validate_Row(&Row)?;
 
@@ -155,8 +153,7 @@ pub fn From_Value(Key:&str, Value:&serde_json::Value) -> Result<Row, String> {
 }
 
 /// Project one canonical typed row to an external JSON value (boundary only).
-pub fn To_Value(Row:&Row) -> serde_json::Value {
-
+pub fn To_Value(Row: &Row) -> serde_json::Value {
 	let mut Map = serde_json::Map::new();
 
 	for Each in &Row.Slots {
@@ -166,8 +163,7 @@ pub fn To_Value(Row:&Row) -> serde_json::Value {
 	serde_json::Value::Object(Map)
 }
 
-fn Validate_Row(Row:&Row) -> Result<(), String> {
-
+fn Validate_Row(Row: &Row) -> Result<(), String> {
 	if Row.Key.is_empty() {
 		return Err(String::from("a family row needs a non-empty key"));
 	}
@@ -175,18 +171,13 @@ fn Validate_Row(Row:&Row) -> Result<(), String> {
 	Validate_Slots(&Row.Slots)
 }
 
-fn Validate_Slots(Slots:&[Slot]) -> Result<(), String> {
-
+fn Validate_Slots(Slots: &[Slot]) -> Result<(), String> {
 	for (Index, Each) in Slots.iter().enumerate() {
 		if Each.Name.is_empty() {
 			return Err(String::from("a family row has an unnamed slot"));
 		}
 
-		if Slots[..Index]
-			.iter()
-			.any(|Previous| Previous.Name == Each.Name)
-
-		{
+		if Slots[..Index].iter().any(|Previous| Previous.Name == Each.Name) {
 			return Err(format!("a family row repeats slot `{}`", Each.Name));
 		}
 
@@ -198,8 +189,10 @@ fn Validate_Slots(Slots:&[Slot]) -> Result<(), String> {
 	Ok(())
 }
 
-fn Value_Of(Value:&serde_json::Value, Depth:u8) -> Result<Value::Enum, String> {
-
+fn Value_Of(
+	Value: &serde_json::Value,
+	Depth: u8,
+) -> Result<Value::Enum, String> {
 	if Depth > 64 {
 		return Err(String::from("family row: nesting exceeds 64 levels"));
 	}
@@ -230,13 +223,13 @@ fn Value_Of(Value:&serde_json::Value, Depth:u8) -> Result<Value::Enum, String> {
 						.collect(),
 				))
 			} else {
-				let mut Slots:Vec<Slot> = Vec::with_capacity(Items.len());
+				let mut Slots: Vec<Slot> = Vec::with_capacity(Items.len());
 
 				for (Index, Each) in Items.iter().enumerate() {
 					Slots.push(Slot {
-						Name:Index.to_string(),
+						Name: Index.to_string(),
 
-						Value:Value_Of(Each, Depth + 1)?,
+						Value: Value_Of(Each, Depth + 1)?,
 					});
 				}
 
@@ -245,13 +238,13 @@ fn Value_Of(Value:&serde_json::Value, Depth:u8) -> Result<Value::Enum, String> {
 		},
 
 		serde_json::Value::Object(Map) => {
-			let mut Slots:Vec<Slot> = Vec::with_capacity(Map.len());
+			let mut Slots: Vec<Slot> = Vec::with_capacity(Map.len());
 
 			for (Name, Each) in Map {
 				Slots.push(Slot {
-					Name:Name.clone(),
+					Name: Name.clone(),
 
-					Value:Value_Of(Each, Depth + 1)?,
+					Value: Value_Of(Each, Depth + 1)?,
 				});
 			}
 
@@ -260,8 +253,7 @@ fn Value_Of(Value:&serde_json::Value, Depth:u8) -> Result<Value::Enum, String> {
 	}
 }
 
-fn Json_Of(Value:&Value::Enum) -> serde_json::Value {
-
+fn Json_Of(Value: &Value::Enum) -> serde_json::Value {
 	match Value {
 		Value::Enum::Text(Text) => serde_json::Value::String(Text.clone()),
 
@@ -271,13 +263,14 @@ fn Json_Of(Value:&Value::Enum) -> serde_json::Value {
 
 		Value::Enum::Signed(Number) => serde_json::Value::from(*Number),
 
-		Value::Enum::TextList(Items) => serde_json::Value::Array(
-			Items.iter().cloned().map(serde_json::Value::String).collect(),
-		),
+		Value::Enum::TextList(Items) => {
+			serde_json::Value::Array(
+				Items.iter().cloned().map(serde_json::Value::String).collect(),
+			)
+		},
 
 		Value::Enum::Struct(Slots) => {
 			let Indexed = !Slots.is_empty()
-
 				&& Slots
 					.iter()
 					.enumerate()
@@ -302,8 +295,7 @@ fn Json_Of(Value:&Value::Enum) -> serde_json::Value {
 	}
 }
 
-fn Put_Text(Out:&mut Vec<u8>, Text:&str, What:&str) -> Result<(), String> {
-
+fn Put_Text(Out: &mut Vec<u8>, Text: &str, What: &str) -> Result<(), String> {
 	let Length = u32::try_from(Text.len())
 		.map_err(|_| format!("{What}: text longer than u32 bytes"))?;
 
@@ -314,8 +306,11 @@ fn Put_Text(Out:&mut Vec<u8>, Text:&str, What:&str) -> Result<(), String> {
 	Ok(())
 }
 
-fn Put_Slots(Out:&mut Vec<u8>, Slots:&[Slot], Depth:u8) -> Result<(), String> {
-
+fn Put_Slots(
+	Out: &mut Vec<u8>,
+	Slots: &[Slot],
+	Depth: u8,
+) -> Result<(), String> {
 	if Depth > 64 {
 		return Err(String::from("family row: nesting exceeds 64 levels"));
 	}
@@ -356,8 +351,9 @@ fn Put_Slots(Out:&mut Vec<u8>, Slots:&[Slot], Depth:u8) -> Result<(), String> {
 			Value::Enum::TextList(Items) => {
 				Out.push(5);
 
-				let Count = u32::try_from(Items.len())
-					.map_err(|_| String::from("family row: too many list items"))?;
+				let Count = u32::try_from(Items.len()).map_err(|_| {
+					String::from("family row: too many list items")
+				})?;
 
 				Out.extend_from_slice(&Count.to_le_bytes());
 
@@ -382,19 +378,19 @@ fn Put_Slots(Out:&mut Vec<u8>, Slots:&[Slot], Depth:u8) -> Result<(), String> {
 }
 
 struct Cursor<'a> {
+	Bytes: &'a [u8],
 
-	Bytes:&'a [u8],
-
-	Position:usize,
+	Position: usize,
 }
 
 impl<'a> Cursor<'a> {
+	fn New(Bytes: &'a [u8]) -> Self { Self { Bytes, Position: 0 } }
 
-	fn New(Bytes:&'a [u8]) -> Self { Self { Bytes, Position:0 } }
+	fn Remaining(&self) -> usize {
+		self.Bytes.len().saturating_sub(self.Position)
+	}
 
-	fn Remaining(&self) -> usize { self.Bytes.len().saturating_sub(self.Position) }
-
-	fn Take(&mut self, Count:usize) -> Result<&'a [u8], String> {
+	fn Take(&mut self, Count: usize) -> Result<&'a [u8], String> {
 		if self.Remaining() < Count {
 			return Err(String::from("family row: truncated input"));
 		}
@@ -431,14 +427,14 @@ impl<'a> Cursor<'a> {
 			.map_err(|_| String::from("family row: invalid UTF-8 text"))
 	}
 
-	fn Slots(&mut self, Depth:u8) -> Result<Vec<Slot>, String> {
+	fn Slots(&mut self, Depth: u8) -> Result<Vec<Slot>, String> {
 		if Depth > 64 {
 			return Err(String::from("family row: nesting exceeds 64 levels"));
 		}
 
 		let Count = self.U32()? as usize;
 
-		let mut Out:Vec<Slot> = Vec::with_capacity(Count.min(1024));
+		let mut Out: Vec<Slot> = Vec::with_capacity(Count.min(1024));
 
 		for _ in 0..Count {
 			let Name = self.Text()?;
@@ -446,17 +442,19 @@ impl<'a> Cursor<'a> {
 			let Value = match self.Byte()? {
 				1 => Value::Enum::Text(self.Text()?),
 
-				2 => Value::Enum::Flag(match self.Byte()? {
-					0 => false,
+				2 => {
+					Value::Enum::Flag(match self.Byte()? {
+						0 => false,
 
-					1 => true,
+						1 => true,
 
-					Other => {
-						return Err(format!(
-							"family row: flag tag value {Other} is not 0 or 1"
-						));
-					},
-				}),
+						Other => {
+							return Err(format!(
+								"family row: flag tag value {Other} is not 0 or 1"
+							));
+						},
+					})
+				},
 
 				3 => Value::Enum::Unsigned(self.U64()?),
 
@@ -465,7 +463,8 @@ impl<'a> Cursor<'a> {
 				5 => {
 					let Items = self.U32()? as usize;
 
-					let mut List:Vec<String> = Vec::with_capacity(Items.min(1024));
+					let mut List: Vec<String> =
+						Vec::with_capacity(Items.min(1024));
 
 					for _ in 0..Items {
 						List.push(self.Text()?);
@@ -479,7 +478,9 @@ impl<'a> Cursor<'a> {
 				7 => Value::Enum::Null,
 
 				Other => {
-					return Err(format!("family row: unknown value tag {Other}"));
+					return Err(format!(
+						"family row: unknown value tag {Other}"
+					));
 				},
 			};
 

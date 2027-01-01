@@ -2,13 +2,12 @@
 
 /// The span of the statement that contains `ID` inside `Container`.
 pub(in crate::Stage::TypeScript) fn Fn(
-	Nodes:&AstNodes,
+	Nodes: &AstNodes,
 
-	ID:NodeId,
+	ID: NodeId,
 
-	Container:NodeId,
+	Container: NodeId,
 ) -> Option<Span> {
-
 	for Anc in Nodes.ancestors(ID) {
 		match Nodes.parent_id(Anc.id()) == Container {
 			true => return Some(Anc.span()),

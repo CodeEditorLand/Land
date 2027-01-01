@@ -6,18 +6,17 @@
 ///
 /// # Errors
 ///
-/// Returns `Error::ContractErrorEnum::Script` for an unsupported extension, a parse
-/// diagnostic or an overlapping edit.
+/// Returns `Error::ContractErrorEnum::Script` for an unsupported extension, a
+/// parse diagnostic or an overlapping edit.
 pub fn Fn(
-	Source:&str,
+	Source: &str,
 
-	FilePath:&str,
+	FilePath: &str,
 
-	Options:&Options::ContractOptionsRow,
+	Options: &Options::ContractOptionsRow,
 
-	Validate:crate::Stage::TypeScript::Validator::TypeScriptValidator,
+	Validate: crate::Stage::TypeScript::Validator::TypeScriptValidator,
 ) -> crate::Contract::Result::ContractResultType<(Option<String>, usize)> {
-
 	super::Support::Entry::Run::Fn(Source, FilePath, Options, Some(Validate))
 }
 

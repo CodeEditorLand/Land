@@ -9,4 +9,4 @@
 //! - Adds exactly one newline; does not trim or wrap.
 
 /// Returns `Text` followed by one newline.
-pub fn Fn(Text:&str) -> String { format!("{Text}\n") }
+pub fn Fn(Text: &str) -> String { format!("{Text}\n") }

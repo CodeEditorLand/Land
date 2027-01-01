@@ -25,25 +25,22 @@ pub mod Evaluate;
 /// whose state changed. Idempotent: a second run with the same inputs changes
 /// nothing.
 pub fn Fn(
-	Existing:&[crate::Flow::Rail::Type],
+	Existing: &[crate::Flow::Rail::Type],
 
-	Rules:&[crate::Projection::Rule::Type],
+	Rules: &[crate::Projection::Rule::Type],
 
-	Budget:usize,
+	Budget: usize,
 ) -> Result<(Vec<crate::Flow::Rail::Type>, Vec<crate::Flow::Rail::Touch>), String>
 {
-
 	let Result = Kernel::Fix::Run::Fn(
 		(Existing.to_vec(), Vec::new()),
-
 		Budget.max(1),
-
 		|(Rails, Touches), _Pass| {
 			let mut Rails = Rails.clone();
 
 			let mut Touches = Touches.clone();
 
-			let States:BBTreeMap<String, bool> = Rails
+			let States: BBTreeMap<String, bool> = Rails
 				.iter()
 				.map(|Each| (Each.ID.clone(), Each.State == "On"))
 				.collect();
@@ -61,7 +58,6 @@ pub fn Fn(
 					.map(|Each| (Each.State.clone(), Each.Seq));
 
 				if Previous.as_ref().map(|(Was, _)| Was.as_str()) == Some(State)
-
 				{
 					continue;
 				}
@@ -91,25 +87,25 @@ pub fn Fn(
 						Rails.push(crate::Flow::Rail::Type {
 							Digest,
 
-							ID:One.Target.clone(),
+							ID: One.Target.clone(),
 
 							Seq,
 
-							State:String::from(State),
+							State: String::from(State),
 						});
 					},
 				}
 
 				Touches.push(crate::Flow::Rail::Touch {
-					By:String::from("Rule::Apply::Fn"),
+					By: String::from("Rule::Apply::Fn"),
 
-					Event:String::from(Event),
+					Event: String::from(Event),
 
-					Rail:One.Target.clone(),
+					Rail: One.Target.clone(),
 
 					Seq,
 
-					State:String::from(State),
+					State: String::from(State),
 				});
 			}
 

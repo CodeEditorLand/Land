@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `FixErrorEnum`: `Step(<Fault>)`, `Oscillates { Passes, State }` or `Unsettled {
-//!   Passes, State }`.
+//! - `FixErrorEnum`: `Step(<Fault>)`, `Oscillates { Passes, State }` or
+//!   `Unsettled { Passes, State }`.
 //!
 //! ## Limits
 //!
@@ -13,25 +13,24 @@
 /// point.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum FixErrorEnum<State, Fault> {
-
 	/// The step refused; the pass number is not carried.
 	Step(Fault),
 
 	/// A state repeated an earlier pass: a cycle, not a fixed point.
 	Oscillates {
 		/// The pass that repeated an earlier state.
-		Passes:usize,
+		Passes: usize,
 
 		/// The repeated state.
-		State:State,
+		State: State,
 	},
 
 	/// The passes finished without equality.
 	Unsettled {
 		/// How many passes ran.
-		Passes:usize,
+		Passes: usize,
 
 		/// The last state the step returned.
-		State:State,
+		State: State,
 	},
 }

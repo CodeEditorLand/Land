@@ -1,11 +1,10 @@
 //! # Eliminate::Transform::Locate::Find::Struct_Finder::Search_Tokens: search a macro token stream
 
 impl<'a> FindStruct_Finder<'a> {
-
 	/// Locate the target inside a macro token stream: a plain identifier
 	/// token is replaced by the initialiser, and a `{Name}` format capture
 	/// inside a string literal is renamed to a plain path or literal.
-	pub(super) fn Search_Tokens(&mut self, Tokens:&TokenStream) -> bool {
+	pub(super) fn Search_Tokens(&mut self, Tokens: &TokenStream) -> bool {
 		let mut Prefix = false;
 
 		self.Search_Tokens_With(Tokens, &mut Prefix)
@@ -16,11 +15,11 @@ impl<'a> FindStruct_Finder<'a> {
 	fn Search_Tokens_With(
 		&mut self,
 
-		Tokens:&TokenStream,
+		Tokens: &TokenStream,
 
-		Prefix:&mut bool,
+		Prefix: &mut bool,
 	) -> bool {
-		let Trees:Vec<TokenTree> = Tokens.clone().into_iter().collect();
+		let Trees: Vec<TokenTree> = Tokens.clone().into_iter().collect();
 
 		for (Index, Tree) in Trees.iter().enumerate() {
 			match Tree {
@@ -28,23 +27,23 @@ impl<'a> FindStruct_Finder<'a> {
 					match Identifier == self.Target {
 						true => {
 							self.Found = Some(Located {
-								Borrow:Borrowed::Fn(&Trees, Index),
+								Borrow: Borrowed::Fn(&Trees, Index),
 
-								Literal:false,
+								Literal: false,
 
-								Macro:true,
+								Macro: true,
 
-								MacroPrefix:*Prefix,
+								MacroPrefix: *Prefix,
 
-								MacroPath:self.MacroName.clone(),
+								MacroPath: self.MacroName.clone(),
 
-								Operand:true,
+								Operand: true,
 
-								Shorthand:false,
+								Shorthand: false,
 
-								Span:Identifier.span(),
+								Span: Identifier.span(),
 
-								Wrap:Paren::Need(self.Initializer),
+								Wrap: Paren::Need(self.Initializer),
 							});
 
 							return true;
@@ -64,7 +63,6 @@ impl<'a> FindStruct_Finder<'a> {
 
 				TokenTree::Literal(Literal) => {
 					match Live::Captures::Fn(&Literal.to_string(), self.Target)
-
 					{
 						true => {
 							// A `{Name}` format capture accepts only a bare
@@ -82,23 +80,23 @@ impl<'a> FindStruct_Finder<'a> {
 							match Simple {
 								true => {
 									self.Found = Some(Located {
-										Borrow:false,
+										Borrow: false,
 
-										Literal:true,
+										Literal: true,
 
-										Macro:true,
+										Macro: true,
 
-										MacroPrefix:*Prefix,
+										MacroPrefix: *Prefix,
 
-										MacroPath:self.MacroName.clone(),
+										MacroPath: self.MacroName.clone(),
 
-										Operand:false,
+										Operand: false,
 
-										Shorthand:false,
+										Shorthand: false,
 
-										Span:Literal.span(),
+										Span: Literal.span(),
 
-										Wrap:false,
+										Wrap: false,
 									});
 
 									return true;
@@ -127,9 +125,8 @@ impl<'a> FindStruct_Finder<'a> {
 }
 
 /// Whether a literal contains a named `{Name}` format capture.
-fn HasNamedCapture(Literal:&str) -> bool {
-
-	let Chars:Vec<char> = Literal.chars().collect();
+fn HasNamedCapture(Literal: &str) -> bool {
+	let Chars: Vec<char> = Literal.chars().collect();
 
 	let mut Position = 0usize;
 
@@ -165,9 +162,7 @@ fn HasNamedCapture(Literal:&str) -> bool {
 }
 
 use proc_macro2::{TokenStream, TokenTree};
-
 use syn::Expr;
 
 use crate::Transform::{Analyze::Live, Decide::Paren};
-
 use super::{super::LocateFind as Located, Borrowed, FindStruct_Finder};
