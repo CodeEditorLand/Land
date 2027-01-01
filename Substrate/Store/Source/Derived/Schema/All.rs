@@ -647,7 +647,30 @@ static TypeDescriptor_Columns:&[Column::SchemaColumnType] = &[
 	Column::Text("Source"),
 	Column::Text("TypeID"),
 ];
-static Declarations:[Declaration::SchemaDeclaration; 24] = [
+static FeatureArea_Columns:&[Column::SchemaColumnType] = &[
+	Column::Text("Capability"),
+	Column::Text("DisabledReason"),
+	Column::Text("Evidence"),
+	Column::Text("FeatureID"),
+	Column::Text("Kind"),
+	Column::Text("Name"),
+	Column::Text("OwnerClass"),
+	Column::Text("Provenance"),
+	Column::TextList("ReachableIn"),
+];
+static FeatureCoverage_Columns:&[Column::SchemaColumnType] = &[
+	Column::Text("Capability"),
+	Column::Text("Class"),
+	Column::Text("Evidence"),
+	Column::Text("FeatureID"),
+	Column::Text("FeatureKind"),
+	Column::Text("Group"),
+	Column::Text("Owner"),
+	Column::Text("Reason"),
+	Column::Text("Variant"),
+	Column::Text("Verification"),
+];
+static Declarations:[Declaration::SchemaDeclaration; 26] = [
 	Declaration::SchemaDeclaration {
 		Kind:Kind::DerivedKindEnum::DecisionPolicy,
 
@@ -864,6 +887,24 @@ static Declarations:[Declaration::SchemaDeclaration; 24] = [
 
 		Columns:TypeDescriptor_Columns,
 	},
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::FeatureArea,
+
+		Producer:"Maintain.FeatureCoverage",
+
+		Version:2,
+
+		Columns:FeatureArea_Columns,
+	},
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::FeatureCoverage,
+
+		Producer:"Maintain.FeatureCoverage",
+
+		Version:2,
+
+		Columns:FeatureCoverage_Columns,
+	},
 ];
 
 static Slots_Core:&[Carrier::Slot::Enum] = &[
@@ -1003,6 +1044,10 @@ pub fn Slot_Set(Kind:Kind::DerivedKindEnum) -> &'static [Carrier::Slot::Enum] {
 		Kind::DerivedKindEnum::FunctionalityRegistry => Slots_Full,
 
 		Kind::DerivedKindEnum::TypeDescriptor => Slots_Full,
+
+		Kind::DerivedKindEnum::FeatureArea => Slots_Full,
+
+		Kind::DerivedKindEnum::FeatureCoverage => Slots_Full,
 	}
 }
 

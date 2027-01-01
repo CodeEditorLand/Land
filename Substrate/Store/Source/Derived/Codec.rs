@@ -410,6 +410,10 @@ fn Kind_Tag(Kind:Kind::DerivedKindEnum) -> u8 {
 		Kind::DerivedKindEnum::FunctionalityRegistry => 24,
 
 		Kind::DerivedKindEnum::TypeDescriptor => 25,
+
+		Kind::DerivedKindEnum::FeatureArea => 26,
+
+		Kind::DerivedKindEnum::FeatureCoverage => 27,
 	}
 }
 
@@ -462,6 +466,10 @@ fn Kind_From_Tag(Tag:u8) -> Result<Kind::DerivedKindEnum, String> {
 		24 => Ok(Kind::DerivedKindEnum::FunctionalityRegistry),
 
 		25 => Ok(Kind::DerivedKindEnum::TypeDescriptor),
+
+		26 => Ok(Kind::DerivedKindEnum::FeatureArea),
+
+		27 => Ok(Kind::DerivedKindEnum::FeatureCoverage),
 
 		Other => Err(format!("derived row: unknown kind tag {Other}")),
 	}

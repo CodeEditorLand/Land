@@ -24,7 +24,7 @@ fn Canonicalize(Each:&mut Row::DerivedRowType) -> Result<(), String> {
 	Ok(())
 }
 
-static STEPS:[Step::MigrationStepType; 24] = [
+static STEPS:[Step::MigrationStepType; 26] = [
 	Step::MigrationStepType {
 		Kind:Kind::DerivedKindEnum::DecisionPolicy,
 
@@ -303,6 +303,30 @@ static STEPS:[Step::MigrationStepType; 24] = [
 
 	Step::MigrationStepType {
 		Kind:Kind::DerivedKindEnum::TypeDescriptor,
+
+		From:1,
+
+		To:2,
+
+		Change:"CanonicalSlots",
+
+		Apply:Canonicalize,
+	},
+
+	Step::MigrationStepType {
+		Kind:Kind::DerivedKindEnum::FeatureArea,
+
+		From:1,
+
+		To:2,
+
+		Change:"CanonicalSlots",
+
+		Apply:Canonicalize,
+	},
+
+	Step::MigrationStepType {
+		Kind:Kind::DerivedKindEnum::FeatureCoverage,
 
 		From:1,
 

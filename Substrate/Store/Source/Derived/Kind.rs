@@ -137,6 +137,19 @@ pub enum DerivedKindEnum {
 	/// `Maintain.Codegen.Transport`; `TypeRegistry` and `TypeGraph` are typed read
 	/// models derived from these rows, never parallel tables.
 	TypeDescriptor,
+
+	/// Canonical feature taxonomy rows (`FeatureArea = Container<FeatureAreaKind>`):
+	/// one row per upstream `FeatureArea` fact keyed by its `FeatureID` with the
+	/// registry capability, owner class, disabled reason and evidence, derived and
+	/// published by `Maintain.FeatureCoverage`.
+	FeatureArea,
+
+	/// Canonical feature coverage cells (`FeatureCoverage = Container<FeatureCoverageKind>`):
+	/// one row per `(FeatureID, profile)` keyed `Feature/<FeatureID>@<Profile>`
+	/// carrying the closed class (`Stock`/`NativeGlue`/`Disabled`/`Gap`), owner,
+	/// capability, reason, verification and evidence, derived and published by
+	/// `Maintain.FeatureCoverage`.
+	FeatureCoverage,
 }
 
 /// Canonical Container subject alias: every variant is one derived Container Kind.
@@ -195,6 +208,10 @@ impl DerivedKindEnum {
 			DerivedKindEnum::FunctionalityRegistry => "FunctionalityRegistry",
 
 			DerivedKindEnum::TypeDescriptor => "TypeDescriptor",
+
+			DerivedKindEnum::FeatureArea => "FeatureArea",
+
+			DerivedKindEnum::FeatureCoverage => "FeatureCoverage",
 		}
 	}
 
@@ -304,12 +321,20 @@ impl DerivedKindEnum {
 			DerivedKindEnum::TypeDescriptor => {
 				Tabular::Storage::Table::Derived::TypeDescriptor::Const
 			},
+
+			DerivedKindEnum::FeatureArea => {
+				Tabular::Storage::Table::Derived::FeatureArea::Const
+			},
+
+			DerivedKindEnum::FeatureCoverage => {
+				Tabular::Storage::Table::Derived::FeatureCoverage::Const
+			},
 		}
 	}
 }
 
 /// Every derived kind, in stable table order.
-pub fn All() -> [DerivedKindEnum; 24] {
+pub fn All() -> [DerivedKindEnum; 26] {
 	[
 		DerivedKindEnum::DecisionPolicy,
 		DerivedKindEnum::StateAuthority,
@@ -335,6 +360,8 @@ pub fn All() -> [DerivedKindEnum; 24] {
 		DerivedKindEnum::AlembicBenchmarkReport,
 		DerivedKindEnum::FunctionalityRegistry,
 		DerivedKindEnum::TypeDescriptor,
+		DerivedKindEnum::FeatureArea,
+		DerivedKindEnum::FeatureCoverage,
 	]
 }
 
