@@ -121,6 +121,7 @@ impl DigestRow {
 		DigestRowContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }
+
 impl DigestRow {
 	/// Digest raw bytes as one row of `Kind`.
 	pub fn From_Bytes(Path: &str, Kind: &str, Bytes: &[u8]) -> Self {
@@ -251,6 +252,7 @@ impl Stage {
 		StageContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }
+
 /// One recorded domain invariant.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Invariant {
@@ -279,6 +281,7 @@ impl Invariant {
 		InvariantContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }
+
 /// One deterministic verification finding.
 #[derive(
 	Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize,
@@ -313,6 +316,7 @@ impl Problem {
 		ProblemContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }
+
 impl Problem {
 	/// Build one problem row.
 	pub fn New(

@@ -215,6 +215,7 @@ impl Correlation {
 		CorrelationContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }
+
 /// Bounds applied by one registry.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Limits {
@@ -310,6 +311,7 @@ impl Snapshot {
 		SnapshotContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }
+
 /// Bounded diagnostic recorder with ambient correlation.
 pub struct Registry {
 	Total: u64,

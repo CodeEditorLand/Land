@@ -364,6 +364,7 @@ impl Dependency {
 		DependencyContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }
+
 /// Deterministic provenance of one derivation result.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Certificate {
@@ -435,6 +436,7 @@ impl Artifact {
 		ArtifactContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }
+
 impl Artifact {
 	pub fn New(Path: impl Into<PathBuf>, Text: impl Into<String>) -> Self {
 		Artifact { Path: Path.into(), Text: Text.into() }
@@ -497,6 +499,7 @@ impl Emitted {
 		EmittedContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }
+
 /// The typed result plus write-if-changed emission report.
 #[derive(Clone, Debug)]
 pub struct Emission<T> {

@@ -401,6 +401,7 @@ impl Audit {
 		AuditContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }
+
 impl Audit {
 	/// Record and emit this audit event through
 	/// `Hosted::Diagnostic::Log::Event` (process-global registry plus the
@@ -444,6 +445,7 @@ impl Outcome {
 		OutcomeContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }
+
 /// Declared manifest permissions and workspace-support states.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct ManifestFacts {
@@ -474,6 +476,7 @@ impl ManifestFacts {
 		ManifestFactsContainer::From_Body(NoticeID.into(), self.clone())
 	}
 }
+
 /// Projects a parsed extension manifest into authorization facts.
 pub fn Read_Manifest(Manifest: &Manifest) -> ManifestFacts {
 	let Capabilities = Manifest.Capabilities.as_ref();
