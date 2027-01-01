@@ -824,6 +824,175 @@ pub fn Normalized_Activation_Events(
 	Out
 }
 
+/// Number of declared units in one contributes section value: array length,
+/// object key count or 1; the same measure the `Sections` counts carry.
+pub fn Section_Count(Value: &Value) -> usize {
+	match Value {
+		Value::Array(Items) => Items.len(),
+
+		Value::Object(Entries) => Entries.len(),
+
+		_ => 1,
+	}
+}
+
+/// Extract the primary identifier of one contributes entry value.
+fn Entry_ID(Entry: &Value) -> String {
+	if let Some(Text) = Entry.as_str() {
+		return Text.to_string();
+	}
+
+	for Key in [
+		"id",
+		"command",
+		"viewType",
+		"type",
+		"name",
+		"vendor",
+		"language",
+		"key",
+		"title",
+		"label",
+		"path",
+		"scopeName",
+	] {
+		if let Some(Text) = Text(Entry, Key) {
+			return Text;
+		}
+	}
+
+	String::new()
+}
+
+/// Project one contributes section value into typed section entry rows. Arrays
+/// yield one row per element, object-grouped sections one row per group key and
+/// scalar sections one row, so the row count always equals
+/// `Section_Count(Value)`.
+pub fn Section_Entries(
+	Section: &str,
+
+	Value: &Value,
+
+	Out: &mut Vec<SectionEntryRow>,
+) {
+	match Value {
+		Value::Array(Items) => {
+			for (Index, Entry) in Items.iter().enumerate() {
+				Out.push(SectionEntryRow {
+					Section: Section.to_string(),
+
+					Group: String::new(),
+
+					Index: Index as u32,
+
+					ID: Entry_ID(Entry),
+
+					Value: Entry.clone(),
+				});
+			}
+		},
+
+		Value::Object(Entries) => {
+			let mut Keys: Vec<&String> = Entries.keys().collect();
+
+			Keys.sort();
+
+			for (Index, Group) in Keys.iter().enumerate() {
+				let Entry = &Entries[*Group];
+
+				Out.push(SectionEntryRow {
+					Section: Section.to_string(),
+
+					Group: (*Group).clone(),
+
+					Index: Index as u32,
+
+					ID: Entry_ID(Entry),
+
+					Value: Entry.clone(),
+				});
+			}
+		},
+
+		_ => {
+			Out.push(SectionEntryRow {
+				Section: Section.to_string(),
+
+				Group: String::new(),
+
+				Index: 0,
+
+				ID: Entry_ID(Value),
+
+				Value: Value.clone(),
+			});
+		},
+	}
+}
+
+/// Validate one manifest's declared sections and typed section entries: every
+/// contributes section key must belong to the closed classification, every
+/// section entry needs its declared section row and the per-section entry count
+/// must equal the declared count. Unknown sections fail instead of vanishing
+/// from coverage.
+pub fn Validate_Sections(
+	ID: &str,
+
+	Sections: &[SectionRow],
+
+	Entries: &[SectionEntryRow],
+) -> Result<(), String> {
+	let mut Declared: BBTreeMap<&str, usize> = BBTreeMap::new();
+
+	for Row in Sections {
+		if ContributionSection::From_Key(&Row.Name).is_none() {
+			return Err(format!(
+				"extension {ID}: contributes section `{}` is not classified by Hosted::ExtensionManifest::ContributionSection",
+				Row.Name
+			));
+		}
+
+		if Declared.insert(Row.Name.as_str(), Row.Count).is_some() {
+			return Err(format!(
+				"extension {ID}: contributes section `{}` is declared twice",
+				Row.Name
+			));
+		}
+	}
+
+	let mut Counted: BBTreeMap<&str, usize> = BBTreeMap::new();
+
+	for Row in Entries {
+		if ContributionSection::From_Key(&Row.Section).is_none() {
+			return Err(format!(
+				"extension {ID}: contributes section `{}` is not classified by Hosted::ExtensionManifest::ContributionSection",
+				Row.Section
+			));
+		}
+
+		if !Declared.contains_key(Row.Section.as_str()) {
+			return Err(format!(
+				"extension {ID}: contributes section entry `{}` has no declared section row",
+				Row.Section
+			));
+		}
+
+		*Counted.entry(Row.Section.as_str()).or_insert(0) += 1;
+	}
+
+	for (Name, Count) in &Declared {
+		let Seen = Counted.get(Name).copied().unwrap_or(0);
+
+		if Seen != *Count {
+			return Err(format!(
+				"extension {ID}: contributes section `{Name}` declares {Count} entries but {Seen} typed rows were derived"
+			));
+		}
+	}
+
+	Ok(())
+}
+
 /// Parse one extension's manifest value into the typed, normalized form.
 pub fn Parse(Directory: &str, Source: &Value) -> Manifest {
 	let Publisher = Text(Source, "publisher").unwrap_or_else(|| {
@@ -880,17 +1049,23 @@ pub fn Parse(Directory: &str, Source: &Value) -> Manifest {
 
 	let mut Sections: Vec<SectionRow> = Vec::new();
 
+	let mut SectionEntries: Vec<SectionEntryRow> = Vec::new();
+
 	if let Some(Map) = Contributes.as_object() {
-		for (Section, Value) in Map {
-			let Count = match Value {
-				Value::Array(Items) => Items.len(),
+		let mut Names: Vec<&String> = Map.keys().collect();
 
-				Value::Object(Entries) => Entries.len(),
+		Names.sort();
 
-				_ => 1,
-			};
+		for Section in Names {
+			let Value = &Map[Section];
 
-			Sections.push(SectionRow { Count, Name: Section.clone() });
+			Sections.push(SectionRow {
+				Count: Section_Count(Value),
+
+				Name: Section.clone(),
+			});
+
+			Section_Entries(Section, Value, &mut SectionEntries);
 		}
 
 		for Entry in Array(&Contributes, "commands") {
@@ -1226,6 +1401,8 @@ pub fn Parse(Directory: &str, Source: &Value) -> Manifest {
 		Themes,
 
 		Sections,
+
+		SectionEntries,
 	}
 }
 
@@ -1251,6 +1428,7 @@ pub fn ToFactRow(Manifest: &Manifest, Directory: &str) -> Value {
 		"Menus": &Manifest.Menus,
 		"NormalizedActivationEvents": &Manifest.NormalizedActivationEvents,
 		"Sections": &Manifest.Sections,
+		"SectionEntries": &Manifest.SectionEntries,
 		"Themes": &Manifest.Themes,
 		"Version": &Manifest.Version,
 		"ViewContainers": &Manifest.ViewContainers,
@@ -1273,6 +1451,7 @@ pub fn ContributionRows(Manifest: &Manifest) -> Value {
 		"languages": &Manifest.Languages,
 		"menus": &Manifest.Menus,
 		"sections": &Manifest.Sections,
+		"sectionEntries": &Manifest.SectionEntries,
 		"themes": &Manifest.Themes,
 		"viewContainers": &Manifest.ViewContainers,
 		"views": &Manifest.Views,
@@ -1536,6 +1715,7 @@ pub fn ParseNormalized(Row: &Value) -> Option<Manifest> {
 		Grammars: serde_json::from_value(Typed("grammars")?).ok()?,
 		Themes: serde_json::from_value(Typed("themes")?).ok()?,
 		Sections: serde_json::from_value(Typed("sections")?).ok()?,
+		SectionEntries: serde_json::from_value(Typed("sectionEntries")?).ok()?,
 	})
 }
 
@@ -2008,6 +2188,83 @@ mod Test {
 		));
 	}
 
+	#[test]
+	fn Derive_And_Validate_Typed_Section_Entries_For_Every_Classified_Section() {
+		let Parsed = Parse(
+			"acme.sample",
+			&json!({
+				"contributes": {
+					"authentication": [{"id": "auth.a"}],
+					"commands": [{"command": "test.cmd"}],
+					"menus": {"commandPalette": [{"command": "test.cmd", "when": "true"}]},
+					"problemMatchers": [{"name": "matcher.one", "owner": "one"}],
+					"snippets": [{"language": "rust", "path": "./snippets/rust.json"}],
+					"terminal": {"profiles": [{"id": "profile.a"}]},
+					"views": {"explorer": [{"id": "view.a", "name": "View A"}]}
+				},
+				"name": "sample",
+				"publisher": "acme"
+			})
+		);
+
+		for Row in &Parsed.Sections {
+			let Class =
+				ContributionSection::From_Key(&Row.Name).expect("classified section");
+
+			let Rows = Parsed
+				.SectionEntries
+				.iter()
+				.filter(|Each| Each.Section == Row.Name)
+				.count();
+
+			assert_eq!(Rows, Row.Count, "section {} row count", Row.Name);
+
+			let _ = Class.Route();
+		}
+
+		assert!(Validate_Sections(&Parsed.ID, &Parsed.Sections, &Parsed.SectionEntries).is_ok());
+
+		let Matcher = Parsed
+			.SectionEntries
+			.iter()
+			.find(|Each| Each.Section == "problemMatchers")
+			.expect("problem matcher entry");
+
+		assert_eq!(Matcher.ID, "matcher.one");
+
+		let Command = Parsed
+			.SectionEntries
+			.iter()
+			.find(|Each| Each.Section == "commands")
+			.expect("command entry");
+
+		assert_eq!(Command.ID, "test.cmd");
+
+		let Group = Parsed
+			.SectionEntries
+			.iter()
+			.find(|Each| Each.Section == "menus")
+			.expect("menu group entry");
+
+		assert_eq!(Group.Group, "commandPalette");
+
+		let Unknown = vec![SectionRow {
+			Count: 1,
+
+			Name: String::from("unknownSection"),
+		}];
+
+		assert!(Validate_Sections("acme.sample", &Unknown, &[]).is_err());
+
+		let Missing = vec![SectionRow {
+			Count: 2,
+
+			Name: String::from("snippets"),
+		}];
+
+		assert!(Validate_Sections("acme.sample", &Missing, &Parsed.SectionEntries).is_err());
+	}
+
 	/// Contract law rows: absent optional wire fields obey the absence law and
 	/// the closed status family round-trips.
 	#[test]
@@ -2037,6 +2294,6 @@ mod Test {
 	}
 }
 
-use bbtree::unsync::BBTreeSet;
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};

@@ -172,6 +172,26 @@ pub struct ExtensionSection {
 	pub Count:u32,
 }
 
+/// One typed contributes section entry (`SectionEntries`): the classified
+/// section key, the group key for object-grouped sections, the array index or
+/// group ordinal, the extracted entry identifier and the complete declared
+/// value verbatim. `Value` keeps the full upstream entry lossless.
+#[derive(
+	Debug, Clone, Default, PartialEq, serde::Serialize, serde::Deserialize,
+)]
+#[serde(default)]
+pub struct ExtensionSectionEntry {
+	pub Section:String,
+
+	pub Group:String,
+
+	pub Index:u32,
+
+	pub ID:String,
+
+	pub Value:serde_json::Value,
+}
+
 Family! {
 
 	ContributionExtension,
@@ -257,6 +277,10 @@ Family! {
 
 		#[serde(default)]
 		Sections: Vec<ExtensionSection>,
+
+		/// The typed entry rows for every contributes section.
+		#[serde(default)]
+		SectionEntries: Vec<ExtensionSectionEntry>,
 	},
 
 	Key: |Each: &Type| Each.ID.clone(),

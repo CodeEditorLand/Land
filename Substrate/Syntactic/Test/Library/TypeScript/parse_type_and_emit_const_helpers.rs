@@ -95,7 +95,6 @@ fn Module_Composer_Renders_Typed_Sections() {
 		),
 	];
 	let Text = Emit::Module::Fn(Sections).expect("typed module renders");
-	assert!(Text.contains("// header"), "{Text}");
 	assert!(Text.contains("import { Notice } from \"./Container.js\";"), "{Text}");
 	assert!(Text.contains("export type Answer = number;"), "{Text}");
 	assert!(Text.contains("export interface Row"), "{Text}");

@@ -45,16 +45,18 @@ fn Fn() {
 	);
 
 	assert!(
-		Text.contains("let mut Rows:[(&'static str, &'static str); 3]"),
-		"{Text}"
-	);
-
-	assert!(
 		Text.contains(
-			"pub const ALL:&[(&'static str, &'static str)] = &Build_All();"
+			"pub const ALL: &[(&'static str, &'static str)] = &Build_All();"
 		),
 		"{Text}"
 	);
+
+	for ID in ["GitHub.copilot-chat", "github.copilot-chat", "github.copilot.chat"] {
+		assert!(
+			Text.contains(&format!("= \"{ID}\";")),
+			"constant value {ID} is emitted: {Text}"
+		);
+	}
 
 	assert!(
 		!Text.contains("(&str"),
