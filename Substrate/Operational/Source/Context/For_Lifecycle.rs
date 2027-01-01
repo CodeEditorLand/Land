@@ -16,7 +16,9 @@
 /// with no connection.
 pub fn Fn(
 	Which: &str,
+
 	Owner: &str,
+
 	Connection: &str,
 ) -> super::Type::OperationalContextRow {
 	let mut Out = super::Type::Anonymous::Fn();

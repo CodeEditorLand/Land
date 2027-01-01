@@ -111,6 +111,7 @@ impl GapEntry {
 	/// row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> GapEntryContainer {
 		GapEntryContainer::From_Body(NoticeID.into(), self.clone())
@@ -134,6 +135,7 @@ impl CoverageReport {
 	/// Wraps one coverage report row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> CoverageReportContainer {
 		CoverageReportContainer::From_Body(NoticeID.into(), self.clone())
@@ -153,6 +155,7 @@ impl CoveragePlan {
 	/// Wraps one coverage plan row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> CoveragePlanContainer {
 		CoveragePlanContainer::From_Body(NoticeID.into(), self.clone())

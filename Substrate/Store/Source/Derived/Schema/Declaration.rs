@@ -40,6 +40,7 @@ impl SchemaDeclaration {
 	/// The declared column with the given name, when one exists.
 	pub fn Find(
 		&self,
+
 		Name: &str,
 	) -> Option<&'static Column::SchemaColumnType> {
 		self.Columns.iter().find(|Each| Each.Name == Name)
@@ -153,7 +154,9 @@ impl SchemaDeclaration {
 	/// `Derived::Schema::All`.
 	pub fn Slot_Descriptors(&self) -> Vec<Carrier::SlotDescriptor> {
 		let Slot = |Slot: Carrier::Slot::Enum,
+
 		            TypeName: &str,
+
 		            Facet: Carrier::NoticeFacet::Enum| {
 			Carrier::SlotDescriptor {
 				Slot,

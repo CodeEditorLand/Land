@@ -25,7 +25,9 @@
 /// Validates that a category and meta-type belong to the declared family.
 pub fn Validate_Classification(
 	Family: TypeFamily::Enum,
+
 	Category: TypeCategory::Enum,
+
 	MetaType: MetaType::Enum,
 ) -> Result<(), String> {
 	if Category.Family() != Family {
@@ -153,6 +155,7 @@ pub fn Validate_Descriptor_Body(
 				Body.TypeID, Parent
 			));
 		}
+
 		Seen_Parents.push(Parent);
 	}
 
@@ -160,12 +163,14 @@ pub fn Validate_Descriptor_Body(
 
 	for Field in &Body.Fields {
 		Validate_Field(Field)?;
+
 		if Seen_Fields.contains(&Field.Name.as_str()) {
 			return Err(format!(
 				"type descriptor {} declares field {} twice",
 				Body.TypeID, Field.Name
 			));
 		}
+
 		Seen_Fields.push(Field.Name.as_str());
 	}
 
@@ -173,6 +178,7 @@ pub fn Validate_Descriptor_Body(
 
 	for Slot_Value in &Body.Slots {
 		Validate_Slot(Slot_Value)?;
+
 		if Seen_Slots.contains(&Slot_Value.Slot) {
 			return Err(format!(
 				"type descriptor {} declares slot {} twice",
@@ -180,11 +186,13 @@ pub fn Validate_Descriptor_Body(
 				Slot_Value.Slot.As_Str()
 			));
 		}
+
 		Seen_Slots.push(Slot_Value.Slot);
 	}
 
 	for Relation in &Body.Relations {
 		Validate_Relation_Row(Relation)?;
+
 		if Relation.Source != Body.TypeID {
 			return Err(format!(
 				"type descriptor {} relation source {} must equal the descriptor TypeID",
@@ -348,6 +356,7 @@ pub fn Validate_UniversalType_Body(
 ) -> Result<(), String> {
 	let Descriptor = match Body.Descriptor.as_ref() {
 		Some(Each) => Each,
+
 		None => {
 			return Err(String::from("a universal type needs a descriptor"));
 		},
@@ -395,7 +404,9 @@ pub fn Is_Acyclic(Edges: &[(TypeID, TypeID)]) -> bool {
 
 fn Visit_Node(
 	Node: &TypeID,
+
 	Edges: &[(TypeID, TypeID)],
+
 	State: &mut BBTreeMap<TypeID, u8>,
 ) -> bool {
 	let Mark = State.get(Node).copied().unwrap_or(0);

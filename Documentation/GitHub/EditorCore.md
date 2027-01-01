@@ -178,14 +178,14 @@ owner of a capability without reading the whole list.
 
 #### Core Infrastructure
 
-| Service                 | Name                   | Purpose                                                        |
-| ----------------------- | ---------------------- | -------------------------------------------------------------- |
-| IPC                     | `IPC`                  | `Tauri` command invocation and event subscription              |
-| Configuration           | `Configuration`        | Read/write settings via [`Mountain`][Mountain] ⛰️              |
-| Environment             | `Environment`          | OS environment variables and paths                             |
+| Service                   | Name                   | Purpose                                                        |
+| ------------------------- | ---------------------- | -------------------------------------------------------------- |
+| IPC                       | `IPC`                  | `Tauri` command invocation and event subscription              |
+| Configuration             | `Configuration`        | Read/write settings via [`Mountain`][Mountain] ⛰️              |
+| Environment               | `Environment`          | OS environment variables and paths                             |
 | [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain] | `gRPC`-level communication with [`Mountain`][Mountain] backend |
-| MountainSync            | `MountainSync`         | Synchronous state snapshot from [`Mountain`][Mountain] ⛰️      |
-| Log                     | `Log`                  | Structured logging                                             |
+| MountainSync              | `MountainSync`         | Synchronous state snapshot from [`Mountain`][Mountain] ⛰️      |
+| Log                       | `Log`                  | Structured logging                                             |
 
 #### Editor Services
 
@@ -268,36 +268,18 @@ describes - one file resolves a channel name to a [`Mountain`][Mountain] ⛰�
 route, one performs the invoke, and one answers the channels [**Land**][Land] 🏞️
 does not implement.
 
-| File | Role | |
----------------------------------------------------------------------------------------
-
-|
----------------------------------------------------------------------------------------------------------------------------------
-
-| ------------- | | `Element/Wind/Source/Service/TauriMainProcessService.ts` |
-Barrel for the `IMainProcessService`/`IChannel` bridge; implementation in
-`Element/Wind/Source/Service/TauriMainProcessService/`. | |
-`Element/Wind/Source/Service/TauriMainProcessService/Service/TauriChannel.ts` |
-Per-channel dispatch: stubs, tier selection,
-`MountainIPCInvoke`/`cocoon:request`/Mist WebSocket. | |
-`Element/Wind/Source/Service/TauriMainProcessService/Dispatch/TauriMountainDispatch.ts`
-| Tauri `MountainIPCInvoke` dispatch through the correlation seam. | |
-`Element/Wind/Source/Service/gRPCChannelClient.ts` | `Vine.RendererService`
-client for
-`Transport=VinegRPC                                                                             | VinegRPCWeb`.
-| | `Element/Wind/Source/Service/MistWebSocketTransport.ts` | [`Mist`][Mist] 🌫️
-WebSocket transport, gated off by default. | |
-`Element/Wind/Source/Service/Correlation.ts` | Correlation id, cancellation and
-timeout race. | | `Element/Wind/Source/IPC/ChannelRoute.ts` | Maps a VS Code
-channel name to a [`Mountain`][Mountain] ⛰️ route prefix. | |
-`Element/Wind/Source/IPC/ChannelRouteMap.ts` | Generated alias, tier and swallow
-mirrors of the [`Common`][Common] 🧑🏻‍🏭 channel registry. | |
-`Element/Wind/Source/IPC/Channel.ts`, `Element/Wind/Source/IPC/ChannelRoute.ts`
-| Refusal sentinel: there is no stub table; every channel routes to
-[`Mountain`][Mountain] ⛰️ or [`Cocoon`][Cocoon] 🦋, and an unhandled channel
-rejects with a `PromiseError` carrying the `202` `__IPC_ERROR__` sentinel. | |
-`Element/Wind/Source/Transport/Codec.ts` | Hand-written proto3 codec and gRPC
-framing. |
+| File                                                                                    | Role                                                                                                                                                                                                                      |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Element/Wind/Source/Service/TauriMainProcessService.ts`                                | Barrel for the `IMainProcessService`/`IChannel` bridge; implementation in `Element/Wind/Source/Service/TauriMainProcessService/`.                                                                                         |
+| `Element/Wind/Source/Service/TauriMainProcessService/Service/TauriChannel.ts`           | Per-channel dispatch: stubs, tier selection, `MountainIPCInvoke`/`cocoon:request`/Mist WebSocket.                                                                                                                         |
+| `Element/Wind/Source/Service/TauriMainProcessService/Dispatch/TauriMountainDispatch.ts` | Tauri `MountainIPCInvoke` dispatch through the correlation seam.                                                                                                                                                          |
+| `Element/Wind/Source/Service/gRPCChannelClient.ts`                                      | `Vine.RendererService` client for `Transport=VinegRPC\|VinegRPCWeb`.                                                                                                                                                      |
+| `Element/Wind/Source/Service/MistWebSocketTransport.ts`                                 | [`Mist`][Mist] 🌫️ WebSocket transport, gated off by default.                                                                                                                                                             |
+| `Element/Wind/Source/Service/Correlation.ts`                                            | Correlation id, cancellation and timeout race.                                                                                                                                                                            |
+| `Element/Wind/Source/IPC/ChannelRoute.ts`                                               | Maps a VS Code channel name to a [`Mountain`][Mountain] ⛰️ route prefix.                                                                                                                                                  |
+| `Element/Wind/Source/IPC/ChannelRouteMap.ts`                                            | Generated alias, tier and swallow mirrors of the [`Common`][Common] 🧑🏻‍🏭 channel registry.                                                                                                                             |
+| `Element/Wind/Source/IPC/Channel.ts`, `Element/Wind/Source/IPC/ChannelRoute.ts`         | Refusal sentinel: there is no stub table; every channel routes to [`Mountain`][Mountain] ⛰️ or [`Cocoon`][Cocoon] 🦋, and an unhandled channel rejects with a `PromiseError` carrying the `202` `__IPC_ERROR__` sentinel. |
+| `Element/Wind/Source/Transport/Codec.ts`                                                | Hand-written proto3 codec and gRPC framing.                                                                                                                                                                               |
 
 **`Element/Wind/Source/Service/TauriMainProcessService/Dispatch/TauriMountainDispatch.ts`**
 
@@ -421,30 +403,30 @@ the Route record when it loads (from `.env.Land` via `turbo.json` `globalEnv`).
 The per-subsystem overrides (`TierTerminal`, `TierSCM`, `TierStorage`, etc.) let
 individual channels route independently.
 
-| Value                     | Behaviour                                                                                                                        |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| [`Mountain`][Mountain] ⛰️ | Default. All `channel.call()` invocations route to [`Mountain`][Mountain] via Tauri `MountainIPCInvoke`.                           |
+| Value                     | Behaviour                                                                                                                            |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| [`Mountain`][Mountain] ⛰️ | Default. All `channel.call()` invocations route to [`Mountain`][Mountain] via Tauri `MountainIPCInvoke`.                             |
 | `NodeDeferred`            | [`Mountain`][Mountain] ⛰️ first; if [`Mountain`][Mountain] returns `undefined` or has no handler, falls through to `cocoon:request`. |
 | `Node`                    | All calls bypass [`Mountain`][Mountain] ⛰️ and go directly to [`Cocoon`][Cocoon] 🦋 via the `cocoon:request` gRPC bridge.            |
 
 Per-subsystem tier variables (all default to [`Mountain`][Mountain] ⛰️ unless
 noted):
 
-| Variable               | Default                   | Channels governed                                          |
-| ---------------------- | ------------------------- | ---------------------------------------------------------- |
-| `TierTerminal`         | [`Mountain`][Mountain] ⛰️ | `terminal`, `localPty`                                     |
-| `TierSCM`              | [`Mountain`][Mountain] ⛰️ | `git` (localGit)                                           |
-| `TierDebug`            | [`Mountain`][Mountain] ⛰️ | `extensionHostStarter`, `extensionhostdebugservice`        |
-| `TierLanguageFeatures` | [`Mountain`][Mountain] ⛰️ | `language`, `languages`                                    |
-| `TierSearch`           | [`Mountain`][Mountain] ⛰️ | `search`                                                   |
-| `TierOutputChannel`    | [`Mountain`][Mountain] ⛰️ | `output`                                                   |
-| `TierNativeHost`       | [`Mountain`][Mountain] ⛰️ | `nativeHost`                                               |
-| `TierTreeView`         | [`Mountain`][Mountain] ⛰️ | `tree`                                                     |
-| `TierStorage`          | [`Mountain`][Mountain] ⛰️ | `storage`                                                  |
-| `TierModel`            | [`Mountain`][Mountain] ⛰️ | `model`, `textFile`, `file`                                |
-| `TierTasks`            | `Node`                    | `tasks`                                                    |
-| `TierAuth`             | [`Mountain`][Mountain] ⛰️ | `auth`                                                     |
-| `TierEncryption`       | [`Mountain`][Mountain] ⛰️ | `encryption`                                               |
+| Variable               | Default                   | Channels governed                                            |
+| ---------------------- | ------------------------- | ------------------------------------------------------------ |
+| `TierTerminal`         | [`Mountain`][Mountain] ⛰️ | `terminal`, `localPty`                                       |
+| `TierSCM`              | [`Mountain`][Mountain] ⛰️ | `git` (localGit)                                             |
+| `TierDebug`            | [`Mountain`][Mountain] ⛰️ | `extensionHostStarter`, `extensionhostdebugservice`          |
+| `TierLanguageFeatures` | [`Mountain`][Mountain] ⛰️ | `language`, `languages`                                      |
+| `TierSearch`           | [`Mountain`][Mountain] ⛰️ | `search`                                                     |
+| `TierOutputChannel`    | [`Mountain`][Mountain] ⛰️ | `output`                                                     |
+| `TierNativeHost`       | [`Mountain`][Mountain] ⛰️ | `nativeHost`                                                 |
+| `TierTreeView`         | [`Mountain`][Mountain] ⛰️ | `tree`                                                       |
+| `TierStorage`          | [`Mountain`][Mountain] ⛰️ | `storage`                                                    |
+| `TierModel`            | [`Mountain`][Mountain] ⛰️ | `model`, `textFile`, `file`                                  |
+| `TierTasks`            | `Node`                    | `tasks`                                                      |
+| `TierAuth`             | [`Mountain`][Mountain] ⛰️ | `auth`                                                       |
+| `TierEncryption`       | [`Mountain`][Mountain] ⛰️ | `encryption`                                                 |
 | `TierWebSocket`        | `Disabled`                | [`Mist`][Mist] 🌫️ WebSocket transport (gated off by default) |
 
 **`Element/Wind/Source/Utility/Tier.ts`**
@@ -497,14 +479,14 @@ route shape) and one build profile (the build configuration) at build time.
 `Element/Sky/Source/Shell/RouteShell/Value/ShellTable.ts`, each mapped onto
 [`Wind`][Wind] 🍃's single Route record and the R1-R43 catalog:
 
-| Shell                     | Route                         | Shape / purpose                                 |
-| ------------------------- | ----------------------------- | ----------------------------------------------- |
-| `Browser`                 | R1 (serves R1/R15/R23/R40)    | Browser workbench                               |
-| `BrowserProxy`            | R8                            | Proxy-backed browser layout                     |
-| `Electron`                | R7                            | Electron-compatible workbench                   |
-| [`Mountain`][Mountain] ⛰️ | R3 (serves the R2-R43 family) | Tauri native workbench with the Electron layout |
-| `Mountain/WebviewHost`    | R35 (R35/R36/R37)             | Webview host shell                              |
-| `Node`                    | R33 (R13/R33/R34)             | Node server shell                               |
+| Shell                     | Route                         | Shape / purpose                                   |
+| ------------------------- | ----------------------------- | ------------------------------------------------- |
+| `Browser`                 | R1 (serves R1/R15/R23/R40)    | Browser workbench                                 |
+| `BrowserProxy`            | R8                            | Proxy-backed browser layout                       |
+| `Electron`                | R7                            | Electron-compatible workbench                     |
+| [`Mountain`][Mountain] ⛰️ | R3 (serves the R2-R43 family) | Tauri native workbench with the Electron layout   |
+| `Mountain/WebviewHost`    | R35 (R35/R36/R37)             | Webview host shell                                |
+| `Node`                    | R33 (R13/R33/R34)             | Node server shell                                 |
 | `Bundled/Browser`         | R40                           | Prebuilt [`Rest`][Rest] ⛱️ bundle, browser pack   |
 | `Bundled/Electron`        | R7                            | Prebuilt [`Rest`][Rest] ⛱️ bundle, electron pack  |
 | `Bundled/Sessions`        | R40                           | Prebuilt [`Rest`][Rest] ⛱️ bundle, sessions pack  |

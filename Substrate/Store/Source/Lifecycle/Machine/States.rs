@@ -13,6 +13,7 @@
 /// The states a machine can be in (every `From` and `To`), sorted.
 pub fn Fn(
 	Row: &[crate::Lifecycle::Machine::Type],
+
 	Machine: &str,
 ) -> Vec<String> {
 	let mut Out: Vec<String> = Vec::new();

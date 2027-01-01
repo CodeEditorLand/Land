@@ -272,9 +272,9 @@ authority; the README is updated in the same change as the parser.
 
 Every binary's checks live as Rust tests under `Test/` (one `[[test]]` entry per
 suite). Each Element keeps its own build and smoke scripts (`prepublishOnly.sh`,
-and `Run.sh` where present); `Element/Vine/Test/Run.sh` runs the [`Vine`][Vine] 🌿
-gate chain. A CLI check is a parse test (`try_parse_from`) or a dispatch probe,
-run by `cargo test`.
+and `Run.sh` where present); `Element/Vine/Test/Run.sh` runs the
+[`Vine`][Vine] 🌿 gate chain. A CLI check is a parse test (`try_parse_from`) or
+a dispatch probe, run by `cargo test`.
 
 ---
 

@@ -75,7 +75,9 @@ pub(super) fn Fn(
 
 		let mut Locator = Locator::PreservePassLocator {
 			Name: &Name,
+
 			Init: &Const.expr,
+
 			Found: None,
 		};
 

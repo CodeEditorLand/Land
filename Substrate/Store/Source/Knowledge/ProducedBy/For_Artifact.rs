@@ -3,6 +3,7 @@
 /// The producer edges of one artefact, ordered by `ID`.
 pub fn Fn(
 	Store: &std::path::Path,
+
 	Artifact: &str,
 ) -> Result<Vec<Type>, String> {
 	let mut Out: Vec<Type> = Read(Store)?

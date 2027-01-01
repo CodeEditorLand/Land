@@ -65,6 +65,7 @@ impl<'a> Visit<'a> for Collector {
 
 	fn visit_export_from_declaration(
 		&mut self,
+
 		It: &ExportFromDeclaration<'a>,
 	) {
 		match It.source.value.as_str() {

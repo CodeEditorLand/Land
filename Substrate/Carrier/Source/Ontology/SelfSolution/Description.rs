@@ -225,7 +225,9 @@ pub fn Functionality_Requirements(
 /// projections and re-verifies it.
 pub fn Extend_Register(
 	Register: &mut super::Register::SelfSolutionRegister,
+
 	Extra_Requirements: Vec<super::Scope::RequiredContainer::Struct>,
+
 	Extra_Projections: Vec<crate::Projection>,
 ) -> Result<(), String> {
 	Extend_Register_With_Gaps(
@@ -240,8 +242,11 @@ pub fn Extend_Register(
 /// explicit residual gap Placeholders.
 pub fn Extend_Register_With_Gaps(
 	Register: &mut super::Register::SelfSolutionRegister,
+
 	Extra_Requirements: Vec<super::Scope::RequiredContainer::Struct>,
+
 	Extra_Projections: Vec<crate::Projection>,
+
 	Extra_Gaps: Vec<crate::Placeholder>,
 ) -> Result<(), String> {
 	for Gap in Extra_Gaps {
@@ -302,6 +307,7 @@ pub fn Extend_Register_With_Gaps(
 
 	let mut Descriptor = match Register.Body.Descriptors.get(&Descriptor_ID) {
 		Some(Row) => Row.clone(),
+
 		None => {
 			return Err(format!(
 				"self-solution: descriptor {Descriptor_ID} does not resolve"
@@ -341,6 +347,7 @@ pub fn Extend_Register_With_Gaps(
 
 	let Scope = match Register.Body.Scopes.get(&Scope_ID) {
 		Some(Row) => Row.clone(),
+
 		None => {
 			return Err(format!(
 				"self-solution: scope {Scope_ID} does not resolve"

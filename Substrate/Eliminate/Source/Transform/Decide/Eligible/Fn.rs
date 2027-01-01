@@ -3,6 +3,7 @@
 /// Every eligible binding in `Block`, in statement order.
 pub fn Fn(
 	Block: &syn::Block,
+
 	Options: &Options::ContractOptionsRow,
 ) -> Vec<DecideEligible> {
 	let Candidates = Collect::Fn(Block, Options.Body.InlineComments);

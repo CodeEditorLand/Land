@@ -181,6 +181,7 @@ impl Type {
 
 fn Slot_Text(
 	Row: &Carrier::TypeDescriptor,
+
 	Slot: Carrier::Slot::Enum,
 ) -> Option<String> {
 	match Slot {

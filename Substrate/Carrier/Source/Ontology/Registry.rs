@@ -106,27 +106,32 @@ impl TypeRegistry {
 	/// TypeID.
 	pub fn From_Descriptors(Descriptors: Vec<TypeDescriptor>) -> Self {
 		let mut Registry = Self::New();
+
 		for Descriptor in Descriptors {
 			Registry.Register(Descriptor);
 		}
+
 		Registry
 	}
 
 	/// Inserts or replaces one descriptor keyed by its TypeID.
 	pub fn Register(&mut self, Descriptor: TypeDescriptor) {
 		let Key = Descriptor.Body.TypeID.clone();
+
 		let _ = self.Body.Descriptors.insert(Key, Descriptor);
 	}
 
 	/// Builder form of `Register`.
 	pub fn With(mut self, Descriptor: TypeDescriptor) -> Self {
 		self.Register(Descriptor);
+
 		self
 	}
 
 	/// Looks up one descriptor by TypeID.
 	pub fn Get(
 		&self,
+
 		TypeID: &super::Identity::TypeID,
 	) -> Option<&TypeDescriptor> {
 		self.Body.Descriptors.get(TypeID)
@@ -169,6 +174,7 @@ impl TypeRegistry {
 	/// Descriptors in one closed category.
 	pub fn By_Category(
 		&self,
+
 		Category: TypeCategory::Enum,
 	) -> Vec<&TypeDescriptor> {
 		self.Body
@@ -181,6 +187,7 @@ impl TypeRegistry {
 	/// Descriptors in one closed meta-type.
 	pub fn By_MetaType(
 		&self,
+
 		MetaType: MetaType::Enum,
 	) -> Vec<&TypeDescriptor> {
 		self.Body
@@ -202,6 +209,7 @@ impl TypeRegistry {
 	/// Descriptors carrying one capability.
 	pub fn By_Capability(
 		&self,
+
 		Value: Capability::Enum,
 	) -> Vec<&TypeDescriptor> {
 		self.Body
@@ -317,6 +325,7 @@ impl TypeGraph {
 	/// Looks up one descriptor node by TypeID.
 	pub fn Descriptor(
 		&self,
+
 		TypeID: &super::Identity::TypeID,
 	) -> Option<&TypeDescriptor> {
 		self.Body.Descriptors.iter().find(|Each| &Each.Body.TypeID == TypeID)
@@ -325,6 +334,7 @@ impl TypeGraph {
 	/// Outgoing relation edges of one source TypeID.
 	pub fn Outgoing(
 		&self,
+
 		Source: &super::Identity::TypeID,
 	) -> Vec<&TypeRelationRow::Struct> {
 		self.Body
@@ -337,6 +347,7 @@ impl TypeGraph {
 	/// Incoming relation edges of one target TypeID.
 	pub fn Incoming(
 		&self,
+
 		Target: &super::Identity::TypeID,
 	) -> Vec<&TypeRelationRow::Struct> {
 		self.Body

@@ -271,8 +271,8 @@ not done today.
 
 The footprint splits across six focused documents. Read in order for a full
 tour, or jump to whichever matches the task at hand. Each document covers one
-ownership domain or one operational concern; the Key source files
-table below maps every concern to the file that owns it.
+ownership domain or one operational concern; the Key source files table below
+maps every concern to the file that owns it.
 
 | Document                                                                                 | Topic                                                                                                                                                                                                                                                                    |
 | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

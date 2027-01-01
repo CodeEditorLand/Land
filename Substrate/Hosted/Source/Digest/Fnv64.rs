@@ -30,6 +30,7 @@ pub fn Fn(Bytes: &[u8]) -> String { Format(Value::Fn(Bytes)) }
 /// byte count.
 pub fn Read_Into(
 	Path: &Path,
+
 	Stream: &mut Fnv64ValueRow,
 ) -> std::io::Result<u64> {
 	crate::Digest::Stream::Read_Chunks(Path, |Chunk| {

@@ -6,6 +6,7 @@
 /// has no destination yet; any other workbench is refused by name.
 pub fn Fn(
 	Workbench: &str,
+
 	Features: &[(String, bool)],
 ) -> Result<Type, String> {
 	if Features.is_empty() {

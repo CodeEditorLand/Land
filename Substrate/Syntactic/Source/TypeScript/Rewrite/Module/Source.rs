@@ -73,6 +73,7 @@ impl<'a> Visit<'a> for Collector {
 
 	fn visit_export_from_declaration(
 		&mut self,
+
 		It: &ExportFromDeclaration<'a>,
 	) {
 		if It.source.value.as_str() == Some(self.From.as_str()) {

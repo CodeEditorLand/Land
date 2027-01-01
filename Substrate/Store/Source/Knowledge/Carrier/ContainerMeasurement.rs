@@ -111,6 +111,7 @@ Family! {
 /// Every measurement row of one Container subject, in key order.
 pub fn For_Subject(
 	Store: &std::path::Path,
+
 	Subject: &str,
 ) -> Result<Vec<Type>, String> {
 	Ok(Read(Store)?

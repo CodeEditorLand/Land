@@ -79,6 +79,7 @@ pub fn Root_From_Members(Members: &[(String, String)]) -> String {
 /// Merkle root over the sorted member leaves of one shard.
 pub fn Root(
 	Store: &Path,
+
 	Shard: super::Enum::StoreShardEnum,
 ) -> Result<String, String> {
 	let Members = Members(Store, Shard)?;

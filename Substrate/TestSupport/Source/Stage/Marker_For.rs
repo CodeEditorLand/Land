@@ -13,7 +13,9 @@
 /// Read the recorded marker and rebuilt identity for one stage slot.
 pub fn Fn(
 	Root: &Path,
+
 	Namespace: &str,
+
 	Name: &str,
 ) -> Option<(Identity, Marker)> {
 	let Manager = Manager_Of(Root);

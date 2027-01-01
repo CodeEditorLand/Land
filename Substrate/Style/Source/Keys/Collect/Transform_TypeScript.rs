@@ -30,6 +30,7 @@ pub fn Fn(Source: &str, Path: &Path) -> String {
 
 	let mut Collector = super::Script_Collector::CollectScript_Collector {
 		Source,
+
 		Containers: Vec::new(),
 	};
 

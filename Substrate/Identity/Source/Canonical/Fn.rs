@@ -20,6 +20,7 @@
 /// The canonical serialisation of one sealed value, under one profile.
 pub fn Fn<Each: Value + ?Sized>(
 	Profile: Profile::IdentityProfile,
+
 	Value: &Each,
 ) -> String {
 	match Profile {

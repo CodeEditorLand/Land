@@ -369,6 +369,7 @@ fn Locate(
 /// The probe arguments appropriate to the executable source.
 fn Probe_Arguments(
 	Row: &Descriptor,
+
 	Source: Source,
 ) -> &'static [&'static str] {
 	match Source {

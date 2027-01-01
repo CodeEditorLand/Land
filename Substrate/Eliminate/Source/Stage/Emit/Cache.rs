@@ -324,8 +324,11 @@ fn Source_Fingerprint(Workspace: &Path) -> std::result::Result<String, String> {
 /// of path, producer, variant tag, version tag and the exact input text bytes.
 fn Key_Of(
 	At: &Path,
+
 	Text: &str,
+
 	Producer: &str,
+
 	Context: &Context,
 ) -> Option<Key> {
 	Key_Of_Variant(At, Text, Producer, VARIANT_FORM, Context)
@@ -831,7 +834,9 @@ pub fn Decide(
 /// The existing uncached path: form, then save when the bytes changed.
 fn Direct(
 	At: &Path,
+
 	Text: &str,
+
 	Producer: &str,
 ) -> Result::ContractResultType<bool> {
 	let Final = super::Form::Fn(At, Text, Producer)?;

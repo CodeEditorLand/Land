@@ -48,6 +48,7 @@ pub const Provenance: &str = "Maintain.Codegen.Transport@TypeDescriptor/1";
 /// derived rows.
 pub fn Rows(
 	Registry: &TypeRegistry,
+
 	Source_Digest: &str,
 ) -> Vec<Row::DerivedRowType> {
 	Registry
@@ -60,6 +61,7 @@ pub fn Rows(
 /// Project one canonical TypeDescriptor Container into its derived row.
 pub fn Descriptor_Row(
 	Descriptor: &TypeDescriptor,
+
 	Source_Digest: &str,
 ) -> Row::DerivedRowType {
 	let Body = &Descriptor.Body;
@@ -534,6 +536,7 @@ fn Encode_Relation(Relation: &TypeRelationRow::Struct) -> String {
 
 fn Decode_Relation(
 	Text: &str,
+
 	Row_Key: &str,
 ) -> Result<TypeRelationRow::Struct, String> {
 	let Fields = TextRow::Decode(Text, 7).map_err(|Why| {

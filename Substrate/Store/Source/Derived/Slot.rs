@@ -263,7 +263,9 @@ pub fn Is_Declared(Name: &str) -> bool {
 /// Validate one column name/shape pair of the canonical slot contract.
 pub fn Validate_Column(
 	Name: &str,
+
 	Shape: Schema::Shape::SchemaShapeEnum,
+
 	Row_Key: &str,
 ) -> Result<(), String> {
 	if Name == NoticeID_Name {

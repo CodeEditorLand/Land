@@ -24,6 +24,7 @@ pub const Schema: &str = "Land.Store.Shard/1";
 /// Seal one shard's manifest row from its families' canonical digests.
 pub fn Fn(
 	Store: &Path,
+
 	Shard: super::Enum::StoreShardEnum,
 ) -> Result<bool, String> {
 	let Pairs: Vec<(String, String)> =

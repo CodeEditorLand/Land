@@ -26,6 +26,7 @@ pub fn Fn(Expr: &str, Row: &Carrier::TypeDescriptor) -> bool {
 /// Whether a canonical Container row satisfies an already-typed predicate.
 pub fn Typed(
 	Predicate: &Predicate::Type,
+
 	Row: &Carrier::TypeDescriptor,
 ) -> bool {
 	Predicate.Allows(Row)

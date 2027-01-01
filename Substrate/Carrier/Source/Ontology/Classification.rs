@@ -169,20 +169,35 @@ impl MetaType::Enum {
 	pub const fn Family(self) -> TypeFamily::Enum {
 		match self {
 			Self::Entity => TypeFamily::Enum::Entity,
+
 			Self::Process => TypeFamily::Enum::Process,
+
 			Self::State => TypeFamily::Enum::State,
+
 			Self::Event => TypeFamily::Enum::Event,
+
 			Self::Relation => TypeFamily::Enum::Relation,
+
 			Self::Property => TypeFamily::Enum::Property,
+
 			Self::Structure => TypeFamily::Enum::Structure,
+
 			Self::Function => TypeFamily::Enum::Function,
+
 			Self::Constraint => TypeFamily::Enum::Constraint,
+
 			Self::Modality => TypeFamily::Enum::Modality,
+
 			Self::Information => TypeFamily::Enum::Information,
+
 			Self::Semantic => TypeFamily::Enum::Semantic,
+
 			Self::Cognitive => TypeFamily::Enum::Cognitive,
+
 			Self::Transformation => TypeFamily::Enum::Transformation,
+
 			Self::Emanation => TypeFamily::Enum::Emanation,
+
 			Self::Severance => TypeFamily::Enum::Severance,
 		}
 	}
@@ -191,20 +206,35 @@ impl MetaType::Enum {
 	pub const fn Category(self) -> TypeCategory::Enum {
 		match self {
 			Self::Entity => TypeCategory::Enum::Entity,
+
 			Self::Process => TypeCategory::Enum::Process,
+
 			Self::State => TypeCategory::Enum::State,
+
 			Self::Event => TypeCategory::Enum::Event,
+
 			Self::Relation => TypeCategory::Enum::Relation,
+
 			Self::Property => TypeCategory::Enum::Property,
+
 			Self::Structure => TypeCategory::Enum::Structure,
+
 			Self::Function => TypeCategory::Enum::Function,
+
 			Self::Constraint => TypeCategory::Enum::Constraint,
+
 			Self::Modality => TypeCategory::Enum::Modality,
+
 			Self::Information => TypeCategory::Enum::Information,
+
 			Self::Semantic => TypeCategory::Enum::Semantic,
+
 			Self::Cognitive => TypeCategory::Enum::Cognitive,
+
 			Self::Transformation => TypeCategory::Enum::Transformation,
+
 			Self::Emanation => TypeCategory::Enum::Emanation,
+
 			Self::Severance => TypeCategory::Enum::Severance,
 		}
 	}
@@ -216,20 +246,35 @@ impl TypeFamily::Enum {
 	pub const fn MetaType(self) -> MetaType::Enum {
 		match self {
 			Self::Entity => MetaType::Enum::Entity,
+
 			Self::Process => MetaType::Enum::Process,
+
 			Self::State => MetaType::Enum::State,
+
 			Self::Event => MetaType::Enum::Event,
+
 			Self::Relation => MetaType::Enum::Relation,
+
 			Self::Property => MetaType::Enum::Property,
+
 			Self::Structure => MetaType::Enum::Structure,
+
 			Self::Function => MetaType::Enum::Function,
+
 			Self::Constraint => MetaType::Enum::Constraint,
+
 			Self::Modality => MetaType::Enum::Modality,
+
 			Self::Information => MetaType::Enum::Information,
+
 			Self::Semantic => MetaType::Enum::Semantic,
+
 			Self::Cognitive => MetaType::Enum::Cognitive,
+
 			Self::Transformation => MetaType::Enum::Transformation,
+
 			Self::Emanation => MetaType::Enum::Emanation,
+
 			Self::Severance => MetaType::Enum::Severance,
 		}
 	}
@@ -238,20 +283,35 @@ impl TypeFamily::Enum {
 	pub const fn Default_Category(self) -> TypeCategory::Enum {
 		match self {
 			Self::Entity => TypeCategory::Enum::Entity,
+
 			Self::Process => TypeCategory::Enum::Process,
+
 			Self::State => TypeCategory::Enum::State,
+
 			Self::Event => TypeCategory::Enum::Event,
+
 			Self::Relation => TypeCategory::Enum::Relation,
+
 			Self::Property => TypeCategory::Enum::Property,
+
 			Self::Structure => TypeCategory::Enum::Container,
+
 			Self::Function => TypeCategory::Enum::Function,
+
 			Self::Constraint => TypeCategory::Enum::Constraint,
+
 			Self::Modality => TypeCategory::Enum::Modality,
+
 			Self::Information => TypeCategory::Enum::Notice,
+
 			Self::Semantic => TypeCategory::Enum::Semantic,
+
 			Self::Cognitive => TypeCategory::Enum::Cognitive,
+
 			Self::Transformation => TypeCategory::Enum::Transformation,
+
 			Self::Emanation => TypeCategory::Enum::Emanation,
+
 			Self::Severance => TypeCategory::Enum::Severance,
 		}
 	}
@@ -289,6 +349,7 @@ impl TypeCategory::Enum {
 			| Self::Realization
 			| Self::Projection
 			| Self::FixedPoint => TypeFamily::Enum::Structure,
+
 			Self::Notice
 			| Self::Notification
 			| Self::Announcement
@@ -310,27 +371,41 @@ impl TypeCategory::Enum {
 			| Self::Information
 			| Self::Certificate
 			| Self::Evidence => TypeFamily::Enum::Information,
+
 			Self::Entity | Self::Instance | Self::Atom | Self::Universal => {
 				TypeFamily::Enum::Entity
 			},
+
 			Self::Process | Self::Channel => TypeFamily::Enum::Process,
+
 			Self::State => TypeFamily::Enum::State,
+
 			Self::Event => TypeFamily::Enum::Event,
+
 			Self::Relation
 			| Self::Link
 			| Self::Equivalence
 			| Self::Parity
 			| Self::Conformance => TypeFamily::Enum::Relation,
+
 			Self::Property | Self::Field | Self::Slot => {
 				TypeFamily::Enum::Property
 			},
+
 			Self::Function => TypeFamily::Enum::Function,
+
 			Self::Constraint => TypeFamily::Enum::Constraint,
+
 			Self::Modality => TypeFamily::Enum::Modality,
+
 			Self::Semantic => TypeFamily::Enum::Semantic,
+
 			Self::Cognitive => TypeFamily::Enum::Cognitive,
+
 			Self::Transformation => TypeFamily::Enum::Transformation,
+
 			Self::Emanation => TypeFamily::Enum::Emanation,
+
 			Self::Severance => TypeFamily::Enum::Severance,
 		}
 	}

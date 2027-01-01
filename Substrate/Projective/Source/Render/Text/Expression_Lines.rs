@@ -32,7 +32,9 @@ pub(in crate::Render) fn Fn(
 	let mut Comment = false;
 
 	let Flush = |Lines: &mut Vec<(usize, String)>,
+
 	             Level: usize,
+
 	             Current: &mut String| {
 		let Trim = Current.trim().to_string();
 

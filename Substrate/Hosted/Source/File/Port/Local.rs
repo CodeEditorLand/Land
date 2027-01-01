@@ -341,7 +341,9 @@ impl Provider::PortProvider for PortLocal {
 
 			Request::PortRequestEnum::Rename {
 				Source,
+
 				Destination,
+
 				Overwrite,
 			} => {
 				if !Overwrite && std::fs::symlink_metadata(&Destination).is_ok()
@@ -364,7 +366,9 @@ impl Provider::PortProvider for PortLocal {
 
 			Request::PortRequestEnum::Copy {
 				Source,
+
 				Destination,
+
 				Overwrite,
 			} => {
 				if !Overwrite && std::fs::symlink_metadata(&Destination).is_ok()
@@ -404,6 +408,7 @@ impl Provider::PortProvider for PortLocal {
 
 fn Create_Parent(
 	Path: &Path,
+
 	Operation: Kind::PortKindEnum,
 ) -> Result<(), Error::PortErrorEnum> {
 	if let Some(Parent) = Path.parent() {

@@ -4,6 +4,7 @@
 /// the ambiguity.
 pub fn Fn<'a>(
 	Contract: &str,
+
 	Providers: &'a [Type],
 ) -> Result<&'a Type, String> {
 	let Active: Vec<&Type> = Providers

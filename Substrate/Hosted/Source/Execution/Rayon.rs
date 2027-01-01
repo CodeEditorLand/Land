@@ -86,6 +86,7 @@ where
 /// their sequential loop instead of calling this native-only module.
 pub fn Map<Item, Out>(
 	Items: &[Item],
+
 	Work: impl Fn(&Item) -> Out + Sync,
 ) -> Vec<Out>
 where

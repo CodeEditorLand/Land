@@ -26,10 +26,15 @@ use Carrier::{
 
 fn Flow(
 	ID: &str,
+
 	Owner: &str,
+
 	Transformation: AlembicTransformation::Enum,
+
 	Travel: (u64, u64),
+
 	Distance: (u64, u64),
+
 	State: NoticeStatus::Enum,
 ) -> AlembicFlow {
 	AlembicFlow::New(ID, ID, Transformation, "source", "target", Owner)
@@ -204,6 +209,7 @@ fn Measure_Alembic_Register_Benchmark_And_Monotonicity() {
 
 	let mut Wrong_Key = AlembicRegisterRow::Struct {
 		RegisterID: String::from("AlembicRegister:Land"),
+
 		Name: String::from("Alembic"),
 		..AlembicRegisterRow::Struct::default()
 	};

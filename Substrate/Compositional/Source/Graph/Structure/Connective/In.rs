@@ -3,6 +3,7 @@
 /// Every connection whose destination is the node.
 pub fn Fn<'a>(
 	Connective: &'a super::Struct,
+
 	Node: &Node,
 ) -> Vec<&'a Connection> {
 	Connective

@@ -17,7 +17,9 @@ use std::time::Duration;
 /// `BaseMilliseconds * 2^min(Attempt, 30)` clamped to `MaximumMilliseconds`.
 pub fn Fn(
 	Attempt: u32,
+
 	BaseMilliseconds: u64,
+
 	MaximumMilliseconds: u64,
 ) -> u64 {
 	let Delay = super::Exponential::Fn(

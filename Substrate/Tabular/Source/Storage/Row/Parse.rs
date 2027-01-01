@@ -6,6 +6,7 @@
 /// store read keeps naming the record it could not read.
 pub fn Fn<T, F>(
 	Row: Vec<(String, Vec<u8>)>,
+
 	Fault: F,
 ) -> Result<Vec<T>, String>
 where

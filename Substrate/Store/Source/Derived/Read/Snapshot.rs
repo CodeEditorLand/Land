@@ -39,6 +39,7 @@ impl ReadSnapshotType {
 	/// Read one derived kind from the snapshot, sorted by key.
 	pub fn Read(
 		&self,
+
 		Kind: Kind::DerivedKindEnum,
 	) -> Result<Vec<Row::DerivedRowType>, String> {
 		super::Read_Kind(&self.Read, Kind)

@@ -423,7 +423,9 @@ impl Handle {
 
 		let Guard = SettleGuard {
 			State: Arc::clone(&self.State),
+
 			Lane,
+
 			Finished: false,
 		};
 
@@ -465,7 +467,9 @@ impl Handle {
 
 		let Guard = SettleGuard {
 			State: Arc::clone(&self.State),
+
 			Lane,
+
 			Finished: false,
 		};
 

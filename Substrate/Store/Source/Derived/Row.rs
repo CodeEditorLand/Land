@@ -236,6 +236,7 @@ impl DerivedRowType {
 	/// Project a canonical Container row back to one derived row of `Kind`.
 	pub fn From_Container(
 		Kind: Kind::DerivedKindEnum,
+
 		Container: &DerivedContainer,
 	) -> DerivedRowType {
 		DerivedRowType {
@@ -367,18 +368,22 @@ mod Tests {
 			Values: vec![
 				Column::DerivedColumn {
 					Name: String::from("Text"),
+
 					Value: Value::DerivedValueEnum::Text(String::from("hello")),
 				},
 				Column::DerivedColumn {
 					Name: String::from("Number"),
+
 					Value: Value::DerivedValueEnum::Unsigned(42),
 				},
 				Column::DerivedColumn {
 					Name: String::from("Flag"),
+
 					Value: Value::DerivedValueEnum::Flag(true),
 				},
 				Column::DerivedColumn {
 					Name: String::from("List"),
+
 					Value: Value::DerivedValueEnum::TextList(vec![
 						String::from("a"),
 						String::from("b"),
@@ -386,12 +391,14 @@ mod Tests {
 				},
 				Column::DerivedColumn {
 					Name: String::from("Status"),
+
 					Value: Value::DerivedValueEnum::Text(String::from(
 						"Verified",
 					)),
 				},
 				Column::DerivedColumn {
 					Name: String::from("Metadata"),
+
 					Value: Value::DerivedValueEnum::Text(String::from(
 						"kind=protocol",
 					)),

@@ -127,104 +127,161 @@ const P47: &str = "Element/Vine/Configuration/Generated/Module.rs";
 pub static FILES: &[ModuleFileRow::Struct] = &[
 	ModuleFileRow::Struct {
 		Path: P0,
+
 		Modules: &["air"],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P1,
+
 		Modules: &["Test"],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P2,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P3,
+
 		Modules: &["Message_Catalog_Test", "Test"],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P4,
+
 		Modules: &["Keys", "OTelAttributes", "OneDSKeys"],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P5,
+
 		Modules: &["Test"],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P6,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P7,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P8,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P9,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P10,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P11,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P12,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P13,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P14,
+
 		Modules: &[
 			"RPC",
 			"RPC::Service",
@@ -232,12 +289,16 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 			"RPC::Service::Configuration::ConfigurationScope",
 			"RPC::Service::Configuration::ConfigurationUpdate",
 		],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P15,
+
 		Modules: &[
 			"ApplicationState",
 			"ApplicationState::State",
@@ -246,12 +307,16 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 			"ApplicationState::State::FeatureState::Runtime::Debug",
 			"ApplicationState::State::FeatureState::Runtime::Debug::BreakpointEntry",
 		],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P16,
+
 		Modules: &[
 			"ApplicationState",
 			"ApplicationState::State",
@@ -260,12 +325,16 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 			"ApplicationState::State::FeatureState::Editor::Decorations",
 			"ApplicationState::State::FeatureState::Editor::Decorations::DecorationData",
 		],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P17,
+
 		Modules: &[
 			"ApplicationState",
 			"ApplicationState::DTO",
@@ -276,12 +345,16 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 			"RPC::Service::Workspace",
 			"RPC::Service::Workspace::TextDocumentInfo",
 		],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P18,
+
 		Modules: &[
 			"IPC",
 			"IPC::Common",
@@ -290,24 +363,32 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 			"IPC::Common::MessageType",
 			"IPC::Common::MessageType::MessagePriority",
 		],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P19,
+
 		Modules: &[
 			"ApplicationState",
 			"ApplicationState::DTO",
 			"ApplicationState::DTO::Document",
 			"ApplicationState::DTO::Document::RPCRangeDTO",
 		],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P20,
+
 		Modules: &[
 			"Environment",
 			"Environment::Runtime",
@@ -315,24 +396,32 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 			"Environment::Runtime::TestProvider::TestResult",
 			"Environment::Runtime::TestProvider::TestRunStatus",
 		],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P21,
+
 		Modules: &[
 			"ApplicationState",
 			"ApplicationState::DTO",
 			"ApplicationState::DTO::Surface",
 			"ApplicationState::DTO::Surface::WindowStateDTO",
 		],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P22,
+
 		Modules: &[
 			"ApplicationState",
 			"ApplicationState::DTO",
@@ -358,19 +447,27 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 			"RPC::Service::Workspace",
 			"RPC::Service::Workspace::WorkspaceFolder",
 		],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P23,
+
 		Modules: &["LanguageFeatureChannels", "SCMMethods"],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P24,
+
 		Modules: &[
 			"Runtime",
 			"Runtime::Build",
@@ -380,169 +477,264 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 			"Runtime::Kind",
 			"Runtime::Profile",
 		],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P25,
+
 		Modules: &["ID"],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P26,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P27,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P28,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P29,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P30,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P31,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P32,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P33,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P34,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P35,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P36,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P37,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P38,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P39,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P40,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P41,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P42,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P43,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P44,
+
 		Modules: &["Tests"],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P45,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P46,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 	ModuleFileRow::Struct {
 		Path: P47,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Generated,
 	},
 ];

@@ -145,6 +145,7 @@ pub const Notice_Capabilities: &[Capability::Enum] = &[
 pub fn Container_Profile() -> CapabilityProfile::Struct {
 	CapabilityProfile::Struct {
 		Roles: Container_Roles.to_vec(),
+
 		Capabilities: Container_Capabilities.to_vec(),
 	}
 }
@@ -153,6 +154,7 @@ pub fn Container_Profile() -> CapabilityProfile::Struct {
 pub fn Notice_Profile() -> CapabilityProfile::Struct {
 	CapabilityProfile::Struct {
 		Roles: Notice_Roles.to_vec(),
+
 		Capabilities: Notice_Capabilities.to_vec(),
 	}
 }
@@ -164,16 +166,25 @@ impl Capability::Enum {
 	pub const fn Role(self) -> super::Classification::TypeRole::Enum {
 		match self {
 			Self::Contain => super::Classification::TypeRole::Enum::Container,
+
 			Self::Store => super::Classification::TypeRole::Enum::Container,
+
 			Self::Organize => super::Classification::TypeRole::Enum::Container,
+
 			Self::Notify => super::Classification::TypeRole::Enum::Communicator,
+
 			Self::Announce => {
 				super::Classification::TypeRole::Enum::Communicator
 			},
+
 			Self::Transform => super::Classification::TypeRole::Enum::Origin,
+
 			Self::Separate => super::Classification::TypeRole::Enum::Origin,
+
 			Self::Generate => super::Classification::TypeRole::Enum::Origin,
+
 			Self::Observe => super::Classification::TypeRole::Enum::Observer,
+
 			Self::Reference => super::Classification::TypeRole::Enum::Subject,
 		}
 	}

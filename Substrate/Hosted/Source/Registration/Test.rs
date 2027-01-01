@@ -188,10 +188,12 @@ fn Emit_Held_Law_Rows_For_Key_Kind_Family_Ownership_And_Absence() {
 		String::from("cocoon-main"),
 		|Key, Value: String| {
 			let (Family, Name) = Key.split_once('/').expect("family/key");
+
 			Table.Replace(Family, Identifier(Name), &Value).expect("replace");
 		},
 		|Key| {
 			let (Family, Name) = Key.split_once('/').expect("family/key");
+
 			Table.Get(Family, &Identifier(Name)).map(|Each| Each.Owner)
 		},
 		|| Table.Len(),

@@ -36,9 +36,13 @@ impl Observation {
 	) -> Self {
 		Self {
 			endpoint: endpoint.into(),
+
 			route,
+
 			implementation,
+
 			fidelity,
+
 			result,
 		}
 	}

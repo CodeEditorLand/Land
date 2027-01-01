@@ -238,6 +238,7 @@ impl<T: Clone + 'static, E: Clone + 'static> Completion<T, E> {
 	/// Wraps one operation completion row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> OperationCompletionContainer<T, E> {
 		OperationCompletionContainer::From_Body(NoticeID.into(), self.clone())
@@ -265,6 +266,7 @@ impl MetricsSnapshot {
 	/// Wraps one operation metrics snapshot row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> OperationMetricsSnapshotContainer {
 		OperationMetricsSnapshotContainer::From_Body(

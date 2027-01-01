@@ -110,8 +110,8 @@ cargo land-check-debug-electron
 cargo land-check-debug-mountain
 ```
 
-`cargo check` runs [`Mountain`][Mountain] ⛰️'s build script and therefore sees the
-same profile environment and Cargo features. It does not package the
+`cargo check` runs [`Mountain`][Mountain] ⛰️'s build script and therefore sees
+the same profile environment and Cargo features. It does not package the
 application. For a direct invocation, pass the features listed in
 `generated/pairings.toml`:
 
@@ -134,8 +134,8 @@ Cargo still compiles the [`Maintain`][Maintain] 💪🏻 **library** because
 Maintain-owned [`Mountain`][Mountain] ⛰️ build transaction.
 
 The full application pipeline is still `Maintain Build` ([`Wind`][Wind] 🍃,
-[`Rest`][Rest] ⛱️, [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌, sidecar staging and Tauri
-packaging). `cargo build` alone builds Rust targets, not that pipeline.
+[`Rest`][Rest] ⛱️, [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌, sidecar staging and
+Tauri packaging). `cargo build` alone builds Rust targets, not that pipeline.
 
 ## Two things to know
 

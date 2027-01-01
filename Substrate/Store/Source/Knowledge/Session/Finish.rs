@@ -4,7 +4,9 @@
 /// One row is written (the table is append-mode), not the whole transcript.
 pub fn Fn(
 	Store: &std::path::Path,
+
 	ID: &str,
+
 	Ended: &str,
 ) -> Result<(), String> {
 	let Row = S!(Read(Store) |> Default);

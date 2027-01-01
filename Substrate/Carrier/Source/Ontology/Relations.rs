@@ -61,13 +61,21 @@ pub mod TypeRelation {
 	pub const fn Inverse(Value: Enum) -> Option<Enum> {
 		match Value {
 			Enum::Contains => Some(Enum::PartOf),
+
 			Enum::PartOf => Some(Enum::Contains),
+
 			Enum::Issues => Some(Enum::Describes),
+
 			Enum::Describes => Some(Enum::Issues),
+
 			Enum::References => Some(Enum::RefersTo),
+
 			Enum::RefersTo => Some(Enum::References),
+
 			Enum::Generates => Some(Enum::DerivedFrom),
+
 			Enum::DerivedFrom => Some(Enum::Generates),
+
 			_ => None,
 		}
 	}

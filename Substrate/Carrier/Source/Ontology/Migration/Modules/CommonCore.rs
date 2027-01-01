@@ -39,6 +39,7 @@ const P10: &str = "Element/Common/Configuration/Source/Notice.rs";
 pub static FILES: &[ModuleFileRow::Struct] = &[
 	ModuleFileRow::Struct {
 		Path: P0,
+
 		Modules: &[
 			"NoticeAbilityKind",
 			"NoticeAuthorityKind",
@@ -49,12 +50,16 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 			"NoticeWireKind",
 			"Test",
 		],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Authored,
 	},
 	ModuleFileRow::Struct {
 		Path: P1,
+
 		Modules: &[
 			"ChannelAck",
 			"ChannelBackpressure",
@@ -68,19 +73,27 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 			"ChannelSubscriber",
 			"ChannelTable",
 		],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Authored,
 	},
 	ModuleFileRow::Struct {
 		Path: P2,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Authored,
 	},
 	ModuleFileRow::Struct {
 		Path: P3,
+
 		Modules: &[
 			"Direction",
 			"EffectPolicy",
@@ -91,33 +104,49 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 			"Surface",
 			"Tier",
 		],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Authored,
 	},
 	ModuleFileRow::Struct {
 		Path: P4,
+
 		Modules: &["Implementation", "Lifecycle", "Verification"],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Authored,
 	},
 	ModuleFileRow::Struct {
 		Path: P5,
+
 		Modules: &["CoreType", "ShapeDescriptionKind"],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Authored,
 	},
 	ModuleFileRow::Struct {
 		Path: P6,
+
 		Modules: &["Extract", "Map", "ShapeCategory"],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Authored,
 	},
 	ModuleFileRow::Struct {
 		Path: P7,
+
 		Modules: &[
 			"DeclarationKind",
 			"MemberKind",
@@ -125,29 +154,44 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 			"Parse",
 			"TypeKind",
 		],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Authored,
 	},
 	ModuleFileRow::Struct {
 		Path: P8,
+
 		Modules: &["Conform"],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Authored,
 	},
 	ModuleFileRow::Struct {
 		Path: P9,
+
 		Modules: &[],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Authored,
 	},
 	ModuleFileRow::Struct {
 		Path: P10,
+
 		Modules: &["Test"],
+
 		Classification: "NamespaceModule",
+
 		NewPath: None,
+
 		Origin: DeclarationOrigin::Enum::Authored,
 	},
 ];

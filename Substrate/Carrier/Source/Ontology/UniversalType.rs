@@ -120,6 +120,7 @@ impl UniversalType {
 		if !self.Body.Roles.contains(&Role) {
 			self.Body.Roles.push(Role);
 		}
+
 		self
 	}
 
@@ -128,6 +129,7 @@ impl UniversalType {
 		if !self.Body.Capabilities.contains(&Value) {
 			self.Body.Capabilities.push(Value);
 		}
+
 		self
 	}
 }

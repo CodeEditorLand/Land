@@ -328,7 +328,9 @@ impl Provider::PortProvider for PortVirtual {
 
 			Request::PortRequestEnum::Rename {
 				Source,
+
 				Destination,
+
 				Overwrite,
 			} => {
 				let Source = Normalize(&Source)?;
@@ -371,7 +373,9 @@ impl Provider::PortProvider for PortVirtual {
 
 			Request::PortRequestEnum::Copy {
 				Source,
+
 				Destination,
+
 				Overwrite,
 			} => {
 				let Source = Normalize(&Source)?;
@@ -518,8 +522,11 @@ fn Remove_Subtree(State: &mut State, Path: &Path) {
 
 fn Remap_Subtree(
 	State: &mut State,
+
 	Source: &Path,
+
 	Destination: &Path,
+
 	Copy: bool,
 ) {
 	let Files: Vec<(PathBuf, Vec<u8>)> = State

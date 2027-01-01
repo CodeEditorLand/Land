@@ -114,6 +114,7 @@ pub fn Decode(Bytes: &[u8]) -> Result<Row, String> {
 /// (boundary bridge).
 pub fn Encode_Value(
 	Key: &str,
+
 	Value: &serde_json::Value,
 ) -> Result<Vec<u8>, String> {
 	Encode(&From_Value(Key, Value)?)
@@ -191,6 +192,7 @@ fn Validate_Slots(Slots: &[Slot]) -> Result<(), String> {
 
 fn Value_Of(
 	Value: &serde_json::Value,
+
 	Depth: u8,
 ) -> Result<Value::Enum, String> {
 	if Depth > 64 {
@@ -308,7 +310,9 @@ fn Put_Text(Out: &mut Vec<u8>, Text: &str, What: &str) -> Result<(), String> {
 
 fn Put_Slots(
 	Out: &mut Vec<u8>,
+
 	Slots: &[Slot],
+
 	Depth: u8,
 ) -> Result<(), String> {
 	if Depth > 64 {

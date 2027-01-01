@@ -7,6 +7,7 @@
 #[salsa::tracked]
 pub fn Fn(
 	Database: &dyn Database::Trait::QueryDatabase,
+
 	Input: Table::QueryTable,
 ) -> usize {
 	RUNS.fetch_add(1, Ordering::SeqCst);

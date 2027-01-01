@@ -120,102 +120,122 @@ impl SelfSolutionRegister {
 	/// Registers one system root row.
 	pub fn Register_System(&mut self, Row: super::Root::System) {
 		let Key = Row.Id().to_string();
+
 		let _ = self.Body.Systems.insert(Key, Row);
 	}
 
 	/// Registers one descriptor row.
 	pub fn Register_Descriptor(
 		&mut self,
+
 		Row: super::Descriptor::SystemDescriptor,
 	) {
 		let Key = Row.Id().to_string();
+
 		let _ = self.Body.Descriptors.insert(Key, Row);
 	}
 
 	/// Registers one realization row.
 	pub fn Register_Realization(
 		&mut self,
+
 		Row: super::RealizationRow::Realization,
 	) {
 		let Key = Row.Id().to_string();
+
 		let _ = self.Body.Realizations.insert(Key, Row);
 	}
 
 	/// Registers one projection row.
 	pub fn Register_Projection(&mut self, Row: crate::Projection) {
 		let Key = Row.Id().to_string();
+
 		let _ = self.Body.Projections.insert(Key, Row);
 	}
 
 	/// Registers one solve row.
 	pub fn Register_Solve(&mut self, Row: super::Operation::Solve) {
 		let Key = Row.Id().to_string();
+
 		let _ = self.Body.Solves.insert(Key, Row);
 	}
 
 	/// Registers one realize row.
 	pub fn Register_Realize(&mut self, Row: super::Operation::Realize) {
 		let Key = Row.Id().to_string();
+
 		let _ = self.Body.Realizes.insert(Key, Row);
 	}
 
 	/// Registers one fixed point row.
 	pub fn Register_FixedPoint(&mut self, Row: super::Stability::FixedPoint) {
 		let Key = Row.Id().to_string();
+
 		let _ = self.Body.FixedPoints.insert(Key, Row);
 	}
 
 	/// Registers one fixed-point verification row.
 	pub fn Register_VerifyFixedPoint(
 		&mut self,
+
 		Row: super::Operation::VerifyFixedPoint,
 	) {
 		let Key = Row.Id().to_string();
+
 		let _ = self.Body.VerifyFixedPoints.insert(Key, Row);
 	}
 
 	/// Registers one equivalence row.
 	pub fn Register_Equivalence(
 		&mut self,
+
 		Row: super::EquivalenceRow::Equivalence,
 	) {
 		let Key = Row.Id().to_string();
+
 		let _ = self.Body.Equivalences.insert(Key, Row);
 	}
 
 	/// Registers one parity row.
 	pub fn Register_Parity(&mut self, Row: super::ParityRow::Parity) {
 		let Key = Row.Id().to_string();
+
 		let _ = self.Body.Parities.insert(Key, Row);
 	}
 
 	/// Registers one conformance row.
 	pub fn Register_Conformance(
 		&mut self,
+
 		Row: super::ConformanceRow::Conformance,
 	) {
 		let Key = Row.Id().to_string();
+
 		let _ = self.Body.Conformances.insert(Key, Row);
 	}
 
 	/// Registers one certificate row.
 	pub fn Register_Certificate(
 		&mut self,
+
 		Row: super::CertificateRow::Certificate,
 	) {
 		let Key = Row.Id().to_string();
+
 		let _ = self.Body.Certificates.insert(Key, Row);
 	}
 
 	/// Registers one evidence row.
 	pub fn Register_Evidence(&mut self, Row: super::EvidenceRow::Evidence) {
 		let Key = Row.Id().to_string();
+
 		let _ = self.Body.Evidences.insert(Key, Row);
 	}
 
 	/// Registers one scope row.
 	pub fn Register_Scope(&mut self, Row: super::Scope::Scope) {
 		let Key = Row.Id().to_string();
+
 		let _ = self.Body.Scopes.insert(Key, Row);
 	}
 
@@ -234,6 +254,7 @@ impl SelfSolutionRegister {
 	/// Looks up one descriptor row by identity.
 	pub fn Descriptor_Of(
 		&self,
+
 		ID: &str,
 	) -> Option<&super::Descriptor::SystemDescriptor> {
 		self.Body.Descriptors.get(ID)
@@ -242,6 +263,7 @@ impl SelfSolutionRegister {
 	/// Looks up one realization row by identity.
 	pub fn Realization_Of(
 		&self,
+
 		ID: &str,
 	) -> Option<&super::RealizationRow::Realization> {
 		self.Body.Realizations.get(ID)
@@ -260,6 +282,7 @@ impl SelfSolutionRegister {
 	/// Looks up one certificate row by identity.
 	pub fn Certificate_Of(
 		&self,
+
 		ID: &str,
 	) -> Option<&super::CertificateRow::Certificate> {
 		self.Body.Certificates.get(ID)

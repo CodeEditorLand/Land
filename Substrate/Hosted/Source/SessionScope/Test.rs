@@ -358,6 +358,7 @@ fn Emit_Held_Law_Rows_For_Map_Ownership_And_Absence() {
 	Rows.push(Carrier::Verify_Absence(
 		{
 			let _ = Scope.Remove(&String::from("key"));
+
 			Scope.Get(&String::from("key"))
 		},
 		"removed session key is absent",

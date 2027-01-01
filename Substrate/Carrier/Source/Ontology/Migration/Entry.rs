@@ -133,11 +133,13 @@ pub mod MigrationEntry {
 		pub fn Old_Name(&self) -> &'static str {
 			let Tail = match self.ID.rfind("::") {
 				Some(Index) => &self.ID[Index + 2..],
+
 				None => self.ID,
 			};
 
 			match Tail.find('#') {
 				Some(Index) => &Tail[..Index],
+
 				None => Tail,
 			}
 		}
@@ -146,6 +148,7 @@ pub mod MigrationEntry {
 		pub fn Crate_Of(&self) -> &'static str {
 			match self.ID.find("::") {
 				Some(Index) => &self.ID[..Index],
+
 				None => self.ID,
 			}
 		}
@@ -156,6 +159,7 @@ pub mod MigrationEntry {
 				(Some(Start), Some(End)) if End > Start => {
 					&self.ID[Start + 2..End]
 				},
+
 				_ => "",
 			}
 		}
@@ -289,11 +293,17 @@ impl DeclarationKind::Enum {
 	pub const fn Rank(self) -> usize {
 		match self {
 			Self::Struct => 0,
+
 			Self::Enum => 1,
+
 			Self::Trait => 2,
+
 			Self::Alias => 3,
+
 			Self::Interface => 4,
+
 			Self::Class => 5,
+
 			Self::Module => 6,
 		}
 	}
@@ -304,8 +314,11 @@ impl DeclarationOrigin::Enum {
 	pub const fn Rank(self) -> usize {
 		match self {
 			Self::Authored => 0,
+
 			Self::Generated => 1,
+
 			Self::Test => 2,
+
 			Self::External => 3,
 		}
 	}
@@ -316,13 +329,21 @@ impl FieldChange::Enum {
 	pub const fn Rank(self) -> usize {
 		match self {
 			Self::Renamed => 0,
+
 			Self::Retyped => 1,
+
 			Self::Replaced => 2,
+
 			Self::Extracted => 3,
+
 			Self::Merged => 4,
+
 			Self::Added => 5,
+
 			Self::Removed => 6,
+
 			Self::Moved => 7,
+
 			Self::AliasTarget => 8,
 		}
 	}

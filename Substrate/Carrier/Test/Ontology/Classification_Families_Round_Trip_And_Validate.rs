@@ -26,7 +26,9 @@ use Carrier::{
 
 fn Round_Trip<T: Copy + std::fmt::Debug + PartialEq>(
 	All: &[T],
+
 	Label: impl Fn(T) -> &'static str,
+
 	Parse: impl Fn(&str) -> Option<T>,
 ) {
 	let mut Labels = BTreeSet::new();

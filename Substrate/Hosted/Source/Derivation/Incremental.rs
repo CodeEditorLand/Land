@@ -235,7 +235,9 @@ impl Policy {
 	pub fn Verify_With_Root(Root: impl Into<PathBuf>) -> Self {
 		Policy {
 			Mode: Mode::Verify,
+
 			Root: Some(Root.into()),
+
 			Workers: Workers(),
 		}
 	}
@@ -831,6 +833,7 @@ pub fn Clear(Root: &Path) {
 
 fn File_Digest_Policy(
 	Policy: &Policy,
+
 	Path: &Path,
 ) -> io::Result<(String, u64)> {
 	if Policy.Mode == Mode::Off {
@@ -974,8 +977,11 @@ fn Key_Memo_Put(Slot: String, Value: Key) { Lock(Key_Memo()).Put(Slot, Value); }
 
 fn Slot_Of(
 	Machine: &str,
+
 	Domain: &str,
+
 	Version: &str,
+
 	Descriptor: &str,
 ) -> String {
 	format!("{Machine}\u{1f}{Domain}\u{1f}{Version}\u{1f}{Descriptor}")

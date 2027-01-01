@@ -20,7 +20,9 @@
 /// Write one little-endian `u32` length/count prefix.
 pub fn Put_Count(
 	Out: &mut Vec<u8>,
+
 	Count: usize,
+
 	Context: &str,
 ) -> Result<(), String> {
 	let Count = u32::try_from(Count)
@@ -34,7 +36,9 @@ pub fn Put_Count(
 /// Write one length-prefixed UTF-8 string.
 pub fn Put_Text(
 	Out: &mut Vec<u8>,
+
 	Text: &str,
+
 	Context: &str,
 ) -> Result<(), String> {
 	Put_Count(Out, Text.len(), Context)?;

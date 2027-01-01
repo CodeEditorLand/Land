@@ -691,13 +691,21 @@ fn Emit_Held_Law_Rows_For_Closed_Status_And_Allowed_Decision_Absence() {
 
 	let Policy = Policy {
 		ManifestPermissions: &Permissions,
+
 		ProfileCapabilities: &Capabilities,
+
 		WorkspaceTrusted: Some(true),
+
 		ManifestUntrustedWorkspace: WorkspaceSupport::Supported,
+
 		UserConsent: UserConsent::Granted,
+
 		SignatureTrust: SignatureTrust::Trusted,
+
 		WebviewContentSecurityPolicy: ContentSecurityPolicy::Present,
+
 		TauriAllowedCommands: &Commands,
+
 		TauriGrantedPermissions: &Granted,
 	};
 

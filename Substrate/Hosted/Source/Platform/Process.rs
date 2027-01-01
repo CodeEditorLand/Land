@@ -253,7 +253,9 @@ pub fn File_Name(Value: &str) -> String {
 /// Compares expected and observed image basenames.
 pub fn Image_Matches(
 	Expected: &str,
+
 	Observed: &str,
+
 	Ignore_Case: bool,
 ) -> bool {
 	let Left = File_Name(Expected);
@@ -270,7 +272,9 @@ pub fn Image_Matches(
 /// Whether `Haystack` contains `Needle`, optionally folding ASCII case.
 pub fn Contains_Fragment(
 	Haystack: &str,
+
 	Needle: &str,
+
 	Ignore_Case: bool,
 ) -> bool {
 	if Needle.is_empty() {
@@ -304,6 +308,7 @@ pub fn Port_From_Network_Order(Value: u32) -> u16 { u16::from_be(Value as u16) }
 /// Selects the owning PIDs of LISTEN rows on `Port`.
 pub fn Select_Listener_PIDs(
 	Entries: &[(u16, u32, u32)],
+
 	Port: u16,
 ) -> Vec<u32> {
 	let mut PIDs = BBTreeSet::new();

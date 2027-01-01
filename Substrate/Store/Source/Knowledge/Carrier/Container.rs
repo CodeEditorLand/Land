@@ -156,6 +156,7 @@ Family! {
 /// Every Container row of one subject Kind label, in key order.
 pub fn For_Kind(
 	Store: &std::path::Path,
+
 	Kind: &str,
 ) -> Result<Vec<Type>, String> {
 	Ok(Read(Store)?.into_iter().filter(|Each| Each.Kind == Kind).collect())

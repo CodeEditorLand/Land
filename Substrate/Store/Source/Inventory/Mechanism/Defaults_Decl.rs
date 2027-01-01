@@ -4,9 +4,13 @@
 /// come from, with the collector that reads it or `Pending` until one exists.
 pub(super) fn Fn() -> Vec<Type> {
 	let Row = |ID: &str,
+
 	           Plane: &str,
+
 	           Collector: &str,
+
 	           Status: &str,
+
 	           Evidence: &str| {
 		Type {
 			Collector: String::from(Collector),

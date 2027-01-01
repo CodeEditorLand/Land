@@ -121,6 +121,7 @@ pub fn Validate_Classification_Group(
 /// Validates the status/compatibility contract of one manifest row.
 pub fn Validate_Status_Compatibility(
 	Status: MigrationStatus::Enum,
+
 	Compatibility: CompatibilityRequirement::Enum,
 ) -> Result<(), String> {
 	match Status {
@@ -516,7 +517,9 @@ pub fn Validate_Modules() -> Result<(), String> {
 /// stale row. Paths are forward-slash relative to the Land root.
 pub fn Validate_Module_Coverage(
 	Required: &[&str],
+
 	Present: &[&str],
+
 	Scope: &[&str],
 ) -> Result<(), String> {
 	let mut Missing: Vec<&str> = Required

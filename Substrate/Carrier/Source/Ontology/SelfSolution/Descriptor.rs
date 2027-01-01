@@ -75,20 +75,32 @@ impl SystemDescriptor {
 	/// from a registry.
 	pub fn New(
 		DescriptorID: &str,
+
 		Name: &str,
+
 		ScopeID: &str,
+
 		Registry: super::super::Registry::TypeRegistry,
 	) -> Self {
 		let Body = SystemDescriptorRow::Struct {
 			DescriptorID: DescriptorID.to_string(),
+
 			Name: Name.to_string(),
+
 			MetaLevel: 1,
+
 			ObjectLevel: 0,
+
 			ScopeID: ScopeID.to_string(),
+
 			Registry,
+
 			Relations: Vec::new(),
+
 			RealizationIDs: Vec::new(),
+
 			ProjectionIDs: Vec::new(),
+
 			Digest: String::new(),
 		};
 
@@ -102,10 +114,13 @@ impl SystemDescriptor {
 	/// Adds one descriptor-level relation and refreshes the digest.
 	pub fn With_Relation(
 		mut self,
+
 		Relation: super::super::Relations::TypeRelationRow::Struct,
 	) -> Self {
 		self.Body.Relations.push(Relation);
+
 		self.Refresh_Digest();
+
 		self
 	}
 
@@ -115,7 +130,9 @@ impl SystemDescriptor {
 		if !self.Body.RealizationIDs.iter().any(|Each| Each == RealizationID) {
 			self.Body.RealizationIDs.push(RealizationID.to_string());
 		}
+
 		self.Refresh_Digest();
+
 		self
 	}
 
@@ -125,7 +142,9 @@ impl SystemDescriptor {
 		if !self.Body.ProjectionIDs.iter().any(|Each| Each == ProjectionID) {
 			self.Body.ProjectionIDs.push(ProjectionID.to_string());
 		}
+
 		self.Refresh_Digest();
+
 		self
 	}
 

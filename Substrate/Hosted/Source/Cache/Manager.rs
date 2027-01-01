@@ -216,7 +216,9 @@ impl Manager {
 	/// Store `Value` under `Key` through an atomic temporary sibling rename.
 	pub fn Write<T: Serialize>(
 		&self,
+
 		Key: &Key,
+
 		Value: &T,
 	) -> Result<(), String> {
 		self.Write_At(Key, Value, Now_Millis())
@@ -257,7 +259,9 @@ impl Manager {
 	/// differ; an identical entry is left untouched.
 	fn Write_Envelope(
 		&self,
+
 		Key: &Key,
+
 		Entry: &Envelope,
 	) -> Result<(), String> {
 		let At = self.Inner.Root.join(Key.Relative_Path());

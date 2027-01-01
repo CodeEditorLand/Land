@@ -36,11 +36,17 @@
 /// and alias.
 fn Descriptor(
 	TypeID: &str,
+
 	Name: &str,
+
 	Category: TypeCategory::Enum,
+
 	Family: TypeFamily::Enum,
+
 	MetaType: MetaType::Enum,
+
 	Roles: &[TypeRole::Enum],
+
 	Capabilities: &[Capability::Enum],
 ) -> TypeDescriptor {
 	let mut Row = TypeDescriptor::New(
@@ -65,6 +71,7 @@ fn Descriptor(
 /// Attaches typed relation rows to their source TypeDescriptor rows.
 fn Attach_Relations(
 	Descriptors: Vec<TypeDescriptor>,
+
 	Relations: Vec<TypeRelationRow::Struct>,
 ) -> Vec<TypeDescriptor> {
 	let mut Out = Descriptors;
@@ -84,8 +91,11 @@ fn Attach_Relations(
 /// Canonical typed relations among the self-solution TypeDescriptor rows.
 pub fn Canonical_Descriptor_Relations() -> Vec<TypeRelationRow::Struct> {
 	let R = |Source: &str,
+
 	         Target: &str,
+
 	         Relation: TypeRelation::Enum,
+
 	         Label: &str| {
 		TypeRelationRow::Struct::New(
 			Source.to_string(),
@@ -460,13 +470,21 @@ pub fn Canonical_Scope() -> Scope {
 /// Builds one realization row with canonical notices and projection identities.
 fn Build_Realization(
 	RealizationID: &str,
+
 	Name: &str,
+
 	Plane: RealizationPlane::Enum,
+
 	Language: RealizationLanguage::Enum,
+
 	Owner: &str,
+
 	Root: &str,
+
 	Status: crate::NoticeStatus::Enum,
+
 	Canonical: &[&str],
+
 	Projection_Targets: &[&str],
 ) -> Realization {
 	let mut Row = Realization::New(
@@ -648,8 +666,11 @@ pub fn Canonical_Realizations() -> Vec<Realization> {
 /// Builds one projection descriptor over the canonical Projection owner.
 fn Build_Projection(
 	Kind: crate::ProjectionKind::Enum,
+
 	Target: &str,
+
 	Generator: &str,
+
 	Realization: &str,
 ) -> crate::Projection {
 	let Digest = Digest_Of_Projection(

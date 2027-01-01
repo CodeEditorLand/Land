@@ -2,6 +2,7 @@
 
 pub fn Fn(
 	Source: &str,
+
 	ResolvedOptions: Options::ContractOptionsRow,
 ) -> String {
 	norm(&match Transform::Apply::Preserve::Fn(Source, &ResolvedOptions)

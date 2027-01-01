@@ -139,13 +139,16 @@ fn Round_Trip_Alembic_Flow_Travel_And_Genetic_Distance() {
 
 	let Check = |Change: &dyn Fn(&mut AlembicFlowFields::Struct)| {
 		let mut Body = Flow.Body.clone();
+
 		Change(&mut Body);
+
 		Validate_Alembic_Flow(&Body)
 	};
 
 	assert!(
 		Check(&|Body: &mut AlembicFlowFields::Struct| {
 			Body.Preserved = true;
+
 			Body.Witness = String::new();
 		})
 		.is_err()
@@ -195,6 +198,7 @@ fn Round_Trip_Alembic_Flow_Travel_And_Genetic_Distance() {
 	assert!(
 		Check(&|Body: &mut AlembicFlowFields::Struct| {
 			Body.State = NoticeStatus::Enum::Missing;
+
 			Body.FollowUps.clear();
 		})
 		.is_err()

@@ -516,8 +516,11 @@ macro_rules! Compact_Registry {
 /// sorted `|`-joined rows, with no compiled row data.
 fn Compact_Text(
 	Table: &str,
+
 	Tuple: &str,
+
 	Digest: &str,
+
 	Count: usize,
 ) -> Result<String, String> {
 	let Tuple_Type = syn::parse_str::<syn::Type>(Tuple)

@@ -13,6 +13,7 @@
 /// Sort rows by a key and drop adjacent duplicates with the same key.
 pub fn Fn<T, K: Ord + PartialEq, F: Fn(&T) -> K>(
 	Row: Vec<T>,
+
 	Key: F,
 ) -> Vec<T> {
 	let mut Out = Row;

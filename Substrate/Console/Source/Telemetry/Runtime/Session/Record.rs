@@ -3,8 +3,11 @@
 /// Record one Console command as a span and a log record.
 pub fn Fn(
 	Command: &str,
+
 	Args: &[&str],
+
 	Elapsed: Duration,
+
 	Error: Option<&str>,
 ) {
 	Pulse::Capture::Fn::Fn(

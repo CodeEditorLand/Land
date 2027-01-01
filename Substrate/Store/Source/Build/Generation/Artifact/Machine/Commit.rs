@@ -8,6 +8,7 @@ impl<K: Kind_Trait> ArtifactMachine<K> {
 	/// Returns a lifecycle refusal or an invalid effect refusal.
 	pub fn Commit(
 		&mut self,
+
 		DryRun: bool,
 	) -> Result<Effect::GenerationEffect, String> {
 		let Plan = self

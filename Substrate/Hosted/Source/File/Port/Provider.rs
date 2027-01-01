@@ -41,7 +41,9 @@ pub trait PortProvider {
 	/// Writes bytes directly, creating missing parents.
 	fn Write(
 		&self,
+
 		Path: &Path,
+
 		Bytes: &[u8],
 	) -> Result<(), Error::PortErrorEnum> {
 		match self.Execute(Request::PortRequestEnum::Write {
@@ -58,6 +60,7 @@ pub trait PortProvider {
 	/// Reads metadata for one path.
 	fn Stat(
 		&self,
+
 		Path: &Path,
 	) -> Result<Metadata::PortMetadataRow, Error::PortErrorEnum> {
 		match self
@@ -72,6 +75,7 @@ pub trait PortProvider {
 	/// Reads metadata for one path without following a symbolic link.
 	fn Link_Stat(
 		&self,
+
 		Path: &Path,
 	) -> Result<Metadata::PortMetadataRow, Error::PortErrorEnum> {
 		match self
@@ -184,7 +188,9 @@ pub trait PortProvider {
 	/// Deletes a file or directory.
 	fn Delete(
 		&self,
+
 		Path: &Path,
+
 		Recursive: bool,
 	) -> Result<(), Error::PortErrorEnum> {
 		match self.Execute(Request::PortRequestEnum::Delete {
@@ -247,6 +253,7 @@ pub trait PortProvider {
 
 fn Unexpected(
 	Operation: Kind::PortKindEnum,
+
 	Expected: &'static str,
 ) -> Error::PortErrorEnum {
 	Error::PortErrorEnum::Unexpected_Response { Operation, Expected }

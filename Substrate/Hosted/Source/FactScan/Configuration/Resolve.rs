@@ -27,6 +27,7 @@ use std::path::{Path, PathBuf};
 /// Resolve the cache configuration from the environment.
 pub fn Fn(
 	Fallback_Directory: &Path,
+
 	Version: &str,
 ) -> super::FactScanConfigurationRow {
 	let Enabled = crate::Environment::Typed::ReadLandFactCache();

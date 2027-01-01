@@ -122,7 +122,9 @@ impl Pending {
 	fn New() -> Self {
 		Pending {
 			Records: BBTreeMap::new(),
+
 			Removed: BBTreeSet::new(),
+
 			Bytes: 0,
 		}
 	}

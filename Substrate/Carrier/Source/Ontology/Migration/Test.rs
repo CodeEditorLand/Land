@@ -64,8 +64,11 @@ fn Modules_Validate() {
 
 		for Name in File.Modules {
 			let Text: &str = *Name;
+
 			assert!(!Text.is_empty());
+
 			assert!(!Seen.contains(&Text));
+
 			Seen.push(Text);
 		}
 	}
@@ -259,13 +262,21 @@ fn Negative_Controls() {
 
 	let Bad = MigrationEntry::Struct {
 		ID: "Test::Missing",
+
 		CanonicalName: "Missing",
+
 		OldPath: "Test/Missing.rs",
+
 		NewPath: None,
+
 		Declaration: DeclarationKind::Enum::Struct,
+
 		Origin: DeclarationOrigin::Enum::Authored,
+
 		Classification: "MissingGroup",
+
 		Dependencies: &[],
+
 		Fields: &[],
 	};
 
@@ -273,10 +284,15 @@ fn Negative_Controls() {
 
 	let BadField = FieldTransitionRow::Struct {
 		OldName: "",
+
 		OldType: "",
+
 		NewName: "",
+
 		NewType: "",
+
 		Change: FieldChange::Enum::Renamed,
+
 		Rationale: "bad",
 	};
 

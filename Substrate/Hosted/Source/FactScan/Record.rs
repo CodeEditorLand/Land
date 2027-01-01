@@ -117,8 +117,11 @@ impl<Payload> FactScanRecordRow<Payload> {
 	/// producer's payload validation instead of the lookup.
 	pub fn Matches_Path(
 		&self,
+
 		Key: &str,
+
 		Version: &str,
+
 		Relative: &str,
 	) -> bool {
 		self.Schema == super::Schema

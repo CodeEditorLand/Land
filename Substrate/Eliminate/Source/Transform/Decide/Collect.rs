@@ -30,6 +30,7 @@
 /// Every structurally eligible `let` binding in the block.
 pub fn Fn(
 	Block: &Block,
+
 	InlineComments: bool,
 ) -> Vec<Candidate::DecideCandidate> {
 	let Length = Block.stmts.len();

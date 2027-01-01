@@ -46,7 +46,9 @@ impl Rule {
 	/// Build a rule with `Certain` confidence, no requirement and no fallback.
 	pub fn new(
 		kind: RuleKind,
+
 		decision: Decision,
+
 		reason: &'static str,
 	) -> Self {
 		Self {

@@ -931,6 +931,7 @@ pub fn Validate_Register_Body(
 
 	for Row in Body.Solves.values() {
 		Row.Validate()?;
+
 		if !Body.Descriptors.contains_key(&Row.Body.DescriptorID) {
 			return Err(format!(
 				"self-solution-register: solve {} descriptor {} does not resolve",
@@ -942,6 +943,7 @@ pub fn Validate_Register_Body(
 
 	for Row in Body.Realizes.values() {
 		Row.Validate()?;
+
 		if !Body.Projections.contains_key(&Row.Body.ProjectionID) {
 			return Err(format!(
 				"self-solution-register: realize {} projection {} does not resolve",

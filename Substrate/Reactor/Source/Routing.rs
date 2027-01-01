@@ -131,6 +131,7 @@ impl PlanReport {
 	/// Wraps one routing plan report row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> PlanReportContainer {
 		PlanReportContainer::From_Body(NoticeID.into(), self.clone())
@@ -154,6 +155,7 @@ impl Observation {
 	/// Wraps one routing observation row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> ObservationContainer {
 		ObservationContainer::From_Body(NoticeID.into(), self.clone())
@@ -179,6 +181,7 @@ impl ObservationReport {
 	/// Wraps one routing observation report row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> ObservationReportContainer {
 		ObservationReportContainer::From_Body(NoticeID.into(), self.clone())

@@ -127,7 +127,9 @@ pub fn Decide(
 
 	CompactDecisionRow {
 		Compact: Reason == Reason::Eligible,
+
 		Reason,
+
 		Usage: *Usage,
 	}
 }

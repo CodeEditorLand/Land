@@ -31,6 +31,7 @@ impl Certificate {
 	/// Wraps this certificate in one canonical Container row with its identity.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> CertificateContainer {
 		CertificateContainer::From_Body(NoticeID.into(), self.clone())

@@ -161,7 +161,9 @@ pub fn Put_File(State: &mut State, Path: PathBuf, Record: File_Record) {
 /// Insert or replace one directory record, keeping the cache bounded.
 pub fn Put_Directory(
 	State: &mut State,
+
 	Path: PathBuf,
+
 	Record: Directory_Record,
 ) {
 	if State.Directories.insert(Path.clone(), Record).is_none() {

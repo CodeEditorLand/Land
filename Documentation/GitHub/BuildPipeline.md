@@ -683,7 +683,7 @@ Complete artifact path map:
 | ------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`Mountain`][Mountain] ⛰️ | `Element/Mountain/Target/<level>/Mountain`                      | Native binary                                                                                                                                              |
 | [`Mountain`][Mountain] ⛰️ | `Element/Mountain/Target/<level>/bundle/macos/*.app`            | `.app` bundle                                                                                                                                              |
-| [`Mountain`][Mountain] ⛰️ | `Element/Mountain/Target/<level>/extensions.manifest.json`      | Extension manifest placed from the [`Rest`][Rest] ⛱️ tree                                                                                                    |
+| [`Mountain`][Mountain] ⛰️ | `Element/Mountain/Target/<level>/extensions.manifest.json`      | Extension manifest placed from the [`Rest`][Rest] ⛱️ tree                                                                                                  |
 | [`Air`][Air] 🪁           | `Element/Air/Target/`                                           | [`Air`][Air] build output                                                                                                                                  |
 | [`Cocoon`][Cocoon] 🦋     | `Element/Cocoon/Target/Bootstrap/Implementation/Cocoon/Main.js` | Extension host bundle                                                                                                                                      |
 | [`Cocoon`][Cocoon] 🦋     | `Element/Cocoon/Target/**`                                      | Unminified per-file dev tree                                                                                                                               |
@@ -711,9 +711,9 @@ Notable artifacts:
 ## [`Rest`][Rest] ⛱️ Transform Pipeline 🔧
 
 [`Rest`][Rest] ⛱️ is the one compiler and output-transform engine.
-`Maintain Build` invokes `Rest Server` through the [`Rest`][Rest] ⛱️ producer; the
-Element `prepublishOnly.sh` scripts invoke `Rest Compile` and `Rest Bundle` for
-the smaller TypeScript Elements.
+`Maintain Build` invokes `Rest Server` through the [`Rest`][Rest] ⛱️ producer;
+the Element `prepublishOnly.sh` scripts invoke `Rest Compile` and `Rest Bundle`
+for the smaller TypeScript Elements.
 
 ### The one path ([`Rest`][Rest] ⛱️/`OXC`)
 

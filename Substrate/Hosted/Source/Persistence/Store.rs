@@ -109,6 +109,7 @@ impl Store {
 	/// another live store already owns `Path` with a different schema.
 	pub fn Open(
 		At: impl AsRef<Path>,
+
 		Options: Options,
 	) -> Result<Store, Error> {
 		let Path = Normalize_Path(At.as_ref().to_path_buf());

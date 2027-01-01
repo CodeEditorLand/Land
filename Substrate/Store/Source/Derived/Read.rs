@@ -33,6 +33,7 @@ pub mod Snapshot;
 /// Read one derived kind, sorted by key.
 pub fn Fn(
 	Store: &Path,
+
 	Kind: Kind::DerivedKindEnum,
 ) -> Result<Vec<Row::DerivedRowType>, String> {
 	Snapshot::Fn(Store)?.Read(Kind)

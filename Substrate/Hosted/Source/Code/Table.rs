@@ -120,7 +120,9 @@ impl Table {
 	/// Emit the pool, packed columns, `Text` decoder and `Build_*` const fn.
 	pub fn Render(
 		&self,
+
 		Build_Name: &str,
+
 		Tuple_Type: &str,
 	) -> Result<TokenStream, String> {
 		if self.Columns.is_empty() {

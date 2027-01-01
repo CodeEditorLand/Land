@@ -1825,6 +1825,7 @@ mod Test {
 
 		let Resolve =
 			|_: &DigestRow,
+
 			 _: &Path|
 			 -> Option<Result<(String, u64), String>> { None };
 

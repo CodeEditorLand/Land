@@ -41,6 +41,7 @@ pub const Provenance: &str = "Maintain.Codegen.Alembic";
 /// ReportID.
 pub fn Rows(
 	Register: &Carrier::AlembicRegister,
+
 	Source_Digest: &str,
 ) -> Vec<Row::DerivedRowType> {
 	let mut Out: Vec<Row::DerivedRowType> = Register
@@ -58,6 +59,7 @@ pub fn Rows(
 /// `Store::Derived::Publish::Fn`.
 pub fn Publish(
 	Store_Path: &Path,
+
 	Register: &Carrier::AlembicRegister,
 ) -> Result<usize, String> {
 	crate::Derived::Publish::Fn(Store_Path, &Rows(Register, ""))
@@ -90,6 +92,7 @@ pub fn Read_Report(
 /// Project one alembic flow Container to its typed derived row.
 pub fn Flow_Row(
 	Flow: &Carrier::AlembicFlow,
+
 	Source_Digest: &str,
 ) -> Row::DerivedRowType {
 	let Body = &Flow.Body;
@@ -140,6 +143,7 @@ pub fn Flow_Row(
 /// Project one alembic benchmark report Container to its typed derived row.
 pub fn Report_Row(
 	Report: &Carrier::AlembicBenchmarkReport,
+
 	Source_Digest: &str,
 ) -> Row::DerivedRowType {
 	let Body = &Report.Body;
@@ -426,9 +430,13 @@ pub fn Report_From_Row(
 
 	let Body = Carrier::AlembicBenchmarkReportRow::Struct {
 		ReportID,
+
 		Owner: Row.Column_Text("Owner"),
+
 		Benchmark,
+
 		Evidence: Row.Column_Text("Evidence"),
+
 		State,
 	};
 
@@ -501,7 +509,9 @@ pub fn Decode_Relation(
 
 	let Required = match Fields[6].as_str() {
 		"1" => true,
+
 		"0" => false,
+
 		Other => {
 			return Err(format!(
 				"alembic-relation: invalid required flag `{Other}`"
@@ -522,7 +532,9 @@ pub fn Decode_Relation(
 
 fn Ratio(
 	Stored: &Row::DerivedRowType,
+
 	Numerator: &str,
+
 	Denominator: &str,
 ) -> Carrier::ContainerRatio {
 	Carrier::ContainerRatio::New(
@@ -534,6 +546,7 @@ fn Ratio(
 fn Text(Name: &str, Content: &str) -> Column::DerivedColumn {
 	Column::DerivedColumn {
 		Name: Name.to_string(),
+
 		Value: Value::DerivedValueEnum::Text(Content.to_string()),
 	}
 }
@@ -541,6 +554,7 @@ fn Text(Name: &str, Content: &str) -> Column::DerivedColumn {
 fn Flag(Name: &str, On: bool) -> Column::DerivedColumn {
 	Column::DerivedColumn {
 		Name: Name.to_string(),
+
 		Value: Value::DerivedValueEnum::Flag(On),
 	}
 }
@@ -548,6 +562,7 @@ fn Flag(Name: &str, On: bool) -> Column::DerivedColumn {
 fn Unsigned(Name: &str, Number: u64) -> Column::DerivedColumn {
 	Column::DerivedColumn {
 		Name: Name.to_string(),
+
 		Value: Value::DerivedValueEnum::Unsigned(Number),
 	}
 }
@@ -555,6 +570,7 @@ fn Unsigned(Name: &str, Number: u64) -> Column::DerivedColumn {
 fn List(Name: &str, Items: Vec<String>) -> Column::DerivedColumn {
 	Column::DerivedColumn {
 		Name: Name.to_string(),
+
 		Value: Value::DerivedValueEnum::TextList(Items),
 	}
 }

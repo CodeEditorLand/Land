@@ -75,6 +75,7 @@ impl Pool {
 	/// Pack one column of strings into interned indices.
 	pub fn Column(
 		&mut self,
+
 		Values: impl IntoIterator<Item = String>,
 	) -> Vec<u16> {
 		Values.into_iter().map(|Each| self.Intern(&Each)).collect()

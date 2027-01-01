@@ -38,6 +38,7 @@ pub mod Verify;
 /// Resolve one need against the store.
 pub fn Fn(
 	Store: &Path,
+
 	Need: &Need<'_>,
 ) -> Result<Junction::JunctionJunction, String> {
 	// One need names one `Element/Kind` key: read that row directly instead of

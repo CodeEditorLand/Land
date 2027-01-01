@@ -93,52 +93,72 @@ pub mod ModuleShardRow {
 pub static SHARDS: &[ModuleShardRow::Struct] = &[
 	ModuleShardRow::Struct {
 		ID: "CommonCore",
+
 		Owner: "Element/Common (core Notice/Surface/Ontology + TS Container/Ontology projections)",
+
 		Files: CommonCore::FILES,
 	},
 	ModuleShardRow::Struct {
 		ID: "Common",
+
 		Owner: "Element/Common (domain contracts and DTOs)",
+
 		Files: Common::FILES,
 	},
 	ModuleShardRow::Struct {
 		ID: "CarrierCore",
+
 		Owner: "Substrate/Carrier (Container/Carrier/Ontology core)",
+
 		Files: CarrierCore::FILES,
 	},
 	ModuleShardRow::Struct {
 		ID: "Substrate",
+
 		Owner: "Substrate (Hosted/Reactor/Store/Tabular/Fact and other Substrates)",
+
 		Files: Substrate::FILES,
 	},
 	ModuleShardRow::Struct {
 		ID: "Maintain",
+
 		Owner: "Element/Maintain",
+
 		Files: Maintain::FILES,
 	},
 	ModuleShardRow::Struct {
 		ID: "Rest",
+
 		Owner: "Element/Rest",
+
 		Files: Rest::FILES,
 	},
 	ModuleShardRow::Struct {
 		ID: "Mountain",
+
 		Owner: "Element/Mountain",
+
 		Files: Mountain::FILES,
 	},
 	ModuleShardRow::Struct {
 		ID: "Elements",
+
 		Owner: "Elements (Air/Cocoon/Grove/Sky/Vine/Water/Wind/Worker/Cache/Echo/Exchange/Mist/SideCar) + TelemetryStack/ConsoleViewer",
+
 		Files: Elements::FILES,
 	},
 	ModuleShardRow::Struct {
 		ID: "TypeScript",
+
 		Owner: "TypeScript/JavaScript declarations outside the core projections",
+
 		Files: TypeScript::FILES,
 	},
 	ModuleShardRow::Struct {
 		ID: "Generated",
+
 		Owner: "Generated Rust projections (Maintain Codegen / build-generated)",
+
 		Files: Generated::FILES,
 	},
 ];

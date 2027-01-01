@@ -40,10 +40,10 @@ its module graph, extensions, workers, wasm, NLS, and product configuration.
 
 The protocol separates three authorities:
 
-| Actor                                                   | Authority                                                                                                                                                                 |
-| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`Maintain`][Maintain] 💪🏻 (`Build::Contract::Decision`) | Resolve profile, route, variant, mode, defines, and output policy.                                                                                                        |
-| [`Rest`][Rest] ⛱️                                       | Compile the VS Code platform; plan and bundle the workbench closure; emit the manifest and files.                                                                         |
+| Actor                                                   | Authority                                                                                                                                                                       |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`Maintain`][Maintain] 💪🏻 (`Build::Contract::Decision`) | Resolve profile, route, variant, mode, defines, and output policy.                                                                                                              |
+| [`Rest`][Rest] ⛱️                                       | Compile the VS Code platform; plan and bundle the workbench closure; emit the manifest and files.                                                                               |
 | [`Sky`][Sky] 🌌                                         | Build the shell, pages, [`Wind`][Wind] 🍃 UI, and [`Worker`][Worker] 🍩 UI; load the [`Rest`][Rest] ⛱️ bundle from its manifest; never resolve `out/vs/**` for a bundled route. |
 
 The protocol is **transport-neutral**: it is a directory + manifest contract. It
@@ -55,9 +55,9 @@ variable during the build.
 The requirement is not "make [`Sky`][Sky] 🌌 call Vite with more inputs". It is:
 
 > **[`Rest`][Rest] ⛱️ must own the VS Code workbench graph and emit a complete,
-> verified, variant-specific bundle. [`Sky`][Sky] 🌌 must consume that bundle and
-> apply only its shell/UI overlays. Every route/variant decision must be made
-> once, in one central decision table, so new variants can be added without
+> verified, variant-specific bundle. [`Sky`][Sky] 🌌 must consume that bundle
+> and apply only its shell/UI overlays. Every route/variant decision must be
+> made once, in one central decision table, so new variants can be added without
 > duplicating conditions in [`Sky`][Sky] 🌌, [`Rest`][Rest] ⛱️, or
 > [`Maintain`][Maintain] 💪🏻.**
 
@@ -80,16 +80,16 @@ The requirement is not "make [`Sky`][Sky] 🌌 call Vite with more inputs". It
    any future variant) are rows in the decision table, not `if` chains scattered
    across [`Sky`][Sky] 🌌, `RouteShell`, and `astro.config.ts`.
 5. **Electron is shimmed by [`Rest`][Rest] ⛱️.** The Electron workbench entry is
-   bundled only after [`Rest`][Rest] ⛱️'s payload/polyfill transforms are applied.
-   [`Sky`][Sky] 🌌 still owns the host-side Electron preload/bootstrap/SkyBridge
-   overlay chain.
+   bundled only after [`Rest`][Rest] ⛱️'s payload/polyfill transforms are
+   applied. [`Sky`][Sky] 🌌 still owns the host-side Electron
+   preload/bootstrap/SkyBridge overlay chain.
 6. **Production fails closed.** A production bundle route with a missing, stale,
    or incomplete manifest fails the build; it never silently falls back to
    per-module serving.
 7. **Versatile by construction.** A new variant requires: one decision row, one
-   [`Rest`][Rest] ⛱️ entry selection, one [`Sky`][Sky] 🌌 overlay profile, and one
-   test/fixture. No new Vite workbench input or duplicated `BundledVariantFor`
-   condition.
+   [`Rest`][Rest] ⛱️ entry selection, one [`Sky`][Sky] 🌌 overlay profile, and
+   one test/fixture. No new Vite workbench input or duplicated
+   `BundledVariantFor` condition.
 
 ### Non-goals
 
@@ -103,7 +103,7 @@ The requirement is not "make [`Sky`][Sky] 🌌 call Vite with more inputs". It
 
 ### Actor swimlanes
 
-| Step | [`Maintain`][Maintain] 💪🏻                     | [`Rest`][Rest] ⛱️                  | [`Sky`][Sky] 🌌                     | Tauri/Mountain          |
+| Step | [`Maintain`][Maintain] 💪🏻                   | [`Rest`][Rest] ⛱️                | [`Sky`][Sky] 🌌                   | Tauri/Mountain          |
 | ---- | ------------------------------------------- | -------------------------------- | --------------------------------- | ----------------------- |
 | 1    | Resolve profile/route into one plan row     | -                                | -                                 | -                       |
 | 2    | Write `BundleRequest` / pass explicit flags | -                                | -                                 | -                       |
@@ -121,19 +121,19 @@ The plan row is the only place a variant is selected. [`Maintain`][Maintain] �
 computes it from the profile/route; [`Rest`][Rest] ⛱️ receives the resolved
 values; [`Sky`][Sky] 🌌 consumes the resulting manifest.
 
-| Plan field | Values                                                                                            | Owner                                     |
-| ---------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| `mode`     | `modules`, `bundled`                                                                              | [`Maintain`][Maintain] 💪🏻                   |
-| `variant`  | `electron`, `browser`, `workbench`, `sessions`                                                    | [`Maintain`][Maintain] 💪🏻                   |
+| Plan field | Values                                                                                            | Owner                                         |
+| ---------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| `mode`     | `modules`, `bundled`                                                                              | [`Maintain`][Maintain] 💪🏻                     |
+| `variant`  | `electron`, `browser`, `workbench`, `sessions`                                                    | [`Maintain`][Maintain] 💪🏻                     |
 | `entry`    | logical entry (`workbench`)                                                                       | [`Maintain`][Maintain] 💪🏻 → [`Rest`][Rest] ⛱️ |
-| `shims`    | `rest-payload`, `electron-ipc`                                                                    | [`Rest`][Rest] ⛱️                           |
+| `shims`    | `rest-payload`, `electron-ipc`                                                                    | [`Rest`][Rest] ⛱️                             |
 | `overlays` | `nls`, `telemetry`, `phase-advance`, `wind-preload`, `electron-bootstrap`, `skybridge`, `workers` | [`Maintain`][Maintain] 💪🏻 → [`Sky`][Sky] 🌌   |
-| `base`     | `/RestBundle/<variant>/`                                                                          | [`Maintain`][Maintain] 💪🏻                   |
+| `base`     | `/RestBundle/<variant>/`                                                                          | [`Maintain`][Maintain] 💪🏻                     |
 | `buildID`  | content/config digest                                                                             | [`Maintain`][Maintain] 💪🏻 → [`Rest`][Rest] ⛱️ |
 
 Variant rows:
 
-| Variant     | [`Rest`][Rest] ⛱️ entry (after compile/shim)                                                                                            | [`Rest`][Rest] shims             | [`Sky`][Sky] 🌌 overlays                                                                            |
+| Variant     | [`Rest`][Rest] ⛱️ entry (after compile/shim)                                                                                          | [`Rest`][Rest] shims           | [`Sky`][Sky] 🌌 overlays                                                                          |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------- |
 | `electron`  | `vs/code/electron-browser/workbench/workbench.js`                                                                                     | `rest-payload`, `electron-ipc` | `nls`, `telemetry`, `phase-advance`, `wind-preload`, `electron-bootstrap`, `skybridge`, `workers` |
 | `browser`   | `vs/code/browser/workbench/workbench.js`                                                                                              | `rest-payload`                 | `nls`, `telemetry`, `workers`                                                                     |
@@ -164,8 +164,8 @@ Rules:
 - **Variant**: the workbench target, for example `electron` (Tauri/Electron
   desktop workbench), `browser`, `sessions`, or `workbench` (base web
   workbench).
-- **Build ID**: stable identifier for one [`Rest`][Rest] ⛱️ bundle build, derived
-  from the profile, route, variant, mode, source digest, and bundler
+- **Build ID**: stable identifier for one [`Rest`][Rest] ⛱️ bundle build,
+  derived from the profile, route, variant, mode, source digest, and bundler
   configuration.
 - **Bundle directory**: `Element/Rest/Target/Bundle/<BuildID>/<Variant>/`.
 - **Manifest**: `manifest.json` inside the bundle directory, described below.
@@ -448,9 +448,9 @@ Rules:
   `product` and `workerBase` URLs keep naming that tree because they are not
   under `manifest.base`.
 - `shims` and `overlays` are copied from the resolved plan row by the producer.
-  [`Sky`][Sky] 🌌's validator checks the schema, mode, variant, base, entry, files
-  and runtime root; it does not currently validate the `shims` or `overlays`
-  values themselves.
+  [`Sky`][Sky] 🌌's validator checks the schema, mode, variant, base, entry,
+  files and runtime root; it does not currently validate the `shims` or
+  `overlays` values themselves.
 - The manifest is immutable after publish.
 
 ---
@@ -482,9 +482,9 @@ Rules:
 
 ## 6. Mode and profile mapping 🗺️
 
-| Mode      | Who serves modules                                                         | Use                        |
-| --------- | -------------------------------------------------------------------------- | -------------------------- |
-| `modules` | Rest/Tauri serves per-module `out/vs/**` files                             | Dev/watch, debugging, HMR  |
+| Mode      | Who serves modules                                                           | Use                        |
+| --------- | ---------------------------------------------------------------------------- | -------------------------- |
+| `modules` | Rest/Tauri serves per-module `out/vs/**` files                               | Dev/watch, debugging, HMR  |
 | `bundled` | [`Rest`][Rest] ⛱️ emits the workbench bundle; Sky/Tauri serve manifest files | Production and bundled dev |
 
 `Build::Contract::Decision` MUST map:
@@ -514,18 +514,18 @@ not read by [`Sky`][Sky] 🌌 in manifest mode.
 
 | Failure                                                           | Result                                                                                      |
 | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Compiled [`Rest`][Rest] ⛱️ tree or entry missing                    | [`Rest`][Rest] `WorkbenchBundle` fails; no manifest.                                          |
-| [`Rest`][Rest] ⛱️ bundle fails                                      | Build fails; no manifest; the staging directory is removed and the previous bundle remains. |
-| Manifest missing/invalid                                          | [`Maintain`][Maintain] 💪🏻 fails before [`Sky`][Sky] 🌌; no page emitted.                        |
-| File hash mismatch                                                | [`Maintain`][Maintain] 💪🏻 fails; no page emitted.                                             |
-| `runtime.vscodeFileRoot` not under `base` in bundled mode         | [`Maintain`][Maintain] 💪🏻 fails; [`Sky`][Sky] 🌌 also rejects the manifest.                     |
-| Unknown variant/mode, non-workbench entry, or non-empty externals | [`Rest`][Rest] ⛱️ refuses; no manifest.                                                       |
+| Compiled [`Rest`][Rest] ⛱️ tree or entry missing                  | [`Rest`][Rest] `WorkbenchBundle` fails; no manifest.                                        |
+| [`Rest`][Rest] ⛱️ bundle fails                                    | Build fails; no manifest; the staging directory is removed and the previous bundle remains. |
+| Manifest missing/invalid                                          | [`Maintain`][Maintain] 💪🏻 fails before [`Sky`][Sky] 🌌; no page emitted.                    |
+| File hash mismatch                                                | [`Maintain`][Maintain] 💪🏻 fails; no page emitted.                                           |
+| `runtime.vscodeFileRoot` not under `base` in bundled mode         | [`Maintain`][Maintain] 💪🏻 fails; [`Sky`][Sky] 🌌 also rejects the manifest.                 |
+| Unknown variant/mode, non-workbench entry, or non-empty externals | [`Rest`][Rest] ⛱️ refuses; no manifest.                                                     |
 | Publish rename fails                                              | The previous bundle is restored; build fails.                                               |
 | Cache hit with changed defines/config                             | Cache key changes; rebuild.                                                                 |
 
-Recovery is always: fix the request/inputs and rerun the [`Rest`][Rest] ⛱️ bundle;
-do not publish a partial bundle and do not fall back to per-module serving in a
-bundled profile.
+Recovery is always: fix the request/inputs and rerun the [`Rest`][Rest] ⛱️
+bundle; do not publish a partial bundle and do not fall back to per-module
+serving in a bundled profile.
 
 ---
 
@@ -590,8 +590,8 @@ CopyRestBundle(State, TargetDir) -> void
   switch, `astro:build:done` copy, modulepreload filtering).
 - **Tauri/Mountain**:
   `Element/Mountain/Composition/Configuration/Source/Tauri.rs`
-  (`Materialize_Static_Application_At`) copies every non-`Static` [`Sky`][Sky] 🌌
-  output entry, including `RestBundle/`, into `Target/frontend`.
+  (`Materialize_Static_Application_At`) copies every non-`Static`
+  [`Sky`][Sky] 🌌 output entry, including `RestBundle/`, into `Target/frontend`.
 
 ---
 
@@ -602,10 +602,10 @@ CopyRestBundle(State, TargetDir) -> void
   tree at `/Static/Application/` and are not copied into the bundle. The
   explicit `nls`, `product` and `workerBase` URLs still name that tree; this
   split is intentional because those assets are not under `manifest.base`.
-- The [`Rest`][Rest] ⛱️ producer bundles only the entry's Rolldown graph. Runtime
-  assets (CSS, workers, wasm, NLS, product JSON, extensions) remain in the
-  compiled tree at `/Static/Application/` and are not copied into the bundle or
-  listed in the manifest.
+- The [`Rest`][Rest] ⛱️ producer bundles only the entry's Rolldown graph.
+  Runtime assets (CSS, workers, wasm, NLS, product JSON, extensions) remain in
+  the compiled tree at `/Static/Application/` and are not copied into the bundle
+  or listed in the manifest.
 - [`Maintain`][Maintain] 💪🏻 does not scan entry/chunk text for undeclared
   `/Static/Application/vs/**` imports; it checks the manifest's
   `runtime.vscodeFileRoot` and file hashes.

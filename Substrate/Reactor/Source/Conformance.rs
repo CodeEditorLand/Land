@@ -101,6 +101,7 @@ impl Check {
 	/// Wraps one conformance check row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> CheckContainer {
 		CheckContainer::From_Body(NoticeID.into(), self.clone())
@@ -120,6 +121,7 @@ impl Suite {
 	/// Wraps one conformance suite row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> SuiteContainer {
 		SuiteContainer::From_Body(NoticeID.into(), self.clone())
@@ -139,6 +141,7 @@ impl Report {
 	/// Wraps one conformance report row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> ReportContainer {
 		ReportContainer::From_Body(NoticeID.into(), self.clone())

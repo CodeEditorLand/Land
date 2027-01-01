@@ -16,6 +16,7 @@
 
 pub fn Fn(
 	Store: &Path,
+
 	Rows: &[Diagnostic::CheckDiagnostic],
 ) -> Result<usize, String> {
 	// Encode before the transaction opens, then replace through the shared

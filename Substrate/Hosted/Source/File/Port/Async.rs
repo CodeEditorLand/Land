@@ -265,6 +265,7 @@ pub trait PortAsync: Send + Sync {
 	) -> Box_Future<'a, Result<(), Error::PortErrorEnum>> {
 		let Operation = Request::PortRequestEnum::Delete {
 			Path: Path.to_path_buf(),
+
 			Recursive,
 		};
 
@@ -415,6 +416,7 @@ impl PortAsync for Remote {
 
 fn Unexpected(
 	Operation: Kind::PortKindEnum,
+
 	Expected: &'static str,
 ) -> Error::PortErrorEnum {
 	Error::PortErrorEnum::Unexpected_Response { Operation, Expected }

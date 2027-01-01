@@ -358,12 +358,14 @@ fn Emit_Held_Law_Rows_For_Ownership_Replace_And_Absence() {
 		2u32,
 		|Key, Value| {
 			let (Family, ID) = Key.split_once('/').expect("family/id");
+
 			Ledger
 				.Upsert(Family, ID, Owner_Of("extension:one"), Value)
 				.expect("upsert");
 		},
 		|Key| {
 			let (Family, ID) = Key.split_once('/').expect("family/id");
+
 			Ledger.Get(Family, ID).map(|Each| Each.Value)
 		},
 		|| Ledger.Len(),

@@ -40,6 +40,7 @@ pub fn Outcome_Digest(Stage: &str, Name: &str) -> String {
 pub fn Pass_Output(Stage: &str, Name: &str) -> super::Output {
 	super::Output {
 		At: Outcome_At(Stage, Name),
+
 		Digest: Outcome_Digest(Stage, Name),
 	}
 }

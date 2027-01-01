@@ -233,25 +233,25 @@ component-specific implementation details.
 
 - All 17 Elements have an `Architecture.md` on disk.
 
-| Element                   | Language   | Role                                        | Doc                                                                                                       |
-| ------------------------- | ---------- | ------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| [`Air`][Air] 🪁           | Rust       | Background daemon                           | [Architecture][ArchitectureAir]                                                                           |
-| [`Cache`][Cache] 📦       | Rust       | Process-wide mmap and canonical-path caches | [Architecture][ArchitectureCache]                                                                         |
-| [`Cocoon`][Cocoon] 🦋     | TypeScript | Node.js extension host                      | [Architecture][ArchitectureCocoon]                                                                        |
-| [`Common`][Common] 🧑🏻‍🏭     | Rust       | Abstract core library                       | [Architecture][ArchitectureCommon]                                                                        |
-| [`Echo`][Echo] 📣         | Rust       | Work-stealing scheduler                     | [Architecture][ArchitectureEcho]                                                                          |
-| [`Exchange`][Exchange] 🔁 | Rust       | Element-agnostic export plane               | [Architecture][ArchitectureExchange]                                                                      |
-| [`Grove`][Grove] 🌳       | Rust       | WASM extension host                         | [Architecture][ArchitectureGrove]                                                                         |
-| [`Maintain`][Maintain] 💪🏻 | Rust       | Build system and CI/CD toolkit              | [Architecture][ArchitectureMaintain]                                                                      |
-| [`Mist`][Mist] 🌫️         | Rust       | DNS isolation server                        | [Architecture][ArchitectureMist]                                                                          |
-| [`Mountain`][Mountain] ⛰️ | Rust       | Native backend (Tauri)                      | [Architecture][ArchitectureMountain]                                                                      |
-| [`Rest`][Rest] ⛱️         | Rust       | OXC TypeScript compiler                     | [Architecture][ArchitectureRest]                                                                          |
-| [`SideCar`][SideCar] 🚃   | Rust       | Vendored runtime manager                    | [Architecture][ArchitectureSideCar]                                                                       |
-| [`Sky`][Sky] 🌌           | TypeScript | UI component layer                          | [Architecture][ArchitectureSky]                                                                           |
-| [`Vine`][Vine] 🌿         | Protocol   | gRPC protocol definitions                   | [Architecture][ArchitectureVine]                                                                          |
-| [`Water`][Water] 💧       | Rust       | Retired VS Code parity research archive     | [Architecture][ArchitectureWater]                                                                         |
-| [`Wind`][Wind] 🍃         | TypeScript | Frontend service layer                      | [Architecture][ArchitectureWind]                                                                          |
-| [`Worker`][Worker] 🍩     | TypeScript | Service worker                              | [Architecture][ArchitectureWorker]                                                                        |
+| Element                   | Language   | Role                                        | Doc                                  |
+| ------------------------- | ---------- | ------------------------------------------- | ------------------------------------ |
+| [`Air`][Air] 🪁           | Rust       | Background daemon                           | [Architecture][ArchitectureAir]      |
+| [`Cache`][Cache] 📦       | Rust       | Process-wide mmap and canonical-path caches | [Architecture][ArchitectureCache]    |
+| [`Cocoon`][Cocoon] 🦋     | TypeScript | Node.js extension host                      | [Architecture][ArchitectureCocoon]   |
+| [`Common`][Common] 🧑🏻‍🏭     | Rust       | Abstract core library                       | [Architecture][ArchitectureCommon]   |
+| [`Echo`][Echo] 📣         | Rust       | Work-stealing scheduler                     | [Architecture][ArchitectureEcho]     |
+| [`Exchange`][Exchange] 🔁 | Rust       | Element-agnostic export plane               | [Architecture][ArchitectureExchange] |
+| [`Grove`][Grove] 🌳       | Rust       | WASM extension host                         | [Architecture][ArchitectureGrove]    |
+| [`Maintain`][Maintain] 💪🏻 | Rust       | Build system and CI/CD toolkit              | [Architecture][ArchitectureMaintain] |
+| [`Mist`][Mist] 🌫️         | Rust       | DNS isolation server                        | [Architecture][ArchitectureMist]     |
+| [`Mountain`][Mountain] ⛰️ | Rust       | Native backend (Tauri)                      | [Architecture][ArchitectureMountain] |
+| [`Rest`][Rest] ⛱️         | Rust       | OXC TypeScript compiler                     | [Architecture][ArchitectureRest]     |
+| [`SideCar`][SideCar] 🚃   | Rust       | Vendored runtime manager                    | [Architecture][ArchitectureSideCar]  |
+| [`Sky`][Sky] 🌌           | TypeScript | UI component layer                          | [Architecture][ArchitectureSky]      |
+| [`Vine`][Vine] 🌿         | Protocol   | gRPC protocol definitions                   | [Architecture][ArchitectureVine]     |
+| [`Water`][Water] 💧       | Rust       | Retired VS Code parity research archive     | [Architecture][ArchitectureWater]    |
+| [`Wind`][Wind] 🍃         | TypeScript | Frontend service layer                      | [Architecture][ArchitectureWind]     |
+| [`Worker`][Worker] 🍩     | TypeScript | Service worker                              | [Architecture][ArchitectureWorker]   |
 
 ---
 
@@ -269,9 +269,8 @@ component-specific implementation details.
 ---
 
 **Project Maintainers:** Source Open
-([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
-[GitHub Repository][Land] |
-[Report an Issue][LandIssues]
+([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) | [GitHub
+Repository][Land] | [Report an Issue][LandIssues]
 
 ---
 
@@ -378,7 +377,10 @@ component-specific implementation details.
 	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/Architecture.md
 [ArchitectureWorker]:
 	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/Architecture.md
-[ArchitectureWater]: https://github.com/CodeEditorLand/Water/blob/Current/Documentation/GitHub/Architecture.md
-[Derivation]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Derivation.md
-[SharedPrimitives]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Ownership/SharedPrimitives.md
+[ArchitectureWater]:
+	https://github.com/CodeEditorLand/Water/blob/Current/Documentation/GitHub/Architecture.md
+[Derivation]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Derivation.md
+[SharedPrimitives]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Ownership/SharedPrimitives.md
 [LandIssues]: https://github.com/CodeEditorLand/Land/issues

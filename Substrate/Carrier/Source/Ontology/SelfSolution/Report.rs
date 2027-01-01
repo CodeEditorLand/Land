@@ -124,6 +124,7 @@ impl ExactnessReport {
 /// report.
 pub fn Check_Exactness(
 	Register: &super::Register::SelfSolutionRegister,
+
 	ScopeID: &str,
 ) -> Result<ExactnessReport, String> {
 	let Scope = Register.Scope_Of(ScopeID).ok_or_else(|| {

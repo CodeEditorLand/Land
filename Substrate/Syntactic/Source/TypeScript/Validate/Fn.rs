@@ -8,7 +8,9 @@
 /// a directory without `tsconfig.json`.
 pub fn Fn(
 	Path: &Path,
+
 	Fast: bool,
+
 	SkipLibCheck: bool,
 ) -> Result<Report, String> {
 	Ok(Execute(Arguments(Path, Fast, SkipLibCheck)?, Current()?, {

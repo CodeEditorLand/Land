@@ -5,6 +5,7 @@ impl Qualification {
 	pub fn New(Operation: &str, Evidence: &str) -> Self {
 		Self {
 			Evidence: Evidence.to_string(),
+
 			Operation: Operation.to_string(),
 		}
 	}

@@ -630,6 +630,7 @@ impl Supervisor_State {
 
 		Restart_Decision::Restart_After {
 			Delay,
+
 			Attempt: self.Restart_Attempts,
 		}
 	}

@@ -46,6 +46,7 @@ impl DerivedViewType {
 	/// Every row of one kind, sorted by key.
 	pub fn Rows(
 		&self,
+
 		Kind: Kind::DerivedKindEnum,
 	) -> Vec<&Row::DerivedRowType> {
 		self.Rows
@@ -57,7 +58,9 @@ impl DerivedViewType {
 	/// One row by kind and key.
 	pub fn Get(
 		&self,
+
 		Kind: Kind::DerivedKindEnum,
+
 		Key: &str,
 	) -> Option<&Row::DerivedRowType> {
 		self.Rows.get(&Kind).and_then(|Each| Each.get(Key))

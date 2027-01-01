@@ -16,8 +16,8 @@ telemetry out. `.env.Land.Telemetry` exposes `Pipe` (default
 `http://127.0.0.1:4318`), `Emit`, `Capture`, `Trace` and `Record` (`0`); the
 tracked overlay sets `Emit=false`, `Capture=false` and an empty `Trace`.
 Provider and [`Cocoon`][Cocoon] 🦋 fallbacks are `Emit=true`, `Capture=true` and
-`Trace=all`; [`Common`][Common] 🧑🏻‍🏭's runtime loader falls back to `false`/`false`.
-`Record` gates [`Mountain`][Mountain] ⛰️'s dev-log file sink.
+`Trace=all`; [`Common`][Common] 🧑🏻‍🏭's runtime loader falls back to
+`false`/`false`. `Record` gates [`Mountain`][Mountain] ⛰️'s dev-log file sink.
 
 ---
 
@@ -40,11 +40,11 @@ Provider and [`Cocoon`][Cocoon] 🦋 fallbacks are `Emit=true`, `Capture=true`
 [**Land**][Land] 🏞️ uses three communication protocols operating at different
 abstraction levels:
 
-| Protocol                   | Transport            | Layer       | Components                                                                                      | Purpose                            |
-| -------------------------- | -------------------- | ----------- | ----------------------------------------------------------------------------------------------- | ---------------------------------- |
-| `Tauri` IPC                | In-process IPC       | Application | [`Wind`][Wind] 🍃/[`Sky`][Sky] 🌌 <-> [`Mountain`][Mountain] ⛰️                                 | UI-backend communication           |
-| `gRPC` ([`Vine`][Vine] 🌿) | TCP localhost        | Service     | [`Cocoon`][Cocoon] 🦋 <-> [`Mountain`][Mountain] ⛰️, [`Air`][Air] 🪁 <-> [`Mountain`][Mountain] | Inter-service RPC                  |
-| [`Grove`][Grove] 🌳 `Spine`  | JSON command channel | Extension   | [`Grove`][Grove] <-> [`Mountain`][Mountain] ⛰️                                                  | Service registration and heartbeat |
+| Protocol                    | Transport            | Layer       | Components                                                                                      | Purpose                            |
+| --------------------------- | -------------------- | ----------- | ----------------------------------------------------------------------------------------------- | ---------------------------------- |
+| `Tauri` IPC                 | In-process IPC       | Application | [`Wind`][Wind] 🍃/[`Sky`][Sky] 🌌 <-> [`Mountain`][Mountain] ⛰️                                 | UI-backend communication           |
+| `gRPC` ([`Vine`][Vine] 🌿)  | TCP localhost        | Service     | [`Cocoon`][Cocoon] 🦋 <-> [`Mountain`][Mountain] ⛰️, [`Air`][Air] 🪁 <-> [`Mountain`][Mountain] | Inter-service RPC                  |
+| [`Grove`][Grove] 🌳 `Spine` | JSON command channel | Extension   | [`Grove`][Grove] <-> [`Mountain`][Mountain] ⛰️                                                  | Service registration and heartbeat |
 
 ### Protocol Stack 🗺️
 
@@ -88,9 +88,9 @@ The `TierIPC` environment variable controls how [`Wind`][Wind] 🍃 (and
 [`Sky`][Sky] 🌌 through it) routes Tauri IPC calls at runtime. No rebuild is
 required to switch tiers.
 
-| Value                     | Behaviour                                                                                                                   |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| [`Mountain`][Mountain] ⛰️ | All calls route to [`Mountain`][Mountain] (default)                                                                           |
+| Value                     | Behaviour                                                                                                                       |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| [`Mountain`][Mountain] ⛰️ | All calls route to [`Mountain`][Mountain] (default)                                                                             |
 | `NodeDeferred`            | [`Mountain`][Mountain] ⛰️ first; on miss or `undefined` result, falls back to [`Cocoon`][Cocoon] 🦋 via `cocoon:request` bridge |
 | `Node`                    | All calls bypass [`Mountain`][Mountain] ⛰️ and route directly to [`Cocoon`][Cocoon] 🦋 via `cocoon:request`                     |
 
@@ -130,8 +130,8 @@ share/canonical-URI providers, webview `$onMissingCsp`, native window-handle
 changes, workspace folder locations and text-search results, and task
 `$resolveTask`/`$resolveVariables`/`$findExecutable`/`$jsonTasksSupported` plus
 problem-matcher start/end notifications, each with its
-`ExtHost*$*`/`ExtHostTaskService$*` alias. [`Mountain`][Mountain] ⛰️ senders exist
-for status-bar static entries (startup replay), output visibility
+`ExtHost*$*`/`ExtHostTaskService$*` alias. [`Mountain`][Mountain] ⛰️ senders
+exist for status-bar static entries (startup replay), output visibility
 (reveal/close/dispose report the remaining visible channel), webview
 `$onMissingCsp` (HTML scan), `$onDidChangeActiveNativeWindowHandle` (window
 focus events), `$acceptWorkspaceFolderLocations` (folder locations request and
@@ -174,11 +174,11 @@ descriptors map to `TabInputKind` by `EditorFlow`;
 `WorkspaceSymbolProviderRegistry` is exposed for quick open; comments snapshot
 replay works (`sky:comments:snapshot` -> `CommentsProvider::CommentsSnapshot`);
 notebook editor-properties/document change forwarding works; `{ light, dark }`
-tree icon preservation works (`iconDark`); and the [`Air`][Air] 🪁 Ed25519 update
-verifier fails closed. The reverse route tables hold 347 notifications, 341
-requests and 684 distinct keys. The committed Phase 1a derived parity manifest
-`Element/Cocoon/Source/Protocol/Generated/ReverseRoutes.ts` (688 rows, 684
-distinct keys) is rendered by `Maintain Codegen Reverse` from the policy's
+tree icon preservation works (`iconDark`); and the [`Air`][Air] 🪁 Ed25519
+update verifier fails closed. The reverse route tables hold 347 notifications,
+341 requests and 684 distinct keys. The committed Phase 1a derived parity
+manifest `Element/Cocoon/Source/Protocol/Generated/ReverseRoutes.ts` (688 rows,
+684 distinct keys) is rendered by `Maintain Codegen Reverse` from the policy's
 authored tables plus [`Rest`][Rest] ⛱️ proxies/schemas and a sender scan;
 `Element/Cocoon/Source/Protocol/Generated/ReversePolicy.ts` holds the generated
 `RouteFacts` output alongside `RouteKeyGroups` (407), `RouteBindings` (207) and
@@ -222,8 +222,8 @@ the pure `createSourceControl` decision tile;
 `SourceControlManagement::Provider` trait at
 `Element/Common/Configuration/Source/Services/Project/SourceControlManagement/Provider.rs`
 with no Mountain implementation); Linux `notify-send` runs for
-`nativeHost:showToast`; [`Maintain`][Maintain] 💪🏻 updater `.sig` minisign key ids,
-certificate-store thumbprints and API-key notarization are verified;
+`nativeHost:showToast`; [`Maintain`][Maintain] 💪🏻 updater `.sig` minisign key
+ids, certificate-store thumbprints and API-key notarization are verified;
 [`Cocoon`][Cocoon] 🦋 Relay state is reset on port close; and the stub `vsda` is
 omitted from the [`Rest`][Rest] ⛱️ runtime. Unmapped methods answer explicit
 `Cocoon:Reverse:UnmappedRequest/Notification:<method>` errors.
@@ -249,19 +249,20 @@ multiplexer provides transport-level streaming and `Vine::Server` handles
 sidecar-to-main requests; provider-level streaming needs a proto/trait
 extension). Webview custom protocols are navigation-policy state, Tauri 2.13
 exposes no screenshot/thumbnail API, and offline mode is provider state plus a
-content-script event. [`Air`][Air] 🪁 runs native-executable plugin entries only;
-JavaScript/TypeScript/WASM and other non-executable entries are manifest-only
-and their lifecycle hooks refuse explicitly. [`Cocoon`][Cocoon] 🦋's reverse
-limits: `test.startContinuousRun` is capped by the 30 s `cocoon:request` timeout
-(the per-request token cancels the ext-host run), a token in a non-final
-argument position (e.g. `tree.handleDrop`) serializes as a plain cancellation
-object, a keys-only `configuration.change` is acknowledged without firing
-`onDidChangeConfiguration`, and `$deltaWorkSpaceFolders` without a `workspace`
-field needs a workspace seeded from `LAND_INIT_DATA_FILE`. Chat and
-language-model state is intentionally not forwarded to [`Sky`][Sky] 🌌: no
-`sky://chat/*` or `sky://languageModel/*` channel exists because [`Sky`][Sky] 🌌
-has no chat/LM UI bridge; the workbench reads its own services and the ext-host
-callbacks travel through [`Cocoon`][Cocoon] 🦋 reverse routes.
+content-script event. [`Air`][Air] 🪁 runs native-executable plugin entries
+only; JavaScript/TypeScript/WASM and other non-executable entries are
+manifest-only and their lifecycle hooks refuse explicitly.
+[`Cocoon`][Cocoon] 🦋's reverse limits: `test.startContinuousRun` is capped by
+the 30 s `cocoon:request` timeout (the per-request token cancels the ext-host
+run), a token in a non-final argument position (e.g. `tree.handleDrop`)
+serializes as a plain cancellation object, a keys-only `configuration.change` is
+acknowledged without firing `onDidChangeConfiguration`, and
+`$deltaWorkSpaceFolders` without a `workspace` field needs a workspace seeded
+from `LAND_INIT_DATA_FILE`. Chat and language-model state is intentionally not
+forwarded to [`Sky`][Sky] 🌌: no `sky://chat/*` or `sky://languageModel/*`
+channel exists because [`Sky`][Sky] 🌌 has no chat/LM UI bridge; the workbench
+reads its own services and the ext-host callbacks travel through
+[`Cocoon`][Cocoon] 🦋 reverse routes.
 
 Individual subsystems have their own tier constants (e.g. `TierTerminal`,
 `TierStorage`, `TierSearch`) baked at compile time from `.env.Land`. A runtime
@@ -338,47 +339,47 @@ secret".
 
 #### File System
 
-| Command          | Parameters                            | Returns      | Purpose                                                                     |
-| ---------------- | ------------------------------------- | ------------ | --------------------------------------------------------------------------- |
-| `file:watch`     | `[path: string, options?]`            | `void`       | Register a file watcher via `FileWatcherProvider`                           |
-| `file:unwatch`   | `[path: string]`                      | `void`       | Deregister a file watcher                                                   |
+| Command          | Parameters                            | Returns      | Purpose                                                                       |
+| ---------------- | ------------------------------------- | ------------ | ----------------------------------------------------------------------------- |
+| `file:watch`     | `[path: string, options?]`            | `void`       | Register a file watcher via `FileWatcherProvider`                             |
+| `file:unwatch`   | `[path: string]`                      | `void`       | Deregister a file watcher                                                     |
 | `file:open`      | `[path: string, opts?]`               | `number`     | Open a file descriptor; fd is tracked in [`Mountain`][Mountain] ⛰️'s fd table |
-| `file:close`     | `[fd: number]`                        | `void`       | Close a tracked file descriptor                                             |
-| `file:stat`      | `[path: string]`                      | `FileStat`   | Stat a path                                                                 |
-| `file:readFile`  | `[path: string]`                      | `Uint8Array` | Read file (VS Code native path)                                             |
-| `file:readdir`   | `[path: string]`                      | `DirEntry[]` | List directory entries                                                      |
-| `file:writeFile` | `[path: string, content: Uint8Array]` | `void`       | Write file                                                                  |
-| `file:delete`    | `[path: string, opts?]`               | `void`       | Delete file or directory; fires `$acceptDidDeleteFiles`                     |
-| `file:rename`    | `[from: string, to: string]`          | `void`       | Rename/move file; fires `$acceptDidRenameFiles`                             |
-| `file:mkdir`     | `[path: string]`                      | `void`       | Create directory; fires `$acceptDidCreateFiles`                             |
-| `file:copy`      | `[from: string, to: string]`          | `void`       | Copy file                                                                   |
-| `file:cloneFile` | `[from: string, to: string]`          | `void`       | Clone file (reflink where supported); fires `$acceptDidCreateFiles`         |
-| `file:realpath`  | `[path: string]`                      | `string`     | Resolve symlinks                                                            |
-| `file:exists`    | `[path: string]`                      | `boolean`    | Check existence                                                             |
+| `file:close`     | `[fd: number]`                        | `void`       | Close a tracked file descriptor                                               |
+| `file:stat`      | `[path: string]`                      | `FileStat`   | Stat a path                                                                   |
+| `file:readFile`  | `[path: string]`                      | `Uint8Array` | Read file (VS Code native path)                                               |
+| `file:readdir`   | `[path: string]`                      | `DirEntry[]` | List directory entries                                                        |
+| `file:writeFile` | `[path: string, content: Uint8Array]` | `void`       | Write file                                                                    |
+| `file:delete`    | `[path: string, opts?]`               | `void`       | Delete file or directory; fires `$acceptDidDeleteFiles`                       |
+| `file:rename`    | `[from: string, to: string]`          | `void`       | Rename/move file; fires `$acceptDidRenameFiles`                               |
+| `file:mkdir`     | `[path: string]`                      | `void`       | Create directory; fires `$acceptDidCreateFiles`                               |
+| `file:copy`      | `[from: string, to: string]`          | `void`       | Copy file                                                                     |
+| `file:cloneFile` | `[from: string, to: string]`          | `void`       | Clone file (reflink where supported); fires `$acceptDidCreateFiles`           |
+| `file:realpath`  | `[path: string]`                      | `string`     | Resolve symlinks                                                              |
+| `file:exists`    | `[path: string]`                      | `boolean`    | Check existence                                                               |
 
 `file:open` / `file:close` are classified as high-frequency and short-circuit
 the [`Echo`][Echo] 📣 scheduler.
 
 #### Terminal
 
-| Command                            | Parameters                             | Returns       | Purpose                                                                                                                                                          |
-| ---------------------------------- | -------------------------------------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `localPty:createProcess`           | `[shellLaunchConfig, cols, rows, ...]` | `{ id, pid }` | Spawn a PTY process; returns its internal id and OS PID                                                                                                          |
-| `localPty:resize`                  | `[id, cols, rows]`                     | `void`        | Resize PTY via SIGWINCH                                                                                                                                          |
-| `localPty:attachToProcess`         | `[id: number]`                         | `{ id, pid }` | Reconnect workbench to an existing live PTY after window reload                                                                                                  |
-| `localPty:detachFromProcess`       | `[id: number]`                         | `void`        | Detach the workbench from a PTY without killing the process                                                                                                      |
-| `localPty:reviveTerminalProcesses` | `[states: TerminalState[]]`            | `void`        | Re-spawn terminals from serialised state after reload; populates id-remap table                                                                                  |
+| Command                            | Parameters                             | Returns       | Purpose                                                                                                                                                              |
+| ---------------------------------- | -------------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `localPty:createProcess`           | `[shellLaunchConfig, cols, rows, ...]` | `{ id, pid }` | Spawn a PTY process; returns its internal id and OS PID                                                                                                              |
+| `localPty:resize`                  | `[id, cols, rows]`                     | `void`        | Resize PTY via SIGWINCH                                                                                                                                              |
+| `localPty:attachToProcess`         | `[id: number]`                         | `{ id, pid }` | Reconnect workbench to an existing live PTY after window reload                                                                                                      |
+| `localPty:detachFromProcess`       | `[id: number]`                         | `void`        | Detach the workbench from a PTY without killing the process                                                                                                          |
+| `localPty:reviveTerminalProcesses` | `[states: TerminalState[]]`            | `void`        | Re-spawn terminals from serialised state after reload; populates id-remap table                                                                                      |
 | `localPty:shellExecutionStart`     | `[{ id, commandLine, cwd }]`           | `void`        | Fired by [`Sky`][Sky] 🌌 on OSC 633 ;C (command output begins); forwards `$acceptTerminalShellExecutionStart` to [`Cocoon`][Cocoon] 🦋                               |
 | `localPty:shellExecutionEnd`       | `[{ id, commandLine, cwd, exitCode }]` | `void`        | Fired by [`Sky`][Sky] 🌌 on OSC 633 ;D (command finished); fans out `$acceptTerminalShellExecutionEnd` and `$acceptExecutedTerminalCommand` to [`Cocoon`][Cocoon] 🦋 |
-| `localPty:freePortKillProcess`     | `[port: number]`                       | `void`        | Find process owning a port (lsof) and SIGKILL it                                                                                                                 |
-| `localPty:getDefaultShell`         | `[]`                                   | `string`      | Return the user's default login shell path                                                                                                                       |
-| `localPty:getEnvironment`          | `[]`                                   | `object`      | Return the login-shell environment variables                                                                                                                     |
-| `localPty:getProfiles`             | `[includeDetected?]`                   | `Profile[]`   | List available shell profiles                                                                                                                                    |
-| `terminal:create`                  | `[options]`                            | `{ id }`      | Create a terminal tab (calls `TerminalProvider`)                                                                                                                 |
-| `terminal:sendText`                | `[id, text]`                           | `void`        | Write text to terminal PTY                                                                                                                                       |
-| `terminal:show`                    | `[id]`                                 | `void`        | Reveal terminal tab in UI                                                                                                                                        |
-| `terminal:hide`                    | `[id]`                                 | `void`        | Hide terminal tab                                                                                                                                                |
-| `terminal:dispose`                 | `[id]`                                 | `void`        | Destroy terminal and PTY                                                                                                                                         |
+| `localPty:freePortKillProcess`     | `[port: number]`                       | `void`        | Find process owning a port (lsof) and SIGKILL it                                                                                                                     |
+| `localPty:getDefaultShell`         | `[]`                                   | `string`      | Return the user's default login shell path                                                                                                                           |
+| `localPty:getEnvironment`          | `[]`                                   | `object`      | Return the login-shell environment variables                                                                                                                         |
+| `localPty:getProfiles`             | `[includeDetected?]`                   | `Profile[]`   | List available shell profiles                                                                                                                                        |
+| `terminal:create`                  | `[options]`                            | `{ id }`      | Create a terminal tab (calls `TerminalProvider`)                                                                                                                     |
+| `terminal:sendText`                | `[id, text]`                           | `void`        | Write text to terminal PTY                                                                                                                                           |
+| `terminal:show`                    | `[id]`                                 | `void`        | Reveal terminal tab in UI                                                                                                                                            |
+| `terminal:hide`                    | `[id]`                                 | `void`        | Hide terminal tab                                                                                                                                                    |
+| `terminal:dispose`                 | `[id]`                                 | `void`        | Destroy terminal and PTY                                                                                                                                             |
 
 #### NativeHost
 
@@ -437,10 +438,10 @@ the [`Echo`][Echo] 📣 scheduler.
 
 #### Language
 
-| Command                             | Parameters                 | Returns              | Purpose                                                                                                                           |
-| ----------------------------------- | -------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Command                             | Parameters                 | Returns              | Purpose                                                                                                                             |
+| ----------------------------------- | -------------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | `language:provideInlineCompletions` | `[uri, position, context]` | `InlineCompletion[]` | Request inline completion items via `LanguageFeatureProviderRegistry`; used by [`Sky`][Sky] 🌌's Monaco `InlineCompletionsProvider` |
-| `language:getLanguages`             | `[]`                       | `string[]`           | Return all registered Monaco language IDs                                                                                         |
+| `language:getLanguages`             | `[]`                       | `string[]`           | Return all registered Monaco language IDs                                                                                           |
 
 #### Other Core Commands
 
@@ -449,7 +450,7 @@ the [`Echo`][Echo] 📣 scheduler.
 | `commands:execute`                                                                                                                                                                         | Execute a registered VS Code command by ID                                                                                                                                                                                                                                                                                         |
 | `configuration:get`                                                                                                                                                                        | Read a configuration value                                                                                                                                                                                                                                                                                                         |
 | `configuration:update`                                                                                                                                                                     | Write a configuration value                                                                                                                                                                                                                                                                                                        |
-| `storage:get` / `storage:set` / `storage:delete`                                                                                                                                           | Key-value storage backed by [`Mountain`][Mountain] ⛰️'s `StorageProvider`                                                                                                                                                                                                                                                            |
+| `storage:get` / `storage:set` / `storage:delete`                                                                                                                                           | Key-value storage backed by [`Mountain`][Mountain] ⛰️'s `StorageProvider`                                                                                                                                                                                                                                                          |
 | `textFile:read` / `textFile:write` / `textFile:save`                                                                                                                                       | Editor working-copy surface                                                                                                                                                                                                                                                                                                        |
 | `output:create` / `output:append` / `output:appendLine`                                                                                                                                    | Output channel management                                                                                                                                                                                                                                                                                                          |
 | `notification:show` / `notification:showProgress`                                                                                                                                          | User-facing notifications                                                                                                                                                                                                                                                                                                          |
@@ -460,10 +461,10 @@ the [`Echo`][Echo] 📣 scheduler.
 | `keybinding:add` / `keybinding:remove` / `keybinding:lookup`                                                                                                                               | Keybinding registry                                                                                                                                                                                                                                                                                                                |
 | `lifecycle:getPhase` / `lifecycle:whenPhase`                                                                                                                                               | Workbench lifecycle phase queries                                                                                                                                                                                                                                                                                                  |
 | `model:open` / `model:get` / `model:updateContent` / `model:close` / `model:revert` / `model:setEncoding` / `model:setReadonly`                                                            | Text model management (revert, encoding and readonly routes)                                                                                                                                                                                                                                                                       |
-| `search:findFiles` / `search:findInFiles`                                                                                                                                                  | File search (routes to [`Cocoon`][Cocoon] 🦋 when `TierSearch=Node`)                                                                                                                                                                                                                                                                 |
+| `search:findFiles` / `search:findInFiles`                                                                                                                                                  | File search (routes to [`Cocoon`][Cocoon] 🦋 when `TierSearch=Node`)                                                                                                                                                                                                                                                               |
 | `update:checkForUpdates` / `update:downloadUpdate` / `update:applyUpdate` / `update:quitAndInstall` / `update:_applySpecificUpdate` / `update:_getInitialState` / `update:isLatestVersion` | Update service backed by the GitHub release feed; apply/quit select the highest-version cached installer (refusing one not newer than the running build), `_applySpecificUpdate` stages and opens the chosen package, all three verify cache containment and an optional `.sha256` sidecar, and `quitAndInstall` requests app exit |
-| `auth:getSessions` / `auth:createSession` / `auth:removeSession`                                                                                                                           | Authentication (routes to [`Cocoon`][Cocoon] 🦋)                                                                                                                                                                                                                                                                                     |
-| `tasks:executeTask` / `tasks:getTasks`                                                                                                                                                     | Task execution (routes to [`Cocoon`][Cocoon] 🦋)                                                                                                                                                                                                                                                                                     |
+| `auth:getSessions` / `auth:createSession` / `auth:removeSession`                                                                                                                           | Authentication (routes to [`Cocoon`][Cocoon] 🦋)                                                                                                                                                                                                                                                                                   |
+| `tasks:executeTask` / `tasks:getTasks`                                                                                                                                                     | Task execution (routes to [`Cocoon`][Cocoon] 🦋)                                                                                                                                                                                                                                                                                   |
 | `scm:createSourceControl` / `scm:getSourceControls`                                                                                                                                        | Source control management                                                                                                                                                                                                                                                                                                          |
 | `debug:startDebugging` / `debug:getSessions` / `debug:addBreakpoints`                                                                                                                      | Debug session management                                                                                                                                                                                                                                                                                                           |
 
@@ -703,23 +704,23 @@ message Location { /* ... */ }
 
 ### Port Allocation 🔌
 
-| Service                                 | Element                | Port    | Transport |
-| --------------------------------------- | ---------------------- | ------- | --------- |
+| Service                                     | Element                | Port    | Transport |
+| ------------------------------------------- | ---------------------- | ------- | --------- |
 | [`Mountain`][Mountain] ⛰️ [`Vine`][Vine] 🌿 | [`Mountain`][Mountain] | `50051` | TCP       |
 | [`Cocoon`][Cocoon] 🦋 [`Vine`][Vine] 🌿     | [`Cocoon`][Cocoon]     | `50052` | TCP       |
 | [`Air`][Air] 🪁 [`Vine`][Vine] 🌿           | [`Air`][Air]           | `50053` | TCP       |
 
-[`Vine`][Vine] 🌿's default addresses are loopback (`[::1]:50051`, `[::1]:50052`,
-`[::1]:50053`). Runtime overrides are described in
+[`Vine`][Vine] 🌿's default addresses are loopback (`[::1]:50051`,
+`[::1]:50052`, `[::1]:50053`). Runtime overrides are described in
 [`Element/Vine/Configuration/Source/Library.rs`][VineLibrarySource].
 
 ---
 
 ## [`Grove`][Grove] 🌳 Extension Protocol (Spine) 🔄
 
-[`Grove`][Grove] 🌳 registers itself with [`Mountain`][Mountain] ⛰️ over the Spine
-JSON command channel. [`Mountain`][Mountain] ⛰️ dispatches the `grove:*` family
-in
+[`Grove`][Grove] 🌳 registers itself with [`Mountain`][Mountain] ⛰️ over the
+Spine JSON command channel. [`Mountain`][Mountain] ⛰️ dispatches the `grove:*`
+family in
 `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/Grove.rs`;
 the registry is in-memory for the process lifetime, with a TTL sweep on the next
 registry command.
@@ -775,11 +776,11 @@ dispatcher.
 ### Mountain-Cocoon Connection 🔌
 
 **Bootstrap order (critical):** [`Cocoon`][Cocoon] 🦋's gRPC server (port 50052)
-binds beside the ext-host socket listener before [`Cocoon`][Cocoon] 🦋 attempts to
-connect to [`Mountain`][Mountain] ⛰️'s gRPC server (port 50051).
+binds beside the ext-host socket listener before [`Cocoon`][Cocoon] 🦋 attempts
+to connect to [`Mountain`][Mountain] ⛰️'s gRPC server (port 50051).
 [`Mountain`][Mountain] ⛰️ allows a 30-second connection budget; reversing this
-order causes [`Mountain`][Mountain] ⛰️ to time out before [`Cocoon`][Cocoon] 🦋 is
-ready to accept the handshake. [`Mountain`][Mountain] ⛰️ writes the workspace
+order causes [`Mountain`][Mountain] ⛰️ to time out before [`Cocoon`][Cocoon] 🦋
+is ready to accept the handshake. [`Mountain`][Mountain] ⛰️ writes the workspace
 folders, extensions and configuration it already knows to `CocoonInitData.json`
 in its app-data directory and passes the path as `LAND_INIT_DATA_FILE`;
 [`Cocoon`][Cocoon] 🦋's `BuildInitData` uses that file instead of synthesizing
@@ -893,13 +894,13 @@ All connection state changes are logged via the `dev_log!` system at
 
 Protocol definitions live in these locations:
 
-| File          | Location                                                                                                                                                                                                                                                        | Purpose                                                                                                                                                      |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `Vine.proto`  | `Element/Vine/Proto/Vine.proto`                                                                                                                                                                                                                                 | Core [`Mountain`][Mountain] ⛰️<->[`Cocoon`][Cocoon] 🦋 and renderer `gRPC` services                                                                          |
-| `Grove.proto` | `Element/Grove/Proto/Grove.proto`                                                                                                                                                                                                                               | Grove-specific WASM hosting extensions                                                                                                                       |
+| File          | Location                                                                                                                                                                                                                                                        | Purpose                                                                                                                                                        |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Vine.proto`  | `Element/Vine/Proto/Vine.proto`                                                                                                                                                                                                                                 | Core [`Mountain`][Mountain] ⛰️<->[`Cocoon`][Cocoon] 🦋 and renderer `gRPC` services                                                                            |
+| `Grove.proto` | `Element/Grove/Proto/Grove.proto`                                                                                                                                                                                                                               | Grove-specific WASM hosting extensions                                                                                                                         |
 | Server impl   | `Element/Mountain/Configuration/Source/Vine/`                                                                                                                                                                                                                   | Rust `gRPC` server (`tonic`, consumes [`Vine`][Vine] 🌿 stubs; `RendererService` mounted in `Element/Mountain/Configuration/Source/Vine/Server/Initialize.rs`) |
-| Client impl   | `Element/Cocoon/Source/Protocol/Relay.ts`, `Element/Cocoon/Source/Protocol/Server.ts`, `Element/Wind/Source/Service/gRPCChannelClient.ts`                                                                                                                       | TypeScript `gRPC` clients ([`Cocoon`][Cocoon] 🦋<->[`Mountain`][Mountain] ⛰️ and renderer->[`Mountain`][Mountain])                                                 |
-| Route record  | `Element/Mountain/Configuration/Source/Route.rs` (mirrored by `Element/Vine/Configuration/Source/Route.rs`, `Element/Wind/Source/Configuration/Route.ts` + `Element/Wind/Source/Configuration/RouteCatalog.ts`, `Element/Cocoon/Source/Configuration/Route.ts`) | Single Route/Variant record and R1-R43 catalog; presets, profiles and overlays preserved                                                                     |
+| Client impl   | `Element/Cocoon/Source/Protocol/Relay.ts`, `Element/Cocoon/Source/Protocol/Server.ts`, `Element/Wind/Source/Service/gRPCChannelClient.ts`                                                                                                                       | TypeScript `gRPC` clients ([`Cocoon`][Cocoon] 🦋<->[`Mountain`][Mountain] ⛰️ and renderer->[`Mountain`][Mountain])                                             |
+| Route record  | `Element/Mountain/Configuration/Source/Route.rs` (mirrored by `Element/Vine/Configuration/Source/Route.rs`, `Element/Wind/Source/Configuration/Route.ts` + `Element/Wind/Source/Configuration/RouteCatalog.ts`, `Element/Cocoon/Source/Configuration/Route.ts`) | Single Route/Variant record and R1-R43 catalog; presets, profiles and overlays preserved                                                                       |
 
 ### Code Generation ⚙️
 

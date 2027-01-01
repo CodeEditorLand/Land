@@ -12,6 +12,7 @@
 /// Build a cue row for one machine.
 pub fn Fn(
 	Name: &str,
+
 	Machine: super::super::Machine::ActivationMachine,
 ) -> super::Struct {
 	let Body = super::Body { Machine, Name: Name.to_string() };

@@ -21,21 +21,32 @@
 /// Builds one canonical idempotent projection descriptor.
 pub fn New_Projection(
 	Kind: crate::ProjectionKind::Enum,
+
 	Source: &str,
+
 	Target: &str,
+
 	Generator: &str,
+
 	Realization: &str,
+
 	Digest: &str,
 ) -> crate::Projection {
 	let ID = format!("Projection:{Target}");
 
 	let Body = crate::ProjectionFields::Struct {
 		Kind,
+
 		Source: Source.to_string(),
+
 		Target: Target.to_string(),
+
 		Generator: Generator.to_string(),
+
 		Realization: Realization.to_string(),
+
 		Idempotent: true,
+
 		Digest: Digest.to_string(),
 	};
 
@@ -45,9 +56,13 @@ pub fn New_Projection(
 /// Computes the canonical structural digest of one projection target tuple.
 pub fn Digest_Of_Projection(
 	Kind: crate::ProjectionKind::Enum,
+
 	Source: &str,
+
 	Target: &str,
+
 	Generator: &str,
+
 	Realization: &str,
 ) -> String {
 	super::Digest::Digest_Text(&format!(

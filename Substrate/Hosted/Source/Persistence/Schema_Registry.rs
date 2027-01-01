@@ -78,7 +78,9 @@ pub const All: &[Schema] = &[
 		Fields: &[
 			Field {
 				Name: "workspaces",
+
 				Kind: Field_Kind::Array,
+
 				Required: false,
 			},
 			Field { Name: "files", Kind: Field_Kind::Array, Required: false },
@@ -99,7 +101,9 @@ pub const All: &[Schema] = &[
 			Field { Name: "data", Kind: Field_Kind::Object, Required: true },
 			Field {
 				Name: "updatedAt",
+
 				Kind: Field_Kind::Number,
+
 				Required: true,
 			},
 		],

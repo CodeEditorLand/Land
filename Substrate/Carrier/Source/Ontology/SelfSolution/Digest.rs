@@ -259,16 +259,19 @@ pub fn Digest_Register(
 
 	for Row in Register.Body.FixedPoints.values() {
 		Digest_Part(&mut Text, "FixedPoint", Row.Id());
+
 		Digest_Part(
 			&mut Text,
 			"FixedPointDescriptor",
 			&Row.Body.DescriptorDigest,
 		);
+
 		Digest_Part(&mut Text, "FixedPointRealized", &Row.Body.RealizedDigest);
 	}
 
 	for Row in Register.Body.VerifyFixedPoints.values() {
 		Digest_Part(&mut Text, "VerifyFixedPoint", &Row.Body.DescriptorDigest);
+
 		Digest_Part(
 			&mut Text,
 			"VerifyFixedPointRealized",

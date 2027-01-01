@@ -237,8 +237,11 @@ fn NegativeControlRejectsUnstableFixedPointAndUnprovenParity() {
 			"Scope:Land",
 			Descriptor.Body.Registry.clone(),
 		);
+
 		Row.Body.MetaLevel = 2;
+
 		Row.Refresh_Digest();
+
 		Row
 	};
 

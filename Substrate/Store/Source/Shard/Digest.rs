@@ -19,6 +19,7 @@
 /// The canonical content digest of one shard.
 pub fn Fn(
 	Store: &Path,
+
 	Shard: super::Enum::StoreShardEnum,
 ) -> Result<String, String> {
 	let Pairs = Members(Store, Shard)?;

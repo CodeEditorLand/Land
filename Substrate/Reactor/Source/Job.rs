@@ -213,6 +213,7 @@ impl<K: Clone + 'static, E: Clone + 'static> Record<K, E> {
 	/// Wraps one job outcome-ledger record row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> JobRecordContainer<K, E> {
 		JobRecordContainer::From_Body(NoticeID.into(), self.clone())
@@ -276,6 +277,7 @@ impl<K: Clone + 'static, E: Clone + 'static> Snapshot<K, E> {
 	/// Wraps one job broker snapshot row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> JobSnapshotContainer<K, E> {
 		JobSnapshotContainer::From_Body(NoticeID.into(), self.clone())
@@ -338,6 +340,7 @@ impl<K: Clone + 'static, E: Clone + 'static> Event<K, E> {
 	/// Wraps one job transition event row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> JobEventContainer<K, E> {
 		JobEventContainer::From_Body(NoticeID.into(), self.clone())

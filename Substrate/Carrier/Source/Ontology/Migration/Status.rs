@@ -29,10 +29,15 @@ impl MigrationStatus::Enum {
 	pub const fn Rank(self) -> usize {
 		match self {
 			Self::Unclassified => 0,
+
 			Self::Reviewed => 1,
+
 			Self::Mapped => 2,
+
 			Self::Migrated => 3,
+
 			Self::Deprecated => 4,
+
 			Self::Removed => 5,
 		}
 	}
@@ -41,10 +46,15 @@ impl MigrationStatus::Enum {
 	pub const fn Score(self) -> u8 {
 		match self {
 			Self::Unclassified => 0,
+
 			Self::Reviewed => 20,
+
 			Self::Mapped => 45,
+
 			Self::Migrated => 100,
+
 			Self::Deprecated => 70,
+
 			Self::Removed => 0,
 		}
 	}

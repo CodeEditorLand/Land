@@ -12,6 +12,7 @@
 /// Write one value, in canonical order, into the output.
 pub(super) fn Fn(
 	Out: &mut String,
+
 	Value: &Value,
 ) -> Error::Result::ErrorResultType<()> {
 	match Value {

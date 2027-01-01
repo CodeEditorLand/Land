@@ -3,6 +3,7 @@
 /// Inline a private top-level `const` used once in the file, or report none.
 pub(super) fn Fn(
 	AST: &mut syn::File,
+
 	Options: &Options::ContractOptionsRow,
 ) -> bool {
 	for Index in 0..AST.items.len() {

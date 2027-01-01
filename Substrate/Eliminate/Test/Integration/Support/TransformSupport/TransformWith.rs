@@ -4,6 +4,7 @@
 
 pub fn Fn(
 	Source: &str,
+
 	ResolvedOptions: Options::ContractOptionsRow,
 ) -> String {
 	let Text = match Transform::Apply::Preserve::Fn(Source, &ResolvedOptions)

@@ -176,22 +176,27 @@ fn Fn() {
 		Values: vec![
 			Column::DerivedColumn {
 				Name: String::from("Status"),
+
 				Value: Value::DerivedValueEnum::Text(String::from("Verified")),
 			},
 			Column::DerivedColumn {
 				Name: String::from("Total"),
+
 				Value: Value::DerivedValueEnum::Unsigned(4),
 			},
 			Column::DerivedColumn {
 				Name: String::from("Weight"),
+
 				Value: Value::DerivedValueEnum::Unsigned(2),
 			},
 			Column::DerivedColumn {
 				Name: String::from("SupportScore"),
+
 				Value: Value::DerivedValueEnum::Text(String::from("50")),
 			},
 			Column::DerivedColumn {
 				Name: String::from("Reason"),
+
 				Value: Value::DerivedValueEnum::Text(String::from("route")),
 			},
 		],

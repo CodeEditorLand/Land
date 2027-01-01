@@ -62,52 +62,72 @@ pub mod ShardRow {
 pub static SHARDS: &[ShardRow::Struct] = &[
 	ShardRow::Struct {
 		ID: "CommonCore",
+
 		Owner: "Element/Common (core Notice/Surface/Ontology + TS Container/Ontology projections)",
+
 		Entries: CommonCore::ENTRIES,
 	},
 	ShardRow::Struct {
 		ID: "Common",
+
 		Owner: "Element/Common (domain contracts and DTOs)",
+
 		Entries: Common::ENTRIES,
 	},
 	ShardRow::Struct {
 		ID: "CarrierCore",
+
 		Owner: "Substrate/Carrier (Container/Carrier/Ontology core)",
+
 		Entries: CarrierCore::ENTRIES,
 	},
 	ShardRow::Struct {
 		ID: "Substrate",
+
 		Owner: "Substrate (Hosted/Reactor/Store/Tabular/Fact and other Substrates)",
+
 		Entries: Substrate::ENTRIES,
 	},
 	ShardRow::Struct {
 		ID: "Maintain",
+
 		Owner: "Element/Maintain",
+
 		Entries: Maintain::ENTRIES,
 	},
 	ShardRow::Struct {
 		ID: "Rest",
+
 		Owner: "Element/Rest",
+
 		Entries: Rest::ENTRIES,
 	},
 	ShardRow::Struct {
 		ID: "Mountain",
+
 		Owner: "Element/Mountain",
+
 		Entries: Mountain::ENTRIES,
 	},
 	ShardRow::Struct {
 		ID: "Elements",
+
 		Owner: "Elements (Air/Cocoon/Grove/Sky/Vine/Water/Wind/Worker/Cache/Echo/Exchange/Mist/SideCar) + TelemetryStack/ConsoleViewer",
+
 		Entries: Elements::ENTRIES,
 	},
 	ShardRow::Struct {
 		ID: "TypeScript",
+
 		Owner: "TypeScript/JavaScript declarations outside the core projections",
+
 		Entries: TypeScript::ENTRIES,
 	},
 	ShardRow::Struct {
 		ID: "Generated",
+
 		Owner: "Generated Rust projections (Maintain Codegen / build-generated)",
+
 		Entries: Generated::ENTRIES,
 	},
 ];

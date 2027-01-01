@@ -23,6 +23,7 @@ impl<SourceKey, DestinationKey, V> Grouped<SourceKey, DestinationKey, V> {
 	/// Builds one group.
 	pub fn New(
 		Destination: DestinationKey,
+
 		Items: Vec<(SourceKey, V)>,
 	) -> Self {
 		Self { Destination, Items }

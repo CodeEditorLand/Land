@@ -14,6 +14,7 @@
 /// Apply a validated step chain to one row.
 pub fn Fn(
 	Row: &mut Row::DerivedRowType,
+
 	Steps: &[Step::MigrationStepType],
 ) -> Result<(), String> {
 	for Step in Steps {

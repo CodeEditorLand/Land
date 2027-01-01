@@ -29,10 +29,15 @@ impl CompatibilityRequirement::Enum {
 	pub const fn Rank(self) -> usize {
 		match self {
 			Self::Unchanged => 0,
+
 			Self::CanonicalAlias => 1,
+
 			Self::RenamePropagate => 2,
+
 			Self::RegenerateProjection => 3,
+
 			Self::DeleteSuperseded => 4,
+
 			Self::PreserveExternal => 5,
 		}
 	}

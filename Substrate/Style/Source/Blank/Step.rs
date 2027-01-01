@@ -18,6 +18,7 @@
 /// relative depth of a `{` opened by the same line zero.
 pub fn Fn(
 	State: &mut super::State::BlankStateRow,
+
 	Scan: &super::Scan::BlankScan,
 ) {
 	let Close = max(0, -Scan.Paren);

@@ -26,10 +26,15 @@ use Carrier::{
 
 fn Descriptor(
 	TypeID: &str,
+
 	Family: TypeFamily::Enum,
+
 	Category: TypeCategory::Enum,
+
 	MetaType_Value: MetaType::Enum,
+
 	Role: TypeRole::Enum,
+
 	Capability_Value: Capability::Enum,
 ) -> TypeDescriptor {
 	TypeDescriptor::New(

@@ -86,7 +86,9 @@ pub fn Tree_Path(Root: &Path, Digest: &str) -> Option<PathBuf> {
 /// non-canonical digest.
 pub fn Path_In(
 	Root: &Path,
+
 	Directory_Name: &str,
+
 	Digest: &str,
 ) -> Option<PathBuf> {
 	crate::Digest::Is_Canonical::Fn(Digest)
@@ -107,8 +109,11 @@ pub fn Store_Tree(Root: &Path, Digest: &str, Bytes: &[u8]) -> bool {
 /// missing object and leaving a verified object untouched.
 pub fn Store_In(
 	Root: &Path,
+
 	Directory_Name: &str,
+
 	Digest: &str,
+
 	Bytes: &[u8],
 ) -> bool {
 	let Some(At) = Path_In(Root, Directory_Name, Digest) else {
@@ -179,7 +184,9 @@ pub fn Read_Tree(Root: &Path, Digest: &str) -> Option<Vec<u8>> {
 /// Read `Digest` from `Root/Directory`; a missing or corrupt object is `None`.
 pub fn Read_In(
 	Root: &Path,
+
 	Directory_Name: &str,
+
 	Digest: &str,
 ) -> Option<Vec<u8>> {
 	let At = Path_In(Root, Directory_Name, Digest)?;

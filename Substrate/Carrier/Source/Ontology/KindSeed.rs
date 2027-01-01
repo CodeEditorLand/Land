@@ -45,124 +45,178 @@ pub fn Kind_Markers() -> Vec<KindMarkerRow::Struct> {
 	vec![
 		KindMarkerRow::Struct {
 			TypeID: String::from("Carrier::ChannelSubject"),
+
 			Name: String::from("ChannelSubject"),
+
 			Module: String::from("Substrate/Carrier/Source/ContainerSchema.rs"),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Carrier::FacetKind"),
+
 			Name: String::from("FacetKind"),
+
 			Module: String::from("Substrate/Carrier/Source/ContainerSchema.rs"),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Carrier::ContainerKind"),
+
 			Name: String::from("ContainerKind"),
+
 			Module: String::from("Substrate/Carrier/Source/CarrierModel.rs"),
+
 			Aliases: vec![String::from("NestKind")],
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Carrier::UniverseSubject"),
+
 			Name: String::from("UniverseSubject"),
+
 			Module: String::from("Substrate/Carrier/Source/CarrierModel.rs"),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Carrier::LawSubject"),
+
 			Name: String::from("LawSubject"),
+
 			Module: String::from("Substrate/Carrier/Source/LawModel.rs"),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Carrier::ConnectorSubject"),
+
 			Name: String::from("ConnectorSubject"),
+
 			Module: String::from("Substrate/Carrier/Source/ConnectorModel.rs"),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Carrier::ProjectionSubject"),
+
 			Name: String::from("ProjectionSubject"),
+
 			Module: String::from("Substrate/Carrier/Source/ConnectorModel.rs"),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Carrier::FunctionalityKind"),
+
 			Name: String::from("FunctionalityKind"),
+
 			Module: String::from(
 				"Substrate/Carrier/Source/FunctionalityModel.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Carrier::FunctionalityRegistryKind"),
+
 			Name: String::from("FunctionalityRegistryKind"),
+
 			Module: String::from(
 				"Substrate/Carrier/Source/FunctionalityModel.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Carrier::TypeDescriptorKind"),
+
 			Name: String::from("TypeDescriptorKind"),
+
 			Module: String::from(
 				"Substrate/Carrier/Source/Ontology/Descriptor.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Carrier::TypeRegistryKind"),
+
 			Name: String::from("TypeRegistryKind"),
+
 			Module: String::from(
 				"Substrate/Carrier/Source/Ontology/Registry.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Carrier::TypeGraphKind"),
+
 			Name: String::from("TypeGraphKind"),
+
 			Module: String::from(
 				"Substrate/Carrier/Source/Ontology/Registry.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Carrier::UniversalTypeKind"),
+
 			Name: String::from("UniversalTypeKind"),
+
 			Module: String::from(
 				"Substrate/Carrier/Source/Ontology/UniversalType.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Carrier::FrameworkDescriptorKind"),
+
 			Name: String::from("FrameworkDescriptorKind"),
+
 			Module: String::from(
 				"Substrate/Carrier/Source/Ontology/Framework.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Carrier::AlembicFlowSubject"),
+
 			Name: String::from("AlembicFlowSubject"),
+
 			Module: String::from("Substrate/Carrier/Source/AlembicModel.rs"),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Carrier::AlembicRegisterKind"),
+
 			Name: String::from("AlembicRegisterKind"),
+
 			Module: String::from("Substrate/Carrier/Source/AlembicModel.rs"),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Carrier::AlembicBenchmarkReportKind"),
+
 			Name: String::from("AlembicBenchmarkReportKind"),
+
 			Module: String::from("Substrate/Carrier/Source/AlembicModel.rs"),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Evidential::RecordKind"),
+
 			Name: String::from("RecordKind"),
+
 			Module: String::from("Substrate/Evidential/Source/Record/Row.rs"),
+
 			Aliases: vec![
 				String::from("Pulse::EntryKind"),
 				String::from("Pulse::Record::Entry::EntryKind"),
@@ -170,406 +224,550 @@ pub fn Kind_Markers() -> Vec<KindMarkerRow::Struct> {
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Operational::Context::Type::ContextKind"),
+
 			Name: String::from("ContextKind"),
+
 			Module: String::from(
 				"Substrate/Operational/Source/Context/Type.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Operational::Activation::Activation::ActivationKind",
 			),
+
 			Name: String::from("ActivationKind"),
+
 			Module: String::from(
 				"Substrate/Operational/Source/Activation/Activation.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Operational::Activation::Invocation::InvocationKind",
 			),
+
 			Name: String::from("InvocationKind"),
+
 			Module: String::from(
 				"Substrate/Operational/Source/Activation/Invocation.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Operational::Activation::Receipt::ReceiptKind",
 			),
+
 			Name: String::from("ReceiptKind"),
+
 			Module: String::from(
 				"Substrate/Operational/Source/Activation/Receipt.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Operational::Activation::Cue::CueKind"),
+
 			Name: String::from("CueKind"),
+
 			Module: String::from(
 				"Substrate/Operational/Source/Activation/Cue.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Operational::Activation::Guard::GuardKind"),
+
 			Name: String::from("GuardKind"),
+
 			Module: String::from(
 				"Substrate/Operational/Source/Activation/Guard.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Compositional::Graph::Vocabulary::Node::NodeKind",
 			),
+
 			Name: String::from("NodeKind"),
+
 			Module: String::from(
 				"Substrate/Compositional/Source/Graph/Vocabulary/Node.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Compositional::Graph::Structure::Connection::ConnectionKind",
 			),
+
 			Name: String::from("ConnectionKind"),
+
 			Module: String::from(
 				"Substrate/Compositional/Source/Graph/Structure/Connection.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Compositional::Graph::Structure::Cell::CellKind",
 			),
+
 			Name: String::from("CellKind"),
+
 			Module: String::from(
 				"Substrate/Compositional/Source/Graph/Structure/Cell.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Compositional::Graph::Structure::Port::PortKind",
 			),
+
 			Name: String::from("PortKind"),
+
 			Module: String::from(
 				"Substrate/Compositional/Source/Graph/Structure/Port.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Compositional::Graph::Structure::Attribute::AttributeKind",
 			),
+
 			Name: String::from("AttributeKind"),
+
 			Module: String::from(
 				"Substrate/Compositional/Source/Graph/Structure/Attribute.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Compositional::Graph::Structure::Connective::ConnectiveKind",
 			),
+
 			Name: String::from("ConnectiveKind"),
+
 			Module: String::from(
 				"Substrate/Compositional/Source/Graph/Structure/Connective.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Constructive::Requirement::Declaration::Spec::RequirementKind",
 			),
+
 			Name: String::from("RequirementKind"),
+
 			Module: String::from(
 				"Substrate/Constructive/Source/Requirement/Declaration/Spec.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Projective::ProjectionKind"),
+
 			Name: String::from("ProjectionKind"),
+
 			Module: String::from("Substrate/Projective/Source/Carrier.rs"),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Projective::Render::Plan::ProjectionPlanKind",
 			),
+
 			Name: String::from("ProjectionPlanKind"),
+
 			Module: String::from("Substrate/Projective/Source/Render/Plan.rs"),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Projective::Render::Column::ProjectionColumnKind",
 			),
+
 			Name: String::from("ProjectionColumnKind"),
+
 			Module: String::from(
 				"Substrate/Projective/Source/Render/Column.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Projective::Render::Cell::RenderCellKind"),
+
 			Name: String::from("RenderCellKind"),
+
 			Module: String::from("Substrate/Projective/Source/Render/Cell.rs"),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Pulse::Span::SpanKind"),
+
 			Name: String::from("SpanKind"),
+
 			Module: String::from("Substrate/Pulse/Source/Span.rs"),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Pulse::Record::Watch::WatchKind"),
+
 			Name: String::from("WatchKind"),
+
 			Module: String::from("Substrate/Pulse/Source/Record/Watch.rs"),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Pulse::Capture::Ring::CaptureRingKind"),
+
 			Name: String::from("CaptureRingKind"),
+
 			Module: String::from("Substrate/Pulse/Source/Capture/Ring.rs"),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Reactive::ScheduleKind"),
+
 			Name: String::from("ScheduleKind"),
+
 			Module: String::from("Substrate/Reactive/Source/Carrier.rs"),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Spatial::CellKind"),
+
 			Name: String::from("CellKind"),
+
 			Module: String::from("Substrate/Spatial/Source/Carrier.rs"),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Composite::Material::Material::MaterialKind"),
+
 			Name: String::from("MaterialKind"),
+
 			Module: String::from(
 				"Substrate/Composite/Source/Material/Material.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Composite::Foundation::Coordinate::Coordinate::CoordinateKind",
 			),
+
 			Name: String::from("CoordinateKind"),
+
 			Module: String::from(
 				"Substrate/Composite/Source/Foundation/Coordinate/Coordinate.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Composite::Structure::Proposal::Proposal::ProposalKind",
 			),
+
 			Name: String::from("ProposalKind"),
+
 			Module: String::from(
 				"Substrate/Composite/Source/Structure/Proposal/Proposal.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Composite::Structure::Atlas::Node::AtlasNodeKind",
 			),
+
 			Name: String::from("AtlasNodeKind"),
+
 			Module: String::from(
 				"Substrate/Composite/Source/Structure/Atlas/Node.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Syntactic::Summary::Type::SummaryKind"),
+
 			Name: String::from("SummaryKind"),
+
 			Module: String::from("Substrate/Syntactic/Source/Summary/Type.rs"),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Syntactic::Summary::Item::SummaryItemKind"),
+
 			Name: String::from("SummaryItemKind"),
+
 			Module: String::from("Substrate/Syntactic/Source/Summary/Item.rs"),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Syntactic::TypeScript::Model::Source::SourceKind",
 			),
+
 			Name: String::from("SourceKind"),
+
 			Module: String::from(
 				"Substrate/Syntactic/Source/TypeScript/Model/Source.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Syntactic::TypeScript::Model::Module::ModuleKind",
 			),
+
 			Name: String::from("ModuleKind"),
+
 			Module: String::from(
 				"Substrate/Syntactic/Source/TypeScript/Model/Module.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Syntactic::TypeScript::Model::Declare::Declaration::DeclarationKind",
 			),
+
 			Name: String::from("DeclarationKind"),
+
 			Module: String::from(
 				"Substrate/Syntactic/Source/TypeScript/Model/Declare/Declaration.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Syntactic::TypeScript::Model::Declare::Type_Decl::TypeDeclKind",
 			),
+
 			Name: String::from("TypeDeclKind"),
+
 			Module: String::from(
 				"Substrate/Syntactic/Source/TypeScript/Model/Declare/Type_Decl.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Syntactic::TypeScript::Model::Declare::Type_Member::TypeMemberKind",
 			),
+
 			Name: String::from("TypeMemberKind"),
+
 			Module: String::from(
 				"Substrate/Syntactic/Source/TypeScript/Model/Declare/Type_Member.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Syntactic::TypeScript::Model::Declare::Patch::PatchKind",
 			),
+
 			Name: String::from("PatchKind"),
+
 			Module: String::from(
 				"Substrate/Syntactic/Source/TypeScript/Model/Declare/Patch.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Syntactic::TypeScript::Model::Declare::Import::ImportKind",
 			),
+
 			Name: String::from("ImportKind"),
+
 			Module: String::from(
 				"Substrate/Syntactic/Source/TypeScript/Model/Declare/Import.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Syntactic::TypeScript::Model::Declare::Import_Decl::ImportDeclKind",
 			),
+
 			Name: String::from("ImportDeclKind"),
+
 			Module: String::from(
 				"Substrate/Syntactic/Source/TypeScript/Model/Declare/Import_Decl.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Syntactic::TypeScript::Parse::Diagnostic::DiagnosticKind",
 			),
+
 			Name: String::from("DiagnosticKind"),
+
 			Module: String::from(
 				"Substrate/Syntactic/Source/TypeScript/Parse/Diagnostic.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Syntactic::TypeScript::Validate::Diagnostic::DiagnosticKind",
 			),
+
 			Name: String::from("DiagnosticKind"),
+
 			Module: String::from(
 				"Substrate/Syntactic/Source/TypeScript/Validate/Diagnostic.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Syntactic::TypeScript::Validate::Report::ReportKind",
 			),
+
 			Name: String::from("ReportKind"),
+
 			Module: String::from(
 				"Substrate/Syntactic/Source/TypeScript/Validate/Report.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Eliminate::Contract::Options::OptionsKind"),
+
 			Name: String::from("OptionsKind"),
+
 			Module: String::from(
 				"Substrate/Eliminate/Source/Contract/Options.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Eliminate::FailureKind"),
+
 			Name: String::from("FailureKind"),
+
 			Module: String::from("Substrate/Eliminate/Source/Carrier.rs"),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Factory::Declaration::DeclarationKind"),
+
 			Name: String::from("DeclarationKind"),
+
 			Module: String::from("Substrate/Factory/Source/Declaration.rs"),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Console::TelemetrySpanKind"),
+
 			Name: String::from("TelemetrySpanKind"),
+
 			Module: String::from("Substrate/Console/Source/Carrier.rs"),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Console::TelemetryEventKind"),
+
 			Name: String::from("TelemetryEventKind"),
+
 			Module: String::from("Substrate/Console/Source/Carrier.rs"),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Console::TelemetryMetricKind"),
+
 			Name: String::from("TelemetryMetricKind"),
+
 			Module: String::from("Substrate/Console/Source/Carrier.rs"),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Lexical::Declare::Block::BlockKind"),
+
 			Name: String::from("BlockKind"),
+
 			Module: String::from("Substrate/Lexical/Source/Declare/Block.rs"),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from(
 				"Lexical::Declare::Block::Declaration::DeclarationKind",
 			),
+
 			Name: String::from("DeclarationKind"),
+
 			Module: String::from(
 				"Substrate/Lexical/Source/Declare/Block/Declaration.rs",
 			),
+
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
 			TypeID: String::from("Lexical::Pipeline::Table::TableKind"),
+
 			Name: String::from("TableKind"),
+
 			Module: String::from("Substrate/Lexical/Source/Pipeline/Table.rs"),
+
 			Aliases: Vec::new(),
 		},
 	]

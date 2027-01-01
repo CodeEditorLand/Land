@@ -100,6 +100,7 @@ impl Requirement {
 	/// Wraps one capability requirement row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> RequirementContainer {
 		RequirementContainer::From_Body(NoticeID.into(), self.clone())
@@ -123,6 +124,7 @@ impl Resolution {
 	/// Wraps one capability resolution row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> ResolutionContainer {
 		ResolutionContainer::From_Body(NoticeID.into(), self.clone())

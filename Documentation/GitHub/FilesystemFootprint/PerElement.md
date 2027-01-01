@@ -240,8 +240,8 @@ the [`SideCar`][SideCar] 🚃 Element tree; it makes no runtime filesystem wri
 | `Element/SideCar/Configuration/Source/Download/Support/Tasks/ProcessDownloadTask.rs`  | Temporary `SideCar-Download-*` directory inside `Element/SideCar/Temporary/`                               | Per sidecar download task             |
 | `Element/SideCar/Configuration/Source/Download/Support/Layout/UpdateGitattributes.rs` | `Element/SideCar/.gitattributes`                                                                           | Vendor run; appends missing LFS rules |
 
-[`SideCar`][SideCar] 🚃 paths are resolved from the [`SideCar`][SideCar] 🚃 crate
-root, not under `FiddeeRoot`.
+[`SideCar`][SideCar] 🚃 paths are resolved from the [`SideCar`][SideCar] 🚃
+crate root, not under `FiddeeRoot`.
 
 ---
 

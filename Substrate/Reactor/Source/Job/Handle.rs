@@ -151,7 +151,9 @@ where
 	/// Submit a job for `key`, joining the live flight when one exists.
 	pub async fn submit<F, Fut>(
 		&self,
+
 		key: K,
+
 		job: F,
 	) -> Result<T, JobError<E>>
 	where
