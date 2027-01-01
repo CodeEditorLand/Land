@@ -142,7 +142,7 @@ struct Hub {
 	Notify: broadcast::Sender<()>,
 }
 
-/// Kind subject for one OTLP span wire row.
+// Kind subject for one OTLP span wire row.
 Carrier::Define_Container_Kind!(
 	SpanRecordKind,
 	"ConsoleViewerSpanRecord",
@@ -165,7 +165,7 @@ Carrier::Define_Container_Kind!(
 #[allow(dead_code)]
 pub type SpanRecordRow = Carrier::Container<SpanRecordKind>;
 
-/// Kind subject for one OTLP log wire row.
+// Kind subject for one OTLP log wire row.
 Carrier::Define_Container_Kind!(
 	LogRecordKind,
 	"ConsoleViewerLogRecord",
@@ -178,7 +178,7 @@ Carrier::Define_Container_Kind!(
 #[allow(dead_code)]
 pub type LogRecordRow = Carrier::Container<LogRecordKind>;
 
-/// Kind subject for one telemetry session wire row.
+// Kind subject for one telemetry session wire row.
 Carrier::Define_Container_Kind!(
 	TelemetrySessionKind,
 	"ConsoleViewerTelemetrySession",
