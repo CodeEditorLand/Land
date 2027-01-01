@@ -184,33 +184,33 @@ internal module structure, data flow and implementation details.
 
 | Element                     | Role                                                                                                                                | Key Dependencies                                                        | Doc                                                                                                               |
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| [**Common**][Common] 🧑🏻‍🏭     | Abstract core library: traits, Effect actions, DTOs and error types                                                                 | `Substrate`, `tauri`, `serde`, `tokio`                                  | [`Architecture.md`](https://github.com/CodeEditorLand/Common/tree/Current/Documentation/GitHub/Architecture.md)   |
-| [**Echo**][Echo] 📣         | Work-stealing task scheduler with priority tiers                                                                                    | [`Common`][Common] 🧑🏻‍🏭, `tokio`                                          | [`Architecture.md`](https://github.com/CodeEditorLand/Echo/tree/Current/Documentation/GitHub/Architecture.md)     |
-| [**Cache**][Cache] 📦       | Process-wide mmap and canonical-path caches                                                                                         | [`Common`][Common] 🧑🏻‍🏭                                                   | [`Architecture.md`](https://github.com/CodeEditorLand/Cache/tree/Current/Documentation/GitHub/Architecture.md)    |
-| [**Mountain**][Mountain] ⛰️ | Primary Tauri backend, gRPC host, sidecar orchestrator                                                                              | [`Common`][Common] 🧑🏻‍🏭, [`Echo`][Echo] 📣, [`Mist`][Mist] 🌫️             | [`Architecture.md`](https://github.com/CodeEditorLand/Mountain/tree/Current/Documentation/GitHub/Architecture.md) |
-| [**Air**][Air] 🪁           | Background daemon: updates, indexing and crypto                                                                                     | [`Common`][Common] 🧑🏻‍🏭, [`Mist`][Mist] 🌫️                                | [`Architecture.md`](https://github.com/CodeEditorLand/Air/tree/Current/Documentation/GitHub/Architecture.md)      |
-| [**Mist**][Mist] 🌫️         | Loopback `editor.land` DNS zone and WebSocket transport (library-only)                                                              | [`Common`][Common] 🧑🏻‍🏭                                                   | [`Architecture.md`](https://github.com/CodeEditorLand/Mist/tree/Current/Documentation/GitHub/Architecture.md)     |
-| [**Maintain**][Maintain] 💪🏻 | Rust CLI for build, codegen and maintenance procedures                                                                              | [`Common`][Common] 🧑🏻‍🏭                                                   | [`Architecture.md`](https://github.com/CodeEditorLand/Maintain/tree/Current/Documentation/GitHub/Architecture.md) |
-| [**Grove**][Grove] 🌳       | WASM extension host (`Wasmtime` sandbox)                                                                                            | [`Common`][Common] 🧑🏻‍🏭                                                   | [`Architecture.md`](https://github.com/CodeEditorLand/Grove/tree/Current/Documentation/GitHub/Architecture.md)    |
-| [**Rest**][Rest] ⛱️         | OXC-based TypeScript compiler and bundler                                                                                           | [`Common`][Common] 🧑🏻‍🏭                                                   | [`Architecture.md`](https://github.com/CodeEditorLand/Rest/tree/Current/Documentation/GitHub/Architecture.md)     |
-| [**SideCar**][SideCar] 🚃   | Vendored Node.js runtime manager (`Download`, [`SideCar`][SideCar], `SideCarServe`)                                                 | [`Common`][Common] 🧑🏻‍🏭                                                   | [`Architecture.md`](https://github.com/CodeEditorLand/SideCar/tree/Current/Documentation/GitHub/Architecture.md)  |
-| [**Exchange**][Exchange] 🔁 | Element-agnostic export plane: scans assemblies, resolves `Requires`/`Provides`, publishes `Store::Interface::Export`               | `Composite`, `Compositional`, `Hosted`, `Store`, `Syntactic`            | [`README.md`](https://github.com/CodeEditorLand/Exchange/tree/Current/Documentation/GitHub/README.md)             |
-| [**Water**][Water] 💧       | Retired VS Code parity research archive (historical probes and tile research; excluded from the workspace; no generation ownership) | `Core`, `Policy`, `Tile` (research crates, excluded from the workspace) | [`README.md`](https://github.com/CodeEditorLand/Water/tree/Current/Documentation/GitHub/README.md)                |
+| [**Common**][Common] 🧑🏻‍🏭     | Abstract core library: traits, Effect actions, DTOs and error types                                                                 | `Substrate`, `tauri`, `serde`, `tokio`                                  | [`Architecture.md`][ElementDoc1]   |
+| [**Echo**][Echo] 📣         | Work-stealing task scheduler with priority tiers                                                                                    | [`Common`][Common] 🧑🏻‍🏭, `tokio`                                          | [`Architecture.md`][ElementDoc2]     |
+| [**Cache**][Cache] 📦       | Process-wide mmap and canonical-path caches                                                                                         | [`Common`][Common] 🧑🏻‍🏭                                                   | [`Architecture.md`][ElementDoc3]    |
+| [**Mountain**][Mountain] ⛰️ | Primary Tauri backend, gRPC host, sidecar orchestrator                                                                              | [`Common`][Common] 🧑🏻‍🏭, [`Echo`][Echo] 📣, [`Mist`][Mist] 🌫️             | [`Architecture.md`][ElementDoc4] |
+| [**Air**][Air] 🪁           | Background daemon: updates, indexing and crypto                                                                                     | [`Common`][Common] 🧑🏻‍🏭, [`Mist`][Mist] 🌫️                                | [`Architecture.md`][ElementDoc5]      |
+| [**Mist**][Mist] 🌫️         | Loopback `editor.land` DNS zone and WebSocket transport (library-only)                                                              | [`Common`][Common] 🧑🏻‍🏭                                                   | [`Architecture.md`][ElementDoc6]     |
+| [**Maintain**][Maintain] 💪🏻 | Rust CLI for build, codegen and maintenance procedures                                                                              | [`Common`][Common] 🧑🏻‍🏭                                                   | [`Architecture.md`][ElementDoc7] |
+| [**Grove**][Grove] 🌳       | WASM extension host (`Wasmtime` sandbox)                                                                                            | [`Common`][Common] 🧑🏻‍🏭                                                   | [`Architecture.md`][ElementDoc8]    |
+| [**Rest**][Rest] ⛱️         | OXC-based TypeScript compiler and bundler                                                                                           | [`Common`][Common] 🧑🏻‍🏭                                                   | [`Architecture.md`][ElementDoc9]     |
+| [**SideCar**][SideCar] 🚃   | Vendored Node.js runtime manager (`Download`, [`SideCar`][SideCar], `SideCarServe`)                                                 | [`Common`][Common] 🧑🏻‍🏭                                                   | [`Architecture.md`][ElementDoc10]  |
+| [**Exchange**][Exchange] 🔁 | Element-agnostic export plane: scans assemblies, resolves `Requires`/`Provides`, publishes `Store::Interface::Export`               | `Composite`, `Compositional`, `Hosted`, `Store`, `Syntactic`            | [`README.md`][ElementDoc11]             |
+| [**Water**][Water] 💧       | Retired VS Code parity research archive (historical probes and tile research; excluded from the workspace; no generation ownership) | `Core`, `Policy`, `Tile` (research crates, excluded from the workspace) | [`README.md`][ElementDoc12]                |
 
 ### TypeScript Elements 📜
 
 | Element                 | Role                                                                     | Framework                   | Doc                                                                                                             |
 | ----------------------- | ------------------------------------------------------------------------ | --------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| [**Cocoon**][Cocoon] 🦋 | Default single-process Node.js host of vanilla `extensionHostProcess.js` | `Node.js`                   | [`Architecture.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/Architecture.md) |
-| [**Wind**][Wind] 🍃     | Electron→Tauri compatibility layer; owns the route manifest and shim     | `Rest Compile` + TypeScript | [`Architecture.md`](https://github.com/CodeEditorLand/Wind/tree/Current/Documentation/GitHub/Architecture.md)   |
-| [**Sky**][Sky] 🌌       | Astro UI component layer: 10 shells, shared CSP, SkyBridge 182 channels  | `Astro`                     | [`Architecture.md`](https://github.com/CodeEditorLand/Sky/tree/Current/Documentation/GitHub/Architecture.md)    |
-| [**Worker**][Worker] 🍩 | Service worker: caching and CSS interception                             | `Rest Compile`              | [`Architecture.md`](https://github.com/CodeEditorLand/Worker/tree/Current/Documentation/GitHub/Architecture.md) |
+| [**Cocoon**][Cocoon] 🦋 | Default single-process Node.js host of vanilla `extensionHostProcess.js` | `Node.js`                   | [`Architecture.md`][ElementDoc13] |
+| [**Wind**][Wind] 🍃     | Electron→Tauri compatibility layer; owns the route manifest and shim     | `Rest Compile` + TypeScript | [`Architecture.md`][ElementDoc14]   |
+| [**Sky**][Sky] 🌌       | Astro UI component layer: 10 shells, shared CSP, SkyBridge 182 channels  | `Astro`                     | [`Architecture.md`][ElementDoc15]    |
+| [**Worker**][Worker] 🍩 | Service worker: caching and CSS interception                             | `Rest Compile`              | [`Architecture.md`][ElementDoc16] |
 
 ### Protocol Layer 🔌
 
 | Element             | Role                                    | Format           | Doc                                                                                                           |
 | ------------------- | --------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------- |
-| [**Vine**][Vine] 🌿 | gRPC protocol definitions and transport | Protocol Buffers | [`Architecture.md`](https://github.com/CodeEditorLand/Vine/tree/Current/Documentation/GitHub/Architecture.md) |
+| [**Vine**][Vine] 🌿 | gRPC protocol definitions and transport | Protocol Buffers | [`Architecture.md`][ElementDoc17] |
 
 ---
 
@@ -221,23 +221,23 @@ directory with module-level detail and data shapes alongside `Architecture.md`.
 
 | Element                     | DeepDive                                                                                                  | Topics                                                                 |
 | --------------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| [**Air**][Air] 🪁           | [`DeepDive.md`](https://github.com/CodeEditorLand/Air/tree/Current/Documentation/GitHub/DeepDive.md)      | Daemon architecture, gRPC server, update lifecycle, downloader         |
-| [**Cache**][Cache] 📦       | [`DeepDive.md`](https://github.com/CodeEditorLand/Cache/tree/Current/Documentation/GitHub/DeepDive.md)    | Cache keys, byte budgets, LRU eviction, failure paths                  |
-| [**Cocoon**][Cocoon] 🦋     | [`DeepDive.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/DeepDive.md)   | Module map, MainContext relay, reverse dispatch, hosting and transport |
-| [**Common**][Common] 🧑🏻‍🏭     | [`DeepDive.md`](https://github.com/CodeEditorLand/Common/tree/Current/Documentation/GitHub/DeepDive.md)   | Effect system, Environment DI, trait architecture, service lifting     |
-| [**Echo**][Echo] 📣         | [`DeepDive.md`](https://github.com/CodeEditorLand/Echo/tree/Current/Documentation/GitHub/DeepDive.md)     | Queues, work stealing, priority scheduling, lifecycle                  |
-| [**Exchange**][Exchange] 🔁 | [`DeepDive.md`](https://github.com/CodeEditorLand/Exchange/tree/Current/Documentation/GitHub/DeepDive.md) | Export plane modules, catalog and generation validation                |
-| [**Grove**][Grove] 🌳       | [`DeepDive.md`](https://github.com/CodeEditorLand/Grove/tree/Current/Documentation/GitHub/DeepDive.md)    | WASM host layers, Wasmtime sandbox, transports                         |
-| [**Maintain**][Maintain] 💪🏻 | [`DeepDive.md`](https://github.com/CodeEditorLand/Maintain/tree/Current/Documentation/GitHub/DeepDive.md) | Verb groups, build profiles, generator registry, gates                 |
-| [**Mist**][Mist] 🌫️         | [`DeepDive.md`](https://github.com/CodeEditorLand/Mist/tree/Current/Documentation/GitHub/DeepDive.md)     | Zone records, refusal boundary, WebSocket transport                    |
-| [**Mountain**][Mountain] ⛰️ | [`DeepDive.md`](https://github.com/CodeEditorLand/Mountain/tree/Current/Documentation/GitHub/DeepDive.md) | ApplicationRunTime, Track, state, [Vine][Vine] 🌿, process management  |
-| [**Rest**][Rest] ⛱️         | [`DeepDive.md`](https://github.com/CodeEditorLand/Rest/tree/Current/Documentation/GitHub/DeepDive.md)     | OXC pipeline, tree-build phases, bundle protocol                       |
-| [**SideCar**][SideCar] 🚃   | [`DeepDive.md`](https://github.com/CodeEditorLand/SideCar/tree/Current/Documentation/GitHub/DeepDive.md)  | Vendoring pipeline, binary resolution, serve precedence                |
-| [**Sky**][Sky] 🌌           | [`DeepDive.md`](https://github.com/CodeEditorLand/Sky/tree/Current/Documentation/GitHub/DeepDive.md)      | Astro page architecture, workbench variants, SkyBridge installers      |
-| [**Vine**][Vine] 🌿         | [`DeepDive.md`](https://github.com/CodeEditorLand/Vine/tree/Current/Documentation/GitHub/DeepDive.md)     | Proto definitions, gRPC services, code generation                      |
-| [**Water**][Water] 💧       | [`DeepDive.md`](https://github.com/CodeEditorLand/Water/tree/Current/Documentation/GitHub/DeepDive.md)    | Fabric/Weave/Tile/Layer/Splash module reference                        |
-| [**Wind**][Wind] 🍃         | [`DeepDive.md`](https://github.com/CodeEditorLand/Wind/tree/Current/Documentation/GitHub/DeepDive.md)     | Preload, channel routing, transport codecs, shim                       |
-| [**Worker**][Worker] 🍩     | [`DeepDive.md`](https://github.com/CodeEditorLand/Worker/tree/Current/Documentation/GitHub/DeepDive.md)   | Caching, CSS interceptor, service worker lifecycle                     |
+| [**Air**][Air] 🪁           | [`DeepDive.md`][ElementDoc18]      | Daemon architecture, gRPC server, update lifecycle, downloader         |
+| [**Cache**][Cache] 📦       | [`DeepDive.md`][ElementDoc19]    | Cache keys, byte budgets, LRU eviction, failure paths                  |
+| [**Cocoon**][Cocoon] 🦋     | [`DeepDive.md`][ElementDoc20]   | Module map, MainContext relay, reverse dispatch, hosting and transport |
+| [**Common**][Common] 🧑🏻‍🏭     | [`DeepDive.md`][ElementDoc21]   | Effect system, Environment DI, trait architecture, service lifting     |
+| [**Echo**][Echo] 📣         | [`DeepDive.md`][ElementDoc22]     | Queues, work stealing, priority scheduling, lifecycle                  |
+| [**Exchange**][Exchange] 🔁 | [`DeepDive.md`][ElementDoc23] | Export plane modules, catalog and generation validation                |
+| [**Grove**][Grove] 🌳       | [`DeepDive.md`][ElementDoc24]    | WASM host layers, Wasmtime sandbox, transports                         |
+| [**Maintain**][Maintain] 💪🏻 | [`DeepDive.md`][ElementDoc25] | Verb groups, build profiles, generator registry, gates                 |
+| [**Mist**][Mist] 🌫️         | [`DeepDive.md`][ElementDoc26]     | Zone records, refusal boundary, WebSocket transport                    |
+| [**Mountain**][Mountain] ⛰️ | [`DeepDive.md`][ElementDoc27] | ApplicationRunTime, Track, state, [Vine][Vine] 🌿, process management  |
+| [**Rest**][Rest] ⛱️         | [`DeepDive.md`][ElementDoc28]     | OXC pipeline, tree-build phases, bundle protocol                       |
+| [**SideCar**][SideCar] 🚃   | [`DeepDive.md`][ElementDoc29]  | Vendoring pipeline, binary resolution, serve precedence                |
+| [**Sky**][Sky] 🌌           | [`DeepDive.md`][ElementDoc30]      | Astro page architecture, workbench variants, SkyBridge installers      |
+| [**Vine**][Vine] 🌿         | [`DeepDive.md`][ElementDoc31]     | Proto definitions, gRPC services, code generation                      |
+| [**Water**][Water] 💧       | [`DeepDive.md`][ElementDoc32]    | Fabric/Weave/Tile/Layer/Splash module reference                        |
+| [**Wind**][Wind] 🍃         | [`DeepDive.md`][ElementDoc33]     | Preload, channel routing, transport codecs, shim                       |
+| [**Worker**][Worker] 🍩     | [`DeepDive.md`][ElementDoc34]   | Caching, CSS interceptor, service worker lifecycle                     |
 
 ### Element-Specific Supplementary Docs 📎
 
@@ -246,14 +246,14 @@ Some Elements contain additional documentation beyond `DeepDive.md` and
 
 | Element                     | File                                                                                                                                          | Topics                                                                               |
 | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| [**Mountain**][Mountain] ⛰️ | [`NamingConventions.md`](https://github.com/CodeEditorLand/Mountain/tree/Current/Documentation/GitHub/NamingConventions.md)                   | PascalCase conventions, provider/DTO naming                                          |
-| [**Echo**][Echo] 📣         | [`CONTRIBUTING.md`](https://github.com/CodeEditorLand/Echo/tree/Current/CONTRIBUTING.md)                                                      | Community contribution guide                                                         |
-| [**Cocoon**][Cocoon] 🦋     | [`CocoonImplementationPlan.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/CocoonImplementationPlan.md)       | Integration reference: hosting, handshake, [Vine][Vine] 🌿 routes, MainContext relay |
-| [**Cocoon**][Cocoon] 🦋     | [`CocoonImplementationSummary.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/CocoonImplementationSummary.md) | Subsystem map and current capabilities                                               |
-| [**Cocoon**][Cocoon] 🦋     | [`RefactoringStrategy.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/RefactoringStrategy.md)                 | Source conventions, naming and module rules                                          |
-| [**Cocoon**][Cocoon] 🦋     | [`SourceRefactoringPlan.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/SourceRefactoringPlan.md)             | Source reference and subsystem responsibilities                                      |
-| [**Cocoon**][Cocoon] 🦋     | [`RefactoringBatchPlan.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/RefactoringBatchPlan.md)               | Batch/ownership map and change order                                                 |
-| [**Cocoon**][Cocoon] 🦋     | [`VsCodeValidationChecklist.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/VsCodeValidationChecklist.md)     | VS Code API compatibility validation                                                 |
+| [**Mountain**][Mountain] ⛰️ | [`NamingConventions.md`][ElementDoc35]                   | PascalCase conventions, provider/DTO naming                                          |
+| [**Echo**][Echo] 📣         | [`CONTRIBUTING.md`][ElementDoc36]                                                      | Community contribution guide                                                         |
+| [**Cocoon**][Cocoon] 🦋     | [`CocoonImplementationPlan.md`][ElementDoc37]       | Integration reference: hosting, handshake, [Vine][Vine] 🌿 routes, MainContext relay |
+| [**Cocoon**][Cocoon] 🦋     | [`CocoonImplementationSummary.md`][ElementDoc38] | Subsystem map and current capabilities                                               |
+| [**Cocoon**][Cocoon] 🦋     | [`RefactoringStrategy.md`][ElementDoc39]                 | Source conventions, naming and module rules                                          |
+| [**Cocoon**][Cocoon] 🦋     | [`SourceRefactoringPlan.md`][ElementDoc40]             | Source reference and subsystem responsibilities                                      |
+| [**Cocoon**][Cocoon] 🦋     | [`RefactoringBatchPlan.md`][ElementDoc41]               | Batch/ownership map and change order                                                 |
+| [**Cocoon**][Cocoon] 🦋     | [`VsCodeValidationChecklist.md`][ElementDoc42]     | VS Code API compatibility validation                                                 |
 
 ---
 
@@ -316,8 +316,8 @@ application-service interception. The tracked shim modules live in
 
 **Project Maintainers:** Source Open
 ([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
-[GitHub Repository](https://github.com/CodeEditorLand/Land) |
-[Report an Issue](https://github.com/CodeEditorLand/Land/issues)
+[GitHub Repository][ElementDoc43] |
+[Report an Issue][ElementDoc44]
 
 ---
 
@@ -387,3 +387,47 @@ application-service interception. The tracked shim modules live in
 [TelemetryTreeShaking]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/Module/Telemetry/Tree-Shaking.md
 [TelemetryDirectory]: https://github.com/CodeEditorLand/Land/tree/Current/Documentation/Module/Telemetry/
 [DocumentationINDEX]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/INDEX.md
+[ElementDoc1]: https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/Architecture.md
+[ElementDoc2]: https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/Architecture.md
+[ElementDoc3]: https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/Architecture.md
+[ElementDoc4]: https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/Architecture.md
+[ElementDoc5]: https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/Architecture.md
+[ElementDoc6]: https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/Architecture.md
+[ElementDoc7]: https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/Architecture.md
+[ElementDoc8]: https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/Architecture.md
+[ElementDoc9]: https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/Architecture.md
+[ElementDoc10]: https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/Architecture.md
+[ElementDoc11]: https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[ElementDoc12]: https://github.com/CodeEditorLand/Water/blob/Current/Documentation/GitHub/README.md
+[ElementDoc13]: https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/Architecture.md
+[ElementDoc14]: https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/Architecture.md
+[ElementDoc15]: https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/Architecture.md
+[ElementDoc16]: https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/Architecture.md
+[ElementDoc17]: https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/Architecture.md
+[ElementDoc18]: https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/DeepDive.md
+[ElementDoc19]: https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/DeepDive.md
+[ElementDoc20]: https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/DeepDive.md
+[ElementDoc21]: https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/DeepDive.md
+[ElementDoc22]: https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/DeepDive.md
+[ElementDoc23]: https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/DeepDive.md
+[ElementDoc24]: https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/DeepDive.md
+[ElementDoc25]: https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/DeepDive.md
+[ElementDoc26]: https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/DeepDive.md
+[ElementDoc27]: https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/DeepDive.md
+[ElementDoc28]: https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/DeepDive.md
+[ElementDoc29]: https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/DeepDive.md
+[ElementDoc30]: https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/DeepDive.md
+[ElementDoc31]: https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/DeepDive.md
+[ElementDoc32]: https://github.com/CodeEditorLand/Water/blob/Current/Documentation/GitHub/DeepDive.md
+[ElementDoc33]: https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/DeepDive.md
+[ElementDoc34]: https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/DeepDive.md
+[ElementDoc35]: https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/NamingConventions.md
+[ElementDoc36]: https://github.com/CodeEditorLand/Echo/blob/Current/CONTRIBUTING.md
+[ElementDoc37]: https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/CocoonImplementationPlan.md
+[ElementDoc38]: https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/CocoonImplementationSummary.md
+[ElementDoc39]: https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/RefactoringStrategy.md
+[ElementDoc40]: https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/SourceRefactoringPlan.md
+[ElementDoc41]: https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/RefactoringBatchPlan.md
+[ElementDoc42]: https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/VsCodeValidationChecklist.md
+[ElementDoc43]: https://github.com/CodeEditorLand/Land
+[ElementDoc44]: https://github.com/CodeEditorLand/Land/issues
