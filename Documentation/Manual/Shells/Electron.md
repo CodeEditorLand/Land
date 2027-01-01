@@ -13,7 +13,7 @@
 
 Use the `Electron` shell label for the legacy Electron-compat shim on Tauri: the Tauri-built Mountain package loads the desktop workbench with Electron-shaped globals and polyfills. No Electron runtime is used.
 
-This shell uses the workbench entry `Element/Sky/Source/Workbench/Electron/Layout.astro` and the shell page `Element/Sky/Source/Shell/Electron.astro`. With no `--Flavor`, it selects the default flavor list `Full`, resolves the **Full** icon, and lands on `R7`. Its default pack and boot values are — and `false`.
+This shell uses the workbench entry `Element/Sky/Source/Workbench/Electron/Layout.astro` and the shell page `Element/Sky/Source/Shell/Electron.astro`. With no `--Flavor`, it selects the default flavor list `Full`, resolves the **Full** icon, and lands on `R7`. Its default pack and boot values are - and `false`.
 
 ## How this shell operates
 
@@ -23,7 +23,7 @@ The `Electron` shell label is a legacy Electron-compat label on a Tauri-built Mo
 
 The shell page is `Element/Sky/Source/Shell/Electron.astro` and the workbench entry is `Element/Sky/Source/Workbench/Electron/Layout.astro`.
 
-With no `--Flavor`, this shell selects `Full`. Its default resolution sets Pack=—, Boot=`false`, LandRoute=`R7`, TierIPC=`NodeDeferred`, TierExtensionHost=`Process`, TierWebSocket=`Mist`, and TierRemoteProcedureCall=`gRPC`.
+With no `--Flavor`, this shell selects `Full`. Its default resolution sets Pack=-, Boot=`false`, LandRoute=`R7`, TierIPC=`NodeDeferred`, TierExtensionHost=`Process`, TierWebSocket=`Mist`, and TierRemoteProcedureCall=`gRPC`.
 
 | Property | Value |
 | --- | --- |
@@ -33,7 +33,7 @@ With no `--Flavor`, this shell selects `Full`. Its default resolution sets Pack=
 | Icon variant | Full (`full`) |
 | Shell page | `Element/Sky/Source/Shell/Electron.astro` |
 | Workbench entry | `Element/Sky/Source/Workbench/Electron/Layout.astro` |
-| Pack | — |
+| Pack | - |
 | Boot | `false` |
 | LandRoute | `R7` |
 

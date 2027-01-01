@@ -13,7 +13,7 @@
 
 Use Mountain/WebviewHost when the Tauri shell should host the workbench in the webview host rather than the standard [Mountain][Mountain] ⛰️ entry.
 
-This shell uses the workbench entry `Element/Sky/Source/Shell/Mountain/WebviewHost.astro` and the shell page `Element/Sky/Source/Shell/Mountain/WebviewHost.astro`. With no `--Flavor`, it selects the default flavor list `RustOnly`, resolves the **RustOnly** icon, and lands on `R35`. Its default pack and boot values are — and `false`.
+This shell uses the workbench entry `Element/Sky/Source/Shell/Mountain/WebviewHost.astro` and the shell page `Element/Sky/Source/Shell/Mountain/WebviewHost.astro`. With no `--Flavor`, it selects the default flavor list `RustOnly`, resolves the **RustOnly** icon, and lands on `R35`. Its default pack and boot values are - and `false`.
 
 ## How this shell operates
 
@@ -23,7 +23,7 @@ The shell is `Mountain/WebviewHost`.
 
 The shell page is `Element/Sky/Source/Shell/Mountain/WebviewHost.astro` and the workbench entry is `Element/Sky/Source/Shell/Mountain/WebviewHost.astro`.
 
-With no `--Flavor`, this shell selects `RustOnly`. Its default resolution sets Pack=—, Boot=`false`, LandRoute=`R35`, TierIPC=`Mountain`, TierExtensionHost=`Process`, TierWebSocket=`Disabled`, and TierRemoteProcedureCall=`gRPC`.
+With no `--Flavor`, this shell selects `RustOnly`. Its default resolution sets Pack=-, Boot=`false`, LandRoute=`R35`, TierIPC=`Mountain`, TierExtensionHost=`Process`, TierWebSocket=`Disabled`, and TierRemoteProcedureCall=`gRPC`.
 
 | Property | Value |
 | --- | --- |
@@ -33,7 +33,7 @@ With no `--Flavor`, this shell selects `RustOnly`. Its default resolution sets P
 | Icon variant | RustOnly (`rustonly`) |
 | Shell page | `Element/Sky/Source/Shell/Mountain/WebviewHost.astro` |
 | Workbench entry | `Element/Sky/Source/Shell/Mountain/WebviewHost.astro` |
-| Pack | — |
+| Pack | - |
 | Boot | `false` |
 | LandRoute | `R35` |
 

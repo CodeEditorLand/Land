@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `ChildSpecification`: declarative child specification — stable `Name`,
+//! - `ChildSpecification`: declarative child specification - stable `Name`,
 //!   shared `Hosted::Process::Specification` command, `Readiness_Probe`,
 //!   `Restart_Policy`, `Shutdown_Order`, `Ownership`, `Lease_Grace`,
 //!   `Log_Capacity` and correlated `Event_Sink`.

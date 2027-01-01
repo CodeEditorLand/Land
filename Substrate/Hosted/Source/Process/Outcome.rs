@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Status`: why the runner settled — `Exited`, `TimedOut` or `Cancelled`.
+//! - `Status`: why the runner settled - `Exited`, `TimedOut` or `Cancelled`.
 //! - `ExitCode`: the child's exit code when the operating system reported one;
 //!   `None` when the child died by signal (Unix) or no code exists.
 //! - `Success`: `true` only for `Status::Exited` with `ExitCode == Some(0)`.

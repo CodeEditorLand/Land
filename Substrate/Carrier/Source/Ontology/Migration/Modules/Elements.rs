@@ -991,10 +991,8 @@ const P976: &str = "Element/Mist/Configuration/Source/WebSocket.rs";
 const P977: &str = "Element/Mist/Configuration/Source/WebSocket/Client.rs";
 const P978: &str = "Element/Mist/Configuration/Source/WebSocket/Connection.rs";
 const P979: &str = "Element/Mist/Configuration/Source/WebSocket/Connection/Tests.rs";
-const P980: &str = "Element/Mist/Configuration/Source/WebSocket/Dispatch.rs";
 const P981: &str = "Element/Mist/Configuration/Source/WebSocket/Error.rs";
 const P982: &str = "Element/Mist/Configuration/Source/WebSocket/Registry.rs";
-const P983: &str = "Element/Mist/Configuration/Source/WebSocket/Runtime.rs";
 const P984: &str = "Element/Mist/Configuration/Source/WebSocket/Secret.rs";
 const P985: &str = "Element/Mist/Configuration/Source/WebSocket/Timeout.rs";
 const P986: &str = "Element/Mist/Configuration/Source/Zone.rs";
@@ -2175,10 +2173,8 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 	ModuleFileRow::Struct { Path: P977, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P978, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P979, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-	ModuleFileRow::Struct { Path: P980, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P981, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P982, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-	ModuleFileRow::Struct { Path: P983, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P984, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P985, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P986, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },

@@ -46,7 +46,7 @@ The shell's default flavor list is `Full`. It applies when you build through `--
 | Icon variant | Reactor (`reactor`) |
 | Cargo profile | `dev` |
 | Cargo features | `FeatureCore, ReactorBackend, DebugREPL, DevLog` |
-| Pack | — |
+| Pack | - |
 | Boot | `false` |
 | Rest product | `Desktop` |
 
@@ -102,7 +102,7 @@ The shell's default flavor list is `Full`. It applies when you build through `--
 | `LandPreset` | `Electron` |
 | `Variant` | `Electron` |
 | `Product` | `Desktop` |
-| `Pack` | — |
+| `Pack` | - |
 | `Boot` | `false` |
 | `IconVariant` | `reactor` |
 | `NODE_ENV` | `development` |

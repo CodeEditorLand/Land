@@ -46,7 +46,7 @@ The shell's default flavor list is `RustOnly`. It applies when you build through
 | Icon variant | Reactor (`reactor`) |
 | Cargo profile | `dev` |
 | Cargo features | `FeatureCore, ReactorBackend, DebugREPL, DevLog` |
-| Pack | — |
+| Pack | - |
 | Boot | `false` |
 | Rest product | `Static` |
 
@@ -102,7 +102,7 @@ The shell's default flavor list is `RustOnly`. It applies when you build through
 | `LandPreset` | `VinegRPC` |
 | `Variant` | `Mountain` |
 | `Product` | `Static` |
-| `Pack` | — |
+| `Pack` | - |
 | `Boot` | `false` |
 | `IconVariant` | `reactor` |
 | `NODE_ENV` | `development` |
@@ -132,7 +132,7 @@ cargo land-check-debug-vine-grpc-reactor
 
 The native binary is `Element/Mountain/Target/debug/Mountain` (`.exe` on Windows). The Tauri bundle is under `Element/Mountain/Target/debug/bundle/`. Run from the app directory; resource resolution is relative to the executable.
 
-The shell is `Mountain` and the workbench entry is `Static`. The resolved Pack=— and Boot=`false` decide whether the bundled workbench is loaded directly.
+The shell is `Mountain` and the workbench entry is `Static`. The resolved Pack=- and Boot=`false` decide whether the bundled workbench is loaded directly.
 
 - [Build manual index](../README.md)
 - [All build profiles](README.md)

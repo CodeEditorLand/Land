@@ -15,7 +15,7 @@ Flavor overlays change tier routing, packaging defaults or opt-in core features.
 
 |  | Flavor | Overlay | Role | Default shells | Default profiles |
 | --- | --- | --- | --- | --- | --- |
-| <img src="../Assets/Icons/default/icon.png" width="28" height="28" alt="Default icon" /> | [Default](../Flavors/Default.md) | — | No flavor overlay; the base `.env.Land` tiers and the selected shell's default flavors decide routing. | 2 | 2 |
+| <img src="../Assets/Icons/default/icon.png" width="28" height="28" alt="Default icon" /> | [Default](../Flavors/Default.md) | - | No flavor overlay; the base `.env.Land` tiers and the selected shell's default flavors decide routing. | 2 | 2 |
 | <img src="../Assets/Icons/rustonly/icon.png" width="28" height="28" alt="RustOnly icon" /> | [RustOnly](../Flavors/RustOnly.md) | `.env.Land.RustOnly` | Rust-native tier routing: every subsystem routes to Mountain, with no Node fallback. | 2 | 42 |
 | <img src="../Assets/Icons/nodefirst/icon.png" width="28" height="28" alt="NodeFirst icon" /> | [NodeFirst](../Flavors/NodeFirst.md) | `.env.Land.NodeFirst` | Node-first tier routing: every subsystem routes to Cocoon's Node.js waterfall. | 1 | 8 |
 | <img src="../Assets/Icons/full/icon.png" width="28" height="28" alt="Full icon" /> | [Full](../Flavors/Full.md) | `.env.Land.Full` | Hybrid routing: Rust where it exists, NodeDeferred IPC, Tasks/Auth on Node, and WebSocket via Mist. | 5 | 44 |

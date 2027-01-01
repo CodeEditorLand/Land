@@ -46,7 +46,7 @@ The shell's default flavor list is `NodeFirst`. It applies when you build throug
 | Icon variant | Reactor (`reactor`) |
 | Cargo profile | `release` |
 | Cargo features | `FeatureCore, ReactorBackend, RestReactorBuild` |
-| Pack | — |
+| Pack | - |
 | Boot | `false` |
 | Rest product | `ExtensionHost` |
 
@@ -102,7 +102,7 @@ The shell's default flavor list is `NodeFirst`. It applies when you build throug
 | `LandPreset` | `Headless` |
 | `Variant` | `Node` |
 | `Product` | `ExtensionHost` |
-| `Pack` | — |
+| `Pack` | - |
 | `Boot` | `false` |
 | `IconVariant` | `reactor` |
 | `NODE_ENV` | `production` |

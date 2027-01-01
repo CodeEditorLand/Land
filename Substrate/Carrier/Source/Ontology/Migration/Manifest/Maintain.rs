@@ -1050,6 +1050,11 @@ const P1031: &str = "Element/Maintain/Transfer/Source/File.rs";
 const P1032: &str = "Element/Maintain/Transfer/Source/Library.rs";
 const P1033: &str = "Element/Maintain/VerificationMatrix/Source/Model.rs";
 
+const P1034: &str = "Element/Maintain/Configuration/Source/Validate/Rust_Source.rs";
+const P1035: &str = "Element/Maintain/Configuration/Source/Validate/Check/Connective_Match_Arms.rs";
+const P1036: &str = "Element/Maintain/Configuration/Source/Validate/Check/Store_Domain_Names.rs";
+const P1037: &str = "Element/Maintain/Configuration/Source/Validate/Check/Store_Seal_Scratch.rs";
+
 pub static ENTRIES: &[MigrationEntry::Struct] = &[
 	MigrationEntry::Struct { ID: "AssetTables::Facts::ThemeContribution", CanonicalName: "ThemeContribution", OldPath: P0, NewPath: None, Declaration: DeclarationKind::Enum::Struct, Origin: DeclarationOrigin::Enum::Authored, Classification: "Reviewed_Unchanged_Container", Dependencies: &[], Fields: &[] },
 	MigrationEntry::Struct { ID: "AssetTables::Facts::ManifestExtension", CanonicalName: "ManifestExtension", OldPath: P0, NewPath: None, Declaration: DeclarationKind::Enum::Struct, Origin: DeclarationOrigin::Enum::Authored, Classification: "Reviewed_Unchanged_Container", Dependencies: &[], Fields: &[] },
@@ -3096,4 +3101,10 @@ pub static ENTRIES: &[MigrationEntry::Struct] = &[
 	MigrationEntry::Struct { ID: "DeriveEditor::Editor::Extract::Contract::Request::ProjectModelRow", CanonicalName: "ProjectModelRow", OldPath: P349, NewPath: None, Declaration: DeclarationKind::Enum::Struct, Origin: DeclarationOrigin::Enum::Authored, Classification: "Reviewed_Unchanged_Container", Dependencies: &[], Fields: &[] },
 	MigrationEntry::Struct { ID: "DeriveEditor::Editor::Extract::Projection::Extractor::ProjectModelRow", CanonicalName: "ProjectModelRow", OldPath: P362, NewPath: None, Declaration: DeclarationKind::Enum::Struct, Origin: DeclarationOrigin::Enum::Authored, Classification: "Reviewed_Unchanged_Container", Dependencies: &[], Fields: &[] },
 	MigrationEntry::Struct { ID: "DeriveEditor::Editor::Extract::Projection::PendingParameter::ProjectModelRow", CanonicalName: "ProjectModelRow", OldPath: P364, NewPath: None, Declaration: DeclarationKind::Enum::Struct, Origin: DeclarationOrigin::Enum::Authored, Classification: "Reviewed_Unchanged_Container", Dependencies: &[], Fields: &[] },
+	MigrationEntry::Struct { ID: "Maintain::Validate::Rust_Source::Token_Kind", CanonicalName: "Token_Kind", OldPath: P1034, NewPath: None, Declaration: DeclarationKind::Enum::Enum, Origin: DeclarationOrigin::Enum::Authored, Classification: "Reviewed_Unchanged_Modality", Dependencies: &[], Fields: &[] },
+	MigrationEntry::Struct { ID: "Maintain::Validate::Rust_Source::Token_Row", CanonicalName: "Token_Row", OldPath: P1034, NewPath: None, Declaration: DeclarationKind::Enum::Struct, Origin: DeclarationOrigin::Enum::Authored, Classification: "Reviewed_Unchanged_Container", Dependencies: &[], Fields: &[] },
+	MigrationEntry::Struct { ID: "Maintain::Validate::Check::Connective_Match_Arms::Match_Arm_Duplicate", CanonicalName: "Match_Arm_Duplicate", OldPath: P1035, NewPath: None, Declaration: DeclarationKind::Enum::Struct, Origin: DeclarationOrigin::Enum::Authored, Classification: "Reviewed_Unchanged_Report", Dependencies: &[], Fields: &[] },
+	MigrationEntry::Struct { ID: "Maintain::Validate::Check::Store_Domain_Names::Domain_Name", CanonicalName: "Domain_Name", OldPath: P1036, NewPath: None, Declaration: DeclarationKind::Enum::Struct, Origin: DeclarationOrigin::Enum::Authored, Classification: "Reviewed_Unchanged_Constraint", Dependencies: &[], Fields: &[] },
+	MigrationEntry::Struct { ID: "Maintain::Validate::Check::Store_Seal_Scratch::Seal_Pattern", CanonicalName: "Seal_Pattern", OldPath: P1037, NewPath: None, Declaration: DeclarationKind::Enum::Struct, Origin: DeclarationOrigin::Enum::Authored, Classification: "Reviewed_Unchanged_Constraint", Dependencies: &[], Fields: &[] },
+	MigrationEntry::Struct { ID: "Maintain::Validate::Check::Store_Seal_Scratch::Allowed_Seal", CanonicalName: "Allowed_Seal", OldPath: P1037, NewPath: None, Declaration: DeclarationKind::Enum::Struct, Origin: DeclarationOrigin::Enum::Authored, Classification: "Reviewed_Unchanged_Container", Dependencies: &[], Fields: &[] },
 ];

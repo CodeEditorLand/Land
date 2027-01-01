@@ -24,15 +24,15 @@ profiles stay non-Reactor with their original icons.
 
 `Maintain Codegen Profiles` writes:
 
-- `generated/profiles/<route>.toml` — the base build for each of the 48 route
+- `generated/profiles/<route>.toml` - the base build for each of the 48 route
   profiles: `[build] profile = "<compiler>"` plus the resolved `[env]`, with no
   Reactor feature or icon override.
-- `generated/profiles/<route>-reactor.toml` — the separate Reactor variation:
+- `generated/profiles/<route>-reactor.toml` - the separate Reactor variation:
   the same route and compiler profile, with `CargoFeatures` starting at
   `ReactorBackend` and `IconVariant = "reactor"` in `[env]`.
-- `generated/pairings.toml` — both resolved build sets (96 pairings) and their
+- `generated/pairings.toml` - both resolved build sets (96 pairings) and their
   feature lists.
-- `generated/aliases.toml` — the `[alias]` table for both sets, exported into
+- `generated/aliases.toml` - the `[alias]` table for both sets, exported into
   the root `.cargo/config.toml` through its optional `include`.
 
 The generated files are checked in so a clean checkout has the aliases. Run:

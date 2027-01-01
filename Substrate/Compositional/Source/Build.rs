@@ -10,9 +10,9 @@
 //! - `Watch_Existing` MUST record a path only when it exists on disk: Cargo
 //!   treats a watched missing path as stale on every build, so optional or
 //!   generated inputs are watched only once present.
-//! - Build-script invalidation contract: watch only real semantic inputs —
+//! - Build-script invalidation contract: watch only real semantic inputs -
 //!   authored source/configuration files and their existing directories, the
-//!   dependency lockfile and the repository revision references — and never
+//!   dependency lockfile and the repository revision references - and never
 //!   volatile VCS state (`.git/index`), absent paths, or generated/cache trees
 //!   the build itself writes (rustdoc trees, fact staging, package-manager
 //!   directories, platform payload directories).

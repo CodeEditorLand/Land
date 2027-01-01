@@ -117,7 +117,7 @@ This design allows:
 
 ## 2. File Hierarchy 🗺️
 
-The layer hierarchy below is the static projection of `Template::EnvironmentLayerDescriptor::Source::Layers()` (generated tables; do not hand-edit rows — edit the descriptor and regenerate with `Maintain Template`/`Maintain Codegen Profiles` when verification is authorized). `Sample` is the `.Sample` fallback relation (`Same`, `Own` or `Absent`); `Active` marks whether an entry is active in that layer.
+The layer hierarchy below is the static projection of `Template::EnvironmentLayerDescriptor::Source::Layers()` (generated tables; do not hand-edit rows - edit the descriptor and regenerate with `Maintain Template`/`Maintain Codegen Profiles` when verification is authorized). `Sample` is the `.Sample` fallback relation (`Same`, `Own` or `Absent`); `Active` marks whether an entry is active in that layer.
 
 | Layer file | Sample relation | Active keys | Keys |
 | --- | --- | --- | --- |
@@ -227,249 +227,249 @@ The variable tables below are the static projection of `Hosted::Environment::Reg
 
 | Variable | Kind | Scope | Default | Allowed | Documentation |
 | --- | --- | --- | --- | --- | --- |
-| `LAND_REACTOR_BUILD` | `Boolean` | `Runtime` | `true` | — | Reactor build cache gate; 0, false, off, no or disabled disable the cache. |
-| `LAND_SHARED_CACHE` | `Path` | `Build` | — | — | Shared cache base directory for all Land worktrees and agents; absolute or relative to the shared workspace root. |
+| `LAND_REACTOR_BUILD` | `Boolean` | `Runtime` | `true` | - | Reactor build cache gate; 0, false, off, no or disabled disable the cache. |
+| `LAND_SHARED_CACHE` | `Path` | `Build` | - | - | Shared cache base directory for all Land worktrees and agents; absolute or relative to the shared workspace root. |
 | `LAND_DERIVER_CACHE` | `Enum` | `Build` | `off` | `"off", "auto", "verify"` | Derivation incremental cache mode. |
-| `LAND_DERIVER_WORKERS` | `Integer` | `Build` | — | — | Worker cap for the derivation incremental cache; zero, unset or invalid uses memory-aware adaptive sizing. |
-| `LAND_FACT_CACHE` | `Boolean` | `Runtime` | `true` | — | Fact scan cache gate. |
-| `LAND_FACT_CACHE_DIR` | `Path` | `Runtime` | — | — | Fact scan cache directory override. |
-| `LAND_FACT_CACHE_MAX_BYTES` | `Integer` | `Runtime` | — | — | Fact scan cache byte limit. |
-| `LAND_FACT_SCAN_THREADS` | `Integer` | `Runtime` | — | — | Fact scan worker thread count. |
-| `LAND_BUILD_IDENTITY` | `String` | `Build` | — | — | Compile-time build identity embedded in BuildVersion. |
-| `LAND_DERIVER_CACHE_DIR` | `Path` | `Build` | — | — | Derivation incremental cache directory override. |
-| `LAND_TESTSUPPORT_STDIO_MARKER` | `Path` | `Test` | — | — | Marker file written by the stdio closed-pipe test. |
-| `LAND_NODE_VERSION` | `String` | `Build` | — | — | Node host version override for package engine checks. |
-| `LAND_NPM_VERSION` | `String` | `Build` | — | — | npm host version override for package engine checks. |
-| `LAND_LINKER` | `Path` | `Build` | — | — | Linker executable override for toolchain probes. |
-| `PROTOC` | `Path` | `Build` | — | — | protoc executable override for proto capability probes. |
+| `LAND_DERIVER_WORKERS` | `Integer` | `Build` | - | - | Worker cap for the derivation incremental cache; zero, unset or invalid uses memory-aware adaptive sizing. |
+| `LAND_FACT_CACHE` | `Boolean` | `Runtime` | `true` | - | Fact scan cache gate. |
+| `LAND_FACT_CACHE_DIR` | `Path` | `Runtime` | - | - | Fact scan cache directory override. |
+| `LAND_FACT_CACHE_MAX_BYTES` | `Integer` | `Runtime` | - | - | Fact scan cache byte limit. |
+| `LAND_FACT_SCAN_THREADS` | `Integer` | `Runtime` | - | - | Fact scan worker thread count. |
+| `LAND_BUILD_IDENTITY` | `String` | `Build` | - | - | Compile-time build identity embedded in BuildVersion. |
+| `LAND_DERIVER_CACHE_DIR` | `Path` | `Build` | - | - | Derivation incremental cache directory override. |
+| `LAND_TESTSUPPORT_STDIO_MARKER` | `Path` | `Test` | - | - | Marker file written by the stdio closed-pipe test. |
+| `LAND_NODE_VERSION` | `String` | `Build` | - | - | Node host version override for package engine checks. |
+| `LAND_NPM_VERSION` | `String` | `Build` | - | - | npm host version override for package engine checks. |
+| `LAND_LINKER` | `Path` | `Build` | - | - | Linker executable override for toolchain probes. |
+| `PROTOC` | `Path` | `Build` | - | - | protoc executable override for proto capability probes. |
 
 ### Store (2)
 
 | Variable | Kind | Scope | Default | Allowed | Documentation |
 | --- | --- | --- | --- | --- | --- |
-| `LAND_STORE_DURABILITY` | `Enum` | `Runtime` | — | `"none"` | Store durability opt-in; none skips the fsync per commit. |
-| `LAND_STORE` | `String` | `Test` | — | — | Store location selected by store model and server product tests. |
+| `LAND_STORE_DURABILITY` | `Enum` | `Runtime` | - | `"none"` | Store durability opt-in; none skips the fsync per commit. |
+| `LAND_STORE` | `String` | `Test` | - | - | Store location selected by store model and server product tests. |
 
 ### Console (3)
 
 | Variable | Kind | Scope | Default | Allowed | Documentation |
 | --- | --- | --- | --- | --- | --- |
-| `ConsoleTelemetry` | `Boolean` | `Runtime` | `false` | — | Console telemetry switch; on, true or 1 enable telemetry. |
-| `Pipe` | `String` | `Runtime` | `http://127.0.0.1:4318` | — | OTLP telemetry pipe endpoint; empty falls back to the OTel endpoint then the local default. |
-| `Trace` | `String` | `Runtime` | — | — | Dev log and Cocoon debug trace tag list; comma separated. |
+| `ConsoleTelemetry` | `Boolean` | `Runtime` | `false` | - | Console telemetry switch; on, true or 1 enable telemetry. |
+| `Pipe` | `String` | `Runtime` | `http://127.0.0.1:4318` | - | OTLP telemetry pipe endpoint; empty falls back to the OTel endpoint then the local default. |
+| `Trace` | `String` | `Runtime` | - | - | Dev log and Cocoon debug trace tag list; comma separated. |
 
 ### OTel (1)
 
 | Variable | Kind | Scope | Default | Allowed | Documentation |
 | --- | --- | --- | --- | --- | --- |
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | `String` | `Process` | — | — | OpenTelemetry OTLP endpoint fallback for the telemetry pipe. |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | `String` | `Process` | - | - | OpenTelemetry OTLP endpoint fallback for the telemetry pipe. |
 
 ### Mist (2)
 
 | Variable | Kind | Scope | Default | Allowed | Documentation |
 | --- | --- | --- | --- | --- | --- |
-| `LAND_MIST_WS_TIMEOUT_MS` | `Integer` | `Runtime` | — | — | Mist WebSocket per-request deadline in milliseconds; zero degrades to one second. |
+| `LAND_MIST_WS_TIMEOUT_MS` | `Integer` | `Runtime` | - | - | Mist WebSocket per-request deadline in milliseconds; zero degrades to one second. |
 | `MistDNS` | `Enum` | `Baked` | `Disabled` | `"Enabled", "Disabled"` | Mist DNS server enablement; runtime value wins over the compile-time value. |
 
 ### Cache (1)
 
 | Variable | Kind | Scope | Default | Allowed | Documentation |
 | --- | --- | --- | --- | --- | --- |
-| `LAND_ASSET_CACHE_MAX_BYTES` | `Integer` | `Runtime` | — | — | Mapped-byte budget for the asset memory map cache. |
+| `LAND_ASSET_CACHE_MAX_BYTES` | `Integer` | `Runtime` | - | - | Mapped-byte budget for the asset memory map cache. |
 
 ### Eliminate (3)
 
 | Variable | Kind | Scope | Default | Allowed | Documentation |
 | --- | --- | --- | --- | --- | --- |
-| `LAND_REACTOR_BUILD_CACHE` | `Path` | `Build` | — | — | Emit cache directory override; relative paths resolve under the workspace root. |
-| `LAND_REACTOR_BUILD_PARALLEL` | `Integer` | `Build` | — | — | Worker count for the Eliminate emit batch. |
-| `LAND_REACTOR_EMIT_CACHE` | `String` | `Build` | — | — | Prefix for the emit cache limit variables. |
+| `LAND_REACTOR_BUILD_CACHE` | `Path` | `Build` | - | - | Emit cache directory override; relative paths resolve under the workspace root. |
+| `LAND_REACTOR_BUILD_PARALLEL` | `Integer` | `Build` | - | - | Worker count for the Eliminate emit batch. |
+| `LAND_REACTOR_EMIT_CACHE` | `String` | `Build` | - | - | Prefix for the emit cache limit variables. |
 
 ### Rest (8)
 
 | Variable | Kind | Scope | Default | Allowed | Documentation |
 | --- | --- | --- | --- | --- | --- |
-| `LAND_REACTOR_REST_CACHE` | `String` | `Build` | — | — | Prefix for the Rest build cache limit variables. |
-| `REST_WORKERS` | `Integer` | `Build` | — | — | Worker cap for the Rest parallel compile and walk fan-out; zero, unset or invalid uses memory-aware adaptive sizing. |
-| `LandTestJobs` | `Integer` | `Test` | — | — | Worker cap for the Rest test compile and extension pools; zero, unset or invalid uses memory-aware adaptive sizing. |
-| `ProductFlavor` | `String` | `Build` | — | — | Product flavor selected by the build tooling. |
-| `LAND_MODEL_WRITE` | `Boolean` | `Test` | `false` | — | Rest model write switch used by tests. |
-| `LAND_SERVE_GENERATED` | `Path` | `Test` | — | — | Generated serve entry override for tests. |
-| `LAND_TEST_BROWSER_MODE` | `String` | `Test` | — | — | Automation browser mode for tests. |
-| `REST_BINARY_PATH` | `Path` | `Runtime` | — | — | Rest CLI binary path override. |
+| `LAND_REACTOR_REST_CACHE` | `String` | `Build` | - | - | Prefix for the Rest build cache limit variables. |
+| `REST_WORKERS` | `Integer` | `Build` | - | - | Worker cap for the Rest parallel compile and walk fan-out; zero, unset or invalid uses memory-aware adaptive sizing. |
+| `LandTestJobs` | `Integer` | `Test` | - | - | Worker cap for the Rest test compile and extension pools; zero, unset or invalid uses memory-aware adaptive sizing. |
+| `ProductFlavor` | `String` | `Build` | - | - | Product flavor selected by the build tooling. |
+| `LAND_MODEL_WRITE` | `Boolean` | `Test` | `false` | - | Rest model write switch used by tests. |
+| `LAND_SERVE_GENERATED` | `Path` | `Test` | - | - | Generated serve entry override for tests. |
+| `LAND_TEST_BROWSER_MODE` | `String` | `Test` | - | - | Automation browser mode for tests. |
+| `REST_BINARY_PATH` | `Path` | `Runtime` | - | - | Rest CLI binary path override. |
 
 ### Mountain (22)
 
 | Variable | Kind | Scope | Default | Allowed | Documentation |
 | --- | --- | --- | --- | --- | --- |
-| `LAND_RUNTIME_WORKERS` | `Integer` | `Runtime` | — | — | Multi-thread Tokio worker count for the Mountain boot runtime; default available parallelism clamped 1..=512. |
-| `LAND_RUNTIME_MAX_BLOCKING` | `Integer` | `Runtime` | `64` | — | Blocking-pool thread cap for the Mountain boot runtime; clamped 1..=512. |
-| `LAND_REACTOR_LANES_INTERACTIVE_CAPACITY` | `Integer` | `Runtime` | `64` | — | Bounded execution lanes interactive capacity; invalid or zero values are ignored. |
-| `LAND_REACTOR_LANES_NORMAL_CAPACITY` | `Integer` | `Runtime` | `128` | — | Bounded execution lanes normal capacity; invalid or zero values are ignored. |
-| `LAND_REACTOR_LANES_BACKGROUND_CAPACITY` | `Integer` | `Runtime` | `32` | — | Bounded execution lanes background capacity; invalid or zero values are ignored. |
-| `LAND_TAURI_PROFILE_ACL` | `Boolean` | `Build` | `false` | — | Opt-in per-profile Tauri ACL table. |
-| `LAND_REPL_PORT` | `Integer` | `Test` | — | — | Mountain REPL port for the test harness. |
-| `LAND_REPL_TIMEOUT_MS` | `Integer` | `Test` | — | — | Mountain REPL timeout in milliseconds for the test harness. |
-| `LAND_REPL_REQUIRE` | `String` | `Test` | — | — | Mountain REPL prelude requirement for the test harness. |
-| `MOUNTAIN_APP_BINARY` | `Path` | `Test` | — | — | Packaged Mountain binary override for first-launch tests. |
-| `TierCommandEventBroadcast` | `String` | `Baked` | `Off` | — | Command event broadcast tier; runtime value wins over the baked build-only input. |
-| `Boot` | `Boolean` | `Build` | `false` | — | Boot switch for the Mountain boot path. |
-| `HotReload` | `Boolean` | `Build` | `true` | — | Hot reload switch for the Mountain development host. |
-| `Inspect` | `String` | `Build` | `1` | — | Inspect mode value for the Mountain host. |
-| `Install` | `Boolean` | `Build` | `true` | — | Install switch for the Mountain build profile. |
-| `LiveReloadPort` | `Integer` | `Build` | `8129` | — | Live reload port for the Mountain development host. |
-| `NetworkCocoonPort` | `Integer` | `Build` | `50052` | — | Cocoon network port for the Mountain host. |
-| `NetworkMountainPort` | `Integer` | `Build` | `50051` | — | Mountain network port for the Mountain host. |
-| `Pack` | `String` | `Build` | — | — | Pack selection for the Mountain build profile. |
-| `ProductApplicationName` | `String` | `Build` | `fiddee` | — | Product application name baked into the Mountain build profile. |
-| `ProductDataFolderName` | `String` | `Build` | `.fiddee` | — | Product data folder name baked into the Mountain build profile. |
-| `ProductEmbedderIdentifier` | `String` | `Build` | `fiddee-desktop` | — | Product embedder identifier baked into the Mountain build profile. |
+| `LAND_RUNTIME_WORKERS` | `Integer` | `Runtime` | - | - | Multi-thread Tokio worker count for the Mountain boot runtime; default available parallelism clamped 1..=512. |
+| `LAND_RUNTIME_MAX_BLOCKING` | `Integer` | `Runtime` | `64` | - | Blocking-pool thread cap for the Mountain boot runtime; clamped 1..=512. |
+| `LAND_REACTOR_LANES_INTERACTIVE_CAPACITY` | `Integer` | `Runtime` | `64` | - | Bounded execution lanes interactive capacity; invalid or zero values are ignored. |
+| `LAND_REACTOR_LANES_NORMAL_CAPACITY` | `Integer` | `Runtime` | `128` | - | Bounded execution lanes normal capacity; invalid or zero values are ignored. |
+| `LAND_REACTOR_LANES_BACKGROUND_CAPACITY` | `Integer` | `Runtime` | `32` | - | Bounded execution lanes background capacity; invalid or zero values are ignored. |
+| `LAND_TAURI_PROFILE_ACL` | `Boolean` | `Build` | `false` | - | Opt-in per-profile Tauri ACL table. |
+| `LAND_REPL_PORT` | `Integer` | `Test` | - | - | Mountain REPL port for the test harness. |
+| `LAND_REPL_TIMEOUT_MS` | `Integer` | `Test` | - | - | Mountain REPL timeout in milliseconds for the test harness. |
+| `LAND_REPL_REQUIRE` | `String` | `Test` | - | - | Mountain REPL prelude requirement for the test harness. |
+| `MOUNTAIN_APP_BINARY` | `Path` | `Test` | - | - | Packaged Mountain binary override for first-launch tests. |
+| `TierCommandEventBroadcast` | `String` | `Baked` | `Off` | - | Command event broadcast tier; runtime value wins over the baked build-only input. |
+| `Boot` | `Boolean` | `Build` | `false` | - | Boot switch for the Mountain boot path. |
+| `HotReload` | `Boolean` | `Build` | `true` | - | Hot reload switch for the Mountain development host. |
+| `Inspect` | `String` | `Build` | `1` | - | Inspect mode value for the Mountain host. |
+| `Install` | `Boolean` | `Build` | `true` | - | Install switch for the Mountain build profile. |
+| `LiveReloadPort` | `Integer` | `Build` | `8129` | - | Live reload port for the Mountain development host. |
+| `NetworkCocoonPort` | `Integer` | `Build` | `50052` | - | Cocoon network port for the Mountain host. |
+| `NetworkMountainPort` | `Integer` | `Build` | `50051` | - | Mountain network port for the Mountain host. |
+| `Pack` | `String` | `Build` | - | - | Pack selection for the Mountain build profile. |
+| `ProductApplicationName` | `String` | `Build` | `fiddee` | - | Product application name baked into the Mountain build profile. |
+| `ProductDataFolderName` | `String` | `Build` | `.fiddee` | - | Product data folder name baked into the Mountain build profile. |
+| `ProductEmbedderIdentifier` | `String` | `Build` | `fiddee-desktop` | - | Product embedder identifier baked into the Mountain build profile. |
 
 ### Maintain (7)
 
 | Variable | Kind | Scope | Default | Allowed | Documentation |
 | --- | --- | --- | --- | --- | --- |
-| `MAINTAIN_WORKERS` | `Integer` | `Runtime` | — | — | Worker cap for Maintain and Rest rayon and tokio pools; zero, unset or invalid uses memory-aware adaptive sizing. |
-| `LAND_ASSET_WORKERS` | `Integer` | `Build` | — | — | Worker cap for the Maintain asset materialization copy lane; zero, unset or invalid uses memory-aware adaptive sizing. |
-| `LAND_QUERY_MODE` | `String` | `Build` | — | — | Maintain Intake query mode. |
+| `MAINTAIN_WORKERS` | `Integer` | `Runtime` | - | - | Worker cap for Maintain and Rest rayon and tokio pools; zero, unset or invalid uses memory-aware adaptive sizing. |
+| `LAND_ASSET_WORKERS` | `Integer` | `Build` | - | - | Worker cap for the Maintain asset materialization copy lane; zero, unset or invalid uses memory-aware adaptive sizing. |
+| `LAND_QUERY_MODE` | `String` | `Build` | - | - | Maintain Intake query mode. |
 | `LAND_BUILD_GC` | `Enum` | `Build` | `off` | `"apply", "dry-run", "report", "off"` | Build garbage collection hook mode. |
-| `LAND_BUILD_GC_KEEP` | `Integer` | `Build` | — | — | Incremental sessions kept by the build garbage collection hook. |
-| `Profile` | `String` | `Build` | — | — | Land build profile name; release profiles mark production runs. |
-| `TAURI_CLI` | `Path` | `Build` | — | — | Tauri CLI executable override for toolchain probes. |
+| `LAND_BUILD_GC_KEEP` | `Integer` | `Build` | - | - | Incremental sessions kept by the build garbage collection hook. |
+| `Profile` | `String` | `Build` | - | - | Land build profile name; release profiles mark production runs. |
+| `TAURI_CLI` | `Path` | `Build` | - | - | Tauri CLI executable override for toolchain probes. |
 
 ### Cargo (10)
 
 | Variable | Kind | Scope | Default | Allowed | Documentation |
 | --- | --- | --- | --- | --- | --- |
-| `CARGO_BUILD_JOBS` | `Integer` | `Build` | — | — | Explicit Cargo job cap passed to build children; zero, unset or invalid uses memory-aware adaptive sizing. |
-| `CARGO_MANIFEST_DIR` | `Path` | `Build` | — | — | Cargo crate manifest directory available to build scripts and tests. |
-| `CARGO_TARGET_DIR` | `Path` | `Build` | — | — | Cargo target directory override used by the fact scan cache. |
-| `OUT_DIR` | `Path` | `Build` | — | — | Cargo build-script output directory. |
-| `CARGO_PKG_VERSION` | `String` | `Build` | — | — | Cargo package version available at compile time. |
-| `CARGO_PKG_NAME` | `String` | `Build` | — | — | Cargo package name available at compile time. |
-| `CARGO` | `Path` | `Build` | — | — | Cargo executable override for toolchain probes and build launchers. |
-| `RUSTC` | `Path` | `Build` | — | — | rustc executable override for toolchain probes. |
-| `RUSTDOC` | `Path` | `Build` | — | — | rustdoc executable override for documentation verification. |
-| `RUSTUP_TOOLCHAIN` | `String` | `Build` | — | — | Rust toolchain channel override for cargo, rustc and rustdoc probes. |
+| `CARGO_BUILD_JOBS` | `Integer` | `Build` | - | - | Explicit Cargo job cap passed to build children; zero, unset or invalid uses memory-aware adaptive sizing. |
+| `CARGO_MANIFEST_DIR` | `Path` | `Build` | - | - | Cargo crate manifest directory available to build scripts and tests. |
+| `CARGO_TARGET_DIR` | `Path` | `Build` | - | - | Cargo target directory override used by the fact scan cache. |
+| `OUT_DIR` | `Path` | `Build` | - | - | Cargo build-script output directory. |
+| `CARGO_PKG_VERSION` | `String` | `Build` | - | - | Cargo package version available at compile time. |
+| `CARGO_PKG_NAME` | `String` | `Build` | - | - | Cargo package name available at compile time. |
+| `CARGO` | `Path` | `Build` | - | - | Cargo executable override for toolchain probes and build launchers. |
+| `RUSTC` | `Path` | `Build` | - | - | rustc executable override for toolchain probes. |
+| `RUSTDOC` | `Path` | `Build` | - | - | rustdoc executable override for documentation verification. |
+| `RUSTUP_TOOLCHAIN` | `String` | `Build` | - | - | Rust toolchain channel override for cargo, rustc and rustdoc probes. |
 
 ### Grove (1)
 
 | Variable | Kind | Scope | Default | Allowed | Documentation |
 | --- | --- | --- | --- | --- | --- |
-| `MountainWebSocketSecret` | `String` | `Runtime` | — | — | Shared secret for the Mountain WebSocket transport. |
+| `MountainWebSocketSecret` | `String` | `Runtime` | - | - | Shared secret for the Mountain WebSocket transport. |
 
 ### SideCar (3)
 
 | Variable | Kind | Scope | Default | Allowed | Documentation |
 | --- | --- | --- | --- | --- | --- |
-| `LandTree` | `Path` | `Build` | — | — | SideCar serve tree root override. |
-| `Node` | `Path` | `Build` | — | — | Node executable override for toolchain probes and the SideCar serve binary. |
-| `Port` | `Integer` | `Build` | — | — | SideCar serve port override. |
+| `LandTree` | `Path` | `Build` | - | - | SideCar serve tree root override. |
+| `Node` | `Path` | `Build` | - | - | Node executable override for toolchain probes and the SideCar serve binary. |
+| `Port` | `Integer` | `Build` | - | - | SideCar serve port override. |
 
 ### OS (14)
 
 | Variable | Kind | Scope | Default | Allowed | Documentation |
 | --- | --- | --- | --- | --- | --- |
-| `PATHEXT` | `String` | `Process` | — | — | Windows executable suffix list used to resolve Node. |
-| `PATH` | `String` | `Process` | — | — | Process executable search path. |
-| `HOME` | `Path` | `Process` | — | — | POSIX home directory used for dev log discovery. |
-| `APPDATA` | `Path` | `Process` | — | — | Windows roaming application data directory. |
-| `XDG_DATA_HOME` | `Path` | `Process` | — | — | XDG data home directory. |
-| `LANG` | `String` | `Process` | — | — | Locale language for NLS. |
-| `LC_ALL` | `String` | `Process` | — | — | Locale override for NLS. |
-| `VSLANG` | `String` | `Process` | — | — | VS Code display language override. |
-| `HOST` | `String` | `Process` | — | — | Host name for debug host detection. |
-| `PORT` | `Integer` | `Process` | — | — | Process port for the test harness vendor server. |
-| `VCINSTALLDIR` | `Path` | `Build` | — | — | Visual C++ installation root used for MSVC capability probes. |
-| `VSINSTALLDIR` | `Path` | `Build` | — | — | Visual Studio installation root used for MSVC capability probes. |
-| `VCToolsInstallDir` | `Path` | `Build` | — | — | Visual C++ tools installation root used for MSVC capability probes. |
-| `LLVM_CONFIG` | `Path` | `Build` | — | — | llvm-config executable override for LLVM capability probes. |
+| `PATHEXT` | `String` | `Process` | - | - | Windows executable suffix list used to resolve Node. |
+| `PATH` | `String` | `Process` | - | - | Process executable search path. |
+| `HOME` | `Path` | `Process` | - | - | POSIX home directory used for dev log discovery. |
+| `APPDATA` | `Path` | `Process` | - | - | Windows roaming application data directory. |
+| `XDG_DATA_HOME` | `Path` | `Process` | - | - | XDG data home directory. |
+| `LANG` | `String` | `Process` | - | - | Locale language for NLS. |
+| `LC_ALL` | `String` | `Process` | - | - | Locale override for NLS. |
+| `VSLANG` | `String` | `Process` | - | - | VS Code display language override. |
+| `HOST` | `String` | `Process` | - | - | Host name for debug host detection. |
+| `PORT` | `Integer` | `Process` | - | - | Process port for the test harness vendor server. |
+| `VCINSTALLDIR` | `Path` | `Build` | - | - | Visual C++ installation root used for MSVC capability probes. |
+| `VSINSTALLDIR` | `Path` | `Build` | - | - | Visual Studio installation root used for MSVC capability probes. |
+| `VCToolsInstallDir` | `Path` | `Build` | - | - | Visual C++ tools installation root used for MSVC capability probes. |
+| `LLVM_CONFIG` | `Path` | `Build` | - | - | llvm-config executable override for LLVM capability probes. |
 
 ### Air (6)
 
 | Variable | Kind | Scope | Default | Allowed | Documentation |
 | --- | --- | --- | --- | --- | --- |
-| `LAND_WINDOWS_UPDATER` | `Path` | `Runtime` | — | — | Windows updater executable override. |
-| `LAND_MACOS_INSTALL_DIR` | `Path` | `Runtime` | — | — | macOS install directory override for updates. |
-| `LAND_RPM_INSTALLER` | `Path` | `Runtime` | — | — | RPM installer executable override. |
-| `LAND_DEB_INSTALLER` | `Path` | `Runtime` | — | — | DEB installer executable override. |
-| `LAND_APPIMAGE_PATH` | `Path` | `Runtime` | — | — | Current AppImage path override. |
-| `LAND_UPDATE_PUBLIC_KEY` | `String` | `Runtime` | — | — | Base64 update signature public key override. |
+| `LAND_WINDOWS_UPDATER` | `Path` | `Runtime` | - | - | Windows updater executable override. |
+| `LAND_MACOS_INSTALL_DIR` | `Path` | `Runtime` | - | - | macOS install directory override for updates. |
+| `LAND_RPM_INSTALLER` | `Path` | `Runtime` | - | - | RPM installer executable override. |
+| `LAND_DEB_INSTALLER` | `Path` | `Runtime` | - | - | DEB installer executable override. |
+| `LAND_APPIMAGE_PATH` | `Path` | `Runtime` | - | - | Current AppImage path override. |
+| `LAND_UPDATE_PUBLIC_KEY` | `String` | `Runtime` | - | - | Base64 update signature public key override. |
 
 ### Node (5)
 
 | Variable | Kind | Scope | Default | Allowed | Documentation |
 | --- | --- | --- | --- | --- | --- |
-| `NODE_ENV` | `Enum` | `Process` | — | `"production", "development", "test"` | Node environment name; production marks a production run. |
-| `DEBUG` | `String` | `Process` | — | — | Node debug namespaces. |
-| `NODE_DEBUG` | `String` | `Process` | — | — | Node debug namespaces for the vendor test harness. |
-| `NPM` | `Path` | `Build` | — | — | npm executable override for host engine checks. |
-| `PNPM` | `Path` | `Build` | — | — | pnpm executable override for toolchain probes and launchers. |
+| `NODE_ENV` | `Enum` | `Process` | - | `"production", "development", "test"` | Node environment name; production marks a production run. |
+| `DEBUG` | `String` | `Process` | - | - | Node debug namespaces. |
+| `NODE_DEBUG` | `String` | `Process` | - | - | Node debug namespaces for the vendor test harness. |
+| `NPM` | `Path` | `Build` | - | - | npm executable override for host engine checks. |
+| `PNPM` | `Path` | `Build` | - | - | pnpm executable override for toolchain probes and launchers. |
 
 ### Test (1)
 
 | Variable | Kind | Scope | Default | Allowed | Documentation |
 | --- | --- | --- | --- | --- | --- |
-| `MOCHA_COLORS` | `Boolean` | `Process` | `false` | — | Mocha color switch. |
+| `MOCHA_COLORS` | `Boolean` | `Process` | `false` | - | Mocha color switch. |
 
 ### Cocoon (34)
 
 | Variable | Kind | Scope | Default | Allowed | Documentation |
 | --- | --- | --- | --- | --- | --- |
-| `LAND_ACTIVATION_MARKER` | `Path` | `Test` | — | — | Activation marker file for extension-host tests. |
-| `LAND_PARITY_MARKER` | `Path` | `Test` | — | — | Parity marker file for extension-host tests. |
-| `LAND_INIT_MARKER` | `Path` | `Test` | — | — | Initialization marker file for extension-host tests. |
-| `LAND_HANDSHAKE_MARKER` | `Path` | `Test` | — | — | Handshake marker file for extension-host tests. |
-| `LAND_VSCODE_OUT` | `Path` | `Runtime` | — | — | Cocoon output directory override. |
-| `LAND_INIT_DATA_FILE` | `Path` | `Runtime` | — | — | Init-data file override for Cocoon. |
-| `LAND_ENVIRONMENT_DESCRIPTOR` | `String` | `Runtime` | — | — | Serialized environment descriptor for init-data assembly. |
-| `LAND_STORAGE_HOME` | `Path` | `Runtime` | — | — | Cocoon storage home override. |
-| `LAND_LOGS_DIR` | `Path` | `Runtime` | — | — | Cocoon logs directory override. |
-| `LAND_NORMALIZED_EXTENSIONS_FILE` | `Path` | `Runtime` | — | — | Normalized extension inventory file override. |
-| `LAND_EXTENSION_DIRS` | `String` | `Runtime` | — | — | Colon-separated extension directories override. |
-| `LAND_EXTENSION_DELTA_FILE` | `Path` | `Runtime` | — | — | Extension delta file override for the Cocoon drive. |
-| `LAND_SHIM_EXIT_AFTER_MS` | `Integer` | `Runtime` | — | — | Delayed exit for the Cocoon shim in milliseconds. |
-| `LAND_DRIVE_DELAY_MS` | `Integer` | `Runtime` | — | — | Drive startup delay in milliseconds. |
-| `LAND_ACTIVATE_EVENT` | `String` | `Runtime` | — | — | Activation event override for the Cocoon drive. |
-| `LAND_MOUNTAIN_GRPC` | `String` | `Runtime` | — | — | Full Mountain gRPC address override. |
-| `MOUNTAIN_GRPC_HOST` | `String` | `Runtime` | `127.0.0.1` | — | Mountain gRPC host. |
-| `MOUNTAIN_GRPC_PORT` | `Integer` | `Runtime` | — | — | Mountain gRPC port. |
-| `MOUNTAIN_TLS_CA` | `Path` | `Runtime` | — | — | Mountain TLS certificate authority path. |
-| `VINE_AUTH_TOKEN` | `String` | `Runtime` | — | — | Vine relay authorization token. |
-| `COCOON_GRPC_PORT` | `Integer` | `Runtime` | — | — | Cocoon gRPC stream port. |
-| `VSCODE_NLS_CONFIG` | `String` | `Runtime` | — | — | VS Code NLS configuration JSON. |
-| `VSCODE_EXTHOST_IPC_HOOK` | `String` | `Runtime` | — | — | VS Code extension host IPC hook path. |
-| `VSCODE_PARENT_PID` | `Integer` | `Runtime` | — | — | Parent process ID of the extension host. |
-| `VSCODE_WILL_SEND_MESSAGE_PORT` | `Boolean` | `Runtime` | `false` | — | Whether VS Code sends the message port handshake. |
-| `Mend` | `String` | `Runtime` | `short` | — | Cocoon LandFix log mode or comma-separated tag allowlist; off, short or long select a mode. |
-| `ProductCommit` | `String` | `Runtime` | — | — | Product commit override for init-data. |
-| `ProductQuality` | `String` | `Runtime` | — | — | Product quality override for init-data. |
-| `ProductVersion` | `String` | `Runtime` | — | — | Product version override for init-data. |
-| `ProductURLProtocol` | `String` | `Runtime` | — | — | Product URL protocol override. |
-| `DebugServer` | `String` | `Runtime` | — | — | Cocoon debug server mode. |
-| `DebugServerPort` | `Integer` | `Runtime` | — | — | Cocoon debug server port. |
-| `DebugServerPortCocoon` | `Integer` | `Runtime` | — | — | Cocoon debug server Cocoon port. |
-| `DebugServerPortMountain` | `Integer` | `Runtime` | — | — | Cocoon debug server Mountain port. |
+| `LAND_ACTIVATION_MARKER` | `Path` | `Test` | - | - | Activation marker file for extension-host tests. |
+| `LAND_PARITY_MARKER` | `Path` | `Test` | - | - | Parity marker file for extension-host tests. |
+| `LAND_INIT_MARKER` | `Path` | `Test` | - | - | Initialization marker file for extension-host tests. |
+| `LAND_HANDSHAKE_MARKER` | `Path` | `Test` | - | - | Handshake marker file for extension-host tests. |
+| `LAND_VSCODE_OUT` | `Path` | `Runtime` | - | - | Cocoon output directory override. |
+| `LAND_INIT_DATA_FILE` | `Path` | `Runtime` | - | - | Init-data file override for Cocoon. |
+| `LAND_ENVIRONMENT_DESCRIPTOR` | `String` | `Runtime` | - | - | Serialized environment descriptor for init-data assembly. |
+| `LAND_STORAGE_HOME` | `Path` | `Runtime` | - | - | Cocoon storage home override. |
+| `LAND_LOGS_DIR` | `Path` | `Runtime` | - | - | Cocoon logs directory override. |
+| `LAND_NORMALIZED_EXTENSIONS_FILE` | `Path` | `Runtime` | - | - | Normalized extension inventory file override. |
+| `LAND_EXTENSION_DIRS` | `String` | `Runtime` | - | - | Colon-separated extension directories override. |
+| `LAND_EXTENSION_DELTA_FILE` | `Path` | `Runtime` | - | - | Extension delta file override for the Cocoon drive. |
+| `LAND_SHIM_EXIT_AFTER_MS` | `Integer` | `Runtime` | - | - | Delayed exit for the Cocoon shim in milliseconds. |
+| `LAND_DRIVE_DELAY_MS` | `Integer` | `Runtime` | - | - | Drive startup delay in milliseconds. |
+| `LAND_ACTIVATE_EVENT` | `String` | `Runtime` | - | - | Activation event override for the Cocoon drive. |
+| `LAND_MOUNTAIN_GRPC` | `String` | `Runtime` | - | - | Full Mountain gRPC address override. |
+| `MOUNTAIN_GRPC_HOST` | `String` | `Runtime` | `127.0.0.1` | - | Mountain gRPC host. |
+| `MOUNTAIN_GRPC_PORT` | `Integer` | `Runtime` | - | - | Mountain gRPC port. |
+| `MOUNTAIN_TLS_CA` | `Path` | `Runtime` | - | - | Mountain TLS certificate authority path. |
+| `VINE_AUTH_TOKEN` | `String` | `Runtime` | - | - | Vine relay authorization token. |
+| `COCOON_GRPC_PORT` | `Integer` | `Runtime` | - | - | Cocoon gRPC stream port. |
+| `VSCODE_NLS_CONFIG` | `String` | `Runtime` | - | - | VS Code NLS configuration JSON. |
+| `VSCODE_EXTHOST_IPC_HOOK` | `String` | `Runtime` | - | - | VS Code extension host IPC hook path. |
+| `VSCODE_PARENT_PID` | `Integer` | `Runtime` | - | - | Parent process ID of the extension host. |
+| `VSCODE_WILL_SEND_MESSAGE_PORT` | `Boolean` | `Runtime` | `false` | - | Whether VS Code sends the message port handshake. |
+| `Mend` | `String` | `Runtime` | `short` | - | Cocoon LandFix log mode or comma-separated tag allowlist; off, short or long select a mode. |
+| `ProductCommit` | `String` | `Runtime` | - | - | Product commit override for init-data. |
+| `ProductQuality` | `String` | `Runtime` | - | - | Product quality override for init-data. |
+| `ProductVersion` | `String` | `Runtime` | - | - | Product version override for init-data. |
+| `ProductURLProtocol` | `String` | `Runtime` | - | - | Product URL protocol override. |
+| `DebugServer` | `String` | `Runtime` | - | - | Cocoon debug server mode. |
+| `DebugServerPort` | `Integer` | `Runtime` | - | - | Cocoon debug server port. |
+| `DebugServerPortCocoon` | `Integer` | `Runtime` | - | - | Cocoon debug server Cocoon port. |
+| `DebugServerPortMountain` | `Integer` | `Runtime` | - | - | Cocoon debug server Mountain port. |
 
 ### Wind (9)
 
 | Variable | Kind | Scope | Default | Allowed | Documentation |
 | --- | --- | --- | --- | --- | --- |
-| `VSCODE_SMOKE_TEST_DRIVER` | `Boolean` | `Runtime` | `false` | — | VS Code smoke-test driver opt-in. |
-| `PROD` | `Boolean` | `BuildDefine` | `false` | — | Build define marking a production bundle. |
-| `DEV` | `Boolean` | `BuildDefine` | `false` | — | Build define marking a development bundle. |
-| `Disable` | `Boolean` | `BuildDefine` | `false` | — | Build define disabling optional features. |
-| `DisableUIFixes` | `Boolean` | `BuildDefine` | `false` | — | Build define disabling UI fixes. |
-| `Render` | `Boolean` | `BuildDefine` | `true` | — | Build define enabling renderer features. |
-| `Smoke` | `Boolean` | `BuildDefine` | `false` | — | Build define enabling the smoke-test driver. |
-| `Capture` | `Boolean` | `BuildDefine` | `true` | — | Build define enabling telemetry span capture. |
-| `Emit` | `Boolean` | `BuildDefine` | `true` | — | Build define enabling telemetry emission. |
+| `VSCODE_SMOKE_TEST_DRIVER` | `Boolean` | `Runtime` | `false` | - | VS Code smoke-test driver opt-in. |
+| `PROD` | `Boolean` | `BuildDefine` | `false` | - | Build define marking a production bundle. |
+| `DEV` | `Boolean` | `BuildDefine` | `false` | - | Build define marking a development bundle. |
+| `Disable` | `Boolean` | `BuildDefine` | `false` | - | Build define disabling optional features. |
+| `DisableUIFixes` | `Boolean` | `BuildDefine` | `false` | - | Build define disabling UI fixes. |
+| `Render` | `Boolean` | `BuildDefine` | `true` | - | Build define enabling renderer features. |
+| `Smoke` | `Boolean` | `BuildDefine` | `false` | - | Build define enabling the smoke-test driver. |
+| `Capture` | `Boolean` | `BuildDefine` | `true` | - | Build define enabling telemetry span capture. |
+| `Emit` | `Boolean` | `BuildDefine` | `true` | - | Build define enabling telemetry emission. |
 
 ### Sky (1)
 
 | Variable | Kind | Scope | Default | Allowed | Documentation |
 | --- | --- | --- | --- | --- | --- |
-| `__DEV__` | `Boolean` | `BuildDefine` | `false` | — | Development flag used for injected tier overrides. |
+| `__DEV__` | `Boolean` | `BuildDefine` | `false` | - | Development flag used for injected tier overrides. |
 
 ---
 

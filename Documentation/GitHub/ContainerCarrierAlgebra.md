@@ -32,7 +32,7 @@ Related: [Architecture](Architecture.md),
 | `Entity<Row = Nest>` | Carrier entity enum variants `Container(Row)`, `Link(RelationRow)`, `Facet(Facet)`, `Channel(Channel)`, `Placeholder(Placeholder)`, `Atom(Atom)`; `EntityKind::Enum`, `EntityCarrier = Carrier<EntitySort>`. `Atom` variants: Value, Literal, Data, Bytes, Text, Number, Bool, Null, Tuple, List, Map, Set, Option, Result, Either. |
 | `Universe` / `Nest` | `Universe = Container<UniverseSubject>` with `UniverseFields::Struct { CarrierSorts, Graph, Schema, Mechanisms, Connectors, Projections, Boundaries, Store, Members }` and `Validate_Membership`/`Excludes_Self`/`Sort_Count`; `Nest = Container<ContainerKind>` with `ContainerFields { Kind, Label }` (`ContainerBody` retired). |
 | `ContainerRef` / `ContainerGraph` | `ContainerRef::Resolved(EntityID, TypeTag) | Inline(Atom) | Pending(PlaceholderID)`; `ContainerGraph { Containers: Vec<ContainerRef>, Links: Vec<RelationRow> }` with `New`/`Members_Of`/`Children_Of`/`Is_Acyclic`/`Validate`/`Len`/`Is_Empty`; `Members { Parent, Rows }` with `Of(Parent, &[RelationRow])`/`Len`/`Is_Empty`/`Contains`/`Validate` (`Children` folded into `Members`); `NodeKind::Enum` closed. |
-| Macros | `Carrier::Define_Container_Kind!` defines a Kind over Container slots; `Common::Notice::Define_Notice_Kind!` defines a Common domain subject Kind over the same row. |
+| Macros | `Carrier::Define_Container_Kind!` defines a Kind over Container slots; `Common::Define_Notice_Kind!` defines a Common domain subject Kind over the same row. |
 
 Closed domain enums are typed: `NoticeStatus`, `NoticeFacet`, `ChannelKind`,
 relation markers, `PlaceholderState`, `ContainerDimension`. `Slot` is a

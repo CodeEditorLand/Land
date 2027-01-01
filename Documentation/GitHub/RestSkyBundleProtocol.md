@@ -105,15 +105,15 @@ The requirement is not "make [`Sky`][Sky] 🌌 call Vite with more inputs". It
 
 | Step | [Maintain][Maintain] 💪🏻                     | [Rest][Rest] ⛱️                  | [Sky][Sky] 🌌                     | Tauri/Mountain          |
 | ---- | ------------------------------------------- | -------------------------------- | --------------------------------- | ----------------------- |
-| 1    | Resolve profile/route into one plan row     | —                                | —                                 | —                       |
-| 2    | Write `BundleRequest` / pass explicit flags | —                                | —                                 | —                       |
-| 3    | —                                           | Use the compiled platform tree   | —                                 | —                       |
-| 4    | —                                           | Plan graph + apply shims         | —                                 | —                       |
-| 5    | —                                           | Bundle graph + manifest (atomic) | —                                 | —                       |
-| 6    | Validate manifest/files/hashes              | —                                | —                                 | —                       |
-| 7    | Pass `LAND_REST_BUNDLE_MANIFEST`            | —                                | Read manifest                     | —                       |
-| 8    | —                                           | —                                | Emit page + overlays, copy bundle | —                       |
-| 9    | —                                           | —                                | —                                 | Embed frontend + bundle |
+| 1    | Resolve profile/route into one plan row     | -                                | -                                 | -                       |
+| 2    | Write `BundleRequest` / pass explicit flags | -                                | -                                 | -                       |
+| 3    | -                                           | Use the compiled platform tree   | -                                 | -                       |
+| 4    | -                                           | Plan graph + apply shims         | -                                 | -                       |
+| 5    | -                                           | Bundle graph + manifest (atomic) | -                                 | -                       |
+| 6    | Validate manifest/files/hashes              | -                                | -                                 | -                       |
+| 7    | Pass `LAND_REST_BUNDLE_MANIFEST`            | -                                | Read manifest                     | -                       |
+| 8    | -                                           | -                                | Emit page + overlays, copy bundle | -                       |
+| 9    | -                                           | -                                | -                                 | Embed frontend + bundle |
 
 ### 1.2 Central decision table
 
@@ -200,7 +200,7 @@ Maintain                 Rest                         Sky
    |                      |                            | 11. Tauri embed
 ```
 
-### 3.1 Step 1 — [Maintain][Maintain] 💪🏻 resolves the build plan
+### 3.1 Step 1 - [Maintain][Maintain] 💪🏻 resolves the build plan
 
 [`Maintain`][Maintain] 💪🏻 is the only actor that reads the build profile and
 route. It resolves `Profile -> Route -> Variant -> Mode` and writes an explicit
@@ -217,7 +217,7 @@ Required policy:
 - `variant` is selected here (for example `electron` for Tauri desktop).
 - `entry` is a logical entry name, not a path chosen by [`Sky`][Sky] 🌌.
 
-### 3.2 Step 2 — BundleRequest ([Maintain][Maintain] 💪🏻 → [Rest][Rest] ⛱️)
+### 3.2 Step 2 - BundleRequest ([Maintain][Maintain] 💪🏻 → [Rest][Rest] ⛱️)
 
 The request is a JSON document, passed by path (`--Request <path>`) or by the
 `LAND_REST_BUNDLE_REQUEST` environment variable:
@@ -254,7 +254,7 @@ The request is a JSON document, passed by path (`--Request <path>`) or by the
 invalid mode, or `mode=bundled` with a non-bundled entry. [`Rest`][Rest] ⛱️ MUST
 NOT read the Land profile or route environment to guess missing fields.
 
-### 3.3 Step 3 — [Rest][Rest] ⛱️ compile
+### 3.3 Step 3 - [Rest][Rest] ⛱️ compile
 
 `WorkbenchBundle` does **not** compile the platform tree; it requires the
 compiled tree to already exist (produced by `Rest server`/`Rest Compile`):
@@ -266,7 +266,7 @@ compiled tree to already exist (produced by `Rest server`/`Rest Compile`):
 `Bundle::Workbench::Fn` resolves the tree from the working directory's known
 layouts and refuses a missing compiled tree or missing entry as `Err`.
 
-### 3.4 Step 4 — [Rest][Rest] ⛱️ plan
+### 3.4 Step 4 - [Rest][Rest] ⛱️ plan
 
 `Bundle::Workbench::Fn` selects the requested entry and its reachable graph:
 
@@ -290,7 +290,7 @@ are public. Runtime assets that are resolved by `FileAccess` or
 in the compiled tree at `/Static/Application/`; the current producer does not
 copy them into the bundle.
 
-### 3.5 Step 5 — [Rest][Rest] ⛱️ bundle
+### 3.5 Step 5 - [Rest][Rest] ⛱️ bundle
 
 [`Rest`][Rest] ⛱️ bundles with its Rolldown path:
 
@@ -302,7 +302,7 @@ copy them into the bundle.
 - The manifest lists every file the bundle produced (`Collect_Files`), sorted by
   path; `manifest.json` is written last.
 
-### 3.6 Step 6 — Atomic publish
+### 3.6 Step 6 - Atomic publish
 
 [`Rest`][Rest] ⛱️ writes the complete bundle into a sibling staging directory
 (`.<name>.staging-<pid>`), writes `manifest.json` there, and publishes by
@@ -310,14 +310,14 @@ renaming the staging directory onto `<Out>` (moving any previous tree aside and
 restoring it if the rename fails). It does not expose a manifest until every
 file in that manifest exists, and it keeps no `current` pointer.
 
-### 3.7 Step 7 — BundleReceipt ([Rest][Rest] ⛱️ → [Maintain][Maintain] 💪🏻)
+### 3.7 Step 7 - BundleReceipt ([Rest][Rest] ⛱️ → [Maintain][Maintain] 💪🏻)
 
 There is no receipt document: `Rest WorkbenchBundle` prints
 `workbench-bundle\tmanifest=<path>\tfiles=<n>\tentry=<name>` and returns the
 published `Manifest`. [Maintain][Maintain] 💪🏻 reads and validates
 `<Out>/manifest.json` directly; the manifest is the handoff.
 
-### 3.8 Step 8 — [Maintain][Maintain] 💪🏻 validates
+### 3.8 Step 8 - [Maintain][Maintain] 💪🏻 validates
 
 Before invoking [`Sky`][Sky] 🌌, [`Maintain`][Maintain] 💪🏻 MUST:
 
@@ -338,7 +338,7 @@ Before invoking [`Sky`][Sky] 🌌, [`Maintain`][Maintain] 💪🏻 MUST:
 A validation failure fails the build. There is no silent fallback to
 `mode=modules` in a bundled profile.
 
-### 3.9 Step 9–10 — [Sky][Sky] 🌌 consumes the manifest
+### 3.9 Step 9–10 - [Sky][Sky] 🌌 consumes the manifest
 
 [`Sky`][Sky] 🌌 reads the manifest and emits a page whose workbench bootstrap
 is:
@@ -371,7 +371,7 @@ copies it into `Target/RestBundle/<variant>/` (the `/RestBundle/...` URL space)
 so the Tauri frontend contains it. [`Sky`][Sky] 🌌 continues to bundle only its
 own shell, [Wind][Wind] 🍃 UI, Worker UI, and overlay code.
 
-### 3.10 Step 11 — Tauri embed
+### 3.10 Step 11 - Tauri embed
 
 [`Mountain`][Mountain] ⛰️/Tauri embeds the final frontend including
 `Target/frontend/RestBundle/`. The `Prepare_Frontend` step copies all

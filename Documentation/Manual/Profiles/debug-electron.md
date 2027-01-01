@@ -43,7 +43,7 @@ The shell's default flavor list is `Full`. It applies when you build through `--
 | Icon variant | Full (`full`) |
 | Cargo profile | `dev` |
 | Cargo features | `FeatureCore, DebugREPL, DevLog` |
-| Pack | — |
+| Pack | - |
 | Boot | `false` |
 | Rest product | `Desktop` |
 
@@ -99,7 +99,7 @@ The shell's default flavor list is `Full`. It applies when you build through `--
 | `LandPreset` | `Electron` |
 | `Variant` | `Electron` |
 | `Product` | `Desktop` |
-| `Pack` | — |
+| `Pack` | - |
 | `Boot` | `false` |
 | `NODE_ENV` | `development` |
 | `NODE_VERSION` | `22` |

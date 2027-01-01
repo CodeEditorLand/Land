@@ -179,8 +179,6 @@ const P169: &str = "Substrate/Constructive/Source/Requirement/Binary.rs";
 const P170: &str = "Substrate/Constructive/Source/Requirement/Declaration/Table.rs";
 const P171: &str = "Substrate/Constructive/Source/Requirement/Declaration/Validate.rs";
 const P172: &str = "Substrate/Constructive/Source/Requirement/Declaration.rs";
-const P173: &str = "Substrate/Constructive/Source/Requirement/Requirements_Test/Models/Mountain.rs";
-const P174: &str = "Substrate/Constructive/Source/Requirement/Requirements_Test/Models/Surface.rs";
 const P175: &str = "Substrate/Constructive/Source/Requirement/Requirements_Test/Models.rs";
 const P176: &str = "Substrate/Constructive/Source/Requirement/Requirements_Test/Repository.rs";
 const P177: &str = "Substrate/Constructive/Source/Requirement/Requirements_Test/Store.rs";
@@ -534,8 +532,6 @@ const P524: &str = "Substrate/Kernel/Source/Carried.rs";
 const P525: &str = "Substrate/Kernel/Source/Fix.rs";
 const P526: &str = "Substrate/Kernel/Source/For.rs";
 const P527: &str = "Substrate/Kernel/Source/Group.rs";
-const P528: &str = "Substrate/Kernel/Source/Identity/Checks.rs";
-const P529: &str = "Substrate/Kernel/Source/Identity/Digests.rs";
 const P530: &str = "Substrate/Kernel/Source/Identity.rs";
 const P531: &str = "Substrate/Kernel/Source/Lens.rs";
 const P532: &str = "Substrate/Kernel/Source/Library.rs";
@@ -624,8 +620,6 @@ const P614: &str = "Substrate/Operational/Test/Reduce.rs";
 const P615: &str = "Substrate/Projective/Source/Carrier.rs";
 const P616: &str = "Substrate/Projective/Source/File.rs";
 const P617: &str = "Substrate/Projective/Source/Library.rs";
-const P618: &str = "Substrate/Projective/Source/Render/Cells.rs";
-const P619: &str = "Substrate/Projective/Source/Render/Tables.rs";
 const P620: &str = "Substrate/Projective/Source/Render/Text.rs";
 const P621: &str = "Substrate/Projective/Source/Render.rs";
 const P622: &str = "Substrate/Projective/Test/File/Scratch.rs";
@@ -1185,6 +1179,7 @@ const P1175: &str = "Substrate/Hosted/Source/Platform/Process/Supervisor/Runtime
 const P1176: &str = "Substrate/Tabular/Source/Query/Filter/Predicate.rs";
 const P1177: &str = "Substrate/Tabular/Source/Record/Codec.rs";
 const P1178: &str = "Substrate/Tabular/Test/Codec.rs";
+const P1179: &str = "Substrate/Factory/Source/Global/Compile/Source.rs";
 
 pub static FILES: &[ModuleFileRow::Struct] = &[
 	ModuleFileRow::Struct { Path: P0, Modules: &["AtlasNodeBody", "CoordinateBody", "MaterialBody", "ProposalBody"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
@@ -1355,8 +1350,6 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 	ModuleFileRow::Struct { Path: P170, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P171, Modules: &["Tests"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P172, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-	ModuleFileRow::Struct { Path: P173, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-	ModuleFileRow::Struct { Path: P174, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P175, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P176, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P177, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
@@ -1710,8 +1703,6 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 	ModuleFileRow::Struct { Path: P525, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P526, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P527, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-	ModuleFileRow::Struct { Path: P528, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-	ModuleFileRow::Struct { Path: P529, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P530, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P531, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P532, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
@@ -1800,8 +1791,6 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 	ModuleFileRow::Struct { Path: P615, Modules: &["ProjectionBody", "ProjectionColumnBody", "ProjectionPlanBody", "RenderCellBody"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P616, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P617, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-	ModuleFileRow::Struct { Path: P618, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-	ModuleFileRow::Struct { Path: P619, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P620, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P621, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P622, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
@@ -2360,4 +2349,5 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 	ModuleFileRow::Struct { Path: P1176, Modules: &["Operator"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P1177, Modules: &["Value"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P1178, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
+	ModuleFileRow::Struct { Path: P1179, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 ];

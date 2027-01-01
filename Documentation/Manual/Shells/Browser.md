@@ -13,7 +13,7 @@
 
 Use the Browser shell when the workbench should run in a normal browser and be served from the [Rest][Rest] ⛱️ and [Sky][Sky] 🌌 output without a native Tauri window.
 
-This shell uses the workbench entry `Element/Sky/Source/Workbench/Browser.astro` and the shell page `Element/Sky/Source/Shell/Browser.astro`. With no `--Flavor`, it selects the default flavor list Default (no overlay), resolves the **Default** icon, and lands on `R1`. Its default pack and boot values are — and `false`.
+This shell uses the workbench entry `Element/Sky/Source/Workbench/Browser.astro` and the shell page `Element/Sky/Source/Shell/Browser.astro`. With no `--Flavor`, it selects the default flavor list Default (no overlay), resolves the **Default** icon, and lands on `R1`. Its default pack and boot values are - and `false`.
 
 ## How this shell operates
 
@@ -23,7 +23,7 @@ The app runs in a browser. There is no Tauri native window; the workbench is ser
 
 The shell page is `Element/Sky/Source/Shell/Browser.astro` and the workbench entry is `Element/Sky/Source/Workbench/Browser.astro`.
 
-With no `--Flavor`, this shell selects Default (no overlay). Its default resolution sets Pack=—, Boot=`false`, LandRoute=`R1`, TierIPC=`Mountain`, TierExtensionHost=`Process`, TierWebSocket=`Disabled`, and TierRemoteProcedureCall=`gRPC`.
+With no `--Flavor`, this shell selects Default (no overlay). Its default resolution sets Pack=-, Boot=`false`, LandRoute=`R1`, TierIPC=`Mountain`, TierExtensionHost=`Process`, TierWebSocket=`Disabled`, and TierRemoteProcedureCall=`gRPC`.
 
 | Property | Value |
 | --- | --- |
@@ -33,7 +33,7 @@ With no `--Flavor`, this shell selects Default (no overlay). Its default resolut
 | Icon variant | Default (`default`) |
 | Shell page | `Element/Sky/Source/Shell/Browser.astro` |
 | Workbench entry | `Element/Sky/Source/Workbench/Browser.astro` |
-| Pack | — |
+| Pack | - |
 | Boot | `false` |
 | LandRoute | `R1` |
 

@@ -22,7 +22,7 @@ This flavor uses the **Bundled** icon (`bundled`). It is the default for 4 shell
 | Overlay key | Value |
 | --- | --- |
 | `Boot` | `false` |
-| `Pack` | — |
+| `Pack` | - |
 
 | Key | Value |
 | --- | --- |

@@ -46,7 +46,7 @@ The shell's default flavor list is `RustOnly`. It applies when you build through
 | Icon variant | Reactor (`reactor`) |
 | Cargo profile | `release` |
 | Cargo features | `FeatureCore, ReactorBackend` |
-| Pack | — |
+| Pack | - |
 | Boot | `false` |
 | Rest product | `Server` |
 
@@ -102,7 +102,7 @@ The shell's default flavor list is `RustOnly`. It applies when you build through
 | `LandPreset` | `Server` |
 | `Variant` | `Mountain` |
 | `Product` | `Server` |
-| `Pack` | — |
+| `Pack` | - |
 | `Boot` | `false` |
 | `IconVariant` | `reactor` |
 | `NODE_ENV` | `production` |
@@ -132,7 +132,7 @@ cargo land-check-production-server-reactor
 
 The native binary is `Element/Mountain/Target/release/Mountain` (`.exe` on Windows). The Tauri bundle is under `Element/Mountain/Target/release/bundle/`. Run from the app directory; resource resolution is relative to the executable.
 
-The shell is `Mountain` and the workbench entry is `Server`. The resolved Pack=— and Boot=`false` decide whether the bundled workbench is loaded directly.
+The shell is `Mountain` and the workbench entry is `Server`. The resolved Pack=- and Boot=`false` decide whether the bundled workbench is loaded directly.
 
 - [Build manual index](../README.md)
 - [All build profiles](README.md)

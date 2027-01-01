@@ -13,7 +13,7 @@
 
 Use the Node shell for headless, server and worker routes that need a Node process rather than a desktop window.
 
-This shell uses the workbench entry `Element/Sky/Source/Workbench/Default.astro` and the shell page `Element/Sky/Source/Shell/Node.astro`. With no `--Flavor`, it selects the default flavor list `NodeFirst`, resolves the **NodeFirst** icon, and lands on `R33`. Its default pack and boot values are — and `false`.
+This shell uses the workbench entry `Element/Sky/Source/Workbench/Default.astro` and the shell page `Element/Sky/Source/Shell/Node.astro`. With no `--Flavor`, it selects the default flavor list `NodeFirst`, resolves the **NodeFirst** icon, and lands on `R33`. Its default pack and boot values are - and `false`.
 
 ## How this shell operates
 
@@ -23,7 +23,7 @@ The app runs as a Node process. It can serve the workbench over HTTP and/or host
 
 The shell page is `Element/Sky/Source/Shell/Node.astro` and the workbench entry is `Element/Sky/Source/Workbench/Default.astro`.
 
-With no `--Flavor`, this shell selects `NodeFirst`. Its default resolution sets Pack=—, Boot=`false`, LandRoute=`R33`, TierIPC=`Node`, TierExtensionHost=`Process`, TierWebSocket=`Disabled`, and TierRemoteProcedureCall=`gRPC`.
+With no `--Flavor`, this shell selects `NodeFirst`. Its default resolution sets Pack=-, Boot=`false`, LandRoute=`R33`, TierIPC=`Node`, TierExtensionHost=`Process`, TierWebSocket=`Disabled`, and TierRemoteProcedureCall=`gRPC`.
 
 | Property | Value |
 | --- | --- |
@@ -33,7 +33,7 @@ With no `--Flavor`, this shell selects `NodeFirst`. Its default resolution sets 
 | Icon variant | NodeFirst (`nodefirst`) |
 | Shell page | `Element/Sky/Source/Shell/Node.astro` |
 | Workbench entry | `Element/Sky/Source/Workbench/Default.astro` |
-| Pack | — |
+| Pack | - |
 | Boot | `false` |
 | LandRoute | `R33` |
 

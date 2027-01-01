@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Round` rows: `{ Round, Input, State, Settled }` — which round ran, the
+//! - `Round` rows: `{ Round, Input, State, Settled }` - which round ran, the
 //!   digest of the input it consumed, the state hash it produced and whether
 //!   the state stopped moving (`Settled` = the fixed point was reached).
 //! - `Advance(<Store>) -> <Round>`: `Input` MUST cover every family's table

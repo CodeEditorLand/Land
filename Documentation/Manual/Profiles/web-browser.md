@@ -43,7 +43,7 @@ The shell's default flavor list is Default (no overlay). It applies when you bui
 | Icon variant | Default (`default`) |
 | Cargo profile | `release` |
 | Cargo features | `FeatureCore` |
-| Pack | — |
+| Pack | - |
 | Boot | `false` |
 | Rest product | `Server` |
 
@@ -99,7 +99,7 @@ The shell's default flavor list is Default (no overlay). It applies when you bui
 | `LandPreset` | `ServerBrowser` |
 | `Variant` | `Browser` |
 | `Product` | `Server` |
-| `Pack` | — |
+| `Pack` | - |
 | `Boot` | `false` |
 | `NODE_ENV` | `production` |
 | `NODE_VERSION` | `22` |

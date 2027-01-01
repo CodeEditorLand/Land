@@ -1216,6 +1216,14 @@ const P1202: &str = "Element/Maintain/Test/Format/Generated.rs";
 
 const P1203: &str = "Element/Maintain/Configuration/Source/Validate/Check/Alembic_Register.rs";
 
+const P1204: &str = "Element/Maintain/Configuration/Source/Validate/Rust_Source.rs";
+const P1205: &str = "Element/Maintain/Configuration/Source/Validate/Check/Connective_Match_Arms.rs";
+const P1206: &str = "Element/Maintain/Configuration/Source/Validate/Check/Factory_Shape_Definition.rs";
+const P1207: &str = "Element/Maintain/Configuration/Source/Validate/Check/Store_Domain_Names.rs";
+const P1208: &str = "Element/Maintain/Configuration/Source/Validate/Check/Store_Seal_Scratch.rs";
+const P1209: &str = "Element/Maintain/Configuration/Source/Validate/Check/Store_Terminal_Defaults.rs";
+const P1210: &str = "Element/Maintain/Configuration/Source/Validate/Check/Tabular_Template_Lexeme.rs";
+
 pub static FILES: &[ModuleFileRow::Struct] = &[
 	ModuleFileRow::Struct { Path: P0, Modules: &["Tests"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P1, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
@@ -2416,4 +2424,11 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 	ModuleFileRow::Struct { Path: P1201, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
 	ModuleFileRow::Struct { Path: P1202, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
 	ModuleFileRow::Struct { Path: P1203, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
+	ModuleFileRow::Struct { Path: P1204, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
+	ModuleFileRow::Struct { Path: P1205, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
+	ModuleFileRow::Struct { Path: P1206, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
+	ModuleFileRow::Struct { Path: P1207, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
+	ModuleFileRow::Struct { Path: P1208, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
+	ModuleFileRow::Struct { Path: P1209, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
+	ModuleFileRow::Struct { Path: P1210, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 ];

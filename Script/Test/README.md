@@ -207,7 +207,7 @@ current staging code emits schema 2 (the earlier schema 1 is still accepted):
 - `kind`: `test` today. Only `test`/`unit` are runnable; other kinds are
   reported `not_applicable`.
 - `host` (schema 2): `{node, browser, electron, electronOnly}` booleans from
-  Rest's `Test::Stage::Classify` — which upstream unit runners select the module
+  Rest's `Test::Stage::Classify` - which upstream unit runners select the module
   and can load its direct requirements. The Node lane treats the true keys as
   explicit host eligibility, so `host.node: false` modules (CSS or `electron`
   imports, browser/electron layers, named exclusions) are reported
@@ -219,7 +219,7 @@ current staging code emits schema 2 (the earlier schema 1 is still accepted):
   `source`, `compiled`, `status`, `bytes`, `selector`, `summary` and
   `requirements` are ignored by the runner but tolerated.
 - `roots`, `harness`, `generator`: recorded in the report metadata; the runner
-  never scans the tree for tests — only manifest entries are considered.
+  never scans the tree for tests - only manifest entries are considered.
 
 ### Tolerant parsing (schema in flux)
 
@@ -319,7 +319,7 @@ to be 1 with a warning. Tolerated aliases:
 ### Dependency choice
 
 Root `package.json` now pins `mocha: "12.0.3"` and `sinon: "22.1.0"` as
-devDependencies — the versions already present in the workspace pnpm store.
+devDependencies - the versions already present in the workspace pnpm store.
 Upstream pins Mocha 10.8.2 / sinon 12; Mocha 12.0.3 was verified compatible with
 the upstream event-loading protocol, TDD interface, globals and grep semantics
 in the self-tests. `sinon` 22.1.0 is linked at the root so compiled upstream

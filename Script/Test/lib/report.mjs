@@ -73,12 +73,12 @@
  * applicability overlay (present when the overlay ran).
  *
  * Optional provenance fields assigned by the Node lane:
- * - `applicability: { schema, profile, digest, matched }` — the declarative
+ * - `applicability: { schema, profile, digest, matched }` - the declarative
  *   overlay profile (`land.test.applicability.v1`), its file SHA-256 and the
  *   number of failed tests classified as `not_applicable`.
  * - `nodeRuntime: { source: "sidecar"|"explicit"|"process", executable,
- *   version, major, triple? }` — the Node executable that ran the lane.
- * - `shards: { count, index }` — shard assignment; `index: null` on a merged
+ *   version, major, triple? }` - the Node executable that ran the lane.
+ * - `shards: { count, index }` - shard assignment; `index: null` on a merged
  *   report produced by `mergeShardReports`.
  *
  * `mergeShardReports(reports)` combines shard reports into one canonical
