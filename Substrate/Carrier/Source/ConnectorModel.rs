@@ -6,10 +6,14 @@
 //!   descriptor: `ConnectorFields::Struct { Kind, From, To, Protocol, Boundary
 //!   }`; the relational class uses `Link<R>` instead, and the opt-in crossing
 //!   descriptor is owned by `Hosted::Boundary::Descriptor`.
+//!   `Validate_Connector` refuses an empty source, target or protocol;
+//!   `Boundary` is the optional crossed boundary identity.
 //! - `Projection = Container<ProjectionSubject>` is the projection descriptor:
 //!   `ProjectionFields::Struct { Kind, Source, Target, Generator, Realization,
 //!   Idempotent, Digest }`; projections are homomorphisms of the Notice/Link
 //!   graph and never hand-maintained inventories.
+//!   `Validate_Projection` refuses an empty source, target, generator,
+//!   realization or digest.
 //! - Closed families `ConnectorKind::Enum` and `ProjectionKind::Enum` carry
 //!   ALL/As_Str/From_Str.
 //!
@@ -57,10 +61,28 @@ pub mod ConnectorFields {
 		pub Boundary: String,
 	}
 }
+
+/// Validates one connector descriptor: non-empty source, target and protocol;
+/// the crossed boundary identity stays optional.
+pub fn Validate_Connector(
+	Body: &ConnectorFields::Struct,
+) -> Result<(), String> {
+	if Body.From.trim().is_empty() {
+		return Err(String::from("connector: source must not be empty"));
+	}
+	if Body.To.trim().is_empty() {
+		return Err(String::from("connector: target must not be empty"));
+	}
+	if Body.Protocol.trim().is_empty() {
+		return Err(String::from("connector: protocol must not be empty"));
+	}
+	Ok(())
+}
 crate::Define_Container_Kind!(
 	ConnectorSubject,
 	"Connector",
-	ConnectorFields::Struct
+	ConnectorFields::Struct,
+	Validate_Connector
 );
 /// Typed connector descriptor: `Connector = Container<ConnectorSubject>`.
 pub type Connector = crate::Container<ConnectorSubject>;
