@@ -5,7 +5,7 @@
 //! - The compiled shared lexicon declares a non-empty set of uniquely named
 //!   shapes, every name is non-empty, and compilation is deterministic. The
 //!   authored Definition.rs parity ratchet is owned by Maintain Validate
-//!   (follow-up from task-117), not by a source-text scan here.
+//!   (`factory-shape-definition`), not by a source-text scan here.
 
 #[test]
 fn Fn() {

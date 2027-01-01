@@ -11,8 +11,9 @@
 //! - `Env::Derive` and `Env::Read_Keys` MUST stream large sources and `.env`
 //!   files, and skip a file whose UTF-8 read fails whole.
 //! - The generated requirements projection, the Store source domain-name scan
-//!   and the Tabular template lexeme gate are owned by Maintain Validate
-//!   (follow-up from task-117), not by ad-hoc source-text tests here.
+//!   (`store-domain-names`) and the Tabular template lexeme gate
+//!   (`tabular-template-lexeme`) are owned by Maintain Validate, not by
+//!   ad-hoc source-text tests here.
 //!
 //! ## Limits
 //!

@@ -200,8 +200,8 @@ catalog row.
   `Certificates.certificate.json` beside the conformance sources. `Fingerprint`
   covers the canonical derived-row digest plus every `.rs` file under
   `ReactorConformance/` and `Substrate/Reactor/Source/Conformance*`; `Derive`
-  validates schema version, generator, sorted unique `(surface, family)` rows,
-  counts, report totals/fidelity, exact-surface derivation and the conformance
+  validates schema version, generator, sorted unique `(endpoint, family)` rows,
+  counts, report totals/fidelity, exact-endpoint derivation and the conformance
   exactness rules (`exact` only for a behavioural certificate with at least one
   check and zero failed/unsupported/gaps; structural certificates never
   `Exact`). The certificate records `Metadata.Evidence = "RecordedManifestOnly"`

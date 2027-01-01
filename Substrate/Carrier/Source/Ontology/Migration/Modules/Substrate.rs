@@ -124,11 +124,6 @@ const P109: &str = "Substrate/Connective/Test/Cfg/Parse.rs";
 const P110: &str = "Substrate/Connective/Test/Cfg.rs";
 const P111: &str = "Substrate/Connective/Test/Environment/Support.rs";
 const P112: &str = "Substrate/Connective/Test/Environment.rs";
-const P113: &str = "Substrate/Connective/Test/Match_Arms/Support/Check.rs";
-const P114: &str = "Substrate/Connective/Test/Match_Arms/Support/Contract.rs";
-const P115: &str = "Substrate/Connective/Test/Match_Arms/Support/Scan.rs";
-const P116: &str = "Substrate/Connective/Test/Match_Arms/Support.rs";
-const P117: &str = "Substrate/Connective/Test/Match_Arms.rs";
 const P118: &str = "Substrate/Connective/Test/Regime.rs";
 const P119: &str = "Substrate/Connective/Test/Round/Assembly.rs";
 const P120: &str = "Substrate/Connective/Test/Round/Cell.rs";
@@ -1305,11 +1300,6 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 	ModuleFileRow::Struct { Path: P110, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
 	ModuleFileRow::Struct { Path: P111, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
 	ModuleFileRow::Struct { Path: P112, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-	ModuleFileRow::Struct { Path: P113, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-	ModuleFileRow::Struct { Path: P114, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-	ModuleFileRow::Struct { Path: P115, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-	ModuleFileRow::Struct { Path: P116, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-	ModuleFileRow::Struct { Path: P117, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
 	ModuleFileRow::Struct { Path: P118, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
 	ModuleFileRow::Struct { Path: P119, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
 	ModuleFileRow::Struct { Path: P120, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },

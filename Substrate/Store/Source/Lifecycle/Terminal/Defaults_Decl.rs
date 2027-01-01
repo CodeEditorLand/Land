@@ -115,7 +115,16 @@ pub(super) fn Fn() -> Vec<Type> {
 			"Mountain",
 			"Quit",
 			"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/\
-			 UserData/Update/QuitAndInstall.rs:35",
+			 UserData/Update/QuitAndInstall.rs:71",
+			"0",
+			Steps,
+		),
+		Row::Fn(
+			"UpdateQuitAndInstallAir",
+			"Mountain",
+			"Quit",
+			"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/\
+			 UserData/Update/QuitAndInstall.rs:56",
 			"0",
 			Steps,
 		),
@@ -151,7 +160,7 @@ pub(super) fn Fn() -> Vec<Type> {
 			"Cocoon",
 			"Timeout",
 			"Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/\
-			 Main.ts:831",
+			 Main.ts:832",
 			"0",
 			&["CocoonCleanup"],
 		),
@@ -160,7 +169,7 @@ pub(super) fn Fn() -> Vec<Type> {
 			"Cocoon",
 			"Signal",
 			"Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/\
-			 Main.ts:1081",
+			 Main.ts:1083",
 			"0",
 			&["CocoonCleanup"],
 		),
@@ -169,7 +178,7 @@ pub(super) fn Fn() -> Vec<Type> {
 			"Cocoon",
 			"Signal",
 			"Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/\
-			 Main.ts:1087",
+			 Main.ts:1089",
 			"0",
 			&["CocoonCleanup"],
 		),
@@ -178,7 +187,7 @@ pub(super) fn Fn() -> Vec<Type> {
 			"Cocoon",
 			"Signal",
 			"Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/\
-			 Main.ts:1103",
+			 Main.ts:1105",
 			"0",
 			&["CocoonCleanup"],
 		),
@@ -187,7 +196,7 @@ pub(super) fn Fn() -> Vec<Type> {
 			"Cocoon",
 			"Signal",
 			"Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/\
-			 Main.ts:1109",
+			 Main.ts:1111",
 			"0",
 			&["CocoonCleanup"],
 		),
@@ -196,7 +205,7 @@ pub(super) fn Fn() -> Vec<Type> {
 			"Cocoon",
 			"Timeout",
 			"Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/\
-			 Main.ts:1127",
+			 Main.ts:1130",
 			"0",
 			&["CocoonCleanup"],
 		),

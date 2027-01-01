@@ -1,6 +1,6 @@
 //! # Reactor::Conformance::Verdict: outcome of one conformance check
 
-/// Outcome of comparing one surface behaviour against its oracle.
+/// Outcome of comparing one endpoint behaviour against its oracle.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Verdict {
 	/// The implementation matched the oracle.

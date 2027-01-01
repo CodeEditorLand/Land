@@ -13,7 +13,7 @@
 //!   MUST refuse a mismatch naming both digests (mechanism: `Result`).
 //! - `Seal::Known(<At>, <Table>, <ID>)` MUST return whether the row exists.
 //! - The seal/scratch architecture ratchets are owned by Maintain Validate
-//!   (follow-up task from task-117), not by ad-hoc source scans in this test.
+//!   (`store-seal-scratch`), not by ad-hoc source scans in this test.
 //!
 //! ## Limits
 //!

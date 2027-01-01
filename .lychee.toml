@@ -11,40 +11,42 @@ extensions = [
 ]
 
 # Exclude certain patterns
+#
+# Values are Rust regular expressions matched anywhere in the normalized link
+# URL string (scheme and host are lowercased, path case is preserved), so every
+# host and path boundary is anchored explicitly and literal dots are escaped.
 exclude = [
-	# Local development links
-	"http://localhost:*",
-	"http://127.0.0.1:*",
+	# Local development links: loopback hosts on either scheme and any port.
+	"^https?://localhost(:[0-9]+)?([/?#]|$)",
+	"^https?://127\\.0\\.0\\.1(:[0-9]+)?([/?#]|$)",
+	"^https?://\\[::1\\](:[0-9]+)?([/?#]|$)",
 
 	# Email links
-	"mailto:*",
+	"^mailto:",
 
-	# Internal rust-doc links
-	"rust/doc/",
+	# Internal rust-doc links: aggregate `Documentation/Rust` and per-Element
+	# `Element/<Name>/Documentation/Rust` trees. Match whole `doc`, `debug` and
+	# `release` path segments; `Rust` is case-sensitive and prose such as
+	# `Documentation/Rust/README.md` stays checked.
+	"(^|/)Documentation/Rust/(doc|debug|release)([/?#]|$)",
 
-	"Documentation/Rust/doc",
-	"Documentation/Rust/debug",
-	"Documentation/Rust/release",
-
-	"Element/*/Documentation/Rust/doc",
-	"Element/*/Documentation/Rust/debug",
-	"Element/*/Documentation/Rust/release",
-
-	"effect-ts.github.io",
+	# Effect-TS documentation host
+	"^https?://(www\\.)?effect-ts\\.github\\.io(:[0-9]+)?([/?#]|$)",
 
 	# VS Code internal links
-	"vscode-workbench",
-	"workbench/contrib/chat",
+	"(^|/)vscode-workbench([/?#]|$)",
+	"(^|/)workbench/contrib/chat([/?#]|$)",
 
-	# Build artifacts
-	"/debug/build/",
-	"/target/debug/build/",
+	# Cargo build artifacts: `target/debug/build` (root `Target` and lowercase
+	# `target` Cargo workspaces)
+	"(^|/)(target|Target)/debug/build([/?#]|$)",
 
 	# Placeholder/example links
-	"example.com",
+	"^https?://([^/?#]*\\.)?example\\.com(:[0-9]+)?([/?#]|$)",
 ]
 
-# Allow redirects
+# Only check `https` and `http` links; local `file` and `mailto` links are
+# skipped by the scheme filter before URL exclusions apply.
 scheme = ["https", "http"]
 
 # Request timeout in seconds

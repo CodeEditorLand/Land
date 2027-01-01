@@ -1,11 +1,15 @@
-//! # Reactor::Schema::DescriptorKind: Container row Kind for one routing schema descriptor
+//! # Reactor::Schema::DescriptorKind: Container row Kind for one routing projection descriptor
 //!
 //! ## Contract
 //!
 //! - `DescriptorKind` implements the canonical `Carrier::Kind` with `Body = Descriptor`;
 //!   `DescriptorContainer = Carrier::Container<DescriptorKind>` is the one canonical
-//!   Container row carrying a routing schema descriptor, and `DescriptorNotice` is its
-//!   Item-role alias.
+//!   Container row carrying a routing schema projection descriptor, and
+//!   `DescriptorNotice` is its Item-role alias.
+//! - The routing projection row is derived from the canonical
+//!   `Common::Notice::SurfaceDescriptor` Container row
+//!   (`Container<SurfaceKind>`); this Kind carries the routing classification,
+//!   not a parallel surface descriptor authority.
 //! - `Descriptor::Into_Container(NoticeID)` wraps one descriptor body with its identity
 //!   and canonical Carrier slots; no parallel descriptor row type is defined.
 //!

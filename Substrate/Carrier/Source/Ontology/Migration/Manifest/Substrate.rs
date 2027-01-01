@@ -55,9 +55,6 @@ const P41: &str = "Substrate/Compositional/Source/Graph/Vocabulary/Edge.rs";
 const P42: &str = "Substrate/Compositional/Source/Graph/Vocabulary/Node.rs";
 const P43: &str = "Substrate/Compositional/Source/Graph/Vocabulary/Port_Direction.rs";
 const P44: &str = "Substrate/Compositional/Source/Graph/Vocabulary/Port_Kind.rs";
-const P45: &str = "Substrate/Connective/Test/Match_Arms/Support/Contract/Duplicate.rs";
-const P46: &str = "Substrate/Connective/Test/Match_Arms/Support/Contract/Kind.rs";
-const P47: &str = "Substrate/Connective/Test/Match_Arms/Support/Contract/Token.rs";
 const P48: &str = "Substrate/Console/Source/Carrier.rs";
 const P49: &str = "Substrate/Console/Source/DevLog/State/DedupState.rs";
 const P50: &str = "Substrate/Constructive/Source/Carrier.rs";
@@ -787,9 +784,6 @@ pub static ENTRIES: &[MigrationEntry::Struct] = &[
 	MigrationEntry::Struct { ID: "Compositional::Graph::Vocabulary::Node::Enum", CanonicalName: "VocabularyNode", OldPath: P42, NewPath: None, Declaration: DeclarationKind::Enum::Enum, Origin: DeclarationOrigin::Enum::Authored, Classification: "Migrated_RenamePropagate_Modality_GenericInner", Dependencies: &[], Fields: &[] },
 	MigrationEntry::Struct { ID: "Compositional::Graph::Vocabulary::Port_Direction::Enum", CanonicalName: "VocabularyPort_Direction", OldPath: P43, NewPath: None, Declaration: DeclarationKind::Enum::Enum, Origin: DeclarationOrigin::Enum::Authored, Classification: "Migrated_RenamePropagate_Modality_GenericInner", Dependencies: &[], Fields: &[] },
 	MigrationEntry::Struct { ID: "Compositional::Graph::Vocabulary::Port_Kind::Enum", CanonicalName: "VocabularyPort_Kind", OldPath: P44, NewPath: None, Declaration: DeclarationKind::Enum::Enum, Origin: DeclarationOrigin::Enum::Authored, Classification: "Migrated_RenamePropagate_Modality_GenericInner", Dependencies: &[], Fields: &[] },
-	MigrationEntry::Struct { ID: "Connective::Test::Match_Arms::Support::Contract::Duplicate::Struct", CanonicalName: "ContractDuplicate", OldPath: P45, NewPath: None, Declaration: DeclarationKind::Enum::Struct, Origin: DeclarationOrigin::Enum::Test, Classification: "Test_RenamePropagate_Container_GenericInner", Dependencies: &[], Fields: &[] },
-	MigrationEntry::Struct { ID: "Connective::Test::Match_Arms::Support::Contract::Kind::Enum", CanonicalName: "ContractKindEnum", OldPath: P46, NewPath: None, Declaration: DeclarationKind::Enum::Enum, Origin: DeclarationOrigin::Enum::Test, Classification: "Test_RenamePropagate_Modality_GenericInner", Dependencies: &[], Fields: &[] },
-	MigrationEntry::Struct { ID: "Connective::Test::Match_Arms::Support::Contract::Token::Struct", CanonicalName: "ContractToken", OldPath: P47, NewPath: None, Declaration: DeclarationKind::Enum::Struct, Origin: DeclarationOrigin::Enum::Test, Classification: "Test_RenamePropagate_Property_GenericInner", Dependencies: &[], Fields: &[] },
 	MigrationEntry::Struct { ID: "Console::Carrier::TelemetrySpanBody::Struct", CanonicalName: "CarrierTelemetrySpanBody", OldPath: P48, NewPath: None, Declaration: DeclarationKind::Enum::Struct, Origin: DeclarationOrigin::Enum::Authored, Classification: "Migrated_RenamePropagate_Container_GenericInner", Dependencies: &[], Fields: &[] },
 	MigrationEntry::Struct { ID: "Console::Carrier::TelemetrySpanRow", CanonicalName: "TelemetrySpanRow", OldPath: P48, NewPath: None, Declaration: DeclarationKind::Enum::Alias, Origin: DeclarationOrigin::Enum::Authored, Classification: "Reviewed_Unchanged_Container", Dependencies: &[], Fields: &[] },
 	MigrationEntry::Struct { ID: "Console::Carrier::TelemetryEventBody::Struct", CanonicalName: "CarrierTelemetryEventBody", OldPath: P48, NewPath: None, Declaration: DeclarationKind::Enum::Struct, Origin: DeclarationOrigin::Enum::Authored, Classification: "Migrated_RenamePropagate_Container_GenericInner", Dependencies: &[], Fields: &[] },

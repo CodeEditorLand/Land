@@ -2,16 +2,19 @@
 
 use super::Verdict;
 
-/// One named case of one surface in one family and its verdict.
+/// One named case of one endpoint in one family and its verdict.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Check {
-	/// Case name, unique within a suite's surface.
+	/// Case name, unique within a suite's endpoint.
 	pub name:String,
 
-	/// Surface under test, e.g. a wire, method or event name.
-	pub surface:String,
+	/// Canonical endpoint under test: the `Endpoint::name` of one
+	/// `crate::Routing::Endpoint` (`Reactor::Routing::Endpoint`), for example a
+	/// wire, method or event name; a descriptor identity when the check covers a
+	/// schema descriptor.
+	pub endpoint:String,
 
-	/// Domain family the surface belongs to, e.g. `FileSystem`.
+	/// Domain family the endpoint belongs to, e.g. `FileSystem`.
 	pub family:String,
 
 	/// Outcome of the check.
@@ -23,7 +26,7 @@ impl Check {
 	pub fn new(
 		name:impl Into<String>,
 
-		surface:impl Into<String>,
+		endpoint:impl Into<String>,
 
 		family:impl Into<String>,
 
@@ -32,7 +35,7 @@ impl Check {
 		Self {
 			name:name.into(),
 
-			surface:surface.into(),
+			endpoint:endpoint.into(),
 
 			family:family.into(),
 
@@ -44,50 +47,50 @@ impl Check {
 	pub fn Passed(
 		name:impl Into<String>,
 
-		surface:impl Into<String>,
+		endpoint:impl Into<String>,
 
 		family:impl Into<String>,
 	) -> Self {
-		Self::new(name, surface, family, Verdict::Passed)
+		Self::new(name, endpoint, family, Verdict::Passed)
 	}
 
 	/// Build a failing check with expected/actual detail.
 	pub fn Failed(
 		name:impl Into<String>,
 
-		surface:impl Into<String>,
+		endpoint:impl Into<String>,
 
 		family:impl Into<String>,
 
 		detail:impl Into<String>,
 	) -> Self {
-		Self::new(name, surface, family, Verdict::Failed(detail.into()))
+		Self::new(name, endpoint, family, Verdict::Failed(detail.into()))
 	}
 
 	/// Build a check whose oracle is not available yet.
 	pub fn Unsupported(
 		name:impl Into<String>,
 
-		surface:impl Into<String>,
+		endpoint:impl Into<String>,
 
 		family:impl Into<String>,
 
 		detail:impl Into<String>,
 	) -> Self {
-		Self::new(name, surface, family, Verdict::Unsupported(detail.into()))
+		Self::new(name, endpoint, family, Verdict::Unsupported(detail.into()))
 	}
 
-	/// Build a check for a surface with no implementation or route.
+	/// Build a check for an endpoint with no implementation or route.
 	pub fn Gap(
 		name:impl Into<String>,
 
-		surface:impl Into<String>,
+		endpoint:impl Into<String>,
 
 		family:impl Into<String>,
 
 		detail:impl Into<String>,
 	) -> Self {
-		Self::new(name, surface, family, Verdict::Gap(detail.into()))
+		Self::new(name, endpoint, family, Verdict::Gap(detail.into()))
 	}
 
 	/// Whether the check passed.

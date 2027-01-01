@@ -1,12 +1,22 @@
-//! # Reactor::Schema: canonical typed surface schema
+//! # Reactor::Schema: routing projection of the canonical surface schema
 //!
 //! ## Contract
 //!
-//! - A `Descriptor` is one typed surface row: stable `id`, source `plane`,
-//!   `mechanism`, `namespace`, `name`, optional parsed `Signature`, routing
-//!   `Contract`, optional `Capability` and `Fallback`, `provider` and `source`
-//!   provenance. Text fields are owned `String`s so descriptors can be compiled
-//!   from embedded JSON facts without leaking memory or losing verbatim text.
+//! - `Reactor::Schema` is formally the routing projection of the canonical
+//!   surface Container row (`Common::Notice::SurfaceDescriptor` =
+//!   `Container<SurfaceKind>`); the canonical row owns surface identity and
+//!   descriptor metadata, and this plane adds only the routing classification
+//!   (parsed `Signature`, routing `Contract`, `Capability`/`Fallback`, `Plane`
+//!   and `Mechanism`). It is not a second surface authority and MUST NOT carry
+//!   a hand-maintained descriptor table: consumers compile it from the
+//!   generated canonical `SurfaceDescriptor` rows plus typed signature facts
+//!   and compiled command tables (Mountain `IPC::ReactorSchema`).
+//! - A `Descriptor` is one typed routing projection row: stable `id`, source
+//!   `plane`, `mechanism`, `namespace`, `name`, optional parsed `Signature`,
+//!   routing `Contract`, optional `Capability` and `Fallback`, `provider` and
+//!   `source` provenance. Text fields are owned `String`s so descriptors can be
+//!   compiled from embedded JSON facts without leaking memory or losing
+//!   verbatim text.
 //! - `Signature::Parse` finds the opening `(` of the parameter list outside
 //!   comments and quoted strings, splits parameters at top-level commas only,
 //!   tracks `<>`, `()`, `{}` and `[]` nesting, skips quoted strings and
@@ -25,6 +35,10 @@
 //!
 //! - The schema plane describes surfaces and their observable shape; it does
 //!   not execute handlers or prove behavioural equivalence.
+//! - The projection never re-declares canonical surface identity: when a
+//!   canonical `SurfaceDescriptor` row changes, the projected routing row
+//!   follows it; fields not present on the canonical row are routing-only
+//!   classification.
 //! - `DescriptorKind`/`DescriptorContainer` adopt the canonical Carrier
 //!   Container row for schema descriptors; no parallel descriptor row type
 //!   exists.

@@ -5,11 +5,11 @@ use bbtree::unsync::BBTreeMap;
 use crate::Routing::Fidelity;
 use super::{Certificate, OracleKind, Suite, Verdict};
 
-/// One suite's contribution to a `(surface, family)` certificate.
+/// One suite's contribution to a `(endpoint, family)` certificate.
 struct Aggregate {
-	/// Canonical surface spelling of the group: the lexicographically smallest
+	/// Canonical endpoint spelling of the group: the lexicographically smallest
 	/// raw spelling that contributed a check.
-	surface:String,
+	endpoint:String,
 
 	/// Canonical family spelling of the group: the lexicographically smallest
 	/// raw spelling that contributed a check.
@@ -96,14 +96,14 @@ impl Report {
 		if self.is_exact() { Fidelity::Exact } else { Fidelity::Unverified }
 	}
 
-	/// Certificates aggregated per `(surface, family)` across every suite,
-	/// sorted ascending by `surface` then `family`.
+	/// Certificates aggregated per `(endpoint, family)` across every suite,
+	/// sorted ascending by `endpoint` then `family`.
 	///
-	/// `(surface, family)` identity is ASCII case-insensitive: spellings that
+	/// `(endpoint, family)` identity is ASCII case-insensitive: spellings that
 	/// differ only in ASCII letter case certify one canonical group, and every
 	/// check of every spelling is summed into that group so distinct routes
 	/// stay counted. The group reports the lexicographically smallest raw
-	/// surface and family spelling among its checks.
+	/// endpoint and family spelling among its checks.
 	pub fn certificates(&self) -> Vec<Certificate> {
 		let mut Aggregates:BBTreeMap<(String, String), Aggregate> =
 			BBTreeMap::new();
@@ -111,13 +111,13 @@ impl Report {
 		for suite in &self.suites {
 			for check in &suite.checks {
 				let Key = (
-					check.surface.to_ascii_lowercase(),
+					check.endpoint.to_ascii_lowercase(),
 					check.family.to_ascii_lowercase(),
 				);
 
 				let Aggregate = Aggregates.entry(Key).or_insert_with(|| {
 					Aggregate {
-						surface:check.surface.clone(),
+						endpoint:check.endpoint.clone(),
 						family:check.family.clone(),
 						suites:Vec::new(),
 						oracle:OracleKind::Structural,
@@ -129,8 +129,8 @@ impl Report {
 					}
 				});
 
-				if check.surface < Aggregate.surface {
-					Aggregate.surface = check.surface.clone();
+				if check.endpoint < Aggregate.endpoint {
+					Aggregate.endpoint = check.endpoint.clone();
 				}
 
 				if check.family < Aggregate.family {
@@ -162,7 +162,7 @@ impl Report {
 		let mut Rows:Vec<(String, String, Aggregate)> = Aggregates
 			.into_iter()
 			.map(|(_, Aggregate)| {
-				(Aggregate.surface.clone(), Aggregate.family.clone(), Aggregate)
+				(Aggregate.endpoint.clone(), Aggregate.family.clone(), Aggregate)
 			})
 			.collect();
 
@@ -171,13 +171,13 @@ impl Report {
 		});
 
 		Rows.into_iter()
-			.map(|(surface, family, Aggregate)| {
+			.map(|(endpoint, family, Aggregate)| {
 				let mut Suites = Aggregate.suites;
 
 				Suites.sort();
 
 				Certificate {
-					surface,
+					endpoint,
 					family,
 					suite:Suites.join(", "),
 					oracle:Aggregate.oracle,
@@ -202,11 +202,11 @@ impl Report {
 			.collect()
 	}
 
-	/// Fidelity earned by one surface across every family, matching `surface`
+	/// Fidelity earned by one endpoint across every family, matching `endpoint`
 	/// ASCII case-insensitively: `Exact` only when at least one check covers
-	/// the surface, every check for it passed, and at least one behavioural
+	/// the endpoint, every check for it passed, and at least one behavioural
 	/// suite covers it; otherwise `Unverified`.
-	pub fn fidelity_for(&self, surface:&str) -> Fidelity {
+	pub fn fidelity_for(&self, endpoint:&str) -> Fidelity {
 		let mut Checks = 0usize;
 
 		let mut All_Passed = true;
@@ -215,7 +215,7 @@ impl Report {
 
 		for suite in &self.suites {
 			for check in &suite.checks {
-				if !check.surface.eq_ignore_ascii_case(surface) {
+				if !check.endpoint.eq_ignore_ascii_case(endpoint) {
 					continue;
 				}
 

@@ -1,5 +1,13 @@
-# Lychee ignore list for Land repository
-# Patterns: URLs containing these will be skipped
+# Lychee ignore list for Land repository.
+#
+# Every non-blank line that does not start with `#` is a Rust regular expression
+# appended to the `exclude` regex set from `.lychee.toml` (`--exclude`). Lychee
+# matches each expression anywhere in the normalized URL string, so the patterns
+# below match host or path fragments. URL normalization lowercases the scheme
+# and host but keeps path case, so `CodeEditorLand` stays capitalised in paths.
+#
+# Loopback hosts, `mailto:` links and `example.com` are owned by the anchored
+# patterns in `.lychee.toml` `exclude`; do not duplicate them here.
 
 # GitHub shields.io badges are dynamic and may fail randomly
 https://img.shields.io/
@@ -18,14 +26,6 @@ https://ngi.eu
 # GitHub last-commit badges use github.com API which may 429
 https://github.com/CodeEditorLand/
 
-# Generic email or non-http links
-mailto:
-
-# Link text that looks like a URL but isn't
-# e.g. placeholder domains
-example.com
-localhost
-
 # BinaryRest (non-standard GitHub org)
 https://github.com/BinaryRest
 
@@ -42,13 +42,10 @@ https://www.npmjs.com/package/@tauri-apps/api
 
 # Variation selectors and Unicode in URLs
 
-# PlayForm URLs (lychee matches patterns against the host-lowercased URL, so
-# every pattern in this file is lowercase)
+# PlayForm URLs (URL normalization lowercases the host)
 https://playform.cloud
 
-# Loopback and placeholder hosts used in Rust tests/comments (lychee checks .rs)
-127.0.0.1
-\[::1\]
+# Placeholder hosts used in Rust tests/comments (lychee checks .rs)
 http://host/
 https://x/
 

@@ -62,12 +62,12 @@ fn Fn() {
 
 	assert_eq!(Gap.detail(), Some("no route"));
 
-	// Check constructors keep name, surface, family and verdict.
+	// Check constructors keep name, endpoint, family and verdict.
 	let Passed = Check::Passed("read/binary", "file:read", "FileSystem");
 
 	assert_eq!(Passed.name, "read/binary");
 
-	assert_eq!(Passed.surface, "file:read");
+	assert_eq!(Passed.endpoint, "file:read");
 
 	assert_eq!(Passed.family, "FileSystem");
 
@@ -295,7 +295,7 @@ fn Fn() {
 
 	// Clean report: behavioural FileSystem checks plus structural Routing
 	// invariants all pass. The report earns Exact overall, descriptor-style
-	// surfaces earn Exact across families, structural-only surfaces stay
+	// endpoints earn Exact across families, structural-only endpoints stay
 	// Unverified.
 	let Clean_Behavioural = Suite::new(
 		"Behaviour::FileSystem",
@@ -347,7 +347,7 @@ fn Fn() {
 
 	assert_eq!(Clean_Certificates.len(), 5);
 
-	assert_eq!(Clean_Certificates[0].surface, "file:read");
+	assert_eq!(Clean_Certificates[0].endpoint, "file:read");
 
 	assert_eq!(Clean_Certificates[0].family, "FileSystem");
 
@@ -375,7 +375,7 @@ fn Fn() {
 
 	assert_eq!(Clean_Certificates[0].fidelity(), Fidelity::Exact);
 
-	assert_eq!(Clean_Certificates[1].surface, "file:read");
+	assert_eq!(Clean_Certificates[1].endpoint, "file:read");
 
 	assert_eq!(Clean_Certificates[1].family, "Routing");
 
@@ -393,13 +393,13 @@ fn Fn() {
 
 	assert_eq!(Clean_Certificates[1].fidelity(), Fidelity::Unverified);
 
-	assert_eq!(Clean_Certificates[2].surface, "file:stat");
+	assert_eq!(Clean_Certificates[2].endpoint, "file:stat");
 
 	assert_eq!(Clean_Certificates[2].family, "FileSystem");
 
 	assert!(Clean_Certificates[2].is_exact());
 
-	assert_eq!(Clean_Certificates[3].surface, "rpc:gap");
+	assert_eq!(Clean_Certificates[3].endpoint, "rpc:gap");
 
 	assert_eq!(Clean_Certificates[3].family, "Routing");
 
@@ -407,7 +407,7 @@ fn Fn() {
 
 	assert_eq!(Clean_Certificates[3].fidelity(), Fidelity::Unverified);
 
-	assert_eq!(Clean_Certificates[4].surface, "rpc:invoke");
+	assert_eq!(Clean_Certificates[4].endpoint, "rpc:invoke");
 
 	assert_eq!(Clean_Certificates[4].family, "Routing");
 
@@ -416,7 +416,7 @@ fn Fn() {
 	assert_eq!(Clean_Certificates[4].fidelity(), Fidelity::Unverified);
 
 	// Behavioural coverage grants Exact across families; structural-only
-	// coverage and unknown surfaces never do.
+	// coverage and unknown endpoints never do.
 	assert_eq!(Clean.fidelity_for("file:read"), Fidelity::Exact);
 
 	assert_eq!(Clean.fidelity_for("file:stat"), Fidelity::Exact);
@@ -425,7 +425,7 @@ fn Fn() {
 
 	assert_eq!(Clean.fidelity_for("rpc:gap"), Fidelity::Unverified);
 
-	assert_eq!(Clean.fidelity_for("absent:surface"), Fidelity::Unverified);
+	assert_eq!(Clean.fidelity_for("absent:endpoint"), Fidelity::Unverified);
 
 	let FileSystem_Certificates = Clean.certificates_for_family("FileSystem");
 
@@ -500,7 +500,7 @@ fn Fn() {
 		assert_eq!(Certificate.fidelity(), Fidelity::Unverified);
 	}
 
-	// Every non-passing verdict prevents Exact for the surface and for the
+	// Every non-passing verdict prevents Exact for the endpoint and for the
 	// report.
 	let Blocking:Vec<(Verdict, &str)> = vec![
 		(Verdict::Failed("expected 1 got 2".to_string()), "Failed"),
@@ -551,7 +551,7 @@ fn Fn() {
 
 		assert_eq!(Certificates.len(), 1, "{Label}");
 
-		assert_eq!(Certificates[0].surface, "file:x", "{Label}");
+		assert_eq!(Certificates[0].endpoint, "file:x", "{Label}");
 
 		assert_eq!(Certificates[0].family, "FileSystem", "{Label}");
 
@@ -568,7 +568,7 @@ fn Fn() {
 		assert_eq!(Certificates[0].fidelity(), Fidelity::Unverified, "{Label}");
 	}
 
-	// A single non-passing check is enough to block its surface even when it
+	// A single non-passing check is enough to block its endpoint even when it
 	// is the only check.
 	for Verdict_Value in [
 		Verdict::Failed("x".to_string()),
@@ -601,7 +601,7 @@ fn Fn() {
 	}
 
 	// A Passed in one suite plus a non-passing verdict in another suite for
-	// the same surface still blocks Exact; suite names are aggregated.
+	// the same endpoint still blocks Exact; suite names are aggregated.
 	let Split = Report::new(vec![
 		Suite::new(
 			"Behaviour::B",
@@ -650,7 +650,7 @@ fn Fn() {
 
 	assert_eq!(Split_Certificates[0].fidelity(), Fidelity::Unverified);
 
-	// A failing structural check for a surface blocks that surface's Exact
+	// A failing structural check for a endpoint blocks that endpoint's Exact
 	// fidelity and the report's, even when its behavioural family passed.
 	let Structural_Failure = Report::new(vec![
 		Suite::new(
@@ -687,7 +687,7 @@ fn Fn() {
 
 	assert_eq!(Failure_Certificates.len(), 2);
 
-	assert_eq!(Failure_Certificates[0].surface, "file:z");
+	assert_eq!(Failure_Certificates[0].endpoint, "file:z");
 
 	assert_eq!(Failure_Certificates[0].family, "FileSystem");
 
@@ -695,7 +695,7 @@ fn Fn() {
 
 	assert_eq!(Failure_Certificates[0].fidelity(), Fidelity::Exact);
 
-	assert_eq!(Failure_Certificates[1].surface, "file:z");
+	assert_eq!(Failure_Certificates[1].endpoint, "file:z");
 
 	assert_eq!(Failure_Certificates[1].family, "Routing");
 
@@ -705,7 +705,7 @@ fn Fn() {
 
 	assert_eq!(Failure_Certificates[1].fidelity(), Fidelity::Unverified);
 
-	// A passing structural check on the same surface does not block Exact.
+	// A passing structural check on the same endpoint does not block Exact.
 	let Structural_Pass = Report::new(vec![
 		Suite::new(
 			"Behaviour::FileSystem",
@@ -748,7 +748,7 @@ fn Fn() {
 	assert_eq!(Empty_Structural.fidelity_for("file:read"), Fidelity::Exact);
 
 	// Aggregation across suites in scrambled order: deterministic sorting by
-	// (surface, family), correct oracle promotion and per-verdict counts.
+	// (endpoint, family), correct oracle promotion and per-verdict counts.
 	let Zeta = Suite::new(
 		"Zeta",
 		"Routing",
@@ -798,18 +798,18 @@ fn Fn() {
 
 	for Pair in Sorted_Certificates.windows(2) {
 		assert!(
-			(Pair[0].surface < Pair[1].surface
-				|| (Pair[0].surface == Pair[1].surface
+			(Pair[0].endpoint < Pair[1].endpoint
+				|| (Pair[0].endpoint == Pair[1].endpoint
 					&& Pair[0].family < Pair[1].family)),
 			"certificates out of order: ({}, {}) then ({}, {})",
-			Pair[0].surface,
+			Pair[0].endpoint,
 			Pair[0].family,
-			Pair[1].surface,
+			Pair[1].endpoint,
 			Pair[1].family
 		);
 	}
 
-	assert_eq!(Sorted_Certificates[0].surface, "s:a");
+	assert_eq!(Sorted_Certificates[0].endpoint, "s:a");
 
 	assert_eq!(Sorted_Certificates[0].family, "FileSystem");
 
@@ -831,7 +831,7 @@ fn Fn() {
 
 	assert_eq!(Sorted_Certificates[0].fidelity(), Fidelity::Exact);
 
-	assert_eq!(Sorted_Certificates[1].surface, "s:a");
+	assert_eq!(Sorted_Certificates[1].endpoint, "s:a");
 
 	assert_eq!(Sorted_Certificates[1].family, "Routing");
 
@@ -843,7 +843,7 @@ fn Fn() {
 
 	assert!(Sorted_Certificates[1].is_exact());
 
-	assert_eq!(Sorted_Certificates[2].surface, "s:b");
+	assert_eq!(Sorted_Certificates[2].endpoint, "s:b");
 
 	assert_eq!(Sorted_Certificates[2].family, "Routing");
 
@@ -861,7 +861,7 @@ fn Fn() {
 
 	assert_eq!(Sorted_Certificates[2].fidelity(), Fidelity::Unverified);
 
-	assert_eq!(Sorted_Certificates[3].surface, "s:c");
+	assert_eq!(Sorted_Certificates[3].endpoint, "s:c");
 
 	assert_eq!(Sorted_Certificates[3].family, "FileSystem");
 
@@ -875,7 +875,7 @@ fn Fn() {
 
 	assert_eq!(Sorted_Certificates[3].fidelity(), Fidelity::Unverified);
 
-	assert_eq!(Sorted_Certificates[4].surface, "s:c");
+	assert_eq!(Sorted_Certificates[4].endpoint, "s:c");
 
 	assert_eq!(Sorted_Certificates[4].family, "Routing");
 
@@ -899,9 +899,9 @@ fn Fn() {
 
 	assert_eq!(FileSystem_Family.len(), 2);
 
-	assert_eq!(FileSystem_Family[0].surface, "s:a");
+	assert_eq!(FileSystem_Family[0].endpoint, "s:a");
 
-	assert_eq!(FileSystem_Family[1].surface, "s:c");
+	assert_eq!(FileSystem_Family[1].endpoint, "s:c");
 
 	assert!(
 		FileSystem_Family
@@ -913,11 +913,11 @@ fn Fn() {
 
 	assert_eq!(Routing_Family.len(), 3);
 
-	assert_eq!(Routing_Family[0].surface, "s:a");
+	assert_eq!(Routing_Family[0].endpoint, "s:a");
 
-	assert_eq!(Routing_Family[1].surface, "s:b");
+	assert_eq!(Routing_Family[1].endpoint, "s:b");
 
-	assert_eq!(Routing_Family[2].surface, "s:c");
+	assert_eq!(Routing_Family[2].endpoint, "s:c");
 
 	// Repeated calls are deterministic; suite order does not change the
 	// certificates because suite names are sorted and counts are additive.
@@ -1030,9 +1030,9 @@ fn Fn() {
 
 	assert_eq!(Broken_Merge.fidelity_for("file:read"), Fidelity::Exact);
 
-	// Case-variant spellings of one (surface, family) certify one canonical
+	// Case-variant spellings of one (endpoint, family) certify one canonical
 	// group: every check is summed so distinct routes stay counted, the
-	// smallest raw spelling is the canonical surface and family, and lookups
+	// smallest raw spelling is the canonical endpoint and family, and lookups
 	// match ASCII case-insensitively.
 	let Case_Routing = Suite::new(
 		"Routing::Policy",
@@ -1067,7 +1067,7 @@ fn Fn() {
 			.iter()
 			.map(|Certificate| {
 				(
-					Certificate.surface.as_str(),
+					Certificate.endpoint.as_str(),
 					Certificate.family.as_str(),
 					Certificate.checks,
 					Certificate.passed,

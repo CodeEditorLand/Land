@@ -4,7 +4,7 @@
 //!
 //! - `Const` MUST hold one typed row per recorded Reactor conformance
 //!   certificate plus the report-level summary row, keyed by `Report` or
-//!   `Certificate/<Surface>\u{1f}<Family>` and encoded by
+//!   `Certificate/<Endpoint>\u{1f}<Family>` and encoded by
 //!   `LibraryStore::Derived::Codec`.
 //!
 //! ## Limits

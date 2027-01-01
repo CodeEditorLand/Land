@@ -402,8 +402,9 @@ static ReactorConformanceCertificate_Columns:&[Column::SchemaColumnType] = &[
 	Column::Unsigned("Checks"),
 	Column::Flag("Exact"),
 	Column::Unsigned("ExactCertificateCount"),
-	Column::Unsigned("ExactSurfaceCount"),
-	Column::TextList("ExactSurfaces"),
+	Column::Unsigned("ExactEndpointCount"),
+	Column::TextList("ExactEndpoints"),
+	Column::Text("Endpoint"),
 	Column::Unsigned("Failed"),
 	Column::TextList("Families"),
 	Column::Text("Family"),
@@ -416,7 +417,6 @@ static ReactorConformanceCertificate_Columns:&[Column::SchemaColumnType] = &[
 	Column::Unsigned("SchemaVersion"),
 	Column::Text("Suite"),
 	Column::Unsigned("Suites"),
-	Column::Text("Surface"),
 	Column::Unsigned("Unsupported"),
 ];
 

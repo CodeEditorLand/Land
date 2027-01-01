@@ -12,14 +12,13 @@
 //! - `Terminal::Validate` and `Terminal::Write` MUST refuse a row without an
 //!   id, owner, kind, trigger or gate or with an empty cleanup step, and
 //!   `Terminal_Consistent` MUST report a malformed stored row.
-//! - `Terminal::Defaults()` triggers MUST be unique and resolve to a non-empty
-//!   line in the live Land tree; every row except the hard-kill boundary MUST
-//!   point at an exit-shaped call line.
+//! - `Terminal::Defaults()` trigger uniqueness and live source-line resolution
+//!   are owned by Maintain Validate (`store-terminal-defaults`), not by this
+//!   test target.
 //!
 //! ## Limits
 //!
-//! - Exit-site tests use scratch fixture trees under a temporary directory; the
-//!   defaults test reads the live repository source but never writes it.
+//! - Exit-site tests use scratch fixture trees under a temporary directory.
 //! - The scanner is a line scan, not a parser.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
@@ -57,6 +56,3 @@ pub mod cocoon_exit_sites_are_scanned_and_modelled;
 
 #[path = "Terminal/malformed_terminal_rows_fail_terminal_consistent.rs"]
 pub mod malformed_terminal_rows_fail_terminal_consistent;
-
-#[path = "Terminal/default_terminal_triggers_resolve_to_live_source_lines.rs"]
-pub mod default_terminal_triggers_resolve_to_live_source_lines;

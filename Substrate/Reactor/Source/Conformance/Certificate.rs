@@ -1,14 +1,16 @@
-//! # Reactor::Conformance::Certificate: earned fidelity for one surface family
+//! # Reactor::Conformance::Certificate: earned fidelity for one endpoint family
 
 use crate::Routing::Fidelity;
 use super::OracleKind;
 
-/// Fidelity evidence aggregated for one `(surface, family)` pair, identified
+/// Fidelity evidence aggregated for one `(endpoint, family)` pair, identified
 /// ASCII case-insensitively.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Certificate {
-	/// Surface the certificate covers.
-	pub surface:String,
+	/// Canonical endpoint the certificate covers: the `Endpoint::name` of one
+	/// `crate::Routing::Endpoint` (`Reactor::Routing::Endpoint`), or a descriptor
+	/// identity when the checks cover a schema descriptor.
+	pub endpoint:String,
 
 	/// Domain family the checks belong to.
 	pub family:String,
