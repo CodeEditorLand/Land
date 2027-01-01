@@ -81,6 +81,18 @@ fallback: copy the `.Sample` template to the production name to activate the
 overlay. Each Element consumer reads from the same `.env.Land*` files, so a tier
 flip is picked up by every Element through its own build system.
 
+### Release Channels
+
+Every generated build profile is also one durable GitHub release channel: **96**
+channels for the 48 base profiles and their 48 `-reactor` variations, including
+the debug/development and `bundler-preparation` profiles. The release tag is the
+exact profile name and the title is `Land - <profile>`. The releases are
+published with zero assets; built binaries and application assets are attached
+later to the same release. No release is named after a date or version, and a
+new build does not create a new release. Shell variants, flavor overlays, route
+presets and generated `cargo land-<profile>` aliases select a build but are not
+release channels. See [ReleaseChannels.md](ReleaseChannels.md).
+
 | Element                   | Language         | Build System                                        | How It Reads Env Vars                                                                                                               |
 | ------------------------- | ---------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | [`Air`][Air] 🪁           | `Rust`           | `build.rs` + `Cargo`                                | Runtime `std::env::var` (`ProductVersion` for update checks, `LAND_UPDATE_PUBLIC_KEY`)                                              |
@@ -417,6 +429,8 @@ Which `.env.Land*` file each variable originates from:
   cross-Element tier propagation workflow.
 - [Building.md](Building.md) - build entry points and profile usage.
 - [BuildPipeline.md](BuildPipeline.md) - build stages and artifact layout.
+- [ReleaseChannels.md](ReleaseChannels.md) - GitHub release channels, tags and
+  asset attachment.
 
 ---
 

@@ -108,8 +108,8 @@ This design allows:
 
 - Safe local overrides without touching checked-in production values
 - Clean clones that work immediately via the `.Sample` fallback
-- Release pipelines that automatically swap in production overlays without
-  modifying dev files
+- Production runs (`NODE_ENV=production` or a release profile) that automatically
+  swap in production overlays without modifying dev files
 - Bisecting - developers can disable all [`Land`][Land] 🏞️ transforms via
   `Disable=true` in `.env.Land.Diagnostics`
 

@@ -15,6 +15,20 @@ The checked-in `.github/workflows` files are:
 No validation workflow is checked in; there is no `Gates.yml` and no `Script/CI`
 orchestration script. Run the commands below directly from the Land root.
 
+## Release channels
+
+The checked-in workflows do not publish GitHub releases or upload release
+assets. A release is a durable channel for one generated build profile: there
+are **96** channels, one for each of the 48 base profiles and its 48 `-reactor`
+variation, including the debug/development and `bundler-preparation` profiles.
+The release tag is the exact profile name and the title is `Land - <profile>`.
+Releases are published with zero assets; built binaries and application assets
+are attached later to the same release. Release names are not date-based or
+version-based, and a new build does not create a new release. Asset attachment
+is outside the validation-gate surface: it is a separate step after building and
+signing, and `Maintain` performs no network upload. The former aggregate draft
+channels are retired. See [ReleaseChannels.md](ReleaseChannels.md).
+
 ## Validation commands
 
 | Step                               | Command                                                                        | Fails when                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
@@ -180,11 +194,13 @@ regeneration before committing.
   standalone step yet; add it to the freshness steps once its contract is
   verified. (`Maintain Facts --Check` is wired above.)
 - **Tauri/Mountain builds, packaging and signing.** Not part of the validation
-  surface; they need the full desktop toolchain and release secrets.
+  surface; they need the full desktop toolchain and signing material.
 
 ## Related documents
 
 - [BuildPipeline.md](BuildPipeline.md) - build stages and artifact layout
+- [ReleaseChannels.md](ReleaseChannels.md) - GitHub release channels, tags and
+  asset attachment
 - [Derivation.md](Derivation.md) - shared derivation engine and domain catalog
 - [CLI.md](CLI.md) - Maintain verb and flag conventions
 - [`Element/Maintain/Documentation/Rust/Validate.md`](../../Element/Maintain/Documentation/Rust/Validate.md) -

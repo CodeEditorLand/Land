@@ -70,6 +70,12 @@ The [**Land**][Land] 🏞️ build has six stages, all driven by `Maintain Bui
    `Maintain Build` does not call them automatically (see
    [`Building.md`](Building.md#signing-notarization--updater-distribution)).
 
+GitHub releases are not a build stage. Each generated profile has one durable
+release channel: the release tag is the exact profile name and the title is
+`Land - <profile>`. Releases are published with zero assets, and built binaries
+and application assets are attached later to the same release; see
+[`ReleaseChannels.md`](ReleaseChannels.md).
+
 ```mermaid
 sequenceDiagram
     participant Env as .env.Land files
@@ -177,7 +183,13 @@ The build driver invokes, in sequence:
       and writes `bundle/updater/latest.json` using `binary.updater`
     - Set `LAND_UPDATER_BASE_URL` for the manifest links and
       `LAND_UPDATER_PUBLISH_DIR` to stage a publish directory; remote upload is
-      the release pipeline's step
+      not performed by `Maintain`, and the repository checks in no release-upload
+      workflow. Attach the staged files to the existing release channel for the
+      built profile; see [`ReleaseChannels.md`](ReleaseChannels.md)
+    - Each generated profile has one durable GitHub release, tagged with the
+      exact profile name and titled `Land - <profile>`; built binaries and
+      application assets are attached to that release later. Releases are
+      published with zero assets and are not renamed per date or version
 
 ---
 
@@ -296,12 +308,15 @@ The profiles mapped onto these presets are:
 | `debug-electron`          | `Electron`            |
 | `debug-electron-bundled`  | `Electron`            |
 | `debug-embedded`          | `Embedded`            |
+| `debug-grove`             | `Grove`               |
+| `debug-grove-web`         | `GroveWeb`            |
 | `debug-headless`          | `Headless`            |
 | `debug-ipc`               | `IPC`                 |
 | `debug-minimal`           | `Minimal`             |
 | `debug-mountain`          | `Sidecar`             |
 | `debug-remote`            | `Remote`              |
 | `debug-server`            | `Server`              |
+| `debug-server-node`       | `ServerNode`          |
 | `debug-sessions-bundled`  | `Bundled`             |
 | `debug-sidecar`           | `Sidecar`             |
 | `debug-sky`               | [`Sky`][Sky] 🌌       |
@@ -314,19 +329,30 @@ The profiles mapped onto these presets are:
 | `production`              | `Sidecar`             |
 | `production-bundled`      | `Bundled`             |
 | `production-embedded`     | `Embedded`            |
+| `production-grove`        | `Grove`               |
+| `production-grove-web`    | `GroveWeb`            |
 | `production-headless`     | `Headless`            |
 | `production-ipc`          | `IPC`                 |
 | `production-minimal`      | `Minimal`             |
 | `production-remote`       | `Remote`              |
 | `production-server`       | `Server`              |
+| `production-server-node`  | `ServerNode`          |
 | `production-sidecar`      | `Sidecar`             |
 | `production-sky`          | [`Sky`][Sky] 🌌       |
 | `production-worker`       | [`Worker`][Worker] 🍩 |
 | `release`                 | `Sidecar`             |
 | `release-embedded`        | `Embedded`            |
 | `release-ipc`             | `IPC`                 |
+| `release-minimal`         | `Minimal`             |
+| `release-server`          | `Server`              |
+| `release-sidecar`         | `Sidecar`             |
 | `swc-bundle`              | `Bundled`             |
 | `web-browser`             | `ServerBrowser`       |
+
+The table lists all 48 base profiles; each also has a `-reactor` variation, for
+96 generated profiles. Every generated profile has one GitHub release channel
+with the exact profile name as its tag; see
+[`ReleaseChannels.md`](ReleaseChannels.md).
 
 `Maintain Build --help` and `Maintain Build --Profile <name> --DryRun` print the
 resolved profile and route. `debug-electron-bundled`, `debug-headless`,
@@ -778,6 +804,8 @@ Target triples supported:
   specification
 - [Building](Building.md) - Build instructions and prerequisites
 - [BuildMatrix](BuildMatrix.md) - Full build variant matrix
+- [ReleaseChannels](ReleaseChannels.md) - GitHub release channels, tags and
+  asset attachment
 - [EnvironmentVariables](EnvironmentVariables.md) - Complete env var reference
 - [Workflow/TierGatedImplementationSelection](Workflow/TierGatedImplementationSelection.md)
 

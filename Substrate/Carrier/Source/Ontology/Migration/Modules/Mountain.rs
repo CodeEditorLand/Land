@@ -29,7 +29,6 @@ const P14: &str = "Element/Mountain/Composition/Configuration/Source/Registry/Se
 const P15: &str = "Element/Mountain/Composition/Configuration/Source/Registry/SettleRegistries.rs";
 const P16: &str = "Element/Mountain/Composition/Configuration/Source/Registry.rs";
 const P17: &str = "Element/Mountain/Composition/Configuration/Source/Tauri/Asset_Plan.rs";
-const P18: &str = "Element/Mountain/Composition/Configuration/Source/Tauri/Copy_Or_Replace.rs";
 const P19: &str = "Element/Mountain/Composition/Configuration/Source/Tauri.rs";
 const P20: &str = "Element/Mountain/Configuration/Build/Reactor.rs";
 const P21: &str = "Element/Mountain/Configuration/Build.rs";
@@ -2018,7 +2017,6 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 	ModuleFileRow::Struct { Path: P15, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P16, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P17, Modules: &["Tests"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-	ModuleFileRow::Struct { Path: P18, Modules: &["tests"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P19, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P20, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P21, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },

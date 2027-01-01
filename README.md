@@ -1429,6 +1429,9 @@ git clone --depth 2 --recurse-submodules --remote-submodules ssh://git@github.co
 - With no `--Variant`, the default is [`Mountain`][Mountain] ⛰️.
 - `--Flavor` selects overlay sets (`RustOnly`, `NodeFirst`, `Full`, `Bundled`),
   joined by `+`.
+- `--Profile <name>` selects one generated build profile; every generated
+  profile has one GitHub release channel (see
+  [Release Channels](#release-channels)).
 - Run the build from the [`Land`][Land] 🏞️ repository root after completing
   Step 1.
 
@@ -1455,6 +1458,23 @@ Target/release/Maintain Build --help
 >
 > The help output lists every accepted flag, and an unknown `--Variant` is
 > refused with the list of known shell variants.
+
+---
+
+## Release Channels
+
+- Every generated build profile has one durable GitHub release: **96** releases,
+  one for each of the 48 base profiles and its 48 `-reactor` variation,
+  including the debug/development and `bundler-preparation` profiles.
+- The tag is the exact profile name and the title is `Land - <profile>`.
+- Releases are published with zero assets; built binaries and application assets
+  are attached later to the same release. Release names are not date-based or
+  version-based, and a new build does not create a new release.
+- Shell variants (`--Variant`), flavor overlays (`--Flavor`), route presets and
+  generated `cargo land-<profile>` aliases are build selectors, not release
+  channels.
+- See
+  [`Documentation/GitHub/ReleaseChannels.md`](Documentation/GitHub/ReleaseChannels.md).
 
 ---
 
@@ -1569,6 +1589,8 @@ Target/release/Maintain Build --help
   canonical `Container`/`Carrier` algebra and Canonical Type Ontology
 - [`Documentation/GitHub/Building.md`](Documentation/GitHub/Building.md) - build
   instructions and profiles
+- [`Documentation/GitHub/ReleaseChannels.md`](Documentation/GitHub/ReleaseChannels.md) -
+  GitHub release channels, tags, titles and asset attachment
 - [`Documentation/GitHub/Workflow.md`](Documentation/GitHub/Workflow.md) -
   end-to-end architectural workflows
 
