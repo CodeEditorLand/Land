@@ -1777,6 +1777,20 @@ pub fn Rows() -> &'static [Row] {
 				| "Disabled"
 				| "WebSocket tier."
 		),
+
+		tier!(
+			"TierServerNode"
+				| ReadTierServerNode
+				| "ServerNode"
+				| "Stock upstream ServerNode extension host tier."
+		),
+
+		tier!(
+			"TierServerWS"
+				| ReadTierServerWS
+				| "ServerWS"
+				| "Stock upstream ServerWS transport tier."
+		),
 		row!(
 			"TierCommandEventBroadcast"
 				| ReadTierCommandEventBroadcast
