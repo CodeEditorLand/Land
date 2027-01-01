@@ -148,6 +148,11 @@ fn Strict_Pretty_Literal_Pool_And_Table() {
 		"\"a\\\"b\\\\c\\n\\t\\u0001\""
 	);
 
+	assert_eq!(
+		Code::Literal::TypeScript_Fn("a\"b\\c\n\r\t"),
+		"\"a\\\"b\\\\c\\n\\r\\t\""
+	);
+
 	let mut Pool = Code::Pool::Pool::New();
 
 	assert_eq!(Pool.Intern(""), 0);

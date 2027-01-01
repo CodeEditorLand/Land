@@ -214,7 +214,7 @@ pub fn Render_TypeScript_Constants() -> String {
 
 		Out.push_str(&format!(
 			"\t{},\n",
-			crate::ErrorTaxonomy::TS_String(Template)
+			crate::Code::Literal::TypeScript_Fn(Template)
 		));
 	}
 

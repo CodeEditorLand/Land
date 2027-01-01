@@ -35,6 +35,8 @@ pub mod ContributionWorkbenchModule;
 
 pub mod EffectClaim;
 
+pub mod EffectClaimSnapshot;
+
 pub mod FactScan;
 
 pub mod FactSnapshot;

@@ -146,6 +146,10 @@ pub fn Validate_Modules() -> Result<(), String> {
 		let _ = Seen.insert(Row.Path, ());
 		Validate_Module_File(Row)?;
 	}
+	if Seen.is_empty() { return Err(String::from("the module inventory is empty")); }
+	Ok(())
+}
+
 /// Validates module inventory coverage over the audited scopes.
 ///
 /// `Required` lists real module files that must have a `ModuleFileRow`; `Present` lists

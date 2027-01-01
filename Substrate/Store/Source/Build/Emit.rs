@@ -81,13 +81,17 @@ pub mod Terminal_Header_Text;
 /// - `$Name(Rows)` renders the fully expanded Rust (`TABLE`, `DIGEST`, `COUNT`,
 ///   `ALL`, `Walk` and the lookup) - what the build writes into `Target` and
 ///   folds back to verify.
-/// - `$Template(Rows)` renders the unexpanded store+walker: packed string and
-///   column declarations plus a const `Build_All` builder and a `Table!`
+/// - `$Template(Rows)` renders the unexpanded store+walker as `quote!` tokens
+///   through `Render_Header` (strict `Hosted::Code::Try_Pretty`): packed string
+///   and column declarations plus a const `Build_All` builder and a `Table!`
 ///   invocation holding `Rows = Build_All()`, the digest and the lookup kind -
 ///   what the build writes into `Generated/` beside the `include!` sites.
 ///   Repeated string values in any column are interned once in one shared
 ///   `STRINGS` pool and referenced through `u16` index columns; all-unique
 ///   string columns remain inline.
+/// - Every `Registry!`/`Compact_Registry!` template MUST build its Rust items as
+///   `quote!` tokens through `Render_Header` and `Hosted::Code::Pool`; no
+///   `.push_str` source text is assembled.
 macro_rules! Registry {
 
 	(
@@ -224,202 +228,222 @@ macro_rules! Registry {
 
 			let Count = Ordered.len();
 
-			let mut Text = String::new();
-
 			let Tuple = Collapse_Whitespace::Fn(&stringify!($Tuple));
 
-			Text.push_str(&Table_Header::Fn(
-				Unquoted::Fn(&stringify!($Table)),
+			let Tuple_Type = syn::parse_str::<syn::Type>(&Tuple)
+				.map_err(|Why| format!("registry template tuple does not parse: {Why}"))?;
 
-				&Tuple,
+			let Table_Name = Unquoted::Fn($Table);
 
-				stringify!($Lookup),
-			));
+			let Table_Ident = syn::parse_str::<syn::Ident>(Table_Name)
+				.map_err(|Why| format!("registry table `{Table_Name}` is not an identifier: {Why}"))?;
 
-			if Count == 0 {
-				Text.push_str(&format!("const fn Build_All() -> [{Tuple}; 0] {{\n\t[]\n}}\n\n"));
-			} else {
-				let mut Column_Names:Vec<String> = Vec::new();
+			let Lookup_Name = stringify!($Lookup);
 
-				let mut Column_Cells:Vec<Vec<String>> = Vec::new();
+			let Lookup_Ident = syn::parse_str::<syn::Ident>(Lookup_Name)
+				.map_err(|Why| format!("registry lookup `{Lookup_Name}` is not an identifier: {Why}"))?;
 
-				let mut Column_Types:Vec<&'static str> = Vec::new();
+			let Body = match Count {
+				0 => quote! {
+					const fn Build_All() -> [#Tuple_Type; 0] {
+						[]
+					}
+				},
 
-				let mut Column_Defaults:Vec<String> = Vec::new();
+				_ => {
+					let mut Column_Names:Vec<String> = Vec::new();
 
-				{
-					let Tokens:Vec<String> = Ordered
-						.iter()
-						.copied()
-						.map(|Each| {
-							let Value = ($First)(Each);
+					let mut Column_Cells:Vec<Vec<TokenStream>> = Vec::new();
 
-							Value.Cell_Token().to_string()
-						})
-						.collect();
+					let mut Column_Types:Vec<&'static str> = Vec::new();
 
-					let Value = ($First)(Ordered[0]);
+					let mut Column_Defaults:Vec<&'static str> = Vec::new();
 
-					Column_Names.push(String::from("COLUMN_0"));
-
-					Column_Cells.push(Tokens);
-
-					Column_Types.push(Value.Cell_Type());
-
-					Column_Defaults.push(Value.Cell_Default().to_string());
-				}
-
-				let mut Column_Position = 1usize;
-
-				$(
 					{
-						let Tokens:Vec<String> = Ordered
+						let Tokens:Vec<TokenStream> = Ordered
 							.iter()
 							.copied()
 							.map(|Each| {
-								let Value = ($Column)(Each);
+								let Value = ($First)(Each);
 
-								Value.Cell_Token().to_string()
+								Value.Cell_Token()
 							})
 							.collect();
 
-						let Value = ($Column)(Ordered[0]);
+						let Value = ($First)(Ordered[0]);
 
-						Column_Names.push(format!("COLUMN_{Column_Position}"));
+						Column_Names.push(String::from("COLUMN_0"));
 
 						Column_Cells.push(Tokens);
 
 						Column_Types.push(Value.Cell_Type());
 
-						Column_Defaults.push(Value.Cell_Default().to_string());
-
-						Column_Position += 1;
+						Column_Defaults.push(Value.Cell_Default());
 					}
-				)*
 
-				let mut Pooled:Vec<bool> = Vec::new();
+					let mut Column_Position = 1usize;
 
-				for (Position, Cells) in Column_Cells.iter().enumerate() {
-					let Repeated = Cells
-						.iter()
-						.enumerate()
-						.any(|(Index, Cell)| {
-							Cells[..Index].iter().any(|Other| Other == Cell)
+					$(
+						{
+							let Tokens:Vec<TokenStream> = Ordered
+								.iter()
+								.copied()
+								.map(|Each| {
+									let Value = ($Column)(Each);
+
+									Value.Cell_Token()
+								})
+								.collect();
+
+							let Value = ($Column)(Ordered[0]);
+
+							Column_Names.push(format!("COLUMN_{Column_Position}"));
+
+							Column_Cells.push(Tokens);
+
+							Column_Types.push(Value.Cell_Type());
+
+							Column_Defaults.push(Value.Cell_Default());
+
+							Column_Position += 1;
+						}
+					)*
+
+					let mut Pooled:Vec<bool> = Vec::new();
+
+					for (Position, Cells) in Column_Cells.iter().enumerate() {
+						let Repeated = Cells.iter().enumerate().any(|(Index, Cell)| {
+							Cells[..Index].iter().any(|Other| {
+								Other.to_string() == Cell.to_string()
+							})
 						});
 
-					Pooled.push(
-						Column_Types[Position] == "&'static str" && Repeated
-					);
-				}
+						Pooled.push(
+							Column_Types[Position] == "&'static str" && Repeated
+						);
+					}
 
-				let mut Pool:Vec<String> = Vec::new();
+					let mut Pool:Vec<TokenStream> = Vec::new();
 
-				let mut Encoded:Vec<(String, String, Vec<String>)> = Vec::new();
+					let mut Column_Tokens:Vec<TokenStream> = Vec::new();
 
-				for (Position, Cells) in Column_Cells.iter().enumerate() {
-					if Pooled[Position] {
-						let mut Indices:Vec<String> = Vec::new();
+					let mut Accessors:Vec<TokenStream> = Vec::new();
 
-						for Cell in Cells {
-							let Index = match Pool.iter().position(|Each| Each == Cell) {
-								Some(Index) => Index,
+					for (Position, Cells) in Column_Cells.iter().enumerate() {
+						let Name = &Column_Names[Position];
 
-								None => {
-									Pool.push(Cell.clone());
+						let Ident = syn::parse_str::<syn::Ident>(Name).map_err(|Why| {
+							format!("registry column `{Name}` is not an identifier: {Why}")
+						})?;
 
-									Pool.len() - 1
-								},
+						if Pooled[Position] {
+							let mut Indices:Vec<u16> = Vec::new();
+
+							for Cell in Cells {
+								let Index = match Pool.iter().position(|Each| {
+									Each.to_string() == Cell.to_string()
+								}) {
+									Some(Index) => Index,
+
+									None => {
+										Pool.push(Cell.clone());
+
+										Pool.len() - 1
+									},
+								};
+
+								Indices.push(u16::try_from(Index).map_err(|_| {
+									String::from("registry string pool exceeds u16::MAX entries")
+								})?);
+							}
+
+							Column_Tokens.push(Hosted::Code::Pool::Render_Column_u16(Name, &Indices));
+
+							Accessors.push(quote! { Text(STRINGS, #Ident, Index) });
+						} else {
+							let Column_Type_Text = match Column_Types[Position] {
+								"&'static str" => String::from("&[&'static str]"),
+
+								Other => format!("&[{Other}]"),
 							};
 
-							Indices.push(Index.to_string());
+							let Column_Type = syn::parse_str::<syn::Type>(&Column_Type_Text)
+								.map_err(|Why| {
+									format!("registry column type `{Column_Type_Text}` does not parse: {Why}")
+								})?;
+
+							let Doc = format!("Packed column {Name} in row order.");
+
+							Column_Tokens.push(quote! {
+								#[doc = #Doc]
+								const #Ident:#Column_Type = &[ #(#Cells),* ];
+							});
+
+							Accessors.push(quote! { #Ident[Index] });
 						}
-
-						Encoded.push((
-							Column_Names[Position].clone(),
-
-							String::from("&[u16]"),
-
-							Indices,
-						));
-					} else {
-						let Column_Type = match Column_Types[Position] {
-							"&'static str" => String::from("&[&'static str]"),
-
-							Other => format!("&[{Other}]"),
-						};
-
-						Encoded.push((
-							Column_Names[Position].clone(),
-
-							Column_Type,
-
-							Cells.clone(),
-						));
-					}
-				}
-
-				if !Pool.is_empty() {
-					Text.push_str("/// Shared string pool for the packed string columns.\nconst STRINGS:&[&'static str] = &[\n");
-
-					for Value in &Pool {
-						Text.push_str(&format!("\t{Value},\n"));
 					}
 
-					Text.push_str("];\n\n");
-				}
+					let Default_Tokens:Vec<TokenStream> = Column_Defaults
+						.iter()
+						.map(|Text| {
+							Text.parse::<TokenStream>().map_err(|Why| {
+								format!("registry default `{Text}` does not tokenize: {Why}")
+							})
+						})
+						.collect::<Result<Vec<_>, String>>()?;
 
-				for (Name, Type, Values) in &Encoded {
-					Text.push_str(&format!("/// Packed column {Name} in row order.\nconst {Name}:{Type} = &[\n"));
+					let Pool_Tokens = match Pool.is_empty() {
+						true => quote! {},
 
-					for Chunk in Values.chunks(16) {
-						Text.push_str(&format!("\t{},\n", Chunk.join(", ")));
-					}
+						false => quote! {
+							#[doc = "Shared string pool for the packed string columns."]
+							const STRINGS:&[&'static str] = &[ #(#Pool),* ];
+						},
+					};
 
-					Text.push_str("];\n\n");
-				}
+					let Text_Fn = Hosted::Code::Pool::Render_Text_Fn("Text");
 
-				Text.push_str("const fn Text(Pool:&[&'static str], Column:&[u16], Index:usize) -> &'static str {\n\tPool[Column[Index] as usize]\n}\n\n");
+					quote! {
+						#Pool_Tokens
 
-				let Defaults = Column_Defaults.join(", ");
+						#(#Column_Tokens)*
 
-				Text.push_str(&format!("const fn Build_All() -> [{Tuple}; {Count}] {{\n\tlet mut Out:[{Tuple}; {Count}] = [({Defaults}); {Count}];\n\n\tlet mut Index = 0usize;\n\n\twhile Index < {Count} {{\n\t\tOut[Index] = ("));
+						#Text_Fn
 
-				let Values:Vec<String> = Encoded
-					.iter()
-					.enumerate()
-					.map(|(Position, (Name, _, _))| {
-						if Pooled[Position] {
-							format!("Text(STRINGS, {Name}, Index)")
-						} else {
-							format!("{Name}[Index]")
+						const fn Build_All() -> [#Tuple_Type; #Count] {
+							let mut Out:[#Tuple_Type; #Count] = [(#(#Default_Tokens,)*); #Count];
+
+							let mut Index = 0usize;
+
+							while Index < #Count {
+								Out[Index] = (#(#Accessors,)*);
+
+								Index += 1;
+							}
+
+							Out
 						}
-					})
-					.collect();
+					}
+				},
+			};
 
-				Text.push_str(&Values.join(", "));
+			let Tokens = quote! {
+				#Body
 
-				Text.push_str(");\n\n\t\tIndex += 1;\n\t}\n\n\tOut\n}\n\n");
-			}
+				Table! {
+					Table = #Table_Ident,
+					Tuple = #Tuple_Type,
+					Digest = #Digest,
+					Lookup = #Lookup_Ident,
+					Rows = Build_All(),
+				}
+			};
 
-			Text.push_str("Table! {\n\tTable = ");
+			Render_Header::Fn(
+				Tokens,
 
-			Text.push_str(Unquoted::Fn($Table));
-
-			Text.push_str(",\n\tTuple = ");
-
-			Text.push_str(&Tuple);
-
-			Text.push_str(",\n\tDigest = ");
-
-			Text.push_str(&quote! { #Digest }.to_string());
-
-			Text.push_str(",\n\tLookup = ");
-
-			Text.push_str(stringify!($Lookup));
-
-			Text.push_str(",\n\tRows = Build_All(),\n}\n");
-
-			Ok(Text)
+				&Table_Header::Fn(Table_Name, &Tuple, Lookup_Name),
+			)
 		}
 	};
 }
@@ -474,7 +498,7 @@ macro_rules! Compact_Registry {
 
 			let Tuple = Collapse_Whitespace::Fn(&stringify!($Tuple));
 
-			Ok(Compact_Text($Table, &Tuple, &Digest, Count))
+			Compact_Text($Table, &Tuple, &Digest, Count)
 		}
 
 		/// The compact unexpanded registry: identical row-free text.
@@ -486,18 +510,25 @@ macro_rules! Compact_Registry {
 
 /// The row-free generated table text: semantic count and digest over the
 /// sorted `|`-joined rows, with no compiled row data.
-fn Compact_Text(Table:&str, Tuple:&str, Digest:&str, Count:usize) -> String {
-	format!(
-		"// Generated by Model from Knowledge.redb; do not edit.\n\
-		 // Store-backed table: the rows live in Target/Knowledge.redb and are read through\n\
-		 // the typed Store projection; this compile-time projection keeps only the\n\
-		 // semantic COUNT, DIGEST and an empty ALL (no row data is compiled in).\n\n\
-		 pub const TABLE:&str = {Table:?};\n\n\
-		 pub const DIGEST:&str = {Digest:?};\n\n\
-		 pub const COUNT:usize = {Count}usize;\n\n\
-		 pub const STORED:bool = true;\n\n\
-		 pub const ALL:&[{Tuple}] = &[];\n"
-	)
+fn Compact_Text(Table:&str, Tuple:&str, Digest:&str, Count:usize) -> Result<String, String> {
+	let Tuple_Type = syn::parse_str::<syn::Type>(Tuple)
+		.map_err(|Why| format!("compact table tuple does not parse: {Why}"))?;
+
+	let Banner = "// Generated by Model from Knowledge.redb; do not edit.\n// Store-backed table: the rows live in Target/Knowledge.redb and are read through\n// the typed Store projection; this compile-time projection keeps only the\n// semantic COUNT, DIGEST and an empty ALL (no row data is compiled in).";
+
+	let Tokens = quote! {
+		pub const TABLE:&str = #Table;
+
+		pub const DIGEST:&str = #Digest;
+
+		pub const COUNT:usize = #Count;
+
+		pub const STORED:bool = true;
+
+		pub const ALL:&[#Tuple_Type] = &[];
+	};
+
+	Render_Header::Fn(Tokens, Banner)
 }
 
 Registry! {

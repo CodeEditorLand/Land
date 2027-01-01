@@ -502,7 +502,7 @@ pub fn Render_TypeScript_Additions() -> String {
 	for Row in Diagnostic_Rows() {
 		Out.push_str(&format!(
 			"\t[{}, [",
-			crate::ErrorTaxonomy::TS_String(Row.Code)
+			crate::Code::Literal::TypeScript_Fn(Row.Code)
 		));
 
 		for (Index, Field) in Row.Fields.iter().enumerate() {
@@ -520,7 +520,7 @@ pub fn Render_TypeScript_Additions() -> String {
 
 			Out.push_str(&format!(
 				"[{}, {Kind}, {}]",
-				crate::ErrorTaxonomy::TS_String(Field.Name),
+				crate::Code::Literal::TypeScript_Fn(Field.Name),
 				Field.Required
 			));
 		}

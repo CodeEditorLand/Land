@@ -1905,33 +1905,6 @@ pub fn Map_Error<T, E: std::fmt::Display>(
 	Result.map_err(|Error| Failure::From_Text(Error.to_string(), Fallback))
 }
 
-/// Escape a string as a double-quoted TypeScript string literal.
-pub fn TS_String(Value: &str) -> String {
-	let mut Output = String::with_capacity(Value.len() + 2);
-
-	Output.push('"');
-
-	for Character in Value.chars() {
-		match Character {
-			'\\' => Output.push_str("\\\\"),
-
-			'"' => Output.push_str("\\\""),
-
-			'\n' => Output.push_str("\\n"),
-
-			'\r' => Output.push_str("\\r"),
-
-			'\t' => Output.push_str("\\t"),
-
-			Other => Output.push(Other),
-		}
-	}
-
-	Output.push('"');
-
-	Output
-}
-
 /// Intern one string into the shared pool and return its `u16` index.
 fn Intern<'a>(Pool: &mut Vec<&'a str>, Value: &'a str) -> u16 {
 	if let Some(Index) = Pool.iter().position(|Each| *Each == Value) {
@@ -1957,7 +1930,7 @@ pub fn Render_TypeScript_Constants() -> String {
 
 	Output.push_str("export const UnknownErrorCode = ");
 
-	Output.push_str(&TS_String(UNKNOWN_CODE));
+	Output.push_str(&crate::Code::Literal::TypeScript_Fn(UNKNOWN_CODE));
 
 	Output.push_str(" as const;\n\n");
 
@@ -1970,7 +1943,7 @@ pub fn Render_TypeScript_Constants() -> String {
 
 		Output.push_str(": ");
 
-		Output.push_str(&TS_String(Entry.Code));
+		Output.push_str(&crate::Code::Literal::TypeScript_Fn(Entry.Code));
 
 		Output.push_str(",\n");
 	}
@@ -1982,7 +1955,7 @@ pub fn Render_TypeScript_Constants() -> String {
 	for Entry in ENTRIES {
 		Output.push_str("\t| ");
 
-		Output.push_str(&TS_String(Entry.Code));
+		Output.push_str(&crate::Code::Literal::TypeScript_Fn(Entry.Code));
 
 		Output.push('\n');
 	}
@@ -2043,7 +2016,7 @@ export * from "./ErrorTaxonomy/Constants.js";
 	for Category in Category::ALL {
 		Output.push_str("\t| ");
 
-		Output.push_str(&TS_String(Category.As_Str()));
+		Output.push_str(&crate::Code::Literal::TypeScript_Fn(Category.As_Str()));
 
 		Output.push('\n');
 	}
@@ -2055,7 +2028,7 @@ export * from "./ErrorTaxonomy/Constants.js";
 	for Severity in Severity::ALL {
 		Output.push_str("\t| ");
 
-		Output.push_str(&TS_String(Severity.As_Str()));
+		Output.push_str(&crate::Code::Literal::TypeScript_Fn(Severity.As_Str()));
 
 		Output.push('\n');
 	}
@@ -2160,7 +2133,7 @@ export const FromErrorWireJSON = (Value: unknown): ErrorWire => SerializeError(V
 	for Value in &Pool {
 		Output.push_str("\t");
 
-		Output.push_str(&TS_String(Value));
+		Output.push_str(&crate::Code::Literal::TypeScript_Fn(Value));
 
 		Output.push_str(",\n");
 	}
@@ -2239,7 +2212,7 @@ export function RenderErrorMessage(CodeOrDescriptor: ErrorCode | ErrorDescriptor
 		let Code = gRPC_Fallback(Status);
 
 		if Find(Code).is_some() && Status != 0 {
-			Output.push_str(&format!("\t{}: {},\n", Status, TS_String(Code)));
+			Output.push_str(&format!("\t{}: {},\n", Status, crate::Code::Literal::TypeScript_Fn(Code)));
 		}
 	}
 
@@ -2256,7 +2229,7 @@ export function RenderErrorMessage(CodeOrDescriptor: ErrorCode | ErrorDescriptor
 		Output.push_str(&format!(
 			"\t{}: {},\n",
 			Status,
-			TS_String(HTTP_Fallback(Status))
+			crate::Code::Literal::TypeScript_Fn(HTTP_Fallback(Status))
 		));
 	}
 
@@ -2513,7 +2486,7 @@ pub fn Render_Rust() -> String {
 		Output.push_str(&format!(
 			"\t\t\tCode::{} => {},\n",
 			Entry.Variant,
-			TS_String(Entry.Code)
+			crate::Code::Literal::TypeScript_Fn(Entry.Code)
 		));
 	}
 
@@ -2522,7 +2495,7 @@ pub fn Render_Rust() -> String {
 	for Entry in ENTRIES {
 		Output.push_str(&format!(
 			"\t\t\t{} => Some(Code::{}),\n",
-			TS_String(Entry.Code),
+			crate::Code::Literal::TypeScript_Fn(Entry.Code),
 			Entry.Variant
 		));
 	}

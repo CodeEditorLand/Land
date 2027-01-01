@@ -52,14 +52,16 @@ fn Fn() {
 
 	let Digest = Expanded
 		.lines()
-		.find(|Each| Each.starts_with("pub const DIGEST:&str = "))
+		.find(|Each| Each.trim_start().starts_with("pub const DIGEST"))
 		.expect("expanded digest")
 		.split(" = ")
 		.nth(1)
 		.expect("digest value")
 		.trim_end_matches(';');
 
-	assert!(Template.contains(&format!("Digest = {Digest},")), "template and registry share the digest");
+	assert!(Template.contains(Digest), "template and registry share the digest: {Template}");
+
+	assert!(Template.contains("Table!"), "template retains the Table! invocation");
 
 	for Value in ["\"Alpha\"", "\"Beta\"", "\"Gamma\"", "\"AlphaShape\"", "\"BetaShape\"", "\"GammaShape\""] {
 		assert!(Expanded.contains(Value), "{Value}");

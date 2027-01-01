@@ -32,24 +32,24 @@ fn Fn() {
 		Emit::Proxy_Template(&Rows).expect("proxy table template must render");
 
 	assert!(
-		Text.contains(
-			"const fn Build_All() -> [(&'static str, &'static str, &'static str, &'static str); 1] {"
+		Compact(&Text).contains(
+			"constfnBuild_All()->[(&'staticstr,&'staticstr,&'staticstr,&'staticstr);1]{"
 		),
 
 		"{Text}"
 	);
 
 	assert!(
-		Text.contains(
-			"let mut Out:[(&'static str, &'static str, &'static str, &'static str); 1] = [(\"\", \"\", \"\", \"\"); 1];"
+		Compact(&Text).contains(
+			"letmutOut:[(&'staticstr,&'staticstr,&'staticstr,&'staticstr);1]=[(\"\",\"\",\"\",\"\");1];"
 		),
 
 		"{Text}"
 	);
 
 	assert!(
-		Text.contains(
-			"Tuple = (&'static str, &'static str, &'static str, &'static str),"
+		Compact(&Text).contains(
+			"Tuple=(&'staticstr,&'staticstr,&'staticstr,&'staticstr)"
 		),
 		"{Text}"
 	);
@@ -63,8 +63,8 @@ fn Fn() {
 		.expect("empty index table template must render");
 
 	assert!(
-		Empty.contains(
-			"const fn Build_All() -> [(&'static str, &'static str, &'static str, bool); 0] {"
+		Compact(&Empty).contains(
+			"constfnBuild_All()->[(&'staticstr,&'staticstr,&'staticstr,bool);0]{"
 		),
 
 		"{Empty}"
@@ -79,11 +79,11 @@ fn Fn() {
 		.expect("compact table template must render");
 
 	assert!(
-		Compact.contains(
-			"pub const ALL:&[(&'static str, &'static str, &'static str, &'static str)] = &[];"
+		Compact(&Compact_Text).contains(
+			"pubconstALL:&[(&'staticstr,&'staticstr,&'staticstr,&'staticstr)]=&[];"
 		),
 
-		"{Compact}"
+		"{Compact_Text}"
 	);
 }
 
@@ -118,16 +118,16 @@ fn Long_Tuple() {
 	);
 
 	assert!(
-		Hooks.contains(
-			"const fn Build_All() -> [(&'static str, &'static str, &'static str, &'static str, &'static str, &'static str, u32); 0] {"
+		Compact(&Hooks).contains(
+			"constfnBuild_All()->[(&'staticstr,&'staticstr,&'staticstr,&'staticstr,&'staticstr,&'staticstr,u32);0]{"
 		),
 
 		"{Hooks}"
 	);
 
 	assert!(
-		Hooks.contains(
-			"Tuple = (&'static str, &'static str, &'static str, &'static str, &'static str, &'static str, u32),"
+		Compact(&Hooks).contains(
+			"Tuple=(&'staticstr,&'staticstr,&'staticstr,&'staticstr,&'staticstr,&'staticstr,u32)"
 		),
 
 		"{Hooks}"
@@ -148,8 +148,8 @@ fn Long_Tuple() {
 	);
 
 	assert!(
-		Freezes.contains(
-			"const fn Build_All() -> [(&'static str, &'static str, &'static str, &'static str, &'static str, &'static str, &'static str, &'static str); 0] {"
+		Compact(&Freezes).contains(
+			"constfnBuild_All()->[(&'staticstr,&'staticstr,&'staticstr,&'staticstr,&'staticstr,&'staticstr,&'staticstr,&'staticstr);0]{"
 		),
 
 		"{Freezes}"
@@ -165,3 +165,9 @@ use LibraryStore::{
 	Flow::Rail::Type as Rail,
 	Projection::Subscription::Type as Subscription,
 };
+
+
+/// Collapse whitespace so formatting (line wraps) does not hide the token sequence.
+fn Compact(Text:&str) -> String {
+	Text.chars().filter(|Each| !Each.is_whitespace()).collect()
+}

@@ -448,6 +448,12 @@ fn Fn() {
 		),
 
 		(
+			UpstreamEffectClaimSnapshot,
+
+			Tabular::Storage::Table::Upstream::EffectClaimSnapshot::Const
+		),
+
+		(
 			UpstreamLifecyclePhase,
 
 			Tabular::Storage::Table::Upstream::LifecyclePhase::Const
