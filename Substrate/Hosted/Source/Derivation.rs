@@ -349,6 +349,21 @@ pub struct Dependency {
 	pub Key: Key,
 }
 
+// Carrier subject Kind for one derivation dependency row.
+Carrier::Define_Container_Kind!(DependencyKind, "DerivationDependency", Dependency);
+/// Canonical Container row carrying one derivation dependency row as its Body.
+pub type DependencyContainer = Carrier::Container<DependencyKind>;
+/// Canonical Item-role alias for one derivation dependency row Container row.
+pub type DependencyNotice = Carrier::Notice<DependencyKind>;
+impl Dependency {
+	/// Wraps one derivation dependency row in one canonical Container row.
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> DependencyContainer {
+		DependencyContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}
 /// Deterministic provenance of one derivation result.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Certificate {
@@ -405,6 +420,21 @@ pub struct Artifact {
 	pub Text: String,
 }
 
+// Carrier subject Kind for one derivation text artifact row.
+Carrier::Define_Container_Kind!(ArtifactKind, "DerivationArtifact", Artifact);
+/// Canonical Container row carrying one derivation text artifact row as its Body.
+pub type ArtifactContainer = Carrier::Container<ArtifactKind>;
+/// Canonical Item-role alias for one derivation text artifact row Container row.
+pub type ArtifactNotice = Carrier::Notice<ArtifactKind>;
+impl Artifact {
+	/// Wraps one derivation text artifact row in one canonical Container row.
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> ArtifactContainer {
+		ArtifactContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}
 impl Artifact {
 	pub fn New(Path: impl Into<PathBuf>, Text: impl Into<String>) -> Self {
 		Artifact { Path: Path.into(), Text: Text.into() }
@@ -452,6 +482,21 @@ pub struct Emitted {
 	pub Changed: bool,
 }
 
+// Carrier subject Kind for one derivation emitted artifact row.
+Carrier::Define_Container_Kind!(EmittedKind, "DerivationEmitted", Emitted);
+/// Canonical Container row carrying one derivation emitted artifact row as its Body.
+pub type EmittedContainer = Carrier::Container<EmittedKind>;
+/// Canonical Item-role alias for one derivation emitted artifact row Container row.
+pub type EmittedNotice = Carrier::Notice<EmittedKind>;
+impl Emitted {
+	/// Wraps one derivation emitted artifact row in one canonical Container row.
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> EmittedContainer {
+		EmittedContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}
 /// The typed result plus write-if-changed emission report.
 #[derive(Clone, Debug)]
 pub struct Emission<T> {

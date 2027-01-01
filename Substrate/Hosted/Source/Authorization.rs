@@ -386,6 +386,21 @@ pub struct Audit {
 	pub Requirements: String,
 }
 
+// Carrier subject Kind for one authorization audit row.
+Carrier::Define_Container_Kind!(AuditKind, "AuthorizationAudit", Audit);
+/// Canonical Container row carrying one authorization audit row as its Body.
+pub type AuditContainer = Carrier::Container<AuditKind>;
+/// Canonical Item-role alias for one authorization audit row Container row.
+pub type AuditNotice = Carrier::Notice<AuditKind>;
+impl Audit {
+	/// Wraps one authorization audit row in one canonical Container row.
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> AuditContainer {
+		AuditContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}
 impl Audit {
 	/// Record and emit this audit event through
 	/// `Hosted::Diagnostic::Log::Event` (process-global registry plus the
@@ -414,6 +429,21 @@ pub struct Outcome {
 	pub Audit: Audit,
 }
 
+// Carrier subject Kind for one authorization outcome row.
+Carrier::Define_Container_Kind!(OutcomeKind, "AuthorizationOutcome", Outcome);
+/// Canonical Container row carrying one authorization outcome row as its Body.
+pub type OutcomeContainer = Carrier::Container<OutcomeKind>;
+/// Canonical Item-role alias for one authorization outcome row Container row.
+pub type OutcomeNotice = Carrier::Notice<OutcomeKind>;
+impl Outcome {
+	/// Wraps one authorization outcome row in one canonical Container row.
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> OutcomeContainer {
+		OutcomeContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}
 /// Declared manifest permissions and workspace-support states.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct ManifestFacts {
@@ -429,6 +459,21 @@ pub struct ManifestFacts {
 	pub VirtualWorkspaces: WorkspaceSupport,
 }
 
+// Carrier subject Kind for one authorization manifest facts row.
+Carrier::Define_Container_Kind!(ManifestFactsKind, "AuthorizationManifestFacts", ManifestFacts);
+/// Canonical Container row carrying one authorization manifest facts row as its Body.
+pub type ManifestFactsContainer = Carrier::Container<ManifestFactsKind>;
+/// Canonical Item-role alias for one authorization manifest facts row Container row.
+pub type ManifestFactsNotice = Carrier::Notice<ManifestFactsKind>;
+impl ManifestFacts {
+	/// Wraps one authorization manifest facts row in one canonical Container row.
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> ManifestFactsContainer {
+		ManifestFactsContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}
 /// Projects a parsed extension manifest into authorization facts.
 pub fn Read_Manifest(Manifest: &Manifest) -> ManifestFacts {
 	let Capabilities = Manifest.Capabilities.as_ref();

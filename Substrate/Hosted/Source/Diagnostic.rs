@@ -200,6 +200,21 @@ pub struct Correlation {
 	pub RequestID: Option<String>,
 }
 
+// Carrier subject Kind for one diagnostic correlation row.
+Carrier::Define_Container_Kind!(CorrelationKind, "DiagnosticCorrelation", Correlation);
+/// Canonical Container row carrying one diagnostic correlation row as its Body.
+pub type CorrelationContainer = Carrier::Container<CorrelationKind>;
+/// Canonical Item-role alias for one diagnostic correlation row Container row.
+pub type CorrelationNotice = Carrier::Notice<CorrelationKind>;
+impl Correlation {
+	/// Wraps one diagnostic correlation row in one canonical Container row.
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> CorrelationContainer {
+		CorrelationContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}
 /// Bounds applied by one registry.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Limits {
@@ -280,6 +295,21 @@ pub struct Snapshot {
 	pub Recent: Vec<Record>,
 }
 
+// Carrier subject Kind for one diagnostic registry snapshot row.
+Carrier::Define_Container_Kind!(SnapshotKind, "DiagnosticSnapshot", Snapshot);
+/// Canonical Container row carrying one diagnostic registry snapshot row as its Body.
+pub type SnapshotContainer = Carrier::Container<SnapshotKind>;
+/// Canonical Item-role alias for one diagnostic registry snapshot row Container row.
+pub type SnapshotNotice = Carrier::Notice<SnapshotKind>;
+impl Snapshot {
+	/// Wraps one diagnostic registry snapshot row in one canonical Container row.
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> SnapshotContainer {
+		SnapshotContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}
 /// Bounded diagnostic recorder with ambient correlation.
 pub struct Registry {
 	Total: u64,

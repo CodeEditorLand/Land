@@ -106,6 +106,21 @@ pub struct DigestRow {
 	pub Policy: String,
 }
 
+// Carrier subject Kind for one certificate digest row.
+Carrier::Define_Container_Kind!(DigestRowKind, "CertificateDigestRow", DigestRow);
+/// Canonical Container row carrying one certificate digest row as its Body.
+pub type DigestRowContainer = Carrier::Container<DigestRowKind>;
+/// Canonical Item-role alias for one certificate digest row Container row.
+pub type DigestRowNotice = Carrier::Notice<DigestRowKind>;
+impl DigestRow {
+	/// Wraps one certificate digest row in one canonical Container row.
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> DigestRowContainer {
+		DigestRowContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}
 impl DigestRow {
 	/// Digest raw bytes as one row of `Kind`.
 	pub fn From_Bytes(Path: &str, Kind: &str, Bytes: &[u8]) -> Self {
@@ -221,6 +236,21 @@ pub struct Stage {
 	pub Digest: String,
 }
 
+// Carrier subject Kind for one certificate stage row.
+Carrier::Define_Container_Kind!(StageKind, "CertificateStage", Stage);
+/// Canonical Container row carrying one certificate stage row as its Body.
+pub type StageContainer = Carrier::Container<StageKind>;
+/// Canonical Item-role alias for one certificate stage row Container row.
+pub type StageNotice = Carrier::Notice<StageKind>;
+impl Stage {
+	/// Wraps one certificate stage row in one canonical Container row.
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> StageContainer {
+		StageContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}
 /// One recorded domain invariant.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Invariant {
@@ -234,6 +264,21 @@ pub struct Invariant {
 	pub Detail: String,
 }
 
+// Carrier subject Kind for one certificate invariant row.
+Carrier::Define_Container_Kind!(InvariantKind, "CertificateInvariant", Invariant);
+/// Canonical Container row carrying one certificate invariant row as its Body.
+pub type InvariantContainer = Carrier::Container<InvariantKind>;
+/// Canonical Item-role alias for one certificate invariant row Container row.
+pub type InvariantNotice = Carrier::Notice<InvariantKind>;
+impl Invariant {
+	/// Wraps one certificate invariant row in one canonical Container row.
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> InvariantContainer {
+		InvariantContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}
 /// One deterministic verification finding.
 #[derive(
 	Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize,
@@ -253,6 +298,21 @@ pub struct Problem {
 	pub Regen: String,
 }
 
+// Carrier subject Kind for one certificate verification problem row.
+Carrier::Define_Container_Kind!(ProblemKind, "CertificateProblem", Problem);
+/// Canonical Container row carrying one certificate verification problem row as its Body.
+pub type ProblemContainer = Carrier::Container<ProblemKind>;
+/// Canonical Item-role alias for one certificate verification problem row Container row.
+pub type ProblemNotice = Carrier::Notice<ProblemKind>;
+impl Problem {
+	/// Wraps one certificate verification problem row in one canonical Container row.
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> ProblemContainer {
+		ProblemContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}
 impl Problem {
 	/// Build one problem row.
 	pub fn New(
