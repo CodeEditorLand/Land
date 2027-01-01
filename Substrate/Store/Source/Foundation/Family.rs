@@ -195,7 +195,7 @@ macro_rules! Family {
 	) => {
 		pub const SCHEMA:&str = $Schema;
 
-		#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
+		#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 		pub struct Type {
 			$( $(#[$Field_Meta])* pub $Field : $Ty ,)*
 		}
