@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Material::Parse(&<Text>)` MUST reproduce the material and its digest.
+//! - `Material::Parse::Fn(&<Text>)` MUST reproduce the material and its digest.
 //! - `Assembly::Parse(&<Normalised>)` MUST reproduce the assembly and its
 //!   digest; `From_Materials` MUST populate name, materials, requires and
 //!   provides and pass `Check()`.
@@ -11,8 +11,8 @@
 //!   duplicate provider (mechanism: `Result`).
 //! - `Seal::Canonical::Fn(<Text>)` MUST collapse tabs and newlines to single
 //!   spaces; `Digest_Of` MUST verify only against the same text.
-//! - `Coordinate::Parse("/Core/")` MUST strip surrounding slashes, and
-//!   `Join(<Segment>)` MUST append one segment.
+//! - `Coordinate::Parse::Fn("/Core/")` MUST strip surrounding slashes, and
+//!   `Coordinate::Join::Fn(<Segment>)` MUST append one segment.
 //! - `Delta::Between` MUST report `Unchanged`/`Changed` and `Reverse()` MUST
 //!   invert it; predicates MUST compose.
 //! - `Catalogue` MUST resolve all 48 addresses, and `Division::From_Number`

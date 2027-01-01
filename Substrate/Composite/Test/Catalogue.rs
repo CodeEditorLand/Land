@@ -10,14 +10,15 @@
 //!   `Address` and `Resolve` MUST agree on those addresses and MUST refuse
 //!   unknown or malformed ones with `None`/`false` (mechanism:
 //!   `Option`/`bool`).
-//! - `Material::Check()` MUST refuse an empty name, operation, input or output
-//!   and an operation outside its division (mechanism: `Result`); `Text()` and
-//!   `Parse()` MUST round-trip.
+//! - `Material::Check::Fn()` MUST refuse an empty name, operation, input or output
+//!   and an operation outside its division (mechanism: `Result`);
+//!   `Material::Text::Fn()` and `Material::Parse::Fn()` MUST round-trip.
 //! - `Assembly::Check()` MUST refuse an empty name or empty assembly and MUST
 //!   refuse duplicate materials, assemblies, requires or provides (mechanism:
 //!   `Result`); `Normalise()` MUST sort every list and keep the digest stable.
-//! - `Coordinate::Validate()` MUST refuse empty segments, embedded slashes and
-//!   line breaks (mechanism: `Result`); `Parent()` MUST be `None` at the root.
+//! - `Coordinate::Validate::Fn()` MUST refuse empty segments, embedded slashes
+//!   and line breaks (mechanism: `Result`); `Coordinate::Parent::Fn()` MUST be
+//!   `None` at the root.
 //! - `Seal::Digest_Of::Fn(<Text>) -> <Digest>` MUST return a 64-character
 //!   lowercase hex string; `Verify` MUST accept only the matching digest.
 //! - `Delta::Between(<Before>, <After>)` MUST report `Unchanged` when equal and

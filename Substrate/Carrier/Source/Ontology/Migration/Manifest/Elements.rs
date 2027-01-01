@@ -542,7 +542,6 @@ const P528: &str = "Element/Vine/Configuration/Source/Error/Delivery.rs";
 const P529: &str = "Element/Vine/Configuration/Source/Error/Result.rs";
 const P530: &str = "Element/Vine/Configuration/Source/Error/VineError.rs";
 const P532: &str = "Element/Vine/Configuration/Source/Host/ApplicationStateAccess.rs";
-const P533: &str = "Element/Vine/Configuration/Source/Host/IPCProvider.rs";
 const P534: &str = "Element/Vine/Configuration/Source/Host/RendererEmitter.rs";
 const P535: &str = "Element/Vine/Configuration/Source/Host/VineHost.rs";
 const P536: &str = "Element/Vine/Configuration/Source/Multiplexer/Multiplexer.rs";
@@ -1190,7 +1189,6 @@ pub static ENTRIES: &[MigrationEntry::Struct] = &[
 	MigrationEntry::Struct { ID: "Vine::Error::Result::Type", CanonicalName: "ErrorResultType", OldPath: P529, NewPath: None, Declaration: DeclarationKind::Enum::Alias, Origin: DeclarationOrigin::Enum::Authored, Classification: "Migrated_RenamePropagate_Atom_GenericInner", Dependencies: &[], Fields: &[] },
 	MigrationEntry::Struct { ID: "Vine::Error::VineError::Enum", CanonicalName: "ErrorVineError", OldPath: P530, NewPath: None, Declaration: DeclarationKind::Enum::Enum, Origin: DeclarationOrigin::Enum::Authored, Classification: "Migrated_RenamePropagate_Modality_GenericInner", Dependencies: &[], Fields: &[] },
 	MigrationEntry::Struct { ID: "Vine::Host::ApplicationStateAccess::Trait", CanonicalName: "HostApplicationStateAccess", OldPath: P532, NewPath: None, Declaration: DeclarationKind::Enum::Trait, Origin: DeclarationOrigin::Enum::Authored, Classification: "Migrated_RenamePropagate_Function_GenericInner", Dependencies: &[], Fields: &[] },
-	MigrationEntry::Struct { ID: "Vine::Host::IPCProvider::Trait", CanonicalName: "HostIPCProvider", OldPath: P533, NewPath: None, Declaration: DeclarationKind::Enum::Trait, Origin: DeclarationOrigin::Enum::Authored, Classification: "Migrated_RenamePropagate_Function_GenericInner", Dependencies: &[], Fields: &[] },
 	MigrationEntry::Struct { ID: "Vine::Host::RendererEmitter::Trait", CanonicalName: "HostRendererEmitter", OldPath: P534, NewPath: None, Declaration: DeclarationKind::Enum::Trait, Origin: DeclarationOrigin::Enum::Authored, Classification: "Migrated_RenamePropagate_Function_GenericInner", Dependencies: &[], Fields: &[] },
 	MigrationEntry::Struct { ID: "Vine::Host::VineHost::Trait", CanonicalName: "HostVineHost", OldPath: P535, NewPath: None, Declaration: DeclarationKind::Enum::Trait, Origin: DeclarationOrigin::Enum::Authored, Classification: "Migrated_RenamePropagate_Function_GenericInner", Dependencies: &[], Fields: &[] },
 	MigrationEntry::Struct { ID: "Vine::Multiplexer::Multiplexer::Struct", CanonicalName: "MultiplexerMultiplexer", OldPath: P536, NewPath: None, Declaration: DeclarationKind::Enum::Struct, Origin: DeclarationOrigin::Enum::Authored, Classification: "Migrated_RenamePropagate_Container_GenericInner", Dependencies: &[], Fields: &[] },
