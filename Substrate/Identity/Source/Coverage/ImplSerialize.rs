@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `impl Serialize for Coverage::Enum`: serialises as the v1 domain object
+//! - `impl Serialize for Coverage::IdentityCoverageEnum`: serialises as the v1 domain object
 //!   with `Digest` and `Coverage` keys.
 //!
 //! ## Limits

@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Fn::Fn(Source: &str, Edits: &[Edit::Struct]) -> Result<String,
-//!   Refusal::Enum>`: applies an ordered, non-overlapping set of byte-span
+//! - `Fn::Fn(Source: &str, Edits: &[Edit::PatchEdit]) -> Result<String,
+//!   Refusal::PatchRefusal>`: applies an ordered, non-overlapping set of byte-span
 //!   edits to `<Source>` and returns the new text, or refuses the whole set.
-//! - `Edit::Struct`: `Start`, `End`, `Expected` and `Replacement` for one span;
-//!   `Edit::Struct::New` derives `Expected` from the source.
+//! - `Edit::PatchEdit`: `Start`, `End`, `Expected` and `Replacement` for one span;
+//!   `Edit::PatchEdit::New` derives `Expected` from the source.
 //! - `MUST` verify `Expected` matches the bytes at each span before replacing
 //!   them (mechanism: `Source[Start..End] == Expected`).
 //! - `MUST NOT` re-read an edit's own replacement as source (mechanism: output

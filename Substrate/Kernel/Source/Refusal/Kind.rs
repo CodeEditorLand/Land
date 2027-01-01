@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: `Missing`, `Invalid`, `Conflict` or `Unsupported`.
+//! - `RefusalKindEnum`: `Missing`, `Invalid`, `Conflict` or `Unsupported`.
 //!
 //! ## Limits
 //!

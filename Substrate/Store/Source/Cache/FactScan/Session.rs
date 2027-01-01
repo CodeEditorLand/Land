@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` holds the one `Tabular::Storage::Open::Access::Write::Fn` handle
+//! - `FactScanSession` holds the one `Tabular::Storage::Open::Access::Write::Fn` handle
 //!   of the cache database for the lifetime of one scan; `Open` creates the
 //!   configured cache directory and database when absent and refuses an empty
 //!   directory. `Open` is strict: when another writer holds the database the

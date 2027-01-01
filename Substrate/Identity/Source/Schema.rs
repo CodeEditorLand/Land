@@ -19,7 +19,7 @@
 //!
 //! Implementation detail: `Known` is used by `Fn` and `Deserialize` alone.
 //!
-//! Schema index: this file holds `Schema::Type` and declares its children.
+//! Schema index: this file holds `Schema::IdentitySchema` and declares its children.
 
 pub mod Current;
 

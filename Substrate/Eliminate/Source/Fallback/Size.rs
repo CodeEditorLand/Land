@@ -6,7 +6,7 @@
 //!   initialiser when no `--MaxSize` is given.
 //! - `MUST` be the one value the argument parser and the options default both
 //!   read (mechanism: `CLI::Eliminate` and
-//!   `Eliminate::Contract::Options::Struct::Default`).
+//!   `Eliminate::Contract::Options::ContractOptionsRow::Default`).
 //!
 //! ## Limits
 //!

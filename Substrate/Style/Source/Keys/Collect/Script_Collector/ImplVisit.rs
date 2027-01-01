@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `impl Visit for Script_Collector::Struct` MUST collect one object literal
+//! - `impl Visit for Script_Collector::CollectScript_Collector` MUST collect one object literal
 //!   whose properties are all static keys, then walk its children.
 //!
 //! ## Limits

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&Ring::Struct) -> usize` MUST return the ring's fixed capacity.
+//! - `Fn(&Ring::CaptureRing) -> usize` MUST return the ring's fixed capacity.
 //!
 //! ## Limits
 //!

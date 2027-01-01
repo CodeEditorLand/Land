@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: the database path, caller label (store, fact-cache or a shard
+//! - `CompactOutcomeRow`: the database path, caller label (store, fact-cache or a shard
 //!   name), final `Reason`, whether compaction made progress (`Compacted`), the
 //!   measured `Reclaimed_Bytes` and the before/after usage.
 //! - `Compacted` MUST be true when redb relocated or packed pages or the

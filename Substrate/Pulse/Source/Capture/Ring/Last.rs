@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&Ring::Struct) -> Option<&Record::Entry::Struct>` MUST return the most
+//! - `Fn(&Ring::CaptureRing) -> Option<&Record::Entry::Struct>` MUST return the most
 //!   recent retained entry, when any.
 //!
 //! ## Limits

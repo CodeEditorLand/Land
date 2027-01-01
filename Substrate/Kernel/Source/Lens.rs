@@ -17,7 +17,7 @@
 //! - A lens owns no validation: callers keep any invariant check beside `Set`.
 //! - No fallible getter; a missing part is modelled by `Option<Part>`.
 //!
-//! Schema index: this file holds `Lens::Struct` and declares its children.
+//! Schema index: this file holds `Lens::KernelLens` and declares its children.
 
 pub mod Get;
 

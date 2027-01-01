@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` is the canonical `Carrier::Container<ProjectionColumnKind>` row:
+//! - `RenderColumn` is the canonical `Carrier::Container<ProjectionColumnKind>` row:
 //!   its typed body `Body` carries `Header` and `Template` (with `{Field}`
 //!   placeholders); `New(Header, Template)` builds one column row.
 //!

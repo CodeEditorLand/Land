@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` carries `Kind`, `Symlink`, `Size`, `Creation`, `Modification` and
+//! - `PortMetadataRow` carries `Kind`, `Symlink`, `Size`, `Creation`, `Modification` and
 //!   `Read_Only`.
 //! - `From_Std(&std::fs::Metadata, Symlink)` maps an OS metadata record; when
 //!   the record is followed metadata and `Symlink` is true, `Kind` is the

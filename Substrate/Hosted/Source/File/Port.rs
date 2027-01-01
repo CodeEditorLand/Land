@@ -5,18 +5,18 @@
 //! - `Kind::Enum` is the closed operation vocabulary: `Read`, `Write`, `Stat`,
 //!   `Link_Stat`, `Read_Directory`, `Atomic_Replace`, `Glob`, `Canonical`,
 //!   `Exists`, `Create_Directory`, `Delete`, `Rename` and `Copy`.
-//! - `Request::Enum` and `Response::Enum` are the typed request/response
-//!   shapes; `Error::Enum` is the error taxonomy whose `Code` maps every
+//! - `Request::PortRequestEnum` and `Response::PortResponseEnum` are the typed request/response
+//!   shapes; `Error::PortErrorEnum` is the error taxonomy whose `Code` maps every
 //!   variant to a stable `Hosted::ErrorTaxonomy` code.
-//! - `Provider::Trait` is the one synchronous contract every adapter
-//!   implements. `Local::Struct` is the local-disk adapter, `Virtual::Struct`
-//!   is the in-memory adapter and `Remote::Struct` is the transport-backed
+//! - `Provider::PortProvider` is the one synchronous contract every adapter
+//!   implements. `Local::PortLocal` is the local-disk adapter, `Virtual::PortVirtual`
+//!   is the in-memory adapter and `Remote::PortRemoteRow` is the transport-backed
 //!   adapter.
-//! - `Async::Trait` is the asynchronous execution facet of the same typed
+//! - `Async::PortAsync` is the asynchronous execution facet of the same typed
 //!   contract: `Async::Adapter::Struct<P>` wraps any synchronous provider on
-//!   Tokio's blocking pool and `Async::Remote::Struct` adapts an asynchronous
+//!   Tokio's blocking pool and `Async::Remote::PortRemoteRow` adapts an asynchronous
 //!   remote transport.
-//! - `Watch::Struct` attaches a filtered `Hosted::Watch::Session` to a root so
+//! - `Watch::PortWatch` attaches a filtered `Hosted::Watch::Session` to a root so
 //!   watcher events use the same root/pattern containment as the port.
 //! - `Local` reuses `Hosted::File::WriteAtomicBytes` for `Atomic_Replace` and
 //!   `Hosted::File::Canonical::Resolve` for `Canonical`; both local and virtual

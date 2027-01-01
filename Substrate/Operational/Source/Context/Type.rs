@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` is the canonical `Carrier::Container<ContextKind>` row: its typed
+//! - `OperationalContextRow` is the canonical `Carrier::Container<ContextKind>` row: its typed
 //!   fields `Sender`, `Timestamp`, `Connection`, `Auth`, `Database` and `Seed`
 //!   live in `Body`, its identity is `NoticeID` and its origin is the
 //!   `Operational::Context` generator.

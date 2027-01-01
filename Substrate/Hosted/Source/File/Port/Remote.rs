@@ -6,9 +6,9 @@
 //!   `Execute(Request) -> Result<Response, Error>`.
 //! - `Struct::New(Arc<dyn Transport::Trait>)` and
 //!   `Struct::From_Function(closure)` build a remote adapter that implements
-//!   `Provider::Trait` by delegating every typed request to the transport.
+//!   `Provider::PortProvider` by delegating every typed request to the transport.
 //! - `MUST` keep typed errors intact; a transport returns the same
-//!   `Error::Enum` taxonomy as local and virtual adapters.
+//!   `Error::PortErrorEnum` taxonomy as local and virtual adapters.
 //!
 //! ## Limits
 //!

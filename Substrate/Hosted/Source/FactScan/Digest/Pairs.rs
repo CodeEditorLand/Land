@@ -4,7 +4,7 @@
 //!
 //! - `Fn(Table) -> String`: SHA-256 of every `(key, value)` pair in the map's
 //!   key order, each written as `<key length>:<key><value length>:<value>`;
-//!   each pair is fed straight into `Hosted::Digest::Stream::Struct` without
+//!   each pair is fed straight into `Hosted::Digest::Stream::DigestStream` without
 //!   building the concatenated material string.
 //!
 //! ## Limits

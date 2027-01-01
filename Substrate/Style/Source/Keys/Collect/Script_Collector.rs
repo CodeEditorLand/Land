@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` collects object literals whose properties are all static keys.
+//! - `CollectScript_Collector` collects object literals whose properties are all static keys.
 //! - `ImplVisit` implements the OXC AST visit.
 //!
 //! ## Limits

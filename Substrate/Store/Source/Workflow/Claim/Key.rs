@@ -1,4 +1,4 @@
-//! # LibraryStore::Workflow::Claim::Type::Key
+//! # LibraryStore::Workflow::Claim::WorkflowClaim::Key
 
 impl WorkflowClaim {
 	/// The store key: one claim per consumer, producer and kind.

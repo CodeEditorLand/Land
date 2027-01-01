@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Out>, <Value>) -> Error::Result::Type<()>`: writes one value, in
+//! - `Fn(<Out>, <Value>) -> Error::Result::ErrorResultType<()>`: writes one value, in
 //!   canonical order, into the output.
 //!
 //! ## Limits

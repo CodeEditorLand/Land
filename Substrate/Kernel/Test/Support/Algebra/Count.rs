@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: a fold that maps each shape to its count.
+//! - `AlgebraCount`: a fold that maps each shape to its count.
 
 pub mod ImplAlgebra;
 

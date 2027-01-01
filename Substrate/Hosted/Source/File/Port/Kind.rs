@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` names every operation of the typed file-operation port: `Read`,
+//! - `PortKindEnum` names every operation of the typed file-operation port: `Read`,
 //!   `Write`, `Stat`, `Read_Directory`, `Atomic_Replace`, `Glob`, `Canonical`,
 //!   `Exists`, `Create_Directory`, `Delete`, `Rename` and `Copy`.
 //! - `As_Str(&self) -> &'static str` returns the canonical lowercase spelling

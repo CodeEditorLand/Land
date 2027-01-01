@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Rows>) -> Digest::Type`: SHA-256 over `(key, bytes)` pairs sorted by
+//! - `Fn(<Rows>) -> Digest::IdentityDigest`: SHA-256 over `(key, bytes)` pairs sorted by
 //!   key: the canonical row digest; delegates to `Hosted::Digest::Rows` so one
 //!   owner implements the canonical row-digest material.
 //!

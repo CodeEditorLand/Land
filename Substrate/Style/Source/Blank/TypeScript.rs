@@ -11,8 +11,8 @@
 //! - `MUST` fence `import`/`export { ... }` declaration blocks and comment-only
 //!   lines so neither earns a blank line (mechanism: the AST `Statement` spans
 //!   and `Program.comments` collected in `Read`).
-//! - `MUST` keep the line rule itself in `Style::Blank` (`State::Struct`,
-//!   `Scan::Struct`, `Step::Fn`, `Insert::Fn`); this module only reports what
+//! - `MUST` keep the line rule itself in `Style::Blank` (`State::BlankStateRow`,
+//!   `Scan::BlankScan`, `Step::Fn`, `Insert::Fn`); this module only reports what
 //!   one line did.
 //!
 //! ## Limits

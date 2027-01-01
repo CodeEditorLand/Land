@@ -2,14 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: recursive predicate form with `Exact`, `Prefix`, `Suffix`, `All`,
+//! - `HostedPredicateEnum`: recursive predicate form with `Exact`, `Prefix`, `Suffix`, `All`,
 //!   `Any`, `Not` and `Unsupported`; emitted from a dispatcher's own source.
 //! - `MUST` keep `All` and `Any` structure; they accept different sets.
 //! - `MUST NOT` add a default accepting variant; an unreadable condition is
 //!   represented as `Unsupported`.
-//! - `Evaluation::Enum`: the three answers (`True`, `False`, `Unknown`) with
+//! - `Evaluation::PredicateEvaluationEnum`: the three answers (`True`, `False`, `Unknown`) with
 //!   `Unknown` kept distinct from `False`.
-//! - `Evaluate::Fn(&Enum, &str) -> Evaluation::Enum`: evaluates one form
+//! - `Evaluate::Fn(&Enum, &str) -> Evaluation::PredicateEvaluationEnum`: evaluates one form
 //!   against one method name.
 //!
 //! ## Limits

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `impl Drop for Restore::Struct` MUST restore the previous context and draw
+//! - `impl Drop for Restore::ContextRestore` MUST restore the previous context and draw
 //!   counter.
 //!
 //! ## Limits

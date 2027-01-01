@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Source>) -> Result<Vec<Declaration::Struct>, String>`: every
+//! - `Fn(<Source>) -> Result<Vec<Declaration::FactoryDeclaration>, String>`: every
 //!   `Declare!` block in one source string, in source order.
 //!
 //! ## Limits

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` MUST be the state of one activation: `Idle`, `Ready`, `Active`,
+//! - `ActivationStateEnum` MUST be the state of one activation: `Idle`, `Ready`, `Active`,
 //!   `Suspended`, `Stopped`, `Failed`.
 //!
 //! ## Limits

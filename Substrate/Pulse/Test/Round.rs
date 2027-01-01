@@ -10,7 +10,7 @@
 //! - `Capture::Ring::Matching::Fn(&<Watch>)` MUST select entries by `Word`
 //!   and/or `Contains` substring.
 //! - `Capture::Trait::Record` MUST write through to a ring;
-//!   `Capture::Null::Struct::Record` MUST drop the record;
+//!   `Capture::Null::CaptureNull::Record` MUST drop the record;
 //!   `Capture::Ring::Drain::Fn` MUST empty the ring and return its entries.
 //! - `Capture::Fn::Fn` MUST add a cleaned entry that `Capture::Drain::Fn()`
 //!   returns once and clears (mechanism: drain semantics).

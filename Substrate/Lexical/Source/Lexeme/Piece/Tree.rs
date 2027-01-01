@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Group::Struct` MUST carry the delimiter and child pieces; `Piece::Enum`
+//! - `Group::TreeGroup` MUST carry the delimiter and child pieces; `Piece::LexemePiece`
 //!   MUST be either one leaf or one group.
 //!
 //! ## Limits

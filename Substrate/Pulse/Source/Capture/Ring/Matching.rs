@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&Ring::Struct, &Record::Watch::Struct) -> Vec<&Record::Entry::Struct>`
+//! - `Fn(&Ring::CaptureRing, &Record::Watch::RecordWatch) -> Vec<&Record::Entry::Struct>`
 //!   MUST select entries by `Word` and/or `Contains` substring, oldest first.
 //!
 //! ## Limits

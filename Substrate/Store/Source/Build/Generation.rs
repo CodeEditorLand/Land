@@ -6,7 +6,7 @@
 //!   }` MUST record one generated artifact, its owner root, its inputs, its
 //!   output path, its renderer, its provenance producer and its lifecycle
 //!   status.
-//! - `Effect::Enum`: the closed generation effect vocabulary `Write`, `Delete`,
+//! - `Effect::GenerationEffect`: the closed generation effect vocabulary `Write`, `Delete`,
 //!   `Record` and `Watch`; a pure value, never executed here.
 //! - `Effect::Apply::Fn`: the effect interpreter; it validates the effect,
 //!   drives the caller's single write `Stage` for `Write`/`Delete`, writes a
@@ -14,10 +14,10 @@
 //!   for `Watch`. A dry run never writes, deletes or records.
 //! - `Artifact::Machine<K>`: the generic generation state machine over a
 //!   `Artifact::Kind`; it advances through the authored `Generation` machine
-//!   rows via `Machine::Advance::Fn` and emits an `Effect::Enum` on commit.
-//! - `MUST` keep the effect vocabulary pure: `Effect::Enum` carries only owned
+//!   rows via `Machine::Advance::Fn` and emits an `Effect::GenerationEffect` on commit.
+//! - `MUST` keep the effect vocabulary pure: `Effect::GenerationEffect` carries only owned
 //!   data and pure accessors; `Effect::Apply` is the one interpreter that reads
-//!   the stage, the receipt store and the filesystem (mechanism: `Effect::Enum`
+//!   the stage, the receipt store and the filesystem (mechanism: `Effect::GenerationEffect`
 //!   has no I/O imports and `Apply` owns the execution).
 //! - `MUST` drive every lifecycle transition through the authored `Generation`
 //!   rows, not a second hard-coded table (mechanism: `Machine::Advance::Fn`).

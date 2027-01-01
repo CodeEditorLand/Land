@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` records the `HEAD` reference and the commit it resolves to (empty
+//! - `IdentitySnapshotRow` records the `HEAD` reference and the commit it resolves to (empty
 //!   when unborn) as provenance, every changed `Entry` sorted by `Path`, and
 //!   the package-scoped semantic `Tree` the revision digest seals.
-//! - `Read::Fn(&super::Inventory::Struct) ->
-//!   super::Error::Result::Type<Struct>`: opens the inventory's repository,
+//! - `Read::Fn(&super::Inventory::IdentityInventory) ->
+//!   super::Error::Result::ErrorResultType<Struct>`: opens the inventory's repository,
 //!   reads every semantic package file from the `HEAD` tree, overlays the
 //!   working-tree status entries that strip to the package, and hashes file
 //!   content.
@@ -38,9 +38,9 @@
 //!
 //! Implementation detail: `Status` and `File` are used by `Fn` alone.
 //!
-//! Cohesive mechanism: `Struct` and `Fn` are the snapshot value and its reader.
+//! Cohesive mechanism: `IdentitySnapshotRow` and `Fn` are the snapshot value and its reader.
 //!
-//! Schema index: this file holds `Snapshot::Struct` and declares its children.
+//! Schema index: this file holds `Snapshot::IdentitySnapshotRow` and declares its children.
 
 pub mod Digest;
 

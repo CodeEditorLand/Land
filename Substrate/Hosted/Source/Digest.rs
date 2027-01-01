@@ -10,7 +10,7 @@
 //!   of the given bytes.
 //! - `SHA512::Fn(<Bytes>) -> String`: returns the lowercase SHA-512 hex digest
 //!   of the given bytes (the unkeyed SHA-512 sibling of `Bytes`).
-//! - `Stream::Struct`: incremental SHA-256 over ordered chunks: `New() ->
+//! - `Stream::DigestStream`: incremental SHA-256 over ordered chunks: `New() ->
 //!   Struct`, `Update(<Bytes>) -> &mut Struct` and `Finish() -> String` (the
 //!   same lowercase SHA-256 hex text as `Bytes::Fn` for the concatenated
 //!   chunks).

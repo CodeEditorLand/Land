@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one value binding (`let` or block `const`) that passed the
+//! - `DecideCandidate`: one value binding (`let` or block `const`) that passed the
 //!   structural filter: its `Identifier` name, the `StmtIndex` of its statement
 //!   in the block, a cloned `Initializer` and an optional `Type` annotation.
 //! - `MUST` hold a plain identifier name (optionally wrapped in a `Pat::Type`

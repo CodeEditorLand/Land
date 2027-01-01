@@ -4,7 +4,7 @@
 //!
 //! - Every declared Store family belongs to exactly one typed knowledge shard
 //!   derived from its declaration module (`Family!` records the module path
-//!   segment in `Tabular::Record::Descriptor::Struct::Shard`), so the shard
+//!   segment in `Tabular::Record::Descriptor::RecordDescriptor::Shard`), so the shard
 //!   membership has one source: `Foundation::Family::All::Fn`. The derived
 //!   knowledge tables (`Store::Derived::Kind::All`) form the `Derived` shard,
 //!   whose members are the derived kinds and whose digest covers their sealed

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Authored>, <Out>, <Roots>) -> Result<Summary::Struct, String>`:
+//! - `Fn(<Authored>, <Out>, <Roots>) -> Result<Summary::TreeSummaryRow, String>`:
 //!   expands an authored tree into an output tree, mirroring every file, with
 //!   no build-time provider.
 //! - `Roots` names the crate root files (`Library.rs`, `Main.rs`, ...): their
@@ -11,7 +11,7 @@
 //!
 //! ## Limits
 //!
-//! - Delegates to `OutWith::Fn` with `Provider::Empty::Struct`.
+//! - Delegates to `OutWith::Fn` with `Provider::Empty::ProviderEmpty`.
 
 /// Expand an authored tree into an output tree, mirroring every file.
 ///

@@ -2582,7 +2582,7 @@ pub fn Render_Rust() -> String {
 		Output.push_str(&format!("\t\t\t{},\n", Value));
 	}
 
-	Output.push_str("\t\t];\n\t\tlet mut Catch_All = 0;\n\t\tfor Each in Every {\n\t\t\tlet Classified = Code::from(Each);\n\t\t\tif Classified == Code::Unknown {\n\t\t\t\tCatch_All += 1;\n\t\t\t}\n\t\t\tassert_eq!(Code::From_Str(Classified.As_Str()), Some(Classified));\n\t\t}\n\t\tassert_eq!(Catch_All, 1, \"only the legacy Unknown variant maps to the catch-all\");\n\t}\n}\n\nuse std::path::PathBuf;\n\nuse Hosted::ErrorTaxonomy::{Category, Entry, Severity};\n\nuse crate::Error::Common::Enum;\n");
+	Output.push_str("\t\t];\n\t\tlet mut Catch_All = 0;\n\t\tfor Each in Every {\n\t\t\tlet Classified = Code::from(Each);\n\t\t\tif Classified == Code::Unknown {\n\t\t\t\tCatch_All += 1;\n\t\t\t}\n\t\t\tassert_eq!(Code::From_Str(Classified.As_Str()), Some(Classified));\n\t\t}\n\t\tassert_eq!(Catch_All, 1, \"only the legacy Unknown variant maps to the catch-all\");\n\t}\n}\n\nuse std::path::PathBuf;\n\nuse Hosted::ErrorTaxonomy::{Category, Entry, Severity};\n\nuse crate::Error::Common::ErrorCommon;\n");
 
 	Output.push_str(RUST_MESSAGE_FORMATTERS);
 

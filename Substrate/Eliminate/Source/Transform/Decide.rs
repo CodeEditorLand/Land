@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Collect::Fn`: the structural filter that yields `Candidate::Struct`
+//! - `Collect::Fn`: the structural filter that yields `Candidate::DecideCandidate`
 //!   values.
 //! - `Eligible::Fn`: every eligible binding in a block, in statement order;
-//!   `Eligible::Struct` pairs the binding with its reading site.
+//!   `Eligible::DecideEligible` pairs the binding with its reading site.
 //! - `Paren::Need`: whether an initialiser must be parenthesised as an operand.
 //!
 //! ## Limits

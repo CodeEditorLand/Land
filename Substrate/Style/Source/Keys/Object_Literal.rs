@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` holds one object-like literal's entries in source order.
+//! - `KeysObject_Literal` holds one object-like literal's entries in source order.
 //!
 //! ## Limits
 //!

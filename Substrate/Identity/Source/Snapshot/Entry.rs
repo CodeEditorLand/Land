@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` records one package-relative `Path` with `/` separators and the
+//! - `SnapshotEntryRow` records one package-relative `Path` with `/` separators and the
 //!   `Digest` of its working-tree bytes, or `None` when the path is absent.
 //! - `MUST` distinguish an absent path (`None`) from an empty file (the digest
 //!   of no bytes).

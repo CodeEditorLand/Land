@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` holds the fixture root; `New`, `Store`, `Tree`, `Dir` and `File`
+//! - `SharedFixture` holds the fixture root; `New`, `Store`, `Tree`, `Dir` and `File`
 //!   create and address its scratch store, seeded `tree/` and files.
 //! - `Drop` removes the fixture directory tree.
 //!

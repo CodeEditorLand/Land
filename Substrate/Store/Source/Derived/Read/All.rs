@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Store>) -> Result<Vec<Row::Type>, String>` MUST open the store
+//! - `Fn(<Store>) -> Result<Vec<Row::DerivedRowType>, String>` MUST open the store
 //!   read-only once and return every row of every kind, sorted by kind then
 //!   key. The kinds are independent verified reads over the one read
 //!   transaction, so they read concurrently on rayon's pool and are collected

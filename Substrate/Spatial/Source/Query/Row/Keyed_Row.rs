@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait` MUST expose `Key` and `Value`.
+//! - `RowKeyed_Row` MUST expose `Key` and `Value`.
 //!
 //! ## Limits
 //!

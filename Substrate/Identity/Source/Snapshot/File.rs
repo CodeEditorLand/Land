@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<At>) -> Error::Result::Type<Option<Digest::Type>>`: the digest of one
+//! - `Fn(<At>) -> Error::Result::ErrorResultType<Option<Digest::IdentityDigest>>`: the digest of one
 //!   file's working-tree bytes, or none when it is gone.
 //!
 //! ## Limits

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Name>, <Seed>) -> Type::Struct` MUST build an anonymous context row
+//! - `Fn(<Name>, <Seed>) -> Type::OperationalContextRow` MUST build an anonymous context row
 //!   named for the test with `Database = "store-owner"` and the given seed.
 //!
 //! ## Limits

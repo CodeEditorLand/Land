@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait` MUST expose the `Target` id it links to.
+//! - `RowLink_Row` MUST expose the `Target` id it links to.
 //!
 //! ## Limits
 //!

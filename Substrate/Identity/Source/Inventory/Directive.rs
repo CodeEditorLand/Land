@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&Inventory::Struct) -> Vec<String>`: return the `cargo:` directive
+//! - `Fn(&Inventory::IdentityInventory) -> Vec<String>`: return the `cargo:` directive
 //!   lines for one inventory: `rerun-if-changed` for every file, directory and
 //!   repository reference, and `rerun-if-env-changed` for every `External`
 //!   environment name.

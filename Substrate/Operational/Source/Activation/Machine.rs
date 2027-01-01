@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` MUST be one of the four machines that may activate a cell: `Build`,
+//! - `ActivationMachine` MUST be one of the four machines that may activate a cell: `Build`,
 //!   `Runtime`, `Dev`, `Recovery`.
 //!
 //! ## Limits

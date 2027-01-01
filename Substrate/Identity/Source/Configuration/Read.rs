@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Schema, Profile, &Inventory::Struct, Lookup) ->
-//!   Error::Result::Type<(Struct, Coverage::Enum)>`: read the inventory's
+//! - `Fn(Schema, Profile, &Inventory::IdentityInventory, Lookup) ->
+//!   Error::Result::ErrorResultType<(Struct, Coverage::IdentityCoverageEnum)>`: read the inventory's
 //!   declared variables through `Lookup`, fold in target features and the
 //!   compiler's `-vV` identity, and return the value with its digest and
 //!   coverage.
@@ -13,10 +13,10 @@
 //!   from that list (mechanism: `Unresolved` constant; `match
 //!   Value.Unresolved.is_empty()`).
 //! - `MUST` refuse a missing or undeclared required variable (mechanism:
-//!   `Result` with `Error::Enum::Refused`).
+//!   `Result` with `Error::IdentityErrorEnum::Refused`).
 //! - `MUST` run `RUSTC` (default `rustc`) with `-vV` and refuse a spawn failure
 //!   or a missing release line (mechanism: `Result` with
-//!   `Error::Enum::Command`).
+//!   `Error::IdentityErrorEnum::Command`).
 //! - Refuses the environment at large: only named variables are asked for
 //!   (mechanism: `Lookup` calls in `Declared`).
 //!

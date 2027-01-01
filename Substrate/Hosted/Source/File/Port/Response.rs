@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` is the closed response set: `Bytes`, `Written`, `Metadata`,
+//! - `PortResponseEnum` is the closed response set: `Bytes`, `Written`, `Metadata`,
 //!   `Entries`, `Matches`, `Exists` and `Canonical`.
 //! - Every successful `Request` maps to exactly one response variant: `Read` ->
 //!   `Bytes`, `Write`/`Atomic_Replace`/`Create_Directory`/`Delete`/

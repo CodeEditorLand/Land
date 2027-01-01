@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Stage::Source::Fn(Source:&str, FilePath:&str,
-//!   Options:&Contract::Options::Struct) ->
-//!   Contract::Result::Type<Option<String>>`: the one entry point an emitter
+//!   Options:&Contract::Options::ContractOptionsRow) ->
+//!   Contract::Result::ContractResultType<Option<String>>`: the one entry point an emitter
 //!   calls on the text it is about to write; dispatches on the file extension
 //!   to `Transform::Apply::Preserve::Fn` for Rust and
 //!   `Stage::TypeScript::Fn::Fn` for scripts.
@@ -33,7 +33,7 @@
 //!
 //! - `Stage::Emit::Write`/`Stage::Emit::Write_Checked::Fn` is the one write
 //!   stage: inline, format, type-check `.ts` through the shared tsrs gate,
-//!   bytes changed; `Contract::Language::Enum` is the one extension table.
+//!   bytes changed; `Contract::Language::ContractLanguage` is the one extension table.
 //!
 //! Schema index: `Eliminate` declares the single-use inliner.
 

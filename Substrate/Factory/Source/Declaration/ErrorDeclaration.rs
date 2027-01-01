@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: the stable code, message key and extras of one error
+//! - `DeclarationErrorDeclaration`: the stable code, message key and extras of one error
 //!   declaration.
 //!
 //! ## Limits

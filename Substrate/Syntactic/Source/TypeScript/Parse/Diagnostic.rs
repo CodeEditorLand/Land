@@ -4,7 +4,7 @@
 //!
 //! - One OXC parse diagnostic is a canonical `Carrier::Container<DiagnosticKind>`
 //!   row; its typed fields live in `Body` and its identity is `NoticeID`.
-//! - `Struct` stays the row alias (Body is the typed diagnostic body); no
+//! - `ParseDiagnostic` stays the row alias (Body is the typed diagnostic body); no
 //!   parallel diagnostic record exists.
 
 use Carrier::Define_Container_Kind;

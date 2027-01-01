@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `impl Serialize for Schema::Type`: writes the schema number as a `u32`.
+//! - `impl Serialize for Schema::IdentitySchema`: writes the schema number as a `u32`.
 //!
 //! ## Limits
 //!

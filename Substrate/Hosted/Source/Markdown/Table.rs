@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - Declares the leaves: `Align` (`Align::Enum`), `Row`, `Rule`, `Format`
-//!   (`Format::Fn`, the pipe-table normaliser) and `Table` (`Table::Struct`,
+//! - Declares the leaves: `Align` (`Align::TableAlign`), `Row`, `Rule`, `Format`
+//!   (`Format::Fn`, the pipe-table normaliser) and `Table` (`Table::TableTableRow`,
 //!   the builder with `New`, `Align`, `Row`, `Text`).
 //!
 //! ## Limits

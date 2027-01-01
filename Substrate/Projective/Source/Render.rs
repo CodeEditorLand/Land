@@ -6,7 +6,7 @@
 //!   Markdown table with deterministic bytes.
 //! - `Table::Fn` MUST fill each column template from the row; a JSON
 //!   array/object cell is code, other cells are auto.
-//! - `Plan::Struct`/`Column::Struct` MUST be the only projection shape;
+//! - `Plan::RenderPlanRow`/`Column::RenderColumn` MUST be the only projection shape;
 //!   `Render_Cells::Fn` MUST be the one table writer.
 //!
 //! ## Limits

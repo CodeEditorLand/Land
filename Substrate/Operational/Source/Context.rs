@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Type::Struct` `{ Sender, Timestamp, Connection, Auth, Database, Seed }`
+//! - `Type::OperationalContextRow` `{ Sender, Timestamp, Connection, Auth, Database, Seed }`
 //!   MUST describe the caller, time, connection, auth, store identity and RNG
 //!   seed.
 //! - `With::Fn(Context, Work)` MUST make one context current for `Work` and

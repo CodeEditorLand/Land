@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&Span::Struct) -> u64` MUST report `End - Start`, or zero when the
+//! - `Fn(&Span::PulseSpan) -> u64` MUST report `End - Start`, or zero when the
 //!   span is not closed.
 //!
 //! ## Limits

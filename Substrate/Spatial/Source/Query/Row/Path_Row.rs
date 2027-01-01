@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait` MUST expose `ID` and a `>`-joined S2 `Path`.
+//! - `RowPath_Row` MUST expose `ID` and a `>`-joined S2 `Path`.
 //!
 //! ## Limits
 //!

@@ -16,14 +16,14 @@
 //!   chain of allowlisted pure method calls on one, or a literal
 //!   array/tuple/struct of them; `Quiet::Fn(E, Stmts) -> bool`: whether the
 //!   statements neither write, shadow nor call a non-borrow method on a free
-//!   name of the expression (mechanism: `Check::QuietCheck::Struct`,
-//!   `Check::FreeNames::Struct`, `Check::Mentions::Fn`).
+//!   name of the expression (mechanism: `Check::QuietCheck::CheckQuietCheck`,
+//!   `Check::FreeNames::CheckFreeNames`, `Check::Mentions::Fn`).
 //! - `Unused::Fn(E:&Expr, Stmts:&[Stmt]) -> bool`: whether the initialiser's
 //!   free names are never mentioned in `Stmts`.
 //! - `MUST` count every expression node the visitor reaches (mechanism:
-//!   `Measure::NodeCounter::Struct`).
+//!   `Measure::NodeCounter::MeasureNodeCounter`).
 //! - `MUST` treat an `unsafe` block anywhere in the tree as unsafe (mechanism:
-//!   `Measure::UnsafeDetector::Struct`).
+//!   `Measure::UnsafeDetector::MeasureUnsafeDetector`).
 //!
 //! ## Limits
 //!
@@ -34,9 +34,9 @@
 //! - Counts expression nodes only; statements, patterns and types are not
 //!   counted.
 //!
-//! Implementation detail: `Measure::NodeCounter::Struct`,
-//! `Measure::NodeCount::Fn`, `Measure::UnsafeDetector::Struct`,
-//! `Measure::ContainsUnsafe::Fn` and `Measure::EffectDetector::Struct` are the
+//! Implementation detail: `Measure::NodeCounter::MeasureNodeCounter`,
+//! `Measure::NodeCount::Fn`, `Measure::UnsafeDetector::MeasureUnsafeDetector`,
+//! `Measure::ContainsUnsafe::Fn` and `Measure::EffectDetector::MeasureEffectDetector` are the
 //! walks this module alone performs.
 
 mod Support;

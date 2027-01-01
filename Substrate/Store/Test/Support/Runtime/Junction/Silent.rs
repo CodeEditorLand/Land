@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: a producer that returns success and realizes nothing, counting
+//! - `JunctionSilent`: a producer that returns success and realizes nothing, counting
 //!   calls.
 
 #[path = "Silent/ImplProducer.rs"]

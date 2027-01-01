@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: the closed generation effect set: `Write { Path, Bytes, Producer
+//! - `GenerationEffect`: the closed generation effect set: `Write { Path, Bytes, Producer
 //!   }`, `Delete { Path }`, `Record { Receipt, Produced_By }` and `Watch { Path
 //!   }`.
 //! - `Text() -> &'static str`: the canonical effect name for a receipt or log.

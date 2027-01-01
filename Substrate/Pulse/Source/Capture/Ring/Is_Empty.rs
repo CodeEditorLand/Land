@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&Ring::Struct) -> bool` MUST return whether the ring holds no entries.
+//! - `Fn(&Ring::CaptureRing) -> bool` MUST return whether the ring holds no entries.
 //!
 //! ## Limits
 //!

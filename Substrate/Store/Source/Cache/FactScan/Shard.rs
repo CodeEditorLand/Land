@@ -16,7 +16,7 @@
 //!   `Configuration::Fn` clones the caller configuration with that shard
 //!   directory so every existing single-database owner (`Session`, `Compact`,
 //!   `Prune`, `Clear`, `Garbage_Collect`) operates on one shard unchanged.
-//! - `Session` owns one existing single-writer `Session::Struct` per shard,
+//! - `Session` owns one existing single-writer `Session::ShardSessionRow` per shard,
 //!   routes `Read`/`Read_Raw` by `(Relative, Key)` and `Write` by
 //!   `Record.Relative`, keeps per-shard advisory read-only fallback and exposes
 //!   `Is_Writable`, `Flush`, `Prune` (proportional per-shard budget, total at

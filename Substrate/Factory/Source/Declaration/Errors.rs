@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Source>) -> Result<Vec<ErrorDeclaration::Struct>, String>`: every
+//! - `Fn(<Source>) -> Result<Vec<ErrorDeclaration::DeclarationErrorDeclaration>, String>`: every
 //!   `Declare! { Error Name { Code: ..., Message: ..., ... } }` block.
 //! - A duplicate error name or code MUST be refused naming the duplicate.
 //!

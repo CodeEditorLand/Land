@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` records one `key: value` entry: its byte range in the source, its
+//! - `KeysEntryRow` records one `key: value` entry: its byte range in the source, its
 //!   sort key, and any same-line trailing comment.
 //!
 //! ## Limits

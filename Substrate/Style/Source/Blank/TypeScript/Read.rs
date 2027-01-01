@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Source, Lines, Starts, Parsed) -> Vec<Info::Struct>` MUST read every
+//! - `Fn(Source, Lines, Starts, Parsed) -> Vec<Info::TypeScriptInfo>` MUST read every
 //!   line's delimiters, string/comment spans and fences from OXC.
 //!
 //! ## Limits

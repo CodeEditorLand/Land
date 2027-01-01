@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&Watch::Struct, &Entry::Struct) -> bool` MUST match by `Word` and/or
+//! - `Fn(&Watch::RecordWatch, &Entry::Struct) -> bool` MUST match by `Word` and/or
 //!   `Contains` substring.
 //!
 //! ## Limits

@@ -23,7 +23,7 @@
 //!   payload (address + bytes, key + node, coordinate + material); a record
 //!   that already stores its key does not need wrapping.
 //!
-//! Schema index: this file holds `Carried::Struct` and declares its children.
+//! Schema index: this file holds `Carried::KernelCarried` and declares its children.
 
 pub mod IntoParts;
 

@@ -5,7 +5,7 @@
 //! - `Fn(Verb: Option<Enum>) -> Result<(), String>`: dispatch each parsed verb
 //!   to the helper that owns it; `None` is refused because `Write` needs
 //!   `--Binary` and `--Assets`.
-//! - `MUST` cover every `CLI::Verb::Enum` variant with a named arm (mechanism:
+//! - `MUST` cover every `CLI::Verb::BundleVerb` variant with a named arm (mechanism:
 //!   exhaustive `match`).
 //! - `MUST` place the bundler cache beside the bundle, not in the platform
 //!   cache directory (mechanism: `BundlerConfig::cache_dir`).
@@ -17,7 +17,7 @@
 //! - The bundle is keyed by content hashes baked into that exact binary; a
 //!   bundle made from any other build cannot serve it.
 //!
-//! Because: an exhaustive `match` over `CLI::Verb::Enum` means a new verb
+//! Because: an exhaustive `match` over `CLI::Verb::BundleVerb` means a new verb
 //! cannot be parsed and then silently ignored.
 //!
 //! Implementation detail: `Write` is a private helper used by the `Write` arm

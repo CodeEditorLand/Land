@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&mut Ring::Struct) -> Vec<Record::Entry::Struct>` MUST empty the ring
+//! - `Fn(&mut Ring::CaptureRing) -> Vec<Record::Entry::Struct>` MUST empty the ring
 //!   and return its entries, oldest first.
 //!
 //! ## Limits

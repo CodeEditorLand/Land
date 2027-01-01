@@ -4,7 +4,7 @@
 //!
 //! - `Entry::Struct` is the canonical `Evidential::Record::Row` for one
 //!   captured word and its fields.
-//! - `Watch::Struct` selects records by word and/or field substring.
+//! - `Watch::RecordWatch` selects records by word and/or field substring.
 //!
 //! ## Limits
 //!

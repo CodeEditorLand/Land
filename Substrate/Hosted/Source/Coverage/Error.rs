@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: `Read(<Message>)` or `Parse(<Message>)` - the underlying failure
+//! - `CoverageErrorEnum`: `Read(<Message>)` or `Parse(<Message>)` - the underlying failure
 //!   message without a path prefix.
 //! - `Message(&self) -> &str`: the underlying message of either variant.
 //! - `MUST` keep the exact underlying message in every variant (mechanism:

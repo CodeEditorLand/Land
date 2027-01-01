@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: `Raw` inserts the value unchanged; `Rust` escapes a Rust
+//! - `TemplateModeEnum`: `Raw` inserts the value unchanged; `Rust` escapes a Rust
 //!   string-literal body; `JSON` escapes a JSON string body.
 //!
 //! ## Limits

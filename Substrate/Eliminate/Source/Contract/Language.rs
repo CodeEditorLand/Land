@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: the closed set of source kinds: `Rust`, `TS`, `TSX`, `JS` and
+//! - `ContractLanguage`: the closed set of source kinds: `Rust`, `TS`, `TSX`, `JS` and
 //!   `JSX`.
 //! - `Of::Fn(Path:&Path) -> Option<Enum>`: map a file path's extension to its
 //!   kind: `.rs` is `Rust`; `.ts`, `.mts` and `.cts` are `TS`; `.tsx` is `TSX`;

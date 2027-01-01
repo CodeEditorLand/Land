@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Type` MUST carry the kind, the producer id that declares the schema, its
+//! - `SchemaDeclaration` MUST carry the kind, the producer id that declares the schema, its
 //!   schema version and the closed set of declared columns; `Tag` MUST render
 //!   `Land.Derived.<Kind>/<Version>`.
 //! - `Validate` and `Validate_View` MUST refuse a row of another kind, a column

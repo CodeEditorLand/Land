@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: the clap root parser named `Bundle` with one optional
-//!   `CLI::Verb::Enum` subcommand.
+//! - `BundleRoot`: the clap root parser named `Bundle` with one optional
+//!   `CLI::Verb::BundleVerb` subcommand.
 //! - `MUST` an absent verb yield `None`; `CLI::Run::Fn` refuses it because
 //!   `Write` requires `--Binary` and `--Assets` (mechanism: `Option` field).
 //! - Refuses a global flag table: the parser has no flag fields; flags belong

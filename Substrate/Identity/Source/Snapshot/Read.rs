@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&super::Inventory::Struct) -> super::Error::Result::Type<Struct>`:
+//! - `Fn(&super::Inventory::IdentityInventory) -> super::Error::Result::ErrorResultType<Struct>`:
 //!   opens the inventory's repository, reads every semantic package file from
 //!   the `HEAD` tree, overlays the working-tree status entries that strip to
 //!   the package and fall inside the inventory's semantic entries, hashing
@@ -28,10 +28,10 @@
 ///
 /// # Errors
 ///
-/// Returns `Error::Enum::Refused` when the inventory names no repository, the
+/// Returns `Error::IdentityErrorEnum::Refused` when the inventory names no repository, the
 /// repository has no work tree, or the package is outside it;
-/// `Error::Enum::Git` when the repository cannot be opened, its status read or
-/// a `HEAD` tree entry read; and `Error::Enum::IO` when a changed file cannot
+/// `Error::IdentityErrorEnum::Git` when the repository cannot be opened, its status read or
+/// a `HEAD` tree entry read; and `Error::IdentityErrorEnum::IO` when a changed file cannot
 /// be read for a reason other than `NotFound`.
 pub fn Fn(
 	Inventory:&super::super::Inventory::IdentityInventory,

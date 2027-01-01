@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Fallback_Directory, Version) -> Configuration::Struct`: the cache is
+//! - `Fn(Fallback_Directory, Version) -> Configuration::FactScanConfigurationRow`: the cache is
 //!   on unless `LAND_FACT_CACHE` names a false value (`0`, `false`, `off`,
 //!   `no`, `disabled`); the gate default comes from the typed
 //!   `Hosted::Environment::Typed::ReadLandFactCache` owner so the environment

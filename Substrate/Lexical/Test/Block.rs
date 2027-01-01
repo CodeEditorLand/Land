@@ -6,7 +6,7 @@
 //!   `|>`/`Then` pipes, and refuse malformed kinds, bodies and parameters.
 //! - `Block::Argument::Fn` MUST split top-level commas, preserve nested groups
 //!   and drop a trailing comma rather than inventing an empty argument.
-//! - `Cursor::Struct` MUST skip trivia on every look and step.
+//! - `Cursor::DeclareCursor` MUST skip trivia on every look and step.
 //!
 //! ## Limits
 //!

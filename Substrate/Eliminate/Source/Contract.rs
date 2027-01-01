@@ -2,12 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Error::Enum`: the closed set of failures (`Parse`, `Script`, `Write`).
-//! - `Result::Type<T>`: the result alias fixed to `Error::Enum`.
-//! - `Language::Enum` and `Language::Of::Fn`: the one extension table the crate
+//! - `Error::ContractErrorEnum`: the closed set of failures (`Parse`, `Script`, `Write`).
+//! - `Result::ContractResultType<T>`: the result alias fixed to `Error::ContractErrorEnum`.
+//! - `Language::ContractLanguage` and `Language::Of::Fn`: the one extension table the crate
 //!   and its callers read.
-//! - `Options::Struct`: the two rules of one inlining pass (`MaxSize`,
-//!   `InlineComments`); `Options::Struct::Default()` starts from
+//! - `Options::ContractOptionsRow`: the two rules of one inlining pass (`MaxSize`,
+//!   `InlineComments`); `Options::ContractOptionsRow::Default()` starts from
 //!   `Fallback::Size::Const`.
 //!
 //! ## Limits

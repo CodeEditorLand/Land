@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `impl Drop for Scratch::Struct` MUST remove the scratch root.
+//! - `impl Drop for Scratch::FileScratch` MUST remove the scratch root.
 //!
 //! ## Limits
 //!

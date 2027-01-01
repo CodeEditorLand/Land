@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `impl Display for Schema::Type`: writes the schema number.
+//! - `impl Display for Schema::IdentitySchema`: writes the schema number.
 //!
 //! ## Limits
 //!

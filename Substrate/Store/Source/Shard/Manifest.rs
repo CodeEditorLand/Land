@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` is the typed manifest stored at `Metadata/shard/<Name>`: `Schema`
+//! - `ShardManifest` is the typed manifest stored at `Metadata/shard/<Name>`: `Schema`
 //!   (`Land.Store.Shard/1`), `Scope` (`global`), `Shard`, `Digest` and the
 //!   `Families` count.
 //! - `Key::Fn` is the one metadata key builder; `Read::Fn` reads and decodes

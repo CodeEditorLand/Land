@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Type` MUST be one Container row: the Container subject `Kind`, the
+//! - `DerivedRowType` MUST be one Container row: the Container subject `Kind`, the
 //!   canonical `NoticeID` (`Key`), the typed Body slots (`Values`), and the
 //!   producing origin (`Provenance`, optional 64-hex `Source_Digest`) projected
 //!   as `Carrier::OriginFields`; `NoticeID`/`Subject`/`Slots`/`Origin` are the

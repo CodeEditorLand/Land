@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: the clap root parser named `ConsoleViewer` with one optional
-//!   `CLI::Verb::Enum` subcommand.
+//! - `ViewerRoot`: the clap root parser named `ConsoleViewer` with one optional
+//!   `CLI::Verb::ViewerVerb` subcommand.
 //! - `MUST` an absent verb yield `None`; `CLI::Run::Fn` dispatches the declared
 //!   default `Serve` verb for it (mechanism: `Option` field).
 //! - Refuses a global flag table: the parser has no flag fields; flags belong

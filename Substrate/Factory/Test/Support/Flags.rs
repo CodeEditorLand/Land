@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: a provider with `enabled` resolving to `true`, `boom` failing
+//! - `SupportFlags`: a provider with `enabled` resolving to `true`, `boom` failing
 //!   with `boom: provider offline`, and `Feature.txt` watched.
 
 pub mod ImplProvider;

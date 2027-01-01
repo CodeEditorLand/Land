@@ -6,7 +6,7 @@
 ///
 /// # Errors
 ///
-/// Returns `Error::Enum::Script` for an unsupported extension, a parse
+/// Returns `Error::ContractErrorEnum::Script` for an unsupported extension, a parse
 /// diagnostic or an overlapping edit.
 pub fn Fn(
 	Source:&str,

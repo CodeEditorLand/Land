@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: the context's failure type with four variants: `Git`, `IO`,
+//! - `IdentityErrorEnum`: the context's failure type with four variants: `Git`, `IO`,
 //!   `Command` and `Refused`, each carrying one reason string.
-//! - `Result::Type<T>`: the context's result alias, `Result<T, Enum>`.
+//! - `Result::ErrorResultType<T>`: the context's result alias, `Result<T, Enum>`.
 //! - `MUST` flatten every failure to a message `String` (mechanism: variant
 //!   payloads are `String`, not foreign error types).
 //! - Refuses a fifth variant and a wrapped foreign error (mechanism: closed
@@ -20,7 +20,7 @@
 //! script (`Configuration/Build.rs`) by `#[path]`, and the build script has
 //! no `crate::Runtime`.
 //!
-//! Cohesive mechanism: `Enum` and `Result::Type` are the one failure type and
+//! Cohesive mechanism: `IdentityErrorEnum` and `Result::ErrorResultType` are the one failure type and
 //! its result alias.
 
 /// A capture failure, with the reason the caller reports.
@@ -44,15 +44,15 @@ pub mod Result {
 	//!
 	//! ## Contract
 	//!
-	//! - `Type<T>`: `std::result::Result<T, Identity::Error::Enum>`.
+	//! - `Type<T>`: `std::result::Result<T, Identity::Error::IdentityErrorEnum>`.
 	//! - `MUST` name the one result type every capture returns (mechanism: `pub
 	//!   type Type<T>`).
 	//! - Refuses a boxed error and a second alias (mechanism: the alias fixes
-	//!   the error to `Enum`).
+	//!   the error to `IdentityErrorEnum`).
 	//!
 	//! ## Limits
 	//!
-	//! - Does not box or erase the error type; the reason is the `Enum`
+	//! - Does not box or erase the error type; the reason is the `IdentityErrorEnum`
 	//!   message.
 	//! - Does not catch a panic; callers return `Err` instead of panicking.
 	//!

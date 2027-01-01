@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` is the canonical `Carrier::Container<CaptureRingKind>` row: its
+//! - `CaptureRing` is the canonical `Carrier::Container<CaptureRingKind>` row: its
 //!   typed fields `Capacity`, `Entries` and `Dropped` live in `Body`;
 //!   `New::Fn` builds one bounded ring, `Push::Fn` bounds it and the child
 //!   `Fn` operations read and drain it.

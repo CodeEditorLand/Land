@@ -18,7 +18,7 @@
 //!   as `Err` instead of returning a partial list.
 //! - `Valid_Path::Fn`: whether a path fits on one TSV manifest line.
 //! - `Sweep_Temps::Fn`: removes temp files with a prefix older than a grace.
-//! - `Bounded::Struct<Key, Value>`: the one process-local bounded
+//! - `Bounded::CacheBounded<Key, Value>`: the one process-local bounded
 //!   least-recently-used memo (`New(Capacity)`, `Get`, `Put`, `Len`, `Clear`,
 //!   `Capacity`) over `bbtree`; shared by the compiled Glob/Regex pattern
 //!   caches and the derivation key memo.
@@ -37,7 +37,7 @@
 //!   leases.
 //! - `Key::Key::Of(Namespace, Name, Producer_Digest, Source_Digest)` builds a
 //!   validated namespaced key whose slot hashes namespace and name while the
-//!   envelope records both digests. `Policy::Struct` carries `Limits`,
+//!   envelope records both digests. `Policy::CachePolicyRow` carries `Limits`,
 //!   `Retention` (`Persistent` or `Session(ID)`) and `Lease_Ttl`.
 //! - `Entry::Entry`: `land.cache-entry/1` envelope (`Schema`, identity,
 //!   `Session`, `Updated` milliseconds, typed `Payload`).

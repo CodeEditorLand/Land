@@ -7,7 +7,7 @@
 //!   the caller's pass over the OXC `Program`, and apply only the collected
 //!   edits through `Text::Patch::Fn::Fn`; replacements are never re-parsed as
 //!   source.
-//! - `Edits::Struct` MUST derive each edit's `Expected` bytes from the parsed
+//! - `Edits::RewriteEdits` MUST derive each edit's `Expected` bytes from the parsed
 //!   source and refuse bad spans before any text is built.
 //! - `Import_Call::Fn` MUST locate a computed dynamic-import argument by its
 //!   OXC `ImportExpression` identifier and replace only that argument span with

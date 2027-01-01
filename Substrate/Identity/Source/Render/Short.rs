@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&Digest::Type) -> &str`: the first twelve hexadecimal characters of
+//! - `Fn(&Digest::IdentityDigest) -> &str`: the first twelve hexadecimal characters of
 //!   the build key, or the key itself when it is shorter.
 //!
 //! ## Limits

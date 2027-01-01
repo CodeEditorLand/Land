@@ -2,12 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Type::Type`: the domain string one question is separated by.
-//! - `Fn(Question, &Schema::Type, Profile) -> Type::Type`: build
+//! - `Type::DomainNameType`: the domain string one question is separated by.
+//! - `Fn(Question, &Schema::IdentitySchema, Profile) -> Type::DomainNameType`: build
 //!   `Land.Identity.<Question>.v1` for schema 1 under `Declared`, and
 //!   `Land.Identity.<Question>.v<Schema>.<Profile>` for every other
 //!   combination.
-//! - `Type::Type::Text(&self) -> &str`: the domain string itself.
+//! - `Type::DomainNameType::Text(&self) -> &str`: the domain string itself.
 //! - `MUST` keep `Land.Identity.<Question>.v1` frozen for schema 1 under
 //!   `Declared` (mechanism: first `match` arm).
 //! - `MUST` include the profile in every other namespace (mechanism: second arm
@@ -23,7 +23,7 @@
 //! Because: the v1 vectors publish `Land.Identity.Build.v1`, while schema 2
 //! must distinguish the two profiles so neither can stand in for the other.
 //!
-//! Cohesive mechanism: `Type::Type` is the value `Fn` constructs and
+//! Cohesive mechanism: `Type::DomainNameType` is the value `Fn` constructs and
 //! `Type::Text` reads; both are the one domain-namespace definition.
 //!
 //! Schema index: this file holds `Name::Fn` and declares `Type`.

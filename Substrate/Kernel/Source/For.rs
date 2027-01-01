@@ -17,7 +17,7 @@
 //! - No caching, digest or identity; a caller that needs a digest wraps the
 //!   parts in `Carried` or the owning family.
 //!
-//! Schema index: this file holds `For::Struct` and declares its children.
+//! Schema index: this file holds `For::KernelFor` and declares its children.
 
 pub mod Apply;
 

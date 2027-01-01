@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Path>) -> Result<Value, Error::Enum>`: reads `<Path>` and parses its
+//! - `Fn(<Path>) -> Result<Value, Error::DictionaryErrorEnum>`: reads `<Path>` and parses its
 //!   JSON value.
-//! - Refuses an unreadable file as `Error::Enum::Read` and a parse failure as
-//!   `Error::Enum::Parse` (mechanism: `Result`/`map_err`).
+//! - Refuses an unreadable file as `Error::DictionaryErrorEnum::Read` and a parse failure as
+//!   `Error::DictionaryErrorEnum::Parse` (mechanism: `Result`/`map_err`).
 //!
 //! ## Limits
 //!

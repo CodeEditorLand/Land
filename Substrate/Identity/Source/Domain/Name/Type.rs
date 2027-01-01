@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Type`: the domain string one question is separated by.
+//! - `DomainNameType`: the domain string one question is separated by.
 //! - `Type::Text(&self) -> &str`: the domain string itself.
 //!
 //! ## Limits

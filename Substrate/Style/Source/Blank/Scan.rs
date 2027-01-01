@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` records what one line did: `Paren` and `Brace` deltas, the last
+//! - `BlankScan` records what one line did: `Paren` and `Brace` deltas, the last
 //!   code character `Last`, and whether it ends inside a `Block` comment or a
 //!   `String`.
 //!

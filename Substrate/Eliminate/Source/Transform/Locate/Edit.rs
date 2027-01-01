@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one edit: the byte span `Start..End`, the `Expected` bytes the
+//! - `LocateEdit`: one edit: the byte span `Start..End`, the `Expected` bytes the
 //!   span must hold, and the `Replacement` bytes.
 //! - `Fn::Fn(Source:&str, Edits:&[Struct]) -> Option<String>`: apply the edits,
 //!   sorted by `Start`, in one pass, or return `None` for the whole set.

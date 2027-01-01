@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait` declares `Execute(&self, Request) -> Result<Response, Error>` and
+//! - `PortProvider` declares `Execute(&self, Request) -> Result<Response, Error>` and
 //!   typed convenience methods for every operation (`Read`, `Write`, `Stat`,
 //!   `Read_Directory`, `Atomic_Replace`, `Glob`, `Canonical`, `Exists`,
 //!   `Create_Directory`, `Delete`, `Rename`, `Copy`).

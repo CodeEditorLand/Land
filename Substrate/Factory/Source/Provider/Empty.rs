@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: a provider with no values; used by callers that need no
+//! - `ProviderEmpty`: a provider with no values; used by callers that need no
 //!   build-time source.
 //!
 //! ## Limits

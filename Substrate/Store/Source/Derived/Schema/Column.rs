@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Type` MUST name one column and list every shape a producer may emit for
+//! - `SchemaColumnType` MUST name one column and list every shape a producer may emit for
 //!   it; a column with one shape declares exactly that shape, and `Reactor`
 //!   declares both `Text` and `Flag` because the feature node and profile node
 //!   rows of `FeatureGraph` carry it in those two shapes.

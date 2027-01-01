@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: `Step(<Fault>)`, `Oscillates { Passes, State }` or `Unsettled {
+//! - `FixErrorEnum`: `Step(<Fault>)`, `Oscillates { Passes, State }` or `Unsettled {
 //!   Passes, State }`.
 //!
 //! ## Limits

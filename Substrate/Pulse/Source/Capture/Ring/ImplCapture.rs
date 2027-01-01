@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `impl Capture::Trait for Ring::Struct` MUST write through to the ring.
+//! - `impl Capture::Trait for Ring::CaptureRing` MUST write through to the ring.
 //!
 //! ## Limits
 //!

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: authored file count, changed output count and the compile-time
+//! - `TreeSummaryRow`: authored file count, changed output count and the compile-time
 //!   expansion manifest for one pass.
 //!
 //! ## Limits

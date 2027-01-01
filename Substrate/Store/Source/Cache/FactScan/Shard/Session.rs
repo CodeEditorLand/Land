@@ -4,7 +4,7 @@
 //!
 //! - `Open(<Configuration>) -> Result<Struct, String>` adopts a legacy
 //!   `<Directory>/records.redb` through `Migrate::Fn`, then opens one strict
-//!   single-writer `Session::Struct` for every source-group shard under
+//!   single-writer `Session::ShardSessionRow` for every source-group shard under
 //!   `<Directory>/<shard>/records.redb`; an empty cache directory or any shard
 //!   open failure is an error.
 //! - `Open_Advisory(<Configuration>) -> Result<Struct, String>` is the

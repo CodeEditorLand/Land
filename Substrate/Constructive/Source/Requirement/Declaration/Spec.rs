@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` is the canonical `RequirementKind::Body`: the id, subject,
+//! - `DeclarationSpec` is the canonical `RequirementKind::Body`: the id, subject,
 //!   predicate, expected statement and gate of one build invariant, all
 //!   `&'static str` so the declaration table stays compile-time const.
 //! - `Row` is the canonical `Carrier::Container<RequirementKind>` row whose
-//!   Body is `Struct`; `Validate_Requirement` refuses an empty field.
+//!   Body is `DeclarationSpec`; `Validate_Requirement` refuses an empty field.
 //!
 //! ## Limits
 //!

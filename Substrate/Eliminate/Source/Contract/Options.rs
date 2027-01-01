@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` is the canonical `Carrier::Container<OptionsKind>` row: its typed
+//! - `ContractOptionsRow` is the canonical `Carrier::Container<OptionsKind>` row: its typed
 //!   body `Body` carries the two library rules of one inlining pass: `MaxSize`
 //!   (the largest initialiser in AST nodes) and `InlineComments` (whether a
 //!   binding with leading doc comments or attributes is eligible).

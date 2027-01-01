@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `impl Serialize for Digest::Type`: writes the 64 characters as a string.
+//! - `impl Serialize for Digest::IdentityDigest`: writes the 64 characters as a string.
 //!
 //! ## Limits
 //!

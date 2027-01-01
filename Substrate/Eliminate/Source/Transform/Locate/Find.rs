@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: the `Span` of the identifier token, and the flags `Wrap`
+//! - `LocateFind`: the `Span` of the identifier token, and the flags `Wrap`
 //!   (parenthesise the replacement), `Shorthand` (write `X: <init>`), `Literal`
 //!   (a `{X}` format capture: the span covers the literal), `Borrow` (the read
 //!   borrows, so an impure initialiser must not be spliced there) and `Macro`

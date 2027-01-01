@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: the closed set of Bundle verbs, one variant per command spelling
+//! - `BundleVerb`: the closed set of Bundle verbs, one variant per command spelling
 //!   (`Write`).
 //! - `MUST` write out every command spelling with `#[command(name = "...")]`
 //!   and every long flag with `#[arg(long = "...")]` (mechanism: explicit

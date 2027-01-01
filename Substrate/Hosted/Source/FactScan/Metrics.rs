@@ -3,10 +3,10 @@
 //! ## Contract
 //!
 //! - `Counters`: process-local holder of the latest completed scan's typed
-//!   `Stats::Struct`; clones share nothing.
-//! - `Record(&Stats::Struct)`: replace the shared snapshot with one completed
+//!   `Stats::FactScanStatsRow`; clones share nothing.
+//! - `Record(&Stats::FactScanStatsRow)`: replace the shared snapshot with one completed
 //!   scan's statistics (last writer wins).
-//! - `Snapshot() -> Option<Stats::Struct>`: clone the latest recorded scan, or
+//! - `Snapshot() -> Option<Stats::FactScanStatsRow>`: clone the latest recorded scan, or
 //!   `None` when no scan has recorded statistics in this process.
 //! - `Clear()`: forget the recorded snapshot.
 //! - `Shared() -> &'static Counters`: the one process-global instance the Rest

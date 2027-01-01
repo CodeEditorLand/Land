@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `impl salsa::Database for Store::Struct` MUST make the store a salsa
+//! - `impl salsa::Database for Store::DatabaseStoreRow` MUST make the store a salsa
 //!   database.
 //!
 //! ## Limits

@@ -6,7 +6,7 @@
 //!   the `LDK1` magic, the Container subject kind tag, the canonical `NoticeID`
 //!   (`Key`), every typed Body slot in order, the Origin provenance and source
 //!   digest, all lengths as little-endian `u32`.
-//! - `Decode(<Bytes>) -> Result<Row::Type, String>` MUST refuse a wrong magic,
+//! - `Decode(<Bytes>) -> Result<Row::DerivedRowType, String>` MUST refuse a wrong magic,
 //!   unknown kind or value tag, truncated input, invalid UTF-8, trailing bytes
 //!   and a row failing `Row::Validate`.
 //! - `Decode_View(<Bytes>) -> Result<View, String>` MUST decode the same row

@@ -2,18 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Source:&str, FilePath:&str, Options:&Contract::Options::Struct) ->
-//!   Contract::Result::Type<Option<String>>`: inline the text by
+//! - `Fn(Source:&str, FilePath:&str, Options:&Contract::Options::ContractOptionsRow) ->
+//!   Contract::Result::ContractResultType<Option<String>>`: inline the text by
 //!   `Contract::Language::Of::Fn`: `Rust` runs
 //!   `Transform::Apply::Preserve::Fn`; any script kind runs
 //!   `Stage::TypeScript::Fn::Fn`; any other extension returns `Ok(None)`.
-//! - `Checked::Fn(..., Validate:Stage::TypeScript::Validator::Type) ->
-//!   Contract::Result::Type<Option<String>>`: the same with the script
+//! - `Checked::Fn(..., Validate:Stage::TypeScript::Validator::TypeScriptValidator) ->
+//!   Contract::Result::ContractResultType<Option<String>>`: the same with the script
 //!   error-count guard through `Stage::TypeScript::Checked::Fn`.
 //! - `MUST` return `Ok(None)` when the text already has no eligible binding
 //!   (mechanism: both branches return `Option`).
-//! - Refuses a parse failure as `Contract::Error::Enum::Parse` for Rust and
-//!   `Contract::Error::Enum::Script` for a script (mechanism:
+//! - Refuses a parse failure as `Contract::Error::ContractErrorEnum::Parse` for Rust and
+//!   `Contract::Error::ContractErrorEnum::Script` for a script (mechanism:
 //!   `Contract::Result`).
 //!
 //! ## Limits
@@ -30,7 +30,7 @@
 ///
 /// # Errors
 ///
-/// Returns `Error::Enum::Parse` for Rust source and `Error::Enum::Script` for
+/// Returns `Error::ContractErrorEnum::Parse` for Rust source and `Error::ContractErrorEnum::Script` for
 /// a script that does not parse.
 pub fn Fn(
 	Source:&str,

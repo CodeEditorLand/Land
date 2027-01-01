@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Projection::Enum, &super::Struct, &super::Digest::Type) -> String`:
+//! - `Fn(Projection::RenderProjection, &super::Struct, &super::Digest::IdentityDigest) -> String`:
 //!   renders one projection over a closed set: minimal address, version string,
 //!   qualified build address, filesystem name, or JSON envelope.
 //! - `MUST` render the minimal, version, qualified and filesystem forms with

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Package>) -> Error::Result::Type<Struct>`: read the package root,
+//! - `Fn(<Package>) -> Error::Result::ErrorResultType<Struct>`: read the package root,
 //!   skip git-ignored entries, probe the nearest lockfile above the package,
 //!   record the repository revision references `HEAD`, `refs` and `packed-refs`
 //!   and declare the fixed environment names.
@@ -27,7 +27,7 @@
 //! - `MUST` record an empty `Repository` when the package belongs to no
 //!   repository (mechanism: `Default` fallback).
 //! - Refuses an unreadable package directory or entry (mechanism: `Result` with
-//!   `Error::Enum::IO`).
+//!   `Error::IdentityErrorEnum::IO`).
 //!
 //! ## Limits
 //!

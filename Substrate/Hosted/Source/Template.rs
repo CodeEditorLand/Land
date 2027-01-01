@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Mode::Enum`: the escaping context for substituted values - `Raw`, `Rust`
+//! - `Mode::TemplateModeEnum`: the escaping context for substituted values - `Raw`, `Rust`
 //!   or `JSON`. TypeScript/JavaScript string and template-quasi escaping stays
 //!   with the existing OXC-backed `Syntactic::TypeScript::Emit::{String,
 //!   Template}` owner; TypeScript generators compose `Raw` placeholders with

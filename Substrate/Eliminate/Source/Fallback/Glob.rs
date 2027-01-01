@@ -6,7 +6,7 @@
 //!   `--Glob` is given.
 //! - `MUST` be the one literal the argument parser and the options default both
 //!   read (mechanism: `CLI::Eliminate` and
-//!   `Eliminate::Contract::Options::Struct::Default`).
+//!   `Eliminate::Contract::Options::ContractOptionsRow::Default`).
 //!
 //! ## Limits
 //!

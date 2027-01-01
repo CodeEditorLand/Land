@@ -10,7 +10,7 @@
 //! ## Limits
 //!
 //! - Widths below 3 are raised to 3 (the Markdown delimiter minimum).
-//! - Alignment is rendered from `Align::Enum`.
+//! - Alignment is rendered from `Align::TableAlign`.
 
 /// Renders one pipe-table delimiter row at each column's width.
 pub fn Fn(Aligns:&[super::Align::TableAlign], Widths:&[usize]) -> String {

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Dir>) -> Result<BBTreeSet<String>, Error::Enum>`: reads
+//! - `Fn(<Dir>) -> Result<BBTreeSet<String>, Error::CoverageErrorEnum>`: reads
 //!   `<Dir>/Coverage.json` when present, otherwise `<Dir>/Target/Coverage.json`
 //!   when present; neither present yields an empty set.
 //! - `MUST` prefer `<Dir>/Coverage.json` over `<Dir>/Target/Coverage.json`

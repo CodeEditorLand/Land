@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` records one environment `Name` and the `Class` that says who sets
+//! - `InventoryEnvironment` records one environment `Name` and the `Class` that says who sets
 //!   it.
 //! - `MUST` keep the name and its class in one entry so the reader and the
 //!   directive writer see the same list.
-//! - Refuses a name without a class when constructing `Struct` (mechanism: type
+//! - Refuses a name without a class when constructing `InventoryEnvironment` (mechanism: type
 //!   requires both fields).
 //! - `MUST NOT` store an environment value: this is the declaration, not the
 //!   read.
@@ -15,7 +15,7 @@
 //!
 //! - Does not read or validate the variable's value; the caller's lookup
 //!   supplies it.
-//! - Does not enforce that `Class` matches a particular spelling; `Class::Enum`
+//! - Does not enforce that `Class` matches a particular spelling; `Class::InventoryClass`
 //!   owns the classes.
 //!
 //! Because: the reader and the directive writer consume different facts from

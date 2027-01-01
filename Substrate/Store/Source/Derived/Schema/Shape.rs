@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` MUST stay the closed set of declared column shapes: `Text`, `Flag`,
-//!   `Unsigned` and `TextList`, mirroring `Derived::Value::Enum`.
+//! - `SchemaShapeEnum` MUST stay the closed set of declared column shapes: `Text`, `Flag`,
+//!   `Unsigned` and `TextList`, mirroring `Derived::Value::DerivedValueEnum`.
 //! - `Of` and `Of_View` MUST map an owned or borrowed column value to its
 //!   shape; `Name` MUST name the shape in validation messages.
 //!

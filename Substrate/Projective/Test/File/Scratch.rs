@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` records a per-test scratch root under the system temp directory,
+//! - `FileScratch` records a per-test scratch root under the system temp directory,
 //!   removed on drop.
 //!
 //! ## Limits

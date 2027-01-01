@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Store>, <Label>, <Policy>) -> Result<Outcome::Struct, String>`: an
+//! - `Fn(<Store>, <Label>, <Policy>) -> Result<Outcome::CompactOutcomeRow, String>`: an
 //!   absent database is `Ok(Reason::Absent)` and creates nothing; otherwise it
 //!   measures through `Evaluate::Fn` (one empty aborted write transaction for
 //!   redb's `DatabaseStats`, never a commit), records the skip outcome when

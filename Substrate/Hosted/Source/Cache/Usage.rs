@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` is the measured usage of one cache root: `Entries` /
+//! - `CacheUsageRow` is the measured usage of one cache root: `Entries` /
 //!   `Entry_Bytes` (files below `entries/`), `Objects` / `Object_Bytes` (below
 //!   `objects/`), `Trees` / `Tree_Bytes` (below `trees/`), `Leases` /
 //!   `Lease_Bytes` (below `leases/`), `Other` / `Other_Bytes` (every other

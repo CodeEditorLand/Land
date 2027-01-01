@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: the closed set of ConsoleViewer verbs, one variant per command
+//! - `ViewerVerb`: the closed set of ConsoleViewer verbs, one variant per command
 //!   spelling (`Serve`).
 //! - `MUST` write out every command spelling with `#[command(name = "...")]`
 //!   (mechanism: explicit attributes; no `rename_all`).

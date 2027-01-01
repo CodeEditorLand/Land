@@ -19,7 +19,7 @@
 //! - No sorting, deduplication or hashing; callers own order and identity.
 //! - Plural names are not a type: a group is `Group<T>`, not `<T>s`.
 //!
-//! Schema index: this file holds `Group::Struct` and declares its children.
+//! Schema index: this file holds `Group::KernelGroup` and declares its children.
 
 pub mod At;
 

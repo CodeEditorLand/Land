@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Reason::Struct` MUST name why a handler intentionally answers `null`;
+//! - `Reason::DiscardReasonRow` MUST name why a handler intentionally answers `null`;
 //!   `Ack::Fn(Reason)` / `Ack_With::Fn::<E>(Reason)` is the only intentional
 //!   null acknowledgement.
 //! - `Unhandled::Fn(Command)` MUST return an error for a channel method no

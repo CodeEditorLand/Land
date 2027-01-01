@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: the closed set of source-group shards: `Base`, `Editor`,
+//! - `FactScanShard`: the closed set of source-group shards: `Base`, `Editor`,
 //!   `Platform`, `Workbench`, `Extensions`, `Server`, `Code`, `Other`.
 //! - `Name(&self) -> &'static str`: the lowercase directory name of the shard
 //!   (`base`, `editor`, `platform`, `workbench`, `extensions`, `server`,

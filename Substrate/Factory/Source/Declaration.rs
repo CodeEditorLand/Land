@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Declare! { Kind Name { Field: value, ... } }` MUST parse into owned
-//!   `Declaration::Struct` Container rows
+//!   `Declaration::FactoryDeclaration` Container rows
 //!   (`Carrier::Container<DeclarationKind>`): kinds and field names stay open;
 //!   the typed body `Body` carries `Kind`, `Name` and `Field`.
 //! - `New(Kind, Name, Field)` builds one canonical declaration row with

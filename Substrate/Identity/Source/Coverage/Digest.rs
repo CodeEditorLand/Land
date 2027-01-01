@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum::Digest(&self) -> Option<&Digest::Type>`: the digest for `Complete`
+//! - `Enum::Digest(&self) -> Option<&Digest::IdentityDigest>`: the digest for `Complete`
 //!   and `Partial`, `None` otherwise.
 //!
 //! ## Limits

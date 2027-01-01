@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` is the one request type every adapter executes: `Read`, `Write`,
+//! - `PortRequestEnum` is the one request type every adapter executes: `Read`, `Write`,
 //!   `Stat`, `Read_Directory`, `Atomic_Replace`, `Glob`, `Canonical`, `Exists`,
 //!   `Create_Directory`, `Delete`, `Rename` and `Copy`.
 //! - `Kind(&self) -> Kind::Enum` names the operation.

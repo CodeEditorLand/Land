@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `impl Canonical::Value for Snapshot::Tree::Struct`.
+//! - `impl Canonical::Value for Snapshot::Tree::SnapshotTree`.
 //!
 //! ## Limits
 //!

@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: four coverage states: `Complete(Digest)`, `Partial(Digest)`,
+//! - `IdentityCoverageEnum`: four coverage states: `Complete(Digest)`, `Partial(Digest)`,
 //!   `Unresolved` and `NotApplicable`.
-//! - `Enum::Digest(&self) -> Option<&Digest::Type>`: the digest for `Complete`
+//! - `Enum::Digest(&self) -> Option<&Digest::IdentityDigest>`: the digest for `Complete`
 //!   and `Partial`, `None` otherwise.
 //! - `Enum::Word(&self) -> &'static str`: the wire word for the variant.
 //! - `MUST` carry a digest only in `Complete` and `Partial` (mechanism: enum
@@ -31,7 +31,7 @@
 //! which is why the coverage serialises as its domain rather than a bare
 //! word.
 //!
-//! Schema index: this file holds `Coverage::Enum` and declares its children.
+//! Schema index: this file holds `Coverage::IdentityCoverageEnum` and declares its children.
 
 pub mod Digest;
 

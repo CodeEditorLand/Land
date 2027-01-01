@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Path>) -> Result<BBTreeSet<String>, Error::Enum>`: reads and parses
+//! - `Fn(<Path>) -> Result<BBTreeSet<String>, Error::DictionaryErrorEnum>`: reads and parses
 //!   `Dictionary.json`, then extracts its `surfaces` entries through
 //!   `Surfaces::Fn`.
-//! - Refuses an unreadable or unparsable file as `Error::Enum::Read` /
-//!   `Error::Enum::Parse` (mechanism: `Result`).
+//! - Refuses an unreadable or unparsable file as `Error::DictionaryErrorEnum::Read` /
+//!   `Error::DictionaryErrorEnum::Parse` (mechanism: `Result`).
 //!
 //! ## Limits
 //!

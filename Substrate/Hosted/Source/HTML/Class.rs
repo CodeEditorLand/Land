@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Value>) -> Attribute::Struct`: a raw `class` attribute.
+//! - `Fn(<Value>) -> Attribute::HTMLAttribute`: a raw `class` attribute.
 //!
 //! ## Limits
 //!

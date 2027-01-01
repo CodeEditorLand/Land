@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&Span::Struct) -> bool` MUST report a forward span.
+//! - `Fn(&Span::PulseSpan) -> bool` MUST report a forward span.
 //!
 //! ## Limits
 //!

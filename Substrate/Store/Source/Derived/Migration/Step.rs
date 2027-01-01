@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Type` MUST carry the kind, the schema versions `From` and `To`, the
+//! - `MigrationStepType` MUST carry the kind, the schema versions `From` and `To`, the
 //!   change name and the row transform; `From` MUST be lower than `To`.
 //!
 //! ## Limits

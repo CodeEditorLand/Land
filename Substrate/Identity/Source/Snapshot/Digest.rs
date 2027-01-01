@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Schema::Type, Profile::Enum, &super::Struct) -> Digest::Type`: seals
+//! - `Fn(Schema::IdentitySchema, Profile::IdentityProfile, &super::Struct) -> Digest::IdentityDigest`: seals
 //!   one snapshot's package-scoped `Tree` under the `Revision` question, the
 //!   given schema and profile.
 //! - `MUST NOT` take the digest under the build key's domain.

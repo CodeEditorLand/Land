@@ -4,7 +4,7 @@
 ///
 /// # Errors
 ///
-/// Returns `Error::Enum::Parse` for Rust source and `Error::Enum::Script` for
+/// Returns `Error::ContractErrorEnum::Parse` for Rust source and `Error::ContractErrorEnum::Script` for
 /// a script that does not parse.
 pub fn Fn(
 	Source:&str,

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` MUST carry the version the step lands on, the changes it applied,
+//! - `StateStepRow` MUST carry the version the step lands on, the changes it applied,
 //!   the content digest after it and the dirty flag the workbench reported for
 //!   it.
 //!

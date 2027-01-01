@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Write::Fn` MUST create if absent in `SingleWriter` mode; `Read::Fn` MUST
-//!   open read-only and never create the file; `Write_Db::Struct` removes the
+//!   open read-only and never create the file; `Write_Db::AccessWrite_Db` removes the
 //!   store from the in-process open set when dropped.
 //!
 //! ## Limits

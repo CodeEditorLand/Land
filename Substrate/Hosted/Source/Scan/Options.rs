@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: the typed scan filter: exact extensions without the leading dot
+//! - `ScanOptionsRow`: the typed scan filter: exact extensions without the leading dot
 //!   (`Extensions`), file-name suffixes (`Suffixes`), skipped directory names
 //!   (`Skip_Directories`) and transient prefixes (`Skip_Directory_Prefix`), an
 //!   optional file-name predicate (`Skip_File`), workspace-excluded paths with

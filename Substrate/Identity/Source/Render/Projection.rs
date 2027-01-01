@@ -2,17 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` is the closed set of five renderings: `Minimal`, `Version`, `JSON`,
+//! - `RenderProjection` is the closed set of five renderings: `Minimal`, `Version`, `JSON`,
 //!   `Qualified` and `Filesystem`.
 //! - `MUST` keep `JSON` as the machine-readable envelope and the only variant
 //!   that serves every machine reader.
-//! - Refuses an unlisted rendering (mechanism: closed `Enum`; every consumer
+//! - Refuses an unlisted rendering (mechanism: closed `RenderProjection`; every consumer
 //!   `match` must answer for every variant).
 //! - `MUST NOT` carry a date, channel, local path or human-readable prose.
 //!
 //! ## Limits
 //!
-//! - Only `Qualified` and `Filesystem` carry an `Address::Struct`; the other
+//! - Only `Qualified` and `Filesystem` carry an `Address::RenderAddress`; the other
 //!   three cannot see the address axes.
 //! - Does not render; `Render::Fn` owns the formatting of each variant.
 

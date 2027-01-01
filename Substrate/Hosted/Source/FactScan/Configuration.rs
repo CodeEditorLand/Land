@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: whether the cache is enabled, its directory (the Store-owned
+//! - `FactScanConfigurationRow`: whether the cache is enabled, its directory (the Store-owned
 //!   redb cache database lives below it), its byte budget (`0` disables
 //!   pruning), the semantic version every key carries, the scan thread count
 //!   (`0` = the process-wide rayon pool), and the bounded cache commit batch
@@ -23,7 +23,7 @@
 //! ## Limits
 //!
 //! - Reads the process environment on every call; nothing is cached
-//!   process-wide, so tests and embedders pass an explicit `Struct`.
+//!   process-wide, so tests and embedders pass an explicit `FactScanConfigurationRow`.
 //! - An invalid numeric override falls back to the default rather than refusing
 //!   the scan.
 

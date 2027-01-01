@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Which, Owner, Connection) -> Type::Struct` MUST give the
+//! - `Fn(Which, Owner, Connection) -> Type::OperationalContextRow` MUST give the
 //!   sender/connection rules for `Init`, `Upgrade`, `Connected`,
 //!   `Disconnected`, `Scheduled`.
 //!

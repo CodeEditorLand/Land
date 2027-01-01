@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` is the canonical `Carrier::Container<SpanKind>` row: its typed
+//! - `PulseSpan` is the canonical `Carrier::Container<SpanKind>` row: its typed
 //!   fields live in `Body` (`Name`, `Start`, `End`, `Field`) and its identity
 //!   is `NoticeID`; `New::Fn`, `Ticks::Fn`, `Live::Fn` and `Overlaps::Fn` are
 //!   the span operations.

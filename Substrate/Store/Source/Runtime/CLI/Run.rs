@@ -4,8 +4,8 @@
 //!
 //! - `Fn(Verb: Option<Enum>) -> Result<(), String>`: dispatch each parsed verb
 //!   to the helper that owns it; `None` is refused because every verb names a
-//!   store (mechanism: exhaustive `match` over `CLI::Verb::Enum`).
-//! - `MUST` cover every `CLI::Verb::Enum` variant with a named arm.
+//!   store (mechanism: exhaustive `match` over `CLI::Verb::CLIVerbEnum`).
+//! - `MUST` cover every `CLI::Verb::CLIVerbEnum` variant with a named arm.
 //! - Refuses an absent verb by returning a message; `Main` prints it as `Error:
 //!   <cause>` and exits 1.
 //!
@@ -16,7 +16,7 @@
 //! - The per-verb helpers below still read an argv-shaped `Arguments` slice
 //!   built by `Fn` from the typed `CLI::Verb` fields.
 //!
-//! Because: an exhaustive `match` over `CLI::Verb::Enum` means a new verb
+//! Because: an exhaustive `match` over `CLI::Verb::CLIVerbEnum` means a new verb
 //! cannot be parsed and then silently ignored.
 //!
 //! ## Leaves

@@ -4,9 +4,9 @@
 //!
 //! - `Block::Fn::Fn` MUST parse optional `local`/macro name, `atom`/`shape`
 //!   declarations and `|>`/`Then` pipes from `proc_macro2` pieces.
-//! - `Folder::Struct::Fold` MUST fold each shape into one template and refuse
+//! - `Folder::DeclareFolder::Fold` MUST fold each shape into one template and refuse
 //!   cycles and folds deeper than 64 with a named path.
-//! - `Cursor::Struct` MUST skip trivia on every look and step; `Index::Struct`
+//! - `Cursor::DeclareCursor` MUST skip trivia on every look and step; `Index::DeclareIndex`
 //!   MUST find atoms by name and arity and shapes by name.
 //!
 //! ## Limits

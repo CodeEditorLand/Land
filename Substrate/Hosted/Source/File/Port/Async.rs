@@ -4,13 +4,13 @@
 //!
 //! - `Trait::Execute(&self, Request) -> Box_Future<Result<Response, Error>>` is
 //!   the asynchronous form of the one typed file-operation contract, with the
-//!   same convenience methods as the synchronous `Provider::Trait`.
-//! - `Adapter::Struct<P>::New(P)` wraps any synchronous `Provider::Trait`
+//!   same convenience methods as the synchronous `Provider::PortProvider`.
+//! - `Adapter::Struct<P>::New(P)` wraps any synchronous `Provider::PortProvider`
 //!   (local, virtual or synchronous remote) and runs each request on Tokio's
 //!   blocking pool, so asynchronous Element code never blocks the executor on
 //!   `std::fs`.
 //! - `Transport::Trait` is the asynchronous remote seam and
-//!   `Remote::Struct::New(Arc<dyn Transport::Trait>)` adapts it to the
+//!   `Remote::PortRemoteRow::New(Arc<dyn Transport::Trait>)` adapts it to the
 //!   asynchronous contract for bridge-backed providers.
 //! - `MUST` preserve the typed request, response and error taxonomy; only the
 //!   scheduling differs from the synchronous facet.

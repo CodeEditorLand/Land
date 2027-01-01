@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Parts>) -> Digest::Type`: joins the parts with `|` and hashes them:
+//! - `Fn(<Parts>) -> Digest::IdentityDigest`: joins the parts with `|` and hashes them:
 //!   the family digest convention.
 //!
 //! ## Limits

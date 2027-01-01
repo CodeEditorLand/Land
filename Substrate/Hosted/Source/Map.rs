@@ -6,7 +6,7 @@
 //!   parse a map file), `Rows` (the `files` array), `Match` (the row's `match`
 //!   kind), `Field` (a string row field), `Exact` (rows whose `match` is
 //!   `exact`) and `Fields` (the candidate/surface/tile fields).
-//! - `MUST` refuse unreadable or malformed map files with an `Error::Enum`
+//! - `MUST` refuse unreadable or malformed map files with an `Error::MapErrorEnum`
 //!   carrying the exact underlying message (mechanism: `Result`).
 //! - `MUST` default a missing `match` kind to `none` (mechanism: `Match::Fn`).
 //!

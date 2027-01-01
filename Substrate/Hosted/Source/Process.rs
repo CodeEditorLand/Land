@@ -38,7 +38,7 @@
 //!   `Stdout`/`Stderr` `Capture`s, `InputError` (a failed `Stdin::Bytes`
 //!   write), `Elapsed` and `Usage` (aggregate child CPU and peak working set
 //!   when the shared `Platform::Process::Usage` owner exposes them).
-//! - `Capture::Struct`: `Bytes` (at most `OutputLimit`), `Total` bytes read
+//! - `Capture::ValidateCapture`: `Bytes` (at most `OutputLimit`), `Total` bytes read
 //!   from the stream and `Truncated` when more bytes arrived than were kept.
 //!   `Text()` decodes lossily.
 //! - `Output::Enum`: `Capture` (bounded into the outcome), `Inherit` (the child

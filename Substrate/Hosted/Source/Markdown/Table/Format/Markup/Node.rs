@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one element or text node of a markup table.
+//! - `MarkupNode`: one element or text node of a markup table.
 //!
 //! ## Limits
 //!

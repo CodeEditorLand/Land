@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Type`: a stable lowercase hex digest.
+//! - `IdentityDigest`: a stable lowercase hex digest.
 //!
 //! ## Limits
 //!

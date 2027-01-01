@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Schema, Profile, &Inventory::Struct) ->
-//!   Error::Result::Type<Coverage::Enum>`: read the lockfile text named by
+//! - `Fn(Schema, Profile, &Inventory::IdentityInventory) ->
+//!   Error::Result::ErrorResultType<Coverage::IdentityCoverageEnum>`: read the lockfile text named by
 //!   `Inventory.Lock`, resolve the package's own dependency closure from the
 //!   lockfile, seal that closure under the `Dependency` question, and return
 //!   `Complete` coverage.
@@ -18,9 +18,9 @@
 //! - `MUST` derive the namespace from `Domain::Name::Fn` with the `Dependency`
 //!   question (mechanism: fixed call).
 //! - Refuses a missing `Inventory.Lock`, naming the first probed absent path or
-//!   `the package` (mechanism: `Error::Enum::Refused`).
+//!   `the package` (mechanism: `Error::IdentityErrorEnum::Refused`).
 //! - Refuses an unreadable lockfile (mechanism: `Result` with
-//!   `Error::Enum::IO`).
+//!   `Error::IdentityErrorEnum::IO`).
 //!
 //! ## Limits
 //!

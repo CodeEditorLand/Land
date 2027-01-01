@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&Inventory::Struct, Lookup) -> Result<(Struct, Evidence)>`: read the
+//! - `Fn(&Inventory::IdentityInventory, Lookup) -> Result<(Struct, Evidence)>`: read the
 //!   source snapshot, dependency resolution and configuration from `Inventory`
 //!   and `Lookup`, take each domain's digest, and return the record with its
 //!   readable evidence.
@@ -10,7 +10,7 @@
 //!   fixed `Schema` and `Profile` locals).
 //! - `MUST` record an unreadable snapshot or dependency as `Unresolved` with no
 //!   digest (mechanism: `match` and `Take_Ok_Or` map the error to
-//!   `Coverage::Enum::Unresolved`).
+//!   `Coverage::IdentityCoverageEnum::Unresolved`).
 //! - `MUST` set `Composition` to `Unresolved` (mechanism: literal field).
 //! - `MUST` take `Product` and `Version` from the package's `Cargo.toml`
 //!   (`Manifest::Fn`), falling back to the crate's `CARGO_PKG_NAME` and

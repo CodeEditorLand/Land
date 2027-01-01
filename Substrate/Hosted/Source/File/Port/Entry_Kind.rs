@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: `File`, `Directory`, `Symbolic_Link` and `Unknown`.
+//! - `PortEntry_Kind`: `File`, `Directory`, `Symbolic_Link` and `Unknown`.
 //! - `As_Str(&self) -> &'static str` returns the canonical lowercase spelling.
 //! - `From_File_Type(&std::fs::FileType) -> Self` maps an OS file type without
 //!   following symlinks: a symbolic link is `Symbolic_Link` before directory

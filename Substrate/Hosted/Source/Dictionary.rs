@@ -7,7 +7,7 @@
 //!   (validated extraction), `ReadChecked` and `ReadUnchecked` (the two
 //!   file-reading entries).
 //! - `MUST` refuse an unreadable, malformed or malformed-shape dictionary with
-//!   an `Error::Enum` carrying the exact underlying message (mechanism:
+//!   an `Error::DictionaryErrorEnum` carrying the exact underlying message (mechanism:
 //!   `Result`).
 //!
 //! ## Limits

@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `OptionsKind` is owned by `Contract::Options` (its `Struct` is the
+//! - `OptionsKind` is owned by `Contract::Options` (its `CarrierFailureBody` is the
 //!   Kind::Body); `OptionsRow` re-exports the canonical row alias.
 //! - `FailureKind` is the canonical Container subject for one inlining failure;
-//!   `Failure_From(&Contract::Error::Enum)` projects the closed error into its
+//!   `Failure_From(&Contract::Error::ContractErrorEnum)` projects the closed error into its
 //!   canonical row; each row is countable as 1 C.
 //!
 //! ## Limits

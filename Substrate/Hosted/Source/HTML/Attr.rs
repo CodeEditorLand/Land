@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Name>, <Value>) -> Attribute::Struct`: an attribute whose value is
+//! - `Fn(<Name>, <Value>) -> Attribute::HTMLAttribute`: an attribute whose value is
 //!   escaped through `Escape::HTML`.
 //!
 //! ## Limits

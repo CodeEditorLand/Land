@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Name>, <Class>) -> Environment::Struct`: one declared environment
+//! - `Fn(<Name>, <Class>) -> Environment::InventoryEnvironment`: one declared environment
 //!   name, with the class that says who sets it.
 //!
 //! ## Limits

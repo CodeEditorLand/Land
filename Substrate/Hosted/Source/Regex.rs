@@ -6,7 +6,7 @@
 //!   `regex::Regex` with explicit bounded compilation limits (4 MiB compiled
 //!   program, 4 MiB DFA, nesting depth 128); an invalid or oversized pattern is
 //!   refused with the compiler's message, never a panic.
-//! - `Compile::With_Options::Fn(<Pattern>, &Compile::Options::Struct)` applies
+//! - `Compile::With_Options::Fn(<Pattern>, &Compile::Options::CompileOptionsRow)` applies
 //!   the same bounds with `Case_Insensitive`, `Multi_Line` and
 //!   `Dot_Matches_New_Line` flags for JavaScript-style `i`/`m`/`s` callers.
 //! - `Cache::Fn(<Pattern>) -> Result<Arc<Regex>, String>`: process-wide bounded

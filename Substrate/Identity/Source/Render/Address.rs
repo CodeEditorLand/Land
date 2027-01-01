@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` carries the five readable axes of one build address: `Form`,
+//! - `RenderAddress` carries the five readable axes of one build address: `Form`,
 //!   `Edition`, `Evaluation`, `Target` and `ArtifactRole`.
 //! - `MUST` state every axis explicitly; no axis has a default (mechanism: type
 //!   requires all five fields).

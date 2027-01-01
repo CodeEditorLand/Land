@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: a producer that publishes the fixture tree as `Rest/Tree`,
+//! - `JunctionRealize`: a producer that publishes the fixture tree as `Rest/Tree`,
 //!   counting calls.
 
 #[path = "Realize/ImplProducer.rs"]

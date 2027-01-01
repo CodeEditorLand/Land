@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Type`: a SHA-256 digest spelled as exactly 64 lowercase hexadecimal
+//! - `IdentityDigest`: a SHA-256 digest spelled as exactly 64 lowercase hexadecimal
 //!   characters.
 //! - `Type::Fn(&[u8]) -> Type`: hash the bytes through the shared
 //!   `Hosted::Digest::Bytes::Fn` (SHA-256, lowercase hexadecimal).
@@ -25,7 +25,7 @@
 //!
 //! Implementation detail: `Width` is used by `Parse` alone.
 //!
-//! Schema index: this file holds `Digest::Type` and declares its children.
+//! Schema index: this file holds `Digest::IdentityDigest` and declares its children.
 
 pub mod Fn;
 

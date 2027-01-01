@@ -3,12 +3,12 @@
 //! ## Contract
 //!
 //! - `Fn(<Authored_Dir>, <Out_Directory>, <Roots>) ->
-//!   Result<Tree::Summary::Struct, String>`: expands one crate's authored
+//!   Result<Tree::Summary::TreeSummaryRow, String>`: expands one crate's authored
 //!   source directory into `$OUT_DIR/Factory` with no build-time provider.
 //!
 //! ## Limits
 //!
-//! - Delegates to `WithProvider::Fn` with `Provider::Empty::Struct`.
+//! - Delegates to `WithProvider::Fn` with `Provider::Empty::ProviderEmpty`.
 
 /// Expand one crate's authored source directory into `$OUT_DIR/Factory`.
 pub fn Fn(

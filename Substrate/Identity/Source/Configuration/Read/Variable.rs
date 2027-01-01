@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Stated>, <Name>) -> Error::Result::Type<String>`: one variable the
+//! - `Fn(<Stated>, <Name>) -> Error::Result::ErrorResultType<String>`: one variable the
 //!   caller states, or the refusal that says it did not.
 //!
 //! ## Limits

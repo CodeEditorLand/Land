@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: the macro name and the token body parsed from one local lexeme
+//! - `LocalRequestRow`: the macro name and the token body parsed from one local lexeme
 //!   call.
 
 pub mod ImplParse;

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `impl Deserialize for Coverage::Enum`: decodes through `Digest::Parse`.
+//! - `impl Deserialize for Coverage::IdentityCoverageEnum`: decodes through `Digest::Parse`.
 //! - Refuses a non-digest under `Complete` or `Partial`, a non-empty digest
 //!   under `Unresolved` or `NotApplicable`, and an unknown coverage word.
 //!

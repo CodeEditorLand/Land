@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` MUST be hooks-only: the canonical metadata owner is the
+//! - `RecordDescriptor` MUST be hooks-only: the canonical metadata owner is the
 //!   `Carrier::TypeDescriptor` Container row (`Type`), projected once from
 //!   `Ontology::Build`; `Hooks` carries the operational callbacks (Count, IDs,
 //!   Rows, Eval, Consistent) separate from the entity algebra (L11).

@@ -2,13 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Store>) -> Result<Usage::Struct, String>` MUST refuse an absent store
+//! - `Fn(<Store>) -> Result<Usage::CompactUsage, String>` MUST refuse an absent store
 //!   without creating it, open the shared single-writer handle through
 //!   `Tabular::Storage::Open::Access::Write`, begin one empty write transaction,
 //!   read redb's `DatabaseStats`, abort the transaction without committing and
 //!   drop the handle; it never changes a row, commits or compacts.
 //! - The on-disk file length plus the measured page usage derive
-//!   `Usage::Struct`.
+//!   `Usage::CompactUsage`.
 //!
 //! ## Limits
 //!

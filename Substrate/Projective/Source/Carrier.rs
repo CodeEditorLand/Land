@@ -6,7 +6,7 @@
 //!   projection; `Projection_From(Dir, File, Text)` derives the digest through
 //!   `File::Digest_Of` and builds one row.
 //! - `ProjectionPlanKind`/`ProjectionColumnKind`/`RenderCellKind` are owned by
-//!   `Render::Plan`/`Render::Column`/`Render::Cell` (their `Struct` is the
+//!   `Render::Plan`/`Render::Column`/`Render::Cell` (their `CarrierProjectionBody` is the
 //!   Kind::Body); the aliases here re-export them without a parallel body copy.
 //!
 //! ## Limits

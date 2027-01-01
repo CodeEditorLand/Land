@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: every record emitted by one build, in emission order.
+//! - `ReportManifest`: every record emitted by one build, in emission order.
 //! - `New::Fn`, `Push::Fn`, `Text::Fn`, `Len::Fn`, `Is_Empty::Fn`,
 //!   `Digest::Fn`, `Parse::Fn`, `Write::Fn`, `Read::Fn`, `Check::Fn`: the
 //!   manifest methods.

@@ -4,7 +4,7 @@
 //!
 //! - `Language::Fn` maps a path to a script source type.
 //! - `Literal_Key::Fn` extracts the key text of a string literal token.
-//! - `Script_Collector::Struct` walks object literals whose properties are all
+//! - `Script_Collector::CollectScript_Collector` walks object literals whose properties are all
 //!   static.
 //! - `Transform_TypeScript::Fn` sorts one script source.
 //!

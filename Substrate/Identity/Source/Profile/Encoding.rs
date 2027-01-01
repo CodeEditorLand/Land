@@ -2,16 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Value:&Value) -> Error::Result::Type<String>`: writes compact JSON
+//! - `Fn(Value:&Value) -> Error::Result::ErrorResultType<String>`: writes compact JSON
 //!   with object keys sorted, no inter-token whitespace, non-ASCII string
 //!   characters as UTF-8, and only null, booleans, portable integers, strings,
 //!   arrays and objects with ASCII keys.
 //! - `MUST` sort object keys and write non-ASCII string characters as UTF-8
 //!   rather than `\u` escapes.
 //! - Refuses a non-integer number or an integer outside `+/-(2^53 - 1)` when
-//!   writing it (mechanism: `Error::Result::Type`).
+//!   writing it (mechanism: `Error::Result::ErrorResultType`).
 //! - Refuses a non-ASCII object key when writing an object (mechanism:
-//!   `Error::Result::Type`).
+//!   `Error::Result::ErrorResultType`).
 //!
 //! ## Limits
 //!
@@ -34,7 +34,7 @@ mod Write;
 ///
 /// # Errors
 ///
-/// Returns `Error::Enum::Refused` for a non-integer number, an integer
+/// Returns `Error::IdentityErrorEnum::Refused` for a non-integer number, an integer
 /// outside the portable range, or a non-ASCII object key.
 pub fn Fn(Value:&Value) -> Error::Result::ErrorResultType<String> {
 	let mut Out = String::new();

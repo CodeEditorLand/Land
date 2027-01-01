@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one eligible binding (`Candidate`) and the `Site` index of the
+//! - `DecideEligible`: one eligible binding (`Candidate`) and the `Site` index of the
 //!   statement that reads it, relative to the statements after the binding.
-//! - `Fn::Fn(Block:&Block, Options:&Contract::Options::Struct) -> Vec<Struct>`:
+//! - `Fn::Fn(Block:&Block, Options:&Contract::Options::ContractOptionsRow) -> Vec<Struct>`:
 //!   every eligible binding in `Block`, in statement order.
 //! - `MUST` accept a binding only when `Analyze::Safe::Fn::Fn` passes,
 //!   `Analyze::Count::Fn` reports exactly one read, a loop read has a literal

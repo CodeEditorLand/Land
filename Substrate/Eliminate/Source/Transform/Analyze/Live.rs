@@ -18,7 +18,7 @@
 //!   are no statements between (mechanism: `match`).
 //! - `MUST` treat a by-value use in a call argument, struct field, array,
 //!   tuple, return value or `let` right-hand side as a move (mechanism:
-//!   `Move::MoveDetector::Struct`).
+//!   `Move::MoveDetector::MoveMoveDetector`).
 //!
 //! ## Limits
 //!
@@ -30,10 +30,10 @@
 //! - Is conservative: keeping a safe binding is preferred to inlining one whose
 //!   free variable has been moved.
 //!
-//! Implementation detail: `Collect::FreeIdentifierCollector::Struct`,
+//! Implementation detail: `Collect::FreeIdentifierCollector::CollectFreeIdentifierCollector`,
 //! `Collect::CollectFreeIdentifiers::Fn`, `Collect::CollectTokenNames::Fn`,
 //! `Collect::CollectFormatNames::Fn`, `Collect::PushName::Fn`,
-//! `Move::IsMovedInStmts::Fn` and `Move::MoveDetector::Struct` are the walks
+//! `Move::IsMovedInStmts::Fn` and `Move::MoveDetector::MoveMoveDetector` are the walks
 //! this module alone performs.
 
 pub mod AtUse;

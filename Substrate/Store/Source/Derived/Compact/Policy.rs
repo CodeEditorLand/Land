@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: `Minimum_Reclaimable_Bytes` is the minimum estimated free bytes
+//! - `CompactPolicy`: `Minimum_Reclaimable_Bytes` is the minimum estimated free bytes
 //!   Balanced compaction must be able to truncate before it is worth rewriting
 //!   live pages; `Minimum_Free_Basis_Points` is the minimum free-page ratio of
 //!   the file in basis points; `Maximum_Write_Amplification_Basis_Points` is

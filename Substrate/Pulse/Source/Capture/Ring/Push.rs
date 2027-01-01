@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&mut Ring::Struct, <Word>, <Field>)` MUST clean field whitespace before
+//! - `Fn(&mut Ring::CaptureRing, <Word>, <Field>)` MUST clean field whitespace before
 //!   storing, drop the oldest entry when full and increment `Dropped`.
 //!
 //! ## Limits

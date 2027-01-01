@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(State:&State::Struct, Last:Option<char>, Next:&str,
+//! - `Fn(State:&State::BlankStateRow, Last:Option<char>, Next:&str,
 //!   OpenBraceMaxDepth:usize) -> bool` MUST return whether a blank line follows
 //!   a line that ended with `Last` before `Next`.
 //! - `MUST` return `false` when `Last` is `None`, `Next` is blank, or `Next`

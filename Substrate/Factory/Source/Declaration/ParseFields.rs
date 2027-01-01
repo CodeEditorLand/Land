@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Pieces>) -> Result<Vec<Binding::Struct>, String>`: parses
+//! - `Fn(<Pieces>) -> Result<Vec<Binding::DeclarationBinding>, String>`: parses
 //!   comma-separated `Name: value` fields inside the braces.
 //! - A field not `Name: value` MUST be refused with its position.
 //!

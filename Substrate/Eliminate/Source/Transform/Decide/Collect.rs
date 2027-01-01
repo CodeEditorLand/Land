@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Block:&Block, InlineComments:bool) -> Vec<Candidate::Struct>`: return
+//! - `Fn(Block:&Block, InlineComments:bool) -> Vec<Candidate::DecideCandidate>`: return
 //!   every value binding in `Block` that is structurally eligible, in statement
 //!   order: a `let` or a block-level `const`.
 //! - `MUST` accept only a `Stmt::Local` with an initialiser, a plain
@@ -10,7 +10,7 @@
 //!   `mutability` or `subpat`, no diverging `else`, and at least one statement
 //!   after it, or a `Stmt::Item(Item::Const)` without generics and with an
 //!   expression and a type (mechanism: `match`, `filter`, `filter_map`).
-//! - `MUST` carry a binding's type annotation into `Candidate::Struct::Type` so
+//! - `MUST` carry a binding's type annotation into `Candidate::DecideCandidate::Type` so
 //!   the inliner can wrap the replacement (mechanism: `Pat::Type` match).
 //! - `MUST` skip an attributed binding unless `InlineComments` is set
 //!   (mechanism: `match` on `!InlineComments && !Local.attrs.is_empty()`).

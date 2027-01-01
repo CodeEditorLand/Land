@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Capture::Trait::Record` MUST write through to a ring;
-//!   `Capture::Null::Struct::Record` MUST drop the record;
+//!   `Capture::Null::CaptureNull::Record` MUST drop the record;
 //!   `Ring::Drain::Fn` MUST empty the ring and return its entries.
 //!
 //! ## Limits

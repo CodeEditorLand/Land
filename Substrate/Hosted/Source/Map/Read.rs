@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Path>) -> Result<Value, Error::Enum>`: reads and parses
+//! - `Fn(<Path>) -> Result<Value, Error::MapErrorEnum>`: reads and parses
 //!   `Map/Mountain.json`.
-//! - Refuses an unreadable file as `Error::Enum::Read` and a parse failure as
-//!   `Error::Enum::Parse` (mechanism: `Result`/`map_err`).
+//! - Refuses an unreadable file as `Error::MapErrorEnum::Read` and a parse failure as
+//!   `Error::MapErrorEnum::Parse` (mechanism: `Result`/`map_err`).
 //!
 //! ## Limits
 //!

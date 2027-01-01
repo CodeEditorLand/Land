@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait`: a build-time source of named token values. A provider MUST
+//! - `ProviderProvider`: a build-time source of named token values. A provider MUST
 //!   resolve a key to token pieces via `Resolve` and report watched paths via
 //!   `Watch`; Factory calls it while expanding declarations and reports paths
 //!   through `Build`.

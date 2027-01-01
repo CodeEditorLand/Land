@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `impl Deserialize for Schema::Type`: refuses an unlisted version with
+//! - `impl Deserialize for Schema::IdentitySchema`: refuses an unlisted version with
 //!   `serde::de::Error::custom`.
 //!
 //! ## Limits

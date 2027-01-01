@@ -7,7 +7,7 @@
 //! - `Retention::Session(ID)`: entries are stamped with `ID`; `Collect` removes
 //!   unleased entries whose session marker is gone and `Manager::Close_Session`
 //!   removes the marker then collects.
-//! - `Struct` carries the shared `Limits` (lock wait/stale, temp grace, entry,
+//! - `CachePolicyRow` carries the shared `Limits` (lock wait/stale, temp grace, entry,
 //!   age and byte caps), the `Retention` mode and `Lease_Ttl`.
 //! - `Persistent()` / `Session(ID)`: default policy constructors; `With_Limits`
 //!   and `With_Lease_Ttl` refine it.

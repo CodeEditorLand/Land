@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: every semantic package file at `HEAD`, overlaid with the
+//! - `SnapshotTree`: every semantic package file at `HEAD`, overlaid with the
 //!   working-tree changes inside the inventory's semantic entries, sorted by
 //!   package-relative path, each carrying the content SHA-256 of its bytes.
 //! - `MUST` be package-scoped: only files below the package root and inside

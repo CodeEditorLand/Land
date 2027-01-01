@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` is the canonical `Carrier::Container<ProjectionPlanKind>` row:
+//! - `RenderPlanRow` is the canonical `Carrier::Container<ProjectionPlanKind>` row:
 //!   its typed body `Body` carries `Element`, `Title`, `Destination`,
 //!   `Selection` and the owned `Columns` rows.
 //! - `New(Element, Title, Destination, Selection, Columns)` builds one plan row

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: `Plain` (no colon), `Left` (leading colon), `Right` (trailing
+//! - `TableAlign`: `Plain` (no colon), `Left` (leading colon), `Right` (trailing
 //!   colon) or `Center` (colon at both ends).
 //!
 //! ## Limits

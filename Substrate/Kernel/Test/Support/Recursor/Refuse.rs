@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: a recursor that returns `Err("refused <Fact>")`.
+//! - `RecursorRefuse`: a recursor that returns `Err("refused <Fact>")`.
 
 pub mod ImplRecursor;
 

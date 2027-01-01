@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one compilation's parameters - target, host, profile,
+//! - `IdentityConfigurationRow`: one compilation's parameters - target, host, profile,
 //!   optimisation, debug, panic strategy, target features, rustflags, compiler
 //!   identity and the unresolved inputs.
 //! - `MUST` carry the inputs the capture could not observe in `Unresolved`
@@ -21,7 +21,7 @@
 //! target, optimisation or panic strategy, so those parameters belong in the
 //! identity.
 //!
-//! Schema index: this file holds `Configuration::Struct` and declares its
+//! Schema index: this file holds `Configuration::IdentityConfigurationRow` and declares its
 //! children.
 
 pub mod Digest;

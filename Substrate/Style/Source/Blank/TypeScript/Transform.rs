@@ -10,8 +10,8 @@
 //!   (mechanism: `Parse`, `Read`, `Info`).
 //! - `MUST` fence `import`/`export { ... }` declaration blocks and comment-only
 //!   lines so neither earns a blank line.
-//! - `MUST` keep the line rule itself in `Style::Blank` (`State::Struct`,
-//!   `Scan::Struct`, `Step::Fn`, `Insert::Fn`).
+//! - `MUST` keep the line rule itself in `Style::Blank` (`State::BlankStateRow`,
+//!   `Scan::BlankScan`, `Step::Fn`, `Insert::Fn`).
 //!
 //! ## Limits
 //!

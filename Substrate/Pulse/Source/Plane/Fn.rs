@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn() -> &'static Mutex<Capture::Ring::Struct>` MUST return the shared
+//! - `Fn() -> &'static Mutex<Capture::Ring::CaptureRing>` MUST return the shared
 //!   ring lock, initialised with capacity 256.
 //!
 //! ## Limits

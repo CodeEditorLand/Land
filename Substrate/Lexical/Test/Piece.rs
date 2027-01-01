@@ -6,7 +6,7 @@
 //!   proc-macro token trees and keep all three group delimiters.
 //! - `Text::Trim::Fn`/`Text::Normalize::Fn` MUST drop outer trivia and collapse
 //!   internal whitespace only where two adjacent pieces need a space.
-//! - `Text::Is_Punct::Fn`/`Text::Neutralize::Fn`/`Token::Leaf::Struct`
+//! - `Text::Is_Punct::Fn`/`Text::Neutralize::Fn`/`Token::Leaf::TokenLeaf`
 //!   constructors MUST agree on kinds and text.
 //!
 //! ## Limits

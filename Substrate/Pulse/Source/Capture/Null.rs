@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` is a unit sink; `ImplCapture` implements `Capture::Trait` and
+//! - `CaptureNull` is a unit sink; `ImplCapture` implements `Capture::Trait` and
 //!   drops every record.
 //!
 //! ## Limits

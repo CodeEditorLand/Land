@@ -4,7 +4,7 @@
 //!
 //! - `Measure::Fn` measures one database's file length and redb page usage
 //!   through one empty aborted write transaction (never a commit or row
-//!   change); `Usage::Struct` derives estimated reclaimable free bytes,
+//!   change); `Usage::CompactUsage` derives estimated reclaimable free bytes,
 //!   free-page ratio and write amplification in basis points.
 //! - `Evaluate::Fn(<Store>, <Policy>)` is the read-only scheduler decision:
 //!   `Compact` only when reclaimable bytes, free-page ratio and write

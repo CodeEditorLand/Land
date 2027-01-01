@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` MUST return one declaration for every `Kind::Enum`, in stable kind
+//! - `Fn` MUST return one declaration for every `Kind::DerivedKindEnum`, in stable kind
 //!   order; the declarations are the closed column sets the producers write,
 //!   extracted from the producers' row builders.
 //! - Each declaration MUST carry version 2 with a registered `1 -> 2`

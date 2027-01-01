@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Jobs) -> Contract::Result::Type<Vec<bool>>`: emits every `(At, Text,
+//! - `Fn(Jobs) -> Contract::Result::ContractResultType<Vec<bool>>`: emits every `(At, Text,
 //!   Producer)` job through the one write stage (`super::Write`, so
 //!   `LAND_REACTOR_BUILD=1` keeps using the content-addressed emit cache) and
 //!   returns each job's `changed` flag **in input order**. The first error in

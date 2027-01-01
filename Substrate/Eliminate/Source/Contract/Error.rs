@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: the closed set of failures: `Parse` for Rust source, `Script` for
+//! - `ContractErrorEnum`: the closed set of failures: `Parse` for Rust source, `Script` for
 //!   a script (unsupported extension, parse diagnostic, overlapping edit or a
 //!   tsrs type-check refusal) and `Write` for a failed `Emit` write.
 //! - `MUST` name the file in every variant (mechanism: `Path` field and

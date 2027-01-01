@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Pieces>) -> Result<Declaration::Struct, String>`: parses one `Kind
+//! - `Fn(<Pieces>) -> Result<Declaration::FactoryDeclaration, String>`: parses one `Kind
 //!   Name { Field: value, ... }` body.
 //! - A block not `Kind Name { ... }` MUST be refused with the expected shape.
 //!

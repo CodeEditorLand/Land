@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Path_Row::Trait` exposes `ID` and `Path`.
-//! - `Link_Row::Trait` exposes `Target`.
-//! - `Keyed_Row::Trait` exposes `Key` and `Value`.
+//! - `Path_Row::RowPath_Row` exposes `ID` and `Path`.
+//! - `Link_Row::RowLink_Row` exposes `Target`.
+//! - `Keyed_Row::RowKeyed_Row` exposes `Key` and `Value`.
 //!
 //! ## Limits
 //!

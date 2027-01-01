@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Form::Fn(At, Text, Producer) -> Contract::Result::Type<String>`: dispatch
+//! - `Form::Fn(At, Text, Producer) -> Contract::Result::ContractResultType<String>`: dispatch
 //!   by extension: Rust and script files run `Stage::Source::Fn`; a `.md` file
 //!   runs `Hosted::Markdown::Table::Format::Fn`; any other extension passes
 //!   through; then stamp the provenance banner for `Producer` (a `// Generated
@@ -11,7 +11,7 @@
 //!   Markdown).
 //! - `Form::Checked::Fn(At, Text, Validate, Producer)`: the same with the
 //!   script error-count guard through `Stage::Source::Checked::Fn`.
-//! - `Write(At, Text, Producer) -> Contract::Result::Type<bool>` and
+//! - `Write(At, Text, Producer) -> Contract::Result::ContractResultType<bool>` and
 //!   `Write_Checked::Fn(At, Text, Validate, Producer)`: form, then write
 //!   through `Hosted::File::WriteChanged::Fn`; the answer is whether the bytes
 //!   changed.
@@ -42,9 +42,9 @@
 //!   `Syntactic::TypeScript::Validate::Gate::Fn` at `At` before stamping and
 //!   writing, so a TypeScript generator cannot skip the tsrs gate (mechanism:
 //!   `Form::Transform::Fn` and `Gate`).
-//! - Refuses a parse failure as `Contract::Error::Enum::Parse`/`Script` and a
-//!   write failure as `Contract::Error::Enum::Write`, and a tsrs type error as
-//!   `Contract::Error::Enum::Script` (mechanism: `Contract::Result`).
+//! - Refuses a parse failure as `Contract::Error::ContractErrorEnum::Parse`/`Script` and a
+//!   write failure as `Contract::Error::ContractErrorEnum::Write`, and a tsrs type error as
+//!   `Contract::Error::ContractErrorEnum::Script` (mechanism: `Contract::Result`).
 //!
 //! ## Limits
 //!
@@ -68,8 +68,8 @@
 ///
 /// # Errors
 ///
-/// Returns `Error::Enum::Parse`/`Script` for unparseable source and
-/// `Error::Enum::Write` when the write fails.
+/// Returns `Error::ContractErrorEnum::Parse`/`Script` for unparseable source and
+/// `Error::ContractErrorEnum::Write` when the write fails.
 pub fn Write(At:&Path, Text:&str, Producer:&str) -> Result::ContractResultType<bool> {
 	if Cache::Enabled() {
 		if let Some(Context) = Cache::Context::Of() {

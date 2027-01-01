@@ -42,7 +42,7 @@
 //!   invokes `Wake(Generation)` once; it returns `false` without spawning when
 //!   disposed or when called outside a Tokio runtime. `Disarm()` aborts and
 //!   forgets the task; `Dispose()` also refuses later arms; `Drop` disarms.
-//! - `Stats::Struct`: cumulative saturating counters (`Accepted`, `Coalesced`,
+//! - `Stats::FactScanStatsRow`: cumulative saturating counters (`Accepted`, `Coalesced`,
 //!   `Rejected_Full`, `Rejected_Closed`, `Ticks`, `Stale_Ticks`, `Idle_Ticks`,
 //!   `Flushes`, `Manual_Flushes`, `Flushed_Entries`, `Discarded_Entries`) plus
 //!   gauges (`Pending`, `Generation`, `Closed`).

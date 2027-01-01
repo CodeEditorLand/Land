@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` is the canonical `Carrier::Container<WatchKind>` row: its typed
+//! - `RecordWatch` is the canonical `Carrier::Container<WatchKind>` row: its typed
 //!   fields `Word` and `Contains` live in `Body`; `New` builds one row and
 //!   `Matches::Fn` answers whether an entry matches.
 //! - An empty watch matches every entry.

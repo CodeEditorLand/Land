@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` is the closed error type of every adapter: `Not_Found`,
+//! - `PortErrorEnum` is the closed error type of every adapter: `Not_Found`,
 //!   `Permission_Denied`, `Already_Exists`, `Not_A_Directory`,
 //!   `Is_A_Directory`, `IO`, `Invalid_Path`, `Not_Supported`, `Remote` and
 //!   `Unexpected_Response`.

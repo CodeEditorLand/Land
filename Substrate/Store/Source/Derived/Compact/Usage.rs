@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: the measured on-disk file length, redb page size, allocated
+//! - `CompactUsage`: the measured on-disk file length, redb page size, allocated
 //!   pages and bytes, estimated reclaimable free bytes, free-page ratio in
 //!   basis points and write amplification in basis points.
 //! - `Reclaimable_Bytes` MUST be `File_Bytes` minus the super-header page and

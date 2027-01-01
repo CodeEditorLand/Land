@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: `True` accepts the method, `False` rejects it and `Unknown` means
+//! - `PredicateEvaluationEnum`: `True` accepts the method, `False` rejects it and `Unknown` means
 //!   part of the predicate could not be read.
 //! - `MUST` keep `Unknown` distinct from `False`.
 //! - Refuses a boolean collapse: no variant turns `Unknown` into `False`

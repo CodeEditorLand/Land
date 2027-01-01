@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Kind::Enum` names the refusal class: `Missing`, `Invalid`, `Conflict` or
+//! - `Kind::RefusalKindEnum` names the refusal class: `Missing`, `Invalid`, `Conflict` or
 //!   `Unsupported`.
-//! - `Struct` pairs one `Kind::Enum` with a non-empty `Detail`;
+//! - `KernelRefusal` pairs one `Kind::RefusalKindEnum` with a non-empty `Detail`;
 //!   `New::Fn(<Kind>, <Detail>)` MUST keep both unchanged.
 //! - `Text::Fn()` MUST render `<Kind>: <Detail>` (lowercase kind name, colon,
 //!   space).
@@ -17,7 +17,7 @@
 //! - No `Display`/`Error` trait implementation; callers format their own line.
 //! - No allocation beyond the owned detail string.
 //!
-//! Schema index: this file holds `Refusal::Struct` and declares its children.
+//! Schema index: this file holds `Refusal::KernelRefusal` and declares its children.
 
 pub mod IsEmpty;
 

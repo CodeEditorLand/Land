@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` MUST stay the closed set of derived Container subjects: `DecisionPolicy`,
+//! - `DerivedKindEnum` MUST stay the closed set of derived Container subjects: `DecisionPolicy`,
 //!   `StateAuthority`, `CrossLanguage`, `MainThreadProtocol`,
 //!   `ConfigurationModel`, `FeatureGraph`, `KnowledgeDCEPlan`,
 //!   `KnowledgeDCEState`, `ContributionGraphReport`, `ProvenanceLedger`,

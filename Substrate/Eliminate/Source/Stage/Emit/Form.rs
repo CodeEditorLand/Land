@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(At, Text, Producer) -> Contract::Result::Type<String>`: form `Text` by
+//! - `Fn(At, Text, Producer) -> Contract::Result::ContractResultType<String>`: form `Text` by
 //!   `At`'s extension and stamp the provenance banner.
 //! - `Checked::Fn(At, Text, Validate, Producer)`: the same with the script
 //!   error-count guard.
@@ -20,7 +20,7 @@
 ///
 /// # Errors
 ///
-/// Returns `Error::Enum::Parse`/`Script` for unparseable source.
+/// Returns `Error::ContractErrorEnum::Parse`/`Script` for unparseable source.
 pub fn Fn(At:&Path, Text:&str, Producer:&str) -> Result::ContractResultType<String> {
 	Transform::Fn(At, Text, None, Producer)
 }

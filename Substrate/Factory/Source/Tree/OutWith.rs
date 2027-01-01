@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Authored>, <Out>, <Roots>, <Provider>) -> Result<Summary::Struct,
+//! - `Fn(<Authored>, <Out>, <Roots>, <Provider>) -> Result<Summary::TreeSummaryRow,
 //!   String>`: expands an authored tree with a build-time provider, mirroring
 //!   every file.
 //! - An unreadable directory/file, uncompilable local block or failed expansion

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` carries `Name` and `Kind`.
+//! - `PortEntryRow` carries `Name` and `Kind`.
 //! - `Name` is the entry's file name, not its full path.
 //!
 //! ## Limits

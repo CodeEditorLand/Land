@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` implements `Provider::Trait` over the local filesystem using
+//! - `PortLocal` implements `Provider::PortProvider` over the local filesystem using
 //!   `std::fs` for every operation.
 //! - `Atomic_Replace` delegates to `Hosted::File::WriteAtomicBytes::Fn`, so the
 //!   shared sibling-temporary-and-rename writer is the one atomic replace

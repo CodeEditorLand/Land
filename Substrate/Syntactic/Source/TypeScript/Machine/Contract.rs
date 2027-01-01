@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `State::Enum` is the explicit `Read` -> `Compose` -> `Validate` ->
-//!   `Render` -> `Diff` -> `Commit`/`Check` lifecycle; `Commit::Struct` is the
+//! - `State::ContractStateEnum` is the explicit `Read` -> `Compose` -> `Validate` ->
+//!   `Render` -> `Diff` -> `Commit`/`Check` lifecycle; `Commit::ContractCommit` is the
 //!   effect intent a commit returns.
 //!
 //! ## Limits

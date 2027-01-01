@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&Ring::Struct) -> usize` MUST return the number of retained entries.
+//! - `Fn(&Ring::CaptureRing) -> usize` MUST return the number of retained entries.
 //!
 //! ## Limits
 //!

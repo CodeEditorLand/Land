@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: `Case_Insensitive` (`(?i)`), `Multi_Line` (`(?m)`) and
+//! - `CompileOptionsRow`: `Case_Insensitive` (`(?i)`), `Multi_Line` (`(?m)`) and
 //!   `Dot_Matches_New_Line` (`(?s)`) map to the same three flags JavaScript
 //!   regular expressions expose as `i`, `m` and `s`; `Default` is all off.
 //! - The struct is plain data: callers fill it from their own flag spelling

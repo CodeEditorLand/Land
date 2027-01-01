@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(AST:&mut syn::File, Options:&Contract::Options::Struct) -> bool`:
+//! - `Fn(AST:&mut syn::File, Options:&Contract::Options::ContractOptionsRow) -> bool`:
 //!   remove every eligible binding from the parsed file, inner blocks first,
 //!   and report whether at least one binding was removed.
 //! - `MUST` revisit a block until `Decide::Eligible::Fn::Fn` yields no
@@ -10,7 +10,7 @@
 //! - `MUST` process inner blocks before the block that contains them
 //!   (mechanism: `visit_block_mut` recurses first).
 //! - `MUST` substitute the first read only, and refuse an impure replacement in
-//!   a borrowing position (mechanism: `Substitutor::Struct`).
+//!   a borrowing position (mechanism: `Substitutor::RewriteSubstitutor`).
 //! - `MUST NOT` splice into a `quote!` or `quote_spanned!` token stream
 //!   (mechanism: `Locate::Find::Is_Quote::Fn`).
 //!

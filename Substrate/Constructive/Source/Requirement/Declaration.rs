@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Spec::Struct` is one declared requirement with its subject, predicate,
+//! - `Spec::DeclarationSpec` is one declared requirement with its subject, predicate,
 //!   expected statement and gate.
 //! - `Table::Spec::Const` is the complete declaration, each entry gated by a
 //!   real test or check.

@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Index` MUST find atoms by name and arity and shapes by name.
-//! - `Folder::Struct::Fold` MUST fold pipes into templates and refuse bad
+//! - `Folder::DeclareFolder::Fold` MUST fold pipes into templates and refuse bad
 //!   starts, unknown steps, wrong arity, cycles and zero-parameter shape steps.
 //! - `Folder::Argument`, `Composition`, `Hole`, `Strip_Paren` and `Substitute`
 //!   MUST implement the documented substitution rules.

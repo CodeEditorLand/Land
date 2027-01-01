@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Profile, &[u8], &str) -> Digest::Type`: computes SHA-256 over the
+//! - `Fn(Profile, &[u8], &str) -> Digest::IdentityDigest`: computes SHA-256 over the
 //!   domain, the profile separator and the canonical bytes.
 //!
 //! ## Limits

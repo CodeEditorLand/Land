@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `DigestOf::Fn(<Text>) -> <Digest::Type>`: SHA-256 of UTF-8 `<Text>`, 64
+//! - `DigestOf::Fn(<Text>) -> <Digest::IdentityDigest>`: SHA-256 of UTF-8 `<Text>`, 64
 //!   lowercase hex chars.
 //! - `Hex::Fn(<Bytes>) -> <Text>`: one byte slice as lowercase hex.
-//! - `DigestParts::Fn(<Parts>) -> <Digest::Type>`:
+//! - `DigestParts::Fn(<Parts>) -> <Digest::IdentityDigest>`:
 //!   `Digest_Of(<Parts>.join("|"))`.
 //! - `Canonical::Fn(<Text>) -> <Text>`: tabs, newlines and carriage returns
 //!   MUST become spaces.

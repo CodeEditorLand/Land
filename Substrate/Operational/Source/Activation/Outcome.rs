@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` MUST be the outcome of one invocation: `Completed`, `Refused`,
+//! - `ActivationOutcomeEnum` MUST be the outcome of one invocation: `Completed`, `Refused`,
 //!   `Failed`.
 //!
 //! ## Limits

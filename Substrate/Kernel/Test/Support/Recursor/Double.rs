@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: a recursor that returns `Fact * 2`.
+//! - `RecursorDouble`: a recursor that returns `Fact * 2`.
 
 pub mod ImplRecursor;
 

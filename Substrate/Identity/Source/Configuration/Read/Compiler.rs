@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Program>) -> Error::Result::Type<String>`: the compiler's release and
+//! - `Fn(<Program>) -> Error::Result::ErrorResultType<String>`: the compiler's release and
 //!   commit, as `rustc -vV` reports them.
 //! - Refuses a spawn failure or a missing release line.
 //!

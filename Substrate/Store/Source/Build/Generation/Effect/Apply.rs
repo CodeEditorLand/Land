@@ -9,8 +9,8 @@
 //!   -> Result<bool, String>` removes one path and answers whether it existed.
 //! - `Outcome`: one applied effect: its canonical name, touched path, changed
 //!   answer, receipt identity and producer.
-//! - `Fn(<Effect>, <DryRun>, <Store>, <Stage>) -> Result<Outcome::Struct,
-//!   String>`: validates through `Effect::Enum::Validate`, then maps each
+//! - `Fn(<Effect>, <DryRun>, <Store>, <Stage>) -> Result<Outcome::ApplyOutcomeRow,
+//!   String>`: validates through `Effect::GenerationEffect::Validate`, then maps each
 //!   effect:
 //!   - `Write`: a dry run calls `Stage::Changed`; a real run calls
 //!     `Stage::Write`; the stage stamps provenance, never this module.

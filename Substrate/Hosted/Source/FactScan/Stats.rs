@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: the scan's typed statistics: candidate files, outcome coverage
+//! - `FactScanStatsRow`: the scan's typed statistics: candidate files, outcome coverage
 //!   (`Scanned`, `Skipped`), cache hits and misses (`Cached`, `Parsed`),
 //!   optional pre-pass hits and parses (`Symbols_Cached`, `Symbols_Parsed`),
 //!   bytes read and bytes served from the cache, cache writes/errors/pruned

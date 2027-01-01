@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Store>, <Kind>) -> Result<Vec<Row::Type>, String>` MUST open the
+//! - `Fn(<Store>, <Kind>) -> Result<Vec<Row::DerivedRowType>, String>` MUST open the
 //!   store read-only, verify `Metadata/derived/<Kind>` schema, decode every row
 //!   with `Codec::Decode`, verify the stored key equals `Row.Key`, verify the
 //!   stored row count and digest when the metadata carries them, and return
@@ -18,7 +18,7 @@
 //!   step, MUST be refused. A metadata row without `Digest` or
 //!   `DigestAlgorithm` is legacy and stays readable; an unknown
 //!   `DigestAlgorithm` or a digest/row-count mismatch MUST be refused.
-//! - `All::Fn(<Store>) -> Result<Vec<Row::Type>, String>` MUST load every kind
+//! - `All::Fn(<Store>) -> Result<Vec<Row::DerivedRowType>, String>` MUST load every kind
 //!   in one read-only open.
 //!
 //! ## Limits

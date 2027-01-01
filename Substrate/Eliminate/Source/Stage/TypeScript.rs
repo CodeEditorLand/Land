@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn::Fn(Source:&str, FilePath:&str, Options:&Options::Struct) ->
-//!   Result::Type<(Option<String>, usize)>` and `Checked::Fn(...,
-//!   Validator::Type)`: parse one script file with OXC, resolve every symbol
+//! - `Fn::Fn(Source:&str, FilePath:&str, Options:&Options::ContractOptionsRow) ->
+//!   Result::ContractResultType<(Option<String>, usize)>` and `Checked::Fn(...,
+//!   Validator::TypeScriptValidator)`: parse one script file with OXC, resolve every symbol
 //!   through the semantic model, and inline the first eligible `const`/`let`
 //!   declaration per pass until none is left; return the new text and how many
 //!   bindings moved, or `(None, 0)`. `Checked::Fn` runs the supplied error-code
@@ -32,7 +32,7 @@
 //!   `Binding::Escapes::Fn`).
 //! - `MUST` refuse a binding whose initialiser's free names are rebound or
 //!   shadowed between the declaration and the read (mechanism:
-//!   `Analysis::Hazards::Struct`, `Analysis::CollectHazards::Fn`).
+//!   `Analysis::Hazards::AnalysisHazards`, `Analysis::CollectHazards::Fn`).
 //! - `MUST` carry a binding's type annotation into the replacement as `(<init>
 //!   satisfies <Type>)` so the assignment check and the type survive the inline
 //!   (mechanism: `Decl.type_annotation`, `Replacement`).
@@ -40,13 +40,13 @@
 //!   immediately after its declaration, only when the read is evaluated before
 //!   any effectful expression of that statement, and only when none of the
 //!   initialiser's free names appears in an expression evaluated before the
-//!   read (mechanism: `Binding::Movable::Fn`, `Analysis::Scan::Struct`,
+//!   read (mechanism: `Binding::Movable::Fn`, `Analysis::Scan::AnalysisScan`,
 //!   `Analysis::Statements::Fn`, `Analysis::EnclosingStatement::Fn`).
 //! - `MUST` accept a candidate only when the type checker, where it runs on
 //!   both texts, reports no error code with a higher count than the original
 //!   had (mechanism: `Validate`, `match`).
 //! - Refuses an unsupported extension and a parse diagnostic as
-//!   `Error::Enum::Script` (mechanism: `Result`).
+//!   `Error::ContractErrorEnum::Script` (mechanism: `Result`).
 //! - `MUST` read the extension-to-`SourceType` mapping and the OXC parse
 //!   boundary from `Syntactic::TypeScript::SourceType::Fn::Fn` and
 //!   `Syntactic::TypeScript::Parse::Fn::Fn`, not a local extension table or a

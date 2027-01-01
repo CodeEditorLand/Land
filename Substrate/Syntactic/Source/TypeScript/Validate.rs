@@ -23,7 +23,7 @@
 //!   delegate to this one function.
 //! - `MUST` collect diagnostics from the compiler's structured
 //!   `diagnostic_sink`, never by parsing printed output (mechanism:
-//!   `Capture::Struct` (`System::diagnostic_sink`)).
+//!   `Capture::ValidateCapture` (`System::diagnostic_sink`)).
 //! - Refuses a directory without `tsconfig.json`: `Support::Arguments::Fn`
 //!   returns `Err` (mechanism: `Result`).
 //! - Refuses a process per run: the compiler runs in-process over `Capture`,
@@ -43,7 +43,7 @@
 //! - `Text` leaks its wrapped filesystem with `Box::leak` for the process
 //!   lifetime.
 //! - Does not print the compiler's output; it returns it in
-//!   `Report::Struct::Output`.
+//!   `Report::ValidateReportRow::Output`.
 //! - `Gate` uses a virtual path when the caller has no target path; a module
 //!   with imports must pass its real target path so resolution reaches the
 //!   sibling files.

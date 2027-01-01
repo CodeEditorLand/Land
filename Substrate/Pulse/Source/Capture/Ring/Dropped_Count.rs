@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&Ring::Struct) -> usize` MUST return the number of entries dropped
+//! - `Fn(&Ring::CaptureRing) -> usize` MUST return the number of entries dropped
 //!   because the ring was full.
 //!
 //! ## Limits

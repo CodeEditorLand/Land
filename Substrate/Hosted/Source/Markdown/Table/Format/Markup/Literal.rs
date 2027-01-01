@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Text>) -> Node::Struct`: one text node.
+//! - `Fn(<Text>) -> Node::MarkupNode`: one text node.
 //!
 //! ## Limits
 //!

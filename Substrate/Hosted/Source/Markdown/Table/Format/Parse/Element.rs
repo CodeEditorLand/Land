@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Body>) -> Markup::Node::Struct`: the element one start tag opens.
+//! - `Fn(<Body>) -> Markup::Node::MarkupNode`: the element one start tag opens.
 //!
 //! ## Limits
 //!

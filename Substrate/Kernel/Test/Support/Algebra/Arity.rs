@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: an unfold that maps each count to its shape.
+//! - `AlgebraArity`: an unfold that maps each count to its shape.
 
 pub mod ImplCoalgebra;
 

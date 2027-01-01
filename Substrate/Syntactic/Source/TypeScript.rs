@@ -11,7 +11,7 @@
 //!   boundary and `Parse::Diagnostics::Fn` the one diagnostic-to-string
 //!   projection.
 //! - Declares the TypeScript children `Model` (the typed value/source inventory
-//!   and the whole-module `Module::Struct`/`Section::Enum`/`Patch::Struct`
+//!   and the whole-module `Module::ModelModule`/`Section::ModuleSection`/`Patch::DeclarePatch`
 //!   shape) and `Machine` (the Read -> Compose -> Validate -> Render -> Diff ->
 //!   Commit state machine over OXC plus the
 //!   `Entry::Module::Fn`/`Entry::Declare::Fn` renderers and the render-only

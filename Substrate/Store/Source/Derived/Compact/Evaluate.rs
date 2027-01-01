@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Store>, <Policy>) -> Result<Decision::Struct, String>`: an absent
+//! - `Fn(<Store>, <Policy>) -> Result<Decision::CompactDecisionRow, String>`: an absent
 //!   store is `Ok(Reason::Absent)` and creates nothing; an existing store is
 //!   measured through `Measure::Fn` (one empty aborted write transaction for
 //!   redb's `DatabaseStats`, never a commit) and decided with

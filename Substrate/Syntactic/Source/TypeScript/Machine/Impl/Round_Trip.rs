@@ -1,7 +1,7 @@
 //! # Syntactic::TypeScript::Machine::Impl::Round_Trip: Round_Trip
 
 impl super::super::super::TypeScriptMachine {
-	/// Round-trip every rendered patch back to its `Model::Value::Enum`.
+	/// Round-trip every rendered patch back to its `Model::Value::ModelValueEnum`.
 	///
 	/// # Errors
 	///

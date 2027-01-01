@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `impl Deserialize for Digest::Type`: refuses a non-digest with
+//! - `impl Deserialize for Digest::IdentityDigest`: refuses a non-digest with
 //!   `serde::de::Error::custom`.
 //!
 //! ## Limits

@@ -6,9 +6,9 @@
 //!   blocks, refuse unlexable or grammar-broken source and name a missing
 //!   block.
 //! - `Table::From_Block::Fn` MUST build atom/shape rows, refuse duplicates and
-//!   panic tokens, and `Table::Struct::Reference`/`Neutral`/`Merge` MUST
+//!   panic tokens, and `Table::PipelineTable::Reference`/`Neutral`/`Merge` MUST
 //!   preserve rows.
-//! - `Table::Struct::Expand` MUST expand calls and pipes and refuse unknown
+//! - `Table::PipelineTable::Expand` MUST expand calls and pipes and refuse unknown
 //!   steps, wrong arity, zero-parameter pipe shapes and trailing tokens.
 //!
 //! ## Limits

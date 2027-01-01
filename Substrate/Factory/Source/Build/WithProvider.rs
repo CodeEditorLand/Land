@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Fn(<Authored_Dir>, <Out_Directory>, <Roots>, <Provider>) ->
-//!   Result<Tree::Summary::Struct, String>`: expands one crate's authored
+//!   Result<Tree::Summary::TreeSummaryRow, String>`: expands one crate's authored
 //!   source directory with a build-time provider, reports watch paths to Cargo,
 //!   and returns a summary of changes.
 //! - A missing authored directory MUST yield an empty summary, not an error.

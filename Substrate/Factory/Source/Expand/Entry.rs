@@ -7,7 +7,7 @@
 //!
 //! ## Limits
 //!
-//! - Delegates to `WithProvider::Fn` with `Provider::Empty::Struct`.
+//! - Delegates to `WithProvider::Fn` with `Provider::Empty::ProviderEmpty`.
 
 /// Expand one authored source string into ordinary Rust source.
 pub fn Fn(Source:&str, Local:&[Table], Path:&str) -> Result<String, String> {

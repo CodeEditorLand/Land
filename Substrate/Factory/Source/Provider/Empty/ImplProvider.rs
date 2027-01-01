@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `impl Provider::Trait for Empty::Struct`: default `Resolve` (unknown) and
+//! - `impl Provider::ProviderProvider for Empty::ProviderEmpty`: default `Resolve` (unknown) and
 //!   `Watch` (none).
 //!
 //! ## Limits

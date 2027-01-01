@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` records what one line did, as read from the OXC parse: `Paren`
+//! - `TypeScriptInfo` records what one line did, as read from the OXC parse: `Paren`
 //!   and `Brace` deltas, the last code character, comment/string/import flags.
 //!
 //! ## Limits

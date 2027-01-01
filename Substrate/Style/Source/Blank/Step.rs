@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(State:&mut State::Struct, Scan:&Scan::Struct)` MUST apply one line's
+//! - `Fn(State:&mut State::BlankStateRow, Scan:&Scan::BlankScan)` MUST apply one line's
 //!   deltas to the depth state, recording the brace depth at each open
 //!   parenthesis before the line's own brace delta.
 //!

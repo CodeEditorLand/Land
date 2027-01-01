@@ -13,8 +13,8 @@
 //!
 //! ## Limits
 //!
-//! - Generic over `Row::Path_Row::Trait`/`Row::Link_Row::Trait`/
-//!   `Row::Keyed_Row::Trait`; concrete S2 row families live in `Store`.
+//! - Generic over `Row::Path_Row::RowPath_Row`/`Row::Link_Row::RowLink_Row`/
+//!   `Row::Keyed_Row::RowKeyed_Row`; concrete S2 row families live in `Store`.
 //! - Store reads (`Cells_In` closure) stay with the caller; linked queries use
 //!   the provided target slice.
 

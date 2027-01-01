@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `impl Display for Digest::Type`: writes the 64 characters.
+//! - `impl Display for Digest::IdentityDigest`: writes the 64 characters.
 //!
 //! ## Limits
 //!

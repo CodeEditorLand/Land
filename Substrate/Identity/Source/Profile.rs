@@ -2,21 +2,21 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` names the two published profiles: `Declared` (declaration order,
+//! - `IdentityProfile` names the two published profiles: `Declared` (declaration order,
 //!   `0x0A` separator) and `Sorted` (sorted keys, `0x00` separator).
 //! - `Name(&self) -> &'static str`: returns the profile name used in a schema-2
 //!   domain namespace.
 //! - `Separator(&self) -> u8`: returns the one byte between the domain and the
 //!   canonical value.
-//! - `Canonical(&self, <Value>) -> Error::Result::Type<String>`: encodes a JSON
+//! - `Canonical(&self, <Value>) -> Error::Result::ErrorResultType<String>`: encodes a JSON
 //!   tree under the profile; `Declared` serialises it as it stands and `Sorted`
 //!   uses `Encoding::Fn`.
-//! - `Contract(&self, <Domain>, <Value>) -> Error::Result::Type<Digest::Type>`:
+//! - `Contract(&self, <Domain>, <Value>) -> Error::Result::ErrorResultType<Digest::IdentityDigest>`:
 //!   seals a recorded foreign domain and a JSON tree.
 //! - `MUST` keep each profile's separator part of its contract rather than a
 //!   formatting choice.
 //! - `MUST` support only `Declared` and `Sorted`; a third profile would need
-//!   its own vectors before it could be named (mechanism: closed `Enum`).
+//!   its own vectors before it could be named (mechanism: closed `IdentityProfile`).
 //!
 //! ## Limits
 //!
@@ -27,10 +27,10 @@
 //! Implementation detail: `Name` and `Separator` are read by `Domain::Name`
 //! and `Seal` alone.
 //!
-//! Cohesive mechanism: `Enum` and `Encoding::Fn` publish one profile contract
+//! Cohesive mechanism: `IdentityProfile` and `Encoding::Fn` publish one profile contract
 //! and cannot diverge.
 //!
-//! Schema index: this file holds `Profile::Enum` and declares its children.
+//! Schema index: this file holds `Profile::IdentityProfile` and declares its children.
 
 pub mod Canonical;
 

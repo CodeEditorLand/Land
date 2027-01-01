@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `impl Canonical::sealed::Sealed for Snapshot::Struct`.
+//! - `impl Canonical::sealed::Sealed for Snapshot::IdentitySnapshotRow`.
 //!
 //! ## Limits
 //!

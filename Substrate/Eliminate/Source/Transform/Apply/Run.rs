@@ -2,13 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Source:&str, Options:&Options::Struct) ->
-//!   Result::Type<Option<String>>`: parse the source, run `Rewrite::Fn` to a
+//! - `Fn(Source:&str, Options:&Options::ContractOptionsRow) ->
+//!   Result::ContractResultType<Option<String>>`: parse the source, run `Rewrite::Fn` to a
 //!   fixed point, and render the whole file with `prettyplease` when anything
 //!   moved; `Ok(None)` when nothing moved.
 //! - `MUST` return `Ok(None)` for a clean file so it is never rewritten
 //!   (mechanism: `AnyChanged`).
-//! - Refuses a parse failure as `Error::Enum::Parse` with an empty `Path`
+//! - Refuses a parse failure as `Error::ContractErrorEnum::Parse` with an empty `Path`
 //!   (mechanism: `Result`).
 //!
 //! ## Limits
@@ -21,7 +21,7 @@
 ///
 /// # Errors
 ///
-/// Returns `Error::Enum::Parse` with an empty `Path` when the source does not
+/// Returns `Error::ContractErrorEnum::Parse` with an empty `Path` when the source does not
 /// parse.
 pub fn Fn(
 	Source:&str,

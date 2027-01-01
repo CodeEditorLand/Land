@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `impl Capture::Trait for Null::Struct` MUST accept and drop every record.
+//! - `impl Capture::Trait for Null::CaptureNull` MUST accept and drop every record.
 //!
 //! ## Limits
 //!

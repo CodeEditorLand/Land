@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `impl Canonical::sealed::Sealed for Configuration::Struct`.
+//! - `impl Canonical::sealed::Sealed for Configuration::IdentityConfigurationRow`.
 //!
 //! ## Limits
 //!

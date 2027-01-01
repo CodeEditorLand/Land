@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: the published v1 domain object, read back, with `Digest` and
+//! - `CoverageWire`: the published v1 domain object, read back, with `Digest` and
 //!   `Coverage` keys.
 //!
 //! ## Limits

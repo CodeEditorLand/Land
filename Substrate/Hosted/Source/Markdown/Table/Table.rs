@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: a compact pipe table being assembled header, separator and rows.
+//! - `TableTableRow`: a compact pipe table being assembled header, separator and rows.
 //! - `New::Fn`, `Align::Fn`, `Row::Fn`, `Text::Fn`: the builder methods.
 //!
 //! ## Limits

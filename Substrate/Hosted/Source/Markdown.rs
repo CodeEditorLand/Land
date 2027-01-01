@@ -6,8 +6,8 @@
 //!   `CodeBlock`, `FenceBody`, `Document`, `Comment`), `Inline` (leaves
 //!   `Attributes`, `Tag`, `Escape`, `EscapePipe`, `InlineCode`, `Indent`) and
 //!   `Table` (leaves `Align`, `Row`, `Rule`, `Format` and the `Table` builder).
-//! - Owns `Align` (`Markdown::Table::Align::Enum`, table column alignment) and
-//!   `Table` (`Markdown::Table::Table::Struct`, the builder with `New`,
+//! - Owns `Align` (`Markdown::Table::Align::TableAlign`, table column alignment) and
+//!   `Table` (`Markdown::Table::Table::TableTableRow`, the builder with `New`,
 //!   `Align`, `Row`, `Text`).
 //! - `MUST` clamp heading levels to `1..=6` and trim text (mechanism:
 //!   `Block::Heading::Fn`).

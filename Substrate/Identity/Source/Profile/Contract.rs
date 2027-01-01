@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Enum::Contract(&self, <Domain>, <Value>) ->
-//!   Error::Result::Type<Digest::Type>`: seals a recorded foreign domain and a
+//!   Error::Result::ErrorResultType<Digest::IdentityDigest>`: seals a recorded foreign domain and a
 //!   JSON tree.
 //!
 //! ## Limits

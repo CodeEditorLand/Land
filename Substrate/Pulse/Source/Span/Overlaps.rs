@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&Span::Struct, &Span::Struct) -> bool` MUST report intersecting spans.
+//! - `Fn(&Span::PulseSpan, &Span::PulseSpan) -> bool` MUST report intersecting spans.
 //!
 //! ## Limits
 //!

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: the closed set of store verbs, one variant per command spelling
+//! - `CLIVerbEnum`: the closed set of store verbs, one variant per command spelling
 //!   (`Publish`, `Ask`, `Poll`, `Services`, `Channels`, `Changes`, `Machines`,
 //!   `Plans`, `PlanShow`, `Hosts`, `Consumers`, `Consumer`, `Surface`, `Reach`,
 //!   `Steps`, `Schema`, `Boundary`, `Host`, `Routes`, `Rails`, `Project`,

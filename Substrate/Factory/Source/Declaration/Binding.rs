@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one field of a declaration, a name and its literal/token text.
+//! - `DeclarationBinding`: one field of a declaration, a name and its literal/token text.
 //!
 //! ## Limits
 //!

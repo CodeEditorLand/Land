@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one ordered element attribute with a name and an escaped or
+//! - `HTMLAttribute`: one ordered element attribute with a name and an escaped or
 //!   trusted raw value.
 //!
 //! ## Limits

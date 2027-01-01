@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Schema index:` declares the identity child modules and owns `Struct`.
+//! - `Schema index:` declares the identity child modules and owns `IdentityIdentity`.
 //! - `Template` declares the local `M!` lexeme (shared Factory shapes only).
 //! - `Manifest::Fn(Package)`: reads `[package].name` and `[package].version`
 //!   from `<Package>/Cargo.toml`.
-//! - `Struct`: the record a build states about itself, with schema, product,
+//! - `IdentityIdentity`: the record a build states about itself, with schema, product,
 //!   version and the four domain coverages.
 //! - `IdentityKind`/`IdentityContainer`: the build identity record is the Body
 //!   of one canonical `Carrier::Container<IdentityKind>` row;
@@ -39,7 +39,7 @@
 //!   sets the `LAND_BUILD_IDENTITY`/`_JSON` directives.
 //! - `MUST` keep the field declaration order canonical: `Canonical` serialises
 //!   exactly this sequence under `Declared` (mechanism: `Canonical::Value` impl
-//!   on `Struct`).
+//!   on `IdentityIdentity`).
 //! - `MUST` state each domain as `Coverage::Enum`, so an absent domain is
 //!   `Unresolved` or `NotApplicable` rather than a missing field (mechanism:
 //!   non-optional `Coverage::Enum` fields).

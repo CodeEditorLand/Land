@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` implements `Provider::Trait` over an in-memory tree of files and
+//! - `PortVirtual` implements `Provider::PortProvider` over an in-memory tree of files and
 //!   directories protected by a `RwLock`.
 //! - Paths are normalized lexically to `/`-separated rootless keys; `..`
 //!   segments are refused with `Invalid_Path`, `.` and empty segments are
@@ -19,7 +19,7 @@
 //!
 //! - No timestamps, permissions or symlinks; `Stat` reports `None` times and
 //!   `Symlink: false`.
-//! - Not persistent; a new `Struct` starts empty.
+//! - Not persistent; a new `PortVirtual` starts empty.
 
 #[derive(Default)]
 struct State {

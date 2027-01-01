@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Specs:&[Spec::Struct]) -> Result<(), String>`: refuse an entry whose
+//! - `Fn(Specs:&[Spec::DeclarationSpec]) -> Result<(), String>`: refuse an entry whose
 //!   `ID`, `Subject`, `Predicate`, `Expected` or `Gate` is empty or
 //!   whitespace-only, and refuse a duplicate `ID`; the refusal names the
 //!   offending requirement and field.
@@ -137,4 +137,3 @@ mod Tests {
 		}
 	}
 }
-

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Trait` MUST supply id, path, region, region setter and reseal.
+//! - `ReflowRowTrait` MUST supply id, path, region, region setter and reseal.
 //!
 //! ## Limits
 //!

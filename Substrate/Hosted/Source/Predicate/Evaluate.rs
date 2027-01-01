@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(&Predicate::Enum, &str) -> Evaluation::Enum`: evaluates `Exact`,
+//! - `Fn(&Predicate::HostedPredicateEnum, &str) -> Evaluation::PredicateEvaluationEnum`: evaluates `Exact`,
 //!   `Prefix` and `Suffix` directly; `All` is `False` on the first `False` and
 //!   `Unknown` if any part is `Unknown`; `Any` is `True` on the first `True`
 //!   and `Unknown` if any part is `Unknown`; `Not` flips `True`/`False` and

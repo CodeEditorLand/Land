@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Path>) -> Result<BBTreeSet<String>, Error::Enum>`: reads and parses
+//! - `Fn(<Path>) -> Result<BBTreeSet<String>, Error::DictionaryErrorEnum>`: reads and parses
 //!   `Dictionary.json`, then validates its `surfaces` array through
 //!   `Checked::Fn`.
 //! - Refuses an unreadable, malformed or malformed-shape dictionary with the
-//!   matching `Error::Enum` variant (mechanism: `Result`).
+//!   matching `Error::DictionaryErrorEnum` variant (mechanism: `Result`).
 //!
 //! ## Limits
 //!

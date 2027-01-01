@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Source>) -> Option<Markup::Node::Struct>`: the tree one `<table>`
+//! - `Fn(<Source>) -> Option<Markup::Node::MarkupNode>`: the tree one `<table>`
 //!   block parses into, or none when it has no root.
 //!
 //! ## Limits

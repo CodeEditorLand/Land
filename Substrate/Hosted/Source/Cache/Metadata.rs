@@ -5,9 +5,9 @@
 //! - `Schema` (`land.cache-metadata/1`) and `File` (`metadata`) name the one
 //!   summary record written directly below a cache root; every shared cache
 //!   family records the same fields through this owner.
-//! - `Struct` carries the label (`Label`, the family directory name), the last
+//! - `CacheMetadata` carries the label (`Label`, the family directory name), the last
 //!   collection time (`Updated`, Unix milliseconds), the number of collections
-//!   (`Collects`), the measured `Usage::Struct` sizes (`Entries`,
+//!   (`Collects`), the measured `Usage::CacheUsageRow` sizes (`Entries`,
 //!   `Entry_Bytes`, `Objects`, `Object_Bytes`, `Trees`, `Tree_Bytes`, `Leases`,
 //!   `Lease_Bytes`, `Other`, `Other_Bytes`, `Total_Files`, `Total_Bytes`) and
 //!   the last collection's removal counts (`Last_Evicted`, `Last_Expired`,
@@ -352,4 +352,3 @@ mod Tests {
 		let _ = std::fs::remove_dir_all(&Root);
 	}
 }
-

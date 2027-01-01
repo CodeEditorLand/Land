@@ -19,7 +19,7 @@
 //!   `Option<Value>`); it is not the universal `Carrier::Container<Subject:
 //!   Kind>` row.
 //!
-//! Schema index: this file holds `Optional::Enum` and declares its children.
+//! Schema index: this file holds `Optional::KernelOptional` and declares its children.
 
 pub mod Get;
 

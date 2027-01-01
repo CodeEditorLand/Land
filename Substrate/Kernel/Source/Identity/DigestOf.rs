@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Text>) -> Digest::Type`: SHA-256 of UTF-8 text as lowercase hex, 64
+//! - `Fn(<Text>) -> Digest::IdentityDigest`: SHA-256 of UTF-8 text as lowercase hex, 64
 //!   chars.
 //!
 //! ## Limits

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` MUST stay the closed set of column value shapes: `Text`, `Flag`,
+//! - `DerivedValueEnum` MUST stay the closed set of column value shapes: `Text`, `Flag`,
 //!   `Unsigned` and `TextList`.
 //! - `Index_Keys` MUST return the sorted index keys a value contributes to: one
 //!   key for a scalar and one key per list item for a text list.

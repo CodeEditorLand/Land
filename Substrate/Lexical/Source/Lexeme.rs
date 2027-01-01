@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Piece::Enum` MUST mirror `proc_macro2::TokenTree`;
+//! - `Piece::LexemePiece` MUST mirror `proc_macro2::TokenTree`;
 //!   `Piece::Convert::*::Fn` MUST round-trip a token stream and keep all three
 //!   group delimiters.
 //! - `Piece::Text::*::Fn` MUST trim/normalise trivia and neutralise spans.

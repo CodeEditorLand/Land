@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` records the depth one line leaves behind: `Block`, `Paren`,
+//! - `BlankStateRow` records the depth one line leaves behind: `Block`, `Paren`,
 //!   `Brace`, `Import`, `InImport` and the `Stack` of brace depths at each open
 //!   parenthesis.
 //!

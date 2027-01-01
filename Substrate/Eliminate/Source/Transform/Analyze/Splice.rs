@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Initializer:&Expr, Use:&Stmt, Found:&Find::Struct, Typed:bool) ->
+//! - `Fn(Initializer:&Expr, Use:&Stmt, Found:&Find::LocateFind, Typed:bool) ->
 //!   bool`: whether the initialiser may be spliced at the read `Found` located
 //!   in `Use`; `Typed` is true when the binding carried a type annotation.
 //! - `MUST` allow only a literal or a bare path inside a macro token stream

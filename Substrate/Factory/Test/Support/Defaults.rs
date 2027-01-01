@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: a provider that uses the trait defaults for `Resolve` and
+//! - `SupportDefaults`: a provider that uses the trait defaults for `Resolve` and
 //!   `Watch`.
 
 pub mod ImplProvider;

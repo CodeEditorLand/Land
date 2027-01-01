@@ -5,8 +5,8 @@
 ///
 /// # Errors
 ///
-/// Returns `Error::Enum::Parse`/`Script` for unparseable source and
-/// `Error::Enum::Write` when the write fails.
+/// Returns `Error::ContractErrorEnum::Parse`/`Script` for unparseable source and
+/// `Error::ContractErrorEnum::Write` when the write fails.
 pub fn Fn(
 	At:&Path,
 

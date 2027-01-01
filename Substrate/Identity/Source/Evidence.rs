@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: the readable values a capture read: `Snapshot`, `Configuration`
+//! - `IdentityEvidence`: the readable values a capture read: `Snapshot`, `Configuration`
 //!   and `Lock`, each optional.
 //! - `MUST` keep an absent domain as `None` rather than an empty value
 //!   (mechanism: `Option` fields).

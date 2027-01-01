@@ -6,7 +6,7 @@
 //!
 //! ## Limits
 //!
-//! - The trait owns no storage; `Store::Struct` provides it.
+//! - The trait owns no storage; `Store::DatabaseStoreRow` provides it.
 
 /// The database every tracked query runs against.
 #[salsa::db]

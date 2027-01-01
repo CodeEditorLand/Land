@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn() -> Type::Struct` MUST return the current invocation context, or
+//! - `Fn() -> Type::OperationalContextRow` MUST return the current invocation context, or
 //!   `Anonymous` outside any `With`.
 //!
 //! ## Limits

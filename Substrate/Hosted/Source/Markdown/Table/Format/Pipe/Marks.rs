@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Line>) -> Option<Vec<Markdown::Table::Align::Enum>>`: the alignment
+//! - `Fn(<Line>) -> Option<Vec<Markdown::Table::Align::TableAlign>>`: the alignment
 //!   each cell of a delimiter row states, or none when the line is not a
 //!   delimiter row.
 //!

@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Path>) -> Result<BBTreeSet<String>, Error::Enum>`: reads and parses
+//! - `Fn(<Path>) -> Result<BBTreeSet<String>, Error::CoverageErrorEnum>`: reads and parses
 //!   `Coverage.json`, then extracts its top-level `observed` array through
 //!   `Observed::Fn`.
-//! - Refuses an unreadable or malformed file as `Error::Enum::Read` /
-//!   `Error::Enum::Parse` (mechanism: `Result`/`map_err`).
+//! - Refuses an unreadable or malformed file as `Error::CoverageErrorEnum::Read` /
+//!   `Error::CoverageErrorEnum::Parse` (mechanism: `Result`/`map_err`).
 //!
 //! ## Limits
 //!

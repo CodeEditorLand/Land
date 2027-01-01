@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Bytes>) -> Digest::Type`: SHA-256 of raw bytes as lowercase hex.
+//! - `Fn(<Bytes>) -> Digest::IdentityDigest`: SHA-256 of raw bytes as lowercase hex.
 //!
 //! ## Limits
 //!

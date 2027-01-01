@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` MUST be why an activation happened (or did not): `Requested`,
+//! - `ActivationReason` MUST be why an activation happened (or did not): `Requested`,
 //!   `Cued`, `Allowed`, `Blocked`, `Excluded`, `Reused`.
 //!
 //! ## Limits

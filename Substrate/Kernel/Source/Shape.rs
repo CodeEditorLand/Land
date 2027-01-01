@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum` is `Empty`, `One` or `Many(Count)`.
+//! - `KernelShapeEnum` is `Empty`, `One` or `Many(Count)`.
 //! - `New::Fn(<Count>)` MUST map 0 to `Empty`, 1 to `One`, and every larger
 //!   count to `Many(<Count>)`.
 //! - `Count::Fn()` MUST return 0, 1 or the stored count.
@@ -17,7 +17,7 @@
 //! - `Many(0)` and `Many(1)` are representable but `New` never produces them;
 //!   callers compare through `Count`/`Is_Empty`/`Is_Single` instead.
 //!
-//! Schema index: this file holds `Shape::Enum` and declares its children.
+//! Schema index: this file holds `Shape::KernelShapeEnum` and declares its children.
 
 pub mod Add;
 

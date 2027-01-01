@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Kind>) -> &'static Declaration::Type` MUST return the registry
+//! - `Fn(<Kind>) -> &'static Declaration::SchemaDeclaration` MUST return the registry
 //!   declaration for the kind in constant time through the kind's enum index,
 //!   falling back to the declaration scan when an order ever disagrees; the
-//!   registry is closed and covers every `Kind::Enum`, guarded by
+//!   registry is closed and covers every `Kind::DerivedKindEnum`, guarded by
 //!   `Derived::Test::schema_registry_covers_every_kind`.
 //!
 //! ## Limits

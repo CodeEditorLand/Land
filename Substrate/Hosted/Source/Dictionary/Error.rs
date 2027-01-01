@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: `Read(<Message>)`, `Parse(<Message>)` or `Shape(<Message>)` - the
+//! - `DictionaryErrorEnum`: `Read(<Message>)`, `Parse(<Message>)` or `Shape(<Message>)` - the
 //!   underlying failure message without a path prefix.
 //! - `Message(&self) -> &str`: the underlying message of any variant.
 //! - `MUST` keep the exact underlying message in every variant (mechanism:

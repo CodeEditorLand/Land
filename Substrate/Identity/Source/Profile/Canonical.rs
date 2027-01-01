@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Enum::Canonical(&self, <Value>) -> Error::Result::Type<String>`: encodes
+//! - `Enum::Canonical(&self, <Value>) -> Error::Result::ErrorResultType<String>`: encodes
 //!   a JSON tree under the profile; `Declared` serialises it as it stands and
 //!   `Sorted` uses `Encoding::Fn`.
 //!
@@ -19,7 +19,7 @@ impl IdentityProfile {
 	///
 	/// # Errors
 	///
-	/// Returns `Error::Enum::Refused` when the `Sorted` encoding refuses the
+	/// Returns `Error::IdentityErrorEnum::Refused` when the `Sorted` encoding refuses the
 	/// tree or when `serde_json` cannot serialise the `Declared` form.
 	pub fn Canonical(
 		&self,
