@@ -8,8 +8,10 @@
 //!   `KnowledgeDCEState`, `ContributionGraphReport`, `ProvenanceLedger`,
 //!   `IdentifierVocabulary`, `ContributionRegistry`, `ImplementationState`,
 //!   `ReactorConformanceCertificate`, `GenerationRegistry`, `Protocol`,
-//!   `Surface`, `Container` and `Process`. Each variant is the `Carrier::Kind`
-//!   subject of one derived Container table.
+//!   `Surface`, `Container`, `Process`, `SelfSolutionCertificate`,
+//!   `AlembicFlow`, `AlembicBenchmarkReport`, `FunctionalityRegistry` and
+//!   `TypeDescriptor`. Each variant is the `Carrier::Kind` subject of one
+//!   derived Container table.
 //! - `Name`, `Schema` and `Table` MUST map each variant to its stable label,
 //!   schema tag and redb table definition; `Schema` MUST render the tag from
 //!   the `Derived::Schema` registry, so the declared version and the metadata
@@ -128,6 +130,13 @@ pub enum DerivedKindEnum {
 	/// one row per registered functionality descriptor keyed by its ID and
 	/// projected by `Maintain.Functionality` from `Carrier::FunctionalityModel`.
 	FunctionalityRegistry,
+
+	/// Canonical Ontology TypeDescriptor rows (`TypeDescriptor = Container<TypeDescriptorKind>`):
+	/// one row per canonical type descriptor keyed by its `TypeID` (`NoticeID`),
+	/// projected by `Store::Derived::Ontology` and emitted by
+	/// `Maintain.Codegen.Transport`; `TypeRegistry` and `TypeGraph` are typed read
+	/// models derived from these rows, never parallel tables.
+	TypeDescriptor,
 }
 
 /// Canonical Container subject alias: every variant is one derived Container Kind.
@@ -184,6 +193,8 @@ impl DerivedKindEnum {
 			DerivedKindEnum::AlembicBenchmarkReport => "AlembicBenchmarkReport",
 
 			DerivedKindEnum::FunctionalityRegistry => "FunctionalityRegistry",
+
+			DerivedKindEnum::TypeDescriptor => "TypeDescriptor",
 		}
 	}
 
@@ -289,12 +300,16 @@ impl DerivedKindEnum {
 			DerivedKindEnum::FunctionalityRegistry => {
 				Tabular::Storage::Table::Derived::FunctionalityRegistry::Const
 			},
+
+			DerivedKindEnum::TypeDescriptor => {
+				Tabular::Storage::Table::Derived::TypeDescriptor::Const
+			},
 		}
 	}
 }
 
 /// Every derived kind, in stable table order.
-pub fn All() -> [DerivedKindEnum; 23] {
+pub fn All() -> [DerivedKindEnum; 24] {
 	[
 		DerivedKindEnum::DecisionPolicy,
 		DerivedKindEnum::StateAuthority,
@@ -319,6 +334,7 @@ pub fn All() -> [DerivedKindEnum; 23] {
 		DerivedKindEnum::AlembicFlow,
 		DerivedKindEnum::AlembicBenchmarkReport,
 		DerivedKindEnum::FunctionalityRegistry,
+		DerivedKindEnum::TypeDescriptor,
 	]
 }
 

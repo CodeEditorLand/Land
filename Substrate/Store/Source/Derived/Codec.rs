@@ -408,6 +408,8 @@ fn Kind_Tag(Kind:Kind::DerivedKindEnum) -> u8 {
 		Kind::DerivedKindEnum::AlembicBenchmarkReport => 23,
 
 		Kind::DerivedKindEnum::FunctionalityRegistry => 24,
+
+		Kind::DerivedKindEnum::TypeDescriptor => 25,
 	}
 }
 
@@ -458,6 +460,8 @@ fn Kind_From_Tag(Tag:u8) -> Result<Kind::DerivedKindEnum, String> {
 		23 => Ok(Kind::DerivedKindEnum::AlembicBenchmarkReport),
 
 		24 => Ok(Kind::DerivedKindEnum::FunctionalityRegistry),
+
+		25 => Ok(Kind::DerivedKindEnum::TypeDescriptor),
 
 		Other => Err(format!("derived row: unknown kind tag {Other}")),
 	}

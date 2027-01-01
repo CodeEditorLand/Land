@@ -58,3 +58,5 @@ pub mod FunctionalityRegistry;
 pub mod GenerationRegistry;
 
 pub mod StateAuthority;
+
+pub mod TypeDescriptor;

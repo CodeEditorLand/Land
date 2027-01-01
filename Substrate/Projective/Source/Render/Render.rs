@@ -21,17 +21,17 @@ pub fn Fn(
 
 	Rows:&[Vec<String>],
 ) -> String {
-	let Cells:Vec<Vec<super::super::Cells::Cell::Struct>> = Rows
+	let Cells:Vec<Vec<super::Cell::Struct>> = Rows
 		.iter()
 		.map(|Row| {
 			Row.iter()
 				.cloned()
-				.map(super::super::Cells::Cell::Auto)
+				.map(super::Cell::Auto)
 				.collect()
 		})
 		.collect();
 
-	super::super::Cells::Render_Cells::Fn(
+	super::Render_Cells::Fn(
 		Element, Title, Revision, Headers, &Cells,
 	)
 }

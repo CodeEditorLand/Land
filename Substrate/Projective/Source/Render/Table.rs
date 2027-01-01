@@ -11,7 +11,7 @@
 
 /// Render one declared plan's table from its descriptor row.
 pub fn Fn(
-	Plan:&super::super::Tables::Plan::RenderPlanRow,
+	Plan:&super::Plan::RenderPlanRow,
 
 	Revision:&str,
 

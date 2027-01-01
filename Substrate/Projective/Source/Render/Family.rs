@@ -23,17 +23,17 @@ pub fn Fn(
 
 	let Headers:Vec<&str> = Names.iter().map(|Each| Each.as_str()).collect();
 
-	let Table:Vec<Vec<super::super::Cells::Cell::Struct>> = Rows
+	let Table:Vec<Vec<super::Cell::Struct>> = Rows
 		.iter()
 		.map(|Row| {
 			Headers
 				.iter()
-				.map(|Field| super::super::Cells::Cell_Of::Fn(Row, Field))
+				.map(|Field| super::Cell_Of::Fn(Row, Field))
 				.collect()
 		})
 		.collect();
 
-	super::super::Cells::Render_Cells::Fn(
+	super::Render_Cells::Fn(
 		Element,
 		&Family.Title(),
 		Revision,

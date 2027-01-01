@@ -7,7 +7,7 @@
 //! - Deterministic: the same record yields identical text.
 
 /// Render the build info as Markdown documentation.
-pub fn Fn(Info:&BuildInfoModelRow) -> String {
+pub fn Fn(Info:&Struct) -> String {
 	let Features = if Info.Features.is_empty() {
 		String::from("_(none)_")
 	} else {
@@ -39,4 +39,4 @@ pub fn Fn(Info:&BuildInfoModelRow) -> String {
 	Out
 }
 
-use super::super::Model::BuildInfoModelRow;
+use super::super::Model::Struct;

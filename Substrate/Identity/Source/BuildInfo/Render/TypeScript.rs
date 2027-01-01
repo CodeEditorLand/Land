@@ -13,7 +13,7 @@
 //! - Does not write the module; the generator owns the write decision.
 
 /// Render the build info as TypeScript constants.
-pub fn Fn(Info:&BuildInfoModelRow) -> String {
+pub fn Fn(Info:&Struct) -> String {
 	let mut Out = String::from(
 		"// Single source of truth: Element/Sky/Public/product.json and the resolved build environment.\n//\n// Every TypeScript consumer imports this module instead of hardcoding build\n// version metadata.\n\n",
 	);
@@ -91,7 +91,7 @@ fn Quote(Value:&str) -> String {
 	serde_json::to_string(Value).unwrap_or_else(|_| String::from("\"\""))
 }
 
-fn Attributes(Info:&BuildInfoModelRow) -> Vec<(&'static str, String)> {
+fn Attributes(Info:&Struct) -> Vec<(&'static str, String)> {
 	vec![
 		("service.version", Info.Version.clone()),
 		("land.build.channel", Info.Channel.clone()),
@@ -100,4 +100,4 @@ fn Attributes(Info:&BuildInfoModelRow) -> Vec<(&'static str, String)> {
 	]
 }
 
-use super::super::Model::BuildInfoModelRow;
+use super::super::Model::Struct;

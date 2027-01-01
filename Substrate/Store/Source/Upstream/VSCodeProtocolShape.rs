@@ -3,14 +3,16 @@
 //! ## Contract
 //!
 //! - `VSCodeProtocolShape` rows MUST record one parsed `*Shape` interface:
-//!   `Name` and its `Methods` names in source order.
+//!   `Name`, its `Extends` heritage interface names in source order, and its
+//!   `Methods` names in source order.
 //! - The row key MUST be `Name`.
 //! - A row without a name MUST be refused.
 //!
 //! ## Limits
 //!
 //! - Method signatures live in `VSCodeProtocolMethod` rows keyed by
-//!   `OwnerKind@Owner@Method`.
+//!   `OwnerKind@Owner@Method`; heritage names are source-spelled `extends`
+//!   type names, so imported bases without a shape row expand to no methods.
 
 Family! {
 
@@ -29,6 +31,10 @@ Family! {
 	Field {
 		/// Shape interface name (`MainThreadAuthenticationShape`).
 		Name: String,
+
+		/// `extends` heritage interface names of the shape, in source order.
+		#[serde(default)]
+		Extends: Vec<String>,
 
 		/// `$` method names of the shape, in source order.
 		#[serde(default)]

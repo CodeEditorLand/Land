@@ -9,7 +9,7 @@ pub const Schema_ID:&str = "land.build-info/1";
 /// `version`, `channel`, `commit`, `buildDate`, `buildKind`, `platform`,
 /// `features`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct BuildInfoModelRow {
+pub struct Struct {
 	/// The schema this record was written against.
 	#[serde(rename = "schema")]
 	pub Schema:String,

@@ -631,7 +631,23 @@ static FunctionalityRegistry_Columns:&[Column::SchemaColumnType] = &[
 	Column::Text("Evidence"),
 	Column::Text("Surface"),
 ];
-static Declarations:[Declaration::SchemaDeclaration; 23] = [
+static TypeDescriptor_Columns:&[Column::SchemaColumnType] = &[
+	Column::Text("Aliases"),
+	Column::TextList("Capabilities"),
+	Column::Text("Category"),
+	Column::TextList("Fields"),
+	Column::Text("Family"),
+	Column::Text("MetaType"),
+	Column::Text("Module"),
+	Column::Text("Name"),
+	Column::TextList("Parents"),
+	Column::TextList("Relations"),
+	Column::TextList("Roles"),
+	Column::TextList("Slots"),
+	Column::Text("Source"),
+	Column::Text("TypeID"),
+];
+static Declarations:[Declaration::SchemaDeclaration; 24] = [
 	Declaration::SchemaDeclaration {
 		Kind:Kind::DerivedKindEnum::DecisionPolicy,
 
@@ -839,6 +855,15 @@ static Declarations:[Declaration::SchemaDeclaration; 23] = [
 
 		Columns:FunctionalityRegistry_Columns,
 	},
+	Declaration::SchemaDeclaration {
+		Kind:Kind::DerivedKindEnum::TypeDescriptor,
+
+		Producer:"Maintain.Codegen.Transport",
+
+		Version:2,
+
+		Columns:TypeDescriptor_Columns,
+	},
 ];
 
 static Slots_Core:&[Carrier::Slot::Enum] = &[
@@ -976,6 +1001,8 @@ pub fn Slot_Set(Kind:Kind::DerivedKindEnum) -> &'static [Carrier::Slot::Enum] {
 		Kind::DerivedKindEnum::AlembicBenchmarkReport => Slots_Certificate,
 
 		Kind::DerivedKindEnum::FunctionalityRegistry => Slots_Full,
+
+		Kind::DerivedKindEnum::TypeDescriptor => Slots_Full,
 	}
 }
 

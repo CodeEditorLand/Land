@@ -7,7 +7,7 @@
 //! - Deterministic: the same record yields identical text.
 
 /// Render the update feed projection.
-pub fn Fn(Info:&BuildInfoModelRow) -> String {
+pub fn Fn(Info:&Struct) -> String {
 	serde_json::json!({
 		"channel": Info.Channel,
 		"commit": Info.Commit,
@@ -16,4 +16,4 @@ pub fn Fn(Info:&BuildInfoModelRow) -> String {
 	.to_string()
 }
 
-use super::super::Model::BuildInfoModelRow;
+use super::super::Model::Struct;

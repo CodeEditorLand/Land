@@ -87,8 +87,8 @@ fn Escape_Hostile_HTML_Attribute_Values() {
 	assert!(!HTML.contains("a\"b"));
 }
 
-fn Fixture() -> super::Model::BuildInfoModelRow {
-	super::Model::BuildInfoModelRow {
+fn Fixture() -> super::Model::Struct {
+	super::Model::Struct {
 		Schema:String::from("land.build-info/1"),
 		Product:String::from("FIDDEE"),
 		Version:String::from("1.118.0"),
