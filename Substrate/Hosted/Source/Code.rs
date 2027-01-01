@@ -3,11 +3,19 @@
 //! ## Contract
 //!
 //! - Declares the leaves: `Render` (tokens under a header comment), `Pretty`
-//!   (syn + prettyplease formatting), `Ident` (call-site identifier), `EnvKey`
-//!   (namespace match), `EnvKeys` (literal env keys read), `Const` (top-level
-//!   string const) and `Parse` (read and parse one Rust file).
+//!   (tolerant syn + prettyplease formatting), `Try_Pretty` (strict syn::parse2
+//!   + prettyplease, hard error on parse failure), `Literal` (quoted Rust string
+//!   literal via `Hosted::Escape::Rust`), `Pool`/`Table` (quote! `STRINGS` pool,
+//!   packed columns, `const fn Text`/`Build_*` and deterministic row sort),
+//!   `Ident` (call-site identifier), `EnvKey` (namespace match), `EnvKeys`
+//!   (literal env keys read), `Const` (top-level string const) and `Parse`
+//!   (read and parse one Rust file).
 //! - `MUST` emit through this module, never build Rust source with `format!`
-//!   (mechanism: every emitter composes these leaves).
+//!   or `.push_str` (mechanism: every emitter composes these leaves).
+//! - `MUST` use `Try_Pretty` (strict) or `Store::Build::Emit::Render`/
+//!   `Render_Header` for generated executable Rust source; `Pretty` only keeps
+//!   the documented fallback for callers that accept rendered tokens on parse
+//!   failure.
 //! - `MUST` fall back to `Render::Fn` when `Pretty::Fn` cannot parse a complete
 //!   Rust file (mechanism: `match` on the parse).
 //!
@@ -28,8 +36,16 @@ pub mod EnvKeys;
 
 pub mod Ident;
 
+pub mod Literal;
+
 pub mod Parse;
+
+pub mod Pool;
 
 pub mod Pretty;
 
 pub mod Render;
+
+pub mod Table;
+
+pub mod Try_Pretty;
