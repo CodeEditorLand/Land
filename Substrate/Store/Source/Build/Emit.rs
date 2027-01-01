@@ -357,7 +357,7 @@ macro_rules! Registry {
 								})?);
 							}
 
-							Column_Tokens.push(Hosted::Code::Pool::Render_Column_u16(Name, &Indices));
+							Column_Tokens.push(Hosted::Code::Pool::Pool::Render_Column_u16(Name, &Indices));
 
 							Accessors.push(quote! { Text(STRINGS, #Ident, Index) });
 						} else {
@@ -401,7 +401,7 @@ macro_rules! Registry {
 						},
 					};
 
-					let Text_Fn = Hosted::Code::Pool::Render_Text_Fn("Text");
+					let Text_Fn = Hosted::Code::Pool::Pool::Render_Text_Fn("Text");
 
 					quote! {
 						#Pool_Tokens
