@@ -177,7 +177,7 @@ pub struct ExtensionSection {
 /// group ordinal, the extracted entry identifier and the complete declared
 /// value verbatim. `Value` keeps the full upstream entry lossless.
 #[derive(
-	Debug, Clone, Default, PartialEq, serde::Serialize, serde::Deserialize,
+	Debug, Clone, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize,
 )]
 #[serde(default)]
 pub struct ExtensionSectionEntry {
