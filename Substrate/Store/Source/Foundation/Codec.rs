@@ -12,6 +12,7 @@
 
 /// Write one little-endian `u32` length/count prefix.
 pub fn Put_Count(Out:&mut Vec<u8>, Count:usize, Context:&str) -> Result<(), String> {
+
 	let Count = u32::try_from(Count)
 		.map_err(|_| format!("{Context}: count exceeds u32"))?;
 
@@ -22,6 +23,7 @@ pub fn Put_Count(Out:&mut Vec<u8>, Count:usize, Context:&str) -> Result<(), Stri
 
 /// Write one length-prefixed UTF-8 string.
 pub fn Put_Text(Out:&mut Vec<u8>, Text:&str, Context:&str) -> Result<(), String> {
+
 	Put_Count(Out, Text.len(), Context)?;
 
 	Out.extend_from_slice(Text.as_bytes());
@@ -31,6 +33,7 @@ pub fn Put_Text(Out:&mut Vec<u8>, Text:&str, Context:&str) -> Result<(), String>
 
 /// Bounds-checked reader over one encoded byte slice.
 pub struct Cursor<'a> {
+
 	Bytes:&'a [u8],
 
 	Position:usize,
@@ -39,6 +42,7 @@ pub struct Cursor<'a> {
 }
 
 impl<'a> Cursor<'a> {
+
 	/// Open a cursor at the start of `Bytes`, prefixing failures with `Context`.
 	pub fn New(Bytes:&'a [u8], Context:&'static str) -> Self {
 		Cursor { Bytes, Position:0, Context }
@@ -93,6 +97,7 @@ impl<'a> Cursor<'a> {
 		if Count > self.Remaining() {
 			return Err(format!(
 				"{}: count exceeds remaining bytes",
+
 				self.Context
 			));
 		}

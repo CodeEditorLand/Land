@@ -9,6 +9,7 @@
 //! - No state is recorded.
 
 impl super::super::Trait::PulseCapture for super::CaptureNull {
+
 	fn Record(&mut self, _Word:Word, _Fields:&[&str]) {}
 }
 

@@ -11,16 +11,16 @@ date-stamped or version-stamped release channels.
 
 ## Channel identity
 
-| Property | Rule |
-| --- | --- |
-| Catalog | `.config/land/generated/profiles/<profile>.toml`; `Common::Domain::Route::Profiles::Const` holds the 48 base rows, and each row has a `<profile>-reactor` sibling |
-| Count | 96 releases: 48 base profiles plus 48 `-reactor` variations |
-| Tag | The exact generated profile name, for example `debug`, `debug-electron-bundled-reactor`, `bundler-preparation` or `web-browser-reactor` |
-| Title | `Land - <profile>`; for example, the `debug-electron-bundled-reactor` release is titled `Land - debug-electron-bundled-reactor` |
-| Metadata | ASCII-only; U+002D (`-`) is the only dash punctuation |
-| Initial publication | Published with **0 assets** as a durable channel |
-| Later assets | Built binaries and application assets are attached to the same release |
-| Build cadence | A new build adds assets to the existing release for its profile; it does not create a dated or version-based release |
+| Property            | Rule                                                                                                                                                              |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Catalog             | `.config/land/generated/profiles/<profile>.toml`; `Common::Domain::Route::Profiles::Const` holds the 48 base rows, and each row has a `<profile>-reactor` sibling |
+| Count               | 96 releases: 48 base profiles plus 48 `-reactor` variations                                                                                                       |
+| Tag                 | The exact generated profile name, for example `debug`, `debug-electron-bundled-reactor`, `bundler-preparation` or `web-browser-reactor`                           |
+| Title               | `Land - <profile>`; for example, the `debug-electron-bundled-reactor` release is titled `Land - debug-electron-bundled-reactor`                                   |
+| Metadata            | ASCII-only; U+002D (`-`) is the only dash punctuation                                                                                                             |
+| Initial publication | Published with **0 assets** as a durable channel                                                                                                                  |
+| Later assets        | Built binaries and application assets are attached to the same release                                                                                            |
+| Build cadence       | A new build adds assets to the existing release for its profile; it does not create a dated or version-based release                                              |
 
 Release names use the profile only. A `ProductVersion` value, a date, a build
 identifier or a git revision never appears in a release tag or title.
@@ -35,8 +35,8 @@ release tags.
 Only those generated profiles are release channels. Shell variants
 (`--Variant <name>`), flavor overlays (`--Flavor <name>`), route presets and
 generated `cargo land-<profile>` build aliases are selectors for a build, not
-release channels. A command-line composition that is not one of the 96
-generated profiles has no release channel of its own.
+release channels. A command-line composition that is not one of the 96 generated
+profiles has no release channel of its own.
 
 ## Publishing and attaching assets
 
@@ -60,10 +60,58 @@ local directory.
 ## Reference
 
 - [GitHub Releases](https://github.com/CodeEditorLand/Land/releases)
-- [Building](Building.md)
-- [BuildPipeline](BuildPipeline.md)
-- [BuildMatrix](BuildMatrix.md)
-- [ContinuousIntegration](ContinuousIntegration.md)
-- [Generated Build Manual](../Manual/README.md)
+- [Building][BuildingDoc]
+- [BuildPipeline][BuildPipelineDoc]
+- [BuildMatrix][BuildMatrixDoc]
+- [ContinuousIntegration][ContinuousIntegrationDoc]
+- [Generated Build Manual][BuildManualDoc]
 
+---
+
+## Reference Links 🔗
+
+[Air]:
+	https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/README.md
+[Cache]:
+	https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/README.md
+[Cocoon]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/README.md
+[Common]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/README.md
+[Echo]:
+	https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/README.md
+[Editor]: https://github.com/DependencyCodeEditorLand/Editor
+[Exchange]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[Grove]:
+	https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/README.md
 [Land]: https://github.com/CodeEditorLand/Land
+[Maintain]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/README.md
+[Mist]:
+	https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/README.md
+[Mountain]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/README.md
+[Rest]:
+	https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/README.md
+[SideCar]:
+	https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/README.md
+[Sky]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/README.md
+[Vine]:
+	https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/README.md
+[Water]: https://github.com/CodeEditorLand/Water
+[Wind]:
+	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/README.md
+[Worker]:
+	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/README.md
+[BuildManualDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/Manual/README.md
+[BuildMatrixDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/BuildMatrix.md
+[BuildPipelineDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/BuildPipeline.md
+[BuildingDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Building.md
+[ContinuousIntegrationDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/ContinuousIntegration.md

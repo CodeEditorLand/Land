@@ -9,6 +9,7 @@
 //! - Reads the stored number only.
 
 impl IdentitySchema {
+
 	/// The number itself.
 	pub fn Value(&self) -> u32 { self.0 }
 }

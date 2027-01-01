@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let At = Position::New(3);
 
 	assert_eq!(At.Distance(Position::New(8)), Some(5));

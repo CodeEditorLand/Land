@@ -34,32 +34,53 @@
 /// ValidatePath)`.
 #[macro_export]
 macro_rules! Define_Container_Kind {
+
 	($Name:ident, $Label:expr, $Body:ty, Columns = [$($Column:expr),* $(,)?] $(, Validate = $Validate:path)?) => {
 		/// Container kind marker.
 		#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 		pub struct $Name;
+
 		impl $crate::Kind for $Name {
 			type Body = $Body;
+
 			type Status = $crate::NoticeStatus::Enum;
+
 			type Authority = String;
+
 			type Rule = $crate::RuleFields;
+
 			type Origin = $crate::OriginFields;
+
 			type Measure = $crate::ContainerMeasure;
+
 			type Context = $crate::ContextFields;
+
 			type Link = $crate::LinkFields;
+
 			type Ability = $crate::AbilityFields;
+
 			type View = $crate::ViewFields;
+
 			type Store = $crate::StoreFields;
+
 			type Layout = $crate::LayoutFields;
+
 			type Wire = $crate::WireFields;
+
 			type Shape = $crate::ShapeFields;
+
 			type Channel = $crate::Channel;
+
 			type Facets = $crate::NoFacets;
+
 			const Name:&'static str = $Label;
+
 			fn Columns() -> &'static [&'static str] { &[$($Column),*] }
+
 			$(fn Validate(Body:&Self::Body) -> std::result::Result<(), String> { $Validate(Body) })?
 		}
 	};
+
 	($Name:ident, $Label:expr, $Body:ty $(, $Validate:path)?) => {
 		$crate::Define_Container_Kind!($Name, $Label, $Body, Columns = [] $(, Validate = $Validate)?);
 	};
@@ -68,151 +89,247 @@ macro_rules! Define_Container_Kind {
 // Notice status taxonomy.
 crate::Define_Closed_Module!(
 	NoticeStatus,
+
 	Default = Declared,
+
 	Declared,
+
 	Described,
+
 	Owned,
+
 	Implemented,
+
 	Reachable,
+
 	Verified,
+
 	Disabled,
+
 	Missing,
+
 	Stub,
+
 	FallbackOnly
 );
+
 impl NoticeStatus::Enum {
+
 	/// Portable lifecycle status score (0..=100); Disabled/Missing score 0,
 	/// Stub 25, FallbackOnly 60.
 	pub const fn Score(self) -> u8 {
 		match self {
 			Self::Declared => 10,
+
 			Self::Described => 20,
+
 			Self::Owned => 35,
+
 			Self::Implemented => 55,
+
 			Self::Reachable => 75,
+
 			Self::Verified => 100,
+
 			Self::Disabled => 0,
+
 			Self::Missing => 0,
+
 			Self::Stub => 25,
+
 			Self::FallbackOnly => 60,
 		}
 	}
+
 	/// Whether the status is an unresolved absence state (Missing or Stub).
 	pub const fn Is_Missing_Or_Stub(self) -> bool {
 		matches!(self, Self::Missing | Self::Stub)
 	}
 }
+
 /// Stable container notice identity (the canonical EntityID).
 pub type NoticeID = String;
+
 /// Stable container notice key.
 pub type NoticeKey = String;
+
 /// Container notice kind label.
 pub type NoticeKind = String;
+
 /// Container notice pattern label.
 pub type NoticePattern = String;
+
 /// Container notice state label.
 pub type NoticeState = String;
+
 /// Container policy row (compatibility alias; the canonical Rule slot row is
 /// `RuleFields`).
 pub type NoticePolicy = RuleFields;
+
 /// Container authority label.
 pub type NoticeAuthority = String;
+
 /// Canonical typed Rule slot row.
 pub type Rule = RuleFields;
+
 /// Canonical typed Origin slot row.
 pub type Origin = OriginFields;
+
 /// Canonical typed Measure slot row.
 pub type Measure = crate::ContainerMeasure;
+
 /// Canonical typed Context slot row.
 pub type Context = ContextFields;
+
 /// Canonical typed Ability slot row.
 pub type Ability = AbilityFields;
+
 /// Canonical typed View slot row.
 pub type View = ViewFields;
+
 /// Canonical typed Store slot row.
 pub type Store = StoreFields;
+
 /// Canonical typed Layout slot row.
 pub type Layout = LayoutFields;
+
 /// Canonical typed Shape slot row.
 pub type Shape = ShapeFields;
+
 /// Container origin/provenance row (canonical `OriginFields`).
 pub type NoticeOrigin = OriginFields;
+
 /// Container measure row (canonical `ContainerMeasure`).
 pub type NoticeMeasure = crate::ContainerMeasure;
+
 /// Container context row (canonical `ContextFields`).
 pub type NoticeContext = ContextFields;
+
 /// Container link/relation row (canonical `LinkFields`).
 pub type NoticeLink = LinkFields;
+
 /// Container ability/capability row (canonical `AbilityFields`).
 pub type NoticeAbility = AbilityFields;
+
 /// Container view row (canonical `ViewFields`).
 pub type NoticeView = ViewFields;
+
 /// Container store row (canonical `StoreFields`).
 pub type NoticeStore = StoreFields;
+
 /// Container layout row (canonical `LayoutFields`).
 pub type NoticeLayout = LayoutFields;
+
 /// Container wire/codec row (canonical `WireFields`; `Wire = String` stays the
 /// channel wire label alias).
 pub type NoticeWire = WireFields;
+
 /// Container shape row (canonical `ShapeFields`).
 pub type NoticeShape = ShapeFields;
+
 /// Container subject kind parameter (compatibility marker trait).
 pub trait NoticeSubject {}
+
 // Core channel subject kind: `Notice<ChannelSubject>` is one typed channel
 // notice.
 Define_Container_Kind!(ChannelSubject, "Channel", Channel);
+
 /// Channel notice alias: `Notice<ChannelSubject>`.
 pub type ChannelNotice = Notice<ChannelSubject>;
+
 // Channel kind taxonomy.
 crate::Define_Closed_Module!(
 	ChannelKind,
+
 	Default = Channel,
+
 	Channel,
+
 	RequestResponse,
+
 	Notification,
+
 	Event,
+
 	Stream,
+
 	Command,
+
 	WebviewMessage,
+
 	ExternalProtocol,
+
 	Local,
+
 	WindIpc,
+
 	MainThreadProtocol,
+
 	ExtHostRpc,
+
 	SkyEvent,
+
 	Topic,
+
 	Endpoint,
+
 	Route,
+
 	InProcess,
+
 	Callback,
+
 	Signal
 );
+
 /// Notice channel aliases:
 /// ChannelKind/ChannelID/Route/Table/Dispatch/Policy/Filter/Subscriber/
 /// Direction/Scope/Correlation/Sequence/Retention/Backpressure/Ack/Reply/Wire/
 /// Codec/Event/Message.
 pub type ChannelKindValue = ChannelKind::Enum;
+
 pub type ChannelKindType = ChannelKind::Enum;
+
 pub type ChannelID = String;
+
 pub type ChannelKey = String;
+
 pub type Route = String;
+
 pub type Table = String;
+
 pub type Dispatch = String;
+
 pub type Policy = String;
+
 pub type Filter = String;
+
 pub type Subscriber = String;
+
 pub type Direction = String;
+
 pub type Scope = String;
+
 pub type Correlation = String;
+
 pub type Sequence = u64;
+
 pub type Retention = String;
+
 pub type Backpressure = String;
+
 pub type Ack = String;
+
 pub type Reply = String;
+
 pub type Wire = String;
+
 pub type Codec = String;
+
 pub type Event = String;
+
 pub type Message = String;
+
 /// One typed notice channel: route/transport/delivery model carried by a
 /// Container.
 #[derive(
@@ -396,267 +513,448 @@ impl NoticeFacet::Enum {
 					"Tags",
 				]
 			},
+
 			Self::Facets => &["Facets", "Facet", "Kind", "Subject", "Value"],
+
 			Self::Metadata => {
 				&["Metadata", "TypeSignature", "Shape", "Member", "Family"]
 			},
+
 			Self::Lifecycle => {
 				&["Lifecycle", "State", "Implementation", "Verification"]
 			},
+
 			Self::Observation => {
 				&["Observation", "Tests", "Probe", "Measurement"]
 			},
+
 			Self::Security => &["Security", "Guard", "OwnerGate", "Authority"],
+
 			Self::Version => {
 				&["Version", "Provenance", "Upstream", "Digest", "Certificate"]
 			},
+
 			Self::Presentation => {
 				&["Presentation", "Capability", "Tier", "Label", "Display"]
 			},
+
 			Self::TestEvidence => {
 				&["TestEvidence", "Tests", "Certificate", "Verification"]
 			},
+
 			Self::Delivery => {
 				&[
 					"Delivery",
+
 					"SessionScope",
+
 					"Direction",
+
 					"ReplyPolicy",
+
 					"Wire",
 				]
 			},
+
 			Self::Process => {
 				&["Process", "Owner", "Host", "Platform", "Profile"]
 			},
+
 			Self::Composition => {
 				&[
 					"Composition",
+
 					"Members",
+
 					"Schemas",
+
 					"Shard",
+
 					"Union",
+
 					"Join",
+
 					"Merge",
+
 					"Product",
+
 					"Sum",
+
 					"Tuple",
+
 					"Record",
+
 					"HList",
+
 					"Contains",
+
 					"PartOf",
+
 					"Graph",
 				]
 			},
+
 			Self::Knowledge => {
 				&[
 					"Knowledge",
+
 					"Schema",
+
 					"Version",
+
 					"Profile",
+
 					"Shard",
+
 					"Provenance",
+
 					"Measurement",
+
 					"Instances",
+
 					"Coverage",
+
 					"Index",
+
 					"Catalog",
+
 					"Buffer",
+
 					"Graph",
 				]
 			},
+
 			Self::Buffer => {
 				&[
 					"Buffer",
+
 					"Backing",
+
 					"Layout",
+
 					"Policy",
+
 					"Codec",
+
 					"Version",
+
 					"Measurement",
+
 					"Cursor",
+
 					"Capability",
+
 					"Capacity",
+
 					"Window",
+
 					"Ring",
+
 					"Slice",
+
 					"Stream",
+
 					"Shard",
 				]
 			},
+
 			Self::Compatibility => {
 				&[
 					"Compatibility",
+
 					"VersionRange",
+
 					"Overlay",
+
 					"Diff",
+
 					"Migration",
+
 					"Deprecation",
+
 					"Rename",
+
 					"Alias",
+
 					"Fallback",
+
 					"Decision",
 				]
 			},
+
 			Self::Performance => {
 				&[
 					"Performance",
+
 					"Latency",
+
 					"Throughput",
+
 					"Cost",
+
 					"Budget",
+
 					"Size",
+
 					"Complexity",
+
 					"Weight",
+
 					"Risk",
+
 					"SupportScore",
+
 					"Coverage",
+
 					"Capacity",
+
 					"Memory",
+
 					"CPU",
+
 					"Concurrency",
 				]
 			},
+
 			Self::Localization => {
 				&[
 					"Localization",
+
 					"Locale",
+
 					"Language",
+
 					"Timezone",
+
 					"NLS",
+
 					"MessageCatalog",
+
 					"Translations",
+
 					"Direction",
 				]
 			},
+
 			Self::Environment => {
 				&[
 					"Environment",
+
 					"Platform",
+
 					"Architecture",
+
 					"Target",
+
 					"Variant",
+
 					"Profile",
+
 					"Flavor",
+
 					"Host",
+
 					"OS",
+
 					"Toolchain",
+
 					"Configuration",
+
 					"Secrets",
 				]
 			},
+
 			Self::Session => {
 				&[
 					"Session",
+
 					"Scope",
+
 					"Correlation",
+
 					"Trace",
+
 					"Causation",
+
 					"Sequence",
+
 					"Lease",
+
 					"Generation",
+
 					"Fence",
+
 					"Cancellation",
+
 					"Deadline",
 				]
 			},
+
 			Self::Audit => {
 				&[
 					"Audit",
+
 					"History",
+
 					"Lineage",
+
 					"Parent",
+
 					"DerivedFrom",
+
 					"Commit",
+
 					"Timestamp",
+
 					"Actor",
+
 					"Action",
+
 					"Result",
+
 					"Evidence",
+
 					"Signature",
 				]
 			},
+
 			Self::Feature => {
 				&[
 					"Feature",
+
 					"Capability",
+
 					"Flag",
+
 					"Tier",
+
 					"Profile",
+
 					"Variant",
+
 					"Strategy",
+
 					"Implementation",
+
 					"Availability",
+
 					"Gate",
 				]
 			},
+
 			Self::Conflict => {
 				&[
 					"Conflict",
+
 					"Resolution",
+
 					"Collision",
+
 					"Override",
+
 					"Merge",
+
 					"Precedence",
+
 					"Winner",
+
 					"Loser",
+
 					"Refusal",
+
 					"Fallback",
 				]
 			},
+
 			Self::Diagnostics => {
 				&[
 					"Diagnostics",
+
 					"ErrorTaxonomy",
+
 					"DiagnosticCode",
+
 					"MessageCatalog",
+
 					"Refusal",
+
 					"BoundaryError",
+
 					"Limit",
+
 					"Violation",
+
 					"Warning",
+
 					"Error",
+
 					"Recovery",
 				]
 			},
+
 			Self::Extension => {
 				&[
 					"Extension",
+
 					"ExtensionManifest",
+
 					"ExtensionCompatibility",
+
 					"Proposal",
+
 					"Grant",
+
 					"Trust",
+
 					"Signature",
+
 					"VSIX",
+
 					"Engine",
+
 					"Dependency",
 				]
 			},
+
 			Self::IdentityAccess => {
 				&[
 					"IdentityAccess",
+
 					"Identity",
+
 					"Id",
+
 					"Key",
+
 					"Ref",
+
 					"Alias",
+
 					"Hash",
+
 					"Version",
+
 					"Tags",
+
 					"Principal",
+
 					"Tenant",
+
 					"Workspace",
+
 					"Session",
 				]
 			},
 		}
 	}
 }
+
 /// Facet row type for the closed Notice facet families
 /// (Identity/Metadata/Lifecycle/Observation/Security/Version/Presentation/
 /// TestEvidence/Delivery/Process/...).
 pub mod FacetRow {
 	use crate::NoticeFacet;
+
 	/// One typed facet row carried by the canonical `Facet =
 	/// Container<FacetKind>`.
 	#[derive(

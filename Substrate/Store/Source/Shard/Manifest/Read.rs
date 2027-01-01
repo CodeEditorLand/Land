@@ -6,6 +6,7 @@ pub fn Fn(
 
 	Shard:super::super::Enum::StoreShardEnum,
 ) -> Result<Option<super::ShardManifest>, String> {
+
 	let Key = super::Key::Fn(Shard);
 
 	let Some(Bytes) =

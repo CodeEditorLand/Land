@@ -29,6 +29,7 @@ pub mod Text;
 /// Typed body of one proposal Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Body {
+
 	/// Stable proposal id.
 	pub ID:String,
 
@@ -59,6 +60,7 @@ pub struct Body {
 
 /// Validates one proposal row body.
 pub fn Validate_Proposal(Body:&Body) -> Result<(), String> {
+
 	Check_Shape::Fn(Body)
 }
 

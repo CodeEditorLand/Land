@@ -11,6 +11,7 @@ pub fn Fn(
 
 	Binary:&Path,
 ) -> Result<Report, String> {
+
 	let mut Needles:Vec<&str> = Vec::new();
 
 	for Token in &Manifest.Forbidden {
@@ -36,6 +37,7 @@ pub fn Fn(
 			.Included
 			.iter()
 			.any(|Each| *Each == format!("cap:{}", Capability.ID))
+
 		{
 			continue;
 		}

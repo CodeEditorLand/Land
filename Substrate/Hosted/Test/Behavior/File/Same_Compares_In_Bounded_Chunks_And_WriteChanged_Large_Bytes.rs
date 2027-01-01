@@ -16,6 +16,7 @@
 /// for large multi-chunk targets.
 #[test]
 fn Fn() {
+
 	let Root = crate::Support::Root::Fn("HostedFileSameLarge");
 
 	let At = Root.join("large.bin");
@@ -27,6 +28,7 @@ fn Fn() {
 
 	assert!(
 		Hosted::File::Same::Fn(&At, &Bytes),
+
 		"identical large bytes compare equal"
 	);
 
@@ -36,11 +38,13 @@ fn Fn() {
 
 	assert!(
 		!Hosted::File::Same::Fn(&At, &Differing),
+
 		"a differing chunk is detected"
 	);
 
 	assert!(
 		!Hosted::File::Same::Fn(&At, &Bytes[..Bytes.len() - 1]),
+
 		"a longer target is detected"
 	);
 
@@ -48,23 +52,27 @@ fn Fn() {
 
 	assert!(
 		!Hosted::File::Same::Fn(&At, &Longer),
+
 		"a shorter target is detected"
 	);
 
 	assert!(
 		!Hosted::File::Same::Fn(&Root.join("missing.bin"), b"x"),
+
 		"a missing target is not equal"
 	);
 
 	assert!(
 		!Hosted::File::WriteChangedBytes::Fn(&At, &Bytes)
 			.expect("identical large write"),
+
 		"identical large bytes report unchanged"
 	);
 
 	assert!(
 		Hosted::File::WriteChangedBytes::Fn(&At, &Differing)
 			.expect("differing large write"),
+
 		"differing large bytes report changed"
 	);
 
@@ -80,10 +88,12 @@ fn Fn() {
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
+
 /// `File::Same::Text` streams valid UTF-8 text equality and refuses invalid
 /// UTF-8 with the same error kind as `read_to_string`.
 #[test]
 fn Text() {
+
 	let Root = crate::Support::Root::Fn("HostedFileSameText");
 
 	let At = Root.join("large.txt");
@@ -94,6 +104,7 @@ fn Text() {
 
 	assert!(
 		Hosted::File::Same::Text(&At, &Text).expect("equal text"),
+
 		"identical large text compares equal"
 	);
 
@@ -101,17 +112,20 @@ fn Text() {
 
 	assert!(
 		!Hosted::File::Same::Text(&At, &Differing).expect("differing text"),
+
 		"differing text is detected"
 	);
 
 	assert!(
 		!Hosted::File::Same::Text(&At, &Text[..Text.len() - 1])
 			.expect("shorter text"),
+
 		"a longer target is detected"
 	);
 
 	assert!(
 		!Hosted::File::Same::Text(&At, &format!("{Text}x")).expect("longer text"),
+
 		"a shorter target is detected"
 	);
 

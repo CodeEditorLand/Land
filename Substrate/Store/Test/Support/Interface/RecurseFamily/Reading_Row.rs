@@ -6,9 +6,12 @@
 
 /// One valid reading row.
 pub fn Fn() -> Reading::Type {
+
 	Reading::New::Fn(
 		"proposal.test",
+
 		"mlir-guard",
+
 		"Proposal|proposal.test\nPlacement|mlir-guard\nChecks|0",
 	)
 }

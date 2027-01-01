@@ -10,6 +10,7 @@
 //! - Delegates to `Syntactic::TypeScript::SourceType::Fn::Fn`.
 
 pub(super) fn Fn(Path:&Path) -> Option<Syntactic::TypeScript::Oxc::SourceType> {
+
 	Syntactic::TypeScript::SourceType::Fn::Fn(Path)
 }
 

@@ -2,6 +2,7 @@
 
 /// Whether the pipe is currently emitting.
 pub fn Fn() -> bool {
+
 	let mut Current = ENABLED.load(Ordering::Relaxed);
 
 	if Current < 0 {
@@ -10,6 +11,7 @@ pub fn Fn() -> bool {
 				Hosted::Environment::Typed::ConsoleTelemetry
 			)
 			.as_deref(),
+
 			Some("on") | Some("true") | Some("1")
 		);
 
@@ -23,8 +25,11 @@ pub fn Fn() -> bool {
 		// wins; `compare_exchange` keeps this write from overwriting it.
 		Current = match ENABLED.compare_exchange(
 			-1,
+
 			New,
+
 			Ordering::Relaxed,
+
 			Ordering::Relaxed,
 		) {
 			Ok(_) => New,

@@ -25,6 +25,7 @@
 /// One shared string pool with a `u16` index per distinct string.
 #[derive(Debug, Default)]
 pub struct Pool {
+
 	/// Interned strings; index 0 is the empty string when `New` seeded it.
 	pub Strings:Vec<String>,
 
@@ -33,10 +34,13 @@ pub struct Pool {
 }
 
 impl Pool {
+
 	/// An empty pool seeded with the absent-value index 0 (the empty string).
 	pub fn New() -> Self {
 		let mut Seen:BBTreeMap<String, u16> = BBTreeMap::new();
+
 		Seen.insert(String::new(), 0);
+
 		Self { Strings:vec![String::new()], Seen }
 	}
 
@@ -57,10 +61,14 @@ impl Pool {
 		if let Some(Index) = self.Seen.get(Text) {
 			return *Index;
 		}
+
 		let Index = u16::try_from(self.Strings.len())
 			.expect("Hosted::Code::Pool exceeds u16::MAX entries");
+
 		self.Strings.push(Text.to_string());
+
 		self.Seen.insert(Text.to_string(), Index);
+
 		Index
 	}
 
@@ -72,11 +80,13 @@ impl Pool {
 	/// Emit the `const <Name>: &[&'static str]` pool declaration as tokens.
 	pub fn Render_Strings(&self, Name:&str) -> TokenStream {
 		let Ident = Column_Ident(Name);
+
 		let Values:Vec<Literal> = self
 			.Strings
 			.iter()
 			.map(|Each| Literal::string(Each))
 			.collect();
+
 		quote! {
 			const #Ident:&[&'static str] = &[ #(#Values),* ];
 		}
@@ -85,10 +95,12 @@ impl Pool {
 	/// Emit one packed `u16` column declaration as tokens.
 	pub fn Render_Column_u16(Name:&str, Values:&[u16]) -> TokenStream {
 		let Ident = Column_Ident(Name);
+
 		let Values:Vec<Literal> = Values
 			.iter()
 			.map(|Each| Literal::u16_unsuffixed(*Each))
 			.collect();
+
 		quote! {
 			const #Ident:&[u16] = &[ #(#Values),* ];
 		}
@@ -97,10 +109,12 @@ impl Pool {
 	/// Emit one packed `u8` column declaration as tokens.
 	pub fn Render_Column_u8(Name:&str, Values:&[u8]) -> TokenStream {
 		let Ident = Column_Ident(Name);
+
 		let Values:Vec<Literal> = Values
 			.iter()
 			.map(|Each| Literal::u8_unsuffixed(*Each))
 			.collect();
+
 		quote! {
 			const #Ident:&[u8] = &[ #(#Values),* ];
 		}
@@ -109,6 +123,7 @@ impl Pool {
 	/// Emit the `const fn <Name>` decoder for one packed string column.
 	pub fn Render_Text_Fn(Name:&str) -> TokenStream {
 		let Ident = Column_Ident(Name);
+
 		quote! {
 			const fn #Ident(Pool:&[&'static str], Column:&[u16], Index:usize) -> &'static str {
 				Pool[Column[Index] as usize]
@@ -130,9 +145,12 @@ impl Pool {
 
 /// Parse one generated column identifier for token interpolation.
 fn Column_Ident(Name:&str) -> proc_macro2::Ident {
+
 	proc_macro2::Ident::new(Name, proc_macro2::Span::call_site())
 }
 
 use bbtree::unsync::BBTreeMap;
+
 use proc_macro2::{Literal, TokenStream};
+
 use quote::quote;

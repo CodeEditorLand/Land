@@ -25,10 +25,12 @@ use std::sync::{Mutex, OnceLock};
 /// Process-local holder of the latest fact scan statistics.
 #[derive(Default)]
 pub struct Counters {
+
 	Latest:Mutex<Option<super::Stats::FactScanStatsRow>>,
 }
 
 impl Counters {
+
 	/// Replace the shared snapshot with one completed scan's statistics.
 	pub fn Record(&self, Stats:&super::Stats::FactScanStatsRow) {
 		*self.Latest.lock().unwrap_or_else(crate::Poison::Recover::Fn) =
@@ -51,6 +53,7 @@ impl Counters {
 
 /// The one process-global fact-scan metrics holder.
 pub fn Shared() -> &'static Counters {
+
 	static Instance:OnceLock<Counters> = OnceLock::new();
 
 	Instance.get_or_init(Counters::default)

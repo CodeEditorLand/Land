@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Store = crate::Support::Shared::Scratch::Fn("derived-parallel-publish");
 
 	let Policy = |Key:&str| {
@@ -43,6 +44,7 @@ fn Fn() {
 
 				Value:Value::DerivedValueEnum::Text(String::from("Sample")),
 			},
+
 			Column::DerivedColumn {
 				Name:String::from("Fields"),
 
@@ -59,6 +61,7 @@ fn Fn() {
 
 	assert_eq!(
 		Read::Fn(&Store, Kind::DerivedKindEnum::CrossLanguage).expect("reads cross"),
+
 		vec![Cross("dto", Valid_Columns())]
 	);
 
@@ -85,6 +88,7 @@ fn Fn() {
 	assert!(
 		First_Error.contains("duplicate key")
 			&& First_Error.contains("DecisionPolicy"),
+
 		"the first failure in kind order wins: {First_Error}"
 	);
 
@@ -95,12 +99,15 @@ fn Fn() {
 
 	assert_eq!(
 		Read::Fn(&Store, Kind::DerivedKindEnum::CrossLanguage).expect("reads cross"),
+
 		vec![Cross("dto", Valid_Columns())],
+
 		"refused publish leaves the stored kind untouched"
 	);
 
 	assert_eq!(
 		Read::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy).expect("reads policy"),
+
 		vec![Policy("policy")]
 	);
 

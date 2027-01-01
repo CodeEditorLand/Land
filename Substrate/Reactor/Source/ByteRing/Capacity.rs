@@ -9,6 +9,7 @@
 //! - The capacity never changes after construction.
 
 impl super::ByteRing {
+
 	/// Return the fixed maximum number of retained bytes.
 	pub fn capacity(&self) -> usize { self.capacity }
 }

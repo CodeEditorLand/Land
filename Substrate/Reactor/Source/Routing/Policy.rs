@@ -5,6 +5,7 @@ use super::Fidelity;
 /// Routing policy applied to every candidate of a surface.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Policy {
+
 	/// Minimum fidelity a candidate must declare.
 	pub minimum:Fidelity,
 
@@ -13,10 +14,12 @@ pub struct Policy {
 }
 
 impl Default for Policy {
+
 	fn default() -> Self { Self::Parity() }
 }
 
 impl Policy {
+
 	/// Strict 1:1 parity: only exact or equivalent routes, no discards.
 	pub const fn Parity() -> Self {
 		Self { minimum:Fidelity::Equivalent, allow_discard:false }

@@ -5,6 +5,7 @@ use super::EndpointStats;
 /// Aggregated runtime observations, sorted by endpoint name.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct ObservationReport {
+
 	/// Cumulative observations recorded, including evicted endpoints.
 	pub total:u64,
 
@@ -28,6 +29,7 @@ pub struct ObservationReport {
 }
 
 impl ObservationReport {
+
 	/// Number of retained endpoints.
 	pub fn len(&self) -> usize { self.endpoints.len() }
 

@@ -20,8 +20,10 @@ pub fn Fn(
 
 	Reason:super::super::Reason::ActivationReason,
 ) -> super::Struct {
+
 	let mut Row = super::ActivationKind::Row_Of(
 		String::new(),
+
 		super::Body { Cue, Guard, Reason, State },
 	);
 

@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(Fixed_Clock(42).Now(), 42);
 
 	assert_eq!(Empty_Environment.Get("missing"), None);
@@ -9,8 +10,10 @@ fn Fn() {
 	assert_eq!(
 		Composite::Material::Provider::Value_Provider::ProviderValue_Provider::Provide(
 			&Composite::Material::Provider::Empty::ProviderEmpty,
+
 			"missing"
 		),
+
 		None
 	);
 

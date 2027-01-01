@@ -23,6 +23,7 @@
 
 #[test]
 fn Fn() {
+
 	let Store = Scratch("derived-type-descriptor");
 
 	let Source_Digest = "a".repeat(64);
@@ -236,25 +237,33 @@ fn Fn() {
 }
 
 fn Good_Registry(Source_Digest:&str) -> TypeRegistry {
+
 	TypeRegistry::From_Descriptors(vec![
 		Container_Descriptor(Source_Digest),
+
 		Surface_Descriptor(Source_Digest),
 	])
 }
 
 fn Origin(Source_Digest:&str) -> Carrier::OriginFields {
+
 	Carrier::OriginFields {
 		Generator:Ontology::Provenance.to_string(),
+
 		Upstream_Digest:Source_Digest.to_string(),
 		..Carrier::OriginFields::default()
 	}
 }
 
 fn Metadata_Facets(TypeID:&str, Value:&str) -> Facets {
+
 	let mut Facets = Facets::New();
+
 	let ID = format!("{TypeID}/Metadata");
+
 	Facets.Insert(Facet::From_Body(
 		ID.clone(),
+
 		FacetRow::Struct {
 			ID,
 			Facet:NoticeFacet::Enum::Metadata,
@@ -266,26 +275,41 @@ fn Metadata_Facets(TypeID:&str, Value:&str) -> Facets {
 			Weight:1,
 		},
 	));
+
 	Facets
 }
 
 fn Descriptor(
 	TypeID:&str,
+
 	Name:&str,
+
 	Category:TypeCategory::Enum,
+
 	Roles:Vec<TypeRole::Enum>,
+
 	Capabilities:Vec<Capability::Enum>,
+
 	Parents:Vec<String>,
+
 	Aliases:Vec<String>,
+
 	Fields:Vec<TypeField>,
+
 	Slots:Vec<SlotDescriptor>,
+
 	Relations:Vec<TypeRelationRow::Struct>,
+
 	Module:&str,
+
 	Source:&str,
+
 	Source_Digest:&str,
 ) -> TypeDescriptor {
+
 	let mut Descriptor = TypeDescriptor::From_Body(
 		TypeID.to_string(),
+
 		TypeDescriptorRow::Struct {
 			TypeID:TypeID.to_string(),
 			Name:Name.to_string(),
@@ -303,28 +327,44 @@ fn Descriptor(
 			Source:Source.to_string(),
 		},
 	);
+
 	Descriptor.Status = NoticeStatus::Enum::Verified;
+
 	Descriptor.Authority = String::from("test-authority");
+
 	Descriptor.Rule.Policy = String::from("policy-core");
+
 	Descriptor.Origin = Origin(Source_Digest);
+
 	Descriptor.Measure = Carrier::ContainerMeasure {
 		Count:Carrier::ContainerCount::New(2),
 		..Carrier::ContainerMeasure::default()
 	};
+
 	Descriptor.Context.Scope = String::from("test-scope");
+
 	Descriptor.Facets = Metadata_Facets(TypeID, "core");
+
 	Descriptor
 }
 
 fn Container_Descriptor(Source_Digest:&str) -> TypeDescriptor {
+
 	Descriptor(
 		"Type:Container",
+
 		"Container",
+
 		TypeCategory::Enum::Container,
+
 		vec![TypeRole::Enum::Container],
+
 		vec![Capability::Enum::Contain, Capability::Enum::Store, Capability::Enum::Organize, Capability::Enum::Separate],
+
 		Vec::new(),
+
 		vec![String::from("Container")],
+
 		vec![TypeField {
 			Name:String::from("Body"),
 			Type:String::from("TypeDescriptorRow"),
@@ -333,6 +373,7 @@ fn Container_Descriptor(Source_Digest:&str) -> TypeDescriptor {
 			Cardinality:1,
 			Facet:NoticeFacet::Enum::Metadata,
 		}],
+
 		vec![SlotDescriptor {
 			Slot:Slot::Enum::Body,
 			Type:String::from("Derived.Body"),
@@ -340,22 +381,34 @@ fn Container_Descriptor(Source_Digest:&str) -> TypeDescriptor {
 			Cardinality:1,
 			Facet:NoticeFacet::Enum::Metadata,
 		}],
+
 		Vec::new(),
+
 		"Test::Container",
+
 		"Test/Container.rs",
+
 		Source_Digest,
 	)
 }
 
 fn Surface_Descriptor(Source_Digest:&str) -> TypeDescriptor {
+
 	Descriptor(
 		"Type:Surface",
+
 		"Surface",
+
 		TypeCategory::Enum::Schema,
+
 		vec![TypeRole::Enum::Container, TypeRole::Enum::Subject],
+
 		vec![Capability::Enum::Contain, Capability::Enum::Observe],
+
 		vec![String::from("Type:Container")],
+
 		vec![String::from("SurfaceDescriptor")],
+
 		vec![TypeField {
 			Name:String::from("Weird|Field:Name with delimiters and \u{1f} more"),
 			Type:String::from("String:Type"),
@@ -364,6 +417,7 @@ fn Surface_Descriptor(Source_Digest:&str) -> TypeDescriptor {
 			Cardinality:0,
 			Facet:NoticeFacet::Enum::Identity,
 		}],
+
 		vec![SlotDescriptor {
 			Slot:Slot::Enum::Identity,
 			Type:String::from("NoticeID"),
@@ -371,6 +425,7 @@ fn Surface_Descriptor(Source_Digest:&str) -> TypeDescriptor {
 			Cardinality:1,
 			Facet:NoticeFacet::Enum::Identity,
 		}],
+
 		vec![TypeRelationRow::Struct {
 			Source:String::from("Type:Surface"),
 			Target:String::from("Type:Container"),
@@ -380,72 +435,121 @@ fn Surface_Descriptor(Source_Digest:&str) -> TypeDescriptor {
 			Cardinality:7,
 			Required:true,
 		}],
+
 		"Test::Surface",
+
 		"Test/Surface.rs",
+
 		Source_Digest,
 	)
 }
 
 fn Bad_Target_Descriptor(Source_Digest:&str) -> TypeDescriptor {
+
 	let mut Descriptor = Surface_Descriptor(Source_Digest);
+
 	Descriptor.Body.Relations = vec![TypeRelationRow::Struct {
 		Source:String::from("Type:Surface"),
+
 		Target:String::from("Type:Missing"),
+
 		Relation:TypeRelation::Enum::References,
+
 		Label:String::from("missing"),
+
 		Role:TypeRole::Enum::Observer,
+
 		Cardinality:1,
+
 		Required:true,
 	}];
+
 	Descriptor
 }
 
 fn Cycle_Registry(Source_Digest:&str) -> TypeRegistry {
+
 	let A = Descriptor(
 		"Type:A",
+
 		"A",
+
 		TypeCategory::Enum::Container,
+
 		vec![TypeRole::Enum::Container],
+
 		vec![Capability::Enum::Contain],
+
 		vec![String::from("Type:B")],
+
 		Vec::new(),
+
 		Vec::new(),
+
 		Vec::new(),
+
 		Vec::new(),
+
 		"Test::A",
+
 		"Test/A.rs",
+
 		Source_Digest,
 	);
+
 	let B = Descriptor(
 		"Type:B",
+
 		"B",
+
 		TypeCategory::Enum::Container,
+
 		vec![TypeRole::Enum::Container],
+
 		vec![Capability::Enum::Contain],
+
 		vec![String::from("Type:A")],
+
 		Vec::new(),
+
 		Vec::new(),
+
 		Vec::new(),
+
 		Vec::new(),
+
 		"Test::B",
+
 		"Test/B.rs",
+
 		Source_Digest,
 	);
+
 	let mut A = A;
+
 	let mut B = B;
+
 	A.Body.Parents = vec![String::from("Type:B")];
+
 	B.Body.Parents = vec![String::from("Type:A")];
+
 	TypeRegistry::From_Descriptors(vec![A, B])
 }
 
 use crate::Support::Shared::Scratch::Fn as Scratch;
 
 use Carrier::Ontology::Capabilities::Capability;
+
 use Carrier::Ontology::Classification::{MetaType, TypeCategory, TypeFamily, TypeRole};
+
 use Carrier::Ontology::Descriptor::{Slot, SlotDescriptor, TypeDescriptor, TypeDescriptorRow, TypeField};
+
 use Carrier::Ontology::Registry::TypeRegistry;
+
 use Carrier::Ontology::Relations::{TypeRelation, TypeRelationRow};
+
 use Carrier::{Facet, FacetRow, Facets, NoticeFacet, NoticeStatus};
 
 use LibraryStore::Derived::{Kind, Ontology, Read, Replace, Row, Schema, Value};
+
 use LibraryStore::Knowledge::Carrier::{Container as Carrier_Container, Project};

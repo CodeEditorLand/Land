@@ -2,8 +2,10 @@
 
 #[test]
 fn Fn() {
+
 	assert!(
 		Run("const X = 1; export { X as default };\n").is_none(),
+
 		"export alias read must not inline"
 	);
 }

@@ -43,10 +43,12 @@ use super::{
 	ResultKind,
 	Route,
 };
+
 use crate::Capability::CapabilitySet;
 
 /// A plan with failure-aware route selection and bounded observation history.
 pub struct Router {
+
 	/// Immutable endpoint catalog.
 	plan:Plan,
 
@@ -61,6 +63,7 @@ pub struct Router {
 }
 
 impl std::fmt::Debug for Router {
+
 	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		formatter
 			.debug_struct("Router")
@@ -70,6 +73,7 @@ impl std::fmt::Debug for Router {
 }
 
 impl Router {
+
 	/// Build a router with the given failure threshold and ledger capacity.
 	pub fn new(plan:Plan, threshold:u32, ledger_capacity:usize) -> Self {
 		Self {
@@ -114,6 +118,7 @@ impl Router {
 				.health
 				.read(candidate.implementation, |_, state| state.is_open())
 				.unwrap_or(false)
+
 			{
 				saw_open = true;
 
@@ -122,8 +127,11 @@ impl Router {
 
 			return Decision::Chosen(
 				candidate.route,
+
 				candidate.implementation,
+
 				candidate.fidelity,
+
 				"SelectedHighestPriorityHealthyRoute",
 			);
 		}
@@ -140,7 +148,9 @@ impl Router {
 		self.ledger.record(observation);
 
 		if observation.implementation.is_empty()
+
 			|| matches!(observation.result, ResultKind::Gap)
+
 		{
 			return;
 		}
@@ -153,7 +163,9 @@ impl Router {
 		// recorded the observation.
 		let _ = self.health.update_or_insert(
 			observation.implementation,
+
 			Fresh,
+
 			|_, state, _| apply_result(state, observation.result),
 		);
 	}
@@ -174,6 +186,7 @@ impl Router {
 
 /// Apply one observation's outcome to a circuit health state.
 fn apply_result(state:&mut Health, result:ResultKind) {
+
 	match result {
 		ResultKind::Delivered | ResultKind::Degraded => state.record_success(),
 
@@ -192,6 +205,7 @@ fn decision_reason_without_health(
 
 	policy:&Policy,
 ) -> Decision {
+
 	let required = if endpoint.required.rank() >= policy.minimum.rank() {
 		endpoint.required
 	} else {
@@ -206,12 +220,15 @@ fn decision_reason_without_health(
 		if candidate.route == Route::Unavailable
 			|| candidate.fidelity == Fidelity::Incompatible
 			|| !candidate.fidelity.satisfies(required)
+
 		{
 			continue;
 		}
 
 		if candidate.route.is_discard()
+
 			&& !(endpoint.contract.kind.may_discard() && policy.allow_discard)
+
 		{
 			saw_discard_blocked = true;
 

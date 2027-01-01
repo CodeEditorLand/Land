@@ -40,6 +40,7 @@ pub mod Unquote;
 /// Typed body of one authored declaration Container row.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Body {
+
 	/// Open declaration kind.
 	pub Kind: String,
 
@@ -52,6 +53,7 @@ pub struct Body {
 
 /// Validates one authored declaration row body.
 pub fn Validate_Declaration(Body: &Body) -> Result<(), String> {
+
 	if Body.Kind.trim().is_empty() || Body.Name.trim().is_empty() {
 		return Err(String::from(
 			"declaration: kind and name must not be empty",
@@ -63,8 +65,11 @@ pub fn Validate_Declaration(Body: &Body) -> Result<(), String> {
 
 ::Carrier::Define_Container_Kind!(
 	DeclarationKind,
+
 	"Declaration",
+
 	Body,
+
 	Validate_Declaration
 );
 
@@ -74,9 +79,12 @@ pub type FactoryDeclaration = ::Carrier::Container<DeclarationKind>;
 /// Builds one authored declaration row with its canonical identity and origin.
 pub fn New(
 	Kind: String,
+
 	Name: String,
+
 	Field: Vec<Binding::DeclarationBinding>,
 ) -> FactoryDeclaration {
+
 	let ID = format!("{Kind}:{Name}");
 
 	let mut Row = DeclarationKind::Row_Of(ID, Body { Kind, Name, Field });

@@ -18,12 +18,15 @@
 /// Canonical requirement Kind alias.
 pub type RequirementKind =
 	crate::Requirement::Declaration::Spec::RequirementKind;
+
 /// Canonical requirement Container row alias.
 pub type RequirementRow = crate::Requirement::Declaration::Spec::Row;
+
 /// Projects one declared requirement body into its canonical Container row.
 pub fn Requirement_From(
 	Spec: &crate::Requirement::Declaration::Spec::DeclarationSpec,
 ) -> RequirementRow {
+
 	let mut Row = RequirementKind::Row_Of(Spec.ID.to_string(), Spec.clone());
 
 	Row.Status = ::Carrier::NoticeStatus::Enum::Declared;
@@ -35,13 +38,17 @@ pub fn Requirement_From(
 
 	Row
 }
+
 /// Canonical Guards link from a requirement row to its gate.
 pub fn Gate_Link(
 	Requirement: &RequirementRow,
 ) -> ::Carrier::Link<::Carrier::Guards> {
+
 	::Carrier::Link::New(
 		Requirement.NoticeID.clone(),
+
 		Requirement.Body.Gate.to_string(),
+
 		String::from("gate"),
 	)
 }

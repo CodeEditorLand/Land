@@ -1,6 +1,7 @@
 //! # LibraryStore::Test::Derived::compact_preserves_rows: compaction reclaims pages without changing rows
 
 fn Make(Index:usize) -> Row::DerivedRowType {
+
 	Row::DerivedRowType {
 		Kind:Kind::DerivedKindEnum::DecisionPolicy,
 
@@ -12,19 +13,23 @@ fn Make(Index:usize) -> Row::DerivedRowType {
 
 				Value:Value::DerivedValueEnum::Text(String::from("OperationClass")),
 			},
+
 			Column::DerivedColumn {
 				Name:String::from("Key"),
 
 				Value:Value::DerivedValueEnum::Text(format!("Row/{Index:03}")),
 			},
+
 			Column::DerivedColumn {
 				Name:String::from("Value"),
 
 				Value:Value::DerivedValueEnum::Text(format!(
 					"TimeoutMs={Index:04}{}",
+
 					"x".repeat(1024)
 				)),
 			},
+
 			Column::DerivedColumn {
 				Name:String::from("Reason"),
 
@@ -40,6 +45,7 @@ fn Make(Index:usize) -> Row::DerivedRowType {
 
 #[test]
 fn Fn() {
+
 	let Store = crate::Support::Shared::Scratch::Fn("derived-compact");
 
 	let Many:Vec<Row::DerivedRowType> = (0..64).map(Make).collect();
@@ -67,6 +73,7 @@ fn Fn() {
 
 	assert_eq!(
 		Read::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy).expect("reads"),
+
 		Few
 	);
 

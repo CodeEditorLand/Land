@@ -11,10 +11,12 @@
 
 /// Build a guard decision row.
 pub fn Fn(Name:&str, Allow:bool) -> super::Struct {
+
 	let Body = super::Body { Allow, Name:Name.to_string() };
 
 	let mut Row = super::GuardKind::Row_Of(
 		format!("guard/{}:{}", Body.Name, Body.Allow),
+
 		Body,
 	);
 

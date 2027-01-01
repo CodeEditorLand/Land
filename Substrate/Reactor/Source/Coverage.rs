@@ -97,11 +97,15 @@ pub use RuleKind_Impl::RuleKind;
 
 // Carrier subject Kind for one retained coverage gap entry row.
 Carrier::Define_Container_Kind!(GapEntryKind, "CoverageGapEntry", GapEntry);
+
 /// Canonical Container row carrying one retained coverage gap entry row as its Body.
 pub type GapEntryContainer = Carrier::Container<GapEntryKind>;
+
 /// Canonical Item-role alias for one retained coverage gap entry row Container row.
 pub type GapEntryNotice = Carrier::Notice<GapEntryKind>;
+
 impl GapEntry {
+
 	/// Wraps one retained coverage gap entry row in one canonical Container row.
 	pub fn Into_Container(&self, NoticeID: impl Into<String>) -> GapEntryContainer {
 		GapEntryContainer::From_Body(NoticeID.into(), self.clone())
@@ -110,11 +114,15 @@ impl GapEntry {
 
 // Carrier subject Kind for one coverage report row.
 Carrier::Define_Container_Kind!(CoverageReportKind, "CoverageReport", CoverageReport);
+
 /// Canonical Container row carrying one coverage report row as its Body.
 pub type CoverageReportContainer = Carrier::Container<CoverageReportKind>;
+
 /// Canonical Item-role alias for one coverage report row Container row.
 pub type CoverageReportNotice = Carrier::Notice<CoverageReportKind>;
+
 impl CoverageReport {
+
 	/// Wraps one coverage report row in one canonical Container row.
 	pub fn Into_Container(&self, NoticeID: impl Into<String>) -> CoverageReportContainer {
 		CoverageReportContainer::From_Body(NoticeID.into(), self.clone())
@@ -123,11 +131,15 @@ impl CoverageReport {
 
 // Carrier subject Kind for one coverage plan row.
 Carrier::Define_Container_Kind!(CoveragePlanKind, "CoveragePlan", CoveragePlan);
+
 /// Canonical Container row carrying one coverage plan row as its Body.
 pub type CoveragePlanContainer = Carrier::Container<CoveragePlanKind>;
+
 /// Canonical Item-role alias for one coverage plan row Container row.
 pub type CoveragePlanNotice = Carrier::Notice<CoveragePlanKind>;
+
 impl CoveragePlan {
+
 	/// Wraps one coverage plan row in one canonical Container row.
 	pub fn Into_Container(&self, NoticeID: impl Into<String>) -> CoveragePlanContainer {
 		CoveragePlanContainer::From_Body(NoticeID.into(), self.clone())

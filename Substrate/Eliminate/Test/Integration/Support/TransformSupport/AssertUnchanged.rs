@@ -1,6 +1,7 @@
 //! # Eliminate::Test::Integration::Support::AssertUnchanged: Assert the input is not changed by the transform.
 
 pub fn Fn(Input:&str) {
+
 	let ResolvedOptions = Options::New::Fn();
 
 	let Result = Transform::Apply::Preserve::Fn(Input, &ResolvedOptions)
@@ -8,7 +9,9 @@ pub fn Fn(Input:&str) {
 
 	assert!(
 		Result.is_none(),
+
 		"expected no change but got:\n{}",
+
 		Result.unwrap()
 	);
 }

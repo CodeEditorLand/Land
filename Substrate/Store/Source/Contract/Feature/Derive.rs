@@ -6,6 +6,7 @@
 /// resolved to a declaration named `ID` or `I{ID}`; when none exists the row is
 /// kept with an empty `Type` (a named hole).
 pub fn Fn(Store:&Path) -> Result<Vec<Type>, String> {
+
 	let Capabilities = crate::Contract::Capability::Read(Store)?;
 
 	let Routes = crate::Contract::Route::Read(Store)?;
@@ -21,7 +22,9 @@ pub fn Fn(Store:&Path) -> Result<Vec<Type>, String> {
 
 	let mut Routes_By_Capability:BBTreeMap<
 		&str,
+
 		Vec<&crate::Contract::Route::Type>,
+
 	> = BBTreeMap::new();
 
 	for Route in &Routes {
@@ -97,6 +100,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Type>, String> {
 
 			Macro:format!(
 				"{}/Macro",
+
 				if Element.is_empty() { "Unknown" } else { &Element }
 			),
 

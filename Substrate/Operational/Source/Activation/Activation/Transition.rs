@@ -15,9 +15,11 @@ pub fn Fn(
 
 	To:super::super::State::ActivationStateEnum,
 ) -> Result<(), String> {
+
 	if !super::super::State::Can_Transition::Fn(Activation.Body.State, To) {
 		return Err(format!(
 			"activation `{}` cannot move from `{:?}` to `{:?}`",
+
 			Activation.Body.Cue.Body.Name, Activation.Body.State, To
 		));
 	}

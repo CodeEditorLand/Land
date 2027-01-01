@@ -2,6 +2,7 @@
 
 /// Open the store for writing (create when absent) in `SingleWriter` mode.
 pub fn Fn(Store:&Path) -> Result<Write_Db, String> {
+
 	#[cfg(debug_assertions)]
 	let Started = Console::Telemetry::Emit::Timestamp::Fn();
 
@@ -15,10 +16,15 @@ pub fn Fn(Store:&Path) -> Result<Write_Db, String> {
 
 		Console::Telemetry::Emit::Traces::Span::Fn(
 			"store.open.write",
+
 			"store",
+
 			Started,
+
 			Console::Telemetry::Emit::Timestamp::Fn(),
+
 			&[("store.path", Path_Attr.as_str())],
+
 			Error,
 		);
 	}

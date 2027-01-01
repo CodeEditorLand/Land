@@ -109,8 +109,8 @@ sequenceDiagram
 [`Mountain`][Mountain] ⛰️ calls into [`Cocoon`][Cocoon] 🦋 in this phase.
 
 4. **[`Mountain`][Mountain] ⛰️ fires `document.willSave`**
-   ([`Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Workspace/CreateEffect.rs`](../../../Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Workspace/CreateEffect.rs),
-   [`Command/Bootstrap/Commands/CommandSaveDocument.rs`](../../../Element/Mountain/Configuration/Source/Command/Bootstrap/Commands/CommandSaveDocument.rs)).
+   ([`Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Workspace/CreateEffect.rs`][Mountain2],
+   [`Command/Bootstrap/Commands/CommandSaveDocument.rs`][Mountain3]).
     - **Action:** Before writing, [`Mountain`][Mountain] ⛰️ sends the
       `document.willSave` notification to `cocoon-main` over [Vine][Vine] 🌿
       gRPC with `{ uri, reason }`.
@@ -120,7 +120,7 @@ sequenceDiagram
       takes an explicit URI from the argument or the active document state.
 
 5. **[Cocoon][Cocoon] 🦋 receives `document.willSave`**
-   ([`Element/Cocoon/Source/Protocol/Reverse/Route/Value/ReverseNotifications.ts`](../../../Element/Cocoon/Source/Protocol/Reverse/Route/Value/ReverseNotifications.ts)).
+   ([`Element/Cocoon/Source/Protocol/Reverse/Route/Value/ReverseNotifications.ts`][Cocoon2]).
     - **Action:** [`Cocoon`][Cocoon] 🦋's [Vine][Vine] 🌿 gRPC server receives
       the notification.
     - `Protocol/Reverse` dispatches `document.willSave` to
@@ -170,7 +170,7 @@ sequenceDiagram
 [`Mountain`][Mountain] ⛰️ and [`Sky`][Sky] 🌌 own this phase.
 
 9. **`MainThreadBulkEditsShape.$tryApplyWorkspaceEdit`**
-   ([`Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/MainThread/CreateEffect.rs`](../../../Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/MainThread/CreateEffect.rs)).
+   ([`Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/MainThread/CreateEffect.rs`][Mountain4]).
     - **Action:** [`Cocoon`][Cocoon] 🦋's `Protocol/Relay` maps the shape method
       to `tryApplyWorkspaceEdit` and sends it to [`Mountain`][Mountain] ⛰️.
     - [`Mountain`][Mountain] ⛰️ forwards the edit payload to [`Sky`][Sky] 🌌 as
@@ -181,7 +181,7 @@ sequenceDiagram
       first `false`.
 
 10. **[Sky][Sky] 🌌 applies the edits**
-    ([`Element/Sky/Source/Function/Sky/Bridge/InstallEditorAndOutput.ts`](../../../Element/Sky/Source/Function/Sky/Bridge/InstallEditorAndOutput.ts)).
+    ([`Element/Sky/Source/Function/Sky/Bridge/InstallEditorAndOutput.ts`][Sky2]).
     - **Action:** [`Sky`][Sky] 🌌 receives `sky://workspace/applyEdit`.
     - It normalizes the `WorkspaceEdit` wire shape:
         - `_edits` entries with `_type: 2` are text edits; `_range` uses
@@ -279,7 +279,7 @@ The workspace save methods route through `MainContext` and
 - `Workspace.Save`, `Workspace.SaveAs`, and `saveAll` are round-trip request
   channels; they resolve the extension's awaited promise.
 - `workspace/applyEdit` and `workspace/saveAll` are manual tiles registered in
-  [`Element/Mountain/Configuration/Source/Tile/Layer/Manual_Handle.rs`](../../../Element/Mountain/Configuration/Source/Tile/Layer/Manual_Handle.rs)
+  [`Element/Mountain/Configuration/Source/Tile/Layer/Manual_Handle.rs`][Mountain5]
   (`VSCodeAPI/workspace/applyEdit` and `VSCodeAPI/workspace/saveAll`).
 
 | Extension API               | MainContext shape method                          | Relay wire method       | [Sky][Sky] 🌌 channel       |
@@ -293,23 +293,24 @@ The workspace save methods route through `MainContext` and
 
 ## Related Documentation 📖
 
-- [Workflow](../Workflow.md) - workflow index and per-Element architecture table
-- [Application Startup and Handshake](ApplicationStartupAndHandshake.md) -
+- [Workflow][Workflow] - workflow index and per-Element architecture table
+- [Application Startup and Handshake][WorkflowApplicationStartupAndHandshake] -
   Workflow #1
-- [Opening a File from the UI](OpeningAFileFromTheUI.md) - Workflow #2
-- [Invoking a Language Feature (Hover Provider)](InvokingALanguageFeatureHoverProvider.md) -
-  Workflow #3
-- [Executing a Command from the Command Palette](ExecutingACommandFromTheCommandPalette.md) -
-  Workflow #5
-- [Creating and Interacting with a Webview Panel](CreatingAndInteractingWithAWebviewPanel.md) -
-  Workflow #6
-- [Creating and Interacting with an Integrated Terminal](CreatingAndInteractingWithAnIntegratedTerminal.md) -
-  Workflow #7
-- [User Data Synchronization](UserDataSynchronization.md) - Workflow #9
-- [Running Extension Tests](RunningExtensionTests.md) - Workflow #10
-- [Tier-Gated Implementation Selection](TierGatedImplementationSelection.md) -
-  Workflow #11
-- [InterComponentProtocol](../InterComponentProtocol.md) - Tauri IPC, gRPC, and
+- [Opening a File from the UI][WorkflowOpeningAFileFromTheUI] - Workflow #2
+- [Invoking a Language Feature (Hover
+  Provider)][WorkflowInvokingALanguageFeatureHoverProvider] - Workflow #3
+- [Executing a Command from the Command
+  Palette][WorkflowExecutingACommandFromTheCommandPalette] - Workflow #5
+- [Creating and Interacting with a Webview
+  Panel][WorkflowCreatingAndInteractingWithAWebviewPanel] - Workflow #6
+- [Creating and Interacting with an Integrated
+  Terminal][WorkflowCreatingAndInteractingWithAnIntegratedTerminal] - Workflow
+  #7
+- [User Data Synchronization][WorkflowUserDataSynchronization] - Workflow #9
+- [Running Extension Tests][WorkflowRunningExtensionTests] - Workflow #10
+- [Tier-Gated Implementation
+  Selection][WorkflowTierGatedImplementationSelection] - Workflow #11
+- [InterComponentProtocol][InterComponentProtocol] - Tauri IPC, gRPC, and
   connection lifecycle
 
 ---
@@ -323,21 +324,71 @@ The workspace save methods route through `MainContext` and
 
 ## Reference Links 🔗
 
-[Air]: https://github.com/CodeEditorLand/Air
-[Cache]: https://github.com/CodeEditorLand/Cache
-[Cocoon]: https://github.com/CodeEditorLand/Cocoon
-[Common]: https://github.com/CodeEditorLand/Common
-[Echo]: https://github.com/CodeEditorLand/Echo
+[Air]:
+	https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/README.md
+[Cache]:
+	https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/README.md
+[Cocoon]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/README.md
+[Common]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/README.md
+[Echo]:
+	https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/README.md
 [Editor]: https://github.com/DependencyCodeEditorLand/Editor
-[Exchange]: https://github.com/CodeEditorLand/Exchange
-[Grove]: https://github.com/CodeEditorLand/Grove
+[Exchange]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[Grove]:
+	https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/README.md
 [Land]: https://github.com/CodeEditorLand/Land
-[Maintain]: https://github.com/CodeEditorLand/Maintain
-[Mist]: https://github.com/CodeEditorLand/Mist
-[Mountain]: https://github.com/CodeEditorLand/Mountain
-[Rest]: https://github.com/CodeEditorLand/Rest
-[SideCar]: https://github.com/CodeEditorLand/SideCar
-[Sky]: https://github.com/CodeEditorLand/Sky
-[Vine]: https://github.com/CodeEditorLand/Vine
-[Wind]: https://github.com/CodeEditorLand/Wind
-[Worker]: https://github.com/CodeEditorLand/Worker
+[Maintain]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/README.md
+[Mist]:
+	https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/README.md
+[Mountain]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/README.md
+[Rest]:
+	https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/README.md
+[SideCar]:
+	https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/README.md
+[Sky]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/README.md
+[Vine]:
+	https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/README.md
+[Wind]:
+	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/README.md
+[Worker]:
+	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/README.md
+[Mountain2]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/Track/Effect/CreateEffectForRequest/Workspace/CreateEffect.rs
+[Mountain3]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/Command/Bootstrap/Commands/CommandSaveDocument.rs
+[Cocoon2]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Source/Protocol/Reverse/Route/Value/ReverseNotifications.ts
+[Mountain4]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/Track/Effect/CreateEffectForRequest/MainThread/CreateEffect.rs
+[Sky2]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Source/Function/Sky/Bridge/InstallEditorAndOutput.ts
+[Mountain5]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/Tile/Layer/Manual_Handle.rs
+[Workflow]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow.md
+[WorkflowApplicationStartupAndHandshake]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/ApplicationStartupAndHandshake.md
+[WorkflowOpeningAFileFromTheUI]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/OpeningAFileFromTheUI.md
+[WorkflowInvokingALanguageFeatureHoverProvider]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/InvokingALanguageFeatureHoverProvider.md
+[WorkflowExecutingACommandFromTheCommandPalette]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/ExecutingACommandFromTheCommandPalette.md
+[WorkflowCreatingAndInteractingWithAWebviewPanel]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/CreatingAndInteractingWithAWebviewPanel.md
+[WorkflowCreatingAndInteractingWithAnIntegratedTerminal]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/CreatingAndInteractingWithAnIntegratedTerminal.md
+[WorkflowUserDataSynchronization]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/UserDataSynchronization.md
+[WorkflowRunningExtensionTests]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/RunningExtensionTests.md
+[WorkflowTierGatedImplementationSelection]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/TierGatedImplementationSelection.md
+[InterComponentProtocol]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/InterComponentProtocol.md

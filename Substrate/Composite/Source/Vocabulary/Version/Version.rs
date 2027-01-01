@@ -3,6 +3,7 @@
 /// One numeric `major.minor[.patch]` version.
 #[derive(Debug, Clone)]
 pub struct VersionVersion {
+
 	/// Major component.
 	pub Major:u32,
 

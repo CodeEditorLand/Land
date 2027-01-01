@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Table = Compile::Fn::Fn().expect("the shared lexicon compiles");
 
 	let mut ID_List:Vec<u16> =
@@ -15,6 +16,7 @@ fn Fn() {
 
 	assert_eq!(
 		ID_List,
+
 		(1..=Table.Body.Shape.len() as u16).collect::<Vec<u16>>()
 	);
 }

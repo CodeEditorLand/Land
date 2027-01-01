@@ -15,6 +15,7 @@
 
 #[test]
 fn Fn() {
+
 	let Container = Canonical_Container();
 
 	let Row = Row::DerivedRowType::From_Container(Kind::DerivedKindEnum::Container, &Container);
@@ -57,11 +58,17 @@ fn Fn() {
 	// Invalid slot shapes and values are refused.
 	for (Name, Value) in [
 		("Status", Value::DerivedValueEnum::Text(String::from("Nonsense"))),
+
 		("Measure.Count", Value::DerivedValueEnum::Text(String::from("5"))),
+
 		("Channel.ChannelKind", Value::DerivedValueEnum::Text(String::from("Bogus"))),
+
 		("Facets.NotAFacet", Value::DerivedValueEnum::Text(String::from("x"))),
+
 		("Rule.Bogus", Value::DerivedValueEnum::Text(String::from("x"))),
+
 		("Measure.SupportScore", Value::DerivedValueEnum::Text(String::from("150"))),
+
 		("Body.", Value::DerivedValueEnum::Text(String::from("x"))),
 	] {
 		let mut Bad = Row.clone();
@@ -107,8 +114,11 @@ fn Fn() {
 
 		for Required in [
 			Carrier::Slot::Enum::Identity,
+
 			Carrier::Slot::Enum::Body,
+
 			Carrier::Slot::Enum::Status,
+
 			Carrier::Slot::Enum::Origin,
 		] {
 			assert!(Slots.contains(&Required), "{} declares {Required:?}", Each_Kind.Name());
@@ -137,9 +147,13 @@ fn Fn() {
 
 		Values:vec![
 			Column::DerivedColumn { Name:String::from("Status"), Value:Value::DerivedValueEnum::Text(String::from("Verified")) },
+
 			Column::DerivedColumn { Name:String::from("Total"), Value:Value::DerivedValueEnum::Unsigned(4) },
+
 			Column::DerivedColumn { Name:String::from("Weight"), Value:Value::DerivedValueEnum::Unsigned(2) },
+
 			Column::DerivedColumn { Name:String::from("SupportScore"), Value:Value::DerivedValueEnum::Text(String::from("50")) },
+
 			Column::DerivedColumn { Name:String::from("Reason"), Value:Value::DerivedValueEnum::Text(String::from("route")) },
 		],
 
@@ -185,6 +199,7 @@ fn Fn() {
 }
 
 fn Canonical_Container() -> Row::DerivedContainer {
+
 	Row::DerivedContainer::From_Parts(
 		String::from("Row/1"),
 
@@ -405,6 +420,7 @@ fn Canonical_Container() -> Row::DerivedContainer {
 }
 
 fn Text(Name:&str, Value:&str) -> Column::DerivedColumn {
+
 	Column::DerivedColumn {
 		Name:Name.to_string(),
 
@@ -413,4 +429,5 @@ fn Text(Name:&str, Value:&str) -> Column::DerivedColumn {
 }
 
 use Carrier::{FacetRow, NoticeFacet, NoticeStatus};
+
 use LibraryStore::Derived::{Codec, Column, Kind, Migration, Row, Schema, Slot, Value};

@@ -15,6 +15,7 @@
 
 #[test]
 fn Fn() {
+
 	let One = Span::New::Fn("build", 10, 20);
 
 	assert_eq!(Span::Ticks::Fn(&One), 10);
@@ -27,9 +28,11 @@ fn Fn() {
 
 	assert_eq!(
 		Evidential::Record::Row::Line(&Evidential::Record::Row::New(Word::Done, &["a"])),
+
 		"done\ta"
 	);
 }
 
 use Evidential::Record::Word::Enum::RecordWord as Word;
+
 use Pulse::Span;

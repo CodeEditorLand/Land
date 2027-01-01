@@ -24,11 +24,16 @@ use Carrier::{
 };
 
 fn Descriptor(TypeID: &str, Name: &str, Family: TypeFamily::Enum, Category: TypeCategory::Enum, MetaType: MetaType::Enum, Role: TypeRole::Enum, Capability_Value: Capability::Enum) -> TypeDescriptor {
+
 	TypeDescriptor::New(
 		TypeID.to_string(),
+
 		Name.to_string(),
+
 		Family,
+
 		Category,
+
 		MetaType,
 	)
 	.With_Role(Role)
@@ -36,37 +41,55 @@ fn Descriptor(TypeID: &str, Name: &str, Family: TypeFamily::Enum, Category: Type
 }
 
 fn Container_Type() -> TypeDescriptor {
+
 	Descriptor(
 		"Type:Container",
+
 		"Container",
+
 		TypeFamily::Enum::Structure,
+
 		TypeCategory::Enum::Container,
+
 		MetaType::Enum::Structure,
+
 		TypeRole::Enum::Container,
+
 		Capability::Enum::Contain,
 	)
 	.With_Relation(TypeRelationRow::Struct::New(
 		String::from("Type:Container"),
+
 		String::from("Type:Notice"),
+
 		TypeRelation::Enum::Contains,
+
 		String::from("contains"),
 	))
 }
 
 fn Notice_Type() -> TypeDescriptor {
+
 	Descriptor(
 		"Type:Notice",
+
 		"Notice",
+
 		TypeFamily::Enum::Information,
+
 		TypeCategory::Enum::Notice,
+
 		MetaType::Enum::Information,
+
 		TypeRole::Enum::Subject,
+
 		Capability::Enum::Notify,
 	)
 }
 
 #[test]
 fn Resolve_Registry_And_Reject_Cycles() {
+
 	let Empty = TypeRegistry::New();
 
 	assert!(Empty.Is_Empty());
@@ -111,11 +134,17 @@ fn Resolve_Registry_And_Reject_Cycles() {
 
 	Registry.Register(Descriptor(
 		"Type:Container",
+
 		"ContainerRenamed",
+
 		TypeFamily::Enum::Structure,
+
 		TypeCategory::Enum::Container,
+
 		MetaType::Enum::Structure,
+
 		TypeRole::Enum::Container,
+
 		Capability::Enum::Contain,
 	));
 
@@ -127,11 +156,17 @@ fn Resolve_Registry_And_Reject_Cycles() {
 
 	let Orphan = TypeRegistry::From_Descriptors(vec![Descriptor(
 		"Type:Orphan",
+
 		"Orphan",
+
 		TypeFamily::Enum::Structure,
+
 		TypeCategory::Enum::Container,
+
 		MetaType::Enum::Structure,
+
 		TypeRole::Enum::Container,
+
 		Capability::Enum::Contain,
 	)
 	.With_Parent(String::from("Type:Missing"))]);
@@ -141,10 +176,14 @@ fn Resolve_Registry_And_Reject_Cycles() {
 	let Unresolved_Target = TypeRegistry::From_Descriptors(vec![Container_Type()
 		.With_Relation(TypeRelationRow::Struct::New(
 			String::from("Type:Container"),
+
 			String::from("Type:Missing"),
+
 			TypeRelation::Enum::RefersTo,
+
 			String::from("missing"),
 		)),
+
 		Notice_Type(),
 	]);
 
@@ -152,8 +191,11 @@ fn Resolve_Registry_And_Reject_Cycles() {
 
 	let Cyclic = TypeRegistry::From_Descriptors(vec![Container_Type(), Notice_Type().With_Relation(TypeRelationRow::Struct::New(
 		String::from("Type:Notice"),
+
 		String::from("Type:Container"),
+
 		TypeRelation::Enum::Contains,
+
 		String::from("cycle"),
 	))]);
 
@@ -161,13 +203,19 @@ fn Resolve_Registry_And_Reject_Cycles() {
 
 	let Hierarchy_Cycle = TypeRegistry::From_Descriptors(vec![Container_Type().With_Relation(TypeRelationRow::Struct::New(
 		String::from("Type:Container"),
+
 		String::from("Type:Notice"),
+
 		TypeRelation::Enum::IsA,
+
 		String::from("is-a"),
 	)), Notice_Type().With_Relation(TypeRelationRow::Struct::New(
 		String::from("Type:Notice"),
+
 		String::from("Type:Container"),
+
 		TypeRelation::Enum::IsA,
+
 		String::from("is-a"),
 	))]);
 

@@ -48,8 +48,10 @@
 
 /// Builds one typed Container row Kind and its alias from a shared typed body.
 macro_rules! Define_Container_Row {
+
 	($Kind:ident, $Label:expr, $Body:ty, $Alias:ident $(, $Validate:path)?) => {
 		$crate::Define_Container_Kind!($Kind, $Label, $Body $(, $Validate)?);
+
 		/// Typed Container row alias.
 		pub type $Alias = $crate::Container<$Kind>;
 	};

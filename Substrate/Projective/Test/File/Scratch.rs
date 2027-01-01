@@ -19,6 +19,7 @@ pub mod New;
 pub mod Path;
 
 pub(super) struct FileScratch {
+
 	pub(super) Root:PathBuf,
 }
 

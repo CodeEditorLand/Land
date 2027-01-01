@@ -2,6 +2,7 @@
 
 /// One generic artifact generation run.
 pub struct ArtifactMachine<K:Kind_Trait> {
+
 	/// The current authored lifecycle state.
 	pub State:String,
 

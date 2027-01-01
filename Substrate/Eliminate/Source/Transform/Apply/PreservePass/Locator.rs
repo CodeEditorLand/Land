@@ -2,6 +2,7 @@
 
 /// The visitor that finds the one statement read of the const.
 pub(super) struct PreservePassLocator<'a> {
+
 	/// The const's name.
 	pub(super) Name:&'a str,
 

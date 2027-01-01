@@ -2,6 +2,7 @@
 
 /// The transformer that removes single-use bindings.
 pub(super) struct ApplyRewrite<'a> {
+
 	/// True when at least one binding was removed.
 	pub(super) Changed:bool,
 

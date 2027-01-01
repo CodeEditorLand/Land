@@ -11,6 +11,7 @@
 
 /// The ISO-8601 UTC instant for seconds since the Unix epoch.
 pub fn Fn(Seconds:i64) -> String {
+
 	let Days = Seconds.div_euclid(86_400);
 
 	let Rest = Seconds.rem_euclid(86_400);
@@ -19,8 +20,11 @@ pub fn Fn(Seconds:i64) -> String {
 
 	format!(
 		"{Year:04}-{Month:02}-{Day:02}T{:02}:{:02}:{:02}Z",
+
 		Rest / 3600,
+
 		(Rest % 3600) / 60,
+
 		Rest % 60
 	)
 }

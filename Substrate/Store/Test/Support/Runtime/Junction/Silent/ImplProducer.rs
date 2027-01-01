@@ -5,6 +5,7 @@
 //! - `Producer::JunctionProducer` counts calls and reports success without publishing.
 
 impl Producer_Trait for JunctionSilent {
+
 	fn Produce(
 		&self,
 

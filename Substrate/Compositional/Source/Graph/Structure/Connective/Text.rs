@@ -2,6 +2,7 @@
 
 /// The canonical graph text that the digest covers.
 pub fn Fn(Connective:&super::Struct) -> String {
+
 	Canonical(&Connective.Body.Nodes, &Connective.Body.Connections)
 }
 

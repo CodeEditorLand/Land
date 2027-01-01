@@ -15,10 +15,12 @@
 
 /// Encode one metadata row as canonical typed binary `LTF1` bytes.
 pub fn Encode(Key:&str, Value:&serde_json::Value) -> Result<Vec<u8>, String> {
+
 	Tabular::Record::Codec::Encode_Value(Key, Value)
 }
 
 /// Decode one metadata row from canonical typed binary `LTF1` bytes (or legacy JSON bytes).
 pub fn Decode(Bytes:&[u8]) -> Result<serde_json::Value, String> {
+
 	Tabular::Record::Codec::Decode_Value(Bytes)
 }

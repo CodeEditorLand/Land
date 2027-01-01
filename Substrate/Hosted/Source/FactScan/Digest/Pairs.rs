@@ -14,6 +14,7 @@
 
 /// The digest of a key-sorted `(String, String)` table.
 pub fn Fn(Table:&bbtree::unsync::BBTreeMap<String, String>) -> String {
+
 	let mut Stream = crate::Digest::Stream::DigestStream::New();
 
 	for (Key, Value) in Table {

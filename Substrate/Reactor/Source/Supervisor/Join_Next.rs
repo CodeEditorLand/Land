@@ -29,7 +29,9 @@ use super::{ChildExit, ChildOutcome};
 impl<T> super::Supervisor<T>
 where
 	T: Send + 'static,
+
 {
+
 	/// Await the next terminal child exit after applying restarts.
 	pub async fn join_next(&mut self) -> Option<ChildExit<T>> {
 		loop {
@@ -67,8 +69,10 @@ where
 				let mut record = self.untrack(&task_id)?;
 
 				if error.is_panic()
+
 					&& record.restarts < record.max_restarts
 					&& record.factory.is_some()
+
 				{
 					record.restarts += 1;
 

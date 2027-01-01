@@ -11,22 +11,31 @@
 
 #[test]
 fn Fn() {
+
 	let Fixture = Fixture::New("keyed");
 
 	let First = LibraryStore::Runtime::Publish::Fn(
 		&Fixture.Store(),
+
 		"Rest",
+
 		"Tree",
+
 		&Fixture.Tree(),
+
 		"Server",
 	)
 	.expect("publishes");
 
 	let Second = LibraryStore::Runtime::Publish::Fn(
 		&Fixture.Store(),
+
 		"Sky",
+
 		"Pages",
+
 		&Fixture.Tree(),
+
 		"Server",
 	)
 	.expect("publishes");
@@ -42,7 +51,9 @@ fn Fn() {
 
 	assert_eq!(
 		Some(&Present),
+
 		All.iter().find(|Each| Each.Element == "Rest" && Each.Kind == "Tree"),
+
 		"the keyed lookup equals the full-read row"
 	);
 
@@ -50,14 +61,18 @@ fn Fn() {
 		LibraryStore::Runtime::Ask::One::Fn(&Fixture.Store(), "Sky", "Pages")
 			.expect("asks one")
 			.expect("the second pair is present"),
+
 		Second,
+
 		"the keyed lookup selects the asked key, not the first row"
 	);
 
 	assert_eq!(
 		LibraryStore::Runtime::Ask::One::Fn(&Fixture.Store(), "Rest", "Absent")
 			.expect("asks one"),
+
 		None,
+
 		"an absent pair answers None"
 	);
 
@@ -69,11 +84,13 @@ fn Fn() {
 
 	assert!(
 		Missing_Fault.contains("store absent"),
+
 		"the absent-store refusal is named, got: {Missing_Fault}"
 	);
 
 	assert!(
 		Missing_Fault.contains(&Missing.display().to_string()),
+
 		"the absent-store refusal names the store, got: {Missing_Fault}"
 	);
 
@@ -87,6 +104,7 @@ fn Fn() {
 
 	let Missing_Element = format!(
 		r#"{{"Schema":"{}","Element":"","Kind":"Tree","At":"tree","Digest":"d","Variant":""}}"#,
+
 		LibraryStore::Runtime::Publish::SCHEMA::Const
 	);
 
@@ -98,9 +116,13 @@ fn Fn() {
 
 	let Valid = LibraryStore::Runtime::Publish::Fn(
 		&Isolated.Store(),
+
 		"Sky",
+
 		"Pages",
+
 		&Isolated.Tree(),
+
 		"Server",
 	)
 	.expect("publishes beside the malformed row");
@@ -115,7 +137,9 @@ fn Fn() {
 	assert_eq!(
 		LibraryStore::Runtime::Ask::One::Fn(&Isolated.Store(), "Sky", "Absent")
 			.expect("the absent key is answered"),
+
 		None,
+
 		"a keyed miss does not parse a malformed row under another key"
 	);
 
@@ -128,18 +152,22 @@ fn Fn() {
 
 	assert_eq!(
 		Keyed_Fault, Full_Fault,
+
 		"the keyed read reports the same fault as the full read"
 	);
 
 	let Junction = LibraryStore::Runtime::Junction::Fn(
 		&Isolated.Store(),
+
 		&Need("Sky", "Pages", "Server"),
 	)
 	.expect("the one-need junction reads the valid key");
 
 	assert_eq!(
 		Junction.State,
+
 		LibraryStore::Runtime::Junction::State::JunctionStateEnum::Closed,
+
 		"the one-need junction does not parse the malformed row under another key"
 	);
 }
@@ -147,6 +175,7 @@ fn Fn() {
 /// A malformed record under the asked key is refused by both readers with the
 /// same fault.
 fn Malformed(Name:&str, Bytes:&[u8]) {
+
 	let Fixture = Fixture::New(Name);
 
 	Write_Raw(&Fixture.Store(), &[("Rest/Tree", Bytes)]);
@@ -160,12 +189,14 @@ fn Malformed(Name:&str, Bytes:&[u8]) {
 
 	assert_eq!(
 		Keyed, Full,
+
 		"the keyed read reports the same fault as the full read"
 	);
 }
 
 /// Write raw rows into a fresh store so a malformed record can be exercised.
 fn Write_Raw(Store:&Path, Rows:&[(&str, &[u8])]) {
+
 	let Inner = redb::Database::create(Store).expect("store");
 
 	let Write = Inner.begin_write().expect("write");

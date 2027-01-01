@@ -11,6 +11,7 @@
 
 /// Joins lines and terminates the block with one newline.
 pub fn Fn(Lines:&[String]) -> String {
+
 	if Lines.is_empty() {
 		return String::new();
 	}

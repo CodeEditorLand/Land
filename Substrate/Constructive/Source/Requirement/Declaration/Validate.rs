@@ -15,20 +15,26 @@
 
 /// Refuse an incomplete or duplicate requirement declaration.
 pub fn Fn(Specs:&[super::Spec::DeclarationSpec]) -> Result<(), String> {
+
 	let mut Seen = bbtree::unsync::BBTreeSet::new();
 
 	for Each in Specs {
 		for (Field, Value) in [
 			("ID", Each.ID),
+
 			("Subject", Each.Subject),
+
 			("Predicate", Each.Predicate),
+
 			("Expected", Each.Expected),
+
 			("Gate", Each.Gate),
 		] {
 			match Value.trim().is_empty() {
 				true => {
 					return Err(format!(
 						"requirement `{}` has an empty {Field}",
+
 						Each.ID
 					));
 				},
@@ -43,6 +49,7 @@ pub fn Fn(Specs:&[super::Spec::DeclarationSpec]) -> Result<(), String> {
 			false => {
 				return Err(format!(
 					"requirement `{}` is declared twice",
+
 					Each.ID
 				));
 			},
@@ -102,9 +109,13 @@ mod Tests {
 	fn Refuse_Empty_Fields_By_Name() {
 		for (Field, Each) in [
 			("Subject", Spec { Subject:"   ", ..Valid("No_Subject") }),
+
 			("Gate", Spec { Gate:"", ..Valid("No_Gate") }),
+
 			("ID", Spec { ID:"", ..Valid("x") }),
+
 			("Predicate", Spec { Predicate:" ", ..Valid("P") }),
+
 			("Expected", Spec { Expected:"\t", ..Valid("E") }),
 		] {
 			let Row = crate::Carrier::Requirement_From(&Each);

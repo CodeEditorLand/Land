@@ -37,6 +37,7 @@ pub mod Sources;
 /// Evaluate the built-in checks against the store and replace the diagnostics
 /// table when the findings changed.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	// One read snapshot for every leaf: each family read primitive, the
 	// diagnostics read and the evidence readers join this scope, so the run
 	// opens the store read-only once. Inside a reducer transaction the reads

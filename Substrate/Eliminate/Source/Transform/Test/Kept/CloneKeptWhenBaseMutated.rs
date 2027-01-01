@@ -2,6 +2,7 @@
 
 #[test]
 fn CloneKeptWhenBaseMutated() {
+
 	AssertUnchanged("fn f() { let X = A.clone(); A.push(1); g(X); }");
 }
 

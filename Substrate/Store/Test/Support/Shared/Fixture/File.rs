@@ -6,6 +6,7 @@
 //!   creating parents as needed, and returns the path.
 
 impl SharedFixture {
+
 	/// Write `<Text>` to `<Root>/<Relative>`, creating parents as needed, and
 	/// return the path.
 	///

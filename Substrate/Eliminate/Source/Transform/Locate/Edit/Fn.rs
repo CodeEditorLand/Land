@@ -2,6 +2,7 @@
 
 /// Apply the edits in one pass, or refuse the whole set.
 pub fn Fn(Source:&str, Edits:&[LocateEdit]) -> Option<String> {
+
 	let mut Sorted = Edits.to_vec();
 
 	Sorted.sort_by_key(|Each| Each.Start);
@@ -22,7 +23,9 @@ pub fn Fn(Source:&str, Edits:&[LocateEdit]) -> Option<String> {
 		}
 
 		match Source.is_char_boundary(Each.Start)
+
 			&& Source.is_char_boundary(Each.End)
+
 		{
 			true => {},
 

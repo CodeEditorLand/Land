@@ -11,6 +11,7 @@
 
 /// Clone the most recent captured record for `<Stage>`.
 pub fn Fn(Stage:&str) -> Record {
+
 	super::CAPTURED
 		.lock()
 		.unwrap_or_else(|Each| Each.into_inner())

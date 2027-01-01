@@ -27,10 +27,10 @@
 
 Every env var that shapes a filesystem path, controls log volume, or affects the
 bundle identifier, grouped by role. This cross-references the canonical
-[`EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/EnvironmentVariables.md)
-registry and lives here in filesystem-footprint terms.
+[`EnvironmentVariables.md`][EnvironmentVariables] registry and lives here in
+filesystem-footprint terms.
 
-[Back to Filesystem Footprint index](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint.md)
+[Back to Filesystem Footprint index][FilesystemFootprint]
 
 ---
 
@@ -51,8 +51,7 @@ registry and lives here in filesystem-footprint terms.
 
 ## Naming Convention 📐
 
-Per
-[`EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/EnvironmentVariables.md):
+Per [`EnvironmentVariables.md`][EnvironmentVariables]:
 
 - **Single-word PascalCase verbs**, such as `Lodge`, `Extend`, `Record`,
   `Trace`, `Browser`, and `Electron`.
@@ -94,9 +93,9 @@ These redirect where [`Land`][Land] 🏞️ reads or writes on disk.
 | `Probe`                         | Add a development extensions path.                                                                                 | same reader                                                                                                                                                                                                                                                                                                                | unset                                        |
 | `Ship`                          | Replace the built-in extension source directory.                                                                   | same reader                                                                                                                                                                                                                                                                                                                | executable-relative probe chain              |
 | `Skip`                          | When `1` or `true`, skip all built-in extension scan paths; user, `Extend`, and `Probe` still run.                 | same reader                                                                                                                                                                                                                                                                                                                | unset                                        |
-| `MOUNTAIN_DIR`                  | Override the [`Mountain`][Mountain] ⛰️ Element root for builds.                                                    | `Element/Maintain/BuildVariable/Source/Identity/DirEnvironmentVariable.rs`                                                                                                                                                                                                                | `Element/Mountain`                           |
-| `MOUNTAIN_BUNDLE_ID_PREFIX`     | Reverse-domain prefix of the generated bundle identifier.                                                          | `Element/Maintain/BuildVariable/Source/Identity/PrefixEnvironmentVariable.rs`                                                                                                                                                                                                             | `land.editor.binary`                         |
-| `MOUNTAIN_ORIGINAL_BASE_NAME`   | Base product name segment in the generated identifier.                                                             | `Element/Maintain/BuildVariable/Source/Identity/NameEnvironmentVariable.rs`                                                                                                                                                                                                               | [`Mountain`][Mountain] ⛰️                    |
+| `MOUNTAIN_DIR`                  | Override the [`Mountain`][Mountain] ⛰️ Element root for builds.                                                    | `Element/Maintain/BuildVariable/Source/Identity/DirEnvironmentVariable.rs`                                                                                                                                                                                                                                                 | `Element/Mountain`                           |
+| `MOUNTAIN_BUNDLE_ID_PREFIX`     | Reverse-domain prefix of the generated bundle identifier.                                                          | `Element/Maintain/BuildVariable/Source/Identity/PrefixEnvironmentVariable.rs`                                                                                                                                                                                                                                              | `land.editor.binary`                         |
+| `MOUNTAIN_ORIGINAL_BASE_NAME`   | Base product name segment in the generated identifier.                                                             | `Element/Maintain/BuildVariable/Source/Identity/NameEnvironmentVariable.rs`                                                                                                                                                                                                                                                | [`Mountain`][Mountain] ⛰️                    |
 | `HOME` / `USERPROFILE`          | Fallback when `dirs::home_dir()` returns `None`. Last-resort home resolution.                                      | `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Utilities/Path/FiddeeRoot.rs`, `Element/Mountain/Configuration/Source/IPC/DevLog/Path/AppDataPrefix/DetectAppDataPrefix.rs`                                                                                                                          | OS-provided                                  |
 | `VSCODE_APP_ROOT`               | [`Mountain`][Mountain] ⛰️ reads this to surface as `vscode.env.appRoot`.                                           | `Element/Grove/Configuration/Source/API/VSCode/ExtensionSurface/Environment/Methods/Identity/AppRoot.rs`                                                                                                                                                                                                                   | set by [`Mountain`][Mountain] at boot        |
 | `ZDOTDIR`                       | Overridden per zsh terminal launch with the temp dir from `Compute.rs`. Original preserved in `LAND_ORIG_ZDOTDIR`. | `Element/Mountain/Configuration/Source/Environment/Runtime/Terminal/Computation/Compute.rs`                                                                                                                                                                                                                                | user-set                                     |
@@ -145,9 +144,8 @@ Trace=lifecycle,ipc,extensions,storage,storage-verbose,terminal,workspaces,works
 - Drops the `*-verbose` volume for tags not listed.
 - Keeps the storage, workspace, and lifecycle events needed to diagnose
   filesystem issues.
-- See section `Trace` of
-  [`EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/EnvironmentVariables.md)
-  for the full tag list.
+- See section `Trace` of [`EnvironmentVariables.md`][EnvironmentVariables] for
+  the full tag list.
 
 ---
 
@@ -203,9 +201,8 @@ Build-time env via `import.meta.env`, baked into the bundle by `Vite`'s
 ## Tier-Gating Build Env 🎚️
 
 Subset of the broader tier system that touches paths, logs, or storage routing.
-See section Tier of
-[`EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/EnvironmentVariables.md)
-for the full catalog.
+See section Tier of [`EnvironmentVariables.md`][EnvironmentVariables] for the
+full catalog.
 
 | Variable                    | Path or log effect                                                                                                                                                                         | Default                |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------- |
@@ -227,8 +224,8 @@ These change the [`Maintain`][Maintain] 💪🏻 bundle identifier, the long
 `land.editor.binary....mountain` string that is the leaf of every per-bundle
 path. They are read at **build time only**, not at runtime.
 
-| Variable                      | Affects bundle identifier?           | Reader                                                                                                          |
-| ----------------------------- | ------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| Variable                      | Affects bundle identifier?           | Reader                                                                         |
+| ----------------------------- | ------------------------------------ | ------------------------------------------------------------------------------ |
 | `Browser`                     | yes, adds `.browser.`                | `Element/Maintain/BuildVariable/Source/Flavour/BrowserEnvironmentVariable.rs`  |
 | `Bundle`                      | yes, adds `.bundle.`                 | `Element/Maintain/BuildVariable/Source/Flavour/BundleEnvironmentVariable.rs`   |
 | `Clean`                       | yes, adds `.clean.`                  | `Element/Maintain/BuildVariable/Source/Flavour/CleanEnvironmentVariable.rs`    |
@@ -283,18 +280,15 @@ Maintain Build --Variant Mountain
 
 ## Related Documentation 📚
 
-- [`EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/EnvironmentVariables.md) -
-  canonical registry with full descriptions, tier-gating rules, and multi-file
-  `.env` system docs.
-- [`UserDotfile.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md) -
-  what `Lodge`, `Extend`, `Probe`, `Ship`, `Skip`, `LAND_STORAGE_HOME`, and
-  `LAND_LOGS_DIR` shape.
-- [`PlatformPaths.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PlatformPaths.md) -
-  what `XDG_*`, `APPDATA`, `LOCALAPPDATA`, and `TMPDIR` shape per OS.
-- [`PerElement.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md) -
-  which Element reads each env var.
-- [`FilesystemFootprint.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint.md) -
-  the ownership-domain index.
+- [`EnvironmentVariables.md`][EnvironmentVariables] - canonical registry with
+  full descriptions, tier-gating rules, and multi-file `.env` system docs.
+- [`UserDotfile.md`][FilesystemFootprintUserDotfile] - what `Lodge`, `Extend`,
+  `Probe`, `Ship`, `Skip`, `LAND_STORAGE_HOME`, and `LAND_LOGS_DIR` shape.
+- [`PlatformPaths.md`][FilesystemFootprintPlatformPaths] - what `XDG_*`,
+  `APPDATA`, `LOCALAPPDATA`, and `TMPDIR` shape per OS.
+- [`PerElement.md`][FilesystemFootprintPerElement] - which Element reads each
+  env var.
+- [`FilesystemFootprint.md`][FilesystemFootprint] - the ownership-domain index.
 
 ---
 
@@ -307,21 +301,47 @@ Maintain Build --Variant Mountain
 
 ## Reference Links 🔗
 
-[Air]: https://github.com/CodeEditorLand/Air
-[Cache]: https://github.com/CodeEditorLand/Cache
-[Cocoon]: https://github.com/CodeEditorLand/Cocoon
-[Common]: https://github.com/CodeEditorLand/Common
-[Echo]: https://github.com/CodeEditorLand/Echo
+[Air]:
+	https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/README.md
+[Cache]:
+	https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/README.md
+[Cocoon]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/README.md
+[Common]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/README.md
+[Echo]:
+	https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/README.md
 [Editor]: https://github.com/DependencyCodeEditorLand/Editor
-[Exchange]: https://github.com/CodeEditorLand/Exchange
-[Grove]: https://github.com/CodeEditorLand/Grove
+[Exchange]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[Grove]:
+	https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/README.md
 [Land]: https://github.com/CodeEditorLand/Land
-[Maintain]: https://github.com/CodeEditorLand/Maintain
-[Mist]: https://github.com/CodeEditorLand/Mist
-[Mountain]: https://github.com/CodeEditorLand/Mountain
-[Rest]: https://github.com/CodeEditorLand/Rest
-[SideCar]: https://github.com/CodeEditorLand/SideCar
-[Sky]: https://github.com/CodeEditorLand/Sky
-[Vine]: https://github.com/CodeEditorLand/Vine
-[Wind]: https://github.com/CodeEditorLand/Wind
-[Worker]: https://github.com/CodeEditorLand/Worker
+[Maintain]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/README.md
+[Mist]:
+	https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/README.md
+[Mountain]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/README.md
+[Rest]:
+	https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/README.md
+[SideCar]:
+	https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/README.md
+[Sky]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/README.md
+[Vine]:
+	https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/README.md
+[Wind]:
+	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/README.md
+[Worker]:
+	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/README.md
+[EnvironmentVariables]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/EnvironmentVariables.md
+[FilesystemFootprint]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint.md
+[FilesystemFootprintUserDotfile]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md
+[FilesystemFootprintPlatformPaths]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/PlatformPaths.md
+[FilesystemFootprintPerElement]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md

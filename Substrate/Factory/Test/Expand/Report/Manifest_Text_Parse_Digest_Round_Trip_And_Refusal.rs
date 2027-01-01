@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Empty_Manifest = Report::Manifest::ReportManifest::New();
 
 	assert_eq!(Empty_Manifest.Len(), 0);
@@ -23,23 +24,37 @@ fn Fn() {
 
 	Manifest.Push(Report::Record::New::Fn(
 		Word::Expanded,
+
 		"Texted",
+
 		3,
+
 		"Source/Library.rs:1:1",
+
 		"Target/Out.rs:1:1",
+
 		"Provider",
+
 		"in",
+
 		"out",
 	));
 
 	Manifest.Push(Report::Record::New::Fn(
 		Word::Shape,
+
 		"Or",
+
 		0,
+
 		"Source/Library.rs:9:5",
+
 		"",
+
 		"authored",
+
 		"digest-in",
+
 		"digest-out",
 	));
 
@@ -71,6 +86,7 @@ fn Fn() {
 
 	assert_eq!(
 		Report::Manifest::ReportManifest::Parse(&Padded).expect("blank lines"),
+
 		Manifest
 	);
 
@@ -91,12 +107,19 @@ fn Fn() {
 
 	Other.Push(Report::Record::New::Fn(
 		Word::Expanded,
+
 		"Texted",
+
 		3,
+
 		"Source/Library.rs:1:1",
+
 		"Target/Out.rs:1:1",
+
 		"Provider",
+
 		"in",
+
 		"changed",
 	));
 
@@ -104,4 +127,5 @@ fn Fn() {
 }
 
 use Evidential::Record::Word::Enum::RecordWord as Word;
+
 use Factory::Report;

@@ -17,6 +17,7 @@
 /// One typed file operation.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum PortRequestEnum {
+
 	/// Read the whole file as bytes.
 	Read(PathBuf),
 
@@ -107,6 +108,7 @@ pub enum PortRequestEnum {
 }
 
 impl PortRequestEnum {
+
 	/// The operation this request names.
 	pub fn Kind(&self) -> Kind {
 		match self {
@@ -142,14 +144,23 @@ impl PortRequestEnum {
 	pub fn Path(&self) -> &Path {
 		match self {
 			Self::Read(Path)
+
 			| Self::Stat(Path)
+
 			| Self::Link_Stat(Path)
+
 			| Self::Read_Directory(Path)
+
 			| Self::Canonical(Path)
+
 			| Self::Exists(Path)
+
 			| Self::Write { Path, .. }
+
 			| Self::Atomic_Replace { Path, .. }
+
 			| Self::Create_Directory { Path, .. }
+
 			| Self::Delete { Path, .. } => Path,
 
 			Self::Glob { Root, .. } => Root,

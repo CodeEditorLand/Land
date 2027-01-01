@@ -25,43 +25,79 @@
 //!   Maintain Validate/Gate wiring lives in Element/Maintain.
 
 pub mod CertificateRow;
+
 pub mod ConformanceRow;
+
 mod Description;
+
 mod Descriptor;
+
 mod Digest;
+
 pub mod EquivalenceRow;
+
 pub mod EvidenceRow;
+
 mod Operation;
+
 pub mod ParityRow;
+
 mod Projection;
+
 pub mod RealizationRow;
+
 mod Register;
+
 mod Report;
+
 pub mod RootConfig;
+
 mod Root;
+
 mod Scope;
+
 mod Seed;
+
 mod Stability;
+
 mod Validation;
 
 pub use CertificateRow::*;
+
 pub use ConformanceRow::*;
+
 pub use Description::*;
+
 pub use Descriptor::*;
+
 pub use Digest::*;
+
 pub use EquivalenceRow::*;
+
 pub use EvidenceRow::*;
+
 pub use Operation::*;
+
 pub use ParityRow::*;
+
 pub use Projection::*;
+
 pub use RealizationRow::*;
+
 pub use Register::*;
+
 pub use Report::*;
+
 pub use Root::*;
+
 pub use Scope::{RequiredContainer, ScopeKind, ScopeRow};
+
 pub use Scope::Scope as SolutionScope;
+
 pub use Seed::*;
+
 pub use Stability::*;
+
 pub use Validation::*;
 
 #[cfg(test)]

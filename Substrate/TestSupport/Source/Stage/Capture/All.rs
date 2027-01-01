@@ -11,6 +11,7 @@
 
 /// Clone every captured stage record in capture order.
 pub fn Fn() -> Vec<Record> {
+
 	super::CAPTURED
 		.lock()
 		.unwrap_or_else(|Each| Each.into_inner())

@@ -2,6 +2,7 @@
 
 /// The union of two graph rows: nodes and connections folded together.
 pub fn Fn(Connective:&super::Struct, Other:&super::Struct) -> Result<super::Struct, Fold_Error> {
+
 	let mut Nodes = Connective.Body.Nodes.clone();
 
 	Nodes.extend(Other.Body.Nodes.iter().cloned());

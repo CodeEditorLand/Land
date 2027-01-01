@@ -15,14 +15,23 @@
 //! - Data only; classification groups live in `Classification::GROUPS`, validation in `Validation`.
 
 pub mod CommonCore;
+
 pub mod Common;
+
 pub mod CarrierCore;
+
 pub mod Substrate;
+
 pub mod Maintain;
+
 pub mod Rest;
+
 pub mod Mountain;
+
 pub mod Elements;
+
 pub mod TypeScript;
+
 pub mod Generated;
 
 /// One manifest shard row.
@@ -32,11 +41,14 @@ pub mod ShardRow {
 	pub struct Struct {
 		/// Stable shard id.
 		pub ID: &'static str,
+
 		/// Owning owner label.
 		pub Owner: &'static str,
+
 		/// Static rows of the shard.
 		pub Entries: &'static [super::super::Entry::MigrationEntry::Struct],
 	}
+
 	impl Struct {
 		/// Row count derived from the shard's static rows.
 		pub fn Len(&self) -> usize { self.Entries.len() }
@@ -46,14 +58,23 @@ pub mod ShardRow {
 /// Every manifest shard in deterministic order.
 pub static SHARDS: &[ShardRow::Struct] = &[
 	ShardRow::Struct { ID: "CommonCore", Owner: "Element/Common (core Notice/Surface/Ontology + TS Container/Ontology projections)", Entries: CommonCore::ENTRIES },
+
 	ShardRow::Struct { ID: "Common", Owner: "Element/Common (domain contracts and DTOs)", Entries: Common::ENTRIES },
+
 	ShardRow::Struct { ID: "CarrierCore", Owner: "Substrate/Carrier (Container/Carrier/Ontology core)", Entries: CarrierCore::ENTRIES },
+
 	ShardRow::Struct { ID: "Substrate", Owner: "Substrate (Hosted/Reactor/Store/Tabular/Fact and other Substrates)", Entries: Substrate::ENTRIES },
+
 	ShardRow::Struct { ID: "Maintain", Owner: "Element/Maintain", Entries: Maintain::ENTRIES },
+
 	ShardRow::Struct { ID: "Rest", Owner: "Element/Rest", Entries: Rest::ENTRIES },
+
 	ShardRow::Struct { ID: "Mountain", Owner: "Element/Mountain", Entries: Mountain::ENTRIES },
+
 	ShardRow::Struct { ID: "Elements", Owner: "Elements (Air/Cocoon/Grove/Sky/Vine/Water/Wind/Worker/Cache/Echo/Exchange/Mist/SideCar) + TelemetryStack/ConsoleViewer", Entries: Elements::ENTRIES },
+
 	ShardRow::Struct { ID: "TypeScript", Owner: "TypeScript/JavaScript declarations outside the core projections", Entries: TypeScript::ENTRIES },
+
 	ShardRow::Struct { ID: "Generated", Owner: "Generated Rust projections (Maintain Codegen / build-generated)", Entries: Generated::ENTRIES },
 ];
 
@@ -64,9 +85,12 @@ pub static CANONICAL_TARGETS: &[&str] = &[
 
 /// Lazily iterates every manifest row in shard order.
 pub fn Iter() -> impl Iterator<Item = &'static super::Entry::MigrationEntry::Struct> { SHARDS.iter().flat_map(|Shard| Shard.Entries.iter()) }
+
 /// Collects every manifest row in shard order.
 pub fn Entries() -> Vec<super::Entry::MigrationEntry::Struct> { Iter().copied().collect() }
+
 /// Number of manifest rows across every shard.
 pub fn Len() -> usize { Iter().count() }
+
 /// Whether one name resolves to a manifest type or a canonical target.
 pub fn Resolves(Name: &str) -> bool { CANONICAL_TARGETS.contains(&Name) || Iter().any(|Each| Each.Old_Name() == Name || Each.CanonicalName == Name) }

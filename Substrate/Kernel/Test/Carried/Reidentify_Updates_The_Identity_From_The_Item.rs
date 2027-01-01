@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let One = Carried::New(2u32, 3u32);
 
 	let Fresh = One.Reidentify(|Each| *Each * 2);

@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert!(Fn::Fn(&ParseExpr("Opts { a: 1, b: 2 }"), 100));
 }
 

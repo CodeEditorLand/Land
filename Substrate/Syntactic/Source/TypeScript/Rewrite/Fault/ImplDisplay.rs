@@ -1,6 +1,7 @@
 //! # Syntactic::TypeScript::Rewrite::Fault::ImplDisplay: display for rewrite faults
 
 impl fmt::Display for super::RewriteFaultEnum {
+
 	fn fmt(&self, Form:&mut fmt::Formatter<'_>) -> fmt::Result {
 		match self {
 			Fault::Parse(Diagnostics) => {
@@ -11,6 +12,7 @@ impl fmt::Display for super::RewriteFaultEnum {
 
 				write!(
 					Form,
+
 					"TypeScript rewrite refused: source does not parse: {First}"
 				)
 			},

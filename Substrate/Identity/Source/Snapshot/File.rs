@@ -18,6 +18,7 @@
 pub(super) fn Fn(
 	At:&Path,
 ) -> super::super::Error::Result::ErrorResultType<Option<super::super::Digest::IdentityDigest>> {
+
 	let Bytes = M!(Take_Ok(std::fs::read(At), Each, Each, {
 		match Each.kind() {
 			std::io::ErrorKind::NotFound => return Ok(None),
@@ -25,6 +26,7 @@ pub(super) fn Fn(
 			_ => {
 				return Err(super::super::Error::IdentityErrorEnum::IO(format!(
 					"{}: {Each}",
+
 					At.display()
 				)));
 			},

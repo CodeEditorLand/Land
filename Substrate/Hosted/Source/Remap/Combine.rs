@@ -12,6 +12,7 @@
 
 /// A binary value combination.
 pub trait Combine {
+
 	/// The value type being combined.
 	type Value;
 

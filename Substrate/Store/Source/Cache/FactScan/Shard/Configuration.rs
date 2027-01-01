@@ -17,6 +17,7 @@ pub fn Fn(
 
 	Shard:super::FactScanShard,
 ) -> Hosted::FactScan::Configuration::FactScanConfigurationRow {
+
 	let mut Shard_Configuration = Configuration.clone();
 
 	Shard_Configuration.Directory = super::Directory::Fn(Configuration, Shard);

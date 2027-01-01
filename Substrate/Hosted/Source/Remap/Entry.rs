@@ -14,6 +14,7 @@
 /// One keyed value.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Entry<K, V> {
+
 	/// The source key.
 	pub Key:K,
 
@@ -22,6 +23,7 @@ pub struct Entry<K, V> {
 }
 
 impl<K, V> Entry<K, V> {
+
 	/// Builds one entry.
 	pub fn New(Key:K, Value:V) -> Self { Self { Key, Value } }
 }

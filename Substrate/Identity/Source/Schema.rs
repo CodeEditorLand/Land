@@ -41,14 +41,19 @@ pub struct IdentitySchema(u32);
 
 // Carrier subject Kind for one identity schema row.
 Carrier::Define_Container_Kind!(SchemaKind, "IdentitySchema", IdentitySchema);
+
 /// Canonical Container row carrying one identity schema row as its Body.
 pub type SchemaContainer = Carrier::Container<SchemaKind>;
+
 /// Canonical Item-role alias for one identity schema row Container row.
 pub type SchemaNotice = Carrier::Notice<SchemaKind>;
+
 impl IdentitySchema {
+
 	/// Wraps one identity schema row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> SchemaContainer {
 		SchemaContainer::From_Body(NoticeID.into(), self.clone())

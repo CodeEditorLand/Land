@@ -44,6 +44,7 @@ pub fn Fn(
 
 	Build: &super::Digest::IdentityDigest,
 ) -> String {
+
 	let Key = Short::Fn(Build);
 
 	match Projection {
@@ -58,10 +59,13 @@ pub fn Fn(
 		Projection::RenderProjection::JSON => {
 			format!(
 				"{{\"Identity\":{},\"Build\":\"{}\"}}",
+
 				super::Canonical::Fn::Fn(
 					super::Profile::IdentityProfile::Declared,
+
 					Identity
 				),
+
 				Build.Text()
 			)
 		},
@@ -69,12 +73,19 @@ pub fn Fn(
 		Projection::RenderProjection::Qualified(Each) => {
 			format!(
 				"{}/{}/{}/{}/{}/{}/{}/{Key}",
+
 				Identity.Product,
+
 				Each.Form,
+
 				Each.Edition,
+
 				Each.Evaluation,
+
 				Identity.Version,
+
 				Each.Target,
+
 				Each.ArtifactRole
 			)
 		},
@@ -82,12 +93,19 @@ pub fn Fn(
 		Projection::RenderProjection::Filesystem(Each) => {
 			format!(
 				"{}-{}-{}-{}-{}-{}-{}-{Key}",
+
 				Identity.Product,
+
 				Each.Form,
+
 				Each.Edition,
+
 				Each.Evaluation,
+
 				Identity.Version,
+
 				Each.Target,
+
 				Each.ArtifactRole
 			)
 		},

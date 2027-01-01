@@ -57,6 +57,7 @@ use std::collections::VecDeque;
 /// A bounded byte ring that retains the newest bytes.
 #[derive(Debug, Clone)]
 pub struct ByteRing {
+
 	/// Maximum bytes retained.
 	capacity: usize,
 

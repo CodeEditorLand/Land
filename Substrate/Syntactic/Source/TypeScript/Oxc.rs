@@ -72,6 +72,7 @@ pub mod SourceMap {
 /// the `visit_types!` macro, the `bundler` module, and the rest of its crate root.
 pub mod CSS {
 	pub use lightningcss::*;
+
 	pub use lightningcss::bundler;
 }
 
@@ -114,4 +115,5 @@ pub mod Tsrs {
 }
 
 pub use oxc_allocator::*;
+
 pub use oxc_span::*;

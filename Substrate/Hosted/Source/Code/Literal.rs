@@ -26,6 +26,7 @@ pub fn Fn(Text:&str) -> String { format!("\"{}\"", crate::Escape::Rust::Fn(Text)
 
 /// Quote and escape one TypeScript string literal.
 pub fn TypeScript_Fn(Text:&str) -> String {
+
 	let mut Out = String::with_capacity(Text.len() + 2);
 
 	Out.push('"');

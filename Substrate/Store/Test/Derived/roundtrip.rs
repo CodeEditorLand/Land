@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Store = crate::Support::Shared::Scratch::Fn("derived-roundtrip");
 
 	let Digest = "a".repeat(64);
@@ -18,16 +19,19 @@ fn Fn() {
 
 					Value:Value::DerivedValueEnum::Text(String::from("OperationClass")),
 				},
+
 				Column::DerivedColumn {
 					Name:String::from("Key"),
 
 					Value:Value::DerivedValueEnum::Text(String::from("z.method")),
 				},
+
 				Column::DerivedColumn {
 					Name:String::from("Value"),
 
 					Value:Value::DerivedValueEnum::Text(String::from("TimeoutMs=1")),
 				},
+
 				Column::DerivedColumn {
 					Name:String::from("Reason"),
 
@@ -41,6 +45,7 @@ fn Fn() {
 
 			Source_Digest:Digest.clone(),
 		},
+
 		Row::DerivedRowType {
 			Kind:Kind::DerivedKindEnum::DecisionPolicy,
 
@@ -52,11 +57,13 @@ fn Fn() {
 
 					Value:Value::DerivedValueEnum::Text(String::from("OperationClass")),
 				},
+
 				Column::DerivedColumn {
 					Name:String::from("Key"),
 
 					Value:Value::DerivedValueEnum::Text(String::from("a.method")),
 				},
+
 				Column::DerivedColumn {
 					Name:String::from("Value"),
 
@@ -64,6 +71,7 @@ fn Fn() {
 						"TimeoutMs=2;RetryMs=3",
 					)),
 				},
+
 				Column::DerivedColumn {
 					Name:String::from("Reason"),
 
@@ -77,6 +85,7 @@ fn Fn() {
 
 			Source_Digest:String::new(),
 		},
+
 		Row::DerivedRowType {
 			Kind:Kind::DerivedKindEnum::StateAuthority,
 
@@ -136,12 +145,14 @@ fn Fn() {
 			.iter()
 			.map(|Row| Row.Key.as_str())
 			.collect::<Vec<_>>(),
+
 		vec!["a.method", "z.method"]
 	);
 
 	assert_eq!(
 		View.Get(Kind::DerivedKindEnum::DecisionPolicy, "z.method")
 			.map(|Row| Row.Key.as_str()),
+
 		Some("z.method")
 	);
 

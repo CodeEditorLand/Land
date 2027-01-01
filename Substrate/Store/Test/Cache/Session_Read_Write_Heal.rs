@@ -6,6 +6,7 @@ use std::path::{Path, PathBuf};
 use Hosted::FactScan::Configuration;
 
 fn Configuration(Directory:PathBuf) -> Configuration::FactScanConfigurationRow {
+
 	Configuration::FactScanConfigurationRow {
 		Enabled:true,
 
@@ -24,6 +25,7 @@ fn Configuration(Directory:PathBuf) -> Configuration::FactScanConfigurationRow {
 }
 
 fn JSON_Or_Temp_Files(Directory:&Path) -> usize {
+
 	let Ok(Entries) = std::fs::read_dir(Directory) else {
 		return 0;
 	};
@@ -33,6 +35,7 @@ fn JSON_Or_Temp_Files(Directory:&Path) -> usize {
 		.filter(|Each| {
 			matches!(
 				Each.path().extension().and_then(|Each| Each.to_str()),
+
 				Some("json") | Some("tmp")
 			)
 		})
@@ -41,6 +44,7 @@ fn JSON_Or_Temp_Files(Directory:&Path) -> usize {
 
 #[test]
 fn Fn() {
+
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "session");
 
 	let Cache = Root.join("cache");
@@ -111,6 +115,7 @@ fn Fn() {
 
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Keys::Fn(&Config).expect("keys"),
+
 		Keys
 	);
 
@@ -146,11 +151,13 @@ fn Fn() {
 
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Prune::Fn(&Missing, &Clock),
+
 		Ok(0)
 	);
 
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Clear::Fn(&Missing, &Clock),
+
 		Ok(0)
 	);
 

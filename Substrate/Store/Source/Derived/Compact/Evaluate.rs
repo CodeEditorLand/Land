@@ -19,8 +19,10 @@
 /// Decide whether one database should compact under `Policy`.
 pub fn Fn(
 	Store:&Path,
+
 	Policy:&Policy::CompactPolicy,
 ) -> Result<Decision::CompactDecisionRow, String> {
+
 	if !Store.is_file() {
 		return Ok(Decision::CompactDecisionRow {
 			Compact:false,

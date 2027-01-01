@@ -23,6 +23,7 @@
 use std::sync::Arc;
 
 use super::{Event, Session, Submit_Outcome, Tick_Outcome};
+
 use crate::{
 	Debounce::{Arm, Dispose_Outcome, Options},
 	Time::Clock,
@@ -32,6 +33,7 @@ use crate::{
 pub struct Adapter<Deliver>
 where
 	Deliver: FnMut(Event), {
+
 	/// The debounced, skip-filtered session.
 	Session:Session,
 
@@ -45,7 +47,9 @@ where
 impl<Deliver> Adapter<Deliver>
 where
 	Deliver: FnMut(Event),
+
 {
+
 	/// Builds an adapter with an open session.
 	pub fn New(Options:Options, Deliver:Deliver) -> Self {
 		Self { Session:Session::New(Options), Deliver, Delivered:0 }

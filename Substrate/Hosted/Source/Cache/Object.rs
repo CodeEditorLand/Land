@@ -60,6 +60,7 @@ pub const Trees_Directory:&str = "trees";
 /// What one content-directory sweep removed.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Swept {
+
 	/// Canonical unreferenced object files removed.
 	pub Objects:u64,
 
@@ -68,40 +69,47 @@ pub struct Swept {
 }
 
 impl Swept {
+
 	/// Total files removed.
 	pub fn Total(&self) -> u64 { self.Objects.saturating_add(self.Temps) }
 }
 
 /// The object path for `Digest` below `Root/objects`.
 pub fn Path(Root:&Path, Digest:&str) -> Option<PathBuf> {
+
 	Path_In(Root, Directory, Digest)
 }
 
 /// The tree-manifest path for `Digest` below `Root/trees`.
 pub fn Tree_Path(Root:&Path, Digest:&str) -> Option<PathBuf> {
+
 	Path_In(Root, Trees_Directory, Digest)
 }
 
 /// The content path for `Digest` below `Root/Directory`; refuses a
 /// non-canonical digest.
 pub fn Path_In(Root:&Path, Directory_Name:&str, Digest:&str) -> Option<PathBuf> {
+
 	crate::Digest::Is_Canonical::Fn(Digest)
 		.then(|| Root.join(Directory_Name).join(Digest))
 }
 
 /// Store `Bytes` under `Digest` in `Root/objects`.
 pub fn Store(Root:&Path, Digest:&str, Bytes:&[u8]) -> bool {
+
 	Store_In(Root, Directory, Digest, Bytes)
 }
 
 /// Store `Bytes` under `Digest` in `Root/trees`.
 pub fn Store_Tree(Root:&Path, Digest:&str, Bytes:&[u8]) -> bool {
+
 	Store_In(Root, Trees_Directory, Digest, Bytes)
 }
 
 /// Store `Bytes` under `Digest` in `Root/Directory`, healing a corrupt or
 /// missing object and leaving a verified object untouched.
 pub fn Store_In(Root:&Path, Directory_Name:&str, Digest:&str, Bytes:&[u8]) -> bool {
+
 	let Some(At) = Path_In(Root, Directory_Name, Digest) else {
 		return false;
 	};
@@ -123,6 +131,7 @@ pub fn Store_In(Root:&Path, Directory_Name:&str, Digest:&str, Bytes:&[u8]) -> bo
 /// `Digest` without loading the file whole; an existing verified object is
 /// left untouched after the source digest is re-streamed.
 pub fn Store_Path(Root:&Path, Digest:&str, Source:&Path) -> bool {
+
 	let Some(At) = Path(Root, Digest) else {
 		return false;
 	};
@@ -130,6 +139,7 @@ pub fn Store_Path(Root:&Path, Digest:&str, Source:&Path) -> bool {
 	if crate::Digest::Stream::Read(&At)
 		.map(|(SHA, _)| SHA == Digest)
 		.unwrap_or(false)
+
 	{
 		return crate::Digest::Stream::Read(Source)
 			.map(|(SHA, _)| SHA == Digest)
@@ -159,16 +169,19 @@ pub fn Store_Path(Root:&Path, Digest:&str, Source:&Path) -> bool {
 
 /// Read the verified bytes of `Digest` from `Root/objects`.
 pub fn Read(Root:&Path, Digest:&str) -> Option<Vec<u8>> {
+
 	Read_In(Root, Directory, Digest)
 }
 
 /// Read the verified bytes of `Digest` from `Root/trees`.
 pub fn Read_Tree(Root:&Path, Digest:&str) -> Option<Vec<u8>> {
+
 	Read_In(Root, Trees_Directory, Digest)
 }
 
 /// Read `Digest` from `Root/Directory`; a missing or corrupt object is `None`.
 pub fn Read_In(Root:&Path, Directory_Name:&str, Digest:&str) -> Option<Vec<u8>> {
+
 	let At = Path_In(Root, Directory_Name, Digest)?;
 
 	let Bytes = std::fs::read(At).ok()?;
@@ -178,6 +191,7 @@ pub fn Read_In(Root:&Path, Directory_Name:&str, Digest:&str) -> Option<Vec<u8>> 
 
 /// Whether `Root/objects/<Digest>` exists and verifies to `Digest`.
 pub fn Matches(Root:&Path, Digest:&str) -> bool {
+
 	let Some(At) = Path(Root, Digest) else {
 		return false;
 	};
@@ -198,6 +212,7 @@ pub fn Sweep(
 
 	Grace:Duration,
 ) -> Swept {
+
 	Sweep_In(Root, Directory, Referenced, Grace)
 }
 
@@ -210,6 +225,7 @@ pub fn Sweep_Trees(
 
 	Grace:Duration,
 ) -> Swept {
+
 	Sweep_In(Root, Trees_Directory, Referenced, Grace)
 }
 
@@ -224,6 +240,7 @@ pub fn Sweep_In(
 
 	Grace:Duration,
 ) -> Swept {
+
 	let mut Out = Swept::default();
 
 	let Ok(Entries) = std::fs::read_dir(Root.join(Directory_Name)) else {
@@ -267,6 +284,7 @@ pub fn Sweep_In(
 
 /// Remove stale atomic-write temp files directly inside `Root`.
 pub fn Sweep_Temps(Root:&Path, Grace:Duration) -> u64 {
+
 	let Ok(Entries) = std::fs::read_dir(Root) else {
 		return 0;
 	};
@@ -281,7 +299,9 @@ pub fn Sweep_Temps(Root:&Path, Grace:Duration) -> u64 {
 		}
 
 		if Older_Than(&Each.path(), Grace)
+
 			&& std::fs::remove_file(Each.path()).is_ok()
+
 		{
 			Removed = Removed.saturating_add(1);
 		}
@@ -292,6 +312,7 @@ pub fn Sweep_Temps(Root:&Path, Grace:Duration) -> u64 {
 
 /// Whether `At` was modified at least `Grace` ago.
 pub(super) fn Older_Than(At:&Path, Grace:Duration) -> bool {
+
 	std::fs::metadata(At)
 		.ok()
 		.and_then(|Meta| Meta.modified().ok())
@@ -340,6 +361,7 @@ mod Tests {
 	fn Heal_Corrupt_Object_And_Reject_Mismatched_Source() {
 		let Root = TestSupport::Scratch::Dir::Fn(
 			"hosted-cache-object",
+
 			"store-path-heal",
 		);
 

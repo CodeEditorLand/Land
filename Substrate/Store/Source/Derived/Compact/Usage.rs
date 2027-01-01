@@ -26,6 +26,7 @@
 /// One measured redb database usage.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct CompactUsage {
+
 	/// On-disk file length in bytes.
 	pub File_Bytes:u64,
 
@@ -49,21 +50,30 @@ pub struct CompactUsage {
 }
 
 impl CompactUsage {
+
 	/// One tab-free `key=value` usage fragment.
 	pub fn Line(&self) -> String {
 		format!(
 			"file_bytes={} page_bytes={} allocated_pages={} allocated_bytes={} reclaimable_bytes={} free_basis_points={} write_amplification_basis_points={}",
+
 			self.File_Bytes,
+
 			self.Page_Bytes,
+
 			self.Allocated_Pages,
+
 			self.Allocated_Bytes,
+
 			self.Reclaimable_Bytes,
+
 			Ratio(self.Free_Basis_Points),
+
 			Ratio(self.Write_Amplification_Basis_Points),
 		)
 	}
 }
 
 fn Ratio(Value:Option<u32>) -> String {
+
 	Value.map(|Each| Each.to_string()).unwrap_or_else(|| String::from("none"))
 }

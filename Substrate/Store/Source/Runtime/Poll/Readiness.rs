@@ -3,6 +3,7 @@
 /// What the store says about one Element's needs.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PollReadiness {
+
 	/// True when every need is satisfied.
 	pub Ready:bool,
 

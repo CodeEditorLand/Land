@@ -63,10 +63,12 @@ Family! {
 /// Derive the requirement rows from `Require/Binaries.json` and
 /// `Require/Packages.json` below `Root`.
 pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
+
 	let mut Out:Vec<Type> = Vec::new();
 
 	for (File, List, Kind) in [
 		("Require/Binaries.json", "binaries", "Binary"),
+
 		("Require/Packages.json", "packages", "Package"),
 	] {
 		let At = Root.join(File);
@@ -87,6 +89,7 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 
 		let Value:serde_json::Value = S!(Context(
 			serde_json::from_reader(std::io::BufReader::new(Handle)),
+
 			At.display()
 		))?;
 
@@ -160,6 +163,7 @@ mod Tests {
 	fn Derive_Requirements_From_Inventory_And_Report_Malformed() {
 		let Root = std::env::temp_dir().join(format!(
 			"land-store-require-{}",
+
 			std::process::id()
 		));
 
@@ -191,6 +195,7 @@ mod Tests {
 
 		assert!(
 			Error.contains("Binaries.json"),
+
 			"error names the inventory: {Error}"
 		);
 

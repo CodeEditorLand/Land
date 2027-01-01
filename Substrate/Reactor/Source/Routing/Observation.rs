@@ -5,6 +5,7 @@ use super::{Fidelity, ResultKind, Route};
 /// One runtime outcome for an endpoint and route.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Observation {
+
 	/// Endpoint name; dynamic unknown names are allowed.
 	pub endpoint:String,
 
@@ -22,6 +23,7 @@ pub struct Observation {
 }
 
 impl Observation {
+
 	/// Build an observation from a routing decision and an outcome.
 	pub fn new(
 		endpoint:impl Into<String>,

@@ -11,10 +11,12 @@
 
 /// Parse a cue from its single-line text form.
 pub fn Fn(Text:&str) -> Option<super::Struct> {
+
 	let (Name, Machine) = Text.rsplit_once(':')?;
 
 	let Out = super::New::Fn(
 		Name,
+
 		super::super::Machine::Parse::Fn(Machine)?,
 	);
 

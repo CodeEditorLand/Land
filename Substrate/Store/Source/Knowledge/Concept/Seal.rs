@@ -7,6 +7,7 @@
 pub fn Fn(
 	Store:&std::path::Path,
 ) -> Result<crate::Build::Freeze::Type, String> {
+
 	let Rows = Read(Store)?;
 
 	let Value = Set_Digest::Fn(&Rows);

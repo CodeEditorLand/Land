@@ -1,6 +1,7 @@
 //! # Build::Build::Watch_Existing: Build::Watch_Existing
 
 impl Build {
+
 	/// Add a watched path only when it exists on disk, ignoring a duplicate.
 	///
 	/// Cargo treats a declared `rerun-if-changed` path that does not exist as

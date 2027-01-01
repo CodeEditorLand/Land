@@ -31,10 +31,11 @@
 /// sorted order**, so the digest stays a function of the bytes rather than of
 /// the schedule.
 pub fn Fn(At:&Path) -> Result<String, String> {
+
 	if At.is_file() {
 		let (SHA256, _) =
 			S!(Context(Hosted::Digest::Stream::Read(At), At.display()))?;
-	
+
 		return Ok(SHA256);
 	}
 

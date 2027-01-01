@@ -18,6 +18,7 @@ pub mod Resolve;
 /// The execution route a plan selects for one capability requirement.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Route {
+
 	/// The capability is available; run the native implementation.
 	Native,
 

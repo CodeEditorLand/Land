@@ -24,6 +24,7 @@ pub fn Fn(
 
 	Clock:&dyn Hosted::Time::Clock,
 ) -> Result<usize, String> {
+
 	let _Now = Clock.Wall_Millis();
 
 	if !super::Path::Fn(Configuration).is_file() {

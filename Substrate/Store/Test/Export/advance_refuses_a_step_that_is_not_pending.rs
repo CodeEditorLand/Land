@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Steps = Planned();
 
 	let Ran = LibraryStore::Workflow::Procedure::Advance::Fn(
@@ -21,6 +22,7 @@ fn Fn() {
 
 	assert!(
 		Fault.contains("Procedure/Export/derive") && Fault.contains("Ran"),
+
 		"the refusal must name the step and outcomes, got: {Fault}"
 	);
 
@@ -33,6 +35,7 @@ fn Fn() {
 		Pending_Settled.contains("Procedure/Export/compile")
 			&& Pending_Settled.contains("Pending")
 			&& Pending_Settled.contains("Settled"),
+
 		"a Pending step cannot jump to Settled, got: {Pending_Settled}"
 	);
 }

@@ -46,7 +46,7 @@ on miss (`NodeDeferred`), or bypass [`Mountain`][Mountain] ⛰️ entirely (`N
 
 Per-subsystem overrides (`TierTerminal`, `TierSCM`, `TierAuth`, etc.) allow
 independent routing per channel. See
-[EnvironmentVariables.md](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/EnvironmentVariables.md).
+[EnvironmentVariables.md][EnvironmentVariablesDoc].
 
 **`.env.Land`**
 
@@ -101,28 +101,26 @@ graph TB
 [`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳, [`Maintain`][Maintain] 💪🏻,
 [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️, [`Rest`][Rest] ⛱️,
 [`SideCar`][SideCar] 🚃, [`Sky`][Sky] 🌌, [`Vine`][Vine] 🌿,
-[`Wind`][Wind] 🍃 and [`Worker`][Worker] 🍩. They are
-vendored under
-[Element/](https://github.com/CodeEditorLand/Land/tree/Current/Element) as a
-submodule, and each Element also has its own repository under the
-`CodeEditorLand` organisation.
+[`Water`][Water] 💧, [`Wind`][Wind] 🍃 and [`Worker`][Worker] 🍩. They are
+vendored under [Element/][ElementIndexDoc] as a submodule, and each Element also
+has its own repository under the `CodeEditorLand` organisation.
 
 ### Rust Components (Native) 🦀
 
-| Component                   | Crate Type           | Role                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| --------------------------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [**Common**][Common] 🧑🏻‍🏭     | Library              | Shared contract layer: async trait contracts, DTOs, error types and the `EffectSmol` async-result helpers. Service interfaces (`FileSystem::Reader`, `Configuration::Provider`, etc.) are declared here; concrete hosts implement them.                                                                                                                                                                                                                                                                    |
-| [**Echo**][Echo] 📣         | Library              | Bounded work-stealing task scheduler. Implements priority-based scheduling (`High`/`Normal`/`Low`) with lock-free deques (`crossbeam-deque`). Core execution engine for [`Mountain`][Mountain] ⛰️'s async workloads.                                                                                                                                                                                                                                                                                       |
-| [**Mountain**][Mountain] ⛰️ | Binary (`Tauri`)     | Primary native application. Implements every trait from [`Common`][Common] 🧑🏻‍🏭. Hosts the `gRPC` server ([`Vine`][Vine] 🌿 protocol), manages `AppState`, dispatches `Tauri` commands, orchestrates sidecar lifecycle, owns OS-level capabilities (file system, terminal PTY, clipboard, dialogs).                                                                                                                                                                                                          |
-| [**Mist**][Mist] 🌫️         | Library              | Library-only loopback DNS for the explicit `editor.land` zone. `DNS` and `WebSocket` features are off by default; `MistDNS=Enabled` gates the runtime server. Serves SOA/NS/A records (TTL 300); in-zone names without a record get `NXDOMAIN`, out-of-zone names get `REFUSED`, AXFR is denied, and there is no DNSSEC or forwarding. Used optionally by [`Mountain`][Mountain] ⛰️ and [`Air`][Air] 🪁.                                                                                                   |
-| [**Air**][Air] 🪁           | Binary               | Background daemon spawned by [`Mountain`][Mountain] ⛰️'s `AirStart` when `AirIntegration` is enabled. Handles: update downloads and verification, file indexing and search, cryptographic signing and authentication, background asset downloading, health monitoring, metrics collection. Communicates via `gRPC` on port `50053`.                                                                                                                                                                        |
-| [**Rest**][Rest] ⛱️         | Binary + Library     | High-performance `TypeScript` compiler built on `OXC` (Oxidation Compiler). Handles decorators, class field transformations, `JSX`. Owns the compiled VS Code tree (`extensionHostProcess.js`, workbench bundle) that [`Cocoon`][Cocoon] 🦋 and [`Sky`][Sky] 🌌 consume.                                                                                                                                                                                                                                   |
-| [**Exchange**][Exchange] 🔁 | Binary + Library     | Element-agnostic export plane. Scans each Element's Composite assembly (`Element/<Name>/Configuration/Source/Assembly.rs`, or `Element/<Name>/Configuration/Source/Runtime/Assembly.rs`) as source, projects `Composite::Vocabulary::Export::Export::ExportExport` records, resolves `Requires`/`Provides` and publishes the `Store::Interface::Export` family; never imports another Element's crate.                                                                                                           |
-| [**Grove**][Grove] 🌳       | Library + Binary     | Native `Rust`/`WASM` extension host. Provides a sandboxed environment via `Wasmtime` for running `WASM`-compiled VS Code extensions. Shares the same VS Code API surface as [`Cocoon`][Cocoon] 🦋. Supports `gRPC`, IPC, and `WASM` host function transport strategies.                                                                                                                                                                                                                                    |
-| [**SideCar**][SideCar] 🚃   | Library + 3 Binaries | Vendored runtime binary management with three binaries (`Download`, [`SideCar`][SideCar], `SideCarServe`). Packages exact `Node.js` binaries per target triple (`aarch64`/`x86_64` for `macOS`/`Linux`/`Windows`), providing download, caching, version resolution, and `Git LFS` management. Consumed at [`Mountain`][Mountain] ⛰️ build time; does not depend on [`Mist`][Mist] 🌫️.                                                                                                                      |
-| [**Maintain**][Maintain] 💪🏻 | Binary + Library     | `Rust` CLI for build, update, format, codegen and repository maintenance. Builds select one shell variant through `Maintain Build --Variant <name>` or one profile through `Maintain Build --Profile <name>`; each Element keeps its own build/smoke scripts (`prepublishOnly.sh`, and `Run.sh` where present).                                                                                                                                                                                            |
-| [**Cache**][Cache] 📦       | Library              | Process-wide caching primitives (`AssetMemoryMap`, `PathCanon`).                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| [**Vine**][Vine] 🌿         | Protocol Library     | gRPC protocol definitions for all inter-process communication. Defines `Element/Vine/Proto/Vine.proto` - the service contracts used between [`Mountain`][Mountain] ⛰️ (port 50051) and [`Cocoon`][Cocoon] 🦋 (port 50052), and between [`Mountain`][Mountain] and [`Air`][Air] 🪁 (port 50053). Loopback by default with a per-session token and optional TLS. Compiled stubs are consumed by every Element that speaks `gRPC`.                                                                            |
+| Component                   | Crate Type           | Role                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| --------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [**Common**][Common] 🧑🏻‍🏭     | Library              | Shared contract layer: async trait contracts, DTOs, error types and the `EffectSmol` async-result helpers. Service interfaces (`FileSystem::Reader`, `Configuration::Provider`, etc.) are declared here; concrete hosts implement them.                                                                                                                                                                                         |
+| [**Echo**][Echo] 📣         | Library              | Bounded work-stealing task scheduler. Implements priority-based scheduling (`High`/`Normal`/`Low`) with lock-free deques (`crossbeam-deque`). Core execution engine for [`Mountain`][Mountain] ⛰️'s async workloads.                                                                                                                                                                                                            |
+| [**Mountain**][Mountain] ⛰️ | Binary (`Tauri`)     | Primary native application. Implements every trait from [`Common`][Common] 🧑🏻‍🏭. Hosts the `gRPC` server ([`Vine`][Vine] 🌿 protocol), manages `AppState`, dispatches `Tauri` commands, orchestrates sidecar lifecycle, owns OS-level capabilities (file system, terminal PTY, clipboard, dialogs).                                                                                                                               |
+| [**Mist**][Mist] 🌫️         | Library              | Library-only loopback DNS for the explicit `editor.land` zone. `DNS` and `WebSocket` features are off by default; `MistDNS=Enabled` gates the runtime server. Serves SOA/NS/A records (TTL 300); in-zone names without a record get `NXDOMAIN`, out-of-zone names get `REFUSED`, AXFR is denied, and there is no DNSSEC or forwarding. Used optionally by [`Mountain`][Mountain] ⛰️ and [`Air`][Air] 🪁.                        |
+| [**Air**][Air] 🪁           | Binary               | Background daemon spawned by [`Mountain`][Mountain] ⛰️'s `AirStart` when `AirIntegration` is enabled. Handles: update downloads and verification, file indexing and search, cryptographic signing and authentication, background asset downloading, health monitoring, metrics collection. Communicates via `gRPC` on port `50053`.                                                                                             |
+| [**Rest**][Rest] ⛱️         | Binary + Library     | High-performance `TypeScript` compiler built on `OXC` (Oxidation Compiler). Handles decorators, class field transformations, `JSX`. Owns the compiled VS Code tree (`extensionHostProcess.js`, workbench bundle) that [`Cocoon`][Cocoon] 🦋 and [`Sky`][Sky] 🌌 consume.                                                                                                                                                        |
+| [**Exchange**][Exchange] 🔁 | Binary + Library     | Element-agnostic export plane. Scans each Element's Composite assembly (`Element/<Name>/Configuration/Source/Assembly.rs`, or `Element/<Name>/Configuration/Source/Runtime/Assembly.rs`) as source, projects `Composite::Vocabulary::Export::Export::ExportExport` records, resolves `Requires`/`Provides` and publishes the `Store::Interface::Export` family; never imports another Element's crate.                          |
+| [**Grove**][Grove] 🌳       | Library + Binary     | Native `Rust`/`WASM` extension host. Provides a sandboxed environment via `Wasmtime` for running `WASM`-compiled VS Code extensions. Shares the same VS Code API surface as [`Cocoon`][Cocoon] 🦋. Supports `gRPC`, IPC, and `WASM` host function transport strategies.                                                                                                                                                         |
+| [**SideCar**][SideCar] 🚃   | Library + 3 Binaries | Vendored runtime binary management with three binaries (`Download`, [`SideCar`][SideCar], `SideCarServe`). Packages exact `Node.js` binaries per target triple (`aarch64`/`x86_64` for `macOS`/`Linux`/`Windows`), providing download, caching, version resolution, and `Git LFS` management. Consumed at [`Mountain`][Mountain] ⛰️ build time; does not depend on [`Mist`][Mist] 🌫️.                                           |
+| [**Maintain**][Maintain] 💪🏻 | Binary + Library     | `Rust` CLI for build, update, format, codegen and repository maintenance. Builds select one shell variant through `Maintain Build --Variant <name>` or one profile through `Maintain Build --Profile <name>`; each Element keeps its own build/smoke scripts (`prepublishOnly.sh`, and `Run.sh` where present).                                                                                                                 |
+| [**Cache**][Cache] 📦       | Library              | Process-wide caching primitives (`AssetMemoryMap`, `PathCanon`).                                                                                                                                                                                                                                                                                                                                                                |
+| [**Vine**][Vine] 🌿         | Protocol Library     | gRPC protocol definitions for all inter-process communication. Defines `Element/Vine/Proto/Vine.proto` - the service contracts used between [`Mountain`][Mountain] ⛰️ (port 50051) and [`Cocoon`][Cocoon] 🦋 (port 50052), and between [`Mountain`][Mountain] and [`Air`][Air] 🪁 (port 50053). Loopback by default with a per-session token and optional TLS. Compiled stubs are consumed by every Element that speaks `gRPC`. |
 
 #### [Common][Common] 🧑🏻‍🏭: the trait foundation
 
@@ -323,7 +321,7 @@ IPCService.invoke(Channels.ExtensionsInstall)([VsixPath]);
 > [!NOTE]
 >
 > Wire strings live in one registry that mirrors the `Channel` enum in
-> [Common](https://github.com/CodeEditorLand/Common/tree/Current/Configuration/Source/Workbench/IPC) 🧑🏻‍🏭.
+> [Common][CommonWorkbenchIPCSource] 🧑🏻‍🏭.
 
 ### TierIPC Routing ⚙️
 
@@ -340,11 +338,11 @@ Per-subsystem tier variables (`TierTerminal`, `TierSCM`, `TierDebug`,
 `TierLanguageFeatures`, `TierAuth`, `TierTasks`, etc.) override `TierIPC` for
 individual channel prefixes.
 
-For example, `TierTasks=Node` is the default even when the
-global `TierIPC=Mountain`, because those handlers live in [Cocoon][Cocoon] 🦋's
+For example, `TierTasks=Node` is the default even when the global
+`TierIPC=Mountain`, because those handlers live in [Cocoon][Cocoon] 🦋's
 extension host. `TierAuth` defaults to `Mountain`: authentication is served
-natively by Mountain's `Authentication::ContractAuthentication` (`auth:*`), and Cocoon has no
-auth route.
+natively by Mountain's `Authentication::ContractAuthentication` (`auth:*`), and
+Cocoon has no auth route.
 
 This is a runtime switch - no rebuild required. Set in `.env.Land` as
 `TierIPC=NodeDeferred` to keep [`Mountain`][Mountain] ⛰️ first while routing
@@ -390,10 +388,10 @@ Common::Services
     +-- Quality: Testing
 ```
 
-`Common::Services::Surface` is the interface-facing service-contract module
-(not the `Notice<SurfaceKind>` framework namespace). Every service row is a
-typed `Container<Subject: Kind>`/`Notice<Subject: Kind>` row over the canonical
-[Container / Carrier Algebra](ContainerCarrierAlgebra.md) schema: the
+`Common::Services::Surface` is the interface-facing service-contract module (not
+the `Notice<SurfaceKind>` framework namespace). Every service row is a typed
+`Container<Subject: Kind>`/`Notice<Subject: Kind>` row over the canonical
+[Container / Carrier Algebra][ContainerCarrierAlgebraDoc] schema: the
 domain-neutral `Substrate/Carrier` core is re-exported by `Common::Notice`
 (`pub use Carrier::*;` plus Common domain subjects), with `Link<R>` edges,
 `Facet`/`Facets`, `Channel`/route/delivery, `Placeholder` holes and Container
@@ -529,11 +527,12 @@ generic-request handler (the Relay wire of
 `MainThreadWorkspaceShape.$startTextSearch`) runs `TextSearch` and streams one
 `{ requestId, result: IFileMatch }` notification per matched file to
 `ExtHostWorkspace$handleTextSearchResult`, returning the `ITextSearchComplete`
-shape (`Element/Mountain/Configuration/Source/RPC/Cocoon/CocoonService/Protocol/
-GenericRequest/FindTextInFiles.rs`). The remaining callbacks are stock-renderer-
-owned rather than missing [Mountain][Mountain] ⛰️ senders: `MainThreadTask` calls
-`$resolveTask`/`$resolveVariables`/`$findExecutable`/`$jsonTasksSupported` on the
-native raw path, Sky's non-native task bridge reaches `$resolveVariables`/
+shape
+(`Element/Mountain/Configuration/Source/RPC/Cocoon/CocoonService/Protocol/ GenericRequest/FindTextInFiles.rs`).
+The remaining callbacks are stock-renderer- owned rather than missing
+[Mountain][Mountain] ⛰️ senders: `MainThreadTask` calls
+`$resolveTask`/`$resolveVariables`/`$findExecutable`/`$jsonTasksSupported` on
+the native raw path, Sky's non-native task bridge reaches `$resolveVariables`/
 `$findExecutable` through Cocoon's dynamic `cocoon:request` bridge, the
 workbench `ITaskService` and Sky task bridge own the problem-matcher
 notifications, and `MainThreadShare` owns `$provideShare` (Rest's
@@ -647,25 +646,26 @@ rpc OpenChannelFromCocoon(stream Envelope) returns (stream Envelope);
 > `Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider`
 > gained 7 provider dispatch paths and 9 modules.
 >
- > Surface dispatch precedence is manual tile -> `RPC::Family` -> `Override`
- > row -> `Relay` `Passthrough` fallback; no `SurfaceNative` replay row is
- > fabricated. `Element/Maintain/DeriveTransport/Source/Transport/Project/
- > ExtensionAPI.rs` classifies every `VSCodeAPI/<namespace>/<member>` surface
- > from the typed `ExtensionAPI/Policy.rs` rows and the Mountain manual-tile
- > contracts, and `SurfaceRows::Ensure` emits `Generated/<Surface>` rows (one
- > per typed surface, `Provider` `Passthrough`, state `ProductTile`) and
- > `Override/<Surface>` rows (state `ProductTile`, row kind `Override`, typed
- > `Reason` and `Evidence`) into the canonical `SurfaceDescriptor`
- > `Container<SurfaceKind>` rows. The 221 classified `VSCodeAPI` members are 47
- > `Native` (manual tiles with a `Resolve` effect), 3 `Relay` (manual tiles with
- > a `Relay` effect: `workspace/applyEdit`, `workspace/openTextDocument`,
- > `workspace/saveAll`), 170 `Discard` with typed `StockExtHost:*` reasons
- > (events, registrations, factories, plain members) and 1 explicit
- > `Passthrough` (`VSCodeAPI/env/openExternal`, `HostBoundary:OpenExternal`).
- > `Element/Mountain/Configuration/Source/Tile/Registry/Tiles.rs` has 51 manual
- > tiles, including `commands/getCommands`, `window/showWarningMessage`,
- > `window/showErrorMessage`, `workspace/applyEdit` and `workspace/saveAll`; the
- > override partition is 47 `Native` / 3 `Relay` over the 51 manual tiles.
+> Surface dispatch precedence is manual tile -> `RPC::Family` -> `Override` row
+> -> `Relay` `Passthrough` fallback; no `SurfaceNative` replay row is
+> fabricated.
+> `Element/Maintain/DeriveTransport/Source/Transport/Project/ ExtensionAPI.rs`
+> classifies every `VSCodeAPI/<namespace>/<member>` surface from the typed
+> `ExtensionAPI/Policy.rs` rows and the Mountain manual-tile contracts, and
+> `SurfaceRows::Ensure` emits `Generated/<Surface>` rows (one per typed surface,
+> `Provider` `Passthrough`, state `ProductTile`) and `Override/<Surface>` rows
+> (state `ProductTile`, row kind `Override`, typed `Reason` and `Evidence`) into
+> the canonical `SurfaceDescriptor` `Container<SurfaceKind>` rows. The 221
+> classified `VSCodeAPI` members are 47 `Native` (manual tiles with a `Resolve`
+> effect), 3 `Relay` (manual tiles with a `Relay` effect: `workspace/applyEdit`,
+> `workspace/openTextDocument`, `workspace/saveAll`), 170 `Discard` with typed
+> `StockExtHost:*` reasons (events, registrations, factories, plain members) and
+> 1 explicit `Passthrough` (`VSCodeAPI/env/openExternal`,
+> `HostBoundary:OpenExternal`).
+> `Element/Mountain/Configuration/Source/Tile/Registry/Tiles.rs` has 51 manual
+> tiles, including `commands/getCommands`, `window/showWarningMessage`,
+> `window/showErrorMessage`, `workspace/applyEdit` and `workspace/saveAll`; the
+> override partition is 47 `Native` / 3 `Relay` over the 51 manual tiles.
 
 ---
 
@@ -685,9 +685,9 @@ assigned a tier value in `.env.Land`:
 | `HTTPProxy`           | `HandRolled`, `Hyper`                                                | HTTP client implementation                                        |
 
 The tier selection propagates through every Element's build system
-simultaneously. See
-[Tier-Gated Implementation Selection](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Workflow/TierGatedImplementationSelection.md)
-for the full propagation workflow.
+simultaneously. See [Tier-Gated Implementation
+Selection][TierGatedImplementationSelectionDoc] for the full propagation
+workflow.
 
 **`.env.Land`**
 
@@ -856,47 +856,42 @@ pub enum Enum {
 
 ## Related Documentation 📋
 
-- [BuildPipeline](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/BuildPipeline.md) -
-  Full build pipeline from env files to binary artifacts
-- [EditorCore](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/EditorCore.md) -
-  Editor workbench adaptation and [`Wind`][Wind] 🍃 service layer
-- [Polyfills](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Polyfills.md) -
-  Compatibility shims and initialization layers
-- [RustInfrastructure](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/RustInfrastructure.md) -
-  `Rust` backend component internals
-- [InterComponentProtocol](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/InterComponentProtocol.md) -
-  `gRPC` protocol specification
-- [Building](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Building.md) -
-  Build instructions and prerequisites
-- [BuildMatrix](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/BuildMatrix.md) -
-  Build variant profile reference
-- [EnvironmentVariables](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/EnvironmentVariables.md) -
-  Complete env var reference
-- [Workflow/](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Workflow) -
-  Detailed component interaction workflows
-- [VSCode-API-Coverage-Matrix](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/VSCode-API-Coverage-Matrix.md) -
-  `vscode.*` API implementation status per namespace
+- [BuildPipeline][BuildPipelineDoc] - Full build pipeline from env files to
+  binary artifacts
+- [EditorCore][EditorCoreDoc] - Editor workbench adaptation and
+  [`Wind`][Wind] 🍃 service layer
+- [Polyfills][PolyfillsDoc] - Compatibility shims and initialization layers
+- [RustInfrastructure][RustInfrastructureDoc] - `Rust` backend component
+  internals
+- [InterComponentProtocol][InterComponentProtocolDoc] - `gRPC` protocol
+  specification
+- [Building][BuildingDoc] - Build instructions and prerequisites
+- [BuildMatrix][BuildMatrixDoc] - Build variant profile reference
+- [EnvironmentVariables][EnvironmentVariablesDoc] - Complete env var reference
+- [Workflow/][WorkflowDirDoc] - Detailed component interaction workflows
+- [VSCode-API-Coverage-Matrix][VSCodeAPICoverageMatrixDoc] - `vscode.*` API
+  implementation status per namespace
 
 ### Sibling Paths Within This Directory 📖
 
 Every document above is linked by its canonical `tree/Current` URL. All of them
 are also siblings of this file inside
-[Documentation/GitHub/](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub),
-so the same targets resolve locally when the repository is checked out:
+[Documentation/GitHub/][GitHubDocumentationDir], so the same targets resolve
+locally when the repository is checked out:
 
-| Document                   | Local sibling path                                                                           |
-| -------------------------- | -------------------------------------------------------------------------------------------- |
-| BuildPipeline              | [BuildPipeline.md](BuildPipeline.md)                                                         |
-| EditorCore                 | [EditorCore.md](EditorCore.md)                                                               |
-| Polyfills                  | [Polyfills.md](Polyfills.md)                                                                 |
-| RustInfrastructure         | [RustInfrastructure.md](RustInfrastructure.md)                                               |
-| InterComponentProtocol     | [InterComponentProtocol.md](InterComponentProtocol.md)                                       |
-| Building                   | [Building.md](Building.md)                                                                   |
-| BuildMatrix                | [BuildMatrix.md](BuildMatrix.md)                                                             |
-| EnvironmentVariables       | [EnvironmentVariables.md](EnvironmentVariables.md)                                           |
-| Workflow index             | [Workflow/](Workflow/)                                                                       |
-| Tier-Gated Selection       | [Workflow/TierGatedImplementationSelection.md](Workflow/TierGatedImplementationSelection.md) |
-| VSCode-API-Coverage-Matrix | [VSCode-API-Coverage-Matrix.md](VSCode-API-Coverage-Matrix.md)                               |
+| Document                   | Local sibling path                                                                  |
+| -------------------------- | ----------------------------------------------------------------------------------- |
+| BuildPipeline              | [BuildPipeline.md][BuildPipelineDoc]                                                |
+| EditorCore                 | [EditorCore.md][EditorCoreDoc]                                                      |
+| Polyfills                  | [Polyfills.md][PolyfillsDoc]                                                        |
+| RustInfrastructure         | [RustInfrastructure.md][RustInfrastructureDoc]                                      |
+| InterComponentProtocol     | [InterComponentProtocol.md][InterComponentProtocolDoc]                              |
+| Building                   | [Building.md][BuildingDoc]                                                          |
+| BuildMatrix                | [BuildMatrix.md][BuildMatrixDoc]                                                    |
+| EnvironmentVariables       | [EnvironmentVariables.md][EnvironmentVariablesDoc]                                  |
+| Workflow index             | [Workflow/][WorkflowDirDoc]                                                         |
+| Tier-Gated Selection       | [Workflow/TierGatedImplementationSelection.md][TierGatedImplementationSelectionDoc] |
+| VSCode-API-Coverage-Matrix | [VSCode-API-Coverage-Matrix.md][VSCodeAPICoverageMatrixDoc]                         |
 
 ---
 
@@ -909,21 +904,67 @@ so the same targets resolve locally when the repository is checked out:
 
 ## Reference Links 🔗
 
-[Air]: https://github.com/CodeEditorLand/Air
-[Cache]: https://github.com/CodeEditorLand/Cache
-[Cocoon]: https://github.com/CodeEditorLand/Cocoon
-[Common]: https://github.com/CodeEditorLand/Common
-[Echo]: https://github.com/CodeEditorLand/Echo
+[Air]:
+	https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/README.md
+[Cache]:
+	https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/README.md
+[Cocoon]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/README.md
+[Common]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/README.md
+[Echo]:
+	https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/README.md
 [Editor]: https://github.com/DependencyCodeEditorLand/Editor
-[Exchange]: https://github.com/CodeEditorLand/Exchange
-[Grove]: https://github.com/CodeEditorLand/Grove
+[Exchange]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[Grove]:
+	https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/README.md
 [Land]: https://github.com/CodeEditorLand/Land
-[Maintain]: https://github.com/CodeEditorLand/Maintain
-[Mist]: https://github.com/CodeEditorLand/Mist
-[Mountain]: https://github.com/CodeEditorLand/Mountain
-[Rest]: https://github.com/CodeEditorLand/Rest
-[SideCar]: https://github.com/CodeEditorLand/SideCar
-[Sky]: https://github.com/CodeEditorLand/Sky
-[Vine]: https://github.com/CodeEditorLand/Vine
-[Wind]: https://github.com/CodeEditorLand/Wind
-[Worker]: https://github.com/CodeEditorLand/Worker
+[Maintain]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/README.md
+[Mist]:
+	https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/README.md
+[Mountain]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/README.md
+[Rest]:
+	https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/README.md
+[SideCar]:
+	https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/README.md
+[Sky]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/README.md
+[Vine]:
+	https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/README.md
+[Water]: https://github.com/CodeEditorLand/Water
+[Wind]:
+	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/README.md
+[Worker]:
+	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/README.md
+[BuildMatrixDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/BuildMatrix.md
+[BuildPipelineDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/BuildPipeline.md
+[BuildingDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Building.md
+[CommonWorkbenchIPCSource]:
+	https://github.com/CodeEditorLand/Common/tree/Current/Configuration/Source/Workbench/IPC
+[ContainerCarrierAlgebraDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/ContainerCarrierAlgebra.md
+[EditorCoreDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/EditorCore.md
+[ElementIndexDoc]: https://github.com/CodeEditorLand/Land/tree/Current/Element
+[EnvironmentVariablesDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/EnvironmentVariables.md
+[GitHubDocumentationDir]:
+	https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub
+[InterComponentProtocolDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/InterComponentProtocol.md
+[PolyfillsDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Polyfills.md
+[RustInfrastructureDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/RustInfrastructure.md
+[TierGatedImplementationSelectionDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/TierGatedImplementationSelection.md
+[VSCodeAPICoverageMatrixDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/VSCode-API-Coverage-Matrix.md
+[WorkflowDirDoc]:
+	https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Workflow

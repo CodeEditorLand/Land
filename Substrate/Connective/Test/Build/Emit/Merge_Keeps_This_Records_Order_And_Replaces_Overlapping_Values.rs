@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let mut Left = Build::New();
 
 	Left.Watch("Source/Left.rs");
@@ -46,16 +47,20 @@ fn Fn() {
 
 	assert_eq!(
 		Left.Env,
+
 		vec![
 			(String::from("SHARED"), String::from("right")),
+
 			(String::from("RIGHT_ONLY"), String::from("yes")),
 		]
 	);
 
 	assert_eq!(
 		Left.Cfg,
+
 		vec![
 			(String::from("feature_left"), Some(String::from("on"))),
+
 			(String::from("feature_right"), None),
 		]
 	);

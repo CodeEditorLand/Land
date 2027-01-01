@@ -34,6 +34,7 @@ pub mod Take;
 /// An optional holding zero or one owned value.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum KernelOptional<T> {
+
 	Empty(),
 
 	Full(T),

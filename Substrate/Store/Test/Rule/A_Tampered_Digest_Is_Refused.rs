@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let mut Each = Rule_Row("R", "Rail/T", "Not", &["Rail/A"]);
 
 	Each.Digest = String::from("0000");

@@ -14,6 +14,7 @@ pub mod ImplVisit;
 
 /// The script AST walk: object literals whose properties are all static.
 pub(super) struct CollectScript_Collector<'a> {
+
 	pub(super) Source:&'a str,
 
 	pub(super) Containers:Vec<Object_Literal::KeysObject_Literal>,

@@ -16,5 +16,6 @@ pub fn Fn(
 
 	Shard:super::FactScanShard,
 ) -> std::path::PathBuf {
+
 	Configuration.Directory.join(Shard.Name())
 }

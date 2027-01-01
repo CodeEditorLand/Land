@@ -2,6 +2,7 @@
 
 #[test]
 fn IfLetShadowKept() {
+
 	AssertUnchanged("fn f() { let X = 5; if let Some(X) = opt() { g(X); } }");
 }
 

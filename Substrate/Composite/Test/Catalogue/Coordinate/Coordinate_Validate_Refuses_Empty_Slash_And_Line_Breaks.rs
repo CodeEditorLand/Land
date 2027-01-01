@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	Coordinate::Validate::Fn(&Coordinate::Parse::Fn("Land/Shared"))
 		.expect("valid coordinate");
 
@@ -10,6 +11,7 @@ fn Fn() {
 	assert!(
 		Coordinate::Validate::Fn(&Coordinate::New::Fn(vec![
 			"Land".to_string(),
+
 			String::new()
 		]))
 		.is_err()

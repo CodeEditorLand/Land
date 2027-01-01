@@ -7,30 +7,35 @@
 
 #[test]
 fn Fn() {
+
 	let Fixture = Fixture::New("key");
 
 	let Store = Fixture.Store();
 
 	LibraryStore::Contract::Capability::Write(
 		&Store,
+
 		&LibraryStore::Contract::Capability::Defaults(),
 	)
 	.expect("writes capabilities");
 
 	LibraryStore::Contract::Composition::Write(
 		&Store,
+
 		&LibraryStore::Contract::Composition::Defaults(),
 	)
 	.expect("writes compositions");
 
 	LibraryStore::Contract::Route::Write(
 		&Store,
+
 		&LibraryStore::Contract::Route::Defaults(),
 	)
 	.expect("writes routes");
 
 	LibraryStore::Contract::Selection::Write(
 		&Store,
+
 		&LibraryStore::Contract::Selection::Defaults(),
 	)
 	.expect("writes selections");
@@ -41,8 +46,10 @@ fn Fn() {
 
 	LibraryStore::Contract::Service::Write(
 		&Store,
+
 		&[
 			Row("IEditorCancelService", "IEditorCancelService", First),
+
 			Row("IEditorCancelService", "IEditorCancelService", Second),
 		],
 	)
@@ -58,17 +65,21 @@ fn Fn() {
 
 	assert_eq!(
 		Keys.len(),
+
 		2,
+
 		"the boundary service keys are distinct: {Keys:?}"
 	);
 
 	assert!(
 		Keys.contains(&format!("IEditorCancelService@{First}")),
+
 		"the first row key is a boundary: {Keys:?}"
 	);
 
 	assert!(
 		Keys.contains(&format!("IEditorCancelService@{Second}")),
+
 		"the second row key is a boundary: {Keys:?}"
 	);
 

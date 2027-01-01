@@ -35,6 +35,7 @@ pub mod Read;
 /// One compilation's parameters, as a value.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct IdentityConfigurationRow {
+
 	/// The target triple the build was made for.
 	pub Target: String,
 
@@ -68,14 +69,19 @@ pub struct IdentityConfigurationRow {
 
 // Carrier subject Kind for one compilation configuration row.
 Carrier::Define_Container_Kind!(ConfigurationKind, "IdentityConfiguration", IdentityConfigurationRow);
+
 /// Canonical Container row carrying one compilation configuration row as its Body.
 pub type ConfigurationContainer = Carrier::Container<ConfigurationKind>;
+
 /// Canonical Item-role alias for one compilation configuration row Container row.
 pub type ConfigurationNotice = Carrier::Notice<ConfigurationKind>;
+
 impl IdentityConfigurationRow {
+
 	/// Wraps one compilation configuration row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> ConfigurationContainer {
 		ConfigurationContainer::From_Body(NoticeID.into(), self.clone())

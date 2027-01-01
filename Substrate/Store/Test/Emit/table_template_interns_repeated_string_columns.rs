@@ -8,32 +8,53 @@
 
 #[test]
 fn Fn() {
+
 	let Rows = vec![
 		LibraryStore::Contract::Proxy::Type {
 			ID:String::from("Alpha"),
+
 			Interface:String::from("AlphaShape"),
+
 			Module:String::from("vs/module.ts"),
+
 			Line:Some(1),
+
 			SourceSHA256:None,
+
 			Side:String::from("both"),
+
 			Derivation:String::from("test"),
 		},
+
 		LibraryStore::Contract::Proxy::Type {
 			ID:String::from("Beta"),
+
 			Interface:String::from("BetaShape"),
+
 			Module:String::from("vs/module.ts"),
+
 			Line:Some(2),
+
 			SourceSHA256:None,
+
 			Side:String::from("both"),
+
 			Derivation:String::from("test"),
 		},
+
 		LibraryStore::Contract::Proxy::Type {
 			ID:String::from("Gamma"),
+
 			Interface:String::from("GammaShape"),
+
 			Module:String::from("vs/module.ts"),
+
 			Line:Some(3),
+
 			SourceSHA256:None,
+
 			Side:String::from("main"),
+
 			Derivation:String::from("test"),
 		},
 	];

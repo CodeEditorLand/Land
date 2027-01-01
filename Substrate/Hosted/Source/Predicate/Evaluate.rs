@@ -19,6 +19,7 @@
 
 /// Evaluate one form against one method name.
 pub fn Fn(Form:&Predicate, Method:&str) -> Evaluation::PredicateEvaluationEnum {
+
 	match Form {
 		Predicate::Exact(Text) => {
 			match Text == Method {

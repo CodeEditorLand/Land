@@ -23,6 +23,7 @@ fn Configuration(
 
 	Batch_Records:usize,
 ) -> Configuration::FactScanConfigurationRow {
+
 	Configuration::FactScanConfigurationRow {
 		Enabled:true,
 
@@ -42,6 +43,7 @@ fn Configuration(
 
 #[test]
 fn Fn() {
+
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "remove");
 
 	let Cache = Root.join("cache");
@@ -74,6 +76,7 @@ fn Fn() {
 
 	assert_eq!(
 		Session.Keys().expect("keys"),
+
 		vec![String::from("key-1"), String::from("key-3")]
 	);
 
@@ -111,6 +114,7 @@ fn Fn() {
 
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Keys::Fn(&Config).expect("keys"),
+
 		vec![String::from("key-3")]
 	);
 
@@ -142,6 +146,7 @@ fn Fn() {
 
 	assert_eq!(
 		Session.Read("key-3").expect("replaced record").Payload,
+
 		b"replacement"
 	);
 
@@ -158,6 +163,7 @@ fn Fn() {
 
 	assert_eq!(
 		Bounded_Session.Write(&crate::Build_Envelope("bounded")),
+
 		Ok(true)
 	);
 

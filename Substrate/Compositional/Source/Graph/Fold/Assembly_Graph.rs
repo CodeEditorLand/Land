@@ -13,6 +13,7 @@ pub fn Fn(
 
 	Providers:&[(String, String)],
 ) -> Result<Connective::Struct, Fold_Error> {
+
 	let mut Nodes = vec![Node_From_Kind("assembly", Assembly).expect("assembly node")];
 
 	let mut Connections = Vec::new();
@@ -22,7 +23,9 @@ pub fn Fn(
 
 		Connections.push(Connection::New::Fn(
 			Node_From_Kind("assembly", Assembly).expect("assembly node"),
+
 			Edge::Uses,
+
 			Node_From_Kind("material", Each).expect("material node"),
 		));
 	}
@@ -32,13 +35,17 @@ pub fn Fn(
 
 		Connections.push(Connection::New::Fn(
 			Node_From_Kind("assembly", Assembly).expect("assembly node"),
+
 			Edge::Uses,
+
 			Node_From_Kind("provider", Provider).expect("provider node"),
 		));
 
 		Connections.push(Connection::New::Fn(
 			Node_From_Kind("provider", Provider).expect("provider node"),
+
 			Edge::Provides,
+
 			Node_From_Kind("material", Material).expect("material node"),
 		));
 	}
@@ -48,7 +55,9 @@ pub fn Fn(
 
 		Connections.push(Connection::New::Fn(
 			Node_From_Kind("assembly", Assembly).expect("assembly node"),
+
 			Edge::Requires,
+
 			Node_From_Kind("provider", Key).expect("provider node"),
 		));
 	}
@@ -58,7 +67,9 @@ pub fn Fn(
 
 		Connections.push(Connection::New::Fn(
 			Node_From_Kind("assembly", Assembly).expect("assembly node"),
+
 			Edge::Provides,
+
 			Node_From_Kind("provider", Key).expect("provider node"),
 		));
 	}

@@ -13,6 +13,7 @@
 /// Typed body of one projection column Container row.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Body {
+
 	/// Column header.
 	pub Header:String,
 
@@ -22,6 +23,7 @@ pub struct Body {
 
 /// Validates one projection column row body.
 pub fn Validate_Projection_Column(Body:&Body) -> Result<(), String> {
+
 	if Body.Header.trim().is_empty() {
 		return Err(String::from("projection-column: header must not be empty"));
 	}
@@ -36,8 +38,10 @@ pub type RenderColumn = ::Carrier::Container<ProjectionColumnKind>;
 
 /// Builds one projection column row from its header and template.
 pub fn New(Header:&str, Template:&str) -> RenderColumn {
+
 	let mut Row = ProjectionColumnKind::Row_Of(
 		Header.to_string(),
+
 		Body { Header:Header.to_string(), Template:Template.to_string() },
 	);
 

@@ -35,6 +35,7 @@
 /// Typed provider-registration adapter over one object ownership ledger.
 #[derive(Debug)]
 pub struct Broker {
+
 	/// One shared ownership ledger instance for this broker's owning state.
 	Registry:Arc<Registry<u64>>,
 
@@ -43,6 +44,7 @@ pub struct Broker {
 }
 
 impl Broker {
+
 	/// Creates an empty broker over a fresh ownership ledger at generation `0`.
 	pub fn New() -> Self {
 		Self {
@@ -62,7 +64,9 @@ impl Broker {
 		if Family.trim().is_empty() {
 			return Err(Refusal::Invalid(
 				Family,
+
 				&Key.As_Str(),
+
 				"family must not be empty",
 			));
 		}
@@ -70,7 +74,9 @@ impl Broker {
 		if Owner.trim().is_empty() {
 			return Err(Refusal::Invalid(
 				Family,
+
 				&Key.As_Str(),
+
 				"owner must not be empty",
 			));
 		}
@@ -78,7 +84,9 @@ impl Broker {
 		if !Key.Is_Valid() {
 			return Err(Refusal::Invalid(
 				Family,
+
 				&Key.As_Str(),
+
 				"key text must not be empty",
 			));
 		}
@@ -132,7 +140,9 @@ impl Broker {
 
 			_ => Refusal::Invalid(
 				Family,
+
 				&Key.As_Str(),
+
 				"ownership registration refused",
 			),
 		}
@@ -242,8 +252,11 @@ impl Broker {
 		if Existing.As_Str() != Owner {
 			return Err(Refusal::Not_Owner(
 				Family,
+
 				Key,
+
 				Existing.As_Str(),
+
 				Owner,
 			));
 		}
@@ -323,11 +336,13 @@ impl Broker {
 }
 
 impl Default for Broker {
+
 	fn default() -> Self { Self::New() }
 }
 
 /// Encodes one provider key as a hex object-ledger id.
 fn Encode_Key(Key:&Key) -> String {
+
 	let Text = Key.As_Str();
 
 	let mut Out = String::with_capacity(Text.len() * 2);
@@ -341,6 +356,7 @@ fn Encode_Key(Key:&Key) -> String {
 
 /// Decodes a hex object-ledger id back into the provider key.
 fn Decode_Key(ID:&str) -> Option<Key> {
+
 	if ID.len() % 2 != 0 {
 		return None;
 	}

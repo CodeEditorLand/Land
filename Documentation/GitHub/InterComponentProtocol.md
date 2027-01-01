@@ -139,20 +139,20 @@ folder updates), canonical-URI (`WorkspaceProvider.ProvideCanonicalURI`) and
 `$handleTextSearchResult`: the `findTextInFiles` generic-request handler (the
 Relay wire of `MainThreadWorkspaceShape.$startTextSearch`, owned by the Mountain
 `RPC/Cocoon/CocoonService/Protocol/GenericRequest/FindTextInFiles.rs` handler)
-runs Mountain's `TextSearch` and streams one
-`{ requestId, result: IFileMatch }` notification per matched file to
-`ExtHostWorkspace$handleTextSearchResult`, answering the `ITextSearchComplete`
-shape. The remaining callbacks are stock-renderer/runtime-owned rather than
-missing [Mountain][Mountain] ⛰️ senders: `MainThreadTask` calls
-`$resolveTask`/`$resolveVariables`/`$findExecutable`/`$jsonTasksSupported` on the
-native raw path and Sky's non-native task bridge reaches `$resolveVariables`/
-`$findExecutable` through Cocoon's dynamic `cocoon:request` bridge (Mountain's
-`tasks:*` family is Node-tier with no native task resolver); the workbench
-`ITaskService` and Sky task bridge own the problem-matcher notifications; and
-`MainThreadShare` owns `$provideShare` (Rest's telemetry-consent rewrite forces
-`workbench.experimental.share.enabled` off and Mountain stores the share
-registrations only). The edit-session-identity callbacks are sent from
-`AnnounceWorkspaceFolderIdentity` on folder additions.
+runs Mountain's `TextSearch` and streams one `{ requestId, result: IFileMatch }`
+notification per matched file to `ExtHostWorkspace$handleTextSearchResult`,
+answering the `ITextSearchComplete` shape. The remaining callbacks are
+stock-renderer/runtime-owned rather than missing [Mountain][Mountain] ⛰️
+senders: `MainThreadTask` calls
+`$resolveTask`/`$resolveVariables`/`$findExecutable`/`$jsonTasksSupported` on
+the native raw path and Sky's non-native task bridge reaches
+`$resolveVariables`/ `$findExecutable` through Cocoon's dynamic `cocoon:request`
+bridge (Mountain's `tasks:*` family is Node-tier with no native task resolver);
+the workbench `ITaskService` and Sky task bridge own the problem-matcher
+notifications; and `MainThreadShare` owns `$provideShare` (Rest's
+telemetry-consent rewrite forces `workbench.experimental.share.enabled` off and
+Mountain stores the share registrations only). The edit-session-identity
+callbacks are sent from `AnnounceWorkspaceFolderIdentity` on folder additions.
 Main-window focus/active state is tracked: `WorkspaceState::SetWindowFocused`
 records Tauri `WindowEvent::Focused` events,
 `Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Close.rs` sends
@@ -242,13 +242,13 @@ model-content changes, `updateCommentingRanges` and snapshot refreshes;
 `notify-send` needs libnotify plus a notification daemon/DBus session.
 
 Provider and bridge limits are explicit and intentional.
-`Common::Workbench::IPC::Provider::IPCProviderTrait` exposes notification and request/reply
-only, so [Mountain][Mountain] ⛰️'s `IPCProvider` does not expose payload-chunk
-streaming or sidecar-to-main requests ([Vine][Vine] 🌿's multiplexer provides
-transport-level streaming and `Vine::Server` handles sidecar-to-main requests;
-provider-level streaming needs a proto/trait extension). Webview custom
-protocols are navigation-policy state, Tauri 2.13 exposes no
-screenshot/thumbnail API, and offline mode is provider state plus a
+`Common::Workbench::IPC::Provider::IPCProviderTrait` exposes notification and
+request/reply only, so [Mountain][Mountain] ⛰️'s `IPCProvider` does not expose
+payload-chunk streaming or sidecar-to-main requests ([Vine][Vine] 🌿's
+multiplexer provides transport-level streaming and `Vine::Server` handles
+sidecar-to-main requests; provider-level streaming needs a proto/trait
+extension). Webview custom protocols are navigation-policy state, Tauri 2.13
+exposes no screenshot/thumbnail API, and offline mode is provider state plus a
 content-script event. [Air][Air] 🪁 runs native-executable plugin entries only;
 JavaScript/TypeScript/WASM and other non-executable entries are manifest-only
 and their lifecycle hooks refuse explicitly. [Cocoon][Cocoon] 🦋's reverse
@@ -320,8 +320,8 @@ Tauri v2's IPC authority gates app commands through
 `externalBin: ["Binary/node"]`, keeps `createUpdaterArtifacts: false` in the
 tracked config (Maintain's Tauri config override emits
 `createUpdaterArtifacts: true` with `plugins.updater` from the single
-`binary.updater` owner only when enabled with a non-empty pubkey and
-endpoints), and uses the Cargo/Tauri defaults for command manifests.
+`binary.updater` owner only when enabled with a non-empty pubkey and endpoints),
+and uses the Cargo/Tauri defaults for command manifests.
 
 #### Encryption
 
@@ -711,7 +711,7 @@ message Location { /* ... */ }
 
 [Vine][Vine] 🌿's default addresses are loopback (`[::1]:50051`, `[::1]:50052`,
 `[::1]:50053`). Runtime overrides are described in
-[`Element/Vine/Configuration/Source/Library.rs`](https://github.com/CodeEditorLand/Vine/tree/Current/Configuration/Source/Library.rs).
+[`Element/Vine/Configuration/Source/Library.rs`][VineLibrarySource].
 
 ---
 
@@ -948,14 +948,14 @@ TLS (`MOUNTAIN_ENABLE_TLS`) and `LoopbackOnly=false`.
 
 ## Related Documentation 📋
 
-- [Architecture](Architecture.md) - System architecture
-- [BuildPipeline](BuildPipeline.md) - Build pipeline
-- [EditorCore](EditorCore.md) - Editor workbench
-- [Polyfills](Polyfills.md) - Compatibility shims
-- [RustInfrastructure](RustInfrastructure.md) - `Rust` backend components
-- [Building](Building.md) - Build instructions
-- [Workflow/ApplicationStartupAndHandshake](Workflow/ApplicationStartupAndHandshake.md)
-- [Workflow/CreatingAndInteractingWithAWebviewPanel](Workflow/CreatingAndInteractingWithAWebviewPanel.md)
+- [Architecture][ArchitectureDoc] - System architecture
+- [BuildPipeline][BuildPipelineDoc] - Build pipeline
+- [EditorCore][EditorCoreDoc] - Editor workbench
+- [Polyfills][PolyfillsDoc] - Compatibility shims
+- [RustInfrastructure][RustInfrastructureDoc] - `Rust` backend components
+- [Building][BuildingDoc] - Build instructions
+- [Workflow/ApplicationStartupAndHandshake][ApplicationStartupAndHandshakeDoc]
+- [Workflow/CreatingAndInteractingWithAWebviewPanel][CreatingAndInteractingWithAWebviewPanelDoc]
 
 ---
 
@@ -968,21 +968,56 @@ TLS (`MOUNTAIN_ENABLE_TLS`) and `LoopbackOnly=false`.
 
 ## Reference Links 🔗
 
-[Air]: https://github.com/CodeEditorLand/Air
-[Cache]: https://github.com/CodeEditorLand/Cache
-[Cocoon]: https://github.com/CodeEditorLand/Cocoon
-[Common]: https://github.com/CodeEditorLand/Common
-[Echo]: https://github.com/CodeEditorLand/Echo
+[Air]:
+	https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/README.md
+[Cache]:
+	https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/README.md
+[Cocoon]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/README.md
+[Common]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/README.md
+[Echo]:
+	https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/README.md
 [Editor]: https://github.com/DependencyCodeEditorLand/Editor
-[Exchange]: https://github.com/CodeEditorLand/Exchange
-[Grove]: https://github.com/CodeEditorLand/Grove
+[Exchange]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[Grove]:
+	https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/README.md
 [Land]: https://github.com/CodeEditorLand/Land
-[Maintain]: https://github.com/CodeEditorLand/Maintain
-[Mist]: https://github.com/CodeEditorLand/Mist
-[Mountain]: https://github.com/CodeEditorLand/Mountain
-[Rest]: https://github.com/CodeEditorLand/Rest
-[SideCar]: https://github.com/CodeEditorLand/SideCar
-[Sky]: https://github.com/CodeEditorLand/Sky
-[Vine]: https://github.com/CodeEditorLand/Vine
-[Wind]: https://github.com/CodeEditorLand/Wind
-[Worker]: https://github.com/CodeEditorLand/Worker
+[Maintain]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/README.md
+[Mist]:
+	https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/README.md
+[Mountain]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/README.md
+[Rest]:
+	https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/README.md
+[SideCar]:
+	https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/README.md
+[Sky]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/README.md
+[Vine]:
+	https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/README.md
+[Water]: https://github.com/CodeEditorLand/Water
+[Wind]:
+	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/README.md
+[Worker]:
+	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/README.md
+[ApplicationStartupAndHandshakeDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/ApplicationStartupAndHandshake.md
+[ArchitectureDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Architecture.md
+[BuildPipelineDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/BuildPipeline.md
+[BuildingDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Building.md
+[CreatingAndInteractingWithAWebviewPanelDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/CreatingAndInteractingWithAWebviewPanel.md
+[EditorCoreDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/EditorCore.md
+[PolyfillsDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Polyfills.md
+[RustInfrastructureDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/RustInfrastructure.md
+[VineLibrarySource]:
+	https://github.com/CodeEditorLand/Vine/blob/Current/Configuration/Source/Library.rs

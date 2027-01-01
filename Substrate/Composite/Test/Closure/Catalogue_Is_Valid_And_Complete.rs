@@ -15,17 +15,21 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(Catalogue::Validate::Fn(), Ok(()));
 
 	let Addresses = Catalogue::Lookup::All_Addresses::Fn();
+
 	assert!(
 		!Addresses.is_empty(),
+
 		"catalogue must declare at least one address"
 	);
 
 	for Address in &Addresses {
 		assert!(
 			Catalogue::Lookup::Has::Fn(Address),
+
 			"declared address {Address} must be addressable"
 		);
 
@@ -34,22 +38,30 @@ fn Fn() {
 
 		assert_eq!(
 			Catalogue::Lookup::Address::Fn(Division, Operation).as_deref(),
+
 			Some(Address.as_str())
 		);
 	}
 
 	for Malformed in [
 		"",
+
 		"/",
+
 		"Survey/",
+
 		"/Count",
+
 		"Survey/Unknown",
+
 		"Survey/Count/Extra",
 	] {
 		assert!(
 			Catalogue::Lookup::Resolve::Fn(Malformed).is_none(),
+
 			"malformed address {Malformed:?} must be refused"
 		);
+
 		assert!(!Catalogue::Lookup::Has::Fn(Malformed));
 	}
 }

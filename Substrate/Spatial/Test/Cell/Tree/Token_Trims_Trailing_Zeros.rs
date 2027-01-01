@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(Token(Root), "1");
 
 	assert_eq!(Token(Child(Root, 1).expect("child")), "0c");

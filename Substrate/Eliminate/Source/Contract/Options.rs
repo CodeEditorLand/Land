@@ -24,6 +24,7 @@
 /// Typed body of one inlining-options Container row.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Body {
+
 	/// The largest AST node count an initialiser may have and still inline.
 	pub MaxSize:usize,
 

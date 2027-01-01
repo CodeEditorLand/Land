@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Duplicate_Shape = Compile::Fn::Fn(
 		"L! { shape A(X) = quote { #X }; shape A(Y) = quote { #Y }; }",
 	)
@@ -9,6 +10,7 @@ fn Fn() {
 
 	assert!(
 		Duplicate_Shape.contains("shape `A` is declared more than once"),
+
 		"{Duplicate_Shape}"
 	);
 
@@ -20,6 +22,7 @@ fn Fn() {
 	assert!(
 		Duplicate_Atom
 			.contains("atom `A` with 1 parameters is declared more than once"),
+
 		"{Duplicate_Atom}"
 	);
 
@@ -31,17 +34,25 @@ fn Fn() {
 		.Body
 		.Atom
 		.len(),
+
 		2
 	);
 
 	for Source in [
 		"atom A() = quote { x.unwrap() };",
+
 		"atom A() = quote { x.expect(\"y\") };",
+
 		"atom A() = quote { panic!() };",
+
 		"atom A() = quote { todo!() };",
+
 		"atom A() = quote { unimplemented!() };",
+
 		"atom A() = quote { unreachable!() };",
+
 		"atom A() = quote { f(x.unwrap_err()) };",
+
 		"shape S(X) = X |> A(x.expect(\"y\"));",
 	] {
 		let Why = Compile::Fn::Fn(&format!("L! {{ {Source} }}"))
@@ -61,11 +72,13 @@ fn Fn() {
 		.Body
 		.Atom
 		.len(),
+
 		3
 	);
 }
 
 use proc_macro2::TokenStream;
+
 use Lexical::{
 	Lexeme::Render,
 	Pipeline::{Compile, Expand, Table},

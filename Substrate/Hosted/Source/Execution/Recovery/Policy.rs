@@ -29,11 +29,13 @@ use super::{
 	Policies,
 	Retryability,
 };
+
 use crate::Backoff::Policy::Policy as Backoff_Policy;
 
 /// One resolved recovery policy for an operation class.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Policy {
+
 	/// Operation family that owns this policy.
 	pub Class:OperationClass,
 
@@ -63,6 +65,7 @@ pub struct Policy {
 }
 
 impl Policy {
+
 	/// Resolve the one authored policy for `Class`.
 	pub fn Resolve(Class:OperationClass) -> Self {
 		let Row = Policies.iter().find(|Each| Each.Class == Class).expect(
@@ -118,6 +121,7 @@ impl Policy {
 			&& self.Retryability == Retryability::Retryable
 			&& Attempts_Used < self.Budget.MaxAttempts
 			&& Failure.is_retryable()
+
 			&& self.Idempotency.allows_replay(Failure)
 	}
 }

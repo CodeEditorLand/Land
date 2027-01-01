@@ -4,9 +4,12 @@
 /// proc macro across invocations, where the expander stamps each token
 /// with the call-site shape span anyway.
 pub fn Fn(Table:&super::PipelineTable) -> super::PipelineTable {
+
 	super::New::Fn(
 		Table.Body.Local,
+
 		Table.Body.Name.clone(),
+
 		Table
 			.Body
 			.Atom
@@ -18,6 +21,7 @@ pub fn Fn(Table:&super::PipelineTable) -> super::PipelineTable {
 				}
 			})
 			.collect(),
+
 		Table
 			.Body
 			.Shape

@@ -2,6 +2,7 @@
 
 /// Build the address for a Division and one of its Operations.
 pub fn Fn(Division:Division, Operation:&str) -> Option<String> {
+
 	if !Division.Has_Operation(Operation) {
 		return None;
 	}

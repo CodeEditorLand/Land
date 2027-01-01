@@ -16,6 +16,7 @@
 
 /// Parse and pretty-print one complete Rust file, refusing a parse failure.
 pub fn Fn(Tokens:TokenStream) -> Result<String, String> {
+
 	syn::parse2::<syn::File>(Tokens)
 		.map(|File| prettyplease::unparse(&File))
 		.map_err(|Each| format!("Rust tokens do not parse as a file: {Each}"))

@@ -1,6 +1,7 @@
 //! # Lexical::Lexeme::Piece::Token::Delimiter::Close: Close
 
 impl super::TokenDelimiter {
+
 	/// The closing spelling.
 	pub fn Close(self) -> &'static str {
 		match self {

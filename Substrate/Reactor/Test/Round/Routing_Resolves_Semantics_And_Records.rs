@@ -22,6 +22,7 @@ fn Cap(ID:&'static str) -> Capability { Capability::new(ID) }
 
 #[test]
 fn Fn() {
+
 	// Fidelity is ordered and only exact/equivalent count as parity.
 	assert!(Fidelity::Exact > Fidelity::Equivalent);
 
@@ -70,33 +71,48 @@ fn Fn() {
 
 	let Read = Endpoint::new(
 		"file:read",
+
 		"FileSystem",
+
 		Contract::ReadOnlyRequest(),
+
 		vec![
 			Candidate::new(Route::Native, "native:read", Fidelity::Exact)
 				.requiring(Cap("file.read")),
+
 			Candidate::new(Route::Legacy, "legacy:read", Fidelity::Equivalent),
+
 			Candidate::new(
 				Route::Delegate,
+
 				"delegate:read",
+
 				Fidelity::Equivalent,
 			)
 			.requiring(Cap("ext.host")),
+
 			Candidate::new(Route::DiscardAck, "discard:read", Fidelity::Exact),
 		],
 	);
 
 	let Write = Endpoint::new(
 		"file:write",
+
 		"FileSystem",
+
 		Contract::Request(),
+
 		vec![
 			Candidate::new(Route::Native, "native:write", Fidelity::Exact)
 				.requiring(Cap("file.write")),
+
 			Candidate::new(Route::Legacy, "legacy:write", Fidelity::Unverified),
+
 			Candidate::new(
 				Route::Delegate,
+
 				"delegate:write",
+
 				Fidelity::Equivalent,
 			)
 			.requiring(Cap("ext.host")),
@@ -106,14 +122,20 @@ fn Fn() {
 
 	let Event = Endpoint::new(
 		"event:changed",
+
 		"Events",
+
 		Contract::Event(),
+
 		vec![
 			Candidate::new(Route::Native, "native:event", Fidelity::Exact)
 				.requiring(Cap("event.native")),
+
 			Candidate::new(
 				Route::DiscardAck,
+
 				"discard:event",
+
 				Fidelity::Degraded,
 			),
 		],
@@ -122,14 +144,20 @@ fn Fn() {
 
 	let Notification = Endpoint::new(
 		"notification:changed",
+
 		"Notifications",
+
 		Contract::Notification(),
+
 		vec![
 			Candidate::new(Route::Native, "native:notify", Fidelity::Exact)
 				.requiring(Cap("notify.native")),
+
 			Candidate::new(
 				Route::DiscardAck,
+
 				"discard:notify",
+
 				Fidelity::Degraded,
 			),
 		],
@@ -138,11 +166,16 @@ fn Fn() {
 
 	let RequestDiscardOnly = Endpoint::new(
 		"request:discard-only",
+
 		"Requests",
+
 		Contract::Request(),
+
 		vec![Candidate::new(
 			Route::DiscardAck,
+
 			"discard:request",
+
 			Fidelity::Exact,
 		)],
 	);
@@ -150,19 +183,29 @@ fn Fn() {
 	let Plan = Plan::new(vec![
 		Endpoint::new(
 			"stream:discard-only",
+
 			"Streams",
+
 			Contract::Stream(),
+
 			vec![Candidate::new(
 				Route::DiscardAck,
+
 				"discard:stream",
+
 				Fidelity::Exact,
 			)],
 		)
 		.clone(),
+
 		Write.clone(),
+
 		Event.clone(),
+
 		RequestDiscardOnly.clone(),
+
 		Notification.clone(),
+
 		Read.clone(),
 	]);
 
@@ -221,6 +264,7 @@ fn Fn() {
 	// compatibility may explicitly discard only the notification/event.
 	assert_eq!(
 		Plan.resolve("event:changed", &Available, &Parity).route,
+
 		Some(Route::Native)
 	);
 
@@ -247,11 +291,13 @@ fn Fn() {
 
 	assert_eq!(
 		StrictNotification.reason,
+
 		"NoAvailableCompatibleImplementation"
 	);
 
 	assert_eq!(
 		Plan.resolve("notification:changed", &Empty, &Compatible).route,
+
 		Some(Route::DiscardAck)
 	);
 
@@ -293,6 +339,7 @@ fn Fn() {
 
 	assert_eq!(
 		CompatibleReport.gap_endpoints,
+
 		vec!["request:discard-only", "stream:discard-only"]
 	);
 
@@ -310,9 +357,12 @@ fn Fn() {
 
 	assert_eq!(
 		ParityReport.gap_endpoints,
+
 		vec![
 			"notification:changed",
+
 			"request:discard-only",
+
 			"stream:discard-only",
 		]
 	);
@@ -361,14 +411,19 @@ fn Fn() {
 
 	assert_eq!(
 		Router.resolve("file:write", &All, &Parity).implementation,
+
 		Some("native:write")
 	);
 
 	let FailNative = Observation::new(
 		"file:write",
+
 		Route::Native,
+
 		"native:write",
+
 		Fidelity::Exact,
+
 		ResultKind::Failed,
 	);
 
@@ -386,9 +441,13 @@ fn Fn() {
 
 	let FailDelegate = Observation::new(
 		"file:write",
+
 		Route::Delegate,
+
 		"delegate:write",
+
 		Fidelity::Equivalent,
+
 		ResultKind::Failed,
 	);
 
@@ -414,15 +473,20 @@ fn Fn() {
 
 	assert_eq!(
 		Router.resolve("file:write", &All, &Parity).implementation,
+
 		Some("native:write")
 	);
 
 	// Delivered observations close the circuit for their implementation.
 	let Delivered = Observation::new(
 		"file:write",
+
 		Route::Native,
+
 		"native:write",
+
 		Fidelity::Exact,
+
 		ResultKind::Delivered,
 	);
 
@@ -435,33 +499,49 @@ fn Fn() {
 
 	Bounded.record(&Observation::new(
 		"endpoint:a",
+
 		Route::Native,
+
 		"impl:a",
+
 		Fidelity::Exact,
+
 		ResultKind::Delivered,
 	));
 
 	Bounded.record(&Observation::new(
 		"endpoint:b",
+
 		Route::Native,
+
 		"impl:b",
+
 		Fidelity::Equivalent,
+
 		ResultKind::Degraded,
 	));
 
 	Bounded.record(&Observation::new(
 		"endpoint:b",
+
 		Route::Native,
+
 		"impl:b",
+
 		Fidelity::Equivalent,
+
 		ResultKind::Failed,
 	));
 
 	Bounded.record(&Observation::new(
 		"endpoint:c",
+
 		Route::Unavailable,
+
 		"",
+
 		Fidelity::Incompatible,
+
 		ResultKind::Gap,
 	));
 
@@ -511,19 +591,28 @@ fn Fn() {
 
 #[test]
 fn Incompatible_Candidates_Are_Never_Selected_And_Reports_List_Every_Gap() {
+
 	let Incompatible_Only = Endpoint::new(
 		"endpoint:incompatible",
+
 		"Tests",
+
 		Contract::Request(),
+
 		vec![
 			Candidate::new(
 				Route::Native,
+
 				"native:incompatible",
+
 				Fidelity::Incompatible,
 			),
+
 			Candidate::new(
 				Route::Legacy,
+
 				"legacy:incompatible",
+
 				Fidelity::Incompatible,
 			),
 		],
@@ -567,17 +656,23 @@ fn Incompatible_Candidates_Are_Never_Selected_And_Reports_List_Every_Gap() {
 	// A compatible fallback after an incompatible candidate is still chosen.
 	let With_Fallback = Plan::new(vec![Endpoint::new(
 		"endpoint:fallback",
+
 		"Tests",
+
 		Contract::ReadOnlyRequest(),
+
 		vec![
 			Candidate::new(Route::Native, "native:bad", Fidelity::Incompatible),
+
 			Candidate::new(Route::Legacy, "legacy:ok", Fidelity::Equivalent),
 		],
 	)]);
 
 	let Chosen = With_Fallback.resolve(
 		"endpoint:fallback",
+
 		&Available,
+
 		&Policy::Parity(),
 	);
 
@@ -599,26 +694,38 @@ fn Incompatible_Candidates_Are_Never_Selected_And_Reports_List_Every_Gap() {
 /// Concurrent observations of one implementation lose no health update.
 #[test]
 fn Concurrent_Records_Keep_Every_Health_Update() {
+
 	let Shared = Router::new(
 		Plan::new(vec![Endpoint::new(
 			"file:write",
+
 			"FileSystem",
+
 			Contract::Request(),
+
 			vec![Candidate::new(
 				Route::Native,
+
 				"native:write",
+
 				Fidelity::Exact,
 			)],
 		)]),
+
 		64,
+
 		0,
 	);
 
 	let Failed = Observation::new(
 		"file:write",
+
 		Route::Native,
+
 		"native:write",
+
 		Fidelity::Exact,
+
 		ResultKind::Failed,
 	);
 

@@ -21,6 +21,7 @@ pub fn Fn(
 
 	Rows:&[Vec<String>],
 ) -> String {
+
 	let Cells:Vec<Vec<super::Cell::Struct>> = Rows
 		.iter()
 		.map(|Row| {

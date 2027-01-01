@@ -5,6 +5,7 @@ pub(in crate::Pipeline::Table) fn Fn(
 
 	Pieces:&[Piece::LexemePiece],
 ) -> Result<(), String> {
+
 	let mut Previous:Option<String> = None;
 
 	let mut Index = 0;
@@ -19,10 +20,12 @@ pub(in crate::Pipeline::Table) fn Fn(
 				if Leaf.Kind == crate::Lexeme::Piece::Token::Kind::TokenKindEnum::Ident {
 					if matches!(
 						Text,
+
 						"panic" | "todo" | "unimplemented" | "unreachable"
 					) {
 						if let Some(Piece::LexemePiece::Leaf(Next)) =
 							Pieces.get(Index + 1)
+
 						{
 							if Next.Text == "!" {
 								return Err(format!(
@@ -36,8 +39,10 @@ pub(in crate::Pipeline::Table) fn Fn(
 
 					if matches!(
 						Text,
+
 						"expect" | "unwrap" | "expect_err" | "unwrap_err"
 					) && Previous.as_deref() == Some(".")
+
 					{
 						return Err(format!(
 							"lexeme `{Name}` uses forbidden panic token \

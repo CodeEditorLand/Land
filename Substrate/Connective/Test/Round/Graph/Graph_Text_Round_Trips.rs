@@ -2,17 +2,22 @@
 
 #[test]
 fn Fn() {
+
 	let Connections = vec![Connection::New::Fn(
 		Node::From_Kind::Fn("cell", "Build").expect("cell node"),
+
 		Edge::Uses,
+
 		Node::From_Kind::Fn("material", "Seal").expect("material node"),
 	)];
 
 	let Graph = Connective::Fold::Fn(
 		vec![
 			Node::From_Kind::Fn("material", "Seal").expect("material node"),
+
 			Node::From_Kind::Fn("cell", "Build").expect("cell node"),
 		],
+
 		Connections,
 	)
 	.expect("fold");

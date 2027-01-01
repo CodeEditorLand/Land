@@ -3,6 +3,7 @@
 /// A delimited group of pieces.
 #[derive(Debug, Clone)]
 pub struct TreeGroup {
+
 	/// The delimiter pair.
 	pub Delimiter:Delimiter,
 

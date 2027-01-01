@@ -20,6 +20,7 @@ pub fn Fn(
 
 	Verdict:&str,
 ) -> Result<Type, String> {
+
 	let Seq = Next_Seq::Fn(Store, Session)?;
 
 	let One = Type {

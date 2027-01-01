@@ -12,6 +12,7 @@
 /// The published v1 domain object, read back.
 #[derive(Deserialize)]
 pub(super) struct CoverageWire {
+
 	/// The digest text, empty for the variants that have none.
 	pub(super) Digest:String,
 

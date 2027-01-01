@@ -24,15 +24,18 @@ pub const Schema:&str = "land.verification-outcome/1";
 
 /// The virtual stage-cache row location of one pass outcome.
 pub fn Outcome_At(Stage:&str, Name:&str) -> String {
+
 	crate::Derivation::Output_Identity_At(&format!("Verification.{Stage}.{Name}"))
 }
 
 /// Canonical pass-outcome digest for `Stage`/`Name`.
 pub fn Outcome_Digest(Stage:&str, Name:&str) -> String {
+
 	crate::Stage::Digest_Parts(&[Schema, Stage, Name, "pass"])
 }
 
 /// The single recorded pass-outcome row for `Stage`/`Name`.
 pub fn Pass_Output(Stage:&str, Name:&str) -> super::Output {
+
 	super::Output { At:Outcome_At(Stage, Name), Digest:Outcome_Digest(Stage, Name) }
 }

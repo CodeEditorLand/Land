@@ -22,25 +22,30 @@ use std::sync::{
 };
 
 use Reactor::Actor::{Outbox, Reactor as ReactorTrait, spawn};
+
 use tokio::sync::{mpsc, mpsc::error::TrySendError, oneshot};
 
 enum Command {
+
 	Add(u32, oneshot::Sender<u32>),
 
 	Sum(oneshot::Sender<u32>),
 }
 
 enum Event {
+
 	Added(u32),
 }
 
 struct Counter {
+
 	total:u32,
 
 	handled:Arc<AtomicUsize>,
 }
 
 impl ReactorTrait for Counter {
+
 	type Command = Command;
 
 	type Event = Event;
@@ -68,6 +73,7 @@ impl ReactorTrait for Counter {
 
 #[tokio::test]
 async fn Orders_Commands_And_Replies_In_Order() {
+
 	let handled = Arc::new(AtomicUsize::new(0));
 
 	let events = Arc::new(Mutex::new(Vec::new()));
@@ -76,7 +82,9 @@ async fn Orders_Commands_And_Replies_In_Order() {
 
 	let (handle, task) = spawn(
 		Counter { total:0, handled:handled.clone() },
+
 		1,
+
 		move |event:Event| {
 			let Event::Added(value) = event;
 
@@ -96,6 +104,7 @@ async fn Orders_Commands_And_Replies_In_Order() {
 
 	assert!(matches!(
 		handle.try_send(Command::Sum(refused_reply)),
+
 		Err(TrySendError::Full(_))
 	));
 
@@ -150,10 +159,12 @@ async fn Orders_Commands_And_Replies_In_Order() {
 }
 
 enum BatchCommand {
+
 	Mark(u32),
 }
 
 enum BatchEvent {
+
 	BatchStart,
 
 	Seen(u32),
@@ -162,6 +173,7 @@ enum BatchEvent {
 struct Batcher;
 
 impl ReactorTrait for Batcher {
+
 	type Command = BatchCommand;
 
 	type Event = BatchEvent;
@@ -181,6 +193,7 @@ impl ReactorTrait for Batcher {
 
 #[tokio::test]
 async fn Batches_At_Most_Sixty_Four_Commands_In_Order() {
+
 	let (sender, mut receiver) = mpsc::unbounded_channel();
 
 	let (handle, task) = spawn(Batcher, 256, move |event:BatchEvent| {
@@ -238,6 +251,7 @@ async fn Batches_At_Most_Sixty_Four_Commands_In_Order() {
 
 #[test]
 fn Outbox_And_Default_On_Event_Are_Usable_For_Manual_Composition() {
+
 	struct Sink;
 
 	impl ReactorTrait for Sink {
@@ -276,9 +290,12 @@ fn Outbox_And_Default_On_Event_Are_Usable_For_Manual_Composition() {
 
 #[tokio::test]
 async fn Closing_Handle_Refuses_New_Commands_And_Drains_Queued() {
+
 	let (handle, task) = spawn(
 		Counter { total:0, handled:Arc::new(AtomicUsize::new(0)) },
+
 		8,
+
 		|_event:Event| {},
 	);
 
@@ -298,6 +315,7 @@ async fn Closing_Handle_Refuses_New_Commands_And_Drains_Queued() {
 
 	assert!(matches!(
 		clone.try_send(Command::Add(1, refused_reply)),
+
 		Err(TrySendError::Closed(_))
 	));
 

@@ -10,6 +10,7 @@
 /// regenerable, so that trade-off is opt-in for build pipelines, never the
 /// default.
 pub(super) fn Fn() -> bool {
+
 	static Opt_In:OnceLock<bool> = OnceLock::new();
 
 	*Opt_In.get_or_init(|| {

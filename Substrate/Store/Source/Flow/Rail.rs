@@ -55,6 +55,7 @@ Family! {
 /// One reducer touch: a rail whose state changed.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Touch {
+
 	pub Rail:String,
 
 	/// The reducer that touched the rail.
@@ -85,6 +86,9 @@ pub mod Read_Touches;
 use std::path::Path;
 
 use redb::ReadableDatabase;
+
 use serde::{Deserialize, Serialize};
+
 use bbtree::unsync::BBTreeMap;
+
 use Tabular::Storage::Table;

@@ -12,6 +12,7 @@ use Carrier::Define_Container_Kind;
 /// Typed body of one OXC parse diagnostic Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Body {
+
 	/// The diagnostic message.
 	pub Message:String,
 

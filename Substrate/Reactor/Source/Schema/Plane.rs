@@ -17,6 +17,7 @@
 Carrier::Define_Closed_Enum!(Plane, VSCodeAPI, RendererMain, RendererExtHost, ExtHostRPC, Wind, Contribution, State, Unknown);
 
 impl Plane {
+
 	/// Stable label for reports and diagnostics.
 	pub const fn as_str(self) -> &'static str {
 		match self {

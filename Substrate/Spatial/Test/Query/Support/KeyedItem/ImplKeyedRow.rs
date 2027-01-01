@@ -1,6 +1,7 @@
 //! # Spatial::Test::Query::Support::KeyedItem::ImplKeyedRow
 
 impl Spatial::Query::Row::Keyed_Row::RowKeyed_Row for super::SupportKeyedItem {
+
 	fn Key(&self) -> &str { &self.Key }
 
 	fn Value(&self) -> &str { &self.Value }

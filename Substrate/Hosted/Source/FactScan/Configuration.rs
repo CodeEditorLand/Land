@@ -57,6 +57,7 @@ pub const Max_Threads:usize = 64;
 /// Configuration of one scan's per-file cache.
 #[derive(Clone, Debug)]
 pub struct FactScanConfigurationRow {
+
 	/// Whether records are read and written.
 	pub Enabled:bool,
 
@@ -82,6 +83,7 @@ pub struct FactScanConfigurationRow {
 }
 
 impl Default for FactScanConfigurationRow {
+
 	fn default() -> Self {
 		FactScanConfigurationRow {
 			Enabled:false,

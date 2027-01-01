@@ -59,17 +59,17 @@ graph TB
 
 ## Build and Configuration 📦
 
-| Document                                                             | Purpose                                        |
-| -------------------------------------------------------------------- | ---------------------------------------------- |
-| [`GitHub/Building.md`](GitHub/Building.md)                           | Build entry points, flavors and profiles       |
-| [`GitHub/BuildMatrix.md`](GitHub/BuildMatrix.md)                     | Build matrix across platforms and targets      |
-| [`GitHub/BuildPipeline.md`](GitHub/BuildPipeline.md)                 | Build pipeline and artifact flow               |
-| [`GitHub/ContinuousIntegration.md`](GitHub/ContinuousIntegration.md) | Validation gates, local commands and workflows |
+| Document                                                             | Purpose                                             |
+| -------------------------------------------------------------------- | --------------------------------------------------- |
+| [`GitHub/Building.md`](GitHub/Building.md)                           | Build entry points, flavors and profiles            |
+| [`GitHub/BuildMatrix.md`](GitHub/BuildMatrix.md)                     | Build matrix across platforms and targets           |
+| [`GitHub/BuildPipeline.md`](GitHub/BuildPipeline.md)                 | Build pipeline and artifact flow                    |
+| [`GitHub/ContinuousIntegration.md`](GitHub/ContinuousIntegration.md) | Validation gates, local commands and workflows      |
 | [`GitHub/ReleaseChannels.md`](GitHub/ReleaseChannels.md)             | Release channels, tags, titles and asset attachment |
-| [`GitHub/CLI.md`](GitHub/CLI.md)                                     | The one CLI shape every binary conforms to     |
-| [`GitHub/EnvironmentVariables.md`](GitHub/EnvironmentVariables.md)   | Environment variables, defaults and readers    |
-| [`Manual/README.md`](Manual/README.md)                               | Generated build manual and build index         |
-| [`Manual/Reactor.md`](Manual/Reactor.md)                             | Generated Reactor and Proactor core reference  |
+| [`GitHub/CLI.md`](GitHub/CLI.md)                                     | The one CLI shape every binary conforms to          |
+| [`GitHub/EnvironmentVariables.md`](GitHub/EnvironmentVariables.md)   | Environment variables, defaults and readers         |
+| [`Manual/README.md`](Manual/README.md)                               | Generated build manual and build index              |
+| [`Manual/Reactor.md`](Manual/Reactor.md)                             | Generated Reactor and Proactor core reference       |
 
 ---
 

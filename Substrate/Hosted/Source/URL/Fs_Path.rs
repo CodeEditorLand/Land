@@ -21,6 +21,7 @@
 
 /// Computes `fsPath` with the drive letter lowercased.
 pub fn Fn(Scheme:&str, Authority:&str, Path:&str) -> String {
+
 	Fn_With(Scheme, Authority, Path, false)
 }
 
@@ -34,9 +35,11 @@ pub fn Fn_With(
 
 	KeepDriveLetterCase:bool,
 ) -> String {
+
 	let mut Value_:String;
 
 	if !Authority.is_empty()
+
 		&& Path.encode_utf16().count() > 1
 		&& Scheme == "file"
 	{
@@ -49,7 +52,9 @@ pub fn Fn_With(
 
 			Value_ = format!(
 				"{}{}",
+
 				(Bytes[1] as char).to_ascii_lowercase(),
+
 				&Path[2..]
 			);
 		}

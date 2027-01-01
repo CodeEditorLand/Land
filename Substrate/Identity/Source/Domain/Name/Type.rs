@@ -20,14 +20,19 @@ pub struct DomainNameType(pub(super) String);
 
 // Carrier subject Kind for one domain name row.
 Carrier::Define_Container_Kind!(DomainNameKind, "IdentityDomainName", DomainNameType);
+
 /// Canonical Container row carrying one domain name row as its Body.
 pub type DomainNameContainer = Carrier::Container<DomainNameKind>;
+
 /// Canonical Item-role alias for one domain name row Container row.
 pub type DomainNameNotice = Carrier::Notice<DomainNameKind>;
+
 impl DomainNameType {
+
 	/// Wraps one domain name row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> DomainNameContainer {
 		DomainNameContainer::From_Body(NoticeID.into(), self.clone())

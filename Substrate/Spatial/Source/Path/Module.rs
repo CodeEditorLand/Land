@@ -12,5 +12,6 @@
 /// Normalises a module or entry identity to forward slashes without a leading
 /// `./`.
 pub fn Fn(Text:&str) -> String {
+
 	super::Slash::Fn(Text).trim_start_matches("./").to_string()
 }

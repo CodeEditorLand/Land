@@ -2,25 +2,35 @@
 
 #[test]
 fn Fn() {
+
 	let Row = Codec::Row {
 		Key:String::from("Row/1"),
 
 		Slots:vec![
 			Slot("Text", Codec::Value::Enum::Text(String::from("hello"))),
+
 			Slot("Flag", Codec::Value::Enum::Flag(true)),
+
 			Slot("Unsigned", Codec::Value::Enum::Unsigned(42)),
+
 			Slot("Signed", Codec::Value::Enum::Signed(-7)),
+
 			Slot(
 				"List",
+
 				Codec::Value::Enum::TextList(vec![String::from("a"), String::from("b")]),
 			),
+
 			Slot(
 				"Nested",
+
 				Codec::Value::Enum::Struct(vec![Slot(
 					"Inner",
+
 					Codec::Value::Enum::Text(String::from("value")),
 				)]),
 			),
+
 			Slot("Absent", Codec::Value::Enum::Null),
 		],
 	};
@@ -62,13 +72,13 @@ fn Fn() {
 	assert!(Codec::Decode(&Unknown).is_err());
 
 	let External = serde_json::json!({
-		"Name": "Example",
+		"Absent": null,
 		"Active": true,
 		"Count": 3,
 		"Delta": -2,
-		"Tags": ["a", "b"],
+		"Name": "Example",
 		"Nested": { "Inner": "value" },
-		"Absent": null
+		"Tags": ["a", "b"]
 	});
 
 	let Projected = Codec::From_Value("Row/2", &External).expect("from value");
@@ -100,6 +110,7 @@ fn Fn() {
 }
 
 fn Slot(Name:&str, Value:Codec::Value::Enum) -> Codec::Slot {
+
 	Codec::Slot {
 		Name:Name.to_string(),
 
@@ -108,4 +119,5 @@ fn Slot(Name:&str, Value:Codec::Value::Enum) -> Codec::Slot {
 }
 
 use Tabular::Record::Codec;
+
 use Tabular::Storage::Row::Digest;

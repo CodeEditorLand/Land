@@ -3,6 +3,7 @@
 /// One callable shape row.
 #[derive(Debug, Clone)]
 pub struct TableShapeRow {
+
 	/// Stable declaration-order id (1-based).
 	pub ID:u16,
 

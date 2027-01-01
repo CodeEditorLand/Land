@@ -24,6 +24,7 @@ pub(super) fn Fn(
 
 	Plan:Option<&Row_Diff::Plan>,
 ) -> Result<(Vec<String>, usize), String> {
+
 	Active.with(|Cell| {
 		let Borrow = Cell.borrow();
 
@@ -38,6 +39,7 @@ pub(super) fn Fn(
 		// holds exactly these rows.
 		if let (Some((Projection_Name, _)), Some(Incoming_Digest)) =
 			(Projection, Incoming_Digest)
+
 		{
 			let Metadata_Key =
 				Tabular::Storage::Table::Metadata_For::Fn(Projection_Name);
@@ -80,9 +82,13 @@ pub(super) fn Fn(
 
 		let Outcome = Row_Diff::Apply(
 			&mut Table,
+
 			Encoded,
+
 			Plan.map(|Each| Each.Order()),
+
 			Append,
+
 			Owners.as_ref(),
 		)?;
 
@@ -150,6 +156,7 @@ pub(super) fn Fn(
 				if let Some(Prior) = Stored_Digest {
 					S!(Try(Meta.insert(
 						format!("Metadata/{Projection_Name}/previous").as_str(),
+
 						Prior.as_slice(),
 					)))?;
 
@@ -188,6 +195,7 @@ pub(super) fn Fn(
 
 						let Bytes = S!(Try(crate::Foundation::Metadata::Encode(
 							&History_Key,
+
 							&serde_json::json!({ "History": History })
 						)))?;
 
@@ -201,6 +209,7 @@ pub(super) fn Fn(
 
 				let Digest_Bytes = S!(Try(crate::Foundation::Metadata::Encode(
 					&Digest_Key,
+
 					&Digest_Row
 				)))?;
 

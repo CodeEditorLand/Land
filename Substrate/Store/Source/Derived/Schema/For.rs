@@ -14,6 +14,7 @@
 
 /// The declared schema of one derived kind.
 pub fn Fn(Kind:Kind::DerivedKindEnum) -> &'static Declaration::SchemaDeclaration {
+
 	let Declarations = All::Fn();
 
 	if let Some(Found) = Declarations.get(Kind as usize) {
@@ -29,4 +30,5 @@ pub fn Fn(Kind:Kind::DerivedKindEnum) -> &'static Declaration::SchemaDeclaration
 }
 
 use super::All;
+
 use crate::Derived::{Kind, Schema::Declaration};

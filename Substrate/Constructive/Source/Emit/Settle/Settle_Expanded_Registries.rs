@@ -9,10 +9,14 @@ pub fn Fn(
 
 	Dir:Option<&Path>,
 ) -> Result<usize, String> {
+
 	crate::Registry::Fixpoint::Expanded::Settle_Expanded::Fn(
 		Directives,
+
 		Knowledge,
+
 		Dir,
+
 		&super::Expanded_Table::Expanded_Registries(),
 	)
 }

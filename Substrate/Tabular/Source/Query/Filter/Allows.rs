@@ -15,6 +15,7 @@
 
 /// Whether a canonical Container row passes a boundary predicate expression.
 pub fn Fn(Expr:&str, Row:&Carrier::TypeDescriptor) -> bool {
+
 	match Predicate::Type::Parse(Expr) {
 		Some(Typed) => Typed.Allows(Row),
 
@@ -24,6 +25,7 @@ pub fn Fn(Expr:&str, Row:&Carrier::TypeDescriptor) -> bool {
 
 /// Whether a canonical Container row satisfies an already-typed predicate.
 pub fn Typed(Predicate:&Predicate::Type, Row:&Carrier::TypeDescriptor) -> bool {
+
 	Predicate.Allows(Row)
 }
 

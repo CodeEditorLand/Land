@@ -20,6 +20,7 @@ pub fn Project<T:Serialize>(
 
 	Row:&T,
 ) -> Result<Tabular::Record::Codec::Row, String> {
+
 	let Value = serde_json::to_value(Row).map_err(|Problem| Problem.to_string())?;
 
 	Tabular::Record::Codec::From_Value(Key, &Value)
@@ -27,11 +28,13 @@ pub fn Project<T:Serialize>(
 
 /// Encode one family row as a canonical typed binary `LTF1` value.
 pub fn Encode<T:Serialize>(Key:&str, Row:&T) -> Result<Vec<u8>, String> {
+
 	Tabular::Record::Codec::Encode(&Project(Key, Row)?)
 }
 
 /// Decode one family row from canonical typed binary `LTF1` bytes (or legacy JSON bytes).
 pub fn Decode<T:DeserializeOwned>(Bytes:&[u8]) -> Result<T, String> {
+
 	let Value = if Bytes.starts_with(b"LTF1") {
 		Tabular::Record::Codec::To_Value(&Tabular::Record::Codec::Decode(Bytes)?)
 	} else {

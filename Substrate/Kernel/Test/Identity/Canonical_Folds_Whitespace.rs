@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(Identity::Canonical::Fn("a\tb\nc\rd"), "a b c d");
 }
 

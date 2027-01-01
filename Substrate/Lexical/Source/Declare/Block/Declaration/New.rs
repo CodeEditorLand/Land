@@ -4,18 +4,25 @@
 /// identity and the `Lexical::Declare` origin.
 pub fn Fn(
 	Is_Atom:bool,
+
 	Name:String,
+
 	Parameter:Vec<String>,
+
 	Body:crate::Declare::Block::Body::BlockBodyEnumType,
 ) -> super::BlockDeclaration {
+
 	let ID = format!(
 		"{}/{}",
+
 		if Is_Atom { "atom" } else { "shape" },
+
 		Name
 	);
 
 	let mut Row = super::DeclarationKind::Row_Of(
 		ID,
+
 		super::Body { Is_Atom, Name, Parameter, Body },
 	);
 

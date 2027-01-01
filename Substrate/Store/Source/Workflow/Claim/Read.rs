@@ -2,10 +2,13 @@
 
 /// Every claim one Element holds, sorted by key.
 pub fn Fn(Store:&Path, Element:&str) -> Result<Vec<WorkflowClaim>, String> {
+
 	S!(Guard(
 		Store.is_file(),
+
 		format!(
 			"store absent: `{}` - nothing has published yet",
+
 			Store.display()
 		)
 	));
@@ -17,8 +20,10 @@ pub fn Fn(Store:&Path, Element:&str) -> Result<Vec<WorkflowClaim>, String> {
 	let mut Out:Vec<WorkflowClaim> = Tabular::Storage::Row::Parse::Fn(
 		Tabular::Storage::Row::Bytes::Fn(
 			&Read,
+
 			Table::Structure::Record::Claim::Const,
 		)?,
+
 		|Key, Bytes| {
 			S!(Spanned(crate::Foundation::Family::Codec::Decode(Bytes), "claim `{}`: {}", Key))
 		},

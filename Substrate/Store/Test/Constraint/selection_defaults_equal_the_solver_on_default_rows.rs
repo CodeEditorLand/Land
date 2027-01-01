@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Wanted = LibraryStore::Contract::Constraint::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Active")
@@ -18,7 +19,9 @@ fn Fn() {
 
 	let Derived = LibraryStore::Contract::Selection::Derive::Fn(
 		&Wanted,
+
 		&Compositions,
+
 		&Capabilities,
 	)
 	.expect("derives the default selection");

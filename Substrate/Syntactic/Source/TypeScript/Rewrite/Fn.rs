@@ -15,6 +15,7 @@ pub fn Fn<'a, R>(
 ) -> Result<String, Fault>
 where
 	R: for<'p> FnOnce(&Program<'p>, &mut Edits<'a>) -> Result<(), Fault>, {
+
 	let Allocator = Allocator::default();
 
 	let Parsed = Parse::File::Fn(&Allocator, Source, FilePath);
@@ -33,6 +34,7 @@ where
 }
 
 use oxc_allocator::Allocator;
+
 use oxc_ast::ast::Program;
 
 use crate::TypeScript::{

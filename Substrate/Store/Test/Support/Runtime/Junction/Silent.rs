@@ -13,6 +13,7 @@ pub mod New;
 
 /// A producer that returns success and realizes nothing.
 pub struct JunctionSilent {
+
 	pub Calls:Cell<usize>,
 }
 

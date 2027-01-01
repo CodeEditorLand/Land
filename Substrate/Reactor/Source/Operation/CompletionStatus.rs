@@ -16,6 +16,7 @@
 /// Whether a completion was delivered or rejected as stale.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CompletionStatus {
+
 	/// The key was live and its settlement was delivered.
 	Delivered,
 
@@ -24,6 +25,7 @@ pub enum CompletionStatus {
 }
 
 impl CompletionStatus {
+
 	/// Whether the settlement was delivered.
 	pub fn is_delivered(self) -> bool { matches!(self, Self::Delivered) }
 }

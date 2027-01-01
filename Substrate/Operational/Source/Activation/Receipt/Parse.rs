@@ -11,6 +11,7 @@
 
 /// Parse a receipt from its canonical text.
 pub fn Fn(Text:&str) -> Option<super::Struct> {
+
 	let Parts:Vec<&str> = Text.splitn(9, ':').collect();
 
 	if Parts.len() != 9 {

@@ -25,6 +25,7 @@ pub mod Ontology;
 /// Operational hooks of one record family (L11: operations separate from the descriptor row).
 #[derive(Clone, Copy)]
 pub struct Hooks {
+
 	/// Number of rows the family currently holds.
 	pub Count:fn(&Path) -> Result<usize, String>,
 
@@ -43,6 +44,7 @@ pub struct Hooks {
 
 /// One family's declaration: canonical Ontology TypeDescriptor row plus operational hooks.
 pub struct RecordDescriptor {
+
 	/// Canonical Ontology TypeDescriptor Container row (the one metadata owner).
 	pub Type:Carrier::TypeDescriptor,
 
@@ -54,6 +56,7 @@ pub struct RecordDescriptor {
 }
 
 impl RecordDescriptor {
+
 	/// Builds one family declaration from its canonical TypeDescriptor, table handle and hooks.
 	pub fn New(
 		Type:Carrier::TypeDescriptor,
@@ -145,6 +148,7 @@ impl RecordDescriptor {
 	pub fn Event(&self) -> bool {
 		self.Facet_Value(Carrier::NoticeFacet::Enum::Lifecycle, "Event")
 			.as_deref()
+
 			== Some("Event")
 	}
 
@@ -169,6 +173,7 @@ impl RecordDescriptor {
 		match self
 			.Facet_Value(Carrier::NoticeFacet::Enum::Audit, "KeyMode")
 			.as_deref()
+
 		{
 			Some("Summary") => Key_Mode::DescriptorKey_Mode::Summary,
 

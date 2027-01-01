@@ -31,13 +31,11 @@ simplify cleanup, or unblock versioning.
 - Each option is feasible because both [`Land`][Land] 🏞️ and the bundled VS Code
   dependency are ours to modify.
 - None are decided plans.
-- All should be costed against
-  [`PerElement.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md)
-  and
-  [`PlatformPaths.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PlatformPaths.md)
-  before implementation.
+- All should be costed against [`PerElement.md`][FilesystemFootprintPerElement]
+  and [`PlatformPaths.md`][FilesystemFootprintPlatformPaths] before
+  implementation.
 
-[Back to Filesystem Footprint index](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint.md)
+[Back to Filesystem Footprint index][FilesystemFootprint]
 
 ---
 
@@ -157,8 +155,7 @@ handling so settings do not reset.
   (identifier composer).
 - `Element/Maintain/BuildVariable/Source/Identity/PrefixEnvironmentVariable.rs`
   (identifier prefix).
-- `Element/Maintain/BuildFallback/Source/Prefix.rs`
-  (fallback prefix).
+- `Element/Maintain/BuildFallback/Source/Prefix.rs` (fallback prefix).
 
 ---
 
@@ -181,8 +178,7 @@ run forever. The fix is mechanical once the log root is single-source.
 - One new boot hook to prune on start in
   `Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Dirs/Resolve.rs`.
 - New env vars - `LogRetention`, `LogMaxSize`, `LogPruneOnBoot` - with registry
-  entries in
-  [`EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/EnvironmentVariables.md).
+  entries in [`EnvironmentVariables.md`][EnvironmentVariables].
 
 ---
 
@@ -230,20 +226,18 @@ Add equivalent overrides for every location:
 | -        | `Storage`           | Per-extension storage root |
 
 Pair each with a registry entry in
-[`EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/EnvironmentVariables.md).
-This is useful for **portable installs** such as a USB-stick FIDDEE, and for CI
-runners that should not accumulate state.
+[`EnvironmentVariables.md`][EnvironmentVariables]. This is useful for **portable
+installs** such as a USB-stick FIDDEE, and for CI runners that should not
+accumulate state.
 
 ---
 
 ## F. Self-Uninstall Command 🧼
 
 `fiddee --uninstall`, or a menu item, walks the
-[`PerElement.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md)
-tables and removes every path it owns. It optionally archives to
-`~/.fiddee-archive-<ts>/` first. This matches the procedure in
-[`Cleanup.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/Cleanup.md)
-done by hand.
+[`PerElement.md`][FilesystemFootprintPerElement] tables and removes every path
+it owns. It optionally archives to `~/.fiddee-archive-<ts>/` first. This matches
+the procedure in [`Cleanup.md`][FilesystemFootprintCleanup] done by hand.
 
 **Bonus:** integrate with option I, so the uninstall also clears OS-keychain
 entries.
@@ -392,16 +386,15 @@ across all four ownership domains.
 
 ## Related Documentation 📚
 
-- [`UserDotfile.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md) -
-  the `~/.fiddee/` tree, which is option A's target shape.
-- [`PerElement.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md) -
-  per-Element write-site inventory.
-- [`Cleanup.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/Cleanup.md) -
-  the manual recipe option F would automate.
-- [`EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/EnvironmentVariables.md) -
-  where new env var registries land.
-- [`FilesystemFootprint.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint.md) -
-  the ownership-domain index.
+- [`UserDotfile.md`][FilesystemFootprintUserDotfile] - the `~/.fiddee/` tree,
+  which is option A's target shape.
+- [`PerElement.md`][FilesystemFootprintPerElement] - per-Element write-site
+  inventory.
+- [`Cleanup.md`][FilesystemFootprintCleanup] - the manual recipe option F would
+  automate.
+- [`EnvironmentVariables.md`][EnvironmentVariables] - where new env var
+  registries land.
+- [`FilesystemFootprint.md`][FilesystemFootprint] - the ownership-domain index.
 
 ---
 
@@ -414,21 +407,49 @@ across all four ownership domains.
 
 ## Reference Links 🔗
 
-[Air]: https://github.com/CodeEditorLand/Air
-[Cache]: https://github.com/CodeEditorLand/Cache
-[Cocoon]: https://github.com/CodeEditorLand/Cocoon
-[Common]: https://github.com/CodeEditorLand/Common
-[Echo]: https://github.com/CodeEditorLand/Echo
+[Air]:
+	https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/README.md
+[Cache]:
+	https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/README.md
+[Cocoon]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/README.md
+[Common]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/README.md
+[Echo]:
+	https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/README.md
 [Editor]: https://github.com/DependencyCodeEditorLand/Editor
-[Exchange]: https://github.com/CodeEditorLand/Exchange
-[Grove]: https://github.com/CodeEditorLand/Grove
+[Exchange]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[Grove]:
+	https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/README.md
 [Land]: https://github.com/CodeEditorLand/Land
-[Maintain]: https://github.com/CodeEditorLand/Maintain
-[Mist]: https://github.com/CodeEditorLand/Mist
-[Mountain]: https://github.com/CodeEditorLand/Mountain
-[Rest]: https://github.com/CodeEditorLand/Rest
-[SideCar]: https://github.com/CodeEditorLand/SideCar
-[Sky]: https://github.com/CodeEditorLand/Sky
-[Vine]: https://github.com/CodeEditorLand/Vine
-[Wind]: https://github.com/CodeEditorLand/Wind
-[Worker]: https://github.com/CodeEditorLand/Worker
+[Maintain]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/README.md
+[Mist]:
+	https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/README.md
+[Mountain]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/README.md
+[Rest]:
+	https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/README.md
+[SideCar]:
+	https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/README.md
+[Sky]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/README.md
+[Vine]:
+	https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/README.md
+[Wind]:
+	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/README.md
+[Worker]:
+	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/README.md
+[FilesystemFootprintPerElement]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md
+[FilesystemFootprintPlatformPaths]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/PlatformPaths.md
+[FilesystemFootprint]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint.md
+[EnvironmentVariables]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/EnvironmentVariables.md
+[FilesystemFootprintCleanup]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/Cleanup.md
+[FilesystemFootprintUserDotfile]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md

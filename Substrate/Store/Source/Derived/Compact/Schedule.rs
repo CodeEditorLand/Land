@@ -34,6 +34,7 @@ pub fn Fn(
 
 	Policy:&Policy::CompactPolicy,
 ) -> Result<Outcome::CompactOutcomeRow, String> {
+
 	let Decision = match Evaluate::Fn(Store, Policy) {
 		Ok(Decision) => Decision,
 

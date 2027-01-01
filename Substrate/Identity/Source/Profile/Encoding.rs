@@ -37,6 +37,7 @@ mod Write;
 /// Returns `Error::IdentityErrorEnum::Refused` for a non-integer number, an integer
 /// outside the portable range, or a non-ASCII object key.
 pub fn Fn(Value:&Value) -> Error::Result::ErrorResultType<String> {
+
 	let mut Out = String::new();
 
 	Write::Fn(&mut Out, Value)?;

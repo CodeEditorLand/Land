@@ -11,5 +11,6 @@
 
 /// Whether the activation is currently active.
 pub fn Fn(Activation:&super::Struct) -> bool {
+
 	Activation.Body.State == super::super::State::ActivationStateEnum::Active
 }

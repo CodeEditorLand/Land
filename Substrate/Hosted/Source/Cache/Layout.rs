@@ -60,6 +60,7 @@ use std::path::{Path, PathBuf};
 /// One shared cache family under `Hosted::Cache::Shared::Root`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Kind {
+
 	Stage,
 
 	Emit,
@@ -82,6 +83,7 @@ pub enum Kind {
 }
 
 impl Kind {
+
 	/// Child directory name below the shared cache base.
 	pub fn Directory(&self) -> &'static str {
 		match self {
@@ -175,15 +177,24 @@ impl Kind {
 
 /// Every shared cache family in stable order.
 pub fn All() -> &'static [Kind] {
+
 	&[
 		Kind::Stage,
+
 		Kind::Emit,
+
 		Kind::Fact,
+
 		Kind::Rest_Build,
+
 		Kind::Rest_Test_Compile,
+
 		Kind::Frontend,
+
 		Kind::Bundle,
+
 		Kind::Registry,
+
 		Kind::Scan,
 
 		Kind::Mountain_Script,
@@ -195,6 +206,7 @@ pub fn Root(Root:&Path) -> PathBuf { super::Shared::Root(Root) }
 
 /// The shared limits policy for `Kind` from its layout environment prefix.
 pub fn Limits(Kind:Kind) -> super::Limits {
+
 	match Kind.Limits_Prefix() {
 		Some(Prefix) => super::Limits::From_Env(Prefix),
 
@@ -204,6 +216,7 @@ pub fn Limits(Kind:Kind) -> super::Limits {
 
 /// Read one numeric family knob as `{Limits_Prefix(Kind)}_{Suffix}`.
 pub fn Knob(Kind:Kind, Suffix:&str) -> Option<u64> {
+
 	let Prefix = Kind.Limits_Prefix()?;
 
 	crate::Environment::Read::String(&format!("{Prefix}_{Suffix}"))?
@@ -214,11 +227,13 @@ pub fn Knob(Kind:Kind, Suffix:&str) -> Option<u64> {
 
 /// The default directory of `Kind` for the checkout owning `Root`.
 pub fn Directory(Root:&Path, Kind:Kind) -> PathBuf {
+
 	super::Shared::Root(Root).join(Kind.Directory())
 }
 
 /// The directory of `Kind` with its typed location override applied.
 pub fn Resolve(Root:&Path, Kind:Kind) -> PathBuf {
+
 	let Default = Directory(Root, Kind);
 
 	let Some(Name) = Kind.Override_Env() else {

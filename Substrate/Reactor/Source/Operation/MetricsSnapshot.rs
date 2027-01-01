@@ -19,6 +19,7 @@
 /// A point-in-time copy of an operation runtime's atomic counters (every count is a ContainerCount; 1 event = 1 C).
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct MetricsSnapshot {
+
 	/// Operations admitted (permit acquired and slot inserted).
 	pub submitted:Carrier::ContainerCount,
 

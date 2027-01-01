@@ -6,8 +6,10 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(
 		Refusal::New(Kind::Missing, "store absent").Text(),
+
 		"missing: store absent"
 	);
 }

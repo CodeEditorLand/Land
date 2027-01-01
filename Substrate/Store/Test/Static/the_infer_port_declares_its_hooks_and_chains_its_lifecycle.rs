@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Port = LibraryStore::Workflow::Port::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Procedure/Infer")
@@ -14,16 +15,25 @@ fn Fn() {
 
 	assert_eq!(
 		Port.Hooks,
+
 		vec![
 			String::from("scan"),
+
 			String::from("parse"),
+
 			String::from("extract"),
+
 			String::from("lower"),
+
 			String::from("project"),
+
 			String::from("verify"),
+
 			String::from("settle"),
+
 			String::from("retire"),
 		],
+
 		"the infer port has its eight hooks"
 	);
 
@@ -45,6 +55,7 @@ fn Fn() {
 
 	for Hook in [
 		"scan", "parse", "extract", "lower", "project", "verify", "settle",
+
 		"scan",
 	] {
 		State = Step(&State, Hook);
@@ -56,11 +67,14 @@ fn Fn() {
 
 	for Source in [
 		"Idle", "Scan", "Parse", "Extract", "Lower", "Project", "Verify",
+
 		"Settle",
 	] {
 		assert_eq!(
 			Step(Source, "retire"),
+
 			"Retired",
+
 			"retire is terminal from `{Source}`"
 		);
 	}
@@ -68,7 +82,9 @@ fn Fn() {
 	for Each in &Machine {
 		assert!(
 			Port.Hooks.contains(&Each.Event),
+
 			"machine event `{}` is not a port hook",
+
 			Each.Event
 		);
 	}
@@ -79,15 +95,23 @@ fn Fn() {
 			.find(|Each| Each.ID == "Procedure/Assembly")
 			.expect("the assembly port is still declared")
 			.Hooks,
+
 		vec![
 			String::from("begin"),
+
 			String::from("derive"),
+
 			String::from("gate"),
+
 			String::from("measure"),
+
 			String::from("apply"),
+
 			String::from("settle"),
+
 			String::from("retire"),
 		],
+
 		"the assembly port keeps its hooks"
 	);
 
@@ -97,17 +121,27 @@ fn Fn() {
 			.find(|Each| Each.ID == "Procedure/Export")
 			.expect("the export port is still declared")
 			.Hooks,
+
 		vec![
 			String::from("resolve"),
+
 			String::from("derive"),
+
 			String::from("compile"),
+
 			String::from("stage"),
+
 			String::from("build"),
+
 			String::from("package"),
+
 			String::from("verify"),
+
 			String::from("settle"),
+
 			String::from("retire"),
 		],
+
 		"the export port keeps its hooks"
 	);
 }

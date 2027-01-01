@@ -19,6 +19,7 @@ pub(super) fn Fn(
 
 	Local:&BBTreeMap<String, Table>,
 ) -> Option<(usize, usize, String, Pm_Group)> {
+
 	let mut Index = Start;
 
 	let mut Name = match Tokens.get(Index) {
@@ -30,7 +31,9 @@ pub(super) fn Fn(
 	Index += 1;
 
 	while matches!(Tokens.get(Index), Some(Pm_Tree::Punct(Each)) if Each.as_char() == ':')
+
 		&& matches!(Tokens.get(Index + 1), Some(Pm_Tree::Punct(Each)) if Each.as_char() == ':')
+
 	{
 		let Some(Pm_Tree::Ident(Each)) = Tokens.get(Index + 2) else {
 			break;
@@ -55,8 +58,11 @@ pub(super) fn Fn(
 
 	Some((
 		Start,
+
 		Index + 2,
+
 		Name,
+
 		match Tokens.get(Index + 1) {
 			Some(Pm_Tree::Group(Each)) => Each.clone(),
 
@@ -66,5 +72,7 @@ pub(super) fn Fn(
 }
 
 use bbtree::unsync::BBTreeMap;
+
 use proc_macro2::{Group as Pm_Group, TokenTree as Pm_Tree};
+
 use Lexical::Pipeline::Table::PipelineTable as Table;

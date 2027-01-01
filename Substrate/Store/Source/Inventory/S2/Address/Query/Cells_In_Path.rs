@@ -6,6 +6,7 @@ pub fn Fn(
 
 	Parts:&[&str],
 ) -> Result<Vec<crate::Inventory::S2::Family::Cell::Type>, String> {
+
 	Spatial::Query::Filter::Cells_In_Path::Fn(
 		|Min, Max| {
 			crate::Foundation::Family::Read_Range::Fn::<
@@ -14,6 +15,7 @@ pub fn Fn(
 				Store, Tabular::Storage::Table::S2::Cell::S2Cell::Const, Min, Max
 			)
 		},
+
 		Parts,
 	)
 }

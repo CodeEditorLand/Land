@@ -4,6 +4,7 @@
 /// cleaned line.
 #[test]
 fn Fn() {
+
 	let Line = Text::Fn(RecordWord::Done, &["subject", "one\ttwo"]);
 
 	assert_eq!(Line, "done\tsubject\tone two");
@@ -14,6 +15,7 @@ fn Fn() {
 
 	assert_eq!(
 		Refused::Fn("graph", RecordWord::Fail, "bad\nedge"),
+
 		"warn\tgraph\tfail\tbad edge"
 	);
 
@@ -23,6 +25,7 @@ fn Fn() {
 
 	assert_eq!(
 		Error_Line::Fn("E42", "graph-cycle", "graph", "cycle in nodes"),
+
 		"error	E42	graph-cycle	graph	cycle in nodes"
 	);
 }

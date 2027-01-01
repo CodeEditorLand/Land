@@ -252,24 +252,25 @@ and `Decrypt.rs`) use AES-256-GCM:
 
 ## Related Documentation 📖
 
-- [Workflow](../Workflow.md) - workflow index and per-Element architecture table
-- [Application Startup and Handshake](ApplicationStartupAndHandshake.md) -
+- [Workflow][Workflow] - workflow index and per-Element architecture table
+- [Application Startup and Handshake][WorkflowApplicationStartupAndHandshake] -
   Workflow #1
-- [Opening a File from the UI](OpeningAFileFromTheUI.md) - Workflow #2
-- [Invoking a Language Feature (Hover Provider)](InvokingALanguageFeatureHoverProvider.md) -
-  Workflow #3
-- [Saving a File with Save Participants](SavingAFileWithSaveParticipants.md) -
-  Workflow #4
-- [Executing a Command from the Command Palette](ExecutingACommandFromTheCommandPalette.md) -
-  Workflow #5
-- [Creating and Interacting with a Webview Panel](CreatingAndInteractingWithAWebviewPanel.md) -
-  Workflow #6
-- [Creating and Interacting with an Integrated Terminal](CreatingAndInteractingWithAnIntegratedTerminal.md) -
-  Workflow #7
-- [Running Extension Tests](RunningExtensionTests.md) - Workflow #10
-- [Tier-Gated Implementation Selection](TierGatedImplementationSelection.md) -
-  Workflow #11
-- [InterComponentProtocol](../InterComponentProtocol.md) - Tauri IPC, gRPC, and
+- [Opening a File from the UI][WorkflowOpeningAFileFromTheUI] - Workflow #2
+- [Invoking a Language Feature (Hover
+  Provider)][WorkflowInvokingALanguageFeatureHoverProvider] - Workflow #3
+- [Saving a File with Save
+  Participants][WorkflowSavingAFileWithSaveParticipants] - Workflow #4
+- [Executing a Command from the Command
+  Palette][WorkflowExecutingACommandFromTheCommandPalette] - Workflow #5
+- [Creating and Interacting with a Webview
+  Panel][WorkflowCreatingAndInteractingWithAWebviewPanel] - Workflow #6
+- [Creating and Interacting with an Integrated
+  Terminal][WorkflowCreatingAndInteractingWithAnIntegratedTerminal] - Workflow
+  #7
+- [Running Extension Tests][WorkflowRunningExtensionTests] - Workflow #10
+- [Tier-Gated Implementation
+  Selection][WorkflowTierGatedImplementationSelection] - Workflow #11
+- [InterComponentProtocol][InterComponentProtocol] - Tauri IPC, gRPC, and
   connection lifecycle
 
 ---
@@ -283,21 +284,59 @@ and `Decrypt.rs`) use AES-256-GCM:
 
 ## Reference Links 🔗
 
-[Air]: https://github.com/CodeEditorLand/Air
-[Cache]: https://github.com/CodeEditorLand/Cache
-[Cocoon]: https://github.com/CodeEditorLand/Cocoon
-[Common]: https://github.com/CodeEditorLand/Common
-[Echo]: https://github.com/CodeEditorLand/Echo
+[Air]:
+	https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/README.md
+[Cache]:
+	https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/README.md
+[Cocoon]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/README.md
+[Common]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/README.md
+[Echo]:
+	https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/README.md
 [Editor]: https://github.com/DependencyCodeEditorLand/Editor
-[Exchange]: https://github.com/CodeEditorLand/Exchange
-[Grove]: https://github.com/CodeEditorLand/Grove
+[Exchange]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[Grove]:
+	https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/README.md
 [Land]: https://github.com/CodeEditorLand/Land
-[Maintain]: https://github.com/CodeEditorLand/Maintain
-[Mist]: https://github.com/CodeEditorLand/Mist
-[Mountain]: https://github.com/CodeEditorLand/Mountain
-[Rest]: https://github.com/CodeEditorLand/Rest
-[SideCar]: https://github.com/CodeEditorLand/SideCar
-[Sky]: https://github.com/CodeEditorLand/Sky
-[Vine]: https://github.com/CodeEditorLand/Vine
-[Wind]: https://github.com/CodeEditorLand/Wind
-[Worker]: https://github.com/CodeEditorLand/Worker
+[Maintain]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/README.md
+[Mist]:
+	https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/README.md
+[Mountain]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/README.md
+[Rest]:
+	https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/README.md
+[SideCar]:
+	https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/README.md
+[Sky]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/README.md
+[Vine]:
+	https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/README.md
+[Wind]:
+	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/README.md
+[Worker]:
+	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/README.md
+[Workflow]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow.md
+[WorkflowApplicationStartupAndHandshake]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/ApplicationStartupAndHandshake.md
+[WorkflowOpeningAFileFromTheUI]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/OpeningAFileFromTheUI.md
+[WorkflowInvokingALanguageFeatureHoverProvider]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/InvokingALanguageFeatureHoverProvider.md
+[WorkflowSavingAFileWithSaveParticipants]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/SavingAFileWithSaveParticipants.md
+[WorkflowExecutingACommandFromTheCommandPalette]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/ExecutingACommandFromTheCommandPalette.md
+[WorkflowCreatingAndInteractingWithAWebviewPanel]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/CreatingAndInteractingWithAWebviewPanel.md
+[WorkflowCreatingAndInteractingWithAnIntegratedTerminal]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/CreatingAndInteractingWithAnIntegratedTerminal.md
+[WorkflowRunningExtensionTests]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/RunningExtensionTests.md
+[WorkflowTierGatedImplementationSelection]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/TierGatedImplementationSelection.md
+[InterComponentProtocol]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/InterComponentProtocol.md

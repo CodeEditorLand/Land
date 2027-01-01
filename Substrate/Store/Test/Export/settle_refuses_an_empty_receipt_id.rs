@@ -6,8 +6,10 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(
 		LibraryStore::Workflow::Procedure::Settle::Fn(&Ran(), "").unwrap_err(),
+
 		"a settled step needs a receipt id"
 	);
 }

@@ -19,6 +19,7 @@ pub fn Fn(
 
 	Shard:super::FactScanShard,
 ) -> Option<crate::Derived::Compact::Outcome::CompactOutcomeRow> {
+
 	if !Configuration.Enabled || Configuration.Directory.as_os_str().is_empty() {
 		return None;
 	}
@@ -34,6 +35,7 @@ pub fn Fn(
 pub fn All(
 	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 ) -> Vec<(super::FactScanShard, crate::Derived::Compact::Outcome::CompactOutcomeRow)> {
+
 	super::All::Fn()
 		.into_iter()
 		.filter_map(|Shard| Fn(Configuration, Shard).map(|Each| (Shard, Each)))

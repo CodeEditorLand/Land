@@ -1,6 +1,7 @@
 //! # Lexical::Test::Block::Support::GroupPieces
 
 pub fn Fn(Source:&str) -> Vec<Piece> {
+
 	let Pieces = Pieces(Source);
 
 	let Some(Piece::Group(Group)) = Pieces.get(1) else {
@@ -11,6 +12,7 @@ pub fn Fn(Source:&str) -> Vec<Piece> {
 }
 
 use proc_macro2::{Span, TokenStream};
+
 use Lexical::{
 	Declare::{
 		Block as Block_Module,

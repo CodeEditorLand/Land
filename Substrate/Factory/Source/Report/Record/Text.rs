@@ -11,5 +11,6 @@
 
 /// Render the record as one tab-separated line.
 pub fn Fn(Record:&super::Struct) -> String {
+
 	Evidential::Record::Row::Line(Record)
 }

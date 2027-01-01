@@ -17,8 +17,10 @@
 /// One named capability and the cfg flag derived from it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct Ability {
+
 	/// Capability name after `Capability/`.
 	pub Name: String,
+
 	/// Derived `land_cap_*` cfg flag.
 	pub Flag: String,
 }
@@ -26,8 +28,10 @@ pub(crate) struct Ability {
 /// One `when`/`unless` capability guard.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct Guard {
+
 	/// The guarded ability.
 	pub Ability: Ability,
+
 	/// Whether the guard negates the flag (`unless`).
 	pub Negate: bool,
 }

@@ -16,9 +16,12 @@
 
 /// Canonical type schema: the `Kind` trait (typed slots + Name + Validate hook).
 pub use crate::Kind as TypeSchema;
+
 /// Canonical schema carrier payload row.
 pub use crate::SchemaFields::Struct as TypeSchemaRow;
+
 /// Canonical typed instance of one schema: a `Container<Subject>` row.
 pub type TypeInstance<Subject = super::Descriptor::TypeDescriptorKind> = crate::Container<Subject>;
+
 /// Canonical instance identity: the `TypeID` identity space.
 pub type TypeInstanceID = super::Identity::TypeID;

@@ -9,6 +9,7 @@
 //! - Reads the variant only.
 
 impl<T> KernelOptional<T> {
+
 	/// Whether the optional holds no value.
 	pub fn Is_Empty(&self) -> bool { matches!(self, Self::Empty()) }
 }

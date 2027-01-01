@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("derive");
 
 	Column::Write(&At, &[Row("line", true, false), Row("column", false, true)])
@@ -32,6 +33,7 @@ fn Fn() {
 
 	assert_eq!(
 		Index::For_Table::Fn(&At, "Position").expect("for table").len(),
+
 		2
 	);
 

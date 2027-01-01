@@ -12,6 +12,7 @@ pub fn Typed(
 
 	Key:impl Fn(&crate::Record::Codec::Row) -> String,
 ) -> Result<String, String> {
+
 	let Keys:Vec<String> = Rows.iter().map(&Key).collect();
 
 	let mut Order:Vec<usize> = (0..Rows.len()).collect();
@@ -39,6 +40,7 @@ pub fn Fn<T:serde::Serialize>(
 
 	Key:impl Fn(&T) -> String,
 ) -> Result<String, String> {
+
 	let Keys:Vec<String> = Rows.iter().map(&Key).collect();
 
 	let mut Order:Vec<usize> = (0..Rows.len()).collect();
@@ -62,6 +64,7 @@ pub fn Fn<T:serde::Serialize>(
 }
 
 use rayon::prelude::*;
+
 use redb::{ReadTransaction, ReadableTable, TableDefinition};
 
 use crate::Storage::Row::Bytes::Fn as Bytes;

@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Rows = vec![
 		Row::DerivedRowType {
 			Kind:Kind::DerivedKindEnum::ConfigurationModel,
@@ -14,11 +15,13 @@ fn Fn() {
 
 					Value:Value::DerivedValueEnum::Text(String::from("number")),
 				},
+
 				Column::DerivedColumn {
 					Name:String::from("Scope"),
 
 					Value:Value::DerivedValueEnum::TextList(vec![
 						String::from("user"),
+
 						String::from("workspace"),
 					]),
 				},
@@ -28,6 +31,7 @@ fn Fn() {
 
 			Source_Digest:String::new(),
 		},
+
 		Row::DerivedRowType {
 			Kind:Kind::DerivedKindEnum::ConfigurationModel,
 
@@ -60,12 +64,14 @@ fn Fn() {
 			.iter()
 			.map(|Row| Row.Key.as_str())
 			.collect::<Vec<_>>(),
+
 		vec!["editor.fontSize", "editor.tabSize"]
 	);
 
 	assert_eq!(
 		View.Get(Kind::DerivedKindEnum::ConfigurationModel, "editor.tabSize")
 			.map(|Row| Row.Key.as_str()),
+
 		Some("editor.tabSize")
 	);
 

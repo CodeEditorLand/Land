@@ -18,6 +18,7 @@
 
 /// Render the terminal-state registry from `LibraryStore::Lifecycle::Terminal` rows.
 pub fn Fn(Rows:&[crate::Lifecycle::Terminal::Type]) -> Result<String, String> {
+
 	let mut Table = Hosted::Code::Table::Table::New();
 
 	Table.Add_Column("TERMINAL_ID", Hosted::Code::Table::Column_Kind::Text);
@@ -37,17 +38,24 @@ pub fn Fn(Rows:&[crate::Lifecycle::Terminal::Type]) -> Result<String, String> {
 	for Each in Rows {
 		Table.Add_Row(vec![
 			Hosted::Code::Table::Cell::Text(Each.ID.clone()),
+
 			Hosted::Code::Table::Cell::Text(Each.Owner.clone()),
+
 			Hosted::Code::Table::Cell::Text(Each.Kind.clone()),
+
 			Hosted::Code::Table::Cell::Text(Each.Trigger.clone()),
+
 			Hosted::Code::Table::Cell::Text(Each.Code.clone()),
+
 			Hosted::Code::Table::Cell::Text_List(Each.Cleanup.clone()),
+
 			Hosted::Code::Table::Cell::Text(Each.Gate.clone()),
 		])?;
 	}
 
 	let Build_Tokens = Table.Render(
 		"Build_All",
+
 		"(&'static str, &'static str, &'static str, &'static str, &'static str, &'static [&'static str], &'static str)",
 	)?;
 
@@ -63,6 +71,7 @@ pub fn Fn(Rows:&[crate::Lifecycle::Terminal::Type]) -> Result<String, String> {
 
 	Render_Header::Fn(
 		Tokens,
+
 		&Header_Asset::Fn(Terminal_Header_Text::Const),
 	)
 }

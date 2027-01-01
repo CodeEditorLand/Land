@@ -2,10 +2,13 @@
 
 #[test]
 fn Fn() {
+
 	assert!(
 		Fold_Registry(&Generated(
 			2,
+
 			&Projective::File::Digest_Of::Fn("a|b"),
+
 			&[("a", "b")]
 		))
 		.expect_err("count")

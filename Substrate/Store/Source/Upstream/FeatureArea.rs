@@ -84,10 +84,12 @@ Family! {
 
 		if !matches!(
 			Each.Kind.as_str(),
+
 			"WorkbenchArea" | "BuiltInExtension" | "ProductFeature" | "ApiNamespace"
 		) {
 			return Err(format!(
 				"feature area `{}` has unknown kind `{}`",
+
 				Each.ID, Each.Kind
 			));
 		}
@@ -95,6 +97,7 @@ Family! {
 		if Each.Evidence.is_empty() || Each.Provenance.is_empty() {
 			return Err(format!(
 				"feature area `{}` needs evidence and provenance",
+
 				Each.ID
 			));
 		}

@@ -4,6 +4,7 @@
 
 #[test]
 fn CloneKeptWhenBaseMovedThroughReceiver() {
+
 	AssertUnchanged(
 		"fn f() { let X = A.b.clone(); B.send(A).unwrap(); dev_log!(\"{}\", X); }",
 	);

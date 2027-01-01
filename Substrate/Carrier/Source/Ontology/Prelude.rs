@@ -14,8 +14,12 @@
 //! - Re-export file only; no local type definitions.
 
 pub use crate::{
+
 	AbilityFields, Channel, Container, ContextFields, Edge, EntityID, Facet, Facets, Kind,
+
 	LayoutFields, Link, LinkFields, ContainerMeasure, NoFacets, Notice, NoticeFacet, NoticeID,
+
 	NoticeStatus, OriginFields, Relation, RelationKind, RelationRow, RuleFields, SchemaFields,
+
 	ShapeFields, StoreFields, ViewFields, WireFields,
 };

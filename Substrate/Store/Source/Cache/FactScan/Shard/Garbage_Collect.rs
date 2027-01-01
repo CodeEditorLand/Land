@@ -31,6 +31,7 @@ fn Clean(
 
 	Limit:usize,
 ) -> Result<usize, String> {
+
 	if Keep.is_empty() {
 		return Ok(0);
 	}
@@ -64,6 +65,7 @@ pub fn Fn(
 
 	Limit:usize,
 ) -> Result<usize, String> {
+
 	if Keep.values().all(|Each| Each.is_empty()) {
 		return Ok(0);
 	}
@@ -121,6 +123,7 @@ pub fn Global(
 
 	Limit:usize,
 ) -> Result<usize, String> {
+
 	if Keep.is_empty() {
 		return Ok(0);
 	}

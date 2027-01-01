@@ -8,6 +8,7 @@ pub(super) fn Fn(
 
 	Tree:&crate::Knowledge::Tree::Type,
 ) -> Vec<String> {
+
 	let Owned = |Module:&str| {
 		Tree.Prefixes.iter().any(|Prefix| {
 			Module == Prefix || Module.starts_with(&format!("{Prefix}/"))
@@ -64,6 +65,7 @@ pub(super) fn Fn(
 			Add_Token::Fn(&mut Tokens, &Token);
 		}
 	}
+
 	Tokens.into_iter().take(16).collect()
 }
 

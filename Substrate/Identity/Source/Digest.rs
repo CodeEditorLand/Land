@@ -47,14 +47,19 @@ pub struct IdentityDigest(String);
 
 // Carrier subject Kind for one identity digest row.
 Carrier::Define_Container_Kind!(DigestKind, "IdentityDigest", IdentityDigest);
+
 /// Canonical Container row carrying one identity digest row as its Body.
 pub type DigestContainer = Carrier::Container<DigestKind>;
+
 /// Canonical Item-role alias for one identity digest row Container row.
 pub type DigestNotice = Carrier::Notice<DigestKind>;
+
 impl IdentityDigest {
+
 	/// Wraps one identity digest row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> DigestContainer {
 		DigestContainer::From_Body(NoticeID.into(), self.clone())

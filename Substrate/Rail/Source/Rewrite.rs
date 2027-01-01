@@ -13,6 +13,7 @@
 /// Rewrite every nested `#[Rail::when(...)]` / `#[Rail::unless(...)]`
 /// attribute in a token stream into the `#[cfg(...)]` attribute it denotes.
 pub(crate) fn Fn(Stream: TokenStream2) -> Result<TokenStream2, String> {
+
 	let Tokens: Vec<TokenTree> = Stream.into_iter().collect();
 
 	let mut Out = Vec::with_capacity(Tokens.len());
@@ -71,6 +72,7 @@ use proc_macro2::{
 	TokenStream as TokenStream2,
 	TokenTree,
 };
+
 use quote::quote;
 
 use crate::{

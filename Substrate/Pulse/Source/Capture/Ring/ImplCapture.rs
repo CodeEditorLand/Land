@@ -9,6 +9,7 @@
 //! - Delegates to `Ring::Push::Fn`.
 
 impl super::super::Trait::PulseCapture for super::CaptureRing {
+
 	fn Record(&mut self, Word:Word, Field:&[&str]) { super::Push::Fn(self, Word, Field); }
 }
 

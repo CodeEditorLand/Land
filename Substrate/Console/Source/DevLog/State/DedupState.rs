@@ -2,6 +2,7 @@
 
 /// Rolling dedup state for consecutive identical lines.
 pub struct StateDedupState {
+
 	/// The key (tag and message) of the last printed line.
 	pub LastKey:String,
 

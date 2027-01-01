@@ -11,6 +11,7 @@
 //! - Accepts exactly the four published words.
 
 impl<'De> Deserialize<'De> for super::IdentityCoverageEnum {
+
 	fn deserialize<Each:Deserializer<'De>>(
 		Deserializer:Each,
 	) -> Result<super::IdentityCoverageEnum, Each::Error> {

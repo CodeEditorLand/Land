@@ -6,6 +6,7 @@
 /// (wasm sequential) and folds hits in source order, so rows are identical to
 /// a sequential pass.
 pub fn Fn(Root:&std::path::Path) -> Result<Vec<Type>, String> {
+
 	let Ok(Entries) = std::fs::read_dir(Root) else {
 		return Ok(Vec::new());
 	};
@@ -33,28 +34,28 @@ pub fn Fn(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 		let mut Reader = std::io::BufReader::new(File);
 
 		let mut Pairs:Vec<(String, String)> = Vec::new();
-	
+
 		let mut Line = String::new();
-	
+
 		let mut Failed = false;
-	
+
 		loop {
 			Line.clear();
-	
+
 			match std::io::BufRead::read_line(&mut Reader, &mut Line) {
 				Ok(0) => break,
-	
+
 				Ok(_) => {},
-	
+
 				Err(_) => {
 					Failed = true;
-	
+
 					break;
 				},
 			}
-	
+
 			let Line = Line.trim();
-	
+
 			if Line.is_empty() || Line.starts_with('#') {
 				continue;
 			}
@@ -68,9 +69,11 @@ pub fn Fn(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 			let Key = Key.trim();
 
 			if Key.is_empty()
+
 				|| !Key
 					.chars()
 					.all(|Each| Each.is_alphanumeric() || Each == '_')
+
 			{
 				continue;
 			}
@@ -79,11 +82,11 @@ pub fn Fn(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 
 			Pairs.push((Key.to_string(), Value));
 		}
-	
+
 		if Failed {
 			continue;
 		}
-	
+
 		for (Key, Value) in Pairs {
 			let Entry = Row
 				.entry(Key)

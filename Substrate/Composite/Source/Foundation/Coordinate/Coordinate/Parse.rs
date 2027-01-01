@@ -2,6 +2,7 @@
 
 /// Parse a slash-separated coordinate.
 pub fn Fn(Text:&str) -> super::Struct {
+
 	super::New::Fn(
 		Text
 			.split('/')

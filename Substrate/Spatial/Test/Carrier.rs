@@ -2,6 +2,7 @@
 
 #[test]
 fn Cell_Row_Round_Trips_Key() {
+
 	let Row = Spatial::Carrier::Cell_From(1);
 
 	assert!(Row.Validate().is_ok());

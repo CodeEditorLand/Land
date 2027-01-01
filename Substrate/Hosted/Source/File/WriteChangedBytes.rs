@@ -20,6 +20,7 @@
 /// Creates parent directories and writes `Bytes` to `Path` when they differ;
 /// answers whether the file changed.
 pub fn Fn(Path:&Path, Bytes:&[u8]) -> Result<bool, String> {
+
 	if super::Same::Fn(Path, Bytes) {
 		return Ok(false);
 	}

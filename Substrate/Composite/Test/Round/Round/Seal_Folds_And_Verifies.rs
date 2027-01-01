@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Text = Seal::Canonical::Fn("one	two\nthree");
 
 	assert_eq!(Text, "one two three");

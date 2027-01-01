@@ -10,6 +10,7 @@
 //! - A malformed line is refused naming the line.
 
 impl ReportManifest {
+
 	/// Parse a manifest from its rendered lines.
 	pub fn Parse(Text:&str) -> Result<Self, String> {
 		let mut Out = Self::New();

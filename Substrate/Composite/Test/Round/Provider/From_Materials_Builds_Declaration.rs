@@ -2,11 +2,16 @@
 
 #[test]
 fn Fn() {
+
 	let Materials = vec![Material::New::Fn(
 		"Seal",
+
 		Division::Notation,
+
 		"Seal",
+
 		"token",
+
 		"digest",
 	)];
 

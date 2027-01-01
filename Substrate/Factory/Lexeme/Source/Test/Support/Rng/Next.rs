@@ -6,6 +6,7 @@
 //!   sequence.
 
 impl SupportRng {
+
 	/// The next 33-bit value of the sequence.
 	pub fn Next(&mut self) -> u64 {
 		self.0 = self

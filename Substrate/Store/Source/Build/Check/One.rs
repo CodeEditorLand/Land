@@ -9,6 +9,7 @@ pub(super) fn Fn(
 
 	Message:&str,
 ) -> Diagnostic::CheckDiagnostic {
+
 	Diagnostic::CheckDiagnostic {
 		Check:Check.to_string(),
 

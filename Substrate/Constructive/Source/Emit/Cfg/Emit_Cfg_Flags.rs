@@ -16,6 +16,7 @@
 
 /// Emit cfg flags from the store's rails and subscriptions.
 pub fn Fn(Directives:&mut Build, Knowledge:&Path) -> Result<(), String> {
+
 	Directives.Watch_Existing(&Knowledge.to_string_lossy());
 
 	// Store-less (R17) and unseeded stores fall back to the compiled-in
@@ -29,12 +30,14 @@ pub fn Fn(Directives:&mut Build, Knowledge:&Path) -> Result<(), String> {
 		let Selection = Store::Contract::Selection::Defaults();
 
 		let Some(Active) = Selection.iter().find(|Each| Each.ID == "Active")
+
 		else {
 			return Ok(());
 		};
 
 		let Some(Composition) =
 			Compositions.iter().find(|Each| Each.ID == Active.Composition)
+
 		else {
 			return Ok(());
 		};
@@ -85,18 +88,24 @@ pub fn Fn(Directives:&mut Build, Knowledge:&Path) -> Result<(), String> {
 	let Compositions = Snapshot.Compositions;
 
 	let Rails = if Compositions.iter().any(|Each| Each.ID == Active.Composition)
+
 	{
 		Store::Flow::Rail::Reduce::Fn(
 			&Capabilities,
+
 			&Compositions,
+
 			&Snapshot.Routes,
+
 			&Active.Composition,
+
 			&Rails,
 		)?
 		.0
 	} else {
 		Directives.Warn(&format!(
 			"composition `{}` is absent from Knowledge.redb; keeping stored rails",
+
 			Active.Composition
 		));
 
@@ -107,8 +116,11 @@ pub fn Fn(Directives:&mut Build, Knowledge:&Path) -> Result<(), String> {
 
 	let Input = Store::Inventory::Query::Table::QueryTable::new(
 		&Database,
+
 		Rails,
+
 		Subscriptions,
+
 		Vec::new(),
 	);
 

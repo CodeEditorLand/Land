@@ -21,6 +21,7 @@
 /// Typed counters for best-effort attempts and outcomes (every count is a ContainerCount; 1 event = 1 C).
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct Metrics {
+
 	/// Total attempts spent by retried operations.
 	pub attempts:ContainerCount,
 
@@ -44,6 +45,7 @@ pub struct Metrics {
 }
 
 impl Metrics {
+
 	/// Build zeroed counters.
 	pub const fn new() -> Self {
 		Self {
@@ -121,11 +123,17 @@ impl Metrics {
 	/// Whether every counter is zero.
 	pub fn is_empty(&self) -> bool {
 		self.attempts == ContainerCount::Zero()
+
 			&& self.delivered == ContainerCount::Zero()
+
 			&& self.queued == ContainerCount::Zero()
+
 			&& self.degraded == ContainerCount::Zero()
+
 			&& self.skipped == ContainerCount::Zero()
+
 			&& self.dropped == ContainerCount::Zero()
+
 			&& self.failed == ContainerCount::Zero()
 	}
 }

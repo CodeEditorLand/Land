@@ -2,6 +2,7 @@
 
 /// Build a typed port row.
 pub fn Fn(Name:&str, Direction:Port_Direction, Kind:Port_Kind) -> super::Struct {
+
 	let mut Row = super::PortKind::Row_Of(
 		Name.to_string(),
 

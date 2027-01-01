@@ -32,6 +32,7 @@ pub mod New;
 /// The arity shape of a value.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum KernelShapeEnum {
+
 	Empty,
 
 	One,

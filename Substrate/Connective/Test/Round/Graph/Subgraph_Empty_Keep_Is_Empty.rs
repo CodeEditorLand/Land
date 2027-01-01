@@ -2,8 +2,10 @@
 
 #[test]
 fn Fn() {
+
 	let Graph = Connective::Fold::Fn(
 		vec![Node::From_Kind::Fn("assembly", "Cache").expect("assembly node")],
+
 		Vec::new(),
 	)
 	.expect("fold");

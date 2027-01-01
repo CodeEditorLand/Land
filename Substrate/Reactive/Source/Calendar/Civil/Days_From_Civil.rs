@@ -9,6 +9,7 @@
 //! - Proleptic Gregorian arithmetic only.
 
 pub fn Fn(Year:i64, Month:i64, Day:i64) -> i64 {
+
 	let Year = if Month <= 2 { Year - 1 } else { Year };
 
 	let Era = if Year >= 0 { Year } else { Year - 399 } / 400;
@@ -19,5 +20,6 @@ pub fn Fn(Year:i64, Month:i64, Day:i64) -> i64 {
 		+ (Yoe * 365 + Yoe / 4 - Yoe / 100
 			+ ((153 * (Month + if Month > 2 { -3 } else { 9 }) + 2) / 5 + Day
 				- 1))
+
 		- 719_468
 }

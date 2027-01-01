@@ -18,6 +18,7 @@ use super::MetricsSnapshot;
 /// Atomic operation-runtime counters shared by every `Operations` clone.
 #[derive(Debug, Default)]
 pub struct Metrics {
+
 	/// Operations admitted.
 	pub(super) submitted:AtomicU64,
 
@@ -50,6 +51,7 @@ pub struct Metrics {
 }
 
 impl Metrics {
+
 	/// Build zeroed counters.
 	pub fn new() -> Self { Self::default() }
 

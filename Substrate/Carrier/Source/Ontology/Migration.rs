@@ -22,13 +22,21 @@
 //!   projections are propagated by their owning conversion tasks.
 
 pub mod Status;
+
 pub mod Compatibility;
+
 pub mod Entry;
+
 pub mod Classification;
+
 pub mod Manifest;
+
 pub mod Modules;
+
 pub mod Registry;
+
 pub mod Validation;
+
 pub mod Rename;
 
 #[cfg(test)]
@@ -36,9 +44,15 @@ pub mod Rename;
 mod Test;
 
 pub use Status::MigrationStatus;
+
 pub use Compatibility::CompatibilityRequirement;
+
 pub use Entry::{DeclarationKind, DeclarationOrigin, FieldChange, FieldTransitionRow, MigrationEntry, MigrationEntryRow};
+
 pub use Classification::{ClassificationID, MigrationClassification, GROUPS};
+
 pub use Registry::{MigrationRegistry, MigrationSummary};
+
 pub use Modules::ModuleFileRow;
+
 pub use Rename::{PinUpstream, PropagationMap, RenameBatch, RenameCertificate};

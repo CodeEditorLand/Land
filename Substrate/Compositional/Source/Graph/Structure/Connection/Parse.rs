@@ -2,6 +2,7 @@
 
 /// Parse a connection row from the canonical key form.
 pub fn Fn(Text:&str) -> Option<super::Struct> {
+
 	let mut Parts = Text.split('|');
 
 	let From = Node_Parse(Parts.next()?)?;

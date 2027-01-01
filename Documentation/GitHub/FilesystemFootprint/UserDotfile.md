@@ -39,7 +39,7 @@
 The `~/.fiddee/` tree, [`Land`][Land] 🏞️'s primary product-owned filesystem
 domain.
 
-[Back to Filesystem Footprint index](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint.md)
+[Back to Filesystem Footprint index][FilesystemFootprint]
 
 ---
 
@@ -139,9 +139,8 @@ moving the storage trees.
 
 - `Lodge`, `Extend`, and `Probe` apply only to extension scanning.
 - They do **not** re-root the storage or log trees.
-- See
-  [`EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/EnvironmentVariables.md)
-  for the full registry.
+- See [`EnvironmentVariables.md`][FilesystemFootprintEnvironmentVariables] for
+  the full registry.
 
 ---
 
@@ -231,24 +230,22 @@ Retirement plan, deferred: a one-shot migration that moves
 - [`Air`][Air] 🪁 uses `<config_dir>/FIDDEE/` and `<data_local_dir>/FIDDEE/` for
   its daemon state and update backups, while [`Mountain`][Mountain] ⛰️ uses
   `~/.fiddee/`. See section [Air][Air] 🪁 of
-  [`PerElement.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md)
-  for the divergence.
+  [`PerElement.md`][FilesystemFootprintPerElement] for the divergence.
 
 ---
 
 ## Related Documentation 📚
 
-- [`PlatformPaths.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PlatformPaths.md) -
-  per-OS Library / XDG / AppData paths that coexist with `~/.fiddee/`.
-- [`PerElement.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md) -
-  which Element writes which sub-path.
-- [`EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/EnvironmentVariables.md) -
+- [`PlatformPaths.md`][FilesystemFootprintPlatformPaths] - per-OS Library / XDG
+  / AppData paths that coexist with `~/.fiddee/`.
+- [`PerElement.md`][FilesystemFootprintPerElement] - which Element writes which
+  sub-path.
+- [`EnvironmentVariables.md`][FilesystemFootprintEnvironmentVariables] -
   `Lodge`, `Extend`, `Probe`, `Ship`, `Skip`, `LAND_STORAGE_HOME`, and
   `LAND_LOGS_DIR`.
-- [`Cleanup.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/Cleanup.md) -
-  per-OS recipes that include `~/.fiddee/`.
-- [`FilesystemFootprint.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint.md) -
-  the ownership-domain index.
+- [`Cleanup.md`][FilesystemFootprintCleanup] - per-OS recipes that include
+  `~/.fiddee/`.
+- [`FilesystemFootprint.md`][FilesystemFootprint] - the ownership-domain index.
 
 ---
 
@@ -261,21 +258,47 @@ Retirement plan, deferred: a one-shot migration that moves
 
 ## Reference Links 🔗
 
-[Air]: https://github.com/CodeEditorLand/Air
-[Cache]: https://github.com/CodeEditorLand/Cache
-[Cocoon]: https://github.com/CodeEditorLand/Cocoon
-[Common]: https://github.com/CodeEditorLand/Common
-[Echo]: https://github.com/CodeEditorLand/Echo
+[Air]:
+	https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/README.md
+[Cache]:
+	https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/README.md
+[Cocoon]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/README.md
+[Common]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/README.md
+[Echo]:
+	https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/README.md
 [Editor]: https://github.com/DependencyCodeEditorLand/Editor
-[Exchange]: https://github.com/CodeEditorLand/Exchange
-[Grove]: https://github.com/CodeEditorLand/Grove
+[Exchange]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[Grove]:
+	https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/README.md
 [Land]: https://github.com/CodeEditorLand/Land
-[Maintain]: https://github.com/CodeEditorLand/Maintain
-[Mist]: https://github.com/CodeEditorLand/Mist
-[Mountain]: https://github.com/CodeEditorLand/Mountain
-[Rest]: https://github.com/CodeEditorLand/Rest
-[SideCar]: https://github.com/CodeEditorLand/SideCar
-[Sky]: https://github.com/CodeEditorLand/Sky
-[Vine]: https://github.com/CodeEditorLand/Vine
-[Wind]: https://github.com/CodeEditorLand/Wind
-[Worker]: https://github.com/CodeEditorLand/Worker
+[Maintain]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/README.md
+[Mist]:
+	https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/README.md
+[Mountain]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/README.md
+[Rest]:
+	https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/README.md
+[SideCar]:
+	https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/README.md
+[Sky]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/README.md
+[Vine]:
+	https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/README.md
+[Wind]:
+	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/README.md
+[Worker]:
+	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/README.md
+[FilesystemFootprint]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint.md
+[FilesystemFootprintEnvironmentVariables]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/EnvironmentVariables.md
+[FilesystemFootprintPerElement]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md
+[FilesystemFootprintPlatformPaths]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/PlatformPaths.md
+[FilesystemFootprintCleanup]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/Cleanup.md

@@ -7,10 +7,12 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("deltas");
 
 	Listener::Write(
 		&At,
+
 		&[Listener::Type {
 			ID:"L1".to_string(),
 			Table:"Host_Entry".to_string(),
@@ -22,6 +24,7 @@ fn Fn() {
 
 	LibraryStore::Interface::Host::Declaration::Entry::Write(
 		&At,
+
 		&[
 			LibraryStore::Interface::Host::Declaration::Entry::Type {
 				From:"a".to_string(),
@@ -29,6 +32,7 @@ fn Fn() {
 				Mode:"Disk".to_string(),
 				To:"b".to_string(),
 			},
+
 			LibraryStore::Interface::Host::Declaration::Entry::Type {
 				From:"c".to_string(),
 				Host:"VSCode".to_string(),
@@ -51,6 +55,7 @@ fn Fn() {
 
 	LibraryStore::Interface::Host::Declaration::Entry::Write(
 		&At,
+
 		&[LibraryStore::Interface::Host::Declaration::Entry::Type {
 			From:"a".to_string(),
 			Host:"Tauri".to_string(),

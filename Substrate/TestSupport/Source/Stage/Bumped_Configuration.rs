@@ -11,6 +11,7 @@
 
 /// Clone the identity with a changed configuration digest.
 pub fn Fn(Identity:&Identity) -> Identity {
+
 	let mut Bumped = Identity.clone();
 
 	Bumped.Configuration_Digest.push_str("+next");

@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Valid = Row::DerivedRowType {
 		Kind:Kind::DerivedKindEnum::MainThreadProtocol,
 
@@ -13,14 +14,17 @@ fn Fn() {
 
 				Value:Value::DerivedValueEnum::Text(String::from("CocoonToMain")),
 			},
+
 			Column::DerivedColumn {
 				Name:String::from("ParameterShape"),
 
 				Value:Value::DerivedValueEnum::TextList(vec![
 					String::from("id"),
+
 					String::from("payload"),
 				]),
 			},
+
 			Column::DerivedColumn {
 				Name:String::from("Event"),
 
@@ -180,8 +184,11 @@ fn Fn() {
 		{
 			let Metadata:redb::TableDefinition<
 				'static,
+
 				&'static str,
+
 				&'static [u8],
+
 			> = redb::TableDefinition::new("Metadata");
 
 			let mut Table = Write.open_table(Metadata).expect("opens");

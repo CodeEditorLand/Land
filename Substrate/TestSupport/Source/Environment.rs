@@ -23,6 +23,7 @@ pub mod Set;
 
 /// Restores one environment variable when dropped.
 pub struct Guard {
+
 	Name: &'static str,
 
 	Saved: Option<OsString>,
@@ -30,6 +31,7 @@ pub struct Guard {
 
 /// Restores the shared-cache and reactor-build variables when dropped.
 pub struct Cache_Guard {
+
 	_Shared: Guard,
 
 	_Reactor: Guard,

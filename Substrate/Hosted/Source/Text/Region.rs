@@ -26,6 +26,7 @@
 /// Returns a message when the region markers are missing, duplicated, out of order or use
 /// mismatched comment styles, or when a non-empty `Body` does not end with a newline.
 pub fn Fn(Source:&str, Tag:&str, Body:&str) -> Result<String, String> {
+
 	if !Body.is_empty() && !Body.ends_with('\n') {
 		return Err(format!(
 			"generated region {Tag}: body must end with a newline"

@@ -16,6 +16,7 @@
 
 /// Every Carrier knowledge law violation found without writing.
 pub fn Fn(Store:&std::path::Path) -> Result<Vec<String>, String> {
+
 	let mut Out:Vec<String> = Vec::new();
 
 	let Containers = Container::Read(Store)?;
@@ -64,6 +65,7 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<String>, String> {
 		if !Containers.iter().any(|Container| Container.ID == Each.Facet.Subject) {
 			Out.push(format!(
 				"container-facet `{}` subject `{}` resolves to no container",
+
 				Each.Facet.ID, Each.Facet.Subject
 			));
 		}
@@ -83,6 +85,7 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<String>, String> {
 		if !Containers.iter().any(|Container| Container.ID == Each.Subject) {
 			Out.push(format!(
 				"container-measurement `{}` subject `{}` resolves to no container",
+
 				Each.ID, Each.Subject
 			));
 		}
@@ -92,10 +95,13 @@ pub fn Fn(Store:&std::path::Path) -> Result<Vec<String>, String> {
 		let Channel_ID = &Each.Channel.ChannelID;
 
 		if !Channel_ID.is_empty()
+
 			&& !Channels.iter().any(|Channel| &Channel.ID == Channel_ID)
+
 		{
 			Out.push(format!(
 				"container `{}` channel `{}` resolves to no channel row",
+
 				Each.ID, Channel_ID
 			));
 		}

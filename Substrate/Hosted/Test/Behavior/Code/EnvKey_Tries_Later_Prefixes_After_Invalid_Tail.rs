@@ -9,6 +9,7 @@
 /// its tail is invalid.
 #[test]
 fn Fn() {
+
 	assert!(Code::EnvKey::Fn("API_X", &["API", "API_"]));
 
 	assert!(!Code::EnvKey::Fn("API_", &["API", "API_"]));

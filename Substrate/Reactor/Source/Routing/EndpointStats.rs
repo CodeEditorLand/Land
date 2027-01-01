@@ -5,6 +5,7 @@ use super::Fidelity;
 /// Counters retained for one observed endpoint.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct EndpointStats {
+
 	/// Total observations for this endpoint while retained.
 	pub observations:u64,
 
@@ -25,6 +26,7 @@ pub struct EndpointStats {
 }
 
 impl Default for EndpointStats {
+
 	fn default() -> Self {
 		Self {
 			observations:0,

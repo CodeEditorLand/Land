@@ -13,6 +13,7 @@
 //!   already waiting for capacity may still complete.
 
 impl<C> super::ReactorHandle<C> {
+
 	/// Mark this handle and its clones closed to further sends.
 	pub fn close(&self) { self.port.close(); }
 }

@@ -3,6 +3,7 @@
 /// Typed body of one folded connective graph Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Body {
+
 	/// Every node, sorted by canonical key.
 	pub Nodes:Vec<Node::Struct>,
 
@@ -15,6 +16,7 @@ pub struct Body {
 
 /// Validates one folded connective graph row body.
 pub fn Validate_Connective(Body:&Body) -> Result<(), String> {
+
 	for Each in &Body.Nodes {
 		Node::Check::Fn(Each)?;
 	}
@@ -26,9 +28,11 @@ pub fn Validate_Connective(Body:&Body) -> Result<(), String> {
 			.Nodes
 			.iter()
 			.any(|Known| Node::Key::Fn(Known) == Node::Key::Fn(&Each.Body.From))
+
 		{
 			return Err(format!(
 				"connection from `{}` starts at a missing node",
+
 				Node::Key::Fn(&Each.Body.From)
 			));
 		}
@@ -37,9 +41,11 @@ pub fn Validate_Connective(Body:&Body) -> Result<(), String> {
 			.Nodes
 			.iter()
 			.any(|Known| Node::Key::Fn(Known) == Node::Key::Fn(&Each.Body.To))
+
 		{
 			return Err(format!(
 				"connection to `{}` ends at a missing node",
+
 				Node::Key::Fn(&Each.Body.To)
 			));
 		}

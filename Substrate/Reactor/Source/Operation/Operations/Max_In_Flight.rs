@@ -12,6 +12,7 @@
 use super::Operations;
 
 impl<T, E> Operations<T, E> {
+
 	/// The configured maximum number of in-flight operations.
 	pub fn max_in_flight(&self) -> usize { self.inner.max_in_flight }
 }

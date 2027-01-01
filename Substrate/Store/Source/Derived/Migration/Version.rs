@@ -13,6 +13,7 @@
 
 /// Parse the schema version out of one stored metadata tag.
 pub fn Fn(Kind:Kind::DerivedKindEnum, Stored:&str) -> Result<u32, String> {
+
 	let Prefix = format!("Land.Derived.{}/", Kind.Name());
 
 	match Stored.strip_prefix(Prefix.as_str()) {

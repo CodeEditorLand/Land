@@ -34,6 +34,7 @@ pub mod Push;
 /// Typed body of one bounded capture-ring Container row.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Body {
+
 	/// Maximum entries retained.
 	pub Capacity:usize,
 
@@ -46,6 +47,7 @@ pub struct Body {
 
 /// Validates one bounded capture-ring row body.
 pub fn Validate_Capture_Ring(Body:&Body) -> Result<(), String> {
+
 	if Body.Entries.len() > Body.Capacity {
 		return Err(String::from(
 			"capture-ring: retained entries cannot exceed capacity",

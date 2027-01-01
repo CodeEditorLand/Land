@@ -13,6 +13,7 @@ pub mod Name;
 /// The class of a refusal.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum RefusalKindEnum {
+
 	Missing,
 
 	Invalid,

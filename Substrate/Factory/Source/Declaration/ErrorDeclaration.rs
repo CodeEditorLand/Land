@@ -12,6 +12,7 @@
 /// One authored error declaration: the stable code, message key and extras.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DeclarationErrorDeclaration {
+
 	/// The error enum variant name.
 	pub Name:String,
 

@@ -3,6 +3,7 @@
 /// Why a set of edits could not be applied.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum PatchRefusal {
+
 	/// A span is reversed or outside the source.
 	Range,
 

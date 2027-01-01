@@ -12,6 +12,7 @@
 
 #[test]
 fn Fn() {
+
 	let Window = Flag_From_Path("Capability/Window").expect("window ability");
 
 	assert_eq!(Window.Name, "Window");

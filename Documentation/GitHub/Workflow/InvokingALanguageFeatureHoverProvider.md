@@ -109,7 +109,7 @@ sequenceDiagram
 [`Mountain`][Mountain] ⛰️ owns this phase.
 
 3. **[Cocoon][Cocoon] 🦋 Relay**
-   ([`Element/Cocoon/Source/Protocol/Relay.ts`](../../../Element/Cocoon/Source/Protocol/Relay.ts)).
+   ([`Element/Cocoon/Source/Protocol/Relay.ts`][Cocoon2]).
     - **Action:** [`Cocoon`][Cocoon] 🦋 forwards the `MainContext` call.
     - `Protocol/Relay` maps the shape-qualified method to
       [Mountain][Mountain] ⛰️'s wire method through `MethodTable`.
@@ -118,8 +118,8 @@ sequenceDiagram
       session token.
 
 4. **[Mountain][Mountain] ⛰️ [Vine][Vine] 🌿 service and Track**
-   ([`Element/Mountain/Configuration/Source/Vine/Server/MountainVinegRPCService.rs`](../../../Element/Mountain/Configuration/Source/Vine/Server/MountainVinegRPCService.rs),
-   [`Environment/Language/ReactorProviders/Providers/Catalog.rs`](../../../Element/Mountain/Configuration/Source/Environment/Language/ReactorProviders/Providers/Catalog.rs)).
+   ([`Element/Mountain/Configuration/Source/Vine/Server/MountainVinegRPCService.rs`][Mountain2],
+   [`Environment/Language/ReactorProviders/Providers/Catalog.rs`][Mountain3]).
     - **Action:** `process_cocoon_request` dispatches the request through
       `Track::SideCarRequest`.
     - The camelCase MainThread `$register*` wires are StockRenderer-owned
@@ -130,7 +130,7 @@ sequenceDiagram
       tables and the embedded Rest registration facts.
 
 5. **`LanguageFeatureProvider` registration**
-   ([`Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider/Registration/RegisterProvider.rs`](../../../Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider/Registration/RegisterProvider.rs)).
+   ([`Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider/Registration/RegisterProvider.rs`][Mountain4]).
     - **Action:** The `AppRuntime` executes the `RegisterProvider` effect.
     - The environment's implementation creates a `ProviderRegistrationDTO` and
       inserts it under the handle in
@@ -170,7 +170,7 @@ modules: `Contract`, `DataTransfer`, `FeatureMethods`, `Lifecycle`, `Metadata`,
       `getHover` path.
 
 7. **[Sky][Sky] 🌌 language-feature bridge**
-   ([`Element/Sky/Source/Function/Sky/Bridge/InstallLanguageFeatures.ts`](../../../Element/Sky/Source/Function/Sky/Bridge/InstallLanguageFeatures.ts)).
+   ([`Element/Sky/Source/Function/Sky/Bridge/InstallLanguageFeatures.ts`][Sky2]).
     - **Action:** `InstallLanguageFeatures` registers wildcard providers on the
       workbench's `__CEL_SERVICES__.LanguageFeatures` registries, including
       hover.
@@ -188,7 +188,7 @@ modules: `Contract`, `DataTransfer`, `FeatureMethods`, `Lifecycle`, `Metadata`,
 phase.
 
 8. **[`Mountain`][Mountain] ⛰️ language-feature IPC bridge**
-   ([`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/LanguageFeatures/Routing/Route.rs`](../../../Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/LanguageFeatures/Routing/Route.rs)).
+   ([`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/LanguageFeatures/Routing/Route.rs`][Mountain5]).
     - **Action:** `MountainIPCInvoke` routes `language:provideHover` to the
       language-feature bridge.
     - The route resolves the payload's `uri` and zero-based `position` into a
@@ -200,8 +200,8 @@ phase.
       `canIncreaseVerbosity`/`canDecreaseVerbosity` fields survive.
 
 9. **Provider lookup and forward**
-   ([`Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider/ProviderLookup.rs`](../../../Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider/ProviderLookup.rs),
-   [`FeatureMethods/Provide/Completion/ProvideHover.rs`](../../../Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider/FeatureMethods/Provide/Completion/ProvideHover.rs)).
+   ([`Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider/ProviderLookup.rs`][Mountain6],
+   [`FeatureMethods/Provide/Completion/ProvideHover.rs`][Mountain7]).
     - **Action:** `GetMatchingProvider` derives the language id from the open
       documents (falling back to the URI extension, then `plaintext`) and
       returns the first `Hover` provider whose selector accepts the document.
@@ -222,7 +222,7 @@ phase.
 [`Cocoon`][Cocoon] 🦋 owns this phase.
 
 10. **[Cocoon][Cocoon] 🦋 [Vine][Vine] 🌿 server and Reverse dispatcher**
-    ([`Element/Cocoon/Source/Protocol/Reverse/Language/Route/LanguageFeatureRoutes.ts`](../../../Element/Cocoon/Source/Protocol/Reverse/Language/Route/LanguageFeatureRoutes.ts)).
+    ([`Element/Cocoon/Source/Protocol/Reverse/Language/Route/LanguageFeatureRoutes.ts`][Cocoon3]).
     - **Action:** [`Cocoon`][Cocoon] 🦋's [Vine][Vine] 🌿 gRPC server receives
       the `$provideHover` request.
     - `Protocol/Reverse.ts` looks up the route in `LanguageFeatureRoutes` and
@@ -305,10 +305,8 @@ These providers are used by code completion tools such as Copilot.
     - The generated Rest ownership rows classify
       `registerInlineCompletionsSupport` as StockRenderer-owned, and the
       provider catalog maps it to `ProviderType::InlineCompletion`.
-- [`Sky`][Sky] 🌌's
-  [`InstallInlineCompletions.ts`](../../../Element/Sky/Source/Function/Sky/Bridge/InstallInlineCompletions.ts)
-  registers a wildcard provider on
-  `Services.LanguageFeatures.inlineCompletionsProvider`.
+- [`Sky`][Sky] 🌌's [`InstallInlineCompletions.ts`][Sky3] registers a wildcard
+  provider on `Services.LanguageFeatures.inlineCompletionsProvider`.
     - Each request invokes `MountainIPCInvoke` with
       `language:provideInlineCompletions` and a unique `requestId`.
     - A cancelled token sends `language:cancelRequest`.
@@ -330,23 +328,24 @@ These providers are used by code completion tools such as Copilot.
 
 ## Related Documentation 📖
 
-- [Workflow](../Workflow.md) - workflow index and per-Element architecture table
-- [Application Startup and Handshake](ApplicationStartupAndHandshake.md) -
+- [Workflow][Workflow] - workflow index and per-Element architecture table
+- [Application Startup and Handshake][WorkflowApplicationStartupAndHandshake] -
   Workflow #1
-- [Opening a File from the UI](OpeningAFileFromTheUI.md) - Workflow #2
-- [Saving a File with Save Participants](SavingAFileWithSaveParticipants.md) -
-  Workflow #4
-- [Executing a Command from the Command Palette](ExecutingACommandFromTheCommandPalette.md) -
-  Workflow #5
-- [Creating and Interacting with a Webview Panel](CreatingAndInteractingWithAWebviewPanel.md) -
-  Workflow #6
-- [Creating and Interacting with an Integrated Terminal](CreatingAndInteractingWithAnIntegratedTerminal.md) -
-  Workflow #7
-- [User Data Synchronization](UserDataSynchronization.md) - Workflow #9
-- [Running Extension Tests](RunningExtensionTests.md) - Workflow #10
-- [Tier-Gated Implementation Selection](TierGatedImplementationSelection.md) -
-  Workflow #11
-- [InterComponentProtocol](../InterComponentProtocol.md) - Tauri IPC, gRPC, and
+- [Opening a File from the UI][WorkflowOpeningAFileFromTheUI] - Workflow #2
+- [Saving a File with Save
+  Participants][WorkflowSavingAFileWithSaveParticipants] - Workflow #4
+- [Executing a Command from the Command
+  Palette][WorkflowExecutingACommandFromTheCommandPalette] - Workflow #5
+- [Creating and Interacting with a Webview
+  Panel][WorkflowCreatingAndInteractingWithAWebviewPanel] - Workflow #6
+- [Creating and Interacting with an Integrated
+  Terminal][WorkflowCreatingAndInteractingWithAnIntegratedTerminal] - Workflow
+  #7
+- [User Data Synchronization][WorkflowUserDataSynchronization] - Workflow #9
+- [Running Extension Tests][WorkflowRunningExtensionTests] - Workflow #10
+- [Tier-Gated Implementation
+  Selection][WorkflowTierGatedImplementationSelection] - Workflow #11
+- [InterComponentProtocol][InterComponentProtocol] - Tauri IPC, gRPC, and
   connection lifecycle
 
 ---
@@ -360,21 +359,79 @@ These providers are used by code completion tools such as Copilot.
 
 ## Reference Links 🔗
 
-[Air]: https://github.com/CodeEditorLand/Air
-[Cache]: https://github.com/CodeEditorLand/Cache
-[Cocoon]: https://github.com/CodeEditorLand/Cocoon
-[Common]: https://github.com/CodeEditorLand/Common
-[Echo]: https://github.com/CodeEditorLand/Echo
+[Air]:
+	https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/README.md
+[Cache]:
+	https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/README.md
+[Cocoon]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/README.md
+[Common]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/README.md
+[Echo]:
+	https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/README.md
 [Editor]: https://github.com/DependencyCodeEditorLand/Editor
-[Exchange]: https://github.com/CodeEditorLand/Exchange
-[Grove]: https://github.com/CodeEditorLand/Grove
+[Exchange]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[Grove]:
+	https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/README.md
 [Land]: https://github.com/CodeEditorLand/Land
-[Maintain]: https://github.com/CodeEditorLand/Maintain
-[Mist]: https://github.com/CodeEditorLand/Mist
-[Mountain]: https://github.com/CodeEditorLand/Mountain
-[Rest]: https://github.com/CodeEditorLand/Rest
-[SideCar]: https://github.com/CodeEditorLand/SideCar
-[Sky]: https://github.com/CodeEditorLand/Sky
-[Vine]: https://github.com/CodeEditorLand/Vine
-[Wind]: https://github.com/CodeEditorLand/Wind
-[Worker]: https://github.com/CodeEditorLand/Worker
+[Maintain]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/README.md
+[Mist]:
+	https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/README.md
+[Mountain]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/README.md
+[Rest]:
+	https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/README.md
+[SideCar]:
+	https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/README.md
+[Sky]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/README.md
+[Vine]:
+	https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/README.md
+[Wind]:
+	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/README.md
+[Worker]:
+	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/README.md
+[Cocoon2]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Source/Protocol/Relay.ts
+[Mountain2]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/Vine/Server/MountainVinegRPCService.rs
+[Mountain3]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/Environment/Language/ReactorProviders/Providers/Catalog.rs
+[Mountain4]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/Environment/Language/LanguageFeatureProvider/Registration/RegisterProvider.rs
+[Sky2]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Source/Function/Sky/Bridge/InstallLanguageFeatures.ts
+[Mountain5]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/LanguageFeatures/Routing/Route.rs
+[Mountain6]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/Environment/Language/LanguageFeatureProvider/ProviderLookup.rs
+[Mountain7]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/Environment/Language/LanguageFeatureProvider/FeatureMethods/Provide/Completion/ProvideHover.rs
+[Cocoon3]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Source/Protocol/Reverse/Language/Route/LanguageFeatureRoutes.ts
+[Sky3]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Source/Function/Sky/Bridge/InstallInlineCompletions.ts
+[Workflow]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow.md
+[WorkflowApplicationStartupAndHandshake]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/ApplicationStartupAndHandshake.md
+[WorkflowOpeningAFileFromTheUI]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/OpeningAFileFromTheUI.md
+[WorkflowSavingAFileWithSaveParticipants]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/SavingAFileWithSaveParticipants.md
+[WorkflowExecutingACommandFromTheCommandPalette]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/ExecutingACommandFromTheCommandPalette.md
+[WorkflowCreatingAndInteractingWithAWebviewPanel]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/CreatingAndInteractingWithAWebviewPanel.md
+[WorkflowCreatingAndInteractingWithAnIntegratedTerminal]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/CreatingAndInteractingWithAnIntegratedTerminal.md
+[WorkflowUserDataSynchronization]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/UserDataSynchronization.md
+[WorkflowRunningExtensionTests]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/RunningExtensionTests.md
+[WorkflowTierGatedImplementationSelection]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/TierGatedImplementationSelection.md
+[InterComponentProtocol]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/InterComponentProtocol.md

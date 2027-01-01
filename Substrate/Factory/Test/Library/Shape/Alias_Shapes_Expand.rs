@@ -8,6 +8,7 @@
 
 #[test]
 fn Fn() {
+
 	let Text = Expand_Only(
 		r#"fn f(V:&serde_json::Value) -> &str {
 	T!(Alias_Text(V, "scmId", "scm_id", ""))
@@ -17,9 +18,11 @@ fn Fn() {
 	assert!(
 		Has(
 			&Text,
+
 			"(V).get(\"scmId\").or_else(|| (V).get(\"scm_id\")).\
 			 and_then(::serde_json::Value::as_str).unwrap_or(\"\")"
 		),
+
 		"{Text}"
 	);
 
@@ -32,9 +35,11 @@ fn Fn() {
 	assert!(
 		Has(
 			&Owned,
+
 			"(V).get(\"label\").or_else(|| (V).get(\"Label\")).\
 			 and_then(::serde_json::Value::as_str).unwrap_or(\"\").to_string()"
 		),
+
 		"{Owned}"
 	);
 
@@ -47,9 +52,11 @@ fn Fn() {
 	assert!(
 		Has(
 			&Number,
+
 			"(V).get(\"id\").or_else(|| (V).get(\"ID\")).\
 			 and_then(::serde_json::Value::as_u64).unwrap_or(0)"
 		),
+
 		"{Number}"
 	);
 
@@ -62,9 +69,11 @@ fn Fn() {
 	assert!(
 		Has(
 			&Valued,
+
 			"(V).get(\"uri\").or_else(|| (V).get(\"URI\")).cloned().\
 			 unwrap_or(serde_json::Value::Null)"
 		),
+
 		"{Valued}"
 	);
 }

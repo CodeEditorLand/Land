@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_unchanged(
 		r#"fn find_free_port() -> u16 {
             let StartPort = 9000u16;

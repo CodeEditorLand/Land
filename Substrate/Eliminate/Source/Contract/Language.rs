@@ -23,6 +23,7 @@
 /// The source kinds the inliner understands.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ContractLanguage {
+
 	/// Rust source.
 	Rust,
 

@@ -10,6 +10,7 @@
 //! - Writes an empty digest for the variants that carry none.
 
 impl Serialize for super::IdentityCoverageEnum {
+
 	fn serialize<Each:Serializer>(
 		&self,
 
@@ -19,6 +20,7 @@ impl Serialize for super::IdentityCoverageEnum {
 
 		Out.serialize_field(
 			"Digest",
+
 			match self.Digest() {
 				Some(Each) => Each.Text(),
 

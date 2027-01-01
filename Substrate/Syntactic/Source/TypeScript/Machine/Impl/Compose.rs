@@ -1,6 +1,7 @@
 //! # Syntactic::TypeScript::Machine::Impl::Compose: Compose
 
 impl super::super::super::TypeScriptMachine {
+
 	/// Compose one generated declaration into the model.
 	///
 	/// # Errors
@@ -16,6 +17,7 @@ impl super::super::super::TypeScriptMachine {
 		if self.State != State::Compose {
 			return Err(format!(
 				"TypeScript machine: Compose is not legal from {:?}",
+
 				self.State
 			));
 		}
@@ -53,6 +55,7 @@ impl super::super::super::TypeScriptMachine {
 use std::path::Path;
 
 use oxc_allocator::Allocator;
+
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -78,7 +81,9 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
+
 use oxc_codegen::Codegen;
+
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{Machine::Contract::State::ContractStateEnum as State, Model};

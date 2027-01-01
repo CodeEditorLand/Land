@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Assembly = Node::From_Kind::Fn("assembly", "A").expect("assembly node");
 
 	let Material = Node::From_Kind::Fn("material", "Seal").expect("material node");
@@ -10,6 +11,7 @@ fn Fn() {
 
 	let Graph = Connective::Fold::Fn(
 		vec![Assembly.clone(), Material.clone(), Assembly.clone()],
+
 		vec![Connection.clone(), Connection],
 	)
 	.expect("fold");

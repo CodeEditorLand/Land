@@ -62,6 +62,7 @@ Family! {
 /// One committed transaction's bundled update: at most one per commit.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Update {
+
 	pub Seq:u64,
 
 	pub Reducer:String,

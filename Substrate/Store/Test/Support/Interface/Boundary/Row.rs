@@ -12,6 +12,7 @@ pub fn Fn(
 
 	Module:&str,
 ) -> LibraryStore::Contract::Service::Type {
+
 	LibraryStore::Contract::Service::Type {
 		Dependents:0,
 

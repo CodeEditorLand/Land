@@ -16,6 +16,7 @@ pub fn Fn(
 
 	Shard:super::FactScanShard,
 ) -> std::path::PathBuf {
+
 	super::Directory::Fn(Configuration, Shard)
 		.join(super::super::Path::Database_File)
 }

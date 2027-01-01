@@ -24,6 +24,7 @@
 
 /// Every table a consumer usually needs together, loaded once.
 pub struct FoundationSnapshotType {
+
 	pub Services:Vec<Service::Type>,
 
 	pub Claims:Vec<Claim::WorkflowClaim>,
@@ -55,7 +56,9 @@ mod Test {
 	fn Report_Absence_Through_Optional_Load_While_Strict_Load_Refuses_Unseeded_Store() {
 		let Path = TestSupport::Scratch::File::Fn(
 			"store-snapshot-unseeded",
+
 			"",
+
 			"redb",
 		);
 
@@ -65,11 +68,13 @@ mod Test {
 
 		assert!(
 			Emit_Load_Optional::Fn(&Path).expect("optional load").is_none(),
+
 			"a store without an Active selection row must yield Ok(None)"
 		);
 
 		assert!(
 			Emit_Load::Fn(&Path).is_err(),
+
 			"the strict loader keeps refusing an unseeded store"
 		);
 
@@ -83,6 +88,7 @@ mod Test {
 use std::path::Path;
 
 use redb::ReadableDatabase;
+
 use Tabular::Storage::Table;
 
 use crate::{

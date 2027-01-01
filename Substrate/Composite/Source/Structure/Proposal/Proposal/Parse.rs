@@ -2,6 +2,7 @@
 
 /// Parse one proposal from its canonical text.
 pub fn Fn(Text:&str) -> Result<super::Struct, String> {
+
 	let mut Lines = Text.lines();
 
 	let Some(First) = Lines.next() else {
@@ -76,12 +77,19 @@ pub fn Fn(Text:&str) -> Result<super::Struct, String> {
 
 	super::New::Fn(
 		ID,
+
 		Title,
+
 		&Intent,
+
 		Owner,
+
 		Dialects,
+
 		Exports,
+
 		Nodes,
+
 		Constraints,
 	)
 }

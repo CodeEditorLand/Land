@@ -2,6 +2,7 @@
 
 /// The nodes directly connected to a node by any edge.
 pub fn Fn<'a>(Connective:&'a super::Struct, Node:&Node) -> Vec<&'a Node> {
+
 	let mut Out = Vec::new();
 
 	for Each in &Connective.Body.Connections {

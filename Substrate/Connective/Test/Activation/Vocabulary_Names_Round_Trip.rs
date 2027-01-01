@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	for Each in Machine::All::Fn() {
 		assert_eq!(Machine::Parse::Fn(Machine::Name::Fn(&Each)), Some(Each));
 	}
@@ -20,6 +21,7 @@ fn Fn() {
 
 	assert_eq!(
 		Outcome::Parse::Fn("Completed"),
+
 		Some(Outcome::ActivationOutcomeEnum::Completed)
 	);
 

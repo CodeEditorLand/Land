@@ -4,6 +4,7 @@
 /// node reachable from it through `Requires`, `Uses`, `Includes` or
 /// `Provides` edges.
 pub fn Fn(Connective:&super::Struct, Start:&Node) -> Vec<Node> {
+
 	let mut Seen = vec![Start.clone()];
 
 	let mut Index = 0;
@@ -20,6 +21,7 @@ pub fn Fn(Connective:&super::Struct, Start:&Node) -> Vec<Node> {
 
 			if !matches!(
 				Each.Body.Edge,
+
 				Edge::Requires
 					| Edge::Uses
 					| Edge::Includes

@@ -14,6 +14,7 @@ pub fn Fn(
 
 	At:&Path,
 ) -> Result<String, String> {
+
 	let Output = super::Render::Fn(Source, Patches)?;
 
 	Validate::Gate::Fn("generated TypeScript", &Output, At)?;

@@ -16,6 +16,7 @@
 
 /// Total bytes of a file or a tree.
 pub fn Bytes(At:&std::path::Path) -> std::io::Result<u64> {
+
 	let Meta = std::fs::metadata(At)?;
 
 	if Meta.is_file() {

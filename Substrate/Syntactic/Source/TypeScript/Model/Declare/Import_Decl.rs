@@ -8,6 +8,7 @@
 /// Typed body of one typed import declaration Container row.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Body {
+
 	/// The imported binding names.
 	pub Names:Vec<String>,
 
@@ -20,6 +21,7 @@ pub struct Body {
 
 /// Validates one typed import declaration row body.
 pub fn Validate_Import_Decl(Body:&Body) -> Result<(), String> {
+
 	if Body.From.trim().is_empty() {
 		return Err(String::from("TypeScript import declaration: module specifier must be stated"));
 	}
@@ -34,6 +36,7 @@ pub type DeclareImport_Decl = ::Carrier::Container<ImportDeclKind>;
 
 /// Builds one typed import declaration row with its canonical identity.
 pub fn New(Body:Body) -> DeclareImport_Decl {
+
 	let ID = format!("TypeScriptImportDecl:{}:{}", Body.From, Body.Names.join("+"));
 
 	ImportDeclKind::Row_Of(ID, Body)

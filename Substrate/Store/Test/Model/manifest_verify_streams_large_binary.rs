@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let File = Scratch("manifest-verify-stream");
 
 	let Capabilities = LibraryStore::Contract::Capability::Defaults();
@@ -19,7 +20,9 @@ fn Fn() {
 
 	let Manifest = LibraryStore::Build::Manifest::Derive::Fn(
 		&Headless,
+
 		&Capabilities,
+
 		&Routes,
 	);
 
@@ -43,6 +46,7 @@ fn Fn() {
 				.Included
 				.iter()
 				.any(|Each| *Each == format!("cap:{}", Capability.ID))
+
 			{
 				for Token in &Capability.Tokens {
 					Text.push_str(Token);
@@ -67,7 +71,9 @@ fn Fn() {
 
 	let Report = LibraryStore::Build::Manifest::Verify::Fn(
 		&Manifest,
+
 		&Capabilities,
+
 		&File,
 	)
 	.expect("verifies large clean binary");
@@ -88,13 +94,16 @@ fn Fn() {
 
 	let Report = LibraryStore::Build::Manifest::Verify::Fn(
 		&Manifest,
+
 		&Capabilities,
+
 		&File,
 	)
 	.expect("verifies leaking binary");
 
 	assert!(
 		Report.Forbidden_Hits.iter().any(|Each| Each == Leak),
+
 		"token spanning a chunk boundary must be named: {Report:?}"
 	);
 
@@ -102,8 +111,11 @@ fn Fn() {
 
 	let Tokens:Vec<String> = vec![
 		String::from(Leak),
+
 		String::from("AbsentToken"),
+
 		String::from("sky://command/execute"),
+
 		String::new(),
 	];
 
@@ -111,6 +123,7 @@ fn Fn() {
 		.iter()
 		.filter(|Token| {
 			!Token.is_empty()
+
 				&& Leaking.windows(Token.len()).any(|Each| Each == Token.as_bytes())
 		})
 		.cloned()
@@ -119,6 +132,7 @@ fn Fn() {
 	assert_eq!(
 		LibraryStore::Build::Manifest::Scan_Binary::Fn(&File, &Tokens)
 			.expect("scans large binary"),
+
 		Reference
 	);
 
@@ -139,13 +153,16 @@ fn Fn() {
 
 	let Report = LibraryStore::Build::Manifest::Verify::Fn(
 		&Manifest,
+
 		&Capabilities,
+
 		&File,
 	)
 	.expect("verifies missing binary");
 
 	assert!(
 		Report.Missing_Included.iter().any(|Each| Each == &First_Route),
+
 		"missing included route must be named: {Report:?}"
 	);
 
@@ -153,7 +170,9 @@ fn Fn() {
 
 	let Error = LibraryStore::Build::Manifest::Verify::Fn(
 		&Manifest,
+
 		&Capabilities,
+
 		&Absent,
 	)
 	.expect_err("missing binary refused");
@@ -162,6 +181,7 @@ fn Fn() {
 
 	assert!(
 		Error.starts_with(Prefix.as_str()),
+
 		"error must keep path context, got: {Error}"
 	);
 }

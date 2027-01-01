@@ -27,6 +27,7 @@
 
 /// The key order and canonical digest of one encoded row set.
 pub struct Plan {
+
 	Order:Vec<usize>,
 
 	Digest:String,
@@ -34,6 +35,7 @@ pub struct Plan {
 
 /// What one changed-key pass inserted or removed.
 pub struct Outcome {
+
 	/// Keys removed because the write no longer owns them, in table key order.
 	pub Removed:Vec<String>,
 
@@ -42,6 +44,7 @@ pub struct Outcome {
 }
 
 impl Plan {
+
 	/// Sort the encoded rows by key once and stream the canonical digest.
 	pub fn New(Encoded:&[(String, Vec<u8>)]) -> Self {
 		let Order = Order_Keys(Encoded);
@@ -92,6 +95,7 @@ pub fn Apply<'a>(
 
 	Owners:Option<&bbtree::unsync::BBTreeSet<String>>,
 ) -> Result<Outcome, String> {
+
 	let Existing_Count = Table
 		.len()
 		.map_err(|Problem| format!("count table rows: {Problem}"))?;
@@ -135,7 +139,9 @@ pub fn Apply<'a>(
 						let First = One.split('/').next().unwrap_or("");
 
 						if Owners.contains(First)
+
 							&& !Contains(Encoded, Sorted_Order, One)
+
 						{
 							Removed.push(One.to_string());
 
@@ -187,6 +193,7 @@ fn Apply_Row<'a>(
 
 	Missing:&mut usize,
 ) -> Result<(), String> {
+
 	let (Unchanged, Found) = match Table
 		.get(Key)
 		.map_err(|Problem| format!("read row `{Key}`: {Problem}"))?
@@ -214,6 +221,7 @@ fn Apply_Row<'a>(
 }
 
 fn Order_Keys(Encoded:&[(String, Vec<u8>)]) -> Vec<usize> {
+
 	let mut Order:Vec<usize> = (0..Encoded.len()).collect();
 
 	Order.sort_by(|Left, Right| Encoded[*Left].0.cmp(&Encoded[*Right].0));
@@ -222,6 +230,7 @@ fn Order_Keys(Encoded:&[(String, Vec<u8>)]) -> Vec<usize> {
 }
 
 fn Contains(Encoded:&[(String, Vec<u8>)], Order:&[usize], Key:&str) -> bool {
+
 	Order.binary_search_by(|Index| Encoded[*Index].0.as_str().cmp(Key)).is_ok()
 }
 

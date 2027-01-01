@@ -12,15 +12,20 @@ pub fn Fn(
 
 	Bitstream:String,
 ) -> super::Struct {
+
 	Ports.sort_by(|Left, Right| {
 		(
 			Left.Body.Name.as_str(),
+
 			Left.Body.Direction,
+
 			Left.Body.Kind,
 		)
 			.cmp(&(
 				Right.Body.Name.as_str(),
+
 				Right.Body.Direction,
+
 				Right.Body.Kind,
 			))
 	});

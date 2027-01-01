@@ -13,6 +13,7 @@ use Carrier::{LawFamily, LawKind};
 
 #[test]
 fn Round_Trip_Law_Kind_Codes_And_Families() {
+
 	let mut Codes = BTreeSet::new();
 
 	let mut Families = BTreeSet::new();
@@ -32,8 +33,11 @@ fn Round_Trip_Law_Kind_Codes_And_Families() {
 
 		match Law.Family() {
 			LawFamily::Enum::Carrier => assert!(Code.starts_with('C')),
+
 			LawFamily::Enum::Graph => assert!(Code.starts_with('L')),
+
 			LawFamily::Enum::Nesting => assert!(Code.starts_with('N')),
+
 			LawFamily::Enum::Alembic => assert!(Code.starts_with('A')),
 		}
 	}

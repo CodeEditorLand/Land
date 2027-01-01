@@ -8,6 +8,7 @@
 /// Expand one source with the shared lexicon, returning the rendered tokens or
 /// the refusal.
 pub fn Fn(Source:&str) -> Result<String, String> {
+
 	let Stream =
 		Source.parse::<Stream>().map_err(|Why| format!("lex error: {Why}"))?;
 
@@ -19,10 +20,12 @@ pub fn Fn(Source:&str) -> Result<String, String> {
 }
 
 use proc_macro2::TokenStream as Stream;
+
 use Lexical::Lexeme::Piece::Convert::{
 	From_Stream::Fn as From_Stream,
 	To_Stream::Fn as To_Stream,
 };
+
 use Lexical::Pipeline::Table::Expand::Fn as Expand_Table;
 
 use crate::Compile;

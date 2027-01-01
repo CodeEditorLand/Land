@@ -6,9 +6,10 @@ source. [`Land`][Land] 🏞️ is a 17-Element repository: [`Air`][Air] 🪁
 [`Echo`][Echo] 📣, [`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳,
 [`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️,
 [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃, [`Sky`][Sky] 🌌, [`Vine`][Vine] 🌿,
-[`Wind`][Wind] 🍃, and [`Worker`][Worker] 🍩.
-The retired `Element/Water` archive was deleted; the remaining 16 Elements build. [`Rest`][Rest] ⛱️ owns
-the compiled VS Code tree; [`Cocoon`][Cocoon] 🦋 is the default single-process
+[`Water`][Water] 💧, [`Wind`][Wind] 🍃, and [`Worker`][Worker] 🍩.
+[`Water`][Water] 💧 is a retired research archive excluded from the root Cargo
+workspace; the remaining 16 active Elements build. [`Rest`][Rest] ⛱️ owns the
+compiled VS Code tree; [`Cocoon`][Cocoon] 🦋 is the default single-process
 `Node.js` host of the vanilla VS Code `extensionHostProcess.js`;
 [`Grove`][Grove] 🌳 is the `Rust`/`WASM` extension host;
 [`Maintain`][Maintain] 💪🏻 owns the `Rust` CLI that builds, updates, formats and
@@ -19,12 +20,12 @@ development opt-in; [`Vine`][Vine] 🌿 gRPC is loopback + token + optional TL
 Builds are single-Variant through `Maintain Build --Variant <name>` or
 `--Profile <name>`.
 
-> The generated [`Build Manual`](../Manual/README.md) is the authoritative
-> per-build reference. It is rendered from the live route, flavor and icon
-> tables and covers all 96 generated build profiles (48 base route profiles plus
-> 48 `-reactor` variations), 10 shell variants and every flavor icon.
-> Each of the 96 profiles has one GitHub release channel; see
-> [ReleaseChannels.md](ReleaseChannels.md).
+> The generated [`Build Manual`][BuildManualDoc] is the authoritative per-build
+> reference. It is rendered from the live route, flavor and icon tables and
+> covers all 96 generated build profiles (48 base route profiles plus 48
+> `-reactor` variations), 10 shell variants and every flavor icon. Each of the
+> 96 profiles has one GitHub release channel; see
+> [ReleaseChannels.md][ReleaseChannelsDoc].
 
 This document covers:
 
@@ -206,7 +207,7 @@ lowercase alias; the PascalCase spelling is canonical.
 | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--Variant <name>`     | Build one shell variant by name (`Browser`, `BrowserProxy`, `Electron`, `Mountain`, `Node`, `Bundled/Browser`, `Bundled/Electron`, `Bundled/Sessions`, `Bundled/Workbench`, `Mountain/WebviewHost`), or a flavor expression (`RustOnly`, `NodeFirst`, `Full`, `Bundled`, `Reactor`, joined by `+`) |
 | `--Flavor <name>`      | Select flavor overlays (`RustOnly`, `NodeFirst`, `Full`, `Bundled`, `Reactor`), joined by `+`; mutually exclusive tier overlays are refused                                                                                                                                                        |
-| `--Profile <name>`     | Select a build profile; 48 base route profiles and their 48 `-reactor` variations map onto 25 route presets (23 named + 2 extra: Legacy, Offline)                                                                                                                                                   |
+| `--Profile <name>`     | Select a build profile; 48 base route profiles and their 48 `-reactor` variations map onto 25 route presets (23 named + 2 extra: Legacy, Offline)                                                                                                                                                  |
 | `--Workbench <name>`   | Override the workbench type                                                                                                                                                                                                                                                                        |
 | `--NodeVersion <ver>`  | Override the `Node.js` version (`NODE_VERSION`)                                                                                                                                                                                                                                                    |
 | `--Environment <name>` | Override the `Node.js` environment                                                                                                                                                                                                                                                                 |
@@ -226,10 +227,10 @@ Short forms: `-p`/`--Profile`, `-c`/`--Config`, `-w`/`--Workbench`,
 
 `Maintain Build --Profile <name>` selects one of the route profiles owned by
 `Element/Common/Configuration/Source/Domain/Route/Routes.rs`
-(`Common::Domain::Route::Routes`: `Const`, `Named_Rows`, `Extra_Presets`, `Axes`,
-`PolicyKind`, `Find`/`Find_Named`/`Policy_Of`/`Shape_Of`/`Preset_Shape`/
-`All_Presets`/`Rows`/`Representative_Of`/`Validate`) and
-`Profiles.rs` (`Common::Domain::Route::Profiles::Const`, 48 rows);
+(`Common::Domain::Route::Routes`: `Const`, `Named_Rows`, `Extra_Presets`,
+`Axes`, `PolicyKind`, `Find`/`Find_Named`/`Policy_Of`/`Shape_Of`/`Preset_Shape`/
+`All_Presets`/`Rows`/`Representative_Of`/`Validate`) and `Profiles.rs`
+(`Common::Domain::Route::Profiles::Const`, 48 rows);
 `Element/Vine/Configuration/Source/Route/Table/Routes.rs` is a derived const-fn
 view, not a hand table. Each profile names a preset; the preset fixes the
 `Shell`, `Workbench`, `ExtensionHost`, `Transport` and `Compile` dimensions.
@@ -287,9 +288,9 @@ view, not a hand table. Each profile names a preset; the preset fixes the
 
 > The table above lists all 48 base profiles; every one has a `-reactor`
 > variation, giving the 96 generated profiles. The generated
-> [`Build Manual`](../Manual/README.md) lists every profile, preset and
-> configured extra from the canonical `Routes`/`Profiles` owners, and
-> [ReleaseChannels.md](ReleaseChannels.md) describes the release-channel rules.
+> [`Build Manual`][BuildManualDoc] lists every profile, preset and configured
+> extra from the canonical `Routes`/`Profiles` owners, and
+> [ReleaseChannels.md][ReleaseChannelsDoc] describes the release-channel rules.
 
 `debug-electron-bundled`, `debug-headless`, `production-embedded` and the other
 route profiles are profiles that resolve to a route preset; they are not the
@@ -307,19 +308,19 @@ variation. `Reactor` remains an orthogonal flavor overlay for explicit
 composition with `RustOnly`, `NodeFirst`, `Full`, `Bundled`, `Default`,
 `Embedded` and `Minimal`. `LAND_REACTOR_BUILD=1` is still a separate
 cache/timing switch. See the generated
-[`Reactor and Proactor cores`](../Manual/Reactor.md) manual page.
+[`Reactor and Proactor cores`][ReactorManualDoc] manual page.
 
 ### GitHub Release Channels
 
-Every generated profile has one durable GitHub release: **96** releases, one
-for each of the 48 base profiles and its 48 `-reactor` variations. The release
-tag is the exact profile name, for example `debug-electron-bundled-reactor`, and
-the title is `Land - <profile>`. Each release is published with zero assets, and
+Every generated profile has one durable GitHub release: **96** releases, one for
+each of the 48 base profiles and its 48 `-reactor` variations. The release tag
+is the exact profile name, for example `debug-electron-bundled-reactor`, and the
+title is `Land - <profile>`. Each release is published with zero assets, and
 built binaries and application assets are attached later to that same release.
 Release names are not date-based or version-based, and a new build does not
 create a new release. `--Variant`, `--Flavor`, route presets and generated
 `cargo land-<profile>` aliases select a build but are not release channels. See
-[ReleaseChannels.md](ReleaseChannels.md).
+[ReleaseChannels.md][ReleaseChannelsDoc].
 
 ### Production and Release-Mode Profiles ⚙️
 
@@ -383,7 +384,7 @@ The parser is strict: a malformed line or a `$`/backtick outside single quotes
 is refused with `file:line`; there is no shell expansion.
 
 For a complete reference, see
-[`EnvironmentVariables.md`](EnvironmentVariables.md).
+[`EnvironmentVariables.md`][EnvironmentVariablesDoc].
 
 Common variables:
 
@@ -462,17 +463,17 @@ automatically by `Maintain Build` (see
 Each `Element` may have additional build details. Refer to the specific
 `README.md` for element-specific workflows:
 
-| Element                   | Build Instructions                                                                                                                      |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| [`Air`][Air] 🪁           | [`Element/Air/README.md`](https://github.com/CodeEditorLand/Air/tree/Current/README.md) - Background daemon build & daemon lifecycle    |
-| [`Cocoon`][Cocoon] 🦋     | [`Element/Cocoon/README.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/README.md) - Extension host details                  |
-| [`Grove`][Grove] 🌳       | [`Element/Grove/README.md`](https://github.com/CodeEditorLand/Grove/tree/Current/README.md) - Native `Rust`/`WASM` extension host build |
-| [`Maintain`][Maintain] 💪🏻 | [`Element/Maintain/README.md`](https://github.com/CodeEditorLand/Maintain/tree/Current/README.md) - CLI verbs and build orchestration   |
-| [`Mist`][Mist] 🌫️         | [`Element/Mist/README.md`](https://github.com/CodeEditorLand/Mist/tree/Current/README.md) - `DNS` server build & testing                |
-| [`Rest`][Rest] ⛱️         | [`Element/Rest/README.md`](https://github.com/CodeEditorLand/Rest/tree/Current/README.md) - `CLI` compiler usage                        |
-| [`SideCar`][SideCar] 🚃   | [`Element/SideCar/README.md`](https://github.com/CodeEditorLand/SideCar/tree/Current/README.md) - Download tool for runtime binaries    |
-| [`Sky`][Sky] 🌌           | [`Element/Sky/README.md`](https://github.com/CodeEditorLand/Sky/tree/Current/README.md) - `Astro` UI development                        |
-| [`Wind`][Wind] 🍃         | [`Element/Wind/README.md`](https://github.com/CodeEditorLand/Wind/tree/Current/README.md) - `Electron`→`Tauri` compatibility layer      |
+| Element                   | Build Instructions                                                                      |
+| ------------------------- | --------------------------------------------------------------------------------------- |
+| [`Air`][Air] 🪁           | [`Element/Air/README.md`][AirReadmeDoc] - Background daemon build & daemon lifecycle    |
+| [`Cocoon`][Cocoon] 🦋     | [`Element/Cocoon/README.md`][CocoonReadmeDoc] - Extension host details                  |
+| [`Grove`][Grove] 🌳       | [`Element/Grove/README.md`][GroveReadmeDoc] - Native `Rust`/`WASM` extension host build |
+| [`Maintain`][Maintain] 💪🏻 | [`Element/Maintain/README.md`][MaintainReadmeDoc] - CLI verbs and build orchestration   |
+| [`Mist`][Mist] 🌫️         | [`Element/Mist/README.md`][MistReadmeDoc] - `DNS` server build & testing                |
+| [`Rest`][Rest] ⛱️         | [`Element/Rest/README.md`][RestReadmeDoc] - `CLI` compiler usage                        |
+| [`SideCar`][SideCar] 🚃   | [`Element/SideCar/README.md`][SideCarReadmeDoc] - Download tool for runtime binaries    |
+| [`Sky`][Sky] 🌌           | [`Element/Sky/README.md`][SkyReadmeDoc] - `Astro` UI development                        |
+| [`Wind`][Wind] 🍃         | [`Element/Wind/README.md`][WindReadmeDoc] - `Electron`→`Tauri` compatibility layer      |
 
 ---
 
@@ -562,7 +563,7 @@ The build reads `.env.Land` from the repository root, falling back to
 `.env.Land.Sample`. If variables appear missing, verify the file exists and is
 formatted correctly. The parser refuses a malformed line or a `$`/backtick
 outside single quotes with `file:line`. See
-[`EnvironmentVariables.md`](EnvironmentVariables.md) for syntax.
+[`EnvironmentVariables.md`][EnvironmentVariablesDoc] for syntax.
 
 ### Port conflicts 🔬
 
@@ -655,7 +656,7 @@ Environment:
   performed by [`Maintain`][Maintain] 💪🏻. The repository checks in no
   release-upload workflow or upload command; attaching the staged files to the
   profile's existing GitHub release is a separate step (see
-  [ReleaseChannels.md](ReleaseChannels.md)).
+  [ReleaseChannels.md][ReleaseChannelsDoc]).
 - `LAND_UPDATER_NOTES` becomes the manifest's `notes` field (optional).
 
 Verification: the `package` and `verify` hooks of the export pipeline verify
@@ -702,7 +703,7 @@ updater step reads the product version from `Element/Mountain/tauri.conf.json`.
    to the release channel for the built profile is a separate step;
    [`Maintain`][Maintain] 💪🏻 performs no network upload, and the repository
    checks in no release-upload workflow. See
-   [ReleaseChannels.md](ReleaseChannels.md).
+   [ReleaseChannels.md][ReleaseChannelsDoc].
 6. The in-app updater ([Air][Air] 🪁) reads the manifest, verifies the published
    SHA-256 when present, verifies the Ed25519 package signature against
    `LAND_UPDATE_PUBLIC_KEY` (a signed package fails closed when that key is
@@ -737,7 +738,7 @@ profile, tagged with the exact profile name and titled `Land - <profile>`. They
 are published with zero assets, and built binaries and application assets are
 attached later to the same release; release names are not date-based or
 version-based, and a new build does not create a new release. See
-[ReleaseChannels.md](ReleaseChannels.md).
+[ReleaseChannels.md][ReleaseChannelsDoc].
 
 Production overlays are activated when `NODE_ENV=production` or the `Profile`
 contains `release`; the overlay files are `.env.Land.Production` and its
@@ -751,20 +752,19 @@ per-domain counterparts (`.env.Land.Production.Node`,
 
 ## Related Documentation 📖
 
-- [`Workflow/`](Workflow/) - Detailed component interaction workflows
-- [`BuildMatrix.md`](BuildMatrix.md) - Full build variant matrix
-- [`BuildPipeline.md`](BuildPipeline.md) - Build stages, env propagation and
+- [`Workflow/`][WorkflowDirDoc] - Detailed component interaction workflows
+- [`BuildMatrix.md`][BuildMatrixDoc] - Full build variant matrix
+- [`BuildPipeline.md`][BuildPipelineDoc] - Build stages, env propagation and
   artifact layout
-- [`ReleaseChannels.md`](ReleaseChannels.md) - GitHub release channels, tags,
+- [`ReleaseChannels.md`][ReleaseChannelsDoc] - GitHub release channels, tags,
   titles and asset attachment
-- [`EnvironmentVariables.md`](EnvironmentVariables.md) - Complete env var
+- [`EnvironmentVariables.md`][EnvironmentVariablesDoc] - Complete env var
   reference
-- [`Shim.md`](Shim.md) - Build-shim boot sequence and hook layers
-- [`Polyfills.md`](Polyfills.md) - Preload shims and transform pipeline
-- [`VSCode-API-Coverage-Matrix.md`](VSCode-API-Coverage-Matrix.md) - API
+- [`Shim.md`][ShimDoc] - Build-shim boot sequence and hook layers
+- [`Polyfills.md`][PolyfillsDoc] - Preload shims and transform pipeline
+- [`VSCode-API-Coverage-Matrix.md`][VSCodeAPICoverageMatrixDoc] - API
   implementation split
-- [`Land/README.md`](https://github.com/CodeEditorLand/Land/tree/Current/README.md) -
-  Project overview and quick start
+- [`Land/README.md`][LandReadmeDoc] - Project overview and quick start
 
 ---
 
@@ -777,21 +777,71 @@ per-domain counterparts (`.env.Land.Production.Node`,
 
 ## Reference Links 🔗
 
-[Air]: https://github.com/CodeEditorLand/Air
-[Cache]: https://github.com/CodeEditorLand/Cache
-[Cocoon]: https://github.com/CodeEditorLand/Cocoon
-[Common]: https://github.com/CodeEditorLand/Common
-[Echo]: https://github.com/CodeEditorLand/Echo
+[Air]:
+	https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/README.md
+[Cache]:
+	https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/README.md
+[Cocoon]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/README.md
+[Common]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/README.md
+[Echo]:
+	https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/README.md
 [Editor]: https://github.com/DependencyCodeEditorLand/Editor
-[Exchange]: https://github.com/CodeEditorLand/Exchange
-[Grove]: https://github.com/CodeEditorLand/Grove
+[Exchange]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[Grove]:
+	https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/README.md
 [Land]: https://github.com/CodeEditorLand/Land
-[Maintain]: https://github.com/CodeEditorLand/Maintain
-[Mist]: https://github.com/CodeEditorLand/Mist
-[Mountain]: https://github.com/CodeEditorLand/Mountain
-[Rest]: https://github.com/CodeEditorLand/Rest
-[SideCar]: https://github.com/CodeEditorLand/SideCar
-[Sky]: https://github.com/CodeEditorLand/Sky
-[Vine]: https://github.com/CodeEditorLand/Vine
-[Wind]: https://github.com/CodeEditorLand/Wind
-[Worker]: https://github.com/CodeEditorLand/Worker
+[Maintain]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/README.md
+[Mist]:
+	https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/README.md
+[Mountain]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/README.md
+[Rest]:
+	https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/README.md
+[SideCar]:
+	https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/README.md
+[Sky]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/README.md
+[Vine]:
+	https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/README.md
+[Water]: https://github.com/CodeEditorLand/Water
+[Wind]:
+	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/README.md
+[Worker]:
+	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/README.md
+[AirReadmeDoc]: https://github.com/CodeEditorLand/Air/blob/Current/README.md
+[BuildManualDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/Manual/README.md
+[BuildMatrixDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/BuildMatrix.md
+[BuildPipelineDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/BuildPipeline.md
+[CocoonReadmeDoc]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/README.md
+[EnvironmentVariablesDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/EnvironmentVariables.md
+[GroveReadmeDoc]: https://github.com/CodeEditorLand/Grove/blob/Current/README.md
+[LandReadmeDoc]: https://github.com/CodeEditorLand/Land/blob/Current/README.md
+[MaintainReadmeDoc]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/README.md
+[MistReadmeDoc]: https://github.com/CodeEditorLand/Mist/blob/Current/README.md
+[PolyfillsDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Polyfills.md
+[ReactorManualDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/Manual/Reactor.md
+[ReleaseChannelsDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/ReleaseChannels.md
+[RestReadmeDoc]: https://github.com/CodeEditorLand/Rest/blob/Current/README.md
+[ShimDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Shim.md
+[SideCarReadmeDoc]:
+	https://github.com/CodeEditorLand/SideCar/blob/Current/README.md
+[SkyReadmeDoc]: https://github.com/CodeEditorLand/Sky/blob/Current/README.md
+[VSCodeAPICoverageMatrixDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/VSCode-API-Coverage-Matrix.md
+[WindReadmeDoc]: https://github.com/CodeEditorLand/Wind/blob/Current/README.md
+[WorkflowDirDoc]:
+	https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Workflow

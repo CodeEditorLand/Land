@@ -20,6 +20,7 @@ pub(super) fn Fn<Lookup:Fn(&str) -> Option<String>>(
 
 	Lookup:&Lookup,
 ) -> Vec<(String, Option<String>)> {
+
 	Inventory
 		.Environment
 		.iter()

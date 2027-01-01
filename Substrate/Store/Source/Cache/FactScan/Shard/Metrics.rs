@@ -28,6 +28,7 @@
 
 /// The one label of a source-group shard in metrics and scheduler reports.
 pub fn Label(Shard:super::FactScanShard) -> String {
+
 	format!("fact-cache/{}", Shard.Name())
 }
 
@@ -41,6 +42,7 @@ pub fn Compaction(
 
 	Reclaimed_Bytes:u64,
 ) {
+
 	Hosted::Cache::Metrics::Shard(&Label(Shard)).Compaction(
 		Verdict,
 
@@ -52,6 +54,7 @@ pub fn Compaction(
 
 /// Record one shard's garbage-collection removals and errors.
 pub fn Garbage(Shard:super::FactScanShard, Removed:u64, Errors:u64) {
+
 	Hosted::Cache::Metrics::Shard(&Label(Shard)).Garbage(Removed, Errors);
 
 	Hosted::Cache::Metrics::Shared().Garbage(Removed, Errors);
@@ -69,6 +72,7 @@ pub fn Migration(
 
 	Rolled_Back:u64,
 ) {
+
 	Hosted::Cache::Metrics::Shard(&Label(Shard)).Migration(
 		Migrated,
 
@@ -100,6 +104,7 @@ pub fn Migration_Repair(
 
 	Manifest_Repaired:u64,
 ) {
+
 	Hosted::Cache::Metrics::Shard(&Label(Shard)).Migration_Repair(
 		Index_Repaired,
 
@@ -119,6 +124,7 @@ pub fn Migration_Repair(
 
 /// Record isolated shard errors while other shards continued.
 pub fn Isolated(Shard:super::FactScanShard, Count:u64) {
+
 	Hosted::Cache::Metrics::Shard(&Label(Shard)).Isolated(Count);
 
 	Hosted::Cache::Metrics::Shared().Isolated(Count);

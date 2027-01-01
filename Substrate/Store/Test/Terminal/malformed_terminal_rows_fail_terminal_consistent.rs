@@ -7,38 +7,53 @@
 
 #[test]
 fn Fn() {
+
 	let Fixture = Fixture::New("terminal-malformed");
 
 	let Store = Fixture.Dir("Target").join("Knowledge.redb");
 
 	let Valid = Row(
 		"Valid",
+
 		"Mountain",
+
 		"ExitCode",
+
 		"Element/Mountain/Configuration/Source/Binary/Main/Entry/Run.rs:1",
+
 		"0",
+
 		&["Step"],
 	);
 
 	assert!(
 		Terminal::Validate(&Store, &Valid).is_ok(),
+
 		"a complete row is accepted"
 	);
 
 	let Bad_Rows:Vec<(&str, Terminal::Type)> = vec![
 		("empty id", Terminal::Type { ID:String::new(), ..Valid.clone() }),
+
 		(
 			"empty owner",
+
 			Terminal::Type { Owner:String::new(), ..Valid.clone() },
 		),
+
 		("empty kind", Terminal::Type { Kind:String::new(), ..Valid.clone() }),
+
 		(
 			"empty trigger",
+
 			Terminal::Type { Trigger:String::new(), ..Valid.clone() },
 		),
+
 		("empty gate", Terminal::Type { Gate:String::new(), ..Valid.clone() }),
+
 		(
 			"empty cleanup step",
+
 			Terminal::Type { Cleanup:vec![String::new()], ..Valid.clone() },
 		),
 	];
@@ -46,11 +61,13 @@ fn Fn() {
 	for (Name, Bad) in &Bad_Rows {
 		assert!(
 			Terminal::Validate(&Store, Bad).is_err(),
+
 			"Validate refuses {Name}"
 		);
 
 		assert!(
 			Terminal::Write(&Store, std::slice::from_ref(Bad)).is_err(),
+
 			"Write refuses {Name}"
 		);
 	}
@@ -95,7 +112,9 @@ fn Fn() {
 
 	assert_eq!(
 		Bad.len(),
+
 		1,
+
 		"one malformed row fails Terminal::Consistent: {Bad:?}"
 	);
 
@@ -105,7 +124,9 @@ fn Fn() {
 		Bad[0]
 			.1
 			.contains("a terminal needs an id, owner, kind, trigger and gate"),
+
 		"the refusal names the missing field class: {}",
+
 		Bad[0].1
 	);
 
@@ -120,7 +141,9 @@ fn Fn() {
 
 	assert_eq!(
 		Reported.len(),
+
 		1,
+
 		"Terminal_Consistent reports the malformed row: {Reported:?}"
 	);
 
@@ -132,7 +155,9 @@ fn Fn() {
 		Reported[0]
 			.Message
 			.contains("a terminal needs an id, owner, kind, trigger and gate"),
+
 		"the diagnostic carries the refusal: {}",
+
 		Reported[0].Message
 	);
 }
@@ -141,6 +166,7 @@ use LibraryStore::{
 	Build::Check::Run::Family::Family_Consistent,
 	Lifecycle::Terminal,
 };
+
 use redb::{ReadableDatabase, ReadableTable};
 
 use crate::Support::{

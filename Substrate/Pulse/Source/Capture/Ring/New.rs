@@ -11,10 +11,12 @@
 
 /// Build a ring row with a fixed capacity (at least one).
 pub fn Fn(Capacity:usize) -> super::CaptureRing {
+
 	let Capacity = Capacity.max(1);
 
 	let mut Row = super::CaptureRingKind::Row_Of(
 		String::from("pulse/capture/ring"),
+
 		super::Body {
 			Capacity,
 

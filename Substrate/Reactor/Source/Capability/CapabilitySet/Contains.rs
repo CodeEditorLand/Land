@@ -10,6 +10,7 @@
 //! - `O(log n)`; no allocation.
 
 impl super::CapabilitySet {
+
 	/// Return whether `capability` is in the available set.
 	pub fn contains(&self, capability:super::super::Capability) -> bool {
 		self.ids.binary_search(&capability).is_ok()

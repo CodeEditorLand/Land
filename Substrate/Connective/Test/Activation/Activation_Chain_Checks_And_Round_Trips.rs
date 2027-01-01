@@ -2,8 +2,10 @@
 
 #[test]
 fn Fn() {
+
 	let mut Active = Activation::New::Fn(
 		Cue::New::Fn("build.cell", Machine::ActivationMachine::Build),
+
 		Guard::New::Fn("allowed", true),
 	);
 
@@ -17,6 +19,7 @@ fn Fn() {
 
 	assert_eq!(
 		Activation::Text::Fn(&Activation::Parse::Fn(&Activation::Text::Fn(&Active)).unwrap()),
+
 		Activation::Text::Fn(&Active)
 	);
 
@@ -26,6 +29,7 @@ fn Fn() {
 
 	assert_eq!(
 		Invocation::Text::Fn(&Invocation::Parse::Fn(&Invocation::Text::Fn(&Attempt)).unwrap()),
+
 		Invocation::Text::Fn(&Attempt)
 	);
 
@@ -38,6 +42,7 @@ fn Fn() {
 
 	assert_eq!(
 		Receipt::Text::Fn(&Receipt::Parse::Fn(&Receipt::Text::Fn(&Receipt)).unwrap()),
+
 		Receipt::Text::Fn(&Receipt)
 	);
 }

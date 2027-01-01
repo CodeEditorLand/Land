@@ -18,6 +18,7 @@
 /// Counts of the Carrier rows written by one projection pass.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Outcome {
+
 	/// Container rows written.
 	pub Containers:usize,
 
@@ -42,6 +43,7 @@ pub struct Outcome {
 
 /// Read every derived row and project the canonical Carrier rows into the store.
 pub fn Fn(Store:&std::path::Path) -> Result<Outcome, String> {
+
 	let Rows = crate::Derived::Read::All::Fn(Store)?;
 
 	From_Derived(Store, &Rows)
@@ -53,6 +55,7 @@ pub fn From_Derived(
 
 	Rows:&[crate::Derived::Row::DerivedRowType],
 ) -> Result<Outcome, String> {
+
 	let mut Containers:Vec<Container::Type> = Vec::new();
 
 	let mut Facets:Vec<ContainerFacet::Type> = Vec::new();
@@ -98,10 +101,15 @@ pub fn From_Derived(
 		let Channel = &Container_Row.Channel;
 
 		let Channel_Present = !Channel.ChannelID.is_empty()
+
 			|| !Channel.Route.is_empty()
+
 			|| !Channel.Table.is_empty()
+
 			|| !Channel.Dispatch.is_empty()
+
 			|| !Channel.Subscriber.is_empty()
+
 			|| Channel.ChannelKind != Carrier::ChannelKind::Enum::Channel;
 
 		if Channel_Present {
@@ -140,6 +148,7 @@ pub fn From_Derived(
 
 		if matches!(
 			Status,
+
 			Carrier::NoticeStatus::Enum::Missing
 				| Carrier::NoticeStatus::Enum::Stub
 				| Carrier::NoticeStatus::Enum::FallbackOnly
@@ -199,13 +208,21 @@ pub fn From_Derived(
 			if Measure.Count.0 > 0 {
 				Measurements.push(Measurement(
 					&ID,
+
 					&Row.Provenance,
+
 					&Row.Source_Digest,
+
 					"Count",
+
 					Carrier::ContainerDimension::Enum::Count,
+
 					Measure.Count,
+
 					Weight,
+
 					Carrier::ContainerRatio::default(),
+
 					Carrier::ContainerScore::default(),
 				));
 			}
@@ -213,13 +230,21 @@ pub fn From_Derived(
 			if Measure.Weight.0 > 0 {
 				Measurements.push(Measurement(
 					&ID,
+
 					&Row.Provenance,
+
 					&Row.Source_Digest,
+
 					"Weight",
+
 					Carrier::ContainerDimension::Enum::Weight,
+
 					Carrier::ContainerCount::Zero(),
+
 					Weight,
+
 					Carrier::ContainerRatio::default(),
+
 					Carrier::ContainerScore::default(),
 				));
 			}
@@ -227,13 +252,21 @@ pub fn From_Derived(
 			if Measure.Disabled.0 > 0 {
 				Measurements.push(Measurement(
 					&ID,
+
 					&Row.Provenance,
+
 					&Row.Source_Digest,
+
 					"Impact",
+
 					Carrier::ContainerDimension::Enum::Impact,
+
 					Measure.Disabled,
+
 					Carrier::ContainerWeight::New(Measure.Disabled.0),
+
 					Carrier::ContainerRatio::default(),
+
 					Carrier::ContainerScore::default(),
 				));
 			}
@@ -243,13 +276,21 @@ pub fn From_Derived(
 			{
 				Measurements.push(Measurement(
 					&ID,
+
 					&Row.Provenance,
+
 					&Row.Source_Digest,
+
 					"Coverage",
+
 					Carrier::ContainerDimension::Enum::Coverage,
+
 					Measure.Coverage.Numerator,
+
 					Carrier::ContainerWeight::New(Measure.Coverage.Denominator.0),
+
 					Measure.Coverage,
+
 					Carrier::ContainerScore::default(),
 				));
 			}
@@ -261,13 +302,21 @@ pub fn From_Derived(
 
 				Measurements.push(Measurement(
 					&ID,
+
 					&Row.Provenance,
+
 					&Row.Source_Digest,
+
 					"Score",
+
 					Carrier::ContainerDimension::Enum::Score,
+
 					Carrier::ContainerCount::Zero(),
+
 					Weight,
+
 					Carrier::ContainerRatio::default(),
+
 					Measure.Support_Score,
 				));
 			}
@@ -367,6 +416,7 @@ fn Measurement(
 
 	Score:Carrier::ContainerScore,
 ) -> ContainerMeasurement::Type {
+
 	ContainerMeasurement::Type {
 		ID:format!("{}/Measurement/{Suffix}", ID),
 
@@ -391,6 +441,7 @@ fn Measurement(
 }
 
 fn Slot_Text(Column:&crate::Derived::Column::DerivedColumn) -> String {
+
 	match &Column.Value {
 		crate::Derived::Value::DerivedValueEnum::Text(Text) => Text.clone(),
 

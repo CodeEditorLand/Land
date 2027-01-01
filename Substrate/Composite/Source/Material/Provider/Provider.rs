@@ -3,6 +3,7 @@
 /// A qualified concrete implementation of one Operation.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct ProviderProvider {
+
 	/// The provider's unique name.
 	pub Name:String,
 

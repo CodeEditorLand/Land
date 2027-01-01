@@ -56,6 +56,7 @@ pub const HEADROOM_DENOMINATOR:u64 = 4;
 /// One bounded build/compile fan-out class.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Workload {
+
 	/// One Cargo, rustc or linker build job.
 	Cargo,
 
@@ -73,6 +74,7 @@ pub enum Workload {
 }
 
 impl Workload {
+
 	/// Canonical lowercase spelling used in diagnostics.
 	pub fn As_Str(self) -> &'static str {
 		match self {
@@ -114,6 +116,7 @@ impl Workload {
 /// Host resources available to one bounded pool.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct Resources {
+
 	/// Process-visible CPU parallelism (logical processors), at least one.
 	pub Parallelism:usize,
 
@@ -122,6 +125,7 @@ pub struct Resources {
 }
 
 impl Resources {
+
 	/// Read the current host resources.
 	pub fn Read() -> Self {
 		Resources {
@@ -141,6 +145,7 @@ pub fn Resolve_Measured(
 
 	Override:Option<u64>,
 ) -> usize {
+
 	let Parallelism =
 		Resources.Parallelism.clamp(1, super::Topology::MAX_WORKER_THREADS);
 
@@ -149,6 +154,7 @@ pub fn Resolve_Measured(
 	let Adaptive = match Resources.Available_Memory_Bytes {
 		Some(Available) => {
 			let Usable = Available.saturating_mul(HEADROOM_NUMERATOR)
+
 				/ HEADROOM_DENOMINATOR;
 
 			let Memory_Bound = (Usable / Per_Worker).max(1);
@@ -181,6 +187,7 @@ pub fn Resolve(
 
 	Override:Option<u64>,
 ) -> usize {
+
 	Resolve_Measured(Workload.Per_Worker_Bytes(), Resources, Override)
 }
 
@@ -192,6 +199,7 @@ pub fn Resolve_Raw(
 
 	Raw:Option<&str>,
 ) -> usize {
+
 	let Override = Raw
 		.map(str::trim)
 		.and_then(|Each| Each.parse::<u64>().ok())
@@ -202,6 +210,7 @@ pub fn Resolve_Raw(
 
 /// Resolve a worker count from a parsed override and live host resources.
 pub fn Resolve_Environment(Workload:Workload, Override:Option<u64>) -> usize {
+
 	Resolve(Workload, Resources::Read(), Override)
 }
 
@@ -214,6 +223,7 @@ pub fn Resolve_Environment(Workload:Workload, Override:Option<u64>) -> usize {
 /// the result to their single Cargo child so the build lease remains
 /// single-builder.
 pub fn Cargo_Jobs_From(Override:Option<&str>) -> usize {
+
 	let Raw = match Override {
 		Some(Value) => Some(Value.to_string()),
 
@@ -269,6 +279,7 @@ mod Test {
 
 	#[test]
 	fn Clamp_Explicit_Override_To_Parallelism_Above_Memory_Default()
+
 	 {
 		let Resources = Resources {
 			Parallelism:8,
@@ -294,6 +305,7 @@ mod Test {
 
 		assert_eq!(
 			Resolve_Raw(Workload::Compiler, Resources, Some("999999")),
+
 			6
 		);
 
@@ -316,6 +328,7 @@ mod Test {
 
 		assert_eq!(
 			Resolve(Workload::Compiler, Huge, None),
+
 			super::super::Topology::MAX_WORKER_THREADS
 		);
 	}

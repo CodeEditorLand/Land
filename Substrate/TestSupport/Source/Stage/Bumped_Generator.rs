@@ -11,6 +11,7 @@
 
 /// Clone the identity with a changed generator identity.
 pub fn Fn(Identity:&Identity) -> Identity {
+
 	let mut Bumped = Identity.clone();
 
 	Bumped.Generator.push_str("+next");

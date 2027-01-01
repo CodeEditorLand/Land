@@ -19,6 +19,7 @@ pub fn Fn(
 
 	Rows:&[serde_json::Value],
 ) -> String {
+
 	let Names = Family.Field();
 
 	let Headers:Vec<&str> = Names.iter().map(|Each| Each.as_str()).collect();
@@ -35,9 +36,13 @@ pub fn Fn(
 
 	super::Render_Cells::Fn(
 		Element,
+
 		&Family.Title(),
+
 		Revision,
+
 		&Headers,
+
 		&Table,
 	)
 }

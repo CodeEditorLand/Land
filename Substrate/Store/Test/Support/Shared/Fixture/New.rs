@@ -6,6 +6,7 @@
 //!   `tree/one.js`.
 
 impl SharedFixture {
+
 	/// Create a fresh fixture directory with a seeded `tree/one.js`.
 	///
 	/// # Panics

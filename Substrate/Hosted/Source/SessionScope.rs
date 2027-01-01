@@ -41,6 +41,7 @@
 /// Result of an operation whose generation no longer matches the scope.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Stale_Generation {
+
 	/// Generation the caller carried.
 	pub Supplied: u64,
 
@@ -50,6 +51,7 @@ pub struct Stale_Generation {
 
 /// Entries and generation protected by one mutex.
 struct State<Key, Value> {
+
 	/// Current session entries in ascending key order.
 	Entries: BBTreeMap<Key, Value>,
 
@@ -59,11 +61,13 @@ struct State<Key, Value> {
 
 /// Thread-safe generation-fenced map, or set when `Value = ()`.
 pub struct SessionScope<Key, Value = ()> {
+
 	/// Entries and generation under one lock.
 	State: Mutex<State<Key, Value>>,
 }
 
 impl<Key, Value> SessionScope<Key, Value> {
+
 	/// Locks the scope, recovering a poisoned guard.
 	fn Lock(&self) -> MutexGuard<'_, State<Key, Value>> {
 		self.State.lock().unwrap_or_else(crate::Poison::Recover::Fn)
@@ -73,7 +77,9 @@ impl<Key, Value> SessionScope<Key, Value> {
 impl<Key, Value> SessionScope<Key, Value>
 where
 	Key: Ord,
+
 {
+
 	/// Creates an empty scope at generation `0`.
 	pub const fn New() -> Self {
 		Self {
@@ -248,6 +254,7 @@ where
 	pub fn Entries(&self) -> Vec<(Key, Value)>
 	where
 		Key: Clone,
+
 		Value: Clone, {
 		self.Lock()
 			.Entries
@@ -260,7 +267,9 @@ where
 impl<Key> SessionScope<Key, ()>
 where
 	Key: Ord,
+
 {
+
 	/// Inserts `Key` as a set member. Returns `true` when it was newly added.
 	pub fn Add(&self, Key: Key) -> bool {
 		self.Lock().Entries.insert(Key, ()).is_none()
@@ -291,7 +300,9 @@ where
 impl<Key, Value> Default for SessionScope<Key, Value>
 where
 	Key: Ord,
+
 {
+
 	fn default() -> Self { Self::New() }
 }
 

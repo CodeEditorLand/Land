@@ -2,38 +2,46 @@
 
 #[test]
 fn Fn() {
+
 	assert!(State::Can_Transition::Fn(
 		State::ActivationStateEnum::Idle,
+
 		State::ActivationStateEnum::Ready
 	));
 
 	assert!(State::Can_Transition::Fn(
 		State::ActivationStateEnum::Ready,
+
 		State::ActivationStateEnum::Active
 	));
 
 	assert!(!State::Can_Transition::Fn(
 		State::ActivationStateEnum::Idle,
+
 		State::ActivationStateEnum::Active
 	));
 
 	assert!(State::Can_Transition::Fn(
 		State::ActivationStateEnum::Active,
+
 		State::ActivationStateEnum::Suspended
 	));
 
 	assert!(State::Can_Transition::Fn(
 		State::ActivationStateEnum::Suspended,
+
 		State::ActivationStateEnum::Active
 	));
 
 	assert!(!State::Can_Transition::Fn(
 		State::ActivationStateEnum::Stopped,
+
 		State::ActivationStateEnum::Active
 	));
 
 	let mut Active = Activation::New::Fn(
 		Cue::New::Fn("build.cell", Machine::ActivationMachine::Build),
+
 		Guard::New::Fn("blocked", false),
 	);
 

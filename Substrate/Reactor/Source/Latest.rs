@@ -29,15 +29,18 @@ pub mod Subscribe;
 
 /// A cloneable latest-value cell that coalesces intermediate values.
 pub struct Latest<T> {
+
 	/// The underlying watch sender.
 	sender: tokio::sync::watch::Sender<T>,
 }
 
 impl<T> Clone for Latest<T> {
+
 	fn clone(&self) -> Self { Self { sender: self.sender.clone() } }
 }
 
 impl<T> std::fmt::Debug for Latest<T> {
+
 	fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		formatter.debug_struct("Latest").finish_non_exhaustive()
 	}

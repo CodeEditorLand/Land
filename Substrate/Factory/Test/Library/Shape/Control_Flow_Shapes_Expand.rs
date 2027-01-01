@@ -8,6 +8,7 @@
 
 #[test]
 fn Fn() {
+
 	let Take = Expand_Only(
 		r#"use Factory::T;
 
@@ -19,6 +20,7 @@ fn f(Result:Result<u32, String>) -> u32 {
 
 	assert!(
 		Has(&Take, "match (Result) { Ok (Value) => Value, Err (_) => 0 }"),
+
 		"{Take}"
 	);
 
@@ -46,15 +48,18 @@ fn f(Value:Option<u32>) -> u32 {
 
 	assert!(
 		Has(&Some_Or, "match (Value) { Some (Inner) => Inner, None => 0 }"),
+
 		"{Some_Or}"
 	);
 
 	assert!(
 		Has(
 			&Body,
+
 			"match (Result) { Ok (Value) => Value, Err (Error) => { \
 			 tracing::debug! (\"{Error}\"); break; } }"
 		),
+
 		"{Body}"
 	);
 
@@ -69,6 +74,7 @@ fn f(Value:Option<u32>) {
 
 	assert!(
 		Has(&Let, "{ let Some (Inner) = (Value) else { return; }; Inner }"),
+
 		"{Let}"
 	);
 
@@ -84,6 +90,7 @@ fn f(Empty:bool) -> Result<(), String> {
 
 	assert!(
 		Has(&Guard, "if ! (Empty) { return Err (\"empty\".to_string ()); }"),
+
 		"{Guard}"
 	);
 
@@ -98,6 +105,7 @@ fn f(Result:Result<(), String>) {
 
 	assert!(
 		Has(&Best, "if let Err (Problem) = (Result) { (Report) (Problem); }"),
+
 		"{Best}"
 	);
 }

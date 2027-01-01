@@ -3,6 +3,7 @@
 use std::sync::LazyLock;
 
 use bbtree::unsync::BBTreeSet;
+
 use Reactor::Capability::{
 	Capability,
 	CapabilitySet,
@@ -19,12 +20,14 @@ static DEFAULT_PLAN:LazyLock<Plan> = LazyLock::new(|| {
 
 	Plan::assemble(
 		&[Requirement::Legacy(alpha), Requirement::Degraded(beta)],
+
 		&CapabilitySet::from(&[alpha][..]),
 	)
 });
 
 #[test]
 fn Fn() {
+
 	let alpha = Capability::new("alpha");
 
 	let beta = Capability::new("beta");
@@ -79,6 +82,7 @@ fn Fn() {
 		CapabilitySet::from(&[gamma, alpha, gamma][..])
 			.iter()
 			.collect::<Vec<_>>(),
+
 		vec![alpha, gamma]
 	);
 
@@ -103,13 +107,17 @@ fn Fn() {
 
 	assert_eq!(
 		Route::Resolve(false, Fallback::Unavailable),
+
 		Route::Unavailable
 	);
 
 	let requirements = [
 		Requirement::Legacy(alpha),
+
 		Requirement::Degraded(beta),
+
 		Requirement::Unavailable(gamma),
+
 		Requirement::new(delta, Fallback::Legacy),
 	];
 
@@ -128,12 +136,14 @@ fn Fn() {
 			.iter()
 			.map(|resolution| resolution.capability)
 			.collect::<Vec<_>>(),
+
 		vec![alpha, beta, delta, gamma]
 	);
 
 	for requirement in &requirements {
 		assert_eq!(
 			complete.resolve(requirement.capability),
+
 			Some(Route::Native)
 		);
 	}
@@ -283,9 +293,11 @@ fn Fn() {
 	assert_eq!(
 		Plan::assemble(
 			&[Requirement::Legacy(alpha), Requirement::Unavailable(alpha)],
+
 			&CapabilitySet::new()
 		)
 		.resolve(alpha),
+
 		Some(Route::Legacy)
 	);
 
@@ -311,11 +323,13 @@ fn Fn() {
 	// A static default plan is assembled once from compiled-in availability.
 	assert_eq!(
 		DEFAULT_PLAN.resolve(Capability::new("alpha")),
+
 		Some(Route::Native)
 	);
 
 	assert_eq!(
 		DEFAULT_PLAN.resolve(Capability::new("beta")),
+
 		Some(Route::Degraded)
 	);
 

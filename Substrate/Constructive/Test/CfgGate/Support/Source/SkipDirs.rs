@@ -2,10 +2,15 @@
 
 pub const Const:&[&str] = &[
 	"Target",
+
 	"Documentation",
+
 	"Dependency",
+
 	"node_modules",
+
 	".git",
+
 	"Generated",
 ];
 

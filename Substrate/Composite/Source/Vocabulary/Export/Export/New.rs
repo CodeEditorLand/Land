@@ -1,6 +1,7 @@
 //! # Composite::Vocabulary::Export::Export::New: Export::New
 
 impl Export {
+
 	/// Build one export declaration.
 	pub fn New(
 		ID:&str,
@@ -52,6 +53,7 @@ impl Export {
 }
 
 use super::ExportExport as Export;
+
 use crate::Vocabulary::{
 	Dialect::Dialect::DialectDialect as Dialect,
 	Version::Version::VersionVersion as Version,

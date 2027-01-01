@@ -16,6 +16,7 @@ pub mod Message;
 
 /// A map read or parse failure.
 pub enum MapErrorEnum {
+
 	/// The file could not be read.
 	Read(String),
 

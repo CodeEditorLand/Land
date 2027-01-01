@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("bytes");
 
 	let DB = Open::Access::Write::Fn(&At).expect("create store");
@@ -33,9 +34,12 @@ fn Fn() {
 	assert_eq!(
 		Row::Bytes::Fn(&Read, Table::Structure::Record::Source::Const)
 			.expect("read rows"),
+
 		vec![
 			(String::from("a"), b"{\"n\":1}".to_vec()),
+
 			(String::from("b"), b"{\"n\":2}".to_vec()),
+
 			(String::from("c"), b"{\"n\":3}".to_vec()),
 		]
 	);
@@ -50,7 +54,9 @@ fn Fn() {
 }
 
 use redb::{ReadableDatabase, ReadableTable};
+
 use serde::Serialize;
+
 use Tabular::Storage::{Open, Row, Table};
 
 use crate::Support::{Item::SupportItemRow as Item, Scratch::Fn as Scratch};

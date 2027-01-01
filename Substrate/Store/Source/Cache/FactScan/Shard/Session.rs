@@ -57,6 +57,7 @@ pub(super) fn Budgets(
 
 	Max_Bytes:u64,
 ) -> BBTreeMap<FactScanShard, u64> {
+
 	let Total_Bytes:u64 = Bytes_By_Shard
 		.values()
 		.copied()
@@ -74,6 +75,7 @@ pub(super) fn Budgets(
 		} else {
 			let Scaled = u128::from(Max_Bytes)
 				.saturating_mul(u128::from(Bytes))
+
 				/ u128::from(Total_Bytes);
 
 			u64::try_from(Scaled).unwrap_or(u64::MAX).max(1)
@@ -84,8 +86,10 @@ pub(super) fn Budgets(
 
 	Budgets
 }
+
 /// One held session per upstream source-group shard.
 pub struct ShardSessionRow {
+
 	Shards:BBTreeMap<FactScanShard, Shard_Session>,
 }
 
@@ -93,6 +97,7 @@ pub struct ShardSessionRow {
 pub fn Open(
 	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 ) -> Result<ShardSessionRow, String> {
+
 	if Configuration.Directory.as_os_str().is_empty() {
 		return Err(String::from(
 			"fact cache directory is empty; cannot open the cache database",
@@ -119,6 +124,7 @@ pub fn Open(
 pub fn Open_Advisory(
 	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 ) -> Result<ShardSessionRow, String> {
+
 	if Configuration.Directory.as_os_str().is_empty() {
 		return Err(String::from(
 			"fact cache directory is empty; cannot open the cache database",
@@ -159,6 +165,7 @@ pub fn Open_Advisory(
 }
 
 impl ShardSessionRow {
+
 	fn Session(&self, Shard:FactScanShard) -> Result<&Shard_Session, String> {
 		self.Shards.get(&Shard).ok_or_else(|| {
 			format!("cache shard `{}` is unavailable", Shard.Name())
@@ -463,6 +470,7 @@ impl ShardSessionRow {
 			if Limit == 0 || Total < Limit {
 				if let (Some(Session), Some(Shard_Keep)) =
 					(self.Shards.get(&Shard), Keep.get(&Shard))
+
 				{
 					if !Shard_Keep.is_empty() {
 						let Remaining = if Limit > 0 { Limit - Total } else { 0 };

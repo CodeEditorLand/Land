@@ -12,6 +12,7 @@ pub fn Fn(
 
 	_Discovered:&BBTreeSet<String>,
 ) -> Vec<(String, String)> {
+
 	let mut Rows:Vec<(String, String)> = Environment
 		.iter()
 		.filter(|(Key, _)| {
@@ -44,10 +45,15 @@ mod Tests {
 
 		for (Key, Value) in [
 			("MistDNS", "Enabled"),
+
 			("TierCommandEventBroadcast", "On"),
+
 			("ProductVersion", "9.9.9"),
+
 			("TierIPC", "Node"),
+
 			("TierWebSocket", "Mist"),
+
 			("NetworkMountainPort", "50051"),
 		] {
 			Environment.insert(Key.to_string(), Value.to_string());
@@ -62,6 +68,7 @@ mod Tests {
 
 			assert_eq!(
 				Hosted::Environment::Registry::Find(Key).map(|Row| Row.Scope),
+
 				Some(Hosted::Environment::Registry::Scope::Baked)
 			);
 		}

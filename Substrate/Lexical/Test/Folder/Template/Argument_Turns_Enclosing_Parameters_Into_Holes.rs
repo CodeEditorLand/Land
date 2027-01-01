@@ -2,10 +2,14 @@
 
 #[test]
 fn Fn() {
+
 	let Shape = Block_Module::Declaration::New::Fn(
 		false,
+
 		String::from("S"),
+
 		vec![String::from("X"), String::from("Y")],
+
 		Body::Pipe(Vec::new()),
 	);
 
@@ -13,11 +17,13 @@ fn Fn() {
 
 	assert_eq!(
 		Render::Text::Fn(&Argument::Fn(&[Word("Other")], &Shape)),
+
 		"Other"
 	);
 
 	assert_eq!(
 		Render::Text::Fn(&Argument::Fn(&Pieces("f(X)"), &Shape)),
+
 		"f(X)"
 	);
 
@@ -33,7 +39,9 @@ fn Fn() {
 
 					Text:String::from(" "),
 				}),
+
 				Word("Y"),
+
 				Piece::Leaf(Leaf {
 					Joint:false,
 
@@ -44,13 +52,16 @@ fn Fn() {
 					Text:String::from(" "),
 				}),
 			],
+
 			&Shape,
 		)),
+
 		"#Y"
 	);
 }
 
 use proc_macro2::{Span, TokenStream};
+
 use Lexical::{
 	Declare::{
 		Block as Block_Module,

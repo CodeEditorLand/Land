@@ -2,6 +2,7 @@
 
 /// The stored seed invocation: the boot `Advance` call of the `Texted` shape.
 pub(super) fn Fn() -> Vec<Type> {
+
 	let mut Row = Type {
 		Args:vec![String::from("Phase")],
 

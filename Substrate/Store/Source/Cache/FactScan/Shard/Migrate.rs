@@ -43,6 +43,7 @@
 pub fn Fn(
 	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 ) -> Result<usize, String> {
+
 	let Legacy_Path = super::super::Path::Fn(Configuration);
 
 	if !Legacy_Path.is_file() {
@@ -71,9 +72,13 @@ pub fn Fn(
 	for (Shard, Each) in Tallies {
 		super::Metrics::Migration(
 			Shard,
+
 			Each.Migrated,
+
 			Each.Kept,
+
 			Each.Undecodable,
+
 			0,
 		);
 	}
@@ -81,6 +86,7 @@ pub fn Fn(
 	std::fs::remove_file(&Legacy_Path).map_err(|Why| {
 		format!(
 			"remove migrated legacy cache `{}`: {Why}",
+
 			Legacy_Path.display()
 		)
 	})?;
@@ -90,6 +96,7 @@ pub fn Fn(
 
 #[derive(Default)]
 struct Tally {
+
 	Migrated:u64,
 
 	Kept:u64,
@@ -103,6 +110,7 @@ fn Copy(
 
 	Legacy_Path:&std::path::Path,
 ) -> Result<(usize, BBTreeMap<FactScanShard, Tally>), String> {
+
 	let Database = Tabular::Storage::Open::Access::Read::Fn(Legacy_Path)?;
 
 	let Read = Database
@@ -199,6 +207,7 @@ fn Rollback(
 
 	Pre_Existing:&BBTreeSet<FactScanShard>,
 ) -> BBTreeSet<FactScanShard> {
+
 	let mut Rolled_Back:BBTreeSet<FactScanShard> = BBTreeSet::new();
 
 	for Shard in super::All::Fn() {
@@ -221,6 +230,7 @@ fn Rollback(
 }
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
+
 use redb::{ReadableDatabase, ReadableTable};
 
 use super::FactScanShard;

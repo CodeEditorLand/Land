@@ -7,8 +7,10 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(
 		Optional::Full(String::from("a")).Take(),
+
 		Some(String::from("a"))
 	);
 

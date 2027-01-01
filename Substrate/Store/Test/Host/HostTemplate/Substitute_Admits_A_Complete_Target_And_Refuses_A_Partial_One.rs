@@ -8,6 +8,7 @@
 
 #[test]
 fn Fn() {
+
 	let Row = Host::Declaration::Template::Defaults();
 
 	let Tauri = Row[0].clone();
@@ -30,9 +31,11 @@ fn Fn() {
 	assert!(
 		LibraryStore::Interface::Host::Dispersion::Substitution::Validate(
 			Path::new(""),
+
 			&Swap
 		)
 		.is_ok(),
+
 		"the derived substitution validates"
 	);
 
@@ -44,6 +47,7 @@ fn Fn() {
 
 	assert!(
 		Host::Declaration::Template::Substitute::Fn(&Tauri, &Partial).is_err(),
+
 		"a target missing a port is refused by name"
 	);
 }

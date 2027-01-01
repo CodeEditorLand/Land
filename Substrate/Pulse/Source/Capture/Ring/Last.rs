@@ -11,5 +11,6 @@
 
 /// The most recent retained entry, when any.
 pub fn Fn(Ring:&super::CaptureRing) -> Option<&crate::Record::Entry::Struct> {
+
 	Ring.Body.Entries.back()
 }

@@ -2,10 +2,14 @@
 
 /// Build one connection row.
 pub fn Fn(From:Node, Edge:Edge, To:Node) -> super::Struct {
+
 	let Key = format!(
 		"{}|{}|{}",
+
 		Node_Key(&From),
+
 		Edge.As_Str(),
+
 		Node_Key(&To)
 	);
 

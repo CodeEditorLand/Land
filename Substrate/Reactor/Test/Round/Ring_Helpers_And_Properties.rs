@@ -23,6 +23,7 @@ use ::Reactor::{ByteRing, Ring};
 struct Lcg(u64);
 
 impl Lcg {
+
 	/// Advance the generator and return a value in `0..bound`.
 	fn below(&mut self, bound:u64) -> u64 {
 		self.0 = self
@@ -36,6 +37,7 @@ impl Lcg {
 
 #[test]
 fn Ring_Helpers_Peek_Get_Full_And_IntoIter() {
+
 	let mut ring:Ring<u32> = Ring::new(4);
 
 	assert!(ring.is_empty());
@@ -111,6 +113,7 @@ fn Ring_Helpers_Peek_Get_Full_And_IntoIter() {
 
 #[test]
 fn Ring_Matches_Reference_Model_Under_Random_Operations() {
+
 	let mut rng = Lcg(0x5EED_1234_ABCD_9876);
 
 	for capacity in [0usize, 1, 2, 3, 7] {
@@ -214,6 +217,7 @@ fn Ring_Matches_Reference_Model_Under_Random_Operations() {
 
 #[test]
 fn ByteRing_Matches_Reference_Model_Under_Random_Chunks() {
+
 	let mut rng = Lcg(0x0BAD_F00D_DEAD_BEEF);
 
 	for capacity in [0usize, 1, 3, 8, 16] {

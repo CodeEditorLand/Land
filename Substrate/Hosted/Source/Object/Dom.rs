@@ -18,6 +18,7 @@
 /// Result of one DOM-handle audit.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Audit {
+
 	/// Observed DOM handles with no registered owner.
 	pub Orphans:Vec<String>,
 
@@ -29,10 +30,13 @@ pub struct Audit {
 }
 
 impl Audit {
+
 	/// Reports whether there are no orphans, missing handles or duplicates.
 	pub fn Is_Clean(&self) -> bool {
 		self.Orphans.is_empty()
+
 			&& self.Missing.is_empty()
+
 			&& self.Duplicates.is_empty()
 	}
 
@@ -42,9 +46,12 @@ impl Audit {
 
 /// Whether a DOM handle is non-empty printable handle text.
 pub fn Handle_Is_Valid(Handle:&str) -> bool {
+
 	!Handle.is_empty()
+
 		&& Handle.chars().all(|Character| {
 			Character.is_ascii_alphanumeric()
+
 				|| Character == '.'
 				|| Character == '-'
 				|| Character == '_'

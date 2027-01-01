@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Attribute = Attribute::New::Fn("mode", "fast");
 
 	let Text = Attribute::Text::Fn(&Attribute);

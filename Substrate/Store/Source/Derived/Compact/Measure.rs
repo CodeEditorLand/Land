@@ -23,6 +23,7 @@
 
 /// Measure one redb database's on-disk usage and free-page estimate.
 pub fn Fn(Store:&Path) -> Result<Usage::CompactUsage, String> {
+
 	if !Store.is_file() {
 		return Err(format!("store absent: `{}`", Store.display()));
 	}
@@ -60,12 +61,14 @@ pub fn Fn(Store:&Path) -> Result<Usage::CompactUsage, String> {
 
 	let Free_Basis_Points = Hosted::Stage::Budget::Ratio_Basis_Points(
 		File_Bytes,
+
 		Reclaimable_Bytes,
 	);
 
 	let Write_Amplification_Basis_Points =
 		Hosted::Stage::Budget::Ratio_Basis_Points(
 			Reclaimable_Bytes,
+
 			Allocated_Bytes,
 		);
 

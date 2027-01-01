@@ -41,6 +41,7 @@ pub type RecordRow = Hosted::Stage::StageRecordContainer;
 static CAPTURED:Mutex<Vec<Record>> = Mutex::new(Vec::new());
 
 fn Capture(Record:&Record) {
+
 	CAPTURED
 		.lock()
 		.unwrap_or_else(|Each| Each.into_inner())

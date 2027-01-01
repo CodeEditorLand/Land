@@ -17,6 +17,7 @@ pub fn Fn(
 
 	Rows:&[serde_json::Value],
 ) -> String {
+
 	let Headers:Vec<&str> = Plan
 		.Body
 		.Columns
@@ -37,9 +38,13 @@ pub fn Fn(
 
 	super::Render_Cells::Fn(
 		&Plan.Body.Element,
+
 		&Plan.Body.Title,
+
 		Revision,
+
 		&Headers,
+
 		&Table,
 	)
 }

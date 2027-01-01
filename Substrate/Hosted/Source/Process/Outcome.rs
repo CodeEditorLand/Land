@@ -25,6 +25,7 @@
 /// Structured result of one process run.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Outcome {
+
 	/// Why the runner settled.
 	pub Status:Status,
 
@@ -52,6 +53,7 @@ pub struct Outcome {
 }
 
 impl Outcome {
+
 	/// Whether the child exited normally with code `0`.
 	pub fn Is_Success(&self) -> bool { self.Success }
 }

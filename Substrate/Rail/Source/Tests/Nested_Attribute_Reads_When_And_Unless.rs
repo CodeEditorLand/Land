@@ -12,6 +12,7 @@
 
 #[test]
 fn Fn() {
+
 	let When:TokenStream2 = quote::quote! { Rail::when("Capability/Window") };
 
 	let When_Guard = Nested_Attribute(&When).expect("when reads").expect("guard");

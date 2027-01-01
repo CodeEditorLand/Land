@@ -39,441 +39,599 @@
 
 crate::Define_Closed_Module!(
 	FunctionalityFamily,
+
 	Default = Command,
+
 	Command,
+
 	Query,
+
 	Handler,
+
 	Provider,
+
 	Service,
+
 	Effect,
+
 	State,
+
 	View,
+
 	Renderer,
+
 	Compiler,
+
 	Scheduler,
+
 	Transport,
+
 	Validator,
+
 	Generator,
+
 	Test,
+
 	Tooling,
+
 	Build,
+
 	Projection,
+
 	Store,
+
 	Resolver,
+
 	Channel,
+
 	Policy,
+
 	Extension,
+
 	Agency,
+
 	Workbench,
+
 	Component,
+
 	Format,
+
 	Documentation
 );
+
 impl FunctionalityFamily::Enum {
+
 	/// Canonical Ontology meta-type of this family.
 	pub const fn MetaType(self) -> crate::Ontology::MetaType::Enum {
 		match self {
 			FunctionalityFamily::Enum::Command => {
 				crate::Ontology::MetaType::Enum::Process
 			},
+
 			FunctionalityFamily::Enum::Query => {
 				crate::Ontology::MetaType::Enum::Function
 			},
+
 			FunctionalityFamily::Enum::Handler => {
 				crate::Ontology::MetaType::Enum::Process
 			},
+
 			FunctionalityFamily::Enum::Provider => {
 				crate::Ontology::MetaType::Enum::Process
 			},
+
 			FunctionalityFamily::Enum::Service => {
 				crate::Ontology::MetaType::Enum::Process
 			},
+
 			FunctionalityFamily::Enum::Effect => {
 				crate::Ontology::MetaType::Enum::Transformation
 			},
+
 			FunctionalityFamily::Enum::State => {
 				crate::Ontology::MetaType::Enum::State
 			},
+
 			FunctionalityFamily::Enum::View => {
 				crate::Ontology::MetaType::Enum::Function
 			},
+
 			FunctionalityFamily::Enum::Renderer => {
 				crate::Ontology::MetaType::Enum::Function
 			},
+
 			FunctionalityFamily::Enum::Compiler => {
 				crate::Ontology::MetaType::Enum::Function
 			},
+
 			FunctionalityFamily::Enum::Scheduler => {
 				crate::Ontology::MetaType::Enum::Process
 			},
+
 			FunctionalityFamily::Enum::Transport => {
 				crate::Ontology::MetaType::Enum::Process
 			},
+
 			FunctionalityFamily::Enum::Validator => {
 				crate::Ontology::MetaType::Enum::Constraint
 			},
+
 			FunctionalityFamily::Enum::Generator => {
 				crate::Ontology::MetaType::Enum::Process
 			},
+
 			FunctionalityFamily::Enum::Test => {
 				crate::Ontology::MetaType::Enum::Constraint
 			},
+
 			FunctionalityFamily::Enum::Tooling => {
 				crate::Ontology::MetaType::Enum::Process
 			},
+
 			FunctionalityFamily::Enum::Build => {
 				crate::Ontology::MetaType::Enum::Process
 			},
+
 			FunctionalityFamily::Enum::Projection => {
 				crate::Ontology::MetaType::Enum::Function
 			},
+
 			FunctionalityFamily::Enum::Store => {
 				crate::Ontology::MetaType::Enum::Structure
 			},
+
 			FunctionalityFamily::Enum::Resolver => {
 				crate::Ontology::MetaType::Enum::Process
 			},
+
 			FunctionalityFamily::Enum::Channel => {
 				crate::Ontology::MetaType::Enum::Process
 			},
+
 			FunctionalityFamily::Enum::Policy => {
 				crate::Ontology::MetaType::Enum::Constraint
 			},
+
 			FunctionalityFamily::Enum::Extension => {
 				crate::Ontology::MetaType::Enum::Structure
 			},
+
 			FunctionalityFamily::Enum::Agency => {
 				crate::Ontology::MetaType::Enum::Process
 			},
+
 			FunctionalityFamily::Enum::Workbench => {
 				crate::Ontology::MetaType::Enum::Structure
 			},
+
 			FunctionalityFamily::Enum::Component => {
 				crate::Ontology::MetaType::Enum::Structure
 			},
+
 			FunctionalityFamily::Enum::Format => {
 				crate::Ontology::MetaType::Enum::Function
 			},
+
 			FunctionalityFamily::Enum::Documentation => {
 				crate::Ontology::MetaType::Enum::Information
 			},
 		}
 	}
+
 	/// Canonical Ontology type category of this family.
 	pub const fn Category(self) -> crate::Ontology::TypeCategory::Enum {
 		match self {
 			FunctionalityFamily::Enum::Command => {
 				crate::Ontology::TypeCategory::Enum::Process
 			},
+
 			FunctionalityFamily::Enum::Query => {
 				crate::Ontology::TypeCategory::Enum::Function
 			},
+
 			FunctionalityFamily::Enum::Handler => {
 				crate::Ontology::TypeCategory::Enum::Process
 			},
+
 			FunctionalityFamily::Enum::Provider => {
 				crate::Ontology::TypeCategory::Enum::Process
 			},
+
 			FunctionalityFamily::Enum::Service => {
 				crate::Ontology::TypeCategory::Enum::Process
 			},
+
 			FunctionalityFamily::Enum::Effect => {
 				crate::Ontology::TypeCategory::Enum::Transformation
 			},
+
 			FunctionalityFamily::Enum::State => {
 				crate::Ontology::TypeCategory::Enum::State
 			},
+
 			FunctionalityFamily::Enum::View => {
 				crate::Ontology::TypeCategory::Enum::Function
 			},
+
 			FunctionalityFamily::Enum::Renderer => {
 				crate::Ontology::TypeCategory::Enum::Function
 			},
+
 			FunctionalityFamily::Enum::Compiler => {
 				crate::Ontology::TypeCategory::Enum::Function
 			},
+
 			FunctionalityFamily::Enum::Scheduler => {
 				crate::Ontology::TypeCategory::Enum::Process
 			},
+
 			FunctionalityFamily::Enum::Transport => {
 				crate::Ontology::TypeCategory::Enum::Channel
 			},
+
 			FunctionalityFamily::Enum::Validator => {
 				crate::Ontology::TypeCategory::Enum::Constraint
 			},
+
 			FunctionalityFamily::Enum::Generator => {
 				crate::Ontology::TypeCategory::Enum::Process
 			},
+
 			FunctionalityFamily::Enum::Test => {
 				crate::Ontology::TypeCategory::Enum::Constraint
 			},
+
 			FunctionalityFamily::Enum::Tooling => {
 				crate::Ontology::TypeCategory::Enum::Process
 			},
+
 			FunctionalityFamily::Enum::Build => {
 				crate::Ontology::TypeCategory::Enum::Process
 			},
+
 			FunctionalityFamily::Enum::Projection => {
 				crate::Ontology::TypeCategory::Enum::Function
 			},
+
 			FunctionalityFamily::Enum::Store => {
 				crate::Ontology::TypeCategory::Enum::Storage
 			},
+
 			FunctionalityFamily::Enum::Resolver => {
 				crate::Ontology::TypeCategory::Enum::Process
 			},
+
 			FunctionalityFamily::Enum::Channel => {
 				crate::Ontology::TypeCategory::Enum::Channel
 			},
+
 			FunctionalityFamily::Enum::Policy => {
 				crate::Ontology::TypeCategory::Enum::Constraint
 			},
+
 			FunctionalityFamily::Enum::Extension => {
 				crate::Ontology::TypeCategory::Enum::Composite
 			},
+
 			FunctionalityFamily::Enum::Agency => {
 				crate::Ontology::TypeCategory::Enum::Process
 			},
+
 			FunctionalityFamily::Enum::Workbench => {
 				crate::Ontology::TypeCategory::Enum::Composite
 			},
+
 			FunctionalityFamily::Enum::Component => {
 				crate::Ontology::TypeCategory::Enum::Composite
 			},
+
 			FunctionalityFamily::Enum::Format => {
 				crate::Ontology::TypeCategory::Enum::Function
 			},
+
 			FunctionalityFamily::Enum::Documentation => {
 				crate::Ontology::TypeCategory::Enum::Report
 			},
 		}
 	}
+
 	/// Canonical Ontology capability carried by this family.
 	pub const fn Capability(self) -> crate::Ontology::Capability::Enum {
 		match self {
 			FunctionalityFamily::Enum::Command => {
 				crate::Ontology::Capability::Enum::Transform
 			},
+
 			FunctionalityFamily::Enum::Query => {
 				crate::Ontology::Capability::Enum::Observe
 			},
+
 			FunctionalityFamily::Enum::Handler => {
 				crate::Ontology::Capability::Enum::Transform
 			},
+
 			FunctionalityFamily::Enum::Provider => {
 				crate::Ontology::Capability::Enum::Transform
 			},
+
 			FunctionalityFamily::Enum::Service => {
 				crate::Ontology::Capability::Enum::Transform
 			},
+
 			FunctionalityFamily::Enum::Effect => {
 				crate::Ontology::Capability::Enum::Transform
 			},
+
 			FunctionalityFamily::Enum::State => {
 				crate::Ontology::Capability::Enum::Store
 			},
+
 			FunctionalityFamily::Enum::View => {
 				crate::Ontology::Capability::Enum::Observe
 			},
+
 			FunctionalityFamily::Enum::Renderer => {
 				crate::Ontology::Capability::Enum::Generate
 			},
+
 			FunctionalityFamily::Enum::Compiler => {
 				crate::Ontology::Capability::Enum::Generate
 			},
+
 			FunctionalityFamily::Enum::Scheduler => {
 				crate::Ontology::Capability::Enum::Organize
 			},
+
 			FunctionalityFamily::Enum::Transport => {
 				crate::Ontology::Capability::Enum::Notify
 			},
+
 			FunctionalityFamily::Enum::Validator => {
 				crate::Ontology::Capability::Enum::Observe
 			},
+
 			FunctionalityFamily::Enum::Generator => {
 				crate::Ontology::Capability::Enum::Generate
 			},
+
 			FunctionalityFamily::Enum::Test => {
 				crate::Ontology::Capability::Enum::Observe
 			},
+
 			FunctionalityFamily::Enum::Tooling => {
 				crate::Ontology::Capability::Enum::Transform
 			},
+
 			FunctionalityFamily::Enum::Build => {
 				crate::Ontology::Capability::Enum::Generate
 			},
+
 			FunctionalityFamily::Enum::Projection => {
 				crate::Ontology::Capability::Enum::Generate
 			},
+
 			FunctionalityFamily::Enum::Store => {
 				crate::Ontology::Capability::Enum::Store
 			},
+
 			FunctionalityFamily::Enum::Resolver => {
 				crate::Ontology::Capability::Enum::Transform
 			},
+
 			FunctionalityFamily::Enum::Channel => {
 				crate::Ontology::Capability::Enum::Notify
 			},
+
 			FunctionalityFamily::Enum::Policy => {
 				crate::Ontology::Capability::Enum::Reference
 			},
+
 			FunctionalityFamily::Enum::Extension => {
 				crate::Ontology::Capability::Enum::Contain
 			},
+
 			FunctionalityFamily::Enum::Agency => {
 				crate::Ontology::Capability::Enum::Transform
 			},
+
 			FunctionalityFamily::Enum::Workbench => {
 				crate::Ontology::Capability::Enum::Contain
 			},
+
 			FunctionalityFamily::Enum::Component => {
 				crate::Ontology::Capability::Enum::Contain
 			},
+
 			FunctionalityFamily::Enum::Format => {
 				crate::Ontology::Capability::Enum::Transform
 			},
+
 			FunctionalityFamily::Enum::Documentation => {
 				crate::Ontology::Capability::Enum::Reference
 			},
 		}
 	}
+
 	/// Default shared operational primitive of this family.
 	pub const fn Default_Primitive(self) -> FunctionalityPrimitive::Enum {
 		match self {
 			FunctionalityFamily::Enum::Command => {
 				FunctionalityPrimitive::Enum::Container
 			},
+
 			FunctionalityFamily::Enum::Query => {
 				FunctionalityPrimitive::Enum::Container
 			},
+
 			FunctionalityFamily::Enum::Handler => {
 				FunctionalityPrimitive::Enum::Container
 			},
+
 			FunctionalityFamily::Enum::Provider => {
 				FunctionalityPrimitive::Enum::Container
 			},
+
 			FunctionalityFamily::Enum::Service => {
 				FunctionalityPrimitive::Enum::Container
 			},
+
 			FunctionalityFamily::Enum::Effect => {
 				FunctionalityPrimitive::Enum::Container
 			},
+
 			FunctionalityFamily::Enum::State => {
 				FunctionalityPrimitive::Enum::Container
 			},
+
 			FunctionalityFamily::Enum::View => {
 				FunctionalityPrimitive::Enum::Container
 			},
+
 			FunctionalityFamily::Enum::Renderer => {
 				FunctionalityPrimitive::Enum::Projector
 			},
+
 			FunctionalityFamily::Enum::Compiler => {
 				FunctionalityPrimitive::Enum::Generator
 			},
+
 			FunctionalityFamily::Enum::Scheduler => {
 				FunctionalityPrimitive::Enum::Scheduler
 			},
+
 			FunctionalityFamily::Enum::Transport => {
 				FunctionalityPrimitive::Enum::Channel
 			},
+
 			FunctionalityFamily::Enum::Validator => {
 				FunctionalityPrimitive::Enum::Validator
 			},
+
 			FunctionalityFamily::Enum::Generator => {
 				FunctionalityPrimitive::Enum::Generator
 			},
+
 			FunctionalityFamily::Enum::Test => {
 				FunctionalityPrimitive::Enum::Validator
 			},
+
 			FunctionalityFamily::Enum::Tooling => {
 				FunctionalityPrimitive::Enum::Container
 			},
+
 			FunctionalityFamily::Enum::Build => {
 				FunctionalityPrimitive::Enum::Generator
 			},
+
 			FunctionalityFamily::Enum::Projection => {
 				FunctionalityPrimitive::Enum::Projector
 			},
+
 			FunctionalityFamily::Enum::Store => {
 				FunctionalityPrimitive::Enum::Store
 			},
+
 			FunctionalityFamily::Enum::Resolver => {
 				FunctionalityPrimitive::Enum::Resolver
 			},
+
 			FunctionalityFamily::Enum::Channel => {
 				FunctionalityPrimitive::Enum::Channel
 			},
+
 			FunctionalityFamily::Enum::Policy => {
 				FunctionalityPrimitive::Enum::Validator
 			},
+
 			FunctionalityFamily::Enum::Extension => {
 				FunctionalityPrimitive::Enum::Container
 			},
+
 			FunctionalityFamily::Enum::Agency => {
 				FunctionalityPrimitive::Enum::Container
 			},
+
 			FunctionalityFamily::Enum::Workbench => {
 				FunctionalityPrimitive::Enum::Container
 			},
+
 			FunctionalityFamily::Enum::Component => {
 				FunctionalityPrimitive::Enum::Container
 			},
+
 			FunctionalityFamily::Enum::Format => {
 				FunctionalityPrimitive::Enum::Projector
 			},
+
 			FunctionalityFamily::Enum::Documentation => {
 				FunctionalityPrimitive::Enum::Container
 			},
 		}
 	}
+
 	/// Classifies one Ontology meta-type into its default functionality family.
 	pub const fn From_MetaType(Value: crate::Ontology::MetaType::Enum) -> Self {
 		match Value {
 			crate::Ontology::MetaType::Enum::Entity => {
 				FunctionalityFamily::Enum::Component
 			},
+
 			crate::Ontology::MetaType::Enum::Process => {
 				FunctionalityFamily::Enum::Service
 			},
+
 			crate::Ontology::MetaType::Enum::State => {
 				FunctionalityFamily::Enum::State
 			},
+
 			crate::Ontology::MetaType::Enum::Event => {
 				FunctionalityFamily::Enum::Effect
 			},
+
 			crate::Ontology::MetaType::Enum::Relation => {
 				FunctionalityFamily::Enum::Channel
 			},
+
 			crate::Ontology::MetaType::Enum::Property => {
 				FunctionalityFamily::Enum::Policy
 			},
+
 			crate::Ontology::MetaType::Enum::Structure => {
 				FunctionalityFamily::Enum::Store
 			},
+
 			crate::Ontology::MetaType::Enum::Function => {
 				FunctionalityFamily::Enum::View
 			},
+
 			crate::Ontology::MetaType::Enum::Constraint => {
 				FunctionalityFamily::Enum::Validator
 			},
+
 			crate::Ontology::MetaType::Enum::Modality => {
 				FunctionalityFamily::Enum::Policy
 			},
+
 			crate::Ontology::MetaType::Enum::Information => {
 				FunctionalityFamily::Enum::Documentation
 			},
+
 			crate::Ontology::MetaType::Enum::Semantic => {
 				FunctionalityFamily::Enum::View
 			},
+
 			crate::Ontology::MetaType::Enum::Cognitive => {
 				FunctionalityFamily::Enum::Handler
 			},
+
 			crate::Ontology::MetaType::Enum::Transformation => {
 				FunctionalityFamily::Enum::Effect
 			},
+
 			crate::Ontology::MetaType::Enum::Emanation => {
 				FunctionalityFamily::Enum::Renderer
 			},
+
 			crate::Ontology::MetaType::Enum::Severance => {
 				FunctionalityFamily::Enum::Policy
 			},
@@ -483,52 +641,87 @@ impl FunctionalityFamily::Enum {
 
 crate::Define_Closed_Module!(
 	FunctionalityPrimitive,
+
 	Default = Container,
+
 	Container,
+
 	Link,
+
 	Facet,
+
 	Channel,
+
 	Placeholder,
+
 	Atom,
+
 	Measurement,
+
 	Queue,
+
 	Lane,
+
 	Scheduler,
+
 	Cache,
+
 	Store,
+
 	Validator,
+
 	Gate,
+
 	Generator,
+
 	Projector,
+
 	Resolver,
+
 	Cursor,
+
 	Router,
+
 	Dispatcher
 );
 
 crate::Define_Closed_Module!(
 	FunctionalityPlane,
+
 	Default = Build,
+
 	Build,
+
 	Product,
+
 	Crate,
+
 	Element,
+
 	Substrate
 );
 
 crate::Define_Closed_Module!(
 	FunctionalityGeneration,
+
 	Default = Declared,
+
 	Declared,
+
 	Derived,
+
 	Generated,
+
 	Runtime
 );
+
 impl FunctionalityGeneration::Enum {
+
 	/// Whether this generation mode is procedurally produced.
 	pub const fn Is_Procedural(self) -> bool {
 		matches!(
 			self,
+
 			FunctionalityGeneration::Enum::Derived
 				| FunctionalityGeneration::Enum::Generated
 		)

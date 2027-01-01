@@ -19,4 +19,5 @@ pub mod Recipe;
 pub mod Contract;
 
 pub use Recipe::*;
+
 pub use Contract::*;

@@ -3,6 +3,7 @@
 /// One validated range edit.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PatchEdit {
+
 	/// The first byte of the span.
 	pub Start:usize,
 
@@ -17,6 +18,7 @@ pub struct PatchEdit {
 }
 
 impl PatchEdit {
+
 	/// Build one edit from a source slice.
 	///
 	/// # Errors

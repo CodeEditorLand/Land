@@ -16,6 +16,7 @@
 /// What a capability probe proves about one tool.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Capability {
+
 	/// The executable exists and its version line can be read.
 	Version,
 
@@ -26,6 +27,7 @@ pub enum Capability {
 /// One authored toolchain descriptor row.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Descriptor {
+
 	/// The tool this row describes.
 	pub Tool:Tool,
 

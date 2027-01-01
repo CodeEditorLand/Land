@@ -27,7 +27,8 @@ instead of reading generated projections or duplicating derivation logic.
   per base key. Both `Derivation::KnowledgeDCE::Domain` and
   `Derivation::ServiceGraph::Domain` implement the codec: `KnowledgeDCE`
   round-trips its typed output and `ServiceGraph` round-trips the complete typed
-  `Result::ServiceGraphResultRow` (graph, analysis, bag, Tauri state, summary and findings).
+  `Result::ServiceGraphResultRow` (graph, analysis, bag, Tauri state, summary
+  and findings).
 - `Prelude::Prepare(Domain)` is an optional hook run before a fingerprint is
   computed, so a caller can check or auto-regenerate inputs (for example Rest
   facts) before the new bytes enter the key. It is idempotent and writes only
@@ -103,7 +104,7 @@ typed value; the upstream key becomes a predecessor of the caller's key.
 | ------------------------------------------------------------ | ---------------------------- | --------------------------------------------------------------------------------- |
 | `Derivation::FactKeys::Domain`                               | `Maintain.FactKeys`          | `Keys`, `Certificate`, `SCM`, `Language`                                          |
 | `Derivation::KnowledgeDCE::Domain`                           | `Maintain.KnowledgeDCE`      | `Ok`, `Plan`, `Certificate`, `State`, `Texts`, `Invariants`, `Stages`, `Services` |
-| `Derivation::ServiceGraph::Domain`                           | `Maintain.ServiceGraph`      | `ServiceGraph::Result::ServiceGraphResultRow`                                                    |
+| `Derivation::ServiceGraph::Domain`                           | `Maintain.ServiceGraph`      | `ServiceGraph::Result::ServiceGraphResultRow`                                     |
 | `FeatureMatrix::Derive::Domain`                              | `Maintain::FeatureMatrix`    | `FeatureMatrix::Matrix::Matrix`                                                   |
 | `Store::Build::Freeze::Platform::Derivation::PlatformFreeze` | `Store.Freeze.Platform`      | platform freeze output                                                            |
 | `Tools::Derive::TauriSurfaceDomain`                          | `tools.tauri-surface`        | certificate + rendered files                                                      |
@@ -124,8 +125,8 @@ derived ledger projection. There is no catalog JSON document: the typed
 `Registry::Ledger::Fn()` view and the provenance manifest (`Provenance`) are the
 canonical metadata owners. `Catalog::Run_All(&Machine, &Root)` derives every
 domain, and `Catalog::Shared_Machine()` returns a process-wide machine carrying
-the `Facts::Prelude` so memoization survives across calls. Every row
-also carries `Emit` and `Check` function pointers:
+the `Facts::Prelude` so memoization survives across calls. Every row also
+carries `Emit` and `Check` function pointers:
 `Catalog::{Find, Emit_One, Check_One, Emit_All, Check_All}` select rows by id
 and drive `Machine::Emit` / `Machine::Check`, so one catalog-driven CLI verb
 covers the whole registry:
@@ -165,11 +166,11 @@ catalog row.
 Derived rows live in `Target/Knowledge.redb` under the typed `Store::Derived`
 kinds: `Store::Derived::Kind::All()` has 26 kinds, and `Store::Derived::Codec`
 maps each kind to its stable codec tag (tag 19 is `Container`). The derived
-table formerly named `SurfaceDescriptor` is
-`Kind::DerivedKindEnum::Container` / `Table::Derived::Container` /
-`DerivedContainer` (`Land.Derived.Container/1`, codec tag 19 unchanged);
-`Kind::DerivedKindEnum::Surface` / `Table::Derived::Surface` / `DerivedSurface`
-(codec tag 18) remains the separate generated-surface and override row table.
+table formerly named `SurfaceDescriptor` is `Kind::DerivedKindEnum::Container` /
+`Table::Derived::Container` / `DerivedContainer` (`Land.Derived.Container/1`,
+codec tag 19 unchanged); `Kind::DerivedKindEnum::Surface` /
+`Table::Derived::Surface` / `DerivedSurface` (codec tag 18) remains the separate
+generated-surface and override row table.
 
 Store/Knowledge Carrier group families are `Container`, `ContainerChannel`,
 `ContainerRoute`, `ContainerDelivery`, `ContainerFacet`, `ContainerPlaceholder`
@@ -183,7 +184,7 @@ and `ContainerMeasurement`:
   `container_deliveries`, `container_facets`, `container_placeholders` and
   `container_measurements`.
 
-See [Container / Carrier Algebra](ContainerCarrierAlgebra.md) for the row
+See [Container / Carrier Algebra][ContainerCarrierAlgebraDoc] for the row
 algebra and Store/Knowledge ownership rules.
 
 ## Cache and provenance ownership
@@ -256,3 +257,45 @@ algebra and Store/Knowledge ownership rules.
    `Check` closures, and pin its ID in `Test/Derivation/Machine.rs`.
 6. Add parity/caching/provenance tests; never write repository artifacts from
    tests.
+
+---
+
+## Reference Links 🔗
+
+[Air]:
+	https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/README.md
+[Cache]:
+	https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/README.md
+[Cocoon]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/README.md
+[Common]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/README.md
+[Echo]:
+	https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/README.md
+[Editor]: https://github.com/DependencyCodeEditorLand/Editor
+[Exchange]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[Grove]:
+	https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/README.md
+[Land]: https://github.com/CodeEditorLand/Land
+[Maintain]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/README.md
+[Mist]:
+	https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/README.md
+[Mountain]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/README.md
+[Rest]:
+	https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/README.md
+[SideCar]:
+	https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/README.md
+[Sky]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/README.md
+[Vine]:
+	https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/README.md
+[Water]: https://github.com/CodeEditorLand/Water
+[Wind]:
+	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/README.md
+[Worker]:
+	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/README.md
+[ContainerCarrierAlgebraDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/ContainerCarrierAlgebra.md

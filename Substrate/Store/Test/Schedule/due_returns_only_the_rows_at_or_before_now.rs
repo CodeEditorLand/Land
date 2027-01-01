@@ -7,12 +7,15 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("due");
 
 	Schedule::Write(
 		&At,
+
 		&[
 			Row("Later", "2099-01-01T00:00:00Z", "Once"),
+
 			Row("Now", "2026-12-18T02:00:00Z", "Once"),
 		],
 	)

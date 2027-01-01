@@ -13,6 +13,7 @@
 /// Set `<Name>` to `<Value>` (or remove it when `None`), restoring the previous
 /// value on drop.
 pub fn Fn(Name:&'static str, Value:Option<&str>) -> Guard {
+
 	let Saved = std::env::var_os(Name);
 
 	// SAFETY: callers serialize environment-mutating tests and Drop restores the
@@ -29,6 +30,7 @@ pub fn Fn(Name:&'static str, Value:Option<&str>) -> Guard {
 }
 
 impl Drop for Guard {
+
 	fn drop(&mut self) {
 		// SAFETY: see Fn.
 		unsafe {

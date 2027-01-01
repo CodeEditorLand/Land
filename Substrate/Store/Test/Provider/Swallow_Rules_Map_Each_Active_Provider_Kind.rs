@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Row = vec![Native(), Discard()];
 
 	let Rules = Provider::Swallow_Rules::Fn(&Row);
@@ -20,11 +21,13 @@ fn Fn() {
 
 	assert_eq!(
 		Find("statusbar:set"),
+
 		Some((String::from("SWALLOW"), String::from("Wind")))
 	);
 
 	assert_eq!(
 		Find("telemetry:*"),
+
 		Some((String::from("DISCARD"), String::from("None")))
 	);
 
@@ -38,6 +41,7 @@ fn Fn() {
 		Provider::Swallow_Rules::Fn(&[Retired])
 			.iter()
 			.all(|Each| Each.0 != "statusbar:set"),
+
 		"a retired provider contributes no rule"
 	);
 }

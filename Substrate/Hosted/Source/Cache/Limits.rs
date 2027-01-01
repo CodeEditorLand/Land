@@ -32,6 +32,7 @@ const DEFAULT_MAX_BYTES:u64 = 512 * 1024 * 1024;
 /// Bounded lock wait and cache-growth limits for one cache context.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Limits {
+
 	/// Longest wait for the cache lock before a commit is skipped.
 	pub Lock_Wait:Duration,
 
@@ -58,6 +59,7 @@ pub struct Limits {
 }
 
 impl Default for Limits {
+
 	fn default() -> Self {
 		Self {
 			Lock_Wait:Duration::from_millis(DEFAULT_LOCK_WAIT_MS),
@@ -80,6 +82,7 @@ impl Default for Limits {
 }
 
 impl Limits {
+
 	/// Read the cache knobs for `Prefix` from the environment.
 	pub fn From_Env(Prefix:&str) -> Self {
 		let mut Out = Self::default();
@@ -123,5 +126,6 @@ impl Limits {
 
 /// Parse one unsigned environment knob; unset or malformed is `None`.
 fn Env_U64(Name:&str) -> Option<u64> {
+
 	crate::Environment::Read::String(Name)?.trim().parse::<u64>().ok()
 }

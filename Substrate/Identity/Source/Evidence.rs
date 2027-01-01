@@ -23,6 +23,7 @@
 /// The readable values one capture was derived from.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct IdentityEvidence {
+
 	/// The working tree the revision digest was taken over, when it was read.
 	pub Snapshot: Option<super::Snapshot::IdentitySnapshotRow>,
 
@@ -37,14 +38,19 @@ pub struct IdentityEvidence {
 
 // Carrier subject Kind for one identity evidence row.
 Carrier::Define_Container_Kind!(EvidenceKind, "IdentityEvidence", IdentityEvidence);
+
 /// Canonical Container row carrying one identity evidence row as its Body.
 pub type EvidenceContainer = Carrier::Container<EvidenceKind>;
+
 /// Canonical Item-role alias for one identity evidence row Container row.
 pub type EvidenceNotice = Carrier::Notice<EvidenceKind>;
+
 impl IdentityEvidence {
+
 	/// Wraps one identity evidence row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> EvidenceContainer {
 		EvidenceContainer::From_Body(NoticeID.into(), self.clone())

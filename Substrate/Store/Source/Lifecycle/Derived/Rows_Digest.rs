@@ -7,6 +7,7 @@ pub(super) fn Fn<T:serde::Serialize>(
 
 	Key:impl Fn(&T) -> String,
 ) -> String {
+
 	let Typed:Vec<Tabular::Record::Codec::Row> = Rows
 		.iter()
 		.filter_map(|Each| {

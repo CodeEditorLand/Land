@@ -25,6 +25,7 @@ const Magic:&[u8; 4] = b"LDK1";
 
 /// Encode one typed row to its versioned binary value.
 pub fn Encode(Row:&Row::DerivedRowType) -> Result<Vec<u8>, String> {
+
 	Row.Validate()?;
 
 	let mut Capacity = 21usize
@@ -113,6 +114,7 @@ pub fn Encode(Row:&Row::DerivedRowType) -> Result<Vec<u8>, String> {
 
 /// Decode one typed row from its versioned binary value.
 pub fn Decode(Bytes:&[u8]) -> Result<Row::DerivedRowType, String> {
+
 	let mut Cursor = Cursor::New(Bytes, "derived row");
 
 	if Cursor.Take(4)? != Magic.as_slice() {
@@ -176,6 +178,7 @@ pub fn Decode(Bytes:&[u8]) -> Result<Row::DerivedRowType, String> {
 	if Cursor.Remaining() != 0 {
 		return Err(format!(
 			"derived row: {} trailing byte(s)",
+
 			Cursor.Remaining()
 		));
 	}
@@ -189,6 +192,7 @@ pub fn Decode(Bytes:&[u8]) -> Result<Row::DerivedRowType, String> {
 
 /// One borrowed column of a decoded derived row.
 pub struct Column_View<'a> {
+
 	/// The column name, borrowed from the encoded bytes.
 	pub Name:&'a str,
 
@@ -198,6 +202,7 @@ pub struct Column_View<'a> {
 
 /// One borrowed column value.
 pub enum Value_View<'a> {
+
 	/// One text value.
 	Text(&'a str),
 
@@ -213,6 +218,7 @@ pub enum Value_View<'a> {
 
 /// One borrowed decoded derived row: every text points into the encoded bytes.
 pub struct View<'a> {
+
 	/// The derivation kind that owns the row.
 	pub Kind:Kind::DerivedKindEnum,
 
@@ -230,12 +236,14 @@ pub struct View<'a> {
 }
 
 impl<'a> View<'a> {
+
 	/// Validate identity, provenance, digest shape and unique column names
 	/// without allocating.
 	pub fn Validate(&self) -> Result<(), String> {
 		if self.Key.is_empty() {
 			return Err(format!(
 				"a derived `{}` row needs a key",
+
 				self.Kind.Name()
 			));
 		}
@@ -243,19 +251,23 @@ impl<'a> View<'a> {
 		if self.Provenance.is_empty() {
 			return Err(format!(
 				"derived row `{}` needs a provenance",
+
 				self.Key
 			));
 		}
 
 		if !self.Source_Digest.is_empty()
+
 			&& (self.Source_Digest.len() != 64
 				|| !self
 					.Source_Digest
 					.bytes()
 					.all(|Each| Each.is_ascii_hexdigit()))
+
 		{
 			return Err(format!(
 				"derived row `{}` source digest must be 64 hex characters or empty",
+
 				self.Key
 			));
 		}
@@ -264,6 +276,7 @@ impl<'a> View<'a> {
 			if Each.Name.is_empty() {
 				return Err(format!(
 					"derived row `{}` has an unnamed column",
+
 					self.Key
 				));
 			}
@@ -271,9 +284,11 @@ impl<'a> View<'a> {
 			if self.Values[..Index]
 				.iter()
 				.any(|Previous| Previous.Name == Each.Name)
+
 			{
 				return Err(format!(
 					"derived row `{}` repeats column `{}`",
+
 					self.Key, Each.Name
 				));
 			}
@@ -287,6 +302,7 @@ impl<'a> View<'a> {
 
 /// Decode one typed row as a borrowed view over its encoded bytes.
 pub fn Decode_View(Bytes:&[u8]) -> Result<View<'_>, String> {
+
 	let mut Cursor = Cursor::New(Bytes, "derived row");
 
 	if Cursor.Take(4)? != Magic.as_slice() {
@@ -350,6 +366,7 @@ pub fn Decode_View(Bytes:&[u8]) -> Result<View<'_>, String> {
 	if Cursor.Remaining() != 0 {
 		return Err(format!(
 			"derived row: {} trailing byte(s)",
+
 			Cursor.Remaining()
 		));
 	}
@@ -362,6 +379,7 @@ pub fn Decode_View(Bytes:&[u8]) -> Result<View<'_>, String> {
 }
 
 fn Kind_Tag(Kind:Kind::DerivedKindEnum) -> u8 {
+
 	match Kind {
 		Kind::DerivedKindEnum::DecisionPolicy => 1,
 
@@ -418,6 +436,7 @@ fn Kind_Tag(Kind:Kind::DerivedKindEnum) -> u8 {
 }
 
 fn Kind_From_Tag(Tag:u8) -> Result<Kind::DerivedKindEnum, String> {
+
 	match Tag {
 		1 => Ok(Kind::DerivedKindEnum::DecisionPolicy),
 

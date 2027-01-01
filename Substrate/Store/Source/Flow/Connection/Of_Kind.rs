@@ -9,6 +9,7 @@ pub fn Fn(
 
 	Kind:&str,
 ) -> Result<Vec<Type>, String> {
+
 	Ok(Edges::Fn(Store, From)?
 		.into_iter()
 		.filter(|Each| Each.Kind == Kind)

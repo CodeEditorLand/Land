@@ -42,6 +42,7 @@ pub const File:&str = "metadata";
 /// Removal counts of one collection pass recorded in the summary.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Last {
+
 	pub Evicted:u64,
 
 	pub Expired:u64,
@@ -56,6 +57,7 @@ pub struct Last {
 /// One persisted cache summary: sizes, collection count and last removals.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct CacheMetadata {
+
 	pub Schema:String,
 
 	pub Label:String,
@@ -100,6 +102,7 @@ pub struct CacheMetadata {
 }
 
 impl CacheMetadata {
+
 	/// Render the record deterministically: schema line then `key\tvalue` rows.
 	pub fn Encode(&self) -> String {
 		let mut Text = String::from(Schema);
@@ -108,24 +111,43 @@ impl CacheMetadata {
 
 		for (Key, Value) in [
 			("label", self.Label.clone()),
+
 			("updated", self.Updated.to_string()),
+
 			("collects", self.Collects.to_string()),
+
 			("entries", self.Entries.to_string()),
+
 			("entry_bytes", self.Entry_Bytes.to_string()),
+
 			("objects", self.Objects.to_string()),
+
 			("object_bytes", self.Object_Bytes.to_string()),
+
 			("trees", self.Trees.to_string()),
+
 			("tree_bytes", self.Tree_Bytes.to_string()),
+
 			("leases", self.Leases.to_string()),
+
 			("lease_bytes", self.Lease_Bytes.to_string()),
+
 			("other", self.Other.to_string()),
+
 			("other_bytes", self.Other_Bytes.to_string()),
+
 			("total_files", self.Total_Files.to_string()),
+
 			("total_bytes", self.Total_Bytes.to_string()),
+
 			("last_evicted", self.Last_Evicted.to_string()),
+
 			("last_expired", self.Last_Expired.to_string()),
+
 			("last_corrupt_removed", self.Last_Corrupt_Removed.to_string()),
+
 			("last_temps_removed", self.Last_Temps_Removed.to_string()),
+
 			("last_objects_removed", self.Last_Objects_Removed.to_string()),
 		] {
 			Text.push_str(Key);
@@ -216,24 +238,43 @@ impl CacheMetadata {
 
 		let Required = [
 			"label",
+
 			"updated",
+
 			"collects",
+
 			"entries",
+
 			"entry_bytes",
+
 			"objects",
+
 			"object_bytes",
+
 			"trees",
+
 			"tree_bytes",
+
 			"leases",
+
 			"lease_bytes",
+
 			"other",
+
 			"other_bytes",
+
 			"total_files",
+
 			"total_bytes",
+
 			"last_evicted",
+
 			"last_expired",
+
 			"last_corrupt_removed",
+
 			"last_temps_removed",
+
 			"last_objects_removed",
 		];
 
@@ -246,6 +287,7 @@ pub fn Path(Root:&Path) -> PathBuf { Root.join(File) }
 
 /// Read the persisted summary; missing or corrupt is `None`.
 pub fn Read(Root:&Path) -> Option<CacheMetadata> {
+
 	let Text = crate::Scan::File::Text(&Path(Root)).ok()?;
 
 	CacheMetadata::Decode(&Text)
@@ -253,12 +295,14 @@ pub fn Read(Root:&Path) -> Option<CacheMetadata> {
 
 /// Atomically write the summary; best effort.
 pub fn Write(Root:&Path, Value:&CacheMetadata) -> bool {
+
 	crate::File::WriteAtomicBytes::Fn(&Path(Root), Value.Encode().as_bytes())
 		.is_ok()
 }
 
 /// Update the summary from a fresh usage scan and the last removal counts.
 pub fn Record(Root:&Path, Label:&str, Last:&Last) -> bool {
+
 	let Previous = Read(Root);
 
 	let Usage = super::Usage::Scan(Root);
@@ -322,6 +366,7 @@ mod Tests {
 	fn Round_Trip_Metadata_And_Report_Absence_For_Invalid_UTF8() {
 		let Root = std::env::temp_dir().join(format!(
 			"land-hosted-cache-metadata-{}",
+
 			std::process::id()
 		));
 

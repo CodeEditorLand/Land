@@ -8,6 +8,7 @@ pub fn Fn(
 
 	Owner:&Path,
 ) -> Result<(), String> {
+
 	if !Owner.exists() {
 		Directives.Warn(
 			"Vine is not checked out beside Mountain; `Proto/Vine.proto` was \

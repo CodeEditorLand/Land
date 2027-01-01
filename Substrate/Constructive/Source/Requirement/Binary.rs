@@ -17,6 +17,7 @@
 
 /// Resolve one workspace binary under `Root` for a release or debug build.
 pub fn Fn(Name:&str, Root:&Path, Release:bool) -> String {
+
 	let Order:[&str; 2] = match Release {
 		true => ["release", "debug"],
 
@@ -77,6 +78,7 @@ mod Tests {
 
 			let Root = CWD.join("Target").join(format!(
 				"constructive-binary-unit-{}-{Name}",
+
 				std::process::id()
 			));
 
@@ -116,11 +118,13 @@ mod Tests {
 
 		assert!(
 			Path::new(&Found).is_absolute(),
+
 			"a found binary must be absolute even for a relative root: {Found}"
 		);
 
 		assert_eq!(
 			std::path::absolute(&At).expect("absolute"),
+
 			std::path::PathBuf::from(&Found)
 		);
 
@@ -132,6 +136,7 @@ mod Tests {
 	fn Fall_Back_To_Bare_Name_When_Binary_Missing() {
 		assert_eq!(
 			"Rest",
+
 			Fn("Rest", &Fixture::New("missing").Relative(), false)
 		);
 	}

@@ -11,6 +11,7 @@
 
 /// One declared environment name, with the class that says who sets it.
 pub(super) fn Fn(Name:&str, Class:Class::InventoryClass) -> Environment::InventoryEnvironment {
+
 	Environment::InventoryEnvironment { Class, Name:Name.to_string() }
 }
 

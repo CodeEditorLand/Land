@@ -2,6 +2,7 @@
 
 /// The first `L!` block in one source file.
 pub fn Fn(Source:&str) -> Result<Table, String> {
+
 	let mut All = All(Source)?;
 
 	match All.is_empty() {

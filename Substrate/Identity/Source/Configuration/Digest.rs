@@ -29,9 +29,12 @@ pub fn Fn(
 
 	Configuration:&super::IdentityConfigurationRow,
 ) -> Digest::IdentityDigest {
+
 	let Name = Domain::Name::Fn(
 		Domain::Question::DomainQuestion::Configuration,
+
 		&Schema,
+
 		Profile,
 	);
 

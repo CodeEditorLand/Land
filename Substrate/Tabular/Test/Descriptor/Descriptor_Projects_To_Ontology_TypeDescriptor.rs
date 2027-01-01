@@ -10,6 +10,7 @@
 
 #[test]
 fn Fn() {
+
 	let D = Fixture();
 
 	let Type = D.TypeDescriptor();
@@ -44,6 +45,7 @@ fn Fn() {
 
 	assert_eq!(
 		Type.Body.Relations[0].Relation,
+
 		Carrier::RelationKind::Enum::StoredIn
 	);
 
@@ -54,24 +56,28 @@ fn Fn() {
 	assert_eq!(
 		Type.Facet_Of(Carrier::NoticeFacet::Enum::Metadata)
 			.map(|Each| Each.Body.Value.as_str()),
+
 		Some("Land.Knowledge.Error/dev")
 	);
 
 	assert_eq!(
 		Type.Facet_Of(Carrier::NoticeFacet::Enum::Knowledge)
 			.map(|Each| Each.Body.Value.as_str()),
+
 		Some("errors")
 	);
 
 	assert_eq!(
 		Type.Facet_Of(Carrier::NoticeFacet::Enum::Audit)
 			.map(|Each| Each.Body.Value.as_str()),
+
 		Some("Summary")
 	);
 
 	assert_eq!(
 		Type.Facet_Of(Carrier::NoticeFacet::Enum::Buffer)
 			.map(|Each| Each.Body.Value.as_str()),
+
 		Some("Error")
 	);
 

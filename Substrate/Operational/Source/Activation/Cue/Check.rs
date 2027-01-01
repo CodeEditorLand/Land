@@ -11,5 +11,6 @@
 
 /// Check that the cue is named without key delimiters.
 pub fn Fn(Cue:&super::Struct) -> Result<(), String> {
+
 	super::Validate_Cue(&Cue.Body)
 }

@@ -3,6 +3,7 @@
 /// Fan a write-set out to the views reading those tables and the hooks
 /// attached to their writes (`After`).
 pub fn Fn(Store:&Path, Table:&[String]) -> Result<FlowFanout, String> {
+
 	let mut Views:Vec<String> = Vec::new();
 
 	let mut Hooks:Vec<String> = Vec::new();

@@ -1,13 +1,16 @@
 //! # Eliminate::Test::Syntactic::Support::AssertUnchanged: Assert the transform returns no replacement for the input.
 
 pub fn Fn(Input:&str) {
+
 	let Result =
 	Transform::Apply::Preserve::Fn(Input, &Options::New::Fn())
 			.expect("transform");
 
 	assert!(
 		Result.is_none(),
+
 		"expected no change but got:\n{}",
+
 		Result.unwrap()
 	);
 }

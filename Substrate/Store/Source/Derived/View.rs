@@ -17,16 +17,19 @@
 
 /// A typed in-memory view: kind -> key -> row.
 pub struct DerivedViewType {
+
 	Rows:BBTreeMap<Kind::DerivedKindEnum, BBTreeMap<String, Row::DerivedRowType>>,
 }
 
 /// Read every derived kind into one BBTreeMap-backed view.
 pub fn Fn(Store:&Path) -> Result<DerivedViewType, String> {
+
 	Ok(From_Rows(&super::Read::All::Fn(Store)?))
 }
 
 /// Build a view from typed rows, without touching redb.
 pub fn From_Rows(Rows:&[Row::DerivedRowType]) -> DerivedViewType {
+
 	let mut Index:BBTreeMap<Kind::DerivedKindEnum, BBTreeMap<String, Row::DerivedRowType>> =
 		BBTreeMap::new();
 
@@ -38,6 +41,7 @@ pub fn From_Rows(Rows:&[Row::DerivedRowType]) -> DerivedViewType {
 }
 
 impl DerivedViewType {
+
 	/// Every row of one kind, sorted by key.
 	pub fn Rows(&self, Kind:Kind::DerivedKindEnum) -> Vec<&Row::DerivedRowType> {
 		self.Rows

@@ -1,6 +1,7 @@
 //! # Tabular::Storage::Open::Access::Write_Db::ImplDerefMut: ImplDerefMut
 
 impl DerefMut for super::AccessWrite_Db {
+
 	fn deref_mut(&mut self) -> &mut Database { &mut self.Inner }
 }
 

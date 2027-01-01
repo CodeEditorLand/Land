@@ -1,6 +1,7 @@
 //! # Syntactic::TypeScript::Machine::Impl::Diff: Diff
 
 impl super::super::super::TypeScriptMachine {
+
 	/// Compare the rendered text with the source and enter `Diff`.
 	///
 	/// # Errors
@@ -10,6 +11,7 @@ impl super::super::super::TypeScriptMachine {
 		if self.State != State::Render {
 			return Err(format!(
 				"TypeScript machine: Diff is not legal from {:?}",
+
 				self.State
 			));
 		}
@@ -25,6 +27,7 @@ impl super::super::super::TypeScriptMachine {
 use std::path::Path;
 
 use oxc_allocator::Allocator;
+
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -50,7 +53,9 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
+
 use oxc_codegen::Codegen;
+
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::Machine::Contract::State::ContractStateEnum as State;

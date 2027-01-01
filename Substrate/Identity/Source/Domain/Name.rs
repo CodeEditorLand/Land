@@ -38,6 +38,7 @@ pub fn Fn(
 
 	Profile:Profile::IdentityProfile,
 ) -> Type::DomainNameType {
+
 	let Name = match (Schema.Value(), Profile) {
 		(1, Profile::IdentityProfile::Declared) => {
 			format!("Land.Identity.{}.v1", Question.Text())
@@ -46,7 +47,9 @@ pub fn Fn(
 		(Value, Profile) => {
 			format!(
 				"Land.Identity.{}.v{Value}.{}",
+
 				Question.Text(),
+
 				Profile.Name()
 			)
 		},

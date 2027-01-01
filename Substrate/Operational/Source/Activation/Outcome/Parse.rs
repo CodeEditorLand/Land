@@ -11,6 +11,7 @@
 
 /// Parse an outcome from its lowercase or Debug name.
 pub fn Fn(Name:&str) -> Option<super::ActivationOutcomeEnum> {
+
 	match Name {
 		"completed" | "Completed" => Some(super::ActivationOutcomeEnum::Completed),
 

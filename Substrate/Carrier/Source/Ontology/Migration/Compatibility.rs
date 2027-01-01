@@ -15,6 +15,7 @@
 crate::Define_Closed_Module!(CompatibilityRequirement, Default = Unchanged, Unchanged, CanonicalAlias, RenamePropagate, RegenerateProjection, DeleteSuperseded, PreserveExternal);
 
 impl CompatibilityRequirement::Enum {
+
 	/// Rank in declared order (0..=5).
 	pub const fn Rank(self) -> usize { match self { Self::Unchanged => 0, Self::CanonicalAlias => 1, Self::RenamePropagate => 2, Self::RegenerateProjection => 3, Self::DeleteSuperseded => 4, Self::PreserveExternal => 5 } }
 }

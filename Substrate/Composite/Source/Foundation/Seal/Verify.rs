@@ -2,6 +2,7 @@
 
 /// Whether a digest matches the SHA-256 of the given text.
 pub fn Fn(Text:&str, Digest:&str) -> bool {
+
 	Kernel::Identity::Verify::Fn(Text, Digest)
 }
 

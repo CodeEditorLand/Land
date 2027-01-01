@@ -1,6 +1,7 @@
 //! # Eliminate::Transform::Test::Support::AssertUnchanged: Assert the inliner reports no change for `Input`.
 
 pub fn Fn(Input:&str) {
+
 	let ResolvedOptions = Options::New::Fn();
 
 	let Result = crate::Transform::Apply::Run::Fn(Input, &ResolvedOptions)
@@ -8,7 +9,9 @@ pub fn Fn(Input:&str) {
 
 	assert!(
 		Result.is_none(),
+
 		"expected no change but got:\n{}",
+
 		Result.unwrap()
 	);
 }

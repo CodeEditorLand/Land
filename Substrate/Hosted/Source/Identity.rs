@@ -44,6 +44,7 @@
 pub struct IdentifierError;
 
 impl fmt::Display for IdentifierError {
+
 	fn fmt(&self, Formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
 		Formatter.write_str("identifier must not be blank")
 	}
@@ -52,6 +53,7 @@ impl fmt::Display for IdentifierError {
 impl std::error::Error for IdentifierError {}
 
 macro_rules! define_identifier {
+
 	($Name:ident) => {
 		#[doc = concat!("Typed identifier newtype `", stringify!($Name), "`.")]
 		#[derive(

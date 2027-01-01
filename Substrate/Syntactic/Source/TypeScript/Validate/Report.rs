@@ -10,6 +10,7 @@ use Carrier::Define_Container_Kind;
 /// Typed body of one type-check report Container row.
 #[derive(Debug, Clone, Default)]
 pub struct Body {
+
 	/// Every diagnostic, in compiler order.
 	pub Diagnostics:Vec<crate::TypeScript::Validate::Diagnostic::ValidateDiagnosticRow>,
 

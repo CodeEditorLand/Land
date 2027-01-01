@@ -65,6 +65,7 @@
 use std::path::Path;
 
 use bbtree::unsync::BBTreeSet;
+
 use serde::{Deserialize, Serialize};
 
 use crate::Derivation::{Certificate, Key};
@@ -86,6 +87,7 @@ pub const Kinds: &[&str] =
 /// One recorded input or output digest row.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct DigestRow {
+
 	/// Repository-relative path, glob pattern or symbolic input name.
 	pub Path: String,
 
@@ -108,14 +110,19 @@ pub struct DigestRow {
 
 // Carrier subject Kind for one certificate digest row.
 Carrier::Define_Container_Kind!(DigestRowKind, "CertificateDigestRow", DigestRow);
+
 /// Canonical Container row carrying one certificate digest row as its Body.
 pub type DigestRowContainer = Carrier::Container<DigestRowKind>;
+
 /// Canonical Item-role alias for one certificate digest row Container row.
 pub type DigestRowNotice = Carrier::Notice<DigestRowKind>;
+
 impl DigestRow {
+
 	/// Wraps one certificate digest row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> DigestRowContainer {
 		DigestRowContainer::From_Body(NoticeID.into(), self.clone())
@@ -123,6 +130,7 @@ impl DigestRow {
 }
 
 impl DigestRow {
+
 	/// Digest raw bytes as one row of `Kind`.
 	pub fn From_Bytes(Path: &str, Kind: &str, Bytes: &[u8]) -> Self {
 		DigestRow {
@@ -681,8 +689,11 @@ pub fn Verify(Certificate: &Certificate) -> Vec<Problem> {
 		if Value.is_empty() {
 			Problems.push(Problem::New(
 				"MetadataMissing",
+
 				Field,
+
 				format!("{Field} is empty"),
+
 				Regen,
 			));
 		}
@@ -691,12 +702,15 @@ pub fn Verify(Certificate: &Certificate) -> Vec<Problem> {
 	if !Policies.contains(&Certificate.Policy.as_str()) {
 		Problems.push(Problem::New(
 			"InvalidPolicy",
+
 			"",
+
 			format!(
 				"certificate policy `{}` is not CheckedIn, BuildOnly, Mixed \
 				 or DirectiveOnly",
 				Certificate.Policy
 			),
+
 			Regen,
 		));
 	}
@@ -714,10 +728,13 @@ pub fn Verify(Certificate: &Certificate) -> Vec<Problem> {
 	if Sorted != Certificate.Dependencies {
 		Problems.push(Problem::New(
 			"DependenciesOrder",
+
 			"",
+
 			String::from(
 				"dependencies are not sorted and unique by domain/key/version",
 			),
+
 			Regen,
 		));
 	}
@@ -726,8 +743,11 @@ pub fn Verify(Certificate: &Certificate) -> Vec<Problem> {
 		if Each.Domain.is_empty() || Each.Version.is_empty() {
 			Problems.push(Problem::New(
 				"DependencyIdentity",
+
 				&Each.Domain,
+
 				String::from("dependency row has an empty domain or version"),
+
 				Regen,
 			));
 		}
@@ -740,21 +760,28 @@ pub fn Verify(Certificate: &Certificate) -> Vec<Problem> {
 	if Certificate.Input.Is_Canonical() && Certificate.Key.Is_Canonical() {
 		let Folded = crate::Derivation::Fold_Key(
 			&Certificate.Input,
+
 			&Certificate.Dependencies,
 		);
 
 		if Folded != Certificate.Key {
 			Problems.push(Problem::New(
 				"KeyMismatch",
+
 				"",
+
 				format!(
 					"Key {} is not the fold of Input {} and {} \
 					 dependencies (expected {})",
 					Certificate.Key.As_Str(),
+
 					Certificate.Input.As_Str(),
+
 					Certificate.Dependencies.len(),
+
 					Folded.As_Str()
 				),
+
 				Regen,
 			));
 		}
@@ -768,8 +795,11 @@ pub fn Verify(Certificate: &Certificate) -> Vec<Problem> {
 		if Each.Name.is_empty() {
 			Problems.push(Problem::New(
 				"StageName",
+
 				"Stages",
+
 				String::from("stage row has an empty name"),
+
 				Regen,
 			));
 		}
@@ -777,8 +807,11 @@ pub fn Verify(Certificate: &Certificate) -> Vec<Problem> {
 		if !crate::Digest::Is_Canonical::Fn(&Each.Key) {
 			Problems.push(Problem::New(
 				"StageKey",
+
 				&Each.Name,
+
 				format!("stage `{}` key is not canonical", Each.Name),
+
 				Regen,
 			));
 		}
@@ -786,8 +819,11 @@ pub fn Verify(Certificate: &Certificate) -> Vec<Problem> {
 		if !crate::Digest::Is_Canonical::Fn(&Each.Digest) {
 			Problems.push(Problem::New(
 				"StageDigest",
+
 				&Each.Name,
+
 				format!("stage `{}` digest is not canonical", Each.Name),
+
 				Regen,
 			));
 		}
@@ -797,8 +833,11 @@ pub fn Verify(Certificate: &Certificate) -> Vec<Problem> {
 		if Each.ID.is_empty() {
 			Problems.push(Problem::New(
 				"InvariantID",
+
 				"Invariants",
+
 				String::from("invariant row has an empty id"),
+
 				Regen,
 			));
 		}
@@ -806,8 +845,11 @@ pub fn Verify(Certificate: &Certificate) -> Vec<Problem> {
 		if !Each.Ok {
 			Problems.push(Problem::New(
 				"InvariantFailed",
+
 				&Each.ID,
+
 				Each.Detail.clone(),
+
 				Regen,
 			));
 		}
@@ -817,8 +859,11 @@ pub fn Verify(Certificate: &Certificate) -> Vec<Problem> {
 		if Each.Severity == crate::Derivation::Severity::Error {
 			Problems.push(Problem::New(
 				&Each.Code,
+
 				Each.Subject.as_deref().unwrap_or(""),
+
 				Each.Message.clone(),
+
 				Regen,
 			));
 		}
@@ -836,6 +881,7 @@ fn Read_Path(
 
 	Path_Text: &str,
 ) -> Result<Option<(String, u64)>, String> {
+
 	let At = Root.join(Path_Text);
 
 	// Metadata-validated SHA-256 of the raw file bytes through the shared
@@ -849,6 +895,7 @@ fn Read_Path(
 			let Policy = crate::Derivation::Incremental::Policy::With_Root(
 				crate::Cache::Layout::Resolve(
 					Root,
+
 					crate::Cache::Layout::Kind::Scan,
 				),
 			);
@@ -870,6 +917,7 @@ fn Read_Path(
 
 /// The file path of one digest row (the part before `#` for Section rows).
 pub(crate) fn Row_Path(Row: &DigestRow) -> &str {
+
 	if Row.Kind == "Section" {
 		Row.Path
 			.split_once('#')
@@ -882,12 +930,14 @@ pub(crate) fn Row_Path(Row: &DigestRow) -> &str {
 
 #[derive(Clone, Copy)]
 enum Task<'a> {
+
 	Input(&'a DigestRow),
 
 	Output(&'a DigestRow),
 }
 
 fn Same_Row(Row: &DigestRow, SHA: &str, Bytes: u64) -> bool {
+
 	// The SHA-256 digest is the freshness authority. `Bytes` is auxiliary
 	// metadata: legacy glob rows recorded `0` as an unspecified byte count, so
 	// zero stays compatible while a non-zero recorded count must match.
@@ -895,6 +945,7 @@ fn Same_Row(Row: &DigestRow, SHA: &str, Bytes: u64) -> bool {
 }
 
 enum Current_Row {
+
 	Digest { SHA: String, Bytes: u64, Label: String },
 
 	Missing { Label: &'static str },
@@ -915,6 +966,7 @@ fn Resolve_Current<F>(
 ) -> Current_Row
 where
 	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync, {
+
 	if !matches!(Row.Kind.as_str(), "File" | "Section" | "Directory" | "Glob") {
 		return Current_Row::Skipped;
 	}
@@ -1007,11 +1059,14 @@ where
 /// deterministic missing/empty/unreadable/recorded state.
 fn Current_State_Row<F>(
 	Row: &DigestRow,
+
 	Root: &Path,
+
 	Resolve: &F,
 ) -> DigestRow
 where
 	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync, {
+
 	let (State, SHA256, Bytes) = match Resolve_Current(Row, Root, Resolve) {
 		Current_Row::Digest { SHA, Bytes, .. } => ("Current", SHA, Bytes),
 
@@ -1056,9 +1111,12 @@ pub fn Current_Section_Root<F>(
 ) -> String
 where
 	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync, {
+
 	let States: Vec<DigestRow> = crate::Derivation::Incremental::Parallel_Map(
 		Rows,
+
 		crate::Derivation::Incremental::Workers(),
+
 		|_, Row| Current_State_Row(Row, Root, Resolve),
 	);
 
@@ -1076,6 +1134,7 @@ fn Verify_Task<F>(
 ) -> Option<Problem>
 where
 	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync, {
+
 	let (Row, Is_Input) = match Task {
 		Task::Input(Row) => (Row, true),
 
@@ -1095,12 +1154,15 @@ where
 	let Drift = |Kind: &str, SHA: &str, Bytes: u64| {
 		Problem::New(
 			Drift_Code,
+
 			&Row.Path,
+
 			format!(
 				"{Subject} {Kind} `{}`: recorded {} ({} bytes) now {} ({} \
 				 bytes)",
 				Row.Path, Row.SHA256, Row.Bytes, SHA, Bytes
 			),
+
 			Regen,
 		)
 	};
@@ -1111,11 +1173,15 @@ where
 		} else {
 			Some(Problem::New(
 				Missing_Code,
+
 				&Row.Path,
+
 				format!(
 					"{Subject} {Kind} `{}` is missing (recorded {})",
+
 					Row.Path, Row.SHA256
 				),
+
 				Regen,
 			))
 		}
@@ -1146,12 +1212,15 @@ where
 			} else {
 				Some(Problem::New(
 					Drift_Code,
+
 					&Row.Path,
+
 					format!(
 						"{Subject} glob `{}`: recorded {} ({} bytes) now \
 						 matches nothing",
 						Row.Path, Row.SHA256, Row.Bytes
 					),
+
 					Regen,
 				))
 			}
@@ -1163,6 +1232,7 @@ where
 /// below `Root` and report stale, drifted or missing rows. Rows are verified
 /// in parallel; the returned problems are sorted and deduplicated.
 pub fn Fresh(Certificate: &Certificate, Root: &Path) -> Vec<Problem> {
+
 	Fresh_With(Certificate, Root, |_, _| None)
 }
 
@@ -1182,6 +1252,7 @@ fn Fresh_Tasks<'a>(
 
 	Problems: &mut Vec<Problem>,
 ) {
+
 	for Row in &Certificate.Inputs {
 		match Row.Kind.as_str() {
 			"File" | "Section" | "Directory" | "Glob" => {
@@ -1191,8 +1262,11 @@ fn Fresh_Tasks<'a>(
 			"Missing" => {
 				Problems.push(Problem::New(
 					"MissingInput",
+
 					&Row.Path,
+
 					format!("input `{}` is missing", Row.Path),
+
 					Regen,
 				))
 			},
@@ -1211,8 +1285,11 @@ fn Fresh_Tasks<'a>(
 				if Row.Policy != "BuildOnly" {
 					Problems.push(Problem::New(
 						"MissingOutput",
+
 						&Row.Path,
+
 						format!("output `{}` is missing", Row.Path),
+
 						Regen,
 					));
 				}
@@ -1232,6 +1309,7 @@ pub fn Fresh_With<F>(
 ) -> Vec<Problem>
 where
 	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync, {
+
 	let Regen = Regen_Of(Certificate);
 
 	let mut Problems: Vec<Problem> = Vec::new();
@@ -1242,7 +1320,9 @@ where
 
 	let Results = crate::Derivation::Incremental::Parallel_Map(
 		&Tasks,
+
 		crate::Derivation::Incremental::Workers(),
+
 		|_, Task| Verify_Task(*Task, Root, Regen, &Resolve),
 	);
 
@@ -1261,6 +1341,7 @@ pub fn Fresh_Batch(
 
 	Root: &Path,
 ) -> Vec<Vec<Problem>> {
+
 	let Regens: Vec<&str> =
 		Certificates.iter().map(|Each| Regen_Of(Each)).collect();
 
@@ -1290,12 +1371,15 @@ pub fn Fresh_Batch(
 		.collect();
 
 	let Resolve = |_: &DigestRow,
+
 	               _: &Path|
 	 -> Option<Result<(String, u64), String>> { None };
 
 	let Results = crate::Derivation::Incremental::Parallel_Map(
 		&Flat,
+
 		crate::Derivation::Incremental::Workers(),
+
 		|_, (Index, Task)| {
 			(*Index, Verify_Task(*Task, Root, Regens[*Index], &Resolve))
 		},
@@ -1326,6 +1410,7 @@ pub fn Verify_Artifact(
 
 	Relative: &str,
 ) -> Result<Vec<Problem>, String> {
+
 	let Certificate = Read(Root, Relative)?;
 
 	let mut Problems = Verify(&Certificate);
@@ -1346,6 +1431,7 @@ pub fn Verify_Artifact_Batch(
 
 	Relatives: &[&str],
 ) -> Vec<Result<Vec<Problem>, String>> {
+
 	let Items: Vec<String> =
 		Relatives.iter().map(|Each| (*Each).to_string()).collect();
 
@@ -1355,7 +1441,9 @@ pub fn Verify_Artifact_Batch(
 	let Loaded: Vec<Result<(Certificate, Vec<Problem>), String>> =
 		crate::Derivation::Incremental::Parallel_Map(
 			&Items,
+
 			crate::Derivation::Incremental::Workers(),
+
 			|_, Relative| {
 				let Certificate = Read(Root, Relative)?;
 
@@ -1434,12 +1522,15 @@ pub fn Verify_Artifact_Batch(
 
 		let Resolve =
 			|_: &DigestRow,
+
 			 _: &Path|
 			 -> Option<Result<(String, u64), String>> { None };
 
 		crate::Derivation::Incremental::Parallel_Map(
 			&Flat,
+
 			crate::Derivation::Incremental::Workers(),
+
 			|_, (Index, Task)| {
 				let Regen = Regens[*Index].as_deref().unwrap_or("");
 
@@ -1481,6 +1572,7 @@ pub fn Verify_Artifact_Batch(
 /// Copy the provenance fields from a parsed domain certificate onto the
 /// engine certificate of the same derivation.
 pub fn Attach(Target: &mut Certificate, Source: &Certificate) {
+
 	Target.Generator = Source.Generator.clone();
 
 	Target.Stages = Source.Stages.clone();
@@ -1513,7 +1605,9 @@ mod Test {
 
 			let Root = std::env::temp_dir().join(format!(
 				"hosted-certificate-{Label}-{}-{}",
+
 				std::process::id(),
+
 				NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed)
 			));
 
@@ -1608,7 +1702,9 @@ mod Test {
 
 		let Rows = vec![
 			DigestRow::From_File(Root, "Input.txt").expect("file row"),
+
 			DigestRow::From_Directory(Root, "Tree").expect("directory row"),
+
 			DigestRow {
 				Path: String::from("Custom"),
 
@@ -1623,6 +1719,7 @@ mod Test {
 		];
 
 		let Resolve = |Row: &DigestRow,
+
 		               _: &Path|
 		 -> Option<Result<(String, u64), String>> {
 			match Row.Path.as_str() {
@@ -1653,6 +1750,7 @@ mod Test {
 
 		// A resolver-owned row's current digest changes the section root.
 		let Other_Resolve = |Row: &DigestRow,
+
 		                     _: &Path|
 		 -> Option<Result<(String, u64), String>> {
 			match Row.Path.as_str() {

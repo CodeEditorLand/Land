@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let F = Fixture::New("env-stream");
 
 	let Root = &F.Root;
@@ -22,6 +23,7 @@ fn Fn() {
 
 	std::fs::write(
 		Root.join(".env.LandBroken"),
+
 		b"ProductBroken=1\n\xff\xfe\n",
 	)
 	.expect("broken env file");
@@ -49,6 +51,7 @@ fn Fn() {
 
 	std::fs::write(
 		&Invalid,
+
 		b"const Bad = env!(\"ProductInvalidOnly\");\n\xff\xfe\n",
 	)
 	.expect("invalid source file");
@@ -65,6 +68,7 @@ fn Fn() {
 
 	assert_eq!(
 		Flavor.Reader,
+
 		"Element/Alpha/Configuration/Source/Large.ts"
 	);
 
@@ -72,11 +76,13 @@ fn Fn() {
 
 	assert_eq!(
 		Find("TierDataFolderName").expect("TierDataFolderName row").Value,
+
 		".from-env"
 	);
 
 	assert_eq!(
 		Find("ProductTail").expect("ProductTail row").Reader,
+
 		"Element/Alpha/Configuration/Source/Large.ts"
 	);
 
@@ -98,6 +104,7 @@ fn Fn() {
 
 	assert!(
 		!Keys.iter().any(|Each| Each == "ProductInvalidOnly"),
+
 		"invalid UTF-8 source must contribute no keys"
 	);
 
@@ -105,7 +112,9 @@ fn Fn() {
 	// concurrent derivations must return the identical ordered rows.
 	assert_eq!(
 		LibraryStore::Runtime::Env::Derive::Fn(Root).expect("repeated derive env"),
+
 		Rows,
+
 		"repeated env derivation equals the first pass"
 	);
 
@@ -123,7 +132,9 @@ fn Fn() {
 	for Handle in Handles {
 		assert_eq!(
 			Handle.join().expect("env derive worker"),
+
 			Rows,
+
 			"concurrent env derivation equals the sequential rows"
 		);
 	}

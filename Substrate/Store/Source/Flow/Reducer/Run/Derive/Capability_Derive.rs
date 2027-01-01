@@ -12,6 +12,7 @@
 
 /// Derive Capability rows and record the reduction.
 pub fn Fn(Store:&Path) -> Result<String, String> {
+
 	let Rows = crate::Contract::Capability::Derive::Fn(Store)?;
 
 	crate::Contract::Capability::Write(Store, &Rows)?;
@@ -28,10 +29,14 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 		"derive Capability::Derive -> {} capability(ies), \
 		 reduction {:?}",
 		Rows.len(),
+
 		crate::Flow::Reduction::Append::Fn(
 			Store,
+
 			"Capability::Derive",
+
 			&Digest,
+
 			&[]
 		)?
 	))

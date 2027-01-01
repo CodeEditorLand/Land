@@ -6,6 +6,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 
 	Allocator:&Allocator,
 ) -> Option<Model::Value::ModelValueEnum> {
+
 	let mut Members:Vec<(String, Model::Value::ModelValueEnum)> = Vec::new();
 
 	for Each in &One.properties {
@@ -28,6 +29,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 
 				_ => return None,
 			},
+
 			From_Expression(&Each.value, Allocator)?,
 		));
 	}
@@ -36,6 +38,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 }
 
 use oxc_allocator::Allocator;
+
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -61,7 +64,9 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
+
 use oxc_codegen::Codegen;
+
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

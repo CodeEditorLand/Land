@@ -1,6 +1,7 @@
 //! # LibraryStore::Build::Emit::Cell_Token::ImplUsize: the cell token for usize
 
 impl EmitCell_Token for usize {
+
 	fn Cell_Token(&self) -> TokenStream {
 		let Literal = proc_macro2::Literal::usize_unsuffixed(*self);
 
@@ -13,6 +14,7 @@ impl EmitCell_Token for usize {
 }
 
 use proc_macro2::TokenStream;
+
 use quote::quote;
 
 use super::EmitCell_Token;

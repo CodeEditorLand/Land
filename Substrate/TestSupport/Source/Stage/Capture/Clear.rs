@@ -10,6 +10,7 @@
 
 /// Empty the captured stage records.
 pub fn Fn() {
+
 	super::CAPTURED
 		.lock()
 		.unwrap_or_else(|Each| Each.into_inner())

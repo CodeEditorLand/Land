@@ -23,6 +23,7 @@
 //!   assertions use monotonic before/after comparisons and per-path outcomes.
 
 fn Make(Index:usize) -> Row::DerivedRowType {
+
 	Row::DerivedRowType {
 		Kind:Kind::DerivedKindEnum::DecisionPolicy,
 
@@ -34,19 +35,23 @@ fn Make(Index:usize) -> Row::DerivedRowType {
 
 				Value:Value::DerivedValueEnum::Text(String::from("OperationClass")),
 			},
+
 			Column::DerivedColumn {
 				Name:String::from("Key"),
 
 				Value:Value::DerivedValueEnum::Text(format!("Row/{Index:03}")),
 			},
+
 			Column::DerivedColumn {
 				Name:String::from("Value"),
 
 				Value:Value::DerivedValueEnum::Text(format!(
 					"TimeoutMs={Index:04}{}",
+
 					"x".repeat(1024)
 				)),
 			},
+
 			Column::DerivedColumn {
 				Name:String::from("Reason"),
 
@@ -62,6 +67,7 @@ fn Make(Index:usize) -> Row::DerivedRowType {
 
 #[test]
 fn Fn() {
+
 	let Store =
 		crate::Support::Shared::Scratch::Fn("derived-compact-scheduler");
 
@@ -77,9 +83,13 @@ fn Fn() {
 
 	assert!(
 		Usage.Reclaimable_Bytes > 0,
+
 		"reclaimable bytes {} file {} allocated {}",
+
 		Usage.Reclaimable_Bytes,
+
 		Usage.File_Bytes,
+
 		Usage.Allocated_Bytes
 	);
 
@@ -105,7 +115,9 @@ fn Fn() {
 
 	let Absent_Outcome = Compact::Schedule::Fn(
 		&Absent,
+
 		"shard-absent",
+
 		&Compact::Policy::Default(),
 	)
 	.expect("schedules absent");
@@ -142,6 +154,7 @@ fn Fn() {
 		Compact::Evaluate::Fn(&Store, &Ratio_Policy)
 			.expect("evaluates ratio")
 			.Reason,
+
 		Reason::Below_Free_Page_Ratio
 	);
 
@@ -157,6 +170,7 @@ fn Fn() {
 		Compact::Evaluate::Fn(&Store, &Amplification_Policy)
 			.expect("evaluates amplification")
 			.Reason,
+
 		Reason::Write_Amplification_Too_High
 	);
 
@@ -185,6 +199,7 @@ fn Fn() {
 
 	assert_eq!(
 		Read::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy).expect("reads"),
+
 		Few
 	);
 
@@ -228,7 +243,9 @@ fn Fn() {
 
 	assert!(
 		Compacted.Compacted,
+
 		"reason {:?} before {:?} after {:?}",
+
 		Compacted.Reason, Compacted.Before, Compacted.After
 	);
 
@@ -248,11 +265,13 @@ fn Fn() {
 
 	assert_eq!(
 		std::fs::metadata(&Store).expect("metadata").len(),
+
 		After.File_Bytes
 	);
 
 	assert_eq!(
 		Read::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy).expect("reads"),
+
 		Few
 	);
 
@@ -291,6 +310,7 @@ fn Fn() {
 
 	assert_eq!(
 		std::fs::metadata(&Store).expect("metadata").len(),
+
 		After.File_Bytes
 	);
 
@@ -298,6 +318,7 @@ fn Fn() {
 
 	assert_eq!(
 		Read::Fn(&Store, Kind::DerivedKindEnum::DecisionPolicy).expect("reads"),
+
 		Few
 	);
 
@@ -314,7 +335,9 @@ fn Fn() {
 
 	assert!(Compact::Schedule::Fn(
 		&Corrupt,
+
 		"corrupt",
+
 		&Compact::Policy::Default()
 	)
 	.is_err());

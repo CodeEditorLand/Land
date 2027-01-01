@@ -2,12 +2,16 @@
 
 #[test]
 fn Fn() {
+
 	assert!(
 		Connective::Fold::Fn(
 			vec![Node::From_Kind::Fn("assembly", "A").expect("assembly node")],
+
 			vec![Connection::New::Fn(
 				Node::From_Kind::Fn("assembly", "A").expect("assembly node"),
+
 				Edge::Uses,
+
 				Node::From_Kind::Fn("material", "Missing").expect("material node"),
 			)],
 		)

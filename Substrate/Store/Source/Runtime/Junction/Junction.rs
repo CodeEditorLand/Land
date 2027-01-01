@@ -4,6 +4,7 @@
 /// state the bytes put it in.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct JunctionJunction {
+
 	pub From:String,
 
 	pub Kind:String,

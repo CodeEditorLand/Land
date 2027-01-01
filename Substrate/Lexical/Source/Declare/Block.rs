@@ -40,6 +40,7 @@ pub mod Step;
 /// Typed body of one declaration block Container row.
 #[derive(Debug, Clone)]
 pub struct DeclareBlockBody {
+
 	/// True for `L! { local ... }`.
 	pub Local:bool,
 
@@ -52,8 +53,10 @@ pub struct DeclareBlockBody {
 
 /// Validates one declaration block row body.
 pub fn Validate_Block(Body:&DeclareBlockBody) -> Result<(), String> {
+
 	if Body.Local
 		&& Body.Name.as_deref().is_some_and(|Name| Name.trim().is_empty())
+
 	{
 		return Err(String::from("block: local macro name must not be empty"));
 	}
@@ -63,8 +66,11 @@ pub fn Validate_Block(Body:&DeclareBlockBody) -> Result<(), String> {
 
 ::Carrier::Define_Container_Kind!(
 	BlockKind,
+
 	"Block",
+
 	DeclareBlockBody,
+
 	Validate_Block
 );
 
@@ -75,6 +81,7 @@ pub type DeclareBlock = ::Carrier::Container<BlockKind>;
 pub fn Entry_Links(
 	Block:&DeclareBlock,
 ) -> Vec<::Carrier::Link<::Carrier::Contains>> {
+
 	Block
 		.Body
 		.Entry
@@ -82,7 +89,9 @@ pub fn Entry_Links(
 		.map(|Each| {
 			::Carrier::Link::New(
 				Block.NoticeID.clone(),
+
 				Each.NoticeID.clone(),
+
 				String::from("declares"),
 			)
 		})
@@ -91,6 +100,7 @@ pub fn Entry_Links(
 
 /// Counts the declaration rows carried by one block row.
 pub fn Entry_Count(Block:&DeclareBlock) -> ::Carrier::ContainerCount {
+
 	DeclarationKind::Row_Count(&Block.Body.Entry)
 }
 

@@ -18,6 +18,7 @@
 /// A typed remap failure.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum RemapError<K1, K2> {
+
 	/// Two sources reached one destination.
 	Collision(Collision<K1, K2>),
 
@@ -47,14 +48,19 @@ pub enum RemapError<K1, K2> {
 }
 
 impl<K1:fmt::Debug, K2:fmt::Debug> fmt::Display for RemapError<K1, K2> {
+
 	fn fmt(&self, Formatter:&mut fmt::Formatter<'_>) -> fmt::Result {
 		match self {
 			Self::Collision(Collision) => {
 				write!(
 					Formatter,
+
 					"destination {:?} collides: {:?} and {:?}",
+
 					Collision.Destination,
+
 					Collision.FirstSource,
+
 					Collision.SecondSource
 				)
 			},
@@ -62,7 +68,9 @@ impl<K1:fmt::Debug, K2:fmt::Debug> fmt::Display for RemapError<K1, K2> {
 			Self::Refused(Refusal) => {
 				write!(
 					Formatter,
+
 					"remap refused: {:?} (repair {:?})",
+
 					Refusal.Reason, Refusal.Repair
 				)
 			},
@@ -74,7 +82,9 @@ impl<K1:fmt::Debug, K2:fmt::Debug> fmt::Display for RemapError<K1, K2> {
 			Self::DestinationOutOfBounds { Destination, Length } => {
 				write!(
 					Formatter,
+
 					"destination {:?} out of bounds (length {Length})",
+
 					Destination
 				)
 			},

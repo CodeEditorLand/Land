@@ -54,6 +54,7 @@
 /// Whether work takes a lane permit or is already bounded by its owner.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Admission {
+
 	/// Take one permit from the lane's bounded semaphore.
 	Lane,
 
@@ -64,6 +65,7 @@ pub enum Admission {
 /// What a saturated lane does to a new submission.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Backpressure {
+
 	/// Wait in the caller until a permit is free.
 	Wait,
 
@@ -74,6 +76,7 @@ pub enum Backpressure {
 /// A typed spawn policy.
 #[derive(Clone, Debug)]
 pub struct Policy {
+
 	/// Admission lane for metrics and lane-permit admission.
 	pub Lane:Lane,
 
@@ -91,6 +94,7 @@ pub struct Policy {
 }
 
 impl Policy {
+
 	/// A lane-admitted policy that waits for a permit.
 	pub fn Lane(Lane:Lane) -> Self {
 		Self {
@@ -146,6 +150,7 @@ impl Policy {
 /// The settled outcome of a policy-driven spawn.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Outcome<T> {
+
 	/// The operation completed with its value.
 	Completed(T),
 
@@ -157,6 +162,7 @@ pub enum Outcome<T> {
 }
 
 impl<T> Outcome<T> {
+
 	/// Whether the operation completed.
 	pub fn is_completed(&self) -> bool { matches!(self, Self::Completed(_)) }
 
@@ -173,6 +179,7 @@ impl<T> Outcome<T> {
 /// Why a spawn was refused before it started.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Refused {
+
 	/// The lane had no free permit and `Backpressure::Refuse` applied.
 	Overloaded(Overloaded),
 
@@ -181,6 +188,7 @@ pub enum Refused {
 }
 
 impl std::fmt::Display for Refused {
+
 	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		match self {
 			Self::Overloaded(Reason) => {
@@ -197,10 +205,12 @@ impl std::fmt::Display for Refused {
 impl std::error::Error for Refused {}
 
 impl From<Overloaded> for Refused {
+
 	fn from(Reason:Overloaded) -> Self { Self::Overloaded(Reason) }
 }
 
 impl From<Unavailable> for Refused {
+
 	fn from(_:Unavailable) -> Self { Self::Unavailable }
 }
 
@@ -212,7 +222,9 @@ pub async fn Submit<F>(
 ) -> Result<JoinHandle<Outcome<F::Output>>, Refused>
 where
 	F: Future + Send + 'static,
+
 	F::Output: Send + 'static, {
+
 	let Lane = Policy.Lane;
 
 	let Token = Policy.Cancellation.clone();
@@ -277,7 +289,9 @@ where
 pub async fn Async<F>(Lane:Lane, Operation:F) -> JoinHandle<F::Output>
 where
 	F: Future + Send + 'static,
+
 	F::Output: Send + 'static, {
+
 	super::Global::Submit(Lane, Operation).await
 }
 
@@ -289,7 +303,9 @@ pub fn Try_Async<F>(
 ) -> Result<JoinHandle<F::Output>, Overloaded>
 where
 	F: Future + Send + 'static,
+
 	F::Output: Send + 'static, {
+
 	super::Global::Try_Submit(Lane, Operation)
 }
 
@@ -297,7 +313,9 @@ where
 pub async fn Blocking<F, T>(Lane:Lane, Work:F) -> JoinHandle<T>
 where
 	F: FnOnce() -> T + Send + 'static,
+
 	T: Send + 'static, {
+
 	super::Global::Submit_Blocking(Lane, Work).await
 }
 
@@ -314,7 +332,9 @@ pub fn Scoped<F, T>(
 ) -> std::io::Result<std::thread::Result<T>>
 where
 	F: FnOnce() -> T + Send,
+
 	T: Send, {
+
 	std::thread::scope(|Scope| {
 		let Handle = std::thread::Builder::new()
 			.stack_size(Stack_Bytes)
@@ -343,7 +363,9 @@ pub fn Thread<F, T>(
 ) -> std::io::Result<std::thread::JoinHandle<T>>
 where
 	F: FnOnce() -> T + Send + 'static,
+
 	T: Send + 'static, {
+
 	let mut Builder = std::thread::Builder::new().name(Name.to_string());
 
 	if Stack_Bytes > 0 {
@@ -361,7 +383,9 @@ pub fn Try_Blocking<F, T>(
 ) -> Result<JoinHandle<T>, Overloaded>
 where
 	F: FnOnce() -> T + Send + 'static,
+
 	T: Send + 'static, {
+
 	super::Global::Try_Submit_Blocking(Lane, Work)
 }
 
@@ -369,6 +393,7 @@ where
 pub fn Detached<F>(Lane:Lane, Operation:F) -> Result<(), Overloaded>
 where
 	F: Future<Output = ()> + Send + 'static, {
+
 	super::Global::Fn().Detached(Lane, Operation)
 }
 
@@ -380,7 +405,9 @@ pub fn Owned<F>(
 ) -> Result<JoinHandle<F::Output>, Unavailable>
 where
 	F: Future + Send + 'static,
+
 	F::Output: Send + 'static, {
+
 	super::Global::Fn().Owned(Lane, Operation).ok_or(Unavailable)
 }
 
@@ -394,7 +421,9 @@ where
 pub fn Tauri<F>(Lane:Lane, Operation:F) -> JoinHandle<F::Output>
 where
 	F: Future + Send + 'static,
+
 	F::Output: Send + 'static, {
+
 	super::Global::Fn().Owned_On(Lane, &super::Runtime::Tauri_Handle(), Operation)
 }
 
@@ -406,7 +435,9 @@ where
 pub fn Tauri_Blocking<F, T>(Lane:Lane, Work:F) -> JoinHandle<T>
 where
 	F: FnOnce() -> T + Send + 'static,
+
 	T: Send + 'static, {
+
 	let _ = Lane;
 
 	super::Runtime::Tauri_Handle().spawn_blocking(Work)
@@ -422,7 +453,9 @@ pub async fn Cancellable<F>(
 ) -> JoinHandle<Option<F::Output>>
 where
 	F: Future + Send + 'static,
+
 	F::Output: Send + 'static, {
+
 	super::Global::Submit(Lane, async move {
 		tokio::select! {
 			biased;
@@ -445,7 +478,9 @@ pub async fn Timed<F>(
 ) -> JoinHandle<Result<F::Output, Elapsed>>
 where
 	F: Future + Send + 'static,
+
 	F::Output: Send + 'static, {
+
 	super::Global::Submit(Lane, async move {
 		tokio::time::timeout(Limit, Operation).await
 	})
@@ -458,9 +493,11 @@ pub fn Available() -> bool { super::Runtime::Available() }
 #[cfg(test)]
 mod Test {
 	use std::sync::Arc;
+
 	use std::time::Duration;
 
 	use super::{Outcome, Policy, Submit, Unavailable};
+
 	use crate::{Execution::Lane::ExecutionLane as Lane, Time::Cancellation};
 
 	#[tokio::test]
@@ -492,6 +529,7 @@ mod Test {
 	async fn Report_The_Total_Deadline() {
 		let Joined = Submit(
 			Policy::Lane(Lane::Normal).Timed(Duration::from_millis(1)),
+
 			std::future::pending::<u32>(),
 		)
 		.await
@@ -524,6 +562,7 @@ mod Test {
 	fn Refuse_Owned_Outside_A_Runtime_As_Unavailable() {
 		assert!(matches!(
 			super::Owned(Lane::Background, async {}),
+
 			Err(Unavailable)
 		));
 	}
@@ -534,5 +573,7 @@ use std::{future::Future, time::Duration};
 use tokio::{task::JoinHandle, time::error::Elapsed};
 
 pub use super::Handle::{Overloaded, Unavailable};
+
 use super::Lane::ExecutionLane as Lane;
+
 use crate::Time::Cancellation;

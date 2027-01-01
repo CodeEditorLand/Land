@@ -23,16 +23,19 @@
 //!   probes a candidate.
 
 use super::{Decision, Endpoint, Fidelity, PlanReport, Policy, Route};
+
 use crate::Capability::CapabilitySet;
 
 /// An immutable endpoint catalog sorted by name.
 #[derive(Clone, Debug, Default)]
 pub struct Plan {
+
 	/// Endpoints sorted ascending by name, first declaration wins duplicates.
 	endpoints:Vec<Endpoint>,
 }
 
 impl Plan {
+
 	/// Build a plan from endpoints, sorting by name and keeping the first of
 	/// duplicate names.
 	pub fn new(mut endpoints:Vec<Endpoint>) -> Self {
@@ -98,8 +101,10 @@ impl Plan {
 			}
 
 			if candidate.route.is_discard()
+
 				&& !(endpoint.contract.kind.may_discard()
 					&& policy.allow_discard)
+
 			{
 				saw_discard_blocked = true;
 
@@ -116,8 +121,11 @@ impl Plan {
 
 			return Decision::Chosen(
 				candidate.route,
+
 				candidate.implementation,
+
 				candidate.fidelity,
+
 				"SelectedHighestPriorityCompatibleRoute",
 			);
 		}
@@ -192,14 +200,18 @@ impl Plan {
 		};
 
 		if candidate.route.is_unavailable()
+
 			|| candidate.fidelity == Fidelity::Incompatible
 			|| !candidate.fidelity.satisfies(required)
+
 		{
 			return false;
 		}
 
 		if candidate.route.is_discard()
+
 			&& !(endpoint.contract.kind.may_discard() && policy.allow_discard)
+
 		{
 			return false;
 		}

@@ -10,6 +10,7 @@
 //! - A slice iterator over the stored vector.
 
 impl<T> KernelGroup<T> {
+
 	/// Visit the items in insertion order.
 	pub fn Iter(&self) -> std::slice::Iter<'_, T> { self.Item.iter() }
 }

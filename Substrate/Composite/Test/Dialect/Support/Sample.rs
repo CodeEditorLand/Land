@@ -1,6 +1,7 @@
 //! # Composite::Test::Dialect::Support::Sample: One valid dialect descriptor.
 
 pub fn Fn() -> Dialect {
+
 	Dialect::New("rest.assembly", "0.1", &["capability", "material"])
 }
 

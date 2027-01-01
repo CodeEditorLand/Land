@@ -23,10 +23,15 @@
 // Closed law family.
 crate::Define_Closed_Module!(
 	LawFamily,
+
 	Default = Carrier,
+
 	Carrier,
+
 	Graph,
+
 	Nesting,
+
 	Alembic
 );
 
@@ -34,114 +39,193 @@ crate::Define_Closed_Module!(
 // N1-N8 Nesting laws, A1-A8 Alembic laws.
 crate::Define_Closed_Module!(
 	LawKind,
+
 	Labels = [
 		"C1", "C2", "C3", "C4", "C5", "C6", "L1", "L2", "L3", "L4", "L5", "L6",
+
 		"L7", "L8", "L9", "L10", "L11", "L12", "L13", "L14", "N1", "N2", "N3",
+
 		"N4", "N5", "N6", "N7", "N8", "A1", "A2", "A3", "A4", "A5", "A6", "A7",
+
 		"A8"
 	],
+
 	Default = CarrierSortTyping,
+
 	CarrierSortTyping,
+
 	CarrierInterpretHomomorphism,
+
 	CarrierStratifiedLevels,
+
 	CarrierNoErasedValue,
+
 	CarrierSyntaxSemanticsDistinction,
+
 	CarrierOneOwnerPerElement,
+
 	GraphTypedSchema,
+
 	GraphIdentityUniqueness,
+
 	GraphWellFoundedContainment,
+
 	GraphAcyclicContainment,
+
 	GraphSlotFacetExclusivity,
+
 	GraphMinimalAtomBasis,
+
 	GraphAbsenceLaw,
+
 	GraphMeasurementAdditivity,
+
 	GraphSingleGraphSource,
+
 	GraphProjectionFunctoriality,
+
 	GraphOperationsSeparateFromEntities,
+
 	GraphNoParallelRoots,
+
 	GraphCompositionAssociativity,
+
 	GraphCoverageMonotonicity,
+
 	NestingSelfSimilarity,
+
 	NestingUniformNodeType,
+
 	NestingTypedContainment,
+
 	NestingIdentityViaRowsAndLinks,
+
 	NestingWellFoundedness,
+
 	NestingSubtreeMeasurement,
+
 	NestingSingleMembersView,
+
 	NestingMostNestableContainer,
+
 	AlembicSemanticPreservation,
+
 	AlembicCanonicalRestatement,
+
 	AlembicReuseMaximality,
+
 	AlembicGeneticDistanceMinimality,
+
 	AlembicConsolidationMonotonicity,
+
 	AlembicBenchmarkMeasurability,
+
 	AlembicFollowUpCompleteness,
+
 	AlembicEquivalenceCertificate
 );
+
 impl LawKind::Enum {
+
 	/// Descriptive law name.
 	pub const fn Name(self) -> &'static str {
 		match self {
 			Self::CarrierSortTyping => "CarrierSortTyping",
+
 			Self::CarrierInterpretHomomorphism => {
 				"CarrierInterpretHomomorphism"
 			},
+
 			Self::CarrierStratifiedLevels => "CarrierStratifiedLevels",
+
 			Self::CarrierNoErasedValue => "CarrierNoErasedValue",
+
 			Self::CarrierSyntaxSemanticsDistinction => {
 				"CarrierSyntaxSemanticsDistinction"
 			},
+
 			Self::CarrierOneOwnerPerElement => "CarrierOneOwnerPerElement",
+
 			Self::GraphTypedSchema => "GraphTypedSchema",
+
 			Self::GraphIdentityUniqueness => "GraphIdentityUniqueness",
+
 			Self::GraphWellFoundedContainment => "GraphWellFoundedContainment",
+
 			Self::GraphAcyclicContainment => "GraphAcyclicContainment",
+
 			Self::GraphSlotFacetExclusivity => "GraphSlotFacetExclusivity",
+
 			Self::GraphMinimalAtomBasis => "GraphMinimalAtomBasis",
+
 			Self::GraphAbsenceLaw => "GraphAbsenceLaw",
+
 			Self::GraphMeasurementAdditivity => "GraphMeasurementAdditivity",
+
 			Self::GraphSingleGraphSource => "GraphSingleGraphSource",
+
 			Self::GraphProjectionFunctoriality => {
 				"GraphProjectionFunctoriality"
 			},
+
 			Self::GraphOperationsSeparateFromEntities => {
 				"GraphOperationsSeparateFromEntities"
 			},
+
 			Self::GraphNoParallelRoots => "GraphNoParallelRoots",
+
 			Self::GraphCompositionAssociativity => {
 				"GraphCompositionAssociativity"
 			},
+
 			Self::GraphCoverageMonotonicity => "GraphCoverageMonotonicity",
+
 			Self::NestingSelfSimilarity => "NestingSelfSimilarity",
+
 			Self::NestingUniformNodeType => "NestingUniformNodeType",
+
 			Self::NestingTypedContainment => "NestingTypedContainment",
+
 			Self::NestingIdentityViaRowsAndLinks => {
 				"NestingIdentityViaRowsAndLinks"
 			},
+
 			Self::NestingWellFoundedness => "NestingWellFoundedness",
+
 			Self::NestingSubtreeMeasurement => "NestingSubtreeMeasurement",
+
 			Self::NestingSingleMembersView => "NestingSingleMembersView",
+
 			Self::NestingMostNestableContainer => {
 				"NestingMostNestableContainer"
 			},
+
 			Self::AlembicSemanticPreservation => "AlembicSemanticPreservation",
+
 			Self::AlembicCanonicalRestatement => "AlembicCanonicalRestatement",
+
 			Self::AlembicReuseMaximality => "AlembicReuseMaximality",
+
 			Self::AlembicGeneticDistanceMinimality => {
 				"AlembicGeneticDistanceMinimality"
 			},
+
 			Self::AlembicConsolidationMonotonicity => {
 				"AlembicConsolidationMonotonicity"
 			},
+
 			Self::AlembicBenchmarkMeasurability => {
 				"AlembicBenchmarkMeasurability"
 			},
+
 			Self::AlembicFollowUpCompleteness => "AlembicFollowUpCompleteness",
+
 			Self::AlembicEquivalenceCertificate => {
 				"AlembicEquivalenceCertificate"
 			},
 		}
 	}
+
 	/// Family of this law.
 	pub const fn Family(self) -> super::LawFamily::Enum {
 		match self {
@@ -151,6 +235,7 @@ impl LawKind::Enum {
 			| Self::CarrierNoErasedValue
 			| Self::CarrierSyntaxSemanticsDistinction
 			| Self::CarrierOneOwnerPerElement => super::LawFamily::Enum::Carrier,
+
 			Self::GraphTypedSchema
 			| Self::GraphIdentityUniqueness
 			| Self::GraphWellFoundedContainment
@@ -165,6 +250,7 @@ impl LawKind::Enum {
 			| Self::GraphNoParallelRoots
 			| Self::GraphCompositionAssociativity
 			| Self::GraphCoverageMonotonicity => super::LawFamily::Enum::Graph,
+
 			Self::NestingSelfSimilarity
 			| Self::NestingUniformNodeType
 			| Self::NestingTypedContainment
@@ -173,6 +259,7 @@ impl LawKind::Enum {
 			| Self::NestingSubtreeMeasurement
 			| Self::NestingSingleMembersView
 			| Self::NestingMostNestableContainer => super::LawFamily::Enum::Nesting,
+
 			Self::AlembicSemanticPreservation
 			| Self::AlembicCanonicalRestatement
 			| Self::AlembicReuseMaximality
@@ -183,114 +270,150 @@ impl LawKind::Enum {
 			| Self::AlembicEquivalenceCertificate => super::LawFamily::Enum::Alembic,
 		}
 	}
+
 	/// Canonical law statement.
 	pub const fn Statement(self) -> &'static str {
 		match self {
 			Self::CarrierSortTyping => {
 				"Every carrier is indexed by a closed Sort and carries that sort's typed value."
 			},
+
 			Self::CarrierInterpretHomomorphism => {
 				"Interpretation maps Term syntax homomorphically onto Carrier semantics."
 			},
+
 			Self::CarrierStratifiedLevels => {
 				"Carrier sorts are stratified; higher levels contain lower levels, never themselves."
 			},
+
 			Self::CarrierNoErasedValue => {
 				"No carrier value is an erased Any/JSON bag."
 			},
+
 			Self::CarrierSyntaxSemanticsDistinction => {
 				"Term syntax and Carrier semantics are distinct with an interpretation between them."
 			},
+
 			Self::CarrierOneOwnerPerElement => {
 				"Every carrier element has exactly one canonical owner."
 			},
+
 			Self::GraphTypedSchema => {
 				"Every Container row is typed by a Kind schema with typed slots."
 			},
+
 			Self::GraphIdentityUniqueness => {
 				"EntityID/NoticeID are unique and every Ref resolves to an existing entity."
 			},
+
 			Self::GraphWellFoundedContainment => {
 				"Containment is stratified and well-founded."
 			},
+
 			Self::GraphAcyclicContainment => {
 				"Contains/PartOf links are acyclic; cycles only use explicit non-containment relations."
 			},
+
 			Self::GraphSlotFacetExclusivity => {
 				"Each concept has one owner: a slot or a facet, never both."
 			},
+
 			Self::GraphMinimalAtomBasis => {
 				"Atoms are minimal Containers with no child Containers and no synonym atoms."
 			},
+
 			Self::GraphAbsenceLaw => {
 				"Optional values are Option<Value>; expected unresolved entities are Placeholder; links resolve to existing EntityID and never have a null target."
 			},
+
 			Self::GraphMeasurementAdditivity => {
 				"Measurement dimensions are closed, units are Container units, and disjoint-set quantities add without double counting."
 			},
+
 			Self::GraphSingleGraphSource => {
 				"Members/Children are derived views over Contains/PartOf links; no parallel child-list storage exists."
 			},
+
 			Self::GraphProjectionFunctoriality => {
 				"Every generated projection is a homomorphism of the Notice/Link graph."
 			},
+
 			Self::GraphOperationsSeparateFromEntities => {
 				"Operations and effects stay separate from Entity algebra."
 			},
+
 			Self::GraphNoParallelRoots => {
 				"No parallel roots (Surface) and no erased Any/JSON bag exist."
 			},
+
 			Self::GraphCompositionAssociativity => {
 				"Link composition is associative with identity links."
 			},
+
 			Self::GraphCoverageMonotonicity => {
 				"Coverage is covered/required, fulfillment is fulfilled/required, and both are monotone over required sets."
 			},
+
 			Self::NestingSelfSimilarity => {
 				"A Container can contain Containers of any Kind including itself."
 			},
+
 			Self::NestingUniformNodeType => {
 				"Every nested node is a Container with one uniform row type."
 			},
+
 			Self::NestingTypedContainment => {
 				"A Container nests only in a parent Container whose Kind permits it through slots or Contains/PartOf links."
 			},
+
 			Self::NestingIdentityViaRowsAndLinks => {
 				"Nesting identity and storage are rows plus links, not an embedded tree."
 			},
+
 			Self::NestingWellFoundedness => {
 				"Containment is well-founded: no Container contains itself through containment links."
 			},
+
 			Self::NestingSubtreeMeasurement => {
 				"Subtree depth and size are measured in Containers."
 			},
+
 			Self::NestingSingleMembersView => {
 				"One owner derives the Members/Children view."
 			},
+
 			Self::NestingMostNestableContainer => {
 				"Container is the most nestable type; Atom is a Container with no child Containers."
 			},
+
 			Self::AlembicSemanticPreservation => {
 				"Every alembic flow preserves semantics across travel with a non-empty witness."
 			},
+
 			Self::AlembicCanonicalRestatement => {
 				"Every touched file/type/flow is restated in canonical Container/Carrier/Ontology terms."
 			},
+
 			Self::AlembicReuseMaximality => {
 				"A generalized type/framework travels through reuse links to every realization in its context."
 			},
+
 			Self::AlembicGeneticDistanceMinimality => {
 				"Superseded copies and shims are consolidated or deleted in the same change; remaining divergence is named by follow-ups."
 			},
+
 			Self::AlembicConsolidationMonotonicity => {
 				"Consolidation and deletion entries are recorded on the flow and never empty."
 			},
+
 			Self::AlembicBenchmarkMeasurability => {
 				"Travel and genetic distance are measured in valid ContainerRatio/ContainerMeasure units with closed dimensions."
 			},
+
 			Self::AlembicFollowUpCompleteness => {
 				"Every unfinished flow names shared follow-up tasks, never hidden remaining work."
 			},
+
 			Self::AlembicEquivalenceCertificate => {
 				"Every preserved flow projects to an equivalence row with a witness and certificate identity."
 			},

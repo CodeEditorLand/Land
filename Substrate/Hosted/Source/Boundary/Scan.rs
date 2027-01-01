@@ -47,6 +47,7 @@ pub const AllowMarker:&str = "boundary-runtime";
 
 /// Scans `Text` for each token and returns line-numbered hits.
 pub fn Fn(Text:&str, Tokens:&[&str]) -> Vec<Hit> {
+
 	let mut Hits = Vec::new();
 
 	for (Index, RawLine) in Text.lines().enumerate() {

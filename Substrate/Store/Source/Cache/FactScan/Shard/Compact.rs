@@ -41,6 +41,7 @@ pub fn One(
 
 	Shard:super::FactScanShard,
 ) -> Result<bool, String> {
+
 	let Shard_Configuration = super::Configuration::Fn(Configuration, Shard);
 
 	let Path = super::super::Path::Fn(&Shard_Configuration);
@@ -97,6 +98,7 @@ pub fn Fn(
 
 	Removed:&BBTreeSet<super::FactScanShard>,
 ) -> Result<usize, String> {
+
 	let mut Total_File:u64 = 0;
 
 	for Shard in super::All::Fn() {
@@ -157,6 +159,7 @@ pub fn Fn(
 }
 
 use bbtree::unsync::BBTreeSet;
+
 use Hosted::Cache::Metrics::Compaction_Verdict;
 
 use crate::Derived::Compact::Decision::Reason;

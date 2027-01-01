@@ -11,5 +11,6 @@
 
 /// Drain every retained entry, oldest first.
 pub fn Fn(Ring:&mut super::CaptureRing) -> Vec<crate::Record::Entry::Struct> {
+
 	Ring.Body.Entries.drain(..).collect()
 }

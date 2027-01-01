@@ -1,6 +1,7 @@
 //! # Eliminate::Transform::Analyze::Live::Collect::FreeIdentifierCollector::Visit: the free-identifier walk
 
 impl<'ast> Visit<'ast> for CollectFreeIdentifierCollector {
+
 	fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
 		match Node.qself.is_none() {
 			true => {

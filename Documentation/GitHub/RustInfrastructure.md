@@ -113,8 +113,9 @@ The contract lives at
 ### Effect System ⚡
 
 [`Common`][Common] 🧑🏻‍🏭 carries both a Rust effect type and the TypeScript
-`EffectSmol` async-result helpers. The Rust `Runtime::Effect::Action::EffectActionRow`
-wraps an asynchronous operation as a first-class value:
+`EffectSmol` async-result helpers. The Rust
+`Runtime::Effect::Action::EffectActionRow` wraps an asynchronous operation as a
+first-class value:
 
 ```rust
 pub struct Struct<TCapability, TError, TOutput> {
@@ -157,16 +158,17 @@ whether the implementation runs in `Rust`, `Node.js`, or `WASM`.
 ### Container / Carrier Algebra and Type Ontology 📐
 
 The canonical type system is the Container / Carrier Algebra: `Carrier<S: Sort>`
-is the typed semantic carrier family; `Carrier<EntitySort> = Entity =
-Container/Notice | Link | Facet | Channel | Placeholder | Atom`;
+is the typed semantic carrier family;
+`Carrier<EntitySort> = Entity = Container/Notice | Link | Facet | Channel | Placeholder | Atom`;
 `Container<Subject: Kind, ...18 slot generics>` is the universal row/constructor
 and `Notice<Subject: Kind> = Container<Subject: Kind>` is its Item/communication
 alias; `Row<Subject> = Item<Subject> = Container<Subject>`;
 `Link<R> = Container<RelationSubject<R>>` with `Edge<R> = Link<R>` and closed
-`RelationKind::Enum`/`Relation` markers; `Facet = Container<FacetKind>` with typed
-`Facets`; core `Channel`/`NoticeChannelRoute`/`NoticeChannelDelivery`; typed
-`Placeholder<Container = ContainerRef, Notice = EntityID>` holes; and the single
-measurement unit `1 Container = 1 C` with `ContainerCount`/`ContainerWeight`/
+`RelationKind::Enum`/`Relation` markers; `Facet = Container<FacetKind>` with
+typed `Facets`; core `Channel`/`NoticeChannelRoute`/`NoticeChannelDelivery`;
+typed `Placeholder<Container = ContainerRef, Notice = EntityID>` holes; and the
+single measurement unit `1 Container = 1 C` with
+`ContainerCount`/`ContainerWeight`/
 `ContainerRatio`/`ContainerMeasure`/`ContainerDimension::Enum`.
 
 The generic core lives in the domain-neutral `Substrate/Carrier` crate (package
@@ -187,7 +189,7 @@ Ontology layer (`TypeDescriptor` = Container row with
 `Source/Ontology/**`, re-exported at the Carrier root and through
 `Common::Notice`; the typed migration manifest lives at
 `Substrate/Carrier/Source/Ontology/Migration.rs` + `Migration/**`. See
-[Container / Carrier Algebra](ContainerCarrierAlgebra.md).
+[Container / Carrier Algebra][ContainerCarrierAlgebraDoc].
 
 ### [Common][Common] 🧑🏻‍🏭 Error Type 🔬
 
@@ -830,9 +832,10 @@ overflow-checks = false
 ```
 
 `Element/Maintain`, `Element/Cache` and `Element/Mountain/Lower` are workspace
-members; the retired `Element/Water` archive was deleted, and the vendored
-`Dependency/Tauri` tree and the listed Dependency subprojects are excluded.
-`Substrate/` contributes the 23 shared crates plus `Substrate/Factory/Lexeme`.
+members; the retired `Element/Water` archive is a research archive excluded from
+this workspace, and the vendored `Dependency/Tauri` tree and the listed
+Dependency subprojects are excluded. `Substrate/` contributes the 23 shared
+crates plus `Substrate/Factory/Lexeme`.
 
 ### Toolchain 🦀
 
@@ -875,14 +878,14 @@ edition in their own manifests.
 
 ## Related Documentation 📋
 
-- [Architecture](Architecture.md) - System architecture overview
-- [BuildPipeline](BuildPipeline.md) - Build pipeline
-- [EditorCore](EditorCore.md) - Editor workbench and service layer
-- [Polyfills](Polyfills.md) - Compatibility shims
-- [InterComponentProtocol](InterComponentProtocol.md) - `gRPC` protocol
+- [Architecture][ArchitectureDoc] - System architecture overview
+- [BuildPipeline][BuildPipelineDoc] - Build pipeline
+- [EditorCore][EditorCoreDoc] - Editor workbench and service layer
+- [Polyfills][PolyfillsDoc] - Compatibility shims
+- [InterComponentProtocol][InterComponentProtocolDoc] - `gRPC` protocol
   specification
-- [Building](Building.md) - Build instructions
-- [EnvironmentVariables](EnvironmentVariables.md) - Complete env var reference
+- [Building][BuildingDoc] - Build instructions
+- [EnvironmentVariables][EnvironmentVariablesDoc] - Complete env var reference
 
 ---
 
@@ -895,21 +898,54 @@ edition in their own manifests.
 
 ## Reference Links 🔗
 
-[Air]: https://github.com/CodeEditorLand/Air
-[Cache]: https://github.com/CodeEditorLand/Cache
-[Cocoon]: https://github.com/CodeEditorLand/Cocoon
-[Common]: https://github.com/CodeEditorLand/Common
-[Echo]: https://github.com/CodeEditorLand/Echo
+[Air]:
+	https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/README.md
+[Cache]:
+	https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/README.md
+[Cocoon]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/README.md
+[Common]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/README.md
+[Echo]:
+	https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/README.md
 [Editor]: https://github.com/DependencyCodeEditorLand/Editor
-[Exchange]: https://github.com/CodeEditorLand/Exchange
-[Grove]: https://github.com/CodeEditorLand/Grove
+[Exchange]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[Grove]:
+	https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/README.md
 [Land]: https://github.com/CodeEditorLand/Land
-[Maintain]: https://github.com/CodeEditorLand/Maintain
-[Mist]: https://github.com/CodeEditorLand/Mist
-[Mountain]: https://github.com/CodeEditorLand/Mountain
-[Rest]: https://github.com/CodeEditorLand/Rest
-[SideCar]: https://github.com/CodeEditorLand/SideCar
-[Sky]: https://github.com/CodeEditorLand/Sky
-[Vine]: https://github.com/CodeEditorLand/Vine
-[Wind]: https://github.com/CodeEditorLand/Wind
-[Worker]: https://github.com/CodeEditorLand/Worker
+[Maintain]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/README.md
+[Mist]:
+	https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/README.md
+[Mountain]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/README.md
+[Rest]:
+	https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/README.md
+[SideCar]:
+	https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/README.md
+[Sky]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/README.md
+[Vine]:
+	https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/README.md
+[Water]: https://github.com/CodeEditorLand/Water
+[Wind]:
+	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/README.md
+[Worker]:
+	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/README.md
+[ArchitectureDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Architecture.md
+[BuildPipelineDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/BuildPipeline.md
+[BuildingDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Building.md
+[ContainerCarrierAlgebraDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/ContainerCarrierAlgebra.md
+[EditorCoreDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/EditorCore.md
+[EnvironmentVariablesDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/EnvironmentVariables.md
+[InterComponentProtocolDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/InterComponentProtocol.md
+[PolyfillsDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Polyfills.md

@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("rollback");
 
 	let mut Bad = Row("Store/HostEntry/Bad", 1);
@@ -17,6 +18,7 @@ fn Fn() {
 	assert!(
 		LibraryStore::Interface::Host::Declaration::Entry::Write(
 			&At,
+
 			&[LibraryStore::Interface::Host::Declaration::Entry::Type {
 				From:"a".to_string(),
 				Host:"Tauri".to_string(),
@@ -25,6 +27,7 @@ fn Fn() {
 			}],
 		)
 		.is_err(),
+
 		"the hook fails the write"
 	);
 
@@ -32,6 +35,7 @@ fn Fn() {
 		LibraryStore::Interface::Host::Declaration::Entry::Read(&At)
 			.expect("read host entries")
 			.is_empty(),
+
 		"the failed hook rolled the write back with it"
 	);
 

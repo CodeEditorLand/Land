@@ -32,11 +32,13 @@ use std::sync::Mutex;
 use bbtree::unsync::BBTreeMap;
 
 use super::{Decision, GapEntry};
+
 use crate::Ring;
 
 /// Per-method route, reason and repeat count.
 #[derive(Clone, Debug)]
 struct GapCounts {
+
 	/// The latest route recorded for the method.
 	route:Decision,
 
@@ -50,6 +52,7 @@ struct GapCounts {
 /// Mutable state protected by the ring's mutex.
 #[derive(Debug)]
 struct GapState {
+
 	/// Retained method names, oldest first; bounded by capacity.
 	order:Ring<String>,
 
@@ -68,11 +71,13 @@ struct GapState {
 /// routes.
 #[derive(Debug)]
 pub struct GapRing {
+
 	/// Guarded bounded state.
 	inner:Mutex<GapState>,
 }
 
 impl GapRing {
+
 	/// Build an empty gap ring bounded to `capacity` distinct methods.
 	pub fn new(capacity:usize) -> Self {
 		Self {
@@ -186,8 +191,11 @@ impl GapRing {
 				state.counts.get(method).map(|entry| {
 					GapEntry::new(
 						method,
+
 						entry.route,
+
 						entry.reason,
+
 						entry.count,
 					)
 				})
@@ -206,6 +214,7 @@ impl GapRing {
 }
 
 impl Clone for GapRing {
+
 	fn clone(&self) -> Self {
 		let state = self.lock();
 

@@ -10,6 +10,7 @@
 /// Typed body of one generated declaration patch Container row.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Body {
+
 	/// The declaration the value replaces or introduces.
 	pub Name:String,
 
@@ -34,6 +35,7 @@ pub struct Body {
 
 /// Validates one generated declaration patch row body.
 pub fn Validate_Patch(Body:&Body) -> Result<(), String> {
+
 	if Body.Name.trim().is_empty() {
 		return Err(String::from("TypeScript patch: name must be stated"));
 	}
@@ -48,6 +50,7 @@ pub type DeclarePatch = ::Carrier::Container<PatchKind>;
 
 /// Builds one generated declaration patch row with its canonical identity.
 pub fn New(Body:Body) -> DeclarePatch {
+
 	let ID = format!("TypeScriptDeclarePatch:{}:{}", Body.Kind.Text(), Body.Name);
 
 	PatchKind::Row_Of(ID, Body)

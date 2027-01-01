@@ -15,6 +15,7 @@
 
 /// Reads `Path` and parses its JSON value.
 pub fn Fn(Path:&Path) -> Result<Value, super::Error::DictionaryErrorEnum> {
+
 	crate::JSON::Parse::Fn(
 		&crate::File::Read::Fn(Path).map_err(super::Error::DictionaryErrorEnum::Read)?,
 	)

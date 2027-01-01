@@ -2,6 +2,7 @@
 
 /// One parsed pipe step.
 pub(in crate::Pipeline::Expand) struct ExpandStepRow {
+
 	pub(in crate::Pipeline::Expand) Name:String,
 
 	pub(in crate::Pipeline::Expand) Span:Span,

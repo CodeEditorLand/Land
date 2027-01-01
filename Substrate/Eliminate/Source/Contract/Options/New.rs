@@ -20,10 +20,12 @@ pub fn Of(MaxSize:usize) -> super::ContractOptionsRow { Row(super::Body { Inline
 
 /// The rules row with leading comments and attributes opted in.
 pub fn With_Inline_Comments() -> super::ContractOptionsRow {
+
 	Row(super::Body { InlineComments:true, MaxSize:Size::Const })
 }
 
 fn Row(Body:super::Body) -> super::ContractOptionsRow {
+
 	let ID = format!("options/{}/{}", Body.MaxSize, Body.InlineComments);
 
 	let mut Row = super::OptionsKind::Row_Of(ID, Body);

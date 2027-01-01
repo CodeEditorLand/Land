@@ -1,6 +1,7 @@
 //! # Constructive::Requirement::Requirements_Test::Support::Files
 
 pub fn Fn(Root:&Path, Out:&mut Vec<std::path::PathBuf>) {
+
 	let Ok(Entries) = std::fs::read_dir(Root) else {
 		return;
 	};
@@ -11,11 +12,17 @@ pub fn Fn(Root:&Path, Out:&mut Vec<std::path::PathBuf>) {
 		let Text = Hosted::Path::Slash::Fn(&Path.to_string_lossy());
 
 		if Text.contains("/Target/")
+
 			|| Text.contains("/Dependency/")
+
 			|| Text.contains("/node_modules/")
+
 			|| Text.contains("/Documentation/")
+
 			|| Text.contains("/SideCar/")
+
 			|| Text.contains("/NODE/")
+
 		{
 			continue;
 		}

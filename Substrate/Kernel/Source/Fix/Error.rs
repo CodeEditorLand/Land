@@ -13,6 +13,7 @@
 /// point.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum FixErrorEnum<State, Fault> {
+
 	/// The step refused; the pass number is not carried.
 	Step(Fault),
 

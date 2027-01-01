@@ -21,6 +21,7 @@ pub fn Fn(
 
 	Mode:&super::Mode::TemplateModeEnum,
 ) -> Result<String, String> {
+
 	let Escaped:Vec<(String, String)> = Values
 		.iter()
 		.map(|(Key, Value)| {

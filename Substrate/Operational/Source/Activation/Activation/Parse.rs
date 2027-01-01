@@ -12,6 +12,7 @@
 
 /// Parse an activation from its single-line text form.
 pub fn Fn(Text:&str) -> Option<super::Struct> {
+
 	let mut Parts = Text.split(':');
 
 	let Cue_Name = Parts.next()?;

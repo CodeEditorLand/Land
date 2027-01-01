@@ -2,6 +2,7 @@
 
 /// SHA-256 over the provider's identity, bindings, requirements and state.
 pub fn Fn(Each:&Type) -> String {
+
 	let mut Bindings = Each.Bindings.clone();
 
 	Bindings.sort();
@@ -22,11 +23,17 @@ pub fn Fn(Each:&Type) -> String {
 
 	Operational::Seal::Digest::Fn(&[
 		&Each.ID,
+
 		&Each.Contract,
+
 		&Bindings,
+
 		&Requires,
+
 		&Tokens,
+
 		&Each.Owner,
+
 		&Each.State,
 	])
 }

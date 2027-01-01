@@ -10,12 +10,18 @@
 
 /// Every state.
 pub fn Fn() -> [super::ActivationStateEnum; 6] {
+
 	[
 		super::ActivationStateEnum::Idle,
+
 		super::ActivationStateEnum::Ready,
+
 		super::ActivationStateEnum::Active,
+
 		super::ActivationStateEnum::Suspended,
+
 		super::ActivationStateEnum::Stopped,
+
 		super::ActivationStateEnum::Failed,
 	]
 }

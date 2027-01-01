@@ -11,6 +11,7 @@ pub fn Fn(
 
 	Attributes:&[(&str, &str)],
 ) -> super::Struct {
+
 	let mut Attributes:Vec<(String, String)> = Attributes
 		.iter()
 		.map(|(Key, Value)| (Key.to_string(), Value.to_string()))

@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(For::New(Double, 3u32).Apply(), Double.Apply(3));
 }
 

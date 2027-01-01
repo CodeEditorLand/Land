@@ -2,6 +2,7 @@
 
 #[derive(Debug)]
 pub struct SupportLinkItem {
+
 	pub Target:String,
 }
 

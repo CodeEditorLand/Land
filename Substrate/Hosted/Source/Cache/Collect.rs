@@ -57,6 +57,7 @@ use super::{
 /// Referenced content of one surviving entry set.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Content {
+
 	/// Content digests referenced below `objects/`.
 	pub Objects:BBTreeSet<String>,
 
@@ -70,6 +71,7 @@ pub struct Content {
 /// What one collection pass removed and what remains.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Report {
+
 	/// Post-collection manager stats (on-disk entries, bytes and leases).
 	pub Snapshot:Snapshot,
 
@@ -100,6 +102,7 @@ pub struct Report {
 
 /// Caller policy for one collection pass.
 pub struct Options<'a> {
+
 	/// Cache family label recorded in the shared metadata summary.
 	pub Label:&'a str,
 
@@ -121,6 +124,7 @@ pub struct Options<'a> {
 
 /// Run one bounded eviction, GC and orphan sweep pass.
 pub fn Run(Manager:&Manager, Options:Options<'_>) -> Report {
+
 	let Limits = Manager.Policy().Limits;
 
 	let Root = Manager.Root().to_path_buf();
@@ -149,6 +153,7 @@ pub fn Run(Manager:&Manager, Options:Options<'_>) -> Report {
 		for Victim in Victims {
 			if matches!(
 				Manager.Evict(&Victim),
+
 				super::Manager::Evict::Removed | super::Manager::Evict::Absent
 			) {
 				Dead = Dead.saturating_add(1);
@@ -227,8 +232,11 @@ pub fn Run(Manager:&Manager, Options:Options<'_>) -> Report {
 	if Options.Sweep_Objects {
 		let Swept = super::Object::Sweep_In(
 			&Root,
+
 			super::Object::Directory,
+
 			&Content.Objects,
+
 			Limits.Temp_Grace,
 		);
 
@@ -240,8 +248,11 @@ pub fn Run(Manager:&Manager, Options:Options<'_>) -> Report {
 	if Options.Sweep_Trees {
 		let Swept = super::Object::Sweep_In(
 			&Root,
+
 			super::Object::Trees_Directory,
+
 			&Content.Trees,
+
 			Limits.Temp_Grace,
 		);
 
@@ -255,7 +266,9 @@ pub fn Run(Manager:&Manager, Options:Options<'_>) -> Report {
 
 	let _ = super::Metadata::Record(
 		&Root,
+
 		Options.Label,
+
 		&super::Metadata::Last {
 			Evicted,
 

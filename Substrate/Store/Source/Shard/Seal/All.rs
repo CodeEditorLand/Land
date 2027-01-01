@@ -3,6 +3,7 @@
 /// Seal every shard manifest in one store transaction; returns how many
 /// manifests changed. Joins an active transaction when one exists.
 pub fn Fn(Store:&Path) -> Result<usize, String> {
+
 	crate::Foundation::Family::Txn::Fn(Store, || {
 		let mut Changed = 0usize;
 

@@ -57,6 +57,7 @@ const SKIP_DIRECTORIES:&[&str] =
 
 #[derive(serde::Serialize, serde::Deserialize)]
 struct Directory_Payload {
+
 	Manifest:String,
 
 	SHA256:String,
@@ -68,11 +69,13 @@ fn Count(Counter:&AtomicU64) { Counter.fetch_add(1, Ordering::Relaxed); }
 
 /// SHA-256 and byte length of one file.
 pub fn File(Path:&Path) -> Result<(String, u64), String> {
+
 	super::File::Digest(Path)
 		.map_err(|Why| format!("{}: {Why}", Path.display()))
 }
 
 fn Files_Of(Base:&Path) -> Result<Vec<(String, PathBuf)>, String> {
+
 	let Options = super::Options::ScanOptionsRow {
 		Extensions:&[],
 
@@ -120,6 +123,7 @@ fn Files_Of(Base:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 /// The directory fingerprint digest over sorted `(relative-path, Stamp)` rows,
 /// or `None` when a stamp is untrusted.
 pub fn Fingerprint_Of(Directory:&Path) -> Result<Option<String>, String> {
+
 	let Files = Files_Of(Directory)?;
 
 	Fingerprint(&Files)
@@ -128,6 +132,7 @@ pub fn Fingerprint_Of(Directory:&Path) -> Result<Option<String>, String> {
 /// The digest of every `(relative-path, Stamp)` row, or `None` when a stamp is
 /// untrusted (then the directory result is never cached).
 fn Fingerprint(Files:&[(String, PathBuf)]) -> Result<Option<String>, String> {
+
 	let mut Builder = crate::Digest::Stream::DigestStream::New();
 
 	for (Relative, Path) in Files {
@@ -152,8 +157,10 @@ fn Fingerprint(Files:&[(String, PathBuf)]) -> Result<Option<String>, String> {
 fn Build(
 	Files:&[(String, PathBuf)],
 ) -> Result<super::Cache::Directory_Record, String> {
+
 	let Digests =
 		match Parallel_Try_Map(Files, Workers(), |_, Each| File(&Each.1), None)
+
 		{
 			Map_Outcome::Completed(Values) => Values,
 
@@ -204,12 +211,14 @@ fn Build(
 }
 
 fn Rows(Files:&[(String, PathBuf)]) -> Result<(String, u64), String> {
+
 	let Record = Build(Files)?;
 
 	Ok((Record.SHA256, Record.Bytes))
 }
 
 fn Record(Dir:&Path) -> Result<super::Cache::Directory_Record, String> {
+
 	let Files = Files_Of(Dir)?;
 
 	let Fingerprint = match Fingerprint(&Files)? {
@@ -254,8 +263,11 @@ fn Record(Dir:&Path) -> Result<super::Cache::Directory_Record, String> {
 
 			match crate::Cache::Key::Key::Of(
 				super::Cache::Namespace,
+
 				&Name,
+
 				super::Cache::Directory_Producer,
+
 				&Fingerprint,
 			) {
 				Ok(Key) => Some(Key),
@@ -359,6 +371,7 @@ fn Record(Dir:&Path) -> Result<super::Cache::Directory_Record, String> {
 
 /// Digest one directory tree.
 pub fn Directory(Dir:&Path) -> Result<(String, u64), String> {
+
 	let Record = Record(Dir)?;
 
 	Ok((Record.SHA256, Record.Bytes))
@@ -367,6 +380,7 @@ pub fn Directory(Dir:&Path) -> Result<(String, u64), String> {
 /// The canonical manifest bytes of one directory tree: the exact bytes
 /// `Directory` hashes.
 pub fn Manifest(Dir:&Path) -> Result<Vec<u8>, String> {
+
 	let Record = Record(Dir)?;
 
 	Ok(Record.Manifest.as_ref().clone())
@@ -374,6 +388,7 @@ pub fn Manifest(Dir:&Path) -> Result<Vec<u8>, String> {
 
 /// Digest the files matched by one root-relative glob pattern.
 pub fn Glob(Root:&Path, Pattern:&str) -> Result<(String, u64), String> {
+
 	let Glob = globset::Glob::new(Pattern)
 		.map_err(|Why| format!("glob `{Pattern}`: {Why}"))?;
 

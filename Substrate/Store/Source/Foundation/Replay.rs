@@ -18,6 +18,7 @@ pub mod State;
 
 /// Replay the store's inputs into one state digest.
 pub fn Fn(Store:&Path) -> Result<State::ReplayStateRow, String> {
+
 	let Changes = S!(crate::Knowledge::Change::Read(Store) |> Default);
 
 	let Change_Typed:Vec<Tabular::Record::Codec::Row> = Changes
@@ -30,6 +31,7 @@ pub fn Fn(Store:&Path) -> Result<State::ReplayStateRow, String> {
 	let Inputs = vec![
 		(
 			String::from("Key"),
+
 			Projective::File::Digest_Of::Fn(
 				&S!(crate::Inventory::Key::Collect(Store) |> Default)
 					.iter()
@@ -38,22 +40,28 @@ pub fn Fn(Store:&Path) -> Result<State::ReplayStateRow, String> {
 					.join("\n"),
 			),
 		),
+
 		(
 			String::from("Change"),
+
 			Tabular::Storage::Row::Digest::Typed(&Change_Typed, |Each| {
 				Each.Key.clone()
 			})?,
 		),
+
 		(
 			String::from("Selection"),
+
 			Projective::File::Digest_Of::Fn(
 				&crate::Contract::Selection::Active::Fn(Store)
 					.map(|Each| format!("{}+{}", Each.Composition, Each.Host))
 					.unwrap_or_else(|_| String::from("none")),
 			),
 		),
+
 		(
 			String::from("Families"),
+
 			Projective::File::Digest_Of::Fn(&{
 				let Families = crate::Foundation::Family::All::Fn();
 
@@ -68,6 +76,7 @@ pub fn Fn(Store:&Path) -> Result<State::ReplayStateRow, String> {
 				let mut Parts:Vec<String> = Vec::new();
 
 				for Each in Families.iter().filter(|Each| Each.Name() != "Round")
+
 				{
 					let Name = Each.Name();
 

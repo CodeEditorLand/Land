@@ -2,6 +2,7 @@
 
 #[test]
 fn IfLetElseInlined() {
+
 	AssertEliminates(
 		r#"fn f() {
 			let X = 5;

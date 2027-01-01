@@ -5,13 +5,17 @@
 //! - `Fn` provides the `Row` fixture.
 
 pub fn Fn() -> Surface::Type {
+
 	Surface::Type {
 		Derivation:String::from("test"),
 
 		ID:Surface::ID_Of::Fn(
 			"RendererMain",
+
 			"channel-registration",
+
 			"statusbar",
+
 			"",
 		),
 

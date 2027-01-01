@@ -26,14 +26,11 @@
 # **Per-Element Write Sites** ✍🏻
 
 Every Element grouped by which filesystem location it touches. This is the
-reverse map of
-[`UserDotfile.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md)
-and
-[`PlatformPaths.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PlatformPaths.md).
-Those answer "which Element writes here?". This one answers "where does this
-Element write?".
+reverse map of [`UserDotfile.md`][FilesystemFootprintUserDotfile] and
+[`PlatformPaths.md`][FilesystemFootprintPlatformPaths]. Those answer "which
+Element writes here?". This one answers "where does this Element write?".
 
-[Back to Filesystem Footprint index](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint.md)
+[Back to Filesystem Footprint index][FilesystemFootprint]
 
 ---
 
@@ -181,7 +178,7 @@ filesystem destination is the webview's per-bundle storage tree:
 
 ---
 
-## [Wind][Wind] 🍃
+## [`Wind`][Wind] 🍃
 
 Build-time only. Reads `process.env` and `import.meta.env` to compose route,
 defines, and shim configuration. No runtime filesystem writes.
@@ -206,8 +203,8 @@ state, and the uppercase `FIDDEE` roots for update backups and rollback:
 - `<config_dir>/FIDDEE/`, `<data_local_dir>/FIDDEE/`, `~/.config/land/`, and
   `~/.local/share/land/` are backup and restore targets.
 
-Reconciliation candidate: see
-[section H of `Encapsulation.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/Encapsulation.md).
+Reconciliation candidate: see [section H of
+`Encapsulation.md`][FilesystemFootprintEncapsulation].
 
 | Producer                                                                                                  | Writes                                                                                                 | Notes                                                                   |
 | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
@@ -224,8 +221,7 @@ Reconciliation candidate: see
 
 `<config_dir>` and `<data_local_dir>` resolve per OS via `dirs::config_dir()`
 and `dirs::data_local_dir()`. See
-[`PlatformPaths.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PlatformPaths.md)
-for the resolution table.
+[`PlatformPaths.md`][FilesystemFootprintPlatformPaths] for the resolution table.
 
 [`Air`][Air] 🪁 is the only Element that uses SCREAMING*SNAKE_CASE env vars,
 such as `AIR_LOG*\*`. The project convention permits this for the daemon because
@@ -325,16 +321,15 @@ For completeness:
 
 ## Related Documentation 📚
 
-- [`UserDotfile.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md) -
-  target table for `~/.fiddee/` writes.
-- [`PlatformPaths.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PlatformPaths.md) -
-  target tables for per-OS paths.
-- [`EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/EnvironmentVariables.md) -
+- [`UserDotfile.md`][FilesystemFootprintUserDotfile] - target table for
+  `~/.fiddee/` writes.
+- [`PlatformPaths.md`][FilesystemFootprintPlatformPaths] - target tables for
+  per-OS paths.
+- [`EnvironmentVariables.md`][FilesystemFootprintEnvironmentVariables] -
   per-Element env-var registry.
-- [`Cleanup.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/Cleanup.md) -
-  per-OS cleanup recipes that pick up every destination in this document.
-- [`FilesystemFootprint.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint.md) -
-  the ownership-domain index.
+- [`Cleanup.md`][FilesystemFootprintCleanup] - per-OS cleanup recipes that pick
+  up every destination in this document.
+- [`FilesystemFootprint.md`][FilesystemFootprint] - the ownership-domain index.
 
 ---
 
@@ -347,22 +342,50 @@ For completeness:
 
 ## Reference Links 🔗
 
-[Air]: https://github.com/CodeEditorLand/Air
-[Cache]: https://github.com/CodeEditorLand/Cache
-[Cocoon]: https://github.com/CodeEditorLand/Cocoon
-[Common]: https://github.com/CodeEditorLand/Common
-[Echo]: https://github.com/CodeEditorLand/Echo
+[Air]:
+	https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/README.md
+[Cache]:
+	https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/README.md
+[Cocoon]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/README.md
+[Common]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/README.md
+[Echo]:
+	https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/README.md
 [Editor]: https://github.com/DependencyCodeEditorLand/Editor
-[Exchange]: https://github.com/CodeEditorLand/Exchange
-[Grove]: https://github.com/CodeEditorLand/Grove
+[Exchange]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[Grove]:
+	https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/README.md
 [Land]: https://github.com/CodeEditorLand/Land
-[Maintain]: https://github.com/CodeEditorLand/Maintain
-[Mist]: https://github.com/CodeEditorLand/Mist
-[Mountain]: https://github.com/CodeEditorLand/Mountain
-[Rest]: https://github.com/CodeEditorLand/Rest
-[SideCar]: https://github.com/CodeEditorLand/SideCar
-[Sky]: https://github.com/CodeEditorLand/Sky
-[Vine]: https://github.com/CodeEditorLand/Vine
-[Wind]: https://github.com/CodeEditorLand/Wind
-[Worker]: https://github.com/CodeEditorLand/Worker
+[Maintain]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/README.md
+[Mist]:
+	https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/README.md
+[Mountain]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/README.md
+[Rest]:
+	https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/README.md
+[SideCar]:
+	https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/README.md
+[Sky]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/README.md
+[Vine]:
+	https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/README.md
+[Wind]:
+	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/README.md
+[Worker]:
+	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/README.md
 [Water]: https://github.com/CodeEditorLand/Water
+[FilesystemFootprintUserDotfile]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md
+[FilesystemFootprintPlatformPaths]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/PlatformPaths.md
+[FilesystemFootprint]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint.md
+[FilesystemFootprintEncapsulation]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/Encapsulation.md
+[FilesystemFootprintEnvironmentVariables]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/EnvironmentVariables.md
+[FilesystemFootprintCleanup]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/Cleanup.md

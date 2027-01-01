@@ -11,6 +11,7 @@
 
 /// Derive Listener rows.
 pub fn Fn(Store:&Path) -> Result<String, String> {
+
 	let Rows = crate::Projection::Listener::Derive::Fn(Store)?;
 
 	let Count = crate::Projection::Listener::Write(Store, &Rows)?;

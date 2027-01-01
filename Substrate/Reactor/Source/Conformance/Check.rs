@@ -5,6 +5,7 @@ use super::Verdict;
 /// One named case of one endpoint in one family and its verdict.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Check {
+
 	/// Case name, unique within a suite's endpoint.
 	pub name:String,
 
@@ -22,6 +23,7 @@ pub struct Check {
 }
 
 impl Check {
+
 	/// Build a check with an explicit verdict.
 	pub fn new(
 		name:impl Into<String>,

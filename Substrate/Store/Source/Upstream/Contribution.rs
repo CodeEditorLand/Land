@@ -22,6 +22,7 @@
 /// The complete typed contribution fact read from the store.
 #[derive(Debug, Clone)]
 pub struct Fact {
+
 	pub Schema:String,
 
 	pub Scanned:u64,
@@ -54,6 +55,7 @@ pub struct Fact {
 /// Returns a message when the metadata row is absent or any family cannot be
 /// read or decoded.
 pub fn Read(Store:&std::path::Path) -> Result<Fact, String> {
+
 	let Meta = super::ContributionMeta::Read(Store)?;
 
 	let Some(Meta) = Meta.into_iter().next() else {
@@ -96,6 +98,7 @@ pub fn Read(Store:&std::path::Path) -> Result<Fact, String> {
 ///
 /// Returns a message when the fact is absent or cannot be serialized.
 pub fn Value(Store:&std::path::Path) -> Result<serde_json::Value, String> {
+
 	let Fact = Read(Store)?;
 
 	let mut Object = serde_json::Map::new();
@@ -109,16 +112,23 @@ pub fn Value(Store:&std::path::Path) -> Result<serde_json::Value, String> {
 
 	Object.insert(
 		String::from("SkippedDirectories"),
+
 		serde_json::json!(Fact.SkippedDirectories),
 	);
 
 	for (Name, Value) in [
 		("Extensions", serde_json::json!(Fact.Extensions)),
+
 		("ConfigurationKeys", serde_json::json!(Fact.ConfigurationKeys)),
+
 		("Views", serde_json::json!(Fact.Views)),
+
 		("ViewContainers", serde_json::json!(Fact.ViewContainers)),
+
 		("ContextKeys", serde_json::json!(Fact.ContextKeys)),
+
 		("APIProposals", serde_json::json!(Fact.APIProposals)),
+
 		("WorkbenchModules", serde_json::json!(Fact.WorkbenchModules)),
 	] {
 		Object.insert(String::from(Name), Value);

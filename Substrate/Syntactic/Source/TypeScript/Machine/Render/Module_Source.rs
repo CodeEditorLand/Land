@@ -4,6 +4,7 @@
 pub(in crate::TypeScript::Machine) fn Fn(
 	Module:&Model::Module::ModelModule,
 ) -> Result<String, String> {
+
 	let mut Text = String::new();
 
 	let mut Previous = false;
@@ -94,6 +95,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 use std::path::Path;
 
 use oxc_allocator::Allocator;
+
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -119,7 +121,9 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
+
 use oxc_codegen::Codegen;
+
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

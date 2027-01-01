@@ -9,6 +9,7 @@
 //! - A fresh outbox is empty.
 
 impl<E> super::Outbox<E> {
+
 	/// Report whether the outbox holds no events.
 	pub fn is_empty(&self) -> bool { self.events.is_empty() }
 }

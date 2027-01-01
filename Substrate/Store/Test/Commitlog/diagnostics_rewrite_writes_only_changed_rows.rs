@@ -10,6 +10,7 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("diagnostics-diff-write");
 
 	let Diagnostic = |Subject:&str, Message:&str| {
@@ -44,7 +45,9 @@ fn Fn() {
 
 	assert_eq!(
 		Write(&[First.clone(), Second.clone()]),
+
 		0,
+
 		"an unchanged rewrite writes zero rows"
 	);
 
@@ -54,7 +57,9 @@ fn Fn() {
 
 	assert_eq!(
 		Write(&[First.clone(), Mutated.clone()]),
+
 		1,
+
 		"only the changed row is written"
 	);
 

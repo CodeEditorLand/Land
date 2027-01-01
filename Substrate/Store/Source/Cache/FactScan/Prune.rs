@@ -35,6 +35,7 @@ pub fn Fn(
 
 	Clock:&dyn Hosted::Time::Clock,
 ) -> Result<usize, String> {
+
 	if !super::Path::Fn(Configuration).is_file() {
 		return Ok(0);
 	}

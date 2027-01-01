@@ -10,6 +10,7 @@
 //! - Fixed names: `Declared`, `Sorted`.
 
 impl IdentityProfile {
+
 	/// The profile's name, as a schema-2 domain namespace spells it.
 	pub fn Name(&self) -> &'static str {
 		match self {

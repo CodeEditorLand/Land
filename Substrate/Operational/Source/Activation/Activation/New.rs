@@ -16,6 +16,7 @@ pub fn Fn(
 
 	Guard:super::super::Guard::Struct,
 ) -> super::Struct {
+
 	let State = match Guard.Body.Allow {
 		true => super::super::State::ActivationStateEnum::Ready,
 

@@ -11,6 +11,7 @@
 /// `Workspace` derives the Element filter from the root manifest exclude list.
 #[test]
 fn Fn() {
+
 	let Root = crate::Support::Root::Fn("HostedWorkspaceExclude");
 
 	let Element = Root.join("Element");
@@ -44,31 +45,39 @@ fn Fn() {
 
 	assert_eq!(
 		Hosted::Workspace::Exclude_List(&Root),
+
 		vec![String::from("Element/Water")]
 	);
 
 	assert_eq!(
 		Hosted::Path::Relative_Or::Fn(
 			&Root,
+
 			&Element.join("Water").join("Core")
 		),
+
 		"Element/Water/Core"
 	);
 
 	assert!(Hosted::Workspace::Excludes_Path(
 		&Root,
+
 		&Declaration.Excluded,
+
 		&Element.join("Water").join("Core")
 	));
 
 	assert!(!Hosted::Workspace::Excludes_Path(
 		&Root,
+
 		&Declaration.Excluded,
+
 		&Element.join("Air")
 	));
 
 	assert_eq!(
 		Hosted::Workspace::Element_Directories(&Root),
+
 		vec![Element.join("Air")]
 	);
 

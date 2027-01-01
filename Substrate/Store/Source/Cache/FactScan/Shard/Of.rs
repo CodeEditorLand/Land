@@ -16,6 +16,7 @@
 
 /// The source-group shard of one walk-relative record path.
 pub fn Relative(Relative:&str) -> FactScanShard {
+
 	let Normalized = Relative.replace('\\', "/");
 
 	let Segments:Vec<&str> = Normalized

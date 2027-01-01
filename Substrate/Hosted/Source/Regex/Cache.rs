@@ -22,6 +22,7 @@
 use std::sync::{Arc, LazyLock, Mutex};
 
 use super::Compile;
+
 use crate::Cache::Bounded;
 
 /// Maximum number of compiled patterns kept in the shared cache.
@@ -33,6 +34,7 @@ static Shared:LazyLock<Mutex<Bounded::CacheBounded<String, Arc<regex::Regex>>>> 
 
 /// Returns the cached compiled expression, compiling it on a miss.
 pub fn Fn(Pattern:&str) -> Result<Arc<regex::Regex>, String> {
+
 	let Key = Pattern.to_string();
 
 	{
@@ -61,10 +63,12 @@ pub fn Fn(Pattern:&str) -> Result<Arc<regex::Regex>, String> {
 
 /// Number of compiled patterns currently cached.
 pub fn Len() -> usize {
+
 	Shared.lock().unwrap_or_else(crate::Poison::Recover::Fn).Len()
 }
 
 /// Empties the shared cache.
 pub fn Clear() {
+
 	Shared.lock().unwrap_or_else(crate::Poison::Recover::Fn).Clear();
 }

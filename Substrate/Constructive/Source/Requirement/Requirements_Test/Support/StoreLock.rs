@@ -1,6 +1,7 @@
 //! # Constructive::Requirement::Requirements_Test::Support::StoreLock
 
 pub fn Fn() -> &'static std::sync::Mutex<()> {
+
 	static Lock:std::sync::OnceLock<std::sync::Mutex<()>> =
 		std::sync::OnceLock::new();
 

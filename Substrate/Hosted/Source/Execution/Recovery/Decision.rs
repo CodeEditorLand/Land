@@ -27,6 +27,7 @@ use super::{Action, Failure_Class, Policy};
 /// One pure recovery decision.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Decision {
+
 	/// Recovery action to take.
 	pub Action:Action,
 
@@ -56,6 +57,7 @@ pub fn Decide(
 
 	Seed:u64,
 ) -> Decision {
+
 	let Code = Failure.Diagnostic_Code().unwrap_or(Policy.Diagnostic_Code);
 
 	if Failure == Failure_Class::Cancelled {

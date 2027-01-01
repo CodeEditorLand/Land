@@ -25,6 +25,7 @@
 /// What one repair changed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Outcome {
+
 	/// Whether redb's integrity check found the file clean.
 	pub Integrity_Clean:bool,
 
@@ -37,9 +38,11 @@ pub struct Outcome {
 
 /// Verify and repair the store file, then re-seal derived metadata from rows.
 pub fn Fn(Store:&Path) -> Result<Outcome, String> {
+
 	if !Store.is_file() {
 		return Err(format!(
 			"store absent: `{}` - nothing to repair",
+
 			Store.display()
 		));
 	}
@@ -121,13 +124,16 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 					.unwrap_or("");
 
 				if let Ok(Version) = super::Migration::Version::Fn(Kind, Stored)
+
 				{
 					let Current = Schema::For::Fn(Kind).Version;
 
 					if Version > Current {
 						return Err(format!(
 							"derived kind `{}` metadata schema `{Stored}` is newer than `{}`",
+
 							Kind.Name(),
+
 							Kind.Schema()
 						));
 					}
@@ -135,7 +141,9 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 					if Version < Current {
 						return Err(format!(
 							"derived kind `{}` metadata schema `{Stored}` is behind `{}`; run the derived migration before repair",
+
 							Kind.Name(),
+
 							Kind.Schema()
 						));
 					}
@@ -168,7 +176,9 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 				let Row = Codec::Decode_View(Raw).map_err(|Problem| {
 					format!(
 						"derived table `{}` row `{}`: {Problem}",
+
 						Kind.Name(),
+
 						Key
 					)
 				})?;
@@ -176,8 +186,11 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 				if Row.Kind != Kind {
 					return Err(format!(
 						"derived table `{}` holds a `{}` row at `{}`",
+
 						Kind.Name(),
+
 						Row.Kind.Name(),
+
 						Key
 					));
 				}
@@ -185,8 +198,11 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 				if Row.Key != Key {
 					return Err(format!(
 						"derived table `{}` key `{}` does not match row key `{}`",
+
 						Kind.Name(),
+
 						Key,
+
 						Row.Key
 					));
 				}
@@ -216,6 +232,7 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 
 		let Metadata_Bytes = crate::Foundation::Metadata::Encode(
 			&Metadata_Key,
+
 			&Metadata,
 		)
 		.map_err(|Problem| {
@@ -224,6 +241,7 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 
 		let Digest_Bytes = crate::Foundation::Metadata::Encode(
 			&Digest_Key,
+
 			&serde_json::json!({ "Digest": Row_Digest }),
 		)
 		.map_err(|Problem| {
@@ -281,6 +299,7 @@ pub fn Fn(Store:&Path) -> Result<Outcome, String> {
 use std::path::Path;
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
+
 use redb::{ReadableTable, TableHandle};
 
 use super::{Codec, Digest, Kind, Schema};

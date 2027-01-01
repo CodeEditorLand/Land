@@ -1,6 +1,7 @@
 //! # Tabular::Test::Descriptor::Support::Fixture
 
 pub fn Fn() -> Descriptor {
+
 	let Type = Tabular::Record::Descriptor::Ontology::Build(
 		Tabular::Record::Descriptor::Ontology::Inputs {
 			Name:"Error",
@@ -35,7 +36,9 @@ pub fn Fn() -> Descriptor {
 
 	Descriptor::New(
 		Type,
+
 		Tabular::Storage::Table::Structure::Fault::Error::Const,
+
 		Tabular::Record::Descriptor::Hooks {
 			Count,
 
@@ -53,6 +56,7 @@ pub fn Fn() -> Descriptor {
 use std::path::Path;
 
 use redb::TableHandle;
+
 use Tabular::Record::Descriptor::RecordDescriptor as Descriptor;
 
 use crate::Support::{

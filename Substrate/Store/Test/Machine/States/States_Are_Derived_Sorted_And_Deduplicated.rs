@@ -7,21 +7,30 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(
 		Machine::States::Fn(
 			&vec![
 				Row("Document", "Dirty", "Save", "Clean", "Storage"),
+
 				Row("Document", "Clean", "Edit", "Dirty", "Change"),
+
 				Row("Document", "Dirty", "Edit", "Dirty", "Change"),
+
 				Row("Document", "Clean", "Close", "Closed", "Window"),
 			],
+
 			"Document"
 		),
+
 		vec![
 			String::from("Clean"),
+
 			String::from("Closed"),
+
 			String::from("Dirty"),
 		],
+
 		"every From and To state appears once, sorted"
 	);
 }

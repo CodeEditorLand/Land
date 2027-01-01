@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let At = TestSupport::Scratch::File::Fn("syntax", "unknown", "zzz");
 
 	std::fs::write(&At, "whatever").expect("write");

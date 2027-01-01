@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let F = Fixture::New("freeze-derive-stream");
 
 	let At = F.Dir("Target").join("Knowledge.redb");
@@ -36,8 +37,10 @@ fn Fn() {
 
 	LibraryStore::Runtime::Env::Write(
 		&At,
+
 		&[
 			Env("ProductFlavor", "macos-arm64-desktop"),
+
 			Env("ProductDataFolderName", ".from-env"),
 		],
 	)
@@ -61,7 +64,9 @@ fn Fn() {
 
 	let Expected = format!(
 		"product descriptor {}: {}",
+
 		Descriptor.display(),
+
 		serde_json::from_str::<serde_json::Value>(Malformed)
 			.expect_err("malformed reference")
 	);

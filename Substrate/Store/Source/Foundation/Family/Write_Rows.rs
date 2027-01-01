@@ -33,6 +33,7 @@ pub fn Fn<T:Serialize>(
 
 	Event:bool,
 ) -> Result<usize, String> {
+
 	// Validate before opening the write transaction: a cross-table validation
 	// reads other tables, and redb refuses a second handle on the same file
 	// while one is open.
@@ -53,6 +54,7 @@ pub fn Fn<T:Serialize>(
 
 		S!(Guard(
 			Seen.insert(At.clone()),
+
 			format!(
 				"duplicate key `{At}`: a family table holds one row per key"
 			)
@@ -96,10 +98,15 @@ pub fn Fn<T:Serialize>(
 	let Written = crate::Foundation::Family::Txn::Fn(Store, || {
 		let (Removed_Raw, Written) = Write_Active::Fn(
 			At,
+
 			&Encoded,
+
 			&Owners,
+
 			Projection,
+
 			Append,
+
 			Plan.as_ref(),
 		)?;
 
@@ -116,6 +123,7 @@ pub fn Fn<T:Serialize>(
 		Pending_Writes.with(|Cell| {
 			Cell.borrow_mut().push(format!(
 				"{Name}:{Count}\u{1}{Added}\u{1}{}",
+
 				Removed.join("\u{2}")
 			));
 		});

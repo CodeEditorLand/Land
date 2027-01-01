@@ -3,6 +3,7 @@
 pub fn Fn(
 	Block:&Block_Module::DeclareBlock,
 ) -> (Vec<Declaration>, Vec<&Declaration>) {
+
 	(
 		{
 			let Eliminated:Vec<Declaration> = Block
@@ -15,6 +16,7 @@ pub fn Fn(
 
 			Eliminated
 		},
+
 		{
 			let Eliminated:Vec<&Declaration> = Block
 				.Body
@@ -29,6 +31,7 @@ pub fn Fn(
 }
 
 use proc_macro2::{Span, TokenStream};
+
 use Lexical::{
 	Declare::{
 		Block as Block_Module,

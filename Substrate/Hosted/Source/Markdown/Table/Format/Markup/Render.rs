@@ -15,6 +15,7 @@ pub(in crate::Markdown::Table::Format) fn Fn(
 
 	Depth:usize,
 ) -> Vec<String> {
+
 	let mut Lines:Vec<String> = Vec::new();
 
 	let Indent = "\t".repeat(Depth);
@@ -26,7 +27,9 @@ pub(in crate::Markdown::Table::Format) fn Fn(
 			if !Stripped.is_empty() {
 				Lines.push(format!(
 					"{}{}",
+
 					Indent,
+
 					super::super::Text::Emit::Fn(&Stripped)
 				));
 			}
@@ -41,7 +44,9 @@ pub(in crate::Markdown::Table::Format) fn Fn(
 		true => {
 			Lines.push(format!(
 				"{}{}",
+
 				Indent,
+
 				crate::Markdown::Inline::Tag::Fn(&Node.Name, &Node.Attrs, true)
 			));
 
@@ -59,10 +64,14 @@ pub(in crate::Markdown::Table::Format) fn Fn(
 
 			let Open = format!(
 				"{}{}",
+
 				Indent,
+
 				crate::Markdown::Inline::Tag::Fn(
 					&Node.Name,
+
 					&Node.Attrs,
+
 					false
 				)
 			);
@@ -79,7 +88,9 @@ pub(in crate::Markdown::Table::Format) fn Fn(
 
 					Lines.push(format!(
 						"{}	{}",
+
 						Indent,
+
 						super::super::Text::Emit::Fn(&Stripped)
 					));
 
@@ -91,10 +102,14 @@ pub(in crate::Markdown::Table::Format) fn Fn(
 		false => {
 			Lines.push(format!(
 				"{}{}",
+
 				Indent,
+
 				crate::Markdown::Inline::Tag::Fn(
 					&Node.Name,
+
 					&Node.Attrs,
+
 					false
 				)
 			));

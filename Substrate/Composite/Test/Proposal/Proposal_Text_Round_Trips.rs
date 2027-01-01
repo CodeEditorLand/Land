@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Each = Sample();
 
 	assert!(Proposal::Check::Fn(&Each).is_ok());

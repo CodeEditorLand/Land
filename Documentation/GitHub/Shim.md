@@ -386,12 +386,12 @@ modules. Events are routed through [`Wind`][Wind] 🍃 / [`Mountain`][Mountain
 
 ## Related Documentation 📖
 
-- [Polyfills](Polyfills.md): `Preload` shim, `SkyBridge`, [`Cocoon`][Cocoon] 🦋
+- [Polyfills][Polyfills]: `Preload` shim, `SkyBridge`, [`Cocoon`][Cocoon] 🦋
   prelude
-- [EditorCore](EditorCore.md): workbench adaptation and service layer
-- [BuildPipeline](BuildPipeline.md): build-time transforms and injections
-- [Architecture](Architecture.md): system architecture
-- [InterComponentProtocol](InterComponentProtocol.md): `gRPC` protocol
+- [EditorCore][EditorCore]: workbench adaptation and service layer
+- [BuildPipeline][BuildPipeline]: build-time transforms and injections
+- [Architecture][Architecture]: system architecture
+- [InterComponentProtocol][InterComponentProtocol]: `gRPC` protocol
   specification
 
 ---
@@ -405,22 +405,48 @@ modules. Events are routed through [`Wind`][Wind] 🍃 / [`Mountain`][Mountain
 
 ## Reference Links 🔗
 
-[Air]: https://github.com/CodeEditorLand/Air
-[Cache]: https://github.com/CodeEditorLand/Cache
-[Cocoon]: https://github.com/CodeEditorLand/Cocoon
-[Common]: https://github.com/CodeEditorLand/Common
-[Echo]: https://github.com/CodeEditorLand/Echo
+[Air]:
+	https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/README.md
+[Cache]:
+	https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/README.md
+[Cocoon]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/README.md
+[Common]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/README.md
+[Echo]:
+	https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/README.md
 [Editor]: https://github.com/DependencyCodeEditorLand/Editor
-[Exchange]: https://github.com/CodeEditorLand/Exchange
-[Grove]: https://github.com/CodeEditorLand/Grove
+[Exchange]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[Grove]:
+	https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/README.md
 [Land]: https://github.com/CodeEditorLand/Land
-[Maintain]: https://github.com/CodeEditorLand/Maintain
-[Mist]: https://github.com/CodeEditorLand/Mist
-[Mountain]: https://github.com/CodeEditorLand/Mountain
-[Rest]: https://github.com/CodeEditorLand/Rest
-[SideCar]: https://github.com/CodeEditorLand/SideCar
-[Sky]: https://github.com/CodeEditorLand/Sky
-[Vine]: https://github.com/CodeEditorLand/Vine
-[Wind]: https://github.com/CodeEditorLand/Wind
-[Worker]: https://github.com/CodeEditorLand/Worker
+[Maintain]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/README.md
+[Mist]:
+	https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/README.md
+[Mountain]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/README.md
+[Rest]:
+	https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/README.md
+[SideCar]:
+	https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/README.md
+[Sky]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/README.md
+[Vine]:
+	https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/README.md
+[Wind]:
+	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/README.md
+[Worker]:
+	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/README.md
 [Water]: https://github.com/CodeEditorLand/Water
+[Polyfills]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Polyfills.md
+[EditorCore]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/EditorCore.md
+[BuildPipeline]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/BuildPipeline.md
+[Architecture]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Architecture.md
+[InterComponentProtocol]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/InterComponentProtocol.md

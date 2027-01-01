@@ -26,6 +26,7 @@
 /// A capture failure, with the reason the caller reports.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum IdentityErrorEnum {
+
 	/// A repository could not be opened, read or resolved.
 	Git(String),
 

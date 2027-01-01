@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Port = Port::New::Fn("input", Port_Direction::In, Port_Kind::Token);
 
 	let Text = Port::Text::Fn(&Port);

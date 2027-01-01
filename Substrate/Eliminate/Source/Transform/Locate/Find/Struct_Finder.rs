@@ -2,6 +2,7 @@
 
 /// The visitor that locates one identifier occurrence.
 pub(super) struct FindStruct_Finder<'a> {
+
 	/// The identifier name to locate.
 	pub(super) Target:&'a str,
 

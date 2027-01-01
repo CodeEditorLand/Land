@@ -6,6 +6,7 @@ pub(in crate::TypeScript) fn Fn(
 
 	Into:&mut Vec<Summary::Item::SummaryItemRow>,
 ) {
+
 	match One {
 		Declaration::FunctionDeclaration(Each) => {
 			if let Some(ID) = &Each.id {
@@ -44,7 +45,9 @@ pub(in crate::TypeScript) fn Fn(
 }
 
 use oxc_allocator::Allocator;
+
 use oxc_ast::ast::{Declaration, Statement};
+
 use oxc_span::SourceType as OxcSourceType;
 
 use crate::{Summary, TypeScript::Read::Push::Fn as Push};

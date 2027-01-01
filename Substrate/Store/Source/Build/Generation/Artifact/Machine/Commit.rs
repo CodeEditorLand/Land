@@ -1,6 +1,7 @@
 //! # LibraryStore::Build::Generation::Artifact::Machine::Commit
 
 impl<K:Kind_Trait> ArtifactMachine<K> {
+
 	/// Return the commit effect intent and enter `Written` or `Unchanged`.
 	///
 	/// # Errors
@@ -35,7 +36,9 @@ impl<K:Kind_Trait> ArtifactMachine<K> {
 				Effect::GenerationEffect::Record {
 					Receipt:format!(
 						"{}:{}",
+
 						self.Kind.Target(Plan),
+
 						match self.Changed {
 							true => "dry-run",
 
@@ -57,4 +60,5 @@ impl<K:Kind_Trait> ArtifactMachine<K> {
 }
 
 use super::{super::Kind::ArtifactKindTrait as Kind_Trait, *};
+
 use crate::Build::Generation::Effect;

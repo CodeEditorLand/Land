@@ -9,6 +9,7 @@
 /// expressions ending before the read are compared, so a later mention of the
 /// same name no longer refuses the splice.
 pub fn Fn(Initializer:&Expr, Use:&Stmt, Read:proc_macro2::Span) -> bool {
+
 	let FreeVars = CollectFreeIdentifiers::Fn(Initializer);
 
 	match FreeVars.is_empty() {

@@ -2,10 +2,14 @@
 
 /// Check fields and collection uniqueness without the digest.
 pub(super) fn Fn(Proposal:&super::Body) -> Result<(), String> {
+
 	for (Label, Value) in [
 		("id", &Proposal.ID),
+
 		("title", &Proposal.Title),
+
 		("intent", &Proposal.Intent),
+
 		("owner", &Proposal.Owner),
 	] {
 		if Value.is_empty() {
@@ -13,8 +17,11 @@ pub(super) fn Fn(Proposal:&super::Body) -> Result<(), String> {
 		}
 
 		if Value.contains('|')
+
 			|| Value.contains('\n')
+
 			|| Value.contains('\r')
+
 		{
 			return Err(format!("proposal {Label} contains a line delimiter"));
 		}
@@ -28,6 +35,7 @@ pub(super) fn Fn(Proposal:&super::Body) -> Result<(), String> {
 		if Names.contains(&Each.Name.as_str()) {
 			return Err(format!(
 				"proposal `{}` repeats dialect `{}`",
+
 				Proposal.ID, Each.Name
 			));
 		}
@@ -43,6 +51,7 @@ pub(super) fn Fn(Proposal:&super::Body) -> Result<(), String> {
 		if IDs.contains(&Each.ID.as_str()) {
 			return Err(format!(
 				"proposal `{}` repeats export `{}`",
+
 				Proposal.ID, Each.ID
 			));
 		}
@@ -58,6 +67,7 @@ pub(super) fn Fn(Proposal:&super::Body) -> Result<(), String> {
 		if Node_IDs.contains(&Each.Body.ID.as_str()) {
 			return Err(format!(
 				"proposal `{}` repeats node `{}`",
+
 				Proposal.ID, Each.Body.ID
 			));
 		}
@@ -69,12 +79,17 @@ pub(super) fn Fn(Proposal:&super::Body) -> Result<(), String> {
 
 	for Each in &Proposal.Constraints {
 		if Each.is_empty()
+
 			|| Each.contains('|')
+
 			|| Each.contains('\n')
+
 			|| Each.contains('\r')
+
 		{
 			return Err(format!(
 				"proposal `{}` has an invalid constraint",
+
 				Proposal.ID
 			));
 		}
@@ -82,6 +97,7 @@ pub(super) fn Fn(Proposal:&super::Body) -> Result<(), String> {
 		if Seen.contains(&Each.as_str()) {
 			return Err(format!(
 				"proposal `{}` repeats constraint `{Each}`",
+
 				Proposal.ID
 			));
 		}

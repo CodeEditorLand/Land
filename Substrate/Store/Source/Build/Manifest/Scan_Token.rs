@@ -21,8 +21,10 @@
 /// Scan one file for every needle in bounded chunks.
 pub(super) fn Fn(
 	File:&Path,
+
 	Needles:&[&str],
 ) -> std::io::Result<(u64, Vec<bool>)> {
+
 	let Encoded:Vec<&[u8]> =
 		Needles.iter().map(|Each| Each.as_bytes()).collect();
 

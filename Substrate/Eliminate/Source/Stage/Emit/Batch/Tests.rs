@@ -4,10 +4,12 @@ use super::*;
 
 /// A fresh scratch directory removed on drop.
 struct Temp {
+
 	Root:std::path::PathBuf,
 }
 
 impl Temp {
+
 	/// Create an empty scratch directory for one test.
 	fn New(Name:&str) -> Self {
 		let Root = TestSupport::Scratch::Dir::Fn("eliminate-emit-batch", Name);
@@ -22,6 +24,7 @@ impl Temp {
 }
 
 impl Drop for Temp {
+
 	fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.Root); }
 }
 
@@ -31,6 +34,7 @@ fn Jobs<'a, T:AsRef<str>>(
 
 	Texts:&'a [T],
 ) -> Vec<(&'a std::path::Path, &'a str, &'a str)> {
+
 	Paths
 		.iter()
 		.zip(Texts.iter())
@@ -42,6 +46,7 @@ fn Jobs<'a, T:AsRef<str>>(
 /// bytes, in input order, and a rerun reports every file unchanged.
 #[test]
 fn Match_Parallel_To_Sequential_Order() {
+
 	let Left = Temp::New("order-seq");
 
 	let Right = Temp::New("order-par");
@@ -59,6 +64,7 @@ fn Match_Parallel_To_Sequential_Order() {
 		.map(|Index| {
 			format!(
 				"{{\"index\":{Index},\"pad\":\"{}\"}}\n",
+
 				"x".repeat(Index * 7)
 			)
 		})
@@ -77,20 +83,26 @@ fn Match_Parallel_To_Sequential_Order() {
 	for (Name, Text) in Names.iter().zip(Texts.iter()) {
 		assert_eq!(
 			Text,
+
 			&std::fs::read_to_string(Left.Out(Name)).expect("sequential read"),
+
 			"{Name} sequential bytes"
 		);
 
 		assert_eq!(
 			Text,
+
 			&std::fs::read_to_string(Right.Out(Name)).expect("parallel read"),
+
 			"{Name} parallel bytes"
 		);
 	}
 
 	assert_eq!(
 		vec![false; 24],
+
 		Fn_With(&Jobs_Right, 8).expect("parallel rerun"),
+
 		"a rerun reports every unchanged file"
 	);
 }
@@ -99,6 +111,7 @@ fn Match_Parallel_To_Sequential_Order() {
 /// worker count.
 #[test]
 fn Report_First_Error_In_Input_Order() {
+
 	let Names = ["A.json", "B.rs", "C.rs", "D.json"];
 
 	let Texts = ["{\"a\":1}\n", "fn f( {\n", "fn g( {\n", "{\"d\":4}\n"];
@@ -116,16 +129,19 @@ fn Report_First_Error_In_Input_Order() {
 
 	assert!(
 		Sequential_Text.contains("B.rs"),
+
 		"the first invalid job names B.rs: {Sequential_Text}"
 	);
 
 	assert_eq!(
 		Sequential_Text,
+
 		Fn_With(&Jobs, 4).expect_err("parallel error").to_string()
 	);
 
 	assert!(
 		Temp.Out("A.json").is_file(),
+
 		"the valid job before the error is written"
 	);
 }
@@ -134,6 +150,7 @@ fn Report_First_Error_In_Input_Order() {
 /// job's text is the file's final content.
 #[test]
 fn Fall_Back_Sequential_On_Duplicate_Path() {
+
 	let Temp = Temp::New("duplicate");
 
 	let At = Temp.Out("Same.json");
@@ -142,11 +159,14 @@ fn Fall_Back_Sequential_On_Duplicate_Path() {
 
 	assert_eq!(
 		vec![true, true],
+
 		Fn_With(
 			&[
 				(At.as_path(), "{\"writer\":\"first\"}\n", "Test"),
+
 				(At.as_path(), Second, "Test")
 			],
+
 			8
 		)
 		.expect("duplicate emit")
@@ -154,7 +174,9 @@ fn Fall_Back_Sequential_On_Duplicate_Path() {
 
 	assert_eq!(
 		Second,
+
 		&std::fs::read_to_string(&At).expect("read duplicate output"),
+
 		"the second job wins as it does sequentially"
 	);
 }
@@ -163,6 +185,7 @@ fn Fall_Back_Sequential_On_Duplicate_Path() {
 /// are clamped to the worker ceiling.
 #[test]
 fn Clamp_And_Default_Parse_Workers() {
+
 	assert_eq!(1, Parse_Workers(None));
 
 	assert_eq!(1, Parse_Workers(Some("")));
@@ -185,6 +208,7 @@ fn Clamp_And_Default_Parse_Workers() {
 /// text is the file's final content.
 #[test]
 fn Fall_Back_Sequential_On_Lexically_Aliased_Paths() {
+
 	let Temp = Temp::New("aliases");
 
 	std::fs::create_dir_all(Temp.Root.join("out").join("sub"))
@@ -194,9 +218,11 @@ fn Fall_Back_Sequential_On_Lexically_Aliased_Paths() {
 
 	assert_eq!(
 		vec![true, true],
+
 		Fn_With(
 			&[
 				(First.as_path(), "{\"writer\":\"first\"}\n", "Test"),
+
 				(
 					Temp.Root
 						.join("out")
@@ -204,10 +230,13 @@ fn Fall_Back_Sequential_On_Lexically_Aliased_Paths() {
 						.join("..")
 						.join("Same.json")
 						.as_path(),
+
 					"{\"writer\":\"second\"}\n",
+
 					"Test"
 				),
 			],
+
 			8
 		)
 		.expect("aliased emit")
@@ -215,7 +244,9 @@ fn Fall_Back_Sequential_On_Lexically_Aliased_Paths() {
 
 	assert_eq!(
 		"{\"writer\":\"second\"}\n",
+
 		std::fs::read_to_string(&First).expect("read aliased output"),
+
 		"the last job in input order wins through the lexical alias"
 	);
 }
@@ -224,6 +255,7 @@ fn Fall_Back_Sequential_On_Lexically_Aliased_Paths() {
 /// reports its flag even when the worker count is larger than the batch.
 #[test]
 fn Report_Empty_And_Single_Job_Batches_In_Order() {
+
 	let Temp = Temp::New("sizes");
 
 	let Empty:[(&std::path::Path, &str, &str); 0] = [];
@@ -234,12 +266,14 @@ fn Report_Empty_And_Single_Job_Batches_In_Order() {
 
 	assert_eq!(
 		vec![true],
+
 		Fn_With(&[(At.as_path(), "{\"only\":1}\n", "Test")], 32)
 			.expect("single job")
 	);
 
 	assert_eq!(
 		"{\"only\":1}\n",
+
 		std::fs::read_to_string(&At).expect("read single output")
 	);
 }
@@ -248,6 +282,7 @@ fn Report_Empty_And_Single_Job_Batches_In_Order() {
 /// status family.
 #[test]
 fn Emit_Held_Law_Rows_For_Batch_Additivity_And_Options_Row() {
+
 	let Options = crate::Contract::Options::New::Fn();
 
 	let Row = Options.clone();

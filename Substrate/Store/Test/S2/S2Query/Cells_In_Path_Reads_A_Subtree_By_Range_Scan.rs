@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Row = |ID:u64| {
 		let mut Each = LibraryStore::Inventory::S2::Family::Cell::Type {
 			Cell:Spatial::Cell::Address::Key::Fn(ID),
@@ -41,6 +42,7 @@ fn Fn() {
 
 	let Declaration = Spatial::Cell::Embed::Cell_Of_Path::Fn(&[
 		"src/statusbar.ts",
+
 		"IStatusbar",
 	])
 	.unwrap();
@@ -52,6 +54,7 @@ fn Fn() {
 
 	LibraryStore::Inventory::S2::Family::Cell::Write(
 		&At,
+
 		&[Row(Module), Row(Declaration), Row(Other)],
 	)
 	.unwrap();
@@ -62,8 +65,11 @@ fn Fn() {
 
 	assert_eq!(
 		Inside.len(),
+
 		2,
+
 		"the module cell and its declaration: {:?}",
+
 		Inside.iter().map(|Each| &Each.Cell).collect::<Vec<_>>()
 	);
 
@@ -75,6 +81,7 @@ fn Fn() {
 
 	let One = S2::Address::Query::Cells_In_Path::Fn(
 		&At,
+
 		&["src/statusbar.ts", "IStatusbar"],
 	)
 	.unwrap();

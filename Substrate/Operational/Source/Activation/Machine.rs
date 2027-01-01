@@ -21,6 +21,7 @@ pub mod Parse;
 /// One of the four machines that may activate a cell.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum ActivationMachine {
+
 	/// The build/expansion machine.
 	Build,
 

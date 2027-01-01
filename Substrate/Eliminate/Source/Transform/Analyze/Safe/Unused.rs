@@ -3,6 +3,7 @@
 /// Whether the initialiser's free names are never mentioned in `Stmts`:
 /// moving the read into a loop or closure cannot see a changed value.
 pub fn Fn(E:&Expr, Stmts:&[Stmt]) -> bool {
+
 	let mut Names = Vec::new();
 
 	let mut Collector = FreeNames::CheckFreeNames { Names:&mut Names };

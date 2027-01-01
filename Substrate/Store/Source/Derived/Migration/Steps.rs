@@ -19,6 +19,7 @@ pub fn Fn(
 
 	To:u32,
 ) -> Result<Vec<Step::MigrationStepType>, String> {
+
 	if From == To {
 		return Ok(Vec::new());
 	}
@@ -26,6 +27,7 @@ pub fn Fn(
 	if From > To {
 		return Err(format!(
 			"derived kind `{}` cannot migrate schema version {From} down to {To}",
+
 			Kind.Name()
 		));
 	}
@@ -41,9 +43,11 @@ pub fn Fn(
 				Each.Kind == Kind && Each.From == Cursor && Each.To > Cursor
 			})
 			.copied()
+
 		else {
 			return Err(format!(
 				"derived kind `{}` has no migration step from schema version {Cursor} to {To}",
+
 				Kind.Name()
 			));
 		};
@@ -51,7 +55,9 @@ pub fn Fn(
 		if Step.To > To {
 			return Err(format!(
 				"derived kind `{}` migration step `{}` overshoots schema version {To}",
+
 				Kind.Name(),
+
 				Step.Change
 			));
 		}
@@ -65,4 +71,5 @@ pub fn Fn(
 }
 
 use super::{All, Step};
+
 use crate::Derived::Kind;

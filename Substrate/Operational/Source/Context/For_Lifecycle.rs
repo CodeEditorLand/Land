@@ -15,6 +15,7 @@
 /// with the given connection id; `Scheduled` runs as the store's own identity
 /// with no connection.
 pub fn Fn(Which:&str, Owner:&str, Connection:&str) -> super::Type::OperationalContextRow {
+
 	let mut Out = super::Type::Anonymous::Fn();
 
 	Out.Body.Database = Owner.to_string();

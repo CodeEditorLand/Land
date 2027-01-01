@@ -12,6 +12,7 @@
 /// One direct directory entry.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct PortEntryRow {
+
 	/// The entry's file name.
 	pub Name:String,
 

@@ -27,6 +27,7 @@ pub fn Fn<T>(
 
 	Work:impl FnOnce() -> Result<T, String>,
 ) -> Result<T, String> {
+
 	if In_Group() {
 		Add_Shard(Shard);
 
@@ -44,11 +45,13 @@ pub fn Fn<T>(
 
 /// Whether a `Publish::Group` is collecting deferred seals on this thread.
 pub(super) fn In_Group() -> bool {
+
 	Deferred.with(|Cell| Cell.borrow().is_some())
 }
 
 /// Add one shard to the enclosing group's deferred seal set.
 pub(super) fn Add_Shard(Shard:super::Enum::StoreShardEnum) {
+
 	Deferred.with(|Cell| {
 		if let Some(Set) = Cell.borrow_mut().as_mut() {
 			Set.insert(Shard);
@@ -61,6 +64,7 @@ pub(super) fn Add_Shard(Shard:super::Enum::StoreShardEnum) {
 pub(super) fn Enter_Group(
 	Shards:&[super::Enum::StoreShardEnum],
 ) -> Option<bbtree::unsync::BBTreeSet<super::Enum::StoreShardEnum>> {
+
 	let Set:bbtree::unsync::BBTreeSet<super::Enum::StoreShardEnum> =
 		Shards.iter().copied().collect();
 
@@ -69,11 +73,13 @@ pub(super) fn Enter_Group(
 
 /// Every shard the group must seal: the listed shards plus nested publishes.
 pub(super) fn Take_Group() -> bbtree::unsync::BBTreeSet<super::Enum::StoreShardEnum> {
+
 	Deferred.with(|Cell| Cell.borrow().clone().unwrap_or_default())
 }
 
 /// Leave the outermost group seal scope.
 pub(super) fn Leave_Group() {
+
 	Deferred.with(|Cell| *Cell.borrow_mut() = None);
 }
 
@@ -82,8 +88,10 @@ pub mod Group;
 thread_local! {
 	static Deferred:RefCell<
 		Option<bbtree::unsync::BBTreeSet<super::Enum::StoreShardEnum>>,
+
 	> = const { RefCell::new(None) };
 }
 
 use std::cell::RefCell;
+
 use std::path::Path;

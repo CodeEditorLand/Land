@@ -26,6 +26,7 @@ use tokio::sync::mpsc::error::SendError;
 use super::ByteSendError;
 
 impl<T> super::BytePort<T> {
+
 	/// Enqueue `value`, waiting for item capacity and byte budget.
 	pub async fn send(&self, value:T) -> Result<(), ByteSendError<T>> {
 		if self.closed.load(Ordering::Acquire) {

@@ -12,6 +12,7 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("incremental-rows");
 
 	let First = Entry();
@@ -43,13 +44,17 @@ fn Fn() {
 
 	assert_eq!(
 		Write(&[First.clone(), Second.clone()]),
+
 		0,
+
 		"identical rows are not rewritten"
 	);
 
 	assert_eq!(
 		Digest(),
+
 		Initial,
+
 		"an identical rewrite keeps the canonical digest"
 	);
 
@@ -61,7 +66,9 @@ fn Fn() {
 
 	assert_eq!(
 		Write(&[First.clone(), Mutated.clone()]),
+
 		1,
+
 		"only the changed row is inserted"
 	);
 

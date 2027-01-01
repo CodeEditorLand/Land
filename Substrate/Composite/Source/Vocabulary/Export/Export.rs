@@ -3,6 +3,7 @@
 /// One Element-agnostic export declaration.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ExportExport {
+
 	/// Stable identity `Owner/Name`.
 	pub ID:String,
 

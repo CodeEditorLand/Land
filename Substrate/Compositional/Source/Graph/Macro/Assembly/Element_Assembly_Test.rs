@@ -2,6 +2,7 @@
 
 #[macro_export]
 macro_rules! Element_Assembly_Test {
+
 	($Crate:ident, $Name:literal) => {
 		#[test]
 		fn Assembly_Graph_Validates() {
@@ -34,6 +35,7 @@ macro_rules! Element_Assembly_Test {
 						One == &$crate::Graph::Vocabulary::Node::From_Kind::Fn("material", Each)
 							.expect("material node kind")
 					}),
+
 					"material `{Each}` is in the closure"
 				);
 			}
@@ -44,6 +46,7 @@ macro_rules! Element_Assembly_Test {
 						One == &$crate::Graph::Vocabulary::Node::From_Kind::Fn("provider", Each)
 							.expect("provider node kind")
 					}),
+
 					"provider `{Each}` is in the closure"
 				);
 			}
@@ -54,7 +57,9 @@ macro_rules! Element_Assembly_Test {
 						One == &$crate::Graph::Vocabulary::Node::From_Kind::Fn("provider", &Each.Name)
 							.expect("provider node kind")
 					}),
+
 					"material provider `{}` is in the closure",
+
 					Each.Name
 				);
 			}

@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Item:Group<u32> = Group::Empty();
 
 	assert_eq!(Item.Count(), 0);

@@ -56,6 +56,7 @@ use bbtree::unsync::BBTreeMap;
 /// Verdict of one redb compaction scheduler decision.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Compaction_Verdict {
+
 	/// Compaction was skipped by thresholds, no-op suppression or absence.
 	Skipped,
 
@@ -72,6 +73,7 @@ pub enum Compaction_Verdict {
 /// Atomic decision counters shared by cache consumers.
 #[derive(Default)]
 pub struct Counters {
+
 	Hits:AtomicU64,
 
 	Misses:AtomicU64,
@@ -138,6 +140,7 @@ pub struct Counters {
 /// Plain-data view of one counter set.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Snapshot {
+
 	/// Decisions served from a verified cache record without running the body.
 	pub Hits:u64,
 
@@ -238,6 +241,7 @@ pub struct Snapshot {
 }
 
 impl Counters {
+
 	/// Record one verified hit.
 	pub fn Hit(&self) { self.Hits.fetch_add(1, Ordering::Relaxed); }
 
@@ -478,6 +482,7 @@ impl Counters {
 /// The one process-global counters instance shared by cache consumers and the
 /// compaction/fact-cache shard owners.
 fn Shared_Instance() -> &'static Arc<Counters> {
+
 	static Instance:OnceLock<Arc<Counters>> = OnceLock::new();
 
 	Instance.get_or_init(|| Arc::new(Counters::default()))
@@ -493,6 +498,7 @@ pub fn Shared_Arc() -> Arc<Counters> { Shared_Instance().clone() }
 /// Per-shard fact-cache compaction, garbage-collection and migration counters.
 #[derive(Default)]
 pub struct Shard_Counters {
+
 	Compaction_Evaluations:AtomicU64,
 
 	Compactions:AtomicU64,
@@ -533,6 +539,7 @@ pub struct Shard_Counters {
 /// Plain-data view of one shard's counters.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Shard_Snapshot {
+
 	/// Shard label (`fact-cache/<shard>`).
 	pub Label:String,
 
@@ -574,6 +581,7 @@ pub struct Shard_Snapshot {
 }
 
 impl Shard_Counters {
+
 	/// Record one compaction scheduler verdict for this shard.
 	pub fn Compaction(
 		&self,
@@ -730,10 +738,12 @@ impl Shard_Counters {
 }
 
 impl Shard_Snapshot {
+
 	/// Render one tab-free `key=value` diagnostic line.
 	pub fn Line(&self) -> String {
 		format!(
 			"shard={} compaction_evaluations={} compaction_compacted={} compaction_no_progress={} compaction_skipped={} compaction_failed={} compaction_reclaimed_bytes={} garbage_removed={} garbage_errors={} migration_migrated={} migration_kept={} migration_undecodable={} migration_rolled_back={} migration_index_repaired={} migration_index_removed={} migration_manifest_repaired={} corruption_isolated={}",
+
 			self.Label.replace('\t', " "),
 
 			self.Compaction_Evaluations,
@@ -772,6 +782,7 @@ impl Shard_Snapshot {
 }
 
 fn Shard_Registry() -> &'static Mutex<BBTreeMap<String, Arc<Shard_Counters>>> {
+
 	static Registry:OnceLock<Mutex<BBTreeMap<String, Arc<Shard_Counters>>>> =
 		OnceLock::new();
 
@@ -780,6 +791,7 @@ fn Shard_Registry() -> &'static Mutex<BBTreeMap<String, Arc<Shard_Counters>>> {
 
 /// The per-shard counter set for `Label`, created on first use.
 pub fn Shard(Label:&str) -> Arc<Shard_Counters> {
+
 	let mut Guard = Shard_Registry()
 		.lock()
 		.unwrap_or_else(|Poisoned| Poisoned.into_inner());
@@ -797,6 +809,7 @@ pub fn Shard(Label:&str) -> Arc<Shard_Counters> {
 
 /// Every shard counter snapshot in label order.
 pub fn Shards() -> Vec<Shard_Snapshot> {
+
 	let Guard = Shard_Registry()
 		.lock()
 		.unwrap_or_else(|Poisoned| Poisoned.into_inner());
@@ -806,32 +819,56 @@ pub fn Shards() -> Vec<Shard_Snapshot> {
 		.map(|(Label, Counters)| Counters.Snapshot(Label))
 		.collect()
 }
+
 impl Snapshot {
+
 	/// Render one tab-free `key=value` diagnostic line.
 	pub fn Line(&self) -> String {
 		format!(
 			"hits={} misses={} repairs={} skips={} writes={} evicted={} expired={} corrupt={} corrupt_removed={} temps={} objects={} leased_refused={} locked_refused={} pruned={} compaction_evaluations={} compaction_compacted={} compaction_no_progress={} compaction_skipped={} compaction_failed={} compaction_reclaimed_bytes={} compaction_reclaimable_bytes={} compaction_reclaimed_last={} garbage_removed={} garbage_errors={} migration_migrated={} migration_kept={} migration_undecodable={} migration_rolled_back={} migration_index_repaired={} migration_index_removed={} migration_manifest_repaired={} corruption_isolated={}",
+
 			self.Hits,
+
 			self.Misses,
+
 			self.Repairs,
+
 			self.Skips,
+
 			self.Writes,
+
 			self.Evicted,
+
 			self.Expired,
+
 			self.Corrupt,
+
 			self.Corrupt_Removed,
+
 			self.Temps,
+
 			self.Objects,
+
 			self.Leased_Refused,
+
 			self.Locked_Refused,
+
 			self.Pruned,
+
 			self.Compaction_Evaluations,
+
 			self.Compactions,
+
 			self.Compaction_No_Progress,
+
 			self.Compaction_Skipped,
+
 			self.Compaction_Failed,
+
 			self.Compaction_Reclaimed_Bytes,
+
 			self.Compaction_Last_Reclaimable_Bytes,
+
 			self.Compaction_Last_Reclaimed_Bytes,
 
 			self.Garbage_Removed,

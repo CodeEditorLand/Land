@@ -2,17 +2,20 @@
 
 #[test]
 fn Fn() {
+
 	let Root = Key(1u64 << 60);
 
 	assert_eq!(Root, Root_Key);
 
 	assert_eq!(
 		Key(Spatial::Cell::Tree::Child::Fn(1u64 << 60, 1).expect("child")),
+
 		Child_Key
 	);
 
 	assert_eq!(
 		Cover(&[Root, Child_Key.to_string()]),
+
 		format!("{Child_Key},{Root_Key}")
 	);
 }

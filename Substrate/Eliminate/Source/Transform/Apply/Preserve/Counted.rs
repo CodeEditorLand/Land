@@ -10,6 +10,7 @@ pub fn Fn(
 
 	Options:&Options::ContractOptionsRow,
 ) -> Result::ContractResultType<(Option<String>, usize)> {
+
 	let mut Working = Source.to_owned();
 
 	let mut Inlined = 0usize;

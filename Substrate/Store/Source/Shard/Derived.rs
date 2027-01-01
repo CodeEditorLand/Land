@@ -16,6 +16,7 @@
 
 /// The `Kind|Digest` pairs of every derived kind from its sealed metadata row.
 pub fn Pairs(Store:&Path) -> Result<Vec<(String, String)>, String> {
+
 	let mut Pairs:Vec<(String, String)> = Vec::new();
 
 	for Kind in crate::Derived::Kind::All() {

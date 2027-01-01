@@ -32,8 +32,11 @@ pub fn Verified<R, V>(
 ) -> Result<Vec<Option<V>>, RemapError<R::SourceKey, R::DestinationKey>>
 where
 	R: RemapDescriptor + StructuralInjectivity + Sync,
+
 	R::DestinationKey: DenseKey,
+
 	V: Clone + Send + Sync, {
+
 	Scatter(Entries, Plan.Plan(), Layout, Pool)
 }
 
@@ -47,8 +50,11 @@ pub fn Scanned<'a, R, V>(
 ) -> Result<Vec<Option<V>>, RemapError<R::SourceKey, R::DestinationKey>>
 where
 	R: RemapDescriptor + Sync,
+
 	R::DestinationKey: DenseKey,
+
 	V: Clone + Send + Sync, {
+
 	Scatter(Scan.Entries(), Scan.Plan(), Layout, Pool)
 }
 
@@ -63,8 +69,11 @@ fn Scatter<'a, R, V>(
 ) -> Result<Vec<Option<V>>, RemapError<R::SourceKey, R::DestinationKey>>
 where
 	R: RemapDescriptor + Sync,
+
 	R::DestinationKey: DenseKey,
+
 	V: Clone + Send + Sync, {
+
 	#[cfg(not(target_family = "wasm"))]
 	{
 		if Pool.is_none() {
@@ -93,8 +102,11 @@ fn Scatter_Sequential<R, V>(
 ) -> Result<Vec<Option<V>>, RemapError<R::SourceKey, R::DestinationKey>>
 where
 	R: RemapDescriptor,
+
 	R::DestinationKey: DenseKey,
+
 	V: Clone, {
+
 	let Length = Layout.Length();
 
 	let mut Slots:Vec<usize> = Vec::with_capacity(Entries.len());
@@ -162,12 +174,16 @@ fn Scatter_Parallel<R, V>(
 ) -> Result<Vec<Option<V>>, RemapError<R::SourceKey, R::DestinationKey>>
 where
 	R: RemapDescriptor + Sync,
+
 	R::DestinationKey: DenseKey,
+
 	V: Clone + Send + Sync, {
+
 	let Length = Layout.Length();
 
 	let Results:Vec<
 		Result<usize, RemapError<R::SourceKey, R::DestinationKey>>,
+
 	> = Entries
 		.par_iter()
 		.map(|Entry| {
@@ -211,11 +227,15 @@ where
 		if Winners[*Slot]
 			.compare_exchange(
 				usize::MAX,
+
 				Index,
+
 				Ordering::Relaxed,
+
 				Ordering::Relaxed,
 			)
 			.is_err()
+
 		{
 			Collision.store(true, Ordering::Relaxed);
 		}

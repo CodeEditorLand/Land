@@ -30,6 +30,7 @@ pub mod Text;
 /// One refusal: a kind and its detail.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct KernelRefusal {
+
 	/// The refusal class.
 	pub Kind: Kind::RefusalKindEnum,
 

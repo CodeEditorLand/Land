@@ -21,6 +21,7 @@
 
 /// The source with a blank line after every boundary that earns one.
 pub fn Fn(Source:&str) -> String {
+
 	let Lines:Vec<&str> = Source.split('\n').collect();
 
 	let Starts = super::Starts::Fn(&Lines);
@@ -30,7 +31,9 @@ pub fn Fn(Source:&str) -> String {
 
 		let First = Syntactic::TypeScript::Parse::Tokens::Fn(
 			&Allocator,
+
 			Source,
+
 			SourceType::ts(),
 		);
 
@@ -41,7 +44,9 @@ pub fn Fn(Source:&str) -> String {
 
 			let Second = Syntactic::TypeScript::Parse::Tokens::Fn(
 				&Allocator,
+
 				Source,
+
 				SourceType::tsx(),
 			);
 
@@ -61,6 +66,7 @@ pub fn Fn(Source:&str) -> String {
 		if !State.Block && !One.String {
 			super::super::Step::Fn(
 				&mut State,
+
 				&super::super::Scan::BlankScan {
 					Paren:One.Paren,
 
@@ -91,8 +97,11 @@ pub fn Fn(Source:&str) -> String {
 
 		if super::super::Insert::Fn(
 			&State,
+
 			One.Last,
+
 			Lines[Index + 1],
+
 			super::OpenBraceMaxDepth::Const,
 		) {
 			Out.push("");

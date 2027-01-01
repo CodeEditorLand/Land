@@ -23,10 +23,12 @@ use std::sync::Mutex;
 use bbtree::unsync::BBTreeMap;
 
 use super::{EndpointStats, Observation, ObservationReport, ResultKind};
+
 use crate::Ring;
 
 /// Mutable state protected by the ledger mutex.
 struct State {
+
 	/// Retained endpoint names oldest first.
 	order:Ring<String>,
 
@@ -54,17 +56,20 @@ struct State {
 
 /// A bounded observation ledger keyed by endpoint name.
 pub struct Ledger {
+
 	/// Guarded bounded state.
 	inner:Mutex<State>,
 }
 
 impl std::fmt::Debug for Ledger {
+
 	fn fmt(&self, formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		formatter.debug_struct("Ledger").finish_non_exhaustive()
 	}
 }
 
 impl Ledger {
+
 	/// Build a ledger retaining at most `capacity` distinct endpoints.
 	pub fn new(capacity:usize) -> Self {
 		Self {
@@ -136,6 +141,7 @@ impl Ledger {
 			if state.order.len() >= state.order.capacity() {
 				if let Some(evicted) =
 					state.order.push(observation.endpoint.clone())
+
 				{
 					state.entries.remove(&evicted);
 
@@ -209,6 +215,7 @@ impl Ledger {
 #[cfg(test)]
 mod Tests {
 	use super::*;
+
 	use crate::Routing::{Fidelity, Route};
 
 	#[test]
@@ -228,9 +235,13 @@ mod Tests {
 
 		Ledger.record(&Observation::new(
 			"endpoint:poisoned",
+
 			Route::Native,
+
 			"native:poisoned",
+
 			Fidelity::Exact,
+
 			ResultKind::Delivered,
 		));
 
@@ -241,9 +252,13 @@ mod Tests {
 		// Outcome additivity and highest-fidelity ownership per retained endpoint.
 		Ledger.record(&Observation::new(
 			"endpoint:poisoned",
+
 			Route::Delegate,
+
 			"delegate:poisoned",
+
 			Fidelity::Degraded,
+
 			ResultKind::Gap,
 		));
 

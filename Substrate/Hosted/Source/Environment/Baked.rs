@@ -25,11 +25,13 @@
 /// One immutable build-baked environment snapshot.
 #[derive(Clone, Copy, Debug)]
 pub struct Snapshot {
+
 	/// Sorted `(Key, Value)` rows baked by the consuming crate's build script.
 	Rows:&'static [(&'static str, &'static str)],
 }
 
 impl Snapshot {
+
 	/// Bind a generated row table as the baked snapshot.
 	pub const fn New(Rows:&'static [(&'static str, &'static str)]) -> Self {
 		Self { Rows }

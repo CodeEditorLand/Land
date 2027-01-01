@@ -3,6 +3,7 @@
 /// The effect intent a `Commit` returns; the caller performs the write.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ContractCommit {
+
 	/// Whether the rendered bytes differ from the source.
 	pub Changed:bool,
 
@@ -16,6 +17,7 @@ pub struct ContractCommit {
 use std::path::Path;
 
 use oxc_allocator::Allocator;
+
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -41,5 +43,7 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
+
 use oxc_codegen::Codegen;
+
 use oxc_span::{GetSpan, SPAN, SourceType};

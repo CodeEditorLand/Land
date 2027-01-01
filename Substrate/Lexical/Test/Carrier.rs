@@ -2,10 +2,14 @@
 
 #[test]
 fn Block_Row_Is_Canonical_Container() {
+
 	let Declaration = Lexical::Declare::Block::Declaration::New::Fn(
 		true,
+
 		String::from("A"),
+
 		Vec::new(),
+
 		Lexical::Declare::Block::Body::BlockBodyEnumType::Template(Vec::new()),
 	);
 
@@ -32,10 +36,14 @@ fn Block_Row_Is_Canonical_Container() {
 
 #[test]
 fn Declaration_And_Table_Rows_Are_Canonical_Containers() {
+
 	let Empty_Declaration = Lexical::Declare::Block::Declaration::New::Fn(
 		false,
+
 		String::from("Shape"),
+
 		Vec::new(),
+
 		Lexical::Declare::Block::Body::BlockBodyEnumType::Pipe(Vec::new()),
 	);
 
@@ -45,8 +53,11 @@ fn Declaration_And_Table_Rows_Are_Canonical_Containers() {
 
 	let Table = Lexical::Pipeline::Table::New::Fn(
 		false,
+
 		None,
+
 		Vec::new(),
+
 		vec![Lexical::Pipeline::Table::Shape::TableShapeRow {
 			Composition:String::from("template"),
 			ID:1,
@@ -67,9 +78,11 @@ fn Declaration_And_Table_Rows_Are_Canonical_Containers() {
 
 #[test]
 fn Row_Validation_Refuses_Empty_Domain_Identity() {
+
 	assert!(
 		Lexical::Declare::Block::BlockKind::Row_Of(
 			String::from("block/local"),
+
 			Lexical::Declare::Block::DeclareBlockBody {
 				Entry:Vec::new(),
 				Local:true,
@@ -83,6 +96,7 @@ fn Row_Validation_Refuses_Empty_Domain_Identity() {
 	assert!(
 		Lexical::Declare::Block::Declaration::DeclarationKind::Row_Of(
 			String::from("atom/"),
+
 			Lexical::Declare::Block::Declaration::Body {
 				Body:Lexical::Declare::Block::Body::BlockBodyEnumType::Template(
 					Vec::new(),
@@ -99,6 +113,7 @@ fn Row_Validation_Refuses_Empty_Domain_Identity() {
 	assert!(
 		Lexical::Pipeline::Table::TableKind::Row_Of(
 			String::from("table/shared/empty"),
+
 			Lexical::Pipeline::Table::Body {
 				Atom:Vec::new(),
 				Local:false,

@@ -26,6 +26,7 @@
 /// and `DIGEST` matches the `|`-joined cells. A mismatch is a failed
 /// settlement.
 pub fn Fn(Text:&str) -> Result<(usize, String, Vec<Vec<String>>), String> {
+
 	let File = syn::parse_file(Text).map_err(|Each| {
 		format!("fold: generated text does not parse: {Each}")
 	})?;
@@ -232,6 +233,7 @@ pub fn Fn(Text:&str) -> Result<(usize, String, Vec<Vec<String>>), String> {
 	if Count != Rows.len() {
 		return Err(format!(
 			"fold: COUNT {Count} does not match {} folded rows",
+
 			Rows.len()
 		));
 	}
@@ -294,9 +296,13 @@ mod Tests {
 	fn Refuse_Malformed_Registry_Shapes() {
 		let Cases:[(String, &str); 5] = [
 			(Generated(1, "a|b", r#"("a", "b"), 42"#), "not a tuple"),
+
 			(Generated(1, "a|b", r#"("a", compute())"#), "neither a string, an integer nor a bool"),
+
 			("pub const DIGEST:&str = \"x\";\npub const COUNT:&str = \"1\";\npub const ALL:&[(&str, &str)] = &[(\"a\", \"b\")];\n".to_string(), "COUNT is not an integer literal"),
+
 			("pub const DIGEST:usize = 1;\npub const COUNT:usize = 0;\npub const ALL:&[(&str, &str)] = &[];\n".to_string(), "DIGEST is not a string literal"),
+
 			("pub const DIGEST:&str = \"x\";\npub const COUNT:usize = 0;\npub const ALL:&[(&str, &str)] = OTHER;\n".to_string(), "ALL is not an array literal"),
 		];
 
@@ -315,7 +321,9 @@ mod Tests {
 
 		for (Name, Extra) in [
 			("COUNT", "pub const COUNT:usize = 0;\n"),
+
 			("DIGEST", "pub const DIGEST:&str = \"x\";\n"),
+
 			("ALL", "pub const ALL:&[(&str, &str)] = &[];\n"),
 		] {
 			let Fault = super::Fn(&format!("{Base}{Extra}"))

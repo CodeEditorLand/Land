@@ -11,6 +11,7 @@
 
 /// Verify the Lock rows.
 pub fn Fn(Store:&Path) -> Result<String, String> {
+
 	crate::Build::Lock::Verify::Fn(Store)?;
 
 	let Count = crate::Build::Lock::Read(Store)?.len();

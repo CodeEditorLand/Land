@@ -32,6 +32,7 @@
 /// Where the one read sits, and whether its replacement must be wrapped.
 #[derive(Debug, Clone)]
 pub struct LocateFind {
+
 	/// The span of the identifier token that is the read.
 	pub Span:Span,
 

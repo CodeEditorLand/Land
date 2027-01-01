@@ -12,10 +12,13 @@
 
 /// Check that the record names its shape and call site.
 pub fn Fn(Record:&super::Struct) -> Result<(), String> {
+
 	if Record.Body.Fields.len() != super::FIELD_COUNT {
 		return Err(format!(
 			"expansion record has {} fields; expected {}",
+
 			Record.Body.Fields.len(),
+
 			super::FIELD_COUNT
 		));
 	}
@@ -29,6 +32,7 @@ pub fn Fn(Record:&super::Struct) -> Result<(), String> {
 	if super::Here(Record).is_empty() {
 		return Err(format!(
 			"expansion record for `{}` has no call-site path",
+
 			super::Shape(Record)
 		));
 	}

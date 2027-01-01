@@ -2,14 +2,20 @@
 
 #[test]
 fn Fn() {
+
 	let R = Receipt::New::Fn(
 		Invocation::New::Fn(Activation::New_With::Fn(
 			Cue::New::Fn("build", Machine::ActivationMachine::Build),
+
 			Guard::New::Fn("allowed", true),
+
 			State::ActivationStateEnum::Active,
+
 			Reason::ActivationReason::Allowed,
 		)),
+
 		Outcome::ActivationOutcomeEnum::Completed,
+
 		"evidence",
 	);
 

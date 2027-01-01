@@ -18,6 +18,7 @@
 /// One derived-knowledge row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DerivedRowType {
+
 	/// The derivation kind that owns the row.
 	pub Kind:Kind::DerivedKindEnum,
 
@@ -36,11 +37,13 @@ pub struct DerivedRowType {
 }
 
 impl DerivedRowType {
+
 	/// Validate identity, provenance, digest shape and unique column names.
 	pub fn Validate(&self) -> Result<(), String> {
 		if self.Key.is_empty() {
 			return Err(format!(
 				"a derived `{}` row needs a key",
+
 				self.Kind.Name()
 			));
 		}
@@ -48,19 +51,23 @@ impl DerivedRowType {
 		if self.Provenance.is_empty() {
 			return Err(format!(
 				"derived row `{}` needs a provenance",
+
 				self.Key
 			));
 		}
 
 		if !self.Source_Digest.is_empty()
+
 			&& (self.Source_Digest.len() != 64
 				|| !self
 					.Source_Digest
 					.bytes()
 					.all(|Each| Each.is_ascii_hexdigit()))
+
 		{
 			return Err(format!(
 				"derived row `{}` source digest must be 64 hex characters or empty",
+
 				self.Key
 			));
 		}
@@ -69,6 +76,7 @@ impl DerivedRowType {
 			if Each.Name.is_empty() {
 				return Err(format!(
 					"derived row `{}` has an unnamed column",
+
 					self.Key
 				));
 			}
@@ -76,9 +84,11 @@ impl DerivedRowType {
 			if self.Values[..Index]
 				.iter()
 				.any(|Previous| Previous.Name == Each.Name)
+
 			{
 				return Err(format!(
 					"derived row `{}` repeats column `{}`",
+
 					self.Key, Each.Name
 				));
 			}
@@ -169,6 +179,7 @@ impl DerivedRowType {
 
 			if let Some(Status) =
 				Carrier::NoticeStatus::From_Str(Text.as_str())
+
 			{
 				return Status;
 			}
@@ -274,16 +285,27 @@ impl DerivedRowType {
 
 				Source:String::new(),
 			},
+
 			Carrier::ContainerMeasure::default(),
+
 			Carrier::ContextFields::default(),
+
 			Carrier::LinkFields::default(),
+
 			Carrier::AbilityFields::default(),
+
 			Carrier::ViewFields::default(),
+
 			Carrier::StoreFields::default(),
+
 			Carrier::LayoutFields::default(),
+
 			Carrier::WireFields::default(),
+
 			Carrier::ShapeFields::default(),
+
 			Carrier::Channel::default(),
+
 			Vec::new(),
 		);
 
@@ -306,6 +328,7 @@ pub mod Body {
 pub struct DerivedSubject;
 
 impl Carrier::Kind for DerivedSubject {
+
 	type Body = Body::RowBodyRow;
 
 	type Status = Carrier::NoticeStatus::Enum;
@@ -349,6 +372,7 @@ mod Tests {
 	use super::DerivedRowType;
 
 	use crate::Derived::{Column, Kind, Value};
+
 	use Carrier::{FacetRow, NoticeFacet, NoticeStatus};
 
 	fn Row() -> DerivedRowType {
@@ -359,10 +383,15 @@ mod Tests {
 
 			Values:vec![
 				Column::DerivedColumn { Name:String::from("Text"), Value:Value::DerivedValueEnum::Text(String::from("hello")) },
+
 				Column::DerivedColumn { Name:String::from("Number"), Value:Value::DerivedValueEnum::Unsigned(42) },
+
 				Column::DerivedColumn { Name:String::from("Flag"), Value:Value::DerivedValueEnum::Flag(true) },
+
 				Column::DerivedColumn { Name:String::from("List"), Value:Value::DerivedValueEnum::TextList(vec![String::from("a"), String::from("b")]) },
+
 				Column::DerivedColumn { Name:String::from("Status"), Value:Value::DerivedValueEnum::Text(String::from("Verified")) },
+
 				Column::DerivedColumn { Name:String::from("Metadata"), Value:Value::DerivedValueEnum::Text(String::from("kind=protocol")) },
 			],
 
@@ -467,22 +496,31 @@ mod Tests {
 		let Row = Row();
 
 		assert_eq!(Row.Column_Text("Text"), "hello");
+
 		assert_eq!(Row.Column_Text("Number"), "");
+
 		assert_eq!(Row.Column_Text("Missing"), "");
 
 		assert_eq!(Row.Column_Unsigned("Number"), 42);
+
 		assert_eq!(Row.Column_Unsigned("Text"), 0);
+
 		assert_eq!(Row.Column_Unsigned("Missing"), 0);
 
 		assert_eq!(Row.Column_Flag("Flag"), Some(true));
+
 		assert_eq!(Row.Column_Flag("Text"), None);
+
 		assert_eq!(Row.Column_Flag("Missing"), None);
 
 		assert_eq!(Row.Column_List("List"), vec![String::from("a"), String::from("b")]);
+
 		assert!(Row.Column_List("Text").is_empty());
+
 		assert!(Row.Column_List("Missing").is_empty());
 
 		assert!(matches!(Row.Column("Text"), Some(Value::DerivedValueEnum::Text(_))));
+
 		assert!(Row.Column("Missing").is_none());
 	}
 
@@ -501,6 +539,7 @@ mod Tests {
 		for Value in ["one", "two"] {
 			let Row = Carrier::Facet::From_Body(
 				String::from("facet/metadata"),
+
 				FacetRow::Struct {
 					ID:String::from("facet/metadata"),
 					Facet:NoticeFacet::Enum::Metadata,

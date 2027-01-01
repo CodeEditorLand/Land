@@ -16,6 +16,7 @@
 /// One declared column: its name and the value shapes a producer may emit.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SchemaColumnType {
+
 	/// The column name written into `Derived::Column::Type::Name`.
 	pub Name:&'static str,
 
@@ -42,26 +43,31 @@ pub const TEXT_OR_FLAG_SHAPES:&[Shape::SchemaShapeEnum] =
 
 /// Declare a text column.
 pub const fn Text(Name:&'static str) -> SchemaColumnType {
+
 	SchemaColumnType { Name, Shapes:TEXT_SHAPES }
 }
 
 /// Declare a flag column.
 pub const fn Flag(Name:&'static str) -> SchemaColumnType {
+
 	SchemaColumnType { Name, Shapes:FLAG_SHAPES }
 }
 
 /// Declare an unsigned column.
 pub const fn Unsigned(Name:&'static str) -> SchemaColumnType {
+
 	SchemaColumnType { Name, Shapes:UNSIGNED_SHAPES }
 }
 
 /// Declare a text-list column.
 pub const fn TextList(Name:&'static str) -> SchemaColumnType {
+
 	SchemaColumnType { Name, Shapes:TEXT_LIST_SHAPES }
 }
 
 /// Declare a column that may be text or a flag.
 pub const fn Text_Or_Flag(Name:&'static str) -> SchemaColumnType {
+
 	SchemaColumnType { Name, Shapes:TEXT_OR_FLAG_SHAPES }
 }
 

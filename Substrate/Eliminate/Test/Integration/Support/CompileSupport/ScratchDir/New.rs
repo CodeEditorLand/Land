@@ -1,11 +1,13 @@
 //! # Eliminate::Test::Integration::Support::CompileSupport::ScratchDir::New: Create a fresh scratch directory tagged with `Label`.
 
 impl super::ScratchDirectory {
+
 	pub fn New(Label:&str) -> Self {
 		static Next:AtomicU64 = AtomicU64::new(0);
 
 		let At = TestSupport::Scratch::Dir::Fn(
 			"Maintain-eliminate",
+
 			&format!("{}-{Label}", Next.fetch_add(1, Ordering::Relaxed)),
 		);
 

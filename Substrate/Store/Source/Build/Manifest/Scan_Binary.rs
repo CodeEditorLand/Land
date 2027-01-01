@@ -3,6 +3,7 @@
 /// Measure a binary against forbidden tokens (plain Rust byte scan streamed in
 /// bounded chunks, no tool).
 pub fn Fn(File:&Path, Forbidden:&[String]) -> Result<Vec<String>, String> {
+
 	let Needles:Vec<&str> = Forbidden.iter().map(String::as_str).collect();
 
 	let (_, Found) =

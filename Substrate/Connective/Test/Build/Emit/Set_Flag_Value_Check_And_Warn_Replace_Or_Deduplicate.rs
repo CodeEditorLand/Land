@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let mut Record = Build::New();
 
 	Record.Set("LAND_MODE", "first");
@@ -28,13 +29,16 @@ fn Fn() {
 
 	assert_eq!(
 		Record.Env,
+
 		vec![(String::from("LAND_MODE"), String::from("second"))]
 	);
 
 	assert_eq!(
 		Record.Cfg,
+
 		vec![
 			(String::from("feature_a"), None),
+
 			(String::from("feature_b"), Some(String::from("slow"))),
 		]
 	);

@@ -19,6 +19,7 @@
 /// One cross-shard consistency finding.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Mismatch {
+
 	pub Shard:String,
 
 	pub Family:String,
@@ -28,6 +29,7 @@ pub struct Mismatch {
 
 /// Verify the shard partition and every sealed shard manifest.
 pub fn Fn(Store:&Path) -> Result<Vec<Mismatch>, String> {
+
 	let _Scope = crate::Foundation::Family::Snapshot::Read_Scope::Enter(Store)?;
 
 	let mut Out:Vec<Mismatch> = Vec::new();
@@ -83,6 +85,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Mismatch>, String> {
 
 						Reason:format!(
 							"manifest names shard `{}`",
+
 							Stored.Shard
 						),
 					});
@@ -96,6 +99,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Mismatch>, String> {
 
 						Reason:format!(
 							"sealed families={} actual={Members}",
+
 							Stored.Families
 						),
 					});
@@ -109,6 +113,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Mismatch>, String> {
 
 						Reason:format!(
 							"sealed={} actual={Computed}",
+
 							Stored.Digest
 						),
 					});

@@ -11,5 +11,6 @@
 
 /// The text with the em quad written as the entity the source carries.
 pub(in crate::Markdown::Table::Format) fn Fn(Text:&str) -> String {
+
 	Text.replace(super::Quad::Const, super::Entity::Const)
 }

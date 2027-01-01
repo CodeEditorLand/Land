@@ -5,6 +5,7 @@
 //! - `Fn` provides the `Command_Row` fixture.
 
 pub fn Fn(ID:&str) -> LibraryStore::Contract::Command::Type {
+
 	LibraryStore::Contract::Command::Type {
 		ID:String::from(ID),
 

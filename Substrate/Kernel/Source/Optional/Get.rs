@@ -10,6 +10,7 @@
 //! - Borrows; does not consume.
 
 impl<T> KernelOptional<T> {
+
 	/// Borrow the held value.
 	pub fn Get(&self) -> Option<&T> {
 		match self {

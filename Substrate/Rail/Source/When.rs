@@ -11,6 +11,7 @@
 
 /// Wrap an item in `#[cfg(<flag>)]` for the named capability.
 pub(crate) fn Fn(Attr: TokenStream, Item: TokenStream) -> TokenStream {
+
 	let Path = Compositional::Recover! {
 		Result: syn::parse::<LitStr>(Attr),
 
@@ -35,8 +36,11 @@ pub(crate) fn Fn(Attr: TokenStream, Item: TokenStream) -> TokenStream {
 }
 
 use proc_macro::TokenStream;
+
 use proc_macro2::{Ident, TokenStream as TokenStream2};
+
 use quote::quote;
+
 use syn::LitStr;
 
 use crate::{

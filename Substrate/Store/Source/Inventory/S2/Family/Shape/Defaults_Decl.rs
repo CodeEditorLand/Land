@@ -2,6 +2,7 @@
 
 /// The stored seed shape: the `Texted` lexeme, at the face-0 root cell.
 pub(super) fn Fn() -> Vec<Type> {
+
 	let Root = S2Root::Fn();
 
 	let mut Row = Type {

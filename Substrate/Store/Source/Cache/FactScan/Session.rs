@@ -92,6 +92,7 @@
 
 /// The held handle of one fact-scan cache database.
 pub struct FactScanSession {
+
 	Inner:Inner,
 
 	Pending:Mutex<Pending>,
@@ -104,12 +105,14 @@ pub struct FactScanSession {
 }
 
 enum Inner {
+
 	Write(Tabular::Storage::Open::Access::Write_Db::AccessWrite_Db),
 
 	Read(redb::ReadOnlyDatabase),
 }
 
 struct Pending {
+
 	Records:BBTreeMap<String, Vec<u8>>,
 
 	Removed:BBTreeSet<String>,
@@ -118,6 +121,7 @@ struct Pending {
 }
 
 impl Pending {
+
 	fn New() -> Self {
 		Pending { Records:BBTreeMap::new(), Removed:BBTreeSet::new(), Bytes:0 }
 	}
@@ -127,6 +131,7 @@ impl Pending {
 pub fn Open(
 	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 ) -> Result<FactScanSession, String> {
+
 	if Configuration.Directory.as_os_str().is_empty() {
 		return Err(String::from(
 			"fact cache directory is empty; cannot open the cache database",
@@ -136,6 +141,7 @@ pub fn Open(
 	std::fs::create_dir_all(&Configuration.Directory).map_err(|Why| {
 		format!(
 			"fact cache directory {}: {Why}",
+
 			Configuration.Directory.display()
 		)
 	})?;
@@ -152,6 +158,7 @@ pub fn Open(
 pub fn Open_Advisory(
 	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 ) -> Result<FactScanSession, String> {
+
 	match Open(Configuration) {
 		Ok(Session) => Ok(Session),
 
@@ -187,6 +194,7 @@ pub fn Open_Advisory(
 }
 
 impl FactScanSession {
+
 	fn From_Write(
 		Inner:Tabular::Storage::Open::Access::Write_Db::AccessWrite_Db,
 
@@ -272,6 +280,7 @@ impl FactScanSession {
 
 		let Table = match Read
 			.open_table(Tabular::Storage::Table::Cache::FactScan::Const)
+
 		{
 			Ok(Table) => Table,
 
@@ -333,6 +342,7 @@ impl FactScanSession {
 		if let Some(Stored) = self.Stored_Raw(Key) {
 			if super::Record::Record_Bytes(&Stored)
 				.is_some_and(|Stored| Stored == Bytes)
+
 			{
 				return Ok(false);
 			}
@@ -394,6 +404,7 @@ impl FactScanSession {
 		(self.Batch_Records > 0
 			&& Pending.Records.len() + Pending.Removed.len()
 				>= self.Batch_Records)
+
 			|| (self.Batch_Bytes > 0 && Pending.Bytes >= self.Batch_Bytes)
 	}
 
@@ -603,6 +614,7 @@ impl FactScanSession {
 
 		let Table = match Read
 			.open_table(Tabular::Storage::Table::Cache::FactScan::Const)
+
 		{
 			Ok(Table) => Table,
 
@@ -625,6 +637,7 @@ impl FactScanSession {
 
 		let Table = match Read
 			.open_table(Tabular::Storage::Table::Cache::FactScan::Const)
+
 		{
 			Ok(Table) => Table,
 
@@ -658,6 +671,7 @@ impl FactScanSession {
 
 		let Table = match Read
 			.open_table(Tabular::Storage::Table::Cache::FactScan::Const)
+
 		{
 			Ok(Table) => Table,
 
@@ -709,6 +723,7 @@ impl FactScanSession {
 
 			let Table = match Read
 				.open_table(Tabular::Storage::Table::Cache::FactScan::Const)
+
 			{
 				Ok(Table) => Table,
 
@@ -736,12 +751,15 @@ impl FactScanSession {
 
 				let Some(Bytes) =
 					super::Record::Record_Bytes(Value.value())
+
 				else {
 					continue;
 				};
 
 				if super::Record::Record_Version(Bytes, &Key)
+
 					== Some(self.Version.as_str())
+
 				{
 					Candidates.push(Key);
 				}
@@ -803,6 +821,7 @@ impl FactScanSession {
 }
 
 impl Drop for FactScanSession {
+
 	fn drop(&mut self) { let _ = self.Flush(); }
 }
 
@@ -813,5 +832,7 @@ const Default_Garbage_Chunk:usize = 256;
 use std::sync::{Mutex, MutexGuard};
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
+
 use redb::{ReadableDatabase, ReadableTable, ReadableTableMetadata};
+
 use Hosted::Time::Clock;

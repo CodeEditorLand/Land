@@ -7,6 +7,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 
 	Module:&Model::Module::ModelModule,
 ) -> Result<(), String> {
+
 	let Allocator = Allocator::default();
 
 	let Parsed =
@@ -31,6 +32,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 				if !Names.insert(Declaration.Body.Name.clone()) {
 					return Err(format!(
 						"duplicate generated declaration `{}`",
+
 						Declaration.Body.Name
 					));
 				}
@@ -42,6 +44,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 				if !Names.insert(Declaration.Body.Name.clone()) {
 					return Err(format!(
 						"duplicate generated declaration `{}`",
+
 						Declaration.Body.Name
 					));
 				}
@@ -53,6 +56,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 						if !Members.insert(Member.Body.Name.as_str()) {
 							return Err(format!(
 								"duplicate interface member `{}` in `{}`",
+
 								Member.Body.Name, Declaration.Body.Name
 							));
 						}
@@ -61,6 +65,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 			},
 
 			Model::Module::Section::ModuleSection::Text(_)
+
 			| Model::Module::Section::ModuleSection::Import(_) => {},
 		}
 	}
@@ -71,7 +76,9 @@ pub(in crate::TypeScript::Machine) fn Fn(
 use std::path::Path;
 
 use bbtree::unsync::BBTreeSet;
+
 use oxc_allocator::Allocator;
+
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -97,7 +104,9 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
+
 use oxc_codegen::Codegen;
+
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

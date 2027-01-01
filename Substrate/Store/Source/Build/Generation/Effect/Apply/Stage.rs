@@ -2,6 +2,7 @@
 
 /// The single write stage the interpreter drives.
 pub trait ApplyStageTrait {
+
 	/// Form and write `Bytes` at `At` under `Producer`; answer whether the
 	/// file changed.
 	///

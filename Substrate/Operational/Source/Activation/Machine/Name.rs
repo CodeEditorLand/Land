@@ -11,6 +11,7 @@
 
 /// The variant's declared literal.
 pub fn Fn(Machine:&super::ActivationMachine) -> &'static str {
+
 	match Machine {
 		super::ActivationMachine::Build => "build",
 

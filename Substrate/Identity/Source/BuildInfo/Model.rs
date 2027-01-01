@@ -10,6 +10,7 @@ pub const Schema_ID:&str = "land.build-info/1";
 /// `features`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Struct {
+
 	/// The schema this record was written against.
 	#[serde(rename = "schema")]
 	pub Schema:String,
@@ -49,14 +50,19 @@ pub struct Struct {
 
 // Carrier subject Kind for one build info metadata row.
 Carrier::Define_Container_Kind!(BuildInfoKind, "IdentityBuildInfo", Struct);
+
 /// Canonical Container row carrying one build info metadata row as its Body.
 pub type BuildInfoContainer = Carrier::Container<BuildInfoKind>;
+
 /// Canonical Item-role alias for one build info metadata row Container row.
 pub type BuildInfoNotice = Carrier::Notice<BuildInfoKind>;
+
 impl Struct {
+
 	/// Wraps one build info metadata row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> BuildInfoContainer {
 		BuildInfoContainer::From_Body(NoticeID.into(), self.clone())

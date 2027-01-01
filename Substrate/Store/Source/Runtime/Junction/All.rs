@@ -2,6 +2,7 @@
 
 /// Resolve every need against the store, reading the artefact table once.
 pub fn Fn(Store:&Path, Needs:&[Need<'_>]) -> Result<Board::JunctionBoard, String> {
+
 	let Artefacts = crate::Runtime::Ask::Fn(Store)?;
 
 	let Published = Artefacts.len();

@@ -1,6 +1,7 @@
 //! # Syntactic::TypeScript::Machine::Impl::Module: Module
 
 impl super::super::super::TypeScriptMachine {
+
 	/// Render one whole module from typed declarations and authored text
 	/// sections, parse it with OXC and refuse a diagnostic, a duplicate name or
 	/// a malformed interface member, then type-check it through
@@ -17,6 +18,7 @@ impl super::super::super::TypeScriptMachine {
 use std::path::Path;
 
 use oxc_allocator::Allocator;
+
 use oxc_ast::{
 	ast::{
 		Argument,
@@ -42,7 +44,9 @@ use oxc_ast::{
 	},
 	builder::AstBuilder,
 };
+
 use oxc_codegen::Codegen;
+
 use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{

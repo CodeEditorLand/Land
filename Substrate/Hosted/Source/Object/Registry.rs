@@ -43,6 +43,7 @@ use super::{
 /// Entries, DOM associations, sequence and counters protected by one mutex.
 #[derive(Debug)]
 struct State<Value> {
+
 	/// Owned objects in ascending key order.
 	Entries:BBTreeMap<Key, Entry<Value>>,
 
@@ -59,11 +60,13 @@ struct State<Value> {
 /// One ordered, thread-safe per-object ownership ledger.
 #[derive(Debug)]
 pub struct Registry<Value = ()> {
+
 	/// Ledger state under one lock.
 	State:Mutex<State<Value>>,
 }
 
 impl<Value> Registry<Value> {
+
 	/// Creates an empty ledger.
 	pub const fn New() -> Self {
 		Self {
@@ -171,6 +174,7 @@ impl<Value> Registry<Value> {
 
 		State.Entries.insert(
 			Key.clone(),
+
 			Entry {
 				Key:Key.clone(),
 
@@ -247,6 +251,7 @@ impl<Value> Registry<Value> {
 
 		State.Entries.insert(
 			Key.clone(),
+
 			Entry {
 				Key:Key.clone(),
 
@@ -717,5 +722,6 @@ impl<Value> Registry<Value> {
 }
 
 impl<Value> Default for Registry<Value> {
+
 	fn default() -> Self { Self::New() }
 }

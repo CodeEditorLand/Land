@@ -12,6 +12,7 @@
 
 /// Project every captured stage record into its canonical Container row.
 pub fn Fn() -> Vec<super::RecordRow> {
+
 	super::CAPTURED
 		.lock()
 		.unwrap_or_else(|Each| Each.into_inner())

@@ -101,8 +101,11 @@ Family! {
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.ID.is_empty()
+
 			|| Each.Kind.is_empty()
+
 			|| Each.Provenance.is_empty()
+
 		{
 			return Err(String::from(
 				"a container needs an id, a kind and a provenance",
@@ -110,14 +113,17 @@ Family! {
 		}
 
 		if !Each.SourceDigest.is_empty()
+
 			&& (Each.SourceDigest.len() != 64
 				|| !Each
 					.SourceDigest
 					.bytes()
 					.all(|Byte| Byte.is_ascii_hexdigit()))
+
 		{
 			return Err(format!(
 				"container `{}` source digest must be 64 hex characters or empty",
+
 				Each.ID
 			));
 		}
@@ -126,6 +132,7 @@ Family! {
 			if Facet.ID.is_empty() || Facet.Name.is_empty() {
 				return Err(format!(
 					"container `{}` carries a facet without an id or a name",
+
 					Each.ID
 				));
 			}
@@ -133,6 +140,7 @@ Family! {
 			if !Facet.Subject.is_empty() && Facet.Subject != Each.ID {
 				return Err(format!(
 					"container `{}` carries facet `{}` for subject `{}`",
+
 					Each.ID, Facet.ID, Facet.Subject
 				));
 			}
@@ -146,6 +154,7 @@ Family! {
 
 /// Every Container row of one subject Kind label, in key order.
 pub fn For_Kind(Store:&std::path::Path, Kind:&str) -> Result<Vec<Type>, String> {
+
 	Ok(Read(Store)?
 		.into_iter()
 		.filter(|Each| Each.Kind == Kind)

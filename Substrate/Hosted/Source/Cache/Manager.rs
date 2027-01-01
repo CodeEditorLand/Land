@@ -96,6 +96,7 @@ static NEXT:AtomicU64 = AtomicU64::new(0);
 /// Result of one typed cache lookup.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Read<Value> {
+
 	/// The entry matched the full key identity and decoded.
 	Hit(Value),
 
@@ -112,6 +113,7 @@ pub enum Read<Value> {
 /// Result of one guarded single-entry eviction.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Evict {
+
 	/// The entry existed and was removed.
 	Removed,
 
@@ -131,10 +133,12 @@ pub enum Evict {
 /// Shared typed cache manager for one root and policy.
 #[derive(Clone)]
 pub struct Manager {
+
 	Inner:Arc<Inner>,
 }
 
 struct Inner {
+
 	Root:PathBuf,
 
 	Policy:Policy,
@@ -143,6 +147,7 @@ struct Inner {
 }
 
 impl Drop for Inner {
+
 	fn drop(&mut self) {
 		if let Retention::Session(ID) = &self.Policy.Retention {
 			let _ = std::fs::remove_file(Self::Session_Marker(&self.Root, ID));
@@ -151,12 +156,14 @@ impl Drop for Inner {
 }
 
 impl Inner {
+
 	fn Session_Marker(Root:&Path, ID:&str) -> PathBuf {
 		Root.join(Session_Directory).join(format!("{ID}.session"))
 	}
 }
 
 struct Candidate {
+
 	Updated:u64,
 
 	Bytes:u64,
@@ -171,6 +178,7 @@ struct Candidate {
 }
 
 impl Manager {
+
 	/// Open a manager for `Root` under `Policy`, creating a session marker when
 	/// session retention is selected.
 	pub fn New(Root:impl Into<PathBuf>, Policy:Policy) -> Manager {
@@ -183,6 +191,7 @@ impl Manager {
 				if let Err(Why) = std::fs::create_dir_all(Parent) {
 					crate::BestEffort_Stderr!(
 						"cache session marker directory {}: {Why}\n",
+
 						Parent.display()
 					);
 				}
@@ -191,6 +200,7 @@ impl Manager {
 			if let Err(Why) = std::fs::write(&Marker, b"session\n") {
 				crate::BestEffort_Stderr!(
 					"cache session marker {}: {Why}\n",
+
 					Marker.display()
 				);
 			}
@@ -263,8 +273,11 @@ impl Manager {
 
 		let Temp = Parent.join(format!(
 			"{Temp_Prefix}{}.{}.{}.tmp",
+
 			Key.Slot_Of(),
+
 			std::process::id(),
+
 			NEXT.fetch_add(1, Ordering::Relaxed)
 		));
 
@@ -308,6 +321,7 @@ impl Manager {
 
 				return Err(format!(
 					"publish {}: {Cause}; retry: {Again}",
+
 					At.display()
 				));
 			}
@@ -412,6 +426,7 @@ impl Manager {
 
 		for Path in Files {
 			let Some(Name) = Path.file_name().and_then(|Value| Value.to_str())
+
 			else {
 				continue;
 			};
@@ -425,6 +440,7 @@ impl Manager {
 			};
 
 			let Ok(Entry) = Envelope::Decode_From(std::io::BufReader::new(File))
+
 			else {
 				continue;
 			};
@@ -446,8 +462,11 @@ impl Manager {
 	pub fn Refresh(&self, Key:&Key) -> bool {
 		let Some(_Guard) = Lock::Acquire(
 			&self.Inner.Root,
+
 			Lock_File,
+
 			std::time::Duration::ZERO,
+
 			self.Inner.Policy.Limits.Lock_Stale,
 		) else {
 			return false;
@@ -460,6 +479,7 @@ impl Manager {
 		};
 
 		let Ok(Entry) = Envelope::Decode_From(std::io::BufReader::new(File))
+
 		else {
 			return false;
 		};
@@ -484,7 +504,9 @@ impl Manager {
 	pub fn Lease(&self, Key:&Key) -> Option<Lease::Guard> {
 		Lease::Acquire(
 			&self.Inner.Root,
+
 			&Key.Slot_Of(),
+
 			self.Inner.Policy.Lease_Ttl,
 		)
 	}
@@ -561,6 +583,7 @@ impl Manager {
 		if let Retention::Session(ID) = &self.Inner.Policy.Retention {
 			let _ = std::fs::remove_file(Inner::Session_Marker(
 				&self.Inner.Root,
+
 				ID,
 			));
 		}
@@ -578,7 +601,9 @@ impl Manager {
 
 		for Path in Files {
 			if Path.extension().and_then(|Value| Value.to_str())
+
 				!= Some("entry")
+
 			{
 				continue;
 			}
@@ -599,8 +624,11 @@ impl Manager {
 	fn Lock(&self) -> Option<Lock> {
 		Lock::Acquire(
 			&self.Inner.Root,
+
 			Lock_File,
+
 			self.Inner.Policy.Limits.Lock_Wait,
+
 			self.Inner.Policy.Limits.Lock_Stale,
 		)
 	}
@@ -612,6 +640,7 @@ impl Manager {
 
 			Some(ID) => {
 				!Valid_Identifier(ID)
+
 					|| !Inner::Session_Marker(&self.Inner.Root, ID).is_file()
 			},
 		}
@@ -635,6 +664,7 @@ impl Manager {
 
 		for Path in Files {
 			let Some(Name) = Path.file_name().and_then(|Value| Value.to_str())
+
 			else {
 				continue;
 			};
@@ -652,6 +682,7 @@ impl Manager {
 			let Bytes = File.metadata().map(|Meta| Meta.len()).unwrap_or(0);
 
 			let Ok(Entry) = Envelope::Decode_From(std::io::BufReader::new(File))
+
 			else {
 				if std::fs::remove_file(&Path).is_ok() {
 					self.Inner
@@ -676,7 +707,9 @@ impl Manager {
 
 			let Leased = Lease::Active(
 				&self.Inner.Root,
+
 				&Slot,
+
 				self.Inner.Policy.Lease_Ttl,
 			);
 
@@ -761,7 +794,9 @@ impl Manager {
 			if Each.Leased
 				|| Lease::Active(
 					&self.Inner.Root,
+
 					&Each.Slot,
+
 					self.Inner.Policy.Lease_Ttl,
 				) {
 				if !Each.Leased {
@@ -813,6 +848,7 @@ impl Manager {
 
 		for Path in Files {
 			let Some(Name) = Path.file_name().and_then(|Value| Value.to_str())
+
 			else {
 				continue;
 			};
@@ -828,6 +864,7 @@ impl Manager {
 			};
 
 			let Ok(Entry) = Envelope::Decode_From(std::io::BufReader::new(File))
+
 			else {
 				if std::fs::remove_file(&Path).is_ok() {
 					self.Inner
@@ -852,7 +889,9 @@ impl Manager {
 
 			if Lease::Active(
 				&self.Inner.Root,
+
 				&Slot,
+
 				self.Inner.Policy.Lease_Ttl,
 			) {
 				self.Inner
@@ -893,7 +932,9 @@ impl Manager {
 		for Directory in Directories {
 			Removed += Sweep_Temps::Fn(
 				&Directory,
+
 				Temp_Prefix,
+
 				self.Inner.Policy.Limits.Temp_Grace,
 			);
 		}
@@ -907,6 +948,7 @@ fn Now_Millis() -> u64 { crate::Time::Now_Millis::Fn() }
 
 /// Collect `Directory` and every subdirectory below it into `Out`.
 fn Walk_Directories(Directory:&Path, Out:&mut Vec<PathBuf>) {
+
 	if !Directory.is_dir() {
 		return;
 	}

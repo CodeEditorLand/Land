@@ -27,6 +27,7 @@
 /// One standard stream of a supervised child.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Log_Stream {
+
 	/// Standard output.
 	Stdout,
 
@@ -35,6 +36,7 @@ pub enum Log_Stream {
 }
 
 impl Log_Stream {
+
 	/// Stable lowercase label for log prefixes and records.
 	pub fn Label(&self) -> &'static str {
 		match self {
@@ -48,6 +50,7 @@ impl Log_Stream {
 /// One correlated log line from a supervised child.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Log_Record {
+
 	/// Stable child identity.
 	pub Name:String,
 
@@ -78,6 +81,7 @@ pub(crate) fn Push_Log_Chunk(
 
 	Limit:usize,
 ) -> Vec<String> {
+
 	let mut Lines = Vec::new();
 
 	Pending.extend_from_slice(Chunk);
@@ -107,6 +111,7 @@ pub(crate) fn Push_Log_Chunk(
 
 /// Returns the final partial line at end of stream, if any.
 pub(crate) fn Flush_Log_Pending(Pending:&mut Vec<u8>) -> Option<String> {
+
 	if Pending.is_empty() {
 		return None;
 	}
@@ -126,6 +131,7 @@ mod Test {
 
 		assert_eq!(
 			Push_Log_Chunk(&mut Pending, b"first\r\nsec", 1024),
+
 			vec![String::from("first")]
 		);
 
@@ -133,6 +139,7 @@ mod Test {
 
 		assert_eq!(
 			Push_Log_Chunk(&mut Pending, b"ond\n\nlast", 1024),
+
 			vec![String::from("second"), String::new()]
 		);
 
@@ -151,6 +158,7 @@ mod Test {
 
 		assert_eq!(
 			Push_Log_Chunk(&mut Pending, b"abcdef", 4),
+
 			vec![String::from("abcd")]
 		);
 
@@ -158,6 +166,7 @@ mod Test {
 
 		assert_eq!(
 			Push_Log_Chunk(&mut Pending, b"gh\n", 4),
+
 			vec![String::from("efgh")]
 		);
 

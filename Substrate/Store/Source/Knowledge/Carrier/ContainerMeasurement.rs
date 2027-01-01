@@ -70,8 +70,11 @@ Family! {
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.ID.is_empty()
+
 			|| Each.Subject.is_empty()
+
 			|| Each.Provenance.is_empty()
+
 		{
 			return Err(String::from(
 				"a container measurement needs an id, a subject and a provenance",
@@ -83,14 +86,17 @@ Family! {
 		Each.Score.Validate()?;
 
 		if !Each.SourceDigest.is_empty()
+
 			&& (Each.SourceDigest.len() != 64
 				|| !Each
 					.SourceDigest
 					.bytes()
 					.all(|Byte| Byte.is_ascii_hexdigit()))
+
 		{
 			return Err(format!(
 				"container measurement `{}` source digest must be 64 hex characters or empty",
+
 				Each.ID
 			));
 		}
@@ -103,6 +109,7 @@ Family! {
 
 /// Every measurement row of one Container subject, in key order.
 pub fn For_Subject(Store:&std::path::Path, Subject:&str) -> Result<Vec<Type>, String> {
+
 	Ok(Read(Store)?
 		.into_iter()
 		.filter(|Each| Each.Subject == Subject)

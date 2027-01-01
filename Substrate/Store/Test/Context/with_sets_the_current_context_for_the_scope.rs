@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Ctx = Context::Type::New(Context::Type::Body {
 		Auth:"token".to_string(),
 
@@ -24,12 +25,15 @@ fn Fn() {
 	assert_eq!(
 		Context::With::Fn(Ctx.clone(), || Ok(Context::Current::Fn()))
 			.expect("with succeeds"),
+
 		Ctx
 	);
 
 	assert_eq!(
 		Context::Current::Fn(),
+
 		Context::Type::Anonymous::Fn(),
+
 		"the previous context is restored"
 	);
 }
@@ -37,6 +41,7 @@ fn Fn() {
 use std::path::PathBuf;
 
 use Operational::Context;
+
 use LibraryStore::Flow::Reducer;
 
 use crate::Support::Shared::Scratch::Fn as Scratch;

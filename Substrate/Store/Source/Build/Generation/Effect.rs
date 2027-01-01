@@ -32,6 +32,7 @@ pub mod Apply;
 /// One pure generation effect intent.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum GenerationEffect {
+
 	/// Write the bytes at the path with the producer's provenance.
 	Write {
 		/// The output path relative to the Land root.

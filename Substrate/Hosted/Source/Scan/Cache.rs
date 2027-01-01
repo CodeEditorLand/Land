@@ -66,6 +66,7 @@ pub const Max_Parsed:usize = 32_768;
 
 /// One cached per-file stamp, size, lazy digest and UTF-8 text.
 pub struct File_Record {
+
 	pub Stamp:Stamp,
 
 	pub Size:u64,
@@ -77,6 +78,7 @@ pub struct File_Record {
 
 /// One cached directory fingerprint, manifest and digest.
 pub struct Directory_Record {
+
 	pub Fingerprint:String,
 
 	pub Manifest:Arc<Vec<u8>>,
@@ -88,6 +90,7 @@ pub struct Directory_Record {
 
 /// One cached parsed-metadata value keyed by `(Kind, path)`.
 pub struct Parsed_Record {
+
 	pub Stamp:Stamp,
 
 	pub Value:Arc<dyn Any + Send + Sync>,
@@ -96,6 +99,7 @@ pub struct Parsed_Record {
 /// Mutable state guarded by the one scan-cache mutex.
 #[derive(Default)]
 pub struct State {
+
 	pub Files:BBTreeMap<PathBuf, File_Record>,
 
 	pub File_Order:VecDeque<PathBuf>,
@@ -111,6 +115,7 @@ pub struct State {
 
 /// Lock the one process-wide scan cache.
 pub fn Lock() -> MutexGuard<'static, State> {
+
 	static CACHE:OnceLock<Mutex<State>> = OnceLock::new();
 
 	CACHE
@@ -121,6 +126,7 @@ pub fn Lock() -> MutexGuard<'static, State> {
 
 /// Drop every cached record; the next scan recomputes from disk.
 pub fn Clear() {
+
 	let mut State = Lock();
 
 	State.Files.clear();
@@ -138,6 +144,7 @@ pub fn Clear() {
 
 /// The number of cached file, directory and parsed records.
 pub fn Counts() -> (usize, usize, usize) {
+
 	let State = Lock();
 
 	(State.Files.len(), State.Directories.len(), State.Parsed.len())
@@ -145,6 +152,7 @@ pub fn Counts() -> (usize, usize, usize) {
 
 /// Insert or replace one file record, keeping the cache bounded.
 pub fn Put_File(State:&mut State, Path:PathBuf, Record:File_Record) {
+
 	if State.Files.insert(Path.clone(), Record).is_none() {
 		State.File_Order.push_back(Path);
 	}
@@ -160,6 +168,7 @@ pub fn Put_File(State:&mut State, Path:PathBuf, Record:File_Record) {
 
 /// Insert or replace one directory record, keeping the cache bounded.
 pub fn Put_Directory(State:&mut State, Path:PathBuf, Record:Directory_Record) {
+
 	if State.Directories.insert(Path.clone(), Record).is_none() {
 		State.Directory_Order.push_back(Path);
 	}
@@ -181,6 +190,7 @@ pub fn Put_Parsed(
 
 	Record:Parsed_Record,
 ) {
+
 	if State.Parsed.insert(Key.clone(), Record).is_none() {
 		State.Parsed_Order.push_back(Key);
 	}
@@ -198,6 +208,7 @@ pub fn Put_Parsed(
 /// Derived from the one cache-family layout owner so the two spellings cannot
 /// drift.
 pub const Namespace:&str = match crate::Cache::Layout::Kind::Scan.Namespace() {
+
 	Some(Value) => Value,
 
 	None => "",
@@ -212,12 +223,14 @@ pub const Directory_Producer:&str = "land.scan.directory/1";
 /// Environment prefix of the shared scan cache limits, derived from the one
 /// cache-family layout owner.
 pub const Limits_Prefix:&str = match crate::Cache::Layout::Kind::Scan.Limits_Prefix() {
+
 	Some(Value) => Value,
 
 	None => "",
 };
 
 fn Bound_Slot() -> &'static Mutex<Option<PathBuf>> {
+
 	static BOUND:OnceLock<Mutex<Option<PathBuf>>> = OnceLock::new();
 
 	BOUND.get_or_init(|| Mutex::new(None))
@@ -225,6 +238,7 @@ fn Bound_Slot() -> &'static Mutex<Option<PathBuf>> {
 
 fn Persistent_Slot(
 ) -> &'static Mutex<Option<(PathBuf, crate::Cache::Manager::Manager)>> {
+
 	static PERSISTENT:
 		OnceLock<Mutex<Option<(PathBuf, crate::Cache::Manager::Manager)>>> =
 		OnceLock::new();
@@ -234,6 +248,7 @@ fn Persistent_Slot(
 
 /// Bind the persistent scan cache to the shared cache family for `Root`.
 pub fn Bind(Root:&Path) {
+
 	let Shared =
 		crate::Cache::Layout::Resolve(Root, crate::Cache::Layout::Kind::Scan);
 
@@ -244,6 +259,7 @@ pub fn Bind(Root:&Path) {
 
 /// Drop the bound persistent scan cache root (process-local scans only).
 pub fn Unbind() {
+
 	*Bound_Slot().lock().unwrap_or_else(crate::Poison::Recover::Fn) = None;
 
 	*Persistent_Slot().lock().unwrap_or_else(crate::Poison::Recover::Fn) = None;
@@ -251,6 +267,7 @@ pub fn Unbind() {
 
 /// The bound persistent scan cache root, when a collector bound one.
 pub fn Bound_Root() -> Option<PathBuf> {
+
 	Bound_Slot()
 		.lock()
 		.unwrap_or_else(crate::Poison::Recover::Fn)
@@ -259,6 +276,7 @@ pub fn Bound_Root() -> Option<PathBuf> {
 
 /// The persistent cache manager for the bound scan cache root, when bound.
 pub fn Persistent() -> Option<crate::Cache::Manager::Manager> {
+
 	let Root = Bound_Root()?;
 
 	let mut Slot =
@@ -285,10 +303,12 @@ pub const Max_Collect_Entries:usize = 16_384;
 
 /// The source digest of one file stamp or directory fingerprint record.
 pub fn Source_Of(Stamp:&Stamp) -> String {
+
 	crate::FactScan::Digest::JSON::Fn(Stamp).unwrap_or_default()
 }
 
 fn Add(Counter:&AtomicU64, Value:u64) {
+
 	Counter.fetch_add(Value, Ordering::Relaxed);
 }
 
@@ -297,6 +317,7 @@ fn Count(Counter:&AtomicU64) { Add(Counter, 1); }
 /// Outcome of one bounded scan-cache collection pass.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Collect_Report {
+
 	/// Whether a persistent scan-cache root was bound and collected.
 	pub Bound:bool,
 
@@ -325,6 +346,7 @@ pub struct Collect_Report {
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Verdict {
+
 	Keep,
 
 	Stale,
@@ -335,6 +357,7 @@ enum Verdict {
 }
 
 fn Verdict_Of(Entry:&crate::Cache::Entry::Entry) -> Verdict {
+
 	let Some((_, Path_Text)) = Entry.Name.split_once('|') else {
 		return Verdict::Invalid;
 	};
@@ -383,6 +406,7 @@ fn Verdict_Of(Entry:&crate::Cache::Entry::Entry) -> Verdict {
 }
 
 fn Prune_Process() -> usize {
+
 	let mut State = Lock();
 
 	let mut Removed = 0usize;
@@ -483,6 +507,7 @@ fn Prune_Process() -> usize {
 }
 
 fn Evict_Persistent(Path:&Path, Prefix:bool) -> usize {
+
 	let Some(Manager) = Persistent() else {
 		return 0;
 	};
@@ -516,6 +541,7 @@ fn Evict_Persistent(Path:&Path, Prefix:bool) -> usize {
 
 		if matches!(
 			Manager.Evict(&Key),
+
 			crate::Cache::Manager::Evict::Removed
 		) {
 			Removed += 1;
@@ -544,6 +570,7 @@ fn Evict_Persistent(Path:&Path, Prefix:bool) -> usize {
 /// removed by the shared manager's collection pass; `Report.Bounds` remains
 /// the cumulative manager snapshot.
 pub fn Collect() -> Collect_Report {
+
 	let mut Report = Collect_Report {
 		Process_Pruned:Prune_Process(),
 
@@ -557,6 +584,7 @@ pub fn Collect() -> Collect_Report {
 	let Some(Manager) = Persistent() else {
 		Add(
 			&Metrics.Gc_Removed,
+
 			Report.Process_Pruned as u64,
 		);
 
@@ -573,7 +601,9 @@ pub fn Collect() -> Collect_Report {
 	// expired or corrupt envelopes) count toward `Gc_Removed`; `Report.Bounds`
 	// remains the cumulative manager snapshot.
 	let Manager_Removed = Report.Bounds.Evicted.saturating_sub(Before.Evicted)
+
 		+ Report.Bounds.Expired.saturating_sub(Before.Expired)
+
 		+ Report.Bounds
 			.Corrupt_Removed
 			.saturating_sub(Before.Corrupt_Removed);
@@ -630,6 +660,7 @@ pub fn Collect() -> Collect_Report {
 
 	Add(
 		&Metrics.Gc_Removed,
+
 		(Report.Process_Pruned
 			+ Report.File_Evicted
 			+ Report.Directory_Evicted
@@ -646,6 +677,7 @@ pub fn Collect() -> Collect_Report {
 
 /// Evict every cached record for `Path` (process and persistent).
 pub fn Invalidate_Path(Path:&Path) -> usize {
+
 	let mut Removed = 0usize;
 
 	{
@@ -713,6 +745,7 @@ pub fn Invalidate_Path(Path:&Path) -> usize {
 
 /// Evict every cached record below `Prefix` (process and persistent).
 pub fn Invalidate_Prefix(Prefix:&Path) -> usize {
+
 	let mut Removed = 0usize;
 
 	{
@@ -799,6 +832,7 @@ pub fn Invalidate_Prefix(Prefix:&Path) -> usize {
 /// Bind the scan cache to the workspace root owning `Path` when no root is
 /// bound yet; returns whether a root is bound afterwards.
 pub fn Ensure_Bound(Path:&Path) -> bool {
+
 	if Bound_Root().is_some() {
 		return true;
 	}
@@ -815,6 +849,7 @@ pub fn Ensure_Bound(Path:&Path) -> bool {
 /// Invalidate one written path; when no scan cache root is bound, bind the
 /// workspace root owning `Path` first so persistent records are evicted too.
 pub fn Invalidate_Any(Path:&Path) -> usize {
+
 	let _ = Ensure_Bound(Path);
 
 	Invalidate_Path(Path)
@@ -823,6 +858,7 @@ pub fn Invalidate_Any(Path:&Path) -> usize {
 /// Bind `Root`, invalidate each written path and its immediate parent directory,
 /// and return the evicted record count.
 pub fn Note_Write(Root:&Path, Paths:&[PathBuf]) -> usize {
+
 	let Shared =
 		crate::Cache::Layout::Resolve(Root, crate::Cache::Layout::Kind::Scan);
 
@@ -845,6 +881,7 @@ pub fn Note_Write(Root:&Path, Paths:&[PathBuf]) -> usize {
 
 /// Bind `Root` and run the bounded scan-cache collection after a writer pass.
 pub fn Collect_After_Write(Root:&Path) -> Collect_Report {
+
 	Bind(Root);
 
 	Collect()

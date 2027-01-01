@@ -16,6 +16,7 @@
 /// What a consumer does when a required capability is not available.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Fallback {
+
 	/// Fall back to the caller's existing path, which handles the operation.
 	Legacy,
 

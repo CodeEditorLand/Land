@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Fixture = Fixture::New("waiting");
 
 	Fixture.Init();
@@ -21,6 +22,7 @@ fn Fn() {
 
 	let Board = Junction::All::Fn(
 		&Fixture.Store(),
+
 		&[Need("Rest", "Tree", ""), Need("Sky", "Pages", "")],
 	)
 	.expect("resolves");

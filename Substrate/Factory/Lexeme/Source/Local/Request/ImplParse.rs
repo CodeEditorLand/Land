@@ -6,6 +6,7 @@
 //!   body.
 
 impl Parse for LocalRequestRow {
+
 	fn parse(Input:ParseStream) -> syn::Result<Self> {
 		let Name:SynIdent = Input.parse()?;
 
@@ -23,6 +24,7 @@ impl Parse for LocalRequestRow {
 }
 
 use proc_macro2::TokenStream as Stream;
+
 use syn::{
 	Ident as SynIdent,
 	Token,

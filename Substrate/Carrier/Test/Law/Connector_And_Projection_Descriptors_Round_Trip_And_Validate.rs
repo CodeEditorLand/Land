@@ -27,13 +27,19 @@ use Carrier::{
 
 fn Connector_Row(
 	Kind:ConnectorKind::Enum,
+
 	From:&str,
+
 	To:&str,
+
 	Protocol:&str,
+
 	Boundary:&str,
 ) -> Connector {
+
 	Connector::From_Body(
 		String::from("Connector:ipc"),
+
 		ConnectorFields::Struct {
 			Kind,
 			From:From.to_string(),
@@ -46,15 +52,23 @@ fn Connector_Row(
 
 fn Projection_Row(
 	Kind:ProjectionKind::Enum,
+
 	Source:&str,
+
 	Target:&str,
+
 	Generator:&str,
+
 	Realization:&str,
+
 	Idempotent:bool,
+
 	Digest:&str,
 ) -> Projection {
+
 	Projection::From_Body(
 		String::from("Projection:rust"),
+
 		ProjectionFields::Struct {
 			Kind,
 			Source:Source.to_string(),
@@ -69,6 +83,7 @@ fn Projection_Row(
 
 #[test]
 fn Round_Trip_Connector_And_Projection_Kind_Families() {
+
 	for Kind in ConnectorKind::Enum::ALL {
 		assert_eq!(ConnectorKind::Enum::From_Str(Kind.As_Str()), Some(*Kind));
 	}
@@ -92,11 +107,16 @@ fn Round_Trip_Connector_And_Projection_Kind_Families() {
 
 #[test]
 fn Validate_Connector_And_Projection_Descriptors_And_Refuse_Invalid_Rows() {
+
 	let Connector_Value = Connector_Row(
 		ConnectorKind::Enum::Protocol,
+
 		"Sky",
+
 		"Mountain",
+
 		"IPC",
+
 		"Hosted::Boundary::Descriptor:ipc",
 	);
 
@@ -114,6 +134,7 @@ fn Validate_Connector_And_Projection_Descriptors_And_Refuse_Invalid_Rows() {
 
 	assert_eq!(
 		Connector_Value.Body.Boundary,
+
 		"Hosted::Boundary::Descriptor:ipc"
 	);
 
@@ -121,6 +142,7 @@ fn Validate_Connector_And_Projection_Descriptors_And_Refuse_Invalid_Rows() {
 		Connector_Row(ConnectorKind::Enum::Relation, "Sky", "Mountain", "IPC", "")
 			.Validate()
 			.is_ok(),
+
 		"the crossed boundary identity is optional"
 	);
 
@@ -138,11 +160,17 @@ fn Validate_Connector_And_Projection_Descriptors_And_Refuse_Invalid_Rows() {
 
 	let Projection_Value = Projection_Row(
 		ProjectionKind::Enum::Rust,
+
 		"Carrier::Ontology::TypeDescriptor",
+
 		"Element/Common/Configuration/Source/Generated/TypeDescriptorCatalog.rs",
+
 		"Maintain::Codegen::Transport",
+
 		"Maintain",
+
 		true,
+
 		"sha256:0123456789abcdef",
 	);
 
@@ -156,6 +184,7 @@ fn Validate_Connector_And_Projection_Descriptors_And_Refuse_Invalid_Rows() {
 
 	assert_eq!(
 		Projection_Value.Body.Target,
+
 		"Element/Common/Configuration/Source/Generated/TypeDescriptorCatalog.rs"
 	);
 
@@ -169,19 +198,29 @@ fn Validate_Connector_And_Projection_Descriptors_And_Refuse_Invalid_Rows() {
 
 	for (Source, Target, Generator, Realization, Digest) in [
 		("", "Target", "Generator", "Maintain", "digest"),
+
 		("Carrier", "", "Generator", "Maintain", "digest"),
+
 		("Carrier", "Target", "", "Maintain", "digest"),
+
 		("Carrier", "Target", "Generator", "", "digest"),
+
 		("Carrier", "Target", "Generator", "Maintain", ""),
 	] {
 		assert!(
 			Projection_Row(
 				ProjectionKind::Enum::Rust,
+
 				Source,
+
 				Target,
+
 				Generator,
+
 				Realization,
+
 				true,
+
 				Digest,
 			)
 			.Validate()
@@ -192,6 +231,7 @@ fn Validate_Connector_And_Projection_Descriptors_And_Refuse_Invalid_Rows() {
 	assert!(
 		Projection::From_Body(
 			String::from("Projection:default"),
+
 			ProjectionFields::Struct::default(),
 		)
 		.Validate()

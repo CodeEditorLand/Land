@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Assembly = Node::From_Kind::Fn("assembly", "Maintain").expect("assembly node");
 
 	let First = Node::From_Kind::Fn("material", "Build").expect("material node");
@@ -12,9 +13,12 @@ fn Fn() {
 
 	let Graph = Connective::Fold::Fn(
 		vec![Assembly.clone(), First.clone(), Second.clone(), Detached.clone()],
+
 		vec![
 			Connection::New::Fn(Assembly.clone(), Edge::Uses, First.clone()),
+
 			Connection::New::Fn(First.clone(), Edge::Requires, Second.clone()),
+
 			Connection::New::Fn(Second.clone(), Edge::Evidences, Detached.clone()),
 		],
 	)
@@ -47,9 +51,12 @@ fn Fn() {
 
 	let Other = Connective::Fold::Fn(
 		vec![Detached.clone(), Node::From_Kind::Fn("material", "Extra").expect("material node")],
+
 		vec![Connection::New::Fn(
 			Detached.clone(),
+
 			Edge::Evidences,
+
 			Node::From_Kind::Fn("material", "Extra").expect("material node"),
 		)],
 	)

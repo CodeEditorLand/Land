@@ -10,6 +10,7 @@
 //! - Runs `Change` only for a full value.
 
 impl<T> KernelOptional<T> {
+
 	/// Map a full value; keep an empty optional empty.
 	pub fn Map<U>(self, Change:impl FnOnce(T) -> U) -> KernelOptional<U> {
 		match self {

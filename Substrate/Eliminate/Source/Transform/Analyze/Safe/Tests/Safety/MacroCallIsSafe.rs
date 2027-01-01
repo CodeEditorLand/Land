@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert!(Fn::Fn(&ParseExpr(r#"json!({ "key": val })"#), 100));
 }
 

@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Base = Compile_Source(
 		r#"
 		atom Base() = quote { base };
@@ -49,6 +50,7 @@ fn Fn() {
 }
 
 use proc_macro2::TokenStream;
+
 use Lexical::{
 	Lexeme::Render,
 	Pipeline::{Compile, Expand, Table},

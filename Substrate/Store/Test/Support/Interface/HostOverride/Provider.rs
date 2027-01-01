@@ -5,6 +5,7 @@
 //! - `Fn` provides the `Provider` fixture.
 
 pub fn Fn() -> Host::Dispersion::Provider::Type {
+
 	Host::Dispersion::Provider::Defaults()
 		.into_iter()
 		.next()

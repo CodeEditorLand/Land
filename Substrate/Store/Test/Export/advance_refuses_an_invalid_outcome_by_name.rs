@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Steps = Planned();
 
 	let Fault = LibraryStore::Workflow::Procedure::Advance::Fn(
@@ -16,6 +17,7 @@ fn Fn() {
 
 	assert!(
 		Fault.contains("Bogus"),
+
 		"the refusal must name the outcome, got: {Fault}"
 	);
 }

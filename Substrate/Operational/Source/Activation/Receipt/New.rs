@@ -17,8 +17,10 @@ pub fn Fn(
 
 	Evidence:&str,
 ) -> super::Struct {
+
 	let mut Row = super::ReceiptKind::Row_Of(
 		String::new(),
+
 		super::Body {
 			Evidence:Evidence.to_string(),
 			Invocation,

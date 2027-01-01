@@ -25,6 +25,7 @@
 
 /// The shared cache base directory for the checkout that owns `Root`.
 pub fn Root(Root:&Path) -> PathBuf {
+
 	let Workspace = crate::File::Workspace_Root::Fn(Root)
 		.unwrap_or_else(|| Root.to_path_buf());
 
@@ -44,6 +45,7 @@ pub fn Root(Root:&Path) -> PathBuf {
 
 /// Join a pointer path against `Base` unless it is already absolute.
 fn Join(Base:&Path, Value:&str) -> PathBuf {
+
 	let Given = PathBuf::from(Value);
 
 	if Given.is_absolute() { Given } else { Base.join(Given) }
@@ -52,6 +54,7 @@ fn Join(Base:&Path, Value:&str) -> PathBuf {
 /// The main checkout root for a linked git worktree, or `None` when
 /// `Workspace` is not a linked worktree with a readable pointer.
 fn Main_Workspace(Workspace:&Path) -> Option<PathBuf> {
+
 	let Dot_Git = Workspace.join(".git");
 
 	let Meta = std::fs::metadata(&Dot_Git).ok()?;
@@ -79,7 +82,9 @@ fn Main_Workspace(Workspace:&Path) -> Option<PathBuf> {
 			let Parent = Git_Dir.parent()?;
 
 			if Parent.file_name().and_then(|Each| Each.to_str())
+
 				!= Some("worktrees")
+
 			{
 				return None;
 			}

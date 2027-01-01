@@ -12,6 +12,7 @@
 //!   `Serialize` still cannot reach a build key.
 
 impl IdentityProfile {
+
 	/// The digest of a recorded foreign domain and a JSON tree.
 	///
 	/// This is the entry point the recorded sorted vectors are replayed

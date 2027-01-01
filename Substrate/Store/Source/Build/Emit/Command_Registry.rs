@@ -23,6 +23,7 @@
 
 /// The command registry as generated Rust.
 pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
+
 	let mut IDs:Vec<(String, String)> = Rows
 		.iter()
 		.filter(|Each| !Each.ID.is_empty())
@@ -52,6 +53,7 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 	for (ID, Side) in &IDs {
 		Table.Add_Row(vec![
 			Hosted::Code::Table::Cell::Text(ID.clone()),
+
 			Hosted::Code::Table::Cell::Text(Side.clone()),
 		])?;
 	}
@@ -76,6 +78,7 @@ pub fn Fn(Rows:&[crate::Contract::Command::Type]) -> Result<String, String> {
 			.next()
 			.map(|Each| Each.is_ascii_digit())
 			.unwrap_or(true)
+
 		{
 			format!("_{Name}")
 		} else {

@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Module = Cell_Of_Path(&["src/statusbar.ts"]).expect("module cell");
 
 	let Declaration = Cell_Of_Path(&["src/statusbar.ts", "IStatusbar"])
@@ -9,18 +10,22 @@ fn Fn() {
 
 	let Rows = vec![
 		Row("module", &Key(Module)),
+
 		Row("declaration", &Key(Declaration)),
+
 		Row("deep", &format!("{}>{}", Key(Module), Key(Declaration))),
 	];
 
 	assert_eq!(
 		IDs(&In_Path(&Rows, &["src/statusbar.ts"]).expect("path maps")),
+
 		vec!["module", "declaration", "deep"]
 	);
 
 	assert_eq!(
 		IDs(&In_Path(&Rows, &["src/statusbar.ts", "IStatusbar"])
 			.expect("path maps")),
+
 		vec!["declaration", "deep"]
 	);
 

@@ -15,6 +15,7 @@
 /// Creates parent directories and writes `Text` to `Path` when the bytes
 /// differ.
 pub fn Fn(Path:&Path, Text:&str) -> Result<(), String> {
+
 	super::WriteChanged::Fn(Path, Text).map(|_| ())
 }
 

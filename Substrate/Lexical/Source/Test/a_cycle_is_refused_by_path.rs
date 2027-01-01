@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Why = Fold(
 		r#"
 		atom Key(Key) = quote { #Input.get(#Key) };

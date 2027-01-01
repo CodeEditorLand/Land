@@ -29,6 +29,7 @@
 /// One typed table cell.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Cell {
+
 	/// One pooled string value.
 	Text(String),
 
@@ -45,6 +46,7 @@ pub enum Cell {
 /// One table column kind.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Column_Kind {
+
 	/// A string packed into the shared `STRINGS` pool.
 	Text,
 
@@ -61,12 +63,14 @@ pub enum Column_Kind {
 /// One ordered generated table backed by a shared string pool.
 #[derive(Debug, Default)]
 pub struct Table {
+
 	Columns:Vec<(String, Column_Kind)>,
 
 	Rows:Vec<Vec<Cell>>,
 }
 
 impl Table {
+
 	/// An empty table with no columns and no rows.
 	pub fn New() -> Self { Self { Columns:Vec::new(), Rows:Vec::new() } }
 
@@ -80,27 +84,38 @@ impl Table {
 		if Cells.len() != self.Columns.len() {
 			return Err(format!(
 				"table row has {} cells for {} columns",
+
 				Cells.len(),
+
 				self.Columns.len()
 			));
 		}
+
 		for (Index, (Cell, (Name, Kind))) in
 			Cells.iter().zip(self.Columns.iter()).enumerate()
+
 		{
 			let Matched = match (Cell, Kind) {
 				(Cell::Text(_), Column_Kind::Text) => true,
+
 				(Cell::Unsigned(_), Column_Kind::Unsigned) => true,
+
 				(Cell::Flag(_), Column_Kind::Flag) => true,
+
 				(Cell::Text_List(_), Column_Kind::Text_List) => true,
+
 				_ => false,
 			};
+
 			if !Matched {
 				return Err(format!(
 					"table column `{Name}` cell {Index} has the wrong kind"
 				));
 			}
 		}
+
 		self.Rows.push(Cells);
+
 		Ok(())
 	}
 
@@ -115,20 +130,30 @@ impl Table {
 		if self.Columns.is_empty() {
 			return Err(String::from("table needs at least one column"));
 		}
+
 		let Tuple = syn::parse_str::<syn::Type>(Tuple_Type).map_err(|Why| {
 			format!("table tuple type `{Tuple_Type}` does not parse: {Why}")
 		})?;
+
 		let Count = self.Rows.len();
+
 		let mut Pool = Pool::Empty();
+
 		let mut Column_Tokens:Vec<TokenStream> = Vec::new();
+
 		let mut Accessors:Vec<TokenStream> = Vec::new();
+
 		let mut Defaults:Vec<TokenStream> = Vec::new();
+
 		let mut Has_Text = false;
+
 		for (Position, (Name, Kind)) in self.Columns.iter().enumerate() {
 			let Ident = proc_macro2::Ident::new(Name, proc_macro2::Span::call_site());
+
 			match Kind {
 				Column_Kind::Text => {
 					Has_Text = true;
+
 					let Values:Vec<String> = self
 						.Rows
 						.iter()
@@ -137,9 +162,13 @@ impl Table {
 							_ => String::new(),
 						})
 						.collect();
+
 					let Indices = Pool.Column(Values);
+
 					Column_Tokens.push(Pool::Render_Column_u16(Name, &Indices));
+
 					Accessors.push(quote! { Text(STRINGS, #Ident, Index) });
+
 					Defaults.push(quote! { "" });
 				},
 
@@ -152,9 +181,12 @@ impl Table {
 							_ => Literal::u64_unsuffixed(0),
 						})
 						.collect();
+
 					Column_Tokens
 						.push(quote! { const #Ident:&[u64] = &[ #(#Values),* ]; });
+
 					Accessors.push(quote! { #Ident[Index] });
+
 					Defaults.push(quote! { 0 });
 				},
 
@@ -167,9 +199,12 @@ impl Table {
 							_ => false,
 						})
 						.collect();
+
 					Column_Tokens
 						.push(quote! { const #Ident:&[bool] = &[ #(#Values),* ]; });
+
 					Accessors.push(quote! { #Ident[Index] });
+
 					Defaults.push(quote! { false });
 				},
 
@@ -181,46 +216,61 @@ impl Table {
 							Cell::Text_List(Items) => {
 								let Literals:Vec<Literal> =
 									Items.iter().map(|Each| Literal::string(Each)).collect();
+
 								quote! { &[ #(#Literals),* ] }
 							},
 
 							_ => quote! { &[] },
 						})
 						.collect();
+
 					Column_Tokens.push(
 						quote! { const #Ident:&[&'static [&'static str]] = &[ #(#Values),* ]; },
 					);
+
 					Accessors.push(quote! { #Ident[Index] });
+
 					Defaults.push(quote! { &[] });
 				},
 			}
 		}
+
 		let Build_Ident = proc_macro2::Ident::new(Build_Name, proc_macro2::Span::call_site());
+
 		let Pool_Tokens = match Has_Text {
 			true => {
 				let Strings = Pool.Render_Strings("STRINGS");
+
 				let Text = Pool::Render_Text_Fn("Text");
+
 				quote! { #Strings #Text }
 			},
 
 			false => quote! {},
 		};
+
 		let Build = quote! {
 			const fn #Build_Ident() -> [#Tuple; #Count] {
 				let mut Rows:[#Tuple; #Count] = [(#(#Defaults,)*); #Count];
+
 				let mut Index = 0usize;
+
 				while Index < #Count {
 					Rows[Index] = (#(#Accessors,)*);
+
 					Index += 1;
 				}
+
 				Rows
 			}
 		};
+
 		Ok(quote! { #Pool_Tokens #(#Column_Tokens)* #Build })
 	}
 }
 
 use proc_macro2::{Literal, TokenStream};
+
 use quote::quote;
 
 use super::Pool::Pool;

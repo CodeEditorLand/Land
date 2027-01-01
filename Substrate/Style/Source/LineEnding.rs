@@ -17,6 +17,7 @@
 
 /// The text with its lines and its last line ended by `\n`.
 pub fn Normalise(Text: &str) -> String {
+
 	let Converted = Text.replace("\r\n", "\n");
 
 	if Converted.is_empty() || Converted.ends_with('\n') {

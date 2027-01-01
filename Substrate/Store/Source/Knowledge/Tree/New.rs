@@ -1,6 +1,7 @@
 //! # LibraryStore::Knowledge::Tree::Acc::New
 
 impl Acc {
+
 	pub(super) fn New() -> Self {
 		Acc {
 			Channels:0,

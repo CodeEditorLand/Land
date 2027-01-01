@@ -1,6 +1,7 @@
 //! # Lexical::Declare::Folder::Resolve: Resolve
 
 impl<'a> super::DeclareFolder<'a> {
+
 	pub(in crate::Declare::Folder) fn Resolve(
 		&self,
 
@@ -17,6 +18,7 @@ impl<'a> super::DeclareFolder<'a> {
 
 			return Err(format!(
 				"shape `{Name}` folds into itself: {}",
+
 				Path.join(" -> ")
 			));
 		}

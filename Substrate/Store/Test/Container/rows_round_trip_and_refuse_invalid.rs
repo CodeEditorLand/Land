@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("carrier-container");
 
 	let Row = Container::Type {
@@ -76,6 +77,7 @@ fn Fn() {
 
 	assert!(
 		Container::Write(&At, &[Bad]).is_err(),
+
 		"a facet naming another subject is refused"
 	);
 
@@ -86,6 +88,7 @@ fn Fn() {
 	assert!(
 		ContainerChannel::Write(
 			&At,
+
 			&[ContainerChannel::Type {
 				ID:String::from("channel:test"),
 
@@ -95,6 +98,7 @@ fn Fn() {
 			}],
 		)
 		.is_err(),
+
 		"a channel whose ChannelID differs from the row id is refused"
 	);
 
@@ -113,6 +117,7 @@ fn Fn() {
 	assert!(
 		ContainerPlaceholder::Write(
 			&At,
+
 			&[ContainerPlaceholder::Type {
 				ID:String::from("placeholder:test"),
 
@@ -120,6 +125,7 @@ fn Fn() {
 			}],
 		)
 		.is_err(),
+
 		"a resolved placeholder without a resolution identity is refused"
 	);
 
@@ -151,6 +157,7 @@ fn Fn() {
 
 	assert!(
 		ContainerMeasurement::Write(&At, &[Measurement.clone()]).is_err(),
+
 		"a positive numerator without a denominator is refused"
 	);
 
@@ -172,6 +179,7 @@ fn Fn() {
 
 	assert!(
 		ContainerMeasurement::Write(&At, &[Bad_Score]).is_err(),
+
 		"a score outside 0..=100 is refused"
 	);
 

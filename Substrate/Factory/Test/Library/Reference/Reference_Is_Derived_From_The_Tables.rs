@@ -8,6 +8,7 @@
 
 #[test]
 fn Fn() {
+
 	let Table = Factory::Global::Compile::Fn().expect("compile shared lexicon");
 
 	let Reference = Factory::Reference::Fn().expect("the shared lexicon compiles");

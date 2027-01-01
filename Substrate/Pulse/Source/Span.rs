@@ -22,6 +22,7 @@ pub mod Ticks;
 /// Typed body of one span Container row.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Body {
+
 	/// The span name.
 	pub Name: String,
 
@@ -37,6 +38,7 @@ pub struct Body {
 
 /// Validates one span row body.
 pub fn Validate_Span(Body: &Body) -> Result<(), String> {
+
 	if Body.Name.trim().is_empty() {
 		return Err(String::from("span: name must not be empty"));
 	}

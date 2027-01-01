@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Digest = Projective::File::Digest_Of::Fn("a|b\nc|d");
 
 	let Text = Generated(2, &Digest, &[("a", "b"), ("c", "d")]);
@@ -14,8 +15,10 @@ fn Fn() {
 
 	assert_eq!(
 		Folded,
+
 		vec![
 			vec![String::from("a"), String::from("b")],
+
 			vec![String::from("c"), String::from("d")],
 		]
 	);

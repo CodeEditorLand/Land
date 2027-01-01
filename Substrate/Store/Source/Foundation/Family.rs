@@ -160,6 +160,7 @@ pub mod Read_Row;
 pub fn Table_Name(
 	Table:TableDefinition<'static, &'static str, &'static [u8]>,
 ) -> &'static str {
+
 	String::leak(Table.name().to_string())
 }
 
@@ -377,7 +378,9 @@ macro_rules! Family {
 
 			Tabular::Record::Descriptor::RecordDescriptor::New(
 				Type,
+
 				$Table,
+
 				Tabular::Record::Descriptor::Hooks {
 					Count:|Store: &std::path::Path| {
 						crate::Foundation::Family::Count_Rows::Fn(Store, $Table)
@@ -401,4 +404,5 @@ macro_rules! Family {
 use std::{cell::RefCell, path::Path, sync::OnceLock};
 
 use redb::{ReadableDatabase, ReadableTable, TableDefinition, TableHandle};
+
 use serde::{Serialize, de::DeserializeOwned};

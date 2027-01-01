@@ -17,12 +17,14 @@ pub mod Section;
 /// Typed body of one generated module Container row.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Body {
+
 	/// The ordered module sections.
 	pub Sections:Vec<Section::ModuleSection>,
 }
 
 /// Validates one generated module row body.
 pub fn Validate_Module_Row(Body:&Body) -> Result<(), String> {
+
 	for Each in &Body.Sections {
 		match Each {
 			Section::ModuleSection::Declaration(Declaration) => Declaration.Validate()?,
@@ -45,6 +47,7 @@ pub type ModelModule = ::Carrier::Container<ModuleKind>;
 
 /// Builds one generated module row with a content-addressed identity.
 pub fn New(Body:Body) -> ModelModule {
+
 	let Digest = Hosted::Digest::Bytes::Fn(format!("{:?}", Body.Sections).as_bytes());
 
 	ModuleKind::Row_Of(format!("TypeScriptModule/{Digest}"), Body)
@@ -52,6 +55,7 @@ pub fn New(Body:Body) -> ModelModule {
 
 /// Canonical Contains links from one module row to each typed section row.
 pub fn Section_Links(Module:&ModelModule) -> Vec<::Carrier::Link<::Carrier::Contains>> {
+
 	Module
 		.Body
 		.Sections
@@ -68,7 +72,9 @@ pub fn Section_Links(Module:&ModelModule) -> Vec<::Carrier::Link<::Carrier::Cont
 		.map(|Each| {
 			::Carrier::Link::New(
 				Module.NoticeID.clone(),
+
 				Each,
+
 				String::from("section"),
 			)
 		})

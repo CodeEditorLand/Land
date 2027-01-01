@@ -41,6 +41,7 @@ pub mod Shape;
 /// Typed body of one compiled lexicon table Container row.
 #[derive(Debug, Clone)]
 pub struct Body {
+
 	/// True for `L! { local ... }`.
 	pub Local:bool,
 
@@ -56,6 +57,7 @@ pub struct Body {
 
 /// Validates one compiled lexicon table row body.
 pub fn Validate_Table(Body:&Body) -> Result<(), String> {
+
 	if Body.Atom.is_empty() && Body.Shape.is_empty() {
 		return Err(String::from(
 			"table: a compiled lexicon needs at least one atom or shape"
@@ -67,8 +69,11 @@ pub fn Validate_Table(Body:&Body) -> Result<(), String> {
 
 ::Carrier::Define_Container_Kind!(
 	TableKind,
+
 	"Table",
+
 	Body,
+
 	Validate_Table
 );
 

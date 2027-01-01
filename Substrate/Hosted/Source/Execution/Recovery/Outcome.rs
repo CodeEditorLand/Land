@@ -26,10 +26,12 @@
 //!   `Hosted::Execution::BestEffort`.
 
 use super::Failure_Class;
+
 use crate::Execution::BestEffort::{Outcome, OutcomeKind};
 
 /// The telemetry/ledger label for one best-effort outcome kind.
 pub fn Label(Kind:OutcomeKind) -> &'static str {
+
 	match Kind {
 		OutcomeKind::Delivered | OutcomeKind::Queued => "accepted",
 
@@ -46,12 +48,14 @@ pub fn Label(Kind:OutcomeKind) -> &'static str {
 /// Describe a non-accepted best-effort notification outcome, or `None` when
 /// the proactor accepted it.
 pub fn Describe(Submitted:&Outcome<()>) -> Option<String> {
+
 	match Submitted {
 		Outcome::Delivered { .. } | Outcome::Queued { .. } => None,
 
 		Other => {
 			Some(Format_Detail(
 				Other.detail().unwrap_or("notification not accepted"),
+
 				Other.kind(),
 			))
 		},
@@ -65,6 +69,7 @@ pub fn Describe_Bounded(
 
 	Max_Detail_Bytes:usize,
 ) -> Option<String> {
+
 	match Submitted {
 		Outcome::Delivered { .. } | Outcome::Queued { .. } => None,
 
@@ -90,6 +95,7 @@ pub fn Describe_Clipped(
 
 	Max_Detail_Bytes:usize,
 ) -> Option<String> {
+
 	match Submitted {
 		Outcome::Delivered { .. } | Outcome::Queued { .. } => None,
 
@@ -120,6 +126,7 @@ pub fn Failure_Detail<T>(
 
 	Fallback:&str,
 ) -> Option<String> {
+
 	match Submitted {
 		Outcome::Delivered { .. } | Outcome::Queued { .. } => None,
 
@@ -130,6 +137,7 @@ pub fn Failure_Detail<T>(
 /// Classify a best-effort outcome kind for recovery; accepted outcomes have
 /// no failure.
 pub fn Classify(Kind:OutcomeKind) -> Option<Failure_Class> {
+
 	match Kind {
 		OutcomeKind::Delivered | OutcomeKind::Queued => None,
 
@@ -145,5 +153,6 @@ pub fn Classify(Kind:OutcomeKind) -> Option<Failure_Class> {
 
 /// Format one detail with the outcome kind suffix.
 fn Format_Detail(Detail:&str, Kind:OutcomeKind) -> String {
+
 	format!("{} (kind={})", Detail, Kind)
 }

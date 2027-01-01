@@ -1,6 +1,7 @@
 //! # Eliminate::Transform::Analyze::Safe::Measure::EffectDetector::Visit: the effect walk
 
 impl<'ast> Visit<'ast> for MeasureEffectDetector {
+
 	fn visit_expr(&mut self, Node:&'ast Expr) {
 		match self.Pure {
 			false => return,

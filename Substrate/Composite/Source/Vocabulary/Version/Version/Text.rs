@@ -1,6 +1,7 @@
 //! # Composite::Vocabulary::Version::Version::Text: Version::Text
 
 impl Version {
+
 	/// The version's canonical text form.
 	pub fn Text(&self) -> String {
 		match self.Patch {

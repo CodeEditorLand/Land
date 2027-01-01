@@ -26,6 +26,7 @@ pub fn Fn<T>(
 
 	Work:impl FnOnce() -> Result<T, String>,
 ) -> Result<T, String> {
+
 	if super::super::Publish::In_Group() {
 		for Shard in Shards {
 			super::super::Publish::Add_Shard(*Shard);

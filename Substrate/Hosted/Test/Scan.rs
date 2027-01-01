@@ -25,6 +25,7 @@ mod Support;
 static TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 fn Lock() -> std::sync::MutexGuard<'static, ()> {
+
 	let Guard = TEST_LOCK.lock().unwrap_or_else(|Each| Each.into_inner());
 
 	Scan::Cache::Unbind();
@@ -38,6 +39,7 @@ fn Lock() -> std::sync::MutexGuard<'static, ()> {
 
 #[test]
 fn DigestTextAndParsedReuseStampCache() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanDigest");
@@ -131,6 +133,7 @@ fn DigestTextAndParsedReuseStampCache() {
 
 #[test]
 fn DirectoryDigestTracksChangedAndRemovedFiles() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanTree");
@@ -182,17 +185,20 @@ fn DirectoryDigestTracksChangedAndRemovedFiles() {
 
 	assert_eq!(
 		Scan::Tree::Manifest(&Dir).expect("manifest"),
+
 		Expected_Manifest
 	);
 
 	assert_eq!(
 		Digest::Tree::Directory(&Dir).expect("tree facade"),
+
 		(Expected_SHA.clone(), Expected_Bytes)
 	);
 
 	// The unchanged tree reuses the cached directory record.
 	assert_eq!(
 		Scan::Tree::Directory(&Dir).expect("cached directory"),
+
 		(Expected_SHA.clone(), Expected_Bytes)
 	);
 
@@ -204,6 +210,7 @@ fn DirectoryDigestTracksChangedAndRemovedFiles() {
 
 	assert_eq!(
 		Scan::Tree::Directory(&Dir).expect("persisted directory"),
+
 		(Expected_SHA.clone(), Expected_Bytes)
 	);
 
@@ -225,6 +232,7 @@ fn DirectoryDigestTracksChangedAndRemovedFiles() {
 
 	assert_eq!(
 		Scan::Tree::Manifest(&Dir).expect("changed manifest"),
+
 		Changed_Manifest
 	);
 
@@ -244,6 +252,7 @@ fn DirectoryDigestTracksChangedAndRemovedFiles() {
 	assert_eq!(
 		Digest::Tree::Parse_Manifest(&Removed_Manifest)
 			.expect("parse manifest"),
+
 		vec![(String::from("A.txt"), Digest::Bytes::Fn(b"one-plus"))]
 	);
 
@@ -252,6 +261,7 @@ fn DirectoryDigestTracksChangedAndRemovedFiles() {
 
 	assert_eq!(
 		Scan::Tree::Directory(&Dir).expect("cold directory"),
+
 		(Removed_Expected.clone(), Removed_Expected_Bytes)
 	);
 
@@ -270,6 +280,7 @@ fn DirectoryDigestTracksChangedAndRemovedFiles() {
 
 #[test]
 fn FilesFiltersAndSortsThroughSharedWalker() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanFiles");
@@ -298,6 +309,7 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 
 	let Rust = Scan::Files::Try(
 		&Root,
+
 		&Scan::Options::ScanOptionsRow {
 			Extensions: &["rs"],
 			Skip_Directories: &["Test"],
@@ -312,6 +324,7 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 
 	let TypeScript = Scan::Files::Fn(
 		&Root,
+
 		&Scan::Options::ScanOptionsRow {
 			Extensions: &["ts"],
 			Suffixes: &[".ts"],
@@ -326,6 +339,7 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 
 	let Bounded = Scan::Files::Fn(
 		&Root,
+
 		&Scan::Options::ScanOptionsRow {
 			Extensions: &["txt"],
 			Max_Bytes: Some(3),
@@ -345,6 +359,7 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 
 	let Filtered = Scan::Files::Fn(
 		&Root,
+
 		&Scan::Options::ScanOptionsRow {
 			Extensions: &["txt"],
 			Max_Bytes: Some(3),
@@ -361,6 +376,7 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 	// Exclusions apply only when both Excluded and Root are present.
 	let Unrooted = Scan::Files::Fn(
 		&Root,
+
 		&Scan::Options::ScanOptionsRow {
 			Extensions: &["txt"],
 			Max_Bytes: Some(3),
@@ -374,6 +390,7 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 
 	assert_eq!(
 		Unrooted,
+
 		vec![Root.join("Skipped").join("X.txt"), Root.join("Small.txt")]
 	);
 
@@ -381,6 +398,7 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 
 	let Zero = Scan::Files::Fn(
 		&Root,
+
 		&Scan::Options::ScanOptionsRow {
 			Extensions: &["txt"],
 			Max_Bytes: Some(0),
@@ -405,6 +423,7 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 	assert!(
 		Scan::Files::Fn(
 			&Root.join("missing"),
+
 			&Scan::Options::ScanOptionsRow::default()
 		)
 		.is_empty()
@@ -412,6 +431,7 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 
 	let Err(Missing_Error) = Scan::Files::Try(
 		&Root.join("missing"),
+
 		&Scan::Options::ScanOptionsRow {
 			Refuse_Errors: true,
 			..Scan::Options::ScanOptionsRow::default()
@@ -424,6 +444,7 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 
 	let Err(File_Error) = Scan::Files::Try(
 		&Root.join("A.ts"),
+
 		&Scan::Options::ScanOptionsRow {
 			Refuse_Errors: true,
 			..Scan::Options::ScanOptionsRow::default()
@@ -439,6 +460,7 @@ fn FilesFiltersAndSortsThroughSharedWalker() {
 
 #[test]
 fn ParsedMetadataPersistsAcrossProcessCacheClear() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanPersist");
@@ -455,7 +477,9 @@ fn ParsedMetadataPersistsAcrossProcessCacheClear() {
 
 	let Other_First = Scan::File::Parsed::<usize>(
 		"scan-test-persist-other",
+
 		&Other,
+
 		|Text| Text.len(),
 	)
 	.expect("other parse");
@@ -533,6 +557,7 @@ fn ParsedMetadataPersistsAcrossProcessCacheClear() {
 
 #[test]
 fn CollectEvictsStaleEntriesHealsCorruptionAndInvalidatesCrossOwnerInputs() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanCollect");
@@ -555,9 +580,13 @@ fn CollectEvictsStaleEntriesHealsCorruptionAndInvalidatesCrossOwnerInputs() {
 
 	for (Path, Text) in [
 		(&Registry, "registry-v1"),
+
 		(&Ownership, "ownership-v1"),
+
 		(&Topology, "topology-v1"),
+
 		(&Template, "template-v1"),
+
 		(&Profiles, "profiles-v1"),
 	] {
 		std::fs::write(Path, Text).unwrap();
@@ -685,7 +714,9 @@ fn CollectEvictsStaleEntriesHealsCorruptionAndInvalidatesCrossOwnerInputs() {
 
 	let Healed = Scan::File::Parsed::<String>(
 		"scan-test-config",
+
 		&Ownership,
+
 		|Source| Source.to_string(),
 	)
 	.expect("healed parse");
@@ -713,6 +744,7 @@ fn CollectEvictsStaleEntriesHealsCorruptionAndInvalidatesCrossOwnerInputs() {
 
 #[test]
 fn InvalidateAnyBindsWorkspaceAndEvictsPersistentRecords() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanInvalidateAny");
@@ -728,7 +760,9 @@ fn InvalidateAnyBindsWorkspaceAndEvictsPersistentRecords() {
 
 	let First = Scan::File::Parsed::<String>(
 		"scan-test-invalidate-any",
+
 		&File,
+
 		|Text| Text.to_string(),
 	)
 	.expect("first");
@@ -754,6 +788,7 @@ fn InvalidateAnyBindsWorkspaceAndEvictsPersistentRecords() {
 
 #[test]
 fn CacheIntegrityHealsTruncatedAndForeignEntriesAndCollectsMetrics() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanIntegrity");
@@ -868,6 +903,7 @@ fn CacheIntegrityHealsTruncatedAndForeignEntriesAndCollectsMetrics() {
 
 #[test]
 fn CollectUnboundPrunesStaleProcessRecordsAndCountsMetrics() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanUnboundCollect");
@@ -915,6 +951,7 @@ fn CollectUnboundPrunesStaleProcessRecordsAndCountsMetrics() {
 
 #[test]
 fn ParsedAutoBindsWorkspaceRootAndReusesPersistentRecord() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanAutoBind");
@@ -954,6 +991,7 @@ fn ParsedAutoBindsWorkspaceRootAndReusesPersistentRecord() {
 
 #[test]
 fn CrossOwnerParsedKindsShareInvalidationAndGcMetrics() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanCrossOwner");
@@ -993,13 +1031,21 @@ fn CrossOwnerParsedKindsShareInvalidationAndGcMetrics() {
 
 	let Kinds = [
 		("common-asset-graph", &Graph, "graph-v1"),
+
 		("common-resource-table", &Table, "table-v1"),
+
 		("rest-tauri-config", &Tauri, "tauri-v1"),
+
 		("maintain-tauri-config-json", &Tauri, "tauri-v1"),
+
 		("tauri-global-api-json", &Global, "global-v1"),
+
 		("effective-request-json", &Effective, "effective-v1"),
+
 		("contribution-manifest-json", &Manifest, "manifest-v1"),
+
 		("watch-root-package-json", &Package, "package-v1"),
+
 		("extension-browser-manifest-json", &Package, "package-v1"),
 	];
 
@@ -1060,7 +1106,9 @@ fn CrossOwnerParsedKindsShareInvalidationAndGcMetrics() {
 
 	let Reparsed_Tauri = Scan::File::Parsed::<String>(
 		"maintain-tauri-config-json",
+
 		&Tauri,
+
 		|_| String::from("tauri-reparsed"),
 	)
 	.expect("reparsed tauri");
@@ -1094,7 +1142,9 @@ fn CrossOwnerParsedKindsShareInvalidationAndGcMetrics() {
 
 	let Persistent_Tauri = Scan::File::Parsed::<String>(
 		"maintain-tauri-config-json",
+
 		&Tauri,
+
 		|_| panic!("reparsed persistent row must be reused"),
 	)
 	.expect("persistent tauri");
@@ -1113,17 +1163,26 @@ fn CrossOwnerParsedKindsShareInvalidationAndGcMetrics() {
 
 	for Field in [
 		"parsed_hits=",
+
 		"parsed_misses=",
+
 		"parsed_persisted_hits=",
+
 		"parsed_persisted_misses=",
+
 		"parsed_writes=",
+
 		"gc_runs=",
+
 		"gc_removed=",
+
 		"gc_kept=",
+
 		"gc_errors=",
 	] {
 		assert!(
 			Line.contains(Field),
+
 			"metrics line is missing {Field}: {Line}"
 		);
 	}
@@ -1206,6 +1265,7 @@ fn CrossOwnerParsedKindsShareInvalidationAndGcMetrics() {
 
 #[test]
 fn ParsedKindsInvalidateByPrefixAndDirectoryWriteAndCollectMetrics() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanPrefixGc");
@@ -1233,7 +1293,9 @@ fn ParsedKindsInvalidateByPrefixAndDirectoryWriteAndCollectMetrics() {
 
 	let First_A = Scan::File::Parsed::<String>(
 		"contribution-manifest-json",
+
 		&A,
+
 		|Text| Text.to_string(),
 	)
 	.expect("a");
@@ -1250,7 +1312,9 @@ fn ParsedKindsInvalidateByPrefixAndDirectoryWriteAndCollectMetrics() {
 
 	let First_C = Scan::File::Parsed::<String>(
 		"extension-browser-manifest-json",
+
 		&C,
+
 		|Text| Text.to_string(),
 	)
 	.expect("c");
@@ -1345,7 +1409,9 @@ fn ParsedKindsInvalidateByPrefixAndDirectoryWriteAndCollectMetrics() {
 
 	let Prefix_C = Scan::File::Parsed::<String>(
 		"extension-browser-manifest-json",
+
 		&C,
+
 		|_| String::from("gamma-prefix"),
 	)
 	.expect("prefix c");
@@ -1424,6 +1490,7 @@ fn ParsedKindsInvalidateByPrefixAndDirectoryWriteAndCollectMetrics() {
 
 #[test]
 fn GlobMatchesCanonicalRowsAndSizeWalksSharedFiles() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanGlobSize");
@@ -1479,16 +1546,19 @@ fn GlobMatchesCanonicalRowsAndSizeWalksSharedFiles() {
 
 	assert_eq!(
 		Scan::Tree::Glob(&Root, "**/*.txt").expect("glob"),
+
 		(Expected_SHA.clone(), Expected_Bytes)
 	);
 
 	assert_eq!(
 		Scan::Tree::Glob(&Root, "**").expect("double star glob"),
+
 		(Expected_SHA.clone(), Expected_Bytes)
 	);
 
 	assert_eq!(
 		Scan::Tree::Directory(&Root).expect("directory prunes Target"),
+
 		(Expected_SHA, Expected_Bytes)
 	);
 
@@ -1496,21 +1566,25 @@ fn GlobMatchesCanonicalRowsAndSizeWalksSharedFiles() {
 
 	assert_eq!(
 		Scan::Tree::Glob(&Root, "*.txt").expect("single glob"),
+
 		(Single_SHA.clone(), Single_Bytes)
 	);
 
 	assert_eq!(
 		Scan::Tree::Glob(&Root, "?.txt").expect("question glob"),
+
 		(Single_SHA.clone(), Single_Bytes)
 	);
 
 	assert_eq!(
 		Scan::Tree::Glob(&Root, "{A,Missing}.txt").expect("brace glob"),
+
 		(Single_SHA.clone(), Single_Bytes)
 	);
 
 	assert_eq!(
 		Scan::Tree::Glob(&Root, "A.txt").expect("exact root glob"),
+
 		(Single_SHA, Single_Bytes)
 	);
 
@@ -1518,11 +1592,13 @@ fn GlobMatchesCanonicalRowsAndSizeWalksSharedFiles() {
 	// of empty bytes.
 	assert_eq!(
 		Scan::Tree::Glob(&Root, "**/*.missing").expect("empty glob"),
+
 		(String::new(), 0)
 	);
 
 	assert_eq!(
 		Scan::Tree::Glob(&Root, "Absent/**/*.txt").expect("absent base glob"),
+
 		(String::new(), 0)
 	);
 
@@ -1530,22 +1606,26 @@ fn GlobMatchesCanonicalRowsAndSizeWalksSharedFiles() {
 
 	assert_eq!(
 		Scan::Tree::Glob(&Root, "Sub/*.txt").expect("nested glob"),
+
 		(Nested_SHA.clone(), Nested_Bytes)
 	);
 
 	assert_eq!(
 		Scan::Tree::Glob(&Root, "Sub/D.txt").expect("exact nested glob"),
+
 		(Nested_SHA.clone(), Nested_Bytes)
 	);
 
 	assert_eq!(
 		Scan::Tree::Glob(&Root, "Sub/**/D.txt")
 			.expect("middle double star glob"),
+
 		(Nested_SHA.clone(), Nested_Bytes)
 	);
 
 	assert_eq!(
 		Scan::Tree::Glob(&Root, "**/D.txt").expect("leading double star glob"),
+
 		(Nested_SHA, Nested_Bytes)
 	);
 
@@ -1578,6 +1658,7 @@ fn GlobMatchesCanonicalRowsAndSizeWalksSharedFiles() {
 
 #[test]
 fn CollectCountsManagerCorruptRemovalInGcMetrics() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanManagerGc");
@@ -1656,6 +1737,7 @@ fn CollectCountsManagerCorruptRemovalInGcMetrics() {
 
 #[test]
 fn CollectEvictsInvalidScanEntryAndPreservesForeignNamespace() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanInvalid");
@@ -1669,8 +1751,11 @@ fn CollectEvictsInvalidScanEntryAndPreservesForeignNamespace() {
 
 	let Invalid_Key = Hosted::Cache::Key::Key::Of(
 		Scan::Cache::Namespace,
+
 		"invalid-name-without-separator",
+
 		Scan::Cache::Parsed_Producer,
+
 		"source",
 	)
 	.expect("invalid key");
@@ -1681,8 +1766,11 @@ fn CollectEvictsInvalidScanEntryAndPreservesForeignNamespace() {
 
 	let Foreign_Key = Hosted::Cache::Key::Key::Of(
 		"foreign-cache",
+
 		"foreign|entry",
+
 		"foreign/1",
+
 		"source",
 	)
 	.expect("foreign key");
@@ -1731,6 +1819,7 @@ fn CollectEvictsInvalidScanEntryAndPreservesForeignNamespace() {
 
 #[test]
 fn DigestDerivesFromCachedTextAndTextRefusesInvalidUTF8() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanTextDigest");
@@ -1779,7 +1868,9 @@ fn DigestDerivesFromCachedTextAndTextRefusesInvalidUTF8() {
 	assert!(
 		Scan::File::Parsed::<String>(
 			"scan-test-invalid-utf8",
+
 			&Invalid,
+
 			|_| panic!("invalid UTF-8 must fail before parsing"),
 		)
 		.is_err()
@@ -1795,7 +1886,9 @@ fn DigestDerivesFromCachedTextAndTextRefusesInvalidUTF8() {
 
 	let Parsed = Scan::File::Parsed::<String>(
 		"scan-test-invalid-utf8",
+
 		&Invalid,
+
 		|Text| Text.to_string(),
 	)
 	.expect("valid parse");
@@ -1807,6 +1900,7 @@ fn DigestDerivesFromCachedTextAndTextRefusesInvalidUTF8() {
 
 #[test]
 fn NoteWriteRebindsAcrossWorkspaceRootsAndEvictsPersistentRows() {
+
 	let _Guard = Lock();
 
 	let RootA = crate::Support::Root::Fn("HostedScanMultiRootA");
@@ -1904,6 +1998,7 @@ fn NoteWriteRebindsAcrossWorkspaceRootsAndEvictsPersistentRows() {
 
 #[test]
 fn DirectoryManifestPersistsHealsCorruptionAndCountsMetrics() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanDirectoryMetrics");
@@ -1939,6 +2034,7 @@ fn DirectoryManifestPersistsHealsCorruptionAndCountsMetrics() {
 
 	assert_eq!(
 		Scan::Tree::Directory(&Dir).expect("cached directory"),
+
 		(SHA.clone(), Bytes)
 	);
 
@@ -1955,6 +2051,7 @@ fn DirectoryManifestPersistsHealsCorruptionAndCountsMetrics() {
 
 	assert_eq!(
 		Scan::Tree::Directory(&Dir).expect("persisted directory"),
+
 		(SHA.clone(), Bytes)
 	);
 
@@ -1965,6 +2062,7 @@ fn DirectoryManifestPersistsHealsCorruptionAndCountsMetrics() {
 
 	assert_eq!(
 		Scan::Tree::Manifest(&Dir).expect("persisted manifest"),
+
 		Manifest
 	);
 
@@ -1992,6 +2090,7 @@ fn DirectoryManifestPersistsHealsCorruptionAndCountsMetrics() {
 
 	assert_eq!(
 		Scan::Tree::Directory(&Dir).expect("healed directory"),
+
 		(SHA.clone(), Bytes)
 	);
 
@@ -2012,6 +2111,7 @@ fn DirectoryManifestPersistsHealsCorruptionAndCountsMetrics() {
 
 	assert_eq!(
 		Scan::Tree::Directory(&Dir).expect("healed persisted directory"),
+
 		(SHA.clone(), Bytes)
 	);
 
@@ -2036,6 +2136,7 @@ fn DirectoryManifestPersistsHealsCorruptionAndCountsMetrics() {
 
 	assert_eq!(
 		Scan::Tree::Directory(&Dir).expect("recomputed directory"),
+
 		(SHA.clone(), Bytes)
 	);
 
@@ -2077,6 +2178,7 @@ fn DirectoryManifestPersistsHealsCorruptionAndCountsMetrics() {
 
 #[test]
 fn LargeTextReaderParsesPooledJSONAndInvalidates() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanLargeText");
@@ -2132,6 +2234,7 @@ fn LargeTextReaderParsesPooledJSONAndInvalidates() {
 
 	assert_eq!(
 		&*Scan::File::Text(&File).expect("cached large text"),
+
 		Text.as_str()
 	);
 
@@ -2150,7 +2253,9 @@ fn LargeTextReaderParsesPooledJSONAndInvalidates() {
 
 	let Parsed = Scan::File::Parsed::<serde_json::Value>(
 		"scan-test-large-pooled-json",
+
 		&File,
+
 		|Source| serde_json::from_str(Source).expect("valid pooled json"),
 	)
 	.expect("parsed pooled json");
@@ -2160,6 +2265,7 @@ fn LargeTextReaderParsesPooledJSONAndInvalidates() {
 			.get("Rows")
 			.and_then(|Each| Each.as_array())
 			.map(|Each| Each.len()),
+
 		Some(1000)
 	);
 
@@ -2168,6 +2274,7 @@ fn LargeTextReaderParsesPooledJSONAndInvalidates() {
 			.get("Pool")
 			.and_then(|Each| Each.as_array())
 			.map(|Each| Each.len()),
+
 		Some(5000)
 	);
 
@@ -2177,7 +2284,9 @@ fn LargeTextReaderParsesPooledJSONAndInvalidates() {
 
 	let Cached = Scan::File::Parsed::<serde_json::Value>(
 		"scan-test-large-pooled-json",
+
 		&File,
+
 		|_| {
 			panic!(
 				"unchanged large pooled JSON must come from the persistent cache"
@@ -2191,6 +2300,7 @@ fn LargeTextReaderParsesPooledJSONAndInvalidates() {
 			.get("Rows")
 			.and_then(|Each| Each.as_array())
 			.map(|Each| Each.len()),
+
 		Some(1000)
 	);
 
@@ -2220,6 +2330,7 @@ fn LargeTextReaderParsesPooledJSONAndInvalidates() {
 
 	assert_eq!(
 		&*Scan::File::Text(&File).expect("mutated text"),
+
 		Mutated.as_str()
 	);
 
@@ -2232,7 +2343,9 @@ fn LargeTextReaderParsesPooledJSONAndInvalidates() {
 
 	let Mutated_Value = Scan::File::Parsed::<serde_json::Value>(
 		"scan-test-large-pooled-json",
+
 		&File,
+
 		|Source| serde_json::from_str(Source).expect("valid mutated json"),
 	)
 	.expect("mutated pooled json");
@@ -2243,6 +2356,7 @@ fn LargeTextReaderParsesPooledJSONAndInvalidates() {
 			.and_then(|Each| Each.as_array())
 			.and_then(|Each| Each.first())
 			.and_then(|Each| Each.as_str()),
+
 		Some("mutated-pool-entry-0000-padding-padding-padding-padding")
 	);
 
@@ -2253,6 +2367,7 @@ fn LargeTextReaderParsesPooledJSONAndInvalidates() {
 
 #[test]
 fn CollectUnboundPrunesStaleDirectoryProcessRecord() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanStaleDirectory");
@@ -2320,6 +2435,7 @@ fn CollectUnboundPrunesStaleDirectoryProcessRecord() {
 
 #[test]
 fn PersistedCorruptPayloadsHealForParsedAndDirectoryRecords() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanPayloadHeal");
@@ -2395,6 +2511,7 @@ fn PersistedCorruptPayloadsHealForParsedAndDirectoryRecords() {
 
 	assert_eq!(
 		(Healed_SHA, Healed_Bytes),
+
 		(Original_SHA.clone(), Original_Bytes)
 	);
 
@@ -2459,6 +2576,7 @@ fn PersistedCorruptPayloadsHealForParsedAndDirectoryRecords() {
 
 #[test]
 fn EmptyDirectoryDigestsEmptyBytesWhileEmptyGlobIsEmpty() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanEmpty");
@@ -2475,11 +2593,13 @@ fn EmptyDirectoryDigestsEmptyBytesWhileEmptyGlobIsEmpty() {
 
 	assert_eq!(
 		Scan::Tree::Manifest(&Empty).expect("empty manifest"),
+
 		Vec::<u8>::new()
 	);
 
 	assert_eq!(
 		Scan::Tree::Glob(&Empty, "**/*").expect("empty glob"),
+
 		(String::new(), 0)
 	);
 
@@ -2516,7 +2636,9 @@ fn EmptyDirectoryDigestsEmptyBytesWhileEmptyGlobIsEmpty() {
 
 	let Empty_Parsed = Scan::File::Parsed::<usize>(
 		"scan-test-empty-file",
+
 		&Empty_File,
+
 		|Text| Text.len(),
 	)
 	.expect("empty parsed");
@@ -2535,6 +2657,7 @@ fn EmptyDirectoryDigestsEmptyBytesWhileEmptyGlobIsEmpty() {
 
 #[test]
 fn UnbindKeepsProcessCacheAndStopsPersistentReuse() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanUnbind");
@@ -2593,11 +2716,13 @@ fn UnbindKeepsProcessCacheAndStopsPersistentReuse() {
 
 	assert_eq!(
 		After_Unbound.Parsed_Persisted_Hits,
+
 		Before_Unbound.Parsed_Persisted_Hits
 	);
 
 	assert_eq!(
 		After_Unbound.Parsed_Persisted_Misses,
+
 		Before_Unbound.Parsed_Persisted_Misses
 	);
 
@@ -2628,6 +2753,7 @@ fn UnbindKeepsProcessCacheAndStopsPersistentReuse() {
 
 #[test]
 fn CollectPreservesUnknownScanProducerAndNamespaceScopedInvalidation() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanNamespaceScope");
@@ -2643,7 +2769,9 @@ fn CollectPreservesUnknownScanProducerAndNamespaceScopedInvalidation() {
 
 	let Parsed = Scan::File::Parsed::<String>(
 		"scan-test-namespace-scope",
+
 		&File,
+
 		|Text| Text.to_string(),
 	)
 	.expect("parsed");
@@ -2654,8 +2782,11 @@ fn CollectPreservesUnknownScanProducerAndNamespaceScopedInvalidation() {
 
 	let Foreign_Key = Hosted::Cache::Key::Key::Of(
 		"foreign-cache",
+
 		&format!("foreign|{}", File.display()),
+
 		"foreign/1",
+
 		"source",
 	)
 	.expect("foreign key");
@@ -2698,8 +2829,11 @@ fn CollectPreservesUnknownScanProducerAndNamespaceScopedInvalidation() {
 	// by collection rather than classified as stale or invalid.
 	let Unknown_Key = Hosted::Cache::Key::Key::Of(
 		Scan::Cache::Namespace,
+
 		&format!("unknown|{}", File.display()),
+
 		"land.scan.unknown/1",
+
 		"source",
 	)
 	.expect("unknown key");
@@ -2735,6 +2869,7 @@ fn CollectPreservesUnknownScanProducerAndNamespaceScopedInvalidation() {
 
 #[test]
 fn MetricsResetZeroesEveryScanCounter() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanMetricsReset");
@@ -2749,7 +2884,9 @@ fn MetricsResetZeroesEveryScanCounter() {
 
 	let _ = Scan::File::Parsed::<String>(
 		"scan-test-metrics-reset",
+
 		&File,
+
 		|Text| Text.to_string(),
 	)
 	.expect("parsed");
@@ -2783,6 +2920,7 @@ fn MetricsResetZeroesEveryScanCounter() {
 
 #[test]
 fn NoteWriteInvalidatesMultiplePathsAndParents() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanNoteWriteMulti");
@@ -2935,6 +3073,7 @@ fn NoteWriteInvalidatesMultiplePathsAndParents() {
 
 #[test]
 fn FingerprintOfTracksTreeChanges() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanFingerprint");
@@ -2977,6 +3116,7 @@ fn FingerprintOfTracksTreeChanges() {
 
 #[test]
 fn InvalidateAnyWithoutWorkspaceEvictsProcessRecord() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanInvalidateAnyUnbound");
@@ -2987,7 +3127,9 @@ fn InvalidateAnyWithoutWorkspaceEvictsProcessRecord() {
 
 	let First = Scan::File::Parsed::<String>(
 		"scan-test-invalidate-any-unbound",
+
 		&File,
+
 		|Text| Text.to_string(),
 	)
 	.expect("first");
@@ -3002,7 +3144,9 @@ fn InvalidateAnyWithoutWorkspaceEvictsProcessRecord() {
 
 	let Second = Scan::File::Parsed::<String>(
 		"scan-test-invalidate-any-unbound",
+
 		&File,
+
 		|_| String::from("after-invalidate"),
 	)
 	.expect("second");
@@ -3014,6 +3158,7 @@ fn InvalidateAnyWithoutWorkspaceEvictsProcessRecord() {
 
 #[test]
 fn TreeDirectoryAutoBindsWorkspaceRootAndReusesPersistentManifest() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanTreeAutoBind");
@@ -3049,6 +3194,7 @@ fn TreeDirectoryAutoBindsWorkspaceRootAndReusesPersistentManifest() {
 
 	assert_eq!(
 		Scan::Tree::Manifest(&Dir).expect("persisted manifest"),
+
 		Manifest
 	);
 
@@ -3059,6 +3205,7 @@ fn TreeDirectoryAutoBindsWorkspaceRootAndReusesPersistentManifest() {
 
 #[test]
 fn BindSameRootPreservesProcessCacheAndPersistentRecord() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanBindIdempotent");
@@ -3074,7 +3221,9 @@ fn BindSameRootPreservesProcessCacheAndPersistentRecord() {
 
 	let First = Scan::File::Parsed::<String>(
 		"scan-test-bind-idempotent",
+
 		&File,
+
 		|Text| Text.to_string(),
 	)
 	.expect("first");
@@ -3097,7 +3246,9 @@ fn BindSameRootPreservesProcessCacheAndPersistentRecord() {
 
 	let Process_Hit = Scan::File::Parsed::<String>(
 		"scan-test-bind-idempotent",
+
 		&File,
+
 		|_| panic!("process cache must survive re-binding the same root"),
 	)
 	.expect("process hit");
@@ -3112,7 +3263,9 @@ fn BindSameRootPreservesProcessCacheAndPersistentRecord() {
 
 	let Persistent_Hit = Scan::File::Parsed::<String>(
 		"scan-test-bind-idempotent",
+
 		&File,
+
 		|_| panic!("persistent record must survive re-binding the same root"),
 	)
 	.expect("persistent hit");
@@ -3131,6 +3284,7 @@ fn BindSameRootPreservesProcessCacheAndPersistentRecord() {
 
 #[test]
 fn CollectAggregatesCorruptInvalidStaleAndDirectoryMetrics() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanCombinedCollect");
@@ -3154,14 +3308,18 @@ fn CollectAggregatesCorruptInvalidStaleAndDirectoryMetrics() {
 
 	let _ = Scan::File::Parsed::<String>(
 		"scan-test-combined-collect",
+
 		&A,
+
 		|Text| Text.to_string(),
 	)
 	.expect("parsed a");
 
 	let _ = Scan::File::Parsed::<String>(
 		"scan-test-combined-collect",
+
 		&B,
+
 		|Text| Text.to_string(),
 	)
 	.expect("parsed b");
@@ -3172,8 +3330,11 @@ fn CollectAggregatesCorruptInvalidStaleAndDirectoryMetrics() {
 
 	let Invalid_Key = Hosted::Cache::Key::Key::Of(
 		Scan::Cache::Namespace,
+
 		"invalid-without-separator",
+
 		Scan::Cache::Parsed_Producer,
+
 		"source",
 	)
 	.expect("invalid key");
@@ -3184,8 +3345,11 @@ fn CollectAggregatesCorruptInvalidStaleAndDirectoryMetrics() {
 
 	let Foreign_Key = Hosted::Cache::Key::Key::Of(
 		"foreign-cache",
+
 		"foreign|entry",
+
 		"foreign/1",
+
 		"source",
 	)
 	.expect("foreign key");
@@ -3210,12 +3374,15 @@ fn CollectAggregatesCorruptInvalidStaleAndDirectoryMetrics() {
 		let Text = std::fs::read_to_string(Path).unwrap();
 
 		let Ok(Envelope) = serde_json::from_str::<serde_json::Value>(&Text)
+
 		else {
 			continue;
 		};
 
 		if Envelope.get("Namespace").and_then(|Each| Each.as_str())
+
 			== Some("foreign-cache")
+
 		{
 			std::fs::write(Path, b"{\"Schema\":").unwrap();
 
@@ -3262,6 +3429,7 @@ fn CollectAggregatesCorruptInvalidStaleAndDirectoryMetrics() {
 
 #[test]
 fn CollectEvictsDirectoryManifestAfterDirectoryRemoval() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanDirectoryRemoval");
@@ -3312,6 +3480,7 @@ fn CollectEvictsDirectoryManifestAfterDirectoryRemoval() {
 
 #[test]
 fn SourceOfTracksFileStampChanges() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanSourceOf");
@@ -3342,6 +3511,7 @@ fn SourceOfTracksFileStampChanges() {
 
 #[test]
 fn InvalidatePrefixUnboundEvictsProcessRecords() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanPrefixUnbound");
@@ -3395,6 +3565,7 @@ fn InvalidatePrefixUnboundEvictsProcessRecords() {
 
 #[test]
 fn DirectoryIncludesHiddenFiles() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanHidden");
@@ -3434,6 +3605,7 @@ fn DirectoryIncludesHiddenFiles() {
 
 #[test]
 fn CollectEvictsMultipleKindsForOneChangedFile() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanMultiKindStale");
@@ -3520,6 +3692,7 @@ fn CollectEvictsMultipleKindsForOneChangedFile() {
 
 #[test]
 fn FileReaderErrorsPreserveIoKind() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanReaderErrors");
@@ -3540,7 +3713,9 @@ fn FileReaderErrorsPreserveIoKind() {
 
 	let Err(Parsed_Error) = Scan::File::Parsed::<String>(
 		"scan-test-reader-errors",
+
 		&Missing,
+
 		|_| panic!("missing file must not parse"),
 	) else {
 		panic!("missing parsed must fail");
@@ -3558,7 +3733,9 @@ fn FileReaderErrorsPreserveIoKind() {
 
 	let Parsed_Error = Scan::File::Parsed::<String>(
 		"scan-test-reader-errors",
+
 		&Invalid,
+
 		|_| panic!("invalid utf8 must not parse"),
 	)
 	.expect_err("invalid utf8 parsed");
@@ -3570,6 +3747,7 @@ fn FileReaderErrorsPreserveIoKind() {
 
 #[test]
 fn InvalidateAnyBoundEvictsParsedRecordWithoutRebinding() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanInvalidateAnyBound");
@@ -3587,7 +3765,9 @@ fn InvalidateAnyBoundEvictsParsedRecordWithoutRebinding() {
 
 	let First = Scan::File::Parsed::<String>(
 		"scan-test-invalidate-any-bound",
+
 		&File,
+
 		|Text| Text.to_string(),
 	)
 	.expect("first");
@@ -3600,7 +3780,9 @@ fn InvalidateAnyBoundEvictsParsedRecordWithoutRebinding() {
 
 	let Second = Scan::File::Parsed::<String>(
 		"scan-test-invalidate-any-bound",
+
 		&File,
+
 		|_| String::from("after-invalidate"),
 	)
 	.expect("second");
@@ -3616,6 +3798,7 @@ fn InvalidateAnyBoundEvictsParsedRecordWithoutRebinding() {
 
 #[test]
 fn NoteWriteRootParentInvalidatesManifestAndPreservesSiblingParsed() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanRootNoteWrite");
@@ -3702,6 +3885,7 @@ fn NoteWriteRootParentInvalidatesManifestAndPreservesSiblingParsed() {
 
 #[test]
 fn CollectAfterWriteRebindsAcrossWorkspaceRoots() {
+
 	let _Guard = Lock();
 
 	let RootA = crate::Support::Root::Fn("HostedScanCollectRootA");
@@ -3787,6 +3971,7 @@ fn CollectAfterWriteRebindsAcrossWorkspaceRoots() {
 
 #[test]
 fn CollectUnboundCountsProcessPrunedAndLeavesGcKeptUnchanged() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanUnboundMetrics");
@@ -3837,6 +4022,7 @@ fn CollectUnboundCountsProcessPrunedAndLeavesGcKeptUnchanged() {
 
 	assert_eq!(
 		After.Gc_Removed.saturating_sub(Before.Gc_Removed),
+
 		Report.Process_Pruned as u64
 	);
 
@@ -3849,6 +4035,7 @@ fn CollectUnboundCountsProcessPrunedAndLeavesGcKeptUnchanged() {
 
 #[test]
 fn CollectClassifiesMismatchedPathProducerRecords() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanPathProducerMismatch");
@@ -3870,8 +4057,11 @@ fn CollectClassifiesMismatchedPathProducerRecords() {
 
 	let Directory_Key = Hosted::Cache::Key::Key::Of(
 		Scan::Cache::Namespace,
+
 		&format!("directory|{}", File.display()),
+
 		Scan::Cache::Directory_Producer,
+
 		"source",
 	)
 	.expect("directory key");
@@ -3879,14 +4069,18 @@ fn CollectClassifiesMismatchedPathProducerRecords() {
 	Manager
 		.Write(
 			&Directory_Key,
-			&serde_json::json!({"Manifest":"","SHA256":"","Bytes":0}),
+
+			&serde_json::json!({"Bytes":0,"Manifest":"","SHA256":""}),
 		)
 		.expect("write directory record");
 
 	let Parsed_Key = Hosted::Cache::Key::Key::Of(
 		Scan::Cache::Namespace,
+
 		&format!("kind|{}", Dir.display()),
+
 		Scan::Cache::Parsed_Producer,
+
 		"source",
 	)
 	.expect("parsed key");
@@ -3920,6 +4114,7 @@ fn CollectClassifiesMismatchedPathProducerRecords() {
 
 #[test]
 fn CollectCountsExpiredManagerEntriesInGcMetrics() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanExpiredManager");
@@ -3935,7 +4130,9 @@ fn CollectCountsExpiredManagerEntriesInGcMetrics() {
 
 	let _ = Scan::File::Parsed::<String>(
 		"scan-test-expired-manager",
+
 		&File,
+
 		|Text| Text.to_string(),
 	)
 	.expect("parsed");
@@ -3956,12 +4153,15 @@ fn CollectCountsExpiredManagerEntriesInGcMetrics() {
 		let Text = std::fs::read_to_string(Path).unwrap();
 
 		let Ok(mut Envelope) = serde_json::from_str::<serde_json::Value>(&Text)
+
 		else {
 			continue;
 		};
 
 		if Envelope.get("Namespace").and_then(|Each| Each.as_str())
+
 			!= Some(Scan::Cache::Namespace)
+
 		{
 			continue;
 		}
@@ -4006,7 +4206,9 @@ fn CollectCountsExpiredManagerEntriesInGcMetrics() {
 
 	let Recomputed = Scan::File::Parsed::<String>(
 		"scan-test-expired-manager",
+
 		&File,
+
 		|_| String::from("expired-recomputed"),
 	)
 	.expect("recomputed");
@@ -4020,6 +4222,7 @@ fn CollectCountsExpiredManagerEntriesInGcMetrics() {
 
 #[test]
 fn DirectoryIgnoresChangesInsideSkippedDirectories() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanSkippedChanges");
@@ -4063,6 +4266,7 @@ fn DirectoryIgnoresChangesInsideSkippedDirectories() {
 
 #[test]
 fn CollectKeepsValidEnvelopeWrongPayloadUntilRead() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanPayloadCollectKept");
@@ -4100,12 +4304,15 @@ fn CollectKeepsValidEnvelopeWrongPayloadUntilRead() {
 		let Text = std::fs::read_to_string(Path).unwrap();
 
 		let Ok(mut Envelope) = serde_json::from_str::<serde_json::Value>(&Text)
+
 		else {
 			continue;
 		};
 
 		if Envelope.get("Namespace").and_then(|Each| Each.as_str())
+
 			!= Some(Scan::Cache::Namespace)
+
 		{
 			continue;
 		}
@@ -4174,6 +4381,7 @@ fn CollectKeepsValidEnvelopeWrongPayloadUntilRead() {
 
 #[test]
 fn DirectoryWithOnlySkippedFilesDigestsEmptyBytes() {
+
 	let _Guard = Lock();
 
 	let Root = crate::Support::Root::Fn("HostedScanOnlySkipped");
@@ -4194,11 +4402,13 @@ fn DirectoryWithOnlySkippedFilesDigestsEmptyBytes() {
 
 	assert_eq!(
 		Scan::Tree::Manifest(&Root).expect("manifest"),
+
 		Vec::<u8>::new()
 	);
 
 	assert_eq!(
 		Scan::Tree::Glob(&Root, "**/*").expect("glob"),
+
 		(String::new(), 0)
 	);
 
@@ -4210,6 +4420,7 @@ fn DirectoryWithOnlySkippedFilesDigestsEmptyBytes() {
 
 #[test]
 fn LargeFileDigestStreamsThroughBoundedChunks() {
+
 	let Root = crate::Support::Root::Fn("HostedScanLarge");
 
 	let File = Root.join("large.bin");
@@ -4229,6 +4440,7 @@ fn LargeFileDigestStreamsThroughBoundedChunks() {
 
 	assert_eq!(
 		Digest::Stream::Read(&File).expect("stream read"),
+
 		(Expected.clone(), Bytes.len() as u64)
 	);
 
@@ -4240,11 +4452,13 @@ fn LargeFileDigestStreamsThroughBoundedChunks() {
 
 	assert_eq!(
 		Scan::File::Digest(&Empty).expect("empty digest"),
+
 		(Digest::Bytes::Fn(b""), 0)
 	);
 
 	assert_eq!(
 		Digest::Stream::Read(&Empty).expect("empty stream read"),
+
 		(Digest::Bytes::Fn(b""), 0)
 	);
 
@@ -4253,6 +4467,7 @@ fn LargeFileDigestStreamsThroughBoundedChunks() {
 
 #[test]
 fn LargeTreeManifestMatchesCanonicalRowsAndStreamsBoundedFiles() {
+
 	let Root = crate::Support::Root::Fn("HostedScanTreeLarge");
 
 	let Dir = Root.join("tree");
@@ -4295,6 +4510,7 @@ fn LargeTreeManifestMatchesCanonicalRowsAndStreamsBoundedFiles() {
 
 	assert_eq!(
 		Digest::Tree::Directory(&Dir).expect("digest tree"),
+
 		(Expected, (First.len() + Second.len()) as u64)
 	);
 
@@ -4303,6 +4519,7 @@ fn LargeTreeManifestMatchesCanonicalRowsAndStreamsBoundedFiles() {
 
 #[test]
 fn LargeFileDigestCacheInvalidatesAndStreamErrorIsReported() {
+
 	let Root = crate::Support::Root::Fn("HostedScanLargeCache");
 
 	let File = Root.join("large-cache.bin");
@@ -4336,4 +4553,5 @@ fn LargeFileDigestCacheInvalidatesAndStreamErrorIsReported() {
 
 	let _ = std::fs::remove_dir_all(&Root);
 }
+
 use Hosted::{Digest, Scan};

@@ -2,6 +2,7 @@
 
 /// Open the store read-only in `SingleWriter` mode (never creates the file).
 pub fn Fn(Store:&Path) -> Result<ReadOnlyDatabase, String> {
+
 	#[cfg(debug_assertions)]
 	let Started = Console::Telemetry::Emit::Timestamp::Fn();
 
@@ -15,10 +16,15 @@ pub fn Fn(Store:&Path) -> Result<ReadOnlyDatabase, String> {
 
 		Console::Telemetry::Emit::Traces::Span::Fn(
 			"store.open.read",
+
 			"store",
+
 			Started,
+
 			Console::Telemetry::Emit::Timestamp::Fn(),
+
 			&[("store.path", Path_Attr.as_str())],
+
 			Error,
 		);
 	}

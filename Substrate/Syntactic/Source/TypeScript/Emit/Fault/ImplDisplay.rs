@@ -1,6 +1,7 @@
 //! # Syntactic::TypeScript::Emit::Fault::ImplDisplay: display for emission faults
 
 impl fmt::Display for super::EmitFaultEnum {
+
 	fn fmt(&self, Form:&mut fmt::Formatter<'_>) -> fmt::Result {
 		match self {
 			Fault::Parse(Diagnostics) => {

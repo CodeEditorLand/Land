@@ -50,6 +50,7 @@ pub mod Word;
 /// How much of one domain the capture established, with its digest.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum IdentityCoverageEnum {
+
 	/// Every input this domain claims was observed.
 	Complete(super::Digest::IdentityDigest),
 
@@ -65,14 +66,19 @@ pub enum IdentityCoverageEnum {
 
 // Carrier subject Kind for one domain coverage row.
 Carrier::Define_Container_Kind!(CoverageKind, "IdentityCoverage", IdentityCoverageEnum);
+
 /// Canonical Container row carrying one domain coverage row as its Body.
 pub type CoverageContainer = Carrier::Container<CoverageKind>;
+
 /// Canonical Item-role alias for one domain coverage row Container row.
 pub type CoverageNotice = Carrier::Notice<CoverageKind>;
+
 impl IdentityCoverageEnum {
+
 	/// Wraps one domain coverage row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> CoverageContainer {
 		CoverageContainer::From_Body(NoticeID.into(), self.clone())

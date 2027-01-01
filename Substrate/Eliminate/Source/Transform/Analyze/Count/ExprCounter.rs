@@ -2,6 +2,7 @@
 
 /// The visitor that counts one identifier.
 pub(super) struct CountExprCounter<'a> {
+
 	/// The identifier name being counted.
 	pub(super) Target:&'a str,
 

@@ -18,6 +18,7 @@ pub fn Fn(
 
 	Key:&str,
 ) -> Option<Vec<u8>> {
+
 	let Path = super::Path::Fn(Configuration);
 
 	if !Path.is_file() {

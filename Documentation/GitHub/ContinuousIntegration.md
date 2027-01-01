@@ -27,7 +27,7 @@ are attached later to the same release. Release names are not date-based or
 version-based, and a new build does not create a new release. Asset attachment
 is outside the validation-gate surface: it is a separate step after building and
 signing, and `Maintain` performs no network upload. The former aggregate release
-channels are retired. See [ReleaseChannels.md](ReleaseChannels.md).
+channels are retired. See [ReleaseChannels.md][ReleaseChannelsDoc].
 
 ## Validation commands
 
@@ -97,9 +97,8 @@ dependency) with 17 production ratchets: `lock_unwrap`, `ignored_io_write`,
 removal-only: a count above its allowance is an Error, a rule missing from the
 baseline is an Error in check mode, and `--UpdateBaseline` refuses to raise a
 count or add an unmeasured allowance (it only locks in reductions or seeds a
-missing baseline). See
-[`Validate.md`](../../Element/Maintain/Documentation/Rust/Validate.md) for the
-rule table, scan scope and allowlists.
+missing baseline). See [`Validate.md`][MaintainValidateDoc] for the rule table,
+scan scope and allowlists.
 
 ## Tests
 
@@ -198,10 +197,60 @@ regeneration before committing.
 
 ## Related documents
 
-- [BuildPipeline.md](BuildPipeline.md) - build stages and artifact layout
-- [ReleaseChannels.md](ReleaseChannels.md) - GitHub release channels, tags and
+- [BuildPipeline.md][BuildPipelineDoc] - build stages and artifact layout
+- [ReleaseChannels.md][ReleaseChannelsDoc] - GitHub release channels, tags and
   asset attachment
-- [Derivation.md](Derivation.md) - shared derivation engine and domain catalog
-- [CLI.md](CLI.md) - Maintain verb and flag conventions
-- [`Element/Maintain/Documentation/Rust/Validate.md`](../../Element/Maintain/Documentation/Rust/Validate.md) -
-  the Rust validation harness, its validators and update modes
+- [Derivation.md][DerivationDoc] - shared derivation engine and domain catalog
+- [CLI.md][CLIDoc] - Maintain verb and flag conventions
+- [`Element/Maintain/Documentation/Rust/Validate.md`][MaintainValidateDoc] - the
+  Rust validation harness, its validators and update modes
+
+---
+
+## Reference Links 🔗
+
+[Air]:
+	https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/README.md
+[Cache]:
+	https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/README.md
+[Cocoon]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/README.md
+[Common]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/README.md
+[Echo]:
+	https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/README.md
+[Editor]: https://github.com/DependencyCodeEditorLand/Editor
+[Exchange]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[Grove]:
+	https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/README.md
+[Land]: https://github.com/CodeEditorLand/Land
+[Maintain]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/README.md
+[Mist]:
+	https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/README.md
+[Mountain]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/README.md
+[Rest]:
+	https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/README.md
+[SideCar]:
+	https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/README.md
+[Sky]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/README.md
+[Vine]:
+	https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/README.md
+[Water]: https://github.com/CodeEditorLand/Water
+[Wind]:
+	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/README.md
+[Worker]:
+	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/README.md
+[BuildPipelineDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/BuildPipeline.md
+[CLIDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/CLI.md
+[DerivationDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Derivation.md
+[MaintainValidateDoc]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/Rust/Validate.md
+[ReleaseChannelsDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/ReleaseChannels.md

@@ -16,6 +16,7 @@ pub mod Matches;
 /// Typed body of one watch pattern Container row.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Body {
+
 	/// The watched word, when narrowed to one record word.
 	pub Word:Option<Evidential::Record::Word::Enum::RecordWord>,
 
@@ -34,11 +35,15 @@ pub type RecordWatch = ::Carrier::Container<WatchKind>;
 /// Builds one watch pattern row.
 pub fn New(
 	Word:Option<Evidential::Record::Word::Enum::RecordWord>,
+
 	Contains:Option<String>,
 ) -> RecordWatch {
+
 	let ID = format!(
 		"watch/{}/{}",
+
 		Word.map(|Each| Each.Name()).unwrap_or("any"),
+
 		Contains.clone().unwrap_or_else(|| String::from("*"))
 	);
 

@@ -2,6 +2,7 @@
 
 /// Parse canonical graph text back into a folded graph row.
 pub fn Fn(Text:&str) -> Result<super::Struct, Fold_Error> {
+
 	let mut Nodes = Vec::new();
 
 	let mut Connections = Vec::new();

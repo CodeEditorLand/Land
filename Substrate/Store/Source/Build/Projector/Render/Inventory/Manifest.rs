@@ -11,6 +11,7 @@
 
 /// Renders the `Manifest` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
+
 	let Routes = S!(crate::Contract::Route::Read(Store) |> Default);
 
 	let Active = crate::Contract::Selection::Active::Fn(Store)?;
@@ -21,9 +22,13 @@ pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
 
 	let (Rails, _) = crate::Flow::Rail::Reduce::Fn(
 		&Capabilities,
+
 		&Compositions,
+
 		&Routes,
+
 		&Active.Composition,
+
 		&[],
 	)
 	.unwrap_or((Vec::new(), Vec::new()));
@@ -32,8 +37,11 @@ pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
 		Some(Composition) => {
 			let Manifest = crate::Build::Manifest::Derive_From_Rails::Fn(
 				Composition,
+
 				&Rails,
+
 				&Capabilities,
+
 				&Routes,
 			);
 

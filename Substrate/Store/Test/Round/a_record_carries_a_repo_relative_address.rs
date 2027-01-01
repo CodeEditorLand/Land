@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Fixture = Fixture::New("relative");
 
 	// The address the producer passed was absolute; the record stores it
@@ -14,18 +15,24 @@ fn Fn() {
 	assert_eq!(
 		LibraryStore::Runtime::Publish::Fn(
 			&Fixture.Store(),
+
 			"Rest",
+
 			"Tree",
+
 			&Fixture.Tree(),
+
 			"Server",
 		)
 		.expect("publishes")
 		.At,
+
 		"tree"
 	);
 
 	assert_eq!(
 		LibraryStore::Runtime::Ask::Fn(&Fixture.Store()).expect("asks")[0].At,
+
 		"tree"
 	);
 }

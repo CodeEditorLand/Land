@@ -11,6 +11,7 @@
 
 /// The variant's declared literal.
 pub fn Fn(Reason:&super::ActivationReason) -> &'static str {
+
 	match Reason {
 		super::ActivationReason::Requested => "requested",
 

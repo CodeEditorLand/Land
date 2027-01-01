@@ -4,6 +4,7 @@
 pub(in crate::Declare::Block) fn Fn(
 	Cursor:&mut Cursor::DeclareCursor,
 ) -> Result<Declaration, String> {
+
 	let Is_Atom = match match Cursor.Next() {
 		Some(Piece::Leaf(Leaf)) if Leaf.Kind == Kind::Ident => {
 			Leaf.Text.as_str()
@@ -12,6 +13,7 @@ pub(in crate::Declare::Block) fn Fn(
 		Some(Piece::Leaf(Leaf)) => {
 			return Err(format!(
 				"expected `atom` or `shape`, got `{}`",
+
 				Leaf.Text
 			));
 		},
@@ -56,6 +58,7 @@ pub(in crate::Declare::Block) fn Fn(
 	}
 
 	let Body = if Cursor.Peek_Ident() == Some("quote")
+
 		&& matches!(
 			Cursor.Peek_N(1),
 

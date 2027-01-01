@@ -13,8 +13,10 @@
 pub fn Fn(
 	Activation:super::super::super::Lifecycle::Activation::Struct,
 ) -> super::Struct {
+
 	let mut Row = super::InvocationKind::Row_Of(
 		String::new(),
+
 		super::Body { Activation, Attempt:1 },
 	);
 

@@ -2,6 +2,7 @@
 
 /// The declared host contract: one row naming the platform ports.
 pub(super) fn Fn() -> Vec<Type> {
+
 	let Operations:Vec<String> =
 		Ports::Const.iter().map(|Each| String::from(*Each)).collect();
 

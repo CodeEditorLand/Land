@@ -39,11 +39,13 @@ pub const Node_Schema:&str = "land.shard-merkle-node/1";
 
 /// Canonical leaf digest of one shard member.
 pub fn Leaf(Member:&str, Digest:&str) -> String {
+
 	Hosted::Stage::Digest_Parts(&[Leaf_Schema, Member, Digest])
 }
 
 /// Canonical node digest over one scoped child digest list.
 fn Node(Scope:&str, Children:&[String]) -> String {
+
 	let mut Parts:Vec<&str> = Vec::with_capacity(Children.len() + 2);
 
 	Parts.push(Node_Schema);
@@ -60,13 +62,16 @@ fn Node(Scope:&str, Children:&[String]) -> String {
 /// The `(member, digest)` pairs of one shard, in member order.
 pub fn Members(
 	Store:&Path,
+
 	Shard:super::Enum::StoreShardEnum,
 ) -> Result<Vec<(String, String)>, String> {
+
 	super::Digest::Members(Store, Shard)
 }
 
 /// Merkle root over already-computed shard member digests.
 pub fn Root_From_Members(Members:&[(String, String)]) -> String {
+
 	let mut Leaves:Vec<String> = Members
 		.iter()
 		.map(|(Name, Digest)| Leaf(Name, Digest))
@@ -79,6 +84,7 @@ pub fn Root_From_Members(Members:&[(String, String)]) -> String {
 
 /// Merkle root over the sorted member leaves of one shard.
 pub fn Root(Store:&Path, Shard:super::Enum::StoreShardEnum) -> Result<String, String> {
+
 	let Members = Members(Store, Shard)?;
 
 	Ok(Root_From_Members(&Members))
@@ -86,6 +92,7 @@ pub fn Root(Store:&Path, Shard:super::Enum::StoreShardEnum) -> Result<String, St
 
 /// Every shard's Merkle root in `Shard::All` order.
 pub fn Roots(Store:&Path) -> Result<Vec<(String, String)>, String> {
+
 	let _Scope =
 		crate::Foundation::Family::Snapshot::Read_Scope::Enter(Store)?;
 
@@ -101,6 +108,7 @@ pub fn Roots(Store:&Path) -> Result<Vec<(String, String)>, String> {
 
 /// Merkle root over the sorted `shard\troot` rows of `Roots`.
 pub fn Root_All_From_Roots(Roots:&[(String, String)]) -> String {
+
 	let mut Children:Vec<String> = Roots
 		.iter()
 		.map(|(Name, Root)| format!("{Name}\t{Root}"))
@@ -113,6 +121,7 @@ pub fn Root_All_From_Roots(Roots:&[(String, String)]) -> String {
 
 /// Merkle root over the sorted `shard\troot` rows of `Roots`.
 pub fn Root_All(Store:&Path) -> Result<String, String> {
+
 	let Roots = Roots(Store)?;
 
 	Ok(Root_All_From_Roots(&Roots))
@@ -122,8 +131,10 @@ pub fn Root_All(Store:&Path) -> Result<String, String> {
 /// shards present on only one side are included.
 pub fn Changed_Shards(
 	Recorded:&[(String, String)],
+
 	Current:&[(String, String)],
 ) -> Vec<String> {
+
 	let Left:BBTreeMap<String, String> = Recorded.iter().cloned().collect();
 
 	let Right:BBTreeMap<String, String> = Current.iter().cloned().collect();

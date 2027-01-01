@@ -2,6 +2,7 @@
 
 #[test]
 fn ForPatternShadowKept() {
+
 	AssertUnchanged("fn f() { let X = 5; for X in items() { g(X); } }");
 }
 

@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("state");
 
 	let Each = Start();

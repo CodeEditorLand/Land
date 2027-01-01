@@ -8,6 +8,7 @@ pub fn Fn(
 
 	Context:&Operational::Context::Type::OperationalContextRow,
 ) -> Result<String, String> {
+
 	Operational::Context::With::Fn(Context.clone(), || Run(Store, ID))
 }
 

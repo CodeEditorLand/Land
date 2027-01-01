@@ -28,10 +28,12 @@ use Carrier::{
 	TypeRelation,
 	TypeRelationRow,
 };
+
 use Carrier::Ontology::Validation::Validate_Relation_Row;
 
 #[test]
 fn Validate_Relation_Markers_And_Link_Rows() {
+
 	let mut Labels = BTreeSet::new();
 
 	for Relation in TypeRelation::Enum::ALL {
@@ -80,8 +82,11 @@ fn Validate_Relation_Markers_And_Link_Rows() {
 
 	let Row = TypeRelationRow::Struct::New(
 		String::from("Type:Container"),
+
 		String::from("Type:Notice"),
+
 		TypeRelation::Enum::Contains,
+
 		String::from("contains"),
 	);
 
@@ -97,23 +102,31 @@ fn Validate_Relation_Markers_And_Link_Rows() {
 
 	assert!(Validate_Relation_Row(&TypeRelationRow::Struct::New(
 		String::new(),
+
 		String::from("Type:Notice"),
+
 		TypeRelation::Enum::Contains,
+
 		String::from("empty-source"),
 	))
 	.is_err());
 
 	assert!(Validate_Relation_Row(&TypeRelationRow::Struct::New(
 		String::from("Type:Container"),
+
 		String::new(),
+
 		TypeRelation::Enum::Contains,
+
 		String::from("empty-target"),
 	))
 	.is_err());
 
 	let Is_A = Link::<IsA>::New(
 		String::from("Type:Container"),
+
 		String::from("Type:Structure"),
+
 		String::from("is-a"),
 	);
 

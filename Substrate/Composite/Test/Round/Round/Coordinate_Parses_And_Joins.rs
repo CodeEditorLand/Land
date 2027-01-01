@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Root = Coordinate::Parse::Fn("/Core/");
 
 	assert!(!Coordinate::Is_Root::Fn(&Root));

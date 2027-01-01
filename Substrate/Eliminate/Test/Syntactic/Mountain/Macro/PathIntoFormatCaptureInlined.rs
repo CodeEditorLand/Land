@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert_eliminates(
 		r#"fn f() -> String {
             let Alias = Name;

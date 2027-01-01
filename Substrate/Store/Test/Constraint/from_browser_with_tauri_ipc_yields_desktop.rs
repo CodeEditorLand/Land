@@ -7,8 +7,10 @@
 
 #[test]
 fn Fn() {
+
 	let Features = vec![
 		(String::from("tauri_ipc"), true),
+
 		(String::from("mountain_providers"), false),
 	];
 
@@ -22,9 +24,12 @@ fn Fn() {
 
 	assert_eq!(
 		Row.Required,
+
 		vec![
 			String::from("CommandRelay"),
+
 			String::from("Window"),
+
 			String::from("DocumentService"),
 		]
 	);

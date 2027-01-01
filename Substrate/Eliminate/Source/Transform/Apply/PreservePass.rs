@@ -41,6 +41,7 @@ pub fn Fn(
 
 	Options:&Options::ContractOptionsRow,
 ) -> Result::ContractResultType<Option<String>> {
+
 	let AST:syn::File = syn::parse_str(Working).map_err(|Cause| {
 		Error::ContractErrorEnum::Parse { Path:String::new(), Source:Cause }
 	})?;

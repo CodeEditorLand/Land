@@ -12,6 +12,7 @@
 
 /// The row's `match` kind, defaulting to `none`.
 pub fn Fn(Row:&Value) -> &str {
+
 	crate::JSON::Field::Str::Fn(Row, "match").unwrap_or("none")
 }
 

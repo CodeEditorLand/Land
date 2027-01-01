@@ -8,6 +8,7 @@
 
 #[test]
 fn Fn() {
+
 	let Root = crate::Support::Root::Fn("HostedCopyChanged");
 
 	let Source = Root.join("source.bin");
@@ -22,6 +23,7 @@ fn Fn() {
 
 	assert!(
 		Hosted::File::CopyChanged::Fn(&Source, &Target).expect("first copy"),
+
 		"an absent target is copied"
 	);
 
@@ -43,12 +45,15 @@ fn Fn() {
 	assert!(
 		!Hosted::File::CopyChanged::Fn(&Source, &Target)
 			.expect("identical copy"),
+
 		"identical bytes report unchanged"
 	);
 
 	assert_eq!(
 		std::fs::metadata(&Target).unwrap().modified().unwrap(),
+
 		Before,
+
 		"an identical target is left untouched"
 	);
 
@@ -60,6 +65,7 @@ fn Fn() {
 
 	assert!(
 		Hosted::File::CopyChanged::Fn(&Source, &Target).expect("changed copy"),
+
 		"differing bytes report changed"
 	);
 
@@ -67,6 +73,7 @@ fn Fn() {
 
 	assert!(matches!(
 		Hosted::File::CopyChanged::Fn(&Root.join("missing.bin"), &Target),
+
 		Err(Hosted::File::CopyChanged::Fault::Read { .. })
 	));
 
@@ -86,18 +93,22 @@ fn Fn() {
 	assert!(
 		Hosted::File::CopyChanged::Text(&Text_Source, &Text_Target)
 			.expect("text copy"),
+
 		"text is copied"
 	);
 
 	assert_eq!(
 		std::fs::read(&Text_Target).expect("text target"),
+
 		Text_Bytes,
+
 		"text bytes are copied verbatim across the chunk boundary"
 	);
 
 	assert!(
 		!Hosted::File::CopyChanged::Text(&Text_Source, &Text_Target)
 			.expect("identical text copy"),
+
 		"identical text reports unchanged"
 	);
 
@@ -119,17 +130,21 @@ fn Fn() {
 
 	assert_eq!(
 		std::fs::read(&Existing).expect("untouched target"),
+
 		b"keep",
+
 		"invalid UTF-8 leaves the target untouched"
 	);
 
 	assert!(
 		Hosted::File::CopyChanged::Fn(&Invalid, &Existing).expect("byte copy"),
+
 		"the byte copy accepts any bytes"
 	);
 
 	assert_eq!(
 		std::fs::read(&Existing).expect("byte target"),
+
 		vec![0x61, 0xff, 0xfe]
 	);
 
@@ -139,16 +154,19 @@ fn Fn() {
 
 	assert!(
 		Hosted::File::Same::Files(&Source, &Same_Sibling),
+
 		"identical files compare equal"
 	);
 
 	assert!(
 		!Hosted::File::Same::Files(&Source, &Target),
+
 		"differing files are not equal"
 	);
 
 	assert!(
 		!Hosted::File::Same::Files(&Source, &Root.join("missing-compare.bin")),
+
 		"a missing side is not equal"
 	);
 
@@ -169,6 +187,7 @@ fn Fn() {
 
 	assert!(
 		Leftovers.is_empty(),
+
 		"temporary files left behind: {Leftovers:?}"
 	);
 
@@ -178,6 +197,7 @@ fn Fn() {
 #[cfg(unix)]
 #[test]
 fn CopyChanged_New_Target_Inherits_Source_Permissions_And_Existing_Keeps_Target_Permissions() {
+
 	use std::os::unix::fs::PermissionsExt;
 
 	let Root = crate::Support::Root::Fn("HostedCopyChangedPermissions");
@@ -195,7 +215,9 @@ fn CopyChanged_New_Target_Inherits_Source_Permissions_And_Existing_Keeps_Target_
 
 	assert_eq!(
 		std::fs::metadata(&Target).unwrap().permissions().mode() & 0o777,
+
 		0o755,
+
 		"a new target inherits the source permissions"
 	);
 
@@ -208,7 +230,9 @@ fn CopyChanged_New_Target_Inherits_Source_Permissions_And_Existing_Keeps_Target_
 
 	assert_eq!(
 		std::fs::metadata(&Target).unwrap().permissions().mode() & 0o777,
+
 		0o600,
+
 		"an existing target keeps its own permissions"
 	);
 
@@ -217,6 +241,7 @@ fn CopyChanged_New_Target_Inherits_Source_Permissions_And_Existing_Keeps_Target_
 
 #[test]
 fn Text_Refuses_Large_Invalid_Utf8_At_Absolute_Index() {
+
 	let Root = crate::Support::Root::Fn("HostedCopyChangedInvalidLarge");
 
 	let Source = Root.join("large-invalid.bin");
@@ -237,6 +262,7 @@ fn Text_Refuses_Large_Invalid_Utf8_At_Absolute_Index() {
 		Err(Hosted::File::CopyChanged::Fault::Not_Utf8 { Why, .. }) => {
 			assert!(
 				Why.contains("from index 190000"),
+
 				"absolute UTF-8 index must span chunks: {Why}"
 			);
 		},

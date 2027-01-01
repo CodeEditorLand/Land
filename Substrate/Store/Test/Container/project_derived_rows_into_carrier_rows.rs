@@ -11,6 +11,7 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("carrier-project");
 
 	let Rows = vec![
@@ -47,6 +48,7 @@ fn Fn() {
 
 			Source_Digest:String::new(),
 		},
+
 		Row::DerivedRowType {
 			Kind:Kind::DerivedKindEnum::Process,
 
@@ -96,6 +98,7 @@ fn Fn() {
 
 	assert_eq!(
 		Channels[0].Channel.ChannelKind,
+
 		Carrier::ChannelKind::Enum::RequestResponse
 	);
 
@@ -105,16 +108,19 @@ fn Fn() {
 
 	assert_eq!(
 		ContainerPlaceholder::Unresolved(&At).expect("unresolved").len(),
+
 		1
 	);
 
 	assert_eq!(
 		ContainerPlaceholder::Missing_Or_Stub(&At).expect("missing").len(),
+
 		1
 	);
 
 	let Measurements = ContainerMeasurement::For_Subject(
 		&At,
+
 		"Derived/Container/SurfaceDescriptor:a.b",
 	)
 	.expect("measurements");
@@ -143,7 +149,9 @@ fn Fn() {
 
 	assert_eq!(
 		Container::Read(&At).expect("cleared containers").len(),
+
 		0,
+
 		"empty projection replaces stale rows"
 	);
 
@@ -151,6 +159,7 @@ fn Fn() {
 }
 
 fn Text(Name:&str, Value:&str) -> Column::DerivedColumn {
+
 	Column::DerivedColumn {
 		Name:Name.to_string(),
 
@@ -159,6 +168,7 @@ fn Text(Name:&str, Value:&str) -> Column::DerivedColumn {
 }
 
 fn Unsigned(Name:&str, Value:u64) -> Column::DerivedColumn {
+
 	Column::DerivedColumn {
 		Name:Name.to_string(),
 

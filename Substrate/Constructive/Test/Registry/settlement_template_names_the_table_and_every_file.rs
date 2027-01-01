@@ -2,9 +2,12 @@
 
 #[test]
 fn Fn() {
+
 	let Files = vec![(
 		String::from("One.rs"),
+
 		1usize,
+
 		Projective::File::Digest_Of::Fn("a|b"),
 	)];
 

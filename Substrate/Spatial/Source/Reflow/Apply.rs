@@ -11,6 +11,7 @@
 
 /// Recompute a row's region from its path and reseal it.
 pub fn Fn<T:super::Row::ReflowRowTrait + Clone>(Each:&T) -> T {
+
 	let mut Out = Each.clone();
 
 	Out.Set_Region(crate::Cell::Region::Cover::Fn(

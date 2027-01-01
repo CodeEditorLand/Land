@@ -20,8 +20,11 @@ pub fn Fn(
 	Steps:&[crate::Lifecycle::State::Step::StateStepRow],
 ) -> Result<
 	(crate::Lifecycle::State::Type, Vec<crate::Lifecycle::Delta::Type>),
+
 	String,
+
 > {
+
 	let mut One = Start.clone();
 
 	let mut Out:Vec<crate::Lifecycle::Delta::Type> = Vec::new();

@@ -1,6 +1,7 @@
 //! # Eliminate::Test::Syntactic::Support::TransformWith: Run the transform with explicit options and normalise the result.
 
 pub fn Fn(Source:&str, ResolvedOptions:Options::ContractOptionsRow) -> String {
+
 	norm(&match Transform::Apply::Preserve::Fn(Source, &ResolvedOptions)
 		.expect("transform failed")
 	{

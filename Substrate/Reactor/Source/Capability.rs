@@ -85,11 +85,15 @@ pub use Route_Impl::Route;
 
 // Carrier subject Kind for one capability requirement row.
 Carrier::Define_Container_Kind!(RequirementKind, "CapabilityRequirement", Requirement);
+
 /// Canonical Container row carrying one capability requirement row as its Body.
 pub type RequirementContainer = Carrier::Container<RequirementKind>;
+
 /// Canonical Item-role alias for one capability requirement row Container row.
 pub type RequirementNotice = Carrier::Notice<RequirementKind>;
+
 impl Requirement {
+
 	/// Wraps one capability requirement row in one canonical Container row.
 	pub fn Into_Container(&self, NoticeID: impl Into<String>) -> RequirementContainer {
 		RequirementContainer::From_Body(NoticeID.into(), self.clone())
@@ -98,11 +102,15 @@ impl Requirement {
 
 // Carrier subject Kind for one capability resolution row.
 Carrier::Define_Container_Kind!(ResolutionKind, "CapabilityResolution", Resolution);
+
 /// Canonical Container row carrying one capability resolution row as its Body.
 pub type ResolutionContainer = Carrier::Container<ResolutionKind>;
+
 /// Canonical Item-role alias for one capability resolution row Container row.
 pub type ResolutionNotice = Carrier::Notice<ResolutionKind>;
+
 impl Resolution {
+
 	/// Wraps one capability resolution row in one canonical Container row.
 	pub fn Into_Container(&self, NoticeID: impl Into<String>) -> ResolutionContainer {
 		ResolutionContainer::From_Body(NoticeID.into(), self.clone())
@@ -111,11 +119,15 @@ impl Resolution {
 
 // Carrier subject Kind for one capability plan row.
 Carrier::Define_Container_Kind!(PlanKind, "CapabilityPlan", Plan);
+
 /// Canonical Container row carrying one capability plan row as its Body.
 pub type PlanContainer = Carrier::Container<PlanKind>;
+
 /// Canonical Item-role alias for one capability plan row Container row.
 pub type PlanNotice = Carrier::Notice<PlanKind>;
+
 impl Plan {
+
 	/// Wraps one capability plan row in one canonical Container row.
 	pub fn Into_Container(&self, NoticeID: impl Into<String>) -> PlanContainer {
 		PlanContainer::From_Body(NoticeID.into(), self.clone())

@@ -12,6 +12,7 @@
 /// Print the consumer rows of one service row key (`store consumer <store>
 /// <service>`).
 pub fn Fn(Arguments:&[String]) {
+
 	if Arguments.len() < 3 {
 		super::super::super::Lifecycle::Usage::Fn();
 	}
@@ -19,6 +20,7 @@ pub fn Fn(Arguments:&[String]) {
 	let Key = &Arguments[2];
 
 	match crate::Projection::Consumer::Read(std::path::Path::new(&Arguments[1]))
+
 	{
 		Ok(Rows) => {
 			let Owned:Vec<&crate::Projection::Consumer::Type> =

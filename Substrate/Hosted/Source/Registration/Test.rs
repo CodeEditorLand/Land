@@ -8,6 +8,7 @@ fn Selector(Value:&str) -> Key { Key::Selector(Value.to_string()) }
 
 #[test]
 fn Register_AcceptsNewKeysAndRefusesDuplicates() {
+
 	let Table = Broker::New();
 
 	let First = Table
@@ -35,6 +36,7 @@ fn Register_AcceptsNewKeysAndRefusesDuplicates() {
 
 #[test]
 fn Replace_UpdatesSameOwnerAndRefusesAnotherOwner() {
+
 	let Table = Broker::New();
 
 	assert!(
@@ -58,12 +60,14 @@ fn Replace_UpdatesSameOwnerAndRefusesAnotherOwner() {
 
 	assert_eq!(
 		Table.Owner("webview", &Identifier("view:tree")).as_deref(),
+
 		Some("cocoon-main")
 	);
 }
 
 #[test]
 fn Unregister_IsOwnerCheckedAndReleaseIsNot() {
+
 	let Table = Broker::New();
 
 	Table
@@ -101,6 +105,7 @@ fn Unregister_IsOwnerCheckedAndReleaseIsNot() {
 
 #[test]
 fn SelectorKeysAreOrderedAndScopedByFamily() {
+
 	let Table = Broker::New();
 
 	Table
@@ -124,15 +129,18 @@ fn SelectorKeysAreOrderedAndScopedByFamily() {
 
 #[test]
 fn InvalidFamiliesOwnersAndEmptyKeysAreRefused() {
+
 	let Table = Broker::New();
 
 	assert_eq!(
 		Table.Register("", Handle(1), "owner").expect_err("family").Kind,
+
 		Refusal_Kind::Invalid
 	);
 
 	assert_eq!(
 		Table.Register("tasks", Handle(1), "  ").expect_err("owner").Kind,
+
 		Refusal_Kind::Invalid
 	);
 
@@ -141,12 +149,14 @@ fn InvalidFamiliesOwnersAndEmptyKeysAreRefused() {
 			.Register("webview", Identifier("   "), "owner")
 			.expect_err("key")
 			.Kind,
+
 		Refusal_Kind::Invalid
 	);
 }
 
 #[test]
 fn KeyTextMatchesTheSharedCanonicalForm() {
+
 	assert_eq!(Handle(12).As_Str(), "handle:12");
 
 	assert_eq!(Identifier("view:main").As_Str(), "identifier:view:main");
@@ -171,6 +181,7 @@ use super::{
 /// absence of an unknown registration.
 #[test]
 fn Emit_Held_Law_Rows_For_Key_Kind_Family_Ownership_And_Absence() {
+
 	let Table = Broker::New();
 
 	let mut Rows = Carrier::Contract_Law_Rows();

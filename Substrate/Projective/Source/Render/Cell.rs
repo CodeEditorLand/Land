@@ -14,6 +14,7 @@
 /// Typed body of one rendered table cell Container row.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Body {
+
 	/// Cell text.
 	pub Text:String,
 
@@ -23,6 +24,7 @@ pub struct Body {
 
 /// Validates one rendered cell row body.
 pub fn Validate_Render_Cell(Body:&Body) -> Result<(), String> {
+
 	if Body.Text.is_empty() && Body.Is_Code {
 		return Err(String::from("render-cell: code cell must carry text"));
 	}
@@ -37,8 +39,10 @@ pub type Struct = ::Carrier::Container<RenderCellKind>;
 
 /// Builds one rendered cell row from text and its code flag.
 pub fn New(Text:String, Is_Code:bool) -> Struct {
+
 	let mut Row = RenderCellKind::Row_Of(
 		format!("cell/{Is_Code}/{Text}"),
+
 		Body { Text, Is_Code },
 	);
 

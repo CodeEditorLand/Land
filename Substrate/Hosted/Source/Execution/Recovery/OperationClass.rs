@@ -16,6 +16,7 @@
 Carrier::Define_Closed_Enum!(OperationClass, Labels = ["ipc.request", "ipc.notification", "file.read", "file.write", "configuration.update", "storage.update", "process.spawn", "search.run", "terminal.write", "provider.request", "extension.activate", "telemetry.capture", "state.recovery", "stream.open", "build.operation", "readiness.probe"], IPC_Request, IPC_Notification, File_Read, File_Write, Configuration_Update, Storage_Update, Process_Spawn, Search_Run, Terminal_Write, Provider_Request, Extension_Activate, Telemetry_Capture, State_Recovery, Stream_Open, Build_Operation, Readiness_Probe);
 
 impl OperationClass {
+
 	/// The stable lowercase dotted label of this class.
 	pub const fn as_str(self) -> &'static str {
 		match self {

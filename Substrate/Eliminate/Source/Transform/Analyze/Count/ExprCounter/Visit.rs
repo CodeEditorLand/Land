@@ -1,6 +1,7 @@
 //! # Eliminate::Transform::Analyze::Count::ExprCounter::Visit: the identifier-counting walk
 
 impl<'ast> Visit<'ast> for CountExprCounter<'ast> {
+
 	fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
 		match Node.path.get_ident() {
 			Some(Identifier) => {
@@ -26,6 +27,7 @@ impl<'ast> Visit<'ast> for CountExprCounter<'ast> {
 	fn visit_expr_macro(&mut self, Node:&'ast syn::ExprMacro) {
 		let Found = super::super::CountIdentifiersInTokenStream::Fn(
 			&Node.mac.tokens,
+
 			self.Target,
 		);
 
@@ -47,6 +49,7 @@ impl<'ast> Visit<'ast> for CountExprCounter<'ast> {
 	fn visit_stmt_macro(&mut self, Node:&'ast syn::StmtMacro) {
 		let Found = super::super::CountIdentifiersInTokenStream::Fn(
 			&Node.mac.tokens,
+
 			self.Target,
 		);
 
@@ -225,6 +228,7 @@ impl<'ast> Visit<'ast> for CountExprCounter<'ast> {
 }
 
 impl<'ast> CountExprCounter<'ast> {
+
 	/// Visit a condition in evaluation order. A `let` pattern's own binding
 	/// shadows the rest of the chain, but its initialiser is still an outer
 	/// read. Returns true when the target became bound in the condition.
@@ -237,6 +241,7 @@ impl<'ast> CountExprCounter<'ast> {
 			},
 
 			syn::Expr::Binary(Binary)
+
 				if matches!(Binary.op, syn::BinOp::And(_)) =>
 			{
 				let Bound = self.visit_condition(&Binary.left);

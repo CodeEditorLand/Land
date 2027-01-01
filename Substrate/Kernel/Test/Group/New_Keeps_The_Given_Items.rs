@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Item = Group::New(vec![String::from("x")]);
 
 	assert_eq!(Item.Count(), 1);

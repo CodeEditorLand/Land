@@ -36,6 +36,7 @@
 pub fn Fn(
 	Inventory:&super::super::Inventory::IdentityInventory,
 ) -> super::super::Error::Result::ErrorResultType<IdentitySnapshotRow> {
+
 	let Package = PathBuf::from(&Inventory.Package);
 
 	let Handle = match Inventory.Repository.is_empty() {
@@ -49,6 +50,7 @@ pub fn Fn(
 			Repository::open(&Inventory.Repository).map_err(|Each| {
 				super::super::Error::IdentityErrorEnum::Git(format!(
 					"{} is not a repository the inventory can open: {Each}",
+
 					Inventory.Repository
 				))
 			})?
@@ -71,6 +73,7 @@ pub fn Fn(
 		Err(_) => {
 			return Err(super::super::Error::IdentityErrorEnum::Refused(format!(
 				"{} is outside the repository's working tree",
+
 				Package.display()
 			)));
 		},
@@ -84,6 +87,7 @@ pub fn Fn(
 					.flatten()
 					.unwrap_or("HEAD")
 					.to_string(),
+
 				M!(Each.target().map(|Each| Each.to_string()) |> Default),
 			)
 		},
@@ -118,8 +122,10 @@ pub fn Fn(
 		},
 
 		Err(Each)
+
 			if matches!(
 				Each.code(),
+
 				git2::ErrorCode::UnbornBranch | git2::ErrorCode::NotFound
 			) => {},
 
@@ -151,6 +157,7 @@ pub fn Fn(
 			.path()
 			.ok()
 			.and_then(|At| super::Status::Fn(&Prefix, At))
+
 		{
 			Some(Each) => Each,
 
@@ -208,6 +215,7 @@ pub fn Fn(
 fn Prefix_Parts(
 	Prefix:&Path,
 ) -> super::super::Error::Result::ErrorResultType<Vec<String>> {
+
 	let mut Parts:Vec<String> = Vec::new();
 
 	for Part in Prefix.components() {
@@ -245,6 +253,7 @@ fn Collect_Head(
 
 	Out:&mut BBTreeMap<String, super::super::Digest::IdentityDigest>,
 ) -> super::super::Error::Result::ErrorResultType<()> {
+
 	if let Some((First, Rest)) = Parts.split_first() {
 		let Some(Entry) = Tree.get_name(First) else {
 			return Ok(());
@@ -279,7 +288,9 @@ fn Collect_Head(
 		match Entry.kind() {
 			Some(git2::ObjectType::Tree) => {
 				if Relative.is_empty()
+
 					&& !In_Inventory(Inventory, Path::new(&At))
+
 				{
 					continue;
 				}
@@ -317,6 +328,7 @@ fn Collect_Head(
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::BBTreeMap;
+
 use git2::{Repository, Status, StatusOptions};
 
 use super::IdentitySnapshotRow;
@@ -329,6 +341,7 @@ fn In_Inventory(
 
 	Relative:&Path,
 ) -> bool {
+
 	let Text = Hosted::Path::Slash::Fn(&Relative.to_string_lossy());
 
 	if Inventory.Files.iter().any(|Each| Each == &Text) {

@@ -21,6 +21,7 @@
 /// Every way an inlining pass can fail.
 #[derive(Error, Debug)]
 pub enum ContractErrorEnum {
+
 	/// A Rust source file did not parse.
 	#[error("Parse error in {Path}: {Source}")]
 	Parse { Path:String, Source:syn::Error },

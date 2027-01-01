@@ -17,6 +17,7 @@
 Carrier::Define_Closed_Enum!(Mechanism, VSCodeAPI, ChannelCall, ChannelEvent, ExtHostRPC, Command, Contribution, EffectClaim, Descriptor, Unknown);
 
 impl Mechanism {
+
 	/// Stable label for reports and diagnostics.
 	pub const fn as_str(self) -> &'static str {
 		match self {

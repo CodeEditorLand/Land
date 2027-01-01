@@ -11,6 +11,7 @@
 
 /// Parse a guard from its single-line text form.
 pub fn Fn(Text:&str) -> Option<super::Struct> {
+
 	let (Name, Allow) = Text.rsplit_once(':')?;
 
 	let Allow = match Allow {

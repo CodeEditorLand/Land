@@ -15,6 +15,7 @@
 /// One typed column value of a derived row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum DerivedValueEnum {
+
 	/// One text value.
 	Text(String),
 
@@ -30,6 +31,7 @@ pub enum DerivedValueEnum {
 
 /// The index keys a value contributes to.
 pub fn Index_Keys(Value:&DerivedValueEnum) -> Vec<String> {
+
 	match Value {
 		DerivedValueEnum::Text(Text) => vec![Text.clone()],
 

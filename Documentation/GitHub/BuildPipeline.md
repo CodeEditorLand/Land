@@ -10,13 +10,15 @@ and static asset compilation across the 17 Elements.
 [`Echo`][Echo] 📣, [`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳,
 [`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️,
 [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃, [`Sky`][Sky] 🌌, [`Vine`][Vine] 🌿,
-[`Wind`][Wind] 🍃, and [`Worker`][Worker] 🍩. There is no
+[`Water`][Water] 💧, [`Wind`][Wind] 🍃, and [`Worker`][Worker] 🍩. There is no
 `Output` Element: [`Rest`][Rest] ⛱️ owns the compiled VS Code tree.
 [`Cocoon`][Cocoon] 🦋 is the default single-process `Node.js` host of the
 vanilla VS Code `extensionHostProcess.js`; [`Grove`][Grove] 🌳 is the
-`Rust`/`WASM` extension host; [`Wind`][Wind] 🍃 is the `Electron`→`Tauri`
-compatibility layer; [`Maintain`][Maintain] 💪🏻 owns generation:
-`Codegen Protocol`, `Codegen Surface` and `Codegen LanguageFeatureSurface` emit
+`Rust`/`WASM` extension host; [`Water`][Water] 💧 is a retired research archive
+excluded from the root Cargo workspace; [`Wind`][Wind] 🍃 is the
+`Electron`→`Tauri` compatibility layer; [`Maintain`][Maintain] 💪🏻 owns
+generation: `Codegen Protocol`, `Codegen Surface` and
+`Codegen LanguageFeatureSurface` emit
 `Element/Mountain/Configuration/Generated/Surface/` and
 `Element/Vine/Configuration/Generated/`; `Codegen Reverse` and
 `Codegen MainThreadProtocol` emit `Element/Cocoon/Source/Protocol/Generated/`.
@@ -68,13 +70,13 @@ The [**Land**][Land] 🏞️ build has six stages, all driven by `Maintain Bui
 6. **Distribution** - `Maintain Script Sign`, `Maintain Script Notarize` and
    `Maintain Script Updater` run on the host that owns the signing material.
    `Maintain Build` does not call them automatically (see
-   [`Building.md`](Building.md#signing-notarization--updater-distribution)).
+   [`Building.md`][BuildingSigningDoc]).
 
 GitHub releases are not a build stage. Each generated profile has one durable
 release channel: the release tag is the exact profile name and the title is
 `Land - <profile>`. Releases are published with zero assets, and built binaries
 and application assets are attached later to the same release; see
-[`ReleaseChannels.md`](ReleaseChannels.md).
+[`ReleaseChannels.md`][ReleaseChannelsDoc].
 
 ```mermaid
 sequenceDiagram
@@ -171,8 +173,7 @@ The build driver invokes, in sequence:
           TCC)
         - Reads `BundleLevel`, `CopyToDesktop`, and `MountainDir`
         - On Windows signs the installer with `signtool`; on Linux detach-signs
-          the package with `gpg` (see
-          [`Building.md`](Building.md#signing-notarization--updater-distribution))
+          the package with `gpg` (see [`Building.md`][BuildingSigningDoc])
         - Invoked by hand after `Maintain Build`:
             ```sh
             BundleLevel=debug Element/Maintain/Target/release/Maintain Script Sign
@@ -183,9 +184,10 @@ The build driver invokes, in sequence:
       and writes `bundle/updater/latest.json` using `binary.updater`
     - Set `LAND_UPDATER_BASE_URL` for the manifest links and
       `LAND_UPDATER_PUBLISH_DIR` to stage a publish directory; remote upload is
-      not performed by `Maintain`, and the repository checks in no release-upload
-      workflow. Attach the staged files to the existing release channel for the
-      built profile; see [`ReleaseChannels.md`](ReleaseChannels.md)
+      not performed by `Maintain`, and the repository checks in no
+      release-upload workflow. Attach the staged files to the existing release
+      channel for the built profile; see
+      [`ReleaseChannels.md`][ReleaseChannelsDoc]
     - Each generated profile has one durable GitHub release, tagged with the
       exact profile name and titled `Land - <profile>`; built binaries and
       application assets are attached to that release later. Releases are
@@ -352,7 +354,7 @@ The profiles mapped onto these presets are:
 The table lists all 48 base profiles; each also has a `-reactor` variation, for
 96 generated profiles. Every generated profile has one GitHub release channel
 with the exact profile name as its tag; see
-[`ReleaseChannels.md`](ReleaseChannels.md).
+[`ReleaseChannels.md`][ReleaseChannelsDoc].
 
 `Maintain Build --help` and `Maintain Build --Profile <name> --DryRun` print the
 resolved profile and route. `debug-electron-bundled`, `debug-headless`,
@@ -363,21 +365,21 @@ not shell variants.
 
 The build command supports these arguments:
 
-| Flag                   | Effect                                                                                                                         |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `--Variant <name>`     | Build one shell variant by name, or a flavor expression (`RustOnly`, `NodeFirst`, `Full`, `Bundled`, `Reactor`, joined by `+`) |
-| `--Flavor <name>`      | Select flavor overlays (`RustOnly`, `NodeFirst`, `Full`, `Bundled`, `Reactor`), joined by `+`                                  |
+| Flag                   | Effect                                                                                                                                  |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `--Variant <name>`     | Build one shell variant by name, or a flavor expression (`RustOnly`, `NodeFirst`, `Full`, `Bundled`, `Reactor`, joined by `+`)          |
+| `--Flavor <name>`      | Select flavor overlays (`RustOnly`, `NodeFirst`, `Full`, `Bundled`, `Reactor`), joined by `+`                                           |
 | `--Profile <name>`     | Select a build profile; 48 route profiles plus 48 `-reactor` variations map onto 25 route presets (23 named + 2 extra: Legacy, Offline) |
-| `--Workbench <name>`   | Override the workbench type                                                                                                    |
-| `--NodeVersion <ver>`  | Override the `Node.js` version                                                                                                 |
-| `--Environment <name>` | Override the `Node.js` environment                                                                                             |
-| `--Dependency <name>`  | Override the dependency source                                                                                                 |
-| `--Env KEY=VALUE`      | Override an environment variable; repeatable                                                                                   |
-| `--Config <path>`      | Configuration file (default `.vscode/land-config.json`)                                                                        |
-| `--DryRun`             | Print the resolved configuration and build nothing                                                                             |
-| `--Verbose`            | Print every resolved value                                                                                                     |
-| `--MergeEnv`           | Merge the shell environment with the profile environment (default `true`)                                                      |
-| `--help`               | Show profile and flag documentation                                                                                            |
+| `--Workbench <name>`   | Override the workbench type                                                                                                             |
+| `--NodeVersion <ver>`  | Override the `Node.js` version                                                                                                          |
+| `--Environment <name>` | Override the `Node.js` environment                                                                                                      |
+| `--Dependency <name>`  | Override the dependency source                                                                                                          |
+| `--Env KEY=VALUE`      | Override an environment variable; repeatable                                                                                            |
+| `--Config <path>`      | Configuration file (default `.vscode/land-config.json`)                                                                                 |
+| `--DryRun`             | Print the resolved configuration and build nothing                                                                                      |
+| `--Verbose`            | Print every resolved value                                                                                                              |
+| `--MergeEnv`           | Merge the shell environment with the profile environment (default `true`)                                                               |
+| `--help`               | Show profile and flag documentation                                                                                                     |
 
 Short forms: `-p` for `--Profile`, `-c` for `--Config`, `-w` for `--Workbench`,
 `-n` for `--NodeVersion`, `-e` for `--Environment`, `-d` for `--Dependency`,
@@ -424,8 +426,8 @@ graph TB
 defaults into `cargo:rustc-env`. [`Mountain`][Mountain] ⛰️ reads them through
 the generated `Element/Mountain/Configuration/Generated/Rest/Environment.rs`
 table (`LandFixTier::Resolve`), with the runtime environment winning over the
-baked value. `CodegenTier::Output::Tier::CargoFeatures` is empty: no `Tier*` value
-activates a `Cargo` feature.
+baked value. `CodegenTier::Output::Tier::CargoFeatures` is empty: no `Tier*`
+value activates a `Cargo` feature.
 
 | Mechanism                    | Exact form                           | Purpose                 |
 | ---------------------------- | ------------------------------------ | ----------------------- |
@@ -529,8 +531,8 @@ members = [
 ```
 
 The full member list, including every `Substrate/*` crate and
-[`Maintain`][Maintain] 💪🏻's subcrates, is in `Cargo.toml`. The retired `Element/Water`
-archive was deleted.
+[`Maintain`][Maintain] 💪🏻's subcrates, is in `Cargo.toml`. The retired
+`Element/Water` archive was deleted.
 
 ### Build Script Responsibilities 📊
 
@@ -688,7 +690,7 @@ Complete artifact path map:
 | [`Rest`][Rest] ⛱️         | `Element/Rest/Target/Microsoft/VSCode/`                         | Compiled VS Code tree (`out/`, `extensions/`, `extensions.manifest.json`, `product.json`, `package.json`, `node_modules`, `node_modules.asar`, `serve.js`) |
 | [`Sky`][Sky] 🌌           | `Element/Sky/Target/Static/Bundled/<Variant>/`                  | Bundled workbench for `Electron`, `Browser`, `Sessions`, `Workbench`                                                                                       |
 | [`Sky`][Sky] 🌌           | `Element/Sky/Target/Static/Application/`                        | Workbench assets                                                                                                                                           |
-| [`Wind`][Wind] 🍃         | `Element/Wind/Target/`                                          | Compiled [Wind][Wind] modules                                                                                                                              |
+| [`Wind`][Wind] 🍃         | `Element/Wind/Target/`                                          | Compiled [`Wind`][Wind] modules                                                                                                                            |
 | [`Worker`][Worker] 🍩     | `Element/Worker/Target/`                                        | Compiled service worker                                                                                                                                    |
 
 Notable artifacts:
@@ -796,18 +798,18 @@ Target triples supported:
 
 ## Related Documentation 📋
 
-- [Architecture](Architecture.md) - System architecture overview
-- [EditorCore](EditorCore.md) - Editor workbench adaptation
-- [Polyfills](Polyfills.md) - Compatibility shims
-- [RustInfrastructure](RustInfrastructure.md) - `Rust` backend components
-- [InterComponentProtocol](InterComponentProtocol.md) - `gRPC` protocol
+- [Architecture][ArchitectureDoc] - System architecture overview
+- [EditorCore][EditorCoreDoc] - Editor workbench adaptation
+- [Polyfills][PolyfillsDoc] - Compatibility shims
+- [RustInfrastructure][RustInfrastructureDoc] - `Rust` backend components
+- [InterComponentProtocol][InterComponentProtocolDoc] - `gRPC` protocol
   specification
-- [Building](Building.md) - Build instructions and prerequisites
-- [BuildMatrix](BuildMatrix.md) - Full build variant matrix
-- [ReleaseChannels](ReleaseChannels.md) - GitHub release channels, tags and
+- [Building][BuildingDoc] - Build instructions and prerequisites
+- [BuildMatrix][BuildMatrixDoc] - Full build variant matrix
+- [ReleaseChannels][ReleaseChannelsDoc] - GitHub release channels, tags and
   asset attachment
-- [EnvironmentVariables](EnvironmentVariables.md) - Complete env var reference
-- [Workflow/TierGatedImplementationSelection](Workflow/TierGatedImplementationSelection.md)
+- [EnvironmentVariables][EnvironmentVariablesDoc] - Complete env var reference
+- [Workflow/TierGatedImplementationSelection][TierGatedImplementationSelectionDoc]
 
 ---
 
@@ -820,21 +822,60 @@ Target triples supported:
 
 ## Reference Links 🔗
 
-[Air]: https://github.com/CodeEditorLand/Air
-[Cache]: https://github.com/CodeEditorLand/Cache
-[Cocoon]: https://github.com/CodeEditorLand/Cocoon
-[Common]: https://github.com/CodeEditorLand/Common
-[Echo]: https://github.com/CodeEditorLand/Echo
+[Air]:
+	https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/README.md
+[Cache]:
+	https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/README.md
+[Cocoon]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/README.md
+[Common]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/README.md
+[Echo]:
+	https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/README.md
 [Editor]: https://github.com/DependencyCodeEditorLand/Editor
-[Exchange]: https://github.com/CodeEditorLand/Exchange
-[Grove]: https://github.com/CodeEditorLand/Grove
+[Exchange]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[Grove]:
+	https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/README.md
 [Land]: https://github.com/CodeEditorLand/Land
-[Maintain]: https://github.com/CodeEditorLand/Maintain
-[Mist]: https://github.com/CodeEditorLand/Mist
-[Mountain]: https://github.com/CodeEditorLand/Mountain
-[Rest]: https://github.com/CodeEditorLand/Rest
-[SideCar]: https://github.com/CodeEditorLand/SideCar
-[Sky]: https://github.com/CodeEditorLand/Sky
-[Vine]: https://github.com/CodeEditorLand/Vine
-[Wind]: https://github.com/CodeEditorLand/Wind
-[Worker]: https://github.com/CodeEditorLand/Worker
+[Maintain]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/README.md
+[Mist]:
+	https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/README.md
+[Mountain]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/README.md
+[Rest]:
+	https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/README.md
+[SideCar]:
+	https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/README.md
+[Sky]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/README.md
+[Vine]:
+	https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/README.md
+[Water]: https://github.com/CodeEditorLand/Water
+[Wind]:
+	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/README.md
+[Worker]:
+	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/README.md
+[ArchitectureDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Architecture.md
+[BuildMatrixDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/BuildMatrix.md
+[BuildingDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Building.md
+[BuildingSigningDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Building.md#signing-notarization--updater-distribution
+[EditorCoreDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/EditorCore.md
+[EnvironmentVariablesDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/EnvironmentVariables.md
+[InterComponentProtocolDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/InterComponentProtocol.md
+[PolyfillsDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Polyfills.md
+[ReleaseChannelsDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/ReleaseChannels.md
+[RustInfrastructureDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/RustInfrastructure.md
+[TierGatedImplementationSelectionDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/TierGatedImplementationSelection.md

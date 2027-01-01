@@ -13,6 +13,7 @@
 /// validate a coverage file.
 #[test]
 fn Fn() {
+
 	let Value = serde_json::json!({
 		"observed": [
 			"VSCodeAPI/comments/createCommentController",
@@ -30,8 +31,10 @@ fn Fn() {
 
 	assert_eq!(
 		Observed,
+
 		vec![
 			"ExtHostRPC/MainThreadChatAgentsShape2",
+
 			"VSCodeAPI/comments/createCommentController"
 		]
 	);
@@ -56,11 +59,13 @@ fn Fn() {
 
 	assert_eq!(
 		Coverage::ReadObserved::Fn(&File).unwrap(),
+
 		Coverage::Observed::Fn(&Value)
 	);
 
 	assert!(
 		Coverage::ReadObserved::Fn(&Root.join("Missing.json")).is_err(),
+
 		"missing coverage must refuse"
 	);
 
@@ -70,6 +75,7 @@ fn Fn() {
 
 	assert!(
 		Coverage::ReadObserved::Fn(&Malformed).is_err(),
+
 		"malformed coverage must refuse"
 	);
 

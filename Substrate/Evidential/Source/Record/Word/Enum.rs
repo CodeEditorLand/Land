@@ -3,6 +3,7 @@
 /// Every record a verb, build step or telemetry plane may print.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum RecordWord {
+
 	Kind,
 
 	Write,
@@ -93,5 +94,6 @@ pub enum RecordWord {
 }
 
 impl Default for RecordWord {
+
 	fn default() -> Self { RecordWord::Kind }
 }

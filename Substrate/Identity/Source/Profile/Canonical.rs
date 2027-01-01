@@ -11,6 +11,7 @@
 //! - `Declared` does not sort object keys or validate portable integers.
 
 impl IdentityProfile {
+
 	/// The profile's canonical bytes of a JSON tree.
 	///
 	/// The Declared arm serialises the tree as it stands: declaration order is

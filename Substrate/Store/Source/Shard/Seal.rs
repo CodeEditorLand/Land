@@ -23,6 +23,7 @@ pub const Schema:&str = "Land.Store.Shard/1";
 
 /// Seal one shard's manifest row from its families' canonical digests.
 pub fn Fn(Store:&Path, Shard:super::Enum::StoreShardEnum) -> Result<bool, String> {
+
 	let Pairs:Vec<(String, String)> = if Shard == super::Enum::StoreShardEnum::Derived {
 		super::Derived::Pairs(Store)?
 	} else {
@@ -37,11 +38,13 @@ pub fn Fn(Store:&Path, Shard:super::Enum::StoreShardEnum) -> Result<bool, String
 			// itself.
 			let Digest = crate::Foundation::Family::Table_Digest::Fn(
 				Store,
+
 				&Member.Name(),
 			)?;
 
 			Pairs.push((
 				Member.Name().to_string(),
+
 				super::Digest::Canonical(&Digest),
 			));
 		}
@@ -51,7 +54,9 @@ pub fn Fn(Store:&Path, Shard:super::Enum::StoreShardEnum) -> Result<bool, String
 
 	let Digest = crate::Foundation::Family::Set_Digest::Fn(
 		&Pairs,
+
 		|Each| Each.0.as_str(),
+
 		|Each| Each.1.as_str(),
 	);
 

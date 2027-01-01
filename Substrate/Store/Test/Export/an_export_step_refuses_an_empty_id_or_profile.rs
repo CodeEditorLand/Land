@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Fixture = Fixture::New("identity");
 
 	let Store = Fixture.Store();
@@ -14,36 +15,42 @@ fn Fn() {
 	assert!(
 		LibraryStore::Workflow::Step::Write(
 			&Store,
+
 			&[LibraryStore::Workflow::Step::Type {
 				ID:String::new(),
 				..Step()
 			}]
 		)
 		.is_err(),
+
 		"an empty id is refused at write"
 	);
 
 	assert!(
 		LibraryStore::Workflow::Step::Write(
 			&Store,
+
 			&[LibraryStore::Workflow::Step::Type {
 				Profile:String::new(),
 				..Step()
 			}]
 		)
 		.is_err(),
+
 		"an empty profile is refused at write"
 	);
 
 	assert!(
 		LibraryStore::Workflow::Step::Write(
 			&Store,
+
 			&[LibraryStore::Workflow::Step::Type {
 				Procedure:String::new(),
 				..Step()
 			}]
 		)
 		.is_err(),
+
 		"an empty procedure is refused at write"
 	);
 }

@@ -11,10 +11,14 @@
 
 /// The receipt's canonical text that the digest covers.
 pub fn Fn(Receipt:&super::Struct) -> String {
+
 	format!(
 		"{}:{}:{}",
+
 		super::super::Invocation::Text::Fn(&Receipt.Body.Invocation),
+
 		super::super::Outcome::Name::Fn(&Receipt.Body.Outcome),
+
 		Receipt.Body.Evidence
 	)
 }

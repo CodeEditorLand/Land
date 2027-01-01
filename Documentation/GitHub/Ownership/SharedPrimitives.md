@@ -6,8 +6,8 @@ each `Source/Library.rs`: the contract states what the owner guarantees, and
 this page states which owner an Element must call instead of re-implementing a
 mechanism locally.
 
-Related: [Architecture](../Architecture.md),
-[Rust Infrastructure](../RustInfrastructure.md), and the per-crate contract in
+Related: [Architecture][ArchitectureDoc], [Rust
+Infrastructure][RustInfrastructureDoc], and the per-crate contract in
 `Substrate/Hosted/Source/Library.rs`.
 
 ## Rules
@@ -30,37 +30,38 @@ Related: [Architecture](../Architecture.md),
 
 The canonical row/relation schema is the Container / Carrier Algebra, owned by
 the domain-neutral `Substrate/Carrier` crate (package and library `Carrier`,
-root `Source/Library.rs`) and re-exported by `Common::Notice` (`pub use
-Carrier::*;` plus Common domain subjects). The Canonical Type Ontology metadata
-layer lives at `Substrate/Carrier/Source/Ontology.rs` + `Source/Ontology/**`
-(re-exported at the Carrier root and through `Common::Notice`), with its typed
-migration manifest at `Substrate/Carrier/Source/Ontology/Migration.rs` +
-`Migration/**`. See [Container / Carrier Algebra](../ContainerCarrierAlgebra.md).
+root `Source/Library.rs`) and re-exported by `Common::Notice`
+(`pub use Carrier::*;` plus Common domain subjects). The Canonical Type Ontology
+metadata layer lives at `Substrate/Carrier/Source/Ontology.rs` +
+`Source/Ontology/**` (re-exported at the Carrier root and through
+`Common::Notice`), with its typed migration manifest at
+`Substrate/Carrier/Source/Ontology/Migration.rs` + `Migration/**`. See
+[Container / Carrier Algebra][ContainerCarrierAlgebraDoc].
 
-- **One row constructor.** `Container<Subject: Kind, ...18 slot generics>` is the
-  universal row; `Notice<Subject: Kind>` is its alias/Item role;
+- **One row constructor.** `Container<Subject: Kind, ...18 slot generics>` is
+  the universal row; `Notice<Subject: Kind>` is its alias/Item role;
   `Row<Subject> = Item<Subject> = Container<Subject>`; `Kind` binds the typed
   slots and body validator.
-- **One relation join.** `Link<R> = Container<RelationSubject<R>>`; `Edge<R> =
-  Link<R>`; closed `RelationKind::Enum` and `Relation` trait markers; links
-  resolve to existing `NoticeID`/`EntityID`.
-- **One facet model.** `Facet = Container<FacetKind>` with typed `Facets` keyed by
-  the closed `NoticeFacet` enum; no stringly property bags.
+- **One relation join.** `Link<R> = Container<RelationSubject<R>>`;
+  `Edge<R> = Link<R>`; closed `RelationKind::Enum` and `Relation` trait markers;
+  links resolve to existing `NoticeID`/`EntityID`.
+- **One facet model.** `Facet = Container<FacetKind>` with typed `Facets` keyed
+  by the closed `NoticeFacet` enum; no stringly property bags.
 - **One transport model.** `Channel`, `NoticeChannelRoute`,
-  `NoticeChannelDelivery`; re-exported through `Common::Notice`; `Surface::Channel`
-  is a domain view over the core types.
-- **One hole model.** `Placeholder` typed holes for expected unresolved Entities;
-  never a Link and never a null target.
+  `NoticeChannelDelivery`; re-exported through `Common::Notice`;
+  `Surface::Channel` is a domain view over the core types.
+- **One hole model.** `Placeholder` typed holes for expected unresolved
+  Entities; never a Link and never a null target.
 - **One measurement unit.** `1 Container = 1 C` with typed `ContainerCount`/
   `ContainerWeight`/`ContainerRatio`/`ContainerMeasure`/`ContainerDimension`;
   gates reject ad-hoc counters and non-Container metrics.
 - **One ontology layer.** `TypeDescriptor` is a Container row
   (`TypeID = NoticeID/EntityID`); `TypeRegistry` is a Container/Registry view;
   `TypeGraph` is the Notice/Link graph; `TypeRelation` is `Link<R>` markers;
-  `TypeFamily`/`TypeCategory`/`MetaType`/`TypeRole`/`Capability` are closed enums
-  or descriptor rows/facets, never an inheritance tree or a parallel registry;
-  `UniversalType` is a Container metadata view, not a root. The migration
-  manifest is typed rows with `MigrationStatus::Enum` and
+  `TypeFamily`/`TypeCategory`/`MetaType`/`TypeRole`/`Capability` are closed
+  enums or descriptor rows/facets, never an inheritance tree or a parallel
+  registry; `UniversalType` is a Container metadata view, not a root. The
+  migration manifest is typed rows with `MigrationStatus::Enum` and
   `CompatibilityRequirement::Enum` (no JSON, no stringly properties).
 - **One owner per concept.** Superseded `Surface::Graph`/`Schema`/`Closure`/
   `SurfaceTaxonomy` copies, `Schema` trait/`Instance`/`Catalog`/`Knowledge`/
@@ -79,26 +80,27 @@ migration manifest at `Substrate/Carrier/Source/Ontology/Migration.rs` +
   `Container<SurfaceKind>` (the typed row body is `SurfaceDescriptorRow`).
 - **Dependency direction.** `Substrate/Store`, `Tabular` and `Fact` depend on
   the `Substrate/Carrier` core and never on `Element/Common`; `Common::Notice`
-  re-exports the core and adds Common domain subjects. `Common::Services::Surface`
-  is the interface-facing service-contract module; the transport policy enum
-  `Common::Communication::Transport::Policy::Carrier` is renamed `TransportCarrier`.
+  re-exports the core and adds Common domain subjects.
+  `Common::Services::Surface` is the interface-facing service-contract module;
+  the transport policy enum `Common::Communication::Transport::Policy::Carrier`
+  is renamed `TransportCarrier`.
 - **Framework models.** `Substrate/Carrier/Source/MeasureRowModel.rs` and
   `SchemaModel.rs` own the measurement law algebra and measurement rows;
   `LawModel.rs` owns the closed `LawFamily`/`LawKind` registry (`C1`-`C6`,
   `L1`-`L14`, `N1`-`N8`, `A1`-`A8`; 36 laws) with
-  `LawRow`/`LawViolation`/`Law_Coverage`;
-  `TermModel.rs` owns `Term` syntax and `Interpret`/`Reify_Entity`/`Morphism`;
-  `ConnectorModel.rs` owns `Connector`/`Projection` descriptors (boundary stays
-`Hosted::Boundary::Descriptor`). The Maintain telemetry crate and CLI verb are
-`TelemetryStack`; the root compose directory is `TelemetryStack/`; the
-Option-like kernel row is `Kernel::Optional`; telemetry stack rows and
-documents use the `TelemetryStack` name.
+  `LawRow`/`LawViolation`/`Law_Coverage`; `TermModel.rs` owns `Term` syntax and
+  `Interpret`/`Reify_Entity`/`Morphism`; `ConnectorModel.rs` owns
+  `Connector`/`Projection` descriptors (boundary stays
+  `Hosted::Boundary::Descriptor`). The Maintain telemetry crate and CLI verb are
+  `TelemetryStack`; the root compose directory is `TelemetryStack/`; the
+  Option-like kernel row is `Kernel::Optional`; telemetry stack rows and
+  documents use the `TelemetryStack` name.
 - **Alembic register owners.** `Substrate/Carrier/Source/AlembicModel.rs` owns
   `AlembicFlow`/`AlembicRegister`/`AlembicBenchmark`/`AlembicBenchmarkReport`/
   `AlembicTransformation`, `Seed_Register()` and laws A1-A8;
   `Substrate/Store/Source/Derived/Alembic.rs` owns the derived persistence
-  (`AlembicFlow` codec tag 22 / `DerivedAlembicFlow`;
-  `AlembicBenchmarkReport` codec tag 23 / `DerivedAlembicBenchmarkReport`;
+  (`AlembicFlow` codec tag 22 / `DerivedAlembicFlow`; `AlembicBenchmarkReport`
+  codec tag 23 / `DerivedAlembicBenchmarkReport`;
   `Rows`/`Publish`/`Read`/`Read_Report` and row codecs);
   `Element/Maintain/CodegenFramework/Source/AlembicRegister.rs` + the
   `Maintain.Codegen.Alembic` GeneratorRegistry row (verb `Alembic`, operation
@@ -202,16 +204,16 @@ exhaustion. |
 These were audited but deliberately not migrated in this pass. Each needs a
 larger behavioural gate or has only one real consumer today.
 
-| Candidate                                                                                                                                                                                                                                  | Current location(s)                                                                                                                                                                                                                                                                          | Why deferred                                                                                                                                                                                                                                                                 | Recommended future owner                                                                                                                         |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Token-bucket rate limiting                                                                                                                                                                                                                 | Air `Security::RateLimit::{RateLimiter,TokenBucket}` (per-IP/per-client request buckets) and Air `Downloader::RateLimit::TokenBucket` (byte bandwidth bucket)                                                                                                                                | Two different bucket policies (request count vs bytes, blocking `consume` vs try-consume) and only one Element consumes both; unifying them changes throttling behaviour.                                                                                                    | `Hosted` or `Reactor` pure token-bucket core after a behavioural gate; Air keeps policy.                                                         |
-| Full retry policy / error classification / budget / broadcast                                                                                                                                                                              | Air `Resilience::Retry::{RetryPolicy,RetryBudget,RetryManager,RetryEvent}`                                                                                                                                                                                                                   | Carries Air-specific telemetry (`broadcast` events, `dev_log`, error classification map) and known documented limits (NaN jitter, unordered classification). Only the doubling arithmetic was moved.                                                                         | Use the shared `Hosted::Execution::BestEffort::RetryPolicy` for the pure retry value; keep telemetry and budgets with Air.                       |
-| Remaining Air `Utility` helpers (`FormatBytes`, `ParseDurationToMillis`, `SanitizeForLogging`, `ValidateFilePath`, `ValidateURL`, `ValidatePort`, `ValidateStringLength`, `CurrentTimestamp*`, `TimestampToISO8601`, `GenerateRequestID*`) | `Element/Air/Configuration/Source/Library.rs` inline `Utility` module                                                                                                                                                                                                                        | No second consumer found in the current tree for these exact shapes; `SanitizeForLogging` panics on a non-UTF-8-boundary `MaxLength` and `ParseDurationToMillis` returns `AirError::Internal`. Extracting now would be speculative and needs a defensive API decision first. | `Hosted::Text`/`Hosted::Time` once a second Element needs the same shape; fix the boundary/panic and error mapping at extraction time.           |
-| Single-line / path-field validators                                                                                                                                                                                                        | Rest `Build::Cache::Valid_Path`, Maintain `Bundle::Cache::Marker::Valid_Path`, Maintain `SettleRegistries::Reactor::Valid_Name`                                                                                                                                                              | Small and similar but each encodes a different record grammar (TSV field vs bundle marker vs registry name); only two or three sites each.                                                                                                                                   | Revisit if a third identical grammar appears; otherwise keep with the record owner.                                                              |
+| Candidate                                                                                                                                                                                                                                  | Current location(s)                                                                                                                                                                                                                                                                                                    | Why deferred                                                                                                                                                                                                                                                                 | Recommended future owner                                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Token-bucket rate limiting                                                                                                                                                                                                                 | Air `Security::RateLimit::{RateLimiter,TokenBucket}` (per-IP/per-client request buckets) and Air `Downloader::RateLimit::TokenBucket` (byte bandwidth bucket)                                                                                                                                                          | Two different bucket policies (request count vs bytes, blocking `consume` vs try-consume) and only one Element consumes both; unifying them changes throttling behaviour.                                                                                                    | `Hosted` or `Reactor` pure token-bucket core after a behavioural gate; Air keeps policy.                                                         |
+| Full retry policy / error classification / budget / broadcast                                                                                                                                                                              | Air `Resilience::Retry::{RetryPolicy,RetryBudget,RetryManager,RetryEvent}`                                                                                                                                                                                                                                             | Carries Air-specific telemetry (`broadcast` events, `dev_log`, error classification map) and known documented limits (NaN jitter, unordered classification). Only the doubling arithmetic was moved.                                                                         | Use the shared `Hosted::Execution::BestEffort::RetryPolicy` for the pure retry value; keep telemetry and budgets with Air.                       |
+| Remaining Air `Utility` helpers (`FormatBytes`, `ParseDurationToMillis`, `SanitizeForLogging`, `ValidateFilePath`, `ValidateURL`, `ValidatePort`, `ValidateStringLength`, `CurrentTimestamp*`, `TimestampToISO8601`, `GenerateRequestID*`) | `Element/Air/Configuration/Source/Library.rs` inline `Utility` module                                                                                                                                                                                                                                                  | No second consumer found in the current tree for these exact shapes; `SanitizeForLogging` panics on a non-UTF-8-boundary `MaxLength` and `ParseDurationToMillis` returns `AirError::Internal`. Extracting now would be speculative and needs a defensive API decision first. | `Hosted::Text`/`Hosted::Time` once a second Element needs the same shape; fix the boundary/panic and error mapping at extraction time.           |
+| Single-line / path-field validators                                                                                                                                                                                                        | Rest `Build::Cache::Valid_Path`, Maintain `Bundle::Cache::Marker::Valid_Path`, Maintain `SettleRegistries::Reactor::Valid_Name`                                                                                                                                                                                        | Small and similar but each encodes a different record grammar (TSV field vs bundle marker vs registry name); only two or three sites each.                                                                                                                                   | Revisit if a third identical grammar appears; otherwise keep with the record owner.                                                              |
 | Generic registries / handler maps                                                                                                                                                                                                          | Maintain `Template::Registry`, `Policy::Registry`, `CodegenSync::Sync::Registry`, `Console::Dispatch::Reduce::Registry`, the `Derive*` leaf-crate handler registries; Vine `Multiplexer::Registry`; Mist `WebSocket::Registry`; Grove `WASM::EventDispatcher::Registry`; Mountain `RPC::ReactorRPC::Observe::Registry` | Each is a typed name→handler table with product-specific lookup, replacement or lifecycle rules; a generic map wrapper would hide policy without removing duplication.                                                                                                       | `Composite`/`Factory` only if a typed registry contract with identical refusal and replacement semantics is proven across at least two Elements. |
-| Queues / caches / state machines                                                                                                                                                                                                           | Air `DownloadManager::Queue`; Vine `Notification::Support::Queue`; Echo `Queue` (work-stealing scheduler); Mist `Resolver::Tokio::Cache`; Cache `PathCanon::Cache`; Mountain `ReplayRouter`                                                                                                  | Product-specific ownership and lifetimes; Echo already is the generic scheduler and `Reactor` owns `Ring`/`ByteRing`/`RequestSlab`. No identical second implementation was proven.                                                                                           | Existing `Echo`/`Reactor` owners for scheduler and ring mechanics; keep the rest local.                                                          |
-| Air indexing MIME classifier                                                                                                                                                                                                               | Air `Indexing::Process::ProcessContent::Detect::{DetectMIMEType,DetectMIMETypeFromContent}`                                                                                                                                                                                                  | Classifies source languages (`text/x-rust`, `application/json+comments`, compound names) rather than HTTP `Content-Type`; merging it into `Hosted::MIME` would mix two policies and change index metadata.                                                                   | Keep in Air; if a second language classifier appears, give it its own substrate table separate from `Hosted::MIME`.                              |
-| Air `RetryManager::CalculateRetryDelay` multiplier path                                                                                                                                                                                    | Air `Resilience::Retry::RetryManager::CalculateRetryDelay` (f64 multiplier + jitter), `CalculateAdaptiveRetryDelay` rate-limited branch                                                                                                                                                      | Configurable multiplier/jitter policy and telemetry; only the fixed doubling (`ServerError`) was shifted to `Hosted::Backoff::Millis`.                                                                                                                                       | Keep with Air unless a second Element needs configurable exponential policy; then generalise `Hosted::Backoff` with an explicit multiplier.      |
+| Queues / caches / state machines                                                                                                                                                                                                           | Air `DownloadManager::Queue`; Vine `Notification::Support::Queue`; Echo `Queue` (work-stealing scheduler); Mist `Resolver::Tokio::Cache`; Cache `PathCanon::Cache`; Mountain `ReplayRouter`                                                                                                                            | Product-specific ownership and lifetimes; Echo already is the generic scheduler and `Reactor` owns `Ring`/`ByteRing`/`RequestSlab`. No identical second implementation was proven.                                                                                           | Existing `Echo`/`Reactor` owners for scheduler and ring mechanics; keep the rest local.                                                          |
+| Air indexing MIME classifier                                                                                                                                                                                                               | Air `Indexing::Process::ProcessContent::Detect::{DetectMIMEType,DetectMIMETypeFromContent}`                                                                                                                                                                                                                            | Classifies source languages (`text/x-rust`, `application/json+comments`, compound names) rather than HTTP `Content-Type`; merging it into `Hosted::MIME` would mix two policies and change index metadata.                                                                   | Keep in Air; if a second language classifier appears, give it its own substrate table separate from `Hosted::MIME`.                              |
+| Air `RetryManager::CalculateRetryDelay` multiplier path                                                                                                                                                                                    | Air `Resilience::Retry::RetryManager::CalculateRetryDelay` (f64 multiplier + jitter), `CalculateAdaptiveRetryDelay` rate-limited branch                                                                                                                                                                                | Configurable multiplier/jitter policy and telemetry; only the fixed doubling (`ServerError`) was shifted to `Hosted::Backoff::Millis`.                                                                                                                                       | Keep with Air unless a second Element needs configurable exponential policy; then generalise `Hosted::Backoff` with an explicit multiplier.      |
 
 ## Verification
 
@@ -221,3 +223,49 @@ shared target trees). Every changed Rust file was parsed and formatted with
 owners live in `Substrate/Hosted/Test/Primitives.rs`; the existing per-Element
 tests (Cache MIME, Common retry delay, Grove encoding/glob, Mountain proxy
 bypass and bundle plist, Rest cache vectors) remain the behavioural gates.
+
+---
+
+## Reference Links 🔗
+
+[Air]:
+	https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/README.md
+[Cache]:
+	https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/README.md
+[Cocoon]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/README.md
+[Common]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/README.md
+[Echo]:
+	https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/README.md
+[Editor]: https://github.com/DependencyCodeEditorLand/Editor
+[Exchange]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[Grove]:
+	https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/README.md
+[Land]: https://github.com/CodeEditorLand/Land
+[Maintain]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/README.md
+[Mist]:
+	https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/README.md
+[Mountain]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/README.md
+[Rest]:
+	https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/README.md
+[SideCar]:
+	https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/README.md
+[Sky]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/README.md
+[Vine]:
+	https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/README.md
+[Water]: https://github.com/CodeEditorLand/Water
+[Wind]:
+	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/README.md
+[Worker]:
+	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/README.md
+[ArchitectureDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Architecture.md
+[ContainerCarrierAlgebraDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/ContainerCarrierAlgebra.md
+[RustInfrastructureDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/RustInfrastructure.md

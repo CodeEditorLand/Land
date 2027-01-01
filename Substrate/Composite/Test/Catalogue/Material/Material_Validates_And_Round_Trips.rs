@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let M =
 		Material::New::Fn("Seal", Division::Notation, "Seal", "token", "digest");
 
@@ -17,6 +18,7 @@ fn Fn() {
 
 	assert_eq!(
 		Material::Digest::Fn(&Material::Parse::Fn(&Material::Text::Fn(&M)).unwrap()),
+
 		Material::Digest::Fn(&M)
 	);
 }

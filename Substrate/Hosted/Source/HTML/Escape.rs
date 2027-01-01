@@ -13,6 +13,7 @@
 
 /// Escapes `<` and entity-leading `&` in prose text.
 pub fn Fn(Text:&str) -> String {
+
 	let Chars:Vec<char> = Text.chars().collect();
 
 	let mut Parts:Vec<String> = Vec::new();

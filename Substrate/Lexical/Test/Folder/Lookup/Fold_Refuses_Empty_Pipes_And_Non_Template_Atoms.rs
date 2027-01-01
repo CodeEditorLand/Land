@@ -2,10 +2,14 @@
 
 #[test]
 fn Fn() {
+
 	let Empty = Block_Module::Declaration::New::Fn(
 		false,
+
 		String::from("Empty"),
+
 		vec![String::from("X")],
+
 		Body::Pipe(Vec::new()),
 	);
 
@@ -32,11 +36,13 @@ fn Fn() {
 
 	assert!(
 		Why.contains("atom `A` must be a `quote { ... }` template"),
+
 		"{Why}"
 	);
 }
 
 use proc_macro2::{Span, TokenStream};
+
 use Lexical::{
 	Declare::{
 		Block as Block_Module,

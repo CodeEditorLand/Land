@@ -17,6 +17,7 @@ pub(in crate::Markdown::Table::Format) fn Fn(
 
 	Node:super::Node::MarkupNode,
 ) {
+
 	match Node.SelfClosing || Node.Text.is_some() {
 		true => {
 			match Stack.last_mut() {

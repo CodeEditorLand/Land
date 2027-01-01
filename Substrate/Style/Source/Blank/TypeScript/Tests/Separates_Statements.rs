@@ -10,8 +10,10 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(
 		Transform("const A = 1;\nconst B = 2;\n"),
+
 		"const A = 1;\n\nconst B = 2;\n"
 	);
 }

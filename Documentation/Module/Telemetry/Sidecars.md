@@ -28,24 +28,25 @@ can pivot without per-Element changes. Telemetry is `OTLP`-only and dev opt-in.
 
 ## Architecture 🏗️
 
-| Type                | Path                                                                       | Wiring                                                                                                                                   |
-| ------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Library             | `Element/Common/Configuration/Source/Communication/Telemetry/`             | shared `Capture::Event`/`Error`/`Session`, `EmitOTLPSpan::Span`, `Initialize::Fn(Tier::TelemetryTier)`, `Tier::TelemetryTier` and `Allowed::OTLP`          |
+| Type                | Path                                                                       | Wiring                                                                                                                                            |
+| ------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Library             | `Element/Common/Configuration/Source/Communication/Telemetry/`             | shared `Capture::Event`/`Error`/`Session`, `EmitOTLPSpan::Span`, `Initialize::Fn(Tier::TelemetryTier)`, `Tier::TelemetryTier` and `Allowed::OTLP` |
 | Binary              | `Element/Air/Configuration/Source/Binary/Support/Daemon/RunDaemon.rs`      | calls `Common::Telemetry::Initialize::Fn(Tier::TelemetryTier::Air).await`                                                                         |
 | Binary              | `Element/Rest/Configuration/Source/Main.rs`                                | calls `Common::Telemetry::Initialize::Fn(Tier::TelemetryTier::Rest).await`                                                                        |
 | Binary              | `Element/Grove/Configuration/Source/Main.rs`                               | calls `Common::Telemetry::Initialize::Fn(Tier::TelemetryTier::Grove).await`                                                                       |
 | Binary              | `Element/SideCar/Configuration/Source/Download.rs`                         | calls `Common::Telemetry::Initialize::Fn(Tier::TelemetryTier::SideCar).await`; the single init point for both [`SideCar`][SideCar] 🚃 binaries    |
-| Binary              | `Element/SideCar/Configuration/Source/Main.rs`                             | delegates to `Hosted::CLI_Main!`; holds no telemetry call                                                                                |
+| Binary              | `Element/SideCar/Configuration/Source/Main.rs`                             | delegates to `Hosted::CLI_Main!`; holds no telemetry call                                                                                         |
 | Binary              | `Element/Mountain/Configuration/Source/Binary/Main/Entry/State/Prepare.rs` | hydrates the runtime environment, then calls `Common::Telemetry::Initialize::Fn(Tier::TelemetryTier::Mountain).await`                             |
-| Library             | `Element/Echo/Configuration/Source/Scheduler/Builder/Build.rs`             | emits `land:echo:scheduler:start` through `Common::Telemetry::Capture::Event::Fn`; inherits the parent process tier                      |
-| Library             | `Element/Mist/Configuration/Source/WebSocket/Serve.rs`                     | emits `land:mist:server:start` through `Common::Telemetry::Capture::Event::Fn`; inherits the parent process tier                         |
-| [Worker][Worker] 🍩 | `Element/Worker/Source/Telemetry/Bridge.ts`                                | lazy-loaded by `Element/Worker/Source/Worker.ts` inside `__DEV__`; `Initialize()` emits `land:worker:session:start`                      |
-| Pipe                | `Substrate/Console/Source/Telemetry.rs`                                    | shared OTLP JSON pipe for `/v1/traces` and `/v1/logs`; resolves `Pipe`, then `OTEL_EXPORTER_OTLP_ENDPOINT`, then `http://127.0.0.1:4318` |
+| Library             | `Element/Echo/Configuration/Source/Scheduler/Builder/Build.rs`             | emits `land:echo:scheduler:start` through `Common::Telemetry::Capture::Event::Fn`; inherits the parent process tier                               |
+| Library             | `Element/Mist/Configuration/Source/WebSocket/Serve.rs`                     | emits `land:mist:server:start` through `Common::Telemetry::Capture::Event::Fn`; inherits the parent process tier                                  |
+| [Worker][Worker] 🍩 | `Element/Worker/Source/Telemetry/Bridge.ts`                                | lazy-loaded by `Element/Worker/Source/Worker.ts` inside `__DEV__`; `Initialize()` emits `land:worker:session:start`                               |
+| Pipe                | `Substrate/Console/Source/Telemetry.rs`                                    | shared OTLP JSON pipe for `/v1/traces` and `/v1/logs`; resolves `Pipe`, then `OTEL_EXPORTER_OTLP_ENDPOINT`, then `http://127.0.0.1:4318`          |
 
 All four sidecar entry points were verified by their
-`Initialize::Fn(Tier::TelemetryTier::...)` calls. `Element/Worker/Source/Worker.ts`
-imports the bridge (`Element/Worker/Source/Telemetry/Bridge.ts`) lazily inside
-the `__DEV__` branch.
+`Initialize::Fn(Tier::TelemetryTier::...)` calls.
+`Element/Worker/Source/Worker.ts` imports the bridge
+(`Element/Worker/Source/Telemetry/Bridge.ts`) lazily inside the `__DEV__`
+branch.
 
 ```mermaid
 graph TB
@@ -125,7 +126,7 @@ the boot sequence.
 | Step | Call                                                                                                | Purpose                                                                                                                                                   |
 | ---- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1    | `Element/Mountain/Configuration/Source/Binary/Build/Support/Telemetry/HydrateRuntimeEnvironment.rs` | Debug builds copy non-empty baked `Pipe`, `Emit` and `Capture` constants into the process environment when the variable is unset; `Trace` is not hydrated |
-| 2    | `Common::Telemetry::Initialize::Fn(Tier::TelemetryTier::Mountain)`                                           | Stores the [`Mountain`][Mountain] ⛰️ tier and emits `land:mountain:session:start`                                                                         |
+| 2    | `Common::Telemetry::Initialize::Fn(Tier::TelemetryTier::Mountain)`                                  | Stores the [`Mountain`][Mountain] ⛰️ tier and emits `land:mountain:session:start`                                                                         |
 
 [`Mountain`][Mountain] ⛰️ keeps its own compile-time telemetry constants in
 `Element/Mountain/Configuration/Source/Binary/Build/Support/Telemetry/Constants/`:
@@ -135,8 +136,8 @@ the boot sequence.
 - `Capture.rs`: `env!("Capture")`, default `true`.
 - `Trace.rs`: `env!("Trace")`, default `all`.
 
-`Element/Mountain/Composition/Configuration/Source/Pipeline/Run.rs`
-emits those constants from the resolved environment through
+`Element/Mountain/Composition/Configuration/Source/Pipeline/Run.rs` emits those
+constants from the resolved environment through
 `Substrate/Compositional/Source/Environment/Emit/Emit_Telemetry.rs`. The
 `EmitOTLPSpan` module is compiled under
 `any(feature = "DevLog", feature = "Telemetry")`, and the `DevLog` feature is

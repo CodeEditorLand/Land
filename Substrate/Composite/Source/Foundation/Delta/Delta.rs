@@ -3,6 +3,7 @@
 /// A pure change record.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum DeltaDelta<T> {
+
 	/// The value did not change.
 	Unchanged,
 

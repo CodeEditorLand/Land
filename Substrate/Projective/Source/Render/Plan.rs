@@ -16,6 +16,7 @@
 /// Typed body of one projection plan Container row.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Body {
+
 	/// Owning Element.
 	pub Element:String,
 
@@ -36,6 +37,7 @@ pub struct Body {
 
 /// Validates one projection plan row body.
 pub fn Validate_Projection_Plan(Body:&Body) -> Result<(), String> {
+
 	if Body.Element.trim().is_empty() || Body.Title.trim().is_empty() {
 		return Err(String::from("projection-plan: element and title must not be empty"));
 	}
@@ -51,11 +53,16 @@ pub type RenderPlanRow = ::Carrier::Container<ProjectionPlanKind>;
 /// Builds one projection plan row from its declared columns.
 pub fn New(
 	Element:&str,
+
 	Title:&str,
+
 	Destination:&str,
+
 	Selection:&str,
+
 	Columns:&[(&str, &str)],
 ) -> RenderPlanRow {
+
 	let Columns:Vec<super::Column::RenderColumn> = Columns
 		.iter()
 		.map(|(Header, Template)| super::Column::New(Header, Template))
@@ -63,6 +70,7 @@ pub fn New(
 
 	let mut Row = ProjectionPlanKind::Row_Of(
 		format!("plan/{Title}"),
+
 		Body {
 			Element:Element.to_string(),
 			Title:Title.to_string(),

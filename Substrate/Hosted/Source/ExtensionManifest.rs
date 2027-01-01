@@ -70,24 +70,43 @@ pub const Schema: &str = "Land.ExtensionManifest/1";
 /// `activationEventsGenerator` (`ImplicitActivationEvents.register`).
 pub const Generator_Sections: &[&str] = &[
 	"authentication",
+
 	"chatContext",
+
 	"chatOutputRenderers",
+
 	"chatParticipants",
+
 	"chatSessions",
+
 	"commands",
+
 	"customEditors",
+
 	"debugVisualizers",
+
 	"languageModelChatProviders",
+
 	"languageModelTools",
+
 	"languages",
+
 	"linkPresentationProviders",
+
 	"mcpServerDefinitionProviders",
+
 	"notebookRenderer",
+
 	"notebooks",
+
 	"taskDefinitions",
+
 	"terminal",
+
 	"terminalQuickFixes",
+
 	"views",
+
 	"walkthroughs",
 ];
 
@@ -96,6 +115,7 @@ pub const Generator_Sections: &[&str] = &[
 /// pass-through reaches the stock extension point that owns it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ContributionSectionRoute {
+
 	/// Typed rows exist for the section (and the raw contributes still reaches
 	/// the stock extension point unchanged).
 	Typed,
@@ -113,124 +133,238 @@ pub enum ContributionSectionRoute {
 /// fact gate instead of disappearing from coverage.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum ContributionSection {
+
 	Authentication,
+
 	Breakpoints,
+
 	ChatAgents,
+
 	ChatOutputRenderers,
+
 	ChatParticipants,
+
 	ChatPromptFiles,
+
 	ChatSessions,
+
 	ChatSkills,
+
 	ChatViewsWelcome,
+
 	Colors,
+
 	Commands,
+
 	Configuration,
+
 	ConfigurationDefaults,
+
 	ContinueEditSession,
+
 	CustomEditors,
+
 	Debuggers,
+
 	Grammars,
+
 	HTMLLanguageParticipants,
+
 	IconFonts,
+
 	Icons,
+
 	IconThemes,
+
 	InteractiveSession,
+
 	JSONValidation,
+
 	JSONValidationRegistry,
+
 	Keybindings,
+
 	LanguageModelChatProviders,
+
 	LanguageModelTools,
+
 	LanguageModelToolSets,
+
 	Languages,
+
 	LinkPresentationProviders,
+
 	MarkdownCodeBlockEditorProviders,
+
 	MarkdownMarkdownItPlugins,
+
 	MarkdownPreviewScripts,
+
 	MarkdownPreviewStyles,
+
 	MCPServerDefinitionProviders,
+
 	Menus,
+
 	NotebookRenderer,
+
 	Notebooks,
+
 	ProblemMatchers,
+
 	ProblemPatterns,
+
 	ProductIconThemes,
+
 	ResourceLabelFormatters,
+
 	SemanticTokenModifiers,
+
 	SemanticTokenScopes,
+
 	SemanticTokenTypes,
+
 	Snippets,
+
 	StatusBarItems,
+
 	Submenus,
+
 	TaskDefinitions,
+
 	Terminal,
+
 	TerminalQuickFixes,
+
 	Themes,
+
 	TypeScriptServerPlugins,
+
 	Views,
+
 	ViewsContainers,
+
 	ViewsWelcome,
+
 	Walkthroughs,
 }
 
 impl ContributionSection {
+
 	/// Every classified contributes section key, sorted by key.
 	pub const All: &'static [ContributionSection] = &[
 		Self::Authentication,
+
 		Self::Breakpoints,
+
 		Self::ChatAgents,
+
 		Self::ChatOutputRenderers,
+
 		Self::ChatParticipants,
+
 		Self::ChatPromptFiles,
+
 		Self::ChatSessions,
+
 		Self::ChatSkills,
+
 		Self::ChatViewsWelcome,
+
 		Self::Colors,
+
 		Self::Commands,
+
 		Self::Configuration,
+
 		Self::ConfigurationDefaults,
+
 		Self::ContinueEditSession,
+
 		Self::CustomEditors,
+
 		Self::Debuggers,
+
 		Self::Grammars,
+
 		Self::HTMLLanguageParticipants,
+
 		Self::IconFonts,
+
 		Self::Icons,
+
 		Self::IconThemes,
+
 		Self::InteractiveSession,
+
 		Self::JSONValidation,
+
 		Self::JSONValidationRegistry,
+
 		Self::Keybindings,
+
 		Self::LanguageModelChatProviders,
+
 		Self::LanguageModelTools,
+
 		Self::LanguageModelToolSets,
+
 		Self::Languages,
+
 		Self::LinkPresentationProviders,
+
 		Self::MarkdownCodeBlockEditorProviders,
+
 		Self::MarkdownMarkdownItPlugins,
+
 		Self::MarkdownPreviewScripts,
+
 		Self::MarkdownPreviewStyles,
+
 		Self::MCPServerDefinitionProviders,
+
 		Self::Menus,
+
 		Self::NotebookRenderer,
+
 		Self::Notebooks,
+
 		Self::ProblemMatchers,
+
 		Self::ProblemPatterns,
+
 		Self::ProductIconThemes,
+
 		Self::ResourceLabelFormatters,
+
 		Self::SemanticTokenModifiers,
+
 		Self::SemanticTokenScopes,
+
 		Self::SemanticTokenTypes,
+
 		Self::Snippets,
+
 		Self::StatusBarItems,
+
 		Self::Submenus,
+
 		Self::TaskDefinitions,
+
 		Self::Terminal,
+
 		Self::TerminalQuickFixes,
+
 		Self::Themes,
+
 		Self::TypeScriptServerPlugins,
+
 		Self::Views,
+
 		Self::ViewsContainers,
+
 		Self::ViewsWelcome,
+
 		Self::Walkthroughs,
 	];
 
@@ -238,61 +372,117 @@ impl ContributionSection {
 	pub fn Key(self) -> &'static str {
 		match self {
 			Self::Authentication => "authentication",
+
 			Self::Breakpoints => "breakpoints",
+
 			Self::ChatAgents => "chatAgents",
+
 			Self::ChatOutputRenderers => "chatOutputRenderers",
+
 			Self::ChatParticipants => "chatParticipants",
+
 			Self::ChatPromptFiles => "chatPromptFiles",
+
 			Self::ChatSessions => "chatSessions",
+
 			Self::ChatSkills => "chatSkills",
+
 			Self::ChatViewsWelcome => "chatViewsWelcome",
+
 			Self::Colors => "colors",
+
 			Self::Commands => "commands",
+
 			Self::Configuration => "configuration",
+
 			Self::ConfigurationDefaults => "configurationDefaults",
+
 			Self::ContinueEditSession => "continueEditSession",
+
 			Self::CustomEditors => "customEditors",
+
 			Self::Debuggers => "debuggers",
+
 			Self::Grammars => "grammars",
+
 			Self::HTMLLanguageParticipants => "htmlLanguageParticipants",
+
 			Self::IconFonts => "iconFonts",
+
 			Self::Icons => "icons",
+
 			Self::IconThemes => "iconThemes",
+
 			Self::InteractiveSession => "interactiveSession",
+
 			Self::JSONValidation => "jsonValidation",
+
 			Self::JSONValidationRegistry => "jsonValidationRegistry",
+
 			Self::Keybindings => "keybindings",
+
 			Self::LanguageModelChatProviders => "languageModelChatProviders",
+
 			Self::LanguageModelTools => "languageModelTools",
+
 			Self::LanguageModelToolSets => "languageModelToolSets",
+
 			Self::Languages => "languages",
+
 			Self::LinkPresentationProviders => "linkPresentationProviders",
+
 			Self::MarkdownCodeBlockEditorProviders => "markdown.codeBlockEditorProviders",
+
 			Self::MarkdownMarkdownItPlugins => "markdown.markdownItPlugins",
+
 			Self::MarkdownPreviewScripts => "markdown.previewScripts",
+
 			Self::MarkdownPreviewStyles => "markdown.previewStyles",
+
 			Self::MCPServerDefinitionProviders => "mcpServerDefinitionProviders",
+
 			Self::Menus => "menus",
+
 			Self::NotebookRenderer => "notebookRenderer",
+
 			Self::Notebooks => "notebooks",
+
 			Self::ProblemMatchers => "problemMatchers",
+
 			Self::ProblemPatterns => "problemPatterns",
+
 			Self::ProductIconThemes => "productIconThemes",
+
 			Self::ResourceLabelFormatters => "resourceLabelFormatters",
+
 			Self::SemanticTokenModifiers => "semanticTokenModifiers",
+
 			Self::SemanticTokenScopes => "semanticTokenScopes",
+
 			Self::SemanticTokenTypes => "semanticTokenTypes",
+
 			Self::Snippets => "snippets",
+
 			Self::StatusBarItems => "statusBarItems",
+
 			Self::Submenus => "submenus",
+
 			Self::TaskDefinitions => "taskDefinitions",
+
 			Self::Terminal => "terminal",
+
 			Self::TerminalQuickFixes => "terminalQuickFixes",
+
 			Self::Themes => "themes",
+
 			Self::TypeScriptServerPlugins => "typescriptServerPlugins",
+
 			Self::Views => "views",
+
 			Self::ViewsContainers => "viewsContainers",
+
 			Self::ViewsWelcome => "viewsWelcome",
+
 			Self::Walkthroughs => "walkthroughs",
 		}
 	}
@@ -328,6 +518,7 @@ impl ContributionSection {
 /// extension. The policy list is owned by the caller
 /// (`Common::Probe::ExtensionScan::Deny::DenyList`).
 pub fn IsDeniedDirectory(Name: &str, Deny: &[&str]) -> bool {
+
 	Deny.iter().any(|Each| *Each == Name)
 }
 
@@ -335,6 +526,7 @@ pub fn IsDeniedDirectory(Name: &str, Deny: &[&str]) -> bool {
 /// is owned by the caller
 /// (`Common::Probe::ExtensionScan::Deny::TestOnlyExtensions`).
 pub fn IsTestOnlyExtension(Name: &str, TestOnly: &[&str]) -> bool {
+
 	TestOnly.iter().any(|Each| *Each == Name)
 }
 
@@ -349,6 +541,7 @@ pub fn IsShippedBuiltin(
 
 	TestOnly: &[&str],
 ) -> bool {
+
 	IsIncludedBuiltin(Directory, Excluded, Deny, TestOnly, false)
 }
 
@@ -366,15 +559,20 @@ pub fn IsIncludedBuiltin(
 
 	IncludeTestOnly: bool,
 ) -> bool {
+
 	!Directory.starts_with('.')
+
 		&& !IsDeniedDirectory(Directory, Deny)
+
 		&& (IncludeTestOnly || !IsTestOnlyExtension(Directory, TestOnly))
+
 		&& !Excluded.iter().any(|Each| Each == Directory)
 }
 
 /// One menu row from `contributes.menus`.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct MenuRow {
+
 	pub Command: String,
 
 	pub Group: String,
@@ -387,6 +585,7 @@ pub struct MenuRow {
 /// One keybinding row from `contributes.keybindings`.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct KeybindingRow {
+
 	pub Command: String,
 
 	pub Key: String,
@@ -399,6 +598,7 @@ pub struct KeybindingRow {
 /// One configuration property row from `contributes.configuration`.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct ConfigurationRow {
+
 	pub Key: String,
 
 	pub Type: String,
@@ -428,6 +628,7 @@ pub struct ConfigurationRow {
 /// One language-scoped default row from `contributes.configurationDefaults`.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct ConfigurationDefaultRow {
+
 	pub Key: String,
 
 	pub Value: Value,
@@ -436,6 +637,7 @@ pub struct ConfigurationDefaultRow {
 /// One view row from `contributes.views`.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ViewRow {
+
 	pub Container: String,
 
 	pub ID: String,
@@ -448,6 +650,7 @@ pub struct ViewRow {
 /// One view container row from `contributes.viewsContainers`.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ViewContainerRow {
+
 	pub ID: String,
 
 	pub Location: String,
@@ -458,6 +661,7 @@ pub struct ViewContainerRow {
 /// One language row from `contributes.languages`.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct LanguageRow {
+
 	pub Aliases: Vec<String>,
 
 	pub Extensions: Vec<String>,
@@ -477,6 +681,7 @@ pub struct LanguageRow {
 /// One grammar row from `contributes.grammars`.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct GrammarRow {
+
 	pub Language: String,
 
 	pub Path: String,
@@ -488,6 +693,7 @@ pub struct GrammarRow {
 /// `productIconThemes`.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ThemeRow {
+
 	pub ID: String,
 
 	pub Kind: String,
@@ -502,6 +708,7 @@ pub struct ThemeRow {
 /// One contributes section count.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SectionRow {
+
 	pub Count: usize,
 
 	pub Name: String,
@@ -516,6 +723,7 @@ pub struct SectionRow {
 /// of rows of a section equals its `SectionRow::Count`.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct SectionEntryRow {
+
 	pub Section: String,
 
 	pub Group: String,
@@ -530,6 +738,7 @@ pub struct SectionEntryRow {
 /// One parsed and normalized extension manifest.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Manifest {
+
 	pub ID: String,
 
 	pub Publisher: String,
@@ -620,6 +829,7 @@ pub struct Manifest {
 }
 
 fn Text(Value: &Value, Key: &str) -> Option<String> {
+
 	Value
 		.get(Key)
 		.and_then(|Each| Each.as_str())
@@ -628,6 +838,7 @@ fn Text(Value: &Value, Key: &str) -> Option<String> {
 }
 
 fn Strings(Value: &Value, Key: &str) -> Vec<String> {
+
 	let mut Out: Vec<String> = Value
 		.get(Key)
 		.and_then(|Each| Each.as_array())
@@ -649,6 +860,7 @@ fn Strings(Value: &Value, Key: &str) -> Vec<String> {
 /// Optional string array preserving declaration order and presence: absent or
 /// non-array fields yield `None`, an explicit array yields `Some`.
 fn OptionalStrings(Value: &Value, Key: &str) -> Option<Vec<String>> {
+
 	Value.get(Key).and_then(Value::as_array).map(|Items| {
 		Items
 			.iter()
@@ -659,11 +871,13 @@ fn OptionalStrings(Value: &Value, Key: &str) -> Option<Vec<String>> {
 
 /// Optional non-null value copied from the raw manifest.
 fn OptionalValue(Value: &Value, Key: &str) -> Option<Value> {
+
 	Value.get(Key).filter(|Each| !Each.is_null()).cloned()
 }
 
 /// Read a string array out of an already-decoded normalized value.
 fn StringsOf(Value: Option<&Value>) -> Vec<String> {
+
 	Value
 		.and_then(Value::as_array)
 		.map(|Items| {
@@ -676,6 +890,7 @@ fn StringsOf(Value: Option<&Value>) -> Vec<String> {
 }
 
 fn Array<'a>(Value: &'a Value, Key: &str) -> &'a [Value] {
+
 	Value
 		.get(Key)
 		.and_then(|Each| Each.as_array())
@@ -686,6 +901,7 @@ fn Array<'a>(Value: &'a Value, Key: &str) -> &'a [Value] {
 /// Whether the manifest has a runnable entry (`main` or `browser`). Upstream
 /// returns no activation events at all when both are absent.
 fn Runnable(Manifest: &Value) -> bool {
+
 	["main", "browser"].iter().any(|Key| {
 		Manifest.get(*Key).map(|Each| !Each.is_null()).unwrap_or(false)
 	})
@@ -702,6 +918,7 @@ fn Event_Strings(
 
 	Prefix: &str,
 ) -> Vec<String> {
+
 	let mut Out: Vec<String> = Vec::new();
 
 	for Entry in Array(Contributes, Section) {
@@ -716,6 +933,7 @@ fn Event_Strings(
 /// Derive the implicit activation events from one manifest's `contributes`,
 /// following upstream's registered generators and the `main`/`browser` gate.
 pub fn Implicit_Activation_Events(Manifest: &Value) -> Vec<String> {
+
 	let mut Out: Vec<String> = Vec::new();
 
 	if !Runnable(Manifest) {
@@ -726,25 +944,43 @@ pub fn Implicit_Activation_Events(Manifest: &Value) -> Vec<String> {
 
 	for (Section, Field, Prefix) in [
 		("commands", "command", "onCommand:"),
+
 		("authentication", "id", "onAuthenticationRequest:"),
+
 		("walkthroughs", "id", "onWalkthrough:"),
+
 		("customEditors", "viewType", "onCustomEditor:"),
+
 		("debugVisualizers", "id", "onDebugVisualizer:"),
+
 		("terminalQuickFixes", "id", "onTerminalQuickFixRequest:"),
+
 		("taskDefinitions", "type", "onTaskType:"),
+
 		("notebooks", "type", "onNotebookSerializer:"),
+
 		("notebookRenderer", "id", "onRenderer:"),
+
 		("chatOutputRenderers", "viewType", "onChatOutputRenderer:"),
+
 		("chatParticipants", "id", "onChatParticipant:"),
+
 		("chatSessions", "type", "onChatSession:"),
+
 		("chatContext", "id", "onChatContextProvider:"),
+
 		(
 			"languageModelChatProviders",
+
 			"vendor",
+
 			"onLanguageModelChatProvider:",
 		),
+
 		("languageModelTools", "name", "onLanguageModelTool:"),
+
 		("mcpServerDefinitionProviders", "id", "onMcpCollection:"),
+
 		("linkPresentationProviders", "id", "onLinkPresentation:"),
 	] {
 		Out.extend(Event_Strings(Contributes_Value, Section, Field, Prefix));
@@ -756,6 +992,7 @@ pub fn Implicit_Activation_Events(Manifest: &Value) -> Vec<String> {
 			.get("configuration")
 			.map(|Each| {
 				!Each.is_null()
+
 					&& !Each.as_str().map(str::is_empty).unwrap_or(false)
 			})
 			.unwrap_or(false);
@@ -816,6 +1053,7 @@ pub fn Normalized_Activation_Events(
 
 	Implicit: &[String],
 ) -> Vec<String> {
+
 	let mut Out: Vec<String> = Vec::new();
 
 	if !Runnable(Manifest) {
@@ -842,6 +1080,7 @@ pub fn Normalized_Activation_Events(
 /// Number of declared units in one contributes section value: array length,
 /// object key count or 1; the same measure the `Sections` counts carry.
 pub fn Section_Count(Value: &Value) -> usize {
+
 	match Value {
 		Value::Array(Items) => Items.len(),
 
@@ -853,22 +1092,34 @@ pub fn Section_Count(Value: &Value) -> usize {
 
 /// Extract the primary identifier of one contributes entry value.
 fn Entry_ID(Entry: &Value) -> String {
+
 	if let Some(Text) = Entry.as_str() {
 		return Text.to_string();
 	}
 
 	for Key in [
 		"id",
+
 		"command",
+
 		"viewType",
+
 		"type",
+
 		"name",
+
 		"vendor",
+
 		"language",
+
 		"key",
+
 		"title",
+
 		"label",
+
 		"path",
+
 		"scopeName",
 	] {
 		if let Some(Text) = Text(Entry, Key) {
@@ -890,6 +1141,7 @@ pub fn Section_Entries(
 
 	Out: &mut Vec<SectionEntryRow>,
 ) {
+
 	match Value {
 		Value::Array(Items) => {
 			for (Index, Entry) in Items.iter().enumerate() {
@@ -957,12 +1209,14 @@ pub fn Validate_Sections(
 
 	Entries: &[SectionEntryRow],
 ) -> Result<(), String> {
+
 	let mut Declared: BBTreeMap<&str, usize> = BBTreeMap::new();
 
 	for Row in Sections {
 		if ContributionSection::From_Key(&Row.Name).is_none() {
 			return Err(format!(
 				"extension {ID}: contributes section `{}` is not classified by Hosted::ExtensionManifest::ContributionSection",
+
 				Row.Name
 			));
 		}
@@ -970,6 +1224,7 @@ pub fn Validate_Sections(
 		if Declared.insert(Row.Name.as_str(), Row.Count).is_some() {
 			return Err(format!(
 				"extension {ID}: contributes section `{}` is declared twice",
+
 				Row.Name
 			));
 		}
@@ -981,6 +1236,7 @@ pub fn Validate_Sections(
 		if ContributionSection::From_Key(&Row.Section).is_none() {
 			return Err(format!(
 				"extension {ID}: contributes section `{}` is not classified by Hosted::ExtensionManifest::ContributionSection",
+
 				Row.Section
 			));
 		}
@@ -988,6 +1244,7 @@ pub fn Validate_Sections(
 		if !Declared.contains_key(Row.Section.as_str()) {
 			return Err(format!(
 				"extension {ID}: contributes section entry `{}` has no declared section row",
+
 				Row.Section
 			));
 		}
@@ -1010,6 +1267,7 @@ pub fn Validate_Sections(
 
 /// Parse one extension's manifest value into the typed, normalized form.
 pub fn Parse(Directory: &str, Source: &Value) -> Manifest {
+
 	let Publisher = Text(Source, "publisher").unwrap_or_else(|| {
 		Directory.split('.').next().unwrap_or("unknown").to_string()
 	});
@@ -1091,9 +1349,11 @@ pub fn Parse(Directory: &str, Source: &Value) -> Manifest {
 
 		if let Some(Value::Object(Groups)) =
 			Source.pointer("/contributes/menus")
+
 		{
 			for (Menu, Items) in Groups {
 				for Entry in Items.as_array().map(Vec::as_slice).unwrap_or(&[])
+
 				{
 					let Some(Command) = Text(Entry, "command") else {
 						continue;
@@ -1118,8 +1378,11 @@ pub fn Parse(Directory: &str, Source: &Value) -> Manifest {
 
 			for (Platform, Field) in [
 				("", "key"),
+
 				("mac", "mac"),
+
 				("linux", "linux"),
+
 				("win", "win"),
 			] {
 				if let Some(Key) = Text(Entry, Field) {
@@ -1146,6 +1409,7 @@ pub fn Parse(Directory: &str, Source: &Value) -> Manifest {
 		for Node in Nodes {
 			if let Some(Properties) =
 				Node.get("properties").and_then(Value::as_object)
+
 			{
 				for (Key, Property) in Properties {
 					let Type = Property
@@ -1183,6 +1447,7 @@ pub fn Parse(Directory: &str, Source: &Value) -> Manifest {
 					{
 						if let Some(Items) =
 							Property.get(Name).and_then(Value::as_array)
+
 						{
 							*Field = Some(Value::Array(Items.clone()));
 						}
@@ -1199,6 +1464,7 @@ pub fn Parse(Directory: &str, Source: &Value) -> Manifest {
 
 		if let Some(Value::Object(Defaults)) =
 			Source.pointer("/contributes/configurationDefaults")
+
 		{
 			for (Key, Value) in Defaults {
 				ConfigurationDefaults.push(ConfigurationDefaultRow {
@@ -1210,9 +1476,11 @@ pub fn Parse(Directory: &str, Source: &Value) -> Manifest {
 
 		if let Some(Value::Object(Containers)) =
 			Source.pointer("/contributes/viewsContainers")
+
 		{
 			for (Location, Items) in Containers {
 				for Entry in Items.as_array().map(Vec::as_slice).unwrap_or(&[])
+
 				{
 					let Some(ID) = Text(Entry, "id") else {
 						continue;
@@ -1229,9 +1497,11 @@ pub fn Parse(Directory: &str, Source: &Value) -> Manifest {
 
 		if let Some(Value::Object(Groups)) =
 			Source.pointer("/contributes/views")
+
 		{
 			for (Container, Items) in Groups {
 				for Entry in Items.as_array().map(Vec::as_slice).unwrap_or(&[])
+
 				{
 					let Some(ID) = Text(Entry, "id") else {
 						continue;
@@ -1278,7 +1548,9 @@ pub fn Parse(Directory: &str, Source: &Value) -> Manifest {
 
 		for (Kind, Section) in [
 			("theme", "themes"),
+
 			("iconTheme", "iconThemes"),
+
 			("productIconTheme", "productIconThemes"),
 		] {
 			for Entry in Array(&Contributes, Section) {
@@ -1425,6 +1697,7 @@ pub fn Parse(Directory: &str, Source: &Value) -> Manifest {
 /// Project the typed manifest into the exact `Land.VSCodeContributions/1`
 /// manifest row Rest publishes.
 pub fn ToFactRow(Manifest: &Manifest, Directory: &str) -> Value {
+
 	json!({
 		"ActivationEvents": &Manifest.ActivationEvents,
 		"Browser": Manifest.Browser.clone().unwrap_or_default(),
@@ -1443,8 +1716,8 @@ pub fn ToFactRow(Manifest: &Manifest, Directory: &str) -> Value {
 		"Main": Manifest.Main.clone().unwrap_or_default(),
 		"Menus": &Manifest.Menus,
 		"NormalizedActivationEvents": &Manifest.NormalizedActivationEvents,
-		"Sections": &Manifest.Sections,
 		"SectionEntries": &Manifest.SectionEntries,
+		"Sections": &Manifest.Sections,
 		"Themes": &Manifest.Themes,
 		"Version": &Manifest.Version,
 		"ViewContainers": &Manifest.ViewContainers,
@@ -1455,6 +1728,7 @@ pub fn ToFactRow(Manifest: &Manifest, Directory: &str) -> Value {
 /// Project the normalized activation and contribution rows onto the camelCase
 /// wire boundary Mountain and Cocoon consume.
 pub fn ContributionRows(Manifest: &Manifest) -> Value {
+
 	json!({
 		"activationEvents": &Manifest.NormalizedActivationEvents,
 		"commands": &Manifest.Commands,
@@ -1466,8 +1740,8 @@ pub fn ContributionRows(Manifest: &Manifest) -> Value {
 		"keybindings": &Manifest.Keybindings,
 		"languages": &Manifest.Languages,
 		"menus": &Manifest.Menus,
-		"sections": &Manifest.Sections,
 		"sectionEntries": &Manifest.SectionEntries,
+		"sections": &Manifest.Sections,
 		"themes": &Manifest.Themes,
 		"viewContainers": &Manifest.ViewContainers,
 		"views": &Manifest.Views,
@@ -1481,10 +1755,12 @@ pub fn ContributionRows(Manifest: &Manifest) -> Value {
 /// Optional fields are omitted when absent so the row preserves the raw
 /// manifest's absent-versus-empty distinction.
 pub fn Normalized(Manifest: &Manifest) -> Value {
+
 	let mut Out = Map::new();
 
 	Out.insert(
 		String::from("activationEvents"),
+
 		json!(&Manifest.NormalizedActivationEvents),
 	);
 
@@ -1518,6 +1794,7 @@ pub fn Normalized(Manifest: &Manifest) -> Value {
 
 	Out.insert(
 		String::from("declaredActivationEvents"),
+
 		json!(&Manifest.ActivationEvents),
 	);
 
@@ -1531,6 +1808,7 @@ pub fn Normalized(Manifest: &Manifest) -> Value {
 
 	Out.insert(
 		String::from("enabledApiProposals"),
+
 		json!(&Manifest.EnabledAPIProposals),
 	);
 
@@ -1539,6 +1817,7 @@ pub fn Normalized(Manifest: &Manifest) -> Value {
 	if Manifest.ExtensionDependenciesDeclared {
 		Out.insert(
 			String::from("extensionDependencies"),
+
 			json!(&Manifest.ExtensionDependencies),
 		);
 	}
@@ -1550,6 +1829,7 @@ pub fn Normalized(Manifest: &Manifest) -> Value {
 	if Manifest.ExtensionPackDeclared {
 		Out.insert(
 			String::from("extensionPack"),
+
 			json!(&Manifest.ExtensionPack),
 		);
 	}
@@ -1564,11 +1844,13 @@ pub fn Normalized(Manifest: &Manifest) -> Value {
 
 	Out.insert(
 		String::from("identifier"),
+
 		json!({ "_lower": Manifest.ID.to_lowercase(), "value": &Manifest.ID }),
 	);
 
 	Out.insert(
 		String::from("implicitActivationEvents"),
+
 		json!(&Manifest.ImplicitActivationEvents),
 	);
 
@@ -1616,6 +1898,7 @@ pub fn Normalized(Manifest: &Manifest) -> Value {
 /// malformed typed contribution row; callers then fall back to a legacy raw
 /// manifest migration or skip the row.
 pub fn ParseNormalized(Row: &Value) -> Option<Manifest> {
+
 	if Row.get("schema").and_then(Value::as_str) != Some(Schema) {
 		return None;
 	}
@@ -1738,6 +2021,7 @@ pub fn ParseNormalized(Row: &Value) -> Option<Manifest> {
 /// Flatten `package.nls.json` into `key -> message`, accepting a string or a
 /// `{ "message": ... }` entry.
 pub fn Messages(Source: &Value) -> Map<String, Value> {
+
 	let mut Out = Map::new();
 
 	if let Some(Each) = Source.as_object() {
@@ -1766,11 +2050,14 @@ pub fn Messages(Source: &Value) -> Map<String, Value> {
 
 /// Whether any string anywhere in `Value` is a `%placeholder%` key.
 pub fn ContainsPlaceholders(Value: &Value) -> bool {
+
 	match Value {
 		Value::String(Text) => {
 			Text.len() >= 2
 				&& Text.starts_with('%')
+
 				&& Text.ends_with('%')
+
 				&& !Text[1..Text.len() - 1].contains('%')
 		},
 
@@ -1785,6 +2072,7 @@ pub fn ContainsPlaceholders(Value: &Value) -> bool {
 /// Replace `%key%` string values anywhere in the manifest tree, leaving an
 /// unknown key or a non-string message unchanged.
 pub fn Resolve(Value: &mut Value, NLS: &Map<String, Value>) {
+
 	let mut Replaced = 0u32;
 
 	let mut Unresolved = 0u32;
@@ -1802,6 +2090,7 @@ pub fn ResolveCounted(
 
 	Unresolved: &mut u32,
 ) {
+
 	match Value {
 		Value::String(Text) => {
 			if Text.len() >= 2 && Text.starts_with('%') && Text.ends_with('%') {
@@ -1923,34 +2212,55 @@ mod Test {
 
 		for Event in [
 			"onAuthenticationRequest:auth.a",
+
 			"onChatContextProvider:chat.context",
+
 			"onChatOutputRenderer:chat.output",
+
 			"onChatParticipant:chat.participant",
+
 			"onChatSession:chat.session",
+
 			"onCommand:test.cmd",
+
 			"onCustomEditor:editor.custom",
+
 			"onDebugVisualizer:debug.visualizer",
+
 			"onLanguageModelChatProvider:vendor.a",
+
 			"onLanguageModelTool:tool.a",
+
 			"onLanguage:lang.configured",
+
 			"onLinkPresentation:link.a",
+
 			"onMcpCollection:mcp.a",
+
 			"onRenderer:renderer.a",
+
 			"onNotebookSerializer:notebook.a",
+
 			"onTaskType:task.a",
+
 			"onTerminalProfile:extension.js-debug.debugTerminal",
+
 			"onTerminalQuickFixRequest:quickfix.a",
+
 			"onView:view.a",
+
 			"onWalkthrough:walkthrough.a",
 		] {
 			assert!(
 				Implicit.iter().any(|Each| Each == Event),
+
 				"missing implicit event {Event}"
 			);
 		}
 
 		assert!(
 			!Implicit.iter().any(|Each| Each == "onLanguage:lang.bare"),
+
 			"a language without `configuration` has no implicit activation event"
 		);
 
@@ -1983,7 +2293,9 @@ mod Test {
 		assert!(
 			Normalized_Activation_Events(
 				"test.declarative",
+
 				&Manifest,
+
 				&Implicit_Activation_Events(&Manifest)
 			)
 			.is_empty()
@@ -2026,6 +2338,7 @@ mod Test {
 
 		assert_eq!(
 			Parsed.EnabledAPIProposals,
+
 			vec!["workspaceFolderLocations".to_string()]
 		);
 
@@ -2051,6 +2364,7 @@ mod Test {
 				.any(|Each| {
 					Each == "onTerminalProfile:extension.js-debug.debugTerminal"
 				}),
+
 			true
 		);
 
@@ -2178,8 +2492,11 @@ mod Test {
 
 		assert!(!IsShippedBuiltin(
 			"vscode-test-resolver",
+
 			&Excluded,
+
 			&Deny,
+
 			&TestOnly
 		));
 
@@ -2189,17 +2506,25 @@ mod Test {
 
 		assert!(!IsIncludedBuiltin(
 			"vscode-test-resolver",
+
 			&Excluded,
+
 			&Deny,
+
 			&TestOnly,
+
 			false
 		));
 
 		assert!(IsIncludedBuiltin(
 			"vscode-test-resolver",
+
 			&Excluded,
+
 			&Deny,
+
 			&TestOnly,
+
 			true
 		));
 	}
@@ -2208,6 +2533,7 @@ mod Test {
 	fn Derive_And_Validate_Typed_Section_Entries_For_Every_Classified_Section() {
 		let Parsed = Parse(
 			"acme.sample",
+
 			&json!({
 				"contributes": {
 					"authentication": [{"id": "auth.a"}],
@@ -2293,16 +2619,19 @@ mod Test {
 
 		Rows.push(Carrier::Verify_Absence(
 			Wire.get("displayName"),
+
 			"absent optional displayName is omitted",
 		));
 
 		Rows.push(Carrier::Verify_Absence(
 			Wire.get("main"),
+
 			"absent optional main is omitted",
 		));
 
 		Rows.push(Carrier::Verify_Absence(
 			Wire.get("manifest"),
+
 			"the raw manifest is omitted from the wire row",
 		));
 
@@ -2311,5 +2640,7 @@ mod Test {
 }
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
+
 use serde::{Deserialize, Serialize};
+
 use serde_json::{Map, Value, json};

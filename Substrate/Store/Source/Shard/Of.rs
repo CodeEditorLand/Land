@@ -18,6 +18,7 @@
 
 /// The canonical shard name for a family's declaration module path.
 pub fn Module(Module:&'static str) -> &'static str {
+
 	let Some(Domain) = Module.split("::").nth(1) else {
 		return "Unknown";
 	};
@@ -55,6 +56,7 @@ pub fn Module(Module:&'static str) -> &'static str {
 
 /// Resolve one canonical shard name to its typed variant.
 pub fn Name(Name:&str) -> Result<super::Enum::StoreShardEnum, String> {
+
 	match Name {
 		"Foundation" => Ok(super::Enum::StoreShardEnum::Foundation),
 
@@ -88,6 +90,7 @@ pub fn Name(Name:&str) -> Result<super::Enum::StoreShardEnum, String> {
 
 /// Resolve the shard of one derived-knowledge kind.
 pub fn Derived(_Kind:crate::Derived::Kind::DerivedKindEnum) -> super::Enum::StoreShardEnum {
+
 	super::Enum::StoreShardEnum::Derived
 }
 
@@ -95,6 +98,7 @@ pub fn Derived(_Kind:crate::Derived::Kind::DerivedKindEnum) -> super::Enum::Stor
 pub fn Family(
 	Descriptor:&Tabular::Record::Descriptor::RecordDescriptor,
 ) -> Result<super::Enum::StoreShardEnum, String> {
+
 	Name(&Descriptor.Shard())
 		.map_err(|Why| format!("family `{}`: {Why}", Descriptor.Name()))
 }

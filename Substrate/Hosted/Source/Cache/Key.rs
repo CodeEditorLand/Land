@@ -33,13 +33,18 @@ use sha2::{Digest, Sha256};
 
 /// Whether `Value` is a single safe namespace or session path component.
 pub fn Valid_Identifier(Value:&str) -> bool {
+
 	!Value.is_empty()
+
 		&& Value.len() <= 128
 		&& Value.bytes().all(|Byte| {
 			Byte.is_ascii_lowercase()
+
 				|| Byte.is_ascii_digit()
+
 				|| matches!(Byte, b'-' | b'_' | b'.')
 		})
+
 		&& Value != "."
 		&& Value != ".."
 }
@@ -47,6 +52,7 @@ pub fn Valid_Identifier(Value:&str) -> bool {
 /// One namespaced cache key carrying producer and source digests.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub struct Key {
+
 	/// Cache namespace (directory component).
 	pub Namespace:String,
 
@@ -61,6 +67,7 @@ pub struct Key {
 }
 
 impl Key {
+
 	/// Build a validated key; an empty or unsafe part is refused.
 	pub fn Of(
 		Namespace:&str,
@@ -77,7 +84,9 @@ impl Key {
 
 		for (Label, Value) in [
 			("name", Name),
+
 			("producer digest", Producer_Digest),
+
 			("source digest", Source_Digest),
 		] {
 			if Value.is_empty() || Value.contains('\0') {
@@ -120,9 +129,13 @@ impl Key {
 
 		for Part in [
 			b"land.cache-key/1".as_slice(),
+
 			self.Namespace.as_bytes(),
+
 			self.Name.as_bytes(),
+
 			self.Producer.as_bytes(),
+
 			self.Source.as_bytes(),
 		] {
 			Hasher.update(Part);

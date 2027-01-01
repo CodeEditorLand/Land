@@ -2,6 +2,7 @@
 
 /// Wait for every queued POST to finish before the process exits.
 pub fn Fn() {
+
 	if let Some(Mutex) = PENDING.get() {
 		let Handles:Vec<std::thread::JoinHandle<()>> = {
 			let mut Guard = R!(Locked(Mutex));

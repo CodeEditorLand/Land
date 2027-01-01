@@ -11,8 +11,10 @@
 
 /// Build a span row from caller-supplied ticks.
 pub fn Fn(Name:&str, Start:u64, End:u64) -> super::PulseSpan {
+
 	let mut Row = super::SpanKind::Row_Of(
 		format!("span/{Name}:{Start}..{End}"),
+
 		super::Body { Name:Name.to_string(), Start, End, Field:Vec::new() },
 	);
 

@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Root = Temp_Root("TreeProvider");
 
 	let Authored = Root.join("Authored");
@@ -17,6 +18,7 @@ fn Fn() {
 
 	fs::write(
 		Authored.join("Library.rs"),
+
 		"pub fn Enabled() -> bool { T!(Bind(\"enabled\")) }\n",
 	)
 	.expect("library");

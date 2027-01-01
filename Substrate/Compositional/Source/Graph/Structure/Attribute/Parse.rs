@@ -2,6 +2,7 @@
 
 /// Parse an attribute row from its canonical line.
 pub fn Fn(Text:&str) -> Option<super::Struct> {
+
 	let Parts:Vec<&str> = Text.split('\t').collect();
 
 	match Parts.as_slice() {

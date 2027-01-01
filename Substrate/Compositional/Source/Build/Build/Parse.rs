@@ -1,6 +1,7 @@
 //! # Build::Build::Parse: Build::Parse
 
 impl Build {
+
 	/// Parse rendered Cargo directives back into a build record.
 	pub fn Parse(Text:&str) -> Result<Self, String> {
 		let mut Out = Self::New();
@@ -19,6 +20,7 @@ impl Build {
 			}
 
 			if let Some(Name) = Line.strip_prefix("cargo:rerun-if-env-changed=")
+
 			{
 				Out.Watch_Env(Name);
 

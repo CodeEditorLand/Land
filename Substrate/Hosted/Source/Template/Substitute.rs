@@ -23,6 +23,7 @@
 
 /// Replaces every `{{Name}}` template hole with its value through canonical typed Placeholder rows.
 pub fn Fn(Template:&str, Values:&[(&str, &str)]) -> Result<String, String> {
+
 	let mut Rendered = String::with_capacity(Template.len());
 
 	let mut Cursor = 0usize;
@@ -45,8 +46,10 @@ pub fn Fn(Template:&str, Values:&[(&str, &str)]) -> Result<String, String> {
 		let Name = Raw_Name.trim();
 
 		let Valid = !Name.is_empty()
+
 			&& Name.chars().all(|Character| {
 				Character.is_ascii_alphanumeric()
+
 					|| matches!(Character, '_' | '.' | '-')
 			});
 
@@ -58,6 +61,7 @@ pub fn Fn(Template:&str, Values:&[(&str, &str)]) -> Result<String, String> {
 
 		let mut Hole:Carrier::Placeholder = Carrier::Placeholder::From_Body(
 			format!("Template/Placeholder/{Name}@{Open}"),
+
 			Carrier::PlaceholderFields::Struct {
 				Slot:Name.to_string(),
 				Expected:String::from("Text"),

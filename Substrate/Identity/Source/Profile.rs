@@ -45,6 +45,7 @@ pub mod Separator;
 /// One published canonicalisation contract.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum IdentityProfile {
+
 	/// Declaration order, compact JSON, the `0x0A` separator - the v1 contract.
 	Declared,
 
@@ -54,14 +55,19 @@ pub enum IdentityProfile {
 
 // Carrier subject Kind for one canonicalisation profile row.
 Carrier::Define_Container_Kind!(ProfileKind, "IdentityProfile", IdentityProfile);
+
 /// Canonical Container row carrying one canonicalisation profile row as its Body.
 pub type ProfileContainer = Carrier::Container<ProfileKind>;
+
 /// Canonical Item-role alias for one canonicalisation profile row Container row.
 pub type ProfileNotice = Carrier::Notice<ProfileKind>;
+
 impl IdentityProfile {
+
 	/// Wraps one canonicalisation profile row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> ProfileContainer {
 		ProfileContainer::From_Body(NoticeID.into(), self.clone())

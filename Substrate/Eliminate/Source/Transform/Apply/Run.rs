@@ -28,6 +28,7 @@ pub fn Fn(
 
 	Options:&Options::ContractOptionsRow,
 ) -> Result::ContractResultType<Option<String>> {
+
 	let mut AST:syn::File = syn::parse_str(Source).map_err(|Cause| {
 		Error::ContractErrorEnum::Parse { Path:String::new(), Source:Cause }
 	})?;
@@ -50,4 +51,5 @@ pub fn Fn(
 }
 
 use crate::Contract::{Error, Options, Result};
+
 use super::Rewrite;

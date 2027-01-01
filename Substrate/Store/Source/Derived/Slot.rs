@@ -43,31 +43,45 @@ pub const Facets_Prefix:&str = "Facets.";
 /// Canonical prefixed slot column prefixes in stable order.
 pub const SLOT_PREFIXES:&[&str] = &[
 	"Rule.",
+
 	"Origin.",
+
 	"Measure.",
+
 	"Context.",
+
 	"Channel.",
+
 	"Link.",
+
 	"Ability.",
+
 	"View.",
+
 	"Store.",
+
 	"Layout.",
+
 	"Wire.",
+
 	"Shape.",
 ];
 
 /// Whether `Name` is a canonical slot column name (or a canonical facet column).
 pub fn Is_Canonical(Name:&str) -> bool {
+
 	Name == NoticeID_Name
 		|| Name == ChannelID_Name
 		|| Name == Status_Name
 		|| Name == Authority_Name
 		|| Name.starts_with(Facets_Prefix)
+
 		|| SLOT_PREFIXES.iter().any(|Prefix| Name.starts_with(Prefix))
 }
 
 /// The canonical Container slot that owns a column name, when one does.
 pub fn Slot_Of(Name:&str) -> Option<Carrier::Slot::Enum> {
+
 	if Name == NoticeID_Name {
 		return Some(Carrier::Slot::Enum::Identity);
 	}
@@ -94,15 +108,25 @@ pub fn Slot_Of(Name:&str) -> Option<Carrier::Slot::Enum> {
 
 	for (Prefix, Slot) in [
 		("Rule.", Carrier::Slot::Enum::Rule),
+
 		("Origin.", Carrier::Slot::Enum::Origin),
+
 		("Measure.", Carrier::Slot::Enum::Measure),
+
 		("Context.", Carrier::Slot::Enum::Context),
+
 		("Link.", Carrier::Slot::Enum::Link),
+
 		("Ability.", Carrier::Slot::Enum::Ability),
+
 		("View.", Carrier::Slot::Enum::View),
+
 		("Store.", Carrier::Slot::Enum::Store),
+
 		("Layout.", Carrier::Slot::Enum::Layout),
+
 		("Wire.", Carrier::Slot::Enum::Wire),
+
 		("Shape.", Carrier::Slot::Enum::Shape),
 	] {
 		if Name.starts_with(Prefix) {
@@ -115,6 +139,7 @@ pub fn Slot_Of(Name:&str) -> Option<Carrier::Slot::Enum> {
 
 /// The declared value shape of one canonical slot field column.
 pub fn Field_Shape(Name:&str) -> Option<Schema::Shape::SchemaShapeEnum> {
+
 	let (Prefix, Field) = Name.split_once('.')?;
 
 	let Text = Some(Schema::Shape::SchemaShapeEnum::Text);
@@ -214,6 +239,7 @@ pub fn Field_Shape(Name:&str) -> Option<Schema::Shape::SchemaShapeEnum> {
 
 /// Whether `Name` is declared by the canonical slot contract (for Schema::Declaration).
 pub fn Is_Declared(Name:&str) -> bool {
+
 	if Name == NoticeID_Name
 		|| Name == ChannelID_Name
 		|| Name == Status_Name
@@ -239,10 +265,12 @@ pub fn Is_Declared(Name:&str) -> bool {
 
 /// Validate one column name/shape pair of the canonical slot contract.
 pub fn Validate_Column(Name:&str, Shape:Schema::Shape::SchemaShapeEnum, Row_Key:&str) -> Result<(), String> {
+
 	if Name == NoticeID_Name {
 		if Shape != Schema::Shape::SchemaShapeEnum::Text {
 			return Err(format!(
 				"derived row `{Row_Key}` slot `NoticeID` must be text, not {}",
+
 				Schema::Shape::Name(Shape)
 			));
 		}
@@ -254,6 +282,7 @@ pub fn Validate_Column(Name:&str, Shape:Schema::Shape::SchemaShapeEnum, Row_Key:
 		if Shape != Schema::Shape::SchemaShapeEnum::Text {
 			return Err(format!(
 				"derived row `{Row_Key}` slot `{Name}` must be text, not {}",
+
 				Schema::Shape::Name(Shape)
 			));
 		}
@@ -265,6 +294,7 @@ pub fn Validate_Column(Name:&str, Shape:Schema::Shape::SchemaShapeEnum, Row_Key:
 		if Shape != Schema::Shape::SchemaShapeEnum::Text {
 			return Err(format!(
 				"derived row `{Row_Key}` slot `Status` must be text, not {}",
+
 				Schema::Shape::Name(Shape)
 			));
 		}
@@ -282,6 +312,7 @@ pub fn Validate_Column(Name:&str, Shape:Schema::Shape::SchemaShapeEnum, Row_Key:
 		if Shape != Schema::Shape::SchemaShapeEnum::Text {
 			return Err(format!(
 				"derived row `{Row_Key}` facet column `{Name}` must be text, not {}",
+
 				Schema::Shape::Name(Shape)
 			));
 		}
@@ -309,7 +340,9 @@ pub fn Validate_Column(Name:&str, Shape:Schema::Shape::SchemaShapeEnum, Row_Key:
 		if Expected != Shape {
 			return Err(format!(
 				"derived row `{Row_Key}` slot column `{Name}` has shape {}, declared {}",
+
 				Schema::Shape::Name(Shape),
+
 				Schema::Shape::Name(Expected)
 			));
 		}
@@ -320,6 +353,7 @@ pub fn Validate_Column(Name:&str, Shape:Schema::Shape::SchemaShapeEnum, Row_Key:
 
 /// Validate every canonical slot column of one derived row.
 pub fn Validate(Row:&Row::DerivedRowType) -> Result<(), String> {
+
 	if !Has_Canonical(Row) {
 		return Ok(());
 	}
@@ -335,7 +369,9 @@ pub fn Validate(Row:&Row::DerivedRowType) -> Result<(), String> {
 			if Row.Column_Text(NoticeID_Name) != Row.Key {
 				return Err(format!(
 					"derived row `{}` has a NoticeID column `{}` disagreeing with its key",
+
 					Row.Key,
+
 					Row.Column_Text(NoticeID_Name)
 				));
 			}
@@ -347,6 +383,7 @@ pub fn Validate(Row:&Row::DerivedRowType) -> Result<(), String> {
 			if Carrier::NoticeStatus::From_Str(Text.as_str()).is_none() {
 				return Err(format!(
 					"derived row `{}` slot `Status` has unknown NoticeStatus `{Text}`",
+
 					Row.Key
 				));
 			}
@@ -358,6 +395,7 @@ pub fn Validate(Row:&Row::DerivedRowType) -> Result<(), String> {
 			if !Text.is_empty() && Carrier::ChannelKind::From_Str(Text.as_str()).is_none() {
 				return Err(format!(
 					"derived row `{}` slot `Channel.ChannelKind` has unknown ChannelKind `{Text}`",
+
 					Row.Key
 				));
 			}
@@ -369,6 +407,7 @@ pub fn Validate(Row:&Row::DerivedRowType) -> Result<(), String> {
 			let Score = Text.parse::<f64>().map_err(|_| {
 				format!(
 					"derived row `{}` slot `Measure.SupportScore` is not a number: `{Text}`",
+
 					Row.Key
 				)
 			})?;
@@ -376,6 +415,7 @@ pub fn Validate(Row:&Row::DerivedRowType) -> Result<(), String> {
 			if !Score.is_finite() || !(0.0..=100.0).contains(&Score) {
 				return Err(format!(
 					"derived row `{}` slot `Measure.SupportScore` is out of range: `{Text}`",
+
 					Row.Key
 				));
 			}
@@ -384,11 +424,13 @@ pub fn Validate(Row:&Row::DerivedRowType) -> Result<(), String> {
 
 	for (Numerator, Denominator) in [
 		("Measure.Coverage_Numerator", "Measure.Coverage_Denominator"),
+
 		("Measure.Fulfillment_Numerator", "Measure.Fulfillment_Denominator"),
 	] {
 		if Row.Column_Unsigned(Numerator) > 0 && Row.Column_Unsigned(Denominator) == 0 {
 			return Err(format!(
 				"derived row `{}` slot `{Numerator}` is positive with a zero `{Denominator}`",
+
 				Row.Key
 			));
 		}
@@ -399,6 +441,7 @@ pub fn Validate(Row:&Row::DerivedRowType) -> Result<(), String> {
 
 /// Validate the canonical slot columns of one borrowed decoded row view.
 pub fn Validate_View(Row:&Codec::View<'_>) -> Result<(), String> {
+
 	if !Has_Canonical_View(Row) {
 		return Ok(());
 	}
@@ -419,6 +462,7 @@ pub fn Validate_View(Row:&Codec::View<'_>) -> Result<(), String> {
 		if Column.Name == NoticeID_Name && Text != Row.Key {
 			return Err(format!(
 				"derived row `{}` has a NoticeID column `{Text}` disagreeing with its key",
+
 				Row.Key
 			));
 		}
@@ -426,16 +470,20 @@ pub fn Validate_View(Row:&Codec::View<'_>) -> Result<(), String> {
 		if Column.Name == Status_Name && Carrier::NoticeStatus::From_Str(Text).is_none() {
 			return Err(format!(
 				"derived row `{}` slot `Status` has unknown NoticeStatus `{Text}`",
+
 				Row.Key
 			));
 		}
 
 		if Column.Name == "Channel.ChannelKind"
 			&& !Text.is_empty()
+
 			&& Carrier::ChannelKind::From_Str(Text).is_none()
+
 		{
 			return Err(format!(
 				"derived row `{}` slot `Channel.ChannelKind` has unknown ChannelKind `{Text}`",
+
 				Row.Key
 			));
 		}
@@ -445,6 +493,7 @@ pub fn Validate_View(Row:&Codec::View<'_>) -> Result<(), String> {
 }
 
 fn Push_Text(Out:&mut Vec<Column::DerivedColumn>, Name:&str, Value:&str) {
+
 	if !Value.is_empty() {
 		Out.push(Column::DerivedColumn {
 			Name:Name.to_string(),
@@ -455,6 +504,7 @@ fn Push_Text(Out:&mut Vec<Column::DerivedColumn>, Name:&str, Value:&str) {
 }
 
 fn Push_Unsigned(Out:&mut Vec<Column::DerivedColumn>, Name:&str, Value:u64) {
+
 	if Value != 0 {
 		Out.push(Column::DerivedColumn {
 			Name:Name.to_string(),
@@ -466,6 +516,7 @@ fn Push_Unsigned(Out:&mut Vec<Column::DerivedColumn>, Name:&str, Value:u64) {
 
 /// Serialize every canonical Container slot and the Body payload into canonical slot columns.
 pub fn Encode(Container:&Row::DerivedContainer) -> Vec<Column::DerivedColumn> {
+
 	let mut Out:Vec<Column::DerivedColumn> = Vec::new();
 
 	Push_Text(&mut Out, NoticeID_Name, &Container.NoticeID);
@@ -673,24 +724,29 @@ pub fn Encode(Container:&Row::DerivedContainer) -> Vec<Column::DerivedColumn> {
 
 /// Whether one row carries any canonical slot marker column (`NoticeID`, a slot prefix or a facet prefix).
 pub fn Has_Canonical(Row:&Row::DerivedRowType) -> bool {
+
 	Row.Values.iter().any(|Each| {
 		Each.Name == NoticeID_Name
 			|| Each.Name.starts_with(Facets_Prefix)
+
 			|| SLOT_PREFIXES.iter().any(|Prefix| Each.Name.starts_with(Prefix))
 	})
 }
 
 /// Whether one borrowed row view carries any canonical slot marker column.
 pub fn Has_Canonical_View(Row:&Codec::View<'_>) -> bool {
+
 	Row.Values.iter().any(|Each| {
 		Each.Name == NoticeID_Name
 			|| Each.Name.starts_with(Facets_Prefix)
+
 			|| SLOT_PREFIXES.iter().any(|Prefix| Each.Name.starts_with(Prefix))
 	})
 }
 
 /// Rebuild the canonical Container row from a derived row's columns.
 pub fn Decode(Row:&Row::DerivedRowType) -> Row::DerivedContainer {
+
 	if Has_Canonical(Row) {
 		return Decode_Canonical(Row);
 	}
@@ -699,6 +755,7 @@ pub fn Decode(Row:&Row::DerivedRowType) -> Row::DerivedContainer {
 }
 
 fn Decode_Canonical(Row:&Row::DerivedRowType) -> Row::DerivedContainer {
+
 	let Text = |Name:&str| Row.Column_Text(Name);
 
 	let Unsigned = |Name:&str| Row.Column_Unsigned(Name) as u64;
@@ -763,16 +820,19 @@ fn Decode_Canonical(Row:&Row::DerivedRowType) -> Row::DerivedContainer {
 
 		Coverage:Carrier::ContainerRatio::Coverage(
 			Carrier::ContainerCount::New(Unsigned("Measure.Coverage_Numerator")),
+
 			Carrier::ContainerCount::New(Unsigned("Measure.Coverage_Denominator")),
 		),
 
 		Fulfillment:Carrier::ContainerRatio::Fulfillment(
 			Carrier::ContainerCount::New(Unsigned("Measure.Fulfillment_Numerator")),
+
 			Carrier::ContainerCount::New(Unsigned("Measure.Fulfillment_Denominator")),
 		),
 
 		Support_Score:Carrier::ContainerScore::New(
 			Text("Measure.SupportScore").parse::<f64>().unwrap_or(0.0),
+
 			Weight,
 		),
 
@@ -1006,6 +1066,7 @@ fn Decode_Canonical(Row:&Row::DerivedRowType) -> Row::DerivedContainer {
 }
 
 fn Decode_Legacy(Row:&Row::DerivedRowType) -> Row::DerivedContainer {
+
 	let Facets = Row.Facets();
 
 	Row::DerivedContainer::From_Parts(
@@ -1043,6 +1104,7 @@ fn Decode_Legacy(Row:&Row::DerivedRowType) -> Row::DerivedContainer {
 			Coverage:Carrier::ContainerRatio::Coverage(
 				Carrier::ContainerCount::New(Row.Column_Unsigned("Total") as u64)
 					.Saturating_Sub(Carrier::ContainerCount::New(Row.Column_Unsigned("Disabled") as u64)),
+
 				Carrier::ContainerCount::New(Row.Column_Unsigned("Total") as u64),
 			),
 
@@ -1050,11 +1112,13 @@ fn Decode_Legacy(Row:&Row::DerivedRowType) -> Row::DerivedContainer {
 
 			Support_Score:Carrier::ContainerScore::New(
 				Row.Column_Text("SupportScore").parse::<f64>().unwrap_or(0.0),
+
 				Carrier::ContainerWeight::New(Row.Column_Unsigned("Weight") as u64),
 			),
 
 			Disabled:Carrier::ContainerCount::New(Row.Column_Unsigned("Disabled") as u64),
 		},
+
 		Carrier::ContextFields {
 			Session:Row.Column_Text("Session"),
 

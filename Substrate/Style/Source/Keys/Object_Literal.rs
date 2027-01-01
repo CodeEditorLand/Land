@@ -11,6 +11,7 @@
 
 /// One object-like literal: its entries in source order.
 pub struct KeysObject_Literal {
+
 	/// The literal's entries, in source order.
 	pub Entries:Vec<super::Entry::KeysEntryRow>,
 }

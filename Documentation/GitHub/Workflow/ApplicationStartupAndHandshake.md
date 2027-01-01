@@ -91,7 +91,7 @@ sequenceDiagram
 [`Mountain`][Mountain] ⛰️ owns this phase.
 
 1. **Application Launch**
-   ([`Element/Mountain/Configuration/Source/Binary/Main/Entry.rs`](../../../Element/Mountain/Configuration/Source/Binary/Main/Entry.rs)).
+   ([`Element/Mountain/Configuration/Source/Binary/Main/Entry.rs`][Mountain2]).
     - **Action:** The user launches the [`Land`][Land] 🏞️ application.
     - `Boot::Fn` claims or forwards the single-instance lock before any
       environment, keyring, logging, or runtime setup.
@@ -105,7 +105,7 @@ sequenceDiagram
       and graceful shutdown.
 
 2. **Setup Hook**
-   ([`Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Setup.rs`](../../../Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Setup.rs)).
+   ([`Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Setup.rs`][Mountain3]).
     - **Action:** The Tauri setup hook runs.
     - It runs the lifecycle prelude, registers the deep-link protocol, and
       registers tray, commands, and the IPC server.
@@ -113,16 +113,15 @@ sequenceDiagram
       destroyed-window extension-lock cleanup.
     - It starts the readiness-gated single-instance deep-link delivery flusher.
     - It resolves userdata directories, then creates the `MountainEnvironment`
-      and `ApplicationRunTime` in
-      [`Services.rs`](../../../Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Services.rs).
-      The environment implements the [`Common`][Common] 🧑🏻‍🏭 traits; the runtime
-      is the engine for running effects and wraps the environment.
+      and `ApplicationRunTime` in [`Services.rs`][Mountain4]. The environment
+      implements the [`Common`][Common] 🧑🏻‍🏭 traits; the runtime is the engine for
+      running effects and wraps the environment.
     - It registers the status reporter and advanced features, and registers
       [`Wind`][Wind] 🍃 advanced sync when the selected route uses shims.
     - It spawns the detached post-setup sequence.
 
 3. **Post-Setup Sequence**
-   ([`Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/PostSetup.rs`](../../../Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/PostSetup.rs)).
+   ([`Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/PostSetup.rs`][Mountain5]).
     - **Action:** The background task runs the long-running startup stages
       without blocking the setup hook.
     - It waits for the userdata directory task and trusts the local workspace.
@@ -133,12 +132,12 @@ sequenceDiagram
       post-scan re-merge is needed.
     - **Stage 2:** the [Vine][Vine] 🌿 gRPC server starts. It needs neither
       configuration nor the extension scan.
-    - [`Vine/Server/Initialize.rs`](../../../Element/Mountain/Configuration/Source/Vine/Server/Initialize.rs)
-      validates both addresses and serves `MountainVinegRPCService`,
-      `CocoonServiceImpl`, and `RendererService` on `127.0.0.1:50051` with
-      HTTP/1.1 accepted, gRPC-Web support, a 4 MB message limit, the
-      session-token interceptor, and connection limits. The [Cocoon][Cocoon] 🦋
-      address (`127.0.0.1:50052`) is validated as the remote endpoint only.
+    - [`Vine/Server/Initialize.rs`][Mountain6] validates both addresses and
+      serves `MountainVinegRPCService`, `CocoonServiceImpl`, and
+      `RendererService` on `127.0.0.1:50051` with HTTP/1.1 accepted, gRPC-Web
+      support, a 4 MB message limit, the session-token interceptor, and
+      connection limits. The [Cocoon][Cocoon] 🦋 address (`127.0.0.1:50052`) is
+      validated as the remote endpoint only.
     - **Stage 3:** the [`Cocoon`][Cocoon] 🦋 and [`Air`][Air] 🪁 sidecars start
       in parallel. [`Cocoon`][Cocoon] 🦋 is skipped when the route does not
       spawn it or when `Disable=true`.
@@ -146,27 +145,26 @@ sequenceDiagram
       are scheduled at 8 s and 15 s.
 
 4. **Spawning [Cocoon][Cocoon] 🦋**
-   ([`ProcessManagement/CocoonManagement/Lifecycle/InitializeCocoon.rs`](../../../Element/Mountain/Configuration/Source/ProcessManagement/CocoonManagement/Lifecycle/InitializeCocoon.rs),
-   [`Launch/LaunchAndManageCocoonSideCar.rs`](../../../Element/Mountain/Configuration/Source/ProcessManagement/CocoonManagement/Launch/LaunchAndManageCocoonSideCar.rs)).
+   ([`ProcessManagement/CocoonManagement/Lifecycle/InitializeCocoon.rs`][Mountain7],
+   [`Launch/LaunchAndManageCocoonSideCar.rs`][Mountain8]).
     - **Action:** `CocoonStart::Fn` calls `InitializeCocoon`, which skips when
       `Spawn=0|false` or when the `ExtensionHostCocoon` feature is off, and
       otherwise launches the sidecar. A launch failure is logged and the
       workbench continues in degraded mode.
     - `LaunchAndManageCocoonSideCar` resolves the compiled entry
       `Element/Cocoon/Target/Bootstrap/Implementation/Cocoon/Main.js` through
-      [`ResolveBootstrapScript.rs`](../../../Element/Mountain/Configuration/Source/ProcessManagement/CocoonManagement/Launch/ResolveBootstrapScript.rs).
+      [`ResolveBootstrapScript.rs`][Mountain9].
     - It clears the extension file-system provider registry and the reserved
       subscription registry so a fresh extension host starts with no stale
       scheme entries or listener handles.
     - It sweeps stale [Cocoon][Cocoon] 🦋 processes, resolves Node through
       `NodeResolver`, and builds the child environment in
-      [`BuildCocoonEnvironment.rs`](../../../Element/Mountain/Configuration/Source/ProcessManagement/CocoonManagement/Launch/BuildCocoonEnvironment.rs).
+      [`BuildCocoonEnvironment.rs`][Mountain10].
     - It constructs the extension-host initialization payload through
-      [`InitializationData.rs`](../../../Element/Mountain/Configuration/Source/ProcessManagement/InitializationData.rs):
-      workspace folders, extensions, environment, and `landConfiguration`
-      carrying configuration data and keys. It writes `CocoonInitData.json` in
-      the application data directory and passes the path as
-      `LAND_INIT_DATA_FILE`.
+      [`InitializationData.rs`][Mountain11]: workspace folders, extensions,
+      environment, and `landConfiguration` carrying configuration data and keys.
+      It writes `CocoonInitData.json` in the application data directory and
+      passes the path as `LAND_INIT_DATA_FILE`.
     - It spawns the Node.js process, forwards its IO, stores the PID, and wires
       the restart handler and health monitor.
     - A detached task calls
@@ -184,7 +182,7 @@ sequenceDiagram
 [`Cocoon`][Cocoon] 🦋 owns this phase.
 
 5. **[Cocoon][Cocoon] 🦋 Bootstrap**
-   ([`Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts`](../../../Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts)).
+   ([`Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts`][Cocoon2]).
     - **Action:** The [`Cocoon`][Cocoon] 🦋 process runs its composition root.
     - `ResolveOut` resolves the [`Rest`][Rest] ⛱️ output tree that holds
       `vs/workbench/api/node/extensionHostProcess.js`.
@@ -209,8 +207,8 @@ sequenceDiagram
       and installs the connection handler.
 
 6. **Extension-Host Handshake**
-   ([`Bootstrap/Implementation/Cocoon/Port/Function/RunPort.ts`](../../../Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Port/Function/RunPort.ts),
-   [`Protocol/Handshake/Function/CreateHandshake.ts`](../../../Element/Cocoon/Source/Protocol/Handshake/Function/CreateHandshake.ts)).
+   ([`Bootstrap/Implementation/Cocoon/Port/Function/RunPort.ts`][Cocoon3],
+   [`Protocol/Handshake/Function/CreateHandshake.ts`][Cocoon4]).
     - **Action:** The extension host connects back to the pipe, and the
       Ready/InitData/Initialized handshake runs.
     - The vanilla extension host sends `Ready` (`MessageType.Ready`).
@@ -225,17 +223,16 @@ sequenceDiagram
       the `Protocol/Reverse` dispatcher, and runs `Drive` to seed the workspace,
       configuration, and extensions.
     - The stalled-handshake budget is 30 s
-      ([`DefaultHandshakeTimeoutMs.ts`](../../../Element/Cocoon/Source/Protocol/Handshake/Value/DefaultHandshakeTimeoutMs.ts)).
-      A timeout logs `Cocoon:Handshake:Timeout:<ms>` and closes the port;
-      transport failures log `Cocoon:Handshake:...` and close explicitly.
+      ([`DefaultHandshakeTimeoutMs.ts`][Cocoon5]). A timeout logs
+      `Cocoon:Handshake:Timeout:<ms>` and closes the port; transport failures
+      log `Cocoon:Handshake:...` and close explicitly.
     - Extensions activate by event through the vanilla extension host's
       `ExtHostExtensionService`. [`Mountain`][Mountain] ⛰️ can request exact-id
       activation with `$activate` and event activation with `$activateByEvent`;
       [`Cocoon`][Cocoon] 🦋's `Protocol/Reverse` dispatches both to the ext
       host.
 
-7. **Hosting the Vanilla Extension Host**
-   ([`Main.ts`](../../../Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts)).
+7. **Hosting the Vanilla Extension Host** ([`Main.ts`][Cocoon2]).
     - **Action:** On the default `CocoonInProcess` path, [Cocoon][Cocoon] 🦋
       sets `LAND_VSCODE_OUT`, `VSCODE_EXTHOST_IPC_HOOK`, `VSCODE_PARENT_PID`,
       and `_VSCODE_FILE_ROOT`, installs the exit gate, and imports
@@ -256,17 +253,17 @@ sequenceDiagram
       #3 (Language Features) and Workflow #6 (Webviews).
 
 8. **MainContext Relay and Reverse Bridge**
-   ([`Protocol/MainContext.ts`](../../../Element/Cocoon/Source/Protocol/MainContext.ts),
-   [`Protocol/Relay.ts`](../../../Element/Cocoon/Source/Protocol/Relay.ts),
-   [`Protocol/Reverse.ts`](../../../Element/Cocoon/Source/Protocol/Reverse.ts)).
+   ([`Protocol/MainContext.ts`][Cocoon6], [`Protocol/Relay.ts`][Cocoon7],
+   [`Protocol/Reverse.ts`][Cocoon8]).
     - **Action:** The generated `MainThreadProtocol` table
-      ([`Source/Protocol/Generated/MainThreadProtocol.ts`](../../../Element/Cocoon/Source/Protocol/Generated/MainThreadProtocol.ts))
-      classifies every method. It has 565 methods, all `Relay` (`RELAY_COUNT`
-      565, `UPSTREAM_COUNT` 0). Six authored `Native` bootstrap replies override
-      the table in
-      [`MainContext/Value/NativeHandlers.ts`](../../../Element/Cocoon/Source/Protocol/MainContext/Value/NativeHandlers.ts):
-      `$getCommands`, `$getTools`, `$getExtension`, `$asBrowserUri`,
-      `$logExtensionHostMessage`, and `$getInitialState`.
+      ([`Source/Protocol/Generated/MainThreadProtocol.ts`][Cocoon9]) classifies
+      every method with explicit ownership rows. Its header records ownership
+      counts `StockRenderer=565`, `Mountain=0`, `Split=0` (`AwaitRenderer=262`,
+      `ReplyRoutingRequired=262`, `AuthoredOwnershipExceptions=0`). Six authored
+      `Native` bootstrap replies override the table in
+      [`MainContext/Value/NativeHandlers.ts`][Cocoon10]: `$getCommands`,
+      `$getTools`, `$getExtension`, `$asBrowserUri`, `$logExtensionHostMessage`,
+      and `$getInitialState`.
     - `Relay` methods forward through `Protocol/Relay`'s `CreateRelay` hook to
       [`Mountain`][Mountain] ⛰️'s `Vine.CocoonService/ProcessMountainRequest`
       over loopback gRPC with the per-session `x-vine-auth-token` metadata. The
@@ -289,11 +286,10 @@ sequenceDiagram
       `Cocoon:Reverse:UnmappedRequest:<method>` or
       `Cocoon:Reverse:UnmappedNotification:<method>`.
     - On the [`Mountain`][Mountain] ⛰️ side,
-      [`Vine/Server/MountainVinegRPCService.rs`](../../../Element/Mountain/Configuration/Source/Vine/Server/MountainVinegRPCService.rs)
-      dispatches `process_cocoon_request` through
-      [`Track.rs`](../../../Element/Mountain/Configuration/Source/Track.rs). The
-      `Track` dispatcher has 29 domains, 659 `EffectClaims` rows, and 388
-      `MainThread` claims; all 565 `MainThread` methods are covered (39 explicit
+      [`Vine/Server/MountainVinegRPCService.rs`][Mountain12] dispatches
+      `process_cocoon_request` through [`Track.rs`][Mountain13]. The `Track`
+      dispatcher has 29 domains, 659 `EffectClaims` rows, and 388 `MainThread`
+      claims; all 565 `MainThread` methods are covered (39 explicit
       `GenericRequest` routes plus 526 `Track`-claimed methods).
 
 ---
@@ -303,8 +299,8 @@ sequenceDiagram
 [`Sky`][Sky] 🌌, [`Wind`][Wind] 🍃, and [`Rest`][Rest] ⛱️ own this phase.
 
 9. **[Sky][Sky] 🌌 Page and Route Shell**
-   ([`Element/Sky/Source/pages/index.astro`](../../../Element/Sky/Source/pages/index.astro),
-   [`Shell/RouteShell.ts`](../../../Element/Sky/Source/Shell/RouteShell.ts)).
+   ([`Element/Sky/Source/pages/index.astro`][Sky2],
+   [`Shell/RouteShell.ts`][Sky3]).
     - **Action:** The renderer requests the workbench page.
     - `RouteShell.Active` selects the shell from the `Variant`, `LandRoute`, or
       route-preset environment, with `Browser` as the default.
@@ -314,9 +310,8 @@ sequenceDiagram
       manifest mode, loads the prebuilt [`Rest`][Rest] ⛱️ bundle through
       `Workbench/Manifest.astro`.
 
-10. **[Wind][Wind] 🍃 Preload**
-    ([`Element/Wind/Source/Preload.ts`](../../../Element/Wind/Source/Preload.ts),
-    [`Function/Install/Function/Install.ts`](../../../Element/Wind/Source/Function/Install/Function/Install.ts)).
+10. **[`Wind`][Wind] 🍃 Preload** ([`Element/Wind/Source/Preload.ts`][Wind2],
+    [`Function/Install/Function/Install.ts`][Wind3]).
     - **Action:** The workbench layout installs the [`Wind`][Wind] 🍃 preload
       before the workbench module loads.
     - It sets `window.vscode` with the `ipcRenderer` shim (Tauri `invoke` and
@@ -328,15 +323,13 @@ sequenceDiagram
     - It records `window.__WIND_PRELOAD_READY__ = true`.
 
 11. **Loading the [Rest][Rest] ⛱️ Workbench**
-    ([`Element/Sky/Source/Workbench/Mountain.astro`](../../../Element/Sky/Source/Workbench/Mountain.astro),
-    [`Workbench/Boot.ts`](../../../Element/Sky/Source/Workbench/Boot.ts)).
+    ([`Element/Sky/Source/Workbench/Mountain.astro`][Sky4],
+    [`Workbench/Boot.ts`][Sky5]).
     - **Action:** `Mountain.astro` imports the [`Wind`][Wind] 🍃 preload, calls
       `InstallHost`, and loads the [`Rest`][Rest] ⛱️ workbench bundle from
       `/Static/Application/vs/code/browser/workbench/workbench.js`.
     - `InstallSkyBridge` registers the `sky://` channels and their handlers; the
-      generated
-      [`SkyChannels.ts`](../../../Element/Sky/Source/Function/Generated/SkyChannels.ts)
-      lists 182 channels.
+      generated [`SkyChannels.ts`][Sky6] lists 182 channels.
     - The layout calls `AdvanceWorkbenchLifecycle`, which invokes
       `MountainIPCInvoke` `lifecycle:advancePhase` with phase 3 and then phase 4
       after 1500 ms, and marks `land:mountain:phase:restored` /
@@ -365,23 +358,24 @@ sequenceDiagram
 
 ## Related Documentation 📖
 
-- [Workflow](../Workflow.md) - workflow index and per-Element architecture table
-- [Opening a File from the UI](OpeningAFileFromTheUI.md) - Workflow #2
-- [Invoking a Language Feature (Hover Provider)](InvokingALanguageFeatureHoverProvider.md) -
-  Workflow #3
-- [Saving a File with Save Participants](SavingAFileWithSaveParticipants.md) -
-  Workflow #4
-- [Executing a Command from the Command Palette](ExecutingACommandFromTheCommandPalette.md) -
-  Workflow #5
-- [Creating and Interacting with a Webview Panel](CreatingAndInteractingWithAWebviewPanel.md) -
-  Workflow #6
-- [Creating and Interacting with an Integrated Terminal](CreatingAndInteractingWithAnIntegratedTerminal.md) -
-  Workflow #7
-- [User Data Synchronization](UserDataSynchronization.md) - Workflow #9
-- [Running Extension Tests](RunningExtensionTests.md) - Workflow #10
-- [Tier-Gated Implementation Selection](TierGatedImplementationSelection.md) -
-  Workflow #11
-- [InterComponentProtocol](../InterComponentProtocol.md) - Tauri IPC, gRPC, and
+- [Workflow][Workflow] - workflow index and per-Element architecture table
+- [Opening a File from the UI][WorkflowOpeningAFileFromTheUI] - Workflow #2
+- [Invoking a Language Feature (Hover
+  Provider)][WorkflowInvokingALanguageFeatureHoverProvider] - Workflow #3
+- [Saving a File with Save
+  Participants][WorkflowSavingAFileWithSaveParticipants] - Workflow #4
+- [Executing a Command from the Command
+  Palette][WorkflowExecutingACommandFromTheCommandPalette] - Workflow #5
+- [Creating and Interacting with a Webview
+  Panel][WorkflowCreatingAndInteractingWithAWebviewPanel] - Workflow #6
+- [Creating and Interacting with an Integrated
+  Terminal][WorkflowCreatingAndInteractingWithAnIntegratedTerminal] - Workflow
+  #7
+- [User Data Synchronization][WorkflowUserDataSynchronization] - Workflow #9
+- [Running Extension Tests][WorkflowRunningExtensionTests] - Workflow #10
+- [Tier-Gated Implementation
+  Selection][WorkflowTierGatedImplementationSelection] - Workflow #11
+- [InterComponentProtocol][InterComponentProtocol] - Tauri IPC, gRPC, and
   connection lifecycle
 
 ---
@@ -395,21 +389,114 @@ sequenceDiagram
 
 ## Reference Links 🔗
 
-[Air]: https://github.com/CodeEditorLand/Air
-[Cache]: https://github.com/CodeEditorLand/Cache
-[Cocoon]: https://github.com/CodeEditorLand/Cocoon
-[Common]: https://github.com/CodeEditorLand/Common
-[Echo]: https://github.com/CodeEditorLand/Echo
+[Air]:
+	https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/README.md
+[Cache]:
+	https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/README.md
+[Cocoon]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/README.md
+[Common]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/README.md
+[Echo]:
+	https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/README.md
 [Editor]: https://github.com/DependencyCodeEditorLand/Editor
-[Exchange]: https://github.com/CodeEditorLand/Exchange
-[Grove]: https://github.com/CodeEditorLand/Grove
+[Exchange]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[Grove]:
+	https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/README.md
 [Land]: https://github.com/CodeEditorLand/Land
-[Maintain]: https://github.com/CodeEditorLand/Maintain
-[Mist]: https://github.com/CodeEditorLand/Mist
-[Mountain]: https://github.com/CodeEditorLand/Mountain
-[Rest]: https://github.com/CodeEditorLand/Rest
-[SideCar]: https://github.com/CodeEditorLand/SideCar
-[Sky]: https://github.com/CodeEditorLand/Sky
-[Vine]: https://github.com/CodeEditorLand/Vine
-[Wind]: https://github.com/CodeEditorLand/Wind
-[Worker]: https://github.com/CodeEditorLand/Worker
+[Maintain]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/README.md
+[Mist]:
+	https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/README.md
+[Mountain]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/README.md
+[Rest]:
+	https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/README.md
+[SideCar]:
+	https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/README.md
+[Sky]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/README.md
+[Vine]:
+	https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/README.md
+[Wind]:
+	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/README.md
+[Worker]:
+	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/README.md
+[Mountain2]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/Binary/Main/Entry.rs
+[Mountain3]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/Binary/Main/AppLifecycle/Setup.rs
+[Mountain4]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/Binary/Main/AppLifecycle/Services.rs
+[Mountain5]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/Binary/Main/AppLifecycle/PostSetup.rs
+[Mountain6]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/Vine/Server/Initialize.rs
+[Mountain7]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/ProcessManagement/CocoonManagement/Lifecycle/InitializeCocoon.rs
+[Mountain8]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/ProcessManagement/CocoonManagement/Launch/LaunchAndManageCocoonSideCar.rs
+[Mountain9]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/ProcessManagement/CocoonManagement/Launch/ResolveBootstrapScript.rs
+[Mountain10]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/ProcessManagement/CocoonManagement/Launch/BuildCocoonEnvironment.rs
+[Mountain11]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/ProcessManagement/InitializationData.rs
+[Cocoon2]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Source/Bootstrap/Implementation/Cocoon/Main.ts
+[Cocoon3]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Source/Bootstrap/Implementation/Cocoon/Port/Function/RunPort.ts
+[Cocoon4]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Source/Protocol/Handshake/Function/CreateHandshake.ts
+[Cocoon5]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Source/Protocol/Handshake/Value/DefaultHandshakeTimeoutMs.ts
+[Cocoon6]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Source/Protocol/MainContext.ts
+[Cocoon7]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Source/Protocol/Relay.ts
+[Cocoon8]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Source/Protocol/Reverse.ts
+[Cocoon9]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Source/Protocol/Generated/MainThreadProtocol.ts
+[Cocoon10]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Source/Protocol/MainContext/Value/NativeHandlers.ts
+[Mountain12]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/Vine/Server/MountainVinegRPCService.rs
+[Mountain13]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/Track.rs
+[Sky2]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Source/pages/index.astro
+[Sky3]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Source/Shell/RouteShell.ts
+[Wind2]: https://github.com/CodeEditorLand/Wind/blob/Current/Source/Preload.ts
+[Wind3]:
+	https://github.com/CodeEditorLand/Wind/blob/Current/Source/Function/Install/Function/Install.ts
+[Sky4]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Source/Workbench/Mountain.astro
+[Sky5]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Source/Workbench/Boot.ts
+[Sky6]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Source/Function/Generated/SkyChannels.ts
+[Workflow]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow.md
+[WorkflowOpeningAFileFromTheUI]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/OpeningAFileFromTheUI.md
+[WorkflowInvokingALanguageFeatureHoverProvider]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/InvokingALanguageFeatureHoverProvider.md
+[WorkflowSavingAFileWithSaveParticipants]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/SavingAFileWithSaveParticipants.md
+[WorkflowExecutingACommandFromTheCommandPalette]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/ExecutingACommandFromTheCommandPalette.md
+[WorkflowCreatingAndInteractingWithAWebviewPanel]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/CreatingAndInteractingWithAWebviewPanel.md
+[WorkflowCreatingAndInteractingWithAnIntegratedTerminal]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/CreatingAndInteractingWithAnIntegratedTerminal.md
+[WorkflowUserDataSynchronization]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/UserDataSynchronization.md
+[WorkflowRunningExtensionTests]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/RunningExtensionTests.md
+[WorkflowTierGatedImplementationSelection]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/TierGatedImplementationSelection.md
+[InterComponentProtocol]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/InterComponentProtocol.md

@@ -15,6 +15,7 @@
 
 /// Removes `Dir` if present, then recreates it empty.
 pub fn Fn(Dir:&Path) -> Result<(), String> {
+
 	match std::fs::remove_dir_all(Dir) {
 		Ok(()) => {},
 

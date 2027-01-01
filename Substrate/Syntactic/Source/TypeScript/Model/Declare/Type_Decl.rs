@@ -14,6 +14,7 @@
 /// Typed body of one typed type declaration Container row.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Body {
+
 	/// The declared name.
 	pub Name:String,
 
@@ -33,6 +34,7 @@ pub struct Body {
 
 /// Validates one typed type declaration row body.
 pub fn Validate_Type_Decl(Body:&Body) -> Result<(), String> {
+
 	if Body.Name.trim().is_empty() {
 		return Err(String::from("TypeScript type declaration: name must be stated"));
 	}
@@ -53,11 +55,13 @@ pub type DeclareType_Decl = ::Carrier::Container<TypeDeclKind>;
 
 /// Builds one typed type declaration row with its canonical identity.
 pub fn New(Body:Body) -> DeclareType_Decl {
+
 	TypeDeclKind::Row_Of(format!("TypeScriptTypeDecl:{}", Body.Name), Body)
 }
 
 /// Canonical Contains links from one type declaration row to each member row.
 pub fn Member_Links(Declaration:&DeclareType_Decl) -> Vec<::Carrier::Link<::Carrier::Contains>> {
+
 	Declaration
 		.Body
 		.Members
@@ -65,7 +69,9 @@ pub fn Member_Links(Declaration:&DeclareType_Decl) -> Vec<::Carrier::Link<::Carr
 		.map(|Each| {
 			::Carrier::Link::New(
 				Declaration.NoticeID.clone(),
+
 				Each.NoticeID.clone(),
+
 				String::from("member"),
 			)
 		})

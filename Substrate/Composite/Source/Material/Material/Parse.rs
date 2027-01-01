@@ -2,6 +2,7 @@
 
 /// Parse a material from its single-line text form.
 pub fn Fn(Text:&str) -> Option<super::Struct> {
+
 	let Parts:Vec<&str> = Text.split('|').collect();
 
 	if Parts.len() != 5 {
@@ -10,9 +11,13 @@ pub fn Fn(Text:&str) -> Option<super::Struct> {
 
 	let Out = super::New::Fn(
 		Parts[0],
+
 		crate::Vocabulary::Catalogue::Division::CatalogueDivision::Find(Parts[1])?,
+
 		Parts[2],
+
 		Parts[3],
+
 		Parts[4],
 	);
 

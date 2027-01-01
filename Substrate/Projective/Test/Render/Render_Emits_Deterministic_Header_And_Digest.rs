@@ -14,10 +14,12 @@
 
 #[test]
 fn Fn() {
+
 	let Columns = ["ID", "Count", "Why"];
 
 	let Rows = [
 		vec![String::from("alpha"), String::from("3"), String::from("two words")],
+
 		vec![String::from("beta"), String::from("12"), String::from("plain text")],
 	];
 
@@ -43,6 +45,7 @@ fn Fn() {
 
 	let Mutated_Rows = [
 		vec![String::from("alpha"), String::from("3"), String::from("changed")],
+
 		vec![String::from("beta"), String::from("12"), String::from("plain text")],
 	];
 
@@ -68,6 +71,7 @@ use Projective::{
 		Table::Fn as Table,
 	},
 };
+
 use Tabular::Record::Descriptor::{Key_Mode::DescriptorKey_Mode as Key_Mode, RecordDescriptor as Descriptor};
 
 use crate::Support::{

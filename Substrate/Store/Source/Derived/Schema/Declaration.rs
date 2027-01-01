@@ -18,6 +18,7 @@
 /// One derived kind's declared schema.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SchemaDeclaration {
+
 	/// The derived kind that owns the schema.
 	pub Kind:Kind::DerivedKindEnum,
 
@@ -32,6 +33,7 @@ pub struct SchemaDeclaration {
 }
 
 impl SchemaDeclaration {
+
 	/// The metadata schema tag: `Land.Derived.<Kind>/<Version>`.
 	pub fn Tag(&self) -> String {
 		format!("Land.Derived.{}/{}", self.Kind.Name(), self.Version)
@@ -47,8 +49,11 @@ impl SchemaDeclaration {
 		if Row.Kind != self.Kind {
 			return Err(format!(
 				"derived row `{}` belongs to kind `{}`, not `{}`",
+
 				Row.Key,
+
 				Row.Kind.Name(),
+
 				self.Kind.Name()
 			));
 		}
@@ -65,8 +70,11 @@ impl SchemaDeclaration {
 
 				return Err(format!(
 					"derived kind `{}` row `{}` has undeclared column `{}`",
+
 					self.Kind.Name(),
+
 					Row.Key,
+
 					Each.Name
 				));
 			};
@@ -81,9 +89,13 @@ impl SchemaDeclaration {
 
 				return Err(format!(
 					"derived kind `{}` row `{}` column `{}` has shape `{}`, declared `{Allowed}`",
+
 					self.Kind.Name(),
+
 					Row.Key,
+
 					Each.Name,
+
 					Shape::Name(Value_Shape)
 				));
 			}
@@ -97,8 +109,11 @@ impl SchemaDeclaration {
 		if Row.Kind != self.Kind {
 			return Err(format!(
 				"derived row `{}` belongs to kind `{}`, not `{}`",
+
 				Row.Key,
+
 				Row.Kind.Name(),
+
 				self.Kind.Name()
 			));
 		}
@@ -115,8 +130,11 @@ impl SchemaDeclaration {
 
 				return Err(format!(
 					"derived kind `{}` row `{}` has undeclared column `{}`",
+
 					self.Kind.Name(),
+
 					Row.Key,
+
 					Each.Name
 				));
 			};
@@ -131,9 +149,13 @@ impl SchemaDeclaration {
 
 				return Err(format!(
 					"derived kind `{}` row `{}` column `{}` has shape `{}`, declared `{Allowed}`",
+
 					self.Kind.Name(),
+
 					Row.Key,
+
 					Each.Name,
+
 					Shape::Name(Value_Shape)
 				));
 			}
@@ -160,21 +182,37 @@ impl SchemaDeclaration {
 
 		vec![
 			Slot(Carrier::Slot::Enum::Identity, "NoticeID", Carrier::NoticeFacet::Enum::Identity),
+
 			Slot(Carrier::Slot::Enum::Body, "Derived.Body", Carrier::NoticeFacet::Enum::Metadata),
+
 			Slot(Carrier::Slot::Enum::Status, "NoticeStatus", Carrier::NoticeFacet::Enum::Lifecycle),
+
 			Slot(Carrier::Slot::Enum::Authority, "String", Carrier::NoticeFacet::Enum::Security),
+
 			Slot(Carrier::Slot::Enum::Rule, "RuleFields", Carrier::NoticeFacet::Enum::Metadata),
+
 			Slot(Carrier::Slot::Enum::Origin, "OriginFields", Carrier::NoticeFacet::Enum::Version),
+
 			Slot(Carrier::Slot::Enum::Measure, "ContainerMeasure", Carrier::NoticeFacet::Enum::Observation),
+
 			Slot(Carrier::Slot::Enum::Context, "ContextFields", Carrier::NoticeFacet::Enum::Session),
+
 			Slot(Carrier::Slot::Enum::Channel, "Channel", Carrier::NoticeFacet::Enum::Delivery),
+
 			Slot(Carrier::Slot::Enum::Link, "LinkFields", Carrier::NoticeFacet::Enum::Composition),
+
 			Slot(Carrier::Slot::Enum::Ability, "AbilityFields", Carrier::NoticeFacet::Enum::Feature),
+
 			Slot(Carrier::Slot::Enum::View, "ViewFields", Carrier::NoticeFacet::Enum::Presentation),
+
 			Slot(Carrier::Slot::Enum::Store, "StoreFields", Carrier::NoticeFacet::Enum::Knowledge),
+
 			Slot(Carrier::Slot::Enum::Layout, "LayoutFields", Carrier::NoticeFacet::Enum::Buffer),
+
 			Slot(Carrier::Slot::Enum::Wire, "WireFields", Carrier::NoticeFacet::Enum::Compatibility),
+
 			Slot(Carrier::Slot::Enum::Shape, "ShapeFields", Carrier::NoticeFacet::Enum::Metadata),
+
 			Slot(Carrier::Slot::Enum::Facets, "Vec<FacetRow>", Carrier::NoticeFacet::Enum::Facets),
 		]
 		.into_iter()
@@ -199,4 +237,5 @@ impl SchemaDeclaration {
 }
 
 use super::{All, Column, Shape};
+
 use crate::Derived::{Codec, Kind, Row, Slot};

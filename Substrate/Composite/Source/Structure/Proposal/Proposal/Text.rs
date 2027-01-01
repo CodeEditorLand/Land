@@ -2,8 +2,10 @@
 
 /// The proposal's canonical text.
 pub fn Fn(Proposal:&super::Struct) -> String {
+
 	let mut Lines:Vec<String> = vec![format!(
 		"Proposal|{}|{}|{}",
+
 		Proposal.Body.ID, Proposal.Body.Owner, Proposal.Body.Title
 	)];
 

@@ -10,6 +10,7 @@
 
 /// A sink for development records.
 pub trait PulseCapture {
+
 	/// Capture one record.
 	fn Record(&mut self, Word:Word, Field:&[&str]);
 }

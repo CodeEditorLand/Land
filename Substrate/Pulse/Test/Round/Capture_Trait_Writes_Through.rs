@@ -12,6 +12,7 @@
 
 #[test]
 fn Fn() {
+
 	let mut Each = Ring::New::Fn(4);
 
 	Capture::Record(&mut Each, Word::Note, &["one"]);
@@ -26,6 +27,7 @@ fn Fn() {
 }
 
 use Evidential::Record::Word::Enum::RecordWord as Word;
+
 use Pulse::Capture::{
 	Null::CaptureNull as Null,
 	Ring,

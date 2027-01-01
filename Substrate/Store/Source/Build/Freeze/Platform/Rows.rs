@@ -27,18 +27,31 @@ pub const SourcePath:&str =
 /// The target keys the process environment may override.
 const Target_Keys:&[&str] = &[
 	"PlatformOS",
+
 	"TargetOS",
+
 	"CARGO_CFG_TARGET_OS",
+
 	"PlatformHost",
+
 	"Variant",
+
 	"LandPreset",
+
 	"Product",
+
 	"Electron",
+
 	"Browser",
+
 	"PlatformMobile",
+
 	"PlatformIOS",
+
 	"PlatformChromeOS",
+
 	"PlatformLinuxSnap",
+
 	"PlatformCI",
 ];
 
@@ -55,6 +68,7 @@ pub fn Fn(
 
 	Envs:&[crate::Runtime::Env::Type],
 ) -> Result<Vec<Type>, String> {
+
 	let mut Env:BBTreeMap<String, String> = Envs
 		.iter()
 		.map(|Each| (Each.Key.clone(), Each.Value.clone()))
@@ -87,6 +101,7 @@ pub fn Fn(
 
 				ID:format!(
 					"{Variant}/Platform/vs/base/common/platform/{}",
+
 					Flag.Key
 				),
 

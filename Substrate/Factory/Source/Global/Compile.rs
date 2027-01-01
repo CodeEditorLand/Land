@@ -13,6 +13,7 @@
 
 /// Compile the shared lexicon from its definition file.
 pub fn Fn() -> Result<Table, String> {
+
 	Source::Fn(include_str!("../Definition.rs"))
 }
 

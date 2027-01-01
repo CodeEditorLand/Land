@@ -1,6 +1,7 @@
 //! # Composite::Vocabulary::Catalogue::Division::Operations: Division::Operations
 
 impl Division {
+
 	/// The four Operations of this Division.
 	pub fn Operations(self) -> [&'static str; 4] {
 		match self {

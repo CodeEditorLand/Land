@@ -12,6 +12,7 @@
 /// What one expansion pass did.
 #[derive(Debug, Default)]
 pub struct TreeSummaryRow {
+
 	/// Authored files read (Rust and assets).
 	pub Authored:usize,
 

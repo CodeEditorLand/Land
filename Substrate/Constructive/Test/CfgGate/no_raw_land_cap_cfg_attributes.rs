@@ -2,6 +2,7 @@
 
 #[test]
 fn no_raw_land_cap_cfg_attributes() {
+
 	let (Root, Files) = All_Product_Files();
 
 	let mut Bad:Vec<String> = Vec::new();
@@ -28,6 +29,7 @@ fn no_raw_land_cap_cfg_attributes() {
 
 				Bad.push(format!(
 					"{Rel}:{Line}: {}",
+
 					Attribute.replace('\n', " ")
 				));
 			}
@@ -36,6 +38,7 @@ fn no_raw_land_cap_cfg_attributes() {
 
 	assert!(
 		Bad.is_empty(),
+
 		"raw #[cfg(...land_cap_...)] attribute sites in product source: \
 		 {Bad:#?}"
 	);

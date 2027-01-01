@@ -19,6 +19,7 @@
 
 /// One synchronous remote transport.
 pub trait Transport_Trait: Send + Sync {
+
 	/// Executes one typed request against the remote provider.
 	fn Execute(
 		&self,
@@ -29,10 +30,12 @@ pub trait Transport_Trait: Send + Sync {
 
 /// The transport-backed remote adapter.
 pub struct PortRemoteRow {
+
 	Transport:Arc<dyn Transport_Trait>,
 }
 
 impl PortRemoteRow {
+
 	/// Builds a remote adapter over one transport.
 	pub fn New(Transport:Arc<dyn Transport_Trait>) -> Self {
 		Self { Transport }
@@ -50,6 +53,7 @@ impl PortRemoteRow {
 }
 
 impl Provider::PortProvider for PortRemoteRow {
+
 	fn Execute(
 		&self,
 
@@ -60,6 +64,7 @@ impl Provider::PortProvider for PortRemoteRow {
 }
 
 struct Function_Transport<Function> {
+
 	Function:Function,
 }
 
@@ -67,7 +72,9 @@ impl<Function> Transport_Trait for Function_Transport<Function>
 where
 	Function:
 		Fn(Request::PortRequestEnum) -> Result<Response::PortResponseEnum, Error::PortErrorEnum> + Send + Sync,
+
 {
+
 	fn Execute(
 		&self,
 

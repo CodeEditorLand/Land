@@ -20,6 +20,7 @@
 //!   assertions use monotonic before/after deltas, never absolute totals.
 
 fn Configuration(Directory:PathBuf) -> Configuration::FactScanConfigurationRow {
+
 	Configuration::FactScanConfigurationRow {
 		Enabled:true,
 
@@ -46,6 +47,7 @@ fn Envelope(
 
 	Payload:&[u8],
 ) -> LibraryStore::Cache::FactScan::Record::Envelope {
+
 	LibraryStore::Cache::FactScan::Record::Envelope {
 		Schema:Hosted::FactScan::Schema.to_string(),
 
@@ -66,10 +68,12 @@ fn Envelope(
 }
 
 fn Shard_Label(Shard:Shard::FactScanShard) -> String {
+
 	format!("fact-cache/{}", Shard.Name())
 }
 
 fn Shard_Snapshot(Shard:Shard::FactScanShard) -> Hosted::Cache::Metrics::Shard_Snapshot {
+
 	let Label = Shard_Label(Shard);
 
 	Hosted::Cache::Metrics::Shards()
@@ -79,11 +83,13 @@ fn Shard_Snapshot(Shard:Shard::FactScanShard) -> Hosted::Cache::Metrics::Shard_S
 }
 
 fn Global() -> Hosted::Cache::Metrics::Snapshot {
+
 	Hosted::Cache::Metrics::Shared().Snapshot()
 }
 
 #[test]
 fn Compaction_And_Garbage_Metrics_Are_Per_Shard() {
+
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "shard-metrics");
 
 	let mut Config = Configuration(Root.join("compact"));
@@ -99,10 +105,14 @@ fn Compaction_And_Garbage_Metrics_Are_Per_Shard() {
 			assert_eq!(
 				Session.Write(&Envelope(
 					&format!("src/vs/base/common/f{Index:02}.ts"),
+
 					&format!("base-{Index:02}"),
+
 					"old-version",
+
 					&vec![b'x'; 64 * 1024],
 				)),
+
 				Ok(true)
 			);
 		}
@@ -110,10 +120,14 @@ fn Compaction_And_Garbage_Metrics_Are_Per_Shard() {
 		assert_eq!(
 			Session.Write(&Envelope(
 				"src/vs/editor/common/e.ts",
+
 				"editor-0",
+
 				"store-factscan-test/1",
+
 				b"editor"
 			)),
+
 			Ok(true)
 		);
 
@@ -149,8 +163,11 @@ fn Compaction_And_Garbage_Metrics_Are_Per_Shard() {
 
 	assert!(
 		Base_After.Compactions >= Base_Before.Compactions + 1,
+
 		"base compacted: {} -> {}",
+
 		Base_Before.Compactions,
+
 		Base_After.Compactions
 	);
 
@@ -166,6 +183,7 @@ fn Compaction_And_Garbage_Metrics_Are_Per_Shard() {
 
 	assert!(
 		Editor_After.Compaction_Skipped >= Editor_Before.Compaction_Skipped + 1,
+
 		"editor skipped as non-candidate"
 	);
 
@@ -182,10 +200,14 @@ fn Compaction_And_Garbage_Metrics_Are_Per_Shard() {
 		assert_eq!(
 			Session.Write(&Envelope(
 				"src/vs/base/common/orphan.ts",
+
 				"orphan-base",
+
 				"store-factscan-test/1",
+
 				b"orphan"
 			)),
+
 			Ok(true)
 		);
 
@@ -206,6 +228,7 @@ fn Compaction_And_Garbage_Metrics_Are_Per_Shard() {
 
 	assert_eq!(
 		Shard::Garbage_Collect::Fn(&Gc_Config, &Keep, 0),
+
 		Ok(1)
 	);
 
@@ -226,6 +249,7 @@ fn Compaction_And_Garbage_Metrics_Are_Per_Shard() {
 
 #[test]
 fn Migration_And_Rollback_Metrics_Are_Per_Shard() {
+
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "shard-migration-metrics");
 
 	let Config = Configuration(Root.join("migrate"));
@@ -239,25 +263,34 @@ fn Migration_And_Rollback_Metrics_Are_Per_Shard() {
 		assert_eq!(
 			Session.Write(&Envelope(
 				"src/vs/base/common/a.ts",
+
 				"legacy-base",
+
 				"store-factscan-test/1",
+
 				b"base"
 			)),
+
 			Ok(true)
 		);
 
 		assert_eq!(
 			Session.Write(&Envelope(
 				"src/vs/editor/common/b.ts",
+
 				"legacy-editor",
+
 				"store-factscan-test/1",
+
 				b"editor"
 			)),
+
 			Ok(true)
 		);
 
 		assert_eq!(
 			Session.Write_Raw("legacy-raw", b"not-a-record"),
+
 			Ok(true)
 		);
 
@@ -345,20 +378,28 @@ fn Migration_And_Rollback_Metrics_Are_Per_Shard() {
 		assert_eq!(
 			Session.Write(&Envelope(
 				"src/vs/editor/common/a.ts",
+
 				"a-editor",
+
 				"store-factscan-test/1",
+
 				b"editor"
 			)),
+
 			Ok(true)
 		);
 
 		assert_eq!(
 			Session.Write(&Envelope(
 				"src/vs/base/common/z.ts",
+
 				"z-base",
+
 				"store-factscan-test/1",
+
 				b"base"
 			)),
+
 			Ok(true)
 		);
 
@@ -373,11 +414,13 @@ fn Migration_And_Rollback_Metrics_Are_Per_Shard() {
 
 	assert!(
 		LibraryStore::Cache::FactScan::Path::Fn(&Rollback_Config).is_file(),
+
 		"failed migration leaves the legacy database"
 	);
 
 	assert!(
 		!Shard::Path::Fn(&Rollback_Config, Shard::FactScanShard::Editor).is_file(),
+
 		"new Editor shard was rolled back"
 	);
 
@@ -400,6 +443,7 @@ fn Migration_And_Rollback_Metrics_Are_Per_Shard() {
 
 #[test]
 fn Corruption_Isolation_Metrics_Are_Per_Shard() {
+
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "shard-isolation-metrics");
 
 	let Config = Configuration(Root.join("isolation"));
@@ -410,10 +454,14 @@ fn Corruption_Isolation_Metrics_Are_Per_Shard() {
 		assert_eq!(
 			Session.Write(&Envelope(
 				"src/vs/base/common/orphan.ts",
+
 				"orphan-base",
+
 				"store-factscan-test/1",
+
 				b"orphan"
 			)),
+
 			Ok(true)
 		);
 
@@ -470,6 +518,7 @@ fn Corruption_Isolation_Metrics_Are_Per_Shard() {
 
 #[test]
 fn Prune_And_Clear_Isolate_Corrupt_Shards() {
+
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "shard-prune-isolation");
 
 	let mut Config = Configuration(Root.join("cache"));
@@ -484,20 +533,28 @@ fn Prune_And_Clear_Isolate_Corrupt_Shards() {
 		assert_eq!(
 			Session.Write(&Envelope(
 				"src/vs/base/common/a.ts",
+
 				"base-stale",
+
 				"old-version",
+
 				&vec![b'x'; 64 * 1024],
 			)),
+
 			Ok(true)
 		);
 
 		assert_eq!(
 			Session.Write(&Envelope(
 				"src/vs/editor/common/b.ts",
+
 				"editor-live",
+
 				"store-factscan-test/1",
+
 				b"editor"
 			)),
+
 			Ok(true)
 		);
 
@@ -572,18 +629,24 @@ fn Prune_And_Clear_Isolate_Corrupt_Shards() {
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Count::Fn(&Shard::Configuration::Fn(
 			&Config,
+
 			Shard::FactScanShard::Base
 		)),
+
 		Ok(0),
+
 		"Base stale record pruned despite corrupt Platform shard"
 	);
 
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Count::Fn(&Shard::Configuration::Fn(
 			&Config,
+
 			Shard::FactScanShard::Editor
 		)),
+
 		Ok(1),
+
 		"Editor live record kept"
 	);
 
@@ -610,14 +673,18 @@ fn Prune_And_Clear_Isolate_Corrupt_Shards() {
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Count::Fn(&Shard::Configuration::Fn(
 			&Config,
+
 			Shard::FactScanShard::Editor
 		)),
+
 		Ok(0),
+
 		"Editor cleared despite corrupt Platform shard"
 	);
 
 	TestSupport::Scratch::Clean::Fn(&Root);
 }
+
 use std::path::PathBuf;
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};

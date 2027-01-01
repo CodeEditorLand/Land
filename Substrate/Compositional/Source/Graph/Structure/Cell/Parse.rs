@@ -2,6 +2,7 @@
 
 /// Parse a cell row from its canonical description.
 pub fn Fn(Text:&str) -> Option<super::Struct> {
+
 	let mut Lines = Text.lines();
 
 	let ID = Lines.next()?.strip_prefix("cell\t")?.to_string();
@@ -21,7 +22,9 @@ pub fn Fn(Text:&str) -> Option<super::Struct> {
 			["port", Name, Direction, Kind] => {
 				Ports.push(Port::New::Fn(
 					Name,
+
 					Port_Direction::From_Str(Direction)?,
+
 					Port_Kind::From_Str(Kind)?,
 				));
 			},

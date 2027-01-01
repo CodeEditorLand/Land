@@ -21,11 +21,16 @@ use Carrier::{
 
 #[test]
 fn Report_Algebra_Arity_And_Map_Identity_Morphism() {
+
 	let Operation = OperationFields::Struct {
 		Name: String::from("Map"),
+
 		Kind: String::from("Morphism"),
+
 		Input: String::from("Value"),
+
 		Output: String::from("Value"),
+
 		Owner: String::from("Carrier"),
 	};
 
@@ -57,8 +62,11 @@ fn Report_Algebra_Arity_And_Map_Identity_Morphism() {
 
 	let Schema = SchemaFields::Struct {
 		Name: String::from("ProbeSchema"),
+
 		Columns: vec![String::from("Name")],
+
 		Shape: String::from("ProbeSchema"),
+
 		Version: String::from("1"),
 	};
 

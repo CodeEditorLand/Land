@@ -1,6 +1,7 @@
 //! # LibraryStore::Build::Emit::Cell_Token::ImplBool: the cell token for bool
 
 impl EmitCell_Token for bool {
+
 	fn Cell_Token(&self) -> TokenStream {
 		quote! { #self }
 	}
@@ -11,6 +12,7 @@ impl EmitCell_Token for bool {
 }
 
 use proc_macro2::TokenStream;
+
 use quote::quote;
 
 use super::EmitCell_Token;

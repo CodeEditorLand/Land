@@ -32,6 +32,7 @@
 const Version:&str = "store-factscan-test/1";
 
 fn Configuration(Directory:PathBuf) -> Configuration::FactScanConfigurationRow {
+
 	Configuration::FactScanConfigurationRow {
 		Enabled:true,
 
@@ -58,6 +59,7 @@ fn Envelope(
 
 	Payload:&[u8],
 ) -> LibraryStore::Cache::FactScan::Record::Envelope {
+
 	LibraryStore::Cache::FactScan::Record::Envelope {
 		Schema:Hosted::FactScan::Schema.to_string(),
 
@@ -79,6 +81,7 @@ fn Envelope(
 
 #[test]
 fn Routing_And_Single_Cache_Equivalence() {
+
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "shard-routing");
 
 	let Sharded_Config = Configuration(Root.join("sharded"));
@@ -87,39 +90,59 @@ fn Routing_And_Single_Cache_Equivalence() {
 
 	assert_eq!(
 		Shard::All::Fn().len(),
+
 		8,
+
 		"every source group has one shard"
 	);
 
 	let Cases = [
 		("src/vs/base/common/a.ts", Shard::FactScanShard::Base),
+
 		("src/vs/editor/common/b.ts", Shard::FactScanShard::Editor),
+
 		("src/vs/platform/c.ts", Shard::FactScanShard::Platform),
+
 		("src/vs/workbench/d.ts", Shard::FactScanShard::Workbench),
+
 		("extensions/x/e.ts", Shard::FactScanShard::Extensions),
+
 		("src/vs/server/f.ts", Shard::FactScanShard::Server),
+
 		("src/vs/code/g.ts", Shard::FactScanShard::Code),
+
 		("vs/product/h.ts", Shard::FactScanShard::Other),
+
 		("", Shard::FactScanShard::Other),
 	];
 
 	for (Relative, Expected) in Cases {
 		assert_eq!(
 			Shard::Of::Relative(Relative),
+
 			Expected,
+
 			"relative {Relative}"
 		);
 	}
 
 	let Records:Vec<(&str, &str, &[u8])> = vec![
 		("src/vs/base/common/a.ts", "base-key", b"base"),
+
 		("src/vs/editor/common/b.ts", "editor-key", b"editor"),
+
 		("src/vs/platform/c.ts", "platform-key", b"platform"),
+
 		("src/vs/workbench/d.ts", "workbench-key", b"workbench"),
+
 		("extensions/x/e.ts", "extensions-key", b"extensions"),
+
 		("src/vs/server/f.ts", "server-key", b"server"),
+
 		("src/vs/code/g.ts", "code-key", b"code"),
+
 		("vs/product/h.ts", "other-key", b"other"),
+
 		("", "manifest-key", b"manifest"),
 	];
 
@@ -149,7 +172,9 @@ fn Routing_And_Single_Cache_Equivalence() {
 	for Each_Shard in Shard::All::Fn() {
 		assert!(
 			Shard::Path::Fn(&Sharded_Config, Each_Shard).is_file(),
+
 			"shard {} database exists",
+
 			Each_Shard.Name()
 		);
 	}
@@ -185,13 +210,16 @@ fn Routing_And_Single_Cache_Equivalence() {
 
 		assert_eq!(
 			Sharded.Read_Raw(Relative, Key),
+
 			Single.Read_Raw(Key),
+
 			"stored bytes match for {Key}"
 		);
 	}
 
 	assert_eq!(
 		Sharded.Remove("src/vs/base/common/a.ts", "base-key"),
+
 		Ok(true)
 	);
 
@@ -214,6 +242,7 @@ fn Routing_And_Single_Cache_Equivalence() {
 
 #[test]
 fn Migration_Idempotent_And_Legacy_Adopted() {
+
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "shard-migrate");
 
 	let Config = Configuration(Root.join("cache"));
@@ -227,40 +256,54 @@ fn Migration_Idempotent_And_Legacy_Adopted() {
 		assert_eq!(
 			Session.Write(&Envelope(
 				"src/vs/base/common/a.ts",
+
 				"legacy-base",
+
 				Version,
+
 				b"base"
 			)),
+
 			Ok(true)
 		);
 
 		assert_eq!(
 			Session.Write(&Envelope(
 				"src/vs/workbench/b.ts",
+
 				"legacy-workbench",
+
 				Version,
+
 				b"workbench"
 			)),
+
 			Ok(true)
 		);
 
 		assert_eq!(
 			Session.Write(&Envelope(
 				"",
+
 				"legacy-manifest",
+
 				Version,
+
 				b"manifest"
 			)),
+
 			Ok(true)
 		);
 
 		assert_eq!(
 			Session.Write_Raw("legacy-raw", b"not-a-record"),
+
 			Ok(true)
 		);
 
 		assert_eq!(
 			Session.Write_Raw("legacy-foreign", &[b'x'; 64]),
+
 			Ok(true)
 		);
 
@@ -286,6 +329,7 @@ fn Migration_Idempotent_And_Legacy_Adopted() {
 			.Read("src/vs/base/common/a.ts", "legacy-base")
 			.expect("base migrated")
 			.Payload,
+
 		b"base".to_vec()
 	);
 
@@ -294,6 +338,7 @@ fn Migration_Idempotent_And_Legacy_Adopted() {
 			.Read("src/vs/workbench/b.ts", "legacy-workbench")
 			.expect("workbench migrated")
 			.Payload,
+
 		b"workbench".to_vec()
 	);
 
@@ -302,16 +347,19 @@ fn Migration_Idempotent_And_Legacy_Adopted() {
 			.Read("", "legacy-manifest")
 			.expect("manifest migrated")
 			.Payload,
+
 		b"manifest".to_vec()
 	);
 
 	assert_eq!(
 		Sharded.Read_Raw("", "legacy-raw"),
+
 		Some(b"not-a-record".to_vec())
 	);
 
 	assert_eq!(
 		Sharded.Read_Raw("", "legacy-foreign"),
+
 		Some(vec![b'x'; 64])
 	);
 
@@ -343,6 +391,7 @@ fn Migration_Idempotent_And_Legacy_Adopted() {
 
 #[test]
 fn Advisory_Read_Only_Per_Shard() {
+
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "shard-advisory");
 
 	let Config = Configuration(Root.join("cache"));
@@ -353,20 +402,28 @@ fn Advisory_Read_Only_Per_Shard() {
 		assert_eq!(
 			Session.Write(&Envelope(
 				"src/vs/base/common/a.ts",
+
 				"base-key",
+
 				Version,
+
 				b"base"
 			)),
+
 			Ok(true)
 		);
 
 		assert_eq!(
 			Session.Write(&Envelope(
 				"src/vs/editor/common/b.ts",
+
 				"editor-key",
+
 				Version,
+
 				b"editor"
 			)),
+
 			Ok(true)
 		);
 
@@ -386,27 +443,37 @@ fn Advisory_Read_Only_Per_Shard() {
 		Advisory
 			.Read("src/vs/base/common/a.ts", "base-key")
 			.is_some(),
+
 		"contended shard stays readable"
 	);
 
 	assert_eq!(
 		Advisory.Write(&Envelope(
 			"src/vs/base/common/c.ts",
+
 			"base-new",
+
 			Version,
+
 			b"blocked"
 		)),
+
 		Ok(false),
+
 		"contended shard is read-only"
 	);
 
 	assert_eq!(
 		Advisory.Write(&Envelope(
 			"src/vs/editor/common/c.ts",
+
 			"editor-new",
+
 			Version,
+
 			b"written"
 		)),
+
 		Ok(true)
 	);
 
@@ -445,10 +512,14 @@ fn Advisory_Read_Only_Per_Shard() {
 	assert_eq!(
 		Read_Only.Write(&Envelope(
 			"src/vs/base/common/d.ts",
+
 			"base-more",
+
 			Version,
+
 			b"blocked"
 		)),
+
 		Ok(false)
 	);
 
@@ -456,6 +527,7 @@ fn Advisory_Read_Only_Per_Shard() {
 
 	assert_eq!(
 		Read_Only.Prune(1024, &Hosted::Time::Manual_Clock::New(1_700_000_000_000)),
+
 		Ok(0)
 	);
 
@@ -470,6 +542,7 @@ fn Advisory_Read_Only_Per_Shard() {
 
 #[test]
 fn Per_Shard_Prune_And_Compaction() {
+
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "shard-compact");
 
 	let mut Config = Configuration(Root.join("cache"));
@@ -552,6 +625,7 @@ fn Per_Shard_Prune_And_Compaction() {
 
 	assert_eq!(
 		Report.Reason,
+
 		LibraryStore::Derived::Compact::Decision::Reason::Compacted
 	);
 
@@ -565,6 +639,7 @@ fn Per_Shard_Prune_And_Compaction() {
 
 	assert_eq!(
 		std::fs::metadata(&Editor_Path).expect("editor file").len(),
+
 		Editor_Before
 	);
 
@@ -590,10 +665,14 @@ fn Per_Shard_Prune_And_Compaction() {
 			assert_eq!(
 				Session.Write(&Envelope(
 					&format!("src/vs/base/common/b{Index:02}.ts"),
+
 					&format!("budget-base-{Index:02}"),
+
 					Version,
+
 					&vec![b'z'; 64 * 1024],
 				)),
+
 				Ok(true)
 			);
 		}
@@ -602,10 +681,14 @@ fn Per_Shard_Prune_And_Compaction() {
 			assert_eq!(
 				Session.Write(&Envelope(
 					&format!("src/vs/editor/common/b{Index}.ts"),
+
 					&format!("budget-editor-{Index}"),
+
 					Version,
+
 					&vec![b'z'; 32],
 				)),
+
 				Ok(true)
 			);
 		}
@@ -624,7 +707,9 @@ fn Per_Shard_Prune_And_Compaction() {
 
 		assert!(
 			Total <= Budget_Config.Max_Bytes,
+
 			"retained {Total} exceeds {}",
+
 			Budget_Config.Max_Bytes
 		);
 	}
@@ -634,6 +719,7 @@ fn Per_Shard_Prune_And_Compaction() {
 
 #[test]
 fn Parallel_Workers_Write_Distinct_Shards() {
+
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "shard-parallel");
 
 	let Config = Configuration(Root.join("cache"));
@@ -642,8 +728,11 @@ fn Parallel_Workers_Write_Distinct_Shards() {
 
 	let Groups = [
 		(Shard::FactScanShard::Base, "base"),
+
 		(Shard::FactScanShard::Editor, "editor"),
+
 		(Shard::FactScanShard::Platform, "platform"),
+
 		(Shard::FactScanShard::Workbench, "workbench"),
 	];
 
@@ -687,6 +776,7 @@ fn Parallel_Workers_Write_Distinct_Shards() {
 
 			assert!(
 				Session.Read(&Relative, &Key).is_some(),
+
 				"{Key} reads back"
 			);
 		}

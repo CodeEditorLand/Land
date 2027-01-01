@@ -10,6 +10,7 @@
 //! - Appends exactly one character.
 
 impl TextBuilderRow {
+
 	/// Appends one character.
 	pub fn Char(&mut self, Value:char) -> &mut Self {
 		self.Buffer.push(Value);

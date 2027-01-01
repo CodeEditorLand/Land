@@ -29,12 +29,14 @@ use ::Reactor::Job::{
 	RecordCause,
 	RecordKind,
 };
+
 use tokio::sync::oneshot;
 
 use super::Job_Support::{eventually, next, runtime, start};
 
 #[test]
 fn Invalidate_Supersedes_Live_Flights_And_Late_Completions_Are_Stale() {
+
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options {
@@ -85,6 +87,7 @@ fn Invalidate_Supersedes_Live_Flights_And_Late_Completions_Are_Stale() {
 
 		assert_eq!(
 			next(&mut events).await,
+
 			Event::Invalidated { generation:1, superseded:1 }
 		);
 
@@ -114,6 +117,7 @@ fn Invalidate_Supersedes_Live_Flights_And_Late_Completions_Are_Stale() {
 
 		assert_eq!(
 			view.ledger.iter().map(|row| row.kind).collect::<Vec<_>>(),
+
 			vec![RecordKind::Invalidated, RecordKind::Stale]
 		);
 
@@ -141,6 +145,7 @@ fn Invalidate_Supersedes_Live_Flights_And_Late_Completions_Are_Stale() {
 					async { Ok::<u32, String>(5) }
 				})
 				.await,
+
 			Ok(5)
 		);
 
@@ -160,6 +165,7 @@ fn Invalidate_Supersedes_Live_Flights_And_Late_Completions_Are_Stale() {
 
 		assert_eq!(
 			next(&mut events).await,
+
 			Event::Settled {
 				key:"alpha",
 				op:new_op,
@@ -190,6 +196,7 @@ fn Invalidate_Supersedes_Live_Flights_And_Late_Completions_Are_Stale() {
 
 #[test]
 fn Invalidate_With_No_Live_Flights_Still_Bumps_The_Generation() {
+
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options::default());
@@ -198,6 +205,7 @@ fn Invalidate_With_No_Live_Flights_Still_Bumps_The_Generation() {
 
 		assert_eq!(
 			next(&mut events).await,
+
 			Event::Invalidated { generation:1, superseded:0 }
 		);
 
@@ -215,6 +223,7 @@ fn Invalidate_With_No_Live_Flights_Still_Bumps_The_Generation() {
 
 		assert_eq!(
 			next(&mut events).await,
+
 			Event::Invalidated { generation:2, superseded:0 }
 		);
 
@@ -231,6 +240,7 @@ fn Invalidate_With_No_Live_Flights_Still_Bumps_The_Generation() {
 
 #[test]
 fn Stale_Operation_Key_Cannot_Cancel_A_Newer_Generation_Flight() {
+
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options {
@@ -273,6 +283,7 @@ fn Stale_Operation_Key_Cannot_Cancel_A_Newer_Generation_Flight() {
 
 		assert_eq!(
 			next(&mut events).await,
+
 			Event::Invalidated { generation:1, superseded:1 }
 		);
 
@@ -340,6 +351,7 @@ fn Stale_Operation_Key_Cannot_Cancel_A_Newer_Generation_Flight() {
 
 		assert_eq!(
 			next(&mut events).await,
+
 			Event::Settled {
 				key:"alpha",
 				op:new_op,

@@ -12,6 +12,7 @@ pub fn Fn(
 
 	Output:&str,
 ) -> super::Struct {
+
 	let mut Row = super::MaterialKind::Row_Of(
 		Name.to_string(),
 

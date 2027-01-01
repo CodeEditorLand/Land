@@ -11,5 +11,6 @@
 
 /// The canonical key of a hierarchy path (see `Cell_Of_Path`).
 pub fn Fn(Parts:&[&str]) -> Result<String, String> {
+
 	Ok(super::super::Address::Key::Fn(super::Cell_Of_Path::Fn(Parts)?))
 }

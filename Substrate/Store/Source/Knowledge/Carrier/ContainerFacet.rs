@@ -41,9 +41,13 @@ Family! {
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Facet.ID.is_empty()
+
 			|| Each.Facet.Subject.is_empty()
+
 			|| Each.Facet.Name.is_empty()
+
 			|| Each.Facet.Provenance.is_empty()
+
 		{
 			return Err(String::from(
 				"a container facet needs an id, subject, name and provenance",

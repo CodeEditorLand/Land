@@ -10,6 +10,7 @@
 //! - A zero capacity is preserved; the ring then retains nothing.
 
 impl super::ByteRing {
+
 	/// Build an empty byte ring bounded to `capacity`.
 	pub fn new(capacity:usize) -> Self {
 		Self {

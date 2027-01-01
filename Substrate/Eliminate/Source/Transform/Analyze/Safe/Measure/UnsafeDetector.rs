@@ -2,6 +2,7 @@
 
 /// The visitor that notices an `unsafe` block.
 pub(in crate::Transform::Analyze::Safe) struct MeasureUnsafeDetector {
+
 	pub(in crate::Transform::Analyze::Safe) Found:bool,
 }
 

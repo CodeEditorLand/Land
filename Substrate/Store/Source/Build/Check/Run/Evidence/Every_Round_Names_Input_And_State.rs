@@ -12,6 +12,7 @@
 
 /// Every round names its input digest and state hash.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// Every recorded round names its input digest and state hash.
@@ -19,8 +20,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if Round.Input.is_empty() || Round.State.is_empty() {
 			Out.push(One(
 				"Every_Round_Names_Input_And_State",
+
 				&Round.Round.to_string(),
+
 				"Error",
+
 				"round is missing its input digest or state hash",
 			));
 		}

@@ -7,12 +7,14 @@ pub(super) fn Fn(
 
 	States:&BBTreeMap<String, bool>,
 ) -> Result<bool, String> {
+
 	let mut Values:Vec<bool> = Vec::new();
 
 	for Input in &One.Inputs {
 		Values.push(*S!(Let_Some(States.get(Input), Value, {
 			return Err(format!(
 				"rule `{}` names absent rail `{Input}` (Unknown refuses)",
+
 				One.ID
 			));
 		})));

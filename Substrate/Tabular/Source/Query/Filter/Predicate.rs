@@ -43,6 +43,7 @@ pub mod Operator {
 /// One typed predicate term over a canonical Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Term {
+
 	/// Compare one closed core Container slot to a text value.
 	Slot {
 		/// Closed core slot.
@@ -86,11 +87,13 @@ pub enum Term {
 /// Conjunction of typed predicate terms over canonical Container rows.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Type {
+
 	/// Typed conjunction terms.
 	pub Terms:Vec<Term>,
 }
 
 impl Type {
+
 	/// Builds one typed predicate from its terms.
 	pub fn New(Terms:Vec<Term>) -> Self { Self { Terms } }
 
@@ -180,6 +183,7 @@ impl Type {
 }
 
 fn Slot_Text(Row:&Carrier::TypeDescriptor, Slot:Carrier::Slot::Enum) -> Option<String> {
+
 	match Slot {
 		Carrier::Slot::Enum::Identity => Some(Row.NoticeID.clone()),
 
@@ -196,6 +200,7 @@ fn Slot_Text(Row:&Carrier::TypeDescriptor, Slot:Carrier::Slot::Enum) -> Option<S
 }
 
 fn Field_Text(Row:&Carrier::TypeDescriptor, Name:&str) -> Option<String> {
+
 	Row.Body
 		.Fields
 		.iter()
@@ -210,6 +215,7 @@ fn Facet_Text(
 
 	Name:&str,
 ) -> Option<String> {
+
 	let Facet_Row = Row.Facets.Get(Facet)?;
 
 	if !Name.is_empty() && Facet_Row.Body.Name != Name {

@@ -16,6 +16,7 @@
 /// The kind of one filesystem entry.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum PortEntry_Kind {
+
 	/// A regular file.
 	File,
 
@@ -30,6 +31,7 @@ pub enum PortEntry_Kind {
 }
 
 impl PortEntry_Kind {
+
 	/// The canonical lowercase spelling.
 	pub const fn As_Str(self) -> &'static str {
 		match self {

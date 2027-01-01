@@ -12,6 +12,7 @@
 pub(in crate::Markdown::Table::Format) fn Fn(
 	Text:String,
 ) -> super::Node::MarkupNode {
+
 	super::Node::MarkupNode {
 		Attrs:Vec::new(),
 

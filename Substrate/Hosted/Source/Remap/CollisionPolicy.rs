@@ -15,6 +15,7 @@
 /// What to do when two sources reach one destination.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum CollisionPolicy<C> {
+
 	/// Reject the remap with a deterministic collision.
 	Reject,
 

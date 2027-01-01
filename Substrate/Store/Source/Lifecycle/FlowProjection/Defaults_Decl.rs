@@ -3,6 +3,7 @@
 /// The stored projection of the boot `Advance` template for the desktop
 /// selection: the rails are on, the output is a token.
 pub(super) fn Fn() -> Vec<Type> {
+
 	let mut Row = Type {
 		Digest:String::new(),
 
@@ -14,7 +15,9 @@ pub(super) fn Fn() -> Vec<Type> {
 
 		Rails:vec![
 			String::from("Rail/Capability.TauriIPC=On"),
+
 			String::from("Rail/Feature.Telemetry.Marks=On"),
+
 			String::from("Rail/Policy.Catch=On"),
 		],
 

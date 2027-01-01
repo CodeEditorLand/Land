@@ -272,14 +272,14 @@ not done today.
 The footprint splits across six focused documents. Read in order for a full
 tour, or jump to whichever matches the task at hand.
 
-| Document                                                                                                                                                              | Topic                                                                                                                                                                                                                                                                    |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [`FilesystemFootprint/UserDotfile.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md)                   | `~/.fiddee/` tree, compatibility scan roots, cross-OS resolution, extension storage roots                                                                                                                                                                                |
-| [`FilesystemFootprint/PlatformPaths.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PlatformPaths.md)               | Per-OS Library / XDG / AppData paths, OS-managed state, temp-dir conventions                                                                                                                                                                                             |
-| [`FilesystemFootprint/PerElement.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md)                     | Write-site index by Element ([`Mountain`][Mountain] ⛰️, [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌, [`Wind`][Wind] 🍃, [`Air`][Air] 🪁, [`SideCar`][SideCar] 🚃, [`Grove`][Grove] 🌳, [`Maintain`][Maintain] 💪🏻, [`Exchange`][Exchange] 🔁, [`Water`][Water] 💧, and others) |
-| [`FilesystemFootprint/EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/EnvironmentVariables.md) | Path-shaping env vars catalogued by Element and role                                                                                                                                                                                                                     |
-| [`FilesystemFootprint/Cleanup.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/Cleanup.md)                           | Per-OS cleanup recipes, archive pattern, what each `rm -rf` removes                                                                                                                                                                                                      |
-| [`FilesystemFootprint/Encapsulation.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/Encapsulation.md)               | Potential directions for compaction, versioning, self-uninstall, foreign-tool gating                                                                                                                                                                                     |
+| Document                                                                                 | Topic                                                                                                                                                                                                                                                                    |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`FilesystemFootprint/UserDotfile.md`][FilesystemFootprintUserDotfile]                   | `~/.fiddee/` tree, compatibility scan roots, cross-OS resolution, extension storage roots                                                                                                                                                                                |
+| [`FilesystemFootprint/PlatformPaths.md`][FilesystemFootprintPlatformPaths]               | Per-OS Library / XDG / AppData paths, OS-managed state, temp-dir conventions                                                                                                                                                                                             |
+| [`FilesystemFootprint/PerElement.md`][FilesystemFootprintPerElement]                     | Write-site index by Element ([`Mountain`][Mountain] ⛰️, [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌, [`Wind`][Wind] 🍃, [`Air`][Air] 🪁, [`SideCar`][SideCar] 🚃, [`Grove`][Grove] 🌳, [`Maintain`][Maintain] 💪🏻, [`Exchange`][Exchange] 🔁, [`Water`][Water] 💧, and others) |
+| [`FilesystemFootprint/EnvironmentVariables.md`][FilesystemFootprintEnvironmentVariables] | Path-shaping env vars catalogued by Element and role                                                                                                                                                                                                                     |
+| [`FilesystemFootprint/Cleanup.md`][FilesystemFootprintCleanup]                           | Per-OS cleanup recipes, archive pattern, what each `rm -rf` removes                                                                                                                                                                                                      |
+| [`FilesystemFootprint/Encapsulation.md`][FilesystemFootprintEncapsulation]               | Potential directions for compaction, versioning, self-uninstall, foreign-tool gating                                                                                                                                                                                     |
 
 ---
 
@@ -386,16 +386,14 @@ const StorageRoot =
 
 ## Related Documentation 📚
 
-- [`EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/EnvironmentVariables.md) -
-  the canonical environment-variable registry. Cross-referenced from
-  [`FilesystemFootprint/EnvironmentVariables.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/EnvironmentVariables.md).
-- [`Building.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Building.md) -
-  [`Maintain`][Maintain] 💪🏻 build profiles and how they produce the bundle
-  identifiers enumerated above.
-- [`BuildMatrix.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/BuildMatrix.md) -
-  the matrix of (profile, target, level) combinations that map to bundle
-  identifier suffixes.
-- [`Workflow/ApplicationStartupAndHandshake.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Workflow/ApplicationStartupAndHandshake.md) -
+- [`EnvironmentVariables.md`][EnvironmentVariables] - the canonical
+  environment-variable registry. Cross-referenced from
+  [`FilesystemFootprint/EnvironmentVariables.md`][FilesystemFootprintEnvironmentVariables].
+- [`Building.md`][Building] - [`Maintain`][Maintain] 💪🏻 build profiles and how
+  they produce the bundle identifiers enumerated above.
+- [`BuildMatrix.md`][BuildMatrix] - the matrix of (profile, target, level)
+  combinations that map to bundle identifier suffixes.
+- [`Workflow/ApplicationStartupAndHandshake.md`][WorkflowApplicationStartupAndHandshake] -
   the boot sequence inside which `AppLifecycle::Dirs` runs.
 
 ### Key source files 🦴
@@ -435,21 +433,58 @@ renaming a leaf, or retiring a location.
 
 ## Reference Links 🔗
 
-[Air]: https://github.com/CodeEditorLand/Air
-[Cache]: https://github.com/CodeEditorLand/Cache
-[Cocoon]: https://github.com/CodeEditorLand/Cocoon
-[Common]: https://github.com/CodeEditorLand/Common
-[Echo]: https://github.com/CodeEditorLand/Echo
+[Water]: https://github.com/CodeEditorLand/Water
+[Air]:
+	https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/README.md
+[Cache]:
+	https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/README.md
+[Cocoon]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/README.md
+[Common]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/README.md
+[Echo]:
+	https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/README.md
 [Editor]: https://github.com/DependencyCodeEditorLand/Editor
-[Exchange]: https://github.com/CodeEditorLand/Exchange
-[Grove]: https://github.com/CodeEditorLand/Grove
+[Exchange]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[Grove]:
+	https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/README.md
 [Land]: https://github.com/CodeEditorLand/Land
-[Maintain]: https://github.com/CodeEditorLand/Maintain
-[Mist]: https://github.com/CodeEditorLand/Mist
-[Mountain]: https://github.com/CodeEditorLand/Mountain
-[Rest]: https://github.com/CodeEditorLand/Rest
-[SideCar]: https://github.com/CodeEditorLand/SideCar
-[Sky]: https://github.com/CodeEditorLand/Sky
-[Vine]: https://github.com/CodeEditorLand/Vine
-[Wind]: https://github.com/CodeEditorLand/Wind
-[Worker]: https://github.com/CodeEditorLand/Worker
+[Maintain]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/README.md
+[Mist]:
+	https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/README.md
+[Mountain]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/README.md
+[Rest]:
+	https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/README.md
+[SideCar]:
+	https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/README.md
+[Sky]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/README.md
+[Vine]:
+	https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/README.md
+[Wind]:
+	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/README.md
+[Worker]:
+	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/README.md
+[FilesystemFootprintUserDotfile]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/UserDotfile.md
+[FilesystemFootprintPlatformPaths]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/PlatformPaths.md
+[FilesystemFootprintPerElement]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/PerElement.md
+[FilesystemFootprintEnvironmentVariables]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/EnvironmentVariables.md
+[FilesystemFootprintCleanup]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/Cleanup.md
+[FilesystemFootprintEncapsulation]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/FilesystemFootprint/Encapsulation.md
+[EnvironmentVariables]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/EnvironmentVariables.md
+[Building]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Building.md
+[BuildMatrix]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/BuildMatrix.md
+[WorkflowApplicationStartupAndHandshake]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/ApplicationStartupAndHandshake.md

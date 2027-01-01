@@ -4,8 +4,10 @@
 
 #[test]
 fn Fn() {
+
 	assert_eliminates(
 		"fn f() { let X = 1; f(X); let X = 2; g(X); }",
+
 		"fn f() { f(1); g(2); }",
 	);
 }

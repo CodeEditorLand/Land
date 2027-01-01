@@ -14,6 +14,7 @@ pub(super) fn Fn(
 
 	InlineComments:bool,
 ) -> Option<String> {
+
 	let (UseStart, UseEnd) = Span::Fn(Found.Span, Working)?;
 
 	let (InitStart, InitEnd) = Span::Tokens::Fn(&Const.expr, Working)?;
@@ -77,6 +78,7 @@ pub(super) fn Fn(
 			|| Head.contains("/*")
 			|| Tail.contains("//")
 			|| Tail.contains("/*"))
+
 	{
 		true => return None,
 
@@ -85,6 +87,7 @@ pub(super) fn Fn(
 
 	let mut Edits = vec![
 		UseEdit,
+
 		Edit::LocateEdit {
 			End:DeleteEnd,
 

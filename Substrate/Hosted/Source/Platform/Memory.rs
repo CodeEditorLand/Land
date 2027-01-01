@@ -18,6 +18,7 @@
 
 /// Physical memory currently available to new allocations, in bytes.
 pub fn Available_Bytes() -> Option<u64> {
+
 	#[cfg(windows)]
 	{
 		Windows_Available_Bytes()
@@ -38,6 +39,7 @@ pub fn Available_Bytes() -> Option<u64> {
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
 struct Memory_Status {
+
 	Length:u32,
 
 	Memory_Load:u32,
@@ -66,6 +68,7 @@ unsafe extern "system" {
 
 #[cfg(windows)]
 fn Windows_Available_Bytes() -> Option<u64> {
+
 	let mut Status = Memory_Status::default();
 
 	Status.Length = std::mem::size_of::<Memory_Status>() as u32;
@@ -80,6 +83,7 @@ fn Windows_Available_Bytes() -> Option<u64> {
 
 #[cfg(all(unix, not(target_family = "wasm")))]
 fn Unix_Available_Bytes() -> Option<u64> {
+
 	// SAFETY: sysconf is a pure query for a valid name constant.
 	let Pages = unsafe { libc::sysconf(libc::_SC_AVPHYS_PAGES) };
 

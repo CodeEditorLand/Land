@@ -17,21 +17,25 @@
 
 /// Canonical material Kind alias.
 pub type MaterialKind = crate::Material::Material::MaterialKind;
+
 /// Canonical material Container row alias.
 pub type MaterialRow = crate::Material::Material::Struct;
 
 /// Canonical coordinate Kind alias.
 pub type CoordinateKind = crate::Foundation::Coordinate::Coordinate::CoordinateKind;
+
 /// Canonical coordinate Container row alias.
 pub type CoordinateRow = crate::Foundation::Coordinate::Coordinate::Struct;
 
 /// Canonical proposal Kind alias.
 pub type ProposalKind = crate::Structure::Proposal::Proposal::ProposalKind;
+
 /// Canonical proposal Container row alias.
 pub type ProposalRow = crate::Structure::Proposal::Proposal::Struct;
 
 /// Canonical atlas node Kind alias.
 pub type AtlasNodeKind = crate::Structure::Atlas::Node::AtlasNodeKind;
+
 /// Canonical atlas node Container row alias.
 pub type AtlasNodeRow = crate::Structure::Atlas::Node::Struct;
 
@@ -39,10 +43,14 @@ pub type AtlasNodeRow = crate::Structure::Atlas::Node::Struct;
 pub fn AtlasNode_Parent_Link(
 	Node: &AtlasNodeRow,
 ) -> Option<::Carrier::Link<::Carrier::PartOf>> {
+
 	let Parent = Node.Body.Parent.clone()?;
+
 	Some(::Carrier::Link::New(
 		Node.NoticeID.clone(),
+
 		Parent,
+
 		String::from("parent"),
 	))
 }

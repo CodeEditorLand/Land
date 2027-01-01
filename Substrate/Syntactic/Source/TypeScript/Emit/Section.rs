@@ -26,6 +26,7 @@ pub fn Text(Value:&str) -> ModuleSection { ModuleSection::Text(Value.to_string()
 
 /// One typed import section.
 pub fn Import(Names:&[&str], From:&str, Type_Only:bool) -> ModuleSection {
+
 	ModuleSection::Import(
 		crate::TypeScript::Model::Declare::Import_Decl::New(
 			crate::TypeScript::Model::Declare::Import_Decl::Body {
@@ -39,6 +40,7 @@ pub fn Import(Names:&[&str], From:&str, Type_Only:bool) -> ModuleSection {
 
 /// One typed interface member row.
 pub fn Member(Name:&str, Type:Type, Optional:bool) -> Type_Member_Row {
+
 	crate::TypeScript::Model::Declare::Type_Member::New(
 		crate::TypeScript::Model::Declare::Type_Member::Body {
 			Name:Name.to_string(),
@@ -51,10 +53,14 @@ pub fn Member(Name:&str, Type:Type, Optional:bool) -> Type_Member_Row {
 /// One typed interface declaration section.
 pub fn Interface(
 	Name:&str,
+
 	Export:bool,
+
 	Extends:&[&str],
+
 	Members:Vec<Type_Member_Row>,
 ) -> ModuleSection {
+
 	ModuleSection::Type(crate::TypeScript::Model::Declare::Type_Decl::New(
 		crate::TypeScript::Model::Declare::Type_Decl::Body {
 			Name:Name.to_string(),
@@ -68,6 +74,7 @@ pub fn Interface(
 
 /// One typed type-alias declaration section.
 pub fn Type_Alias(Name:&str, Export:bool, Alias:Type) -> ModuleSection {
+
 	ModuleSection::Type(crate::TypeScript::Model::Declare::Type_Decl::New(
 		crate::TypeScript::Model::Declare::Type_Decl::Body {
 			Name:Name.to_string(),
@@ -82,11 +89,16 @@ pub fn Type_Alias(Name:&str, Export:bool, Alias:Type) -> ModuleSection {
 /// One typed const declaration section.
 pub fn Const(
 	Name:&str,
+
 	Export:bool,
+
 	Doc:Option<&str>,
+
 	Type:Option<&str>,
+
 	Value:ModelValue,
 ) -> ModuleSection {
+
 	ModuleSection::Declaration(crate::TypeScript::Model::Declare::Patch::New(
 		crate::TypeScript::Model::Declare::Patch::Body {
 			Name:Name.to_string(),
@@ -102,6 +114,7 @@ pub fn Const(
 
 /// One section from an already-built declaration patch.
 pub fn Declaration(Value:Patch_Row) -> ModuleSection {
+
 	ModuleSection::Declaration(Value)
 }
 

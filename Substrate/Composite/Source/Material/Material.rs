@@ -28,6 +28,7 @@ pub mod Text;
 /// Typed body of one material Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Body {
+
 	/// The material's name.
 	pub Name:String,
 
@@ -46,22 +47,30 @@ pub struct Body {
 
 /// Validates one material row body.
 pub fn Validate_Material(Body:&Body) -> Result<(), String> {
+
 	if Body.Name.is_empty() {
 		return Err(String::from("material has no name"));
 	}
 
 	for (Label, Value) in [
 		("name", &Body.Name),
+
 		("operation", &Body.Operation),
+
 		("input", &Body.Input),
+
 		("output", &Body.Output),
 	] {
 		if Value.contains('|')
+
 			|| Value.contains('\n')
+
 			|| Value.contains('\r')
+
 		{
 			return Err(format!(
 				"material `{}` {Label} contains a delimiter",
+
 				Body.Name
 			));
 		}
@@ -74,8 +83,11 @@ pub fn Validate_Material(Body:&Body) -> Result<(), String> {
 	if !Body.Division.Has_Operation(&Body.Operation) {
 		return Err(format!(
 			"material `{}` names Operation `{}` outside Division `{}`",
+
 			Body.Name,
+
 			Body.Operation,
+
 			Body.Division.Name()
 		));
 	}
@@ -83,6 +95,7 @@ pub fn Validate_Material(Body:&Body) -> Result<(), String> {
 	if Body.Input.is_empty() || Body.Output.is_empty() {
 		return Err(format!(
 			"material `{}` must name its input and output kinds",
+
 			Body.Name
 		));
 	}

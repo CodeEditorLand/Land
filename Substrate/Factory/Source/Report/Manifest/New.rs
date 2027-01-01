@@ -9,6 +9,7 @@
 //! - Empty only.
 
 impl ReportManifest {
+
 	/// Build an empty manifest.
 	pub fn New() -> Self { Self::default() }
 }

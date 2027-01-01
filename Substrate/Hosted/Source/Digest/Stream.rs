@@ -49,10 +49,12 @@ const CHUNK_BYTES:usize = 64 * 1024;
 
 /// Incremental SHA-256 hasher.
 pub struct DigestStream {
+
 	Inner:sha2::Sha256,
 }
 
 impl DigestStream {
+
 	/// An empty SHA-256 stream.
 	pub fn New() -> Self { Self { Inner:sha2::Sha256::new() } }
 
@@ -68,12 +70,14 @@ impl DigestStream {
 }
 
 impl Default for DigestStream {
+
 	fn default() -> Self { Self::New() }
 }
 
 /// Lowercase SHA-256 hex digest and byte length of one file, streamed in
 /// bounded chunks.
 pub fn Read(Path:&Path) -> io::Result<(String, u64)> {
+
 	let mut Stream = DigestStream::New();
 
 	let Total = Read_Chunks(Path, |Chunk| {
@@ -89,6 +93,7 @@ pub fn Read(Path:&Path) -> io::Result<(String, u64)> {
 /// count.
 pub fn Read_Chunks<Sink>(Path:&Path, mut Sink:Sink) -> io::Result<u64>
 where Sink:FnMut(&[u8]) -> io::Result<()> {
+
 	let mut File = std::fs::File::open(Path)?;
 
 	let mut Buffer = vec![0u8; CHUNK_BYTES];
@@ -119,6 +124,7 @@ where Sink:FnMut(&[u8]) -> io::Result<()> {
 /// Stream one file's raw bytes into `Stream` in bounded chunks; returns the
 /// byte count.
 pub fn Read_Into(Path:&Path, Stream:&mut DigestStream) -> io::Result<u64> {
+
 	Read_Chunks(Path, |Chunk| {
 		Stream.Update(Chunk);
 
@@ -131,6 +137,7 @@ pub fn Read_Into(Path:&Path, Stream:&mut DigestStream) -> io::Result<u64> {
 /// length. Invalid UTF-8 refuses with the same `InvalidData` error text as
 /// `std::fs::read_to_string`.
 pub fn Read_Text(Path:&Path) -> io::Result<(String, u64)> {
+
 	let mut Stream = DigestStream::New();
 
 	let mut Carry:Vec<u8> = Vec::new();
@@ -149,13 +156,16 @@ pub fn Read_Text(Path:&Path) -> io::Result<(String, u64)> {
 }
 
 fn Refuse_Invalid_Text() -> io::Error {
+
 	io::Error::new(
 		io::ErrorKind::InvalidData,
+
 		"stream did not contain valid UTF-8",
 	)
 }
 
 fn Validate_Text_Chunk(Carry:&mut Vec<u8>, Chunk:&[u8]) -> io::Result<()> {
+
 	if Carry.is_empty() {
 		return Validate_Text_Bytes(Carry, Chunk);
 	}
@@ -172,6 +182,7 @@ fn Validate_Text_Chunk(Carry:&mut Vec<u8>, Chunk:&[u8]) -> io::Result<()> {
 }
 
 fn Validate_Text_Bytes(Carry:&mut Vec<u8>, Bytes:&[u8]) -> io::Result<()> {
+
 	match std::str::from_utf8(Bytes) {
 		Ok(_) => Ok(()),
 
@@ -195,10 +206,12 @@ fn Validate_Text_Bytes(Carry:&mut Vec<u8>, Bytes:&[u8]) -> io::Result<()> {
 
 /// An `io::Write` adapter that hashes every written chunk.
 pub struct Writer {
+
 	Inner:DigestStream,
 }
 
 impl Writer {
+
 	/// An empty hashing writer.
 	pub fn New() -> Self { Writer { Inner:DigestStream::New() } }
 
@@ -207,10 +220,12 @@ impl Writer {
 }
 
 impl Default for Writer {
+
 	fn default() -> Self { Self::New() }
 }
 
 impl io::Write for Writer {
+
 	fn write(&mut self, Bytes:&[u8]) -> io::Result<usize> {
 		self.Inner.Update(Bytes);
 
@@ -222,6 +237,7 @@ impl io::Write for Writer {
 
 /// A hashing `io::Read` adapter that updates one SHA-256 stream.
 pub struct Reader<Source:io::Read> {
+
 	Inner:Source,
 
 	Stream:DigestStream,
@@ -230,6 +246,7 @@ pub struct Reader<Source:io::Read> {
 }
 
 impl<Source:io::Read> Reader<Source> {
+
 	/// Wrap `Inner` so every read chunk is hashed.
 	pub fn New(Inner:Source) -> Self {
 		Reader { Inner, Stream:DigestStream::New(), Bytes:0 }
@@ -242,6 +259,7 @@ impl<Source:io::Read> Reader<Source> {
 }
 
 impl<Source:io::Read> io::Read for Reader<Source> {
+
 	fn read(&mut self, Buffer:&mut [u8]) -> io::Result<usize> {
 		let Read = io::Read::read(&mut self.Inner, Buffer)?;
 

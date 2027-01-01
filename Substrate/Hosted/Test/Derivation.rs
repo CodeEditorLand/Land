@@ -78,10 +78,12 @@ use Hosted::Derivation::{
 	Severity,
 	Store,
 };
+
 use TestSupport::Scratch;
 
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 struct Value {
+
 	Label: String,
 
 	Count: usize,
@@ -89,6 +91,7 @@ struct Value {
 
 #[derive(Clone)]
 struct TextInput {
+
 	Text: String,
 
 	Tag: String,
@@ -101,6 +104,7 @@ struct TextInput {
 struct TextDomain;
 
 impl Domain for TextDomain {
+
 	type Input = TextInput;
 
 	type Output = Value;
@@ -132,8 +136,11 @@ impl Domain for TextDomain {
 
 		Context.Finding(
 			Severity::Warning,
+
 			"Test.Warning",
+
 			format!("derived {}", Input.Tag),
+
 			Some(&Input.Tag),
 		);
 
@@ -155,12 +162,14 @@ impl Domain for TextDomain {
 
 #[derive(Clone)]
 struct UpperInput {
+
 	Upstream: TextInput,
 }
 
 struct UpperDomain;
 
 impl Domain for UpperDomain {
+
 	type Input = UpperInput;
 
 	type Output = Value;
@@ -200,6 +209,7 @@ impl Domain for UpperDomain {
 struct LoopDomain;
 
 impl Domain for LoopDomain {
+
 	type Input = String;
 
 	type Output = usize;
@@ -228,6 +238,7 @@ impl Domain for LoopDomain {
 }
 
 fn input(Name: &str, Text: &str) -> TextInput {
+
 	TextInput {
 		Text: Text.to_string(),
 
@@ -241,6 +252,7 @@ fn input(Name: &str, Text: &str) -> TextInput {
 
 #[test]
 fn Fingerprint_Path_Folds_Raw_Bytes_And_Refuses_Missing_Files() {
+
 	let At = Scratch::File::Fn("hosted-derivation", "fingerprint-path", "txt");
 
 	std::fs::write(&At, b"abc").expect("write fingerprinted file");
@@ -270,6 +282,7 @@ fn Fingerprint_Path_Folds_Raw_Bytes_And_Refuses_Missing_Files() {
 
 #[test]
 fn Memory_Cache_Reuses_Typed_Output_Findings_And_Key() {
+
 	let Machine = Machine::New();
 
 	let Input = input("memory", "abc");
@@ -311,6 +324,7 @@ fn Memory_Cache_Reuses_Typed_Output_Findings_And_Key() {
 
 #[test]
 fn Input_And_Version_Changes_Invalidate() {
+
 	let Machine = Machine::New();
 
 	let First = input("invalidate-a", "abc");
@@ -331,6 +345,7 @@ fn Input_And_Version_Changes_Invalidate() {
 
 	assert_ne!(
 		Other.Key_Of::<TextDomain>(&First).expect("other key"),
+
 		Machine.Key_Of::<TextDomain>(&First).expect("key")
 	);
 
@@ -343,6 +358,7 @@ fn Input_And_Version_Changes_Invalidate() {
 
 #[test]
 fn Nested_Derivation_Folds_Predecessor_Key() {
+
 	let Machine = Machine::New();
 
 	let Input = input("nested", "abc");
@@ -388,6 +404,7 @@ fn Nested_Derivation_Folds_Predecessor_Key() {
 
 #[test]
 fn Persistent_Store_Roundtrips_Typed_Output_Across_Machines() {
+
 	let CacheDir = Scratch::Dir::Fn("hosted-derivation", "cache");
 
 	let Store: Arc<dyn Store> = Arc::new(FileStore::New(CacheDir.clone()));
@@ -423,6 +440,7 @@ fn Persistent_Store_Roundtrips_Typed_Output_Across_Machines() {
 
 #[test]
 fn Corrupt_Record_Is_A_Miss() {
+
 	let CacheDir = Scratch::Dir::Fn("hosted-derivation", "corrupt-cache");
 
 	let Store: Arc<dyn Store> = Arc::new(FileStore::New(CacheDir.clone()));
@@ -448,6 +466,7 @@ fn Corrupt_Record_Is_A_Miss() {
 
 #[test]
 fn Emit_Is_Write_If_Changed() {
+
 	let Machine = Machine::New();
 
 	let Input = input("emit", "abc");
@@ -462,6 +481,7 @@ fn Emit_Is_Write_If_Changed() {
 
 	assert_eq!(
 		std::fs::read_to_string(&Input.Out).expect("emitted file"),
+
 		"ABC"
 	);
 
@@ -482,6 +502,7 @@ fn Emit_Is_Write_If_Changed() {
 
 #[test]
 fn Check_Reports_Stale_Artifacts_Without_Writing() {
+
 	let Machine = Machine::New();
 
 	let Input = input("check", "abc");
@@ -524,6 +545,7 @@ fn Check_Reports_Stale_Artifacts_Without_Writing() {
 
 	assert_eq!(
 		std::fs::read_to_string(&Input.Out).expect("stale file kept"),
+
 		"stale"
 	);
 
@@ -536,6 +558,7 @@ fn Check_Reports_Stale_Artifacts_Without_Writing() {
 
 #[test]
 fn Cycle_Is_Refused() {
+
 	let Outcome = Machine::New().Derive::<LoopDomain>(&"x".to_string());
 
 	match Outcome {
@@ -546,10 +569,12 @@ fn Cycle_Is_Refused() {
 }
 
 struct Recorder {
+
 	Calls: Arc<std::sync::Mutex<Vec<String>>>,
 }
 
 impl Prelude for Recorder {
+
 	fn Prepare(&self, Domain: &str) -> Result<(), Error> {
 		self.Calls
 			.lock()
@@ -563,6 +588,7 @@ impl Prelude for Recorder {
 struct Refusing;
 
 impl Prelude for Refusing {
+
 	fn Prepare(&self, _Domain: &str) -> Result<(), Error> {
 		Err(Error::Fn("Test.RefusingPrelude", "facts are stale"))
 	}
@@ -570,6 +596,7 @@ impl Prelude for Refusing {
 
 #[test]
 fn Prelude_Runs_Before_Every_Derivation_Attempt() {
+
 	let Calls: Arc<std::sync::Mutex<Vec<String>>> =
 		Arc::new(std::sync::Mutex::new(Vec::new()));
 
@@ -591,12 +618,14 @@ fn Prelude_Runs_Before_Every_Derivation_Attempt() {
 
 	assert_eq!(
 		Seen,
+
 		vec![TextDomain::ID.to_string(), TextDomain::ID.to_string()]
 	);
 }
 
 #[test]
 fn Prelude_Error_Aborts_Before_Compute() {
+
 	let Input = input("prelude-refuses", "abc");
 
 	let Outcome =
@@ -612,6 +641,7 @@ fn Prelude_Error_Aborts_Before_Compute() {
 
 #[derive(Clone)]
 struct CachedInput {
+
 	Cache: PathBuf,
 
 	Mode: Hosted::Derivation::Incremental::Mode,
@@ -626,11 +656,14 @@ struct CachedInput {
 struct CachedDomain;
 
 fn parts_of(Input: &CachedInput) -> Vec<Hosted::Derivation::Incremental::Part> {
+
 	use Hosted::Derivation::Incremental::Part;
 
 	let mut Parts = vec![
 		Part::Text(CachedDomain::ID),
+
 		Part::Text(CachedDomain::VERSION),
+
 		Part::Text(&Input.Descriptor),
 	];
 
@@ -642,6 +675,7 @@ fn parts_of(Input: &CachedInput) -> Vec<Hosted::Derivation::Incremental::Part> {
 }
 
 impl Domain for CachedDomain {
+
 	type Input = CachedInput;
 
 	type Output = usize;
@@ -665,9 +699,13 @@ impl Domain for CachedDomain {
 
 		Hosted::Derivation::Incremental::Fingerprint_With(
 			&Policy,
+
 			Self::ID,
+
 			Self::VERSION,
+
 			&Input.Descriptor,
+
 			&Parts,
 		)
 	}
@@ -684,6 +722,7 @@ impl Domain for CachedDomain {
 }
 
 fn raw_fingerprint(Input: &CachedInput) -> Fingerprint {
+
 	let mut Fp = Fingerprint::New();
 
 	Fp.Text(CachedDomain::ID);
@@ -702,12 +741,16 @@ fn raw_fingerprint(Input: &CachedInput) -> Fingerprint {
 }
 
 fn manual_key(Machine: &str, Input: &CachedInput) -> Hosted::Derivation::Key {
+
 	let Fp = raw_fingerprint(Input);
 
 	Hosted::Derivation::Key::Of(&[
 		Machine.as_bytes(),
+
 		CachedDomain::ID.as_bytes(),
+
 		CachedDomain::VERSION.as_bytes(),
+
 		Fp.As_Bytes(),
 	])
 }
@@ -717,8 +760,10 @@ fn manager_entries(
 
 	Namespace: &str,
 ) -> Vec<Hosted::Cache::Entry::Entry> {
+
 	Hosted::Cache::Manager::Manager::New(
 		Cache,
+
 		Hosted::Cache::Policy::CachePolicyRow::Persistent(),
 	)
 	.Entries()
@@ -728,6 +773,7 @@ fn manager_entries(
 }
 
 fn json_files(Root: &std::path::Path) -> Vec<PathBuf> {
+
 	let mut Out = Vec::new();
 
 	let mut Pending = vec![Root.to_path_buf()];
@@ -743,7 +789,9 @@ fn json_files(Root: &std::path::Path) -> Vec<PathBuf> {
 			if Path.is_dir() {
 				Pending.push(Path);
 			} else if Path.extension().and_then(|Each| Each.to_str())
+
 				== Some("json")
+
 			{
 				Out.push(Path);
 			}
@@ -755,6 +803,7 @@ fn json_files(Root: &std::path::Path) -> Vec<PathBuf> {
 
 #[test]
 fn Incremental_Fingerprint_Matches_Raw_Key_And_Machine_Version() {
+
 	use Hosted::Derivation::Incremental::{self, Mode, Policy};
 
 	let Dir = Scratch::Dir::Fn("hosted-incremental", "parity");
@@ -776,6 +825,7 @@ fn Incremental_Fingerprint_Matches_Raw_Key_And_Machine_Version() {
 
 		Files: vec![
 			("a.txt".to_string(), A.clone()),
+
 			("b.bin".to_string(), B.clone()),
 		],
 
@@ -792,9 +842,13 @@ fn Incremental_Fingerprint_Matches_Raw_Key_And_Machine_Version() {
 	// exact raw bytes of Text/Path.
 	let Off = Incremental::Fingerprint_With(
 		&Policy::Off(),
+
 		CachedDomain::ID,
+
 		CachedDomain::VERSION,
+
 		&Input.Descriptor,
+
 		&Parts,
 	)
 	.expect("off fingerprint");
@@ -803,9 +857,13 @@ fn Incremental_Fingerprint_Matches_Raw_Key_And_Machine_Version() {
 
 	let Outside = Incremental::Fingerprint_With(
 		&Policy::With_Root(Cache.clone()),
+
 		CachedDomain::ID,
+
 		CachedDomain::VERSION,
+
 		&Input.Descriptor,
+
 		&Parts,
 	)
 	.expect("outside fingerprint");
@@ -831,9 +889,11 @@ fn Incremental_Fingerprint_Matches_Raw_Key_And_Machine_Version() {
 	assert!(
 		!manager_entries(
 			&Cache,
+
 			Hosted::Derivation::Incremental::KEY_CACHE_NAMESPACE
 		)
 		.is_empty(),
+
 		"key record expected in the shared cache manager"
 	);
 
@@ -848,6 +908,7 @@ fn Incremental_Fingerprint_Matches_Raw_Key_And_Machine_Version() {
 
 	assert_eq!(
 		Second.Key_Of::<CachedDomain>(&Input).expect("second key"),
+
 		First
 	);
 
@@ -856,6 +917,7 @@ fn Incremental_Fingerprint_Matches_Raw_Key_And_Machine_Version() {
 
 	assert_eq!(
 		Machine::New().Key_Of::<CachedDomain>(&Verify).expect("verify key"),
+
 		First
 	);
 
@@ -874,10 +936,13 @@ fn Incremental_Fingerprint_Matches_Raw_Key_And_Machine_Version() {
 	assert_eq!(
 		manager_entries(
 			&Cache,
+
 			Hosted::Derivation::Incremental::KEY_CACHE_NAMESPACE
 		)
 		.len(),
+
 		2,
+
 		"semantic machine-version change invalidates the key record"
 	);
 
@@ -890,6 +955,7 @@ fn Incremental_Fingerprint_Matches_Raw_Key_And_Machine_Version() {
 
 #[test]
 fn Incremental_Fingerprint_Invalidates_On_Content_Mtime_And_Size() {
+
 	use Hosted::Derivation::Incremental::{self, Mode};
 
 	let Dir = Scratch::Dir::Fn("hosted-incremental", "invalidate");
@@ -926,6 +992,7 @@ fn Incremental_Fingerprint_Invalidates_On_Content_Mtime_And_Size() {
 	// the raw path runs again; the key stays the same because content is same.
 	let Key_Before = manager_entries(
 		&Cache,
+
 		Hosted::Derivation::Incremental::KEY_CACHE_NAMESPACE,
 	)
 	.into_iter()
@@ -947,6 +1014,7 @@ fn Incremental_Fingerprint_Invalidates_On_Content_Mtime_And_Size() {
 
 	let Key_After = manager_entries(
 		&Cache,
+
 		Hosted::Derivation::Incremental::KEY_CACHE_NAMESPACE,
 	)
 	.into_iter()
@@ -956,6 +1024,7 @@ fn Incremental_Fingerprint_Invalidates_On_Content_Mtime_And_Size() {
 
 	assert_ne!(
 		Key_After, Key_Before,
+
 		"a metadata stamp change must invalidate the key record signature"
 	);
 
@@ -1001,6 +1070,7 @@ fn Incremental_Fingerprint_Invalidates_On_Content_Mtime_And_Size() {
 
 #[test]
 fn Incremental_Digest_Cache_Parity_And_Invalidation() {
+
 	use Hosted::Derivation::Incremental::{self, Policy};
 
 	let Dir = Scratch::Dir::Fn("hosted-incremental", "digest");
@@ -1017,11 +1087,13 @@ fn Incremental_Digest_Cache_Parity_And_Invalidation() {
 
 	assert_eq!(
 		Incremental::File_Digest_With(&Policy, &File).expect("digest"),
+
 		Expected
 	);
 
 	assert_eq!(
 		Incremental::File_Digest_With(&Policy::Off(), &File).expect("raw"),
+
 		Expected
 	);
 
@@ -1031,11 +1103,13 @@ fn Incremental_Digest_Cache_Parity_And_Invalidation() {
 
 	let Digests = manager_entries(
 		&Cache,
+
 		Hosted::Derivation::Incremental::DIGEST_CACHE_NAMESPACE,
 	);
 
 	assert!(
 		!Digests.is_empty(),
+
 		"digest record expected in the shared cache manager"
 	);
 
@@ -1067,6 +1141,7 @@ fn Incremental_Digest_Cache_Parity_And_Invalidation() {
 
 	let Verified = Incremental::File_Digest_With(
 		&Policy::Verify_With_Root(Cache.clone()),
+
 		&File,
 	)
 	.expect("verify");
@@ -1081,6 +1156,7 @@ fn Incremental_Digest_Cache_Parity_And_Invalidation() {
 
 	assert_eq!(
 		Hosted::Digest::File::Fn(&File).expect("hosted digest"),
+
 		Hosted::Digest::Bytes::Fn(b"world!")
 	);
 
@@ -1093,7 +1169,9 @@ fn Incremental_Digest_Cache_Parity_And_Invalidation() {
 
 #[test]
 fn Incremental_Large_Streaming_Digest_Matches_Bytes_And_Preserves_Memo_Verify()
+
 {
+
 	use Hosted::Derivation::Incremental::{self, Policy};
 
 	let Dir = Scratch::Dir::Fn("hosted-incremental", "stream");
@@ -1113,11 +1191,13 @@ fn Incremental_Large_Streaming_Digest_Matches_Bytes_And_Preserves_Memo_Verify()
 
 	assert_eq!(
 		Hosted::Digest::Stream::Read(&File).expect("stream read"),
+
 		Expected
 	);
 
 	assert_eq!(
 		Hosted::Digest::File::Fn(&File).expect("hosted file digest"),
+
 		Expected.0
 	);
 
@@ -1129,40 +1209,48 @@ fn Incremental_Large_Streaming_Digest_Matches_Bytes_And_Preserves_Memo_Verify()
 
 	assert_eq!(
 		Incremental::File_Digest_With(&Off, &File).expect("off"),
+
 		Expected
 	);
 
 	assert_eq!(
 		Incremental::File_Digest_With(&Auto, &File).expect("auto cold"),
+
 		Expected
 	);
 
 	assert_eq!(
 		Incremental::File_Digest_With(&Auto, &File).expect("auto warm"),
+
 		Expected
 	);
 
 	let Digests = manager_entries(
 		&Cache,
+
 		Hosted::Derivation::Incremental::DIGEST_CACHE_NAMESPACE,
 	);
 
 	assert!(
 		!Digests.is_empty(),
+
 		"digest record expected in the shared cache manager"
 	);
 
 	assert_eq!(
 		Incremental::File_Digest_With(&Verify, &File).expect("verify"),
+
 		Expected
 	);
 
 	assert_eq!(
 		manager_entries(
 			&Cache,
+
 			Hosted::Derivation::Incremental::DIGEST_CACHE_NAMESPACE,
 		)
 		.len(),
+
 		Digests.len()
 	);
 
@@ -1182,11 +1270,13 @@ fn Incremental_Large_Streaming_Digest_Matches_Bytes_And_Preserves_Memo_Verify()
 
 	assert_eq!(
 		Incremental::File_Digest_With(&Auto, &File).expect("auto changed"),
+
 		Changed
 	);
 
 	assert_eq!(
 		Incremental::File_Digest_With(&Verify, &File).expect("verify changed"),
+
 		Changed
 	);
 
@@ -1206,6 +1296,7 @@ fn Incremental_Large_Streaming_Digest_Matches_Bytes_And_Preserves_Memo_Verify()
 
 #[test]
 fn Incremental_Corrupt_And_Truncated_Records_Are_Misses() {
+
 	use Hosted::Derivation::Incremental::{self, Mode, Policy};
 
 	let Dir = Scratch::Dir::Fn("hosted-incremental", "corrupt");
@@ -1240,6 +1331,7 @@ fn Incremental_Corrupt_And_Truncated_Records_Are_Misses() {
 
 	let Key_Entry = manager_entries(
 		&Cache,
+
 		Hosted::Derivation::Incremental::KEY_CACHE_NAMESPACE,
 	)
 	.into_iter()
@@ -1248,6 +1340,7 @@ fn Incremental_Corrupt_And_Truncated_Records_Are_Misses() {
 
 	let Digest_Entry = manager_entries(
 		&Cache,
+
 		Hosted::Derivation::Incremental::DIGEST_CACHE_NAMESPACE,
 	)
 	.into_iter()
@@ -1257,8 +1350,11 @@ fn Incremental_Corrupt_And_Truncated_Records_Are_Misses() {
 	let Key_At = Cache.join(
 		Hosted::Cache::Key::Key::Of(
 			&Key_Entry.Namespace,
+
 			&Key_Entry.Name,
+
 			&Key_Entry.Producer,
+
 			&Key_Entry.Source,
 		)
 		.expect("key cache key")
@@ -1268,8 +1364,11 @@ fn Incremental_Corrupt_And_Truncated_Records_Are_Misses() {
 	let Digest_At = Cache.join(
 		Hosted::Cache::Key::Key::Of(
 			&Digest_Entry.Namespace,
+
 			&Digest_Entry.Name,
+
 			&Digest_Entry.Producer,
+
 			&Digest_Entry.Source,
 		)
 		.expect("digest cache key")
@@ -1292,6 +1391,7 @@ fn Incremental_Corrupt_And_Truncated_Records_Are_Misses() {
 
 	std::fs::write(
 		&Digest_At,
+
 		serde_json::to_vec(&Digest_Value).expect("encode corrupt digest"),
 	)
 	.expect("write corrupt digest");
@@ -1301,12 +1401,14 @@ fn Incremental_Corrupt_And_Truncated_Records_Are_Misses() {
 
 	assert_eq!(
 		Machine::New().Key_Of::<CachedDomain>(&Input).expect("recomputed key"),
+
 		Key
 	);
 
 	assert_eq!(
 		Incremental::File_Digest_With(&Policy::With_Root(Cache.clone()), &File)
 			.expect("recomputed digest"),
+
 		Digest
 	);
 
@@ -1314,18 +1416,22 @@ fn Incremental_Corrupt_And_Truncated_Records_Are_Misses() {
 	assert_eq!(
 		manager_entries(
 			&Cache,
+
 			Hosted::Derivation::Incremental::KEY_CACHE_NAMESPACE
 		)
 		.len(),
+
 		1
 	);
 
 	assert_eq!(
 		manager_entries(
 			&Cache,
+
 			Hosted::Derivation::Incremental::DIGEST_CACHE_NAMESPACE
 		)
 		.len(),
+
 		1
 	);
 
@@ -1340,6 +1446,7 @@ fn Incremental_Corrupt_And_Truncated_Records_Are_Misses() {
 
 #[test]
 fn Incremental_Parallel_Map_Is_Ordered_Bounded_And_Cancellable() {
+
 	use Hosted::Derivation::Incremental::{
 		Map_Outcome,
 		Parallel_Map,
@@ -1376,10 +1483,13 @@ fn Incremental_Parallel_Map_Is_Ordered_Bounded_And_Cancellable() {
 
 	let Outcome: Map_Outcome<usize, usize> = Parallel_Try_Map(
 		&Items,
+
 		4,
+
 		|Index, _| {
 			if Index == 7 || Index == 3 { Err(Index) } else { Ok(Index) }
 		},
+
 		None,
 	);
 
@@ -1395,12 +1505,15 @@ fn Incremental_Parallel_Map_Is_Ordered_Bounded_And_Cancellable() {
 
 	let Cancelled_Result: Map_Outcome<usize, usize> = Parallel_Try_Map(
 		&Items,
+
 		4,
+
 		|_, _| {
 			Calls.fetch_add(1, Ordering::SeqCst);
 
 			Ok(0)
 		},
+
 		Some(&Cancel),
 	);
 
@@ -1411,6 +1524,7 @@ fn Incremental_Parallel_Map_Is_Ordered_Bounded_And_Cancellable() {
 
 #[test]
 fn Incremental_Walk_Files_Is_Deterministic() {
+
 	use Hosted::Derivation::Incremental::Walk_Files;
 
 	let Dir = Scratch::Dir::Fn("hosted-incremental", "walk");
@@ -1419,7 +1533,9 @@ fn Incremental_Walk_Files_Is_Deterministic() {
 
 	for (Relative, Text) in [
 		("one.txt", "1"),
+
 		("nested/two.txt", "2"),
+
 		("nested/deep/three.rs", "3"),
 	] {
 		std::fs::write(Dir.join(Relative), Text).expect("write");
@@ -1435,7 +1551,9 @@ fn Incremental_Walk_Files_Is_Deterministic() {
 
 	let mut Expected = vec![
 		Dir.join("one.txt"),
+
 		Dir.join("nested/two.txt"),
+
 		Dir.join("nested/deep/three.rs"),
 	];
 
@@ -1446,6 +1564,7 @@ fn Incremental_Walk_Files_Is_Deterministic() {
 	// Symlink-skipping mode matches walkdir's default listing.
 	assert_eq!(
 		Walk_Files(&[Dir.clone()], false, 4),
+
 		Hosted::Walk::FilesAny::Fn(&Dir, &[])
 	);
 
@@ -1455,6 +1574,7 @@ fn Incremental_Walk_Files_Is_Deterministic() {
 struct ZeroIdentityDomain;
 
 impl Domain for ZeroIdentityDomain {
+
 	type Input = String;
 
 	type Output = String;
@@ -1495,6 +1615,7 @@ impl Domain for ZeroIdentityDomain {
 struct OverrideIdentityDomain;
 
 impl Domain for OverrideIdentityDomain {
+
 	type Input = String;
 
 	type Output = String;
@@ -1529,6 +1650,7 @@ impl Domain for OverrideIdentityDomain {
 struct OpaqueDomain;
 
 impl Domain for OpaqueDomain {
+
 	type Input = usize;
 
 	type Output = usize;
@@ -1556,6 +1678,7 @@ impl Domain for OpaqueDomain {
 
 #[derive(Clone)]
 struct ConditionalInput {
+
 	Root: PathBuf,
 
 	Emit: bool,
@@ -1564,6 +1687,7 @@ struct ConditionalInput {
 struct ConditionalDomain;
 
 impl Domain for ConditionalDomain {
+
 	type Input = ConditionalInput;
 
 	type Output = String;
@@ -1599,6 +1723,7 @@ impl Domain for ConditionalDomain {
 			true => {
 				vec![Artifact::New(
 					Input.Root.join("conditional.txt"),
+
 					Output.clone(),
 				)]
 			},
@@ -1610,12 +1735,14 @@ impl Domain for ConditionalDomain {
 
 #[test]
 fn Output_Identity_Digests_Encode_Override_And_None() {
+
 	let Encoded = Hosted::Digest::Bytes::Fn(b"alpha");
 
 	assert_eq!(
 		Hosted::Derivation::Digest_Output::<ZeroIdentityDomain>(
 			&"alpha".to_string()
 		),
+
 		Some(Encoded.clone())
 	);
 
@@ -1623,6 +1750,7 @@ fn Output_Identity_Digests_Encode_Override_And_None() {
 		Hosted::Derivation::Digest_Output::<OverrideIdentityDomain>(
 			&"alpha".to_string()
 		),
+
 		Some(Hosted::Digest::Bytes::Fn(b"override:alpha"))
 	);
 
@@ -1634,6 +1762,7 @@ fn Output_Identity_Digests_Encode_Override_And_None() {
 
 	assert_eq!(
 		Hosted::Derivation::Output_Identity_Domain(&At),
+
 		Some("Maintain.RestFacts")
 	);
 
@@ -1641,16 +1770,19 @@ fn Output_Identity_Digests_Encode_Override_And_None() {
 		Hosted::Derivation::Output_Identity_Domain(
 			"Target/Knowledge.redb#DerivedStateAuthority"
 		),
+
 		None
 	);
 
 	assert_eq!(
 		Hosted::Derivation::Output_Identity_Domain("out/file.txt"),
+
 		None
 	);
 
 	assert_eq!(
 		Hosted::Derivation::Output_Identity_Row::<OpaqueDomain>(&7),
+
 		None
 	);
 
@@ -1661,6 +1793,7 @@ fn Output_Identity_Digests_Encode_Override_And_None() {
 
 	assert_eq!(
 		Row,
+
 		Hosted::Stage::Cache::Output {
 			At: Hosted::Derivation::Output_Identity_At(ZeroIdentityDomain::ID),
 
@@ -1671,7 +1804,9 @@ fn Output_Identity_Digests_Encode_Override_And_None() {
 
 #[test]
 fn Verify_Stage_Outputs_Checks_Identity_Row_And_File_Rows_Against_Fresh_Output()
+
 {
+
 	let Root = Scratch::Dir::Fn("hosted-derivation", "verify-outputs");
 
 	let Alpha = String::from("alpha");
@@ -1690,11 +1825,13 @@ fn Verify_Stage_Outputs_Checks_Identity_Row_And_File_Rows_Against_Fresh_Output()
 
 	assert_eq!(
 		State(&Alpha, &[Row.clone()]),
+
 		Hosted::Stage::Cache::Output_State::Current
 	);
 
 	assert_eq!(
 		State(&Beta, &[Row.clone()]),
+
 		Hosted::Stage::Cache::Output_State::Changed
 	);
 
@@ -1708,6 +1845,7 @@ fn Verify_Stage_Outputs_Checks_Identity_Row_And_File_Rows_Against_Fresh_Output()
 
 	assert_eq!(
 		State(&Alpha, &[Tampered]),
+
 		Hosted::Stage::Cache::Output_State::Changed
 	);
 
@@ -1719,6 +1857,7 @@ fn Verify_Stage_Outputs_Checks_Identity_Row_And_File_Rows_Against_Fresh_Output()
 
 	assert_eq!(
 		State(&Alpha, &[Foreign]),
+
 		Hosted::Stage::Cache::Output_State::Changed
 	);
 
@@ -1731,10 +1870,14 @@ fn Verify_Stage_Outputs_Checks_Identity_Row_And_File_Rows_Against_Fresh_Output()
 	assert_eq!(
 		Hosted::Derivation::Verify_Stage_Outputs::<OpaqueDomain>(
 			&Root,
+
 			&7,
+
 			&7,
+
 			&[Opaque]
 		),
+
 		Hosted::Stage::Cache::Output_State::Missing
 	);
 
@@ -1753,10 +1896,14 @@ fn Verify_Stage_Outputs_Checks_Identity_Row_And_File_Rows_Against_Fresh_Output()
 	assert_eq!(
 		Hosted::Derivation::Verify_Stage_Outputs::<ConditionalDomain>(
 			&Root,
+
 			&Input,
+
 			&String::from("conditional"),
+
 			&[File_Row.clone()],
 		),
+
 		Hosted::Stage::Cache::Output_State::Current
 	);
 
@@ -1769,10 +1916,14 @@ fn Verify_Stage_Outputs_Checks_Identity_Row_And_File_Rows_Against_Fresh_Output()
 	assert_eq!(
 		Hosted::Derivation::Verify_Stage_Outputs::<ConditionalDomain>(
 			&Root,
+
 			&Input,
+
 			&String::from("conditional"),
+
 			&[Identity],
 		),
+
 		Hosted::Stage::Cache::Output_State::Changed
 	);
 
@@ -1781,10 +1932,14 @@ fn Verify_Stage_Outputs_Checks_Identity_Row_And_File_Rows_Against_Fresh_Output()
 	assert_eq!(
 		Hosted::Derivation::Verify_Stage_Outputs::<ConditionalDomain>(
 			&Root,
+
 			&Input,
+
 			&String::from("conditional"),
+
 			&[File_Row],
 		),
+
 		Hosted::Stage::Cache::Output_State::Changed
 	);
 
@@ -1793,7 +1948,9 @@ fn Verify_Stage_Outputs_Checks_Identity_Row_And_File_Rows_Against_Fresh_Output()
 
 #[test]
 fn Stage_Cache_Zero_Artifact_Marker_Verifies_Output_Identity_And_Detects_Drift()
+
 {
+
 	let Root = Scratch::Dir::Fn("hosted-derivation", "zero-identity-cache");
 
 	let Input = String::from("alpha");
@@ -1808,7 +1965,9 @@ fn Stage_Cache_Zero_Artifact_Marker_Verifies_Output_Identity_And_Detects_Drift()
 
 	let Identity = Hosted::Stage::Cache::Identity::New(
 		"test-derivation",
+
 		ZeroIdentityDomain::ID,
+
 		"Test.ZeroIdentity@1",
 	)
 	.With_Input("input-digest")
@@ -1820,8 +1979,11 @@ fn Stage_Cache_Zero_Artifact_Marker_Verifies_Output_Identity_And_Detects_Drift()
 
 	let Marker = Hosted::Stage::Cache::Marker::New(
 		ZeroIdentityDomain::ID,
+
 		&Identity,
+
 		&Digest,
+
 		vec![Row.clone()],
 	);
 
@@ -1859,15 +2021,21 @@ fn Stage_Cache_Zero_Artifact_Marker_Verifies_Output_Identity_And_Detects_Drift()
 
 	let Healed_Marker = Hosted::Stage::Cache::Marker::New(
 		ZeroIdentityDomain::ID,
+
 		&Identity,
+
 		&Healed_Digest,
+
 		vec![Healed],
 	);
 
 	assert!(Hosted::Stage::Cache::Record(
 		&Manager,
+
 		&Root,
+
 		&Identity,
+
 		&Healed_Marker
 	));
 
@@ -1894,15 +2062,21 @@ fn Stage_Cache_Zero_Artifact_Marker_Verifies_Output_Identity_And_Detects_Drift()
 
 	let Poisoned_Marker = Hosted::Stage::Cache::Marker::New(
 		ZeroIdentityDomain::ID,
+
 		&Identity,
+
 		&Poisoned_Digest,
+
 		vec![Poisoned],
 	);
 
 	assert!(Hosted::Stage::Cache::Record(
 		&Manager,
+
 		&Root,
+
 		&Identity,
+
 		&Poisoned_Marker
 	));
 
@@ -1917,14 +2091,18 @@ fn Stage_Cache_Zero_Artifact_Marker_Verifies_Output_Identity_And_Detects_Drift()
 
 	assert_eq!(
 		Poisoned_Probe.Why(),
+
 		Hosted::Stage::Why_Rebuilt::Output_Changed
 	);
 
 	// An empty output list is still refused.
 	let Empty = Hosted::Stage::Cache::Marker::New(
 		ZeroIdentityDomain::ID,
+
 		&Identity,
+
 		&Hosted::Stage::Cache::Digest_Outputs(&[]),
+
 		Vec::new(),
 	);
 
@@ -1935,18 +2113,24 @@ fn Stage_Cache_Zero_Artifact_Marker_Verifies_Output_Identity_And_Detects_Drift()
 
 #[test]
 fn Drift_Parallel_Compare_And_Input_Verification_Are_Deterministic() {
+
 	let Root = TestSupport::Scratch::Dir::Fn("land-drift-parallel", "root");
 
 	let Fresh_Path = Root.join("Fresh.txt");
+
 	let Stale_Path = Root.join("Stale.txt");
+
 	let Missing_Path = Root.join("Missing.txt");
 
 	std::fs::write(&Fresh_Path, "fresh\n").expect("write fresh");
+
 	std::fs::write(&Stale_Path, "old\n").expect("write stale");
 
 	let Artifacts = vec![
 		Artifact::New(&Fresh_Path, "fresh\n"),
+
 		Artifact::New(&Stale_Path, "new\n"),
+
 		Artifact::New(&Missing_Path, "absent\n"),
 	];
 
@@ -1958,11 +2142,13 @@ fn Drift_Parallel_Compare_And_Input_Verification_Are_Deterministic() {
 
 	assert!(matches!(
 		Sequential[1].State,
+
 		Hosted::Derivation::Drift::State::Stale { .. }
 	));
 
 	assert!(matches!(
 		Sequential[2].State,
+
 		Hosted::Derivation::Drift::State::Missing { .. }
 	));
 
@@ -1985,6 +2171,7 @@ fn Drift_Parallel_Compare_And_Input_Verification_Are_Deterministic() {
 	for Each in Concurrent {
 		assert_eq!(
 			Each, Sequential,
+
 			"concurrent output comparison equals the sequential pass"
 		);
 	}
@@ -2001,6 +2188,7 @@ fn Drift_Parallel_Compare_And_Input_Verification_Are_Deterministic() {
 
 			Policy: String::new(),
 		},
+
 		Hosted::Certificate::DigestRow {
 			Path: String::from("Stale.txt"),
 
@@ -2012,6 +2200,7 @@ fn Drift_Parallel_Compare_And_Input_Verification_Are_Deterministic() {
 
 			Policy: String::new(),
 		},
+
 		Hosted::Certificate::DigestRow {
 			Path: String::from("Missing.txt"),
 
@@ -2030,7 +2219,9 @@ fn Drift_Parallel_Compare_And_Input_Verification_Are_Deterministic() {
 
 	assert_eq!(
 		Sequential_Findings.len(),
+
 		2,
+
 		"stale and missing inputs are reported: {Sequential_Findings:?}"
 	);
 
@@ -2040,7 +2231,9 @@ fn Drift_Parallel_Compare_And_Input_Verification_Are_Deterministic() {
 				Scope.spawn(|| {
 					Hosted::Derivation::Drift::Verify_Inputs(
 						&Root,
+
 						&Inputs,
+
 						"regenerate",
 					)
 				})
@@ -2056,6 +2249,7 @@ fn Drift_Parallel_Compare_And_Input_Verification_Are_Deterministic() {
 	for Each in Concurrent_Findings {
 		assert_eq!(
 			Each, Sequential_Findings,
+
 			"concurrent input verification equals the sequential pass"
 		);
 	}
@@ -2065,27 +2259,39 @@ fn Drift_Parallel_Compare_And_Input_Verification_Are_Deterministic() {
 
 #[test]
 fn Drift_Parallel_Row_Verification_Matches_Sequential_And_Repeats() {
+
 	use bbtree::unsync::BBTreeMap;
+
 	use Hosted::Derivation::Drift::{Kind, RowSet, Verify_Rows};
 
 	let mut Expected = BBTreeMap::new();
+
 	Expected.insert(String::from("a"), String::from("alpha"));
+
 	Expected.insert(String::from("b"), String::from("beta"));
+
 	Expected.insert(String::from("c"), String::from("gamma"));
 
 	let mut Actual = BBTreeMap::new();
+
 	Actual.insert(String::from("a"), String::from("alpha"));
+
 	Actual.insert(String::from("b"), String::from("stale"));
+
 	Actual.insert(String::from("d"), String::from("extra"));
 
 	let mut Same = BBTreeMap::new();
+
 	Same.insert(String::from("x"), String::from("one"));
 
 	let Rows = vec![
 		RowSet { Table: String::from("Table.One"), Expected, Actual },
+
 		RowSet {
 			Table: String::from("Table.Two"),
+
 			Expected: Same.clone(),
+
 			Actual: Same,
 		},
 	];
@@ -2094,7 +2300,9 @@ fn Drift_Parallel_Row_Verification_Matches_Sequential_And_Repeats() {
 
 	assert_eq!(
 		Sequential.len(),
+
 		3,
+
 		"stale, missing and extra rows: {Sequential:?}"
 	);
 
@@ -2120,6 +2328,7 @@ fn Drift_Parallel_Row_Verification_Matches_Sequential_And_Repeats() {
 	for Each in Concurrent {
 		assert_eq!(
 			Each, Sequential,
+
 			"concurrent row-set verification equals the sequential pass"
 		);
 	}

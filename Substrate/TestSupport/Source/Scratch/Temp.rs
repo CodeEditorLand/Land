@@ -13,15 +13,18 @@
 
 /// A scratch directory removed when the value drops.
 pub struct Guard {
+
 	pub Root:PathBuf,
 }
 
 /// Create a fresh scratch directory removed when the returned guard drops.
 pub fn Fn(Prefix:&str, Name:&str) -> Guard {
+
 	Guard { Root:super::Dir::Fn(Prefix, Name) }
 }
 
 impl Drop for Guard {
+
 	fn drop(&mut self) { super::Clean::Fn(&self.Root); }
 }
 

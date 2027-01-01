@@ -8,10 +8,12 @@
 pub mod ImplParse;
 
 pub(super) struct LocalRequestRow {
+
 	pub(super) Name:SynIdent,
 
 	pub(super) Body:Stream,
 }
 
 use proc_macro2::TokenStream as Stream;
+
 use syn::Ident as SynIdent;

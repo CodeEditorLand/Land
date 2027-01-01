@@ -6,6 +6,7 @@
 //! (use it to define mock types/functions referenced by the snippet).
 
 pub fn Fn(Input:&str, Expected:&str, Preamble:&str, Label:&str) {
+
 	assert_eliminates(Input, Expected);
 
 	Compile(
@@ -13,8 +14,10 @@ pub fn Fn(Input:&str, Expected:&str, Preamble:&str, Label:&str) {
 			"#![allow(unused, dead_code, non_snake_case, \
 		 non_camel_case_types)]\n{}\n{}",
 			Preamble,
+
 			transform(Input)
 		),
+
 		Label,
 	);
 }

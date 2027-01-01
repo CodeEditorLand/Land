@@ -7,8 +7,10 @@
 /// and the shared Factory shapes in one call or pipe.
 pub fn Fn(
 	Base:&super::PipelineTable,
+
 	Local:&super::PipelineTable,
 ) -> super::PipelineTable {
+
 	let mut Atom = Local.Body.Atom.clone();
 
 	let mut Atom_Names:Vec<String> =

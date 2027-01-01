@@ -2,16 +2,21 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(
 		Row::Parse::Fn(
 			vec![
 				(String::from("b"), vec![2u8]),
+
 				(String::from("a"), vec![1u8]),
+
 				(String::from("c"), vec![3u8]),
 			],
+
 			|Key, Bytes| Ok(format!("{Key}:{}", Bytes[0]))
 		)
 		.expect("small parse"),
+
 		vec!["b:2", "a:1", "c:3"]
 	);
 
@@ -27,15 +32,19 @@ fn Fn() {
 
 				Eliminated
 			},
+
 			|Key, Bytes| Ok(format!("{Key}:{}", Bytes[0]))
 		)
 		.expect("large parse"),
+
 		Expected
 	);
 }
 
 use redb::{ReadableDatabase, ReadableTable};
+
 use serde::Serialize;
+
 use Tabular::Storage::{Open, Row, Table};
 
 use crate::Support::{Item::SupportItemRow as Item, Scratch::Fn as Scratch};

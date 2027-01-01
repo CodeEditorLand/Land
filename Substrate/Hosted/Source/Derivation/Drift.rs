@@ -1202,8 +1202,11 @@ pub fn Verify_Certificate_Cached<F, C>(
 ) -> Vec<Finding>
 where
 	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync,
+
 	C: Certificate_Outcome_Cache + ?Sized,
+
 {
+
 	match Certificate_Verification_Identity(
 		Root, Relative, Fresh, Generator, &Resolve,
 	) {
@@ -1230,6 +1233,7 @@ where
 /// Verify one full declaration: outputs and scopes, declared inputs, redb row
 /// sets, derivation error findings and the committed certificate.
 pub fn Verify(Declaration:&Declaration) -> Report {
+
 	Verify_With(Declaration, |_, _| None)
 }
 
@@ -1241,7 +1245,9 @@ fn Verify_Pre_Certificate<F>(
 ) -> Vec<Finding>
 where
 	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync,
+
 {
+
 	let Regen = Declaration.Generator.Regen.as_str();
 
 	let Label = Artifact_Label(Declaration);
@@ -1281,6 +1287,7 @@ where
 
 				format!(
 					"{Label} finding {}: {}; regenerate with: {Regen}",
+
 					Each.Code, Each.Message
 				),
 
@@ -1299,16 +1306,22 @@ where
 pub fn Verify_With<F>(Declaration:&Declaration, Resolve:F) -> Report
 where
 	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync, {
+
 	let mut Findings = Verify_Pre_Certificate(Declaration, &Resolve);
 
 	if let (Some(Relative), Some(Fresh)) =
 		(&Declaration.Certificate, &Declaration.Fresh_Certificate)
+
 	{
 		Findings.extend(Verify_Certificate_With(
 			&Declaration.Root,
+
 			Relative,
+
 			Fresh,
+
 			&Declaration.Generator,
+
 			&Resolve,
 		));
 	}
@@ -1319,7 +1332,9 @@ where
 
 	Report {
 		Findings,
+
 		Artifacts:Compare_Outputs(&Declaration.Outputs),
+
 		Rows:Declaration.Rows.clone(),
 	}
 }
@@ -1336,19 +1351,28 @@ pub fn Verify_With_Cached<F, C>(
 ) -> Report
 where
 	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync,
+
 	C: Certificate_Outcome_Cache + ?Sized,
+
 {
+
 	let mut Findings = Verify_Pre_Certificate(Declaration, &Resolve);
 
 	if let (Some(Relative), Some(Fresh)) =
 		(&Declaration.Certificate, &Declaration.Fresh_Certificate)
+
 	{
 		Findings.extend(Verify_Certificate_Cached(
 			&Declaration.Root,
+
 			Relative,
+
 			Fresh,
+
 			&Declaration.Generator,
+
 			&Resolve,
+
 			Cache,
 		));
 	}
@@ -1359,7 +1383,9 @@ where
 
 	Report {
 		Findings,
+
 		Artifacts:Compare_Outputs(&Declaration.Outputs),
+
 		Rows:Declaration.Rows.clone(),
 	}
 }
@@ -1369,7 +1395,9 @@ where
 pub fn Verify_Cached<C>(Declaration:&Declaration, Cache:&C) -> Report
 where
 	C: Certificate_Outcome_Cache + ?Sized,
+
 {
+
 	Verify_With_Cached(Declaration, |_, _| None, Cache)
 }
 
@@ -1391,8 +1419,11 @@ mod Test {
 	fn Sample() -> Generator {
 		Generator::New(
 			"Maintain Test",
+
 			"test/1",
+
 			"Maintain.Test",
+
 			"Maintain Test",
 		)
 	}
@@ -1420,7 +1451,9 @@ mod Test {
 
 		let Outputs = vec![
 			Artifact::New(&Fresh_Path, "fresh\n"),
+
 			Artifact::New(&Stale_Path, "new\n"),
+
 			Artifact::New(&Missing_Path, "missing\n"),
 		];
 
@@ -1447,6 +1480,7 @@ mod Test {
 				.iter()
 				.filter(|Each| Each.Kind == Kind::StaleOutput)
 				.count(),
+
 			1
 		);
 
@@ -1596,6 +1630,7 @@ mod Test {
 			Drifted_Fresh
 				.iter()
 				.any(|Each| Each.Kind == Kind::CertificateDrift),
+
 			"{Drifted_Fresh:?}"
 		);
 
@@ -1606,6 +1641,7 @@ mod Test {
 
 		assert!(
 			Drifted.iter().any(|Each| Each.Kind == Kind::CertificateProblem),
+
 			"{Drifted:?}"
 		);
 
@@ -1669,7 +1705,9 @@ mod Test {
 				Each.Kind == Kind::CertificateProblem
 					&& Each.Detail.contains("MissingInput")
 			}),
+
 			"without a resolver a section row is a missing file: {:?}",
+
 			Canonical.Findings
 		);
 
@@ -1695,7 +1733,9 @@ mod Test {
 				Each.Kind == Kind::CertificateProblem
 					&& Each.Detail.contains("StaleInput")
 			}),
+
 			"{:?}",
+
 			Wrong.Findings
 		);
 
@@ -1707,9 +1747,12 @@ mod Test {
 			Unreadable.Findings.iter().any(|Each| {
 				Each.Kind == Kind::CertificateProblem
 					&& Each.Detail.contains("UnreadableInput")
+
 					&& Each.Detail.contains("contribution fact is absent")
 			}),
+
 			"{:?}",
+
 			Unreadable.Findings
 		);
 
@@ -1723,7 +1766,9 @@ mod Test {
 				.Findings
 				.iter()
 				.any(|Each| Each.Kind == Kind::MissingInput),
+
 			"{:?}",
+
 			Canonical_Input.Findings
 		);
 
@@ -1829,6 +1874,7 @@ mod Test {
 
 		let Resolve = |_:&DigestRow, _:&Path| -> Option<
 			Result<(String, u64), String>,
+
 		> { None };
 
 		let Cache = Memory_Cache::New();
@@ -1836,10 +1882,15 @@ mod Test {
 		let Check = || {
 			Verify_Certificate_Cached(
 				&Root,
+
 				"Cert.json",
+
 				&Fresh,
+
 				&Generator,
+
 				Resolve,
+
 				&Cache,
 			)
 		};
@@ -1875,6 +1926,7 @@ use std::{
 };
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
+
 use serde::{Deserialize, Serialize};
 
 use crate::{

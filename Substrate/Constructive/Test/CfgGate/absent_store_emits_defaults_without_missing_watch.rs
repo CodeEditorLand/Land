@@ -4,6 +4,7 @@
 /// watch; an existing store path is watched so a change reruns the script.
 #[test]
 fn Fn() {
+
 	let Root = TestSupport::Scratch::Dir::Fn("land-cfg-gate-absent", "tree");
 
 	let Missing = Root.join("Knowledge.redb");
@@ -16,7 +17,9 @@ fn Fn() {
 
 	assert!(
 		Directives.Rerun.is_empty(),
+
 		"an absent store must not be watched: {:?}",
+
 		Directives.Rerun
 	);
 
@@ -28,7 +31,9 @@ fn Fn() {
 
 	assert!(
 		Present.Rerun.iter().any(|Each| Each.ends_with("Knowledge.redb")),
+
 		"an existing store path must be watched: {:?}",
+
 		Present.Rerun
 	);
 

@@ -12,6 +12,7 @@
 
 /// One ordered element attribute.
 pub struct HTMLAttribute {
+
 	/// Attribute name.
 	pub Name:String,
 

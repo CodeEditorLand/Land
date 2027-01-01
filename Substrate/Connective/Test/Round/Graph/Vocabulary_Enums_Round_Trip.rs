@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	for Each in Edge::ALL {
 		assert_eq!(Edge::From_Str(Each.As_Str()), Some(*Each));
 	}

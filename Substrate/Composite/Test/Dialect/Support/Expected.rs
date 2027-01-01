@@ -1,6 +1,7 @@
 //! # Composite::Test::Dialect::Support::Expected: The documented compatibility rule, used as the matrix oracle.
 
 pub fn Fn(Consumer:&str, Provider:&str) -> bool {
+
 	let Some(Consumer) = Version::Parse(Consumer) else {
 		return false;
 	};

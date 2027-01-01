@@ -91,6 +91,7 @@ use std::{
 };
 
 use bbtree::unsync::BBTreeMap;
+
 use serde::{Deserialize, Serialize};
 
 pub mod Drift;
@@ -101,6 +102,7 @@ pub mod Incremental;
 pub const MachineVersion: &str = "land-derivation/1";
 
 fn Lock<T>(Value: &Mutex<T>) -> MutexGuard<'_, T> {
+
 	Value.lock().unwrap_or_else(crate::Poison::Recover::Fn)
 }
 
@@ -943,7 +945,9 @@ impl Machine {
 
 	fn Memo_Put<D: Domain>(
 		&self,
+
 		Input: Key,
+
 		Entry: Arc<MemoEntry<D::Output>>,
 	) {
 		let mut Memo = Lock(&self.Memo);
@@ -985,6 +989,7 @@ impl Machine {
 		}
 
 		if Self::Fold_Key(&Certificate.Input, &Certificate.Dependencies)
+
 			!= Certificate.Key
 		{
 			return None;
@@ -1090,7 +1095,9 @@ impl Machine {
 		if Path.iter().any(|Each| Each == &Base) {
 			return Err(Error::New(
 				D::ID,
+
 				ErrorKind::Cycle,
+
 				format!("derivation cycle at {}", Base.As_Str()),
 			));
 		}
@@ -1306,6 +1313,7 @@ impl Machine {
 }
 
 impl Default for Machine {
+
 	fn default() -> Self { Self::New() }
 }
 
@@ -1314,11 +1322,13 @@ impl Default for Machine {
 /// Free-function form for certificate verifiers and stage composers; equivalent
 /// to `Machine::Fold_Key`.
 pub fn Fold_Key(Base: &Key, Dependencies: &[Dependency]) -> Key {
+
 	Machine::Fold_Key(Base, Dependencies)
 }
 
 /// Per-derivation context: nested typed derivations, findings and dependencies.
 pub struct Context<'a> {
+
 	Machine: &'a Machine,
 
 	Path: Vec<Key>,
@@ -1331,6 +1341,7 @@ pub struct Context<'a> {
 }
 
 impl<'a> Context<'a> {
+
 	fn New(Machine: &'a Machine, Path: Vec<Key>, Domain: &'static str) -> Self {
 		Context {
 			Machine,

@@ -5,6 +5,7 @@
 /// initialiser's temporaries across the await point (`MutexGuard` held over an
 /// await makes the future `!Send`).
 pub(in super::super::super) fn Fn(Use:&Stmt, Read:proc_macro2::Span) -> bool {
+
 	let Start = Read.start();
 
 	let End = Read.end();

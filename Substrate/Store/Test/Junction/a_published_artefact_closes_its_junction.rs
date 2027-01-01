@@ -6,13 +6,18 @@
 
 #[test]
 fn Fn() {
+
 	let Fixture = Fixture::New("closed");
 
 	LibraryStore::Runtime::Publish::Fn(
 		&Fixture.Store(),
+
 		"Rest",
+
 		"Tree",
+
 		&Fixture.Tree(),
+
 		"Server",
 	)
 	.expect("publishes");

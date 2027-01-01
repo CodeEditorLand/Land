@@ -28,6 +28,7 @@ pub fn Fn(
 
 	Clock:&dyn Hosted::Time::Clock,
 ) -> Result<usize, String> {
+
 	let _ = super::Migrate::Fn(Configuration)?;
 
 	if !super::Present::Fn(Configuration) {

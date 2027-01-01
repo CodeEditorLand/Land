@@ -2,6 +2,7 @@
 
 /// Build an empty cell row with only an identity.
 pub fn Fn(ID:&str) -> super::Struct {
+
 	let mut Row = super::CellKind::Row_Of(
 		ID.to_string(),
 

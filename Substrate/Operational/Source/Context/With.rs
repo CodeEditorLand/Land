@@ -18,6 +18,7 @@ pub fn Fn<T>(
 
 	Work:impl FnOnce() -> Result<T, String>,
 ) -> Result<T, String> {
+
 	let Previous = super::Support::Local::Active
 		.with(|Cell| Cell.borrow_mut().replace(Context));
 

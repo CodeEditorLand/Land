@@ -2,6 +2,7 @@
 
 /// Expand one call or pipe against the table.
 pub fn Fn(Table:&Table, Input:&[Piece]) -> Result<Vec<Piece>, String> {
+
 	let Input = Normalize(Input);
 
 	if let Some((Name, Span, Argument)) = Call_Form(&Input) {

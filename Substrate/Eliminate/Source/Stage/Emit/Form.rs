@@ -22,6 +22,7 @@
 ///
 /// Returns `Error::ContractErrorEnum::Parse`/`Script` for unparseable source.
 pub fn Fn(At:&Path, Text:&str, Producer:&str) -> Result::ContractResultType<String> {
+
 	Transform::Fn(At, Text, None, Producer)
 }
 

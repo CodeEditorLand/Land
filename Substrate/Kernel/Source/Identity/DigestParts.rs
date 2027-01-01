@@ -11,5 +11,6 @@
 
 /// Join the parts with `|` and hash them: the family digest convention.
 pub fn Fn(Parts:&[&str]) -> super::Digest::IdentityDigest {
+
 	super::DigestOf::Fn(&Parts.join("|"))
 }

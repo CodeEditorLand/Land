@@ -23,6 +23,7 @@
 /// Handling mode for one child output stream.
 #[derive(Debug, Clone)]
 pub enum Output {
+
 	/// Pipe and keep bounded bytes in the outcome.
 	Capture,
 

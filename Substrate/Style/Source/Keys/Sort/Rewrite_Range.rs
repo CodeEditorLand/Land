@@ -21,6 +21,7 @@ pub fn Fn(
 
 	All:&[Object_Literal::KeysObject_Literal],
 ) -> String {
+
 	let Range = Source.get(Start..End).unwrap_or("");
 
 	let mut Cursor = Start;
@@ -42,6 +43,7 @@ pub fn Fn(
 					.as_bytes()
 					.get(At)
 					.is_some_and(|Byte| *Byte == b' ' || *Byte == b'\t')
+
 				{
 					At += 1;
 				}
@@ -62,7 +64,9 @@ pub fn Fn(
 
 		Edits.push((
 			First - Start,
+
 			Last - Start,
+
 			super::Rewrite_Container::Fn(Source, Each, All),
 		));
 

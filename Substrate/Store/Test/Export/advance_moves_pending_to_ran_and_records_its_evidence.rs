@@ -7,15 +7,22 @@
 
 #[test]
 fn Fn() {
+
 	let Steps = Planned();
 
 	let Updated = LibraryStore::Workflow::Procedure::Advance::Fn(
 		&Steps,
+
 		"derive",
+
 		"Ran",
+
 		"digest-1",
+
 		"store export derive",
+
 		"cargo test -p Store",
+
 		"r1",
 	)
 	.expect("advances the derive step");

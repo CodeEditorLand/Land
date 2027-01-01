@@ -62,10 +62,12 @@ use std::sync::{
 };
 
 use tokio::sync::{Semaphore, mpsc};
+
 pub use Bounded::byte_bounded;
 
 /// A cloneable bounded typed port with an item bound and a byte budget.
 pub struct BytePort<T> {
+
 	/// The underlying bounded sender.
 	sender: mpsc::Sender<T>,
 
@@ -83,6 +85,7 @@ pub struct BytePort<T> {
 }
 
 impl<T> Clone for BytePort<T> {
+
 	fn clone(&self) -> Self {
 		Self {
 			sender: self.sender.clone(),
@@ -99,6 +102,7 @@ impl<T> Clone for BytePort<T> {
 }
 
 impl<T> std::fmt::Debug for BytePort<T> {
+
 	fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		formatter
 			.debug_struct("BytePort")
@@ -113,6 +117,7 @@ impl<T> std::fmt::Debug for BytePort<T> {
 
 /// The receiving half of a byte-budgeted port; releases bytes as it receives.
 pub struct BytePortReceiver<T> {
+
 	/// The underlying bounded receiver.
 	receiver: mpsc::Receiver<T>,
 
@@ -124,6 +129,7 @@ pub struct BytePortReceiver<T> {
 }
 
 impl<T> std::fmt::Debug for BytePortReceiver<T> {
+
 	fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		formatter
 			.debug_struct("BytePortReceiver")
@@ -137,6 +143,7 @@ impl<T> std::fmt::Debug for BytePortReceiver<T> {
 
 /// Why a value was not enqueued by `BytePort::send`.
 pub enum ByteSendError<T> {
+
 	/// The port or its channel is closed; the value is returned.
 	Closed(T),
 
@@ -145,6 +152,7 @@ pub enum ByteSendError<T> {
 }
 
 impl<T> ByteSendError<T> {
+
 	/// Recover the value that was not enqueued.
 	pub fn into_inner(self) -> T {
 		match self {
@@ -160,6 +168,7 @@ impl<T> ByteSendError<T> {
 }
 
 impl<T> std::fmt::Debug for ByteSendError<T> {
+
 	fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		match self {
 			Self::Closed(_) => formatter.write_str("ByteSendError::Closed"),
@@ -171,6 +180,7 @@ impl<T> std::fmt::Debug for ByteSendError<T> {
 
 /// Why a value was not enqueued by `BytePort::try_send`.
 pub enum ByteTrySendError<T> {
+
 	/// The item buffer is full or the remaining byte budget is too small.
 	Full(T),
 
@@ -182,6 +192,7 @@ pub enum ByteTrySendError<T> {
 }
 
 impl<T> ByteTrySendError<T> {
+
 	/// Recover the value that was not enqueued.
 	pub fn into_inner(self) -> T {
 		match self {
@@ -202,6 +213,7 @@ impl<T> ByteTrySendError<T> {
 }
 
 impl<T> std::fmt::Debug for ByteTrySendError<T> {
+
 	fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		match self {
 			Self::Full(_) => formatter.write_str("ByteTrySendError::Full"),

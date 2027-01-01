@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("provider");
 
 	Provider::Write(&At, &Provider::Defaults()).expect("writes providers");
@@ -15,11 +16,13 @@ fn Fn() {
 
 	assert_eq!(
 		Provider::Read(&At).expect("reads providers").len(),
+
 		Provider::Defaults().len()
 	);
 
 	assert_eq!(
 		Transition::Read(&At).expect("reads transitions").len(),
+
 		Transition::Defaults().len()
 	);
 

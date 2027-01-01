@@ -10,6 +10,7 @@
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
 pub fn Fn(Arguments:&[String]) {
+
 	if Arguments.len() < 3 {
 		super::super::super::Lifecycle::Usage::Fn();
 	}
@@ -17,6 +18,7 @@ pub fn Fn(Arguments:&[String]) {
 	let Snapshot = super::super::super::Lifecycle::Unwrap::Fn(
 		crate::Projection::View::Refresh::Fn(
 			super::super::super::Lifecycle::Store_Path::Fn(Arguments),
+
 			&Arguments[2],
 		),
 	);

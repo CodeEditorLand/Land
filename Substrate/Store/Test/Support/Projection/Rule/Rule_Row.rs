@@ -5,6 +5,7 @@
 //! - `Fn` provides the `Rule_Row` fixture.
 
 pub fn Fn(ID:&str, Target:&str, Kind:&str, Inputs:&[&str]) -> Rule::Type {
+
 	let mut Each = Rule::Type {
 		Derivation:String::from("test"),
 

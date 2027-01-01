@@ -9,6 +9,7 @@ pub(in crate::Graph) fn Fn(
 
 	Path:&mut Vec<String>,
 ) -> Option<Vec<String>> {
+
 	Colour.insert(Node.to_string(), 1);
 
 	Path.push(Node.to_string());
@@ -31,6 +32,7 @@ pub(in crate::Graph) fn Fn(
 
 				0 => {
 					if let Some(Cycle) = Visit(Target, Adjacency, Colour, Path)
+
 					{
 						return Some(Cycle);
 					}

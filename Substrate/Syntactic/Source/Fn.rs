@@ -2,6 +2,7 @@
 
 /// Parse one file, choosing the backend by extension.
 pub fn Fn(Path: &Path) -> Result<Summary::Type::SyntacticSummaryRow, Fault> {
+
 	S!(Guard(Path.is_file(), Fault::Missing(Path.display().to_string())));
 
 	let Text = S!(

@@ -12,5 +12,6 @@
 
 /// SHA-256 over `(key, bytes)` pairs sorted by key: the canonical row digest.
 pub fn Fn(Rows:Vec<(String, Vec<u8>)>) -> super::Digest::IdentityDigest {
+
 	Hosted::Digest::Rows::Fn(&Rows)
 }

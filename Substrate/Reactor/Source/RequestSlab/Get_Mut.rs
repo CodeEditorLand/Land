@@ -10,6 +10,7 @@
 //! - Borrows the slab mutably for the lifetime of the returned reference.
 
 impl<T> super::RequestSlab<T> {
+
 	/// Mutably borrow the value addressed by `key`.
 	pub fn get_mut(&mut self, key:super::RequestKey) -> Option<&mut T> {
 		self.entries.get_mut(key)

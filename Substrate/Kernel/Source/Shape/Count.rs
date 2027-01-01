@@ -9,6 +9,7 @@
 //! - Arity only.
 
 impl KernelShapeEnum {
+
 	/// How many items the shape describes.
 	pub fn Count(self) -> usize {
 		match self {

@@ -33,6 +33,7 @@ pub mod Text;
 /// Typed body of one invocation Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Body {
+
 	/// The activation being invoked.
 	pub Activation:super::super::Lifecycle::Activation::Struct,
 
@@ -42,6 +43,7 @@ pub struct Body {
 
 /// Validates one invocation row body: valid activation and a real attempt.
 pub fn Validate_Invocation(Body:&Body) -> Result<(), String> {
+
 	super::super::Lifecycle::Activation::Check::Fn(&Body.Activation)?;
 
 	if Body.Attempt == 0 {

@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("anon");
 
 	assert_eq!(Context::Current::Fn(), Context::Type::Anonymous::Fn());
@@ -17,6 +18,7 @@ fn Fn() {
 use std::path::PathBuf;
 
 use Operational::Context;
+
 use LibraryStore::Flow::Reducer;
 
 use crate::Support::Shared::Scratch::Fn as Scratch;

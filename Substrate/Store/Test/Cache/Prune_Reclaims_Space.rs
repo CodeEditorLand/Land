@@ -15,6 +15,7 @@ const Payload_Bytes:usize = 64 * 1024;
 const Records:usize = 64;
 
 fn Configuration(Directory:PathBuf) -> Configuration::FactScanConfigurationRow {
+
 	Configuration::FactScanConfigurationRow {
 		Enabled:true,
 
@@ -33,6 +34,7 @@ fn Configuration(Directory:PathBuf) -> Configuration::FactScanConfigurationRow {
 }
 
 fn Envelope(Key:&str) -> LibraryStore::Cache::FactScan::Record::Envelope {
+
 	LibraryStore::Cache::FactScan::Record::Envelope {
 		Schema:Hosted::FactScan::Schema.to_string(),
 
@@ -53,10 +55,12 @@ fn Envelope(Key:&str) -> LibraryStore::Cache::FactScan::Record::Envelope {
 }
 
 fn Bytes(Path:&Path) -> u64 {
+
 	std::fs::metadata(Path).map(|Each| Each.len()).unwrap_or(0)
 }
 
 fn Seed(Session:&LibraryStore::Cache::FactScan::Session::FactScanSession) {
+
 	for Index in 0..Records {
 		let Record = Envelope(&format!("record-{Index:02}"));
 
@@ -68,6 +72,7 @@ fn Seed(Session:&LibraryStore::Cache::FactScan::Session::FactScanSession) {
 
 #[test]
 fn Fn() {
+
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "compact");
 
 	let Cache = Root.join("cache");
@@ -97,6 +102,7 @@ fn Fn() {
 
 	assert_eq!(
 		Session.Prune(2 * Payload_Bytes as u64, &Clock),
+
 		Ok(Records - 2)
 	);
 
@@ -106,6 +112,7 @@ fn Fn() {
 
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Keys::Fn(&Config).expect("keys"),
+
 		vec![String::from("record-62"), String::from("record-63")]
 	);
 
@@ -116,6 +123,7 @@ fn Fn() {
 
 	assert!(
 		After < Before / 4,
+
 		"compacted database is {After} bytes, seeded {Before}"
 	);
 
@@ -141,11 +149,13 @@ fn Fn() {
 
 	assert!(
 		Before_Clear >= 2 * 1024 * 1024,
+
 		"seeded database is {Before_Clear} bytes"
 	);
 
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Clear::Fn(&Config, &Clock),
+
 		Ok(34)
 	);
 
@@ -155,6 +165,7 @@ fn Fn() {
 
 	assert!(
 		After_Clear < Before_Clear / 4,
+
 		"cleared database is {After_Clear} bytes, seeded {Before_Clear}"
 	);
 
@@ -172,6 +183,7 @@ fn Fn() {
 
 	assert!(
 		Before_Prune >= 4 * 1024 * 1024,
+
 		"seeded database is {Before_Prune} bytes"
 	);
 
@@ -181,6 +193,7 @@ fn Fn() {
 
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Prune::Fn(&Budget, &Clock),
+
 		Ok(Records - 2)
 	);
 
@@ -190,6 +203,7 @@ fn Fn() {
 
 	assert!(
 		After_Prune < Before_Prune / 4,
+
 		"pruned database is {After_Prune} bytes, seeded {Before_Prune}"
 	);
 

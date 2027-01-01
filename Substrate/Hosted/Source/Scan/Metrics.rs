@@ -29,6 +29,7 @@ use std::sync::{
 /// Atomic scanner cache counters.
 #[derive(Default)]
 pub struct Counters {
+
 	pub File_Hits:AtomicU64,
 
 	pub File_Misses:AtomicU64,
@@ -73,6 +74,7 @@ pub struct Counters {
 /// Plain-data view of the scanner cache counters.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Snapshot {
+
 	pub File_Hits:u64,
 
 	pub File_Misses:u64,
@@ -115,6 +117,7 @@ pub struct Snapshot {
 }
 
 impl Snapshot {
+
 	/// One tab-free `key=value` diagnostic line.
 	pub fn Line(&self) -> String {
 		format!(
@@ -126,24 +129,43 @@ impl Snapshot {
 			 directory_errors={} gc_runs={} gc_removed={} gc_kept={} \
 			 gc_errors={}",
 			self.File_Hits,
+
 			self.File_Misses,
+
 			self.Text_Hits,
+
 			self.Text_Misses,
+
 			self.Parsed_Hits,
+
 			self.Parsed_Misses,
+
 			self.Parsed_Persisted_Hits,
+
 			self.Parsed_Persisted_Misses,
+
 			self.Parsed_Writes,
+
 			self.Parsed_Errors,
+
 			self.Directory_Hits,
+
 			self.Directory_Misses,
+
 			self.Directory_Persisted_Hits,
+
 			self.Directory_Persisted_Misses,
+
 			self.Directory_Writes,
+
 			self.Directory_Errors,
+
 			self.Gc_Runs,
+
 			self.Gc_Removed,
+
 			self.Gc_Kept,
+
 			self.Gc_Errors,
 		)
 	}
@@ -151,6 +173,7 @@ impl Snapshot {
 
 /// The one process-global scanner cache counters.
 pub fn Shared() -> &'static Counters {
+
 	static COUNTERS:OnceLock<Counters> = OnceLock::new();
 
 	COUNTERS.get_or_init(Counters::default)
@@ -158,6 +181,7 @@ pub fn Shared() -> &'static Counters {
 
 /// Copy every counter.
 pub fn Snapshot() -> Snapshot {
+
 	let Counters = Shared();
 
 	Snapshot {
@@ -216,28 +240,48 @@ pub fn Line() -> String { Snapshot().Line() }
 
 /// Zero every counter.
 pub fn Reset() {
+
 	let Counters = Shared();
 
 	for Counter in [
 		&Counters.File_Hits,
+
 		&Counters.File_Misses,
+
 		&Counters.Text_Hits,
+
 		&Counters.Text_Misses,
+
 		&Counters.Parsed_Hits,
+
 		&Counters.Parsed_Misses,
+
 		&Counters.Parsed_Persisted_Hits,
+
 		&Counters.Parsed_Persisted_Misses,
+
 		&Counters.Parsed_Writes,
+
 		&Counters.Parsed_Errors,
+
 		&Counters.Directory_Hits,
+
 		&Counters.Directory_Misses,
+
 		&Counters.Directory_Persisted_Hits,
+
 		&Counters.Directory_Persisted_Misses,
+
 		&Counters.Directory_Writes,
+
 		&Counters.Directory_Errors,
+
 		&Counters.Gc_Runs,
+
 		&Counters.Gc_Removed,
+
 		&Counters.Gc_Kept,
+
 		&Counters.Gc_Errors,
 	] {
 		Counter.store(0, Ordering::Relaxed);

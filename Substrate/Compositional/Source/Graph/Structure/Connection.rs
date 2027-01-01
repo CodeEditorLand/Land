@@ -3,6 +3,7 @@
 /// Typed body of one directed, typed graph connection Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Body {
+
 	/// The source node.
 	pub From:Node::Struct,
 
@@ -15,6 +16,7 @@ pub struct Body {
 
 /// Validates one graph connection row body.
 pub fn Validate_Connection(Body:&Body) -> Result<(), String> {
+
 	Node::Check::Fn(&Body.From)?;
 
 	Node::Check::Fn(&Body.To)?;

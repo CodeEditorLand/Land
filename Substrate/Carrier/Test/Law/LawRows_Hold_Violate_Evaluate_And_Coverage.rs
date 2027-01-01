@@ -21,6 +21,7 @@ use Carrier::{
 
 #[test]
 fn Hold_Violate_Evaluate_Law_Rows_And_Measure_Coverage() {
+
 	let Held = Hold_Law(LawKind::Enum::GraphAcyclicContainment, "witness");
 
 	assert_eq!(Held.NoticeID, "Law:L4");
@@ -79,6 +80,7 @@ fn Hold_Violate_Evaluate_Law_Rows_And_Measure_Coverage() {
 
 	let Two = Law_Coverage(&[
 		Hold_Law(LawKind::Enum::GraphTypedSchema, "schema"),
+
 		Hold_Law(LawKind::Enum::GraphAcyclicContainment, "acyclic"),
 	])
 	.expect("two held laws");
@@ -93,7 +95,9 @@ fn Hold_Violate_Evaluate_Law_Rows_And_Measure_Coverage() {
 
 	let Duplicate = Law_Coverage(&[
 		Hold_Law(LawKind::Enum::GraphTypedSchema, "schema"),
+
 		Hold_Law(LawKind::Enum::GraphTypedSchema, "schema-again"),
+
 		Violate_Law(LawKind::Enum::GraphAcyclicContainment, "cycle"),
 	])
 	.expect("duplicate held laws deduplicate");

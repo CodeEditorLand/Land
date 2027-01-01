@@ -12,22 +12,29 @@
 
 /// Recorded turns carry no personal path.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// A recorded turn is a corpus row: it must not carry a personal path.
 	for Turn in S!(crate::Knowledge::Turn::Read(Store) |> Default) {
 		let Personal = |Text:&str| {
 			Text.contains("/Users/")
+
 				|| Text.contains("/home/")
+
 				|| Text.contains("\\Users\\")
 		};
 
 		if Turn.Args.iter().any(|Each| Personal(Each)) || Personal(&Turn.Output)
+
 		{
 			Out.push(One(
 				"Corpus_Redacted",
+
 				&format!("{}#{}", Turn.Session, Turn.Seq),
+
 				"Error",
+
 				"recorded turn carries a personal path",
 			));
 		}

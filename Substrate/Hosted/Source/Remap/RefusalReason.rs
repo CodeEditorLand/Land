@@ -20,6 +20,7 @@
 /// Why a structural proof was refused.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum RefusalReason {
+
 	/// No structural witness was supplied.
 	MissingWitness,
 

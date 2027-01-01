@@ -11,6 +11,7 @@
 
 /// Count recorded stage markers for one namespace/name pair.
 pub fn Fn(Root:&Path, Namespace:&str, Name:&str) -> usize {
+
 	Manager_Of(Root)
 		.Entries()
 		.into_iter()

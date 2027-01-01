@@ -26,12 +26,19 @@ Family! {
 	Field {
 		/// Zero-based source index.
 		Index: u32,
+
 		Role: String,
+
 		Process: String,
+
 		Kind: String,
+
 		Owner: String,
+
 		Host: String,
+
 		Entry: String,
+
 		Source: String,
 	},
 
@@ -43,6 +50,7 @@ Family! {
 		if Each.Role.is_empty() || Each.Process.is_empty() {
 			return Err(String::from("a vscode process-model row needs a role and process"));
 		}
+
 		Ok(())
 	},
 

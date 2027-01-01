@@ -2,6 +2,7 @@
 
 #[test]
 fn MatchArmWithEarlyReturnInlined() {
+
 	crate::Support::TransformSupport::AssertEliminates::Fn(
 		r#"fn f(x: Option<i32>) -> Result<i32, ()> {
             let Key = match x {

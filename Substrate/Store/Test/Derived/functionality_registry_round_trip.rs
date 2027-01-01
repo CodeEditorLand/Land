@@ -14,6 +14,7 @@
 
 #[test]
 fn Fn() {
+
 	let Store = crate::Support::Shared::Scratch::Fn("derived-functionality-registry");
 
 	let Kind_Value = Kind::DerivedKindEnum::FunctionalityRegistry;
@@ -32,8 +33,11 @@ fn Fn() {
 
 	for Required in [
 		Carrier::Slot::Enum::Identity,
+
 		Carrier::Slot::Enum::Body,
+
 		Carrier::Slot::Enum::Status,
+
 		Carrier::Slot::Enum::Origin,
 	] {
 		assert!(Slots.contains(&Required), "FunctionalityRegistry declares {Required:?}");
@@ -121,35 +125,56 @@ fn Fn() {
 }
 
 fn Functionality_Row(ID:&str, Weight:u64) -> Row::DerivedRowType {
+
 	Row::DerivedRowType::From_Slots(
 		Kind::DerivedKindEnum::FunctionalityRegistry,
+
 		ID.to_string(),
+
 		vec![
 			Text("ID", ID),
+
 			Text("Name", "Probe"),
+
 			Text("Family", "Validator"),
+
 			Text("Plane", "Build"),
+
 			Text("Owner", "Maintain"),
+
 			Text("Primitive", "Validator"),
+
 			Text("Source", "Element/Maintain/Configuration/Source/Registry.rs"),
+
 			Text("Generation", "Declared"),
+
 			Text("State", "Implemented"),
+
 			List("Capabilities", &[String::from("Contain")]),
+
 			Unsigned("Weight", Weight),
+
 			Text("Evidence", "registry-anchor"),
+
 			Text("Surface", ""),
 		],
+
 		String::from("Maintain.Functionality@Land.FunctionalityRegistry/1"),
+
 		String::new(),
 	)
 }
 
 fn Metadata_Bytes(Store:&std::path::Path) -> Vec<u8> {
+
 	let DB = redb::Database::open(Store).expect("opens");
+
 	let Read_Tx = DB.begin_read().expect("begins");
+
 	let Table = Read_Tx
 		.open_table(Tabular::Storage::Table::Foundation::Identity::Metadata::Const)
 		.expect("opens metadata");
+
 	Table
 		.get("Metadata/derived/FunctionalityRegistry")
 		.expect("gets metadata")
@@ -159,22 +184,28 @@ fn Metadata_Bytes(Store:&std::path::Path) -> Vec<u8> {
 }
 
 fn Text(Name:&str, Value:&str) -> Column::DerivedColumn {
+
 	Column::DerivedColumn {
 		Name:Name.to_string(),
+
 		Value:Value::DerivedValueEnum::Text(Value.to_string()),
 	}
 }
 
 fn Unsigned(Name:&str, Value:u64) -> Column::DerivedColumn {
+
 	Column::DerivedColumn {
 		Name:Name.to_string(),
+
 		Value:Value::DerivedValueEnum::Unsigned(Value),
 	}
 }
 
 fn List(Name:&str, Items:&[String]) -> Column::DerivedColumn {
+
 	Column::DerivedColumn {
 		Name:Name.to_string(),
+
 		Value:Value::DerivedValueEnum::TextList(Items.to_vec()),
 	}
 }

@@ -11,6 +11,7 @@
 
 #[test]
 fn Fn() {
+
 	let Row = Row::DerivedRowType {
 		Kind:Kind::DerivedKindEnum::Container,
 
@@ -89,6 +90,7 @@ fn Fn() {
 		Schema::For::Fn(Kind::DerivedKindEnum::Container)
 			.Validate_Container(Kind::DerivedKindEnum::Container, &Bad.Container())
 			.is_err(),
+
 		"an undeclared Body slot is refused"
 	);
 
@@ -98,11 +100,13 @@ fn Fn() {
 
 	assert_eq!(
 		Plain.Container().Status,
+
 		Carrier::NoticeStatus::Enum::Declared
 	);
 }
 
 fn Text(Name:&str, Value:&str) -> Column::DerivedColumn {
+
 	Column::DerivedColumn {
 		Name:Name.to_string(),
 
@@ -111,6 +115,7 @@ fn Text(Name:&str, Value:&str) -> Column::DerivedColumn {
 }
 
 fn Unsigned(Name:&str, Value:u64) -> Column::DerivedColumn {
+
 	Column::DerivedColumn {
 		Name:Name.to_string(),
 

@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let Root = TestSupport::Scratch::Dir::Fn("land-store-streamed-publish", "tree");
 
 	let Bytes:Vec<u8> =
@@ -19,6 +20,7 @@ fn Fn() {
 
 	assert_eq!(
 		LibraryStore::Runtime::Publish::Digest::Fn(&File).expect("file digest"),
+
 		Expected
 	);
 

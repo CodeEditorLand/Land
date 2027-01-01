@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let mut Each = Row();
 
 	Each.ID = String::from("RendererMain/channel-registration/other");
@@ -20,8 +21,11 @@ fn Fn() {
 
 	Each.ID = Surface::ID_Of::Fn(
 		"RendererMain",
+
 		"channel-registration",
+
 		"statusbar",
+
 		"set",
 	);
 

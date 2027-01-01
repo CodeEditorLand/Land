@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Summary = Syntactic::TypeScript::Read::Fn::Fn(
 		r#"
 import { a } from "./a";
@@ -28,6 +29,7 @@ const Gamma = 1;
 
 	assert_eq!(
 		Summary.Body.Imports,
+
 		vec![String::from("./a"), String::from("./b")]
 	);
 }

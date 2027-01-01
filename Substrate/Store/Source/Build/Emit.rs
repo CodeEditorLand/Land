@@ -432,9 +432,13 @@ macro_rules! Registry {
 
 				Table! {
 					Table = #Table_Ident,
+
 					Tuple = #Tuple_Type,
+
 					Digest = #Digest,
+
 					Lookup = #Lookup_Ident,
+
 					Rows = Build_All(),
 				}
 			};
@@ -511,6 +515,7 @@ macro_rules! Compact_Registry {
 /// The row-free generated table text: semantic count and digest over the
 /// sorted `|`-joined rows, with no compiled row data.
 fn Compact_Text(Table:&str, Tuple:&str, Digest:&str, Count:usize) -> Result<String, String> {
+
 	let Tuple_Type = syn::parse_str::<syn::Type>(Tuple)
 		.map_err(|Why| format!("compact table tuple does not parse: {Why}"))?;
 
@@ -1308,6 +1313,9 @@ Registry! {
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::BBTreeMap;
+
 use proc_macro2::{Ident, Span, TokenStream};
+
 use quote::quote;
+
 use Cell_Token::EmitCell_Token as _;

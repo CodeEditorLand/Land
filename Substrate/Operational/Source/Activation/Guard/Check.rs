@@ -11,5 +11,6 @@
 
 /// Check that the guard is named without key delimiters.
 pub fn Fn(Guard:&super::Struct) -> Result<(), String> {
+
 	super::Validate_Guard(&Guard.Body)
 }

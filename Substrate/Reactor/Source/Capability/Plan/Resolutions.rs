@@ -10,6 +10,7 @@
 //! - The slice borrows the plan and is immutable.
 
 impl super::Plan {
+
 	/// Return every resolution in ascending capability order.
 	pub fn resolutions(&self) -> &[super::super::Resolution] {
 		&self.resolutions

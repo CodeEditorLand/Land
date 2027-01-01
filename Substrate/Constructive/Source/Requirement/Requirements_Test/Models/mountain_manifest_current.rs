@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
 	let Knowledge = Root.join("Target/Knowledge.redb");
@@ -31,25 +32,36 @@ fn Fn() {
 
 	let (Rails, _) = Store::Flow::Rail::Reduce::Fn(
 		&Capabilities,
+
 		&Compositions,
+
 		&Routes,
+
 		&Composition.ID,
+
 		&[],
 	)
 	.expect("reduces rails");
 
 	assert_eq!(
 		B!(std::fs::read_to_string(&Root.join("Element/Mountain/Model/Manifest.md")) |> Default),
+
 		Store::Build::Model::Manifests::Fn(
 			"Mountain",
+
 			"working-tree",
+
 			&[Store::Build::Manifest::Derive_From_Rails::Fn(
 				Composition,
+
 				&Rails,
+
 				&Capabilities,
+
 				&Routes,
 			)]
 		),
+
 		"Element/Mountain/Model/Manifest.md is stale: re-run `Store \
 		 project <store> Mountain Element/Mountain`"
 	);

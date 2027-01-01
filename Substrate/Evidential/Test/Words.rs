@@ -3,6 +3,7 @@
 /// Every `Word` MUST round-trip through `Name()`/`Parse()`.
 #[test]
 fn Fn() {
+
 	for Each in RecordWord::All() {
 		assert_eq!(RecordWord::Parse(Each.Name()), Some(Each));
 	}

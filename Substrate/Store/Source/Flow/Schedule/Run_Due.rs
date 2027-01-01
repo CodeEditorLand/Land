@@ -10,6 +10,7 @@ pub fn Fn(
 
 	Now:&str,
 ) -> Result<Vec<(String, String)>, String> {
+
 	let Due_Row = Due::Fn(Store, Now)?;
 
 	if Due_Row.is_empty() {
@@ -50,13 +51,16 @@ pub fn Fn(
 
 			let Seconds = S!(Let_Some(
 				Reactive::Schedule::Interval::Fn(&Each.At),
+
 				Seconds,
+
 				{
 					continue;
 				}
 			));
 
 			if let Some(Next) = Reactive::Schedule::Due::After::Fn(Now, Seconds)
+
 			{
 				Each.At = format!("Every:{Seconds}@{Next}");
 			}

@@ -10,6 +10,7 @@
 //! - Saturating addition only.
 
 impl KernelShapeEnum {
+
 	/// The shape of the sum of both counts.
 	pub fn Add(self, Other:Self) -> Self {
 		Self::New(self.Count().saturating_add(Other.Count()))

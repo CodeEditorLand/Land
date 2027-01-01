@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Source = r#"
 		atom Key(Key) = quote { #Input.get(#Key) };
 		atom Texted = quote { #Input.and_then(::serde_json::Value::as_str) };
@@ -14,6 +15,7 @@ fn Fn() {
 
 	assert_eq!(
 		Fold(Source, "Flat").expect("flat folds"),
+
 		Fold(Source, "Folded").expect("folded folds")
 	);
 }

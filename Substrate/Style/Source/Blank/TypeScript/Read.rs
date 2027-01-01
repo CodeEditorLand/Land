@@ -19,6 +19,7 @@ pub(super) fn Fn(
 
 	Parsed:&ParserReturn<'_>,
 ) -> Vec<super::Info::TypeScriptInfo> {
+
 	let mut Info:Vec<super::Info::TypeScriptInfo> =
 		vec![super::Info::TypeScriptInfo::default(); Lines.len()];
 
@@ -97,6 +98,7 @@ pub(super) fn Fn(
 
 		let Block = matches!(
 			Comment.kind,
+
 			CommentKind::SingleLineBlock | CommentKind::MultiLineBlock
 		);
 

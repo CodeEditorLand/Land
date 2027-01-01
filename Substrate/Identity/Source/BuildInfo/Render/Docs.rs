@@ -8,6 +8,7 @@
 
 /// Render the build info as Markdown documentation.
 pub fn Fn(Info:&Struct) -> String {
+
 	let Features = if Info.Features.is_empty() {
 		String::from("_(none)_")
 	} else {
@@ -24,13 +25,21 @@ pub fn Fn(Info:&Struct) -> String {
 
 	for (Field, Value) in [
 		("Schema", format!("`{}`", Info.Schema)),
+
 		("Product", Info.Product.clone()),
+
 		("Version", Info.Version.clone()),
+
 		("Channel", Info.Channel.clone()),
+
 		("Commit", Info.Commit.clone()),
+
 		("Build date", Info.Build_Date.clone()),
+
 		("Build kind", Info.Build_Kind.clone()),
+
 		("Platform", Info.Platform.clone()),
+
 		("Features", Features),
 	] {
 		Out.push_str(&format!("- **{Field}**: {Value}\n"));

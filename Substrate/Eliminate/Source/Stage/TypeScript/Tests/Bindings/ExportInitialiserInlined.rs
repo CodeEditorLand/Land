@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Out = Run("const Intern = 42;\nexport const Export = Intern;\n")
 		.expect("inlined");
 

@@ -12,6 +12,7 @@ pub fn Fn(
 
 	Routes:&[crate::Contract::Route::Type],
 ) -> Type {
+
 	let mut Included:Vec<String> = Vec::new();
 
 	let mut Forbidden:Vec<String> = Vec::new();
@@ -45,6 +46,7 @@ pub fn Fn(
 					Some(Route) => {
 						Included.push(format!(
 							"route:{}|{}",
+
 							Route.Command, Route.Handler
 						))
 					},

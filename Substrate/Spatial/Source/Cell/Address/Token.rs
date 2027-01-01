@@ -11,5 +11,6 @@
 
 /// The S2 token of a cell id: lowercase hex with trailing zeros trimmed.
 pub fn Fn(ID:u64) -> String {
+
 	format!("{ID:016x}").trim_end_matches('0').to_string()
 }

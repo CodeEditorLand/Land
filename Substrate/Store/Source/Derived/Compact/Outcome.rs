@@ -20,6 +20,7 @@
 /// One scheduler evaluation and its result.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct CompactOutcomeRow {
+
 	/// Database path as given to the scheduler.
 	pub Path:String,
 
@@ -43,15 +44,22 @@ pub struct CompactOutcomeRow {
 }
 
 impl CompactOutcomeRow {
+
 	/// One tab-free `key=value` line describing this evaluation.
 	pub fn Line(&self) -> String {
 		format!(
 			"compaction path={} label={} reason={} compacted={} reclaimed_bytes={} {}",
+
 			self.Path.replace('\t', " "),
+
 			self.Label.replace('\t', " "),
+
 			self.Reason.Name(),
+
 			if self.Compacted { "true" } else { "false" },
+
 			self.Reclaimed_Bytes,
+
 			self.Before.Line(),
 		)
 	}

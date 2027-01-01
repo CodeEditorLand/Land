@@ -13,6 +13,7 @@
 /// Typed body of one declared source item Container row.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Body {
+
 	/// `mod`, `struct`, `enum`, `trait`, `fn`, `impl`, `macro`, `class`,
 	/// `const`.
 	pub Kind:String,
@@ -24,6 +25,7 @@ pub struct Body {
 
 /// Validates one declared source item row body.
 pub fn Validate_Item(Body:&Body) -> Result<(), String> {
+
 	if Body.Kind.trim().is_empty() {
 		return Err(String::from("summary item: kind must be stated"));
 	}
@@ -38,6 +40,7 @@ pub type SummaryItemRow = ::Carrier::Container<SummaryItemKind>;
 
 /// Builds one declared source item Container row with its canonical identity.
 pub fn New(Kind:String, Name:String) -> SummaryItemRow {
+
 	SummaryItemKind::Row_Of(format!("summary-item:{Kind}:{Name}"), Body { Kind, Name })
 }
 

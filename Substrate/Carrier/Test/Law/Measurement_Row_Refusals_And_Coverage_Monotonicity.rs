@@ -22,6 +22,7 @@ use Carrier::{
 
 #[test]
 fn Refuse_Invalid_Measurement_Rows_And_Measure_Coverage_Monotonicity() {
+
 	let Valid = New_Coverage("Coverage:valid", ContainerCount::New(2), ContainerCount::New(4))
 		.expect("valid coverage");
 
@@ -54,6 +55,7 @@ fn Refuse_Invalid_Measurement_Rows_And_Measure_Coverage_Monotonicity() {
 		New_Fulfillment("Fulfillment:overflow", ContainerCount::New(4), ContainerCount::New(3))
 			.expect_err("fulfilled above required must be refused")
 			.Kind,
+
 		ContainerMeasureErrorKind::Enum::NumeratorExceedsDenominator
 	);
 
@@ -66,6 +68,7 @@ fn Refuse_Invalid_Measurement_Rows_And_Measure_Coverage_Monotonicity() {
 		New_Capacity("Capacity:overflow", ContainerCount::New(3), ContainerCount::New(2))
 			.expect_err("usage above allowance must be refused")
 			.Kind,
+
 		ContainerMeasureErrorKind::Enum::UsageExceedsAllowance
 	);
 
@@ -78,12 +81,15 @@ fn Refuse_Invalid_Measurement_Rows_And_Measure_Coverage_Monotonicity() {
 		New_Cost("Cost:zero", ContainerCount::New(1), ContainerWeight::Zero())
 			.expect_err("zero weight cost must be refused")
 			.Kind,
+
 		ContainerMeasureErrorKind::Enum::ZeroWeight
 	);
 
 	let Score = New_Score_Row(
 		"Score:valid",
+
 		ContainerScore::New(80.0, ContainerWeight::New(2)),
+
 		ContainerCount::New(1),
 	)
 	.expect("valid score row");
@@ -93,22 +99,28 @@ fn Refuse_Invalid_Measurement_Rows_And_Measure_Coverage_Monotonicity() {
 	assert_eq!(
 		New_Score_Row(
 			"Score:zero",
+
 			ContainerScore::New(80.0, ContainerWeight::New(2)),
+
 			ContainerCount::Zero(),
 		)
 		.expect_err("zero measured count must be refused")
 		.Kind,
+
 		ContainerMeasureErrorKind::Enum::ZeroDenominator
 	);
 
 	assert_eq!(
 		New_Score_Row(
 			"Score:invalid",
+
 			ContainerScore::New(101.0, ContainerWeight::New(2)),
+
 			ContainerCount::New(1),
 		)
 		.expect_err("out-of-range score must be refused")
 		.Kind,
+
 		ContainerMeasureErrorKind::Enum::InvalidScore
 	);
 }

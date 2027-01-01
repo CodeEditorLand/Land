@@ -9,6 +9,7 @@
 //! - Reads `Count` only.
 
 impl KernelShapeEnum {
+
 	/// Whether the shape is a single item.
 	pub fn Is_Single(self) -> bool { self.Count() == 1 }
 }

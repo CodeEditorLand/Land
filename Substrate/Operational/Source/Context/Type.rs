@@ -18,6 +18,7 @@ pub mod Anonymous;
 /// Typed body of one invocation-context Container row.
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
 pub struct Body {
+
 	/// The caller identity (`Identity`); empty for host-invoked calls.
 	pub Sender:String,
 
@@ -44,6 +45,7 @@ pub type OperationalContextRow = ::Carrier::Container<ContextKind>;
 
 /// Builds one context row with its stable identity and origin.
 pub fn New(Body:Body) -> OperationalContextRow {
+
 	let ID = if Body.Sender.is_empty() && Body.Connection.is_empty() {
 		String::from("context/anonymous")
 	} else {

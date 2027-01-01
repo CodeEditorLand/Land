@@ -10,6 +10,7 @@
 //! - Skips a container with fewer than two entries or a spread/computed key.
 
 impl<'a> Syntactic::TypeScript::Traverse::Visit<'a> for super::CollectScript_Collector<'a> {
+
 	/// Collect one object literal whose properties are all static keys, then
 	/// walk its children.
 	fn visit_object_expression(

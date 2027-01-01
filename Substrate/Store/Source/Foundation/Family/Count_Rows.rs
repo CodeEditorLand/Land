@@ -9,6 +9,7 @@ pub fn Fn(
 
 	At:TableDefinition<'static, &'static str, &'static [u8]>,
 ) -> Result<usize, String> {
+
 	if Active.with(|Cell| Cell.borrow().is_some()) {
 		return Active.with(|Cell| {
 			let Borrow = Cell.borrow();

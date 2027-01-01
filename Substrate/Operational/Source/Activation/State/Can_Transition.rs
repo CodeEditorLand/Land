@@ -15,6 +15,7 @@ pub fn Fn(
 
 	To:super::ActivationStateEnum,
 ) -> bool {
+
 	match From {
 		super::ActivationStateEnum::Idle => {
 			matches!(To, super::ActivationStateEnum::Ready | super::ActivationStateEnum::Failed)

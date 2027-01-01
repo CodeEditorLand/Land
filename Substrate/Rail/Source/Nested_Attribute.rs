@@ -17,6 +17,7 @@
 pub(crate) fn Fn(
 	Stream: &TokenStream2,
 ) -> Result<Option<super::Descriptor::Guard>, String> {
+
 	let Tokens: Vec<TokenTree> = Stream.clone().into_iter().collect();
 
 	let Some(TokenTree::Ident(Crate)) = Tokens.first() else {
@@ -69,6 +70,7 @@ pub(crate) fn Fn(
 }
 
 use proc_macro2::{Delimiter, TokenStream as TokenStream2, TokenTree};
+
 use syn::LitStr;
 
 use crate::{Flag_From_Path::Fn as Flag_From_Path, Is_Punct::Fn as Is_Punct};

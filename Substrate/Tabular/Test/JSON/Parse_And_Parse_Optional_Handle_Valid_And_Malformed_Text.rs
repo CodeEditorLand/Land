@@ -2,8 +2,10 @@
 
 #[test]
 fn Fn() {
+
 	assert_eq!(
 		Parse("{\"a\":1}").unwrap().get("a").and_then(|Item| Item.as_u64()),
+
 		Some(1)
 	);
 
@@ -15,6 +17,7 @@ fn Fn() {
 }
 
 use serde_json::json;
+
 use Tabular::Record::JSON::{
 	Decode::{Parse::Fn as Parse, Parse_Optional::Fn as Parse_Optional},
 	Encode::{Pretty::Fn as Pretty, Text::Fn as Text},

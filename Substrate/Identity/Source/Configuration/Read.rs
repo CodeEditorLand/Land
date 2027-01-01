@@ -62,6 +62,7 @@ pub fn Fn<Lookup:Fn(&str) -> Option<String>>(
 
 	Lookup:Lookup,
 ) -> super::super::Error::Result::ErrorResultType<(IdentityConfigurationRow, Coverage::IdentityCoverageEnum)> {
+
 	let Stated = Declared::Fn(Inventory, &Lookup);
 
 	let Value = IdentityConfigurationRow {
@@ -69,6 +70,7 @@ pub fn Fn<Lookup:Fn(&str) -> Option<String>>(
 
 		Features:Features::Fn(&Variable::Fn(
 			&Stated,
+
 			"CARGO_CFG_TARGET_FEATURE",
 		)?),
 

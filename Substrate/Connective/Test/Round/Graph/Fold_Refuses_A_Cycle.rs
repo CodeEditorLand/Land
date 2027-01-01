@@ -2,20 +2,28 @@
 
 #[test]
 fn Fn() {
+
 	let Why = Connective::Fold::Fn(
 		vec![
 			Node::From_Kind::Fn("assembly", "A").expect("assembly node"),
+
 			Node::From_Kind::Fn("assembly", "B").expect("assembly node"),
 		],
+
 		vec![
 			Connection::New::Fn(
 				Node::From_Kind::Fn("assembly", "A").expect("assembly node"),
+
 				Edge::Uses,
+
 				Node::From_Kind::Fn("assembly", "B").expect("assembly node"),
 			),
+
 			Connection::New::Fn(
 				Node::From_Kind::Fn("assembly", "B").expect("assembly node"),
+
 				Edge::Uses,
+
 				Node::From_Kind::Fn("assembly", "A").expect("assembly node"),
 			),
 		],

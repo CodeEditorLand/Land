@@ -30,6 +30,7 @@ pub const FIELD_COUNT:usize = 7;
 
 /// Projects one expansion field by its canonical position.
 pub fn Field(Record:&Struct, Index:usize) -> &str {
+
 	Record.Body.Fields.get(Index).map(String::as_str).unwrap_or("")
 }
 

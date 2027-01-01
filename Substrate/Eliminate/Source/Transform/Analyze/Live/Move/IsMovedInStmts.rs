@@ -11,6 +11,7 @@ pub(in crate::Transform::Analyze::Live) fn Fn(
 
 	SkipOperators:bool,
 ) -> bool {
+
 	for Statement in Stmts {
 		let mut Detector =
 			MoveDetector::MoveMoveDetector { Found:false, SkipOperators, Target };

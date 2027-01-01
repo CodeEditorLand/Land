@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Equals_Land = Equals(String::from("Land"));
 
 	assert!(Equals_Land.Matches("Land"));
@@ -18,6 +19,7 @@ fn Fn() {
 
 	let Both = All(vec![
 		Box::new(Prefix(String::from("Land"))),
+
 		Box::new(Suffix(String::from("Shared"))),
 	]);
 
@@ -27,6 +29,7 @@ fn Fn() {
 
 	let Either = Any(vec![
 		Box::new(Equals(String::from("Land"))),
+
 		Box::new(Suffix(String::from("Shared"))),
 	]);
 

@@ -18,6 +18,7 @@
 
 /// A single-open read snapshot over every derived kind.
 pub struct ReadSnapshotType {
+
 	// Keeps the database handle alive beside the read transaction.
 	_Database:redb::ReadOnlyDatabase,
 
@@ -26,6 +27,7 @@ pub struct ReadSnapshotType {
 
 /// Open the store read-only once for many derived-kind reads.
 pub fn Fn(Store:&Path) -> Result<ReadSnapshotType, String> {
+
 	let Database = Tabular::Storage::Open::Access::Read::Fn(Store)?;
 
 	let Read = Database
@@ -36,6 +38,7 @@ pub fn Fn(Store:&Path) -> Result<ReadSnapshotType, String> {
 }
 
 impl ReadSnapshotType {
+
 	/// Read one derived kind from the snapshot, sorted by key.
 	pub fn Read(&self, Kind:Kind::DerivedKindEnum) -> Result<Vec<Row::DerivedRowType>, String> {
 		super::Read_Kind(&self.Read, Kind)

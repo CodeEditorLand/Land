@@ -25,6 +25,7 @@
 Carrier::Define_Closed_Enum!(Failure_Class, Labels = ["not-committed", "transient", "timeout", "overloaded", "cancelled", "permanent", "internal"], Not_Committed, Transient, Timeout, Overloaded, Cancelled, Permanent, Internal);
 
 impl Failure_Class {
+
 	/// The lowercase label of this class.
 	pub const fn as_str(self) -> &'static str {
 		match self {
@@ -48,6 +49,7 @@ impl Failure_Class {
 	pub const fn is_retryable(self) -> bool {
 		matches!(
 			self,
+
 			Self::Not_Committed
 				| Self::Transient
 				| Self::Timeout

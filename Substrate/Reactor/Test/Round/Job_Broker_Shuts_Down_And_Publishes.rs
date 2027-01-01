@@ -30,12 +30,14 @@ use ::Reactor::Job::{
 	RecordKind,
 	RejectReason,
 };
+
 use tokio::sync::oneshot;
 
 use super::Job_Support::{eventually, next, runtime, start, wait_for};
 
 #[test]
 fn Dropping_Last_Handle_Shuts_Down_Gracefully_And_Ends_The_Session() {
+
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options::default());
@@ -48,6 +50,7 @@ fn Dropping_Last_Handle_Shuts_Down_Gracefully_And_Ends_The_Session() {
 					async { Ok::<u32, String>(3) }
 				})
 				.await,
+
 			Ok(3)
 		);
 
@@ -82,6 +85,7 @@ fn Dropping_Last_Handle_Shuts_Down_Gracefully_And_Ends_The_Session() {
 
 		assert_eq!(
 			final_view.ledger.iter().map(|row| row.kind).collect::<Vec<_>>(),
+
 			vec![RecordKind::Completed]
 		);
 	});
@@ -89,6 +93,7 @@ fn Dropping_Last_Handle_Shuts_Down_Gracefully_And_Ends_The_Session() {
 
 #[test]
 fn Explicit_Shutdown_Supersedes_Flights_And_Refuses_New_Submissions() {
+
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options {
@@ -159,6 +164,7 @@ fn Explicit_Shutdown_Supersedes_Flights_And_Refuses_New_Submissions() {
 
 		assert_eq!(
 			closed_view.ledger.iter().map(|row| row.kind).collect::<Vec<_>>(),
+
 			vec![RecordKind::Invalidated]
 		);
 
@@ -177,11 +183,13 @@ fn Explicit_Shutdown_Supersedes_Flights_And_Refuses_New_Submissions() {
 					async { Ok::<u32, String>(9) }
 				})
 				.await,
+
 			Err(JobError::Closed)
 		);
 
 		assert_eq!(
 			next(&mut events).await,
+
 			Event::Rejected { key:"beta", reason:RejectReason::Closed }
 		);
 
@@ -192,6 +200,7 @@ fn Explicit_Shutdown_Supersedes_Flights_And_Refuses_New_Submissions() {
 		assert!(refused_view.ledger.iter().any(|row| {
 			row.kind == RecordKind::Rejected
 				&& row.key == Some("beta")
+
 				&& row.op.is_none()
 		}));
 
@@ -217,6 +226,7 @@ fn Explicit_Shutdown_Supersedes_Flights_And_Refuses_New_Submissions() {
 
 #[test]
 fn Publishes_Snapshots_Through_Latest_And_Bounds_The_Ledger() {
+
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options {
@@ -276,6 +286,7 @@ fn Publishes_Snapshots_Through_Latest_And_Bounds_The_Ledger() {
 					async { Ok::<u32, String>(1) }
 				})
 				.await,
+
 			Ok(1)
 		);
 
@@ -285,6 +296,7 @@ fn Publishes_Snapshots_Through_Latest_And_Bounds_The_Ledger() {
 					async { Ok::<u32, String>(2) }
 				})
 				.await,
+
 			Ok(2)
 		);
 
@@ -302,6 +314,7 @@ fn Publishes_Snapshots_Through_Latest_And_Bounds_The_Ledger() {
 				.iter()
 				.map(|row| row.key.clone())
 				.collect::<Vec<_>>(),
+
 			vec![Some("one"), Some("two")]
 		);
 
@@ -320,6 +333,7 @@ fn Publishes_Snapshots_Through_Latest_And_Bounds_The_Ledger() {
 
 #[test]
 fn Failed_Job_Records_Failed_And_Replies_With_Its_Error() {
+
 	runtime().block_on(async {
 		let (handle, mut events, task) =
 			start::<&'static str, u32, String>(Options::default());
@@ -344,6 +358,7 @@ fn Failed_Job_Records_Failed_And_Replies_With_Its_Error() {
 
 		assert_eq!(
 			next(&mut events).await,
+
 			Event::Settled {
 				key:"bad",
 				op,

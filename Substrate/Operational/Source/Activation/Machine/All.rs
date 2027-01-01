@@ -10,10 +10,14 @@
 
 /// Every machine.
 pub fn Fn() -> [super::ActivationMachine; 4] {
+
 	[
 		super::ActivationMachine::Build,
+
 		super::ActivationMachine::Runtime,
+
 		super::ActivationMachine::Dev,
+
 		super::ActivationMachine::Recovery,
 	]
 }

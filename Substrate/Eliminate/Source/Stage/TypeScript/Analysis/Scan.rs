@@ -3,6 +3,7 @@
 /// The effectful spans and identifier references of the whole program, scanned
 /// once per pass.
 pub(in crate::Stage::TypeScript) struct AnalysisScan {
+
 	/// Spans of effectful expressions.
 	pub(in crate::Stage::TypeScript) Effects:Vec<Span>,
 

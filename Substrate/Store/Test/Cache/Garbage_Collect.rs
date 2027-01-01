@@ -23,6 +23,7 @@ fn Configuration(
 
 	Batch_Records:usize,
 ) -> Configuration::FactScanConfigurationRow {
+
 	Configuration::FactScanConfigurationRow {
 		Enabled:true,
 
@@ -42,6 +43,7 @@ fn Configuration(
 
 #[test]
 fn Fn() {
+
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "garbage");
 
 	let Cache = Root.join("cache");
@@ -162,6 +164,7 @@ fn Fn() {
 
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Garbage_Collect::Fn(&Leaf, &Leaf_Keep, 0),
+
 		Ok(1)
 	);
 
@@ -181,9 +184,12 @@ fn Fn() {
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Garbage_Collect::Fn(
 			&Missing,
+
 			&Leaf_Keep,
+
 			0,
 		),
+
 		Ok(0)
 	);
 
@@ -191,6 +197,7 @@ fn Fn() {
 
 	assert_eq!(
 		LibraryStore::Cache::FactScan::Garbage_Collect::Fn(&Leaf, &Empty, 0),
+
 		Ok(0)
 	);
 

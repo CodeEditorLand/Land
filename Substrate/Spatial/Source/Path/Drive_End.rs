@@ -13,11 +13,13 @@
 
 /// The byte length of a leading URI drive root (`/C:`) when present.
 pub fn Fn(Text:&str) -> Option<usize> {
+
 	let Bytes = Text.as_bytes();
 
 	if Bytes.len() >= 3
 		&& Bytes[0] == b'/'
 		&& Bytes[1].is_ascii_alphabetic()
+
 		&& Bytes[2] == b':'
 	{
 		Some(3)

@@ -14,6 +14,7 @@
 
 /// The digest of the serialized value, or `None` when it cannot be serialized.
 pub fn Fn<Value:serde::Serialize + ?Sized>(Value:&Value) -> Option<String> {
+
 	let mut Writer = crate::Digest::Stream::Writer::New();
 
 	serde_json::to_writer(&mut Writer, Value).ok()?;

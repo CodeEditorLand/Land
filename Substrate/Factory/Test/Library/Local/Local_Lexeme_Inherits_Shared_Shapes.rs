@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Local = Factory::Local::Compile::Fn(
 		r#"
 use Lexeme::L;
@@ -27,6 +28,7 @@ L! {
 }
 "#,
 		&Local,
+
 		"test.rs",
 	)
 	.expect("expansion");

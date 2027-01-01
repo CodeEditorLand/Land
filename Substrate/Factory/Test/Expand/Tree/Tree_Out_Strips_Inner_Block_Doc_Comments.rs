@@ -9,6 +9,7 @@
 
 #[test]
 fn Fn() {
+
 	let Root = Temp_Root("TreeStrip");
 
 	let Authored = Root.join("Authored");
@@ -28,6 +29,7 @@ fn Fn() {
 		Tree::Out::Fn(&Authored, &Out, &["Library.rs"])
 			.expect("tree expands")
 			.Authored,
+
 		1
 	);
 

@@ -1,6 +1,7 @@
 //! # Lexical::Declare::Cursor::Peek_N: Peek_N
 
 impl<'a> super::DeclareCursor<'a> {
+
 	/// The `N`-th next non-trivia piece (0 is the next).
 	pub fn Peek_N(&mut self, N:usize) -> Option<&'a Piece> {
 		self.Skip();

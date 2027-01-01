@@ -20,6 +20,7 @@
 /// `prettyplease` after parsing with `syn`; falls back to `Render` when the
 /// tokens are not a complete Rust file.
 pub fn Fn(Tokens:TokenStream, Header:&str) -> String {
+
 	match super::Try_Pretty::Fn(Tokens.clone()) {
 		Ok(Formatted) => match Header.is_empty() {
 			true => Formatted,

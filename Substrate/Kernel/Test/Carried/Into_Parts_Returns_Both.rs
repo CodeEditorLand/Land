@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let One = Carried::New(7u32, String::from("value"));
 
 	let (Identity, Item) = One.Into_Parts();

@@ -4,6 +4,7 @@
 /// family, so a table written before its declaration carried a `Projection`
 /// still gets its canonical digest.
 pub fn Fn(Store:&Path) -> Result<usize, String> {
+
 	if !Store.is_file() {
 		return Ok(0);
 	}
@@ -46,11 +47,13 @@ pub fn Fn(Store:&Path) -> Result<usize, String> {
 		for (Projection, Digest) in &Digests {
 			let Bytes = S!(Try(crate::Foundation::Metadata::Encode(
 				&format!("Metadata/{Projection}/digest"),
+
 				&serde_json::json!({ "Digest": Digest })
 			)))?;
 
 			S!(Try(Meta.insert(
 				format!("Metadata/{Projection}/digest").as_str(),
+
 				Bytes.as_slice(),
 			)))?;
 		}

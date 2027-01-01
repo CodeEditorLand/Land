@@ -14,6 +14,7 @@
 /// A two-source collision witness.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct Collision<K1, K2> {
+
 	/// The shared destination key.
 	pub Destination:K2,
 
@@ -25,6 +26,7 @@ pub struct Collision<K1, K2> {
 }
 
 impl<K1, K2> Collision<K1, K2> {
+
 	/// Builds one collision witness.
 	pub fn New(Destination:K2, FirstSource:K1, SecondSource:K1) -> Self {
 		Self { Destination, FirstSource, SecondSource }

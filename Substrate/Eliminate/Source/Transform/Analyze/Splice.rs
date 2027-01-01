@@ -55,6 +55,7 @@ pub fn Fn(
 
 	Typed:bool,
 ) -> bool {
+
 	match Typed && (Found.Literal || Found.Macro) {
 		true => return false,
 
@@ -74,6 +75,7 @@ pub fn Fn(
 						.as_deref()
 						.map(Support::Effect::MacroAllowed::Fn)
 						.unwrap_or(false)
+
 						&& First
 						&& !Found.MacroPrefix
 					{
@@ -107,7 +109,9 @@ pub fn Fn(
 	}
 
 	match !Safe::Pure::Fn(Initializer)
+
 		&& Support::Await::Awaiting::Fn(Initializer, Use, Found.Span)
+
 	{
 		true => return false,
 
@@ -134,4 +138,5 @@ pub(in crate::Transform::Analyze) mod PureMethod;
 use syn::{Expr, Stmt};
 
 use crate::Transform::Locate::Find;
+
 use super::{Live, Safe};

@@ -9,6 +9,7 @@
 /// Typed body of one parsed declaration Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Body {
+
 	/// The declared name.
 	pub Name:String,
 
@@ -21,6 +22,7 @@ pub struct Body {
 
 /// Validates one parsed declaration row body.
 pub fn Validate_Declaration(Body:&Body) -> Result<(), String> {
+
 	if Body.Name.trim().is_empty() {
 		return Err(String::from("TypeScript declaration: name must be stated"));
 	}
@@ -35,9 +37,12 @@ pub type DeclareDeclaration = ::Carrier::Container<DeclarationKind>;
 
 /// Builds one parsed declaration row with its canonical identity.
 pub fn New(Body:Body) -> DeclareDeclaration {
+
 	let ID = format!(
 		"TypeScriptDeclaration:{}:{}",
+
 		Body.Kind.Text(),
+
 		Body.Name
 	);
 

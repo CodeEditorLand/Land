@@ -11,6 +11,7 @@
 
 /// The digest one of the two variants that carry one states.
 pub(super) fn Fn(Text:&str) -> Result<super::super::Digest::IdentityDigest, String> {
+
 	match super::super::Digest::IdentityDigest::Parse(Text) {
 		Some(Each) => Ok(Each),
 

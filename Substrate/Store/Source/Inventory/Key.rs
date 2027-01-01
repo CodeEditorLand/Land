@@ -60,6 +60,7 @@ Family! {
 
 /// Collect every key family from the tables that already hold them.
 pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
+
 	let mut Out:Vec<Type> = Vec::new();
 
 	let mut Elements:BBTreeSet<String> = BBTreeSet::new();
@@ -172,6 +173,7 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 
 		S!(Guard(
 			Seen.insert(Each.Key()),
+
 			format!("duplicate key `{}`", Each.Key())
 		));
 	}

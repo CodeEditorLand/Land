@@ -22,9 +22,11 @@ use Carrier::{
 	TypeFamily,
 	TypeRole,
 };
+
 use Carrier::Ontology::Validation::Validate_Classification;
 
 fn Round_Trip<T: Copy + std::fmt::Debug + PartialEq>(All: &[T], Label: impl Fn(T) -> &'static str, Parse: impl Fn(&str) -> Option<T>) {
+
 	let mut Labels = BTreeSet::new();
 
 	for Value in All {
@@ -42,6 +44,7 @@ fn Round_Trip<T: Copy + std::fmt::Debug + PartialEq>(All: &[T], Label: impl Fn(T
 
 #[test]
 fn Round_Trip_And_Validate_Classification_Families() {
+
 	Round_Trip(TypeFamily::Enum::ALL, |Value| Value.As_Str(), TypeFamily::Enum::From_Str);
 
 	Round_Trip(TypeCategory::Enum::ALL, |Value| Value.As_Str(), TypeCategory::Enum::From_Str);
@@ -70,28 +73,36 @@ fn Round_Trip_And_Validate_Classification_Families() {
 
 	assert!(Validate_Classification(
 		TypeFamily::Enum::Structure,
+
 		TypeCategory::Enum::Container,
+
 		MetaType::Enum::Structure
 	)
 	.is_ok());
 
 	assert!(Validate_Classification(
 		TypeFamily::Enum::Information,
+
 		TypeCategory::Enum::Notice,
+
 		MetaType::Enum::Information
 	)
 	.is_ok());
 
 	assert!(Validate_Classification(
 		TypeFamily::Enum::Structure,
+
 		TypeCategory::Enum::Entity,
+
 		MetaType::Enum::Structure
 	)
 	.is_err());
 
 	assert!(Validate_Classification(
 		TypeFamily::Enum::Structure,
+
 		TypeCategory::Enum::Container,
+
 		MetaType::Enum::Entity
 	)
 	.is_err());

@@ -20,6 +20,7 @@
 const Payload_Bytes:usize = 256;
 
 fn Configuration(Directory:PathBuf) -> Configuration::FactScanConfigurationRow {
+
 	Configuration::FactScanConfigurationRow {
 		Enabled:true,
 
@@ -38,6 +39,7 @@ fn Configuration(Directory:PathBuf) -> Configuration::FactScanConfigurationRow {
 }
 
 fn Envelope(Key:&str) -> LibraryStore::Cache::FactScan::Record::Envelope {
+
 	LibraryStore::Cache::FactScan::Record::Envelope {
 		Schema:Hosted::FactScan::Schema.to_string(),
 
@@ -58,11 +60,13 @@ fn Envelope(Key:&str) -> LibraryStore::Cache::FactScan::Record::Envelope {
 }
 
 fn Bytes(Path:&Path) -> u64 {
+
 	std::fs::metadata(Path).map(|Each| Each.len()).unwrap_or(0)
 }
 
 #[test]
 fn Fn() {
+
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "compact-skip");
 
 	let Cache = Root.join("cache");
@@ -88,6 +92,7 @@ fn Fn() {
 
 	assert_eq!(
 		Missing_Outcome.Reason,
+
 		LibraryStore::Derived::Compact::Decision::Reason::Absent
 	);
 
@@ -101,6 +106,7 @@ fn Fn() {
 		for Index in 0..4 {
 			assert_eq!(
 				Session.Write(&Envelope(&format!("small-{Index}"))),
+
 				Ok(true)
 			);
 		}

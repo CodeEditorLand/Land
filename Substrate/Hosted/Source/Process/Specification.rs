@@ -57,6 +57,7 @@ pub const DEFAULT_KILL_GRACE:Duration = Duration::from_millis(250);
 /// One command and every bound the runner applies.
 #[derive(Debug, Clone)]
 pub struct Specification {
+
 	/// Executable to run.
 	pub Program:PathBuf,
 
@@ -109,6 +110,7 @@ pub struct Specification {
 }
 
 impl Specification {
+
 	/// A specification for `Program` with the documented defaults.
 	pub fn New(Program:impl Into<PathBuf>) -> Self {
 		Self {
@@ -150,6 +152,7 @@ impl Specification {
 	pub fn With_Arguments<I, S>(mut self, Arguments:I) -> Self
 	where
 		I: IntoIterator<Item = S>,
+
 		S: Into<String>, {
 		self.Arguments = Arguments.into_iter().map(Into::into).collect();
 
@@ -171,7 +174,9 @@ impl Specification {
 	pub fn With_Environment<I, K, V>(mut self, Environment:I) -> Self
 	where
 		I: IntoIterator<Item = (K, V)>,
+
 		K: Into<String>,
+
 		V: Into<String>, {
 		self.Environment = Environment
 			.into_iter()

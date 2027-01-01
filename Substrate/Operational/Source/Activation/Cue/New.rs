@@ -11,10 +11,12 @@
 
 /// Build a cue row for one machine.
 pub fn Fn(Name:&str, Machine:super::super::Machine::ActivationMachine) -> super::Struct {
+
 	let Body = super::Body { Machine, Name:Name.to_string() };
 
 	let mut Row = super::CueKind::Row_Of(
 		format!("cue/{}:{}", Body.Name, super::super::Machine::Name::Fn(&Body.Machine)),
+
 		Body,
 	);
 

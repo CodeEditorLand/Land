@@ -2,6 +2,7 @@
 
 #[test]
 fn UseImportShadowKept() {
+
 	AssertUnchanged("fn f() { let X = 5; { use other::X; g(X); } }");
 }
 

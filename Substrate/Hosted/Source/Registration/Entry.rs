@@ -3,6 +3,7 @@
 /// One accepted registration in the broker.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Entry {
+
 	/// Family name.
 	pub Family:String,
 

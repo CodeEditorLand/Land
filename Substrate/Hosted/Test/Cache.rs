@@ -44,27 +44,33 @@ use Hosted::Cache::{
 	Manager::{Evict, Lock_File, Manager, Read, Temp_Prefix},
 	Policy::CachePolicyRow as Policy,
 };
+
 use serde::{Deserialize, Serialize};
+
 use TestSupport::Scratch;
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 struct Sample {
+
 	Title: String,
 
 	Count: u32,
 }
 
 fn Sample_Of(Title: &str, Count: u32) -> Sample {
+
 	Sample { Title: Title.to_string(), Count }
 }
 
 fn Root_Of(Name: &str) -> PathBuf { Scratch::Dir::Fn("hosted-cache", Name) }
 
 fn Key_Of(Name: &str, Producer: &str, Source: &str) -> Key {
+
 	Key::Of("rest-test", Name, Producer, Source).expect("valid key")
 }
 
 fn Unbounded_Limits() -> Hosted::Cache::Limits {
+
 	let mut Limits = Hosted::Cache::Limits::default();
 
 	Limits.Max_Entries = 0;
@@ -77,14 +83,17 @@ fn Unbounded_Limits() -> Hosted::Cache::Limits {
 }
 
 fn Unbounded() -> Policy {
+
 	Policy::Persistent().With_Limits(Unbounded_Limits())
 }
 
 fn Entry_Path(Root_Dir: &PathBuf, Entry_Key: &Key) -> PathBuf {
+
 	Root_Dir.join(Entry_Key.Relative_Path())
 }
 
 fn Collect_Entry_Files(Root: &PathBuf) -> Vec<PathBuf> {
+
 	let mut Out = Vec::new();
 
 	let mut Pending = vec![Root.join("entries")];
@@ -100,7 +109,9 @@ fn Collect_Entry_Files(Root: &PathBuf) -> Vec<PathBuf> {
 			if Path.is_dir() {
 				Pending.push(Path);
 			} else if Path.extension().and_then(|Value| Value.to_str())
+
 				== Some("entry")
+
 			{
 				Out.push(Path);
 			}
@@ -112,6 +123,7 @@ fn Collect_Entry_Files(Root: &PathBuf) -> Vec<PathBuf> {
 
 #[test]
 fn Key_Namespace_And_Digest_Identity() {
+
 	assert!(Valid_Identifier("rest-test"));
 
 	assert!(!Valid_Identifier(".."));
@@ -152,6 +164,7 @@ fn Key_Namespace_And_Digest_Identity() {
 
 #[test]
 fn Write_Read_Hit_Miss_Stale_And_Corruption() {
+
 	let Root = Root_Of("hit-miss-stale");
 
 	let Manager = Manager::New(&Root, Unbounded());
@@ -213,6 +226,7 @@ fn Write_Read_Hit_Miss_Stale_And_Corruption() {
 	// A foreign schema is also corrupt, never trusted.
 	fs::write(
 		&Path,
+
 		serde_json::to_vec(&serde_json::json!({
 			"Name":"module.js",
 			"Namespace":"rest-test",
@@ -246,6 +260,7 @@ fn Write_Read_Hit_Miss_Stale_And_Corruption() {
 
 #[test]
 fn Collect_Sources_Skips_Tests_And_Refuses_An_Absent_Directory() {
+
 	let Root = Root_Of("collect-sources");
 
 	fs::create_dir_all(Root.join("Source/Test")).expect("create test dir");
@@ -270,6 +285,7 @@ fn Collect_Sources_Skips_Tests_And_Refuses_An_Absent_Directory() {
 
 	assert_eq!(
 		Files,
+
 		vec!["Source/Nested/Two.rs".to_string(), "Source/One.rs".to_string(),]
 	);
 
@@ -278,7 +294,9 @@ fn Collect_Sources_Skips_Tests_And_Refuses_An_Absent_Directory() {
 	assert!(
 		Hosted::Cache::Collect_Sources::Fn(
 			&Root,
+
 			&Root.join("Absent"),
+
 			&mut Missing
 		)
 		.is_err()
@@ -291,6 +309,7 @@ fn Collect_Sources_Skips_Tests_And_Refuses_An_Absent_Directory() {
 
 #[test]
 fn Interrupted_Write_Keeps_Old_Entry_And_Corrupt_Target_Never_Hits() {
+
 	let Root = Root_Of("interrupted-write");
 
 	let mut Limits = Unbounded_Limits();
@@ -345,6 +364,7 @@ fn Interrupted_Write_Keeps_Old_Entry_And_Corrupt_Target_Never_Hits() {
 
 #[test]
 fn Eviction_Respects_Count_Bytes_And_Age() {
+
 	let Root = Root_Of("eviction");
 
 	let mut Limits = Hosted::Cache::Limits::default();
@@ -466,6 +486,7 @@ fn Eviction_Respects_Count_Bytes_And_Age() {
 
 #[test]
 fn Active_Lease_Refuses_Evict_Collect_And_Clear() {
+
 	let Root = Root_Of("lease-refusal");
 
 	let mut Limits = Hosted::Cache::Limits::default();
@@ -535,6 +556,7 @@ fn Active_Lease_Refuses_Evict_Collect_And_Clear() {
 
 #[test]
 fn Session_Retention_Expires_On_Close_And_Unleased_Only() {
+
 	let Root = Root_Of("session");
 
 	let mut Limits = Hosted::Cache::Limits::default();
@@ -591,6 +613,7 @@ fn Session_Retention_Expires_On_Close_And_Unleased_Only() {
 	{
 		let Scoped = Manager::New(
 			&Root,
+
 			Policy::Session("build-2")
 				.expect("session")
 				.With_Limits(Unbounded_Limits()),
@@ -614,6 +637,7 @@ fn Session_Retention_Expires_On_Close_And_Unleased_Only() {
 
 #[test]
 fn Clear_Removes_Unleased_Entries_And_Stale_Temps() {
+
 	let Root = Root_Of("clear-temps");
 
 	let mut Limits = Hosted::Cache::Limits::default();
@@ -656,6 +680,7 @@ fn Clear_Removes_Unleased_Entries_And_Stale_Temps() {
 
 #[test]
 fn Lock_Contention_Refuses_Mutation_Without_Changes() {
+
 	let Root = Root_Of("lock-refusal");
 
 	let mut Limits = Hosted::Cache::Limits::default();
@@ -676,8 +701,11 @@ fn Lock_Contention_Refuses_Mutation_Without_Changes() {
 
 	let Held = Lock::Acquire(
 		&Root,
+
 		Lock_File,
+
 		Duration::ZERO,
+
 		Duration::from_secs(60),
 	)
 	.expect("hold lock");
@@ -713,12 +741,16 @@ fn Lock_Contention_Refuses_Mutation_Without_Changes() {
 
 #[test]
 fn Entry_Envelope_Validation_And_Lease_Helpers() {
+
 	let Key = Key_Of("envelope", "producer", "source");
 
 	let Entry = Envelope::New(
 		&Key,
+
 		Some("build-1".to_string()),
+
 		serde_json::json!({"Count":1,"Title":"x"}),
+
 		42,
 	);
 
@@ -750,8 +782,11 @@ fn Entry_Envelope_Validation_And_Lease_Helpers() {
 
 	let Large = Envelope::New(
 		&Key,
+
 		None,
+
 		serde_json::json!({"Blob":"x".repeat(200_000)}),
+
 		7,
 	);
 
@@ -765,6 +800,7 @@ fn Entry_Envelope_Validation_And_Lease_Helpers() {
 
 	assert_eq!(
 		Large_Streamed.Payload["Blob"].as_str().map(str::len),
+
 		Some(200_000)
 	);
 
@@ -790,6 +826,7 @@ fn Entry_Envelope_Validation_And_Lease_Helpers() {
 
 #[test]
 fn Protected_Key_Refresh_And_Entry_Listing() {
+
 	let Root = Root_Of("protected-refresh");
 
 	let mut Limits = Unbounded_Limits();
@@ -855,8 +892,10 @@ fn Protected_Key_Refresh_And_Entry_Listing() {
 
 	Scratch::Clean::Fn(&Root);
 }
+
 #[test]
 fn Layout_Names_Every_Shared_Family_Under_The_Shared_Root() {
+
 	let Root = Root_Of("layout");
 
 	std::fs::create_dir_all(&Root).expect("scratch root");
@@ -868,6 +907,7 @@ fn Layout_Names_Every_Shared_Family_Under_The_Shared_Root() {
 	for Kind in Hosted::Cache::Layout::All() {
 		assert_eq!(
 			Hosted::Cache::Layout::Directory(&Root, *Kind),
+
 			Shared.join(Kind.Directory())
 		);
 	}
@@ -875,10 +915,13 @@ fn Layout_Names_Every_Shared_Family_Under_The_Shared_Root() {
 	assert_eq!(
 		Hosted::Cache::Layout::Resolve(
 			&Root,
+
 			Hosted::Cache::Layout::Kind::Stage
 		),
+
 		Hosted::Cache::Layout::Directory(
 			&Root,
+
 			Hosted::Cache::Layout::Kind::Stage
 		)
 	);
@@ -889,16 +932,19 @@ fn Layout_Names_Every_Shared_Family_Under_The_Shared_Root() {
 
 	assert_eq!(
 		Hosted::Cache::Layout::Kind::Rest_Build.Directory(),
+
 		"rest-build-cache"
 	);
 
 	assert_eq!(
 		Hosted::Cache::Layout::Kind::Registry.Directory(),
+
 		"registry-cache"
 	);
 
 	assert_eq!(
 		Hosted::Cache::Layout::Kind::Emit.Namespace(),
+
 		Some("eliminate-emit")
 	);
 
@@ -911,6 +957,7 @@ fn Layout_Names_Every_Shared_Family_Under_The_Shared_Root() {
 
 #[test]
 fn Layout_Maps_Every_Family_And_Resolves_Through_Shared_Root() {
+
 	let Root = Root_Of("layout-map");
 
 	std::fs::create_dir_all(&Root).expect("scratch root");
@@ -920,66 +967,111 @@ fn Layout_Maps_Every_Family_And_Resolves_Through_Shared_Root() {
 	let Expected = [
 		(
 			Hosted::Cache::Layout::Kind::Stage,
+
 			"stage-cache",
+
 			None,
+
 			Some("LAND_STAGE_CACHE"),
+
 			None,
 		),
+
 		(
 			Hosted::Cache::Layout::Kind::Emit,
+
 			"emit-cache",
+
 			Some("eliminate-emit"),
+
 			Some("LAND_REACTOR_EMIT_CACHE"),
+
 			Some("LAND_REACTOR_BUILD_CACHE"),
 		),
+
 		(Hosted::Cache::Layout::Kind::Fact, "fact-cache", None, None, None),
+
 		(
 			Hosted::Cache::Layout::Kind::Rest_Build,
+
 			"rest-build-cache",
+
 			None,
+
 			Some("LAND_REACTOR_REST_CACHE"),
+
 			Some("LAND_REACTOR_REST_CACHE"),
 		),
+
 		(
 			Hosted::Cache::Layout::Kind::Rest_Test_Compile,
+
 			"rest-test-compile",
+
 			Some("rest-test-compile"),
+
 			Some("LAND_REACTOR_REST_CACHE"),
+
 			None,
 		),
+
 		(
 			Hosted::Cache::Layout::Kind::Frontend,
+
 			"frontend-cache",
+
 			Some("maintain-frontend"),
+
 			Some("LAND_REACTOR_FRONTEND_CACHE"),
+
 			Some("LAND_REACTOR_FRONTEND_CACHE"),
 		),
+
 		(
 			Hosted::Cache::Layout::Kind::Bundle,
+
 			"bundle-cache",
+
 			Some("maintain-bundle"),
+
 			Some("LAND_REACTOR_BUNDLE_CACHE"),
+
 			Some("LAND_REACTOR_BUNDLE_CACHE"),
 		),
+
 		(
 			Hosted::Cache::Layout::Kind::Registry,
+
 			"registry-cache",
+
 			Some("maintain-registry"),
+
 			None,
+
 			Some("LAND_REACTOR_REGISTRY_CACHE"),
 		),
+
 		(
 			Hosted::Cache::Layout::Kind::Scan,
+
 			"scan-cache",
+
 			Some("collector-scan"),
+
 			Some("LAND_SCAN_CACHE"),
+
 			None,
 		),
+
 		(
 			Hosted::Cache::Layout::Kind::Mountain_Script,
+
 			"land-build-reactor",
+
 			Some("mountain-script"),
+
 			Some("LAND_MOUNTAIN_SCRIPT_CACHE"),
+
 			None,
 		),
 	];
@@ -1003,6 +1095,7 @@ fn Layout_Maps_Every_Family_And_Resolves_Through_Shared_Root() {
 
 		assert_eq!(
 			Hosted::Cache::Layout::Directory(&Root, Kind),
+
 			Shared.join(Directory)
 		);
 
@@ -1015,6 +1108,7 @@ fn Layout_Maps_Every_Family_And_Resolves_Through_Shared_Root() {
 		if Override.is_none() {
 			assert_eq!(
 				Hosted::Cache::Layout::Resolve(&Root, Kind),
+
 				Hosted::Cache::Layout::Directory(&Root, Kind)
 			);
 		}
@@ -1022,11 +1116,13 @@ fn Layout_Maps_Every_Family_And_Resolves_Through_Shared_Root() {
 		if let Some(Prefix) = Prefix {
 			assert_eq!(
 				Hosted::Cache::Layout::Limits(Kind),
+
 				Hosted::Cache::Limits::From_Env(Prefix)
 			);
 		} else {
 			assert_eq!(
 				Hosted::Cache::Layout::Limits(Kind),
+
 				Hosted::Cache::Limits::default()
 			);
 		}
@@ -1035,16 +1131,20 @@ fn Layout_Maps_Every_Family_And_Resolves_Through_Shared_Root() {
 	assert_eq!(
 		Hosted::Cache::Layout::Knob(
 			Hosted::Cache::Layout::Kind::Fact,
+
 			"MAX_BYTES"
 		),
+
 		None
 	);
 
 	assert_eq!(
 		Hosted::Cache::Layout::Knob(
 			Hosted::Cache::Layout::Kind::Registry,
+
 			"MAX_RECORDS"
 		),
+
 		None
 	);
 
@@ -1053,6 +1153,7 @@ fn Layout_Maps_Every_Family_And_Resolves_Through_Shared_Root() {
 
 #[test]
 fn Object_Stores_Reads_Heals_Corrupt_And_Sweeps_Unreferenced() {
+
 	use bbtree::unsync::BBTreeSet;
 
 	let Root = Root_Of("object");
@@ -1065,6 +1166,7 @@ fn Object_Stores_Reads_Heals_Corrupt_And_Sweeps_Unreferenced() {
 
 	assert_eq!(
 		Hosted::Cache::Object::Read(&Root, &Alpha).as_deref(),
+
 		Some(b"alpha".as_slice())
 	);
 
@@ -1084,6 +1186,7 @@ fn Object_Stores_Reads_Heals_Corrupt_And_Sweeps_Unreferenced() {
 
 	assert_eq!(
 		Hosted::Cache::Object::Read(&Root, &Alpha).as_deref(),
+
 		Some(b"alpha".as_slice())
 	);
 
@@ -1093,6 +1196,7 @@ fn Object_Stores_Reads_Heals_Corrupt_And_Sweeps_Unreferenced() {
 
 	assert_eq!(
 		Hosted::Cache::Object::Read_Tree(&Root, &Tree).as_deref(),
+
 		Some(b"tree manifest".as_slice())
 	);
 
@@ -1138,7 +1242,9 @@ fn Object_Stores_Reads_Heals_Corrupt_And_Sweeps_Unreferenced() {
 
 	let Swept = Hosted::Cache::Object::Sweep(
 		&Root,
+
 		&Referenced,
+
 		Duration::from_secs(300),
 	);
 
@@ -1163,11 +1269,13 @@ fn Object_Stores_Reads_Heals_Corrupt_And_Sweeps_Unreferenced() {
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 struct Held {
+
 	Digest: String,
 }
 
 #[test]
 fn Collect_Evicts_Over_Referenced_Bytes_Keeps_Leases_And_Records_Metadata() {
+
 	let Root = Root_Of("collect-policy");
 
 	let Limits = Hosted::Cache::Limits {
@@ -1211,6 +1319,7 @@ fn Collect_Evicts_Over_Referenced_Bytes_Keeps_Leases_And_Records_Metadata() {
 		for Entry in Entries {
 			let Ok(Held { Digest }) =
 				serde_json::from_value::<Held>(Entry.Payload.clone())
+
 			else {
 				continue;
 			};
@@ -1235,6 +1344,7 @@ fn Collect_Evicts_Over_Referenced_Bytes_Keeps_Leases_And_Records_Metadata() {
 
 	let Report = Hosted::Cache::Collect::Run(
 		&Manager,
+
 		Hosted::Cache::Collect::Options {
 			Label: "collect-test",
 
@@ -1304,12 +1414,15 @@ fn Collect_Evicts_Over_Referenced_Bytes_Keeps_Leases_And_Records_Metadata() {
 
 	assert!(Hosted::Cache::Metadata::Record(
 		&Root,
+
 		"collect-test",
+
 		&Hosted::Cache::Metadata::Last::default(),
 	));
 
 	assert_eq!(
 		Hosted::Cache::Metadata::Read(&Root).expect("repaired").Collects,
+
 		1
 	);
 
@@ -1318,6 +1431,7 @@ fn Collect_Evicts_Over_Referenced_Bytes_Keeps_Leases_And_Records_Metadata() {
 
 #[test]
 fn Metrics_Counters_Aggregate_And_Render_Line() {
+
 	let Counters = Hosted::Cache::Metrics::Counters::default();
 
 	Counters.Hit();
@@ -1359,6 +1473,7 @@ fn Metrics_Counters_Aggregate_And_Render_Line() {
 
 #[test]
 fn Write_Streams_Large_Envelope_And_Skips_Identical_Rewrite() {
+
 	let Root = Root_Of("stream-write");
 
 	let Manager = Manager::New(Root.clone(), Policy::Persistent());
@@ -1418,18 +1533,22 @@ fn Write_Streams_Large_Envelope_And_Skips_Identical_Rewrite() {
 
 #[test]
 fn Layout_Names_Mountain_Script_And_Shared_Limits() {
+
 	assert_eq!(
 		Hosted::Cache::Layout::Kind::Mountain_Script.Directory(),
+
 		"land-build-reactor"
 	);
 
 	assert_eq!(
 		Hosted::Cache::Layout::Kind::Mountain_Script.Namespace(),
+
 		Some("mountain-script")
 	);
 
 	assert_eq!(
 		Hosted::Cache::Layout::Kind::Mountain_Script.Limits_Prefix(),
+
 		Some("LAND_MOUNTAIN_SCRIPT_CACHE")
 	);
 
@@ -1457,8 +1576,10 @@ fn Layout_Names_Mountain_Script_And_Shared_Limits() {
 	assert_eq!(
 		Hosted::Cache::Layout::Directory(
 			&Root,
+
 			Hosted::Cache::Layout::Kind::Mountain_Script,
 		),
+
 		Hosted::Cache::Shared::Root(&Root).join("land-build-reactor")
 	);
 
@@ -1467,6 +1588,7 @@ fn Layout_Names_Mountain_Script_And_Shared_Limits() {
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 struct Script_Row {
+
 	Unit: String,
 
 	Output: String,
@@ -1474,6 +1596,7 @@ struct Script_Row {
 
 #[test]
 fn Collect_Evicts_Stale_Manifest_Rows_And_Writes_Shared_Metadata() {
+
 	let Root = Root_Of("mountain-script-manifest");
 
 	let Limits = Hosted::Cache::Layout::Limits(
@@ -1497,6 +1620,7 @@ fn Collect_Evicts_Stale_Manifest_Rows_And_Writes_Shared_Metadata() {
 	Manager
 		.Write(
 			&Keep_Key,
+
 			&Script_Row { Unit: Unit.clone(), Output: Output.clone() },
 		)
 		.expect("keep");
@@ -1517,6 +1641,7 @@ fn Collect_Evicts_Stale_Manifest_Rows_And_Writes_Shared_Metadata() {
 
 	let Report = Hosted::Cache::Collect::Run(
 		&Manager,
+
 		Hosted::Cache::Collect::Options {
 			Label: Hosted::Cache::Layout::Kind::Mountain_Script.Directory(),
 
@@ -1555,10 +1680,12 @@ fn Collect_Evicts_Stale_Manifest_Rows_And_Writes_Shared_Metadata() {
 
 #[test]
 fn Metrics_Shared_Arc_And_Corrupt_Observation() {
+
 	let Shared = Hosted::Cache::Metrics::Shared_Arc();
 
 	assert_eq!(
 		Shared.as_ref() as *const Hosted::Cache::Metrics::Counters,
+
 		Hosted::Cache::Metrics::Shared()
 			as *const Hosted::Cache::Metrics::Counters
 	);
@@ -1606,6 +1733,7 @@ fn Metrics_Shared_Arc_And_Corrupt_Observation() {
 
 #[test]
 fn Manager_Refusals_Reach_Shared_Metrics() {
+
 	let Root = Root_Of("manager-refusals");
 
 	let Manager = Manager::New(&Root, Policy::Persistent());
@@ -1631,6 +1759,7 @@ fn Manager_Refusals_Reach_Shared_Metrics() {
 
 #[test]
 fn Corruption_Healing_Works_Across_Every_Shared_Cache_Family() {
+
 	let Root = Root_Of("corruption-families");
 
 	std::fs::create_dir_all(&Root).expect("scratch root");
@@ -1689,11 +1818,13 @@ fn Corruption_Healing_Works_Across_Every_Shared_Cache_Family() {
 
 		assert_eq!(
 			Hosted::Cache::Object::Read(&Directory, &Digest).as_deref(),
+
 			Some(Bytes.as_slice())
 		);
 
 		std::fs::write(
 			Hosted::Cache::Metadata::Path(&Directory),
+
 			b"not metadata",
 		)
 		.expect("corrupt metadata");
@@ -1702,7 +1833,9 @@ fn Corruption_Healing_Works_Across_Every_Shared_Cache_Family() {
 
 		assert!(Hosted::Cache::Metadata::Record(
 			&Directory,
+
 			Kind.Directory(),
+
 			&Hosted::Cache::Metadata::Last::default(),
 		));
 
@@ -1710,6 +1843,7 @@ fn Corruption_Healing_Works_Across_Every_Shared_Cache_Family() {
 			Hosted::Cache::Metadata::Read(&Directory)
 				.expect("repaired metadata")
 				.Label,
+
 			Kind.Directory()
 		);
 	}
@@ -1719,6 +1853,7 @@ fn Corruption_Healing_Works_Across_Every_Shared_Cache_Family() {
 
 #[test]
 fn Collect_Gc_Reports_Usage_Metadata_Across_Every_Family() {
+
 	let Root = Root_Of("collect-families");
 
 	std::fs::create_dir_all(&Root).expect("scratch root");
@@ -1770,6 +1905,7 @@ fn Collect_Gc_Reports_Usage_Metadata_Across_Every_Family() {
 			for Entry in Entries {
 				let Ok(Held { Digest }) =
 					serde_json::from_value::<Held>(Entry.Payload.clone())
+
 				else {
 					continue;
 				};
@@ -1786,6 +1922,7 @@ fn Collect_Gc_Reports_Usage_Metadata_Across_Every_Family() {
 
 			Hosted::Cache::Collect::Content {
 				Objects,
+
 				Bytes,
 				..Default::default()
 			}
@@ -1797,6 +1934,7 @@ fn Collect_Gc_Reports_Usage_Metadata_Across_Every_Family() {
 
 		let Report = Hosted::Cache::Collect::Run(
 			&Manager,
+
 			Hosted::Cache::Collect::Options {
 				Label: Kind.Directory(),
 

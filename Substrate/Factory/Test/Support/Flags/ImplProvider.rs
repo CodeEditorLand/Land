@@ -6,6 +6,7 @@
 //!   every other key is unknown; `Watch`: `Feature.txt`.
 
 impl Provider::ProviderProvider for SupportFlags {
+
 	fn Resolve(&self, Key:&str) -> Result<Option<Vec<Piece>>, String> {
 		match Key {
 			"enabled" => Ok(Some(vec![Piece::Leaf(Leaf::Ident("true"))])),
@@ -20,6 +21,7 @@ impl Provider::ProviderProvider for SupportFlags {
 }
 
 use Factory::Provider::Provider;
+
 use Lexical::Lexeme::Piece::{LexemePiece as Piece, Token::Leaf::TokenLeaf as Leaf};
 
 use super::SupportFlags;

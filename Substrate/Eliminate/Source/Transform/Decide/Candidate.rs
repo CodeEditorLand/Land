@@ -23,6 +23,7 @@
 /// A `let` binding that may be inlinable.
 #[derive(Debug, Clone)]
 pub struct DecideCandidate {
+
 	/// The identifier name, e.g. `URI`.
 	pub Identifier:String,
 

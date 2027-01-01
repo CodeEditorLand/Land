@@ -9,6 +9,7 @@
 /// device name.
 #[test]
 fn Fn() {
+
 	#[cfg(windows)]
 	{
 		let Root = crate::Support::Root::Fn("HostedCanonicalReserved");
@@ -24,6 +25,7 @@ fn Fn() {
 
 		assert!(
 			At.to_string_lossy().starts_with("\\\\?\\"),
+
 			"reserved multi-dot name lost its verbatim prefix: {At:?}"
 		);
 

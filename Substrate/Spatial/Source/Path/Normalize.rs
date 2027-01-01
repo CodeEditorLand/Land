@@ -13,6 +13,7 @@
 
 /// Lexically normalize `.` and `..` path segments and drop empty segments.
 pub fn Fn(Path:&str) -> String {
+
 	let mut Stack:Vec<&str> = Vec::new();
 
 	for Segment in Path.split('/') {

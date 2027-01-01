@@ -14,6 +14,7 @@
 Carrier::Define_Closed_Enum!(Retryability, Labels = ["retryable", "permanent"], Retryable, Permanent);
 
 impl Retryability {
+
 	/// The lowercase label of this retryability class.
 	pub const fn as_str(self) -> &'static str {
 		match self {

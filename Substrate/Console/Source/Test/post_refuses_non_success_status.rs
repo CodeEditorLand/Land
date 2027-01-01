@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let _Guard = R!(Locked(Lock));
 
 	let (Port, Server) = Serve_Status(500);
@@ -10,6 +11,7 @@ fn Fn() {
 
 	assert!(
 		!Post(&format!("http://127.0.0.1:{Port}"), "/v1/traces", "{}"),
+
 		"a 500 response is a failed post"
 	);
 
@@ -21,6 +23,7 @@ fn Fn() {
 
 	assert_eq!(
 		After.0, Before.0,
+
 		"a non-success status is not counted as sent"
 	);
 
@@ -30,6 +33,7 @@ fn Fn() {
 
 	assert!(
 		Post(&format!("http://127.0.0.1:{Port}"), "/v1/traces", "{}"),
+
 		"a 204 response is a successful post"
 	);
 
@@ -41,6 +45,7 @@ fn Fn() {
 
 	assert_eq!(
 		After.1, Before.1,
+
 		"a successful status is not counted as failed"
 	);
 }

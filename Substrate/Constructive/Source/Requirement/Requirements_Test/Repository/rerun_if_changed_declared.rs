@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
 	let Build = B!(std::fs::read_to_string(Root.join(
@@ -16,6 +17,7 @@ fn Fn() {
 	assert!(
 		Build.contains("Knowledge.redb")
 			&& Build.contains("Watch_Existing("),
+
 		"Rest/Build.rs must watch Knowledge.redb through \
 		 Directives.Watch_Existing (existing paths only; a missing path reruns \
 		 every build)"

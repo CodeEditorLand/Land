@@ -20,6 +20,7 @@
 
 /// The one typed file-operation contract.
 pub trait PortProvider {
+
 	/// Executes one typed request.
 	fn Execute(
 		&self,
@@ -216,6 +217,7 @@ pub trait PortProvider {
 }
 
 fn Unexpected(Operation:Kind::PortKindEnum, Expected:&'static str) -> Error::PortErrorEnum {
+
 	Error::PortErrorEnum::Unexpected_Response { Operation, Expected }
 }
 

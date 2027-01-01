@@ -25,19 +25,30 @@
 // Closed connector kind.
 crate::Define_Closed_Module!(
 	ConnectorKind,
+
 	Default = Relation,
+
 	Relation,
+
 	Transport,
+
 	Channel,
+
 	Protocol,
+
 	Projection,
+
 	Generator,
+
 	Validator,
+
 	Resolver
 );
+
 /// Connector body fields: kind, source, target, protocol and boundary identity.
 pub mod ConnectorFields {
 	use crate::ConnectorKind;
+
 	/// One kind-indexed connector descriptor.
 	#[derive(
 		Debug,

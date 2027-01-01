@@ -12,6 +12,7 @@
 
 /// The Reducer table equals Reducer::Defaults.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	let Reducers = S!(crate::Flow::Reducer::Read(Store) |> Default);
@@ -28,8 +29,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	for Missing in Declared_Reducers.difference(&Stored_Reducers) {
 		Out.push(One(
 			"Reducer_Consistent",
+
 			Missing,
+
 			"Error",
+
 			"declared reducer is not in the Reducer table",
 		));
 	}
@@ -37,8 +41,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	for Stale in Stored_Reducers.difference(&Declared_Reducers) {
 		Out.push(One(
 			"Reducer_Consistent",
+
 			Stale,
+
 			"Error",
+
 			"reducer is in the table but no longer declared",
 		));
 	}

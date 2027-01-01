@@ -15,6 +15,7 @@
 /// One requirement of the build system, declared with its gate.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DeclarationSpec {
+
 	pub ID:&'static str,
 
 	pub Subject:&'static str,
@@ -28,11 +29,16 @@ pub struct DeclarationSpec {
 
 /// Validates one declared requirement body: every field must be non-empty.
 pub fn Validate_Requirement(Body:&DeclarationSpec) -> Result<(), String> {
+
 	for (Field, Value) in [
 		("ID", Body.ID),
+
 		("Subject", Body.Subject),
+
 		("Predicate", Body.Predicate),
+
 		("Expected", Body.Expected),
+
 		("Gate", Body.Gate),
 	] {
 		if Value.trim().is_empty() {

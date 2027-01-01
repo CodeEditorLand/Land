@@ -11,6 +11,7 @@
 
 /// Whether an entry matches the watch.
 pub fn Fn(Watch:&super::RecordWatch, Entry:&crate::Record::Entry::Struct) -> bool {
+
 	if let Some(Word) = Watch.Body.Word {
 		if Entry.Body.Word != Word {
 			return false;

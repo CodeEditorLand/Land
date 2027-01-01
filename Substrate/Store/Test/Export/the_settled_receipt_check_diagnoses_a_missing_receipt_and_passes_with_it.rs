@@ -8,30 +8,35 @@
 
 #[test]
 fn Fn() {
+
 	let Fixture = Fixture::New("receipt-check");
 
 	let Store = Fixture.Store();
 
 	LibraryStore::Contract::Capability::Write(
 		&Store,
+
 		&LibraryStore::Contract::Capability::Defaults(),
 	)
 	.expect("writes capabilities");
 
 	LibraryStore::Contract::Composition::Write(
 		&Store,
+
 		&LibraryStore::Contract::Composition::Defaults(),
 	)
 	.expect("writes compositions");
 
 	LibraryStore::Contract::Route::Write(
 		&Store,
+
 		&LibraryStore::Contract::Route::Defaults(),
 	)
 	.expect("writes routes");
 
 	LibraryStore::Contract::Selection::Write(
 		&Store,
+
 		&LibraryStore::Contract::Selection::Defaults(),
 	)
 	.expect("writes selections");
@@ -49,6 +54,7 @@ fn Fn() {
 
 	assert!(
 		Bad.is_empty(),
+
 		"a plan with a Pending step requires no receipt: {Bad:?}"
 	);
 
@@ -68,7 +74,9 @@ fn Fn() {
 
 	assert_eq!(
 		Bad.len(),
+
 		1,
+
 		"a settled plan without a receipt is diagnosed: {Bad:?}"
 	);
 
@@ -80,12 +88,15 @@ fn Fn() {
 
 	assert!(
 		Bad[0].Message.contains(&Prefix),
+
 		"the diagnostic names the digest prefix `{Prefix}`, got: {}",
+
 		Bad[0].Message
 	);
 
 	LibraryStore::Workflow::Receipt::Write(
 		&Store,
+
 		&[LibraryStore::Workflow::Procedure::Receipt::Fn(&Rows)
 			.expect("derives the receipt")],
 	)
@@ -101,6 +112,7 @@ fn Fn() {
 
 	assert!(
 		Bad.is_empty(),
+
 		"a settled plan with its receipt is clean: {Bad:?}"
 	);
 }

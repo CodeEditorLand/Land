@@ -22,6 +22,7 @@ pub mod Text;
 /// Typed body of one atlas node Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Body {
+
 	/// Stable identity, usually a path such as `Element/Exchange`.
 	pub ID:String,
 
@@ -38,6 +39,7 @@ pub struct Body {
 
 /// Validates one atlas node row body.
 pub fn Validate_Atlas_Node(Body:&Body) -> Result<(), String> {
+
 	if Body.ID.is_empty() {
 		return Err(String::from("atlas node has no id"));
 	}
@@ -47,16 +49,21 @@ pub fn Validate_Atlas_Node(Body:&Body) -> Result<(), String> {
 	}
 
 	if Body.ID.chars().any(|Each| Each == '|' || Each.is_whitespace())
+
 		|| Body.Kind.chars().any(|Each| Each == '|' || Each.is_whitespace())
+
 		|| Body.Parent.as_deref().is_some_and(|Parent| {
 			Parent.is_empty()
+
 				|| Parent
 					.chars()
 					.any(|Each| Each == '|' || Each.is_whitespace())
 		})
+
 	{
 		return Err(format!(
 			"atlas node `{}` id, kind or parent contains a delimiter",
+
 			Body.ID
 		));
 	}
@@ -71,6 +78,7 @@ pub fn Validate_Atlas_Node(Body:&Body) -> Result<(), String> {
 		if Key.is_empty() {
 			return Err(format!(
 				"atlas node `{}` has an attribute without a key",
+
 				Body.ID
 			));
 		}
@@ -78,22 +86,33 @@ pub fn Validate_Atlas_Node(Body:&Body) -> Result<(), String> {
 		if !Seen.insert(Key.as_str()) {
 			return Err(format!(
 				"atlas node `{}` repeats attribute `{Key}`",
+
 				Body.ID
 			));
 		}
 
 		if Key.contains('|')
+
 			|| Key.contains(',')
+
 			|| Key.contains('=')
+
 			|| Key.contains('\n')
+
 			|| Key.contains('\r')
+
 			|| Value.contains('|')
+
 			|| Value.contains(',')
+
 			|| Value.contains('\n')
+
 			|| Value.contains('\r')
+
 		{
 			return Err(format!(
 				"atlas node `{}` attribute `{Key}` contains a delimiter",
+
 				Body.ID
 			));
 		}

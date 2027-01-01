@@ -11,6 +11,7 @@
 
 /// Take every record captured in this process, oldest first.
 pub fn Fn() -> Vec<crate::Record::Entry::Struct> {
+
 	match crate::Plane::Fn::Fn().lock() {
 		Ok(mut Each) => crate::Capture::Ring::Drain::Fn(&mut Each),
 

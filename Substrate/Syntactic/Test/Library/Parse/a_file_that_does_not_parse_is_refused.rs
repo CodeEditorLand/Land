@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Fault = Syntactic::Rust::Fn::Fn("fn broken( {").unwrap_err();
 
 	assert!(matches!(Fault, Syntactic::Fault::SyntacticFaultEnum::Parse(_)), "got {Fault:?}");

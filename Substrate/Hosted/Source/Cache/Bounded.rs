@@ -24,6 +24,7 @@ use bbtree::unsync::BBTreeMap;
 
 /// A bounded least-recently-used memo.
 pub struct CacheBounded<Key:Ord, Value> {
+
 	Capacity:usize,
 
 	Entries:BBTreeMap<Key, (u64, Value)>,
@@ -34,6 +35,7 @@ pub struct CacheBounded<Key:Ord, Value> {
 }
 
 impl<Key:Ord + Clone, Value:Clone> CacheBounded<Key, Value> {
+
 	/// Create an empty memo bounded to `Capacity` entries (at least one).
 	pub fn New(Capacity:usize) -> Self {
 		CacheBounded {

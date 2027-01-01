@@ -33,6 +33,7 @@ pub mod Text;
 /// Typed body of one receipt Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Body {
+
 	/// The invocation that produced this receipt.
 	pub Invocation:super::Invocation::Struct,
 
@@ -45,6 +46,7 @@ pub struct Body {
 
 /// Validates one receipt row body: valid attempt and named single-line evidence.
 pub fn Validate_Receipt(Body:&Body) -> Result<(), String> {
+
 	super::Invocation::Check::Fn(&Body.Invocation)?;
 
 	let Cue_Name = &Body.Invocation.Body.Activation.Body.Cue.Body.Name;

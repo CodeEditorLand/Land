@@ -2,6 +2,7 @@
 
 /// The visitor that replaces the const's single read with its typed block.
 pub(super) struct RewriteReplacer {
+
 	/// The const's name.
 	pub(super) Name:String,
 

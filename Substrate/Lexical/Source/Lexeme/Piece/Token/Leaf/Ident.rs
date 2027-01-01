@@ -1,6 +1,7 @@
 //! # Lexical::Lexeme::Piece::Token::Leaf::Ident: Ident
 
 impl super::TokenLeaf {
+
 	/// Build a synthetic identifier leaf.
 	pub fn Ident(Text:&str) -> Self {
 		Self {

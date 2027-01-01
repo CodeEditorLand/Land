@@ -10,6 +10,7 @@
 
 /// One row with a key and a string value.
 pub trait RowKeyed_Row {
+
 	fn Key(&self) -> &str;
 
 	fn Value(&self) -> &str;

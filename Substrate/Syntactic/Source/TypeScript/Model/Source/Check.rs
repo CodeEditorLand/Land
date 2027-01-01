@@ -13,9 +13,11 @@ pub fn Fn(
 
 	Earlier:&[String],
 ) -> Result<(), String> {
+
 	if Earlier.iter().any(|Each| Each == &Patch.Body.Name) {
 		return Err(format!(
 			"duplicate generated declaration `{}`",
+
 			Patch.Body.Name
 		));
 	}
@@ -24,7 +26,9 @@ pub fn Fn(
 		if !Each.Body.Kind.Value() {
 			return Err(format!(
 				"symbol collision: `{}` is already a {}",
+
 				Patch.Body.Name,
+
 				Each.Body.Kind.Text()
 			));
 		}

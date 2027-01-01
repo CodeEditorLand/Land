@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Items = vec![Summary::Item::New(String::from("mod"), String::from("Alpha"))];
 
 	let Imports = vec![String::from("std::fmt")];
@@ -18,6 +19,7 @@ fn Fn() {
 
 	assert_ne!(
 		One.NoticeID, Other.NoticeID,
+
 		"different bodies have different identities"
 	);
 
@@ -33,6 +35,7 @@ fn Fn() {
 
 	assert_eq!(
 		Item_Links[0].Body.Relation,
+
 		::Carrier::RelationKind::Enum::Contains
 	);
 
@@ -46,6 +49,7 @@ fn Fn() {
 
 	assert_eq!(
 		Import_Links[0].Body.Relation,
+
 		::Carrier::RelationKind::Enum::References
 	);
 }

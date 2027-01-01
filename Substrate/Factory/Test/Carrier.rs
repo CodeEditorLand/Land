@@ -2,9 +2,12 @@
 
 #[test]
 fn Declaration_Row_Is_Canonical_Container() {
+
 	let Row = Factory::Declaration::New(
 		String::from("shape"),
+
 		String::from("X"),
+
 		Vec::new(),
 	);
 

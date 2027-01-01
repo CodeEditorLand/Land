@@ -27,46 +27,86 @@
 // Closed relation family.
 crate::Define_Closed_Module!(
 	RelationKind,
+
 	Default = Owns,
+
 	Owns,
+
 	Derives,
+
 	Encodes,
+
 	Routes,
+
 	Guards,
+
 	Verifies,
+
 	Projects,
+
 	Implements,
+
 	Contains,
+
 	Migrates,
+
 	Profiles,
+
 	Versions,
+
 	Measures,
+
 	Hosts,
+
 	Runs,
+
 	Supports,
+
 	PartOf,
+
 	Provides,
+
 	Requires,
+
 	MapsTo,
+
 	Generates,
+
 	Checks,
+
 	Resolves,
+
 	RefersTo,
+
 	Issues,
+
 	Describes,
+
 	StoredIn,
+
 	Notifies,
+
 	IsA,
+
 	InstanceOf,
+
 	DerivedFrom,
+
 	EmanatesFrom,
+
 	TransformsInto,
+
 	DependsOn,
+
 	EquivalentTo,
+
 	Opposes,
+
 	References
 );
+
 impl RelationKind::Enum {
+
 	/// Whether the relation is a containment relation (Contains or PartOf).
 	pub const fn Is_Containment(self) -> bool {
 		matches!(self, Self::Contains | Self::PartOf)
@@ -75,57 +115,97 @@ impl RelationKind::Enum {
 
 /// A typed relation marker.
 pub trait Relation: 'static {
+
 	/// The closed relation of this marker.
 	const Relation: RelationKind::Enum;
 }
 
 /// Declares one closed relation marker struct.
 macro_rules! Define_Relation {
+
 	($Name:ident, $Relation:ident) => {
 		/// Closed relation marker.
 		#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 		pub struct $Name;
+
 		impl Relation for $Name {
 			const Relation: RelationKind::Enum = RelationKind::Enum::$Relation;
 		}
 	};
 }
+
 Define_Relation!(Owns, Owns);
+
 Define_Relation!(Derives, Derives);
+
 Define_Relation!(Encodes, Encodes);
+
 Define_Relation!(Routes, Routes);
+
 Define_Relation!(Guards, Guards);
+
 Define_Relation!(Verifies, Verifies);
+
 Define_Relation!(Projects, Projects);
+
 Define_Relation!(Implements, Implements);
+
 Define_Relation!(Contains, Contains);
+
 Define_Relation!(Migrates, Migrates);
+
 Define_Relation!(Profiles, Profiles);
+
 Define_Relation!(Versions, Versions);
+
 Define_Relation!(Measures, Measures);
+
 Define_Relation!(Hosts, Hosts);
+
 Define_Relation!(Runs, Runs);
+
 Define_Relation!(Supports, Supports);
+
 Define_Relation!(PartOf, PartOf);
+
 Define_Relation!(Provides, Provides);
+
 Define_Relation!(Requires, Requires);
+
 Define_Relation!(MapsTo, MapsTo);
+
 Define_Relation!(Generates, Generates);
+
 Define_Relation!(Checks, Checks);
+
 Define_Relation!(Resolves, Resolves);
+
 Define_Relation!(RefersTo, RefersTo);
+
 Define_Relation!(Issues, Issues);
+
 Define_Relation!(Describes, Describes);
+
 Define_Relation!(StoredIn, StoredIn);
+
 Define_Relation!(Notifies, Notifies);
+
 Define_Relation!(IsA, IsA);
+
 Define_Relation!(InstanceOf, InstanceOf);
+
 Define_Relation!(DerivedFrom, DerivedFrom);
+
 Define_Relation!(EmanatesFrom, EmanatesFrom);
+
 Define_Relation!(TransformsInto, TransformsInto);
+
 Define_Relation!(DependsOn, DependsOn);
+
 Define_Relation!(EquivalentTo, EquivalentTo);
+
 Define_Relation!(Opposes, Opposes);
+
 Define_Relation!(References, References);
 
 /// The typed relation edge row (canonical Link body).

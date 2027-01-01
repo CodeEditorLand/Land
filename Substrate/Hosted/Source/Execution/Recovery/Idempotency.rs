@@ -20,6 +20,7 @@ use super::Failure_Class;
 Carrier::Define_Closed_Enum!(Idempotency, Labels = ["idempotent", "not-idempotent"], Idempotent, Not_Idempotent);
 
 impl Idempotency {
+
 	/// The lowercase label of this idempotency class.
 	pub const fn as_str(self) -> &'static str {
 		match self {

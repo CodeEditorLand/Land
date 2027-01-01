@@ -22,6 +22,7 @@
 /// Typed metadata inputs of one record family declaration.
 #[derive(Debug, Clone, Copy)]
 pub struct Inputs {
+
 	/// Family name.
 	pub Name:&'static str,
 
@@ -67,11 +68,13 @@ pub struct Inputs {
 
 /// Project one record family declaration to its canonical Ontology TypeDescriptor Container row.
 pub fn Fn(Descriptor:&super::RecordDescriptor) -> Carrier::TypeDescriptor {
+
 	Descriptor.Type.clone()
 }
 
 /// Build the canonical Ontology TypeDescriptor Container row from typed family metadata.
 pub fn Build(Descriptor:Inputs) -> Carrier::TypeDescriptor {
+
 	let Type_ID = format!("Tabular.Family.{}", Descriptor.Name);
 
 	let Table_Name = Descriptor.Table.to_string();
@@ -108,6 +111,7 @@ pub fn Build(Descriptor:Inputs) -> Carrier::TypeDescriptor {
 
 			Facet:Carrier::NoticeFacet::Enum::Identity,
 		},
+
 		Carrier::SlotDescriptor {
 			Slot:Carrier::Slot::Enum::Body,
 
@@ -119,6 +123,7 @@ pub fn Build(Descriptor:Inputs) -> Carrier::TypeDescriptor {
 
 			Facet:Carrier::NoticeFacet::Enum::Metadata,
 		},
+
 		Carrier::SlotDescriptor {
 			Slot:Carrier::Slot::Enum::Facets,
 
@@ -194,61 +199,93 @@ pub fn Build(Descriptor:Inputs) -> Carrier::TypeDescriptor {
 	for (Facet, Name, Value) in [
 		(
 			Carrier::NoticeFacet::Enum::Metadata,
+
 			"Schema",
+
 			Descriptor.Schema.to_string(),
 		),
+
 		(
 			Carrier::NoticeFacet::Enum::Presentation,
+
 			"Title",
+
 			Descriptor.Title.to_string(),
 		),
+
 		(
 			Carrier::NoticeFacet::Enum::Knowledge,
+
 			"Projection",
+
 			Projection,
 		),
+
 		(
 			Carrier::NoticeFacet::Enum::Security,
+
 			"Visibility",
+
 			Descriptor.Visibility.to_string(),
 		),
+
 		(
 			Carrier::NoticeFacet::Enum::Lifecycle,
+
 			"Event",
+
 			if Descriptor.Event {
 				String::from("Event")
 			} else {
 				String::from("Stored")
 			},
 		),
+
 		(
 			Carrier::NoticeFacet::Enum::Composition,
+
 			"Reads",
+
 			Descriptor.Reads.join(","),
 		),
+
 		(
 			Carrier::NoticeFacet::Enum::Diagnostics,
+
 			"Message",
+
 			Descriptor.Message.to_string(),
 		),
+
 		(
 			Carrier::NoticeFacet::Enum::TestEvidence,
+
 			"Check",
+
 			Descriptor.Check.to_string(),
 		),
+
 		(
 			Carrier::NoticeFacet::Enum::Audit,
+
 			"KeyMode",
+
 			Descriptor.Key_Mode.to_string(),
 		),
+
 		(
 			Carrier::NoticeFacet::Enum::Observation,
+
 			"Shard",
+
 			Descriptor.Shard.to_string(),
 		),
+
 		(
 			Carrier::NoticeFacet::Enum::Buffer,
+
 			"Table",
+
 			Table_Name,
 		),
 	] {

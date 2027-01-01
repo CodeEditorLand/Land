@@ -2,9 +2,12 @@
 
 #[test]
 fn Fn() {
+
 	let Out = crate::Stage::TypeScript::Fn::Fn(
 		"const Element = <div />;\nexport const View = Element;\n",
+
 		"Test.tsx",
+
 		&crate::Contract::Options::New::Fn(),
 	)
 	.expect("transform")

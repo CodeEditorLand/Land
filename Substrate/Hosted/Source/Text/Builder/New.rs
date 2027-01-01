@@ -9,6 +9,7 @@
 //! - Empty only; no preloaded text.
 
 impl TextBuilderRow {
+
 	/// An empty builder.
 	pub fn New() -> Self { Self::default() }
 }

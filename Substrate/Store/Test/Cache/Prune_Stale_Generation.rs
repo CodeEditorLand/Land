@@ -13,6 +13,7 @@
 //!   only.
 
 fn Configuration(Directory:PathBuf) -> Configuration::FactScanConfigurationRow {
+
 	Configuration::FactScanConfigurationRow {
 		Enabled:true,
 
@@ -35,6 +36,7 @@ fn Envelope(
 
 	Version:&str,
 ) -> LibraryStore::Cache::FactScan::Record::Envelope {
+
 	LibraryStore::Cache::FactScan::Record::Envelope {
 		Schema:Hosted::FactScan::Schema.to_string(),
 
@@ -56,6 +58,7 @@ fn Envelope(
 
 #[test]
 fn Fn() {
+
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "prune-stale");
 
 	let Cache = Root.join("cache");
@@ -92,7 +95,9 @@ fn Fn() {
 
 			for (Key, Record, Written) in [
 				("current", Current, 100u64),
+
 				("raw", Raw, 200u64),
+
 				("stale", Stale, 300u64),
 			] {
 				let Value = LibraryStore::Cache::FactScan::Record::Wrap(
@@ -126,6 +131,7 @@ fn Fn() {
 
 	assert_eq!(
 		Session.Keys().expect("keys"),
+
 		vec![String::from("current"), String::from("raw")]
 	);
 

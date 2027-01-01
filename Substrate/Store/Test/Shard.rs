@@ -1119,11 +1119,13 @@ fn Merkle_Roots_Are_Deterministic_Per_Shard_And_Match_Full_Verify() {
 
 	assert_eq!(
 		Shard::Merkle::Changed_Shards(&Changed_Roots, &Roots_After_Derived),
+
 		vec!["Derived"]
 	);
 
 	assert_ne!(
 		Shard::Merkle::Root_All(&At).expect("store root after derived"),
+
 		Root_All
 	);
 

@@ -8,6 +8,7 @@
 
 #[test]
 fn Fn() {
+
 	let Row = Change::Type {
 		Path:String::from("Substrate/Store/Source/Library.rs"),
 
@@ -42,6 +43,7 @@ fn Fn() {
 	assert_eq!(
 		LibraryStore::Foundation::Family::Codec::Decode::<Change::Type>(&Encoded)
 			.expect("decode"),
+
 		Row
 	);
 
@@ -49,13 +51,17 @@ fn Fn() {
 
 	Write_Raw(
 		&Legacy,
+
 		&Row.Key(),
+
 		&serde_json::to_vec(&Row).expect("legacy json"),
 	);
 
 	assert_eq!(
 		Change::Read(&Legacy).expect("legacy read"),
+
 		vec![Row],
+
 		"legacy JSON rows stay readable until republish"
 	);
 
@@ -65,6 +71,7 @@ fn Fn() {
 }
 
 fn Raw_Row(At:&std::path::Path, Key:&str) -> Vec<u8> {
+
 	let Db = Database::open(At).expect("open");
 
 	let Read = Db.begin_read().expect("read");
@@ -82,6 +89,7 @@ fn Raw_Row(At:&std::path::Path, Key:&str) -> Vec<u8> {
 }
 
 fn Write_Raw(At:&std::path::Path, Key:&str, Bytes:&[u8]) {
+
 	let Db = Database::create(At).expect("create");
 
 	let Write = Db.begin_write().expect("write");
@@ -98,6 +106,7 @@ fn Write_Raw(At:&std::path::Path, Key:&str, Bytes:&[u8]) {
 }
 
 use LibraryStore::Knowledge::Change;
+
 use redb::{Database, ReadableDatabase, ReadableTable};
 
 use crate::Support::Shared::Scratch::Fn as Scratch;

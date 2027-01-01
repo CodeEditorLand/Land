@@ -11,6 +11,7 @@
 
 /// Parse the variant from its declared literal.
 pub fn Fn(Name:&str) -> Option<super::ActivationReason> {
+
 	match Name {
 		"requested" => Some(super::ActivationReason::Requested),
 

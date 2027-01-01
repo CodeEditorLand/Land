@@ -15,6 +15,7 @@
 
 /// Reads `Coverage.json` and extracts its top-level `observed` array.
 pub fn Fn(Path:&Path) -> Result<BBTreeSet<String>, super::Error::CoverageErrorEnum> {
+
 	let Text = crate::File::Read::Fn(Path).map_err(super::Error::CoverageErrorEnum::Read)?;
 
 	let Value =

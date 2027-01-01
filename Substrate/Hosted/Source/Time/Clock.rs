@@ -26,6 +26,7 @@
 
 /// Injectable clock: wall-clock epoch readings plus monotonic uptime.
 pub trait Clock: Send + Sync {
+
 	/// Whole milliseconds since the Unix epoch (wall-clock, may jump).
 	fn Wall_Millis(&self) -> u64;
 
@@ -52,6 +53,7 @@ pub trait Clock: Send + Sync {
 }
 
 impl<T:Clock + ?Sized> Clock for std::sync::Arc<T> {
+
 	fn Wall_Millis(&self) -> u64 { (**self).Wall_Millis() }
 
 	fn Wall_Nanos(&self) -> u128 { (**self).Wall_Nanos() }

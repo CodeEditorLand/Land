@@ -71,6 +71,7 @@ pub mod Log;
 /// Severity levels in increasing order of importance.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Severity {
+
 	Debug,
 
 	Info,
@@ -81,6 +82,7 @@ pub enum Severity {
 }
 
 impl Severity {
+
 	/// Canonical lowercase severity word used in JSON and the text prefix.
 	pub fn As_Str(self) -> &'static str {
 		match self {
@@ -193,6 +195,7 @@ Define_Diagnostic_Codes! {
 /// event.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Correlation {
+
 	pub SessionID: Option<String>,
 
 	pub RunID: Option<String>,
@@ -202,14 +205,19 @@ pub struct Correlation {
 
 // Carrier subject Kind for one diagnostic correlation row.
 Carrier::Define_Container_Kind!(CorrelationKind, "DiagnosticCorrelation", Correlation);
+
 /// Canonical Container row carrying one diagnostic correlation row as its Body.
 pub type CorrelationContainer = Carrier::Container<CorrelationKind>;
+
 /// Canonical Item-role alias for one diagnostic correlation row Container row.
 pub type CorrelationNotice = Carrier::Notice<CorrelationKind>;
+
 impl Correlation {
+
 	/// Wraps one diagnostic correlation row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> CorrelationContainer {
 		CorrelationContainer::From_Body(NoticeID.into(), self.clone())
@@ -219,6 +227,7 @@ impl Correlation {
 /// Bounds applied by one registry.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Limits {
+
 	pub Code: usize,
 
 	pub Recent: usize,
@@ -233,6 +242,7 @@ pub struct Limits {
 }
 
 impl Default for Limits {
+
 	fn default() -> Self {
 		Limits {
 			Code: MAXIMUM_DIAGNOSTIC_CODE,
@@ -253,6 +263,7 @@ impl Default for Limits {
 /// One normalized diagnostic event.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Record {
+
 	pub TimestampMillis: u64,
 
 	pub Severity: Severity,
@@ -268,14 +279,19 @@ pub struct Record {
 
 // Carrier subject Kind for one normalized diagnostic event row.
 Carrier::Define_Container_Kind!(DiagnosticKind, "Diagnostic", Record);
+
 /// Canonical Container row carrying one diagnostic record as its Body.
 pub type DiagnosticContainer = Carrier::Container<DiagnosticKind>;
+
 /// Canonical Item-role alias for one diagnostic Container row.
 pub type DiagnosticNotice = Carrier::Notice<DiagnosticKind>;
+
 impl Record {
+
 	/// Wraps this diagnostic record in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> DiagnosticContainer {
 		DiagnosticContainer::From_Body(NoticeID.into(), self.clone())
@@ -285,6 +301,7 @@ impl Record {
 /// Defensive snapshot of one registry.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Snapshot {
+
 	pub Total: u64,
 
 	pub Dropped: u64,
@@ -298,14 +315,19 @@ pub struct Snapshot {
 
 // Carrier subject Kind for one diagnostic registry snapshot row.
 Carrier::Define_Container_Kind!(SnapshotKind, "DiagnosticSnapshot", Snapshot);
+
 /// Canonical Container row carrying one diagnostic registry snapshot row as its Body.
 pub type SnapshotContainer = Carrier::Container<SnapshotKind>;
+
 /// Canonical Item-role alias for one diagnostic registry snapshot row Container row.
 pub type SnapshotNotice = Carrier::Notice<SnapshotKind>;
+
 impl Snapshot {
+
 	/// Wraps one diagnostic registry snapshot row in one canonical Container row.
 	pub fn Into_Container(
 		&self,
+
 		NoticeID: impl Into<String>,
 	) -> SnapshotContainer {
 		SnapshotContainer::From_Body(NoticeID.into(), self.clone())
@@ -314,6 +336,7 @@ impl Snapshot {
 
 /// Bounded diagnostic recorder with ambient correlation.
 pub struct Registry {
+
 	Total: u64,
 
 	Dropped: u64,
@@ -328,6 +351,7 @@ pub struct Registry {
 }
 
 impl Registry {
+
 	/// Create an empty registry with the default bounds.
 	pub const fn New() -> Self {
 		Registry {
@@ -474,6 +498,7 @@ impl Registry {
 
 /// Render one record as a single-line canonical JSON object.
 pub fn Render_JSON(Record: &Record) -> String {
+
 	let mut Out = String::from("{\"timestampMillis\":");
 
 	Out.push_str(&Record.TimestampMillis.to_string());
@@ -521,9 +546,12 @@ pub fn Render_JSON(Record: &Record) -> String {
 
 /// Render one record as a human-readable `[SEVERITY] code "message" ...` line.
 pub fn Render_Text(Record: &Record) -> String {
+
 	let mut Parts: Vec<String> = vec![
 		format!("[{}]", Record.Severity.As_Str().to_uppercase()),
+
 		Record.Code.As_Str().to_string(),
+
 		Quote(&Record.Message),
 	];
 
@@ -553,6 +581,7 @@ pub fn Render_Text(Record: &Record) -> String {
 static GLOBAL: Mutex<Registry> = Mutex::new(Registry::New());
 
 fn Lock() -> MutexGuard<'static, Registry> {
+
 	match GLOBAL.lock() {
 		Ok(Guard) => Guard,
 
@@ -562,6 +591,7 @@ fn Lock() -> MutexGuard<'static, Registry> {
 
 /// Record one event in the process-global registry.
 pub fn Record(Code: Code, Message: &str, Fields: &[(&str, &str)]) -> Record {
+
 	Lock().Record(Code, Message, Fields)
 }
 
@@ -572,6 +602,7 @@ pub fn With_Correlation<Result>(
 
 	Action: impl FnOnce(&mut Registry) -> Result,
 ) -> Result {
+
 	Lock().With_Correlation(Correlation, Action)
 }
 
@@ -582,6 +613,7 @@ pub fn Read() -> Snapshot { Lock().Read() }
 pub fn Reset() { Lock().Reset(); }
 
 fn Bound_Text(Value: &str, Maximum: usize) -> String {
+
 	Value.chars().take(Maximum).collect()
 }
 
@@ -590,6 +622,7 @@ fn Normalize_Identifier(
 
 	Maximum: usize,
 ) -> Option<String> {
+
 	let Text = Value.as_deref()?;
 
 	let Bounded = Bound_Text(Text, Maximum);
@@ -604,6 +637,7 @@ fn Merge_Correlation(
 
 	Maximum: usize,
 ) -> Correlation {
+
 	Correlation {
 		SessionID: Normalize_Identifier(&Explicit.SessionID, Maximum)
 			.or_else(|| Normalize_Identifier(&Ambient.SessionID, Maximum)),
@@ -621,6 +655,7 @@ fn Normalize_Fields(
 
 	Limits: Limits,
 ) -> Vec<(String, String)> {
+
 	let mut Normalized: Vec<(String, String)> = Vec::new();
 
 	for (Raw_Key, Raw_Value) in Fields {
@@ -629,16 +664,19 @@ fn Normalize_Fields(
 		}
 
 		if Raw_Key.is_empty()
+
 			|| *Raw_Key == "__proto__"
 			|| *Raw_Key == "constructor"
 			|| *Raw_Key == "prototype"
 			|| Normalized.iter().any(|(Key, _)| Key.as_str() == *Raw_Key)
+
 		{
 			continue;
 		}
 
 		Normalized.push((
 			Bound_Text(Raw_Key, Limits.FieldText),
+
 			Bound_Text(Raw_Value, Limits.FieldText),
 		));
 	}
@@ -649,6 +687,7 @@ fn Normalize_Fields(
 }
 
 fn Push_Correlation_JSON(Out: &mut String, Key: &str, Value: &Option<String>) {
+
 	if let Some(Text) = Value {
 		Out.push(',');
 
@@ -661,6 +700,7 @@ fn Push_Correlation_JSON(Out: &mut String, Key: &str, Value: &Option<String>) {
 }
 
 fn Quote(Value: &str) -> String {
+
 	serde_json::to_string(Value).unwrap_or_else(|_| String::from("\"\""))
 }
 
@@ -688,6 +728,7 @@ mod Test {
 
 			assert!(matches!(
 				Entry.Default_Severity(),
+
 				Severity::Debug
 					| Severity::Info
 					| Severity::Warn
@@ -702,6 +743,7 @@ mod Test {
 
 			assert_eq!(
 				Registry_Entry.Code.Default_Severity(),
+
 				Registry_Entry.Severity
 			);
 
@@ -724,7 +766,9 @@ mod Test {
 		for Index in 0..5 {
 			Registry.Record(
 				Code::MistMalformedReply,
+
 				&format!("event {Index}"),
+
 				&[("method", "getThing")],
 			);
 		}
@@ -745,6 +789,7 @@ mod Test {
 
 		assert_eq!(
 			Snapshot.Counters,
+
 			vec![(Code::MistMalformedReply, 5), (Code::MistRequestTimeout, 2)]
 		);
 
@@ -776,7 +821,9 @@ mod Test {
 
 		let Outer = Correlation {
 			SessionID: Some("session-1".into()),
+
 			RunID: Some("run-1".into()),
+
 			RequestID: None,
 		};
 
@@ -789,6 +836,7 @@ mod Test {
 					RunID: None,
 					RequestID: Some("request-9".into()),
 				},
+
 				|Registry| {
 					Registry.Record(Code::MistRequestTimeout, "inner", &[]);
 				},
@@ -803,11 +851,13 @@ mod Test {
 
 		assert_eq!(
 			Snapshot.Recent[0].Correlation.SessionID.as_deref(),
+
 			Some("session-1")
 		);
 
 		assert_eq!(
 			Snapshot.Recent[0].Correlation.RunID.as_deref(),
+
 			Some("run-1")
 		);
 
@@ -815,16 +865,19 @@ mod Test {
 
 		assert_eq!(
 			Snapshot.Recent[1].Correlation.SessionID.as_deref(),
+
 			Some("session-1")
 		);
 
 		assert_eq!(
 			Snapshot.Recent[1].Correlation.RunID.as_deref(),
+
 			Some("run-1")
 		);
 
 		assert_eq!(
 			Snapshot.Recent[1].Correlation.RequestID.as_deref(),
+
 			Some("request-9")
 		);
 
@@ -849,12 +902,15 @@ mod Test {
 
 			Correlation: Correlation {
 				SessionID: Some("session-1".into()),
+
 				RunID: Some("run-2".into()),
+
 				RequestID: None,
 			},
 
 			Fields: vec![
 				("method".into(), "getThing".into()),
+
 				("id".into(), "7".into()),
 			],
 		};
@@ -868,16 +924,19 @@ mod Test {
 
 		assert_eq!(
 			Parsed["message"],
+
 			serde_json::Value::String(Record.Message.clone())
 		);
 
 		assert_eq!(
 			Parsed["severity"],
+
 			serde_json::Value::String(String::from("warn"))
 		);
 
 		assert_eq!(
 			Parsed["code"],
+
 			serde_json::Value::String(Record.Code.As_Str().to_string())
 		);
 
@@ -885,11 +944,13 @@ mod Test {
 
 		assert_eq!(
 			Parsed["fields"]["id"],
+
 			serde_json::Value::String(String::from("7"))
 		);
 
 		assert_eq!(
 			Parsed["fields"]["method"],
+
 			serde_json::Value::String(String::from("getThing"))
 		);
 
@@ -907,6 +968,7 @@ mod Test {
 
 		let Bare = Record {
 			Correlation: Correlation::default(),
+
 			Fields: Vec::new(),
 			..Record
 		};
@@ -931,11 +993,16 @@ mod Test {
 		let Fields = Normalize_Fields(
 			&[
 				("zeta", "123456"),
+
 				("alpha", "ok"),
+
 				("alpha", "duplicate"),
+
 				("beta", "third"),
+
 				("__proto__", "forbidden"),
 			],
+
 			Limits,
 		);
 
@@ -958,7 +1025,9 @@ mod Test {
 
 		let Record = super::Record(
 			Code::BridgeHandlerFailed,
+
 			"handler threw",
+
 			&[("channel", "sky://a")],
 		);
 

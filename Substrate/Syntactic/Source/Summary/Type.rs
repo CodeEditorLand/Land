@@ -17,6 +17,7 @@ pub mod New;
 /// Typed body of one source-file summary Container row.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Body {
+
 	/// `Rust` or `TypeScript`.
 	pub Language:String,
 
@@ -32,6 +33,7 @@ pub struct Body {
 
 /// Validates one source-file summary row body.
 pub fn Validate_Summary(Body:&Body) -> Result<(), String> {
+
 	if Body.Language.trim().is_empty() {
 		return Err(String::from("summary: language must be stated"));
 	}
@@ -46,6 +48,7 @@ pub type SyntacticSummaryRow = ::Carrier::Container<SummaryKind>;
 
 /// Canonical Contains links from one summary row to each declared item row.
 pub fn Item_Links(Summary:&SyntacticSummaryRow) -> Vec<::Carrier::Link<::Carrier::Contains>> {
+
 	Summary
 		.Body
 		.Items
@@ -53,7 +56,9 @@ pub fn Item_Links(Summary:&SyntacticSummaryRow) -> Vec<::Carrier::Link<::Carrier
 		.map(|Each| {
 			::Carrier::Link::New(
 				Summary.NoticeID.clone(),
+
 				Each.NoticeID.clone(),
+
 				String::from("declares"),
 			)
 		})
@@ -64,6 +69,7 @@ pub fn Item_Links(Summary:&SyntacticSummaryRow) -> Vec<::Carrier::Link<::Carrier
 pub fn Import_Links(
 	Summary:&SyntacticSummaryRow,
 ) -> Vec<::Carrier::Link<::Carrier::References>> {
+
 	Summary
 		.Body
 		.Imports
@@ -71,7 +77,9 @@ pub fn Import_Links(
 		.map(|Each| {
 			::Carrier::Link::New(
 				Summary.NoticeID.clone(),
+
 				Each.clone(),
+
 				String::from("import"),
 			)
 		})

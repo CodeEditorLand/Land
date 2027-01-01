@@ -24,24 +24,37 @@
 // Closed placeholder state family.
 crate::Define_Closed_Module!(
 	PlaceholderState,
+
 	Default = Reserved,
+
 	Reserved,
+
 	Planned,
+
 	Missing,
+
 	Stub,
+
 	Unresolved,
+
 	Deferred,
+
 	FallbackOnly,
+
 	Resolved
 );
+
 impl PlaceholderState::Enum {
+
 	/// Whether the hole is resolved.
 	pub const fn Is_Resolved(self) -> bool { matches!(self, Self::Resolved) }
+
 	/// Whether the hole is an unresolved absence state (Missing, Stub,
 	/// Unresolved, Deferred or FallbackOnly).
 	pub const fn Is_Unresolved(self) -> bool {
 		matches!(
 			self,
+
 			Self::Missing
 				| Self::Stub
 				| Self::Unresolved
@@ -49,20 +62,29 @@ impl PlaceholderState::Enum {
 				| Self::FallbackOnly
 		)
 	}
+
 	/// Whether gates count this state as Missing/Stub.
 	pub const fn Is_Missing_Or_Stub(self) -> bool {
 		matches!(self, Self::Missing | Self::Stub)
 	}
+
 	/// Portable state score (0..=100); unresolved absence states score 0..=25.
 	pub const fn Score(self) -> u8 {
 		match self {
 			Self::Reserved => 10,
+
 			Self::Planned => 20,
+
 			Self::Missing => 0,
+
 			Self::Stub => 25,
+
 			Self::Unresolved => 0,
+
 			Self::Deferred => 10,
+
 			Self::FallbackOnly => 60,
+
 			Self::Resolved => 100,
 		}
 	}

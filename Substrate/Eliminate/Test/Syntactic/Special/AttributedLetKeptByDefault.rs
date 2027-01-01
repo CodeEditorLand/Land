@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert!(
 		Transform::Apply::Preserve::Fn(
 			r#"fn f() {
@@ -14,6 +15,7 @@ fn Fn() {
 		)
 		.unwrap()
 		.is_none(),
+
 		"attributed let should not be inlined by default"
 	);
 }

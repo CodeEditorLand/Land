@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	assert!(Identity::Sealed::Fn("row", "id", "d", "d").is_ok());
 
 	let Fault = Identity::Sealed::Fn("row", "id", "a", "b").unwrap_err();

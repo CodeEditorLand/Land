@@ -1,6 +1,7 @@
 //! # Cfg::Cfg::Flag: Cfg::Flag
 
 impl Cfg {
+
 	/// Add a bare flag.
 	pub fn Flag(&mut self, Name:&str) -> &mut Self {
 		if !Name.is_empty() {

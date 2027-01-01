@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let At = Scratch("transition-empty");
 
 	StateFamily::Write(&At, &[Family("QuietState", "vs/quiet.ts", &["Idle"])])
@@ -16,6 +17,7 @@ fn Fn() {
 		Transition::Derive::Candidates::Fn(&At, "QuietState")
 			.expect("derives candidates")
 			.is_empty(),
+
 		"no events in the module, no candidates"
 	);
 

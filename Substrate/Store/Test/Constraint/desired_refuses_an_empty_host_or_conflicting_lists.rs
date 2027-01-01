@@ -7,6 +7,7 @@
 
 #[test]
 fn Fn() {
+
 	let Fixture = Fixture::New("refusals");
 
 	let Store = Fixture.Store();
@@ -36,6 +37,7 @@ fn Fn() {
 
 	assert!(
 		Error.contains("Window"),
+
 		"error names the conflicting id: {Error}"
 	);
 }

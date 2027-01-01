@@ -22,10 +22,12 @@ Carrier::Define_Container_Kind!(DescriptorKind, "SchemaDescriptor", Descriptor);
 
 /// Canonical Container row carrying one routing schema descriptor as its Body.
 pub type DescriptorContainer = Carrier::Container<DescriptorKind>;
+
 /// Canonical Item-role alias for one routing schema descriptor Container row.
 pub type DescriptorNotice = Carrier::Notice<DescriptorKind>;
 
 impl Descriptor {
+
 	/// Wraps this descriptor in one canonical Container row with its identity.
 	pub fn Into_Container(&self, NoticeID:impl Into<String>) -> DescriptorContainer {
 		DescriptorContainer::From_Body(NoticeID.into(), self.clone())

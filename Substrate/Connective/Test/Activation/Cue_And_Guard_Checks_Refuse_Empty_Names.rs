@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert!(
 		Cue::Check::Fn(&Cue::New::Fn("", Machine::ActivationMachine::Build)).is_err()
 	);

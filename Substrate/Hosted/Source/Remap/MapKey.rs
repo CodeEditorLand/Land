@@ -13,6 +13,7 @@
 
 /// An opaque key projection.
 pub struct MapKey<K, D, F> {
+
 	Map:F,
 
 	Marker:PhantomData<fn(&K) -> D>,
@@ -21,9 +22,13 @@ pub struct MapKey<K, D, F> {
 impl<K, D, F> MapKey<K, D, F>
 where
 	K: Key,
+
 	D: Key,
+
 	F: Fn(&K) -> Result<D, ProjectError>,
+
 {
+
 	/// Wraps one key projection.
 	pub fn New(Map:F) -> Self { Self { Map, Marker:PhantomData } }
 }
@@ -31,9 +36,13 @@ where
 impl<K, D, F> RemapDescriptor for MapKey<K, D, F>
 where
 	K: Key,
+
 	D: Key,
+
 	F: Fn(&K) -> Result<D, ProjectError>,
+
 {
+
 	type SourceKey = K;
 
 	type DestinationKey = D;

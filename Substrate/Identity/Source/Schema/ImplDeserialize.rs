@@ -10,6 +10,7 @@
 //! - Accepts only what `Type::Fn` accepts.
 
 impl<'De> Deserialize<'De> for IdentitySchema {
+
 	fn deserialize<Each:Deserializer<'De>>(
 		Deserializer:Each,
 	) -> Result<IdentitySchema, Each::Error> {

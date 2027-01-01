@@ -9,6 +9,7 @@
 //! - Fixed at 2.
 
 impl IdentitySchema {
+
 	/// The schema a new capture writes.
 	pub const Current:IdentitySchema = IdentitySchema(2);
 }

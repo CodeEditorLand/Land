@@ -27,6 +27,7 @@
 /// `option_env!("X")`, `env!("X")`, `env::var("X")`, `process.env["X"]` and
 /// `process.env.X`.
 pub fn Fn(Text:&str, Prefixes:&[&str], Into:&mut BBTreeSet<String>) {
+
 	for Marker in ["option_env!(\"", "env!(\"", "env::var(\"", "process.env[\""]
 	{
 		let mut Rest = Text;
@@ -76,15 +77,20 @@ pub fn Read(
 
 	Into:&mut BBTreeSet<String>,
 ) -> io::Result<()> {
+
 	let File = std::fs::File::open(Path)?;
 
 	let mut Reader = std::io::BufReader::new(File);
 
 	let Markers:Vec<(Vec<char>, bool)> = [
 		("option_env!(\"", true),
+
 		("env!(\"", true),
+
 		("env::var(\"", true),
+
 		("process.env[\"", true),
+
 		("process.env.", false),
 	]
 	.iter()

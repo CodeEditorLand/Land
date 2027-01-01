@@ -12,6 +12,7 @@
 
 #[test]
 fn Fn() {
+
 	let Out = Anonymous();
 
 	assert!(Out.Body.Sender.is_empty());

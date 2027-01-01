@@ -25,11 +25,16 @@ use Carrier::{
 };
 
 fn Descriptor() -> TypeDescriptor {
+
 	TypeDescriptor::New(
 		String::from("Type:Container"),
+
 		String::from("Container"),
+
 		TypeFamily::Enum::Structure,
+
 		TypeCategory::Enum::Container,
+
 		MetaType::Enum::Structure,
 	)
 	.With_Role(TypeRole::Enum::Container)
@@ -38,6 +43,7 @@ fn Descriptor() -> TypeDescriptor {
 
 #[test]
 fn Require_Classification_For_Universal_Type_And_Profiles() {
+
 	let Descriptor = Descriptor();
 
 	let View = UniversalType::New(Descriptor.clone());
@@ -71,6 +77,7 @@ fn Require_Classification_For_Universal_Type_And_Profiles() {
 
 	let Empty = UniversalType::From_Body(
 		String::from("Universal:empty"),
+
 		UniversalTypeRow::Struct::default(),
 	);
 

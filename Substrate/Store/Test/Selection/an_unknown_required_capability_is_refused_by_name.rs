@@ -7,22 +7,27 @@
 
 #[test]
 fn Fn() {
+
 	let (Compositions, Capabilities) = Row();
 
 	let Error = LibraryStore::Contract::Selection::Derive::Fn(
 		&Wanted("Desktop", &["MissingCapability"], &[]),
+
 		&Compositions,
+
 		&Capabilities,
 	)
 	.expect_err("no composition provides MissingCapability");
 
 	assert!(
 		Error.contains("MissingCapability"),
+
 		"error names the missing capability: {Error}"
 	);
 
 	assert!(
 		Error.contains("Desktop+Sky") && Error.contains("Headless"),
+
 		"error lists the compositions tried: {Error}"
 	);
 }

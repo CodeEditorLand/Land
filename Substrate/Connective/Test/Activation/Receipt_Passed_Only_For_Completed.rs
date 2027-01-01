@@ -2,15 +2,19 @@
 
 #[test]
 fn Fn() {
+
 	let Attempt = Invocation::New::Fn(Activation::New::Fn(
 		Cue::New::Fn("build.cell", Machine::ActivationMachine::Build),
+
 		Guard::New::Fn("allowed", true),
 	));
 
 	assert!(
 		Receipt::Passed::Fn(&Receipt::New::Fn(
 			Attempt.clone(),
+
 			Outcome::ActivationOutcomeEnum::Completed,
+
 			"ok"
 		))
 	);
@@ -18,7 +22,9 @@ fn Fn() {
 	assert!(
 		!Receipt::Passed::Fn(&Receipt::New::Fn(
 			Attempt.clone(),
+
 			Outcome::ActivationOutcomeEnum::Refused,
+
 			"no"
 		))
 	);
@@ -26,7 +32,9 @@ fn Fn() {
 	assert!(
 		!Receipt::Passed::Fn(&Receipt::New::Fn(
 			Attempt,
+
 			Outcome::ActivationOutcomeEnum::Failed,
+
 			"err"
 		))
 	);

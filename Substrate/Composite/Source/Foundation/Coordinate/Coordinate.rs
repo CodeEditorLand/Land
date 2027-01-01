@@ -40,12 +40,14 @@ pub mod Validate;
 /// Typed body of one coordinate Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Body {
+
 	/// Path segments from the root to the addressed material.
 	pub Segments:Vec<String>,
 }
 
 /// Validates one coordinate row body.
 pub fn Validate_Coordinate(Body:&Body) -> Result<(), String> {
+
 	for Segment in &Body.Segments {
 		if Segment.is_empty() {
 			return Err(String::from("materia coordinate has an empty segment"));

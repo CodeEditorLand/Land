@@ -1,6 +1,7 @@
 //! # Lexical::Lexeme::Piece::Token::Leaf::Token_Punct: Token_Punct
 
 impl super::TokenLeaf {
+
 	/// Build a leaf from a proc-macro punctuation token.
 	pub fn Token_Punct(Text:String, Span:Span, Joint:bool) -> Self {
 		Self { Joint, Kind:Kind::Punct, Span, Text }

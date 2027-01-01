@@ -30,11 +30,14 @@
 pub fn Fn(
 	Configuration:&Hosted::FactScan::Configuration::FactScanConfigurationRow,
 ) -> Result<bool, String> {
+
 	let Path = super::Path::Fn(Configuration);
 
 	let Outcome = crate::Derived::Compact::Schedule::Fn(
 		&Path,
+
 		"fact-cache",
+
 		&crate::Derived::Compact::Policy::Default(),
 	)?;
 

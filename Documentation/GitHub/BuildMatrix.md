@@ -8,23 +8,21 @@ across all Elements in the [`Land`][Land] 🏞️ monorepo.
 [`Echo`][Echo] 📣, [`Exchange`][Exchange] 🔁, [`Grove`][Grove] 🌳,
 [`Maintain`][Maintain] 💪🏻, [`Mist`][Mist] 🌫️, [`Mountain`][Mountain] ⛰️,
 [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃, [`Sky`][Sky] 🌌, [`Vine`][Vine] 🌿,
-[`Wind`][Wind] 🍃, and [`Worker`][Worker] 🍩. There is no
+[`Water`][Water] 💧, [`Wind`][Wind] 🍃, and [`Worker`][Worker] 🍩. There is no
 `Output` Element: [`Rest`][Rest] ⛱️ owns the compiled VS Code tree.
 [`Cocoon`][Cocoon] 🦋 is the default single-process `Node.js` host of the
 vanilla VS Code `extensionHostProcess.js`; [`Grove`][Grove] 🌳 is the
 `Rust`/`WASM` extension host (`Wasmtime` sandbox); [`Wind`][Wind] 🍃 is the
-`Electron`→`Tauri` compatibility layer; the retired `Element/Water` archive was
-deleted;
+`Electron`→`Tauri` compatibility layer; [`Water`][Water] 💧 is a retired
+research archive excluded from the root Cargo workspace;
 [`Maintain`][Maintain] 💪🏻 `Codegen Protocol`, `Codegen Surface` and
 `Codegen LanguageFeatureSurface` emit
 `Element/Mountain/Configuration/Generated/Surface/` and
 `Element/Vine/Configuration/Generated/`, while `Codegen Reverse` and
 `Codegen MainThreadProtocol` emit `Element/Cocoon/Source/Protocol/Generated/`.
 Telemetry is `OTLP`-only and development opt-in. [`Vine`][Vine] 🌿 gRPC is
-loopback
-
-- token + optional TLS. Builds are single-Variant:
-  `Maintain Build --Variant <name>` or `Maintain Build --Profile <name>`.
+loopback + token + optional TLS. Builds are single-Variant:
+`Maintain Build --Variant <name>` or `Maintain Build --Profile <name>`.
 
 ---
 
@@ -49,11 +47,11 @@ loopback
   `Representative_Of`/`Validate`); each fixes the `Shell`, `Workbench`,
   `ExtensionHost`, `Transport` and `Compile` dimensions.
 - **Profiles** - `Common::Domain::Route::Profiles::Const` (48 rows in
-  `Profiles.rs`), each mapped onto one preset. Every route generates a base build
-  and a separate `-reactor` variation. `Maintain Build --Profile <name>` selects
-  one. `Element/Vine/Configuration/Source/Route/Table/Routes.rs` is a derived
-  const-fn view, not a hand table. The generated
-  [`Build Manual`](../Manual/README.md) lists every profile and its operating
+  `Profiles.rs`), each mapped onto one preset. Every route generates a base
+  build and a separate `-reactor` variation. `Maintain Build --Profile <name>`
+  selects one. `Element/Vine/Configuration/Source/Route/Table/Routes.rs` is a
+  derived const-fn view, not a hand table. The generated
+  [`Build Manual`][BuildManualDoc] lists every profile and its operating
   conditions.
 - **Overlays** - the `.env.Land*` files loaded by
   `Substrate/Compositional/Source/Environment/Resolve/Resolve_Files.rs`. Flavor
@@ -91,7 +89,7 @@ published with zero assets; built binaries and application assets are attached
 later to the same release. No release is named after a date or version, and a
 new build does not create a new release. Shell variants, flavor overlays, route
 presets and generated `cargo land-<profile>` aliases select a build but are not
-release channels. See [ReleaseChannels.md](ReleaseChannels.md).
+release channels. See [ReleaseChannels.md][ReleaseChannelsDoc].
 
 | Element                   | Language         | Build System                                        | How It Reads Env Vars                                                                                                               |
 | ------------------------- | ---------------- | --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
@@ -102,7 +100,7 @@ release channels. See [ReleaseChannels.md](ReleaseChannels.md).
 | [`Echo`][Echo] 📣         | `Rust`           | `build.rs` + `Cargo`                                | `rustc-env` + `--cfg` feature flags                                                                                                 |
 | [`Exchange`][Exchange] 🔁 | `Rust`           | `build.rs` + `Cargo`                                | Identity build: `rustc-env` `LAND_BUILD_IDENTITY`, no tier env                                                                      |
 | [`Grove`][Grove] 🌳       | `Rust`           | `build.rs` + `Cargo`                                | `rustc-env` + `--cfg` feature flags                                                                                                 |
-| [`Maintain`][Maintain] 💪🏻 | `Rust`           | `build.rs` + `Cargo`                                | Resolves `.env.Land*` at runtime through `CodegenProduct::Product::Environment`; `LAND_BUILD_IDENTITY`                                     |
+| [`Maintain`][Maintain] 💪🏻 | `Rust`           | `build.rs` + `Cargo`                                | Resolves `.env.Land*` at runtime through `CodegenProduct::Product::Environment`; `LAND_BUILD_IDENTITY`                              |
 | [`Mist`][Mist] 🌫️         | `Rust`           | `build.rs` + `Cargo`                                | Runtime env (`MistDNS`, ports)                                                                                                      |
 | [`Mountain`][Mountain] ⛰️ | `Rust`           | `Element/Mountain/Configuration/Build.rs` + `Cargo` | `LandPreset` at build; `Tier*`/`Product*` via the generated `LandFixTier` table and runtime env; `Network*` via `option_env!`       |
 | [`Rest`][Rest] ⛱️         | `Rust`           | `build.rs` + `Cargo`                                | Runtime `Product`, `ProductFlavor`, `Clean`, `Disable`, `DisableUIFixes`, `SourceMaps`, `Minify`, `StripComments`, `Mangle`, `Lean` |
@@ -129,10 +127,11 @@ graph TB
     Resolve --> Vine["Vine"]
 ```
 
-- `Maintain Build` resolves the files through `CodegenProduct::Product::Environment`,
-  which calls `Compositional::Environment::Resolve::Resolve_Map`. The resolver
-  merges the root file, the production root, each domain overlay and its
-  production sibling, then the accepted caller variables.
+- `Maintain Build` resolves the files through
+  `CodegenProduct::Product::Environment`, which calls
+  `Compositional::Environment::Resolve::Resolve_Map`. The resolver merges the
+  root file, the production root, each domain overlay and its production
+  sibling, then the accepted caller variables.
 - `Tier*` values are compile-time `env!` constants (emitted by the build script
   from the `.env.Land*` files) with runtime `std::env::var` overrides. No
   `Tier*` value currently activates a `Cargo` feature:
@@ -171,19 +170,19 @@ Variables are grouped by domain:
 - Define the application name, version, and identity.
 - Shared across all Elements as the single source of truth for product metadata.
 
-| Variable                       | Default          | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| :----------------------------- | :--------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ProductApplicationName`       | `fiddee`         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `ProductCommit`                | `dev`            |                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `ProductDataFolderName`        | `.fiddee`        |                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `ProductEmbedderIdentifier`    | `fiddee-desktop` |                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `ProductFlavor`                | `IWTNMMMMMM`     | 10-char build flavor code appended to identifiers. Set `ProductFlavorLong=true` for human-readable names.                                                                                                                                                                                                                                                                                                                                                            |
-| `ProductNameLong`              | `FIDDEE`         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `ProductNameShort`             | `FIDDEE`         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `ProductQuality`               | `development`    |                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `ProductServerApplicationName` | `fiddee-server`  |                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `ProductURLProtocol`           | `fiddee`         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `ProductVersion`               | `1.118.0`        | [`Land`][Land] 🏞️ version and feature tier gate. Resolved from `.env.Land*` by `Maintain Codegen Product` / `Maintain Build` and emitted to `Element/Common/TypeScript/Generated/ProductIdentity.ts` and `Element/Sky/Public/product.json`; [`Mountain`][Mountain] ⛰️ and [`Cocoon`][Cocoon] 🦋 also read `Product*` at runtime. See [TierGatedImplementationSelection.md](Workflow/TierGatedImplementationSelection.md) for the cross-Element propagation workflow. |
+| Variable                       | Default          | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| :----------------------------- | :--------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ProductApplicationName`       | `fiddee`         |                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `ProductCommit`                | `dev`            |                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `ProductDataFolderName`        | `.fiddee`        |                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `ProductEmbedderIdentifier`    | `fiddee-desktop` |                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `ProductFlavor`                | `IWTNMMMMMM`     | 10-char build flavor code appended to identifiers. Set `ProductFlavorLong=true` for human-readable names.                                                                                                                                                                                                                                                                                                                                                   |
+| `ProductNameLong`              | `FIDDEE`         |                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `ProductNameShort`             | `FIDDEE`         |                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `ProductQuality`               | `development`    |                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `ProductServerApplicationName` | `fiddee-server`  |                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `ProductURLProtocol`           | `fiddee`         |                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `ProductVersion`               | `1.118.0`        | [`Land`][Land] 🏞️ version and feature tier gate. Resolved from `.env.Land*` by `Maintain Codegen Product` / `Maintain Build` and emitted to `Element/Common/TypeScript/Generated/ProductIdentity.ts` and `Element/Sky/Public/product.json`; [`Mountain`][Mountain] ⛰️ and [`Cocoon`][Cocoon] 🦋 also read `Product*` at runtime. See [TierGatedImplementationSelection.md][TierGatedImplementationSelectionDoc] for the cross-Element propagation workflow. |
 
 ### Network 🌐
 
@@ -296,7 +295,7 @@ Variables exported by build scripts (not stored in `.env` files).
 
 Per-subsystem routing tiers from `.env.Land.Sample`. Each value names where the
 dispatch arms for that IPC subsystem run. The full variable catalog is in
-[EnvironmentVariables.md](EnvironmentVariables.md).
+[EnvironmentVariables.md][EnvironmentVariablesDoc].
 
 | Variable                    | Default                   | Source file        |
 | :-------------------------- | :------------------------ | :----------------- |
@@ -339,7 +338,7 @@ Which `.env.Land*` file each variable originates from:
 - `BundleLevel`, `CopyToDesktop`, `MountainDir`, `Compiler`, `Bundle`, `Clean`,
   `Compile`, `NODE_ENV`, `NODE_VERSION`, `RUST_LOG` and `NODE_OPTIONS` are
   exported by the build driver / `.vscode/land-config.json` profiles; full
-  details are in [EnvironmentVariables.md](EnvironmentVariables.md).
+  details are in [EnvironmentVariables.md][EnvironmentVariablesDoc].
 - The subsystem `Tier*` variables listed under Subsystem Routing Tiers originate
   from `Core` (`.env.Land.Sample`).
 
@@ -423,13 +422,13 @@ Which `.env.Land*` file each variable originates from:
 
 ## Related Documentation 📖
 
-- [EnvironmentVariables.md](EnvironmentVariables.md) - full catalog of every
+- [EnvironmentVariables.md][EnvironmentVariablesDoc] - full catalog of every
   `.env` variable.
-- [TierGatedImplementationSelection.md](Workflow/TierGatedImplementationSelection.md) -
+- [TierGatedImplementationSelection.md][TierGatedImplementationSelectionDoc] -
   cross-Element tier propagation workflow.
-- [Building.md](Building.md) - build entry points and profile usage.
-- [BuildPipeline.md](BuildPipeline.md) - build stages and artifact layout.
-- [ReleaseChannels.md](ReleaseChannels.md) - GitHub release channels, tags and
+- [Building.md][BuildingDoc] - build entry points and profile usage.
+- [BuildPipeline.md][BuildPipelineDoc] - build stages and artifact layout.
+- [ReleaseChannels.md][ReleaseChannelsDoc] - GitHub release channels, tags and
   asset attachment.
 
 ---
@@ -443,21 +442,50 @@ Which `.env.Land*` file each variable originates from:
 
 ## Reference Links 🔗
 
-[Air]: https://github.com/CodeEditorLand/Air
-[Cache]: https://github.com/CodeEditorLand/Cache
-[Cocoon]: https://github.com/CodeEditorLand/Cocoon
-[Common]: https://github.com/CodeEditorLand/Common
-[Echo]: https://github.com/CodeEditorLand/Echo
+[Air]:
+	https://github.com/CodeEditorLand/Air/blob/Current/Documentation/GitHub/README.md
+[Cache]:
+	https://github.com/CodeEditorLand/Cache/blob/Current/Documentation/GitHub/README.md
+[Cocoon]:
+	https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/README.md
+[Common]:
+	https://github.com/CodeEditorLand/Common/blob/Current/Documentation/GitHub/README.md
+[Echo]:
+	https://github.com/CodeEditorLand/Echo/blob/Current/Documentation/GitHub/README.md
 [Editor]: https://github.com/DependencyCodeEditorLand/Editor
-[Exchange]: https://github.com/CodeEditorLand/Exchange
-[Grove]: https://github.com/CodeEditorLand/Grove
+[Exchange]:
+	https://github.com/CodeEditorLand/Exchange/blob/Current/Documentation/GitHub/README.md
+[Grove]:
+	https://github.com/CodeEditorLand/Grove/blob/Current/Documentation/GitHub/README.md
 [Land]: https://github.com/CodeEditorLand/Land
-[Maintain]: https://github.com/CodeEditorLand/Maintain
-[Mist]: https://github.com/CodeEditorLand/Mist
-[Mountain]: https://github.com/CodeEditorLand/Mountain
-[Rest]: https://github.com/CodeEditorLand/Rest
-[SideCar]: https://github.com/CodeEditorLand/SideCar
-[Sky]: https://github.com/CodeEditorLand/Sky
-[Vine]: https://github.com/CodeEditorLand/Vine
-[Wind]: https://github.com/CodeEditorLand/Wind
-[Worker]: https://github.com/CodeEditorLand/Worker
+[Maintain]:
+	https://github.com/CodeEditorLand/Maintain/blob/Current/Documentation/GitHub/README.md
+[Mist]:
+	https://github.com/CodeEditorLand/Mist/blob/Current/Documentation/GitHub/README.md
+[Mountain]:
+	https://github.com/CodeEditorLand/Mountain/blob/Current/Documentation/GitHub/README.md
+[Rest]:
+	https://github.com/CodeEditorLand/Rest/blob/Current/Documentation/GitHub/README.md
+[SideCar]:
+	https://github.com/CodeEditorLand/SideCar/blob/Current/Documentation/GitHub/README.md
+[Sky]:
+	https://github.com/CodeEditorLand/Sky/blob/Current/Documentation/GitHub/README.md
+[Vine]:
+	https://github.com/CodeEditorLand/Vine/blob/Current/Documentation/GitHub/README.md
+[Water]: https://github.com/CodeEditorLand/Water
+[Wind]:
+	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/README.md
+[Worker]:
+	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/README.md
+[BuildManualDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/Manual/README.md
+[BuildPipelineDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/BuildPipeline.md
+[BuildingDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Building.md
+[EnvironmentVariablesDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/EnvironmentVariables.md
+[ReleaseChannelsDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/ReleaseChannels.md
+[TierGatedImplementationSelectionDoc]:
+	https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Workflow/TierGatedImplementationSelection.md

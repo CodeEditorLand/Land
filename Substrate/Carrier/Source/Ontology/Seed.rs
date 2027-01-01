@@ -23,6 +23,7 @@
 
 /// The canonical role/capability profile of one closed category.
 pub fn Profile_Of(Category:TypeCategory::Enum) -> (&'static [TypeRole::Enum], &'static [Capability::Enum]) {
+
 	match Category {
 		TypeCategory::Enum::Container | TypeCategory::Enum::Collection | TypeCategory::Enum::Group | TypeCategory::Enum::Aggregate | TypeCategory::Enum::Composite | TypeCategory::Enum::Namespace | TypeCategory::Enum::Repository | TypeCategory::Enum::Registry | TypeCategory::Enum::Environment | TypeCategory::Enum::Scope | TypeCategory::Enum::Context | TypeCategory::Enum::Domain | TypeCategory::Enum::Enclosure | TypeCategory::Enum::Storage | TypeCategory::Enum::Partition | TypeCategory::Enum::BoundaryContainer => (Roles_Container, Capabilities_Container),
 
@@ -40,20 +41,35 @@ pub fn Profile_Of(Category:TypeCategory::Enum) -> (&'static [TypeRole::Enum], &'
 
 		Other => match Other.Family() {
 			TypeFamily::Enum::Structure => (Roles_Structure, Capabilities_Structure),
+
 			TypeFamily::Enum::Information => (Roles_Notice, Capabilities_Notice),
+
 			TypeFamily::Enum::Entity => (Roles_Entity, Capabilities_Entity),
+
 			TypeFamily::Enum::Process => (Roles_Process, Capabilities_Process),
+
 			TypeFamily::Enum::State => (Roles_State, Capabilities_State),
+
 			TypeFamily::Enum::Event => (Roles_Event, Capabilities_Event),
+
 			TypeFamily::Enum::Relation => (Roles_Relation, Capabilities_Relation),
+
 			TypeFamily::Enum::Property => (Roles_Property, Capabilities_Property),
+
 			TypeFamily::Enum::Function => (Roles_Function, Capabilities_Function),
+
 			TypeFamily::Enum::Constraint => (Roles_Constraint, Capabilities_Constraint),
+
 			TypeFamily::Enum::Modality => (Roles_Modality, Capabilities_Modality),
+
 			TypeFamily::Enum::Semantic => (Roles_Semantic, Capabilities_Semantic),
+
 			TypeFamily::Enum::Cognitive => (Roles_Cognitive, Capabilities_Cognitive),
+
 			TypeFamily::Enum::Transformation => (Roles_Transformation, Capabilities_Transformation),
+
 			TypeFamily::Enum::Emanation => (Roles_Emanation, Capabilities_Emanation),
+
 			TypeFamily::Enum::Severance => (Roles_Severance, Capabilities_Severance),
 		},
 	}
@@ -61,6 +77,7 @@ pub fn Profile_Of(Category:TypeCategory::Enum) -> (&'static [TypeRole::Enum], &'
 
 /// The canonical aliases of one closed category.
 pub fn Aliases_Of(Category:TypeCategory::Enum) -> &'static [&'static str] {
+
 	match Category {
 		TypeCategory::Enum::Container => &["Notice", "Row", "Item", "Nest"],
 
@@ -86,28 +103,39 @@ pub fn Aliases_Of(Category:TypeCategory::Enum) -> &'static [&'static str] {
 
 /// Builds the canonical builtin `TypeDescriptor` rows for every closed category.
 pub fn Builtin_Descriptors() -> Vec<TypeDescriptor> {
+
 	let mut Descriptors:Vec<TypeDescriptor> = TypeCategory::Enum::ALL
 		.iter()
 		.map(|Category| {
 			let Name = Category.As_Str();
+
 			let Family = Category.Family();
+
 			let mut Descriptor = TypeDescriptor::New(
 				String::from(Name),
+
 				String::from(Name),
+
 				Family,
+
 				*Category,
 				Family.MetaType(),
 			);
+
 			let (Roles, Capabilities) = Profile_Of(*Category);
+
 			for Role in Roles {
 				Descriptor = Descriptor.With_Role(*Role);
 			}
+
 			for Capability in Capabilities {
 				Descriptor = Descriptor.With_Capability(*Capability);
 			}
+
 			for Alias in Aliases_Of(*Category) {
 				Descriptor = Descriptor.With_Alias(String::from(*Alias));
 			}
+
 			Descriptor
 		})
 		.collect();
@@ -119,6 +147,7 @@ pub fn Builtin_Descriptors() -> Vec<TypeDescriptor> {
 
 /// Builds the canonical builtin `TypeRegistry` seed view.
 pub fn Builtin_Registry() -> TypeRegistry {
+
 	TypeRegistry::From_Descriptors(Builtin_Descriptors())
 }
 
@@ -140,6 +169,9 @@ use super::Migration::Classification::{
 };
 
 use super::Capabilities::Capability;
+
 use super::Classification::{TypeCategory, TypeFamily, TypeRole};
+
 use super::Descriptor::TypeDescriptor;
+
 use super::Registry::{TypeGraph, TypeRegistry};

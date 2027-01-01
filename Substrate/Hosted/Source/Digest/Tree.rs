@@ -38,23 +38,27 @@ use std::path::Path;
 
 /// SHA-256 and byte length of one file.
 pub fn File(Path:&Path) -> Result<(String, u64), String> {
+
 	crate::Scan::Tree::File(Path)
 }
 
 /// Digest one directory tree.
 pub fn Directory(Dir:&Path) -> Result<(String, u64), String> {
+
 	crate::Scan::Tree::Directory(Dir)
 }
 
 /// The canonical manifest bytes of one directory tree: the exact bytes
 /// `Directory` hashes.
 pub fn Manifest(Dir:&Path) -> Result<Vec<u8>, String> {
+
 	crate::Scan::Tree::Manifest(Dir)
 }
 
 /// Parse canonical directory manifest bytes into sorted `(relative-path,
 /// file-sha256)` rows; strict inverse of `Manifest`.
 pub fn Parse_Manifest(Bytes:&[u8]) -> Result<Vec<(String, String)>, String> {
+
 	if Bytes.is_empty() {
 		return Ok(Vec::new());
 	}
@@ -125,11 +129,17 @@ pub fn Parse_Manifest(Bytes:&[u8]) -> Result<Vec<(String, String)>, String> {
 
 /// Whether a manifest row names one safe forward-slashed relative path.
 fn Safe_Relative(Relative:&str) -> bool {
+
 	if Relative.is_empty()
+
 		|| Relative.starts_with('/')
+
 		|| Relative.contains('\\')
+
 		|| Relative.contains(':')
+
 		|| Relative.contains('\0')
+
 	{
 		return false;
 	}
@@ -141,5 +151,6 @@ fn Safe_Relative(Relative:&str) -> bool {
 
 /// Digest the files matched by one root-relative glob pattern.
 pub fn Glob(Root:&Path, Pattern:&str) -> Result<(String, u64), String> {
+
 	crate::Scan::Tree::Glob(Root, Pattern)
 }

@@ -25,13 +25,19 @@ pub fn Fn<D, V>(
 	Pool:super::Pool<'_>,
 ) -> Result<
 	BBTreeMap<D::DestinationKey, BBTreeMap<D::SourceKey, V>>,
+
 	RemapError<D::SourceKey, (D::DestinationKey, D::SourceKey)>,
+
 >
 where
 	D: RemapDescriptor + Sync,
+
 	D::DestinationKey: Ord + Send,
+
 	D::SourceKey: Ord + Send,
+
 	V: Send, {
+
 	#[cfg(not(target_family = "wasm"))]
 	{
 		if Pool.is_none() {
@@ -57,12 +63,17 @@ fn Widen_Sequential<D, V>(
 	Plan:&WidenToken<D>,
 ) -> Result<
 	BBTreeMap<D::DestinationKey, BBTreeMap<D::SourceKey, V>>,
+
 	RemapError<D::SourceKey, (D::DestinationKey, D::SourceKey)>,
+
 >
 where
 	D: RemapDescriptor,
+
 	D::DestinationKey: Ord,
+
 	D::SourceKey: Ord, {
+
 	let mut Out:BBTreeMap<D::DestinationKey, BBTreeMap<D::SourceKey, V>> =
 		BBTreeMap::new();
 
@@ -87,18 +98,27 @@ fn Widen_Parallel<D, V>(
 	Plan:&WidenToken<D>,
 ) -> Result<
 	BBTreeMap<D::DestinationKey, BBTreeMap<D::SourceKey, V>>,
+
 	RemapError<D::SourceKey, (D::DestinationKey, D::SourceKey)>,
+
 >
 where
 	D: RemapDescriptor + Sync,
+
 	D::DestinationKey: Ord + Send,
+
 	D::SourceKey: Ord + Send,
+
 	V: Send, {
+
 	let Results:Vec<
 		Result<
 			(D::DestinationKey, D::SourceKey, V),
+
 			RemapError<D::SourceKey, (D::DestinationKey, D::SourceKey)>,
+
 		>,
+
 	> = Entries
 		.into_par_iter()
 		.map(|Entry| {
@@ -127,6 +147,7 @@ where
 
 #[cfg(not(target_family = "wasm"))]
 use bbtree::unsync::BBTreeMap;
+
 use rayon::prelude::*;
 
 use super::super::{

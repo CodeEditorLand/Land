@@ -11,6 +11,7 @@ pub fn Fn(
 
 	Bytes:usize,
 ) -> super::SyntacticSummaryRow {
+
 	let Item_Text = Items
 		.iter()
 		.map(|Each| format!("{}:{}", Each.Body.Kind, Each.Body.Name))
@@ -23,8 +24,11 @@ pub fn Fn(
 
 	let Body = super::Body {
 		Language:Language.to_string(),
+
 		Items,
+
 		Imports,
+
 		Bytes,
 	};
 

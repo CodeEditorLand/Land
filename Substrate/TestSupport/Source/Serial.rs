@@ -15,6 +15,7 @@ static SERIAL: Mutex<()> = Mutex::new(());
 
 /// Acquire the one serialization mutex for environment-mutating tests.
 pub fn Fn() -> MutexGuard<'static, ()> {
+
 	SERIAL.lock().unwrap_or_else(|Each| Each.into_inner())
 }
 

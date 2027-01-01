@@ -1,6 +1,7 @@
 //! # Lexical::Lexeme::Piece::Token::Delimiter::Open: Open
 
 impl super::TokenDelimiter {
+
 	/// The opening spelling.
 	pub fn Open(self) -> &'static str {
 		match self {

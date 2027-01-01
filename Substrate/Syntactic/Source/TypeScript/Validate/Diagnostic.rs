@@ -11,6 +11,7 @@ use Carrier::Define_Container_Kind;
 /// Typed body of one tsrs diagnostic Container row.
 #[derive(Debug, Clone)]
 pub struct Body {
+
 	/// The file the diagnostic points at.
 	pub Path:String,
 

@@ -10,5 +10,6 @@
 
 /// A raw `class` attribute.
 pub fn Fn(Value:&str) -> super::Attribute::HTMLAttribute {
+
 	super::RawAttr::Fn("class", Value)
 }

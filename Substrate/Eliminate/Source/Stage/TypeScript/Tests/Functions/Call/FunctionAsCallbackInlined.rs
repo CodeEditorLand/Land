@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Out = Run("function Double(N: number): number {\n	return N * 2;\n}\nexport const Out = [1, 2].map(Double);\n").expect("inlined");
 
 	assert!(Out.contains(".map(((N: number): number =>"), "got: {Out}");

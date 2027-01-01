@@ -19,6 +19,7 @@
 /// Returns `Err` when the manifest cannot be read or the identity cannot be
 /// captured.
 pub fn Fn() -> Result<(), String> {
+
 	let mut Directives = Build::New();
 
 	Compositional::Environment::Manifest::Package_Boilerplate::Fn(
@@ -27,6 +28,7 @@ pub fn Fn() -> Result<(), String> {
 
 	super::Fn(
 		&mut Directives,
+
 		&std::env::current_dir().map_err(|Each| Each.to_string())?,
 	)?;
 

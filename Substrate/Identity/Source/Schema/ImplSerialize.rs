@@ -9,6 +9,7 @@
 //! - A number, never a string or object.
 
 impl Serialize for super::IdentitySchema {
+
 	fn serialize<Each:Serializer>(
 		&self,
 

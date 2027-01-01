@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert!(
 		SourceType::Fn::Fn(Path::new("A.ts"))
 			.is_some_and(|Each| Each.is_typescript())

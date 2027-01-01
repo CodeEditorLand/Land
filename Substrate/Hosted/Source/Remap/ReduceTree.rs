@@ -16,12 +16,14 @@
 pub fn Fn<V, C>(Values:Vec<V>, Combine:&C) -> Option<V>
 where
 	C: Combine<Value = V>, {
+
 	Reduce(Values, Combine)
 }
 
 fn Reduce<V, C>(Values:Vec<V>, Combine:&C) -> Option<V>
 where
 	C: Combine<Value = V>, {
+
 	if Values.is_empty() {
 		return None;
 	}
@@ -44,6 +46,7 @@ where
 }
 
 fn Largest_Power_Of_Two_Less_Than(Count:usize) -> usize {
+
 	let mut Split = 1usize;
 
 	while Split.saturating_mul(2) < Count {

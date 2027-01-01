@@ -24,6 +24,7 @@ pub fn Fn(
 
 	Snapshot:&super::IdentitySnapshotRow,
 ) -> Digest::IdentityDigest {
+
 	let Name =
 		Domain::Name::Fn(Domain::Question::DomainQuestion::Revision, &Schema, Profile);
 

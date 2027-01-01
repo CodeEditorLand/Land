@@ -28,14 +28,21 @@ pub fn Fn<R, V, C>(
 	Pool:super::Pool<'_>,
 ) -> Result<
 	BBTreeMap<R::DestinationKey, V>,
+
 	RemapError<R::SourceKey, R::DestinationKey>,
+
 >
 where
 	R: RemapDescriptor + Sync,
+
 	R::DestinationKey: Ord + Send,
+
 	R::SourceKey: Ord + Send,
+
 	V: Send,
+
 	C: Combine<Value = V> + Send + Sync, {
+
 	#[cfg(not(target_family = "wasm"))]
 	{
 		if matches!(&Policy, CollisionPolicy::LastWinsSequential) {
@@ -70,19 +77,29 @@ fn GroupByKey_Parallel<R, V, C>(
 	Policy:CollisionPolicy<C>,
 ) -> Result<
 	BBTreeMap<R::DestinationKey, V>,
+
 	RemapError<R::SourceKey, R::DestinationKey>,
+
 >
 where
 	R: RemapDescriptor + Sync,
+
 	R::DestinationKey: Ord + Send,
+
 	R::SourceKey: Ord + Send,
+
 	V: Send,
+
 	C: Combine<Value = V> + Send + Sync, {
+
 	let Results:Vec<
 		Result<
 			(R::DestinationKey, R::SourceKey, V),
+
 			RemapError<R::SourceKey, R::DestinationKey>,
+
 		>,
+
 	> = Entries
 		.into_par_iter()
 		.map(|Entry| {
@@ -132,7 +149,9 @@ where
 
 					return Err(RemapError::Collision(Collision::New(
 						Destination,
+
 						First,
+
 						Second,
 					)));
 				}
@@ -153,8 +172,11 @@ where
 			let Partials:Vec<
 				Result<
 					BBTreeMap<R::DestinationKey, V>,
+
 					RemapError<R::SourceKey, R::DestinationKey>,
+
 				>,
+
 			> = Groups
 				.into_par_iter()
 				.map(|Group| {
@@ -187,6 +209,7 @@ where
 
 #[cfg(not(target_family = "wasm"))]
 use bbtree::unsync::BBTreeMap;
+
 use rayon::prelude::*;
 
 use super::super::{

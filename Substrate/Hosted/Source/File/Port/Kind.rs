@@ -17,6 +17,7 @@
 /// One typed file operation.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum PortKindEnum {
+
 	/// Read the whole file as bytes.
 	Read,
 
@@ -58,6 +59,7 @@ pub enum PortKindEnum {
 }
 
 impl PortKindEnum {
+
 	/// The canonical lowercase spelling.
 	pub const fn As_Str(self) -> &'static str {
 		match self {

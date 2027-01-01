@@ -33,6 +33,7 @@ pub fn Fn(
 
 	Options:&Options::ContractOptionsRow,
 ) -> Result::ContractResultType<Option<String>> {
+
 	let (Rewritten, _) = Counted::Fn(Source, Options)?;
 
 	Ok(Rewritten)
@@ -70,32 +71,49 @@ mod Tests {
 		let Cases:&[(&str, &str, &str)] = &[
 			(
 				"fn f() {\n\tlet Flag = true;\n\tif Flag {\n\t\treturn;\n\t}\n}\n",
+
 				"if true",
+
 				"let Flag",
 			),
+
 			(
 				"fn f() {\n\tlet Holes = 5;\n\tOut.push(Type {\n\t\tHoles,\n\t});\n}\n",
+
 				"Holes: 5",
+
 				"let Holes",
 			),
+
 			(
 				"fn f() {\n\tlet X = &a;\n\tX.to_string();\n}\n",
+
 				"(&a).to_string()",
+
 				"let X",
 			),
+
 			(
 				"const N: usize = 5;\n\nfn f() {\n\tg(N);\n}\n",
+
 				"let Eliminated",
+
 				"const N",
 			),
+
 			(
 				"fn f() {\n\tlet X = 5;\n\tif let Some(Y) = opt(X) {\n\t\tg(Y);\n\t}\n}\n",
+
 				"opt(5)",
+
 				"let X",
 			),
+
 			(
 				"fn Hex(N:u8) -> char { const DIGITS:&[u8;16] = b\"0123456789ABCDEF\"; DIGITS[(N&15) as usize] as char }",
+
 				"({ let Eliminated: &[u8;16] = b\"0123456789ABCDEF\"; Eliminated })[(N&15) as usize]",
+
 				"const DIGITS",
 			),
 		];
@@ -120,19 +138,33 @@ mod Tests {
 	fn Keep_Bindings_That_Cannot_Be_Moved_Or_Spliced() {
 		let Cases:&[&str] = &[
 			"const N: usize = 5;\n\nfn f() {\n\tg(N);\n\th(N);\n}\n",
+
 			"pub const N: usize = 5;\n\nfn f() {\n\tg(N);\n}\n",
+
 			"fn f() {\n\t// why\n\tlet X = 5;\n\tg(X);\n}\n",
+
 			"fn f() { let X /* note */ = 5; g(X); }",
+
 			"fn f() { let X = 5; { let (X, Y) = pair(); g(X); h(Y); } }",
+
 			"fn f() { let X = 5; { let mut X: i32 = 2; g(X); } }",
+
 			"fn f() { let X = 5; if let Some(X) = opt() { g(X); } }",
+
 			r#"fn f() { let X = 5; println!("{X}"); }"#,
+
 			"fn f() { let Before = stats().0; assert!(post()); assert!(stats().0 >= Before + 1); }",
+
 			"fn f() { let R = &Handle; assert!(consume(Handle)); g(R); }",
+
 			"fn f() { let X = make(); g(X); if let Some(X) = X { h(X); } }",
+
 			r#"fn f() { let Key = After.trim(); let Some(Value) = Values.get(Key) else { return Err(format!("{{{{{Key}}}}}")); }; }"#,
+
 			"const S: &str = \"x\";\n\nfn f() -> String { g(S); format!(\"{S}\") }\n",
+
 			"fn f() { let X = make(); assert_eq!(side(), X); }",
+
 			"fn f() { let mut Data = vec![1u8]; let Last = Data.len() - 1; Data[Last] ^= 1; }",
 		];
 
@@ -149,6 +181,7 @@ mod Tests {
 
 		let Output = Fn(
 			Source,
+
 		&Options::New::With_Inline_Comments(),
 		)
 		.expect("transform")

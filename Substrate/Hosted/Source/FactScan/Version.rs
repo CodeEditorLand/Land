@@ -28,5 +28,6 @@
 /// The semantic version: schema tag, collector version and payload codec
 /// version.
 pub fn Fn(Collector_Version:&str, Codec_Version:&str) -> String {
+
 	format!("{}|{Collector_Version}|{Codec_Version}", super::Schema)
 }

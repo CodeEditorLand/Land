@@ -14,6 +14,7 @@
 const Version:&str = "store-factscan-test/1";
 
 fn Configuration(Directory:PathBuf) -> Configuration::FactScanConfigurationRow {
+
 	Configuration::FactScanConfigurationRow {
 		Enabled:true,
 
@@ -38,6 +39,7 @@ fn Envelope(
 
 	Payload:&[u8],
 ) -> LibraryStore::Cache::FactScan::Record::Envelope {
+
 	LibraryStore::Cache::FactScan::Record::Envelope {
 		Schema:Hosted::FactScan::Schema.to_string(),
 
@@ -59,6 +61,7 @@ fn Envelope(
 
 #[test]
 fn Fn() {
+
 	let Root = TestSupport::Scratch::Dir::Fn("store-factscan", "shard-migrate-rollback");
 
 	let Config = Configuration(Root.join("cache"));
@@ -75,6 +78,7 @@ fn Fn() {
 
 		assert_eq!(
 			Session.Write(&Envelope("vs/platform/common/p.ts", "pre-key", b"pre")),
+
 			Ok(true)
 		);
 
@@ -92,16 +96,19 @@ fn Fn() {
 
 		assert_eq!(
 			Session.Write(&Envelope("vs/base/common/a.ts", "legacy-base", b"base")),
+
 			Ok(true)
 		);
 
 		assert_eq!(
 			Session.Write(&Envelope("vs/editor/common/b.ts", "legacy-editor", b"editor")),
+
 			Ok(true)
 		);
 
 		assert_eq!(
 			Session.Write(&Envelope("vs/workbench/c.ts", "legacy-workbench", b"workbench")),
+
 			Ok(true)
 		);
 
@@ -120,12 +127,16 @@ fn Fn() {
 
 	for Shard_Enum in [
 		Shard::FactScanShard::Base,
+
 		Shard::FactScanShard::Workbench,
+
 		Shard::FactScanShard::Other,
 	] {
 		assert!(
 			!Shard::Path::Fn(&Config, Shard_Enum).is_file(),
+
 			"newly created shard {} rolled back",
+
 			Shard_Enum.Name()
 		);
 	}
@@ -159,6 +170,7 @@ fn Fn() {
 			.Read("vs/base/common/a.ts", "legacy-base")
 			.expect("base migrated")
 			.Payload,
+
 		b"base".to_vec()
 	);
 
@@ -167,6 +179,7 @@ fn Fn() {
 			.Read("vs/editor/common/b.ts", "legacy-editor")
 			.expect("editor migrated")
 			.Payload,
+
 		b"editor".to_vec()
 	);
 
@@ -175,11 +188,13 @@ fn Fn() {
 			.Read("vs/workbench/c.ts", "legacy-workbench")
 			.expect("workbench migrated")
 			.Payload,
+
 		b"workbench".to_vec()
 	);
 
 	assert_eq!(
 		Session.Read_Raw("", "legacy-raw"),
+
 		Some(b"raw".to_vec())
 	);
 
@@ -188,6 +203,7 @@ fn Fn() {
 			.Read("vs/platform/common/p.ts", "pre-key")
 			.expect("pre-existing platform record kept")
 			.Payload,
+
 		b"pre".to_vec()
 	);
 
@@ -207,6 +223,7 @@ fn Fn() {
 
 	assert_eq!(
 		std::fs::read(&Corrupt_Legacy).expect("corrupt legacy readable"),
+
 		b"not a redb database".to_vec()
 	);
 

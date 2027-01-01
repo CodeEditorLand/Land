@@ -6,6 +6,7 @@
 
 #[test]
 fn Fn() {
+
 	let One = Refusal::New(Kind::Conflict, "two writers");
 
 	assert_eq!(One.Kind, Kind::Conflict);

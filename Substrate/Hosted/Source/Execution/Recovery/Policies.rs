@@ -21,11 +21,13 @@ use super::{
 	Policy_Row,
 	Retryability,
 };
+
 use crate::Backoff::Policy::OperationClass as Backoff_Class;
 
 /// The one authored recovery policy per operation class.
 pub const Policies:&[Policy_Row] = &[
 	Policy_Row {
+
 		Class:OperationClass::IPC_Request,
 
 		Action:Action::Retry,
@@ -44,7 +46,9 @@ pub const Policies:&[Policy_Row] = &[
 
 		Fallback_Route:"",
 	},
+
 	Policy_Row {
+
 		Class:OperationClass::IPC_Notification,
 
 		Action:Action::Retry,
@@ -63,7 +67,9 @@ pub const Policies:&[Policy_Row] = &[
 
 		Fallback_Route:"",
 	},
+
 	Policy_Row {
+
 		Class:OperationClass::File_Read,
 
 		Action:Action::Retry,
@@ -82,7 +88,9 @@ pub const Policies:&[Policy_Row] = &[
 
 		Fallback_Route:"",
 	},
+
 	Policy_Row {
+
 		Class:OperationClass::File_Write,
 
 		Action:Action::Report,
@@ -101,7 +109,9 @@ pub const Policies:&[Policy_Row] = &[
 
 		Fallback_Route:"",
 	},
+
 	Policy_Row {
+
 		Class:OperationClass::Configuration_Update,
 
 		Action:Action::Refuse,
@@ -120,7 +130,9 @@ pub const Policies:&[Policy_Row] = &[
 
 		Fallback_Route:"",
 	},
+
 	Policy_Row {
+
 		Class:OperationClass::Storage_Update,
 
 		Action:Action::Retry,
@@ -139,7 +151,9 @@ pub const Policies:&[Policy_Row] = &[
 
 		Fallback_Route:"",
 	},
+
 	Policy_Row {
+
 		Class:OperationClass::Process_Spawn,
 
 		Action:Action::Report,
@@ -158,7 +172,9 @@ pub const Policies:&[Policy_Row] = &[
 
 		Fallback_Route:"",
 	},
+
 	Policy_Row {
+
 		Class:OperationClass::Search_Run,
 
 		Action:Action::Degrade,
@@ -177,7 +193,9 @@ pub const Policies:&[Policy_Row] = &[
 
 		Fallback_Route:"",
 	},
+
 	Policy_Row {
+
 		Class:OperationClass::Terminal_Write,
 
 		Action:Action::Degrade,
@@ -196,7 +214,9 @@ pub const Policies:&[Policy_Row] = &[
 
 		Fallback_Route:"",
 	},
+
 	Policy_Row {
+
 		Class:OperationClass::Provider_Request,
 
 		Action:Action::Fallback,
@@ -215,7 +235,9 @@ pub const Policies:&[Policy_Row] = &[
 
 		Fallback_Route:"builtin",
 	},
+
 	Policy_Row {
+
 		Class:OperationClass::Extension_Activate,
 
 		Action:Action::Report,
@@ -234,7 +256,9 @@ pub const Policies:&[Policy_Row] = &[
 
 		Fallback_Route:"",
 	},
+
 	Policy_Row {
+
 		Class:OperationClass::Telemetry_Capture,
 
 		Action:Action::Retry,
@@ -253,7 +277,9 @@ pub const Policies:&[Policy_Row] = &[
 
 		Fallback_Route:"",
 	},
+
 	Policy_Row {
+
 		Class:OperationClass::State_Recovery,
 
 		Action:Action::Retry,
@@ -272,7 +298,9 @@ pub const Policies:&[Policy_Row] = &[
 
 		Fallback_Route:"",
 	},
+
 	Policy_Row {
+
 		Class:OperationClass::Stream_Open,
 
 		Action:Action::Refuse,
@@ -291,7 +319,9 @@ pub const Policies:&[Policy_Row] = &[
 
 		Fallback_Route:"",
 	},
+
 	Policy_Row {
+
 		Class:OperationClass::Build_Operation,
 
 		Action:Action::Fatal,
@@ -310,7 +340,9 @@ pub const Policies:&[Policy_Row] = &[
 
 		Fallback_Route:"",
 	},
+
 	Policy_Row {
+
 		Class:OperationClass::Readiness_Probe,
 
 		Action:Action::Retry,

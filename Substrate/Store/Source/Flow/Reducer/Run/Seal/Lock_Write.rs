@@ -11,6 +11,7 @@
 
 /// Seal and write the Lock rows.
 pub fn Fn(Store:&Path) -> Result<String, String> {
+
 	let Rows = crate::Build::Lock::Seal::Fn(Store)?;
 
 	let Count = crate::Build::Lock::Write(Store, &Rows)?;

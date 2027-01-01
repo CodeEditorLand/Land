@@ -4,6 +4,7 @@
 /// semicolon, an empty block, an empty tuple, or a `match`/`if` whose
 /// branches are unit-like.
 pub(in super::super::super) fn Fn(E:&Expr) -> bool {
+
 	match E {
 		Expr::Block(Block) => UnitLikeBlock::Fn(&Block.block),
 
@@ -13,6 +14,7 @@ pub(in super::super::super) fn Fn(E:&Expr) -> bool {
 
 		Expr::If(If) => {
 			UnitLikeBlock::Fn(&If.then_branch)
+
 				&& (match &If.else_branch {
 					Some((_, Else)) => Fn(Else),
 

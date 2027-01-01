@@ -20,9 +20,12 @@ pub fn Fn<F>(
 
 	Outputs_Current:F,
 ) -> (Cache_Status, Why_Rebuilt)
+
 where
 	F: Fn(&[Output]) -> Output_State,
+
 {
+
 	let Decision = Hosted::Stage::Cache::Probe(
 		&Manager_Of(Root),
 

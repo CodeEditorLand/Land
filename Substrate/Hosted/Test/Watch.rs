@@ -17,6 +17,7 @@
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
 fn Event_Of(Path: &str, Kind: Kind) -> Event {
+
 	Event { Path: std::path::PathBuf::from(Path), Kind }
 }
 
@@ -26,6 +27,7 @@ fn Clock_Of() -> Arc<Manual_Clock> { Arc::new(Manual_Clock::New(0)) }
 
 #[test]
 fn Ignore_Skips_Default_Build_Segments_And_Keeps_Sources() {
+
 	assert!(Ignore::Default(std::path::Path::new(
 		"/repo/Target/debug/build/foo/out.o"
 	)));
@@ -53,6 +55,7 @@ fn Ignore_Skips_Default_Build_Segments_And_Keeps_Sources() {
 
 #[test]
 fn Ignore_Matches_Leading_Segments_And_Owned_Segment_Lists() {
+
 	// The ignored segment is the first component after the root/leading
 	// separator: it must still match at that boundary.
 	assert!(Ignore::Default(std::path::Path::new("/target/out.ts")));
@@ -72,34 +75,41 @@ fn Ignore_Matches_Leading_Segments_And_Owned_Segment_Lists() {
 
 	assert!(Ignore::Fn_Owned(
 		std::path::Path::new("/repo/build/out.js"),
+
 		&Owned
 	));
 
 	assert!(Ignore::Fn_Owned(
 		std::path::Path::new("/repo/.git/objects/ab"),
+
 		&Owned
 	));
 
 	assert!(!Ignore::Fn_Owned(
 		std::path::Path::new("/repo/builder/out.js"),
+
 		&Owned
 	));
 
 	assert!(!Ignore::Fn_Owned(
 		std::path::Path::new("/repo/target/out.js"),
+
 		&Owned
 	));
 }
 
 #[test]
 fn Ignored_Events_Do_Not_Consume_Capacity() {
+
 	let mut Watched = Session::With_Clock(
 		Options::New(Duration::from_millis(100), 1),
+
 		Clock_Of(),
 	);
 
 	assert_eq!(
 		Watched.Submit(Event_Of("/repo/node_modules/a.js", Kind::Modify)),
+
 		Submit_Outcome::Ignored
 	);
 
@@ -109,6 +119,7 @@ fn Ignored_Events_Do_Not_Consume_Capacity() {
 
 	assert_eq!(
 		Watched.Submit(Event_Of("/repo/Source/a.ts", Kind::Create)),
+
 		Submit_Outcome::Accepted
 	);
 
@@ -117,12 +128,14 @@ fn Ignored_Events_Do_Not_Consume_Capacity() {
 
 #[test]
 fn Latest_Kind_Wins_And_Sliding_Deadline_Extends() {
+
 	let Clock = Clock_Of();
 
 	let mut Watched = Session::With_Clock(Options_Of(), Clock.clone());
 
 	assert_eq!(
 		Watched.Submit(Event_Of("/repo/a.ts", Kind::Modify)),
+
 		Submit_Outcome::Accepted
 	);
 
@@ -130,6 +143,7 @@ fn Latest_Kind_Wins_And_Sliding_Deadline_Extends() {
 
 	assert_eq!(
 		Watched.Submit(Event_Of("/repo/a.ts", Kind::Remove)),
+
 		Submit_Outcome::Coalesced
 	);
 
@@ -151,6 +165,7 @@ fn Latest_Kind_Wins_And_Sliding_Deadline_Extends() {
 
 	assert_eq!(
 		Watched.Tick(Arm.Generation),
+
 		Tick_Outcome::Ready {
 			Events: vec![Event_Of("/repo/a.ts", Kind::Remove)],
 		}
@@ -165,30 +180,36 @@ fn Latest_Kind_Wins_And_Sliding_Deadline_Extends() {
 
 #[test]
 fn Capacity_Drops_Newest_And_Keeps_Coalescing_Existing_Paths() {
+
 	let Clock = Clock_Of();
 
 	let mut Watched = Session::With_Clock(
 		Options::New(Duration::from_millis(100), 2),
+
 		Clock.clone(),
 	);
 
 	assert_eq!(
 		Watched.Submit(Event_Of("/repo/b.ts", Kind::Create)),
+
 		Submit_Outcome::Accepted
 	);
 
 	assert_eq!(
 		Watched.Submit(Event_Of("/repo/a.ts", Kind::Create)),
+
 		Submit_Outcome::Accepted
 	);
 
 	assert_eq!(
 		Watched.Submit(Event_Of("/repo/c.ts", Kind::Create)),
+
 		Submit_Outcome::Full
 	);
 
 	assert_eq!(
 		Watched.Submit(Event_Of("/repo/b.ts", Kind::Modify)),
+
 		Submit_Outcome::Coalesced
 	);
 
@@ -198,6 +219,7 @@ fn Capacity_Drops_Newest_And_Keeps_Coalescing_Existing_Paths() {
 
 	assert_eq!(
 		Watched.Tick(Arm.Generation),
+
 		Tick_Outcome::Ready {
 			Events: vec![
 				Event_Of("/repo/a.ts", Kind::Create),
@@ -211,6 +233,7 @@ fn Capacity_Drops_Newest_And_Keeps_Coalescing_Existing_Paths() {
 
 #[test]
 fn Stale_Generation_Is_Rejected_Without_Touching_Pending_Work() {
+
 	let Clock = Clock_Of();
 
 	let mut Watched = Session::With_Clock(Options_Of(), Clock.clone());
@@ -234,6 +257,7 @@ fn Stale_Generation_Is_Rejected_Without_Touching_Pending_Work() {
 
 #[test]
 fn Adapter_Delivers_Ready_Events_Once_And_Flushes_In_Order() {
+
 	let Delivered =
 		std::rc::Rc::new(std::cell::RefCell::new(Vec::<Event>::new()));
 
@@ -248,16 +272,19 @@ fn Adapter_Delivers_Ready_Events_Once_And_Flushes_In_Order() {
 
 	assert_eq!(
 		Watched.Notify(Event_Of("/repo/b.ts", Kind::Create)),
+
 		Submit_Outcome::Accepted
 	);
 
 	assert_eq!(
 		Watched.Notify(Event_Of("/repo/a.ts", Kind::Create)),
+
 		Submit_Outcome::Accepted
 	);
 
 	assert_eq!(
 		Watched.Notify(Event_Of("/repo/a.ts", Kind::Modify)),
+
 		Submit_Outcome::Coalesced
 	);
 
@@ -267,6 +294,7 @@ fn Adapter_Delivers_Ready_Events_Once_And_Flushes_In_Order() {
 
 	assert!(matches!(
 		Watched.Drain(Arm.Generation),
+
 		Tick_Outcome::Ready { .. }
 	));
 
@@ -274,6 +302,7 @@ fn Adapter_Delivers_Ready_Events_Once_And_Flushes_In_Order() {
 		*Delivered.borrow(),
 		vec![
 			Event_Of("/repo/a.ts", Kind::Modify),
+
 			Event_Of("/repo/b.ts", Kind::Create),
 		]
 	);
@@ -294,12 +323,14 @@ fn Adapter_Delivers_Ready_Events_Once_And_Flushes_In_Order() {
 
 	assert_eq!(
 		Delivered.borrow().last().cloned(),
+
 		Some(Event_Of("/repo/c.ts", Kind::Remove))
 	);
 }
 
 #[test]
 fn Adapter_Stops_Delivering_After_Session_Disposal() {
+
 	let Delivered =
 		std::rc::Rc::new(std::cell::RefCell::new(Vec::<Event>::new()));
 
@@ -318,6 +349,7 @@ fn Adapter_Stops_Delivering_After_Session_Disposal() {
 
 	assert_eq!(
 		Watched.Notify(Event_Of("/repo/b.ts", Kind::Create)),
+
 		Submit_Outcome::Closed
 	);
 
@@ -332,6 +364,7 @@ fn Adapter_Stops_Delivering_After_Session_Disposal() {
 
 #[test]
 fn Kind_Round_Trips_Backend_Spellings() {
+
 	assert_eq!(Kind::From_Str("created"), Some(Kind::Create));
 
 	assert_eq!(Kind::From_Str("Changed"), Some(Kind::Modify));
@@ -349,6 +382,7 @@ fn Kind_Round_Trips_Backend_Spellings() {
 
 	assert!(matches!(
 		Coalescer_Tick::<String, u32>::Pending,
+
 		Coalescer_Tick::Pending
 	));
 }

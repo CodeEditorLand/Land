@@ -8,6 +8,7 @@ pub(in crate::Rust) fn Fn(
 
 	Name:String,
 ) {
+
 	Into.push(Summary::Item::New(Kind.to_string(), Name));
 }
 

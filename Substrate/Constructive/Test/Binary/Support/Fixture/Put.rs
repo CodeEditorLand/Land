@@ -1,6 +1,7 @@
 //! # Constructive::Test::Binary::Support::Fixture::Put
 
 impl super::SupportFixtureRow {
+
 	pub fn Put(&self, Kind:&str, Name:&str) -> String {
 		let Dir = self.Root.join("Target").join(Kind);
 

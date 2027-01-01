@@ -11,5 +11,6 @@
 
 /// Check that the receipt names its evidence and a valid attempt.
 pub fn Fn(Receipt:&super::Struct) -> Result<(), String> {
+
 	super::Validate_Receipt(&Receipt.Body)
 }

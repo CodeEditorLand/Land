@@ -7,6 +7,7 @@
 /// the pipeline is inspectable, replayable and gated by
 /// `Every_Connection_Names_A_Reducer` and `Connection_Acyclic`.
 pub(super) fn Fn() -> Vec<Type> {
+
 	vec![
 		Type {
 			ID:String::from("Freeze::Run/Freeze::Derive"),
@@ -19,6 +20,7 @@ pub(super) fn Fn() -> Vec<Type> {
 
 			Order:1,
 		},
+
 		Type {
 			ID:String::from("Freeze::Run/Lock::Write"),
 
@@ -30,6 +32,7 @@ pub(super) fn Fn() -> Vec<Type> {
 
 			Order:2,
 		},
+
 		Type {
 			ID:String::from("Freeze::Run/Lock::Verify"),
 

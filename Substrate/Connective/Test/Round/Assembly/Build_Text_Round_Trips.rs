@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let mut Build = Compositional::Build::Build::BuildBuild::New();
 
 	Build

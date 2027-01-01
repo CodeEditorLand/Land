@@ -4,6 +4,7 @@
 pub(in crate::TypeScript::Validate) fn Fn(
 	Each:&Compiler_Diagnostic,
 ) -> Diagnostic {
+
 	let Severity = match Each.category() {
 		Category::Error => "error",
 
@@ -21,6 +22,7 @@ pub(in crate::TypeScript::Validate) fn Fn(
 			let (Line, Character) =
 				tsrs_scanner::get_ecma_line_and_utf16_character_of_position(
 					&*File,
+
 					Each.pos().unwrap_or(0).min(Limit),
 				);
 
@@ -61,12 +63,16 @@ use std::{
 };
 
 use tsrs_ast::Diagnostic as Compiler_Diagnostic;
+
 use tsrs_core::P;
+
 use tsrs_diagnostics::Category;
+
 use tsrs_execute::{
 	execute,
 	tsc::{ReadWriteCloser, System},
 };
+
 use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
 
 use crate::TypeScript::Validate::Diagnostic::ValidateDiagnosticRow as Diagnostic;

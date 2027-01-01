@@ -14,6 +14,7 @@
 
 /// Read every derived kind, sorted by kind then key.
 pub fn Fn(Store:&Path) -> Result<Vec<Row::DerivedRowType>, String> {
+
 	let Snapshot = super::Snapshot::Fn(Store)?;
 
 	// Each kind is an independent verified table read over the one read

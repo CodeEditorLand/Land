@@ -4,6 +4,7 @@
 /// per-table row changes. An entry with only `Name:Count` (older rows) has no
 /// keys: it yields a change with empty lists.
 pub fn Fn(Writes:&[String]) -> Vec<Change::FanoutChangeRow> {
+
 	let mut Out:Vec<Change::FanoutChangeRow> = Vec::new();
 
 	for Entry in Writes {

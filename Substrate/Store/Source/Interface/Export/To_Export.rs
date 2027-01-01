@@ -2,6 +2,7 @@
 
 /// The pure declaration behind one store row.
 pub fn Fn(Each:&Type) -> Composite::Vocabulary::Export::Export::ExportExport {
+
 	Composite::Vocabulary::Export::Export::ExportExport {
 		ID:Each.ID.clone(),
 

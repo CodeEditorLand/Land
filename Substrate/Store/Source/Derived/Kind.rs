@@ -24,6 +24,7 @@
 /// One derived-knowledge table.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum DerivedKindEnum {
+
 	/// RPC ownership and decision policy rows.
 	DecisionPolicy,
 
@@ -156,6 +157,7 @@ pub enum DerivedKindEnum {
 pub type Subject = DerivedKindEnum;
 
 impl DerivedKindEnum {
+
 	/// The kind's stable table label.
 	pub fn Name(&self) -> &'static str {
 		match self {
@@ -335,32 +337,58 @@ impl DerivedKindEnum {
 
 /// Every derived kind, in stable table order.
 pub fn All() -> [DerivedKindEnum; 26] {
+
 	[
 		DerivedKindEnum::DecisionPolicy,
+
 		DerivedKindEnum::StateAuthority,
+
 		DerivedKindEnum::CrossLanguage,
+
 		DerivedKindEnum::MainThreadProtocol,
+
 		DerivedKindEnum::ConfigurationModel,
+
 		DerivedKindEnum::FeatureGraph,
+
 		DerivedKindEnum::KnowledgeDCEPlan,
+
 		DerivedKindEnum::KnowledgeDCEState,
+
 		DerivedKindEnum::ContributionGraphReport,
+
 		DerivedKindEnum::ProvenanceLedger,
+
 		DerivedKindEnum::IdentifierVocabulary,
+
 		DerivedKindEnum::ContributionRegistry,
+
 		DerivedKindEnum::ImplementationState,
+
 		DerivedKindEnum::ReactorConformanceCertificate,
+
 		DerivedKindEnum::GenerationRegistry,
+
 		DerivedKindEnum::Protocol,
+
 		DerivedKindEnum::Surface,
+
 		DerivedKindEnum::Container,
+
 		DerivedKindEnum::Process,
+
 		DerivedKindEnum::SelfSolutionCertificate,
+
 		DerivedKindEnum::AlembicFlow,
+
 		DerivedKindEnum::AlembicBenchmarkReport,
+
 		DerivedKindEnum::FunctionalityRegistry,
+
 		DerivedKindEnum::TypeDescriptor,
+
 		DerivedKindEnum::FeatureArea,
+
 		DerivedKindEnum::FeatureCoverage,
 	]
 }

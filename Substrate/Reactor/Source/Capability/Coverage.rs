@@ -20,6 +20,7 @@ pub mod Is_Complete;
 /// Diagnostic coverage summary for an assembled plan (every count is a ContainerCount; 1 requirement = 1 C).
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Coverage {
+
 	/// Number of planned requirements.
 	pub total:Carrier::ContainerCount,
 

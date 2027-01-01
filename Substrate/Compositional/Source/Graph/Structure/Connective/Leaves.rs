@@ -2,6 +2,7 @@
 
 /// Nodes with no outgoing connection.
 pub fn Fn(Connective:&super::Struct) -> Vec<&Node> {
+
 	Connective
 		.Body
 		.Nodes

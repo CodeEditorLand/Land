@@ -6,6 +6,7 @@
 /// the proc-macro token stream already has no trivia, so this is mostly a
 /// recursive copy.
 pub fn Fn(Pieces:&[Piece]) -> Vec<Piece> {
+
 	let mut Output:Vec<Piece> = Vec::new();
 
 	let mut Pending = false;

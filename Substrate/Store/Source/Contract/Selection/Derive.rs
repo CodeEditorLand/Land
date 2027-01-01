@@ -14,6 +14,7 @@ pub fn Fn(
 
 	Capabilities:&[crate::Contract::Capability::Type],
 ) -> Result<Type, String> {
+
 	if Wanted.Host.is_empty() {
 		return Err(String::from("a selection needs a host"));
 	}
@@ -28,13 +29,17 @@ pub fn Fn(
 		Wanted.Required.iter().all(|ID| {
 			crate::Contract::Composition::Provides_With::Fn(
 				Capabilities,
+
 				Each,
+
 				ID,
 			)
 		}) && Wanted.Forbidden.iter().all(|ID| {
 			!crate::Contract::Composition::Provides_With::Fn(
 				Capabilities,
+
 				Each,
+
 				ID,
 			)
 		})
@@ -51,9 +56,12 @@ pub fn Fn(
 			.find(|ID| {
 				!Compositions.iter().any(|Each| {
 					Satisfies(Each)
+
 						&& crate::Contract::Composition::Provides_With::Fn(
 							Capabilities,
+
 							Each,
+
 							ID,
 						)
 				})
@@ -62,9 +70,12 @@ pub fn Fn(
 				Wanted.Forbidden.iter().map(|ID| ID.as_str()).find(|ID| {
 					!Compositions.iter().any(|Each| {
 						Satisfies(Each)
+
 							&& !crate::Contract::Composition::Provides_With::Fn(
 								Capabilities,
+
 								Each,
+
 								ID,
 							)
 					})

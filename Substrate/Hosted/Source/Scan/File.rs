@@ -53,6 +53,7 @@ fn Count(Counter:&AtomicU64) { Counter.fetch_add(1, Ordering::Relaxed); }
 
 /// Lowercase SHA-256 hex digest and byte length of one file.
 pub fn Digest(Path:&Path) -> io::Result<(String, u64)> {
+
 	let Stamp = Stamp::Read(Path)?;
 
 	let Trusted = Stamp.Is_File && Stamp.Trusted;
@@ -144,6 +145,7 @@ pub fn Digest(Path:&Path) -> io::Result<(String, u64)> {
 
 /// The UTF-8 text of one file, cached by stamp.
 pub fn Text(Path:&Path) -> io::Result<Arc<str>> {
+
 	let Stamp = Stamp::Read(Path)?;
 
 	let Trusted = Stamp.Is_File && Stamp.Trusted;
@@ -211,7 +213,9 @@ pub fn Parsed<T>(
 ) -> io::Result<Arc<T>>
 where
 	T:serde::Serialize + serde::de::DeserializeOwned + Send + Sync + 'static,
+
 {
+
 	let Stamp = Stamp::Read(Path)?;
 
 	let Trusted = Stamp.Is_File && Stamp.Trusted;
@@ -248,8 +252,11 @@ where
 
 			match crate::Cache::Key::Key::Of(
 				super::Cache::Namespace,
+
 				&Name,
+
 				super::Cache::Parsed_Producer,
+
 				&Source,
 			) {
 				Ok(Key) => Some(Key),

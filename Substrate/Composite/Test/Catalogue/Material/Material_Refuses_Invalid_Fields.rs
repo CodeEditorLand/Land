@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	assert!(
 		Material::Check::Fn(&Material::New::Fn(
 			"", Division::Notation, "Seal", "token", "digest"
@@ -50,6 +51,7 @@ fn Fn() {
 			"Seal|x", Division::Notation, "Seal", "token", "digest"
 		))
 		.is_err(),
+
 		"pipe in material name must be refused"
 	);
 
@@ -58,6 +60,7 @@ fn Fn() {
 			"Seal", Division::Notation, "Seal", "to|ken", "digest"
 		))
 		.is_err(),
+
 		"pipe in material input must be refused"
 	);
 }

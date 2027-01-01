@@ -2,6 +2,7 @@
 
 #[test]
 fn Fn() {
+
 	let Root = Path::new(env!("CARGO_MANIFEST_DIR"))
 		.join("../..")
 		.canonicalize()
@@ -21,8 +22,11 @@ fn Fn() {
 		.map(|Path| Hosted::Path::Slash::Fn(&B!(Path |> Lossy)))
 		.filter(|Text| {
 			Text.contains("/Model/")
+
 				|| Text.contains("/Store/Facts/")
+
 				|| Text.contains("/Substrate/")
+
 				|| Text.contains("/Plan/")
 		})
 		.collect();

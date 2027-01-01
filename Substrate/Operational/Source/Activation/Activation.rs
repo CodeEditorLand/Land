@@ -40,6 +40,7 @@ pub mod Transition;
 /// Typed body of one activation Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Body {
+
 	/// The cue that selected the cell.
 	pub Cue:super::Cue::Struct,
 
@@ -55,6 +56,7 @@ pub struct Body {
 
 /// Validates one activation row body: cue, guard, state and reason agree.
 pub fn Validate_Activation(Body:&Body) -> Result<(), String> {
+
 	super::Cue::Check::Fn(&Body.Cue)?;
 
 	super::Guard::Check::Fn(&Body.Guard)?;
@@ -64,6 +66,7 @@ pub fn Validate_Activation(Body:&Body) -> Result<(), String> {
 	{
 		return Err(format!(
 			"activation `{}` is idle but claims to be allowed",
+
 			Body.Cue.Body.Name
 		));
 	}
@@ -73,6 +76,7 @@ pub fn Validate_Activation(Body:&Body) -> Result<(), String> {
 	{
 		return Err(format!(
 			"activation `{}` is ready but claims to be blocked",
+
 			Body.Cue.Body.Name
 		));
 	}

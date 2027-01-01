@@ -45,11 +45,13 @@
 /// read sits inside a loop body, and whether a read sits inside a `move`
 /// closure or `async` block.
 pub fn Fn(Target:&str, Stmts:&[Stmt]) -> (usize, bool, bool, bool) {
+
 	// A block-level item named `Target` is in scope for the whole block, so
 	// no statement in `Stmts` reads the outer binding.
 	match Stmts
 		.iter()
 		.any(|Each| IsTopLevelShadow::Is_Item_Shadow(Each, Target))
+
 	{
 		true => return (0, false, false, false),
 
@@ -196,36 +198,67 @@ mod Tests {
 	fn Count_Identifier_Reads_With_Scope_Closure_Loop_And_Macro_Laws() {
 		let Cases:&[(&str, &str, usize, bool, bool)] = &[
 			("single use", "fn f() { let X = 1; g(X); }", "X", 1, false, false),
+
 			("multi use", "fn f() { let X = foo(); bar(X); baz(X); }", "X", 2, false, false),
+
 			("zero use", "fn f() { let X = 1; g(1); }", "X", 0, false, false),
+
 			("shadow stops", "fn f() { let X = 1; f(X); let X = 2; g(X); }", "X", 1, false, false),
+
 			("macro counts", r#"fn f() { let URI = "x"; dev_log!("{}", URI); }"#, "URI", 1, false, false),
+
 			("macro and expression", r#"fn f() { let URI = "x"; dev_log!("{}", URI); let _ = URL::parse(URI); }"#, "URI", 2, false, false),
+
 			("macro only", r#"fn f() { let DataString = compute(); emit(json!({ "data": DataString })); }"#, "DataString", 1, false, false),
+
 			("macro double", r#"fn f() { let X = val(); json!({ "a": X, "b": X }); }"#, "X", 2, false, false),
+
 			("closure capture", "fn f() { let X = heavy(); let F = move || X; call(F); }", "X", 1, true, false),
+
 			("shadow initializer reads outer", "fn f() { let X = 1; { let X = X + 1; g(X); } }", "X", 1, false, false),
+
 			("inner block shadow", "fn f() { let X = 1; { let X = 2; g(X); } }", "X", 0, false, false),
+
 			("closure parameter shadow", "fn f() { let X = 5; let _ = |X| X + 1; g(0); }", "X", 0, false, false),
+
 			("typed mut shadow", "fn f() { let X = 5; { let mut X: i32 = 2; g(X); } }", "X", 0, false, false),
+
 			("destructured shadow", "fn f() { let X = 5; { let (X, Y) = pair(); g(X); h(Y); } }", "X", 0, false, false),
+
 			("match arm shadow", "fn f() { let X = 5; match opt() { Some(X) => g(X), None => {} } }", "X", 0, false, false),
+
 			("if let shadow else counted", "fn f() { let X = 5; if let Some(X) = opt() { g(X); } else { h(X); } }", "X", 1, false, false),
+
 			("while let shadow", "fn f() { let X = 5; while let Some(X) = next() { g(X); } }", "X", 0, false, false),
+
 			("for pattern shadow iterable counted", "fn f() { let X = 5; for X in items(X) { g(X); } }", "X", 1, false, false),
+
 			("closure typed parameter shadow", "fn f() { let X = 5; apply(|X: i32| g(X)); }", "X", 0, false, false),
+
 			("use import shadow", "fn f() { let X = 5; { use other::X; g(X); } }", "X", 0, false, false),
+
 			("block const shadow", "fn f() { let X = 5; { const X: i32 = 2; g(X); } }", "X", 0, false, false),
+
 			("nested fn parameter", "fn f() { let X = 5; fn helper(X: i32) { g(X); } }", "X", 0, false, false),
+
 			("for loop body", "fn f() { let X = expensive(); for _ in &v { process(X); } }", "X", 1, false, true),
+
 			("while loop body", "fn f() { let X = expensive(); while cond { process(X); } }", "X", 1, false, true),
+
 			("loop expr body", "fn f() { let X = expensive(); loop { process(X); break; } }", "X", 1, false, true),
+
 			("outside loop", "fn f() { let X = 1; g(X); }", "X", 1, false, false),
+
 			("inside and outside loop", "fn f() { let X = val(); g(X); for _ in &v { h(X); } }", "X", 2, false, true),
+
 			("implicit capture", r#"fn f() { let X = 5; println!("{X}"); }"#, "X", 1, false, false),
+
 			("mixed implicit and explicit", r#"fn f() { let X = 5; println!("{}", X); println!("{X}"); }"#, "X", 2, false, false),
+
 			("two implicit captures", r#"fn f() { let X = 5; log!("{X}"); log!("{X}"); }"#, "X", 2, false, false),
+
 			("implicit capture with plain use", r#"fn f() { let URI = compute_uri(); log!("{URI}"); URL::parse(URI); }"#, "URI", 2, false, false),
+
 			("two uses in same call", "fn f() { let X = foo(); bar(X, X); }", "X", 2, false, false),
 		];
 
@@ -249,11 +282,17 @@ mod Tests {
 	fn Count_Format_Literal_Captures_By_Closed_Capture_Grammar() {
 		for (Literal, Expected) in [
 			(r#""{X}""#, 1),
+
 			(r#""{X:.2}""#, 1),
+
 			(r#""{X!r:}""#, 1),
+
 			(r#""{X} and {X}""#, 2),
+
 			(r#""{{X}}""#, 0),
+
 			(r#""42""#, 0),
+
 			(r#""{XY}""#, 0),
 		] {
 			assert_eq!(CountIdentifierInFormatLiteral(Literal, "X"), Expected, "{Literal}");

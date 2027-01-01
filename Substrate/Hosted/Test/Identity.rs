@@ -34,13 +34,16 @@
 
 #[test]
 fn Identity_Types_Preserve_Text_And_Refuse_Blank() {
+
 	assert_eq!(
 		Identity::RequestID::Parse("req-1").map(|Value| Value.Into_String()),
+
 		Some("req-1".to_string())
 	);
 
 	assert_eq!(
 		Identity::SessionID::Parse("  ").map(|Value| Value.Into_String()),
+
 		None
 	);
 
@@ -50,6 +53,7 @@ fn Identity_Types_Preserve_Text_And_Refuse_Blank() {
 		Identity::CorrelationID::from_str("corr-1")
 			.expect("non-blank id")
 			.As_Str(),
+
 		"corr-1"
 	);
 
@@ -58,6 +62,7 @@ fn Identity_Types_Preserve_Text_And_Refuse_Blank() {
 
 #[test]
 fn Identity_Types_Mint_Distinct_UUID_V4_Values() {
+
 	let Request = Identity::RequestID::Mint();
 
 	let Session = Identity::SessionID::Mint();
@@ -85,6 +90,7 @@ fn Identity_Types_Mint_Distinct_UUID_V4_Values() {
 
 #[test]
 fn Identity_UUID_Mints_And_Validates() {
+
 	let Value = Identity::UUID::Mint();
 
 	assert!(Identity::UUID::Is_Valid(&Value));
@@ -96,6 +102,7 @@ fn Identity_UUID_Mints_And_Validates() {
 
 #[test]
 fn Identity_UUID_Mint_Simple_Is_Compact_UUID_V4() {
+
 	let Simple = Identity::UUID::Mint_Simple();
 
 	assert_eq!(Simple.len(), 32);
@@ -113,6 +120,7 @@ fn Identity_UUID_Mint_Simple_Is_Compact_UUID_V4() {
 
 #[test]
 fn Identity_Correlation_Next_Is_Salted_And_Monotonic() {
+
 	let First = Identity::CorrelationID::Next("wind");
 
 	let Second = Identity::CorrelationID::Next("wind");
@@ -148,6 +156,7 @@ fn Identity_Correlation_Next_Is_Salted_And_Monotonic() {
 
 #[test]
 fn Identity_Counter_Is_Monotonic_Across_Threads() {
+
 	let Counter = Arc::new(Identity::Counter::New());
 
 	assert_eq!(Counter.Current(), 0);
@@ -188,6 +197,7 @@ fn Identity_Counter_Is_Monotonic_Across_Threads() {
 
 #[test]
 fn Identity_Random_Returns_Requested_Bytes_And_Hex() {
+
 	let Bytes = Identity::Random::Bytes::<7>();
 
 	let Hex = Identity::Random::Hex::<7>();
@@ -203,6 +213,7 @@ fn Identity_Random_Returns_Requested_Bytes_And_Hex() {
 
 #[test]
 fn Digest_Fnv32_Matches_Standard_Vectors() {
+
 	assert_eq!(Digest::Fnv32::Fn(b""), "811c9dc5");
 
 	assert_eq!(Digest::Fnv32::Fn(b"a"), "e40c292c");
@@ -216,6 +227,7 @@ fn Digest_Fnv32_Matches_Standard_Vectors() {
 
 #[test]
 fn Digest_Fnv64_Matches_Standard_Vectors() {
+
 	assert_eq!(Digest::Fnv64::Fn(b""), "cbf29ce484222325");
 
 	assert_eq!(Digest::Fnv64::Fn(b"a"), "af63dc4c8601ec8c");
@@ -229,6 +241,7 @@ fn Digest_Fnv64_Matches_Standard_Vectors() {
 
 #[test]
 fn Digest_Fnv64_Value_Matches_Hex_Spelling() {
+
 	for Input in [b"".as_slice(), b"a", b"foobar", b"water-ev"] {
 		let Hex = Digest::Fnv64::Fn(Input);
 
@@ -240,6 +253,7 @@ fn Digest_Fnv64_Value_Matches_Hex_Spelling() {
 
 #[test]
 fn Digest_HMAC_Matches_RFC4231_Vectors_And_Verifies_Only_The_Match() {
+
 	let Hex = |Bytes: &[u8]| -> String {
 		Bytes.iter().map(|Byte| format!("{Byte:02x}")).collect()
 	};
@@ -253,23 +267,34 @@ fn Digest_HMAC_Matches_RFC4231_Vectors_And_Verifies_Only_The_Match() {
 	for (Key, Data, Expected) in [
 		(
 			Short_Key.as_slice(),
+
 			b"Hi There".as_slice(),
+
 			"b0344c61d8db38535ca8afceaf0bf12b881dc200c9833da726e9376c2e32cff7",
 		),
+
 		(
 			b"Jefe".as_slice(),
+
 			b"what do ya want for nothing?".as_slice(),
+
 			"5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843",
 		),
+
 		(
 			Long_Key.as_slice(),
+
 			b"Test Using Larger Than Block-Size Key - Hash Key First"
 				.as_slice(),
+
 			"60e431591ee0b67f0d8a26aacbf5b77f8e0bc6213728c5140546040f0ee37f54",
 		),
+
 		(
 			Long_Key.as_slice(),
+
 			Long_Data.as_slice(),
+
 			"9b09ffa71b942fcb27635fbcd5b0e944bfdc63644f0713938a7f51535c3a35e2",
 		),
 	] {
@@ -293,6 +318,7 @@ fn Digest_HMAC_Matches_RFC4231_Vectors_And_Verifies_Only_The_Match() {
 
 #[test]
 fn Digest_Fnv64_Streams_Large_Files_And_Chunks() {
+
 	let Root = TestSupport::Scratch::Dir::Fn("land-hosted-fnv64", "root");
 
 	let At = Root.join("large.bin");
@@ -306,6 +332,7 @@ fn Digest_Fnv64_Streams_Large_Files_And_Chunks() {
 
 	assert_eq!(
 		Expected,
+
 		Digest::Fnv64::Format(Digest::Fnv64::Value::Fn(&Bytes))
 	);
 
