@@ -61,7 +61,6 @@ allowBuilds:
     "@azure/msal-node-extensions": true
     "@azure/msal-node-runtime": true
     "@parcel/watcher": true
-    "@swc/core": true
     "@vscode/deviceid": true
     "@vscode/fs-copyfile": true
     "@vscode/native-watchdog": true
@@ -78,14 +77,11 @@ allowBuilds:
     foundry-local-sdk: true
     kerberos: true
     koffi: true
-    msgpackr-extract: true
     native-is-elevated: true
     native-keymap: true
     node-pty: true
-    protobufjs: true
     sharp: true
     utf-8-validate: true
-    workerd: true
     keytar: true
 
 minimumReleaseAgeExclude:

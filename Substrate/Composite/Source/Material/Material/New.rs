@@ -1,31 +1,41 @@
 //! # Composite::Material::Material::New: Material::New
 
-impl Material {
-	/// Build one material.
-	pub fn New(
-		Name:&str,
+/// Build one material Container row.
+pub fn Fn(
+	Name:&str,
 
-		Division:crate::Vocabulary::Catalogue::Division::CatalogueDivision,
+	Division:Division,
 
-		Operation:&str,
+	Operation:&str,
 
-		Input:&str,
+	Input:&str,
 
-		Output:&str,
-	) -> Self {
-		Self {
-			Division,
+	Output:&str,
+) -> super::Struct {
+	let mut Row = super::MaterialKind::Row_Of(
+		Name.to_string(),
 
-			Input:Input.to_string(),
-
+		super::Body {
 			Name:Name.to_string(),
+
+			Division,
 
 			Operation:Operation.to_string(),
 
+			Input:Input.to_string(),
+
 			Output:Output.to_string(),
-		}
-	}
+		},
+	);
+
+	Row.Origin = ::Carrier::OriginFields {
+		Generator:String::from("Composite::Material"),
+		..Default::default()
+	};
+
+	Row
 }
 
-use super::MaterialMaterial as Material;
+use ::Carrier::ContainerRow;
+
 use crate::Vocabulary::Catalogue::Division::CatalogueDivision as Division;
