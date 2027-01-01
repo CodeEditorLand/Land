@@ -41,7 +41,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 						if Decl.id.name.as_str() == Declaration.Body.Name.as_str() {
 							return Ok(());
 						}
-					},
+					}
 
 					_ => {},
 				}
@@ -59,7 +59,7 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 				if Decl.id.name.as_str() == Declaration.Body.Name.as_str() {
 					return Ok(());
 				}
-			},
+			}
 
 			_ => {},
 		}

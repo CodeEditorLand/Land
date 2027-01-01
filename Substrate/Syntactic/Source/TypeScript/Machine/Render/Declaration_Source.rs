@@ -43,7 +43,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 			}
 
 			Out.push_str(" = 0;");
-		},
+		}
 
 		Model::Declare::Kind::DeclareKindEnum::TypeAlias => {
 			if Declaration.Body.Export {
