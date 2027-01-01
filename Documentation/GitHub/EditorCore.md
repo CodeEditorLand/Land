@@ -274,10 +274,10 @@ does not implement.
 | `Element/Wind/Source/Service/TauriMainProcessService/Service/TauriChannel.ts`           | Per-channel dispatch: stubs, tier selection, `MountainIPCInvoke`/`cocoon:request`/Mist WebSocket.                                                                                                                         |
 | `Element/Wind/Source/Service/TauriMainProcessService/Dispatch/TauriMountainDispatch.ts` | Tauri `MountainIPCInvoke` dispatch through the correlation seam.                                                                                                                                                          |
 | `Element/Wind/Source/Service/gRPCChannelClient.ts`                                      | `Vine.RendererService` client for `Transport=VinegRPC\|VinegRPCWeb`.                                                                                                                                                      |
-| `Element/Wind/Source/Service/MistWebSocketTransport.ts`                                 | [`Mist`][Mist] 🌫️ WebSocket transport, gated off by default.                                                                                                                                                             |
+| `Element/Wind/Source/Service/MistWebSocketTransport.ts`                                 | [`Mist`][Mist] 🌫️ WebSocket transport, gated off by default.                                                                                                                                                              |
 | `Element/Wind/Source/Service/Correlation.ts`                                            | Correlation id, cancellation and timeout race.                                                                                                                                                                            |
 | `Element/Wind/Source/IPC/ChannelRoute.ts`                                               | Maps a VS Code channel name to a [`Mountain`][Mountain] ⛰️ route prefix.                                                                                                                                                  |
-| `Element/Wind/Source/IPC/ChannelRouteMap.ts`                                            | Generated alias, tier and swallow mirrors of the [`Common`][Common] 🧑🏻‍🏭 channel registry.                                                                                                                             |
+| `Element/Wind/Source/IPC/ChannelRouteMap.ts`                                            | Generated alias, tier and swallow mirrors of the [`Common`][Common] 🧑🏻‍🏭 channel registry.                                                                                                                                  |
 | `Element/Wind/Source/IPC/Channel.ts`, `Element/Wind/Source/IPC/ChannelRoute.ts`         | Refusal sentinel: there is no stub table; every channel routes to [`Mountain`][Mountain] ⛰️ or [`Cocoon`][Cocoon] 🦋, and an unhandled channel rejects with a `PromiseError` carrying the `202` `__IPC_ERROR__` sentinel. |
 | `Element/Wind/Source/Transport/Codec.ts`                                                | Hand-written proto3 codec and gRPC framing.                                                                                                                                                                               |
 
@@ -502,8 +502,8 @@ Element/Maintain/Target/release/Maintain Build --Profile debug-mountain
 
 The build profiles include `debug`, `debug-electron`, `debug-mountain`,
 `production`, `release`, `web-browser`, `bundler-preparation`, `oxc-bundle`,
-plus aliases and route profiles such as `debug-electron-bundled`
-and `debug-headless`. A variant build resolves the default profile for the shell
+plus aliases and route profiles such as `debug-electron-bundled` and
+`debug-headless`. A variant build resolves the default profile for the shell
 when `--Profile` is omitted (`debug` for Browser/BrowserProxy/Node,
 `debug-electron` for Electron, `debug-mountain` otherwise).
 
