@@ -484,6 +484,12 @@ fn Fn() {
 		),
 
 		(
+			UpstreamContributionLanguage,
+
+			Tabular::Storage::Table::Upstream::ContributionLanguage::Const
+		),
+
+		(
 			UpstreamContributionConfigurationKey,
 
 			Tabular::Storage::Table::Upstream::ContributionConfigurationKey::Const

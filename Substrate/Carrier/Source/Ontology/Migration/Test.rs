@@ -33,6 +33,43 @@ fn Modules_Validate() {
 }
 
 #[test]
+fn Module_Coverage_Validates() {
+	let Scope:&[&str] = &["Substrate/Factory/Source/"];
+
+	let Present:Vec<String> = Modules::Iter()
+		.filter(|Each| Each.Path.starts_with(Scope[0]))
+		.map(|Each| Each.Path.to_string())
+		.collect();
+
+	let Present_Refs:Vec<&str> = Present.iter().map(String::as_str).collect();
+
+	let Required = ["Substrate/Factory/Source/Library.rs"];
+
+	assert!(
+		Validation::Validate_Module_Coverage(&Required, &Present_Refs, Scope).is_ok(),
+		"existing audited module files must be covered by the module inventory"
+	);
+
+	let Missing = ["Substrate/Factory/Source/Not_A_Module.rs"];
+
+	assert!(
+		Validation::Validate_Module_Coverage(&Missing, &Present_Refs, Scope).is_err(),
+		"an uncovered real module file must fail coverage"
+	);
+
+	let Reduced:Vec<&str> = Present_Refs
+		.iter()
+		.copied()
+		.filter(|Each| *Each != "Substrate/Factory/Source/Library.rs")
+		.collect();
+
+	assert!(
+		Validation::Validate_Module_Coverage(&[], &Reduced, Scope).is_err(),
+		"an inventory row for a missing file must fail coverage"
+	);
+}
+
+#[test]
 fn Registry_Builds_And_Validates() {
 	let Registry = MigrationRegistry::From_Manifest();
 	assert_eq!(Registry.Len(), Manifest::Entries().len());

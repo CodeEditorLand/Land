@@ -31,6 +31,8 @@ pub mod ContributionContextKey;
 
 pub mod ContributionExtension;
 
+pub mod ContributionLanguage;
+
 pub mod ContributionMeta;
 
 pub mod ContributionView;

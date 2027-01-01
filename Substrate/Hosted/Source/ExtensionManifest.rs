@@ -7,7 +7,15 @@
 //!   `Name`, `Version`), runnable entries (`Main`, `Browser`), declared and
 //!   normalized activation events, and typed contribution rows (`Commands`,
 //!   `Menus`, `Keybindings`, `Configurations`, `ConfigurationDefaults`,
-//!   `Views`, `ViewContainers`, `Languages`, `Grammars`, `Themes`, `Sections`).
+//!   `Views`, `ViewContainers`, `Languages`, `Grammars`, `Themes`, `Sections`)
+//!   and one typed `SectionEntries` row for every declared contributes entry
+//!   (section, group, index, extracted identifier and verbatim value).
+//! - `ContributionSection` is the closed classification of every upstream
+//!   `contributes` key, keyed by the contributes key (not the registered
+//!   extension point id): `Route()` names typed-row sections versus raw
+//!   stock pass-through sections. `Section_Entries` and `Validate_Sections`
+//!   project and validate the section entry rows, failing unknown sections and
+//!   per-section count mismatches instead of dropping them from coverage.
 //! - `Implicit_Activation_Events(&Value) -> Vec<String>` mirrors upstream
 //!   `ImplicitActivationEvents`: every contributes extension point that
 //!   registers an `activationEventsGenerator` yields its event (`onCommand:`,
@@ -46,7 +54,9 @@
 //! ## Limits
 //!
 //! - Pure value transformation; reading `package.json` / NLS files from disk
-//!   stays with the scanner that owns the runtime IO path.
+//!   stays with the scanner that owns the runtime IO path. `Parse` itself never
+//!   refuses an unknown section; the Rest fact gate calls `Validate_Sections`
+//!   so the fact fails explicitly.
 //! - `configurationDefaults` contributes no property definition row; it is
 //!   projected to its own `ConfigurationDefaults` rows and counted in
 //!   `Sections`.
@@ -457,6 +467,11 @@ pub struct LanguageRow {
 	pub Filenames: Vec<String>,
 
 	pub ID: String,
+
+	/// `contributes.languages[].mimetypes` in manifest order; an older
+	/// normalized row without the field decodes empty.
+	#[serde(default)]
+	pub Mimetypes: Vec<String>,
 }
 
 /// One grammar row from `contributes.grammars`.
@@ -1243,6 +1258,7 @@ pub fn Parse(Directory: &str, Source: &Value) -> Manifest {
 				FilenamePatterns: Strings(Entry, "filenamePatterns"),
 				Filenames: Strings(Entry, "filenames"),
 				ID,
+				Mimetypes: Strings(Entry, "mimetypes"),
 			});
 		}
 

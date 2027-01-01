@@ -7,7 +7,8 @@
 //!   and normalized activation events, dependencies, enabled API proposals,
 //!   command ids and the typed `contributes` projections (menus, keybindings,
 //!   configuration defaults, configuration properties, views, view containers,
-//!   languages, grammars, themes and section counts).
+//!   languages, grammars, themes, section counts and the typed `SectionEntries`
+//!   rows for every contributes section).
 //! - The row key MUST be the extension `ID`.
 //! - A row without an id MUST be refused.
 //! - The nested contribution structs are the single typed shape every reader
@@ -129,6 +130,11 @@ pub struct ExtensionLanguage {
 
 	#[serde(skip_serializing_if = "Option::is_none")]
 	pub FilenamePatterns:Option<Vec<String>>,
+
+	/// Upstream `contributes.languages[].mimetypes` in manifest order; `None`
+	/// for a pre-mimetypes contribution fact.
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub Mimetypes:Option<Vec<String>>,
 }
 
 /// One manifest grammar declaration (`contributes.grammars`).

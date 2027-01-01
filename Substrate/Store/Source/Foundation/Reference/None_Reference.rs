@@ -35,6 +35,10 @@ pub const Const:&[(&str, &str)] = &[
 		"derived from the pinned upstream extension manifests by Rest",
 	),
 	(
+		"ContributionLanguage",
+		"derived from the pinned upstream extension manifests' contributes.languages rows by Rest",
+	),
+	(
 		"Workaround",
 		"store-internal; declared symptoms of improper mechanisms with cause \
 		 and retirement",

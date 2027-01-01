@@ -13,6 +13,9 @@
 //!   transitions, unique IDs and resolved dependencies.
 //! - `Validate_Registry` enforces row validity, non-empty registry, complete classification
 //!   and additive summary counts; `Validate_Modules` enforces the file-granular module inventory.
+//! - `Validate_Module_Coverage` enforces that every required real module file has a
+//!   `ModuleFileRow` and every inventory row under an audited scope names an existing
+//!   file, from caller-supplied required, present and scope path lists.
 //!
 //! ## Limits
 //!
@@ -143,8 +146,48 @@ pub fn Validate_Modules() -> Result<(), String> {
 		let _ = Seen.insert(Row.Path, ());
 		Validate_Module_File(Row)?;
 	}
-	if Seen.is_empty() { return Err(String::from("the module inventory is empty")); }
-	Ok(())
+/// Validates module inventory coverage over the audited scopes.
+///
+/// `Required` lists real module files that must have a `ModuleFileRow`; `Present` lists
+/// the `.rs` files on disk under `Scope`; an inventory row whose path starts with a scope
+/// prefix but is absent from `Present` is a stale row. Paths are forward-slash relative
+/// to the Land root.
+pub fn Validate_Module_Coverage(Required:&[&str], Present:&[&str], Scope:&[&str]) -> Result<(), String> {
+	let mut Missing:Vec<&str> = Required
+		.iter()
+		.copied()
+		.filter(|Path| !Modules::Iter().any(|Row| Row.Path == *Path))
+		.collect();
+
+	let mut Stale:Vec<&str> = Modules::Iter()
+		.map(|Row| Row.Path)
+		.filter(|Path| {
+			Scope.iter().any(|Prefix| Path.starts_with(*Prefix))
+				&& !Present.iter().any(|Each| Each == Path)
+		})
+		.collect();
+
+	if Missing.is_empty() && Stale.is_empty() { return Ok(()); }
+
+	Missing.sort();
+
+	Stale.sort();
+
+	let mut Problems:Vec<String> = Vec::new();
+
+	if !Missing.is_empty() {
+		let Names:Vec<&str> = Missing.iter().take(20).copied().collect();
+
+		Problems.push(format!("{} real module file(s) are missing from the module inventory: {}{}", Missing.len(), Names.join(", "), match Missing.len() > 20 { true => ", ...", false => "" }));
+	}
+
+	if !Stale.is_empty() {
+		let Names:Vec<&str> = Stale.iter().take(20).copied().collect();
+
+		Problems.push(format!("{} module inventory row(s) under audited scope name missing files: {}{}", Stale.len(), Names.join(", "), match Stale.len() > 20 { true => ", ...", false => "" }));
+	}
+
+	Err(Problems.join("; "))
 }
 
 use super::Classification::{self, MigrationClassification};

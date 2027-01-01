@@ -3260,6 +3260,95 @@ pub mod IPC {
 	/// (`workspaces`).
 	pub const Workspaces_Delete_Untitled_Workspace:&str =
 		"workspaces:deleteUntitledWorkspace";
+
+	// ---- github ----
+
+	/// Wire method `github:acquireAnonymousClient`.
+	///
+	/// Used by: Mountain (`WindServiceHandlers/GitHub/AcquireAnonymousClient.rs`),
+	/// Wind (`github`).
+	pub const GitHub_Acquire_Anonymous_Client:&str =
+		"github:acquireAnonymousClient";
+
+	/// Wire method `github:acquireClient`.
+	///
+	/// Used by: Mountain (`WindServiceHandlers/GitHub/AcquireClient.rs`), Wind
+	/// (`github`).
+	pub const GitHub_Acquire_Client:&str = "github:acquireClient";
+
+	/// Wire method `github:releaseClient`.
+	///
+	/// Used by: Mountain (`WindServiceHandlers/GitHub/ReleaseClient.rs`), Wind
+	/// (`github`).
+	pub const GitHub_Release_Client:&str = "github:releaseClient";
+
+	/// Wire method `github:request`.
+	///
+	/// Used by: Mountain (`WindServiceHandlers/GitHub/Request.rs`), Wind
+	/// (`github`).
+	pub const GitHub_Request:&str = "github:request";
+
+	/// Wire method `github:cancelRequest`.
+	///
+	/// Used by: Mountain (`WindServiceHandlers/GitHub/CancelRequest.rs`), Wind
+	/// (`github`).
+	pub const GitHub_Cancel_Request:&str = "github:cancelRequest";
+
+	/// Wire method `githubCredentials:resolveClient`.
+	///
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/GitHub/CredentialsResolveClient.rs`), Wind
+	/// (`githubCredentials`).
+	pub const GitHub_Credentials_Resolve_Client:&str =
+		"githubCredentials:resolveClient";
+
+	/// Wire method `githubCredentials:getToken`.
+	///
+	/// Used by: Mountain (`WindServiceHandlers/GitHub/CredentialsGetToken.rs`),
+	/// Wind (`githubCredentials`).
+	pub const GitHub_Credentials_Get_Token:&str = "githubCredentials:getToken";
+
+	// ---- localTranscription ----
+
+	/// Wire method `localTranscription:getModelStatus`.
+	///
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/LocalTranscription/GetModelStatus.rs`), Wind
+	/// (`localTranscription`).
+	pub const Local_Transcription_Get_Model_Status:&str =
+		"localTranscription:getModelStatus";
+
+	/// Wire method `localTranscription:importModel`.
+	///
+	/// Used by: Mountain (`WindServiceHandlers/LocalTranscription/ImportModel.rs`),
+	/// Wind (`localTranscription`).
+	pub const Local_Transcription_Import_Model:&str =
+		"localTranscription:importModel";
+
+	/// Wire method `localTranscription:start`.
+	///
+	/// Used by: Mountain (`WindServiceHandlers/LocalTranscription/Start.rs`),
+	/// Wind (`localTranscription`).
+	pub const Local_Transcription_Start:&str = "localTranscription:start";
+
+	/// Wire method `localTranscription:pushAudio`.
+	///
+	/// Used by: Mountain (`WindServiceHandlers/LocalTranscription/PushAudio.rs`),
+	/// Wind (`localTranscription`).
+	pub const Local_Transcription_Push_Audio:&str =
+		"localTranscription:pushAudio";
+
+	/// Wire method `localTranscription:stop`.
+	///
+	/// Used by: Mountain (`WindServiceHandlers/LocalTranscription/Stop.rs`),
+	/// Wind (`localTranscription`).
+	pub const Local_Transcription_Stop:&str = "localTranscription:stop";
+
+	/// Wire method `localTranscription:cancel`.
+	///
+	/// Used by: Mountain (`WindServiceHandlers/LocalTranscription/Cancel.rs`),
+	/// Wind (`localTranscription`).
+	pub const Local_Transcription_Cancel:&str = "localTranscription:cancel";
 }
 
 /// The status words the surface inventory rows carry.

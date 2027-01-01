@@ -32,6 +32,8 @@ pub struct Fact {
 
 	pub Extensions:Vec<super::ContributionExtension::Type>,
 
+	pub Languages:Vec<super::ContributionLanguage::Type>,
+
 	pub ConfigurationKeys:Vec<super::ContributionConfigurationKey::Type>,
 
 	pub Views:Vec<super::ContributionView::Type>,
@@ -70,6 +72,8 @@ pub fn Read(Store:&std::path::Path) -> Result<Fact, String> {
 		SkippedDirectories:Meta.SkippedDirectories,
 
 		Extensions:super::ContributionExtension::Read(Store)?,
+
+		Languages:super::ContributionLanguage::Read(Store)?,
 
 		ConfigurationKeys:super::ContributionConfigurationKey::Read(Store)?,
 
