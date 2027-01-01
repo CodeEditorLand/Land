@@ -632,7 +632,7 @@ static FunctionalityRegistry_Columns:&[Column::SchemaColumnType] = &[
 	Column::Text("Surface"),
 ];
 static TypeDescriptor_Columns:&[Column::SchemaColumnType] = &[
-	Column::Text("Aliases"),
+	Column::TextList("Aliases"),
 	Column::TextList("Capabilities"),
 	Column::Text("Category"),
 	Column::TextList("Fields"),

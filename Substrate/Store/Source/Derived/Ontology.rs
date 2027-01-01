@@ -80,7 +80,7 @@ pub fn Descriptor_Row(Descriptor:&TypeDescriptor, Source_Digest:&str) -> Row::De
 		Descriptor.NoticeID.clone(),
 		Row::Body::RowBodyRow {
 			Slots:vec![
-				Text_Column("Aliases", &Body.Aliases.join(",")),
+				List_Column("Aliases", &Body.Aliases),
 				List_Column("Capabilities", &Capabilities),
 				Text_Column("Category", Body.Category.As_Str()),
 				List_Column("Fields", &Fields),

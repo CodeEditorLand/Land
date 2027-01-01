@@ -6,7 +6,7 @@ The release set is the profile catalog itself: **96** releases, made of the
 debug/development profiles and `bundler-preparation` are included; every
 generated profile owns a channel.
 
-The former aggregate draft channels are retired. There are no aggregate,
+The former aggregate release channels are retired. There are no aggregate,
 date-stamped or version-stamped release channels.
 
 ## Channel identity

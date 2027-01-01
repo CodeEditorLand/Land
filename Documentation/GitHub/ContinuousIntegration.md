@@ -26,7 +26,7 @@ Releases are published with zero assets; built binaries and application assets
 are attached later to the same release. Release names are not date-based or
 version-based, and a new build does not create a new release. Asset attachment
 is outside the validation-gate surface: it is a separate step after building and
-signing, and `Maintain` performs no network upload. The former aggregate draft
+signing, and `Maintain` performs no network upload. The former aggregate release
 channels are retired. See [ReleaseChannels.md](ReleaseChannels.md).
 
 ## Validation commands
