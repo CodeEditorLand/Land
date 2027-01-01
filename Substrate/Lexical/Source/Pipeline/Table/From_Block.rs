@@ -3,21 +3,21 @@
 /// Compile one parsed block into a table.
 pub fn Fn(Block:Block) -> Result<Table, String> {
 	let Atom_List:Vec<Declaration> =
-		Block.Entry.iter().filter(|Each| Each.Is_Atom).cloned().collect();
+		Block.Body.Entry.iter().filter(|Each| Each.Body.Is_Atom).cloned().collect();
 
 	let Shape_List:Vec<&Declaration> =
-		Block.Entry.iter().filter(|Each| !Each.Is_Atom).collect();
+		Block.Body.Entry.iter().filter(|Each| !Each.Body.Is_Atom).collect();
 
 	let mut Atom_Seen:Vec<(&str, usize)> = Vec::new();
 
 	for Each in &Atom_List {
-		let Key = (Each.Name.as_str(), Each.Parameter.len());
+		let Key = (Each.Body.Name.as_str(), Each.Body.Parameter.len());
 
 		if Atom_Seen.contains(&Key) {
 			return Err(format!(
 				"atom `{}` with {} parameters is declared more than once",
-				Each.Name,
-				Each.Parameter.len()
+				Each.Body.Name,
+				Each.Body.Parameter.len()
 			));
 		}
 
@@ -27,14 +27,14 @@ pub fn Fn(Block:Block) -> Result<Table, String> {
 	let mut Shape_Seen:Vec<&str> = Vec::new();
 
 	for Each in &Shape_List {
-		if Shape_Seen.contains(&Each.Name.as_str()) {
+		if Shape_Seen.contains(&Each.Body.Name.as_str()) {
 			return Err(format!(
 				"shape `{}` is declared more than once",
-				Each.Name
+				Each.Body.Name
 			));
 		}
 
-		Shape_Seen.push(&Each.Name);
+		Shape_Seen.push(&Each.Body.Name);
 	}
 
 	let Folder = Folder::New(&Atom_List, &Shape_List);
@@ -44,17 +44,17 @@ pub fn Fn(Block:Block) -> Result<Table, String> {
 	for Each in &Atom_List {
 		Check_Declaration(Each)?;
 
-		let Body::Template(Template) = &Each.Body else {
+		let Body::Template(Template) = &Each.Body.Body else {
 			return Err(format!(
 				"atom `{}` must be a `quote {{ ... }}` template",
-				Each.Name
+				Each.Body.Name
 			));
 		};
 
 		Atom.push(Atom {
-			Name:Each.Name.clone(),
+			Name:Each.Body.Name.clone(),
 
-			Parameter:Each.Parameter.clone(),
+			Parameter:Each.Body.Parameter.clone(),
 
 			Template:Template.clone(),
 		});
@@ -68,19 +68,19 @@ pub fn Fn(Block:Block) -> Result<Table, String> {
 		let Template = Folder.Fold(Each)?;
 
 		Shape.push(Shape {
-			Composition:Composition::Fn(&Each.Body),
+			Composition:Composition::Fn(&Each.Body.Body),
 
 			ID:(Index + 1) as u16,
 
-			Name:Each.Name.clone(),
+			Name:Each.Body.Name.clone(),
 
-			Parameter:Each.Parameter.clone(),
+			Parameter:Each.Body.Parameter.clone(),
 
 			Template,
 		});
 	}
 
-	Ok(Table { Atom, Local:Block.Local, Name:Block.Name, Shape })
+	Ok(super::New::Fn(Block.Body.Local, Block.Body.Name.clone(), Atom, Shape))
 }
 
 use crate::{

@@ -5,7 +5,7 @@ fn Fn() {
 	let Dialect = Dialect::New("rest.schema", "0.1", &["schema"]);
 
 	assert!(
-		Proposal::New(
+		Proposal::New::Fn(
 			"c",
 			"t",
 			"i",
@@ -34,7 +34,7 @@ fn Fn() {
 	);
 
 	assert!(
-		Proposal::New(
+		Proposal::New::Fn(
 			"c",
 			"t",
 			"i",
@@ -48,10 +48,10 @@ fn Fn() {
 		"duplicate export must be refused"
 	);
 
-	let Node = Node::New("Land/A", "Directory", None, &[]);
+	let Node = Node::New::Fn("Land/A", "Directory", None, &[]);
 
 	assert!(
-		Proposal::New(
+		Proposal::New::Fn(
 			"c",
 			"t",
 			"i",
@@ -66,7 +66,7 @@ fn Fn() {
 	);
 
 	assert!(
-		Proposal::New(
+		Proposal::New::Fn(
 			"c",
 			"t",
 			"i",
@@ -83,8 +83,8 @@ fn Fn() {
 
 use Composite::{
 	Structure::{
-		Atlas::Node::AtlasNode as Node,
-		Proposal::Proposal::ProposalProposal as Proposal,
+		Atlas::Node,
+		Proposal::Proposal as Proposal,
 	},
 	Vocabulary::{
 		Dialect::Dialect::DialectDialect as Dialect,

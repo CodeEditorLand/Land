@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - Static authored migration rows for 834 first-party type declarations owned by Element/Common (domain contracts and DTOs).
+//! - Static authored migration rows for first-party type declarations owned by Element/Common (domain contracts and DTOs).
 //! - Rows are typed `MigrationEntry` values referencing classification groups in `Classification::GROUPS`.
 //!
 //! ## Limits

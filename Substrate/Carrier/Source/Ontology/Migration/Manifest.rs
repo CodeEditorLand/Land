@@ -5,6 +5,8 @@
 //! - One static shard per owner (`CommonCore`, `Common`, `CarrierCore`, `Substrate`, `Maintain`,
 //!   `Rest`, `Mountain`, `Elements`, `TypeScript`, `Generated`); `SHARDS` aggregates them in
 //!   deterministic order and `Iter`/`Entries` are zero-allocation/lazy views over the rows.
+//!   Shard row counts derive from the rows (`ShardRow::Struct::Len`, `Manifest::Len`); shard
+//!   headers carry no hand-maintained counts.
 //! - `CANONICAL_TARGETS` lists canonical target names not declared in the scanned inventory
 //!   (macro-generated kinds, new Ontology/Migration types, relation markers).
 //!
@@ -35,6 +37,10 @@ pub mod ShardRow {
 		/// Static rows of the shard.
 		pub Entries: &'static [super::super::Entry::MigrationEntry::Struct],
 	}
+	impl Struct {
+		/// Row count derived from the shard's static rows.
+		pub fn Len(&self) -> usize { self.Entries.len() }
+	}
 }
 
 /// Every manifest shard in deterministic order.
@@ -60,5 +66,7 @@ pub static CANONICAL_TARGETS: &[&str] = &[
 pub fn Iter() -> impl Iterator<Item = &'static super::Entry::MigrationEntry::Struct> { SHARDS.iter().flat_map(|Shard| Shard.Entries.iter()) }
 /// Collects every manifest row in shard order.
 pub fn Entries() -> Vec<super::Entry::MigrationEntry::Struct> { Iter().copied().collect() }
+/// Number of manifest rows across every shard.
+pub fn Len() -> usize { Iter().count() }
 /// Whether one name resolves to a manifest type or a canonical target.
 pub fn Resolves(Name: &str) -> bool { CANONICAL_TARGETS.contains(&Name) || Iter().any(|Each| Each.Old_Name() == Name || Each.CanonicalName == Name) }

@@ -28,6 +28,7 @@ fn Fn() {
 			"L! { atom A(X) = quote { #X }; atom A(X, Y) = quote { #X + #Y }; }",
 		)
 		.expect("different atom arities are allowed")
+		.Body
 		.Atom
 		.len(),
 		2
@@ -57,6 +58,7 @@ fn Fn() {
 		atom Safe() = quote { x.unwrap_or(1) };
 	"#,
 		)
+		.Body
 		.Atom
 		.len(),
 		3

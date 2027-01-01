@@ -24,7 +24,7 @@ fn Fn() {
 	let By_Name = |Name:&str| {
 		Shape
 			.iter()
-			.find(|Each| Each.Name == Name)
+			.find(|Each| Each.Body.Name == Name)
 			.copied()
 			.expect("shape exists")
 	};

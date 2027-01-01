@@ -10,8 +10,9 @@ pub(in crate::Pipeline::Expand) fn Fn(
 
 	Argument:&[Vec<Piece>],
 ) -> Result<Vec<Piece>, String> {
-	let Some(Shape) = Table.Shape.iter().find(|Each| Each.Name == Name) else {
+	let Some(Shape) = Table.Body.Shape.iter().find(|Each| Each.Name == Name) else {
 		let Known:Vec<String> = Table
+			.Body
 			.Shape
 			.iter()
 			.map(|Each| format!("{} {}", Each.ID, Each.Name))

@@ -2,54 +2,60 @@
 
 #[test]
 fn Fn() {
-	let Root = Coordinate::Parse("");
+	let Root = Coordinate::Parse::Fn("");
 
-	assert!(Root.Is_Root());
+	assert!(Coordinate::Is_Root::Fn(&Root));
 
-	assert_eq!(Root.Depth(), 0);
+	assert_eq!(Coordinate::Depth::Fn(&Root), 0);
 
-	assert_eq!(Root.Text(), "");
+	assert_eq!(Coordinate::Text::Fn(&Root), "");
 
-	let Coord = Coordinate::Parse("/Land/Substrate/Composite/");
+	let Coord = Coordinate::Parse::Fn("/Land/Substrate/Composite/");
 
-	assert_eq!(Coord.Text(), "Land/Substrate/Composite");
+	assert_eq!(Coordinate::Text::Fn(&Coord), "Land/Substrate/Composite");
 
-	assert_eq!(Coord.Depth(), 3);
+	assert_eq!(Coordinate::Depth::Fn(&Coord), 3);
 
-	assert_eq!(Coord.Len(), 3);
+	assert_eq!(Coordinate::Len::Fn(&Coord), 3);
 
-	assert!(!Coord.Is_Root());
+	assert!(!Coordinate::Is_Root::Fn(&Coord));
 
-	assert_eq!(Coordinate::Parse(&Coord.Text()), Coord);
+	assert_eq!(Coordinate::Parse::Fn(&Coordinate::Text::Fn(&Coord)), Coord);
 
-	let Child = Coord.Join("Seal");
+	let Child = Coordinate::Join::Fn(&Coord, "Seal");
 
-	assert_eq!(Child.Text(), "Land/Substrate/Composite/Seal");
+	assert_eq!(Coordinate::Text::Fn(&Child), "Land/Substrate/Composite/Seal");
 
-	assert_eq!(Child.Parent(), Some(Coord.clone()));
+	assert_eq!(Coordinate::Parent::Fn(&Child), Some(Coord.clone()));
 
-	assert_eq!(Root.Parent(), None);
+	assert_eq!(Coordinate::Parent::Fn(&Root), None);
 
-	assert_eq!(Coordinate::Parse("Land").Parent(), None);
+	assert_eq!(Coordinate::Parent::Fn(&Coordinate::Parse::Fn("Land")), None);
 
-	assert!(Child.Starts_With(&Coord));
+	assert!(Coordinate::Starts_With::Fn(&Child, &Coord));
 
-	assert!(Coord.Starts_With(&Coord));
+	assert!(Coordinate::Starts_With::Fn(&Coord, &Coord));
 
-	assert!(!Coord.Starts_With(&Child));
+	assert!(!Coordinate::Starts_With::Fn(&Coord, &Child));
 
-	assert!(!Child.Starts_With(&Coordinate::Parse("Land/Other")));
+	assert!(!Coordinate::Starts_With::Fn(
+		&Child,
+		&Coordinate::Parse::Fn("Land/Other")
+	));
 
-	assert_eq!(Coord.Digest(), Seal::Digest_Of::Fn(&Coord.Text()));
+	assert_eq!(
+		Coordinate::Digest::Fn(&Coord),
+		Seal::Digest_Of::Fn(&Coordinate::Text::Fn(&Coord))
+	);
 }
 
 use Composite::{
 	Foundation::{
-		Coordinate::Coordinate::CoordinateCoordinate as Coordinate,
+		Coordinate::Coordinate,
 		Delta::Delta::DeltaDelta as Delta,
 		Seal,
 	},
-	Material::{Assembly::MaterialAssembly as Assembly, Material::MaterialMaterial as Material},
+	Material::{Assembly::MaterialAssembly as Assembly, Material::Struct as Material},
 	Structure::Level::Level::LevelLevelEnum as Level,
 	Vocabulary::{
 		Catalogue::{self, Division::CatalogueDivision as Division},

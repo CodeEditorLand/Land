@@ -11,9 +11,9 @@ fn Fn() {
 
 	let (_, Shape) = Split(&Parsed);
 
-	assert_eq!(Composition::Fn(&Shape[0].Body), "template");
+	assert_eq!(Composition::Fn(&Shape[0].Body.Body), "template");
 
-	assert_eq!(Composition::Fn(&Shape[1].Body), "X |> A |> B(\"k\", f(x))");
+	assert_eq!(Composition::Fn(&Shape[1].Body.Body), "X |> A |> B(\"k\", f(x))");
 }
 
 use proc_macro2::{Span, TokenStream};

@@ -11,20 +11,20 @@ impl<'a> super::DeclareFolder<'a> {
 		Stack:&mut Vec<String>,
 	) -> Result<Vec<Piece>, String> {
 		let Some(First) = Step_List.first() else {
-			return Err(format!("shape `{}` has an empty pipe", Shape.Name));
+			return Err(format!("shape `{}` has an empty pipe", Shape.Body.Name));
 		};
 
 		if !First.Argument.is_empty() {
 			return Err(format!(
 				"pipe of `{}` must start with a parameter, not `{}(...)`",
-				Shape.Name, First.Name
+				Shape.Body.Name, First.Name
 			));
 		}
 
-		if !Shape.Parameter.iter().any(|Each| Each == &First.Name) {
+		if !Shape.Body.Parameter.iter().any(|Each| Each == &First.Name) {
 			return Err(format!(
 				"pipe of `{}` must start with a parameter, got `{}`",
-				Shape.Name, First.Name
+				Shape.Body.Name, First.Name
 			));
 		}
 
@@ -38,10 +38,10 @@ impl<'a> super::DeclareFolder<'a> {
 			if let Some(Atom) =
 				self.Lookup.Atom(Step.Name.as_str(), Step.Argument.len())
 			{
-				let Body::Template(Template) = &Atom.Body else {
+				let Body::Template(Template) = &Atom.Body.Body else {
 					return Err(format!(
 						"atom `{}` must be a `quote {{ ... }}` template",
-						Atom.Name
+						Atom.Body.Name
 					));
 				};
 
@@ -50,6 +50,7 @@ impl<'a> super::DeclareFolder<'a> {
 					&Accumulator,
 					&{
 						let Eliminated:Vec<(String, Vec<Piece>)> = Atom
+							.Body
 							.Parameter
 							.iter()
 							.zip(Step.Argument.iter())
@@ -63,14 +64,14 @@ impl<'a> super::DeclareFolder<'a> {
 					None,
 				);
 			} else if let Some(Folded) = self.Lookup.Shape(Step.Name.as_str()) {
-				if Folded.Parameter.is_empty() {
+				if Folded.Body.Parameter.is_empty() {
 					return Err(format!(
 						"shape `{}` has no parameter to bind the pipe input",
 						Step.Name
 					));
 				}
 
-				let Expected = Folded.Parameter.len() - 1;
+				let Expected = Folded.Body.Parameter.len() - 1;
 
 				if Step.Argument.len() != Expected {
 					return Err(format!(
@@ -84,12 +85,12 @@ impl<'a> super::DeclareFolder<'a> {
 				let Template = self.Resolve(Folded, Stack)?;
 
 				let mut Argument_List:Vec<(String, Vec<Piece>)> = vec![(
-					Folded.Parameter[0].clone(),
+					Folded.Body.Parameter[0].clone(),
 					Strip_Paren::Fn(&Accumulator),
 				)];
 
 				for (Parameter, Value) in
-					Folded.Parameter.iter().skip(1).zip(Step.Argument.iter())
+					Folded.Body.Parameter.iter().skip(1).zip(Step.Argument.iter())
 				{
 					Argument_List
 						.push((Parameter.clone(), Argument::Fn(Value, Shape)));
@@ -101,7 +102,7 @@ impl<'a> super::DeclareFolder<'a> {
 			{
 				let Arity:Vec<String> = List
 					.iter()
-					.map(|Each| Each.Parameter.len().to_string())
+					.map(|Each| Each.Body.Parameter.len().to_string())
 					.collect();
 
 				return Err(format!(
@@ -113,7 +114,7 @@ impl<'a> super::DeclareFolder<'a> {
 			} else {
 				return Err(format!(
 					"shape `{}` pipes into unknown atom or shape `{}`",
-					Shape.Name, Step.Name
+					Shape.Body.Name, Step.Name
 				));
 			}
 		}

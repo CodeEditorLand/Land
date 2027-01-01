@@ -4,7 +4,7 @@
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct AtlasAtlas {
 	/// Nodes sorted by id.
-	pub Nodes:Vec<Node>,
+	pub Nodes:Vec<Node::Struct>,
 
 	/// SHA-256 over the canonical text.
 	pub Digest:String,
@@ -30,5 +30,5 @@ pub mod Text;
 
 use crate::{
 	Foundation::Seal::Digest::SealDigest as Digest,
-	Structure::Atlas::Node::AtlasNode as Node,
+	Structure::Atlas::Node,
 };

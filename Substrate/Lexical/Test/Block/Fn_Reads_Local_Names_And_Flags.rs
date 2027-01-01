@@ -6,32 +6,32 @@ fn Fn() {
 		Block_Module::Fn::Fn(&Pieces("local V atom A() = quote { x };"))
 			.expect("named local parses");
 
-	assert!(Named.Local);
+	assert!(Named.Body.Local);
 
-	assert_eq!(Named.Name.as_deref(), Some("V"));
+	assert_eq!(Named.Body.Name.as_deref(), Some("V"));
 
-	assert_eq!(Named.Entry.len(), 1);
+	assert_eq!(Named.Body.Entry.len(), 1);
 
-	assert!(Named.Entry[0].Is_Atom);
+	assert!(Named.Body.Entry[0].Body.Is_Atom);
 
 	let Unnamed =
 		Block_Module::Fn::Fn(&Pieces("local shape S(X) = quote { x };"))
 			.expect("unnamed local parses");
 
-	assert!(Unnamed.Local);
+	assert!(Unnamed.Body.Local);
 
-	assert_eq!(Unnamed.Name, None);
+	assert_eq!(Unnamed.Body.Name, None);
 
-	assert_eq!(Unnamed.Entry.len(), 1);
+	assert_eq!(Unnamed.Body.Entry.len(), 1);
 
-	assert!(!Unnamed.Entry[0].Is_Atom);
+	assert!(!Unnamed.Body.Entry[0].Body.Is_Atom);
 
 	let Plain = Block_Module::Fn::Fn(&Pieces("atom A() = quote { x };"))
 		.expect("plain parses");
 
-	assert!(!Plain.Local);
+	assert!(!Plain.Body.Local);
 
-	assert_eq!(Plain.Name, None);
+	assert_eq!(Plain.Body.Name, None);
 }
 
 use proc_macro2::{Span, TokenStream};

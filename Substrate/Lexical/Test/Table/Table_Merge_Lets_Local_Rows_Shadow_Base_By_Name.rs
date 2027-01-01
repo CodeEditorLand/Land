@@ -21,31 +21,31 @@ fn Fn() {
 	"#,
 	);
 
-	let Merged = Base.Merge(&Local);
+	let Merged = Lexical::Pipeline::Table::Merge::Fn(&Base, &Local);
 
-	assert!(Merged.Local);
+	assert!(Merged.Body.Local);
 
-	assert_eq!(Merged.Name.as_deref(), Some("V"));
+	assert_eq!(Merged.Body.Name.as_deref(), Some("V"));
 
 	let Atom_Names:Vec<&str> =
-		Merged.Atom.iter().map(|Each| Each.Name.as_str()).collect();
+		Merged.Body.Atom.iter().map(|Each| Each.Name.as_str()).collect();
 
 	assert_eq!(Atom_Names, vec!["Local", "Shared", "Base"]);
 
-	assert_eq!(Render::Text::Fn(&Merged.Atom[1].Template), "local");
+	assert_eq!(Render::Text::Fn(&Merged.Body.Atom[1].Template), "local");
 
 	let Shape_Names:Vec<&str> =
-		Merged.Shape.iter().map(|Each| Each.Name.as_str()).collect();
+		Merged.Body.Shape.iter().map(|Each| Each.Name.as_str()).collect();
 
 	assert_eq!(Shape_Names, vec!["Shared", "Local_Only", "Base_Only"]);
 
-	assert_eq!(Merged.Shape[0].ID, 1);
+	assert_eq!(Merged.Body.Shape[0].ID, 1);
 
-	assert_eq!(Merged.Shape[1].ID, 2);
+	assert_eq!(Merged.Body.Shape[1].ID, 2);
 
-	assert_eq!(Merged.Shape[2].ID, 3);
+	assert_eq!(Merged.Body.Shape[2].ID, 3);
 
-	assert_eq!(Render::Text::Fn(&Merged.Shape[0].Template), "local");
+	assert_eq!(Render::Text::Fn(&Merged.Body.Shape[0].Template), "local");
 }
 
 use proc_macro2::TokenStream;

@@ -7,7 +7,7 @@ impl Atlas {
 
 		let mut Depth = 0;
 
-		while let Some(Parent) = &Current.Parent {
+		while let Some(Parent) = &Current.Body.Parent {
 			Current = self.Find(Parent)?;
 
 			Depth += 1;

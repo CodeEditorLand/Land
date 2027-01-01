@@ -6,8 +6,8 @@ impl Atlas {
 		Text:&str,
 
 		Base:Option<&str>,
-	) -> Result<Vec<Node>, String> {
-		let mut Nodes:Vec<Node> = Vec::new();
+	) -> Result<Vec<Node::Struct>, String> {
+		let mut Nodes:Vec<Node::Struct> = Vec::new();
 
 		for Line in Text.lines() {
 			let Line = Line.trim();
@@ -22,7 +22,7 @@ impl Atlas {
 				return Err(format!("malformed atlas line: {Line}"));
 			}
 
-			let mut Attributes:Vec<(String, String)> = Vec::new();
+			let mut Attributes:Vec<(&str, &str)> = Vec::new();
 
 			if !Parts[3].is_empty() {
 				for Pair in Parts[3].split(',') {
@@ -32,25 +32,17 @@ impl Atlas {
 						));
 					};
 
-					Attributes.push((Key.to_string(), Value.to_string()));
+					Attributes.push((Key, Value));
 				}
 			}
 
-			Attributes.sort_by(|Left, Right| Left.0.cmp(&Right.0));
+			let Parent = match Parts[2] {
+				"" => Base,
 
-			Nodes.push(Node {
-				ID:Parts[0].to_string(),
+				Other => Some(Other),
+			};
 
-				Kind:Parts[1].to_string(),
-
-				Parent:match Parts[2] {
-					"" => Base.map(ToString::to_string),
-
-					Other => Some(Other.to_string()),
-				},
-
-				Attributes,
-			});
+			Nodes.push(Node::New::Fn(Parts[0], Parts[1], Parent, &Attributes));
 		}
 
 		Ok(Nodes)
@@ -58,7 +50,4 @@ impl Atlas {
 }
 
 use super::AtlasAtlas as Atlas;
-use crate::Structure::Atlas::{
-	Attributes::Fn as Attributes,
-	Node::AtlasNode as Node,
-};
+use crate::Structure::Atlas::Node;

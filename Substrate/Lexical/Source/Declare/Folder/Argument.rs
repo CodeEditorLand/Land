@@ -24,7 +24,7 @@ pub fn Fn(Value:&[Piece], Shape:&Declaration) -> Vec<Piece> {
 	if Significant.len() == 1 {
 		if let Piece::Leaf(Leaf) = Significant[0] {
 			if Leaf.Kind == Kind::Ident
-				&& Shape.Parameter.iter().any(|Each| Each == &Leaf.Text)
+				&& Shape.Body.Parameter.iter().any(|Each| Each == &Leaf.Text)
 			{
 				return Hole::Fn(&Leaf.Text);
 			}

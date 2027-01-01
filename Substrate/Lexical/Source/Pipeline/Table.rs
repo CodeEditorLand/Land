@@ -1,12 +1,16 @@
-//! # Lexical::Pipeline::Table: the compiled lexicon
+//! # Lexical::Pipeline::Table: the compiled lexicon Container row
 //!
 //! ## Contract
 //!
-//! - One compiled block MUST hold each atom's template and each shape's `ID`,
-//!   parameters, folded template and composition text.
-//! - `Struct::Expand` MUST turn one call/pipe into pieces; `Struct::Reference`
-//!   MUST render the how-to; a fold error MUST return shape name and cycle
-//!   path; duplicate/unknown names MUST be reported by name.
+//! - One compiled block is the canonical `Carrier::Container<TableKind>` row;
+//!   its typed fields `Local`, `Name`, `Atom` and `Shape` live in `Body`, its
+//!   identity derives from the local flag and macro name, and its provenance
+//!   lives in the canonical `Origin` slot.
+//! - `Expand::Fn` MUST turn one call/pipe into pieces; `Reference::Fn` MUST
+//!   render the how-to; a fold error MUST return shape name and cycle path;
+//!   duplicate/unknown names MUST be reported by name.
+//! - A compiled lexicon MUST carry at least one atom or shape
+//!   (`Validate_Table`).
 //!
 //! ## Limits
 //!
@@ -28,13 +32,15 @@ pub mod Merge;
 
 pub mod Neutral;
 
+pub mod New;
+
 pub mod Reference;
 
 pub mod Shape;
 
-/// A compiled lexicon block.
+/// Typed body of one compiled lexicon table Container row.
 #[derive(Debug, Clone)]
-pub struct PipelineTable {
+pub struct Body {
 	/// True for `L! { local ... }`.
 	pub Local:bool,
 
@@ -47,3 +53,24 @@ pub struct PipelineTable {
 	/// The shape rows in declaration order.
 	pub Shape:Vec<Shape::TableShapeRow>,
 }
+
+/// Validates one compiled lexicon table row body.
+pub fn Validate_Table(Body:&Body) -> Result<(), String> {
+	if Body.Atom.is_empty() && Body.Shape.is_empty() {
+		return Err(String::from(
+			"table: a compiled lexicon needs at least one atom or shape"
+		));
+	}
+
+	Ok(())
+}
+
+::Carrier::Define_Container_Kind!(
+	TableKind,
+	"Table",
+	Body,
+	Validate_Table
+);
+
+/// Canonical compiled lexicon table Container row alias.
+pub type PipelineTable = ::Carrier::Container<TableKind>;

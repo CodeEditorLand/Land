@@ -32,7 +32,7 @@ pub fn Fn(Pieces:&[Piece]) -> Result<Block, String> {
 		Entry.push(Declaration_Fn(&mut Cursor)?);
 	}
 
-	Ok(Block { Entry, Local, Name })
+	Ok(super::New::Fn(Local, Name, Entry))
 }
 
 use crate::{

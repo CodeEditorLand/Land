@@ -11,21 +11,21 @@ fn Fn() {
 	))
 	.expect("parses");
 
-	assert!(!Parsed.Local);
+	assert!(!Parsed.Body.Local);
 
-	assert_eq!(Parsed.Name, None);
+	assert_eq!(Parsed.Body.Name, None);
 
-	assert_eq!(Parsed.Entry.len(), 3);
+	assert_eq!(Parsed.Body.Entry.len(), 3);
 
-	let Atom = &Parsed.Entry[0];
+	let Atom = &Parsed.Body.Entry[0];
 
-	assert!(Atom.Is_Atom);
+	assert!(Atom.Body.Is_Atom);
 
-	assert_eq!(Atom.Name, "Key");
+	assert_eq!(Atom.Body.Name, "Key");
 
-	assert_eq!(Atom.Parameter, vec![String::from("Key")]);
+	assert_eq!(Atom.Body.Parameter, vec![String::from("Key")]);
 
-	match &Atom.Body {
+	match &Atom.Body.Body {
 		Body::Template(Template) => {
 			assert_eq!(Render::Text::Fn(&Template), "#Input.get(#Key)");
 		},
@@ -33,12 +33,12 @@ fn Fn() {
 		_ => panic!("atom must be a template"),
 	}
 
-	for Each in &Parsed.Entry[1..] {
-		assert!(!Each.Is_Atom);
+	for Each in &Parsed.Body.Entry[1..] {
+		assert!(!Each.Body.Is_Atom);
 
-		assert_eq!(Each.Parameter, vec![String::from("X")]);
+		assert_eq!(Each.Body.Parameter, vec![String::from("X")]);
 
-		match &Each.Body {
+		match &Each.Body.Body {
 			Body::Pipe(Steps) => {
 				assert_eq!(Steps.len(), 2);
 

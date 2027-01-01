@@ -18,7 +18,7 @@ pub(in crate::Pipeline::Expand) fn Fn(
 		})];
 
 	for Step in &Steps {
-		if let Some(Atom) = Table.Atom.iter().find(|Each| {
+		if let Some(Atom) = Table.Body.Atom.iter().find(|Each| {
 			Each.Name == Step.Name
 				&& Each.Parameter.len() == Step.Argument.len()
 		}) {
@@ -36,7 +36,7 @@ pub(in crate::Pipeline::Expand) fn Fn(
 				Some(Step.Span),
 			);
 		} else if let Some(Shape) =
-			Table.Shape.iter().find(|Each| Each.Name == Step.Name)
+			Table.Body.Shape.iter().find(|Each| Each.Name == Step.Name)
 		{
 			if Shape.Parameter.is_empty() {
 				return Err(format!(
@@ -70,9 +70,10 @@ pub(in crate::Pipeline::Expand) fn Fn(
 			Accumulator =
 				Substitute::Fn(&Shape.Template, &[], &Pairs, Some(Step.Span));
 		} else if let Some(Atom) =
-			Table.Atom.iter().find(|Each| Each.Name == Step.Name)
+			Table.Body.Atom.iter().find(|Each| Each.Name == Step.Name)
 		{
 			let Arity:Vec<String> = Table
+				.Body
 				.Atom
 				.iter()
 				.filter(|Each| Each.Name == Step.Name)
@@ -86,11 +87,19 @@ pub(in crate::Pipeline::Expand) fn Fn(
 				Step.Argument.len()
 			));
 		} else {
-			let Known_Atom:Vec<&str> =
-				Table.Atom.iter().map(|Each| Each.Name.as_str()).collect();
+			let Known_Atom:Vec<&str> = Table
+				.Body
+				.Atom
+				.iter()
+				.map(|Each| Each.Name.as_str())
+				.collect();
 
-			let Known_Shape:Vec<&str> =
-				Table.Shape.iter().map(|Each| Each.Name.as_str()).collect();
+			let Known_Shape:Vec<&str> = Table
+				.Body
+				.Shape
+				.iter()
+				.map(|Each| Each.Name.as_str())
+				.collect();
 
 			return Err(format!(
 				"unknown atom or shape `{}` in pipe; known atoms: {}; known \

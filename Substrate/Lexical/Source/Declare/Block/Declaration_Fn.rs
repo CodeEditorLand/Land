@@ -79,14 +79,17 @@ pub(in crate::Declare::Block) fn Fn(
 		return Err(format!("expected `;` after `{Name}`"));
 	}
 
-	Ok(Declaration { Body, Is_Atom, Name, Parameter })
+	Ok(Declaration_New(Is_Atom, Name, Parameter, Body))
 }
 
 use crate::{
 	Declare::{
 		Block::{
 			Body::BlockBodyEnumType as Body,
-			Declaration::BlockDeclaration as Declaration,
+			Declaration::{
+				BlockDeclaration as Declaration,
+				New::Fn as Declaration_New,
+			},
 			Parameters::Fn as Parameters,
 			Pipe::Fn as Pipe,
 		},

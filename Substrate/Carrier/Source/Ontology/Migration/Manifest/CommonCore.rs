@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - Static authored migration rows for 279 first-party type declarations owned by Element/Common (core Notice/Surface/Ontology + TS Container/Ontology projections).
+//! - Static authored migration rows for first-party type declarations owned by Element/Common (core Notice/Surface/Ontology + TS Container/Ontology projections).
 //! - Rows are typed `MigrationEntry` values referencing classification groups in `Classification::GROUPS`.
 //!
 //! ## Limits

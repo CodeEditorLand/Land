@@ -3,22 +3,22 @@
 #[test]
 fn Fn() {
 	let M =
-		Material::New("Seal", Division::Notation, "Seal", "token", "digest");
+		Material::New::Fn("Seal", Division::Notation, "Seal", "token", "digest");
 
-	let Parsed = Material::Parse(&M.Text()).expect("parse");
+	let Parsed = Material::Parse::Fn(&Material::Text::Fn(&M)).expect("parse");
 
 	assert_eq!(M, Parsed);
 
-	assert_eq!(M.Digest(), Parsed.Digest());
+	assert_eq!(Material::Digest::Fn(&M), Material::Digest::Fn(&Parsed));
 }
 
 use Composite::{
 	Foundation::{
-		Coordinate::Coordinate::CoordinateCoordinate as Coordinate,
+		Coordinate::Coordinate::Struct as Coordinate,
 		Delta::Delta::DeltaDelta as Delta,
 		Seal,
 	},
-	Material::{Assembly::MaterialAssembly as Assembly, Material::MaterialMaterial as Material},
+	Material::{Assembly::MaterialAssembly as Assembly, Material},
 	Structure::Level::Level::LevelLevelEnum as Level,
 	Vocabulary::{
 		Catalogue::Division::CatalogueDivision as Division,

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - File-granular module inventory rows for 441 module files owned by Element/Common (domain contracts and DTOs);
+//! - File-granular module inventory rows for module files owned by Element/Common (domain contracts and DTOs);
 //!   each row records the file path, its inline module names and the shared namespace classification.
 //!
 //! ## Limits

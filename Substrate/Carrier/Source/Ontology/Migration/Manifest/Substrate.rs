@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - Static authored migration rows for 1119 first-party type declarations owned by Substrate (Hosted/Reactor/Store/Tabular/Fact and other Substrates).
+//! - Static authored migration rows for first-party type declarations owned by Substrate (Hosted/Reactor/Store/Tabular/Fact and other Substrates).
 //! - Rows are typed `MigrationEntry` values referencing classification groups in `Classification::GROUPS`.
 //!
 //! ## Limits

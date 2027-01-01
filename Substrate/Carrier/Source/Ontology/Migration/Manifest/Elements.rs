@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - Static authored migration rows for 673 first-party type declarations owned by Elements (Air/Cache/Echo/Exchange/Grove/Mist/SideCar/Vine) + TelemetryStack/ConsoleViewer.
+//! - Static authored migration rows for first-party type declarations owned by Elements (Air/Cache/Echo/Exchange/Grove/Mist/SideCar/Vine) + TelemetryStack/ConsoleViewer.
 //! - Rows are typed `MigrationEntry` values referencing classification groups in `Classification::GROUPS`.
 //!
 //! ## Limits

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - File-granular module inventory rows for 1182 module files owned by Elements (Air/Cache/Echo/Exchange/Grove/Mist/SideCar/Vine) + TelemetryStack/ConsoleViewer;
+//! - File-granular module inventory rows for module files owned by Elements (Air/Cache/Echo/Exchange/Grove/Mist/SideCar/Vine) + TelemetryStack/ConsoleViewer;
 //!   each row records the file path, its inline module names and the shared namespace classification.
 //!
 //! ## Limits

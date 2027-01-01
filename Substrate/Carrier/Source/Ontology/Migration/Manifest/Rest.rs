@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - Static authored migration rows for 476 first-party type declarations owned by Element/Rest.
+//! - Static authored migration rows for first-party type declarations owned by Element/Rest.
 //! - Rows are typed `MigrationEntry` values referencing classification groups in `Classification::GROUPS`.
 //!
 //! ## Limits

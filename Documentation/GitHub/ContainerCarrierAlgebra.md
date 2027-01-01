@@ -199,11 +199,11 @@ migration in dependency order; there is no blanket lexical rename.
   `MigrationStatus::Enum { Unclassified, Reviewed, Mapped, Migrated, Deprecated,
   Removed }` and `CompatibilityRequirement::Enum { Unchanged, CanonicalAlias,
   RenamePropagate, RegenerateProjection, DeleteSuperseded, PreserveExternal }`.
-  The landed manifest has 7,421 rows (Mapped 3,522, Reviewed 3,688, Migrated
-  199, Removed 12, Unclassified 0; compatibility DeleteSuperseded 12,
-  CanonicalAlias 89, RenamePropagate 2,805, Unchanged 3,832,
-  RegenerateProjection 681, PreserveExternal 2) with 2,948 renamed canonical
-  names across `Manifest/*`
+  The manifest row count, status/compatibility distribution and renamed name
+  counts derive from the rows through `Migration::Manifest::Len`,
+  `Migration::Registry::MigrationSummary::Struct::Of` and
+  `Migration::Entry::MigrationEntry::Struct::Is_Renamed` (no copied counts);
+  rows live across `Manifest/*`
   (`CommonCore`, `Common`, `CarrierCore`, `Substrate`, `Maintain`, `Rest`,
   `Mountain`, `Elements`, `TypeScript`, `Generated`) and `Modules/*`. Core
   canonical renames include `Notice`/`Row`/`Item` -> `Container`, `Edge` ->

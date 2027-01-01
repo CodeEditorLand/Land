@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - File-granular module inventory rows for 49 module files owned by Generated Rust projections (Maintain Codegen / build-generated);
+//! - File-granular module inventory rows for module files owned by Generated Rust projections (Maintain Codegen / build-generated);
 //!   each row records the file path, its inline module names and the shared namespace classification.
 //!
 //! ## Limits

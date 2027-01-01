@@ -3,13 +3,13 @@
 #[test]
 fn Fn() {
 	assert!(
-		Proposal::New("", "t", "i", "Rest", vec![], vec![], vec![], vec![])
+		Proposal::New::Fn("", "t", "i", "Rest", vec![], vec![], vec![], vec![])
 			.is_err(),
 		"empty id must be refused"
 	);
 
 	assert!(
-		Proposal::New(
+		Proposal::New::Fn(
 			"c",
 			"bad|title",
 			"i",
@@ -26,8 +26,8 @@ fn Fn() {
 
 use Composite::{
 	Structure::{
-		Atlas::Node::AtlasNode as Node,
-		Proposal::Proposal::ProposalProposal as Proposal,
+		Atlas::Node::Struct as Node,
+		Proposal::Proposal as Proposal,
 	},
 	Vocabulary::{
 		Dialect::Dialect::DialectDialect as Dialect,

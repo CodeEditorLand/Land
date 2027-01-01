@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - Static authored migration rows for 1019 first-party type declarations owned by TypeScript/JavaScript declarations outside the core projections.
+//! - Static authored migration rows for first-party type declarations owned by TypeScript/JavaScript declarations outside the core projections.
 //! - Rows are typed `MigrationEntry` values referencing classification groups in `Classification::GROUPS`.
 //!
 //! ## Limits

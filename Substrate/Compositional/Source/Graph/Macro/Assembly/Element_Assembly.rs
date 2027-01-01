@@ -13,7 +13,7 @@ macro_rules! Element_Assembly {
 		Provides: [ $($Provide:literal),* $(,)? ] $(,)?
 	) => {
 		/// The materials this Element implements.
-		pub fn Materials() -> Vec<Composite::Material::Material::MaterialMaterial> {
+		pub fn Materials() -> Vec<Composite::Material::Material::Struct> {
 			$(
 				const _: () = assert!(
 					Composite::Vocabulary::Catalogue::Division::CatalogueDivision::$Division.Valid_Operation($Operation),
@@ -23,7 +23,7 @@ macro_rules! Element_Assembly {
 			)*
 
 			vec![
-				$( Composite::Material::Material::MaterialMaterial::New(
+				$( Composite::Material::Material::New::Fn(
 					$Material,
 
 					Composite::Vocabulary::Catalogue::Division::CatalogueDivision::$Division,
@@ -50,16 +50,16 @@ macro_rules! Element_Assembly {
 			Materials()
 				.into_iter()
 				.filter_map(|Each| {
-					let Address = Each.Address()?;
+					let Address = Composite::Material::Material::Address::Fn(&Each)?;
 
-					let Evidence = format!("material:{}", Each.Digest());
+					let Evidence = format!("material:{}", Composite::Material::Material::Digest::Fn(&Each));
 
 					Some(Composite::Material::Provider::Provider::ProviderProvider::New(
-						&format!("{Element}.{}", Each.Name),
+						&format!("{Element}.{}", Each.Body.Name),
 
 						&Address,
 
-						&format!("{Element}::{}", Each.Name),
+						&format!("{Element}::{}", Each.Body.Name),
 
 						Composite::Material::Provider::Qualification::ProviderQualification::New(&Address, &Evidence),
 					))
@@ -89,7 +89,7 @@ macro_rules! Element_Assembly {
 			let Provider_Pairs:Vec<(String, String)> = Providers()
 				.into_iter()
 				.zip(Materials.iter().cloned())
-				.map(|(Each, Material)| (Each.Name, Material.Name))
+				.map(|(Each, Material)| (Each.Name, Material.Body.Name))
 				.collect();
 
 			let Out = $crate::Graph::Fold::Assembly_Graph::Fn(

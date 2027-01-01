@@ -1,7 +1,7 @@
 //! # Composite::Test::Proposal::Support::Sample: A small proposal fixture.
 
-pub fn Fn() -> Proposal {
-	Proposal::New(
+pub fn Fn() -> Proposal::Struct {
+	Proposal::New::Fn(
 		"proposal.rest.schema",
 		"Rest schema operation",
 		"Add a schema operation to the Rest dialect",
@@ -20,7 +20,7 @@ pub fn Fn() -> Proposal {
 			&[],
 			"Element/Rest/Configuration/Source/Export.rs",
 		)],
-		vec![Node::New(
+		vec![Node::New::Fn(
 			"Land/Element/Rest/Catalog/Dialect/rest.schema",
 			"Dialect",
 			Some("Land/Element/Rest"),
@@ -33,8 +33,8 @@ pub fn Fn() -> Proposal {
 
 use Composite::{
 	Structure::{
-		Atlas::Node::AtlasNode as Node,
-		Proposal::Proposal::ProposalProposal as Proposal,
+		Atlas::Node,
+		Proposal::Proposal as Proposal,
 	},
 	Vocabulary::{
 		Dialect::Dialect::DialectDialect as Dialect,

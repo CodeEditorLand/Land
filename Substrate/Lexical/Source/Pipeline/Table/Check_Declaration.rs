@@ -7,17 +7,17 @@
 /// refusal is returned by the expander instead. The explicit `Fatal` and
 /// `Invariant` declarations are the only allowlisted names.
 pub(in crate::Pipeline::Table) fn Fn(Each:&Declaration) -> Result<(), String> {
-	if matches!(Each.Name.as_str(), "Fatal" | "Invariant") {
+	if matches!(Each.Body.Name.as_str(), "Fatal" | "Invariant") {
 		return Ok(());
 	}
 
-	match &Each.Body {
-		Body::Template(Pieces) => Check_Panic(&Each.Name, Pieces),
+	match &Each.Body.Body {
+		Body::Template(Pieces) => Check_Panic(&Each.Body.Name, Pieces),
 
 		Body::Pipe(Steps) => {
 			for Step in Steps {
 				for Argument in &Step.Argument {
-					Check_Panic(&Each.Name, Argument)?;
+					Check_Panic(&Each.Body.Name, Argument)?;
 				}
 			}
 

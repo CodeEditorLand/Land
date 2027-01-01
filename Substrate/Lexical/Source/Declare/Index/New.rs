@@ -7,14 +7,14 @@ impl<'a> super::DeclareIndex<'a> {
 			BBTreeMap::new();
 
 		for Each in Atom {
-			Atom_Map.entry(Each.Name.as_str()).or_default().push(Each);
+			Atom_Map.entry(Each.Body.Name.as_str()).or_default().push(Each);
 		}
 
 		let mut Shape_Map:BBTreeMap<&'a str, &'a Declaration> =
 			BBTreeMap::new();
 
 		for Each in Shape {
-			Shape_Map.insert(Each.Name.as_str(), Each);
+			Shape_Map.insert(Each.Body.Name.as_str(), Each);
 		}
 
 		Self { Atom:Atom_Map, Shape:Shape_Map }

@@ -2,40 +2,55 @@
 
 #[test]
 fn Fn() {
-	Coordinate::Parse("Land/Shared").Validate().expect("valid coordinate");
+	Coordinate::Validate::Fn(&Coordinate::Parse::Fn("Land/Shared"))
+		.expect("valid coordinate");
 
-	assert!(Coordinate::New(Vec::new()).Validate().is_ok());
+	assert!(Coordinate::Validate::Fn(&Coordinate::New::Fn(Vec::new())).is_ok());
 
 	assert!(
-		Coordinate::New(vec!["Land".to_string(), String::new()])
-			.Validate()
-			.is_err()
+		Coordinate::Validate::Fn(&Coordinate::New::Fn(vec![
+			"Land".to_string(),
+			String::new()
+		]))
+		.is_err()
 	);
 
 	assert!(
-		Coordinate::New(vec!["Land/Shared".to_string()]).Validate().is_err()
+		Coordinate::Validate::Fn(&Coordinate::New::Fn(vec![
+			"Land/Shared".to_string()
+		]))
+		.is_err()
 	);
 
 	assert!(
-		Coordinate::New(vec!["Land\nShared".to_string()]).Validate().is_err()
+		Coordinate::Validate::Fn(&Coordinate::New::Fn(vec![
+			"Land\nShared".to_string()
+		]))
+		.is_err()
 	);
 
 	assert!(
-		Coordinate::New(vec!["Land\tShared".to_string()]).Validate().is_err()
+		Coordinate::Validate::Fn(&Coordinate::New::Fn(vec![
+			"Land\tShared".to_string()
+		]))
+		.is_err()
 	);
 
 	assert!(
-		Coordinate::New(vec!["Land\rShared".to_string()]).Validate().is_err()
+		Coordinate::Validate::Fn(&Coordinate::New::Fn(vec![
+			"Land\rShared".to_string()
+		]))
+		.is_err()
 	);
 }
 
 use Composite::{
 	Foundation::{
-		Coordinate::Coordinate::CoordinateCoordinate as Coordinate,
+		Coordinate::Coordinate,
 		Delta::Delta::DeltaDelta as Delta,
 		Seal,
 	},
-	Material::{Assembly::MaterialAssembly as Assembly, Material::MaterialMaterial as Material},
+	Material::{Assembly::MaterialAssembly as Assembly, Material::Struct as Material},
 	Structure::Level::Level::LevelLevelEnum as Level,
 	Vocabulary::{
 		Catalogue::{self, Division::CatalogueDivision as Division},

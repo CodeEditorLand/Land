@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - Static authored migration rows for 1036 first-party type declarations owned by Element/Mountain.
+//! - Static authored migration rows for first-party type declarations owned by Element/Mountain.
 //! - Rows are typed `MigrationEntry` values referencing classification groups in `Classification::GROUPS`.
 //!
 //! ## Limits

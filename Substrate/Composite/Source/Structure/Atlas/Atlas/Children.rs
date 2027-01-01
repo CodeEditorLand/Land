@@ -2,13 +2,13 @@
 
 impl Atlas {
 	/// Direct children of `ID`, sorted by id.
-	pub fn Children(&self, ID:&str) -> Vec<&Node> {
+	pub fn Children(&self, ID:&str) -> Vec<&Node::Struct> {
 		self.Nodes
 			.iter()
-			.filter(|Each| Each.Parent.as_deref() == Some(ID))
+			.filter(|Each| Each.Body.Parent.as_deref() == Some(ID))
 			.collect()
 	}
 }
 
 use super::AtlasAtlas as Atlas;
-use crate::Structure::Atlas::Node::AtlasNode as Node;
+use crate::Structure::Atlas::Node;

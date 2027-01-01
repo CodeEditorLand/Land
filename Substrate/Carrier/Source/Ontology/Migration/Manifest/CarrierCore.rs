@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - Static authored migration rows for 247 first-party type declarations owned by Substrate/Carrier (Container/Carrier/Ontology core).
+//! - Static authored migration rows for first-party type declarations owned by Substrate/Carrier (Container/Carrier/Ontology core).
 //! - Rows are typed `MigrationEntry` values referencing classification groups in `Classification::GROUPS`.
 //!
 //! ## Limits

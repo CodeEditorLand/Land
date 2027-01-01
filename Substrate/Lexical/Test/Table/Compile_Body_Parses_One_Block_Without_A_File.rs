@@ -5,9 +5,9 @@ fn Fn() {
 	let Parsed =
 		Compile::Body::Fn(&Pieces("atom A() = quote { a };")).expect("parses");
 
-	assert_eq!(Parsed.Entry.len(), 1);
+	assert_eq!(Parsed.Body.Entry.len(), 1);
 
-	assert_eq!(Parsed.Entry[0].Name, "A");
+	assert_eq!(Parsed.Body.Entry[0].Body.Name, "A");
 
 	assert!(Compile::Body::Fn(&Pieces("nonsense")).is_err());
 }

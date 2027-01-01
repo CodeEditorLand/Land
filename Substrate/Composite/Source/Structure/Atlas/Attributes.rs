@@ -2,12 +2,12 @@
 
 /// Attributes as a map for callers that need lookups.
 pub fn Fn(Node:&Node) -> BBTreeMap<String, String> {
-	Node.Attributes.iter().cloned().collect()
+	Node.Body.Attributes.iter().cloned().collect()
 }
 
 use bbtree::unsync::BBTreeMap;
 
 use crate::Structure::Atlas::{
 	Attributes::Fn as Attributes,
-	Node::AtlasNode as Node,
+	Node::Struct as Node,
 };

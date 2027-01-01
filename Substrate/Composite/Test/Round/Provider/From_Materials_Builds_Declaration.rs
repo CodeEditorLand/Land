@@ -2,7 +2,7 @@
 
 #[test]
 fn Fn() {
-	let Materials = vec![Material::New(
+	let Materials = vec![Material::New::Fn(
 		"Seal",
 		Division::Notation,
 		"Seal",
@@ -28,11 +28,11 @@ fn Fn() {
 
 use Composite::{
 	Foundation::{
-		Coordinate::Coordinate::CoordinateCoordinate as Coordinate,
+		Coordinate::Coordinate::Struct as Coordinate,
 		Delta::Delta::DeltaDelta as Delta,
 		Seal,
 	},
-	Material::{Assembly::MaterialAssembly as Assembly, Material::MaterialMaterial as Material},
+	Material::{Assembly::MaterialAssembly as Assembly, Material},
 	Structure::Level::Level::LevelLevelEnum as Level,
 	Vocabulary::{
 		Catalogue::Division::CatalogueDivision as Division,

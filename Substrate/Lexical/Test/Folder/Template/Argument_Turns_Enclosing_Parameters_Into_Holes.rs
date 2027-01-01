@@ -2,15 +2,12 @@
 
 #[test]
 fn Fn() {
-	let Shape = Declaration {
-		Body:Body::Pipe(Vec::new()),
-
-		Is_Atom:false,
-
-		Name:String::from("S"),
-
-		Parameter:vec![String::from("X"), String::from("Y")],
-	};
+	let Shape = Block_Module::Declaration::New::Fn(
+		false,
+		String::from("S"),
+		vec![String::from("X"), String::from("Y")],
+		Body::Pipe(Vec::new()),
+	);
 
 	assert_eq!(Render::Text::Fn(&Argument::Fn(&[Word("X")], &Shape)), "#X");
 

@@ -10,37 +10,37 @@ fn Fn() {
 	"#,
 	);
 
-	assert!(!Table.Local);
+	assert!(!Table.Body.Local);
 
-	assert_eq!(Table.Name, None);
+	assert_eq!(Table.Body.Name, None);
 
-	assert_eq!(Table.Atom.len(), 1);
+	assert_eq!(Table.Body.Atom.len(), 1);
 
-	assert_eq!(Table.Atom[0].Name, "Key");
+	assert_eq!(Table.Body.Atom[0].Name, "Key");
 
-	assert_eq!(Table.Atom[0].Parameter, vec![String::from("Key")]);
+	assert_eq!(Table.Body.Atom[0].Parameter, vec![String::from("Key")]);
 
-	assert_eq!(Render::Text::Fn(&Table.Atom[0].Template), "#Input.get(#Key)");
+	assert_eq!(Render::Text::Fn(&Table.Body.Atom[0].Template), "#Input.get(#Key)");
 
-	assert_eq!(Table.Shape.len(), 2);
+	assert_eq!(Table.Body.Shape.len(), 2);
 
-	assert_eq!(Table.Shape[0].ID, 1);
+	assert_eq!(Table.Body.Shape[0].ID, 1);
 
-	assert_eq!(Table.Shape[0].Name, "Plain");
+	assert_eq!(Table.Body.Shape[0].Name, "Plain");
 
-	assert_eq!(Table.Shape[0].Composition, "template");
+	assert_eq!(Table.Body.Shape[0].Composition, "template");
 
-	assert_eq!(Render::Text::Fn(&Table.Shape[0].Template), "#X");
+	assert_eq!(Render::Text::Fn(&Table.Body.Shape[0].Template), "#X");
 
-	assert_eq!(Table.Shape[1].ID, 2);
+	assert_eq!(Table.Body.Shape[1].ID, 2);
 
-	assert_eq!(Table.Shape[1].Name, "Piped");
+	assert_eq!(Table.Body.Shape[1].Name, "Piped");
 
-	assert_eq!(Table.Shape[1].Composition, "X |> Key(\"k\")");
+	assert_eq!(Table.Body.Shape[1].Composition, "X |> Key(\"k\")");
 
-	assert_eq!(Render::Text::Fn(&Table.Shape[1].Template), "(#X).get(\"k\")");
+	assert_eq!(Render::Text::Fn(&Table.Body.Shape[1].Template), "(#X).get(\"k\")");
 
-	let Reference = Table.Reference();
+	let Reference = Lexical::Pipeline::Table::Reference::Fn(&Table);
 
 	assert!(Reference.contains("`Plain`"), "{Reference}");
 
@@ -56,11 +56,11 @@ fn Fn() {
 
 	assert!(Reference.contains("- `T!(Plain(X))`"), "{Reference}");
 
-	let Neutral = Table.Neutral();
+	let Neutral = Lexical::Pipeline::Table::Neutral::Fn(&Table);
 
-	assert_eq!(Neutral.Shape.len(), 2);
+	assert_eq!(Neutral.Body.Shape.len(), 2);
 
-	assert_eq!(Render::Text::Fn(&Neutral.Shape[1].Template), "(#X).get(\"k\")");
+	assert_eq!(Render::Text::Fn(&Neutral.Body.Shape[1].Template), "(#X).get(\"k\")");
 }
 
 use proc_macro2::TokenStream;

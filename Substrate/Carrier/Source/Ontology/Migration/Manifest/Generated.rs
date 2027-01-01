@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - Static authored migration rows for 185 first-party type declarations owned by Generated Rust projections (Maintain Codegen / build-generated).
+//! - Static authored migration rows for first-party type declarations owned by Generated Rust projections (Maintain Codegen / build-generated).
 //! - Rows are typed `MigrationEntry` values referencing classification groups in `Classification::GROUPS`.
 //!
 //! ## Limits

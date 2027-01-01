@@ -6,17 +6,22 @@ pub fn Fn(
 	(
 		{
 			let Eliminated:Vec<Declaration> = Block
+				.Body
 				.Entry
 				.iter()
-				.filter(|Each| Each.Is_Atom)
+				.filter(|Each| Each.Body.Is_Atom)
 				.cloned()
 				.collect();
 
 			Eliminated
 		},
 		{
-			let Eliminated:Vec<&Declaration> =
-				Block.Entry.iter().filter(|Each| !Each.Is_Atom).collect();
+			let Eliminated:Vec<&Declaration> = Block
+				.Body
+				.Entry
+				.iter()
+				.filter(|Each| !Each.Body.Is_Atom)
+				.collect();
 
 			Eliminated
 		},

@@ -4,7 +4,9 @@
 //!
 //! - `ModuleFileRow::Struct` records one module file: path, inline module names, shared
 //!   namespace classification, optional new path and origin; `SHARDS` aggregates the owner
-//!   shards and `Iter`/`Files`/`Len` are lazy/zero-allocation views.
+//!   shards and `Iter`/`Files`/`Len` are lazy/zero-allocation views. Shard row counts derive
+//!   from the rows (`ModuleShardRow::Struct::Len`, `Modules::Len`); shard headers carry no
+//!   hand-maintained counts.
 //! - Every out-of-line `mod X;` declaration is covered by its child file row; every inline
 //!   module is listed in its owning file row (`Modules`).
 //!
@@ -58,6 +60,10 @@ pub mod ModuleShardRow {
 		pub Owner: &'static str,
 		/// Static file rows of the shard.
 		pub Files: &'static [super::ModuleFileRow::Struct],
+	}
+	impl Struct {
+		/// File row count derived from the shard's static rows.
+		pub fn Len(&self) -> usize { self.Files.len() }
 	}
 }
 

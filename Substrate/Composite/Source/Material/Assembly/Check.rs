@@ -145,4 +145,4 @@ impl Assembly {
 }
 
 use super::MaterialAssembly as Assembly;
-use crate::Material::Material::MaterialMaterial as Material;
+use crate::Material::Material::Struct as Material;

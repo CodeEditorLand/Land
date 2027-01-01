@@ -10,43 +10,54 @@ fn Fn() {
 	"#,
 	);
 
-	let Call =
-		Table.Expand(&Pieces("Read(Value, \"k\")")).expect("call expands");
+	let Call = Lexical::Pipeline::Table::Expand::Fn(
+		&Table,
+		&Pieces("Read(Value, \"k\")"),
+	)
+	.expect("call expands");
 
 	assert_eq!(Render::Text::Fn(&Call), "(Value).get(\"k\")");
 
 	assert_eq!(
 		Render::Text::Fn(
-			&Table
-				.Expand(&Pieces("Read(Value, \"k\",)"))
-				.expect("trailing comma expands")
+			&Lexical::Pipeline::Table::Expand::Fn(
+				&Table,
+				&Pieces("Read(Value, \"k\",)"),
+			)
+			.expect("trailing comma expands")
 		),
 		"(Value).get(\"k\")"
 	);
 
 	assert_eq!(
 		Render::Text::Fn(
-			&Table
-				.Expand(&Pieces("Value |> Get(\"k\")"))
-				.expect("bar pipe expands")
+			&Lexical::Pipeline::Table::Expand::Fn(
+				&Table,
+				&Pieces("Value |> Get(\"k\")"),
+			)
+			.expect("bar pipe expands")
 		),
 		Render::Text::Fn(&Call)
 	);
 
 	assert_eq!(
 		Render::Text::Fn(
-			&Table
-				.Expand(&Pieces("Value |> Read(\"k\")"))
-				.expect("shape step expands")
+			&Lexical::Pipeline::Table::Expand::Fn(
+				&Table,
+				&Pieces("Value |> Read(\"k\")"),
+			)
+			.expect("shape step expands")
 		),
 		Render::Text::Fn(&Call)
 	);
 
 	assert_eq!(
 		Render::Text::Fn(
-			&Table
-				.Expand(&Pieces("Value Then Read(\"k\")"))
-				.expect("then pipe expands")
+			&Lexical::Pipeline::Table::Expand::Fn(
+				&Table,
+				&Pieces("Value Then Read(\"k\")"),
+			)
+			.expect("then pipe expands")
 		),
 		Render::Text::Fn(&Call)
 	);

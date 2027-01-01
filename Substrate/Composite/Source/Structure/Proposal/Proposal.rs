@@ -1,8 +1,34 @@
-//! # Composite::Structure::Proposal::Proposal: Proposal
+//! # Composite::Structure::Proposal::Proposal: one proposal as a canonical Container row
+//!
+//! ## Contract
+//!
+//! - `Struct` is the canonical `Carrier::Container<ProposalKind>` row: its
+//!   typed fields (`ID`, `Title`, `Intent`, `Owner`, `Dialects`, `Exports`,
+//!   `Nodes`, `Constraints`, `Digest`) live in `Body` and its identity is
+//!   `NoticeID`.
+//! - `New::Fn` sorts every collection and sets the canonical digest; `Check::Fn`
+//!   refuses an empty header field, a delimiter, duplicate dialect names, export
+//!   ids or node ids, duplicate constraints, an invalid descriptor or a stale
+//!   digest.
+//!
+//! ## Limits
+//!
+//! - A pure value row; no Atlas diff, no owner routing, no persistence and no
+//!   state.
 
-/// One feature idea expressed in the codebase's own vocabulary.
+pub mod Check;
+
+pub mod Check_Shape;
+
+pub mod New;
+
+pub mod Parse;
+
+pub mod Text;
+
+/// Typed body of one proposal Container row.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct ProposalProposal {
+pub struct Body {
 	/// Stable proposal id.
 	pub ID:String,
 
@@ -28,22 +54,22 @@ pub struct ProposalProposal {
 	pub Constraints:Vec<String>,
 
 	/// SHA-256 over the canonical text.
-	pub Digest:String,
+	pub Digest:Digest,
 }
 
-pub mod Check;
+/// Validates one proposal row body.
+pub fn Validate_Proposal(Body:&Body) -> Result<(), String> {
+	Check_Shape::Fn(Body)
+}
 
-pub mod Check_Shape;
+::Carrier::Define_Container_Kind!(ProposalKind, "Proposal", Body, Validate_Proposal);
 
-pub mod New;
-
-pub mod Parse;
-
-pub mod Text;
+/// Canonical proposal Container row alias.
+pub type Struct = ::Carrier::Container<ProposalKind>;
 
 use crate::{
 	Foundation::Seal::Digest::SealDigest as Digest,
-	Structure::Atlas::{Atlas::AtlasAtlas as Atlas, Node::AtlasNode as Node},
+	Structure::Atlas::Node::Struct as Node,
 	Vocabulary::{
 		Dialect::Dialect::DialectDialect as Dialect,
 		Export::Export::ExportExport as Export,

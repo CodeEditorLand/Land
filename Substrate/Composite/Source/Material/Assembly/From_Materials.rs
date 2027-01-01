@@ -14,7 +14,7 @@ impl Assembly {
 		let mut Out = Self::New(Name);
 
 		for Each in Materials {
-			Out.Material(&Each.Name);
+			Out.Material(&Each.Body.Name);
 		}
 
 		for Each in Requires {
@@ -30,4 +30,4 @@ impl Assembly {
 }
 
 use super::MaterialAssembly as Assembly;
-use crate::Material::Material::MaterialMaterial as Material;
+use crate::Material::Material::Struct as Material;

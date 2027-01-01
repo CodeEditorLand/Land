@@ -8,7 +8,7 @@ impl<'a> super::DeclareFolder<'a> {
 
 		Stack:&mut Vec<String>,
 	) -> Result<Vec<Piece>, String> {
-		let Name = Shape.Name.clone();
+		let Name = Shape.Body.Name.clone();
 
 		if Stack.iter().any(|Each| Each == &Name) {
 			let mut Path = Stack.clone();
@@ -29,7 +29,7 @@ impl<'a> super::DeclareFolder<'a> {
 
 		Stack.push(Name);
 
-		let Output = match &Shape.Body {
+		let Output = match &Shape.Body.Body {
 			Body::Template(Template) => Ok(Template.clone()),
 
 			Body::Pipe(Step_List) => self.Compose(Shape, Step_List, Stack),

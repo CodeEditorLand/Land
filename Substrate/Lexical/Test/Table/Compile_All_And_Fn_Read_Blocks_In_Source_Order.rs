@@ -13,14 +13,14 @@ fn Fn() {
 
 	assert_eq!(All.len(), 2);
 
-	assert_eq!(All[0].Atom[0].Name, "First");
+	assert_eq!(All[0].Body.Atom[0].Name, "First");
 
-	assert_eq!(All[1].Atom[0].Name, "Second");
+	assert_eq!(All[1].Body.Atom[0].Name, "Second");
 
-	assert_eq!(All[1].Shape[0].Name, "S");
+	assert_eq!(All[1].Body.Shape[0].Name, "S");
 
 	assert_eq!(
-		Compile::Fn::Fn(Source).expect("first block").Atom[0].Name,
+		Compile::Fn::Fn(Source).expect("first block").Body.Atom[0].Name,
 		"First"
 	);
 

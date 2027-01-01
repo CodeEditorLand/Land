@@ -17,12 +17,12 @@ fn Fn() {
 	assert_eq!(Index.Atom.get("A").map(|List| List.len()), Some(2));
 
 	assert_eq!(
-		Index.Atom("A", 1).map(|Each| Each.Parameter.clone()),
+		Index.Atom("A", 1).map(|Each| Each.Body.Parameter.clone()),
 		Some(vec![String::from("X")])
 	);
 
 	assert_eq!(
-		Index.Atom("A", 2).map(|Each| Each.Parameter.clone()),
+		Index.Atom("A", 2).map(|Each| Each.Body.Parameter.clone()),
 		Some(vec![String::from("X"), String::from("Y")])
 	);
 

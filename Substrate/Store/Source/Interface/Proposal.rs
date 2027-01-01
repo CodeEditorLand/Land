@@ -55,12 +55,12 @@ Family! {
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		let Parsed = Composite::Structure::Proposal::Proposal::ProposalProposal::Parse(&Each.Text)?;
+		let Parsed = Composite::Structure::Proposal::Proposal::Parse::Fn(&Each.Text)?;
 
-		if Parsed.ID != Each.ID
-			|| Parsed.Title != Each.Title
-			|| Parsed.Intent != Each.Intent
-			|| Parsed.Owner != Each.Owner
+		if Parsed.Body.ID != Each.ID
+			|| Parsed.Body.Title != Each.Title
+			|| Parsed.Body.Intent != Each.Intent
+			|| Parsed.Body.Owner != Each.Owner
 		{
 			return Err(format!(
 				"proposal row `{}` fields do not match its text",
@@ -84,7 +84,7 @@ Family! {
 
 			&Each.Digest,
 
-			&Parsed.Digest,
+			&Parsed.Body.Digest,
 		)?;
 
 		Ok(())

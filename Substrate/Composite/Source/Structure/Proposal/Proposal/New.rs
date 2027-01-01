@@ -1,64 +1,72 @@
 //! # Composite::Structure::Proposal::Proposal::New: Proposal::New
 
-impl Proposal {
-	/// Build and check one proposal, sorting every collection by its key.
-	pub fn New(
-		ID:&str,
+/// Build and check one proposal Container row, sorting every collection by
+/// its key and setting the `Composite::Structure` origin.
+pub fn Fn(
+	ID:&str,
 
-		Title:&str,
+	Title:&str,
 
-		Intent:&str,
+	Intent:&str,
 
-		Owner:&str,
+	Owner:&str,
 
-		mut Dialects:Vec<Dialect>,
+	mut Dialects:Vec<Dialect>,
 
-		mut Exports:Vec<Export>,
+	mut Exports:Vec<Export>,
 
-		mut Nodes:Vec<Node>,
+	mut Nodes:Vec<Node>,
 
-		mut Constraints:Vec<String>,
-	) -> Result<Self, String> {
-		Dialects.sort_by(|Left, Right| Left.Name.cmp(&Right.Name));
+	mut Constraints:Vec<String>,
+) -> Result<super::Struct, String> {
+	Dialects.sort_by(|Left, Right| Left.Name.cmp(&Right.Name));
 
-		Exports.sort_by(|Left, Right| Left.ID.cmp(&Right.ID));
+	Exports.sort_by(|Left, Right| Left.ID.cmp(&Right.ID));
 
-		Nodes.sort_by(|Left, Right| Left.ID.cmp(&Right.ID));
+	Nodes.sort_by(|Left, Right| Left.Body.ID.cmp(&Right.Body.ID));
 
-		Constraints.sort();
+	Constraints.sort();
 
-		let mut Out = Self {
-			ID:ID.to_string(),
+	let Body = super::Body {
+		ID:ID.to_string(),
 
-			Title:Title.to_string(),
+		Title:Title.to_string(),
 
-			Intent:Intent.to_string(),
+		Intent:Intent.to_string(),
 
-			Owner:Owner.to_string(),
+		Owner:Owner.to_string(),
 
-			Dialects,
+		Dialects,
 
-			Exports,
+		Exports,
 
-			Nodes,
+		Nodes,
 
-			Constraints,
+		Constraints,
 
-			Digest:String::new(),
-		};
+		Digest:String::new(),
+	};
 
-		Out.Check_Shape()?;
+	super::Check_Shape::Fn(&Body)?;
 
-		Out.Digest = crate::Foundation::Seal::Digest_Of::Fn(&Out.Text());
+	let mut Out = super::ProposalKind::Row_Of(ID.to_string(), Body);
 
-		Ok(Out)
-	}
+	Out.Origin = ::Carrier::OriginFields {
+		Generator:String::from("Composite::Structure"),
+		..Default::default()
+	};
+
+	let Digest = crate::Foundation::Seal::Digest_Of::Fn(&super::Text::Fn(&Out));
+
+	Out.Body.Digest = Digest;
+
+	Ok(Out)
 }
 
-use super::ProposalProposal as Proposal;
+use ::Carrier::ContainerRow;
+
 use crate::{
-	Foundation::Seal::{Digest::SealDigest as Digest, Digest_Of::Fn as Digest_Of},
-	Structure::Atlas::Node::AtlasNode as Node,
+	Structure::Atlas::Node::Struct as Node,
 	Vocabulary::{
 		Dialect::Dialect::DialectDialect as Dialect,
 		Export::Export::ExportExport as Export,

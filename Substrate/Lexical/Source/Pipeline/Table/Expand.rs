@@ -1,14 +1,11 @@
 //! # Lexical::Pipeline::Table::Expand: Expand
 
-impl super::PipelineTable {
-	/// Expand one call or pipe against this table.
-	pub fn Expand(
-		&self,
-
-		Input:&[Piece::LexemePiece],
-	) -> Result<Vec<Piece::LexemePiece>, String> {
-		Expand::Fn::Fn(self, Input)
-	}
+/// Expand one call or pipe against one table.
+pub fn Fn(
+	Table:&super::PipelineTable,
+	Input:&[Piece::LexemePiece],
+) -> Result<Vec<Piece::LexemePiece>, String> {
+	Expand::Fn::Fn(Table, Input)
 }
 
 use crate::{Lexeme::Piece, Pipeline::Expand};

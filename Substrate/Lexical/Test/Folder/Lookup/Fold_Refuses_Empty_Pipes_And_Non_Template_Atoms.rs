@@ -2,15 +2,12 @@
 
 #[test]
 fn Fn() {
-	let Empty = Declaration {
-		Body:Body::Pipe(Vec::new()),
-
-		Is_Atom:false,
-
-		Name:String::from("Empty"),
-
-		Parameter:vec![String::from("X")],
-	};
+	let Empty = Block_Module::Declaration::New::Fn(
+		false,
+		String::from("Empty"),
+		vec![String::from("X")],
+		Body::Pipe(Vec::new()),
+	);
 
 	let Empty_Shapes = [&Empty];
 

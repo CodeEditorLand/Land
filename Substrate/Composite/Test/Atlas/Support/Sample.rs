@@ -2,15 +2,15 @@
 
 pub fn Fn() -> Atlas {
 	Atlas::New(vec![
-		Node::New("Land", "Workspace", None, &[]),
-		Node::New("Land/Element", "Directory", Some("Land"), &[]),
-		Node::New(
+		Node::New::Fn("Land", "Workspace", None, &[]),
+		Node::New::Fn("Land/Element", "Directory", Some("Land"), &[]),
+		Node::New::Fn(
 			"Land/Element/Exchange",
 			"Directory",
 			Some("Land/Element"),
 			&[("owner", "Exchange")],
 		),
-		Node::New(
+		Node::New::Fn(
 			"Land/Element/Exchange/Cases.rs",
 			"File",
 			Some("Land/Element/Exchange"),
@@ -22,5 +22,5 @@ pub fn Fn() -> Atlas {
 
 use Composite::Structure::Atlas::{
 	Atlas::AtlasAtlas as Atlas,
-	Node::AtlasNode as Node,
+	Node,
 };

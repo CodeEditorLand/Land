@@ -12,7 +12,7 @@ fn Fn() {
 
 use Composite::Structure::Atlas::{
 	Atlas::AtlasAtlas as Atlas,
-	Node::AtlasNode as Node,
+	Node::Struct as Node,
 };
 
 use crate::Support::Sample::Fn as Sample;

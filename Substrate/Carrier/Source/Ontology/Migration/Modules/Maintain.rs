@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - File-granular module inventory rows for 1177 module files owned by Element/Maintain;
+//! - File-granular module inventory rows for module files owned by Element/Maintain;
 //!   each row records the file path, its inline module names and the shared namespace classification.
 //!
 //! ## Limits

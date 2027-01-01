@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - File-granular module inventory rows for 1172 module files owned by Substrate (Hosted/Reactor/Store/Tabular/Fact and other Substrates);
+//! - File-granular module inventory rows for module files owned by Substrate (Hosted/Reactor/Store/Tabular/Fact and other Substrates);
 //!   each row records the file path, its inline module names and the shared namespace classification.
 //!
 //! ## Limits

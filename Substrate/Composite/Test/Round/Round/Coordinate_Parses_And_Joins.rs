@@ -2,32 +2,32 @@
 
 #[test]
 fn Fn() {
-	let Root = Coordinate::Parse("/Core/");
+	let Root = Coordinate::Parse::Fn("/Core/");
 
-	assert!(!Root.Is_Root());
+	assert!(!Coordinate::Is_Root::Fn(&Root));
 
-	assert_eq!(Root.Text(), "Core");
+	assert_eq!(Coordinate::Text::Fn(&Root), "Core");
 
-	assert_eq!(Root.Depth(), 1);
+	assert_eq!(Coordinate::Depth::Fn(&Root), 1);
 
-	let Child = Root.Join("Seal");
+	let Child = Coordinate::Join::Fn(&Root, "Seal");
 
-	assert_eq!(Child.Text(), "Core/Seal");
+	assert_eq!(Coordinate::Text::Fn(&Child), "Core/Seal");
 
-	assert_eq!(Coordinate::Parse("Core/Seal"), Child);
+	assert_eq!(Coordinate::Parse::Fn("Core/Seal"), Child);
 
-	assert_eq!(Child.Digest(), Child.Digest());
+	assert_eq!(Coordinate::Digest::Fn(&Child), Coordinate::Digest::Fn(&Child));
 
-	assert!(Coordinate::New(Vec::new()).Is_Root());
+	assert!(Coordinate::Is_Root::Fn(&Coordinate::New::Fn(Vec::new())));
 }
 
 use Composite::{
 	Foundation::{
-		Coordinate::Coordinate::CoordinateCoordinate as Coordinate,
+		Coordinate::Coordinate,
 		Delta::Delta::DeltaDelta as Delta,
 		Seal,
 	},
-	Material::{Assembly::MaterialAssembly as Assembly, Material::MaterialMaterial as Material},
+	Material::{Assembly::MaterialAssembly as Assembly, Material::Struct as Material},
 	Structure::Level::Level::LevelLevelEnum as Level,
 	Vocabulary::{
 		Catalogue::Division::CatalogueDivision as Division,
