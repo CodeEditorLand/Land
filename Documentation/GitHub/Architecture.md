@@ -522,13 +522,25 @@ reveal/close/dispose reporting the remaining visible channel), webview
 `$onDidChangeActiveNativeWindowHandle`
 (`Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Close.rs` focus
 events), `$acceptWorkspaceFolderLocations` (workspace
-`getWorkspaceFolderLocations` and folder updates) and task problem-matcher
-start/end for local tasks that declare matchers. `$provideCanonicalUri` has a
-[Mountain][Mountain] ⛰️ sender (`WorkspaceProvider.ProvideCanonicalURI`, invoked
-by `IsResourceTrusted` for non-`file` schemes); `$handleTextSearchResult`,
-`$provideShare`, `$resolveTask`, `$resolveVariables`, `$findExecutable` and
-`$jsonTasksSupported` still have no [Mountain][Mountain] ⛰️ sender and document
-the missing backend in their owning modules. Edit-session-identity senders exist
+`getWorkspaceFolderLocations` and folder updates), `$provideCanonicalUri`
+(`WorkspaceProvider.ProvideCanonicalURI`, invoked by `IsResourceTrusted` for
+non-`file` schemes) and `$handleTextSearchResult`: the `findTextInFiles`
+generic-request handler (the Relay wire of
+`MainThreadWorkspaceShape.$startTextSearch`) runs `TextSearch` and streams one
+`{ requestId, result: IFileMatch }` notification per matched file to
+`ExtHostWorkspace$handleTextSearchResult`, returning the `ITextSearchComplete`
+shape (`Element/Mountain/Configuration/Source/RPC/Cocoon/CocoonService/Protocol/
+GenericRequest/FindTextInFiles.rs`). The remaining callbacks are stock-renderer-
+owned rather than missing [Mountain][Mountain] ⛰️ senders: `MainThreadTask` calls
+`$resolveTask`/`$resolveVariables`/`$findExecutable`/`$jsonTasksSupported` on the
+native raw path, Sky's non-native task bridge reaches `$resolveVariables`/
+`$findExecutable` through Cocoon's dynamic `cocoon:request` bridge, the
+workbench `ITaskService` and Sky task bridge own the problem-matcher
+notifications, and `MainThreadShare` owns `$provideShare` (Rest's
+telemetry-consent rewrite forces `workbench.experimental.share.enabled` off and
+Mountain stores the share registrations only). Mountain's `tasks:*` family is
+forwarded to the Node tier with no native task resolver; the owning modules
+document the ownership. Edit-session-identity senders exist
 (`AnnounceWorkspaceFolderIdentity` sends `$onWillCreateEditSessionIdentity`,
 `$getEditSessionIdentifier` and `$provideEditSessionIdentityMatch` on folder
 additions), comments viewlet exposure/seed/active-thread wiring

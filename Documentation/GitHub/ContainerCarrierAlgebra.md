@@ -336,7 +336,14 @@ The canonical framework models live in `Substrate/Carrier/Source/`:
   `Project_Feature_Matrix`, `Project_Services`, `Project_Service_Graph`,
   `Project_Surface_Inventory`, `Project_Surface_Facts`, `Project_Codegen_Services`,
   `Project_Packages`, `Project_Crates`, `Catalog_From_Root`;
-  `Surface::Functionality` adds `Family_Of_Kind`.
+  `Surface::Functionality` adds `Family_Of_Kind`. `Derivation::Functionality`
+  publishes the FunctionalityRegistry rows as the canonical
+  `Store::Derived::Kind::FunctionalityRegistry` Derived kind
+  (`DerivedFunctionalityRegistry`, schema `Land.Derived.FunctionalityRegistry/2`)
+  and emits the typed Rust/TypeScript projections
+  (`Element/Maintain/Configuration/Generated/FunctionalityRegistry.rs` / `.ts`)
+  from the same rows; `functionality-registry` / `FunctionalityRegistryCheck`
+  validate the derived rows and the persisted rows against the catalog.
 - Element domain rows: Air `ApplicationState::RequestStatus` is
   `RequestStatusRow` (Kind `AirRequestStatus`, `NoticeID = RequestID`, columns
   `RequestID`/`Service`/`StartedAt`/`Status`/`Progress`), and the `ActiveRequest`
