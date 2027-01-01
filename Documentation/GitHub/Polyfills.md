@@ -127,7 +127,7 @@ internal message channel system. It is composed of focused sub-modules in the
 - `InstallDebug.ts` - debug breakpoint gutter sync
   (`sky://debug/addBreakpoints`)
 - `InstallDeadChannelListeners.ts` - [`Sky`][Sky] 🌌 listeners for
-  [Mountain][Mountain] ⛰️ channels that have no dedicated installer
+  [`Mountain`][Mountain] ⛰️ channels that have no dedicated installer
   (configuration reload, extension refresh, security notices, status bar,
   terminal pids, tree-view UI state, workspace trust, window maximize)
 - `InstallDiagnostics.ts` - language diagnostics relay to `Monaco`
@@ -306,7 +306,7 @@ swapping the staged tree into the final target.
 `Rewrite` owns the concrete polyfill contracts:
 `Element/Rest/Configuration/Source/Rewrite/Polyfill/FileProtocol.ts` routes
 `vscode-file://`, `vscode-userdata://`, `vscode-resource://` and
-`vscode-remote://` to [Mountain][Mountain] ⛰️'s `file:read` / `file:write` /
+`vscode-remote://` to [`Mountain`][Mountain] ⛰️'s `file:read` / `file:write` /
 `extensions:get` handlers;
 `Element/Rest/Configuration/Source/Rewrite/Polyfill/IPCRenderer.ts` installs the
 `window.vscode.ipcRenderer` and `window.__IPC_RENDERER__` shims with Tauri
@@ -515,7 +515,7 @@ flowchart TD
     Check -->|disabled| Drop[Silently drops event]
 ```
 
-### [Mountain][Mountain] ⛰️ Telemetry 📈
+### [`Mountain`][Mountain] ⛰️ Telemetry 📈
 
 [`Mountain`][Mountain] ⛰️'s telemetry layer sends spans from `Rust` directly to
 the `OTLP` collector through the host-neutral `Console::Telemetry` pipe

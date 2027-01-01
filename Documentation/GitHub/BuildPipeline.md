@@ -408,7 +408,7 @@ graph LR
     I --> J
 ```
 
-### Rust Elements ([Mountain][Mountain] ⛰️, [`Common`][Common] 🧑🏻‍🏭, [`Echo`][Echo] 📣, [Exchange][Exchange] 🔁, [Mist][Mist] 🌫️, [`Rest`][Rest] ⛱️, [SideCar][SideCar] 🚃, [`Air`][Air] 🪁, [Grove][Grove] 🌳, [Vine][Vine] 🌿) 📊
+### Rust Elements ([`Mountain`][Mountain] ⛰️, [`Common`][Common] 🧑🏻‍🏭, [`Echo`][Echo] 📣, [`Exchange`][Exchange] 🔁, [`Mist`][Mist] 🌫️, [`Rest`][Rest] ⛱️, [`SideCar`][SideCar] 🚃, [`Air`][Air] 🪁, [`Grove`][Grove] 🌳, [`Vine`][Vine] 🌿) 📊
 
 ```mermaid
 graph TB
@@ -538,7 +538,7 @@ The full member list, including every `Substrate/*` crate and
 
 [`Mountain`][Mountain] ⛰️'s build script
 (`Element/Mountain/Configuration/Build.rs`) runs the
-[`Maintain`][Maintain] 💪🏻-owned [Mountain][Mountain] ⛰️ build composition and
+[`Maintain`][Maintain] 💪🏻-owned [`Mountain`][Mountain] ⛰️ build composition and
 then `tauri_build::build()` unless this is a doc build or a Tauri dev run. It:
 
 1. Compiles every `.ts`/`.cts` under `Element/Mountain/Configuration/Source`
@@ -586,7 +586,7 @@ The `package.json` scripts coordinate the `TypeScript` build:
 | `Update`         | `cargo run -p Maintain -- Update`                                             |
 | `Watch`          | `cargo run -q -p Maintain -- Watch`                                           |
 
-### [`Rest`][Rest] ⛱️ Compile / Bundle ([`Cocoon`][Cocoon] 🦋, [Wind][Wind] 🍃, [Worker][Worker] 🍩) 📦
+### [`Rest`][Rest] ⛱️ Compile / Bundle ([`Cocoon`][Cocoon] 🦋, [`Wind`][Wind] 🍃, [`Worker`][Worker] 🍩) 📦
 
 [`Cocoon`][Cocoon] 🦋, [`Wind`][Wind] 🍃 and [`Worker`][Worker] 🍩 compile
 through [`Rest`][Rest] ⛱️:
@@ -769,7 +769,7 @@ its `package.json`). All functionality is implemented with standard
 
 ---
 
-## [SideCar][SideCar] 🚃 Binary Management 📦
+## [`SideCar`][SideCar] 🚃 Binary Management 📦
 
 The [`SideCar`][SideCar] 🚃 element manages vendored `Node.js` runtime binaries:
 

@@ -330,7 +330,7 @@ Cross-OS summary of what a complete cleanup touches.
 
 ## OS Keychain / Credential Store 🔐
 
-[`Element/Mountain/Configuration/Source/Environment/Language/SecretProvider.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/Environment/Language/SecretProvider.rs)
+[`Element/Mountain/Configuration/Source/Environment/Language/SecretProvider.rs`](https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/Environment/Language/SecretProvider.rs)
 writes through the `keyring_core` crate. That crate delegates to the OS backends
 below. [`Land`][Land] 🏞️ also records secret key names in
 `~/.fiddee/secrets.keys.json`; values stay in the OS keyring.

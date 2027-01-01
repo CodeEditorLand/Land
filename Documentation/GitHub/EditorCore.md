@@ -140,9 +140,9 @@ window.dispatchEvent(new Event("land-preload-ready"));
 
 ---
 
-## [Wind][Wind] 🍃 Service Layer 🧩
+## [`Wind`][Wind] 🍃 Service Layer 🧩
 
-**What the [Wind][Wind] 🍃 service layer does:** it supplies the service
+**What the [`Wind`][Wind] 🍃 service layer does:** it supplies the service
 implementations the workbench resolves at startup, standing in for VS Code's
 Electron-backed services with ones that call [`Mountain`][Mountain] ⛰️ across
 the `Tauri` boundary.
@@ -183,7 +183,7 @@ owner of a capability without reading the whole list.
 | IPC                     | `IPC`                  | `Tauri` command invocation and event subscription              |
 | Configuration           | `Configuration`        | Read/write settings via [`Mountain`][Mountain] ⛰️              |
 | Environment             | `Environment`          | OS environment variables and paths                             |
-| [Mountain][Mountain] ⛰️ | [`Mountain`][Mountain] | `gRPC`-level communication with [`Mountain`][Mountain] backend |
+| [`Mountain`][Mountain] ⛰️ | [`Mountain`][Mountain] | `gRPC`-level communication with [`Mountain`][Mountain] backend |
 | MountainSync            | `MountainSync`         | Synchronous state snapshot from [`Mountain`][Mountain] ⛰️      |
 | Log                     | `Log`                  | Structured logging                                             |
 
@@ -340,7 +340,7 @@ call to [`Mountain`][Mountain] ⛰️ or [`Cocoon`][Cocoon] 🦋.
    `Element/Wind/Source/IPC/ChannelRoute.ts`.
 5. `TauriChannel.call` checks stubs, selects the tier, and dispatches to
    `MountainIPCInvoke`, `Vine.RendererService`, the `cocoon:request` bridge or
-   the [Mist][Mist] 🌫️ WebSocket transport.
+   the [`Mist`][Mist] 🌫️ WebSocket transport.
 
 ### Transport Composition 🧩
 
@@ -380,13 +380,13 @@ fields (`LandRoute`, `LandShell`, `LandWorkbench`, `LandExtensionHost`,
 from the build environment (`Variant`, `TierExtensionHost`, `ProductFlavor`,
 `Tier*`).
 
-- `Route` is the one record [Wind][Wind] 🍃 consumes: `Name`, `Variant`,
+- `Route` is the one record [`Wind`][Wind] 🍃 consumes: `Name`, `Variant`,
   `Shell`, `Workbench`, `ExtensionHost`, `Transport`, `Compile`,
   `ProductFlavor`, `Flavor`, `Tiers` and `Digest`.
 - `RouteCatalog` maps R1-R43 to one catalog entry with its shell, workbench,
   extension-host, transport and compile shape plus its status.
 - [`Sky`][Sky] 🌌 consumes the same record through `@codeeditorland/wind`; its
-  `Shell/RouteShell` maps the ten shells onto [Wind][Wind] 🍃's Route catalog.
+  `Shell/RouteShell` maps the ten shells onto [`Wind`][Wind] 🍃's Route catalog.
 
 ### Channel Dispatch 🧩
 
@@ -423,9 +423,9 @@ individual channels route independently.
 
 | Value                     | Behaviour                                                                                                                        |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| [`Mountain`][Mountain] ⛰️ | Default. All `channel.call()` invocations route to [Mountain][Mountain] via Tauri `MountainIPCInvoke`.                           |
-| `NodeDeferred`            | [Mountain][Mountain] ⛰️ first; if [Mountain][Mountain] returns `undefined` or has no handler, falls through to `cocoon:request`. |
-| `Node`                    | All calls bypass [Mountain][Mountain] ⛰️ and go directly to [`Cocoon`][Cocoon] 🦋 via the `cocoon:request` gRPC bridge.            |
+| [`Mountain`][Mountain] ⛰️ | Default. All `channel.call()` invocations route to [`Mountain`][Mountain] via Tauri `MountainIPCInvoke`.                           |
+| `NodeDeferred`            | [`Mountain`][Mountain] ⛰️ first; if [`Mountain`][Mountain] returns `undefined` or has no handler, falls through to `cocoon:request`. |
+| `Node`                    | All calls bypass [`Mountain`][Mountain] ⛰️ and go directly to [`Cocoon`][Cocoon] 🦋 via the `cocoon:request` gRPC bridge.            |
 
 Per-subsystem tier variables (all default to [`Mountain`][Mountain] ⛰️ unless
 noted):
@@ -445,7 +445,7 @@ noted):
 | `TierTasks`            | `Node`                    | `tasks`                                                    |
 | `TierAuth`             | [`Mountain`][Mountain] ⛰️ | `auth`                                                     |
 | `TierEncryption`       | [`Mountain`][Mountain] ⛰️ | `encryption`                                               |
-| `TierWebSocket`        | `Disabled`                | [Mist][Mist] 🌫️ WebSocket transport (gated off by default) |
+| `TierWebSocket`        | `Disabled`                | [`Mist`][Mist] 🌫️ WebSocket transport (gated off by default) |
 
 **`Element/Wind/Source/Utility/Tier.ts`**
 
@@ -495,7 +495,7 @@ route shape) and one build profile (the build configuration) at build time.
 
 [**Land**][Land] 🏞️ resolves ten shell variants from
 `Element/Sky/Source/Shell/RouteShell/Value/ShellTable.ts`, each mapped onto
-[Wind][Wind] 🍃's single Route record and the R1-R43 catalog:
+[`Wind`][Wind] 🍃's single Route record and the R1-R43 catalog:
 
 | Shell                     | Route                         | Shape / purpose                                 |
 | ------------------------- | ----------------------------- | ----------------------------------------------- |
@@ -530,14 +530,14 @@ when `--Profile` is omitted (`debug` for Browser/BrowserProxy/Node,
 **What the selection logic does:** it selects the active shell from `Variant`,
 `LandRoute`, or the mapped `Mountain`/`Electron`/`BrowserProxy` flags, then
 derives the workbench layout, embedder and bundled pack from that shell's
-[Wind][Wind] 🍃 route shape.
+[`Wind`][Wind] 🍃 route shape.
 
 `Element/Sky/Source/pages/index.astro` imports `Active`, `BundleOn`,
 `BundledVariantFor`, `EmbedderOf`, `PackList` and `WorkbenchTypeOf` from
 `Element/Sky/Source/Shell/RouteShell`. `Active()` follows this order:
 
 1. `Variant` (shell name or alias, e.g. `Mountain`, `Electron`, `BrowserProxy`)
-2. `LandRoute` ([Wind][Wind] 🍃 route id `R30` or preset, resolved via
+2. `LandRoute` ([`Wind`][Wind] 🍃 route id `R30` or preset, resolved via
    `ResolveRoute`)
 3. `Mountain=true`, `Electron=true`, `BrowserProxy=true`
 4. default `Browser`

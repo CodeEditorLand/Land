@@ -92,7 +92,7 @@ graph TB
 
 ---
 
-## [Mountain][Mountain] ⛰️
+## [`Mountain`][Mountain] ⛰️
 
 The largest write-site domain. This `Rust` backend owns:
 
@@ -229,7 +229,7 @@ such as `AIR_LOG*\*`. The project convention permits this for the daemon because
 
 ---
 
-## [SideCar][SideCar] 🚃
+## [`SideCar`][SideCar] 🚃
 
 Build-time vendor. It downloads and installs the Node.js sidecar binaries into
 the [`SideCar`][SideCar] 🚃 Element tree; it makes no runtime filesystem writes.
@@ -240,12 +240,12 @@ the [`SideCar`][SideCar] 🚃 Element tree; it makes no runtime filesystem wri
 | `Element/SideCar/Configuration/Source/Download/Support/Tasks/ProcessDownloadTask.rs`  | Temporary `SideCar-Download-*` directory inside `Element/SideCar/Temporary/`                               | Per sidecar download task             |
 | `Element/SideCar/Configuration/Source/Download/Support/Layout/UpdateGitattributes.rs` | `Element/SideCar/.gitattributes`                                                                           | Vendor run; appends missing LFS rules |
 
-[SideCar][SideCar] 🚃 paths are resolved from the [`SideCar`][SideCar] 🚃 crate
+[`SideCar`][SideCar] 🚃 paths are resolved from the [`SideCar`][SideCar] 🚃 crate
 root, not under `FiddeeRoot`.
 
 ---
 
-## [Grove][Grove] 🌳
+## [`Grove`][Grove] 🌳
 
 [`Grove`][Grove] 🌳 is the `Rust`/`WASM` extension host (`Wasmtime` sandbox). It
 writes configuration files at caller-supplied paths and uses a platform IPC
@@ -260,7 +260,7 @@ endpoint.
 
 ---
 
-## [Maintain][Maintain] 💪🏻
+## [`Maintain`][Maintain] 💪🏻
 
 Build-time only. Reads env through the build argument set and runs build,
 codegen, and transaction steps. No runtime writes.
@@ -279,7 +279,7 @@ codegen, and transaction steps. No runtime writes.
 
 ---
 
-## [Exchange][Exchange] 🔁
+## [`Exchange`][Exchange] 🔁
 
 [`Exchange`][Exchange] 🔁 is the Element-agnostic export plane. Its `Publish`
 verb is the one write site:

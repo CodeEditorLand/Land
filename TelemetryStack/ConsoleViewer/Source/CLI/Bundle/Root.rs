@@ -27,7 +27,7 @@
 pub struct BundleRoot {
 	/// The verb to run, or none when the binary was started bare.
 	#[command(subcommand)]
-	pub Verb:Option<crate::CLI::Verb::Enum>,
+	pub Verb: Option<crate::CLI::Verb::Enum>,
 }
 
 use clap::Parser;

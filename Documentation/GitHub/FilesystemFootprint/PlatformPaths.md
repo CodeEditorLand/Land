@@ -110,7 +110,7 @@ graph TB
 >
 > `AppDataPrefix` scans the macOS app-support root for a `land.editor.*mountain`
 > directory. On Linux and Windows that macOS-style base directory is normally
-> absent, so the lookup resolves `None` and the [Mountain][Mountain] ⛰️ dev log
+> absent, so the lookup resolves `None` and the [`Mountain`][Mountain] ⛰️ dev log
 > uses the `<tmp>/land-editor-logs` fallback there.
 
 ---
@@ -159,10 +159,10 @@ What the macOS layout does:
 Producers above resolve to the following files in the [`Mountain`][Mountain] ⛰️
 Element:
 
-- [`Element/Mountain/Configuration/Source/ProcessManagement/InitializationData/Identity/GetOrGenerateMachineID.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/ProcessManagement/InitializationData/Identity/GetOrGenerateMachineID.rs)
-- [`Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Dirs/Resolve.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/Binary/Main/AppLifecycle/Dirs/Resolve.rs)
-- [`Element/Mountain/Configuration/Source/Environment/Transport/StorageProvider/Events/UpdateStorageValueInternal.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/Environment/Transport/StorageProvider/Events/UpdateStorageValueInternal.rs)
-- [`Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile/ResolveLogDirectory.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/IPC/DevLog/Sink/WriteToFile/ResolveLogDirectory.rs)
+- [`Element/Mountain/Configuration/Source/ProcessManagement/InitializationData/Identity/GetOrGenerateMachineID.rs`](https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/ProcessManagement/InitializationData/Identity/GetOrGenerateMachineID.rs)
+- [`Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Dirs/Resolve.rs`](https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/Binary/Main/AppLifecycle/Dirs/Resolve.rs)
+- [`Element/Mountain/Configuration/Source/Environment/Transport/StorageProvider/Events/UpdateStorageValueInternal.rs`](https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/Environment/Transport/StorageProvider/Events/UpdateStorageValueInternal.rs)
+- [`Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile/ResolveLogDirectory.rs`](https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/IPC/DevLog/Sink/WriteToFile/ResolveLogDirectory.rs)
 
 `Element/Mountain/Configuration/Source/ProcessManagement/InitializationData/Identity/GetOrGenerateMachineID.rs`:
 
@@ -272,7 +272,7 @@ XDG_DATA_HOME=~/.local/share ls ~/.local/share/<bundle>/logs/
 > [!NOTE]
 >
 > `AppDataPrefix` scans the macOS app-support path, so in normal Linux use the
-> [Mountain][Mountain] ⛰️ dev log lands at
+> [`Mountain`][Mountain] ⛰️ dev log lands at
 > `/tmp/land-editor-logs/<stamp>/Mountain.dev.log` unless `TMPDIR` overrides it.
 
 ### OS-managed paths (Linux) 🔒
@@ -303,7 +303,7 @@ What the temp-dir writes do:
 | `/tmp/land-zsh-integration-<pid>/.zshrc`                | `Element/Mountain/Configuration/Source/Environment/Runtime/Terminal/Computation/Compute.rs`                 | systemd-tmpfiles sweeps `/tmp` on boot, so leakage is less severe than macOS. |
 | `/tmp/land-exthost-<stamp>-<prefix>.sock`               | `Element/Mountain/Configuration/Source/ProcessManagement/CocoonManagement/Launch/BuildCocoonEnvironment.rs` | Per-session Unix socket; removed on [`Cocoon`][Cocoon] 🦋 cleanup.              |
 | `/tmp/land-exthost-storage/`, `/tmp/land-exthost-logs/` | `Element/Cocoon/Source/Protocol/InitData/Function/Product/BuildInitData.ts`                                 | Fallback only when `LAND_INIT_DATA_FILE` is absent.                           |
-| `/tmp/land-editor-logs/<stamp>/`                        | `Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile/ResolveLogDirectory.rs`                  | Fallback for the [Mountain][Mountain] ⛰️ dev log.                             |
+| `/tmp/land-editor-logs/<stamp>/`                        | `Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile/ResolveLogDirectory.rs`                  | Fallback for the [`Mountain`][Mountain] ⛰️ dev log.                             |
 
 ---
 
@@ -339,7 +339,7 @@ What the Windows layout does:
 > [!NOTE]
 >
 > `AppDataPrefix` scans the macOS app-support root only. On Windows the
-> [Mountain][Mountain] ⛰️ dev log uses
+> [`Mountain`][Mountain] ⛰️ dev log uses
 > `%TEMP%\land-editor-logs\<stamp>\Mountain.dev.log`.
 
 ### OS-managed paths (Windows) 🔒
@@ -370,7 +370,7 @@ What the temp-dir writes do:
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | `%TEMP%\land-zsh-integration-<pid>\.zshrc`                  | `Element/Mountain/Configuration/Source/Environment/Runtime/Terminal/Computation/Compute.rs` | No-op on Windows in practice; the zsh-integration path only triggers when the user opens a zsh shell. |
 | `%TEMP%\land-exthost-storage\`, `%TEMP%\land-exthost-logs\` | `Element/Cocoon/Source/Protocol/InitData/Function/Product/BuildInitData.ts`                 | Fallback only when `LAND_INIT_DATA_FILE` is absent.                                                   |
-| `%TEMP%\land-editor-logs\<stamp>\`                          | `Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile/ResolveLogDirectory.rs`  | Fallback for the [Mountain][Mountain] ⛰️ dev log.                                                     |
+| `%TEMP%\land-editor-logs\<stamp>\`                          | `Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile/ResolveLogDirectory.rs`  | Fallback for the [`Mountain`][Mountain] ⛰️ dev log.                                                     |
 
 ---
 

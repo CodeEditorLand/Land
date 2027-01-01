@@ -11,7 +11,7 @@
 
 ## When to use this shell
 
-Use the [Mountain][Mountain] ⛰️ shell for the native Tauri desktop path. It is the default shell for profile builds.
+Use the [`Mountain`][Mountain] ⛰️ shell for the native Tauri desktop path. It is the default shell for profile builds.
 
 This shell uses the workbench entry `Element/Sky/Source/Workbench/Mountain.astro` and the shell page `Element/Sky/Source/Shell/Mountain.astro`. With no `--Flavor`, it selects the default flavor list `RustOnly`, resolves the **RustOnly** icon, and lands on `R3`. Its default pack and boot values are - and `false`.
 

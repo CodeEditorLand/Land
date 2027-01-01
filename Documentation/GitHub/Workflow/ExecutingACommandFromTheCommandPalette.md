@@ -120,7 +120,7 @@ in this phase.
     - [`Sky`][Sky] 🌌's `InstallCommands` registers each announced id in the
       workbench's `CommandRegistry` so the palette lists it.
 
-5. **[Mountain][Mountain] ⛰️ command registry**
+5. **[`Mountain`][Mountain] ⛰️ command registry**
    ([`Element/Mountain/Configuration/Source/Environment/Workspace/CommandProvider.rs`][Mountain3],
    [`Element/Mountain/Configuration/Source/VSCodeAPI/commands/getCommands.rs`][Mountain4]).
     - **Action:** Callers that ask [`Mountain`][Mountain] ⛰️ for the registry
@@ -222,13 +222,13 @@ The `CommandProvider.ExecuteCommand` lookup from step 10 is the same here.
     - It finds a `CommandHandler::Proxied` entry carrying
       `SideCarIdentifier: "cocoon-main"` and
       `CommandIdentifier: "my-extension.doSomething"`.
-    - It sends a [Vine][Vine] 🌿 request to `cocoon-main` with the method
+    - It sends a [`Vine`][Vine] 🌿 request to `cocoon-main` with the method
       `ExtHostCommands$ExecuteContributedCommand`, the command id and argument,
       and a 30 s timeout.
 
 13. **[`Cocoon`][Cocoon] 🦋 Reverse dispatch**
     ([`Element/Cocoon/Source/Protocol/Reverse/Route/Value/ReverseRequests.ts`][Cocoon2]).
-    - **Action:** [`Cocoon`][Cocoon] 🦋's [Vine][Vine] 🌿 gRPC server receives
+    - **Action:** [`Cocoon`][Cocoon] 🦋's [`Vine`][Vine] 🌿 gRPC server receives
       the request.
     - `Protocol/Reverse` looks up `$executeContributedCommand` and dispatches to
       `ExtHostCommands.$executeContributedCommand(id, ...args)` in the vanilla
@@ -245,7 +245,7 @@ The `CommandProvider.ExecuteCommand` lookup from step 10 is the same here.
       a string or number.
     - The vanilla ext host returns the result to [`Cocoon`][Cocoon] 🦋.
     - [`Cocoon`][Cocoon] 🦋 sends it back to [`Mountain`][Mountain] ⛰️ as the
-      response to the [Vine][Vine] 🌿 request.
+      response to the [`Vine`][Vine] 🌿 request.
     - [`Mountain`][Mountain] ⛰️ receives the response and forwards it to the
       caller.
     - The command execution is complete.
@@ -305,7 +305,7 @@ setup still runs.
   [`Sky`][Sky] 🌌 renderer after a successful `commands:execute` dispatch. The
   [`Sky`][Sky] 🌌 bridge mirrors it as the `cel:commands:executed` DOM event.
 - [`Mountain`][Mountain] ⛰️ also sends `$acceptCommandExecuted` over the
-  [Vine][Vine] 🌿 gRPC channel to [`Cocoon`][Cocoon] 🦋 after a successful
+  [`Vine`][Vine] 🌿 gRPC channel to [`Cocoon`][Cocoon] 🦋 after a successful
   `commands:execute` dispatch. The vanilla extension host exposes no
   executed-command event on `ExtHostCommands`, so [`Cocoon`][Cocoon] 🦋's
   `Protocol/Reverse` has no route for it and answers

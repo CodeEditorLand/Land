@@ -112,12 +112,12 @@ sequenceDiagram
    ([`Element/Cocoon/Source/Protocol/Relay.ts`][Cocoon2]).
     - **Action:** [`Cocoon`][Cocoon] 🦋 forwards the `MainContext` call.
     - `Protocol/Relay` maps the shape-qualified method to
-      [Mountain][Mountain] ⛰️'s wire method through `MethodTable`.
+      [`Mountain`][Mountain] ⛰️'s wire method through `MethodTable`.
     - It posts `ProcessMountainRequest` to [`Mountain`][Mountain] ⛰️'s
       `Vine.CocoonService/ProcessMountainRequest` over loopback gRPC with the
       session token.
 
-4. **[Mountain][Mountain] ⛰️ [Vine][Vine] 🌿 service and Track**
+4. **[`Mountain`][Mountain] ⛰️ [`Vine`][Vine] 🌿 service and Track**
    ([`Element/Mountain/Configuration/Source/Vine/Server/MountainVinegRPCService.rs`][Mountain2],
    [`Environment/Language/ReactorProviders/Providers/Catalog.rs`][Mountain3]).
     - **Action:** `process_cocoon_request` dispatches the request through
@@ -212,7 +212,7 @@ phase.
     - It now knows it needs to ask `cocoon-main` to do the work.
     - `InvokeProvider::Dispatch` resolves the provider's exact ext-host method
       (`$provideHover`) and calls `ForwardCancellable`, which sends a
-      [Vine][Vine] 🌿 request to `cocoon-main` with the document URI, the
+      [`Vine`][Vine] 🌿 request to `cocoon-main` with the document URI, the
       position, the original provider handle `123`, and the hover context.
 
 ---
@@ -221,9 +221,9 @@ phase.
 
 [`Cocoon`][Cocoon] 🦋 owns this phase.
 
-10. **[`Cocoon`][Cocoon] 🦋 [Vine][Vine] 🌿 server and Reverse dispatcher**
+10. **[`Cocoon`][Cocoon] 🦋 [`Vine`][Vine] 🌿 server and Reverse dispatcher**
     ([`Element/Cocoon/Source/Protocol/Reverse/Language/Route/LanguageFeatureRoutes.ts`][Cocoon3]).
-    - **Action:** [`Cocoon`][Cocoon] 🦋's [Vine][Vine] 🌿 gRPC server receives
+    - **Action:** [`Cocoon`][Cocoon] 🦋's [`Vine`][Vine] 🌿 gRPC server receives
       the `$provideHover` request.
     - `Protocol/Reverse.ts` looks up the route in `LanguageFeatureRoutes` and
       builds the ext-host argument list: handle, normalized URI, position, the
@@ -239,7 +239,7 @@ phase.
       `{ contents: ['Hello World'] }`.
     - The ext host converts the `Hover` object to the wire result shape.
     - It sends the result back to [`Mountain`][Mountain] ⛰️ as the response to
-      the [Vine][Vine] 🌿 request.
+      the [`Vine`][Vine] 🌿 request.
 
 ---
 
@@ -248,7 +248,7 @@ phase.
 [`Mountain`][Mountain] ⛰️ and [`Sky`][Sky] 🌌 own this phase.
 
 12. **[`Mountain`][Mountain] ⛰️ provider forward (continued).**
-    - **Action:** The [Vine][Vine] 🌿 call to [`Cocoon`][Cocoon] 🦋 resolves
+    - **Action:** The [`Vine`][Vine] 🌿 call to [`Cocoon`][Cocoon] 🦋 resolves
       with the hover reply.
     - The `ProvideHover` path succeeds, yielding the hover data.
     - The result is serialized.

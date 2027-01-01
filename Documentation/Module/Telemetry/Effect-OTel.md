@@ -50,7 +50,7 @@ graph TB
 
 ## Layer Wiring 🧩
 
-### [Mountain][Mountain] ⛰️ (Rust) 🔬
+### [`Mountain`][Mountain] ⛰️ (Rust) 🔬
 
 [`Mountain`][Mountain] ⛰️ exposes two instrumentation macros:
 

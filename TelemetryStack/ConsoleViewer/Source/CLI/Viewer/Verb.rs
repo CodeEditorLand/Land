@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `ViewerVerb`: the closed set of ConsoleViewer verbs, one variant per command
-//!   spelling (`Serve`).
+//! - `ViewerVerb`: the closed set of ConsoleViewer verbs, one variant per
+//!   command spelling (`Serve`).
 //! - `MUST` write out every command spelling with `#[command(name = "...")]`
 //!   (mechanism: explicit attributes; no `rename_all`).
 //! - `MUST` match this enum exhaustively in `CLI::Run::Fn` (mechanism: `match`
@@ -22,7 +22,6 @@
 /// The ConsoleViewer verbs, one command seam at a time.
 #[derive(Subcommand, Debug, Clone)]
 pub enum ViewerVerb {
-
 	/// Start the live telemetry view
 	#[command(name = "Serve")]
 	Serve,

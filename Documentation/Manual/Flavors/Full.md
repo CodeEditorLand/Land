@@ -11,7 +11,7 @@
 
 ## When to use this flavor
 
-Use Full when you want the hybrid shipping shape: Rust-native services, NodeDeferred IPC, Tasks and Auth on Node, and [Mist][Mist] 🌫️ WebSocket. Pair it with Bundled for the bundled workbench.
+Use Full when you want the hybrid shipping shape: Rust-native services, NodeDeferred IPC, Tasks and Auth on Node, and [`Mist`][Mist] 🌫️ WebSocket. Pair it with Bundled for the bundled workbench.
 
 Hybrid routing: Rust where it exists, NodeDeferred IPC, Tasks/Auth on Node, and WebSocket via Mist.
 

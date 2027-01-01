@@ -11,7 +11,7 @@
 
 ## When to use this shell
 
-Use Mountain/WebviewHost when the Tauri shell should host the workbench in the webview host rather than the standard [Mountain][Mountain] ⛰️ entry.
+Use Mountain/WebviewHost when the Tauri shell should host the workbench in the webview host rather than the standard [`Mountain`][Mountain] ⛰️ entry.
 
 This shell uses the workbench entry `Element/Sky/Source/Shell/Mountain/WebviewHost.astro` and the shell page `Element/Sky/Source/Shell/Mountain/WebviewHost.astro`. With no `--Flavor`, it selects the default flavor list `RustOnly`, resolves the **RustOnly** icon, and lands on `R35`. Its default pack and boot values are - and `false`.
 

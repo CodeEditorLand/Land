@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `BundleVerb`: the closed set of Bundle verbs, one variant per command spelling
-//!   (`Write`).
+//! - `BundleVerb`: the closed set of Bundle verbs, one variant per command
+//!   spelling (`Write`).
 //! - `MUST` write out every command spelling with `#[command(name = "...")]`
 //!   and every long flag with `#[arg(long = "...")]` (mechanism: explicit
 //!   attributes; no `rename_all`).
@@ -23,17 +23,16 @@
 /// The Bundle verbs, one command seam at a time.
 #[derive(Subcommand, Debug, Clone)]
 pub enum BundleVerb {
-
 	/// Scan a compiled viewer for its assets and write the bundle
 	#[command(name = "Write")]
 	Write {
 		/// The compiled ConsoleViewer binary to scan
 		#[arg(long = "Binary", alias = "binary")]
-		Binary:PathBuf,
+		Binary: PathBuf,
 
 		/// The directory the asset bundle is written into
 		#[arg(long = "Assets", alias = "assets")]
-		Assets:PathBuf,
+		Assets: PathBuf,
 	},
 }
 

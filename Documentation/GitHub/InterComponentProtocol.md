@@ -3,7 +3,7 @@
 This document specifies the communication protocols used between
 [**Land**][Land] 🏞️ components. It covers the `gRPC` service definitions
 ([`Vine`][Vine] 🌿 protocol), the `Tauri` IPC mechanism, the `MainContext` Relay
-and Reverse paths, the [Grove][Grove] 🌳 Spine extension-registration channel,
+and Reverse paths, the [`Grove`][Grove] 🌳 Spine extension-registration channel,
 and connection lifecycle management.
 
 [**Land**][Land] 🏞️ comprises 17 Elements; [`Rest`][Rest] ⛱️ owns the compiled
@@ -17,7 +17,7 @@ telemetry out. `.env.Land.Telemetry` exposes `Pipe` (default
 tracked overlay sets `Emit=false`, `Capture=false` and an empty `Trace`.
 Provider and [`Cocoon`][Cocoon] 🦋 fallbacks are `Emit=true`, `Capture=true` and
 `Trace=all`; [`Common`][Common] 🧑🏻‍🏭's runtime loader falls back to `false`/`false`.
-`Record` gates [Mountain][Mountain] ⛰️'s dev-log file sink.
+`Record` gates [`Mountain`][Mountain] ⛰️'s dev-log file sink.
 
 ---
 
@@ -44,7 +44,7 @@ abstraction levels:
 | -------------------------- | -------------------- | ----------- | ----------------------------------------------------------------------------------------------- | ---------------------------------- |
 | `Tauri` IPC                | In-process IPC       | Application | [`Wind`][Wind] 🍃/[`Sky`][Sky] 🌌 <-> [`Mountain`][Mountain] ⛰️                                 | UI-backend communication           |
 | `gRPC` ([`Vine`][Vine] 🌿) | TCP localhost        | Service     | [`Cocoon`][Cocoon] 🦋 <-> [`Mountain`][Mountain] ⛰️, [`Air`][Air] 🪁 <-> [`Mountain`][Mountain] | Inter-service RPC                  |
-| [Grove][Grove] 🌳 `Spine`  | JSON command channel | Extension   | [`Grove`][Grove] <-> [`Mountain`][Mountain] ⛰️                                                  | Service registration and heartbeat |
+| [`Grove`][Grove] 🌳 `Spine`  | JSON command channel | Extension   | [`Grove`][Grove] <-> [`Mountain`][Mountain] ⛰️                                                  | Service registration and heartbeat |
 
 ### Protocol Stack 🗺️
 
@@ -90,11 +90,11 @@ required to switch tiers.
 
 | Value                     | Behaviour                                                                                                                   |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| [`Mountain`][Mountain] ⛰️ | All calls route to [Mountain][Mountain] (default)                                                                           |
-| `NodeDeferred`            | [Mountain][Mountain] ⛰️ first; on miss or `undefined` result, falls back to [`Cocoon`][Cocoon] 🦋 via `cocoon:request` bridge |
-| `Node`                    | All calls bypass [Mountain][Mountain] ⛰️ and route directly to [`Cocoon`][Cocoon] 🦋 via `cocoon:request`                     |
+| [`Mountain`][Mountain] ⛰️ | All calls route to [`Mountain`][Mountain] (default)                                                                           |
+| `NodeDeferred`            | [`Mountain`][Mountain] ⛰️ first; on miss or `undefined` result, falls back to [`Cocoon`][Cocoon] 🦋 via `cocoon:request` bridge |
+| `Node`                    | All calls bypass [`Mountain`][Mountain] ⛰️ and route directly to [`Cocoon`][Cocoon] 🦋 via `cocoon:request`                     |
 
-Both [`Cocoon`][Cocoon] 🦋 bridges are dispatched by [Mountain][Mountain] ⛰️'s
+Both [`Cocoon`][Cocoon] 🦋 bridges are dispatched by [`Mountain`][Mountain] ⛰️'s
 `MountainIPCInvoke` handler
 (`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch.rs`):
 
@@ -130,7 +130,7 @@ share/canonical-URI providers, webview `$onMissingCsp`, native window-handle
 changes, workspace folder locations and text-search results, and task
 `$resolveTask`/`$resolveVariables`/`$findExecutable`/`$jsonTasksSupported` plus
 problem-matcher start/end notifications, each with its
-`ExtHost*$*`/`ExtHostTaskService$*` alias. [Mountain][Mountain] ⛰️ senders exist
+`ExtHost*$*`/`ExtHostTaskService$*` alias. [`Mountain`][Mountain] ⛰️ senders exist
 for status-bar static entries (startup replay), output visibility
 (reveal/close/dispose report the remaining visible channel), webview
 `$onMissingCsp` (HTML scan), `$onDidChangeActiveNativeWindowHandle` (window
@@ -142,7 +142,7 @@ Relay wire of `MainThreadWorkspaceShape.$startTextSearch`, owned by the Mountain
 runs Mountain's `TextSearch` and streams one `{ requestId, result: IFileMatch }`
 notification per matched file to `ExtHostWorkspace$handleTextSearchResult`,
 answering the `ITextSearchComplete` shape. The remaining callbacks are
-stock-renderer/runtime-owned rather than missing [Mountain][Mountain] ⛰️
+stock-renderer/runtime-owned rather than missing [`Mountain`][Mountain] ⛰️
 senders: `MainThreadTask` calls
 `$resolveTask`/`$resolveVariables`/`$findExecutable`/`$jsonTasksSupported` on
 the native raw path and Sky's non-native task bridge reaches
@@ -184,7 +184,7 @@ authored tables plus [`Rest`][Rest] ⛱️ proxies/schemas and a sender scan;
 `RouteFacts` output alongside `RouteKeyGroups` (407), `RouteBindings` (207) and
 `RouteKindOverrides` (49); `Element/Cocoon/Test/Protocol/ReverseRoutes.test.ts`
 checks parity with the live tables. `env.openExternal` routes external schemes
-(`http`/`https`/`mailto`/…) straight to [Mountain][Mountain] ⛰️'s
+(`http`/`https`/`mailto`/…) straight to [`Mountain`][Mountain] ⛰️'s
 `NativeHost/OpenExternal` without a [`Sky`][Sky] 🌌 UI request, while
 `file`/`untitled` open through `sky://editor/openDocument` and [`Sky`][Sky] 🌌's
 `_workbench.open`; `showTextDocument` normalizes `[uri, options]`/object
@@ -222,7 +222,7 @@ the pure `createSourceControl` decision tile;
 `SourceControlManagement::Provider` trait at
 `Element/Common/Configuration/Source/Services/Project/SourceControlManagement/Provider.rs`
 with no Mountain implementation); Linux `notify-send` runs for
-`nativeHost:showToast`; [Maintain][Maintain] 💪🏻 updater `.sig` minisign key ids,
+`nativeHost:showToast`; [`Maintain`][Maintain] 💪🏻 updater `.sig` minisign key ids,
 certificate-store thumbprints and API-key notarization are verified;
 [`Cocoon`][Cocoon] 🦋 Relay state is reset on port close; and the stub `vsda` is
 omitted from the [`Rest`][Rest] ⛱️ runtime. Unmapped methods answer explicit
@@ -243,8 +243,8 @@ model-content changes, `updateCommentingRanges` and snapshot refreshes;
 
 Provider and bridge limits are explicit and intentional.
 `Common::Workbench::IPC::Provider::IPCProviderTrait` exposes notification and
-request/reply only, so [Mountain][Mountain] ⛰️'s `IPCProvider` does not expose
-payload-chunk streaming or sidecar-to-main requests ([Vine][Vine] 🌿's
+request/reply only, so [`Mountain`][Mountain] ⛰️'s `IPCProvider` does not expose
+payload-chunk streaming or sidecar-to-main requests ([`Vine`][Vine] 🌿's
 multiplexer provides transport-level streaming and `Vine::Server` handles
 sidecar-to-main requests; provider-level streaming needs a proto/trait
 extension). Webview custom protocols are navigation-policy state, Tauri 2.13
@@ -342,7 +342,7 @@ secret".
 | ---------------- | ------------------------------------- | ------------ | --------------------------------------------------------------------------- |
 | `file:watch`     | `[path: string, options?]`            | `void`       | Register a file watcher via `FileWatcherProvider`                           |
 | `file:unwatch`   | `[path: string]`                      | `void`       | Deregister a file watcher                                                   |
-| `file:open`      | `[path: string, opts?]`               | `number`     | Open a file descriptor; fd is tracked in [Mountain][Mountain] ⛰️'s fd table |
+| `file:open`      | `[path: string, opts?]`               | `number`     | Open a file descriptor; fd is tracked in [`Mountain`][Mountain] ⛰️'s fd table |
 | `file:close`     | `[fd: number]`                        | `void`       | Close a tracked file descriptor                                             |
 | `file:stat`      | `[path: string]`                      | `FileStat`   | Stat a path                                                                 |
 | `file:readFile`  | `[path: string]`                      | `Uint8Array` | Read file (VS Code native path)                                             |
@@ -449,7 +449,7 @@ the [`Echo`][Echo] 📣 scheduler.
 | `commands:execute`                                                                                                                                                                         | Execute a registered VS Code command by ID                                                                                                                                                                                                                                                                                         |
 | `configuration:get`                                                                                                                                                                        | Read a configuration value                                                                                                                                                                                                                                                                                                         |
 | `configuration:update`                                                                                                                                                                     | Write a configuration value                                                                                                                                                                                                                                                                                                        |
-| `storage:get` / `storage:set` / `storage:delete`                                                                                                                                           | Key-value storage backed by [Mountain][Mountain] ⛰️'s `StorageProvider`                                                                                                                                                                                                                                                            |
+| `storage:get` / `storage:set` / `storage:delete`                                                                                                                                           | Key-value storage backed by [`Mountain`][Mountain] ⛰️'s `StorageProvider`                                                                                                                                                                                                                                                            |
 | `textFile:read` / `textFile:write` / `textFile:save`                                                                                                                                       | Editor working-copy surface                                                                                                                                                                                                                                                                                                        |
 | `output:create` / `output:append` / `output:appendLine`                                                                                                                                    | Output channel management                                                                                                                                                                                                                                                                                                          |
 | `notification:show` / `notification:showProgress`                                                                                                                                          | User-facing notifications                                                                                                                                                                                                                                                                                                          |
@@ -472,7 +472,7 @@ the [`Echo`][Echo] 📣 scheduler.
 > mirrored in `Element/Wind/Source/IPC/Channel.ts` (TypeScript). Both must be
 > kept in lockstep - adding a channel to one requires adding it to the other.
 
-### Events (Push from [Mountain][Mountain] ⛰️) 📢
+### Events (Push from [`Mountain`][Mountain] ⛰️) 📢
 
 [`Mountain`][Mountain] ⛰️ emits events that [`Wind`][Wind] 🍃/[`Sky`][Sky] 🌌
 listen to via `@tauri-apps/api/event`:
@@ -510,7 +510,7 @@ const unlisten = await listen("configuration-changed", (event) => {
 
 ---
 
-## [Vine][Vine] 🌿 gRPC Protocol 🔌
+## [`Vine`][Vine] 🌿 gRPC Protocol 🔌
 
 [`Vine`][Vine] 🌿 defines the `gRPC` service contracts for
 [`Mountain`][Mountain] ⛰️-[`Cocoon`][Cocoon] 🦋 and
@@ -705,19 +705,19 @@ message Location { /* ... */ }
 
 | Service                                 | Element                | Port    | Transport |
 | --------------------------------------- | ---------------------- | ------- | --------- |
-| [Mountain][Mountain] ⛰️ [Vine][Vine] 🌿 | [`Mountain`][Mountain] | `50051` | TCP       |
-| [`Cocoon`][Cocoon] 🦋 [Vine][Vine] 🌿     | [`Cocoon`][Cocoon]     | `50052` | TCP       |
-| [`Air`][Air] 🪁 [Vine][Vine] 🌿           | [`Air`][Air]           | `50053` | TCP       |
+| [`Mountain`][Mountain] ⛰️ [`Vine`][Vine] 🌿 | [`Mountain`][Mountain] | `50051` | TCP       |
+| [`Cocoon`][Cocoon] 🦋 [`Vine`][Vine] 🌿     | [`Cocoon`][Cocoon]     | `50052` | TCP       |
+| [`Air`][Air] 🪁 [`Vine`][Vine] 🌿           | [`Air`][Air]           | `50053` | TCP       |
 
-[Vine][Vine] 🌿's default addresses are loopback (`[::1]:50051`, `[::1]:50052`,
+[`Vine`][Vine] 🌿's default addresses are loopback (`[::1]:50051`, `[::1]:50052`,
 `[::1]:50053`). Runtime overrides are described in
 [`Element/Vine/Configuration/Source/Library.rs`][VineLibrarySource].
 
 ---
 
-## [Grove][Grove] 🌳 Extension Protocol (Spine) 🔄
+## [`Grove`][Grove] 🌳 Extension Protocol (Spine) 🔄
 
-[Grove][Grove] 🌳 registers itself with [`Mountain`][Mountain] ⛰️ over the Spine
+[`Grove`][Grove] 🌳 registers itself with [`Mountain`][Mountain] ⛰️ over the Spine
 JSON command channel. [`Mountain`][Mountain] ⛰️ dispatches the `grove:*` family
 in
 `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/ExtensionManagement/Grove.rs`;
@@ -776,10 +776,10 @@ dispatcher.
 
 **Bootstrap order (critical):** [`Cocoon`][Cocoon] 🦋's gRPC server (port 50052)
 binds beside the ext-host socket listener before [`Cocoon`][Cocoon] 🦋 attempts to
-connect to [Mountain][Mountain] ⛰️'s gRPC server (port 50051).
-[Mountain][Mountain] ⛰️ allows a 30-second connection budget; reversing this
-order causes [Mountain][Mountain] ⛰️ to time out before [`Cocoon`][Cocoon] 🦋 is
-ready to accept the handshake. [Mountain][Mountain] ⛰️ writes the workspace
+connect to [`Mountain`][Mountain] ⛰️'s gRPC server (port 50051).
+[`Mountain`][Mountain] ⛰️ allows a 30-second connection budget; reversing this
+order causes [`Mountain`][Mountain] ⛰️ to time out before [`Cocoon`][Cocoon] 🦋 is
+ready to accept the handshake. [`Mountain`][Mountain] ⛰️ writes the workspace
 folders, extensions and configuration it already knows to `CocoonInitData.json`
 in its app-data directory and passes the path as `LAND_INIT_DATA_FILE`;
 [`Cocoon`][Cocoon] 🦋's `BuildInitData` uses that file instead of synthesizing
@@ -897,8 +897,8 @@ Protocol definitions live in these locations:
 | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `Vine.proto`  | `Element/Vine/Proto/Vine.proto`                                                                                                                                                                                                                                 | Core [`Mountain`][Mountain] ⛰️<->[`Cocoon`][Cocoon] 🦋 and renderer `gRPC` services                                                                          |
 | `Grove.proto` | `Element/Grove/Proto/Grove.proto`                                                                                                                                                                                                                               | Grove-specific WASM hosting extensions                                                                                                                       |
-| Server impl   | `Element/Mountain/Configuration/Source/Vine/`                                                                                                                                                                                                                   | Rust `gRPC` server (`tonic`, consumes [Vine][Vine] 🌿 stubs; `RendererService` mounted in `Element/Mountain/Configuration/Source/Vine/Server/Initialize.rs`) |
-| Client impl   | `Element/Cocoon/Source/Protocol/Relay.ts`, `Element/Cocoon/Source/Protocol/Server.ts`, `Element/Wind/Source/Service/gRPCChannelClient.ts`                                                                                                                       | TypeScript `gRPC` clients ([`Cocoon`][Cocoon] 🦋<->[Mountain][Mountain] ⛰️ and renderer->[Mountain][Mountain])                                                 |
+| Server impl   | `Element/Mountain/Configuration/Source/Vine/`                                                                                                                                                                                                                   | Rust `gRPC` server (`tonic`, consumes [`Vine`][Vine] 🌿 stubs; `RendererService` mounted in `Element/Mountain/Configuration/Source/Vine/Server/Initialize.rs`) |
+| Client impl   | `Element/Cocoon/Source/Protocol/Relay.ts`, `Element/Cocoon/Source/Protocol/Server.ts`, `Element/Wind/Source/Service/gRPCChannelClient.ts`                                                                                                                       | TypeScript `gRPC` clients ([`Cocoon`][Cocoon] 🦋<->[`Mountain`][Mountain] ⛰️ and renderer->[`Mountain`][Mountain])                                                 |
 | Route record  | `Element/Mountain/Configuration/Source/Route.rs` (mirrored by `Element/Vine/Configuration/Source/Route.rs`, `Element/Wind/Source/Configuration/Route.ts` + `Element/Wind/Source/Configuration/RouteCatalog.ts`, `Element/Cocoon/Source/Configuration/Route.ts`) | Single Route/Variant record and R1-R43 catalog; presets, profiles and overlays preserved                                                                     |
 
 ### Code Generation ⚙️
@@ -922,7 +922,7 @@ The TypeScript side shares one hand-written generic proto3 codec and gRPC
 framing module, `Element/Wind/Source/Transport/Codec.ts` (imported by
 [`Cocoon`][Cocoon] 🦋's `Element/Cocoon/Source/Protocol/Relay.ts` and
 `Element/Cocoon/Source/Protocol/Server.ts` as
-`@codeeditorland/wind/Target/Transport/Codec.js` and by [Wind][Wind] 🍃's
+`@codeeditorland/wind/Target/Transport/Codec.js` and by [`Wind`][Wind] 🍃's
 `Element/Wind/Source/Service/gRPCChannelClient.ts`); there is no generated
 TypeScript proto tree.
 

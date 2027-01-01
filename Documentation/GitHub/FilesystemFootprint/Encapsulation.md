@@ -315,7 +315,7 @@ Two products, several roots. Cleanup recipes that target `~/.fiddee/` miss
 
 ## I. OS Keychain Enumeration 🔐
 
-[`Element/Mountain/Configuration/Source/Environment/Language/SecretProvider.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Configuration/Source/Environment/Language/SecretProvider.rs)
+[`Element/Mountain/Configuration/Source/Environment/Language/SecretProvider.rs`](https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/Environment/Language/SecretProvider.rs)
 writes through `keyring_core`, and
 `Element/Mountain/Configuration/Source/Environment/Language/SecretProvider/Keys_Path.rs`
 records key names in `~/.fiddee/secrets.keys.json`. [`Land`][Land] 🏞️ does not

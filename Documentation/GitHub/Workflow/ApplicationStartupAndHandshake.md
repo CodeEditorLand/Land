@@ -7,7 +7,7 @@
 - Cover the [`Sky`][Sky] 🌌 and [`Wind`][Wind] 🍃 UI.
 - Cover the [`Cocoon`][Cocoon] 🦋 extension host.
 - Detail the critical startup sequence.
-- Detail the extension-host handshake and the [Vine][Vine] 🌿 gRPC connection.
+- Detail the extension-host handshake and the [`Vine`][Vine] 🌿 gRPC connection.
 - Detail the initialization of all core services.
 - Set the stage for all other user interactions.
 
@@ -130,7 +130,7 @@ sequenceDiagram
       seeds defaults from the generated `Land.ConfigurationModel/1` model; the
       scan populates `ScannedExtensions` and never feeds the merge, so no
       post-scan re-merge is needed.
-    - **Stage 2:** the [Vine][Vine] 🌿 gRPC server starts. It needs neither
+    - **Stage 2:** the [`Vine`][Vine] 🌿 gRPC server starts. It needs neither
       configuration nor the extension scan.
     - [`Vine/Server/Initialize.rs`][Mountain6] validates both addresses and
       serves `MountainVinegRPCService`, `CocoonServiceImpl`, and
@@ -169,7 +169,7 @@ sequenceDiagram
       the restart handler and health monitor.
     - A detached task calls
       `Vine::Client::Connection::ConnectToSideCar("cocoon-main", "http://127.0.0.1:50052")`
-      and lets the [Vine][Vine] 🌿 client own the retry/backoff loop until
+      and lets the [`Vine`][Vine] 🌿 client own the retry/backoff loop until
       [`Cocoon`][Cocoon] 🦋 binds. Once connected, it pushes `$acceptLanguageIds`
       so `vscode.languages.getLanguages()` is populated, and
       `$acceptDefaultProfile` so the extension host has the real default shell;
@@ -200,10 +200,10 @@ sequenceDiagram
       and `MainContext` ledger.
     - `TransportPlan` selects the transport. `Pipe` and `Bridge` listen on
       `LAND_EXTHOST_SOCKET`; `InheritedSocket`, `MessagePort`, and `Stdio` are
-      the other rows. [Mountain][Mountain] ⛰️ pins
+      the other rows. [`Mountain`][Mountain] ⛰️ pins
       `LAND_EXTHOST_TRANSPORT=Pipe`.
     - [`Cocoon`][Cocoon] 🦋 listens on the named pipe or socket, starts its
-      [Vine][Vine] 🌿 gRPC server on `127.0.0.1:${COCOON_GRPC_PORT || 50052}`,
+      [`Vine`][Vine] 🌿 gRPC server on `127.0.0.1:${COCOON_GRPC_PORT || 50052}`,
       and installs the connection handler.
 
 6. **Extension-Host Handshake**
@@ -270,14 +270,14 @@ sequenceDiagram
       route policy comes from `Configuration/Route`: loopback addresses, a
       required token, and optional TLS (`MOUNTAIN_ENABLE_TLS`,
       `MOUNTAIN_TLS_CA`).
-    - A [Mountain][Mountain] ⛰️ `-32601`, `Unimplemented`, or
+    - A [`Mountain`][Mountain] ⛰️ `-32601`, `Unimplemented`, or
       `Method ... not found` rejection records
       `Cocoon:MainContext:Relay:Passthrough:<surface>/$<method>:<detail>` and
       resolves `undefined`. Other failures record
       `Cocoon:MainContext:Relay:Failed:<surface>/$<method>:<detail>` and
       propagate.
     - Reverse calls from [`Mountain`][Mountain] ⛰️ and [`Sky`][Sky] 🌌 arrive
-      over [Vine][Vine] 🌿 gRPC and dispatch through `Protocol/Reverse.ts` to
+      over [`Vine`][Vine] 🌿 gRPC and dispatch through `Protocol/Reverse.ts` to
       the `ExtHostContext` proxies (`webview.*`, `progress.cancel`, `tree.*`,
       `scm.*`, `quickInput.*`, `decorations.provide`, `uri.handle`, `test.*`,
       configuration, workspace, model/document, file-operation, terminal, task,
@@ -348,9 +348,9 @@ sequenceDiagram
 | Concern                  | Current behavior                                                                                                                                                     |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Extension-host handshake | `Ready` → InitData JSON → `Initialized`, then `RPCProtocol` starts; 30 s stalled-handshake timeout.                                                                  |
-| MainContext calls        | 565 generated methods, all `Relay`; six `Native` bootstrap replies; [Mountain][Mountain] ⛰️ `-32601`/`Unimplemented` degrades through `Passthrough`.                 |
-| Reverse calls            | [Vine][Vine] 🌿 gRPC requests and notifications dispatch through `Protocol/Reverse.ts`; unmapped methods answer `Unmapped*`.                                         |
-| [Vine][Vine] 🌿 gRPC     | Loopback only, per-session `x-vine-auth-token`, optional TLS; [`Mountain`][Mountain] ⛰️ binds `127.0.0.1:50051`, [`Cocoon`][Cocoon] 🦋 binds `127.0.0.1:50052`.      |
+| MainContext calls        | 565 generated methods, all `Relay`; six `Native` bootstrap replies; [`Mountain`][Mountain] ⛰️ `-32601`/`Unimplemented` degrades through `Passthrough`.                 |
+| Reverse calls            | [`Vine`][Vine] 🌿 gRPC requests and notifications dispatch through `Protocol/Reverse.ts`; unmapped methods answer `Unmapped*`.                                         |
+| [`Vine`][Vine] 🌿 gRPC     | Loopback only, per-session `x-vine-auth-token`, optional TLS; [`Mountain`][Mountain] ⛰️ binds `127.0.0.1:50051`, [`Cocoon`][Cocoon] 🦋 binds `127.0.0.1:50052`.      |
 | InitData                 | [`Mountain`][Mountain] ⛰️ writes `CocoonInitData.json` and sets `LAND_INIT_DATA_FILE`; [`Cocoon`][Cocoon] 🦋 reads and normalizes it, or synthesizes it when absent. |
 | Startup degradation      | A failed [`Cocoon`][Cocoon] 🦋 launch is logged and the workbench continues without extensions; [`Air`][Air] 🪁 failures are non-fatal.                                |
 

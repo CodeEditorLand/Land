@@ -112,7 +112,7 @@ sequenceDiagram
    ([`Element/Mountain/Configuration/Source/Track/Effect/CreateEffectForRequest/Workspace/CreateEffect.rs`][Mountain2],
    [`Command/Bootstrap/Commands/CommandSaveDocument.rs`][Mountain3]).
     - **Action:** Before writing, [`Mountain`][Mountain] ⛰️ sends the
-      `document.willSave` notification to `cocoon-main` over [Vine][Vine] 🌿
+      `document.willSave` notification to `cocoon-main` over [`Vine`][Vine] 🌿
       gRPC with `{ uri, reason }`.
     - The notification is bounded at 1500 ms so a hung extension host cannot
       block the save gesture.
@@ -121,7 +121,7 @@ sequenceDiagram
 
 5. **[`Cocoon`][Cocoon] 🦋 receives `document.willSave`**
    ([`Element/Cocoon/Source/Protocol/Reverse/Route/Value/ReverseNotifications.ts`][Cocoon2]).
-    - **Action:** [`Cocoon`][Cocoon] 🦋's [Vine][Vine] 🌿 gRPC server receives
+    - **Action:** [`Cocoon`][Cocoon] 🦋's [`Vine`][Vine] 🌿 gRPC server receives
       the notification.
     - `Protocol/Reverse` dispatches `document.willSave` to
       `ExtHostDocumentSaveParticipant.$participateInSave(uri, reason)` in the

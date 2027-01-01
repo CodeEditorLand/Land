@@ -11,7 +11,7 @@
 
 ## When to use this flavor
 
-Use RustOnly when every routable subsystem should stay in [Mountain][Mountain] ⛰️ and you want no Node fallback. It is the natural choice for the `Mountain` shell and for verifying Rust-native paths.
+Use RustOnly when every routable subsystem should stay in [`Mountain`][Mountain] ⛰️ and you want no Node fallback. It is the natural choice for the `Mountain` shell and for verifying Rust-native paths.
 
 Rust-native tier routing: every subsystem routes to Mountain, with no Node fallback.
 

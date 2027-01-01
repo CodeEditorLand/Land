@@ -5,8 +5,8 @@
 //! - `Fn(Verb: Option<Enum>) -> Result<(), String>`: dispatch each parsed verb
 //!   to the helper that owns it; `None` is refused because `Write` needs
 //!   `--Binary` and `--Assets`.
-//! - `MUST` cover every `CLI::Verb::BundleVerb` variant with a named arm (mechanism:
-//!   exhaustive `match`).
+//! - `MUST` cover every `CLI::Verb::BundleVerb` variant with a named arm
+//!   (mechanism: exhaustive `match`).
 //! - `MUST` place the bundler cache beside the bundle, not in the platform
 //!   cache directory (mechanism: `BundlerConfig::cache_dir`).
 //! - Refuses a missing binary or a failed bundle (mechanism: `Result<(),
@@ -24,8 +24,7 @@
 //! alone.
 
 /// Scan the binary and write the asset bundle beside it.
-fn Write(Binary:&Path, Out:&Path) -> Result<(), String> {
-
+fn Write(Binary: &Path, Out: &Path) -> Result<(), String> {
 	let Bytes = std::fs::read(Binary)
 		.map_err(|Cause| format!("{}: {Cause}", Binary.display()))?;
 
@@ -46,8 +45,7 @@ fn Write(Binary:&Path, Out:&Path) -> Result<(), String> {
 /// # Errors
 ///
 /// Returns a message when the verb is absent or the bundle fails.
-pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
-
+pub fn Fn(Verb: Option<Enum>) -> Result<(), String> {
 	match Verb {
 		Some(Enum::Write { Binary, Assets }) => Write(&Binary, &Assets),
 

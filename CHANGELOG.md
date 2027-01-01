@@ -321,7 +321,7 @@ const DesktopMainImportMarker = "import { localize } from '../../nls.js';";
 > This is the marker whose quote style drifted under `esbuild`, which is what
 > made the whole accessor patch silently no-op.
 
-### [Mountain][Mountain] ⛰️ → [`Sky`][Sky] 🌌 event race ⚡
+### [`Mountain`][Mountain] ⛰️ → [`Sky`][Sky] 🌌 event race ⚡
 
 - We added a replay handler that drains:
     - Tree-view registrations

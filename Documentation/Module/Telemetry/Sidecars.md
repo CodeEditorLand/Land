@@ -1,4 +1,4 @@
-# Sidecar Telemetry - [`Air`][Air] 🪁 / [`Echo`][Echo] 📣 / [`Rest`][Rest] ⛱️ / [Grove][Grove] 🌳 / [Mist][Mist] 🌫️ / [SideCar][SideCar] 🚃 / [Worker][Worker] 🍩
+# Sidecar Telemetry - [`Air`][Air] 🪁 / [`Echo`][Echo] 📣 / [`Rest`][Rest] ⛱️ / [`Grove`][Grove] 🌳 / [`Mist`][Mist] 🌫️ / [`SideCar`][SideCar] 🚃 / [`Worker`][Worker] 🍩
 
 Every `Rust` sidecar and the [`Worker`][Worker] 🍩 service worker emit through
 the same `land:<tier>:*` namespace. Each span carries `land.tier` so a collector
@@ -39,7 +39,7 @@ can pivot without per-Element changes. Telemetry is `OTLP`-only and dev opt-in.
 | Binary              | `Element/Mountain/Configuration/Source/Binary/Main/Entry/State/Prepare.rs` | hydrates the runtime environment, then calls `Common::Telemetry::Initialize::Fn(Tier::TelemetryTier::Mountain).await`                             |
 | Library             | `Element/Echo/Configuration/Source/Scheduler/Builder/Build.rs`             | emits `land:echo:scheduler:start` through `Common::Telemetry::Capture::Event::Fn`; inherits the parent process tier                               |
 | Library             | `Element/Mist/Configuration/Source/WebSocket/Serve.rs`                     | emits `land:mist:server:start` through `Common::Telemetry::Capture::Event::Fn`; inherits the parent process tier                                  |
-| [Worker][Worker] 🍩 | `Element/Worker/Source/Telemetry/Bridge.ts`                                | lazy-loaded by `Element/Worker/Source/Worker.ts` inside `__DEV__`; `Initialize()` emits `land:worker:session:start`                               |
+| [`Worker`][Worker] 🍩 | `Element/Worker/Source/Telemetry/Bridge.ts`                                | lazy-loaded by `Element/Worker/Source/Worker.ts` inside `__DEV__`; `Initialize()` emits `land:worker:session:start`                               |
 | Pipe                | `Substrate/Console/Source/Telemetry.rs`                                    | shared OTLP JSON pipe for `/v1/traces` and `/v1/logs`; resolves `Pipe`, then `OTEL_EXPORTER_OTLP_ENDPOINT`, then `http://127.0.0.1:4318`          |
 
 All four sidecar entry points were verified by their
@@ -118,7 +118,7 @@ pub enum Enum {
 
 ---
 
-## [Mountain][Mountain] ⛰️ Boot 🔌
+## [`Mountain`][Mountain] ⛰️ Boot 🔌
 
 `Element/Mountain/Configuration/Source/Binary/Main/Entry/State/Prepare.rs` runs
 the boot sequence.

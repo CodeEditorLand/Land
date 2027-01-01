@@ -168,11 +168,8 @@ pub type SpanRecordRow = Carrier::Container<SpanRecordKind>;
 // Kind subject for one OTLP log wire row.
 Carrier::Define_Container_Kind!(
 	LogRecordKind,
-
 	"ConsoleViewerLogRecord",
-
 	LogRow,
-
 	Columns =
 		["Service", "Body", "Severity", "Time", "Trace", "Span", "Attributes"]
 );
@@ -184,11 +181,8 @@ pub type LogRecordRow = Carrier::Container<LogRecordKind>;
 // Kind subject for one telemetry session wire row.
 Carrier::Define_Container_Kind!(
 	TelemetrySessionKind,
-
 	"ConsoleViewerTelemetrySession",
-
 	Session,
-
 	Columns = ["Trace", "Service", "Spans", "Logs", "Root", "Start", "End"]
 );
 
@@ -199,21 +193,18 @@ pub type TelemetrySessionRow = Carrier::Container<TelemetrySessionKind>;
 /// Wraps one OTLP span wire row as a canonical Container row.
 #[allow(dead_code)]
 fn Span_Record(Row: SpanRow) -> SpanRecordRow {
-
 	SpanRecordRow::From_Body(Row.Trace.clone(), Row)
 }
 
 /// Wraps one OTLP log wire row as a canonical Container row.
 #[allow(dead_code)]
 fn Log_Record(Row: LogRow) -> LogRecordRow {
-
 	LogRecordRow::From_Body(Row.Trace.clone(), Row)
 }
 
 /// Wraps one telemetry session wire row as a canonical Container row.
 #[allow(dead_code)]
 fn Telemetry_Session(Row: Session) -> TelemetrySessionRow {
-
 	TelemetrySessionRow::From_Body(Row.Trace.clone(), Row)
 }
 
@@ -222,7 +213,6 @@ static HUB: OnceLock<Hub> = OnceLock::new();
 
 /// Returns the process-global hub, creating it on first use.
 fn Shared() -> &'static Hub {
-
 	HUB.get_or_init(|| {
 		let (Notify, _) = broadcast::channel(64);
 
@@ -233,7 +223,6 @@ fn Shared() -> &'static Hub {
 /// Formats one OTLP `AnyValue`, including scalar, array and key/value-list
 /// variants, as display text.
 fn Any_Value(Value: &Value) -> String {
-
 	if let Some(Text) = Value["stringValue"].as_str() {
 		return Text.to_string();
 	}
@@ -261,7 +250,6 @@ fn Any_Value(Value: &Value) -> String {
 	if let Some(Items) = Value["arrayValue"]["values"].as_array() {
 		return format!(
 			"[{}]",
-
 			Items.iter().map(Any_Value).collect::<Vec<_>>().join(", ")
 		);
 	}
@@ -293,7 +281,6 @@ fn Any_Value(Value: &Value) -> String {
 /// Extracts OTLP attribute key/value pairs from a JSON attribute list,
 /// dropping entries with an empty key.
 fn Attrs(List: &Value) -> Vec<(String, String)> {
-
 	let mut Out = Vec::new();
 
 	if let Some(Items) = List.as_array() {
@@ -311,14 +298,12 @@ fn Attrs(List: &Value) -> Vec<(String, String)> {
 
 /// Looks up the first attribute value for `Name`.
 fn Attr(Row: &[(String, String)], Name: &str) -> Option<String> {
-
 	Row.iter().find(|(Key, _)| Key == Name).map(|(_, Value)| Value.clone())
 }
 
 /// Returns the first non-false error attribute, or `None` when the span
 /// carries no error.
 fn Error_Value(Row: &[(String, String)]) -> Option<String> {
-
 	Attr(Row, "error")
 		.or_else(|| Attr(Row, "repl.error"))
 		.filter(|Value| !Value.is_empty() && Value != "false" && Value != "0")
@@ -327,7 +312,6 @@ fn Error_Value(Row: &[(String, String)]) -> Option<String> {
 /// Reads `service.name` from a resource's attributes, defaulting to
 /// `"unknown"`.
 fn Service(Resource: &Value) -> String {
-
 	Attrs(&Resource["attributes"])
 		.into_iter()
 		.find(|(Key, _)| Key == "service.name")
@@ -338,7 +322,6 @@ fn Service(Resource: &Value) -> String {
 /// Parses a nanosecond timestamp given as a string or number, defaulting to
 /// `0`.
 fn Nano(Value: &Value) -> u64 {
-
 	Value
 		.as_str()
 		.and_then(|Each| Each.parse::<u64>().ok())
@@ -348,7 +331,6 @@ fn Nano(Value: &Value) -> u64 {
 
 /// Folds OTLP log records into the shared sessions and wakes live viewers.
 fn Ingest_Logs(Parsed: &Value) {
-
 	let Hub = Shared();
 
 	if let Some(Resources) = Parsed["resourceLogs"].as_array() {
@@ -372,9 +354,7 @@ fn Ingest_Logs(Parsed: &Value) {
 
 							let _ = Hub.Sessions.update_or_insert(
 								Key,
-
 								Session::default(),
-
 								|_, Entry, _| {
 									if Entry.Service.is_empty() {
 										Entry.Service = Name.clone();
@@ -428,7 +408,6 @@ fn Ingest_Logs(Parsed: &Value) {
 /// Folds OTLP spans into the shared sessions, records `repl.session` as the
 /// root, and wakes live viewers.
 fn Ingest_Spans(Parsed: &Value) {
-
 	let Hub = Shared();
 
 	if let Some(Resources) = Parsed["resourceSpans"].as_array() {
@@ -491,9 +470,7 @@ fn Ingest_Spans(Parsed: &Value) {
 
 									false => Trace.clone(),
 								},
-
 								Session::default(),
-
 								|_, Entry, _| {
 									if Entry.Service.is_empty() {
 										Entry.Service = Name.clone();
@@ -526,7 +503,6 @@ fn Ingest_Spans(Parsed: &Value) {
 
 /// One Console command rendered from a log record.
 struct CommandRow {
-
 	/// Record time in Unix nanoseconds.
 	Time: u64,
 
@@ -551,7 +527,6 @@ struct CommandRow {
 
 /// Extracts command rows from a session's logs, sorted by time.
 fn Commands(Session: &Session) -> Vec<CommandRow> {
-
 	let mut Out = Vec::new();
 
 	for Log in &Session.Logs {
@@ -596,38 +571,30 @@ fn Commands(Session: &Session) -> Vec<CommandRow> {
 
 /// Whether any span or log in the session reports an error.
 fn Is_Error(Session: &Session) -> bool {
-
 	Session.Spans.iter().any(|Each| Each.Error.is_some() || Each.Status == 2)
-
 		|| Session.Logs.iter().any(|Each| Each.Severity == "ERROR")
 }
 
 /// Formats nanoseconds as `HH:MM:SS` within a day.
 fn Clock(Nanos: u64) -> String {
-
 	let Seconds = (Nanos / 1_000_000_000) % 86_400;
 
 	format!(
 		"{:02}:{:02}:{:02}",
-
 		Seconds / 3600,
-
 		(Seconds % 3600) / 60,
-
 		Seconds % 60
 	)
 }
 
 /// Formats the saturated span from `Start` to `End` in milliseconds.
 fn Millis(Start: u64, End: u64) -> String {
-
 	format!("{:.2} ms", End.saturating_sub(Start) as f64 / 1_000_000.0)
 }
 
 /// Whether a session matches a case-insensitive filter over its trace id,
 /// service, span names and attributes, and log bodies and attributes.
 fn Matches(Session: &Session, Filter: &str) -> bool {
-
 	if Filter.is_empty() {
 		return true;
 	}
@@ -673,14 +640,11 @@ fn Matches(Session: &Session, Filter: &str) -> bool {
 
 /// Percent-encodes one query-string value.
 fn Query_Value(Value: &str) -> String {
-
 	let mut Out = String::new();
 
 	for Byte in Value.bytes() {
 		match Byte.is_ascii_alphanumeric()
-
 			|| matches!(Byte, b'-' | b'_' | b'.' | b'~')
-
 		{
 			true => Out.push(char::from(Byte)),
 
@@ -693,7 +657,6 @@ fn Query_Value(Value: &str) -> String {
 
 /// Builds a session link that preserves the active filter.
 fn Session_Href(Trace: &str, Filter: &str) -> String {
-
 	format!("/?session={}&filter={}", Query_Value(Trace), Query_Value(Filter))
 }
 
@@ -705,7 +668,6 @@ const CSS: &str = include_str!("Style.css");
 
 /// Computes the nesting depth of a span within its session.
 fn Span_Depth(Session: &Session, Row: &SpanRow) -> usize {
-
 	let mut Depth = 0usize;
 
 	let mut Parent = Row.Parent.clone();
@@ -727,7 +689,6 @@ fn Span_Depth(Session: &Session, Row: &SpanRow) -> usize {
 
 /// One row in the live command stream.
 struct StreamEntry {
-
 	/// Whether the command failed.
 	Error: bool,
 
@@ -758,7 +719,6 @@ struct StreamEntry {
 
 /// One command row inside a session plate.
 struct CardCommand {
-
 	/// Whether the command failed.
 	Error: bool,
 
@@ -780,7 +740,6 @@ struct CardCommand {
 
 /// One session plate in the specimen grid.
 struct SessionCard {
-
 	/// Uppercased emitting service.
 	Service: String,
 
@@ -826,7 +785,6 @@ struct SessionCard {
 
 /// One command row in the selected-session table.
 struct CommandDetail {
-
 	/// Whether the command failed.
 	Error: bool,
 
@@ -851,7 +809,6 @@ struct CommandDetail {
 
 /// One log row in the selected-session table.
 struct LogDetail {
-
 	/// Whether the log is an error.
 	Error: bool,
 
@@ -870,7 +827,6 @@ struct LogDetail {
 
 /// One span timeline row.
 struct SpanBar {
-
 	/// Whether the span failed.
 	Error: bool,
 
@@ -904,7 +860,6 @@ struct SpanBar {
 
 /// One span attribute row.
 struct AttrRow {
-
 	/// Attribute key.
 	Key: String,
 
@@ -917,7 +872,6 @@ struct AttrRow {
 
 /// One span attribute disclosure.
 struct SpanAttr {
-
 	/// Span name.
 	Name: String,
 
@@ -933,7 +887,6 @@ struct SpanAttr {
 
 /// Precomputed view-model for the selected session.
 struct SessionDetail {
-
 	/// Uppercased trace id.
 	TraceUpper: String,
 
@@ -989,7 +942,6 @@ async fn Render_Main(
 
 	Filter: String,
 ) -> Result<impl View> {
-
 	let TotalSessions = Ordered.len();
 
 	let mut TotalCommands = 0usize;
@@ -1085,13 +1037,11 @@ async fn Render_Main(
 				false => {
 					format!(
 						"{} \\ {} ms",
-
 						match CommandError {
 							true => "ERR",
 
 							false => "OK",
 						},
-
 						Command.Duration
 					)
 				},
@@ -1150,13 +1100,11 @@ async fn Render_Main(
 						false => {
 							format!(
 								"{} \\ {} ms",
-
 								match CommandError {
 									true => "ERR",
 
 									false => "OK",
 								},
-
 								Command.Duration
 							)
 						},
@@ -1499,7 +1447,6 @@ async fn Render_Main(
 /// Renders one row in the live command stream.
 #[component]
 async fn Stream_Row_View(cx: &Cx, Row: StreamEntry) -> Result<impl View> {
-
 	Ok(view! {
 		<div class=(class!("flex items-baseline justify-between gap-gutter-md", "bg-light-on-surface text-light-surface px-gutter-xs" if Row.Error))>
 			<span class=(class!("font-mono text-mono-md", "text-light-on-surface" if !Row.Error))>
@@ -1518,7 +1465,6 @@ async fn Stream_Row_View(cx: &Cx, Row: StreamEntry) -> Result<impl View> {
 /// Renders one command row inside a session plate.
 #[component]
 async fn Card_Command_View(cx: &Cx, Cmd: CardCommand) -> Result<impl View> {
-
 	Ok(view! {
 		<div class=(class!("flex items-baseline justify-between gap-gutter-md", "bg-light-on-surface text-light-surface px-gutter-xs" if Cmd.Error))>
 			<span class=(class!("font-mono text-mono-md", "text-light-on-surface" if !Cmd.Error))>"land> " (&Cmd.Command) " " (&Cmd.Args)</span>
@@ -1533,7 +1479,6 @@ async fn Card_Command_View(cx: &Cx, Cmd: CardCommand) -> Result<impl View> {
 /// Renders one session plate.
 #[component]
 async fn Session_Card_View(cx: &Cx, Card: SessionCard) -> Result<impl View> {
-
 	Ok(view! {
 		<li class="flex flex-col gap-gutter-sm">
 			<div class="flex items-center justify-between gap-gutter-sm">
@@ -1585,7 +1530,6 @@ async fn Session_Detail_View(
 
 	Detail: SessionDetail,
 ) -> Result<impl View> {
-
 	Ok(view! {
 		<div class="flex flex-wrap items-baseline justify-between gap-gutter-md">
 			<div class="flex flex-col gap-gutter-xs">
@@ -1692,7 +1636,6 @@ async fn Session_Detail_View(
 /// Renders one command row in the selected-session table.
 #[component]
 async fn Command_Detail_Row(cx: &Cx, Cmd: CommandDetail) -> Result<impl View> {
-
 	Ok(view! {
 		<tr class=(class!(if Cmd.Error { "bg-light-on-surface text-light-surface" } else { "hover:bg-light-surface-container-low transition-colors duration-state-change" }))>
 			<td class=(class!("px-gutter-md py-gutter-sm font-mono text-mono-md", "text-light-on-surface-variant" if !Cmd.Error, "tabular-nums"))>(&Cmd.Time)</td>
@@ -1708,7 +1651,6 @@ async fn Command_Detail_Row(cx: &Cx, Cmd: CommandDetail) -> Result<impl View> {
 /// Renders one log row in the selected-session table.
 #[component]
 async fn Log_Detail_Row(cx: &Cx, Log: LogDetail) -> Result<impl View> {
-
 	Ok(view! {
 		<tr class=(class!(if Log.Error { "bg-light-on-surface text-light-surface" } else { "hover:bg-light-surface-container-low transition-colors duration-state-change" }))>
 			<td class=(class!("px-gutter-md py-gutter-sm font-mono text-mono-md", "text-light-on-surface-variant" if !Log.Error, "tabular-nums"))>(&Log.Time)</td>
@@ -1722,7 +1664,6 @@ async fn Log_Detail_Row(cx: &Cx, Log: LogDetail) -> Result<impl View> {
 /// Renders one span timeline row.
 #[component]
 async fn Span_Bar_View(cx: &Cx, Span: SpanBar) -> Result<impl View> {
-
 	Ok(view! {
 		<div class="grid grid-cols-1 sm:grid-cols-[14rem_1fr_5.5rem] items-center gap-gutter-md">
 			<div class="font-mono text-mono-md text-light-on-surface truncate" title=(&Span.Name) style=(format!("padding-left:{}px", Span.DepthPx))>
@@ -1745,7 +1686,6 @@ async fn Span_Bar_View(cx: &Cx, Span: SpanBar) -> Result<impl View> {
 /// Renders one span attribute disclosure.
 #[component]
 async fn Span_Attr_View(cx: &Cx, Span: SpanAttr) -> Result<impl View> {
-
 	Ok(view! {
 		<details class="group bg-light-surface-container-low rounded-none px-gutter-md py-gutter-sm">
 			<summary class="flex items-center justify-between cursor-pointer list-none select-none text-light-on-surface">
@@ -1765,7 +1705,6 @@ async fn Span_Attr_View(cx: &Cx, Span: SpanAttr) -> Result<impl View> {
 /// Query-string parameters for the home page.
 #[query_params]
 struct Query {
-
 	/// Optional session filter text.
 	filter: Option<String>,
 
@@ -1776,10 +1715,8 @@ struct Query {
 /// Starts the Topcoat server with the discovered router and asset bundle.
 #[tokio::main]
 async fn main() {
-
 	if let Err(Cause) =
 		CLI::Run::Fn(<CLI::Root::Struct as clap::Parser>::parse().Verb)
-
 	{
 		eprintln!("Error: {}", Cause);
 
@@ -1800,7 +1737,6 @@ async fn main() {
 /// Home page handler rendering the live console shell.
 #[page]
 async fn home(cx: &Cx) -> Result<impl View> {
-
 	let Query = query_params::<Query>(cx).ok();
 
 	let Filter =
@@ -1912,7 +1848,6 @@ async fn home(cx: &Cx) -> Result<impl View> {
 /// OTLP log ingest endpoint; always returns `ok`.
 #[route(POST "/v1/logs")]
 async fn logs(cx: &Cx, Body: Bytes) -> Result<String> {
-
 	match serde_json::from_slice::<Value>(&Body) {
 		Ok(Parsed) => Ingest_Logs(&Parsed),
 
@@ -1921,7 +1856,6 @@ async fn logs(cx: &Cx, Body: Bytes) -> Result<String> {
 				"ConsoleViewer: /v1/logs body is not JSON ({Why}); {} bytes, \
 				 prefix {:?}",
 				Body.len(),
-
 				String::from_utf8_lossy(&Body[..Body.len().min(24)])
 			)
 		},
@@ -1933,7 +1867,6 @@ async fn logs(cx: &Cx, Body: Bytes) -> Result<String> {
 /// OTLP trace ingest endpoint; always returns `ok`.
 #[route(POST "/v1/traces")]
 async fn traces(cx: &Cx, Body: Bytes) -> Result<String> {
-
 	match serde_json::from_slice::<Value>(&Body) {
 		Ok(Parsed) => Ingest_Spans(&Parsed),
 
@@ -1942,7 +1875,6 @@ async fn traces(cx: &Cx, Body: Bytes) -> Result<String> {
 				"ConsoleViewer: /v1/traces body is not JSON ({Why}); {} \
 				 bytes, prefix {:?}",
 				Body.len(),
-
 				String::from_utf8_lossy(&Body[..Body.len().min(24)])
 			)
 		},
@@ -1954,11 +1886,8 @@ async fn traces(cx: &Cx, Body: Bytes) -> Result<String> {
 use std::sync::OnceLock;
 
 use bbtree::BBTreeMap;
-
 use serde_json::Value;
-
 use tokio::sync::broadcast;
-
 use topcoat::{
 	Result,
 	asset::{AssetBundle, RouterBuilderAssetExt},
@@ -1995,7 +1924,6 @@ mod Tests {
 			Any_Value(&json!({
 				"arrayValue":{"values":[{"stringValue":"a"},{"intValue":2}]}
 			})),
-
 			"[a, 2]"
 		);
 
@@ -2003,7 +1931,6 @@ mod Tests {
 			Any_Value(&json!({
 				"kvlistValue":{"values":[{"key":"k","value":{"boolValue":false}}]}
 			})),
-
 			"{k=false}"
 		);
 	}
@@ -2014,7 +1941,6 @@ mod Tests {
 			Logs: vec![LogRow {
 				Attributes: vec![
 					(String::from("repl.command"), String::from("build")),
-
 					(String::from("repl.args"), String::from("target=Land")),
 				],
 
@@ -2025,7 +1951,6 @@ mod Tests {
 			Spans: vec![SpanRow {
 				Attributes: vec![(
 					String::from("repl.phase"),
-
 					String::from("compile"),
 				)],
 
@@ -2055,10 +1980,8 @@ mod Tests {
 		assert_eq!(
 			Error_Value(&[(
 				String::from("error"),
-
 				String::from("connection refused")
 			)]),
-
 			Some(String::from("connection refused"))
 		);
 	}
@@ -2067,7 +1990,6 @@ mod Tests {
 	fn session_href_encodes_filter_metacharacters() {
 		assert_eq!(
 			Session_Href("abc123", "build & test#1"),
-
 			"/?session=abc123&filter=build%20%26%20test%231"
 		);
 	}

@@ -1,7 +1,9 @@
 # Land Project Architecture
 
 A high-level overview of the architecture and the core workflows that drive the
-application.
+application. It introduces the 17 Elements, their process boundaries and
+communication channels, then indexes every workflow walkthrough and the
+system-level documents that complement them.
 
 [**Land**][Land] 🏞️ is composed of 17 Elements: [`Air`][Air] 🪁,
 [`Cache`][Cache] 📦, [`Cocoon`][Cocoon] 🦋, [`Common`][Common] 🧑🏻‍🏭,
@@ -28,7 +30,7 @@ The system is composed of these primary components:
     - A Tauri application.
     - Implements the abstract traits from [`Common`][Common] 🧑🏻‍🏭.
     - Manages the native OS interactions.
-    - Runs the [Vine][Vine] 🌿 gRPC server.
+    - Runs the [`Vine`][Vine] 🌿 gRPC server.
     - Owns native filesystem access.
     - Spawns and supervises the [`Cocoon`][Cocoon] 🦋 and [`Air`][Air] 🪁
       sidecars.
@@ -60,7 +62,7 @@ The system is composed of these primary components:
     - Hosts the vanilla extension host over `RPCProtocol` / `MainContext` /
       `ExtHostContext`.
     - Relays `MainContext` calls to [`Mountain`][Mountain] ⛰️ over
-      [Vine][Vine] 🌿 gRPC; reverse calls from [`Mountain`][Mountain] ⛰️ and
+      [`Vine`][Vine] 🌿 gRPC; reverse calls from [`Mountain`][Mountain] ⛰️ and
       [`Sky`][Sky] 🌌 dispatch through `Protocol/Reverse.ts`.
     - Reads its initialization payload from `LAND_INIT_DATA_FILE` when
       [`Mountain`][Mountain] ⛰️ supplies it.
@@ -104,7 +106,7 @@ The system is composed of these primary components:
 Communication between components:
 
 - [`Mountain`][Mountain] ⛰️ and [`Cocoon`][Cocoon] 🦋 communicate through
-  [Vine][Vine] 🌿 gRPC on loopback with a session token and optional TLS.
+  [`Vine`][Vine] 🌿 gRPC on loopback with a session token and optional TLS.
   [`Cocoon`][Cocoon] 🦋 relays `MainContext` calls to
   [`Mountain`][Mountain] ⛰️'s `Vine.CocoonService/ProcessMountainRequest`, and
   [`Mountain`][Mountain] ⛰️ sends reverse requests to [`Cocoon`][Cocoon] 🦋's
@@ -245,7 +247,7 @@ component-specific implementation details.
 | [`SideCar`][SideCar] 🚃   | Rust       | Vendored runtime manager                    | [Architecture][ArchitectureSideCar]                                                                       |
 | [`Sky`][Sky] 🌌           | TypeScript | UI component layer                          | [Architecture][ArchitectureSky]                                                                           |
 | [`Vine`][Vine] 🌿         | Protocol   | gRPC protocol definitions                   | [Architecture][ArchitectureVine]                                                                          |
-| [`Water`][Water] 💧       | Rust       | Retired VS Code parity research archive     | [Architecture](https://github.com/CodeEditorLand/Water/tree/Current/Documentation/GitHub/Architecture.md) |
+| [`Water`][Water] 💧       | Rust       | Retired VS Code parity research archive     | [Architecture][ArchitectureWater]                                                                         |
 | [`Wind`][Wind] 🍃         | TypeScript | Frontend service layer                      | [Architecture][ArchitectureWind]                                                                          |
 | [`Worker`][Worker] 🍩     | TypeScript | Service worker                              | [Architecture][ArchitectureWorker]                                                                        |
 
@@ -257,6 +259,10 @@ component-specific implementation details.
 - [InterComponentProtocol][InterComponentProtocol] - Tauri IPC, gRPC, and
   connection lifecycle
 - [README][README] - master index for the system documentation set
+- [Derivation][Derivation] - shared compile-time derivation engine and domain
+  contract
+- [Ownership/SharedPrimitives][SharedPrimitives] - canonical owner map for
+  domain-neutral primitives
 
 ---
 
@@ -370,3 +376,6 @@ component-specific implementation details.
 	https://github.com/CodeEditorLand/Wind/blob/Current/Documentation/GitHub/Architecture.md
 [ArchitectureWorker]:
 	https://github.com/CodeEditorLand/Worker/blob/Current/Documentation/GitHub/Architecture.md
+[ArchitectureWater]: https://github.com/CodeEditorLand/Water/blob/Current/Documentation/GitHub/Architecture.md
+[Derivation]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Derivation.md
+[SharedPrimitives]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Ownership/SharedPrimitives.md

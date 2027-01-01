@@ -44,13 +44,13 @@
 This workflow documents the user-data-sync channels and local persistence.
 
 - Verify the no-provider answers against
-  [`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/UserData/UserDataSync.rs`](https://github.com/CodeEditorLand/Land/tree/Current/Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/UserData/UserDataSync.rs)
+  [`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/UserData/UserDataSync.rs`](https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/IPC/WindServiceHandlers/UserData/UserDataSync.rs)
   and
-  [`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/UserData/UserDataSyncUtil.rs`](https://github.com/CodeEditorLand/Land/tree/Current/Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/UserData/UserDataSyncUtil.rs).
+  [`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/UserData/UserDataSyncUtil.rs`](https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/IPC/WindServiceHandlers/UserData/UserDataSyncUtil.rs).
 - Verify storage against
-  [`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Editor/Storage/Router.rs`](https://github.com/CodeEditorLand/Land/tree/Current/Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Editor/Storage/Router.rs).
+  [`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Editor/Storage/Router.rs`](https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/IPC/WindServiceHandlers/Editor/Storage/Router.rs).
 - Verify encryption against
-  [`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Encryption/Key.rs`](https://github.com/CodeEditorLand/Land/tree/Current/Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Encryption/Key.rs).
+  [`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Encryption/Key.rs`](https://github.com/CodeEditorLand/Mountain/blob/Current/Configuration/Source/IPC/WindServiceHandlers/Shared/Encryption/Key.rs).
 
 ---
 
@@ -111,7 +111,7 @@ sequenceDiagram
 
 ---
 
-## Phase 2: [Mountain][Mountain] ⛰️ Answers the No-Provider State 🗄️
+## Phase 2: [`Mountain`][Mountain] ⛰️ Answers the No-Provider State 🗄️
 
 [`Mountain`][Mountain] ⛰️ owns this phase.
 
@@ -191,7 +191,7 @@ sequenceDiagram
 
 ---
 
-## Extension Storage via [Mountain][Mountain] ⛰️ 🗄️
+## Extension Storage via [`Mountain`][Mountain] ⛰️ 🗄️
 
 - Extension `workspaceState` and `globalState` (`Memento`) are backed by
   [`Mountain`][Mountain] ⛰️'s storage IPC, not by a local file managed by the
@@ -210,7 +210,7 @@ sequenceDiagram
 
 ---
 
-## Extension Secrets via [Mountain][Mountain] ⛰️ Encryption 🔑
+## Extension Secrets via [`Mountain`][Mountain] ⛰️ Encryption 🔑
 
 `context.secrets` uses [`Mountain`][Mountain] ⛰️'s AES-256-GCM encryption layer
 rather than plaintext storage.

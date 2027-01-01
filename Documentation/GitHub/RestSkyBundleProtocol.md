@@ -44,7 +44,7 @@ The protocol separates three authorities:
 | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`Maintain`][Maintain] 💪🏻 (`Build::Contract::Decision`) | Resolve profile, route, variant, mode, defines, and output policy.                                                                                                        |
 | [`Rest`][Rest] ⛱️                                       | Compile the VS Code platform; plan and bundle the workbench closure; emit the manifest and files.                                                                         |
-| [`Sky`][Sky] 🌌                                         | Build the shell, pages, [Wind][Wind] 🍃 UI, and [Worker][Worker] 🍩 UI; load the [`Rest`][Rest] ⛱️ bundle from its manifest; never resolve `out/vs/**` for a bundled route. |
+| [`Sky`][Sky] 🌌                                         | Build the shell, pages, [`Wind`][Wind] 🍃 UI, and [`Worker`][Worker] 🍩 UI; load the [`Rest`][Rest] ⛱️ bundle from its manifest; never resolve `out/vs/**` for a bundled route. |
 
 The protocol is **transport-neutral**: it is a directory + manifest contract. It
 can be carried by a CLI invocation, a Rust function call, or an environment
@@ -73,7 +73,7 @@ The requirement is not "make [`Sky`][Sky] 🌌 call Vite with more inputs". It
    payloads/shim). [`Sky`][Sky] 🌌 must not put `out/vs/**` in its Vite/Rollup
    graph.
 3. **[`Sky`][Sky] 🌌 owns the overlay layer only.** [`Sky`][Sky] 🌌 bundles its
-   shell, [Wind][Wind] 🍃 UI, [Worker][Worker] 🍩 UI,
+   shell, [`Wind`][Wind] 🍃 UI, [`Worker`][Worker] 🍩 UI,
    NLS/telemetry/phase/preload/bootstrap/SkyBridge overlays, and imports the
    [`Rest`][Rest] ⛱️ bundle entry at runtime from the manifest.
 4. **Every variant is data-driven.** `electron`, `browser`, and `workbench` (and
@@ -93,8 +93,8 @@ The requirement is not "make [`Sky`][Sky] 🌌 call Vite with more inputs". It
 
 ### Non-goals
 
-- Replacing [`Sky`][Sky] 🌌's Vite/Astro bundling of shell, [Wind][Wind] 🍃,
-  [Worker][Worker] 🍩, or overlays.
+- Replacing [`Sky`][Sky] 🌌's Vite/Astro bundling of shell, [`Wind`][Wind] 🍃,
+  [`Worker`][Worker] 🍩, or overlays.
 - Bundling the extension host ([`Cocoon`][Cocoon] 🦋) into the web workbench
   bundle.
 - Serving the entire VS Code tree from one file; the manifest declares the files
@@ -103,7 +103,7 @@ The requirement is not "make [`Sky`][Sky] 🌌 call Vite with more inputs". It
 
 ### Actor swimlanes
 
-| Step | [Maintain][Maintain] 💪🏻                     | [`Rest`][Rest] ⛱️                  | [`Sky`][Sky] 🌌                     | Tauri/Mountain          |
+| Step | [`Maintain`][Maintain] 💪🏻                     | [`Rest`][Rest] ⛱️                  | [`Sky`][Sky] 🌌                     | Tauri/Mountain          |
 | ---- | ------------------------------------------- | -------------------------------- | --------------------------------- | ----------------------- |
 | 1    | Resolve profile/route into one plan row     | -                                | -                                 | -                       |
 | 2    | Write `BundleRequest` / pass explicit flags | -                                | -                                 | -                       |
@@ -123,13 +123,13 @@ values; [`Sky`][Sky] 🌌 consumes the resulting manifest.
 
 | Plan field | Values                                                                                            | Owner                                     |
 | ---------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| `mode`     | `modules`, `bundled`                                                                              | [Maintain][Maintain] 💪🏻                   |
-| `variant`  | `electron`, `browser`, `workbench`, `sessions`                                                    | [Maintain][Maintain] 💪🏻                   |
-| `entry`    | logical entry (`workbench`)                                                                       | [Maintain][Maintain] 💪🏻 → [`Rest`][Rest] ⛱️ |
+| `mode`     | `modules`, `bundled`                                                                              | [`Maintain`][Maintain] 💪🏻                   |
+| `variant`  | `electron`, `browser`, `workbench`, `sessions`                                                    | [`Maintain`][Maintain] 💪🏻                   |
+| `entry`    | logical entry (`workbench`)                                                                       | [`Maintain`][Maintain] 💪🏻 → [`Rest`][Rest] ⛱️ |
 | `shims`    | `rest-payload`, `electron-ipc`                                                                    | [`Rest`][Rest] ⛱️                           |
-| `overlays` | `nls`, `telemetry`, `phase-advance`, `wind-preload`, `electron-bootstrap`, `skybridge`, `workers` | [Maintain][Maintain] 💪🏻 → [`Sky`][Sky] 🌌   |
-| `base`     | `/RestBundle/<variant>/`                                                                          | [Maintain][Maintain] 💪🏻                   |
-| `buildID`  | content/config digest                                                                             | [Maintain][Maintain] 💪🏻 → [`Rest`][Rest] ⛱️ |
+| `overlays` | `nls`, `telemetry`, `phase-advance`, `wind-preload`, `electron-bootstrap`, `skybridge`, `workers` | [`Maintain`][Maintain] 💪🏻 → [`Sky`][Sky] 🌌   |
+| `base`     | `/RestBundle/<variant>/`                                                                          | [`Maintain`][Maintain] 💪🏻                   |
+| `buildID`  | content/config digest                                                                             | [`Maintain`][Maintain] 💪🏻 → [`Rest`][Rest] ⛱️ |
 
 Variant rows:
 
@@ -200,7 +200,7 @@ Maintain                 Rest                         Sky
    |                      |                            | 11. Tauri embed
 ```
 
-### 3.1 Step 1 - [Maintain][Maintain] 💪🏻 resolves the build plan
+### 3.1 Step 1 - [`Maintain`][Maintain] 💪🏻 resolves the build plan
 
 [`Maintain`][Maintain] 💪🏻 is the only actor that reads the build profile and
 route. It resolves `Profile -> Route -> Variant -> Mode` and writes an explicit
@@ -217,7 +217,7 @@ Required policy:
 - `variant` is selected here (for example `electron` for Tauri desktop).
 - `entry` is a logical entry name, not a path chosen by [`Sky`][Sky] 🌌.
 
-### 3.2 Step 2 - BundleRequest ([Maintain][Maintain] 💪🏻 → [`Rest`][Rest] ⛱️)
+### 3.2 Step 2 - BundleRequest ([`Maintain`][Maintain] 💪🏻 → [`Rest`][Rest] ⛱️)
 
 The request is a JSON document, passed by path (`--Request <path>`) or by the
 `LAND_REST_BUNDLE_REQUEST` environment variable:
@@ -310,14 +310,14 @@ renaming the staging directory onto `<Out>` (moving any previous tree aside and
 restoring it if the rename fails). It does not expose a manifest until every
 file in that manifest exists, and it keeps no `current` pointer.
 
-### 3.7 Step 7 - BundleReceipt ([`Rest`][Rest] ⛱️ → [Maintain][Maintain] 💪🏻)
+### 3.7 Step 7 - BundleReceipt ([`Rest`][Rest] ⛱️ → [`Maintain`][Maintain] 💪🏻)
 
 There is no receipt document: `Rest WorkbenchBundle` prints
 `workbench-bundle\tmanifest=<path>\tfiles=<n>\tentry=<name>` and returns the
-published `Manifest`. [Maintain][Maintain] 💪🏻 reads and validates
+published `Manifest`. [`Maintain`][Maintain] 💪🏻 reads and validates
 `<Out>/manifest.json` directly; the manifest is the handoff.
 
-### 3.8 Step 8 - [Maintain][Maintain] 💪🏻 validates
+### 3.8 Step 8 - [`Maintain`][Maintain] 💪🏻 validates
 
 Before invoking [`Sky`][Sky] 🌌, [`Maintain`][Maintain] 💪🏻 MUST:
 
@@ -369,7 +369,7 @@ actual page shell is `Source/Workbench/Manifest.astro`, which requires
 [`Sky`][Sky] 🌌 verifies every manifest-declared file (bytes and `sha256`) and
 copies it into `Target/RestBundle/<variant>/` (the `/RestBundle/...` URL space)
 so the Tauri frontend contains it. [`Sky`][Sky] 🌌 continues to bundle only its
-own shell, [Wind][Wind] 🍃 UI, Worker UI, and overlay code.
+own shell, [`Wind`][Wind] 🍃 UI, Worker UI, and overlay code.
 
 ### 3.10 Step 11 - Tauri embed
 
@@ -474,7 +474,7 @@ Rules:
    request; [`Sky`][Sky] 🌌 does not infer them.
 7. **No double bundling.** [`Sky`][Sky] 🌌 must not re-bundle files already
    emitted by [`Rest`][Rest] ⛱️; it references them from the manifest.
-8. **Cache correctness.** [Maintain][Maintain] 💪🏻's cache key covers the
+8. **Cache correctness.** [`Maintain`][Maintain] 💪🏻's cache key covers the
    compiled source digest and request fields; `LandBundleManifestDigest` records
    the manifest digest for the build scripts.
 
@@ -516,9 +516,9 @@ not read by [`Sky`][Sky] 🌌 in manifest mode.
 | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | Compiled [`Rest`][Rest] ⛱️ tree or entry missing                    | [`Rest`][Rest] `WorkbenchBundle` fails; no manifest.                                          |
 | [`Rest`][Rest] ⛱️ bundle fails                                      | Build fails; no manifest; the staging directory is removed and the previous bundle remains. |
-| Manifest missing/invalid                                          | [Maintain][Maintain] 💪🏻 fails before [`Sky`][Sky] 🌌; no page emitted.                        |
-| File hash mismatch                                                | [Maintain][Maintain] 💪🏻 fails; no page emitted.                                             |
-| `runtime.vscodeFileRoot` not under `base` in bundled mode         | [Maintain][Maintain] 💪🏻 fails; [`Sky`][Sky] 🌌 also rejects the manifest.                     |
+| Manifest missing/invalid                                          | [`Maintain`][Maintain] 💪🏻 fails before [`Sky`][Sky] 🌌; no page emitted.                        |
+| File hash mismatch                                                | [`Maintain`][Maintain] 💪🏻 fails; no page emitted.                                             |
+| `runtime.vscodeFileRoot` not under `base` in bundled mode         | [`Maintain`][Maintain] 💪🏻 fails; [`Sky`][Sky] 🌌 also rejects the manifest.                     |
 | Unknown variant/mode, non-workbench entry, or non-empty externals | [`Rest`][Rest] ⛱️ refuses; no manifest.                                                       |
 | Publish rename fails                                              | The previous bundle is restored; build fails.                                               |
 | Cache hit with changed defines/config                             | Cache key changes; rebuild.                                                                 |
@@ -546,7 +546,7 @@ Rest::Bundle::Manifest::Write(path, manifest) -> Result<()>
 manifest.Verify(dir) -> Result<()>
 ```
 
-[Maintain][Maintain] 💪🏻 (`Element/Maintain/Configuration/Source/Build/`):
+[`Maintain`][Maintain] 💪🏻 (`Element/Maintain/Configuration/Source/Build/`):
 
 ```text
 Build::Contract::Decision::Resolve::Fn(Profile, Row, Environment) -> Type<Struct>
@@ -606,7 +606,7 @@ CopyRestBundle(State, TargetDir) -> void
   assets (CSS, workers, wasm, NLS, product JSON, extensions) remain in the
   compiled tree at `/Static/Application/` and are not copied into the bundle or
   listed in the manifest.
-- [Maintain][Maintain] 💪🏻 does not scan entry/chunk text for undeclared
+- [`Maintain`][Maintain] 💪🏻 does not scan entry/chunk text for undeclared
   `/Static/Application/vs/**` imports; it checks the manifest's
   `runtime.vscodeFileRoot` and file hashes.
 - [`Sky`][Sky] 🌌 verifies and copies only the files the manifest declares. It

@@ -5,8 +5,8 @@
 //! - `Fn(Verb: Option<Enum>) -> Result<(), String>`: dispatch each parsed verb
 //!   to the action it names; `None` dispatches the declared default `Serve`
 //!   verb. Both return `Ok(())` so `Main` starts the server.
-//! - `MUST` cover every `CLI::Verb::ViewerVerb` variant with a named arm (mechanism:
-//!   exhaustive `match`).
+//! - `MUST` cover every `CLI::Verb::ViewerVerb` variant with a named arm
+//!   (mechanism: exhaustive `match`).
 //!
 //! ## Limits
 //!
@@ -20,8 +20,7 @@
 /// # Errors
 ///
 /// Never returns an error today; the signature keeps the dispatcher shape.
-pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
-
+pub fn Fn(Verb: Option<Enum>) -> Result<(), String> {
 	match Verb {
 		None | Some(Enum::Serve) => Ok(()),
 	}

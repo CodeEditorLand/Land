@@ -248,7 +248,7 @@ graph TB
 | Work stealing       | Idle workers steal from random peers | Full CPU utilization              |
 | `Tokio` integration | `Echo::spawn()` returns `JoinHandle` | Seamless async `Rust` usage       |
 
-### Usage in [Mountain][Mountain] ⛰️ 💻
+### Usage in [`Mountain`][Mountain] ⛰️ 💻
 
 **`Echo scheduler usage in Mountain`**
 
@@ -270,7 +270,7 @@ scheduler.Submit(index_workspace(workspace), Echo::Task::Priority::TaskPriorityE
 
 ---
 
-## [Mountain][Mountain] ⛰️: Native Backend Application 🏔️
+## [`Mountain`][Mountain] ⛰️: Native Backend Application 🏔️
 
 [`Mountain`][Mountain] ⛰️ is the primary `Tauri` application that serves as the
 native backend. It implements all traits from [`Common`][Common] 🧑🏻‍🏭, hosts the
@@ -405,7 +405,7 @@ of sidecar processes:
 - Constructs the child environment (`PATH`, `VSCODE_PARENT_PID`,
   `LAND_EXTHOST_SOCKET`, gRPC ports, tier env vars)
 - Spawns `Node.js` with `Cocoon/Target/Bootstrap/Implementation/Cocoon/Main.js`
-- Connects the [Vine][Vine] 🌿 client to `127.0.0.1:50052` with a 30 s connect
+- Connects the [`Vine`][Vine] 🌿 client to `127.0.0.1:50052` with a 30 s connect
   budget
 - Monitors process health every 5 s and restarts on crash up to the
   `MaxRestartAttempts` ceiling (5)
@@ -416,7 +416,7 @@ of sidecar processes:
 - `Element/Mountain/Configuration/Source/Binary/Service/AirStart.rs` resolves
   the [`Air`][Air] 🪁 binary and spawns it detached with `AIR_GRPC_ADDRESS`,
   `AIR_GRPC_BIND_ADDRESS` (`[::1]:50053`) and `AIR_LOG_DIR`
-- Reaps the child and connects via [Vine][Vine] 🌿 as `air-main`
+- Reaps the child and connects via [`Vine`][Vine] 🌿 as `air-main`
 - Runs under the optional `AirIntegration` feature; [`Air`][Air] 🪁 is
   non-essential, so spawn or connect failures degrade to logged warnings
 
@@ -457,7 +457,7 @@ served from an in-process cache after the first resolution.
 
 ### Encryption Provider 🔑
 
-[Mountain][Mountain] ⛰️ implements VS Code's `EncryptionMainService` contract
+[`Mountain`][Mountain] ⛰️ implements VS Code's `EncryptionMainService` contract
 via three files in
 `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Encryption/`:
 
@@ -472,7 +472,7 @@ and auth tokens are stored encrypted at rest on the host filesystem.
 
 ### Boot Path ⚡
 
-[Mountain][Mountain] ⛰️'s boot path uses these mechanisms:
+[`Mountain`][Mountain] ⛰️'s boot path uses these mechanisms:
 
 | Path                           | Mechanism                                                                                                                                                                                                                                                    |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -484,7 +484,7 @@ and auth tokens are stored encrypted at rest on the host filesystem.
 
 ---
 
-## [Mist][Mist] 🌫️: Loopback DNS Library 🌐
+## [`Mist`][Mist] 🌫️: Loopback DNS Library 🌐
 
 [`Mist`][Mist] 🌫️ is a library-only Element with no binary target. Its `DNS` and
 `WebSocket` Cargo features are off by default; starting the loopback DNS server
@@ -651,7 +651,7 @@ Maintain Build --Variant Mountain
 
 ---
 
-## [SideCar][SideCar] 🚃: Vendored Runtime Manager 📦
+## [`SideCar`][SideCar] 🚃: Vendored Runtime Manager 📦
 
 [`SideCar`][SideCar] 🚃 is the platform `Node.js` sidecar download and assembly
 Element. It builds three binaries: `Download`, [`SideCar`][SideCar] 🚃 and
@@ -695,7 +695,7 @@ Mountain build copies the binary to the app bundle
 
 ---
 
-## [Grove][Grove] 🌳: WASM Extension Host 🧩
+## [`Grove`][Grove] 🌳: WASM Extension Host 🧩
 
 [`Grove`][Grove] 🌳 provides an alternative extension host for running
 WASM-compiled VS Code extensions in a sandboxed environment using `Wasmtime`.
@@ -741,7 +741,7 @@ select [`Grove`][Grove] 🌳 for WASM-compiled extensions alongside
 
 ---
 
-## [Vine][Vine] 🌿: gRPC Protocol Definitions 📡
+## [`Vine`][Vine] 🌿: gRPC Protocol Definitions 📡
 
 [`Vine`][Vine] 🌿 is the protocol definitions library for all `gRPC`
 communication in [**Land**][Land] 🏞️. It owns `Element/Vine/Proto/Vine.proto`
@@ -749,10 +749,10 @@ and generates `Rust` stubs (`prost`/`tonic`) consumed by
 [`Mountain`][Mountain] ⛰️, [`Air`][Air] 🪁, and any other element that speaks
 `gRPC`.
 
-[Vine][Vine] 🌿's client policy bounds every connect attempt by the remaining
+[`Vine`][Vine] 🌿's client policy bounds every connect attempt by the remaining
 `ConnectBudget` (30 s total) and the server wraps listeners with
 `ConnectionLimit::Limit` (`MaxConnections`, `ConnectionTimeout`), preserving
-peer `TcpConnectInfo` through the wrapper; [Mountain][Mountain] ⛰️ and
+peer `TcpConnectInfo` through the wrapper; [`Mountain`][Mountain] ⛰️ and
 [`Air`][Air] 🪁 adopt the same connection limit and peer-policy rules.
 
 | File                                           | Purpose                                                                                                     |

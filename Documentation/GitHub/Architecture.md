@@ -155,7 +155,7 @@ pub enum Enum {
 > Scheduler order follows this enum, so `High` work never queues behind
 > indexing.
 
-#### [Vine][Vine] 🌿: the wire contract
+#### [`Vine`][Vine] 🌿: the wire contract
 
 **`Element/Vine/Proto/Vine.proto`**
 
@@ -201,7 +201,7 @@ service RendererService {
 
 | Component               | Framework                                                         | Role                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | ----------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [**Cocoon**][Cocoon] 🦋 | `Node.js` + [`Rest`][Rest] ⛱️ (`Compile` OXC / `Bundle` Rolldown) | `Node.js` extension host sidecar. The default single-process path hosts the vanilla VS Code `extensionHostProcess.js` from [`Rest`][Rest] in-process; the `Child`, [`Worker`][Worker] 🍩 and `Stdio` hosting variants remain available. `MainContext` methods are `Relay`ed to [`Mountain`][Mountain] ⛰️'s `Vine.CocoonService/ProcessMountainRequest` (565 methods, 0 `Upstream`; six authored `Native` bootstrap replies); [Mountain][Mountain] `-32601`/`Unimplemented` becomes `Passthrough` (`undefined`). `Element/Cocoon/Source/Protocol/Reverse.ts` dispatches Mountain/Sky reverse calls into the ext-host proxies. `InitData` is read from `LAND_INIT_DATA_FILE` when [Mountain][Mountain] supplies it. Extension dependencies are activated in topological order with a cycle guard.                                                                                                                                     |
+| [**Cocoon**][Cocoon] 🦋 | `Node.js` + [`Rest`][Rest] ⛱️ (`Compile` OXC / `Bundle` Rolldown) | `Node.js` extension host sidecar. The default single-process path hosts the vanilla VS Code `extensionHostProcess.js` from [`Rest`][Rest] in-process; the `Child`, [`Worker`][Worker] 🍩 and `Stdio` hosting variants remain available. `MainContext` methods are `Relay`ed to [`Mountain`][Mountain] ⛰️'s `Vine.CocoonService/ProcessMountainRequest` (565 methods, 0 `Upstream`; six authored `Native` bootstrap replies); [`Mountain`][Mountain] `-32601`/`Unimplemented` becomes `Passthrough` (`undefined`). `Element/Cocoon/Source/Protocol/Reverse.ts` dispatches Mountain/Sky reverse calls into the ext-host proxies. `InitData` is read from `LAND_INIT_DATA_FILE` when [`Mountain`][Mountain] supplies it. Extension dependencies are activated in topological order with a cycle guard.                                                                                                                                     |
 | [**Wind**][Wind] 🍃     | `TypeScript` + `Rest Compile`                                     | Renderer-side `Electron` → `Tauri` compatibility layer: installs `window.vscode` (`Element/Wind/Source/Preload.ts`), implements `IMainProcessService`/`IChannel` over `MountainIPCInvoke` (`Element/Wind/Source/Service/TauriMainProcessService.ts`), routes channel prefixes by tier ([`Mountain`][Mountain] ⛰️, `Node`/`NodeDeferred` via `cocoon:request`, `WebSocket`), and owns the route manifest in `Element/Wind/Source/Configuration/{Route,RouteCatalog}.ts`, consumed by [`Sky`][Sky] 🌌 via `@codeeditorland/wind`. The optional shim layer (`TierShim`) defaults to `None`.                                                                                                                                                                                                                                                                                                                                            |
 | [**Sky**][Sky] 🌌       | `Astro` + `Vite`                                                  | UI component layer. Renders the editor interface (editor, sidebar, activity bar, status bar, panels) using `Astro` pages. Loads the VS Code workbench from `@codeeditorland/rest` and bridges `Tauri` events through `SkyBridge` (per-domain installers in `Element/Sky/Source/Function/Sky/Bridge/`). Ten shells share one `Element/Sky/Source/Function/CSP.ts`; `SkyBridge` carries 182 `sky://` channels in the generated `Element/Sky/Source/Function/Generated/SkyChannels.ts` (excluded from CI for now).                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | [**Rest**][Rest] ⛱️     | `Rust` (`OXC`)                                                    | Owns the compiled VS Code tree (`@codeeditorland/rest`): compiles the pinned VS Code source, places provider modules (`Substitute::Install` for telemetry, update and gallery, 4 realised contracts across 3 providers), rewrites upstream URLs and polyfill seams (`FileProtocol` -> `extensions:get`/`file:read`, `IPCRenderer` Tauri listeners/event mapping, `Process` nativeHost commands, `Search` cache clear, host-aware `Webview` `BlobScript`/CSP, `CELExposeAccessor` with `OutputChannelRegistry`/`Decorations` aliases, `ModuleBootstrap` MessagePort pair), and derives fact/model data. The compiler's `Build::Fn` does real compilation with `Walk` fixes, `Mangle`/`StripComments`/`Minify` flags and extension user roots; `Substitute::Install` runs in the live watch pipeline and `Server Rewritten` includes `ExtHostShim.Written`. Consumed by [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌 and [`Wind`][Wind] 🍃. |
@@ -288,7 +288,7 @@ sequenceDiagram
     - Used for: file read/write, configuration get/set, dialog open, terminal
       operations
 
-2. **`Tauri` Events (push from [Mountain][Mountain] ⛰️):**
+2. **`Tauri` Events (push from [`Mountain`][Mountain] ⛰️):**
    [`Mountain`][Mountain] ⛰️ emits events that [`Wind`][Wind] 🍃 listens to.
     - Used for: configuration change notifications, extension activation
       signals, terminal output streaming
@@ -307,7 +307,7 @@ sequenceDiagram
       are reference-only; only `Initialization::CancelOperation` and
       `Terminal::ResizeTerminal` have live callers.
     - Extension-host startup itself is a socket handshake (`Ready` →
-      `Initialized` → `RPC`): [Mountain][Mountain] ⛰️ writes
+      `Initialized` → `RPC`): [`Mountain`][Mountain] ⛰️ writes
       `CocoonInitData.json` and passes it as `LAND_INIT_DATA_FILE`; it is not an
       `Initialize` gRPC call.
 
@@ -404,7 +404,7 @@ implementations. [`Cocoon`][Cocoon] 🦋 and [`Wind`][Wind] 🍃 do not impl
 the Rust contracts; they reach [`Mountain`][Mountain] ⛰️'s implementations
 through the `Relay` and Tauri IPC paths.
 
-### [Wind][Wind] 🍃 Compatibility Layer (UI side) 🧩
+### [`Wind`][Wind] 🍃 Compatibility Layer (UI side) 🧩
 
 [`Wind`][Wind] 🍃 supplies the `Electron`-shaped surface the VS Code workbench
 expects and translates it into `Tauri` IPC, the renderer `gRPC` client, or the
@@ -450,7 +450,7 @@ on the default `CocoonInProcess` path; `LAND_EXTHOST_CHILD=1` selects the opt-in
 The bootstrap order is:
 
 1. **Socket listener** - bind the ext-host socket and start the
-   [`Cocoon`][Cocoon] 🦋 [Vine][Vine] 🌿 gRPC server on
+   [`Cocoon`][Cocoon] 🦋 [`Vine`][Vine] 🌿 gRPC server on
    `127.0.0.1:${COCOON_GRPC_PORT || 50052}` beside it.
 2. **Extension host** - import `extensionHostProcess.js` from [`Rest`][Rest] ⛱️
    in-process and complete the `Ready`/`Initialized`/`RPC` handshake.
@@ -458,7 +458,7 @@ The bootstrap order is:
    supplies it; fall back to synthesizing init data otherwise.
 4. **MainContext and Reverse** - register the `MainContext` handlers and create
    the `Element/Cocoon/Source/Protocol/Reverse.ts` dispatcher.
-5. **[Mountain][Mountain] ⛰️ connection** - connect the [Vine][Vine] 🌿 client
+5. **[`Mountain`][Mountain] ⛰️ connection** - connect the [`Vine`][Vine] 🌿 client
    to [`Mountain`][Mountain] ⛰️ at port `50051` with the client's retry/backoff
    loop (30 s connect budget).
 6. **Extensions** - activate enabled extensions; extension dependencies are
@@ -477,7 +477,7 @@ if (Pipe) process.env["VSCODE_EXTHOST_IPC_HOOK"] = Pipe;
 > [!NOTE]
 >
 > `HandleConnection` attaches the accepted ext-host connection as the
-> [Vine][Vine] 🌿 `ExtHostSink` and installs the [`Mountain`][Mountain] ⛰️
+> [`Vine`][Vine] 🌿 `ExtHostSink` and installs the [`Mountain`][Mountain] ⛰️
 > handlers once.
 
 ### Extension-Host Boundary: Relay and Reverse 🔀
@@ -488,7 +488,7 @@ The vanilla extension host from [`Rest`][Rest] ⛱️ runs in-process; every
 call is forwarded by `Element/Cocoon/Source/Protocol/Relay.ts` to
 [`Mountain`][Mountain] ⛰️'s `Vine.CocoonService/ProcessMountainRequest` using
 the shape-aware `RelayMethod` / `RelayParameters` normalization. A
-[Mountain][Mountain] ⛰️ `-32601`/`Unimplemented`/`Method ... not found` reply is
+[`Mountain`][Mountain] ⛰️ `-32601`/`Unimplemented`/`Method ... not found` reply is
 recorded as `Passthrough` and resolves `undefined`; any other failure records
 `Relay:Failed` and propagates.
 
@@ -508,7 +508,7 @@ auth-provider/MCP transport routes, notebook serializer/status-bar routes, LM
 binary chat buffers and dual-shape paste/drop, hierarchy and
 semantic-token-release language-feature routes. The grouped low-frequency
 callbacks are: status-bar static entries, output `$setVisibleChannel` (with a
-[Mountain][Mountain] ⛰️ `OutputProvider` reveal/close sender),
+[`Mountain`][Mountain] ⛰️ `OutputProvider` reveal/close sender),
 share/canonical-URI providers, webview `$onMissingCsp`, native window-handle
 changes, workspace folder locations and text-search results, task
 `$resolveTask`/`$resolveVariables`/`$findExecutable`/`$jsonTasksSupported` and
@@ -530,7 +530,7 @@ generic-request handler (the Relay wire of
 shape
 (`Element/Mountain/Configuration/Source/RPC/Cocoon/CocoonService/Protocol/ GenericRequest/FindTextInFiles.rs`).
 The remaining callbacks are stock-renderer- owned rather than missing
-[Mountain][Mountain] ⛰️ senders: `MainThreadTask` calls
+[`Mountain`][Mountain] ⛰️ senders: `MainThreadTask` calls
 `$resolveTask`/`$resolveVariables`/`$findExecutable`/`$jsonTasksSupported` on
 the native raw path, Sky's non-native task bridge reaches `$resolveVariables`/
 `$findExecutable` through Cocoon's dynamic `cocoon:request` bridge, the
@@ -548,7 +548,7 @@ shell-integration nonce injection and nonce-matched `isTrusted`
 (`TerminalProvider` + `InstallProgressTerminalWorkSpace`), AI settings-search
 cancellation (`startAISettingsSearch` `{ cancel: true, searchID }` during or
 between provider calls; the in-flight provider call is aborted through a watch
-signal -> [Vine][Vine] 🌿 `SendRequest::Cancellable` -> `CancelOperation` ->
+signal -> [`Vine`][Vine] 🌿 `SendRequest::Cancellable` -> `CancelOperation` ->
 [`Cocoon`][Cocoon] 🦋 `CancellationTokenStub`), editor-inset view-zone paint
 through the exposed `IWebviewService` (`InstallEditorOperations`), the
 quick-input `sky://quickpick/hide` / `sky://input-box/hide` channels (the
@@ -601,7 +601,7 @@ forwarding exist (with kind-1 `ModelChange` cell-output buffer revival in
 handling, end-to-end dialog options, init-data
 `ResolveLanguage`/`ResolveURIScheme`, terminal default-profile init,
 `asExternalUri` tunnel/`UriComponents` replies, SCM unknown-handle refusals,
-Linux `notify-send` toasts, [Maintain][Maintain] 💪🏻 updater minisign
+Linux `notify-send` toasts, [`Maintain`][Maintain] 💪🏻 updater minisign
 key-id/thumbprint/API-key notarization, [`Cocoon`][Cocoon] 🦋 Relay reset on port
 close, and [`Rest`][Rest] ⛱️ `vsda` omission; the reverse tables hold 347
 notifications / 341 requests (684 keys). [`Mountain`][Mountain] ⛰️ dispatches

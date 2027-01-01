@@ -640,7 +640,7 @@ Environment:
 - `binary.notarize.macos.password_env` names the variable that carries the Apple
   ID password; `Script Notarize` refuses when it is unset.
 - `binary.notarize.macos.key_path` names the App Store Connect `.p8` file
-  (resolved against the [Mountain][Mountain] ⛰️ directory when relative);
+  (resolved against the [`Mountain`][Mountain] ⛰️ directory when relative);
   `key_path`, `key_id` and `issuer` must all be set together and the Apple-ID
   fields are then ignored. `Script Notarize` refuses a partial API-key block or
   an absent key file.

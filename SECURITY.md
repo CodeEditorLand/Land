@@ -279,7 +279,7 @@ Please make sure your email includes:
 
 2. **Element Name:** The specific [`Land`][Land] 🏞️ `Element` repository this
    vulnerability pertains to (e.g., "[`Wind`][Wind] 🍃",
-   "[Mountain][Mountain] ⛰️", "[`Cocoon`][Cocoon] 🦋").
+   "[`Mountain`][Mountain] ⛰️", "[`Cocoon`][Cocoon] 🦋").
 
 3. **Affected Version(s):** The specific version(s) or commit hash(es) of the
    `Element` where the vulnerability was identified.
