@@ -2,11 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Render` MUST parse tokens as Rust and format them; `Write`/`Out_At` MUST
+//! - `Render`/`Render_Header` MUST parse tokens through the strict
+//!   `Hosted::Code::Try_Pretty::Fn` and format them; `Write`/`Out_At` MUST
 //!   write only when bytes change; the command registry MUST build from
 //!   `LibraryStore::Contract::Command`.
-//! - A generated file built by string concatenation MUST be refused; a stale
-//!   `OUT_DIR` file MUST NOT be written.
+//! - A generated file built by string concatenation MUST be refused: every
+//!   emitter composes `quote!`/`syn` tokens through `Render`/`Render_Header`/
+//!   `Command_Registry`/`Terminal_Registry`; a stale `OUT_DIR` file MUST NOT be
+//!   written.
 //! - Every `Registry!` table MUST sort rows by their first column (tie-broken
 //!   by the full row) before rendering `ALL`, the `$Template` text and the
 //!   digest, so output is independent of input order.

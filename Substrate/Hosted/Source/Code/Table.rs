@@ -207,10 +207,10 @@ impl Table {
 		};
 		let Build = quote! {
 			const fn #Build_Ident() -> [#Tuple; #Count] {
-				let mut Rows:[#Tuple; #Count] = [(#(#Defaults),*); #Count];
+				let mut Rows:[#Tuple; #Count] = [(#(#Defaults,)*); #Count];
 				let mut Index = 0usize;
 				while Index < #Count {
-					Rows[Index] = (#(#Accessors),*);
+					Rows[Index] = (#(#Accessors,)*);
 					Index += 1;
 				}
 				Rows

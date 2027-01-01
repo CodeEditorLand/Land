@@ -28,6 +28,13 @@
 //! - `Regex::Fn` MUST backslash-escape every regular-expression metacharacter
 //!   (`\ ^ $ . | ? * + ( ) [ ] { } /`) so a value matches literally inside a
 //!   JavaScript regex literal.
+//! - `Module::Fn(Sections)` MUST compose one generator module from typed
+//!   `Model::Module::Section` rows through `Model::Module::New` and print it
+//!   through `Machine::Entry::Render_Module::Fn`; `Section::*` MUST construct
+//!   sections from the canonical `Model::Declare` rows (`Import_Decl`,
+//!   `Type_Decl`, `Type_Member`, `Patch`) so generators never hand-print a
+//!   declaration wrapper; raw text sections are only authored headers,
+//!   comments and separators.
 //!
 //! ## Limits
 //!
@@ -39,8 +46,10 @@
 //! - `Program` normalises whitespace and comment placement; use
 //!   `TypeScript::Rewrite` span edits when authored bytes outside the changed
 //!   node must survive.
-//! - `Expression` prints an expression, not a statement; use `Program` or
-//!   `Machine` for declarations and modules.
+//! - `Expression` prints an expression, not a statement; use `Program`, the
+//!   `Module`/`Section` composer or `Machine` for declarations and modules.
+//! - `Module` renders without the tsrs gate; the shared write stage type-checks
+//!   each changed `.ts` at its real path. `Module` owns no second printer.
 
 pub mod CSS_String;
 
@@ -58,11 +67,15 @@ pub mod HTML_Text;
 
 pub mod JSON;
 
+pub mod Module;
+
 pub mod Node;
 
 pub mod Program;
 
 pub mod Regex;
+
+pub mod Section;
 
 pub mod String;
 
