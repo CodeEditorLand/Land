@@ -1014,28 +1014,6 @@ features = "FeatureCore,ReactorBackend"
 preset = "Sidecar"
 variant = "Mountain"
 
-[pair.swc-bundle]
-cargo_profile = "release"
-config = ".config/land/generated/profiles/swc-bundle.toml"
-alias = "land-swc-bundle"
-check_alias = "land-check-swc-bundle"
-package = "Mountain"
-alias_features = "FeatureCore"
-features = "FeatureCore"
-preset = "Bundled"
-variant = "Bundled/Workbench"
-
-[pair.swc-bundle-reactor]
-cargo_profile = "release"
-config = ".config/land/generated/profiles/swc-bundle-reactor.toml"
-alias = "land-swc-bundle-reactor"
-check_alias = "land-check-swc-bundle-reactor"
-package = "Mountain"
-alias_features = "FeatureCore,ReactorBackend"
-features = "FeatureCore,ReactorBackend"
-preset = "Bundled"
-variant = "Bundled/Workbench"
-
 [pair.web-browser]
 cargo_profile = "release"
 config = ".config/land/generated/profiles/web-browser.toml"
