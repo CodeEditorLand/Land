@@ -81,6 +81,239 @@ pub const Generator_Sections: &[&str] = &[
 	"walkthroughs",
 ];
 
+/// How Land delivers one `contributes` section: either the section has a typed
+/// row family compiled into a runtime owner, or only the raw `contributes`
+/// pass-through reaches the stock extension point that owns it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ContributionSectionRoute {
+	/// Typed rows exist for the section (and the raw contributes still reaches
+	/// the stock extension point unchanged).
+	Typed,
+
+	/// No typed row family is compiled; the stock extension point processes the
+	/// raw `contributes` entry directly.
+	Stock,
+}
+
+/// The closed set of `contributes` section keys the pinned upstream extension
+/// manifests declare. Keyed by the manifest `contributes` key itself: the key
+/// is an external upstream contract, and the set differs from the registered
+/// extension point ids (`Store::Interface::ExtensionPoint`), so classification
+/// uses the contributes key. An unclassified section fails the contribution
+/// fact gate instead of disappearing from coverage.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum ContributionSection {
+	Authentication,
+	Breakpoints,
+	ChatAgents,
+	ChatOutputRenderers,
+	ChatParticipants,
+	ChatPromptFiles,
+	ChatSessions,
+	ChatSkills,
+	ChatViewsWelcome,
+	Colors,
+	Commands,
+	Configuration,
+	ConfigurationDefaults,
+	ContinueEditSession,
+	CustomEditors,
+	Debuggers,
+	Grammars,
+	HTMLLanguageParticipants,
+	IconFonts,
+	Icons,
+	IconThemes,
+	InteractiveSession,
+	JSONValidation,
+	JSONValidationRegistry,
+	Keybindings,
+	LanguageModelChatProviders,
+	LanguageModelTools,
+	LanguageModelToolSets,
+	Languages,
+	LinkPresentationProviders,
+	MarkdownCodeBlockEditorProviders,
+	MarkdownMarkdownItPlugins,
+	MarkdownPreviewScripts,
+	MarkdownPreviewStyles,
+	MCPServerDefinitionProviders,
+	Menus,
+	NotebookRenderer,
+	Notebooks,
+	ProblemMatchers,
+	ProblemPatterns,
+	ProductIconThemes,
+	ResourceLabelFormatters,
+	SemanticTokenModifiers,
+	SemanticTokenScopes,
+	SemanticTokenTypes,
+	Snippets,
+	StatusBarItems,
+	Submenus,
+	TaskDefinitions,
+	Terminal,
+	TerminalQuickFixes,
+	Themes,
+	TypeScriptServerPlugins,
+	Views,
+	ViewsContainers,
+	ViewsWelcome,
+	Walkthroughs,
+}
+
+impl ContributionSection {
+	/// Every classified contributes section key, sorted by key.
+	pub const All: &'static [ContributionSection] = &[
+		Self::Authentication,
+		Self::Breakpoints,
+		Self::ChatAgents,
+		Self::ChatOutputRenderers,
+		Self::ChatParticipants,
+		Self::ChatPromptFiles,
+		Self::ChatSessions,
+		Self::ChatSkills,
+		Self::ChatViewsWelcome,
+		Self::Colors,
+		Self::Commands,
+		Self::Configuration,
+		Self::ConfigurationDefaults,
+		Self::ContinueEditSession,
+		Self::CustomEditors,
+		Self::Debuggers,
+		Self::Grammars,
+		Self::HTMLLanguageParticipants,
+		Self::IconFonts,
+		Self::Icons,
+		Self::IconThemes,
+		Self::InteractiveSession,
+		Self::JSONValidation,
+		Self::JSONValidationRegistry,
+		Self::Keybindings,
+		Self::LanguageModelChatProviders,
+		Self::LanguageModelTools,
+		Self::LanguageModelToolSets,
+		Self::Languages,
+		Self::LinkPresentationProviders,
+		Self::MarkdownCodeBlockEditorProviders,
+		Self::MarkdownMarkdownItPlugins,
+		Self::MarkdownPreviewScripts,
+		Self::MarkdownPreviewStyles,
+		Self::MCPServerDefinitionProviders,
+		Self::Menus,
+		Self::NotebookRenderer,
+		Self::Notebooks,
+		Self::ProblemMatchers,
+		Self::ProblemPatterns,
+		Self::ProductIconThemes,
+		Self::ResourceLabelFormatters,
+		Self::SemanticTokenModifiers,
+		Self::SemanticTokenScopes,
+		Self::SemanticTokenTypes,
+		Self::Snippets,
+		Self::StatusBarItems,
+		Self::Submenus,
+		Self::TaskDefinitions,
+		Self::Terminal,
+		Self::TerminalQuickFixes,
+		Self::Themes,
+		Self::TypeScriptServerPlugins,
+		Self::Views,
+		Self::ViewsContainers,
+		Self::ViewsWelcome,
+		Self::Walkthroughs,
+	];
+
+	/// The upstream manifest `contributes` key this variant classifies.
+	pub fn Key(self) -> &'static str {
+		match self {
+			Self::Authentication => "authentication",
+			Self::Breakpoints => "breakpoints",
+			Self::ChatAgents => "chatAgents",
+			Self::ChatOutputRenderers => "chatOutputRenderers",
+			Self::ChatParticipants => "chatParticipants",
+			Self::ChatPromptFiles => "chatPromptFiles",
+			Self::ChatSessions => "chatSessions",
+			Self::ChatSkills => "chatSkills",
+			Self::ChatViewsWelcome => "chatViewsWelcome",
+			Self::Colors => "colors",
+			Self::Commands => "commands",
+			Self::Configuration => "configuration",
+			Self::ConfigurationDefaults => "configurationDefaults",
+			Self::ContinueEditSession => "continueEditSession",
+			Self::CustomEditors => "customEditors",
+			Self::Debuggers => "debuggers",
+			Self::Grammars => "grammars",
+			Self::HTMLLanguageParticipants => "htmlLanguageParticipants",
+			Self::IconFonts => "iconFonts",
+			Self::Icons => "icons",
+			Self::IconThemes => "iconThemes",
+			Self::InteractiveSession => "interactiveSession",
+			Self::JSONValidation => "jsonValidation",
+			Self::JSONValidationRegistry => "jsonValidationRegistry",
+			Self::Keybindings => "keybindings",
+			Self::LanguageModelChatProviders => "languageModelChatProviders",
+			Self::LanguageModelTools => "languageModelTools",
+			Self::LanguageModelToolSets => "languageModelToolSets",
+			Self::Languages => "languages",
+			Self::LinkPresentationProviders => "linkPresentationProviders",
+			Self::MarkdownCodeBlockEditorProviders => "markdown.codeBlockEditorProviders",
+			Self::MarkdownMarkdownItPlugins => "markdown.markdownItPlugins",
+			Self::MarkdownPreviewScripts => "markdown.previewScripts",
+			Self::MarkdownPreviewStyles => "markdown.previewStyles",
+			Self::MCPServerDefinitionProviders => "mcpServerDefinitionProviders",
+			Self::Menus => "menus",
+			Self::NotebookRenderer => "notebookRenderer",
+			Self::Notebooks => "notebooks",
+			Self::ProblemMatchers => "problemMatchers",
+			Self::ProblemPatterns => "problemPatterns",
+			Self::ProductIconThemes => "productIconThemes",
+			Self::ResourceLabelFormatters => "resourceLabelFormatters",
+			Self::SemanticTokenModifiers => "semanticTokenModifiers",
+			Self::SemanticTokenScopes => "semanticTokenScopes",
+			Self::SemanticTokenTypes => "semanticTokenTypes",
+			Self::Snippets => "snippets",
+			Self::StatusBarItems => "statusBarItems",
+			Self::Submenus => "submenus",
+			Self::TaskDefinitions => "taskDefinitions",
+			Self::Terminal => "terminal",
+			Self::TerminalQuickFixes => "terminalQuickFixes",
+			Self::Themes => "themes",
+			Self::TypeScriptServerPlugins => "typescriptServerPlugins",
+			Self::Views => "views",
+			Self::ViewsContainers => "viewsContainers",
+			Self::ViewsWelcome => "viewsWelcome",
+			Self::Walkthroughs => "walkthroughs",
+		}
+	}
+
+	/// Classify one `contributes` section key; `None` means the key is outside
+	/// the closed set and fails the section gate.
+	pub fn From_Key(Key: &str) -> Option<Self> {
+		Self::All.iter().copied().find(|Each| Each.Key() == Key)
+	}
+
+	/// Whether a typed row family exists for this section.
+	pub fn Route(self) -> ContributionSectionRoute {
+		match self {
+			Self::Commands
+			| Self::Menus
+			| Self::Keybindings
+			| Self::Configuration
+			| Self::ConfigurationDefaults
+			| Self::Views
+			| Self::ViewsContainers
+			| Self::Languages
+			| Self::Grammars
+			| Self::Themes
+			| Self::IconThemes
+			| Self::ProductIconThemes => ContributionSectionRoute::Typed,
+
+			_ => ContributionSectionRoute::Stock,
+		}
+	}
+}
+
 /// Whether `Name` is a top-level directory the scanner never treats as an
 /// extension. The policy list is owned by the caller
 /// (`Common::Probe::ExtensionScan::Deny::DenyList`).
@@ -259,6 +492,26 @@ pub struct SectionRow {
 	pub Name: String,
 }
 
+/// One typed `contributes` section entry: the classified section key, the group
+/// key for object-grouped sections (`menus`, `views`, `viewsContainers`,
+/// `terminal`, `configuration`, `configurationDefaults`), the array index or
+/// group ordinal, the extracted entry identifier and the complete declared
+/// value verbatim. Arrays contribute one row per element, object-grouped
+/// sections one row per group key, and scalar sections one row, so the number
+/// of rows of a section equals its `SectionRow::Count`.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct SectionEntryRow {
+	pub Section: String,
+
+	pub Group: String,
+
+	pub Index: u32,
+
+	pub ID: String,
+
+	pub Value: Value,
+}
+
 /// One parsed and normalized extension manifest.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Manifest {
@@ -347,6 +600,8 @@ pub struct Manifest {
 	pub Themes: Vec<ThemeRow>,
 
 	pub Sections: Vec<SectionRow>,
+
+	pub SectionEntries: Vec<SectionEntryRow>,
 }
 
 fn Text(Value: &Value, Key: &str) -> Option<String> {
