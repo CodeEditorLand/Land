@@ -573,19 +573,7 @@
       "SHA256": "095dedb968525458fc109abe7469b9bab3335f8220ee667e457e59fccd13e43d",
       "Bytes": 3197
     },
-    {
-      "Path": ".config/land/generated/profiles/swc-bundle-reactor.toml",
-      "Kind": "File",
-      "SHA256": "8fd39c038a822bcfe6d0737282f38ef9de4f0432135bd664ac7c749c6dbdfea0",
-      "Bytes": 3349
-    },
-    {
-      "Path": ".config/land/generated/profiles/swc-bundle.toml",
-      "Kind": "File",
-      "SHA256": "b2f7b7813f0f798048c75cfc8d9624e0fce48016af1d2e0c693096a9de766f0d",
-      "Bytes": 3212
-    },
-    {
+        {
       "Path": ".config/land/generated/profiles/web-browser-reactor.toml",
       "Kind": "File",
       "SHA256": "655a340b3841f66ca6c60d69d2517f60f59fdd3d73ff1f6a04ded221483d8fdf",

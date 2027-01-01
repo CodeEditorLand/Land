@@ -126,8 +126,6 @@ Maintain Build --Variant Bundled/Workbench --Flavor Full+Bundled
 - [release-ipc-reactor](../Profiles/release-ipc-reactor.md)
 - [release-minimal](../Profiles/release-minimal.md)
 - [release-minimal-reactor](../Profiles/release-minimal-reactor.md)
-- [swc-bundle](../Profiles/swc-bundle.md)
-- [swc-bundle-reactor](../Profiles/swc-bundle-reactor.md)
 
 - [Build manual index](../README.md)
 - [All flavors](README.md)

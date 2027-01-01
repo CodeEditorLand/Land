@@ -923,14 +923,14 @@
 - Touched: Substrate/Hosted/Source/Toolchain/Test, Substrate/Hosted/Source/Policy/Test, Substrate/Reactor/Source/BestEffort/Test, Element/Common/Configuration/Source/Workbench/MessagePriority.rs, Element/Wind/Test/Route/**
 - Source: local family tables, hand-written MessagePriority enum+Default, legacy hand-mirror route subsets
 - Target: macro-owned ALL slices, Carrier::Define_Closed_Module! MessagePriority, canonical route projection parity (Profiles 48 == ProfileRoutes 48 keys, Overlays 17, ShellVariants 10) + canonical profile mappings
-- Canonical restatement: closed-family test loops consume macro-owned ALL slices via .iter().copied() (Hosted Toolchain/Policy, Reactor BestEffort); MessagePriority migrated from hand-written enum+Default to Carrier::Define_Closed_Module! (one owner for ALL/As_Str/From_Str/Default/serde/Ord); Wind route tests assert canonical projection parity (Profiles 48 == ProfileRoutes 48 keys, Overlays 17, ShellVariants 10) instead of legacy hand-mirror subsets; canonical profile mappings grove/server-node/sky/vine-grpc/oxc-bundle/swc-bundle/bundled added
+- Canonical restatement: closed-family test loops consume macro-owned ALL slices via .iter().copied() (Hosted Toolchain/Policy, Reactor BestEffort); MessagePriority migrated from hand-written enum+Default to Carrier::Define_Closed_Module! (one owner for ALL/As_Str/From_Str/Default/serde/Ord); Wind route tests assert canonical projection parity (Profiles 48 == ProfileRoutes 48 keys, Overlays 17, ShellVariants 10) instead of legacy hand-mirror subsets; canonical profile mappings grove/server-node/sky/vine-grpc/oxc-bundle/bundled added
 - Generalized: Define_Closed_Module!/Define_Closed_Enum! ALL slices + canonical route projection parity assertions
 - Reuse links: Hosted/Reactor closed-family tests -> Carrier::ClosedFamilyModel::Define_Closed_Module (DependsOn) macro-owned ALL slices, Wind route tests -> Common::Domain::Route::{Profiles,Overlays,Routes}/RouteShell::Table (DependsOn) canonical parity
 - Witness: 0 local family tables; MessagePriority single owner; Profiles 48 == ProfileRoutes 48 keys, Overlays 17, ShellVariants 10; canonical profile mappings added
 - Preserved: true
 - Travel: 4/4
 - Genetic distance: 0/4
-- Consolidations: macro-owned ALL slices, canonical profile mappings grove/server-node/sky/vine-grpc/oxc-bundle/swc-bundle/bundled
+- Consolidations: macro-owned ALL slices, canonical profile mappings grove/server-node/sky/vine-grpc/oxc-bundle/bundled
 - Deletions: local family tables, hand-written MessagePriority enum+Default, legacy hand-mirror route subsets
 - Owner: tests-behavior-owner
 - Follow-ups: 

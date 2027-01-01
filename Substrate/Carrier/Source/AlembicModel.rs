@@ -3863,7 +3863,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Target: "macro-owned ALL slices, Carrier::Define_Closed_Module! MessagePriority, canonical route projection parity (Profiles 48 == ProfileRoutes 48 keys, Overlays 17, ShellVariants 10) + canonical profile mappings",
 
-		CanonicalRestatement: "closed-family test loops consume macro-owned ALL slices via .iter().copied() (Hosted Toolchain/Policy, Reactor BestEffort); MessagePriority migrated from hand-written enum+Default to Carrier::Define_Closed_Module! (one owner for ALL/As_Str/From_Str/Default/serde/Ord); Wind route tests assert canonical projection parity (Profiles 48 == ProfileRoutes 48 keys, Overlays 17, ShellVariants 10) instead of legacy hand-mirror subsets; canonical profile mappings grove/server-node/sky/vine-grpc/oxc-bundle/swc-bundle/bundled added",
+		CanonicalRestatement: "closed-family test loops consume macro-owned ALL slices via .iter().copied() (Hosted Toolchain/Policy, Reactor BestEffort); MessagePriority migrated from hand-written enum+Default to Carrier::Define_Closed_Module! (one owner for ALL/As_Str/From_Str/Default/serde/Ord); Wind route tests assert canonical projection parity (Profiles 48 == ProfileRoutes 48 keys, Overlays 17, ShellVariants 10) instead of legacy hand-mirror subsets; canonical profile mappings grove/server-node/sky/vine-grpc/oxc-bundle/bundled added",
 
 		Generalized: "Define_Closed_Module!/Define_Closed_Enum! ALL slices + canonical route projection parity assertions",
 
@@ -3890,7 +3890,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 
 		Consolidations: &[
 			"macro-owned ALL slices",
-			"canonical profile mappings grove/server-node/sky/vine-grpc/oxc-bundle/swc-bundle/bundled",
+			"canonical profile mappings grove/server-node/sky/vine-grpc/oxc-bundle/bundled",
 		],
 
 		Deletions: &[

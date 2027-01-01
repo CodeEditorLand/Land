@@ -502,7 +502,7 @@ Element/Maintain/Target/release/Maintain Build --Profile debug-mountain
 
 The build profiles include `debug`, `debug-electron`, `debug-mountain`,
 `production`, `release`, `web-browser`, `bundler-preparation`, `oxc-bundle`,
-`swc-bundle`, plus aliases and route profiles such as `debug-electron-bundled`
+plus aliases and route profiles such as `debug-electron-bundled`
 and `debug-headless`. A variant build resolves the default profile for the shell
 when `--Profile` is omitted (`debug` for Browser/BrowserProxy/Node,
 `debug-electron` for Electron, `debug-mountain` otherwise).

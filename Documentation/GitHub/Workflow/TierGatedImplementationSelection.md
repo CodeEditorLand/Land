@@ -188,7 +188,7 @@ tables above show which set applies to each variable.
           workbench entry and tier set at build time.
         - `--Profile <name>` to build a configuration profile. Profiles include
           `debug`, `debug-electron`, `debug-mountain`, `production`, `release`,
-          `web-browser`, `bundler-preparation`, `oxc-bundle` and `swc-bundle`,
+          `web-browser`, `bundler-preparation`, `oxc-bundle`,
           plus route profiles such as `debug-electron-bundled` and
           `debug-headless`.
         - `--Flavor <name>[+<name>...]` to select `.env.Land.<name>` overlays,

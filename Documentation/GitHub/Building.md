@@ -283,7 +283,6 @@ view, not a hand table. Each profile names a preset; the preset fixes the
 | `release-minimal`         | `Minimal`             |
 | `release-server`          | `Server`              |
 | `release-sidecar`         | `Sidecar`             |
-| `swc-bundle`              | `Bundled`             |
 | `web-browser`             | `ServerBrowser`       |
 
 > The table above lists all 48 base profiles; every one has a `-reactor`

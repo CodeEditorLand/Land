@@ -24,7 +24,7 @@ workspace; [`Maintain`][Maintain] 💪🏻 owns generation (`Codegen Protocol`
 `OTLP`-only and a development opt-in; [`Vine`][Vine] 🌿 gRPC is loopback with a
 token and optional `TLS`; `Maintain Build` selects a `--Profile <name>` (for
 example `debug`, `debug-electron`, `production`, `release`, `web-browser`,
-`bundler-preparation`, `oxc-bundle`, `swc-bundle`, and route profiles such as
+`bundler-preparation`, `oxc-bundle`, and route profiles such as
 `debug-electron-bundled`) and a shell `--Variant <name>`.
 
 ---

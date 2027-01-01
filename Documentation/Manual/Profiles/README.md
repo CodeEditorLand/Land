@@ -109,8 +109,6 @@ A profile-only build uses the resolved profile environment. The shell's default 
 | <img src="../Assets/Icons/reactor/icon.png" width="28" height="28" alt="release-server-reactor icon" /> | [release-server-reactor](../Profiles/release-server-reactor.md) | `Server` | `Mountain` | `RustOnly` | Reactor | `release` |
 | <img src="../Assets/Icons/rustonly/icon.png" width="28" height="28" alt="release-sidecar icon" /> | [release-sidecar](../Profiles/release-sidecar.md) | `Sidecar` | `Mountain` | `RustOnly` | RustOnly | `release` |
 | <img src="../Assets/Icons/reactor/icon.png" width="28" height="28" alt="release-sidecar-reactor icon" /> | [release-sidecar-reactor](../Profiles/release-sidecar-reactor.md) | `Sidecar` | `Mountain` | `RustOnly` | Reactor | `release` |
-| <img src="../Assets/Icons/bundled/icon.png" width="28" height="28" alt="swc-bundle icon" /> | [swc-bundle](../Profiles/swc-bundle.md) | `Bundled` | `Bundled/Workbench` | `Full` + `Bundled` | Bundled | `release` |
-| <img src="../Assets/Icons/reactor/icon.png" width="28" height="28" alt="swc-bundle-reactor icon" /> | [swc-bundle-reactor](../Profiles/swc-bundle-reactor.md) | `Bundled` | `Bundled/Workbench` | `Full` + `Bundled` | Reactor | `release` |
 | <img src="../Assets/Icons/default/icon.png" width="28" height="28" alt="web-browser icon" /> | [web-browser](../Profiles/web-browser.md) | `ServerBrowser` | `Browser` | Default (no overlay) | Default | `release` |
 | <img src="../Assets/Icons/reactor/icon.png" width="28" height="28" alt="web-browser-reactor icon" /> | [web-browser-reactor](../Profiles/web-browser-reactor.md) | `ServerBrowser` | `Browser` | Default (no overlay) | Reactor | `release` |
 

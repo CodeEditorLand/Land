@@ -2819,38 +2819,6 @@ Declared = true
 Exists = true
 
 [[Artifacts]]
-Path = ".config/land/generated/profiles/swc-bundle-reactor.toml"
-Kind = "File"
-Owner = "Maintain"
-Crate = "LibraryMaintain"
-Host = "Maintain"
-Producer = "Maintain.Template"
-Storage = "CheckedIn"
-Format = "TOML"
-Freshness = "gate:TemplateCheck"
-Certificate = ""
-Gate = "TemplateCheck"
-Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = ".config/land/generated/profiles/swc-bundle.toml"
-Kind = "File"
-Owner = "Maintain"
-Crate = "LibraryMaintain"
-Host = "Maintain"
-Producer = "Maintain.Template"
-Storage = "CheckedIn"
-Format = "TOML"
-Freshness = "gate:TemplateCheck"
-Certificate = ""
-Gate = "TemplateCheck"
-Consumers = ["Maintain", "Maintain.FeatureConformance", "Maintain.FeatureCore", "Maintain.FeatureMatrix", "Maintain.KnowledgeDCE", "Maintain.Ownership", "Maintain.Template", "Maintain.Tools.TauriSurface"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
 Path = ".config/land/generated/profiles/web-browser-reactor.toml"
 Kind = "File"
 Owner = "Maintain"
@@ -7716,38 +7684,6 @@ Exists = true
 
 [[Artifacts]]
 Path = "Element/Mountain/permissions/profiles/release.toml"
-Kind = "File"
-Owner = "Maintain"
-Crate = "LibraryMaintain"
-Host = "Mountain"
-Producer = "Maintain.Tools.TauriSurface"
-Storage = "CheckedIn"
-Format = "TOML"
-Freshness = "certificate:Element/Mountain/Configuration/Generated/Tauri/Certificate.json"
-Certificate = ""
-Gate = "tauri-surface"
-Consumers = ["Maintain", "Maintain.Tools.TauriSurface", "Mountain"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/permissions/profiles/swc-bundle-reactor.toml"
-Kind = "File"
-Owner = "Maintain"
-Crate = "LibraryMaintain"
-Host = "Mountain"
-Producer = "Maintain.Tools.TauriSurface"
-Storage = "CheckedIn"
-Format = "TOML"
-Freshness = "certificate:Element/Mountain/Configuration/Generated/Tauri/Certificate.json"
-Certificate = ""
-Gate = "tauri-surface"
-Consumers = ["Maintain", "Maintain.Tools.TauriSurface", "Mountain"]
-Declared = true
-Exists = true
-
-[[Artifacts]]
-Path = "Element/Mountain/permissions/profiles/swc-bundle.toml"
 Kind = "File"
 Owner = "Maintain"
 Crate = "LibraryMaintain"

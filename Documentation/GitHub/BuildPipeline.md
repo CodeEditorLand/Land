@@ -348,7 +348,6 @@ The profiles mapped onto these presets are:
 | `release-minimal`         | `Minimal`             |
 | `release-server`          | `Server`              |
 | `release-sidecar`         | `Sidecar`             |
-| `swc-bundle`              | `Bundled`             |
 | `web-browser`             | `ServerBrowser`       |
 
 The table lists all 48 base profiles; each also has a `-reactor` variation, for
