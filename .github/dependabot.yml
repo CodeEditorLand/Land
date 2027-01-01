@@ -18,6 +18,10 @@ updates:
       schedule:
           interval: "daily"
       versioning-strategy: increase
+      ignore:
+          - dependency-name: "@codeeditorland/*"
+            versions:
+                - ">0.0.1"
 
     - package-ecosystem: "pip"
       directory: "/"
