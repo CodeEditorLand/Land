@@ -41,7 +41,7 @@ fn Round_Trip<T: Copy + std::fmt::Debug + PartialEq>(All: &[T], Label: impl Fn(T
 }
 
 #[test]
-fn Fn() {
+fn Round_Trip_And_Validate_Classification_Families() {
 	Round_Trip(TypeFamily::Enum::ALL, |Value| Value.As_Str(), TypeFamily::Enum::From_Str);
 
 	Round_Trip(TypeCategory::Enum::ALL, |Value| Value.As_Str(), TypeCategory::Enum::From_Str);

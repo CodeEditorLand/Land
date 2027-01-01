@@ -1,61 +1,56 @@
 # Lychee ignore list for Land repository.
 #
 # Every non-blank line that does not start with `#` is a Rust regular expression
-# appended to the `exclude` regex set from `.lychee.toml` (`--exclude`). Lychee
-# matches each expression anywhere in the normalized URL string, so the patterns
-# below match host or path fragments. URL normalization lowercases the scheme
-# and host but keeps path case, so `CodeEditorLand` stays capitalised in paths.
+# appended to the `exclude` regex set from `.lychee.toml` (`--exclude`). The
+# patterns below are anchored with explicit host/path boundaries, like the
+# `.lychee.toml` `exclude` list; lychee matches a pattern anywhere in the
+# normalized URL string when it is unanchored. URL normalization lowercases the
+# scheme and host but keeps path case, so `CodeEditorLand` stays capitalised in
+# paths.
 #
-# Loopback hosts, `mailto:` links and `example.com` are owned by the anchored
-# patterns in `.lychee.toml` `exclude`; do not duplicate them here.
+# Loopback hosts, `mailto:` links, RFC 2606 example domains and the reserved
+# `.test`, `.example`, `.invalid` and `.localhost` TLDs are owned by lychee's
+# built-in filters and `.lychee.toml`; do not duplicate them here.
 
 # GitHub shields.io badges are dynamic and may fail randomly
-https://img.shields.io/
+^https?://img\.shields\.io(:[0-9]+)?([/?#]|$)
 
-# editor.land is on grace hold - may not resolve
-https://editor.land
-https://www.editor.land
+# editor.land is on grace hold - may not resolve (apex and www)
+^https?://(www\.)?editor\.land(:[0-9]+)?([/?#]|$)
 
 # Internal/repo-local URLs that don't resolve
-https://documentation.editor.land
+^https?://documentation\.editor\.land(:[0-9]+)?([/?#]|$)
 
 # NLnet and NGI0 URLs (may be flaky)
-https://nlnet.nl
-https://ngi.eu
+^https?://nlnet\.nl(:[0-9]+)?([/?#]|$)
+^https?://ngi\.eu(:[0-9]+)?([/?#]|$)
 
-# GitHub last-commit badges use github.com API which may 429
-https://github.com/CodeEditorLand/
+# CodeEditorLand GitHub repository links are checked on purpose: the badges
+# are the img.shields.io entry above, and `.lychee.toml` `accept` allows 429.
 
 # BinaryRest (non-standard GitHub org)
-https://github.com/BinaryRest
+^https?://github\.com/BinaryRest([/?#]|$)
 
 # Rust docs domain (grace hold - not resolving)
-https://rust.documentation.editor.land
+^https?://rust\.documentation\.editor\.land(:[0-9]+)?([/?#]|$)
 
 # npmjs.com private packages return 403
-https://www.npmjs.com/package/@codeeditorland
+^https?://www\.npmjs\.com/package/@codeeditorland([/?#]|$)
 
 # npmjs.com rate-limits link checkers
-https://www.npmjs.com/package/effect
-https://www.npmjs.com/package/astro
-https://www.npmjs.com/package/@tauri-apps/api
-
-# Variation selectors and Unicode in URLs
+^https?://www\.npmjs\.com/package/effect([/?#]|$)
+^https?://www\.npmjs\.com/package/astro([/?#]|$)
+^https?://www\.npmjs\.com/package/@tauri-apps/api([/?#]|$)
 
 # PlayForm URLs (URL normalization lowercases the host)
-https://playform.cloud
+^https?://playform\.cloud(:[0-9]+)?([/?#]|$)
 
 # Placeholder hosts used in Rust tests/comments (lychee checks .rs)
-http://host/
-https://x/
-
-# Reserved example/test domains used in test fixtures
-example.invalid
-example.test
-no-such-host.invalid
+^https?://host(:[0-9]+)?([/?#]|$)
+^https?://x(:[0-9]+)?([/?#]|$)
 
 # Templated updater endpoint in .vscode/land-config.json (editor.land grace hold)
-https://releases.editor.land
+^https?://releases\.editor\.land(:[0-9]+)?([/?#]|$)
 
 # Code-signing timestamp endpoint in .vscode/land-config.json (not a documentation link)
-http://timestamp.digicert.com
+^https?://timestamp\.digicert\.com(:[0-9]+)?([/?#]|$)

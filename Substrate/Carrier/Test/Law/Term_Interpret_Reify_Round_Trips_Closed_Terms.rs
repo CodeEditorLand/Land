@@ -84,7 +84,7 @@ fn Closed_Terms() -> Vec<(Term, EntityKind::Enum)> {
 }
 
 #[test]
-fn Fn() {
+fn Interpret_Reify_And_Round_Trip_Closed_Terms() {
 	for (Term_Value, Kind) in Closed_Terms() {
 		assert!(Term_Value.Is_Closed());
 

@@ -30,7 +30,7 @@ fn Flow(ID:&str, Owner:&str, Transformation:AlembicTransformation::Enum, Travel:
 }
 
 #[test]
-fn Fn() {
+fn Measure_Alembic_Register_Benchmark_And_Monotonicity() {
 	let A = Flow("Flow:A", "owner-a", AlembicTransformation::Enum::Generalize, (4, 4), (0, 4), NoticeStatus::Enum::Implemented);
 	let B = Flow("Flow:B", "owner-b", AlembicTransformation::Enum::Consolidate, (2, 4), (1, 4), NoticeStatus::Enum::Implemented);
 	let Register = AlembicRegister::New().With(A.clone()).With(B.clone());

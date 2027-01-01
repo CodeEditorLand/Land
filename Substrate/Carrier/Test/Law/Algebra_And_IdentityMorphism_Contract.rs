@@ -20,7 +20,7 @@ use Carrier::{
 };
 
 #[test]
-fn Fn() {
+fn Report_Algebra_Arity_And_Map_Identity_Morphism() {
 	let Operation = OperationFields::Struct {
 		Name: String::from("Map"),
 		Kind: String::from("Morphism"),

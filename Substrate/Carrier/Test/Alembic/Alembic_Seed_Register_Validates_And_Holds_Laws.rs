@@ -15,7 +15,7 @@ use std::collections::BTreeSet;
 use Carrier::{AlembicTransformation, LawFamily, LawKind, Seed_Flows, Seed_Register};
 
 #[test]
-fn Fn() {
+fn Validate_Alembic_Seed_Register_And_Hold_Laws() {
 	let Flows = Seed_Flows();
 	let Register = Seed_Register();
 	assert!(!Flows.is_empty());

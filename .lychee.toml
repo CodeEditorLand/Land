@@ -15,13 +15,10 @@ extensions = [
 # Values are Rust regular expressions matched anywhere in the normalized link
 # URL string (scheme and host are lowercased, path case is preserved), so every
 # host and path boundary is anchored explicitly and literal dots are escaped.
+# Loopback hosts/addresses and RFC 2606 example domains are owned by lychee's
+# built-in filters below instead of regexes.
 exclude = [
-	# Local development links: loopback hosts on either scheme and any port.
-	"^https?://localhost(:[0-9]+)?([/?#]|$)",
-	"^https?://127\\.0\\.0\\.1(:[0-9]+)?([/?#]|$)",
-	"^https?://\\[::1\\](:[0-9]+)?([/?#]|$)",
-
-	# Email links
+	# Email links (`mailto:` is also skipped by the scheme filter below)
 	"^mailto:",
 
 	# Internal rust-doc links: aggregate `Documentation/Rust` and per-Element
@@ -40,13 +37,20 @@ exclude = [
 	# Cargo build artifacts: `target/debug/build` (root `Target` and lowercase
 	# `target` Cargo workspaces)
 	"(^|/)(target|Target)/debug/build([/?#]|$)",
-
-	# Placeholder/example links
-	"^https?://([^/?#]*\\.)?example\\.com(:[0-9]+)?([/?#]|$)",
 ]
 
-# Only check `https` and `http` links; local `file` and `mailto` links are
-# skipped by the scheme filter before URL exclusions apply.
+# Loopback hosts and addresses (127.0.0.0/8, ::1, localhost) through lychee's
+# built-in filter. RFC 2606 example domains (example.com, example.org,
+# example.net, example.edu) and the reserved `.test`, `.example`, `.invalid`
+# and `.localhost` TLDs are excluded by lychee's built-in example-domain
+# filter.
+exclude_loopback = true
+
+# Only check `https` and `http` links. Lychee applies this scheme filter before
+# URL exclusions, so local `file://` links and `mailto:` links are skipped; the
+# path patterns in `exclude` only match http(s) URLs that contain those path
+# segments, and `exclude_path` below keeps generated trees out of input
+# discovery.
 scheme = ["https", "http"]
 
 # Request timeout in seconds

@@ -77,7 +77,7 @@ fn Probe() -> TypeDescriptor {
 }
 
 #[test]
-fn Fn() {
+fn Build_Descriptor_And_Refuse_Invalid_Rows() {
 	let Descriptor = Probe();
 
 	assert_eq!(Descriptor.NoticeID, "Type:Probe");

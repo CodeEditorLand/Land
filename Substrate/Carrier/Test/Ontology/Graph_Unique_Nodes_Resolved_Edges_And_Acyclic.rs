@@ -45,7 +45,7 @@ fn Notice_Type() -> TypeDescriptor {
 }
 
 #[test]
-fn Fn() {
+fn Build_Graph_With_Unique_Nodes_Resolved_Edges_And_Acyclic() {
 	let Empty = TypeGraph::New();
 
 	assert!(Empty.Validate().is_ok());

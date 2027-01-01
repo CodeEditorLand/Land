@@ -12,7 +12,7 @@ use std::collections::BTreeSet;
 use Carrier::{LawFamily, LawKind};
 
 #[test]
-fn Fn() {
+fn Round_Trip_Law_Kind_Codes_And_Families() {
 	let mut Codes = BTreeSet::new();
 
 	let mut Families = BTreeSet::new();

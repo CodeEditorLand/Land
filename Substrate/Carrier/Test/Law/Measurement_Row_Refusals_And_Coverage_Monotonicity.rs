@@ -21,7 +21,7 @@ use Carrier::{
 };
 
 #[test]
-fn Fn() {
+fn Refuse_Invalid_Measurement_Rows_And_Measure_Coverage_Monotonicity() {
 	let Valid = New_Coverage("Coverage:valid", ContainerCount::New(2), ContainerCount::New(4))
 		.expect("valid coverage");
 

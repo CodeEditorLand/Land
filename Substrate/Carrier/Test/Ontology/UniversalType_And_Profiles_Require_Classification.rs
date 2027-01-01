@@ -37,7 +37,7 @@ fn Descriptor() -> TypeDescriptor {
 }
 
 #[test]
-fn Fn() {
+fn Require_Classification_For_Universal_Type_And_Profiles() {
 	let Descriptor = Descriptor();
 
 	let View = UniversalType::New(Descriptor.clone());

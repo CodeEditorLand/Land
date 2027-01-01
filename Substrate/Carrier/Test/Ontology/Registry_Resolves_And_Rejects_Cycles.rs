@@ -66,7 +66,7 @@ fn Notice_Type() -> TypeDescriptor {
 }
 
 #[test]
-fn Fn() {
+fn Resolve_Registry_And_Reject_Cycles() {
 	let Empty = TypeRegistry::New();
 
 	assert!(Empty.Is_Empty());

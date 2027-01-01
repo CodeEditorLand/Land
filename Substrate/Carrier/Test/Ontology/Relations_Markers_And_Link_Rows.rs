@@ -31,7 +31,7 @@ use Carrier::{
 use Carrier::Ontology::Validation::Validate_Relation_Row;
 
 #[test]
-fn Fn() {
+fn Validate_Relation_Markers_And_Link_Rows() {
 	let mut Labels = BTreeSet::new();
 
 	for Relation in TypeRelation::Enum::ALL {
