@@ -64,3 +64,57 @@ fn Fn() {
 
 	assert_eq!(Printed, "const Answer = 7;\n");
 }
+
+#[test]
+fn Module_Composer_Renders_Typed_Sections() {
+	use Syntactic::TypeScript::{Emit, Model};
+	let Sections = vec![
+		Emit::Section::Text("// header\n\n"),
+		Emit::Section::Import(&["Notice"], "./Container.js", false),
+		Emit::Section::Type_Alias(
+			"Answer",
+			true,
+			Model::Type::TypeScriptModelEnum::Named(String::from("number")),
+		),
+		Emit::Section::Interface(
+			"Row",
+			true,
+			&[],
+			vec![Emit::Section::Member(
+				"Value",
+				Model::Type::TypeScriptModelEnum::Named(String::from("string")),
+				false,
+			)],
+		),
+		Emit::Section::Const(
+			"COUNT",
+			true,
+			None,
+			None,
+			Model::Value::ModelValueEnum::Number(3.0),
+		),
+	];
+	let Text = Emit::Module::Fn(Sections).expect("typed module renders");
+	assert!(Text.contains("// header"), "{Text}");
+	assert!(Text.contains("import { Notice } from \"./Container.js\";"), "{Text}");
+	assert!(Text.contains("export type Answer = number;"), "{Text}");
+	assert!(Text.contains("export interface Row"), "{Text}");
+	assert!(Text.contains("Value: string;"), "{Text}");
+	assert!(Text.contains("export const COUNT = 3;"), "{Text}");
+	let Duplicate = vec![
+		Emit::Section::Type_Alias(
+			"Same",
+			true,
+			Model::Type::TypeScriptModelEnum::Named(String::from("number")),
+		),
+		Emit::Section::Type_Alias(
+			"Same",
+			true,
+			Model::Type::TypeScriptModelEnum::Named(String::from("string")),
+		),
+	];
+	assert!(
+		Emit::Module::Fn(Duplicate).is_err(),
+		"duplicate declaration names are refused"
+	);
+}
