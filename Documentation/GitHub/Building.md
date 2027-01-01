@@ -244,12 +244,15 @@ view, not a hand table. Each profile names a preset; the preset fixes the
 | `debug-electron`          | `Electron`            |
 | `debug-electron-bundled`  | `Electron`            |
 | `debug-embedded`          | `Embedded`            |
+| `debug-grove`             | `Grove`               |
+| `debug-grove-web`         | `GroveWeb`            |
 | `debug-headless`          | `Headless`            |
 | `debug-ipc`               | `IPC`                 |
 | `debug-minimal`           | `Minimal`             |
 | `debug-mountain`          | `Sidecar`             |
 | `debug-remote`            | `Remote`              |
 | `debug-server`            | `Server`              |
+| `debug-server-node`       | `ServerNode`          |
 | `debug-sessions-bundled`  | `Bundled`             |
 | `debug-sidecar`           | `Sidecar`             |
 | `debug-sky`               | [`Sky`][Sky] 🌌       |
@@ -262,17 +265,23 @@ view, not a hand table. Each profile names a preset; the preset fixes the
 | `production`              | `Sidecar`             |
 | `production-bundled`      | `Bundled`             |
 | `production-embedded`     | `Embedded`            |
+| `production-grove`        | `Grove`               |
+| `production-grove-web`    | `GroveWeb`            |
 | `production-headless`     | `Headless`            |
 | `production-ipc`          | `IPC`                 |
 | `production-minimal`      | `Minimal`             |
 | `production-remote`       | `Remote`              |
 | `production-server`       | `Server`              |
+| `production-server-node`  | `ServerNode`          |
 | `production-sidecar`      | `Sidecar`             |
 | `production-sky`          | [`Sky`][Sky] 🌌       |
 | `production-worker`       | [`Worker`][Worker] 🍩 |
 | `release`                 | `Sidecar`             |
 | `release-embedded`        | `Embedded`            |
 | `release-ipc`             | `IPC`                 |
+| `release-minimal`         | `Minimal`             |
+| `release-server`          | `Server`              |
+| `release-sidecar`         | `Sidecar`             |
 | `swc-bundle`              | `Bundled`             |
 | `web-browser`             | `ServerBrowser`       |
 
@@ -672,7 +681,7 @@ Release order on macOS: `Maintain Build` -> `Maintain Script Sign` ->
 `Maintain Build` -> `Maintain Script Sign` -> `Maintain Script Updater`. The
 updater step reads the product version from `Element/Mountain/tauri.conf.json`.
 
-### Release workflow 📦
+### Release Artifact Workflow 📦
 
 1. `Maintain Build` produces the platform bundles under
    `Element/Mountain/Target/<BundleLevel>/bundle/`.
@@ -689,9 +698,11 @@ updater step reads the product version from `Element/Mountain/tauri.conf.json`.
    `signature`).
 5. Set `LAND_UPDATER_BASE_URL` (required) so manifest download links resolve;
    optionally set `LAND_UPDATER_NOTES`. Set `LAND_UPDATER_PUBLISH_DIR` to stage
-   `latest.json`, every artefact and every `.sig` locally. Remote upload
-   (`GitHub Releases`, `S3`, a `CDN`) remains the release pipeline's step;
-   [`Maintain`][Maintain] 💪🏻 performs no network upload.
+   `latest.json`, every artefact and every `.sig` locally. Attaching those files
+   to the release channel for the built profile is a separate step;
+   [`Maintain`][Maintain] 💪🏻 performs no network upload, and the repository
+   checks in no release-upload workflow. See
+   [ReleaseChannels.md](ReleaseChannels.md).
 6. The in-app updater ([Air][Air] 🪁) reads the manifest, verifies the published
    SHA-256 when present, verifies the Ed25519 package signature against
    `LAND_UPDATE_PUBLIC_KEY` (a signed package fails closed when that key is
@@ -717,8 +728,16 @@ upload backend.
 
 The repository's `.github/workflows/` holds `Auto.yml` (a scheduled auto-commit
 job), `GitHub.yml` (issue and pull-request assignment) and `Dependabot.yml`. It
-does not define a build workflow. Builds run through
+does not define a build or release workflow. Builds run through
 `Maintain Build --Variant <name>` or `Maintain Build --Profile <name>`.
+
+The checked-in workflows do not publish releases or upload release assets.
+Releases are durable channels: 96 GitHub releases, one for each generated
+profile, tagged with the exact profile name and titled `Land - <profile>`. They
+are published with zero assets, and built binaries and application assets are
+attached later to the same release; release names are not date-based or
+version-based, and a new build does not create a new release. See
+[ReleaseChannels.md](ReleaseChannels.md).
 
 Production overlays are activated when `NODE_ENV=production` or the `Profile`
 contains `release`; the overlay files are `.env.Land.Production` and its
@@ -736,6 +755,8 @@ per-domain counterparts (`.env.Land.Production.Node`,
 - [`BuildMatrix.md`](BuildMatrix.md) - Full build variant matrix
 - [`BuildPipeline.md`](BuildPipeline.md) - Build stages, env propagation and
   artifact layout
+- [`ReleaseChannels.md`](ReleaseChannels.md) - GitHub release channels, tags,
+  titles and asset attachment
 - [`EnvironmentVariables.md`](EnvironmentVariables.md) - Complete env var
   reference
 - [`Shim.md`](Shim.md) - Build-shim boot sequence and hook layers
