@@ -135,11 +135,24 @@ for status-bar static entries (startup replay), output visibility
 (reveal/close/dispose report the remaining visible channel), webview
 `$onMissingCsp` (HTML scan), `$onDidChangeActiveNativeWindowHandle` (window
 focus events), `$acceptWorkspaceFolderLocations` (folder locations request and
-folder updates) and local-task problem-matcher start/end; share,
-text-search-result and ext-host task-resolver helpers have no
-[Mountain][Mountain] ⛰️ sender and document that limit, while canonical-URI has
-a sender (`WorkspaceProvider.ProvideCanonicalURI`) and the edit-session-identity
-callbacks are sent from `AnnounceWorkspaceFolderIdentity` on folder additions.
+folder updates), canonical-URI (`WorkspaceProvider.ProvideCanonicalURI`) and
+`$handleTextSearchResult`: the `findTextInFiles` generic-request handler (the
+Relay wire of `MainThreadWorkspaceShape.$startTextSearch`, owned by the Mountain
+`RPC/Cocoon/CocoonService/Protocol/GenericRequest/FindTextInFiles.rs` handler)
+runs Mountain's `TextSearch` and streams one
+`{ requestId, result: IFileMatch }` notification per matched file to
+`ExtHostWorkspace$handleTextSearchResult`, answering the `ITextSearchComplete`
+shape. The remaining callbacks are stock-renderer/runtime-owned rather than
+missing [Mountain][Mountain] ⛰️ senders: `MainThreadTask` calls
+`$resolveTask`/`$resolveVariables`/`$findExecutable`/`$jsonTasksSupported` on the
+native raw path and Sky's non-native task bridge reaches `$resolveVariables`/
+`$findExecutable` through Cocoon's dynamic `cocoon:request` bridge (Mountain's
+`tasks:*` family is Node-tier with no native task resolver); the workbench
+`ITaskService` and Sky task bridge own the problem-matcher notifications; and
+`MainThreadShare` owns `$provideShare` (Rest's telemetry-consent rewrite forces
+`workbench.experimental.share.enabled` off and Mountain stores the share
+registrations only). The edit-session-identity callbacks are sent from
+`AnnounceWorkspaceFolderIdentity` on folder additions.
 Main-window focus/active state is tracked: `WorkspaceState::SetWindowFocused`
 records Tauri `WindowEvent::Focused` events,
 `Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle/Close.rs` sends
