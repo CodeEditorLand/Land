@@ -85,13 +85,27 @@ migration manifest at `Substrate/Carrier/Source/Ontology/Migration.rs` +
 - **Framework models.** `Substrate/Carrier/Source/MeasureRowModel.rs` and
   `SchemaModel.rs` own the measurement law algebra and measurement rows;
   `LawModel.rs` owns the closed `LawFamily`/`LawKind` registry (`C1`-`C6`,
-  `L1`-`L14`, `N1`-`N8`) with `LawRow`/`LawViolation`/`Law_Coverage`;
+  `L1`-`L14`, `N1`-`N8`, `A1`-`A8`; 36 laws) with
+  `LawRow`/`LawViolation`/`Law_Coverage`;
   `TermModel.rs` owns `Term` syntax and `Interpret`/`Reify_Entity`/`Morphism`;
   `ConnectorModel.rs` owns `Connector`/`Projection` descriptors (boundary stays
 `Hosted::Boundary::Descriptor`). The Maintain telemetry crate and CLI verb are
 `TelemetryStack`; the root compose directory is `TelemetryStack/`; the
 Option-like kernel row is `Kernel::Optional`; telemetry stack rows and
 documents use the `TelemetryStack` name.
+- **Alembic register owners.** `Substrate/Carrier/Source/AlembicModel.rs` owns
+  `AlembicFlow`/`AlembicRegister`/`AlembicBenchmark`/`AlembicBenchmarkReport`/
+  `AlembicTransformation`, `Seed_Register()` and laws A1-A8;
+  `Substrate/Store/Source/Derived/Alembic.rs` owns the derived persistence
+  (`AlembicFlow` codec tag 22 / `DerivedAlembicFlow`;
+  `AlembicBenchmarkReport` codec tag 23 / `DerivedAlembicBenchmarkReport`;
+  `Rows`/`Publish`/`Read`/`Read_Report` and row codecs);
+  `Element/Maintain/CodegenFramework/Source/AlembicRegister.rs` + the
+  `Maintain.Codegen.Alembic` GeneratorRegistry row (verb `Alembic`, operation
+  order 27) own `Documentation/GitHub/AlembicRegister.md` and the TypeScript
+  mirrors `Element/Common/TypeScript/{Interface,Function}/Alembic.ts`; Maintain
+  Validate validator `alembic-register` and named Gate `AlembicRegisterCheck`
+  own the law, single-owner and freshness enforcement.
 
 ## Canonical owners
 

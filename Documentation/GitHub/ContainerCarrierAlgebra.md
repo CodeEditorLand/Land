@@ -256,8 +256,12 @@ migration in dependency order; there is no blanket lexical rename.
   `Table::Derived::Container` / `DerivedContainer` (`Land.Derived.Container/1`,
   codec tag 19 unchanged). Derived kinds include `SelfSolutionCertificate`
   (`DerivedSelfSolutionCertificate`, codec tag 21, schema tag
-  `Land.Derived.SelfSolutionCertificate/1`, producer `Maintain.SelfSolution`), so
-  `Derived::Kind::All` has 26 kinds. Family tables, metadata rows, derived
+  `Land.Derived.SelfSolutionCertificate/1`, producer `Maintain.SelfSolution`),
+  `AlembicFlow` (`DerivedAlembicFlow`, codec tag 22, schema tag
+  `Land.Derived.AlembicFlow/2`, producer `Maintain.Codegen.Alembic`) and
+  `AlembicBenchmarkReport` (`DerivedAlembicBenchmarkReport`, codec tag 23,
+  schema tag `Land.Derived.AlembicBenchmarkReport/2`, producer
+  `Maintain.Codegen.Alembic`), so `Derived::Kind::All` has 26 kinds. Family tables, metadata rows, derived
   metadata/digest rows, shard manifests and stage caches are canonical typed
   binary LTF1 via `Tabular::Record::Codec` (`Encode_Value`/`Decode_Value`) and
   `Store::Foundation::Metadata`; legacy JSON stays readable until rewritten,
@@ -298,6 +302,27 @@ The canonical framework models live in `Substrate/Carrier/Source/`:
   (`AlembicFlowSubject`, `AlembicRegisterKind`, `AlembicBenchmarkReportKind`) are
   registered in `Ontology::KindSeed`; behavior contracts live in
   `Substrate/Carrier/Test/Alembic.rs` + `Test/Alembic/**`.
+  Persistence: `Store::Derived::Alembic`
+  (`Substrate/Store/Source/Derived/Alembic.rs`) projects the register into typed
+  `AlembicFlow` (codec tag 22, table `DerivedAlembicFlow`) and
+  `AlembicBenchmarkReport` (codec tag 23, table `DerivedAlembicBenchmarkReport`)
+  rows through `Rows`/`Publish`/`Read`/`Read_Report`/`Flow_Row`/`Report_Row`/
+  `Flow_From_Row`/`Report_From_Row`/`Register_From_Rows`/`Report_From_Rows`/
+  `Encode_Relation`/`Decode_Relation`, and
+  `Substrate/Store/Test/Derived/alembic_register_round_trip.rs` proves the
+  publish/read round trip and laws. Generation:
+  `CodegenFramework::AlembicRegister`
+  (`Element/Maintain/CodegenFramework/Source/AlembicRegister.rs`) renders
+  `Documentation/GitHub/AlembicRegister.md`,
+  `Element/Common/TypeScript/Interface/Alembic.ts` and
+  `Element/Common/TypeScript/Function/Alembic.ts`; the
+  `Maintain.Codegen.Alembic` GeneratorRegistry row (verb `Alembic`, operation
+  order 27, `CodegenCheck` gate) writes them and they are generated, never
+  hand-edited. Enforcement: Maintain Validate validator `alembic-register`
+  (Alembic laws A1-A8, benchmark validation/alignment, disjoint-set ratio
+  additivity, measure/benchmark/report equality, single-owner scan and
+  projection freshness) plus named Gate `AlembicRegisterCheck`; the closed law
+  registry stays 36 laws (`C1`-`C6` + `L1`-`L14` + `N1`-`N8` + `A1`-`A8`).
 - `ContractModel.rs`: closed-family and registry contract coverage:
   `Contract_Required_Laws`, `Closed_Family_Contract_Rows`,
   `Functionality_Contract_Rows`, `Contract_Law_Rows`, `Contract_Coverage`,

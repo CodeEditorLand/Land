@@ -23,7 +23,16 @@ registers every Substrate Kind marker as a classified `TypeDescriptor` row
 (including the Alembic markers `AlembicFlowSubject`, `AlembicRegisterKind` and
 `AlembicBenchmarkReportKind`), `AlembicModel` owns `AlembicFlow`/`AlembicRegister`/
 `AlembicBenchmark`/`AlembicBenchmarkReport`/`AlembicTransformation` and Alembic
-laws A1-A8 (36 closed laws total). Each converted Substrate crate exposes its
+laws A1-A8 (36 closed laws total). `Store::Derived::Alembic`
+(`Substrate/Store/Source/Derived/Alembic.rs`) persists the Alembic register as
+the derived kinds `AlembicFlow` (codec tag 22, table `DerivedAlembicFlow`,
+schema `Land.Derived.AlembicFlow/2`) and `AlembicBenchmarkReport` (codec tag 23,
+table `DerivedAlembicBenchmarkReport`, schema
+`Land.Derived.AlembicBenchmarkReport/2`), both produced by
+`Maintain.Codegen.Alembic`; Maintain Validate `alembic-register` and Gate
+`AlembicRegisterCheck` enforce the laws and freshness of the generated
+`Documentation/GitHub/AlembicRegister.md` and
+`Element/Common/TypeScript/{Interface,Function}/Alembic.ts` mirrors. Each converted Substrate crate exposes its
 canonical `Container` rows through `Source/Carrier.rs` (`Composite`,
 `Compositional`, `Console`, `Constructive`, `Eliminate`, `Factory`,
 `Operational`, `Projective`, `Pulse`, `Reactive` and `Spatial`); record-shaped
