@@ -45,6 +45,8 @@ pub mod FactScan;
 
 pub mod FactSnapshot;
 
+pub mod FeatureArea;
+
 pub mod LifecyclePhase;
 
 pub mod PackageReach;

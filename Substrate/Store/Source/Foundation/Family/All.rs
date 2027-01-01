@@ -125,6 +125,7 @@ pub fn Fn() -> Vec<Tabular::Record::Descriptor::RecordDescriptor> {
 		crate::Upstream::ContributionMeta::Descriptor(),
 		crate::Upstream::FactScan::Descriptor(),
 		crate::Upstream::FactSnapshot::Descriptor(),
+		crate::Upstream::FeatureArea::Descriptor(),
 		crate::Upstream::VSCodeAPI::Descriptor(),
 		crate::Upstream::VSCodeDTS::Descriptor(),
 		crate::Upstream::VSCodeDTSSurface::Descriptor(),

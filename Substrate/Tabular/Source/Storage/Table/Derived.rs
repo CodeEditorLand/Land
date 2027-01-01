@@ -27,6 +27,10 @@ pub mod DecisionPolicy;
 
 pub mod FeatureGraph;
 
+pub mod FeatureArea;
+
+pub mod FeatureCoverage;
+
 pub mod ContributionGraphReport;
 
 pub mod ContributionRegistry;
