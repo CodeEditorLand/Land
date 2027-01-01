@@ -119,6 +119,7 @@ members = [
 	"Element/Maintain/DocumentationCore",
 	"Element/Maintain/Facts",
 	"Element/Maintain/FeatureCore",
+	"Element/Maintain/FeatureCoverage",
 	"Element/Maintain/FeatureMatrix",
 	"Element/Maintain/Fixture",
 	"Element/Maintain/Format",
@@ -262,6 +263,7 @@ DocumentationCore = { path = "Element/Maintain/DocumentationCore" }
 Echo = { path = "Element/Echo" }
 Facts = { path = "Element/Maintain/Facts" }
 FeatureCore = { path = "Element/Maintain/FeatureCore" }
+FeatureCoverage = { path = "Element/Maintain/FeatureCoverage" }
 FeatureMatrix = { path = "Element/Maintain/FeatureMatrix" }
 Fixture = { path = "Element/Maintain/Fixture" }
 Format = { path = "Element/Maintain/Format" }
