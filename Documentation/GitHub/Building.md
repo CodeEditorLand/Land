@@ -23,6 +23,8 @@ Builds are single-Variant through `Maintain Build --Variant <name>` or
 > per-build reference. It is rendered from the live route, flavor and icon
 > tables and covers all 96 generated build profiles (48 base route profiles plus
 > 48 `-reactor` variations), 10 shell variants and every flavor icon.
+> Each of the 96 profiles has one GitHub release channel; see
+> [ReleaseChannels.md](ReleaseChannels.md).
 
 This document covers:
 
@@ -274,9 +276,11 @@ view, not a hand table. Each profile names a preset; the preset fixes the
 | `swc-bundle`              | `Bundled`             |
 | `web-browser`             | `ServerBrowser`       |
 
-> The table above lists the authored base profiles; the generated
+> The table above lists all 48 base profiles; every one has a `-reactor`
+> variation, giving the 96 generated profiles. The generated
 > [`Build Manual`](../Manual/README.md) lists every profile, preset and
-> configured extra from the canonical `Routes`/`Profiles` owners.
+> configured extra from the canonical `Routes`/`Profiles` owners, and
+> [ReleaseChannels.md](ReleaseChannels.md) describes the release-channel rules.
 
 `debug-electron-bundled`, `debug-headless`, `production-embedded` and the other
 route profiles are profiles that resolve to a route preset; they are not the
@@ -296,11 +300,26 @@ composition with `RustOnly`, `NodeFirst`, `Full`, `Bundled`, `Default`,
 cache/timing switch. See the generated
 [`Reactor and Proactor cores`](../Manual/Reactor.md) manual page.
 
-### Release Profiles ⚙️
+### GitHub Release Channels
 
-The release profiles are `production`, `release`, and `web-browser` (plus the
-`production-*` and `release-*` route profiles). Their `RUST_LOG` values come
-from the matching profiles in `.vscode/land-config.json`:
+Every generated profile has one durable GitHub release: **96** releases, one
+for each of the 48 base profiles and its 48 `-reactor` variations. The release
+tag is the exact profile name, for example `debug-electron-bundled-reactor`, and
+the title is `Land - <profile>`. Each release is published with zero assets, and
+built binaries and application assets are attached later to that same release.
+Release names are not date-based or version-based, and a new build does not
+create a new release. `--Variant`, `--Flavor`, route presets and generated
+`cargo land-<profile>` aliases select a build but are not release channels. See
+[ReleaseChannels.md](ReleaseChannels.md).
+
+### Production and Release-Mode Profiles ⚙️
+
+The profiles with release-mode build settings are `production`, `release`, and
+`web-browser` (plus the `production-*` and `release-*` route profiles). Those
+names describe build settings, not a separate release-channel tier: every
+generated profile, including the debug/development and `bundler-preparation`
+profiles, has its own GitHub release channel. Their `RUST_LOG` values come from
+the matching profiles in `.vscode/land-config.json`:
 
 | Profile       | `RUST_LOG` |
 | ------------- | ---------- |
@@ -623,8 +642,11 @@ Environment:
   at; the script refuses when it is unset.
 - `LAND_UPDATER_PUBLISH_DIR` stages `latest.json`, every artefact and every
   `.sig` into a local directory; when unset the manifest stays in
-  `bundle/updater/`. Remote upload (`GitHub Releases`, `S3`, a `CDN`) is the
-  release pipeline's step and is not performed by [`Maintain`][Maintain] 💪🏻.
+  `bundle/updater/`. Remote upload (`GitHub Releases`, `S3`, a `CDN`) is not
+  performed by [`Maintain`][Maintain] 💪🏻. The repository checks in no
+  release-upload workflow or upload command; attaching the staged files to the
+  profile's existing GitHub release is a separate step (see
+  [ReleaseChannels.md](ReleaseChannels.md)).
 - `LAND_UPDATER_NOTES` becomes the manifest's `notes` field (optional).
 
 Verification: the `package` and `verify` hooks of the export pipeline verify
