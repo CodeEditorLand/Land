@@ -160,8 +160,5 @@ cargo_profile = "release"
 [pair.release-sidecar]
 cargo_profile = "release"
 
-[pair.swc-bundle]
-cargo_profile = "release"
-
 [pair.web-browser]
 cargo_profile = "release"
