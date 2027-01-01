@@ -5,6 +5,14 @@
 //! - `Fact`: the complete parsed `extHost.protocol.ts` fact as typed rows:
 //!   channels, shapes, shape method signatures, aliases, the proxy order,
 //!   declared proxies and inventory counts.
+//! - `Fact::Shape_Heritage_Chain(<Shape>) -> Vec<String>`: the ordered
+//!   `Extends` heritage interface names of one shape (depth-first, cycles
+//!   stopped, unresolved imported names kept in order).
+//! - `Fact::Effective_Shape_Methods(<Shape>)`: the shape's declared method rows
+//!   in declared order followed by inherited method rows from its heritage
+//!   chain (own declarations win, first heritage declaration wins).
+//! - `Fact::Declaring_Shape(<Shape>, <Method>) -> Option<String>`: the shape
+//!   itself for a declared method, else the heritage interface declaring it.
 //! - `Read(<Store>) -> Result<Fact, String>`: reads every protocol family from
 //!   `Target/Knowledge.redb`; a store without the inventory row is refused (the
 //!   fact was never published), never replaced by empty tables.
@@ -85,6 +93,88 @@ impl Fact {
 	pub fn Proxy_Order_Names(&self) -> Vec<String> {
 		self.ProxyOrder.iter().map(|Each| Each.Name.clone()).collect()
 	}
+
+	/// The ordered heritage interface names of one shape: each `Extends` name
+	/// in source order followed by its own heritage depth-first, cycles stopped.
+	pub fn Shape_Heritage_Chain(&self, Shape:&str) -> Vec<String> {
+		let mut Chain:Vec<String> = Vec::new();
+
+		let mut Visited:BBTreeSet<String> = BBTreeSet::new();
+
+		Visited.insert(Shape.to_string());
+
+		Push_Heritage(self, Shape, &mut Visited, &mut Chain);
+
+		Chain
+	}
+
+	/// The shape's effective protocol method rows: declared methods in declared
+	/// order, then inherited methods from its heritage chain.
+	pub fn Effective_Shape_Methods(
+		&self,
+
+		Shape:&str,
+	) -> Vec<&super::VSCodeProtocolMethod::Type> {
+		let mut Methods:Vec<&super::VSCodeProtocolMethod::Type> = Vec::new();
+
+		let mut Seen:BBTreeSet<String> = BBTreeSet::new();
+
+		for Method in self.Shape_Methods(Shape) {
+			if Seen.insert(Method.Method.clone()) {
+				Methods.push(Method);
+			}
+		}
+
+		for Base in self.Shape_Heritage_Chain(Shape) {
+			for Method in self.Shape_Methods(&Base) {
+				if Seen.insert(Method.Method.clone()) {
+					Methods.push(Method);
+				}
+			}
+		}
+
+		Methods
+	}
+
+	/// The interface declaring one effective method of a shape, when known.
+	pub fn Declaring_Shape(&self, Shape:&str, Method:&str) -> Option<String> {
+		if self.Method(Shape, Method).is_some() {
+			return Some(Shape.to_string());
+		}
+
+		for Base in self.Shape_Heritage_Chain(Shape) {
+			if self.Method(&Base, Method).is_some() {
+				return Some(Base);
+			}
+		}
+
+		None
+	}
+}
+
+/// Push one shape's `Extends` heritage names and their own heritage depth-first.
+fn Push_Heritage(
+	Facts:&Fact,
+
+	Shape:&str,
+
+	Visited:&mut BBTreeSet<String>,
+
+	Chain:&mut Vec<String>,
+) {
+	let Some(Row) = Facts.Shapes.iter().find(|Each| Each.Name == Shape) else {
+		return;
+	};
+
+	for Base in Row.Extends.iter() {
+		if !Visited.insert(Base.clone()) {
+			continue;
+		}
+
+		Chain.push(Base.clone());
+
+		Push_Heritage(Facts, Base, Visited, Chain);
+	}
 }
 
 /// Read the typed protocol fact from the knowledge store.
@@ -130,3 +220,5 @@ pub fn Canonical_Text(Store:&std::path::Path) -> Result<String, String> {
 	serde_json::to_string(&Fact)
 		.map_err(|Why| format!("vscode protocol fact: {Why}"))
 }
+
+use bbtree::unsync::BBTreeSet;
