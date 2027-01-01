@@ -270,8 +270,8 @@ component-specific implementation details.
 
 **Project Maintainers:** Source Open
 ([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
-[GitHub Repository](https://github.com/CodeEditorLand/Land) |
-[Report an Issue](https://github.com/CodeEditorLand/Land/issues)
+[GitHub Repository][Land] |
+[Report an Issue][LandIssues]
 
 ---
 
@@ -381,3 +381,4 @@ component-specific implementation details.
 [ArchitectureWater]: https://github.com/CodeEditorLand/Water/blob/Current/Documentation/GitHub/Architecture.md
 [Derivation]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Derivation.md
 [SharedPrimitives]: https://github.com/CodeEditorLand/Land/blob/Current/Documentation/GitHub/Ownership/SharedPrimitives.md
+[LandIssues]: https://github.com/CodeEditorLand/Land/issues

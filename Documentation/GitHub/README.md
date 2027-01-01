@@ -316,8 +316,8 @@ application-service interception. The tracked shim modules live in
 
 **Project Maintainers:** Source Open
 ([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
-[GitHub Repository][ElementDoc43] |
-[Report an Issue][ElementDoc44]
+[GitHub Repository][Land] |
+[Report an Issue][LandIssues]
 
 ---
 
@@ -429,5 +429,4 @@ application-service interception. The tracked shim modules live in
 [ElementDoc40]: https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/SourceRefactoringPlan.md
 [ElementDoc41]: https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/RefactoringBatchPlan.md
 [ElementDoc42]: https://github.com/CodeEditorLand/Cocoon/blob/Current/Documentation/GitHub/VsCodeValidationChecklist.md
-[ElementDoc43]: https://github.com/CodeEditorLand/Land
-[ElementDoc44]: https://github.com/CodeEditorLand/Land/issues
+[LandIssues]: https://github.com/CodeEditorLand/Land/issues
