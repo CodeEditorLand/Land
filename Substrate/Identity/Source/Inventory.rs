@@ -92,3 +92,19 @@ pub struct IdentityInventory {
 	/// them changes the build. `/` separators.
 	pub Absent: Vec<String>,
 }
+
+// Carrier subject Kind for one inventory row.
+Carrier::Define_Container_Kind!(InventoryKind, "IdentityInventory", IdentityInventory);
+/// Canonical Container row carrying one inventory row as its Body.
+pub type InventoryContainer = Carrier::Container<InventoryKind>;
+/// Canonical Item-role alias for one inventory row Container row.
+pub type InventoryNotice = Carrier::Notice<InventoryKind>;
+impl IdentityInventory {
+	/// Wraps one inventory row in one canonical Container row.
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> InventoryContainer {
+		InventoryContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}

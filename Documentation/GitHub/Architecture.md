@@ -647,23 +647,25 @@ rpc OpenChannelFromCocoon(stream Envelope) returns (stream Envelope);
 > `Element/Mountain/Configuration/Source/Environment/Language/LanguageFeatureProvider`
 > gained 7 provider dispatch paths and 9 modules.
 >
-> Surface dispatch precedence is manual tile -> `RPC::Family` -> Override ->
-> generated `Native` replay -> `Relay` `Passthrough` fallback. The typed
-> `Maintain.Codegen.Surface` policy
-> (`Element/Maintain/CodegenSurface/Source/Surface/Policy.rs`) authors 195
-> override rows (108 `Discard` / 46 `Native` / 41 `Relay`), emitted into
-> `Element/Mountain/Configuration/Override/Surface/Surfaces.rs`.
-> `Element/Mountain/Configuration/Source/Tile.rs` has 51 manual tiles, including
-> `commands/getCommands`, `window/showWarningMessage`,
-> `window/showErrorMessage`, `workspace/applyEdit` and `workspace/saveAll`. The
-> generated `Element/Mountain/Configuration/Generated/Surface/Surfaces.rs` has
-> 403 rows (28 `Native` / 375 `Passthrough`); 195 of its 196 generated
-> `VSCodeAPI` `Passthrough` rows are covered by the override table (108
-> `Discard` / 46 `Native` / 41 `Relay`), leaving `VSCodeAPI/env/openExternal` as
-> generated `Passthrough`. The effective `VSCodeAPI` table is 224 rows: 74
-> `Native` (28 generated + 46 override) / 41 `Relay` / 108 `Discard` / 1
-> `Passthrough`; the override partition is 46 `Native` / 41 `Relay` over 51
-> manual tiles.
+ > Surface dispatch precedence is manual tile -> `RPC::Family` -> `Override`
+ > row -> `Relay` `Passthrough` fallback; no `SurfaceNative` replay row is
+ > fabricated. `Element/Maintain/DeriveTransport/Source/Transport/Project/
+ > ExtensionAPI.rs` classifies every `VSCodeAPI/<namespace>/<member>` surface
+ > from the typed `ExtensionAPI/Policy.rs` rows and the Mountain manual-tile
+ > contracts, and `SurfaceRows::Ensure` emits `Generated/<Surface>` rows (one
+ > per typed surface, `Provider` `Passthrough`, state `ProductTile`) and
+ > `Override/<Surface>` rows (state `ProductTile`, row kind `Override`, typed
+ > `Reason` and `Evidence`) into the canonical `SurfaceDescriptor`
+ > `Container<SurfaceKind>` rows. The 221 classified `VSCodeAPI` members are 47
+ > `Native` (manual tiles with a `Resolve` effect), 3 `Relay` (manual tiles with
+ > a `Relay` effect: `workspace/applyEdit`, `workspace/openTextDocument`,
+ > `workspace/saveAll`), 170 `Discard` with typed `StockExtHost:*` reasons
+ > (events, registrations, factories, plain members) and 1 explicit
+ > `Passthrough` (`VSCodeAPI/env/openExternal`, `HostBoundary:OpenExternal`).
+ > `Element/Mountain/Configuration/Source/Tile/Registry/Tiles.rs` has 51 manual
+ > tiles, including `commands/getCommands`, `window/showWarningMessage`,
+ > `window/showErrorMessage`, `workspace/applyEdit` and `workspace/saveAll`; the
+ > override partition is 47 `Native` / 3 `Relay` over the 51 manual tiles.
 
 ---
 

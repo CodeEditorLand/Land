@@ -2,29 +2,28 @@
 //!
 //! ## Contract
 //!
-//! - `Parse(<Name>) -> Option<Self>` MUST parse the declared lowercase name.
+//! - `Fn(<Name>) -> Option<ActivationReason>` MUST parse the declared
+//!   lowercase name.
 //!
 //! ## Limits
 //!
 //! - An unknown name yields `None`.
 
-impl super::ActivationReason {
-	/// Parse the variant from its declared literal.
-	pub fn Parse(Name:&str) -> Option<Self> {
-		match Name {
-			"requested" => Some(Self::Requested),
+/// Parse the variant from its declared literal.
+pub fn Fn(Name:&str) -> Option<super::ActivationReason> {
+	match Name {
+		"requested" => Some(super::ActivationReason::Requested),
 
-			"cued" => Some(Self::Cued),
+		"cued" => Some(super::ActivationReason::Cued),
 
-			"allowed" => Some(Self::Allowed),
+		"allowed" => Some(super::ActivationReason::Allowed),
 
-			"blocked" => Some(Self::Blocked),
+		"blocked" => Some(super::ActivationReason::Blocked),
 
-			"excluded" => Some(Self::Excluded),
+		"excluded" => Some(super::ActivationReason::Excluded),
 
-			"reused" => Some(Self::Reused),
+		"reused" => Some(super::ActivationReason::Reused),
 
-			_ => None,
-		}
+		_ => None,
 	}
 }

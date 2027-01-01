@@ -2,14 +2,11 @@
 
 #[test]
 fn Fn() {
-	assert_eq!(Node::Parse("material:"), None);
+	assert_eq!(Node::Parse::Fn("material:"), None);
 
-	assert_eq!(Node::Parse("material"), None);
+	assert_eq!(Node::Parse::Fn("material"), None);
 
-	assert_eq!(Node::Parse("unknown:surface"), None);
+	assert_eq!(Node::Parse::Fn("unknown:surface"), None);
 }
 
-use crate::Graph::{
-	Structure::Connection::StructureConnection as Connection,
-	Vocabulary::{Edge::VocabularyEdge as Edge, Node::VocabularyNode as Node},
-};
+use crate::Graph::Vocabulary::Node;

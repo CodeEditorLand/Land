@@ -87,3 +87,42 @@ pub use CertificateKind_Impl::{
 mod Report_Impl;
 
 pub use Report_Impl::Report;
+
+// Carrier subject Kind for one conformance check row.
+Carrier::Define_Container_Kind!(CheckKind, "ConformanceCheck", Check);
+/// Canonical Container row carrying one conformance check row as its Body.
+pub type CheckContainer = Carrier::Container<CheckKind>;
+/// Canonical Item-role alias for one conformance check row Container row.
+pub type CheckNotice = Carrier::Notice<CheckKind>;
+impl Check {
+	/// Wraps one conformance check row in one canonical Container row.
+	pub fn Into_Container(&self, NoticeID: impl Into<String>) -> CheckContainer {
+		CheckContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}
+
+// Carrier subject Kind for one conformance suite row.
+Carrier::Define_Container_Kind!(SuiteKind, "ConformanceSuite", Suite);
+/// Canonical Container row carrying one conformance suite row as its Body.
+pub type SuiteContainer = Carrier::Container<SuiteKind>;
+/// Canonical Item-role alias for one conformance suite row Container row.
+pub type SuiteNotice = Carrier::Notice<SuiteKind>;
+impl Suite {
+	/// Wraps one conformance suite row in one canonical Container row.
+	pub fn Into_Container(&self, NoticeID: impl Into<String>) -> SuiteContainer {
+		SuiteContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}
+
+// Carrier subject Kind for one conformance report row.
+Carrier::Define_Container_Kind!(ReportKind, "ConformanceReport", Report);
+/// Canonical Container row carrying one conformance report row as its Body.
+pub type ReportContainer = Carrier::Container<ReportKind>;
+/// Canonical Item-role alias for one conformance report row Container row.
+pub type ReportNotice = Carrier::Notice<ReportKind>;
+impl Report {
+	/// Wraps one conformance report row in one canonical Container row.
+	pub fn Into_Container(&self, NoticeID: impl Into<String>) -> ReportContainer {
+		ReportContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}

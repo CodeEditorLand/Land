@@ -8,9 +8,9 @@ macro_rules! Element_Assembly_Test {
 			let Graph = $Crate::Assembly::Graph()
 				.expect("the Element graph folds and validates");
 
-			assert!(!Graph.Nodes.is_empty());
+			assert!(!Graph.Body.Nodes.is_empty());
 
-			assert!(Graph.Validate().is_ok());
+			assert!($crate::Graph::Structure::Connective::Validate::Fn(&Graph).is_ok());
 
 			assert!(!$Crate::Assembly::Materials().is_empty());
 
@@ -22,18 +22,17 @@ macro_rules! Element_Assembly_Test {
 
 			let Declaration = $Crate::Assembly::Declaration();
 
-			let Root = $crate::Graph::Vocabulary::Node::VocabularyNode::Assembly(
-				$Name.to_string(),
-			);
+			let Root = $crate::Graph::Vocabulary::Node::From_Kind::Fn("assembly", $Name)
+				.expect("assembly node kind");
 
-			let Closed = Graph.Closure(&Root);
+			let Closed =
+				$crate::Graph::Structure::Connective::Closure::Fn(&Graph, &Root);
 
 			for Each in &Declaration.Materials {
 				assert!(
 					Closed.iter().any(|One| {
-						One == &$crate::Graph::Vocabulary::Node::VocabularyNode::Material(
-							Each.clone(),
-						)
+						One == &$crate::Graph::Vocabulary::Node::From_Kind::Fn("material", Each)
+							.expect("material node kind")
 					}),
 					"material `{Each}` is in the closure"
 				);
@@ -42,9 +41,8 @@ macro_rules! Element_Assembly_Test {
 			for Each in &Declaration.Provides {
 				assert!(
 					Closed.iter().any(|One| {
-						One == &$crate::Graph::Vocabulary::Node::VocabularyNode::Provider(
-							Each.clone(),
-						)
+						One == &$crate::Graph::Vocabulary::Node::From_Kind::Fn("provider", Each)
+							.expect("provider node kind")
 					}),
 					"provider `{Each}` is in the closure"
 				);
@@ -53,9 +51,8 @@ macro_rules! Element_Assembly_Test {
 			for Each in &$Crate::Assembly::Providers() {
 				assert!(
 					Closed.iter().any(|One| {
-						One == &$crate::Graph::Vocabulary::Node::VocabularyNode::Provider(
-							Each.Name.clone(),
-						)
+						One == &$crate::Graph::Vocabulary::Node::From_Kind::Fn("provider", &Each.Name)
+							.expect("provider node kind")
 					}),
 					"material provider `{}` is in the closure",
 					Each.Name

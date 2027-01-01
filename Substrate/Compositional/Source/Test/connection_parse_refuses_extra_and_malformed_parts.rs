@@ -2,24 +2,24 @@
 
 #[test]
 fn Fn() {
-	let Valid = Connection::New(
-		Node::Material(String::from("a")),
+	let Valid = Connection::New::Fn(
+		Node::From_Kind::Fn("material", "a").expect("material node"),
 		Edge::Uses,
-		Node::Provider(String::from("b")),
+		Node::From_Kind::Fn("provider", "b").expect("provider node"),
 	);
 
-	let Text = Valid.Key();
+	let Text = Connection::Key::Fn(&Valid);
 
-	assert_eq!(Connection::Parse(&Text), Some(Valid));
+	assert_eq!(Connection::Parse::Fn(&Text), Some(Valid));
 
-	assert_eq!(Connection::Parse(&format!("{Text}|extra")), None);
+	assert_eq!(Connection::Parse::Fn(&format!("{Text}|extra")), None);
 
-	assert_eq!(Connection::Parse("material:a|unknown|provider:b"), None);
+	assert_eq!(Connection::Parse::Fn("material:a|unknown|provider:b"), None);
 
-	assert_eq!(Connection::Parse("material:a|uses|provider:a:b"), None);
+	assert_eq!(Connection::Parse::Fn("material:a|uses|provider:a:b"), None);
 }
 
 use crate::Graph::{
-	Structure::Connection::StructureConnection as Connection,
-	Vocabulary::{Edge::VocabularyEdge as Edge, Node::VocabularyNode as Node},
+	Structure::Connection,
+	Vocabulary::{Edge::VocabularyEdge as Edge, Node},
 };

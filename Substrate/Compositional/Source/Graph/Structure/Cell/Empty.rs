@@ -1,9 +1,11 @@
 //! # Graph::Structure::Cell::Empty: Cell::Empty
 
-impl Cell {
-	/// Build an empty cell with only an identity.
-	pub fn Empty(ID:&str) -> Self {
-		Self {
+/// Build an empty cell row with only an identity.
+pub fn Fn(ID:&str) -> super::Struct {
+	let mut Row = super::CellKind::Row_Of(
+		ID.to_string(),
+
+		super::Body {
 			Attributes:Vec::new(),
 
 			Bitstream:String::new(),
@@ -13,8 +15,15 @@ impl Cell {
 			ID:ID.to_string(),
 
 			Ports:Vec::new(),
-		}
-	}
+		},
+	);
+
+	Row.Origin = ::Carrier::OriginFields {
+		Generator:String::from("Compositional::Graph::Structure::Cell"),
+		..Default::default()
+	};
+
+	Row
 }
 
-use super::StructureCell as Cell;
+use ::Carrier::ContainerRow;

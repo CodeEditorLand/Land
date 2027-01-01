@@ -12,6 +12,29 @@
 //!   of one canonical `Carrier::Container<IdentityKind>` row;
 //!   `Struct::Into_Container` wraps it with its identity and canonical Carrier
 //!   slots (no parallel row root).
+//! - Canonical Container rows (`Carrier::Container<Kind>` with `Container` and
+//!   `Notice` aliases and `Into_Container`): `IdentityIdentity` (`IdentityKind`),
+//!   `Evidence::IdentityEvidence` (`EvidenceKind`),
+//!   `Snapshot::IdentitySnapshotRow` (`SnapshotKind`),
+//!   `Snapshot::Entry::SnapshotEntryRow` (`EntryKind`),
+//!   `Snapshot::Tree::SnapshotTree` (`TreeKind`),
+//!   `Inventory::IdentityInventory` (`InventoryKind`),
+//!   `Inventory::Environment::InventoryEnvironment` (`EnvironmentKind`),
+//!   `Profile::IdentityProfile` (`ProfileKind`), `Schema::IdentitySchema`
+//!   (`SchemaKind`), `Coverage::IdentityCoverageEnum` (`CoverageKind`),
+//!   `Digest::IdentityDigest` (`DigestKind`),
+//!   `Configuration::IdentityConfigurationRow` (`ConfigurationKind`),
+//!   `BuildInfo::Model::Struct` (`BuildInfoKind`),
+//!   `BuildInfo::Input::BuildInfoInputRow` (`BuildInfoInputKind`),
+//!   `Render::Address::RenderAddress` (`RenderAddressKind`) and
+//!   `Domain::Name::Type::DomainNameType` (`DomainNameKind`).
+//! - Operational mechanism primitives and vocabularies (not Container rows):
+//!   `Domain::Question::DomainQuestion`, `Inventory::Class::InventoryClass`,
+//!   `Render::Projection::RenderProjection` and `Error::IdentityErrorEnum` are
+//!   closed typed vocabularies; `Canonical::Value` and `sealed::Sealed` are the
+//!   sealing contract; `Capture`, `Dependency`, `Fingerprint`, `Seal`, `Digest`,
+//!   `Domain::Name`, `Manifest`, `Hex`, `Render` and `Emit` are the capture,
+//!   sealing and rendering mechanisms.
 //! - `Emit::Fn(Directives, Package)`: captures the identity for `Package` and
 //!   sets the `LAND_BUILD_IDENTITY`/`_JSON` directives.
 //! - `MUST` keep the field declaration order canonical: `Canonical` serialises

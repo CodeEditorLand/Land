@@ -2,28 +2,28 @@
 
 #[test]
 fn Fn() {
-	for Each in Machine::ActivationMachine::All() {
-		assert_eq!(Machine::ActivationMachine::Parse(Each.Name()), Some(Each));
+	for Each in Machine::All::Fn() {
+		assert_eq!(Machine::Parse::Fn(Machine::Name::Fn(&Each)), Some(Each));
 	}
 
-	for Each in State::ActivationStateEnum::All() {
-		assert_eq!(State::ActivationStateEnum::Parse(Each.Name()), Some(Each));
+	for Each in State::All::Fn() {
+		assert_eq!(State::Parse::Fn(State::Name::Fn(&Each)), Some(Each));
 	}
 
-	for Each in Reason::ActivationReason::All() {
-		assert_eq!(Reason::ActivationReason::Parse(Each.Name()), Some(Each));
+	for Each in Reason::All::Fn() {
+		assert_eq!(Reason::Parse::Fn(Reason::Name::Fn(&Each)), Some(Each));
 	}
 
-	for Each in Outcome::ActivationOutcomeEnum::All() {
-		assert_eq!(Outcome::ActivationOutcomeEnum::Parse(Each.Name()), Some(Each));
+	for Each in Outcome::All::Fn() {
+		assert_eq!(Outcome::Parse::Fn(Outcome::Name::Fn(&Each)), Some(Each));
 	}
 
 	assert_eq!(
-		Outcome::ActivationOutcomeEnum::Parse("Completed"),
+		Outcome::Parse::Fn("Completed"),
 		Some(Outcome::ActivationOutcomeEnum::Completed)
 	);
 
-	assert_eq!(Outcome::ActivationOutcomeEnum::Parse("missing"), None);
+	assert_eq!(Outcome::Parse::Fn("missing"), None);
 }
 
 use Operational::Activation::{

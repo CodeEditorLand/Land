@@ -27,3 +27,19 @@ pub struct BuildInfoInputRow {
 	/// The Cargo feature set, in any order.
 	pub Features:Vec<String>,
 }
+
+// Carrier subject Kind for one build info input row.
+Carrier::Define_Container_Kind!(BuildInfoInputKind, "IdentityBuildInfoInput", BuildInfoInputRow);
+/// Canonical Container row carrying one build info input row as its Body.
+pub type BuildInfoInputContainer = Carrier::Container<BuildInfoInputKind>;
+/// Canonical Item-role alias for one build info input row Container row.
+pub type BuildInfoInputNotice = Carrier::Notice<BuildInfoInputKind>;
+impl BuildInfoInputRow {
+	/// Wraps one build info input row in one canonical Container row.
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> BuildInfoInputContainer {
+		BuildInfoInputContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}

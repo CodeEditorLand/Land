@@ -62,3 +62,19 @@ pub enum IdentityCoverageEnum {
 	/// The domain does not apply to this build.
 	NotApplicable,
 }
+
+// Carrier subject Kind for one domain coverage row.
+Carrier::Define_Container_Kind!(CoverageKind, "IdentityCoverage", IdentityCoverageEnum);
+/// Canonical Container row carrying one domain coverage row as its Body.
+pub type CoverageContainer = Carrier::Container<CoverageKind>;
+/// Canonical Item-role alias for one domain coverage row Container row.
+pub type CoverageNotice = Carrier::Notice<CoverageKind>;
+impl IdentityCoverageEnum {
+	/// Wraps one domain coverage row in one canonical Container row.
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> CoverageContainer {
+		CoverageContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}

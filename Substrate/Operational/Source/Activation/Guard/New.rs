@@ -2,15 +2,28 @@
 //!
 //! ## Contract
 //!
-//! - `New(<Name>, <Allow>) -> Self` MUST build a guard decision.
+//! - `Fn(<Name>, <Allow>) -> Struct` MUST build a guard Container row with its
+//!   canonical identity and origin.
 //!
 //! ## Limits
 //!
 //! - Copies the name into an owned `String`.
 
-impl super::ActivationGuard {
-	/// Build a guard decision.
-	pub fn New(Name:&str, Allow:bool) -> Self {
-		Self { Allow, Name:Name.to_string() }
-	}
+/// Build a guard decision row.
+pub fn Fn(Name:&str, Allow:bool) -> super::Struct {
+	let Body = super::Body { Allow, Name:Name.to_string() };
+
+	let mut Row = super::GuardKind::Row_Of(
+		format!("guard/{}:{}", Body.Name, Body.Allow),
+		Body,
+	);
+
+	Row.Origin = ::Carrier::OriginFields {
+		Generator:String::from("Operational::Activation"),
+		..Default::default()
+	};
+
+	Row
 }
+
+use ::Carrier::ContainerRow;

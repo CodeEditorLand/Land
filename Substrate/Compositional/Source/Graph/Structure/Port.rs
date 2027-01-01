@@ -1,8 +1,8 @@
 //! # Graph::Structure::Port: Port
 
-/// One port on a cell.
+/// Typed body of one cell port Container row.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct StructurePort {
+pub struct Body {
 	/// The port name.
 	pub Name:String,
 
@@ -12,6 +12,27 @@ pub struct StructurePort {
 	/// What the port carries.
 	pub Kind:Port_Kind,
 }
+
+/// Validates one cell port row body.
+pub fn Validate_Port(Body:&Body) -> Result<(), String> {
+	if Body.Name.is_empty() {
+		return Err(String::from("cell port has no name"));
+	}
+
+	if !Evidential::Field::Single_Line::Fn(&Body.Name) {
+		return Err(format!(
+			"cell port `{}` contains a tab, newline or carriage return",
+			Body.Name
+		));
+	}
+
+	Ok(())
+}
+
+::Carrier::Define_Container_Kind!(PortKind, "GraphPort", Body, Validate_Port);
+
+/// Canonical cell port Container row alias.
+pub type Struct = ::Carrier::Container<PortKind>;
 
 pub mod Check;
 

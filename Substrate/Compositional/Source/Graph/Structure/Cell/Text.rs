@@ -1,35 +1,30 @@
 //! # Graph::Structure::Cell::Text: Cell::Text
 
-impl Cell {
-	/// The cell's canonical description that the digest covers.
-	pub fn Text(&self) -> String {
-		let mut Text = Hosted::Text::Builder::TextBuilderRow::New();
+/// The cell's canonical description that the digest covers.
+pub fn Fn(Cell:&super::Struct) -> String {
+	let mut Text = Hosted::Text::Builder::TextBuilderRow::New();
 
-		Text.Line(&format!("cell	{}", self.ID));
+	Text.Line(&format!("cell\t{}", Cell.Body.ID));
 
-		for Port in &self.Ports {
-			Text.Line(&format!(
-				"port	{}	{}	{}",
-				Port.Name,
-				Port.Direction.Name(),
-				Port.Kind.Name()
-			));
-		}
-
-		for Attribute in &self.Attributes {
-			Text.Line(&format!("attr	{}	{}", Attribute.Name, Attribute.Value));
-		}
-
-		Text.Line(&format!("body	{}", self.Body));
-
-		Text.Line(&format!("bitstream	{}", self.Bitstream));
-
-		Text.Finish()
+	for Port in &Cell.Body.Ports {
+		Text.Line(&format!(
+			"port\t{}\t{}\t{}",
+			Port.Body.Name,
+			Port.Body.Direction.As_Str(),
+			Port.Body.Kind.As_Str()
+		));
 	}
-}
 
-use super::StructureCell as Cell;
-use crate::Graph::Structure::{
-	Attribute::StructureAttribute as Attribute,
-	Port::StructurePort as Port,
-};
+	for Attribute in &Cell.Body.Attributes {
+		Text.Line(&format!(
+			"attr\t{}\t{}",
+			Attribute.Body.Name, Attribute.Body.Value
+		));
+	}
+
+	Text.Line(&format!("body\t{}", Cell.Body.Body));
+
+	Text.Line(&format!("bitstream\t{}", Cell.Body.Bitstream));
+
+	Text.Finish()
+}

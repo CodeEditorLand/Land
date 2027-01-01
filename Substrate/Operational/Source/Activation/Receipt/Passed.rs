@@ -2,15 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Passed(&self) -> bool` MUST report whether the invocation succeeded.
+//! - `Fn(&Struct) -> bool` MUST report whether the invocation succeeded.
 //!
 //! ## Limits
 //!
 //! - Only `Completed` passes.
 
-impl super::ActivationReceipt {
-	/// Whether the invocation succeeded.
-	pub fn Passed(&self) -> bool {
-		self.Outcome == super::super::Outcome::ActivationOutcomeEnum::Completed
-	}
+/// Whether the invocation succeeded.
+pub fn Fn(Receipt:&super::Struct) -> bool {
+	Receipt.Body.Outcome == super::super::Outcome::ActivationOutcomeEnum::Completed
 }

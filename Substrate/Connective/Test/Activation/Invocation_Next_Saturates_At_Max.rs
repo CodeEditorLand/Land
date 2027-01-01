@@ -2,26 +2,22 @@
 
 #[test]
 fn Fn() {
-	let First = Invocation::ActivationInvocation::New(Activation::ActivationActivation::New(
-		Cue::ActivationCue::New("build.cell", Machine::ActivationMachine::Build),
-		Guard::ActivationGuard::New("allowed", true),
+	let First = Invocation::New::Fn(Activation::New::Fn(
+		Cue::New::Fn("build.cell", Machine::ActivationMachine::Build),
+		Guard::New::Fn("allowed", true),
 	));
 
-	assert_eq!(First.Attempt, 1);
+	assert_eq!(First.Body.Attempt, 1);
 
-	let Second = First.Next();
+	let Second = Invocation::Next::Fn(&First);
 
-	assert_eq!(Second.Attempt, 2);
+	assert_eq!(Second.Body.Attempt, 2);
 
-	assert_eq!(
-		Invocation::ActivationInvocation {
-			Activation:Second.Activation.clone(),
-			Attempt:u32::MAX
-		}
-		.Next()
-		.Attempt,
-		u32::MAX
-	);
+	let mut Max = Second.clone();
+
+	Max.Body.Attempt = u32::MAX;
+
+	assert_eq!(Invocation::Next::Fn(&Max).Body.Attempt, u32::MAX);
 }
 
 use Operational::Activation::{

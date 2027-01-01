@@ -1,7 +1,7 @@
 # =============================================================================
 # Land workspace root.
 #
-# Every manifest under Element/, Substrate/ and Container/ follows one layout:
+# Every manifest under Element/, Substrate/ and TelemetryStack/ follows one layout:
 #   [package] -> [package.metadata.docs.rs] -> [lints] -> [lib] -> [[bin]] ->
 #   [features] -> [dependencies] -> [build-dependencies] -> [dev-dependencies] ->
 #   [target.*.dependencies] -> [[test]]

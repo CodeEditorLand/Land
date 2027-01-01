@@ -3,7 +3,7 @@
 Every binary in [`Land`][Land] 🏞️ presents one command-line shape: a clap-derive
 parser tree, PascalCase verbs and flags, one verb enum matched exhaustively by
 one dispatcher. `Element/Maintain` is the canonical implementation; every other
-binary (`Element/*`, `Substrate/Store`, `Container/*`) conforms to it.
+binary (`Element/*`, `Substrate/Store`, `TelemetryStack/*`) conforms to it.
 
 This document is the contract for that shape: the files, the spellings, the flag
 vocabulary, the help text and the README tutorial section. Where this document

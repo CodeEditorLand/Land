@@ -3349,6 +3349,24 @@ pub mod IPC {
 	/// Used by: Mountain (`WindServiceHandlers/LocalTranscription/Cancel.rs`),
 	/// Wind (`localTranscription`).
 	pub const Local_Transcription_Cancel:&str = "localTranscription:cancel";
+
+	// ---- languageModelEndpoint ----
+
+	/// Wire method `languageModelEndpoint:describe`.
+	///
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/LanguageModelEndpoint/Describe.rs`), Wind
+	/// (`languageModelEndpoint`).
+	pub const Language_Model_Endpoint_Describe:&str =
+		"languageModelEndpoint:describe";
+
+	/// Wire method `languageModelEndpoint:complete`.
+	///
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/LanguageModelEndpoint/Complete.rs`), Wind
+	/// (`languageModelEndpoint`).
+	pub const Language_Model_Endpoint_Complete:&str =
+		"languageModelEndpoint:complete";
 }
 
 /// The status words the surface inventory rows carry.

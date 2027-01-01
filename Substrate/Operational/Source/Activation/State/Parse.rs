@@ -2,29 +2,28 @@
 //!
 //! ## Contract
 //!
-//! - `Parse(<Name>) -> Option<Self>` MUST parse the declared lowercase name.
+//! - `Fn(<Name>) -> Option<ActivationStateEnum>` MUST parse the declared
+//!   lowercase name.
 //!
 //! ## Limits
 //!
 //! - An unknown name yields `None`.
 
-impl super::ActivationStateEnum {
-	/// Parse the variant from its declared literal.
-	pub fn Parse(Name:&str) -> Option<Self> {
-		match Name {
-			"idle" => Some(Self::Idle),
+/// Parse the variant from its declared literal.
+pub fn Fn(Name:&str) -> Option<super::ActivationStateEnum> {
+	match Name {
+		"idle" => Some(super::ActivationStateEnum::Idle),
 
-			"ready" => Some(Self::Ready),
+		"ready" => Some(super::ActivationStateEnum::Ready),
 
-			"active" => Some(Self::Active),
+		"active" => Some(super::ActivationStateEnum::Active),
 
-			"suspended" => Some(Self::Suspended),
+		"suspended" => Some(super::ActivationStateEnum::Suspended),
 
-			"stopped" => Some(Self::Stopped),
+		"stopped" => Some(super::ActivationStateEnum::Stopped),
 
-			"failed" => Some(Self::Failed),
+		"failed" => Some(super::ActivationStateEnum::Failed),
 
-			_ => None,
-		}
+		_ => None,
 	}
 }

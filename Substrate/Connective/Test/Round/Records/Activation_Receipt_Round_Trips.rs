@@ -2,10 +2,10 @@
 
 #[test]
 fn Fn() {
-	let R = Receipt::ActivationReceipt::New(
-		Invocation::ActivationInvocation::New(Activation::ActivationActivation::New_With(
-			Cue::ActivationCue::New("build", Machine::ActivationMachine::Build),
-			Guard::ActivationGuard::New("allowed", true),
+	let R = Receipt::New::Fn(
+		Invocation::New::Fn(Activation::New_With::Fn(
+			Cue::New::Fn("build", Machine::ActivationMachine::Build),
+			Guard::New::Fn("allowed", true),
 			State::ActivationStateEnum::Active,
 			Reason::ActivationReason::Allowed,
 		)),
@@ -13,13 +13,13 @@ fn Fn() {
 		"evidence",
 	);
 
-	let Parsed = Receipt::ActivationReceipt::Parse(&R.Text()).expect("parse");
+	let Parsed = Receipt::Parse::Fn(&Receipt::Text::Fn(&R)).expect("parse");
 
-	assert_eq!(R.Text(), Parsed.Text());
+	assert_eq!(Receipt::Text::Fn(&R), Receipt::Text::Fn(&Parsed));
 
-	assert!(Parsed.Check().is_ok());
+	assert!(Receipt::Check::Fn(&Parsed).is_ok());
 
-	assert!(R.Passed());
+	assert!(Receipt::Passed::Fn(&R));
 }
 
 use Compositional::Graph::{

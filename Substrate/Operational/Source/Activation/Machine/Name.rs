@@ -2,23 +2,22 @@
 //!
 //! ## Contract
 //!
-//! - `Name(&self) -> &'static str` MUST return the declared lowercase name.
+//! - `Fn(&ActivationMachine) -> &'static str` MUST return the declared
+//!   lowercase name.
 //!
 //! ## Limits
 //!
 //! - One literal per variant.
 
-impl super::ActivationMachine {
-	/// The variant's declared literal.
-	pub fn Name(&self) -> &'static str {
-		match self {
-			Self::Build => "build",
+/// The variant's declared literal.
+pub fn Fn(Machine:&super::ActivationMachine) -> &'static str {
+	match Machine {
+		super::ActivationMachine::Build => "build",
 
-			Self::Runtime => "runtime",
+		super::ActivationMachine::Runtime => "runtime",
 
-			Self::Dev => "dev",
+		super::ActivationMachine::Dev => "dev",
 
-			Self::Recovery => "recovery",
-		}
+		super::ActivationMachine::Recovery => "recovery",
 	}
 }

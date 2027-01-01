@@ -14,19 +14,21 @@ The canonical type-system core is domain-neutral Substrate: `Carrier` owns
 `Link<R>`/`Edge<R>` with closed relation markers, `Facet`/`Facets`,
 `Channel`/`NoticeChannelRoute`/`NoticeChannelDelivery`, `Placeholder`,
 `Atom`, `Universe`, `Nest`, `Term` and the Container measurement types;
-`Container` and `Ontology` compose that core (the Canonical Type Ontology
-layer: `TypeDescriptor`, `TypeRegistry`, `TypeGraph`, `TypeSchema`,
-`TypeInstance`, `TypeRelation`, `TypeFamily`, `TypeCategory`, `MetaType`,
-`TypeRole`, `Capability`, `UniversalType`). `Common::Notice` re-exports and
+the `Ontology` layer owns the Canonical Type Ontology model (`TypeDescriptor`,
+`TypeRegistry`, `TypeGraph`, `TypeSchema`, `TypeInstance`, `TypeRelation`,
+`TypeFamily`, `TypeCategory`, `MetaType`, `TypeRole`, `Capability`,
+`UniversalType`). `Common::Notice` re-exports and
 aliases this one owner and adds Common domain subjects. `Ontology::KindSeed`
 registers every Substrate Kind marker as a classified `TypeDescriptor` row
 (including the Alembic markers `AlembicFlowSubject`, `AlembicRegisterKind` and
 `AlembicBenchmarkReportKind`), `AlembicModel` owns `AlembicFlow`/`AlembicRegister`/
 `AlembicBenchmark`/`AlembicBenchmarkReport`/`AlembicTransformation` and Alembic
-laws A1-A8 (36 closed laws total), and record-shaped crates fold onto
-`Evidential::Record::Row`; `Connective` is a
-retained empty facade whose tests are integration tests for
-`Compositional`/`Operational`. See
+laws A1-A8 (36 closed laws total). Each converted Substrate crate exposes its
+canonical `Container` rows through `Source/Carrier.rs` (`Composite`,
+`Compositional`, `Console`, `Constructive`, `Eliminate`, `Factory`,
+`Operational`, `Projective`, `Pulse`, `Reactive` and `Spatial`); record-shaped
+crates fold onto `Evidential::Record::Row`. `Connective` is a retained empty
+facade whose tests are integration tests for `Compositional`/`Operational`. See
 [Container / Carrier Algebra](../Documentation/GitHub/ContainerCarrierAlgebra.md).
 
 Rules:

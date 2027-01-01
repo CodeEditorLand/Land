@@ -1,16 +1,26 @@
 //! # Graph::Structure::Cell::Normalise: Cell::Normalise
 
-impl Cell {
-	/// The cell with ports and attributes in canonical order.
-	pub fn Normalise(&self) -> Self {
-		let mut Out = self.clone();
+/// The cell row with ports and attributes in canonical order.
+pub fn Fn(Cell:&super::Struct) -> super::Struct {
+	let mut Out = Cell.clone();
 
-		Out.Ports.sort();
+	Out.Body.Ports.sort_by(|Left, Right| {
+		(
+			Left.Body.Name.as_str(),
+			Left.Body.Direction,
+			Left.Body.Kind,
+		)
+			.cmp(&(
+				Right.Body.Name.as_str(),
+				Right.Body.Direction,
+				Right.Body.Kind,
+			))
+	});
 
-		Out.Attributes.sort();
+	Out.Body.Attributes.sort_by(|Left, Right| {
+		(Left.Body.Name.as_str(), Left.Body.Value.as_str())
+			.cmp(&(Right.Body.Name.as_str(), Right.Body.Value.as_str()))
+	});
 
-		Out
-	}
+	Out
 }
-
-use super::StructureCell as Cell;

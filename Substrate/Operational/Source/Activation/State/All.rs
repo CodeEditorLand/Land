@@ -2,22 +2,20 @@
 //!
 //! ## Contract
 //!
-//! - `All() -> [Self; 6]` MUST return every state.
+//! - `Fn() -> [ActivationStateEnum; 6]` MUST return every state.
 //!
 //! ## Limits
 //!
 //! - Six states only.
 
-impl super::ActivationStateEnum {
-	/// Every state.
-	pub fn All() -> [Self; 6] {
-		[
-			Self::Idle,
-			Self::Ready,
-			Self::Active,
-			Self::Suspended,
-			Self::Stopped,
-			Self::Failed,
-		]
-	}
+/// Every state.
+pub fn Fn() -> [super::ActivationStateEnum; 6] {
+	[
+		super::ActivationStateEnum::Idle,
+		super::ActivationStateEnum::Ready,
+		super::ActivationStateEnum::Active,
+		super::ActivationStateEnum::Suspended,
+		super::ActivationStateEnum::Stopped,
+		super::ActivationStateEnum::Failed,
+	]
 }

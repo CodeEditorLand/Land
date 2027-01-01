@@ -32,3 +32,19 @@ pub struct SnapshotTree {
 pub mod ImplCanonicalValue;
 
 pub mod ImplSealed;
+
+// Carrier subject Kind for one snapshot semantic tree row.
+Carrier::Define_Container_Kind!(TreeKind, "IdentitySnapshotTree", SnapshotTree);
+/// Canonical Container row carrying one snapshot semantic tree row as its Body.
+pub type TreeContainer = Carrier::Container<TreeKind>;
+/// Canonical Item-role alias for one snapshot semantic tree row Container row.
+pub type TreeNotice = Carrier::Notice<TreeKind>;
+impl SnapshotTree {
+	/// Wraps one snapshot semantic tree row in one canonical Container row.
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> TreeContainer {
+		TreeContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}

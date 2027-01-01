@@ -1,14 +1,24 @@
 //! # Graph::Structure::Port::New: Port::New
 
-impl Port {
-	/// Build a typed port.
-	pub fn New(Name:&str, Direction:Port_Direction, Kind:Port_Kind) -> Self {
-		Self { Direction, Kind, Name:Name.to_string() }
-	}
+/// Build a typed port row.
+pub fn Fn(Name:&str, Direction:Port_Direction, Kind:Port_Kind) -> super::Struct {
+	let mut Row = super::PortKind::Row_Of(
+		Name.to_string(),
+
+		super::Body { Direction, Kind, Name:Name.to_string() },
+	);
+
+	Row.Origin = ::Carrier::OriginFields {
+		Generator:String::from("Compositional::Graph::Structure::Port"),
+		..Default::default()
+	};
+
+	Row
 }
 
-use super::StructurePort as Port;
 use crate::Graph::Vocabulary::{
 	Port_Direction::VocabularyPort_Direction as Port_Direction,
 	Port_Kind::VocabularyPort_Kind as Port_Kind,
 };
+
+use ::Carrier::ContainerRow;

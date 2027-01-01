@@ -2,27 +2,26 @@
 //!
 //! ## Contract
 //!
-//! - `Name(&self) -> &'static str` MUST return the declared lowercase name.
+//! - `Fn(&ActivationReason) -> &'static str` MUST return the declared
+//!   lowercase name.
 //!
 //! ## Limits
 //!
 //! - One literal per variant.
 
-impl super::ActivationReason {
-	/// The variant's declared literal.
-	pub fn Name(&self) -> &'static str {
-		match self {
-			Self::Requested => "requested",
+/// The variant's declared literal.
+pub fn Fn(Reason:&super::ActivationReason) -> &'static str {
+	match Reason {
+		super::ActivationReason::Requested => "requested",
 
-			Self::Cued => "cued",
+		super::ActivationReason::Cued => "cued",
 
-			Self::Allowed => "allowed",
+		super::ActivationReason::Allowed => "allowed",
 
-			Self::Blocked => "blocked",
+		super::ActivationReason::Blocked => "blocked",
 
-			Self::Excluded => "excluded",
+		super::ActivationReason::Excluded => "excluded",
 
-			Self::Reused => "reused",
-		}
+		super::ActivationReason::Reused => "reused",
 	}
 }

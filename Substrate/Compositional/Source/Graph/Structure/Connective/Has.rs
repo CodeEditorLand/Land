@@ -1,11 +1,8 @@
 //! # Graph::Structure::Connective::Has: Connective::Has
 
-impl Connective {
-	/// Whether a node is present.
-	pub fn Has(&self, Node:&Node) -> bool {
-		self.Nodes.iter().any(|Each| Each == Node)
-	}
+/// Whether a node is present.
+pub fn Fn(Connective:&super::Struct, Node:&Node) -> bool {
+	Connective.Body.Nodes.iter().any(|Each| Each == Node)
 }
 
-use super::StructureConnective as Connective;
-use crate::Graph::Vocabulary::Node::VocabularyNode as Node;
+use crate::Graph::Vocabulary::Node::Struct as Node;

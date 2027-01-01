@@ -3,8 +3,9 @@
 //! ## Contract
 //!
 //! - Four machines MUST cover the activation vocabulary: `Cue::Struct`,
-//!   `Guard::Struct`, `Activation::Struct`, `Invocation::Struct`,
-//!   `Receipt::Struct`; an `Activation::Struct` MUST carry a `Reason::Enum`.
+//!   `Guard::Struct`, `Activation::Struct`, `Invocation::Struct` and
+//!   `Receipt::Struct` are canonical Container rows; an `Activation::Struct`
+//!   MUST carry a `Reason::Enum`.
 //! - An illegal transition MUST be refused, returning the refused edge.
 //!
 //! ## Limits

@@ -3,21 +3,21 @@
 //! ## Contract
 //!
 //! - Every `Machine`, `State`, `Reason` and `Outcome` value MUST round-trip
-//!   through `Name()`/`Parse()`; an unknown name MUST parse to `None`
+//!   through `Name::Fn`/`Parse::Fn`; an unknown name MUST parse to `None`
 //!   (mechanism: `Option`).
-//! - `Cue::New(<Name>, <Machine>)` and `Guard::New(<Name>, <Allowed>)` MUST
-//!   round-trip through `Text()`/`Parse()` and MUST refuse an empty name via
-//!   `Check()` (mechanism: `Result`).
-//! - `Activation::Parse`, `Invocation::Parse` and `Receipt::Parse` MUST return
-//!   `None` for malformed text (mechanism: `Option`).
-//! - `Invocation::New(<Activation>)` MUST start at attempt 1; `Next()` MUST
-//!   increment and saturate at `u32::MAX`.
-//! - `Receipt::Passed()` MUST be true only for `Outcome::Completed`.
-//! - `Activation::Transition(<State>)` MUST follow the allowed state machine
-//!   and MUST refuse a disallowed or guard-blocked transition (mechanism:
-//!   `Result`).
-//! - An activation, invocation and receipt MUST each pass `Check()` and
-//!   round-trip through `Text()`/`Parse()`.
+//! - `Cue::New::Fn(<Name>, <Machine>)` and `Guard::New::Fn(<Name>, <Allowed>)`
+//!   MUST round-trip through `Text::Fn`/`Parse::Fn` and MUST refuse an empty
+//!   name via `Check::Fn` (mechanism: `Result`).
+//! - `Activation::Parse::Fn`, `Invocation::Parse::Fn` and `Receipt::Parse::Fn`
+//!   MUST return `None` for malformed text (mechanism: `Option`).
+//! - `Invocation::New::Fn(<Activation>)` MUST start at attempt 1; `Next::Fn`
+//!   MUST increment and saturate at `u32::MAX`.
+//! - `Receipt::Passed::Fn` MUST be true only for `Outcome::Completed`.
+//! - `Activation::Transition::Fn(<State>)` MUST follow the allowed state
+//!   machine and MUST refuse a disallowed or guard-blocked transition
+//!   (mechanism: `Result`).
+//! - An activation, invocation and receipt MUST each pass `Check::Fn` and
+//!   round-trip through `Text::Fn`/`Parse::Fn`.
 //!
 //! ## Limits
 //!

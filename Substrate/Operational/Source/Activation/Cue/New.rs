@@ -2,15 +2,28 @@
 //!
 //! ## Contract
 //!
-//! - `New(<Name>, <Machine>) -> Self` MUST build a cue for one machine.
+//! - `Fn(<Name>, <Machine>) -> Struct` MUST build a cue Container row for one
+//!   machine with its canonical identity and origin.
 //!
 //! ## Limits
 //!
 //! - Copies the name into an owned `String`.
 
-impl super::ActivationCue {
-	/// Build a cue for one machine.
-	pub fn New(Name:&str, Machine:super::super::Machine::ActivationMachine) -> Self {
-		Self { Machine, Name:Name.to_string() }
-	}
+/// Build a cue row for one machine.
+pub fn Fn(Name:&str, Machine:super::super::Machine::ActivationMachine) -> super::Struct {
+	let Body = super::Body { Machine, Name:Name.to_string() };
+
+	let mut Row = super::CueKind::Row_Of(
+		format!("cue/{}:{}", Body.Name, super::super::Machine::Name::Fn(&Body.Machine)),
+		Body,
+	);
+
+	Row.Origin = ::Carrier::OriginFields {
+		Generator:String::from("Operational::Activation"),
+		..Default::default()
+	};
+
+	Row
 }
+
+use ::Carrier::ContainerRow;

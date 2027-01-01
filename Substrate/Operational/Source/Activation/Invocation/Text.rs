@@ -2,16 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `Text(&self) -> String` MUST return the invocation's single-line text
+//! - `Fn(&Struct) -> String` MUST return the invocation's single-line text
 //!   form.
 //!
 //! ## Limits
 //!
 //! - Activation text followed by the attempt.
 
-impl super::ActivationInvocation {
-	/// The invocation's single-line text form.
-	pub fn Text(&self) -> String {
-		format!("{}:{}", self.Activation.Text(), self.Attempt)
-	}
+/// The invocation's single-line text form.
+pub fn Fn(Invocation:&super::Struct) -> String {
+	format!(
+		"{}:{}",
+		super::super::super::Lifecycle::Activation::Text::Fn(&Invocation.Body.Activation),
+		Invocation.Body.Attempt
+	)
 }

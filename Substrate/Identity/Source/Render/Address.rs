@@ -35,3 +35,19 @@ pub struct RenderAddress {
 	/// EvaluationReport or Delta.
 	pub ArtifactRole:String,
 }
+
+// Carrier subject Kind for one render address row.
+Carrier::Define_Container_Kind!(RenderAddressKind, "IdentityRenderAddress", RenderAddress);
+/// Canonical Container row carrying one render address row as its Body.
+pub type RenderAddressContainer = Carrier::Container<RenderAddressKind>;
+/// Canonical Item-role alias for one render address row Container row.
+pub type RenderAddressNotice = Carrier::Notice<RenderAddressKind>;
+impl RenderAddress {
+	/// Wraps one render address row in one canonical Container row.
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> RenderAddressContainer {
+		RenderAddressContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}

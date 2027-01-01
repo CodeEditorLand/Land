@@ -1,22 +1,18 @@
 //! # Graph::Structure::Attribute::Parse: Attribute::Parse
 
-impl Attribute {
-	/// Parse an attribute from its canonical line.
-	pub fn Parse(Text:&str) -> Option<Self> {
-		let Parts:Vec<&str> = Text.split('\t').collect();
+/// Parse an attribute row from its canonical line.
+pub fn Fn(Text:&str) -> Option<super::Struct> {
+	let Parts:Vec<&str> = Text.split('\t').collect();
 
-		match Parts.as_slice() {
-			["attr", Name, Value] => {
-				let Out = Self::New(Name, Value);
+	match Parts.as_slice() {
+		["attr", Name, Value] => {
+			let Out = super::New::Fn(Name, Value);
 
-				Out.Check().ok()?;
+			super::Check::Fn(&Out).ok()?;
 
-				Some(Out)
-			},
+			Some(Out)
+		},
 
-			_ => None,
-		}
+		_ => None,
 	}
 }
-
-use super::StructureAttribute as Attribute;

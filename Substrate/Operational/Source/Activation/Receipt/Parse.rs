@@ -2,32 +2,32 @@
 //!
 //! ## Contract
 //!
-//! - `Parse(<Text>) -> Option<Self>` MUST parse a receipt from its canonical
+//! - `Fn(<Text>) -> Option<Struct>` MUST parse a receipt from its canonical
 //!   text.
 //!
 //! ## Limits
 //!
 //! - Requires exactly nine colon-separated parts.
 
-impl super::ActivationReceipt {
-	/// Parse a receipt from its canonical text.
-	pub fn Parse(Text:&str) -> Option<Self> {
-		let Parts:Vec<&str> = Text.splitn(9, ':').collect();
+/// Parse a receipt from its canonical text.
+pub fn Fn(Text:&str) -> Option<super::Struct> {
+	let Parts:Vec<&str> = Text.splitn(9, ':').collect();
 
-		if Parts.len() != 9 {
-			return None;
-		}
-
-		let Invocation_Text = Parts[..7].join(":");
-
-		let Out = Self::New(
-			super::super::Invocation::ActivationInvocation::Parse(&Invocation_Text)?,
-			super::super::Outcome::ActivationOutcomeEnum::Parse(Parts[7])?,
-			Parts[8],
-		);
-
-		Out.Check().ok()?;
-
-		Some(Out)
+	if Parts.len() != 9 {
+		return None;
 	}
+
+	let Invocation_Text = Parts[..7].join(":");
+
+	let Out = super::New::Fn(
+		super::super::Invocation::Parse::Fn(&Invocation_Text)?,
+
+		super::super::Outcome::Parse::Fn(Parts[7])?,
+
+		Parts[8],
+	);
+
+	super::Check::Fn(&Out).ok()?;
+
+	Some(Out)
 }

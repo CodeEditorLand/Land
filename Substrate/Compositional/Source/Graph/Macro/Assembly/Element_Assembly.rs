@@ -80,8 +80,8 @@ macro_rules! Element_Assembly {
 			)
 		}
 
-		/// Fold the assembly into a Connective graph and validate it.
-		pub fn Graph() -> Result<$crate::Graph::Structure::Connective::StructureConnective, String> {
+		/// Fold the assembly into a Connective graph row and validate it.
+		pub fn Graph() -> Result<$crate::Graph::Structure::Connective::Struct, String> {
 			let Declaration = Declaration();
 
 			let Materials = Materials();
@@ -105,7 +105,7 @@ macro_rules! Element_Assembly {
 			)
 			.map_err(|Why| Why.Text())?;
 
-			Out.Validate()?;
+			$crate::Graph::Structure::Connective::Validate::Fn(&Out)?;
 
 			Ok(Out)
 		}

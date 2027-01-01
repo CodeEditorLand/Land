@@ -2,15 +2,15 @@
 
 #[test]
 fn Fn() {
-	assert!(Activation::ActivationActivation::Parse("bad").is_none());
+	assert!(Activation::Parse::Fn("bad").is_none());
 
-	assert!(Invocation::ActivationInvocation::Parse("bad").is_none());
+	assert!(Invocation::Parse::Fn("bad").is_none());
 
-	assert!(Receipt::ActivationReceipt::Parse("bad").is_none());
+	assert!(Receipt::Parse::Fn("bad").is_none());
 
-	assert!(Cue::ActivationCue::Parse("bad").is_none());
+	assert!(Cue::Parse::Fn("bad").is_none());
 
-	assert!(Guard::ActivationGuard::Parse("bad").is_none());
+	assert!(Guard::Parse::Fn("bad").is_none());
 }
 
 use Operational::Activation::{

@@ -2,13 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Text(&self) -> String` MUST return the guard's single-line text form.
+//! - `Fn(&Struct) -> String` MUST return the guard's single-line text form.
 //!
 //! ## Limits
 //!
 //! - `Name:Allow`.
 
-impl super::ActivationGuard {
-	/// The guard's single-line text form.
-	pub fn Text(&self) -> String { format!("{}:{}", self.Name, self.Allow) }
+/// The guard's single-line text form.
+pub fn Fn(Guard:&super::Struct) -> String {
+	format!("{}:{}", Guard.Body.Name, Guard.Body.Allow)
 }

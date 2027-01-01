@@ -1,10 +1,19 @@
 //! # Graph::Structure::Attribute::New: Attribute::New
 
-impl Attribute {
-	/// Build one attribute.
-	pub fn New(Name:&str, Value:&str) -> Self {
-		Self { Name:Name.to_string(), Value:Value.to_string() }
-	}
+/// Build one attribute row.
+pub fn Fn(Name:&str, Value:&str) -> super::Struct {
+	let mut Row = super::AttributeKind::Row_Of(
+		format!("{Name}:{Value}"),
+
+		super::Body { Name:Name.to_string(), Value:Value.to_string() },
+	);
+
+	Row.Origin = ::Carrier::OriginFields {
+		Generator:String::from("Compositional::Graph::Structure::Attribute"),
+		..Default::default()
+	};
+
+	Row
 }
 
-use super::StructureAttribute as Attribute;
+use ::Carrier::ContainerRow;

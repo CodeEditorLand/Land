@@ -2,25 +2,24 @@
 //!
 //! ## Contract
 //!
-//! - `Parse(<Name>) -> Option<Self>` MUST parse the declared lowercase name.
+//! - `Fn(<Name>) -> Option<ActivationMachine>` MUST parse the declared
+//!   lowercase name.
 //!
 //! ## Limits
 //!
 //! - An unknown name yields `None`.
 
-impl super::ActivationMachine {
-	/// Parse the variant from its declared literal.
-	pub fn Parse(Name:&str) -> Option<Self> {
-		match Name {
-			"build" => Some(Self::Build),
+/// Parse the variant from its declared literal.
+pub fn Fn(Name:&str) -> Option<super::ActivationMachine> {
+	match Name {
+		"build" => Some(super::ActivationMachine::Build),
 
-			"runtime" => Some(Self::Runtime),
+		"runtime" => Some(super::ActivationMachine::Runtime),
 
-			"dev" => Some(Self::Dev),
+		"dev" => Some(super::ActivationMachine::Dev),
 
-			"recovery" => Some(Self::Recovery),
+		"recovery" => Some(super::ActivationMachine::Recovery),
 
-			_ => None,
-		}
+		_ => None,
 	}
 }

@@ -2,21 +2,19 @@
 //!
 //! ## Contract
 //!
-//! - `Text(&self) -> String` MUST return the receipt's canonical text that the
-//!   digest covers.
+//! - `Fn(&Struct) -> String` MUST return the receipt's canonical text that
+//!   the digest covers.
 //!
 //! ## Limits
 //!
 //! - Invocation text, outcome name and evidence.
 
-impl super::ActivationReceipt {
-	/// The receipt's canonical text that the digest covers.
-	pub fn Text(&self) -> String {
-		format!(
-			"{}:{}:{}",
-			self.Invocation.Text(),
-			self.Outcome.Name(),
-			self.Evidence
-		)
-	}
+/// The receipt's canonical text that the digest covers.
+pub fn Fn(Receipt:&super::Struct) -> String {
+	format!(
+		"{}:{}:{}",
+		super::super::Invocation::Text::Fn(&Receipt.Body.Invocation),
+		super::super::Outcome::Name::Fn(&Receipt.Body.Outcome),
+		Receipt.Body.Evidence
+	)
 }

@@ -1,24 +1,6 @@
 //! # Graph::Structure::Attribute::Check: Attribute::Check
 
-impl Attribute {
-	/// Check that the attribute is named and free of control characters.
-	pub fn Check(&self) -> Result<(), String> {
-		if self.Name.is_empty() {
-			return Err(String::from("cell attribute has no name"));
-		}
-
-		if !Evidential::Field::Single_Line::Fn(&self.Name)
-			|| !Evidential::Field::Single_Line::Fn(&self.Value)
-		{
-			return Err(format!(
-				"cell attribute `{}` contains a tab, newline or carriage \
-				 return",
-				self.Name
-			));
-		}
-
-		Ok(())
-	}
+/// Check that the attribute is named and free of control characters.
+pub fn Fn(Attribute:&super::Struct) -> Result<(), String> {
+	super::Validate_Attribute(&Attribute.Body)
 }
-
-use super::StructureAttribute as Attribute;

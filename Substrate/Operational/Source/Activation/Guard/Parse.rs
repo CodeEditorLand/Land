@@ -2,30 +2,28 @@
 //!
 //! ## Contract
 //!
-//! - `Parse(<Text>) -> Option<Self>` MUST parse a guard from its single-line
+//! - `Fn(<Text>) -> Option<Struct>` MUST parse a guard from its single-line
 //!   text form.
 //!
 //! ## Limits
 //!
 //! - Refuses a non-boolean allow flag or an invalid guard.
 
-impl super::ActivationGuard {
-	/// Parse a guard from its single-line text form.
-	pub fn Parse(Text:&str) -> Option<Self> {
-		let (Name, Allow) = Text.rsplit_once(':')?;
+/// Parse a guard from its single-line text form.
+pub fn Fn(Text:&str) -> Option<super::Struct> {
+	let (Name, Allow) = Text.rsplit_once(':')?;
 
-		let Allow = match Allow {
-			"true" => true,
+	let Allow = match Allow {
+		"true" => true,
 
-			"false" => false,
+		"false" => false,
 
-			_ => return None,
-		};
+		_ => return None,
+	};
 
-		let Out = Self::New(Name, Allow);
+	let Out = super::New::Fn(Name, Allow);
 
-		Out.Check().ok()?;
+	super::Check::Fn(&Out).ok()?;
 
-		Some(Out)
-	}
+	Some(Out)
 }

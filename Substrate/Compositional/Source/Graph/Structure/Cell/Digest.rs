@@ -1,12 +1,10 @@
 //! # Graph::Structure::Cell::Digest: Cell::Digest
 
-impl Cell {
-	/// The cell's stable digest over its canonical description.
-	pub fn Digest(&self) -> Digest { Digest_Of(&self.Text()) }
-}
+/// The cell's stable digest over its canonical description.
+pub fn Fn(Cell:&super::Struct) -> Digest { Digest_Of(&Text(Cell)) }
 
-use super::StructureCell as Cell;
 use crate::Graph::{
 	Fold::Digest_Of::Fn as Digest_Of,
+	Structure::Cell::Text::Fn as Text,
 	Vocabulary::Digest::VocabularyDigest as Digest,
 };

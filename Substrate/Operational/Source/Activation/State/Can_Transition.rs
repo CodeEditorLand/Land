@@ -2,34 +2,42 @@
 //!
 //! ## Contract
 //!
-//! - `Can_Transition(self, <To>) -> bool` MUST report whether the transition
-//!   from `self` to `To` is legal.
+//! - `Fn(<From>, <To>) -> bool` MUST report whether the transition from
+//!   `From` to `To` is legal.
 //!
 //! ## Limits
 //!
 //! - A closed transition table.
 
-impl super::ActivationStateEnum {
-	/// Whether the transition from `self` to `To` is legal.
-	pub fn Can_Transition(self, To:super::ActivationStateEnum) -> bool {
-		match self {
-			Self::Idle => matches!(To, Self::Ready | Self::Failed),
+/// Whether the transition from `From` to `To` is legal.
+pub fn Fn(
+	From:super::ActivationStateEnum,
 
-			Self::Ready => {
-				matches!(To, Self::Active | Self::Stopped | Self::Failed)
-			},
+	To:super::ActivationStateEnum,
+) -> bool {
+	match From {
+		super::ActivationStateEnum::Idle => {
+			matches!(To, super::ActivationStateEnum::Ready | super::ActivationStateEnum::Failed)
+		},
 
-			Self::Active => {
-				matches!(To, Self::Suspended | Self::Stopped | Self::Failed)
-			},
+		super::ActivationStateEnum::Ready => {
+			matches!(To, super::ActivationStateEnum::Active | super::ActivationStateEnum::Stopped | super::ActivationStateEnum::Failed)
+		},
 
-			Self::Suspended => {
-				matches!(To, Self::Active | Self::Stopped | Self::Failed)
-			},
+		super::ActivationStateEnum::Active => {
+			matches!(To, super::ActivationStateEnum::Suspended | super::ActivationStateEnum::Stopped | super::ActivationStateEnum::Failed)
+		},
 
-			Self::Stopped => matches!(To, Self::Idle | Self::Ready),
+		super::ActivationStateEnum::Suspended => {
+			matches!(To, super::ActivationStateEnum::Active | super::ActivationStateEnum::Stopped | super::ActivationStateEnum::Failed)
+		},
 
-			Self::Failed => matches!(To, Self::Idle),
-		}
+		super::ActivationStateEnum::Stopped => {
+			matches!(To, super::ActivationStateEnum::Idle | super::ActivationStateEnum::Ready)
+		},
+
+		super::ActivationStateEnum::Failed => {
+			matches!(To, super::ActivationStateEnum::Idle)
+		},
 	}
 }

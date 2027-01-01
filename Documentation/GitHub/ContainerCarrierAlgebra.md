@@ -375,6 +375,10 @@ The canonical framework models live in `Substrate/Carrier/Source/`:
   Each converted Substrate crate has a `Test/Carrier.rs` behavior target
   (`Operational`, `Constructive`, `Projective`, `Pulse`, `Reactive`, `Spatial`,
   `Composite`, `Eliminate`, `Factory`, `Console`, `Lexical`).
+  The canonical Container row modules are `Source/Carrier.rs` in `Composite`,
+  `Compositional`, `Console`, `Constructive`, `Eliminate`, `Factory`,
+  `Operational`, `Projective`, `Pulse`, `Reactive` and `Spatial`; each aliases
+  the owning module's canonical row or declares its `Container` Kind.
   `Syntactic/Source/Carrier.rs` was removed; its Kind markers moved to
   `Summary::Type`/`Summary::Item`/`TypeScript::Model`. Pulse and Operational Kind
   markers moved to canonical modules: `Pulse::SpanKind` ->
@@ -478,11 +482,10 @@ The canonical framework models live in `Substrate/Carrier/Source/`:
   (`Maintain::Functionality::{Catalog, Validate, Measure, Summary,
   Project_TypeRegistry}`).
 
-Collision renames: the Maintain telemetry crate and CLI verb `Container` are
-renamed `TelemetryStack` (`Element/Maintain/TelemetryStack`, CLI
-`TelemetryStack`); the root compose directory `Container/` moves to
-`TelemetryStack/`; `Kernel::Container` (Option-like) is renamed `Optional`; the
-Common transport policy enum `Carrier` is `TransportCarrier`; and
+Collision renames: the Maintain telemetry crate and CLI verb are
+`TelemetryStack` (`Element/Maintain/TelemetryStack`, CLI `TelemetryStack`); the
+root compose directory is `TelemetryStack/`; the Option-like kernel row is
+`Kernel::Optional`; the Common transport policy enum is `TransportCarrier`; and
 `Hosted::Template::Substitute` uses canonical `Placeholder` holes.
 
 ## Self-solution fixed point

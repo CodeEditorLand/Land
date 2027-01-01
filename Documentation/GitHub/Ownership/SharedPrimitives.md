@@ -88,10 +88,10 @@ migration manifest at `Substrate/Carrier/Source/Ontology/Migration.rs` +
   `L1`-`L14`, `N1`-`N8`) with `LawRow`/`LawViolation`/`Law_Coverage`;
   `TermModel.rs` owns `Term` syntax and `Interpret`/`Reify_Entity`/`Morphism`;
   `ConnectorModel.rs` owns `Connector`/`Projection` descriptors (boundary stays
-  `Hosted::Boundary::Descriptor`). The Maintain telemetry crate and CLI verb
-  `Container` are renamed `TelemetryStack`; the root compose directory `Container/`
-  moves to `TelemetryStack/`; `Kernel::Container` becomes `Optional`; telemetry
-  stack rows and documents use the `TelemetryStack` name.
+`Hosted::Boundary::Descriptor`). The Maintain telemetry crate and CLI verb are
+`TelemetryStack`; the root compose directory is `TelemetryStack/`; the
+Option-like kernel row is `Kernel::Optional`; telemetry stack rows and
+documents use the `TelemetryStack` name.
 
 ## Canonical owners
 

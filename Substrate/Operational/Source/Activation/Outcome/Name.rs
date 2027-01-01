@@ -2,21 +2,20 @@
 //!
 //! ## Contract
 //!
-//! - `Name(&self) -> &'static str` MUST return the lowercase name.
+//! - `Fn(&ActivationOutcomeEnum) -> &'static str` MUST return the lowercase
+//!   name.
 //!
 //! ## Limits
 //!
 //! - One literal per variant.
 
-impl super::ActivationOutcomeEnum {
-	/// The outcome's lowercase name.
-	pub fn Name(&self) -> &'static str {
-		match self {
-			Self::Completed => "completed",
+/// The outcome's lowercase name.
+pub fn Fn(Outcome:&super::ActivationOutcomeEnum) -> &'static str {
+	match Outcome {
+		super::ActivationOutcomeEnum::Completed => "completed",
 
-			Self::Refused => "refused",
+		super::ActivationOutcomeEnum::Refused => "refused",
 
-			Self::Failed => "failed",
-		}
+		super::ActivationOutcomeEnum::Failed => "failed",
 	}
 }

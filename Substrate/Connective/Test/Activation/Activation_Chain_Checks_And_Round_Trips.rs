@@ -2,43 +2,43 @@
 
 #[test]
 fn Fn() {
-	let mut Active = Activation::ActivationActivation::New(
-		Cue::ActivationCue::New("build.cell", Machine::ActivationMachine::Build),
-		Guard::ActivationGuard::New("allowed", true),
+	let mut Active = Activation::New::Fn(
+		Cue::New::Fn("build.cell", Machine::ActivationMachine::Build),
+		Guard::New::Fn("allowed", true),
 	);
 
-	Active.Check().unwrap();
+	Activation::Check::Fn(&Active).unwrap();
 
-	assert!(!Active.Is_Active());
+	assert!(!Activation::Is_Active::Fn(&Active));
 
-	Active.Transition(State::ActivationStateEnum::Active).unwrap();
+	Activation::Transition::Fn(&mut Active, State::ActivationStateEnum::Active).unwrap();
 
-	assert!(Active.Is_Active());
+	assert!(Activation::Is_Active::Fn(&Active));
 
 	assert_eq!(
-		Activation::ActivationActivation::Parse(&Active.Text()).unwrap().Text(),
-		Active.Text()
+		Activation::Text::Fn(&Activation::Parse::Fn(&Activation::Text::Fn(&Active)).unwrap()),
+		Activation::Text::Fn(&Active)
 	);
 
-	let Attempt = Invocation::ActivationInvocation::New(Active);
+	let Attempt = Invocation::New::Fn(Active);
 
-	Attempt.Check().unwrap();
+	Invocation::Check::Fn(&Attempt).unwrap();
 
 	assert_eq!(
-		Invocation::ActivationInvocation::Parse(&Attempt.Text()).unwrap().Text(),
-		Attempt.Text()
+		Invocation::Text::Fn(&Invocation::Parse::Fn(&Invocation::Text::Fn(&Attempt)).unwrap()),
+		Invocation::Text::Fn(&Attempt)
 	);
 
 	let Receipt =
-		Receipt::ActivationReceipt::New(Attempt, Outcome::ActivationOutcomeEnum::Completed, "digest");
+		Receipt::New::Fn(Attempt, Outcome::ActivationOutcomeEnum::Completed, "digest");
 
-	Receipt.Check().unwrap();
+	Receipt::Check::Fn(&Receipt).unwrap();
 
-	assert!(Receipt.Passed());
+	assert!(Receipt::Passed::Fn(&Receipt));
 
 	assert_eq!(
-		Receipt::ActivationReceipt::Parse(&Receipt.Text()).unwrap().Text(),
-		Receipt.Text()
+		Receipt::Text::Fn(&Receipt::Parse::Fn(&Receipt::Text::Fn(&Receipt)).unwrap()),
+		Receipt::Text::Fn(&Receipt)
 	);
 }
 

@@ -1,15 +1,11 @@
 //! # Graph::Structure::Port::Text: Port::Text
 
-impl Port {
-	/// The port's canonical line.
-	pub fn Text(&self) -> String {
-		format!(
-			"port\t{}\t{}\t{}",
-			self.Name,
-			self.Direction.Name(),
-			self.Kind.Name()
-		)
-	}
+/// The port's canonical line.
+pub fn Fn(Port:&super::Struct) -> String {
+	format!(
+		"port\t{}\t{}\t{}",
+		Port.Body.Name,
+		Port.Body.Direction.As_Str(),
+		Port.Body.Kind.As_Str()
+	)
 }
-
-use super::StructurePort as Port;

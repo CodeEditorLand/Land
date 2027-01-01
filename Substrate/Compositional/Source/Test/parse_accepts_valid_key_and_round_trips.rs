@@ -2,16 +2,16 @@
 
 #[test]
 fn Fn() {
-	let Parsed = Node::Parse("material:surface").expect("a valid node parses");
+	let Parsed = Node::Parse::Fn("material:surface").expect("a valid node parses");
 
-	assert_eq!(Parsed, Node::Material(String::from("surface")));
+	assert_eq!(
+		Parsed,
+		Node::From_Kind::Fn("material", "surface").expect("material node")
+	);
 
-	assert_eq!(Parsed.Key(), "material:surface");
+	assert_eq!(Node::Key::Fn(&Parsed), "material:surface");
 
-	assert_eq!(Node::Parse(&Parsed.Key()), Some(Parsed));
+	assert_eq!(Node::Parse::Fn(&Node::Key::Fn(&Parsed)), Some(Parsed));
 }
 
-use crate::Graph::{
-	Structure::Connection::StructureConnection as Connection,
-	Vocabulary::{Edge::VocabularyEdge as Edge, Node::VocabularyNode as Node},
-};
+use crate::Graph::Vocabulary::Node;

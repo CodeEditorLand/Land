@@ -2,16 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Digest(&self) -> Kernel::Identity::Digest::Type` MUST return the stable
-//!   digest of the cue name, attempt, outcome and evidence.
+//! - `Fn(&Struct) -> Kernel::Identity::Digest::Type` MUST return the stable
+//!   digest of the invocation text, outcome and evidence.
 //!
 //! ## Limits
 //!
 //! - Delegates to `Kernel::Identity::DigestOf::Fn`.
 
-impl super::ActivationReceipt {
-	/// Stable digest of the cue name, attempt, outcome and evidence.
-	pub fn Digest(&self) -> Kernel::Identity::Digest::IdentityDigest {
-		Kernel::Identity::DigestOf::Fn(&self.Text())
-	}
+/// Stable digest of the invocation text, outcome and evidence.
+pub fn Fn(Receipt:&super::Struct) -> Kernel::Identity::Digest::IdentityDigest {
+	Kernel::Identity::DigestOf::Fn(&super::Text::Fn(Receipt))
 }

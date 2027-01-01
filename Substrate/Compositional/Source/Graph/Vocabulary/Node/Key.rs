@@ -1,8 +1,6 @@
 //! # Graph::Vocabulary::Node::Key: Node::Key
 
-impl Node {
-	/// The canonical key used for ordering and hashing.
-	pub fn Key(&self) -> String { format!("{}:{}", self.Kind(), self.Name()) }
+/// The canonical key used for ordering and hashing.
+pub fn Fn(Node:&super::Struct) -> String {
+	format!("{}:{}", super::Kind::Fn(Node), super::Name::Fn(Node))
 }
-
-use super::VocabularyNode as Node;

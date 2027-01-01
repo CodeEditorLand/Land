@@ -50,9 +50,40 @@
 //!   `Capability`, `Routing`, `Coverage`, `Conformance`, `Schema` and `Codec`
 //!   are shared operational primitives (mechanisms) around Containers, not
 //!   Container fields; they own runtime state and typed rows.
-//!   `Routing::Endpoint` is an operational endpoint descriptor (no parallel
-//!   Surface root), and `Schema::Descriptor` adopts the canonical Carrier
-//!   Container row through `DescriptorKind`.
+//! - Canonical Container rows (`Carrier::Container<Kind>` with `Container` and
+//!   `Notice` aliases and `Into_Container`): `Schema::Descriptor`
+//!   (`DescriptorKind`), `Conformance::Certificate` (`CertificateKind`),
+//!   `Job::{Record, Snapshot, Event}` (`JobRecordKind`, `JobSnapshotKind`,
+//!   `JobEventKind`), `Operation::{Completion, MetricsSnapshot}`
+//!   (`OperationCompletionKind`, `OperationMetricsSnapshotKind`),
+//!   `Coverage::{GapEntry, CoverageReport, CoveragePlan}` (`GapEntryKind`,
+//!   `CoverageReportKind`, `CoveragePlanKind`), `Capability::{Requirement,
+//!   Resolution, Plan}` (`RequirementKind`, `ResolutionKind`, `PlanKind`),
+//!   `Conformance::{Check, Suite, Report}` (`CheckKind`, `SuiteKind`,
+//!   `ReportKind`) and `Routing::{PlanReport, Observation, ObservationReport}`
+//!   (`PlanReportKind`, `ObservationKind`, `ObservationReportKind`).
+//! - Operational mechanism primitives (runtime state, handles, budgets and
+//!   transport, not Container rows): `Port`, `BytePort`, `BytePortReceiver`,
+//!   `ByteSendError`, `ByteTrySendError`, `Ring`, `ByteRing`, `Latest`,
+//!   `RequestSlab`, `Scratch`, `Supervisor`, `ChildID`, `ChildExit`,
+//!   `ChildOutcome`, `RestartPolicy`, `Actor::{Outbox, ReactorHandle}`,
+//!   `Job::{Handle, Options, CancelToken, Counters}`, `Operation::{Operations,
+//!   OperationHandle, Metrics, Outcome}`, `Routing::{Router, Ledger, Health,
+//!   EndpointStats, Candidate, Plan, Policy}`, `Coverage::{GapRing, Policy,
+//!   Rule, Flags, RouteCounts, Classification}`, `Capability::{Capability,
+//!   CapabilitySet, Coverage}`, `Schema::{Schema, Signature, Param,
+//!   SchemaSummary}` and `Codec::CodecError`.
+//! - Operational descriptors and values that are not Container rows:
+//!   `Routing::{Endpoint, Contract, Decision}` are the routing mechanism's
+//!   endpoint descriptor and policy values (no parallel Surface root;
+//!   `Endpoint` remains an operational endpoint descriptor); `Job::Command` is
+//!   the private typed actor command mailbox enum; closed vocabularies and
+//!   errors (`Job::{RecordKind, RecordCause, RejectReason, JobError}`,
+//!   `Operation::{CompletionStatus, OperationError, SubmitError}`,
+//!   `Conformance::{Verdict, OracleKind}`, `Coverage::{Confidence, Decision,
+//!   RuleKind}`, `Capability::{Fallback, Route}`, `Routing::{Fidelity, Kind,
+//!   ResultKind}`, `Schema::{Mechanism, Plane, ReturnKind}`, `Codec::Shape`)
+//!   are typed mechanism vocabularies, not rows.
 //!
 //! ## Limits
 //!

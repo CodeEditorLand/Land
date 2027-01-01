@@ -2,13 +2,13 @@
 
 #[test]
 fn Fn() {
-	let Cue = Cue::ActivationCue::New("build.cell", Machine::ActivationMachine::Build);
+	let Cue = Cue::New::Fn("build.cell", Machine::ActivationMachine::Build);
 
-	assert_eq!(Cue::ActivationCue::Parse(&Cue.Text()), Some(Cue));
+	assert_eq!(Cue::Parse::Fn(&Cue::Text::Fn(&Cue)), Some(Cue));
 
-	let Guard = Guard::ActivationGuard::New("allowed", true);
+	let Guard = Guard::New::Fn("allowed", true);
 
-	assert_eq!(Guard::ActivationGuard::Parse(&Guard.Text()), Some(Guard));
+	assert_eq!(Guard::Parse::Fn(&Guard::Text::Fn(&Guard)), Some(Guard));
 }
 
 use Operational::Activation::{

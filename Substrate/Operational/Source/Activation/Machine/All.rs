@@ -2,15 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `All() -> [Self; 4]` MUST return every machine.
+//! - `Fn() -> [ActivationMachine; 4]` MUST return every machine.
 //!
 //! ## Limits
 //!
 //! - Four machines only.
 
-impl super::ActivationMachine {
-	/// Every machine.
-	pub fn All() -> [Self; 4] {
-		[Self::Build, Self::Runtime, Self::Dev, Self::Recovery]
-	}
+/// Every machine.
+pub fn Fn() -> [super::ActivationMachine; 4] {
+	[
+		super::ActivationMachine::Build,
+		super::ActivationMachine::Runtime,
+		super::ActivationMachine::Dev,
+		super::ActivationMachine::Recovery,
+	]
 }

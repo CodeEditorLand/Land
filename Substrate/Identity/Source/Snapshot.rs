@@ -76,3 +76,19 @@ pub struct IdentitySnapshotRow {
 	#[serde(default)]
 	pub Tree: Tree::SnapshotTree,
 }
+
+// Carrier subject Kind for one source snapshot row.
+Carrier::Define_Container_Kind!(SnapshotKind, "IdentitySnapshot", IdentitySnapshotRow);
+/// Canonical Container row carrying one source snapshot row as its Body.
+pub type SnapshotContainer = Carrier::Container<SnapshotKind>;
+/// Canonical Item-role alias for one source snapshot row Container row.
+pub type SnapshotNotice = Carrier::Notice<SnapshotKind>;
+impl IdentitySnapshotRow {
+	/// Wraps one source snapshot row in one canonical Container row.
+	pub fn Into_Container(
+		&self,
+		NoticeID: impl Into<String>,
+	) -> SnapshotContainer {
+		SnapshotContainer::From_Body(NoticeID.into(), self.clone())
+	}
+}

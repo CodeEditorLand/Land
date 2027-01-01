@@ -9,14 +9,14 @@ pub(in crate::Graph) fn Fn(
 	let mut Adjacency:BBTreeMap<String, Vec<String>> = BBTreeMap::new();
 
 	for Node in Nodes {
-		Adjacency.entry(Node.Key()).or_default();
+		Adjacency.entry(Node_Key(Node)).or_default();
 	}
 
 	for Connection in Connections {
 		Adjacency
-			.entry(Connection.From.Key())
+			.entry(Node_Key(&Connection.Body.From))
 			.or_default()
-			.push(Connection.To.Key());
+			.push(Node_Key(&Connection.Body.To));
 	}
 
 	let mut Colour:BBTreeMap<String, u8> = BBTreeMap::new();
@@ -39,6 +39,6 @@ use bbtree::unsync::{BBTreeMap, BBTreeSet};
 
 use crate::Graph::{
 	Fold::Visit::Fn as Visit,
-	Structure::Connection::StructureConnection as Connection,
-	Vocabulary::Node::VocabularyNode as Node,
+	Structure::Connection::Struct as Connection,
+	Vocabulary::Node::{Key::Fn as Node_Key, Struct as Node},
 };

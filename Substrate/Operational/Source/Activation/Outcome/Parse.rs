@@ -2,24 +2,22 @@
 //!
 //! ## Contract
 //!
-//! - `Parse(<Name>) -> Option<Self>` MUST parse an outcome from its lowercase
-//!   or Debug name.
+//! - `Fn(<Name>) -> Option<ActivationOutcomeEnum>` MUST parse an outcome from
+//!   its lowercase or Debug name.
 //!
 //! ## Limits
 //!
 //! - An unknown name yields `None`.
 
-impl super::ActivationOutcomeEnum {
-	/// Parse an outcome from its lowercase or Debug name.
-	pub fn Parse(Name:&str) -> Option<Self> {
-		match Name {
-			"completed" | "Completed" => Some(Self::Completed),
+/// Parse an outcome from its lowercase or Debug name.
+pub fn Fn(Name:&str) -> Option<super::ActivationOutcomeEnum> {
+	match Name {
+		"completed" | "Completed" => Some(super::ActivationOutcomeEnum::Completed),
 
-			"refused" | "Refused" => Some(Self::Refused),
+		"refused" | "Refused" => Some(super::ActivationOutcomeEnum::Refused),
 
-			"failed" | "Failed" => Some(Self::Failed),
+		"failed" | "Failed" => Some(super::ActivationOutcomeEnum::Failed),
 
-			_ => None,
-		}
+		_ => None,
 	}
 }

@@ -1,17 +1,10 @@
 //! # Graph::Vocabulary::Port_Direction: Port_Direction
 
-/// The direction of a cell port.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum VocabularyPort_Direction {
+// The closed direction vocabulary of a cell port.
+::Carrier::Define_Closed_Enum!(
+	VocabularyPort_Direction,
+	Labels = ["in", "out", "inout"],
 	In,
-
 	Out,
-
-	InOut,
-}
-
-pub mod All;
-
-pub mod Name;
-
-pub mod Parse;
+	InOut
+);

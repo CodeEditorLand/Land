@@ -1,14 +1,6 @@
 //! # Graph::Structure::Connection::Check: Connection::Check
 
-impl Connection {
-	/// Check that both endpoints are valid nodes.
-	pub fn Check(&self) -> Result<(), String> {
-		self.From.Check()?;
-
-		self.To.Check()?;
-
-		Ok(())
-	}
+/// Check that both endpoints are valid nodes.
+pub fn Fn(Connection:&super::Struct) -> Result<(), String> {
+	super::Validate_Connection(&Connection.Body)
 }
-
-use super::StructureConnection as Connection;

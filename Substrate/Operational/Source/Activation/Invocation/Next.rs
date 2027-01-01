@@ -2,20 +2,22 @@
 //!
 //! ## Contract
 //!
-//! - `Next(&self) -> Self` MUST return the next invocation attempt, saturating
-//!   at the maximum attempt.
+//! - `Fn(&Struct) -> Struct` MUST return the next invocation attempt row,
+//!   saturating at the maximum attempt.
 //!
 //! ## Limits
 //!
-//! - Clones the activation.
+//! - Clones the activation row and re-derives the invocation identity.
 
-impl super::ActivationInvocation {
-	/// The next invocation attempt, saturating at the maximum attempt.
-	pub fn Next(&self) -> Self {
-		Self {
-			Activation:self.Activation.clone(),
+/// The next invocation attempt row, saturating at the maximum attempt.
+pub fn Fn(Invocation:&super::Struct) -> super::Struct {
+	let mut Out = Invocation.clone();
 
-			Attempt:self.Attempt.saturating_add(1),
-		}
-	}
+	Out.Body.Attempt = Invocation.Body.Attempt.saturating_add(1);
+
+	let Text = super::Text::Fn(&Out);
+
+	Out.NoticeID = format!("invocation/{Text}");
+
+	Out
 }

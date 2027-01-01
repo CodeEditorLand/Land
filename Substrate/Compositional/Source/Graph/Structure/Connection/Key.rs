@@ -1,11 +1,13 @@
 //! # Graph::Structure::Connection::Key: Connection::Key
 
-impl Connection {
-	/// The canonical key used for ordering and hashing.
-	pub fn Key(&self) -> String {
-		format!("{}|{}|{}", self.From.Key(), self.Edge.Name(), self.To.Key())
-	}
+/// The canonical key used for ordering and hashing.
+pub fn Fn(Connection:&super::Struct) -> String {
+	format!(
+		"{}|{}|{}",
+		Node::Key::Fn(&Connection.Body.From),
+		Connection.Body.Edge.As_Str(),
+		Node::Key::Fn(&Connection.Body.To)
+	)
 }
 
-use super::StructureConnection as Connection;
-use crate::Graph::Vocabulary::Edge::VocabularyEdge as Edge;
+use crate::Graph::Vocabulary::{Edge::VocabularyEdge as Edge, Node};

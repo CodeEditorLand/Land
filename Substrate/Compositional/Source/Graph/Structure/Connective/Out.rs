@@ -1,14 +1,11 @@
 //! # Graph::Structure::Connective::Out: Connective::Out
 
-impl Connective {
-	/// Every connection whose source is the node.
-	pub fn Out(&self, Node:&Node) -> Vec<&Connection> {
-		self.Connections.iter().filter(|Each| &Each.From == Node).collect()
-	}
+/// Every connection whose source is the node.
+pub fn Fn<'a>(Connective:&'a super::Struct, Node:&Node) -> Vec<&'a Connection> {
+	Connective.Body.Connections.iter().filter(|Each| &Each.Body.From == Node).collect()
 }
 
-use super::StructureConnective as Connective;
 use crate::Graph::{
-	Structure::Connection::StructureConnection as Connection,
-	Vocabulary::Node::VocabularyNode as Node,
+	Structure::Connection::Struct as Connection,
+	Vocabulary::Node::Struct as Node,
 };

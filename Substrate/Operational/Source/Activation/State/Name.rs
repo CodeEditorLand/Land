@@ -2,27 +2,26 @@
 //!
 //! ## Contract
 //!
-//! - `Name(&self) -> &'static str` MUST return the declared lowercase name.
+//! - `Fn(&ActivationStateEnum) -> &'static str` MUST return the declared
+//!   lowercase name.
 //!
 //! ## Limits
 //!
 //! - One literal per variant.
 
-impl super::ActivationStateEnum {
-	/// The variant's declared literal.
-	pub fn Name(&self) -> &'static str {
-		match self {
-			Self::Idle => "idle",
+/// The variant's declared literal.
+pub fn Fn(State:&super::ActivationStateEnum) -> &'static str {
+	match State {
+		super::ActivationStateEnum::Idle => "idle",
 
-			Self::Ready => "ready",
+		super::ActivationStateEnum::Ready => "ready",
 
-			Self::Active => "active",
+		super::ActivationStateEnum::Active => "active",
 
-			Self::Suspended => "suspended",
+		super::ActivationStateEnum::Suspended => "suspended",
 
-			Self::Stopped => "stopped",
+		super::ActivationStateEnum::Stopped => "stopped",
 
-			Self::Failed => "failed",
-		}
+		super::ActivationStateEnum::Failed => "failed",
 	}
 }
