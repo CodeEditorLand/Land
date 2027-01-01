@@ -43,7 +43,7 @@ This workflow describes the test-controller and test-run architecture.
 
 - Verify the host provider against
   [`Element/Mountain/Configuration/Source/Environment/Runtime/TestProvider.rs`](https://github.com/CodeEditorLand/Land/tree/Current/Element/Mountain/Configuration/Source/Environment/Runtime/TestProvider.rs).
-- Verify the [Sky][Sky] 🌌 bridge against
+- Verify the [`Sky`][Sky] 🌌 bridge against
   [`Element/Sky/Source/Function/Sky/Bridge/InstallTests.ts`](https://github.com/CodeEditorLand/Land/tree/Current/Element/Sky/Source/Function/Sky/Bridge/InstallTests.ts).
 - Verify the extension-host callbacks against
   [`Element/Cocoon/Source/Protocol/Reverse.ts`](https://github.com/CodeEditorLand/Land/tree/Current/Element/Cocoon/Source/Protocol/Reverse.ts)

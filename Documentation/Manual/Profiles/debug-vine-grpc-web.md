@@ -13,7 +13,7 @@
 
 Use this when the workbench should use [Vine][Vine] 🌿 gRPC-Web for renderer-to-backend traffic.
 
-This profile selects the **VinegRPCWeb** preset and resolves to the `Mountain` shell with the **RustOnly** icon (`rustonly`). Its shell default flavor list is `RustOnly`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Static` [Rest][Rest] ⛱️ product.
+This profile selects the **VinegRPCWeb** preset and resolves to the `Mountain` shell with the **RustOnly** icon (`rustonly`). Its shell default flavor list is `RustOnly`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Static` [`Rest`][Rest] ⛱️ product.
 
 ## How this build operates
 

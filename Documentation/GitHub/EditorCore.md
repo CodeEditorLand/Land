@@ -345,7 +345,7 @@ call to [`Mountain`][Mountain] ⛰️ or [`Cocoon`][Cocoon] 🦋.
 ### Transport Composition 🧩
 
 **What the transport graph does:** it shows which module owns each hop from the
-[Sky][Sky] 🌌 page to the backend.
+[`Sky`][Sky] 🌌 page to the backend.
 
 **`Transport composition`**
 
@@ -477,7 +477,7 @@ the workbench starts.
 
 `Element/Sky/Source/Workbench/Boot.ts` exports:
 
-- `InstallWorkbenchHost()` imports [Sky][Sky] 🌌's route-selected bridge so
+- `InstallWorkbenchHost()` imports [`Sky`][Sky] 🌌's route-selected bridge so
   `globalThis.__LAND_HOST__` is installed before the workbench boots.
 - `WaitForTauriInvoke()` and `WaitForHostInvoke()` wait for the host invoke.
 - `WaitForServices()` resolves when `globalThis.__CEL_SERVICES__` is set or a
@@ -505,10 +505,10 @@ route shape) and one build profile (the build configuration) at build time.
 | [`Mountain`][Mountain] ⛰️ | R3 (serves the R2-R43 family) | Tauri native workbench with the Electron layout |
 | `Mountain/WebviewHost`    | R35 (R35/R36/R37)             | Webview host shell                              |
 | `Node`                    | R33 (R13/R33/R34)             | Node server shell                               |
-| `Bundled/Browser`         | R40                           | Prebuilt [Rest][Rest] ⛱️ bundle, browser pack   |
-| `Bundled/Electron`        | R7                            | Prebuilt [Rest][Rest] ⛱️ bundle, electron pack  |
-| `Bundled/Sessions`        | R40                           | Prebuilt [Rest][Rest] ⛱️ bundle, sessions pack  |
-| `Bundled/Workbench`       | R30                           | Prebuilt [Rest][Rest] ⛱️ bundle, workbench pack |
+| `Bundled/Browser`         | R40                           | Prebuilt [`Rest`][Rest] ⛱️ bundle, browser pack   |
+| `Bundled/Electron`        | R7                            | Prebuilt [`Rest`][Rest] ⛱️ bundle, electron pack  |
+| `Bundled/Sessions`        | R40                           | Prebuilt [`Rest`][Rest] ⛱️ bundle, sessions pack  |
+| `Bundled/Workbench`       | R30                           | Prebuilt [`Rest`][Rest] ⛱️ bundle, workbench pack |
 
 `Maintain Build` selects one shell variant with `--Variant <name>` and one build
 profile with `--Profile <name>`:

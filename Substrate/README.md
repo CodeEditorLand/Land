@@ -10,18 +10,18 @@ crates include `Composite`, `Compositional`, `Connective`, `Console`,
 
 The canonical type-system core is domain-neutral Substrate: `Carrier` owns
 `Carrier<S: Sort>`, `Sort`, `Entity`, `Container<Subject: Kind>`,
-`Notice<Subject: Kind>` (alias/Item role), `Row<Subject>`,
-`Link<R>`/`Edge<R>` with closed relation markers, `Facet`/`Facets`,
-`Channel`/`NoticeChannelRoute`/`NoticeChannelDelivery`, `Placeholder`,
-`Atom`, `Universe`, `Nest`, `Term` and the Container measurement types;
-the `Ontology` layer owns the Canonical Type Ontology model (`TypeDescriptor`,
-`TypeRegistry`, `TypeGraph`, `TypeSchema`, `TypeInstance`, `TypeRelation`,
-`TypeFamily`, `TypeCategory`, `MetaType`, `TypeRole`, `Capability`,
-`UniversalType`). `Common::Notice` re-exports and
-aliases this one owner and adds Common domain subjects. `Ontology::KindSeed`
-registers every Substrate Kind marker as a classified `TypeDescriptor` row
-(including the Alembic markers `AlembicFlowSubject`, `AlembicRegisterKind` and
-`AlembicBenchmarkReportKind`), `AlembicModel` owns `AlembicFlow`/`AlembicRegister`/
+`Notice<Subject: Kind>` (alias/Item role), `Row<Subject>`, `Link<R>`/`Edge<R>`
+with closed relation markers, `Facet`/`Facets`,
+`Channel`/`NoticeChannelRoute`/`NoticeChannelDelivery`, `Placeholder`, `Atom`,
+`Universe`, `Nest`, `Term` and the Container measurement types; the `Ontology`
+layer owns the Canonical Type Ontology model (`TypeDescriptor`, `TypeRegistry`,
+`TypeGraph`, `TypeSchema`, `TypeInstance`, `TypeRelation`, `TypeFamily`,
+`TypeCategory`, `MetaType`, `TypeRole`, `Capability`, `UniversalType`).
+`Common::Notice` re-exports and aliases this one owner and adds Common domain
+subjects. `Ontology::KindSeed` registers every Substrate Kind marker as a
+classified `TypeDescriptor` row (including the Alembic markers
+`AlembicFlowSubject`, `AlembicRegisterKind` and `AlembicBenchmarkReportKind`),
+`AlembicModel` owns `AlembicFlow`/`AlembicRegister`/
 `AlembicBenchmark`/`AlembicBenchmarkReport`/`AlembicTransformation` and Alembic
 laws A1-A8 (36 closed laws total). `Store::Derived::Alembic`
 (`Substrate/Store/Source/Derived/Alembic.rs`) persists the Alembic register as
@@ -32,12 +32,13 @@ table `DerivedAlembicBenchmarkReport`, schema
 `Maintain.Codegen.Alembic`; Maintain Validate `alembic-register` and Gate
 `AlembicRegisterCheck` enforce the laws and freshness of the generated
 `Documentation/GitHub/AlembicRegister.md` and
-`Element/Common/TypeScript/{Interface,Function}/Alembic.ts` mirrors. Each converted Substrate crate exposes its
-canonical `Container` rows through `Source/Carrier.rs` (`Composite`,
-`Compositional`, `Console`, `Constructive`, `Eliminate`, `Factory`,
-`Operational`, `Projective`, `Pulse`, `Reactive` and `Spatial`); record-shaped
-crates fold onto `Evidential::Record::Row`. `Connective` is a retained empty
-facade whose tests are integration tests for `Compositional`/`Operational`. See
+`Element/Common/TypeScript/{Interface,Function}/Alembic.ts` mirrors. Each
+converted Substrate crate exposes its canonical `Container` rows through
+`Source/Carrier.rs` (`Composite`, `Compositional`, `Console`, `Constructive`,
+`Eliminate`, `Factory`, `Operational`, `Projective`, `Pulse`, `Reactive` and
+`Spatial`); record-shaped crates fold onto `Evidential::Record::Row`.
+`Connective` is a retained empty facade whose tests are integration tests for
+`Compositional`/`Operational`. See
 [Container / Carrier Algebra](../Documentation/GitHub/ContainerCarrierAlgebra.md).
 
 Rules:
@@ -49,8 +50,8 @@ Rules:
   `serde_json`, `quote`, `syn`).
 - An Element depends on `Substrate/*` and on facts in the store, never on
   another Element.
-- `Store`, `Tabular` and `Fact` depend on the domain-neutral `Carrier`/`Container`
-  core and never on `Element/Common`.
+- `Store`, `Tabular` and `Fact` depend on the domain-neutral
+  `Carrier`/`Container` core and never on `Element/Common`.
 - One owner per concept: no parallel row, link, facet, channel, placeholder,
   measurement, registry or cache model exists in any crate; superseded copies
   and shims are deleted in the same change that migrates their consumers.

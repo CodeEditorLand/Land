@@ -11,7 +11,7 @@
 
 ## When to use this shell
 
-Use the Browser shell when the workbench should run in a normal browser and be served from the [Rest][Rest] ⛱️ and [Sky][Sky] 🌌 output without a native Tauri window.
+Use the Browser shell when the workbench should run in a normal browser and be served from the [`Rest`][Rest] ⛱️ and [`Sky`][Sky] 🌌 output without a native Tauri window.
 
 This shell uses the workbench entry `Element/Sky/Source/Workbench/Browser.astro` and the shell page `Element/Sky/Source/Shell/Browser.astro`. With no `--Flavor`, it selects the default flavor list Default (no overlay), resolves the **Default** icon, and lands on `R1`. Its default pack and boot values are - and `false`.
 

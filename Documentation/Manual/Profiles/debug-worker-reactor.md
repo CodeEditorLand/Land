@@ -16,7 +16,7 @@ This is the **Reactor variation** of the same route. It keeps the same route, pr
 
 Use this when extensions should run in a Web Worker inside the Tauri shell.
 
-This profile selects the **Worker** preset and resolves to the `Mountain` shell with the **Reactor** icon (`reactor`). Its shell default flavor list is `RustOnly`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Static` [Rest][Rest] ⛱️ product.
+This profile selects the **Worker** preset and resolves to the `Mountain` shell with the **Reactor** icon (`reactor`). Its shell default flavor list is `RustOnly`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Static` [`Rest`][Rest] ⛱️ product.
 
 ## How this build operates
 

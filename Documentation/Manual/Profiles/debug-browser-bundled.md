@@ -13,7 +13,7 @@
 
 Use this to exercise the bundled browser workbench and the Web Worker extension-host path without a desktop window.
 
-This profile selects the **WorkerBrowser** preset and resolves to the `Bundled/Browser` shell with the **Bundled** icon (`bundled`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Static` [Rest][Rest] ⛱️ product.
+This profile selects the **WorkerBrowser** preset and resolves to the `Bundled/Browser` shell with the **Bundled** icon (`bundled`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Static` [`Rest`][Rest] ⛱️ product.
 
 ## How this build operates
 

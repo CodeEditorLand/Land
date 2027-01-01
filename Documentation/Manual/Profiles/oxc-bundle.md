@@ -13,7 +13,7 @@
 
 Use this to produce the bundled Tauri workbench with OXC-oriented bundling and release settings.
 
-This profile selects the **Bundled** preset and resolves to the `Bundled/Workbench` shell with the **Bundled** icon (`bundled`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `Static` [Rest][Rest] ⛱️ product.
+This profile selects the **Bundled** preset and resolves to the `Bundled/Workbench` shell with the **Bundled** icon (`bundled`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `Static` [`Rest`][Rest] ⛱️ product.
 
 ## How this build operates
 

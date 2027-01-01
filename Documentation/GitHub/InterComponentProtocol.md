@@ -169,24 +169,24 @@ the reverse tables hold 347 notifications and 341 requests (684 distinct keys).
 The canonical-URI/edit-session-identity senders, comments viewlet, terminal
 shell-integration nonce, editor-inset paint and quick-input hide bridge depth
 are present. The `sky://editor/tab-close` / `sky://editor/tab-group-close` close
-intent is handled by [Sky][Sky] 🌌 through `EditorGroups`; tab `AnyInputDTO`
+intent is handled by [`Sky`][Sky] 🌌 through `EditorGroups`; tab `AnyInputDTO`
 descriptors map to `TabInputKind` by `EditorFlow`;
 `WorkspaceSymbolProviderRegistry` is exposed for quick open; comments snapshot
 replay works (`sky:comments:snapshot` -> `CommentsProvider::CommentsSnapshot`);
 notebook editor-properties/document change forwarding works; `{ light, dark }`
-tree icon preservation works (`iconDark`); and the [Air][Air] 🪁 Ed25519 update
+tree icon preservation works (`iconDark`); and the [`Air`][Air] 🪁 Ed25519 update
 verifier fails closed. The reverse route tables hold 347 notifications, 341
 requests and 684 distinct keys. The committed Phase 1a derived parity manifest
 `Element/Cocoon/Source/Protocol/Generated/ReverseRoutes.ts` (688 rows, 684
 distinct keys) is rendered by `Maintain Codegen Reverse` from the policy's
-authored tables plus [Rest][Rest] ⛱️ proxies/schemas and a sender scan;
+authored tables plus [`Rest`][Rest] ⛱️ proxies/schemas and a sender scan;
 `Element/Cocoon/Source/Protocol/Generated/ReversePolicy.ts` holds the generated
 `RouteFacts` output alongside `RouteKeyGroups` (407), `RouteBindings` (207) and
 `RouteKindOverrides` (49); `Element/Cocoon/Test/Protocol/ReverseRoutes.test.ts`
 checks parity with the live tables. `env.openExternal` routes external schemes
 (`http`/`https`/`mailto`/…) straight to [Mountain][Mountain] ⛰️'s
-`NativeHost/OpenExternal` without a [Sky][Sky] 🌌 UI request, while
-`file`/`untitled` open through `sky://editor/openDocument` and [Sky][Sky] 🌌's
+`NativeHost/OpenExternal` without a [`Sky`][Sky] 🌌 UI request, while
+`file`/`untitled` open through `sky://editor/openDocument` and [`Sky`][Sky] 🌌's
 `_workbench.open`; `showTextDocument` normalizes `[uri, options]`/object
 payloads (0-based `position` to 1-based `viewColumn`), replies with the
 workbench `editorId` and the URI/view column/preserve focus, and
@@ -198,7 +198,7 @@ notebook cell status-bar `cacheId`s are released through
 `ExtHostNotebook$releaseNotebookCellStatusBarItems`. The `sky://` catalog holds
 182 wires, including the four
 `sky://notebook/kernel-registered|updated|removed|affinity` channels and
-[Sky][Sky] 🌌's `INotebookKernelService` registration plus
+[`Sky`][Sky] 🌌's `INotebookKernelService` registration plus
 `ExtHostNotebookKernels$executeCells`/`$cancelCells` execution bridge; workbench
 notebook cell edits are forwarded through
 `ExtHostNotebookDocuments$acceptModelChanged` and kind-1 `ModelChange`
@@ -225,10 +225,10 @@ with no Mountain implementation); Linux `notify-send` runs for
 `nativeHost:showToast`; [Maintain][Maintain] 💪🏻 updater `.sig` minisign key ids,
 certificate-store thumbprints and API-key notarization are verified;
 [Cocoon][Cocoon] 🦋 Relay state is reset on port close; and the stub `vsda` is
-omitted from the [Rest][Rest] ⛱️ runtime. Unmapped methods answer explicit
+omitted from the [`Rest`][Rest] ⛱️ runtime. Unmapped methods answer explicit
 `Cocoon:Reverse:UnmappedRequest/Notification:<method>` errors.
 
-Limits: kernel selection/execution stay workbench-owned in [Sky][Sky] 🌌; the
+Limits: kernel selection/execution stay workbench-owned in [`Sky`][Sky] 🌌; the
 [Cocoon][Cocoon] 🦋 override revives only kind-1 `ModelChange` and kinds 8/9
 output items; the notebook execution projection handles `updateExecution`
 outputs (`editType` 1/2) and execution state (`editType` 3) into stored cells,
@@ -249,7 +249,7 @@ multiplexer provides transport-level streaming and `Vine::Server` handles
 sidecar-to-main requests; provider-level streaming needs a proto/trait
 extension). Webview custom protocols are navigation-policy state, Tauri 2.13
 exposes no screenshot/thumbnail API, and offline mode is provider state plus a
-content-script event. [Air][Air] 🪁 runs native-executable plugin entries only;
+content-script event. [`Air`][Air] 🪁 runs native-executable plugin entries only;
 JavaScript/TypeScript/WASM and other non-executable entries are manifest-only
 and their lifecycle hooks refuse explicitly. [Cocoon][Cocoon] 🦋's reverse
 limits: `test.startContinuousRun` is capped by the 30 s `cocoon:request` timeout
@@ -258,8 +258,8 @@ argument position (e.g. `tree.handleDrop`) serializes as a plain cancellation
 object, a keys-only `configuration.change` is acknowledged without firing
 `onDidChangeConfiguration`, and `$deltaWorkSpaceFolders` without a `workspace`
 field needs a workspace seeded from `LAND_INIT_DATA_FILE`. Chat and
-language-model state is intentionally not forwarded to [Sky][Sky] 🌌: no
-`sky://chat/*` or `sky://languageModel/*` channel exists because [Sky][Sky] 🌌
+language-model state is intentionally not forwarded to [`Sky`][Sky] 🌌: no
+`sky://chat/*` or `sky://languageModel/*` channel exists because [`Sky`][Sky] 🌌
 has no chat/LM UI bridge; the workbench reads its own services and the ext-host
 callbacks travel through [Cocoon][Cocoon] 🦋 reverse routes.
 
@@ -315,7 +315,7 @@ Tauri v2's IPC authority gates app commands through
 `Element/Mountain/permissions/default.toml`, which allows **110 app commands**
 (source of truth: the `invoke_handler` block in
 `Element/Mountain/Configuration/Source/Binary/Main/Entry/Window.rs`).
-`Element/Mountain/tauri.conf.json` aligns its CSP with [Sky][Sky] 🌌's shared
+`Element/Mountain/tauri.conf.json` aligns its CSP with [`Sky`][Sky] 🌌's shared
 `Element/Sky/Source/Function/CSP.ts`; the production bundle keeps
 `externalBin: ["Binary/node"]`, keeps `createUpdaterArtifacts: false` in the
 tracked config (Maintain's Tauri config override emits
@@ -368,8 +368,8 @@ the [Echo][Echo] 📣 scheduler.
 | `localPty:attachToProcess`         | `[id: number]`                         | `{ id, pid }` | Reconnect workbench to an existing live PTY after window reload                                                                                                  |
 | `localPty:detachFromProcess`       | `[id: number]`                         | `void`        | Detach the workbench from a PTY without killing the process                                                                                                      |
 | `localPty:reviveTerminalProcesses` | `[states: TerminalState[]]`            | `void`        | Re-spawn terminals from serialised state after reload; populates id-remap table                                                                                  |
-| `localPty:shellExecutionStart`     | `[{ id, commandLine, cwd }]`           | `void`        | Fired by [Sky][Sky] 🌌 on OSC 633 ;C (command output begins); forwards `$acceptTerminalShellExecutionStart` to [Cocoon][Cocoon] 🦋                               |
-| `localPty:shellExecutionEnd`       | `[{ id, commandLine, cwd, exitCode }]` | `void`        | Fired by [Sky][Sky] 🌌 on OSC 633 ;D (command finished); fans out `$acceptTerminalShellExecutionEnd` and `$acceptExecutedTerminalCommand` to [Cocoon][Cocoon] 🦋 |
+| `localPty:shellExecutionStart`     | `[{ id, commandLine, cwd }]`           | `void`        | Fired by [`Sky`][Sky] 🌌 on OSC 633 ;C (command output begins); forwards `$acceptTerminalShellExecutionStart` to [Cocoon][Cocoon] 🦋                               |
+| `localPty:shellExecutionEnd`       | `[{ id, commandLine, cwd, exitCode }]` | `void`        | Fired by [`Sky`][Sky] 🌌 on OSC 633 ;D (command finished); fans out `$acceptTerminalShellExecutionEnd` and `$acceptExecutedTerminalCommand` to [Cocoon][Cocoon] 🦋 |
 | `localPty:freePortKillProcess`     | `[port: number]`                       | `void`        | Find process owning a port (lsof) and SIGKILL it                                                                                                                 |
 | `localPty:getDefaultShell`         | `[]`                                   | `string`      | Return the user's default login shell path                                                                                                                       |
 | `localPty:getEnvironment`          | `[]`                                   | `object`      | Return the login-shell environment variables                                                                                                                     |
@@ -439,7 +439,7 @@ the [Echo][Echo] 📣 scheduler.
 
 | Command                             | Parameters                 | Returns              | Purpose                                                                                                                           |
 | ----------------------------------- | -------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `language:provideInlineCompletions` | `[uri, position, context]` | `InlineCompletion[]` | Request inline completion items via `LanguageFeatureProviderRegistry`; used by [Sky][Sky] 🌌's Monaco `InlineCompletionsProvider` |
+| `language:provideInlineCompletions` | `[uri, position, context]` | `InlineCompletion[]` | Request inline completion items via `LanguageFeatureProviderRegistry`; used by [`Sky`][Sky] 🌌's Monaco `InlineCompletionsProvider` |
 | `language:getLanguages`             | `[]`                       | `string[]`           | Return all registered Monaco language IDs                                                                                         |
 
 #### Other Core Commands
@@ -707,7 +707,7 @@ message Location { /* ... */ }
 | --------------------------------------- | ---------------------- | ------- | --------- |
 | [Mountain][Mountain] ⛰️ [Vine][Vine] 🌿 | [`Mountain`][Mountain] | `50051` | TCP       |
 | [Cocoon][Cocoon] 🦋 [Vine][Vine] 🌿     | [`Cocoon`][Cocoon]     | `50052` | TCP       |
-| [Air][Air] 🪁 [Vine][Vine] 🌿           | [`Air`][Air]           | `50053` | TCP       |
+| [`Air`][Air] 🪁 [Vine][Vine] 🌿           | [`Air`][Air]           | `50053` | TCP       |
 
 [Vine][Vine] 🌿's default addresses are loopback (`[::1]:50051`, `[::1]:50052`,
 `[::1]:50053`). Runtime overrides are described in

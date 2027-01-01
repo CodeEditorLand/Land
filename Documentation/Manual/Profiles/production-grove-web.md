@@ -13,7 +13,7 @@
 
 This production GroveWASM browser profile is experimental/unavailable: no runnable Grove host is launched and extensions are disabled.
 
-This profile selects the **GroveWeb** preset and resolves to the `Bundled/Browser` shell with the **Bundled** icon (`bundled`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `Static` [Rest][Rest] ⛱️ product.
+This profile selects the **GroveWeb** preset and resolves to the `Bundled/Browser` shell with the **Bundled** icon (`bundled`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `Static` [`Rest`][Rest] ⛱️ product.
 
 ## How this build operates
 

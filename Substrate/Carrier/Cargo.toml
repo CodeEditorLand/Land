@@ -40,5 +40,7 @@ path = "Test/Alembic.rs"
 
 [dependencies]
 # --- External crates ---
-bbtree = { path = "../../Dependency/Development/Dependency/bbtree/bbtree", features = ["serde"] }
+bbtree = { path = "../../Dependency/Development/Dependency/bbtree/bbtree", features = [
+	"serde"
+] }
 serde = { version = "1.0.230", features = ["derive"] }

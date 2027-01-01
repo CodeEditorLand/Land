@@ -192,10 +192,10 @@ sequenceDiagram
       other rows.
     - `BuildInitData` reads `LAND_INIT_DATA_FILE` when it is set and readable,
       normalizes the payload, and otherwise synthesizes InitData from the
-      [Rest][Rest] ⛱️ product and extension roots.
+      [`Rest`][Rest] ⛱️ product and extension roots.
     - `VerifyCommit` checks the InitData commit against the product commit;
       `VerifyPackaging` requires an ESM package with an `out/` entry when the
-      [Rest][Rest] ⛱️ package declares one.
+      [`Rest`][Rest] ⛱️ package declares one.
     - The debug health server starts and exposes the extension-host lifecycle
       and `MainContext` ledger.
     - `TransportPlan` selects the transport. `Pipe` and `Bridge` listen on
@@ -298,7 +298,7 @@ sequenceDiagram
 
 [`Sky`][Sky] 🌌, [`Wind`][Wind] 🍃, and [`Rest`][Rest] ⛱️ own this phase.
 
-9. **[Sky][Sky] 🌌 Page and Route Shell**
+9. **[`Sky`][Sky] 🌌 Page and Route Shell**
    ([`Element/Sky/Source/pages/index.astro`][Sky2],
    [`Shell/RouteShell.ts`][Sky3]).
     - **Action:** The renderer requests the workbench page.
@@ -322,7 +322,7 @@ sequenceDiagram
       know the renderer shim does not answer extension-host RPC.
     - It records `window.__WIND_PRELOAD_READY__ = true`.
 
-11. **Loading the [Rest][Rest] ⛱️ Workbench**
+11. **Loading the [`Rest`][Rest] ⛱️ Workbench**
     ([`Element/Sky/Source/Workbench/Mountain.astro`][Sky4],
     [`Workbench/Boot.ts`][Sky5]).
     - **Action:** `Mountain.astro` imports the [`Wind`][Wind] 🍃 preload, calls

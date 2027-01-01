@@ -161,7 +161,7 @@ The table has five columns and exactly three OS rows. Keep this structure even w
 - Copy the narrative paragraphs of "How this build operates" before its first table. Change references to "the tables below" or "recorded below" to the matching "At a glance table" wording so they match this page layout. Keep every runtime caveat and compatibility note. Do not copy the property, dimension or Tier tables a second time; the page summarizes their values in At a glance and links the manual.
 - Copy the resolved-environment table from the last `Key | Value` table in the manual "How this build operates" section. Convert a dash-only value to `unset`. The full Tier table stays in the manual.
 - Copy the "Build and launch" shell block without its fences and keep its comments. Copy the paragraphs that follow the block as launch guidance, but omit the link list at the end of the section; the Manual references list owns the links.
-- Remove manual reference-link syntax such as `[Rest][Rest]` and relative Markdown links. Keep the plain label. The release page must not contain link reference definitions from the manual source.
+- Remove manual reference-link syntax such as `[`Rest`][Rest]` and relative Markdown links. Keep the plain label. The release page must not contain link reference definitions from the manual source.
 - Sanitize every piece of copied prose before assembling the body:
   - Map Unicode dash punctuation to U+002D (`-`).
   - Map non-breaking spaces and exotic spaces to one ASCII space.

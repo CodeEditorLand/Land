@@ -16,7 +16,7 @@ This is the **Reactor variation** of the same route. It keeps the same route, pr
 
 Use this route when you need the bundler inputs and bundled workbench assets prepared before a release or bundle step, without treating the result as a runnable application.
 
-This profile selects the **Bundled** preset and resolves to the `Bundled/Workbench` shell with the **Reactor** icon (`reactor`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Static` [Rest][Rest] ⛱️ product.
+This profile selects the **Bundled** preset and resolves to the `Bundled/Workbench` shell with the **Reactor** icon (`reactor`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Static` [`Rest`][Rest] ⛱️ product.
 
 ## How this build operates
 

@@ -229,7 +229,7 @@ Retirement plan, deferred: a one-shot migration that moves
   open naming question.
 - [`Air`][Air] 🪁 uses `<config_dir>/FIDDEE/` and `<data_local_dir>/FIDDEE/` for
   its daemon state and update backups, while [`Mountain`][Mountain] ⛰️ uses
-  `~/.fiddee/`. See section [Air][Air] 🪁 of
+  `~/.fiddee/`. See section [`Air`][Air] 🪁 of
   [`PerElement.md`][FilesystemFootprintPerElement] for the divergence.
 
 ---

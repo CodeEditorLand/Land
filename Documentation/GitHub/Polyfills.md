@@ -126,7 +126,7 @@ internal message channel system. It is composed of focused sub-modules in the
   (`sky://comments/threads-changed`, `ICommentService`)
 - `InstallDebug.ts` - debug breakpoint gutter sync
   (`sky://debug/addBreakpoints`)
-- `InstallDeadChannelListeners.ts` - [Sky][Sky] 🌌 listeners for
+- `InstallDeadChannelListeners.ts` - [`Sky`][Sky] 🌌 listeners for
   [Mountain][Mountain] ⛰️ channels that have no dedicated installer
   (configuration reload, extension refresh, security notices, status bar,
   terminal pids, tree-view UI state, workspace trust, window maximize)
@@ -294,7 +294,7 @@ transport plan.
 
 ---
 
-## [Rest][Rest] ⛱️ Transform Pipeline 🔧
+## [`Rest`][Rest] ⛱️ Transform Pipeline 🔧
 
 [`Rest`][Rest] ⛱️ compiles the pinned `VS Code` source tree with `OXC` in one
 `Rust` process and applies its transforms during compilation; [`Rest`][Rest] ⛱️
@@ -368,7 +368,7 @@ through `LandFixLog` (`Element/Cocoon/Source/Utility/Land/Fix/Log.ts`), which
 writes `[LandFix:<Tag>]` lines controlled by `Mend`. Both survive the minified
 production bundle.
 
-### [Sky][Sky] 🌌 Sourcemap Strategy 📦
+### [`Sky`][Sky] 🌌 Sourcemap Strategy 📦
 
 [`Sky`][Sky] 🌌 emits sibling `.map` files in development (`On=true`) so the
 browser profiler and `DevTools` can resolve minified symbols back to original

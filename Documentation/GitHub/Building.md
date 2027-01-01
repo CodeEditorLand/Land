@@ -704,7 +704,7 @@ updater step reads the product version from `Element/Mountain/tauri.conf.json`.
    [`Maintain`][Maintain] 💪🏻 performs no network upload, and the repository
    checks in no release-upload workflow. See
    [ReleaseChannels.md][ReleaseChannelsDoc].
-6. The in-app updater ([Air][Air] 🪁) reads the manifest, verifies the published
+6. The in-app updater ([`Air`][Air] 🪁) reads the manifest, verifies the published
    SHA-256 when present, verifies the Ed25519 package signature against
    `LAND_UPDATE_PUBLIC_KEY` (a signed package fails closed when that key is
    unset), and always verifies the platform code signature through

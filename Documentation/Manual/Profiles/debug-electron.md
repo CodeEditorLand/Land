@@ -13,7 +13,7 @@
 
 Use this when you need the legacy Electron-compat profile on Tauri to exercise the desktop workbench and Electron-shaped shims (`window.vscode` globals over Tauri, `ipcRenderer`/`process` polyfills, Tauri-event transport). It does not run Electron.
 
-This profile selects the **Electron** preset and resolves to the `Electron` shell with the **Full** icon (`full`). Its shell default flavor list is `Full`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Desktop` [Rest][Rest] ⛱️ product.
+This profile selects the **Electron** preset and resolves to the `Electron` shell with the **Full** icon (`full`). Its shell default flavor list is `Full`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Desktop` [`Rest`][Rest] ⛱️ product.
 
 ## How this build operates
 

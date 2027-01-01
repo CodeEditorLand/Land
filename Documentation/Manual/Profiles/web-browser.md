@@ -11,9 +11,9 @@
 
 ## When to use this build
 
-Use this to serve the workbench and extension host from the [Rest][Rest] ⛱️ tree in a browser with no Tauri dependency.
+Use this to serve the workbench and extension host from the [`Rest`][Rest] ⛱️ tree in a browser with no Tauri dependency.
 
-This profile selects the **ServerBrowser** preset and resolves to the `Browser` shell with the **Default** icon (`default`). Its shell default flavor list is Default (no overlay), while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `Server` [Rest][Rest] ⛱️ product.
+This profile selects the **ServerBrowser** preset and resolves to the `Browser` shell with the **Default** icon (`default`). Its shell default flavor list is Default (no overlay), while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `Server` [`Rest`][Rest] ⛱️ product.
 
 ## How this build operates
 

@@ -173,7 +173,7 @@ capture:
   attributes.
 - `TraceIdentifier()` forwards to the bridge's process trace ID.
 
-### [Sky][Sky] 🌌 (Renderer) 🌐
+### [`Sky`][Sky] 🌌 (Renderer) 🌐
 
 `Element/Sky/Source/Workbench/TelemetryBridge.astro` is the shared loader for
 the workbench layouts:

@@ -16,7 +16,7 @@ This is the **Reactor variation** of the same route. It keeps the same route, pr
 
 This Reactor production GroveWASM profile is experimental/unavailable: no runnable Grove host is launched and extensions are disabled.
 
-This profile selects the **Grove** preset and resolves to the `Mountain` shell with the **Reactor** icon (`reactor`). Its shell default flavor list is `RustOnly`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `Static` [Rest][Rest] ⛱️ product.
+This profile selects the **Grove** preset and resolves to the `Mountain` shell with the **Reactor** icon (`reactor`). Its shell default flavor list is `RustOnly`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `Static` [`Rest`][Rest] ⛱️ product.
 
 ## How this build operates
 

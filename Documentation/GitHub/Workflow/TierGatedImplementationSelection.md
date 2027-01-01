@@ -284,7 +284,7 @@ tables above show which set applies to each variable.
     - New tiers added to `.env.Land` are picked up by the blob without a source
       change.
 
-4. **[`Wind`][Wind] 🍃 and [Sky][Sky] 🌌 defines.**
+4. **[`Wind`][Wind] 🍃 and [`Sky`][Sky] 🌌 defines.**
     - `Maintain Codegen Tier` generates `Element/Wind/Source/Utility/Tier.ts`
       from the one capability table.
     - [`Sky`][Sky] 🌌's
@@ -391,7 +391,7 @@ tables above show which set applies to each variable.
 
 ---
 
-## Phase 5: [`Wind`][Wind] 🍃 and [Sky][Sky] 🌌 - Webview Dispatch 🌐
+## Phase 5: [`Wind`][Wind] 🍃 and [`Sky`][Sky] 🌌 - Webview Dispatch 🌐
 
 [`Wind`][Wind] 🍃 and [`Sky`][Sky] 🌌 own this phase.
 
@@ -537,7 +537,7 @@ tables above show which set applies to each variable.
 | [Cocoon][Cocoon] 🦋     | `Element/Cocoon/Source/Configuration/BundlePlan.ts`                                                            | Bundle define plan                                     |
 | [Cocoon][Cocoon] 🦋     | `Element/Cocoon/Source/Configuration/Variants.ts`                                                              | Content, hosting and transport variants                |
 | [`Wind`][Wind] 🍃       | `Element/Wind/Source/Utility/Tier.ts`                                                                          | Generated webview-side dispatcher                      |
-| [Sky][Sky] 🌌           | `Element/Sky/astro.config.ts`                                                                                  | Vite `define` forwarding, wildcard sweep               |
+| [`Sky`][Sky] 🌌           | `Element/Sky/astro.config.ts`                                                                                  | Vite `define` forwarding, wildcard sweep               |
 
 ---
 

@@ -13,7 +13,7 @@
 
 Use this to ship the Tauri shell against the server-side workbench and Node extension host.
 
-This profile selects the **Server** preset and resolves to the `Mountain` shell with the **RustOnly** icon (`rustonly`). Its shell default flavor list is `RustOnly`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `Server` [Rest][Rest] ⛱️ product.
+This profile selects the **Server** preset and resolves to the `Mountain` shell with the **RustOnly** icon (`rustonly`). Its shell default flavor list is `RustOnly`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `Server` [`Rest`][Rest] ⛱️ product.
 
 ## How this build operates
 

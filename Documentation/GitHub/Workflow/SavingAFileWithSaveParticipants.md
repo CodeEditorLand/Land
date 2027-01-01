@@ -180,7 +180,7 @@ sequenceDiagram
     - `tryApplyWorkspaceEditSequence` runs a sequence of edits, stopping at the
       first `false`.
 
-10. **[Sky][Sky] 🌌 applies the edits**
+10. **[`Sky`][Sky] 🌌 applies the edits**
     ([`Element/Sky/Source/Function/Sky/Bridge/InstallEditorAndOutput.ts`][Sky2]).
     - **Action:** [`Sky`][Sky] 🌌 receives `sky://workspace/applyEdit`.
     - It normalizes the `WorkspaceEdit` wire shape:
@@ -282,7 +282,7 @@ The workspace save methods route through `MainContext` and
   [`Element/Mountain/Configuration/Source/Tile/Layer/Manual_Handle.rs`][Mountain5]
   (`VSCodeAPI/workspace/applyEdit` and `VSCodeAPI/workspace/saveAll`).
 
-| Extension API               | MainContext shape method                          | Relay wire method       | [Sky][Sky] 🌌 channel       |
+| Extension API               | MainContext shape method                          | Relay wire method       | [`Sky`][Sky] 🌌 channel       |
 | --------------------------- | ------------------------------------------------- | ----------------------- | --------------------------- |
 | `workspace.save(uri)`       | `MainThreadWorkspaceShape.$save`                  | `Workspace.Save`        | `sky://workspace/save`      |
 | `workspace.saveAs(uri)`     | `MainThreadWorkspaceShape.$save` (saveAs)         | `Workspace.SaveAs`      | `sky://workspace/saveAs`    |

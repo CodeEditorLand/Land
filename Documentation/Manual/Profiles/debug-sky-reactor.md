@@ -14,9 +14,9 @@
 
 This is the **Reactor variation** of the same route. It keeps the same route, preset, shell and compiler profile as the base build while adding `ReactorBackend` to the Cargo feature list and selecting the **Reactor** (`reactor`) icon. Use the base profile when you want the non-Reactor build.
 
-Use this when the workbench should be built and served through the [Sky][Sky] 🌌 route.
+Use this when the workbench should be built and served through the [`Sky`][Sky] 🌌 route.
 
-This profile selects the **Sky** preset and resolves to the `Mountain` shell with the **Reactor** icon (`reactor`). Its shell default flavor list is `RustOnly`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Static` [Rest][Rest] ⛱️ product.
+This profile selects the **Sky** preset and resolves to the `Mountain` shell with the **Reactor** icon (`reactor`). Its shell default flavor list is `RustOnly`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Static` [`Rest`][Rest] ⛱️ product.
 
 ## How this build operates
 

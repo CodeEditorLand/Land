@@ -16,7 +16,7 @@ This is the **Reactor variation** of the same route. It keeps the same route, pr
 
 Use this for a Node server with the [Cocoon][Cocoon] 🦋 extension host and no workbench UI.
 
-This profile selects the **Headless** preset and resolves to the `Node` shell with the **Reactor** icon (`reactor`). Its shell default flavor list is `NodeFirst`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `ExtensionHost` [Rest][Rest] ⛱️ product.
+This profile selects the **Headless** preset and resolves to the `Node` shell with the **Reactor** icon (`reactor`). Its shell default flavor list is `NodeFirst`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `ExtensionHost` [`Rest`][Rest] ⛱️ product.
 
 ## How this build operates
 

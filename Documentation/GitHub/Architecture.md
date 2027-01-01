@@ -207,7 +207,7 @@ service RendererService {
 | [**Rest**][Rest] ⛱️     | `Rust` (`OXC`)                                                    | Owns the compiled VS Code tree (`@codeeditorland/rest`): compiles the pinned VS Code source, places provider modules (`Substitute::Install` for telemetry, update and gallery, 4 realised contracts across 3 providers), rewrites upstream URLs and polyfill seams (`FileProtocol` -> `extensions:get`/`file:read`, `IPCRenderer` Tauri listeners/event mapping, `Process` nativeHost commands, `Search` cache clear, host-aware `Webview` `BlobScript`/CSP, `CELExposeAccessor` with `OutputChannelRegistry`/`Decorations` aliases, `ModuleBootstrap` MessagePort pair), and derives fact/model data. The compiler's `Build::Fn` does real compilation with `Walk` fixes, `Mangle`/`StripComments`/`Minify` flags and extension user roots; `Substitute::Install` runs in the live watch pipeline and `Server Rewritten` includes `ExtHostShim.Written`. Consumed by [`Cocoon`][Cocoon] 🦋, [`Sky`][Sky] 🌌 and [`Wind`][Wind] 🍃. |
 | [**Worker**][Worker] 🍩 | `Rest Compile`                                                    | Service worker implementation. Provides asset caching (network-first for navigation, cache-first for static assets), offline support, and dynamic CSS loading. Intercepts JS imports of CSS files and responds with JS modules that trigger `<link>` tag injection.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 
-#### [Sky][Sky] 🌌: the bridge surface
+#### [`Sky`][Sky] 🌌: the bridge surface
 
 **`Element/Sky/Source/Function/Sky/Bridge.ts`**
 
@@ -571,7 +571,7 @@ change forwarding works, `{ light, dark }` tree icon preservation works
 (`iconDark`), search pagination follows a deterministic sort, per-entry
 keybinding recovery works, sync `updatedAt`/`data` envelope validation works,
 DAP observer routing goes through `ObserveDAPMessage`, localization `{0}`/`{1}`
-placeholder substitution works, non-path dialog refusal works, and [Air][Air] 🪁
+placeholder substitution works, non-path dialog refusal works, and [`Air`][Air] 🪁
 Ed25519 update verification fails closed. Main-window focus/active state is
 real: `WindowStateDTO`/`WorkspaceState` track Tauri `WindowEvent::Focused`
 through `SetWindowFocused`,
@@ -589,13 +589,13 @@ the reverse tables hold 347 notifications and 341 requests (684 distinct keys).
 The committed Phase 1a derived parity manifest
 `Element/Cocoon/Source/Protocol/Generated/ReverseRoutes.ts` (688 rows, 684
 distinct keys) is rendered by `Maintain Codegen Reverse` from the policy's
-authored tables plus [Rest][Rest] ⛱️ proxies/schemas and a sender scan;
+authored tables plus [`Rest`][Rest] ⛱️ proxies/schemas and a sender scan;
 `Element/Cocoon/Source/Protocol/Generated/ReversePolicy.ts` holds the generated
 `RouteFacts` output alongside `RouteKeyGroups` (407), `RouteBindings` (207) and
 `RouteKindOverrides` (49); `Element/Cocoon/Test/Protocol/ReverseRoutes.test.ts`
 checks parity with the live tables and
 `Element/Cocoon/Test/Protocol/ReverseAudit.test.ts` reads the shared policy. The
-[Sky][Sky] 🌌 notebook kernel/execution bridge and workbench cell-edit
+[`Sky`][Sky] 🌌 notebook kernel/execution bridge and workbench cell-edit
 forwarding exist (with kind-1 `ModelChange` cell-output buffer revival in
 [Cocoon][Cocoon] 🦋), alongside commenting-range caching with notebook-cell
 handling, end-to-end dialog options, init-data
@@ -603,7 +603,7 @@ handling, end-to-end dialog options, init-data
 `asExternalUri` tunnel/`UriComponents` replies, SCM unknown-handle refusals,
 Linux `notify-send` toasts, [Maintain][Maintain] 💪🏻 updater minisign
 key-id/thumbprint/API-key notarization, [Cocoon][Cocoon] 🦋 Relay reset on port
-close, and [Rest][Rest] ⛱️ `vsda` omission; the reverse tables hold 347
+close, and [`Rest`][Rest] ⛱️ `vsda` omission; the reverse tables hold 347
 notifications / 341 requests (684 keys). [`Mountain`][Mountain] ⛰️ dispatches
 both IPC bridges in
 `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch.rs`.

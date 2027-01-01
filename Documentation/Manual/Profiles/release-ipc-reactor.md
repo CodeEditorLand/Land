@@ -16,7 +16,7 @@ This is the **Reactor variation** of the same route. It keeps the same route, pr
 
 Use this for packaged release builds on the Tauri channel and IPC path.
 
-This profile selects the **IPC** preset and resolves to the `Bundled/Workbench` shell with the **Reactor** icon (`reactor`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `IPC` [Rest][Rest] ⛱️ product.
+This profile selects the **IPC** preset and resolves to the `Bundled/Workbench` shell with the **Reactor** icon (`reactor`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `IPC` [`Rest`][Rest] ⛱️ product.
 
 ## How this build operates
 

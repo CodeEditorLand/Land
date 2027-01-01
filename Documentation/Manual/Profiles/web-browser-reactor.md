@@ -14,9 +14,9 @@
 
 This is the **Reactor variation** of the same route. It keeps the same route, preset, shell and compiler profile as the base build while adding `ReactorBackend` to the Cargo feature list and selecting the **Reactor** (`reactor`) icon. Use the base profile when you want the non-Reactor build.
 
-Use this to serve the workbench and extension host from the [Rest][Rest] ⛱️ tree in a browser with no Tauri dependency.
+Use this to serve the workbench and extension host from the [`Rest`][Rest] ⛱️ tree in a browser with no Tauri dependency.
 
-This profile selects the **ServerBrowser** preset and resolves to the `Browser` shell with the **Reactor** icon (`reactor`). Its shell default flavor list is Default (no overlay), while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `Server` [Rest][Rest] ⛱️ product.
+This profile selects the **ServerBrowser** preset and resolves to the `Browser` shell with the **Reactor** icon (`reactor`). Its shell default flavor list is Default (no overlay), while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `Server` [`Rest`][Rest] ⛱️ product.
 
 ## How this build operates
 

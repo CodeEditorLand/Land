@@ -16,7 +16,7 @@ This is the **Reactor variation** of the same route. It keeps the same route, pr
 
 Use this to ship the pure Node server with `serve.js` and the server-side extension host.
 
-This profile selects the **ServerNode** preset and resolves to the `Node` shell with the **Reactor** icon (`reactor`). Its shell default flavor list is `NodeFirst`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `Server` [Rest][Rest] ⛱️ product.
+This profile selects the **ServerNode** preset and resolves to the `Node` shell with the **Reactor** icon (`reactor`). Its shell default flavor list is `NodeFirst`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `Server` [`Rest`][Rest] ⛱️ product.
 
 ## How this build operates
 

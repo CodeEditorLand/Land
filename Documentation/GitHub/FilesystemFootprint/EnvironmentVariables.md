@@ -181,7 +181,7 @@ Span timestamps are Unix-epoch nanoseconds.
 
 ---
 
-## [Sky][Sky] 🌌 Workbench Gates
+## [`Sky`][Sky] 🌌 Workbench Gates
 
 Build-time env via `import.meta.env`, baked into the bundle by `Vite`'s
 `define`.

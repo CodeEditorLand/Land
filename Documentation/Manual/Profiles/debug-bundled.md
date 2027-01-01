@@ -13,7 +13,7 @@
 
 Use this for the standard bundled Tauri development loop, where the production-like bundled workbench and Tauri IPC are exercised while debug symbols and DevLog stay enabled.
 
-This profile selects the **Bundled** preset and resolves to the `Bundled/Workbench` shell with the **Bundled** icon (`bundled`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Static` [Rest][Rest] ⛱️ product.
+This profile selects the **Bundled** preset and resolves to the `Bundled/Workbench` shell with the **Bundled** icon (`bundled`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Static` [`Rest`][Rest] ⛱️ product.
 
 ## How this build operates
 

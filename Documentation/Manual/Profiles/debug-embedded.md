@@ -13,7 +13,7 @@
 
 Use this to test the Tauri asset protocol and the embedded workbench together with the [Cocoon][Cocoon] 🦋 extension host.
 
-This profile selects the **Embedded** preset and resolves to the `Bundled/Workbench` shell with the **Embedded** icon (`embedded`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Static` [Rest][Rest] ⛱️ product.
+This profile selects the **Embedded** preset and resolves to the `Bundled/Workbench` shell with the **Embedded** icon (`embedded`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Static` [`Rest`][Rest] ⛱️ product.
 
 ## How this build operates
 

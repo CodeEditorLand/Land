@@ -13,7 +13,7 @@
 
 Use this for signed and packaged release builds on the Sidecar preset with release logging and production settings.
 
-This profile selects the **Sidecar** preset and resolves to the `Mountain` shell with the **RustOnly** icon (`rustonly`). Its shell default flavor list is `RustOnly`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `Static` [Rest][Rest] ⛱️ product.
+This profile selects the **Sidecar** preset and resolves to the `Mountain` shell with the **RustOnly** icon (`rustonly`). Its shell default flavor list is `RustOnly`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `Static` [`Rest`][Rest] ⛱️ product.
 
 ## How this build operates
 

@@ -411,7 +411,7 @@ of sidecar processes:
   `MaxRestartAttempts` ceiling (5)
 - Sends `SIGTERM` on application shutdown
 
-**[Air][Air] 🪁 startup:**
+**[`Air`][Air] 🪁 startup:**
 
 - `Element/Mountain/Configuration/Source/Binary/Service/AirStart.rs` resolves
   the [`Air`][Air] 🪁 binary and spawns it detached with `AIR_GRPC_ADDRESS`,
@@ -542,7 +542,7 @@ and no `RRSIG` or `DNSKEY` is produced.
 
 ---
 
-## [Air][Air] 🪁: Background Daemon 🖥️
+## [`Air`][Air] 🪁: Background Daemon 🖥️
 
 [`Air`][Air] 🪁 is the background daemon sidecar for [**Land**][Land] 🏞️,
 providing long-running services that would degrade UI performance if run in the
@@ -594,7 +594,7 @@ running in degraded mode
 
 ---
 
-## [Rest][Rest] ⛱️: OXC TypeScript Compiler 🚀
+## [`Rest`][Rest] ⛱️: OXC TypeScript Compiler 🚀
 
 [`Rest`][Rest] ⛱️ is a high-performance `TypeScript` compiler built on the `OXC`
 (Oxidation Compiler) toolchain, producing `VS Code`-compatible output.
@@ -753,7 +753,7 @@ and generates `Rust` stubs (`prost`/`tonic`) consumed by
 `ConnectBudget` (30 s total) and the server wraps listeners with
 `ConnectionLimit::Limit` (`MaxConnections`, `ConnectionTimeout`), preserving
 peer `TcpConnectInfo` through the wrapper; [Mountain][Mountain] ⛰️ and
-[Air][Air] 🪁 adopt the same connection limit and peer-policy rules.
+[`Air`][Air] 🪁 adopt the same connection limit and peer-policy rules.
 
 | File                                           | Purpose                                                                                                     |
 | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |

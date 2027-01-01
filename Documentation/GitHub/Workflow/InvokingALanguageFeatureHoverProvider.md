@@ -169,7 +169,7 @@ modules: `Contract`, `DataTransfer`, `FeatureMethods`, `Lifecycle`, `Metadata`,
     - This logic ultimately calls the workbench's `ILanguageFeaturesService`
       `getHover` path.
 
-7. **[Sky][Sky] 🌌 language-feature bridge**
+7. **[`Sky`][Sky] 🌌 language-feature bridge**
    ([`Element/Sky/Source/Function/Sky/Bridge/InstallLanguageFeatures.ts`][Sky2]).
     - **Action:** `InstallLanguageFeatures` registers wildcard providers on the
       workbench's `__CEL_SERVICES__.LanguageFeatures` registries, including
@@ -255,7 +255,7 @@ phase.
     - It is sent back as the response to the original `MountainIPCInvoke` from
       step 7.
 
-13. **[Sky][Sky] 🌌 language-feature bridge (continued).**
+13. **[`Sky`][Sky] 🌌 language-feature bridge (continued).**
     - **Action:** The `MountainIPCInvoke` promise resolves with the hover data.
     - The bridge passes the hover data to Monaco's hover controller.
 

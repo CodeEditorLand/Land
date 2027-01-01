@@ -16,7 +16,7 @@ This is the **Reactor variation** of the same route. It keeps the same route, pr
 
 Use this to ship the embedded workbench with the Tauri asset protocol and [Cocoon][Cocoon] 🦋.
 
-This profile selects the **Embedded** preset and resolves to the `Bundled/Workbench` shell with the **Reactor** icon (`reactor`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `Static` [Rest][Rest] ⛱️ product.
+This profile selects the **Embedded** preset and resolves to the `Bundled/Workbench` shell with the **Reactor** icon (`reactor`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `release` Cargo profile and the `Static` [`Rest`][Rest] ⛱️ product.
 
 ## How this build operates
 

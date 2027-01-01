@@ -153,7 +153,7 @@ host writes through those roots.
 
 ---
 
-## [Sky][Sky] 🌌
+## [`Sky`][Sky] 🌌
 
 [`Sky`][Sky] 🌌 writes via the OS-native webview storage APIs. The actual
 filesystem destination is the webview's per-bundle storage tree:
@@ -192,7 +192,7 @@ defines, and shim configuration. No runtime filesystem writes.
 
 ---
 
-## [Air][Air] 🪁
+## [`Air`][Air] 🪁
 
 Background daemon. It uses `<config_dir>/Air/` for configuration and runtime
 state, and the uppercase `FIDDEE` roots for update backups and rollback:

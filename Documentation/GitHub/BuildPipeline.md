@@ -160,10 +160,10 @@ The build driver invokes, in sequence:
     - [`Sky`][Sky] 🌌's `Element/Sky/Source/prepublishOnly.sh` runs
       `Maintain Pages --Variant <name>`, which builds the `Astro` pages
 2. **Rust workspace compilation** via `cargo build -p Mountain`
-3. **[Sky][Sky] 🌌 pages and embedded frontend** - `Maintain Build` runs the
-   [Sky][Sky] 🌌 `prepublishOnly` task and materializes
+3. **[`Sky`][Sky] 🌌 pages and embedded frontend** - `Maintain Build` runs the
+   [`Sky`][Sky] 🌌 `prepublishOnly` task and materializes
    `Element/Mountain/Target/frontend` from `Element/Sky/Target` and the
-   [Rest][Rest] ⛱️ tree before Tauri validates `frontendDist`
+   [`Rest`][Rest] ⛱️ tree before Tauri validates `frontendDist`
 4. **Tauri bundling** for the final `.app` / `.msi` / `.deb` bundle
 5. **Distribution** (separate `Maintain Script` operations):
     - `Maintain Script Sign`:
@@ -408,7 +408,7 @@ graph LR
     I --> J
 ```
 
-### Rust Elements ([Mountain][Mountain] ⛰️, [Common][Common] 🧑🏻‍🏭, [Echo][Echo] 📣, [Exchange][Exchange] 🔁, [Mist][Mist] 🌫️, [Rest][Rest] ⛱️, [SideCar][SideCar] 🚃, [Air][Air] 🪁, [Grove][Grove] 🌳, [Vine][Vine] 🌿) 📊
+### Rust Elements ([Mountain][Mountain] ⛰️, [Common][Common] 🧑🏻‍🏭, [Echo][Echo] 📣, [Exchange][Exchange] 🔁, [Mist][Mist] 🌫️, [`Rest`][Rest] ⛱️, [SideCar][SideCar] 🚃, [`Air`][Air] 🪁, [Grove][Grove] 🌳, [Vine][Vine] 🌿) 📊
 
 ```mermaid
 graph TB
@@ -586,7 +586,7 @@ The `package.json` scripts coordinate the `TypeScript` build:
 | `Update`         | `cargo run -p Maintain -- Update`                                             |
 | `Watch`          | `cargo run -q -p Maintain -- Watch`                                           |
 
-### [Rest][Rest] ⛱️ Compile / Bundle ([Cocoon][Cocoon] 🦋, [Wind][Wind] 🍃, [Worker][Worker] 🍩) 📦
+### [`Rest`][Rest] ⛱️ Compile / Bundle ([Cocoon][Cocoon] 🦋, [Wind][Wind] 🍃, [Worker][Worker] 🍩) 📦
 
 [`Cocoon`][Cocoon] 🦋, [`Wind`][Wind] 🍃 and [`Worker`][Worker] 🍩 compile
 through [`Rest`][Rest] ⛱️:
@@ -629,7 +629,7 @@ with `LAND_EXTHOST_CHILD=1` selecting the opt-in `CocoonChild` hosting variant.
 [`Worker`][Worker] 🍩's `Element/Worker/Source/prepublishOnly.sh` runs
 `Rest Compile` for `Element/Worker/Source/**`.
 
-### Astro/Vite Compilation ([Sky][Sky] 🌌) 📦
+### Astro/Vite Compilation ([`Sky`][Sky] 🌌) 📦
 
 [`Sky`][Sky] 🌌 builds through `Maintain Pages --Variant <name>`:
 
@@ -644,11 +644,11 @@ with `LAND_EXTHOST_CHILD=1` selecting the opt-in `CocoonChild` hosting variant.
 4. **Output** -
    `Element/Sky/Target/Static/Bundled/<Variant>/workbench-[hash].js` for bundled
    workbenches, and `Element/Sky/Target/Static/Application` materialized from
-   the [Rest][Rest] ⛱️ tree at package time.
+   the [`Rest`][Rest] ⛱️ tree at package time.
 
 `Element/Sky/astro.config.ts` uses `ResolveDefines` from
 `Element/Wind/Source/Configuration/Defines.ts`; `Pack` selects bundled workbench
-inputs, and `LAND_REST_BUNDLE_MANIFEST` switches [Sky][Sky] 🌌 into manifest
+inputs, and `LAND_REST_BUNDLE_MANIFEST` switches [`Sky`][Sky] 🌌 into manifest
 mode.
 
 ---
@@ -683,7 +683,7 @@ Complete artifact path map:
 | ------------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`Mountain`][Mountain] ⛰️ | `Element/Mountain/Target/<level>/Mountain`                      | Native binary                                                                                                                                              |
 | [`Mountain`][Mountain] ⛰️ | `Element/Mountain/Target/<level>/bundle/macos/*.app`            | `.app` bundle                                                                                                                                              |
-| [`Mountain`][Mountain] ⛰️ | `Element/Mountain/Target/<level>/extensions.manifest.json`      | Extension manifest placed from the [Rest][Rest] ⛱️ tree                                                                                                    |
+| [`Mountain`][Mountain] ⛰️ | `Element/Mountain/Target/<level>/extensions.manifest.json`      | Extension manifest placed from the [`Rest`][Rest] ⛱️ tree                                                                                                    |
 | [`Air`][Air] 🪁           | `Element/Air/Target/`                                           | [`Air`][Air] build output                                                                                                                                  |
 | [`Cocoon`][Cocoon] 🦋     | `Element/Cocoon/Target/Bootstrap/Implementation/Cocoon/Main.js` | Extension host bundle                                                                                                                                      |
 | [`Cocoon`][Cocoon] 🦋     | `Element/Cocoon/Target/**`                                      | Unminified per-file dev tree                                                                                                                               |
@@ -708,10 +708,10 @@ Notable artifacts:
 
 ---
 
-## [Rest][Rest] ⛱️ Transform Pipeline 🔧
+## [`Rest`][Rest] ⛱️ Transform Pipeline 🔧
 
 [`Rest`][Rest] ⛱️ is the one compiler and output-transform engine.
-`Maintain Build` invokes `Rest Server` through the [Rest][Rest] ⛱️ producer; the
+`Maintain Build` invokes `Rest Server` through the [`Rest`][Rest] ⛱️ producer; the
 Element `prepublishOnly.sh` scripts invoke `Rest Compile` and `Rest Bundle` for
 the smaller TypeScript Elements.
 
@@ -756,7 +756,7 @@ The [`Worker`][Worker] 🍩 element compiles through `Rest Compile` with no
 runtime dependencies:
 
 1. **Input:** `Element/Worker/Source/`
-2. **[Rest][Rest] ⛱️ Compile** produces:
+2. **[`Rest`][Rest] ⛱️ Compile** produces:
     - Service worker script (caching strategy, offline handler)
     - CSS module interceptor (intercepts `import 'styles.css'` in JS and loads
       as `<link>`)

@@ -16,7 +16,7 @@ This is the **Reactor variation** of the same route. It keeps the same route, pr
 
 Use this when you need the Reactor variation of the legacy Electron-compat profile on Tauri to load the bundled desktop workbench through the Electron-shaped shims. It does not run Electron.
 
-This profile selects the **Electron** preset and resolves to the `Electron` shell with the **Reactor** icon (`reactor`). Its shell default flavor list is `Full`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Desktop` [Rest][Rest] ⛱️ product.
+This profile selects the **Electron** preset and resolves to the `Electron` shell with the **Reactor** icon (`reactor`). Its shell default flavor list is `Full`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Desktop` [`Rest`][Rest] ⛱️ product.
 
 ## How this build operates
 

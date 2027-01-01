@@ -13,7 +13,7 @@
 
 Use this when you need the Tauri channel and IPC compile path with the bundled workbench.
 
-This profile selects the **IPC** preset and resolves to the `Bundled/Workbench` shell with the **Bundled** icon (`bundled`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `IPC` [Rest][Rest] ⛱️ product.
+This profile selects the **IPC** preset and resolves to the `Bundled/Workbench` shell with the **Bundled** icon (`bundled`). Its shell default flavor list is `Full` + `Bundled`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `IPC` [`Rest`][Rest] ⛱️ product.
 
 ## How this build operates
 

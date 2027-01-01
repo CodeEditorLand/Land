@@ -13,7 +13,7 @@
 
 Use this when you need the pure Node server and its `serve.js` HTTP entrypoint without a Tauri window.
 
-This profile selects the **ServerNode** preset and resolves to the `Node` shell with the **NodeFirst** icon (`nodefirst`). Its shell default flavor list is `NodeFirst`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Server` [Rest][Rest] ⛱️ product.
+This profile selects the **ServerNode** preset and resolves to the `Node` shell with the **NodeFirst** icon (`nodefirst`). Its shell default flavor list is `NodeFirst`, while this profile-only build uses the resolved environment recorded below. It builds with the `dev` Cargo profile and the `Server` [`Rest`][Rest] ⛱️ product.
 
 ## How this build operates
 

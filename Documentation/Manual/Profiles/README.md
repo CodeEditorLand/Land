@@ -11,7 +11,7 @@ Every reachable build profile (**96**): each base route profile and its separate
 
 ## Choosing a profile
 
-A profile is the route record: it selects the preset, the `LandRoute`, the shell variant, the pack and boot flags, the [Rest][Rest] ⛱️ product, the Cargo profile, the Cargo features and the resolved environment. A profile-only build uses that resolved environment. The shell's default flavor list is applied when you build through `--Variant` without `--Flavor`.
+A profile is the route record: it selects the preset, the `LandRoute`, the shell variant, the pack and boot flags, the [`Rest`][Rest] ⛱️ product, the Cargo profile, the Cargo features and the resolved environment. A profile-only build uses that resolved environment. The shell's default flavor list is applied when you build through `--Variant` without `--Flavor`.
 
 A profile-only build uses the resolved profile environment. The shell's default flavor list is applied when you build through `--Variant` without `--Flavor`.
 
