@@ -133,7 +133,7 @@ Cargo still compiles the [`Maintain`][Maintain] 💪🏻 **library** because
 [`Mountain`][Mountain] ⛰️ depends on it and its build script calls the
 Maintain-owned [Mountain][Mountain] ⛰️ build transaction.
 
-The full application pipeline is still `Maintain Build` ([Wind][Wind] 🍃,
+The full application pipeline is still `Maintain Build` ([`Wind`][Wind] 🍃,
 [Rest][Rest] ⛱️, [Cocoon][Cocoon] 🦋, [Sky][Sky] 🌌, sidecar staging and Tauri
 packaging). `cargo build` alone builds Rust targets, not that pipeline.
 
