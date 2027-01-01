@@ -383,7 +383,6 @@ const P368: &str = "Element/Air/Configuration/Source/Updates/Manager/UpdateManag
 const P369: &str = "Element/Air/Configuration/Source/Vine.rs";
 const P370: &str = "Element/Air/Configuration/Source/Vine/Error.rs";
 const P371: &str = "Element/Air/Configuration/Source/Vine/Error/AirCompat.rs";
-const P372: &str = "Element/Air/Configuration/Source/Vine/Generated.rs";
 const P373: &str = "Element/Air/Configuration/Source/Vine/Server.rs";
 const P374: &str = "Element/Air/Configuration/Source/Vine/Server/AirVinegRPCService.rs";
 const P375: &str = "Element/Air/Configuration/Source/Vine/Server/AirVinegRPCService/Download.rs";
@@ -1565,7 +1564,6 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 	ModuleFileRow::Struct { Path: P369, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P370, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P371, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-	ModuleFileRow::Struct { Path: P372, Modules: &["air"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P373, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P374, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P375, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },

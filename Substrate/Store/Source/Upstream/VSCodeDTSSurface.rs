@@ -1,17 +1,17 @@
-//! # LibraryStore::Upstream::VSCodeDTSSurface: exported `vscode.d.ts` namespace surface pairs
+//! # LibraryStore::Upstream::VSCodeDTSSurface: exported `vscode.d.ts` namespace surface members
 //!
 //! ## Contract
 //!
-//! - `VSCodeDTSSurface` rows MUST record one `(Namespace, Name)` surface pair
-//!   of the exported `vscode.d.ts` namespaces: its source `Index`, `Namespace`
-//!   and `Name`.
+//! - `VSCodeDTSSurface` rows MUST record one exported `vscode.d.ts` namespace
+//!   surface member: its source `Index`, `Namespace`, `Name`, declaration
+//!   `Kind` and leading `Documentation`.
 //! - The row key MUST be `{Index:05}` so source order and duplicate pairs are
 //!   preserved.
 //! - A row without a namespace or name MUST be refused.
 //!
 //! ## Limits
 //!
-//! - Pairs only; counts live in `VSCodeDTS`.
+//! - Declaration kind and raw JSDoc only; counts live in `VSCodeDTS`.
 
 Family! {
 
@@ -34,6 +34,15 @@ Family! {
 		Namespace: String,
 
 		Name: String,
+
+		/// Declaration kind (`function`, `property`, `variable`, `event`,
+		/// `interface`, `class`, `enum`, `type`, `namespace` or `other`).
+		#[serde(default)]
+		Kind: String,
+
+		/// Raw leading `/** ... */` JSDoc block, or empty when none.
+		#[serde(default)]
+		Documentation: String,
 	},
 
 	Key: |Each: &Type| format!("{:05}", Each.Index),

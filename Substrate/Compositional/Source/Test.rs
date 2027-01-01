@@ -27,3 +27,6 @@ pub mod parse_refuses_control_characters;
 
 #[path = "Test/connection_parse_refuses_extra_and_malformed_parts.rs"]
 pub mod connection_parse_refuses_extra_and_malformed_parts;
+
+#[path = "Test/Carrier.rs"]
+pub mod Carrier;

@@ -97,6 +97,7 @@ members = [
 	"Element/Maintain/CodegenTransport",
 	"Element/Maintain/CodegenURISchemeRegistry",
 	"Element/Maintain/CodegenValueConverters",
+	"Element/Maintain/CodegenWindBridge",
 	"Element/Maintain/Compile",
 	"Element/Maintain/ConfigurationCore",
 	"Element/Maintain/ContributionGraph",
@@ -239,6 +240,7 @@ CodegenTier = { path = "Element/Maintain/CodegenTier" }
 CodegenTransport = { path = "Element/Maintain/CodegenTransport" }
 CodegenURISchemeRegistry = { path = "Element/Maintain/CodegenURISchemeRegistry" }
 CodegenValueConverters = { path = "Element/Maintain/CodegenValueConverters" }
+CodegenWindBridge = { path = "Element/Maintain/CodegenWindBridge" }
 Common = { path = "Element/Common" }
 Compile = { path = "Element/Maintain/Compile" }
 ConfigurationCore = { path = "Element/Maintain/ConfigurationCore" }

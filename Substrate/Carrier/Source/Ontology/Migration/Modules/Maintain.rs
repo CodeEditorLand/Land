@@ -1208,11 +1208,7 @@ const P1195: &str = "Element/Maintain/Configuration/Source/Validate/Check/Self_S
 const P1196: &str = "Element/Maintain/DeriveSkyChannel/Source/SkyChannel/Extract/Emit/Target.rs";
 const P1197: &str = "Element/Maintain/Format/Source/Exclusion.rs";
 
-const P1198: &str = "Element/Maintain/Configuration/Source/ContributionGraph/Generated.rs";
 const P1199: &str = "Element/Maintain/Configuration/Source/Gate/Checks.rs";
-const P1200: &str = "Element/Maintain/Format/Source/Context/Generated.rs";
-const P1201: &str = "Element/Maintain/Test/Codegen/TransportManifest/Generated.rs";
-const P1202: &str = "Element/Maintain/Test/Format/Generated.rs";
 
 const P1203: &str = "Element/Maintain/Configuration/Source/Validate/Check/Alembic_Register.rs";
 
@@ -2460,11 +2456,7 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 	ModuleFileRow::Struct { Path: P1195, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P1196, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P1197, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-	ModuleFileRow::Struct { Path: P1198, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P1199, Modules: &["Test"], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-	ModuleFileRow::Struct { Path: P1200, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
-	ModuleFileRow::Struct { Path: P1201, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
-	ModuleFileRow::Struct { Path: P1202, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Test },
 	ModuleFileRow::Struct { Path: P1203, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P1204, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
 	ModuleFileRow::Struct { Path: P1205, Modules: &[], Classification: "NamespaceModule", NewPath: None, Origin: DeclarationOrigin::Enum::Authored },
