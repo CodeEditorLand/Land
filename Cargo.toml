@@ -889,3 +889,27 @@ muda = { version = "=0.22.3", path = "Dependency/Tauri/Dependency/Muda" }
 tao = { version = "=0.38.0", path = "Dependency/Tauri/Dependency/Tao" }
 tao-macros = { version = "=0.1.4", path = "Dependency/Tauri/Dependency/Tao/tao-macros" }
 wry = { version = "=0.58.2", path = "Dependency/Tauri/Dependency/Wry" }
+
+# --- Development dependencies (bbtree, tsrs, rust-analyzer, rolldown) ----------
+bbtree = { version = "=0.2.2", path = "Dependency/Development/Dependency/bbtree/bbtree" }
+tsrs_ast = { version = "=7.1.0", path = "Dependency/Development/Dependency/tsrs/crates/tsrs_ast" }
+tsrs_contentmapper = { version = "=7.1.0", path = "Dependency/Development/Dependency/tsrs/crates/tsrs_contentmapper" }
+tsrs_core = { version = "=7.1.0", path = "Dependency/Development/Dependency/tsrs/crates/tsrs_core" }
+tsrs_diagnostics = { version = "=7.1.0", path = "Dependency/Development/Dependency/tsrs/crates/tsrs_diagnostics" }
+tsrs_execute = { version = "=7.1.0", path = "Dependency/Development/Dependency/tsrs/crates/tsrs_execute" }
+tsrs_scanner = { version = "=7.1.0", path = "Dependency/Development/Dependency/tsrs/crates/tsrs_scanner" }
+tsrs_vfs = { version = "=7.1.0", path = "Dependency/Development/Dependency/tsrs/crates/tsrs_vfs" }
+syntax = { version = "=0.0.0", path = "Dependency/Development/Dependency/rust-analyzer/crates/syntax" }
+rolldown = { version = "=1.5.1", path = "Dependency/Rolldown/Dependency/Rolldown/crates/rolldown" }
+
+# --- OXC (vendored JavaScript/TypeScript toolchain) ----------
+oxc_allocator = { version = "=0.163.0", path = "Dependency/OXC/Dependency/OXC/crates/oxc_allocator" }
+oxc_ast = { version = "=0.163.0", path = "Dependency/OXC/Dependency/OXC/crates/oxc_ast" }
+oxc_ast_visit = { version = "=0.163.0", path = "Dependency/OXC/Dependency/OXC/crates/oxc_ast_visit" }
+oxc_codegen = { version = "=0.163.0", path = "Dependency/OXC/Dependency/OXC/crates/oxc_codegen" }
+oxc_diagnostics = { version = "=0.163.0", path = "Dependency/OXC/Dependency/OXC/crates/oxc_diagnostics" }
+oxc_parser = { version = "=0.163.0", path = "Dependency/OXC/Dependency/OXC/crates/oxc_parser" }
+oxc_semantic = { version = "=0.163.0", path = "Dependency/OXC/Dependency/OXC/crates/oxc_semantic" }
+oxc_span = { version = "=0.163.0", path = "Dependency/OXC/Dependency/OXC/crates/oxc_span" }
+oxc_syntax = { version = "=0.163.0", path = "Dependency/OXC/Dependency/OXC/crates/oxc_syntax" }
+oxc_transformer = { version = "=0.163.0", path = "Dependency/OXC/Dependency/OXC/crates/oxc_transformer" }
