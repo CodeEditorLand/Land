@@ -75,7 +75,7 @@ fn Fn() {
 		"elided lifetime leaked into the empty table template: {Empty}"
 	);
 
-	let Compact = Emit::Consumer_Template(&[])
+	let Compact_Text = Emit::Consumer_Template(&[])
 		.expect("compact table template must render");
 
 	assert!(
@@ -156,6 +156,11 @@ fn Long_Tuple() {
 	);
 }
 
+/// Collapse whitespace so formatting (line wraps) does not hide the token sequence.
+fn Compact(Text:&str) -> String {
+	Text.chars().filter(|Each| !Each.is_whitespace()).collect()
+}
+
 use LibraryStore::{
 	Build::Emit,
 	Contract::{
@@ -166,8 +171,3 @@ use LibraryStore::{
 	Projection::Subscription::Type as Subscription,
 };
 
-
-/// Collapse whitespace so formatting (line wraps) does not hide the token sequence.
-fn Compact(Text:&str) -> String {
-	Text.chars().filter(|Each| !Each.is_whitespace()).collect()
-}
