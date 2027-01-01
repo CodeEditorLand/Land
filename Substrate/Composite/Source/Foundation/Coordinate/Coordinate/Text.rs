@@ -1,8 +1,6 @@
 //! # Composite::Foundation::Coordinate::Coordinate::Text: Coordinate::Text
 
-impl Coordinate {
-	/// Render the coordinate as slash-separated text.
-	pub fn Text(&self) -> String { self.Segments.join("/") }
+/// Render the coordinate as slash-separated text.
+pub fn Fn(Coordinate:&super::Struct) -> String {
+	Coordinate.Body.Segments.join("/")
 }
-
-use super::CoordinateCoordinate as Coordinate;

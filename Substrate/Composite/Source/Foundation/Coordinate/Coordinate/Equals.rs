@@ -1,11 +1,8 @@
 //! # Composite::Foundation::Coordinate::Coordinate::Equals: Coordinate::Equals
 
-impl Coordinate {
-	/// Whether two coordinates share the same path.
-	pub fn Equals(&self, Other:&Coordinate) -> bool {
-		self.Segments == Other.Segments
-	}
+/// Whether two coordinates share the same path.
+pub fn Fn(Coordinate:&super::Struct, Other:&super::Struct) -> bool {
+	Coordinate.Body.Segments == Other.Body.Segments
 }
 
-use super::CoordinateCoordinate as Coordinate;
 use crate::Vocabulary::Predicate::Match::Equals::MatchEquals as Equals;

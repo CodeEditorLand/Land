@@ -1,8 +1,6 @@
 //! # Composite::Foundation::Coordinate::Coordinate::Is_Empty: Coordinate::Is_Empty
 
-impl Coordinate {
-	/// Whether the coordinate addresses nothing.
-	pub fn Is_Empty(&self) -> bool { self.Segments.is_empty() }
+/// Whether the coordinate addresses nothing.
+pub fn Fn(Coordinate:&super::Struct) -> bool {
+	Coordinate.Body.Segments.is_empty()
 }
-
-use super::CoordinateCoordinate as Coordinate;

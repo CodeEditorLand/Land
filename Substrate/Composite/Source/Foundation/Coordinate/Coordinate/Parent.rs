@@ -1,16 +1,12 @@
 //! # Composite::Foundation::Coordinate::Coordinate::Parent: Coordinate::Parent
 
-impl Coordinate {
-	/// The parent coordinate, or `None` for the root.
-	pub fn Parent(&self) -> Option<Self> {
-		if self.Segments.len() <= 1 {
-			return None;
-		}
-
-		Some(Self {
-			Segments:self.Segments[..self.Segments.len() - 1].to_vec(),
-		})
+/// The parent coordinate, or `None` for the root.
+pub fn Fn(Coordinate:&super::Struct) -> Option<super::Struct> {
+	if Coordinate.Body.Segments.len() <= 1 {
+		return None;
 	}
-}
 
-use super::CoordinateCoordinate as Coordinate;
+	Some(super::New::Fn(
+		Coordinate.Body.Segments[..Coordinate.Body.Segments.len() - 1].to_vec(),
+	))
+}

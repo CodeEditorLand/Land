@@ -1,14 +1,10 @@
 //! # Composite::Foundation::Coordinate::Coordinate::Join: Coordinate::Join
 
-impl Coordinate {
-	/// A child coordinate with one segment appended.
-	pub fn Join(&self, Segment:&str) -> Self {
-		let mut Segments = self.Segments.clone();
+/// A child coordinate with one segment appended.
+pub fn Fn(Coordinate:&super::Struct, Segment:&str) -> super::Struct {
+	let mut Segments = Coordinate.Body.Segments.clone();
 
-		Segments.push(Segment.to_string());
+	Segments.push(Segment.to_string());
 
-		Self { Segments }
-	}
+	super::New::Fn(Segments)
 }
-
-use super::CoordinateCoordinate as Coordinate;

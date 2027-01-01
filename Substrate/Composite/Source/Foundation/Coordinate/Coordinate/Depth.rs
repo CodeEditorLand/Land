@@ -1,8 +1,6 @@
 //! # Composite::Foundation::Coordinate::Coordinate::Depth: Coordinate::Depth
 
-impl Coordinate {
-	/// Number of segments.
-	pub fn Depth(&self) -> usize { self.Segments.len() }
+/// Number of segments.
+pub fn Fn(Coordinate:&super::Struct) -> usize {
+	Coordinate.Body.Segments.len()
 }
-
-use super::CoordinateCoordinate as Coordinate;
