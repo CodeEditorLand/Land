@@ -110,3 +110,6 @@ pub mod canonical_slot_columns;
 
 #[path = "Derived/alembic_register_round_trip.rs"]
 pub mod alembic_register_round_trip;
+
+#[path = "Derived/type_descriptor_round_trip.rs"]
+pub mod type_descriptor_round_trip;

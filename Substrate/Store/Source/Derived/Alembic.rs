@@ -222,32 +222,17 @@ pub fn Report_From_Rows(Rows:&[Row::DerivedRowType]) -> Result<Option<Carrier::A
 }
 
 /// Lossless length-prefixed encoding of one typed reuse relation row (`Source`, `Target`,
-/// `Relation`, `Label`, `Role`, `Cardinality`, `Required`), safe for arbitrary label text.
+/// `Relation`, `Label`, `Role`, `Cardinality`, `Required`), safe for arbitrary label text
+/// through the shared `Derived::TextRow` owner.
 pub fn Encode_Relation(Relation:&Carrier::Ontology::Relations::TypeRelationRow::Struct) -> String {
 	let Cardinality = Relation.Cardinality.to_string();
 	let Required = if Relation.Required { "1" } else { "0" };
-	let Fields = [Relation.Source.as_str(), Relation.Target.as_str(), Relation.Relation.As_Str(), Relation.Label.as_str(), Relation.Role.As_Str(), Cardinality.as_str(), Required];
-	let mut Out = String::new();
-	for Field in Fields { Out.push_str(&format!("{}:{Field}", Field.len())); }
-	Out
+	TextRow::Encode(&[Relation.Source.as_str(), Relation.Target.as_str(), Relation.Relation.As_Str(), Relation.Label.as_str(), Relation.Role.As_Str(), Cardinality.as_str(), Required])
 }
 
 /// Decodes one length-prefixed reuse relation row produced by `Encode_Relation`.
 pub fn Decode_Relation(Text:&str) -> Result<Carrier::Ontology::Relations::TypeRelationRow::Struct, String> {
-	let Bytes = Text.as_bytes();
-	let mut Position = 0usize;
-	let mut Fields:Vec<String> = Vec::with_capacity(7);
-	for _ in 0..7 {
-		let Colon = Text[Position..].find(':').ok_or_else(|| format!("alembic-relation: missing field length in `{Text}`"))? + Position;
-		let Length:usize = Text[Position..Colon].parse().map_err(|_| format!("alembic-relation: invalid field length in `{Text}`"))?;
-		let Start = Colon + 1;
-		let End = Start + Length;
-		if End > Bytes.len() { return Err(format!("alembic-relation: field overruns `{Text}`")); }
-		let Value = std::str::from_utf8(&Bytes[Start..End]).map_err(|_| format!("alembic-relation: field is not UTF-8 in `{Text}`"))?;
-		Fields.push(Value.to_string());
-		Position = End;
-	}
-	if Position != Bytes.len() { return Err(format!("alembic-relation: trailing bytes in `{Text}`")); }
+	let Fields = TextRow::Decode(Text, 7).map_err(|Why| format!("alembic-relation: {Why}"))?;
 	let Relation = Carrier::RelationKind::Enum::From_Str(&Fields[2]).ok_or_else(|| format!("alembic-relation: unknown relation `{}`", Fields[2]))?;
 	let Role = Carrier::Ontology::TypeRole::Enum::From_Str(&Fields[4]).ok_or_else(|| format!("alembic-relation: unknown role `{}`", Fields[4]))?;
 	let Cardinality:u32 = Fields[5].parse().map_err(|_| format!("alembic-relation: invalid cardinality `{}`", Fields[5]))?;
@@ -265,4 +250,4 @@ fn List(Name:&str, Items:Vec<String>) -> Column::DerivedColumn { Column::Derived
 
 use std::path::Path;
 
-use super::{Column, Kind, Row, Value};
+use super::{Column, Kind, Row, TextRow, Value};

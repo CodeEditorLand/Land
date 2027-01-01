@@ -9,7 +9,8 @@
 //!   `Carrier::OriginFields`.
 //! - `Publish::Fn` MUST replace each derived kind's table in one redb write
 //!   transaction and seal `Metadata/derived/<Kind>` with the kind's schema
-//!   (`Land.Derived.<Kind>/1`), scope `global`, provenance, row count and the
+//!   (`Land.Derived.<Kind>/<Version>` rendered from `Schema::All`), scope
+//!   `global`, provenance, row count and the
 //!   canonical row digest (`Hosted::Digest::Rows`, shared with family tables);
 //!   `Publish` applies the shared `Foundation::Family::Row_Diff` changed-key
 //!   pass so unchanged rows and unchanged kinds stay untouched.
@@ -28,6 +29,11 @@
 //! - Consumers read `View::Rows(<Kind>)` (sorted rows), `View::Get(<Kind>,
 //!   <Key>)` or `View::Index(<Kind>, <Column>)`; producers publish from their
 //!   Rest/Maintain derivation step, never through a manual script.
+//! - `Ontology` owns the persisted `TypeDescriptor` rows and derives the typed
+//!   `TypeRegistry`/`TypeGraph` read models from those canonical rows; they are
+//!   never parallel tables.
+//! - `TextRow` is the shared lossless length-prefixed text encoding of one
+//!   typed row inside a `TextList` column.
 //! - `Migration::Run` persists pending schema migrations atomically;
 //!   `Compact::Fn` schedules redb compaction through the threshold scheduler
 //!   (reclaimable bytes, free-page ratio and write amplification, with no-op
@@ -60,6 +66,8 @@ pub mod Kind;
 
 pub mod Migration;
 
+pub mod Ontology;
+
 pub mod Publish;
 
 pub mod Read;
@@ -73,6 +81,8 @@ pub mod Row;
 pub mod Schema;
 
 pub mod Slot;
+
+pub mod TextRow;
 
 pub mod Value;
 
