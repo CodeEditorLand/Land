@@ -50,7 +50,8 @@ mod Test;
 pub fn T(Input:TokenStream) -> TokenStream {
 	let Stream = Stream::from(Input);
 
-	match Compile::Fn::Fn().and_then(|Table| Table.Expand(&From_Stream(Stream)))
+	match Compile::Fn::Fn()
+		.and_then(|Table| Expand_Table(&Table, &From_Stream(Stream)))
 	{
 		Ok(Output) => To_Stream(&Output).into(),
 
@@ -67,7 +68,7 @@ pub fn Local(Input:TokenStream) -> TokenStream { Local::Entry::Fn(Input) }
 pub fn reference(_Input:TokenStream) -> TokenStream {
 	match Compile::Fn::Fn() {
 		Ok(Table) => {
-			let Literal = proc_macro2::Literal::string(&Table.Reference());
+			let Literal = proc_macro2::Literal::string(&Reference_Table(&Table));
 
 			quote! { pub const Reference:&str = #Literal; }.into()
 		},
@@ -92,4 +93,8 @@ use quote::quote;
 use Lexical::Lexeme::Piece::Convert::{
 	From_Stream::Fn as From_Stream,
 	To_Stream::Fn as To_Stream,
+};
+use Lexical::Pipeline::Table::{
+	Expand::Fn as Expand_Table,
+	Reference::Fn as Reference_Table,
 };

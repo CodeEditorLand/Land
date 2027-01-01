@@ -77,12 +77,13 @@ fn Fn() {
 		}
 
 		if let Ok(Stream) = Source.parse::<Stream>() {
-			let _ = Table.Expand(&From_Stream(Stream));
+			let _ = Expand_Table(&Table, &From_Stream(Stream));
 		}
 	}
 }
 
 use proc_macro2::TokenStream as Stream;
 use Lexical::Lexeme::Piece::Convert::From_Stream::Fn as From_Stream;
+use Lexical::Pipeline::Table::Expand::Fn as Expand_Table;
 
 use crate::{Compile, Test::Support::Rng};

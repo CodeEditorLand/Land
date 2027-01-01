@@ -16,7 +16,7 @@
 pub(crate) fn Fn(Pieces:&[Piece]) -> Result<Stream, String> {
 	let Block = Lexical::Declare::Block::Fn::Fn(Pieces)?;
 
-	if !Block.Local {
+	if !Block.Body.Local {
 		return Err(String::from(
 			"Lexeme::L! accepts only `L! { local ... }`; the shared lexicon \
 			 lives in Factory::Definition",
@@ -26,7 +26,7 @@ pub(crate) fn Fn(Pieces:&[Piece]) -> Result<Stream, String> {
 	let Table = Lexical::Pipeline::Table::From_Block::Fn(Block)?;
 
 	let Macro_Name =
-		Pm_Ident::new(Table.Name.as_deref().unwrap_or("T"), Span::call_site());
+		Pm_Ident::new(Table.Body.Name.as_deref().unwrap_or("T"), Span::call_site());
 
 	let Tokens = Pm_Ident::new("Tokens", Span::call_site());
 

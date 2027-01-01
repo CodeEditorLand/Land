@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Fn(<Stream>) -> Result<Stream, String>` parses `Name, Body`, resolves the
-//!   local table by name and expands the body through `Table::Expand`.
+//!   local table by name and expands the body through `Table::Expand::Fn`.
 
 /// Parse and expand one local lexeme call.
 pub(super) fn Fn(Stream:Stream) -> Result<Stream, String> {
@@ -13,7 +13,7 @@ pub(super) fn Fn(Stream:Stream) -> Result<Stream, String> {
 
 	let Pieces = From_Stream(Request.Body);
 
-	let Output = Table.Expand(&Pieces)?;
+	let Output = Expand_Table(&Table, &Pieces)?;
 
 	Ok(To_Stream(&Output))
 }
@@ -23,5 +23,6 @@ use Lexical::Lexeme::Piece::Convert::{
 	From_Stream::Fn as From_Stream,
 	To_Stream::Fn as To_Stream,
 };
+use Lexical::Pipeline::Table::Expand::Fn as Expand_Table;
 
 use super::{Local_Table, Request::LocalRequestRow as Request};

@@ -10,7 +10,7 @@ fn Fn() {
 	let Table = Compile::Fn::Fn().expect("the shared lexicon compiles");
 
 	let Name:Vec<&str> =
-		Table.Atom.iter().map(|Each| Each.Name.as_str()).collect();
+		Table.Body.Atom.iter().map(|Each| Each.Name.as_str()).collect();
 
 	assert!(Name.contains(&"Key"));
 

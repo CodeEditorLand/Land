@@ -41,7 +41,7 @@ pub fn Fn(Root:&Path, Name:&str) -> Result<Table, String> {
 			.map_err(|Why| format!("{}: {Why}", At.display()))?;
 
 		for One in Table {
-			let Matches = match One.Name.as_deref() {
+			let Matches = match One.Body.Name.as_deref() {
 				Some(Each) => Each == Name,
 
 				None => Name == "T",

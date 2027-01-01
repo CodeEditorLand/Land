@@ -16,7 +16,7 @@ fn Fn() {
 
 	assert_eq!(Reference, Factory::Reference::Fn().expect("the shared lexicon compiles again"));
 
-	for Shape in &Table.Shape {
+	for Shape in &Table.Body.Shape {
 		assert!(!Shape.Name.is_empty());
 
 		assert!(Reference.contains(&Shape.Name), "reference must cover shape {}", Shape.Name);

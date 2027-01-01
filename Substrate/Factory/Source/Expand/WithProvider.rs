@@ -26,13 +26,13 @@ pub fn Fn(
 	let mut Local_Map:BBTreeMap<String, Table> = BBTreeMap::new();
 
 	for Each in Local {
-		let Name = match &Each.Name {
+		let Name = match &Each.Body.Name {
 			Some(Each) => Each.clone(),
 
 			None => String::from("T"),
 		};
 
-		Local_Map.insert(Name, Global_Table.Merge(Each));
+		Local_Map.insert(Name, Merge_Table(&Global_Table, Each));
 	}
 
 	let mut Working = Source
@@ -68,6 +68,6 @@ pub fn Fn(
 
 use bbtree::unsync::BBTreeMap;
 use proc_macro2::TokenStream as Stream;
-use Lexical::Pipeline::Table::PipelineTable as Table;
+use Lexical::Pipeline::Table::{Merge::Fn as Merge_Table, PipelineTable as Table};
 
 use crate::{Global, Provider::Provider};

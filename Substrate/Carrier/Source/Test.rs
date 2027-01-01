@@ -49,7 +49,9 @@ fn Substrate_Kind_Markers_Register_Complete_Classification() {
 		.Get(&String::from("Factory::DeclarationKind"))
 		.expect("factory declaration");
 	let Lexical = Registry
-		.Get(&String::from("Lexical::DeclarationKind"))
+		.Get(&String::from(
+			"Lexical::Declare::Block::Declaration::DeclarationKind",
+		))
 		.expect("lexical declaration");
 	assert_ne!(Factory.Body.TypeID, Lexical.Body.TypeID);
 	assert!(Registry.Validate().is_ok());

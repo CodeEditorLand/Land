@@ -12,7 +12,7 @@ pub(crate) fn Fn() -> Result<Rc<Table>, String> {
 			return Ok(Rc::clone(Table));
 		}
 
-		let Table = Rc::new(Factory::Global::Compile::Fn()?.Neutral());
+		let Table = Rc::new(Neutral_Table(&Factory::Global::Compile::Fn()?));
 
 		*Cell.borrow_mut() = Some(Rc::clone(&Table));
 
@@ -22,6 +22,6 @@ pub(crate) fn Fn() -> Result<Rc<Table>, String> {
 
 use std::rc::Rc;
 
-use Lexical::Pipeline::Table::PipelineTable as Table;
+use Lexical::Pipeline::Table::{Neutral::Fn as Neutral_Table, PipelineTable as Table};
 
 use super::Cache::SHARED;

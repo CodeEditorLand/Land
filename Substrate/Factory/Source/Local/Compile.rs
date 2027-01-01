@@ -13,7 +13,7 @@
 pub fn Fn(Source:&str) -> Result<Vec<Table>, String> {
 	let All = Lexical::Pipeline::Compile::All::Fn(Source)?;
 
-	Ok(All.into_iter().filter(|Each| Each.Local).collect())
+	Ok(All.into_iter().filter(|Each| Each.Body.Local).collect())
 }
 
 use Lexical::Pipeline::Table::PipelineTable as Table;

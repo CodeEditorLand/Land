@@ -25,11 +25,11 @@ L! {
 
 	let Table = Find::Fn(&Root, "V").expect("local table");
 
-	assert_eq!(Table.Name.as_deref(), Some("V"));
+	assert_eq!(Table.Body.Name.as_deref(), Some("V"));
 
-	assert_eq!(Table.Shape.len(), 1);
+	assert_eq!(Table.Body.Shape.len(), 1);
 
-	assert_eq!(Table.Shape[0].Name, "Twice");
+	assert_eq!(Table.Body.Shape[0].Name, "Twice");
 
 	TestSupport::Scratch::Clean::Fn(&Root);
 }

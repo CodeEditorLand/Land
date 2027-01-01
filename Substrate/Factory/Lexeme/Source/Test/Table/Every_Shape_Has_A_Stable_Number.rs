@@ -8,11 +8,15 @@
 fn Fn() {
 	let Table = Compile::Fn::Fn().expect("the shared lexicon compiles");
 
-	let mut ID_List:Vec<u16> = Table.Shape.iter().map(|Each| Each.ID).collect();
+	let mut ID_List:Vec<u16> =
+		Table.Body.Shape.iter().map(|Each| Each.ID).collect();
 
 	ID_List.sort();
 
-	assert_eq!(ID_List, (1..=Table.Shape.len() as u16).collect::<Vec<u16>>());
+	assert_eq!(
+		ID_List,
+		(1..=Table.Body.Shape.len() as u16).collect::<Vec<u16>>()
+	);
 }
 
 use crate::Compile;

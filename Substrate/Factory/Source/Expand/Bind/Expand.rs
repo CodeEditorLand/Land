@@ -8,8 +8,8 @@
 //!
 //! ## Limits
 //!
-//! - Falls back to `Lexical::Pipeline::Table::Struct::Expand` when the call is
-//!   not `Bind`.
+//! - Falls back to `Lexical::Pipeline::Table::Expand::Fn` when the call is not
+//!   `Bind`.
 
 /// Expand one lexeme call, resolving a whole-call `Bind("key")` through the
 /// provider first.
@@ -28,9 +28,12 @@ pub(crate) fn Fn(
 		};
 	}
 
-	Table.Expand(Pieces)
+	Expand_Table(Table, Pieces)
 }
 
-use Lexical::{Lexeme::Piece::LexemePiece as Piece, Pipeline::Table::PipelineTable as Table};
+use Lexical::{
+	Lexeme::Piece::LexemePiece as Piece,
+	Pipeline::Table::{Expand::Fn as Expand_Table, PipelineTable as Table},
+};
 
 use crate::Provider::Provider;

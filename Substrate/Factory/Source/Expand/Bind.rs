@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - A whole-call `Bind("key")` MUST ask the `Provider` for token pieces before
-//!   falling back to `Lexical::Pipeline::Table::Struct::Expand`.
+//!   falling back to `Lexical::Pipeline::Table::Expand::Fn`.
 //! - A malformed `Bind` call MUST be refused with the expected string-literal
 //!   shape; an unknown key MUST be refused by key when the provider returns
 //!   `Ok(None)`.

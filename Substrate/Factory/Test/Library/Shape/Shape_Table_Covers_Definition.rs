@@ -11,7 +11,8 @@
 fn Fn() {
 	let Table = Factory::Global::Compile::Fn().expect("compile shared lexicon");
 
-	let Names:Vec<String> = Table.Shape.iter().map(|Each| Each.Name.clone()).collect();
+	let Names:Vec<String> =
+		Table.Body.Shape.iter().map(|Each| Each.Name.clone()).collect();
 
 	assert!(!Names.is_empty(), "compiled lexicon declares shapes");
 
@@ -27,7 +28,8 @@ fn Fn() {
 
 	let Again = Factory::Global::Compile::Fn().expect("compile shared lexicon again");
 
-	let Again_Names:Vec<String> = Again.Shape.iter().map(|Each| Each.Name.clone()).collect();
+	let Again_Names:Vec<String> =
+		Again.Body.Shape.iter().map(|Each| Each.Name.clone()).collect();
 
 	let Rows = vec![
 		Carrier::Verify_Measurement_Additivity(Unique.len(), Names.len(), "unique shape names measure the compiled shape rows"),

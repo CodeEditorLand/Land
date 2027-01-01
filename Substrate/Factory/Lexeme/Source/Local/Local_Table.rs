@@ -21,7 +21,7 @@ pub(super) fn Fn(Name:&str) -> Result<Rc<Table>, String> {
 
 		let Global = crate::Compile::Fn::Fn()?;
 
-		let Table = Rc::new(Global.Merge(&Local).Neutral());
+		let Table = Rc::new(Neutral_Table(&Merge_Table(&Global, &Local)));
 
 		Cell.borrow_mut().insert(Name.to_string(), Rc::clone(&Table));
 
@@ -31,6 +31,10 @@ pub(super) fn Fn(Name:&str) -> Result<Rc<Table>, String> {
 
 use std::{path::Path, rc::Rc};
 
-use Lexical::Pipeline::Table::PipelineTable as Table;
+use Lexical::Pipeline::Table::{
+	Merge::Fn as Merge_Table,
+	Neutral::Fn as Neutral_Table,
+	PipelineTable as Table,
+};
 
 use super::Cache::LOCAL;

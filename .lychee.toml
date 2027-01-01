@@ -55,18 +55,37 @@ max_concurrency = 10
 
 # Exclude paths
 exclude_path = [
-	"node_modules",
-	"target",
-	"Rust/doc",
-	"effect",
-	".git",
-	"Dependency",
-	# Element/ subdirectories are submodule checkouts - local file links into
-	# them are valid on disk but not on GitHub. They must be absolute GitHub
-	# URLs pointing to each element's own repo. Exclude the raw paths here so
-	# lychee does not try to resolve them as file:// URLs (they are already
-	# converted to https:// URLs in the docs).
-	"Element",
+	# Lychee matches these Rust regular expressions against each discovered input
+	# path (`exclude` above matches link URLs instead). Anchor every pattern to
+	# whole path segments, and match both `/` and `\` separators because lychee
+	# tests the host path string verbatim; unanchored names hid first-party files
+	# whose names merely contain the tree name.
+
+	# JS/TS dependency trees (root and nested workspace packages).
+	"(^|[/\\\\])node_modules([/\\\\]|$)",
+
+	# Cargo build output: root Target/, Element/*/Target/ and lowercase target/
+	# in other Cargo workspaces. Mirrors the canonical Maintain Format exclusion
+	# in .prettierignore.
+	"(^|[/\\\\])(target|Target)([/\\\\]|$)",
+
+	# Generated rustdoc and cargo-doc trees: Documentation/Rust and
+	# Element/*/Documentation/Rust `doc`, `debug` and `release` output. Prose
+	# such as Documentation/Rust/README.md stays checked.
+	"(^|[/\\\\])Documentation[/\\\\]Rust[/\\\\](doc|debug|release)([/\\\\]|$)",
+
+	# Git metadata directories (root and submodules), never `.github`.
+	"(^|[/\\\\])\\.git([/\\\\]|$)",
+
+	# Vendored upstream dependency submodule (root Dependency/ checkout).
+	"(^|[/\\\\])Dependency([/\\\\]|$)",
+
+	# Element submodule checkout: its docs belong to the Element repository
+	# and local links into it are checked there. Root docs reference each
+	# element by absolute GitHub URL. Exclude the Element tree from input
+	# discovery here so lychee does not resolve links inside the submodule as
+	# file:// URLs.
+	"(^|[/\\\\])Element([/\\\\]|$)",
 ]
 
 # Accepted status codes

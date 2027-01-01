@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - One scan of a crate's authored files MUST read its `L! { local ... }`
-//!   blocks and compile each into a `Lexical::Pipeline::Table::Struct` by macro
-//!   name.
+//!   blocks and compile each into a `Lexical::Pipeline::Table::PipelineTable`
+//!   Container row by macro name.
 //! - A malformed block MUST be returned with the compiler's message; a file
 //!   with no local block MUST yield an empty list, not an error.
 //!
