@@ -257,7 +257,7 @@ migration in dependency order; there is no blanket lexical rename.
   codec tag 19 unchanged). Derived kinds include `SelfSolutionCertificate`
   (`DerivedSelfSolutionCertificate`, codec tag 21, schema tag
   `Land.Derived.SelfSolutionCertificate/1`, producer `Maintain.SelfSolution`), so
-  `Derived::Kind::All` has 20 kinds. Family tables, metadata rows, derived
+  `Derived::Kind::All` has 26 kinds. Family tables, metadata rows, derived
   metadata/digest rows, shard manifests and stage caches are canonical typed
   binary LTF1 via `Tabular::Record::Codec` (`Encode_Value`/`Decode_Value`) and
   `Store::Foundation::Metadata`; legacy JSON stays readable until rewritten,

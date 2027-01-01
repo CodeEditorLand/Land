@@ -117,6 +117,7 @@ pub fn Canonical_Scope() -> Scope {
 	for Plane in [RealizationPlane::Enum::LandRust, RealizationPlane::Enum::LandTypeScript, RealizationPlane::Enum::VSCodeRust, RealizationPlane::Enum::VSCodeNode, RealizationPlane::Enum::BuildSystem, RealizationPlane::Enum::ProductPlane] {
 		for Row in super::Description::Plane_Requirements(Plane) { Out = Out.With_Required(Row); }
 	}
+	for Row in super::RootConfig::Requirements() { Out = Out.With_Required(Row); }
 	Out
 }
 
@@ -153,7 +154,7 @@ fn Build_Projection(Kind:crate::ProjectionKind::Enum, Target:&str, Generator:&st
 
 /// Canonical projection descriptors of the self-solution realizations.
 pub fn Canonical_Projections() -> Vec<crate::Projection> {
-	vec![
+	let mut Out = vec![
 		Build_Projection(crate::ProjectionKind::Enum::Rust, "Substrate/Carrier/Source/Ontology/SelfSolution.rs", "Carrier::Ontology::SelfSolution", "Realization:LandRust"),
 		Build_Projection(crate::ProjectionKind::Enum::Gate, "Element/Maintain/Configuration/Source/Validate/Check/Self_Solution.rs", "Maintain::Validate::Check::Self_Solution", "Realization:LandRust"),
 		Build_Projection(crate::ProjectionKind::Enum::TypeScript, "Element/Common/TypeScript/Interface/Ontology.ts", "Common::TypeScript::Interface::Ontology", "Realization:LandTypeScript"),
@@ -163,7 +164,9 @@ pub fn Canonical_Projections() -> Vec<crate::Projection> {
 		Build_Projection(crate::ProjectionKind::Enum::Node, "Element/Mountain/Configuration/Source", "Mountain::Configuration::Source", "Realization:VSCodeNode"),
 		Build_Projection(crate::ProjectionKind::Enum::BuildArtifact, "Element/Maintain/Configuration/Source/Build", "Maintain::Configuration::Source::Build", "Realization:BuildSystem"),
 		Build_Projection(crate::ProjectionKind::Enum::Dispatch, "Element/Mountain/Configuration/Source/ApplicationState", "Mountain::Configuration::Source::ApplicationState", "Realization:ProductPlane"),
-	]
+	];
+	Out.extend(super::RootConfig::Projections());
+	Out
 }
 
 /// Canonical equivalence rows over the shared canonical notices.
@@ -198,6 +201,7 @@ pub fn Canonical_Register() -> SelfSolutionRegister {
 	for Row in &Projections { Register.Register_Realize(Realize::From_Projection(Row, &Row.Body.Realization)); }
 	let Verification_Gap = Placeholder::From_Body(String::from("Placeholder:Scope:Land:Verification"), PlaceholderFields::Struct { Slot:String::from("Verification"), Expected:String::from("Maintain Validate self-solution and Gate SelfSolutionCheck"), ExpectedContainer:String::from("System:Land"), State:PlaceholderState::Enum::Deferred, Required:false, Provenance:String::from("static-only phase; verification commands deferred"), ..PlaceholderFields::Struct::default() });
 	Register.Register_Residual_Gap(Verification_Gap.clone());
+	for Gap in super::RootConfig::Gaps() { Register.Register_Residual_Gap(Gap); }
 	let Residual_Count = Register.Unresolved_Residual_Gap_Count();
 	let (Verify, FixedPoint, Fixed_Certificate) = Verify_Fixed_Point("System:Land", &Descriptor, &Realizations, &Projections, Residual_Count);
 	Register.Register_VerifyFixedPoint(Verify);

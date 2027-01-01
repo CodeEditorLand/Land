@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Capability::Enum` is the closed capability family: Contain, Store, Organize, Notify,
+//! - `Capability::SchemeCapabilityEnum` is the closed capability family: Contain, Store, Organize, Notify,
 //!   Announce, Transform, Separate, Generate, Observe, Reference; each capability maps to a
 //!   canonical `TypeRole` and communication/structure capabilities are marked.
 //! - `CapabilityProfile::Struct` is a typed `{ Roles, Capabilities }` pair; descriptors and

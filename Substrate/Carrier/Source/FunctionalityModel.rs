@@ -16,7 +16,7 @@
 //! - `FunctionalityFields::Struct` carries typed slots only: identity, name,
 //!   family, plane, owner, primitive, source, generation, lifecycle state
 //!   (`NoticeStatus::Enum`, never a parallel status enum), capabilities
-//!   (`Ontology::Capability::Enum`), portable weight, evidence and optional
+//!   (`Ontology::Capability::SchemeCapabilityEnum`), portable weight, evidence and optional
 //!   surface link.
 //! - `FunctionalityRegistry = Container<FunctionalityRegistryKind>` is one
 //!   typed view over `Functionality` rows keyed by ID in an ordered

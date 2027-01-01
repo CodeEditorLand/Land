@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `DedupState::Struct` holds the last key and its collapsed count.
+//! - `DedupState::StateDedupState` holds the last key and its collapsed count.
 //! - `Dedup::Const` is the process-global dedup buffer.
 //! - `Cache` holds the sampled `Trace` tag list, short-mode flag and app-data
 //!   prefix.

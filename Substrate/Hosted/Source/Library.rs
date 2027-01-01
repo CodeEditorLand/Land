@@ -101,6 +101,56 @@
 //!   one opt-in crossing descriptor row over the domain-neutral `Carrier` core,
 //!   and `Template::Substitute` resolves `{{Name}}` holes as canonical
 //!   `Carrier::Placeholder` rows (no local Placeholder type exists).
+//! - Canonical Container rows (`Carrier::Container<Kind>` with `Container` and
+//!   `Notice` aliases and `Into_Container`): `Certificate::{DigestRow, Stage,
+//!   Invariant, Problem}` (`DigestRowKind` `CertificateDigestRow`, `StageKind`
+//!   `CertificateStage`, `InvariantKind` `CertificateInvariant`, `ProblemKind`
+//!   `CertificateProblem`), `Authorization::{Audit, Outcome, ManifestFacts}`
+//!   (`AuditKind` `AuthorizationAudit`, `OutcomeKind` `AuthorizationOutcome`,
+//!   `ManifestFactsKind` `AuthorizationManifestFacts`),
+//!   `Derivation::{Certificate, Finding, Dependency, Artifact, Emitted}`
+//!   (`CertificateKind` `Certificate`, `FindingKind` `Finding`,
+//!   `DependencyKind` `DerivationDependency`, `ArtifactKind`
+//!   `DerivationArtifact`, `EmittedKind` `DerivationEmitted`),
+//!   `ErrorTaxonomy::{Entry, Failure}` (`ErrorEntryKind`
+//!   `ErrorEntry`, `FailureKind` `Failure`), `Diagnostic::{Record, Correlation,
+//!   Snapshot}` (`DiagnosticKind` `Diagnostic`, `CorrelationKind`
+//!   `DiagnosticCorrelation`, `SnapshotKind` `DiagnosticSnapshot`) and
+//!   `Stage::Record` (`StageRecordKind` `StageRecord`).
+//! - Operational mechanism primitives and vocabularies (runtime state, handles,
+//!   budgets, transport, descriptors and typed rows of mechanisms, not
+//!   Container rows): `Cache::{Manager, Lock, Entry, Key, Limits, Policy,
+//!   Layout, Metadata, Metrics, Bounded, Lease, Collect, Stats, Usage}`,
+//!   `Process::{Specification, Child, Outcome, Status, Capture, Stdin, Output,
+//!   Error}`, `Execution::{Worker, Topology, Lane, Metrics, Handle, Spawn,
+//!   Recovery, BestEffort}`, `Derivation::{Machine, Context, FileStore, Key,
+//!   Fingerprint, Stats, Outcome, Emission, Error, Incremental}`,
+//!   `Stage::{Cache, Budget, Detail, Measured, Cache_Status, Why_Rebuilt}`,
+//!   `Scan::{Options, Cache, Metrics}`, `FactScan::{Configuration, Record,
+//!   Stats, Metrics, Lock}`, `Debounce::{Coalescer, Arm, Options, Stats,
+//!   Timer, Submit_Outcome, Tick_Outcome, Dispose_Outcome}`,
+//!   `Watch::{Session, Event, Adapter, Kind, Submit_Outcome, Tick_Outcome}`,
+//!   `Persistence::{Store, Record, Schema, Options, Error, Change}`,
+//!   `Remap::{Layout, Entry, Project, Verified, StructuralProof, ...}`,
+//!   `File::{Port, Transaction}`, `Object::{Registry, Key, Owner, Entry, Dom,
+//!   Rejection}`, `Time::{Scope, Sleep, System_Clock, Manual_Clock, Snapshot,
+//!   ...}`, `Platform::{Process, Memory}`, `Digest::{Stream, Rows, Fnv64}`,
+//!   `Boundary::{Decode, Encode, Check, Record, Limit, Error, Scan}`,
+//!   `Glob::{Compile, Cache}`, `Regex::{Compile, Cache}`,
+//!   `Predicate::{Enum, Evaluation, Evaluate}`, `Backoff::{Policy, Counters,
+//!   Governor}`, `Registration`, `Environment`, `SessionScope`, `FactSnapshot`,
+//!   `ExtensionManifest`, `ExtensionCompatibility`, `Diagnostic::{Registry,
+//!   Severity, Limits, MessageCatalog}`, `Authorization::{Policy, Requirement,
+//!   Decision, UserConsent, SignatureTrust, ContentSecurityPolicy,
+//!   WorkspaceSupport, PromptReason, DenyReason, ProfileCapability}`,
+//!   `ErrorTaxonomy::Shape`, `Certificate::Authority` and the `Template`,
+//!   `Markdown`, `Text`, `Code`, `HTML`, `URL`, `Hex`, `Escape`, `MIME`,
+//!   `JSON`, `Map`, `Dictionary`, `Coverage`, `ExtHostRPC`, `Comparison`,
+//!   `Line`, `Provenance`, `ProcessKind`, `SourceFamily`, `Stdio`, `Poison`
+//!   and `Workspace` helpers. Every remaining public struct or enum in Hosted
+//!   (manifest rows, snapshot rows, registry rows, catalog rows, metrics rows,
+//!   descriptors, closed vocabularies and errors) is a mechanism value or
+//!   vocabulary, not a Container row.
 //! - `Cache` owns the shared content-addressed skip-cache mechanics (`Limits`,
 //!   `Lock`, `Enabled`, `Clean`, `Collect_Sources`, `Valid_Path`,
 //!   `Sweep_Temps`, `Bounded`): env-bounded limits, token-checked advisory

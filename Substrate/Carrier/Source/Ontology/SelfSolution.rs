@@ -37,6 +37,7 @@ mod Projection;
 pub mod RealizationRow;
 mod Register;
 mod Report;
+pub mod RootConfig;
 mod Root;
 mod Scope;
 mod Seed;

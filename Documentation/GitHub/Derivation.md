@@ -160,6 +160,32 @@ graph digest, schema, row counts, compiled-table digest and error findings.
 non-writing derive path still uses the same `Run::Fn_Ingested` shell as the
 catalog row.
 
+## Store derived knowledge
+
+Derived rows live in `Target/Knowledge.redb` under the typed `Store::Derived`
+kinds: `Store::Derived::Kind::All()` has 26 kinds, and `Store::Derived::Codec`
+maps each kind to its stable codec tag (tag 19 is `Container`). The derived
+table formerly named `SurfaceDescriptor` is
+`Kind::DerivedKindEnum::Container` / `Table::Derived::Container` /
+`DerivedContainer` (`Land.Derived.Container/1`, codec tag 19 unchanged);
+`Kind::DerivedKindEnum::Surface` / `Table::Derived::Surface` / `DerivedSurface`
+(codec tag 18) remains the separate generated-surface and override row table.
+
+Store/Knowledge Carrier group families are `Container`, `ContainerChannel`,
+`ContainerRoute`, `ContainerDelivery`, `ContainerFacet`, `ContainerPlaceholder`
+and `ContainerMeasurement`:
+
+- tables `KnowledgeContainer`, `KnowledgeContainerChannel`,
+  `KnowledgeContainerRoute`, `KnowledgeContainerDelivery`,
+  `KnowledgeContainerFacet`, `KnowledgeContainerPlaceholder` and
+  `KnowledgeContainerMeasurement`;
+- projections `containers`, `container_channels`, `container_routes`,
+  `container_deliveries`, `container_facets`, `container_placeholders` and
+  `container_measurements`.
+
+See [Container / Carrier Algebra](ContainerCarrierAlgebra.md) for the row
+algebra and Store/Knowledge ownership rules.
+
 ## Cache and provenance ownership
 
 - `Hosted::Derivation::Machine` memo is the in-build reuse layer; `FileStore` is

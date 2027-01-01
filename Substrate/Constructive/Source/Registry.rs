@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Output::Write::Fn`, `Macro::Emit_Registry`, `Macro::Render_Registry`,
-//!   `Macro::Table`, `Contract::Registry_Render::Type`,
-//!   `Contract::Registry_Spec::Type` and `Output::Write_Target::Fn` MUST turn
+//!   `Macro::Table`, `Contract::Registry_Render::ContractRegistry_Render`,
+//!   `Contract::Registry_Spec::ContractRegistry_Spec` and `Output::Write_Target::Fn` MUST turn
 //!   store rows into `Generated/<Family>.rs` templates;
 //!   `Registry::Fixpoint::Settle::Fn` is the settlement recursor in
 //!   `Registry/Fixpoint/Settle.rs`; `Constructive::Emit` MUST re-export

@@ -1557,7 +1557,7 @@ pub const Seed_Rows: &[AlembicSeedRow] = &[
 		],
 		Source: "per-family JSON encode/decode and duplicated stringly metadata fields",
 		Target: "Carrier::Ontology::TypeDescriptor + Tabular Record::Codec LTF1 + Storage::Row::Digest::Typed",
-		CanonicalRestatement: "Tabular Descriptor::Struct hooks-only over one Carrier::TypeDescriptor; one typed row codec LTF1 with derived rows/digests",
+		CanonicalRestatement: "Tabular Descriptor::RecordDescriptor hooks-only over one Carrier::TypeDescriptor; one typed row codec LTF1 with derived rows/digests",
 		Generalized: "TypeDescriptor accessors + LTF1 row codec",
 		ReuseLinks: &[
 			(

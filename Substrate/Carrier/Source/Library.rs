@@ -24,7 +24,7 @@
 //!   (`SurfaceKind`, `TypeShapeKind`, `GapKind`, ...). Substrate crates depend
 //!   on `Carrier`, never on Element/Common.
 //! - Closed families: `NoticeStatus::Enum`, `NoticeFacet::Enum`,
-//!   `ChannelKind::Enum`, `RelationKind::Enum`, `PlaceholderState::Enum`,
+//!   `ChannelKind::VocabularyChannelKindEnum`, `RelationKind::Enum`, `PlaceholderState::Enum`,
 //!   `ContainerDimension::Enum`, `SortKind::Enum`, `EntityKind::Enum`,
 //!   `NodeKind::Enum`; every enum carries ALL/As_Str/From_Str.
 //! - Ontology layer (task-41) lives in `Source/Ontology/**` and is re-exported

@@ -13,7 +13,7 @@
 //!   `/` and drop empty segments;
 //!   `Foundation::Coordinate::Coordinate::Struct::Validate()` MUST refuse a
 //!   path with an empty or non-canonical segment.
-//! - `Vocabulary::Catalogue::Division::Enum::All()` MUST return the 12
+//! - `Vocabulary::Catalogue::Division::CatalogueDivision::All()` MUST return the 12
 //!   Divisions x 4 Operations catalogue in declaration order.
 //!
 //! ## Limits
