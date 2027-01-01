@@ -15,20 +15,34 @@
 //!   owners.
 //! - No file I/O here; `File::Write::Fn`/`File::Gate::Fn` own that.
 //!
-//! ## Categories
-//!
-//! - `Cells` groups the typed cell model and the table writers: `Cell`,
-//!   `Cell_Of`, `Render_Cells`, `Table` and the private `Text` helpers.
-//! - `Tables` groups the projection shape and its renderers: `Column`,
-//!   `Family`, `Plan` and `Render`.
-//!
-//! Both categories are public and re-exported at this root, so every original
-//! public path (`Render::<Child>`) remains valid; the private `Text` helper
-//! stays private.
+//! Schema index: this file declares the typed cell model and table writers
+//! (`Cell`, `Cell_Of`, `Render_Cells`, `Table`), the projection shape and
+//! renderers (`Column`, `Family`, `Plan`, `Render`) and the private `Text`
+//! helper; it holds no definition of its own.
 
-pub mod Cells;
+#[path = "Render/Cell.rs"]
+pub mod Cell;
 
-pub mod Tables;
+#[path = "Render/Cell_Of.rs"]
+pub mod Cell_Of;
 
-pub use Cells::*;
-pub use Tables::*;
+#[path = "Render/Render_Cells.rs"]
+pub mod Render_Cells;
+
+#[path = "Render/Table.rs"]
+pub mod Table;
+
+#[path = "Render/Text.rs"]
+mod Text;
+
+#[path = "Render/Column.rs"]
+pub mod Column;
+
+#[path = "Render/Family.rs"]
+pub mod Family;
+
+#[path = "Render/Plan.rs"]
+pub mod Plan;
+
+#[path = "Render/Render.rs"]
+pub mod Render;

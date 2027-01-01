@@ -1,21 +1,39 @@
-//! # Constructive::Requirement::Requirements_Test::Models: categorized test leaves
+//! # Constructive::Requirement::Requirements_Test::Models: build requirement projection tests
 //!
-//! ## Categories
-//!
-//! - `Mountain` groups the mountain model, manifest, rails, capabilities,
-//!   commands, editor-plan and routes tests.
-//! - `Surface` groups the wind, sky and maintain tests.
-//!
-//! Both categories are public and re-exported at this root, so every original
-//! path (`Models::<Child>`) remains valid.
-//!
-//! Schema index: declares the category routers; each leaf owns one test.
+//! Schema index: declares the test leaves; each leaf owns one test.
 
-#[path = "Models/Mountain.rs"]
-pub mod Mountain;
+#[path = "Models/mountain_commands_come_from_store.rs"]
+pub mod mountain_commands_come_from_store;
 
-#[path = "Models/Surface.rs"]
-pub mod Surface;
+#[path = "Models/mountain_editor_plan_comes_from_store.rs"]
+pub mod mountain_editor_plan_comes_from_store;
 
-pub use Mountain::*;
-pub use Surface::*;
+#[path = "Models/mountain_routes_come_from_store.rs"]
+pub mod mountain_routes_come_from_store;
+
+#[path = "Models/mountain_model_current.rs"]
+pub mod mountain_model_current;
+
+#[path = "Models/mountain_manifest_current.rs"]
+pub mod mountain_manifest_current;
+
+#[path = "Models/mountain_rails_current.rs"]
+pub mod mountain_rails_current;
+
+#[path = "Models/mountain_capabilities_current.rs"]
+pub mod mountain_capabilities_current;
+
+#[path = "Models/wind_model_current.rs"]
+pub mod wind_model_current;
+
+#[path = "Models/wind_services_current.rs"]
+pub mod wind_services_current;
+
+#[path = "Models/sky_model_current.rs"]
+pub mod sky_model_current;
+
+#[path = "Models/maintain_model_current.rs"]
+pub mod maintain_model_current;
+
+#[path = "Models/maintain_features_current.rs"]
+pub mod maintain_features_current;

@@ -28,21 +28,41 @@
 //!   matters.
 //! - No I/O, redb, Tauri, syn/OXC or proc-macro tokens; primitives only.
 //!
-//! ## Categories
-//!
-//! - `Digests` groups `Digest`, `DigestOf`, `DigestParts`, `DigestRows`,
-//!   `DigestBytes`, `Hex` and `Verify`.
-//! - `Checks` groups `Canonical`, `OneOf`, `Require`, `Sealed` and `Unique`.
-//!
-//! Both categories are public and re-exported at this root, so every original
-//! path (`Identity::<Child>`) remains valid.
-//!
-//! Schema index: this file declares its category routers and holds no
-//! definition of its own.
+//! Schema index: this file declares its child modules and holds no definition
+//! of its own.
 
-pub mod Digests;
+#[path = "Identity/Digest.rs"]
+pub mod Digest;
 
-pub mod Checks;
+#[path = "Identity/DigestOf.rs"]
+pub mod DigestOf;
 
-pub use Digests::*;
-pub use Checks::*;
+#[path = "Identity/DigestParts.rs"]
+pub mod DigestParts;
+
+#[path = "Identity/DigestRows.rs"]
+pub mod DigestRows;
+
+#[path = "Identity/DigestBytes.rs"]
+pub mod DigestBytes;
+
+#[path = "Identity/Hex.rs"]
+pub mod Hex;
+
+#[path = "Identity/Verify.rs"]
+pub mod Verify;
+
+#[path = "Identity/Canonical.rs"]
+pub mod Canonical;
+
+#[path = "Identity/OneOf.rs"]
+pub mod OneOf;
+
+#[path = "Identity/Require.rs"]
+pub mod Require;
+
+#[path = "Identity/Sealed.rs"]
+pub mod Sealed;
+
+#[path = "Identity/Unique.rs"]
+pub mod Unique;

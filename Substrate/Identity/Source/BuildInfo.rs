@@ -41,5 +41,3 @@ pub mod Render;
 
 #[cfg(test)]
 pub mod Tests;
-
-pub use Model::BuildInfoModelRow;
