@@ -82,7 +82,9 @@ fn Fn() {
 
 	let Restored = Ontology::Descriptor_From_Row(Container_Row).expect("rebuilds descriptor");
 
-	assert_eq!(Restored, Registry.Get(&String::from("Type:Container")).expect("registered").clone());
+	let Expected = Registry.Get(&String::from("Type:Container")).expect("registered");
+
+	assert_eq!(&Restored, Expected);
 
 	assert_eq!(Ontology::Registry_From_Rows(&Rows).expect("registry read model"), Registry);
 
