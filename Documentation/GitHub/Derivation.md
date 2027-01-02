@@ -229,7 +229,6 @@ algebra and Store/Knowledge ownership rules.
   Refreshing the rows still requires the gated Mountain export test
   (`LAND_CONFORMANCE_WRITE=1 cargo test -p Mountain --offline --lib --features ReactorBackend ReactorConformance -- IPC::ReactorConformance`),
   followed by
-  `Maintain Provenance`; `ConformanceGate` reports a stale certificate or
   inconsistent rows.
 
 ## Adding a domain

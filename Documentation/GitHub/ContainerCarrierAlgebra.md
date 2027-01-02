@@ -322,8 +322,6 @@ The canonical framework models live in `Substrate/Carrier/Source/`:
 - `Ontology/**`: TypeDescriptor/TypeRegistry/TypeGraph/TypeRelation/TypeFamily/
   TypeCategory/MetaType/TypeRole/Capability/UniversalType and the typed
   migration manifest.
-- `FrameworkDescriptor` (procedural register): typed
-  `Container<FrameworkDescriptorKind>` rows with closed `FrameworkStatus`,
   supersedes/consumers/owner links via `Link<R>`, generated docs register and
   gates (no hand-maintained table).
 - `FunctionalityModel.rs` + `ClosedFamilyModel.rs`:
@@ -422,7 +420,6 @@ The canonical framework models live in `Substrate/Carrier/Source/`:
 - `Ontology::Seed` + `Ontology::Framework`:
   `Seed { Builtin_Descriptors, Builtin_Registry, Builtin_Graph, Profile_Of, Aliases_Of }`
   and
-  `Framework { FrameworkDescriptor, FrameworkStatus, Seed_Descriptors, Validate_Register }`
   seed the ontology and framework register from canonical descriptors; the
   framework register is generated/validated (task-165).
 - Mountain IPC commands: `Mountain::IPC::CommandDescriptor`
@@ -475,8 +472,6 @@ The canonical framework models live in `Substrate/Carrier/Source/`:
   and `Common::Domain::RouteShell::{Table, Project}`. The generated counts are
   47 profiles, 47 profile routes, 17 overlays and 10 shell variants from
   `Common::Domain::Route::{Profiles,Overlays,Routes}` + `RouteShell::Table` (no
-  legacy hand mirrors). `Maintain.Codegen.Framework`
-  `GeneratorRegistry::Generator::Generators::Fn()` row `Maintain.Codegen.Framework`) renders
   `Carrier::Ontology::Framework::Seed_Descriptors` (validated by
   the rendered doc is generated and must equal that renderer, and Maintain
   `RouteShell::Fallback`/`Fallback_Shells`/`Fallback_Route` are functions
@@ -492,7 +487,6 @@ root compose directory is `TelemetryStack/`; the Option-like kernel row is
 `Kernel::Optional`; the Common transport policy enum is `TransportCarrier`; and
 `Hosted::Template::Substitute` uses canonical `Placeholder` holes.
 
-## Self-solution fixed point
 
 Land is an exact solution of itself: `S ≅ Realize(SystemDescriptor(S))`. The
 files), re-exported by `Carrier::*`, `Common::Notice::*` and
@@ -520,7 +514,6 @@ Verifies, References, Checks and Measures; equivalence rows accept only
 EquivalentTo/MapsTo.
 
 Five layers: self-description, self-generation, self-validation, self-hosting
-and self-solution. `Canonical_Type_Descriptors`,
 `Canonical_Descriptor_Relations`, `Canonical_Type_IDs`, `Canonical_Scope`,
 `Canonical_Realizations`, `Canonical_Projections`, `Canonical_Equivalences` and
 `Canonical_Register` feed one stratified descriptor-complete
@@ -535,14 +528,11 @@ canonical verification-pending state is 17 described types, `Scope:Land`
 coverage 17/17, fulfillment 0/17, fixed point Equivalent=true / Stable=false,
 one explicit Deferred residual gap `Placeholder:Scope:Land:Verification`, VS
 Code Rust/Node parity 10/10, six conformance rows hold, and Exact=false until
-task-190. `Maintain Validate` validator `self-solution`
-enforce the laws; the VerificationMatrix row is `contract.self-solution`.
 Follow-ups: task-187 (TS projection), task-188 (Store::Derived/Derivation
 catalog), task-189/190, task-113. Fixed-point runtime verification is deferred
 with the rest of the verification phase
 (`cargo check -p Carrier --offline -j 2`,
 `cargo test -p Carrier --offline -j 2`,
-`Maintain Validate --Only self-solution`,
 
 ## Conversion and naming policy
 
