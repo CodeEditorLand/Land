@@ -6,12 +6,15 @@
 //!   `Some(None)` for an exported default arrow or anonymous default-export
 //!   function (signature change is the requested export change); `Some(Some(Symbol))`
 //!   for a named function declaration, a variable-bound arrow or function, or an
-//!   exported named declaration, accepted only when every reference to the
-//!   symbol is a plain call callee (mechanism: `Await::CallsOnly`); `None` when
-//!   the signature change cannot reach its callers.
+//!   exported named declaration, accepted only when every local reference to
+//!   the symbol is a plain call callee (export names are external boundaries,
+//!   mechanism: `Await::CallsOnly`); `None` when the signature change cannot
+//!   reach its callers.
 //! - `MUST` refuse an overloaded function declaration (`symbol_declarations`
-//!   count other than one) so overload signatures stay consistent (mechanism:
-//!   `Scoping::symbol_declarations`).
+//!   count other than one) and a variable-bound function whose declarator has
+//!   an explicit type annotation, so overload signatures and declared function
+//!   types stay consistent (mechanism: `Scoping::symbol_declarations`,
+//!   `Decl.type_annotation`).
 //!
 //! ## Limits
 //!
@@ -35,6 +38,12 @@ pub(in crate::Stage::TypeScript) fn Fn(
 				AstKind::ExportDefaultDeclaration(_) => Some(None),
 
 				AstKind::VariableDeclarator(Decl) => {
+					match Decl.type_annotation.is_none() {
+						true => {},
+
+						false => return None,
+					}
+
 					match Decl.init.as_ref().map(|Each| Each.span())
 						== Some(Arrow.span)
 					{
@@ -89,6 +98,12 @@ pub(in crate::Stage::TypeScript) fn Fn(
 				FunctionType::FunctionExpression => {
 					match Nodes.parent_kind(NodeID) {
 						AstKind::VariableDeclarator(Decl) => {
+							match Decl.type_annotation.is_none() {
+								true => {},
+
+								false => return None,
+							}
+
 							match Decl.init.as_ref().map(|Each| Each.span())
 								== Some(Func.span)
 							{

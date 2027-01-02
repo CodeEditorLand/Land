@@ -38,7 +38,7 @@ pub fn Fn(
 					Display.clone(),
 					format!(
 						"{Label} {Display} is missing ({Reason}); regenerate \
-						with: {Regen}"
+					 with: {Regen}"
 					),
 					Regen,
 				))

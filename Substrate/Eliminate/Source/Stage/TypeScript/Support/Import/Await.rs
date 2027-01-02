@@ -9,11 +9,12 @@
 //!   object, a call or `new` callee, a tagged-template tag, a TypeScript
 //!   assertion or non-null operand, an optional chain, a binary, logical,
 //!   conditional or unary operand).
+//! - `CallsOnly(Nodes, Semantic, Symbol) -> bool`: whether every local
+//!   reference to the symbol is a plain call callee through `Caller`; an
+//!   export name is an external boundary and is skipped.
 //!
 //! ## Limits
 //!
-//! - `CallsOnly(Nodes, Semantic, Symbol) -> bool`: whether every reference to
-//!   the symbol is a plain call callee through `Caller`.
 //! - `Caller` accepts an optional call; its span covers the whole call, so the
 //!   awaited replacement remains valid.
 
@@ -99,9 +100,10 @@ pub(in crate::Stage::TypeScript) fn NeedsParens(
 	}
 }
 
-/// Whether every reference to the symbol is a plain call callee: a read that
-/// is not a write, type, export name, member base, constructor target or value
-/// escape.
+/// Whether every local reference to the symbol is a plain call callee: a read
+/// that is not a write, type, member base, constructor target or value escape.
+/// A reference that is an export name (`export { F }` or `export default F`)
+/// is an external boundary and is skipped.
 pub(in crate::Stage::TypeScript) fn CallsOnly(
 	Nodes: &AstNodes<'_>,
 
@@ -132,7 +134,7 @@ pub(in crate::Stage::TypeScript) fn CallsOnly(
 		) {
 			false => {},
 
-			true => return false,
+			true => continue,
 		}
 
 		match Caller(Nodes, RefNodeID, RefSpan) {

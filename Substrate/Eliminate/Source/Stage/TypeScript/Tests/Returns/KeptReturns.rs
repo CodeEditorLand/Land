@@ -37,7 +37,7 @@ fn Fn() {
 	);
 
 	assert!(
-		Run("const F = function (): number {\n\treturn 1;\n};\nexport const X = new F();\n")
+		Run("const F = function (): number {\n\treturn 1;\n};\nconst A = new F();\nconst B = F();\n")
 			.is_none(),
 
 		"constructed function must not become an arrow"

@@ -12,10 +12,13 @@
 //!   functions are promoted too.
 //! - `MUST` keep the import when any read is a write, type, export name,
 //!   shorthand property, top-level use or non-awaitable position, when the
-//!   enclosing function is not promotable, when a promoted function's callers
-//!   cannot all be updated, when the declaration carries a comment unless
-//!   `Options.Body.InlineComments` is set, or when the rewritten text does not
-//!   parse (mechanism: `Enclosing::Fn`, `Identity::Fn`, `Entry::Parses::Fn`).
+//!   enclosing function is not promotable, when a local caller shape cannot
+//!   become async or a promoted function's callers cannot all be updated, when
+//!   the declaration carries a comment unless `Options.Body.InlineComments` is
+//!   set, or when the rewritten text does not parse (mechanism:
+//!   `Enclosing::Fn`, `Identity::Fn`, `Entry::Parses::Fn`). A local reference
+//!   that is an export name is an external boundary: its containing file's
+//!   callers are updated separately.
 //! - `MUST` parenthesise an awaited call where its parent binds tighter than
 //!   `await` (mechanism: `Await::NeedsParens`).
 //! - Refuses a parse diagnostic as `Error::ContractErrorEnum::Script`
@@ -229,7 +232,7 @@ fn TryImport(
 			) {
 				false => {},
 
-				true => return None,
+				true => continue,
 			}
 
 			let (CallID, CallSpan) =

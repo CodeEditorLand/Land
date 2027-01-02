@@ -23,7 +23,7 @@
 )]
 pub struct Struct {
 	/// Closed drift class.
-	pub Kind: Kind,
+	pub Kind: Kind::Enum,
 
 	/// Repository-relative path, `Table#Key` row identity, certificate path or
 	/// finding subject.
@@ -44,5 +44,3 @@ pub mod Kind;
 pub mod New;
 
 use serde::{Deserialize, Serialize};
-
-use self::Kind::Enum as Kind;

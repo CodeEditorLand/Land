@@ -45,6 +45,9 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 	let Tail = Source.get(ExprSpan.end as usize..Body.span.end as usize)?;
 
+	let Text =
+		Source.get(ExprSpan.start as usize..ExprSpan.end as usize)?;
+
 	match Head.contains("//")
 		|| Head.contains("/*")
 		|| Tail.contains("//")
@@ -52,7 +55,9 @@ pub(in crate::Stage::TypeScript) fn Fn(
 	{
 		true => None,
 
-		false => Some((ExprSpan, NeedsParens::Fn(Argument))),
+		false => {
+			Some((ExprSpan, NeedsParens(Argument) || Text.starts_with('{')))
+		},
 	}
 }
 

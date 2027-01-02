@@ -95,7 +95,7 @@ where
 							Row.Path.clone(),
 							format!(
 								"input `{}` is unreadable: {Why}; regenerate \
-								with: {Regen}",
+							 with: {Regen}",
 								Row.Path
 							),
 							Regen,

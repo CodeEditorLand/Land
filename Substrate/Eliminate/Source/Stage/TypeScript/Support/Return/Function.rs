@@ -10,8 +10,9 @@
 //!   `new.target`, when it is a generator, when it has a `this` parameter or
 //!   directives, when the function is named, when it is a method or accessor,
 //!   when a comment sits outside the return expression, or when a variable-bound
-//!   function's references are not all plain calls (a constructor or member use
-//!   keeps it, mechanism: `Await::CallsOnly`).
+//!   function's local references are not all plain calls (a constructor or
+//!   member use keeps it; an export name is an external boundary, mechanism:
+//!   `Await::CallsOnly`).
 //!
 //! ## Limits
 //!

@@ -1,9 +1,10 @@
 //! # Eliminate::Stage::TypeScript::Entry::Loop: the repeat-until-none inlining loop
 
-/// The inlining loop: one binding per pass until none is eligible. When
-/// `Validate` is set, each candidate is checked against the original text and
-/// a rewrite that adds an error code the original did not have stops the loop
-/// at the last good text.
+/// The rewrite loop: one binding inlining, single-return reduction or lazy
+/// default import conversion per pass until none is eligible. When `Validate`
+/// is set, each candidate is checked against the original text and a rewrite
+/// that adds an error code the original did not have stops the loop at the last
+/// good text.
 pub(in crate::Stage::TypeScript) fn Fn(
 	Source: &str,
 

@@ -1290,7 +1290,7 @@ impl Machine {
 
 		let Artifacts = D::Artifacts(Input, &Outcome.Value);
 
-		Ok(Drift::Check_Artifacts(&Artifacts))
+		Ok(Drift::Artifact::Check_Artifacts::Fn(&Artifacts))
 	}
 
 	/// Drop every in-memory memo entry; persistent records are kept.

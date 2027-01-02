@@ -1953,28 +1953,28 @@ fn Drift_Parallel_Compare_And_Input_Verification_Are_Deterministic() {
 		Artifact::New(&Missing_Path, "absent\n"),
 	];
 
-	let Sequential = Hosted::Derivation::Drift::Compare_Outputs(&Artifacts);
+	let Sequential = Hosted::Derivation::Drift::Artifact::Compare_Outputs::Fn(&Artifacts);
 
 	assert_eq!(Sequential.len(), 3);
 
-	assert_eq!(Sequential[0].State, Hosted::Derivation::Drift::State::Fresh);
+	assert_eq!(Sequential[0].State, Hosted::Derivation::Drift::Artifact::State::Enum::Fresh);
 
 	assert!(matches!(
 		Sequential[1].State,
-		Hosted::Derivation::Drift::State::Stale { .. }
+		Hosted::Derivation::Drift::Artifact::State::Enum::Stale { .. }
 	));
 
 	assert!(matches!(
 		Sequential[2].State,
-		Hosted::Derivation::Drift::State::Missing { .. }
+		Hosted::Derivation::Drift::Artifact::State::Enum::Missing { .. }
 	));
 
-	let Concurrent: Vec<Vec<Hosted::Derivation::Drift::ArtifactState>> =
+	let Concurrent: Vec<Vec<Hosted::Derivation::Drift::Artifact::ArtifactState::Struct>> =
 		std::thread::scope(|Scope| {
 			let Handles: Vec<_> = (0..4)
 				.map(|_| {
 					Scope.spawn(|| {
-						Hosted::Derivation::Drift::Compare_Outputs(&Artifacts)
+						Hosted::Derivation::Drift::Artifact::Compare_Outputs::Fn(&Artifacts)
 					})
 				})
 				.collect();
@@ -2029,7 +2029,7 @@ fn Drift_Parallel_Compare_And_Input_Verification_Are_Deterministic() {
 	];
 
 	let Sequential_Findings =
-		Hosted::Derivation::Drift::Verify_Inputs(&Root, &Inputs, "regenerate");
+		Hosted::Derivation::Drift::Input::Verify_Inputs::Fn(&Root, &Inputs, "regenerate");
 
 	assert_eq!(
 		Sequential_Findings.len(),
@@ -2041,7 +2041,7 @@ fn Drift_Parallel_Compare_And_Input_Verification_Are_Deterministic() {
 		let Handles: Vec<_> = (0..4)
 			.map(|_| {
 				Scope.spawn(|| {
-					Hosted::Derivation::Drift::Verify_Inputs(
+					Hosted::Derivation::Drift::Input::Verify_Inputs::Fn(
 						&Root,
 						&Inputs,
 						"regenerate",
@@ -2069,7 +2069,11 @@ fn Drift_Parallel_Compare_And_Input_Verification_Are_Deterministic() {
 #[test]
 fn Drift_Parallel_Row_Verification_Matches_Sequential_And_Repeats() {
 	use bbtree::unsync::BBTreeMap;
-	use Hosted::Derivation::Drift::{Kind, RowSet, Verify_Rows};
+	use Hosted::Derivation::Drift::Finding::Kind::Enum as Kind;
+	use Hosted::Derivation::Drift::RowSet::{
+		Struct as RowSet,
+		Verify_Rows::Fn as Verify_Rows,
+	};
 
 	let mut Expected = BBTreeMap::new();
 

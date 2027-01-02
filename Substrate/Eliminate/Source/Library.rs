@@ -1,4 +1,4 @@
-//! # Eliminate: inline single-use Rust and TypeScript bindings in source text
+//! # Eliminate: inline single-use Rust and TypeScript bindings, reduce single-return bodies and lazify default imports in source text
 //!
 //! ## Contract
 //!
@@ -7,7 +7,8 @@
 //!   Contract::Result::ContractResultType<Option<String>>`: the one entry point
 //!   an emitter calls on the text it is about to write; dispatches on the file
 //!   extension to `Transform::Apply::Preserve::Fn` for Rust and
-//!   `Stage::TypeScript::Fn::Fn` for scripts.
+//!   `Stage::TypeScript::Fn::Fn` for scripts (single-use inlining, single-return
+//!   reduction and lazy default import conversion).
 //! - `MUST` inline only a binding read exactly once that passes the safety
 //!   predicates: small, free of `unsafe`, with every free variable live at the
 //!   use site, evaluated before earlier effects, and not moved past another

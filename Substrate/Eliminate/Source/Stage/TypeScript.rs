@@ -1,4 +1,4 @@
-//! # Eliminate::Stage::TypeScript: inline single-use TS/JS bindings
+//! # Eliminate::Stage::TypeScript: inline single-use TS/JS bindings, reduce single-return bodies and lazify default imports
 //!
 //! ## Contract
 //!
@@ -28,6 +28,27 @@
 //!   `Function::Forbidden::Fn`, `Entry::Parses::Fn`).
 //! - `MUST` refuse a rewrite whose text no longer parses (mechanism:
 //!   `Entry::Parses::Fn` in `Entry::Pass::Fn` and `Function::Inline::Fn`).
+//! - `MUST` reduce a single-return body to a concise expression: an arrow block
+//!   body holding only `return <expression>;` becomes the parenthesised
+//!   expression body (object and sequence expressions keep their parentheses),
+//!   and an anonymous function expression or anonymous default-export function
+//!   with that body becomes the matching arrow when no `this`, `super`,
+//!   `arguments` or `new.target` is read, no comment sits outside the
+//!   expression, and a variable-bound function expression is referenced only
+//!   as a plain call callee (mechanism: `Support::Return::Reduce::Fn`,
+//!   `Support::Return::Block::Fn`, `Support::Return::Function::Fn`).
+//! - `MUST` convert a static default value import whose reads all sit inside
+//!   awaitable arrow or function bodies into
+//!   `(await import("<specifier>")).default` at every read, remove its import
+//!   declaration, mark each promoted function `async`, wrap a synchronous
+//!   return annotation as `Promise<...>`, and add `await` to every local
+//!   caller of a promoted named function recursively; keep the import when any
+//!   read is a write, type, export name, shorthand property, top-level use,
+//!   method, accessor, constructor, generator, class field, static block or
+//!   non-awaitable position, when a promoted function cannot reach its callers,
+//!   or when the declaration carries a comment (mechanism:
+//!   `Support::Import::Lazy::Fn`, `Support::Import::Enclosing::Fn`,
+//!   `Support::Import::Identity::Fn`, `Support::Import::Await::CallsOnly`).
 //! - `MUST` keep a non-stable initialiser out of a loop, closure or function
 //!   body below the declaration (mechanism: `Binding::Stable::Fn`,
 //!   `Binding::Escapes::Fn`).
@@ -56,8 +77,10 @@
 //!
 //! ## Limits
 //!
-//! - Inlines one binding per pass; the text is re-parsed before the next
-//!   binding is located.
+//! - Rewrites one binding, return body or default import per pass; the text
+//!   is re-parsed before the next candidate is located.
+//! - Cross-file callers of an exported promoted function are outside this
+//!   file; their own static imports and call sites are updated separately.
 //! - Does not type-check in `Fn::Fn` or when the validator returns `None`; the
 //!   candidate is then accepted without that guard.
 //! - Does not guarantee the output compiles beyond the error-code count
