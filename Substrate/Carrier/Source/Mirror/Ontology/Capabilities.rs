@@ -141,7 +141,7 @@ fn Roles() -> Vec<(&'static str, Map_Value)> {
 fn Communication() -> Vec<&'static str> {
 	crate::Ontology::Capabilities::Capability::ALL
 		.iter()
-		.filter(|Each| Each.Is_Communication())
+		.filter(|Each| (**Each).Is_Communication())
 		.map(|Each| Each.As_Str())
 		.collect()
 }
@@ -150,7 +150,7 @@ fn Communication() -> Vec<&'static str> {
 fn Structure() -> Vec<&'static str> {
 	crate::Ontology::Capabilities::Capability::ALL
 		.iter()
-		.filter(|Each| Each.Is_Structure())
+		.filter(|Each| (**Each).Is_Structure())
 		.map(|Each| Each.As_Str())
 		.collect()
 }

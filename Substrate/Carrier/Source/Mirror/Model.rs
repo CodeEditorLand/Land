@@ -568,7 +568,7 @@ pub fn Material(Module: &Module) -> Vec<String> {
 			Declaration::Arrow(Arrow) => {
 				Out.push(Arrow.Name.to_string());
 
-				for (Key, Target) in Arrow.Returns {
+				for (Key, Target) in &Arrow.Returns {
 					Out.push(Key.to_string());
 
 					Out.push(Target.to_string());

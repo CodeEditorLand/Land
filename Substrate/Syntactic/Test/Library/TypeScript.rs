@@ -38,3 +38,6 @@ pub mod parse_type_and_emit_const_helpers;
 
 #[path = "TypeScript/import_specifier_collects_ast_specifiers.rs"]
 pub mod import_specifier_collects_ast_specifiers;
+
+#[path = "TypeScript/typed_module_extensions_render_and_refuse.rs"]
+pub mod typed_module_extensions_render_and_refuse;
