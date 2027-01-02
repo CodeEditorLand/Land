@@ -4,7 +4,7 @@
 //!
 //! - `Spawn::Live` returns a `Child` for one long-lived or duplex process.
 //!   `PID()` is the direct child process ID captured at spawn; `Ownership()`
-//!   reports `Policy::Owned` or `Policy::Detached`; on Windows `Raw_Handle()`
+//!   reports `Ownership::Policy::Enum::Owned` or `Ownership::Policy::Enum::Detached`; on Windows `Raw_Handle()`
 //!   exposes the direct child process handle for post-spawn Job Object
 //!   attachment while the child is live; `Debug` renders the PID, ownership and
 //!   kill grace.
@@ -29,7 +29,7 @@
 //!   releases its lease; dropping a detached child releases its detached lease,
 //!   leaves the child running and hands the direct child to a
 //!   `Hosted::Execution` background reaper when a Tokio runtime is current.
-//! - The owned lease is held in `Platform::Process::Registry` under a unique
+//! - The owned lease is held in `Platform::Process::Ownership::Registry` under a unique
 //!   name for the child lifetime, so the host exit hook also releases it. If
 //!   the platform refuses the lease, the armed `Terminate::Guard` and
 //!   `Terminate::Tree` remain the fallback.
@@ -41,8 +41,8 @@
 //!   `Wait`, or take the pipe and read it themselves.
 //! - Async `Wait` polls the direct child every 10 ms and requires a Tokio
 //!   runtime for pipe readers and for any timeout/cancellation watcher.
-//! - `Policy::Detached` children are never signalled by this owner; a
-//!   configured `Timeout` or `Cancellation` applies only to `Policy::Owned`
+//! - `Ownership::Policy::Enum::Detached` children are never signalled by this owner; a
+//!   configured `Timeout` or `Cancellation` applies only to `Ownership::Policy::Enum::Owned`
 //!   children. Without a current Tokio runtime a dropped detached handle cannot
 //!   hand the direct child to the background reaper, so the host reaps it when
 //!   it exits.
@@ -602,7 +602,7 @@ impl Child {
 	/// Releases the PID-scoped named lease, returning whether it existed.
 	fn Release_Lease(&mut self) -> bool {
 		match self.Lease_Name.take() {
-			Some(Name) => Registry::Release_PID(&Name, self.PID),
+			Some(Name) => Registry::Release_PID::Fn(&Name, self.PID),
 
 			None => false,
 		}
@@ -701,7 +701,7 @@ fn Attach_Lease(
 		Ok(Held_Lease) => {
 			// swallow-policy: justified: lease registry hold is best-effort
 			// bookkeeping; the lease still attaches
-			let _ = Registry::Hold(&Name, Held_Lease);
+			let _ = Registry::Hold::Fn(&Name, Held_Lease);
 
 			Some(Name)
 		},
@@ -766,7 +766,7 @@ async fn Watch(
 	Stop_Reason.store(Reason, Ordering::SeqCst);
 
 	let Released = match Lease_Name {
-		Some(Name) => Registry::Release_PID(&Name, PID),
+		Some(Name) => Registry::Release_PID::Fn(&Name, PID),
 
 		None => false,
 	};
@@ -800,6 +800,10 @@ use super::{
 	Terminate,
 };
 use crate::{
-	Platform::Process::{Lease, Policy, Registry},
+	Platform::Process::Ownership::{
+		Lease::Struct as Lease,
+		Policy::Enum as Policy,
+		Registry,
+	},
 	Poison::Recover::Fn as Recover,
 };

@@ -27,18 +27,26 @@
 //! Schema index: this file declares its children; each child owns one Unix
 //! helper.
 
+#[cfg(unix)]
 pub mod Descendants_Of;
 
+#[cfg(unix)]
 pub mod Is_Alive;
 
+#[cfg(unix)]
 pub mod Is_Alive_From_Error;
 
+#[cfg(target_os = "linux")]
 pub mod Listener_PIDs;
 
+#[cfg(target_os = "linux")]
 pub mod Observe;
 
+#[cfg(unix)]
 pub mod Probe_Alive;
 
+#[cfg(target_os = "linux")]
 pub mod Process_Created_At;
 
+#[cfg(unix)]
 pub mod Terminate_Tree;

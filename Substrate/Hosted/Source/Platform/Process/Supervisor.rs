@@ -45,9 +45,11 @@
 //!   call `Start` with a rebuilt `ChildSpecification`.
 //! - Logs are line-oriented with a 1 MiB unterminated-line bound; two streams
 //!   share one per-attempt sequence but not a pipe write order.
-//! - `Policy::Detached` records the PID only and is never signalled; owned
+//! - `Ownership::Policy::Enum::Detached` records the PID only and is never
+//!   signalled; owned
 //!   children get a kill-on-close Windows job lease (or Unix process group)
-//!   attached immediately after spawn, with `Terminate_Tree` as the fallback.
+//!   attached immediately after spawn, with `Native::Terminate_Tree::Fn` as the
+//!   fallback.
 //! - Native targets only; no product or Element names live here.
 //!
 //! Schema index: this file declares its children and holds no definition of

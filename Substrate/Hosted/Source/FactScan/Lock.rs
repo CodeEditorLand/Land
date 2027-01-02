@@ -9,7 +9,7 @@
 //!   lock older than `Stale` (wall reading against the file modification time)
 //!   is removed and retried, and `Cancel` stops the wait cooperatively. An
 //!   existing lock whose recorded `pid=<pid>` is not alive according to
-//!   `Hosted::Platform::Process::Is_Alive` is removed and retried immediately,
+//!   `Hosted::Platform::Process::Native::Is_Alive::Fn` is removed and retried immediately,
 //!   before the age fallback; unparseable or foreign lock content still uses
 //!   the modification-time age.
 //! - `Guard` is the ownership token: dropping it removes the lock file.

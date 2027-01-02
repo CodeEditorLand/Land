@@ -10,7 +10,8 @@
 //!   (single owner: never two children for one name); `Stopping` is refused
 //!   with `Start_Error::Stopping`; a spawn failure is `Start_Error::Spawn`.
 //! - The observer runs immediately after spawn, before any IO forwarding: it
-//!   attaches the lease (`Policy::Owned` into the named `Registry`, or a
+//!   attaches the lease (`Ownership::Policy::Enum::Owned` into the named
+//!   `Ownership::Registry`, or a
 //!   PID-only `Detached` record), stores the PID, emits `Spawned` (or
 //!   `Lease_Failed`), answers the caller's oneshot and starts the readiness
 //!   probe task (or settles `Ready` immediately for `Readiness_Probe::
@@ -22,7 +23,8 @@
 //!   `Exited` before the snapshot leaves the running phase, then applies
 //!   `Decide_Restart` and emits `Restart_Scheduled` or `Restart_Refused`.
 //!   `Request_Stop` (sync) cancels the active run, releases the named lease and
-//!   calls `Terminate_Tree` as the fallback; the actor then emits `Stopped`.
+//!   calls `Native::Terminate_Tree::Fn` as the fallback; the actor then emits
+//!   `Stopped`.
 //!   `Stop`/`Wait_Stopped` await settlement.
 //! - `Stop_All() -> usize` stops every named supervisor in ascending
 //!   `(Shutdown_Order, Name)` order, sequentially, each bounded by a 5 s settle
@@ -547,7 +549,7 @@ fn Request_Stop_Inner(Inner: &Arc<Supervisor_Inner>) {
 		}
 
 		if let Some(PID) = PID {
-			let _ = Registry::Release_PID(&Inner.Name, PID);
+			let _ = Registry::Release_PID::Fn(&Inner.Name, PID);
 
 			let _ = Terminate_Tree(PID, Grace);
 		}
@@ -659,7 +661,7 @@ async fn Run_Attempt(
 			Observer_Specification.Lease_Grace,
 		) {
 			Ok(Held_Lease) => {
-				let _ = Registry::Hold(&Observer_Name, Held_Lease);
+				let _ = Registry::Hold::Fn(&Observer_Name, Held_Lease);
 
 				true
 			},
@@ -776,7 +778,7 @@ async fn Run_Attempt(
 			};
 
 			if let Some(PID) = PID {
-				let _ = Registry::Release_PID(&Name, PID);
+				let _ = Registry::Release_PID::Fn(&Name, PID);
 			}
 
 			let Stopped_Requested = matches!(Phase_Before, Phase::Stopping);
@@ -918,7 +920,7 @@ async fn Run_Attempt(
 			Spawn_Failure = Reported_Failure;
 
 			if let Some(PID) = PID {
-				let _ = Registry::Release_PID(&Name, PID);
+				let _ = Registry::Release_PID::Fn(&Name, PID);
 			}
 
 			{
@@ -1146,7 +1148,7 @@ async fn Probe_Readiness(
 					Last_Error: Last_Error.clone(),
 				});
 
-				let _ = Registry::Release_PID(&Specification.Name, PID);
+				let _ = Registry::Release_PID::Fn(&Specification.Name, PID);
 
 				Cancel.Cancel();
 
@@ -1304,7 +1306,7 @@ mod Test {
 
 		assert_eq!(Snapshot.PID, None);
 
-		assert!(!crate::Platform::Process::Is_Alive(PID));
+		assert!(!crate::Platform::Process::Native::Is_Alive::Fn(PID));
 	}
 
 	#[tokio::test]
@@ -1490,6 +1492,9 @@ use super::{
 	Supervisor_State,
 };
 use crate::{
-	Platform::Process::{Lease, Registry, Terminate_Tree},
+	Platform::Process::{
+		Native::Terminate_Tree::Fn as Terminate_Tree,
+		Ownership::{Lease::Struct as Lease, Registry},
+	},
 	Process::{Cancellation, Error as Process_Error, Output, Run},
 };

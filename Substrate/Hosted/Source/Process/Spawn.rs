@@ -16,7 +16,7 @@
 //!   console is not hidden.
 //! - `Live(&Specification, Ownership, Option<&Cancellation>) -> Result<Child,
 //!   Error>`: synchronously spawns the direct child, reports a spawn failure
-//!   immediately as `Error::Spawn`, attaches a `Platform::Process::Lease` under
+//!   immediately as `Error::Spawn`, attaches a `Platform::Process::Ownership::Lease::Struct` under
 //!   the requested ownership and registers it in the named `Registry` (owned
 //!   leases are killed with the tree on drop, cancellation, timeout or host
 //!   exit; detached leases are never signalled), arms an optional
@@ -243,4 +243,4 @@ pub fn Detached(Specification: &Specification) -> Result<(), Error> {
 use std::{process::Stdio, time::Instant};
 
 use super::{Cancellation, Child, Error, Output, Specification, Stdin};
-use crate::Platform::Process::Policy;
+use crate::Platform::Process::Ownership::Policy::Enum as Policy;

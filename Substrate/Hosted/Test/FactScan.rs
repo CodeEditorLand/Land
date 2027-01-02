@@ -75,7 +75,7 @@ fn Dead_PID() -> u32 {
 	let _ = Child.wait();
 
 	assert!(
-		!Hosted::Platform::Process::Is_Alive(PID),
+		!Hosted::Platform::Process::Native::Is_Alive::Fn(PID),
 		"spawned child PID {PID} must be dead"
 	);
 

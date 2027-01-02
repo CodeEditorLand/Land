@@ -106,9 +106,9 @@ pub async fn Await_Observed(
 	// direct-child kill as the fallback.
 	#[cfg(windows)]
 	let Process_Lease = PID.and_then(|PID| {
-		crate::Platform::Process::Lease::Attach(
+		crate::Platform::Process::Ownership::Lease::Struct::Attach(
 			PID,
-			crate::Platform::Process::Policy::Owned,
+			crate::Platform::Process::Ownership::Policy::Enum::Owned,
 			Specification.KillGrace,
 		)
 		.ok()

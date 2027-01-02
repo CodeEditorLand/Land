@@ -33,42 +33,62 @@
 //! Schema index: this file declares its children; each child owns one Windows
 //! helper, SDK constant or SDK layout.
 
+#[cfg(windows)]
 pub mod Attach;
 
+#[cfg(windows)]
 pub mod Close_Handle;
 
+#[cfg(windows)]
 pub mod Command_Line;
 
+#[cfg(windows)]
 pub mod Constants;
 
+#[cfg(windows)]
 pub mod Creation_Time;
 
+#[cfg(windows)]
 pub mod Current_Created_At;
 
+#[cfg(windows)]
 pub mod Image_Path;
 
+#[cfg(windows)]
 pub mod Iphlpapi;
 
+#[cfg(windows)]
 pub mod Is_Alive;
 
+#[cfg(windows)]
 pub mod Kernel32;
 
+#[cfg(windows)]
 pub mod Last_Error;
 
+#[cfg(windows)]
 pub mod Listener_PIDs;
 
+#[cfg(windows)]
 pub mod Ntdll;
 
+#[cfg(windows)]
 pub mod Observe;
 
+#[cfg(windows)]
 pub mod Process_Rows;
 
+#[cfg(windows)]
 pub mod TCP_Rows;
 
+#[cfg(windows)]
 pub mod Terminate_Job;
 
+#[cfg(windows)]
 pub mod Terminate_PID;
 
+#[cfg(windows)]
 pub mod Terminate_Tree;
 
+#[cfg(windows)]
 pub mod Types;

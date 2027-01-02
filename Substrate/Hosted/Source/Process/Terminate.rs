@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Tree(PID, Grace)`: synchronously terminates the process tree rooted at
-//!   `PID` through `Hosted::Platform::Process::Terminate_Tree`: on Unix the
+//!   `PID` through `Hosted::Platform::Process::Native::Terminate_Tree::Fn`: on Unix the
 //!   child is a process-group leader, so the whole group receives `SIGTERM`, is
 //!   probed until it disappears or `Grace` elapses, and then receives
 //!   `SIGKILL`; on Windows the descendants and root are terminated with
@@ -15,7 +15,7 @@
 //!   Unix sends `SIGTERM` to the group, waits up to `Grace` for the direct
 //!   child, then `SIGKILL`s the whole group (including descendants that
 //!   outlived a graceful leader) and reaps the child. Windows runs
-//!   `Hosted::Platform::Process::Terminate_Tree`, then ensures the direct child
+//!   `Hosted::Platform::Process::Native::Terminate_Tree::Fn`, then ensures the direct child
 //!   is killed and reaped.
 //! - `Reap(PID)`: after a natural exit, Unix sends `SIGKILL` to any remaining
 //!   process-group member; Windows descendants are covered by the job lease
@@ -67,7 +67,7 @@ impl Drop for Guard {
 
 /// Synchronously terminates the process tree rooted at `PID`.
 pub fn Tree(PID: u32, Grace: Duration) {
-	let _ = crate::Platform::Process::Terminate_Tree(PID, Grace);
+	let _ = crate::Platform::Process::Native::Terminate_Tree::Fn(PID, Grace);
 }
 
 /// Async cancellation/timeout termination: kill the tree and reap the child.
@@ -121,7 +121,7 @@ pub(crate) async fn Stop_Async(
 		let _ = Grace;
 
 		if let Some(PID) = PID {
-			let _ = crate::Platform::Process::Terminate_Tree(PID, Grace);
+			let _ = crate::Platform::Process::Native::Terminate_Tree::Fn(PID, Grace);
 		}
 
 		let _ = Child.start_kill();

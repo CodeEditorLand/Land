@@ -22,7 +22,7 @@
 //!   total deadline passes, or `Status::Cancelled` when the token is cancelled.
 //!   Timeout and cancellation terminate the whole process tree (Unix: `SIGTERM`
 //!   to the group, `KillGrace`, then `SIGKILL`; Windows:
-//!   `Platform::Process::Terminate_Tree`), reap the direct child and stop
+//!   `Platform::Process::Native::Terminate_Tree::Fn`), reap the direct child and stop
 //!   reading.
 //! - `Run::Block(&Specification, &Cancellation) -> Result<Outcome, Error>`: the
 //!   blocking form for synchronous callers; it runs the same runner on a
@@ -52,7 +52,7 @@
 //!   same fallible command builder as `Run` (applying `Process_Group`,
 //!   `Memory_Limit_Bytes`, `Parent_Death_Signal` and the macOS
 //!   `Sandbox_Profile` wrapper), attaches an owned or detached
-//!   `Platform::Process::Lease` in the named `Registry` (owned leases are
+//!   `Platform::Process::Ownership::Lease::Struct` in the named `Ownership::Registry` (owned leases are
 //!   killed with the tree on drop, cancellation, timeout or host exit; detached
 //!   leases are never signalled), arms an optional timeout/cancellation watcher
 //!   on a `Hosted::Execution` background lane, and returns the `Child` handle.
@@ -97,7 +97,7 @@
 //!   from `Hosted::Platform::Process`; closing the lease at the end of the run
 //!   terminates descendants that outlived a natural exit, and cancellation,
 //!   timeout and drop close it immediately. If job attachment fails, the
-//!   `Hosted::Platform::Process::Terminate_Tree` snapshot walk remains the
+//!   `Hosted::Platform::Process::Native::Terminate_Tree::Fn` snapshot walk remains the
 //!   fallback. Unix also `SIGKILL`s the remaining process group after a natural
 //!   exit.
 //! - Streaming uses backpressure: a full bounded channel pauses the reader

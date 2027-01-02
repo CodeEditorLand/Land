@@ -47,7 +47,7 @@
 use std::time::{Duration, Instant};
 
 use Hosted::{
-	Platform::Process::Policy,
+	Platform::Process::Ownership::Policy::Enum as Policy,
 	Process::{
 		Cancellation,
 		Capture,

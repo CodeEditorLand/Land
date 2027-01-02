@@ -24,13 +24,17 @@
 //! - `Resolve_Alias::{Fn, Same}`: OS real-path resolution for existing paths
 //!   (junctions, symlinks, short names, drive-letter casing) with a safe
 //!   Windows verbatim prefix simplification.
-//! - `Process::{Lease, Policy, Registry, Expected, Observed, Verdict,
-//!   Sweep_Report, Sweep_Listener, Terminate_Tree, Observe, Is_Alive,
-//!   Listener_PIDs, Current_Created_At, Classify, Install_Exit_Hook}`: the one
+//! - `Process::{Ownership, Verify, Sweep, Native, Supervisor, Usage}`: the one
 //!   owner for long-lived child process ownership (Windows kill-on-close Job
 //!   Object with retained handle, Unix process-group termination), verified
 //!   stale-owner sweep (image, command-line and creation-time match; never a
 //!   blind port kill), named lease registry and panic/exit release hooks.
+//!   `Ownership::{Policy, Lease, Registry, Install_Exit_Hook}` own leases;
+//!   `Verify::{Expected, Observed, Verdict, Classify}` own the pure
+//!   verified-owner classification; `Sweep::{Sweep_Listener, Listener_PIDs,
+//!   Sweep_Report}` own listener discovery and verified sweep;
+//!   `Native::{Observe, Is_Alive, Terminate_Tree, Current_Created_At}` own the
+//!   OS-facing probes and tree termination.
 //! - `Memory::Available_Bytes()`: one host available-physical-memory snapshot
 //!   (Windows `GlobalMemoryStatusEx`, Unix `sysconf(_SC_AVPHYS_PAGES)`), or
 //!   `None` when the platform cannot answer. Sizing policy belongs to

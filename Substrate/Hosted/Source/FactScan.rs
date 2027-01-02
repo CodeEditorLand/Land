@@ -33,7 +33,7 @@
 //! - `Lock::Exclusive::Fn` is the cross-process ownership primitive: an
 //!   exclusive `create_new` lock file with pid/timestamp, bounded wait, stale
 //!   takeover (dead recorded PID immediately through
-//!   `Hosted::Platform::Process::Is_Alive`, modification-time age as the
+//!   `Hosted::Platform::Process::Native::Is_Alive::Fn`, modification-time age as the
 //!   fallback for unparseable/foreign locks) and an RAII guard that removes the
 //!   file on drop. `Fact::Stage` and `Facts::Ensure` use this owner for their
 //!   cross-process generation locks.

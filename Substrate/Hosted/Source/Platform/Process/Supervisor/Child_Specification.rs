@@ -3,7 +3,8 @@
 //! ## Contract
 //!
 //! - `New(Name, Command)` starts from the documented defaults: `Immediate`
-//!   readiness, `Restart_Policy::Never`, shutdown order `0`, `Policy::Owned`, a
+//!   readiness, `Restart_Policy::Never`, shutdown order `0`,
+//!   `Ownership::Policy::Enum::Owned`, a
 //!   500 ms lease grace, a 256-chunk bounded log channel and a no-op event
 //!   sink. `Name` is the stable child identity used for the named lease
 //!   registry, snapshots and log correlation; it must be non-empty.
@@ -17,8 +18,9 @@
 //!   records.
 //! - `Shutdown_Order` orders `Supervisor::Stop_All`: lower values stop first,
 //!   ties break by `Name`.
-//! - `Policy::Owned` attaches an owned lease to the named registry right after
-//!   spawn; `Policy::Detached` records the PID only and is never signalled.
+//! - `Ownership::Policy::Enum::Owned` attaches an owned lease to the named
+//!   registry right after spawn; `Ownership::Policy::Enum::Detached` records
+//!   the PID only and is never signalled.
 //!
 //! ## Limits
 //!
@@ -156,4 +158,4 @@ impl std::fmt::Debug for ChildSpecification {
 use std::{sync::Arc, time::Duration};
 
 use super::{Event_Sink, Readiness_Probe, Restart_Policy};
-use crate::Platform::Process::Policy;
+use crate::Platform::Process::Ownership::Policy::Enum as Policy;

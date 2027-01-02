@@ -124,17 +124,18 @@ pub(crate) fn Read_Job(Job: usize) -> Usage {
 		(Total.max(0) as u64) / 10_000
 	});
 
-	let mut Extended = super::Job_Extended_Limit_Information::default();
+	let mut Extended =
+		super::Native::Windows::Types::Job_Extended_Limit_Information::Struct::default();
 
 	// SAFETY: `Handle` is an open job handle and `Extended` is a live
 	// writable JOBOBJECT_EXTENDED_LIMIT_INFORMATION.
 	let Extended_Read = unsafe {
 		QueryInformationJobObject(
 			Handle,
-			super::JOB_OBJECT_EXTENDED_LIMIT_INFORMATION_CLASS,
-			(&mut Extended as *mut super::Job_Extended_Limit_Information)
+			super::Native::Windows::Constants::JOB_OBJECT_EXTENDED_LIMIT_INFORMATION_CLASS::Const,
+			(&mut Extended as *mut super::Native::Windows::Types::Job_Extended_Limit_Information::Struct)
 				.cast(),
-			std::mem::size_of::<super::Job_Extended_Limit_Information>() as u32,
+			std::mem::size_of::<super::Native::Windows::Types::Job_Extended_Limit_Information::Struct>() as u32,
 			&mut Returned,
 		)
 	};
@@ -172,9 +173,9 @@ pub fn Wait_Child(
 ) -> std::io::Result<(std::process::ExitStatus, Usage)> {
 	#[cfg(windows)]
 	{
-		let Lease = super::Lease::Attach(
+		let Lease = super::Ownership::Lease::Struct::Attach(
 			Process.id(),
-			super::Policy::Owned,
+			super::Ownership::Policy::Enum::Owned,
 			std::time::Duration::from_millis(500),
 		)
 		.ok();
@@ -303,25 +304,25 @@ unsafe extern "system" {
 #[cfg(windows)]
 fn Windows_Read() -> Usage {
 	// SAFETY: GetCurrentProcess returns a valid pseudo handle for this process.
-	let Current = unsafe { super::GetCurrentProcess() };
+	let Current = unsafe { super::Native::Windows::Kernel32::GetCurrentProcess() };
 
 	Windows_Read_Handle(Current)
 }
 
 #[cfg(windows)]
 fn Windows_Read_Handle(Handle: *mut std::ffi::c_void) -> Usage {
-	let mut Creation = super::File_Time::default();
+	let mut Creation = super::Native::Windows::Types::File_Time::Struct::default();
 
-	let mut Exit = super::File_Time::default();
+	let mut Exit = super::Native::Windows::Types::File_Time::Struct::default();
 
-	let mut Kernel = super::File_Time::default();
+	let mut Kernel = super::Native::Windows::Types::File_Time::Struct::default();
 
-	let mut User = super::File_Time::default();
+	let mut User = super::Native::Windows::Types::File_Time::Struct::default();
 
 	// SAFETY: the handle is valid and every out pointer references a live
 	// FILETIME value.
 	let Times = unsafe {
-		super::GetProcessTimes(
+		super::Native::Windows::Kernel32::GetProcessTimes(
 			Handle,
 			&mut Creation,
 			&mut Exit,
