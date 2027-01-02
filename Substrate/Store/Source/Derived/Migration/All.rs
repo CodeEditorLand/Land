@@ -24,7 +24,7 @@ fn Canonicalize(Each: &mut Row::DerivedRowType) -> Result<(), String> {
 	Ok(())
 }
 
-static STEPS: [Step::MigrationStepType; 26] = [
+static STEPS: [Step::MigrationStepType; 27] = [
 	Step::MigrationStepType {
 		Kind: Kind::DerivedKindEnum::DecisionPolicy,
 

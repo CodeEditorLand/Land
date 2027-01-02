@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Directory>, <Extension>) -> Vec<PathBuf>`: collects every file under
-//!   `<Directory>` whose extension equals `<Extension>` (`""` matches every
-//!   file), recursively, sorted by path; unreadable directories are skipped.
+//! - `Fn(<Directory>, <Extensions>, <Exclude>) -> Vec<PathBuf>`: collects every
+//!   file under `<Directory>` whose extension equals any `<Extensions>` entry
+//!   (`""` matches every file), recursively, skipping directories whose name is
+//!   in `<Exclude>`, sorted by path; unreadable directories are skipped.
 //!
 //! ## Limits
 //!
@@ -12,8 +13,8 @@
 //!   `SourceTree::Leaves` for the router-plus-tree view. A derived
 //!   `SourceInventory` can replace this walk with path/hash rows.
 
-/// Recursively collect files under `Directory` whose extension matches `Extension`, sorted by path.
-pub fn Fn(Directory: &Path, Extension: &str) -> Vec<PathBuf> {
+/// Recursively collect files under `Directory` matching `Extensions`, skipping `Exclude` directories, sorted by path.
+pub fn Fn(Directory: &Path, Extensions: &[&str], Exclude: &[&str]) -> Vec<PathBuf> {
 	let mut Files = Vec::new();
 
 	let mut Stack = vec![Directory.to_path_buf()];
@@ -27,12 +28,23 @@ pub fn Fn(Directory: &Path, Extension: &str) -> Vec<PathBuf> {
 			let Path = Entry.path();
 
 			if Path.is_dir() {
-				Stack.push(Path);
-			} else if Extension.is_empty()
-				|| Path.extension().and_then(|Ext| Ext.to_str())
-					== Some(Extension)
-			{
-				Files.push(Path);
+				let Skipped = Path
+					.file_name()
+					.and_then(|Each| Each.to_str())
+					.is_some_and(|Name| Exclude.contains(&Name));
+
+				if !Skipped {
+					Stack.push(Path);
+				}
+			} else {
+				let Matches = Extensions.iter().any(|Each| Each.is_empty())
+					|| Path.extension().and_then(|Ext| Ext.to_str()).is_some_and(
+						|Ext| Extensions.iter().any(|Each| *Each == Ext),
+					);
+
+				if Matches {
+					Files.push(Path);
+				}
 			}
 		}
 	}

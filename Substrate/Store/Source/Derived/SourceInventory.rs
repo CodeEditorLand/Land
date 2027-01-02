@@ -318,10 +318,8 @@ pub fn Check(
 
 	if Published.len() != Fresh.len() || Published_Digest != Fresh_Digest {
 		return Err(format!(
-			"source-inventory: published {}/{} row(s) digest {Published_Digest} differ from freshly derived {}/{} row(s) digest {Fresh_Digest}; run `Maintain SourceInventory`",
+			"source-inventory: published {} row(s) digest {Published_Digest} differ from freshly derived {} row(s) digest {Fresh_Digest}; run `Maintain SourceInventory`",
 			Published.len(),
-			Published.len(),
-			Fresh.len(),
 			Fresh.len()
 		));
 	}

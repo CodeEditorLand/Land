@@ -26,7 +26,7 @@ pub fn Fn(Root: &Path, Relative: &str) -> Vec<Leaf> {
 	}
 
 	if Base.is_dir() {
-		Files.extend(Walk::Fn(&Base, "rs"));
+		Files.extend(Walk::Fn(&Base, &["rs"], &[]));
 	}
 
 	Files.sort();

@@ -4,10 +4,10 @@
 //!
 //! - Declares `Leaf` (root-relative path plus text), `Leaves` (the one recursive
 //!   `.rs` router-plus-tree walk that feeds future derived `SourceInventory`
-//!   rows), `Walk` (the shared recursive file walker behind `Leaves` and the
-//!   per-test `.rs` collectors), `Read` (each leaf text followed by a newline)
-//!   and `Trimmed` (the same concatenation with leading inner doc comments and
-//!   attributes dropped).
+//!   rows), `Walk` (the shared recursive file walker with extension and
+//!   directory-name filters behind `Leaves` and the per-test collectors), `Read`
+//!   (each leaf text followed by a newline) and `Trimmed` (the same
+//!   concatenation with leading inner doc comments and attributes dropped).
 //!
 //! ## Limits
 //!

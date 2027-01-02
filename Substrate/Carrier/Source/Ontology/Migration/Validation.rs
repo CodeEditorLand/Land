@@ -488,7 +488,7 @@ pub fn Validate_Join(
 
 	Validate_Curated_Rows(&Curated)?;
 
-	let Registry = MigrationRegistry::Join(&Curated, Snapshot)?;
+	let (Registry, _Report) = MigrationRegistry::Join(&Curated, Snapshot)?;
 
 	Validate_Registry(&Registry)?;
 
