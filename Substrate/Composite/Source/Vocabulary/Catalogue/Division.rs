@@ -1,32 +1,20 @@
 //! # Composite::Vocabulary::Catalogue::Division: Division
 
-/// One Composite Division.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum CatalogueDivision {
+::Carrier::Define_Closed_Enum!(
+	CatalogueDivision,
 	Survey,
-
 	Notation,
-
 	Archive,
-
 	Reason,
-
 	Formation,
-
 	Fabrication,
-
 	Motion,
-
 	Continuity,
-
 	Exchange,
-
 	Custody,
-
 	Interaction,
-
-	Evidence,
-}
+	Evidence
+);
 
 pub mod Addresses;
 

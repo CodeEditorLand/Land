@@ -4,10 +4,29 @@
 //!
 //! - `File::Fn(<Path>) -> Result<String, String>`: returns the lowercase
 //!   SHA-256 hex digest of the file's raw bytes (identical whether or not the
-//!   opt-in metadata-validated memo in `Derivation::Incremental` is enabled);
-//!   an unreadable path is refused as `<path>: read <path>: <error>`.
+//!   opt-in metadata-validated persistent memo in `Scan::File` is enabled);
+//!   an unreadable path is refused as `<path>: read <path>: <error>`. It
+//!   delegates to the one metadata-validated file-digest engine
+//!   `Hosted::Scan::File::{Digest, Digest_With, Digest_For_Root}`.
 //! - `Bytes::Fn(<Bytes>) -> String`: returns the lowercase SHA-256 hex digest
 //!   of the given bytes.
+//! - `Text::Fn(<Text>) -> String`: returns the lowercase SHA-256 hex digest of
+//!   the UTF-8 text's bytes (`Bytes` over `Text.as_bytes()`).
+//! - `Parts::Fn(<Parts>) -> String`: returns the lowercase SHA-256 hex digest
+//!   of the exact ordered material `land.stage-parts/1\0` followed by one
+//!   big-endian 64-bit length and the UTF-8 bytes of each part; the one
+//!   composite identity behind stage keys, verification outcome digests,
+//!   certificate verification identities and Merkle leaf/node material.
+//! - `Certificate_Rows::Fn(<Rows>) -> String`: SHA-256 over certificate digest
+//!   rows sorted by `(Path, Kind, SHA256, Bytes, Policy)` with the exact
+//!   `land.stage-rows/1\0` NUL-separated encoding; the section-root fold for
+//!   `Hosted::Certificate::Current_Section_Root`.
+//! - `Row_Map::Fn(<Rows>) -> String`: SHA-256 over a key/value map's sorted
+//!   `Key` NUL `SHA256(Value)` LF rows; the row-map identity behind
+//!   `Hosted::Derivation::Drift::RowSet::Digest`.
+//! - `Key_Parts::Fn(<Parts>) -> String`: SHA-256 over ordered byte parts each
+//!   prefixed by its little-endian 64-bit length; the one derivation base-key
+//!   framing behind `Hosted::Derivation::Key::Of`.
 //! - `SHA512::Fn(<Bytes>) -> String`: returns the lowercase SHA-512 hex digest
 //!   of the given bytes (the unkeyed SHA-512 sibling of `Bytes`).
 //! - `Stream::DigestStream`: incremental SHA-256 over ordered chunks: `New() ->
@@ -52,6 +71,8 @@
 
 pub mod Bytes;
 
+pub mod Certificate_Rows;
+
 pub mod File;
 
 pub mod Fnv32;
@@ -64,10 +85,18 @@ pub mod Is_Canonical;
 
 pub mod Is_Valid;
 
+pub mod Key_Parts;
+
+pub mod Parts;
+
+pub mod Row_Map;
+
 pub mod Rows;
 
 pub mod SHA512;
 
 pub mod Stream;
+
+pub mod Text;
 
 pub mod Tree;

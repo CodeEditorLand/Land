@@ -2,16 +2,9 @@
 
 impl Level {
 	/// Every level, outer to inner.
-	pub fn All() -> [Self; 5] {
-		[
-			Level::Products,
-			Level::Application,
-			Level::Orchestration,
-			Level::Assemblies,
-			Level::Composite,
-		]
+	pub fn All() -> [Level; Level::ALL.len()] {
+		Level::ALL.try_into().unwrap()
 	}
 }
 
 use super::LevelLevelEnum as Level;
-use crate::Vocabulary::Predicate::Compose::All::ComposeAll as All;

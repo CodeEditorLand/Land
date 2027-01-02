@@ -2,23 +2,9 @@
 
 impl Division {
 	/// Every Division in numbered order.
-	pub fn All() -> [Division; 12] {
-		[
-			Division::Survey,
-			Division::Notation,
-			Division::Archive,
-			Division::Reason,
-			Division::Formation,
-			Division::Fabrication,
-			Division::Motion,
-			Division::Continuity,
-			Division::Exchange,
-			Division::Custody,
-			Division::Interaction,
-			Division::Evidence,
-		]
+	pub fn All() -> [Division; Division::ALL.len()] {
+		Division::ALL.try_into().unwrap()
 	}
 }
 
 use super::CatalogueDivision as Division;
-use crate::Vocabulary::Predicate::Compose::All::ComposeAll as All;

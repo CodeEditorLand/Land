@@ -8,4 +8,3 @@ impl Division {
 }
 
 use super::CatalogueDivision as Division;
-use crate::Vocabulary::Predicate::Compose::All::ComposeAll as All;
