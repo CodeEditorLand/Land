@@ -334,7 +334,7 @@ mod Tests {
 
 			Label: "x".repeat(200_000),
 
-			..Struct::default()
+			..CacheMetadata::default()
 		};
 
 		assert!(Write(&Root, &Value));

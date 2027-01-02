@@ -168,11 +168,18 @@ fn Strict_Pretty_Literal_Pool_And_Table() {
 
 	assert!(Strings.contains("\"Alpha\""));
 
-	assert!(Pool.Render_Text_Fn("Text").to_string().contains("const fn Text"));
+	assert!(
+		Code::Pool::Pool::Render_Text_Fn("Text")
+			.to_string()
+			.contains("const fn Text")
+	);
 
 	assert!(Pool.Render_Const_Pool().contains("const STRINGS"));
 
-	assert!(Pool.Render_Const_Column("alpha", &[1, 2]).contains("const ALPHA"));
+	assert!(
+		Code::Pool::Pool::Render_Const_Column("alpha", &[1, 2])
+			.contains("const ALPHA")
+	);
 
 	let mut Table = Code::Table::Table::New();
 

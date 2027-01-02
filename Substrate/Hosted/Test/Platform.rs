@@ -36,7 +36,7 @@
 use std::{
 	fs,
 	io,
-	path::{Path, PathBuf},
+	path::Path,
 	sync::atomic::{AtomicU64, Ordering},
 	time::Duration,
 };

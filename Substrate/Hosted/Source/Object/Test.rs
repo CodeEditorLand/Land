@@ -1,5 +1,7 @@
 use super::*;
 
+use super::{Owner::Owner, Registry::Registry, Rejection::Rejection};
+
 fn Owner_Of(Name: &str) -> Owner { Owner::New(Name) }
 
 #[test]
@@ -179,11 +181,11 @@ fn Dom_Association_Is_Unique_And_Audit_Reports_Orphans_Missing_Duplicates() {
 		.Register("scm-provider", "1", Owner_Of("stock:renderer"), ())
 		.expect("register");
 
-	let Owner = Owner_Of("stock:renderer");
+	let Stock_Owner = Owner_Of("stock:renderer");
 
-	Ledger.Attach_Dom("scm-provider", "0", &Owner, "scm0").expect("attach");
+	Ledger.Attach_Dom("scm-provider", "0", &Stock_Owner, "scm0").expect("attach");
 
-	let Conflict = Ledger.Attach_Dom("scm-provider", "1", &Owner, "scm0");
+	let Conflict = Ledger.Attach_Dom("scm-provider", "1", &Stock_Owner, "scm0");
 
 	match Conflict {
 		Err(Rejection::Dom_Conflict {
@@ -214,7 +216,7 @@ fn Dom_Association_Is_Unique_And_Audit_Reports_Orphans_Missing_Duplicates() {
 
 	assert_eq!(Ledger.Dom_Handle_Of("scm-provider", "1"), None);
 
-	Ledger.Attach_Dom("scm-provider", "1", &Owner, "scm1").expect("attach");
+	Ledger.Attach_Dom("scm-provider", "1", &Stock_Owner, "scm1").expect("attach");
 
 	let Audit = Ledger.Audit_Dom(&[
 		"scm1".to_string(),
@@ -239,7 +241,7 @@ fn Dom_Association_Is_Unique_And_Audit_Reports_Orphans_Missing_Duplicates() {
 	assert!(Clean.Is_Clean());
 
 	let Detached =
-		Ledger.Detach_Dom("scm-provider", "1", &Owner).expect("detach");
+		Ledger.Detach_Dom("scm-provider", "1", &Stock_Owner).expect("detach");
 
 	assert_eq!(Detached, Some("scm1".to_string()));
 
@@ -291,11 +293,11 @@ fn Invalid_Key_Owner_And_Dom_Are_Refused() {
 fn Clear_Keeps_Sequence_Monotonic_And_Disposes_Dom() {
 	let Ledger: Registry = Registry::New();
 
-	let Owner = Owner_Of("extension:one");
+	let Extension_Owner = Owner_Of("extension:one");
 
-	Ledger.Register("terminal", "1", Owner.clone(), ()).expect("register");
+	Ledger.Register("terminal", "1", Extension_Owner.clone(), ()).expect("register");
 
-	Ledger.Attach_Dom("terminal", "1", &Owner, "terminal-1").expect("attach");
+	Ledger.Attach_Dom("terminal", "1", &Extension_Owner, "terminal-1").expect("attach");
 
 	assert_eq!(Ledger.Clear(), 1);
 
@@ -304,7 +306,7 @@ fn Clear_Keeps_Sequence_Monotonic_And_Disposes_Dom() {
 	assert!(Ledger.Audit_Dom(&["terminal-1".to_string()]).Orphans.len() == 1);
 
 	let Next = Ledger
-		.Register("terminal", "1", Owner, ())
+		.Register("terminal", "1", Extension_Owner, ())
 		.expect("re-register after clear");
 
 	assert_eq!(Next.Sequence, 2);

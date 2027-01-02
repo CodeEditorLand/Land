@@ -32,9 +32,9 @@ fn Add_Contain_Remove_And_Clear_In_Set_Form() {
 
 	assert_eq!(Scope.Len(), 1);
 
-	assert!(Scope.Remove(&"publisher.one".to_string()));
+	assert!(Scope.Remove(&"publisher.one".to_string()).is_some());
 
-	assert!(!Scope.Remove(&"publisher.one".to_string()));
+	assert!(Scope.Remove(&"publisher.one".to_string()).is_none());
 
 	assert!(Scope.Is_Empty());
 
@@ -134,10 +134,20 @@ fn Refuse_Stale_Generation_Without_Mutation() {
 		Err(Stale_Generation { Supplied: First, Current: Second })
 	);
 
+	let Set_Scope: SessionScope<String> = SessionScope::New();
+
+	let Set_First = Set_Scope.Generation();
+
+	assert_eq!(Set_Scope.Clear(), 0);
+
+	let Set_Second = Set_Scope.Generation();
+
 	assert_eq!(
-		Scope.Add_At_Generation(First, "stale".to_string()),
-		Err(Stale_Generation { Supplied: First, Current: Second })
+		Set_Scope.Add_At_Generation(Set_First, "stale".to_string()),
+		Err(Stale_Generation { Supplied: Set_First, Current: Set_Second })
 	);
+
+	assert!(Set_Scope.Is_Empty());
 
 	assert_eq!(Scope.Generation(), Second);
 
@@ -292,14 +302,16 @@ fn Leave_No_Stale_Handles_Providers_Or_Terminals_After_Two_Restarts() {
 }
 
 #[test]
-fn Keep_Concurrent_Inserts_And_Clears_Consistent() {
-	let Scope: SessionScope<String> = SessionScope::New();
+	fn Keep_Concurrent_Inserts_And_Clears_Consistent() {
+		let Scope: Arc<SessionScope<String>> = Arc::new(SessionScope::New());
 
-	let Handles: Vec<_> = (0..8)
-		.map(|Index| {
-			let Name = format!("publisher.extension{Index}");
+		let Handles: Vec<_> = (0..8)
+			.map(|Index| {
+				let Name = format!("publisher.extension{Index}");
 
-			std::thread::spawn(move || {
+				let Scope = Arc::clone(&Scope);
+
+				std::thread::spawn(move || {
 				for _ in 0..32 {
 					let _ = Scope.Add(Name.clone());
 
@@ -330,8 +342,10 @@ fn Use_Const_Constructor_For_Static_Declaration() {
 
 	assert!(Process_Wide.Contains(&"static.entry".to_string()));
 
-	assert!(Process_Wide.Remove(&"static.entry".to_string()));
+	assert!(Process_Wide.Remove(&"static.entry".to_string()).is_some());
 }
+
+use std::sync::Arc;
 
 use super::{SessionScope, Stale_Generation};
 

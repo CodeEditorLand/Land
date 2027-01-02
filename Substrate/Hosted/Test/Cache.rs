@@ -84,32 +84,6 @@ fn Entry_Path(Root_Dir: &PathBuf, Entry_Key: &Key) -> PathBuf {
 	Root_Dir.join(Entry_Key.Relative_Path())
 }
 
-fn Collect_Entry_Files(Root: &PathBuf) -> Vec<PathBuf> {
-	let mut Out = Vec::new();
-
-	let mut Pending = vec![Root.join("entries")];
-
-	while let Some(Directory) = Pending.pop() {
-		let Ok(Entries) = fs::read_dir(&Directory) else {
-			continue;
-		};
-
-		for Each in Entries.flatten() {
-			let Path = Each.path();
-
-			if Path.is_dir() {
-				Pending.push(Path);
-			} else if Path.extension().and_then(|Value| Value.to_str())
-				== Some("entry")
-			{
-				Out.push(Path);
-			}
-		}
-	}
-
-	Out
-}
-
 #[test]
 fn Key_Namespace_And_Digest_Identity() {
 	assert!(Valid_Identifier("rest-test"));

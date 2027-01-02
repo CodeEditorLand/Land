@@ -1556,7 +1556,7 @@ mod Test {
 
 		let Input_Key = crate::Derivation::Key::Of(&[b"read-test".as_slice()]);
 
-		let Key = crate::Derivation::Machine::Fold_Key(&Input_Key, &[]);
+		let Output_Key = crate::Derivation::Machine::Fold_Key(&Input_Key, &[]);
 
 		let Cert = Certificate {
 			Schema: Schema.to_string(),
@@ -1571,7 +1571,7 @@ mod Test {
 
 			Input: Input_Key,
 
-			Key,
+			Key: Output_Key,
 
 			Dependencies: Vec::new(),
 

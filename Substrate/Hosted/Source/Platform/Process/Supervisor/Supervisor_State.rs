@@ -717,7 +717,7 @@ mod Test {
 
 			match Decision {
 				Restart_Decision::Restart_After { Delay, Attempt } => {
-					assert_eq!(Attempt, Index + 1);
+					assert_eq!(u64::from(Attempt), Index + 1);
 
 					Delays.push(Delay.as_millis());
 				},
@@ -820,27 +820,27 @@ mod Test {
 
 	#[test]
 	fn Reject_Stale_Probes_On_Spawn_And_Ready_Transitions() {
-		let mut State = State();
+		let mut Deferred = State();
 
 		let Start = Now_At(0);
 
-		State.Restart = Backoff(5, true);
+		Deferred.Restart = Backoff(5, true);
 
-		State.Restart_Attempts = 3;
+		Deferred.Restart_Attempts = 3;
 
-		State.Restart_In_Progress = true;
+		Deferred.Restart_In_Progress = true;
 
-		State.Phase = Phase::Starting;
+		Deferred.Phase = Phase::Starting;
 
-		State.Note_Spawned(4242, false, Start);
+		Deferred.Note_Spawned(4242, false, Start);
 
-		assert_eq!(State.PID, Some(4242));
+		assert_eq!(Deferred.PID, Some(4242));
 
-		assert_eq!(State.Restart_Attempts, 0);
+		assert_eq!(Deferred.Restart_Attempts, 0);
 
-		assert!(!State.Restart_In_Progress);
+		assert!(!Deferred.Restart_In_Progress);
 
-		assert_eq!(State.Phase, Phase::Starting);
+		assert_eq!(Deferred.Phase, Phase::Starting);
 
 		let mut Immediate = State();
 
@@ -854,15 +854,15 @@ mod Test {
 
 		assert_eq!(Immediate.Ready_At, Some(Start));
 
-		assert!(State.Note_Ready(Start));
+		assert!(Deferred.Note_Ready(Start));
 
-		assert_eq!(State.Phase, Phase::Ready);
+		assert_eq!(Deferred.Phase, Phase::Ready);
 
-		assert!(!State.Note_Ready(Start));
+		assert!(!Deferred.Note_Ready(Start));
 
-		assert!(!State.Note_Readiness_Failed(String::from("late")));
+		assert!(!Deferred.Note_Readiness_Failed(String::from("late")));
 
-		assert_eq!(State.Readiness, Readiness_State::Ready);
+		assert_eq!(Deferred.Readiness, Readiness_State::Ready);
 	}
 
 	#[test]

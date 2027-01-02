@@ -365,8 +365,6 @@ fn Remote_Delegates_And_Preserves_Errors() {
 
 #[test]
 fn Watch_Filters_Root_Recursion_And_Pattern() {
-	let Now = Instant::now();
-
 	let mut Watch = Watch::PortWatch::New(
 		PathBuf::from("root"),
 		false,
@@ -395,25 +393,21 @@ fn Watch_Filters_Root_Recursion_And_Pattern() {
 	);
 
 	assert_eq!(
-		Watch.Notify(Path::new("root/b.txt"), crate::Watch::Kind::Modify, Now),
+		Watch.Notify(Path::new("root/b.txt"), crate::Watch::Kind::Modify),
 		crate::Watch::Submit_Outcome::Accepted
 	);
 
 	assert_eq!(
-		Watch.Notify(Path::new("root/a.txt"), crate::Watch::Kind::Create, Now),
+		Watch.Notify(Path::new("root/a.txt"), crate::Watch::Kind::Create),
 		crate::Watch::Submit_Outcome::Accepted
 	);
 
 	assert_eq!(
-		Watch.Notify(
-			Path::new("elsewhere/a.txt"),
-			crate::Watch::Kind::Create,
-			Now
-		),
+		Watch.Notify(Path::new("elsewhere/a.txt"), crate::Watch::Kind::Create),
 		crate::Watch::Submit_Outcome::Ignored
 	);
 
-	let Events = Watch.Flush(Now + Duration::from_millis(20));
+	let Events = Watch.Flush();
 
 	assert_eq!(
 		Events.iter().map(|Each| Each.Path.clone()).collect::<Vec<_>>(),
@@ -457,7 +451,7 @@ fn Async_Adapter_Reads_Virtual() {
 
 use std::{
 	path::{Path, PathBuf},
-	time::{Duration, Instant},
+	time::Duration,
 };
 
 use super::{
