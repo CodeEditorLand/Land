@@ -60,7 +60,7 @@ pub(in crate::Platform::Process::Supervisor::Runtime) fn Install(
 
 				match crate::Platform::Process::Supervisor::Runtime::Control::Restart::Begin_Restart::Fn(&Name) {
 					Restart_Begin::Suppressed => {
-						if let Some(Sink) = &Sink {
+						if let Some(Sink) = Sink.clone() {
 							Sink(Supervisor_Event::Respawn_Skipped {
 								Name: Name.clone(),
 
@@ -70,7 +70,7 @@ pub(in crate::Platform::Process::Supervisor::Runtime) fn Install(
 					},
 
 					Restart_Begin::Running => {
-						if let Some(Sink) = &Sink {
+						if let Some(Sink) = Sink.clone() {
 							Sink(Supervisor_Event::Respawn_Skipped {
 								Name: Name.clone(),
 
@@ -80,7 +80,7 @@ pub(in crate::Platform::Process::Supervisor::Runtime) fn Install(
 					},
 
 					Restart_Begin::In_Progress => {
-						if let Some(Sink) = &Sink {
+						if let Some(Sink) = Sink.clone() {
 							Sink(Supervisor_Event::Respawn_Skipped {
 								Name: Name.clone(),
 
@@ -90,7 +90,7 @@ pub(in crate::Platform::Process::Supervisor::Runtime) fn Install(
 					},
 
 					Restart_Begin::Started => {
-						if let Some(Sink) = &Sink {
+						if let Some(Sink) = Sink.clone() {
 							Sink(Supervisor_Event::Respawn_Started {
 								Name: Name.clone(),
 
@@ -106,7 +106,7 @@ pub(in crate::Platform::Process::Supervisor::Runtime) fn Install(
 							Err(Error) => (false, Error),
 						};
 
-						if let Some(Sink) = &Sink {
+						if let Some(Sink) = Sink.clone() {
 							Sink(Supervisor_Event::Respawn_Settled {
 								Name: Name.clone(),
 
