@@ -419,27 +419,6 @@ macro_rules! Define_Derived_Kind_Table {
 				],
 				Slots: Full
 			},
-			FunctionalityRegistry {
-				Doc: "Canonical FunctionalityRegistry rows (`Functionality = Container<FunctionalityKind>`): one row per registered functionality descriptor keyed by its ID and projected by `Maintain.Functionality` from `Carrier::FunctionalityModel`.",
-				Producer: "Maintain.Functionality",
-				Tag: 24,
-				Columns: [
-					Text("ID"),
-					Text("Name"),
-					Text("Family"),
-					Text("Plane"),
-					Text("Owner"),
-					Text("Primitive"),
-					Text("Source"),
-					Text("Generation"),
-					Text("State"),
-					TextList("Capabilities"),
-					Unsigned("Weight"),
-					Text("Evidence"),
-					Text("Surface")
-				],
-				Slots: Full
-			},
 			FeatureArea {
 				Doc: "Canonical feature taxonomy rows (`FeatureArea = Container<FeatureAreaKind>`): one row per upstream `FeatureArea` fact keyed by its `FeatureID` with the registry capability, owner class, disabled reason and evidence, derived and published by `Maintain.FeatureCoverage`.",
 				Producer: "Maintain.FeatureCoverage",

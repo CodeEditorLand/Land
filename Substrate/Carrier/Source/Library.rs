@@ -88,6 +88,10 @@ mod RowHelperModel;
 /// UniversalType).
 pub mod Ontology;
 
+/// Typed TypeScript mirror model for the Common Interface Container/Ontology
+/// projections (Maintain Codegen TypeScriptMirror).
+pub mod Mirror;
+
 pub use ContainerSchema::*;
 pub use CarrierModel::*;
 pub use RelationModel::*;

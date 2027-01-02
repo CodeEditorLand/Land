@@ -21,7 +21,7 @@
 
 use std::{path::PathBuf, sync::Arc};
 
-use super::{Event, Ignore, Kind, Submit_Outcome, Tick_Outcome};
+use super::{Event::Event, Ignore, Kind::Kind, Submit_Outcome::Submit_Outcome, Tick_Outcome::Tick_Outcome};
 use crate::{
 	Debounce::{
 		Arm::Arm,

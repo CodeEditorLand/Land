@@ -16,7 +16,7 @@
 //!   contract: `Async::Adapter::Struct<P>` wraps any synchronous provider on
 //!   Tokio's blocking pool and `Async::Remote::PortRemoteRow` adapts an
 //!   asynchronous remote transport.
-//! - `Watch::PortWatch` attaches a filtered `Hosted::Watch::Session` to a root
+//! - `Watch::PortWatch` attaches a filtered `Hosted::Watch::Session::Session` to a root
 //!   so watcher events use the same root/pattern containment as the port.
 //! - `Local` reuses `Hosted::File::WriteAtomicBytes` for `Atomic_Replace` and
 //!   `Hosted::File::Canonical::Resolve` for `Canonical`; both local and virtual

@@ -112,7 +112,7 @@ pub enum Shape {
 
 impl Shape {
 	/// Parse type text into a shape without panicking.
-	pub fn Parse(Text: &str) -> Self { Parse::Parse(Text) }
+	pub fn Parse(Text: &str) -> Self { Parse::Parse::Fn(Text) }
 
 	/// Alias for [`Shape::Parse`].
 	pub fn From_Type(Text: &str) -> Self { Self::Parse(Text) }

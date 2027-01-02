@@ -364,12 +364,12 @@ use Hosted::{
 	},
 	Time::Manual_Clock,
 	Watch::{
-		Adapter,
-		Event,
+		Adapter::Adapter,
+		Event::Event,
 		Ignore,
-		Kind,
-		Session,
-		Submit_Outcome,
-		Tick_Outcome,
+		Kind::Kind,
+		Session::Session,
+		Submit_Outcome::Submit_Outcome,
+		Tick_Outcome::Tick_Outcome,
 	},
 };

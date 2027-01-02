@@ -17,10 +17,11 @@
 //! ## Limits
 //!
 //! - Compile-time `env!`/`option_env!` and Wind `import.meta.env` build defines
-//!   are listed for documentation only (`Scope::BuildDefine`); their values are
-//!   owned by Cargo and the Wind defines generator.
-//! - The TypeScript projection covers `Scope::Runtime` and `Scope::Process`
-//!   rows only; build/test rows stay Rust-only.
+//!   are listed as `Scope::BuildDefine`; their values are owned by Cargo and the
+//!   Wind defines generator, while the generated TypeScript accessors expose the
+//!   same vocabulary and defaults for host policy readers.
+//! - The TypeScript projection covers `Scope::Runtime`, `Scope::Process` and
+//!   `Scope::BuildDefine` rows; build, baked and test rows stay Rust-only.
 //! - `Scope::Baked` rows are the only rows
 //!   `Compositional::Environment::Prewarm` bakes into the runtime snapshot
 //!   (`Hosted::Environment::Baked::Snapshot`): build-only inputs that a
@@ -61,8 +62,8 @@ pub enum Scope {
 	/// launch without the build environment; a runtime value still wins.
 	Baked,
 
-	/// Compile-time build define (`import.meta.env`/`option_env!`), documented
-	/// only.
+	/// Compile-time build define (`import.meta.env`/`option_env!`), projected to
+	/// TypeScript accessors.
 	BuildDefine,
 
 	/// Runtime process environment.

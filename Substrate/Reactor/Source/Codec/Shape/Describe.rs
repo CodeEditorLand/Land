@@ -13,7 +13,7 @@
 //! - The text is a description, not necessarily valid TypeScript for manually
 //!   assembled shapes (for example a nested union).
 
-use super::{Parse::Is_Identifier, Shape};
+use super::{Parse::Is_Identifier::Fn as Is_Identifier, Shape};
 
 /// Render the stable text form of `This`.
 pub fn Describe(This: &Shape) -> String {

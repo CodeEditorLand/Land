@@ -393,18 +393,18 @@ fn Watch_Filters_Root_Recursion_And_Pattern() {
 	);
 
 	assert_eq!(
-		Watch.Notify(Path::new("root/b.txt"), crate::Watch::Kind::Modify),
-		crate::Watch::Submit_Outcome::Accepted
+		Watch.Notify(Path::new("root/b.txt"), crate::Watch::Kind::Kind::Modify),
+		crate::Watch::Submit_Outcome::Submit_Outcome::Accepted
 	);
 
 	assert_eq!(
-		Watch.Notify(Path::new("root/a.txt"), crate::Watch::Kind::Create),
-		crate::Watch::Submit_Outcome::Accepted
+		Watch.Notify(Path::new("root/a.txt"), crate::Watch::Kind::Kind::Create),
+		crate::Watch::Submit_Outcome::Submit_Outcome::Accepted
 	);
 
 	assert_eq!(
-		Watch.Notify(Path::new("elsewhere/a.txt"), crate::Watch::Kind::Create),
-		crate::Watch::Submit_Outcome::Ignored
+		Watch.Notify(Path::new("elsewhere/a.txt"), crate::Watch::Kind::Kind::Create),
+		crate::Watch::Submit_Outcome::Submit_Outcome::Ignored
 	);
 
 	let Events = Watch.Flush();

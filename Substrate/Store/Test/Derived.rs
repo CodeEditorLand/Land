@@ -109,8 +109,6 @@ pub mod container_projection_round_trips;
 pub mod canonical_slot_columns;
 
 
-#[path = "Derived/functionality_registry_round_trip.rs"]
-pub mod functionality_registry_round_trip;
 
 #[path = "Derived/derived_kind_table_covers_every_kind.rs"]
 pub mod derived_kind_table_covers_every_kind;

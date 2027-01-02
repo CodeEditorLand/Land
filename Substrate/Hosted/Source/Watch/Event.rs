@@ -12,7 +12,7 @@
 
 use std::path::PathBuf;
 
-use super::Kind;
+use super::Kind::Kind;
 
 /// One filesystem change delivered to a watch session.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]

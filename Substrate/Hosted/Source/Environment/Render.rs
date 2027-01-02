@@ -8,7 +8,8 @@
 //!   `Environment::Read`.
 //! - `TypeScript() -> String`: the complete
 //!   `Element/Common/TypeScript/Generated/EnvironmentRegistry.ts` compatibility
-//!   barrel for `Scope::Runtime` and `Scope::Process` rows; it emits the
+//!   barrel for `Scope::Runtime`, `Scope::Process` and `Scope::BuildDefine`
+//!   rows (including the `Capture`/`Emit` TS accessors); it emits the
 //!   canonical `Container<EnvironmentRowKind>` rows (`EnvironmentValue`) with
 //!   `Body`, `Kind`, `Create`, `Decode` and find helpers and re-exports the
 //!   generic reader module and every per-owner accessor module.
@@ -39,8 +40,9 @@
 //!
 //! - `Rust()` renders documentation and symbol names from the registry; a doc
 //!   string must stay single-line and free of quotes.
-//! - `TypeScript()` skips `Scope::Build`, `Scope::BuildDefine` and
-//!   `Scope::Test` rows; `Scope::Baked` rows are Rust-only build inputs too.
+//! - `TypeScript()` covers `Scope::Runtime`, `Scope::Process` and
+//!   `Scope::BuildDefine` rows; `Scope::Build`, `Scope::Baked` and `Scope::Test`
+//!   rows are Rust-only.
 
 /// Header shared by both generated projections.
 const Header: &str =
@@ -81,7 +83,7 @@ const Row_Declarations: &str = r#"export interface EnvironmentRowBody {
 
 	readonly Default: string;
 
-	readonly Scope: "Runtime" | "Process";
+	readonly Scope: "Runtime" | "Process" | "BuildDefine";
 
 	readonly Allowed: readonly string[];
 
@@ -276,7 +278,9 @@ pub fn Owners() -> Vec<&'static str> {
 	for Row in super::Registry::Rows() {
 		if !matches!(
 			Row.Scope,
-			super::Registry::Scope::Runtime | super::Registry::Scope::Process
+			super::Registry::Scope::Runtime
+				| super::Registry::Scope::Process
+				| super::Registry::Scope::BuildDefine
 		) {
 			continue;
 		}
@@ -309,7 +313,9 @@ pub fn TypeScript_Owner(Owner: &str) -> String {
 	for Row in super::Registry::Rows() {
 		if !matches!(
 			Row.Scope,
-			super::Registry::Scope::Runtime | super::Registry::Scope::Process
+			super::Registry::Scope::Runtime
+				| super::Registry::Scope::Process
+				| super::Registry::Scope::BuildDefine
 		) || Row.Owner != Owner
 		{
 			continue;
@@ -359,7 +365,9 @@ pub fn TypeScript_Owner(Owner: &str) -> String {
 	for Row in super::Registry::Rows() {
 		if !matches!(
 			Row.Scope,
-			super::Registry::Scope::Runtime | super::Registry::Scope::Process
+			super::Registry::Scope::Runtime
+				| super::Registry::Scope::Process
+				| super::Registry::Scope::BuildDefine
 		) || Row.Owner != Owner
 		{
 			continue;
@@ -388,7 +396,9 @@ pub fn TypeScript() -> String {
 	for Row in super::Registry::Rows() {
 		if !matches!(
 			Row.Scope,
-			super::Registry::Scope::Runtime | super::Registry::Scope::Process
+			super::Registry::Scope::Runtime
+				| super::Registry::Scope::Process
+				| super::Registry::Scope::BuildDefine
 		) {
 			continue;
 		}

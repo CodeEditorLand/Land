@@ -146,7 +146,7 @@ fn Validate_Inner(
 		},
 
 		Shape::LiteralNumber(Expected) => {
-			match (super::Parse::Parse_Number_Literal(Expected), Value.as_f64())
+			match (super::Parse::Parse_Number_Literal::Fn(Expected), Value.as_f64())
 			{
 				(Some(Wanted), Some(Actual)) if Wanted == Actual => Ok(()),
 

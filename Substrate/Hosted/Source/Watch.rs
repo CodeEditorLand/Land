@@ -35,37 +35,16 @@
 //! - Disposal is scoped to the `Session` instance (one per watcher scope); a
 //!   shared multi-session registry is the caller's ownership layer.
 
-#[path = "Watch/Adapter.rs"]
-mod Adapter_Impl;
+pub mod Adapter;
 
-pub use Adapter_Impl::Adapter;
+pub mod Event;
 
-#[path = "Watch/Event.rs"]
-mod Event_Impl;
+pub mod Ignore;
 
-pub use Event_Impl::Event;
+pub mod Kind;
 
-#[path = "Watch/Ignore.rs"]
-pub mod Ignore_Impl;
+pub mod Session;
 
-pub use Ignore_Impl as Ignore;
+pub mod Submit_Outcome;
 
-#[path = "Watch/Kind.rs"]
-mod Kind_Impl;
-
-pub use Kind_Impl::Kind;
-
-#[path = "Watch/Session.rs"]
-mod Session_Impl;
-
-pub use Session_Impl::Session;
-
-#[path = "Watch/Submit_Outcome.rs"]
-mod Submit_Outcome_Impl;
-
-pub use Submit_Outcome_Impl::Submit_Outcome;
-
-#[path = "Watch/Tick_Outcome.rs"]
-mod Tick_Outcome_Impl;
-
-pub use Tick_Outcome_Impl::Tick_Outcome;
+pub mod Tick_Outcome;

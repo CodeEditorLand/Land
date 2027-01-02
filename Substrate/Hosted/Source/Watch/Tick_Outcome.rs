@@ -11,7 +11,7 @@
 //!
 //! - Mirrors `Hosted::Debounce::Tick_Outcome::Tick_Outcome` with `Event` values.
 
-use super::Event;
+use super::Event::Event;
 
 /// What one `Session::Tick` did.
 #[derive(Debug, Clone, PartialEq, Eq)]
