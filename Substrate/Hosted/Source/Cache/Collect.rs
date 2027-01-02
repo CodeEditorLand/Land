@@ -159,7 +159,7 @@ pub fn Run(Manager: &Manager, Options: Options<'_>) -> Report {
 	// Manager collection with the entry-byte cap disabled: `Max_Bytes` bounds
 	// referenced content enforced below, not entry envelope bytes.
 	let Count_Policy = Policy {
-		Limits: super::Limits { Max_Bytes: None, ..Limits },
+		Limits: super::Limits::Limits { Max_Bytes: None, ..Limits },
 
 		// The helper manager only runs collection; persistent retention keeps
 		// its drop from removing the owning manager's session marker.

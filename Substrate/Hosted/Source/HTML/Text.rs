@@ -1,4 +1,4 @@
-//! # Hosted::HTML::Text: escaped text content
+//! # Hosted::HTML::Elements::Text: escaped text content
 //!
 //! ## Contract
 //!

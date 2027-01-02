@@ -20,7 +20,7 @@
 //!   clear, invalidates changed files, repairs in `Verify` mode and keeps the
 //!   raw error and `Digest::File` message.
 //! - `StampOwnerMatchesIncrementalView`: `Hosted::Scan::Stamp::Read` reads the
-//!   one stamp value and matches the `Derivation::Incremental::Stamp` alias.
+//!   one stamp value and preserves the `Hosted::Scan::Stamp` type across reads.
 //!
 //! ## Limits
 //!

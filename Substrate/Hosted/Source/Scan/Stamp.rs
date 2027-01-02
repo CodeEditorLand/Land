@@ -24,9 +24,7 @@
 //!   flags, `Size`, `Modified`, `Modified_Nanos`, `Change`, `Change_Nanos`,
 //!   `Created`, `Created_Nanos`, `File_ID`, `Volume` and `Attributes` in that
 //!   order (`i64` values as `u64` bits, little-endian).
-//! - `Hosted::Scan::{File,Tree,Cache}` consume this one stamp owner; the
-//!   `Hosted::Derivation::Incremental::Stamp` name is a retained thin alias for
-//!   the existing anchor ID.
+//! - `Hosted::Scan::{File,Tree,Cache}` consume this one stamp owner.
 //!
 //! ## Limits
 //!

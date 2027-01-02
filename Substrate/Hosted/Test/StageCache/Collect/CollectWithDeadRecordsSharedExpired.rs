@@ -15,7 +15,7 @@ fn Fn() {
 
 	std::fs::create_dir_all(&Root).expect("root");
 
-	let Limits = Hosted::Cache::Limits {
+	let Limits = Hosted::Cache::Limits::Limits {
 		Max_Entries: 0,
 
 		Max_Age: Some(Duration::from_millis(1)),
@@ -23,7 +23,7 @@ fn Fn() {
 		Max_Bytes: None,
 
 		Temp_Grace: Duration::ZERO,
-		..Hosted::Cache::Limits::default()
+		..Hosted::Cache::Limits::Limits::default()
 	};
 
 	let Manager = Manager::New(

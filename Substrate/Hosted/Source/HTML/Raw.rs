@@ -1,4 +1,4 @@
-//! # Hosted::HTML::Raw: trusted raw markup
+//! # Hosted::HTML::Elements::Raw: trusted raw markup
 //!
 //! ## Contract
 //!

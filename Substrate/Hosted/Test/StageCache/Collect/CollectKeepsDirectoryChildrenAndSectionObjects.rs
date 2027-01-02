@@ -32,7 +32,7 @@ fn Fn() {
 
 	let Section_Digest = Hosted::Digest::Bytes::Fn(Section_Bytes);
 
-	let Limits = Hosted::Cache::Limits {
+	let Limits = Hosted::Cache::Limits::Limits {
 		Max_Entries: 0,
 
 		Max_Age: None,
@@ -41,7 +41,7 @@ fn Fn() {
 
 		Temp_Grace: Duration::ZERO,
 
-		..Hosted::Cache::Limits::default()
+		..Hosted::Cache::Limits::Limits::default()
 	};
 
 	let Manager = Manager::New(

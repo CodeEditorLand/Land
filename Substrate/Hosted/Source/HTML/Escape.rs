@@ -1,4 +1,4 @@
-//! # Hosted::HTML::Escape: escape prose text for HTML
+//! # Hosted::HTML::Escaping::Escape: escape prose text for HTML
 //!
 //! ## Contract
 //!

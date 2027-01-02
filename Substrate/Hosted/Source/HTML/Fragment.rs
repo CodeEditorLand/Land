@@ -1,4 +1,4 @@
-//! # Hosted::HTML::Fragment: concatenate child markup
+//! # Hosted::HTML::Elements::Fragment: concatenate child markup
 //!
 //! ## Contract
 //!

@@ -11,7 +11,7 @@
 //!   is the one persistent-policy digest engine (namespace `derivation-digest`,
 //!   reuse across a process memo clear, changed-file invalidation, `Verify`
 //!   repair and raw error parity) and `Hosted::Scan::Stamp::Read` is the one
-//!   metadata stamp owner behind the `Derivation::Incremental::Stamp` alias.
+//!   metadata stamp owner.
 //! - `Scan::Tree::Directory` equals the canonical sorted manifest digest and
 //!   `Hosted::Digest::Tree::Directory`; an unchanged tree returns the same
 //!   digest, a changed file changes it, a removed file changes it, and a cold

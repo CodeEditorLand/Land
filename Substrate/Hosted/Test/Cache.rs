@@ -40,7 +40,7 @@ use Hosted::Cache::{
 	Entry::Entry as Envelope,
 	Key::{Key, Valid_Identifier},
 	Lease,
-	Lock,
+	Lock::Lock,
 	Manager::{Evict, Lock_File, Manager, Read, Temp_Prefix},
 	Policy::CachePolicyRow as Policy,
 };
@@ -64,8 +64,8 @@ fn Key_Of(Name: &str, Producer: &str, Source: &str) -> Key {
 	Key::Of("rest-test", Name, Producer, Source).expect("valid key")
 }
 
-fn Unbounded_Limits() -> Hosted::Cache::Limits {
-	let mut Limits = Hosted::Cache::Limits::default();
+fn Unbounded_Limits() -> Hosted::Cache::Limits::Limits {
+	let mut Limits = Hosted::Cache::Limits::Limits::default();
 
 	Limits.Max_Entries = 0;
 
@@ -321,7 +321,7 @@ fn Interrupted_Write_Keeps_Old_Entry_And_Corrupt_Target_Never_Hits() {
 fn Eviction_Respects_Count_Bytes_And_Age() {
 	let Root = Root_Of("eviction");
 
-	let mut Limits = Hosted::Cache::Limits::default();
+	let mut Limits = Hosted::Cache::Limits::Limits::default();
 
 	Limits.Max_Entries = 2;
 
@@ -365,7 +365,7 @@ fn Eviction_Respects_Count_Bytes_And_Age() {
 	// Byte cap evicts oldest entries until the total fits.
 	let Root_Bytes = Root_Of("eviction-bytes");
 
-	let mut Limits = Hosted::Cache::Limits::default();
+	let mut Limits = Hosted::Cache::Limits::Limits::default();
 
 	Limits.Max_Entries = 0;
 
@@ -388,7 +388,7 @@ fn Eviction_Respects_Count_Bytes_And_Age() {
 
 	let Total = Writer.Stats().Bytes;
 
-	let mut Limits = Hosted::Cache::Limits::default();
+	let mut Limits = Hosted::Cache::Limits::Limits::default();
 
 	Limits.Max_Entries = 0;
 
@@ -408,7 +408,7 @@ fn Eviction_Respects_Count_Bytes_And_Age() {
 	// Age expiry uses the supplied collection clock.
 	let Root_Age = Root_Of("eviction-age");
 
-	let mut Limits = Hosted::Cache::Limits::default();
+	let mut Limits = Hosted::Cache::Limits::Limits::default();
 
 	Limits.Max_Entries = 0;
 
@@ -442,7 +442,7 @@ fn Eviction_Respects_Count_Bytes_And_Age() {
 fn Active_Lease_Refuses_Evict_Collect_And_Clear() {
 	let Root = Root_Of("lease-refusal");
 
-	let mut Limits = Hosted::Cache::Limits::default();
+	let mut Limits = Hosted::Cache::Limits::Limits::default();
 
 	Limits.Max_Entries = 1;
 
@@ -511,7 +511,7 @@ fn Active_Lease_Refuses_Evict_Collect_And_Clear() {
 fn Session_Retention_Expires_On_Close_And_Unleased_Only() {
 	let Root = Root_Of("session");
 
-	let mut Limits = Hosted::Cache::Limits::default();
+	let mut Limits = Hosted::Cache::Limits::Limits::default();
 
 	Limits.Max_Entries = 0;
 
@@ -590,7 +590,7 @@ fn Session_Retention_Expires_On_Close_And_Unleased_Only() {
 fn Clear_Removes_Unleased_Entries_And_Stale_Temps() {
 	let Root = Root_Of("clear-temps");
 
-	let mut Limits = Hosted::Cache::Limits::default();
+	let mut Limits = Hosted::Cache::Limits::Limits::default();
 
 	Limits.Max_Entries = 0;
 
@@ -632,7 +632,7 @@ fn Clear_Removes_Unleased_Entries_And_Stale_Temps() {
 fn Lock_Contention_Refuses_Mutation_Without_Changes() {
 	let Root = Root_Of("lock-refusal");
 
-	let mut Limits = Hosted::Cache::Limits::default();
+	let mut Limits = Hosted::Cache::Limits::Limits::default();
 
 	Limits.Lock_Wait = Duration::ZERO;
 
@@ -997,12 +997,12 @@ fn Layout_Maps_Every_Family_And_Resolves_Through_Shared_Root() {
 		if let Some(Prefix) = Prefix {
 			assert_eq!(
 				Hosted::Cache::Layout::Limits(Kind),
-				Hosted::Cache::Limits::From_Env(Prefix)
+				Hosted::Cache::Limits::Limits::From_Env(Prefix)
 			);
 		} else {
 			assert_eq!(
 				Hosted::Cache::Layout::Limits(Kind),
-				Hosted::Cache::Limits::default()
+				Hosted::Cache::Limits::Limits::default()
 			);
 		}
 	}
@@ -1145,7 +1145,7 @@ struct Held {
 fn Collect_Evicts_Over_Referenced_Bytes_Keeps_Leases_And_Records_Metadata() {
 	let Root = Root_Of("collect-policy");
 
-	let Limits = Hosted::Cache::Limits {
+	let Limits = Hosted::Cache::Limits::Limits {
 		Max_Entries: 0,
 
 		Max_Age: None,
@@ -1153,7 +1153,7 @@ fn Collect_Evicts_Over_Referenced_Bytes_Keeps_Leases_And_Records_Metadata() {
 		Max_Bytes: Some(1),
 
 		Temp_Grace: Duration::ZERO,
-		..Hosted::Cache::Limits::default()
+		..Hosted::Cache::Limits::Limits::default()
 	};
 
 	let Manager = Manager::New(&Root, Policy::Persistent().With_Limits(Limits));
@@ -1413,7 +1413,7 @@ fn Layout_Names_Mountain_Script_And_Shared_Limits() {
 			.contains(&Hosted::Cache::Layout::Kind::Mountain_Script)
 	);
 
-	let Default = Hosted::Cache::Limits::default();
+	let Default = Hosted::Cache::Limits::Limits::default();
 
 	let Fact = Hosted::Cache::Layout::Limits(Hosted::Cache::Layout::Kind::Fact);
 
@@ -1613,7 +1613,7 @@ fn Corruption_Healing_Works_Across_Every_Shared_Cache_Family() {
 	for Kind in Hosted::Cache::Layout::All() {
 		let Directory = Hosted::Cache::Layout::Directory(&Root, *Kind);
 
-		let Limits = Hosted::Cache::Limits {
+		let Limits = Hosted::Cache::Limits::Limits {
 			Max_Entries: 0,
 
 			Max_Age: None,
@@ -1621,7 +1621,7 @@ fn Corruption_Healing_Works_Across_Every_Shared_Cache_Family() {
 			Max_Bytes: None,
 
 			Temp_Grace: Duration::ZERO,
-			..Hosted::Cache::Limits::default()
+			..Hosted::Cache::Limits::Limits::default()
 		};
 
 		let Manager =
@@ -1701,7 +1701,7 @@ fn Collect_Gc_Reports_Usage_Metadata_Across_Every_Family() {
 	for Kind in Hosted::Cache::Layout::All() {
 		let Directory = Hosted::Cache::Layout::Directory(&Root, *Kind);
 
-		let Limits = Hosted::Cache::Limits {
+		let Limits = Hosted::Cache::Limits::Limits {
 			Max_Entries: 1,
 
 			Max_Age: None,
@@ -1709,7 +1709,7 @@ fn Collect_Gc_Reports_Usage_Metadata_Across_Every_Family() {
 			Max_Bytes: None,
 
 			Temp_Grace: Duration::ZERO,
-			..Hosted::Cache::Limits::default()
+			..Hosted::Cache::Limits::Limits::default()
 		};
 
 		let Manager =

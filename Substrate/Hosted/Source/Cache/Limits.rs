@@ -1,4 +1,4 @@
-//! # Hosted::Cache::Limits: bounded lock wait and cache-growth limits
+//! # Hosted::Cache::Limits::Limits: bounded lock wait and cache-growth limits
 //!
 //! ## Contract
 //!

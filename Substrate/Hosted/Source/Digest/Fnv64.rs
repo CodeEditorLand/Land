@@ -31,7 +31,7 @@ pub fn Fn(Bytes: &[u8]) -> String { Format(Value::Fn(Bytes)) }
 pub fn Read_Into(
 	Path: &Path,
 
-	Stream: &mut Fnv64ValueRow,
+	Stream: &mut Value::Fnv64ValueRow,
 ) -> std::io::Result<u64> {
 	crate::Digest::Stream::Read_Chunks(Path, |Chunk| {
 		Stream.Update(Chunk);
@@ -39,8 +39,6 @@ pub fn Read_Into(
 		Ok(())
 	})
 }
-
-pub use Value::Fnv64ValueRow;
 
 pub mod Value;
 

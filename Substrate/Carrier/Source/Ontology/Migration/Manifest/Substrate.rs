@@ -2471,7 +2471,7 @@ pub static CURATED: &[CuratedEntry::Struct] = &[
 		Fields: &[],
 	},
 	CuratedEntry::Struct {
-		ID: "Hosted::Cache::Limits::Limits",
+		ID: "Hosted::Cache::Limits::Limits::Limits",
 
 		CanonicalName: "Limits",
 

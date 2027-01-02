@@ -1,22 +1,20 @@
-//! # Hosted::Test::Scan::File::StampOwnerMatchesIncrementalView: one metadata
-//! stamp owner behind the retained Incremental alias
+//! # Hosted::Test::Scan::File::StampOwnerMatchesIncrementalView: one metadata stamp owner
 //!
 //! ## Contract
 //!
 //! - `Hosted::Scan::Stamp::Read` MUST be the one stamp reader: it returns the
-//!   same value and type as `Hosted::Derivation::Incremental::Stamp::Read` for
-//!   one file, reports `Is_File`/`Size`/`Trusted` for a regular file, marks a
-//!   directory untrusted, and returns the underlying I/O error for a missing
-//!   path.
+//!   stamp for one file, reports `Is_File`/`Size`/`Trusted` for a regular file,
+//!   marks a directory untrusted, and returns the underlying I/O error for a
+//!   missing path.
 //! - `Hosted::Scan::Cache::Source_Of` MUST label the stamp from the shared
 //!   `FactScan::Digest::JSON` encoding and change when the file changes.
 //!
 //! ## Limits
 //!
-//! - Temporary tree only; host metadata values are not pinned beyond the
-//!   stability across the two owner names.
+//! - Temporary tree only; host metadata values are not pinned beyond stability
+//!   across repeated reads.
 
-/// The scan stamp owner reads metadata and matches the Incremental alias.
+/// The scan stamp owner reads metadata.
 #[test]
 fn Fn() {
 	let _Guard = crate::Harness::Lock::Fn();
@@ -29,12 +27,12 @@ fn Fn() {
 
 	let Stamp = Hosted::Scan::Stamp::Read(&File).expect("scan stamp");
 
-	let View = Hosted::Derivation::Incremental::Stamp::Read(&File)
+	let View = Hosted::Scan::Stamp::Read(&File)
 		.expect("view stamp");
 
 	assert_eq!(Stamp, View);
 
-	let Same_Type: Hosted::Derivation::Incremental::Stamp = Stamp;
+	let Same_Type: Hosted::Scan::Stamp = Stamp;
 
 	assert_eq!(Same_Type, Stamp);
 
@@ -57,7 +55,7 @@ fn Fn() {
 
 	let Changed = Hosted::Scan::Stamp::Read(&File).expect("changed stamp");
 
-	assert_eq!(Changed, Hosted::Derivation::Incremental::Stamp::Read(&File).expect("view changed"));
+	assert_eq!(Changed, Hosted::Scan::Stamp::Read(&File).expect("view changed"));
 
 	assert_ne!(Hosted::Scan::Cache::Source_Of(&Changed), Source);
 

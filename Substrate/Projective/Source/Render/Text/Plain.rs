@@ -4,7 +4,7 @@
 //!
 //! - `Fn(Text) -> String` MUST escape one prose cell for a Markdown table: HTML
 //!   prose escaping (`<` and entity-leading `&`) is delegated to
-//!   `Hosted::HTML::Escape::Fn`, Markdown inline punctuation is
+//!   `Hosted::HTML::Escaping::Escape::Fn`, Markdown inline punctuation is
 //!   backslash-escaped, and `|` is escaped for the table cell boundary. Bare
 //!   `&&` stays readable.
 //!
@@ -55,7 +55,7 @@ pub(in crate::Render) fn Fn(Text: &str) -> String {
 /// Append the accumulated plain run through the canonical HTML prose escaper.
 fn Flush(Out: &mut Hosted::Text::Builder::TextBuilderRow, Plain: &mut String) {
 	if !Plain.is_empty() {
-		Out.Text(&Hosted::HTML::Escape::Fn(Plain.as_str()));
+		Out.Text(&Hosted::HTML::Escaping::Escape::Fn(Plain.as_str()));
 
 		Plain.clear();
 	}

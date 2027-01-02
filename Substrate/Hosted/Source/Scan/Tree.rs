@@ -75,7 +75,7 @@ fn Files_Of(Base: &Path) -> Result<Vec<(String, PathBuf)>, String> {
 
 		Suffixes: &[],
 
-		Skip_Directories: super::Policy::Tree_Digest.Skip_Directories(),
+		Skip_Directories: super::Policies::Policy::Tree_Digest.Skip_Directories(),
 
 		Skip_Directory_Prefix: &[],
 

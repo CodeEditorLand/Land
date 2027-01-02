@@ -1,4 +1,4 @@
-//! # Hosted::HTML::Class: raw class attribute
+//! # Hosted::HTML::Elements::Class: raw class attribute
 //!
 //! ## Contract
 //!

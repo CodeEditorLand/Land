@@ -76,7 +76,7 @@ use super::{
 	Entry::Entry as Envelope,
 	Key::{Key, Valid_Identifier},
 	Lease,
-	Lock,
+	Lock::Lock,
 	Policy::{CachePolicyRow as Policy, Retention},
 	Stats::{Counters, Snapshot},
 	Sweep_Temps,

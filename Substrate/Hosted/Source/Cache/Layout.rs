@@ -217,11 +217,11 @@ Layout_Kind! {
 pub fn Root(Root: &Path) -> PathBuf { super::Shared::Root(Root) }
 
 /// The shared limits policy for `Kind` from its layout environment prefix.
-pub fn Limits(Kind: Kind) -> super::Limits {
+pub fn Limits(Kind: Kind) -> super::Limits::Limits {
 	match Kind.Limits_Prefix() {
-		Some(Prefix) => super::Limits::From_Env(Prefix),
+		Some(Prefix) => super::Limits::Limits::From_Env(Prefix),
 
-		None => super::Limits::default(),
+		None => super::Limits::Limits::default(),
 	}
 }
 

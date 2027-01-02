@@ -145,15 +145,22 @@ sequenceDiagram
     - [`Mountain`][Mountain] ⛰️ now knows that for the language "mylang",
       `cocoon-main` has a hover provider with handle `123`.
 
-**Provider surface.** The generated `Surfaces.rs` has 403 rows (28 `Native` /
-375 `Passthrough`); the generated `ILanguageFeaturesService.rs` provider map
-covers 32 provider variants, including `DocumentRangeSemanticTokens`,
-`NewSymbolNames`, and `StructuralDiff`. `Registration::Const` has 37 snake-case
-registration rows, and the camelCase MainThread registration wires come from the
-generated `MainThreadOwnership::Rows` table.
-`Environment/LanguageFeatureProvider` exposes 7 provider dispatch paths across 9
-modules: `Contract`, `DataTransfer`, `FeatureMethods`, `Lifecycle`, `Metadata`,
-`Methods`, `ProviderLookup`, `Registration`, and `State`.
+**Provider surface.** The generated `SurfaceDescriptor` transport projection
+(`Element/Mountain/Configuration/Generated/Transport/SurfaceDescriptor.rs`,
+emitted by `Maintain.Codegen.Transport` from
+`DeriveTransport/Source/Transport/Project/SurfaceDescriptor.rs`) is the
+canonical surface-row owner; Mountain reads it through
+`Surface::Projection::Surfaces` (`Rows`, `Override_Rows`, `Native`,
+`Surface_Name`). The generated `ILanguageFeaturesService.rs` provider map
+(`Maintain.Codegen.LanguageFeatureSurface`) and RPC tables
+(`Maintain.Codegen.Protocol`) cover the provider variants, including
+`DocumentRangeSemanticTokens`, `NewSymbolNames`, and `StructuralDiff`.
+`Registration::Const` carries the snake-case registration rows, and the
+camelCase MainThread registration wires come from the generated
+`MainThreadOwnership::Rows` table.
+`Environment/LanguageFeatureProvider` exposes the provider dispatch modules:
+`Contract`, `DataTransfer`, `FeatureMethods`, `Lifecycle`, `Metadata`,
+`Methods`, `ProviderLookup`, `Registration`, `State`, and `SyntaxHighlighting`.
 
 ---
 

@@ -1,4 +1,4 @@
-//! # Hosted::HTML::Tag: render one element
+//! # Hosted::HTML::Elements::Tag: render one element
 //!
 //! ## Contract
 //!

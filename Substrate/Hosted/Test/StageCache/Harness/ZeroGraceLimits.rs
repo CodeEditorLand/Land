@@ -3,12 +3,12 @@
 //!
 //! ## Contract
 //!
-//! - `Fn() -> Hosted::Cache::Limits`: limits with `Max_Entries = 0`, no age or
+//! - `Fn() -> Hosted::Cache::Limits::Limits`: limits with `Max_Entries = 0`, no age or
 //!   byte cap and `Temp_Grace = Duration::ZERO`.
 
 /// Limits with zero capacity, no age or byte cap and zero temp grace.
-pub fn Fn() -> Hosted::Cache::Limits {
-	let mut Limits = Hosted::Cache::Limits::default();
+pub fn Fn() -> Hosted::Cache::Limits::Limits {
+	let mut Limits = Hosted::Cache::Limits::Limits::default();
 
 	Limits.Max_Entries = 0;
 

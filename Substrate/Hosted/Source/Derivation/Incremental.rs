@@ -42,13 +42,11 @@
 //!   caches are updated through the shared owner. No bespoke `digests/*.json`
 //!   shard file is written; `Flush()` is retained as a no-op because every
 //!   persistent write commits through the manager on insert.
-//! - **Owner views.** The metadata trust stamp is `Hosted::Scan::Stamp`
-//!   (`Incremental::Stamp` is a retained thin alias for the existing anchor ID),
+//! - **Owner views.** The metadata trust stamp is `Hosted::Scan::Stamp`,
 //!   the one metadata-validated file-digest engine is `Hosted::Scan::File` (the
 //!   `Policy`/`Mode` fields and the `File_Digest_{IO,With,File}` views stay here
 //!   for the derivation policy), and the deterministic parallel helpers live in
-//!   `Hosted::Execution::Parallel`; `Incremental::Map_Outcome` is re-exported for
-//!   the existing anchor ID and worker counts come from
+//!   `Hosted::Execution::Parallel`; worker counts come from
 //!   `Hosted::Execution::Worker::Derivation_Workers`.
 //! - **Streaming raw digest.** The engine raw path (`Scan::File` raw digest)
 //!   behind every digest cache miss, `Off` mode, untrusted stamp and `Verify`
@@ -76,10 +74,10 @@
 //!   count scoped threads over an index cursor and reassemble results by item
 //!   index, so aggregation order never depends on scheduling; `Parallel_Try_Map`
 //!   stops taking new items after the first error and returns the lowest-index
-//!   error, and `Cancel` stops admission and yields `Map_Outcome::Cancelled` when
-//!   no error was recorded. This module uses `Parallel_Map` directly for raw
-//!   fingerprint reads and no longer re-exports the helpers (except the
-//!   `Map_Outcome` type alias for the existing anchor ID).
+//!   error, and `Cancel` stops admission and yields
+//!   `Hosted::Execution::Parallel::Map_Outcome::Cancelled` when no error was
+//!   recorded. This module uses `Parallel_Map` directly for raw fingerprint
+//!   reads and re-exports no parallel helpers.
 //! - **Bounds and failure policy.** Both process-local memos are
 //!   `Hosted::Cache::Bounded` memos: the key memo holds at most 1024 entries
 //!   and the digest memo at most 262144 entries. Persistent key records are
@@ -127,11 +125,7 @@ use super::{Error, Fingerprint, Key};
 
 use crate::Execution::Parallel::Parallel_Map;
 
-pub use crate::Execution::Parallel::Map_Outcome;
-
-pub use crate::Scan::Stamp::Stamp;
-
-use crate::Scan::Stamp::{Feed, Feed_Stamp};
+use crate::Scan::Stamp::{Feed, Feed_Stamp, Stamp};
 
 /// Environment variable selecting the incremental cache mode (`off` default).
 pub const CACHE_ENV: &str = "LAND_DERIVER_CACHE";

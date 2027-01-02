@@ -62,7 +62,7 @@ fn Fn() {
 	assert_eq!(Cleared_Decision.Why(), Why_Rebuilt::Cold);
 
 	// Capacity collection evicts the oldest stage slot; the newest stays hit.
-	let mut Limits = Hosted::Cache::Limits::default();
+	let mut Limits = Hosted::Cache::Limits::Limits::default();
 
 	Limits.Max_Entries = 1;
 

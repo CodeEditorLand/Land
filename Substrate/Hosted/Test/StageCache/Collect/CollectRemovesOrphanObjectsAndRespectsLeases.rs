@@ -19,7 +19,7 @@ fn Fn() {
 
 	let Digest = Hosted::Digest::File::Fn(&At).expect("digest output");
 
-	let Limits = Hosted::Cache::Limits {
+	let Limits = Hosted::Cache::Limits::Limits {
 		Max_Entries: 0,
 
 		Max_Age: None,
@@ -27,7 +27,7 @@ fn Fn() {
 		Max_Bytes: Some(1),
 
 		Temp_Grace: Duration::ZERO,
-		..Hosted::Cache::Limits::default()
+		..Hosted::Cache::Limits::Limits::default()
 	};
 
 	let Manager = Manager::New(

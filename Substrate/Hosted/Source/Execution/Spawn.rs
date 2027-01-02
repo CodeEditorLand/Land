@@ -536,6 +536,6 @@ use std::{future::Future, time::Duration};
 
 use tokio::{task::JoinHandle, time::error::Elapsed};
 
-pub use super::Handle::{Overloaded, Unavailable};
+use super::Handle::{Overloaded, Unavailable};
 use super::Lane::ExecutionLane as Lane;
 use crate::Time::Cancellation;

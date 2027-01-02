@@ -309,7 +309,7 @@ fn Digest_Fnv64_Streams_Large_Files_And_Chunks() {
 		Digest::Fnv64::Format(Digest::Fnv64::Value::Fn(&Bytes))
 	);
 
-	let mut Stream = Digest::Fnv64::Fnv64ValueRow::New();
+	let mut Stream = Digest::Fnv64::Value::Fnv64ValueRow::New();
 
 	let Read =
 		Digest::Fnv64::Read_Into(&At, &mut Stream).expect("stream large file");
@@ -318,7 +318,7 @@ fn Digest_Fnv64_Streams_Large_Files_And_Chunks() {
 
 	assert_eq!(Expected, Digest::Fnv64::Format(Stream.Finish()));
 
-	let mut Split = Digest::Fnv64::Fnv64ValueRow::New();
+	let mut Split = Digest::Fnv64::Value::Fnv64ValueRow::New();
 
 	for Chunk in Bytes.chunks(97) {
 		Split.Update(Chunk);
@@ -326,7 +326,7 @@ fn Digest_Fnv64_Streams_Large_Files_And_Chunks() {
 
 	assert_eq!(Expected, Digest::Fnv64::Format(Split.Finish()));
 
-	let mut Missing = Digest::Fnv64::Fnv64ValueRow::New();
+	let mut Missing = Digest::Fnv64::Value::Fnv64ValueRow::New();
 
 	assert!(
 		Digest::Fnv64::Read_Into(&Root.join("missing.bin"), &mut Missing)

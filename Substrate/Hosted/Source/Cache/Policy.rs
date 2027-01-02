@@ -14,13 +14,13 @@
 //!
 //! ## Limits
 //!
-//! - Limits come from the caller (`Limits::From_Env` for environment-driven
+//! - Limits come from the caller (`Limits::Limits::From_Env` for environment-driven
 //!   caches); zero entry/byte caps disable that cap.
 //! - Session identifiers must satisfy `Key::Valid_Identifier`.
 
 use std::time::Duration;
 
-use super::{Key, Limits};
+use super::{Key, Limits::Limits};
 
 /// How long entries written through one manager live.
 #[derive(Clone, Debug, PartialEq, Eq)]

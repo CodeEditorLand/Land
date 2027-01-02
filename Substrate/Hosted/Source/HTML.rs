@@ -29,8 +29,9 @@
 //!   `Fragment` and `Text`.
 //! - `Escaping` groups `Escape` and the private `EntityAt` helper.
 //!
-//! Both categories are public and re-exported at this root, so every original
-//! public path (`HTML::<Child>`) remains valid.
+//! Both categories are public and path-qualified: callers use
+//! `HTML::Elements::<Child>` and `HTML::Escaping::<Child>`; no root re-exports
+//! remain.
 //!
 //! Schema index: this file declares its category routers and holds no
 //! definition of its own.
@@ -38,6 +39,3 @@
 pub mod Elements;
 
 pub mod Escaping;
-
-pub use Elements::*;
-pub use Escaping::*;

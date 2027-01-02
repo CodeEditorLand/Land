@@ -116,7 +116,7 @@ const NAMESPACE: &str = "eliminate-emit";
 #[cfg(test)]
 const TEMP_PREFIX: &str = Hosted::Cache::Manager::Temp_Prefix;
 
-use Hosted::Cache::Limits;
+use Hosted::Cache::Limits::Limits;
 
 /// Whether the reactor build cache is enabled for this process.
 pub(super) fn Enabled() -> bool { Hosted::Cache::Enabled::Fn() }

@@ -1,4 +1,4 @@
-//! # Hosted::HTML::Attribute: one ordered element attribute
+//! # Hosted::HTML::Elements::Attribute: one ordered element attribute
 //!
 //! ## Contract
 //!

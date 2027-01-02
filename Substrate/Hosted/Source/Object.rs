@@ -63,5 +63,3 @@ pub mod Registry;
 #[cfg(test)]
 #[path = "Object/Test.rs"]
 mod Test;
-
-pub use Dom::Audit as Dom_Audit;

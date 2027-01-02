@@ -57,4 +57,3 @@ pub mod Record;
 
 pub mod Scan;
 
-pub use Descriptor::{BoundaryDescriptor, BoundaryNotice};

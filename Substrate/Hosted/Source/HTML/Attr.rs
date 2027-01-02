@@ -1,4 +1,4 @@
-//! # Hosted::HTML::Attr: escaped attribute
+//! # Hosted::HTML::Elements::Attr: escaped attribute
 //!
 //! ## Contract
 //!
