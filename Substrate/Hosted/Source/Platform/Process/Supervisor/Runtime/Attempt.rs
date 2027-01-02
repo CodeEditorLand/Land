@@ -1,4 +1,6 @@
 //! # Hosted::Platform::Process::Supervisor::Runtime::Attempt: one supervisor generation actor and its helpers
+//!
+//! Router for the actor generation leaves; each child owns its contract.
 
 pub(super) mod Emit_Log;
 

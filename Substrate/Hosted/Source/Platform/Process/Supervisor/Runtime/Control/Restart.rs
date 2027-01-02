@@ -1,4 +1,6 @@
 //! # Hosted::Platform::Process::Supervisor::Runtime::Control::Restart: named restart controls over persistent per-name state
+//!
+//! Router for the named restart control leaves; each child owns its contract.
 
 pub mod Allow_Restart;
 

@@ -15,8 +15,8 @@
 //!   hidden-console flag. The supervisor replaces piped stdout/stderr modes
 //!   with its bounded log stream; `Output::Inherit` is kept and produces no log
 //!   records.
-//! - `Shutdown_Order` orders `Supervisor::Runtime::Control::Stop_All::Fn`: lower values stop first,
-//!   ties break by `Name`.
+//! - `Shutdown_Order` orders `Supervisor::Runtime::Control::Stop_All::Fn`:
+//!   lower values stop first, ties break by `Name`.
 //! - `Ownership::Policy::Enum::Owned` attaches an owned lease to the named
 //!   registry right after spawn; `Ownership::Policy::Enum::Detached` records
 //!   the PID only and is never signalled.
@@ -25,8 +25,8 @@
 //!
 //! - `Event_Sink` runs synchronously on the supervisor's tasks; a slow sink
 //!   delays log draining and therefore backpressures the child's pipes.
-//! - The specification is a value: changing it after `Supervisor::Runtime::Start::Fn` does
-//!   not affect the running child.
+//! - The specification is a value: changing it after
+//!   `Supervisor::Runtime::Start::Fn` does not affect the running child.
 
 /// Declarative specification of one supervised child process.
 #[derive(Clone)]

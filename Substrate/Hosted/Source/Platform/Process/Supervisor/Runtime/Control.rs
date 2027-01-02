@@ -1,4 +1,6 @@
 //! # Hosted::Platform::Process::Supervisor::Runtime::Control: stop, wait and named restart controls
+//!
+//! Router for the stop, wait and named restart control leaves; each child owns its contract.
 
 pub mod Restart;
 
