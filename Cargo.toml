@@ -765,6 +765,11 @@ non_camel_case_types = "allow"
 non_snake_case = "allow"
 non_upper_case_globals = "allow"
 
+# Intentional leading `///` docs document first-party macro declarations, but
+# rustdoc does not generate documentation for macro calls; keep the docs beside
+# the macro and allow the warning workspace-wide.
+unused_doc_comments = "allow"
+
 [workspace.package]
 authors = ["Source 🖋️ Open 👐🏻 <Source/Open@Editor.Land>"]
 edition = "2024"

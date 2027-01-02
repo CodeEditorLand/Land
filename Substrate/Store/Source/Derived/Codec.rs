@@ -64,7 +64,7 @@ pub fn Encode(Row: &Row::DerivedRowType) -> Result<Vec<u8>, String> {
 
 	Out.extend_from_slice(Magic);
 
-	Out.push(Kind_Tag(Row.Kind));
+	Out.push(Kind_Tag(Row.Kind)?);
 
 	Put_Text(&mut Out, &Row.Key, "derived row")?;
 
@@ -363,122 +363,20 @@ pub fn Decode_View(Bytes: &[u8]) -> Result<View<'_>, String> {
 	Ok(Row)
 }
 
-fn Kind_Tag(Kind: Kind::DerivedKindEnum) -> u8 {
-	match Kind {
-		Kind::DerivedKindEnum::DecisionPolicy => 1,
-
-		Kind::DerivedKindEnum::StateAuthority => 2,
-
-		Kind::DerivedKindEnum::CrossLanguage => 3,
-
-		Kind::DerivedKindEnum::MainThreadProtocol => 4,
-
-		Kind::DerivedKindEnum::ConfigurationModel => 5,
-
-		Kind::DerivedKindEnum::FeatureGraph => 6,
-
-		Kind::DerivedKindEnum::KnowledgeDCEPlan => 7,
-
-		Kind::DerivedKindEnum::KnowledgeDCEState => 8,
-
-		Kind::DerivedKindEnum::ContributionGraphReport => 9,
-
-		Kind::DerivedKindEnum::ProvenanceLedger => 10,
-
-		Kind::DerivedKindEnum::IdentifierVocabulary => 11,
-
-		Kind::DerivedKindEnum::ContributionRegistry => 12,
-
-		Kind::DerivedKindEnum::ImplementationState => 13,
-
-		Kind::DerivedKindEnum::ReactorConformanceCertificate => 15,
-
-		Kind::DerivedKindEnum::GenerationRegistry => 16,
-
-		Kind::DerivedKindEnum::Protocol => 17,
-
-		Kind::DerivedKindEnum::Surface => 18,
-
-		Kind::DerivedKindEnum::Container => 19,
-
-		Kind::DerivedKindEnum::Process => 20,
-
-		Kind::DerivedKindEnum::SelfSolutionCertificate => 21,
-
-		Kind::DerivedKindEnum::AlembicFlow => 22,
-
-		Kind::DerivedKindEnum::AlembicBenchmarkReport => 23,
-
-		Kind::DerivedKindEnum::FunctionalityRegistry => 24,
-
-		Kind::DerivedKindEnum::TypeDescriptor => 25,
-
-		Kind::DerivedKindEnum::FeatureArea => 26,
-
-		Kind::DerivedKindEnum::FeatureCoverage => 27,
-
-		Kind::DerivedKindEnum::SourceInventory => 28,
-	}
+fn Kind_Tag(Kind: Kind::DerivedKindEnum) -> Result<u8, String> {
+	crate::Derived::Kind::Table::Rows
+		.iter()
+		.find(|Each| Each.Kind == Kind)
+		.map(|Each| Each.Tag)
+		.ok_or_else(|| format!("derived row: kind {} has no codec tag", Kind.Name()))
 }
 
 fn Kind_From_Tag(Tag: u8) -> Result<Kind::DerivedKindEnum, String> {
-	match Tag {
-		1 => Ok(Kind::DerivedKindEnum::DecisionPolicy),
-
-		2 => Ok(Kind::DerivedKindEnum::StateAuthority),
-
-		3 => Ok(Kind::DerivedKindEnum::CrossLanguage),
-
-		4 => Ok(Kind::DerivedKindEnum::MainThreadProtocol),
-
-		5 => Ok(Kind::DerivedKindEnum::ConfigurationModel),
-
-		6 => Ok(Kind::DerivedKindEnum::FeatureGraph),
-
-		7 => Ok(Kind::DerivedKindEnum::KnowledgeDCEPlan),
-
-		8 => Ok(Kind::DerivedKindEnum::KnowledgeDCEState),
-
-		9 => Ok(Kind::DerivedKindEnum::ContributionGraphReport),
-
-		10 => Ok(Kind::DerivedKindEnum::ProvenanceLedger),
-
-		11 => Ok(Kind::DerivedKindEnum::IdentifierVocabulary),
-
-		12 => Ok(Kind::DerivedKindEnum::ContributionRegistry),
-
-		13 => Ok(Kind::DerivedKindEnum::ImplementationState),
-
-		15 => Ok(Kind::DerivedKindEnum::ReactorConformanceCertificate),
-
-		16 => Ok(Kind::DerivedKindEnum::GenerationRegistry),
-
-		17 => Ok(Kind::DerivedKindEnum::Protocol),
-
-		18 => Ok(Kind::DerivedKindEnum::Surface),
-
-		19 => Ok(Kind::DerivedKindEnum::Container),
-
-		20 => Ok(Kind::DerivedKindEnum::Process),
-
-		21 => Ok(Kind::DerivedKindEnum::SelfSolutionCertificate),
-
-		22 => Ok(Kind::DerivedKindEnum::AlembicFlow),
-
-		23 => Ok(Kind::DerivedKindEnum::AlembicBenchmarkReport),
-
-		24 => Ok(Kind::DerivedKindEnum::FunctionalityRegistry),
-
-		25 => Ok(Kind::DerivedKindEnum::TypeDescriptor),
-
-		26 => Ok(Kind::DerivedKindEnum::FeatureArea),
-
-		27 => Ok(Kind::DerivedKindEnum::FeatureCoverage),
-
-		28 => Ok(Kind::DerivedKindEnum::SourceInventory),
-
-		Other => Err(format!("derived row: unknown kind tag {Other}")),
-	}
+	crate::Derived::Kind::Table::Rows
+		.iter()
+		.find(|Each| Each.Tag == Tag)
+		.map(|Each| Each.Kind)
+		.ok_or_else(|| format!("derived row: unknown kind tag {Tag}"))
 }
 
 use super::{Column, Kind, Row, Slot, Value};

@@ -5,6 +5,9 @@
 //! - Each child `Const` MUST be a `TableDefinition<'static, &'static str,
 //!   &'static [u8]>`; the key is the row's semantic identity and the value is
 //!   the versioned compact binary row owned by `LibraryStore::Derived`.
+//! - The 27 table modules are generated from the single authored row list in
+//!   `Declarations::Define_Derived_Kind_Table!`; no per-kind file or parallel
+//!   table list exists.
 //! - Values MUST NOT be JSON: the only encoder and decoder is
 //!   `LibraryStore::Derived::Codec`.
 //!
@@ -13,56 +16,28 @@
 //! - Definitions only; the row codec, validation, metadata and BBTreeMap views
 //!   live in `LibraryStore::Derived`.
 
-pub mod AlembicBenchmarkReport;
+pub mod Declarations;
 
-pub mod AlembicFlow;
+macro_rules! Table_Rows {
+	(
+		$(
+			$Variant:ident {
+				Doc: $Doc:literal,
+				Name: $_Name:literal,
+				Table: $Table:literal,
+				$($Rest:tt)*
+			}
+		),* $(,)?
+	) => {
+		$(
+			#[doc = $Doc]
+			pub mod $Variant {
+				/// One typed derived table.
+				pub const Const: redb::TableDefinition<'static, &'static str, &'static [u8]> =
+					redb::TableDefinition::new($Table);
+			}
+		)*
+	};
+}
 
-pub mod ConfigurationModel;
-
-pub mod Container;
-
-pub mod CrossLanguage;
-
-pub mod DecisionPolicy;
-
-pub mod FeatureGraph;
-
-pub mod FeatureArea;
-
-pub mod FeatureCoverage;
-
-pub mod ContributionGraphReport;
-
-pub mod ContributionRegistry;
-
-pub mod IdentifierVocabulary;
-
-pub mod ImplementationState;
-
-pub mod KnowledgeDCEPlan;
-
-pub mod KnowledgeDCEState;
-
-pub mod MainThreadProtocol;
-
-pub mod Protocol;
-
-pub mod Surface;
-
-pub mod Process;
-
-pub mod SelfSolutionCertificate;
-
-pub mod ProvenanceLedger;
-
-pub mod ReactorConformanceCertificate;
-
-pub mod FunctionalityRegistry;
-
-pub mod GenerationRegistry;
-
-pub mod StateAuthority;
-
-pub mod TypeDescriptor;
-
-pub mod SourceInventory;
+crate::Define_Derived_Kind_Table!(Table_Rows);

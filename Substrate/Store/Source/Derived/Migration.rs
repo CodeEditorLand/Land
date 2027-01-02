@@ -20,12 +20,14 @@
 //! ## Limits
 //!
 //! - Steps only transform typed rows; they never invent a missing source or
-//!   silently drop a row. A schema bump MUST add its step to `All::Fn` in the
-//!   same change.
+//!   silently drop a row. A schema bump MUST update the canonical
+//!   `Define_Derived_Kind_Table!` declaration row in the same change.
 
 pub mod All;
 
 pub mod Apply;
+
+pub mod Canonicalize;
 
 pub mod Pending;
 
