@@ -7,8 +7,8 @@
 //!
 //! ## Limits
 //!
-//! - A plain closed enum; `Can_Transition`, `Name`, `Parse` and `All` live in
-//!   child modules.
+//! - Declared through `Carrier::Define_Closed_Enum!`; `Can_Transition`, `Name`,
+//!   `Parse` and `All` wrap the generated `ALL`/`As_Str`/`From_Str`.
 
 #[path = "State/All.rs"]
 pub mod All;
@@ -22,24 +22,13 @@ pub mod Name;
 #[path = "State/Parse.rs"]
 pub mod Parse;
 
-/// The state of one activation.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum ActivationStateEnum {
-	/// No cue has arrived.
+::Carrier::Define_Closed_Enum!(
+	ActivationStateEnum,
+	Labels = ["idle", "ready", "active", "suspended", "stopped", "failed"],
 	Idle,
-
-	/// A cue arrived and the guard has not refused.
 	Ready,
-
-	/// The cell is active.
 	Active,
-
-	/// The cell is active but paused.
 	Suspended,
-
-	/// The cell finished or was released.
 	Stopped,
-
-	/// The cell failed.
-	Failed,
-}
+	Failed
+);

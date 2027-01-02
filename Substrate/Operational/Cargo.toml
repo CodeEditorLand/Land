@@ -26,6 +26,7 @@ Kernel = { workspace = true }
 
 # --- External crates ---
 bbtree = { workspace = true }
+serde = { workspace = true }
 
 # Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]

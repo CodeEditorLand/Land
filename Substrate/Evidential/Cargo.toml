@@ -22,6 +22,9 @@ path = "Source/Library.rs"
 # --- Workspace crates ---
 Carrier = { workspace = true }
 
+# --- External crates ---
+serde = { workspace = true }
+
 # Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]
 name = "Round"

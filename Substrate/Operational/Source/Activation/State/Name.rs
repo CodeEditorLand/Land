@@ -7,21 +7,9 @@
 //!
 //! ## Limits
 //!
-//! - One literal per variant.
+//! - Derived from `ActivationStateEnum::As_Str`.
 
 /// The variant's declared literal.
 pub fn Fn(State: &super::ActivationStateEnum) -> &'static str {
-	match State {
-		super::ActivationStateEnum::Idle => "idle",
-
-		super::ActivationStateEnum::Ready => "ready",
-
-		super::ActivationStateEnum::Active => "active",
-
-		super::ActivationStateEnum::Suspended => "suspended",
-
-		super::ActivationStateEnum::Stopped => "stopped",
-
-		super::ActivationStateEnum::Failed => "failed",
-	}
+	(*State).As_Str()
 }

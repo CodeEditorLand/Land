@@ -2,20 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `Fn() -> [ActivationStateEnum; 6]` MUST return every state.
+//! - `Fn() -> [ActivationStateEnum; ActivationStateEnum::ALL.len()]` MUST return
+//!   every state.
 //!
 //! ## Limits
 //!
 //! - Six states only.
 
 /// Every state.
-pub fn Fn() -> [super::ActivationStateEnum; 6] {
-	[
-		super::ActivationStateEnum::Idle,
-		super::ActivationStateEnum::Ready,
-		super::ActivationStateEnum::Active,
-		super::ActivationStateEnum::Suspended,
-		super::ActivationStateEnum::Stopped,
-		super::ActivationStateEnum::Failed,
-	]
+pub fn Fn() -> [State; State::ALL.len()] {
+	State::ALL.try_into().unwrap()
 }
+
+use super::ActivationStateEnum as State;

@@ -7,7 +7,8 @@
 //!
 //! ## Limits
 //!
-//! - A plain closed enum; `Name`, `Parse` and `All` live in child modules.
+//! - Declared through `Carrier::Define_Closed_Enum!`; `Name`, `Parse` and `All`
+//!   wrap the generated `ALL`/`As_Str`/`From_Str`.
 
 #[path = "Reason/All.rs"]
 pub mod All;
@@ -18,24 +19,13 @@ pub mod Name;
 #[path = "Reason/Parse.rs"]
 pub mod Parse;
 
-/// Why an activation happened (or did not).
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub enum ActivationReason {
-	/// A caller requested it.
+::Carrier::Define_Closed_Enum!(
+	ActivationReason,
+	Labels = ["requested", "cued", "allowed", "blocked", "excluded", "reused"],
 	Requested,
-
-	/// A cue selected it.
 	Cued,
-
-	/// A guard allowed it.
 	Allowed,
-
-	/// A guard blocked it.
 	Blocked,
-
-	/// The capability was excluded by configuration.
 	Excluded,
-
-	/// An existing activation was reused.
-	Reused,
-}
+	Reused
+);

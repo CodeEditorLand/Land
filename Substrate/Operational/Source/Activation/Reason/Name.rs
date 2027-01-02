@@ -7,21 +7,9 @@
 //!
 //! ## Limits
 //!
-//! - One literal per variant.
+//! - Derived from `ActivationReason::As_Str`.
 
 /// The variant's declared literal.
 pub fn Fn(Reason: &super::ActivationReason) -> &'static str {
-	match Reason {
-		super::ActivationReason::Requested => "requested",
-
-		super::ActivationReason::Cued => "cued",
-
-		super::ActivationReason::Allowed => "allowed",
-
-		super::ActivationReason::Blocked => "blocked",
-
-		super::ActivationReason::Excluded => "excluded",
-
-		super::ActivationReason::Reused => "reused",
-	}
+	(*Reason).As_Str()
 }
