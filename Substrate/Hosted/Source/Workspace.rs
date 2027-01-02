@@ -9,7 +9,7 @@
 //!   declarations from an already-decoded TOML value and requires a
 //!   `[workspace]` table.
 //! - `Read(Root) -> Result<Declaration, String>`: reads `Root/Cargo.toml`
-//!   through `Hosted::File::Read`, decodes the TOML and delegates to `Parse`.
+//!   through `Hosted::File::Reads::Read`, decodes the TOML and delegates to `Parse`.
 //! - `Exclude_List(Root) -> Vec<String>`: the root `[workspace] exclude` paths;
 //!   a missing or unparseable manifest yields an empty list.
 //! - `Excludes(Excluded, Relative) -> bool`: whether a Land-relative POSIX path
@@ -26,7 +26,7 @@
 //! - `MUST` treat `Element/Water` as excluding `Element/Water` and every path
 //!   below it, never `Element/Waterfall`.
 //! - `Root`: the one Land workspace-root ancestor resolver (`pnpm-workspace.yaml`
-//!   marker; `MARKER`, `Has_Marker`, `Walk`, `Walk_Where`); `File::Workspace_Root`
+//!   marker; `MARKER`, `Has_Marker`, `Walk`, `Walk_Where`); `File::Reads::Workspace_Root`
 //!   keeps the Cargo `[workspace]` marker for workspace discovery.
 //!
 //! ## Limits
@@ -37,7 +37,7 @@
 //!   `Maintain::Build::Resolution::WorkspaceTopology::Collect`.
 //! - Reads the manifest at `Root`; callers starting from a nested directory
 //!   locate the Land root through `Hosted::Workspace::Root` (Land marker) or the
-//!   Cargo workspace root through `Hosted::File::Workspace_Root`.
+//!   Cargo workspace root through `Hosted::File::Reads::Workspace_Root`.
 
 /// Root `[workspace]` path declarations.
 #[path = "Workspace/Root.rs"]
@@ -80,7 +80,7 @@ pub fn Parse(Value: &toml::Value) -> Result<Declaration, String> {
 pub fn Read(Root: &Path) -> Result<Declaration, String> {
 	let Manifest_Path = Root.join("Cargo.toml");
 
-	let Text = crate::File::Read::Fn(&Manifest_Path)?;
+	let Text = crate::File::Reads::Read::Fn(&Manifest_Path)?;
 
 	let Value: toml::Value = toml::from_str(&Text)
 		.map_err(|Why| format!("parse Cargo.toml: {Why}"))?;

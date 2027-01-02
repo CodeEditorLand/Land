@@ -178,7 +178,7 @@
 //!   stage body always writes its outputs write-if-changed through its own
 //!   owner; `Restore`/`Probe_Restore` only rewrite recorded plain-file outputs
 //!   from verified content-addressed objects through
-//!   `Hosted::File::WriteChangedBytes`, and read-only check paths keep `Probe`
+//!   `Hosted::File::Writes::WriteChangedBytes`, and read-only check paths keep `Probe`
 //!   so they never mutate the tree. This module never decides correctness
 //!   beyond the recorded key and output digests.
 //! - The marker is local advisory state: an actor that rewrites both the
@@ -783,7 +783,7 @@ fn Restore_File(
 		return false;
 	};
 
-	if crate::File::WriteChangedBytes::Fn(&Path, &Bytes).is_err() {
+	if crate::File::Writes::WriteChangedBytes::Fn(&Path, &Bytes).is_err() {
 		return false;
 	}
 
@@ -829,7 +829,7 @@ fn Restore_Directory(
 			return false;
 		};
 
-		if crate::File::WriteChangedBytes::Fn(&At, &Bytes).is_err() {
+		if crate::File::Writes::WriteChangedBytes::Fn(&At, &Bytes).is_err() {
 			return false;
 		}
 

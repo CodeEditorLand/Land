@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `File::Canonical::Fn` MUST keep the verbatim prefix on a Windows reserved
+//! - `File::Reads::Canonical::Fn` MUST keep the verbatim prefix on a Windows reserved
 //!   device name with more than one extension (`CON.tar.gz`).
 
-/// `File::Canonical::Fn` keeps the verbatim prefix on a multi-dot reserved
+/// `File::Reads::Canonical::Fn` keeps the verbatim prefix on a multi-dot reserved
 /// device name.
 #[test]
 fn Fn() {
@@ -20,7 +20,7 @@ fn Fn() {
 
 		std::fs::write(&Verbatim, b"x").expect("write verbatim reserved file");
 
-		let At = Hosted::File::Canonical::Fn(&Verbatim);
+		let At = Hosted::File::Reads::Canonical::Fn(&Verbatim);
 
 		assert!(
 			At.to_string_lossy().starts_with("\\\\?\\"),

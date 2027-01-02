@@ -264,7 +264,7 @@ pub fn Resolve(Root: &Path, Kind: Kind) -> PathBuf {
 		return Default;
 	}
 
-	let Workspace = crate::File::Workspace_Root::Fn(Root)
+	let Workspace = crate::File::Reads::Workspace_Root::Fn(Root)
 		.unwrap_or_else(|| Root.to_path_buf());
 
 	let Given = PathBuf::from(Explicit);

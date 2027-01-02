@@ -1,4 +1,4 @@
-//! # Hosted::File::Workspace_Root: nearest Cargo workspace ancestor
+//! # Hosted::File::Reads::Workspace_Root: nearest Cargo workspace ancestor
 //!
 //! ## Contract
 //!

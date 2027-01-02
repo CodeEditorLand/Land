@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `File::Clear::Fn` MUST remove a stale tree, recreate the directory empty
+//! - `File::Writes::Clear::Fn` MUST remove a stale tree, recreate the directory empty
 //!   and treat a missing directory as already clear.
 
-/// `File::Clear::Fn` empties an existing tree and creates a missing one.
+/// `File::Writes::Clear::Fn` empties an existing tree and creates a missing one.
 #[test]
 fn Fn() {
 	let Root = crate::Support::Root::Fn("HostedClear");
@@ -17,7 +17,7 @@ fn Fn() {
 	std::fs::write(At.join("stale").join("file.txt"), "stale")
 		.expect("write stale file");
 
-	assert!(Hosted::File::Clear::Fn(&At).is_ok());
+	assert!(Hosted::File::Writes::Clear::Fn(&At).is_ok());
 
 	assert!(At.is_dir());
 
@@ -29,7 +29,7 @@ fn Fn() {
 
 	let Missing = Root.join("missing");
 
-	assert!(Hosted::File::Clear::Fn(&Missing).is_ok());
+	assert!(Hosted::File::Writes::Clear::Fn(&Missing).is_ok());
 
 	assert!(Missing.is_dir());
 

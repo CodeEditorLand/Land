@@ -12,20 +12,20 @@
 //!   whitespace-only text.
 //! - `Markdown::Table::Row` and `Markdown::Table::Rule` MUST not panic when
 //!   fewer widths than cells/alignments are supplied.
-//! - `File::Canonical::Fn` MUST drop a Windows `\\?\` verbatim disk prefix and
+//! - `File::Reads::Canonical::Fn` MUST drop a Windows `\\?\` verbatim disk prefix and
 //!   MUST still fall back to the original path when canonicalisation fails.
-//! - `File::Canonical::Fn` MUST keep a Windows verbatim prefix on a reserved
+//! - `File::Reads::Canonical::Fn` MUST keep a Windows verbatim prefix on a reserved
 //!   multi-dot device name (`CON.tar.gz`).
 //! - `Stdio::{Stdout, Stderr, Flush, Warn}` and the best-effort write macros
 //!   MUST return normally on open streams and MUST NOT panic when the inherited
 //!   stream is a closed pipe.
-//! - `File::WriteAtomic::Fn` MUST create missing parents, replace an existing
+//! - `File::Writes::WriteAtomic::Fn` MUST create missing parents, replace an existing
 //!   target, leave no temporary sibling behind and report a blocked parent as
 //!   an error naming the path.
-//! - `File::WriteChanged::Fn` MUST replace a differing target atomically,
+//! - `File::Writes::WriteChanged::Fn` MUST replace a differing target atomically,
 //!   report `false` and leave an identical target untouched (mtime preserved),
 //!   and leave no temporary sibling behind.
-//! - `File::Clear::Fn` MUST remove a stale tree, recreate the directory empty
+//! - `File::Writes::Clear::Fn` MUST remove a stale tree, recreate the directory empty
 //!   and treat a missing directory as already clear.
 //! - `URL::From_Path` MUST render a canonical `file:///` URL and `URL::Scheme`
 //!   MUST fold an upper-case scheme while refusing a drive.

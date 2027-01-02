@@ -1,9 +1,9 @@
-//! # Hosted::File::WriteAtomicBytes: write bytes through a sibling temporary
+//! # Hosted::File::Writes::WriteAtomicBytes: write bytes through a sibling temporary
 //!
 //! ## Contract
 //!
 //! - `Fn(<Path>, <Bytes>) -> Result<(), String>`: delegates to
-//!   `Hosted::File::WriteAtomicStream::Fn`, which creates `<Path>`'s parent
+//!   `Hosted::File::Writes::WriteAtomicStream::Fn`, which creates `<Path>`'s parent
 //!   directory when missing, copies `<Bytes>` to a unique sibling temporary
 //!   file, keeps an existing target's permissions and renames it over `<Path>`;
 //!   when the first rename fails the existing target is removed once (ignoring
@@ -13,9 +13,9 @@
 //! - Refuses every failure as `Err` naming the path and operation (mechanism:
 //!   `Result`/`map_err`).
 //! - `MUST` remove its temporary file on every failure (best effort).
-//! - `Is_Temp(<Name>) -> bool`: re-exports `WriteAtomicStream::Is_Temp`, so
-//!   cache owners sweep exactly the temporary files the atomic writer can leave
-//!   behind.
+//! - `Is_Temp(<Name>) -> bool` lives at
+//!   `Hosted::File::Writes::WriteAtomicStream::Is_Temp`, so cache owners sweep
+//!   exactly the temporary files the atomic writer can leave behind.
 //!
 //! ## Limits
 //!
@@ -32,4 +32,3 @@ pub fn Fn(At: &Path, Bytes: &[u8]) -> Result<(), String> {
 
 use std::path::Path;
 
-pub use super::WriteAtomicStream::Is_Temp;

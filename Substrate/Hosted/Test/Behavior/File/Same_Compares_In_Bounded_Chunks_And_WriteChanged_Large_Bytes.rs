@@ -2,17 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `File::Same::Fn` MUST prove a large multi-chunk file equal to the same
+//! - `File::Writes::Same::Fn` MUST prove a large multi-chunk file equal to the same
 //!   bytes, detect a differing chunk, a shorter and a longer target, and answer
 //!   `false` for a missing path.
-//! - `File::WriteChangedBytes::Fn` MUST report `false` for identical large
+//! - `File::Writes::WriteChangedBytes::Fn` MUST report `false` for identical large
 //!   bytes, report `true` and persist the exact bytes for a differing large
 //!   write, and leave no temporary sibling behind.
-//! - `File::Same::Text` MUST stream valid UTF-8 text equality for large text,
+//! - `File::Writes::Same::Text` MUST stream valid UTF-8 text equality for large text,
 //!   detect differing/shorter/longer text, return `NotFound` for a missing
 //!   path, and refuse invalid UTF-8 with `InvalidData`.
 
-/// `File::Same::Fn` and `File::WriteChangedBytes::Fn` stay bounded and exact
+/// `File::Writes::Same::Fn` and `File::Writes::WriteChangedBytes::Fn` stay bounded and exact
 /// for large multi-chunk targets.
 #[test]
 fn Fn() {
@@ -26,7 +26,7 @@ fn Fn() {
 	std::fs::write(&At, &Bytes).unwrap();
 
 	assert!(
-		Hosted::File::Same::Fn(&At, &Bytes),
+		Hosted::File::Writes::Same::Fn(&At, &Bytes),
 		"identical large bytes compare equal"
 	);
 
@@ -35,35 +35,35 @@ fn Fn() {
 	Differing[150_000] ^= 0xFF;
 
 	assert!(
-		!Hosted::File::Same::Fn(&At, &Differing),
+		!Hosted::File::Writes::Same::Fn(&At, &Differing),
 		"a differing chunk is detected"
 	);
 
 	assert!(
-		!Hosted::File::Same::Fn(&At, &Bytes[..Bytes.len() - 1]),
+		!Hosted::File::Writes::Same::Fn(&At, &Bytes[..Bytes.len() - 1]),
 		"a longer target is detected"
 	);
 
 	let Longer = [Bytes.as_slice(), b"x"].concat();
 
 	assert!(
-		!Hosted::File::Same::Fn(&At, &Longer),
+		!Hosted::File::Writes::Same::Fn(&At, &Longer),
 		"a shorter target is detected"
 	);
 
 	assert!(
-		!Hosted::File::Same::Fn(&Root.join("missing.bin"), b"x"),
+		!Hosted::File::Writes::Same::Fn(&Root.join("missing.bin"), b"x"),
 		"a missing target is not equal"
 	);
 
 	assert!(
-		!Hosted::File::WriteChangedBytes::Fn(&At, &Bytes)
+		!Hosted::File::Writes::WriteChangedBytes::Fn(&At, &Bytes)
 			.expect("identical large write"),
 		"identical large bytes report unchanged"
 	);
 
 	assert!(
-		Hosted::File::WriteChangedBytes::Fn(&At, &Differing)
+		Hosted::File::Writes::WriteChangedBytes::Fn(&At, &Differing)
 			.expect("differing large write"),
 		"differing large bytes report changed"
 	);
@@ -81,7 +81,7 @@ fn Fn() {
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
-/// `File::Same::Text` streams valid UTF-8 text equality and refuses invalid
+/// `File::Writes::Same::Text` streams valid UTF-8 text equality and refuses invalid
 /// UTF-8 with the same error kind as `read_to_string`.
 #[test]
 fn Text() {
@@ -94,30 +94,30 @@ fn Text() {
 	std::fs::write(&At, &Text).unwrap();
 
 	assert!(
-		Hosted::File::Same::Text(&At, &Text).expect("equal text"),
+		Hosted::File::Writes::Same::Text(&At, &Text).expect("equal text"),
 		"identical large text compares equal"
 	);
 
 	let Differing = Text.replacen("abc", "abd", 1);
 
 	assert!(
-		!Hosted::File::Same::Text(&At, &Differing).expect("differing text"),
+		!Hosted::File::Writes::Same::Text(&At, &Differing).expect("differing text"),
 		"differing text is detected"
 	);
 
 	assert!(
-		!Hosted::File::Same::Text(&At, &Text[..Text.len() - 1])
+		!Hosted::File::Writes::Same::Text(&At, &Text[..Text.len() - 1])
 			.expect("shorter text"),
 		"a longer target is detected"
 	);
 
 	assert!(
-		!Hosted::File::Same::Text(&At, &format!("{Text}x"))
+		!Hosted::File::Writes::Same::Text(&At, &format!("{Text}x"))
 			.expect("longer text"),
 		"a shorter target is detected"
 	);
 
-	let Missing = Hosted::File::Same::Text(&Root.join("missing.txt"), &Text)
+	let Missing = Hosted::File::Writes::Same::Text(&Root.join("missing.txt"), &Text)
 		.expect_err("missing text error");
 
 	assert_eq!(Missing.kind(), std::io::ErrorKind::NotFound);
@@ -130,7 +130,7 @@ fn Text() {
 
 	std::fs::write(&Invalid, &Bad).unwrap();
 
-	let Error = Hosted::File::Same::Text(&Invalid, &Text)
+	let Error = Hosted::File::Writes::Same::Text(&Invalid, &Text)
 		.expect_err("invalid UTF-8 refused");
 
 	assert_eq!(Error.kind(), std::io::ErrorKind::InvalidData);

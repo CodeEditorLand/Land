@@ -12,12 +12,12 @@
 //!   bytes whose SHA-256 differs from `Digest`; an existing verified object is
 //!   left untouched (verified by streaming its bytes through
 //!   `Hosted::Digest::Stream::Read`); a missing or corrupt object is atomically
-//!   replaced through `Hosted::File::WriteAtomicBytes`.
+//!   replaced through `Hosted::File::Writes::WriteAtomicBytes`.
 //! - `Store_Path(Root, Digest, Path) -> bool`: streams the file at `Path` into
 //!   the verified object without loading it whole; an existing verified object
 //!   is left untouched after the source digest is re-streamed, otherwise the
 //!   file is copied through `Hosted::Digest::Stream::Reader` into
-//!   `Hosted::File::WriteAtomicStream` and an object whose copied bytes no
+//!   `Hosted::File::Writes::WriteAtomicStream` and an object whose copied bytes no
 //!   longer hash to `Digest` is removed.
 //! - `Read(Root, Digest) -> Option<Vec<u8>>`: reads and re-verifies the
 //!   SHA-256; a missing, unreadable or corrupt object is `None` (always a cache
@@ -130,7 +130,7 @@ pub fn Store_In(
 		}
 	}
 
-	crate::File::WriteAtomicBytes::Fn(&At, Bytes).is_ok()
+	crate::File::Writes::WriteAtomicBytes::Fn(&At, Bytes).is_ok()
 }
 
 /// Store the file at `Source` as the verified content-addressed object
@@ -156,7 +156,7 @@ pub fn Store_Path(Root: &Path, Digest: &str, Source: &Path) -> bool {
 
 	let mut Reader = crate::Digest::Stream::Reader::New(File);
 
-	if crate::File::WriteAtomicStream::Fn(&At, &mut Reader).is_err() {
+	if crate::File::Writes::WriteAtomicStream::Fn(&At, &mut Reader).is_err() {
 		return false;
 	}
 
@@ -257,7 +257,7 @@ pub fn Sweep_In(
 			continue;
 		};
 
-		let Stale_Temp = crate::File::WriteAtomicBytes::Is_Temp(Name);
+		let Stale_Temp = crate::File::Writes::WriteAtomicStream::Is_Temp(Name);
 
 		let Canonical = crate::Digest::Is_Canonical::Fn(Name);
 
@@ -296,7 +296,7 @@ pub fn Sweep_Temps(Root: &Path, Grace: Duration) -> u64 {
 	for Each in Entries.flatten() {
 		let Name = Each.file_name();
 
-		if !crate::File::WriteAtomicBytes::Is_Temp(&Name.to_string_lossy()) {
+		if !crate::File::Writes::WriteAtomicStream::Is_Temp(&Name.to_string_lossy()) {
 			continue;
 		}
 

@@ -1,4 +1,4 @@
-//! # Hosted::File::Canonical::Simplified: drop a safe Windows verbatim prefix
+//! # Hosted::File::Reads::Canonical::Simplified: drop a safe Windows verbatim prefix
 //!
 //! ## Contract
 //!

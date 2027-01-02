@@ -1,4 +1,4 @@
-//! # Hosted::File::Canonical::Strip: strip the verbatim disk prefix
+//! # Hosted::File::Reads::Canonical::Strip: strip the verbatim disk prefix
 //!
 //! ## Contract
 //!

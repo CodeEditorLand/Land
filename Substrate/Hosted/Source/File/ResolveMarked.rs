@@ -1,4 +1,4 @@
-//! # Hosted::File::ResolveMarked: pick a directory by marker file
+//! # Hosted::File::Reads::ResolveMarked: pick a directory by marker file
 //!
 //! ## Contract
 //!

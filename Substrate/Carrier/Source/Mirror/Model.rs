@@ -282,7 +282,7 @@ pub struct Label_Set {
 }
 
 /// A zero-argument arrow const returning an object of const references.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone)]
 pub struct Arrow {
 	/// The exported name.
 	pub Name: &'static str,

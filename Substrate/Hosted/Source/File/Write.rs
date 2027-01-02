@@ -1,4 +1,4 @@
-//! # Hosted::File::Write: write text, skipping identical bytes
+//! # Hosted::File::Writes::Write: write text, skipping identical bytes
 //!
 //! ## Contract
 //!

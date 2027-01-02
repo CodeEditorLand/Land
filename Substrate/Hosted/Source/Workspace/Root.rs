@@ -16,7 +16,7 @@
 //!
 //! - Ancestor walk only; it does not canonicalize, read manifests, or treat a
 //!   directory marker as present (`is_file` only). Cargo `[workspace]` detection
-//!   stays in `Hosted::File::Workspace_Root`.
+//!   stays in `Hosted::File::Reads::Workspace_Root`.
 
 /// The one file whose presence marks the Land workspace root.
 pub const MARKER: &str = "pnpm-workspace.yaml";

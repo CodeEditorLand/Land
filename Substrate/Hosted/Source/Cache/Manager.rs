@@ -308,7 +308,7 @@ impl Manager {
 			return Err(Why);
 		}
 
-		if crate::File::Same::Files(&Temp, &At) {
+		if crate::File::Writes::Same::Files(&Temp, &At) {
 			let _ = std::fs::remove_file(&Temp);
 
 			return Ok(());

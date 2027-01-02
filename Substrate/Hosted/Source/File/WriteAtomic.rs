@@ -1,4 +1,4 @@
-//! # Hosted::File::WriteAtomic: write text through a sibling temporary
+//! # Hosted::File::Writes::WriteAtomic: write text through a sibling temporary
 //!
 //! ## Contract
 //!

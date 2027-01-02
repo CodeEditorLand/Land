@@ -1,4 +1,4 @@
-//! # Hosted::File::Transaction: all-or-nothing multi-file atomic write batch
+//! # Hosted::File::Writes::Transaction: all-or-nothing multi-file atomic write batch
 //!
 //! ## Contract
 //!
@@ -7,7 +7,7 @@
 //!   duplicate or nameless targets.
 //! - `Commit(self) -> Result<Report, Failure>`: classifies each queued target
 //!   (identical bytes are `Unchanged`, compared in bounded chunks through
-//!   `Hosted::File::Same`), stages every changed target to a unique sibling
+//!   `Hosted::File::Writes::Same`), stages every changed target to a unique sibling
 //!   temporary file, writes a `Prepared` journal, renames the temporaries over
 //!   their targets in staging order, and only after every rename succeeds
 //!   creates the `.committed` marker (the atomic commit point). Existing
@@ -45,7 +45,7 @@
 //!   prefer the previous state.
 //! - Rollback restores previous bytes from `.bak` files, not previous metadata
 //!   (permissions, timestamps, alternate data streams).
-//! - An unreadable existing target is treated as changed (`File::Same` answers
+//! - An unreadable existing target is treated as changed (`File::Writes::Same` answers
 //!   `false`); the subsequent staging, backup or rename reports any write
 //!   failure.
 //! - `Durable` fsyncs files and (on Unix) parent directories; Windows has no
@@ -356,7 +356,7 @@ impl Transaction {
 		let mut Changed: Vec<usize> = Vec::new();
 
 		// Classify every target independently (symlink/regular-file check plus
-		// bounded-chunk File::Same byte compare); run concurrently on the
+		// bounded-chunk File::Writes::Same byte compare); run concurrently on the
 		// shared Hosted Rayon pool (wasm sequential) and fold in staging order
 		// below so the first failing target and the Changed list match the
 		// sequential pass.
@@ -377,7 +377,7 @@ impl Transaction {
 						));
 					}
 
-					if crate::File::Same::Fn(&Each.Target, &Each.Bytes) {
+					if crate::File::Writes::Same::Fn(&Each.Target, &Each.Bytes) {
 						Classified_Target::Unchanged
 					} else {
 						Classified_Target::Changed

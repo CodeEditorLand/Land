@@ -22,7 +22,7 @@
 //!   record per key under a caller-owned cache root using atomic writes.
 //!   Corrupt, stale or undecodable records are misses, never failures.
 //! - `Machine::Emit::<D>(&input)` derives once and writes `D::Artifacts` only
-//!   when bytes differ, through `Hosted::File::WriteAtomic`. A cache hit still
+//!   when bytes differ, through `Hosted::File::Writes::WriteAtomic`. A cache hit still
 //!   emits (no-op when the files already match).
 //! - `Machine::Check::<D>(&input)` derives once and compares `D::Artifacts`
 //!   with the bytes on disk without writing; each returned `Emitted.Changed`
@@ -774,7 +774,7 @@ impl Store for FileStore {
 			format!("derivation cache record is not UTF-8: {Why}")
 		})?;
 
-		crate::File::WriteAtomic::Fn(&Path, Text)
+		crate::File::Writes::WriteAtomic::Fn(&Path, Text)
 	}
 
 	fn Remove(&self, Domain: &str, Input: &Key) -> Result<(), String> {
@@ -1220,7 +1220,7 @@ impl Machine {
 		// One all-or-nothing batch: unchanged artifacts are skipped, changed
 		// artifacts are staged to sibling temporaries and committed together;
 		// a failure rolls every destination back to its previous bytes.
-		let mut Transaction = crate::File::Transaction::Transaction::New();
+		let mut Transaction = crate::File::Writes::Transaction::Transaction::New();
 
 		for Each in &Artifacts {
 			Transaction
@@ -1238,7 +1238,7 @@ impl Machine {
 			.map(|(Each, Entry)| {
 				Emitted {
 					Path: Each.Path,
-					Changed: crate::File::Transaction::Entry_State::Committed
+					Changed: crate::File::Writes::Transaction::Entry_State::Committed
 						== Entry.State,
 				}
 			})

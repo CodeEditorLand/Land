@@ -14,7 +14,7 @@
 //!   script error-count guard through `Stage::Source::Checked::Fn`.
 //! - `Write(At, Text, Producer) -> Contract::Result::ContractResultType<bool>`
 //!   and `Write_Checked::Fn(At, Text, Validate, Producer)`: form, then write
-//!   through `Hosted::File::WriteChanged::Fn`; the answer is whether the bytes
+//!   through `Hosted::File::Writes::WriteChanged::Fn`; the answer is whether the bytes
 //!   changed.
 //! - `Write` with `LAND_REACTOR_BUILD=1` consults the content-addressed
 //!   `Cache`: a hit (same output path, exact input bytes, producer, inliner
@@ -36,7 +36,7 @@
 //!   and the default (unset/zero) worker count use the unchanged sequential
 //!   loop. Output bytes are identical for every worker count.
 //! - `MUST` write only when the final bytes differ from the file on disk
-//!   (mechanism: `Hosted::File::WriteChanged::Fn`).
+//!   (mechanism: `Hosted::File::Writes::WriteChanged::Fn`).
 //! - `MUST` stamp provenance automatically so no emitter passes its own banner
 //!   (mechanism: `Form::Stamp::Fn`, `Hosted::Provenance`).
 //! - `MUST` type-check a `.ts` result through the shared

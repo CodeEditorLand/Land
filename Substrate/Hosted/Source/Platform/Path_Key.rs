@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Fn(<Path>) -> String`: returns one comparison key for a local filesystem
-//!   path. An existing path is resolved through `File::Canonical::Resolve`, so
+//!   path. An existing path is resolved through `File::Reads::Canonical::Resolve`, so
 //!   junctions, symlinks, Windows 8.3 short names and drive-letter casing
 //!   collapse to the physical path; a missing path resolves its longest
 //!   existing ancestor and appends the remaining components.
@@ -45,7 +45,7 @@ fn Resolve_Nearest(At: &Path) -> PathBuf {
 	let mut Tail: Vec<OsString> = Vec::new();
 
 	loop {
-		if let Ok(Real) = crate::File::Canonical::Resolve(Existing) {
+		if let Ok(Real) = crate::File::Reads::Canonical::Resolve(Existing) {
 			let mut Out = Real;
 
 			for Name in Tail.iter().rev() {

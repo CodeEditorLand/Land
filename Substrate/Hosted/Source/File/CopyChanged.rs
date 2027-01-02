@@ -1,10 +1,10 @@
-//! # Hosted::File::CopyChanged: stream a file over a target only when bytes differ
+//! # Hosted::File::Writes::CopyChanged: stream a file over a target only when bytes differ
 //!
 //! ## Contract
 //!
 //! - `Fn(<From>, <To>) -> Result<bool, Fault>`: copies `<From>` to `<To>` in
 //!   bounded chunks when their bytes differ; creates `<To>`'s parent directory,
-//!   writes through `Hosted::File::WriteAtomicStream` (unique sibling
+//!   writes through `Hosted::File::Writes::WriteAtomicStream` (unique sibling
 //!   temporary, atomic rename) and returns `true` when the target changed and
 //!   `false` when the target already holds the identical bytes (left untouched,
 //!   mtime preserved). An unreadable or absent target counts as different. An
@@ -95,7 +95,7 @@ fn Copy(From: &Path, To: &Path, Utf8: bool) -> Result<bool, Fault> {
 	let mut Reader =
 		Copy_Reader { Inner: File, Utf8: Utf8.then(Utf8_Stream::New) };
 
-	match crate::File::WriteAtomicStream::Fn(To, &mut Reader) {
+	match crate::File::Writes::WriteAtomicStream::Fn(To, &mut Reader) {
 		Ok(_) => {
 			if !Target_Existed {
 				if let Some(Permissions) = Source_Permissions {

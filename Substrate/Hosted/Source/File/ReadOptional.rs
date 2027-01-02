@@ -1,4 +1,4 @@
-//! # Hosted::File::ReadOptional: read UTF-8 text, `None` when unreadable
+//! # Hosted::File::Reads::ReadOptional: read UTF-8 text, `None` when unreadable
 //!
 //! ## Contract
 //!

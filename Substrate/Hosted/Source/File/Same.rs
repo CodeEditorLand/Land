@@ -1,4 +1,4 @@
-//! # Hosted::File::Same: bounded chunk comparison of a file against bytes
+//! # Hosted::File::Writes::Same: bounded chunk comparison of a file against bytes
 //!
 //! ## Contract
 //!

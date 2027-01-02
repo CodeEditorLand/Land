@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `File::WriteAtomic::Fn` MUST create missing parents, replace an existing
+//! - `File::Writes::WriteAtomic::Fn` MUST create missing parents, replace an existing
 //!   target, leave no temporary sibling behind and report a blocked parent as
 //!   `Err` naming the failing path.
 
-/// `File::WriteAtomic::Fn` persists through a sibling temporary, replaces an
+/// `File::Writes::WriteAtomic::Fn` persists through a sibling temporary, replaces an
 /// existing target and reports a blocked parent without leaving temporaries.
 #[test]
 fn Fn() {
@@ -14,14 +14,14 @@ fn Fn() {
 
 	let At = Root.join("nested").join("settings.json");
 
-	assert!(Hosted::File::WriteAtomic::Fn(&At, "{\"first\":1}").is_ok());
+	assert!(Hosted::File::Writes::WriteAtomic::Fn(&At, "{\"first\":1}").is_ok());
 
 	assert_eq!(
 		std::fs::read_to_string(&At).expect("read first"),
 		"{\"first\":1}"
 	);
 
-	assert!(Hosted::File::WriteAtomic::Fn(&At, "{\"second\":2}").is_ok());
+	assert!(Hosted::File::Writes::WriteAtomic::Fn(&At, "{\"second\":2}").is_ok());
 
 	assert_eq!(
 		std::fs::read_to_string(&At).expect("read second"),
@@ -42,7 +42,7 @@ fn Fn() {
 
 	let Impossible = Blocked.join("child.txt");
 
-	let Error = Hosted::File::WriteAtomic::Fn(&Impossible, "text")
+	let Error = Hosted::File::Writes::WriteAtomic::Fn(&Impossible, "text")
 		.expect_err("a file cannot be a parent directory");
 
 	assert!(

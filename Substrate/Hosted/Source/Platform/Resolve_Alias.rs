@@ -4,7 +4,7 @@
 //!
 //! - `Fn(<Path>) -> io::Result<PathBuf>`: resolves an existing path through the
 //!   OS real-path call and simplifies a safe Windows verbatim disk prefix
-//!   through `File::Canonical::Resolve`. Junctions, symlinks, 8.3 short names
+//!   through `File::Reads::Canonical::Resolve`. Junctions, symlinks, 8.3 short names
 //!   and drive-letter casing collapse to the physical spelling; an unresolvable
 //!   path returns the OS error instead of the original spelling.
 //! - `Same(<Left>, <Right>) -> bool`: true only when both paths resolve and
@@ -17,11 +17,11 @@
 //!   compare a not-yet-created path through its longest existing ancestor.
 //! - A UNC verbatim path, reserved device name, trailing dot/space or path over
 //!   the legacy Windows length limit keeps its verbatim prefix when the regular
-//!   form would name a different file (see `File::Canonical`).
+//!   form would name a different file (see `File::Reads::Canonical`).
 
 /// Resolves `At` to its physical path, simplifying a safe verbatim prefix.
 pub fn Fn(At: &Path) -> std::io::Result<PathBuf> {
-	crate::File::Canonical::Resolve(At)
+	crate::File::Reads::Canonical::Resolve(At)
 }
 
 /// Whether `Left` and `Right` both resolve and name the same path.

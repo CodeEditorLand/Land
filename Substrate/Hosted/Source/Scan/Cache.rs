@@ -808,7 +808,7 @@ pub fn Ensure_Bound(Path: &Path) -> bool {
 		return true;
 	}
 
-	if let Some(Root) = crate::File::Workspace_Root::Fn(Path) {
+	if let Some(Root) = crate::File::Reads::Workspace_Root::Fn(Path) {
 		Bind(&Root);
 
 		return true;

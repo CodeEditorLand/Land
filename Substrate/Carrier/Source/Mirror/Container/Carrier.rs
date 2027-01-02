@@ -50,7 +50,7 @@ pub fn Module() -> Model::Module {
 				"Sort",
 				"/** Sort indexes carriers. */",
 				vec![],
-				Union(Sort_Labels().iter().map(|Each| Literal(Each)).collect()),
+				Union(Sort_Labels().into_iter().map(|Each| Literal(Each)).collect()),
 			),
 			Declare_Alias("EntitySort", "/** Entity sort marker. */", vec![], Literal("Entity")),
 			Declare_Alias("UniverseSort", "/** Universe sort marker. */", vec![], Literal("Universe")),

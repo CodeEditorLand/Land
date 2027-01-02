@@ -32,7 +32,7 @@
 //!   record deterministically.
 //! - `Render_Trace`, `Parse_Trace`, `Write_Trace`, `Read_Trace`: the one
 //!   structured stage-trace format (canonical JSON lines of `Record`), read and
-//!   written through `Hosted::File::WriteAtomic`/`Hosted::File::Read`.
+//!   written through `Hosted::File::Writes::WriteAtomic`/`Hosted::File::Reads::Read`.
 //!   `Parse_Trace` skips blank and non-object diagnostic lines (for example
 //!   cargo output captured beside stderr telemetry) and refuses malformed
 //!   object lines.
@@ -804,12 +804,12 @@ pub fn Write_Trace(
 
 	Records: &[Record],
 ) -> Result<(), String> {
-	crate::File::WriteAtomic::Fn(At, &Render_Trace(Records))
+	crate::File::Writes::WriteAtomic::Fn(At, &Render_Trace(Records))
 }
 
 /// Read one structured stage trace through the shared file owner.
 pub fn Read_Trace(At: &std::path::Path) -> Result<Vec<Record>, String> {
-	let Text = crate::File::Read::Fn(At)?;
+	let Text = crate::File::Reads::Read::Fn(At)?;
 
 	Parse_Trace(&Text)
 }

@@ -19,7 +19,7 @@
 //!   missing-key record is `None` (a corrupt summary is ignored, never
 //!   trusted).
 //! - `Write(Root, &Struct) -> bool`: atomically writes the record through
-//!   `Hosted::File::WriteAtomicBytes`; best effort (`false` on failure).
+//!   `Hosted::File::Writes::WriteAtomicBytes`; best effort (`false` on failure).
 //! - `Record(Root, Label, Last) -> bool`: reads the previous summary (or starts
 //!   fresh), increments `Collects`, stamps `Updated`, copies the current
 //!   `Usage::Scan(Root)` sizes and `Last` counts, then writes.
@@ -255,7 +255,7 @@ pub fn Read(Root: &Path) -> Option<CacheMetadata> {
 
 /// Atomically write the summary; best effort.
 pub fn Write(Root: &Path, Value: &CacheMetadata) -> bool {
-	crate::File::WriteAtomicBytes::Fn(&Path(Root), Value.Encode().as_bytes())
+	crate::File::Writes::WriteAtomicBytes::Fn(&Path(Root), Value.Encode().as_bytes())
 		.is_ok()
 }
 

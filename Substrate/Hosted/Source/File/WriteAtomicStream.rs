@@ -1,4 +1,4 @@
-//! # Hosted::File::WriteAtomicStream: stream a reader through a sibling temporary
+//! # Hosted::File::Writes::WriteAtomicStream: stream a reader through a sibling temporary
 //!
 //! ## Contract
 //!

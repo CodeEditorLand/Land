@@ -155,7 +155,7 @@ impl Context {
 	pub(super) fn Of() -> Option<Self> {
 		let CWD = std::env::current_dir().ok()?;
 
-		let Workspace = Hosted::File::Workspace_Root::Fn(&CWD)
+		let Workspace = Hosted::File::Reads::Workspace_Root::Fn(&CWD)
 			.unwrap_or_else(|| CWD.clone());
 
 		let Dir = Hosted::Cache::Layout::Resolve(

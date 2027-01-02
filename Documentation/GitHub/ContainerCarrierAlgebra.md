@@ -219,9 +219,10 @@ hand-authored file/module/declaration inventory (`MigrationEntry::Struct`,
   `Migration::Registry::MigrationSummary::Struct::Of` and
   `Migration::CuratedEntry::Struct::Is_Renamed` (no copied counts). Derived
   file/module/declaration/test inventory is supplied as `Inventory::Snapshot`
-  from the canonical `Maintain.SourceInventory` derivation
-  (`Element/Maintain/Configuration/Source/Derivation/SourceInventory/`, published
-  as the compact `SourceInventory` kind in
+  from the canonical `Maintain.SourceInventory` owner
+  (`Element/Maintain/Configuration/Source/Derivation/SourceInventory/`; validators
+  derive the in-memory snapshot, while the explicit `SourceInventory` CLI cache
+  persists the compact `SourceInventory` kind in
   `Target/Knowledge.redb#DerivedSourceInventory`); `MigrationRegistry::Join`
   and `Rename::Propagation_Map` join curated rows with that snapshot, unresolved
   curated rows fail the join unless `Removed`/`Deprecated`, and derived-only
@@ -322,8 +323,7 @@ The canonical framework models live in `Substrate/Carrier/Source/`:
   `Contract_Required_Laws`, `Closed_Family_Contract_Rows`,
   `Functionality_Contract_Rows`, `Contract_Law_Rows`, `Contract_Coverage`,
   `Contract_Law_Coverage`, `Assert_Contract_Coverage`; Maintain validator
-  `functionality-registry` and derivation gate `FunctionalityRegistryCheck`
-  enforce it.
+  `functionality-registry` enforces it.
 - `TermModel.rs`: `Term` syntax (`Var`, `Record`, `Rel`, `Facet`, `Channel`,
   `Hole`, `Atom`, `Abs`, `Apply`, `Pair`, `Left`, `Right`, `Product`,
   `Coproduct`, `Quote`, `Reflect`, `Effect`, `Rewrite`, `Proof`), `Interpret` ->
@@ -359,14 +359,12 @@ The canonical framework models live in `Substrate/Carrier/Source/`:
   `Project_Surface_Inventory`, `Project_Surface_Facts`,
   `Project_Codegen_Services`, `Project_Packages`, `Project_Crates`,
   `Catalog_From_Root`; `Surface::Functionality` adds `Family_Of_Kind`.
-  `Derivation::Functionality` publishes the FunctionalityRegistry rows as the
-  canonical `Store::Derived::Kind::FunctionalityRegistry` Derived kind
-  (`DerivedFunctionalityRegistry`, schema
-  `Land.Derived.FunctionalityRegistry/2`) and emits the typed Rust/TypeScript
-  projections
+  `Derivation::Functionality` builds the Functionality rows in memory (no
+  `Store::Derived::Kind::FunctionalityRegistry` kind or persistence) and emits
+  the typed Rust/TypeScript projections
   (`Element/Maintain/Configuration/Generated/FunctionalityRegistry.rs` / `.ts`)
-  from the same rows; `functionality-registry` / `FunctionalityRegistryCheck`
-  validate the derived rows and the persisted rows against the catalog.
+  from those rows; validator `functionality-registry` validates the catalog,
+  claims, anchors, closed labels and Container measurement.
 - Element domain rows: Air `ApplicationState::RequestStatus` is
   `RequestStatusRow` (Kind `AirRequestStatus`, `NoticeID = RequestID`, columns
   `RequestID`/`Service`/`StartedAt`/`Status`/`Progress`), and the

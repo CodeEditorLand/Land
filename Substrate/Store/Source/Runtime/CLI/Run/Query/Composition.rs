@@ -49,7 +49,7 @@ pub fn Fn(Arguments: &[String]) {
 
 	let Path = std::path::Path::new(&Arguments[3]);
 
-	let Changed = !Hosted::File::Same::Fn(Path, Text.as_bytes());
+	let Changed = !Hosted::File::Writes::Same::Fn(Path, Text.as_bytes());
 
 	if Changed {
 		if let Err(Why) = std::fs::write(Path, &Text) {

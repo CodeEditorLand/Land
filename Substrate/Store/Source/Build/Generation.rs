@@ -33,7 +33,7 @@
 //!   to the caller's `Stage` (Maintain's codegen stage uses
 //!   `Eliminate::Stage::Emit::Form::Checked::Fn`,
 //!   `Codegen::Engine::Table::ValidateAt::Fn` and `TypeCheck::Gate`, and
-//!   `Hosted::File::WriteChanged::Fn`).
+//!   `Hosted::File::Writes::WriteChanged::Fn`).
 //! - Does not own the artifact's typed input or renderer; `Artifact::Kind` is
 //!   supplied by the generator.
 //! - A dry run maps a changed comparison to `Unchanged` because no write

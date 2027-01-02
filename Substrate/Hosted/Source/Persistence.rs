@@ -26,7 +26,7 @@
 //!   `<path>.json.corrupted.<millis>` backup sibling before returning the
 //!   serialization error. `Load_Or_Default` yields an empty record on failure.
 //! - `Save(Entries)` validates the entries against the declared schema and
-//!   atomically writes the versioned record through `Hosted::File::WriteAtomic`
+//!   atomically writes the versioned record through `Hosted::File::Writes::WriteAtomic`
 //!   (unique sibling temporary and rename), sets `updated` and emits typed
 //!   `Change::Event` notifications for every key that was set or cleared
 //!   relative to the last loaded or saved snapshot.
@@ -50,7 +50,7 @@
 //!
 //! ## Limits
 //!
-//! - `Hosted::File::WriteAtomic` does not fsync the temporary file or parent
+//! - `Hosted::File::Writes::WriteAtomic` does not fsync the temporary file or parent
 //!   directory; power-loss durability is not guaranteed.
 //! - Atomic writes are serialized per path within this process only; external
 //!   writers that bypass `Store` are not coordinated.

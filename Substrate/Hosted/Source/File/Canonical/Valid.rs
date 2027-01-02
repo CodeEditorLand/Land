@@ -1,4 +1,4 @@
-//! # Hosted::File::Canonical::Valid: whether a component is regular-safe
+//! # Hosted::File::Reads::Canonical::Valid: whether a component is regular-safe
 //!
 //! ## Contract
 //!

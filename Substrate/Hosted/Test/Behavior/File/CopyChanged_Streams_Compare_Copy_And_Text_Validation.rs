@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `File::CopyChanged::Fn` MUST copy a large multi-chunk file
+//! - `File::Writes::CopyChanged::Fn` MUST copy a large multi-chunk file
 //!   byte-identically to an absent target, report `false` and leave an
 //!   identical target untouched (mtime preserved), replace differing bytes
 //!   atomically, and report a missing source as `Fault::Read`.
-//! - `File::CopyChanged::Text` MUST copy UTF-8 text byte-identically across a
+//! - `File::Writes::CopyChanged::Text` MUST copy UTF-8 text byte-identically across a
 //!   multi-byte character split at the 64 KiB chunk boundary, report `false`
 //!   for identical text, refuse invalid UTF-8 as `Fault::Not_Utf8` while
 //!   leaving the existing target untouched, and never normalize newlines.
@@ -28,7 +28,7 @@ fn Fn() {
 	std::fs::write(&Source, &Bytes).unwrap();
 
 	assert!(
-		Hosted::File::CopyChanged::Fn(&Source, &Target).expect("first copy"),
+		Hosted::File::Writes::CopyChanged::Fn(&Source, &Target).expect("first copy"),
 		"an absent target is copied"
 	);
 
@@ -48,7 +48,7 @@ fn Fn() {
 	let Before = std::fs::metadata(&Target).unwrap().modified().unwrap();
 
 	assert!(
-		!Hosted::File::CopyChanged::Fn(&Source, &Target)
+		!Hosted::File::Writes::CopyChanged::Fn(&Source, &Target)
 			.expect("identical copy"),
 		"identical bytes report unchanged"
 	);
@@ -66,15 +66,15 @@ fn Fn() {
 	std::fs::write(&Source, &Changed).unwrap();
 
 	assert!(
-		Hosted::File::CopyChanged::Fn(&Source, &Target).expect("changed copy"),
+		Hosted::File::Writes::CopyChanged::Fn(&Source, &Target).expect("changed copy"),
 		"differing bytes report changed"
 	);
 
 	assert_eq!(std::fs::read(&Target).expect("changed target"), Changed);
 
 	assert!(matches!(
-		Hosted::File::CopyChanged::Fn(&Root.join("missing.bin"), &Target),
-		Err(Hosted::File::CopyChanged::Fault::Read { .. })
+		Hosted::File::Writes::CopyChanged::Fn(&Root.join("missing.bin"), &Target),
+		Err(Hosted::File::Writes::CopyChanged::Fault::Read { .. })
 	));
 
 	// Text: a two-byte character split across the 64 KiB chunk boundary.
@@ -91,7 +91,7 @@ fn Fn() {
 	std::fs::write(&Text_Source, &Text_Bytes).unwrap();
 
 	assert!(
-		Hosted::File::CopyChanged::Text(&Text_Source, &Text_Target)
+		Hosted::File::Writes::CopyChanged::Text(&Text_Source, &Text_Target)
 			.expect("text copy"),
 		"text is copied"
 	);
@@ -103,7 +103,7 @@ fn Fn() {
 	);
 
 	assert!(
-		!Hosted::File::CopyChanged::Text(&Text_Source, &Text_Target)
+		!Hosted::File::Writes::CopyChanged::Text(&Text_Source, &Text_Target)
 			.expect("identical text copy"),
 		"identical text reports unchanged"
 	);
@@ -116,8 +116,8 @@ fn Fn() {
 
 	std::fs::write(&Existing, b"keep").unwrap();
 
-	match Hosted::File::CopyChanged::Text(&Invalid, &Existing) {
-		Err(Hosted::File::CopyChanged::Fault::Not_Utf8 { Why, .. }) => {
+	match Hosted::File::Writes::CopyChanged::Text(&Invalid, &Existing) {
+		Err(Hosted::File::Writes::CopyChanged::Fault::Not_Utf8 { Why, .. }) => {
 			assert!(Why.contains("invalid utf-8 sequence"), "{Why}");
 		},
 
@@ -131,7 +131,7 @@ fn Fn() {
 	);
 
 	assert!(
-		Hosted::File::CopyChanged::Fn(&Invalid, &Existing).expect("byte copy"),
+		Hosted::File::Writes::CopyChanged::Fn(&Invalid, &Existing).expect("byte copy"),
 		"the byte copy accepts any bytes"
 	);
 
@@ -145,17 +145,17 @@ fn Fn() {
 	std::fs::copy(&Source, &Same_Sibling).unwrap();
 
 	assert!(
-		Hosted::File::Same::Files(&Source, &Same_Sibling),
+		Hosted::File::Writes::Same::Files(&Source, &Same_Sibling),
 		"identical files compare equal"
 	);
 
 	assert!(
-		!Hosted::File::Same::Files(&Source, &Target),
+		!Hosted::File::Writes::Same::Files(&Source, &Target),
 		"differing files are not equal"
 	);
 
 	assert!(
-		!Hosted::File::Same::Files(&Source, &Root.join("missing-compare.bin")),
+		!Hosted::File::Writes::Same::Files(&Source, &Root.join("missing-compare.bin")),
 		"a missing side is not equal"
 	);
 
@@ -196,7 +196,7 @@ fn CopyChanged_New_Target_Inherits_Source_Permissions_And_Existing_Keeps_Target_
 	std::fs::set_permissions(&Source, std::fs::Permissions::from_mode(0o755))
 		.unwrap();
 
-	assert!(Hosted::File::CopyChanged::Fn(&Source, &Target).expect("new copy"));
+	assert!(Hosted::File::Writes::CopyChanged::Fn(&Source, &Target).expect("new copy"));
 
 	assert_eq!(
 		std::fs::metadata(&Target).unwrap().permissions().mode() & 0o777,
@@ -210,7 +210,7 @@ fn CopyChanged_New_Target_Inherits_Source_Permissions_And_Existing_Keeps_Target_
 	std::fs::write(&Source, b"#!/bin/sh\necho changed\n").unwrap();
 
 	assert!(
-		Hosted::File::CopyChanged::Fn(&Source, &Target).expect("changed copy")
+		Hosted::File::Writes::CopyChanged::Fn(&Source, &Target).expect("changed copy")
 	);
 
 	assert_eq!(
@@ -240,8 +240,8 @@ fn Text_Refuses_Large_Invalid_Utf8_At_Absolute_Index() {
 
 	std::fs::write(&Target, b"keep").unwrap();
 
-	match Hosted::File::CopyChanged::Text(&Source, &Target) {
-		Err(Hosted::File::CopyChanged::Fault::Not_Utf8 { Why, .. }) => {
+	match Hosted::File::Writes::CopyChanged::Text(&Source, &Target) {
+		Err(Hosted::File::Writes::CopyChanged::Fault::Not_Utf8 { Why, .. }) => {
 			assert!(
 				Why.contains("from index 190000"),
 				"absolute UTF-8 index must span chunks: {Why}"

@@ -2,16 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `File::Canonical::Fn` MUST drop a Windows `\\?\` verbatim disk prefix and
+//! - `File::Reads::Canonical::Fn` MUST drop a Windows `\\?\` verbatim disk prefix and
 //!   MUST still fall back to the original path when canonicalisation fails.
 
-/// `File::Canonical::Fn` drops a Windows verbatim disk prefix and falls back
+/// `File::Reads::Canonical::Fn` drops a Windows verbatim disk prefix and falls back
 /// to the original path when canonicalisation fails.
 #[test]
 fn Fn() {
 	let Root = crate::Support::Root::Fn("HostedCanonical");
 
-	let At = Hosted::File::Canonical::Fn(&Root);
+	let At = Hosted::File::Reads::Canonical::Fn(&Root);
 
 	#[cfg(windows)]
 	{
@@ -28,7 +28,7 @@ fn Fn() {
 
 	let Missing = Root.join("missing");
 
-	assert_eq!(Hosted::File::Canonical::Fn(&Missing), Missing);
+	assert_eq!(Hosted::File::Reads::Canonical::Fn(&Missing), Missing);
 
 	let _ = std::fs::remove_dir_all(&Root);
 }

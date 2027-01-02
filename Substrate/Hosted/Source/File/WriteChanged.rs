@@ -1,9 +1,9 @@
-//! # Hosted::File::WriteChanged: write text and report change
+//! # Hosted::File::Writes::WriteChanged: write text and report change
 //!
 //! ## Contract
 //!
 //! - `Fn(<Path>, <Text>) -> Result<bool, String>`: creates parent directories
-//!   and writes `Text` to `Path` through `Hosted::File::WriteAtomicBytes::Fn`
+//!   and writes `Text` to `Path` through `Hosted::File::Writes::WriteAtomicBytes::Fn`
 //!   (unique sibling temporary + rename) when the bytes differ; answers whether
 //!   the file changed.
 //! - `MUST` answer `true` when the bytes changed, `false` when they matched

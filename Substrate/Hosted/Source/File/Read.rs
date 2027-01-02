@@ -1,4 +1,4 @@
-//! # Hosted::File::Read: read a file as UTF-8 text
+//! # Hosted::File::Reads::Read: read a file as UTF-8 text
 //!
 //! ## Contract
 //!

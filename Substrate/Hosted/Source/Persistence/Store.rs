@@ -8,7 +8,7 @@
 //! - `Load` reads and migrates the record under the per-store write gate,
 //!   returning `Missing` for an absent file and writing a timestamped
 //!   `.json.corrupted.<millis>` backup before a parse failure is returned.
-//! - `Save` writes the versioned record through `Hosted::File::WriteAtomic`,
+//! - `Save` writes the versioned record through `Hosted::File::Writes::WriteAtomic`,
 //!   updates the last-known entries and broadcasts one `Change::Event` per
 //!   changed or cleared key.
 //! - `Modify(Apply)` runs one atomic load-modify-write under the per-store
@@ -539,7 +539,7 @@ impl Inner {
 			}
 		})?;
 
-		crate::File::WriteAtomic::Fn(&self.Path, &Text).map_err(|Cause| {
+		crate::File::Writes::WriteAtomic::Fn(&self.Path, &Text).map_err(|Cause| {
 			Error::FileSystemIO {
 				Description: format!(
 					"write persisted record '{}': {Cause}",
@@ -622,7 +622,7 @@ fn Backup(Path: &Path, Content: &str) {
 
 	let BackupPath = Path.with_extension(format!("json.corrupted.{Millis}"));
 
-	if let Err(Why) = crate::File::WriteAtomic::Fn(&BackupPath, Content) {
+	if let Err(Why) = crate::File::Writes::WriteAtomic::Fn(&BackupPath, Content) {
 		crate::BestEffort_Stderr!(
 			"persistence corruption backup {}: {Why}\n",
 			BackupPath.display()

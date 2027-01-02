@@ -2,7 +2,7 @@
 
 /// Write `Text` to `At` when the bytes differ.
 pub(super) fn Fn(At: &Path, Text: &str) -> Result::ContractResultType<bool> {
-	Hosted::File::WriteChanged::Fn(At, Text).map_err(|Why| {
+	Hosted::File::Writes::WriteChanged::Fn(At, Text).map_err(|Why| {
 		crate::Contract::Error::ContractErrorEnum::Write {
 			Path: At.display().to_string(),
 

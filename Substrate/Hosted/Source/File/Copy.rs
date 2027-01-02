@@ -1,4 +1,4 @@
-//! # Hosted::File::Copy: copy a file, creating the destination parent
+//! # Hosted::File::Writes::Copy: copy a file, creating the destination parent
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Hosted::File::Canonical::Reserved: reserved DOS device names
+//! # Hosted::File::Reads::Canonical::Reserved: reserved DOS device names
 //!
 //! ## Contract
 //!

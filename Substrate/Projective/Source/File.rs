@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Write::Fn(<Dir>, <File>, <Text>)` MUST write `<Dir>/Model/<File>` through
-//!   `Hosted::File::WriteChanged::Fn` and MUST refuse an empty file name.
+//!   `Hosted::File::Writes::WriteChanged::Fn` and MUST refuse an empty file name.
 //! - `Gate::Fn(<Dir>, <File>, <Expected>)` MUST refuse a missing or stale
 //!   projection and MUST name both digests.
 //! - `Digest_Of::Fn(<Text>)` MUST delegate to

@@ -1,4 +1,4 @@
-//! # Hosted::File::Ensure: create a directory and its parents
+//! # Hosted::File::Writes::Ensure: create a directory and its parents
 //!
 //! ## Contract
 //!

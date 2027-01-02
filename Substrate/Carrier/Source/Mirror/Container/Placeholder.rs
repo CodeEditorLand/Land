@@ -109,7 +109,7 @@ fn Unresolved() -> Vec<&'static str> {
 		.map(|Each| *Each)
 		.filter(|Each| {
 			matches!(
-				Each,
+				*Each,
 				crate::PlaceholderState::Enum::Missing
 					| crate::PlaceholderState::Enum::Stub
 					| crate::PlaceholderState::Enum::Unresolved

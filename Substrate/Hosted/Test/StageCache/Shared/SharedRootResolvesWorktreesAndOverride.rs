@@ -39,7 +39,7 @@ fn Fn() {
 	)
 	.expect("gitdir pointer");
 
-	let Main = Hosted::File::Canonical::Fn(&Main);
+	let Main = Hosted::File::Reads::Canonical::Fn(&Main);
 
 	let Expected = Main.join("Target").join("build-reactor");
 

@@ -7,7 +7,7 @@
 //!   (compact), plus `Field` (string-field extraction from parsed values).
 //! - `MUST` refuse unreadable, unparsable or unwritable JSON as `Err(String)`
 //!   (mechanism: `Result`).
-//! - `MUST` write through `File::Write`, which skips bytes that are already
+//! - `MUST` write through `File::Writes::Write`, which skips bytes that are already
 //!   identical (mechanism: `Write::Fn`/`WriteText::Fn`).
 //!
 //! ## Limits

@@ -1,4 +1,4 @@
-//! # Hosted::File::Canonical: canonicalise with fallback
+//! # Hosted::File::Reads::Canonical: canonicalise with fallback
 //!
 //! ## Contract
 //!

@@ -54,7 +54,7 @@
 //! - Product naming schemes (update asset names, VS Code target platforms) stay
 //!   with their owners and derive from these constants.
 //! - The runtime compatibility helpers are synchronous and filesystem-local;
-//!   they do not replace `File::Transaction` rollback journals or the redb
+//!   they do not replace `File::Writes::Transaction` rollback journals or the redb
 //!   store lock retry in `Tabular::Storage::Open::Lock::Retry`.
 
 pub mod OS;

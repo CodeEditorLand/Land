@@ -12,7 +12,7 @@
 //!   newline.
 //! - `JSON::Field::{Str, Strings, Strings_Of, String_Map}` MUST extract string
 //!   fields without panicking on a missing or mistyped field.
-//! - `JSON::Read::Fn` and `File::Read::Fn` MUST name the failing path in their
+//! - `JSON::Read::Fn` and `File::Reads::Read::Fn` MUST name the failing path in their
 //!   error text so a bad file is identifiable from the message alone.
 //!
 //! ## Limits
@@ -49,7 +49,7 @@ fn Fn() {
 		Some("hosted")
 	);
 
-	assert!(File::Read::Fn(&File).unwrap().contains('\n'));
+	assert!(File::Reads::Read::Fn(&File).unwrap().contains('\n'));
 
 	assert!(JSON::ReadOptional::Fn(&Root.join("missing.json")).is_none());
 
@@ -74,7 +74,7 @@ fn Fn() {
 		"JSON read error must name the path and operation: {Parse_Error}"
 	);
 
-	let Read_Error = File::Read::Fn(&Root.join("missing.json")).unwrap_err();
+	let Read_Error = File::Reads::Read::Fn(&Root.join("missing.json")).unwrap_err();
 
 	assert!(
 		Read_Error.contains("missing.json"),
@@ -111,7 +111,7 @@ fn Fn() {
 
 	JSON::WriteText::Fn(&TextFile, &serde_json::json!({ "a": 1 })).unwrap();
 
-	assert_eq!(File::Read::Fn(&TextFile).unwrap(), "{\"a\":1}");
+	assert_eq!(File::Reads::Read::Fn(&TextFile).unwrap(), "{\"a\":1}");
 
 	let _ = std::fs::remove_dir_all(&Root);
 }

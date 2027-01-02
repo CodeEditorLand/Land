@@ -19,7 +19,7 @@
 
 use std::path::{Path, PathBuf};
 
-use Hosted::File::Transaction::{
+use Hosted::File::Writes::Transaction::{
 	Entry_State,
 	Is_Leftover_Name,
 	Journal_Schema,

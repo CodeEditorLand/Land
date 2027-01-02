@@ -132,7 +132,7 @@
 //!   `Watch::{Session::Session, Event::Event,
 //!   Adapter, Kind::Kind, Submit_Outcome::Submit_Outcome, Tick_Outcome::Tick_Outcome}`, `Persistence::{Store,
 //!   Record, Schema, Options, Error, Change}`, `Remap::{Layout, Entry, Project,
-//!   Verified, StructuralProof, ...}`, `File::{Port, Transaction}`,
+//!   Verified, StructuralProof, ...}`, `File::{Port, Writes::Transaction}`,
 //!   `Object::{Registry, Key, Owner, Entry, Dom, Rejection}`, `Time::{Scope,
 //!   Sleep, System_Clock, Manual_Clock, Snapshot, ...}`, `Platform::{Process,
 //!   Memory}`, `Digest::{Stream, Rows, Fnv64}`, `Boundary::{Decode, Encode,
@@ -163,7 +163,7 @@
 //! - `Persistence` owns the one typed versioned record persistence layer
 //!   (`Record`, `Migration`, `Options`, `Change`, `Error`, `Store`): schema and
 //!   version envelope with legacy bare-map migration, atomic writes through
-//!   `File::WriteAtomic`, corruption backups, shared per-path stores, coalesced
+//!   `File::Writes::WriteAtomic`, corruption backups, shared per-path stores, coalesced
 //!   debounced flush with generation ordering, and committed key-level change
 //!   notifications.
 //! - `Glob` owns the shared wildcard matchers (`Compile` linear-time tables,

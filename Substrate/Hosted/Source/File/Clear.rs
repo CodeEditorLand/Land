@@ -1,4 +1,4 @@
-//! # Hosted::File::Clear: empty a directory
+//! # Hosted::File::Writes::Clear: empty a directory
 //!
 //! ## Contract
 //!

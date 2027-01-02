@@ -520,12 +520,12 @@ impl Report {
 
 	/// Write the report atomically through the shared file owner.
 	pub fn Write(&self, At: &std::path::Path) -> Result<(), String> {
-		crate::File::WriteAtomic::Fn(At, &self.Render_JSON())
+		crate::File::Writes::WriteAtomic::Fn(At, &self.Render_JSON())
 	}
 
 	/// Read and parse one report through the shared file owner.
 	pub fn Read(At: &std::path::Path) -> Result<Self, String> {
-		let Text = crate::File::Read::Fn(At)?;
+		let Text = crate::File::Reads::Read::Fn(At)?;
 
 		Self::Parse_JSON(&Text)
 	}

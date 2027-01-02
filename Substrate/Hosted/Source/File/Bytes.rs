@@ -1,4 +1,4 @@
-//! # Hosted::File::Bytes: read a file as raw bytes
+//! # Hosted::File::Reads::Bytes: read a file as raw bytes
 //!
 //! ## Contract
 //!

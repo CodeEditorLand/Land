@@ -1,4 +1,4 @@
-//! # Hosted::File::Canonical::Wide: UTF-16 length of an OsStr
+//! # Hosted::File::Reads::Canonical::Wide: UTF-16 length of an OsStr
 //!
 //! ## Contract
 //!

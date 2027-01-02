@@ -2,12 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `File::Workspace_Root::Fn` MUST return the nearest ancestor whose
+//! - `File::Reads::Workspace_Root::Fn` MUST return the nearest ancestor whose
 //!   `Cargo.toml` declares `[workspace]`, including from a nested directory.
-//! - `File::Workspace_Root::Fn` MUST stream a large manifest line-by-line and
+//! - `File::Reads::Workspace_Root::Fn` MUST stream a large manifest line-by-line and
 //!   ignore a manifest containing invalid UTF-8 (falling back to the parent).
 
-/// `File::Workspace_Root::Fn` walks up to the `[workspace]` manifest.
+/// `File::Reads::Workspace_Root::Fn` walks up to the `[workspace]` manifest.
 #[test]
 fn Fn() {
 	let Root = crate::Support::Root::Fn("HostedWorkspaceRoot");
@@ -19,7 +19,7 @@ fn Fn() {
 	std::fs::write(Root.join("Cargo.toml"), "[workspace]\nmembers = []\n")
 		.expect("write workspace manifest");
 
-	assert_eq!(Hosted::File::Workspace_Root::Fn(&Nested), Some(Root.clone()));
+	assert_eq!(Hosted::File::Reads::Workspace_Root::Fn(&Nested), Some(Root.clone()));
 
 	let Padding = "x".repeat(200_000);
 
@@ -29,7 +29,7 @@ fn Fn() {
 	)
 	.expect("write large workspace manifest");
 
-	assert_eq!(Hosted::File::Workspace_Root::Fn(&Nested), Some(Root.clone()));
+	assert_eq!(Hosted::File::Reads::Workspace_Root::Fn(&Nested), Some(Root.clone()));
 
 	let mut Invalid = b"[workspace]\n".to_vec();
 
@@ -38,7 +38,7 @@ fn Fn() {
 	std::fs::write(Nested.join("Cargo.toml"), Invalid)
 		.expect("write invalid nested manifest");
 
-	assert_eq!(Hosted::File::Workspace_Root::Fn(&Nested), Some(Root.clone()));
+	assert_eq!(Hosted::File::Reads::Workspace_Root::Fn(&Nested), Some(Root.clone()));
 
 	std::fs::write(
 		Nested.join("Cargo.toml"),
@@ -46,7 +46,7 @@ fn Fn() {
 	)
 	.expect("write dependency-only nested manifest");
 
-	assert_eq!(Hosted::File::Workspace_Root::Fn(&Nested), Some(Root.clone()));
+	assert_eq!(Hosted::File::Reads::Workspace_Root::Fn(&Nested), Some(Root.clone()));
 
 	TestSupport::Scratch::Clean::Fn(&Root);
 }

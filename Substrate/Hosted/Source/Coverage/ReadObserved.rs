@@ -18,7 +18,7 @@
 pub fn Fn(
 	Path: &Path,
 ) -> Result<BBTreeSet<String>, super::Error::CoverageErrorEnum> {
-	let Text = crate::File::Read::Fn(Path)
+	let Text = crate::File::Reads::Read::Fn(Path)
 		.map_err(super::Error::CoverageErrorEnum::Read)?;
 
 	let Value = crate::JSON::Parse::Fn(&Text)

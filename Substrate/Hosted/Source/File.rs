@@ -36,8 +36,8 @@
 //!   `WriteAtomic`, `WriteAtomicBytes`, `WriteAtomicStream`, `WriteChanged` and
 //!   `WriteChangedBytes`.
 //!
-//! Both categories are public and re-exported at this root, so every original
-//! path (`File::<Child>`) remains valid.
+//! Both categories are public and path-qualified: callers use
+//! `File::Reads::<Child>` and `File::Writes::<Child>`; no root re-exports remain.
 //!
 //! Schema index: `File` declares its category routers.
 
@@ -47,5 +47,3 @@ pub mod Writes;
 
 pub mod Port;
 
-pub use Reads::*;
-pub use Writes::*;

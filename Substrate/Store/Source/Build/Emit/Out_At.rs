@@ -6,7 +6,7 @@
 pub fn Fn(Dir: &Path, File: &str, Text: &str) -> Result<PathBuf, String> {
 	let At = Dir.join(File);
 
-	Hosted::File::WriteChanged::Fn(&At, Text)?;
+	Hosted::File::Writes::WriteChanged::Fn(&At, Text)?;
 
 	Ok(At)
 }

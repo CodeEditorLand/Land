@@ -4,10 +4,10 @@
 //!
 //! - `PortLocal` implements `Provider::PortProvider` over the local filesystem
 //!   using `std::fs` for every operation.
-//! - `Atomic_Replace` delegates to `Hosted::File::WriteAtomicBytes::Fn`, so the
+//! - `Atomic_Replace` delegates to `Hosted::File::Writes::WriteAtomicBytes::Fn`, so the
 //!   shared sibling-temporary-and-rename writer is the one atomic replace
 //!   implementation for every Element.
-//! - `Canonical` delegates to `Hosted::File::Canonical::Resolve`, so the shared
+//! - `Canonical` delegates to `Hosted::File::Reads::Canonical::Resolve`, so the shared
 //!   Windows verbatim-prefix simplification applies to every caller.
 //! - `Read` refuses a directory with `Is_A_Directory`; `Stat` follows symbolic
 //!   links for `Kind`/`Size` and reports `Symlink` separately; `Read_Directory`
@@ -174,7 +174,7 @@ impl Provider::PortProvider for PortLocal {
 			},
 
 			Request::PortRequestEnum::Atomic_Replace { Path, Bytes } => {
-				super::super::WriteAtomicBytes::Fn(&Path, &Bytes).map_err(
+				super::super::Writes::WriteAtomicBytes::Fn(&Path, &Bytes).map_err(
 					|Description| {
 						Error::PortErrorEnum::IO {
 							Path: Path.clone(),
@@ -252,7 +252,7 @@ impl Provider::PortProvider for PortLocal {
 			},
 
 			Request::PortRequestEnum::Canonical(Path) => {
-				let Canonical = super::super::Canonical::Resolve(&Path)
+				let Canonical = super::super::Reads::Canonical::Resolve(&Path)
 					.map_err(|Error| {
 						Error::PortErrorEnum::From_IO(
 							&Error,

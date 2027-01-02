@@ -81,9 +81,9 @@ fn Inside(Current: &Path, At: &Path) -> bool {
 		return true;
 	}
 
-	let Real_Current = crate::File::Canonical::Fn(Current);
+	let Real_Current = crate::File::Reads::Canonical::Fn(Current);
 
-	let Real_At = crate::File::Canonical::Fn(At);
+	let Real_At = crate::File::Reads::Canonical::Fn(At);
 
 	!Real_At.as_os_str().is_empty() && Real_Current.starts_with(&Real_At)
 }

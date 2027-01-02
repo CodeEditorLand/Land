@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Fn(<Dir>, <File>, <Text>) -> Result<PathBuf, String>` MUST write
-//!   `<Dir>/Model/<File>` through `Hosted::File::WriteChanged::Fn` and MUST
+//!   `<Dir>/Model/<File>` through `Hosted::File::Writes::WriteChanged::Fn` and MUST
 //!   refuse an empty file name.
 //!
 //! ## Limits
@@ -19,7 +19,7 @@ pub fn Fn(Dir: &Path, File: &str, Text: &str) -> Result<PathBuf, String> {
 
 	let At = Dir.join("Model").join(File);
 
-	Hosted::File::WriteChanged::Fn(&At, Text)?;
+	Hosted::File::Writes::WriteChanged::Fn(&At, Text)?;
 
 	Ok(At)
 }

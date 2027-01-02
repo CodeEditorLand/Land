@@ -7,7 +7,7 @@ pub(super) fn Fn(Each: &Artifact) -> ArtifactState {
 	match crate::Digest::Stream::Read(&Each.Path) {
 		Ok((Committed_Digest, Committed_Bytes)) => {
 			let State =
-				match crate::File::Same::Fn(&Each.Path, Each.Text.as_bytes()) {
+				match crate::File::Writes::Same::Fn(&Each.Path, Each.Text.as_bytes()) {
 					true => State::Fresh,
 
 					false => {

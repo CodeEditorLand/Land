@@ -9,7 +9,7 @@
 //!   mapping or antivirus lock is retried instead of failing immediately.
 //! - When the rename fails with a non-transient error the existing target is
 //!   removed once (ignoring only `NotFound`) and the rename retried, matching
-//!   `File::WriteAtomicBytes`. When the first rename fails with a transient
+//!   `File::Writes::WriteAtomicBytes`. When the first rename fails with a transient
 //!   lock error the target is left in place and the rename is retried.
 //! - `Write(<Path>, <Text>) -> Result<(), String>` delegates with UTF-8 bytes.
 //! - `MUST` remove its temporary file on every failure (best effort).
@@ -17,10 +17,10 @@
 //! ## Limits
 //!
 //! - Does not fsync the temporary file or its parent directory, and does not
-//!   skip identical bytes; use `File::WriteChanged` for change-gated writes.
+//!   skip identical bytes; use `File::Writes::WriteChanged` for change-gated writes.
 //! - A failed replace after removing the target can leave `<Path>` absent;
 //!   callers that need rollback keep their own backup or use
-//!   `File::Transaction`.
+//!   `File::Writes::Transaction`.
 
 /// Atomically replaces `At` with `Bytes`.
 pub fn Fn(At: &Path, Bytes: &[u8]) -> Result<(), String> {
