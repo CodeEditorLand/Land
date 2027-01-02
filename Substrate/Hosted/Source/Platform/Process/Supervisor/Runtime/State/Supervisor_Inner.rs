@@ -17,6 +17,10 @@ pub(crate) struct Struct {
 	pub(in crate::Platform::Process::Supervisor::Runtime) Active:
 		Mutex<Option<Attempt_Control>>,
 
+	/// Sender to this name's respawn worker, when a `Respawn` closure is installed.
+	pub(in crate::Platform::Process::Supervisor::Runtime) Respawn:
+		Mutex<Option<tokio::sync::mpsc::UnboundedSender<std::time::Duration>>>,
+
 	/// Wakes `Wait_Ready` and `Wait_Stopped` on every state transition.
 	pub(in crate::Platform::Process::Supervisor::Runtime) Changed: Notify,
 }

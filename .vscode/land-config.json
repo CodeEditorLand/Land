@@ -48,8 +48,7 @@
 		"dev": "pnpm tauri dev",
 		"oxc-bundle": "pnpm tauri build",
 		"production": "pnpm tauri build",
-		"release": "pnpm tauri build",
-		"swc-bundle": "pnpm tauri build"
+		"release": "pnpm tauri build"
 	},
 	/**
 	 * CLI Configuration
@@ -871,24 +870,6 @@
 				"mountain_providers": true,
 				"tauri_ipc": true,
 				"wind_services": true
-			},
-			"workbench": "Mountain"
-		},
-		/**
-		 * SWC Bundle Profile
-		 * Uses SWC (Speedy Web Compiler) for high-performance bundling
-		 */
-		"swc-bundle": {
-			"description": "SWC bundler for ultra-fast compilation and bundling",
-			"env": {
-				"BUNDLER_TYPE": "swc",
-				"NODE_ENV": "production",
-				"RUST_LOG": "info",
-				"SWC_MINIFY": "true",
-				"SWC_MODULE": "esnext",
-				"SWC_SOURCE_MAPS": "true",
-				"SWC_TARGET": "es2022",
-				"SWC_TREE_SHAKING": "true"
 			},
 			"workbench": "Mountain"
 		},

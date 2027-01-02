@@ -17,16 +17,18 @@ pub fn Fn(Name: &str, Delay: Duration) {
 		(Decision, Sink)
 	};
 
-	if let (Some(Sink), Restart_Decision::Restart_After { Attempt, Delay }) =
-		(Sink, Decision)
-	{
-		Sink(Supervisor_Event::Restart_Scheduled {
-			Name: Name.to_string(),
+	if let Restart_Decision::Restart_After { Attempt, Delay } = Decision {
+		if let Some(Sink) = Sink {
+			Sink(Supervisor_Event::Restart_Scheduled {
+				Name: Name.to_string(),
 
-			Attempt,
+				Attempt,
 
-			Delay,
-		});
+				Delay,
+			});
+		}
+
+		super::super::super::Respawn::Deliver(&Inner, Delay);
 	}
 
 	Inner.Changed.notify_waiters();

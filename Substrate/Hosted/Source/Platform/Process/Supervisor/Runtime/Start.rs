@@ -41,6 +41,10 @@ pub async fn Fn(
 		}
 	};
 
+	if let Some(Respawn) = Specification.Respawn.clone() {
+		super::Respawn::Install(&Inner, Respawn);
+	}
+
 	if Adopt {
 		return Ok(Handle { Inner });
 	}

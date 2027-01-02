@@ -293,6 +293,8 @@ pub(in crate::Platform::Process::Supervisor::Runtime) async fn Fn(
 
 							Delay,
 						});
+
+						super::super::Respawn::Deliver(&Inner, Delay);
 					},
 
 					Some(Restart_Decision::Do_Not_Restart { Reason }) => {

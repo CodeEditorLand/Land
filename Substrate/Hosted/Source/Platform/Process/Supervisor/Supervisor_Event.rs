@@ -180,8 +180,38 @@ pub enum Supervisor_Event {
 		/// Failure text.
 		Message: String,
 	},
+
+	/// The respawn worker began rebuilding after its backoff delay.
+	Respawn_Started {
+		/// Stable child identity.
+		Name: String,
+
+		/// Backoff delay that elapsed before the rebuild.
+		Delay: Duration,
+	},
+
+	/// The respawn worker finished its rebuild attempt.
+	Respawn_Settled {
+		/// Stable child identity.
+		Name: String,
+
+		/// Whether the rebuilt launch succeeded.
+		Success: bool,
+
+		/// Failure text when the rebuild failed, otherwise empty.
+		Message: String,
+	},
+
+	/// A scheduled respawn was skipped before rebuilding.
+	Respawn_Skipped {
+		/// Stable child identity.
+		Name: String,
+
+		/// Why the respawn was skipped.
+		Reason: Respawn_Skip,
+	},
 }
 
 use std::{sync::Arc, time::Duration};
 
-use super::Log_Record;
+use super::{Log_Record, Respawn_Skip};

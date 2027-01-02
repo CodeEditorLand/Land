@@ -14,6 +14,8 @@ impl super::Struct {
 
 			Active: Mutex::new(None),
 
+			Respawn: Mutex::new(None),
+
 			Changed: Notify::new(),
 		}
 	}
