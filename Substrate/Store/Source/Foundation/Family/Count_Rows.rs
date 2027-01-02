@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::Count_Rows
+//! # LibraryStore::Foundation::Family::Count_Rows: number of rows in one family table from redb's stored row count, without decoding a row
 
 /// Number of rows in one family table from redb's stored row count, without
 /// decoding a row. Transaction-aware like `Read_Rows`: inside an active

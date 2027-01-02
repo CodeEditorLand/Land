@@ -1,4 +1,4 @@
-//! # LibraryStore::Contract::Service::Write_With
+//! # LibraryStore::Contract::Service::Write_With: replace the service table with the records one derivation produced and record the scan counters in the projection's metadata row
 
 /// Replace the service table with the records one derivation produced and
 /// record the scan counters in the projection's metadata row.

@@ -1,4 +1,4 @@
-//! # Console::Test::post_refuses_unresolvable_and_unreachable_endpoints
+//! # Console::Test::post_refuses_unresolvable_and_unreachable_endpoints: post refuses unresolvable and unreachable endpoints
 
 #[test]
 fn Fn() {

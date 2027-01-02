@@ -1,4 +1,4 @@
-//! # Connective::Test::Environment::Emit_Tier_Features_Adds_Declared_Features_Only
+//! # Connective::Test::Environment::Emit_Tier_Features_Adds_Declared_Features_Only: emit tier features adds declared features only
 
 #[test]
 fn Fn() {

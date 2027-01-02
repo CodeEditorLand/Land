@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Spec::Emit
+//! # LibraryStore::Foundation::Spec::Emit: render and write `Substrate/Store/Model/Requirement.md`
 
 /// Render and write `Substrate/Store/Model/Requirement.md`.
 pub fn Fn(CrateDir: &Path, Revision: &str) -> Result<PathBuf, String> {

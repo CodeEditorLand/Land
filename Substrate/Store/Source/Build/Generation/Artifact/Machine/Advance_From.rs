@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Generation::Artifact::Machine::Advance_From
+//! # LibraryStore::Build::Generation::Artifact::Machine::Advance_From: advance from an explicit state by one event
 
 impl<K: Kind_Trait> ArtifactMachine<K> {
 	/// Advance from an explicit state by one event.

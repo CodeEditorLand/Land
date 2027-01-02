@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::Query::Artefact::All
+//! # LibraryStore::Inventory::Query::Artefact::All: every artefact, in key order
 
 /// Every artefact, in key order.
 #[salsa::tracked]

@@ -1,4 +1,4 @@
-//! # Connective::Test::Build::From_Cfg_Adds_Flags_Values_And_Checks
+//! # Connective::Test::Build::From_Cfg_Adds_Flags_Values_And_Checks: from cfg adds flags values and checks
 
 #[test]
 fn Fn() {

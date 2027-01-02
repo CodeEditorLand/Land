@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Emit::Header_Asset
+//! # LibraryStore::Build::Emit::Header_Asset: strips the fence from a documented header asset (a `.md` file holding one fenced `rust` block); the header ends with one newline
 
 /// Strips the fence from a documented header asset (a `.md` file holding one
 /// fenced `rust` block); the header ends with one newline.

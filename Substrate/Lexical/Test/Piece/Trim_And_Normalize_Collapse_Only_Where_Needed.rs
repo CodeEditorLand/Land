@@ -1,4 +1,4 @@
-//! # Lexical::Test::Piece::Trim_And_Normalize_Collapse_Only_Where_Needed
+//! # Lexical::Test::Piece::Trim_And_Normalize_Collapse_Only_Where_Needed: trim and normalize collapse only where needed
 
 #[test]
 fn Fn() {

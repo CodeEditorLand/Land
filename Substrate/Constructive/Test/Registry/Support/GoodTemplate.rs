@@ -1,4 +1,4 @@
-//! # Constructive::Test::Registry::Support::GoodTemplate
+//! # Constructive::Test::Registry::Support::GoodTemplate: good template
 
 pub fn Fn(_Knowledge: &std::path::Path) -> Result<String, String> {
 	Ok(String::from("template"))

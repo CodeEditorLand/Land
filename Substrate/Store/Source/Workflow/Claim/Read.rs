@@ -1,4 +1,4 @@
-//! # LibraryStore::Workflow::Claim::Read
+//! # LibraryStore::Workflow::Claim::Read: every claim one Element holds, sorted by key
 
 /// Every claim one Element holds, sorted by key.
 pub fn Fn(Store: &Path, Element: &str) -> Result<Vec<WorkflowClaim>, String> {

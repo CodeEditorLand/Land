@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Integrity::CollectEvictsInvalidScanEntryAndPreservesForeignNamespace: collection evicts invalid scan entries and preserves foreign namespaces
+//! # Hosted::Test::Scan::Cache::Integrity::CollectEvictsInvalidScanEntryAndPreservesForeignNamespace: collection evicts invalid scan entries and preserves foreign namespaces
 //!
 //! ## Contract
 //!

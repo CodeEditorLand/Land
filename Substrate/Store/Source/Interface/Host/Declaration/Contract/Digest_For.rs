@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Host::Declaration::Contract::Digest_For
+//! # LibraryStore::Interface::Host::Declaration::Contract::Digest_For: SHA-256 over the contract's identity, version and sorted operations
 
 /// SHA-256 over the contract's identity, version and sorted operations.
 pub fn Fn(Each: &Type) -> String {

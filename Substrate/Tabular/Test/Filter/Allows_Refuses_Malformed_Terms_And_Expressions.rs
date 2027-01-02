@@ -1,4 +1,4 @@
-//! # Tabular::Test::Filter::Allows_Refuses_Malformed_Terms_And_Expressions
+//! # Tabular::Test::Filter::Allows_Refuses_Malformed_Terms_And_Expressions: allows refuses malformed terms and expressions
 
 #[test]
 fn Fn() {

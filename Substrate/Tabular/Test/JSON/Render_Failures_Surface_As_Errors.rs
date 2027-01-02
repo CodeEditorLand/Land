@@ -1,4 +1,4 @@
-//! # Tabular::Test::JSON::Render_Failures_Surface_As_Errors
+//! # Tabular::Test::JSON::Render_Failures_Surface_As_Errors: render failures surface as errors
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # LibraryStore::Runtime::Publish::Published
+//! # LibraryStore::Runtime::Publish::Published: what was published, as the store now holds it
 
 /// What was published, as the store now holds it.
 #[derive(Debug, Clone, PartialEq, Eq)]

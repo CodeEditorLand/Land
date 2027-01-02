@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Collect::CollectUnboundPrunesStaleDirectoryProcessRecord: unbound collection prunes stale directory process records
+//! # Hosted::Test::Scan::Cache::Collect::CollectUnboundPrunesStaleDirectoryProcessRecord: unbound collection prunes stale directory process records
 //!
 //! ## Contract
 //!

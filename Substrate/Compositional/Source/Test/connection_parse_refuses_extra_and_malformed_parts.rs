@@ -1,4 +1,4 @@
-//! # Compositional::Test::connection_parse_refuses_extra_and_malformed_parts
+//! # Compositional::Test::connection_parse_refuses_extra_and_malformed_parts: connection parse refuses extra and malformed parts
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # LibraryStore::Knowledge::ProducedBy::Record
+//! # LibraryStore::Knowledge::ProducedBy::Record: record one producer edge: digest the producing binary from its bytes and keep the variant's lock digest
 
 /// Record one producer edge: digest the producing binary from its bytes and
 /// keep the variant's lock digest. The id is `Artifact/Producer`; a second

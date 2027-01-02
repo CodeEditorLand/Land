@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Tree::EmptyDirectoryDigestsEmptyBytesWhileEmptyGlobIsEmpty: empty directory digest and empty glob semantics
+//! # Hosted::Test::Scan::Tree::EmptyDirectoryDigestsEmptyBytesWhileEmptyGlobIsEmpty: empty directory digest and empty glob semantics
 //!
 //! ## Contract
 //!

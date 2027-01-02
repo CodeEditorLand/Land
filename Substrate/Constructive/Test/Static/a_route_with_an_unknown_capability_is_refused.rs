@@ -1,4 +1,4 @@
-//! # Constructive::Test::Static::a_route_with_an_unknown_capability_is_refused
+//! # Constructive::Test::Static::a_route_with_an_unknown_capability_is_refused: a route with an unknown capability is refused
 
 #[test]
 fn Fn() {

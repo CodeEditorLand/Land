@@ -1,4 +1,4 @@
-//! # Composite::Test::Export::Export_Check_Refuses_Bad_Declarations
+//! # Composite::Test::Export::Export_Check_Refuses_Bad_Declarations: export check refuses bad declarations
 
 #[test]
 fn Fn() {

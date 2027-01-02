@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::Join::Flows_From_Sequences
+//! # LibraryStore::Inventory::Join::Flows_From_Sequences: one `S2Flow` per sequence: the flow's step is the sequence, its path and cover are the sequence's, its element the sequence's plane (the
 
 /// One `S2Flow` per sequence: the flow's step is the sequence, its path and
 /// cover are the sequence's, its element the sequence's plane (the

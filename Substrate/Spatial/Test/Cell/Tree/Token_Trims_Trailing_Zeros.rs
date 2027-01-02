@@ -1,4 +1,4 @@
-//! # Spatial::Test::Cell::Token_Trims_Trailing_Zeros
+//! # Spatial::Test::Cell::Token_Trims_Trailing_Zeros: token trims trailing zeros
 
 #[test]
 fn Fn() {

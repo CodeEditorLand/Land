@@ -1,4 +1,4 @@
-//! # LibraryStore::Workflow::Workaround::Unresolved
+//! # LibraryStore::Workflow::Workaround::Unresolved: resolve every workaround row's `Cause` (`Family/ID`) against the declared rows: `Obligation`, `Need` (keyed by tool) or `Decision`
 
 /// Resolve every workaround row's `Cause` (`Family/ID`) against the declared
 /// rows: `Obligation`, `Need` (keyed by tool) or `Decision`. Returns the

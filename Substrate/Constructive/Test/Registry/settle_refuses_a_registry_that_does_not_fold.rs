@@ -1,4 +1,4 @@
-//! # Constructive::Test::Registry::settle_refuses_a_registry_that_does_not_fold
+//! # Constructive::Test::Registry::settle_refuses_a_registry_that_does_not_fold: settle refuses a registry that does not fold
 
 #[test]
 fn Fn() {

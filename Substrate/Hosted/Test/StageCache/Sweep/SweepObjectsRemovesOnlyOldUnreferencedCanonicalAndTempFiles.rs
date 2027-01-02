@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Sweep::SweepObjectsRemovesOnlyOldUnreferencedCanonicalAndTempFiles: old unreferenced objects and temp files swept
+//! # Hosted::Test::StageCache::Sweep::SweepObjectsRemovesOnlyOldUnreferencedCanonicalAndTempFiles: old unreferenced objects and temp files swept
 //!
 //! ## Contract
 //!

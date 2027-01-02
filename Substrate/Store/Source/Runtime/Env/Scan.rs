@@ -1,4 +1,4 @@
-//! # LibraryStore::Runtime::Env::Scan
+//! # LibraryStore::Runtime::Env::Scan: collect the literal keys one text reads in the Land-owned namespaces: `option_env!("X")`, `env!("X")`, `env::var("X")`, `process.env["X"]`
 
 /// Collect the literal keys one text reads in the Land-owned namespaces:
 /// `option_env!("X")`, `env!("X")`, `env::var("X")`, `process.env["X"]` and

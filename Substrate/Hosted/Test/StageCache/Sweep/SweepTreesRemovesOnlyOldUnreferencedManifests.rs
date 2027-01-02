@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Sweep::SweepTreesRemovesOnlyOldUnreferencedManifests: old unreferenced manifests swept
+//! # Hosted::Test::StageCache::Sweep::SweepTreesRemovesOnlyOldUnreferencedManifests: old unreferenced manifests swept
 //!
 //! ## Contract
 //!

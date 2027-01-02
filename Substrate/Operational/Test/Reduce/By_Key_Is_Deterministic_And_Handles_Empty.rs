@@ -1,4 +1,4 @@
-//! # Operational::Test::Reduce::By_Key_Is_Deterministic_And_Handles_Empty
+//! # Operational::Test::Reduce::By_Key_Is_Deterministic_And_Handles_Empty: `By_Key::Fn` MUST be deterministic for the same input rows and handle an empty input
 //!
 //! ## Contract
 //!

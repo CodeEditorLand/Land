@@ -1,4 +1,4 @@
-//! # LibraryStore::Knowledge::Turn::Next_Seq
+//! # LibraryStore::Knowledge::Turn::Next_Seq: the next sequence number for one session
 
 /// The next sequence number for one session.
 pub fn Fn(Store: &std::path::Path, Session: &str) -> Result<u64, String> {

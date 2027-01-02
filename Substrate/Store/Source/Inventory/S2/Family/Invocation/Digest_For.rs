@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::S2::Family::Invocation::Digest_For
+//! # LibraryStore::Inventory::S2::Family::Invocation::Digest_For: SHA-256 over the invocation's identity, shape, site, args, result, sequence and order
 
 /// SHA-256 over the invocation's identity, shape, site, args, result,
 /// sequence and order.

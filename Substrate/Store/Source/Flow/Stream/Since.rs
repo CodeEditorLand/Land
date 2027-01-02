@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Stream::Since
+//! # LibraryStore::Flow::Stream::Since: the steps committed after `After`, ordered by `Seq`
 
 /// The steps committed after `After`, ordered by `Seq`.
 pub fn Fn(Store: &Path, After: u64) -> Result<Vec<Step>, String> {

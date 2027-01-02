@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Proxies
+//! # LibraryStore::Build::Model::Proxies: render the Proxy projection
 
 /// Render the Proxy projection.
 pub fn Fn(

@@ -1,4 +1,4 @@
-//! # LibraryStore::Knowledge::Candidate::Transition
+//! # LibraryStore::Knowledge::Candidate::Transition: move one candidate to a new status (`Admitted`, `Refused`, `Retired`); returns the row
 
 /// Move one candidate to a new status (`Admitted`, `Refused`, `Retired`);
 /// returns the row. Admission is a separate actor's act, recorded here.

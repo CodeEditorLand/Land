@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::Read_Rows
+//! # LibraryStore::Foundation::Family::Read_Rows: read every row of a table, decoded and sorted by key
 
 /// Read every row of a table, decoded and sorted by key. Inside an active
 /// transaction the rows are read from that transaction (uncommitted writes are

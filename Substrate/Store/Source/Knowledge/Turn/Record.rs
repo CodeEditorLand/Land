@@ -1,4 +1,4 @@
-//! # LibraryStore::Knowledge::Turn::Record
+//! # LibraryStore::Knowledge::Turn::Record: append one turn to the journal; returns the row written
 
 /// Append one turn to the journal; returns the row written.
 pub fn Fn(

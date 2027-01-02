@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Integrity::CacheIntegrityHealsTruncatedAndForeignEntriesAndCollectsMetrics: truncated and foreign entries heal and collect metrics
+//! # Hosted::Test::Scan::Cache::Integrity::CacheIntegrityHealsTruncatedAndForeignEntriesAndCollectsMetrics: truncated and foreign entries heal and collect metrics
 //!
 //! ## Contract
 //!

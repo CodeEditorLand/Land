@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::wind_model_current
+//! # Constructive::Requirement::Requirements_Test::wind_model_current: wind model current
 
 #[test]
 fn Fn() {

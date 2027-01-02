@@ -1,4 +1,4 @@
-//! # Syntactic::Test::Library::the_parse_entry_returns_program_and_diagnostics
+//! # Syntactic::Test::Library::the_parse_entry_returns_program_and_diagnostics: the parse entry returns program and diagnostics
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Sweep: object and manifest sweeps
+//! # Hosted::Test::StageCache::Sweep: object and manifest sweeps
 //!
 //! ## Contract
 //!

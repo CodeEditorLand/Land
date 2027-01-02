@@ -1,4 +1,4 @@
-//! # Composite::Test::Catalogue::Coordinate_Validate_Refuses_Empty_Slash_And_Line_Breaks
+//! # Composite::Test::Catalogue::Coordinate_Validate_Refuses_Empty_Slash_And_Line_Breaks: coordinate validate refuses empty slash and line breaks
 
 #[test]
 fn Fn() {

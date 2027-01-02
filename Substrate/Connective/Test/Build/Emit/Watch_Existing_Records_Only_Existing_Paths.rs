@@ -1,4 +1,4 @@
-//! # Connective::Test::Build::Emit::Watch_Existing_Records_Only_Existing_Paths
+//! # Connective::Test::Build::Emit::Watch_Existing_Records_Only_Existing_Paths: `Watch_Existing` records existing files and directories (deduplicated) and skips a missing path so Cargo never reruns the build script
 
 /// `Watch_Existing` records existing files and directories (deduplicated) and
 /// skips a missing path so Cargo never reruns the build script every build.

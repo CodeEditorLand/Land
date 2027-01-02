@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Bind::CollectAfterWriteRebindsAcrossWorkspaceRoots: collect after write rebinds across workspace roots
+//! # Hosted::Test::Scan::Cache::Bind::CollectAfterWriteRebindsAcrossWorkspaceRoots: collect after write rebinds across workspace roots
 //!
 //! ## Contract
 //!

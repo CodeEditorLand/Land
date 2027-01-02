@@ -1,4 +1,4 @@
-//! # Composite::Test::Version::Version_Text_Round_Trips
+//! # Composite::Test::Version::Version_Text_Round_Trips: version text round trips
 
 #[test]
 fn Fn() {

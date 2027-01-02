@@ -1,4 +1,4 @@
-//! # Spatial::Test::Path::Native_Uses_Compile_Target_Separator
+//! # Spatial::Test::Path::Native_Uses_Compile_Target_Separator: native uses compile target separator
 
 #[test]
 fn Fn() {

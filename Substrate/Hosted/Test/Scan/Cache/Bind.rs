@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Bind: workspace-root bind, unbind and rebind
+//! # Hosted::Test::Scan::Cache::Bind: workspace-root bind, unbind and rebind
 //! lifecycle
 //!
 //! ## Contract

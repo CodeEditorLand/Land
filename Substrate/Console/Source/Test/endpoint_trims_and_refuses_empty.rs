@@ -1,4 +1,4 @@
-//! # Console::Test::endpoint_trims_and_refuses_empty
+//! # Console::Test::endpoint_trims_and_refuses_empty: endpoint trims and refuses empty
 
 #[test]
 fn Fn() {

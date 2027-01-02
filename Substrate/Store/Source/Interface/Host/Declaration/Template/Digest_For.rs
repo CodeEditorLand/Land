@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Host::Declaration::Template::Digest_For
+//! # LibraryStore::Interface::Host::Declaration::Template::Digest_For: SHA-256 over the template's identity, contract, host, ports, bindings, implementation and state
 
 /// SHA-256 over the template's identity, contract, host, ports, bindings,
 /// implementation and state.

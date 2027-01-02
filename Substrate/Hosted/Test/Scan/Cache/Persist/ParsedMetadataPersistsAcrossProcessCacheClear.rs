@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Persist::ParsedMetadataPersistsAcrossProcessCacheClear: parsed metadata persists across process cache clear
+//! # Hosted::Test::Scan::Cache::Persist::ParsedMetadataPersistsAcrossProcessCacheClear: parsed metadata persists across process cache clear
 //!
 //! ## Contract
 //!

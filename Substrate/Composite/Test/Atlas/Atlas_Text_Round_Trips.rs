@@ -1,4 +1,4 @@
-//! # Composite::Test::Atlas::Atlas_Text_Round_Trips
+//! # Composite::Test::Atlas::Atlas_Text_Round_Trips: atlas text round trips
 
 #[test]
 fn Fn() {

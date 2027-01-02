@@ -17,3 +17,12 @@ pub mod ExportedFunctionKept;
 
 #[path = "Exports/FunctionExportedByNameKept.rs"]
 pub mod FunctionExportedByNameKept;
+
+#[path = "Exports/DefaultInitializerInlined.rs"]
+pub mod DefaultInitializerInlined;
+
+#[path = "Exports/DefaultInitializerShapes.rs"]
+pub mod DefaultInitializerShapes;
+
+#[path = "Exports/DefaultInitializerKept.rs"]
+pub mod DefaultInitializerKept;

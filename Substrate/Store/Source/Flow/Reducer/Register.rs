@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Reducer::Register
+//! # LibraryStore::Flow::Reducer::Register: register `Handler` for reducer `ID`
 
 /// Register `Handler` for reducer `ID`. An Element calls this at startup so
 /// `Reducer::Run` can dispatch its reducers without this crate depending on

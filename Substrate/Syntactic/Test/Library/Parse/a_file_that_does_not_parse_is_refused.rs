@@ -1,4 +1,4 @@
-//! # Syntactic::Test::Library::a_file_that_does_not_parse_is_refused
+//! # Syntactic::Test::Library::a_file_that_does_not_parse_is_refused: a file that does not parse is refused
 
 #[test]
 fn Fn() {

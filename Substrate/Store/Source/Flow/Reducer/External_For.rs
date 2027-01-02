@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Reducer::External_For
+//! # LibraryStore::Flow::Reducer::External_For: the handler registered for `ID`, when an Element registered one
 
 /// The handler registered for `ID`, when an Element registered one.
 pub(super) fn Fn(ID: &str) -> Option<External::ReducerExternal> {

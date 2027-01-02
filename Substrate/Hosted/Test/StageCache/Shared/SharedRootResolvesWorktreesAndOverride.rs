@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Shared::SharedRootResolvesWorktreesAndOverride:
+//! # Hosted::Test::StageCache::Shared::SharedRootResolvesWorktreesAndOverride:
 //! shared cache root for worktrees and override
 //!
 //! ## Contract

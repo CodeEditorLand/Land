@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Harness: shared serialization and cache reset for Scan
+//! # Hosted::Test::Scan::Harness: shared serialization and cache reset for Scan
 //! tests
 //!
 //! ## Contract

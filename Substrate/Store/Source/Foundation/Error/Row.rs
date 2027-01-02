@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Error::Row
+//! # LibraryStore::Foundation::Error::Row: row
 
 pub(super) fn Fn(
 	ID: &str,

@@ -1,4 +1,4 @@
-//! # Syntactic::Test::Library::ast_rewrite_pass_uses_span_edits
+//! # Syntactic::Test::Library::ast_rewrite_pass_uses_span_edits: ast rewrite pass uses span edits
 
 #[test]
 fn Fn() {

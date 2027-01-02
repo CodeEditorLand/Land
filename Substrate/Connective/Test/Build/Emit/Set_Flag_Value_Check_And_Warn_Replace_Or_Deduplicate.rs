@@ -1,4 +1,4 @@
-//! # Connective::Test::Build::Set_Flag_Value_Check_And_Warn_Replace_Or_Deduplicate
+//! # Connective::Test::Build::Set_Flag_Value_Check_And_Warn_Replace_Or_Deduplicate: set flag value check and warn replace or deduplicate
 
 #[test]
 fn Fn() {

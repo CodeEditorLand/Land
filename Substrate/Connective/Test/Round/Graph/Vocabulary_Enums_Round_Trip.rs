@@ -1,4 +1,4 @@
-//! # Connective::Test::Round::Vocabulary_Enums_Round_Trip
+//! # Connective::Test::Round::Vocabulary_Enums_Round_Trip: vocabulary enums round trip
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # LibraryStore::Lifecycle::ControlFlow::Defaults_Decl
+//! # LibraryStore::Lifecycle::ControlFlow::Defaults_Decl: the stored template for the boot `Advance` step: the probe, the call and the fallback probe, with their rail ports
 
 /// The stored template for the boot `Advance` step: the probe, the call and
 /// the fallback probe, with their rail ports.

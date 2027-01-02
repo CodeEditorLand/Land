@@ -1,4 +1,4 @@
-//! # LibraryStore::Projection::View::For_Element
+//! # LibraryStore::Projection::View::For_Element: one Element's views, ordered by `ID`
 
 /// One Element's views, ordered by `ID`.
 pub fn Fn(Store: &std::path::Path, Element: &str) -> Result<Vec<Type>, String> {

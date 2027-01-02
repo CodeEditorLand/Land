@@ -1,4 +1,4 @@
-//! # LibraryStore::Projection::Listener::Delta
+//! # LibraryStore::Projection::Listener::Delta: one listener's row delta for one committed transaction: the keys added and removed in the watched table
 
 /// One listener's row delta for one committed transaction: the keys added and
 /// removed in the watched table.

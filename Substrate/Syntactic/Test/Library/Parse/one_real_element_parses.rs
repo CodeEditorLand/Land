@@ -1,4 +1,4 @@
-//! # Syntactic::Test::Library::one_real_element_parses
+//! # Syntactic::Test::Library::one_real_element_parses: one real element parses
 
 #[test]
 fn Fn() {

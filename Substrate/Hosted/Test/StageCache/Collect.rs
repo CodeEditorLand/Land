@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Collect: collection, leases, dead-entry passes and
+//! # Hosted::Test::StageCache::Collect: collection, leases, dead-entry passes and
 //! retention
 //!
 //! ## Contract

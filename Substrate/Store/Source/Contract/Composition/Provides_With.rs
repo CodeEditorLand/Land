@@ -1,4 +1,4 @@
-//! # LibraryStore::Contract::Composition::Provides_With
+//! # LibraryStore::Contract::Composition::Provides_With: whether a composition provides a capability named by id, looking the capability up for its tree
 
 /// Whether a composition provides a capability named by id, looking the
 /// capability up for its tree.

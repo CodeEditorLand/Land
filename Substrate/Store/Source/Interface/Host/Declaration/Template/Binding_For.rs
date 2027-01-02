@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Host::Declaration::Template::Binding_For
+//! # LibraryStore::Interface::Host::Declaration::Template::Binding_For: the binding expression for one port, or `None` when the template has no binding for it
 
 /// The binding expression for one port, or `None` when the template has no
 /// binding for it.

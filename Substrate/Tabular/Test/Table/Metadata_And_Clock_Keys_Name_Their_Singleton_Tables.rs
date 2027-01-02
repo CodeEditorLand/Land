@@ -1,4 +1,4 @@
-//! # Tabular::Test::Table::Metadata_And_Clock_Keys_Name_Their_Singleton_Tables
+//! # Tabular::Test::Table::Metadata_And_Clock_Keys_Name_Their_Singleton_Tables: metadata and clock keys name their singleton tables
 
 #[test]
 fn Fn() {

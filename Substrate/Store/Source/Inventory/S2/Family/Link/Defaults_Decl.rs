@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::S2::Family::Link::Defaults_Decl
+//! # LibraryStore::Inventory::S2::Family::Link::Defaults_Decl: the stored seed link: the boot program file to its control-flow template
 
 /// The stored seed link: the boot program file to its control-flow template.
 pub(super) fn Fn() -> Vec<Type> {

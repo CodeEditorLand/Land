@@ -1,4 +1,4 @@
-//! # Composite::Test::Catalogue::Assembly_Normalise_Sorts_Every_List_And_Digest_Is_Stable
+//! # Composite::Test::Catalogue::Assembly_Normalise_Sorts_Every_List_And_Digest_Is_Stable: assembly normalise sorts every list and digest is stable
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # Hosted::Test::Behavior::Text::Flag_Parses_And_Truthy_Accepts_Enabled
+//! # Hosted::Test::Behavior::Text::Flag_Parses_And_Truthy_Accepts_Enabled: flag parses and truthy accepts enabled
 
 #[test]
 fn Fn() {

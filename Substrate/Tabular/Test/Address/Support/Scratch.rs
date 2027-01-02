@@ -1,4 +1,4 @@
-//! # Tabular::Test::Address::Support::Scratch
+//! # Tabular::Test::Address::Support::Scratch: scratch
 
 pub fn Fn(Name: &str) -> std::path::PathBuf {
 	let Root = TestSupport::Scratch::Dir::Fn("TabularAddress", Name);

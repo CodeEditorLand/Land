@@ -1,4 +1,4 @@
-//! # LibraryStore::Knowledge::Candidate::Admitted
+//! # LibraryStore::Knowledge::Candidate::Admitted: the admitted candidates only: the view the product reads
 
 /// The admitted candidates only: the view the product reads. A proposed row
 /// is visible to review, never to derivation, emission or the build.

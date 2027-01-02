@@ -1,4 +1,4 @@
-//! # LibraryStore::Knowledge::Tree::Of
+//! # LibraryStore::Knowledge::Tree::Of: the tree one source module belongs to: `(ID, Prefix, Element)`
 
 /// The tree one source module belongs to: `(ID, Prefix, Element)`.
 ///

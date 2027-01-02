@@ -1,4 +1,4 @@
-//! # Compositional::Test::parse_accepts_valid_key_and_round_trips
+//! # Compositional::Test::parse_accepts_valid_key_and_round_trips: parse accepts valid key and round trips
 
 #[test]
 fn Fn() {

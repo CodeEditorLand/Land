@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Features
+//! # LibraryStore::Build::Model::Features: render the Features projection
 
 /// Render the Features projection.
 pub fn Fn(

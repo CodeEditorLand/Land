@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Host::Dispersion::Provider::Active
+//! # LibraryStore::Interface::Host::Dispersion::Provider::Active: the one active provider for a contract, or a refusal naming the absence or the ambiguity
 
 /// The one active provider for a contract, or a refusal naming the absence or
 /// the ambiguity.

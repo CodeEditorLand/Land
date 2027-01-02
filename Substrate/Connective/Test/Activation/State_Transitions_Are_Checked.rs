@@ -1,4 +1,4 @@
-//! # Connective::Test::Activation::State_Transitions_Are_Checked
+//! # Connective::Test::Activation::State_Transitions_Are_Checked: state transitions are checked
 
 #[test]
 fn Fn() {

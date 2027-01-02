@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Generation::Artifact::Machine::Plan
+//! # LibraryStore::Build::Generation::Artifact::Machine::Plan: build the plan and enter `Planned`
 
 impl<K: Kind_Trait> ArtifactMachine<K> {
 	/// Build the plan and enter `Planned`.

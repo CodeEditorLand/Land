@@ -1,4 +1,4 @@
-//! # Tabular::Test::Row::Parse_Propagates_The_Caller_Fault_Text
+//! # Tabular::Test::Row::Parse_Propagates_The_Caller_Fault_Text: parse propagates the caller fault text
 
 #[test]
 fn Fn() {

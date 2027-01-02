@@ -1,4 +1,4 @@
-//! # LibraryStore::Knowledge::Concept::Defaults_Decl
+//! # LibraryStore::Knowledge::Concept::Defaults_Decl: defaults decl
 
 pub(super) fn Fn() -> Vec<Type> {
 	let Row = |ID: &str,

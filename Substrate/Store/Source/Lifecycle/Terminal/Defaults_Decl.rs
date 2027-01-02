@@ -1,4 +1,4 @@
-//! # LibraryStore::Lifecycle::Terminal::Defaults_Decl
+//! # LibraryStore::Lifecycle::Terminal::Defaults_Decl: each row names a current exit boundary call site
 //!
 //! Each row names a current exit boundary call site. Rows whose call site
 //! disappeared in the Mountain/SideCar decomposition (`WindowClose`,

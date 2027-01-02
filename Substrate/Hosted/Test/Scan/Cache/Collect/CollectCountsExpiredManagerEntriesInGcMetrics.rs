@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Collect::CollectCountsExpiredManagerEntriesInGcMetrics: collection counts expired manager entries in GC metrics
+//! # Hosted::Test::Scan::Cache::Collect::CollectCountsExpiredManagerEntriesInGcMetrics: collection counts expired manager entries in GC metrics
 //!
 //! ## Contract
 //!

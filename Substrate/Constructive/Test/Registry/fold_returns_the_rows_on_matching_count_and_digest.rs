@@ -1,4 +1,4 @@
-//! # Constructive::Test::Registry::fold_returns_the_rows_on_matching_count_and_digest
+//! # Constructive::Test::Registry::fold_returns_the_rows_on_matching_count_and_digest: fold returns the rows on matching count and digest
 
 #[test]
 fn Fn() {

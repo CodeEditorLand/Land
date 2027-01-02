@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Metrics: scan metrics reset
+//! # Hosted::Test::Scan::Metrics: scan metrics reset
 //!
 //! ## Contract
 //!

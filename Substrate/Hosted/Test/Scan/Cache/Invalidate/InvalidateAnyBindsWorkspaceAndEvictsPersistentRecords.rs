@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Invalidate::InvalidateAnyBindsWorkspaceAndEvictsPersistentRecords: invalidate-any binds the workspace and evicts persistent records
+//! # Hosted::Test::Scan::Cache::Invalidate::InvalidateAnyBindsWorkspaceAndEvictsPersistentRecords: invalidate-any binds the workspace and evicts persistent records
 //!
 //! ## Contract
 //!

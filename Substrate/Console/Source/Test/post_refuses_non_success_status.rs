@@ -1,4 +1,4 @@
-//! # Console::Test::post_refuses_non_success_status
+//! # Console::Test::post_refuses_non_success_status: post refuses non success status
 
 #[test]
 fn Fn() {

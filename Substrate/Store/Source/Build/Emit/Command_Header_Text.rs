@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Emit::Command_Header_Text
+//! # LibraryStore::Build::Emit::Command_Header_Text: the documented header of the expanded command registry; prose lives in the sibling `Emit/Commands.md` asset
 
 /// The documented header of the expanded command registry; prose lives in
 /// the sibling `Emit/Commands.md` asset.

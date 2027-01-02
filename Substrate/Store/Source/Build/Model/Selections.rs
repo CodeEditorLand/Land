@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Selections
+//! # LibraryStore::Build::Model::Selections: render the Selection projection
 
 /// Render the Selection projection.
 pub fn Fn(

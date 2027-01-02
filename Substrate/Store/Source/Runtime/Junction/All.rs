@@ -1,4 +1,4 @@
-//! # LibraryStore::Runtime::Junction::All
+//! # LibraryStore::Runtime::Junction::All: resolve every need against the store, reading the artefact table once
 
 /// Resolve every need against the store, reading the artefact table once.
 pub fn Fn(

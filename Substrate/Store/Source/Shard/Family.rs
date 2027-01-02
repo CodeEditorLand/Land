@@ -1,4 +1,4 @@
-//! # LibraryStore::Shard::Family
+//! # LibraryStore::Shard::Family: the family descriptors that belong to one shard, read from the one family registry (`Foundation::Family::All`) instead of a parallel list
 
 /// The family descriptors that belong to one shard, read from the one family
 /// registry (`Foundation::Family::All`) instead of a parallel list.

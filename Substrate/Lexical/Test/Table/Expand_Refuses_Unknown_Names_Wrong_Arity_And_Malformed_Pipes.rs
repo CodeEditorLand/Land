@@ -1,4 +1,4 @@
-//! # Lexical::Test::Table::Expand_Refuses_Unknown_Names_Wrong_Arity_And_Malformed_Pipes
+//! # Lexical::Test::Table::Expand_Refuses_Unknown_Names_Wrong_Arity_And_Malformed_Pipes: expand refuses unknown names wrong arity and malformed pipes
 
 #[test]
 fn Fn() {

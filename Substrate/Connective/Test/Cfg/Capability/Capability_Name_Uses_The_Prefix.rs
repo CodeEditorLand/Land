@@ -1,4 +1,4 @@
-//! # Connective::Test::Cfg::Capability_Name_Uses_The_Prefix
+//! # Connective::Test::Cfg::Capability_Name_Uses_The_Prefix: capability name uses the prefix
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Emit::Render
+//! # LibraryStore::Build::Emit::Render: render tokens as formatted Rust; the caller stamps provenance on emit
 //!
 //! ## Contract
 //!

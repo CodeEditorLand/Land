@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Rail::Reduce
+//! # LibraryStore::Flow::Rail::Reduce: the pure reducer: rails and touches from capabilities, compositions, routes and the active composition
 
 /// The pure reducer: rails and touches from capabilities, compositions, routes
 /// and the active composition. Idempotent: only rails whose state changed

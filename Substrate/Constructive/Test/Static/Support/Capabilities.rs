@@ -1,4 +1,4 @@
-//! # Constructive::Test::Static::Support::Capabilities
+//! # Constructive::Test::Static::Support::Capabilities: capabilities
 
 pub fn Fn() -> Vec<Capability::Type> {
 	vec![

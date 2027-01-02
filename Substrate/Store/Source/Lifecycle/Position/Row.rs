@@ -1,4 +1,4 @@
-//! # LibraryStore::Lifecycle::Position::Row
+//! # LibraryStore::Lifecycle::Position::Row: row
 
 pub(super) fn Fn(
 	Family: &str,

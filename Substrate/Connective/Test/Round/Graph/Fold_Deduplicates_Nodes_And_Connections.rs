@@ -1,4 +1,4 @@
-//! # Connective::Test::Round::Fold_Deduplicates_Nodes_And_Connections
+//! # Connective::Test::Round::Fold_Deduplicates_Nodes_And_Connections: fold deduplicates nodes and connections
 
 #[test]
 fn Fn() {

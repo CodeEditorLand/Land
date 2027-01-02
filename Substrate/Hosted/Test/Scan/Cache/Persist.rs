@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Persist: persisted parsed and directory metadata
+//! # Hosted::Test::Scan::Cache::Persist: persisted parsed and directory metadata
 //!
 //! ## Contract
 //!

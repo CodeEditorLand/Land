@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Tree::DirectoryDigestTracksChangedAndRemovedFiles:
+//! # Hosted::Test::Scan::Tree::DirectoryDigestTracksChangedAndRemovedFiles:
 //! directory digest, manifest and persistence tracking
 //!
 //! ## Contract

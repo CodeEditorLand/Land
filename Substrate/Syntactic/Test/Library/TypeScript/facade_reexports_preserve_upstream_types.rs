@@ -1,4 +1,4 @@
-//! # Syntactic::Test::Library::facade_reexports_preserve_upstream_types
+//! # Syntactic::Test::Library::facade_reexports_preserve_upstream_types: `TypeScript::Oxc::Ast::ast::Program`, `Oxc::Allocator`, `Oxc::Span`,
 //!
 //! ## Contract
 //!

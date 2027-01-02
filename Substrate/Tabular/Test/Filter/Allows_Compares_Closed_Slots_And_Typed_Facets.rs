@@ -1,4 +1,4 @@
-//! # Tabular::Test::Filter::Allows_Compares_Closed_Slots_And_Typed_Facets
+//! # Tabular::Test::Filter::Allows_Compares_Closed_Slots_And_Typed_Facets: allows compares closed slots and typed facets
 
 #[test]
 fn Fn() {

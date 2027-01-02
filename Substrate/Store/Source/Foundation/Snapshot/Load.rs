@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Snapshot::Load
+//! # LibraryStore::Foundation::Snapshot::Load: load the snapshot from one open of the store
 
 /// Load the snapshot from one open of the store.
 pub fn Fn(Store: &Path) -> Result<FoundationSnapshotType, String> {

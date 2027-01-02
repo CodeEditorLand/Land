@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Export::To_Export
+//! # LibraryStore::Interface::Export::To_Export: the pure declaration behind one store row
 
 /// The pure declaration behind one store row.
 pub fn Fn(Each: &Type) -> Composite::Vocabulary::Export::Export::ExportExport {

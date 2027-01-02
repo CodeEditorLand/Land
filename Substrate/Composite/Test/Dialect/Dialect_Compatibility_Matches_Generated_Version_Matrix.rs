@@ -1,4 +1,4 @@
-//! # Composite::Test::Dialect::Dialect_Compatibility_Matches_Generated_Version_Matrix
+//! # Composite::Test::Dialect::Dialect_Compatibility_Matches_Generated_Version_Matrix: dialect compatibility matches generated version matrix
 
 #[test]
 fn Fn() {

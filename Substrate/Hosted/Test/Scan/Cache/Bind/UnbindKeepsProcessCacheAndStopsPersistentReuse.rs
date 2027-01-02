@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Bind::UnbindKeepsProcessCacheAndStopsPersistentReuse: unbind keeps process cache and stops persistent reuse
+//! # Hosted::Test::Scan::Cache::Bind::UnbindKeepsProcessCacheAndStopsPersistentReuse: unbind keeps process cache and stops persistent reuse
 //!
 //! ## Contract
 //!

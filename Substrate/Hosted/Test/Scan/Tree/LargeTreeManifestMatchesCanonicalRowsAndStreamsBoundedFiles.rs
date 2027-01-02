@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Tree::LargeTreeManifestMatchesCanonicalRowsAndStreamsBoundedFiles: large tree manifest through bounded file streaming
+//! # Hosted::Test::Scan::Tree::LargeTreeManifestMatchesCanonicalRowsAndStreamsBoundedFiles: large tree manifest through bounded file streaming
 //!
 //! ## Contract
 //!

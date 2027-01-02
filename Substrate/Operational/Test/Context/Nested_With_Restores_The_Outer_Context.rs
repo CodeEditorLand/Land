@@ -1,4 +1,4 @@
-//! # Operational::Test::Context::Nested_With_Restores_The_Outer_Context
+//! # Operational::Test::Context::Nested_With_Restores_The_Outer_Context: a nested `With::Fn` MUST restore the outer context when it ends
 //!
 //! ## Contract
 //!

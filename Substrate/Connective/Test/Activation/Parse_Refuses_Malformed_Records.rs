@@ -1,4 +1,4 @@
-//! # Connective::Test::Activation::Parse_Refuses_Malformed_Records
+//! # Connective::Test::Activation::Parse_Refuses_Malformed_Records: parse refuses malformed records
 
 #[test]
 fn Fn() {

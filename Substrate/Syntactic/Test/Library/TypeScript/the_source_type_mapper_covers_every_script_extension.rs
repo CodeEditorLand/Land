@@ -1,4 +1,4 @@
-//! # Syntactic::Test::Library::the_source_type_mapper_covers_every_script_extension
+//! # Syntactic::Test::Library::the_source_type_mapper_covers_every_script_extension: the source type mapper covers every script extension
 
 #[test]
 fn Fn() {

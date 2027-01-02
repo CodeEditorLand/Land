@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Receipts
+//! # LibraryStore::Build::Model::Receipts: render the Receipts projection for one owner
 
 /// Render the Receipts projection for one owner.
 pub fn Fn(Element: &str, Revision: &str, Rows: &[Receipt::Type]) -> String {

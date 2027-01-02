@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::File::LargeFileDigestStreamsThroughBoundedChunks: large
+//! # Hosted::Test::Scan::File::LargeFileDigestStreamsThroughBoundedChunks: large
 //! and empty file digest through bounded streaming
 //!
 //! ## Contract

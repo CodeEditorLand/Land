@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Collect: bounded collection of stale records and
+//! # Hosted::Test::Scan::Cache::Collect: bounded collection of stale records and
 //! GC metrics
 //!
 //! ## Contract

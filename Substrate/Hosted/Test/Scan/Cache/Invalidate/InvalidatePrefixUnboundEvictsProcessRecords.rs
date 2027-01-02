@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Invalidate::InvalidatePrefixUnboundEvictsProcessRecords: unbound prefix invalidation evicts process records
+//! # Hosted::Test::Scan::Cache::Invalidate::InvalidatePrefixUnboundEvictsProcessRecords: unbound prefix invalidation evicts process records
 //!
 //! ## Contract
 //!

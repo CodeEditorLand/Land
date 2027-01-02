@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Generation::Effect::Validate
+//! # LibraryStore::Build::Generation::Effect::Validate: validate
 
 impl GenerationEffect {
 	pub fn Validate(&self) -> Result<(), String> {

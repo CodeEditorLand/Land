@@ -1,4 +1,4 @@
-//! # Constructive::Test::CfgGate::no_land_cap_string_literals_outside_owner_crates
+//! # Constructive::Test::CfgGate::no_land_cap_string_literals_outside_owner_crates: no land cap string literals outside owner crates
 
 #[test]
 fn no_land_cap_string_literals_outside_owner_crates() {

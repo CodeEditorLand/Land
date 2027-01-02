@@ -1,4 +1,4 @@
-//! # Composite::Test::Round::Coordinate_Parses_And_Joins
+//! # Composite::Test::Round::Coordinate_Parses_And_Joins: coordinate parses and joins
 
 #[test]
 fn Fn() {

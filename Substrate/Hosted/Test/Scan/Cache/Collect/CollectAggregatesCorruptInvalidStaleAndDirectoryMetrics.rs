@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Collect::CollectAggregatesCorruptInvalidStaleAndDirectoryMetrics: collection aggregates corrupt, invalid, stale and directory metrics
+//! # Hosted::Test::Scan::Cache::Collect::CollectAggregatesCorruptInvalidStaleAndDirectoryMetrics: collection aggregates corrupt, invalid, stale and directory metrics
 //!
 //! ## Contract
 //!

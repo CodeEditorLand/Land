@@ -1,4 +1,4 @@
-//! # Composite::Test::Provider::Providers_Qualified_Rejects_Duplicates_And_Unqualified
+//! # Composite::Test::Provider::Providers_Qualified_Rejects_Duplicates_And_Unqualified: providers qualified rejects duplicates and unqualified
 
 #[test]
 fn Fn() {

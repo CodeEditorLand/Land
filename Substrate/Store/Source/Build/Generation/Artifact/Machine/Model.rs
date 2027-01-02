@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Generation::Artifact::Machine::Model
+//! # LibraryStore::Build::Generation::Artifact::Machine::Model: derive the model and enter `Derived`
 
 impl<K: Kind_Trait> ArtifactMachine<K> {
 	/// Derive the model and enter `Derived`.

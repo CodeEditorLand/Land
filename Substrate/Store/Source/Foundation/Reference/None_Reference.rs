@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Reference::None_Reference
+//! # LibraryStore::Foundation::Reference::None_Reference: families with no external reference model, each with the reason it has none
 
 /// Families with no external reference model, each with the reason it has none.
 /// `Every_Family_Has_A_Reference` accepts a family that names a `Reference`

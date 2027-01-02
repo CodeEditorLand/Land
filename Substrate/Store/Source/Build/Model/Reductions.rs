@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Reductions
+//! # LibraryStore::Build::Model::Reductions: render the Reduction journal projection
 
 /// Render the Reduction journal projection.
 pub fn Fn(

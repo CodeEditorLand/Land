@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::Record_Commitlog
+//! # LibraryStore::Foundation::Family::Record_Commitlog: append one `Commitlog` row for the transaction's write set before commit
 
 /// Append one `Commitlog` row for the transaction's write set before commit.
 /// A transaction with no writes (read-only) appends nothing.

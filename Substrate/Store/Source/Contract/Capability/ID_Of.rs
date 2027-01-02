@@ -1,4 +1,4 @@
-//! # LibraryStore::Contract::Capability::ID_Of
+//! # LibraryStore::Contract::Capability::ID_Of: the capability id for a tree id: each `-`/`_` part capitalised
 
 /// The capability id for a tree id: each `-`/`_` part capitalised.
 pub(super) fn Fn(Tree: &str) -> String {

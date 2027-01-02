@@ -1,4 +1,4 @@
-//! # Tabular::Test::Select::Sort_By_Sorts_In_Place_And_Handles_Empty_Input
+//! # Tabular::Test::Select::Sort_By_Sorts_In_Place_And_Handles_Empty_Input: sort by sorts in place and handles empty input
 
 #[test]
 fn Fn() {

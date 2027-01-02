@@ -1,4 +1,4 @@
-//! # Composite::Test::Atlas::Atlas_Builds_Children_And_Depths
+//! # Composite::Test::Atlas::Atlas_Builds_Children_And_Depths: atlas builds children and depths
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # Eliminate::Stage::TypeScript: inline single-use TS/JS bindings, reduce single-return bodies and lazify default imports
+//! # Eliminate::Stage::TypeScript: inline single-use TS/JS bindings, reduce single-return bodies, lazify default imports and inline default-export initialisers
 //!
 //! ## Contract
 //!
@@ -49,6 +49,18 @@
 //!   or when the declaration carries a comment (mechanism:
 //!   `Support::Import::Lazy::Fn`, `Support::Import::Enclosing::Fn`,
 //!   `Support::Import::Identity::Fn`, `Support::Import::Await::CallsOnly`).
+//! - `MUST` inline a module-scope `const`/`let`/`var` binding whose
+//!   initialiser is read only by the adjacent `export default <Binding>`
+//!   statement into that statement, removing the declaration while keeping its
+//!   leading comment block and blank separation; a type annotation is carried as
+//!   `(<initialiser> satisfies <Type>)`, and a sequence, function or class
+//!   initialiser is parenthesised so `export default` keeps it an expression.
+//!   Keep the binding when it is mutated, read more than once, not the last
+//!   declarator, not immediately before its `export default`, a `using`
+//!   declaration, `declare`, or carries a comment outside the initialiser unless
+//!   `Options.Body.InlineComments` is set (mechanism:
+//!   `Support::Export::Default::Fn`, `Support::Export::Replace::Fn`,
+//!   `Support::Export::Remove::Fn`).
 //! - `MUST` keep a non-stable initialiser out of a loop, closure or function
 //!   body below the declaration (mechanism: `Binding::Stable::Fn`,
 //!   `Binding::Escapes::Fn`).
@@ -77,10 +89,14 @@
 //!
 //! ## Limits
 //!
-//! - Rewrites one binding, return body or default import per pass; the text
-//!   is re-parsed before the next candidate is located.
+//! - Rewrites one binding, return body, default import or exported default
+//!   initialiser per pass; the text is re-parsed before the next candidate is
+//!   located.
 //! - Cross-file callers of an exported promoted function are outside this
 //!   file; their own static imports and call sites are updated separately.
+//! - Does not inline `export { X }`, `export { X as default }`, a non-adjacent
+//!   declaration, a non-last declarator or a declaration with an inline comment
+//!   outside `Options.Body.InlineComments`.
 //! - Does not type-check in `Fn::Fn` or when the validator returns `None`; the
 //!   candidate is then accepted without that guard.
 //! - Does not guarantee the output compiles beyond the error-code count

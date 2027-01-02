@@ -1,4 +1,4 @@
-//! # Lexical::Test::Block::Cursor_Skips_Trivia_On_Every_Look_And_Step
+//! # Lexical::Test::Block::Cursor_Skips_Trivia_On_Every_Look_And_Step: cursor skips trivia on every look and step
 
 #[test]
 fn Fn() {

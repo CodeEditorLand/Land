@@ -1,4 +1,4 @@
-//! # Connective::Test::Round::Build_Text_Round_Trips
+//! # Connective::Test::Round::Build_Text_Round_Trips: build text round trips
 
 #[test]
 fn Fn() {

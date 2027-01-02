@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Freeze::Field_Of
+//! # LibraryStore::Build::Freeze::Field_Of: the product field a `Product*` env key names, or `None` for a key that is not a product field (`ProductFlavor` names the variant)
 
 /// The product field a `Product*` env key names, or `None` for a key that is
 /// not a product field (`ProductFlavor` names the variant).

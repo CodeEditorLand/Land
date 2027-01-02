@@ -1,4 +1,4 @@
-//! # LibraryStore::Workflow::Port::Defaults_Decl
+//! # LibraryStore::Workflow::Port::Defaults_Decl: the lifecycle ports of the assembly, export and inference operating procedures
 
 /// The lifecycle ports of the assembly, export and inference operating
 /// procedures.

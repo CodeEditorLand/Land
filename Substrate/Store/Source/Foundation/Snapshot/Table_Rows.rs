@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Snapshot::Table_Rows
+//! # LibraryStore::Foundation::Snapshot::Table_Rows: parse every row of one table from an already-open read transaction
 
 /// Parse every row of one table from an already-open read transaction.
 pub(super) fn Fn<T: serde::de::DeserializeOwned + Send>(

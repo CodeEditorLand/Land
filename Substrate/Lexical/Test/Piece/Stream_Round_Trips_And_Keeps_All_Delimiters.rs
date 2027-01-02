@@ -1,4 +1,4 @@
-//! # Lexical::Test::Piece::Stream_Round_Trips_And_Keeps_All_Delimiters
+//! # Lexical::Test::Piece::Stream_Round_Trips_And_Keeps_All_Delimiters: stream round trips and keeps all delimiters
 
 #[test]
 fn Fn() {

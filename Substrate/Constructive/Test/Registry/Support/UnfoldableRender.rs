@@ -1,4 +1,4 @@
-//! # Constructive::Test::Registry::Support::UnfoldableRender
+//! # Constructive::Test::Registry::Support::UnfoldableRender: unfoldable render
 
 pub fn Fn(_Knowledge: &std::path::Path) -> Result<String, String> {
 	Ok(String::from("pub const COUNT:usize = 0;"))

@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::S2::Family::Cell::Defaults_Decl
+//! # LibraryStore::Inventory::S2::Family::Cell::Defaults_Decl: the six face root cells (level 0): the roots of the address hierarchy
 
 /// The six face root cells (level 0): the roots of the address hierarchy.
 pub(super) fn Fn() -> Vec<Type> {

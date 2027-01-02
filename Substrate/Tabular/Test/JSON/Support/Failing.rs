@@ -1,4 +1,4 @@
-//! # Tabular::Test::JSON::Support::Failing
+//! # Tabular::Test::JSON::Support::Failing: failing
 
 pub struct SupportFailing;
 

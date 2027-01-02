@@ -1,4 +1,4 @@
-//! # Syntactic::Test::Library::source_edit_constructor_refuses_invalid_spans
+//! # Syntactic::Test::Library::source_edit_constructor_refuses_invalid_spans: source edit constructor refuses invalid spans
 
 #[test]
 fn Fn() {

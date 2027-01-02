@@ -1,4 +1,4 @@
-//! # Console::Test::record_is_ignored_when_disabled
+//! # Console::Test::record_is_ignored_when_disabled: record is ignored when disabled
 
 #[test]
 fn Fn() {

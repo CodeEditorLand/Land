@@ -1,4 +1,4 @@
-//! # LibraryStore::Knowledge::Change::Normalise
+//! # LibraryStore::Knowledge::Change::Normalise: rewrite every stored row in the current shape (drops legacy fields from the stored JSON; the key stays `Path@After`)
 
 /// Rewrite every stored row in the current shape (drops legacy fields from the
 /// stored JSON; the key stays `Path@After`).

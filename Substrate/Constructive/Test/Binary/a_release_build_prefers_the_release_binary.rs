@@ -1,4 +1,4 @@
-//! # Constructive::Test::Binary::a_release_build_prefers_the_release_binary
+//! # Constructive::Test::Binary::a_release_build_prefers_the_release_binary: a release build prefers the release binary
 
 #[test]
 fn Fn() {

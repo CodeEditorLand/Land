@@ -1,4 +1,4 @@
-//! # Composite::Test::Round::Assembly_Text_Round_Trips
+//! # Composite::Test::Round::Assembly_Text_Round_Trips: assembly text round trips
 
 #[test]
 fn Fn() {

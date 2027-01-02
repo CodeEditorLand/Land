@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::no_scripts
+//! # Constructive::Requirement::Requirements_Test::no_scripts: no scripts
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # Lexical::Test::a_cycle_is_refused_by_path
+//! # Lexical::Test::a_cycle_is_refused_by_path: a cycle is refused by path
 
 #[test]
 fn Fn() {

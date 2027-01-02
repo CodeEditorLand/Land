@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Emit::Port
+//! # LibraryStore::Build::Emit::Port: the lifecycle port and its generated machine as Rust tokens: the port id, the lifecycle id, the hooks const and the transition table
 
 /// The lifecycle port and its generated machine as Rust tokens: the port id,
 /// the lifecycle id, the hooks const and the transition table, rendered by the

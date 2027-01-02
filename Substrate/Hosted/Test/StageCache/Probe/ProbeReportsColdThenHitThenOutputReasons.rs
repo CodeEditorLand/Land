@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Probe::ProbeReportsColdThenHitThenOutputReasons:
+//! # Hosted::Test::StageCache::Probe::ProbeReportsColdThenHitThenOutputReasons:
 //! cold miss, recorded hit, changed and missing output reasons
 //!
 //! ## Contract

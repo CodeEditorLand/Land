@@ -1,4 +1,4 @@
-//! # Spatial::Test::Reflow::Batch_Counts_Only_Changed_Rows
+//! # Spatial::Test::Reflow::Batch_Counts_Only_Changed_Rows: batch counts only changed rows
 
 #[test]
 fn Fn() {

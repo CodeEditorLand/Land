@@ -1,4 +1,4 @@
-//! # Spatial::Test::Query::Support::Row
+//! # Spatial::Test::Query::Support::Row: row
 
 pub fn Fn(ID: &str, Path: &str) -> Path_Item {
 	Path_Item { ID: ID.to_string(), Path: Path.to_string() }

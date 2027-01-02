@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::File::DigestTextAndParsedReuseStampCache: digest, text
+//! # Hosted::Test::Scan::File::DigestTextAndParsedReuseStampCache: digest, text
 //! and parsed stamp cache reuse and invalidation
 //!
 //! ## Contract

@@ -1,4 +1,4 @@
-//! # Lexical::Test::a_fold_deeper_than_64_is_refused
+//! # Lexical::Test::a_fold_deeper_than_64_is_refused: a fold deeper than 64 is refused
 
 #[test]
 fn Fn() {

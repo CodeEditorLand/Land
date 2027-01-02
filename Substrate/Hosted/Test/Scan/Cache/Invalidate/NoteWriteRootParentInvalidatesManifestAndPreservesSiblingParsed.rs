@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Invalidate::NoteWriteRootParentInvalidatesManifestAndPreservesSiblingParsed: note-write root parent invalidates manifest and preserves sibling parsed rows
+//! # Hosted::Test::Scan::Cache::Invalidate::NoteWriteRootParentInvalidatesManifestAndPreservesSiblingParsed: note-write root parent invalidates manifest and preserves sibling parsed rows
 //!
 //! ## Contract
 //!

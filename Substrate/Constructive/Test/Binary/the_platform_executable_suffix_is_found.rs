@@ -1,4 +1,4 @@
-//! # Constructive::Test::Binary::the_platform_executable_suffix_is_found
+//! # Constructive::Test::Binary::the_platform_executable_suffix_is_found: the platform executable suffix is found
 
 #[test]
 fn Fn() {

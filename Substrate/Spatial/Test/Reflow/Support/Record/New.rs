@@ -1,4 +1,4 @@
-//! # Spatial::Test::Reflow::Support::Record::New
+//! # Spatial::Test::Reflow::Support::Record::New: new
 
 impl super::SupportRecordRow {
 	pub fn New(ID: &str, Path: &str, Region: &str) -> Self {

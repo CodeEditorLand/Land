@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Emit::Table_Header_Text
+//! # LibraryStore::Build::Emit::Table_Header_Text: the banner every generated Rust file carries
 
 /// The banner every generated Rust file carries.
 /// The documented header of a generated `Table!` template; prose lives in

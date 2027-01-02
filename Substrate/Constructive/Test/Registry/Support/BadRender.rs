@@ -1,4 +1,4 @@
-//! # Constructive::Test::Registry::Support::BadRender
+//! # Constructive::Test::Registry::Support::BadRender: bad render
 
 pub fn Fn(_Knowledge: &std::path::Path) -> Result<String, String> {
 	Err(String::from("boom"))

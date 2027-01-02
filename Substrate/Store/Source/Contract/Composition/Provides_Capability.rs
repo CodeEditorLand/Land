@@ -1,4 +1,4 @@
-//! # LibraryStore::Contract::Composition::Provides_Capability
+//! # LibraryStore::Contract::Composition::Provides_Capability: whether a composition provides a capability row: listed by id, or through one of its `Roots` matching the capability's `Tree`
 
 /// Whether a composition provides a capability row: listed by id, or through
 /// one of its `Roots` matching the capability's `Tree`.

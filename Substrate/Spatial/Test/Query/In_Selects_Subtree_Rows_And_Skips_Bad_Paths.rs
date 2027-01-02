@@ -1,4 +1,4 @@
-//! # Spatial::Test::Query::In_Selects_Subtree_Rows_And_Skips_Bad_Paths
+//! # Spatial::Test::Query::In_Selects_Subtree_Rows_And_Skips_Bad_Paths: in selects subtree rows and skips bad paths
 
 #[test]
 fn Fn() {

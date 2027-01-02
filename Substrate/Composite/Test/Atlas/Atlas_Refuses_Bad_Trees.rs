@@ -1,4 +1,4 @@
-//! # Composite::Test::Atlas::Atlas_Refuses_Bad_Trees
+//! # Composite::Test::Atlas::Atlas_Refuses_Bad_Trees: atlas refuses bad trees
 
 #[test]
 fn Fn() {

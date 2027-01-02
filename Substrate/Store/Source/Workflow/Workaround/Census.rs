@@ -1,4 +1,4 @@
-//! # LibraryStore::Workflow::Workaround::Census
+//! # LibraryStore::Workflow::Workaround::Census: count unretired workaround rows per Element: the census the projection reports and the retirement gate expects to shrink, never grow
 
 /// Count unretired workaround rows per Element: the census the projection
 /// reports and the retirement gate expects to shrink, never grow.

@@ -1,4 +1,4 @@
-//! # Constructive::Test::CfgGate::no_raw_land_cap_cfg_attributes
+//! # Constructive::Test::CfgGate::no_raw_land_cap_cfg_attributes: no raw land cap cfg attributes
 
 #[test]
 fn no_raw_land_cap_cfg_attributes() {

@@ -1,4 +1,4 @@
-//! # Constructive::Test::CfgGate::land_rail_capabilities_match_declarations
+//! # Constructive::Test::CfgGate::land_rail_capabilities_match_declarations: land rail capabilities match declarations
 
 #[test]
 fn Fn() {

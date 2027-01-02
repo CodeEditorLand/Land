@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Generation::Artifact::Machine::Render
+//! # LibraryStore::Build::Generation::Artifact::Machine::Render: render the text and enter `Rendered`
 
 impl<K: Kind_Trait> ArtifactMachine<K> {
 	/// Render the text and enter `Rendered`.

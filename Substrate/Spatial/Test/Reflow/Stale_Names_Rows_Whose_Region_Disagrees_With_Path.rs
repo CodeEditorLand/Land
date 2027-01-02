@@ -1,4 +1,4 @@
-//! # Spatial::Test::Reflow::Stale_Names_Rows_Whose_Region_Disagrees_With_Path
+//! # Spatial::Test::Reflow::Stale_Names_Rows_Whose_Region_Disagrees_With_Path: stale names rows whose region disagrees with path
 
 #[test]
 fn Fn() {

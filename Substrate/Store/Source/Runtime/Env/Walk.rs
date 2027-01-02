@@ -1,4 +1,4 @@
-//! # LibraryStore::Runtime::Env::Walk
+//! # LibraryStore::Runtime::Env::Walk: walk
 
 pub(super) fn Fn(Dir: &std::path::Path, Out: &mut Vec<std::path::PathBuf>) {
 	Out.extend(Hosted::Walk::FilesAnySkipping::Fn(

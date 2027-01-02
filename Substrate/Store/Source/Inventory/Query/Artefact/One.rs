@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::Query::Artefact::One
+//! # LibraryStore::Inventory::Query::Artefact::One: one artefact by element and kind
 
 /// One artefact by element and kind.
 #[salsa::tracked]

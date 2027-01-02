@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Connection::Defaults_Decl
+//! # LibraryStore::Flow::Connection::Defaults_Decl: the declared reducer-to-reducer edges of the freezer pipeline
 
 /// The declared reducer-to-reducer edges of the freezer pipeline.
 ///

@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Emit::Error_Enums
+//! # LibraryStore::Build::Emit::Error_Enums: the error enums per boundary as generated Rust: one `pub enum <Boundary>` per boundary in the Error table, with `Code` and `ID` accessors
 
 /// The error enums per boundary as generated Rust: one `pub enum <Boundary>`
 /// per boundary in the Error table, with `Code` and `ID` accessors.

@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Collect::CollectUnboundPrunesStaleProcessRecordsAndCountsMetrics: unbound collection prunes stale process records
+//! # Hosted::Test::Scan::Cache::Collect::CollectUnboundPrunesStaleProcessRecordsAndCountsMetrics: unbound collection prunes stale process records
 //!
 //! ## Contract
 //!

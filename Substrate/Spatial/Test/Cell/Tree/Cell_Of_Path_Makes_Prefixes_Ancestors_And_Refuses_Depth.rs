@@ -1,4 +1,4 @@
-//! # Spatial::Test::Cell::Cell_Of_Path_Makes_Prefixes_Ancestors_And_Refuses_Depth
+//! # Spatial::Test::Cell::Cell_Of_Path_Makes_Prefixes_Ancestors_And_Refuses_Depth: cell of path makes prefixes ancestors and refuses depth
 
 #[test]
 fn Fn() {

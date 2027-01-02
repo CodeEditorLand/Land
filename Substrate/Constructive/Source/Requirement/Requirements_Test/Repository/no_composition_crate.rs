@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::no_composition_crate
+//! # Constructive::Requirement::Requirements_Test::no_composition_crate: no composition crate
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Reading::Digest_For
+//! # LibraryStore::Interface::Reading::Digest_For: SHA-256 over the reading's canonical text
 
 /// SHA-256 over the reading's canonical text.
 pub fn Fn(Each: &Type) -> String {

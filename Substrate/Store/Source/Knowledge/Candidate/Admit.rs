@@ -1,4 +1,4 @@
-//! # LibraryStore::Knowledge::Candidate::Admit
+//! # LibraryStore::Knowledge::Candidate::Admit: admit one candidate with its provenance: the tool that reviewed it and the input/output digests observed at admission
 
 /// Admit one candidate with its provenance: the tool that reviewed it and
 /// the input/output digests observed at admission. An admitted candidate

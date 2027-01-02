@@ -1,4 +1,4 @@
-//! # Constructive::Test::Static::the_rails_reduce_and_the_emitters_follow
+//! # Constructive::Test::Static::the_rails_reduce_and_the_emitters_follow: the rails reduce and the emitters follow
 
 #[test]
 fn Fn() {

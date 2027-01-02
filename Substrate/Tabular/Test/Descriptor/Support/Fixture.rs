@@ -1,4 +1,4 @@
-//! # Tabular::Test::Descriptor::Support::Fixture
+//! # Tabular::Test::Descriptor::Support::Fixture: fixture
 
 pub fn Fn() -> Descriptor {
 	let Type = Tabular::Record::Descriptor::Ontology::Build(

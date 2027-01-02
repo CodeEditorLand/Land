@@ -1,4 +1,4 @@
-//! # LibraryStore::Runtime::Publish::Digest
+//! # LibraryStore::Runtime::Publish::Digest: the digest of everything at one address: a file, or a tree
 
 /// The digest of everything at one address: a file, or a tree.
 ///

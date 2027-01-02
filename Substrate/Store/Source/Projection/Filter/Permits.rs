@@ -1,4 +1,4 @@
-//! # LibraryStore::Projection::Filter::Permits
+//! # LibraryStore::Projection::Filter::Permits: whether a row passes every filter of `Table` (an empty set allows)
 
 /// Whether a row passes every filter of `Table` (an empty set allows).
 pub fn Fn(

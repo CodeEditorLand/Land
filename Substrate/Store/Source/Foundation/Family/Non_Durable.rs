@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::Non_Durable
+//! # LibraryStore::Foundation::Family::Non_Durable: whether the operator opted into non-durable commits through `LAND_STORE_DURABILITY=none`; read once per process, default `false`
 
 /// Whether the operator opted into non-durable commits through
 /// `LAND_STORE_DURABILITY=none`; read once per process, default `false`

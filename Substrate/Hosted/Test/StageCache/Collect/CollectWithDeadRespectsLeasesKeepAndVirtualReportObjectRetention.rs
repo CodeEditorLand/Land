@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Collect::CollectWithDeadRespectsLeasesKeepAndVirtualReportObjectRetention: leases, Keep and virtual report object retention
+//! # Hosted::Test::StageCache::Collect::CollectWithDeadRespectsLeasesKeepAndVirtualReportObjectRetention: leases, Keep and virtual report object retention
 //!
 //! ## Contract
 //!

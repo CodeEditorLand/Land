@@ -1,4 +1,4 @@
-//! # LibraryStore::Workflow::Procedure::Dispatch
+//! # LibraryStore::Workflow::Procedure::Dispatch: run a procedure target: a procedure is not a reducer - it runs outside any transaction and opens its own via `Family::Txn`
 
 /// Run a procedure target: a procedure is not a reducer - it runs outside any
 /// transaction and opens its own via `Family::Txn`. Refuses to run inside an

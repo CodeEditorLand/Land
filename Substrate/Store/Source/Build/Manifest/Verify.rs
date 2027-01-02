@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Manifest::Verify
+//! # LibraryStore::Build::Manifest::Verify: measure a built binary against a manifest and the capabilities it declares: forbidden tokens must be absent; included route commands and
 
 /// Measure a built binary against a manifest and the capabilities it declares:
 /// forbidden tokens must be absent; included route commands and the tokens of

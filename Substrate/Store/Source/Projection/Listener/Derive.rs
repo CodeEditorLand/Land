@@ -1,4 +1,4 @@
-//! # LibraryStore::Projection::Listener::Derive
+//! # LibraryStore::Projection::Listener::Derive: fold `View` rows into listeners: one listener per view (`ID` `View/<view.ID>`, `Table` its first read, `Where` empty, `View` its output)
 
 /// Fold `View` rows into listeners: one listener per view (`ID`
 /// `View/<view.ID>`, `Table` its first read, `Where` empty, `View` its

@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Host::Declaration::Template::Provider_For
+//! # LibraryStore::Interface::Host::Declaration::Template::Provider_For: derive a `HostProvider` row from a host template: same host id, contract, bindings and state, with the caller's requires, tokens and owner
 
 /// Derive a `HostProvider` row from a host template: same host id, contract,
 /// bindings and state, with the caller's requires, tokens and owner.

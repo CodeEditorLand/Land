@@ -1,4 +1,4 @@
-//! # Lexical::Test::Block::Fn_Refuses_Malformed_Declarations
+//! # Lexical::Test::Block::Fn_Refuses_Malformed_Declarations: fn refuses malformed declarations
 
 #[test]
 fn Fn() {

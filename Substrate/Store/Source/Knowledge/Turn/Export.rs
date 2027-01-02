@@ -1,4 +1,4 @@
-//! # LibraryStore::Knowledge::Turn::Export
+//! # LibraryStore::Knowledge::Turn::Export: render one session's turns as JSONL lines: the redacted corpus export (records carry no personal paths)
 
 /// Render one session's turns as JSONL lines: the redacted corpus export
 /// (records carry no personal paths).

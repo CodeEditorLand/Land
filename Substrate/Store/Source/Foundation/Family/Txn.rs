@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::Txn
+//! # LibraryStore::Foundation::Family::Txn: run `Work` inside one write transaction: every `Write_Rows` and hook dispatch inside joins the same transaction; `Ok` commits, `Err` drops
 
 /// Run `Work` inside one write transaction: every `Write_Rows` and hook
 /// dispatch inside joins the same transaction; `Ok` commits, `Err` drops the

@@ -1,4 +1,4 @@
-//! # Connective::Test::Activation::Receipt_Passed_Only_For_Completed
+//! # Connective::Test::Activation::Receipt_Passed_Only_For_Completed: receipt passed only for completed
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::S2::Family::Flow::Digest_For
+//! # LibraryStore::Inventory::S2::Family::Flow::Digest_For: SHA-256 over the flow's identity, element, path, steps, inputs, outputs, reducer, checks, parent and cover
 
 /// SHA-256 over the flow's identity, element, path, steps, inputs, outputs,
 /// reducer, checks, parent and cover.

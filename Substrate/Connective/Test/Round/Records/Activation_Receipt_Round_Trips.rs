@@ -1,4 +1,4 @@
-//! # Connective::Test::Round::Activation_Receipt_Round_Trips
+//! # Connective::Test::Round::Activation_Receipt_Round_Trips: activation receipt round trips
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Invalidate: path, prefix, any and note-write
+//! # Hosted::Test::Scan::Cache::Invalidate: path, prefix, any and note-write
 //! invalidation
 //!
 //! ## Contract

@@ -1,4 +1,4 @@
-//! # Composite::Test::Catalogue::Assembly_Builds_And_Validates
+//! # Composite::Test::Catalogue::Assembly_Builds_And_Validates: assembly builds and validates
 
 #[test]
 fn Fn() {

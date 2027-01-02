@@ -1,4 +1,4 @@
-//! # Lexical::Test::Table::Compile_All_And_Fn_Read_Blocks_In_Source_Order
+//! # Lexical::Test::Table::Compile_All_And_Fn_Read_Blocks_In_Source_Order: compile all and fn read blocks in source order
 
 #[test]
 fn Fn() {

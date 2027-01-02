@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Requirement
+//! # LibraryStore::Build::Model::Requirement: render the Requirement projection for one owner
 
 /// Render the Requirement projection for one owner.
 pub fn Fn(

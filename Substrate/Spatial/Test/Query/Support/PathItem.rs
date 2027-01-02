@@ -1,4 +1,4 @@
-//! # Spatial::Test::Query::Support::PathItem
+//! # Spatial::Test::Query::Support::PathItem: path item
 
 #[derive(Debug)]
 pub struct SupportPathItem {

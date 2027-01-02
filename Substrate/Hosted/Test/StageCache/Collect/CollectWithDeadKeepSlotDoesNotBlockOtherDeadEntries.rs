@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Collect::CollectWithDeadKeepSlotDoesNotBlockOtherDeadEntries: Keep protects only its slot among dead entries
+//! # Hosted::Test::StageCache::Collect::CollectWithDeadKeepSlotDoesNotBlockOtherDeadEntries: Keep protects only its slot among dead entries
 //!
 //! ## Contract
 //!

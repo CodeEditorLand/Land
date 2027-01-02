@@ -1,4 +1,4 @@
-//! # Operational::Test::Reduce::By_Key_Sorts_And_Dedups_By_Key
+//! # Operational::Test::Reduce::By_Key_Sorts_And_Dedups_By_Key: `By_Key::Fn` MUST sort rows by key and keep one row per key (the first in the sorted order)
 //!
 //! ## Contract
 //!

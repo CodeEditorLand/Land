@@ -1,4 +1,4 @@
-//! # Connective::Test::Cfg::Queries_Report_Presence_And_Values
+//! # Connective::Test::Cfg::Queries_Report_Presence_And_Values: queries report presence and values
 
 #[test]
 fn Fn() {

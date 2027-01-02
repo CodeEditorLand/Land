@@ -1,4 +1,4 @@
-//! # Connective::Test::Environment::Resolve_Map_Strict_Merges_Overlays_And_Refuses_Expansion
+//! # Connective::Test::Environment::Resolve_Map_Strict_Merges_Overlays_And_Refuses_Expansion: resolve map strict merges overlays and refuses expansion
 
 #[test]
 fn Fn() {

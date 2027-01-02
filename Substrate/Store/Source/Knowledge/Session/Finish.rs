@@ -1,4 +1,4 @@
-//! # LibraryStore::Knowledge::Session::Finish
+//! # LibraryStore::Knowledge::Session::Finish: mark a session finished with its end text; a missing session is ignored
 
 /// Mark a session finished with its end text; a missing session is ignored.
 /// One row is written (the table is append-mode), not the whole transcript.

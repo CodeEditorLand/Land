@@ -1,4 +1,4 @@
-//! # Connective::Test::Cfg::From_Names_Builds_Bare_Flags
+//! # Connective::Test::Cfg::From_Names_Builds_Bare_Flags: from names builds bare flags
 
 #[test]
 fn Fn() {

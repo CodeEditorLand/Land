@@ -1,4 +1,4 @@
-//! # LibraryStore::Runtime::Poll::Readiness
+//! # LibraryStore::Runtime::Poll::Readiness: what the store says about one Element's needs
 
 /// What the store says about one Element's needs.
 #[derive(Debug, Clone, PartialEq, Eq)]

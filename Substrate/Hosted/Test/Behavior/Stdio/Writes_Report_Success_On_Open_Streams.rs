@@ -1,4 +1,4 @@
-//! # Hosted::Test::Behavior::Stdio::Writes_Report_Success_On_Open_Streams
+//! # Hosted::Test::Behavior::Stdio::Writes_Report_Success_On_Open_Streams: `Stdout::Fn`, `Stderr::Fn`, `Flush::Fn` and `Warn::Fn` return `true` on open streams, and `BestEffort_Stdout!`/`BestEffort_Stderr!` expand to the matching
 //!
 //! ## Contract
 //!

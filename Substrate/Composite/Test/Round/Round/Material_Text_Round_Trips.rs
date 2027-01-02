@@ -1,4 +1,4 @@
-//! # Composite::Test::Round::Material_Text_Round_Trips
+//! # Composite::Test::Round::Material_Text_Round_Trips: material text round trips
 
 #[test]
 fn Fn() {

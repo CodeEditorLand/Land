@@ -1,4 +1,4 @@
-//! # LibraryStore::Knowledge::Tree::Derive
+//! # LibraryStore::Knowledge::Tree::Derive: derive one tree row per module area from the source facts already in the store
 
 /// Derive one tree row per module area from the source facts already in the
 /// store.

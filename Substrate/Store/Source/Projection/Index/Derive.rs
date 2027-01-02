@@ -1,4 +1,4 @@
-//! # LibraryStore::Projection::Index::Derive
+//! # LibraryStore::Projection::Index::Derive: derive indexes from the `Column` flags via `Column::Indexes`
 
 /// Derive indexes from the `Column` flags via `Column::Indexes`.
 pub fn Fn(Store: &std::path::Path) -> Result<Vec<Type>, String> {

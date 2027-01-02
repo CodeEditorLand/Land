@@ -1,4 +1,4 @@
-//! # Connective::Test::Cfg::Merge_Overrides_Flags_And_Keeps_Others
+//! # Connective::Test::Cfg::Merge_Overrides_Flags_And_Keeps_Others: merge overrides flags and keeps others
 
 #[test]
 fn Fn() {

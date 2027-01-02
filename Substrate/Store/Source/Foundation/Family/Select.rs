@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::Select
+//! # LibraryStore::Foundation::Family::Select: filter rows by a predicate and sort by a projected key: the shared body of every `For_*` / `Reading` helper
 
 /// Filter rows by a predicate and sort by a projected key: the shared body of
 /// every `For_*` / `Reading` helper.

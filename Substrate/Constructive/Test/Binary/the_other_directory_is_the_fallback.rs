@@ -1,4 +1,4 @@
-//! # Constructive::Test::Binary::the_other_directory_is_the_fallback
+//! # Constructive::Test::Binary::the_other_directory_is_the_fallback: the other directory is the fallback
 
 #[test]
 fn Fn() {

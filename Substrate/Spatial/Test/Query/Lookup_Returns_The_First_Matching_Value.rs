@@ -1,4 +1,4 @@
-//! # Spatial::Test::Query::Lookup_Returns_The_First_Matching_Value
+//! # Spatial::Test::Query::Lookup_Returns_The_First_Matching_Value: lookup returns the first matching value
 
 #[test]
 fn Fn() {

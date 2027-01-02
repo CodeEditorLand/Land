@@ -1,4 +1,4 @@
-//! # Connective::Test::Regime::Every_Declared_Token_Is_Known
+//! # Connective::Test::Regime::Every_Declared_Token_Is_Known: every declared token is known
 
 #[test]
 fn Fn() {

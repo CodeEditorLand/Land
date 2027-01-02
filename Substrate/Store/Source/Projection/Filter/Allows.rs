@@ -1,4 +1,4 @@
-//! # LibraryStore::Projection::Filter::Allows
+//! # LibraryStore::Projection::Filter::Allows: whether a row passes a filter expression: a conjunction of `Field=Value` and `Field!=Value` terms
 
 /// Whether a row passes a filter expression: a conjunction of `Field=Value`
 /// and `Field!=Value` terms. A malformed term refuses the row (`false`).

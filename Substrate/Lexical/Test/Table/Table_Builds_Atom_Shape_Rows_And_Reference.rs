@@ -1,4 +1,4 @@
-//! # Lexical::Test::Table::Table_Builds_Atom_Shape_Rows_And_Reference
+//! # Lexical::Test::Table::Table_Builds_Atom_Shape_Rows_And_Reference: table builds atom shape rows and reference
 
 #[test]
 fn Fn() {

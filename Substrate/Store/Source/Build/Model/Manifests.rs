@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Manifests
+//! # LibraryStore::Build::Model::Manifests: render the Manifest projection
 
 /// Render the Manifest projection.
 pub fn Fn(

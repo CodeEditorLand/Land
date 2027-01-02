@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Manifest::Report::Clean
+//! # LibraryStore::Build::Manifest::Report::Clean: clean
 
 impl Report {
 	pub fn Clean(&self) -> bool {

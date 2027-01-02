@@ -1,4 +1,4 @@
-//! # LibraryStore::Contract::Feature::Derive
+//! # LibraryStore::Contract::Feature::Derive: derive Feature rows from the VSCode declarations (`LibraryStore::Contract::Schema`) and the capabilities/routes the build already records
 
 /// Derive Feature rows from the VSCode declarations
 /// (`LibraryStore::Contract::Schema`) and the capabilities/routes the build

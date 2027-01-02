@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Emit::Route_Registration_For
+//! # LibraryStore::Build::Emit::Route_Registration_For: the route registration list for one composition, rail-gated per compiled capability: `ROUTES_BASE` plus one `ROUTES_<Capability>` const per
 
 /// The route registration list for one composition, rail-gated per compiled
 /// capability: `ROUTES_BASE` plus one `ROUTES_<Capability>` const per compiled

@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Fanout::Last
+//! # LibraryStore::Flow::Fanout::Last: fan the last committed transaction out: `Plan` over `Last_Written`
 
 /// Fan the last committed transaction out: `Plan` over `Last_Written`.
 pub fn Fn(Store: &Path) -> Result<FlowFanout, String> {

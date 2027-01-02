@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::Read_Keys
+//! # LibraryStore::Foundation::Family::Read_Keys: every stored key of one family table in key order, without decoding any row
 
 /// Every stored key of one family table in key order, without decoding any
 /// row. Transaction-aware like `Read_Rows`: inside an active transaction the

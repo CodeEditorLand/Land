@@ -1,4 +1,4 @@
-//! # Constructive::Test::Binary::a_debug_build_prefers_the_debug_binary
+//! # Constructive::Test::Binary::a_debug_build_prefers_the_debug_binary: a debug build prefers the debug binary
 
 #[test]
 fn Fn() {

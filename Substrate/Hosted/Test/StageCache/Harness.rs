@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Harness: shared fixtures and environment restore
+//! # Hosted::Test::StageCache::Harness: shared fixtures and environment restore
 //! guard
 //!
 //! ## Contract

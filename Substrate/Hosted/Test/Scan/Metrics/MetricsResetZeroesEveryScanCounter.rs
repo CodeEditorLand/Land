@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Metrics::MetricsResetZeroesEveryScanCounter: metrics
+//! # Hosted::Test::Scan::Metrics::MetricsResetZeroesEveryScanCounter: metrics
 //! reset zeroes every scan counter
 //!
 //! ## Contract

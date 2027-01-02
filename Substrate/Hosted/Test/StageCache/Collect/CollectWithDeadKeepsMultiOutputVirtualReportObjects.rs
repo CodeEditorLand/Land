@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Collect::CollectWithDeadKeepsMultiOutputVirtualReportObjects: multi-output virtual report objects retained
+//! # Hosted::Test::StageCache::Collect::CollectWithDeadKeepsMultiOutputVirtualReportObjects: multi-output virtual report objects retained
 //!
 //! ## Contract
 //!

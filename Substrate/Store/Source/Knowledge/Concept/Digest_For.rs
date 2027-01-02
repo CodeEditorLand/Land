@@ -1,4 +1,4 @@
-//! # LibraryStore::Knowledge::Concept::Digest_For
+//! # LibraryStore::Knowledge::Concept::Digest_For: SHA-256 over the concept's identity and definition
 
 /// SHA-256 over the concept's identity and definition.
 pub fn Fn(Each: &Type) -> String {

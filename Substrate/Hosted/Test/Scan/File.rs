@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::File: per-file digest, text and parsed-metadata caches
+//! # Hosted::Test::Scan::File: per-file digest, text and parsed-metadata caches
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Connective::Test::Cfg::Capability_Flag_Derives_From_The_Capability_Name
+//! # Connective::Test::Cfg::Capability_Flag_Derives_From_The_Capability_Name: capability flag derives from the capability name
 
 #[test]
 fn Fn() {

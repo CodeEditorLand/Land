@@ -1,4 +1,4 @@
-//! # Composite::Test::Catalogue::Material_Refuses_Invalid_Fields
+//! # Composite::Test::Catalogue::Material_Refuses_Invalid_Fields: material refuses invalid fields
 
 #[test]
 fn Fn() {

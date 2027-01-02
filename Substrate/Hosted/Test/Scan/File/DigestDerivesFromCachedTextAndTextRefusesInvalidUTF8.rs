@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::File::DigestDerivesFromCachedTextAndTextRefusesInvalidUTF8: digest derives from cached text and invalid UTF-8 is refused
+//! # Hosted::Test::Scan::File::DigestDerivesFromCachedTextAndTextRefusesInvalidUTF8: digest derives from cached text and invalid UTF-8 is refused
 //!
 //! ## Contract
 //!

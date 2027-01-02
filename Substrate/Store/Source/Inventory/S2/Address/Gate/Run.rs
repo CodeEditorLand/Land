@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::S2::Address::Gate::Run
+//! # LibraryStore::Inventory::S2::Address::Gate::Run: read the five S2 tables from the store and run the closure check
 
 /// Read the five S2 tables from the store and run the closure check.
 pub fn Fn(Store: &Path) -> Result<Vec<String>, String> {

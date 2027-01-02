@@ -1,4 +1,4 @@
-//! # LibraryStore::Knowledge::Concept::Families_Without_Concept
+//! # LibraryStore::Knowledge::Concept::Families_Without_Concept: the families that have no `Concept` row naming them
 
 /// The families that have no `Concept` row naming them.
 pub fn Fn(Store: &std::path::Path) -> Result<Vec<String>, String> {

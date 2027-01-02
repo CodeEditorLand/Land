@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Check::One
+//! # LibraryStore::Build::Check::One: one
 
 pub(super) fn Fn(
 	Check: &str,

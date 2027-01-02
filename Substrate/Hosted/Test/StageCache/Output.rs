@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Output: output state verification
+//! # Hosted::Test::StageCache::Output: output state verification
 //!
 //! ## Contract
 //!

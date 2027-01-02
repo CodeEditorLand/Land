@@ -1,4 +1,4 @@
-//! # Lexical::Test::Table::Table_Merge_Lets_Local_Rows_Shadow_Base_By_Name
+//! # Lexical::Test::Table::Table_Merge_Lets_Local_Rows_Shadow_Base_By_Name: table merge lets local rows shadow base by name
 
 #[test]
 fn Fn() {

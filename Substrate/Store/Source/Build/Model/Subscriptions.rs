@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Subscriptions
+//! # LibraryStore::Build::Model::Subscriptions: render the Subscription projection
 
 /// Render the Subscription projection.
 pub fn Fn(

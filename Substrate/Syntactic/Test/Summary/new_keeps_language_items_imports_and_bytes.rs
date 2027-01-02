@@ -1,4 +1,4 @@
-//! # Syntactic::Test::Summary::new_keeps_language_items_imports_and_bytes
+//! # Syntactic::Test::Summary::new_keeps_language_items_imports_and_bytes: new keeps language items imports and bytes
 
 #[test]
 fn Fn() {

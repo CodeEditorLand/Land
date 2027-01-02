@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Host::Dispersion::Provider::Binding
+//! # LibraryStore::Interface::Host::Dispersion::Provider::Binding: the binding of one port on one provider, or a refusal naming the provider and the port
 
 /// The binding of one port on one provider, or a refusal naming the provider
 /// and the port.

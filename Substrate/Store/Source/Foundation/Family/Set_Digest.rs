@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::Set_Digest
+//! # LibraryStore::Foundation::Family::Set_Digest: the seal of a row set: SHA-256 over `ID|Digest` lines sorted by `ID`
 
 /// The seal of a row set: SHA-256 over `ID|Digest` lines sorted by `ID`.
 pub fn Fn<T>(

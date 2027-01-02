@@ -1,4 +1,4 @@
-//! # LibraryStore::Projection::Consumer::Context_Of
+//! # LibraryStore::Projection::Consumer::Context_Of: the context a module path belongs to: the first matching process segment, else `browser/common`
 
 /// The context a module path belongs to: the first matching process segment,
 /// else `browser/common`.

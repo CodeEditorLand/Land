@@ -1,4 +1,4 @@
-//! # Projective::Test::Render::Support::NoConsistent
+//! # Projective::Test::Render::Support::NoConsistent: no consistent
 
 pub fn Fn(_: &Path) -> Result<Vec<(String, String)>, String> { Ok(Vec::new()) }
 

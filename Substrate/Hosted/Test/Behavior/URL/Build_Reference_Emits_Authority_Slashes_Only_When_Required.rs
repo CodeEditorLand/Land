@@ -1,4 +1,4 @@
-//! # Hosted::Test::Behavior::URL::Build_Reference_Emits_Authority_Slashes_Only_When_Required
+//! # Hosted::Test::Behavior::URL::Build_Reference_Emits_Authority_Slashes_Only_When_Required: build reference emits authority slashes only when required
 
 #[test]
 fn Fn() {

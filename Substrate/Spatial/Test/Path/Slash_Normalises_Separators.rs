@@ -1,4 +1,4 @@
-//! # Spatial::Test::Path::Slash_Normalises_Separators
+//! # Spatial::Test::Path::Slash_Normalises_Separators: slash normalises separators
 
 #[test]
 fn Fn() {

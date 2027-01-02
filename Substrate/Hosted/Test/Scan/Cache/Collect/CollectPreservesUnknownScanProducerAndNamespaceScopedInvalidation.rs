@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Collect::CollectPreservesUnknownScanProducerAndNamespaceScopedInvalidation: collection preserves unknown scan producers and foreign namespaces
+//! # Hosted::Test::Scan::Cache::Collect::CollectPreservesUnknownScanProducerAndNamespaceScopedInvalidation: collection preserves unknown scan producers and foreign namespaces
 //!
 //! ## Contract
 //!

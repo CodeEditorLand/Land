@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Identity::IdentityKeyChangesWithGeneratorInputAndConfiguration: identity key changes with generator, input and configuration
+//! # Hosted::Test::StageCache::Identity::IdentityKeyChangesWithGeneratorInputAndConfiguration: identity key changes with generator, input and configuration
 //!
 //! ## Contract
 //!

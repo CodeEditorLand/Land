@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Reading::New
+//! # LibraryStore::Interface::Reading::New: build one reading row and compute its digest
 
 /// Build one reading row and compute its digest.
 pub fn Fn(Proposal: &str, Placement: &str, Text: &str) -> Type {

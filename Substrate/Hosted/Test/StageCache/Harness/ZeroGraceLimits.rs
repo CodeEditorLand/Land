@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Harness::ZeroGraceLimits: zero-capacity,
+//! # Hosted::Test::StageCache::Harness::ZeroGraceLimits: zero-capacity,
 //! zero-grace cache limits
 //!
 //! ## Contract

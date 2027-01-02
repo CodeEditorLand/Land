@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::File::FileReaderErrorsPreserveIoKind: reader errors
+//! # Hosted::Test::Scan::File::FileReaderErrorsPreserveIoKind: reader errors
 //! preserve the IO error kind
 //!
 //! ## Contract

@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Freeze::For_Variant
+//! # LibraryStore::Build::Freeze::For_Variant: one variant's freezes, ordered by `ID`
 
 /// One variant's freezes, ordered by `ID`.
 pub fn Fn(Store: &std::path::Path, Variant: &str) -> Result<Vec<Type>, String> {

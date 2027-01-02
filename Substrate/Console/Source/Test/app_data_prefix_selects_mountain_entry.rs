@@ -1,4 +1,4 @@
-//! # Console::Test::app_data_prefix_selects_mountain_entry
+//! # Console::Test::app_data_prefix_selects_mountain_entry: app data prefix selects mountain entry
 
 #[test]
 fn Fn() {

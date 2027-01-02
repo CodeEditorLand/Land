@@ -1,4 +1,4 @@
-//! # Lexical::Test::Piece::Support::Space
+//! # Lexical::Test::Piece::Support::Space: space
 
 pub fn Fn() -> Piece {
 	Piece::Leaf(Leaf {

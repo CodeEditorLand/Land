@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::Read_Row
+//! # LibraryStore::Foundation::Family::Read_Row: read one row by key: a direct lookup, not a full table read
 
 /// Read one row by key: a direct lookup, not a full table read.
 /// Transaction-aware like `Read_Rows`: inside an active transaction the row

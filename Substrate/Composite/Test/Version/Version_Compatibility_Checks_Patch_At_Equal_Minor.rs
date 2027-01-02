@@ -1,4 +1,4 @@
-//! # Composite::Test::Version::Version_Compatibility_Checks_Patch_At_Equal_Minor
+//! # Composite::Test::Version::Version_Compatibility_Checks_Patch_At_Equal_Minor: version compatibility checks patch at equal minor
 
 #[test]
 fn Fn() {

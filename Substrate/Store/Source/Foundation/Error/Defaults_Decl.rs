@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Error::Defaults_Decl
+//! # LibraryStore::Foundation::Error::Defaults_Decl: defaults decl
 
 pub(super) fn Fn() -> Vec<Type> {
 	vec![

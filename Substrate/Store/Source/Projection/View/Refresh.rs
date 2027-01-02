@@ -1,4 +1,4 @@
-//! # LibraryStore::Projection::View::Refresh
+//! # LibraryStore::Projection::View::Refresh: recompute one view's snapshot from its declared `Reads` only; a read that names a table no family owns is refused by name
 
 /// Recompute one view's snapshot from its declared `Reads` only; a read that
 /// names a table no family owns is refused by name.

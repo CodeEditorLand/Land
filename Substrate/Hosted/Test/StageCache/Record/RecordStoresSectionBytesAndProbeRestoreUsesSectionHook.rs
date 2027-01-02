@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Record::RecordStoresSectionBytesAndProbeRestoreUsesSectionHook: section bytes stored and restored through a hook
+//! # Hosted::Test::StageCache::Record::RecordStoresSectionBytesAndProbeRestoreUsesSectionHook: section bytes stored and restored through a hook
 //!
 //! ## Contract
 //!

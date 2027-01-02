@@ -1,4 +1,4 @@
-//! # Lexical::Test::Block::Support::Pieces
+//! # Lexical::Test::Block::Support::Pieces: pieces
 
 pub fn Fn(Source: &str) -> Vec<Piece> {
 	From_Stream(Source.parse::<TokenStream>().expect("source lexes"))

@@ -1,4 +1,4 @@
-//! # Constructive::Test::Static::Support::Compositions
+//! # Constructive::Test::Static::Support::Compositions: compositions
 
 pub fn Fn() -> Vec<Composition::Type> {
 	vec![Composition::Type {

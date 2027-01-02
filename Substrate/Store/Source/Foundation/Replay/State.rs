@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Replay::State
+//! # LibraryStore::Foundation::Replay::State: the state digest and the inputs it was reduced from
 
 /// The state digest and the inputs it was reduced from.
 pub struct ReplayStateRow {

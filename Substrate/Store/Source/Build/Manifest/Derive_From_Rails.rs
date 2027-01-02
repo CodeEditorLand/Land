@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Manifest::Derive_From_Rails
+//! # LibraryStore::Build::Manifest::Derive_From_Rails: derive a composition's expected manifest from **rail states** (On → included; Off → forbidden, plus the capability's tokens when it is
 
 /// Derive a composition's expected manifest from **rail states** (On →
 /// included; Off → forbidden, plus the capability's tokens when it is

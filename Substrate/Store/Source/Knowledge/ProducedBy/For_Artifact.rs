@@ -1,4 +1,4 @@
-//! # LibraryStore::Knowledge::ProducedBy::For_Artifact
+//! # LibraryStore::Knowledge::ProducedBy::For_Artifact: the producer edges of one artefact, ordered by `ID`
 
 /// The producer edges of one artefact, ordered by `ID`.
 pub fn Fn(

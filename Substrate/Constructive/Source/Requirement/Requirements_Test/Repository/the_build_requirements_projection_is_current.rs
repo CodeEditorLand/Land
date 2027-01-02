@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::the_build_requirements_projection_is_current
+//! # Constructive::Requirement::Requirements_Test::the_build_requirements_projection_is_current: the build requirements projection is current
 
 #[test]
 fn Fn() {

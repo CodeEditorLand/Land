@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::States
+//! # LibraryStore::Build::Model::States: render the States projection: each machine's states and which are terminal
 
 /// Render the States projection: each machine's states and which are terminal.
 pub fn Fn(

@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Dialect::To_Dialect
+//! # LibraryStore::Interface::Dialect::To_Dialect: the pure descriptor behind one store row
 
 /// The pure descriptor behind one store row.
 pub fn Fn(

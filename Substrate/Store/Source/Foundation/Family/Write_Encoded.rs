@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::Write_Encoded
+//! # LibraryStore::Foundation::Family::Write_Encoded: write encoded rows into one table inside the active transaction, or in a transaction of its own when none is active
 
 /// Write encoded rows into one table inside the active transaction, or in a
 /// transaction of its own when none is active.

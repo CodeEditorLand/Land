@@ -1,4 +1,4 @@
-//! # LibraryStore::Lifecycle::Transition::Defaults_Decl
+//! # LibraryStore::Lifecycle::Transition::Defaults_Decl: the provider state machine's default edges: mock to native and back, mock to upstream, native back to upstream
 
 /// The provider state machine's default edges: mock to native and back,
 /// mock to upstream, native back to upstream.

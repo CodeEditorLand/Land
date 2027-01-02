@@ -1,4 +1,4 @@
-//! # LibraryStore::Lifecycle::Derived::Rows_Digest
+//! # LibraryStore::Lifecycle::Derived::Rows_Digest: digest of a table's rows read through its `Read`: the same canonical form as `Family::Table_Digest` for families not registered in
 
 /// Digest of a table's rows read through its `Read`: the same canonical form
 /// as `Family::Table_Digest` for families not registered in `Family::All()`.

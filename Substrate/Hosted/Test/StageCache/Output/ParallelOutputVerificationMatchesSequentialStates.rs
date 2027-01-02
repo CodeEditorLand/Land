@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Output::ParallelOutputVerificationMatchesSequentialStates: parallel output verification matches sequential states
+//! # Hosted::Test::StageCache::Output::ParallelOutputVerificationMatchesSequentialStates: parallel output verification matches sequential states
 //!
 //! ## Contract
 //!

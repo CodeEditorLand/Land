@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Source::SourceOfTracksFileStampChanges: cache
+//! # Hosted::Test::Scan::Cache::Source::SourceOfTracksFileStampChanges: cache
 //! source label tracks file stamp changes
 //!
 //! ## Contract

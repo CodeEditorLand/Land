@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::S2::Address::Query::Sequences_In
+//! # LibraryStore::Inventory::S2::Address::Query::Sequences_In: the sequences whose path cell lies inside `Cell`
 
 /// The sequences whose path cell lies inside `Cell`.
 pub fn Fn<'a>(

@@ -1,4 +1,4 @@
-//! # Syntactic::Test::Library::TypeScript::bind_replaces_placeholders_and_minifies
+//! # Syntactic::Test::Library::TypeScript::bind_replaces_placeholders_and_minifies: `Bind::Fn` MUST replace identifier placeholders with the JSON values parsed as JavaScript expressions, leave the same text inside a string literal untouched
 //!
 //! ## Contract
 //!

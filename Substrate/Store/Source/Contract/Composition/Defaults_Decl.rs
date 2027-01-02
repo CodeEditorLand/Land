@@ -1,4 +1,4 @@
-//! # LibraryStore::Contract::Composition::Defaults_Decl
+//! # LibraryStore::Contract::Composition::Defaults_Decl: the authored compositions
 
 /// The authored compositions.
 pub(super) fn Fn() -> Vec<Type> {

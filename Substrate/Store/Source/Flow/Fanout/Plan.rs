@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Fanout::Plan
+//! # LibraryStore::Flow::Fanout::Plan: fan a write-set out to the views reading those tables and the hooks attached to their writes (`After`)
 
 /// Fan a write-set out to the views reading those tables and the hooks
 /// attached to their writes (`After`).

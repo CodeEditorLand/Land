@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Schedule::Due
+//! # LibraryStore::Flow::Schedule::Due: the schedules whose time has come at `Now`, ordered by `At` then `ID`
 
 /// The schedules whose time has come at `Now`, ordered by `At` then `ID`.
 pub fn Fn(Store: &std::path::Path, Now: &str) -> Result<Vec<Type>, String> {

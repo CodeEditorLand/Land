@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Collect::CollectEvictsDirectoryManifestAfterDirectoryRemoval: collection evicts directory manifest after removal
+//! # Hosted::Test::Scan::Cache::Collect::CollectEvictsDirectoryManifestAfterDirectoryRemoval: collection evicts directory manifest after removal
 //!
 //! ## Contract
 //!

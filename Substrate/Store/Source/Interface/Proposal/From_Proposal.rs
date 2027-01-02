@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Proposal::From_Proposal
+//! # LibraryStore::Interface::Proposal::From_Proposal: the store row for one pure proposal, starting at `Proposed`
 
 /// The store row for one pure proposal, starting at `Proposed`.
 pub fn Fn(Each: &Composite::Structure::Proposal::Proposal::Struct) -> Type {

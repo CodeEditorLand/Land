@@ -1,4 +1,4 @@
-//! # Connective::Test::Build::Parse_Skips_Blank_Lines_And_Trims_Surrounding_Space
+//! # Connective::Test::Build::Parse_Skips_Blank_Lines_And_Trims_Surrounding_Space: parse skips blank lines and trims surrounding space
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # LibraryStore::Workflow::Procedure::Advance
+//! # LibraryStore::Workflow::Procedure::Advance: advance one step of a procedure plan: the pure transition function over `Step` rows
 
 /// Advance one step of a procedure plan: the pure transition function over
 /// `Step` rows.

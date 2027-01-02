@@ -1,4 +1,4 @@
-//! # LibraryStore::Runtime::Publish::SCHEMA
+//! # LibraryStore::Runtime::Publish::SCHEMA: the schema this module writes
 
 /// The schema this module writes.
 ///

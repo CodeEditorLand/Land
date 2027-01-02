@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Harness::Lock: serialize Scan tests and reset scan cache
+//! # Hosted::Test::Scan::Harness::Lock: serialize Scan tests and reset scan cache
 //! state
 //!
 //! ## Contract

@@ -1,4 +1,4 @@
-//! # Connective::Test::Round::Attribute_Text_Round_Trips
+//! # Connective::Test::Round::Attribute_Text_Round_Trips: attribute text round trips
 
 #[test]
 fn Fn() {

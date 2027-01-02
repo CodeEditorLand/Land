@@ -1,4 +1,4 @@
-//! # Tabular::Test::Select::Support::Row
+//! # Tabular::Test::Select::Support::Row: row
 
 pub fn Fn(ID: &str, Group: &str) -> (String, String) {
 	(String::from(ID), String::from(Group))

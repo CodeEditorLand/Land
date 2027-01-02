@@ -1,4 +1,4 @@
-//! # LibraryStore::Contract::Composition::Provides
+//! # LibraryStore::Contract::Composition::Provides: whether a composition provides a capability: listed directly, or through the source tree the capability owns
 
 /// Whether a composition provides a capability: listed directly, or through
 /// the source tree the capability owns.

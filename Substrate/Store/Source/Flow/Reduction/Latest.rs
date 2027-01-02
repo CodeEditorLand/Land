@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Reduction::Latest
+//! # LibraryStore::Flow::Reduction::Latest: the latest sequence number for one reducer (0 when it has no reduction)
 
 /// The latest sequence number for one reducer (0 when it has no reduction).
 pub fn Fn(Store: &Path, Reducer: &str) -> Result<u64, String> {

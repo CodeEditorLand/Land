@@ -1,4 +1,4 @@
-//! # LibraryStore::Contract::Selection::Defaults_Decl
+//! # LibraryStore::Contract::Selection::Defaults_Decl: the default selection, derived from the default `Constraint` constraints
 
 /// The default selection, derived from the default `Constraint` constraints.
 pub(super) fn Fn() -> Vec<Type> {

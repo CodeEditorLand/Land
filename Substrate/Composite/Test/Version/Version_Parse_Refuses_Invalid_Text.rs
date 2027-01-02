@@ -1,4 +1,4 @@
-//! # Composite::Test::Version::Version_Parse_Refuses_Invalid_Text
+//! # Composite::Test::Version::Version_Parse_Refuses_Invalid_Text: version parse refuses invalid text
 
 #[test]
 fn Fn() {

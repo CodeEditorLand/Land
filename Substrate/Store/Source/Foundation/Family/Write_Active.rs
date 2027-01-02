@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::Write_Active
+//! # LibraryStore::Foundation::Family::Write_Active: the table-writing half of `Write_Rows` and `Replace_Encoded`, inside the active transaction
 
 /// The table-writing half of `Write_Rows` and `Replace_Encoded`, inside the
 /// active transaction.

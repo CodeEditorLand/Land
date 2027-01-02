@@ -1,4 +1,4 @@
-//! # Connective::Test::Activation::Activation_Chain_Checks_And_Round_Trips
+//! # Connective::Test::Activation::Activation_Chain_Checks_And_Round_Trips: activation chain checks and round trips
 
 #[test]
 fn Fn() {

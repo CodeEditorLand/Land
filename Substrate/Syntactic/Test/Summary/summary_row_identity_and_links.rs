@@ -1,4 +1,4 @@
-//! # Syntactic::Test::Summary::summary_row_identity_and_links
+//! # Syntactic::Test::Summary::summary_row_identity_and_links: summary row identity and links
 
 #[test]
 fn Fn() {

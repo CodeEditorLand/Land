@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Probe: probe decisions, stale identities and
+//! # Hosted::Test::StageCache::Probe: probe decisions, stale identities and
 //! corrupt markers
 //!
 //! ## Contract

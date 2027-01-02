@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Record::RecordStoresObjectsAndProbeRestoreRepairsAnotherWorktreeRoot: content-addressed objects and worktree repair
+//! # Hosted::Test::StageCache::Record::RecordStoresObjectsAndProbeRestoreRepairsAnotherWorktreeRoot: content-addressed objects and worktree repair
 //!
 //! ## Contract
 //!

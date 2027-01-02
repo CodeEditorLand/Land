@@ -1,4 +1,4 @@
-//! # Constructive::Test::Registry::settlement_template_names_the_table_and_every_file
+//! # Constructive::Test::Registry::settlement_template_names_the_table_and_every_file: settlement template names the table and every file
 
 #[test]
 fn Fn() {

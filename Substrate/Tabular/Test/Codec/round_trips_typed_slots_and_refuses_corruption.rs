@@ -1,4 +1,4 @@
-//! # Tabular::Test::Codec::round_trips_typed_slots_and_refuses_corruption
+//! # Tabular::Test::Codec::round_trips_typed_slots_and_refuses_corruption: round trips typed slots and refuses corruption
 
 #[test]
 fn Fn() {

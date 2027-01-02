@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Reduction::Append
+//! # LibraryStore::Flow::Reduction::Append: append a reduction if its output digest changed; returns the new sequence number
 
 /// Append a reduction if its output digest changed; returns the new sequence
 /// number.

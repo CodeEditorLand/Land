@@ -1,4 +1,4 @@
-//! # LibraryStore::Workflow::Workaround::Write_With
+//! # LibraryStore::Workflow::Workaround::Write_With: replace the workaround table with the records one derivation produced and record the coverage counters in the projection's metadata row
 
 /// Replace the workaround table with the records one derivation produced and
 /// record the coverage counters in the projection's metadata row.

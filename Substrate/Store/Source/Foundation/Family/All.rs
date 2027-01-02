@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::All
+//! # LibraryStore::Foundation::Family::All: the registry of declared families
 
 /// The registry of declared families. A new family is one `Family!`
 /// declaration and one line here.

@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Schedule::Run_Due
+//! # LibraryStore::Flow::Schedule::Run_Due: run every schedule due at `Now`: `Procedure` targets run outside any transaction (`Procedure::Dispatch`, each opening its own), `Reducer`
 
 /// Run every schedule due at `Now`: `Procedure` targets run outside any
 /// transaction (`Procedure::Dispatch`, each opening its own), `Reducer`

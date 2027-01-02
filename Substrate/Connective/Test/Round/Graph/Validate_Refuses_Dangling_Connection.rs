@@ -1,4 +1,4 @@
-//! # Connective::Test::Round::Validate_Refuses_Dangling_Connection
+//! # Connective::Test::Round::Validate_Refuses_Dangling_Connection: validate refuses dangling connection
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # Console::Test::metric_emits_otlp_payload
+//! # Console::Test::metric_emits_otlp_payload: metric emits otlp payload
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::S2::Family::Flow::Defaults_Decl
+//! # LibraryStore::Inventory::S2::Family::Flow::Defaults_Decl: the stored seed flow: the boot `Advance` sequence owned by Rest
 
 /// The stored seed flow: the boot `Advance` sequence owned by Rest.
 pub(super) fn Fn() -> Vec<Type> {

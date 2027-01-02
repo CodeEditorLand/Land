@@ -1,4 +1,4 @@
-//! # LibraryStore::Runtime::Publish::Hash_All
+//! # LibraryStore::Runtime::Publish::Hash_All: hash every file concurrently, returning `(relative path, hex digest)` in input order
 
 /// Hash every file concurrently, returning `(relative path, hex digest)` in
 /// input order.

@@ -1,4 +1,4 @@
-//! # Hosted::Test::Behavior::Platform::Constants_Follow_The_Compile_Target
+//! # Hosted::Test::Behavior::Platform::Constants_Follow_The_Compile_Target: constants follow the compile target
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Fanout::Change
+//! # LibraryStore::Flow::Fanout::Change: one table's row changes inside a commitlog write set: the keys added and the keys removed
 
 /// One table's row changes inside a commitlog write set: the keys added and
 /// the keys removed.

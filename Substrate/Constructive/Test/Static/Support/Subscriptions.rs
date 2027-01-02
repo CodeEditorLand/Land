@@ -1,4 +1,4 @@
-//! # Constructive::Test::Static::Support::Subscriptions
+//! # Constructive::Test::Static::Support::Subscriptions: subscriptions
 
 pub fn Fn() -> Vec<Subscription::Type> {
 	vec![

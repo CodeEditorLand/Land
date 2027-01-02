@@ -1,4 +1,4 @@
-//! # LibraryStore::Knowledge::Tree::Acc::New
+//! # LibraryStore::Knowledge::Tree::Acc::New: new
 
 impl Acc {
 	pub(super) fn New() -> Self {

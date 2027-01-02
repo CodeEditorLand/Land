@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Shared: shared cache root and shared metrics
+//! # Hosted::Test::StageCache::Shared: shared cache root and shared metrics
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Tabular::Test::Open::Write_Creates_An_Absent_Store_And_Reopens_Existing_Rows
+//! # Tabular::Test::Open::Write_Creates_An_Absent_Store_And_Reopens_Existing_Rows: write creates an absent store and reopens existing rows
 
 #[test]
 fn Fn() {

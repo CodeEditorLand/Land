@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Reference::Defaults_Decl
+//! # LibraryStore::Foundation::Reference::Defaults_Decl: the external reference models the store's design borrows from
 
 /// The external reference models the store's design borrows from.
 pub(super) fn Fn() -> Vec<Type> {

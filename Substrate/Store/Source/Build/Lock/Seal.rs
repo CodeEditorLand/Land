@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Lock::Seal
+//! # LibraryStore::Build::Lock::Seal: seal one `Lock` row per variant that has freezes: `{Variant}/Current` with the freeze count and `Freeze::Set_Digest`
 
 /// Seal one `Lock` row per variant that has freezes: `{Variant}/Current`
 /// with the freeze count and `Freeze::Set_Digest`.

@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Dialect::From_Dialect
+//! # LibraryStore::Interface::Dialect::From_Dialect: the store row for one pure descriptor, with its digest computed
 
 /// The store row for one pure descriptor, with its digest computed.
 pub fn Fn(

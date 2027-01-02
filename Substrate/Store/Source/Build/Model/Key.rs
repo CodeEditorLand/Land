@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Key
+//! # LibraryStore::Build::Model::Key: render the Key projection
 
 /// Render the Key projection.
 pub fn Fn(

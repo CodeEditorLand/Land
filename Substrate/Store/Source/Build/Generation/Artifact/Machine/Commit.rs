@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Generation::Artifact::Machine::Commit
+//! # LibraryStore::Build::Generation::Artifact::Machine::Commit: return the commit effect intent and enter `Written` or `Unchanged`
 
 impl<K: Kind_Trait> ArtifactMachine<K> {
 	/// Return the commit effect intent and enter `Written` or `Unchanged`.

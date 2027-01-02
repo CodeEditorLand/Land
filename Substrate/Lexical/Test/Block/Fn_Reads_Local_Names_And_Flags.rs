@@ -1,4 +1,4 @@
-//! # Lexical::Test::Block::Fn_Reads_Local_Names_And_Flags
+//! # Lexical::Test::Block::Fn_Reads_Local_Names_And_Flags: fn reads local names and flags
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Check::Derive
+//! # LibraryStore::Build::Check::Derive: derive
 
 pub fn Fn() -> Vec<Type> {
 	crate::Foundation::Family::All::Fn()

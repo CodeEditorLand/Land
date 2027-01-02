@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Collect::CollectClassifiesMismatchedPathProducerRecords: collection classifies mismatched path and producer records
+//! # Hosted::Test::Scan::Cache::Collect::CollectClassifiesMismatchedPathProducerRecords: collection classifies mismatched path and producer records
 //!
 //! ## Contract
 //!

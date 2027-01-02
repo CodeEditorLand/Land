@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::Write_Metadata
+//! # LibraryStore::Foundation::Family::Write_Metadata: write one metadata row (`Metadata/<...>`), inside the active transaction when one exists, otherwise in its own committed transaction
 
 /// Write one metadata row (`Metadata/<...>`), inside the active transaction
 /// when one exists, otherwise in its own committed transaction. The row is

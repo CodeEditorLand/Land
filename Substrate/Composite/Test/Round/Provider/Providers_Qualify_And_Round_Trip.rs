@@ -1,4 +1,4 @@
-//! # Composite::Test::Round::Providers_Qualify_And_Round_Trip
+//! # Composite::Test::Round::Providers_Qualify_And_Round_Trip: providers qualify and round trip
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # Spatial::Test::Path::Strip_Suffix_Removes_Only_A_Trailing_Suffix
+//! # Spatial::Test::Path::Strip_Suffix_Removes_Only_A_Trailing_Suffix: strip suffix removes only trailing suffix
 
 #[test]
 fn Fn() {

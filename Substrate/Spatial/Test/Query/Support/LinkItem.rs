@@ -1,4 +1,4 @@
-//! # Spatial::Test::Query::Support::LinkItem
+//! # Spatial::Test::Query::Support::LinkItem: link item
 
 #[derive(Debug)]
 pub struct SupportLinkItem {

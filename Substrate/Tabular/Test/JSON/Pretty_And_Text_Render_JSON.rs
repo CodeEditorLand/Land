@@ -1,4 +1,4 @@
-//! # Tabular::Test::JSON::Pretty_And_Text_Render_JSON
+//! # Tabular::Test::JSON::Pretty_And_Text_Render_JSON: pretty and text render json
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # Hosted::Test::Behavior::Time::Clock_And_Format
+//! # Hosted::Test::Behavior::Time::Clock_And_Format: clock and format
 
 #[test]
 fn Fn() {

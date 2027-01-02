@@ -1,4 +1,4 @@
-//! # Composite::Test::Round::Native_Traits_Are_Pure
+//! # Composite::Test::Round::Native_Traits_Are_Pure: native traits are pure
 
 #[test]
 fn Fn() {

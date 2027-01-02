@@ -1,4 +1,4 @@
-//! # Connective::Test::Activation::Cue_And_Guard_Round_Trip
+//! # Connective::Test::Activation::Cue_And_Guard_Round_Trip: cue and guard round trip
 
 #[test]
 fn Fn() {

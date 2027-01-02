@@ -1,4 +1,4 @@
-//! # Lexical::Test::Folder::Fold_Refuses_Empty_Pipes_And_Non_Template_Atoms
+//! # Lexical::Test::Folder::Fold_Refuses_Empty_Pipes_And_Non_Template_Atoms: fold refuses empty pipes and non template atoms
 
 #[test]
 fn Fn() {

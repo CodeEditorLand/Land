@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Schemas
+//! # LibraryStore::Build::Model::Schemas: render the VSCode declarations table (ID, Kind, Side, Module:Line)
 
 /// Render the VSCode declarations table (ID, Kind, Side, Module:Line).
 pub fn Fn(

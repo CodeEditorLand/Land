@@ -1,4 +1,4 @@
-//! # Spatial::Test::Reflow::Support::RootKey
+//! # Spatial::Test::Reflow::Support::RootKey: root key
 
 pub const Const: &str = "1000000000000000";
 

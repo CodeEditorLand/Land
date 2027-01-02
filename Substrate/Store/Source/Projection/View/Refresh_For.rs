@@ -1,4 +1,4 @@
-//! # LibraryStore::Projection::View::Refresh_For
+//! # LibraryStore::Projection::View::Refresh_For: recompute every view reading one of `Table` (the changed tables of a commit, e.g
 
 /// Recompute every view reading one of `Table` (the changed tables of a
 /// commit, e.g. `Fanout::Plan`), each view once, ordered by `ID`.

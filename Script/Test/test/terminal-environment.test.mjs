@@ -13,6 +13,16 @@ const Root = path.resolve(
 
 const Read = (Relative) => fs.readFileSync(path.join(Root, Relative), "utf8");
 
+const ReadTree = (Relative) =>
+	fs
+		.readdirSync(path.join(Root, Relative), { withFileTypes: true })
+		.map((Entry) =>
+			Entry.isDirectory()
+				? ReadTree(path.join(Relative, Entry.name))
+				: Read(path.join(Relative, Entry.name)),
+		)
+		.join("\n");
+
 const FullPath =
 	"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\Windows\\System32;C:\\Windows";
 
@@ -187,12 +197,20 @@ test("source fixes stay in place", () => {
 	assert.match(CreateProcess, /MergeUserEnvironment\(/);
 	assert.match(CreateProcess, /Platform === "win32"/);
 
-	const Provider = Read(
-		"Element/Mountain/Configuration/Source/Environment/Runtime/TerminalProvider/Contract/ImplTerminalProvider.rs",
+	const Provider = [
+		Read(
+			"Element/Mountain/Configuration/Source/Environment/Runtime/TerminalProvider/Contract/ImplTerminalProvider.rs",
+		),
+		ReadTree(
+			"Element/Mountain/Configuration/Source/Environment/Runtime/TerminalProvider/Contract/ImplTerminalProvider",
+		),
+	].join("\n");
+	const TerminalEnvironment = Read(
+		"Element/Common/Configuration/Source/Terminal/Environment.rs",
 	);
-	assert.match(Provider, /fn SetEnvironmentVariable\(/);
-	assert.match(Provider, /fn RemoveEnvironmentVariable\(/);
-	assert.match(Provider, /eq_ignore_ascii_case/);
+	assert.match(TerminalEnvironment, /pub fn Set\(/);
+	assert.match(TerminalEnvironment, /pub fn Remove\(/);
+	assert.match(TerminalEnvironment, /eq_ignore_ascii_case/);
 	assert.match(Provider, /EnvironmentNames\.sort_unstable\(\)/);
 	assert.doesNotMatch(
 		Provider,

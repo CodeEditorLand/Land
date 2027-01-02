@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Emit::Render_Header
+//! # LibraryStore::Build::Emit::Render_Header: render tokens as formatted Rust under an explicit documented header
 //!
 //! ## Contract
 //!

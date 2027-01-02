@@ -1,4 +1,4 @@
-//! # Tabular::Test::Descriptor::Descriptor_Projects_To_Ontology_TypeDescriptor
+//! # Tabular::Test::Descriptor::Descriptor_Projects_To_Ontology_TypeDescriptor: `Descriptor::TypeDescriptor` MUST project the family declaration to one
 //!
 //! ## Contract
 //! - `Descriptor::TypeDescriptor` MUST project the family declaration to one

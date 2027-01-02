@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Tree: directory manifests, globs, size and fingerprints
+//! # Hosted::Test::Scan::Tree: directory manifests, globs, size and fingerprints
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Projective::Test::Render::Support::BodyOf
+//! # Projective::Test::Render::Support::BodyOf: body of
 
 pub fn Fn(Text: &str) -> &str { Text.split("\n\n").nth(4).unwrap_or("") }
 

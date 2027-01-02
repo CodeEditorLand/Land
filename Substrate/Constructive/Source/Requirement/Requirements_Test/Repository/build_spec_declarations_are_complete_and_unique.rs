@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::build_spec_declarations_are_complete_and_unique
+//! # Constructive::Requirement::Requirements_Test::build_spec_declarations_are_complete_and_unique: build spec declarations are complete and unique
 
 #[test]
 fn Fn() {

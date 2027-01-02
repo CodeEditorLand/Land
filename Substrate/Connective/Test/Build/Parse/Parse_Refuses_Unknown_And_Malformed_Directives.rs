@@ -1,4 +1,4 @@
-//! # Connective::Test::Build::Parse_Refuses_Unknown_And_Malformed_Directives
+//! # Connective::Test::Build::Parse_Refuses_Unknown_And_Malformed_Directives: parse refuses unknown and malformed directives
 
 #[test]
 fn Fn() {

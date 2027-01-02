@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Persist::DirectoryManifestPersistsHealsCorruptionAndCountsMetrics: directory manifest persistence, corruption healing and metrics
+//! # Hosted::Test::Scan::Cache::Persist::DirectoryManifestPersistsHealsCorruptionAndCountsMetrics: directory manifest persistence, corruption healing and metrics
 //!
 //! ## Contract
 //!

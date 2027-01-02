@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Migration::Drift
+//! # LibraryStore::Build::Migration::Drift: every public family whose stored projection schema differs from its current `SCHEMA`, as `(Family, Stored, Current)`
 
 /// Every public family whose stored projection schema differs from its
 /// current `SCHEMA`, as `(Family, Stored, Current)`.

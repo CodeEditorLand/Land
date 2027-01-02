@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::S2::Address::Query::Shapes_In_Path
+//! # LibraryStore::Inventory::S2::Address::Query::Shapes_In_Path: the shapes inside the cell of `Parts` (`S2::Family::Cell::Cell_Of_Path`)
 
 /// The shapes inside the cell of `Parts` (`S2::Family::Cell::Cell_Of_Path`).
 pub fn Fn<'a>(

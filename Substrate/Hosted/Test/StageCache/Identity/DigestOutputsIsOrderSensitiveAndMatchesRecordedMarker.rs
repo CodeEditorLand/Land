@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Identity::DigestOutputsIsOrderSensitiveAndMatchesRecordedMarker: canonical output digest order sensitivity and recorded marker
+//! # Hosted::Test::StageCache::Identity::DigestOutputsIsOrderSensitiveAndMatchesRecordedMarker: canonical output digest order sensitivity and recorded marker
 //!
 //! ## Contract
 //!

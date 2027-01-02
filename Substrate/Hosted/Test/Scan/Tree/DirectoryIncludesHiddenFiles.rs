@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Tree::DirectoryIncludesHiddenFiles: directory includes
+//! # Hosted::Test::Scan::Tree::DirectoryIncludesHiddenFiles: directory includes
 //! dot-prefixed files
 //!
 //! ## Contract

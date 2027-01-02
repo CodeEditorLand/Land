@@ -1,4 +1,4 @@
-//! # Spatial::Test::Cell::Cover_Sorts_Dedups_And_Filters_Valid_Keys
+//! # Spatial::Test::Cell::Cover_Sorts_Dedups_And_Filters_Valid_Keys: cover sorts dedups and filters valid keys
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::Mechanism::Planes
+//! # LibraryStore::Inventory::Mechanism::Planes: the planes a mechanism can belong to
 
 /// The planes a mechanism can belong to.
 pub const Const: &[&str] = &[

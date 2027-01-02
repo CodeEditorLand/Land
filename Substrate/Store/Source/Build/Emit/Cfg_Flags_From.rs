@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Emit::Cfg_Flags_From
+//! # LibraryStore::Build::Emit::Cfg_Flags_From: cfg flags from rails and subscriptions: one check-cfg per `Cfg` subscription and a `rustc-cfg` for every subscribed rail that is `On`
 
 /// Cfg flags from rails and subscriptions: one check-cfg per `Cfg` subscription
 /// and a `rustc-cfg` for every subscribed rail that is `On`.

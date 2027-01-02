@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::shared_depends_on_no_element
+//! # Constructive::Requirement::Requirements_Test::shared_depends_on_no_element: shared depends on no element
 
 #[test]
 fn Fn() {

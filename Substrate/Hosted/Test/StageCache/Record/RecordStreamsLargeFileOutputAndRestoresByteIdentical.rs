@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Record::RecordStreamsLargeFileOutputAndRestoresByteIdentical: large file output streams and restores byte-identical
+//! # Hosted::Test::StageCache::Record::RecordStreamsLargeFileOutputAndRestoresByteIdentical: large file output streams and restores byte-identical
 //!
 //! ## Contract
 //!

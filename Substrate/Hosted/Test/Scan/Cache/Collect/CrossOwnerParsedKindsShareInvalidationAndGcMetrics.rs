@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Collect::CrossOwnerParsedKindsShareInvalidationAndGcMetrics: cross-owner parsed kinds share invalidation and GC metrics
+//! # Hosted::Test::Scan::Cache::Collect::CrossOwnerParsedKindsShareInvalidationAndGcMetrics: cross-owner parsed kinds share invalidation and GC metrics
 //!
 //! ## Contract
 //!

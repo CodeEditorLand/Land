@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Probe::ProbeReportsEvictedEntriesAsMissAndRebuilds: evicted entries miss and rebuild
+//! # Hosted::Test::StageCache::Probe::ProbeReportsEvictedEntriesAsMissAndRebuilds: evicted entries miss and rebuild
 //!
 //! ## Contract
 //!

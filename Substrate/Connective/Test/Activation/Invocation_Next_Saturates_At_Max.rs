@@ -1,4 +1,4 @@
-//! # Connective::Test::Activation::Invocation_Next_Saturates_At_Max
+//! # Connective::Test::Activation::Invocation_Next_Saturates_At_Max: invocation next saturates at max
 
 #[test]
 fn Fn() {

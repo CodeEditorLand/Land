@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Integrity::PersistedCorruptPayloadsHealForParsedAndDirectoryRecords: corrupt persisted payloads heal for parsed and directory records
+//! # Hosted::Test::Scan::Cache::Integrity::PersistedCorruptPayloadsHealForParsedAndDirectoryRecords: corrupt persisted payloads heal for parsed and directory records
 //!
 //! ## Contract
 //!

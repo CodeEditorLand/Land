@@ -1,4 +1,4 @@
-//! # Composite::Test::Catalogue::Delta_Between_And_Reverse
+//! # Composite::Test::Catalogue::Delta_Between_And_Reverse: delta between and reverse
 
 #[test]
 fn Fn() {

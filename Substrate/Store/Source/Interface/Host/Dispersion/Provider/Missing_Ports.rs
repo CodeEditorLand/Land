@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Host::Dispersion::Provider::Missing_Ports
+//! # LibraryStore::Interface::Host::Dispersion::Provider::Missing_Ports: the contract operations a provider does not bind: the named holes
 
 /// The contract operations a provider does not bind: the named holes.
 pub fn Fn(

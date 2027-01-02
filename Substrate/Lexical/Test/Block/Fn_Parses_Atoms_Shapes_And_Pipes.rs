@@ -1,4 +1,4 @@
-//! # Lexical::Test::Block::Fn_Parses_Atoms_Shapes_And_Pipes
+//! # Lexical::Test::Block::Fn_Parses_Atoms_Shapes_And_Pipes: fn parses atoms shapes and pipes
 
 #[test]
 fn Fn() {

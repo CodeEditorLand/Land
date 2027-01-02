@@ -1,4 +1,4 @@
-//! # Operational::Test::Context::For_Lifecycle_Applies_Sender_And_Connection_Rules
+//! # Operational::Test::Context::For_Lifecycle_Applies_Sender_And_Connection_Rules: `For_Lifecycle::Fn` MUST apply the sender/connection rules for `Init`, `Upgrade`, `Connected`, `Disconnected`, `Scheduled` and the unknown fallback
 //!
 //! ## Contract
 //!

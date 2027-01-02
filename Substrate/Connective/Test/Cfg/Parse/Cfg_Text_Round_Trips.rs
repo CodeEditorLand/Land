@@ -1,4 +1,4 @@
-//! # Connective::Test::Cfg::Cfg_Text_Round_Trips
+//! # Connective::Test::Cfg::Cfg_Text_Round_Trips: cfg text round trips
 
 #[test]
 fn Fn() {

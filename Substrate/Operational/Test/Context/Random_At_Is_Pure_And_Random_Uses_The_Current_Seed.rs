@@ -1,4 +1,4 @@
-//! # Operational::Test::Context::Random_At_Is_Pure_And_Random_Uses_The_Current_Seed
+//! # Operational::Test::Context::Random_At_Is_Pure_And_Random_Uses_The_Current_Seed: `Random_At::Fn(<Seed>, <Draw>)` MUST be pure and distinct across seeds and draws; `Random::Fn()` MUST match `Random_At::Fn(<Seed>, <Draw>)` for the current
 //!
 //! ## Contract
 //!

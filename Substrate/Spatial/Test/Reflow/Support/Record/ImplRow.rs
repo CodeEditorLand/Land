@@ -1,4 +1,4 @@
-//! # Spatial::Test::Reflow::Support::Record::ImplRow
+//! # Spatial::Test::Reflow::Support::Record::ImplRow: impl row
 
 impl Row for super::SupportRecordRow {
 	fn ID(&self) -> &str { &self.ID }

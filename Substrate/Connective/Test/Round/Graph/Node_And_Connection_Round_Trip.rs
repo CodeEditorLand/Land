@@ -1,4 +1,4 @@
-//! # Connective::Test::Round::Node_And_Connection_Round_Trip
+//! # Connective::Test::Round::Node_And_Connection_Round_Trip: node and connection round trip
 
 #[test]
 fn Fn() {

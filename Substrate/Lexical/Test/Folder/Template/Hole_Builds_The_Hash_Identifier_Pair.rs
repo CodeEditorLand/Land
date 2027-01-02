@@ -1,4 +1,4 @@
-//! # Lexical::Test::Folder::Hole_Builds_The_Hash_Identifier_Pair
+//! # Lexical::Test::Folder::Hole_Builds_The_Hash_Identifier_Pair: hole builds the hash identifier pair
 
 #[test]
 fn Fn() {

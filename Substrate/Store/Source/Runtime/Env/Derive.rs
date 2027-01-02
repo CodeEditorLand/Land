@@ -1,4 +1,4 @@
-//! # LibraryStore::Runtime::Env::Derive
+//! # LibraryStore::Runtime::Env::Derive: read every `.env.Land*` file at `Root` into one row per key, then walk the source once to find the first reader of each key
 
 /// Read every `.env.Land*` file at `Root` into one row per key, then walk the
 /// source once to find the first reader of each key. The source scan reads

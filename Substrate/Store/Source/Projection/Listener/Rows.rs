@@ -1,4 +1,4 @@
-//! # LibraryStore::Projection::Listener::Rows
+//! # LibraryStore::Projection::Listener::Rows: the rows a listener's query matches: the watched table's rows as JSON, filtered by `Where` (`Filter::Allows`) when non-empty
 
 /// The rows a listener's query matches: the watched table's rows as JSON,
 /// filtered by `Where` (`Filter::Allows`) when non-empty. A listener whose

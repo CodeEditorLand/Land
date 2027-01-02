@@ -1,4 +1,4 @@
-//! # LibraryStore::Lifecycle::Transition::Digest_For
+//! # LibraryStore::Lifecycle::Transition::Digest_For: SHA-256 over the transition's identity, endpoints and guard
 
 /// SHA-256 over the transition's identity, endpoints and guard.
 pub fn Fn(Each: &Type) -> String {

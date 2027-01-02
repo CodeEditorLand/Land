@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Fanout::Last_Written
+//! # LibraryStore::Flow::Fanout::Last_Written: the tables written by the last committed transaction, read back from the `Commitlog` row with the highest `Seq`
 
 /// The tables written by the last committed transaction, read back from the
 /// `Commitlog` row with the highest `Seq`.

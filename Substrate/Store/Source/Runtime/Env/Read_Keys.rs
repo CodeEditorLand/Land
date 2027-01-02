@@ -1,4 +1,4 @@
-//! # LibraryStore::Runtime::Env::Read_Keys
+//! # LibraryStore::Runtime::Env::Read_Keys: every key the source reads literally in the Land-owned namespaces
 
 /// Every key the source reads literally in the Land-owned namespaces.
 pub fn Fn(Root: &std::path::Path) -> Vec<String> {

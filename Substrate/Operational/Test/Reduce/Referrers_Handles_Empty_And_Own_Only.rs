@@ -1,4 +1,4 @@
-//! # Operational::Test::Reduce::Referrers_Handles_Empty_And_Own_Only
+//! # Operational::Test::Reduce::Referrers_Handles_Empty_And_Own_Only: `Referrers::Fn` MUST count zero for an empty list, an own-only list and the sample two-referrer list
 //!
 //! ## Contract
 //!

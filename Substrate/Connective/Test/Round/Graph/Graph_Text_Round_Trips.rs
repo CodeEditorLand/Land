@@ -1,4 +1,4 @@
-//! # Connective::Test::Round::Graph_Text_Round_Trips
+//! # Connective::Test::Round::Graph_Text_Round_Trips: graph text round trips
 
 #[test]
 fn Fn() {

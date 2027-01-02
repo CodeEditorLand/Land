@@ -1,4 +1,4 @@
-//! # Composite::Test::Round::From_Materials_Builds_Declaration
+//! # Composite::Test::Round::From_Materials_Builds_Declaration: from materials builds declaration
 
 #[test]
 fn Fn() {

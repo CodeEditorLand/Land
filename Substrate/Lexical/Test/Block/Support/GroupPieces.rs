@@ -1,4 +1,4 @@
-//! # Lexical::Test::Block::Support::GroupPieces
+//! # Lexical::Test::Block::Support::GroupPieces: group pieces
 
 pub fn Fn(Source: &str) -> Vec<Piece> {
 	let Pieces = Pieces(Source);

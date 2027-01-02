@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::Surface::ID_Of
+//! # LibraryStore::Inventory::Surface::ID_Of: the canonical id of one surface: `Plane/Mechanism/Key`, plus `/Method` when the mechanism is method-level
 
 /// The canonical id of one surface: `Plane/Mechanism/Key`, plus `/Method` when
 /// the mechanism is method-level.

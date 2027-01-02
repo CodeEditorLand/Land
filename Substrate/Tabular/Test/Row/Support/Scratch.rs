@@ -1,4 +1,4 @@
-//! # Tabular::Test::Row::Support::Scratch
+//! # Tabular::Test::Row::Support::Scratch: scratch
 
 pub fn Fn(Name: &str) -> std::path::PathBuf {
 	TestSupport::Scratch::File::Fn("TabularRow", Name, "redb")

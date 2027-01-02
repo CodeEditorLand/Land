@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Emit::Terminal_Registry
+//! # LibraryStore::Build::Emit::Terminal_Registry: render the terminal-state registry from `LibraryStore::Lifecycle::Terminal` rows
 //!
 //! ## Contract
 //!

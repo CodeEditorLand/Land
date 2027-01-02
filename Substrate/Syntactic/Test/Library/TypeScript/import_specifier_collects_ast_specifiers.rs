@@ -1,4 +1,4 @@
-//! # Syntactic::Test::Library::TypeScript::import_specifier_collects_ast_specifiers
+//! # Syntactic::Test::Library::TypeScript::import_specifier_collects_ast_specifiers: `Rewrite::Import_Specifier::Fn` MUST collect static imports, side-effect
 //!
 //! ## Contract
 //!

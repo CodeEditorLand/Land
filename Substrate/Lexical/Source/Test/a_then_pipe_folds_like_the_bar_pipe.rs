@@ -1,4 +1,4 @@
-//! # Lexical::Test::a_then_pipe_folds_like_the_bar_pipe
+//! # Lexical::Test::a_then_pipe_folds_like_the_bar_pipe: a then pipe folds like the bar pipe
 
 #[test]
 fn Fn() {

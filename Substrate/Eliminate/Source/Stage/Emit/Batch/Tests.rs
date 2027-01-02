@@ -1,4 +1,4 @@
-// # Eliminate::Stage::Emit::Batch::Tests: order, error and worker-knob checks
+//! # Eliminate::Stage::Emit::Batch::Tests: order, error and worker-knob checks
 
 use super::*;
 

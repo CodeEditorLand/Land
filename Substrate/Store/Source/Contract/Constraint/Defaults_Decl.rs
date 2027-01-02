@@ -1,4 +1,4 @@
-//! # LibraryStore::Contract::Constraint::Defaults_Decl
+//! # LibraryStore::Contract::Constraint::Defaults_Decl: the authored default constraints for the active desktop build
 
 /// The authored default constraints for the active desktop build.
 pub(super) fn Fn() -> Vec<Type> {

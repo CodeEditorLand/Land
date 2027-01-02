@@ -1,4 +1,4 @@
-//! # Tabular::Test::Row::Parse_Preserves_Order_On_Inline_And_Parallel_Paths
+//! # Tabular::Test::Row::Parse_Preserves_Order_On_Inline_And_Parallel_Paths: parse preserves order on inline and parallel paths
 
 #[test]
 fn Fn() {

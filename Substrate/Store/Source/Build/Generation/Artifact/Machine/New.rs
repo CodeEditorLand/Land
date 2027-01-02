@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Generation::Artifact::Machine::New
+//! # LibraryStore::Build::Generation::Artifact::Machine::New: create a machine in `Discovered`
 
 impl<K: Kind_Trait> ArtifactMachine<K> {
 	/// Create a machine in `Discovered`.

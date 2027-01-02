@@ -1,4 +1,4 @@
-//! # Composite::Test::Round::Delta_Reverses_And_Reports_Change
+//! # Composite::Test::Round::Delta_Reverses_And_Reports_Change: delta reverses and reports change
 
 #[test]
 fn Fn() {

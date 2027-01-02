@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Manifest::Derive
+//! # LibraryStore::Build::Manifest::Derive: derive a composition's expected manifest from capabilities and routes
 
 /// Derive a composition's expected manifest from capabilities and routes.
 pub fn Fn(

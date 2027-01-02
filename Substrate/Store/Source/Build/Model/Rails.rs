@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Rails
+//! # LibraryStore::Build::Model::Rails: render the Rail projection
 
 /// Render the Rail projection.
 pub fn Fn(

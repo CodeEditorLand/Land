@@ -1,4 +1,4 @@
-//! # Lexical::Test::Folder::Support::Split
+//! # Lexical::Test::Folder::Support::Split: split
 
 pub fn Fn(
 	Block: &Block_Module::DeclareBlock,

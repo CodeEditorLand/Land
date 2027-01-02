@@ -1,4 +1,4 @@
-//! # LibraryStore::Lifecycle::Transition::Next
+//! # LibraryStore::Lifecycle::Transition::Next: the first transition matching one surface (its id or `*`), source kind and event, or `None` when the machine has no such edge
 
 /// The first transition matching one surface (its id or `*`), source kind and
 /// event, or `None` when the machine has no such edge.

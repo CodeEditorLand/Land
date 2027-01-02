@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Bind::BindSameRootPreservesProcessCacheAndPersistentRecord: binding the same root preserves caches
+//! # Hosted::Test::Scan::Cache::Bind::BindSameRootPreservesProcessCacheAndPersistentRecord: binding the same root preserves caches
 //!
 //! ## Contract
 //!

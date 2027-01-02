@@ -1,4 +1,4 @@
-//! # Constructive::Test::Registry::settle_refuses_an_oscillating_registry_set
+//! # Constructive::Test::Registry::settle_refuses_an_oscillating_registry_set: settle refuses an oscillating registry set
 
 #[test]
 fn Fn() {

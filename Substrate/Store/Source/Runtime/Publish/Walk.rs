@@ -1,4 +1,4 @@
-//! # LibraryStore::Runtime::Publish::Walk
+//! # LibraryStore::Runtime::Publish::Walk: every file under one root, in walk order; the caller sorts
 
 /// Every file under one root, in walk order; the caller sorts.
 pub(super) fn Fn(

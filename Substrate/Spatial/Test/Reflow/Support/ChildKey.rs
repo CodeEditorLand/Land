@@ -1,4 +1,4 @@
-//! # Spatial::Test::Reflow::Support::ChildKey
+//! # Spatial::Test::Reflow::Support::ChildKey: child key
 
 pub const Const: &str = "0c00000000000000";
 

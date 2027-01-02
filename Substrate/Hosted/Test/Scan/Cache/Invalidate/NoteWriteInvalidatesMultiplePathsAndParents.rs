@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Invalidate::NoteWriteInvalidatesMultiplePathsAndParents: note-write invalidates multiple paths and parent manifests
+//! # Hosted::Test::Scan::Cache::Invalidate::NoteWriteInvalidatesMultiplePathsAndParents: note-write invalidates multiple paths and parent manifests
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Tabular::Test::Open::Read_Sees_Committed_Rows
+//! # Tabular::Test::Open::Read_Sees_Committed_Rows: read sees committed rows
 
 #[test]
 fn Fn() {

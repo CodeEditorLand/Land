@@ -1,4 +1,4 @@
-//! # LibraryStore::Lifecycle::Transition::Derive::Candidates
+//! # LibraryStore::Lifecycle::Transition::Derive::Candidates: derive the candidate transitions of one state family
 
 /// Derive the candidate transitions of one state family.
 pub fn Fn(Store: &Path, Family: &str) -> Result<Vec<Row>, String> {

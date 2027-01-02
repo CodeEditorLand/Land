@@ -1,4 +1,4 @@
-//! # Constructive::Test::Registry::settle_refuses_a_render_error_with_its_file_name
+//! # Constructive::Test::Registry::settle_refuses_a_render_error_with_its_file_name: settle refuses a render error with its file name
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # Constructive::Test::Binary::a_missing_binary_falls_back_to_the_path
+//! # Constructive::Test::Binary::a_missing_binary_falls_back_to_the_path: a missing binary falls back to the path
 
 #[test]
 fn Fn() {

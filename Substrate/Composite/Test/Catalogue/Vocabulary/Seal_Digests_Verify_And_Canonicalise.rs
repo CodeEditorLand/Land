@@ -1,4 +1,4 @@
-//! # Composite::Test::Catalogue::Seal_Digests_Verify_And_Canonicalise
+//! # Composite::Test::Catalogue::Seal_Digests_Verify_And_Canonicalise: seal digests verify and canonicalise
 
 #[test]
 fn Fn() {

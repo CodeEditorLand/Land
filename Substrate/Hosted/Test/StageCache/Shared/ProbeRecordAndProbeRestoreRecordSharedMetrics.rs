@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Shared::ProbeRecordAndProbeRestoreRecordSharedMetrics: shared cache metrics across probe, record and restore
+//! # Hosted::Test::StageCache::Shared::ProbeRecordAndProbeRestoreRecordSharedMetrics: shared cache metrics across probe, record and restore
 //!
 //! ## Contract
 //!

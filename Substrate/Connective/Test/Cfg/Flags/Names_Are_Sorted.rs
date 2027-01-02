@@ -1,4 +1,4 @@
-//! # Connective::Test::Cfg::Names_Are_Sorted
+//! # Connective::Test::Cfg::Names_Are_Sorted: names are sorted
 
 #[test]
 fn Fn() {

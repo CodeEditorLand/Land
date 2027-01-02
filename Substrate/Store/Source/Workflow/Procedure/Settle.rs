@@ -1,4 +1,4 @@
-//! # LibraryStore::Workflow::Procedure::Settle
+//! # LibraryStore::Workflow::Procedure::Settle: settle a completed procedure plan: every step must be `Ran`; each becomes `Settled` with its own digest, command and gate preserved and the
 
 /// Settle a completed procedure plan: every step must be `Ran`; each becomes
 /// `Settled` with its own digest, command and gate preserved and the given

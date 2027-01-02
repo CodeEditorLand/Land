@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Invalidate::InvalidateAnyBoundEvictsParsedRecordWithoutRebinding: bound invalidate-any evicts without rebinding
+//! # Hosted::Test::Scan::Cache::Invalidate::InvalidateAnyBoundEvictsParsedRecordWithoutRebinding: bound invalidate-any evicts without rebinding
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Routes
+//! # LibraryStore::Build::Model::Routes: render the Route projection: command id, handler, owner, capability, state
 
 /// Render the Route projection: command id, handler, owner, capability, state.
 pub fn Fn(

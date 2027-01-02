@@ -1,4 +1,4 @@
-//! # Connective::Test::Round::Closure_Follows_Dependency_Edges
+//! # Connective::Test::Round::Closure_Follows_Dependency_Edges: closure follows dependency edges
 
 #[test]
 fn Fn() {

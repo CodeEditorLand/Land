@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Host::Dispersion::Substitution::Swap
+//! # LibraryStore::Interface::Host::Dispersion::Substitution::Swap: derive the reverse row for a rollback: `From` and `To` swapped, state `Rollback`, a `~rollback` id suffix and a recomputed digest
 
 /// Derive the reverse row for a rollback: `From` and `To` swapped, state
 /// `Rollback`, a `~rollback` id suffix and a recomputed digest. The original

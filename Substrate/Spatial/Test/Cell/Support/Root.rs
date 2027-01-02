@@ -1,4 +1,4 @@
-//! # Spatial::Test::Cell::Support::Root
+//! # Spatial::Test::Cell::Support::Root: root
 
 pub const Const: u64 = 1u64 << 60;
 

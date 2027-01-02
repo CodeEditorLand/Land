@@ -1,4 +1,4 @@
-//! # LibraryStore::Runtime::Env::Sources
+//! # LibraryStore::Runtime::Env::Sources: every source file the env reader scan walks: `Element/*/Configuration/Source` (legacy `Element/*/Source` while Elements migrate)
 
 /// Every source file the env reader scan walks:
 /// `Element/*/Configuration/Source` (legacy `Element/*/Source` while Elements

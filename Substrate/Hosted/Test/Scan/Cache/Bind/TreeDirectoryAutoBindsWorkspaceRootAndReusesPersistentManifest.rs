@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Bind::TreeDirectoryAutoBindsWorkspaceRootAndReusesPersistentManifest: tree directory auto-binds and reuses persisted manifest
+//! # Hosted::Test::Scan::Cache::Bind::TreeDirectoryAutoBindsWorkspaceRootAndReusesPersistentManifest: tree directory auto-binds and reuses persisted manifest
 //!
 //! ## Contract
 //!

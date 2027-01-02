@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Collect::CollectKeepsDirectoryChildrenAndSectionObjects: directory children and section objects retained
+//! # Hosted::Test::StageCache::Collect::CollectKeepsDirectoryChildrenAndSectionObjects: directory children and section objects retained
 //!
 //! ## Contract
 //!

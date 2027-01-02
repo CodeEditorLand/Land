@@ -1,4 +1,4 @@
-//! # LibraryStore::Projection::Column::Indexes
+//! # LibraryStore::Projection::Column::Indexes: fold `Primary`/`Unique` columns into index declarations, ordered by `Table` then `Name`
 
 /// Fold `Primary`/`Unique` columns into index declarations, ordered by
 /// `Table` then `Name`.

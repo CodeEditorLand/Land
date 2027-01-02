@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::S2::Address::Query::Invocations_In
+//! # LibraryStore::Inventory::S2::Address::Query::Invocations_In: the invocations whose sequence's path cell lies inside `Cell`
 
 /// The invocations whose sequence's path cell lies inside `Cell`.
 pub fn Fn<'a>(

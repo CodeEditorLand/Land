@@ -1,4 +1,4 @@
-//! # Lexical::Test::Piece::Support::Word
+//! # Lexical::Test::Piece::Support::Word: word
 
 pub fn Fn(Text: &str) -> Piece { Piece::Leaf(Leaf::Ident(Text)) }
 

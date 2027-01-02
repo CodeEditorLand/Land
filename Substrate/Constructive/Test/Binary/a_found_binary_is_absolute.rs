@@ -1,4 +1,4 @@
-//! # Constructive::Test::Binary::a_found_binary_is_absolute
+//! # Constructive::Test::Binary::a_found_binary_is_absolute: a found binary is absolute
 
 #[test]
 fn Fn() {

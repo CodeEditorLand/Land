@@ -1,4 +1,4 @@
-//! # Factory::Test::Library::Shape::Shape_Table_Covers_Definition
+//! # Factory::Test::Library::Shape::Shape_Table_Covers_Definition: the compiled shared lexicon declares a non-empty set of uniquely named shapes, every name is non-empty, and compilation is deterministic
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Projective::Test::File::Write_Refuses_Empty_File_Name_Without_Creating_Model
+//! # Projective::Test::File::Write_Refuses_Empty_File_Name_Without_Creating_Model: `Write::Fn` MUST refuse an empty file name without creating a directory
 //!
 //! ## Contract
 //!

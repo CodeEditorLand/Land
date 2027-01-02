@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Hook::Attached
+//! # LibraryStore::Flow::Hook::Attached: the hooks attached to one table and phase, ordered by `Order` then `ID`
 
 /// The hooks attached to one table and phase, ordered by `Order` then `ID`.
 pub fn Fn(

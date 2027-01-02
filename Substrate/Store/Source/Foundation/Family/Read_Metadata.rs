@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::Read_Metadata
+//! # LibraryStore::Foundation::Family::Read_Metadata: read one `Metadata` table value by key: from the active transaction when there is one (a check running inside a reducer sees its
 
 /// Read one `Metadata` table value by key: from the active transaction when
 /// there is one (a check running inside a reducer sees its uncommitted

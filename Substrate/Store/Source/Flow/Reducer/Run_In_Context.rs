@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Reducer::Run_In_Context
+//! # LibraryStore::Flow::Reducer::Run_In_Context: run `ID` with `Context` as the current invocation context
 
 /// Run `ID` with `Context` as the current invocation context.
 pub fn Fn(

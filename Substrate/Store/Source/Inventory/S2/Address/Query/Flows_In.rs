@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::S2::Address::Query::Flows_In
+//! # LibraryStore::Inventory::S2::Address::Query::Flows_In: the flows whose path cell lies inside `Cell`
 
 /// The flows whose path cell lies inside `Cell`.
 pub fn Fn<'a>(

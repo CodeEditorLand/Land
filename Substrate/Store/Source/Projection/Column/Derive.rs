@@ -1,4 +1,4 @@
-//! # LibraryStore::Projection::Column::Derive
+//! # LibraryStore::Projection::Column::Derive: derive columns from the `Schema` rows: each property member with a `:` type becomes a column, its type and default parsed from the signature
 
 /// Derive columns from the `Schema` rows: each property member with a `:`
 /// type becomes a column, its type and default parsed from the signature.

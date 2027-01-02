@@ -1,4 +1,4 @@
-//! # LibraryStore::Lifecycle::Derived::Eval
+//! # LibraryStore::Lifecycle::Derived::Eval: evaluate one derived key (`Rail/<id>`, `Position/<family>`)
 
 /// Evaluate one derived key (`Rail/<id>`, `Position/<family>`).
 pub fn Fn(Store: &Path, Family: &str, ID: &str) -> Result<Value, String> {

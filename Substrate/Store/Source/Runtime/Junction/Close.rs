@@ -1,4 +1,4 @@
-//! # LibraryStore::Runtime::Junction::Close
+//! # LibraryStore::Runtime::Junction::Close: close one junction: resolve; when it is not closed, ask the producer to realize it once; resolve again; refuse by name when it is still not
 
 /// Close one junction: resolve; when it is not closed, ask the producer to
 /// realize it once; resolve again; refuse by name when it is still not closed.

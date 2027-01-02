@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Files::FilesFiltersAndSortsThroughSharedWalker: filtered
+//! # Hosted::Test::Scan::Files::FilesFiltersAndSortsThroughSharedWalker: filtered
 //! and sorted shared walker
 //!
 //! ## Contract

@@ -1,4 +1,4 @@
-//! # Lexical::Test::Folder::Index_Finds_Atoms_By_Arity_And_Shapes_By_Name
+//! # Lexical::Test::Folder::Index_Finds_Atoms_By_Arity_And_Shapes_By_Name: index finds atoms by arity and shapes by name
 
 #[test]
 fn Fn() {

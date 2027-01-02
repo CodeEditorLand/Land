@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Host::Dispersion::Substitution::Current
+//! # LibraryStore::Interface::Host::Dispersion::Substitution::Current: the active substitution for one contract, if exactly one is active; two active swaps refuse by name
 
 /// The active substitution for one contract, if exactly one is active; two
 /// active swaps refuse by name.

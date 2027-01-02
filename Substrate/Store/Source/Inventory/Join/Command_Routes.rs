@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::Join::Command_Routes
+//! # LibraryStore::Inventory::Join::Command_Routes: one surface per route joined to the command it serves
 
 /// One surface per route joined to the command it serves.
 pub fn Fn(

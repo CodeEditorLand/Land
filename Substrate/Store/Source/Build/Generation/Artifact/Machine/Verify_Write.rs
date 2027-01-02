@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Generation::Artifact::Machine::Verify_Write
+//! # LibraryStore::Build::Generation::Artifact::Machine::Verify_Write: verify after a commit and enter `Verified`
 
 impl<K: Kind_Trait> ArtifactMachine<K> {
 	/// Verify after a commit and enter `Verified`.

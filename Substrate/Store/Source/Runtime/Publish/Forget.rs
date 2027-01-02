@@ -1,4 +1,4 @@
-//! # LibraryStore::Runtime::Publish::Forget
+//! # LibraryStore::Runtime::Publish::Forget: remove one artefact record, if the store holds it
 
 /// Remove one artefact record, if the store holds it.
 ///

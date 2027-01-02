@@ -1,4 +1,4 @@
-//! # Compositional::Test::parse_refuses_control_characters
+//! # Compositional::Test::parse_refuses_control_characters: parse refuses control characters
 
 #[test]
 fn Fn() {

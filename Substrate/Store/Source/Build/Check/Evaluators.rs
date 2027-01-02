@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Check::Evaluators
+//! # LibraryStore::Build::Check::Evaluators: evaluators
 
 pub fn Fn() -> Vec<String> {
 	// Derived from the source, not a second hand-kept list: a declared check id

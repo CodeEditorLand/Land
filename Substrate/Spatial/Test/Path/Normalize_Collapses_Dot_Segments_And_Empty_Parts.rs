@@ -1,4 +1,4 @@
-//! # Spatial::Test::Path::Normalize_Collapses_Dot_Segments_And_Empty_Parts
+//! # Spatial::Test::Path::Normalize_Collapses_Dot_Segments_And_Empty_Parts: normalize collapses dot segments and empty parts
 
 #[test]
 fn Fn() {

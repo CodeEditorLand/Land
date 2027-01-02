@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Check
+//! # LibraryStore::Build::Model::Check: render one projection from record values and a plan
 
 /// Render one projection from record values and a plan.
 pub fn Fn(

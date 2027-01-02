@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::Write_With
+//! # LibraryStore::Foundation::Family::Write_With: replace one family table with the rows a derivation produced (writing only changed rows) and record the scan counters in the projection's
 
 /// Replace one family table with the rows a derivation produced (writing only
 /// changed rows) and record the scan counters in the projection's metadata row

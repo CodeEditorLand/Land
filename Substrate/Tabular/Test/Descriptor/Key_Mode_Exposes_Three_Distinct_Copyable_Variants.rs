@@ -1,4 +1,4 @@
-//! # Tabular::Test::Descriptor::Key_Mode_Exposes_Three_Distinct_Copyable_Variants
+//! # Tabular::Test::Descriptor::Key_Mode_Exposes_Three_Distinct_Copyable_Variants: key mode exposes three distinct copyable variants
 
 #[test]
 fn Fn() {

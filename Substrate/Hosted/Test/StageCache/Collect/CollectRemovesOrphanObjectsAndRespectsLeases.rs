@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Collect::CollectRemovesOrphanObjectsAndRespectsLeases: orphan objects removed and leases respected
+//! # Hosted::Test::StageCache::Collect::CollectRemovesOrphanObjectsAndRespectsLeases: orphan objects removed and leases respected
 //!
 //! ## Contract
 //!

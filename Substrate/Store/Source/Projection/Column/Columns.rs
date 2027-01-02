@@ -1,4 +1,4 @@
-//! # LibraryStore::Projection::Column::Columns
+//! # LibraryStore::Projection::Column::Columns: one table's columns, ordered by `Position` then `Name`
 
 /// One table's columns, ordered by `Position` then `Name`.
 pub fn Fn(Store: &std::path::Path, Table: &str) -> Result<Vec<Type>, String> {

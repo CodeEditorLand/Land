@@ -1,4 +1,4 @@
-//! # Syntactic::Test::Library::rust_file_summarises_items_and_imports
+//! # Syntactic::Test::Library::rust_file_summarises_items_and_imports: rust file summarises items and imports
 
 #[test]
 fn Fn() {

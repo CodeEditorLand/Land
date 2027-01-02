@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Spec::All
+//! # LibraryStore::Foundation::Spec::All: the store's requirements, each gated by a real test or check
 
 /// The store's requirements, each gated by a real test or check.
 pub const Const: &[Spec] = &[

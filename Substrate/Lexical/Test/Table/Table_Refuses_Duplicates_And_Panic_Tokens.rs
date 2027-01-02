@@ -1,4 +1,4 @@
-//! # Lexical::Test::Table::Table_Refuses_Duplicates_And_Panic_Tokens
+//! # Lexical::Test::Table::Table_Refuses_Duplicates_And_Panic_Tokens: table refuses duplicates and panic tokens
 
 #[test]
 fn Fn() {

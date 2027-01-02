@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Stream::Cursor
+//! # LibraryStore::Flow::Stream::Cursor: the highest committed sequence number, or 0 when the log is empty
 
 /// The highest committed sequence number, or 0 when the log is empty.
 pub fn Fn(Store: &Path) -> Result<u64, String> {

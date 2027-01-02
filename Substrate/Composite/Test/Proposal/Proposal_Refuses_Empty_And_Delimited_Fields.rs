@@ -1,4 +1,4 @@
-//! # Composite::Test::Proposal::Proposal_Refuses_Empty_And_Delimited_Fields
+//! # Composite::Test::Proposal::Proposal_Refuses_Empty_And_Delimited_Fields: proposal refuses empty and delimited fields
 
 #[test]
 fn Fn() {

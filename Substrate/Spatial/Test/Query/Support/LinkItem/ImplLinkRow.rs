@@ -1,4 +1,4 @@
-//! # Spatial::Test::Query::Support::LinkItem::ImplLinkRow
+//! # Spatial::Test::Query::Support::LinkItem::ImplLinkRow: impl link row
 
 impl Spatial::Query::Row::Link_Row::RowLink_Row for super::SupportLinkItem {
 	fn Target(&self) -> &str { &self.Target }

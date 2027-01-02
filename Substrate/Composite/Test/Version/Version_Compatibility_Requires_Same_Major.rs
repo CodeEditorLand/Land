@@ -1,4 +1,4 @@
-//! # Composite::Test::Version::Version_Compatibility_Requires_Same_Major
+//! # Composite::Test::Version::Version_Compatibility_Requires_Same_Major: version compatibility requires same major
 
 #[test]
 fn Fn() {

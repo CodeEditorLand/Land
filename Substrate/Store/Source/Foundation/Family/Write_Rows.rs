@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::Write_Rows
+//! # LibraryStore::Foundation::Family::Write_Rows: replace a table's rows with the validated, canonical typed-binary (`LTF1`) rows
 
 /// Replace a table's rows with the validated, canonical typed-binary (`LTF1`)
 /// rows. A replacing write whose incoming canonical digest already equals the

@@ -1,4 +1,4 @@
-//! # Spatial::Test::Path::Module_Normalises_Slashes_And_Leading_Dot
+//! # Spatial::Test::Path::Module_Normalises_Slashes_And_Leading_Dot: module normalises slashes and leading dot
 
 #[test]
 fn Fn() {

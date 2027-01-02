@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Collect::CollectWithDeadRecordsSharedPrunedAndCorruptRemovals: shared pruned and corrupt removal metrics
+//! # Hosted::Test::StageCache::Collect::CollectWithDeadRecordsSharedPrunedAndCorruptRemovals: shared pruned and corrupt removal metrics
 //!
 //! ## Contract
 //!

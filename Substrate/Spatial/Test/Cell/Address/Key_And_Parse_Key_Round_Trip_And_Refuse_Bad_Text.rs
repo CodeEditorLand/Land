@@ -1,4 +1,4 @@
-//! # Spatial::Test::Cell::Key_And_Parse_Key_Round_Trip_And_Refuse_Bad_Text
+//! # Spatial::Test::Cell::Key_And_Parse_Key_Round_Trip_And_Refuse_Bad_Text: key and parse key round trip and refuse bad text
 
 #[test]
 fn Fn() {

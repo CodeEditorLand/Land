@@ -1,4 +1,4 @@
-//! # LibraryStore::Runtime::Ask::Row
+//! # LibraryStore::Runtime::Ask::Row: parse one artefact record from its key and bytes
 
 /// Parse one artefact record from its key and bytes.
 ///

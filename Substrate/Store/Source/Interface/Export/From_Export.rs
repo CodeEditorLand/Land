@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Export::From_Export
+//! # LibraryStore::Interface::Export::From_Export: the store row for one pure declaration, with its digest computed
 
 /// The store row for one pure declaration, with its digest computed.
 pub fn Fn(Each: &Composite::Vocabulary::Export::Export::ExportExport) -> Type {

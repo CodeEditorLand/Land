@@ -1,4 +1,4 @@
-//! # Tabular::Test::Select::Select_Ignores_Original_Order_For_Distinct_Keys
+//! # Tabular::Test::Select::Select_Ignores_Original_Order_For_Distinct_Keys: select ignores original order for distinct keys
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # LibraryStore::Contract::Capability::Derive
+//! # LibraryStore::Contract::Capability::Derive: derive capabilities from the source trees, keeping the authored rows as overrides: every tree without an authored capability becomes one
 
 /// Derive capabilities from the source trees, keeping the authored rows as
 /// overrides: every tree without an authored capability becomes one

@@ -1,4 +1,4 @@
-//! # LibraryStore::Runtime::Junction::Verify
+//! # LibraryStore::Runtime::Junction::Verify: check that the bytes at one record's address still hash to its digest
 
 /// Check that the bytes at one record's address still hash to its digest.
 ///

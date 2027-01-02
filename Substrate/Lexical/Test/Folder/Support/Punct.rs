@@ -1,4 +1,4 @@
-//! # Lexical::Test::Folder::Support::Punct
+//! # Lexical::Test::Folder::Support::Punct: punct
 
 pub fn Fn(Text: &str) -> Piece { Piece::Leaf(Leaf::Punct(Text)) }
 

@@ -1,4 +1,4 @@
-//! # Constructive::Test::Binary::Support::Fixture::Put
+//! # Constructive::Test::Binary::Support::Fixture::Put: put
 
 impl super::SupportFixtureRow {
 	pub fn Put(&self, Kind: &str, Name: &str) -> String {

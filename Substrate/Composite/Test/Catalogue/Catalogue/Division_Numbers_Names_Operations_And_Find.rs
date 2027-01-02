@@ -1,4 +1,4 @@
-//! # Composite::Test::Catalogue::Division_Numbers_Names_Operations_And_Find
+//! # Composite::Test::Catalogue::Division_Numbers_Names_Operations_And_Find: division numbers names operations and find
 
 #[test]
 fn Fn() {

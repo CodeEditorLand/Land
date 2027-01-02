@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::S2::Address::Reflow::All
+//! # LibraryStore::Inventory::S2::Address::Reflow::All: reflow every sequence, flow and shape in the batch
 
 /// Reflow every sequence, flow and shape in the batch.
 pub fn Fn(

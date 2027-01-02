@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Emit::Unquoted
+//! # LibraryStore::Build::Emit::Unquoted: the bare text of a string-literal token passed to `Registry!`
 
 /// The bare text of a string-literal token passed to `Registry!`.
 pub(super) fn Fn(Text: &str) -> &str {

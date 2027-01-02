@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Manifest::Scan_Binary
+//! # LibraryStore::Build::Manifest::Scan_Binary: measure a binary against forbidden tokens (plain Rust byte scan streamed in bounded chunks, no tool)
 
 /// Measure a binary against forbidden tokens (plain Rust byte scan streamed in
 /// bounded chunks, no tool).

@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::Table_Digest
+//! # LibraryStore::Foundation::Family::Table_Digest: the canonical digest of one family's stored table (empty when the family has no rows or no such family exists), streamed in key order
 
 /// The canonical digest of one family's stored table (empty when the family
 /// has no rows or no such family exists), streamed in key order without

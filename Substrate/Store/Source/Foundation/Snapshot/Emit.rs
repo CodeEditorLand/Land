@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Snapshot::Emit
+//! # LibraryStore::Foundation::Snapshot::Emit: every table the build-script emitters read together, loaded once
 
 /// Every table the build-script emitters read together, loaded once.
 pub struct SnapshotEmit {

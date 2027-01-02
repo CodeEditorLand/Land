@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache: persistent scan cache lifecycle, collection and
+//! # Hosted::Test::Scan::Cache: persistent scan cache lifecycle, collection and
 //! invalidation
 //!
 //! ## Contract

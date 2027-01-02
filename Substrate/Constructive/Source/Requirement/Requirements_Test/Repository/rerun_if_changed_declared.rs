@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::rerun_if_changed_declared
+//! # Constructive::Requirement::Requirements_Test::rerun_if_changed_declared: rerun if changed declared
 
 #[test]
 fn Fn() {

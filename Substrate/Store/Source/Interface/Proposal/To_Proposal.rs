@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Proposal::To_Proposal
+//! # LibraryStore::Interface::Proposal::To_Proposal: the pure proposal behind one store row
 
 /// The pure proposal behind one store row.
 pub fn Fn(

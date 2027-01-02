@@ -1,4 +1,4 @@
-//! # Tabular::Test::Select::Select_Filters_Then_Sorts_By_Projected_Key
+//! # Tabular::Test::Select::Select_Filters_Then_Sorts_By_Projected_Key: select filters then sorts by projected key
 
 #[test]
 fn Fn() {

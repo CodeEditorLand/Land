@@ -1,4 +1,4 @@
-//! # LibraryStore::Knowledge::Session::Ensure
+//! # LibraryStore::Knowledge::Session::Ensure: ensure a session row exists (idempotent); returns the row
 
 /// Ensure a session row exists (idempotent); returns the row.
 pub fn Fn(

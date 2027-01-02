@@ -1,4 +1,4 @@
-//! # Syntactic::Test::Library::TypeScript::parse_type_and_emit_const_helpers
+//! # Syntactic::Test::Library::TypeScript::parse_type_and_emit_const_helpers: `Parse::Type::Fn` MUST parse one valid type text into an OXC `TSType` and
 //!
 //! ## Contract
 //!

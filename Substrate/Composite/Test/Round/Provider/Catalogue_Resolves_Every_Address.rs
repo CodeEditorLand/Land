@@ -1,4 +1,4 @@
-//! # Composite::Test::Round::Catalogue_Resolves_Every_Address
+//! # Composite::Test::Round::Catalogue_Resolves_Every_Address: catalogue resolves every address
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::S2::Address::Query::Cells_In_Path
+//! # LibraryStore::Inventory::S2::Address::Query::Cells_In_Path: the `S2Cell` rows inside the cell of `Parts`
 
 /// The `S2Cell` rows inside the cell of `Parts`.
 pub fn Fn(

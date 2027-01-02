@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Checks
+//! # LibraryStore::Build::Model::Checks: render the Checks projection
 
 /// Render the Checks projection.
 pub fn Fn(

@@ -1,4 +1,4 @@
-//! # Connective::Test::Regime::Check_Accepts_Declared_And_Refuses_Unknown
+//! # Connective::Test::Regime::Check_Accepts_Declared_And_Refuses_Unknown: check accepts declared and refuses unknown
 
 #[test]
 fn Fn() {

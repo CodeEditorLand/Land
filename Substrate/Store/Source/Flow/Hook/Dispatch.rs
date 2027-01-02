@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Hook::Dispatch
+//! # LibraryStore::Flow::Hook::Dispatch: run every hook attached to `(Table, Phase)` in order through `Reducer::Run`
 
 /// Run every hook attached to `(Table, Phase)` in order through
 /// `Reducer::Run`. Returns `(Hook.ID, reducer output)` for each hook that ran.

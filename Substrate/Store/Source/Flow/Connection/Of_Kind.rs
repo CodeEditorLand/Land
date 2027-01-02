@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Connection::Of_Kind
+//! # LibraryStore::Flow::Connection::Of_Kind: the outgoing edges of one reducer of one kind (`Compose`, `After`, `Before`), ordered by `Order` then `ID`
 
 /// The outgoing edges of one reducer of one kind (`Compose`, `After`,
 /// `Before`), ordered by `Order` then `ID`.

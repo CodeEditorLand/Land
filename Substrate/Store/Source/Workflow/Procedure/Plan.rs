@@ -1,4 +1,4 @@
-//! # LibraryStore::Workflow::Procedure::Plan
+//! # LibraryStore::Workflow::Procedure::Plan: derive a procedure plan from the port's hooks: one `Pending` step per hook in port order, excluding the terminal `retire`
 
 /// Derive a procedure plan from the port's hooks: one `Pending` step per hook
 /// in port order, excluding the terminal `retire`.

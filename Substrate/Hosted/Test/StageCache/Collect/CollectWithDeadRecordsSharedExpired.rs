@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Collect::CollectWithDeadRecordsSharedExpired:
+//! # Hosted::Test::StageCache::Collect::CollectWithDeadRecordsSharedExpired:
 //! shared expired metrics
 //!
 //! ## Contract

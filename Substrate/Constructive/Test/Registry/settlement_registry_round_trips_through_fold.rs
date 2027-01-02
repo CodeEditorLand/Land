@@ -1,4 +1,4 @@
-//! # Constructive::Test::Registry::settlement_registry_round_trips_through_fold
+//! # Constructive::Test::Registry::settlement_registry_round_trips_through_fold: settlement registry round trips through fold
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # LibraryStore::Projection::Index::For_Table
+//! # LibraryStore::Projection::Index::For_Table: one table's indexes, ordered by `Name`
 
 /// One table's indexes, ordered by `Name`.
 pub fn Fn(Store: &std::path::Path, Table: &str) -> Result<Vec<Type>, String> {

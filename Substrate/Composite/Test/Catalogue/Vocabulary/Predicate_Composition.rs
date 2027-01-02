@@ -1,4 +1,4 @@
-//! # Composite::Test::Catalogue::Predicate_Composition
+//! # Composite::Test::Catalogue::Predicate_Composition: predicate composition
 
 #[test]
 fn Fn() {

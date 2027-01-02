@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::maintain_model_current
+//! # Constructive::Requirement::Requirements_Test::maintain_model_current: maintain model current
 
 #[test]
 fn Fn() {

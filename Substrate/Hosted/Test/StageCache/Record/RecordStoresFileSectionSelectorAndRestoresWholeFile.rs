@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Record::RecordStoresFileSectionSelectorAndRestoresWholeFile: file section selector restores the whole file
+//! # Hosted::Test::StageCache::Record::RecordStoresFileSectionSelectorAndRestoresWholeFile: file section selector restores the whole file
 //!
 //! ## Contract
 //!

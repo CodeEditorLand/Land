@@ -1,4 +1,4 @@
-//! # Operational::Test::Context::With_Restores_Context_After_Panic
+//! # Operational::Test::Context::With_Restores_Context_After_Panic: `With::Fn` MUST restore the previous context even when `<Work>` panics
 //!
 //! ## Contract
 //!

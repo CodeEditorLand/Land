@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Host::Declaration::Contract::Ports
+//! # LibraryStore::Interface::Host::Declaration::Contract::Ports: the host-neutral ports the core and the templates may call
 
 /// The host-neutral ports the core and the templates may call.
 pub const Const: &[&str] = &[

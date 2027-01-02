@@ -1,4 +1,4 @@
-//! # Projective::Test::File::Write_Writes_Model_And_Gate_Verifies_Digests
+//! # Projective::Test::File::Write_Writes_Model_And_Gate_Verifies_Digests: `Write::Fn` MUST write `<Dir>/Model/<File>` and skip rewriting when the
 //!
 //! ## Contract
 //!

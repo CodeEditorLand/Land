@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Host::Dispersion::Provider::Bindings_Of
+//! # LibraryStore::Interface::Host::Dispersion::Provider::Bindings_Of: parse the provider's `Port=Expression` bindings into `(port, expression)` pairs, sorted by port
 
 /// Parse the provider's `Port=Expression` bindings into `(port, expression)`
 /// pairs, sorted by port.

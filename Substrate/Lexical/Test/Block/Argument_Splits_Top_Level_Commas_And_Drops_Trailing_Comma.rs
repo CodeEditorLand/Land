@@ -1,4 +1,4 @@
-//! # Lexical::Test::Block::Argument_Splits_Top_Level_Commas_And_Drops_Trailing_Comma
+//! # Lexical::Test::Block::Argument_Splits_Top_Level_Commas_And_Drops_Trailing_Comma: argument splits top level commas and drops trailing comma
 
 #[test]
 fn Fn() {

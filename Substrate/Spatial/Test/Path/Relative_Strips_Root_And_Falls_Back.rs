@@ -1,4 +1,4 @@
-//! # Spatial::Test::Path::Relative_Strips_Root_And_Falls_Back
+//! # Spatial::Test::Path::Relative_Strips_Root_And_Falls_Back: relative strips root and falls back
 
 #[test]
 fn Fn() {

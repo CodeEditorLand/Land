@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::Join::Proxy_Methods
+//! # LibraryStore::Inventory::Join::Proxy_Methods: one surface per method of every proxy's resolved interface declaration
 
 /// One surface per method of every proxy's resolved interface declaration.
 pub fn Fn(

@@ -1,4 +1,4 @@
-//! # Tabular::Test::Row::Support::Item
+//! # Tabular::Test::Row::Support::Item: item
 
 #[derive(Serialize)]
 pub struct SupportItemRow {

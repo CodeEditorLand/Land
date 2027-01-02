@@ -1,4 +1,4 @@
-//! # LibraryStore::Projection::Listener::Deltas
+//! # LibraryStore::Projection::Listener::Deltas: the row deltas committed after `After`: for every commit and every listener whose table changed, the keys the transaction added and removed
 
 /// The row deltas committed after `After`: for every commit and every
 /// listener whose table changed, the keys the transaction added and removed

@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::S2::Family::Cell::Digest_For
+//! # LibraryStore::Inventory::S2::Family::Cell::Digest_For: digest for
 
 pub fn Fn(Each: &Type) -> String {
 	Operational::Seal::Digest::Fn(&[

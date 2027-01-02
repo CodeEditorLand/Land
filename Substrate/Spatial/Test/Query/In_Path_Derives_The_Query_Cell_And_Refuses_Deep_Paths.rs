@@ -1,4 +1,4 @@
-//! # Spatial::Test::Query::In_Path_Derives_The_Query_Cell_And_Refuses_Deep_Paths
+//! # Spatial::Test::Query::In_Path_Derives_The_Query_Cell_And_Refuses_Deep_Paths: in path derives the query cell and refuses deep paths
 
 #[test]
 fn Fn() {

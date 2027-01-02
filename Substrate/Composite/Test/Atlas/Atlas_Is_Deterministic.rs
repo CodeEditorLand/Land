@@ -1,4 +1,4 @@
-//! # Composite::Test::Atlas::Atlas_Is_Deterministic
+//! # Composite::Test::Atlas::Atlas_Is_Deterministic: atlas is deterministic
 
 #[test]
 fn Fn() {

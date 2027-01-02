@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Invalidate::ParsedKindsInvalidateByPrefixAndDirectoryWriteAndCollectMetrics: prefix, note-write and collection invalidation metrics
+//! # Hosted::Test::Scan::Cache::Invalidate::ParsedKindsInvalidateByPrefixAndDirectoryWriteAndCollectMetrics: prefix, note-write and collection invalidation metrics
 //!
 //! ## Contract
 //!

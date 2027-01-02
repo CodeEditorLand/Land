@@ -1,4 +1,4 @@
-//! # Tabular::Test::Row::Bytes_Refuses_A_Table_Open_Type_Mismatch
+//! # Tabular::Test::Row::Bytes_Refuses_A_Table_Open_Type_Mismatch: bytes refuses table open type mismatch
 
 #[test]
 fn Fn() {

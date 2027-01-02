@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Machines
+//! # LibraryStore::Build::Model::Machines: render the Machine transitions projection
 
 /// Render the Machine transitions projection.
 pub fn Fn(

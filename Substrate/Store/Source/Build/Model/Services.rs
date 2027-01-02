@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Services
+//! # LibraryStore::Build::Model::Services: render the Service projection
 
 /// Render the Service projection.
 pub fn Fn(

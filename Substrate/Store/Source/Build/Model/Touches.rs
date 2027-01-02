@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Touches
+//! # LibraryStore::Build::Model::Touches: render the Touch journal projection
 
 /// Render the Touch journal projection.
 pub fn Fn(

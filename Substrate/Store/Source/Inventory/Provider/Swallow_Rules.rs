@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::Provider::Swallow_Rules
+//! # LibraryStore::Inventory::Provider::Swallow_Rules: the runtime shim rule each active provider maps to: `(pattern, action, redirect_to)` for `SwallowMap`, sorted by pattern
 
 /// The runtime shim rule each active provider maps to:
 /// `(pattern, action, redirect_to)` for `SwallowMap`, sorted by pattern.

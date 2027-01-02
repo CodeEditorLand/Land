@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Collect::CollectEvictsMultipleKindsForOneChangedFile: collection evicts all parsed kinds of one changed file
+//! # Hosted::Test::Scan::Cache::Collect::CollectEvictsMultipleKindsForOneChangedFile: collection evicts all parsed kinds of one changed file
 //!
 //! ## Contract
 //!

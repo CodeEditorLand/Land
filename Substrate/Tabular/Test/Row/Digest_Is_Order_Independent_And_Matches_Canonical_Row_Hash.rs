@@ -1,4 +1,4 @@
-//! # Tabular::Test::Row::Digest_Is_Order_Independent_And_Matches_Canonical_Row_Hash
+//! # Tabular::Test::Row::Digest_Is_Order_Independent_And_Matches_Canonical_Row_Hash: digest is order independent and matches canonical row hash
 
 #[test]
 fn Fn() {

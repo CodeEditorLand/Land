@@ -1,4 +1,4 @@
-//! # LibraryStore::Workflow::Port::Lifecycle
+//! # LibraryStore::Workflow::Port::Lifecycle: derive the procedure's state machine from the port's hooks: `Idle` enters the first hook's state, the hooks chain in order, the last loops
 
 /// Derive the procedure's state machine from the port's hooks: `Idle` enters
 /// the first hook's state, the hooks chain in order, the last loops back to the

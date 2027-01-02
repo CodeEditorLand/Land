@@ -1,4 +1,4 @@
-//! # Syntactic::Test::Library::typescript_file_summarises_declarations
+//! # Syntactic::Test::Library::typescript_file_summarises_declarations: typescript file summarises declarations
 
 #[test]
 fn Fn() {

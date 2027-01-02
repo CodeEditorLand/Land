@@ -1,4 +1,4 @@
-//! # Tabular::Test::Descriptor::Descriptor_Carries_Every_Declared_Field_And_Callback
+//! # Tabular::Test::Descriptor::Descriptor_Carries_Every_Declared_Field_And_Callback: descriptor carries every declared field and callback
 
 #[test]
 fn Fn() {

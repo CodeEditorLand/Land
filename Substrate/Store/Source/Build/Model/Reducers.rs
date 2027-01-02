@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Reducers
+//! # LibraryStore::Build::Model::Reducers: render the Reducers projection
 
 /// Render the Reducers projection.
 pub fn Fn(

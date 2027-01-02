@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Emit::Route_Dispatch
+//! # LibraryStore::Build::Emit::Route_Dispatch: the route dispatch table as generated Rust: one match arm per `Routed` route (`Command -> Some((Handler, Owner))`); a route whose
 
 /// The route dispatch table as generated Rust: one match arm per `Routed`
 /// route (`Command -> Some((Handler, Owner))`); a route whose capability is not

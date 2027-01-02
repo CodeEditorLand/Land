@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Collect::CollectWithDeadWritesStageCacheMetadataAndUsage: stage-cache metadata and usage written on collection
+//! # Hosted::Test::StageCache::Collect::CollectWithDeadWritesStageCacheMetadataAndUsage: stage-cache metadata and usage written on collection
 //!
 //! ## Contract
 //!

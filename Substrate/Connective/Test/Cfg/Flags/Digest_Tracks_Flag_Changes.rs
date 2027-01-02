@@ -1,4 +1,4 @@
-//! # Connective::Test::Cfg::Digest_Tracks_Flag_Changes
+//! # Connective::Test::Cfg::Digest_Tracks_Flag_Changes: digest tracks flag changes
 
 #[test]
 fn Fn() {

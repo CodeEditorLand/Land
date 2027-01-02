@@ -1,4 +1,4 @@
-//! # Lexical::Test::Piece::From_Group_Preserves_Delimiter_And_Children
+//! # Lexical::Test::Piece::From_Group_Preserves_Delimiter_And_Children: from group preserves delimiter and children
 
 #[test]
 fn Fn() {

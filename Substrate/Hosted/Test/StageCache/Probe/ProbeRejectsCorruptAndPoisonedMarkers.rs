@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Probe::ProbeRejectsCorruptAndPoisonedMarkers:
+//! # Hosted::Test::StageCache::Probe::ProbeRejectsCorruptAndPoisonedMarkers:
 //! corrupt and poisoned markers are misses
 //!
 //! ## Contract

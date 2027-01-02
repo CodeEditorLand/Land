@@ -1,4 +1,4 @@
-//! # Tabular::Test::Table::Every_Table_Is_Typed_Named_And_Unique
+//! # Tabular::Test::Table::Every_Table_Is_Typed_Named_And_Unique: every table is typed named and unique
 
 macro_rules! Table_Pairs {
 

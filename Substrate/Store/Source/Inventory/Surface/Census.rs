@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::Surface::Census
+//! # LibraryStore::Inventory::Surface::Census: count surfaces per mechanism and status, sorted by mechanism
 
 /// Count surfaces per mechanism and status, sorted by mechanism.
 pub fn Fn(Store: &std::path::Path) -> Result<Vec<Census_Row>, String> {

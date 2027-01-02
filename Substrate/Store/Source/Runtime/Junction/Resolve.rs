@@ -1,4 +1,4 @@
-//! # LibraryStore::Runtime::Junction::Resolve
+//! # LibraryStore::Runtime::Junction::Resolve: resolve one need against an already-read artefact table
 
 /// Resolve one need against an already-read artefact table.
 pub(super) fn Fn(

@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::S2::Family::Policy::Defaults_Decl
+//! # LibraryStore::Inventory::S2::Family::Policy::Defaults_Decl: the stored seed policies: the three rails the boot `Advance` template ports, all on, at the face-0 root cell
 
 /// The stored seed policies: the three rails the boot `Advance` template
 /// ports, all on, at the face-0 root cell.

@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Record: recording, content-addressed objects and
+//! # Hosted::Test::StageCache::Record: recording, content-addressed objects and
 //! worktree restore
 //!
 //! ## Contract

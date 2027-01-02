@@ -1,4 +1,4 @@
-//! # LibraryStore::Projection::Subscription::Defaults_Decl
+//! # LibraryStore::Projection::Subscription::Defaults_Decl: the authored subscriptions for the current rails
 
 /// The authored subscriptions for the current rails.
 pub(super) fn Fn() -> Vec<Type> {

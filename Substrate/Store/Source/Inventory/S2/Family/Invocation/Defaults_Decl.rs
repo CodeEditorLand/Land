@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::S2::Family::Invocation::Defaults_Decl
+//! # LibraryStore::Inventory::S2::Family::Invocation::Defaults_Decl: the stored seed invocation: the boot `Advance` call of the `Texted` shape
 
 /// The stored seed invocation: the boot `Advance` call of the `Texted` shape.
 pub(super) fn Fn() -> Vec<Type> {

@@ -1,4 +1,4 @@
-//! # Constructive::Test::Registry::Support::Toggle
+//! # Constructive::Test::Registry::Support::Toggle: toggle
 
 pub static Const: std::sync::atomic::AtomicUsize =
 	std::sync::atomic::AtomicUsize::new(0);

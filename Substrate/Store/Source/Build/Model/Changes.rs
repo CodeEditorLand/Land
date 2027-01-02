@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Changes
+//! # LibraryStore::Build::Model::Changes: render the Change journal projection (one row per landed edit)
 
 /// Render the Change journal projection (one row per landed edit).
 pub fn Fn(

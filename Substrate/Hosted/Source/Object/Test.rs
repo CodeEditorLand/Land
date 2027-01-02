@@ -1,3 +1,5 @@
+//! # Hosted::Object::Test: contract law rows: replace-by-key ownership, absence of unknown objects and the closed status family
+
 use super::{Owner::Owner, Registry::Registry, Rejection::Rejection, *};
 
 fn Owner_Of(Name: &str) -> Owner { Owner::New(Name) }

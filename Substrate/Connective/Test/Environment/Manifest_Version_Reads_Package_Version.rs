@@ -1,4 +1,4 @@
-//! # Connective::Test::Environment::Manifest_Version_Reads_Package_Version
+//! # Connective::Test::Environment::Manifest_Version_Reads_Package_Version: manifest version reads package version
 
 #[test]
 fn Fn() {

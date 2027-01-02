@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Collect::CollectCountsManagerCorruptRemovalInGcMetrics: manager corrupt removal counted once in GC metrics
+//! # Hosted::Test::Scan::Cache::Collect::CollectCountsManagerCorruptRemovalInGcMetrics: manager corrupt removal counted once in GC metrics
 //!
 //! ## Contract
 //!

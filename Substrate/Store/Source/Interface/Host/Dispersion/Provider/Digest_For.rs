@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Host::Dispersion::Provider::Digest_For
+//! # LibraryStore::Interface::Host::Dispersion::Provider::Digest_For: SHA-256 over the provider's identity, bindings, requirements and state
 
 /// SHA-256 over the provider's identity, bindings, requirements and state.
 pub fn Fn(Each: &Type) -> String {

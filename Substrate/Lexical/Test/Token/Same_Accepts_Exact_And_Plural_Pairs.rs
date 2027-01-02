@@ -1,4 +1,4 @@
-//! # Lexical::Test::Token::Same_Accepts_Exact_And_Plural_Pairs
+//! # Lexical::Test::Token::Same_Accepts_Exact_And_Plural_Pairs: same accepts exact and plural pairs
 
 #[test]
 fn Fn() {

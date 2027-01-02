@@ -1,4 +1,4 @@
-//! # Composite::Test::Round::Predicates_Compose
+//! # Composite::Test::Round::Predicates_Compose: predicates compose
 
 #[test]
 fn Fn() {

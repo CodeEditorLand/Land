@@ -1,4 +1,4 @@
-//! # Composite::Test::Export::Export_Text_Round_Trips
+//! # Composite::Test::Export::Export_Text_Round_Trips: export text round trips
 
 #[test]
 fn Fn() {

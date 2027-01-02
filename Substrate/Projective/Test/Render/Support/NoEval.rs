@@ -1,4 +1,4 @@
-//! # Projective::Test::Render::Support::NoEval
+//! # Projective::Test::Render::Support::NoEval: no eval
 
 pub fn Fn(_: &Path, _: &str) -> Result<Option<String>, String> { Ok(None) }
 

@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::Has_Row
+//! # LibraryStore::Foundation::Family::Has_Row: whether one row exists in a table by key: a direct lookup, not a full read
 
 /// Whether one row exists in a table by key: a direct lookup, not a full read.
 /// Transaction-aware like `Read_Rows`; outside a transaction the active read

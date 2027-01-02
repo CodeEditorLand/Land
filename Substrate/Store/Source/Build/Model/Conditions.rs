@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Conditions
+//! # LibraryStore::Build::Model::Conditions: render the host-condition sites (Kind, Expression, Module:Line)
 
 /// Render the host-condition sites (Kind, Expression, Module:Line).
 pub fn Fn(

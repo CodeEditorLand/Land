@@ -1,4 +1,4 @@
-//! # Constructive::Test::Static::Support::Routes
+//! # Constructive::Test::Static::Support::Routes: routes
 
 pub fn Fn() -> Vec<Route::Type> {
 	vec![

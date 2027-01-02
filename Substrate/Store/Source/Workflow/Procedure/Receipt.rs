@@ -1,4 +1,4 @@
-//! # LibraryStore::Workflow::Procedure::Receipt
+//! # LibraryStore::Workflow::Procedure::Receipt: derive the receipt from a fully settled plan: the receipt's output is the plan digest, its revision the plan's input, its rule the
 
 /// Derive the receipt from a fully settled plan: the receipt's output is the
 /// plan digest, its revision the plan's input, its rule the procedure id, its

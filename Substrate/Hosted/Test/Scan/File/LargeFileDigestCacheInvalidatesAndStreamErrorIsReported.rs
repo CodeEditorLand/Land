@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::File::LargeFileDigestCacheInvalidatesAndStreamErrorIsReported: large-file digest cache invalidation and stream error reporting
+//! # Hosted::Test::Scan::File::LargeFileDigestCacheInvalidatesAndStreamErrorIsReported: large-file digest cache invalidation and stream error reporting
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Projective::Test::Render::Cell_Of_Classifies_JSON_Types_And_Scalars
+//! # Projective::Test::Render::Cell_Of_Classifies_JSON_Types_And_Scalars: cell of classifies types and scalars
 
 #[test]
 fn Fn() {

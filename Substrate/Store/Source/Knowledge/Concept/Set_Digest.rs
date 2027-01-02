@@ -1,4 +1,4 @@
-//! # LibraryStore::Knowledge::Concept::Set_Digest
+//! # LibraryStore::Knowledge::Concept::Set_Digest: the seal of a concept set: SHA-256 over `ID|Digest` lines sorted by `ID`
 
 /// The seal of a concept set: SHA-256 over `ID|Digest` lines sorted by `ID`.
 pub fn Fn(Rows: &[Type]) -> String {

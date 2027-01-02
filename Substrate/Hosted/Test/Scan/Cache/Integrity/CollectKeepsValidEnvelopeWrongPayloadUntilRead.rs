@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Integrity::CollectKeepsValidEnvelopeWrongPayloadUntilRead: collection keeps valid envelopes with wrong payloads until read
+//! # Hosted::Test::Scan::Cache::Integrity::CollectKeepsValidEnvelopeWrongPayloadUntilRead: collection keeps valid envelopes with wrong payloads until read
 //!
 //! ## Contract
 //!

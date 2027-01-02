@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Reducer::With_Lifecycle
+//! # LibraryStore::Flow::Reducer::With_Lifecycle: the reducers registered with one lifecycle (`Init`, `Connected`, `Disconnected`, `Upgrade`)
 
 /// The reducers registered with one lifecycle (`Init`, `Connected`,
 /// `Disconnected`, `Upgrade`).

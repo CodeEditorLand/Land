@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Generation::Advance
+//! # LibraryStore::Build::Generation::Advance: the pure lifecycle transition for one generation state and event
 
 /// The pure lifecycle transition for one generation state and event.
 ///

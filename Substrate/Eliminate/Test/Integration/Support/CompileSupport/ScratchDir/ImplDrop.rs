@@ -1,4 +1,4 @@
-//! # Eliminate::Test::Integration::Support::CompileSupport::ScratchDir::ImplDrop
+//! # Eliminate::Test::Integration::Support::CompileSupport::ScratchDir::ImplDrop: impl drop
 
 impl Drop for super::ScratchDirectory {
 	fn drop(&mut self) { TestSupport::Scratch::Clean::Fn(&self.0); }

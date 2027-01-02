@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::Support::StoreLock
+//! # Constructive::Requirement::Requirements_Test::Support::StoreLock: store lock
 
 pub fn Fn() -> &'static std::sync::Mutex<()> {
 	static Lock: std::sync::OnceLock<std::sync::Mutex<()>> =

@@ -1,4 +1,4 @@
-//! # Constructive::Test::Registry::Support::Generated
+//! # Constructive::Test::Registry::Support::Generated: generated
 
 pub fn Fn(Count: usize, Digest: &str, Rows: &[(&str, &str)]) -> String {
 	let Pairs: Vec<String> =

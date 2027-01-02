@@ -1,4 +1,4 @@
-//! # Constructive::Test::Registry::fold_refuses_count_digest_and_shape_faults
+//! # Constructive::Test::Registry::fold_refuses_count_digest_and_shape_faults: fold refuses count digest and shape faults
 
 #[test]
 fn Fn() {

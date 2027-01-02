@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Host::Dispersion::Override::Digest_For
+//! # LibraryStore::Interface::Host::Dispersion::Override::Digest_For: SHA-256 over the override's identity, target and guard
 
 /// SHA-256 over the override's identity, target and guard.
 pub fn Fn(Each: &Type) -> String {

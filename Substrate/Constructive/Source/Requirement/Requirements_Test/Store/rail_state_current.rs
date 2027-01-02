@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::rail_state_current
+//! # Constructive::Requirement::Requirements_Test::rail_state_current: rail state current
 
 #[test]
 fn Fn() {

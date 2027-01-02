@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::File::LargeTextReaderParsesPooledJSONAndInvalidates:
+//! # Hosted::Test::Scan::File::LargeTextReaderParsesPooledJSONAndInvalidates:
 //! large pooled JSON text, parsed metadata and invalidation
 //!
 //! ## Contract

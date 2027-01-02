@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Bind::ParsedAutoBindsWorkspaceRootAndReusesPersistentRecord: parsed metadata auto-binds the workspace root
+//! # Hosted::Test::Scan::Cache::Bind::ParsedAutoBindsWorkspaceRootAndReusesPersistentRecord: parsed metadata auto-binds the workspace root
 //!
 //! ## Contract
 //!

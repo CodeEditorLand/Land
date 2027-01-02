@@ -1,4 +1,4 @@
-//! # Lexical::Test::Folder::Fold_Refuses_Bad_Pipes_Unknown_Steps_And_Arity
+//! # Lexical::Test::Folder::Fold_Refuses_Bad_Pipes_Unknown_Steps_And_Arity: fold refuses bad pipes unknown steps and arity
 
 #[test]
 fn Fn() {

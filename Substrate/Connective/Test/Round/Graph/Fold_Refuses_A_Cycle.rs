@@ -1,4 +1,4 @@
-//! # Connective::Test::Round::Fold_Refuses_A_Cycle
+//! # Connective::Test::Round::Fold_Refuses_A_Cycle: fold refuses cycle
 
 #[test]
 fn Fn() {

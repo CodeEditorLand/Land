@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Emit::Render_Text
+//! # LibraryStore::Build::Emit::Render_Text: render Rust source text as formatted Rust; the caller stamps provenance on emit
 
 /// Render Rust source text as formatted Rust; the caller stamps provenance on
 /// emit.

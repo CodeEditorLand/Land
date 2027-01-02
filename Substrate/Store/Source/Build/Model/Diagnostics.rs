@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Diagnostics
+//! # LibraryStore::Build::Model::Diagnostics: render the Diagnostics projection
 
 /// Render the Diagnostics projection.
 pub fn Fn(

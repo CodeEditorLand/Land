@@ -1,4 +1,4 @@
-//! # LibraryStore::Shard::Publish::Group
+//! # LibraryStore::Shard::Publish::Group: run publish work that spans several shards in one transaction and seal every touched shard manifest once in the same commit
 //!
 //! ## Contract
 //!

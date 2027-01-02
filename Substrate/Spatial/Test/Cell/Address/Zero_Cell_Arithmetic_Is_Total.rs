@@ -1,4 +1,4 @@
-//! # Spatial::Test::Cell::Zero_Cell_Arithmetic_Is_Total
+//! # Spatial::Test::Cell::Zero_Cell_Arithmetic_Is_Total: zero cell arithmetic is total
 
 #[test]
 fn Fn() {

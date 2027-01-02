@@ -1,4 +1,4 @@
-//! # Spatial::Test::Path::Slug_Replaces_Listed_Characters
+//! # Spatial::Test::Path::Slug_Replaces_Listed_Characters: slug replaces listed characters
 
 #[test]
 fn Fn() {

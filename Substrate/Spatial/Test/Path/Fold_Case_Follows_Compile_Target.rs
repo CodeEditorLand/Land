@@ -1,4 +1,4 @@
-//! # Spatial::Test::Path::Fold_Case_Follows_Compile_Target
+//! # Spatial::Test::Path::Fold_Case_Follows_Compile_Target: fold case follows compile target
 
 #[test]
 fn Fn() {

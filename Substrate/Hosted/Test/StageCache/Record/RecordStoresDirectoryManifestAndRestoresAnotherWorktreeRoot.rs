@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Record::RecordStoresDirectoryManifestAndRestoresAnotherWorktreeRoot: directory manifest storage and worktree repair
+//! # Hosted::Test::StageCache::Record::RecordStoresDirectoryManifestAndRestoresAnotherWorktreeRoot: directory manifest storage and worktree repair
 //!
 //! ## Contract
 //!

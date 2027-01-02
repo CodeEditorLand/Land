@@ -1,4 +1,4 @@
-//! # LibraryStore::Contract::Selection::Active
+//! # LibraryStore::Contract::Selection::Active: the active selection, or an explicit error naming the absent row
 
 /// The active selection, or an explicit error naming the absent row.
 pub fn Fn(Store: &std::path::Path) -> Result<Type, String> {

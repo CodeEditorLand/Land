@@ -1,4 +1,4 @@
-//! # Composite::Test::Proposal::Proposal_Refuses_Duplicates
+//! # Composite::Test::Proposal::Proposal_Refuses_Duplicates: proposal refuses duplicates
 
 #[test]
 fn Fn() {

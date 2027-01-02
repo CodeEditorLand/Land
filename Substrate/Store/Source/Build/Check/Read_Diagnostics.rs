@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Check::Read_Diagnostics
+//! # LibraryStore::Build::Check::Read_Diagnostics: read diagnostics
 
 pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic::CheckDiagnostic>, String> {
 	let mut Out: Vec<Diagnostic::CheckDiagnostic> =

@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::S2::Address::Query::Shapes_In
+//! # LibraryStore::Inventory::S2::Address::Query::Shapes_In: the shapes whose path cell lies inside `Cell`
 
 /// The shapes whose path cell lies inside `Cell`.
 pub fn Fn<'a>(

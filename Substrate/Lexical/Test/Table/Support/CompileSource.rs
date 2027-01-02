@@ -1,4 +1,4 @@
-//! # Lexical::Test::Table::Support::CompileSource
+//! # Lexical::Test::Table::Support::CompileSource: compile source
 
 pub fn Fn(Source: &str) -> Table::PipelineTable {
 	Compile::Fn::Fn(&format!("L! {{\n{Source}\n}}")).expect("compiles")

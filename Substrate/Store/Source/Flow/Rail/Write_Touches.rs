@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Rail::Write_Touches
+//! # LibraryStore::Flow::Rail::Write_Touches: append (upsert) touches to the journal
 
 /// Append (upsert) touches to the journal.
 ///

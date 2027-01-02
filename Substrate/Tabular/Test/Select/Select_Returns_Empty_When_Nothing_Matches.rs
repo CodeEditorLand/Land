@@ -1,4 +1,4 @@
-//! # Tabular::Test::Select::Select_Returns_Empty_When_Nothing_Matches
+//! # Tabular::Test::Select::Select_Returns_Empty_When_Nothing_Matches: select returns empty when nothing matches
 
 #[test]
 fn Fn() {

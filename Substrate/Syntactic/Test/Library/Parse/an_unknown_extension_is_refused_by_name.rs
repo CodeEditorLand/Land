@@ -1,4 +1,4 @@
-//! # Syntactic::Test::Library::an_unknown_extension_is_refused_by_name
+//! # Syntactic::Test::Library::an_unknown_extension_is_refused_by_name: an unknown extension is refused by name
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # Lexical::Test::Table::Expand_Calls_And_Pipes_Produce_The_Same_Template
+//! # Lexical::Test::Table::Expand_Calls_And_Pipes_Produce_The_Same_Template: expand calls and pipes produce the same template
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::S2::Address::Gate::Check
+//! # LibraryStore::Inventory::S2::Address::Gate::Check: check the five S2 tables for closure and stale covers
 
 /// Check the five S2 tables for closure and stale covers.
 pub fn Fn(

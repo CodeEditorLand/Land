@@ -1,4 +1,4 @@
-//! # LibraryStore::Projection::View::Reading
+//! # LibraryStore::Projection::View::Reading: the views that read one table, ordered by `ID`: the set an incremental refresh recomputes when that table changes (a transaction's
 
 /// The views that read one table, ordered by `ID`: the set an incremental
 /// refresh recomputes when that table changes (a transaction's write-set maps

@@ -1,4 +1,4 @@
-//! # Console::Test::set_controls_enabled
+//! # Console::Test::set_controls_enabled: set controls enabled
 
 #[test]
 fn Fn() {

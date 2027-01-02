@@ -1,4 +1,4 @@
-//! # LibraryStore::Workflow::Procedure::Plan_Digest
+//! # LibraryStore::Workflow::Procedure::Plan_Digest: the digest of a whole plan: `Model::Digest_Of` over each step's `ID|Profile|Digest` joined by `;`
 
 /// The digest of a whole plan: `Model::Digest_Of` over each step's
 /// `ID|Profile|Digest` joined by `;`.

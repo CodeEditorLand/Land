@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Terminals
+//! # LibraryStore::Build::Model::Terminals: render the Terminal projection
 
 /// Render the Terminal projection.
 pub fn Fn(

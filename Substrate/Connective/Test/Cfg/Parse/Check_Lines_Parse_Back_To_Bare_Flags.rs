@@ -1,4 +1,4 @@
-//! # Connective::Test::Cfg::Check_Lines_Parse_Back_To_Bare_Flags
+//! # Connective::Test::Cfg::Check_Lines_Parse_Back_To_Bare_Flags: check lines parse back to bare flags
 
 #[test]
 fn Fn() {

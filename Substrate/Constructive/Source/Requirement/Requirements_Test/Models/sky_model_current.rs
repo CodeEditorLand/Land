@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::sky_model_current
+//! # Constructive::Requirement::Requirements_Test::sky_model_current: sky model current
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Probe::ProbeExplainsStaleIdentityFromPreviousMarker: stale identity explained from the previous marker
+//! # Hosted::Test::StageCache::Probe::ProbeExplainsStaleIdentityFromPreviousMarker: stale identity explained from the previous marker
 //!
 //! ## Contract
 //!

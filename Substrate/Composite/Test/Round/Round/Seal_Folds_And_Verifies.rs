@@ -1,4 +1,4 @@
-//! # Composite::Test::Round::Seal_Folds_And_Verifies
+//! # Composite::Test::Round::Seal_Folds_And_Verifies: seal folds and verifies
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # Connective::Test::Build::Text_Parse_And_Digest_Round_Trip
+//! # Connective::Test::Build::Text_Parse_And_Digest_Round_Trip: text parse and digest round trip
 
 #[test]
 fn Fn() {

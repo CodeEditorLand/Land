@@ -1,4 +1,4 @@
-//! # LibraryStore::Lifecycle::FlowProjection::Defaults_Decl
+//! # LibraryStore::Lifecycle::FlowProjection::Defaults_Decl: the stored projection of the boot `Advance` template for the desktop selection: the rails are on, the output is a token
 
 /// The stored projection of the boot `Advance` template for the desktop
 /// selection: the rails are on, the output is a token.

@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Lock::Verify
+//! # LibraryStore::Build::Lock::Verify: verify every `Lock` row against its variant's current freezes: a count or digest mismatch is an error naming the lock
 
 /// Verify every `Lock` row against its variant's current freezes: a count or
 /// digest mismatch is an error naming the lock.

@@ -1,4 +1,4 @@
-//! # LibraryStore::Projection::View::Snapshot_Of
+//! # LibraryStore::Projection::View::Snapshot_Of: recompute one view's snapshot from an already-open family read snapshot
 
 pub(super) fn Fn(
 	Store: &std::path::Path,

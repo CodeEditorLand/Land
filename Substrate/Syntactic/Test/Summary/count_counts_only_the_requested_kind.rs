@@ -1,4 +1,4 @@
-//! # Syntactic::Test::Summary::count_counts_only_the_requested_kind
+//! # Syntactic::Test::Summary::count_counts_only_the_requested_kind: count counts only the requested kind
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Check::Write_Diagnostics
+//! # LibraryStore::Build::Check::Write_Diagnostics: `Fn(<Store>, <Rows>) -> Result<usize, String>`: replaces the `Diagnostic`
 //!
 //! ## Contract
 //!

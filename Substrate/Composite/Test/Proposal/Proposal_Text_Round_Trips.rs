@@ -1,4 +1,4 @@
-//! # Composite::Test::Proposal::Proposal_Text_Round_Trips
+//! # Composite::Test::Proposal::Proposal_Text_Round_Trips: proposal text round trips
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # Console::Test::post_resolves_hostname_endpoint
+//! # Console::Test::post_resolves_hostname_endpoint: post resolves hostname endpoint
 
 #[test]
 fn Fn() {

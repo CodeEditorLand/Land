@@ -1,4 +1,4 @@
-//! # Tabular::Test::Descriptor::Support::Eval
+//! # Tabular::Test::Descriptor::Support::Eval: eval
 
 pub fn Fn(_: &Path, Key: &str) -> Result<Option<String>, String> {
 	Ok(Some(format!("Error {Key} code=E1")))

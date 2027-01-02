@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::compiled_absence_manifest
+//! # Constructive::Requirement::Requirements_Test::compiled_absence_manifest: compiled absence manifest
 
 #[test]
 fn Fn() {

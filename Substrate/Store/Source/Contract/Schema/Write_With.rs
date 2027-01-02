@@ -1,4 +1,4 @@
-//! # LibraryStore::Contract::Schema::Write_With
+//! # LibraryStore::Contract::Schema::Write_With: replace the schema table with the records one derivation produced and record the scan counters in the projection's metadata row
 
 /// Replace the schema table with the records one derivation produced and
 /// record the scan counters in the projection's metadata row.

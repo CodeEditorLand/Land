@@ -1,4 +1,4 @@
-//! # Spatial::Test::Query::Linked_In_Follows_Target_Paths
+//! # Spatial::Test::Query::Linked_In_Follows_Target_Paths: linked in follows target paths
 
 #[test]
 fn Fn() {

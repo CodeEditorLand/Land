@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Snapshot::Load_Inner
+//! # LibraryStore::Foundation::Snapshot::Load_Inner: load inner
 
 pub(super) fn Fn(Store: &Path) -> Result<FoundationSnapshotType, String> {
 	S!(Guard(

@@ -1,4 +1,4 @@
-//! # LibraryStore::Shard::Manifest::Read
+//! # LibraryStore::Shard::Manifest::Read: read one shard's sealed manifest row, or `None` when it is absent
 
 /// Read one shard's sealed manifest row, or `None` when it is absent.
 pub fn Fn(

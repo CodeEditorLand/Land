@@ -1,4 +1,4 @@
-//! # LibraryStore::Workflow::Workaround::Stale
+//! # LibraryStore::Workflow::Workaround::Stale: workaround rows whose `Obligation` cause is `Closed` while the row is not `Retired`: the fix landed, so the row and its code must be gone
 
 /// Workaround rows whose `Obligation` cause is `Closed` while the row is not
 /// `Retired`: the fix landed, so the row and its code must be gone.

@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Channels
+//! # LibraryStore::Build::Model::Channels: render the Channel projection
 
 /// Render the Channel projection.
 pub fn Fn(

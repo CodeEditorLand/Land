@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Host::Declaration::Contract::Defaults_Decl
+//! # LibraryStore::Interface::Host::Declaration::Contract::Defaults_Decl: the declared host contract: one row naming the platform ports
 
 /// The declared host contract: one row naming the platform ports.
 pub(super) fn Fn() -> Vec<Type> {

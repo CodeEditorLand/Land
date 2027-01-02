@@ -1,4 +1,4 @@
-//! # LibraryStore::Contract::Capability::Defaults_Decl
+//! # LibraryStore::Contract::Capability::Defaults_Decl: the authored capabilities of the current compositions
 
 /// The authored capabilities of the current compositions.
 pub(super) fn Fn() -> Vec<Type> {

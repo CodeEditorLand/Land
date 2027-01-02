@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::Join::Service_Boundaries
+//! # LibraryStore::Inventory::Join::Service_Boundaries: one surface per boundary joined to its service
 
 /// One surface per boundary joined to its service.
 pub fn Fn(

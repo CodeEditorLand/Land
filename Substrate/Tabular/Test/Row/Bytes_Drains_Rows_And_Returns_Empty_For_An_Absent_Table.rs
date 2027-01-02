@@ -1,4 +1,4 @@
-//! # Tabular::Test::Row::Bytes_Drains_Rows_And_Returns_Empty_For_An_Absent_Table
+//! # Tabular::Test::Row::Bytes_Drains_Rows_And_Returns_Empty_For_An_Absent_Table: bytes drains rows and returns empty for an absent table
 
 #[test]
 fn Fn() {

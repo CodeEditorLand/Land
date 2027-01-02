@@ -1,4 +1,4 @@
-//! # Lexical::Test::Folder::Argument_Turns_Enclosing_Parameters_Into_Holes
+//! # Lexical::Test::Folder::Argument_Turns_Enclosing_Parameters_Into_Holes: argument turns enclosing parameters into holes
 
 #[test]
 fn Fn() {

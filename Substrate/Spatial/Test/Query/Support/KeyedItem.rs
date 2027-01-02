@@ -1,4 +1,4 @@
-//! # Spatial::Test::Query::Support::KeyedItem
+//! # Spatial::Test::Query::Support::KeyedItem: keyed item
 
 #[derive(Debug)]
 pub struct SupportKeyedItem {

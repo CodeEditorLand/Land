@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Freeze::Set_Digest
+//! # LibraryStore::Build::Freeze::Set_Digest: the seal of a frozen set: SHA-256 over `ID|Digest` lines sorted by `ID`
 
 /// The seal of a frozen set: SHA-256 over `ID|Digest` lines sorted by `ID`.
 pub fn Fn(Rows: &[Type]) -> String {

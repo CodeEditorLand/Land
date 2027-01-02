@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::mountain_editor_plan_comes_from_store
+//! # Constructive::Requirement::Requirements_Test::mountain_editor_plan_comes_from_store: mountain editor plan comes from store
 
 #[test]
 fn Fn() {

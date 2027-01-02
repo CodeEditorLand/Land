@@ -1,4 +1,4 @@
-//! # LibraryStore::Knowledge::Concept::Seal
+//! # LibraryStore::Knowledge::Concept::Seal: seal the concept set into a `Freeze` row (`Variant = Build`, `Kind = Concept`, `Target = concepts`, `Key = Set`, `Value` = the canonical
 
 /// Seal the concept set into a `Freeze` row (`Variant = Build`,
 /// `Kind = Concept`, `Target = concepts`, `Key = Set`, `Value` = the canonical

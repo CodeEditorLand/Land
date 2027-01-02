@@ -1,4 +1,4 @@
-//! # Lexical::Test::a_shape_folds_into_a_shape
+//! # Lexical::Test::a_shape_folds_into_a_shape: a shape folds into a shape
 
 #[test]
 fn Fn() {

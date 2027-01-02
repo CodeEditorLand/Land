@@ -1,4 +1,4 @@
-//! # Lexical::Test::Folder::Strip_Paren_Drops_One_Outer_Paren_Pair_Only
+//! # Lexical::Test::Folder::Strip_Paren_Drops_One_Outer_Paren_Pair_Only: strip paren drops one outer paren pair only
 
 #[test]
 fn Fn() {

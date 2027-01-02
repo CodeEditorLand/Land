@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::Internal
+//! # LibraryStore::Foundation::Family::Internal: the server-side-only families (`Visibility: Internal`)
 
 /// The server-side-only families (`Visibility: Internal`).
 pub fn Fn() -> Vec<Tabular::Record::Descriptor::RecordDescriptor> {

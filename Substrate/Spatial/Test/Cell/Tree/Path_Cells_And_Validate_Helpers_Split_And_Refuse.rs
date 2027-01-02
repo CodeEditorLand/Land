@@ -1,4 +1,4 @@
-//! # Spatial::Test::Cell::Path_Cells_And_Validate_Helpers_Split_And_Refuse
+//! # Spatial::Test::Cell::Path_Cells_And_Validate_Helpers_Split_And_Refuse: path cells and validate helpers split and refuse
 
 #[test]
 fn Fn() {

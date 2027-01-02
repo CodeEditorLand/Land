@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::Clear_Events
+//! # LibraryStore::Foundation::Family::Clear_Events: clear every event table written in the active transaction: event rows are visible to hooks and reducers inside the transaction and gone at
 
 /// Clear every event table written in the active transaction: event rows are
 /// visible to hooks and reducers inside the transaction and gone at commit.

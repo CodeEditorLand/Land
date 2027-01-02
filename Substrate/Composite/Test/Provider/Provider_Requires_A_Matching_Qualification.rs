@@ -1,4 +1,4 @@
-//! # Composite::Test::Provider::Provider_Requires_A_Matching_Qualification
+//! # Composite::Test::Provider::Provider_Requires_A_Matching_Qualification: provider requires matching qualification
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # Tabular::Test::Descriptor::Support::IDs
+//! # Tabular::Test::Descriptor::Support::IDs: i ds
 
 pub fn Fn(_: &Path) -> Result<Vec<String>, String> {
 	Ok(vec![String::from("Error/E1")])

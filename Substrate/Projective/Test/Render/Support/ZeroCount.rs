@@ -1,4 +1,4 @@
-//! # Projective::Test::Render::Support::ZeroCount
+//! # Projective::Test::Render::Support::ZeroCount: zero count
 
 pub fn Fn(_: &Path) -> Result<usize, String> { Ok(0) }
 

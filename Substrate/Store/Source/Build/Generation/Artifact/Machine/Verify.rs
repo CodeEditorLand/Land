@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Generation::Artifact::Machine::Verify
+//! # LibraryStore::Build::Generation::Artifact::Machine::Verify: validate the rendered text, compare it with the current text and enter `Compared`
 
 impl<K: Kind_Trait> ArtifactMachine<K> {
 	/// Validate the rendered text, compare it with the current text and enter

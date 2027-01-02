@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::Txn_Write
+//! # LibraryStore::Foundation::Family::Txn_Write: run `Work` with this thread's active write transaction, opening one when none is active (the transaction commits when `Work` returns `Ok`)
 
 /// Run `Work` with this thread's active write transaction, opening one when
 /// none is active (the transaction commits when `Work` returns `Ok`).

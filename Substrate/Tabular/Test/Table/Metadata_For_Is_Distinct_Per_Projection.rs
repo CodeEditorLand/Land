@@ -1,4 +1,4 @@
-//! # Tabular::Test::Table::Metadata_For_Is_Distinct_Per_Projection
+//! # Tabular::Test::Table::Metadata_For_Is_Distinct_Per_Projection: metadata for is distinct per projection
 
 #[test]
 fn Fn() {

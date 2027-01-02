@@ -1,4 +1,4 @@
-//! # Spatial::Test::Reflow::Apply_Recomputes_The_Cover_And_Reseals_Without_Mutating_Input
+//! # Spatial::Test::Reflow::Apply_Recomputes_The_Cover_And_Reseals_Without_Mutating_Input: apply recomputes the cover and reseals without mutating input
 
 #[test]
 fn Fn() {

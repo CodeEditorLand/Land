@@ -1,4 +1,4 @@
-//! # LibraryStore::Lifecycle::Terminal::Row
+//! # LibraryStore::Lifecycle::Terminal::Row: row
 
 pub(super) fn Fn(
 	ID: &str,

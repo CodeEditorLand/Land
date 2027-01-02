@@ -1,4 +1,4 @@
-//! # Connective::Test::Build::Watch_And_Watch_Env_Deduplicate_While_Exact_Keeps_Duplicates
+//! # Connective::Test::Build::Watch_And_Watch_Env_Deduplicate_While_Exact_Keeps_Duplicates: watch and watch env deduplicate while exact keeps duplicates
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # Connective::Test::Build::Lines_Render_In_Stable_Category_Order
+//! # Connective::Test::Build::Lines_Render_In_Stable_Category_Order: lines render in stable category order
 
 #[test]
 fn Fn() {

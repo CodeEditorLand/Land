@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::S2::Family::Shape::Defaults_Decl
+//! # LibraryStore::Inventory::S2::Family::Shape::Defaults_Decl: the stored seed shape: the `Texted` lexeme, at the face-0 root cell
 
 /// The stored seed shape: the `Texted` lexeme, at the face-0 root cell.
 pub(super) fn Fn() -> Vec<Type> {

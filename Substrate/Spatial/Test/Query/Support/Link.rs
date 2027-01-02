@@ -1,4 +1,4 @@
-//! # Spatial::Test::Query::Support::Link
+//! # Spatial::Test::Query::Support::Link: link
 
 pub fn Fn(Target: &str) -> Link_Item {
 	Link_Item { Target: Target.to_string() }

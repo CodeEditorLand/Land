@@ -1,4 +1,4 @@
-//! # Projective::Test::Render::Render_Breaks_When_Comments_And_Key_Chords
+//! # Projective::Test::Render::Render_Breaks_When_Comments_And_Key_Chords: render breaks when comments and key chords
 
 #[test]
 fn Fn() {

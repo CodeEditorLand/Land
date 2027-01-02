@@ -1,4 +1,4 @@
-//! # LibraryStore::Runtime::Poll::Need
+//! # LibraryStore::Runtime::Poll::Need: one artefact an Element requires
 
 /// One artefact an Element requires.
 ///

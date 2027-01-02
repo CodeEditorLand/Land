@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Collect::CollectUnboundCountsProcessPrunedAndLeavesGcKeptUnchanged: unbound collection counts pruned records and keeps GC kept unchanged
+//! # Hosted::Test::Scan::Cache::Collect::CollectUnboundCountsProcessPrunedAndLeavesGcKeptUnchanged: unbound collection counts pruned records and keeps GC kept unchanged
 //!
 //! ## Contract
 //!

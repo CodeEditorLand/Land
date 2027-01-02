@@ -1,4 +1,4 @@
-//! # LibraryStore::Lifecycle::FlowProjection::Digest_For
+//! # LibraryStore::Lifecycle::FlowProjection::Digest_For: SHA-256 over the projection's identity, rails, output and status
 
 /// SHA-256 over the projection's identity, rails, output and status.
 pub fn Fn(Each: &Type) -> String {

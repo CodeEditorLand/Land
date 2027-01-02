@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::S2::Family::Shape::Digest_For
+//! # LibraryStore::Inventory::S2::Family::Shape::Digest_For: SHA-256 over the shape's identity, kind, region, path, arity, emit digest and status
 
 /// SHA-256 over the shape's identity, kind, region, path, arity, emit digest
 /// and status.

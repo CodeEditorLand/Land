@@ -1,4 +1,4 @@
-//! # LibraryStore::Runtime::Env::Undeclared
+//! # LibraryStore::Runtime::Env::Undeclared: keys the source reads in a Land-owned namespace that the store's `Env` table does not declare
 
 /// Keys the source reads in a Land-owned namespace that the store's `Env`
 /// table does not declare.

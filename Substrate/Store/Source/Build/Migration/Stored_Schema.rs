@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Migration::Stored_Schema
+//! # LibraryStore::Build::Migration::Stored_Schema: the schema string recorded for one projection, when the store has one
 
 /// The schema string recorded for one projection, when the store has one.
 pub fn Fn(Store: &Path, Projection: &str) -> Result<Option<String>, String> {

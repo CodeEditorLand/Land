@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Rail::Rail_Of
+//! # LibraryStore::Flow::Rail::Rail_Of: rail of
 
 pub(super) fn Fn(ID: &str, State: &str, Seq: u64) -> Type {
 	Type {

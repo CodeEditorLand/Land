@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Source: stamp source labels
+//! # Hosted::Test::Scan::Cache::Source: stamp source labels
 //!
 //! ## Contract
 //!

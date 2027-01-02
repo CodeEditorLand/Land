@@ -1,4 +1,4 @@
-//! # Composite::Test::Version::Version_Orders_By_Components
+//! # Composite::Test::Version::Version_Orders_By_Components: version orders by components
 
 #[test]
 fn Fn() {

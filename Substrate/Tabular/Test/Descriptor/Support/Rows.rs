@@ -1,4 +1,4 @@
-//! # Tabular::Test::Descriptor::Support::Rows
+//! # Tabular::Test::Descriptor::Support::Rows: rows
 
 pub fn Fn(_: &Path) -> Result<Vec<serde_json::Value>, String> {
 	Ok(vec![serde_json::json!({ "ID": "Error/E1", "Code": "E1" })])

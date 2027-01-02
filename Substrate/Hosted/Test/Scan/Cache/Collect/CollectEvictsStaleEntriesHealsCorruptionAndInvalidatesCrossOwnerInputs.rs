@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Collect::CollectEvictsStaleEntriesHealsCorruptionAndInvalidatesCrossOwnerInputs: collection evicts stale rows, heals corruption and honors cross-owner invalidation
+//! # Hosted::Test::Scan::Cache::Collect::CollectEvictsStaleEntriesHealsCorruptionAndInvalidatesCrossOwnerInputs: collection evicts stale rows, heals corruption and honors cross-owner invalidation
 //!
 //! ## Contract
 //!

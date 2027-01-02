@@ -1,4 +1,4 @@
-//! # Lexical::Test::Piece::Is_Punct_Requires_A_Non_Ident_Leaf
+//! # Lexical::Test::Piece::Is_Punct_Requires_A_Non_Ident_Leaf: is punct requires non ident leaf
 
 #[test]
 fn Fn() {

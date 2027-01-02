@@ -1,4 +1,4 @@
-//! # Syntactic::Test::Library::TypeScript::minified_emit_compacts_and_round_trips
+//! # Syntactic::Test::Library::TypeScript::minified_emit_compacts_and_round_trips: `Emit::Program::Minified::Fn` MUST print a parsed program without newlines, shorter than the normal emitter, and the compact text MUST parse back without
 //!
 //! ## Contract
 //!

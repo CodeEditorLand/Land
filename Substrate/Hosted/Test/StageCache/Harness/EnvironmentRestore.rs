@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Harness::EnvironmentRestore: restore one
+//! # Hosted::Test::StageCache::Harness::EnvironmentRestore: restore one
 //! environment value when the guard drops
 //!
 //! ## Contract

@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::Read_Range
+//! # LibraryStore::Foundation::Family::Read_Range: read the rows of one table whose key lies in the inclusive range `Start..=End`, from the active transaction when there is one else from a
 
 /// Read the rows of one table whose key lies in the inclusive range
 /// `Start..=End`, from the active transaction when there is one else from a

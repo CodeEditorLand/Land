@@ -1,4 +1,4 @@
-//! # Connective::Test::Activation::Cue_And_Guard_Checks_Refuse_Empty_Names
+//! # Connective::Test::Activation::Cue_And_Guard_Checks_Refuse_Empty_Names: cue and guard checks refuse empty names
 
 #[test]
 fn Fn() {

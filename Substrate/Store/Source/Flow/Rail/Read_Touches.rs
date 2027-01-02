@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Rail::Read_Touches
+//! # LibraryStore::Flow::Rail::Read_Touches: every touch the store holds, sorted by rail then sequence
 
 /// Every touch the store holds, sorted by rail then sequence.
 pub fn Fn(Store: &Path) -> Result<Vec<Touch>, String> {

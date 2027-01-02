@@ -1,4 +1,4 @@
-//! # Spatial::Test::Query::Support::PathItem::ImplPathRow
+//! # Spatial::Test::Query::Support::PathItem::ImplPathRow: impl path row
 
 impl Spatial::Query::Row::Path_Row::RowPath_Row for super::SupportPathItem {
 	fn ID(&self) -> &str { &self.ID }

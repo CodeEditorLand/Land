@@ -1,4 +1,4 @@
-//! # Lexical::Test::Folder::Composition_Renders_Template_And_Pipe_Bodies
+//! # Lexical::Test::Folder::Composition_Renders_Template_And_Pipe_Bodies: composition renders template and pipe bodies
 
 #[test]
 fn Fn() {

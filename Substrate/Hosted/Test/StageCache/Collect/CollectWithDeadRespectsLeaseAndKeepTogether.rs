@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Collect::CollectWithDeadRespectsLeaseAndKeepTogether: leases and Keep protect dead entries together
+//! # Hosted::Test::StageCache::Collect::CollectWithDeadRespectsLeaseAndKeepTogether: leases and Keep protect dead entries together
 //!
 //! ## Contract
 //!

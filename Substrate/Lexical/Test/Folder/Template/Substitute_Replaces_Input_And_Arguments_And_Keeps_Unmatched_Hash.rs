@@ -1,4 +1,4 @@
-//! # Lexical::Test::Folder::Substitute_Replaces_Input_And_Arguments_And_Keeps_Unmatched_Hash
+//! # Lexical::Test::Folder::Substitute_Replaces_Input_And_Arguments_And_Keeps_Unmatched_Hash: substitute replaces input and arguments and keeps unmatched hash
 
 #[test]
 fn Fn() {

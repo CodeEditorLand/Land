@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Integrity: corruption healing, invalid entry
+//! # Hosted::Test::Scan::Cache::Integrity: corruption healing, invalid entry
 //! eviction and namespace survival
 //!
 //! ## Contract

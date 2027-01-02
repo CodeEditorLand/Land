@@ -1,4 +1,4 @@
-//! # Spatial::Test::Cell::Hash_And_Cell_Of_Hash_Are_Deterministic
+//! # Spatial::Test::Cell::Hash_And_Cell_Of_Hash_Are_Deterministic: hash and cell of hash are deterministic
 
 #[test]
 fn Fn() {

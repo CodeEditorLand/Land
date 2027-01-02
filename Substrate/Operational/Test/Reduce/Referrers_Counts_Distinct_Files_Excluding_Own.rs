@@ -1,4 +1,4 @@
-//! # Operational::Test::Reduce::Referrers_Counts_Distinct_Files_Excluding_Own
+//! # Operational::Test::Reduce::Referrers_Counts_Distinct_Files_Excluding_Own: `Referrers::Fn` MUST count distinct referrer files, excluding the declaring file, regardless of duplicate entries in the input
 //!
 //! ## Contract
 //!

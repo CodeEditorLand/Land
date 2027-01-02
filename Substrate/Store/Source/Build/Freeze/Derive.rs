@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Freeze::Derive
+//! # LibraryStore::Build::Freeze::Derive: derive `Freeze` rows from the product descriptor and the `Env` facts
 
 /// Derive `Freeze` rows from the product descriptor and the `Env` facts.
 ///

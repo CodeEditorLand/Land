@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Harness::OutputAt: recorded output row for a path
+//! # Hosted::Test::StageCache::Harness::OutputAt: recorded output row for a path
 //! and digest
 //!
 //! ## Contract

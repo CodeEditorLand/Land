@@ -1,4 +1,4 @@
-//! # LibraryStore::Knowledge::Change::Landed
+//! # LibraryStore::Knowledge::Change::Landed: record one edit with the after digest computed from the file at `Root/Path`
 
 /// Record one edit with the after digest computed from the file at `Root/Path`.
 ///

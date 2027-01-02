@@ -1,4 +1,4 @@
-//! # Operational::Test::Context::With_Sets_Context_Restores_And_Propagates_Result
+//! # Operational::Test::Context::With_Sets_Context_Restores_And_Propagates_Result: `With::Fn(<Context>, <Work>)` MUST make `<Context>` current for `<Work>`, return `<Work>`'s result unchanged and restore the previous context afterwards
 //!
 //! ## Contract
 //!

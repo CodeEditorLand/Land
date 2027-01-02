@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Output::OutputsCurrentAtChecksFilesFileSectionsAndDirectories: generic output checker over files, sections and directories
+//! # Hosted::Test::StageCache::Output::OutputsCurrentAtChecksFilesFileSectionsAndDirectories: generic output checker over files, sections and directories
 //!
 //! ## Contract
 //!

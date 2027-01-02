@@ -1,4 +1,4 @@
-//! # Composite::Test::Dialect::Dialect_Check_Refuses_Bad_Descriptors
+//! # Composite::Test::Dialect::Dialect_Check_Refuses_Bad_Descriptors: dialect check refuses bad descriptors
 
 #[test]
 fn Fn() {

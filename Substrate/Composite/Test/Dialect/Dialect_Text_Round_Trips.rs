@@ -1,4 +1,4 @@
-//! # Composite::Test::Dialect::Dialect_Text_Round_Trips
+//! # Composite::Test::Dialect::Dialect_Text_Round_Trips: dialect text round trips
 
 #[test]
 fn Fn() {

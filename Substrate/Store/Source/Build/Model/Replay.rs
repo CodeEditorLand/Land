@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Replay
+//! # LibraryStore::Build::Model::Replay: render the Replay projection: the state digest and the inputs it came from
 
 /// Render the Replay projection: the state digest and the inputs it came from.
 pub fn Fn(

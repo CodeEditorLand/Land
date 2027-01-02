@@ -1,4 +1,4 @@
-//! # Connective::Test::Cfg::Remove_Drops_A_Flag
+//! # Connective::Test::Cfg::Remove_Drops_A_Flag: remove drops flag
 
 #[test]
 fn Fn() {

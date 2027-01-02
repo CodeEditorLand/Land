@@ -119,7 +119,7 @@ phase.
 [`Mountain`][Mountain] ⛰️ owns this phase.
 
 2. **`TerminalProvider.CreateTerminal()`
-   (`Element/Mountain/Configuration/Source/Environment/Runtime/TerminalProvider/Contract/ImplTerminalProvider.rs`).**
+   (`Element/Mountain/Configuration/Source/Environment/Runtime/TerminalProvider/Contract/ImplTerminalProvider/Lifecycle/CreateTerminal.rs`).**
     - **Action:** The `CreateTerminal` method is executed on the
       `MountainEnvironment`.
     - It gets a new unique terminal ID from `AppState`.

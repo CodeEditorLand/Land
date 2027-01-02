@@ -1,4 +1,4 @@
-//! # Syntactic::Test::Library::ast_rewrite_import_and_call_helpers
+//! # Syntactic::Test::Library::ast_rewrite_import_and_call_helpers: ast rewrite import and call helpers
 
 #[test]
 fn Fn() {

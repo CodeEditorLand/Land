@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Capabilities
+//! # LibraryStore::Build::Model::Capabilities: render the Capability projection
 
 /// Render the Capability projection.
 pub fn Fn(

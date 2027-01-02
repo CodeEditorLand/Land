@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Probe::ProbeReportsInterruptedWriteAndIgnoresTempSiblings: interrupted writes and temp siblings
+//! # Hosted::Test::StageCache::Probe::ProbeReportsInterruptedWriteAndIgnoresTempSiblings: interrupted writes and temp siblings
 //!
 //! ## Contract
 //!

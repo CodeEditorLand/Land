@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::S2::Family::Sequence::Defaults_Decl
+//! # LibraryStore::Inventory::S2::Family::Sequence::Defaults_Decl: the stored seed sequence: the boot `Advance` invocation under the face-0 root
 
 /// The stored seed sequence: the boot `Advance` invocation under the face-0
 /// root.

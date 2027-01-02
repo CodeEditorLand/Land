@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Harness::MarkerOf: marker over the canonical
+//! # Hosted::Test::StageCache::Harness::MarkerOf: marker over the canonical
 //! output digest
 //!
 //! ## Contract

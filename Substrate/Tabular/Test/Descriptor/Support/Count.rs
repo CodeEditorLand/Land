@@ -1,4 +1,4 @@
-//! # Tabular::Test::Descriptor::Support::Count
+//! # Tabular::Test::Descriptor::Support::Count: count
 
 pub fn Fn(_: &Path) -> Result<usize, String> { Ok(1) }
 

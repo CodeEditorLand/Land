@@ -1,4 +1,4 @@
-//! # Composite::Test::Catalogue::Material_Validates_And_Round_Trips
+//! # Composite::Test::Catalogue::Material_Validates_And_Round_Trips: material validates and round trips
 
 #[test]
 fn Fn() {

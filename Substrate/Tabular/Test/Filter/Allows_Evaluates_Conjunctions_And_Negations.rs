@@ -1,4 +1,4 @@
-//! # Tabular::Test::Filter::Allows_Evaluates_Conjunctions_And_Negations
+//! # Tabular::Test::Filter::Allows_Evaluates_Conjunctions_And_Negations: allows evaluates conjunctions and negations
 
 #[test]
 fn Fn() {

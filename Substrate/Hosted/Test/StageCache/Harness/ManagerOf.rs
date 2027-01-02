@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Harness::ManagerOf: persistent stage-cache manager
+//! # Hosted::Test::StageCache::Harness::ManagerOf: persistent stage-cache manager
 //! under a root
 //!
 //! ## Contract

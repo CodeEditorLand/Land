@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Fanout::Table_Of
+//! # LibraryStore::Flow::Fanout::Table_Of: the table names of a commitlog write set (`Family:Count` entries)
 
 /// The table names of a commitlog write set (`Family:Count` entries).
 pub fn Fn(Writes: &[String]) -> Vec<String> {

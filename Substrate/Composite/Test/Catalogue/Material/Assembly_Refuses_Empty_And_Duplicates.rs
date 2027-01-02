@@ -1,4 +1,4 @@
-//! # Composite::Test::Catalogue::Assembly_Refuses_Empty_And_Duplicates
+//! # Composite::Test::Catalogue::Assembly_Refuses_Empty_And_Duplicates: assembly refuses empty and duplicates
 
 #[test]
 fn Fn() {

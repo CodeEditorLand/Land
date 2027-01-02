@@ -1,4 +1,4 @@
-//! # LibraryStore::Lifecycle::Position::Derive
+//! # LibraryStore::Lifecycle::Position::Derive: compute the position rows from the source tables: derived facts vs authored implementations (routes, capabilities, machines)
 
 /// Compute the position rows from the source tables: derived facts vs authored
 /// implementations (routes, capabilities, machines).

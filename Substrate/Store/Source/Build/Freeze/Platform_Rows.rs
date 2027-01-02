@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Freeze::Platform_Rows
+//! # LibraryStore::Build::Freeze::Platform_Rows: emit the Platform Freeze rows for one variant
 //!
 //! ## Contract
 //!

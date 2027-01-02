@@ -1,4 +1,4 @@
-//! # Operational::Test::Context::Anonymous_And_Current_Defaults_Are_Empty
+//! # Operational::Test::Context::Anonymous_And_Current_Defaults_Are_Empty: `Type::Anonymous::Fn()` MUST clear every descriptive field and set `Seed` to zero; `Current::Fn()` outside any `With` MUST return `Anonymous`
 //!
 //! ## Contract
 //!

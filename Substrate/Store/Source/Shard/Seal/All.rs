@@ -1,4 +1,4 @@
-//! # LibraryStore::Shard::Seal::All
+//! # LibraryStore::Shard::Seal::All: seal every shard manifest in one store transaction; returns how many manifests changed
 
 /// Seal every shard manifest in one store transaction; returns how many
 /// manifests changed. Joins an active transaction when one exists.

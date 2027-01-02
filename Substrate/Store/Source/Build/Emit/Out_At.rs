@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Emit::Out_At
+//! # LibraryStore::Build::Emit::Out_At: write a generated file into `Dir` (created when missing), only when its bytes differ
 
 /// Write a generated file into `Dir` (created when missing), only when its
 /// bytes differ. A consumer that keeps its generated files in a

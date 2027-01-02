@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Identity: identity keys and canonical output
+//! # Hosted::Test::StageCache::Identity: identity keys and canonical output
 //! digests
 //!
 //! ## Contract

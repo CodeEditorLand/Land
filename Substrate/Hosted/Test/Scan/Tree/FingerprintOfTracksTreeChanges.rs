@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Tree::FingerprintOfTracksTreeChanges: tree fingerprint
+//! # Hosted::Test::Scan::Tree::FingerprintOfTracksTreeChanges: tree fingerprint
 //! tracks content changes
 //!
 //! ## Contract

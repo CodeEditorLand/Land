@@ -1,4 +1,4 @@
-//! # Spatial::Test::Path::Ignore_Case_Follows_Compile_Target
+//! # Spatial::Test::Path::Ignore_Case_Follows_Compile_Target: ignore case follows compile target
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Projector::Record
+//! # LibraryStore::Build::Projector::Record: record the run as a Receipt: the digest of every file the run wrote
 
 /// Record the run as a Receipt: the digest of every file the run wrote.
 pub(super) fn Fn(Store: &Path, Element: &str, Files: &[PathBuf]) {

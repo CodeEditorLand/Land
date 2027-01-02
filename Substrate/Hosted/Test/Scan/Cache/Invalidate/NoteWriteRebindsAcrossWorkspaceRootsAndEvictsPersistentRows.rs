@@ -1,4 +1,4 @@
-//! Hosted::Test::Scan::Cache::Invalidate::NoteWriteRebindsAcrossWorkspaceRootsAndEvictsPersistentRows: note-write rebinds workspace roots and evicts persistent rows
+//! # Hosted::Test::Scan::Cache::Invalidate::NoteWriteRebindsAcrossWorkspaceRootsAndEvictsPersistentRows: note-write rebinds workspace roots and evicts persistent rows
 //!
 //! ## Contract
 //!

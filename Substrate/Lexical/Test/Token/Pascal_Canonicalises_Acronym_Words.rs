@@ -1,4 +1,4 @@
-//! # Lexical::Test::Token::Pascal_Canonicalises_Acronym_Words
+//! # Lexical::Test::Token::Pascal_Canonicalises_Acronym_Words: pascal canonicalises acronym words
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # Connective::Test::Activation::Vocabulary_Names_Round_Trip
+//! # Connective::Test::Activation::Vocabulary_Names_Round_Trip: vocabulary names round trip
 
 #[test]
 fn Fn() {

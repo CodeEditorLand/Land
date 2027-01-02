@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Emit::Cfg_Flags
+//! # LibraryStore::Build::Emit::Cfg_Flags: cfg flags
 
 pub fn Fn(
 	Composition: &crate::Contract::Composition::Type,

@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Harness::IdentityOf: stage-cache test identity
+//! # Hosted::Test::StageCache::Harness::IdentityOf: stage-cache test identity
 //!
 //! ## Contract
 //!

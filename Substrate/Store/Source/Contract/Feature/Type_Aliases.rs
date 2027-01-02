@@ -1,4 +1,4 @@
-//! # LibraryStore::Contract::Feature::Type_Aliases
+//! # LibraryStore::Contract::Feature::Type_Aliases: meaning-aware aliases: a capability id that has no declaration of its own name maps to the VSCode type that carries the same meaning
 
 /// Meaning-aware aliases: a capability id that has no declaration of its own
 /// name maps to the VSCode type that carries the same meaning.

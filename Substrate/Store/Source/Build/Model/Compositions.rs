@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Model::Compositions
+//! # LibraryStore::Build::Model::Compositions: render the Composition projection
 
 /// Render the Composition projection.
 pub fn Fn(

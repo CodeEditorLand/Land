@@ -1,4 +1,4 @@
-//! # LibraryStore::Shard::All
+//! # LibraryStore::Shard::All: every declared knowledge shard in canonical order
 
 /// Every declared knowledge shard in canonical order.
 pub fn Fn() -> Vec<super::Enum::StoreShardEnum> {

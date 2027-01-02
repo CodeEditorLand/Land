@@ -1,4 +1,4 @@
-//! Hosted::Test::StageCache::Probe::ProbeReportsMissingCorruptOutputsAndPartialRegeneration: missing, corrupt and partial-regeneration outputs
+//! # Hosted::Test::StageCache::Probe::ProbeReportsMissingCorruptOutputsAndPartialRegeneration: missing, corrupt and partial-regeneration outputs
 //!
 //! ## Contract
 //!

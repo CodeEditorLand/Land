@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Generation::Effect::Text
+//! # LibraryStore::Build::Generation::Effect::Text: text
 
 impl GenerationEffect {
 	pub fn Text(&self) -> &'static str {

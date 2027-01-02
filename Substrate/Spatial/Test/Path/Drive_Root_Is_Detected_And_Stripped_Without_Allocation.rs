@@ -1,4 +1,4 @@
-//! # Spatial::Test::Path::Drive_Root_Is_Detected_And_Stripped_Without_Allocation
+//! # Spatial::Test::Path::Drive_Root_Is_Detected_And_Stripped_Without_Allocation: drive root is detected and stripped without allocation
 
 #[test]
 fn Fn() {

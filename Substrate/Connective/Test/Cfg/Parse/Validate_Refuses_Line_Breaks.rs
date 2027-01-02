@@ -1,4 +1,4 @@
-//! # Connective::Test::Cfg::Validate_Refuses_Line_Breaks
+//! # Connective::Test::Cfg::Validate_Refuses_Line_Breaks: validate refuses line breaks
 
 #[test]
 fn Fn() {

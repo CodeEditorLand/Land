@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Emit::Table_Header
+//! # LibraryStore::Build::Emit::Table_Header: renders the documented header for one generated table template
 
 /// Renders the documented header for one generated table template.
 pub fn Fn(Table: &str, Tuple: &str, Lookup: &str) -> String {

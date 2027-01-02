@@ -1,4 +1,4 @@
-//! # Compositional::Test::parse_refuses_key_delimiters
+//! # Compositional::Test::parse_refuses_key_delimiters: parse refuses key delimiters
 
 #[test]
 fn Fn() {
