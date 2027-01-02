@@ -1,4 +1,4 @@
-//! # Spatial::Test::Reflow::Support::SealOf: seal of
+//! # Spatial::Test::Reflow::Support::SealOf: an FNV-1a seal over the region text
 
 pub fn Fn(Region: &str) -> u32 {
 	Region.bytes().fold(2166136261u32, |Hash, Byte| {

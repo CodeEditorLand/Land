@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Check::Read_Diagnostics: read diagnostics
+//! # LibraryStore::Build::Check::Read_Diagnostics: read and decode the stored diagnostic rows, sorted by key
 
 pub fn Fn(Store: &Path) -> Result<Vec<Diagnostic::CheckDiagnostic>, String> {
 	let mut Out: Vec<Diagnostic::CheckDiagnostic> =

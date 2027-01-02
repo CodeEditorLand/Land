@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Host::Declaration::Template::Substitute: derive a `HostSubstitution` row from two host templates of the same contract: the swap is admitted only when the target binds every port
+//! # LibraryStore::Interface::Host::Declaration::Template::Substitute: derive a `HostSubstitution` row from two templates of the same contract: admitted only when the target binds every source port
 
 /// Derive a `HostSubstitution` row from two host templates of the same
 /// contract: the swap is admitted only when the target binds every port the

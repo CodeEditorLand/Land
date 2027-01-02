@@ -1,4 +1,4 @@
-//! # Syntactic::Test::Library::TypeScript::rewritten_output_parses_and_is_not_rewritten_twice: rewritten sources MUST parse back through OXC with no diagnostics, and a second rewrite of the same target MUST refuse as `Fault::Missing` because the first
+//! # Syntactic::Test::Library::TypeScript::rewritten_output_parses_and_is_not_rewritten_twice: rewritten sources MUST parse back through OXC with no diagnostics, and a second rewrite of the same target MUST refuse as `Fault::Missing`
 //!
 //! ## Contract
 //!

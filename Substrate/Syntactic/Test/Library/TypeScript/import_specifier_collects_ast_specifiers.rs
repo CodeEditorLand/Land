@@ -1,4 +1,4 @@
-//! # Syntactic::Test::Library::TypeScript::import_specifier_collects_ast_specifiers: `Rewrite::Import_Specifier::Fn` MUST collect static imports, side-effect
+//! # Syntactic::Test::Library::TypeScript::import_specifier_collects_ast_specifiers: `Rewrite::Import_Specifier::Fn` MUST collect static, side-effect, re-export, dynamic-import, `require()` and `importAMDNodeModule()` specifiers in source order
 //!
 //! ## Contract
 //!

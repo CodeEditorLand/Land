@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::mountain_routes_come_from_store: mountain routes come from store
+//! # Constructive::Requirement::Requirements_Test::mountain_routes_come_from_store: Mountain registers routed commands from the generated gateway, not literal command ids
 
 #[test]
 fn Fn() {

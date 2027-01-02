@@ -1,4 +1,4 @@
-//! # Lexical::Test::Piece::Support::TriviaLeafIsTrivia: trivia leaf is trivia
+//! # Lexical::Test::Piece::Support::TriviaLeafIsTrivia: whether a piece is a trivia leaf
 
 pub fn Fn(Each: &Piece) -> bool {
 	match Each {

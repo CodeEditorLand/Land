@@ -1,4 +1,4 @@
-//! # Composite::Test::Dialect::Dialect_Has_Names_Its_Operations: dialect has names its operations
+//! # Composite::Test::Dialect::Dialect_Has_Names_Its_Operations: dialect has names for its operations and refuses unknown ones
 
 #[test]
 fn Fn() {

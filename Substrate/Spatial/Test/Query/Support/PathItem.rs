@@ -1,4 +1,4 @@
-//! # Spatial::Test::Query::Support::PathItem: path item
+//! # Spatial::Test::Query::Support::PathItem: a test item implementing the path-row trait
 
 #[derive(Debug)]
 pub struct SupportPathItem {

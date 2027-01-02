@@ -1,3 +1,5 @@
+//! # Carrier::Ontology::SelfSolution::Test: fixed point, parity, conformance and exactness checks for the self-solution owner
+//!
 //! Behavior tests for the self-solution owner (fixed point, parity,
 //! conformance, exactness).
 use super::*;

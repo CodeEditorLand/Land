@@ -1,4 +1,4 @@
-//! # LibraryStore::Projection::Rule::Apply::Evaluate: evaluate
+//! # LibraryStore::Projection::Rule::Apply::Evaluate: evaluate one rule against rail states: `On` is true, `Off` is false, an absent input is refused by name
 
 // Implementation detail: evaluate one rule against the current rail states;
 // `On` is `true`, `Off` is `false`, an absent input is refused by name.

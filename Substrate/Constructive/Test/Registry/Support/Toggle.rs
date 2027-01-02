@@ -1,4 +1,4 @@
-//! # Constructive::Test::Registry::Support::Toggle: toggle
+//! # Constructive::Test::Registry::Support::Toggle: the atomic call counter shared by the alternating render
 
 pub static Const: std::sync::atomic::AtomicUsize =
 	std::sync::atomic::AtomicUsize::new(0);

@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Check::Write_Diagnostics: `Fn(<Store>, <Rows>) -> Result<usize, String>`: replaces the `Diagnostic`
+//! # LibraryStore::Build::Check::Write_Diagnostics: `Fn(<Store>, <Rows>) -> Result<usize, String>`: replaces the `Diagnostic` table with `Rows`, touching only changed rows and returning their count
 //!
 //! ## Contract
 //!

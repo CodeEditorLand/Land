@@ -1,4 +1,4 @@
-//! # Lexical::Test::Block::Support::GroupPieces: group pieces
+//! # Lexical::Test::Block::Support::GroupPieces: the pieces inside the first group of a parsed source
 
 pub fn Fn(Source: &str) -> Vec<Piece> {
 	let Pieces = Pieces(Source);

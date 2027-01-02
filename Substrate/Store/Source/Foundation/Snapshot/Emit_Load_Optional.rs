@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Snapshot::Emit_Load_Optional: load the emitter rows from one open of the store, returning `Ok(None)` when the store exists but has no `Active` selection row (an
+//! # LibraryStore::Foundation::Snapshot::Emit_Load_Optional: load the emitter rows from one open of the store, returning `Ok(None)` when the store exists but has no `Active` selection row (an unseeded store)
 
 /// Load the emitter rows from one open of the store, returning `Ok(None)` when
 /// the store exists but has no `Active` selection row (an unseeded/empty

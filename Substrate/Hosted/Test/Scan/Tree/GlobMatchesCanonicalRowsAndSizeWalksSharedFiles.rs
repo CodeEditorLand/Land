@@ -1,5 +1,4 @@
-//! # Hosted::Test::Scan::Tree::GlobMatchesCanonicalRowsAndSizeWalksSharedFiles:
-//! glob matching over canonical rows and shared-walker size
+//! # Hosted::Test::Scan::Tree::GlobMatchesCanonicalRowsAndSizeWalksSharedFiles: glob matching over canonical rows and shared-walker size
 //!
 //! ## Contract
 //!

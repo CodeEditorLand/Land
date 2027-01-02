@@ -1,4 +1,4 @@
-//! # Constructive::Test::Registry::Support::AlternatingRender: alternating render
+//! # Constructive::Test::Registry::Support::AlternatingRender: a render that alternates between two generated outputs on each call
 
 pub fn Fn(_Knowledge: &std::path::Path) -> Result<String, String> {
 	if (Toggle.fetch_add(1, std::sync::atomic::Ordering::SeqCst) % 2) == 0 {

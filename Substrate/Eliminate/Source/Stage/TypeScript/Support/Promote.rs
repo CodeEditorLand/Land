@@ -106,7 +106,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 					match CheckRead(
 						Source,
 						Nodes,
-						Reference.is_type(),
+						Reference.is_type() || Reference.is_value_as_type(),
 						Reference.is_write(),
 						Reference.is_read(),
 						Reference.node_id(),
@@ -255,7 +255,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 					match CheckRead(
 						Source,
 						Nodes,
-						Reference.is_type(),
+						Reference.is_type() || Reference.is_value_as_type(),
 						Reference.is_write(),
 						Reference.is_read(),
 						Reference.node_id(),
@@ -468,7 +468,7 @@ fn EnsurePending(
 
 /// Add one exported name once.
 fn PushExport(Exports: &mut Vec<String>, Name: &str) {
-	match Exports.iter().any(|Each| Each == Name) {
+	match Exports.iter().any(|Each| Each.as_str() == Name) {
 		true => {},
 
 		false => Exports.push(Name.to_string()),

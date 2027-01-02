@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Generation::Effect::Path: path
+//! # LibraryStore::Build::Generation::Effect::Path: the effect's path, or none for a record effect
 
 impl GenerationEffect {
 	pub fn Path(&self) -> Option<&str> {

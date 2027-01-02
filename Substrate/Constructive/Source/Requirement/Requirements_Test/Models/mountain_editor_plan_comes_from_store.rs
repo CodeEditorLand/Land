@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::mountain_editor_plan_comes_from_store: mountain editor plan comes from store
+//! # Constructive::Requirement::Requirements_Test::mountain_editor_plan_comes_from_store: the Mountain editor plan comes from the store, not a checked-in JSON plan
 
 #[test]
 fn Fn() {

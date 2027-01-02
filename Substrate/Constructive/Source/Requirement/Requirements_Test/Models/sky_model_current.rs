@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::sky_model_current: sky model current
+//! # Constructive::Requirement::Requirements_Test::sky_model_current: the Sky commands projection matches the store's route rows
 
 #[test]
 fn Fn() {

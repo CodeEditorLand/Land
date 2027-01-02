@@ -1,4 +1,4 @@
-//! # Projective::Test::Render::Support::NoIDs: no i ds
+//! # Projective::Test::Render::Support::NoIDs: an ids query that returns no ids
 
 pub fn Fn(_: &Path) -> Result<Vec<String>, String> { Ok(Vec::new()) }
 

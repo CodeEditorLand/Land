@@ -1,4 +1,4 @@
-//! # Lexical::Test::Folder::Support::Split: split
+//! # Lexical::Test::Folder::Support::Split: split a block's declarations into atom and non-atom lists
 
 pub fn Fn(
 	Block: &Block_Module::DeclareBlock,

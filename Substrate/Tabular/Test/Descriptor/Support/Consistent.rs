@@ -1,4 +1,4 @@
-//! # Tabular::Test::Descriptor::Support::Consistent: consistent
+//! # Tabular::Test::Descriptor::Support::Consistent: a consistent-row query returning one fixture pair
 
 pub fn Fn(_: &Path) -> Result<Vec<(String, String)>, String> {
 	Ok(vec![(String::from("Error/E1"), String::from("bad code"))])

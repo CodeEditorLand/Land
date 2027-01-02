@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::mountain_rails_current: mountain rails current
+//! # Constructive::Requirement::Requirements_Test::mountain_rails_current: the Mountain rails projection matches the store's rail rows
 
 #[test]
 fn Fn() {

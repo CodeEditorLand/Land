@@ -1,4 +1,4 @@
-//! # Lexical::Test::Piece::Support::Word: word
+//! # Lexical::Test::Piece::Support::Word: an ident leaf piece for the given text
 
 pub fn Fn(Text: &str) -> Piece { Piece::Leaf(Leaf::Ident(Text)) }
 

@@ -1,4 +1,4 @@
-//! # LibraryStore::Projection::Subscription::Derive: derive the `Cfg` subscriptions mechanically: one per compiled capability (`land_cap_<Feature>` on rail `Capability/<ID>`), plus the
+//! # LibraryStore::Projection::Subscription::Derive: derive the `Cfg` subscriptions mechanically: one per compiled capability (`land_cap_<Feature>` on rail `Capability/<ID>`) plus the authored non-`Cfg` rows
 
 /// Derive the `Cfg` subscriptions mechanically: one per compiled capability
 /// (`land_cap_<Feature>` on rail `Capability/<ID>`), plus the authored

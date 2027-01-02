@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Manifest::Report::Clean: clean
+//! # LibraryStore::Build::Manifest::Report::Clean: whether the manifest report is clean: no forbidden hit, missing include or missing token
 
 impl Report {
 	pub fn Clean(&self) -> bool {

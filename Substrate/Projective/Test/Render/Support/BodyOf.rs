@@ -1,4 +1,4 @@
-//! # Projective::Test::Render::Support::BodyOf: body of
+//! # Projective::Test::Render::Support::BodyOf: the fifth paragraph of rendered text, or empty
 
 pub fn Fn(Text: &str) -> &str { Text.split("\n\n").nth(4).unwrap_or("") }
 

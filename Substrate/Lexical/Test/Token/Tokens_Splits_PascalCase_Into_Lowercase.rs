@@ -1,4 +1,4 @@
-//! # Lexical::Test::Token::Tokens_Splits_PascalCase_Into_Lowercase: tokens splits pascal case into lowercase
+//! # Lexical::Test::Token::Tokens_Splits_PascalCase_Into_Lowercase: tokens splits PascalCase into lowercase
 
 #[test]
 fn Fn() {

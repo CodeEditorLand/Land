@@ -1,4 +1,4 @@
-//! # Eliminate::Stage::TypeScript::Tests::ExportedDefaultKept: A default export by name whose declaration is not adjacent keeps the declaration.
+//! # Eliminate::Stage::TypeScript::Tests::ExportedDefaultKept: a default export by name whose declaration is not adjacent keeps the declaration
 
 #[test]
 fn Fn() {

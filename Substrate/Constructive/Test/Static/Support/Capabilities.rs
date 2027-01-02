@@ -1,4 +1,4 @@
-//! # Constructive::Test::Static::Support::Capabilities: capabilities
+//! # Constructive::Test::Static::Support::Capabilities: fixture capabilities used by the static emit tests
 
 pub fn Fn() -> Vec<Capability::Type> {
 	vec![

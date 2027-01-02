@@ -1,4 +1,4 @@
-//! # Projective::Test::Render::Support::NoRows: no rows
+//! # Projective::Test::Render::Support::NoRows: a rows query that returns no rows
 
 pub fn Fn(_: &Path) -> Result<Vec<serde_json::Value>, String> { Ok(Vec::new()) }
 

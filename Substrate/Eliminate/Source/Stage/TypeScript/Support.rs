@@ -21,5 +21,8 @@ pub(super) mod Function;
 #[path = "Support/Import.rs"]
 pub(super) mod Import;
 
+#[path = "Support/Promote.rs"]
+pub(super) mod Promote;
+
 #[path = "Support/Return.rs"]
 pub(super) mod Return;

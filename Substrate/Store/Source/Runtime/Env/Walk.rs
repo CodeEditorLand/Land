@@ -1,4 +1,4 @@
-//! # LibraryStore::Runtime::Env::Walk: walk
+//! # LibraryStore::Runtime::Env::Walk: walk a directory for rs, ts, json, sh and toml files, skipping Target, node_modules, Dependency, .git and test
 
 pub(super) fn Fn(Dir: &std::path::Path, Out: &mut Vec<std::path::PathBuf>) {
 	Out.extend(Hosted::Walk::FilesAnySkipping::Fn(

@@ -1,4 +1,4 @@
-//! # LibraryStore::Projection::Listener::Batch: the updates committed after `After`: one `Update` per commit that wrote a watched table, naming every listener whose table changed
+//! # LibraryStore::Projection::Listener::Batch: the updates committed after `After`: one `Update` per commit that wrote a watched table, naming every listener whose table changed (deduped, sorted)
 
 /// The updates committed after `After`: one `Update` per commit that wrote a
 /// watched table, naming every listener whose table changed (deduped,

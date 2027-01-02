@@ -1,4 +1,4 @@
-//! # Tabular::Test::Row::Support::Item: item
+//! # Tabular::Test::Row::Support::Item: the serializable row fixture for storage row tests
 
 #[derive(Serialize)]
 pub struct SupportItemRow {

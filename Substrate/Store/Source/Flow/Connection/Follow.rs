@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Connection::Follow: follow the outgoing `Compose` and `After` edges of `From`: each `To` runs through `Reducer::Run` in `Order` inside one transaction, so a
+//! # LibraryStore::Flow::Connection::Follow: follow the outgoing `Compose` and `After` edges of `From`: each `To` runs through `Reducer::Run` in order inside one transaction, and a failure rolls the unit back
 
 /// Follow the outgoing `Compose` and `After` edges of `From`: each `To` runs
 /// through `Reducer::Run` in `Order` inside one transaction, so a failing edge

@@ -1,4 +1,4 @@
-//! # Syntactic::Test::Library::facade_reexports_preserve_upstream_types: `TypeScript::Oxc::Ast::ast::Program`, `Oxc::Allocator`, `Oxc::Span`,
+//! # Syntactic::Test::Library::facade_reexports_preserve_upstream_types: the `TypeScript::Oxc` facade MUST re-export the upstream `Program`, `Allocator`, `Span`, `Context`, `StyleSheet` and `Diagnostic` types
 //!
 //! ## Contract
 //!

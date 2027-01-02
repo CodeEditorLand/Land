@@ -1,5 +1,4 @@
-//! # Hosted::Test::StageCache::Record::RecordRefusesAMarkerFromAnotherIdentity:
-//! foreign-identity marker refused
+//! # Hosted::Test::StageCache::Record::RecordRefusesAMarkerFromAnotherIdentity: foreign-identity marker refused
 //!
 //! ## Contract
 //!

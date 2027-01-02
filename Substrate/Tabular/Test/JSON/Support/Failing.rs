@@ -1,4 +1,4 @@
-//! # Tabular::Test::JSON::Support::Failing: failing
+//! # Tabular::Test::JSON::Support::Failing: a type whose serializer always fails, for render-failure tests
 
 pub struct SupportFailing;
 

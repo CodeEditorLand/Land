@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::Mechanism::Defaults_Decl: the mechanisms the inventory enumerates: the finite universe a surface can come from, with the collector that reads it or `Pending` until
+//! # LibraryStore::Inventory::Mechanism::Defaults_Decl: the mechanisms the inventory enumerates: the finite universe a surface can come from, with the collector that reads it or `Pending` until one exists
 
 /// The mechanisms the inventory enumerates: the finite universe a surface can
 /// come from, with the collector that reads it or `Pending` until one exists.

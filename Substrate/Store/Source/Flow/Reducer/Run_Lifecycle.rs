@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Reducer::Run_Lifecycle: run every reducer registered with one lifecycle (`Init`, `Connected`, `Disconnected`, `Upgrade`) in one transaction, under the anonymous
+//! # LibraryStore::Flow::Reducer::Run_Lifecycle: run every reducer registered with one lifecycle (`Init`, `Connected`, `Disconnected`, `Upgrade`) in one transaction, under the anonymous context
 
 /// Run every reducer registered with one lifecycle (`Init`, `Connected`,
 /// `Disconnected`, `Upgrade`) in one transaction, under the anonymous

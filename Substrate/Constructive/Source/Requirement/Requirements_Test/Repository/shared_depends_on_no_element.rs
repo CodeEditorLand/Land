@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::shared_depends_on_no_element: shared depends on no element
+//! # Constructive::Requirement::Requirements_Test::shared_depends_on_no_element: no Substrate crate depends on an Element
 
 #[test]
 fn Fn() {

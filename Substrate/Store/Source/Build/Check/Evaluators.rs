@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Check::Evaluators: evaluators
+//! # LibraryStore::Build::Check::Evaluators: the declared check ids that have a source evaluator, derived where the id literal appears twice or more
 
 pub fn Fn() -> Vec<String> {
 	// Derived from the source, not a second hand-kept list: a declared check id

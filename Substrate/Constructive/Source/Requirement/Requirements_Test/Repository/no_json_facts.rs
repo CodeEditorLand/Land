@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::no_json_facts: no json facts
+//! # Constructive::Requirement::Requirements_Test::no_json_facts: no JSON fact files live under the model, fact, plan or substrate paths
 
 #[test]
 fn Fn() {

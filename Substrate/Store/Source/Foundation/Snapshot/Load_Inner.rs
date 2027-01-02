@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Snapshot::Load_Inner: load inner
+//! # LibraryStore::Foundation::Snapshot::Load_Inner: load the foundation snapshot's artefacts, claims and services from one read scope
 
 pub(super) fn Fn(Store: &Path) -> Result<FoundationSnapshotType, String> {
 	S!(Guard(

@@ -1,4 +1,4 @@
-//! # Connective::Test::Round::Fold_Refuses_A_Dangling_Connection: fold refuses dangling connection
+//! # Connective::Test::Round::Fold_Refuses_A_Dangling_Connection: fold refuses a dangling connection
 
 #[test]
 fn Fn() {

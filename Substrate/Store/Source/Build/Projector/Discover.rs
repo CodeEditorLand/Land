@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Projector::Discover: discover the Elements from Cargo's own workspace manifest: the members of `<Root>/Cargo.toml` whose crate directory holds a projector-owned
+//! # LibraryStore::Build::Projector::Discover: discover the Elements from Cargo's workspace manifest: members whose crate directory holds a projector-owned `Model/`
 
 /// Discover the Elements from Cargo's own workspace manifest: the members of
 /// `<Root>/Cargo.toml` whose crate directory holds a projector-owned `Model/`.

@@ -1,4 +1,4 @@
-//! # Spatial::Test::Reflow::Support::RootKey: root key
+//! # Spatial::Test::Reflow::Support::RootKey: the root cell key used by the reflow tests
 
 pub const Const: &str = "1000000000000000";
 

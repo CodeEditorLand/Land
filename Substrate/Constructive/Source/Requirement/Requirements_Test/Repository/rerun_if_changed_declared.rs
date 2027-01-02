@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::rerun_if_changed_declared: rerun if changed declared
+//! # Constructive::Requirement::Requirements_Test::rerun_if_changed_declared: the Rest build watches Knowledge.redb through existing-path directives
 
 #[test]
 fn Fn() {

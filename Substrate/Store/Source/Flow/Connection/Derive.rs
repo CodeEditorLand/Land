@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Connection::Derive: fold the Reducer graph into Connection rows: for every reducer `A` and reducer `B` whose `Reads` include a table `A` writes, add `A->B`
+//! # LibraryStore::Flow::Connection::Derive: fold the reducer graph into `Connection` rows: every reducer whose `Reads` include a table another writes gets an `After` edge unless one exists
 
 /// Fold the Reducer graph into Connection rows: for every reducer `A` and
 /// reducer `B` whose `Reads` include a table `A` writes, add `A->B`

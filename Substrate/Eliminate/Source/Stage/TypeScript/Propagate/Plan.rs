@@ -661,7 +661,7 @@ fn ApplyImport(
 
 /// Find the local import binding symbol for one default or named import.
 fn FindImportSymbol(
-	Program: &Syntactic::TypeScript::Oxc::Ast::ast::Program<'_>,
+	Program: &Program<'_>,
 
 	Local: &str,
 
@@ -706,7 +706,7 @@ fn FindImportSymbol(
 					}
 
 					match super::Scan::ModuleName(&Named.imported) {
-						Some(Name) if Name == Imported => {
+						Some(Name) if Name.as_str() == Imported => {
 							return Named.local.symbol_id.get();
 						},
 
@@ -784,10 +784,10 @@ fn NamespaceUsed(Source: &str, ModulePath: &str, Local: &str) -> Option<bool> {
 	Some(false)
 }
 
-use bbtree::unsync::BBTreeMap;
-
 use Syntactic::TypeScript::Oxc::{
 	Allocator,
-	Ast::ast::Statement,
+	Ast::ast::{
+		ImportDeclarationSpecifier, Program, Statement,
+	},
 	Semantic::{SemanticBuilder, SymbolId},
 };

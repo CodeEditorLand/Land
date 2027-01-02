@@ -1,4 +1,4 @@
-//! # Constructive::Test::Registry::Support::UnfoldableRender: unfoldable render
+//! # Constructive::Test::Registry::Support::UnfoldableRender: a render returning only `COUNT = 0`, which cannot fold
 
 pub fn Fn(_Knowledge: &std::path::Path) -> Result<String, String> {
 	Ok(String::from("pub const COUNT:usize = 0;"))

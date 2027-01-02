@@ -1,4 +1,4 @@
-//! # Hosted::Test::Behavior::Time::Clock_And_Format: clock and format
+//! # Hosted::Test::Behavior::Time::Clock_And_Format: manual and system clocks, UTC and offset formatting, and cancellable sleep behave canonically
 
 #[test]
 fn Fn() {

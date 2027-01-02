@@ -1,4 +1,4 @@
-//! # Lexical::Test::Piece::Support::Space: space
+//! # Lexical::Test::Piece::Support::Space: a trivia leaf holding one space
 
 pub fn Fn() -> Piece {
 	Piece::Leaf(Leaf {

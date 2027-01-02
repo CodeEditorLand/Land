@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Host::Dispersion::Override::Resolve: resolve one port with overrides first: the highest-precedence override for `(Contract, Port)` wins when it names an active provider
+//! # LibraryStore::Interface::Host::Dispersion::Override::Resolve: resolve one port with overrides first: the highest-precedence override naming an active provider wins, else the active provider's binding
 
 /// Resolve one port with overrides first: the highest-precedence override for
 /// `(Contract, Port)` wins when it names an active provider; otherwise the

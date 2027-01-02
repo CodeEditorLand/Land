@@ -1,4 +1,4 @@
-//! # LibraryStore::Contract::Capability::Tokens_Of: distinctive tokens of one tree: service ids and symbols, channel, proxy and command ids that occur under its prefixes (length >= 4, no
+//! # LibraryStore::Contract::Capability::Tokens_Of: distinctive tokens of one tree: service ids and symbols and channel, proxy and command ids under its prefixes (length >= 4, no whitespace, capped at 16)
 
 /// Distinctive tokens of one tree: service ids and symbols, channel, proxy and
 /// command ids that occur under its prefixes (length >= 4, no whitespace,

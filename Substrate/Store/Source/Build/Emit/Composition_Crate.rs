@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Emit::Composition_Crate: the generated `Composition` crate: the single build input whose `CFG` const is the pure function of the selected composition and the
+//! # LibraryStore::Build::Emit::Composition_Crate: the generated `Composition` crate: the single build input whose `CFG` const is the pure function of the selected composition and the capabilities it provides
 
 /// The generated `Composition` crate: the single build input whose `CFG` const
 /// is the pure function of the selected composition and the capabilities it

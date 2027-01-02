@@ -1,3 +1,5 @@
+//! # Carrier::Test: Container/Carrier algebra core laws L1-L14
+//!
 //! Behavior tests for the Carrier Container/Carrier algebra core (laws L1-L14
 //! subset).
 use super::*;

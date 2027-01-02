@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Host::Declaration::Template::Defaults_Decl: the stored templates: the active Tauri IPC template (whose `Invoke` port is the bridge-installed host seam) and a Mock overload of the same
+//! # LibraryStore::Interface::Host::Declaration::Template::Defaults_Decl: the stored templates: the active Tauri IPC template (whose `Invoke` port is the bridge-installed host seam) and a Mock overload of the same ports
 
 /// The stored templates: the active Tauri IPC template (whose `Invoke` port is
 /// the bridge-installed host seam) and a Mock overload of the same ports.

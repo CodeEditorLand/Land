@@ -61,6 +61,15 @@
 //!   `Options.Body.InlineComments` is set (mechanism:
 //!   `Support::Export::Default::Fn`, `Support::Export::Replace::Fn`,
 //!   `Support::Export::Remove::Fn`).
+//! - `MUST` propagate an exported promoted function across workspace modules
+//!   through `Stage::TypeScript::Propagate` (relative, package-export and
+//!   tsconfig-path imports plus explicit, local, default and star re-exports),
+//!   awaiting every caller and promoting caller functions transitively; refuse
+//!   any promotion whose caller shape cannot become async (top-level calls,
+//!   methods/accessors/constructors/class fields, anonymous callbacks,
+//!   overloads, variable type annotations, type-position references, namespace
+//!   imports, `export * as` namespace re-exports) and report the blocker
+//!   (mechanism: `Propagate::Plan::Fn`, `Promotion::Fn`).
 //! - `MUST` keep a non-stable initialiser out of a loop, closure or function
 //!   body below the declaration (mechanism: `Binding::Stable::Fn`,
 //!   `Binding::Escapes::Fn`).
@@ -92,8 +101,10 @@
 //! - Rewrites one binding, return body, default import or exported default
 //!   initialiser per pass; the text is re-parsed before the next candidate is
 //!   located.
-//! - Cross-file callers of an exported promoted function are outside this
-//!   file; their own static imports and call sites are updated separately.
+//! - Cross-file callers of an exported promoted function are propagated by
+//!   `Stage::TypeScript::Propagate`; a file with an export refused by that
+//!   workspace pass is re-planned through `Stage::TypeScript::Plan` with the
+//!   export denied, keeping its static import.
 //! - Does not inline `export { X }`, `export { X as default }`, a non-adjacent
 //!   declaration, a non-last declarator or a declaration with an inline comment
 //!   outside `Options.Body.InlineComments`.
@@ -109,6 +120,12 @@ mod Support;
 pub mod Checked;
 
 pub mod Fn;
+
+pub mod Plan;
+
+pub mod Promotion;
+
+pub mod Propagate;
 
 pub mod Validator;
 

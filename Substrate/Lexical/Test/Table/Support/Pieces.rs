@@ -1,4 +1,4 @@
-//! # Lexical::Test::Table::Support::Pieces: pieces
+//! # Lexical::Test::Table::Support::Pieces: parse source text into lexeme pieces
 
 pub fn Fn(Source: &str) -> Vec<Lexical::Lexeme::Piece::LexemePiece> {
 	Lexical::Lexeme::Piece::Convert::From_Stream::Fn(

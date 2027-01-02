@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Generation::Effect::Text: text
+//! # LibraryStore::Build::Generation::Effect::Text: the effect kind's name: Write, Delete, Record or Watch
 
 impl GenerationEffect {
 	pub fn Text(&self) -> &'static str {

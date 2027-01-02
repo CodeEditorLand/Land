@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::compiled_absence_manifest: compiled absence manifest
+//! # Constructive::Requirement::Requirements_Test::compiled_absence_manifest: a Headless manifest forbids Sky tokens and the binary scan names forbidden tokens
 
 #[test]
 fn Fn() {

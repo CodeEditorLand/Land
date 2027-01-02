@@ -1,4 +1,4 @@
-//! # Constructive::Test::Registry::Support::Generated: generated
+//! # Constructive::Test::Registry::Support::Generated: render generated registry constants from a count, digest and row pairs
 
 pub fn Fn(Count: usize, Digest: &str, Rows: &[(&str, &str)]) -> String {
 	let Pairs: Vec<String> =

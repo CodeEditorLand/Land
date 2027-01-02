@@ -1,4 +1,4 @@
-//! # Spatial::Test::Reflow::Support::Record::ImplRow: impl row
+//! # Spatial::Test::Reflow::Support::Record::ImplRow: reflow-row access for the support record: id, path, region and seal
 
 impl Row for super::SupportRecordRow {
 	fn ID(&self) -> &str { &self.ID }

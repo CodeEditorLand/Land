@@ -1,5 +1,4 @@
-//! # Hosted::Test::StageCache::Probe::ProbeReportsUncacheableIdentity:
-//! uncacheable identity
+//! # Hosted::Test::StageCache::Probe::ProbeReportsUncacheableIdentity: uncacheable identity
 //!
 //! ## Contract
 //!

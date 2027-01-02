@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::wind_services_current: wind services current
+//! # Constructive::Requirement::Requirements_Test::wind_services_current: the Wind services projection matches the store's service rows
 
 #[test]
 fn Fn() {

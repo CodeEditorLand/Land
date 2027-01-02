@@ -1,4 +1,4 @@
-//! # Spatial::Test::Cell::Level_Face_Parent_And_Child_Match_The_S2_Layout: level face parent and child match the 2 layout
+//! # Spatial::Test::Cell::Level_Face_Parent_And_Child_Match_The_S2_Layout: level, face, parent and child match the S2 layout
 
 #[test]
 fn Fn() {

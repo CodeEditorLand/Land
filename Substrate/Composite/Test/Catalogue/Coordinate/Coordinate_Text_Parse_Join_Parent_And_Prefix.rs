@@ -1,4 +1,4 @@
-//! # Composite::Test::Catalogue::Coordinate_Text_Parse_Join_Parent_And_Prefix: coordinate text parse join parent and prefix
+//! # Composite::Test::Catalogue::Coordinate_Text_Parse_Join_Parent_And_Prefix: coordinate text parses and joins, with parent and prefix checks
 
 #[test]
 fn Fn() {

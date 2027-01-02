@@ -1,4 +1,4 @@
-//! # Constructive::Test::Registry::Support::GoodTemplate: good template
+//! # Constructive::Test::Registry::Support::GoodTemplate: a render that returns the fixed `template` text
 
 pub fn Fn(_Knowledge: &std::path::Path) -> Result<String, String> {
 	Ok(String::from("template"))

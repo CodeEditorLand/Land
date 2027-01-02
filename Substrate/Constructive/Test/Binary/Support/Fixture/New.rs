@@ -1,4 +1,4 @@
-//! # Constructive::Test::Binary::Support::Fixture::New: new
+//! # Constructive::Test::Binary::Support::Fixture::New: create a scratch fixture root named `build-binary`
 
 impl super::SupportFixtureRow {
 	pub fn New(Name: &str) -> Self {

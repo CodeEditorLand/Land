@@ -1,4 +1,4 @@
-//! # Connective::Test::Round::Subgraph_Empty_Keep_Is_Empty: subgraph empty keep is empty
+//! # Connective::Test::Round::Subgraph_Empty_Keep_Is_Empty: a subgraph with an empty keep set is empty
 
 #[test]
 fn Fn() {

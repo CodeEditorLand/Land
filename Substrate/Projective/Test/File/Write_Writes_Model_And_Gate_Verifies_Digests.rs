@@ -1,4 +1,4 @@
-//! # Projective::Test::File::Write_Writes_Model_And_Gate_Verifies_Digests: `Write::Fn` MUST write `<Dir>/Model/<File>` and skip rewriting when the
+//! # Projective::Test::File::Write_Writes_Model_And_Gate_Verifies_Digests: `Write::Fn` MUST write `<Dir>/Model/<File>` and skip rewriting when the file already has the same bytes
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Hosted::Test::Behavior::Time::Scope_Tree: `Cancel_Propagates_To_Descendants_With_Reason`: cancelling a parent
+//! # Hosted::Test::Behavior::Time::Scope_Tree: `Cancel_Propagates_To_Descendants_With_Reason`: cancelling a parent cancels every descendant with the same typed reason; the first reason wins
 //!
 //! ## Contract
 //!

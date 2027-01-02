@@ -1,4 +1,4 @@
-//! # Constructive::Test::Registry::Support::BadRender: bad render
+//! # Constructive::Test::Registry::Support::BadRender: a render that always fails with `boom`
 
 pub fn Fn(_Knowledge: &std::path::Path) -> Result<String, String> {
 	Err(String::from("boom"))

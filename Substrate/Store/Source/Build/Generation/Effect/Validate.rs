@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Generation::Effect::Validate: validate
+//! # LibraryStore::Build::Generation::Effect::Validate: validate an effect's required fields and name the empty or missing one
 
 impl GenerationEffect {
 	pub fn Validate(&self) -> Result<(), String> {

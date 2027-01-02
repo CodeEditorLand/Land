@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Cascade::Run::Order: the reducers the cascade drives, in dependency order: every `Kind: Reduce` reducer (except this driver itself), ordered so a reducer runs
+//! # LibraryStore::Flow::Cascade::Run::Order: the reducers the cascade drives, in dependency order: every `Kind: Reduce` reducer except this driver, ordered after the reducers whose writes it reads
 
 /// The reducers the cascade drives, in dependency order: every `Kind: Reduce`
 /// reducer (except this driver itself), ordered so a reducer runs after the

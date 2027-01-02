@@ -1,4 +1,4 @@
-//! # Constructive::Test::Static::Support::Compositions: compositions
+//! # Constructive::Test::Static::Support::Compositions: one fixture composition `C` providing `CommandRelay`
 
 pub fn Fn() -> Vec<Composition::Type> {
 	vec![Composition::Type {

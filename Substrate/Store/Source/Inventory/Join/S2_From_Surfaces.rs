@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::Join::S2_From_Surfaces: derive `S2Invocation` and `S2Sequence` rows from the surface inventory: surfaces are grouped by plane, sorted by id and numbered per plane
+//! # LibraryStore::Inventory::Join::S2_From_Surfaces: derive `S2Invocation` and `S2Sequence` rows from surfaces: grouped by plane, sorted by id and numbered per plane, one sequence per plane
 
 /// Derive `S2Invocation` and `S2Sequence` rows from the surface inventory:
 /// surfaces are grouped by plane, sorted by id and numbered per plane; each

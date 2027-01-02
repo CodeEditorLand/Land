@@ -1,4 +1,4 @@
-//! # Lexical::Test::Folder::Support::Parse: parse
+//! # Lexical::Test::Folder::Support::Parse: parse source text as a declare block
 
 pub fn Fn(Source: &str) -> Block_Module::DeclareBlock {
 	Block_Module::Fn::Fn(&Pieces(Source)).expect("block parses")

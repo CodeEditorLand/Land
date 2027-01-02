@@ -1,4 +1,4 @@
-//! # Operational::Test::Context::Draw_Counter_Resets_Per_Scope_And_Restores_After_Panic: the deterministic draw counter MUST start at zero inside each `With::Fn` scope, advance per `Random::Fn()` call, and be restored with the previous scope
+//! # Operational::Test::Context::Draw_Counter_Resets_Per_Scope_And_Restores_After_Panic: the deterministic draw counter MUST start at zero in each `With::Fn` scope, advance per `Random::Fn()` call and be restored with the previous scope, even after a panic
 //!
 //! ## Contract
 //!

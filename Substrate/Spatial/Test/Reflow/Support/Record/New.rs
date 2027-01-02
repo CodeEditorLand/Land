@@ -1,4 +1,4 @@
-//! # Spatial::Test::Reflow::Support::Record::New: new
+//! # Spatial::Test::Reflow::Support::Record::New: create a support reflow record with a seal derived from its region
 
 impl super::SupportRecordRow {
 	pub fn New(ID: &str, Path: &str, Region: &str) -> Self {

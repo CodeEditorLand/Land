@@ -1,4 +1,4 @@
-//! # Spatial::Test::Reflow::Support::ChildKey: child key
+//! # Spatial::Test::Reflow::Support::ChildKey: the child cell key used by the reflow tests
 
 pub const Const: &str = "0c00000000000000";
 

@@ -1,4 +1,4 @@
-//! # Constructive::Test::Static::Support::Routes: routes
+//! # Constructive::Test::Static::Support::Routes: fixture route rows used by the static emit tests
 
 pub fn Fn() -> Vec<Route::Type> {
 	vec![

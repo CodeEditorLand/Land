@@ -1,4 +1,4 @@
-//! # Spatial::Test::Query::Support::KeyedItem::ImplKeyedRow: impl keyed row
+//! # Spatial::Test::Query::Support::KeyedItem::ImplKeyedRow: keyed-row access for the support item: key and value
 
 impl Spatial::Query::Row::Keyed_Row::RowKeyed_Row for super::SupportKeyedItem {
 	fn Key(&self) -> &str { &self.Key }

@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Error::Row: row
+//! # LibraryStore::Foundation::Error::Row: build one error row with the standard `cargo test -p Build` gate
 
 pub(super) fn Fn(
 	ID: &str,

@@ -1,4 +1,4 @@
-//! # Projective::Test::Render::Render_Cells_Types_JSON_Cells_And_Aligns_Numeric_Columns: render cells types cells and aligns numeric columns
+//! # Projective::Test::Render::Render_Cells_Types_JSON_Cells_And_Aligns_Numeric_Columns: render cells types JSON and text cells and aligns numeric columns
 
 #[test]
 fn Fn() {

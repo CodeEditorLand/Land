@@ -1,4 +1,4 @@
-//! # LibraryStore::Projection::View::Derive: fold the public families' projections into `View` rows: one view per family that declares a `Projection` - `ID` `Store/<Title>`, `Element`
+//! # LibraryStore::Projection::View::Derive: fold the public families' projections into `View` rows: one per family declaring a `Projection`, with `ID` `Store/<Title>`, `Element` `Store` and shared
 
 /// Fold the public families' projections into `View` rows: one view per
 /// family that declares a `Projection` - `ID` `Store/<Title>`, `Element`

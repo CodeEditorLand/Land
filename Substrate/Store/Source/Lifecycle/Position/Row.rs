@@ -1,4 +1,4 @@
-//! # LibraryStore::Lifecycle::Position::Row: row
+//! # LibraryStore::Lifecycle::Position::Row: build one position row with the gap as discovered minus implemented, saturating at zero
 
 pub(super) fn Fn(
 	Family: &str,

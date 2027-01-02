@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Emit::Command_Registry: the command registry as generated Rust
+//! # LibraryStore::Build::Emit::Command_Registry: render the expanded command registry as generated Rust from `Command` rows
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Emit::Route_Registration: the route registration list as generated Rust: `ROUTE_DIGEST`, `ROUTES` of `(command, handler, capability, state)` derived from authored
+//! # LibraryStore::Build::Emit::Route_Registration: the route registration list as generated Rust: `ROUTE_DIGEST`, `ROUTES` of `(command, handler, capability, state)` derived from authored `Route` rows
 
 /// The route registration list as generated Rust: `ROUTE_DIGEST`, `ROUTES` of
 /// `(command, handler, capability, state)` derived from authored

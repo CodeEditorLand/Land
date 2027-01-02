@@ -1,4 +1,4 @@
-//! # Spatial::Test::Query::Support::KeyedItem: keyed item
+//! # Spatial::Test::Query::Support::KeyedItem: a test item implementing the keyed-row trait
 
 #[derive(Debug)]
 pub struct SupportKeyedItem {

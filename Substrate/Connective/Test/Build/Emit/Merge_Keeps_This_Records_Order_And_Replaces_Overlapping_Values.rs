@@ -1,4 +1,4 @@
-//! # Connective::Test::Build::Merge_Keeps_This_Records_Order_And_Replaces_Overlapping_Values: merge keeps this records order and replaces overlapping values
+//! # Connective::Test::Build::Merge_Keeps_This_Records_Order_And_Replaces_Overlapping_Values: merge keeps this record's order and replaces overlapping values
 
 #[test]
 fn Fn() {

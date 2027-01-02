@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::Txn: run `Work` inside one write transaction: every `Write_Rows` and hook dispatch inside joins the same transaction; `Ok` commits, `Err` drops
+//! # LibraryStore::Foundation::Family::Txn: run `Work` inside one write transaction: every `Write_Rows` and hook dispatch joins it; `Ok` commits and `Err` drops it so the whole unit is atomic
 
 /// Run `Work` inside one write transaction: every `Write_Rows` and hook
 /// dispatch inside joins the same transaction; `Ok` commits, `Err` drops the

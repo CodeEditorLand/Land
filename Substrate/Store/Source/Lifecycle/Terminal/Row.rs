@@ -1,4 +1,4 @@
-//! # LibraryStore::Lifecycle::Terminal::Row: row
+//! # LibraryStore::Lifecycle::Terminal::Row: build one terminal row from id, owner, kind, trigger, code and cleanup with the standard gate
 
 pub(super) fn Fn(
 	ID: &str,

@@ -1,4 +1,4 @@
-//! # Constructive::Test::Binary::Support::Fixture::Put: put
+//! # Constructive::Test::Binary::Support::Fixture::Put: write a dummy binary under `Target/<Kind>/<Name>` and return its path
 
 impl super::SupportFixtureRow {
 	pub fn Put(&self, Kind: &str, Name: &str) -> String {

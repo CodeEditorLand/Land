@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::maintain_features_current: maintain features current
+//! # Constructive::Requirement::Requirements_Test::maintain_features_current: the Maintain features projection matches the store's feature rows
 
 #[test]
 fn Fn() {

@@ -1,3 +1,5 @@
+//! # LibraryStore::Test::Channel: test fixtures pinning the channel reach derivation
+//!
 //! The channel reach derivation: which service a channel's handler names.
 //!
 //! ## Contract

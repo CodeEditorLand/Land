@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::mountain_model_current: mountain model current
+//! # Constructive::Requirement::Requirements_Test::mountain_model_current: the Mountain commands projection matches the store's route rows
 
 #[test]
 fn Fn() {

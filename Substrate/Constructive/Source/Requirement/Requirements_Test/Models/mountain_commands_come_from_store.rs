@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::mountain_commands_come_from_store: mountain commands come from store
+//! # Constructive::Requirement::Requirements_Test::mountain_commands_come_from_store: Mountain bootstrap keeps no literal command ids and includes the generated registry
 
 #[test]
 fn Fn() {

@@ -1,4 +1,4 @@
-//! # Tabular::Test::Descriptor::Descriptor_Projects_To_Ontology_TypeDescriptor: `Descriptor::TypeDescriptor` MUST project the family declaration to one
+//! # Tabular::Test::Descriptor::Descriptor_Projects_To_Ontology_TypeDescriptor: `Descriptor::TypeDescriptor` MUST project the family declaration to one canonical Ontology `Carrier::TypeDescriptor` Container row with typed fields, slots and facets
 //!
 //! ## Contract
 //! - `Descriptor::TypeDescriptor` MUST project the family declaration to one

@@ -1,4 +1,4 @@
-//! # LibraryStore::Contract::Constraint::From: map a resolved build request to the constraints it asks for: the workbench names the host, the feature flags decide whether a browser build
+//! # LibraryStore::Contract::Constraint::From: map a resolved build request to its constraints: the workbench names the host and the flags decide whether a browser build needs the desktop shell
 
 /// Map a resolved build request to the constraints it asks for: the workbench
 /// names the host, the feature flags decide whether a browser build still

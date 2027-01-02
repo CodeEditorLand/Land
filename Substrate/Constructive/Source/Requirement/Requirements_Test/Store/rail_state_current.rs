@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::rail_state_current: rail state current
+//! # Constructive::Requirement::Requirements_Test::rail_state_current: stored rail states match the reduced rails and every compiled capability has a rail and cfg subscription
 
 #[test]
 fn Fn() {

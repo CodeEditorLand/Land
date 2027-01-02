@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::Support::Files: files
+//! # Constructive::Requirement::Requirements_Test::Support::Files: collect every file under a root, skipping Target, Dependency, node_modules, Documentation, SideCar and NODE
 
 pub fn Fn(Root: &Path, Out: &mut Vec<std::path::PathBuf>) {
 	let Ok(Entries) = std::fs::read_dir(Root) else {

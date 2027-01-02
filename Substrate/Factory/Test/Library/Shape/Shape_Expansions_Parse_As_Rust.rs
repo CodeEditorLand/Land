@@ -1,4 +1,4 @@
-//! # Factory::Test::Library::Shape::Shape_Expansions_Parse_As_Rust: representative expansions of alias, value, fallible and control-flow shapes MUST parse as a valid Rust file through `syn`, leaving no `T!` invocation behind
+//! # Factory::Test::Library::Shape::Shape_Expansions_Parse_As_Rust: representative shape expansions MUST parse as valid Rust through `syn`, leaving no `T!` invocation and keeping the item count
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # LibraryStore::Inventory::Join::Shapes_From_Schemas: one `S2Shape` per schema declaration: interfaces/types/classes become `Shape`, enums become `Atom`; arity is the member count, the
+//! # LibraryStore::Inventory::Join::Shapes_From_Schemas: one `S2Shape` per schema declaration: interfaces, types and classes become `Shape`, enums `Atom`; arity is the member count, cover/path the level-4 cell
 
 /// One `S2Shape` per schema declaration: interfaces/types/classes become
 /// `Shape`, enums become `Atom`; arity is the member count, the cover/path is

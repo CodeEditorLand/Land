@@ -1,3 +1,5 @@
+//! # LibraryStore::Test::Consumer: test fixtures pinning the consumer graph family
+//!
 //! The consumer graph family: service referrers recorded as rows.
 //!
 //! ## Contract

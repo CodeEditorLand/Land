@@ -1,4 +1,4 @@
-//! # Projective::Test::Render::Render_Breaks_When_Comments_And_Key_Chords: render breaks when comments and key chords
+//! # Projective::Test::Render::Render_Breaks_When_Comments_And_Key_Chords: render breaks when cells contain comments and key chords, escaping pipes
 
 #[test]
 fn Fn() {

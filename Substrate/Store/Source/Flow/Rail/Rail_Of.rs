@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Rail::Rail_Of: rail of
+//! # LibraryStore::Flow::Rail::Rail_Of: build a rail touch row with a digest of id and state, the sequence and the state
 
 pub(super) fn Fn(ID: &str, State: &str, Seq: u64) -> Type {
 	Type {

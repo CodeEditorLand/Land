@@ -1,4 +1,4 @@
-//! # Constructive::Test::CfgGate::absent_store_emits_defaults_without_missing_watch: an absent store falls back to compiled-in defaults and emits no missing watch; an existing store path is watched so a change reruns the
+//! # Constructive::Test::CfgGate::absent_store_emits_defaults_without_missing_watch: an absent store falls back to compiled-in defaults and emits no missing watch; an existing store path is watched so a change reruns the script
 
 /// An absent store falls back to compiled-in defaults and emits no missing
 /// watch; an existing store path is watched so a change reruns the script.

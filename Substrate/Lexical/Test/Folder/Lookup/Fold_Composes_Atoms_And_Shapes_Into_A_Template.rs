@@ -1,4 +1,4 @@
-//! # Lexical::Test::Folder::Fold_Composes_Atoms_And_Shapes_Into_A_Template: fold composes atoms and shapes into template
+//! # Lexical::Test::Folder::Fold_Composes_Atoms_And_Shapes_Into_A_Template: fold composes atoms and shapes into a template
 
 #[test]
 fn Fn() {

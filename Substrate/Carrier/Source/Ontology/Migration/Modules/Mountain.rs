@@ -4155,12 +4155,6 @@ const P1930: &str = "Element/Mountain/Test/Boundary/State.rs";
 
 const P1931: &str = "Element/Mountain/Test/Boundary.rs";
 
-const P1932: &str = "Element/Mountain/Test/ChannelCoverage/Channel.rs";
-
-const P1933: &str = "Element/Mountain/Test/ChannelCoverage/Support.rs";
-
-const P1934: &str = "Element/Mountain/Test/ChannelCoverage.rs";
-
 const P1935: &str = "Element/Mountain/Test/ChannelServer/Client.rs";
 
 const P1936: &str = "Element/Mountain/Test/ChannelServer/Codec.rs";
@@ -4175,15 +4169,7 @@ const P1940: &str = "Element/Mountain/Test/ChannelServer.rs";
 
 const P1941: &str = "Element/Mountain/Test/Depth/Configuration.rs";
 
-const P1942: &str = "Element/Mountain/Test/Depth/Environment.rs";
-
 const P1943: &str = "Element/Mountain/Test/Depth/IPC.rs";
-
-const P1944: &str = "Element/Mountain/Test/Depth/Support.rs";
-
-const P1945: &str = "Element/Mountain/Test/Depth/Track.rs";
-
-const P1946: &str = "Element/Mountain/Test/Depth/Wiring.rs";
 
 const P1947: &str = "Element/Mountain/Test/Depth.rs";
 
@@ -4204,8 +4190,6 @@ const P1954: &str = "Element/Mountain/Test/FeatureGates/Features.rs";
 const P1955: &str = "Element/Mountain/Test/FeatureGates/Renderer.rs";
 
 const P1956: &str = "Element/Mountain/Test/FeatureGates/Support.rs";
-
-const P1957: &str = "Element/Mountain/Test/FeatureGates/Transport.rs";
 
 const P1958: &str = "Element/Mountain/Test/FeatureGates.rs";
 
@@ -4291,10 +4275,6 @@ const P1997: &str = "Element/Mountain/Test/TileCohort.rs";
 const P1998: &str = "Element/Mountain/Test/TileSet/Layer.rs";
 
 const P1999: &str = "Element/Mountain/Test/TileSet.rs";
-
-const P2000: &str = "Element/Mountain/Test/WebviewNative/Contract.rs";
-
-const P2001: &str = "Element/Mountain/Test/WebviewNative.rs";
 
 const P2002: &str = "Element/Mountain/Test/Wiring/Graph.rs";
 
@@ -25238,39 +25218,6 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 		Origin: DeclarationOrigin::Enum::Test,
 	},
 	ModuleFileRow::Struct {
-		Path: P1932,
-
-		Modules: &[],
-
-		Classification: "NamespaceModule",
-
-		NewPath: None,
-
-		Origin: DeclarationOrigin::Enum::Test,
-	},
-	ModuleFileRow::Struct {
-		Path: P1933,
-
-		Modules: &[],
-
-		Classification: "NamespaceModule",
-
-		NewPath: None,
-
-		Origin: DeclarationOrigin::Enum::Test,
-	},
-	ModuleFileRow::Struct {
-		Path: P1934,
-
-		Modules: &[],
-
-		Classification: "NamespaceModule",
-
-		NewPath: None,
-
-		Origin: DeclarationOrigin::Enum::Test,
-	},
-	ModuleFileRow::Struct {
 		Path: P1935,
 
 		Modules: &[],
@@ -25348,51 +25295,7 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 		Origin: DeclarationOrigin::Enum::Test,
 	},
 	ModuleFileRow::Struct {
-		Path: P1942,
-
-		Modules: &[],
-
-		Classification: "NamespaceModule",
-
-		NewPath: None,
-
-		Origin: DeclarationOrigin::Enum::Test,
-	},
-	ModuleFileRow::Struct {
 		Path: P1943,
-
-		Modules: &[],
-
-		Classification: "NamespaceModule",
-
-		NewPath: None,
-
-		Origin: DeclarationOrigin::Enum::Test,
-	},
-	ModuleFileRow::Struct {
-		Path: P1944,
-
-		Modules: &[],
-
-		Classification: "NamespaceModule",
-
-		NewPath: None,
-
-		Origin: DeclarationOrigin::Enum::Test,
-	},
-	ModuleFileRow::Struct {
-		Path: P1945,
-
-		Modules: &[],
-
-		Classification: "NamespaceModule",
-
-		NewPath: None,
-
-		Origin: DeclarationOrigin::Enum::Test,
-	},
-	ModuleFileRow::Struct {
-		Path: P1946,
 
 		Modules: &[],
 
@@ -25503,17 +25406,6 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 	},
 	ModuleFileRow::Struct {
 		Path: P1956,
-
-		Modules: &[],
-
-		Classification: "NamespaceModule",
-
-		NewPath: None,
-
-		Origin: DeclarationOrigin::Enum::Test,
-	},
-	ModuleFileRow::Struct {
-		Path: P1957,
 
 		Modules: &[],
 
@@ -25976,28 +25868,6 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 	},
 	ModuleFileRow::Struct {
 		Path: P1999,
-
-		Modules: &[],
-
-		Classification: "NamespaceModule",
-
-		NewPath: None,
-
-		Origin: DeclarationOrigin::Enum::Test,
-	},
-	ModuleFileRow::Struct {
-		Path: P2000,
-
-		Modules: &[],
-
-		Classification: "NamespaceModule",
-
-		NewPath: None,
-
-		Origin: DeclarationOrigin::Enum::Test,
-	},
-	ModuleFileRow::Struct {
-		Path: P2001,
 
 		Modules: &[],
 

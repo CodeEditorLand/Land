@@ -1,4 +1,4 @@
-//! # Tabular::Test::Descriptor::Support::Fixture: fixture
+//! # Tabular::Test::Descriptor::Support::Fixture: the fixture `Error` family descriptor used by descriptor tests
 
 pub fn Fn() -> Descriptor {
 	let Type = Tabular::Record::Descriptor::Ontology::Build(

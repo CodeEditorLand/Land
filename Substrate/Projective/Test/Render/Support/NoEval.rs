@@ -1,4 +1,4 @@
-//! # Projective::Test::Render::Support::NoEval: no eval
+//! # Projective::Test::Render::Support::NoEval: an eval query that returns no value
 
 pub fn Fn(_: &Path, _: &str) -> Result<Option<String>, String> { Ok(None) }
 

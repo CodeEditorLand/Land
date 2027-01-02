@@ -1,4 +1,4 @@
-//! # Hosted::Test::Behavior::Stdio::Closed_Pipe_Writes_Do_Not_Panic: `Hosted::Stdio::{Stdout, Stderr, Flush, Warn}` and the `BestEffort_Stdout!`/`BestEffort_Stderr!` macros MUST NOT panic when the inherited standard streams are
+//! # Hosted::Test::Behavior::Stdio::Closed_Pipe_Writes_Do_Not_Panic: `Hosted::Stdio::{Stdout, Stderr, Flush, Warn}` and the `BestEffort_*` macros MUST NOT panic when the inherited standard streams are closed pipes
 //!
 //! ## Contract
 //!

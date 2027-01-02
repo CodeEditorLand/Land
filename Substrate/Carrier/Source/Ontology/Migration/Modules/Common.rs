@@ -1031,8 +1031,6 @@ const P437: &str = "Element/Common/Test/Wire/Session.rs";
 
 const P438: &str = "Element/Common/Test/Wire/SourceControl.rs";
 
-const P439: &str = "Element/Common/Test/Wire/Support.rs";
-
 const P440: &str = "Element/Common/Test/Wire.rs";
 
 const P441: &str =
@@ -5808,17 +5806,6 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 	},
 	ModuleFileRow::Struct {
 		Path: P438,
-
-		Modules: &[],
-
-		Classification: "NamespaceModule",
-
-		NewPath: None,
-
-		Origin: DeclarationOrigin::Enum::Test,
-	},
-	ModuleFileRow::Struct {
-		Path: P439,
 
 		Modules: &[],
 

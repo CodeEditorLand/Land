@@ -1,4 +1,4 @@
-//! # Lexical::Test::Table::Compile_Body_Parses_One_Block_Without_A_File: compile body parses one block without file
+//! # Lexical::Test::Table::Compile_Body_Parses_One_Block_Without_A_File: compile body parses one block without a file and refuses nonsense
 
 #[test]
 fn Fn() {

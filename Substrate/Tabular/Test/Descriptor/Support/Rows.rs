@@ -1,4 +1,4 @@
-//! # Tabular::Test::Descriptor::Support::Rows: rows
+//! # Tabular::Test::Descriptor::Support::Rows: a rows query returning one fixture object
 
 pub fn Fn(_: &Path) -> Result<Vec<serde_json::Value>, String> {
 	Ok(vec![serde_json::json!({ "ID": "Error/E1", "Code": "E1" })])

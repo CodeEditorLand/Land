@@ -1,4 +1,4 @@
-//! # LibraryStore::Knowledge::Concept::Fold: fold the family registry into the concept set: every family with no concept gets one derived from its descriptor (`ID`/`Title`/`Family` =
+//! # LibraryStore::Knowledge::Concept::Fold: fold the family registry into the concept set: every family without a concept gets one from its descriptor and the set is sealed with `Digest_For`
 
 /// Fold the family registry into the concept set: every family with no
 /// concept gets one derived from its descriptor (`ID`/`Title`/`Family` = the

@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Check::One: one
+//! # LibraryStore::Build::Check::One: build one check diagnostic with a seal digest over its check, subject, severity and message
 
 pub(super) fn Fn(
 	Check: &str,

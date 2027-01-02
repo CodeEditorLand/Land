@@ -1,4 +1,4 @@
-//! # Tabular::Test::Descriptor::Support::Eval: eval
+//! # Tabular::Test::Descriptor::Support::Eval: an eval query returning a formatted fixture string for the key
 
 pub fn Fn(_: &Path, Key: &str) -> Result<Option<String>, String> {
 	Ok(Some(format!("Error {Key} code=E1")))

@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Host::Dispersion::Provider::Defaults_Decl: the Tauri provider derived from the active `HostTemplate`: the template owns the host id and bindings; the provider adds the requires
+//! # LibraryStore::Interface::Host::Dispersion::Provider::Defaults_Decl: the Tauri provider derived from the active `HostTemplate`: the template owns host id and bindings; the provider adds requires, tokens and owner
 
 /// The Tauri provider derived from the active `HostTemplate`: the template
 /// owns the host id and bindings; the provider adds the requires, tokens and

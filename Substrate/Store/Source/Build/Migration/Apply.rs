@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Migration::Apply: apply the safe side of a schema change for one projection: when the stored schema differs from `Declared` and `Change` is on
+//! # LibraryStore::Build::Migration::Apply: apply safe projection schema changes: rewrite the stored id to `Declared` on a listed safe change, refuse unlisted changes and no-op otherwise
 
 /// Apply the safe side of a schema change for one projection: when the
 /// stored schema differs from `Declared` and `Change` is on `Safe_Changes`,

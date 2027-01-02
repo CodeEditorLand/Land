@@ -32,8 +32,5 @@ pub mod Module;
 
 pub mod Plan;
 
-#[cfg(test)]
-mod Tests;
-
 #[path = "Propagate/Scan.rs"]
 pub(super) mod Scan;

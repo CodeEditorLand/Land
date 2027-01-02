@@ -1,4 +1,4 @@
-//! # Composite::Test::Catalogue::Predicate_Composition: predicate composition
+//! # Composite::Test::Catalogue::Predicate_Composition: predicates match by equals, contains, prefix and suffix and compose with all, any and not
 
 #[test]
 fn Fn() {

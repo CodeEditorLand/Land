@@ -1,4 +1,4 @@
-//! # Connective::Test::Environment::Support::TempRoot: temp root
+//! # Connective::Test::Environment::Support::TempRoot: a scratch directory under `land-environment-test` for environment tests
 
 pub fn Fn(Name: &str) -> PathBuf {
 	TestSupport::Scratch::Dir::Fn("land-environment-test", Name)

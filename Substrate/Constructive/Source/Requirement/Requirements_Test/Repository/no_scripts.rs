@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::no_scripts: no scripts
+//! # Constructive::Requirement::Requirements_Test::no_scripts: no script helpers live outside test folders
 
 #[test]
 fn Fn() {

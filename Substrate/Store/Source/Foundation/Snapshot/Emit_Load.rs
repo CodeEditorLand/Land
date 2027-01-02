@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Snapshot::Emit_Load: load the emitter rows from one open of the store: the build scripts read these tables together, so one read transaction replaces the six
+//! # LibraryStore::Foundation::Snapshot::Emit_Load: load the emitter rows from one open of the store: one read transaction replaces the six separate opens the emitters used to make
 
 /// Load the emitter rows from one open of the store: the build scripts read
 /// these tables together, so one read transaction replaces the six separate

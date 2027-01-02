@@ -1,4 +1,4 @@
-//! # Spatial::Test::Query::Support::LinkItem: link item
+//! # Spatial::Test::Query::Support::LinkItem: a test item implementing the link-row trait
 
 #[derive(Debug)]
 pub struct SupportLinkItem {

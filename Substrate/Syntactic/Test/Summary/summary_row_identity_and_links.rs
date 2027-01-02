@@ -1,4 +1,4 @@
-//! # Syntactic::Test::Summary::summary_row_identity_and_links: summary row identity and links
+//! # Syntactic::Test::Summary::summary_row_identity_and_links: summary rows are content-addressed and carry item links
 
 #[test]
 fn Fn() {

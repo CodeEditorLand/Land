@@ -1,4 +1,4 @@
-//! # LibraryStore::Projection::Consumer::Derive: derive the consumer rows from the service rows and the references map: one row per referrer module (the declaring module itself excluded)
+//! # LibraryStore::Projection::Consumer::Derive: derive consumer rows from the service rows and references map: one row per referrer module (declaring module excluded), with context from the referrer's path
 
 /// Derive the consumer rows from the service rows and the references map: one
 /// row per referrer module (the declaring module itself excluded), with the

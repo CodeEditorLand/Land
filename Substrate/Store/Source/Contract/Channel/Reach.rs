@@ -1,4 +1,4 @@
-//! # LibraryStore::Contract::Channel::Reach: derive the channel -> service reach: a channel whose handler names a service pairs with that service row; otherwise a channel pairs with
+//! # LibraryStore::Contract::Channel::Reach: derive the channel to service reach: by the service a handler names, else by service id in the handler target or matching id stem
 
 /// Derive the channel -> service reach: a channel whose handler names a
 /// service pairs with that service row; otherwise a channel pairs with every

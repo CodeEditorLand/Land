@@ -1,4 +1,4 @@
-//! # Connective::Test::Round::Cell_Normalise_And_Selectors: cell normalise and selectors
+//! # Connective::Test::Round::Cell_Normalise_And_Selectors: cell normalise sorts ports and attributes while selectors and digest still agree
 
 #[test]
 fn Fn() {

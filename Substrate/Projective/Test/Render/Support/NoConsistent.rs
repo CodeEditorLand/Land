@@ -1,4 +1,4 @@
-//! # Projective::Test::Render::Support::NoConsistent: no consistent
+//! # Projective::Test::Render::Support::NoConsistent: a consistent-rows query that returns no rows
 
 pub fn Fn(_: &Path) -> Result<Vec<(String, String)>, String> { Ok(Vec::new()) }
 

@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Emit::Render_Cfg: the cfg flags a composition selects: `cargo:rustc-check-cfg` for every compiled capability and `cargo:rustc-cfg=land_cap_<feature>` for the
+//! # LibraryStore::Build::Emit::Render_Cfg: the cfg flags a composition selects: `cargo:rustc-check-cfg` for every compiled capability and `cargo:rustc-cfg=land_cap_<feature>` for the ones it provides
 
 /// The cfg flags a composition selects: `cargo:rustc-check-cfg` for every
 /// compiled capability and `cargo:rustc-cfg=land_cap_<feature>` for the ones it

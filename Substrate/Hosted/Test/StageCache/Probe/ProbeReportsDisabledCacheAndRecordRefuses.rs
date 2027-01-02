@@ -1,5 +1,4 @@
-//! # Hosted::Test::StageCache::Probe::ProbeReportsDisabledCacheAndRecordRefuses:
-//! disabled cache refuses record
+//! # Hosted::Test::StageCache::Probe::ProbeReportsDisabledCacheAndRecordRefuses: disabled cache refuses record
 //!
 //! ## Contract
 //!

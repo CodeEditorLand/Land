@@ -1,4 +1,4 @@
-//! # Tabular::Test::JSON::Support::Failing::ImplSerialize: impl serialize
+//! # Tabular::Test::JSON::Support::Failing::ImplSerialize: serialize always fails with `cannot render`
 
 impl serde::Serialize for super::SupportFailing {
 	fn serialize<S: serde::Serializer>(&self, _: S) -> Result<S::Ok, S::Error> {

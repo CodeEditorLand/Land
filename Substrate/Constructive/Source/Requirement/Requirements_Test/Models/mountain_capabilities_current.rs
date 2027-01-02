@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::mountain_capabilities_current: mountain capabilities current
+//! # Constructive::Requirement::Requirements_Test::mountain_capabilities_current: the Mountain capabilities projection matches the store's capability rows
 
 #[test]
 fn Fn() {

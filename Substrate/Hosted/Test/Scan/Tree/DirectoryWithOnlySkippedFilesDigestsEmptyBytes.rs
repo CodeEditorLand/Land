@@ -1,5 +1,4 @@
-//! # Hosted::Test::Scan::Tree::DirectoryWithOnlySkippedFilesDigestsEmptyBytes:
-//! directory with only skipped files digests empty bytes
+//! # Hosted::Test::Scan::Tree::DirectoryWithOnlySkippedFilesDigestsEmptyBytes: directory with only skipped files digests empty bytes
 //!
 //! ## Contract
 //!

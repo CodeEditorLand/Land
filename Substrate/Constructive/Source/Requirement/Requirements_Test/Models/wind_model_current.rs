@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::wind_model_current: wind model current
+//! # Constructive::Requirement::Requirements_Test::wind_model_current: the Wind channels projection matches the store's channel rows
 
 #[test]
 fn Fn() {

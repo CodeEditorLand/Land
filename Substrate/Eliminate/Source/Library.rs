@@ -9,7 +9,9 @@
 //!   extension to `Transform::Apply::Preserve::Fn` for Rust and
 //!   `Stage::TypeScript::Fn::Fn` for scripts (single-use inlining, single-return
 //!   reduction, lazy default import conversion and default-export initialiser
-//!   inlining).
+//!   inlining); `Stage::TypeScript::Propagate` owns the workspace-wide async
+//!   caller propagation of promoted exports and `Maintain`'s Eliminate verb
+//!   owns the tree walk around it.
 //! - `MUST` inline only a binding read exactly once that passes the safety
 //!   predicates: small, free of `unsafe`, with every free variable live at the
 //!   use site, evaluated before earlier effects, and not moved past another

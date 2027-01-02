@@ -1,4 +1,4 @@
-//! # Hosted::Test::Behavior::Text::ASCII_Case_Prefix_And_Suffix_Ignore_Case: case prefix and suffix ignore case
+//! # Hosted::Test::Behavior::Text::ASCII_Case_Prefix_And_Suffix_Ignore_Case: ASCII case prefix and suffix ignore case
 
 #[test]
 fn Fn() {

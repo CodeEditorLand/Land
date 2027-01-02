@@ -1,4 +1,4 @@
-//! # Spatial::Test::Query::Support::IDs: i ds
+//! # Spatial::Test::Query::Support::IDs: collect the ids of the given path items
 
 pub fn Fn<'a>(Rows: &[&'a Path_Item]) -> Vec<&'a str> {
 	Rows.iter().map(|Each| Each.ID.as_str()).collect()

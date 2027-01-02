@@ -1,4 +1,4 @@
-//! # Lexical::Test::Piece::Support::Punct: punct
+//! # Lexical::Test::Piece::Support::Punct: a punct leaf piece for the given text
 
 pub fn Fn(Text: &str) -> Piece { Piece::Leaf(Leaf::Punct(Text)) }
 

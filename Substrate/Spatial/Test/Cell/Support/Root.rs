@@ -1,4 +1,4 @@
-//! # Spatial::Test::Cell::Support::Root: root
+//! # Spatial::Test::Cell::Support::Root: the S2 root cell key `1 << 60`
 
 pub const Const: u64 = 1u64 << 60;
 

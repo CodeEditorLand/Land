@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Rail::Touch::Key: key
+//! # LibraryStore::Flow::Rail::Touch::Key: the touch key `Rail#Seq`
 
 impl Touch {
 	pub fn Key(&self) -> String { format!("{}#{}", self.Rail, self.Seq) }

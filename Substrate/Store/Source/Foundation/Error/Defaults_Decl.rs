@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Error::Defaults_Decl: defaults decl
+//! # LibraryStore::Foundation::Error::Defaults_Decl: the default error rows: boundary, kind, code, when, recovery and gate per error
 
 pub(super) fn Fn() -> Vec<Type> {
 	vec![

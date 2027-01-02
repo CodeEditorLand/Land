@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Emit::Cfg_Flags: cfg flags
+//! # LibraryStore::Build::Emit::Cfg_Flags: render the cfg arguments for a composition: check-cfg for every compiled capability and rustc-cfg for the provided ones
 
 pub fn Fn(
 	Composition: &crate::Contract::Composition::Type,

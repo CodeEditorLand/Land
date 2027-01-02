@@ -1,4 +1,4 @@
-//! # Tabular::Test::Descriptor::Support::IDs: i ds
+//! # Tabular::Test::Descriptor::Support::IDs: an ids query returning the fixture id `Error/E1`
 
 pub fn Fn(_: &Path) -> Result<Vec<String>, String> {
 	Ok(vec![String::from("Error/E1")])

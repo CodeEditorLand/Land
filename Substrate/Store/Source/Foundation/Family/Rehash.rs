@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::Rehash: recompute and record `Metadata/<Projection>/digest` for every non-empty family, so a table written before its declaration carried a
+//! # LibraryStore::Foundation::Family::Rehash: recompute and record `Metadata/<Projection>/digest` for every non-empty family, so tables written before a `Projection` declaration still get a digest
 
 /// Recompute and record `Metadata/<Projection>/digest` for every non-empty
 /// family, so a table written before its declaration carried a `Projection`

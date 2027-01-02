@@ -1,4 +1,4 @@
-//! # Constructive::Test::Static::Support::Subscriptions: subscriptions
+//! # Constructive::Test::Static::Support::Subscriptions: fixture cfg subscriptions used by the static emit tests
 
 pub fn Fn() -> Vec<Subscription::Type> {
 	vec![

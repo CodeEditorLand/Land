@@ -1,4 +1,4 @@
-//! # LibraryStore::Flow::Reducer::Run_Lifecycle_With: dispatch the `Lifecycle: Which` reducers with the phase's context rules: `Owner` is the store's own identity, `Connection` the connection
+//! # LibraryStore::Flow::Reducer::Run_Lifecycle_With: dispatch the `Lifecycle: Which` reducers with the phase's context rules: `Owner` is the store's identity and `Connection` the connection id for connected phases
 
 /// Dispatch the `Lifecycle: Which` reducers with the phase's context rules:
 /// `Owner` is the store's own identity, `Connection` the connection id for

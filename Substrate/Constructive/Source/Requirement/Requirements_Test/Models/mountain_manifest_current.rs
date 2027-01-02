@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::mountain_manifest_current: mountain manifest current
+//! # Constructive::Requirement::Requirements_Test::mountain_manifest_current: the Mountain manifest projection matches the manifest derived from the store's rails
 
 #[test]
 fn Fn() {

@@ -542,7 +542,7 @@ fn Compact_Text(
 		pub const ALL:&[#Tuple_Type] = &[];
 	};
 
-	Render_Header::Fn(Tokens, Banner)
+	Render_Header::Fn(Tokens, &Banner)
 }
 
 Registry! {

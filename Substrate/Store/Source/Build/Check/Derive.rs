@@ -1,4 +1,4 @@
-//! # LibraryStore::Build::Check::Derive: derive
+//! # LibraryStore::Build::Check::Derive: derive the check rows from every registered family: check, message, reads, severity and subject
 
 pub fn Fn() -> Vec<Type> {
 	crate::Foundation::Family::All::Fn()

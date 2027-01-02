@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::maintain_model_current: maintain model current
+//! # Constructive::Requirement::Requirements_Test::maintain_model_current: the Maintain reductions projection is current, else it still reads as a Maintain reductions projection
 
 #[test]
 fn Fn() {

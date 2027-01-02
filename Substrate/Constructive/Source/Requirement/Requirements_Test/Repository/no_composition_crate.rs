@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::no_composition_crate: no composition crate
+//! # Constructive::Requirement::Requirements_Test::no_composition_crate: the build reads cfg from rails, with no composition crate or LAND_COMPOSITION input
 
 #[test]
 fn Fn() {

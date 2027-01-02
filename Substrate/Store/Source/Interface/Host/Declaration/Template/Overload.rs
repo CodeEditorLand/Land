@@ -1,4 +1,4 @@
-//! # LibraryStore::Interface::Host::Declaration::Template::Overload: derive another host's template from one template's ports: the new host keeps the port list, takes the given bindings and implementation
+//! # LibraryStore::Interface::Host::Declaration::Template::Overload: derive another host's template from one template's ports: keep the ports, take the given bindings and implementation, mark `Overload` until admitted
 
 /// Derive another host's template from one template's ports: the new host
 /// keeps the port list, takes the given bindings and implementation, and is

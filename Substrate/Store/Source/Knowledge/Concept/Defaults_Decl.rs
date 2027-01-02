@@ -1,4 +1,4 @@
-//! # LibraryStore::Knowledge::Concept::Defaults_Decl: defaults decl
+//! # LibraryStore::Knowledge::Concept::Defaults_Decl: the default concept rows, each sealed with its digest
 
 pub(super) fn Fn() -> Vec<Type> {
 	let Row = |ID: &str,

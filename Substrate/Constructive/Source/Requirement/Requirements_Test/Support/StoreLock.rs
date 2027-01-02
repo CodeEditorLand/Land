@@ -1,4 +1,4 @@
-//! # Constructive::Requirement::Requirements_Test::Support::StoreLock: store lock
+//! # Constructive::Requirement::Requirements_Test::Support::StoreLock: the process-wide mutex serialising store reads in requirement tests
 
 pub fn Fn() -> &'static std::sync::Mutex<()> {
 	static Lock: std::sync::OnceLock<std::sync::Mutex<()>> =

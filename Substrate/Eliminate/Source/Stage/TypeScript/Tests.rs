@@ -18,6 +18,12 @@ pub mod FreeNames;
 #[path = "Tests/Imports.rs"]
 pub mod Imports;
 
+#[path = "Tests/Propagate.rs"]
+pub mod Propagate;
+
+#[path = "Tests/Promotion.rs"]
+pub mod Promotion;
+
 #[path = "Tests/Returns.rs"]
 pub mod Returns;
 

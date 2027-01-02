@@ -1,4 +1,4 @@
-//! # Composite::Test::Catalogue::Delta_Between_And_Reverse: delta between and reverse
+//! # Composite::Test::Catalogue::Delta_Between_And_Reverse: delta between reports change, and reverse swaps before and after or added and removed
 
 #[test]
 fn Fn() {

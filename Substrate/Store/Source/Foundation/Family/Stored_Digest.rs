@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::Stored_Digest: the digest recorded for a family in `Metadata/<Family>/digest`, if any, from the active transaction, the active read scope or a read-only
+//! # LibraryStore::Foundation::Family::Stored_Digest: the digest recorded for a family in `Metadata/<Family>/digest`, if any, from the active transaction, the read scope or a read-only snapshot
 
 /// The digest recorded for a family in `Metadata/<Family>/digest`, if any,
 /// from the active transaction, the active read scope or a read-only snapshot.

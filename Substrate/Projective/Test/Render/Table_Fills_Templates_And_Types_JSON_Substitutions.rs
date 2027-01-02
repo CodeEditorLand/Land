@@ -1,4 +1,4 @@
-//! # Projective::Test::Render::Table_Fills_Templates_And_Types_JSON_Substitutions: table fills templates and types substitutions
+//! # Projective::Test::Render::Table_Fills_Templates_And_Types_JSON_Substitutions: table fills templates and types JSON substitutions
 
 #[test]
 fn Fn() {

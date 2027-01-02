@@ -1,4 +1,4 @@
-//! # LibraryStore::Knowledge::Tree::Acc::New: new
+//! # LibraryStore::Knowledge::Tree::Acc::New: a zeroed tree accumulator with empty maps and sets
 
 impl Acc {
 	pub(super) fn New() -> Self {

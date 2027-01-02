@@ -1,4 +1,4 @@
-//! # Projective::Test::Render::Support::ZeroCount: zero count
+//! # Projective::Test::Render::Support::ZeroCount: a count query that returns zero
 
 pub fn Fn(_: &Path) -> Result<usize, String> { Ok(0) }
 

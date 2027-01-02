@@ -1,4 +1,4 @@
-//! # LibraryStore::Test::Static::family_rows_use_the_typed_binary_codec: family writes MUST store canonical typed binary `LTF1` rows (never JSON
+//! # LibraryStore::Test::Static::family_rows_use_the_typed_binary_codec: family writes MUST store canonical typed binary `LTF1` rows (never JSON text) and `Family::Codec::Decode` and family reads MUST round-trip them
 //!
 //! ## Contract
 //! - Family writes MUST store canonical typed binary `LTF1` rows (never JSON

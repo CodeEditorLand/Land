@@ -1,4 +1,4 @@
-//! # Spatial::Test::Reflow::Support::Record: record
+//! # Spatial::Test::Reflow::Support::Record: a test row implementing the reflow row trait
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SupportRecordRow {

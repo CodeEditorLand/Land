@@ -1,4 +1,4 @@
-//! # LibraryStore::Foundation::Family::Replace_Encoded: replace one table's rows with the encoded rows inside the active transaction (or a transaction of its own), touching only changed rows
+//! # LibraryStore::Foundation::Family::Replace_Encoded: replace one table's rows with encoded rows in the active transaction or its own, touching only changed rows and removing keys the write no longer owns
 
 /// Replace one table's rows with the encoded rows inside the active
 /// transaction (or a transaction of its own), touching only changed rows:
