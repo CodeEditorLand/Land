@@ -154,11 +154,11 @@ async fn Sleep_Resolves_Elapsed_Or_Cancelled() {
 use std::time::Duration;
 
 use Hosted::Time::{
-	Cancellation,
-	Clock,
+	Scope::Scope as Cancellation,
+	Clock::Clock,
 	Format,
-	Manual_Clock,
-	Sleep,
-	Sleep_Outcome,
-	System_Clock,
+	Manual_Clock::Manual_Clock,
+	Sleep::Fn as Sleep,
+	Sleep::Outcome as Sleep_Outcome,
+	System_Clock::System_Clock,
 };

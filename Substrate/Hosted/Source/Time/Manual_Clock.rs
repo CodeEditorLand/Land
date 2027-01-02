@@ -14,7 +14,7 @@
 //! ## Limits
 //!
 //! - Advancing is synchronous and calls no callbacks; async timers awaiting
-//!   `Hosted::Time::Sleep` with a real Tokio runtime are not driven by this
+//!   `Hosted::Time::Sleep::Fn` with a real Tokio runtime are not driven by this
 //!   clock. Manual time drives synchronous policy arithmetic, deadline checks
 //!   and formatting tests.
 
@@ -107,4 +107,4 @@ use std::{
 	time::Duration,
 };
 
-use super::Clock;
+use super::Clock::Clock;

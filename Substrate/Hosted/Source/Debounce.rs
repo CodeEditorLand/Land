@@ -12,8 +12,8 @@
 //!   and counts a coalesce. A new key is admitted only while fewer than
 //!   `Capacity` keys are pending; otherwise the submission is refused as `Full`
 //!   and counted (drop-newest policy, no eviction). `New(Options)` reads the
-//!   shared `Hosted::Time::System_Clock`; `With_Clock(Options, Clock)` injects
-//!   any `Hosted::Time::Clock` (tests pass a `Manual_Clock`).
+//!   shared `Hosted::Time::System_Clock::System_Clock`; `With_Clock(Options, Clock)` injects
+//!   any `Hosted::Time::Clock::Clock` (tests pass a `Manual_Clock`).
 //! - `Coalescer::Submit(Key, Value) -> Submit_Outcome`: `Accepted`,
 //!   `Coalesced`, `Full` or `Closed`; `Submit_At(Key, Value, At)` measures from
 //!   an explicit monotonic uptime reading for owners restoring already-aged
@@ -50,7 +50,7 @@
 //! ## Limits
 //!
 //! - The coalescer never sleeps, spawns or awaits: it reads monotonic uptime
-//!   from its injected `Hosted::Time::Clock` and the owner hands `Arm` to
+//!   from its injected `Hosted::Time::Clock::Clock` and the owner hands `Arm` to
 //!   `Timer`. This keeps ticks deterministic with a `Manual_Clock` and lets an
 //!   actor own the timer inside its own lifecycle.
 //! - Values are replaced, never merged; an owner that needs a merge (for

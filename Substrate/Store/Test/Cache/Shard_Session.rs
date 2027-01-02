@@ -433,7 +433,7 @@ fn Advisory_Read_Only_Per_Shard() {
 
 	assert_eq!(
 		Read_Only
-			.Prune(1024, &Hosted::Time::Manual_Clock::New(1_700_000_000_000)),
+			.Prune(1024, &Hosted::Time::Manual_Clock::Manual_Clock::New(1_700_000_000_000)),
 		Ok(0)
 	);
 
@@ -454,7 +454,7 @@ fn Per_Shard_Prune_And_Compaction() {
 
 	Config.Max_Bytes = 10 * 1024 * 1024;
 
-	let Clock = Hosted::Time::Manual_Clock::New(1_700_000_000_000);
+	let Clock = Hosted::Time::Manual_Clock::Manual_Clock::New(1_700_000_000_000);
 
 	{
 		let Session = Shard::Session::Open(&Config).expect("opens");

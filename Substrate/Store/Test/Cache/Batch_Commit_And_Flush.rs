@@ -167,7 +167,7 @@ fn Fn() {
 
 	assert_eq!(Prune_Session.Write(&crate::Build_Envelope("p2")), Ok(true));
 
-	let Clock = Hosted::Time::Manual_Clock::New(1_700_000_000_000);
+	let Clock = Hosted::Time::Manual_Clock::Manual_Clock::New(1_700_000_000_000);
 
 	assert_eq!(Prune_Session.Prune(1, &Clock), Ok(2));
 

@@ -31,7 +31,7 @@ impl super::ValidateCapture {
 				}
 			}),
 
-			Start: Hosted::Time::System_Clock::Instant_Now(),
+			Start: Hosted::Time::System_Clock::System_Clock::Instant_Now(),
 		}
 	}
 }

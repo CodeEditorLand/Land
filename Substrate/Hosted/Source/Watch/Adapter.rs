@@ -25,7 +25,7 @@ use std::sync::Arc;
 use super::{Event::Event, Session::Session, Submit_Outcome::Submit_Outcome, Tick_Outcome::Tick_Outcome};
 use crate::{
 	Debounce::{Arm::Arm, Dispose_Outcome::Dispose_Outcome, Options::Options},
-	Time::Clock,
+	Time::Clock::Clock,
 };
 
 /// Event-driven callback adapter over one `Session`.

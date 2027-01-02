@@ -48,8 +48,8 @@ use std::time::{Duration, Instant};
 
 use Hosted::{
 	Platform::Process::Ownership::Policy::Enum as Policy,
+	Time::Scope::Scope as Cancellation,
 	Process::{
-		Cancellation,
 		Capture::Capture,
 		Error::Error,
 		Output::Output,

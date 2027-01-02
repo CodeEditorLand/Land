@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Measure<T>(Run) -> (T, Measured)`: runs `Run` once and records monotonic
-//!   wall time through `Hosted::Time::System_Clock`, the wall-clock start and
+//!   wall time through `Hosted::Time::System_Clock::System_Clock`, the wall-clock start and
 //!   end milliseconds, the own-process CPU delta and peak working set through
 //!   `Hosted::Platform::Process::Usage::Read::Fn()`. The closure result is returned
 //!   unchanged.
@@ -471,7 +471,7 @@ impl Record {
 
 /// Run one stage body and capture its wall time and own-process resource use.
 pub fn Measure<T>(Run: impl FnOnce() -> T) -> (T, Measured) {
-	let Clock = crate::Time::System_Clock::New();
+	let Clock = crate::Time::System_Clock::System_Clock::New();
 
 	let Start_Uptime = Clock.Uptime();
 
@@ -515,7 +515,7 @@ pub fn Measure<T>(Run: impl FnOnce() -> T) -> (T, Measured) {
 pub async fn Measure_Async<T>(
 	Run: impl std::future::Future<Output = T>,
 ) -> (T, Measured) {
-	let Clock = crate::Time::System_Clock::New();
+	let Clock = crate::Time::System_Clock::System_Clock::New();
 
 	let Start_Uptime = Clock.Uptime();
 
@@ -564,7 +564,7 @@ pub async fn Measure_Async<T>(
 pub fn Measure_Child<T>(
 	Run: impl FnOnce() -> (T, crate::Platform::Process::Usage::Struct::Struct),
 ) -> (T, Measured) {
-	let Clock = crate::Time::System_Clock::New();
+	let Clock = crate::Time::System_Clock::System_Clock::New();
 
 	let Start_Uptime = Clock.Uptime();
 

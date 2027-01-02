@@ -7,8 +7,8 @@
 //!
 //! ## Limits
 //!
-//! - Module declarations only; each leaf owns its `Module()` row; SelfSolution
-//!   rows stay with task-251.
+//! - Module declarations only; each leaf owns its `Module()` row; the scrapped
+//!   SelfSolution output has no mirror module (owner 493d94d9 / Common b30e447c).
 
 pub mod Barrel;
 

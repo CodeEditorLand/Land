@@ -452,13 +452,13 @@ where
 			});
 
 			flight.token.cancel_with(match cause {
-				RecordCause::Shutdown => Hosted::Time::Cancel_Reason::Shutdown,
+				RecordCause::Shutdown => Hosted::Time::Scope::Reason::Shutdown,
 
 				RecordCause::Superseded => {
-					Hosted::Time::Cancel_Reason::Superseded
+					Hosted::Time::Scope::Reason::Superseded
 				},
 
-				_ => Hosted::Time::Cancel_Reason::Requested,
+				_ => Hosted::Time::Scope::Reason::Requested,
 			});
 
 			for waiter in flight.waiters {

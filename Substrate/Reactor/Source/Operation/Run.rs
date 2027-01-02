@@ -48,7 +48,7 @@ use std::{
 };
 
 use tokio::{sync::OwnedSemaphorePermit, time::Instant};
-use Hosted::Time::Cancellation;
+use Hosted::Time::Scope::Scope as Cancellation;
 
 use super::{
 	AttemptPolicy,
@@ -101,7 +101,7 @@ pub(super) async fn run<T, E, F, Fut, P>(
 	// A huge timeout must never panic on clock overflow; an unrepresentable
 	// deadline is effectively no deadline.
 	let deadline = timeout.and_then(|duration| {
-		Instant::from_std(Hosted::Time::System_Clock::Instant_Now())
+		Instant::from_std(Hosted::Time::System_Clock::System_Clock::Instant_Now())
 			.checked_add(duration)
 	});
 

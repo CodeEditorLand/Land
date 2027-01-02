@@ -55,7 +55,7 @@ pub(in crate::Platform::Process) fn Fn(PID: u32) -> Observed {
 	let Ok(Outcome) = crate::Process::Run::Block(
 		&Specification,
 
-		&crate::Process::Cancellation::New(),
+		&crate::Time::Scope::Scope::New(),
 	)
 	else {
 		return Observed::Missing(PID);

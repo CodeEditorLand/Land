@@ -831,7 +831,6 @@ use std::{
 use tokio::task::JoinHandle;
 
 use super::{
-	Cancellation,
 	Capture::Capture,
 	Error::Error,
 	Outcome::Outcome,
@@ -841,6 +840,7 @@ use super::{
 	Status::Status,
 	Terminate,
 };
+use crate::Time::Scope::Scope as Cancellation;
 use crate::{
 	Platform::Process::Ownership::{
 		Lease::Struct as Lease,

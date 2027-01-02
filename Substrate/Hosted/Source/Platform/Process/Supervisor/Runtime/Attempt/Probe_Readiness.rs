@@ -128,5 +128,5 @@ use crate::{
 			Supervisor_Event::Supervisor_Event,
 		},
 	},
-	Process::Cancellation,
+	Time::Scope::Scope as Cancellation,
 };

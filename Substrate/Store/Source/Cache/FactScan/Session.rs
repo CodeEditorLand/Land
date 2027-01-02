@@ -76,7 +76,7 @@
 //! - `Session` is the single writer handle; do not open a second writer for the
 //!   same database while it is alive (the shared `Open` owner refuses it).
 //!   `Open_Advisory` never opens a second writer: it falls back to read-only.
-//! - Write timestamps come from `Hosted::Time::System_Clock` when a batch is
+//! - Write timestamps come from `Hosted::Time::System_Clock::System_Clock` when a batch is
 //!   committed (one stamp per committed batch); the injected `Clock` of `Prune`
 //!   is accepted for the shared GC contract, while eviction order uses the
 //!   stored write timestamps. Stale-generation eviction compares the envelope
@@ -417,7 +417,7 @@ impl FactScanSession {
 
 		let mut Write = self.Begin_Write()?;
 
-		let Written = Hosted::Time::System_Clock::New().Wall_Millis();
+		let Written = Hosted::Time::System_Clock::System_Clock::New().Wall_Millis();
 
 		let mut Table = Write
 			.open_table(Tabular::Storage::Table::Cache::FactScan::Const)
@@ -467,7 +467,7 @@ impl FactScanSession {
 
 		Max_Bytes: u64,
 
-		Clock: &dyn Hosted::Time::Clock,
+		Clock: &dyn Hosted::Time::Clock::Clock,
 	) -> Result<usize, String> {
 		let _Now = Clock.Wall_Millis();
 
@@ -819,4 +819,4 @@ use std::sync::{Mutex, MutexGuard};
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
 use redb::{ReadableDatabase, ReadableTable, ReadableTableMetadata};
-use Hosted::Time::Clock;
+use Hosted::Time::Clock::Clock;

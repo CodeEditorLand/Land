@@ -28,7 +28,7 @@
 //!
 //! ## Limits
 //!
-//! - Native targets only (`Process` and `Time::Cancellation` are native-only).
+//! - Native targets only (`Process` and `Time::Scope::Scope` are native-only).
 //! - Version parsing reads the first version-like token; it does not compare
 //!   build metadata or semver ranges.
 //! - Presence-only tools (`Linker`, `MSVC`) report whether an executable

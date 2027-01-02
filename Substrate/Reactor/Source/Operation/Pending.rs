@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `cancel` MUST be the shared `Hosted::Time::Scope` handle whose
+//! - `cancel` MUST be the shared `Hosted::Time::Scope::Scope` handle whose
 //!   cancellation wakes the operation task so it drops its future and exits.
 //! - `reply` MUST be the oneshot sender taken by whichever settlement claims
 //!   the key; only one settlement can claim it because the slab removal is
@@ -14,7 +14,7 @@
 //!   retained after the operation ends.
 
 use tokio::sync::oneshot;
-use Hosted::Time::Cancellation;
+use Hosted::Time::Scope::Scope as Cancellation;
 
 use super::OperationError;
 

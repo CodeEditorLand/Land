@@ -10,4 +10,4 @@ pub(in crate::Platform::Process::Supervisor::Runtime) struct Struct {
 		Cancellation,
 }
 
-use crate::Process::Cancellation;
+use crate::Time::Scope::Scope as Cancellation;

@@ -34,7 +34,7 @@
 //!   `tokio::spawn`, `tokio::task::spawn_blocking`, Tokio runtime builders and
 //!   Rayon pool builders belong here. The `Execution_Spawn` ratchet enforces
 //!   this for every file outside `Substrate/Hosted/Source/Execution*`.
-//! - Cancellation is cooperative through the one `Hosted::Time::Scope` tree
+//! - Cancellation is cooperative through the one `Hosted::Time::Scope::Scope` tree
 //!   (aliased `Cancellation`), so spawn policies inherit typed reasons,
 //!   parent/child propagation and monotonic deadlines; backpressure is explicit
 //!   (`Backpressure::Wait` or `Backpressure::Refuse`); every lane records

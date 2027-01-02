@@ -86,4 +86,4 @@ where
 	handle
 }
 
-use Hosted::Time::Cancellation;
+use Hosted::Time::Scope::Scope as Cancellation;

@@ -73,7 +73,7 @@ fn Fn() {
 
 	let Path = LibraryStore::Cache::FactScan::Path::Fn(&Config);
 
-	let Clock = Hosted::Time::Manual_Clock::New(1_700_000_000_000);
+	let Clock = Hosted::Time::Manual_Clock::Manual_Clock::New(1_700_000_000_000);
 
 	// 1. An absent cache database stays absent and records its absent verdict.
 	let Missing = Configuration(Root.join("missing"));

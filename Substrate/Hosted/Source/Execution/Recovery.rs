@@ -25,7 +25,7 @@
 //!   labels, detail text and failure classification so callers never repeat
 //!   `match Outcome` decisions.
 //! - No clock, sleep, spawn or I/O here: callers own time through
-//!   `Hosted::Time::Clock`/`Scope` and execution through `BestEffort::Attempt::Attempt`
+//!   `Hosted::Time::Clock::Clock`/`Scope` and execution through `BestEffort::Attempt::Attempt`
 //!   or `Reactor::Operation`.
 //!
 //! ## Limits

@@ -42,7 +42,7 @@ use std::{path::PathBuf, sync::atomic::AtomicBool, time::Duration};
 
 use Hosted::{
 	FactScan::{Digest, Key, Lock, Parallel, Record, Stats, Version},
-	Time::{Manual_Clock, System_Clock},
+	Time::{Manual_Clock::Manual_Clock, System_Clock::System_Clock},
 };
 use serde::{Deserialize, Serialize};
 use TestSupport::Scratch;

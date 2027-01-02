@@ -95,7 +95,7 @@ fn Fn() {
 
 	assert_eq!(Reader.Flush(), Ok(0));
 
-	let Clock = Hosted::Time::Manual_Clock::New(1_700_000_000_000);
+	let Clock = Hosted::Time::Manual_Clock::Manual_Clock::New(1_700_000_000_000);
 
 	assert_eq!(Reader.Prune(1, &Clock), Ok(0));
 

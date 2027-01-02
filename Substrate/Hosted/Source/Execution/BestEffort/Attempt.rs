@@ -10,9 +10,9 @@
 //!   an explicit classifier closure instead of the `Retryable` trait.
 //! - `Attempt::run_with_cancellation(policy, cancellation, is_retryable,
 //!   operation)` is the injectable-cancellation form: `cancellation` is the one
-//!   `Hosted::Time::Scope` handle (aliased `Cancellation`, so its typed
+//!   `Hosted::Time::Scope::Scope` handle (aliased `Cancellation`, so its typed
 //!   reasons, parent/child propagation and monotonic deadline apply); the
-//!   backoff wait is `crate::Time::Sleep(backoff, cancellation)`, so cancelling
+//!   backoff wait is `crate::Time::Sleep::Fn(backoff, cancellation)`, so cancelling
 //!   the scope (or its deadline expiring) during a retry delay stops further
 //!   attempts and returns `Failed` with the last error and the attempts already
 //!   spent. `run`/`run_with` keep their signatures and use a fresh
@@ -25,7 +25,7 @@
 //!   }`.
 //! - Between two attempts it MUST sleep the policy's `backoff_for_attempt`
 //!   delay for the failed 1-based attempt once (fixed by default, exponential
-//!   when configured) through the shared `crate::Time::Sleep` timer; a zero
+//!   when configured) through the shared `crate::Time::Sleep::Fn` timer; a zero
 //!   delay MUST NOT sleep.
 //! - The helper itself MUST NOT panic, unwrap or loop without a bound.
 //!
@@ -165,4 +165,4 @@ impl Attempt {
 	}
 }
 
-use crate::Time::{Cancellation, Sleep, Sleep_Outcome};
+use crate::Time::{Scope::Scope as Cancellation, Sleep::Fn as Sleep, Sleep::Outcome as Sleep_Outcome};

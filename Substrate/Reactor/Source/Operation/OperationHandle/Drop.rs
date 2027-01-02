@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - Dropping an armed handle MUST cancel the shared `Hosted::Time::Scope`
+//! - Dropping an armed handle MUST cancel the shared `Hosted::Time::Scope::Scope`
 //!   handle so the operation task settles `Cancelled` and reclaims its slot and
 //!   permit.
 //! - Dropping a disarmed handle (after `wait` or `detach`) MUST NOT signal.

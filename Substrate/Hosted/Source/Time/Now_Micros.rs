@@ -14,4 +14,4 @@
 /// Current wall-clock time in microseconds since the Unix epoch.
 pub fn Fn() -> u128 { System_Clock::Wall_Micros_Now() }
 
-use super::System_Clock;
+use super::System_Clock::System_Clock;

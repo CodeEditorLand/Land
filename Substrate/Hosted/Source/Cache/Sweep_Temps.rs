@@ -5,7 +5,7 @@
 //! - `Fn(Dir, Prefix, Grace) -> u64`: removes files directly inside `Dir` whose
 //!   names start with `Prefix` and whose modification age is at least `Grace`;
 //!   returns the number removed. The modification age is measured against
-//!   `Hosted::Time::System_Clock::System_Time_Now()`. An unreadable directory
+//!   `Hosted::Time::System_Clock::System_Clock::System_Time_Now()`. An unreadable directory
 //!   removes nothing.
 //!
 //! ## Limits

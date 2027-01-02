@@ -247,5 +247,6 @@ pub fn Detached(Specification: &Specification) -> Result<(), Error> {
 
 use std::{process::Stdio, time::Instant};
 
-use super::{Cancellation, Child::Child, Error::Error, Output::Output, Specification::Specification, Stdin::Stdin};
+use super::{Child::Child, Error::Error, Output::Output, Specification::Specification, Stdin::Stdin};
+use crate::Time::Scope::Scope as Cancellation;
 use crate::Platform::Process::Ownership::Policy::Enum as Policy;

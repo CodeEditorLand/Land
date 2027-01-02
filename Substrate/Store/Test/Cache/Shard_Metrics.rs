@@ -93,7 +93,7 @@ fn Compaction_And_Garbage_Metrics_Are_Per_Shard() {
 
 	Config.Max_Bytes = 10 * 1024 * 1024;
 
-	let Clock = Hosted::Time::Manual_Clock::New(1_700_000_000_000);
+	let Clock = Hosted::Time::Manual_Clock::Manual_Clock::New(1_700_000_000_000);
 
 	{
 		let Session = Shard::Session::Open(&Config).expect("opens");
@@ -486,7 +486,7 @@ fn Prune_And_Clear_Isolate_Corrupt_Shards() {
 
 	Config.Max_Bytes = 10 * 1024 * 1024;
 
-	let Clock = Hosted::Time::Manual_Clock::New(1_700_000_000_000);
+	let Clock = Hosted::Time::Manual_Clock::Manual_Clock::New(1_700_000_000_000);
 
 	{
 		let Session = Shard::Session::Open(&Config).expect("opens");

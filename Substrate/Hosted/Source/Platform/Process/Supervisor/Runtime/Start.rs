@@ -112,5 +112,5 @@ use crate::{
 			},
 		},
 	},
-	Process::Cancellation,
+	Time::Scope::Scope as Cancellation,
 };

@@ -13,7 +13,7 @@
 //! - `Attempt::run_with` MUST honour its classifier closure instead of the
 //!   `Retryable` trait.
 //! - `Attempt::run_with_cancellation` MUST stop a retry backoff through
-//!   `Hosted::Time::Sleep` when the injected cancellation token is cancelled.
+//!   `Hosted::Time::Sleep::Fn` when the injected cancellation token is cancelled.
 //! - `Skip::guard` and `Skip::filter` MUST turn a false condition or predicate
 //!   into `Skipped` and pass a true one through as `Delivered`.
 //! - `Outcome` helpers MUST classify values, details and loss; `Metrics` MUST
@@ -144,7 +144,7 @@ async fn Retry_Exhaustion_Fails_With_Attempts() {
 
 #[tokio::test]
 async fn Cancellation_Stops_Retry_Backoff_Through_Shared_Sleep() {
-	let Cancellation = Hosted::Time::Cancellation::New();
+	let Cancellation = Hosted::Time::Scope::Scope::New();
 
 	Cancellation.Cancel();
 
@@ -175,7 +175,7 @@ async fn Cancellation_Stops_Retry_Backoff_Through_Shared_Sleep() {
 async fn Scope_Deadline_Stops_Retry_Backoff_Through_Shared_Sleep() {
 	use std::sync::Arc;
 
-	use Hosted::Time::{Manual_Clock, Scope};
+	use Hosted::Time::{Manual_Clock::Manual_Clock, Scope::Scope};
 
 	let Manual = Arc::new(Manual_Clock::New(0));
 

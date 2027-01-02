@@ -87,7 +87,7 @@ pub(super) async fn deliver<T, E>(
 		Outcome::TimedOut => {
 			let _ = pending
 				.cancel
-				.Cancel_With(Hosted::Time::Cancel_Reason::Deadline);
+				.Cancel_With(Hosted::Time::Scope::Reason::Deadline);
 		},
 
 		_ => {

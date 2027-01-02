@@ -43,10 +43,10 @@ impl System for super::ValidateCapture {
 		tsrs_contentmapper::spawn_process(Command, Dir, Stderr)
 	}
 
-	fn now(&self) -> Instant { Hosted::Time::System_Clock::Instant_Now() }
+	fn now(&self) -> Instant { Hosted::Time::System_Clock::System_Clock::Instant_Now() }
 
 	fn since_start(&self) -> Duration {
-		Hosted::Time::System_Clock::Instant_Now()
+		Hosted::Time::System_Clock::System_Clock::Instant_Now()
 			.saturating_duration_since(self.Start)
 	}
 

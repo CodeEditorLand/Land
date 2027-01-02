@@ -271,7 +271,7 @@ impl ShardSessionRow {
 
 		Max_Bytes: u64,
 
-		Clock: &dyn Hosted::Time::Clock,
+		Clock: &dyn Hosted::Time::Clock::Clock,
 	) -> Result<BBTreeMap<FactScanShard, usize>, String> {
 		let mut Removed: BBTreeMap<FactScanShard, usize> = BBTreeMap::new();
 
@@ -323,7 +323,7 @@ impl ShardSessionRow {
 
 		Max_Bytes: u64,
 
-		Clock: &dyn Hosted::Time::Clock,
+		Clock: &dyn Hosted::Time::Clock::Clock,
 	) -> Result<usize, String> {
 		let Removed = self.Prune_Each(Max_Bytes, Clock)?;
 

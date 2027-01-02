@@ -123,7 +123,7 @@ fn Fn() {
 
 	Budget.Max_Bytes = 1;
 
-	let Clock = Hosted::Time::Manual_Clock::New(1_700_000_000_000);
+	let Clock = Hosted::Time::Manual_Clock::Manual_Clock::New(1_700_000_000_000);
 
 	assert_eq!(Session.Prune(Budget.Max_Bytes, &Clock), Ok(2));
 

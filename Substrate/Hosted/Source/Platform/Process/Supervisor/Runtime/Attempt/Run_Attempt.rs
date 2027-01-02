@@ -445,5 +445,7 @@ use crate::{
 			Supervisor_Event::Supervisor_Event,
 		},
 	},
-	Process::{Cancellation, Error::Error as Process_Error, Output::Output, Run},
+	Process::{Error::Error as Process_Error, Output::Output, Run},
+
+	Time::Scope::Scope as Cancellation,
 };

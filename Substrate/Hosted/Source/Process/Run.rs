@@ -483,7 +483,6 @@ use tokio::{
 };
 
 use super::{
-	Cancellation,
 	Capture::Capture,
 	Error::Error,
 	Outcome::Outcome,
@@ -493,4 +492,5 @@ use super::{
 	Stdin::Stdin,
 	Terminate,
 };
+use crate::Time::Scope::Scope as Cancellation;
 use crate::Poison::Recover::Fn as Recover;

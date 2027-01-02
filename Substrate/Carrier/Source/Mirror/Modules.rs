@@ -9,6 +9,8 @@
 //! ## Limits
 //!
 //! - Ordering only; each leaf owns its rows.
+//! - `Ontology/SelfSolution.ts` is intentionally absent (Carrier owner and
+//!   Common output scrapped); do not register a module for it.
 
 /// Every generated Interface mirror module in stable emission order.
 pub fn All() -> Vec<Module> {

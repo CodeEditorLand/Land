@@ -33,7 +33,7 @@
 pub fn Fn(
 	Configuration: &Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
-	Clock: &dyn Hosted::Time::Clock,
+	Clock: &dyn Hosted::Time::Clock::Clock,
 ) -> Result<usize, String> {
 	if !super::Path::Fn(Configuration).is_file() {
 		return Ok(0);

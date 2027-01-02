@@ -13,11 +13,12 @@
 //!   ms kill grace, a hidden console on Windows, its own Unix process group, no
 //!   memory limit, parent-death signal or macOS sandbox profile, and empty
 //!   ownership limits.
-//! - `Cancellation`: the one `Hosted::Time::Scope` cancellation/disposal tree
-//!   (re-exported, not a second token). `Cancel()` is idempotent and reports
-//!   whether this call requested cancellation; `Is_Cancelled()` reads the flag;
-//!   `Wait()` resolves once cancellation has been requested (immediately when
-//!   it already has) with the typed `Hosted::Time::Cancel_Reason`.
+//! - `Hosted::Time::Scope::Scope`: the one cancellation/disposal tree (callers
+//!   use the canonical `Hosted::Time::Scope::Scope` path directly; this module
+//!   re-exports nothing). `Cancel()` is idempotent and reports whether this call
+//!   requested cancellation; `Is_Cancelled()` reads the flag; `Wait()` resolves
+//!   once cancellation has been requested (immediately when it already has) with
+//!   the typed `Hosted::Time::Scope::Reason`.
 //! - `Run::Await(&Specification, &Cancellation) -> Result<Outcome, Error>`:
 //!   spawns the child in its own process group (Unix) with a hidden console
 //!   (Windows), reads stdout/stderr concurrently, and settles exactly once:
@@ -118,7 +119,6 @@
 //! Schema index: this file declares its children and holds no definition of its
 //! own.
 
-pub use crate::Time::Cancellation;
 
 pub mod Capture;
 

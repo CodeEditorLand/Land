@@ -50,7 +50,7 @@ use std::time::Duration;
 use Hosted::{
 	Backoff::Policy::*,
 	Execution::BestEffort::RetryPolicy::RetryPolicy,
-	Time::{Clock, Manual_Clock},
+	Time::{Clock::Clock, Manual_Clock::Manual_Clock},
 };
 
 /// Shorthand for millisecond durations.

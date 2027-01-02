@@ -244,7 +244,7 @@ where
 					biased;
 
 					Reason = Token.Wait() => match Reason {
-						crate::Time::Cancel_Reason::Deadline => {
+						crate::Time::Scope::Reason::Deadline => {
 							Outcome::TimedOut
 						},
 
@@ -464,7 +464,7 @@ mod Test {
 	use std::{sync::Arc, time::Duration};
 
 	use super::{Outcome, Policy, Submit, Unavailable};
-	use crate::{Execution::Lane::ExecutionLane as Lane, Time::Cancellation};
+	use crate::{Execution::Lane::ExecutionLane as Lane, Time::Scope::Scope as Cancellation};
 
 	#[tokio::test]
 	async fn Complete_Policy_With_Its_Typed_Value() {
@@ -505,7 +505,7 @@ mod Test {
 
 	#[tokio::test]
 	async fn Report_A_Scope_Deadline() {
-		use crate::Time::{Manual_Clock, Scope};
+		use crate::Time::{Manual_Clock::Manual_Clock, Scope::Scope};
 
 		let Manual = Arc::new(Manual_Clock::New(0));
 
@@ -538,4 +538,4 @@ use tokio::{task::JoinHandle, time::error::Elapsed};
 
 use super::Handle::{Overloaded, Unavailable};
 use super::Lane::ExecutionLane as Lane;
-use crate::Time::Cancellation;
+use crate::Time::Scope::Scope as Cancellation;

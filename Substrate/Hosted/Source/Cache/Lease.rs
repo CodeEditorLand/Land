@@ -8,7 +8,7 @@
 //!   created or written.
 //! - `Active(Root, Slot, Ttl) -> bool`: true while any `<Slot>.*.lease` file is
 //!   younger than `Ttl` (wall-clock age from
-//!   `Hosted::Time::System_Clock::System_Time_Now()`). A zero `Ttl` expires
+//!   `Hosted::Time::System_Clock::System_Clock::System_Time_Now()`). A zero `Ttl` expires
 //!   every lease immediately.
 //! - `Sweep(Root, Ttl) -> u64`: removes lease files at least `Ttl` old and
 //!   returns the number removed.
@@ -132,7 +132,7 @@ fn Expired(At: &Path, Ttl: Duration) -> bool {
 		return true;
 	};
 
-	match crate::Time::System_Clock::System_Time_Now().duration_since(Modified)
+	match crate::Time::System_Clock::System_Clock::System_Time_Now().duration_since(Modified)
 	{
 		Ok(Age) => Age >= Ttl,
 

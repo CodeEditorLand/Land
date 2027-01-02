@@ -21,7 +21,7 @@
 pub fn Fn(
 	Configuration: &Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
-	Clock: &dyn Hosted::Time::Clock,
+	Clock: &dyn Hosted::Time::Clock::Clock,
 ) -> Result<usize, String> {
 	let _Now = Clock.Wall_Millis();
 
@@ -95,4 +95,4 @@ pub fn Fn(
 }
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
-use Hosted::Time::Clock;
+use Hosted::Time::Clock::Clock;

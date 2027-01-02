@@ -377,4 +377,4 @@ use std::{
 	time::Duration,
 };
 
-use Hosted::Time::{Cancel_Reason, Manual_Clock, Scope};
+use Hosted::Time::{Scope::Reason as Cancel_Reason, Manual_Clock::Manual_Clock, Scope::Scope};

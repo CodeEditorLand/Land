@@ -82,3 +82,5 @@ pub mod String;
 pub mod Template;
 
 pub mod Type;
+
+pub mod Declaration;

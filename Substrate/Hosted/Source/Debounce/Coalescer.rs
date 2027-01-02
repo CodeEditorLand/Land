@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `New(Options)`: an open, empty coalescer at generation `0` over a fresh
-//!   `Hosted::Time::System_Clock`; `With_Clock(Options, Clock)` is the same
-//!   over an injected `Hosted::Time::Clock` (tests pass `Arc<Manual_Clock>`).
+//!   `Hosted::Time::System_Clock::System_Clock`; `With_Clock(Options, Clock)` is the same
+//!   over an injected `Hosted::Time::Clock::Clock` (tests pass `Arc<Manual_Clock>`).
 //! - `Submit(Key, Value) -> Submit_Outcome`: inserts a new key (deadline
 //!   `Uptime() + Delay`) while under capacity, or replaces an existing key's
 //!   value and deadline (latest value wins, counted coalesced). Refuses a new
@@ -51,7 +51,7 @@ use super::{
 	Submit_Outcome::Submit_Outcome,
 	Tick_Outcome::Tick_Outcome,
 };
-use crate::Time::{Clock, System_Clock};
+use crate::Time::{Clock::Clock, System_Clock::System_Clock};
 
 /// One pending key: latest value, its sliding deadline and coalesce count.
 struct Entry<Value> {

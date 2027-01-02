@@ -26,7 +26,7 @@
 pub fn Fn(
 	Configuration: &Hosted::FactScan::Configuration::FactScanConfigurationRow,
 
-	Clock: &dyn Hosted::Time::Clock,
+	Clock: &dyn Hosted::Time::Clock::Clock,
 ) -> Result<usize, String> {
 	let _ = super::Migrate::Fn(Configuration)?;
 

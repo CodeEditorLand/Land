@@ -18,7 +18,9 @@
 //! ## Limits
 //!
 //! - Data rows only; no emission, parsing, file I/O or validation.
-//! - `Ontology/SelfSolution.ts` rows are owned by task-251.
+//! - `Ontology/SelfSolution.ts` is not mirrored: its Carrier owner (root
+//!   493d94d9) and Common output (Element/Common b30e447c) were scrapped, so
+//!   no SelfSolution mirror rows or module exist.
 
 pub mod Container;
 

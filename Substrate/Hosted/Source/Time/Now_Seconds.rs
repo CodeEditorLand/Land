@@ -14,4 +14,4 @@
 /// Current wall-clock time in seconds since the Unix epoch.
 pub fn Fn() -> u64 { System_Clock::Wall_Seconds_Now() }
 
-use super::System_Clock;
+use super::System_Clock::System_Clock;

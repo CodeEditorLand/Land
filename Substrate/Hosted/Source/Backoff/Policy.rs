@@ -38,7 +38,7 @@
 //! - Pure ledger and arithmetic only: no clock, sleep or future polling.
 //!   Callers pass monotonic milliseconds, race the operation with
 //!   `Decision::Run.Timeout`, sleep `Decision::Wait.Delay`, and wire their
-//!   existing `Process::Cancellation`/future select before calling `Cancel()`.
+//!   existing `Time::Scope::Scope`/future select before calling `Cancel()`.
 
 use std::time::Duration;
 

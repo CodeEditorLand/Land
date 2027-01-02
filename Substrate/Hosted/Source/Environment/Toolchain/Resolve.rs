@@ -415,5 +415,5 @@ use super::{
 };
 use crate::{
 	Process::{Run, Specification::Specification},
-	Time::Cancellation,
+	Time::Scope::Scope as Cancellation,
 };

@@ -17,7 +17,7 @@ pub(super) fn Fn(
 	let Specification =
 		Hosted::Process::Specification::Specification::New(Program).With_Arguments(["-vV"]);
 
-	let Cancel = Hosted::Process::Cancellation::New();
+	let Cancel = Hosted::Time::Scope::Scope::New();
 
 	let Outcome = Hosted::Process::Run::Block(&Specification, &Cancel)
 		.map_err(|Each| {

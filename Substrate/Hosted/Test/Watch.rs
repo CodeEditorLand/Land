@@ -362,7 +362,7 @@ use Hosted::{
 		Submit_Outcome::Submit_Outcome as Coalescer_Outcome,
 		Tick_Outcome::Tick_Outcome as Coalescer_Tick,
 	},
-	Time::Manual_Clock,
+	Time::Manual_Clock::Manual_Clock,
 	Watch::{
 		Adapter::Adapter,
 		Event::Event,

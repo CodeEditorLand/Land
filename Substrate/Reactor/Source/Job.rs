@@ -64,7 +64,7 @@
 //!   clamped `0..=1024`; `timeout` is one total deadline per flight and a zero
 //!   timeout settles `TimedOut` without polling the job.
 //! - Cancellation is cooperative: `CancelToken` is a compatibility view over
-//!   the one `Hosted::Time::Scope` owner and is set when the admitted job
+//!   the one `Hosted::Time::Scope::Scope` owner and is set when the admitted job
 //!   future is dropped (cancellation, timeout, supersession or runtime
 //!   teardown); supersession carries `Cancel_Reason::Superseded`, shutdown
 //!   carries `Cancel_Reason::Shutdown`, and `reason()` reports the typed cause.

@@ -4,7 +4,7 @@
 //!
 //! - `Scope` is a cheaply cloneable handle to one node in a tree of
 //!   cancellation/disposal scopes. `New()` is a root over `System_Clock`;
-//!   `With_Clock(Clock)` is a root over an injected `Hosted::Time::Clock`
+//!   `With_Clock(Clock)` is a root over an injected `Hosted::Time::Clock::Clock`
 //!   (tests pass `Arc<Manual_Clock>`).
 //! - `Child()` creates a child whose lifetime is nested in the parent: a parent
 //!   cancellation cancels every descendant with the same typed `Reason`;
@@ -153,7 +153,7 @@ pub struct Scope {
 impl Scope {
 	/// Creates an uncancelled root scope over the system clock.
 	pub fn New() -> Self {
-		Self::With_Clock(Arc::new(super::System_Clock::New()))
+		Self::With_Clock(Arc::new(super::System_Clock::System_Clock::New()))
 	}
 
 	/// Creates an uncancelled root scope over an injected clock.
@@ -677,4 +677,4 @@ use std::{
 
 use tokio_util::sync::CancellationToken;
 
-use super::Clock;
+use super::Clock::Clock;

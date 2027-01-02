@@ -44,4 +44,4 @@ pub async fn Fn(Delay: Duration, Cancellation: &Cancellation) -> Outcome {
 
 use std::time::Duration;
 
-use super::Cancellation;
+use super::Scope::Scope as Cancellation;

@@ -111,7 +111,7 @@ fn Fn() {
 	let Session =
 		LibraryStore::Cache::FactScan::Session::Open(&Config).expect("opens");
 
-	let Clock = Hosted::Time::Manual_Clock::New(1_700_000_000_000);
+	let Clock = Hosted::Time::Manual_Clock::Manual_Clock::New(1_700_000_000_000);
 
 	assert_eq!(Session.Count(), Ok(3));
 

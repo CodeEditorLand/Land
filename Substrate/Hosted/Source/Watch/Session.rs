@@ -4,7 +4,7 @@
 //!
 //! - `New(Debounce::Options::Options)` / `With_Clock(Debounce::Options::Options, Clock)`: open,
 //!   empty session over the shared coalescer, over the system clock or an
-//!   injected `Hosted::Time::Clock`.
+//!   injected `Hosted::Time::Clock::Clock`.
 //! - `Submit(Event)`: ignored paths return `Ignored` without consuming
 //!   capacity; otherwise delegates to the coalescer (latest kind per path,
 //!   sliding deadline, bounded capacity with drop-newest `Full`).
@@ -32,7 +32,7 @@ use crate::{
 		Submit_Outcome::Submit_Outcome as Coalescer_Outcome,
 		Tick_Outcome::Tick_Outcome as Coalescer_Tick,
 	},
-	Time::{Clock, System_Clock},
+	Time::{Clock::Clock, System_Clock::System_Clock},
 };
 
 /// One debounced watch scope with the shared skip predicate applied.

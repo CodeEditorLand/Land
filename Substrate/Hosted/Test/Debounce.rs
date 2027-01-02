@@ -10,7 +10,7 @@
 //!   capacity, drop new keys as `Full`, clamp zero capacity to one, drain on
 //!   `Flush` while invalidating older ticks, and permanently reject work after
 //!   `Dispose` while counting discarded entries.
-//! - `Coalescer` MUST read deadlines from its injected `Hosted::Time::Clock`
+//! - `Coalescer` MUST read deadlines from its injected `Hosted::Time::Clock::Clock`
 //!   uptime so a `Manual_Clock` drives every deadline without sleeping and a
 //!   wall-clock jump never moves a deadline.
 //! - `Timer` MUST fire once with its generation, abort a previous timer on
@@ -609,7 +609,7 @@ use Hosted::{
 		Tick_Outcome::Tick_Outcome,
 		Timer::Timer,
 	},
-	Time::Manual_Clock,
+	Time::Manual_Clock::Manual_Clock,
 };
 use tokio::sync::mpsc;
 

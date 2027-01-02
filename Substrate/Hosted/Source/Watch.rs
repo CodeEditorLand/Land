@@ -28,7 +28,7 @@
 //! ## Limits
 //!
 //! - The primitive never sleeps, polls or spawns: deadlines use the session's
-//!   injected `Hosted::Time::Clock` uptime and the owner arms
+//!   injected `Hosted::Time::Clock::Clock` uptime and the owner arms
 //!   `Hosted::Debounce::Timer::Timer` with `Arm_After`. A backend adapter (notify,
 //!   CDP, build watcher) translates its raw event into `Event`.
 //! - Values are replaced per path; the latest `Kind` wins.

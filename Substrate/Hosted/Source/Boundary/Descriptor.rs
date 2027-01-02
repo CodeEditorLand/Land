@@ -13,7 +13,7 @@
 //! - `Json(Name)` builds one opt-in Serialization boundary row whose Encoding
 //!   is `JSON`, Trust is `Hosted::Boundary`, ErrorTaxonomy is
 //!   `Hosted::ErrorTaxonomy`, Isolation is `InProcess`, Cancellation is
-//!   `Hosted::Time::Scope` and Versioning is `1`.
+//!   `Hosted::Time::Scope::Scope` and Versioning is `1`.
 //! - `Decode`, `Encode`, `Check`, `Check_Text` and `Record` accept one
 //!   canonical Boundary row plus the runtime `BoundaryLimit`/allowed-field
 //!   mechanism parameters and delegate to the shared `Boundary::{Decode,
@@ -49,7 +49,7 @@ pub fn Json(Name: impl Into<String>) -> BoundaryDescriptor {
 			Kind: String::from("Serialization"),
 			Direction: String::from("InProcess"),
 			Protocol: String::from("Hosted::Boundary"),
-			Endpoint: String::from("Hosted::Time::Scope"),
+			Endpoint: String::from("Hosted::Time::Scope::Scope"),
 			Codec: String::from("JSON"),
 			Owner: String::from("Hosted::Boundary"),
 		},

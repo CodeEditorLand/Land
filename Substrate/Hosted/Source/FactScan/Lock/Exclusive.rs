@@ -148,4 +148,4 @@ use std::{
 	time::Duration,
 };
 
-use super::super::super::Time::Clock;
+use super::super::super::Time::Clock::Clock;

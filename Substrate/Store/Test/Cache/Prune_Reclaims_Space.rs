@@ -78,7 +78,7 @@ fn Fn() {
 
 	let Path = LibraryStore::Cache::FactScan::Path::Fn(&Config);
 
-	let Clock = Hosted::Time::Manual_Clock::New(1_700_000_000_000);
+	let Clock = Hosted::Time::Manual_Clock::Manual_Clock::New(1_700_000_000_000);
 
 	// 1. A pruned session plus the shared Compact leaf reclaims the file.
 	let Before = {

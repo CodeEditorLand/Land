@@ -134,7 +134,7 @@ pub fn Event_With_Correlation(
 /// counters or the recent ring.
 pub fn Trace(Code: Code, Message: &str, Fields: &[(&str, &str)]) -> Record {
 	let Record = Record {
-		TimestampMillis: crate::Time::System_Clock::Wall_Millis_Now(),
+		TimestampMillis: crate::Time::System_Clock::System_Clock::Wall_Millis_Now(),
 
 		Severity: Code.Default_Severity(),
 

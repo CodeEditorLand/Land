@@ -88,4 +88,4 @@ impl Clock for System_Clock {
 
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-use super::{Clock, Unix_Millis, Unix_Nanos};
+use super::{Clock::Clock, Unix_Millis, Unix_Nanos};

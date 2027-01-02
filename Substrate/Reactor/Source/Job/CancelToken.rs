@@ -1,4 +1,4 @@
-//! # Reactor::Job::CancelToken: cooperative cancellation view over Hosted::Time::Scope
+//! # Reactor::Job::CancelToken: cooperative cancellation view over Hosted::Time::Scope::Scope
 //!
 //! ## Contract
 //!
@@ -7,7 +7,7 @@
 //!   (including a deadline expiry or an ancestor cancellation).
 //! - `cancel()` MUST cancel the shared scope with `Cancel_Reason::Requested`;
 //!   cancelling twice is a no-op.
-//! - `reason()` MUST report the typed `Hosted::Time::Cancel_Reason` once the
+//! - `reason()` MUST report the typed `Hosted::Time::Scope::Reason` once the
 //!   token is cancelled (`Requested`, `Superseded`, `Shutdown`, `Deadline`,
 //!   ...).
 //! - `CancelGuard` MUST cancel its token when dropped, so dropping an admitted
@@ -16,7 +16,7 @@
 //!
 //! ## Limits
 //!
-//! - This is a compatibility view over the single `Hosted::Time::Scope` owner:
+//! - This is a compatibility view over the single `Hosted::Time::Scope::Scope` owner:
 //!   it holds no flag, counter or reason of its own. Cancellation is
 //!   cooperative and observed by polling `is_cancelled`, awaiting `wait()`, or
 //!   registering a cleanup guard; the token does not wake a blocked worker by
@@ -26,7 +26,7 @@
 //! Hosted cancellation token, so a job could not carry a reason, deadline or
 //! child scope; delegating keeps the job API while one owner owns the state.
 
-use Hosted::Time::{Cancel_Reason, Scope};
+use Hosted::Time::{Scope::Reason as Cancel_Reason, Scope::Scope};
 
 /// A cloneable cooperative cancellation view passed to every admitted job.
 #[derive(Clone, Debug)]
@@ -81,7 +81,7 @@ impl Drop for CancelGuard {
 
 #[cfg(test)]
 mod Test {
-	use Hosted::Time::Cancel_Reason;
+	use Hosted::Time::Scope::Reason as Cancel_Reason;
 
 	use super::CancelToken;
 

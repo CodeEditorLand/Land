@@ -19,7 +19,7 @@
 //!   `SystemTime::now()` or `Instant::now()` themselves; a manual clock lets a
 //!   test cross a deadline without sleeping.
 //! - This trait reads time only. Timer scheduling and cancellation live in
-//!   `Hosted::Time::Sleep`/`Cancellation` and `Hosted::Debounce::Timer::Timer`; there
+//!   `Hosted::Time::Sleep::Fn`/`Cancellation` and `Hosted::Debounce::Timer::Timer`; there
 //!   is no second scheduler.
 //! - Blanket implementations forward `Arc<T>` so a shared clock can be passed
 //!   as `&dyn Clock`.

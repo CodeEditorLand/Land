@@ -6,7 +6,7 @@
 //!   operation was registered.
 //! - `wait()` MUST resolve with the operation's result or `OperationError` and
 //!   disarm the handle so the final drop does not signal cancellation.
-//! - Dropping an armed handle MUST cancel the shared `Hosted::Time::Scope`
+//! - Dropping an armed handle MUST cancel the shared `Hosted::Time::Scope::Scope`
 //!   handle, so the runtime settles the operation as `Cancelled`, removes its
 //!   pending slot and releases its permit.
 //! - `detach()` MUST disarm the handle and drop the reply receiver without
@@ -31,7 +31,7 @@ pub mod Key;
 pub mod Wait;
 
 use tokio::sync::oneshot;
-use Hosted::Time::Cancellation;
+use Hosted::Time::Scope::Scope as Cancellation;
 
 use super::OperationError;
 use crate::RequestKey;

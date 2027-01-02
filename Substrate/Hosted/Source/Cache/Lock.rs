@@ -6,7 +6,7 @@
 //!   `Dir` if needed, creates `Dir/Lock_File` with `create_new`, writes a
 //!   process/sequence token and returns the guard. On contention it steals a
 //!   lock older than `Stale`, waits up to `Wait` in 20 ms steps measured on a
-//!   local `Hosted::Time::System_Clock` uptime, and returns `None` on
+//!   local `Hosted::Time::System_Clock::System_Clock` uptime, and returns `None` on
 //!   contention, timeout or unwritable cache directory.
 //! - `Drop`: removes the lock file only while it still carries this
 //!   acquisition's token, so a lock stolen after the stale threshold is never
@@ -47,7 +47,7 @@ impl Lock {
 
 		let At = Dir.join(Lock_File);
 
-		let Clock = crate::Time::System_Clock::New();
+		let Clock = crate::Time::System_Clock::System_Clock::New();
 
 		let Deadline = Clock.Uptime() + Wait;
 
@@ -80,7 +80,7 @@ impl Lock {
 						.ok()
 						.and_then(|Meta| Meta.modified().ok())
 						.and_then(|Time| {
-							crate::Time::System_Clock::System_Time_Now()
+							crate::Time::System_Clock::System_Clock::System_Time_Now()
 								.duration_since(Time)
 								.ok()
 						})

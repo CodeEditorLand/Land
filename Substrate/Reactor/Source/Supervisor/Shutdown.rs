@@ -37,7 +37,7 @@ where
 		}
 
 		let deadline = tokio::time::Instant::from_std(
-			Hosted::Time::System_Clock::Instant_Now(),
+			Hosted::Time::System_Clock::System_Clock::Instant_Now(),
 		)
 		.checked_add(timeout);
 
