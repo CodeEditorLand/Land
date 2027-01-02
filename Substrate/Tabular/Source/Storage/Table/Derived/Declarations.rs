@@ -374,8 +374,8 @@ macro_rules! Define_Derived_Kind_Table {
 				Slots: Full
 			},
 			Surface {
-				Doc: "Surface table rows (generated surface rows, authored override rows, Native handler rows and summary rows) derived from the upstream VS Code facts and the typed surface policy by `Maintain.Codegen.Surface`.",
-				Producer: "Maintain.Codegen.Surface",
+				Doc: "Surface table rows (generated surface rows, authored override rows, Native handler rows and summary rows) derived from the upstream VS Code facts and the typed surface policy by `Maintain.Codegen.Transport`.",
+				Producer: "Maintain.Codegen.Transport",
 				Tag: 18,
 				Columns: [
 					Text("Args"),

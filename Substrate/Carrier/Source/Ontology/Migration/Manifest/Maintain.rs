@@ -15016,32 +15016,6 @@ pub static CURATED: &[CuratedEntry::Struct] = &[
 		Fields: &[],
 	},
 	CuratedEntry::Struct {
-		ID: "RunArgument::Struct",
-
-		CanonicalName: "RunArgumentRunArgument",
-
-		NewPath: None,
-
-		Classification: "Migrated_RenamePropagate_Field_GenericInner",
-
-		Dependencies: &[],
-
-		Fields: &[],
-	},
-	CuratedEntry::Struct {
-		ID: "RunConfig::Struct",
-
-		CanonicalName: "RunConfiguration",
-
-		NewPath: None,
-
-		Classification: "Migrated_RenamePropagate_Container_GenericInner",
-
-		Dependencies: &[],
-
-		Fields: &[],
-	},
-	CuratedEntry::Struct {
 		ID: "RunError::Enum",
 
 		CanonicalName: "RunErrorRunError",
@@ -15062,32 +15036,6 @@ pub static CURATED: &[CuratedEntry::Struct] = &[
 		NewPath: None,
 
 		Classification: "Migrated_RenamePropagate_Atom_GenericInner",
-
-		Dependencies: &[],
-
-		Fields: &[],
-	},
-	CuratedEntry::Struct {
-		ID: "RunProfileModel::Config::Struct",
-
-		CanonicalName: "RunProfileModelConfiguration",
-
-		NewPath: None,
-
-		Classification: "Migrated_RenamePropagate_Container_GenericInner",
-
-		Dependencies: &[],
-
-		Fields: &[],
-	},
-	CuratedEntry::Struct {
-		ID: "RunProfileModel::Entry::Struct",
-
-		CanonicalName: "RunProfileModelEntryRow",
-
-		NewPath: None,
-
-		Classification: "Migrated_RenamePropagate_Container_GenericInner",
 
 		Dependencies: &[],
 

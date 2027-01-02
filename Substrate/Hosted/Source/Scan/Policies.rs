@@ -1,24 +1,39 @@
-//! # Hosted::Scan::Policies: one named skip-directory policy table for shared scans
+//! # Hosted::Scan::Policies: the named skip-directory and file-extension policy tables for shared scans
 //!
 //! ## Contract
 //!
-//! - `Policy`: the closed set of named scan policies (`Repository`, `Source_Tree`,
-//!   `Tree_Digest`, `Rust_Source`, `TypeScript_Source`, `Strict_Source`,
-//!   `Built_Output`, `Generated_Source`, `Generated_And_Dist`,
-//!   `Rust_Generated_Documentation`, `Client_Generated_Documentation`,
-//!   `First_Party_Source`, `Minimal`, `Carrier_Source`).
+//! - `Policy`: the closed set of named skip-directory scan policies
+//!   (`Repository`, `Source_Tree`, `Tree_Digest`, `Rust_Source`,
+//!   `TypeScript_Source`, `Strict_Source`, `Built_Output`, `Generated_Source`,
+//!   `Generated_And_Dist`, `Rust_Generated_Documentation`,
+//!   `Client_Generated_Documentation`, `First_Party_Source`, `Minimal`,
+//!   `Carrier_Source`).
 //! - `Policy::Skip_Directories`: the exact directory-name skip slice for that
 //!   policy; callers keep their own extensions, suffixes, file predicates,
 //!   root exclusions and error policy.
 //! - `Policy::Name` / `Policy::All`: stable policy names and declaration order.
-//! - `MUST` preserve the exact skip sets callers used before consolidation;
-//!   policy names describe scan intent, never a product or Element name.
+//! - `Extension_Policy`: the closed set of purpose-named file-extension policies
+//!   (`Integrity_Source`, `Webview_Source`). `Extension_Policy::Extensions`
+//!   returns the exact bare extensions (without the leading dot) for
+//!   `ScanOptionsRow::Extensions`, matched against the final path extension;
+//!   `Extension_Policy::Suffixes` returns the exact dotted file-name suffixes
+//!   for `ScanOptionsRow::Suffixes`, matched with `ends_with`. A policy is
+//!   expressed in exactly one representation; the other method returns an
+//!   empty slice. `Name` / `All` mirror the skip policy table.
+//! - `MUST` preserve the exact skip sets and extension lists callers used before
+//!   consolidation; policy names describe scan intent, never a product or
+//!   Element name. Extension policies never claim one universal list:
+//!   validation, format-integrity scanning, webview scanning, formatter
+//!   ownership and language detection are separate facts and keep their own
+//!   policies (or stay local when single-consumer).
 //!
 //! ## Limits
 //!
-//! - Plain skip-directory data only: filesystem walking, filtering order and
-//!   error policy stay with `Files`, `Options` and each caller. No cache,
-//!   gate, ratchet or container algebra lives here.
+//! - Plain policy data only: directory names and extension/suffix patterns.
+//!   Filesystem walking, matching semantics (`Extensions` final-extension
+//!   equality, `Suffixes` `ends_with` on the file name, both case-sensitive),
+//!   filtering order and error policy stay with `Files`, `Options` and each
+//!   caller. No cache, gate, ratchet or container algebra lives here.
 
 /// One named directory-skip policy.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -215,9 +230,67 @@ impl Policy {
 	}
 }
 
+/// One named file-extension policy for shared scans.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Extension_Policy {
+	/// Structural-integrity scan of first-party Rust and TypeScript/JavaScript
+	/// source: dotted file-name suffixes for `ScanOptionsRow::Suffixes`.
+	Integrity_Source,
+
+	/// Authored source scanned for webview plugin usage: bare exact extensions
+	/// for `ScanOptionsRow::Extensions`.
+	Webview_Source,
+}
+
+const INTEGRITY_SOURCE_SUFFIXES: &[&str] = &[
+	".rs", ".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs",
+];
+
+const WEBVIEW_SOURCE_EXTENSIONS: &[&str] = &[
+	"ts", "tsx", "cts", "js", "mjs", "cjs", "astro", "html", "vue", "svelte",
+];
+
+impl Extension_Policy {
+	/// Every extension policy in declaration order.
+	pub const ALL: &'static [Extension_Policy] = &[
+		Extension_Policy::Integrity_Source,
+		Extension_Policy::Webview_Source,
+	];
+
+	/// Every extension policy in declaration order.
+	pub const fn All() -> &'static [Extension_Policy] { Self::ALL }
+
+	/// Stable policy name used in diagnostics and tests.
+	pub const fn Name(self) -> &'static str {
+		match self {
+			Extension_Policy::Integrity_Source => "integrity-source",
+			Extension_Policy::Webview_Source => "webview-source",
+		}
+	}
+
+	/// The exact bare file extensions (without the leading dot) for
+	/// `ScanOptionsRow::Extensions`; empty when the policy is expressed as
+	/// dotted suffixes only.
+	pub const fn Extensions(self) -> &'static [&'static str] {
+		match self {
+			Extension_Policy::Integrity_Source => &[],
+			Extension_Policy::Webview_Source => WEBVIEW_SOURCE_EXTENSIONS,
+		}
+	}
+
+	/// The exact dotted file-name suffixes for `ScanOptionsRow::Suffixes`;
+	/// empty when the policy is expressed as bare extensions only.
+	pub const fn Suffixes(self) -> &'static [&'static str] {
+		match self {
+			Extension_Policy::Integrity_Source => INTEGRITY_SOURCE_SUFFIXES,
+			Extension_Policy::Webview_Source => &[],
+		}
+	}
+}
+
 #[cfg(test)]
 mod Test {
-	use super::Policy;
+	use super::{Extension_Policy, Policy};
 
 	use crate::Scan;
 
@@ -278,6 +351,145 @@ mod Test {
 		assert!(!Contains(Policy::First_Party_Source, "build"));
 		assert_eq!(Policy::Minimal.Skip_Directories(), &["node_modules", ".git"][..]);
 		assert!(Contains(Policy::Carrier_Source, "Rust"));
+	}
+
+	#[test]
+	fn Extension_Policies_AreUniqueAndRepresentedOnce() {
+		let mut Names: Vec<&'static str> = Vec::new();
+
+		for Each in Extension_Policy::All() {
+			assert!(!Each.Name().is_empty());
+
+			assert!(!Names.contains(&Each.Name()), "duplicate {}", Each.Name());
+
+			Names.push(Each.Name());
+
+			let Extensions = Each.Extensions();
+
+			let Suffixes = Each.Suffixes();
+
+			assert_ne!(
+				Extensions.is_empty(),
+				Suffixes.is_empty(),
+				"{} must use exactly one representation",
+				Each.Name()
+			);
+
+			let Patterns: &[&str] = if Extensions.is_empty() {
+				Suffixes
+			} else {
+				Extensions
+			};
+
+			let mut Seen: Vec<&str> = Vec::new();
+
+			for &Pattern in Patterns {
+				assert!(!Pattern.is_empty(), "{}", Each.Name());
+
+				assert!(!Seen.contains(&Pattern), "{} repeats {Pattern}", Each.Name());
+
+				Seen.push(Pattern);
+			}
+		}
+	}
+
+	#[test]
+	fn Extension_Policies_PreserveExactPatterns() {
+		assert_eq!(
+			Extension_Policy::Integrity_Source.Suffixes(),
+			&[
+				".rs", ".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs",
+				".cjs",
+			][..]
+		);
+
+		assert!(Extension_Policy::Integrity_Source.Extensions().is_empty());
+
+		assert!(
+			Extension_Policy::Integrity_Source
+				.Suffixes()
+				.iter()
+				.all(|Each| Each.starts_with('.') && Each.len() > 1)
+		);
+
+		assert_eq!(
+			Extension_Policy::Webview_Source.Extensions(),
+			&[
+				"ts", "tsx", "cts", "js", "mjs", "cjs", "astro", "html",
+				"vue", "svelte",
+			][..]
+		);
+
+		assert!(Extension_Policy::Webview_Source.Suffixes().is_empty());
+
+		assert!(
+			Extension_Policy::Webview_Source
+				.Extensions()
+				.iter()
+				.all(|Each| !Each.starts_with('.'))
+		);
+	}
+
+	#[test]
+	fn Extension_Policies_FilterMatchingFiles() {
+		let Root = std::env::temp_dir().join(format!(
+			"hosted-scan-extension-policies-{}-{}",
+			std::process::id(),
+			std::time::SystemTime::now()
+				.duration_since(std::time::UNIX_EPOCH)
+				.expect("clock")
+				.as_nanos()
+		));
+
+		std::fs::create_dir_all(&Root).expect("dir");
+
+		for Name in [
+			"a.rs", "b.ts", "c.mts", "d.astro", "e.html", "f.md", "g.txt",
+		] {
+			std::fs::write(Root.join(Name), "x").expect("file");
+		}
+
+		fn Names(
+			Directory: &std::path::Path,
+			Options: &Scan::Options::ScanOptionsRow<'_>,
+		) -> Vec<String> {
+			let mut Names: Vec<String> = Scan::Files::Try(Directory, Options)
+				.expect("scan")
+				.into_iter()
+				.map(|Each| {
+					Each.file_name()
+						.expect("name")
+						.to_string_lossy()
+						.to_string()
+				})
+				.collect();
+
+			Names.sort();
+
+			Names
+		}
+
+		let Integrity = Names(
+			&Root,
+			&Scan::Options::ScanOptionsRow {
+				Suffixes: Extension_Policy::Integrity_Source.Suffixes(),
+				..Scan::Options::ScanOptionsRow::default()
+			},
+		);
+
+		assert_eq!(Integrity, vec!["a.rs", "b.ts", "c.mts"]);
+
+		let Webview = Names(
+			&Root,
+			&Scan::Options::ScanOptionsRow {
+				Extensions: Extension_Policy::Webview_Source.Extensions(),
+				..Scan::Options::ScanOptionsRow::default()
+			},
+		);
+
+		assert_eq!(Webview, vec!["b.ts", "d.astro", "e.html"]);
+
+		let _ = std::fs::remove_dir_all(&Root);
 	}
 
 	#[test]

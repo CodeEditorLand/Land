@@ -50,9 +50,11 @@
 //! - `MUST` treat every cache read as advisory: a corrupt or stale record is a
 //!   miss and a failed read is returned or skipped by the caller's error
 //!   policy.
-//! - `Policies::Policy`: named skip-directory policies shared by the scanner,
-//!   SourceInventory, validators and digest walks; callers select a policy
-//!   instead of copying directory-name lists.
+//! - `Policies::Policy` / `Policies::Extension_Policy`: named skip-directory
+//!   and file-extension policies shared by the scanner, SourceInventory,
+//!   validators and digest walks; callers select a policy instead of copying
+//!   directory-name or extension/suffix lists (extension policies keep their
+//!   exact dotted-suffix or bare-extension representation and scan purpose).
 //!
 //! ## Limits
 //!
@@ -83,7 +85,7 @@ pub mod Options;
 
 pub mod Policies;
 
-pub use Policies::Policy;
+pub use Policies::{Extension_Policy, Policy};
 
 pub mod Size;
 

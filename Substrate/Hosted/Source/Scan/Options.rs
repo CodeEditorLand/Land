@@ -13,7 +13,10 @@
 //! - `Default()` keeps every file, follows no links and ignores unreadable
 //!   entries (the historical walker defaults).
 //! - Callers that need standard skips use `Policies::Policy::*::Skip_Directories()`
-//!   instead of re-listing directory names; the policy slice is plain data.
+//!   instead of re-listing directory names; standard extension and suffix
+//!   filters use `Policies::Extension_Policy::*::Extensions()` (for
+//!   `Extensions`) or `Suffixes()` (for `Suffixes`); the policy slices are plain
+//!   data.
 //! - `MUST` be plain data: filters never read the filesystem themselves.
 //!
 //! ## Limits

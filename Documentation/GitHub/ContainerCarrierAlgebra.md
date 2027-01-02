@@ -160,13 +160,18 @@ them are `Link<R>` edges: Container **Contains** Notice; Notice **RefersTo**
 Container; Container **Issues** Notice; Notice **Describes** Container; Notice
 **StoredIn** Container; Notice **Notifies** Entity.
 
-Classification and migration are recorded in one typed migration manifest owned
-by the Ontology owner (descriptor rows, not stringly JSON or a parallel table)
-with fields old name, canonical name, family, category, role/capability, old
-path, new path, old/new fields, compatibility requirement, dependency, rationale
-and status (`Unclassified`, `Reviewed`, `Mapped`, `Migrated`, `Deprecated`,
-`Removed`). Semantic classification comes first, then incremental migration in
-dependency order; there is no blanket lexical rename.
+Classification and migration split into two typed owners (descriptor rows, not
+stringly JSON or a parallel table): authored curated metadata keyed by stable
+legacy `TypeID` (`CuratedEntry::Struct`: canonical name, explicit `NewPath` pin,
+classification group id, typed dependencies and field transitions) plus derived
+source inventory rows (`Inventory::Snapshot`: files, modules, declarations,
+tests) generated from source. The classification group owns
+family/category/meta-type/roles/capabilities, compatibility requirement,
+rationale and status (`Unclassified`, `Reviewed`, `Mapped`, `Migrated`,
+`Deprecated`, `Removed`). Semantic classification comes first, then incremental
+migration in dependency order; there is no blanket lexical rename. The old
+hand-authored file/module/declaration inventory (`MigrationEntry::Struct`,
+`Modules/*`) is retired; derived rows are authoritative.
 
 ## Ownership and module organization
 
@@ -196,20 +201,33 @@ dependency order; there is no blanket lexical rename.
   core at `Substrate/Carrier/Source/Ontology.rs` +
   `Source/Ontology/{Identity, Classification,Capabilities,Descriptor,Relations,Instances,Registry, UniversalType,Validation}.rs`,
   exposed as `Carrier::Ontology`, `Carrier::*` and
-  `Common::Ontology`/`Common::Notice::*`. The typed migration manifest lives at
+  `Common::Ontology`/`Common::Notice::*`. The migration owner lives at
   `Substrate/Carrier/Source/Ontology/Migration.rs` + `Migration/**`
-  (`Manifest/*`, `Status.rs`, `Compatibility.rs`, `Entry.rs`,
-  `Classification.rs`, `Registry.rs`, `Validation.rs`, `Test.rs`) with
+  (`Manifest/*` curated shards, `CuratedEntry.rs`, `Entry.rs`, `Inventory/**`,
+  `Status.rs`, `Compatibility.rs`, `Classification.rs`, `Registry.rs`,
+  `Rename.rs`, `Validation.rs`, `Test.rs`) with
   `MigrationStatus::Enum { Unclassified, Reviewed, Mapped, Migrated, Deprecated, Removed }`
   and
   `CompatibilityRequirement::Enum { Unchanged, CanonicalAlias, RenamePropagate, RegenerateProjection, DeleteSuperseded, PreserveExternal }`.
-  The manifest row count, status/compatibility distribution and renamed name
-  counts derive from the rows through `Migration::Manifest::Len`,
+  Authored curated rows (`CuratedEntry::Struct`: stable `ID`, `CanonicalName`,
+  `NewPath` pin, `Classification`, `Dependencies`, `Fields`) live in ten
+  `Manifest/*` shards (`CommonCore`, `Common`, `CarrierCore`, `Substrate`,
+  `Maintain`, `Rest`, `Mountain`, `Elements`, `TypeScript`, `Generated`), each
+  exposing `CURATED`; `Migration::Manifest::Curated()` reads them directly. The
+  manifest row count, status/compatibility distribution and renamed name counts
+  derive from the rows through `Migration::Manifest::Len`,
   `Migration::Registry::MigrationSummary::Struct::Of` and
-  `Migration::Entry::MigrationEntry::Struct::Is_Renamed` (no copied counts);
-  rows live across `Manifest/*` (`CommonCore`, `Common`, `CarrierCore`,
-  `Substrate`, `Maintain`, `Rest`, `Mountain`, `Elements`, `TypeScript`,
-  `Generated`) and `Modules/*`. Core canonical renames include
+  `Migration::CuratedEntry::Struct::Is_Renamed` (no copied counts). Derived
+  file/module/declaration/test inventory is supplied as `Inventory::Snapshot`
+  from the canonical `Maintain.SourceInventory` derivation
+  (`Element/Maintain/Configuration/Source/Derivation/SourceInventory/`, published
+  as the compact `SourceInventory` kind in
+  `Target/Knowledge.redb#DerivedSourceInventory`); `MigrationRegistry::Join`
+  and `Rename::Propagation_Map` join curated rows with that snapshot, unresolved
+  curated rows fail the join unless `Removed`/`Deprecated`, and derived-only
+  declarations are reported as inventory-only. The static `Modules/*` shards
+  and `ModuleFileRow` are retired; module coverage validates the derived
+  snapshot rows against real `mod` declarations and the filesystem walk. Core canonical renames include
   `Notice`/`Row`/`Item` -> `Container`, `Edge` -> `Link`,
   `LinkRow`/`TypeLinkRow` -> `RelationRow`, `FieldDescriptor` -> `TypeField`,
   `TypeEdge` -> `TypeLink`, `TypeInstanceID` -> `TypeID`, `TypeSchemaRow` ->
@@ -320,8 +338,10 @@ The canonical framework models live in `Substrate/Carrier/Source/`:
   `Hosted::Boundary::Descriptor::BoundaryDescriptor = Container<BoundaryKind>`
   (no parallel Boundary type).
 - `Ontology/**`: TypeDescriptor/TypeRegistry/TypeGraph/TypeRelation/TypeFamily/
-  TypeCategory/MetaType/TypeRole/Capability/UniversalType and the typed
-  migration manifest.
+  TypeCategory/MetaType/TypeRole/Capability/UniversalType, curated migration
+  metadata (`CuratedEntry` rows in the `Manifest/*` shards) and the derived
+  `Inventory` row schemas (files/modules/declarations/tests + facts) consumed by
+  the registry join and rename propagation.
   supersedes/consumers/owner links via `Link<R>`, generated docs register and
   gates (no hand-maintained table).
 - `FunctionalityModel.rs` + `ClosedFamilyModel.rs`:
