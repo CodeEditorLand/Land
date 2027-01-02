@@ -22,6 +22,6 @@ pub fn Fn(From: &Path, To: &Path) {
 	}
 }
 
-use super::{Copy, Walk};
-
 use std::path::Path;
+
+use super::{Copy, Walk};

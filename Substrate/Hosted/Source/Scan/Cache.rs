@@ -53,7 +53,7 @@ use std::{
 
 use bbtree::unsync::BBTreeMap;
 
-use crate::Derivation::Incremental::Stamp;
+use super::Stamp::Stamp;
 
 /// Maximum file records kept in one process.
 pub const Max_Files: usize = 65_536;
@@ -200,20 +200,18 @@ pub fn Put_Parsed(
 	}
 }
 
-/// Shared cache namespace for collector parsed metadata and directory records.
-/// Derived from the one cache-family layout owner so the two spellings cannot
+/// Shared cache namespace for collector parsed metadata and directory records,
+/// owned by the cache-family key builder owner so the two spellings cannot
 /// drift.
-pub const Namespace: &str = match crate::Cache::Layout::Kind::Scan.Namespace() {
-	Some(Value) => Value,
+pub const Namespace: &str = crate::Cache::Family::SCAN_NAMESPACE;
 
-	None => "",
-};
+/// Producer identity of a persisted parsed-metadata record, owned by the
+/// cache-family key builder owner.
+pub const Parsed_Producer: &str = crate::Cache::Family::SCAN_PARSED_PRODUCER;
 
-/// Producer identity of a persisted parsed-metadata record.
-pub const Parsed_Producer: &str = "land.scan.parsed/1";
-
-/// Producer identity of a persisted directory manifest record.
-pub const Directory_Producer: &str = "land.scan.directory/1";
+/// Producer identity of a persisted directory manifest record, owned by the
+/// cache-family key builder owner.
+pub const Directory_Producer: &str = crate::Cache::Family::SCAN_DIRECTORY_PRODUCER;
 
 /// Environment prefix of the shared scan cache limits, derived from the one
 /// cache-family layout owner.
