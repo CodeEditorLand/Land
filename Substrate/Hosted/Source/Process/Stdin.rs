@@ -1,4 +1,4 @@
-//! # Hosted::Process::Stdin: input attached to the child
+//! # Hosted::Process::Stdin::Stdin: input attached to the child
 //!
 //! ## Contract
 //!

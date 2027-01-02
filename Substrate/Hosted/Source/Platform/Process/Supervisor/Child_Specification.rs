@@ -13,7 +13,7 @@
 //!   `With_Respawn` return the specification with that field replaced.
 //!   `With_Respawn` installs the product closure the per-name worker runs
 //!   after the backoff delay.
-//! - `Command` is the shared `Hosted::Process::Specification`: program,
+//! - `Command` is the shared `Hosted::Process::Specification::Specification`: program,
 //!   arguments, working directory, environment, stdin mode, kill grace and
 //!   hidden-console flag. The supervisor replaces piped stdout/stderr modes
 //!   with its bounded log stream; `Output::Inherit` is kept and produces no log
@@ -39,7 +39,7 @@ pub struct ChildSpecification {
 	pub Name: String,
 
 	/// Command, arguments, environment, working directory and kill grace.
-	pub Command: crate::Process::Specification,
+	pub Command: crate::Process::Specification::Specification,
 
 	/// Declarative readiness probe evaluated after spawn.
 	pub Readiness: Readiness_Probe,
@@ -72,7 +72,7 @@ impl ChildSpecification {
 	pub fn New(
 		Name: impl Into<String>,
 
-		Command: crate::Process::Specification,
+		Command: crate::Process::Specification::Specification,
 	) -> Self {
 		Self {
 			Name: Name.into(),

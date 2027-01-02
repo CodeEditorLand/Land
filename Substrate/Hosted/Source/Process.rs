@@ -120,48 +120,24 @@
 
 pub use crate::Time::Cancellation;
 
-#[path = "Process/Capture.rs"]
-mod Capture_Impl;
+pub mod Capture;
 
-pub use Capture_Impl::Capture;
+pub mod Child;
 
-#[path = "Process/Child.rs"]
-mod Child_Impl;
+pub mod Error;
 
-pub use Child_Impl::Child;
+pub mod Outcome;
 
-#[path = "Process/Error.rs"]
-mod Error_Impl;
-
-pub use Error_Impl::Error;
-
-#[path = "Process/Outcome.rs"]
-mod Outcome_Impl;
-
-pub use Outcome_Impl::Outcome;
-
-#[path = "Process/Output.rs"]
-mod Output_Impl;
-
-pub use Output_Impl::Output;
+pub mod Output;
 
 pub mod Run;
 
 pub mod Spawn;
 
-#[path = "Process/Specification.rs"]
-mod Specification_Impl;
+pub mod Specification;
 
-pub use Specification_Impl::Specification;
+pub mod Status;
 
-#[path = "Process/Status.rs"]
-mod Status_Impl;
-
-pub use Status_Impl::Status;
-
-#[path = "Process/Stdin.rs"]
-mod Stdin_Impl;
-
-pub use Stdin_Impl::Stdin;
+pub mod Stdin;
 
 pub mod Terminate;

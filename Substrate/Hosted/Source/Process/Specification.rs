@@ -1,4 +1,4 @@
-//! # Hosted::Process::Specification: one command and every bound the runner applies
+//! # Hosted::Process::Specification::Specification: one command and every bound the runner applies
 //!
 //! ## Contract
 //!
@@ -278,5 +278,5 @@ impl Specification {
 
 use std::{path::PathBuf, time::Duration};
 
-use super::{Output, Stdin};
+use super::{Output::Output, Stdin::Stdin};
 use crate::Platform::Process::Ownership::Limits::Struct as Ownership_Limits;

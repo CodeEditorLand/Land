@@ -126,7 +126,7 @@ pub struct Exit_Facts {
 	pub PID: u32,
 
 	/// How the runner settled.
-	pub Status: crate::Process::Status,
+	pub Status: crate::Process::Status::Status,
 
 	/// Real exit code when one exists.
 	pub ExitCode: Option<i32>,
@@ -680,7 +680,7 @@ mod Test {
 		Exit_Facts {
 			PID,
 
-			Status: crate::Process::Status::Exited,
+			Status: crate::Process::Status::Status::Exited,
 
 			ExitCode: Some(1),
 

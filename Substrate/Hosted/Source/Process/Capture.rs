@@ -1,4 +1,4 @@
-//! # Hosted::Process::Capture: bounded stream bytes with total and truncation facts
+//! # Hosted::Process::Capture::Capture: bounded stream bytes with total and truncation facts
 //!
 //! ## Contract
 //!

@@ -4,7 +4,7 @@
 async fn Fn() {
 	let Specification = ChildSpecification::New(
 		"supervisor-test-spawn-failure",
-		crate::Process::Specification::New(
+		crate::Process::Specification::Specification::New(
 			"definitely-not-a-real-supervisor-test-program",
 		),
 	);

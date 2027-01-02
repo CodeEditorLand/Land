@@ -18,7 +18,7 @@ fn Fn() {
 		Export: "Load".to_string(),
 	}];
 
-	let Outcome::Updated(Rows) = Plan::Fn(&Modules, &Promotions, &[]) else {
+	let Outcome::Updated(Rows) = Plan::Fn::Fn(&Modules, &Promotions, &[]) else {
 		panic!("expected updated modules");
 	};
 
@@ -39,5 +39,5 @@ fn Fn() {
 
 use crate::Stage::TypeScript::Propagate::{
 	Module::ModuleRow,
-	Plan::{self, Outcome, PromotionRow},
+	Plan::{self, Outcome::Enum as Outcome, PromotionRow::Struct as PromotionRow},
 };

@@ -12,7 +12,7 @@
 //!   `TerminateProcess`) kills every process still in the job. On Unix an
 //!   `Owned` lease terminates the process group (or the direct PID when no
 //!   group with that id exists) with `SIGTERM`, `Grace`, then `SIGKILL`;
-//!   pre-exec Unix policy lives on `Hosted::Process::Specification`. `Detached`
+//!   pre-exec Unix policy lives on `Hosted::Process::Specification::Specification`. `Detached`
 //!   records only the PID and ignores limits.
 //! - `Struct::Terminate(&self)`: immediate whole-tree termination for an owned
 //!   lease (`TerminateJobObject` on Windows; group/PID `SIGKILL` after grace on

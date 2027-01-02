@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `ChildSpecification`: declarative child specification - stable `Name`,
-//!   shared `Hosted::Process::Specification` command, `Readiness_Probe`,
+//!   shared `Hosted::Process::Specification::Specification` command, `Readiness_Probe`,
 //!   `Restart_Policy`, `Shutdown_Order`, `Ownership`, `Lease_Grace`,
 //!   `Log_Capacity`, correlated `Event_Sink` and an optional product
 //!   `Respawn` closure that rebuilds the next generation.

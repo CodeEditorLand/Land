@@ -3,11 +3,11 @@
 #[tokio::test]
 async fn Fn() {
 	#[cfg(windows)]
-	let Command = crate::Process::Specification::New("cmd")
+	let Command = crate::Process::Specification::Specification::New("cmd")
 		.With_Arguments(["/C", "ping -n 30 127.0.0.1 > nul"]);
 
 	#[cfg(not(windows))]
-	let Command = crate::Process::Specification::New("sh")
+	let Command = crate::Process::Specification::Specification::New("sh")
 		.With_Arguments(["-c", "sleep 30"]);
 
 	let Specification =

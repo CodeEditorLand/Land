@@ -1,4 +1,4 @@
-//! # Hosted::Process::Status: why one process run settled
+//! # Hosted::Process::Status::Status: why one process run settled
 //!
 //! ## Contract
 //!

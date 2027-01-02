@@ -1,4 +1,4 @@
-//! # Hosted::Process::Outcome: structured settlement of one child command
+//! # Hosted::Process::Outcome::Outcome: structured settlement of one child command
 //!
 //! ## Contract
 //!
@@ -58,4 +58,4 @@ impl Outcome {
 
 use std::time::Duration;
 
-use super::{Capture, Status};
+use super::{Capture::Capture, Status::Status};

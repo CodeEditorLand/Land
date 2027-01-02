@@ -484,13 +484,13 @@ use tokio::{
 
 use super::{
 	Cancellation,
-	Capture,
-	Error,
-	Outcome,
-	Output,
-	Specification,
-	Status,
-	Stdin,
+	Capture::Capture,
+	Error::Error,
+	Outcome::Outcome,
+	Output::Output,
+	Specification::Specification,
+	Status::Status,
+	Stdin::Stdin,
 	Terminate,
 };
 use crate::Poison::Recover::Fn as Recover;

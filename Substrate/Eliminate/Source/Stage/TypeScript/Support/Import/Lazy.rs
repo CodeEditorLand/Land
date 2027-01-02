@@ -16,7 +16,7 @@
 //!   shorthand property, top-level use or non-awaitable position, when the
 //!   declaration carries a comment unless `Options.Body.InlineComments` is set,
 //!   or when the rewritten text does not parse (mechanism: `Enclosing::Fn`,
-//!   `Promote::Fn`, `Entry::Parses::Fn`).
+//!   `Promote::Fn::Fn`, `Entry::Parses::Fn`).
 //! - Refuses a parse diagnostic as `Error::ContractErrorEnum::Script`
 //!   (mechanism: `Result`).
 //!
@@ -128,7 +128,7 @@ fn TryImport(
 
 	let mut Edits: Vec<(usize, usize, String)> = Vec::new();
 
-	let mut Seeds: Vec<crate::Stage::TypeScript::Support::Promote::Entry> =
+	let mut Seeds: Vec<crate::Stage::TypeScript::Support::Promote::Entry::Enum> =
 		Vec::new();
 
 	let mut FirstUse: Option<usize> = None;
@@ -174,7 +174,7 @@ fn TryImport(
 			Nodes, RefNodeID, RefSpan,
 		)?;
 
-		Seeds.push(crate::Stage::TypeScript::Support::Promote::Entry::Function(
+		Seeds.push(crate::Stage::TypeScript::Support::Promote::Entry::Enum::Function(
 			Target.NodeID,
 		));
 
@@ -191,7 +191,7 @@ fn TryImport(
 		));
 	}
 
-	let Promotion = crate::Stage::TypeScript::Support::Promote::Fn(
+	let Promotion = crate::Stage::TypeScript::Support::Promote::Fn::Fn(
 		Source, Program, Nodes, Semantic, &Seeds,
 	);
 

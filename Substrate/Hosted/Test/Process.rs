@@ -50,14 +50,14 @@ use Hosted::{
 	Platform::Process::Ownership::Policy::Enum as Policy,
 	Process::{
 		Cancellation,
-		Capture,
-		Error,
-		Output,
+		Capture::Capture,
+		Error::Error,
+		Output::Output,
 		Run,
 		Spawn,
-		Specification,
-		Status,
-		Stdin,
+		Specification::Specification,
+		Status::Status,
+		Stdin::Stdin,
 	},
 };
 use tokio::sync::mpsc;

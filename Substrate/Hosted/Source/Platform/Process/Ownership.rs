@@ -17,7 +17,7 @@
 //!   default is empty (plain kill-on-close job), and a non-empty value is
 //!   required: when it cannot attach, `Hosted::Process::Spawn::Live` kills and
 //!   reaps the child and returns `Error::Spawn`. Unix/macOS pre-exec limits stay
-//!   on `Hosted::Process::Specification`.
+//!   on `Hosted::Process::Specification::Specification`.
 //! - `Registry`: the process-wide named lease table (`Held`, `Lock`, `Hold`,
 //!   `Release`, `Release_PID`, `Release_All`, `Has`, `PID`). `Hold` replaces a
 //!   same-named lease (returning the previous one so dropping it terminates the

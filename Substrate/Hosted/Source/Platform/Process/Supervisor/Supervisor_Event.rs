@@ -127,7 +127,7 @@ pub enum Supervisor_Event {
 		Generation: u32,
 
 		/// How the runner settled.
-		Status: crate::Process::Status,
+		Status: crate::Process::Status::Status,
 
 		/// Real exit code when one exists.
 		ExitCode: Option<i32>,

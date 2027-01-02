@@ -18,7 +18,7 @@
 //!   still in the job. On Unix an `Owned` lease terminates the process group
 //!   (or the direct PID when no group with that id exists) with `SIGTERM`,
 //!   `Grace`, then `SIGKILL`; pre-exec Unix policy lives on
-//!   `Hosted::Process::Specification`. `Detached` records only the PID.
+//!   `Hosted::Process::Specification::Specification`. `Detached` records only the PID.
 //! - `Ownership::Lease::Struct::Terminate(&self)`: immediate whole-tree
 //!   termination for an owned lease (`TerminateJobObject` on Windows; group/PID
 //!   `SIGKILL` after grace on Unix). Dropping an owned lease releases it: on
@@ -103,7 +103,7 @@
 //!   logic with no OS calls so they can be compiled and tested in isolation.
 //! - `Supervisor` is the one typed supervisor/state machine for named
 //!   long-lived children (Cocoon, Air, the vanilla server, sidecars):
-//!   `ChildSpecification` (shared `Hosted::Process::Specification` command,
+//!   `ChildSpecification` (shared `Hosted::Process::Specification::Specification` command,
 //!   readiness probe, restart/backoff policy, shutdown order, ownership, lease
 //!   grace, bounded log channel and correlated `Event_Sink`),
 //!   `Runtime::Start::Fn`/`Runtime::Handle::Struct`/

@@ -8,7 +8,7 @@
 //!   `export { Imported as Name }`, `export default Imported`, `export *`),
 //!   resolve every importer binding of a closure export across relative,
 //!   package-alias and tsconfig-path specifiers, promote that binding through
-//!   `Support::Promote::Fn`, and repeat until no caller change and no new
+//!   `Support::Promote::Fn::Fn`, and repeat until no caller change and no new
 //!   promoted export remains.
 //! - `MUST` return `Outcome::Blocked` with concrete `BlockerRow`s naming the
 //!   originating `PromotionRow`, the caller module and the reason when a caller
@@ -626,12 +626,12 @@ fn ApplyImport(
 			)
 		})?;
 
-	let Promotion = crate::Stage::TypeScript::Support::Promote::Fn(
+	let Promotion = crate::Stage::TypeScript::Support::Promote::Fn::Fn(
 		Source,
 		&Program,
 		Nodes,
 		&Semantic,
-		&[crate::Stage::TypeScript::Support::Promote::Entry::Binding(
+		&[crate::Stage::TypeScript::Support::Promote::Entry::Enum::Binding(
 			Symbol,
 		)],
 	);

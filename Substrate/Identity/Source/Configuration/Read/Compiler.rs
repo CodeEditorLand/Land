@@ -15,7 +15,7 @@ pub(super) fn Fn(
 	Program: &str,
 ) -> super::super::super::Error::Result::ErrorResultType<String> {
 	let Specification =
-		Hosted::Process::Specification::New(Program).With_Arguments(["-vV"]);
+		Hosted::Process::Specification::Specification::New(Program).With_Arguments(["-vV"]);
 
 	let Cancel = Hosted::Process::Cancellation::New();
 

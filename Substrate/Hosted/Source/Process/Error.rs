@@ -1,4 +1,4 @@
-//! # Hosted::Process::Error: why the runner could not produce an outcome
+//! # Hosted::Process::Error::Error: why the runner could not produce an outcome
 //!
 //! ## Contract
 //!

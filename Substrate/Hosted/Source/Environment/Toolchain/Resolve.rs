@@ -414,6 +414,6 @@ use super::{
 	Version::Version,
 };
 use crate::{
-	Process::{Run, Specification},
+	Process::{Run, Specification::Specification},
 	Time::Cancellation,
 };

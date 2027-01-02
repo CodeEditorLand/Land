@@ -1,4 +1,4 @@
-//! # Hosted::Process::Output: how one child output stream is handled
+//! # Hosted::Process::Output::Output: how one child output stream is handled
 //!
 //! ## Contract
 //!

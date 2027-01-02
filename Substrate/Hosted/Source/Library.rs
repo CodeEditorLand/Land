@@ -121,8 +121,8 @@
 //!   budgets, transport, descriptors and typed rows of mechanisms, not
 //!   Container rows): `Cache::{Manager, Lock, Entry, Key, Limits, Policy,
 //!   Layout, Metadata, Metrics, Bounded, Lease, Collect, Stats, Usage}`,
-//!   `Process::{Specification, Child, Outcome, Status, Capture, Stdin, Output,
-//!   Error}`, `Execution::{Worker, Topology, Lane, Metrics, Handle, Spawn,
+//!   `Process::{Specification::Specification, Child::Child, Outcome::Outcome, Status::Status, Capture::Capture, Stdin::Stdin, Output::Output,
+//!   Error::Error}`, `Execution::{Worker, Topology, Lane, Metrics, Handle, Spawn,
 //!   Recovery, BestEffort}`, `Derivation::{Machine, Context, FileStore, Key,
 //!   Fingerprint, Stats, Outcome, Emission, Error, Incremental}`,
 //!   `Stage::{Cache, Budget, Detail, Measured, Cache_Status, Why_Rebuilt}`,

@@ -69,7 +69,7 @@
 //!   methods/accessors/constructors/class fields, anonymous callbacks,
 //!   overloads, variable type annotations, type-position references, namespace
 //!   imports, `export * as` namespace re-exports) and report the blocker
-//!   (mechanism: `Propagate::Plan::Fn`, `Promotion::Fn`).
+//!   (mechanism: `Propagate::Plan::Fn::Fn`, `Promotion::Fn`).
 //! - `MUST` keep a non-stable initialiser out of a loop, closure or function
 //!   body below the declaration (mechanism: `Binding::Stable::Fn`,
 //!   `Binding::Escapes::Fn`).

@@ -1,4 +1,4 @@
-//! # Hosted::Process::Child: live child handle with pipes, PID, wait, timeout and owned/detached lifecycle
+//! # Hosted::Process::Child::Child: live child handle with pipes, PID, wait, timeout and owned/detached lifecycle
 //!
 //! ## Contract
 //!
@@ -832,13 +832,13 @@ use tokio::task::JoinHandle;
 
 use super::{
 	Cancellation,
-	Capture,
-	Error,
-	Outcome,
-	Output,
+	Capture::Capture,
+	Error::Error,
+	Outcome::Outcome,
+	Output::Output,
 	Run,
-	Specification,
-	Status,
+	Specification::Specification,
+	Status::Status,
 	Terminate,
 };
 use crate::{

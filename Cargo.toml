@@ -94,6 +94,7 @@ members = [
 	"Element/Maintain/CodegenTerminalRegistry",
 	"Element/Maintain/CodegenTier",
 	"Element/Maintain/CodegenTransport",
+	"Element/Maintain/CodegenTypeScriptMirror",
 	"Element/Maintain/CodegenURISchemeRegistry",
 	"Element/Maintain/CodegenValueConverters",
 	"Element/Maintain/CodegenWindBridge",
@@ -224,6 +225,7 @@ CodegenSync = { path = "Element/Maintain/CodegenSync" }
 CodegenTerminalRegistry = { path = "Element/Maintain/CodegenTerminalRegistry" }
 CodegenTier = { path = "Element/Maintain/CodegenTier" }
 CodegenTransport = { path = "Element/Maintain/CodegenTransport" }
+CodegenTypeScriptMirror = { path = "Element/Maintain/CodegenTypeScriptMirror" }
 CodegenURISchemeRegistry = { path = "Element/Maintain/CodegenURISchemeRegistry" }
 CodegenValueConverters = { path = "Element/Maintain/CodegenValueConverters" }
 CodegenWindBridge = { path = "Element/Maintain/CodegenWindBridge" }

@@ -42,7 +42,7 @@ pub(in crate::Platform::Process) fn Fn(PID: u32) -> Observed {
 		return Observed::Missing(PID);
 	}
 
-	let Specification = crate::Process::Specification::New("ps").With_Arguments([
+	let Specification = crate::Process::Specification::Specification::New("ps").With_Arguments([
 		String::from("-p"),
 
 		PID.to_string(),

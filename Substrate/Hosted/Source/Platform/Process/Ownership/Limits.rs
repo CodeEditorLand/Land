@@ -16,7 +16,7 @@
 //!   keeps its plain kill-on-close job and Unix owned leases keep the
 //!   spawn-time `Specification` policy.
 //! - `Is_Empty(&self) -> bool`: whether no Windows job restriction is requested;
-//!   `Hosted::Process::Child::Adopt` treats a non-empty value as a required
+//!   `Hosted::Process::Child::Child::Adopt` treats a non-empty value as a required
 //!   lease, so failing to attach kills and reaps the child and `Spawn::Live`
 //!   returns `Error::Spawn` instead of leaving an unconfined child.
 //!
@@ -25,7 +25,7 @@
 //! - Windows job limits only: the Unix/macOS pre-exec policy (`Process_Group`
 //!   `process_group(0)`, `RLIMIT_AS` `Memory_Limit_Bytes`, `PR_SET_PDEATHSIG`
 //!   `Parent_Death_Signal`, `Sandbox_Profile` `/usr/bin/sandbox-exec`) stays on
-//!   `Hosted::Process::Specification` and is applied by `Spawn::Build_Command`
+//!   `Hosted::Process::Specification::Specification` and is applied by `Spawn::Build_Command`
 //!   before `exec`; the `Detached` ownership policy ignores limits.
 //! - `Memory_Bytes` counts committed memory on Windows (`RLIMIT_AS` on Unix is
 //!   virtual address space, set through `Specification::Memory_Limit_Bytes`),

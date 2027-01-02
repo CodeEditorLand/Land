@@ -24,7 +24,7 @@ impl super::Struct {
 	/// an empty value creates the plain kill-on-close job, otherwise the job
 	/// also gets the memory caps, hard CPU rate and die-on-unhandled-exception
 	/// flag. On Unix the pre-exec policy travels on
-	/// `Hosted::Process::Specification` and the lease only tracks the process
+	/// `Hosted::Process::Specification::Specification` and the lease only tracks the process
 	/// group; `Detached` ignores limits.
 	///
 	/// # Errors

@@ -50,7 +50,7 @@ fn Fn() {
 			ModuleRow { Path: Path.to_string(), Text: Text.to_string() },
 		];
 
-		match Plan::Fn(&Modules, &Promotions, &[]) {
+		match Plan::Fn::Fn(&Modules, &Promotions, &[]) {
 			Outcome::Blocked(Blockers) => {
 				assert!(!Blockers.is_empty(), "{Path} must report a blocker");
 
@@ -83,7 +83,7 @@ fn Fn() {
 		},
 	];
 
-	match Plan::Fn(&StarModules, &Promotions, &[]) {
+	match Plan::Fn::Fn(&StarModules, &Promotions, &[]) {
 		Outcome::Blocked(Blockers) => {
 			assert!(Blockers.iter().any(|Each| Each.Reason.contains("namespace re-export")));
 		},
@@ -94,5 +94,5 @@ fn Fn() {
 
 use crate::Stage::TypeScript::Propagate::{
 	Module::ModuleRow,
-	Plan::{self, Outcome, PromotionRow},
+	Plan::{self, Outcome::Enum as Outcome, PromotionRow::Struct as PromotionRow},
 };

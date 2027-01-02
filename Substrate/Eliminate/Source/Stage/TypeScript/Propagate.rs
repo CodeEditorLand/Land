@@ -6,10 +6,10 @@
 //!   and specifier resolution (relative files, package exports, tsconfig paths,
 //!   extension remapping `.js` to `.ts`/`.tsx`/`.js` and index modules).
 //! - `Module::ModuleRow`: one workspace module path and its current text.
-//! - `Plan::Fn(Modules, Promotions, Aliases) -> Outcome`: resolve every importer
+//! - `Plan::Fn::Fn(Modules, Promotions, Aliases) -> Outcome`: resolve every importer
 //!   of a promoted export across files/packages and re-export chains (explicit
 //!   re-exports, `export default <Binding>`, and `export *`), apply
-//!   `Support::Promote::Fn` to each importer binding, await every call site,
+//!   `Support::Promote::Fn::Fn` to each importer binding, await every call site,
 //!   promote caller functions with `Promise<...>` return annotations, and repeat
 //!   transitively until no caller changes; return the updated module texts or
 //!   concrete blockers naming the originating promotion.
