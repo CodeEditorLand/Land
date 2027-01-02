@@ -99,7 +99,7 @@ macro_rules! Define_Diagnostic_Codes {
 const TypeScript_Header: &str = r#"/**
  * # Common/TypeScript/Function/DiagnosticRegistry.ts: typed registry of stable diagnostic events, message definitions and the shared message catalog.
  *
- * @module Common/TypeScript/Function/DiagnosticRegistry
+ * @module Function/DiagnosticRegistry
  *
  * ## Contract
  *
@@ -173,7 +173,7 @@ pub fn Render_TypeScript() -> String {
 const TypeScript_Constants_Header: &str = r#"/**
  * # Common/TypeScript/Function/DiagnosticRegistry/Constants.ts: generated compact diagnostic severity, event-code and default-template constants.
  *
- * @module Common/TypeScript/Function/DiagnosticRegistry/Constants
+ * @module Function/DiagnosticRegistry/Constants
  *
  * ## Contract
  *

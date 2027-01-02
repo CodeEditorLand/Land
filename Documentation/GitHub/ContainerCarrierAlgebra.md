@@ -495,7 +495,7 @@ The canonical framework models live in `Substrate/Carrier/Source/`:
 - Route generation: `Maintain.Codegen.Route`
   (`Element/Maintain/CodegenRoute/Source/Route.rs`; `Verb::Enum::Route`,
   `Operations::Const` row `Route`, `Registry::Codegen_Verbs` operation order 25
-  / enum order 27, `GeneratorRegistry::Generators` row `Maintain.Codegen.Route`,
+  / enum order 27, `GeneratorRegistry::Generator::Generators::Fn()` row `Maintain.Codegen.Route`,
   `CodegenCheck` gate) consumes `Common::Configuration/Source/Domain/Route` and
   `Domain/RouteShell` and emits
   `Wind Route/Value/{Profiles,ProfileRoutes, Overlays,ShellVariants,RoutePresets}.ts` +
@@ -507,7 +507,7 @@ The canonical framework models live in `Substrate/Carrier/Source/`:
   `Common::Domain::Route::{Profiles,Overlays,Routes}` + `RouteShell::Table` (no
   legacy hand mirrors). `Maintain.Codegen.Framework`
   (`Element/Maintain/CodegenFramework/Source/Framework.rs`,
-  `GeneratorRegistry::Generators` row `Maintain.Codegen.Framework`) renders
+  `GeneratorRegistry::Generator::Generators::Fn()` row `Maintain.Codegen.Framework`) renders
   `Documentation/GitHub/FrameworkRegister.md` from
   `Carrier::Ontology::Framework::Seed_Descriptors` (validated by
   `Validate_Register`, rendered through `CodegenFramework::Framework::Render`);
