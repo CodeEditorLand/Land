@@ -2,7 +2,7 @@
 
 /// One primitive comparison an npm range expands into.
 #[derive(Clone, Copy, Debug)]
-pub(super) enum Enum {
+pub(in crate::ExtensionCompatibility::Range) enum Enum {
 	Ge(Range_Version),
 
 	Gt(Range_Version),
