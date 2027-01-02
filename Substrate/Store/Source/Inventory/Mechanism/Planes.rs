@@ -2,19 +2,19 @@
 
 /// The planes a mechanism can belong to.
 pub const Const: &[&str] = &[
-	crate::Foundation::Vocabulary::Plane::Renderer_Main,
-	crate::Foundation::Vocabulary::Plane::Renderer_Ext_Host,
-	crate::Foundation::Vocabulary::Plane::Ext_Host_Main,
-	crate::Foundation::Vocabulary::Plane::Shared_Process,
-	crate::Foundation::Vocabulary::Plane::Sky_Bridge,
-	crate::Foundation::Vocabulary::Plane::Tauri,
-	crate::Foundation::Vocabulary::Plane::Contribution,
-	crate::Foundation::Vocabulary::Plane::Service,
-	crate::Foundation::Vocabulary::Plane::Host,
-	crate::Foundation::Vocabulary::Plane::Artifact,
-	crate::Foundation::Vocabulary::Plane::Proxy,
-	crate::Foundation::Vocabulary::Plane::Route,
-	crate::Foundation::Vocabulary::Plane::Boundary,
+	crate::Foundation::Vocabulary::Plane::Renderer_Main::Const,
+	crate::Foundation::Vocabulary::Plane::Renderer_Ext_Host::Const,
+	crate::Foundation::Vocabulary::Plane::Ext_Host_Main::Const,
+	crate::Foundation::Vocabulary::Plane::Shared_Process::Const,
+	crate::Foundation::Vocabulary::Plane::Sky_Bridge::Const,
+	crate::Foundation::Vocabulary::Plane::Tauri::Const,
+	crate::Foundation::Vocabulary::Plane::Contribution::Const,
+	crate::Foundation::Vocabulary::Plane::Service::Const,
+	crate::Foundation::Vocabulary::Plane::Host::Const,
+	crate::Foundation::Vocabulary::Plane::Artifact::Const,
+	crate::Foundation::Vocabulary::Plane::Proxy::Const,
+	crate::Foundation::Vocabulary::Plane::Route::Const,
+	crate::Foundation::Vocabulary::Plane::Boundary::Const,
 ];
 
 use super::*;

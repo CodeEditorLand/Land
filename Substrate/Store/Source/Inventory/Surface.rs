@@ -134,17 +134,17 @@ Family! {
 			&Each.Provider,
 
 			&[
-				crate::Foundation::Vocabulary::Provider::Native,
+				crate::Foundation::Vocabulary::Provider::Native::Const,
 
-				crate::Foundation::Vocabulary::Provider::Upstream,
+				crate::Foundation::Vocabulary::Provider::Upstream::Const,
 
-				crate::Foundation::Vocabulary::Provider::Emulated,
+				crate::Foundation::Vocabulary::Provider::Emulated::Const,
 
-				crate::Foundation::Vocabulary::Provider::Remote,
+				crate::Foundation::Vocabulary::Provider::Remote::Const,
 
-				crate::Foundation::Vocabulary::Provider::Discard,
+				crate::Foundation::Vocabulary::Provider::Discard::Const,
 
-				crate::Foundation::Vocabulary::Provider::Unknown,
+				crate::Foundation::Vocabulary::Provider::Unknown::Const,
 			],
 		)?;
 
@@ -158,22 +158,22 @@ Family! {
 			&Each.Status,
 
 			&[
-				crate::Foundation::Vocabulary::Status::Derived,
+				crate::Foundation::Vocabulary::Status::Derived::Const,
 
-				crate::Foundation::Vocabulary::Status::Declared,
+				crate::Foundation::Vocabulary::Status::Declared::Const,
 
-				crate::Foundation::Vocabulary::Status::Observed,
+				crate::Foundation::Vocabulary::Status::Observed::Const,
 
-				crate::Foundation::Vocabulary::Status::Hole,
+				crate::Foundation::Vocabulary::Status::Hole::Const,
 			],
 		)?;
 
 		if matches!(
 			Each.Status.as_str(),
 
-			crate::Foundation::Vocabulary::Status::Declared
-				| crate::Foundation::Vocabulary::Status::Observed
-		) && Each.Provider == crate::Foundation::Vocabulary::Provider::Unknown
+			crate::Foundation::Vocabulary::Status::Declared::Const
+				| crate::Foundation::Vocabulary::Status::Observed::Const
+		) && Each.Provider == crate::Foundation::Vocabulary::Provider::Unknown::Const
 		{
 			return Err(format!(
 				"surface `{}` is {} but names no provider",

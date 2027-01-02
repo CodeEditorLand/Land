@@ -88,11 +88,11 @@ Family! {
 			&Each.Status,
 
 			&[
-				crate::Foundation::Vocabulary::Status::Derived,
+				crate::Foundation::Vocabulary::Status::Derived::Const,
 
-				crate::Foundation::Vocabulary::Status::Pending,
+				crate::Foundation::Vocabulary::Status::Pending::Const,
 
-				crate::Foundation::Vocabulary::Status::Excluded,
+				crate::Foundation::Vocabulary::Status::Excluded::Const,
 			],
 		)?;
 
