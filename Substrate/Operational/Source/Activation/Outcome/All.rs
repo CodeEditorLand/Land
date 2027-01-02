@@ -2,17 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `Fn() -> [ActivationOutcomeEnum; 3]` MUST return every outcome.
+//! - `Fn() -> [ActivationOutcomeEnum; ActivationOutcomeEnum::ALL.len()]` MUST
+//!   return every outcome.
 //!
 //! ## Limits
 //!
 //! - Three outcomes only.
 
 /// Every outcome.
-pub fn Fn() -> [super::ActivationOutcomeEnum; 3] {
-	[
-		super::ActivationOutcomeEnum::Completed,
-		super::ActivationOutcomeEnum::Refused,
-		super::ActivationOutcomeEnum::Failed,
-	]
+pub fn Fn() -> [Outcome; Outcome::ALL.len()] {
+	Outcome::ALL.try_into().unwrap()
 }
+
+use super::ActivationOutcomeEnum as Outcome;

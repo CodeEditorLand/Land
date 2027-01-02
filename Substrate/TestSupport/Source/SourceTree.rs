@@ -8,11 +8,17 @@
 //!   directory-name filters behind `Leaves` and the per-test collectors), `Read`
 //!   (each leaf text followed by a newline) and `Trimmed` (the same
 //!   concatenation with leading inner doc comments and attributes dropped).
+//! - `Copy` and `Copy_Directory` own the one file and recursive tree copy
+//!   helpers behind the per-test fixture copies.
 //!
 //! ## Limits
 //!
 //! - One shared Rust reader; JavaScript and TypeScript test targets keep their
 //!   own ESM reader in `Script/Test/lib/source-tree.mjs`.
+
+pub mod Copy;
+
+pub mod Copy_Directory;
 
 pub mod Leaf;
 

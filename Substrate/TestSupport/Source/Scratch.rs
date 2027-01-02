@@ -31,3 +31,5 @@ pub mod Unique;
 pub mod Unique_Dir;
 
 pub mod Write;
+
+pub mod Write_Bytes;

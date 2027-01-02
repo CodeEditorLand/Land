@@ -14,7 +14,7 @@
 /// Product closure that rebuilds and starts one replacement generation.
 pub type Rebuild = std::sync::Arc<
 	dyn Fn() -> std::pin::Pin<
-		Box<dyn std::future::Future<Output = Result<(), String>> + Send>,
+		Box<dyn std::future::Future<Output = Result<(), String>>>,
 	> + Send
 		+ Sync,
 >;

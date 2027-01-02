@@ -2,18 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `Fn() -> [ActivationMachine; 4]` MUST return every machine.
+//! - `Fn() -> [ActivationMachine; ActivationMachine::ALL.len()]` MUST return
+//!   every machine.
 //!
 //! ## Limits
 //!
 //! - Four machines only.
 
 /// Every machine.
-pub fn Fn() -> [super::ActivationMachine; 4] {
-	[
-		super::ActivationMachine::Build,
-		super::ActivationMachine::Runtime,
-		super::ActivationMachine::Dev,
-		super::ActivationMachine::Recovery,
-	]
+pub fn Fn() -> [Machine; Machine::ALL.len()] {
+	Machine::ALL.try_into().unwrap()
 }
+
+use super::ActivationMachine as Machine;

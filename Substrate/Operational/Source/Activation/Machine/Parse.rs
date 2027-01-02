@@ -7,19 +7,9 @@
 //!
 //! ## Limits
 //!
-//! - An unknown name yields `None`.
+//! - An unknown name yields `None`; derived from `ActivationMachine::From_Str`.
 
 /// Parse the variant from its declared literal.
 pub fn Fn(Name: &str) -> Option<super::ActivationMachine> {
-	match Name {
-		"build" => Some(super::ActivationMachine::Build),
-
-		"runtime" => Some(super::ActivationMachine::Runtime),
-
-		"dev" => Some(super::ActivationMachine::Dev),
-
-		"recovery" => Some(super::ActivationMachine::Recovery),
-
-		_ => None,
-	}
+	super::ActivationMachine::From_Str(Name)
 }

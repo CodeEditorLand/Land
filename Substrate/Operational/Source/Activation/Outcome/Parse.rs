@@ -11,15 +11,10 @@
 
 /// Parse an outcome from its lowercase or Debug name.
 pub fn Fn(Name: &str) -> Option<super::ActivationOutcomeEnum> {
-	match Name {
-		"completed" | "Completed" => {
-			Some(super::ActivationOutcomeEnum::Completed)
-		},
-
-		"refused" | "Refused" => Some(super::ActivationOutcomeEnum::Refused),
-
-		"failed" | "Failed" => Some(super::ActivationOutcomeEnum::Failed),
-
-		_ => None,
-	}
+	super::ActivationOutcomeEnum::From_Str(Name).or_else(|| {
+		super::ActivationOutcomeEnum::ALL
+			.iter()
+			.copied()
+			.find(|Each| format!("{:?}", Each) == Name)
+	})
 }

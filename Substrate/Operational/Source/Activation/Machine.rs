@@ -7,7 +7,8 @@
 //!
 //! ## Limits
 //!
-//! - A plain closed enum; `Name`, `Parse` and `All` live in child modules.
+//! - Declared through `Carrier::Define_Closed_Enum!`; `Name`, `Parse` and `All`
+//!   wrap the generated `ALL`/`As_Str`/`From_Str`.
 
 #[path = "Machine/All.rs"]
 pub mod All;
@@ -18,18 +19,11 @@ pub mod Name;
 #[path = "Machine/Parse.rs"]
 pub mod Parse;
 
-/// One of the four machines that may activate a cell.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum ActivationMachine {
-	/// The build/expansion machine.
+::Carrier::Define_Closed_Enum!(
+	ActivationMachine,
+	Labels = ["build", "runtime", "dev", "recovery"],
 	Build,
-
-	/// The product runtime machine.
 	Runtime,
-
-	/// The development/telemetry machine.
 	Dev,
-
-	/// The durable recovery machine.
-	Recovery,
-}
+	Recovery
+);

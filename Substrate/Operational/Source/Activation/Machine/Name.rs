@@ -7,17 +7,9 @@
 //!
 //! ## Limits
 //!
-//! - One literal per variant.
+//! - Derived from `ActivationMachine::As_Str`.
 
 /// The variant's declared literal.
 pub fn Fn(Machine: &super::ActivationMachine) -> &'static str {
-	match Machine {
-		super::ActivationMachine::Build => "build",
-
-		super::ActivationMachine::Runtime => "runtime",
-
-		super::ActivationMachine::Dev => "dev",
-
-		super::ActivationMachine::Recovery => "recovery",
-	}
+	(*Machine).As_Str()
 }

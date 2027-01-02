@@ -7,7 +7,8 @@
 //!
 //! ## Limits
 //!
-//! - A plain closed enum; `Name`, `Parse` and `All` live in child modules.
+//! - Declared through `Carrier::Define_Closed_Enum!`; `Name`, `Parse` and `All`
+//!   wrap the generated `ALL`/`As_Str`/`From_Str`.
 
 #[path = "Outcome/All.rs"]
 pub mod All;
@@ -18,15 +19,10 @@ pub mod Name;
 #[path = "Outcome/Parse.rs"]
 pub mod Parse;
 
-/// The outcome of one invocation.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub enum ActivationOutcomeEnum {
-	/// The invocation completed.
+::Carrier::Define_Closed_Enum!(
+	ActivationOutcomeEnum,
+	Labels = ["completed", "refused", "failed"],
 	Completed,
-
-	/// The invocation was refused by a guard or capability.
 	Refused,
-
-	/// The invocation failed.
-	Failed,
-}
+	Failed
+);

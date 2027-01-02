@@ -7,15 +7,9 @@
 //!
 //! ## Limits
 //!
-//! - One literal per variant.
+//! - Derived from `ActivationOutcomeEnum::As_Str`.
 
 /// The outcome's lowercase name.
 pub fn Fn(Outcome: &super::ActivationOutcomeEnum) -> &'static str {
-	match Outcome {
-		super::ActivationOutcomeEnum::Completed => "completed",
-
-		super::ActivationOutcomeEnum::Refused => "refused",
-
-		super::ActivationOutcomeEnum::Failed => "failed",
-	}
+	(*Outcome).As_Str()
 }
