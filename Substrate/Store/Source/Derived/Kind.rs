@@ -34,6 +34,11 @@ macro_rules! Kind_Rows {
 		}
 
 		impl DerivedKindEnum {
+			/// Canonical store selector key for this kind (`Derived<Name>`).
+			pub fn Selector_Key(&self) -> String {
+				format!("Derived{}", self.Name())
+			}
+
 			/// The kind's stable table label.
 			pub fn Name(&self) -> &'static str {
 				match self {

@@ -26,21 +26,46 @@
 //!   domain/generator/version, canonical keys, folded final key, sorted
 //!   dependencies, policy vocabulary, closed row-kind vocabulary, digest-row
 //!   shapes).
-//! - `Fresh(&Certificate, Root)`: recompute every recorded `File`, `Section`,
-//!   `Directory` and `Glob` input/output digest and report stale, drifted or
-//!   missing rows. Rows are verified in parallel with a bounded worker pool;
-//!   results are sorted and deduplicated deterministically.
-//! - `Fresh_Batch` / `Verify_Artifact_Batch`: verify many certificates in one
-//!   call while preserving input order.
-//! - `Current_Section_Root(Root, Rows, Resolve)`: Merkle section identity over
-//!   the current state of one input/output row section; each leaf is the
-//!   recorded row identity plus the resolved current digest or its
-//!   deterministic missing/empty/unreadable/recorded state, folded through
+//! - `Fresh(&Certificate, Root)` / `Fresh_With(Certificate, Root, Resolve)` /
+//!   `Fresh_With_Session(Certificate, Root, Session)` / `Fresh_Batch` /
+//!   `Verify_Artifact` / `Verify_Artifact_Batch`: the `Certificate::Fresh` owner
+//!   recomputes every recorded `File`, `Section`, `Directory` and `Glob`
+//!   input/output digest through `Certificate::Row_State` and reports stale,
+//!   drifted, missing, unreadable and glob-empty rows. Rows are verified in
+//!   parallel with a bounded worker pool; results are sorted and deduplicated
+//!   deterministically. Closure-taking signatures remain views over
+//!   `Certificate::Resolver` (`Fn_Resolver`); `Fresh_With_Session` routes rows
+//!   through one memoized `Certificate::Session`.
+//! - `Resolver`: the one certificate row-digest resolver contract (`Resolve`,
+//!   certificate-context `Resolve_Row`, composite-glob `Owns_Globs`), with the
+//!   `Fn_Resolver` closure adapter and the `Current_Only` no-custom-row
+//!   resolver. Domain adapters (for example the Maintain Store::Derived
+//!   resolver) implement `Resolver` instead of passing ad-hoc closures.
+//! - `Row_State`: the one row classification and state engine (`Same_Row` with
+//!   zero-byte glob compatibility, `Current_Row`, `Resolve_Current`,
+//!   `Resolve_Current_Row`, `State_Tuple`/`State_Row`) preserving both
+//!   unreadable-digest conventions (`Error_Digest::Bytes` and
+//!   `Error_Digest::Certificate_Error`), the state strings and the
+//!   `Missing`/`BuildOnly`/`Symbolic` rules.
+//! - `Current_Section_Root(Root, Rows, Resolve)`: `Certificate::Current_Section_Root`
+//!   Merkle section identity over the current state of one input/output row
+//!   section through `Row_State` (`Error_Digest::Bytes`), folded through
 //!   `Hosted::Digest::Certificate_Rows` (the `Hosted::Stage::Digest_Rows`
 //!   view). The identity is additional verification state and is never written
 //!   into a certificate.
-//! - `Verify_Artifact(Root, Relative)`: read, `Verify` and `Fresh` one
-//!   checked-in certificate file; the single verifier for provenance gates.
+//! - `Session`: the one memoized `Root` + `Resolver` session owner
+//!   (`Session::Struct`): binds the shared `Hosted::Scan` cache, binds the
+//!   opt-in persistent file-digest policy to the shared Scan family directory,
+//!   memoizes file/directory/glob/section/certificate rows and declared
+//!   input/output rows, and exposes `Fresh_With_Session`.
+//! - `Declared`: generic declared input/output row classification and
+//!   construction over a caller `Vocabulary` (cleaning, pathish and build-only
+//!   policy) and `Source` (file/directory/glob/section digests), with
+//!   `Resolver_Source` wrapping one `Resolver`; `Output_State::Check` is the
+//!   shared declared-output state check.
+//! - `Certificate` keeps the schema, digest-row/stage/invariant/problem
+//!   vocabulary, canonical JSON, parse/read reuse, structural `Verify`, authority
+//!   checks and `Attach`.
 //! - `Check_Generator` / `Verify_Authority`: compare a certificate's
 //!   `Generator` (and optionally `Domain`) with the authoritative producer
 //!   supplied by the caller's ledger or registry.
@@ -48,6 +73,23 @@
 //!   (`Generator`, `Stages`, `Inputs`, `Outputs`, `Invariants`, `Regen`,
 //!   `Policy`, `Metadata`) from a parsed domain certificate onto the engine's
 //!   certificate for the same derivation.
+//!
+//! ## Hierarchy
+//!
+//! - `Resolver`: the row-digest resolver trait, `Fn_Resolver` closure adapter
+//!   and `Current_Only`.
+//! - `Row_State`: `Error_Digest`, `Current_Row`, `Same_Row`,
+//!   `Resolve_Current`/`Resolve_Current_Row`, `State_Tuple`/`State_Row` and the
+//!   `Row_Path`/`Section_Row` helpers (with `Read_Path`).
+//! - `Current_Section_Root`: `With_Resolver`/`Fn` state-row section fold.
+//! - `Fresh`: tasks, freshness findings, `Fn`/`With`/`With_Resolver`/
+//!   `With_Session`/`Batch` and `Artifact`/`Artifact_Batch`.
+//! - `Session`: `Struct` session state with `New`, file/directory/glob/section/
+//!   certificate-row and declared-row memo methods, `Section_Rows`,
+//!   `Fresh_With_Session` and the `Session_Resolver` view.
+//! - `Declared`: `Vocabulary`, `Source`, `Resolver_Source`, `Input`/`Inputs`/
+//!   `Output`; `Output_State`: `State` and `Check`.
+//! - `Test`: the inline unit tests moved to `Certificate/Test.rs`.
 //!
 //! ## Limits
 //!
@@ -350,7 +392,7 @@ impl Problem {
 	}
 }
 
-fn Regen_Of(Certificate: &Certificate) -> &str {
+pub(crate) fn Regen_Of(Certificate: &Certificate) -> &str {
 	match Certificate.Regen.is_empty() {
 		true => "Maintain Provenance",
 
@@ -847,646 +889,6 @@ pub fn Verify(Certificate: &Certificate) -> Vec<Problem> {
 	Problems
 }
 
-fn Read_Path(
-	Root: &Path,
-
-	Path_Text: &str,
-) -> Result<Option<(String, u64)>, String> {
-	let At = Root.join(Path_Text);
-
-	// Metadata-validated SHA-256 of the raw file bytes through the one
-	// `Hosted::Scan::File::Digest_For_Root` engine: the persistent file-digest
-	// owner rooted at the scan-cache family directory when the shared cache is
-	// enabled, and the process stamp cache otherwise. Both return the identical
-	// digest and error contract; the persistent record lets an unchanged
-	// certificate row reuse its digest across runs without reading the file
-	// again.
-	let Digest = crate::Scan::File::Digest_For_Root(Root, &At);
-
-	match Digest {
-		Ok((SHA, Bytes)) => Ok(Some((SHA, Bytes))),
-
-		Err(Why) if Why.kind() == std::io::ErrorKind::NotFound => Ok(None),
-
-		Err(Why) => Err(format!("{Path_Text}: {Why}")),
-	}
-}
-
-/// The file path of one digest row (the part before `#` for Section rows).
-pub(crate) fn Row_Path(Row: &DigestRow) -> &str {
-	if Row.Kind == "Section" {
-		Row.Path
-			.split_once('#')
-			.map(|(Path, _)| Path)
-			.unwrap_or(Row.Path.as_str())
-	} else {
-		Row.Path.as_str()
-	}
-}
-
-#[derive(Clone, Copy)]
-enum Task<'a> {
-	Input(&'a DigestRow),
-
-	Output(&'a DigestRow),
-}
-
-fn Same_Row(Row: &DigestRow, SHA: &str, Bytes: u64) -> bool {
-	// The SHA-256 digest is the freshness authority. `Bytes` is auxiliary
-	// metadata: legacy glob rows recorded `0` as an unspecified byte count, so
-	// zero stays compatible while a non-zero recorded count must match.
-	Row.SHA256 == SHA && (Row.Bytes == 0 || Row.Bytes == Bytes)
-}
-
-enum Current_Row {
-	Digest { SHA: String, Bytes: u64, Label: String },
-
-	Missing { Label: &'static str },
-
-	Glob_Empty,
-
-	Unreadable(String),
-
-	Skipped,
-}
-
-fn Resolve_Current<F>(
-	Row: &DigestRow,
-
-	Root: &Path,
-
-	Resolve: &F,
-) -> Current_Row
-where
-	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync, {
-	if !matches!(Row.Kind.as_str(), "File" | "Section" | "Directory" | "Glob") {
-		return Current_Row::Skipped;
-	}
-
-	// A generator may own a digest convention that is not the canonical tree
-	// row stream (for example a composite JSON digest over selected files).
-	// The caller's resolver answers those rows; `None` falls through to the
-	// canonical `Hosted::Digest::Tree` verification below.
-	if let Some(Custom) = Resolve(Row, Root) {
-		return match Custom {
-			Ok((SHA, Bytes)) => {
-				Current_Row::Digest {
-					SHA,
-
-					Bytes,
-
-					Label: Row.Kind.to_ascii_lowercase(),
-				}
-			},
-
-			Err(Why) => Current_Row::Unreadable(Why),
-		};
-	}
-
-	match Row.Kind.as_str() {
-		"File" | "Section" => {
-			match Read_Path(Root, Row_Path(Row)) {
-				Ok(Some((SHA, Bytes))) => {
-					Current_Row::Digest {
-						SHA,
-
-						Bytes,
-
-						Label: String::from("file"),
-					}
-				},
-
-				Ok(None) => Current_Row::Missing { Label: "file" },
-
-				Err(Why) => Current_Row::Unreadable(Why),
-			}
-		},
-
-		"Directory" => {
-			let Full = Root.join(&Row.Path);
-
-			if !Full.is_dir() {
-				return Current_Row::Missing { Label: "directory" };
-			}
-
-			match crate::Digest::Tree::Directory(&Full) {
-				Ok((SHA, Bytes)) => {
-					Current_Row::Digest {
-						SHA,
-
-						Bytes,
-
-						Label: String::from("directory"),
-					}
-				},
-
-				Err(Why) => Current_Row::Unreadable(Why),
-			}
-		},
-
-		"Glob" => {
-			match crate::Digest::Tree::Glob(Root, &Row.Path) {
-				Ok((SHA, Bytes)) if SHA.is_empty() => Current_Row::Glob_Empty,
-
-				Ok((SHA, Bytes)) => {
-					Current_Row::Digest {
-						SHA,
-
-						Bytes,
-
-						Label: String::from("glob"),
-					}
-				},
-
-				Err(Why) => Current_Row::Unreadable(Why),
-			}
-		},
-
-		_ => Current_Row::Skipped,
-	}
-}
-
-/// Canonical state row of one certificate digest row for Merkle section
-/// identities: the recorded row identity plus the current digest, or a
-/// deterministic missing/empty/unreadable/recorded state.
-fn Current_State_Row<F>(
-	Row: &DigestRow,
-
-	Root: &Path,
-
-	Resolve: &F,
-) -> DigestRow
-where
-	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync, {
-	let (State, SHA256, Bytes) = match Resolve_Current(Row, Root, Resolve) {
-		Current_Row::Digest { SHA, Bytes, .. } => ("Current", SHA, Bytes),
-
-		Current_Row::Missing { .. } => ("Missing", String::new(), 0),
-
-		Current_Row::Glob_Empty => ("Empty", String::new(), 0),
-
-		Current_Row::Unreadable(Why) => {
-			("Unreadable", crate::Digest::Bytes::Fn(Why.as_bytes()), 0)
-		},
-
-		Current_Row::Skipped => ("Recorded", Row.SHA256.clone(), Row.Bytes),
-	};
-
-	DigestRow {
-		Path: Row.Path.clone(),
-
-		Kind: format!("{}\u{1f}{State}", Row.Kind),
-
-		SHA256,
-
-		Bytes,
-
-		Policy: Row.Policy.clone(),
-	}
-}
-
-/// Merkle section root over the current state of one certificate input or
-/// output section: each leaf is the canonical state row of one recorded
-/// certificate row (recorded identity plus the resolved current digest or
-/// its deterministic missing/empty/unreadable/recorded state), folded
-/// through `Hosted::Digest::Certificate_Rows` (the `Hosted::Stage::Digest_Rows`
-/// view). An unchanged section keeps its exact
-/// root; any changed byte, path, kind, policy or read state changes it. This
-/// is an additional verification identity and is never written into a
-/// certificate.
-pub fn Current_Section_Root<F>(
-	Root: &Path,
-
-	Rows: &[DigestRow],
-
-	Resolve: &F,
-) -> String
-where
-	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync, {
-	let States: Vec<DigestRow> = crate::Execution::Parallel::Parallel_Map(
-		Rows,
-		crate::Execution::Worker::Derivation_Workers(),
-		|_, Row| Current_State_Row(Row, Root, Resolve),
-	);
-
-	crate::Digest::Certificate_Rows::Fn(&States)
-}
-
-fn Verify_Task<F>(
-	Task: Task<'_>,
-
-	Root: &Path,
-
-	Regen: &str,
-
-	Resolve: &F,
-) -> Option<Problem>
-where
-	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync, {
-	let (Row, Is_Input) = match Task {
-		Task::Input(Row) => (Row, true),
-
-		Task::Output(Row) => (Row, false),
-	};
-
-	let Build_Only = !Is_Input && Row.Policy == "BuildOnly";
-
-	let (Subject, Missing_Code, Drift_Code, Unreadable_Code) = match Is_Input {
-		true => ("input", "MissingInput", "StaleInput", "UnreadableInput"),
-
-		false => {
-			("output", "MissingOutput", "DriftedOutput", "UnreadableOutput")
-		},
-	};
-
-	let Drift = |Kind: &str, SHA: &str, Bytes: u64| {
-		Problem::New(
-			Drift_Code,
-			&Row.Path,
-			format!(
-				"{Subject} {Kind} `{}`: recorded {} ({} bytes) now {} ({} \
-				 bytes)",
-				Row.Path, Row.SHA256, Row.Bytes, SHA, Bytes
-			),
-			Regen,
-		)
-	};
-
-	let Missing = |Kind: &str| {
-		if Build_Only {
-			None
-		} else {
-			Some(Problem::New(
-				Missing_Code,
-				&Row.Path,
-				format!(
-					"{Subject} {Kind} `{}` is missing (recorded {})",
-					Row.Path, Row.SHA256
-				),
-				Regen,
-			))
-		}
-	};
-
-	match Resolve_Current(Row, Root, Resolve) {
-		Current_Row::Skipped => None,
-
-		Current_Row::Digest { SHA, Bytes, Label } => {
-			match Same_Row(Row, &SHA, Bytes) {
-				true => None,
-
-				false => Some(Drift(&Label, &SHA, Bytes)),
-			}
-		},
-
-		Current_Row::Missing { Label } => Missing(Label),
-
-		Current_Row::Unreadable(Why) => {
-			Some(Problem::New(Unreadable_Code, &Row.Path, Why, Regen))
-		},
-
-		Current_Row::Glob_Empty => {
-			if Row.SHA256.is_empty() && Row.Bytes == 0 {
-				None
-			} else if Build_Only {
-				None
-			} else {
-				Some(Problem::New(
-					Drift_Code,
-					&Row.Path,
-					format!(
-						"{Subject} glob `{}`: recorded {} ({} bytes) now \
-						 matches nothing",
-						Row.Path, Row.SHA256, Row.Bytes
-					),
-					Regen,
-				))
-			}
-		},
-	}
-}
-
-/// Recompute every recorded `File`, `Section`, `Directory` and `Glob` digest
-/// below `Root` and report stale, drifted or missing rows. Rows are verified
-/// in parallel; the returned problems are sorted and deduplicated.
-pub fn Fresh(Certificate: &Certificate, Root: &Path) -> Vec<Problem> {
-	Fresh_With(Certificate, Root, |_, _| None)
-}
-
-/// `Fresh` with a caller-supplied digest resolver for rows whose digest
-/// convention is owned by the generator instead of `Hosted::Digest::Tree`.
-///
-/// `Resolve(Row, Root)` returns `Some(Ok((SHA256, Bytes)))` for a row the
-/// caller owns, `Some(Err(message))` when that custom digest cannot be
-/// computed, or `None` to let the canonical verifier handle the row.
-/// Collect one certificate's digest tasks and static missing-row problems.
-fn Fresh_Tasks<'a>(
-	Certificate: &'a Certificate,
-
-	Regen: &str,
-
-	Tasks: &mut Vec<Task<'a>>,
-
-	Problems: &mut Vec<Problem>,
-) {
-	for Row in &Certificate.Inputs {
-		match Row.Kind.as_str() {
-			"File" | "Section" | "Directory" | "Glob" => {
-				Tasks.push(Task::Input(Row));
-			},
-
-			"Missing" => {
-				Problems.push(Problem::New(
-					"MissingInput",
-					&Row.Path,
-					format!("input `{}` is missing", Row.Path),
-					Regen,
-				))
-			},
-
-			_ => {},
-		}
-	}
-
-	for Row in &Certificate.Outputs {
-		match Row.Kind.as_str() {
-			"File" | "Section" | "Directory" | "Glob" => {
-				Tasks.push(Task::Output(Row));
-			},
-
-			"Missing" => {
-				if Row.Policy != "BuildOnly" {
-					Problems.push(Problem::New(
-						"MissingOutput",
-						&Row.Path,
-						format!("output `{}` is missing", Row.Path),
-						Regen,
-					));
-				}
-			},
-
-			_ => {},
-		}
-	}
-}
-
-pub fn Fresh_With<F>(
-	Certificate: &Certificate,
-
-	Root: &Path,
-
-	Resolve: F,
-) -> Vec<Problem>
-where
-	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync, {
-	let Regen = Regen_Of(Certificate);
-
-	let mut Problems: Vec<Problem> = Vec::new();
-
-	let mut Tasks: Vec<Task<'_>> = Vec::new();
-
-	Fresh_Tasks(Certificate, Regen, &mut Tasks, &mut Problems);
-
-	let Results = crate::Execution::Parallel::Parallel_Map(
-		&Tasks,
-		crate::Execution::Worker::Derivation_Workers(),
-		|_, Task| Verify_Task(*Task, Root, Regen, &Resolve),
-	);
-
-	Problems.extend(Results.into_iter().flatten());
-
-	Problems.sort();
-
-	Problems.dedup();
-
-	Problems
-}
-
-/// Verify freshness for many certificates in input order.
-pub fn Fresh_Batch(
-	Certificates: &[&Certificate],
-
-	Root: &Path,
-) -> Vec<Vec<Problem>> {
-	let Regens: Vec<&str> =
-		Certificates.iter().map(|Each| Regen_Of(Each)).collect();
-
-	let mut Per_Cert_Tasks: Vec<Vec<Task<'_>>> = Vec::new();
-
-	let mut Problems: Vec<Vec<Problem>> = Vec::new();
-
-	for (Certificate, Regen) in Certificates.iter().zip(Regens.iter()) {
-		let mut Tasks: Vec<Task<'_>> = Vec::new();
-
-		let mut Static: Vec<Problem> = Vec::new();
-
-		Fresh_Tasks(Certificate, Regen, &mut Tasks, &mut Static);
-
-		Per_Cert_Tasks.push(Tasks);
-
-		Problems.push(Static);
-	}
-
-	// Verify every certificate's rows in one bounded pass instead of one
-	// worker team per certificate; results are regrouped per certificate in
-	// input order and sorted/deduplicated exactly like Fresh_With.
-	let Flat: Vec<(usize, Task<'_>)> = Per_Cert_Tasks
-		.iter()
-		.enumerate()
-		.flat_map(|(Index, Tasks)| Tasks.iter().map(move |Task| (Index, *Task)))
-		.collect();
-
-	let Resolve = |_: &DigestRow,
-
-	               _: &Path|
-	 -> Option<Result<(String, u64), String>> { None };
-
-	let Results = crate::Execution::Parallel::Parallel_Map(
-		&Flat,
-		crate::Execution::Worker::Derivation_Workers(),
-		|_, (Index, Task)| {
-			(*Index, Verify_Task(*Task, Root, Regens[*Index], &Resolve))
-		},
-	);
-
-	for (Index, Found) in Results {
-		if let Some(Found) = Found {
-			Problems[Index].push(Found);
-		}
-	}
-
-	for Each in &mut Problems {
-		Each.sort();
-
-		Each.dedup();
-	}
-
-	Problems
-}
-
-/// Read, structurally verify and freshness-check one checked-in certificate.
-///
-/// # Errors
-///
-/// Returns a message when the certificate file is missing or malformed.
-pub fn Verify_Artifact(
-	Root: &Path,
-
-	Relative: &str,
-) -> Result<Vec<Problem>, String> {
-	let Certificate = Read(Root, Relative)?;
-
-	let mut Problems = Verify(&Certificate);
-
-	Problems.extend(Fresh(&Certificate, Root));
-
-	Problems.sort();
-
-	Problems.dedup();
-
-	Ok(Problems)
-}
-
-/// Read, structurally verify and freshness-check many checked-in certificates
-/// in parallel; results keep the input order.
-pub fn Verify_Artifact_Batch(
-	Root: &Path,
-
-	Relatives: &[&str],
-) -> Vec<Result<Vec<Problem>, String>> {
-	let Items: Vec<String> =
-		Relatives.iter().map(|Each| (*Each).to_string()).collect();
-
-	// Read and structurally verify every certificate concurrently, then verify
-	// all readable certificates' digest rows in one bounded worker pass
-	// instead of spawning a nested worker team per certificate.
-	let Loaded: Vec<Result<(Certificate, Vec<Problem>), String>> =
-		crate::Execution::Parallel::Parallel_Map(
-			&Items,
-			crate::Execution::Worker::Derivation_Workers(),
-			|_, Relative| {
-				let Certificate = Read(Root, Relative)?;
-
-				let Problems = Verify(&Certificate);
-
-				Ok((Certificate, Problems))
-			},
-		);
-
-	let mut Certificates: Vec<Option<Certificate>> =
-		Vec::with_capacity(Loaded.len());
-
-	let mut Problems: Vec<Vec<Problem>> = Vec::with_capacity(Loaded.len());
-
-	let mut Failed: Vec<Option<String>> = Vec::with_capacity(Loaded.len());
-
-	for Each in Loaded {
-		match Each {
-			Ok((Certificate, Structural)) => {
-				Certificates.push(Some(Certificate));
-
-				Problems.push(Structural);
-
-				Failed.push(None);
-			},
-
-			Err(Why) => {
-				Certificates.push(None);
-
-				Problems.push(Vec::new());
-
-				Failed.push(Some(Why));
-			},
-		}
-	}
-
-	let Regens: Vec<Option<String>> = Certificates
-		.iter()
-		.map(|Each| {
-			Each.as_ref().map(|Certificate| Regen_Of(Certificate).to_string())
-		})
-		.collect();
-
-	let Fresh: Vec<(usize, Option<Problem>)> = {
-		let mut Per_Cert_Tasks: Vec<Vec<Task<'_>>> = Vec::new();
-
-		let mut Cert_Index: Vec<usize> = Vec::new();
-
-		for (Index, Certificate) in Certificates.iter().enumerate() {
-			let Some(Certificate) = Certificate else {
-				continue;
-			};
-
-			let Regen = Regens[Index].as_deref().unwrap_or("");
-
-			let mut Tasks: Vec<Task<'_>> = Vec::new();
-
-			let mut Static: Vec<Problem> = Vec::new();
-
-			Fresh_Tasks(Certificate, Regen, &mut Tasks, &mut Static);
-
-			Problems[Index].extend(Static);
-
-			Per_Cert_Tasks.push(Tasks);
-
-			Cert_Index.push(Index);
-		}
-
-		let Flat: Vec<(usize, Task<'_>)> = Per_Cert_Tasks
-			.iter()
-			.zip(Cert_Index.iter())
-			.flat_map(|(Tasks, Index)| {
-				Tasks.iter().map(move |Task| (*Index, *Task))
-			})
-			.collect();
-
-		let Resolve =
-			|_: &DigestRow,
-
-			 _: &Path|
-			 -> Option<Result<(String, u64), String>> { None };
-
-		crate::Execution::Parallel::Parallel_Map(
-			&Flat,
-			crate::Execution::Worker::Derivation_Workers(),
-			|_, (Index, Task)| {
-				let Regen = Regens[*Index].as_deref().unwrap_or("");
-
-				(*Index, Verify_Task(*Task, Root, Regen, &Resolve))
-			},
-		)
-	};
-
-	for (Index, Found) in Fresh {
-		if let Some(Found) = Found {
-			Problems[Index].push(Found);
-		}
-	}
-
-	let mut Out: Vec<Result<Vec<Problem>, String>> =
-		Vec::with_capacity(Problems.len());
-
-	let mut Problem_Iter = Problems.into_iter();
-
-	for Why in Failed {
-		let mut Each = Problem_Iter.next().unwrap_or_default();
-
-		match Why {
-			Some(Why) => Out.push(Err(Why)),
-
-			None => {
-				Each.sort();
-
-				Each.dedup();
-
-				Out.push(Ok(Each));
-			},
-		}
-	}
-
-	Out
-}
-
 /// Copy the provenance fields from a parsed domain certificate onto the
 /// engine certificate of the same derivation.
 pub fn Attach(Target: &mut Certificate, Source: &Certificate) {
@@ -1507,172 +909,35 @@ pub fn Attach(Target: &mut Certificate, Source: &Certificate) {
 	Target.Metadata = Source.Metadata.clone();
 }
 
+pub mod Current_Section_Root;
+
+pub mod Declared;
+
+pub mod Fresh;
+
+pub mod Output_State;
+
+#[path = "Certificate/Resolver.rs"]
+mod Resolver_Impl;
+
+pub use Resolver_Impl::{Current_Only, Fn_Resolver, Resolver};
+
+pub mod Row_State;
+
+pub mod Session;
+
+pub use Current_Section_Root::Fn as Current_Section_Root;
+
+pub use Fresh::{
+	Artifact as Verify_Artifact,
+	Artifact_Batch as Verify_Artifact_Batch,
+	Batch as Fresh_Batch,
+	Fn as Fresh,
+	With as Fresh_With,
+	With_Session as Fresh_With_Session,
+};
+
+pub(crate) use Row_State::Row_Path;
+
 #[cfg(test)]
-mod Test {
-	use super::*;
-
-	struct Temp {
-		Root: std::path::PathBuf,
-	}
-
-	impl Temp {
-		fn Create(Label: &str) -> Self {
-			static NEXT: std::sync::atomic::AtomicUsize =
-				std::sync::atomic::AtomicUsize::new(0);
-
-			let Root = std::env::temp_dir().join(format!(
-				"hosted-certificate-{Label}-{}-{}",
-				std::process::id(),
-				NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed)
-			));
-
-			let _ = std::fs::remove_dir_all(&Root);
-
-			std::fs::create_dir_all(&Root).expect("create temporary root");
-
-			Temp { Root }
-		}
-	}
-
-	impl Drop for Temp {
-		fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.Root); }
-	}
-
-	#[test]
-	fn Read_Reuses_Valid_Certificate_And_Preserves_Invalid_Errors() {
-		let Temp = Temp::Create("read");
-
-		let Root = &Temp.Root;
-
-		let Input_Key = crate::Derivation::Key::Of(&[b"read-test".as_slice()]);
-
-		let Output_Key = crate::Derivation::Machine::Fold_Key(&Input_Key, &[]);
-
-		let Cert = Certificate {
-			Schema: Schema.to_string(),
-
-			Machine: crate::Derivation::MachineVersion.to_string(),
-
-			Domain: String::from("Maintain.Test"),
-
-			Generator: String::from("Maintain Test"),
-
-			Version: String::from("test/1"),
-
-			Input: Input_Key,
-
-			Key: Output_Key,
-
-			Dependencies: Vec::new(),
-
-			Stages: Vec::new(),
-
-			Inputs: Vec::new(),
-
-			Outputs: Vec::new(),
-
-			Findings: Vec::new(),
-
-			Invariants: Vec::new(),
-
-			Regen: String::from("Maintain Test"),
-
-			Policy: String::from("CheckedIn"),
-
-			Metadata: Default::default(),
-		};
-
-		let Text = JSON(&Cert).expect("render certificate");
-
-		std::fs::write(Root.join("Cert.json"), &Text)
-			.expect("write certificate");
-
-		assert_eq!(Read(Root, "Cert.json").expect("read certificate"), Cert);
-
-		std::fs::write(Root.join("Bad.json"), "{ not json")
-			.expect("write invalid certificate");
-
-		let Invalid = Read(Root, "Bad.json").expect_err("invalid certificate");
-
-		assert!(Invalid.contains("certificate"), "{Invalid}");
-
-		let Missing =
-			Read(Root, "Absent.json").expect_err("missing certificate");
-
-		assert!(Missing.contains("Absent.json"), "{Missing}");
-	}
-
-	#[test]
-	fn Track_Current_Section_Root_For_Unchanged_Changed_And_Removed_Rows() {
-		let Temp = Temp::Create("section-root");
-
-		let Root = &Temp.Root;
-
-		std::fs::write(Root.join("Input.txt"), "one\n").expect("write input");
-
-		std::fs::create_dir_all(Root.join("Tree")).expect("create tree");
-
-		std::fs::write(Root.join("Tree/Child.txt"), "child\n")
-			.expect("write child");
-
-		let Rows = vec![
-			DigestRow::From_File(Root, "Input.txt").expect("file row"),
-			DigestRow::From_Directory(Root, "Tree").expect("directory row"),
-			DigestRow {
-				Path: String::from("Custom"),
-
-				Kind: String::from("File"),
-
-				SHA256: String::from("aa"),
-
-				Bytes: 1,
-
-				Policy: String::new(),
-			},
-		];
-
-		let Resolve = |Row: &DigestRow,
-
-		               _: &Path|
-		 -> Option<Result<(String, u64), String>> {
-			match Row.Path.as_str() {
-				"Custom" => Some(Ok((String::from("bb"), 2))),
-
-				_ => None,
-			}
-		};
-
-		let First = Current_Section_Root(Root, &Rows, &Resolve);
-
-		assert_eq!(First, Current_Section_Root(Root, &Rows, &Resolve));
-
-		// A changed file row changes the section root.
-		std::fs::write(Root.join("Input.txt"), "two\n").expect("change input");
-
-		assert_ne!(First, Current_Section_Root(Root, &Rows, &Resolve));
-
-		std::fs::write(Root.join("Input.txt"), "one\n").expect("restore input");
-
-		assert_eq!(First, Current_Section_Root(Root, &Rows, &Resolve));
-
-		// A removed directory child changes the section root.
-		std::fs::remove_file(Root.join("Tree/Child.txt"))
-			.expect("remove child");
-
-		assert_ne!(First, Current_Section_Root(Root, &Rows, &Resolve));
-
-		// A resolver-owned row's current digest changes the section root.
-		let Other_Resolve = |Row: &DigestRow,
-
-		                     _: &Path|
-		 -> Option<Result<(String, u64), String>> {
-			match Row.Path.as_str() {
-				"Custom" => Some(Ok((String::from("cc"), 2))),
-
-				_ => None,
-			}
-		};
-
-		assert_ne!(First, Current_Section_Root(Root, &Rows, &Other_Resolve));
-	}
-}
+mod Test;

@@ -7,9 +7,36 @@ macro_rules! Table_Pairs {
 	};
 }
 
+/// One row per declared derived table: the callback runs over the single
+/// `Define_Derived_Kind_Table!` declaration, so this test cannot drift from the
+/// derived table list.
+macro_rules! Derived_Pairs {
+	($(
+		$Variant:ident {
+			$($Rest:tt)*
+		}
+	),* $(,)?) => {
+		fn Derived_Tables() -> Vec<(
+			&'static str,
+			redb::TableDefinition<'static, &'static str, &'static [u8]>,
+		)> {
+			vec![
+				$(
+					(
+						concat!("Derived", stringify!($Variant)),
+						Tabular::Storage::Table::Derived::$Variant::Const
+					)
+				),*
+			]
+		}
+	};
+}
+
+Tabular::Define_Derived_Kind_Table!(Derived_Pairs);
+
 #[test]
 fn Fn() {
-	let Tables: Vec<(
+	let mut Tables: Vec<(
 		&str,
 		redb::TableDefinition<'static, &'static str, &'static [u8]>,
 	)> = Table_Pairs![
@@ -340,84 +367,6 @@ fn Fn() {
 		(S2Link, Tabular::Storage::Table::S2::Cell::S2Link::Const),
 
 		(
-			DerivedDecisionPolicy,
-
-			Tabular::Storage::Table::Derived::DecisionPolicy::Const
-		),
-
-		(
-			DerivedStateAuthority,
-
-			Tabular::Storage::Table::Derived::StateAuthority::Const
-		),
-
-		(
-			DerivedCrossLanguage,
-
-			Tabular::Storage::Table::Derived::CrossLanguage::Const
-		),
-
-		(
-			DerivedMainThreadProtocol,
-
-			Tabular::Storage::Table::Derived::MainThreadProtocol::Const
-		),
-
-		(
-			DerivedConfigurationModel,
-
-			Tabular::Storage::Table::Derived::ConfigurationModel::Const
-		),
-
-		(
-			DerivedFeatureGraph,
-
-			Tabular::Storage::Table::Derived::FeatureGraph::Const
-		),
-
-		(
-			DerivedKnowledgeDCEPlan,
-
-			Tabular::Storage::Table::Derived::KnowledgeDCEPlan::Const
-		),
-
-		(
-			DerivedKnowledgeDCEState,
-
-			Tabular::Storage::Table::Derived::KnowledgeDCEState::Const
-		),
-
-		(
-			DerivedProvenanceLedger,
-
-			Tabular::Storage::Table::Derived::ProvenanceLedger::Const
-		),
-
-		(
-			DerivedIdentifierVocabulary,
-
-			Tabular::Storage::Table::Derived::IdentifierVocabulary::Const
-		),
-
-		(
-			DerivedContributionRegistry,
-
-			Tabular::Storage::Table::Derived::ContributionRegistry::Const
-		),
-
-		(
-			DerivedGenerationRegistry,
-
-			Tabular::Storage::Table::Derived::GenerationRegistry::Const
-		),
-
-		(
-			DerivedProtocol,
-
-			Tabular::Storage::Table::Derived::Protocol::Const
-		),
-
-		(
 			UpstreamConstant,
 
 			Tabular::Storage::Table::Upstream::Constant::Const
@@ -628,12 +577,6 @@ fn Fn() {
 		),
 
 		(
-			DerivedContainer,
-
-			Tabular::Storage::Table::Derived::Container::Const
-		),
-
-		(
 			KnowledgeContainer,
 
 			Tabular::Storage::Table::Knowledge::Container::Const
@@ -675,12 +618,9 @@ fn Fn() {
 			Tabular::Storage::Table::Knowledge::ContainerMeasurement::Const
 		),
 
-		(
-			DerivedSourceInventory,
-
-			Tabular::Storage::Table::Derived::SourceInventory::Const
-		),
 	];
+
+	Tables.extend(Derived_Tables());
 
 	let mut Seen = BBTreeSet::new();
 
