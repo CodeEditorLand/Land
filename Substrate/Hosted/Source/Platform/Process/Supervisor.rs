@@ -56,61 +56,22 @@
 //!   `Native::Terminate_Tree::Fn` as the fallback.
 //! - Native targets only; no product or Element names live here.
 //!
-//! Schema index: this file declares its children; the sibling child modules
-//! re-export their items below, and `Runtime` is the nameless leaf tree.
+//! Schema index: this file declares its child leaves directly (no legacy
+//! `#[path]` or `pub use` facades); each child module owns its items at its
+//! path-qualified leaf location and `Runtime` is the nameless leaf tree.
 
-#[path = "Supervisor/Child_Specification.rs"]
-mod Child_Specification_Impl;
+pub mod Child_Specification;
 
-pub use Child_Specification_Impl::ChildSpecification;
+pub mod Log_Record;
 
-#[path = "Supervisor/Log_Record.rs"]
-mod Log_Record_Impl;
+pub mod Readiness_Probe;
 
-pub use Log_Record_Impl::{Log_Record, Log_Stream};
-pub(crate) use Log_Record_Impl::{Flush_Log_Pending, Push_Log_Chunk};
+pub mod Respawn;
 
-#[path = "Supervisor/Readiness_Probe.rs"]
-mod Readiness_Probe_Impl;
+pub mod Restart_Policy;
 
-pub use Readiness_Probe_Impl::{
-	Parse_HTTP_URL,
-	Parse_Status_Code,
-	Probe_HTTP,
-	Readiness_Failure,
-	Readiness_Probe,
-};
+pub mod Supervisor_Event;
 
-#[path = "Supervisor/Restart_Policy.rs"]
-mod Restart_Policy_Impl;
-
-pub use Restart_Policy_Impl::{
-	Restart_Begin,
-	Restart_Decision,
-	Restart_Policy,
-	Restart_Refusal,
-};
-
-#[path = "Supervisor/Supervisor_Event.rs"]
-mod Supervisor_Event_Impl;
-
-pub use Supervisor_Event_Impl::{Event_Sink, Supervisor_Event};
-
-#[path = "Supervisor/Supervisor_State.rs"]
-mod Supervisor_State_Impl;
-
-pub use Supervisor_State_Impl::{
-	Exit_Facts,
-	Phase,
-	Readiness_State,
-	Supervisor_Snapshot,
-	Supervisor_State,
-};
-
-#[path = "Supervisor/Respawn.rs"]
-mod Respawn_Impl;
-
-pub use Respawn_Impl::{Rebuild, Respawn_Skip};
-pub(crate) use Supervisor_State_Impl::Stop_Effect;
+pub mod Supervisor_State;
 
 pub mod Runtime;

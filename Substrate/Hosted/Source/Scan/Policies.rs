@@ -13,19 +13,22 @@
 //!   root exclusions and error policy.
 //! - `Policy::Name` / `Policy::All`: stable policy names and declaration order.
 //! - `Extension_Policy`: the closed set of purpose-named file-extension policies
-//!   (`Integrity_Source`, `Webview_Source`). `Extension_Policy::Extensions`
+//!   (`Integrity_Source`, `Client_Source`, `Client_Astro_Source`,
+//!   `Client_Runtime_Source`, `Webview_Source`). `Extension_Policy::Extensions`
 //!   returns the exact bare extensions (without the leading dot) for
 //!   `ScanOptionsRow::Extensions`, matched against the final path extension;
 //!   `Extension_Policy::Suffixes` returns the exact dotted file-name suffixes
-//!   for `ScanOptionsRow::Suffixes`, matched with `ends_with`. A policy is
-//!   expressed in exactly one representation; the other method returns an
-//!   empty slice. `Name` / `All` mirror the skip policy table.
+//!   for `ScanOptionsRow::Suffixes` and validator-local dotted-suffix walk
+//!   options, matched with `ends_with`. A policy is expressed in exactly one
+//!   representation; the other method returns an empty slice. `Name` / `All`
+//!   mirror the skip policy table.
 //! - `MUST` preserve the exact skip sets and extension lists callers used before
 //!   consolidation; policy names describe scan intent, never a product or
 //!   Element name. Extension policies never claim one universal list:
 //!   validation, format-integrity scanning, webview scanning, formatter
 //!   ownership and language detection are separate facts and keep their own
-//!   policies (or stay local when single-consumer).
+//!   policies (or stay local when single-consumer); client validation scans
+//!   use the dotted `Client_*` policies.
 //!
 //! ## Limits
 //!
@@ -237,6 +240,21 @@ pub enum Extension_Policy {
 	/// source: dotted file-name suffixes for `ScanOptionsRow::Suffixes`.
 	Integrity_Source,
 
+	/// Client source trees scanned for compile-time define and environment
+	/// constraints (no Astro components): dotted file-name suffixes for
+	/// `ScanOptionsRow::Suffixes`.
+	Client_Source,
+
+	/// Client source trees that include Astro components, scanned for
+	/// compile-time define and environment constraints: dotted file-name
+	/// suffixes for `ScanOptionsRow::Suffixes`.
+	Client_Astro_Source,
+
+	/// Client runtime modules scanned for forbidden runtime TypeScript
+	/// compile/parse APIs, including Astro components: dotted file-name
+	/// suffixes for `ScanOptionsRow::Suffixes`.
+	Client_Runtime_Source,
+
 	/// Authored source scanned for webview plugin usage: bare exact extensions
 	/// for `ScanOptionsRow::Extensions`.
 	Webview_Source,
@@ -244,6 +262,15 @@ pub enum Extension_Policy {
 
 const INTEGRITY_SOURCE_SUFFIXES: &[&str] = &[
 	".rs", ".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs",
+];
+
+const CLIENT_SOURCE_SUFFIXES: &[&str] = &[".ts", ".tsx", ".js", ".jsx", ".mjs"];
+
+const CLIENT_ASTRO_SOURCE_SUFFIXES: &[&str] =
+	&[".ts", ".tsx", ".js", ".jsx", ".mjs", ".astro"];
+
+const CLIENT_RUNTIME_SOURCE_SUFFIXES: &[&str] = &[
+	".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".astro",
 ];
 
 const WEBVIEW_SOURCE_EXTENSIONS: &[&str] = &[
@@ -254,6 +281,9 @@ impl Extension_Policy {
 	/// Every extension policy in declaration order.
 	pub const ALL: &'static [Extension_Policy] = &[
 		Extension_Policy::Integrity_Source,
+		Extension_Policy::Client_Source,
+		Extension_Policy::Client_Astro_Source,
+		Extension_Policy::Client_Runtime_Source,
 		Extension_Policy::Webview_Source,
 	];
 
@@ -264,6 +294,9 @@ impl Extension_Policy {
 	pub const fn Name(self) -> &'static str {
 		match self {
 			Extension_Policy::Integrity_Source => "integrity-source",
+			Extension_Policy::Client_Source => "client-source",
+			Extension_Policy::Client_Astro_Source => "client-astro-source",
+			Extension_Policy::Client_Runtime_Source => "client-runtime-source",
 			Extension_Policy::Webview_Source => "webview-source",
 		}
 	}
@@ -274,6 +307,9 @@ impl Extension_Policy {
 	pub const fn Extensions(self) -> &'static [&'static str] {
 		match self {
 			Extension_Policy::Integrity_Source => &[],
+			Extension_Policy::Client_Source => &[],
+			Extension_Policy::Client_Astro_Source => &[],
+			Extension_Policy::Client_Runtime_Source => &[],
 			Extension_Policy::Webview_Source => WEBVIEW_SOURCE_EXTENSIONS,
 		}
 	}
@@ -283,6 +319,11 @@ impl Extension_Policy {
 	pub const fn Suffixes(self) -> &'static [&'static str] {
 		match self {
 			Extension_Policy::Integrity_Source => INTEGRITY_SOURCE_SUFFIXES,
+			Extension_Policy::Client_Source => CLIENT_SOURCE_SUFFIXES,
+			Extension_Policy::Client_Astro_Source => CLIENT_ASTRO_SOURCE_SUFFIXES,
+			Extension_Policy::Client_Runtime_Source => {
+				CLIENT_RUNTIME_SOURCE_SUFFIXES
+			},
 			Extension_Policy::Webview_Source => &[],
 		}
 	}
@@ -413,6 +454,56 @@ mod Test {
 		);
 
 		assert_eq!(
+			Extension_Policy::Client_Source.Suffixes(),
+			&[".ts", ".tsx", ".js", ".jsx", ".mjs"][..]
+		);
+
+		assert!(Extension_Policy::Client_Source.Extensions().is_empty());
+
+		assert!(
+			Extension_Policy::Client_Source
+				.Suffixes()
+				.iter()
+				.all(|Each| Each.starts_with('.') && Each.len() > 1)
+		);
+
+		assert_eq!(
+			Extension_Policy::Client_Astro_Source.Suffixes(),
+			&[".ts", ".tsx", ".js", ".jsx", ".mjs", ".astro"][..]
+		);
+
+		assert!(
+			Extension_Policy::Client_Astro_Source
+				.Extensions()
+				.is_empty()
+		);
+
+		assert!(
+			Extension_Policy::Client_Astro_Source
+				.Suffixes()
+				.iter()
+				.all(|Each| Each.starts_with('.') && Each.len() > 1)
+		);
+
+		assert_eq!(
+			Extension_Policy::Client_Runtime_Source.Suffixes(),
+			&[".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".astro"][..]
+		);
+
+		assert!(
+			Extension_Policy::Client_Runtime_Source
+				.Extensions()
+				.is_empty()
+		);
+
+		assert!(
+			Extension_Policy::Client_Runtime_Source
+				.Suffixes()
+				.iter()
+				.all(|Each| Each.starts_with('.') && Each.len() > 1)
+		);
+
+		assert_eq!(
 			Extension_Policy::Webview_Source.Extensions(),
 			&[
 				"ts", "tsx", "cts", "js", "mjs", "cjs", "astro", "html",
@@ -445,6 +536,7 @@ mod Test {
 
 		for Name in [
 			"a.rs", "b.ts", "c.mts", "d.astro", "e.html", "f.md", "g.txt",
+			"h.cjs", "i.jsx", "j.mjs",
 		] {
 			std::fs::write(Root.join(Name), "x").expect("file");
 		}
@@ -477,7 +569,10 @@ mod Test {
 			},
 		);
 
-		assert_eq!(Integrity, vec!["a.rs", "b.ts", "c.mts"]);
+		assert_eq!(
+			Integrity,
+			vec!["a.rs", "b.ts", "c.mts", "h.cjs", "i.jsx", "j.mjs"]
+		);
 
 		let Webview = Names(
 			&Root,
@@ -487,7 +582,46 @@ mod Test {
 			},
 		);
 
-		assert_eq!(Webview, vec!["b.ts", "d.astro", "e.html"]);
+		assert_eq!(
+			Webview,
+			vec!["b.ts", "d.astro", "e.html", "h.cjs", "j.mjs"]
+		);
+
+		let Client = Names(
+			&Root,
+			&Scan::Options::ScanOptionsRow {
+				Suffixes: Extension_Policy::Client_Source.Suffixes(),
+				..Scan::Options::ScanOptionsRow::default()
+			},
+		);
+
+		assert_eq!(Client, vec!["b.ts", "i.jsx", "j.mjs"]);
+
+		let Client_Astro = Names(
+			&Root,
+			&Scan::Options::ScanOptionsRow {
+				Suffixes: Extension_Policy::Client_Astro_Source.Suffixes(),
+				..Scan::Options::ScanOptionsRow::default()
+			},
+		);
+
+		assert_eq!(
+			Client_Astro,
+			vec!["b.ts", "d.astro", "i.jsx", "j.mjs"]
+		);
+
+		let Client_Runtime = Names(
+			&Root,
+			&Scan::Options::ScanOptionsRow {
+				Suffixes: Extension_Policy::Client_Runtime_Source.Suffixes(),
+				..Scan::Options::ScanOptionsRow::default()
+			},
+		);
+
+		assert_eq!(
+			Client_Runtime,
+			vec!["b.ts", "d.astro", "h.cjs", "i.jsx", "j.mjs"]
+		);
 
 		let _ = std::fs::remove_dir_all(&Root);
 	}

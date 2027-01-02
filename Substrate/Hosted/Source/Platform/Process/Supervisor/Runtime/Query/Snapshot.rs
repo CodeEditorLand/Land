@@ -7,5 +7,5 @@ pub fn Fn(Name: &str) -> Option<Supervisor_Snapshot> {
 
 use crate::Platform::Process::Supervisor::{
 	Runtime::State::{Lock::Fn as Lock, Lookup::Fn as Lookup},
-	Supervisor_Snapshot,
+	Supervisor_State::Supervisor_Snapshot,
 };

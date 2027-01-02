@@ -19,7 +19,7 @@ hosts the vanilla extension host in-process; [`Grove`][Grove] 🌳 is the
 `Rust`/`WASM` extension host; [`Mountain`][Mountain] ⛰️ is the `Tauri` backend;
 [`Water`][Water] 💧 is a retired research archive excluded from the root Cargo
 workspace; [`Maintain`][Maintain] 💪🏻 owns generation (`Codegen Protocol`,
-`Codegen Surface`, `Codegen LanguageFeatureSurface`, `Codegen Reverse` and
+`Codegen LanguageFeatureSurface`, `Codegen Reverse` and
 `Codegen MainThreadProtocol`) and provides the `Rust` CLI verbs. Telemetry is
 `OTLP`-only and a development opt-in; [`Vine`][Vine] 🌿 gRPC is loopback with a
 token and optional `TLS`; `Maintain Build` selects a `--Profile <name>` (for

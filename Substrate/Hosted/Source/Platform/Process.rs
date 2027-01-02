@@ -51,6 +51,10 @@
 //!   platforms (macOS/BSD) read `ps -p PID -o args=` through
 //!   `Hosted::Process::Run::Block` as a documented fallback, reporting the first
 //!   token as `Image`, the full line as `Command_Line` and no `Created_At`.
+//! - `Native::Working_Directory::Fn(PID) -> Option<String>`: live current
+//!   working directory: Linux `read_link("/proc/<PID>/cwd")`; macOS
+//!   `proc_pidinfo(PROC_PIDVNODEPATHINFO)` flattened `pvi_cdir.vip_path`; PID
+//!   `0`, Windows/other unsupported platforms or read failure return `None`.
 //! - `Verify::Expected::Struct`: the verified-owner description: required
 //!   `Image` basename, required `Command_Line_Fragments` (all must occur), and
 //!   required `Created_Before` epoch-millisecond upper bound (the candidate
@@ -132,6 +136,9 @@
 //!   any Unix probe failure other than `ESRCH` (including `EPERM`) is
 //!   conservatively alive/unknown; `Native::Terminate_Tree::Fn` is bounded by
 //!   `Grace` regardless.
+//! - `Native::Working_Directory::Fn` answers on Linux and macOS only; Windows
+//!   and other Unix platforms return `None` (documented owner gap: no PEB read
+//!   or `lsof` ABI is introduced), so callers keep their own fallback.
 //! - `Ownership::Registry` is in-process only; it does not coordinate across
 //!   Mountain instances. Cross-instance safety comes from
 //!   `Sweep::Sweep_Listener::Fn` requiring the image, command line and
@@ -151,8 +158,8 @@
 //! - `Sweep`: `Sweep_Candidate`, `Sweep_Report`, `Sweep_Listener`,
 //!   `Listener_PIDs`, `Port_From_Network_Order`, `Select_Listener_PIDs` and
 //!   `TCP_State_Listen`.
-//! - `Native`: `Observe`, `Is_Alive`, `Current_Created_At`, `Terminate_Tree`,
-//!   `Collect_Descendants`, `File_Time_To_Unix_Millis`,
+//! - `Native`: `Observe`, `Is_Alive`, `Current_Created_At`, `Working_Directory`,
+//!   `Terminate_Tree`, `Collect_Descendants`, `File_Time_To_Unix_Millis`,
 //!   `Windows_Epoch_Difference`, plus the `Windows` (SDK `Constants`, `Types`,
 //!   `Kernel32`/`Ntdll`/`Iphlpapi` foreign declarations and `Attach`,
 //!   `Close_Handle`, `Command_Line`, `Creation_Time`, `Current_Created_At`,

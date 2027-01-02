@@ -296,9 +296,9 @@ verb is the one write site:
 Retired `VS Code` parity research archive, excluded from the root `Cargo`
 workspace. It has no runtime filesystem writes and no generation ownership;
 [`Maintain`][Maintain] 💪🏻's
-`Codegen Protocol`/`Surface`/`LanguageFeatureSurface` generators emit
-[`Mountain`][Mountain] ⛰️'s `Configuration/Generated/Surface/` and
-`Configuration/Override/Surface/` tables and [`Vine`][Vine] 🌿's
+`Codegen Protocol`/`LanguageFeatureSurface` generators emit
+[`Mountain`][Mountain] ⛰️'s `Configuration/Generated/Surface/` tables and
+[`Vine`][Vine] 🌿's
 `Configuration/Generated/` tree.
 
 ---

@@ -12,9 +12,10 @@
 //!   Carrier API reads Store or Maintain and no generated Rust inventory shard
 //!   lives here; derived snapshot rows replace the retired static `Modules`
 //!   inventory and its module-coverage input.
-//! - `MigrationRegistry` joins curated rows with a supplied snapshot into
-//!   `MigrationEntryRow` rows keyed by `TypeID`; `Validation::Validate_Curated`
-//!   and `Validation::Validate_Join` enforce the curated and join laws;
+//! - `MigrationRegistry` is the typed join of the canonical `TypeRegistry` and
+//!   resolved curated overrides; `MigrationEntryRow` rows are computed on
+//!   demand, not stored as a parallel table. `Validation::Validate_Curated` and
+//!   `Validation::Validate_Join` enforce the curated and join laws;
 //!   `Rename::Propagation_Map` builds typed propagation rows from curated rows
 //!   plus the snapshot. Unresolved curated rows fail the join unless their
 //!   status is Removed/Deprecated; derived-only declarations are reported as

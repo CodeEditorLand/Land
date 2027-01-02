@@ -1,4 +1,4 @@
-//! # Hosted::Platform::Process::Supervisor::ChildSpecification: declarative specification of one supervised child
+//! # Hosted::Platform::Process::Supervisor::Child_Specification::ChildSpecification: declarative specification of one supervised child
 //!
 //! ## Contract
 //!
@@ -173,5 +173,10 @@ impl std::fmt::Debug for ChildSpecification {
 
 use std::{sync::Arc, time::Duration};
 
-use super::{Event_Sink, Readiness_Probe, Rebuild, Restart_Policy};
+use super::{
+	Readiness_Probe::Readiness_Probe,
+	Respawn::Rebuild,
+	Restart_Policy::Restart_Policy,
+	Supervisor_Event::Event_Sink,
+};
 use crate::Platform::Process::Ownership::Policy::Enum as Policy;

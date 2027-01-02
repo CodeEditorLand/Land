@@ -1,4 +1,4 @@
-//! # Hosted::Platform::Process::Supervisor::SupervisorEvent: typed correlated lifecycle and log events
+//! # Hosted::Platform::Process::Supervisor::Supervisor_Event::Supervisor_Event: typed correlated lifecycle and log events
 //!
 //! ## Contract
 //!
@@ -157,7 +157,7 @@ pub enum Supervisor_Event {
 		Name: String,
 
 		/// Why the restart was refused.
-		Reason: super::Restart_Refusal,
+		Reason: super::Restart_Policy::Restart_Refusal,
 	},
 
 	/// The child settled after a stop request or readiness failure.
@@ -220,4 +220,4 @@ pub enum Supervisor_Event {
 
 use std::{sync::Arc, time::Duration};
 
-use super::{Log_Record, Respawn_Skip};
+use super::{Log_Record::Log_Record, Respawn::Respawn_Skip};

@@ -1,4 +1,4 @@
-//! # Hosted::Platform::Process::Supervisor::RestartPolicy: declarative restart and backoff policy
+//! # Hosted::Platform::Process::Supervisor::Restart_Policy::Restart_Policy: declarative restart and backoff policy
 //!
 //! ## Contract
 //!

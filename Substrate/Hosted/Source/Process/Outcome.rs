@@ -48,7 +48,7 @@ pub struct Outcome {
 
 	/// Aggregate child usage observed for the run, when the platform exposes
 	/// it.
-	pub Usage: crate::Platform::Process::Usage::Usage,
+	pub Usage: crate::Platform::Process::Usage::Struct::Struct,
 }
 
 impl Outcome {

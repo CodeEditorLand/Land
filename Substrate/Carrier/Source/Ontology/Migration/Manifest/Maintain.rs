@@ -19084,7 +19084,7 @@ pub static CURATED: &[CuratedEntry::Struct] = &[
 
 		CanonicalName: "Row",
 
-		NewPath: None,
+		NewPath: Some("Substrate/Hosted/Source/Platform/Target.rs"),
 
 		Classification: "Reviewed_Unchanged_Atom",
 

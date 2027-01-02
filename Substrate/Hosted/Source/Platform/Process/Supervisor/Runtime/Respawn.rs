@@ -133,10 +133,10 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use crate::Platform::Process::Supervisor::{
-	Rebuild,
-	Respawn_Skip,
-	Restart_Begin,
+	Respawn::Rebuild,
+	Respawn::Respawn_Skip,
+	Restart_Policy::Restart_Begin,
 	Runtime::Control::Restart::End_Restart::Fn as End_Restart,
 	Runtime::State::{Lock::Fn as Lock, Supervisor_Inner::Struct as Supervisor_Inner},
-	Supervisor_Event,
+	Supervisor_Event::Supervisor_Event,
 };

@@ -122,7 +122,7 @@ use std::{
 };
 
 use crate::Platform::Process::Supervisor::{
-	Phase, Rebuild, Respawn_Skip, Supervisor_Event,
+	Supervisor_State::Phase, Respawn::Rebuild, Respawn::Respawn_Skip, Supervisor_Event::Supervisor_Event,
 	Runtime::{
 		Respawn::{Deliver, Install},
 		State::{Entry::Fn as Entry, Lock::Fn as Lock},

@@ -84,7 +84,7 @@ use std::{
 };
 
 use crate::Platform::Process::Supervisor::{
-	Rebuild, Supervisor_Event,
+	Respawn::Rebuild, Supervisor_Event::Supervisor_Event,
 	Runtime::{
 		Control::Restart::Schedule_Reload_Restart::Fn as Schedule_Reload_Restart,
 		Query::Snapshot::Fn as Snapshot,

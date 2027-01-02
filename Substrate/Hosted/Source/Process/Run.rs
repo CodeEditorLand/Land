@@ -81,7 +81,7 @@ pub async fn Await_Observed(
 	let Started = Instant::now();
 
 	#[cfg(all(unix, not(target_family = "wasm")))]
-	let Before_Children = crate::Platform::Process::Usage::Read_Children();
+	let Before_Children = crate::Platform::Process::Usage::Read_Children::Fn();
 
 	let mut Spawn = Command::from(super::Spawn::Build_Command(Specification)?);
 
@@ -241,17 +241,17 @@ pub async fn Await_Observed(
 	let Usage = match &Process_Lease {
 		Some(Lease) => Lease.Usage(),
 
-		None => crate::Platform::Process::Usage::Usage::default(),
+		None => crate::Platform::Process::Usage::Struct::Struct::default(),
 	};
 
 	#[cfg(all(unix, not(target_family = "wasm")))]
-	let Usage = crate::Platform::Process::Usage::Subtract(
+	let Usage = crate::Platform::Process::Usage::Subtract::Fn(
 		Before_Children,
-		crate::Platform::Process::Usage::Read_Children(),
+		crate::Platform::Process::Usage::Read_Children::Fn(),
 	);
 
 	#[cfg(not(any(windows, all(unix, not(target_family = "wasm")))))]
-	let Usage = crate::Platform::Process::Usage::Usage::default();
+	let Usage = crate::Platform::Process::Usage::Struct::Struct::default();
 
 	Ok(Outcome {
 		Status: Settled,

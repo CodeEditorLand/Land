@@ -42,8 +42,8 @@ async fn Fn() {
 }
 
 use crate::Platform::Process::Supervisor::{
-	ChildSpecification,
-	Phase,
+	Child_Specification::ChildSpecification,
+	Supervisor_State::Phase,
 	Runtime::{
 		Start::Fn as Start,
 		Start_Error::Enum as Start_Error,

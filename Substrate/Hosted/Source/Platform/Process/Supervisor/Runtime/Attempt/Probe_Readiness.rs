@@ -118,14 +118,14 @@ use crate::{
 	Platform::Process::{
 		Ownership::Registry,
 		Supervisor::{
-			ChildSpecification,
-			Event_Sink,
-			Phase,
+			Child_Specification::ChildSpecification,
+			Supervisor_Event::Event_Sink,
+			Supervisor_State::Phase,
 			Runtime::State::{
 				Lock::Fn as Lock,
 				Supervisor_Inner::Struct as Supervisor_Inner,
 			},
-			Supervisor_Event,
+			Supervisor_Event::Supervisor_Event,
 		},
 	},
 	Process::Cancellation,

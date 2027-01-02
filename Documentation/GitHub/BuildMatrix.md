@@ -15,7 +15,7 @@ vanilla VS Code `extensionHostProcess.js`; [`Grove`][Grove] 🌳 is the
 `Rust`/`WASM` extension host (`Wasmtime` sandbox); [`Wind`][Wind] 🍃 is the
 `Electron`→`Tauri` compatibility layer; [`Water`][Water] 💧 is a retired
 research archive excluded from the root Cargo workspace;
-[`Maintain`][Maintain] 💪🏻 `Codegen Protocol`, `Codegen Surface` and
+[`Maintain`][Maintain] 💪🏻 `Codegen Protocol` and
 `Codegen LanguageFeatureSurface` emit
 `Element/Mountain/Configuration/Generated/Surface/` and
 `Element/Vine/Configuration/Generated/`, while `Codegen Reverse` and

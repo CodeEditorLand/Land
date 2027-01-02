@@ -76,11 +76,11 @@ async fn Fn() {
 use std::sync::{Arc, Mutex as Standard_Mutex};
 
 use crate::Platform::Process::Supervisor::{
-	ChildSpecification,
-	Log_Record,
-	Phase,
+	Child_Specification::ChildSpecification,
+	Log_Record::Log_Record,
+	Supervisor_State::Phase,
 	Runtime::{Query::Is_Running::Fn as Is_Running, Start::Fn as Start},
-	Supervisor_Event,
+	Supervisor_Event::Supervisor_Event,
 };
 use super::{
 	Collecting_Sink::Fn as Collecting_Sink,

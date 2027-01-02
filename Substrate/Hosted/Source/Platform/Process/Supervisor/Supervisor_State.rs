@@ -1,4 +1,4 @@
-//! # Hosted::Platform::Process::Supervisor::SupervisorState: pure lifecycle, restart and readiness state machine
+//! # Hosted::Platform::Process::Supervisor::Supervisor_State::Supervisor_State: pure lifecycle, restart and readiness state machine
 //!
 //! ## Contract
 //!
@@ -1100,9 +1100,8 @@ mod Test {
 use std::time::Duration;
 
 use super::{
-	ChildSpecification,
-	Restart_Begin,
-	Restart_Decision,
-	Restart_Policy,
-	Restart_Refusal,
+	Child_Specification::ChildSpecification,
+	Restart_Policy::{
+		Restart_Begin, Restart_Decision, Restart_Policy, Restart_Refusal,
+	},
 };

@@ -32,7 +32,7 @@ pub(in crate::Platform::Process::Supervisor::Runtime) async fn Fn(
 use std::sync::Arc;
 
 use crate::Platform::Process::Supervisor::{
-	Phase,
+	Supervisor_State::Phase,
 	Runtime::State::{
 		Lock::Fn as Lock,
 		Supervisor_Inner::Struct as Supervisor_Inner,

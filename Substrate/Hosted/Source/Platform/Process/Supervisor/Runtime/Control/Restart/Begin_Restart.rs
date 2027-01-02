@@ -6,6 +6,6 @@ pub fn Fn(Name: &str) -> Restart_Begin {
 }
 
 use crate::Platform::Process::Supervisor::{
-	Restart_Begin,
+	Restart_Policy::Restart_Begin,
 	Runtime::State::{Entry::Fn as Entry, Lock::Fn as Lock},
 };

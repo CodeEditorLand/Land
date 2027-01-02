@@ -59,9 +59,9 @@ use std::sync::{
 use tokio::sync::mpsc;
 
 use crate::Platform::Process::Supervisor::{
-	Event_Sink,
-	Flush_Log_Pending,
-	Log_Stream,
-	Push_Log_Chunk,
+	Supervisor_Event::Event_Sink,
+	Log_Record::Flush_Log_Pending,
+	Log_Record::Log_Stream,
+	Log_Record::Push_Log_Chunk,
 	Runtime::{Attempt::Emit_Log::Fn as Emit_Log, Limit},
 };

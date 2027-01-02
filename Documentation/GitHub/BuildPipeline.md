@@ -17,8 +17,7 @@ vanilla VS Code `extensionHostProcess.js`; [`Grove`][Grove] 🌳 is the
 `Rust`/`WASM` extension host; [`Water`][Water] 💧 is a retired research archive
 excluded from the root Cargo workspace; [`Wind`][Wind] 🍃 is the
 `Electron`→`Tauri` compatibility layer; [`Maintain`][Maintain] 💪🏻 owns
-generation: `Codegen Protocol`, `Codegen Surface` and
-`Codegen LanguageFeatureSurface` emit
+generation: `Codegen Protocol` and `Codegen LanguageFeatureSurface` emit
 `Element/Mountain/Configuration/Generated/Surface/` and
 `Element/Vine/Configuration/Generated/`; `Codegen Reverse` and
 `Codegen MainThreadProtocol` emit `Element/Cocoon/Source/Protocol/Generated/`.
@@ -553,7 +552,7 @@ then `tauri_build::build()` unless this is a doc build or a Tauri dev run. It:
 5. Watches `Element/Mountain/Configuration/Source/VSCodeAPI`,
    `Element/Mountain/Configuration/Source/ExtHostRPC`,
    `Element/Mountain/Configuration/Source/VSCode` and
-   `Element/Mountain/Configuration/Generated/Surface/Surfaces.rs`.
+   `Element/Mountain/Configuration/Generated/Surface/` tree.
 
 [`Vine`][Vine] 🌿's build script (`Element/Vine/Configuration/Build.rs`)
 compiles `Element/Vine/Proto/Vine.proto` with `tonic_prost_build` into `OUT_DIR`

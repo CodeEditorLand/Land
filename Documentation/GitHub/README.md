@@ -39,11 +39,9 @@ Land comprises 17 Elements: [`Air`][Air] 🪁, [`Cache`][Cache] 📦,
 - [**Sky**][Sky] 🌌 has 10 shells, one shared `CSP.ts` and a `SkyBridge` with
   185 unique `sky://` channels in the generated `SkyChannels.ts`
   (`SkyChannelCount`).
-- `Maintain Codegen Protocol`/`Surface`/`LanguageFeatureSurface` emit
-  [`Mountain`][Mountain] ⛰️'s `Configuration/Generated/Surface/` and
-  `Configuration/Override/Surface/` tables and [Vine][Vine] 🌿's
-  `Element/Vine/Configuration/Generated/` tree; `SurfaceTree::Elements()` is
-  empty at HEAD.
+- `Maintain Codegen Protocol`/`LanguageFeatureSurface` emit
+  [`Mountain`][Mountain] ⛰️'s `Configuration/Generated/Surface/` tables and
+  [Vine][Vine] 🌿's `Element/Vine/Configuration/Generated/` tree.
 - [**Maintain**][Maintain] 💪🏻 owns the build, update and format CLI. Each
   Element keeps its own build/smoke scripts (`prepublishOnly.sh`, and `Run.sh`
   where present), and `Maintain Build` selects a `--Profile <name>` and a shell

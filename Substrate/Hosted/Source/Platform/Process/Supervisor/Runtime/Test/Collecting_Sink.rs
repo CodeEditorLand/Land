@@ -15,4 +15,4 @@ pub(super) fn Fn(
 
 use std::sync::{Arc, Mutex as Standard_Mutex};
 
-use crate::Platform::Process::Supervisor::{Event_Sink, Supervisor_Event};
+use crate::Platform::Process::Supervisor::{Supervisor_Event::Event_Sink, Supervisor_Event::Supervisor_Event};

@@ -48,9 +48,9 @@ pub(in crate::Platform::Process::Supervisor::Runtime) async fn Fn(
 use std::sync::Arc;
 
 use crate::Platform::Process::Supervisor::{
-	Phase,
-	Readiness_Failure,
-	Readiness_State,
+	Supervisor_State::Phase,
+	Readiness_Probe::Readiness_Failure,
+	Supervisor_State::Readiness_State,
 	Runtime::State::{
 		Lock::Fn as Lock,
 		Supervisor_Inner::Struct as Supervisor_Inner,

@@ -57,4 +57,4 @@ use std::{
 	time::Duration,
 };
 
-use crate::Platform::Process::Supervisor::Supervisor_Event;
+use crate::Platform::Process::Supervisor::Supervisor_Event::Supervisor_Event;

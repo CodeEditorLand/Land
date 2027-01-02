@@ -9,5 +9,5 @@ impl super::Struct {
 
 use crate::Platform::Process::Supervisor::{
 	Runtime::State::Lock::Fn as Lock,
-	Supervisor_Snapshot,
+	Supervisor_State::Supervisor_Snapshot,
 };

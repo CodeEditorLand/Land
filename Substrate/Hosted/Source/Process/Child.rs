@@ -635,7 +635,7 @@ impl Child {
 
 			Elapsed: self.Started.elapsed(),
 
-			Usage: crate::Platform::Process::Usage::Usage::default(),
+			Usage: crate::Platform::Process::Usage::Struct::Struct::default(),
 		};
 
 		self.Outcome = Some(Outcome.clone());

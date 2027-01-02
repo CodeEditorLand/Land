@@ -2,8 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `MigrationEntryRow::Struct` is the owned registry row keyed by `TypeID`;
-//!   it carries old_name, canonical_name, family/category/meta-type,
+//! - `MigrationEntryRow::Struct` is the computed joined row keyed by `TypeID`
+//!   (projected on demand from `MigrationRegistry`'s canonical `TypeRegistry` +
+//!   curated overrides, never stored as a parallel table); it carries
+//!   old_name, canonical_name, family/category/meta-type,
 //!   roles/capabilities, declaration, origin, old/new path, typed old/new
 //!   fields (`Old_Fields`/`New_Fields` projections), compatibility requirement,
 //!   dependencies, rationale and status.

@@ -124,8 +124,8 @@ use std::{
 };
 
 use crate::Platform::Process::Supervisor::{
-	ChildSpecification, Phase, Rebuild, Restart_Policy, Restart_Refusal,
-	Supervisor_Event,
+	Child_Specification::ChildSpecification, Supervisor_State::Phase, Respawn::Rebuild, Restart_Policy::Restart_Policy, Restart_Policy::Restart_Refusal,
+	Supervisor_Event::Supervisor_Event,
 	Runtime::{
 		Query::Snapshot::Fn as Snapshot,
 		Start::Fn as Start,

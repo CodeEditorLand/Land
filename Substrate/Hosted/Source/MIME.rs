@@ -15,6 +15,9 @@
 //!   then maps the final path segment's extension through `FromExtension`.
 //! - `Bare::Fn(<MediaType>) -> &'static str`: drops any `; parameter` suffix
 //!   from a media type returned by this table.
+//! - `Render::TypeScript::Fn() -> String`: pure renderer for the generated
+//!   Common TypeScript bare extension lookup; Common Build writes the
+//!   checked-in `TypeScript/Generated/MIME.ts` projection (never hand-edit).
 //! - `MUST` be the single static table: adding or changing a row happens here,
 //!   never in an Element (mechanism: `FromExtension::ROWS`).
 //!
@@ -35,3 +38,5 @@ pub mod FromExtension;
 pub mod FromPath;
 
 pub mod FromURL;
+
+pub mod Render;

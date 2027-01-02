@@ -44,6 +44,6 @@ use crate::Platform::Process::{
 			Lock::Fn as Lock,
 			Supervisor_Inner::Struct as Supervisor_Inner,
 		},
-		Stop_Effect,
+		Supervisor_State::Stop_Effect,
 	},
 };

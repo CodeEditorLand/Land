@@ -45,9 +45,9 @@ async fn Fn() {
 use std::time::Duration;
 
 use crate::Platform::Process::Supervisor::{
-	ChildSpecification,
-	Phase,
-	Readiness_Probe,
-	Readiness_State,
+	Child_Specification::ChildSpecification,
+	Supervisor_State::Phase,
+	Readiness_Probe::Readiness_Probe,
+	Supervisor_State::Readiness_State,
 	Runtime::Start::Fn as Start,
 };

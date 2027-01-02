@@ -5,15 +5,15 @@
 //! - `Measure<T>(Run) -> (T, Measured)`: runs `Run` once and records monotonic
 //!   wall time through `Hosted::Time::System_Clock`, the wall-clock start and
 //!   end milliseconds, the own-process CPU delta and peak working set through
-//!   `Hosted::Platform::Process::Usage::Read()`. The closure result is returned
+//!   `Hosted::Platform::Process::Usage::Read::Fn()`. The closure result is returned
 //!   unchanged.
 //! - `Measure_Async(Run) -> (T, Measured)`: the same measurement for an async
 //!   stage body; wall time spans the await and CPU/peak are the process-wide
 //!   own-process values observed across it.
 //! - `Measure_Child(Run) -> (T, Measured)`: runs `Run` returning the stage
 //!   value plus caller-measured child `Usage` (from
-//!   `Hosted::Platform::Process::Usage::{Wait_Child, Read_Children,
-//!   Read_Job}`), adds the child CPU to the own-process CPU delta and reports
+//!   `Hosted::Platform::Process::Usage::{Wait_Child::Fn, Read_Children::Fn,
+//!   Read_Job::Fn}`), adds the child CPU to the own-process CPU delta and reports
 //!   the child peak working set when present (falling back to the own-process
 //!   peak). This is how bounded Cargo child stages attribute child resources
 //!   without a second telemetry schema.
@@ -562,7 +562,7 @@ pub async fn Measure_Async<T>(
 /// measurement adds child CPU to the own-process CPU delta and uses the child
 /// peak working set when present, falling back to the own-process peak.
 pub fn Measure_Child<T>(
-	Run: impl FnOnce() -> (T, crate::Platform::Process::Usage::Usage),
+	Run: impl FnOnce() -> (T, crate::Platform::Process::Usage::Struct::Struct),
 ) -> (T, Measured) {
 	let Clock = crate::Time::System_Clock::New();
 
@@ -615,7 +615,7 @@ pub fn Measure_Child<T>(
 
 #[cfg(not(target_family = "wasm"))]
 fn Process_Usage() -> (Option<u64>, Option<u64>) {
-	let Usage = crate::Platform::Process::Usage::Read();
+	let Usage = crate::Platform::Process::Usage::Read::Fn();
 
 	(Usage.CPU_Millis, Usage.Peak_Memory_Bytes)
 }
@@ -851,7 +851,7 @@ mod Test {
 
 	#[test]
 	fn Measure_Child_Adds_Child_CPU_And_Prefers_Child_Peak() {
-		let Child = crate::Platform::Process::Usage::Usage {
+		let Child = crate::Platform::Process::Usage::Struct::Struct {
 			CPU_Millis: Some(7),
 
 			Peak_Memory_Bytes: Some(4096),
@@ -865,7 +865,7 @@ mod Test {
 
 		assert_eq!(Measured.Peak_Memory_Bytes, Some(4096));
 
-		let Unknown = crate::Platform::Process::Usage::Usage::default();
+		let Unknown = crate::Platform::Process::Usage::Struct::Struct::default();
 
 		let (Value, Measured) = Measure_Child(|| (7usize, Unknown));
 

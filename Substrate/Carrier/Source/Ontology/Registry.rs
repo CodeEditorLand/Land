@@ -12,6 +12,9 @@
 //!   descriptors: typed `Descriptors` nodes and `Relations` edges;
 //!   `From_Registry` projects a registry, `Outgoing`/ `Incoming` index edges by
 //!   `TypeID` (no stored adjacency copy).
+//! - `TypeRegistry` is the canonical descriptor side of the Ontology
+//!   Migration join: `MigrationRegistry` stores this registry plus resolved
+//!   curated overrides, never a parallel entry row table.
 //! - Validation goes through the `Kind::Validate` hooks
 //!   (`Container::Validate`): descriptor bodies, unique keys, resolved relation
 //!   targets and acyclic hierarchy/containment edges.

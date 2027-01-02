@@ -446,12 +446,12 @@ pub fn Validate_Join(
 pub fn Validate_Registry(
 	Registry: &MigrationRegistry::Struct,
 ) -> Result<(), String> {
-	if Registry.Rows.is_empty() {
+	if Registry.Is_Empty() {
 		return Err(String::from("the migration registry is empty"));
 	}
 
-	for Row in Registry.Rows.values() {
-		Validate_Entry_Row(Row)?;
+	for Row in Registry.Entries() {
+		Validate_Entry_Row(&Row)?;
 	}
 
 	let Summary = Registry.Summary();

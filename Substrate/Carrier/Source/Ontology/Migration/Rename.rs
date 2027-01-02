@@ -188,7 +188,7 @@ pub fn Deferred_Verification() -> Vec<String> {
 		String::from("cargo check -p Wind --offline -j 2"),
 		String::from("cargo check -p Sky --offline -j 2"),
 		String::from("cargo check -p Cocoon --offline -j 2"),
-		String::from("Maintain Validate --Only rename-migration"),
+		String::from("cargo test -p Carrier --test Ontology --offline -j 2"),
 		String::from(
 			"Maintain Codegen regeneration check for CrossLanguage/uri.d.ts/SourceControlManagement.d.ts",
 		),

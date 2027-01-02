@@ -22,7 +22,7 @@ has ten shells, one shared `Element/Sky/Source/Function/CSP.ts`, and a
 `Element/Sky/Source/Function/Generated/SkyChannels.ts` (excluded from CI for
 now). [`Water`][Water] 💧 is a retired research archive excluded from the root
 Cargo workspace; [`Maintain`][Maintain] 💪🏻 owns generation: `Codegen Protocol`,
-`Codegen Surface` and `Codegen LanguageFeatureSurface` emit
+`Codegen LanguageFeatureSurface` emit
 [`Mountain`][Mountain] ⛰️'s `Element/Mountain/Configuration/Generated/Surface/`
 tree and `Element/Vine/Configuration/Generated/`; `Codegen Reverse` and
 `Codegen MainThreadProtocol` emit `Element/Cocoon/Source/Protocol/Generated/`.

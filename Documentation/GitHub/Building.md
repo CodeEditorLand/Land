@@ -13,8 +13,8 @@ compiled VS Code tree; [`Cocoon`][Cocoon] 🦋 is the default single-process
 `Node.js` host of the vanilla VS Code `extensionHostProcess.js`;
 [`Grove`][Grove] 🌳 is the `Rust`/`WASM` extension host;
 [`Maintain`][Maintain] 💪🏻 owns the `Rust` CLI that builds, updates, formats and
-maintains the tree and the `Codegen Protocol`, `Codegen Surface`,
-`Codegen LanguageFeatureSurface`, `Codegen Reverse` and
+maintains the tree and the `Codegen Protocol`, `Codegen LanguageFeatureSurface`,
+`Codegen Reverse` and
 `Codegen MainThreadProtocol` generators. Telemetry is `OTLP`-only and
 development opt-in; [`Vine`][Vine] 🌿 gRPC is loopback + token + optional TLS.
 Builds are single-Variant through `Maintain Build --Variant <name>` or

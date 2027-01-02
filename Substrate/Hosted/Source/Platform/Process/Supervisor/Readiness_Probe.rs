@@ -1,4 +1,4 @@
-//! # Hosted::Platform::Process::Supervisor::ReadinessProbe: declarative readiness probes
+//! # Hosted::Platform::Process::Supervisor::Readiness_Probe::Readiness_Probe: declarative readiness probes
 //!
 //! ## Contract
 //!

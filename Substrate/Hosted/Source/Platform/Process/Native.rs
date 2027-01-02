@@ -26,6 +26,11 @@
 //!   epoch milliseconds (Windows `GetProcessTimes`; Linux `/proc/self/stat`
 //!   with `/proc/stat` `btime`; macOS `proc_pidinfo(PROC_PIDTBSDINFO)`; other
 //!   platforms `None`, which makes callers refuse an unverified sweep).
+//! - `Working_Directory::Fn(PID) -> Option<String>`: live current working
+//!   directory: Linux reads the `/proc/<PID>/cwd` symlink target; macOS queries
+//!   `proc_pidinfo(PROC_PIDVNODEPATHINFO)` and flattens `pvi_cdir.vip_path`;
+//!   PID `0`, unsupported platforms (including Windows) or a failed read return
+//!   `None`.
 //! - Pure helpers `Collect_Descendants::Fn`, `File_Time_To_Unix_Millis::Fn` and
 //!   Unix-only `Unix::Is_Alive_From_Error::Fn` carry the ownership logic with
 //!   no OS calls so they can be compiled and tested in isolation;
@@ -49,9 +54,13 @@
 //! - `Is_Alive` can report an unreaped zombie as alive on Unix, and any Unix
 //!   probe failure other than `ESRCH` (including `EPERM`) is conservatively
 //!   alive/unknown; `Terminate_Tree` is bounded by `Grace` regardless.
+//! - `Working_Directory` answers on Linux and macOS only; Windows and other
+//!   Unix platforms return `None` (documented owner gap: no PEB read or `lsof`
+//!   ABI is introduced), so callers keep their own fallback.
 //!
 //! Schema index: this file declares its children; `Observe`, `Is_Alive`,
-//! `Terminate_Tree`, `Current_Created_At` are the cross-platform dispatchers,
+//! `Terminate_Tree`, `Current_Created_At`, `Working_Directory` are the
+//! cross-platform dispatchers,
 //! `Collect_Descendants`, `File_Time_To_Unix_Millis` and
 //! `Windows_Epoch_Difference` are pure helpers and `Windows`, `Unix` own the
 //! platform backends.
@@ -73,3 +82,5 @@ pub mod Unix;
 pub mod Windows;
 
 pub mod Windows_Epoch_Difference;
+
+pub mod Working_Directory;

@@ -2,20 +2,20 @@
 //!
 //! ## Contract
 //!
-//! - `MigrationRegistry::Struct` is the ONE typed view over `MigrationEntryRow`
-//!   rows keyed by `TypeID` in an ordered `BBTreeMap` (no parallel table, no
-//!   duplicate index).
+//! - `MigrationRegistry::Struct` is the typed join of the canonical
+//!   `TypeRegistry` (descriptors keyed by `TypeID`) and the resolved curated
+//!   overrides; it stores no parallel `MigrationEntryRow` table.
+//!   `MigrationEntryRow` rows are computed on demand from that join.
 //! - `MigrationSummary::Struct` aggregates additive counts per status, family,
 //!   category, declaration kind, compatibility requirement and origin from the
-//!   same registry rows.
+//!   same computed rows.
 //! - `MigrationRegistry::Struct::Join` resolves curated rows against a supplied
 //!   `Inventory::Snapshot`, builds `MigrationEntryRow` rows and reports
 //!   derived-only declarations as `InventoryOnly`;
 //!   `MigrationRegistry::Struct::From_Curated_And_Inventory` joins the current
 //!   curated projection.
-//! - `Descriptors` projects registry rows into canonical `TypeDescriptor` rows
-//!   and `Type_Registry` builds the canonical `TypeRegistry` view over them
-//!   (Ontology bridge).
+//! - `Type_Registry` returns the joined canonical `TypeRegistry` directly and
+//!   `Descriptors` projects its descriptors (Ontology bridge).
 //!
 //! ## Limits
 //!
@@ -121,7 +121,7 @@ pub mod MigrationSummary {
 		) -> Self {
 			let mut Summary = Self::New();
 
-			for Row in Registry.Rows.values() {
+			for Row in Registry.Entries() {
 				Summary.Total += 1;
 
 				Summary.Statuses[Row.Status.Rank()] += 1;
@@ -234,15 +234,30 @@ pub mod MigrationSummary {
 	}
 }
 
-/// Canonical typed migration registry view keyed by `TypeID`.
+/// Canonical typed migration registry view keyed by `TypeID`: the join of the
+/// canonical `TypeRegistry` and the resolved curated overrides.
 pub mod MigrationRegistry {
-	/// One typed migration registry.
+	/// One resolved curated override: genuine migration intent plus the derived
+	/// declaration facts used to resolve paths/modules at lookup time.
+	#[derive(Debug, Clone)]
+	struct Resolved {
+		Entry: crate::Ontology::Migration::CuratedEntry::Struct,
+
+		Declaration: crate::Ontology::Migration::Inventory::DeclarationRow::Struct,
+	}
+
+	/// One typed migration registry: canonical `TypeRegistry` + curated overrides.
 	#[derive(Debug, Clone)]
 	pub struct Struct {
-		/// Registry rows keyed by stable old type identity.
-		pub Rows: bbtree::unsync::BBTreeMap<
+		/// Canonical descriptors keyed by `TypeID` (the registry view).
+		pub Types: crate::Ontology::Registry::TypeRegistry,
+
+		/// Resolved curated overrides keyed by stable legacy `TypeID`;
+		/// old/new paths and module rows are derived from the declaration facts,
+		/// never stored as a parallel authored table.
+		Overrides: bbtree::unsync::BBTreeMap<
 			crate::Ontology::Identity::TypeID,
-			crate::Ontology::Migration::Entry::MigrationEntryRow::Struct,
+			Resolved,
 		>,
 
 		/// Derived declaration TypeIDs not claimed by any curated row.
@@ -253,7 +268,10 @@ pub mod MigrationRegistry {
 		/// Builds an empty registry.
 		pub fn New() -> Self {
 			Self {
-				Rows: bbtree::unsync::BBTreeMap::new(),
+				Types: crate::Ontology::Registry::TypeRegistry::New(),
+
+				Overrides: bbtree::unsync::BBTreeMap::new(),
+
 				InventoryOnly: Vec::new(),
 			}
 		}
@@ -338,20 +356,38 @@ pub mod MigrationRegistry {
 		/// Derived declaration TypeIDs not claimed by any curated row.
 		pub fn Inventory_Only(&self) -> &[String] { &self.InventoryOnly }
 
-		/// Registers one curated row against its resolved derived declaration and
-		/// validates the joined owned row.
+		/// Registers one curated override against its resolved derived declaration,
+		/// validating the computed joined row and storing the canonical descriptor
+		/// plus the resolved curated override (not a parallel entry table).
 		pub fn Register(
 			&mut self,
 			Entry: &crate::Ontology::Migration::CuratedEntry::Struct,
 			Declaration: &crate::Ontology::Migration::Inventory::DeclarationRow::Struct,
 		) -> Result<(), String> {
-			if self.Rows.get(&Entry.ID.to_string()).is_some() {
+			if self.Overrides.get(&Entry.ID.to_string()).is_some() {
 				return Err(format!(
 					"migration entry {} is registered twice",
 					Entry.ID
 				));
 			}
 
+			let Row = Self::Row_Of(Entry, Declaration)?;
+
+			self.Types.Register(Self::Descriptor_Of(&Row));
+
+			let _ = self.Overrides.insert(
+				Row.ID.clone(),
+				Resolved { Entry: *Entry, Declaration: Declaration.clone() },
+			);
+
+			Ok(())
+		}
+
+		/// Computes one joined row from a curated override and its derived declaration.
+		fn Row_Of(
+			Entry: &crate::Ontology::Migration::CuratedEntry::Struct,
+			Declaration: &crate::Ontology::Migration::Inventory::DeclarationRow::Struct,
+		) -> Result<crate::Ontology::Migration::Entry::MigrationEntryRow::Struct, String> {
 			let Group = crate::Ontology::Migration::Classification::Get(
 				Entry.Classification,
 			)
@@ -410,59 +446,97 @@ pub mod MigrationRegistry {
 
 			crate::Ontology::Migration::Validation::Validate_Entry_Row(&Row)?;
 
-			let _ = self.Rows.insert(Row.ID.clone(), Row);
-
-			Ok(())
+			Ok(Row)
 		}
 
-		/// Looks up one owned row by old type identity.
+		/// Projects one computed joined row into its canonical descriptor.
+		fn Descriptor_Of(
+			Row: &crate::Ontology::Migration::Entry::MigrationEntryRow::Struct,
+		) -> crate::Ontology::Descriptor::TypeDescriptor {
+			let Fields:Vec<crate::Ontology::Descriptor::TypeField> = Row.Fields.iter().filter(|Each| !Each.NewName.is_empty()).map(|Each| crate::Ontology::Descriptor::TypeField { Name: Each.NewName.to_string(), Type: if Each.NewType.is_empty() { String::from("Unknown") } else { Each.NewType.to_string() }, Role: crate::Ontology::Classification::TypeRole::Enum::Contained, Required: true, Cardinality: 0, Facet: crate::NoticeFacet::Enum::Metadata }).collect();
+
+			let Aliases: Vec<String> = if Row.CanonicalName != Row.OldName {
+				vec![Row.OldName.clone()]
+			} else {
+				Vec::new()
+			};
+
+			let Module = Row.Module.clone();
+
+			crate::Ontology::Descriptor::TypeDescriptor::From_Body(
+				Row.ID.clone(),
+				crate::Ontology::Descriptor::TypeDescriptorRow::Struct {
+					TypeID: Row.ID.clone(),
+					Name: Row.CanonicalName.clone(),
+					Family: Row.Family,
+					Category: Row.Category,
+					MetaType: Row.MetaType,
+					Roles: Row.Roles.clone(),
+					Capabilities: Row.Capabilities.clone(),
+					Parents: Vec::new(),
+					Aliases,
+					Fields,
+					Slots: Vec::new(),
+					Relations: Vec::new(),
+					Module,
+					Source: Row.OldPath.clone(),
+				},
+			)
+		}
+
+		/// Computes one joined row by old type identity.
 		pub fn Get(
 			&self,
 			ID: &str,
-		) -> Option<&crate::Ontology::Migration::Entry::MigrationEntryRow::Struct>
+		) -> Option<crate::Ontology::Migration::Entry::MigrationEntryRow::Struct>
 		{
-			self.Rows.get(&ID.to_string())
+			let Resolved = self.Overrides.get(&ID.to_string())?;
+
+			Self::Row_Of(&Resolved.Entry, &Resolved.Declaration).ok()
 		}
 
 		/// Whether one old type identity exists in the registry.
 		pub fn Contains(&self, ID: &str) -> bool { self.Get(ID).is_some() }
 
 		/// Number of registry rows.
-		pub fn Len(&self) -> usize { self.Rows.len() }
+		pub fn Len(&self) -> usize { self.Overrides.len() }
 
 		/// Whether the registry holds no rows.
-		pub fn Is_Empty(&self) -> bool { self.Rows.is_empty() }
+		pub fn Is_Empty(&self) -> bool { self.Overrides.is_empty() }
 
-		/// Every owned row in ordered `TypeID` order.
+		/// Every computed row in ordered `TypeID` order.
 		pub fn Entries(
 			&self,
-		) -> Vec<&crate::Ontology::Migration::Entry::MigrationEntryRow::Struct>
-		{
-			self.Rows.values().collect()
+		) -> Vec<crate::Ontology::Migration::Entry::MigrationEntryRow::Struct> {
+			self.Overrides
+				.values()
+				.map(|Each| {
+					Self::Row_Of(&Each.Entry, &Each.Declaration)
+						.expect("registered migration override must project")
+				})
+				.collect()
 		}
 
 		/// Every old declared type name in ordered order.
 		pub fn Old_Names(&self) -> Vec<String> {
-			self.Rows.values().map(|Each| Each.OldName.clone()).collect()
+			self.Entries().into_iter().map(|Each| Each.OldName).collect()
 		}
 
 		/// Rows whose old declared name matches.
 		pub fn Find_By_Old_Name(
 			&self,
 			Name: &str,
-		) -> Vec<&crate::Ontology::Migration::Entry::MigrationEntryRow::Struct>
-		{
-			self.Rows.values().filter(|Each| Each.OldName == Name).collect()
+		) -> Vec<crate::Ontology::Migration::Entry::MigrationEntryRow::Struct> {
+			self.Entries().into_iter().filter(|Each| Each.OldName == Name).collect()
 		}
 
 		/// Rows whose canonical target name matches.
 		pub fn Find_By_Canonical_Name(
 			&self,
 			Name: &str,
-		) -> Vec<&crate::Ontology::Migration::Entry::MigrationEntryRow::Struct>
-		{
-			self.Rows
-				.values()
+		) -> Vec<crate::Ontology::Migration::Entry::MigrationEntryRow::Struct> {
+			self.Entries()
+				.into_iter()
 				.filter(|Each| Each.CanonicalName == Name)
 				.collect()
 		}
@@ -471,49 +545,41 @@ pub mod MigrationRegistry {
 		pub fn By_Status(
 			&self,
 			Status: crate::Ontology::Migration::Status::MigrationStatus::Enum,
-		) -> Vec<&crate::Ontology::Migration::Entry::MigrationEntryRow::Struct>
-		{
-			self.Rows.values().filter(|Each| Each.Status == Status).collect()
+		) -> Vec<crate::Ontology::Migration::Entry::MigrationEntryRow::Struct> {
+			self.Entries().into_iter().filter(|Each| Each.Status == Status).collect()
 		}
 
 		/// Rows in one family.
 		pub fn By_Family(
 			&self,
 			Family: crate::Ontology::Classification::TypeFamily::Enum,
-		) -> Vec<&crate::Ontology::Migration::Entry::MigrationEntryRow::Struct>
-		{
-			self.Rows.values().filter(|Each| Each.Family == Family).collect()
+		) -> Vec<crate::Ontology::Migration::Entry::MigrationEntryRow::Struct> {
+			self.Entries().into_iter().filter(|Each| Each.Family == Family).collect()
 		}
 
 		/// Rows in one category.
 		pub fn By_Category(
 			&self,
 			Category: crate::Ontology::Classification::TypeCategory::Enum,
-		) -> Vec<&crate::Ontology::Migration::Entry::MigrationEntryRow::Struct>
-		{
-			self.Rows
-				.values()
-				.filter(|Each| Each.Category == Category)
-				.collect()
+		) -> Vec<crate::Ontology::Migration::Entry::MigrationEntryRow::Struct> {
+			self.Entries().into_iter().filter(|Each| Each.Category == Category).collect()
 		}
 
 		/// Rows in one declaration kind.
 		pub fn By_Declaration(
 			&self,
 			Kind: crate::Ontology::Migration::Entry::DeclarationKind::Enum,
-		) -> Vec<&crate::Ontology::Migration::Entry::MigrationEntryRow::Struct>
-		{
-			self.Rows.values().filter(|Each| Each.Declaration == Kind).collect()
+		) -> Vec<crate::Ontology::Migration::Entry::MigrationEntryRow::Struct> {
+			self.Entries().into_iter().filter(|Each| Each.Declaration == Kind).collect()
 		}
 
 		/// Rows in one compatibility requirement.
 		pub fn By_Compatibility(
 			&self,
 			Compatibility:crate::Ontology::Migration::Compatibility::CompatibilityRequirement::Enum,
-		) -> Vec<&crate::Ontology::Migration::Entry::MigrationEntryRow::Struct>
-		{
-			self.Rows
-				.values()
+		) -> Vec<crate::Ontology::Migration::Entry::MigrationEntryRow::Struct> {
+			self.Entries()
+				.into_iter()
 				.filter(|Each| Each.Compatibility == Compatibility)
 				.collect()
 		}
@@ -522,9 +588,8 @@ pub mod MigrationRegistry {
 		pub fn By_Origin(
 			&self,
 			Origin: crate::Ontology::Migration::Entry::DeclarationOrigin::Enum,
-		) -> Vec<&crate::Ontology::Migration::Entry::MigrationEntryRow::Struct>
-		{
-			self.Rows.values().filter(|Each| Each.Origin == Origin).collect()
+		) -> Vec<crate::Ontology::Migration::Entry::MigrationEntryRow::Struct> {
+			self.Entries().into_iter().filter(|Each| Each.Origin == Origin).collect()
 		}
 
 		/// Computes the additive migration summary.
@@ -542,54 +607,16 @@ pub mod MigrationRegistry {
 			crate::Ontology::Migration::Validation::Validate_Registry(self)
 		}
 
-		/// Projects registry rows into canonical `TypeDescriptor` rows
-		/// (Ontology bridge).
+		/// Projects the canonical registry descriptors (Ontology bridge).
 		pub fn Descriptors(
 			&self,
 		) -> Vec<crate::Ontology::Descriptor::TypeDescriptor> {
-			let mut Descriptors = Vec::with_capacity(self.Rows.len());
-
-			for Row in self.Rows.values() {
-				let Fields:Vec<crate::Ontology::Descriptor::TypeField> = Row.Fields.iter().filter(|Each| !Each.NewName.is_empty()).map(|Each| crate::Ontology::Descriptor::TypeField { Name: Each.NewName.to_string(), Type: if Each.NewType.is_empty() { String::from("Unknown") } else { Each.NewType.to_string() }, Role: crate::Ontology::Classification::TypeRole::Enum::Contained, Required: true, Cardinality: 0, Facet: crate::NoticeFacet::Enum::Metadata }).collect();
-
-				let Aliases: Vec<String> = if Row.CanonicalName != Row.OldName {
-					vec![Row.OldName.clone()]
-				} else {
-					Vec::new()
-				};
-
-				let Module = Row.Module.clone();
-
-				Descriptors
-					.push(crate::Ontology::Descriptor::TypeDescriptor::From_Body(
-					Row.ID.clone(),
-					crate::Ontology::Descriptor::TypeDescriptorRow::Struct {
-						TypeID: Row.ID.clone(),
-						Name: Row.CanonicalName.clone(),
-						Family: Row.Family,
-						Category: Row.Category,
-						MetaType: Row.MetaType,
-						Roles: Row.Roles.clone(),
-						Capabilities: Row.Capabilities.clone(),
-						Parents: Vec::new(),
-						Aliases,
-						Fields,
-						Slots: Vec::new(),
-						Relations: Vec::new(),
-						Module,
-						Source: Row.OldPath.clone(),
-					},
-				));
-			}
-
-			Descriptors
+			self.Types.Descriptors().into_iter().cloned().collect()
 		}
 
-		/// Builds the canonical `TypeRegistry` view over projected descriptors.
+		/// Returns the canonical `TypeRegistry` view (Ontology bridge).
 		pub fn Type_Registry(&self) -> crate::Ontology::Registry::TypeRegistry {
-			crate::Ontology::Registry::TypeRegistry::From_Descriptors(
-				self.Descriptors(),
-			)
+			self.Types.clone()
 		}
 	}
 

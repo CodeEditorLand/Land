@@ -32,7 +32,7 @@ use std::sync::Mutex;
 use tokio::sync::Notify;
 
 use crate::Platform::Process::Supervisor::{
-	Event_Sink,
+	Supervisor_Event::Event_Sink,
 	Runtime::State::Attempt_Control::Struct as Attempt_Control,
-	Supervisor_State,
+	Supervisor_State::Supervisor_State,
 };

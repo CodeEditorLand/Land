@@ -82,7 +82,7 @@ use std::{
 };
 
 use crate::Platform::Process::Supervisor::{
-	Phase, Rebuild, Supervisor_Event,
+	Supervisor_State::Phase, Respawn::Rebuild, Supervisor_Event::Supervisor_Event,
 	Runtime::{
 		Query::Snapshot::Fn as Snapshot,
 		Respawn::{Deliver, Install},

@@ -31,7 +31,7 @@ async fn Fn() {
 }
 
 use crate::Platform::Process::Supervisor::{
-	ChildSpecification,
-	Phase,
+	Child_Specification::ChildSpecification,
+	Supervisor_State::Phase,
 	Runtime::{Query::Is_Running::Fn as Is_Running, Start::Fn as Start},
 };

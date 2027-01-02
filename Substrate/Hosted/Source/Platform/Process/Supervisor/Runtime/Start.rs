@@ -98,8 +98,8 @@ use tokio::sync::oneshot;
 
 use crate::{
 	Platform::Process::Supervisor::{
-		ChildSpecification,
-		Phase,
+		Child_Specification::ChildSpecification,
+		Supervisor_State::Phase,
 		Runtime::{
 			Attempt::Run_Attempt::Fn as Run_Attempt,
 			Handle::Struct as Handle,

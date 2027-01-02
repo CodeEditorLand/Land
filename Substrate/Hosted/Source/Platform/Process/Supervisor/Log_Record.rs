@@ -1,4 +1,4 @@
-//! # Hosted::Platform::Process::Supervisor::LogRecord: correlated log records and line splitting
+//! # Hosted::Platform::Process::Supervisor::Log_Record::Log_Record: correlated log records and line splitting
 //!
 //! ## Contract
 //!

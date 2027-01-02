@@ -423,13 +423,13 @@ use crate::{
 	Platform::Process::{
 		Ownership::{Lease::Struct as Lease, Registry},
 		Supervisor::{
-			ChildSpecification,
-			Exit_Facts,
-			Log_Stream,
-			Phase,
-			Readiness_Probe,
-			Readiness_State,
-			Restart_Decision,
+			Child_Specification::ChildSpecification,
+			Supervisor_State::Exit_Facts,
+			Log_Record::Log_Stream,
+			Supervisor_State::Phase,
+			Readiness_Probe::Readiness_Probe,
+			Supervisor_State::Readiness_State,
+			Restart_Policy::Restart_Decision,
 			Runtime::{
 				Attempt::{
 					Probe_Readiness::Fn as Probe_Readiness,
@@ -442,7 +442,7 @@ use crate::{
 					Supervisor_Inner::Struct as Supervisor_Inner,
 				},
 			},
-			Supervisor_Event,
+			Supervisor_Event::Supervisor_Event,
 		},
 	},
 	Process::{Cancellation, Error as Process_Error, Output, Run},
