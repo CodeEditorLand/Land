@@ -420,6 +420,7 @@ use crate::Platform::Process::Ownership::Registry;
 use crate::Platform::Process::Supervisor::{
 	ChildSpecification,
 	Exit_Facts,
+	Log_Stream,
 	Phase,
 	Readiness_Probe,
 	Readiness_State,

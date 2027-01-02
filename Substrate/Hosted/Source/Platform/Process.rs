@@ -93,7 +93,8 @@
 //!   `ChildSpecification` (shared `Hosted::Process::Specification` command,
 //!   readiness probe, restart/backoff policy, shutdown order, ownership, lease
 //!   grace, bounded log channel and correlated `Event_Sink`),
-//!   `Start`/`Handle`/`Stop`/`Stop_All`, named restart controls, ordered
+//!   `Runtime::Start::Fn`/`Runtime::Handle::Struct`/`Runtime::Control::Stop::Fn`/
+//!   `Runtime::Control::Stop_All::Fn`, named restart controls, ordered
 //!   shutdown, correlated `Log_Record`/`Supervisor_Event` streams and the pure
 //!   `Supervisor_State` machine. It reuses this module's
 //!   `Ownership::Lease::Struct`, `Ownership::Registry`,

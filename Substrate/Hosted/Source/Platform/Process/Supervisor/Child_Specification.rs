@@ -15,7 +15,7 @@
 //!   hidden-console flag. The supervisor replaces piped stdout/stderr modes
 //!   with its bounded log stream; `Output::Inherit` is kept and produces no log
 //!   records.
-//! - `Shutdown_Order` orders `Supervisor::Stop_All`: lower values stop first,
+//! - `Shutdown_Order` orders `Supervisor::Runtime::Control::Stop_All::Fn`: lower values stop first,
 //!   ties break by `Name`.
 //! - `Ownership::Policy::Enum::Owned` attaches an owned lease to the named
 //!   registry right after spawn; `Ownership::Policy::Enum::Detached` records
@@ -25,7 +25,7 @@
 //!
 //! - `Event_Sink` runs synchronously on the supervisor's tasks; a slow sink
 //!   delays log draining and therefore backpressures the child's pipes.
-//! - The specification is a value: changing it after `Supervisor::Start` does
+//! - The specification is a value: changing it after `Supervisor::Runtime::Start::Fn` does
 //!   not affect the running child.
 
 /// Declarative specification of one supervised child process.
@@ -44,7 +44,7 @@ pub struct ChildSpecification {
 	/// Restart and backoff policy applied when the child exits on its own.
 	pub Restart: Restart_Policy,
 
-	/// Lower values stop first in `Supervisor::Stop_All`.
+	/// Lower values stop first in `Supervisor::Runtime::Control::Stop_All::Fn`.
 	pub Shutdown_Order: u32,
 
 	/// Whether the child is owned by the host lifetime.

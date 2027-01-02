@@ -25,7 +25,7 @@
 //!   facts before pollers observe the child as gone.
 //! - `Restart_Scheduled { Name, Attempt, Delay }`: the policy scheduled a fresh
 //!   spawn after `Delay`; `Attempt` is the restart budget count. The caller
-//!   owning fresh-spec preparation sleeps and calls `Supervisor::Start` with a
+//!   owning fresh-spec preparation sleeps and calls `Supervisor::Runtime::Start::Fn` with a
 //!   rebuilt specification.
 //! - `Restart_Refused { Name, Reason }`: the policy refused a restart.
 //! - `Stopped { Name, PID, Generation }`: a stop request or readiness failure
