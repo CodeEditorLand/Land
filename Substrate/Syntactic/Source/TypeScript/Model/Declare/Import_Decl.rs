@@ -16,6 +16,23 @@ pub struct Body {
 
 	/// Whether the import is `import type`.
 	pub Type_Only: bool,
+
+	/// Typed import specifiers with per-specifier `type` modifier and alias.
+	/// When non-empty these are emitted in order after `Names`.
+	pub Specifiers: Vec<Import_Specifier>,
+}
+
+/// One named import binding with optional alias and `type` modifier.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct Import_Specifier {
+	/// The imported binding name.
+	pub Name: String,
+
+	/// The local alias when `as` renames the binding.
+	pub Alias: Option<String>,
+
+	/// Whether this specifier carries an inline `type` modifier.
+	pub Type_Only: bool,
 }
 
 /// Validates one typed import declaration row body.
@@ -23,6 +40,16 @@ pub fn Validate_Import_Decl(Body: &Body) -> Result<(), String> {
 	if Body.From.trim().is_empty() {
 		return Err(String::from(
 			"TypeScript import declaration: module specifier must be stated",
+		));
+	}
+
+	if Body
+		.Specifiers
+		.iter()
+		.any(|Each| Each.Name.trim().is_empty())
+	{
+		return Err(String::from(
+			"TypeScript import declaration: import name must be stated",
 		));
 	}
 

@@ -29,6 +29,25 @@ pub struct Body {
 	/// The alias right-hand side; `Some` for a `type` alias, `None` for an
 	/// interface.
 	pub Alias: Option<Type>,
+
+	/// The doc comment emitted before the declaration.
+	pub Doc: Option<String>,
+
+	/// The generic type parameters (`<T extends U = D>`).
+	pub Type_Params: Vec<Type_Param>,
+}
+
+/// One generic type parameter of a typed declaration.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Type_Param {
+	/// The parameter name.
+	pub Name: String,
+
+	/// The optional `extends` constraint.
+	pub Constraint: Option<Type>,
+
+	/// The optional default type.
+	pub Default: Option<Type>,
 }
 
 /// Validates one typed type declaration row body.
@@ -42,6 +61,12 @@ pub fn Validate_Type_Decl(Body: &Body) -> Result<(), String> {
 	if Body.Extends.iter().any(|Each| Each.trim().is_empty()) {
 		return Err(String::from(
 			"TypeScript type declaration: heritage name must be stated",
+		));
+	}
+
+	if Body.Type_Params.iter().any(|Each| Each.Name.trim().is_empty()) {
+		return Err(String::from(
+			"TypeScript type declaration: type parameter name must be stated",
 		));
 	}
 

@@ -61,7 +61,27 @@ pub(in crate::TypeScript::Machine) fn Fn(
 			},
 
 			Model::Module::Section::ModuleSection::Text(_)
-			| Model::Module::Section::ModuleSection::Import(_) => {},
+			| Model::Module::Section::ModuleSection::Import(_)
+			| Model::Module::Section::ModuleSection::Export_All(_)
+			| Model::Module::Section::ModuleSection::Export_Types(_) => {},
+
+			Model::Module::Section::ModuleSection::Ambient(Declaration) => {
+				if !Names.insert(Declaration.Name.clone()) {
+					return Err(format!(
+						"duplicate generated declaration `{}`",
+						Declaration.Name
+					));
+				}
+			},
+
+			Model::Module::Section::ModuleSection::Arrow(Declaration) => {
+				if !Names.insert(Declaration.Name.clone()) {
+					return Err(format!(
+						"duplicate generated declaration `{}`",
+						Declaration.Name
+					));
+				}
+			},
 		}
 	}
 

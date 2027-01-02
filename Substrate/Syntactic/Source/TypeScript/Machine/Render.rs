@@ -18,6 +18,8 @@ pub mod Render_Program;
 
 pub mod Render_Stub;
 
+pub mod Type_Decl_Source;
+
 pub mod Type_Text;
 
 pub mod Value_Text;

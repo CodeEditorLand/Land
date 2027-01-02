@@ -49,7 +49,7 @@ use std::time::Duration;
 
 use Hosted::{
 	Backoff::Policy::*,
-	Execution::BestEffort::RetryPolicy,
+	Execution::BestEffort::RetryPolicy::RetryPolicy,
 	Time::{Clock, Manual_Clock},
 };
 
@@ -866,17 +866,17 @@ mod Recovery {
 		Backoff::Policy::Policy as Backoff_Policy,
 		ErrorTaxonomy,
 		Execution::{
-			BestEffort::{Outcome as BestEffort_Outcome, OutcomeKind},
+			BestEffort::{Outcome::Outcome as BestEffort_Outcome, OutcomeKind::OutcomeKind},
 			Recovery::{
-				Action,
-				Decide,
-				Failure_Class,
-				Idempotency,
-				Jitter,
-				OperationClass,
-				Policies,
-				Policy,
-				Retryability,
+				Action::Action,
+				Decision::Decide,
+				Failure_Class::Failure_Class,
+				Idempotency::Idempotency,
+				Jitter::Jitter,
+				OperationClass::OperationClass,
+				Policies::Policies,
+				Policy::Policy,
+				Retryability::Retryability,
 			},
 		},
 	};

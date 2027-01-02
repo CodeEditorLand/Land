@@ -49,7 +49,11 @@ impl super::super::super::TypeScriptMachine {
 				},
 
 				Model::Module::Section::ModuleSection::Text(_)
-				| Model::Module::Section::ModuleSection::Import(_) => {},
+				| Model::Module::Section::ModuleSection::Import(_)
+				| Model::Module::Section::ModuleSection::Export_All(_)
+				| Model::Module::Section::ModuleSection::Export_Types(_)
+				| Model::Module::Section::ModuleSection::Ambient(_)
+				| Model::Module::Section::ModuleSection::Arrow(_) => {},
 			}
 		}
 

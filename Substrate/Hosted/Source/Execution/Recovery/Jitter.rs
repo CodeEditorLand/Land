@@ -1,4 +1,4 @@
-//! # Hosted::Execution::Recovery::Jitter: deterministic bounded retry jitter
+//! # Hosted::Execution::Recovery::Jitter::Jitter: deterministic bounded retry jitter
 //!
 //! ## Contract
 //!

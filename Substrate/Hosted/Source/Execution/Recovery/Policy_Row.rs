@@ -1,4 +1,4 @@
-//! # Hosted::Execution::Recovery::Policy_Row: one authored recovery policy row
+//! # Hosted::Execution::Recovery::Policy_Row::Policy_Row: one authored recovery policy row
 //!
 //! ## Contract
 //!
@@ -16,7 +16,7 @@
 //!
 //! - A const row; it holds no resolved budget until `Policy::Resolve`.
 
-use super::{Action, Idempotency, Jitter, OperationClass, Retryability};
+use super::{Action::Action, Idempotency::Idempotency, Jitter::Jitter, OperationClass::OperationClass, Retryability::Retryability};
 use crate::Backoff::Policy::OperationClass as Backoff_Class;
 
 /// One authored recovery policy for an operation class.

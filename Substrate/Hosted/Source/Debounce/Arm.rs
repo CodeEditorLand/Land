@@ -1,4 +1,4 @@
-//! # Hosted::Debounce::Arm: one timer arming request from the coalescer
+//! # Hosted::Debounce::Arm::Arm: one timer arming request from the coalescer
 //!
 //! ## Contract
 //!

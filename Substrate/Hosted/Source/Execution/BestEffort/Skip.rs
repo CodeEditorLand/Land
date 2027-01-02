@@ -1,4 +1,4 @@
-//! # Hosted::Execution::BestEffort::Skip: the skipped-predicate decision helper
+//! # Hosted::Execution::BestEffort::Skip::Skip: the skipped-predicate decision helper
 //!
 //! ## Contract
 //!
@@ -28,11 +28,11 @@ impl Skip {
 		value: T,
 
 		reason: impl Into<String>,
-	) -> super::Outcome<T> {
+	) -> super::Outcome::Outcome<T> {
 		if condition {
-			super::Outcome::delivered(value)
+			super::Outcome::Outcome::delivered(value)
 		} else {
-			super::Outcome::skipped(reason)
+			super::Outcome::Outcome::skipped(reason)
 		}
 	}
 
@@ -44,13 +44,13 @@ impl Skip {
 		predicate: P,
 
 		reason: impl Into<String>,
-	) -> super::Outcome<T>
+	) -> super::Outcome::Outcome<T>
 	where
 		P: FnOnce(&T) -> bool, {
 		if predicate(&value) {
-			super::Outcome::delivered(value)
+			super::Outcome::Outcome::delivered(value)
 		} else {
-			super::Outcome::skipped(reason)
+			super::Outcome::Outcome::skipped(reason)
 		}
 	}
 }

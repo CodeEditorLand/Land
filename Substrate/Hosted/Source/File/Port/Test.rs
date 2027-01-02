@@ -467,7 +467,7 @@ use super::{
 	Virtual,
 	Watch,
 };
-use crate::Debounce::Options;
+use crate::Debounce::Options::Options;
 
 /// Contract law rows: closed Carrier families and absence law for the port.
 #[test]

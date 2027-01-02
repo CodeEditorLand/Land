@@ -1,4 +1,4 @@
-//! # Hosted::Debounce::Dispose_Outcome: what one dispose call did
+//! # Hosted::Debounce::Dispose_Outcome::Dispose_Outcome: what one dispose call did
 //!
 //! ## Contract
 //!

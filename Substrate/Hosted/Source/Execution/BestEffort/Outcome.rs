@@ -1,4 +1,4 @@
-//! # Hosted::Execution::BestEffort::Outcome: the predictable degradation vocabulary
+//! # Hosted::Execution::BestEffort::Outcome::Outcome: the predictable degradation vocabulary
 //!
 //! ## Contract
 //!
@@ -71,19 +71,19 @@ impl<T> Outcome<T> {
 	}
 
 	/// The category of this outcome for counters and labels.
-	pub fn kind(&self) -> super::OutcomeKind {
+	pub fn kind(&self) -> super::OutcomeKind::OutcomeKind {
 		match self {
-			Self::Delivered { .. } => super::OutcomeKind::Delivered,
+			Self::Delivered { .. } => super::OutcomeKind::OutcomeKind::Delivered,
 
-			Self::Queued { .. } => super::OutcomeKind::Queued,
+			Self::Queued { .. } => super::OutcomeKind::OutcomeKind::Queued,
 
-			Self::Degraded { .. } => super::OutcomeKind::Degraded,
+			Self::Degraded { .. } => super::OutcomeKind::OutcomeKind::Degraded,
 
-			Self::Skipped { .. } => super::OutcomeKind::Skipped,
+			Self::Skipped { .. } => super::OutcomeKind::OutcomeKind::Skipped,
 
-			Self::Dropped { .. } => super::OutcomeKind::Dropped,
+			Self::Dropped { .. } => super::OutcomeKind::OutcomeKind::Dropped,
 
-			Self::Failed { .. } => super::OutcomeKind::Failed,
+			Self::Failed { .. } => super::OutcomeKind::OutcomeKind::Failed,
 		}
 	}
 

@@ -36,6 +36,43 @@ pub fn Validate_Module_Row(Body: &Body) -> Result<(), String> {
 			Section::ModuleSection::Import(Import) => Import.Validate()?,
 
 			Section::ModuleSection::Text(_) => {},
+
+			Section::ModuleSection::Export_All(Export) => {
+				if Export.From.trim().is_empty() {
+					return Err(String::from(
+						"TypeScript module: re-export source must be stated",
+					));
+				}
+			},
+
+			Section::ModuleSection::Export_Types(Export) => {
+				if Export.Names.is_empty()
+					|| Export
+						.Names
+						.iter()
+						.any(|Each| Each.trim().is_empty())
+				{
+					return Err(String::from(
+						"TypeScript module: re-exported type names must be stated",
+					));
+				}
+			},
+
+			Section::ModuleSection::Ambient(Declaration) => {
+				if Declaration.Name.trim().is_empty() {
+					return Err(String::from(
+						"TypeScript module: ambient declaration name must be stated",
+					));
+				}
+			},
+
+			Section::ModuleSection::Arrow(Declaration) => {
+				if Declaration.Name.trim().is_empty() {
+					return Err(String::from(
+						"TypeScript module: arrow const name must be stated",
+					));
+				}
+			},
 		}
 	}
 
@@ -82,7 +119,11 @@ pub fn Section_Links(
 					Some(Import.NoticeID.clone())
 				},
 
-				Section::ModuleSection::Text(_) => None,
+				Section::ModuleSection::Text(_)
+				| Section::ModuleSection::Export_All(_)
+				| Section::ModuleSection::Export_Types(_)
+				| Section::ModuleSection::Ambient(_)
+				| Section::ModuleSection::Arrow(_) => None,
 			}
 		})
 		.map(|Each| {

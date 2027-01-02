@@ -132,6 +132,6 @@ impl PortWatch {
 use std::path::{Path, PathBuf};
 
 use crate::{
-	Debounce::{Arm, Dispose_Outcome, Options},
+	Debounce::{Arm::Arm, Dispose_Outcome::Dispose_Outcome, Options::Options},
 	Watch::{Event, Kind, Session, Submit_Outcome, Tick_Outcome},
 };

@@ -1,4 +1,4 @@
-//! # Hosted::Execution::BestEffort::OutcomeKind: the unit category of an outcome
+//! # Hosted::Execution::BestEffort::OutcomeKind::OutcomeKind: the unit category of an outcome
 //!
 //! ## Contract
 //!
@@ -11,7 +11,7 @@
 //!
 //! - A label only; it carries no value or detail.
 
-// The unit category of an [`Outcome`](super::Outcome).
+// The unit category of an [`Outcome`](super::Outcome::Outcome).
 Carrier::Define_Closed_Enum!(
 	OutcomeKind,
 	Labels =

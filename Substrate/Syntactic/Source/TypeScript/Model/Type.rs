@@ -23,4 +23,23 @@ pub enum TypeScriptModelEnum {
 
 	/// A string literal type (`"Exact"`).
 	Literal(String),
+
+	/// An inline object type literal (`{ readonly A: "A"; ... }`).
+	Object(Vec<Type_Property>),
+}
+
+/// One property of an inline object type literal.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Type_Property {
+	/// The property key.
+	pub Name: String,
+
+	/// The property type.
+	pub Type: TypeScriptModelEnum,
+
+	/// Whether the property is `readonly`.
+	pub Readonly: bool,
+
+	/// Whether the property is optional (`?`).
+	pub Optional: bool,
 }

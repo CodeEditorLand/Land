@@ -25,7 +25,7 @@
 //!   labels, detail text and failure classification so callers never repeat
 //!   `match Outcome` decisions.
 //! - No clock, sleep, spawn or I/O here: callers own time through
-//!   `Hosted::Time::Clock`/`Scope` and execution through `BestEffort::Attempt`
+//!   `Hosted::Time::Clock`/`Scope` and execution through `BestEffort::Attempt::Attempt`
 //!   or `Reactor::Operation`.
 //!
 //! ## Limits
@@ -38,55 +38,24 @@
 //!   bound passes a smaller `Remaining` or uses `Backoff::Policy::Narrow`
 //!   before building its own policy, never a second numeric table.
 
-#[path = "Recovery/Action.rs"]
-mod Action_Impl;
+pub mod Action;
 
-pub use Action_Impl::Action;
+pub mod Decision;
 
-#[path = "Recovery/Decision.rs"]
-mod Decision_Impl;
+pub mod Failure_Class;
 
-pub use Decision_Impl::{Decide, Decision};
+pub mod Idempotency;
 
-#[path = "Recovery/Failure_Class.rs"]
-mod Failure_Class_Impl;
+pub mod Jitter;
 
-pub use Failure_Class_Impl::Failure_Class;
+pub mod OperationClass;
 
-#[path = "Recovery/Idempotency.rs"]
-mod Idempotency_Impl;
-
-pub use Idempotency_Impl::Idempotency;
-
-#[path = "Recovery/Jitter.rs"]
-mod Jitter_Impl;
-
-pub use Jitter_Impl::Jitter;
-
-#[path = "Recovery/OperationClass.rs"]
-mod OperationClass_Impl;
-
-pub use OperationClass_Impl::OperationClass;
-
-#[path = "Recovery/Outcome.rs"]
 pub mod Outcome;
 
-#[path = "Recovery/Policies.rs"]
-mod Policies_Impl;
+pub mod Policies;
 
-pub use Policies_Impl::Policies;
+pub mod Policy;
 
-#[path = "Recovery/Policy.rs"]
-mod Policy_Impl;
+pub mod Policy_Row;
 
-pub use Policy_Impl::Policy;
-
-#[path = "Recovery/Policy_Row.rs"]
-mod Policy_Row_Impl;
-
-pub use Policy_Row_Impl::Policy_Row;
-
-#[path = "Recovery/Retryability.rs"]
-mod Retryability_Impl;
-
-pub use Retryability_Impl::Retryability;
+pub mod Retryability;

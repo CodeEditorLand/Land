@@ -11,7 +11,7 @@
 //!
 //! ## Limits
 //!
-//! - Mirrors `Hosted::Debounce::Submit_Outcome` plus `Ignored`.
+//! - Mirrors `Hosted::Debounce::Submit_Outcome::Submit_Outcome` plus `Ignored`.
 
 /// What one `Session::Submit` did.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

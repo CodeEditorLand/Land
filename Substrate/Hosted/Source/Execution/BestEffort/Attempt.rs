@@ -1,4 +1,4 @@
-//! # Hosted::Execution::BestEffort::Attempt: bounded asynchronous retry helper
+//! # Hosted::Execution::BestEffort::Attempt::Attempt: bounded asynchronous retry helper
 //!
 //! ## Contract
 //!
@@ -43,12 +43,12 @@ pub struct Attempt;
 impl Attempt {
 	/// Run `operation` under `policy`, retrying only `Retryable` errors.
 	pub async fn run<T, E, F, Fut>(
-		policy: super::RetryPolicy,
+		policy: super::RetryPolicy::RetryPolicy,
 
 		operation: F,
-	) -> super::Attempted<T, E>
+	) -> super::Attempted::Attempted<T, E>
 	where
-		E: super::Retryable + std::fmt::Display,
+		E: super::Retryable::Retryable + std::fmt::Display,
 		F: FnMut(u32) -> Fut,
 		Fut: std::future::Future<Output = Result<T, E>>, {
 		let Cancellation = Cancellation::New();
@@ -65,12 +65,12 @@ impl Attempt {
 	/// Run `operation` under `policy`, retrying only errors for which
 	/// `is_retryable` returns true.
 	pub async fn run_with<T, E, C, F, Fut>(
-		policy: super::RetryPolicy,
+		policy: super::RetryPolicy::RetryPolicy,
 
 		is_retryable: C,
 
 		operation: F,
-	) -> super::Attempted<T, E>
+	) -> super::Attempted::Attempted<T, E>
 	where
 		E: std::fmt::Display,
 		C: FnMut(&E) -> bool,
@@ -90,14 +90,14 @@ impl Attempt {
 	/// Run `operation` under `policy`, stopping a backoff wait when
 	/// `cancellation` is cancelled.
 	pub async fn run_with_cancellation<T, E, C, F, Fut>(
-		policy: super::RetryPolicy,
+		policy: super::RetryPolicy::RetryPolicy,
 
 		cancellation: &Cancellation,
 
 		mut is_retryable: C,
 
 		mut operation: F,
-	) -> super::Attempted<T, E>
+	) -> super::Attempted::Attempted<T, E>
 	where
 		E: std::fmt::Display,
 		C: FnMut(&E) -> bool,
@@ -112,8 +112,8 @@ impl Attempt {
 
 			match operation(attempt).await {
 				Ok(value) => {
-					return super::Attempted {
-						outcome: super::Outcome::delivered(value),
+					return super::Attempted::Attempted {
+						outcome: super::Outcome::Outcome::delivered(value),
 
 						attempts: attempt,
 
@@ -135,8 +135,8 @@ impl Attempt {
 							) {
 								let detail = error.to_string();
 
-								return super::Attempted {
-									outcome: super::Outcome::failed(
+								return super::Attempted::Attempted {
+									outcome: super::Outcome::Outcome::failed(
 										detail, attempt,
 									),
 
@@ -152,8 +152,8 @@ impl Attempt {
 
 					let detail = error.to_string();
 
-					return super::Attempted {
-						outcome: super::Outcome::failed(detail, attempt),
+					return super::Attempted::Attempted {
+						outcome: super::Outcome::Outcome::failed(detail, attempt),
 
 						attempts: attempt,
 

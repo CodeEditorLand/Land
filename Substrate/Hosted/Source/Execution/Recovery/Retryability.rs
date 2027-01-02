@@ -1,4 +1,4 @@
-//! # Hosted::Execution::Recovery::Retryability: whether an operation class may retry
+//! # Hosted::Execution::Recovery::Retryability::Retryability: whether an operation class may retry
 //!
 //! ## Contract
 //!

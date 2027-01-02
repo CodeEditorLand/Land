@@ -1,4 +1,4 @@
-//! # Hosted::Debounce::Coalescer: bounded latest-value pending map with generations
+//! # Hosted::Debounce::Coalescer::Coalescer: bounded latest-value pending map with generations
 //!
 //! ## Contract
 //!
@@ -32,7 +32,7 @@
 //!
 //! ## Limits
 //!
-//! - No timer task: the caller owns `Hosted::Debounce::Timer`. Deadlines are
+//! - No timer task: the caller owns `Hosted::Debounce::Timer::Timer`. Deadlines are
 //!   monotonic `Clock::Uptime()` readings from the injected clock, so a
 //!   wall-clock jump never moves them.
 //! - Values are replaced, not merged; keys are ordered (`Ord`), not hashed.
@@ -44,12 +44,12 @@ use std::{sync::Arc, time::Duration};
 use bbtree::unsync::BBTreeMap;
 
 use super::{
-	Arm,
-	Dispose_Outcome,
-	Options,
-	Stats as Statistics,
-	Submit_Outcome,
-	Tick_Outcome,
+	Arm::Arm,
+	Dispose_Outcome::Dispose_Outcome,
+	Options::Options,
+	Stats::Stats as Statistics,
+	Submit_Outcome::Submit_Outcome,
+	Tick_Outcome::Tick_Outcome,
 };
 use crate::Time::{Clock, System_Clock};
 

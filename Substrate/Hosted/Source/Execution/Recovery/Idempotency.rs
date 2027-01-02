@@ -1,4 +1,4 @@
-//! # Hosted::Execution::Recovery::Idempotency: whether a failure may be replayed
+//! # Hosted::Execution::Recovery::Idempotency::Idempotency: whether a failure may be replayed
 //!
 //! ## Contract
 //!
@@ -14,7 +14,7 @@
 //!   classify it as `Failure_Class::Not_Committed` to permit replay on a
 //!   non-idempotent operation.
 
-use super::Failure_Class;
+use super::Failure_Class::Failure_Class;
 
 // Whether replaying a failed operation can duplicate its effect.
 Carrier::Define_Closed_Enum!(

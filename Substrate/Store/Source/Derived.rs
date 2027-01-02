@@ -29,9 +29,6 @@
 //! - Consumers read `View::Rows(<Kind>)` (sorted rows), `View::Get(<Kind>,
 //!   <Key>)` or `View::Index(<Kind>, <Column>)`; producers publish from their
 //!   Rest/Maintain derivation step, never through a manual script.
-//! - `Ontology` owns the persisted `TypeDescriptor` rows and derives the typed
-//!   `TypeRegistry`/`TypeGraph` read models from those canonical rows; they are
-//!   never parallel tables.
 //! - `TextRow` is the shared lossless length-prefixed text encoding of one
 //!   typed row inside a `TextList` column.
 //! - `Migration::Run` persists pending schema migrations atomically;
@@ -64,7 +61,6 @@ pub mod Kind;
 
 pub mod Migration;
 
-pub mod Ontology;
 
 pub mod Publish;
 

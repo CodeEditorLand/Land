@@ -33,7 +33,7 @@
 //!   explicit fixed UTC offset.
 //! - Timeout/retry/readiness policies take a `&dyn Clock` (or its
 //!   `Uptime_Millis()`) instead of reading the host clock directly; debounce
-//!   scheduling stays in `Hosted::Debounce::{Coalescer, Timer}`.
+//!   scheduling stays in `Hosted::Debounce::{Coalescer::Coalescer, Timer::Timer}`.
 //!
 //! ## Limits
 //!

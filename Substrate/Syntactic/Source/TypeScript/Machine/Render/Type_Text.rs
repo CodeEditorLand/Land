@@ -1,7 +1,8 @@
 //! # Syntactic::TypeScript::Machine::Render::Type_Text: Type_Text
 
-/// Render one model type tail through OXC and return its text.
-pub(in crate::TypeScript::Machine) fn Fn(
+/// Render one model type tail through OXC and return its text. Crate-visible
+/// so `Emit::Type::Text` can render typed declaration annotations.
+pub(crate) fn Fn(
 	Type: &Model::Type::TypeScriptModelEnum,
 
 	Allocator: &Allocator,

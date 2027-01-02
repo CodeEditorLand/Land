@@ -33,13 +33,13 @@ use std::{
 };
 
 use ::Hosted::Execution::BestEffort::{
-	Attempt,
-	Metrics,
-	Outcome,
-	OutcomeKind,
-	RetryPolicy,
-	Retryable,
-	Skip,
+	Attempt::Attempt,
+	Metrics::Metrics,
+	Outcome::Outcome,
+	OutcomeKind::OutcomeKind,
+	RetryPolicy::RetryPolicy,
+	Retryable::Retryable,
+	Skip::Skip,
 };
 
 #[derive(Debug, Clone, PartialEq, Eq)]

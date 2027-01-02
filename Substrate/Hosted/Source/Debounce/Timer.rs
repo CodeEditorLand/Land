@@ -1,4 +1,4 @@
-//! # Hosted::Debounce::Timer: one owned Tokio timer for generation-checked ticks
+//! # Hosted::Debounce::Timer::Timer: one owned Tokio timer for generation-checked ticks
 //!
 //! ## Contract
 //!

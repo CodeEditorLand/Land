@@ -80,3 +80,5 @@ pub mod Section;
 pub mod String;
 
 pub mod Template;
+
+pub mod Type;

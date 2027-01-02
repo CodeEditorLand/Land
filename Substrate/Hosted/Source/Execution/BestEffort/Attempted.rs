@@ -1,4 +1,4 @@
-//! # Hosted::Execution::BestEffort::Attempted: an outcome plus its attempt count
+//! # Hosted::Execution::BestEffort::Attempted::Attempted: an outcome plus its attempt count
 //!
 //! ## Contract
 //!
@@ -17,7 +17,7 @@
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Attempted<T, E> {
 	/// What the bounded operation produced.
-	pub outcome: super::Outcome<T>,
+	pub outcome: super::Outcome::Outcome<T>,
 
 	/// How many attempts were spent, at least one.
 	pub attempts: u32,
@@ -37,13 +37,13 @@ impl<T, E> Attempted<T, E> {
 	pub fn is_ok(&self) -> bool { self.outcome.is_ok() }
 
 	/// Borrow the outcome.
-	pub fn outcome(&self) -> &super::Outcome<T> { &self.outcome }
+	pub fn outcome(&self) -> &super::Outcome::Outcome<T> { &self.outcome }
 
 	/// Discard the attempt count and error, keeping only the outcome.
-	pub fn into_outcome(self) -> super::Outcome<T> { self.outcome }
+	pub fn into_outcome(self) -> super::Outcome::Outcome<T> { self.outcome }
 
 	/// Take the outcome, attempt count and final error apart.
-	pub fn into_parts(self) -> (super::Outcome<T>, u32, Option<E>) {
+	pub fn into_parts(self) -> (super::Outcome::Outcome<T>, u32, Option<E>) {
 		(self.outcome, self.attempts, self.last_error)
 	}
 }

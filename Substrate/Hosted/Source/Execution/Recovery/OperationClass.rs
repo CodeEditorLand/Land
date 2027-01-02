@@ -1,4 +1,4 @@
-//! # Hosted::Execution::Recovery::OperationClass: named recovery operation families
+//! # Hosted::Execution::Recovery::OperationClass::OperationClass: named recovery operation families
 //!
 //! ## Contract
 //!

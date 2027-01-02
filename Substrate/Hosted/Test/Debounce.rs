@@ -602,12 +602,12 @@ use std::{sync::Arc, time::Duration};
 
 use Hosted::{
 	Debounce::{
-		Coalescer,
-		Dispose_Outcome,
-		Options,
-		Submit_Outcome,
-		Tick_Outcome,
-		Timer,
+		Coalescer::Coalescer,
+		Dispose_Outcome::Dispose_Outcome,
+		Options::Options,
+		Submit_Outcome::Submit_Outcome,
+		Tick_Outcome::Tick_Outcome,
+		Timer::Timer,
 	},
 	Time::Manual_Clock,
 };

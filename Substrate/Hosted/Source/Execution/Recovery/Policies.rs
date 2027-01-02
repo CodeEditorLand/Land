@@ -1,4 +1,4 @@
-//! # Hosted::Execution::Recovery::Policies: the single authored recovery-policy table
+//! # Hosted::Execution::Recovery::Policies::Policies: the single authored recovery-policy table
 //!
 //! ## Contract
 //!
@@ -15,12 +15,12 @@
 //!   `Hosted::Backoff::Policy::Operation_Classes`/`Class_Ceilings`.
 
 use super::{
-	Action,
-	Idempotency,
-	Jitter,
-	OperationClass,
-	Policy_Row,
-	Retryability,
+	Action::Action,
+	Idempotency::Idempotency,
+	Jitter::Jitter,
+	OperationClass::OperationClass,
+	Policy_Row::Policy_Row,
+	Retryability::Retryability,
 };
 use crate::Backoff::Policy::OperationClass as Backoff_Class;
 

@@ -6,6 +6,8 @@ pub(in crate::TypeScript::Machine) fn Fn(
 ) -> Result<String, String> {
 	let mut Text = String::new();
 
+	let Allocator = Allocator::default();
+
 	let mut Previous = false;
 
 	for Each in &Module.Body.Sections {
@@ -31,33 +33,7 @@ pub(in crate::TypeScript::Machine) fn Fn(
 					Text.push_str("\n\n");
 				}
 
-				if Declaration.Body.Export {
-					Text.push_str("export ");
-				}
-
-				match &Declaration.Body.Alias {
-					Some(_) => {
-						Text.push_str("type ");
-
-						Text.push_str(&Declaration.Body.Name);
-
-						Text.push_str(" = never;");
-					},
-
-					None => {
-						Text.push_str("interface ");
-
-						Text.push_str(&Declaration.Body.Name);
-
-						if !Declaration.Body.Extends.is_empty() {
-							Text.push_str(" extends ");
-
-							Text.push_str(&Declaration.Body.Extends.join(", "));
-						}
-
-						Text.push_str(" {}");
-					},
-				}
+				Text.push_str(&Type_Decl_Source(Declaration, &Allocator)?);
 
 				Previous = true;
 			},
@@ -75,13 +51,135 @@ pub(in crate::TypeScript::Machine) fn Fn(
 
 				Text.push_str("{ ");
 
-				Text.push_str(&Import.Body.Names.join(", "));
+				let mut Entries: Vec<String> = Vec::new();
+
+				for Name in &Import.Body.Names {
+					Entries.push(Name.clone());
+				}
+
+				for Specifier in &Import.Body.Specifiers {
+					let mut Entry = String::new();
+
+					if Specifier.Type_Only {
+						Entry.push_str("type ");
+					}
+
+					Entry.push_str(&Specifier.Name);
+
+					if let Some(Alias) = &Specifier.Alias {
+						Entry.push_str(" as ");
+
+						Entry.push_str(Alias);
+					}
+
+					Entries.push(Entry);
+				}
+
+				Text.push_str(&Entries.join(", "));
 
 				Text.push_str(" } from \"");
 
 				Text.push_str(&Import.Body.From);
 
 				Text.push_str("\";");
+
+				Previous = true;
+			},
+
+			Model::Module::Section::ModuleSection::Export_All(Export) => {
+				if Previous {
+					Text.push_str("\n\n");
+				}
+
+				Text.push_str("export * from \"");
+
+				Text.push_str(&Export.From);
+
+				Text.push_str("\";");
+
+				Previous = true;
+			},
+
+			Model::Module::Section::ModuleSection::Export_Types(Export) => {
+				if Previous {
+					Text.push_str("\n\n");
+				}
+
+				Text.push_str("export type { ");
+
+				Text.push_str(&Export.Names.join(", "));
+
+				Text.push_str(" }");
+
+				if let Some(From) = &Export.From {
+					Text.push_str(" from \"");
+
+					Text.push_str(From);
+
+					Text.push_str("\"");
+				}
+
+				Text.push(';');
+
+				Previous = true;
+			},
+
+			Model::Module::Section::ModuleSection::Ambient(Declaration) => {
+				if Previous {
+					Text.push_str("\n\n");
+				}
+
+				if let Some(Doc) = &Declaration.Doc {
+					Text.push_str(Doc);
+
+					Text.push('\n');
+				}
+
+				if Declaration.Export {
+					Text.push_str("export ");
+				}
+
+				Text.push_str("declare const ");
+
+				Text.push_str(&Declaration.Name);
+
+				Text.push_str(": ");
+
+				Text.push_str(&Type_Text(&Declaration.Type, &Allocator)?);
+
+				Text.push(';');
+
+				Previous = true;
+			},
+
+			Model::Module::Section::ModuleSection::Arrow(Declaration) => {
+				if Previous {
+					Text.push_str("\n\n");
+				}
+
+				if let Some(Doc) = &Declaration.Doc {
+					Text.push_str(Doc);
+
+					Text.push('\n');
+				}
+
+				if Declaration.Export {
+					Text.push_str("export ");
+				}
+
+				Text.push_str("const ");
+
+				Text.push_str(&Declaration.Name);
+
+				Text.push_str(" = (): ");
+
+				Text.push_str(&Type_Text(&Declaration.Return_Type, &Allocator)?);
+
+				Text.push_str(" => (");
+
+				Text.push_str(&Value_Text(&Declaration.Returns)?);
+
+				Text.push_str(");");
 
 				Previous = true;
 			},
@@ -126,7 +224,12 @@ use crate::TypeScript::{
 	Machine::{
 		Entry::Module::Fn as Module,
 		Read::Declaration::Fn as Declaration,
-		Render::Declaration_Source::Fn as Declaration_Source,
+		Render::{
+			Declaration_Source::Fn as Declaration_Source,
+			Type_Decl_Source::Fn as Type_Decl_Source,
+			Type_Text::Fn as Type_Text,
+			Value_Text::Fn as Value_Text,
+		},
 	},
 	Model,
 };

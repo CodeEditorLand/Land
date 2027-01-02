@@ -39,9 +39,9 @@ fn Fn() {
 			Source_Digest: String::new(),
 		},
 		Row::DerivedRowType {
-			Kind: Kind::DerivedKindEnum::Process,
+			Kind: Kind::DerivedKindEnum::GenerationRegistry,
 
-			Key: String::from("Process:x"),
+			Key: String::from("GenerationRegistry:x"),
 
 			Values: vec![Text("Status", "Stub")],
 

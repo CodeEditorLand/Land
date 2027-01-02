@@ -25,8 +25,8 @@
 //! - Text and classification only; the outcome vocabulary itself belongs to
 //!   `Hosted::Execution::BestEffort`.
 
-use super::Failure_Class;
-use crate::Execution::BestEffort::{Outcome, OutcomeKind};
+use super::Failure_Class::Failure_Class;
+use crate::Execution::BestEffort::{Outcome::Outcome, OutcomeKind::OutcomeKind};
 
 /// The telemetry/ledger label for one best-effort outcome kind.
 pub fn Label(Kind: OutcomeKind) -> &'static str {

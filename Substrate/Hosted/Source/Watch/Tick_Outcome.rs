@@ -9,7 +9,7 @@
 //!
 //! ## Limits
 //!
-//! - Mirrors `Hosted::Debounce::Tick_Outcome` with `Event` values.
+//! - Mirrors `Hosted::Debounce::Tick_Outcome::Tick_Outcome` with `Event` values.
 
 use super::Event;
 

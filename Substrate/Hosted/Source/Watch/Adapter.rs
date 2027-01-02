@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `New(Debounce::Options, Deliver)` / `With_Clock(Debounce::Options, Clock,
+//! - `New(Debounce::Options::Options, Deliver)` / `With_Clock(Debounce::Options::Options, Clock,
 //!   Deliver)`: one session plus the callback invoked for every ready event.
 //! - `Notify(Event)`: forwards to `Session::Submit`; returns its outcome
 //!   (`Accepted`, `Coalesced`, `Ignored`, `Full`, `Closed`).
@@ -24,7 +24,7 @@ use std::sync::Arc;
 
 use super::{Event, Session, Submit_Outcome, Tick_Outcome};
 use crate::{
-	Debounce::{Arm, Dispose_Outcome, Options},
+	Debounce::{Arm::Arm, Dispose_Outcome::Dispose_Outcome, Options::Options},
 	Time::Clock,
 };
 

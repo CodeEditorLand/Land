@@ -1,4 +1,4 @@
-//! # Hosted::Debounce::Tick_Outcome: what one generation-checked tick did
+//! # Hosted::Debounce::Tick_Outcome::Tick_Outcome: what one generation-checked tick did
 //!
 //! ## Contract
 //!

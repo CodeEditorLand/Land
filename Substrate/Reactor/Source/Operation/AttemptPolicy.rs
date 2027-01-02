@@ -18,12 +18,12 @@
 //!
 //! - A generic hook, not an object-safe trait: callers implement it for a
 //!   policy type specific to their error type `E`.
-//! - `Hosted::Execution::BestEffort::RetryPolicy` is the shared retry-policy
+//! - `Hosted::Execution::BestEffort::RetryPolicy::RetryPolicy` is the shared retry-policy
 //!   owner and implements this trait in this module: it retries every error,
 //!   forwards its fixed or exponential backoff, and reports its `best_effort`
 //!   flag. A policy that classifies errors implements this trait for its own
 //!   type (for example delegating `should_retry` to
-//!   `BestEffort::Retryable::is_retryable`); an implementation that only
+//!   `BestEffort::Retryable::Retryable::is_retryable`); an implementation that only
 //!   overrides `backoff` keeps the fixed delay, so it must forward
 //!   `backoff_for_attempt` to preserve an exponential schedule.
 
@@ -66,4 +66,4 @@ impl<E> AttemptPolicy<E> for RetryPolicy {
 
 use std::time::Duration;
 
-use Hosted::Execution::BestEffort::RetryPolicy;
+use Hosted::Execution::BestEffort::RetryPolicy::RetryPolicy;

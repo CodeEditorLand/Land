@@ -10,7 +10,7 @@
 //!   build/metadata segments; `true` means the event is ignored. Matching is
 //!   ASCII case-insensitive on Windows and boundary-matched on both ends.
 //! - `Session::Struct`: the single owner of pending watch work. It reuses
-//!   `Hosted::Debounce::Coalescer` for bounded latest-value debounce, so
+//!   `Hosted::Debounce::Coalescer::Coalescer` for bounded latest-value debounce, so
 //!   `Options` (delay and capacity), generation-checked ticks, `Full`
 //!   backpressure (drop-newest, no eviction) and `Dispose` are the debounce
 //!   policy, not a second implementation.
@@ -29,7 +29,7 @@
 //!
 //! - The primitive never sleeps, polls or spawns: deadlines use the session's
 //!   injected `Hosted::Time::Clock` uptime and the owner arms
-//!   `Hosted::Debounce::Timer` with `Arm_After`. A backend adapter (notify,
+//!   `Hosted::Debounce::Timer::Timer` with `Arm_After`. A backend adapter (notify,
 //!   CDP, build watcher) translates its raw event into `Event`.
 //! - Values are replaced per path; the latest `Kind` wins.
 //! - Disposal is scoped to the `Session` instance (one per watcher scope); a

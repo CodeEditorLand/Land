@@ -1,4 +1,4 @@
-//! # Hosted::Execution::Recovery::Action: the closed recovery-action vocabulary
+//! # Hosted::Execution::Recovery::Action::Action: the closed recovery-action vocabulary
 //!
 //! ## Contract
 //!

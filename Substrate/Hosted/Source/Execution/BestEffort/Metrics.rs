@@ -1,4 +1,4 @@
-//! # Hosted::Execution::BestEffort::Metrics: typed outcome and attempt counters
+//! # Hosted::Execution::BestEffort::Metrics::Metrics: typed outcome and attempt counters
 //!
 //! ## Contract
 //!
@@ -65,33 +65,33 @@ impl Metrics {
 	}
 
 	/// Count one outcome in its category.
-	pub fn record<T>(&mut self, outcome: &super::Outcome<T>) {
+	pub fn record<T>(&mut self, outcome: &super::Outcome::Outcome<T>) {
 		match outcome {
-			super::Outcome::Delivered { .. } => {
+			super::Outcome::Outcome::Delivered { .. } => {
 				self.delivered =
 					self.delivered.Saturating_Add(ContainerCount::One());
 			},
 
-			super::Outcome::Queued { .. } => {
+			super::Outcome::Outcome::Queued { .. } => {
 				self.queued = self.queued.Saturating_Add(ContainerCount::One());
 			},
 
-			super::Outcome::Degraded { .. } => {
+			super::Outcome::Outcome::Degraded { .. } => {
 				self.degraded =
 					self.degraded.Saturating_Add(ContainerCount::One());
 			},
 
-			super::Outcome::Skipped { .. } => {
+			super::Outcome::Outcome::Skipped { .. } => {
 				self.skipped =
 					self.skipped.Saturating_Add(ContainerCount::One());
 			},
 
-			super::Outcome::Dropped { .. } => {
+			super::Outcome::Outcome::Dropped { .. } => {
 				self.dropped =
 					self.dropped.Saturating_Add(ContainerCount::One());
 			},
 
-			super::Outcome::Failed { .. } => {
+			super::Outcome::Outcome::Failed { .. } => {
 				self.failed = self.failed.Saturating_Add(ContainerCount::One());
 			},
 		}
@@ -108,7 +108,7 @@ impl Metrics {
 	pub fn record_attempted<T, E>(
 		&mut self,
 
-		attempted: &super::Attempted<T, E>,
+		attempted: &super::Attempted::Attempted<T, E>,
 	) {
 		self.record_attempts(attempted.attempts);
 

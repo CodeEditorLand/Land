@@ -1,4 +1,4 @@
-//! # Hosted::Debounce::Submit_Outcome: what one submission did
+//! # Hosted::Debounce::Submit_Outcome::Submit_Outcome: what one submission did
 //!
 //! ## Contract
 //!

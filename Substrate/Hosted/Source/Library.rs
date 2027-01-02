@@ -65,7 +65,7 @@
 //!   (`Timer`); native targets only.
 //! - `Watch` owns the shared filesystem-watch primitive (`Kind`, `Event`,
 //!   `Ignore`, `Session`, `Adapter`, `Submit_Outcome`, `Tick_Outcome`):
-//!   event-driven callback adaptation over `Debounce::Coalescer`, the shared
+//!   event-driven callback adaptation over `Debounce::Coalescer::Coalescer`, the shared
 //!   default skip predicate, bounded backpressure and session-scoped disposal;
 //!   native targets only.
 //! - `Process` owns the child-command runner (`Specification`, `Cancellation`,
@@ -127,8 +127,9 @@
 //!   Fingerprint, Stats, Outcome, Emission, Error, Incremental}`,
 //!   `Stage::{Cache, Budget, Detail, Measured, Cache_Status, Why_Rebuilt}`,
 //!   `Scan::{Options, Cache, Metrics}`, `FactScan::{Configuration, Record,
-//!   Stats, Metrics, Lock}`, `Debounce::{Coalescer, Arm, Options, Stats, Timer,
-//!   Submit_Outcome, Tick_Outcome, Dispose_Outcome}`, `Watch::{Session, Event,
+//!   Stats, Metrics, Lock}`, `Debounce::{Coalescer::Coalescer, Arm::Arm, Options::Options, Stats::Stats, Timer::Timer,
+//!   Submit_Outcome::Submit_Outcome, Tick_Outcome::Tick_Outcome, Dispose_Outcome::Dispose_Outcome}`,
+//!   `Watch::{Session, Event,
 //!   Adapter, Kind, Submit_Outcome, Tick_Outcome}`, `Persistence::{Store,
 //!   Record, Schema, Options, Error, Change}`, `Remap::{Layout, Entry, Project,
 //!   Verified, StructuralProof, ...}`, `File::{Port, Transaction}`,

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `New(Debounce::Options)` / `With_Clock(Debounce::Options, Clock)`: open,
+//! - `New(Debounce::Options::Options)` / `With_Clock(Debounce::Options::Options, Clock)`: open,
 //!   empty session over the shared coalescer, over the system clock or an
 //!   injected `Hosted::Time::Clock`.
 //! - `Submit(Event)`: ignored paths return `Ignored` without consuming
@@ -17,20 +17,20 @@
 //! ## Limits
 //!
 //! - No timer task: deadlines use the injected clock's monotonic uptime and the
-//!   caller arms `Hosted::Debounce::Timer`.
+//!   caller arms `Hosted::Debounce::Timer::Timer`.
 
 use std::{path::PathBuf, sync::Arc};
 
 use super::{Event, Ignore, Kind, Submit_Outcome, Tick_Outcome};
 use crate::{
 	Debounce::{
-		Arm,
-		Coalescer,
-		Dispose_Outcome,
-		Options,
-		Stats,
-		Submit_Outcome as Coalescer_Outcome,
-		Tick_Outcome as Coalescer_Tick,
+		Arm::Arm,
+		Coalescer::Coalescer,
+		Dispose_Outcome::Dispose_Outcome,
+		Options::Options,
+		Stats::Stats,
+		Submit_Outcome::Submit_Outcome as Coalescer_Outcome,
+		Tick_Outcome::Tick_Outcome as Coalescer_Tick,
 	},
 	Time::{Clock, System_Clock},
 };

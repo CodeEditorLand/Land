@@ -1,4 +1,4 @@
-//! # Hosted::Debounce::Stats: typed cumulative counters and current gauges
+//! # Hosted::Debounce::Stats::Stats: typed cumulative counters and current gauges
 //!
 //! ## Contract
 //!

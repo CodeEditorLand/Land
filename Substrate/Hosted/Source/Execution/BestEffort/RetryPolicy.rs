@@ -1,4 +1,4 @@
-//! # Hosted::Execution::BestEffort::RetryPolicy: a bounded attempt budget with fixed or exponential backoff
+//! # Hosted::Execution::BestEffort::RetryPolicy::RetryPolicy: a bounded attempt budget with fixed or exponential backoff
 //!
 //! ## Contract
 //!

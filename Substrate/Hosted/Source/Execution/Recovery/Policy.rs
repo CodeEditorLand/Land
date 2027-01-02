@@ -1,4 +1,4 @@
-//! # Hosted::Execution::Recovery::Policy: the resolved recovery policy for one operation class
+//! # Hosted::Execution::Recovery::Policy::Policy: the resolved recovery policy for one operation class
 //!
 //! ## Contract
 //!
@@ -21,13 +21,13 @@
 use std::time::Duration;
 
 use super::{
-	Action,
-	Failure_Class,
-	Idempotency,
-	Jitter,
-	OperationClass,
-	Policies,
-	Retryability,
+	Action::Action,
+	Failure_Class::Failure_Class,
+	Idempotency::Idempotency,
+	Jitter::Jitter,
+	OperationClass::OperationClass,
+	Policies::Policies,
+	Retryability::Retryability,
 };
 use crate::Backoff::Policy::Policy as Backoff_Policy;
 

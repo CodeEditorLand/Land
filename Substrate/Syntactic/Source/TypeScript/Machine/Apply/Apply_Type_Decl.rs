@@ -30,11 +30,6 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 							== Declaration.Body.Name.as_str() =>
 					{
 						if Declaration.Body.Alias.is_none() {
-							Decl.body = Build_Interface_Body(
-								&Declaration.Body.Members,
-								Allocator,
-							)?;
-
 							return Ok(());
 						}
 					},
@@ -57,11 +52,6 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 				if Decl.id.name.as_str() == Declaration.Body.Name.as_str() =>
 			{
 				if Declaration.Body.Alias.is_none() {
-					Decl.body = Build_Interface_Body(
-						&Declaration.Body.Members,
-						Allocator,
-					)?;
-
 					return Ok(());
 				}
 			},
@@ -109,7 +99,6 @@ use oxc_span::{GetSpan, SPAN, SourceType};
 
 use crate::TypeScript::{
 	Machine::{
-		Apply::Build_Interface_Body::Fn as Build_Interface_Body,
 		Build::Build_Type::Fn as Build_Type,
 		Read::Declaration::Fn as Declaration,
 	},

@@ -34,42 +34,18 @@
 //! - `Outcome` is a value vocabulary; it does not schedule or deliver anything
 //!   by itself.
 
-#[path = "BestEffort/Attempt.rs"]
-mod Attempt_Impl;
+pub mod Attempt;
 
-pub use Attempt_Impl::Attempt;
+pub mod Attempted;
 
-#[path = "BestEffort/Attempted.rs"]
-mod Attempted_Impl;
+pub mod Metrics;
 
-pub use Attempted_Impl::Attempted;
+pub mod Outcome;
 
-#[path = "BestEffort/Metrics.rs"]
-mod Metrics_Impl;
+pub mod OutcomeKind;
 
-pub use Metrics_Impl::Metrics;
+pub mod RetryPolicy;
 
-#[path = "BestEffort/Outcome.rs"]
-mod Outcome_Impl;
+pub mod Retryable;
 
-pub use Outcome_Impl::Outcome;
-
-#[path = "BestEffort/OutcomeKind.rs"]
-mod OutcomeKind_Impl;
-
-pub use OutcomeKind_Impl::OutcomeKind;
-
-#[path = "BestEffort/RetryPolicy.rs"]
-mod RetryPolicy_Impl;
-
-pub use RetryPolicy_Impl::RetryPolicy;
-
-#[path = "BestEffort/Retryable.rs"]
-mod Retryable_Impl;
-
-pub use Retryable_Impl::Retryable;
-
-#[path = "BestEffort/Skip.rs"]
-mod Skip_Impl;
-
-pub use Skip_Impl::Skip;
+pub mod Skip;

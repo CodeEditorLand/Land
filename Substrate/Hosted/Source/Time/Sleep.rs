@@ -15,7 +15,7 @@
 //! - Cancellation is checked before the timer (biased select), so a cancelled
 //!   token always wins over a simultaneous deadline.
 //! - This is the single sleep helper for owners that need a cancellable wait;
-//!   `Hosted::Debounce::Timer` remains the generation-checked debounce timer.
+//!   `Hosted::Debounce::Timer::Timer` remains the generation-checked debounce timer.
 
 /// Why a cancellable sleep finished.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

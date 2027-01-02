@@ -1,4 +1,4 @@
-//! # Hosted::Execution::Recovery::Decision: the pure recovery decision engine
+//! # Hosted::Execution::Recovery::Decision::Decision: the pure recovery decision engine
 //!
 //! ## Contract
 //!
@@ -22,7 +22,7 @@
 
 use std::time::Duration;
 
-use super::{Action, Failure_Class, Policy};
+use super::{Action::Action, Failure_Class::Failure_Class, Policy::Policy};
 
 /// One pure recovery decision.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

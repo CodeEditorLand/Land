@@ -357,10 +357,10 @@ use std::{sync::Arc, time::Duration};
 
 use Hosted::{
 	Debounce::{
-		Dispose_Outcome,
-		Options,
-		Submit_Outcome as Coalescer_Outcome,
-		Tick_Outcome as Coalescer_Tick,
+		Dispose_Outcome::Dispose_Outcome,
+		Options::Options,
+		Submit_Outcome::Submit_Outcome as Coalescer_Outcome,
+		Tick_Outcome::Tick_Outcome as Coalescer_Tick,
 	},
 	Time::Manual_Clock,
 	Watch::{

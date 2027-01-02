@@ -1,4 +1,4 @@
-//! # Hosted::Debounce::Options: delay and pending-key capacity
+//! # Hosted::Debounce::Options::Options: delay and pending-key capacity
 //!
 //! ## Contract
 //!

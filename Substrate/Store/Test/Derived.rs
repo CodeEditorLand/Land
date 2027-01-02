@@ -108,8 +108,6 @@ pub mod container_projection_round_trips;
 #[path = "Derived/canonical_slot_columns.rs"]
 pub mod canonical_slot_columns;
 
-#[path = "Derived/type_descriptor_round_trip.rs"]
-pub mod type_descriptor_round_trip;
 
 #[path = "Derived/functionality_registry_round_trip.rs"]
 pub mod functionality_registry_round_trip;

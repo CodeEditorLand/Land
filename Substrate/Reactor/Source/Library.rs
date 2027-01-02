@@ -28,7 +28,7 @@
 //!   cancellation or handle drop, and count every lifecycle event.
 //! - Retry delays MUST come from `AttemptPolicy::backoff_for_attempt`; the
 //!   default keeps a fixed delay, and the shared
-//!   `Hosted::Execution::BestEffort::RetryPolicy` (which implements
+//!   `Hosted::Execution::BestEffort::RetryPolicy::RetryPolicy` (which implements
 //!   `AttemptPolicy` in `Operation`) may opt into deterministic exponential
 //!   backoff computed by `Hosted::Backoff::Exponential::Fn`. Poisoned locks in
 //!   this crate MUST be recovered through `Hosted::Poison::Recover::Fn`.

@@ -28,7 +28,7 @@ use std::{
 	time::Duration,
 };
 
-use ::Hosted::Execution::BestEffort::RetryPolicy;
+use ::Hosted::Execution::BestEffort::RetryPolicy::RetryPolicy;
 use ::Reactor::Operation::{OperationError, Outcome};
 use tokio::sync::oneshot;
 

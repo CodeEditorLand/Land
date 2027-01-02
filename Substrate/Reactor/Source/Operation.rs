@@ -36,15 +36,15 @@
 //! - Completion order MUST follow settlement order into the mailbox; the
 //!   proactor receives them through the existing FIFO, batch-of-64
 //!   `Actor::Proactor` runner and emits events to its sink in order.
-//! - The shared `BestEffort::RetryPolicy` plugs directly into this runtime
+//! - The shared `BestEffort::RetryPolicy::RetryPolicy` plugs directly into this runtime
 //!   through its `AttemptPolicy` implementation: `max_attempts` / `backoff` /
 //!   `backoff_for_attempt` / `is_best_effort` are its own methods, and
 //!   `should_retry` accepts every error. A caller that classifies errors (for
-//!   example with `BestEffort::Retryable::is_retryable`) implements
+//!   example with `BestEffort::Retryable::Retryable::is_retryable`) implements
 //!   `AttemptPolicy<E>` for its own policy or adapter and forwards
 //!   `backoff_for_attempt` to preserve an exponential schedule. Alternatively a
 //!   factory passed to `submit_with`
-//!   may await `BestEffort::Attempt::run` itself and map its `Attempted` result
+//!   may await `BestEffort::Attempt::Attempt::run` itself and map its `Attempted` result
 //!   into `Result<T, E>`; the runtime then owns admission, cancellation,
 //!   timeout, metrics and completion routing.
 //!
@@ -80,12 +80,12 @@
 //!   counter independently and is not a transactional snapshot across counters.
 //! - Dropping a caller handle is counted and routed as `Cancelled`; there is no
 //!   separate "abandoned" outcome.
-//! - `Hosted::Execution::BestEffort::RetryPolicy` is the one retry-policy
+//! - `Hosted::Execution::BestEffort::RetryPolicy::RetryPolicy` is the one retry-policy
 //!   owner; this module implements `AttemptPolicy<E>` for it so it retries
 //!   every error, forwards its fixed or deterministic exponential backoff
 //!   (`with_exponential_backoff`, bounded by `MAX_ATTEMPTS` and a maximum
 //!   delay), and maps `is_best_effort` to `Degraded` on exhaustion. Error
-//!   classification (for example `Hosted::Execution::BestEffort::Retryable`)
+//!   classification (for example `Hosted::Execution::BestEffort::Retryable::Retryable`)
 //!   plugs in by implementing `AttemptPolicy<E>` on a caller-owned policy type.
 //!
 //! Because: a proactor needs one bounded place that owns operation

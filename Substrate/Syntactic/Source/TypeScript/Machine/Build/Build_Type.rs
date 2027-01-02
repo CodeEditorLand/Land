@@ -87,6 +87,36 @@ pub(in crate::TypeScript::Machine) fn Fn<'a>(
 
 			Ok(TSType::new_ts_literal_type(SPAN, Literal, &Builder))
 		},
+
+		Model::Type::TypeScriptModelEnum::Object(Properties) => {
+			let mut Members: oxc_allocator::Vec<'a, TSSignature<'a>> =
+				oxc_allocator::Vec::new_in(&Builder);
+
+			for Each in Properties {
+				let Annotation = TSTypeAnnotation::boxed(
+					SPAN,
+					Fn(&Each.Type, Allocator)?,
+					&Builder,
+				);
+
+				let Key = PropertyKey::new_static_identifier(
+					SPAN,
+					Allocator.alloc_str(&Each.Name),
+					&Builder,
+				);
+
+				Members.push(TSSignature::new_ts_property_signature(
+					SPAN,
+					Each.Optional,
+					Each.Readonly,
+					Key,
+					Some(Annotation),
+					&Builder,
+				));
+			}
+
+			Ok(TSType::new_ts_type_literal(SPAN, Members, &Builder))
+		},
 	}
 }
 

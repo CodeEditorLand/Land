@@ -1,4 +1,4 @@
-//! # Hosted::Execution::Recovery::Failure_Class: how a failure may be recovered
+//! # Hosted::Execution::Recovery::Failure_Class::Failure_Class: how a failure may be recovered
 //!
 //! ## Contract
 //!

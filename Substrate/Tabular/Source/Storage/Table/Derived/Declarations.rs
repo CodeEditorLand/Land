@@ -419,30 +419,6 @@ macro_rules! Define_Derived_Kind_Table {
 				],
 				Slots: Full
 			},
-			Process {
-				Doc: "Canonical `Common::Surface::Schema::ProcessRow` rows derived by `DeriveTransport::Transport::Project::Process` and emitted by `Maintain.Codegen.Transport`.",
-				Producer: "Maintain.Codegen.Transport",
-				Tag: 20,
-				Columns: [
-					Text("Capabilities"),
-					Text("Coverage"),
-					Text("ID"),
-					Text("Instances"),
-					Text("Kind"),
-					Text("Lifecycle"),
-					Text("Name"),
-					Text("Owner"),
-					Text("Platform"),
-					Text("Profile"),
-					Text("Provenance"),
-					Text("Status"),
-					Text("SupportedSchemas"),
-					Unsigned("SupportScore"),
-					Text("Verification"),
-					Unsigned("Weight")
-				],
-				Slots: Full
-			},
 			FunctionalityRegistry {
 				Doc: "Canonical FunctionalityRegistry rows (`Functionality = Container<FunctionalityKind>`): one row per registered functionality descriptor keyed by its ID and projected by `Maintain.Functionality` from `Carrier::FunctionalityModel`.",
 				Producer: "Maintain.Functionality",
@@ -461,28 +437,6 @@ macro_rules! Define_Derived_Kind_Table {
 					Unsigned("Weight"),
 					Text("Evidence"),
 					Text("Surface")
-				],
-				Slots: Full
-			},
-			TypeDescriptor {
-				Doc: "Canonical Ontology TypeDescriptor rows (`TypeDescriptor = Container<TypeDescriptorKind>`): one row per canonical type descriptor keyed by its `TypeID` (`NoticeID`), projected by `Store::Derived::Ontology` and emitted by `Maintain.Codegen.Transport`; `TypeRegistry` and `TypeGraph` are typed read models derived from these rows, never parallel tables.",
-				Producer: "Maintain.Codegen.Transport",
-				Tag: 25,
-				Columns: [
-					TextList("Aliases"),
-					TextList("Capabilities"),
-					Text("Category"),
-					TextList("Fields"),
-					Text("Family"),
-					Text("MetaType"),
-					Text("Module"),
-					Text("Name"),
-					TextList("Parents"),
-					TextList("Relations"),
-					TextList("Roles"),
-					TextList("Slots"),
-					Text("Source"),
-					Text("TypeID")
 				],
 				Slots: Full
 			},

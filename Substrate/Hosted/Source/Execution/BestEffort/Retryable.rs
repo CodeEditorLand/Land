@@ -1,4 +1,4 @@
-//! # Hosted::Execution::BestEffort::Retryable: error classification for bounded retry
+//! # Hosted::Execution::BestEffort::Retryable::Retryable: error classification for bounded retry
 //!
 //! ## Contract
 //!

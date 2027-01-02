@@ -19,7 +19,7 @@
 //!   delay, and `RetryPolicy` MUST forward its attempt bound, backoff,
 //!   per-attempt schedule, retry decision and best-effort flag through
 //!   `AttemptPolicy`.
-//! - The shared `Hosted::Execution::BestEffort::RetryPolicy` MUST plug into the
+//! - The shared `Hosted::Execution::BestEffort::RetryPolicy::RetryPolicy` MUST plug into the
 //!   operation runtime through its `AttemptPolicy` implementation, and a caller
 //!   adapter MUST be able to classify errors and set `best_effort`.
 //!
@@ -37,7 +37,7 @@ use std::{
 	time::Duration,
 };
 
-use ::Hosted::Execution::BestEffort::{RetryPolicy, Retryable};
+use ::Hosted::Execution::BestEffort::{RetryPolicy::RetryPolicy, Retryable::Retryable};
 use ::Reactor::Operation::{AttemptPolicy, OperationError, Outcome};
 
 use super::Operation_Support::{forward, next, runtime};
@@ -337,7 +337,7 @@ fn Caller_Policy_Classifies_Errors() {
 	});
 }
 
-/// Adapter that plugs `Hosted::Execution::BestEffort::Retryable` error
+/// Adapter that plugs `Hosted::Execution::BestEffort::Retryable::Retryable` error
 /// classification into the operation runtime while delegating the shared
 /// policy's bound, backoff and best-effort flag.
 struct IOBestEffort(RetryPolicy);

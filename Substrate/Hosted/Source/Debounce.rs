@@ -63,42 +63,18 @@
 //!   is detached and only reachable through the owning `Timer`, which aborts it
 //!   on re-arm, dispose or drop.
 
-#[path = "Debounce/Arm.rs"]
-mod Arm_Impl;
+pub mod Arm;
 
-pub use Arm_Impl::Arm;
+pub mod Coalescer;
 
-#[path = "Debounce/Coalescer.rs"]
-mod Coalescer_Impl;
+pub mod Dispose_Outcome;
 
-pub use Coalescer_Impl::Coalescer;
+pub mod Options;
 
-#[path = "Debounce/Dispose_Outcome.rs"]
-mod Dispose_Outcome_Impl;
+pub mod Stats;
 
-pub use Dispose_Outcome_Impl::Dispose_Outcome;
+pub mod Submit_Outcome;
 
-#[path = "Debounce/Options.rs"]
-mod Options_Impl;
+pub mod Tick_Outcome;
 
-pub use Options_Impl::Options;
-
-#[path = "Debounce/Stats.rs"]
-mod Stats_Impl;
-
-pub use Stats_Impl::Stats;
-
-#[path = "Debounce/Submit_Outcome.rs"]
-mod Submit_Outcome_Impl;
-
-pub use Submit_Outcome_Impl::Submit_Outcome;
-
-#[path = "Debounce/Tick_Outcome.rs"]
-mod Tick_Outcome_Impl;
-
-pub use Tick_Outcome_Impl::Tick_Outcome;
-
-#[path = "Debounce/Timer.rs"]
-mod Timer_Impl;
-
-pub use Timer_Impl::Timer;
+pub mod Timer;
