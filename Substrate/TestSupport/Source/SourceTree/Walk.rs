@@ -29,7 +29,8 @@ pub fn Fn(Directory: &Path, Extension: &str) -> Vec<PathBuf> {
 			if Path.is_dir() {
 				Stack.push(Path);
 			} else if Extension.is_empty()
-				|| Path.extension().is_some_and(|Ext| Ext == Extension)
+				|| Path.extension().and_then(|Ext| Ext.to_str())
+					== Some(Extension)
 			{
 				Files.push(Path);
 			}
