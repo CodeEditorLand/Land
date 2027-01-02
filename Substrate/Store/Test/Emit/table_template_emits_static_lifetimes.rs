@@ -7,8 +7,10 @@
 //!   `const fn` return type is valid.
 //! - `Emit::Index_Template` MUST do the same for an empty table.
 //! - `Table_Header::Fn` MUST collapse embedded newlines so a long tuple cannot
-//!   escape the `//` header comment, and long-tuple empty tables (`Hook`,
-//!   `Freeze`) MUST render one-line header and tuple text.
+//!   escape the header comment, and long-tuple empty tables (`Hook`, `Freeze`)
+//!   MUST render one-line header and tuple text.
+//! - `Fragment` tables (`Proxies`, `Freezes`) MUST carry a plain `//` header
+//!   with no `//!` so they stay valid inside `include!` (rustc E0753).
 
 #[test]
 fn Fn() {
@@ -30,6 +32,16 @@ fn Fn() {
 
 	let Text =
 		Emit::Proxy_Template(&Rows).expect("proxy table template must render");
+
+	assert!(
+		Text.starts_with("// # Surface::Proxies: the derived Proxies table\n"),
+		"proxy template must carry the fragment header: {Text}"
+	);
+
+	assert!(
+		!Text.contains("//!"),
+		"proxy template must not carry inner docs: {Text}"
+	);
 
 	assert!(
 		Compact(&Text).contains(
@@ -108,6 +120,11 @@ fn Long_Tuple() {
 	let Hooks = Emit::Hook_Template(&[])
 		.expect("empty hook table template must render");
 
+	assert!(
+		Hooks.starts_with("//! # Surface::Hooks: the derived Hooks table\n"),
+		"hook template must carry module docs: {Hooks}"
+	);
+
 	assert_eq!(
 		Hooks.lines().take_while(|Line| Line.starts_with("//")).count(),
 		19,
@@ -137,6 +154,17 @@ fn Long_Tuple() {
 
 	let Freezes = Emit::Freeze_Template(&[])
 		.expect("empty freeze table template must render");
+
+	assert!(
+		Freezes
+			.starts_with("// # Surface::Freezes: the derived Freezes table\n"),
+		"freeze template must carry the fragment header: {Freezes}"
+	);
+
+	assert!(
+		!Freezes.contains("//!"),
+		"freeze template must not carry inner docs: {Freezes}"
+	);
 
 	assert_eq!(
 		Freezes.lines().take_while(|Line| Line.starts_with("//")).count(),

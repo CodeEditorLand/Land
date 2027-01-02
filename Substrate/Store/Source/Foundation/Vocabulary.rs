@@ -12,15 +12,6 @@
 //!   identifier.
 //! - A value without an owner comment, a second spelling, or a TypeScript
 //!   literal disagreeing with these constants MUST be refused.
-//!
-//! ## Limits
-//!
-//! - Rename is one edit; modules reference the leaf constant, not the literal.
-//! - Programs are authored against these names; drift is a rename in both
-//!   places.
-//!
-//! ## Who reads this tree
-//!
 //! - `Store`: `Mechanism` rows and `Surface` ids use `Mechanism`/`Plane`.
 //! - `Rest`: `Rewrite::Shapes::Program`, `Rewrite::Resource::Loader`,
 //!   `Rewrite::Resource::Worker` and `Rewrite::Resource::OutputFolder` use
@@ -28,6 +19,12 @@
 //!   author the same mark and method names.
 //! - `Mountain`: the IPC dispatcher and diagnostics read `IPC` method names.
 //! - `Maintain`: inventory projections key on `Mechanism` ids.
+//!
+//! ## Limits
+//!
+//! - Rename is one edit; modules reference the leaf constant, not the literal.
+//! - Programs are authored against these names; drift is a rename in both
+//!   places.
 
 #[path = "Vocabulary/Mechanism.rs"]
 pub mod Mechanism;

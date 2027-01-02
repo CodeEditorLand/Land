@@ -8,6 +8,15 @@
 //! - `MUST` cover every `CLI::Verb::CLIVerbEnum` variant with a named arm.
 //! - Refuses an absent verb by returning a message; `Main` prints it as `Error:
 //!   <cause>` and exits 1.
+//! - `Advance`, `Ask`, `Boundary_Show`, `Change`, `Changes`, `Channels`,
+//!   `Check`, `Checks`, `Columns`, `Composition`, `Concepts`, `Consumer_Show`,
+//!   `Consumers`, `Defaults`, `Eval`, `Fanout`, `Freeze`, `Host`, `Hosts`,
+//!   `Key`, `Land`, `Listeners`, `Machine`, `Machines`, `Manifests`, `Migrate`,
+//!   `Normalise`, `Plan`, `Plan_Show`, `Plans`, `Poll`, `Project`, `Publish`,
+//!   `Rails`, `Reach`, `Reducers`, `Refresh`, `Route`, `Routes`, `Schema_Show`,
+//!   `Select`, `Services`, `Steps`, `Store_Path`, `Subscriptions`, `Surface`,
+//!   `Touches`, `Unwrap`, `Usage`, `Verify`, `Compact`, `Collect`, `Repair`,
+//!   `Audit` (`Fn`).
 //!
 //! ## Limits
 //!
@@ -18,18 +27,6 @@
 //!
 //! Because: an exhaustive `match` over `CLI::Verb::CLIVerbEnum` means a new
 //! verb cannot be parsed and then silently ignored.
-//!
-//! ## Leaves
-//!
-//! - `Advance`, `Ask`, `Boundary_Show`, `Change`, `Changes`, `Channels`,
-//!   `Check`, `Checks`, `Columns`, `Composition`, `Concepts`, `Consumer_Show`,
-//!   `Consumers`, `Defaults`, `Eval`, `Fanout`, `Freeze`, `Host`, `Hosts`,
-//!   `Key`, `Land`, `Listeners`, `Machine`, `Machines`, `Manifests`, `Migrate`,
-//!   `Normalise`, `Plan`, `Plan_Show`, `Plans`, `Poll`, `Project`, `Publish`,
-//!   `Rails`, `Reach`, `Reducers`, `Refresh`, `Route`, `Routes`, `Schema_Show`,
-//!   `Select`, `Services`, `Steps`, `Store_Path`, `Subscriptions`, `Surface`,
-//!   `Touches`, `Unwrap`, `Usage`, `Verify`, `Compact`, `Collect`, `Repair`,
-//!   `Audit` (`Fn`).
 
 pub mod Query;
 

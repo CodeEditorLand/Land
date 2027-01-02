@@ -71,4 +71,6 @@ pub fn Fn(Table: &str, Tuple: &str, Lookup: &str) -> String {
 		.replace("@Tuple@", &Tuple)
 }
 
+pub mod Fragment;
+
 use super::*;

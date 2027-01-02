@@ -19,6 +19,9 @@
 //!   token-scanned for the two raw forms.
 //! - Refuses malformed Rust source with an error (mechanism: `Result` from
 //!   `syn::parse_file`).
+//! - `Test/Discard.rs` proves `Ack::Fn` answers `null`, `Unhandled::Fn` and
+//!   `Routed::Fn` refuse an absent handler, and `Scan_Source::Fn` counts raw
+//!   nulls versus typed acks while ignoring comments, strings and match patterns.
 //!
 //! ## Limits
 //!
@@ -47,12 +50,6 @@
 //!
 //! Both categories are public and re-exported at this root, so every original
 //! path (`Discard::<Child>`) remains valid.
-//!
-//! ## Test harness
-//!
-//! `Test/Discard.rs` proves `Ack::Fn` answers `null`, `Unhandled::Fn` and
-//! `Routed::Fn` refuse an absent handler, and `Scan_Source::Fn` counts raw
-//! nulls versus typed acks while ignoring comments, strings and match patterns.
 
 #[path = "Discard/Acks.rs"]
 pub mod Acks;

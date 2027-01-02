@@ -21,15 +21,12 @@
 //! - `Plan::coverage()` MUST report totals for available, missing, fallback,
 //!   legacy, degraded and unavailable routes plus the sorted missing capability
 //!   ids.
-//!
-//! ## Compile time versus runtime
-//!
-//! Cargo features decide which code is compiled into the binary. A capability
-//! plan decides which of the compiled implementations is used at runtime and
-//! automatically selects the declared fallback when a required implementation
-//! is absent. A plan never synthesizes missing code: `Legacy` relies on an
-//! existing caller path, `Degraded` relies on an alternative implementation
-//! that is already compiled, and `Unavailable` is a structured response.
+//! - Cargo features decide which code is compiled into the binary. A capability
+//!   plan decides which of the compiled implementations is used at runtime and
+//!   automatically selects the declared fallback when a required implementation
+//!   is absent. A plan never synthesizes missing code: `Legacy` relies on an
+//!   existing caller path, `Degraded` relies on an alternative implementation
+//!   that is already compiled, and `Unavailable` is a structured response.
 //!
 //! ## Limits
 //!

@@ -76,6 +76,19 @@ pub mod Route_Header_Text;
 
 pub mod Terminal_Header_Text;
 
+/// Choose the documented header renderer for one generated table template:
+/// the trailing `Fragment` marker selects plain `//` comments for an
+/// `include!`d output (rustc refuses inner doc comments there, E0753).
+macro_rules! Registry_Header {
+	($Table:expr, $Tuple:expr, $Lookup:expr) => {
+		Table_Header::Fn($Table, $Tuple, $Lookup)
+	};
+
+	($Table:expr, $Tuple:expr, $Lookup:expr,Fragment) => {
+		Table_Header::Fragment::Fn($Table, $Tuple, $Lookup)
+	};
+}
+
 /// Declare a registry emitter and its forward-pass template:
 ///
 /// - `$Name(Rows)` renders the fully expanded Rust (`TABLE`, `DIGEST`, `COUNT`,
@@ -92,6 +105,9 @@ pub mod Terminal_Header_Text;
 /// - Every `Registry!`/`Compact_Registry!` template MUST build its Rust items
 ///   as `quote!` tokens through `Render_Header` and `Hosted::Code::Pool`; no
 ///   `.push_str` source text is assembled.
+/// - A trailing `Fragment` marker on a `Registry!` declaration MUST emit the
+///   template header with plain `//` comments: the output is `include!`d and
+///   rustc refuses inner doc comments (`//!`) inside `include!` (E0753).
 macro_rules! Registry {
 
 	(
@@ -107,7 +123,7 @@ macro_rules! Registry {
 
 		$Tuple:ty,
 
-		( $First:expr $(, $Column:expr)* )
+		( $First:expr $(, $Column:expr)* ) $(, $Fragment:ident)?
 	) => {
 		/// The expanded registry: `TABLE`, `DIGEST`, `COUNT`, `ALL`, `Walk`
 		/// and the lookup.
@@ -443,11 +459,10 @@ macro_rules! Registry {
 				}
 			};
 
-			Render_Header::Fn(
-				Tokens,
+			let Header =
+				Registry_Header!(Table_Name, &Tuple, Lookup_Name $(, $Fragment)?);
 
-				&Table_Header::Fn(Table_Name, &Tuple, Lookup_Name),
-			)
+			Render_Header::Fn(Tokens, &Header)
 		}
 	};
 }
@@ -642,7 +657,9 @@ Registry! {
 		|Each:&crate::Contract::Proxy::Type| Each.Module.clone(),
 
 		|Each:&crate::Contract::Proxy::Type| Each.Side.clone()
-	)
+	),
+
+	Fragment
 }
 
 Registry! {
@@ -1146,7 +1163,9 @@ Registry! {
 		|Each:&crate::Build::Freeze::Type| Each.Digest.clone(),
 
 		|Each:&crate::Build::Freeze::Type| Each.Derivation.clone()
-	)
+	),
+
+	Fragment
 }
 
 Registry! {
