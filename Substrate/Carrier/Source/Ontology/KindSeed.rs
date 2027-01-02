@@ -184,33 +184,6 @@ pub fn Kind_Markers() -> Vec<KindMarkerRow::Struct> {
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
-			TypeID: String::from("Carrier::AlembicFlowSubject"),
-
-			Name: String::from("AlembicFlowSubject"),
-
-			Module: String::from("Substrate/Carrier/Source/AlembicModel.rs"),
-
-			Aliases: Vec::new(),
-		},
-		KindMarkerRow::Struct {
-			TypeID: String::from("Carrier::AlembicRegisterKind"),
-
-			Name: String::from("AlembicRegisterKind"),
-
-			Module: String::from("Substrate/Carrier/Source/AlembicModel.rs"),
-
-			Aliases: Vec::new(),
-		},
-		KindMarkerRow::Struct {
-			TypeID: String::from("Carrier::AlembicBenchmarkReportKind"),
-
-			Name: String::from("AlembicBenchmarkReportKind"),
-
-			Module: String::from("Substrate/Carrier/Source/AlembicModel.rs"),
-
-			Aliases: Vec::new(),
-		},
-		KindMarkerRow::Struct {
 			TypeID: String::from("Evidential::RecordKind"),
 
 			Name: String::from("RecordKind"),

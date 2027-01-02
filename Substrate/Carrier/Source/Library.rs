@@ -13,13 +13,6 @@
 //!   (`ContainerUnit`/`ContainerCount`/`ContainerWeight`/
 //!   `ContainerRatio`/`ContainerDimension`/`ContainerMeasure`/`ContainerRange`/
 //!   `ContainerDelta`/...).
-//! - Alembic flows, the Alembic Register and the travel/genetic-distance
-//!   benchmark live in `AlembicModel` (`AlembicFlow =
-//!   Container<AlembicFlowSubject>`, `AlembicRegister =`
-//!   `Container<AlembicRegisterKind>`, `AlembicBenchmark`,
-//!   `AlembicBenchmarkReport`, `Seed_Rows`/ `Seed_Register`) over the same row
-//!   constructor, measurement algebra, Ontology/SelfSolution projections and
-//!   closed `LawKind` family (A1-A8).
 //! - `Common::Notice` re-exports this crate and adds domain subjects
 //!   (`SurfaceKind`, `TypeShapeKind`, `GapKind`, ...). Substrate crates depend
 //!   on `Carrier`, never on Element/Common.
@@ -88,9 +81,6 @@ mod FunctionalityModel;
 mod ClosedFamilyModel;
 /// Blanket row helper trait for every Kind subject.
 mod RowHelperModel;
-/// Alembic flows, Alembic Register view, travel/genetic-distance benchmark and
-/// Alembic laws A1-A8.
-mod AlembicModel;
 
 /// Canonical Type Ontology metadata/classification layer
 /// (TypeDescriptor/TypeRegistry/TypeGraph/TypeSchema/TypeInstance/TypeField/
@@ -111,7 +101,6 @@ pub use TermModel::*;
 pub use ConnectorModel::*;
 pub use FunctionalityModel::*;
 pub use RowHelperModel::*;
-pub use AlembicModel::*;
 pub use Ontology::*;
 
 #[cfg(test)]

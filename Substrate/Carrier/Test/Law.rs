@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `LawKind::Enum` is the one closed law family (C1-C6 Carrier, L1-L14 Graph,
-//!   N1-N8 Nesting, A1-A8 Alembic): codes round-trip, are unique, carry
+//!   N1-N8 Nesting): codes round-trip, are unique, carry
 //!   name/statement/family, and family matches the code prefix.
 //! - `LawRow` holds a law with witness or violation; `Evaluate_Law` refuses
 //!   violations; `Evaluate_Law_Rows` reports every violated row; `Law_Coverage`

@@ -34,10 +34,6 @@ path = "Test/Ontology.rs"
 name = "Law"
 path = "Test/Law.rs"
 
-[[test]]
-name = "Alembic"
-path = "Test/Alembic.rs"
-
 [dependencies]
 # --- External crates ---
 bbtree = { path = "../../Dependency/Development/Dependency/bbtree/bbtree", features = [

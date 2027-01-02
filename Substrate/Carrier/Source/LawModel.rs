@@ -3,10 +3,10 @@
 //! ## Contract
 //!
 //! - `LawKind::Enum` is the one closed law family: Carrier laws C1-C6,
-//!   Graph/Container laws L1-L14, Nesting laws N1-N8 and Alembic laws A1-A8.
+//!   Graph/Container laws L1-L14 and Nesting laws N1-N8.
 //!   Each law carries its canonical code (`As_Str`), descriptive name (`Name`),
 //!   statement (`Statement`) and family (`Family`); no parallel law table.
-//! - `LawFamily::Enum` is closed: Carrier, Graph, Nesting, Alembic.
+//! - `LawFamily::Enum` is closed: Carrier, Graph, Nesting.
 //! - `LawRow = Container<LawSubject>` is the typed law row: `LawFields::Struct
 //!   { Law, Holds, Witness }`; `Hold_Law`/`Violate_Law` build rows,
 //!   `Evaluate_Law` refuses a violated law, `Evaluate_Law_Rows` reports every
@@ -26,19 +26,17 @@ crate::Define_Closed_Module!(
 	Default = Carrier,
 	Carrier,
 	Graph,
-	Nesting,
-	Alembic
+	Nesting
 );
 
 // Closed algebra law family: C1-C6 Carrier laws, L1-L14 Graph/Container laws,
-// N1-N8 Nesting laws, A1-A8 Alembic laws.
+// N1-N8 Nesting laws.
 crate::Define_Closed_Module!(
 	LawKind,
 	Labels = [
 		"C1", "C2", "C3", "C4", "C5", "C6", "L1", "L2", "L3", "L4", "L5", "L6",
 		"L7", "L8", "L9", "L10", "L11", "L12", "L13", "L14", "N1", "N2", "N3",
-		"N4", "N5", "N6", "N7", "N8", "A1", "A2", "A3", "A4", "A5", "A6", "A7",
-		"A8"
+		"N4", "N5", "N6", "N7", "N8"
 	],
 	Default = CarrierSortTyping,
 	CarrierSortTyping,
@@ -68,15 +66,7 @@ crate::Define_Closed_Module!(
 	NestingWellFoundedness,
 	NestingSubtreeMeasurement,
 	NestingSingleMembersView,
-	NestingMostNestableContainer,
-	AlembicSemanticPreservation,
-	AlembicCanonicalRestatement,
-	AlembicReuseMaximality,
-	AlembicGeneticDistanceMinimality,
-	AlembicConsolidationMonotonicity,
-	AlembicBenchmarkMeasurability,
-	AlembicFollowUpCompleteness,
-	AlembicEquivalenceCertificate
+	NestingMostNestableContainer
 );
 
 impl LawKind::Enum {
@@ -152,30 +142,6 @@ impl LawKind::Enum {
 			Self::NestingMostNestableContainer => {
 				"NestingMostNestableContainer"
 			},
-
-			Self::AlembicSemanticPreservation => "AlembicSemanticPreservation",
-
-			Self::AlembicCanonicalRestatement => "AlembicCanonicalRestatement",
-
-			Self::AlembicReuseMaximality => "AlembicReuseMaximality",
-
-			Self::AlembicGeneticDistanceMinimality => {
-				"AlembicGeneticDistanceMinimality"
-			},
-
-			Self::AlembicConsolidationMonotonicity => {
-				"AlembicConsolidationMonotonicity"
-			},
-
-			Self::AlembicBenchmarkMeasurability => {
-				"AlembicBenchmarkMeasurability"
-			},
-
-			Self::AlembicFollowUpCompleteness => "AlembicFollowUpCompleteness",
-
-			Self::AlembicEquivalenceCertificate => {
-				"AlembicEquivalenceCertificate"
-			},
 		}
 	}
 
@@ -212,15 +178,6 @@ impl LawKind::Enum {
 			| Self::NestingSubtreeMeasurement
 			| Self::NestingSingleMembersView
 			| Self::NestingMostNestableContainer => super::LawFamily::Enum::Nesting,
-
-			Self::AlembicSemanticPreservation
-			| Self::AlembicCanonicalRestatement
-			| Self::AlembicReuseMaximality
-			| Self::AlembicGeneticDistanceMinimality
-			| Self::AlembicConsolidationMonotonicity
-			| Self::AlembicBenchmarkMeasurability
-			| Self::AlembicFollowUpCompleteness
-			| Self::AlembicEquivalenceCertificate => super::LawFamily::Enum::Alembic,
 		}
 	}
 
@@ -337,38 +294,6 @@ impl LawKind::Enum {
 
 			Self::NestingMostNestableContainer => {
 				"Container is the most nestable type; Atom is a Container with no child Containers."
-			},
-
-			Self::AlembicSemanticPreservation => {
-				"Every alembic flow preserves semantics across travel with a non-empty witness."
-			},
-
-			Self::AlembicCanonicalRestatement => {
-				"Every touched file/type/flow is restated in canonical Container/Carrier/Ontology terms."
-			},
-
-			Self::AlembicReuseMaximality => {
-				"A generalized type/framework travels through reuse links to every realization in its context."
-			},
-
-			Self::AlembicGeneticDistanceMinimality => {
-				"Superseded copies and shims are consolidated or deleted in the same change; remaining divergence is named by follow-ups."
-			},
-
-			Self::AlembicConsolidationMonotonicity => {
-				"Consolidation and deletion entries are recorded on the flow and never empty."
-			},
-
-			Self::AlembicBenchmarkMeasurability => {
-				"Travel and genetic distance are measured in valid ContainerRatio/ContainerMeasure units with closed dimensions."
-			},
-
-			Self::AlembicFollowUpCompleteness => {
-				"Every unfinished flow names shared follow-up tasks, never hidden remaining work."
-			},
-
-			Self::AlembicEquivalenceCertificate => {
-				"Every preserved flow projects to an equivalence row with a witness and certificate identity."
 			},
 		}
 	}
