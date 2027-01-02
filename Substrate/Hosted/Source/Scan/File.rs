@@ -329,3 +329,311 @@ where
 
 	Ok(Value)
 }
+
+/// Maximum entries kept in the process-local persistent-policy digest memo.
+const DIGEST_MEMO_BOUND: usize = 262_144;
+
+/// Incremental digest-cache mode of the persistent digest policy.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Digest_Mode {
+	/// No cache is read or written; the raw path runs unchanged.
+	Off,
+
+	/// Metadata-validated reuse of cached file digests.
+	Auto,
+
+	/// Recompute the raw digest on every call and compare/repair the cache.
+	Verify,
+}
+
+/// Optional persistent digest-cache policy: mode plus cache root.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Digest_Policy {
+	/// Cache mode.
+	pub Mode: Digest_Mode,
+
+	/// Persistent cache root; `None` keeps the memo process-local.
+	pub Root: Option<PathBuf>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+struct Digest_Record {
+	#[serde(flatten)]
+	Stamp: Stamp,
+
+	SHA256: String,
+
+	Bytes: u64,
+}
+
+impl Digest_Record {
+	fn Of(Stamp: &Stamp, SHA256: &str, Bytes: u64) -> Self {
+		Digest_Record { Stamp: *Stamp, SHA256: SHA256.to_string(), Bytes }
+	}
+}
+
+#[derive(Clone)]
+struct Digest_Memo {
+	Stamp: Stamp,
+
+	SHA256: String,
+
+	Bytes: u64,
+}
+
+struct Digest_State {
+	Root: Option<PathBuf>,
+
+	Entries: crate::Cache::Bounded::CacheBounded<PathBuf, Digest_Memo>,
+}
+
+impl Digest_State {
+	fn Empty() -> Self {
+		Digest_State {
+			Root: None,
+
+			Entries: crate::Cache::Bounded::CacheBounded::New(
+				DIGEST_MEMO_BOUND,
+			),
+		}
+	}
+
+	/// Switch to `Root`, clearing the process-local memo of the previous root.
+	fn Sync_Root(&mut self, Root: Option<&Path>) {
+		if self.Root.as_deref() == Root {
+			return;
+		}
+
+		self.Root = Root.map(Path::to_path_buf);
+
+		self.Entries.Clear();
+	}
+
+	fn Insert(
+		&mut self,
+
+		File_Path: PathBuf,
+
+		Stamp: &Stamp,
+
+		SHA256: &str,
+
+		Bytes: u64,
+
+		Root: Option<&Path>,
+	) {
+		self.Entries.Put(
+			File_Path.clone(),
+
+			Digest_Memo { Stamp: *Stamp, SHA256: SHA256.to_string(), Bytes },
+		);
+
+		let Some(Root) = Root else {
+			return;
+		};
+
+		let Ok(Manager_Key) = crate::Cache::Family::Derivation_Digest(&File_Path)
+		else {
+			return;
+		};
+
+		let Record = Digest_Record::Of(Stamp, SHA256, Bytes);
+
+		let _ = Persistent_Manager(Root).Write(&Manager_Key, &Record);
+	}
+}
+
+fn Digest_State() -> &'static Mutex<Digest_State> {
+	static STATE: OnceLock<Mutex<Digest_State>> = OnceLock::new();
+
+	STATE.get_or_init(|| Mutex::new(Digest_State::Empty()))
+}
+
+fn Lock<T>(Value: &Mutex<T>) -> MutexGuard<'_, T> {
+	Value.lock().unwrap_or_else(crate::Poison::Recover::Fn)
+}
+
+/// The shared cache manager for one persistent cache root.
+pub(crate) fn Persistent_Manager(Root: &Path) -> crate::Cache::Manager::Manager {
+	crate::Cache::Manager::Manager::New(
+		Root,
+		crate::Cache::Policy::CachePolicyRow::Persistent(),
+	)
+}
+
+/// Drop the process-local persistent-policy digest memo and its root binding.
+pub fn Clear_Digest_Memo() {
+	let mut State = Lock(Digest_State());
+
+	State.Entries.Clear();
+
+	State.Root = None;
+}
+
+fn Normalized_Path(Path: &Path) -> PathBuf {
+	std::path::absolute(Path).unwrap_or_else(|_| Path.to_path_buf())
+}
+
+fn Raw_Digest(Path: &Path) -> io::Result<(String, u64)> {
+	crate::Digest::Stream::Read(Path)
+}
+
+/// Lowercase SHA-256 hex and byte length of one file through an explicit
+/// process-local or persistent digest policy.
+///
+/// # Errors
+///
+/// Returns the underlying I/O error when the file cannot be read.
+pub fn Digest_With(
+	Policy: &Digest_Policy,
+
+	Path: &Path,
+) -> io::Result<(String, u64)> {
+	if Policy.Mode == Digest_Mode::Off {
+		return Raw_Digest(Path);
+	}
+
+	let Stamp = Stamp::Read(Path)?;
+
+	if !Stamp.Is_File || !Stamp.Trusted {
+		return Raw_Digest(Path);
+	}
+
+	let Path_Key = Normalized_Path(Path);
+
+	// Process-local bounded memo first.
+	{
+		let mut State = Lock(Digest_State());
+
+		State.Sync_Root(Policy.Root.as_deref());
+
+		if let Some(Entry) = State.Entries.Get(&Path_Key) {
+			if Entry.Stamp == Stamp && Policy.Mode == Digest_Mode::Auto {
+				return Ok((Entry.SHA256, Entry.Bytes));
+			}
+		}
+	}
+
+	// Shared-cache manager entry next.
+	if let Some(Root) = &Policy.Root {
+		if let Ok(Manager_Key) = crate::Cache::Family::Derivation_Digest(&Path_Key)
+		{
+			let Hit = match Persistent_Manager(Root)
+				.Read::<Digest_Record>(&Manager_Key)
+			{
+				crate::Cache::Manager::Read::Hit(Record)
+					if Record.Stamp == Stamp
+						&& crate::Digest::Is_Canonical::Fn(&Record.SHA256) =>
+				{
+					Some((Record.SHA256.clone(), Record.Bytes))
+				},
+
+				_ => None,
+			};
+
+			if let Some((SHA256, Bytes)) = Hit {
+				let mut State = Lock(Digest_State());
+
+				State.Sync_Root(Some(Root.as_path()));
+
+				State.Entries.Put(
+					Path_Key.clone(),
+
+					Digest_Memo { Stamp, SHA256: SHA256.clone(), Bytes },
+				);
+
+				if Policy.Mode == Digest_Mode::Auto {
+					return Ok((SHA256, Bytes));
+				}
+			}
+		}
+	}
+
+	// Miss (or audit mode): read and hash the file.
+	let (SHA256, Bytes) = Raw_Digest(Path)?;
+
+	{
+		let mut State = Lock(Digest_State());
+
+		if Policy.Root.is_some() {
+			State.Sync_Root(Policy.Root.as_deref());
+		}
+
+		State.Insert(Path_Key, &Stamp, &SHA256, Bytes, Policy.Root.as_deref());
+	}
+
+	Ok((SHA256, Bytes))
+}
+
+/// Seed the persistent-policy digest cache from bytes already read for a raw
+/// fingerprint.
+pub(crate) fn Seed_Digest(
+	Policy: &Digest_Policy,
+
+	Path: &Path,
+
+	Stamp: &Stamp,
+
+	Bytes: &[u8],
+) {
+	if Policy.Mode == Digest_Mode::Off || !Stamp.Is_File || !Stamp.Trusted {
+		return;
+	}
+
+	let Path_Key = Normalized_Path(Path);
+
+	{
+		let mut State = Lock(Digest_State());
+
+		if let Some(Entry) = State.Entries.Get(&Path_Key) {
+			if Entry.Stamp == *Stamp {
+				return;
+			}
+		}
+	}
+
+	let SHA256 = crate::Digest::Bytes::Fn(Bytes);
+
+	let mut State = Lock(Digest_State());
+
+	if Policy.Root.is_some() {
+		State.Sync_Root(Policy.Root.as_deref());
+	}
+
+	State.Insert(
+		Path_Key,
+
+		Stamp,
+
+		&SHA256,
+
+		Bytes.len() as u64,
+
+		Policy.Root.as_deref(),
+	);
+}
+
+/// Lowercase SHA-256 hex and byte length of one file through the persistent
+/// digest owner when the shared cache is enabled, rooted at the shared
+/// `Cache::Layout::Kind::Scan` family directory for `Root`; the process scan
+/// cache otherwise. Both paths return the identical digest and I/O error.
+///
+/// # Errors
+///
+/// Returns the underlying I/O error when the file cannot be read.
+pub fn Digest_For_Root(Root: &Path, Path: &Path) -> io::Result<(String, u64)> {
+	if !crate::Cache::Enabled::Fn() {
+		return Digest(Path);
+	}
+
+	let Policy = Digest_Policy {
+		Mode: Digest_Mode::Auto,
+
+		Root: Some(crate::Cache::Layout::Resolve(
+			Root,
+			crate::Cache::Layout::Kind::Scan,
+		)),
+	};
+
+	Digest_With(&Policy, Path)
+}
