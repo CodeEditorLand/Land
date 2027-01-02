@@ -34,8 +34,8 @@ mod Test {
 	#[test]
 	fn Taxonomy_Module_Compiles_With_Generated_Consumers() {
 		assert_eq!(
-			Hosted::ErrorTaxonomy::Classify("common.no-such-code").Code,
-			Hosted::ErrorTaxonomy::UNKNOWN_CODE
+			Hosted::ErrorTaxonomy::Lookup::Classify::Fn("common.no-such-code").Code,
+			Hosted::ErrorTaxonomy::Lookup::UnknownCode::Const
 		);
 	}
 }

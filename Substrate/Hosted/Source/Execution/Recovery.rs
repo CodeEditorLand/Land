@@ -12,7 +12,7 @@
 //!   attempts, total budget, attempt timeout and backoff bounds stay owned by
 //!   the shared backoff operation-class table and never drift.
 //! - `Policy` MUST carry retryability, idempotency, jitter, a diagnostic code
-//!   from `Hosted::ErrorTaxonomy::ENTRIES` and an optional fallback route.
+//!   from `Hosted::ErrorTaxonomy::Entry::Table::Const` and an optional fallback route.
 //! - `Decide(Policy, Failure_Class, Attempts_Used, Remaining, Seed)` MUST be
 //!   pure and total: it returns `Action::Retry` with a bounded, jittered delay
 //!   only when the policy action is `Retry`, the failure class is retryable,

@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Resolve_Error_Codes_In_Shared_Taxonomy`: every typed error code resolves
-//!   through `Hosted::ErrorTaxonomy::Find`.
+//!   through `Hosted::ErrorTaxonomy::Lookup::Find::Fn`.
 //! - `Virtual_Read_Write_Stat_Read_Directory_And_Glob`: the in-memory adapter
 //!   round-trips files, implicit directories, atomic replace and segment globs.
 //! - `Virtual_Rename_Copy_Delete_And_Canonical`: mutations move subtrees and
@@ -64,7 +64,7 @@ fn Resolve_Error_Codes_In_Shared_Taxonomy() {
 
 	for Each in Errors {
 		assert!(
-			crate::ErrorTaxonomy::Find(Each.Code()).is_some(),
+			crate::ErrorTaxonomy::Lookup::Find::Fn(Each.Code()).is_some(),
 			"missing taxonomy entry for {}",
 			Each.Code()
 		);

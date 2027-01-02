@@ -10,7 +10,7 @@
 //!   `Transient`, `Timeout` and `Overloaded` (the request may have landed).
 //! - `Of_IO` MUST classify the shared retryable I/O kinds as `Timeout` or
 //!   `Transient` and every other kind as `Permanent`.
-//! - `Of_Code` MUST classify every `Hosted::ErrorTaxonomy::ENTRIES` code
+//! - `Of_Code` MUST classify every `Hosted::ErrorTaxonomy::Entry::Table::Const` code
 //!   without panicking, resolving unknown codes to `Internal`.
 //! - `Diagnostic_Code` MUST return the canonical taxonomy code for
 //!   cancellation, timeout and overload, and `None` for classes that report the

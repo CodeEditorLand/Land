@@ -20,8 +20,8 @@
 //!
 //! ## Limits
 //!
-//! - Does not construct `Hosted::ErrorTaxonomy::Entry` values; callers that
-//!   need the full descriptor look up `Code` through `ErrorTaxonomy::Find`.
+//! - Does not construct `Hosted::ErrorTaxonomy::Entry::Struct` values; callers that
+//!   need the full descriptor look up `Code` through `ErrorTaxonomy::Lookup::Find::Fn`.
 //! - `Not_Supported` and `Remote` are classified as feature/IPC failures
 //!   because the taxonomy has no dedicated provider-capability category.
 

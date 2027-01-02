@@ -2,7 +2,8 @@
 
 /// The catch-all row (`common.internal.unknown`).
 pub fn Fn() -> &'static Struct {
-	Find::Fn(UnknownCode::Const).expect("the taxonomy must define common.internal.unknown")
+	Find::Fn(UnknownCode::Const)
+		.expect("the taxonomy must define common.internal.unknown")
 }
 
 use super::super::Entry::Struct;

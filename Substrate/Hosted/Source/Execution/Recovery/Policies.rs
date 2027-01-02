@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Policies` MUST contain exactly one row per `OperationClass::ALL` entry.
-//! - Every diagnostic code MUST resolve in `Hosted::ErrorTaxonomy::ENTRIES`.
+//! - Every diagnostic code MUST resolve in `Hosted::ErrorTaxonomy::Entry::Table::Const`.
 //! - Every `Backoff_Class` MUST resolve through
 //!   `Hosted::Backoff::Policy::Policy::Resolve` so attempts, budgets and
 //!   backoff bounds stay owned by the shared backoff table.

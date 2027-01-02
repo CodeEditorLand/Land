@@ -4,14 +4,14 @@
 //!
 //! - `Rows()` is the one generated message catalog: every
 //!   `Hosted::Diagnostic::Code` row (severity from `Code::Default_Severity`)
-//!   followed by every `Hosted::ErrorTaxonomy::ENTRIES` row. Each row carries
+//!   followed by every `Hosted::ErrorTaxonomy::Entry::Table::Const` row. Each row carries
 //!   `Family`, stable `Code`, `Variant`, `Severity`, `Default_Template`,
 //!   `Fields` (name, kind, required), `NLS_Key`, `Telemetry` and `Log`
 //!   projections.
 //! - Diagnostic default templates and field schemas are authored once in
 //!   `Define_Message_Catalog!` below; code text and severity are never repeated
 //!   here. Error rows derive template and fields from the authored
-//!   `Hosted::ErrorTaxonomy::ENTRIES` table, so there is no second error table.
+//!   `Hosted::ErrorTaxonomy::Entry::Table::Const` table, so there is no second error table.
 //! - `NLS_Key` is `diagnostic.<code>` for diagnostic rows and `error.<code>`
 //!   for error rows. `Telemetry` maps Warn/Error rows to the authored
 //!   `land:{tier}:error` event with `error_tag = code` and `error_message =
@@ -19,7 +19,7 @@
 //!   empty event. `Log` maps every row to the structured log event `code`, its
 //!   severity and its legacy tag.
 //! - `Render(Code, Values)` and `Render_Diagnostic(Code, Values)` fill
-//!   `{Placeholder}` names through `Hosted::ErrorTaxonomy::Render_Template`;
+//!   `{Placeholder}` names through `Hosted::ErrorTaxonomy::Message::Render_Template::Fn`;
 //!   unknown placeholders stay verbatim and an unknown code renders as the code
 //!   itself. `Code` gains `Default_Template`, `Field_Schema`, `NLS_Key`,
 //!   `Telemetry`, `Log` and `Render_Default` accessors.
@@ -276,16 +276,16 @@ fn Template_Contains(Template: &str, Name: &str) -> bool {
 }
 
 fn Convert_Severity(
-	Severity: crate::ErrorTaxonomy::Severity,
+	Severity: crate::ErrorTaxonomy::Vocabulary::Severity::Enum,
 ) -> super::Severity {
 	match Severity {
-		crate::ErrorTaxonomy::Severity::Debug => super::Severity::Debug,
+		crate::ErrorTaxonomy::Vocabulary::Severity::Enum::Debug => super::Severity::Debug,
 
-		crate::ErrorTaxonomy::Severity::Info => super::Severity::Info,
+		crate::ErrorTaxonomy::Vocabulary::Severity::Enum::Info => super::Severity::Info,
 
-		crate::ErrorTaxonomy::Severity::Warn => super::Severity::Warn,
+		crate::ErrorTaxonomy::Vocabulary::Severity::Enum::Warn => super::Severity::Warn,
 
-		crate::ErrorTaxonomy::Severity::Error => super::Severity::Error,
+		crate::ErrorTaxonomy::Vocabulary::Severity::Enum::Error => super::Severity::Error,
 	}
 }
 
@@ -297,7 +297,7 @@ fn Telemetry_For(
 	Telemetry_Projection {
 		Event: match Severity {
 			super::Severity::Warn | super::Severity::Error => {
-				crate::ErrorTaxonomy::TELEMETRY_ERROR_EVENT
+				crate::ErrorTaxonomy::Catalog::TelemetryErrorEvent::Const
 			},
 
 			_ => "",
@@ -317,7 +317,7 @@ fn Log_For(Code: &'static str, Severity: super::Severity) -> Log_Projection {
 
 		Level: Severity,
 
-		Tag: crate::ErrorTaxonomy::Log_Tag(Code),
+		Tag: crate::ErrorTaxonomy::Catalog::Log_Tag::Fn(Code),
 	}
 }
 
@@ -367,12 +367,12 @@ pub fn Diagnostic_Rows() -> Vec<Row> {
 
 /// Generated message catalog rows for every error code.
 pub fn Error_Rows() -> Vec<Row> {
-	crate::ErrorTaxonomy::ENTRIES
+	crate::ErrorTaxonomy::Entry::Table::Const
 		.iter()
 		.map(|Entry| {
 			let Severity = Convert_Severity(Entry.Severity);
 
-			let Fields = crate::ErrorTaxonomy::Field_Names(Entry)
+			let Fields = crate::ErrorTaxonomy::Message::Field_Names::Fn(Entry)
 				.into_iter()
 				.map(|Name| {
 					Field_Definition {
@@ -380,7 +380,7 @@ pub fn Error_Rows() -> Vec<Row> {
 
 						Kind: Field_Kind::String,
 
-						Required: crate::ErrorTaxonomy::Field_Required(
+						Required: crate::ErrorTaxonomy::Message::Field_Required::Fn(
 							Entry.Message,
 							Name,
 						),
@@ -401,7 +401,7 @@ pub fn Error_Rows() -> Vec<Row> {
 
 				Fields,
 
-				NLS_Key: crate::ErrorTaxonomy::NLS_Key(Entry.Code),
+				NLS_Key: crate::ErrorTaxonomy::Catalog::NLS_Key::Fn(Entry.Code),
 
 				Telemetry: Telemetry_For(Entry.Code, Severity),
 
@@ -430,7 +430,7 @@ pub fn Find(Code: &str) -> Option<Row> {
 pub fn Render(Code: &str, Values: &[(&str, &str)]) -> String {
 	match Find(Code) {
 		Some(Row) => {
-			crate::ErrorTaxonomy::Render_Template(Row.Default_Template, Values)
+			crate::ErrorTaxonomy::Message::Render_Template::Fn(Row.Default_Template, Values)
 		},
 
 		None => Code.to_string(),
@@ -482,7 +482,7 @@ impl super::Code {
 
 	/// Render this diagnostic code's default template.
 	pub fn Render_Default(self, Values: &[(&str, &str)]) -> String {
-		crate::ErrorTaxonomy::Render_Template(self.Default_Template(), Values)
+		crate::ErrorTaxonomy::Message::Render_Template::Fn(self.Default_Template(), Values)
 	}
 }
 
@@ -631,7 +631,7 @@ mod Test {
 
 		assert_eq!(
 			All.len(),
-			Code::All.len() + crate::ErrorTaxonomy::ENTRIES.len()
+			Code::All.len() + crate::ErrorTaxonomy::Entry::Table::Const.len()
 		);
 
 		let mut Seen: Vec<&str> = Vec::new();
@@ -652,7 +652,7 @@ mod Test {
 			assert_eq!(Row.Variant, format!("{:?}", Entry));
 		}
 
-		for Entry in crate::ErrorTaxonomy::ENTRIES {
+		for Entry in crate::ErrorTaxonomy::Entry::Table::Const {
 			assert!(!Seen.contains(&Entry.Code), "duplicate {}", Entry.Code);
 
 			Seen.push(Entry.Code);
@@ -699,7 +699,7 @@ mod Test {
 			let Names: Vec<&str> =
 				Row.Fields.iter().map(|Field| Field.Name).collect();
 
-			for Placeholder in crate::ErrorTaxonomy::Template_Placeholders(
+			for Placeholder in crate::ErrorTaxonomy::Message::Template_Placeholders::Fn(
 				Row.Default_Template,
 			) {
 				assert!(
@@ -736,7 +736,7 @@ mod Test {
 
 		assert_eq!(
 			Render(Row.Code, &Values),
-			crate::ErrorTaxonomy::Render_Template(
+			crate::ErrorTaxonomy::Message::Render_Template::Fn(
 				Row.Default_Template,
 				&Values
 			)
@@ -748,7 +748,7 @@ mod Test {
 
 		assert_eq!(
 			Missing,
-			crate::ErrorTaxonomy::Render_Template(
+			crate::ErrorTaxonomy::Message::Render_Template::Fn(
 				Find("common.filesystem.not-found")
 					.expect("not-found row")
 					.Default_Template,
@@ -765,7 +765,7 @@ mod Test {
 
 			assert_eq!(
 				Entry.Render_Default(&[]),
-				crate::ErrorTaxonomy::Render_Template(
+				crate::ErrorTaxonomy::Message::Render_Template::Fn(
 					Row.Default_Template,
 					&[]
 				)

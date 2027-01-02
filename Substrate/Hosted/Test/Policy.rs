@@ -900,7 +900,7 @@ mod Recovery {
 			);
 
 			assert!(
-				ErrorTaxonomy::Find(Policies[Index].Diagnostic_Code).is_some(),
+				ErrorTaxonomy::Lookup::Find::Fn(Policies[Index].Diagnostic_Code).is_some(),
 				"{}",
 				Policies[Index].Diagnostic_Code
 			);
@@ -1235,7 +1235,7 @@ mod Recovery {
 			Failure_Class::Permanent
 		);
 
-		for Entry in ErrorTaxonomy::ENTRIES {
+		for Entry in ErrorTaxonomy::Entry::Table::Const {
 			let Class = Failure_Class::Of_Code(Entry.Code);
 
 			assert!(Failure_Class::ALL.contains(&Class), "{}", Entry.Code);
