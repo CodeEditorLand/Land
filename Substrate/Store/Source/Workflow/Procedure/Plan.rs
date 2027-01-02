@@ -1,20 +1,21 @@
 //! # LibraryStore::Workflow::Procedure::Plan: derive a procedure plan from the port's hooks: one `Pending` step per hook in port order, excluding the terminal `retire`
+//!
+//! ## Contract
+//!
+//! - The port declares the procedure's hooks; the plan turns them into the step
+//!   rows the procedure will run, each carrying a digest over its profile,
+//!   input and hook so a changed profile or input changes the step identity.
+//! - Deriving the plan from the port keeps the step list and the hook list from
+//!   drifting.
+//!
+//! ## Limits
+//!
+//! - An empty profile: refused, a plan needs a profile.
+//! - A port with no hooks left after excluding `retire`: refused, naming the
+//!   port.
 
 /// Derive a procedure plan from the port's hooks: one `Pending` step per hook
 /// in port order, excluding the terminal `retire`.
-///
-/// ## Why this exists
-///
-/// The port declares the procedure's hooks; the plan turns them into the step
-/// rows the procedure will run, each carrying a digest over its profile, input
-/// and hook so a changed profile or input changes the step identity. Deriving
-/// the plan from the port keeps the step list and the hook list from drifting.
-///
-/// ## What it refuses
-///
-/// - An empty profile: refused, a plan needs a profile.
-/// - A port with no hooks left after excluding `retire`: refused, naming the
-///   port.
 pub fn Fn(
 	Port: &crate::Workflow::Port::Type,
 

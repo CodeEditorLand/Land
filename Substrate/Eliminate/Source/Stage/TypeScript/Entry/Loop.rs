@@ -13,6 +13,8 @@ pub(in crate::Stage::TypeScript) fn Fn(
 	Options: &Options::ContractOptionsRow,
 
 	Validate: Option<crate::Stage::TypeScript::Validator::TypeScriptValidator>,
+
+	Denied: &[String],
 ) -> crate::Contract::Result::ContractResultType<(Option<String>, usize)> {
 	let mut Working = Source.to_string();
 
@@ -33,7 +35,10 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 					None => {
 						match super::super::Import::Lazy::Fn(
-							&Working, FilePath, Options,
+							&Working,
+							FilePath,
+							Options,
+							Denied,
 						)? {
 							Some(Next) => Some(Next),
 

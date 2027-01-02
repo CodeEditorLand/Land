@@ -1,23 +1,25 @@
-//! # LibraryStore::Workflow::Procedure::Settle: settle a completed procedure plan: every step must be `Ran`; each becomes `Settled` with its own digest, command and gate preserved and the
+//! # LibraryStore::Workflow::Procedure::Settle: settle a completed procedure plan: every step must be `Ran`, then each becomes `Settled` under one receipt id
+//!
+//! ## Contract
+//!
+//! - `Run` leaves each executed step `Ran` and `Advance` only moves one hook at
+//!   a time; `Receipt` needs every step `Settled`.
+//! - `Settle` is the pure bridge: it folds the whole ran plan into settled rows
+//!   under one receipt id so the receipt can be derived from the plan itself.
+//! - Each step becomes `Settled` with its own digest, command and gate
+//!   preserved and the given receipt id stamped onto it.
+//!
+//! ## Limits
+//!
+//! - An empty plan: refused, a procedure plan needs steps.
+//! - An empty receipt id: refused, a settled step needs a receipt id.
+//! - A step whose outcome is not `Ran`: refused, naming the step and its
+//!   outcome.
+//! - A step id without the `<Procedure>/` prefix: refused, naming the step.
 
 /// Settle a completed procedure plan: every step must be `Ran`; each becomes
-/// `Settled` with its own digest, command and gate preserved and the given
-/// receipt id stamped onto it.
-///
-/// ## Why this exists
-///
-/// `Run` leaves each executed step `Ran` and `Advance` only moves one hook at
-/// a time; `Receipt` needs every step `Settled`. `Settle` is the pure bridge:
-/// it folds the whole ran plan into settled rows under one receipt id so the
-/// receipt can be derived from the plan itself.
-///
-/// ## What it refuses
-///
-/// - An empty plan: refused, a procedure plan needs steps.
-/// - An empty receipt id: refused, a settled step needs a receipt id.
-/// - A step whose outcome is not `Ran`: refused, naming the step and its
-///   outcome.
-/// - A step id without the `<Procedure>/` prefix: refused, naming the step.
+/// `Settled` with its digest, command and gate preserved and the receipt id
+/// stamped.
 pub fn Fn(
 	Steps: &[crate::Workflow::Step::Type],
 

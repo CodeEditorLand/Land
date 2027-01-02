@@ -14,8 +14,26 @@ pub(in crate::Stage::TypeScript) fn Fn(
 
 	Validate: Option<crate::Stage::TypeScript::Validator::TypeScriptValidator>,
 ) -> crate::Contract::Result::ContractResultType<(Option<String>, usize)> {
+	Plan(Source, FilePath, Options, Validate, &[])
+}
+
+/// The pass loop with denied promoted export names.
+///
+/// A promoted export named in `Denied` keeps its static import, so a
+/// workspace propagation refusal can re-plan one file without that promotion.
+pub(in crate::Stage::TypeScript) fn Plan(
+	Source: &str,
+
+	FilePath: &str,
+
+	Options: &Options::ContractOptionsRow,
+
+	Validate: Option<crate::Stage::TypeScript::Validator::TypeScriptValidator>,
+
+	Denied: &[String],
+) -> crate::Contract::Result::ContractResultType<(Option<String>, usize)> {
 	match Validate {
-		None => super::Loop::Fn(Source, FilePath, Options, None),
+		None => super::Loop::Fn(Source, FilePath, Options, None, Denied),
 
 		Some(Check) => {
 			// Type-checking a script is the expensive part of the guard, so the
@@ -25,7 +43,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 			// it does not, the per-candidate loop refuses at the last good
 			// text, exactly as it always has.
 			let (Final, Count) =
-				super::Loop::Fn(Source, FilePath, Options, None)?;
+				super::Loop::Fn(Source, FilePath, Options, None, Denied)?;
 
 			let Text = match Final {
 				Some(Text) => Text,
@@ -50,6 +68,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 								FilePath,
 								Options,
 								Some(Check),
+								Denied,
 							)
 						},
 					}

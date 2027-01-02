@@ -282,7 +282,7 @@ use Syntactic::TypeScript::Oxc::{
 	Allocator,
 	Ast::{AstKind, ast::*},
 	GetSpan,
-	Semantic::{SemanticBuilder},
+	Semantic::{Semantic, SemanticBuilder},
 };
 
 use crate::Contract::Options;

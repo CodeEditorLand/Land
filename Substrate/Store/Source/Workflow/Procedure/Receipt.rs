@@ -1,20 +1,23 @@
-//! # LibraryStore::Workflow::Procedure::Receipt: derive the receipt from a fully settled plan: the receipt's output is the plan digest, its revision the plan's input, its rule the
+//! # LibraryStore::Workflow::Procedure::Receipt: derive the receipt from a fully settled plan
+//!
+//! ## Contract
+//!
+//! - The receipt's output is the plan digest (`Plan_Digest::Fn`), its revision
+//!   the plan's input, its rule the procedure id, its element `Maintain` and
+//!   its verdict `admitted`; its gate is `Every_Settled_Step_Has_A_Receipt`
+//!   and its id is `<profile>-<first 12 chars of the plan digest>`.
+//! - A plan that ran every hook has one outcome: its receipt. Deriving the
+//!   receipt from the step rows keeps the journal entry a function of what the
+//!   steps recorded, instead of a separate fact a caller could disagree with.
+//!
+//! ## Limits
+//!
+//! - An empty plan: refused, a receipt needs steps.
+//! - Any step not `Settled`: refused, naming the first such step and its
+//!   outcome.
 
-/// Derive the receipt from a fully settled plan: the receipt's output is the
-/// plan digest, its revision the plan's input, its rule the procedure id, its
-/// element `Maintain` and its verdict `admitted`.
-///
-/// ## Why this exists
-///
-/// A plan that ran every hook has one outcome: its receipt. Deriving the
-/// receipt from the step rows keeps the journal entry a function of what the
-/// steps recorded, instead of a separate fact a caller could disagree with.
-///
-/// ## What it refuses
-///
-/// - An empty plan: refused, a receipt needs steps.
-/// - Any step not `Settled`: refused, naming the first such step and its
-///   outcome.
+/// Derive the receipt from a fully settled plan, or name the first step that is
+/// not settled.
 pub fn Fn(
 	Steps: &[crate::Workflow::Step::Type],
 ) -> Result<crate::Workflow::Receipt::Type, String> {

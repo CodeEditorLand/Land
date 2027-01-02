@@ -1,24 +1,25 @@
 //! # LibraryStore::Workflow::Procedure::Advance: advance one step of a procedure plan: the pure transition function over `Step` rows
+//!
+//! ## Contract
+//!
+//! - The runner folds the plan, calls one handler per hook and records what the
+//!   handler produced. `Advance` is that record: it finds the step for the hook
+//!   in the plan's procedure, checks the lifecycle transition and stamps the
+//!   outcome, digest, command, gate and receipt onto a clone of the plan.
+//!
+//! ## Limits
+//!
+//! - An empty plan: refused, a plan needs steps.
+//! - A hook with no step in the plan: refused, naming the hook.
+//! - An outcome outside `Ran`, `Refused` or `Settled`: refused, naming the
+//!   outcome.
+//! - A transition other than `Pending -> Ran|Refused` or `Ran -> Settled`:
+//!   refused, naming the step id and the current and next outcome.
+//! - A `Ran` or `Settled` step without a digest: refused, naming the step.
 
-/// Advance one step of a procedure plan: the pure transition function over
-/// `Step` rows.
-///
-/// ## Why this exists
-///
-/// The runner folds the plan, calls one handler per hook and records what the
-/// handler produced. `Advance` is that record: it finds the step for the hook
-/// in the plan's procedure, checks the lifecycle transition and stamps the
-/// outcome, digest, command, gate and receipt onto a clone of the plan.
-///
-/// ## What it refuses
-///
-/// - An empty plan: refused, a plan needs steps.
-/// - A hook with no step in the plan: refused, naming the hook.
-/// - An outcome outside `Ran`, `Refused` or `Settled`: refused, naming the
-///   outcome.
-/// - A transition other than `Pending -> Ran|Refused` or `Ran -> Settled`:
-///   refused, naming the step id and the current and next outcome.
-/// - A `Ran` or `Settled` step without a digest: refused, naming the step.
+/// Advance one step of a procedure plan: find the step for `Hook`, check the
+/// transition and stamp `Outcome`, `Digest`, `Command`, `Gate` and `Receipt`
+/// onto a clone of the plan.
 pub fn Fn(
 	Steps: &[crate::Workflow::Step::Type],
 
