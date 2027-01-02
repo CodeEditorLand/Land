@@ -523,6 +523,10 @@ pub fn Snapshot_From_Rows(
 				Out.Items.push(Item_From_Row(Row, ItemKind::Enum::Static)?);
 			},
 
+			"Variable" => {
+				Out.Items.push(Item_From_Row(Row, ItemKind::Enum::Variable)?);
+			},
+
 			"Import" => {
 				Out.Imports.push(Import_From_Row(Row)?);
 			},

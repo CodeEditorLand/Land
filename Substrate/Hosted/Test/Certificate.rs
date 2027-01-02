@@ -15,6 +15,16 @@
 //!   certificates and return one result per input in order.
 //! - `Generator_Authority_Checks_Domain_And_Generator`: authority helpers
 //!   reject a mismatched generator or domain.
+//! - `ResolverRowStateAndSessionMatchFreshness`: closure, `Resolver` and
+//!   `Session` freshness views return identical findings for the same
+//!   certificate, including custom rows and changed/restored files.
+//! - `RowStatePreservesUnreadableDigestConventions`: `Same_Row` zero-byte glob
+//!   compatibility, `<Kind>\u{1f}<State>` state rows under both unreadable
+//!   digest conventions, `Resolve_Current` classification and the section-root
+//!   fold parity.
+//! - `DeclaredRowsAndOutputStateMatchLedgerVocabulary`: declared input/output
+//!   row classification over one vocabulary/source and declared output state
+//!   checking (`Current`/`Missing`/`Changed`).
 //! - `MUST` write only under a unique OS temp directory and remove it.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
@@ -526,3 +536,12 @@ fn Generator_Authority_Checks_Domain_And_Generator() {
 
 	assert!(Problems.iter().any(|Each| Each.Code == "GeneratorMismatch"));
 }
+
+#[path = "Certificate/DeclaredRowsAndOutputStateMatchLedgerVocabulary.rs"]
+pub mod DeclaredRowsAndOutputStateMatchLedgerVocabulary;
+
+#[path = "Certificate/ResolverRowStateAndSessionMatchFreshness.rs"]
+pub mod ResolverRowStateAndSessionMatchFreshness;
+
+#[path = "Certificate/RowStatePreservesUnreadableDigestConventions.rs"]
+pub mod RowStatePreservesUnreadableDigestConventions;

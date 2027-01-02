@@ -50,6 +50,9 @@
 //! - `MUST` treat every cache read as advisory: a corrupt or stale record is a
 //!   miss and a failed read is returned or skipped by the caller's error
 //!   policy.
+//! - `Policies::Policy`: named skip-directory policies shared by the scanner,
+//!   SourceInventory, validators and digest walks; callers select a policy
+//!   instead of copying directory-name lists.
 //!
 //! ## Limits
 //!

@@ -12,6 +12,8 @@
 //!   (`Refuse_Errors`).
 //! - `Default()` keeps every file, follows no links and ignores unreadable
 //!   entries (the historical walker defaults).
+//! - Callers that need standard skips use `Policies::Policy::*::Skip_Directories()`
+//!   instead of re-listing directory names; the policy slice is plain data.
 //! - `MUST` be plain data: filters never read the filesystem themselves.
 //!
 //! ## Limits

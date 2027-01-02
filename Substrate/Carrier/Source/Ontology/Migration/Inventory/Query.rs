@@ -782,9 +782,361 @@ impl super::Snapshot::Struct {
             Path: Owner.strip_prefix("Artifact/").unwrap_or(Owner).to_string(),
             Owner: Pick("Owner"),
             Marker: Pick("Marker"),
+            Source: Pick("Source"),
+            Regenerate: Pick("Regenerate"),
             Crate: First.Crate.clone(),
             Language: First.Language,
             Origin: First.Origin,
+            Line: First.Line,
+            Digest: First.Digest.clone(),
+        })
+    }
+}
+
+impl super::Snapshot::Struct {
+    /// Every tier-capability view in registry order (tier fact rows).
+    pub fn Tiers(&self) -> Vec<super::Tier::Struct> {
+        self.Owners_Of(super::FactFamily::Enum::Tier)
+            .into_iter()
+            .filter_map(|Owner| self.Tier_View(&Owner))
+            .collect()
+    }
+
+    /// One tier-capability view by capability name.
+    pub fn Tier(&self, Name: &str) -> Option<super::Tier::Struct> {
+        self.Tier_View(&format!("Tier/{Name}"))
+    }
+
+    /// Every FeatureCore declared feature view.
+    pub fn Declared_Features(&self) -> Vec<super::Feature::Struct> {
+        self.Owners_Of(super::FactFamily::Enum::Feature)
+            .into_iter()
+            .filter_map(|Owner| self.Feature_View(&Owner))
+            .collect()
+    }
+
+    /// One FeatureCore declared feature view by name.
+    pub fn Declared_Feature(&self, Name: &str) -> Option<super::Feature::Struct> {
+        self.Feature_View(&format!("Feature/{Name}"))
+    }
+
+    /// Every route preset/alias view in source order.
+    pub fn Route_Presets(&self) -> Vec<super::RoutePreset::Struct> {
+        self.Owners_Of(super::FactFamily::Enum::RoutePreset)
+            .into_iter()
+            .filter_map(|Owner| self.RoutePreset_View(&Owner))
+            .collect()
+    }
+
+    /// One route preset/alias view by name.
+    pub fn Route_Preset(&self, Name: &str) -> Option<super::RoutePreset::Struct> {
+        self.RoutePreset_View(&format!("RoutePreset/{Name}"))
+    }
+
+    /// Every IPC route-policy tuple row view.
+    pub fn Ipc_Routes(&self) -> Vec<super::IpcRoute::Struct> {
+        self.Owners_Of(super::FactFamily::Enum::IpcRoute)
+            .into_iter()
+            .filter_map(|Owner| self.IpcRoute_View(&Owner))
+            .collect()
+    }
+
+    /// IPC route-policy rows of one table.
+    pub fn Ipc_Route_Table(&self, Table: &str) -> Vec<super::IpcRoute::Struct> {
+        self.Ipc_Routes()
+            .into_iter()
+            .filter(|Each| Each.Table.as_str() == Table)
+            .collect()
+    }
+
+    /// One IPC route-policy row by table and first field.
+    pub fn Ipc_Route(&self, Table: &str, Key: &str) -> Option<super::IpcRoute::Struct> {
+        self.Ipc_Route_Table(Table)
+            .into_iter()
+            .find(|Each| Each.Key.as_str() == Key)
+    }
+
+    /// Every Rest slot-preset macro view.
+    pub fn Rest_Presets(&self) -> Vec<super::RestPreset::Struct> {
+        self.Owners_Of(super::FactFamily::Enum::RestPreset)
+            .into_iter()
+            .filter_map(|Owner| self.RestPreset_View(&Owner))
+            .collect()
+    }
+
+    /// One Rest slot-preset macro view by preset type name.
+    pub fn Rest_Preset(&self, Name: &str) -> Option<super::RestPreset::Struct> {
+        self.RestPreset_View(&format!("RestPreset/{Name}"))
+    }
+
+    /// Every Rest projection macro view.
+    pub fn Rest_Projections(&self) -> Vec<super::RestProjection::Struct> {
+        self.Owners_Of(super::FactFamily::Enum::RestProjection)
+            .into_iter()
+            .filter_map(|Owner| self.RestProjection_View(&Owner))
+            .collect()
+    }
+
+    /// One Rest projection macro view by generated function name.
+    pub fn Rest_Projection(&self, Name: &str) -> Option<super::RestProjection::Struct> {
+        self.RestProjection_View(&format!("RestProjection/{Name}"))
+    }
+
+    /// Every Notice-kind macro view.
+    pub fn Notice_Kinds(&self) -> Vec<super::NoticeKind::Struct> {
+        self.Owners_Of(super::FactFamily::Enum::NoticeKind)
+            .into_iter()
+            .filter_map(|Owner| self.NoticeKind_View(&Owner))
+            .collect()
+    }
+
+    /// One Notice-kind macro view by kind type name.
+    pub fn Notice_Kind(&self, Name: &str) -> Option<super::NoticeKind::Struct> {
+        self.NoticeKind_View(&format!("NoticeKind/{Name}"))
+    }
+
+    /// Every documentation heading anchor view.
+    pub fn Doc_Anchors(&self) -> Vec<super::DocAnchor::Struct> {
+        let mut Out: Vec<super::DocAnchor::Struct> = Vec::new();
+
+        for Fact in self.Facts_Of(super::FactFamily::Enum::DocAnchor) {
+            if !Fact.Attribute.starts_with("Heading.") {
+                continue;
+            }
+
+            Out.push(super::DocAnchor::Struct {
+                Path: Fact.Path.clone(),
+                Text: Fact.Value.clone(),
+                Line: Fact.Line,
+                Digest: Fact.Digest.clone(),
+            });
+        }
+
+        Out
+    }
+
+    /// Documentation heading anchor views owned by one source file.
+    pub fn Doc_Headings(&self, Path: &str) -> Vec<super::DocAnchor::Struct> {
+        self.Doc_Anchors()
+            .into_iter()
+            .filter(|Each| Each.Path.as_str() == Path)
+            .collect()
+    }
+
+    /// Resolve one `<Path>#<Symbol>` anchor restricted to the test family.
+    pub fn Test_Anchor(&self, Path: &str, Symbol: &str) -> Result<super::Anchor::Struct, String> {
+        self.Family_Anchor(super::AnchorKind::Enum::Test, Path, Symbol)
+    }
+
+    /// Resolve one `<Path>#<Symbol>` anchor restricted to the declaration family.
+    pub fn Declaration_Anchor(
+        &self,
+        Path: &str,
+        Symbol: &str,
+    ) -> Result<super::Anchor::Struct, String> {
+        self.Family_Anchor(super::AnchorKind::Enum::Declaration, Path, Symbol)
+    }
+
+    /// Resolve one `<Path>#<Symbol>` anchor restricted to the item family.
+    pub fn Item_Anchor(&self, Path: &str, Symbol: &str) -> Result<super::Anchor::Struct, String> {
+        self.Family_Anchor(super::AnchorKind::Enum::Item, Path, Symbol)
+    }
+
+    fn Family_Anchor(
+        &self,
+        Family: super::AnchorKind::Enum,
+        Path: &str,
+        Symbol: &str,
+    ) -> Result<super::Anchor::Struct, String> {
+        let Matches: Vec<super::Anchor::Struct> = self
+            .Anchors()
+            .into_iter()
+            .filter(|Each| {
+                Each.Family == Family
+                    && Each.Path.as_str() == Path
+                    && Each.Symbol.as_str() == Symbol
+            })
+            .collect();
+
+        match Matches.len() {
+            1 => Ok(Matches.into_iter().next().expect("one anchor")),
+
+            0 => Err(format!(
+                "{} anchor `{Path}#{Symbol}` does not resolve to a derived row",
+                Family.As_Str()
+            )),
+
+            Count => Err(format!(
+                "{} anchor `{Path}#{Symbol}` is ambiguous: {Count} derived rows declare it",
+                Family.As_Str()
+            )),
+        }
+    }
+
+    fn Owners_Of(&self, Family: super::FactFamily::Enum) -> Vec<String> {
+        let mut Owners: Vec<String> = Vec::new();
+
+        for Fact in self.Facts_Of(Family) {
+            if !Owners.contains(&Fact.Owner) {
+                Owners.push(Fact.Owner.clone());
+            }
+        }
+
+        Owners
+    }
+
+    fn Family_Facts(
+        &self,
+        Family: super::FactFamily::Enum,
+        Owner: &str,
+    ) -> Vec<&super::FactRow::Struct> {
+        self.Facts
+            .iter()
+            .filter(|Each| Each.Family == Family && Each.Owner.as_str() == Owner)
+            .collect()
+    }
+
+    fn Attribute_Of(Facts: &[&super::FactRow::Struct], Name: &str) -> Option<String> {
+        Facts
+            .iter()
+            .find(|Each| Each.Attribute.as_str() == Name)
+            .map(|Each| Each.Value.clone())
+    }
+
+    fn Attribute_Or(Facts: &[&super::FactRow::Struct], Name: &str) -> String {
+        Self::Attribute_Of(Facts, Name).unwrap_or_default()
+    }
+
+    fn List_Attribute(Facts: &[&super::FactRow::Struct], Name: &str) -> Vec<String> {
+        Self::Attribute_Or(Facts, Name)
+            .split(',')
+            .filter(|Each| !Each.is_empty())
+            .map(str::to_string)
+            .collect()
+    }
+
+    fn Tier_View(&self, Owner: &str) -> Option<super::Tier::Struct> {
+        let Facts = self.Family_Facts(super::FactFamily::Enum::Tier, Owner);
+
+        let First = Facts.first()?;
+
+        Some(super::Tier::Struct {
+            Name: Owner.strip_prefix("Tier/").unwrap_or(Owner).to_string(),
+            Domain: Self::Attribute_Or(&Facts, "Domain"),
+            Default: Self::Attribute_Or(&Facts, "Default"),
+            Values: Self::List_Attribute(&Facts, "Values"),
+            Description: Self::Attribute_Or(&Facts, "Description"),
+            Path: First.Path.clone(),
+            Line: First.Line,
+            Digest: First.Digest.clone(),
+        })
+    }
+
+    fn Feature_View(&self, Owner: &str) -> Option<super::Feature::Struct> {
+        let Facts = self.Family_Facts(super::FactFamily::Enum::Feature, Owner);
+
+        let First = Facts.first()?;
+
+        Some(super::Feature::Struct {
+            Name: Owner.strip_prefix("Feature/").unwrap_or(Owner).to_string(),
+            Owner: Self::Attribute_Or(&Facts, "Owner"),
+            Domain: Self::Attribute_Or(&Facts, "Domain"),
+            Strategy: Self::Attribute_Or(&Facts, "Strategy"),
+            Policy: Self::Attribute_Or(&Facts, "Policy"),
+            Description: Self::Attribute_Or(&Facts, "Description"),
+            Requires: Self::List_Attribute(&Facts, "Requires"),
+            Hooks: Self::List_Attribute(&Facts, "Hooks"),
+            Workbenches: Self::List_Attribute(&Facts, "Workbenches"),
+            Path: First.Path.clone(),
+            Line: First.Line,
+            Digest: First.Digest.clone(),
+        })
+    }
+
+    fn RoutePreset_View(&self, Owner: &str) -> Option<super::RoutePreset::Struct> {
+        let Facts = self.Family_Facts(super::FactFamily::Enum::RoutePreset, Owner);
+
+        let First = Facts.first()?;
+
+        Some(super::RoutePreset::Struct {
+            Name: Owner.strip_prefix("RoutePreset/").unwrap_or(Owner).to_string(),
+            Policy: Self::Attribute_Or(&Facts, "Policy"),
+            Base: Self::Attribute_Or(&Facts, "Base"),
+            Shell: Self::Attribute_Or(&Facts, "Shell"),
+            Workbench: Self::Attribute_Or(&Facts, "Workbench"),
+            ExtensionHost: Self::Attribute_Or(&Facts, "ExtensionHost"),
+            Transport: Self::Attribute_Or(&Facts, "Transport"),
+            Path: First.Path.clone(),
+            Line: First.Line,
+            Digest: First.Digest.clone(),
+        })
+    }
+
+    fn IpcRoute_View(&self, Owner: &str) -> Option<super::IpcRoute::Struct> {
+        let Facts = self.Family_Facts(super::FactFamily::Enum::IpcRoute, Owner);
+
+        let First = Facts.first()?;
+
+        let Tail = Owner.strip_prefix("IpcRoute/").unwrap_or(Owner);
+
+        let Table = Tail
+            .split_once('/')
+            .map(|(Head, _)| Head.to_string())
+            .unwrap_or_default();
+
+        Some(super::IpcRoute::Struct {
+            Table,
+            Key: Self::Attribute_Or(&Facts, "Key"),
+            Value: Self::Attribute_Or(&Facts, "Value"),
+            Extra: Self::Attribute_Or(&Facts, "Extra"),
+            Path: First.Path.clone(),
+            Line: First.Line,
+            Digest: First.Digest.clone(),
+        })
+    }
+
+    fn RestPreset_View(&self, Owner: &str) -> Option<super::RestPreset::Struct> {
+        let Facts = self.Family_Facts(super::FactFamily::Enum::RestPreset, Owner);
+
+        let First = Facts.first()?;
+
+        Some(super::RestPreset::Struct {
+            Name: Owner.strip_prefix("RestPreset/").unwrap_or(Owner).to_string(),
+            Capability: Self::Attribute_Or(&Facts, "Capability"),
+            Tier: Self::Attribute_Or(&Facts, "Tier"),
+            Generator: Self::Attribute_Or(&Facts, "Generator"),
+            Guard: Self::Attribute_Of(&Facts, "Guard"),
+            Path: First.Path.clone(),
+            Line: First.Line,
+            Digest: First.Digest.clone(),
+        })
+    }
+
+    fn RestProjection_View(&self, Owner: &str) -> Option<super::RestProjection::Struct> {
+        let Facts = self.Family_Facts(super::FactFamily::Enum::RestProjection, Owner);
+
+        let First = Facts.first()?;
+
+        Some(super::RestProjection::Struct {
+            Name: Owner.strip_prefix("RestProjection/").unwrap_or(Owner).to_string(),
+            Kind: Self::Attribute_Or(&Facts, "Kind"),
+            Preset: Self::Attribute_Or(&Facts, "Preset"),
+            Path: First.Path.clone(),
+            Line: First.Line,
+            Digest: First.Digest.clone(),
+        })
+    }
+
+    fn NoticeKind_View(&self, Owner: &str) -> Option<super::NoticeKind::Struct> {
+        let Facts = self.Family_Facts(super::FactFamily::Enum::NoticeKind, Owner);
+
+        let First = Facts.first()?;
+
+        Some(super::NoticeKind::Struct {
+            Name: Owner.strip_prefix("NoticeKind/").unwrap_or(Owner).to_string(),
+            Label: Self::Attribute_Or(&Facts, "Label"),
+            Body: Self::Attribute_Or(&Facts, "Body"),
+            Path: First.Path.clone(),
             Line: First.Line,
             Digest: First.Digest.clone(),
         })

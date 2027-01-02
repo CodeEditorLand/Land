@@ -219,6 +219,8 @@ impl Policy {
 mod Test {
 	use super::Policy;
 
+	use crate::Scan;
+
 	fn Contains(Policy: Policy, Name: &str) -> bool {
 		Policy.Skip_Directories().iter().any(|Each| *Each == Name)
 	}
@@ -240,10 +242,10 @@ mod Test {
 
 			let mut Seen: Vec<&str> = Vec::new();
 
-			for Dir in Dirs {
+			for &Dir in Dirs {
 				assert!(!Dir.is_empty(), "{}", Each.Name());
 
-				assert!(!Seen.contains(Dir), "{} repeats {Dir}", Each.Name());
+				assert!(!Seen.contains(&Dir), "{} repeats {Dir}", Each.Name());
 
 				Seen.push(Dir);
 			}
@@ -264,7 +266,7 @@ mod Test {
 		assert!(Contains(Policy::TypeScript_Source, "third_party"));
 		assert!(Contains(Policy::TypeScript_Source, "Dependency"));
 		assert!(Contains(Policy::Strict_Source, ".vitest-cache"));
-		assert_eq!(Policy::Built_Output.Skip_Directories(), &["node_modules", "Target"]);
+		assert_eq!(Policy::Built_Output.Skip_Directories(), &["node_modules", "Target"][..]);
 		assert!(Contains(Policy::Generated_Source, "Generated"));
 		assert!(!Contains(Policy::Generated_Source, "dist"));
 		assert!(Contains(Policy::Generated_And_Dist, "dist"));
@@ -274,14 +276,12 @@ mod Test {
 		assert!(Contains(Policy::Client_Generated_Documentation, "dist"));
 		assert!(Contains(Policy::First_Party_Source, "generated"));
 		assert!(!Contains(Policy::First_Party_Source, "build"));
-		assert_eq!(Policy::Minimal.Skip_Directories(), &["node_modules", ".git"]);
+		assert_eq!(Policy::Minimal.Skip_Directories(), &["node_modules", ".git"][..]);
 		assert!(Contains(Policy::Carrier_Source, "Rust"));
 	}
 
 	#[test]
 	fn Policies_FilterRealDirectoriesAndKeepIncludedSiblings() {
-		use crate::Scan;
-
 		let Root = std::env::temp_dir().join(format!(
 			"hosted-scan-policies-{}-{}",
 			std::process::id(),
@@ -308,9 +308,9 @@ mod Test {
 			std::fs::write(Root.join(Dir).join("x.rs"), "x").expect("file");
 		}
 
-		let Scan_With = |Dirs: &[&str]| {
+		fn Scan_With(Root: &std::path::Path, Dirs: &[&str]) -> Vec<std::path::PathBuf> {
 			Scan::Files::Try(
-				&Root,
+				Root,
 				&Scan::Options::ScanOptionsRow {
 					Extensions: &["rs"],
 					Skip_Directories: Dirs,
@@ -320,9 +320,9 @@ mod Test {
 				},
 			)
 			.expect("scan")
-		};
+		}
 
-		let Roots = |Files: Vec<std::path::PathBuf>| {
+		fn Roots(Files: Vec<std::path::PathBuf>) -> Vec<String> {
 			let mut Names: Vec<String> = Files
 				.into_iter()
 				.map(|Each| {
@@ -338,24 +338,24 @@ mod Test {
 			Names.sort();
 
 			Names
-		};
+		}
 
-		let First = Roots(Scan_With(Policy::First_Party_Source.Skip_Directories()));
+		let First = Roots(Scan_With(&Root, Policy::First_Party_Source.Skip_Directories()));
 
 		assert_eq!(First, vec![".turbo", "build", "src"]);
 
-		let Source = Roots(Scan_With(Policy::Source_Tree.Skip_Directories()));
+		let Source = Roots(Scan_With(&Root, Policy::Source_Tree.Skip_Directories()));
 
 		assert_eq!(Source, vec![".turbo", "Generated", "generated", "src"]);
 
-		let Generated = Roots(Scan_With(Policy::Generated_Source.Skip_Directories()));
+		let Generated = Roots(Scan_With(&Root, Policy::Generated_Source.Skip_Directories()));
 
 		assert_eq!(
 			Generated,
 			vec![".git", ".turbo", "Documentation", "build", "dist", "generated", "src"]
 		);
 
-		let All = Roots(Scan_With(&[]));
+		let All = Roots(Scan_With(&Root, &[]));
 
 		assert_eq!(All.len(), 10);
 
