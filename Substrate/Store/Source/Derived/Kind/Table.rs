@@ -70,8 +70,8 @@ pub struct Descriptor {
 }
 
 /// Validates descriptor identity, uniqueness, columns, slots and migration.
-pub fn Validate(Rows: &[Descriptor]) -> Result<(), String> {
-	if Rows.is_empty() {
+pub fn Validate(Entries: &[Descriptor]) -> Result<(), String> {
+	if Entries.is_empty() {
 		return Err(String::from("derived kind table has no descriptors"));
 	}
 
@@ -80,7 +80,7 @@ pub fn Validate(Rows: &[Descriptor]) -> Result<(), String> {
 	let mut Tables: Vec<&str> = Vec::new();
 	let mut Tags: Vec<u8> = Vec::new();
 
-	for Row in Rows {
+	for Row in Entries {
 		if Row.Doc.trim().is_empty() {
 			return Err(format!("derived kind {} needs a Doc", Row.Name));
 		}
@@ -179,12 +179,12 @@ pub fn Validate(Rows: &[Descriptor]) -> Result<(), String> {
 /// Validates that one descriptor list covers the given kind order exactly once.
 pub fn Covers(
 	Kinds: &[super::DerivedKindEnum],
-	Rows: &[Descriptor],
+	Entries: &[Descriptor],
 ) -> Result<(), String> {
-	if Kinds.len() != Rows.len() {
+	if Kinds.len() != Entries.len() {
 		return Err(format!(
 			"derived kind table has {} descriptor(s) for {} kind(s)",
-			Rows.len(),
+			Entries.len(),
 			Kinds.len()
 		));
 	}
@@ -198,11 +198,11 @@ pub fn Covers(
 
 		Seen.push(*Kind);
 
-		if Rows[Index].Kind != *Kind {
+		if Entries[Index].Kind != *Kind {
 			return Err(format!(
 				"derived kind table descriptor {} is {}, expected {}",
 				Index,
-				Rows[Index].Kind.Name(),
+				Entries[Index].Kind.Name(),
 				Kind.Name()
 			));
 		}
