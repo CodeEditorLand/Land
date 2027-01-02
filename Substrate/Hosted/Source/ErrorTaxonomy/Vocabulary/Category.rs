@@ -1,0 +1,46 @@
+//! # Hosted::ErrorTaxonomy::Vocabulary::Category: coarse error family used for routing, presentation and metrics
+
+// Coarse error family used for routing, presentation and metrics.
+Carrier::Define_Closed_Enum!(
+	Enum,
+	Labels = [
+		"filesystem",
+		"configuration",
+		"argument",
+		"feature",
+		"state",
+		"ipc",
+		"access",
+		"command",
+		"provider",
+		"test",
+		"view",
+		"external",
+		"secret",
+		"user-interface",
+		"serialization",
+		"transport",
+		"rpc",
+		"tauri",
+		"internal"
+	],
+	Filesystem,
+	Configuration,
+	Argument,
+	Feature,
+	State,
+	IPC,
+	Access,
+	Command,
+	Provider,
+	Test,
+	View,
+	External,
+	Secret,
+	UserInterface,
+	Serialization,
+	Transport,
+	RPC,
+	Tauri,
+	Internal
+);
