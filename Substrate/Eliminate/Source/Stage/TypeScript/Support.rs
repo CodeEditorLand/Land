@@ -14,3 +14,9 @@ pub(super) mod Entry;
 
 #[path = "Function.rs"]
 pub(super) mod Function;
+
+#[path = "Import.rs"]
+pub(super) mod Import;
+
+#[path = "Return.rs"]
+pub(super) mod Return;

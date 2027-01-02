@@ -1,4 +1,4 @@
-//! # Eliminate::Stage::TypeScript::Function::Forbidden: whether the body reads `this`, `super` or `arguments`
+//! # Eliminate::Stage::TypeScript::Function::Forbidden: whether the body reads `this`, `super`, `arguments` or `new.target`
 
 /// Whether the body reads `this`, `super` or `arguments`, which an arrow
 /// function does not bind of its own.
@@ -14,6 +14,10 @@ pub(in crate::Stage::TypeScript) fn Fn(Body: &FunctionBody) -> bool {
 		}
 
 		fn visit_super(&mut self, _Each: &Super) { self.Found = true; }
+
+		fn visit_new_target(&mut self, _Each: &NewTarget) {
+			self.Found = true;
+		}
 
 		fn visit_identifier_reference(
 			&mut self,
@@ -36,6 +40,8 @@ pub(in crate::Stage::TypeScript) fn Fn(Body: &FunctionBody) -> bool {
 }
 
 use Syntactic::TypeScript::{
-	Oxc::Ast::ast::{FunctionBody, IdentifierReference, Super, ThisExpression},
+	Oxc::Ast::ast::{
+		FunctionBody, IdentifierReference, NewTarget, Super, ThisExpression,
+	},
 	Traverse::Visit,
 };

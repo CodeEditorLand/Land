@@ -15,5 +15,11 @@ pub mod Functions;
 #[path = "Tests/FreeNames.rs"]
 pub mod FreeNames;
 
+#[path = "Tests/Imports.rs"]
+pub mod Imports;
+
+#[path = "Tests/Returns.rs"]
+pub mod Returns;
+
 #[path = "Tests/Support.rs"]
 pub mod Support;

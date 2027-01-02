@@ -23,7 +23,23 @@ pub(in crate::Stage::TypeScript) fn Fn(
 		None;
 
 	loop {
-		match super::Pass::Fn(&Working, FilePath, Options)? {
+		let Next = match super::Pass::Fn(&Working, FilePath, Options)? {
+			Some(Next) => Some(Next),
+
+			None => {
+				match super::super::Return::Reduce::Fn(&Working, FilePath)? {
+					Some(Next) => Some(Next),
+
+					None => {
+						super::super::Import::Lazy::Fn(
+							&Working, FilePath, Options,
+						)?
+					},
+				}
+			},
+		};
+
+		match Next {
 			Some(Next) => {
 				// The baseline is taken only when a candidate exists: a file
 				// with no eligible binding never pays for a type-check.
