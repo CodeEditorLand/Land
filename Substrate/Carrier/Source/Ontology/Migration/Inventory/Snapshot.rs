@@ -2,13 +2,15 @@
 //!
 //! ## Contract
 //!
-//! - `Struct` carries the four typed derived row families (files, modules,
-//!   declarations, tests) and exposes typed lookup (`Declaration`,
-//!   `Declarations_At`, `Find_Declaration`, `File`) and `Validate` over the
-//!   Inventory laws.
-//! - The same four families are published by Maintain as the single
-//!   `SourceInventory` derived kind in Target/Knowledge.redb; Carrier never
-//!   reads Store or Maintain.
+//! - `Struct` carries the typed derived row families (files, modules,
+//!   declarations, tests, items, imports, exports, crates, Cargo features and
+//!   Cargo targets) and exposes base typed lookup (`Declaration`,
+//!   `Declarations_At`, `Find_Declaration`, `File`) plus the richer `Query`
+//!   lookups and `Validate` over the Inventory laws.
+//! - The same families are published by Maintain as the single
+//!   `SourceInventory` derived kind in Target/Knowledge.redb; new families are
+//!   additive with serde defaults so older cached snapshots still decode;
+//!   Carrier never reads Store or Maintain.
 //!
 //! ## Limits
 //!
@@ -36,6 +38,30 @@ pub struct Struct {
 
 	/// Derived test declaration rows.
 	pub Tests: Vec<TestRow::Struct>,
+
+	/// Derived non-test item declaration rows (functions/consts/statics).
+	#[serde(default)]
+	pub Items: Vec<super::ItemRow::Struct>,
+
+	/// Derived import binding rows.
+	#[serde(default)]
+	pub Imports: Vec<super::ImportRow::Struct>,
+
+	/// Derived export rows.
+	#[serde(default)]
+	pub Exports: Vec<super::ExportRow::Struct>,
+
+	/// Derived crate owner rows.
+	#[serde(default)]
+	pub Crates: Vec<super::CrateRow::Struct>,
+
+	/// Derived Cargo feature rows.
+	#[serde(default)]
+	pub Features: Vec<super::CargoFeatureRow::Struct>,
+
+	/// Derived Cargo target rows.
+	#[serde(default)]
+	pub Targets: Vec<super::CargoTargetRow::Struct>,
 }
 
 impl Struct {
@@ -46,6 +72,12 @@ impl Struct {
 			Modules: Vec::new(),
 			Declarations: Vec::new(),
 			Tests: Vec::new(),
+			Items: Vec::new(),
+			Imports: Vec::new(),
+			Exports: Vec::new(),
+			Crates: Vec::new(),
+			Features: Vec::new(),
+			Targets: Vec::new(),
 		}
 	}
 

@@ -26,7 +26,7 @@ pub struct Struct {
 	/// Closed anchor family.
 	pub Family: AnchorKind::Enum,
 
-	/// Owning derived TypeID, or `Path#Module::Name` style identity for tests.
+	/// Owning derived TypeID; test anchors carry `<ModulePath>#<Name>`.
 	pub TypeID: String,
 
 	/// 1-based declaration line.

@@ -45,12 +45,12 @@ use std::{
 	},
 };
 
-use crate::Derivation::Incremental::{
-	Map_Outcome,
-	Parallel_Try_Map,
-	Stamp,
-	Workers,
+use crate::Execution::{
+	Parallel::{Map_Outcome, Parallel_Try_Map},
+	Worker::Derivation_Workers,
 };
+
+use crate::Scan::Stamp::Stamp;
 
 const SKIP_DIRECTORIES: &[&str] =
 	&["Target", "target", "node_modules", ".git", "bin", "obj", "dist", "out"];
@@ -154,7 +154,9 @@ fn Build(
 	Files: &[(String, PathBuf)],
 ) -> Result<super::Cache::Directory_Record, String> {
 	let Digests =
-		match Parallel_Try_Map(Files, Workers(), |_, Each| File(&Each.1), None)
+	match Parallel_Try_Map(Files, Derivation_Workers(), |_, Each| {
+		File(&Each.1)
+	}, None)
 		{
 			Map_Outcome::Completed(Values) => Values,
 
@@ -251,12 +253,8 @@ fn Record(Dir: &Path) -> Result<super::Cache::Directory_Record, String> {
 
 	let Persistent_Key = match &Persistent {
 		Some(_) => {
-			let Name = format!("directory|{}", Dir.to_string_lossy());
-
-			match crate::Cache::Key::Key::Of(
-				super::Cache::Namespace,
-				&Name,
-				super::Cache::Directory_Producer,
+			match crate::Cache::Family::Scan_Directory(
+				&Dir.to_string_lossy(),
 				&Fingerprint,
 			) {
 				Ok(Key) => Some(Key),

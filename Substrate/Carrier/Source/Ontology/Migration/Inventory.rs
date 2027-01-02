@@ -2,14 +2,21 @@
 //!
 //! ## Contract
 //!
-//! - `FileRow`, `ModuleRow`, `DeclarationRow` and `TestRow` are the pure typed
-//!   derived inventory rows; `Snapshot::Struct` carries one complete derived
-//!   snapshot and its validation/lookup laws. The same row layout is published
-//!   by Maintain as the single `SourceInventory` kind in Target/Knowledge.redb.
-//! - `Language` and `TestKind` are closed labels; `Resolve` maps curated rows to
-//!   current declarations (exact stable TypeID, explicit NewPath pin or
-//!   allowed Removed/Deprecated absence); `Validate` enforces row identity,
-//!   digest shape, unique keys and file references.
+//! - `FileRow`, `ModuleRow`, `DeclarationRow` and `TestRow` are the base typed
+//!   derived inventory rows; `ItemRow`, `ImportRow`, `ExportRow`, `CrateRow`,
+//!   `CargoFeatureRow` and `CargoTargetRow` extend the facts kernel with
+//!   item declarations, imports/exports and Cargo crate/feature/target facts;
+//!   `Snapshot::Struct` carries one complete derived snapshot and its
+//!   validation/lookup laws. The same row layout is published by Maintain as
+//!   the single `SourceInventory` kind in Target/Knowledge.redb using the
+//!   existing declared columns (`RowKind` discriminates the family).
+//! - `Language`, `TestKind`, `ItemKind`, `CargoTargetKind` and `AnchorKind`
+//!   are closed labels; `Query` exposes typed lookups and `<Path>#<Symbol>`
+//!   anchor resolution over one snapshot; `Resolve` maps curated rows to
+//!   current declarations through the typed declaration queries (exact stable
+//!   TypeID, explicit NewPath pin or allowed Removed/Deprecated absence);
+//!   `Validate` enforces row identity, digest shape, unique keys and file
+//!   references.
 //! - No Store or Maintain dependency: Carrier owns the row schema and laws;
 //!   Maintain derives/publishes and Store persists typed rows.
 //!
@@ -30,7 +37,29 @@ pub mod DeclarationRow;
 
 pub mod TestRow;
 
+pub mod ItemKind;
+
+pub mod ItemRow;
+
+pub mod ImportRow;
+
+pub mod ExportRow;
+
+pub mod CrateRow;
+
+pub mod CargoFeatureRow;
+
+pub mod CargoTargetKind;
+
+pub mod CargoTargetRow;
+
+pub mod AnchorKind;
+
+pub mod Anchor;
+
 pub mod Snapshot;
+
+pub mod Query;
 
 pub mod Validate;
 

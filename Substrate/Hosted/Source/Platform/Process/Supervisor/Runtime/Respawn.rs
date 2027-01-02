@@ -46,13 +46,13 @@ pub(in crate::Platform::Process::Supervisor::Runtime) fn Install(
 	let Thread_Name = format!("{Name}-respawn");
 
 	let Spawned = crate::Execution::Spawn::Thread(&Thread_Name, 0, move || {
-		let mut Receiver = Receiver;
-
 		let Ok(Runtime) = crate::Execution::Runtime::Current_Thread() else {
 			return;
 		};
 
 		crate::Execution::Runtime::Block_On_Owned(&Runtime, async move {
+			let mut Receiver = Receiver;
+
 			while let Some(Delay) = Receiver.recv().await {
 				tokio::time::sleep(Delay).await;
 
@@ -131,8 +131,6 @@ pub(in crate::Platform::Process::Supervisor::Runtime) fn Install(
 use std::sync::Arc;
 
 use std::time::Duration;
-
-use tokio::sync::mpsc::UnboundedReceiver;
 
 use crate::Platform::Process::Supervisor::{
 	Rebuild,
