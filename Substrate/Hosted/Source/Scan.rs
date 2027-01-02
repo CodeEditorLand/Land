@@ -8,6 +8,19 @@
 //!   metadata `Stamp`, `Tree` reuses per-file digests and directory manifests
 //!   with exact `Hosted::Digest::Tree` semantics, and `Size` measures a file or
 //!   tree.
+//! - `Stamp` is the one metadata trust stamp (`Size`, modified/change/created
+//!   times, file identity, volume and attributes) and OS metadata reader
+//!   (`Stamp::Read`) consumed by `File`, `Tree`, `Cache` and the derivation
+//!   fingerprint signature; `Hosted::Derivation::Incremental::Stamp` is only a
+//!   thin alias for one phase.
+//! - `File::{Digest, Digest_With, Digest_For_Root}` is the one
+//!   metadata-validated file-digest engine: `Digest` is the process stamp cache
+//!   path, `Digest_With` takes an optional persistent policy (mode `Off`/`Auto`/
+//!   `Verify` and cache root, records in shared-cache namespace
+//!   `derivation-digest` under schema `land.derivation-digest-cache/1`), and
+//!   `Digest_For_Root` applies the shared `Cache::Layout::Kind::Scan` family
+//!   root when the shared cache is enabled and the process cache otherwise;
+//!   all return the same `(SHA256, Bytes)` and I/O error contract.
 //! - `Cache` is one bounded process-local cache (files, directories, parsed
 //!   metadata) plus the bound persistent shared cache (`Hosted::Cache::Manager`
 //!   namespace `collector-scan`, `LAND_SCAN_CACHE_*` limits): parsed metadata
@@ -23,7 +36,7 @@
 //!   and GC pass/eviction/kept/error decision.
 //! - A cached record is reused only when the path's `Stamp` (`Size`, modified
 //!   time, change time, identity and attributes from
-//!   `Hosted::Derivation::Incremental::Stamp`) is identical and trusted; a
+//!   `Hosted::Scan::Stamp`) is identical and trusted; a
 //!   changed, removed or untrusted path is recomputed from disk. A directory
 //!   digest is reused when every file row's relative path and `Stamp` are
 //!   unchanged, and otherwise only changed files are re-hashed.
@@ -41,8 +54,10 @@
 //! ## Limits
 //!
 //! - Process-local only: a new process starts with an empty cache; persistent
-//!   derivation digests stay with the opt-in `Hosted::Derivation::Incremental`
-//!   memo and Rest fact records stay with `Hosted::FactScan`/`Store::Cache`.
+//!   scan records live in the bound `collector-scan` family, persistent
+//!   derivation digests stay with the `File::Digest_With`/`Digest_For_Root`
+//!   policy driven by the opt-in `Hosted::Derivation::Incremental` gate and
+//!   Rest fact records stay with `Hosted::FactScan`/`Store::Cache`.
 //! - Reuse trusts the filesystem metadata change signals of `Stamp`; use
 //!   `Derivation::Incremental` `verify` mode for untrusted trees.
 //! - A directory fingerprint still stats every regular file to detect content
@@ -64,5 +79,7 @@ pub mod Metrics;
 pub mod Options;
 
 pub mod Size;
+
+pub mod Stamp;
 
 pub mod Tree;

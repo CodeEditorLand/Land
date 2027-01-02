@@ -122,7 +122,6 @@ Read the profile fields and the manual prose; do not rely on a profile-name exce
 | Node headless | `LandShell=Node` and `Product=ExtensionHost`, preset `Headless` | Rest extension-host tree, portable package | Node shell with no workbench UI. The Rest product is `ExtensionHost`, not `Server`, so `serve.js` is not guaranteed and headless routes may have no HTTP entrypoint. | No installer or updater manifest is defined. |
 | bundler-preparation | Profile family `bundler-preparation` (base and `-reactor`) | Tauri pipeline outputs and bundler inputs for the bundled workbench | Prepares bundler inputs and bundled workbench assets before a release or bundle step. Do not treat the result as a runnable application. | A development profile. No runnable install step and no updater manifest are implied. |
 | OXC bundle | Profile family `oxc-bundle` (base and `-reactor`) | Tauri release pipeline outputs | Tauri bundled workbench build with OXC-oriented bundling and release settings. Follow the Tauri desktop rules and the manual caveats. | Release profile. Use the Tauri release signing and updater rules. |
-| SWC bundle | Profile family `swc-bundle` (base and `-reactor`) | Tauri release pipeline outputs | Tauri bundled workbench build with SWC-oriented bundling and release settings. Follow the Tauri desktop rules and the manual caveats. | Release profile. Use the Tauri release signing and updater rules. |
 | Grove desktop | `LandShell=Tauri` and preset `Grove` | Tauri pipeline with the Grove workbench | Experimental/unavailable GroveWASM profile: no runnable Grove host is launched and extensions are disabled. Keep the Tauri artifact paths, but do not present it as a supported runnable runtime. | Use the Tauri release or development behavior by `LandBundleRelease`, with the Grove limitation stated. |
 
 ## Platform artifacts table
@@ -138,7 +137,7 @@ The table has five columns and exactly three OS rows. Keep this structure even w
 ```
 
 - Host labels are owned by `Runtime::Host::Label`: macOS uses `mac-x64` or `mac-arm64`, Windows uses `win-x64` or `win-arm64`, and Linux uses `linux-x64` or `linux-arm64`.
-- For Tauri-based builds (Tauri desktop, Electron-compat, bundler-preparation, OXC/SWC bundle and Grove desktop), use the profile manual's target directory. Let `<target>` be `Element/Mountain/Target/<debug|release>`; use `debug` for Cargo profile `dev` and `release` for Cargo profile `release`.
+- For Tauri-based builds (Tauri desktop, Electron-compat, bundler-preparation, OXC bundle and Grove desktop), use the profile manual's target directory. Let `<target>` be `Element/Mountain/Target/<debug|release>`; use `debug` for Cargo profile `dev` and `release` for Cargo profile `release`.
   - macOS expected artifacts: `<target>/Mountain`; `<target>/bundle/macos/Mountain.app`; the portable package root `built/mac-x64|mac-arm64/<staging>/`. For release builds, the updater artifact is `Mountain.app.tar.gz` under `bundle/macos/` with its `.sig` when `Maintain Script Updater` runs.
   - Windows expected artifacts: `<target>/Mountain.exe`; installers under `<target>/bundle/nsis/` and `<target>/bundle/msi/`; the portable package root `built/win-x64|win-arm64/<staging>/`. For release builds, the updater artifacts are the NSIS/MSI installers and their `.sig` files when the release scripts run.
   - Linux expected artifacts: `<target>/Mountain`; packages under `<target>/bundle/deb/`, `<target>/bundle/rpm/` and `<target>/bundle/appimage/`; the portable package root `built/linux-x64|linux-arm64/<staging>/`. For release builds, the updater artifacts are those packages and their `.sig` files when the release scripts run.
@@ -195,7 +194,7 @@ List labels must be ASCII. Link all relevant refreshed GitHub documents; `Releas
 - Tauri desktop: state how to build, how to run the native binary from the app directory, that resource resolution is relative to the executable, and that host installers/bundles are listed above. Mention the portable package and `--BuiltRoot` when packaging is relevant. Do not overstate that a debug or development profile is signed or notarized.
 - Electron-compat: state explicitly that no Electron runtime is used, Mountain opens no window for the Electron shell, and the profile is unsupported at runtime beyond build and package. Give build/package usage only.
 - bundler-preparation: state that it prepares bundler inputs and bundled workbench assets and is not a runnable application. Do not give app launch steps.
-- OXC/SWC bundle: use Tauri desktop usage and retain the OXC or SWC bundling description from the manual.
+- OXC bundle: use Tauri desktop usage and retain the OXC bundling description from the manual.
 - Browser server and Browser worker: use the profile manual's launch guidance. Include the full Node command for `serve.js` only when the manual provides it:
   `node serve.js --start-server --host 127.0.0.1 --port <port> --without-connection-token --accept-server-license-terms --server-data-dir <dir>`
   For worker profiles, state that the Rest product is not `Server` and `serve.js` is not guaranteed.

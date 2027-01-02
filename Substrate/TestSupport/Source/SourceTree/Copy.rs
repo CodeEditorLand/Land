@@ -9,7 +9,8 @@
 //!
 //! - One file only; directories use `SourceTree::Copy_Directory::Fn`.
 
-/// Copy one file between paths, creating the destination parent and panicking on failure.
+/// Copy one file between paths, creating the destination parent and panicking
+/// on failure.
 pub fn Fn(From: &Path, To: &Path) {
 	if let Some(Parent) = To.parent() {
 		std::fs::create_dir_all(Parent).expect("create copy directory");

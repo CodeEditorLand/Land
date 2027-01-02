@@ -2,8 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Root>, <Relative>, <Bytes>) -> PathBuf`: creates `<Root>/<Relative>`'s
-//!   parent directories as needed, writes `<Bytes>`, and returns the path.
+//! - `Fn(<Root>, <Relative>, <Bytes>) -> PathBuf`: creates
+//!   `<Root>/<Relative>`'s parent directories as needed, writes `<Bytes>`, and
+//!   returns the path.
 //!
 //! ## Limits
 //!

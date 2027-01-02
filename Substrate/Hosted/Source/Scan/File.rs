@@ -8,6 +8,21 @@
 //!   through `Hosted::Digest::Stream::Read` and never buffers the whole file. A
 //!   trusted unchanged `Stamp` returns the cached digest (or derives it from
 //!   cached UTF-8 text without reading the file again).
+//! - `Digest_With(Policy, Path) -> io::Result<(String, u64)>`: the same
+//!   metadata-validated digest through an explicit `Digest_Policy` (`Mode`
+//!   `Off` hashes the raw path, `Auto` reuses a process memo and one persistent
+//!   `Hosted::Cache::Manager` entry per normalized path in namespace
+//!   `derivation-digest` under schema `land.derivation-digest-cache/1` with the
+//!   path text as name and its `Digest::Bytes` as source, `Verify` recomputes
+//!   and repairs); a record is reused only while the stamp matches and its
+//!   SHA-256 is canonical. `Digest_For_Root(Root, Path)` applies that policy
+//!   with `Mode::Auto` rooted at the shared `Cache::Layout::Kind::Scan` family
+//!   directory when `Hosted::Cache::Enabled::Fn` is on, and `Digest` otherwise;
+//!   both return the identical digest and I/O error contract.
+//! - `Digest_Mode`/`Digest_Policy`: the optional persistent policy of the one
+//!   file-digest engine; `Seed_Digest` seeds the cache from bytes already read
+//!   for a raw fingerprint and `Clear_Digest_Memo` drops only the process memo
+//!   and its root binding.
 //! - `Text(Path) -> io::Result<Arc<str>>`: the file's UTF-8 text (the same
 //!   `read_to_string` contract); a trusted unchanged `Stamp` returns the cached
 //!   text without reading the file.
@@ -35,19 +50,26 @@
 //! - The process cache (`Cache`) is bounded by record count; the persistent
 //!   cache is bounded by the shared `LAND_SCAN_CACHE_*` limits and is only used
 //!   when a collector bound a root through `Hosted::Scan::Cache::Bind`.
+//! - The persistent-policy memo (`Digest_State`) is a bounded least-recently-
+//!   used `Hosted::Cache::Bounded` map keyed by the lexically absolute path;
+//!   the `Cache` process map stays insertion-order bounded and is never forced
+//!   onto that LRU memo.
 //! - `Parsed` stores the first value produced for `(Kind, path)` at that stamp;
 //!   two callers sharing one `Kind` must parse with the same value type.
 
 use std::{
 	io,
-	path::Path,
+	path::{Path, PathBuf},
 	sync::{
 		Arc,
+		Mutex,
+		MutexGuard,
+		OnceLock,
 		atomic::{AtomicU64, Ordering},
 	},
 };
 
-use crate::Derivation::Incremental::Stamp;
+use crate::Scan::Stamp::Stamp;
 
 fn Count(Counter: &AtomicU64) { Counter.fetch_add(1, Ordering::Relaxed); }
 
@@ -239,12 +261,9 @@ where
 		Some(_) => {
 			let Source = super::Cache::Source_Of(&Stamp);
 
-			let Name = format!("{Kind}|{}", Path.to_string_lossy());
-
-			match crate::Cache::Key::Key::Of(
-				super::Cache::Namespace,
-				&Name,
-				super::Cache::Parsed_Producer,
+			match crate::Cache::Family::Scan_Parsed(
+				Kind,
+				&Path.to_string_lossy(),
 				&Source,
 			) {
 				Ok(Key) => Some(Key),

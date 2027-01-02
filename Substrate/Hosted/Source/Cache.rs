@@ -37,8 +37,25 @@
 //!   leases.
 //! - `Key::Key::Of(Namespace, Name, Producer_Digest, Source_Digest)` builds a
 //!   validated namespaced key whose slot hashes namespace and name while the
-//!   envelope records both digests. `Policy::CachePolicyRow` carries `Limits`,
+//!   envelope records both digests; it remains the low-level primitive for
+//!   tests and foreign keys. `Policy::CachePolicyRow` carries `Limits`,
 //!   `Retention` (`Persistent` or `Session(ID)`) and `Lease_Ttl`.
+//! - `Address::Address { Namespace, Name, Producer, Source }` is the one cache
+//!   address: `Address::New` validates the four identity parts and
+//!   `Address::Key` lowers them to the validated `Key`.
+//! - `Family` is the one typed cache-key builder per cache family, preserving
+//!   every existing key byte, namespace and schema: `Stage`
+//!   (`land.stage-cache-producer/1` and `land.stage-cache-source/1` through
+//!   `Digest::Parts`), `Scan_Parsed` (`collector-scan`, `<Kind>|<path>`,
+//!   `land.scan.parsed/1`), `Scan_Directory` (`collector-scan`,
+//!   `directory|<path>`, `land.scan.directory/1`), `Derivation_Key`
+//!   (`derivation-key`, `land.derivation-key-cache/1`), `Derivation_Digest`
+//!   (`derivation-digest`, `land.derivation-digest-cache/1`, path-text
+//!   `Digest::Bytes` source), `Merkle_Node` (`provenance-merkle`,
+//!   `land.provenance-merkle-node/1`), `Eliminate_Emit`, `Build_Bundle_Marker`,
+//!   `Build_Frontend_Marker` and `Performance_Store` (`Digest::Text`
+//!   producer/source tags). First-party key builders live there instead of
+//!   repeating namespaces, schemas and digests.
 //! - `Entry::Entry`: `land.cache-entry/1` envelope (`Schema`, identity,
 //!   `Session`, `Updated` milliseconds, typed `Payload`).
 //! - `Lease::{Acquire, Active, Sweep, Count}`: advisory per-slot lease files.
@@ -98,6 +115,8 @@ mod Lock_Impl;
 
 pub use Lock_Impl::Lock;
 
+pub mod Address;
+
 pub mod Bounded;
 
 pub mod Clean;
@@ -109,6 +128,8 @@ pub mod Collect_Sources;
 pub mod Enabled;
 
 pub mod Entry;
+
+pub mod Family;
 
 pub mod Key;
 

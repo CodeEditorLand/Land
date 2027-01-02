@@ -13,6 +13,12 @@
 //!   policy per operation class (`Recovery`), and the memory-aware adaptive
 //!   worker budget (`Worker`: `Workload`, `Resources`, `Resolve`,
 //!   `Resolve_Measured`, `Resolve_Raw`, `Resolve_Environment`, `Cargo_Jobs`).
+//! - `Parallel`: the one bounded ordered in-process parallel map and walk
+//!   (`Parallel_Map`, `Parallel_Try_Map`, `Map_Outcome`, `Walk_Files`): at most
+//!   `Workers` scoped threads clamped by `Topology::MAX_WORKER_THREADS`, results
+//!   reassembled in item order, lowest-index error wins and a cancelled flag
+//!   stops admission. `Worker::Derivation_Workers` resolves the derivation
+//!   workload worker count with the `LAND_DERIVER_WORKERS` override.
 //! - `Topology` resolves pool sizes and thread names; `Environment` is the only
 //!   execution-tuning reader and delegates to `Hosted::Environment::Read`, so
 //!   this module contains no raw `std::env` access.
@@ -75,6 +81,8 @@ pub mod InLane;
 pub mod Lane;
 
 pub mod Metrics;
+
+pub mod Parallel;
 
 pub mod Rayon;
 

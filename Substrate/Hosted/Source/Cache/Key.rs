@@ -24,6 +24,9 @@
 //! - Keys are structural identities only; they do not hash input bytes. The
 //!   caller supplies the source digest (for example a SHA-256 of inputs or a
 //!   config digest).
+//! - `Of` is the low-level primitive for tests and foreign keys; first-party
+//!   cache keys are built through `Hosted::Cache::Address::Address::Key` and the
+//!   typed `Hosted::Cache::Family` builders, which preserve every key byte.
 //! - The slot hash is not a security boundary; the entry envelope is validated
 //!   against the requested key on every read.
 
