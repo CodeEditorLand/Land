@@ -9,8 +9,10 @@
 //!   identity used for the named lease registry, snapshots and log correlation;
 //!   it must be non-empty.
 //! - `With_Readiness`, `With_Restart`, `With_Shutdown_Order`, `With_Ownership`,
-//!   `With_Lease_Grace`, `With_Log_Capacity` and `With_Event_Sink` return the
-//!   specification with that field replaced.
+//!   `With_Lease_Grace`, `With_Log_Capacity`, `With_Event_Sink` and
+//!   `With_Respawn` return the specification with that field replaced.
+//!   `With_Respawn` installs the product closure the per-name worker runs
+//!   after the backoff delay.
 //! - `Command` is the shared `Hosted::Process::Specification`: program,
 //!   arguments, working directory, environment, stdin mode, kill grace and
 //!   hidden-console flag. The supervisor replaces piped stdout/stderr modes

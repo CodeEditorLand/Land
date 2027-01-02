@@ -24,15 +24,21 @@
 //!   before the snapshot leaves the running phase, so a sink records the exit
 //!   facts before pollers observe the child as gone.
 //! - `Restart_Scheduled { Name, Attempt, Delay }`: the policy scheduled a fresh
-//!   spawn after `Delay`; `Attempt` is the restart budget count. The caller
-//!   owning fresh-spec preparation sleeps and calls
-//!   `Supervisor::Runtime::Start::Fn` with a rebuilt specification.
+//!   spawn after `Delay`; `Attempt` is the restart budget count and the delay
+//!   is delivered to the per-name respawn worker installed by `With_Respawn`.
 //! - `Restart_Refused { Name, Reason }`: the policy refused a restart.
 //! - `Stopped { Name, PID, Generation }`: a stop request or readiness failure
 //!   settled the child; `PID` is the last known direct child PID.
 //! - `Failed { Name, PID, Generation, Message }`: the runner failed after spawn
 //!   (wait failure) or before reporting a spawn (the caller receives
 //!   `Start_Error` instead).
+//! - `Respawn_Started { Name, Delay }`: the worker woke after `Delay`, passed
+//!   `Begin_Restart`, and is about to run the product `Respawn` closure.
+//! - `Respawn_Settled { Name, Success, Message }`: the rebuild finished and
+//!   `End_Restart` already reset (success) or preserved (failure) the restart
+//!   budget; `Message` is empty on success.
+//! - `Respawn_Skipped { Name, Reason }`: `Begin_Restart` refused a due
+//!   respawn with `Respawn_Skip::Suppressed`, `Running` or `In_Progress`.
 //!
 //! ## Limits
 //!

@@ -57,6 +57,30 @@ pub mod AnchorKind;
 
 pub mod Anchor;
 
+pub mod FactFamily;
+
+pub mod FactRow;
+
+pub mod Signature;
+
+pub mod Route;
+
+pub mod Wire;
+
+pub mod SchemaColumn;
+
+pub mod Schema;
+
+pub mod GeneratedArtifact;
+
+pub mod FeatureGate;
+
+pub mod Ownership;
+
+pub mod ModuleEdgeKind;
+
+pub mod ModuleEdge;
+
 pub mod Snapshot;
 
 pub mod Query;

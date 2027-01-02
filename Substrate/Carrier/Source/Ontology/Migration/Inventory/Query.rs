@@ -348,4 +348,447 @@ impl super::Snapshot::Struct {
 	}
 }
 
+impl super::Snapshot::Struct {
+    /// Every derived fact row of one closed family.
+    pub fn Facts_Of(&self, Family: super::FactFamily::Enum) -> Vec<&super::FactRow::Struct> {
+        self.Facts
+            .iter()
+            .filter(|Each| Each.Family == Family)
+            .collect()
+    }
+
+    /// Every derived fact row owned by one entity.
+    pub fn Facts_Owned_By(&self, Owner: &str) -> Vec<&super::FactRow::Struct> {
+        self.Facts
+            .iter()
+            .filter(|Each| Each.Owner.as_str() == Owner)
+            .collect()
+    }
+
+    /// One derived fact value by family, owner and attribute.
+    pub fn Fact_Value(
+        &self,
+        Family: super::FactFamily::Enum,
+        Owner: &str,
+        Attribute: &str,
+    ) -> Option<&str> {
+        self.Facts
+            .iter()
+            .find(|Each| {
+                Each.Family == Family
+                    && Each.Owner.as_str() == Owner
+                    && Each.Attribute.as_str() == Attribute
+            })
+            .map(|Each| Each.Value.as_str())
+    }
+
+    /// Every function and type signature view in deterministic family/owner order.
+    pub fn Signatures(&self) -> Vec<super::Signature::Struct> {
+        let mut Out: Vec<super::Signature::Struct> = Vec::new();
+
+        for Family in [
+            super::FactFamily::Enum::FunctionSignature,
+            super::FactFamily::Enum::TypeSignature,
+        ] {
+            for Fact in self.Facts_Of(Family) {
+                if Fact.Attribute.as_str() != "Signature" {
+                    continue;
+                }
+
+                Out.push(super::Signature::Struct {
+                    TypeID: Fact.Owner.clone(),
+                    Signature: Fact.Value.clone(),
+                    Family: Fact.Family,
+                    Path: Fact.Path.clone(),
+                    Crate: Fact.Crate.clone(),
+                    Module: Fact.Module.clone(),
+                    Origin: Fact.Origin,
+                    Language: Fact.Language,
+                    Line: Fact.Line,
+                    Digest: Fact.Digest.clone(),
+                });
+            }
+        }
+
+        Out
+    }
+
+    /// One function or type signature view by owning TypeID.
+    pub fn Signature(&self, TypeID: &str) -> Option<super::Signature::Struct> {
+        self.Signatures()
+            .into_iter()
+            .find(|Each| Each.TypeID.as_str() == TypeID)
+    }
+
+    /// Every route view in route-id order.
+    pub fn Routes(&self) -> Vec<super::Route::Struct> {
+        let mut Owners: Vec<String> = Vec::new();
+
+        for Fact in self.Facts_Of(super::FactFamily::Enum::Route) {
+            if !Owners.contains(&Fact.Owner) {
+                Owners.push(Fact.Owner.clone());
+            }
+        }
+
+        Owners
+            .into_iter()
+            .filter_map(|Owner| self.Route_View(&Owner))
+            .collect()
+    }
+
+    /// One route view by numbered route id (for example `R1`).
+    pub fn Route(&self, ID: &str) -> Option<super::Route::Struct> {
+        self.Route_View(&format!("Route/{ID}"))
+    }
+
+    /// Every IPC channel wire view.
+    pub fn Channels(&self) -> Vec<super::Wire::Struct> {
+        self.Wires_Of(super::FactFamily::Enum::IpcChannel)
+    }
+
+    /// Every IPC event wire view.
+    pub fn Events(&self) -> Vec<super::Wire::Struct> {
+        self.Wires_Of(super::FactFamily::Enum::IpcEvent)
+    }
+
+    /// Every IPC channel and event wire view (channels first).
+    pub fn Wires(&self) -> Vec<super::Wire::Struct> {
+        let mut Out = self.Channels();
+
+        Out.extend(self.Events());
+
+        Out
+    }
+
+    /// One IPC channel/event wire view by variant name.
+    pub fn Wire(&self, Name: &str) -> Option<super::Wire::Struct> {
+        self.Wires()
+            .into_iter()
+            .find(|Each| Each.Name.as_str() == Name)
+    }
+
+    /// Every derived-kind schema view in name order.
+    pub fn Schemas(&self) -> Vec<super::Schema::Struct> {
+        let mut Owners: Vec<String> = Vec::new();
+
+        for Fact in self.Facts_Of(super::FactFamily::Enum::Schema) {
+            if !Owners.contains(&Fact.Owner) {
+                Owners.push(Fact.Owner.clone());
+            }
+        }
+
+        Owners
+            .into_iter()
+            .filter_map(|Owner| self.Schema_View(&Owner))
+            .collect()
+    }
+
+    /// One derived-kind schema view by kind name.
+    pub fn Schema(&self, Name: &str) -> Option<super::Schema::Struct> {
+        self.Schema_View(&format!("Schema/{Name}"))
+    }
+
+    /// Declared columns of one derived-kind schema in declaration order.
+    pub fn Schema_Columns(&self, Name: &str) -> Vec<super::SchemaColumn::Struct> {
+        self.Schema(Name).map(|Each| Each.Columns).unwrap_or_default()
+    }
+
+    /// Every generated artifact header/owner view in path order.
+    pub fn Generated_Artifacts(&self) -> Vec<super::GeneratedArtifact::Struct> {
+        let mut Owners: Vec<String> = Vec::new();
+
+        for Fact in self.Facts_Of(super::FactFamily::Enum::GeneratedArtifact) {
+            if !Owners.contains(&Fact.Owner) {
+                Owners.push(Fact.Owner.clone());
+            }
+        }
+
+        Owners
+            .into_iter()
+            .filter_map(|Owner| self.Artifact_View(&Owner))
+            .collect()
+    }
+
+    /// One generated artifact header/owner view by file path.
+    pub fn Artifact(&self, Path: &str) -> Option<super::GeneratedArtifact::Struct> {
+        self.Artifact_View(&format!("Artifact/{Path}"))
+    }
+
+    /// Every cfg feature-gate view in fact order.
+    pub fn Feature_Gates(&self) -> Vec<super::FeatureGate::Struct> {
+        let mut Out: Vec<super::FeatureGate::Struct> = Vec::new();
+
+        for Fact in self.Facts_Of(super::FactFamily::Enum::FeatureGate) {
+            let Some(Feature) = Fact.Attribute.strip_prefix("GatedBy:") else {
+                continue;
+            };
+
+            Out.push(super::FeatureGate::Struct {
+                Owner: Fact.Owner.clone(),
+                Feature: Feature.to_string(),
+                Negated: Fact.Flag,
+                Path: Fact.Path.clone(),
+                Crate: Fact.Crate.clone(),
+                Module: Fact.Module.clone(),
+                Line: Fact.Line,
+                Digest: Fact.Digest.clone(),
+            });
+        }
+
+        Out
+    }
+
+    /// Feature-gate views for one crate feature name.
+    pub fn Feature_Gates_Of(&self, Feature: &str) -> Vec<super::FeatureGate::Struct> {
+        self.Feature_Gates()
+            .into_iter()
+            .filter(|Each| Each.Feature.as_str() == Feature)
+            .collect()
+    }
+
+    /// Ownership views of every derived file.
+    pub fn Ownership(&self) -> Vec<super::Ownership::Struct> {
+        self.Files
+            .iter()
+            .map(|Each| super::Ownership::Struct {
+                Path: Each.Path.clone(),
+                Crate: Each.Crate.clone(),
+                ModulePath: Each.ModulePath.clone(),
+                Origin: Each.Origin,
+                Language: Each.Language,
+            })
+            .collect()
+    }
+
+    /// Ownership view of one derived file.
+    pub fn Ownership_Of(&self, Path: &str) -> Option<super::Ownership::Struct> {
+        self.File(Path).map(|Each| super::Ownership::Struct {
+            Path: Each.Path.clone(),
+            Crate: Each.Crate.clone(),
+            ModulePath: Each.ModulePath.clone(),
+            Origin: Each.Origin,
+            Language: Each.Language,
+        })
+    }
+
+    /// Typed module-graph edges from module declarations, imports and exports.
+    pub fn Module_Edges(&self) -> Vec<super::ModuleEdge::Struct> {
+        let mut Out: Vec<super::ModuleEdge::Struct> = Vec::new();
+
+        for Module in &self.Modules {
+            Out.push(super::ModuleEdge::Struct {
+                From: Module.ParentModule.clone(),
+                To: Module.ModulePath.clone(),
+                Kind: super::ModuleEdgeKind::Enum::Child,
+                Path: Module.Path.clone(),
+                Name: Module.Name.clone(),
+                Line: Module.Line,
+            });
+        }
+
+        for Import in &self.Imports {
+            Out.push(super::ModuleEdge::Struct {
+                From: Import.Module.clone(),
+                To: Import.Source.clone(),
+                Kind: super::ModuleEdgeKind::Enum::Import,
+                Path: Import.Path.clone(),
+                Name: Import.Name.clone(),
+                Line: Import.Line,
+            });
+        }
+
+        for Export in &self.Exports {
+            Out.push(super::ModuleEdge::Struct {
+                From: Export.Module.clone(),
+                To: Export.Source.clone(),
+                Kind: super::ModuleEdgeKind::Enum::Export,
+                Path: Export.Path.clone(),
+                Name: Export.Name.clone(),
+                Line: Export.Line,
+            });
+        }
+
+        Out
+    }
+
+    /// Child module edges of one parent module path.
+    pub fn Module_Children(&self, ModulePath: &str) -> Vec<super::ModuleEdge::Struct> {
+        self.Module_Edges()
+            .into_iter()
+            .filter(|Each| {
+                Each.Kind == super::ModuleEdgeKind::Enum::Child
+                    && Each.From.as_str() == ModulePath
+            })
+            .collect()
+    }
+
+    fn Route_View(&self, Owner: &str) -> Option<super::Route::Struct> {
+        let Facts: Vec<&super::FactRow::Struct> = self
+            .Facts
+            .iter()
+            .filter(|Each| {
+                Each.Family == super::FactFamily::Enum::Route && Each.Owner.as_str() == Owner
+            })
+            .collect();
+
+        let First = Facts.first()?;
+
+        let Value = |Name: &str| -> String {
+            Facts
+                .iter()
+                .find(|Each| Each.Attribute.as_str() == Name)
+                .map(|Each| Each.Value.clone())
+                .unwrap_or_default()
+        };
+
+        Some(super::Route::Struct {
+            ID: Owner.strip_prefix("Route/").unwrap_or(Owner).to_string(),
+            Shell: Value("Shell"),
+            Workbench: Value("Workbench"),
+            ExtensionHost: Value("ExtensionHost"),
+            Transport: Value("Transport"),
+            Policy: Value("Policy"),
+            Status: Value("Status"),
+            Title: Value("Title"),
+            Path: First.Path.clone(),
+            Line: First.Line,
+            Digest: First.Digest.clone(),
+        })
+    }
+
+    fn Wires_Of(&self, Family: super::FactFamily::Enum) -> Vec<super::Wire::Struct> {
+        let mut Owners: Vec<String> = Vec::new();
+
+        for Fact in self.Facts_Of(Family) {
+            if !Owners.contains(&Fact.Owner) {
+                Owners.push(Fact.Owner.clone());
+            }
+        }
+
+        Owners
+            .into_iter()
+            .filter_map(|Owner| {
+                let Facts: Vec<&super::FactRow::Struct> = self
+                    .Facts
+                    .iter()
+                    .filter(|Each| {
+                        Each.Family == Family && Each.Owner.as_str() == Owner.as_str()
+                    })
+                    .collect();
+
+                let First = Facts.first()?;
+
+                let Wire = Facts
+                    .iter()
+                    .find(|Each| Each.Attribute.as_str() == "Wire")
+                    .map(|Each| Each.Value.clone())
+                    .unwrap_or_default();
+
+                let Name = Owner
+                    .split_once('/')
+                    .map(|(_, Tail)| Tail.to_string())
+                    .unwrap_or_else(|| Owner.clone());
+
+                Some(super::Wire::Struct {
+                    Name,
+                    Wire,
+                    Family,
+                    Path: First.Path.clone(),
+                    Line: First.Line,
+                    Digest: First.Digest.clone(),
+                })
+            })
+            .collect()
+    }
+
+    fn Schema_View(&self, Owner: &str) -> Option<super::Schema::Struct> {
+        let Facts: Vec<&super::FactRow::Struct> = self
+            .Facts
+            .iter()
+            .filter(|Each| {
+                Each.Family == super::FactFamily::Enum::Schema && Each.Owner.as_str() == Owner
+            })
+            .collect();
+
+        let First = Facts.first()?;
+
+        let Value = |Name: &str| -> String {
+            Facts
+                .iter()
+                .find(|Each| Each.Attribute.as_str() == Name)
+                .map(|Each| Each.Value.clone())
+                .unwrap_or_default()
+        };
+
+        let Number = |Name: &str| -> u64 {
+            Value(Name).parse::<u64>().unwrap_or(0)
+        };
+
+        let mut Columns: Vec<super::SchemaColumn::Struct> = Vec::new();
+
+        for Fact in &Facts {
+            let Some(Position) = Fact.Attribute.strip_prefix("Column.") else {
+                continue;
+            };
+
+            let Some((Shape, Name)) = Fact.Value.split_once(':') else {
+                continue;
+            };
+
+            Columns.push(super::SchemaColumn::Struct {
+                Name: Name.to_string(),
+                Shape: Shape.to_string(),
+                Position: Position.parse::<u64>().unwrap_or(0),
+            });
+        }
+
+        Columns.sort_by_key(|Each| Each.Position);
+
+        Some(super::Schema::Struct {
+            Variant: Value("Variant"),
+            Name: Owner.strip_prefix("Schema/").unwrap_or(Owner).to_string(),
+            Table: Value("Table"),
+            Producer: Value("Producer"),
+            Version: Number("Version"),
+            Tag: Number("Tag"),
+            Slots: Value("Slots"),
+            Columns,
+            Path: First.Path.clone(),
+            Line: First.Line,
+            Digest: First.Digest.clone(),
+        })
+    }
+
+    fn Artifact_View(&self, Owner: &str) -> Option<super::GeneratedArtifact::Struct> {
+        let Facts: Vec<&super::FactRow::Struct> = self
+            .Facts
+            .iter()
+            .filter(|Each| {
+                Each.Family == super::FactFamily::Enum::GeneratedArtifact
+                    && Each.Owner.as_str() == Owner
+            })
+            .collect();
+
+        let First = Facts.first()?;
+
+        let Pick = |Name: &str| -> Option<String> {
+            Facts
+                .iter()
+                .find(|Each| Each.Attribute.as_str() == Name)
+                .map(|Each| Each.Value.clone())
+        };
+
+        Some(super::GeneratedArtifact::Struct {
+            Path: Owner.strip_prefix("Artifact/").unwrap_or(Owner).to_string(),
+            Owner: Pick("Owner"),
+            Marker: Pick("Marker"),
+            Crate: First.Crate.clone(),
+            Language: First.Language,
+            Origin: First.Origin,
+            Line: First.Line,
+            Digest: First.Digest.clone(),
+        })
+    }
+}
+
 use crate::Ontology::Migration::Entry::DeclarationKind;

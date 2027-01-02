@@ -327,15 +327,19 @@ macro_rules! Migration_Step {
 	};
 }
 
+macro_rules! Version_Value {
+	() => { 2u32 };
+	($Version:literal) => { $Version };
+}
+
 macro_rules! Table_Rows {
 	(
 		$(
 			$Variant:ident {
 				Doc: $Doc:literal,
-				Name: $Name:literal,
-				Table: $Table:literal,
+
 				Producer: $Producer:literal,
-				Version: $Version:literal,
+				$(Version: $Version:literal,)?
 				Tag: $Tag:literal,
 				Columns: [ $( $Shape:ident ( $Col:literal ) ),* ],
 				Slots: $Slots:ident
@@ -349,10 +353,10 @@ macro_rules! Table_Rows {
 				Descriptor {
 					Kind: super::DerivedKindEnum::$Variant,
 					Doc: $Doc,
-					Name: $Name,
-					Table: $Table,
+					Name: stringify!($Variant),
+					Table: concat!("Derived", stringify!($Variant)),
 					Producer: $Producer,
-					Version: $Version,
+					Version: Version_Value!($($Version)?),
 					Tag: $Tag,
 					Columns: &[ $( crate::Derived::Schema::Column::$Shape($Col) ),* ],
 					Slots: Slot_Set_Value!($Slots),
@@ -367,7 +371,7 @@ macro_rules! Table_Rows {
 				crate::Derived::Schema::Declaration::SchemaDeclaration {
 					Kind: super::DerivedKindEnum::$Variant,
 					Producer: $Producer,
-					Version: $Version,
+					Version: Version_Value!($($Version)?),
 					Columns: &[ $( crate::Derived::Schema::Column::$Shape($Col) ),* ],
 				},
 			)*

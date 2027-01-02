@@ -11,6 +11,8 @@
 //! - Tests spawn real short-lived children (`cmd`/`sh`); the supervisor table
 //!   is process-wide and never evicts entries.
 
+mod Await_Events;
+
 mod Collecting_Sink;
 
 mod Echo_Command;
@@ -28,3 +30,13 @@ mod Settle_Spawn_Failure_Before_Start_Returns_Error;
 mod Refuse_Restart_Worker_After_Deliberate_Stop;
 
 mod Emit_Held_Law_Rows_For_Closed_Supervisor_Families;
+
+mod Respawn_After_Backoff_Rebuilds_And_Settles;
+
+mod Respawn_Replaces_Old_Worker;
+
+mod Respawn_Settles_Success_And_Failure;
+
+mod Respawn_Skips_Suppressed_Running_And_In_Progress;
+
+mod Schedule_Reload_Restart_Delivers_One_Respawn;

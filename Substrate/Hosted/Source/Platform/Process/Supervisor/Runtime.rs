@@ -33,7 +33,9 @@
 //!   Begin_Restart, End_Restart, Schedule_Reload_Restart}::Fn`) operate on the
 //!   persistent per-name state, so a restart budget, suppression and force
 //!   flags survive exits and relaunches exactly as the Mountain Cocoon
-//!   lifecycle expects.
+//!   lifecycle expects. `Schedule_Reload_Restart` emits `Restart_Scheduled`
+//!   and delivers the delay to the installed respawn worker; an absent worker
+//!   leaves only the event.
 //! - `Query::Snapshot::Fn(Name) -> Option<Supervisor_Snapshot>`,
 //!   `Query::Is_Running::Fn(Name)`, `Query::Handle::Fn(Name)` and
 //!   `Control::Stop::Fn(Name)` are read/control helpers over the table.
@@ -56,7 +58,8 @@
 //!   and `Control` groups the stop/wait controls plus `Control::Restart`.
 //! - `Attempt` owns the actor generation (`Run_Attempt`, `Pump_Logs`,
 //!   `Emit_Log`, `Probe_Readiness`, `Request_Stop_Inner`, `Wait_Ready_Inner`,
-//!   `Wait_Stopped_Inner`); `State` owns `Supervisor_Inner`, `Attempt_Control`,
+//!   `Wait_Stopped_Inner`); `Respawn` owns the per-name rebuild worker and
+//!   delay delivery; `State` owns `Supervisor_Inner`, `Attempt_Control`,
 //!   `Spawn_Slot`, `Table`, `Lock`, `Entry`, `Lookup` and `Lookup_All`; `Limit`
 //!   owns the log-line and settle bounds.
 //!

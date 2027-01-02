@@ -23,8 +23,6 @@ macro_rules! Table_Rows {
 		$(
 			$Variant:ident {
 				Doc: $Doc:literal,
-				Name: $_Name:literal,
-				Table: $Table:literal,
 				$($Rest:tt)*
 			}
 		),* $(,)?
@@ -34,7 +32,7 @@ macro_rules! Table_Rows {
 			pub mod $Variant {
 				/// One typed derived table.
 				pub const Const: redb::TableDefinition<'static, &'static str, &'static [u8]> =
-					redb::TableDefinition::new($Table);
+					redb::TableDefinition::new(concat!("Derived", stringify!($Variant)));
 			}
 		)*
 	};

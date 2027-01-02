@@ -286,6 +286,33 @@ pub fn Fn(Snapshot: &super::Snapshot::Struct) -> Result<(), String> {
 		Export_Keys.push(Key);
 	}
 
+	let mut Fact_Keys: Vec<(super::FactFamily::Enum, &str, &str)> = Vec::new();
+
+	for Fact in &Snapshot.Facts {
+		Fact.Validate()?;
+
+		Valid_Digest(&Fact.Digest, "fact", &Fact.Owner)?;
+
+		let Key = (Fact.Family, Fact.Owner.as_str(), Fact.Attribute.as_str());
+
+		if Fact_Keys.contains(&Key) {
+			return Err(format!(
+				"inventory fact `{}` of family `{}` is declared twice",
+				Fact.Owner,
+				Fact.Family.As_Str()
+			));
+		}
+
+		if !File_Paths.contains(&Fact.Path.as_str()) {
+			return Err(format!(
+				"inventory fact `{}` names missing file `{}`",
+				Fact.Owner, Fact.Path
+			));
+		}
+
+		Fact_Keys.push(Key);
+	}
+
 	Ok(())
 }
 

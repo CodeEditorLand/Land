@@ -7,8 +7,8 @@
 //!   replacing an existing sender closes the old channel so the old worker exits after its
 //!   current cycle. No per-launch thread growth.
 //! - The worker sleeps the delivered backoff delay, asks `Begin_Restart(Name)`, emits
-//!   `Respawn_Started`/`Respawn_Settled`/`Respawn_Skipped`, runs `Rebuild` on a
-//!   current-thread runtime and calls `End_Restart(Name, success)`.
+//!   `Respawn_Started`/`Respawn_Skipped`, runs `Rebuild` on a current-thread runtime, calls
+//!   `End_Restart(Name, success)` and then emits `Respawn_Settled`.
 //! - `Deliver(Inner, Delay)` sends one delay to the installed worker when present; an absent
 //!   worker still leaves the `Restart_Scheduled` event emitted.
 //!
@@ -106,6 +106,8 @@ pub(in crate::Platform::Process::Supervisor::Runtime) fn Install(
 							Err(Error) => (false, Error),
 						};
 
+						End_Restart(&Name, Success);
+
 						if let Some(Sink) = Sink.clone() {
 							Sink(Supervisor_Event::Respawn_Settled {
 								Name: Name.clone(),
@@ -115,8 +117,6 @@ pub(in crate::Platform::Process::Supervisor::Runtime) fn Install(
 								Message,
 							});
 						}
-
-						End_Restart(&Name, Success);
 					},
 				}
 			}

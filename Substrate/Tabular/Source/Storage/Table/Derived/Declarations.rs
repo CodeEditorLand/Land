@@ -3,12 +3,14 @@
 //! ## Contract
 //!
 //! - `Define_Derived_Kind_Table!` is the one authored declaration of every
-//!   derived kind: variant/doc, stable `Name`, table name, owning `Producer`,
-//!   schema `Version`, codec `Tag`, declared `Columns`, canonical `Slots` set
+//!   derived kind: variant/doc, owning `Producer`, optional schema `Version`
+//!   (default `2`), codec `Tag`, declared `Columns`, canonical `Slots` set
 //!   and optional `Migration` spec (default `1 -> 2` `CanonicalSlots`
-//!   `Canonicalize`). It expands through a caller-supplied callback so Tabular
-//!   emits the per-kind table constants and Store emits its Kind, Schema,
-//!   Codec and Migration registries from this single row list.
+//!   `Canonicalize`). `Name` is `stringify!(variant)` and the table name is
+//!   `concat!("Derived", stringify!(variant))`, so neither is authored twice.
+//!   It expands through a caller-supplied callback so Tabular emits the
+//!   per-kind table constants and Store emits its Kind, Schema, Codec and
+//!   Migration registries from this single row list.
 //!
 //! ## Limits
 //!
@@ -21,10 +23,7 @@ macro_rules! Define_Derived_Kind_Table {
 		$Callback! {
 			DecisionPolicy {
 				Doc: "RPC ownership and decision policy rows.",
-				Name: "DecisionPolicy",
-				Table: "DerivedDecisionPolicy",
 				Producer: "Maintain.DecisionPolicy",
-				Version: 2,
 				Tag: 1,
 				Columns: [
 					Text("Key"),
@@ -37,10 +36,7 @@ macro_rules! Define_Derived_Kind_Table {
 			},
 			StateAuthority {
 				Doc: "State-authority matrix rows.",
-				Name: "StateAuthority",
-				Table: "DerivedStateAuthority",
 				Producer: "Maintain.StateAuthority",
-				Version: 2,
 				Tag: 2,
 				Columns: [
 					Text("Authority"),
@@ -61,10 +57,7 @@ macro_rules! Define_Derived_Kind_Table {
 			},
 			CrossLanguage {
 				Doc: "Cross-language contract rows.",
-				Name: "CrossLanguage",
-				Table: "DerivedCrossLanguage",
 				Producer: "Maintain.Codegen.DTO",
-				Version: 2,
 				Tag: 3,
 				Columns: [
 					Text("Contract"),
@@ -79,10 +72,7 @@ macro_rules! Define_Derived_Kind_Table {
 			},
 			MainThreadProtocol {
 				Doc: "Main-thread protocol rows.",
-				Name: "MainThreadProtocol",
-				Table: "DerivedMainThreadProtocol",
 				Producer: "Maintain.Codegen.MainThreadProtocol",
-				Version: 2,
 				Tag: 4,
 				Columns: [
 					Flag("Async"),
@@ -118,10 +108,7 @@ macro_rules! Define_Derived_Kind_Table {
 			},
 			ConfigurationModel {
 				Doc: "Configuration model rows.",
-				Name: "ConfigurationModel",
-				Table: "DerivedConfigurationModel",
 				Producer: "Rest.Fact.Upstream.Contribution",
-				Version: 2,
 				Tag: 5,
 				Columns: [
 					Text("Default"),
@@ -140,10 +127,7 @@ macro_rules! Define_Derived_Kind_Table {
 			},
 			FeatureGraph {
 				Doc: "Canonical feature graph nodes and edges (feature -> dependencies -> profiles -> capabilities -> gates -> projections).",
-				Name: "FeatureGraph",
-				Table: "DerivedFeatureGraph",
 				Producer: "Maintain.FeatureCore",
-				Version: 2,
 				Tag: 6,
 				Columns: [
 					Text("Base"),
@@ -201,10 +185,7 @@ macro_rules! Define_Derived_Kind_Table {
 			},
 			KnowledgeDCEPlan {
 				Doc: "Knowledge-driven DCE plan rows (summary, profiles, variants, overlays).",
-				Name: "KnowledgeDCEPlan",
-				Table: "DerivedKnowledgeDCEPlan",
 				Producer: "Maintain.KnowledgeDCE",
-				Version: 2,
 				Tag: 7,
 				Columns: [
 					Flag("Flag"),
@@ -218,10 +199,7 @@ macro_rules! Define_Derived_Kind_Table {
 			},
 			KnowledgeDCEState {
 				Doc: "Knowledge-driven DCE state rows (stage keys, digests, services cache).",
-				Name: "KnowledgeDCEState",
-				Table: "DerivedKnowledgeDCEState",
 				Producer: "Maintain.KnowledgeDCE",
-				Version: 2,
 				Tag: 8,
 				Columns: [
 					Flag("Flag"),
@@ -235,10 +213,7 @@ macro_rules! Define_Derived_Kind_Table {
 			},
 			ProvenanceLedger {
 				Doc: "Provenance manifest entries over the generation ledger.",
-				Name: "ProvenanceLedger",
-				Table: "DerivedProvenanceLedger",
 				Producer: "Maintain.Provenance",
-				Version: 2,
 				Tag: 10,
 				Columns: [
 					Text("Certificate"),
@@ -264,10 +239,7 @@ macro_rules! Define_Derived_Kind_Table {
 			},
 			IdentifierVocabulary {
 				Doc: "Store-backed VS Code identifier vocabulary rows (command, menu, keybinding, view, configuration, context and status-bar identifiers); the compile-time folded `LanguageID` enum is not stored.",
-				Name: "IdentifierVocabulary",
-				Table: "DerivedIdentifierVocabulary",
 				Producer: "Maintain.Codegen.Identity",
-				Version: 2,
 				Tag: 11,
 				Columns: [
 					Text("Identifier"),
@@ -279,10 +251,7 @@ macro_rules! Define_Derived_Kind_Table {
 			},
 			ContributionRegistry {
 				Doc: "Contribution registry rows (commands, menus, keybindings, when-clauses, configuration keys, views and activation events) projected from the contribution facts and the shared store; the runtime command gateway keeps only its folded routed/relay rows.",
-				Name: "ContributionRegistry",
-				Table: "DerivedContributionRegistry",
 				Producer: "Rest.Fact.Upstream.Contribution",
-				Version: 2,
 				Tag: 12,
 				Columns: [
 					Unsigned("Activation_Count"),
@@ -337,10 +306,7 @@ macro_rules! Define_Derived_Kind_Table {
 			},
 			GenerationRegistry {
 				Doc: "Generation registry rows (header, owners, generators, artifacts, findings, overlaps and splice allowlist) projected from the typed Maintain `Registry` tables for cross-Element consumers.",
-				Name: "GenerationRegistry",
-				Table: "DerivedGenerationRegistry",
 				Producer: "Maintain.Registry",
-				Version: 2,
 				Tag: 16,
 				Columns: [
 					Text("Certificate"),
@@ -383,10 +349,7 @@ macro_rules! Define_Derived_Kind_Table {
 			},
 			Protocol {
 				Doc: "ExtHostRPC protocol rows (handler, method, dispatch, gap and summary rows) derived from the upstream `extHost.protocol.ts` fact and the typed protocol policy by `Maintain.Codegen.Protocol`.",
-				Name: "Protocol",
-				Table: "DerivedProtocol",
 				Producer: "Maintain.Codegen.Protocol",
-				Version: 2,
 				Tag: 17,
 				Columns: [
 					Unsigned("DispatchCount"),
@@ -412,10 +375,7 @@ macro_rules! Define_Derived_Kind_Table {
 			},
 			Surface {
 				Doc: "Surface table rows (generated surface rows, authored override rows, Native handler rows and summary rows) derived from the upstream VS Code facts and the typed surface policy by `Maintain.Codegen.Surface`.",
-				Name: "Surface",
-				Table: "DerivedSurface",
 				Producer: "Maintain.Codegen.Surface",
-				Version: 2,
 				Tag: 18,
 				Columns: [
 					Text("Args"),
@@ -440,10 +400,7 @@ macro_rules! Define_Derived_Kind_Table {
 			},
 			Container {
 				Doc: "Canonical Container rows (`Carrier::Container<SurfaceKind>`): one per typed VS Code surface member plus a measurement `Summary` row derived by `DeriveTransport::Transport::Project::SurfaceDescriptor` and emitted by `Maintain.Codegen.Transport`.",
-				Name: "Container",
-				Table: "DerivedContainer",
 				Producer: "Maintain.Codegen.Transport",
-				Version: 2,
 				Tag: 19,
 				Columns: [
 					Text("Capability"),
@@ -490,10 +447,7 @@ macro_rules! Define_Derived_Kind_Table {
 			},
 			Process {
 				Doc: "Canonical `Common::Surface::Schema::ProcessRow` rows derived by `DeriveTransport::Transport::Project::Process` and emitted by `Maintain.Codegen.Transport`.",
-				Name: "Process",
-				Table: "DerivedProcess",
 				Producer: "Maintain.Codegen.Transport",
-				Version: 2,
 				Tag: 20,
 				Columns: [
 					Text("Capabilities"),
@@ -517,10 +471,7 @@ macro_rules! Define_Derived_Kind_Table {
 			},
 			FunctionalityRegistry {
 				Doc: "Canonical FunctionalityRegistry rows (`Functionality = Container<FunctionalityKind>`): one row per registered functionality descriptor keyed by its ID and projected by `Maintain.Functionality` from `Carrier::FunctionalityModel`.",
-				Name: "FunctionalityRegistry",
-				Table: "DerivedFunctionalityRegistry",
 				Producer: "Maintain.Functionality",
-				Version: 2,
 				Tag: 24,
 				Columns: [
 					Text("ID"),
@@ -541,10 +492,7 @@ macro_rules! Define_Derived_Kind_Table {
 			},
 			TypeDescriptor {
 				Doc: "Canonical Ontology TypeDescriptor rows (`TypeDescriptor = Container<TypeDescriptorKind>`): one row per canonical type descriptor keyed by its `TypeID` (`NoticeID`), projected by `Store::Derived::Ontology` and emitted by `Maintain.Codegen.Transport`; `TypeRegistry` and `TypeGraph` are typed read models derived from these rows, never parallel tables.",
-				Name: "TypeDescriptor",
-				Table: "DerivedTypeDescriptor",
 				Producer: "Maintain.Codegen.Transport",
-				Version: 2,
 				Tag: 25,
 				Columns: [
 					TextList("Aliases"),
@@ -566,10 +514,7 @@ macro_rules! Define_Derived_Kind_Table {
 			},
 			FeatureArea {
 				Doc: "Canonical feature taxonomy rows (`FeatureArea = Container<FeatureAreaKind>`): one row per upstream `FeatureArea` fact keyed by its `FeatureID` with the registry capability, owner class, disabled reason and evidence, derived and published by `Maintain.FeatureCoverage`.",
-				Name: "FeatureArea",
-				Table: "DerivedFeatureArea",
 				Producer: "Maintain.FeatureCoverage",
-				Version: 2,
 				Tag: 26,
 				Columns: [
 					Text("Capability"),
@@ -586,10 +531,7 @@ macro_rules! Define_Derived_Kind_Table {
 			},
 			FeatureCoverage {
 				Doc: "Canonical feature coverage cells (`FeatureCoverage = Container<FeatureCoverageKind>`): one row per `(FeatureID, profile)` keyed `Feature/<FeatureID>@<Profile>` carrying the closed class (`Stock`/`NativeGlue`/`Disabled`/`Gap`), owner, capability, reason, verification and evidence, derived and published by `Maintain.FeatureCoverage`.",
-				Name: "FeatureCoverage",
-				Table: "DerivedFeatureCoverage",
 				Producer: "Maintain.FeatureCoverage",
-				Version: 2,
 				Tag: 27,
 				Columns: [
 					Text("Capability"),
@@ -607,10 +549,7 @@ macro_rules! Define_Derived_Kind_Table {
 			},
 			SourceInventory {
 				Doc: "Derived source-inventory rows (files, module declarations, type declarations and tests) keyed `File/<Path>`, `Module/<Path>#<Name>`, `Declaration/<TypeID>` or `Test/<Path>#<Name>`; derived and published by `Maintain.SourceInventory`.",
-				Name: "SourceInventory",
-				Table: "DerivedSourceInventory",
 				Producer: "Maintain.SourceInventory",
-				Version: 2,
 				Tag: 28,
 				Columns: [
 					Unsigned("Bytes"),

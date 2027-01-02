@@ -81,7 +81,7 @@ pub(super) fn Fn() -> Vec<Type> {
 			"SidecarDownloadFatal",
 			"SideCar",
 			"ExitCode",
-			"Element/SideCar/Configuration/Source/Bin/Download.rs:46",
+			"Element/SideCar/Configuration/Source/Bin/Download.rs:48",
 			"1",
 			&[],
 		),

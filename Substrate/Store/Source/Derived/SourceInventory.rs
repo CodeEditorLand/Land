@@ -86,6 +86,11 @@ pub fn Target_Key(Crate: &str, Kind: &str, Name: &str) -> String {
 	format!("CargoTarget/{Crate}#{Kind}#{Name}")
 }
 
+/// Key of one derived typed fact row.
+pub fn Fact_Key(Family: FactFamily::Enum, Owner: &str, Attribute: &str) -> String {
+	format!("Fact/{}/{Owner}#{Attribute}", Family.As_Str())
+}
+
 /// Project one derived inventory snapshot into `SourceInventory` rows.
 pub fn Rows(
 	Snapshot: &Snapshot::Struct,
@@ -132,6 +137,10 @@ pub fn Rows(
 
 	for Each in &Snapshot.Targets {
 		Out.push(Target_Row(Each, Source_Digest));
+	}
+
+	for Each in &Snapshot.Facts {
+		Out.push(Fact_Row(Each, Source_Digest));
 	}
 
 	Out
@@ -415,6 +424,38 @@ pub fn Target_Row(
 	}
 }
 
+/// Project one typed fact row.
+pub fn Fact_Row(
+	Each: &FactRow::Struct,
+
+	Source_Digest: &str,
+) -> Row::DerivedRowType {
+	Row::DerivedRowType {
+		Kind: Kind::DerivedKindEnum::SourceInventory,
+
+		Key: Fact_Key(Each.Family, &Each.Owner, &Each.Attribute),
+
+		Values: vec![
+			Text("RowKind", &format!("Fact{}", Each.Family.As_Str())),
+			Text("TypeID", &Each.Owner),
+			Text("Name", &Each.Attribute),
+			Text("Target", &Each.Value),
+			Text("Path", &Each.Path),
+			Text("Crate", &Each.Crate),
+			Text("Module", &Each.Module),
+			Text("Origin", Each.Origin.As_Str()),
+			Text("Language", Each.Language.As_Str()),
+			Text("Digest", &Each.Digest),
+			Unsigned("Line", Each.Line),
+			Flag("Inline", Each.Flag),
+		],
+
+		Provenance: Provenance.to_string(),
+
+		Source_Digest: Source_Digest.to_string(),
+	}
+}
+
 /// Publish one derived inventory snapshot through `Store::Derived::Publish::Fn`.
 pub fn Publish(
 	Store_Path: &Path,
@@ -519,10 +560,18 @@ pub fn Snapshot_From_Rows(
 			},
 
 			Other => {
-				return Err(format!(
-					"source-inventory: derived row `{}` has unknown RowKind `{Other}`",
-					Row.Key
-				));
+				let Family = Other
+					.strip_prefix("Fact")
+					.and_then(FactFamily::Enum::From_Str);
+
+				let Some(Family) = Family else {
+					return Err(format!(
+						"source-inventory: derived row `{}` has unknown RowKind `{Other}`",
+						Row.Key
+					));
+				};
+
+				Out.Facts.push(Fact_From_Row(Row, Family)?);
 			},
 		}
 	}
@@ -582,6 +631,11 @@ pub fn Features(Store_Path: &Path) -> Result<Vec<CargoFeatureRow::Struct>, Strin
 /// Published Cargo target rows.
 pub fn Targets(Store_Path: &Path) -> Result<Vec<CargoTargetRow::Struct>, String> {
 	Ok(Read(Store_Path)?.Targets)
+}
+
+/// Published typed fact rows.
+pub fn Facts(Store_Path: &Path) -> Result<Vec<FactRow::Struct>, String> {
+	Ok(Read(Store_Path)?.Facts)
 }
 
 /// Canonical `Hosted::Digest::Rows` digest of SourceInventory rows.
@@ -792,6 +846,27 @@ fn Target_From_Row(
 	})
 }
 
+fn Fact_From_Row(
+	Row: &Row::DerivedRowType,
+
+	Family: FactFamily::Enum,
+) -> Result<FactRow::Struct, String> {
+	Ok(FactRow::Struct {
+		Family,
+		Owner: Row.Column_Text("TypeID"),
+		Attribute: Row.Column_Text("Name"),
+		Value: Row.Column_Text("Target"),
+		Path: Row.Column_Text("Path"),
+		Crate: Row.Column_Text("Crate"),
+		Module: Row.Column_Text("Module"),
+		Origin: Origin_Of(Row)?,
+		Language: Language_Of(Row)?,
+		Line: Row.Column_Unsigned("Line") as u64,
+		Digest: Row.Column_Text("Digest"),
+		Flag: Row.Column_Flag("Inline").unwrap_or(false),
+	})
+}
+
 fn Language_Of(Row: &Row::DerivedRowType) -> Result<Language::Enum, String> {
 	let Text_Value = Row.Column_Text("Language");
 
@@ -850,6 +925,8 @@ use Carrier::Ontology::Migration::Inventory::{
 	CrateRow,
 	DeclarationRow,
 	ExportRow,
+	FactFamily,
+	FactRow,
 	FileRow,
 	ImportRow,
 	ItemKind,

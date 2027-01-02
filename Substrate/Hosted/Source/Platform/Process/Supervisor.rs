@@ -5,7 +5,8 @@
 //! - `ChildSpecification`: declarative child specification - stable `Name`,
 //!   shared `Hosted::Process::Specification` command, `Readiness_Probe`,
 //!   `Restart_Policy`, `Shutdown_Order`, `Ownership`, `Lease_Grace`,
-//!   `Log_Capacity` and correlated `Event_Sink`.
+//!   `Log_Capacity`, correlated `Event_Sink` and an optional product
+//!   `Respawn` closure that rebuilds the next generation.
 //! - `Runtime::Start::Fn(Specification) -> Result<Runtime::Handle::Struct,
 //!   Runtime::Start_Error::Enum>`: one named supervisor per `Name`; spawns
 //!   through the shared `Hosted::Process::Run` runner, attaches the owned lease
@@ -27,11 +28,12 @@
 //!   `Runtime::Control::Restart::{Allow_Restart, Suppress_Restart,
 //!   Prepare_Reload_Restart, Cancel_Reload_Restart, Begin_Restart, End_Restart,
 //!   Schedule_Reload_Restart}::Fn`. `Restart_Scheduled` events carry the
-//!   backoff delay; the caller that owns fresh-spec preparation (for example
-//!   Mountain rebuilding Cocoon's environment) sleeps and calls
-//!   `Runtime::Start::Fn` again with a rebuilt specification. The supervisor
-//!   owns the budget, suppression, one-shot force flag and in-progress guard so
-//!   no second worker overlaps.
+//!   backoff delay and the delay is delivered to the per-name respawn worker
+//!   installed by `ChildSpecification::With_Respawn`: it sleeps, asks
+//!   `Begin_Restart`, runs the product `Respawn` closure, calls
+//!   `End_Restart` and emits `Respawn_Started`/`Respawn_Settled`/
+//!   `Respawn_Skipped`. The supervisor owns the budget, suppression, one-shot
+//!   force flag and in-progress guard so no second worker overlaps.
 //! - `Readiness_Probe::{Immediate, TCP, HTTP}` and `Probe_HTTP(URL,
 //!   Request_Timeout)`; `Parse_HTTP_URL` and `Parse_Status_Code` are pure.
 //! - `Supervisor_State`, `Phase`, `Readiness_State`, `Exit_Facts` and
@@ -43,9 +45,9 @@
 //! ## Limits
 //!
 //! - One child per name at a time; the table is in-process and never evicts.
-//! - The supervisor does not prepare fresh environments on restart: a
-//!   `Restart_Scheduled` event tells the owner of spec preparation to sleep and
-//!   call `Runtime::Start::Fn` with a rebuilt `ChildSpecification`.
+//! - The supervisor does not prepare fresh environments on restart: the
+//!   product supplies `Respawn` with `With_Respawn`; a specification without
+//!   it still emits `Restart_Scheduled` but no worker respawns.
 //! - Logs are line-oriented with a 1 MiB unterminated-line bound; two streams
 //!   share one per-attempt sequence but not a pipe write order.
 //! - `Ownership::Policy::Enum::Detached` records the PID only and is never

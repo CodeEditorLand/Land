@@ -62,6 +62,11 @@ pub struct Struct {
 	/// Derived Cargo target rows.
 	#[serde(default)]
 	pub Targets: Vec<super::CargoTargetRow::Struct>,
+
+	/// Derived typed fact rows (routes, IPC wires, signatures, schemas,
+	/// generated artifacts, feature gates and ownership/tier facts).
+	#[serde(default)]
+	pub Facts: Vec<super::FactRow::Struct>,
 }
 
 impl Struct {
@@ -78,6 +83,7 @@ impl Struct {
 			Crates: Vec::new(),
 			Features: Vec::new(),
 			Targets: Vec::new(),
+			Facts: Vec::new(),
 		}
 	}
 

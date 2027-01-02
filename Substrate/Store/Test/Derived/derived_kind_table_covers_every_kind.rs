@@ -35,6 +35,20 @@ fn Fn() {
 		assert_eq!(Declared.Version, 2, "{} schema version", Each_Kind.Name());
 
 		assert_eq!(
+			Each_Kind.Name(),
+			format!("{:?}", Each_Kind),
+			"{} name is its variant identifier",
+			Each_Kind.Name()
+		);
+
+		assert_eq!(
+			Descriptor.Table,
+			format!("Derived{}", Each_Kind.Name()),
+			"{} table name is Derived<variant>",
+			Each_Kind.Name()
+		);
+
+		assert_eq!(
 			Declared.Producer, Descriptor.Producer,
 			"{} producer",
 			Each_Kind.Name()

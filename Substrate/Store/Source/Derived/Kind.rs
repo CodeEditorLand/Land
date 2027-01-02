@@ -20,8 +20,6 @@ macro_rules! Kind_Rows {
 		$(
 			$Variant:ident {
 				Doc: $Doc:literal,
-				Name: $Name:literal,
-				Table: $_Table:literal,
 				$($Rest:tt)*
 			}
 		),* $(,)?
@@ -40,7 +38,7 @@ macro_rules! Kind_Rows {
 			pub fn Name(&self) -> &'static str {
 				match self {
 					$(
-						DerivedKindEnum::$Variant => $Name,
+						DerivedKindEnum::$Variant => stringify!($Variant),
 					)*
 				}
 			}
