@@ -18,19 +18,19 @@ fn Fn() {
 
 	std::fs::write(&File, "alpha").unwrap();
 
-	let First = Hosted::Derivation::Incremental::Stamp::Read(&File)
+	let First = Hosted::Scan::Stamp::Read(&File)
 		.expect("first stamp");
 
 	let First_Source = Scan::Cache::Source_Of(&First);
 
-	let Again = Hosted::Derivation::Incremental::Stamp::Read(&File)
+	let Again = Hosted::Scan::Stamp::Read(&File)
 		.expect("again stamp");
 
 	assert_eq!(Scan::Cache::Source_Of(&Again), First_Source);
 
 	std::fs::write(&File, "alpha-plus").unwrap();
 
-	let Changed = Hosted::Derivation::Incremental::Stamp::Read(&File)
+	let Changed = Hosted::Scan::Stamp::Read(&File)
 		.expect("changed stamp");
 
 	assert_ne!(Scan::Cache::Source_Of(&Changed), First_Source);

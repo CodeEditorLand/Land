@@ -17,6 +17,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 
+import { Walk } from "../lib/source-tree.mjs";
+
 import { REPO_ROOT } from "./helpers/fixture.mjs";
 
 /** Read one authored file relative to the repository root. */
@@ -140,8 +142,30 @@ test("Maintain and Rest TestStage features are off by default and absent from pr
 
 	assert.ok(!featureNames(Rest.get("default")).includes("TestStage"));
 
-	const Profiles = fs
-		.readdirSync(REPO_ROOT)
+	const Profiles = Walk(REPO_ROOT, {
+		Extensions: [""],
+		Exclude: [
+			".cargo",
+			".config",
+			".git",
+			".github",
+			".ruff_cache",
+			".vscode",
+			"Dependency",
+			"Documentation",
+			"Element",
+			"Model",
+			"node_modules",
+			"patches",
+			"Require",
+			"Script",
+			"Substrate",
+			"Target",
+			"TelemetryStack",
+		],
+	})
+		.filter((File) => path.dirname(File) === REPO_ROOT)
+		.map((File) => path.basename(File))
 		.filter((Name) => Name.startsWith(".env.Land"));
 
 	assert.ok(Profiles.length > 0, "profile files exist");
@@ -527,32 +551,16 @@ test("Sky build inputs cannot pick up the TestHarness", () => {
 
 	const Source = path.join(REPO_ROOT, "Element/Sky/Source");
 
-	const Walk = (Directory) => {
-		for (const Entry of fs.readdirSync(Directory, {
-			withFileTypes: true,
-		})) {
-			if (Entry.name === "TestHarness" || Entry.name === "node_modules")
-				continue;
+	for (const At of Walk(Source, {
+		Extensions: [".ts", ".js", ".mjs", ".astro", ".json"],
+		Exclude: ["TestHarness", "node_modules"],
+	})) {
+		const Text = fs.readFileSync(At, "utf8");
 
-			const At = path.join(Directory, Entry.name);
-
-			if (Entry.isDirectory()) {
-				Walk(At);
-
-				continue;
-			}
-
-			if (!/\.(ts|js|mjs|astro|json)$/.test(Entry.name)) continue;
-
-			const Text = fs.readFileSync(At, "utf8");
-
-			assert.doesNotMatch(
-				Text,
-				/TestHarness|land-test|vendor\/mocha/,
-				`${path.relative(REPO_ROOT, At)} must not import the harness`,
-			);
-		}
-	};
-
-	Walk(Source);
+		assert.doesNotMatch(
+			Text,
+			/TestHarness|land-test|vendor\/mocha/,
+			`${path.relative(REPO_ROOT, At)} must not import the harness`,
+		);
+	}
 });

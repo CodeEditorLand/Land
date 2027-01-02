@@ -416,7 +416,7 @@ expects and translates it into `Tauri` IPC, the renderer `gRPC` client, or the
 | Install              | `Element/Wind/Source/Function/Install/Function/Install.ts`                                        | Installs the preload globals for [`Sky`][Sky] 🌌 and selects the host invoke seam.                                                             |
 | Main-process service | `Element/Wind/Source/Service/TauriMainProcessService.ts`                                          | Implements `IMainProcessService`/`IChannel` over `MountainIPCInvoke`, `Vine.RendererService` or `cocoon:request`.                              |
 | Channel routing      | `Element/Wind/Source/IPC/ChannelRoute.ts`, `Element/Wind/Source/IPC/ChannelRouteMap.ts`           | Resolves a channel name to its [`Mountain`][Mountain] ⛰️ route prefix from the generated `Channel` and `ChannelRouteMap` mirrors.              |
-| Route manifest       | `Element/Wind/Source/Configuration/Route.ts`, `Element/Wind/Source/Configuration/RouteCatalog.ts` | Resolves the single Route record and the R1-R43 catalog; [`Sky`][Sky] 🌌 consumes it through `@codeeditorland/wind`.                           |
+| Route manifest       | `Element/Wind/Source/Configuration/Route.ts`, `Element/Wind/Source/Configuration/RouteCatalog.ts` | Resolves the single Route record and the R1-R50 catalog; [`Sky`][Sky] 🌌 consumes it through `@codeeditorland/wind`.                           |
 | Shim                 | `Element/Wind/Source/Shim/`                                                                       | `TierShim`-gated `SwallowMap`, `RedirectBus`, `IPCInterceptor`, `EventInterceptor`, `AsyncProxy`, `QuickInputRedirect` and `ServiceRedirects`. |
 
 ```mermaid

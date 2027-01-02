@@ -7,7 +7,11 @@
 //!   raw bytes and `Hosted::Digest::File`, its text and parsed caches
 //!   invalidate on change, and a large multi-chunk file and an empty file
 //!   digest through the streaming `Hosted::Digest::Stream::Read` path with the
-//!   same digest and byte length.
+//!   same digest and byte length. `Scan::File::Digest_With`/`Digest_For_Root`
+//!   is the one persistent-policy digest engine (namespace `derivation-digest`,
+//!   reuse across a process memo clear, changed-file invalidation, `Verify`
+//!   repair and raw error parity) and `Hosted::Scan::Stamp::Read` is the one
+//!   metadata stamp owner behind the `Derivation::Incremental::Stamp` alias.
 //! - `Scan::Tree::Directory` equals the canonical sorted manifest digest and
 //!   `Hosted::Digest::Tree::Directory`; an unchanged tree returns the same
 //!   digest, a changed file changes it, a removed file changes it, and a cold

@@ -158,7 +158,7 @@ bridge. Its tracked modules group by responsibility:
 | Install              | `Element/Wind/Source/Function/Install/Function/Install.ts`                                        | Installs the preload globals and host seam for [`Sky`][Sky] 🌌.                                                                             |
 | Main-process service | `Element/Wind/Source/Service/TauriMainProcessService.ts`                                          | Barrel for `IMainProcessService`/`IChannel`; implementation under `Element/Wind/Source/Service/TauriMainProcessService/`.                   |
 | Channel routing      | `Element/Wind/Source/IPC/ChannelRoute.ts`, `Element/Wind/Source/IPC/ChannelRouteMap.ts`           | Resolves a channel name to its [`Mountain`][Mountain] ⛰️ route prefix.                                                                      |
-| Route manifest       | `Element/Wind/Source/Configuration/Route.ts`, `Element/Wind/Source/Configuration/RouteCatalog.ts` | Resolves the single Route record and the R1-R43 catalog; [`Sky`][Sky] 🌌 consumes it through `@codeeditorland/wind`.                        |
+| Route manifest       | `Element/Wind/Source/Configuration/Route.ts`, `Element/Wind/Source/Configuration/RouteCatalog.ts` | Resolves the single Route record and the R1-R50 catalog; [`Sky`][Sky] 🌌 consumes it through `@codeeditorland/wind`.                        |
 | Shim                 | `Element/Wind/Source/Shim/`                                                                       | `TierShim`-gated `SwallowMap`, `RedirectBus`, `IPCInterceptor`, `EventInterceptor`, `AsyncProxy`, `QuickInputRedirect`, `ServiceRedirects`. |
 
 > [!NOTE]
@@ -315,7 +315,7 @@ call to [`Mountain`][Mountain] ⛰️ or [`Cocoon`][Cocoon] 🦋.
    preload globals and the host invoke seam (`TauriBridge`, `gRPCBridge` or
    `BrowserBridge`).
 3. `Element/Wind/Source/Configuration/Route.ts` resolves the single Route record
-   and `Element/Wind/Source/Configuration/RouteCatalog.ts` holds the R1-R43
+   and `Element/Wind/Source/Configuration/RouteCatalog.ts` holds the R1-R50
    catalog.
 4. `Element/Wind/Source/Service/TauriMainProcessService.ts` creates one
    `IChannel` per workbench channel, resolving its route prefix with
@@ -365,7 +365,7 @@ from the build environment (`Variant`, `TierExtensionHost`, `ProductFlavor`,
 - `Route` is the one record [`Wind`][Wind] 🍃 consumes: `Name`, `Variant`,
   `Shell`, `Workbench`, `ExtensionHost`, `Transport`, `Compile`,
   `ProductFlavor`, `Flavor`, `Tiers` and `Digest`.
-- `RouteCatalog` maps R1-R43 to one catalog entry with its shell, workbench,
+- `RouteCatalog` maps R1-R50 to one catalog entry with its shell, workbench,
   extension-host, transport and compile shape plus its status.
 - [`Sky`][Sky] 🌌 consumes the same record through `@codeeditorland/wind`; its
   `Shell/RouteShell` maps the ten shells onto [`Wind`][Wind] 🍃's Route catalog.
@@ -477,14 +477,14 @@ route shape) and one build profile (the build configuration) at build time.
 
 [**Land**][Land] 🏞️ resolves ten shell variants from
 `Element/Sky/Source/Shell/RouteShell/Value/ShellTable.ts`, each mapped onto
-[`Wind`][Wind] 🍃's single Route record and the R1-R43 catalog:
+[`Wind`][Wind] 🍃's single Route record and the R1-R50 catalog:
 
 | Shell                     | Route                         | Shape / purpose                                   |
 | ------------------------- | ----------------------------- | ------------------------------------------------- |
-| `Browser`                 | R1 (serves R1/R15/R23/R40)    | Browser workbench                                 |
+| `Browser`                 | R1 (serves R1/R15/R18/R23/R40) | Browser workbench                                 |
 | `BrowserProxy`            | R8                            | Proxy-backed browser layout                       |
 | `Electron`                | R7                            | Electron-compatible workbench                     |
-| [`Mountain`][Mountain] ⛰️ | R3 (serves the R2-R43 family) | Tauri native workbench with the Electron layout   |
+| [`Mountain`][Mountain] ⛰️ | R3 (serves the R2-R50 family) | Tauri native workbench with the Electron layout   |
 | `Mountain/WebviewHost`    | R35 (R35/R36/R37)             | Webview host shell                                |
 | `Node`                    | R33 (R13/R33/R34)             | Node server shell                                 |
 | `Bundled/Browser`         | R40                           | Prebuilt [`Rest`][Rest] ⛱️ bundle, browser pack   |

@@ -14,6 +14,13 @@
 //!   through bounded streaming.
 //! - `LargeTextReaderParsesPooledJSONAndInvalidates`: large pooled JSON text,
 //!   parsed metadata and invalidation.
+//! - `PersistentDigestEngineReusesAndInvalidates`: the persistent
+//!   `Scan::File::Digest_With` engine preserves `Digest::Bytes` parity,
+//!   records one `derivation-digest` entry, reuses it across a process memo
+//!   clear, invalidates changed files, repairs in `Verify` mode and keeps the
+//!   raw error and `Digest::File` message.
+//! - `StampOwnerMatchesIncrementalView`: `Hosted::Scan::Stamp::Read` reads the
+//!   one stamp value and matches the `Derivation::Incremental::Stamp` alias.
 //!
 //! ## Limits
 //!
@@ -36,3 +43,9 @@ pub mod LargeFileDigestStreamsThroughBoundedChunks;
 
 #[path = "File/LargeTextReaderParsesPooledJSONAndInvalidates.rs"]
 pub mod LargeTextReaderParsesPooledJSONAndInvalidates;
+
+#[path = "File/PersistentDigestEngineReusesAndInvalidates.rs"]
+pub mod PersistentDigestEngineReusesAndInvalidates;
+
+#[path = "File/StampOwnerMatchesIncrementalView.rs"]
+pub mod StampOwnerMatchesIncrementalView;

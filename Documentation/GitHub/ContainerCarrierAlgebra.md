@@ -503,7 +503,7 @@ The canonical framework models live in `Substrate/Carrier/Source/`:
   `Wind RouteCatalog.ts` through the Common renderers
   `Common::Domain::Route::Project::{RoutePolicies, RouteCatalog, RoutePresets}`
   and `Common::Domain::RouteShell::{Table, Project}`. The generated counts are
-  48 profiles, 48 profile routes, 17 overlays and 10 shell variants from
+  47 profiles, 47 profile routes, 17 overlays and 10 shell variants from
   `Common::Domain::Route::{Profiles,Overlays,Routes}` + `RouteShell::Table` (no
   legacy hand mirrors). `Maintain.Codegen.Framework`
   (`Element/Maintain/CodegenFramework/Source/Framework.rs`,

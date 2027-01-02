@@ -8,17 +8,20 @@
 //! - `MUST` return the same digest as `Bytes::Fn` over the raw file bytes for
 //!   every call. It delegates to `Hosted::Scan::File::Digest`, the shared
 //!   metadata-validated process-local memo (`Stamp`: size, modified/change
-//!   time, file identity and attributes); the opt-in persistent memo in
-//!   `Derivation::Incremental` remains the derivation fingerprint cache and
-//!   never changes the digest text.
+//!   time, file identity and attributes from `Hosted::Scan::Stamp`); the one
+//!   persistent-policy engine `Hosted::Scan::File::{Digest_With,
+//!   Digest_For_Root}` (namespace `derivation-digest`, opted in through
+//!   `Derivation::Incremental` and used by `Certificate::Read_Path`) adds only
+//!   an advisory cache and never changes the digest text.
 //!
 //! ## Limits
 //!
 //! - Digest only: does not read JSON, normalize line endings or verify a file
 //!   format.
 //! - The fast path trusts filesystem metadata change signals; see
-//!   `crate::Derivation::Incremental` for the trust model and the `verify` and
-//!   `off` modes.
+//!   `crate::Scan::Stamp` for the trust model and
+//!   `crate::Scan::File::Digest_Mode`/`crate::Derivation::Incremental` for the
+//!   `verify` and `off` modes.
 
 /// Lowercase SHA-256 hex digest of a file's raw bytes.
 ///

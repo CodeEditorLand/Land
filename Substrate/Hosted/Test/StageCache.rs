@@ -9,7 +9,8 @@
 //!   scratch and environment restore fixtures.
 //! - `Identity`: covers the identity key over generator, input and
 //!   configuration digests, the canonical order-sensitive `Digest_Outputs` and
-//!   the recorded marker rows.
+//!   the recorded marker rows, the `Hosted::Cache::Family`/`Address` key byte
+//!   equality with `Key::Of` and the `Hosted::Digest` material golden encodings.
 //! - `Output`: covers the generic `Files_Current` and `Outputs_Current_At`
 //!   checker and concurrent verification matching the sequential state.
 //! - `Probe`: covers cold miss, recorded hit, output reasons, stale identity

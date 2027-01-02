@@ -6,15 +6,24 @@
 //!   `Ontology::Migration::Inventory::Snapshot` into the single `SourceInventory`
 //!   derived kind: one `File/<Path>` row per file, one `Module/<Path>#<Name>`
 //!   row per module declaration, one `Declaration/<TypeID>` row per type
-//!   declaration and one `Test/<Path>#<Name>` row per test declaration. Every
-//!   value is a typed Text/Flag/Unsigned column declared in `Derived::Schema::All`
-//!   (`RowKind` plus the row fields); no JSON blob is stored.
+//!   declaration, one `Test/<Path>#<Name>` row per test declaration, one
+//!   `Item/<TypeID>` row per item declaration, one
+//!   `Import/<Path>#<Line>#<Name>@<Source>` row per import binding, one
+//!   `Export/<Path>#<Line>#<Name>@<Source>` row per export, one `Crate/<Name>`
+//!   row per crate owner, one `CrateFeature/<Crate>#<Name>` row per Cargo
+//!   feature and one `CargoTarget/<Crate>#<Kind>#<Name>` row per Cargo target.
+//!   Every value is a typed Text/Flag/Unsigned column declared in
+//!   `Derived::Schema::All` (`RowKind` plus the row fields); no JSON blob is
+//!   stored and the new families reuse the existing declared columns
+//!   (`RowKind` is `Function`/`Const`/`Static`/`Import`/`Export`/`Crate`/
+//!   `CrateFeature`/`Cargo<Kind>` for them).
 //! - `Publish(Store_Path, Snapshot)` validates the inventory laws and replaces
 //!   the `SourceInventory` kind through `Store::Derived::Publish::Fn` (declared
 //!   columns, duplicate-key refusal, codec and sealed metadata).
 //! - `Read(Store_Path)` verifies and decodes the published rows back into one
 //!   `Inventory::Snapshot::Struct` and re-runs the Carrier inventory laws;
-//!   `Files`/`Modules`/`Declarations`/`Tests` are the typed family accessors.
+//!   `Files`/`Modules`/`Declarations`/`Tests`/`Items`/`Imports`/`Exports`/
+//!   `Crates`/`Features`/`Targets` are the typed family accessors.
 //! - `Check(Store_Path, Snapshot)` compares the freshly derived count and
 //!   canonical row digest against the published redb rows/metadata and refuses
 //!   missing, stale or tampered publication (a tampered metadata digest/count is
@@ -47,6 +56,36 @@ pub fn Test_Key(Path: &str, Name: &str) -> String {
 	format!("Test/{Path}#{Name}")
 }
 
+/// Key of one derived item declaration row.
+pub fn Item_Key(TypeID: &str) -> String {
+	format!("Item/{TypeID}")
+}
+
+/// Key of one derived import binding row.
+pub fn Import_Key(Path: &str, Name: &str, Line: u64, Source: &str) -> String {
+	format!("Import/{Path}#{Line}#{Name}@{Source}")
+}
+
+/// Key of one derived export row.
+pub fn Export_Key(Path: &str, Name: &str, Line: u64, Source: &str) -> String {
+	format!("Export/{Path}#{Line}#{Name}@{Source}")
+}
+
+/// Key of one derived crate owner row.
+pub fn Crate_Key(Name: &str) -> String {
+	format!("Crate/{Name}")
+}
+
+/// Key of one derived Cargo feature row.
+pub fn Feature_Key(Crate: &str, Name: &str) -> String {
+	format!("CrateFeature/{Crate}#{Name}")
+}
+
+/// Key of one derived Cargo target row.
+pub fn Target_Key(Crate: &str, Kind: &str, Name: &str) -> String {
+	format!("CargoTarget/{Crate}#{Kind}#{Name}")
+}
+
 /// Project one derived inventory snapshot into `SourceInventory` rows.
 pub fn Rows(
 	Snapshot: &Snapshot::Struct,
@@ -69,6 +108,30 @@ pub fn Rows(
 
 	for Each in &Snapshot.Tests {
 		Out.push(Test_Row(Each, Source_Digest));
+	}
+
+	for Each in &Snapshot.Items {
+		Out.push(Item_Row(Each, Source_Digest));
+	}
+
+	for Each in &Snapshot.Imports {
+		Out.push(Import_Row(Each, Source_Digest));
+	}
+
+	for Each in &Snapshot.Exports {
+		Out.push(Export_Row(Each, Source_Digest));
+	}
+
+	for Each in &Snapshot.Crates {
+		Out.push(Crate_Row(Each, Source_Digest));
+	}
+
+	for Each in &Snapshot.Features {
+		Out.push(Feature_Row(Each, Source_Digest));
+	}
+
+	for Each in &Snapshot.Targets {
+		Out.push(Target_Row(Each, Source_Digest));
 	}
 
 	Out
@@ -189,6 +252,169 @@ pub fn Test_Row(
 	}
 }
 
+/// Project one item declaration row.
+pub fn Item_Row(
+	Each: &ItemRow::Struct,
+
+	Source_Digest: &str,
+) -> Row::DerivedRowType {
+	Row::DerivedRowType {
+		Kind: Kind::DerivedKindEnum::SourceInventory,
+
+		Key: Item_Key(&Each.TypeID),
+
+		Values: vec![
+			Text("RowKind", Each.Item.As_Str()),
+			Text("TypeID", &Each.TypeID),
+			Text("Name", &Each.Name),
+			Text("Crate", &Each.Crate),
+			Text("Module", &Each.Module),
+			Text("Path", &Each.Path),
+			Text("Origin", Each.Origin.As_Str()),
+			Text("Language", Each.Language.As_Str()),
+			Text("Digest", &Each.Digest),
+			Unsigned("Line", Each.Line),
+		],
+
+		Provenance: Provenance.to_string(),
+
+		Source_Digest: Source_Digest.to_string(),
+	}
+}
+
+/// Project one import binding row.
+pub fn Import_Row(
+	Each: &ImportRow::Struct,
+
+	Source_Digest: &str,
+) -> Row::DerivedRowType {
+	Row::DerivedRowType {
+		Kind: Kind::DerivedKindEnum::SourceInventory,
+
+		Key: Import_Key(&Each.Path, &Each.Name, Each.Line, &Each.Source),
+
+		Values: vec![
+			Text("RowKind", "Import"),
+			Text("Path", &Each.Path),
+			Text("Crate", &Each.Crate),
+			Text("Module", &Each.Module),
+			Text("Language", Each.Language.As_Str()),
+			Text("Origin", Each.Origin.As_Str()),
+			Text("Name", &Each.Name),
+			Text("Target", &Each.Source),
+			Unsigned("Line", Each.Line),
+			Text("Digest", &Each.Digest),
+		],
+
+		Provenance: Provenance.to_string(),
+
+		Source_Digest: Source_Digest.to_string(),
+	}
+}
+
+/// Project one export row.
+pub fn Export_Row(
+	Each: &ExportRow::Struct,
+
+	Source_Digest: &str,
+) -> Row::DerivedRowType {
+	Row::DerivedRowType {
+		Kind: Kind::DerivedKindEnum::SourceInventory,
+
+		Key: Export_Key(&Each.Path, &Each.Name, Each.Line, &Each.Source),
+
+		Values: vec![
+			Text("RowKind", "Export"),
+			Text("Path", &Each.Path),
+			Text("Crate", &Each.Crate),
+			Text("Module", &Each.Module),
+			Text("Language", Each.Language.As_Str()),
+			Text("Origin", Each.Origin.As_Str()),
+			Text("Name", &Each.Name),
+			Text("Target", &Each.Source),
+			Unsigned("Line", Each.Line),
+			Text("Digest", &Each.Digest),
+		],
+
+		Provenance: Provenance.to_string(),
+
+		Source_Digest: Source_Digest.to_string(),
+	}
+}
+
+/// Project one crate owner row.
+pub fn Crate_Row(
+	Each: &CrateRow::Struct,
+
+	Source_Digest: &str,
+) -> Row::DerivedRowType {
+	Row::DerivedRowType {
+		Kind: Kind::DerivedKindEnum::SourceInventory,
+
+		Key: Crate_Key(&Each.Name),
+
+		Values: vec![
+			Text("RowKind", "Crate"),
+			Text("Name", &Each.Name),
+			Text("Path", &Each.Dir),
+			Text("ModulePath", &Each.SourceRoot),
+			Text("Target", Each.Lib.as_deref().unwrap_or("")),
+		],
+
+		Provenance: Provenance.to_string(),
+
+		Source_Digest: Source_Digest.to_string(),
+	}
+}
+
+/// Project one Cargo feature row.
+pub fn Feature_Row(
+	Each: &CargoFeatureRow::Struct,
+
+	Source_Digest: &str,
+) -> Row::DerivedRowType {
+	Row::DerivedRowType {
+		Kind: Kind::DerivedKindEnum::SourceInventory,
+
+		Key: Feature_Key(&Each.Crate, &Each.Name),
+
+		Values: vec![
+			Text("RowKind", "CrateFeature"),
+			Text("Crate", &Each.Crate),
+			Text("Name", &Each.Name),
+			Flag("Inline", Each.Default),
+		],
+
+		Provenance: Provenance.to_string(),
+
+		Source_Digest: Source_Digest.to_string(),
+	}
+}
+
+/// Project one Cargo target row.
+pub fn Target_Row(
+	Each: &CargoTargetRow::Struct,
+
+	Source_Digest: &str,
+) -> Row::DerivedRowType {
+	Row::DerivedRowType {
+		Kind: Kind::DerivedKindEnum::SourceInventory,
+
+		Key: Target_Key(&Each.Crate, Each.Kind.As_Str(), &Each.Name),
+
+		Values: vec![
+			Text("RowKind", &format!("Cargo{}", Each.Kind.As_Str())),
+			Text("Crate", &Each.Crate),
+			Text("Name", &Each.Name),
+			Text("Target", &Each.Path),
+		],
+
+		Provenance: Provenance.to_string(),
+
+		Source_Digest: Source_Digest.to_string(),
+	}
+}
+
 /// Publish one derived inventory snapshot through `Store::Derived::Publish::Fn`.
 pub fn Publish(
 	Store_Path: &Path,
@@ -244,6 +470,54 @@ pub fn Snapshot_From_Rows(
 				Out.Tests.push(Test_From_Row(Row)?);
 			},
 
+			"Function" => {
+				Out.Items.push(Item_From_Row(Row, ItemKind::Enum::Function)?);
+			},
+
+			"Const" => {
+				Out.Items.push(Item_From_Row(Row, ItemKind::Enum::Const)?);
+			},
+
+			"Static" => {
+				Out.Items.push(Item_From_Row(Row, ItemKind::Enum::Static)?);
+			},
+
+			"Import" => {
+				Out.Imports.push(Import_From_Row(Row)?);
+			},
+
+			"Export" => {
+				Out.Exports.push(Export_From_Row(Row)?);
+			},
+
+			"Crate" => {
+				Out.Crates.push(Crate_From_Row(Row)?);
+			},
+
+			"CrateFeature" => {
+				Out.Features.push(Feature_From_Row(Row)?);
+			},
+
+			"CargoLib" => {
+				Out.Targets.push(Target_From_Row(Row, CargoTargetKind::Enum::Lib)?);
+			},
+
+			"CargoBin" => {
+				Out.Targets.push(Target_From_Row(Row, CargoTargetKind::Enum::Bin)?);
+			},
+
+			"CargoTest" => {
+				Out.Targets.push(Target_From_Row(Row, CargoTargetKind::Enum::Test)?);
+			},
+
+			"CargoBench" => {
+				Out.Targets.push(Target_From_Row(Row, CargoTargetKind::Enum::Bench)?);
+			},
+
+			"CargoExample" => {
+				Out.Targets.push(Target_From_Row(Row, CargoTargetKind::Enum::Example)?);
+			},
+
 			Other => {
 				return Err(format!(
 					"source-inventory: derived row `{}` has unknown RowKind `{Other}`",
@@ -278,6 +552,36 @@ pub fn Declarations(
 /// Published test rows.
 pub fn Tests(Store_Path: &Path) -> Result<Vec<TestRow::Struct>, String> {
 	Ok(Read(Store_Path)?.Tests)
+}
+
+/// Published item rows.
+pub fn Items(Store_Path: &Path) -> Result<Vec<ItemRow::Struct>, String> {
+	Ok(Read(Store_Path)?.Items)
+}
+
+/// Published import rows.
+pub fn Imports(Store_Path: &Path) -> Result<Vec<ImportRow::Struct>, String> {
+	Ok(Read(Store_Path)?.Imports)
+}
+
+/// Published export rows.
+pub fn Exports(Store_Path: &Path) -> Result<Vec<ExportRow::Struct>, String> {
+	Ok(Read(Store_Path)?.Exports)
+}
+
+/// Published crate owner rows.
+pub fn Crates(Store_Path: &Path) -> Result<Vec<CrateRow::Struct>, String> {
+	Ok(Read(Store_Path)?.Crates)
+}
+
+/// Published Cargo feature rows.
+pub fn Features(Store_Path: &Path) -> Result<Vec<CargoFeatureRow::Struct>, String> {
+	Ok(Read(Store_Path)?.Features)
+}
+
+/// Published Cargo target rows.
+pub fn Targets(Store_Path: &Path) -> Result<Vec<CargoTargetRow::Struct>, String> {
+	Ok(Read(Store_Path)?.Targets)
 }
 
 /// Canonical `Hosted::Digest::Rows` digest of SourceInventory rows.
@@ -404,6 +708,90 @@ fn Test_From_Row(Row: &Row::DerivedRowType) -> Result<TestRow::Struct, String> {
 	})
 }
 
+fn Item_From_Row(
+	Row: &Row::DerivedRowType,
+
+	Item: ItemKind::Enum,
+) -> Result<ItemRow::Struct, String> {
+	Ok(ItemRow::Struct {
+		TypeID: Row.Column_Text("TypeID"),
+		Name: Row.Column_Text("Name"),
+		Crate: Row.Column_Text("Crate"),
+		Module: Row.Column_Text("Module"),
+		Path: Row.Column_Text("Path"),
+		Item,
+		Origin: Origin_Of(Row)?,
+		Language: Language_Of(Row)?,
+		Digest: Row.Column_Text("Digest"),
+		Line: Row.Column_Unsigned("Line") as u64,
+	})
+}
+
+fn Import_From_Row(Row: &Row::DerivedRowType) -> Result<ImportRow::Struct, String> {
+	Ok(ImportRow::Struct {
+		Path: Row.Column_Text("Path"),
+		Crate: Row.Column_Text("Crate"),
+		Module: Row.Column_Text("Module"),
+		Language: Language_Of(Row)?,
+		Origin: Origin_Of(Row)?,
+		Name: Row.Column_Text("Name"),
+		Source: Row.Column_Text("Target"),
+		Line: Row.Column_Unsigned("Line") as u64,
+		Digest: Row.Column_Text("Digest"),
+	})
+}
+
+fn Export_From_Row(Row: &Row::DerivedRowType) -> Result<ExportRow::Struct, String> {
+	Ok(ExportRow::Struct {
+		Path: Row.Column_Text("Path"),
+		Crate: Row.Column_Text("Crate"),
+		Module: Row.Column_Text("Module"),
+		Language: Language_Of(Row)?,
+		Origin: Origin_Of(Row)?,
+		Name: Row.Column_Text("Name"),
+		Source: Row.Column_Text("Target"),
+		Line: Row.Column_Unsigned("Line") as u64,
+		Digest: Row.Column_Text("Digest"),
+	})
+}
+
+fn Crate_From_Row(Row: &Row::DerivedRowType) -> Result<CrateRow::Struct, String> {
+	let Lib = Row.Column_Text("Target");
+
+	Ok(CrateRow::Struct {
+		Name: Row.Column_Text("Name"),
+		Dir: Row.Column_Text("Path"),
+		SourceRoot: Row.Column_Text("ModulePath"),
+		Lib: match Lib.is_empty() {
+			true => None,
+			false => Some(Lib),
+		},
+	})
+}
+
+fn Feature_From_Row(
+	Row: &Row::DerivedRowType,
+) -> Result<CargoFeatureRow::Struct, String> {
+	Ok(CargoFeatureRow::Struct {
+		Crate: Row.Column_Text("Crate"),
+		Name: Row.Column_Text("Name"),
+		Default: Row.Column_Flag("Inline").unwrap_or(false),
+	})
+}
+
+fn Target_From_Row(
+	Row: &Row::DerivedRowType,
+
+	Kind: CargoTargetKind::Enum,
+) -> Result<CargoTargetRow::Struct, String> {
+	Ok(CargoTargetRow::Struct {
+		Crate: Row.Column_Text("Crate"),
+		Name: Row.Column_Text("Name"),
+		Kind,
+		Path: Row.Column_Text("Target"),
+	})
+}
+
 fn Language_Of(Row: &Row::DerivedRowType) -> Result<Language::Enum, String> {
 	let Text_Value = Row.Column_Text("Language");
 
@@ -455,6 +843,22 @@ fn Unsigned(Name: &str, Number: u64) -> Column::DerivedColumn {
 use std::path::Path;
 
 use Carrier::Ontology::Migration::Entry::{DeclarationKind, DeclarationOrigin};
-use Carrier::Ontology::Migration::Inventory::{DeclarationRow, FileRow, Language, ModuleRow, Snapshot, TestKind, TestRow};
+use Carrier::Ontology::Migration::Inventory::{
+	CargoFeatureRow,
+	CargoTargetKind,
+	CargoTargetRow,
+	CrateRow,
+	DeclarationRow,
+	ExportRow,
+	FileRow,
+	ImportRow,
+	ItemKind,
+	ItemRow,
+	Language,
+	ModuleRow,
+	Snapshot,
+	TestKind,
+	TestRow,
+};
 
 use super::{Column, Kind, Row, Value};

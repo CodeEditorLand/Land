@@ -50,8 +50,9 @@
 //!   (`Parallel_Map`, `Parallel_Try_Map`, `Map_Outcome`, `Walk_Files` re-exported
 //!   here as thin views); `Workers` delegates to
 //!   `Hosted::Execution::Worker::Derivation_Workers`.
-//! - **Streaming raw digest.** `Raw_Digest` (the raw path behind every digest
-//!   cache miss, `Off` mode, untrusted stamp and `Verify` audit) hashes the
+//! - **Streaming raw digest.** The engine raw path (`Scan::File` raw digest)
+//!   behind every digest cache miss, `Off` mode, untrusted stamp and `Verify`
+//!   audit hashes the
 //!   file in bounded 64 KiB chunks through `Hosted::Digest::Stream::Read`; no
 //!   whole-file buffer is allocated, and the digest and byte length are
 //!   identical to `Digest::Bytes` over the same raw bytes with the same

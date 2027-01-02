@@ -59,9 +59,12 @@
 //!   (size, mtime, ctime/change time, file id, ...) is unchanged and otherwise
 //!   builds the exact raw fingerprint bytes (parallel reads, deterministic
 //!   order). `Fingerprint::Path` semantics are unchanged;
-//!   `Incremental::File_Digest_IO` is the metadata-validated SHA-256 file
-//!   digest cache used by `Digest::File`, `Certificate::Fresh`,
-//!   `FactSnapshot::Check` and `Provenance::Digest`. A cache hit returns a
+//!   the metadata stamp is `Hosted::Scan::Stamp` and the one
+//!   metadata-validated SHA-256 file-digest engine is
+//!   `Hosted::Scan::File::{Digest_With, Digest_For_Root}` (the
+//!   `Incremental::File_Digest_IO` view stays for one phase), used by
+//!   `Digest::File`, `Certificate::Fresh`, `FactSnapshot::Check` and
+//!   `Provenance::Digest`. A cache hit returns a
 //!   `Fingerprint` carrying the precomputed key; `Machine::Key_Of` returns it
 //!   directly. See `Incremental` for the trust model, bounds and fallbacks.
 //!
@@ -113,7 +116,7 @@ pub struct Key(pub String);
 
 impl Key {
 	/// Length-prefixed SHA-256 of the ordered parts; unambiguous across
-	/// concatenation.
+ 	/// concatenation, through `Hosted::Digest::Key_Parts`.
 	pub fn Of(Parts: &[&[u8]]) -> Self {
 		Key(crate::Digest::Key_Parts::Fn(Parts))
 	}
