@@ -1186,8 +1186,6 @@ const P556: &str = "Substrate/Kernel/Test/Support/Recursor.rs";
 
 const P557: &str = "Substrate/Kernel/Test/Support.rs";
 
-const P558: &str = "Substrate/Lexical/Source/Carrier.rs";
-
 const P559: &str = "Substrate/Lexical/Source/Declare/Block.rs";
 
 const P560: &str = "Substrate/Lexical/Source/Declare/Cursor.rs";
@@ -8610,17 +8608,6 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 		NewPath: None,
 
 		Origin: DeclarationOrigin::Enum::Test,
-	},
-	ModuleFileRow::Struct {
-		Path: P558,
-
-		Modules: &["BlockBody", "DeclarationBody", "TableBody"],
-
-		Classification: "NamespaceModule",
-
-		NewPath: None,
-
-		Origin: DeclarationOrigin::Enum::Authored,
 	},
 	ModuleFileRow::Struct {
 		Path: P559,

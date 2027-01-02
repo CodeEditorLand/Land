@@ -604,12 +604,6 @@ const P239: &str =
 const P240: &str =
 	"Element/Rest/Configuration/Source/Fact/Upstream/EffectClaims/Parity.rs";
 
-const P241: &str =
-	"Element/Rest/Configuration/Source/Fact/Upstream/EffectClaims/Pattern.rs";
-
-const P242: &str =
-	"Element/Rest/Configuration/Source/Fact/Upstream/EffectClaims/Syntax.rs";
-
 const P243: &str =
 	"Element/Rest/Configuration/Source/Fact/Upstream/EffectClaims.rs";
 
@@ -4189,28 +4183,6 @@ pub static FILES: &[ModuleFileRow::Struct] = &[
 		Path: P240,
 
 		Modules: &["Test"],
-
-		Classification: "NamespaceModule",
-
-		NewPath: None,
-
-		Origin: DeclarationOrigin::Enum::Authored,
-	},
-	ModuleFileRow::Struct {
-		Path: P241,
-
-		Modules: &[],
-
-		Classification: "NamespaceModule",
-
-		NewPath: None,
-
-		Origin: DeclarationOrigin::Enum::Authored,
-	},
-	ModuleFileRow::Struct {
-		Path: P242,
-
-		Modules: &[],
 
 		Classification: "NamespaceModule",
 

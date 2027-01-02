@@ -13,7 +13,7 @@
 //!
 //! - Denies promotions by exported name; a denied export leaves its whole lazy
 //!   import conversion static.
-//! - Does not propagate across files; `Promote` owns workspace caller updates.
+//! - Does not propagate across files; `Propagate` owns workspace caller updates.
 
 /// Run the checked script pass with denied promoted export names.
 ///

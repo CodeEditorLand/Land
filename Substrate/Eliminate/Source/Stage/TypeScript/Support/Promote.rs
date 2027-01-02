@@ -106,7 +106,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 					match CheckRead(
 						Source,
 						Nodes,
-						Reference.is_type() || Reference.is_value_as_type(),
+						Reference.is_type() || Reference.flags().is_value_as_type(),
 						Reference.is_write(),
 						Reference.is_read(),
 						Reference.node_id(),
@@ -255,7 +255,7 @@ pub(in crate::Stage::TypeScript) fn Fn(
 					match CheckRead(
 						Source,
 						Nodes,
-						Reference.is_type() || Reference.is_value_as_type(),
+						Reference.is_type() || Reference.flags().is_value_as_type(),
 						Reference.is_write(),
 						Reference.is_read(),
 						Reference.node_id(),

@@ -139,7 +139,7 @@ fn TryImport(
 		match Reference.is_read()
 			&& !Reference.is_write()
 			&& !Reference.is_type()
-			&& !Reference.is_value_as_type()
+			&& !Reference.flags().is_value_as_type()
 		{
 			true => {},
 

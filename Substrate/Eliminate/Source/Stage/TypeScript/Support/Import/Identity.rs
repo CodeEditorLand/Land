@@ -224,7 +224,7 @@ fn CallsOnly(
 
 		let RefSpan = Semantic.reference_span(Reference);
 
-		if Reference.is_type() || Reference.is_value_as_type() {
+		if Reference.is_type() || Reference.flags().is_value_as_type() {
 			return Err(format!(
 				"promoted function is referenced in a type position at {}",
 				At(Source, RefSpan.start as usize)
