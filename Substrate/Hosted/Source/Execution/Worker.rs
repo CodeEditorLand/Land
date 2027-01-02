@@ -205,6 +205,16 @@ pub fn Resolve_Environment(Workload: Workload, Override: Option<u64>) -> usize {
 	Resolve(Workload, Resources::Read(), Override)
 }
 
+/// Bounded worker count for incremental derivation fingerprint and digest work:
+/// the `Derivation` workload at its declared per-worker working set with the
+/// `LAND_DERIVER_WORKERS` explicit override.
+pub fn Derivation_Workers() -> usize {
+	Resolve_Environment(
+		Workload::Derivation,
+		crate::Environment::Typed::ReadLandDeriverWorkers(),
+	)
+}
+
 /// Resolve the bounded Cargo job count from an explicit profile value or
 /// `CARGO_BUILD_JOBS`.
 ///
