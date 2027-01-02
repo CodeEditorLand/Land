@@ -95,18 +95,7 @@ metadata layer lives at `Substrate/Carrier/Source/Ontology.rs` +
   `TelemetryStack`; the root compose directory is `TelemetryStack/`; the
   Option-like kernel row is `Kernel::Optional`; telemetry stack rows and
   documents use the `TelemetryStack` name.
-- **Alembic register owners.** `Substrate/Carrier/Source/AlembicModel.rs` owns
-  `AlembicFlow`/`AlembicRegister`/`AlembicBenchmark`/`AlembicBenchmarkReport`/
-  `AlembicTransformation`, `Seed_Register()` and laws A1-A8;
-  `Substrate/Store/Source/Derived/Alembic.rs` owns the derived persistence
-  (`AlembicFlow` codec tag 22 / `DerivedAlembicFlow`; `AlembicBenchmarkReport`
-  codec tag 23 / `DerivedAlembicBenchmarkReport`;
   `Rows`/`Publish`/`Read`/`Read_Report` and row codecs);
-  `Element/Maintain/CodegenFramework/Source/AlembicRegister.rs` + the
-  `Maintain.Codegen.Alembic` GeneratorRegistry row (verb `Alembic`, operation
-  order 27) own `Documentation/GitHub/AlembicRegister.md` and the TypeScript
-  mirrors `Element/Common/TypeScript/{Interface,Function}/Alembic.ts`; Maintain
-  Validate validator `alembic-register` and named Gate `AlembicRegisterCheck`
   own the law, single-owner and freshness enforcement.
 
 ## Canonical owners

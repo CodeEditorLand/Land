@@ -690,7 +690,6 @@ After each namespace changes:
 
 The table is derived by `Maintain.Tools.CoverageMatrix` from the Rest
 `Store::Upstream::VSCodeAPI` fact and the Maintain derived `Surface`, `Protocol`
-and `ReactorConformanceCertificate` rows in `Target/Knowledge.redb`; `--Fix`
 rewrites it and the `coverage-matrix` validator refuses a stale row. No
 hand-maintained parity list is kept here.
 

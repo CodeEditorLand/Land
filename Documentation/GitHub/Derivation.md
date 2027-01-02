@@ -112,8 +112,6 @@ typed value; the upstream key becomes a predecessor of the caller's key.
 | `Tools::Derive::NLSDomain`                                   | `tools.nls`                  | validator rows                                                                    |
 | `Provenance::Domain::Domain`                                 | `Maintain.Provenance`        | generated-artifact provenance manifest                                            |
 | `Derivation::RestFacts::Domain`                              | `Maintain.RestFacts`         | Rest fact snapshot with freshness prelude                                         |
-| `ContributionGraph::Derive::Domain`                          | `Maintain.ContributionGraph` | VS Code contribution graph with profile liveness                                  |
-| `Derivation::Conformance::Domain`                            | `Maintain.Conformance`       | canonical provenance certificate for the recorded Reactor conformance rows        |
 
 `Catalog::All()` lists the entries, `Catalog::Validate()` reports structural
 registry findings (including non-canonical id spelling) through the typed
@@ -149,12 +147,9 @@ instead of regenerating them. Domains without emitted artifacts
 build-only certificate (policy `BuildOnly`) emitted on request but not expected
 in the repository, so its catalog `Check` is a no-op. Convenience helpers
 (`Tools::Derive::DeriveTauriSurface`/`EmitTauriSurface`/`DeriveBuildConfig`/`DeriveNLS`,
-`ContributionGraph::Derive::{Derive,Emit}`) run on the same shared machine.
 
 The bespoke `Maintain FeatureMatrix` and `Maintain FactKeys` handlers are thin
 mappings onto `Catalog::{Emit_One,Check_One}` for their catalog rows, and
-`Maintain ContributionGraph Emit` routes through `Catalog::Emit_One`;
-`ContributionGraph Check` stays on `Gate::Check` because it also verifies the
 graph digest, schema, row counts, compiled-table digest and error findings.
 `Maintain KnowledgeDCE` keeps its owner-level handler because it exposes
 `--Profile`/`--Variant`/`--NoServices`/`--Out` and the typed stage report; its
@@ -215,14 +210,11 @@ algebra and Store/Knowledge ownership rules.
   key, dependencies, stages, inputs, outputs, findings, invariants, regen,
   policy, metadata) and every registered domain stamps it through
   `Domain::Provenance`. Artifact domains (`FactKeys`, `KnowledgeDCE`,
-  `TauriSurface`, `FeatureMatrix`, `ContributionGraph`, `Provenance`,
   `PlatformFreeze`, `Conformance`) emit a `Land.Certificate/1` certificate file;
   validator-only domains (`ServiceGraph`, `BuildConfig`, `NLS`, `RestFacts`)
   stamp `DirectiveOnly` certificates in memory. The former
   `Land.PlatformFreeze/1`, `feature-matrix/1` certificate and
   `Land.TauriSurface.certificate/1` shapes are retired.
-- `Maintain.Conformance` attests the typed
-  `Store::Derived::Kind::ReactorConformanceCertificate` rows in
   `Target/Knowledge.redb` published by the gated Mountain export test and emits
   `Certificates.certificate.json` beside the conformance sources. `Fingerprint`
   covers the canonical derived-row digest plus every `.rs` file under
@@ -237,7 +229,6 @@ algebra and Store/Knowledge ownership rules.
   Refreshing the rows still requires the gated Mountain export test
   (`LAND_CONFORMANCE_WRITE=1 cargo test -p Mountain --offline --lib --features ReactorBackend ReactorConformance -- IPC::ReactorConformance`),
   followed by
-  `cargo run -q -p Maintain -- Derivations Emit --Only Maintain.Conformance` and
   `Maintain Provenance`; `ConformanceGate` reports a stale certificate or
   inconsistent rows.
 

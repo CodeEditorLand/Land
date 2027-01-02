@@ -259,14 +259,6 @@ dependency order; there is no blanket lexical rename.
   derived table formerly named `SurfaceDescriptor` is
   `Kind::DerivedKindEnum::Container` / `Table::Derived::Container` /
   `DerivedContainer` (`Land.Derived.Container/1`, codec tag 19 unchanged).
-  Derived kinds include `SelfSolutionCertificate`
-  (`DerivedSelfSolutionCertificate`, codec tag 21, schema tag
-  `Land.Derived.SelfSolutionCertificate/1`, producer `Maintain.SelfSolution`),
-  `AlembicFlow` (`DerivedAlembicFlow`, codec tag 22, schema tag
-  `Land.Derived.AlembicFlow/2`, producer `Maintain.Codegen.Alembic`) and
-  `AlembicBenchmarkReport` (`DerivedAlembicBenchmarkReport`, codec tag 23,
-  schema tag `Land.Derived.AlembicBenchmarkReport/2`, producer
-  `Maintain.Codegen.Alembic`), so `Derived::Kind::All` has 26 kinds. Family
   tables, metadata rows, derived metadata/digest rows, shard manifests and stage
   caches are canonical typed binary LTF1 via `Tabular::Record::Codec`
   (`Encode_Value`/`Decode_Value`) and `Store::Foundation::Metadata`; legacy JSON
@@ -290,45 +282,23 @@ The canonical framework models live in `Substrate/Carrier/Source/`:
   `ContainerCapacity`, `ContainerBudget`, `ContainerQuota`, `ContainerCost`,
   `ContainerScoreRow`.
 - `LawModel.rs`: the closed law registry
-  `LawFamily::Enum { Carrier, Graph, Nesting, Alembic }`, `LawKind::Enum` with
   36 closed laws: `C1`-`C6` (Carrier), `L1`-`L14` (Graph/Container), `N1`-`N8`
-  (Nesting) and `A1`-`A8` (Alembic: semantic preservation, canonical
   restatement, reuse maximality, genetic-distance minimality and their
   companions), `LawFields::Struct { Law, Holds, Witness }`, `LawSubject`,
   `LawRow = Container<LawSubject>`, `LawViolation`,
   `Hold_Law`/`Violate_Law`/`Evaluate_Law`/`Evaluate_Law_Rows`/ `Law_Coverage` (a
   `ContainerCoverage`).
-- `AlembicModel.rs`: the canonical Alembic owner:
-  `AlembicFlow = Container<AlembicFlowSubject>`, `AlembicRegister`,
-  `AlembicBenchmark`/`AlembicBenchmarkReport = Container<AlembicBenchmarkReportKind>`,
-  `AlembicTransformation`, `Seed_Rows`/`Seed_Register`, and Alembic laws A1-A8.
   Benchmark units: Travel = reused realizations / possible contexts;
   GeneticDistance = divergent or duplicated concepts / total concepts; Reuse =
   flows with reuse links / flows; 1 flow = 1 C measured through
   `ContainerMeasure`/`ContainerRatio`. The three Kind markers
-  (`AlembicFlowSubject`, `AlembicRegisterKind`, `AlembicBenchmarkReportKind`)
   are registered in `Ontology::KindSeed`; behavior contracts live in
-  `Substrate/Carrier/Test/Alembic.rs` + `Test/Alembic/**`. Persistence:
-  `Store::Derived::Alembic` (`Substrate/Store/Source/Derived/Alembic.rs`)
-  projects the register into typed `AlembicFlow` (codec tag 22, table
-  `DerivedAlembicFlow`) and `AlembicBenchmarkReport` (codec tag 23, table
-  `DerivedAlembicBenchmarkReport`) rows through
   `Rows`/`Publish`/`Read`/`Read_Report`/`Flow_Row`/`Report_Row`/
   `Flow_From_Row`/`Report_From_Row`/`Register_From_Rows`/`Report_From_Rows`/
   `Encode_Relation`/`Decode_Relation`, and
-  `Substrate/Store/Test/Derived/alembic_register_round_trip.rs` proves the
   publish/read round trip and laws. Generation:
-  `CodegenFramework::AlembicRegister`
-  (`Element/Maintain/CodegenFramework/Source/AlembicRegister.rs`) renders
-  `Documentation/GitHub/AlembicRegister.md`,
-  `Element/Common/TypeScript/Interface/Alembic.ts` and
-  `Element/Common/TypeScript/Function/Alembic.ts`; the
-  `Maintain.Codegen.Alembic` GeneratorRegistry row (verb `Alembic`, operation
   order 27, `CodegenCheck` gate) writes them and they are generated, never
-  hand-edited. Enforcement: Maintain Validate validator `alembic-register`
-  (Alembic laws A1-A8, benchmark validation/alignment, disjoint-set ratio
   additivity, measure/benchmark/report equality, single-owner scan and
-  projection freshness) plus named Gate `AlembicRegisterCheck`; the closed law
   registry stays 36 laws (`C1`-`C6` + `L1`-`L14` + `N1`-`N8` + `A1`-`A8`).
 - `ContractModel.rs`: closed-family and registry contract coverage:
   `Contract_Required_Laws`, `Closed_Family_Contract_Rows`,
@@ -506,14 +476,9 @@ The canonical framework models live in `Substrate/Carrier/Source/`:
   47 profiles, 47 profile routes, 17 overlays and 10 shell variants from
   `Common::Domain::Route::{Profiles,Overlays,Routes}` + `RouteShell::Table` (no
   legacy hand mirrors). `Maintain.Codegen.Framework`
-  (`Element/Maintain/CodegenFramework/Source/Framework.rs`,
   `GeneratorRegistry::Generator::Generators::Fn()` row `Maintain.Codegen.Framework`) renders
-  `Documentation/GitHub/FrameworkRegister.md` from
   `Carrier::Ontology::Framework::Seed_Descriptors` (validated by
-  `Validate_Register`, rendered through `CodegenFramework::Framework::Render`);
   the rendered doc is generated and must equal that renderer, and Maintain
-  Validate validator `framework-register` enforces the framework-register laws;
-  the VerificationMatrix row is `contract.framework-register`;
   `RouteShell::Fallback`/`Fallback_Shells`/`Fallback_Route` are functions
   projecting `Table`. Domain projections:
   `Element/Common/Configuration/Source/Surface/Functionality.rs`
@@ -530,8 +495,6 @@ root compose directory is `TelemetryStack/`; the Option-like kernel row is
 ## Self-solution fixed point
 
 Land is an exact solution of itself: `S ≅ Realize(SystemDescriptor(S))`. The
-canonical owner is `Carrier::Ontology::SelfSolution` at
-`Substrate/Carrier/Source/Ontology/SelfSolution.rs` + `SelfSolution/**` (19
 files), re-exported by `Carrier::*`, `Common::Notice::*` and
 `Common::Ontology::*`. Its Container rows and Kinds are `System`/`SystemKind`/
 `SystemRow`, `SystemDescriptor`/`SystemDescriptorKind`/`SystemDescriptorRow`,
@@ -547,7 +510,6 @@ Fulfillment, Exactness), `Evidence` + closed `EvidenceFamily` (Source,
 Descriptor, Realization, Projection, Digest, Gate, Validator, Test, Relation,
 Coverage, Fulfillment, Placeholder), `SolutionScope` (canonical `Scope` row with
 `ScopeKind`/`ScopeRow`/`RequiredContainer`; aliased `SolutionScope` to avoid the
-channel `Scope = String` alias), `SelfSolutionRegister` and `ExactnessReport`.
 It reuses `ConnectorModel::Projection` (extended `ProjectionKind`: Node,
 BuildArtifact, VM, Test, Configuration; `ProjectionFields`: Realization,
 Idempotent), `ContainerCoverage`/ `ContainerFulfillment` measurement rows, and
@@ -574,9 +536,6 @@ coverage 17/17, fulfillment 0/17, fixed point Equivalent=true / Stable=false,
 one explicit Deferred residual gap `Placeholder:Scope:Land:Verification`, VS
 Code Rust/Node parity 10/10, six conformance rows hold, and Exact=false until
 task-190. `Maintain Validate` validator `self-solution`
-(`Element/Maintain/Configuration/Source/Validate/Check/Self_Solution.rs`) and
-Gate `SelfSolutionCheck`
-(`Element/Maintain/Configuration/Source/Gate/Check/Surface/Self_Solution_Check.rs`)
 enforce the laws; the VerificationMatrix row is `contract.self-solution`.
 Follow-ups: task-187 (TS projection), task-188 (Store::Derived/Derivation
 catalog), task-189/190, task-113. Fixed-point runtime verification is deferred
@@ -584,7 +543,6 @@ with the rest of the verification phase
 (`cargo check -p Carrier --offline -j 2`,
 `cargo test -p Carrier --offline -j 2`,
 `Maintain Validate --Only self-solution`,
-`Maintain Gate --Only SelfSolutionCheck`).
 
 ## Conversion and naming policy
 

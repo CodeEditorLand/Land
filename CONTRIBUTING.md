@@ -303,7 +303,6 @@ cargo run -q -p Maintain -- Gate
 
 The remaining freshness and tooling commands (`Facts --Check`,
 `KnowledgeDCE --Check`, `FactKeys --Check`, `ServiceGraph`,
-`Provenance --Check`, `FeatureMatrix --Check`, `ContributionGraph Check`,
 `Tools TauriSurface Verify`, ...) and the generator commands are documented in
 [`Documentation/GitHub/ContinuousIntegration.md`](Documentation/GitHub/ContinuousIntegration.md).
 
