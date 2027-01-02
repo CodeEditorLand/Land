@@ -4,8 +4,9 @@
 //!
 //! - `Struct` is the typed view over the `GeneratedArtifact` fact family rows
 //!   of one source file carrying a generated header: `Path`, optional header
-//!   `Owner` (producer/generator text), optional `Marker` line, `Crate`,
-//!   `Language`, `Origin`, `Line` and `Digest`.
+//!   `Owner` (producer/generator text), optional `Marker` line, optional
+//!   `Source` path and `Regenerate` command lines, `Crate`, `Language`,
+//!   `Origin`, `Line` and `Digest`.
 //!
 //! ## Limits
 //!
@@ -23,6 +24,12 @@ pub struct Struct {
 
 	/// Header marker line text.
 	pub Marker: Option<String>,
+
+	/// Declared source path text when the header names one.
+	pub Source: Option<String>,
+
+	/// Declared regeneration command text when the header names one.
+	pub Regenerate: Option<String>,
 
 	/// Owning crate name.
 	pub Crate: String,

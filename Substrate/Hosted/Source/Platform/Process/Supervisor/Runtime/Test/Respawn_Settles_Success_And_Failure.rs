@@ -104,7 +104,7 @@ async fn Fn() {
 					Success: false,
 					Message,
 					..
-				} if Message == "rebuild boom"
+				} if Message.as_str() == "rebuild boom"
 			)
 		})
 	})

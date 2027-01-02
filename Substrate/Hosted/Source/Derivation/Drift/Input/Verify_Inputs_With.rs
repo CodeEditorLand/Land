@@ -71,9 +71,8 @@ where
 						))
 					},
 
-					Some(Ok((SHA, Bytes))) => {
-						let Same = SHA == Row.SHA256
-							&& (Row.Bytes == 0 || Row.Bytes == Bytes);
+				Some(Ok((SHA, Bytes))) => {
+					let Same = Row_State::Same_Row(Row, &SHA, Bytes);
 
 						if !Same {
 							Local.push(Finding::New(
@@ -132,6 +131,7 @@ where
 use std::path::Path;
 
 use crate::Certificate::DigestRow;
+use crate::Certificate::Row_State;
 
 use super::super::Finding::{Kind::Enum as Kind, Struct as Finding};
 use super::Digest_Row::Fn as Digest_Row;

@@ -109,7 +109,7 @@ pub struct Row {
 macro_rules! row {
 
 	(
-		$Name:literal | $Symbol:ident | $Owner:literal | $Kind:ident | $Default:literal |
+		$Name:literal | $Symbol:ident | $Owner:literal | $Kind:ident | $Default:tt |
 		$Scope:ident | [$($Allowed:literal),* $(,)?] | $Docs:literal |
 		[$($Site:literal),* $(,)?]
 	) => {
@@ -2149,10 +2149,10 @@ pub fn Rows() -> &'static [Row] {
 				| ReadRequire
 				| "Mountain"
 				| Integer
-				| "20"
+				| { crate::Environment::Toolchain::Requirement::Node_Minimum_Text }
 				| Build
 				| []
-				| "Require version value for the Mountain build profile."
+				| "Runtime Node minimum major for the bundled extension host; 20 by default, Require overrides."
 				| []
 		),
 		row!(

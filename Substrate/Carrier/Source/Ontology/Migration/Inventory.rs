@@ -57,6 +57,22 @@ pub mod AnchorKind;
 
 pub mod Anchor;
 
+pub mod Tier;
+
+pub mod Feature;
+
+pub mod RoutePreset;
+
+pub mod IpcRoute;
+
+pub mod RestPreset;
+
+pub mod RestProjection;
+
+pub mod NoticeKind;
+
+pub mod DocAnchor;
+
 pub mod FactFamily;
 
 pub mod FactRow;

@@ -14,6 +14,9 @@
 //!   with one total deadline.
 //! - `Requirement`: `Any`, `Exact`, `Minimum` and `Channel`; satisfaction is a
 //!   pure function of the observed version text.
+//! - `Requirement::Node_Minimum` is the one runtime Node warning floor
+//!   (`Minimum("20")`, `Require` override); build requirements stay with
+//!   `Maintain::Dependency::Toolchain`.
 //! - `Diagnostic`: typed codes (`toolchain.executable.missing`,
 //!   `toolchain.probe.failed`, `toolchain.version.mismatch`,
 //!   `toolchain.override.invalid`) with `Hosted::Diagnostic::Severity`.

@@ -52,9 +52,6 @@ use crate::Execution::{
 
 use crate::Scan::Stamp::Stamp;
 
-const SKIP_DIRECTORIES: &[&str] =
-	&["Target", "target", "node_modules", ".git", "bin", "obj", "dist", "out"];
-
 #[derive(serde::Serialize, serde::Deserialize)]
 struct Directory_Payload {
 	Manifest: String,
@@ -78,7 +75,7 @@ fn Files_Of(Base: &Path) -> Result<Vec<(String, PathBuf)>, String> {
 
 		Suffixes: &[],
 
-		Skip_Directories: SKIP_DIRECTORIES,
+		Skip_Directories: super::Policy::Tree_Digest.Skip_Directories(),
 
 		Skip_Directory_Prefix: &[],
 

@@ -78,6 +78,10 @@ pub mod Metrics;
 
 pub mod Options;
 
+pub mod Policies;
+
+pub use Policies::Policy;
+
 pub mod Size;
 
 pub mod Stamp;
