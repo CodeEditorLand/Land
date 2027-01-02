@@ -46,7 +46,7 @@
 //!   one tab-free `key=value` diagnostic line.
 //! - `Metrics::Shared` is the one process-local snapshot holder for the latest
 //!   completed scan's `Stats::FactScanStatsRow`; Rest's fact scan records into
-//!   it and Maintain's `Performance::Metrics::Process_Sample` reads it when no
+//!   it and Maintain's `Performance::Metrics::Sample::Process::Fn` reads it when no
 //!   explicit scan statistics are supplied.
 //! - This owner is storage-agnostic: it owns the content-addressed key, the
 //!   record identity envelope, the collector version, the cross-process lock,
