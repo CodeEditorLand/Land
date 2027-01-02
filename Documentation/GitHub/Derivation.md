@@ -110,7 +110,6 @@ typed value; the upstream key becomes a predecessor of the caller's key.
 | `Tools::Derive::TauriSurfaceDomain`                          | `tools.tauri-surface`        | certificate + rendered files                                                      |
 | `Tools::Derive::BuildConfigDomain`                           | `tools.build-config`         | validator rows                                                                    |
 | `Tools::Derive::NLSDomain`                                   | `tools.nls`                  | validator rows                                                                    |
-| `Provenance::Domain::Domain`                                 | `Maintain.Provenance`        | generated-artifact provenance manifest                                            |
 | `Derivation::RestFacts::Domain`                              | `Maintain.RestFacts`         | Rest fact snapshot with freshness prelude                                         |
 
 `Catalog::All()` lists the entries, `Catalog::Validate()` reports structural
@@ -120,8 +119,8 @@ registry findings (including non-canonical id spelling) through the typed
 `DerivedGenerationRegistry` rows with those tables through
 `Registry::Ledger_Findings`, and `Registry::Projection::Rows()` publishes that
 derived ledger projection. There is no catalog JSON document: the typed
-`Registry::Ledger::Fn()` view and the provenance manifest (`Provenance`) are the
-canonical metadata owners. `Catalog::Run_All(&Machine, &Root)` derives every
+`Registry::Ledger::Fn()` view is the canonical metadata owner; the provenance
+manifest is an in-memory digest helper only and is not persisted. `Catalog::Run_All(&Machine, &Root)` derives every
 domain, and `Catalog::Shared_Machine()` returns a process-wide machine carrying
 the `Facts::Prelude` so memoization survives across calls. Every row also
 carries `Emit` and `Check` function pointers:

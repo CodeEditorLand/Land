@@ -211,32 +211,6 @@ macro_rules! Define_Derived_Kind_Table {
 				],
 				Slots: ContextShape
 			},
-			ProvenanceLedger {
-				Doc: "Provenance manifest entries over the generation ledger.",
-				Producer: "Maintain.Provenance",
-				Tag: 10,
-				Columns: [
-					Text("Certificate"),
-					Text("Digest"),
-					Text("Domain"),
-					Text("Generator"),
-					Text("ID"),
-					Text("Input"),
-					TextList("Inputs"),
-					Text("Key"),
-					Text("Kind"),
-					Text("Ledger"),
-					Text("Machine"),
-					Unsigned("Order"),
-					TextList("Outputs"),
-					Text("Policy"),
-					Text("Producer"),
-					Text("Regen"),
-					Text("Schema"),
-					Text("Version")
-				],
-				Slots: MeasuredShape
-			},
 			IdentifierVocabulary {
 				Doc: "Store-backed VS Code identifier vocabulary rows (command, menu, keybinding, view, configuration, context and status-bar identifiers); the compile-time folded `LanguageID` enum is not stored.",
 				Producer: "Maintain.Codegen.Identity",
