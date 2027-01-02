@@ -35,7 +35,8 @@ pub fn Fn(Manifest: &Value) -> Result<ManifestFacts, Refusal> {
 
 use serde_json::Value;
 
-use super::ManifestFacts::Struct as ManifestFacts;
-use super::Validate_Field::Fn as Validate_Field;
-
+use super::{
+	ManifestFacts::Struct as ManifestFacts,
+	Validate_Field::Fn as Validate_Field,
+};
 use crate::ExtensionCompatibility::Answer::Refusal::Enum as Refusal;

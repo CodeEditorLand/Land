@@ -5,8 +5,8 @@
 //! - `Scan::Cache::Collect_After_Write` MUST keep a valid-envelope
 //!   wrong-payload entry (`Kept = 1`, no file or invalid evictions,
 //!   `Bounds.Corrupt_Removed = 0`) and count it in `Gc_Kept` without growing
-//!   `Gc_Removed`; the next read MUST treat it as a persisted miss, heal it
-//!   and persist the healed value.
+//!   `Gc_Removed`; the next read MUST treat it as a persisted miss, heal it and
+//!   persist the healed value.
 
 /// Collection keeps a wrong-payload entry until a read heals it.
 #[test]

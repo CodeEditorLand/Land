@@ -1,4 +1,5 @@
-//! Hosted::Test::StageCache::Record::RecordRefusesAMarkerFromAnotherIdentity: foreign-identity marker refused
+//! Hosted::Test::StageCache::Record::RecordRefusesAMarkerFromAnotherIdentity:
+//! foreign-identity marker refused
 //!
 //! ## Contract
 //!
@@ -14,9 +15,17 @@ fn Fn() {
 
 	let Manager = crate::Harness::ManagerOf::Fn(&Root);
 
-	let Identity = crate::Harness::IdentityOf::Fn("generator/1", "input-a", "configuration-a");
+	let Identity = crate::Harness::IdentityOf::Fn(
+		"generator/1",
+		"input-a",
+		"configuration-a",
+	);
 
-	let Other = crate::Harness::IdentityOf::Fn("generator/1", "input-b", "configuration-a");
+	let Other = crate::Harness::IdentityOf::Fn(
+		"generator/1",
+		"input-b",
+		"configuration-a",
+	);
 
 	let Marker = crate::Harness::MarkerOf::Fn(
 		&Other,
@@ -33,12 +42,7 @@ fn Fn() {
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
-use Hosted::Cache::Manager::Manager;
-use Hosted::Stage::Cache::{
-	Files_Current,
-	Identity,
-	Marker,
-	Output,
-	Probe,
-	Record,
+use Hosted::{
+	Cache::Manager::Manager,
+	Stage::Cache::{Files_Current, Identity, Marker, Output, Probe, Record},
 };

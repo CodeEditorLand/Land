@@ -26,9 +26,14 @@ unsafe extern "system" {
 		hProcess: *mut std::ffi::c_void,
 	) -> i32;
 
-	pub(in crate::Platform::Process) fn TerminateJobObject(hJob: *mut std::ffi::c_void, uExitCode: u32) -> i32;
+	pub(in crate::Platform::Process) fn TerminateJobObject(
+		hJob: *mut std::ffi::c_void,
+		uExitCode: u32,
+	) -> i32;
 
-	pub(in crate::Platform::Process) fn CloseHandle(hObject: *mut std::ffi::c_void) -> i32;
+	pub(in crate::Platform::Process) fn CloseHandle(
+		hObject: *mut std::ffi::c_void,
+	) -> i32;
 
 	pub(in crate::Platform::Process) fn GetLastError() -> u32;
 
@@ -40,8 +45,10 @@ unsafe extern "system" {
 		dwProcessId: u32,
 	) -> *mut std::ffi::c_void;
 
-	pub(in crate::Platform::Process) fn TerminateProcess(hProcess: *mut std::ffi::c_void, uExitCode: u32)
-	-> i32;
+	pub(in crate::Platform::Process) fn TerminateProcess(
+		hProcess: *mut std::ffi::c_void,
+		uExitCode: u32,
+	) -> i32;
 
 	pub(in crate::Platform::Process) fn WaitForSingleObject(
 		hHandle: *mut std::ffi::c_void,
@@ -89,5 +96,6 @@ unsafe extern "system" {
 		lppe: *mut super::Types::Process_Entry::Struct,
 	) -> i32;
 
-	pub(in crate::Platform::Process) fn GetCurrentProcess() -> *mut std::ffi::c_void;
+	pub(in crate::Platform::Process) fn GetCurrentProcess()
+	-> *mut std::ffi::c_void;
 }

@@ -6,8 +6,8 @@
 //!   `TargetPlatform` spelling, derived from compile-time
 //!   `Hosted::Platform::{OS, Arch}`.
 //! - `Is_Safe_Registry_Segment::Fn(&str) -> bool`: one safe registry path
-//!   segment (non-empty, not a dot segment, ASCII alphanumerics plus `-_.+`,
-//!   at most 128 bytes).
+//!   segment (non-empty, not a dot segment, ASCII alphanumerics plus `-_.+`, at
+//!   most 128 bytes).
 //! - `Preferred_Platform::Fn(Wanted) -> String`: a requested target platform
 //!   normalised to lowercase; empty, `undefined`, `unknown` or unsafe values
 //!   fall back to the host platform.

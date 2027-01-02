@@ -9,9 +9,8 @@ fn Fn() {
 
 	let PID = Child.id();
 
-	let Lease =
-		Lease::Attach(PID, Policy::Owned, Duration::from_millis(100))
-			.expect("owned lease attaches");
+	let Lease = Lease::Attach(PID, Policy::Owned, Duration::from_millis(100))
+		.expect("owned lease attaches");
 
 	assert!(Lease.Is_Enforced());
 
@@ -40,9 +39,10 @@ fn Fn() {
 
 use std::time::Duration;
 
-use crate::Platform::Process::Ownership::Lease::Struct as Lease;
-use crate::Platform::Process::Ownership::Policy::Enum as Policy;
-
+use crate::Platform::Process::Ownership::{
+	Lease::Struct as Lease,
+	Policy::Enum as Policy,
+};
 #[cfg(windows)]
 use super::{
 	Tree_Marker_Script::Fn as Tree_Marker_Script,

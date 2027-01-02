@@ -13,7 +13,9 @@
 
 #[path = "Languages/Get_All.rs"]
 pub mod Get_All;
+
 #[path = "Languages/Get_Encoded_Language_ID.rs"]
 pub mod Get_Encoded_Language_ID;
+
 #[path = "Languages/Get_Languages.rs"]
 pub mod Get_Languages;

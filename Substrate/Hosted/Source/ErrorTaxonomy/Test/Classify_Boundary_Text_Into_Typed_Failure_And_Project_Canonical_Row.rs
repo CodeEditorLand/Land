@@ -32,10 +32,7 @@ fn Fn() {
 
 	assert_eq!(Prefixed.Code, "common.transport.timeout");
 
-	assert_eq!(
-		Prefixed.Message,
-		"common.transport.timeout: deadline reached"
-	);
+	assert_eq!(Prefixed.Message, "common.transport.timeout: deadline reached");
 
 	let Fallback = Map_Error::Fn::<(), std::fmt::Error>(
 		Err(std::fmt::Error),
@@ -54,14 +51,12 @@ fn Fn() {
 
 	assert_eq!(Unknown.Code, UnknownCode::Const);
 
-	assert_eq!(
-		Unknown.Raw.as_deref(),
-		Some("something entirely unexpected")
-	);
+	assert_eq!(Unknown.Raw.as_deref(), Some("something entirely unexpected"));
 }
 
-use super::super::Boundary::Map_Error;
-use super::super::Boundary::Map_Result;
-use super::super::Failure;
-use super::super::Lookup::UnknownCode;
-use super::super::Vocabulary::Category::Enum as Category;
+use super::super::{
+	Boundary::{Map_Error, Map_Result},
+	Failure,
+	Lookup::UnknownCode,
+	Vocabulary::Category::Enum as Category,
+};

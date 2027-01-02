@@ -13,5 +13,6 @@
 
 #[path = "Encryption/Decrypt.rs"]
 pub mod Decrypt;
+
 #[path = "Encryption/Encrypt.rs"]
 pub mod Encrypt;

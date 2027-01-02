@@ -42,5 +42,4 @@ impl super::Struct {
 	}
 }
 
-use super::super::Lookup::Find;
-use super::super::Lookup::Unknown;
+use super::super::Lookup::{Find, Unknown};

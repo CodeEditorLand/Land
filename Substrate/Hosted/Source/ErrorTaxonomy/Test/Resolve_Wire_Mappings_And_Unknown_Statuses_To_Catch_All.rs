@@ -5,7 +5,11 @@ fn Fn() {
 	let mut Tauri_Codes = BBTreeSet::new();
 
 	for Each in Table::Const {
-		assert!(Find::Fn(gRPC_Fallback::Fn(Each.gRPC)).is_some(), "{}", Each.Code);
+		assert!(
+			Find::Fn(gRPC_Fallback::Fn(Each.gRPC)).is_some(),
+			"{}",
+			Each.Code
+		);
 
 		assert_eq!(
 			From_gRPC::Fn(Each.gRPC).Code,
@@ -51,12 +55,8 @@ fn Fn() {
 
 use bbtree::unsync::BBTreeSet;
 
-use super::super::Entry::Table;
-use super::super::Lookup::Classify;
-use super::super::Lookup::Find;
-use super::super::Lookup::UnknownCode;
-use super::super::Wire::From_HTTP;
-use super::super::Wire::From_RPC;
-use super::super::Wire::From_Tauri;
-use super::super::Wire::From_gRPC;
-use super::super::Wire::gRPC_Fallback;
+use super::super::{
+	Entry::Table,
+	Lookup::{Classify, Find, UnknownCode},
+	Wire::{From_HTTP, From_RPC, From_Tauri, From_gRPC, gRPC_Fallback},
+};

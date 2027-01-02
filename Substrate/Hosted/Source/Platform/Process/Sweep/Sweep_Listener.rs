@@ -2,13 +2,7 @@
 
 /// Discovers listeners on `Port`, verifies each against `Expected`, and
 /// terminates only verified `Stale` owners.
-pub fn Fn(
-	Port: u16,
-
-	Expected: &Expected,
-
-	Grace: Duration,
-) -> Sweep_Report {
+pub fn Fn(Port: u16, Expected: &Expected, Grace: Duration) -> Sweep_Report {
 	let Self_PID = std::process::id();
 
 	let Ignore_Case = cfg!(windows);
@@ -44,12 +38,16 @@ pub fn Fn(
 
 use std::time::Duration;
 
-use crate::Platform::Process::Native::Is_Alive::Fn as Is_Alive;
-use crate::Platform::Process::Native::Observe::Fn as Observe;
-use crate::Platform::Process::Native::Terminate_Tree::Fn as Terminate_Tree;
-use crate::Platform::Process::Verify::Classify::Fn as Classify;
-use crate::Platform::Process::Verify::Expected::Struct as Expected;
-
-use super::Listener_PIDs::Fn as Listener_PIDs;
-use super::Sweep_Candidate::Struct as Sweep_Candidate;
-use super::Sweep_Report::Struct as Sweep_Report;
+use crate::Platform::Process::{
+	Native::{
+		Is_Alive::Fn as Is_Alive,
+		Observe::Fn as Observe,
+		Terminate_Tree::Fn as Terminate_Tree,
+	},
+	Verify::{Classify::Fn as Classify, Expected::Struct as Expected},
+};
+use super::{
+	Listener_PIDs::Fn as Listener_PIDs,
+	Sweep_Candidate::Struct as Sweep_Candidate,
+	Sweep_Report::Struct as Sweep_Report,
+};

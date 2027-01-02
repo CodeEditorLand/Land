@@ -1,10 +1,10 @@
-//! Hosted::Test::Scan::Cache::Source::SourceOfTracksFileStampChanges: cache source label tracks file stamp changes
+//! Hosted::Test::Scan::Cache::Source::SourceOfTracksFileStampChanges: cache
+//! source label tracks file stamp changes
 //!
 //! ## Contract
 //!
 //! - `Scan::Cache::Source_Of` MUST return the same source label for an
-//!   unchanged file stamp and a different label after the file content
-//!   changes.
+//!   unchanged file stamp and a different label after the file content changes.
 
 /// `Scan::Cache::Source_Of` labels a file stamp and changes when the file
 /// changes.

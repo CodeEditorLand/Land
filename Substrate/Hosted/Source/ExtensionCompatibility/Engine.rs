@@ -8,8 +8,8 @@
 //!   `ProductVersionUnparseable`, `EngineRangeNotSpecific`, `EngineMismatch`).
 //! - `Engine_Range_Allows_At::Fn` and `Engine_Range_Allows::Fn`: boolean forms
 //!   mirroring VS Code's `isEngineValid` range semantics (`*`, caret, `>=`,
-//!   wildcards, specificity, the `<1.0.0` rule and the
-//!   `-YYYYMMDD[HH[MM]]` product-date suffix).
+//!   wildcards, specificity, the `<1.0.0` rule and the `-YYYYMMDD[HH[MM]]`
+//!   product-date suffix).
 //! - `Evaluate_Engine_At::Fn(Engines, ProductVersion, ProductDate) ->
 //!   Compatibility`, `Is_Engine_Compatible_At::Fn` and
 //!   `Is_Engine_Compatible::Fn`: evaluate a manifest `engines` object; an empty

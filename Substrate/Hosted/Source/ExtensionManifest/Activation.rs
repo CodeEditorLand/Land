@@ -8,8 +8,8 @@
 //!   `onLanguage:` only with a language `configuration`, `onView:`,
 //!   `onTerminalProfile:`, `onAuthenticationRequest:`, `onWalkthrough:`,
 //!   `onCustomEditor:`, `onNotebookSerializer:`, `onRenderer:`, chat and
-//!   language-model generators, and the rest of
-//!   `Generator_Sections::Const`); events are sorted and deduplicated.
+//!   language-model generators, and the rest of `Generator_Sections::Const`);
+//!   events are sorted and deduplicated.
 //! - `Normalized_Activation_Events::Fn(<ID>, &Value, &[String]) -> Vec<String>`
 //!   is the sorted union of the declared events (with `onUri` rewritten to
 //!   `onUri:<lowercase extension id>`) and the implicit events; both are empty

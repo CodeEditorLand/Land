@@ -32,6 +32,5 @@ pub(super) fn Fn(Process: *mut std::ffi::c_void) -> Option<u64> {
 	File_Time_To_Unix_Millis(Raw)
 }
 
-use super::Kernel32::GetProcessTimes;
-use super::Types::File_Time::Struct as File_Time;
+use super::{Kernel32::GetProcessTimes, Types::File_Time::Struct as File_Time};
 use crate::Platform::Process::Native::File_Time_To_Unix_Millis::Fn as File_Time_To_Unix_Millis;

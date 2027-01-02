@@ -54,5 +54,4 @@ pub fn Fn() -> String {
 	Output
 }
 
-use super::super::Entry::Table;
-use super::super::Lookup::UnknownCode;
+use super::super::{Entry::Table, Lookup::UnknownCode};

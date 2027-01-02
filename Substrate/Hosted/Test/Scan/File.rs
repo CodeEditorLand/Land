@@ -4,21 +4,20 @@
 //!
 //! - `DigestDerivesFromCachedTextAndTextRefusesInvalidUTF8`: digest derives
 //!   from cached text and invalid UTF-8 is refused.
-//! - `DigestTextAndParsedReuseStampCache`: digest, text and parsed stamp
-//!   cache reuse and invalidation.
+//! - `DigestTextAndParsedReuseStampCache`: digest, text and parsed stamp cache
+//!   reuse and invalidation.
 //! - `FileReaderErrorsPreserveIoKind`: reader errors preserve the IO error
 //!   kind.
 //! - `LargeFileDigestCacheInvalidatesAndStreamErrorIsReported`: large-file
 //!   digest cache invalidation and stream error reporting.
-//! - `LargeFileDigestStreamsThroughBoundedChunks`: large and empty file
-//!   digest through bounded streaming.
+//! - `LargeFileDigestStreamsThroughBoundedChunks`: large and empty file digest
+//!   through bounded streaming.
 //! - `LargeTextReaderParsesPooledJSONAndInvalidates`: large pooled JSON text,
 //!   parsed metadata and invalidation.
 //!
 //! ## Limits
 //!
-//! - Nothing at this level: declaration file; each child owns its own
-//!   contract.
+//! - Nothing at this level: declaration file; each child owns its own contract.
 
 #[path = "File/DigestDerivesFromCachedTextAndTextRefusesInvalidUTF8.rs"]
 pub mod DigestDerivesFromCachedTextAndTextRefusesInvalidUTF8;

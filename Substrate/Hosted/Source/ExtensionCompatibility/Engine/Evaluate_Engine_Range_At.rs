@@ -54,10 +54,12 @@ pub fn Fn(
 	}
 }
 
-use super::Parse::Engine_Range_Matches::Fn as Engine_Range_Matches;
-use super::Parse::Parse_Engine_Range::Fn as Parse_Engine_Range;
-use super::Parse::Parse_Product_Date::Fn as Parse_Product_Date;
-
-use crate::ExtensionCompatibility::Answer::Compatibility::Enum as Compatibility;
-use crate::ExtensionCompatibility::Answer::Refusal::Enum as Refusal;
-use crate::ExtensionCompatibility::Version::Parse_Version_Core::Fn as Parse_Version_Core;
+use super::Parse::{
+	Engine_Range_Matches::Fn as Engine_Range_Matches,
+	Parse_Engine_Range::Fn as Parse_Engine_Range,
+	Parse_Product_Date::Fn as Parse_Product_Date,
+};
+use crate::ExtensionCompatibility::{
+	Answer::{Compatibility::Enum as Compatibility, Refusal::Enum as Refusal},
+	Version::Parse_Version_Core::Fn as Parse_Version_Core,
+};

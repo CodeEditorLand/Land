@@ -5,5 +5,4 @@ pub fn Fn(Code: &str) -> Option<&'static Struct> {
 	Table::Const.iter().find(|Each| Each.Code == Code)
 }
 
-use super::super::Entry::Struct;
-use super::super::Entry::Table;
+use super::super::Entry::{Struct, Table};

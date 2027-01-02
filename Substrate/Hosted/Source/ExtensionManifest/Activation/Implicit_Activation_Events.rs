@@ -95,7 +95,9 @@ pub fn Fn(Manifest: &Value) -> Vec<String> {
 
 use serde_json::Value;
 
-use super::super::Raw::Array::Fn as Array;
-use super::super::Raw::Event_Strings::Fn as Event_Strings;
-use super::super::Raw::Runnable::Fn as Runnable;
-use super::super::Raw::Text::Fn as Text;
+use super::super::Raw::{
+	Array::Fn as Array,
+	Event_Strings::Fn as Event_Strings,
+	Runnable::Fn as Runnable,
+	Text::Fn as Text,
+};

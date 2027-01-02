@@ -37,19 +37,24 @@ fn Fn() {
 	let (_, Outcome) = Parse_And_Resolve("ext", &Value, &Request);
 
 	assert!(
-		Outcome.Refusals().iter().any(|Each| {
-			matches!(Each, Refusal::PlatformMismatch { .. })
-		})
+		Outcome
+			.Refusals()
+			.iter()
+			.any(|Each| { matches!(Each, Refusal::PlatformMismatch { .. }) })
 	);
 
-	assert!(Outcome.Refusals().iter().any(|Each| {
-		matches!(Each, Refusal::ProposalNotGranted { .. })
-	}));
+	assert!(
+		Outcome
+			.Refusals()
+			.iter()
+			.any(|Each| { matches!(Each, Refusal::ProposalNotGranted { .. }) })
+	);
 
 	assert!(
-		Outcome.Refusals().iter().any(|Each| {
-			matches!(Each, Refusal::DependencyMissing { .. })
-		})
+		Outcome
+			.Refusals()
+			.iter()
+			.any(|Each| { matches!(Each, Refusal::DependencyMissing { .. }) })
 	);
 
 	let Compatible = Request {
@@ -81,7 +86,10 @@ fn Fn() {
 
 use serde_json::json;
 
-use crate::ExtensionCompatibility::Answer::Compatibility::Enum as Compatibility;
-use crate::ExtensionCompatibility::Answer::Refusal::Enum as Refusal;
-use crate::ExtensionCompatibility::Resolver::Parse_And_Resolve::Fn as Parse_And_Resolve;
-use crate::ExtensionCompatibility::Resolver::Request::Struct as Request;
+use crate::ExtensionCompatibility::{
+	Answer::{Compatibility::Enum as Compatibility, Refusal::Enum as Refusal},
+	Resolver::{
+		Parse_And_Resolve::Fn as Parse_And_Resolve,
+		Request::Struct as Request,
+	},
+};

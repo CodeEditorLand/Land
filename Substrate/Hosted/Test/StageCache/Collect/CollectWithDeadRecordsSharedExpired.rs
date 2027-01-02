@@ -1,4 +1,5 @@
-//! Hosted::Test::StageCache::Collect::CollectWithDeadRecordsSharedExpired: shared expired metrics
+//! Hosted::Test::StageCache::Collect::CollectWithDeadRecordsSharedExpired:
+//! shared expired metrics
 //!
 //! ## Contract
 //!
@@ -31,8 +32,11 @@ fn Fn() {
 		Policy::Persistent().With_Limits(Limits),
 	);
 
-	let Identity =
-		crate::Harness::IdentityOf::Fn("generator/1", "input-expired", "configuration-a");
+	let Identity = crate::Harness::IdentityOf::Fn(
+		"generator/1",
+		"input-expired",
+		"configuration-a",
+	);
 
 	let At = "expired.txt";
 
@@ -71,14 +75,7 @@ fn Fn() {
 
 use std::time::Duration;
 
-use Hosted::Cache::{
-	Manager::Manager,
-	Policy::CachePolicyRow as Policy,
-};
-use Hosted::Stage::Cache::{
-	Collect_With_Dead,
-	Identity,
-	Marker,
-	Output,
-	Record,
+use Hosted::{
+	Cache::{Manager::Manager, Policy::CachePolicyRow as Policy},
+	Stage::Cache::{Collect_With_Dead, Identity, Marker, Output, Record},
 };

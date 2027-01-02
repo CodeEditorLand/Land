@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Generator, Input, Configuration) -> Identity`: a `test-stage`
-//!   identity named `slot` with the given generator, input digest and
-//!   configuration digest.
+//! - `Fn(Generator, Input, Configuration) -> Identity`: a `test-stage` identity
+//!   named `slot` with the given generator, input digest and configuration
+//!   digest.
 
 /// A `test-stage` identity named `slot` with the given generator, input and
 /// configuration.

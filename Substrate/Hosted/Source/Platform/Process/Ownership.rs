@@ -13,8 +13,8 @@
 //!   `Release`, `Release_PID`, `Release_All`, `Has`, `PID`). `Hold` replaces a
 //!   same-named lease (returning the previous one so dropping it terminates the
 //!   old owned process); `Release` removes and drops one lease; `Release_PID`
-//!   removes and drops it only when the stored lease still names that PID, so
-//!   a late reaper or hard kill cannot drop a newer lease for the same name;
+//!   removes and drops it only when the stored lease still names that PID, so a
+//!   late reaper or hard kill cannot drop a newer lease for the same name;
 //!   `Release_All` drains and drops every lease, which terminates all owned
 //!   children and leaves detached ones running.
 //! - `Install_Exit_Hook::Fn`: idempotently chains the process panic hook so a
@@ -38,7 +38,8 @@
 //!
 //! Schema index: this file declares its children; `Policy` is the closed
 //! ownership enum, `Lease` the lease record, `Registry` the named table,
-//! `Install_Exit_Hook` the panic/exit hook and `Unix_At_Exit` the Unix callback.
+//! `Install_Exit_Hook` the panic/exit hook and `Unix_At_Exit` the Unix
+//! callback.
 
 pub mod Install_Exit_Hook;
 

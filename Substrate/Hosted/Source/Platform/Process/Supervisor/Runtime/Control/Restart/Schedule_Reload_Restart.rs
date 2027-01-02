@@ -34,7 +34,8 @@ pub fn Fn(Name: &str, Delay: Duration) {
 
 use std::time::Duration;
 
-use crate::Platform::Process::Supervisor::{Restart_Decision, Supervisor_Event};
-
-use crate::Platform::Process::Supervisor::Runtime::State::Entry::Fn as Entry;
-use crate::Platform::Process::Supervisor::Runtime::State::Lock::Fn as Lock;
+use crate::Platform::Process::Supervisor::{
+	Restart_Decision,
+	Runtime::State::{Entry::Fn as Entry, Lock::Fn as Lock},
+	Supervisor_Event,
+};

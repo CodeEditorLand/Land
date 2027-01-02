@@ -13,5 +13,7 @@ pub fn Fn(Name: &str) -> bool {
 	}
 }
 
-use crate::Platform::Process::Supervisor::Runtime::Attempt::Request_Stop_Inner::Fn as Request_Stop_Inner;
-use crate::Platform::Process::Supervisor::Runtime::State::Lookup::Fn as Lookup;
+use crate::Platform::Process::Supervisor::Runtime::{
+	Attempt::Request_Stop_Inner::Fn as Request_Stop_Inner,
+	State::Lookup::Fn as Lookup,
+};

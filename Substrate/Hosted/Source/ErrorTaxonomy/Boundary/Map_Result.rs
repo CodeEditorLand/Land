@@ -7,5 +7,7 @@ pub fn Fn<T>(
 
 	Fallback: &str,
 ) -> Result<T, super::super::Failure::Struct> {
-	Result.map_err(|Text| super::super::Failure::Struct::From_Text(Text, Fallback))
+	Result.map_err(|Text| {
+		super::super::Failure::Struct::From_Text(Text, Fallback)
+	})
 }

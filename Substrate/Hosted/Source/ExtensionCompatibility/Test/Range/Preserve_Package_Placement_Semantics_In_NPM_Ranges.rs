@@ -58,7 +58,9 @@ fn Fn() {
 	assert!(!Exact_Pin("^0.0.2-205", "0.0.2-205"));
 }
 
-use crate::ExtensionCompatibility::Range::Accepts::Fn as Accepts;
-use crate::ExtensionCompatibility::Range::Exact_Pin::Fn as Exact_Pin;
-use crate::ExtensionCompatibility::Range::Normalize_Range::Fn as Normalize_Range;
-use crate::ExtensionCompatibility::Range::Satisfies::Fn as Satisfies;
+use crate::ExtensionCompatibility::Range::{
+	Accepts::Fn as Accepts,
+	Exact_Pin::Fn as Exact_Pin,
+	Normalize_Range::Fn as Normalize_Range,
+	Satisfies::Fn as Satisfies,
+};

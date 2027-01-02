@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn`: a `file#Selector` output is stored and restored as the whole file
-//!   at the path before `#`, and a corrupt object never restores.
+//! - `Fn`: a `file#Selector` output is stored and restored as the whole file at
+//!   the path before `#`, and a corrupt object never restores.
 
 /// A `file#Selector` output stores and restores the whole file before `#`.
 #[test]
@@ -30,7 +30,11 @@ fn Fn() {
 
 	let Digest = Hosted::Digest::Bytes::Fn(Content);
 
-	let Identity = crate::Harness::IdentityOf::Fn("generator/1", "input-a", "configuration-a");
+	let Identity = crate::Harness::IdentityOf::Fn(
+		"generator/1",
+		"input-a",
+		"configuration-a",
+	);
 
 	let Marker = crate::Harness::MarkerOf::Fn(
 		&Identity,
@@ -109,19 +113,21 @@ fn Fn() {
 
 use std::path::Path;
 
-use Hosted::Cache::Manager::Manager;
-use Hosted::Stage::{
-	Cache::{
-		Identity,
-		Marker,
-		Object_Path,
-		Output,
-		Output_State,
-		Outputs_Current_At,
-		Probe,
-		Probe_Restore,
-		Read_Object,
-		Record,
+use Hosted::{
+	Cache::Manager::Manager,
+	Stage::{
+		Cache::{
+			Identity,
+			Marker,
+			Object_Path,
+			Output,
+			Output_State,
+			Outputs_Current_At,
+			Probe,
+			Probe_Restore,
+			Read_Object,
+			Record,
+		},
+		Why_Rebuilt,
 	},
-	Why_Rebuilt,
 };

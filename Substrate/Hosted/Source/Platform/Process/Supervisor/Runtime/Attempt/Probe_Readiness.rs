@@ -112,11 +112,21 @@ pub(in crate::Platform::Process::Supervisor::Runtime) async fn Fn(
 	}
 }
 
-use std::sync::Arc;
-use std::time::Duration;
+use std::{sync::Arc, time::Duration};
 
-use crate::Platform::Process::Ownership::Registry;
-use crate::Platform::Process::Supervisor::{ChildSpecification, Event_Sink, Phase, Supervisor_Event};
-use crate::Platform::Process::Supervisor::Runtime::State::Lock::Fn as Lock;
-use crate::Platform::Process::Supervisor::Runtime::State::Supervisor_Inner::Struct as Supervisor_Inner;
-use crate::Process::Cancellation;
+use crate::{
+	Platform::Process::{
+		Ownership::Registry,
+		Supervisor::{
+			ChildSpecification,
+			Event_Sink,
+			Phase,
+			Runtime::State::{
+				Lock::Fn as Lock,
+				Supervisor_Inner::Struct as Supervisor_Inner,
+			},
+			Supervisor_Event,
+		},
+	},
+	Process::Cancellation,
+};

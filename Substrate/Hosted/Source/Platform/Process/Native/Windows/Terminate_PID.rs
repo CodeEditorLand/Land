@@ -33,13 +33,15 @@ pub(super) fn Fn(PID: u32) -> bool {
 	Killed
 }
 
-use super::Constants::{
-	PROCESS_TERMINATE::Const as PROCESS_TERMINATE,
-	SYNCHRONIZE::Const as SYNCHRONIZE,
-};
-use super::Kernel32::{
-	CloseHandle,
-	OpenProcess,
-	TerminateProcess,
-	WaitForSingleObject,
+use super::{
+	Constants::{
+		PROCESS_TERMINATE::Const as PROCESS_TERMINATE,
+		SYNCHRONIZE::Const as SYNCHRONIZE,
+	},
+	Kernel32::{
+		CloseHandle,
+		OpenProcess,
+		TerminateProcess,
+		WaitForSingleObject,
+	},
 };

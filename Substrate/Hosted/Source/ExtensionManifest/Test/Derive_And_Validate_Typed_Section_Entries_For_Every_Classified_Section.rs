@@ -35,12 +35,8 @@ fn Fn() {
 	}
 
 	assert!(
-		Validate_Sections(
-			&Parsed.ID,
-			&Parsed.Sections,
-			&Parsed.SectionEntries
-		)
-		.is_ok()
+		Validate_Sections(&Parsed.ID, &Parsed.Sections, &Parsed.SectionEntries)
+			.is_ok()
 	);
 
 	let Matcher = Parsed
@@ -72,8 +68,7 @@ fn Fn() {
 
 	assert!(Validate_Sections("acme.sample", &Unknown, &[]).is_err());
 
-	let Missing =
-		vec![SectionRow { Count: 2, Name: String::from("snippets") }];
+	let Missing = vec![SectionRow { Count: 2, Name: String::from("snippets") }];
 
 	assert!(
 		Validate_Sections("acme.sample", &Missing, &Parsed.SectionEntries)
@@ -83,7 +78,9 @@ fn Fn() {
 
 use serde_json::json;
 
-use crate::ExtensionManifest::ContributionSection::Enum as ContributionSection;
-use crate::ExtensionManifest::Parse::Fn as Parse;
-use crate::ExtensionManifest::Row::SectionRow::Struct as SectionRow;
-use crate::ExtensionManifest::Section::Validate_Sections::Fn as Validate_Sections;
+use crate::ExtensionManifest::{
+	ContributionSection::Enum as ContributionSection,
+	Parse::Fn as Parse,
+	Row::SectionRow::Struct as SectionRow,
+	Section::Validate_Sections::Fn as Validate_Sections,
+};

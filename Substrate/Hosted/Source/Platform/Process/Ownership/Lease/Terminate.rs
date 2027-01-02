@@ -24,8 +24,7 @@ impl super::Struct {
 		#[cfg(unix)]
 		{
 			let _ = crate::Platform::Process::Native::Unix::Terminate_Tree::Fn(
-				self.PID,
-				self.Grace,
+				self.PID, self.Grace,
 			);
 		}
 

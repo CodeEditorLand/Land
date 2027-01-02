@@ -33,10 +33,10 @@
 //! - `Lock::Exclusive::Fn` is the cross-process ownership primitive: an
 //!   exclusive `create_new` lock file with pid/timestamp, bounded wait, stale
 //!   takeover (dead recorded PID immediately through
-//!   `Hosted::Platform::Process::Native::Is_Alive::Fn`, modification-time age as the
-//!   fallback for unparseable/foreign locks) and an RAII guard that removes the
-//!   file on drop. `Fact::Stage` and `Facts::Ensure` use this owner for their
-//!   cross-process generation locks.
+//!   `Hosted::Platform::Process::Native::Is_Alive::Fn`, modification-time age
+//!   as the fallback for unparseable/foreign locks) and an RAII guard that
+//!   removes the file on drop. `Fact::Stage` and `Facts::Ensure` use this owner
+//!   for their cross-process generation locks.
 //! - `Parallel::{Run, Threads}` bound a scan's rayon pool to
 //!   `1..=Configuration::Max_Threads` and fall back to the process-wide pool
 //!   when a local pool cannot be built.
@@ -46,8 +46,8 @@
 //!   one tab-free `key=value` diagnostic line.
 //! - `Metrics::Shared` is the one process-local snapshot holder for the latest
 //!   completed scan's `Stats::FactScanStatsRow`; Rest's fact scan records into
-//!   it and Maintain's `Performance::Metrics::Sample::Process::Fn` reads it when no
-//!   explicit scan statistics are supplied.
+//!   it and Maintain's `Performance::Metrics::Sample::Process::Fn` reads it
+//!   when no explicit scan statistics are supplied.
 //! - This owner is storage-agnostic: it owns the content-addressed key, the
 //!   record identity envelope, the collector version, the cross-process lock,
 //!   the bounded parallel runner, the scan counters and the cache

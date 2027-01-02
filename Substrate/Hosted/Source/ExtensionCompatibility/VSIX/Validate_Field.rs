@@ -10,5 +10,4 @@ pub fn Fn(Field: &'static str, Value: &str) -> Result<(), Refusal> {
 }
 
 use super::Is_Safe_Field::Fn as Is_Safe_Field;
-
 use crate::ExtensionCompatibility::Answer::Refusal::Enum as Refusal;

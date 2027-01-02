@@ -11,8 +11,8 @@
 //! - `Clear()`: forget the recorded snapshot.
 //! - `Shared() -> &'static Counters`: the one process-global instance the Rest
 //!   fact scan records into and
-//!   `Maintain::Performance::Metrics::Sample::Process::Fn` reads when no explicit
-//!   scan statistics are supplied.
+//!   `Maintain::Performance::Metrics::Sample::Process::Fn` reads when no
+//!   explicit scan statistics are supplied.
 //! - `MUST` recover a poisoned lock through `Hosted::Poison::Recover` and never
 //!   panic.
 //!

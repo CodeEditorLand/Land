@@ -4,8 +4,8 @@
 //!
 //! - Unbound `Scan::Cache::Collect` MUST prune stale process records
 //!   (`Process_Pruned >= 5`), count exactly the pruned records in the
-//!   `Gc_Removed` delta, keep zero rows, report no errors, and leave
-//!   `Gc_Kept` and `Gc_Errors` unchanged.
+//!   `Gc_Removed` delta, keep zero rows, report no errors, and leave `Gc_Kept`
+//!   and `Gc_Errors` unchanged.
 
 /// Unbound collection counts pruned process records in GC metrics without
 /// touching kept or error counters.

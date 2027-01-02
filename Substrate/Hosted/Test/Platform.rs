@@ -15,10 +15,10 @@
 //! - `Resolve_Alias::{Fn, Same}` MUST resolve existing junction/symlink aliases
 //!   to one physical path, return a regular Windows path without a verbatim
 //!   prefix when safe, and fail for a missing path.
-//! - `Process::Native::Is_Alive::Fn` MUST report the current process alive and PID `0`
-//!   dead; on Unix it MUST map `EPERM` (a live process owned by another user)
-//!   and any unknown probe error to alive while `ESRCH` is the dead negative
-//!   control and a reaped child reports dead.
+//! - `Process::Native::Is_Alive::Fn` MUST report the current process alive and
+//!   PID `0` dead; on Unix it MUST map `EPERM` (a live process owned by another
+//!   user) and any unknown probe error to alive while `ESRCH` is the dead
+//!   negative control and a reaped child reports dead.
 //!
 //! ## Limits
 //!
@@ -26,10 +26,9 @@
 //!   the original directory before returning.
 //! - The Unix permission-denied gate calls the owner's pure
 //!   `Process::Native::Unix::Is_Alive_From_Error::Fn` mapping with `EPERM`
-//!   directly because
-//!   a test cannot rely on a foreign-user process existing; live/dead checks
-//!   use the real `Process::Native::Is_Alive::Fn` probe on this process and a
-//!   reaped child.
+//!   directly because a test cannot rely on a foreign-user process existing;
+//!   live/dead checks use the real `Process::Native::Is_Alive::Fn` probe on
+//!   this process and a reaped child.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
@@ -396,9 +395,10 @@ fn Is_Alive_Reports_Self_Alive_And_Zero_Dead() {
 #[cfg(unix)]
 #[test]
 fn Unix_Is_Alive_Maps_EPERM_To_Alive_And_ESRCH_To_Dead() {
-	use Hosted::Platform::Process::Native::Is_Alive::Fn as Is_Alive;
-	use Hosted::Platform::Process::Native::Unix::Is_Alive_From_Error::Fn as
-		Unix_Is_Alive_From_Error;
+	use Hosted::Platform::Process::Native::{
+		Is_Alive::Fn as Is_Alive,
+		Unix::Is_Alive_From_Error::Fn as Unix_Is_Alive_From_Error,
+	};
 
 	assert!(
 		Unix_Is_Alive_From_Error(libc::EPERM),

@@ -1,14 +1,14 @@
-//! Hosted::Test::Scan::File::DigestTextAndParsedReuseStampCache: digest, text and parsed stamp cache reuse and invalidation
+//! Hosted::Test::Scan::File::DigestTextAndParsedReuseStampCache: digest, text
+//! and parsed stamp cache reuse and invalidation
 //!
 //! ## Contract
 //!
-//! - `Scan::File::{Digest, Text, Parsed}` MUST cache per-file results by
-//!   stamp, serve unchanged digest, text and parsed reads from process hits,
-//!   and make `Digest` equal `Hosted::Digest::Bytes` and
-//!   `Hosted::Digest::File`.
-//! - A changed file MUST invalidate digest, text and parsed rows, and a
-//!   removed file MUST NOT be served from the cache (`Digest` and `Text`
-//!   refuse through `Result`).
+//! - `Scan::File::{Digest, Text, Parsed}` MUST cache per-file results by stamp,
+//!   serve unchanged digest, text and parsed reads from process hits, and make
+//!   `Digest` equal `Hosted::Digest::Bytes` and `Hosted::Digest::File`.
+//! - A changed file MUST invalidate digest, text and parsed rows, and a removed
+//!   file MUST NOT be served from the cache (`Digest` and `Text` refuse through
+//!   `Result`).
 
 /// `Scan::File` reuses stamp-cached digest, text and parsed metadata,
 /// invalidates on change and refuses a removed file.

@@ -30,8 +30,12 @@ fn Fn() {
 
 use std::cmp::Ordering;
 
-use crate::ExtensionCompatibility::Range::Version_Order::Fn as Version_Order;
-use crate::ExtensionCompatibility::Version::Compare_Version::Fn as Compare_Version;
-use crate::ExtensionCompatibility::Version::Is_PreRelease::Fn as Is_PreRelease;
-use crate::ExtensionCompatibility::Version::Is_Valid_Semantic_Version::Fn as Is_Valid_Semantic_Version;
-use crate::ExtensionCompatibility::Version::Parse_Version_Core::Fn as Parse_Version_Core;
+use crate::ExtensionCompatibility::{
+	Range::Version_Order::Fn as Version_Order,
+	Version::{
+		Compare_Version::Fn as Compare_Version,
+		Is_PreRelease::Fn as Is_PreRelease,
+		Is_Valid_Semantic_Version::Fn as Is_Valid_Semantic_Version,
+		Parse_Version_Core::Fn as Parse_Version_Core,
+	},
+};

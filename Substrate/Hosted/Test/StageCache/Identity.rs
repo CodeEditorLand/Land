@@ -1,4 +1,5 @@
-//! Hosted::Test::StageCache::Identity: identity keys and canonical output digests
+//! Hosted::Test::StageCache::Identity: identity keys and canonical output
+//! digests
 //!
 //! ## Contract
 //!
@@ -11,8 +12,7 @@
 //!
 //! ## Limits
 //!
-//! - Nothing at this level: declaration file; each child owns its own
-//!   contract.
+//! - Nothing at this level: declaration file; each child owns its own contract.
 
 #[path = "Identity/DigestOutputsIsOrderSensitiveAndMatchesRecordedMarker.rs"]
 pub mod DigestOutputsIsOrderSensitiveAndMatchesRecordedMarker;

@@ -1,10 +1,11 @@
-//! Hosted::Test::Scan::Tree::FingerprintOfTracksTreeChanges: tree fingerprint tracks content changes
+//! Hosted::Test::Scan::Tree::FingerprintOfTracksTreeChanges: tree fingerprint
+//! tracks content changes
 //!
 //! ## Contract
 //!
 //! - `Scan::Tree::Fingerprint_Of` MUST return the same fingerprint for an
-//!   unchanged tree and a different fingerprint after a file changes, and
-//!   MUST refuse a file path or a missing path through `Result`.
+//!   unchanged tree and a different fingerprint after a file changes, and MUST
+//!   refuse a file path or a missing path through `Result`.
 
 /// `Scan::Tree::Fingerprint_Of` is stable for an unchanged tree and changes
 /// with its files.

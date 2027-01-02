@@ -1,4 +1,5 @@
-//! Hosted::Test::Scan::Files::FilesFiltersAndSortsThroughSharedWalker: filtered and sorted shared walker
+//! Hosted::Test::Scan::Files::FilesFiltersAndSortsThroughSharedWalker: filtered
+//! and sorted shared walker
 //!
 //! ## Contract
 //!
@@ -7,8 +8,8 @@
 //!   deterministic sorted order, and MUST apply `Excluded` only when both
 //!   `Excluded` and `Root` are present.
 //! - `Scan::Files::Fn` MUST return an empty list for a missing root, while
-//!   `Scan::Files::Try` with `Refuse_Errors` MUST refuse a missing directory
-//!   or a file root through `Result` naming the path.
+//!   `Scan::Files::Try` with `Refuse_Errors` MUST refuse a missing directory or
+//!   a file root through `Result` naming the path.
 
 /// `Scan::Files` filters and sorts entries through the shared walker and
 /// refuses invalid roots only through `Try`.

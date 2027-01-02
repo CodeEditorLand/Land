@@ -1,9 +1,10 @@
-//! Hosted::Test::StageCache::Harness::OutputAt: recorded output row for a path and digest
+//! Hosted::Test::StageCache::Harness::OutputAt: recorded output row for a path
+//! and digest
 //!
 //! ## Contract
 //!
-//! - `Fn(At, Digest) -> Output`: one recorded output row at the lossy path
-//!   form of `At` with the given digest.
+//! - `Fn(At, Digest) -> Output`: one recorded output row at the lossy path form
+//!   of `At` with the given digest.
 
 /// One recorded output row at the lossy path form of `At` with the given
 /// digest.

@@ -1,25 +1,25 @@
-//! Hosted::Test::StageCache::Probe: probe decisions, stale identities and corrupt markers
+//! Hosted::Test::StageCache::Probe: probe decisions, stale identities and
+//! corrupt markers
 //!
 //! ## Contract
 //!
-//! - `ProbeExplainsStaleIdentityFromPreviousMarker`: stale input,
-//!   configuration and generator identities are explained from the previous
-//!   marker, and a rewritten slot never lets the old identity hit.
+//! - `ProbeExplainsStaleIdentityFromPreviousMarker`: stale input, configuration
+//!   and generator identities are explained from the previous marker, and a
+//!   rewritten slot never lets the old identity hit.
 //! - `ProbeRejectsCorruptAndPoisonedMarkers`: corrupt entry bytes, a wrongly
 //!   typed payload, a foreign schema, a payload with another identity, a
-//!   tampered output digest, rewritten output rows with a consistent digest,
-//!   an empty output list and a marker with a mismatched output digest are
-//!   misses; `Record` refuses empty or inconsistent markers and heals the
-//!   slot.
+//!   tampered output digest, rewritten output rows with a consistent digest, an
+//!   empty output list and a marker with a mismatched output digest are misses;
+//!   `Record` refuses empty or inconsistent markers and heals the slot.
 //! - `ProbeReportsColdThenHitThenOutputReasons`: cold miss, recorded hit,
 //!   changed output and missing output are distinguished.
 //! - `ProbeReportsDisabledCacheAndRecordRefuses`: with `LAND_REACTOR_BUILD=0`
-//!   the probe is `Uncached`/`Cache_Disabled`, `Record` writes nothing and
-//!   the slot stays absent.
+//!   the probe is `Uncached`/`Cache_Disabled`, `Record` writes nothing and the
+//!   slot stays absent.
 //! - `ProbeReportsEvictedEntriesAsMissAndRebuilds`: explicit eviction, clear
 //!   and capacity collection make the stage miss; a re-record hits again.
-//! - `ProbeReportsInterruptedWriteAndIgnoresTempSiblings`: a stale manager
-//!   temp sibling is ignored by a hit and swept by collection; an absent or
+//! - `ProbeReportsInterruptedWriteAndIgnoresTempSiblings`: a stale manager temp
+//!   sibling is ignored by a hit and swept by collection; an absent or
 //!   truncated entry is a miss that `Record` heals; a partial sibling output
 //!   never hides a missing recorded output.
 //! - `ProbeReportsMissingCorruptOutputsAndPartialRegeneration`: removing,
@@ -31,8 +31,7 @@
 //!
 //! ## Limits
 //!
-//! - Nothing at this level: declaration file; each child owns its own
-//!   contract.
+//! - Nothing at this level: declaration file; each child owns its own contract.
 
 #[path = "Probe/ProbeExplainsStaleIdentityFromPreviousMarker.rs"]
 pub mod ProbeExplainsStaleIdentityFromPreviousMarker;

@@ -55,9 +55,10 @@ pub fn Fn(
 }
 
 use super::Request::Struct as Request;
-
-use crate::ExtensionCompatibility::Answer::Compatibility::Enum as Compatibility;
-use crate::ExtensionCompatibility::Dependency::Evaluate_Dependencies::Fn as Evaluate_Dependencies;
-use crate::ExtensionCompatibility::Engine::Evaluate_Engine_At::Fn as Evaluate_Engine_At;
-use crate::ExtensionCompatibility::Proposal::Evaluate_Proposals::Fn as Evaluate_Proposals;
-use crate::ExtensionCompatibility::TargetPlatform::Target_Platform_Compatible::Fn as Target_Platform_Compatible;
+use crate::ExtensionCompatibility::{
+	Answer::Compatibility::Enum as Compatibility,
+	Dependency::Evaluate_Dependencies::Fn as Evaluate_Dependencies,
+	Engine::Evaluate_Engine_At::Fn as Evaluate_Engine_At,
+	Proposal::Evaluate_Proposals::Fn as Evaluate_Proposals,
+	TargetPlatform::Target_Platform_Compatible::Fn as Target_Platform_Compatible,
+};

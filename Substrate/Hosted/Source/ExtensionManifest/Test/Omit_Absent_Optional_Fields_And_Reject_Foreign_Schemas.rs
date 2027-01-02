@@ -42,7 +42,11 @@ fn Fn() {
 
 use serde_json::json;
 
-use crate::ExtensionManifest::Parse::Fn as Parse;
-use crate::ExtensionManifest::Projection::Normalized::Fn as Normalized;
-use crate::ExtensionManifest::Projection::ParseNormalized::Fn as ParseNormalized;
-use crate::ExtensionManifest::Schema::Const as Schema;
+use crate::ExtensionManifest::{
+	Parse::Fn as Parse,
+	Projection::{
+		Normalized::Fn as Normalized,
+		ParseNormalized::Fn as ParseNormalized,
+	},
+	Schema::Const as Schema,
+};

@@ -11,10 +11,10 @@
 //!   `Grammars`, `Themes`, `Sections`) and one typed `SectionEntries` row for
 //!   every declared contributes entry (section, group, index, extracted
 //!   identifier and verbatim value).
-//! - `ContributionSection::Enum` is the closed classification of every
-//!   upstream `contributes` key, keyed by the contributes key (not the
-//!   registered extension point id): `ContributionSection::Enum::Route` names
-//!   typed-row sections versus raw stock pass-through sections.
+//! - `ContributionSection::Enum` is the closed classification of every upstream
+//!   `contributes` key, keyed by the contributes key (not the registered
+//!   extension point id): `ContributionSection::Enum::Route` names typed-row
+//!   sections versus raw stock pass-through sections.
 //!   `Section::Section_Entries::Fn` and `Section::Validate_Sections::Fn`
 //!   project and validate the section entry rows, failing unknown sections and
 //!   per-section count mismatches instead of dropping them from coverage.
@@ -26,8 +26,8 @@
 //!   `onWalkthrough:`, `onCustomEditor:`, `onNotebookSerializer:`,
 //!   `onRenderer:`, chat and language-model generators, and the rest of
 //!   `Generator_Sections::Const`).
-//! - `Activation::Normalized_Activation_Events::Fn(<ID>, &Value, &[String])
-//!   -> Vec<String>` is the sorted union of the declared events (with `onUri`
+//! - `Activation::Normalized_Activation_Events::Fn(<ID>, &Value, &[String]) ->
+//!   Vec<String>` is the sorted union of the declared events (with `onUri`
 //!   rewritten to `onUri:<lowercase extension id>`) and the implicit events;
 //!   both are empty when the manifest has neither `main` nor `browser`.
 //! - `Projection::ToFactRow::Fn(&Manifest::Struct, <Directory>) -> Value`
@@ -38,11 +38,11 @@
 //!   `Land.ExtensionManifest/1` (identity, entries, engines, contributes,
 //!   activation events, typed contribution rows and every manifest metadata
 //!   field Mountain's `ExtensionDescriptionStateDTO` and Cocoon's InitData
-//!   carry); `Projection::ParseNormalized::Fn(&Value) -> Option<Manifest::Struct>`
-//!   is the inverse for a boundary row, so caches and scanners consume the
-//!   typed row instead of rehydrating raw `package.json` values.
-//!   `Projection::ContributionRows::Fn(&Manifest::Struct) -> Value` projects
-//!   the camelCase contribution rows embedded in the boundary.
+//!   carry); `Projection::ParseNormalized::Fn(&Value) ->
+//!   Option<Manifest::Struct>` is the inverse for a boundary row, so caches and
+//!   scanners consume the typed row instead of rehydrating raw `package.json`
+//!   values. `Projection::ContributionRows::Fn(&Manifest::Struct) -> Value`
+//!   projects the camelCase contribution rows embedded in the boundary.
 //! - `Localization::Messages::Fn(&Value) -> Map`,
 //!   `Localization::Resolve::Fn(&mut Value, &Map)`,
 //!   `Localization::ResolveCounted::Fn(...)` and
@@ -51,10 +51,9 @@
 //! - `Inventory::IsDeniedDirectory::Fn`, `Inventory::IsTestOnlyExtension::Fn`
 //!   and `Inventory::IsIncludedBuiltin::Fn(<Directory>, &[String], <Deny>,
 //!   <TestOnly>, <IncludeTestOnly>) -> bool` are the one built-in inventory
-//!   predicate shared by Rest's build-time manifest scan and Mountain's
-//!   runtime scan; `Inventory::IsShippedBuiltin::Fn` is the Test-off default.
-//!   The policy lists stay owned by
-//!   `Common::Probe::ExtensionScan::Deny`.
+//!   predicate shared by Rest's build-time manifest scan and Mountain's runtime
+//!   scan; `Inventory::IsShippedBuiltin::Fn` is the Test-off default. The
+//!   policy lists stay owned by `Common::Probe::ExtensionScan::Deny`.
 //! - Refuses nothing: a malformed or partial manifest yields the deterministic
 //!   fallbacks upstream uses (publisher from directory, name from directory,
 //!   version `0.0.0`, empty contribution rows).

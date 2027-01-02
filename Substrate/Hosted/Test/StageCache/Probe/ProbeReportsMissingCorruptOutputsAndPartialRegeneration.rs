@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn`: removing, corrupting or replacing a declared output with a
-//!   directory misses; a partial regeneration recorded with an empty digest
-//!   for a missing output misses; `Files_Current(&[])` and an empty recorded
-//!   list are `Missing`.
+//! - `Fn`: removing, corrupting or replacing a declared output with a directory
+//!   misses; a partial regeneration recorded with an empty digest for a missing
+//!   output misses; `Files_Current(&[])` and an empty recorded list are
+//!   `Missing`.
 
 /// Missing, corrupt and partially regenerated outputs miss and empty sets
 /// stay `Missing`.
@@ -30,7 +30,11 @@ fn Fn() {
 
 	let Manager = crate::Harness::ManagerOf::Fn(&Root);
 
-	let Identity = crate::Harness::IdentityOf::Fn("generator/1", "input-a", "configuration-a");
+	let Identity = crate::Harness::IdentityOf::Fn(
+		"generator/1",
+		"input-a",
+		"configuration-a",
+	);
 
 	let Outputs = vec![
 		crate::Harness::OutputAt::Fn(&First, &First_Digest),
@@ -125,17 +129,19 @@ fn Fn() {
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
-use Hosted::Cache::Manager::Manager;
-use Hosted::Stage::{
-	Cache::{
-		Files_Current,
-		Identity,
-		Marker,
-		Output,
-		Output_State,
-		Probe,
-		Record,
+use Hosted::{
+	Cache::Manager::Manager,
+	Stage::{
+		Cache::{
+			Files_Current,
+			Identity,
+			Marker,
+			Output,
+			Output_State,
+			Probe,
+			Record,
+		},
+		Cache_Status,
+		Why_Rebuilt,
 	},
-	Cache_Status,
-	Why_Rebuilt,
 };

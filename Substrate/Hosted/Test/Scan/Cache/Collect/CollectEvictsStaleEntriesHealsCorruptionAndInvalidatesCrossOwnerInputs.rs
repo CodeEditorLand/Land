@@ -6,8 +6,8 @@
 //!   for changed or removed files and stale directory manifests for changed
 //!   trees, keep untouched rows, and account for evictions in `Gc_Runs` and
 //!   `Gc_Removed` metrics.
-//! - `Scan::Cache::{Invalidate_Prefix, Invalidate_Path, Note_Write}` MUST
-//!   drop the named path or subtree and parent manifest record, and corrupt
+//! - `Scan::Cache::{Invalidate_Prefix, Invalidate_Path, Note_Write}` MUST drop
+//!   the named path or subtree and parent manifest record, and corrupt
 //!   persisted entries MUST be removed by collection after a read recomputes
 //!   and heals its record.
 

@@ -4,10 +4,9 @@
 //!
 //! - `Scan::Cache::Note_Write` MUST evict the written file's parsed rows and
 //!   its immediate parent directory manifest row so both re-run and count
-//!   misses; `Invalidate_Prefix` MUST drop every parsed kind and directory
-//!   row below the prefix (returning zero for a missing prefix) without
-//!   evicting a component-boundary sibling whose path only shares a string
-//!   prefix.
+//!   misses; `Invalidate_Prefix` MUST drop every parsed kind and directory row
+//!   below the prefix (returning zero for a missing prefix) without evicting a
+//!   component-boundary sibling whose path only shares a string prefix.
 //! - Collection after changing and removing files MUST evict stale parsed and
 //!   directory rows, keep untouched rows, report zero errors and GC metrics,
 //!   and leave kept parsed rows reusable from the persistent cache.

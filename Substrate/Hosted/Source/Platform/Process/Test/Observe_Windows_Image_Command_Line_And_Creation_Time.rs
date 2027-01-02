@@ -35,8 +35,7 @@ fn Fn() {
 
 	assert!(Observed.Created_At.is_some());
 
-	let Bound =
-		Current_Created_At().expect("current process creation time");
+	let Bound = Current_Created_At().expect("current process creation time");
 
 	let Expected = Expected {
 		Image: String::from("PowerShell.EXE"),
@@ -57,11 +56,16 @@ fn Fn() {
 	let _ = Child.wait();
 }
 
-use crate::Platform::Process::Native::Current_Created_At::Fn as Current_Created_At;
-use crate::Platform::Process::Native::Observe::Fn as Observe;
-use crate::Platform::Process::Verify::Classify::Fn as Classify;
-use crate::Platform::Process::Verify::Expected::Struct as Expected;
-use crate::Platform::Process::Verify::Verdict::Enum as Verdict;
-
+use crate::Platform::Process::{
+	Native::{
+		Current_Created_At::Fn as Current_Created_At,
+		Observe::Fn as Observe,
+	},
+	Verify::{
+		Classify::Fn as Classify,
+		Expected::Struct as Expected,
+		Verdict::Enum as Verdict,
+	},
+};
 #[cfg(windows)]
 use super::Windows_Sleep_Command::Fn as Windows_Sleep_Command;

@@ -48,7 +48,9 @@ fn Fn() {
 	));
 }
 
-use crate::ExtensionManifest::Inventory::IsDeniedDirectory::Fn as IsDeniedDirectory;
-use crate::ExtensionManifest::Inventory::IsIncludedBuiltin::Fn as IsIncludedBuiltin;
-use crate::ExtensionManifest::Inventory::IsShippedBuiltin::Fn as IsShippedBuiltin;
-use crate::ExtensionManifest::Inventory::IsTestOnlyExtension::Fn as IsTestOnlyExtension;
+use crate::ExtensionManifest::Inventory::{
+	IsDeniedDirectory::Fn as IsDeniedDirectory,
+	IsIncludedBuiltin::Fn as IsIncludedBuiltin,
+	IsShippedBuiltin::Fn as IsShippedBuiltin,
+	IsTestOnlyExtension::Fn as IsTestOnlyExtension,
+};

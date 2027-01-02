@@ -5,6 +5,4 @@ pub fn Fn(Code: &str) -> &'static Struct {
 	Find::Fn(Code).unwrap_or_else(Unknown::Fn)
 }
 
-use super::super::Entry::Struct;
-use super::Find;
-use super::Unknown;
+use super::{super::Entry::Struct, Find, Unknown};

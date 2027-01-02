@@ -24,5 +24,4 @@ pub fn Fn(
 
 use serde_json::Value;
 
-use super::Array::Fn as Array;
-use super::Text::Fn as Text;
+use super::{Array::Fn as Array, Text::Fn as Text};

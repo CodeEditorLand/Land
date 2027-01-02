@@ -17,5 +17,7 @@ fn Fn() {
 	);
 }
 
-use crate::Platform::Process::Native::File_Time_To_Unix_Millis::Fn as File_Time_To_Unix_Millis;
-use crate::Platform::Process::Native::Windows_Epoch_Difference::Const as WINDOWS_EPOCH_DIFFERENCE;
+use crate::Platform::Process::Native::{
+	File_Time_To_Unix_Millis::Fn as File_Time_To_Unix_Millis,
+	Windows_Epoch_Difference::Const as WINDOWS_EPOCH_DIFFERENCE,
+};

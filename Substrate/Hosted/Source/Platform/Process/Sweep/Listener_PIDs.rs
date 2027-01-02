@@ -4,9 +4,7 @@
 pub fn Fn(Port: u16) -> Vec<u32> {
 	#[cfg(windows)]
 	{
-		crate::Platform::Process::Native::Windows::Listener_PIDs::Fn(
-			Port,
-		)
+		crate::Platform::Process::Native::Windows::Listener_PIDs::Fn(Port)
 	}
 
 	#[cfg(target_os = "linux")]

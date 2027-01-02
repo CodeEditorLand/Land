@@ -416,24 +416,34 @@ pub fn Fn(Directory: &str, Source: &Value) -> Manifest {
 
 use serde_json::{Value, json};
 
-use super::Activation::Implicit_Activation_Events::Fn as Implicit_Activation_Events;
-use super::Activation::Normalized_Activation_Events::Fn as Normalized_Activation_Events;
-use super::Manifest::Struct as Manifest;
-use super::Raw::Array::Fn as Array;
-use super::Raw::OptionalStrings::Fn as OptionalStrings;
-use super::Raw::OptionalValue::Fn as OptionalValue;
-use super::Raw::Strings::Fn as Strings;
-use super::Raw::Text::Fn as Text;
-use super::Row::ConfigurationDefaultRow::Struct as ConfigurationDefaultRow;
-use super::Row::ConfigurationRow::Struct as ConfigurationRow;
-use super::Row::GrammarRow::Struct as GrammarRow;
-use super::Row::KeybindingRow::Struct as KeybindingRow;
-use super::Row::LanguageRow::Struct as LanguageRow;
-use super::Row::MenuRow::Struct as MenuRow;
-use super::Row::SectionEntryRow::Struct as SectionEntryRow;
-use super::Row::SectionRow::Struct as SectionRow;
-use super::Row::ThemeRow::Struct as ThemeRow;
-use super::Row::ViewContainerRow::Struct as ViewContainerRow;
-use super::Row::ViewRow::Struct as ViewRow;
-use super::Section::Section_Count::Fn as Section_Count;
-use super::Section::Section_Entries::Fn as Section_Entries;
+use super::{
+	Activation::{
+		Implicit_Activation_Events::Fn as Implicit_Activation_Events,
+		Normalized_Activation_Events::Fn as Normalized_Activation_Events,
+	},
+	Manifest::Struct as Manifest,
+	Raw::{
+		Array::Fn as Array,
+		OptionalStrings::Fn as OptionalStrings,
+		OptionalValue::Fn as OptionalValue,
+		Strings::Fn as Strings,
+		Text::Fn as Text,
+	},
+	Row::{
+		ConfigurationDefaultRow::Struct as ConfigurationDefaultRow,
+		ConfigurationRow::Struct as ConfigurationRow,
+		GrammarRow::Struct as GrammarRow,
+		KeybindingRow::Struct as KeybindingRow,
+		LanguageRow::Struct as LanguageRow,
+		MenuRow::Struct as MenuRow,
+		SectionEntryRow::Struct as SectionEntryRow,
+		SectionRow::Struct as SectionRow,
+		ThemeRow::Struct as ThemeRow,
+		ViewContainerRow::Struct as ViewContainerRow,
+		ViewRow::Struct as ViewRow,
+	},
+	Section::{
+		Section_Count::Fn as Section_Count,
+		Section_Entries::Fn as Section_Entries,
+	},
+};

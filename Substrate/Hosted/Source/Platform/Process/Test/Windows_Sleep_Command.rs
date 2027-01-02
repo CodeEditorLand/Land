@@ -3,5 +3,7 @@
 /// Spawns one sleeping powershell helper carrying `Marker`.
 #[cfg(windows)]
 pub(super) fn Fn(Marker: &str) -> std::process::Child {
-	super::Windows_Script_Command::Fn(&format!("Start-Sleep -Seconds 30 # {Marker}"))
+	super::Windows_Script_Command::Fn(&format!(
+		"Start-Sleep -Seconds 30 # {Marker}"
+	))
 }

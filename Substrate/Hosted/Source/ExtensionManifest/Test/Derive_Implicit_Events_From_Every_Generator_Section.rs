@@ -51,7 +51,8 @@ fn Fn() {
 	}));
 }
 
-use crate::ExtensionManifest::Activation::Implicit_Activation_Events::Fn as Implicit_Activation_Events;
-use crate::ExtensionManifest::Activation::Normalized_Activation_Events::Fn as Normalized_Activation_Events;
-
+use crate::ExtensionManifest::Activation::{
+	Implicit_Activation_Events::Fn as Implicit_Activation_Events,
+	Normalized_Activation_Events::Fn as Normalized_Activation_Events,
+};
 use super::Sample::Fn as Sample;

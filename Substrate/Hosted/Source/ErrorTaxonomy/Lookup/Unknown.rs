@@ -6,6 +6,4 @@ pub fn Fn() -> &'static Struct {
 		.expect("the taxonomy must define common.internal.unknown")
 }
 
-use super::super::Entry::Struct;
-use super::Find;
-use super::UnknownCode;
+use super::{super::Entry::Struct, Find, UnknownCode};

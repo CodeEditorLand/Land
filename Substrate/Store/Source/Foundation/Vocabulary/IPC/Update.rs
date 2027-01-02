@@ -13,11 +13,15 @@
 
 #[path = "Update/Apply_Update.rs"]
 pub mod Apply_Update;
+
 #[path = "Update/Check_For_Updates.rs"]
 pub mod Check_For_Updates;
+
 #[path = "Update/Download_Update.rs"]
 pub mod Download_Update;
+
 #[path = "Update/Is_Latest_Version.rs"]
 pub mod Is_Latest_Version;
+
 #[path = "Update/Quit_And_Install.rs"]
 pub mod Quit_And_Install;

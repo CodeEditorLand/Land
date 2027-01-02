@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Scan::File::Parsed` without an explicit `Scan::Cache::Bind` MUST
-//!   resolve the workspace root from the file path, bind the persistent
-//!   cache, and reuse the persisted parsed record after `Scan::Cache::Clear`.
+//! - `Scan::File::Parsed` without an explicit `Scan::Cache::Bind` MUST resolve
+//!   the workspace root from the file path, bind the persistent cache, and
+//!   reuse the persisted parsed record after `Scan::Cache::Clear`.
 
 /// `Scan::File::Parsed` auto-binds the workspace root and reuses the
 /// persisted parsed record.

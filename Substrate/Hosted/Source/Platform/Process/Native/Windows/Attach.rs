@@ -66,8 +66,7 @@ pub(in crate::Platform::Process) fn Fn(PID: u32) -> Result<usize, String> {
 	// SAFETY: both handles are valid for the duration of the call.
 	let Assigned = unsafe { AssignProcessToJobObject(Raw, Process) };
 
-	let Assign_Error =
-		if Assigned == 0 { Some(Last_Error()) } else { None };
+	let Assign_Error = if Assigned == 0 { Some(Last_Error()) } else { None };
 
 	// SAFETY: the process handle was opened above and is not used again.
 	unsafe {
@@ -85,22 +84,24 @@ pub(in crate::Platform::Process) fn Fn(PID: u32) -> Result<usize, String> {
 	Ok(Job)
 }
 
-use crate::Platform::Process::Native::Windows::Close_Handle::Fn as Close_Handle;
-use crate::Platform::Process::Native::Windows::Constants::{
-	JOB_OBJECT_EXTENDED_LIMIT_INFORMATION_CLASS::Const as JOB_OBJECT_EXTENDED_LIMIT_INFORMATION_CLASS,
-	JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE::Const as JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
-	PROCESS_SET_QUOTA::Const as PROCESS_SET_QUOTA,
-	PROCESS_TERMINATE::Const as PROCESS_TERMINATE,
-};
-use crate::Platform::Process::Native::Windows::Kernel32::{
-	AssignProcessToJobObject,
-	CloseHandle,
-	CreateJobObjectW,
-	OpenProcess,
-	SetInformationJobObject,
-};
-use crate::Platform::Process::Native::Windows::Last_Error::Fn as Last_Error;
-use crate::Platform::Process::Native::Windows::Types::{
-	Job_Basic_Limit_Information::Struct as Job_Basic_Limit_Information,
-	Job_Extended_Limit_Information::Struct as Job_Extended_Limit_Information,
+use crate::Platform::Process::Native::Windows::{
+	Close_Handle::Fn as Close_Handle,
+	Constants::{
+		JOB_OBJECT_EXTENDED_LIMIT_INFORMATION_CLASS::Const as JOB_OBJECT_EXTENDED_LIMIT_INFORMATION_CLASS,
+		JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE::Const as JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE,
+		PROCESS_SET_QUOTA::Const as PROCESS_SET_QUOTA,
+		PROCESS_TERMINATE::Const as PROCESS_TERMINATE,
+	},
+	Kernel32::{
+		AssignProcessToJobObject,
+		CloseHandle,
+		CreateJobObjectW,
+		OpenProcess,
+		SetInformationJobObject,
+	},
+	Last_Error::Fn as Last_Error,
+	Types::{
+		Job_Basic_Limit_Information::Struct as Job_Basic_Limit_Information,
+		Job_Extended_Limit_Information::Struct as Job_Extended_Limit_Information,
+	},
 };

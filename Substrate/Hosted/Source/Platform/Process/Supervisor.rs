@@ -8,12 +8,11 @@
 //!   `Log_Capacity` and correlated `Event_Sink`.
 //! - `Runtime::Start::Fn(Specification) -> Result<Runtime::Handle::Struct,
 //!   Runtime::Start_Error::Enum>`: one named supervisor per `Name`; spawns
-//!   through the shared `Hosted::Process::Run` runner, attaches the owned
-//!   lease to the named `Registry` immediately after spawn, streams
-//!   stdout/stderr into correlated `Log_Record`s, runs the declarative
-//!   readiness probe and applies the restart policy on exit. Starting an
-//!   already `Starting`/`Ready` name adopts the existing handle; `Stopping` is
-//!   refused.
+//!   through the shared `Hosted::Process::Run` runner, attaches the owned lease
+//!   to the named `Registry` immediately after spawn, streams stdout/stderr
+//!   into correlated `Log_Record`s, runs the declarative readiness probe and
+//!   applies the restart policy on exit. Starting an already `Starting`/`Ready`
+//!   name adopts the existing handle; `Stopping` is refused.
 //! - `Runtime::Handle::{Name, PID, Snapshot, Wait_Ready, Request_Stop, Stop,
 //!   Wait_Stopped}`: cloneable handle for the named supervisor. `Request_Stop`
 //!   is synchronous (cancel run, release PID-scoped named lease, tree
@@ -31,8 +30,8 @@
 //!   backoff delay; the caller that owns fresh-spec preparation (for example
 //!   Mountain rebuilding Cocoon's environment) sleeps and calls
 //!   `Runtime::Start::Fn` again with a rebuilt specification. The supervisor
-//!   owns the budget, suppression, one-shot force flag and in-progress guard
-//!   so no second worker overlaps.
+//!   owns the budget, suppression, one-shot force flag and in-progress guard so
+//!   no second worker overlaps.
 //! - `Readiness_Probe::{Immediate, TCP, HTTP}` and `Probe_HTTP(URL,
 //!   Request_Timeout)`; `Parse_HTTP_URL` and `Parse_Status_Code` are pure.
 //! - `Supervisor_State`, `Phase`, `Readiness_State`, `Exit_Facts` and
@@ -50,10 +49,9 @@
 //! - Logs are line-oriented with a 1 MiB unterminated-line bound; two streams
 //!   share one per-attempt sequence but not a pipe write order.
 //! - `Ownership::Policy::Enum::Detached` records the PID only and is never
-//!   signalled; owned
-//!   children get a kill-on-close Windows job lease (or Unix process group)
-//!   attached immediately after spawn, with `Native::Terminate_Tree::Fn` as the
-//!   fallback.
+//!   signalled; owned children get a kill-on-close Windows job lease (or Unix
+//!   process group) attached immediately after spawn, with
+//!   `Native::Terminate_Tree::Fn` as the fallback.
 //! - Native targets only; no product or Element names live here.
 //!
 //! Schema index: this file declares its children; the sibling child modules

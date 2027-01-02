@@ -2,18 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Scan::File` caches per-file digest, text and parsed metadata keyed by
-//!   the file stamp; `Scan::File::Digest` equals `Hosted::Digest::Bytes` over
-//!   the raw bytes and `Hosted::Digest::File`, its text and parsed caches
+//! - `Scan::File` caches per-file digest, text and parsed metadata keyed by the
+//!   file stamp; `Scan::File::Digest` equals `Hosted::Digest::Bytes` over the
+//!   raw bytes and `Hosted::Digest::File`, its text and parsed caches
 //!   invalidate on change, and a large multi-chunk file and an empty file
 //!   digest through the streaming `Hosted::Digest::Stream::Read` path with the
 //!   same digest and byte length.
 //! - `Scan::Tree::Directory` equals the canonical sorted manifest digest and
 //!   `Hosted::Digest::Tree::Directory`; an unchanged tree returns the same
 //!   digest, a changed file changes it, a removed file changes it, and a cold
-//!   cache recomputes the same digest. `Scan::Tree::{Glob, Fingerprint_Of}`
-//!   and `Scan::Size::Bytes` cover glob matches, tree fingerprints and byte
-//!   sums.
+//!   cache recomputes the same digest. `Scan::Tree::{Glob, Fingerprint_Of}` and
+//!   `Scan::Size::Bytes` cover glob matches, tree fingerprints and byte sums.
 //! - `Scan::Files` applies extension, suffix, skip-directory and skip-file
 //!   filters in deterministic sorted order.
 //! - `Scan::Cache` binds, rebinds and unbinds one workspace root; parsed

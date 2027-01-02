@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Scan::Cache::Collect_After_Write` MUST evict the directory manifest
-//!   after its directory is removed, prune the stale process record, leave no
-//!   file or invalid evictions, keep zero rows and report no errors;
+//! - `Scan::Cache::Collect_After_Write` MUST evict the directory manifest after
+//!   its directory is removed, prune the stale process record, leave no file or
+//!   invalid evictions, keep zero rows and report no errors;
 //!   `Scan::Tree::{Directory, Manifest}` MUST fail afterwards.
 
 /// Removing a directory makes collection evict its manifest and prune its

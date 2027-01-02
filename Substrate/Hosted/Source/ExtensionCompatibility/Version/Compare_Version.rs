@@ -34,5 +34,4 @@ pub fn Fn(Left: &str, Right: &str) -> Ordering {
 
 use std::cmp::Ordering;
 
-use super::Compare_Core::Fn as Compare_Core;
-use super::Compare_Pre::Fn as Compare_Pre;
+use super::{Compare_Core::Fn as Compare_Core, Compare_Pre::Fn as Compare_Pre};

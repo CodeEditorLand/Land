@@ -4,8 +4,8 @@
 //!
 //! - `Fn`: three entries all matching the Dead predicate; a held lease and
 //!   `Keep` protect their two slots while the third is removed with its
-//!   zero-grace object; releasing the lease lets the next kept pass remove
-//!   the formerly leased slot, and an unkept pass removes the final kept
+//!   zero-grace object; releasing the lease lets the next kept pass remove the
+//!   formerly leased slot, and an unkept pass removes the final kept
 //!   slot/object.
 
 /// Leases and `Keep` protect dead slots together and removal proceeds once
@@ -33,7 +33,10 @@ fn Fn() {
 				.With_Input(Name)
 				.With_Configuration("config");
 
-			let Marker = crate::Harness::MarkerOf::Fn(&Identity, vec![crate::Harness::OutputAt::Fn(&At, &Digest)]);
+			let Marker = crate::Harness::MarkerOf::Fn(
+				&Identity,
+				vec![crate::Harness::OutputAt::Fn(&At, &Digest)],
+			);
 
 			assert!(Record(&Manager, &Root, &Identity, &Marker));
 
@@ -130,15 +133,14 @@ fn Fn() {
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
-use Hosted::Cache::{
-	Manager::Manager,
-	Policy::CachePolicyRow as Policy,
-};
-use Hosted::Stage::Cache::{
-	Collect_With_Dead,
-	Identity,
-	Marker,
-	Object_Path,
-	Read_Object,
-	Record,
+use Hosted::{
+	Cache::{Manager::Manager, Policy::CachePolicyRow as Policy},
+	Stage::Cache::{
+		Collect_With_Dead,
+		Identity,
+		Marker,
+		Object_Path,
+		Read_Object,
+		Record,
+	},
 };

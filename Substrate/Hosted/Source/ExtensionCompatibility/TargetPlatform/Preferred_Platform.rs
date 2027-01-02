@@ -14,5 +14,7 @@ pub fn Fn(Wanted: &str) -> String {
 	}
 }
 
-use super::Current_Target_Platform::Fn as Current_Target_Platform;
-use super::Is_Safe_Registry_Segment::Fn as Is_Safe_Registry_Segment;
+use super::{
+	Current_Target_Platform::Fn as Current_Target_Platform,
+	Is_Safe_Registry_Segment::Fn as Is_Safe_Registry_Segment,
+};

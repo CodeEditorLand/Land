@@ -92,13 +92,21 @@ use std::sync::{Arc, Mutex};
 
 use tokio::sync::oneshot;
 
-use crate::Platform::Process::Supervisor::ChildSpecification;
-use crate::Platform::Process::Supervisor::Phase;
-use crate::Platform::Process::Supervisor::Runtime::Attempt::Run_Attempt::Fn as Run_Attempt;
-use crate::Platform::Process::Supervisor::Runtime::Handle::Struct as Handle;
-use crate::Platform::Process::Supervisor::Runtime::Start_Error::Enum as Start_Error;
-use crate::Platform::Process::Supervisor::Runtime::State::Attempt_Control::Struct as Attempt_Control;
-use crate::Platform::Process::Supervisor::Runtime::State::Entry::Fn as Entry;
-use crate::Platform::Process::Supervisor::Runtime::State::Lock::Fn as Lock;
-use crate::Platform::Process::Supervisor::Runtime::State::Spawn_Slot::Type as Spawn_Slot;
-use crate::Process::Cancellation;
+use crate::{
+	Platform::Process::Supervisor::{
+		ChildSpecification,
+		Phase,
+		Runtime::{
+			Attempt::Run_Attempt::Fn as Run_Attempt,
+			Handle::Struct as Handle,
+			Start_Error::Enum as Start_Error,
+			State::{
+				Attempt_Control::Struct as Attempt_Control,
+				Entry::Fn as Entry,
+				Lock::Fn as Lock,
+				Spawn_Slot::Type as Spawn_Slot,
+			},
+		},
+	},
+	Process::Cancellation,
+};

@@ -18,8 +18,7 @@ fn Fn() {
 		"title": "Widget"
 	}));
 
-	let mut Manifest =
-		json!({"displayName": "%title%", "other": "%missing%"});
+	let mut Manifest = json!({"displayName": "%title%", "other": "%missing%"});
 
 	Resolve(&mut Manifest, &NLS);
 
@@ -34,7 +33,11 @@ fn Fn() {
 
 use serde_json::json;
 
-use crate::ExtensionManifest::Localization::ContainsPlaceholders::Fn as ContainsPlaceholders;
-use crate::ExtensionManifest::Localization::Messages::Fn as Messages;
-use crate::ExtensionManifest::Localization::Resolve::Fn as Resolve;
-use crate::ExtensionManifest::Parse::Fn as Parse;
+use crate::ExtensionManifest::{
+	Localization::{
+		ContainsPlaceholders::Fn as ContainsPlaceholders,
+		Messages::Fn as Messages,
+		Resolve::Fn as Resolve,
+	},
+	Parse::Fn as Parse,
+};

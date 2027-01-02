@@ -7,10 +7,10 @@
 //!   against the injected `Clock`: the wait uses monotonic `Uptime`, the lock
 //!   age uses `Wall_Nanos` against the lock file's modification time.
 //! - An existing lock whose recorded `pid=<pid>` is a valid non-zero PID that
-//!   `Hosted::Platform::Process::Native::Is_Alive::Fn` reports dead is removed and retried
-//!   immediately, regardless of its modification time. Unparseable or foreign
-//!   lock content (including a missing or zero PID) keeps the modification-time
-//!   age fallback against `Stale`.
+//!   `Hosted::Platform::Process::Native::Is_Alive::Fn` reports dead is removed
+//!   and retried immediately, regardless of its modification time. Unparseable
+//!   or foreign lock content (including a missing or zero PID) keeps the
+//!   modification-time age fallback against `Stale`.
 //! - `Guard`: the RAII ownership token; `Drop` removes `Path`.
 //!
 //! ## Limits
@@ -19,9 +19,10 @@
 //!   `System_Clock::New()` in production and `Manual_Clock` in deterministic
 //!   tests (a zero wait refuses immediately without sleeping).
 //! - Uses the lock file's modification time as the age signal.
-//! - Liveness is delegated to `Hosted::Platform::Process::Native::Is_Alive::Fn`: a PID that
-//!   has been reused by a newer process is conservatively treated as a live
-//!   holder, so only the modification-time fallback can take it over.
+//! - Liveness is delegated to
+//!   `Hosted::Platform::Process::Native::Is_Alive::Fn`: a PID that has been
+//!   reused by a newer process is conservatively treated as a live holder, so
+//!   only the modification-time fallback can take it over.
 
 /// One held exclusive lock; removes its file on drop.
 pub struct Guard {

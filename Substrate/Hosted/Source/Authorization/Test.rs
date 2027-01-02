@@ -281,7 +281,10 @@ fn Manifest_Permissions_Project_Capabilities_And_Proposals_Are_Compatibility_Own
 
 	assert_eq!(Facts.VirtualWorkspaces, WorkspaceSupport::Supported);
 
-	let Declared = crate::ExtensionCompatibility::Proposal::Declared_Proposals::Fn(&Manifest);
+	let Declared =
+		crate::ExtensionCompatibility::Proposal::Declared_Proposals::Fn(
+			&Manifest,
+		);
 
 	assert_eq!(Declared, vec![String::from("workspaceFolderLocations")]);
 
@@ -297,9 +300,12 @@ fn Manifest_Permissions_Project_Capabilities_And_Proposals_Are_Compatibility_Own
 	assert_eq!(
 		crate::ExtensionCompatibility::Proposal::Evaluate_Proposals::Fn(
 			&Declared,
+
 			&[],
+
 			&[String::from("workspaceFolderLocations")],
 		),
+
 		crate::ExtensionCompatibility::Answer::Compatibility::Enum::Refuse(
 			crate::ExtensionCompatibility::Answer::Refusal::Enum::ProposalNotGranted {
 				Proposal: String::from("workspaceFolderLocations"),
@@ -354,16 +360,22 @@ fn Read_Manifest_Projects_Parsed_Manifest_And_Denies_Undeclared_Permission() {
 		})
 	);
 
-	let Declared = crate::ExtensionCompatibility::Proposal::Declared_Proposals::Fn(&Parsed);
+	let Declared =
+		crate::ExtensionCompatibility::Proposal::Declared_Proposals::Fn(
+			&Parsed,
+		);
 
 	assert_eq!(Declared, vec![String::from("workspaceFolderLocations")]);
 
 	assert_eq!(
 		crate::ExtensionCompatibility::Proposal::Evaluate_Proposals::Fn(
 			&Declared,
+
 			&[],
+
 			&[String::from("workspaceFolderLocations")],
 		),
+
 		crate::ExtensionCompatibility::Answer::Compatibility::Enum::Refuse(
 			crate::ExtensionCompatibility::Answer::Refusal::Enum::ProposalNotGranted {
 				Proposal: String::from("workspaceFolderLocations"),
@@ -374,9 +386,12 @@ fn Read_Manifest_Projects_Parsed_Manifest_And_Denies_Undeclared_Permission() {
 	assert_eq!(
 		crate::ExtensionCompatibility::Proposal::Evaluate_Proposals::Fn(
 			&Declared,
+
 			&[String::from("workspaceFolderLocations")],
+
 			&[String::from("chatParticipantPrivate")],
 		),
+
 		crate::ExtensionCompatibility::Answer::Compatibility::Enum::Refuse(
 			crate::ExtensionCompatibility::Answer::Refusal::Enum::ProposalNotDeclared {
 				Proposal: String::from("chatParticipantPrivate"),

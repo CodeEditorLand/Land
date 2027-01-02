@@ -127,8 +127,12 @@ pub fn Fn(Row: &Value) -> Option<Manifest> {
 
 use serde_json::{Value, json};
 
-use super::super::Manifest::Struct as Manifest;
-use super::super::Raw::OptionalStrings::Fn as OptionalStrings;
-use super::super::Raw::OptionalValue::Fn as OptionalValue;
-use super::super::Raw::StringsOf::Fn as StringsOf;
-use super::super::Schema::Const as Schema;
+use super::super::{
+	Manifest::Struct as Manifest,
+	Raw::{
+		OptionalStrings::Fn as OptionalStrings,
+		OptionalValue::Fn as OptionalValue,
+		StringsOf::Fn as StringsOf,
+	},
+	Schema::Const as Schema,
+};

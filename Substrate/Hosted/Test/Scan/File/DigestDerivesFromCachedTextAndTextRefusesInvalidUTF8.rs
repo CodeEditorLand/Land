@@ -2,13 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Scan::File::Digest` after `Scan::File::Text` MUST derive the SHA-256
-//!   from cached text without rereading the file and MUST count a process
-//!   hit.
-//! - `Scan::File::Digest` MUST accept non-UTF-8 bytes, while
-//!   `Scan::File::Text` and `Scan::File::Parsed` MUST refuse invalid UTF-8
-//!   through `Result` before invoking the parser and MUST succeed once the
-//!   file becomes valid.
+//! - `Scan::File::Digest` after `Scan::File::Text` MUST derive the SHA-256 from
+//!   cached text without rereading the file and MUST count a process hit.
+//! - `Scan::File::Digest` MUST accept non-UTF-8 bytes, while `Scan::File::Text`
+//!   and `Scan::File::Parsed` MUST refuse invalid UTF-8 through `Result` before
+//!   invoking the parser and MUST succeed once the file becomes valid.
 
 /// `Scan::File::Text` caches text for digest derivation and refuses invalid
 /// UTF-8 without poisoning the cache.

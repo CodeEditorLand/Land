@@ -3,7 +3,8 @@
 /// Cloneable handle to one named supervisor.
 #[derive(Clone)]
 pub struct Struct {
-	pub(in crate::Platform::Process::Supervisor::Runtime) Inner: Arc<Supervisor_Inner>,
+	pub(in crate::Platform::Process::Supervisor::Runtime) Inner:
+		Arc<Supervisor_Inner>,
 }
 
 pub mod Name;

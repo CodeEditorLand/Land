@@ -22,7 +22,11 @@ fn Fn() {
 		Policy::Persistent().With_Limits(crate::Harness::ZeroGraceLimits::Fn()),
 	);
 
-	let Identity = crate::Harness::IdentityOf::Fn("generator/1", "input-a", "configuration-a");
+	let Identity = crate::Harness::IdentityOf::Fn(
+		"generator/1",
+		"input-a",
+		"configuration-a",
+	);
 
 	let At = "output.txt";
 
@@ -98,7 +102,10 @@ fn Fn() {
 
 	let Saved = std::env::var_os("LAND_REACTOR_BUILD");
 
-	let _Restore = crate::Harness::EnvironmentRestore::Struct { Name: "LAND_REACTOR_BUILD", Saved };
+	let _Restore = crate::Harness::EnvironmentRestore::Struct {
+		Name: "LAND_REACTOR_BUILD",
+		Saved,
+	};
 
 	// SAFETY: every test in this binary holds TestSupport::Serial::Fn and the
 	// RAII guard restores the exact previous value before the next test can
@@ -123,21 +130,20 @@ fn Fn() {
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
-use Hosted::Cache::{
-	Manager::Manager,
-	Policy::CachePolicyRow as Policy,
-};
-use Hosted::Stage::{
-	Cache::{
-		Files_Current_At,
-		Identity,
-		Marker,
-		Output,
-		Output_State,
-		Probe,
-		Probe_Restore,
-		Record,
+use Hosted::{
+	Cache::{Manager::Manager, Policy::CachePolicyRow as Policy},
+	Stage::{
+		Cache::{
+			Files_Current_At,
+			Identity,
+			Marker,
+			Output,
+			Output_State,
+			Probe,
+			Probe_Restore,
+			Record,
+		},
+		Cache_Status,
+		Why_Rebuilt,
 	},
-	Cache_Status,
-	Why_Rebuilt,
 };

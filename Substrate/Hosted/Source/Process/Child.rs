@@ -4,10 +4,10 @@
 //!
 //! - `Spawn::Live` returns a `Child` for one long-lived or duplex process.
 //!   `PID()` is the direct child process ID captured at spawn; `Ownership()`
-//!   reports `Ownership::Policy::Enum::Owned` or `Ownership::Policy::Enum::Detached`; on Windows `Raw_Handle()`
-//!   exposes the direct child process handle for post-spawn Job Object
-//!   attachment while the child is live; `Debug` renders the PID, ownership and
-//!   kill grace.
+//!   reports `Ownership::Policy::Enum::Owned` or
+//!   `Ownership::Policy::Enum::Detached`; on Windows `Raw_Handle()` exposes the
+//!   direct child process handle for post-spawn Job Object attachment while the
+//!   child is live; `Debug` renders the PID, ownership and kill grace.
 //! - `Take_Stdin`, `Take_Stdout` and `Take_Stderr` move out the blocking pipe
 //!   ends; `Take_Stdin_Async`, `Take_Stdout_Async` and `Take_Stderr_Async`
 //!   convert the same pipe to the Tokio asynchronous pipe type. A pipe can be
@@ -29,9 +29,9 @@
 //!   releases its lease; dropping a detached child releases its detached lease,
 //!   leaves the child running and hands the direct child to a
 //!   `Hosted::Execution` background reaper when a Tokio runtime is current.
-//! - The owned lease is held in `Platform::Process::Ownership::Registry` under a unique
-//!   name for the child lifetime, so the host exit hook also releases it. If
-//!   the platform refuses the lease, the armed `Terminate::Guard` and
+//! - The owned lease is held in `Platform::Process::Ownership::Registry` under
+//!   a unique name for the child lifetime, so the host exit hook also releases
+//!   it. If the platform refuses the lease, the armed `Terminate::Guard` and
 //!   `Terminate::Tree` remain the fallback.
 //!
 //! ## Limits
@@ -41,11 +41,11 @@
 //!   `Wait`, or take the pipe and read it themselves.
 //! - Async `Wait` polls the direct child every 10 ms and requires a Tokio
 //!   runtime for pipe readers and for any timeout/cancellation watcher.
-//! - `Ownership::Policy::Enum::Detached` children are never signalled by this owner; a
-//!   configured `Timeout` or `Cancellation` applies only to `Ownership::Policy::Enum::Owned`
-//!   children. Without a current Tokio runtime a dropped detached handle cannot
-//!   hand the direct child to the background reaper, so the host reaps it when
-//!   it exits.
+//! - `Ownership::Policy::Enum::Detached` children are never signalled by this
+//!   owner; a configured `Timeout` or `Cancellation` applies only to
+//!   `Ownership::Policy::Enum::Owned` children. Without a current Tokio runtime
+//!   a dropped detached handle cannot hand the direct child to the background
+//!   reaper, so the host reaps it when it exits.
 //! - A cancelled or timed-out watcher terminates the tree by PID through the
 //!   same platform owner as the supervisor; descendants that leave the process
 //!   group or are re-parented are outside the tree definition, matching

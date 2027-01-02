@@ -7,6 +7,7 @@ impl super::Struct {
 	}
 }
 
-use crate::Platform::Process::Supervisor::Runtime::Attempt::Wait_Ready_Inner::Fn as Wait_Ready_Inner;
-
-use crate::Platform::Process::Supervisor::Readiness_Failure;
+use crate::Platform::Process::Supervisor::{
+	Readiness_Failure,
+	Runtime::Attempt::Wait_Ready_Inner::Fn as Wait_Ready_Inner,
+};

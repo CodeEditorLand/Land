@@ -1,7 +1,9 @@
 //! # Hosted::Platform::Process::Supervisor::Runtime::Attempt::Wait_Stopped_Inner: wait until the named supervisor leaves every active or backoff phase
 
 /// Waits until the named supervisor leaves every active or backoff phase.
-pub(in crate::Platform::Process::Supervisor::Runtime) async fn Fn(Inner: &Arc<Supervisor_Inner>) {
+pub(in crate::Platform::Process::Supervisor::Runtime) async fn Fn(
+	Inner: &Arc<Supervisor_Inner>,
+) {
 	loop {
 		let Notified = Inner.Changed.notified();
 
@@ -29,6 +31,10 @@ pub(in crate::Platform::Process::Supervisor::Runtime) async fn Fn(Inner: &Arc<Su
 
 use std::sync::Arc;
 
-use crate::Platform::Process::Supervisor::Phase;
-use crate::Platform::Process::Supervisor::Runtime::State::Lock::Fn as Lock;
-use crate::Platform::Process::Supervisor::Runtime::State::Supervisor_Inner::Struct as Supervisor_Inner;
+use crate::Platform::Process::Supervisor::{
+	Phase,
+	Runtime::State::{
+		Lock::Fn as Lock,
+		Supervisor_Inner::Struct as Supervisor_Inner,
+	},
+};

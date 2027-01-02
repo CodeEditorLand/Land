@@ -36,5 +36,7 @@ pub fn Fn(
 	Outcome
 }
 
-use crate::ExtensionCompatibility::Answer::Compatibility::Enum as Compatibility;
-use crate::ExtensionCompatibility::Answer::Refusal::Enum as Refusal;
+use crate::ExtensionCompatibility::Answer::{
+	Compatibility::Enum as Compatibility,
+	Refusal::Enum as Refusal,
+};

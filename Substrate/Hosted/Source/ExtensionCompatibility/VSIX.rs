@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Is_Safe_Field::Fn(&str) -> bool` and `Validate_Field::Fn(&'static str, &str) ->
-//!   Result<(), Refusal>`: one manifest field safe to become part of an install
-//!   path (non-empty, unpadded, not a dot segment, no control/reserved
-//!   characters, at most 200 bytes, not ending with a dot).
+//! - `Is_Safe_Field::Fn(&str) -> bool` and `Validate_Field::Fn(&'static str,
+//!   &str) -> Result<(), Refusal>`: one manifest field safe to become part of
+//!   an install path (non-empty, unpadded, not a dot segment, no
+//!   control/reserved characters, at most 200 bytes, not ending with a dot).
 //! - `Is_Safe_Pin_Segment::Fn(&str) -> bool`: one safe product-pin segment
 //!   (non-empty ASCII letters, digits, `.`, `-` or `_`, not `.` or `..`).
 //! - `ManifestFacts::Struct`: one manifest's VSIX identity fields (`Publisher`,

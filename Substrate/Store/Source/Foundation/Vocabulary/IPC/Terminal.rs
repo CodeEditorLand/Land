@@ -13,13 +13,18 @@
 
 #[path = "Terminal/Create.rs"]
 pub mod Create;
+
 #[path = "Terminal/Dispose.rs"]
 pub mod Dispose;
+
 #[path = "Terminal/Hide.rs"]
 pub mod Hide;
+
 #[path = "Terminal/Layout_Info.rs"]
 pub mod Layout_Info;
+
 #[path = "Terminal/Send_Text.rs"]
 pub mod Send_Text;
+
 #[path = "Terminal/Show.rs"]
 pub mod Show;

@@ -89,6 +89,8 @@ pub mod Table;
 
 pub mod Telemetry_Event;
 
-use super::Vocabulary::Category::Enum as Category;
-use super::Vocabulary::Severity::Enum as Severity;
-use super::Vocabulary::Shape::Enum as Shape;
+use super::Vocabulary::{
+	Category::Enum as Category,
+	Severity::Enum as Severity,
+	Shape::Enum as Shape,
+};

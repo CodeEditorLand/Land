@@ -7,7 +7,8 @@
 //!   `Error_Common::Enum` variant it comes from (`From_Enum`) and converts back
 //!   to (`To_Enum`), an optional TS legacy `type` tag (`Legacy`), `Category`,
 //!   `Severity`, a `{Placeholder}` `Message` template and its gRPC
-//!   (`gRPC`/`gRPC_Name`), HTTP (`HTTP`), Tauri (`Tauri`) and RPC (`RPC`) codes.
+//!   (`gRPC`/`gRPC_Name`), HTTP (`HTTP`), Tauri (`Tauri`) and RPC (`RPC`)
+//!   codes.
 //! - `Lookup::Find::Fn` is the exact lookup; `Lookup::Classify::Fn` never fails
 //!   and resolves an unknown code to `common.internal.unknown` while
 //!   `Failure::Struct::Raw_Code` keeps the original text.
@@ -62,8 +63,8 @@
 //! - `Lookup` owns exact lookup, catch-all classification and free-text
 //!   classification; `Wire` owns the gRPC/HTTP/Tauri/RPC mappings.
 //! - `Message` owns template rendering and field schemas; `Catalog` owns the
-//!   NLS/telemetry/log catalog columns; `Boundary` owns the Hosted
-//!   result/error mapping helpers.
+//!   NLS/telemetry/log catalog columns; `Boundary` owns the Hosted result/error
+//!   mapping helpers.
 //! - `Render` owns the pure generated Rust and TypeScript projection renderers.
 //!
 //! Schema index: this file declares its children only; `Test` holds the unit

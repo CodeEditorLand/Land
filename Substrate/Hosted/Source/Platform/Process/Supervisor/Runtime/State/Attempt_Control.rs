@@ -6,7 +6,8 @@ pub(in crate::Platform::Process::Supervisor::Runtime) struct Struct {
 	pub(in crate::Platform::Process::Supervisor::Runtime) Generation: u32,
 
 	/// Cancellation token of the running `Run::Await_Observed` call.
-	pub(in crate::Platform::Process::Supervisor::Runtime) Cancellation: Cancellation,
+	pub(in crate::Platform::Process::Supervisor::Runtime) Cancellation:
+		Cancellation,
 }
 
 use crate::Process::Cancellation;

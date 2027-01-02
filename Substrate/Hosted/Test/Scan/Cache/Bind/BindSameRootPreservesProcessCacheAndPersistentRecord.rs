@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - Re-binding the same workspace root MUST keep `Bound_Root`, `Persistent`,
-//!   `Ensure_Bound`, the process cache and the persisted parsed record
-//!   intact, without re-parsing or eviction.
+//!   `Ensure_Bound`, the process cache and the persisted parsed record intact,
+//!   without re-parsing or eviction.
 
 /// Re-binding the same root preserves process and persistent parsed records.
 #[test]

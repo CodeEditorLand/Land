@@ -149,5 +149,4 @@ pub(super) fn Fn(
 	Some(())
 }
 
-use super::Prim::Enum as Prim;
-use super::Range_Version::Struct as Range_Version;
+use super::{Prim::Enum as Prim, Range_Version::Struct as Range_Version};

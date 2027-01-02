@@ -1,6 +1,7 @@
 //! # Hosted::Platform::Process::Supervisor::Runtime::State: shared supervisor state, table and lookups
 //!
-//! Router for the shared state, table and lookup leaves; each child owns its contract.
+//! Router for the shared state, table and lookup leaves; each child owns its
+//! contract.
 
 pub(super) mod Attempt_Control;
 

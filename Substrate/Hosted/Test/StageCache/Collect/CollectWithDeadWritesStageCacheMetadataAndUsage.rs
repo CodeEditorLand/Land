@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn`: `Collect_With_Dead` evicts the dead slot and its object, then
-//!   stage-cache `Metadata` at the stage manager root records the
-//!   `stage-cache` label, `Collects`, `Last_Evicted`, `Last_Objects_Removed`
-//!   and zero entries and objects, matching `Usage`.
+//!   stage-cache `Metadata` at the stage manager root records the `stage-cache`
+//!   label, `Collects`, `Last_Evicted`, `Last_Objects_Removed` and zero entries
+//!   and objects, matching `Usage`.
 
 /// Collection writes stage-cache metadata and usage after dead eviction.
 #[test]
@@ -29,7 +29,11 @@ fn Fn() {
 		)
 	);
 
-	let Identity = crate::Harness::IdentityOf::Fn("generator/1", "input-a", "configuration-a");
+	let Identity = crate::Harness::IdentityOf::Fn(
+		"generator/1",
+		"input-a",
+		"configuration-a",
+	);
 
 	let At = "output.txt";
 
@@ -81,11 +85,7 @@ fn Fn() {
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
-use Hosted::Cache::Manager::Manager;
-use Hosted::Stage::Cache::{
-	Collect_With_Dead,
-	Identity,
-	Marker,
-	Output,
-	Record,
+use Hosted::{
+	Cache::Manager::Manager,
+	Stage::Cache::{Collect_With_Dead, Identity, Marker, Output, Record},
 };

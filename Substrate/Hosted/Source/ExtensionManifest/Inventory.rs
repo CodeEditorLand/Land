@@ -9,9 +9,9 @@
 //!   test-harness-only extension directory; the policy list is owned by the
 //!   caller (`Common::Probe::ExtensionScan::Deny::TestOnlyExtensions`).
 //! - `IsIncludedBuiltin::Fn(Directory, Excluded, Deny, TestOnly,
-//!   IncludeTestOnly)`: true when the built-in directory belongs to the
-//!   scanned inventory under the launch's test-extension policy (not hidden,
-//!   not denied, not excluded and test-only only when `IncludeTestOnly`).
+//!   IncludeTestOnly)`: true when the built-in directory belongs to the scanned
+//!   inventory under the launch's test-extension policy (not hidden, not
+//!   denied, not excluded and test-only only when `IncludeTestOnly`).
 //! - `IsShippedBuiltin::Fn(Directory, Excluded, Deny, TestOnly)`: the Test-off
 //!   default of `IsIncludedBuiltin::Fn`.
 //!

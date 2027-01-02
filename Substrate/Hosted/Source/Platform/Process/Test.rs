@@ -4,8 +4,9 @@
 //!
 //! - One leaf per test; `Expected_Node` and `Observed_Stale` build the shared
 //!   classification fixtures, the Windows helpers build real child trees for
-//!   the native tests, and `Emit_Held_Law_Rows_For_Descendant_Additivity_And_Absence`
-//!   checks the descendant additivity and absence law rows.
+//!   the native tests, and
+//!   `Emit_Held_Law_Rows_For_Descendant_Additivity_And_Absence` checks the
+//!   descendant additivity and absence law rows.
 //!
 //! ## Limits
 //!

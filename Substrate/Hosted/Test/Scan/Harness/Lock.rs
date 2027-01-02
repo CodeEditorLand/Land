@@ -1,4 +1,5 @@
-//! Hosted::Test::Scan::Harness::Lock: serialize Scan tests and reset scan cache state
+//! Hosted::Test::Scan::Harness::Lock: serialize Scan tests and reset scan cache
+//! state
 //!
 //! ## Contract
 //!
@@ -9,8 +10,8 @@
 //!
 //! ## Limits
 //!
-//! - Serializes Scan tests within this test binary only; separate test
-//!   binaries are separate processes and do not share the lock.
+//! - Serializes Scan tests within this test binary only; separate test binaries
+//!   are separate processes and do not share the lock.
 
 /// Acquire the shared serialization mutex and reset the process scan cache
 /// before a test body.

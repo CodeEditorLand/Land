@@ -2,26 +2,24 @@
 //!
 //! ## Contract
 //!
-//! - `DirectoryDigestTracksChangedAndRemovedFiles`: directory digest,
-//!   manifest and persistence tracking.
-//! - `DirectoryIgnoresChangesInsideSkippedDirectories`: changes inside
-//!   skipped directories are ignored.
+//! - `DirectoryDigestTracksChangedAndRemovedFiles`: directory digest, manifest
+//!   and persistence tracking.
+//! - `DirectoryIgnoresChangesInsideSkippedDirectories`: changes inside skipped
+//!   directories are ignored.
 //! - `DirectoryIncludesHiddenFiles`: directory includes dot-prefixed files.
 //! - `DirectoryWithOnlySkippedFilesDigestsEmptyBytes`: directory with only
 //!   skipped files digests empty bytes.
 //! - `EmptyDirectoryDigestsEmptyBytesWhileEmptyGlobIsEmpty`: empty directory
 //!   digest and empty glob semantics.
-//! - `FingerprintOfTracksTreeChanges`: tree fingerprint tracks content
-//!   changes.
+//! - `FingerprintOfTracksTreeChanges`: tree fingerprint tracks content changes.
 //! - `GlobMatchesCanonicalRowsAndSizeWalksSharedFiles`: glob matching over
 //!   canonical rows and shared-walker size.
-//! - `LargeTreeManifestMatchesCanonicalRowsAndStreamsBoundedFiles`: large
-//!   tree manifest through bounded file streaming.
+//! - `LargeTreeManifestMatchesCanonicalRowsAndStreamsBoundedFiles`: large tree
+//!   manifest through bounded file streaming.
 //!
 //! ## Limits
 //!
-//! - Nothing at this level: declaration file; each child owns its own
-//!   contract.
+//! - Nothing at this level: declaration file; each child owns its own contract.
 
 #[path = "Tree/DirectoryDigestTracksChangedAndRemovedFiles.rs"]
 pub mod DirectoryDigestTracksChangedAndRemovedFiles;

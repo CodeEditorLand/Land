@@ -1,6 +1,8 @@
 //! # Hosted::ExtensionCompatibility::Range::Parse::Parse_Range_Host: parse one host version for the npm range matcher
 
-pub(in crate::ExtensionCompatibility::Range) fn Fn(Text: &str) -> Option<Range_Version> {
+pub(in crate::ExtensionCompatibility::Range) fn Fn(
+	Text: &str,
+) -> Option<Range_Version> {
 	let Parts = Range_Components(Text)?;
 
 	Some(Range_Version {
@@ -12,5 +14,7 @@ pub(in crate::ExtensionCompatibility::Range) fn Fn(Text: &str) -> Option<Range_V
 	})
 }
 
-use super::Range_Components::Fn as Range_Components;
-use super::Range_Version::Struct as Range_Version;
+use super::{
+	Range_Components::Fn as Range_Components,
+	Range_Version::Struct as Range_Version,
+};

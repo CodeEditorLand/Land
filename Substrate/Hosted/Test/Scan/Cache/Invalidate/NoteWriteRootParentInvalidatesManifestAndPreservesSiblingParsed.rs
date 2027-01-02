@@ -4,8 +4,8 @@
 //!
 //! - `Scan::Cache::Note_Write` for a file directly under the workspace root
 //!   MUST evict the written file's parsed row and the root directory manifest
-//!   row (counting misses) while preserving sibling parsed rows in process
-//!   and persistent cache.
+//!   row (counting misses) while preserving sibling parsed rows in process and
+//!   persistent cache.
 
 /// Writing a root-level file evicts the root manifest and the written row but
 /// preserves siblings.

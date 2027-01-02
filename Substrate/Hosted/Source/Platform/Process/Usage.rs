@@ -132,10 +132,14 @@ pub(crate) fn Read_Job(Job: usize) -> Usage {
 	let Extended_Read = unsafe {
 		QueryInformationJobObject(
 			Handle,
+
 			super::Native::Windows::Constants::JOB_OBJECT_EXTENDED_LIMIT_INFORMATION_CLASS::Const,
+
 			(&mut Extended as *mut super::Native::Windows::Types::Job_Extended_Limit_Information::Struct)
 				.cast(),
+
 			std::mem::size_of::<super::Native::Windows::Types::Job_Extended_Limit_Information::Struct>() as u32,
+
 			&mut Returned,
 		)
 	};
@@ -304,18 +308,21 @@ unsafe extern "system" {
 #[cfg(windows)]
 fn Windows_Read() -> Usage {
 	// SAFETY: GetCurrentProcess returns a valid pseudo handle for this process.
-	let Current = unsafe { super::Native::Windows::Kernel32::GetCurrentProcess() };
+	let Current =
+		unsafe { super::Native::Windows::Kernel32::GetCurrentProcess() };
 
 	Windows_Read_Handle(Current)
 }
 
 #[cfg(windows)]
 fn Windows_Read_Handle(Handle: *mut std::ffi::c_void) -> Usage {
-	let mut Creation = super::Native::Windows::Types::File_Time::Struct::default();
+	let mut Creation =
+		super::Native::Windows::Types::File_Time::Struct::default();
 
 	let mut Exit = super::Native::Windows::Types::File_Time::Struct::default();
 
-	let mut Kernel = super::Native::Windows::Types::File_Time::Struct::default();
+	let mut Kernel =
+		super::Native::Windows::Types::File_Time::Struct::default();
 
 	let mut User = super::Native::Windows::Types::File_Time::Struct::default();
 

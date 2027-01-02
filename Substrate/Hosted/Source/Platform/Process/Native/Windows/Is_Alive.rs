@@ -23,10 +23,12 @@ pub(in crate::Platform::Process) fn Fn(PID: u32) -> bool {
 	Wait == WAIT_TIMEOUT
 }
 
-use super::Constants::{
-	ERROR_ACCESS_DENIED::Const as ERROR_ACCESS_DENIED,
-	PROCESS_QUERY_LIMITED_INFORMATION::Const as PROCESS_QUERY_LIMITED_INFORMATION,
-	SYNCHRONIZE::Const as SYNCHRONIZE,
-	WAIT_TIMEOUT::Const as WAIT_TIMEOUT,
+use super::{
+	Constants::{
+		ERROR_ACCESS_DENIED::Const as ERROR_ACCESS_DENIED,
+		PROCESS_QUERY_LIMITED_INFORMATION::Const as PROCESS_QUERY_LIMITED_INFORMATION,
+		SYNCHRONIZE::Const as SYNCHRONIZE,
+		WAIT_TIMEOUT::Const as WAIT_TIMEOUT,
+	},
+	Kernel32::{CloseHandle, OpenProcess, WaitForSingleObject},
 };
-use super::Kernel32::{CloseHandle, OpenProcess, WaitForSingleObject};

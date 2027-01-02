@@ -12,8 +12,11 @@ fn Fn() {
 	assert_eq!(Verdict::Stale.Label(), "Stale");
 }
 
-use crate::Platform::Process::Verify::Classify::Fn as Classify;
-use crate::Platform::Process::Verify::Verdict::Enum as Verdict;
-
-use super::Expected_Node::Fn as Expected_Node;
-use super::Observed_Stale::Fn as Observed_Stale;
+use crate::Platform::Process::Verify::{
+	Classify::Fn as Classify,
+	Verdict::Enum as Verdict,
+};
+use super::{
+	Expected_Node::Fn as Expected_Node,
+	Observed_Stale::Fn as Observed_Stale,
+};

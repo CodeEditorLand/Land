@@ -13,13 +13,18 @@
 
 #[path = "Keybinding/Add.rs"]
 pub mod Add;
+
 #[path = "Keybinding/Evaluate_When.rs"]
 pub mod Evaluate_When;
+
 #[path = "Keybinding/Get_All.rs"]
 pub mod Get_All;
+
 #[path = "Keybinding/Lookup.rs"]
 pub mod Lookup;
+
 #[path = "Keybinding/Remove.rs"]
 pub mod Remove;
+
 #[path = "Keybinding/Resolve.rs"]
 pub mod Resolve;

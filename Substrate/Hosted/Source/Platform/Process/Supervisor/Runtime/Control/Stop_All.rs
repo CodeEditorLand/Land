@@ -34,8 +34,11 @@ pub async fn Fn() -> usize {
 
 		Request_Stop_Inner(&Inner);
 
-		let _ =
-			tokio::time::timeout(Limit::Stop_Settle::Const, Wait_Stopped_Inner(&Inner)).await;
+		let _ = tokio::time::timeout(
+			Limit::Stop_Settle::Const,
+			Wait_Stopped_Inner(&Inner),
+		)
+		.await;
 
 		if Active {
 			Stopped += 1;
@@ -47,10 +50,18 @@ pub async fn Fn() -> usize {
 
 use std::sync::Arc;
 
-use crate::Platform::Process::Supervisor::Phase;
-use crate::Platform::Process::Supervisor::Runtime::Attempt::Request_Stop_Inner::Fn as Request_Stop_Inner;
-use crate::Platform::Process::Supervisor::Runtime::Attempt::Wait_Stopped_Inner::Fn as Wait_Stopped_Inner;
-use crate::Platform::Process::Supervisor::Runtime::Limit;
-use crate::Platform::Process::Supervisor::Runtime::State::Lock::Fn as Lock;
-use crate::Platform::Process::Supervisor::Runtime::State::Lookup_All::Fn as Lookup_All;
-use crate::Platform::Process::Supervisor::Runtime::State::Supervisor_Inner::Struct as Supervisor_Inner;
+use crate::Platform::Process::Supervisor::{
+	Phase,
+	Runtime::{
+		Attempt::{
+			Request_Stop_Inner::Fn as Request_Stop_Inner,
+			Wait_Stopped_Inner::Fn as Wait_Stopped_Inner,
+		},
+		Limit,
+		State::{
+			Lock::Fn as Lock,
+			Lookup_All::Fn as Lookup_All,
+			Supervisor_Inner::Struct as Supervisor_Inner,
+		},
+	},
+};

@@ -11,8 +11,9 @@
 //! - `Proposal_Allowed::Fn(&Declared, &Granted, Proposal) -> Compatibility`:
 //!   one proposal must be both declared by the extension and granted by the
 //!   product (`ProposalNotDeclared` or `ProposalNotGranted`).
-//! - `Evaluate_Proposals::Fn(&Declared, &Granted, &Requested) -> Compatibility`:
-//!   evaluates every requested proposal and combines the refusals.
+//! - `Evaluate_Proposals::Fn(&Declared, &Granted, &Requested) ->
+//!   Compatibility`: evaluates every requested proposal and combines the
+//!   refusals.
 //!
 //! ## Limits
 //!

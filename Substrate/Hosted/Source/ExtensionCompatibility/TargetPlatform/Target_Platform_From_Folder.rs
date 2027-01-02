@@ -2,13 +2,7 @@
 
 /// The platform encoded in an extension folder name
 /// (`<publisher>.<name>-<version>-<platform>`), when the folder carries one.
-pub fn Fn(
-	FolderName: &str,
-
-	Identifier: &str,
-
-	Version: &str,
-) -> Option<String> {
+pub fn Fn(FolderName: &str, Identifier: &str, Version: &str) -> Option<String> {
 	if Identifier.is_empty() || Version.is_empty() {
 		return None;
 	}

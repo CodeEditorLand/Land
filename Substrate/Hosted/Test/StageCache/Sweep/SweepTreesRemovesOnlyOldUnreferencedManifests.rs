@@ -86,10 +86,7 @@ fn Fn() {
 use std::time::Duration;
 
 use bbtree::unsync::BBTreeSet;
-
-use Hosted::Cache::Manager::Manager;
-use Hosted::Stage::Cache::{
-	Store_Tree_Object,
-	Sweep_Trees,
-	Trees_Directory,
+use Hosted::{
+	Cache::Manager::Manager,
+	Stage::Cache::{Store_Tree_Object, Sweep_Trees, Trees_Directory},
 };

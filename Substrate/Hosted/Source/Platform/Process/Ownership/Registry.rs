@@ -12,7 +12,8 @@
 //! - `Release_All::Fn() -> usize`: drains every lease and drops it outside the
 //!   lock, terminating owned children and leaving detached ones running;
 //!   returns the number of leases released.
-//! - `Has::Fn(Name) -> bool` and `PID::Fn(Name) -> Option<u32>`: read the table.
+//! - `Has::Fn(Name) -> bool` and `PID::Fn(Name) -> Option<u32>`: read the
+//!   table.
 //! - `Held` is the one process-wide table; `Lock` recovers a poisoned guard.
 //!
 //! ## Limits
@@ -20,8 +21,8 @@
 //! - In-process only: the table does not coordinate across Mountain instances.
 //!
 //! Schema index: this file declares its children; `Hold`, `Release`,
-//! `Release_PID`, `Release_All`, `Has` and `PID` are the named table operations,
-//! `Held` is the table and `Lock` guards it.
+//! `Release_PID`, `Release_All`, `Has` and `PID` are the named table
+//! operations, `Held` is the table and `Lock` guards it.
 
 pub mod Has;
 

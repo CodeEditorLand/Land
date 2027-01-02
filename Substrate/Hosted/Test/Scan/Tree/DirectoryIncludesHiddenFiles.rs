@@ -1,10 +1,10 @@
-//! Hosted::Test::Scan::Tree::DirectoryIncludesHiddenFiles: directory includes dot-prefixed files
+//! Hosted::Test::Scan::Tree::DirectoryIncludesHiddenFiles: directory includes
+//! dot-prefixed files
 //!
 //! ## Contract
 //!
 //! - `Scan::Tree::{Directory, Manifest}` MUST include dot-prefixed regular
-//!   files in sorted manifest rows and count their bytes in the reported
-//!   size.
+//!   files in sorted manifest rows and count their bytes in the reported size.
 
 /// `Scan::Tree::Directory` includes hidden files in the canonical manifest.
 #[test]

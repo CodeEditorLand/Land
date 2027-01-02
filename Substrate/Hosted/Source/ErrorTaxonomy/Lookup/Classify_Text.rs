@@ -47,6 +47,4 @@ pub fn Fn(Text: &str, Fallback: &str) -> &'static Struct {
 	Matched.map(Classify::Fn).unwrap_or_else(|| Classify::Fn(Fallback))
 }
 
-use super::super::Entry::Struct;
-use super::Classify;
-use super::Find;
+use super::{super::Entry::Struct, Classify, Find};

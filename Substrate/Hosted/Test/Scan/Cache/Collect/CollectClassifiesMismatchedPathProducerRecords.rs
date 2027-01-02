@@ -5,8 +5,8 @@
 //! - `Scan::Cache::Collect_After_Write` MUST classify a directory-producer
 //!   record keyed under a file path as a stale directory record and a
 //!   parsed-producer record keyed under a directory path as a stale parsed
-//!   record, with no invalid evictions, errors or kept rows and a
-//!   `Gc_Removed` delta of at least two.
+//!   record, with no invalid evictions, errors or kept rows and a `Gc_Removed`
+//!   delta of at least two.
 
 /// Collection classifies records whose path kind does not match their
 /// producer.

@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn`: the key identity changes with generator/owner version, input
-//!   digest and configuration digest; an incomplete identity is refused.
+//! - `Fn`: the key identity changes with generator/owner version, input digest
+//!   and configuration digest; an incomplete identity is refused.
 
 /// The cache key changes with generator, input and configuration, and an
 /// incomplete identity is refused.
@@ -11,7 +11,11 @@
 fn Fn() {
 	let _Serial = TestSupport::Serial::Fn();
 
-	let Base = crate::Harness::IdentityOf::Fn("generator/1", "input-a", "configuration-a");
+	let Base = crate::Harness::IdentityOf::Fn(
+		"generator/1",
+		"input-a",
+		"configuration-a",
+	);
 
 	assert!(Base.Valid());
 
@@ -19,23 +23,35 @@ fn Fn() {
 
 	assert_ne!(
 		Base.Key().expect("base key"),
-		crate::Harness::IdentityOf::Fn("generator/2", "input-a", "configuration-a")
-			.Key()
-			.expect("generator key")
+		crate::Harness::IdentityOf::Fn(
+			"generator/2",
+			"input-a",
+			"configuration-a"
+		)
+		.Key()
+		.expect("generator key")
 	);
 
 	assert_ne!(
 		Base.Key().expect("base key"),
-		crate::Harness::IdentityOf::Fn("generator/1", "input-b", "configuration-a")
-			.Key()
-			.expect("input key")
+		crate::Harness::IdentityOf::Fn(
+			"generator/1",
+			"input-b",
+			"configuration-a"
+		)
+		.Key()
+		.expect("input key")
 	);
 
 	assert_ne!(
 		Base.Key().expect("base key"),
-		crate::Harness::IdentityOf::Fn("generator/1", "input-a", "configuration-b")
-			.Key()
-			.expect("configuration key")
+		crate::Harness::IdentityOf::Fn(
+			"generator/1",
+			"input-a",
+			"configuration-b"
+		)
+		.Key()
+		.expect("configuration key")
 	);
 
 	assert!(

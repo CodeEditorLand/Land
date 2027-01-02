@@ -13,7 +13,9 @@
 
 #[path = "Progress/Begin.rs"]
 pub mod Begin;
+
 #[path = "Progress/End.rs"]
 pub mod End;
+
 #[path = "Progress/Report.rs"]
 pub mod Report;

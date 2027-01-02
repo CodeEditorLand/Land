@@ -4,8 +4,8 @@
 //!
 //! - `Fn`: collection keeps the referenced directory manifest, its child file
 //!   objects and section objects while the marker is leased, sweeps an
-//!   unreferenced orphan, and removes the manifest, children and section
-//!   object once the entry is evicted.
+//!   unreferenced orphan, and removes the manifest, children and section object
+//!   once the entry is evicted.
 
 /// Collection keeps directory children and section objects while referenced.
 #[test]
@@ -49,7 +49,11 @@ fn Fn() {
 		Policy::Persistent().With_Limits(Limits),
 	);
 
-	let Identity = crate::Harness::IdentityOf::Fn("generator/1", "input-a", "configuration-a");
+	let Identity = crate::Harness::IdentityOf::Fn(
+		"generator/1",
+		"input-a",
+		"configuration-a",
+	);
 
 	let Outputs = vec![
 		Output {
@@ -125,17 +129,16 @@ fn Fn() {
 
 use std::time::Duration;
 
-use Hosted::Cache::{
-	Manager::Manager,
-	Policy::CachePolicyRow as Policy,
-};
-use Hosted::Stage::Cache::{
-	Collect,
-	Identity,
-	Marker,
-	Object_Path,
-	Output,
-	Record_With,
-	Store_Object,
-	Tree_Object_Path,
+use Hosted::{
+	Cache::{Manager::Manager, Policy::CachePolicyRow as Policy},
+	Stage::Cache::{
+		Collect,
+		Identity,
+		Marker,
+		Object_Path,
+		Output,
+		Record_With,
+		Store_Object,
+		Tree_Object_Path,
+	},
 };

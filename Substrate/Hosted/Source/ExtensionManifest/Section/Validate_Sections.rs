@@ -65,6 +65,10 @@ pub fn Fn(
 
 use bbtree::unsync::BBTreeMap;
 
-use super::super::ContributionSection::Enum as ContributionSection;
-use super::super::Row::SectionEntryRow::Struct as SectionEntryRow;
-use super::super::Row::SectionRow::Struct as SectionRow;
+use super::super::{
+	ContributionSection::Enum as ContributionSection,
+	Row::{
+		SectionEntryRow::Struct as SectionEntryRow,
+		SectionRow::Struct as SectionRow,
+	},
+};

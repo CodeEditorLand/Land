@@ -5,5 +5,7 @@ pub fn Fn(Name: &str) -> Option<Handle> {
 	Lookup(Name).map(|Inner| Handle { Inner })
 }
 
-use crate::Platform::Process::Supervisor::Runtime::Handle::Struct as Handle;
-use crate::Platform::Process::Supervisor::Runtime::State::Lookup::Fn as Lookup;
+use crate::Platform::Process::Supervisor::Runtime::{
+	Handle::Struct as Handle,
+	State::Lookup::Fn as Lookup,
+};

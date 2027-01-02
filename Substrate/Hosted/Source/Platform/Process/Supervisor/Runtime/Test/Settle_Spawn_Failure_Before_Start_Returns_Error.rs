@@ -25,8 +25,12 @@ async fn Fn() {
 	assert!(!Is_Running("supervisor-test-spawn-failure"));
 }
 
-use crate::Platform::Process::Supervisor::{ChildSpecification, Phase};
-use crate::Platform::Process::Supervisor::Runtime::Query::Is_Running::Fn as Is_Running;
-use crate::Platform::Process::Supervisor::Runtime::Query::Snapshot::Fn as Snapshot;
-use crate::Platform::Process::Supervisor::Runtime::Start::Fn as Start;
-use crate::Platform::Process::Supervisor::Runtime::Start_Error::Enum as Start_Error;
+use crate::Platform::Process::Supervisor::{
+	ChildSpecification,
+	Phase,
+	Runtime::{
+		Query::{Is_Running::Fn as Is_Running, Snapshot::Fn as Snapshot},
+		Start::Fn as Start,
+		Start_Error::Enum as Start_Error,
+	},
+};

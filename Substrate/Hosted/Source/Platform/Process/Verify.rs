@@ -2,23 +2,24 @@
 //!
 //! ## Contract
 //!
-//! - `Expected::Struct`: the verified-owner description: required `Image` basename,
-//!   required `Command_Line_Fragments` (all must occur), and required
+//! - `Expected::Struct`: the verified-owner description: required `Image`
+//!   basename, required `Command_Line_Fragments` (all must occur), and required
 //!   `Created_Before` epoch-millisecond upper bound (the candidate must have
-//!   been created strictly before it; callers pass `Native::Current_Created_At::Fn()`
-//!   of the host so a concurrent or newer instance is never stale).
-//! - `Observed::Struct`: one process identity snapshot (`Image`, `Command_Line`,
-//!   `Created_At` epoch milliseconds, any of which may be missing when the
-//!   process cannot be queried); `Observed::Struct::Missing` builds the
-//!   all-missing snapshot.
-//! - `Verdict::Enum`: the ownership decision for one observed process:
-//!   `Stale` (matches every check and may be terminated), `Self_Process` (the
-//!   host PID), `Unverified` (a required identity field is missing or the
-//!   expected description is empty; leave running), `Foreign_Image`,
+//!   been created strictly before it; callers pass
+//!   `Native::Current_Created_At::Fn()` of the host so a concurrent or newer
+//!   instance is never stale).
+//! - `Observed::Struct`: one process identity snapshot (`Image`,
+//!   `Command_Line`, `Created_At` epoch milliseconds, any of which may be
+//!   missing when the process cannot be queried); `Observed::Struct::Missing`
+//!   builds the all-missing snapshot.
+//! - `Verdict::Enum`: the ownership decision for one observed process: `Stale`
+//!   (matches every check and may be terminated), `Self_Process` (the host
+//!   PID), `Unverified` (a required identity field is missing or the expected
+//!   description is empty; leave running), `Foreign_Image`,
 //!   `Foreign_Command_Line` or `Newer_Than_Bound`.
-//! - `Classify::Fn(&Observed, &Expected, Self_PID, Ignore_Case) -> Verdict`: pure
-//!   ownership decision. `Self_Process` for the host PID; `Unverified` for a
-//!   missing image, missing command line when fragments are required, missing
+//! - `Classify::Fn(&Observed, &Expected, Self_PID, Ignore_Case) -> Verdict`:
+//!   pure ownership decision. `Self_Process` for the host PID; `Unverified` for
+//!   a missing image, missing command line when fragments are required, missing
 //!   creation time or empty expected image; `Foreign_Image` for another image
 //!   basename; `Foreign_Command_Line` when a required fragment is absent;
 //!   `Newer_Than_Bound` when the process was created at or after

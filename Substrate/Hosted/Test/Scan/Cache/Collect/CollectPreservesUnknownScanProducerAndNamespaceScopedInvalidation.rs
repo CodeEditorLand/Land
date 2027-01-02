@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Scan::Cache::Collect_After_Write` MUST keep foreign-namespace entries
-//!   and forward-compatible unknown scan-producer entries with zero evictions
-//!   and no errors; `Scan::Cache::Invalidate_Path` MUST evict only
-//!   scan-namespace records for the path and leave a foreign-namespace record
-//!   naming the same path untouched.
+//! - `Scan::Cache::Collect_After_Write` MUST keep foreign-namespace entries and
+//!   forward-compatible unknown scan-producer entries with zero evictions and
+//!   no errors; `Scan::Cache::Invalidate_Path` MUST evict only scan-namespace
+//!   records for the path and leave a foreign-namespace record naming the same
+//!   path untouched.
 
 /// Collection and path invalidation are scoped to the scan namespace and keep
 /// unknown scan producers.

@@ -35,9 +35,16 @@ fn Fn() {
 		Policy::Persistent().With_Limits(Limits),
 	);
 
-	let Identity = crate::Harness::IdentityOf::Fn("generator/1", "input-a", "configuration-a");
+	let Identity = crate::Harness::IdentityOf::Fn(
+		"generator/1",
+		"input-a",
+		"configuration-a",
+	);
 
-	let Marker = crate::Harness::MarkerOf::Fn(&Identity, vec![crate::Harness::OutputAt::Fn(&At, &Digest)]);
+	let Marker = crate::Harness::MarkerOf::Fn(
+		&Identity,
+		vec![crate::Harness::OutputAt::Fn(&At, &Digest)],
+	);
 
 	// Record writes the marker and object, then collects; the just-recorded
 	// slot is protected from the 1-byte object cap.
@@ -74,16 +81,18 @@ fn Fn() {
 
 use std::time::Duration;
 
-use Hosted::Cache::{
-	Manager::{Evict, Manager},
-	Policy::CachePolicyRow as Policy,
-};
-use Hosted::Stage::Cache::{
-	Collect,
-	Files_Current,
-	Identity,
-	Marker,
-	Objects_Directory,
-	Probe,
-	Record,
+use Hosted::{
+	Cache::{
+		Manager::{Evict, Manager},
+		Policy::CachePolicyRow as Policy,
+	},
+	Stage::Cache::{
+		Collect,
+		Files_Current,
+		Identity,
+		Marker,
+		Objects_Directory,
+		Probe,
+		Record,
+	},
 };

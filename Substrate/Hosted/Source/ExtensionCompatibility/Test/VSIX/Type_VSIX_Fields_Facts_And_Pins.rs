@@ -7,10 +7,7 @@ fn Fn() {
 	assert!(Validate_Field("version", "1.2.3-beta+build").is_ok());
 
 	for Bad in ["", "..", "../evil", "a/b", "a\\b", "a:b", "trailing."] {
-		assert!(
-			Validate_Field("name", Bad).is_err(),
-			"{Bad} must be refused"
-		);
+		assert!(Validate_Field("name", Bad).is_err(), "{Bad} must be refused");
 	}
 
 	assert!(Is_Safe_Pin_Segment("ms-vscode.js-debug"));
@@ -61,8 +58,12 @@ fn Fn() {
 
 use serde_json::json;
 
-use crate::ExtensionCompatibility::Answer::Refusal::Enum as Refusal;
-use crate::ExtensionCompatibility::VSIX::Is_Safe_Pin_Segment::Fn as Is_Safe_Pin_Segment;
-use crate::ExtensionCompatibility::VSIX::Manifest_Facts::Fn as Manifest_Facts;
-use crate::ExtensionCompatibility::VSIX::Pin_Matches_Manifest::Fn as Pin_Matches_Manifest;
-use crate::ExtensionCompatibility::VSIX::Validate_Field::Fn as Validate_Field;
+use crate::ExtensionCompatibility::{
+	Answer::Refusal::Enum as Refusal,
+	VSIX::{
+		Is_Safe_Pin_Segment::Fn as Is_Safe_Pin_Segment,
+		Manifest_Facts::Fn as Manifest_Facts,
+		Pin_Matches_Manifest::Fn as Pin_Matches_Manifest,
+		Validate_Field::Fn as Validate_Field,
+	},
+};

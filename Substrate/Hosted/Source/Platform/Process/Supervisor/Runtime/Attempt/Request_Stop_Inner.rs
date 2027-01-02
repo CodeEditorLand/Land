@@ -2,7 +2,9 @@
 
 /// Synchronously requests stop: cancels the active attempt, releases the
 /// PID-scoped named lease and calls the tree fallback.
-pub(in crate::Platform::Process::Supervisor::Runtime) fn Fn(Inner: &Arc<Supervisor_Inner>) {
+pub(in crate::Platform::Process::Supervisor::Runtime) fn Fn(
+	Inner: &Arc<Supervisor_Inner>,
+) {
 	let (Effect, Cancel, Grace) = {
 		let mut State = Lock(&Inner.State);
 
@@ -34,8 +36,14 @@ pub(in crate::Platform::Process::Supervisor::Runtime) fn Fn(Inner: &Arc<Supervis
 
 use std::sync::Arc;
 
-use crate::Platform::Process::Native::Terminate_Tree::Fn as Terminate_Tree;
-use crate::Platform::Process::Ownership::Registry;
-use crate::Platform::Process::Supervisor::Stop_Effect;
-use crate::Platform::Process::Supervisor::Runtime::State::Lock::Fn as Lock;
-use crate::Platform::Process::Supervisor::Runtime::State::Supervisor_Inner::Struct as Supervisor_Inner;
+use crate::Platform::Process::{
+	Native::Terminate_Tree::Fn as Terminate_Tree,
+	Ownership::Registry,
+	Supervisor::{
+		Runtime::State::{
+			Lock::Fn as Lock,
+			Supervisor_Inner::Struct as Supervisor_Inner,
+		},
+		Stop_Effect,
+	},
+};

@@ -98,13 +98,7 @@ fn Fn() {
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
-use Hosted::Cache::{
-	Manager::Manager,
-	Policy::CachePolicyRow as Policy,
-};
-use Hosted::Stage::Cache::{
-	Collect_With_Dead,
-	Identity,
-	Output,
-	Record,
+use Hosted::{
+	Cache::{Manager::Manager, Policy::CachePolicyRow as Policy},
+	Stage::Cache::{Collect_With_Dead, Identity, Output, Record},
 };

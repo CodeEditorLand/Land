@@ -3,11 +3,7 @@
 /// Whether an extension's target platform is compatible with the host
 /// platform, mirroring VS Code's `isTargetPlatformCompatible` for the
 /// single-platform case.
-pub fn Fn(
-	Extension: &str,
-
-	Host: &str,
-) -> Compatibility {
+pub fn Fn(Extension: &str, Host: &str) -> Compatibility {
 	let Extension = Extension.trim().to_lowercase();
 
 	let Host = Preferred_Platform(Host).to_lowercase();
@@ -55,8 +51,11 @@ pub fn Fn(
 	}
 }
 
-use super::Is_Safe_Registry_Segment::Fn as Is_Safe_Registry_Segment;
-use super::Preferred_Platform::Fn as Preferred_Platform;
-
-use crate::ExtensionCompatibility::Answer::Compatibility::Enum as Compatibility;
-use crate::ExtensionCompatibility::Answer::Refusal::Enum as Refusal;
+use super::{
+	Is_Safe_Registry_Segment::Fn as Is_Safe_Registry_Segment,
+	Preferred_Platform::Fn as Preferred_Platform,
+};
+use crate::ExtensionCompatibility::Answer::{
+	Compatibility::Enum as Compatibility,
+	Refusal::Enum as Refusal,
+};

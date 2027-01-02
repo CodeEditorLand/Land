@@ -20,9 +20,16 @@ fn Fn() {
 
 	let Manager = crate::Harness::ManagerOf::Fn(&Root);
 
-	let Identity = crate::Harness::IdentityOf::Fn("generator/1", "input-a", "configuration-a");
+	let Identity = crate::Harness::IdentityOf::Fn(
+		"generator/1",
+		"input-a",
+		"configuration-a",
+	);
 
-	let Marker = crate::Harness::MarkerOf::Fn(&Identity, vec![crate::Harness::OutputAt::Fn(&At, &Digest)]);
+	let Marker = crate::Harness::MarkerOf::Fn(
+		&Identity,
+		vec![crate::Harness::OutputAt::Fn(&At, &Digest)],
+	);
 
 	assert!(Record(&Manager, &Root, &Identity, &Marker));
 
@@ -76,9 +83,15 @@ fn Fn() {
 		.With_Input("input-a")
 		.With_Configuration("configuration-a");
 
-	let First_Marker = crate::Harness::MarkerOf::Fn(&First, vec![crate::Harness::OutputAt::Fn(&At, &Digest)]);
+	let First_Marker = crate::Harness::MarkerOf::Fn(
+		&First,
+		vec![crate::Harness::OutputAt::Fn(&At, &Digest)],
+	);
 
-	let Second_Marker = crate::Harness::MarkerOf::Fn(&Second, vec![crate::Harness::OutputAt::Fn(&At, &Digest)]);
+	let Second_Marker = crate::Harness::MarkerOf::Fn(
+		&Second,
+		vec![crate::Harness::OutputAt::Fn(&At, &Digest)],
+	);
 
 	Capacity
 		.Write_At(&First.Key().expect("first key"), &First_Marker, 1_000)
@@ -105,17 +118,13 @@ fn Fn() {
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
-use Hosted::Cache::{
-	Manager::{Evict, Manager},
-	Policy::CachePolicyRow as Policy,
-};
-use Hosted::Stage::{
+use Hosted::{
 	Cache::{
-		Files_Current,
-		Identity,
-		Marker,
-		Probe,
-		Record,
+		Manager::{Evict, Manager},
+		Policy::CachePolicyRow as Policy,
 	},
-	Why_Rebuilt,
+	Stage::{
+		Cache::{Files_Current, Identity, Marker, Probe, Record},
+		Why_Rebuilt,
+	},
 };

@@ -41,10 +41,13 @@ async fn Fn() {
 	assert!(matches!(Result, Err(Start_Error::Stopping { .. })));
 }
 
-use crate::Platform::Process::Supervisor::{ChildSpecification, Phase};
-use crate::Platform::Process::Supervisor::Runtime::Start::Fn as Start;
-use crate::Platform::Process::Supervisor::Runtime::Start_Error::Enum as Start_Error;
-use crate::Platform::Process::Supervisor::Runtime::State::Entry::Fn as Entry;
-use crate::Platform::Process::Supervisor::Runtime::State::Lock::Fn as Lock;
-
+use crate::Platform::Process::Supervisor::{
+	ChildSpecification,
+	Phase,
+	Runtime::{
+		Start::Fn as Start,
+		Start_Error::Enum as Start_Error,
+		State::{Entry::Fn as Entry, Lock::Fn as Lock},
+	},
+};
 use super::Echo_Command::Fn as Echo_Command;

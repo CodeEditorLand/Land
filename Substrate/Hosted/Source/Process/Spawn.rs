@@ -16,13 +16,14 @@
 //!   console is not hidden.
 //! - `Live(&Specification, Ownership, Option<&Cancellation>) -> Result<Child,
 //!   Error>`: synchronously spawns the direct child, reports a spawn failure
-//!   immediately as `Error::Spawn`, attaches a `Platform::Process::Ownership::Lease::Struct` under
-//!   the requested ownership and registers it in the named `Registry` (owned
-//!   leases are killed with the tree on drop, cancellation, timeout or host
-//!   exit; detached leases are never signalled), arms an optional
-//!   timeout/cancellation watcher on a `Hosted::Execution` background lane, and
-//!   returns the `Child`. Arming the watcher requires a current Tokio runtime;
-//!   without one the spawn is cleaned up and `Error::Runtime` is returned.
+//!   immediately as `Error::Spawn`, attaches a
+//!   `Platform::Process::Ownership::Lease::Struct` under the requested
+//!   ownership and registers it in the named `Registry` (owned leases are
+//!   killed with the tree on drop, cancellation, timeout or host exit; detached
+//!   leases are never signalled), arms an optional timeout/cancellation watcher
+//!   on a `Hosted::Execution` background lane, and returns the `Child`. Arming
+//!   the watcher requires a current Tokio runtime; without one the spawn is
+//!   cleaned up and `Error::Runtime` is returned.
 //! - `Detached(&Specification) -> Result<(), Error>`: spawn-and-forget form for
 //!   a detached child; spawn failure is reported synchronously and the detached
 //!   handle is dropped immediately so the child outlives the caller.

@@ -113,10 +113,10 @@
 //!   `DependencyKind` `DerivationDependency`, `ArtifactKind`
 //!   `DerivationArtifact`, `EmittedKind` `DerivationEmitted`),
 //!   `ErrorTaxonomy::{Entry, Failure}` (`Entry::Kind::Struct` `ErrorEntry`,
-//!   `Failure::Kind::Struct` `Failure`), `Diagnostic::{Record, Correlation, Snapshot}`
-//!   (`DiagnosticKind` `Diagnostic`, `CorrelationKind` `DiagnosticCorrelation`,
-//!   `SnapshotKind` `DiagnosticSnapshot`) and `Stage::Record`
-//!   (`StageRecordKind` `StageRecord`).
+//!   `Failure::Kind::Struct` `Failure`), `Diagnostic::{Record, Correlation,
+//!   Snapshot}` (`DiagnosticKind` `Diagnostic`, `CorrelationKind`
+//!   `DiagnosticCorrelation`, `SnapshotKind` `DiagnosticSnapshot`) and
+//!   `Stage::Record` (`StageRecordKind` `StageRecord`).
 //! - Operational mechanism primitives and vocabularies (runtime state, handles,
 //!   budgets, transport, descriptors and typed rows of mechanisms, not
 //!   Container rows): `Cache::{Manager, Lock, Entry, Key, Limits, Policy,
@@ -142,7 +142,8 @@
 //!   `ExtensionCompatibility`, `Diagnostic::{Registry, Severity, Limits,
 //!   MessageCatalog}`, `Authorization::{Policy, Requirement, Decision,
 //!   UserConsent, SignatureTrust, ContentSecurityPolicy, WorkspaceSupport,
-//!   PromptReason, DenyReason, ProfileCapability}`, `ErrorTaxonomy::Vocabulary::{Category, Severity, Shape}`,
+//!   PromptReason, DenyReason, ProfileCapability}`,
+//!   `ErrorTaxonomy::Vocabulary::{Category, Severity, Shape}`,
 //!   `Certificate::Authority` and the `Template`, `Markdown`, `Text`, `Code`,
 //!   `HTML`, `URL`, `Hex`, `Escape`, `MIME`, `JSON`, `Map`, `Dictionary`,
 //!   `Coverage`, `ExtHostRPC`, `Comparison`, `Line`, `Provenance`,
@@ -247,9 +248,9 @@
 //!   and recent records, and canonical `Render_JSON` / `Render_Text` output.
 //! - `ErrorTaxonomy` owns the one authored error-code taxonomy
 //!   (`Entry::Table::Const`, `Lookup::{Find, Classify}`, `Failure`,
-//!   `Boundary::{Map_Result, Map_Error}`) with its gRPC/HTTP/Tauri/RPC
-//!   mappings and renders the generated Rust and TypeScript projections
-//!   consumed by Common and every Element.
+//!   `Boundary::{Map_Result, Map_Error}`) with its gRPC/HTTP/Tauri/RPC mappings
+//!   and renders the generated Rust and TypeScript projections consumed by
+//!   Common and every Element.
 //! - `Platform` owns compile-time target identity and host primitives (`OS`,
 //!   `Arch`, `Is_Windows`, `Is_MacOS`, `Is_Linux`, `Path_List_Separator`,
 //!   `Exe_Suffix`) and the runtime compatibility helpers (`Path_Key`,

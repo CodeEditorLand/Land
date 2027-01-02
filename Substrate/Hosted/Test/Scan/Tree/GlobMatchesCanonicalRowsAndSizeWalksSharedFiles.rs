@@ -1,11 +1,12 @@
-//! Hosted::Test::Scan::Tree::GlobMatchesCanonicalRowsAndSizeWalksSharedFiles: glob matching over canonical rows and shared-walker size
+//! Hosted::Test::Scan::Tree::GlobMatchesCanonicalRowsAndSizeWalksSharedFiles:
+//! glob matching over canonical rows and shared-walker size
 //!
 //! ## Contract
 //!
 //! - `Scan::Tree::Glob` MUST match root, nested, `**`, `?`, brace and exact
 //!   patterns over canonical relative rows, prune build/cache directories,
-//!   report `(String::new(), 0)` for an empty match or absent base, and
-//!   refuse malformed glob syntax through `Result`.
+//!   report `(String::new(), 0)` for an empty match or absent base, and refuse
+//!   malformed glob syntax through `Result`.
 //! - `Scan::Size::Bytes` MUST sum regular files through the shared
 //!   `Scan::Files` walker without pruning build/cache directories, return `0`
 //!   for an empty directory and report `std::io::ErrorKind::NotFound` for a

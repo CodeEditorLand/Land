@@ -95,10 +95,12 @@ pub(super) fn Fn(Family: u32) -> Vec<(u16, u32, u32)> {
 	Rows
 }
 
-use super::Constants::{
-	AF_INET::Const as AF_INET,
-	ERROR_INSUFFICIENT_BUFFER::Const as ERROR_INSUFFICIENT_BUFFER,
-	TCP_TABLE_OWNER_PID_LISTENER::Const as TCP_TABLE_OWNER_PID_LISTENER,
+use super::{
+	Constants::{
+		AF_INET::Const as AF_INET,
+		ERROR_INSUFFICIENT_BUFFER::Const as ERROR_INSUFFICIENT_BUFFER,
+		TCP_TABLE_OWNER_PID_LISTENER::Const as TCP_TABLE_OWNER_PID_LISTENER,
+	},
+	Iphlpapi::GetExtendedTcpTable,
 };
-use super::Iphlpapi::GetExtendedTcpTable;
 use crate::Platform::Process::Sweep::Port_From_Network_Order::Fn as Port_From_Network_Order;

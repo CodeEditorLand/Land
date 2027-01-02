@@ -7,6 +7,7 @@ impl super::Struct {
 	}
 }
 
-use crate::Platform::Process::Supervisor::Runtime::State::Lock::Fn as Lock;
-
-use crate::Platform::Process::Supervisor::Supervisor_Snapshot;
+use crate::Platform::Process::Supervisor::{
+	Runtime::State::Lock::Fn as Lock,
+	Supervisor_Snapshot,
+};

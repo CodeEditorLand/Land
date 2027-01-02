@@ -4,8 +4,8 @@
 //!
 //! - `Scan::Cache::Collect_After_Write` MUST evict every parsed row for one
 //!   changed file across multiple kinds (`File_Evicted = 2`, `Kept = 0`,
-//!   `Gc_Removed` delta), and subsequent parses MUST recompute and persist
-//!   for reuse after `Scan::Cache::Clear`.
+//!   `Gc_Removed` delta), and subsequent parses MUST recompute and persist for
+//!   reuse after `Scan::Cache::Clear`.
 
 /// A changed file evicts all its parsed kinds, and the rewritten rows persist
 /// for reuse.

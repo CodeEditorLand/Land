@@ -20,5 +20,4 @@ pub fn Fn(
 }
 
 use super::Proposal_Allowed::Fn as Proposal_Allowed;
-
 use crate::ExtensionCompatibility::Answer::Compatibility::Enum as Compatibility;

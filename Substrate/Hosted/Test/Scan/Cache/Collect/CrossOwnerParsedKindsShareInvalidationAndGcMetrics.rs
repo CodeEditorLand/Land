@@ -2,16 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - Parsed metadata for multiple owner kinds MUST share the cache and
-//!   process hits, count writes, and make `Scan::Cache::Collect_After_Write`
-//!   evict stale rows for changed or removed files while keeping untouched
-//!   owner rows; `Note_Write` and `Invalidate_Any` MUST evict both process
-//!   and persistent rows so reparsing persists.
+//! - Parsed metadata for multiple owner kinds MUST share the cache and process
+//!   hits, count writes, and make `Scan::Cache::Collect_After_Write` evict
+//!   stale rows for changed or removed files while keeping untouched owner
+//!   rows; `Note_Write` and `Invalidate_Any` MUST evict both process and
+//!   persistent rows so reparsing persists.
 //! - After `Scan::Cache::Clear`, fresh persisted rows MUST be reused;
-//!   corrupting every persisted slot MUST make a new parse write heal its
-//!   row, and collection MUST remove corrupt rows with `Gc_Runs`,
-//!   `Gc_Removed` and `Gc_Kept` metrics and no errors; `Metrics::Line` MUST
-//!   include parsed and GC fields.
+//!   corrupting every persisted slot MUST make a new parse write heal its row,
+//!   and collection MUST remove corrupt rows with `Gc_Runs`, `Gc_Removed` and
+//!   `Gc_Kept` metrics and no errors; `Metrics::Line` MUST include parsed and
+//!   GC fields.
 
 /// Cross-owner parsed kinds share caching, invalidation, corruption healing
 /// and GC metrics.

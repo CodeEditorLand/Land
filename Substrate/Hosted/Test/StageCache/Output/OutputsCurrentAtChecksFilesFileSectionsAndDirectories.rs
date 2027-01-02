@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn`: the generic checker accepts current file, file-section and
-//!   directory rows, reports changed/missing states, and returns `Missing`
-//!   for section/virtual rows it cannot verify.
+//! - `Fn`: the generic checker accepts current file, file-section and directory
+//!   rows, reports changed/missing states, and returns `Missing` for
+//!   section/virtual rows it cannot verify.
 
 /// The generic checker verifies file, file-section and directory rows.
 #[test]
@@ -103,8 +103,4 @@ fn Fn() {
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
-use Hosted::Stage::Cache::{
-	Output,
-	Output_State,
-	Outputs_Current_At,
-};
+use Hosted::Stage::Cache::{Output, Output_State, Outputs_Current_At};

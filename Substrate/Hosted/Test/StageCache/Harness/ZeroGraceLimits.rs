@@ -1,9 +1,10 @@
-//! Hosted::Test::StageCache::Harness::ZeroGraceLimits: zero-capacity, zero-grace cache limits
+//! Hosted::Test::StageCache::Harness::ZeroGraceLimits: zero-capacity,
+//! zero-grace cache limits
 //!
 //! ## Contract
 //!
-//! - `Fn() -> Hosted::Cache::Limits`: limits with `Max_Entries = 0`, no age
-//!   or byte cap and `Temp_Grace = Duration::ZERO`.
+//! - `Fn() -> Hosted::Cache::Limits`: limits with `Max_Entries = 0`, no age or
+//!   byte cap and `Temp_Grace = Duration::ZERO`.
 
 /// Limits with zero capacity, no age or byte cap and zero temp grace.
 pub fn Fn() -> Hosted::Cache::Limits {

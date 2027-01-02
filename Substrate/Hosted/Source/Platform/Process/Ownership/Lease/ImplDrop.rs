@@ -11,7 +11,9 @@ impl Drop for super::Struct {
 			if self.Job != 0 {
 				let Job = std::mem::replace(&mut self.Job, 0);
 
-				crate::Platform::Process::Native::Windows::Close_Handle::Fn(Job);
+				crate::Platform::Process::Native::Windows::Close_Handle::Fn(
+					Job,
+				);
 			} else {
 				let _ = crate::Platform::Process::Native::Windows::Terminate_Tree::Fn(
 					self.PID,
@@ -22,8 +24,7 @@ impl Drop for super::Struct {
 		#[cfg(unix)]
 		{
 			let _ = crate::Platform::Process::Native::Unix::Terminate_Tree::Fn(
-				self.PID,
-				self.Grace,
+				self.PID, self.Grace,
 			);
 		}
 

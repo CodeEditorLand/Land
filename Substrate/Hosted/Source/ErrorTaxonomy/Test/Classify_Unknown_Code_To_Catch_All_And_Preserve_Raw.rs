@@ -17,8 +17,8 @@ fn Fn() {
 	assert_eq!(Failure.Category, Category::Internal);
 }
 
-use super::super::Failure;
-use super::super::Lookup::Classify;
-use super::super::Lookup::Find;
-use super::super::Lookup::UnknownCode;
-use super::super::Vocabulary::Category::Enum as Category;
+use super::super::{
+	Failure,
+	Lookup::{Classify, Find, UnknownCode},
+	Vocabulary::Category::Enum as Category,
+};

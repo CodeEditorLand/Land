@@ -6,13 +6,16 @@ pub(crate) struct Struct {
 	pub(in crate::Platform::Process::Supervisor::Runtime) Name: String,
 
 	/// Typed state machine, guarded by a short-lived standard mutex.
-	pub(in crate::Platform::Process::Supervisor::Runtime) State: Mutex<Supervisor_State>,
+	pub(in crate::Platform::Process::Supervisor::Runtime) State:
+		Mutex<Supervisor_State>,
 
 	/// Most recent correlated event sink.
-	pub(in crate::Platform::Process::Supervisor::Runtime) Sink: Mutex<Option<Event_Sink>>,
+	pub(in crate::Platform::Process::Supervisor::Runtime) Sink:
+		Mutex<Option<Event_Sink>>,
 
 	/// Cancellation control of the active generation.
-	pub(in crate::Platform::Process::Supervisor::Runtime) Active: Mutex<Option<Attempt_Control>>,
+	pub(in crate::Platform::Process::Supervisor::Runtime) Active:
+		Mutex<Option<Attempt_Control>>,
 
 	/// Wakes `Wait_Ready` and `Wait_Stopped` on every state transition.
 	pub(in crate::Platform::Process::Supervisor::Runtime) Changed: Notify,
@@ -24,5 +27,8 @@ use std::sync::Mutex;
 
 use tokio::sync::Notify;
 
-use crate::Platform::Process::Supervisor::{Event_Sink, Supervisor_State};
-use crate::Platform::Process::Supervisor::Runtime::State::Attempt_Control::Struct as Attempt_Control;
+use crate::Platform::Process::Supervisor::{
+	Event_Sink,
+	Runtime::State::Attempt_Control::Struct as Attempt_Control,
+	Supervisor_State,
+};

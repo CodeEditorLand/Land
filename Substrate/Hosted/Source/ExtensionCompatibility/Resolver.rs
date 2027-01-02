@@ -11,9 +11,10 @@
 //!   (unless the manifest is a built-in or declarative and the engine is not
 //!   required), the target platform, requested API proposals and required
 //!   extension dependencies, combining every refusal.
-//! - `Parse_And_Resolve::Fn(Directory, &Value, &Request) ->
-//!   (Manifest, Compatibility)`: parses through the one shared
-//!   `Hosted::ExtensionManifest::Parse::Fn` owner first and resolves the result.
+//! - `Parse_And_Resolve::Fn(Directory, &Value, &Request) -> (Manifest,
+//!   Compatibility)`: parses through the one shared
+//!   `Hosted::ExtensionManifest::Parse::Fn` owner first and resolves the
+//!   result.
 //!
 //! ## Limits
 //!

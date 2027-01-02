@@ -1,6 +1,8 @@
 //! # Hosted::ExtensionCompatibility::Engine::Parse::Parse_Product_Date: parse one product build date
 
-pub(in crate::ExtensionCompatibility::Engine) fn Fn(Text: &str) -> Option<(u16, u8, u8, u8, u8)> {
+pub(in crate::ExtensionCompatibility::Engine) fn Fn(
+	Text: &str,
+) -> Option<(u16, u8, u8, u8, u8)> {
 	let Digits: String =
 		Text.chars().filter(|Character| Character.is_ascii_digit()).collect();
 

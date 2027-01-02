@@ -56,9 +56,11 @@ pub fn Fn(
 	Verdict::Stale
 }
 
-use super::Command_Line_Matches::Fn as Command_Line_Matches;
-use super::Expected::Struct as Expected;
-use super::File_Name::Fn as File_Name;
-use super::Image_Matches::Fn as Image_Matches;
-use super::Observed::Struct as Observed;
-use super::Verdict::Enum as Verdict;
+use super::{
+	Command_Line_Matches::Fn as Command_Line_Matches,
+	Expected::Struct as Expected,
+	File_Name::Fn as File_Name,
+	Image_Matches::Fn as Image_Matches,
+	Observed::Struct as Observed,
+	Verdict::Enum as Verdict,
+};

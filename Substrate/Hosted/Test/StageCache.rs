@@ -8,8 +8,8 @@
 //! - `Harness`: holds the shared identity, marker, output, manager, limit,
 //!   scratch and environment restore fixtures.
 //! - `Identity`: covers the identity key over generator, input and
-//!   configuration digests, the canonical order-sensitive `Digest_Outputs`
-//!   and the recorded marker rows.
+//!   configuration digests, the canonical order-sensitive `Digest_Outputs` and
+//!   the recorded marker rows.
 //! - `Output`: covers the generic `Files_Current` and `Outputs_Current_At`
 //!   checker and concurrent verification matching the sequential state.
 //! - `Probe`: covers cold miss, recorded hit, output reasons, stale identity
@@ -19,11 +19,11 @@
 //!   cache.
 //! - `Record`: covers refusing a foreign-identity marker, content-addressed
 //!   objects, directory manifests, section bytes and `file#Selector` outputs,
-//!   streaming large file outputs, worktree repair through `Probe_Restore`
-//!   and healing corrupt objects.
+//!   streaming large file outputs, worktree repair through `Probe_Restore` and
+//!   healing corrupt objects.
 //! - `Shared`: covers shared worktree cache root resolution and the
-//!   process-local shared cache metrics recorded by probe, record, restore
-//!   and the disabled cache.
+//!   process-local shared cache metrics recorded by probe, record, restore and
+//!   the disabled cache.
 //! - `Sweep`: covers old unreferenced object and tree manifest sweeps plus
 //!   stale atomic-write temp files.
 //!

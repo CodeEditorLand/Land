@@ -20,5 +20,7 @@ pub fn Fn(
 		&& !Excluded.iter().any(|Each| Each == Directory)
 }
 
-use super::IsDeniedDirectory::Fn as IsDeniedDirectory;
-use super::IsTestOnlyExtension::Fn as IsTestOnlyExtension;
+use super::{
+	IsDeniedDirectory::Fn as IsDeniedDirectory,
+	IsTestOnlyExtension::Fn as IsTestOnlyExtension,
+};

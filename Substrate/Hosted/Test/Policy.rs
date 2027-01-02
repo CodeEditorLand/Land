@@ -900,7 +900,10 @@ mod Recovery {
 			);
 
 			assert!(
-				ErrorTaxonomy::Lookup::Find::Fn(Policies[Index].Diagnostic_Code).is_some(),
+				ErrorTaxonomy::Lookup::Find::Fn(
+					Policies[Index].Diagnostic_Code
+				)
+				.is_some(),
 				"{}",
 				Policies[Index].Diagnostic_Code
 			);

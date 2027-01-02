@@ -9,10 +9,7 @@ fn Fn() {
 	Upper.Command_Line =
 		Some(String::from("\"C:\\nodejs\\NODE.EXE\" BOOTSTRAP-COCOON.JS"));
 
-	assert_eq!(
-		Classify(&Upper, &Expected_Node(), 100, true),
-		Verdict::Stale
-	);
+	assert_eq!(Classify(&Upper, &Expected_Node(), 100, true), Verdict::Stale);
 
 	assert_eq!(
 		Classify(&Upper, &Expected_Node(), 100, false),
@@ -20,8 +17,11 @@ fn Fn() {
 	);
 }
 
-use crate::Platform::Process::Verify::Classify::Fn as Classify;
-use crate::Platform::Process::Verify::Verdict::Enum as Verdict;
-
-use super::Expected_Node::Fn as Expected_Node;
-use super::Observed_Stale::Fn as Observed_Stale;
+use crate::Platform::Process::Verify::{
+	Classify::Fn as Classify,
+	Verdict::Enum as Verdict,
+};
+use super::{
+	Expected_Node::Fn as Expected_Node,
+	Observed_Stale::Fn as Observed_Stale,
+};

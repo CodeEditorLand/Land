@@ -4,8 +4,8 @@
 //!
 //! - `Scan::Cache::Collect` on an unbound cache MUST report `Bound == false`,
 //!   prune stale process records for removed files and directories through
-//!   `Process_Pruned`, update `Gc_Runs` and `Gc_Removed`, and make later
-//!   reads of removed paths fail.
+//!   `Process_Pruned`, update `Gc_Runs` and `Gc_Removed`, and make later reads
+//!   of removed paths fail.
 
 /// Unbound collection prunes stale process records and reports GC metrics.
 #[test]

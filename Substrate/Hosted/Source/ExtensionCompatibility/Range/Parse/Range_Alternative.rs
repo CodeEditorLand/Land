@@ -1,6 +1,8 @@
 //! # Hosted::ExtensionCompatibility::Range::Parse::Range_Alternative: expand one || alternative into primitive comparisons
 
-pub(in crate::ExtensionCompatibility::Range) fn Fn(Text: &str) -> Option<Vec<Prim>> {
+pub(in crate::ExtensionCompatibility::Range) fn Fn(
+	Text: &str,
+) -> Option<Vec<Prim>> {
 	let Tokens: Vec<&str> = Text.split_whitespace().collect();
 
 	let mut Prims: Vec<Prim> = Vec::new();
@@ -82,8 +84,10 @@ pub(in crate::ExtensionCompatibility::Range) fn Fn(Text: &str) -> Option<Vec<Pri
 	Some(Prims)
 }
 
-use super::Prim::Enum as Prim;
-use super::Range_Components::Fn as Range_Components;
-use super::Range_Expand::Fn as Range_Expand;
-use super::Range_Split_Op::Fn as Range_Split_Op;
-use super::Range_Version::Struct as Range_Version;
+use super::{
+	Prim::Enum as Prim,
+	Range_Components::Fn as Range_Components,
+	Range_Expand::Fn as Range_Expand,
+	Range_Split_Op::Fn as Range_Split_Op,
+	Range_Version::Struct as Range_Version,
+};

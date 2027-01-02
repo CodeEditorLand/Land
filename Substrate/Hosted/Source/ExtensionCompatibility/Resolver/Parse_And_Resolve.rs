@@ -18,7 +18,5 @@ pub fn Fn(
 
 use serde_json::Value;
 
-use super::Request::Struct as Request;
-use super::Resolve::Fn as Resolve;
-
+use super::{Request::Struct as Request, Resolve::Fn as Resolve};
 use crate::ExtensionCompatibility::Answer::Compatibility::Enum as Compatibility;

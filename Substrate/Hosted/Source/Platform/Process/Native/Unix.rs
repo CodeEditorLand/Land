@@ -12,10 +12,10 @@
 //!   sends `SIGKILL`.
 //! - `Descendants_Of::Fn(PID) -> Vec<u32>`: Linux descendant PIDs from
 //!   `/proc/<pid>/stat` parent fields; non-Linux Unix returns empty.
-//! - `Observe::Fn(PID) -> Observed`: reads image, command line and creation time
-//!   from `/proc/<pid>` on Linux.
-//! - `Process_Created_At::Fn(PID) -> Option<u64>`: Linux process start time from
-//!   `/proc/<pid>/stat` plus `/proc/stat` `btime`.
+//! - `Observe::Fn(PID) -> Observed`: reads image, command line and creation
+//!   time from `/proc/<pid>` on Linux.
+//! - `Process_Created_At::Fn(PID) -> Option<u64>`: Linux process start time
+//!   from `/proc/<pid>/stat` plus `/proc/stat` `btime`.
 //! - `Listener_PIDs::Fn(Port) -> Vec<u32>`: Linux listening PIDs from
 //!   `/proc/net/tcp{,6}` socket inodes matched against `/proc/<pid>/fd` links.
 //!

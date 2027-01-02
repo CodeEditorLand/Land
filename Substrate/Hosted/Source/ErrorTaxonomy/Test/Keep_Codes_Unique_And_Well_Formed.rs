@@ -33,6 +33,7 @@ fn Fn() {
 	);
 }
 
-use super::super::Entry::Table;
-use super::super::Lookup::Find;
-use super::super::Lookup::UnknownCode;
+use super::super::{
+	Entry::Table,
+	Lookup::{Find, UnknownCode},
+};

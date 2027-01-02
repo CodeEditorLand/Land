@@ -5,5 +5,7 @@ pub fn Fn(Name: &str, Success: bool) {
 	Lock(&Entry(Name).State).End_Restart(Success);
 }
 
-use crate::Platform::Process::Supervisor::Runtime::State::Entry::Fn as Entry;
-use crate::Platform::Process::Supervisor::Runtime::State::Lock::Fn as Lock;
+use crate::Platform::Process::Supervisor::Runtime::State::{
+	Entry::Fn as Entry,
+	Lock::Fn as Lock,
+};

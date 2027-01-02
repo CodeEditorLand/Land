@@ -36,9 +36,10 @@ impl super::Struct {
 			Policy::Owned => {
 				#[cfg(windows)]
 				{
-					let Job = crate::Platform::Process::Native::Windows::Attach::Fn(
-						PID,
-					)?;
+					let Job =
+						crate::Platform::Process::Native::Windows::Attach::Fn(
+							PID,
+						)?;
 
 					Ok(Self { PID, Policy, Grace, Job })
 				}

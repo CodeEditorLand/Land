@@ -26,13 +26,11 @@ fn Fn() {
 	);
 
 	assert!(
-		Target_Platform_Compatible("universal", "win32-x64")
-			.Is_Compatible()
+		Target_Platform_Compatible("universal", "win32-x64").Is_Compatible()
 	);
 
 	assert!(
-		Target_Platform_Compatible("win32-x64", "win32-x64")
-			.Is_Compatible()
+		Target_Platform_Compatible("win32-x64", "win32-x64").Is_Compatible()
 	);
 
 	assert!(
@@ -44,9 +42,7 @@ fn Fn() {
 
 	assert!(Target_Platform_Compatible("web", "web").Is_Compatible());
 
-	assert!(
-		!Target_Platform_Compatible("win32-x64", "web").Is_Compatible()
-	);
+	assert!(!Target_Platform_Compatible("win32-x64", "web").Is_Compatible());
 
 	assert_eq!(
 		Target_Platform_From_Manifest(&json!({
@@ -81,13 +77,17 @@ fn Fn() {
 
 use serde_json::json;
 
-use crate::ExtensionCompatibility::Answer::Refusal::Enum as Refusal;
-use crate::ExtensionCompatibility::TargetPlatform::Current_Target_Platform::Fn as Current_Target_Platform;
-use crate::ExtensionCompatibility::TargetPlatform::Is_Safe_Registry_Segment::Fn as Is_Safe_Registry_Segment;
-use crate::ExtensionCompatibility::TargetPlatform::Normalize_Target_Platform::Fn as Normalize_Target_Platform;
-use crate::ExtensionCompatibility::TargetPlatform::Platform_Rank::Fn as Platform_Rank;
-use crate::ExtensionCompatibility::TargetPlatform::Preferred_Platform::Fn as Preferred_Platform;
-use crate::ExtensionCompatibility::TargetPlatform::Target_Platform_Compatible::Fn as Target_Platform_Compatible;
-use crate::ExtensionCompatibility::TargetPlatform::Target_Platform_From_File_Name::Fn as Target_Platform_From_File_Name;
-use crate::ExtensionCompatibility::TargetPlatform::Target_Platform_From_Folder::Fn as Target_Platform_From_Folder;
-use crate::ExtensionCompatibility::TargetPlatform::Target_Platform_From_Manifest::Fn as Target_Platform_From_Manifest;
+use crate::ExtensionCompatibility::{
+	Answer::Refusal::Enum as Refusal,
+	TargetPlatform::{
+		Current_Target_Platform::Fn as Current_Target_Platform,
+		Is_Safe_Registry_Segment::Fn as Is_Safe_Registry_Segment,
+		Normalize_Target_Platform::Fn as Normalize_Target_Platform,
+		Platform_Rank::Fn as Platform_Rank,
+		Preferred_Platform::Fn as Preferred_Platform,
+		Target_Platform_Compatible::Fn as Target_Platform_Compatible,
+		Target_Platform_From_File_Name::Fn as Target_Platform_From_File_Name,
+		Target_Platform_From_Folder::Fn as Target_Platform_From_Folder,
+		Target_Platform_From_Manifest::Fn as Target_Platform_From_Manifest,
+	},
+};

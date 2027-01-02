@@ -1,4 +1,5 @@
-//! Hosted::Test::StageCache::Harness: shared fixtures and environment restore guard
+//! Hosted::Test::StageCache::Harness: shared fixtures and environment restore
+//! guard
 //!
 //! ## Contract
 //!
@@ -6,20 +7,17 @@
 //!   guard drops.
 //! - `IdentityOf`: one `test-stage` identity in slot `slot` for the given
 //!   generator, input and configuration.
-//! - `ManagerOf`: one persistent stage-cache manager rooted at
-//!   `<Root>/cache`.
+//! - `ManagerOf`: one persistent stage-cache manager rooted at `<Root>/cache`.
 //! - `MarkerOf`: one `Test.Stage` marker over the canonical output digest and
 //!   output rows.
 //! - `OutputAt`: one recorded output row for a path and digest.
-//! - `Temporary`: one fresh `land-stage-cache` scratch directory keyed by
-//!   name and counter.
-//! - `ZeroGraceLimits`: zero capacity, no age or byte cap and zero temp
-//!   grace.
+//! - `Temporary`: one fresh `land-stage-cache` scratch directory keyed by name
+//!   and counter.
+//! - `ZeroGraceLimits`: zero capacity, no age or byte cap and zero temp grace.
 //!
 //! ## Limits
 //!
-//! - Nothing at this level: declaration file; each child owns its own
-//!   contract.
+//! - Nothing at this level: declaration file; each child owns its own contract.
 
 #[path = "Harness/EnvironmentRestore.rs"]
 pub mod EnvironmentRestore;

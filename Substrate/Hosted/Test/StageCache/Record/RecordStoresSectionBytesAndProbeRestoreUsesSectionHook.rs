@@ -19,7 +19,11 @@ fn Fn() {
 
 	let Manager = crate::Harness::ManagerOf::Fn(&Root);
 
-	let Identity = crate::Harness::IdentityOf::Fn("generator/1", "input-a", "configuration-a");
+	let Identity = crate::Harness::IdentityOf::Fn(
+		"generator/1",
+		"input-a",
+		"configuration-a",
+	);
 
 	let At = "Target/Knowledge.redb#DerivedStateAuthority";
 
@@ -123,8 +127,11 @@ fn Fn() {
 	);
 
 	// A reader whose bytes do not hash to the recorded digest stores nothing.
-	let Other_Identity =
-		crate::Harness::IdentityOf::Fn("generator/1", "input-b", "configuration-a");
+	let Other_Identity = crate::Harness::IdentityOf::Fn(
+		"generator/1",
+		"input-b",
+		"configuration-a",
+	);
 
 	std::fs::remove_file(Object_Path(&Manager, &Digest).expect("object path"))
 		.expect("remove section object");
@@ -196,20 +203,22 @@ fn Fn() {
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
-use Hosted::Cache::Manager::Manager;
-use Hosted::Stage::{
-	Cache::{
-		Identity,
-		Marker,
-		Object_Path,
-		Output,
-		Output_State,
-		Outputs_Current_At,
-		Probe,
-		Probe_Restore,
-		Probe_Restore_With,
-		Read_Object,
-		Record_With,
+use Hosted::{
+	Cache::Manager::Manager,
+	Stage::{
+		Cache::{
+			Identity,
+			Marker,
+			Object_Path,
+			Output,
+			Output_State,
+			Outputs_Current_At,
+			Probe,
+			Probe_Restore,
+			Probe_Restore_With,
+			Read_Object,
+			Record_With,
+		},
+		Why_Rebuilt,
 	},
-	Why_Rebuilt,
 };

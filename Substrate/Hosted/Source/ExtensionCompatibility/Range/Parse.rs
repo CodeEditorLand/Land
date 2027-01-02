@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Range_Version::Struct` and `Prim::Enum`: the private parsed three-component
-//!   version and primitive comparison rows.
+//! - `Range_Version::Struct` and `Prim::Enum`: the private parsed
+//!   three-component version and primitive comparison rows.
 //! - `Parse_Range_Host::Fn`, `Range_Components::Fn`, `Range_Check::Fn`,
 //!   `Range_Split_Op::Fn`, `Range_Expand::Fn` and `Range_Alternative::Fn`:
 //!   parse one host version, one component list, one operator token and one

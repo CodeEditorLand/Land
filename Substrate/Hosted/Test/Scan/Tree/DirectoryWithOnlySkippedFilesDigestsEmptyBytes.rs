@@ -1,12 +1,13 @@
-//! Hosted::Test::Scan::Tree::DirectoryWithOnlySkippedFilesDigestsEmptyBytes: directory with only skipped files digests empty bytes
+//! Hosted::Test::Scan::Tree::DirectoryWithOnlySkippedFilesDigestsEmptyBytes:
+//! directory with only skipped files digests empty bytes
 //!
 //! ## Contract
 //!
 //! - A directory containing only pruned build/cache files (`Target`,
 //!   `node_modules`) MUST digest empty bytes with an empty manifest and an
 //!   empty `Scan::Tree::Glob` result.
-//! - `Scan::Size::Bytes` MUST NOT prune build/cache directories and MUST
-//!   still sum those files.
+//! - `Scan::Size::Bytes` MUST NOT prune build/cache directories and MUST still
+//!   sum those files.
 
 /// A directory with only skipped files reports the empty digest while size
 /// still sums every file.

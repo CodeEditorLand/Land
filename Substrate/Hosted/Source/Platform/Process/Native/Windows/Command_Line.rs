@@ -83,10 +83,12 @@ pub(super) fn Fn(Process: *mut std::ffi::c_void) -> Option<String> {
 	Some(String::from_utf16_lossy(Wide))
 }
 
-use super::Constants::{
-	PROCESS_COMMAND_LINE_INFORMATION::Const as PROCESS_COMMAND_LINE_INFORMATION,
-	STATUS_BUFFER_TOO_SMALL::Const as STATUS_BUFFER_TOO_SMALL,
-	STATUS_INFO_LENGTH_MISMATCH::Const as STATUS_INFO_LENGTH_MISMATCH,
+use super::{
+	Constants::{
+		PROCESS_COMMAND_LINE_INFORMATION::Const as PROCESS_COMMAND_LINE_INFORMATION,
+		STATUS_BUFFER_TOO_SMALL::Const as STATUS_BUFFER_TOO_SMALL,
+		STATUS_INFO_LENGTH_MISMATCH::Const as STATUS_INFO_LENGTH_MISMATCH,
+	},
+	Ntdll::NtQueryInformationProcess,
+	Types::Unicode_String::Struct as Unicode_String,
 };
-use super::Ntdll::NtQueryInformationProcess;
-use super::Types::Unicode_String::Struct as Unicode_String;

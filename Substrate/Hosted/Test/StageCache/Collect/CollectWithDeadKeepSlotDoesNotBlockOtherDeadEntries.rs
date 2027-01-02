@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn`: with two entries whose Dead predicate is true, `Keep` protects
-//!   only the kept slot; the other dead entry and its zero-grace object are
-//!   removed, and the kept entry/object survive until a later unkept
+//! - `Fn`: with two entries whose Dead predicate is true, `Keep` protects only
+//!   the kept slot; the other dead entry and its zero-grace object are removed,
+//!   and the kept entry/object survive until a later unkept
 //!   `Collect_With_Dead`.
 
 /// `Keep` protects its slot while other dead entries are removed.
@@ -30,8 +30,10 @@ fn Fn() {
 			.With_Input("input-a")
 			.With_Configuration("configuration-a");
 
-	let Marker_Keep =
-		crate::Harness::MarkerOf::Fn(&Identity_Keep, vec![crate::Harness::OutputAt::Fn(&At_A, &Digest_A)]);
+	let Marker_Keep = crate::Harness::MarkerOf::Fn(
+		&Identity_Keep,
+		vec![crate::Harness::OutputAt::Fn(&At_A, &Digest_A)],
+	);
 
 	assert!(Record(&Manager, &Root, &Identity_Keep, &Marker_Keep));
 
@@ -46,8 +48,10 @@ fn Fn() {
 			.With_Input("input-b")
 			.With_Configuration("configuration-b");
 
-	let Marker_Dead =
-		crate::Harness::MarkerOf::Fn(&Identity_Dead, vec![crate::Harness::OutputAt::Fn(&At_B, &Digest_B)]);
+	let Marker_Dead = crate::Harness::MarkerOf::Fn(
+		&Identity_Dead,
+		vec![crate::Harness::OutputAt::Fn(&At_B, &Digest_B)],
+	);
 
 	assert!(Record(&Manager, &Root, &Identity_Dead, &Marker_Dead));
 
@@ -91,14 +95,13 @@ fn Fn() {
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
-use Hosted::Cache::{
-	Manager::Manager,
-	Policy::CachePolicyRow as Policy,
-};
-use Hosted::Stage::Cache::{
-	Collect_With_Dead,
-	Identity,
-	Object_Path,
-	Read_Object,
-	Record,
+use Hosted::{
+	Cache::{Manager::Manager, Policy::CachePolicyRow as Policy},
+	Stage::Cache::{
+		Collect_With_Dead,
+		Identity,
+		Object_Path,
+		Read_Object,
+		Record,
+	},
 };

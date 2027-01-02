@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Scan::Cache::Unbind` MUST clear `Bound_Root` and `Persistent`, MUST
-//!   stop `Ensure_Bound` and persistent reuse, and MUST keep process cache
-//!   rows serving hits until `Scan::Cache::Clear`.
+//! - `Scan::Cache::Unbind` MUST clear `Bound_Root` and `Persistent`, MUST stop
+//!   `Ensure_Bound` and persistent reuse, and MUST keep process cache rows
+//!   serving hits until `Scan::Cache::Clear`.
 //! - Re-binding the same root after unbind MUST reuse the persistent record
 //!   written before unbind.
 

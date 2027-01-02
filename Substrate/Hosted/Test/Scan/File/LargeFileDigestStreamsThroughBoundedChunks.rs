@@ -1,11 +1,11 @@
-//! Hosted::Test::Scan::File::LargeFileDigestStreamsThroughBoundedChunks: large and empty file digest through bounded streaming
+//! Hosted::Test::Scan::File::LargeFileDigestStreamsThroughBoundedChunks: large
+//! and empty file digest through bounded streaming
 //!
 //! ## Contract
 //!
 //! - `Scan::File::Digest` on a 200,000-byte multi-chunk file and on an empty
 //!   file MUST equal `Hosted::Digest::Bytes` and the byte length, and MUST
-//!   agree with `Hosted::Digest::Stream::Read` and
-//!   `Hosted::Digest::File::Fn`.
+//!   agree with `Hosted::Digest::Stream::Read` and `Hosted::Digest::File::Fn`.
 
 /// Large and empty files digest through the streaming path with the same
 /// digest and byte length.

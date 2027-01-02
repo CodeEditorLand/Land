@@ -1,4 +1,5 @@
-//! Hosted::Test::Scan::Cache::Integrity: corruption healing, invalid entry eviction and namespace survival
+//! Hosted::Test::Scan::Cache::Integrity: corruption healing, invalid entry
+//! eviction and namespace survival
 //!
 //! ## Contract
 //!
@@ -13,8 +14,7 @@
 //!
 //! ## Limits
 //!
-//! - Nothing at this level: declaration file; each child owns its own
-//!   contract.
+//! - Nothing at this level: declaration file; each child owns its own contract.
 
 #[path = "Integrity/CacheIntegrityHealsTruncatedAndForeignEntriesAndCollectsMetrics.rs"]
 pub mod CacheIntegrityHealsTruncatedAndForeignEntriesAndCollectsMetrics;

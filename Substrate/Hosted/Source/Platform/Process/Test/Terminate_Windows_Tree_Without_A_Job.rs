@@ -18,10 +18,7 @@ fn Fn() {
 
 	let Signalled = Terminate_Tree(PID, Duration::from_millis(50));
 
-	assert!(
-		Signalled >= 2,
-		"expected root and grandchild, got {Signalled}"
-	);
+	assert!(Signalled >= 2, "expected root and grandchild, got {Signalled}");
 
 	assert!(Wait_Dead(PID), "root {PID} survived Terminate_Tree");
 
@@ -46,7 +43,6 @@ fn Fn() {
 use std::time::Duration;
 
 use crate::Platform::Process::Native::Terminate_Tree::Fn as Terminate_Tree;
-
 #[cfg(windows)]
 use super::{
 	Tree_Marker_Script::Fn as Tree_Marker_Script,

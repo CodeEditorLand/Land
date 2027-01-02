@@ -5,9 +5,9 @@
 //! - `Parse_Version_Core::Fn(&str) -> Option<(u64, u64, u64)>`: parse the
 //!   numeric `major.minor.patch` core of one version string.
 //! - `Compare_Version::Fn(&str, &str) -> Ordering`: semver ordering for
-//!   registry versions (prerelease below the matching release, numeric
-//!   segments numerically, non-numeric lexically), with the private
-//!   `Compare_Core` and `Compare_Pre` helpers.
+//!   registry versions (prerelease below the matching release, numeric segments
+//!   numerically, non-numeric lexically), with the private `Compare_Core` and
+//!   `Compare_Pre` helpers.
 //! - `Is_PreRelease::Fn(&str) -> bool`: whether a version carries a semver
 //!   pre-release suffix (`+build` does not count).
 //! - `Is_Valid_Semantic_Version::Fn(&str) -> bool` with the private

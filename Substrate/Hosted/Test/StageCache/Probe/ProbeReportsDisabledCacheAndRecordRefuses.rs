@@ -1,4 +1,5 @@
-//! Hosted::Test::StageCache::Probe::ProbeReportsDisabledCacheAndRecordRefuses: disabled cache refuses record
+//! Hosted::Test::StageCache::Probe::ProbeReportsDisabledCacheAndRecordRefuses:
+//! disabled cache refuses record
 //!
 //! ## Contract
 //!
@@ -22,9 +23,16 @@ fn Fn() {
 
 	let Manager = crate::Harness::ManagerOf::Fn(&Root);
 
-	let Identity = crate::Harness::IdentityOf::Fn("generator/1", "input-a", "configuration-a");
+	let Identity = crate::Harness::IdentityOf::Fn(
+		"generator/1",
+		"input-a",
+		"configuration-a",
+	);
 
-	let Marker = crate::Harness::MarkerOf::Fn(&Identity, vec![crate::Harness::OutputAt::Fn(&At, &Digest)]);
+	let Marker = crate::Harness::MarkerOf::Fn(
+		&Identity,
+		vec![crate::Harness::OutputAt::Fn(&At, &Digest)],
+	);
 
 	let Saved = std::env::var_os("LAND_REACTOR_BUILD");
 
@@ -64,15 +72,11 @@ fn Fn() {
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
-use Hosted::Cache::Manager::{Manager, Read};
-use Hosted::Stage::{
-	Cache::{
-		Files_Current,
-		Identity,
-		Marker,
-		Probe,
-		Record,
+use Hosted::{
+	Cache::Manager::{Manager, Read},
+	Stage::{
+		Cache::{Files_Current, Identity, Marker, Probe, Record},
+		Cache_Status,
+		Why_Rebuilt,
 	},
-	Cache_Status,
-	Why_Rebuilt,
 };

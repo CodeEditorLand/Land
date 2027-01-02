@@ -35,10 +35,10 @@
 //!   target-platform spelling, host detection and compatibility for
 //!   marketplace, VSIX install and the runtime scanner.
 //! - `Proposal::Proposals_Of::Fn`, `Proposal::Declared_Proposals::Fn`,
-//!   `Proposal::Proposal_Allowed::Fn` and
-//!   `Proposal::Evaluate_Proposals::Fn` own API proposal declaration/grant/usage
-//!   decisions; this is the single owner of `enabledApiProposals` decisions
-//!   (the authorization evaluator evaluates declared manifest permissions only);
+//!   `Proposal::Proposal_Allowed::Fn` and `Proposal::Evaluate_Proposals::Fn`
+//!   own API proposal declaration/grant/usage decisions; this is the single
+//!   owner of `enabledApiProposals` decisions (the authorization evaluator
+//!   evaluates declared manifest permissions only);
 //!   `Dependency::Declared_Dependencies::Fn`,
 //!   `Dependency::Declared_Dependencies_Of::Fn`,
 //!   `Dependency::Declared_Pack::Fn`, `Dependency::Declared_Pack_Of::Fn`,
@@ -47,16 +47,17 @@
 //!   and missing-dependency refusals.
 //! - `VSIX::Is_Safe_Field::Fn`, `VSIX::Validate_Field::Fn`,
 //!   `VSIX::Is_Safe_Pin_Segment::Fn`, `VSIX::Manifest_Facts::Fn`,
-//!   `VSIX::Pin_Matches_Manifest::Fn`, `Version::Is_Valid_Semantic_Version::Fn`,
+//!   `VSIX::Pin_Matches_Manifest::Fn`,
+//!   `Version::Is_Valid_Semantic_Version::Fn`,
 //!   `TargetPlatform::Is_Safe_Registry_Segment::Fn`,
 //!   `Dependency::Same_Extension_ID::Fn` and
 //!   `Dependency::Is_Valid_Extension_ID::Fn` own the VSIX manifest/pin
 //!   constraints used by installation and built-in pin staging.
-//! - `Resolver::Resolve::Fn` is the one typed entry point over an already-parsed
-//!   `ExtensionManifest::Manifest::Struct`; `Resolver::Parse_And_Resolve::Fn`
-//!   parses through the one shared `Hosted::ExtensionManifest::Parse::Fn` owner
-//!   first, so no consumer re-reads `package.json` or invents its own
-//!   compatibility rule.
+//! - `Resolver::Resolve::Fn` is the one typed entry point over an
+//!   already-parsed `ExtensionManifest::Manifest::Struct`;
+//!   `Resolver::Parse_And_Resolve::Fn` parses through the one shared
+//!   `Hosted::ExtensionManifest::Parse::Fn` owner first, so no consumer
+//!   re-reads `package.json` or invents its own compatibility rule.
 //!
 //! ## Limits
 //!
@@ -85,15 +86,15 @@
 //!   `Range_Components`, `Range_Expand`, `Range_Split_Op`).
 //! - `Engine`: `Engine_Range_Allows`, `Engine_Range_Allows_At`,
 //!   `Evaluate_Engine_At`, `Evaluate_Engine_Range_At`, `Is_Engine_Compatible`,
-//!   `Is_Engine_Compatible_At` and the internal `Parse` category (`Engine_Range`,
-//!   `Engine_Range_Matches`, `Parse_Engine_NotBefore`, `Parse_Engine_Range`,
-//!   `Parse_Product_Date`).
+//!   `Is_Engine_Compatible_At` and the internal `Parse` category
+//!   (`Engine_Range`, `Engine_Range_Matches`, `Parse_Engine_NotBefore`,
+//!   `Parse_Engine_Range`, `Parse_Product_Date`).
 //! - `TargetPlatform`: `Current_Target_Platform`, `Is_Safe_Registry_Segment`,
 //!   `Normalize_Target_Platform`, `Platform_Rank`, `Preferred_Platform`,
 //!   `Target_Platform_Compatible`, `Target_Platform_From_File_Name`,
 //!   `Target_Platform_From_Folder` and `Target_Platform_From_Manifest`.
-//! - `Proposal`: `Declared_Proposals`, `Evaluate_Proposals`,
-//!   `Proposal_Allowed` and `Proposals_Of`.
+//! - `Proposal`: `Declared_Proposals`, `Evaluate_Proposals`, `Proposal_Allowed`
+//!   and `Proposals_Of`.
 //! - `Dependency`: `Declared_Dependencies`, `Declared_Dependencies_Of`,
 //!   `Declared_Pack`, `Declared_Pack_Of`, `Evaluate_Dependencies`,
 //!   `Is_Valid_Extension_ID`, `Missing_Dependencies` and `Same_Extension_ID`.

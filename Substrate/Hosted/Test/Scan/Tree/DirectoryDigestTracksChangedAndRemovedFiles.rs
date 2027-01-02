@@ -1,4 +1,5 @@
-//! Hosted::Test::Scan::Tree::DirectoryDigestTracksChangedAndRemovedFiles: directory digest, manifest and persistence tracking
+//! Hosted::Test::Scan::Tree::DirectoryDigestTracksChangedAndRemovedFiles:
+//! directory digest, manifest and persistence tracking
 //!
 //! ## Contract
 //!
@@ -7,9 +8,9 @@
 //!   `Hosted::Digest::Tree::Directory`; an unchanged tree MUST reuse the
 //!   process record and a cold process cache MUST reuse the persisted record
 //!   keyed by fingerprint.
-//! - Changing or removing a file MUST change the directory digest and
-//!   manifest, `Hosted::Digest::Tree::Parse_Manifest` MUST round-trip a
-//!   removed-file manifest, and a cold cache MUST recompute the same digest.
+//! - Changing or removing a file MUST change the directory digest and manifest,
+//!   `Hosted::Digest::Tree::Parse_Manifest` MUST round-trip a removed-file
+//!   manifest, and a cold cache MUST recompute the same digest.
 
 /// `Scan::Tree::Directory` tracks changed and removed files, reuses process
 /// and persisted records and round-trips the manifest.

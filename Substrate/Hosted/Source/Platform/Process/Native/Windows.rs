@@ -6,13 +6,13 @@
 //!   create, configure and assign a kill-on-close Job Object to a PID (the
 //!   retained job handle is owned by `Ownership::Lease::Struct`), close raw
 //!   handles, terminate every process in the job and read the last error.
-//! - `Observe::Fn`, `Image_Path::Fn`, `Command_Line::Fn`,
-//!   `Creation_Time::Fn`, `Current_Created_At::Fn`: `OpenProcess`,
-//!   `QueryFullProcessImageNameW`, `NtQueryInformationProcess` command-line
-//!   information and `GetProcessTimes` identity snapshots.
+//! - `Observe::Fn`, `Image_Path::Fn`, `Command_Line::Fn`, `Creation_Time::Fn`,
+//!   `Current_Created_At::Fn`: `OpenProcess`, `QueryFullProcessImageNameW`,
+//!   `NtQueryInformationProcess` command-line information and `GetProcessTimes`
+//!   identity snapshots.
 //! - `Process_Rows::Fn`, `Terminate_Tree::Fn`, `Terminate_PID::Fn`: snapshot
-//!   `(PID, Parent_PID)` rows with `CreateToolhelp32Snapshot` and terminate every
-//!   descendant and finally the root via `TerminateProcess`.
+//!   `(PID, Parent_PID)` rows with `CreateToolhelp32Snapshot` and terminate
+//!   every descendant and finally the root via `TerminateProcess`.
 //! - `Is_Alive::Fn`: `OpenProcess` plus a zero-timeout wait, treating
 //!   `ERROR_ACCESS_DENIED` as alive.
 //! - `Listener_PIDs::Fn`, `TCP_Rows::Fn`: listening TCP sockets from the IPv4

@@ -1,4 +1,5 @@
-//! Hosted::Test::StageCache::Harness::ManagerOf: persistent stage-cache manager under a root
+//! Hosted::Test::StageCache::Harness::ManagerOf: persistent stage-cache manager
+//! under a root
 //!
 //! ## Contract
 //!
@@ -12,7 +13,4 @@ pub fn Fn(Root: &Path) -> Manager {
 
 use std::path::Path;
 
-use Hosted::Cache::{
-	Manager::Manager,
-	Policy::CachePolicyRow as Policy,
-};
+use Hosted::Cache::{Manager::Manager, Policy::CachePolicyRow as Policy};

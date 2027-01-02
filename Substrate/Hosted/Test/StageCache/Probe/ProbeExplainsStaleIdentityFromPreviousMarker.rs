@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Fn`: stale input, configuration and generator identities are explained
-//!   from the previous marker, and a rewritten slot never lets the old
-//!   identity hit.
+//!   from the previous marker, and a rewritten slot never lets the old identity
+//!   hit.
 
 /// Stale input, configuration and generator identities are explained from the
 /// previous marker.
@@ -22,15 +22,26 @@ fn Fn() {
 
 	let Manager = crate::Harness::ManagerOf::Fn(&Root);
 
-	let Base = crate::Harness::IdentityOf::Fn("generator/1", "input-a", "configuration-a");
+	let Base = crate::Harness::IdentityOf::Fn(
+		"generator/1",
+		"input-a",
+		"configuration-a",
+	);
 
-	let Marker = crate::Harness::MarkerOf::Fn(&Base, vec![crate::Harness::OutputAt::Fn(&At, &Digest)]);
+	let Marker = crate::Harness::MarkerOf::Fn(
+		&Base,
+		vec![crate::Harness::OutputAt::Fn(&At, &Digest)],
+	);
 
 	assert!(Record(&Manager, &Root, &Base, &Marker));
 
 	let Input_Changed = Probe(
 		&Manager,
-		&crate::Harness::IdentityOf::Fn("generator/1", "input-b", "configuration-a"),
+		&crate::Harness::IdentityOf::Fn(
+			"generator/1",
+			"input-b",
+			"configuration-a",
+		),
 		Files_Current,
 	);
 
@@ -38,7 +49,11 @@ fn Fn() {
 
 	let Configuration_Changed = Probe(
 		&Manager,
-		&crate::Harness::IdentityOf::Fn("generator/1", "input-a", "configuration-b"),
+		&crate::Harness::IdentityOf::Fn(
+			"generator/1",
+			"input-a",
+			"configuration-b",
+		),
 		Files_Current,
 	);
 
@@ -46,7 +61,11 @@ fn Fn() {
 
 	let Generator_Changed = Probe(
 		&Manager,
-		&crate::Harness::IdentityOf::Fn("generator/2", "input-a", "configuration-a"),
+		&crate::Harness::IdentityOf::Fn(
+			"generator/2",
+			"input-a",
+			"configuration-a",
+		),
 		Files_Current,
 	);
 
@@ -54,9 +73,16 @@ fn Fn() {
 
 	// Rewriting the slot with the newer generator never lets the old identity
 	// hit: it stays stale and is explained from the new marker.
-	let Newer = crate::Harness::IdentityOf::Fn("generator/2", "input-a", "configuration-a");
+	let Newer = crate::Harness::IdentityOf::Fn(
+		"generator/2",
+		"input-a",
+		"configuration-a",
+	);
 
-	let Newer_Marker = crate::Harness::MarkerOf::Fn(&Newer, vec![crate::Harness::OutputAt::Fn(&At, &Digest)]);
+	let Newer_Marker = crate::Harness::MarkerOf::Fn(
+		&Newer,
+		vec![crate::Harness::OutputAt::Fn(&At, &Digest)],
+	);
 
 	assert!(Record(&Manager, &Root, &Newer, &Newer_Marker));
 
@@ -71,13 +97,10 @@ fn Fn() {
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
-use Hosted::Cache::Manager::Manager;
-use Hosted::Stage::{
-	Cache::{
-		Files_Current,
-		Marker,
-		Probe,
-		Record,
+use Hosted::{
+	Cache::Manager::Manager,
+	Stage::{
+		Cache::{Files_Current, Marker, Probe, Record},
+		Why_Rebuilt,
 	},
-	Why_Rebuilt,
 };

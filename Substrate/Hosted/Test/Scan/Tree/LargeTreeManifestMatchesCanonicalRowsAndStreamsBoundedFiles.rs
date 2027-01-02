@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `Scan::Tree::{Directory, Manifest}` MUST match the canonical sorted
-//!   manifest rows and `Hosted::Digest::Tree::Directory` for large
-//!   multi-chunk files, MUST report the summed byte length, and MUST preserve
-//!   the manifest bytes.
+//!   manifest rows and `Hosted::Digest::Tree::Directory` for large multi-chunk
+//!   files, MUST report the summed byte length, and MUST preserve the manifest
+//!   bytes.
 
 /// A large tree produces the canonical manifest and agrees with the tree
 /// digest facade.

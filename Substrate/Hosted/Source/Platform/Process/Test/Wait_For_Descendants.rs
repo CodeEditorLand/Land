@@ -9,8 +9,7 @@ pub(super) fn Fn(PID: u32) -> Vec<u32> {
 	loop {
 		let Descendants = Collect_Descendants(&Process_Rows(), PID);
 
-		if !Descendants.is_empty() || std::time::Instant::now() >= Deadline
-		{
+		if !Descendants.is_empty() || std::time::Instant::now() >= Deadline {
 			return Descendants;
 		}
 
@@ -21,6 +20,5 @@ pub(super) fn Fn(PID: u32) -> Vec<u32> {
 use std::time::Duration;
 
 use crate::Platform::Process::Native::Collect_Descendants::Fn as Collect_Descendants;
-
 #[cfg(windows)]
 use crate::Platform::Process::Native::Windows::Process_Rows::Fn as Process_Rows;

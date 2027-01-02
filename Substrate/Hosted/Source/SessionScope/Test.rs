@@ -302,16 +302,16 @@ fn Leave_No_Stale_Handles_Providers_Or_Terminals_After_Two_Restarts() {
 }
 
 #[test]
-	fn Keep_Concurrent_Inserts_And_Clears_Consistent() {
-		let Scope: Arc<SessionScope<String>> = Arc::new(SessionScope::New());
+fn Keep_Concurrent_Inserts_And_Clears_Consistent() {
+	let Scope: Arc<SessionScope<String>> = Arc::new(SessionScope::New());
 
-		let Handles: Vec<_> = (0..8)
-			.map(|Index| {
-				let Name = format!("publisher.extension{Index}");
+	let Handles: Vec<_> = (0..8)
+		.map(|Index| {
+			let Name = format!("publisher.extension{Index}");
 
-				let Scope = Arc::clone(&Scope);
+			let Scope = Arc::clone(&Scope);
 
-				std::thread::spawn(move || {
+			std::thread::spawn(move || {
 				for _ in 0..32 {
 					let _ = Scope.Add(Name.clone());
 

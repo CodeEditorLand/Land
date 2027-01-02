@@ -26,10 +26,8 @@ async fn Fn() {
 
 	let Handle = Start(Specification).await.expect("probe child spawns");
 
-	let Failure = Handle
-		.Wait_Ready()
-		.await
-		.expect_err("closed port never becomes ready");
+	let Failure =
+		Handle.Wait_Ready().await.expect_err("closed port never becomes ready");
 
 	assert_eq!(Failure.Timeout, Duration::from_millis(150));
 
@@ -51,5 +49,5 @@ use crate::Platform::Process::Supervisor::{
 	Phase,
 	Readiness_Probe,
 	Readiness_State,
+	Runtime::Start::Fn as Start,
 };
-use crate::Platform::Process::Supervisor::Runtime::Start::Fn as Start;

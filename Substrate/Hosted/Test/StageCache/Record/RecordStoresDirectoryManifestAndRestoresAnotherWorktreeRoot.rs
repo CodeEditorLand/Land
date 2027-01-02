@@ -3,11 +3,11 @@
 //! ## Contract
 //!
 //! - `Fn`: a directory output is stored as its verified
-//!   `Hosted::Digest::Tree::Manifest` at `trees/<tree-digest>` plus child
-//!   file objects; another worktree root misses on `Probe` and is repaired to
-//!   a `Hit` by `Probe_Restore`; a tampered page is repaired; a stale extra
-//!   file, corrupt child object or corrupt manifest never hits; re-recording
-//!   heals both objects.
+//!   `Hosted::Digest::Tree::Manifest` at `trees/<tree-digest>` plus child file
+//!   objects; another worktree root misses on `Probe` and is repaired to a
+//!   `Hit` by `Probe_Restore`; a tampered page is repaired; a stale extra file,
+//!   corrupt child object or corrupt manifest never hits; re-recording heals
+//!   both objects.
 
 /// Directory manifests and child objects are stored and repaired across
 /// worktree roots.
@@ -51,7 +51,11 @@ fn Fn() {
 
 	assert_eq!(Manager.Root(), Other.Root());
 
-	let Identity = crate::Harness::IdentityOf::Fn("generator/1", "input-a", "configuration-a");
+	let Identity = crate::Harness::IdentityOf::Fn(
+		"generator/1",
+		"input-a",
+		"configuration-a",
+	);
 
 	let Outputs = vec![Output { At: At.to_string(), Digest: Digest.clone() }];
 
@@ -206,21 +210,23 @@ fn Fn() {
 	let _ = std::fs::remove_dir_all(&Base);
 }
 
-use Hosted::Cache::Manager::Manager;
-use Hosted::Stage::{
-	Cache::{
-		Identity,
-		Marker,
-		Object_Path,
-		Output,
-		Output_State,
-		Outputs_Current_At,
-		Probe,
-		Probe_Restore,
-		Read_Object,
-		Read_Tree_Object,
-		Record,
-		Tree_Object_Path,
+use Hosted::{
+	Cache::Manager::Manager,
+	Stage::{
+		Cache::{
+			Identity,
+			Marker,
+			Object_Path,
+			Output,
+			Output_State,
+			Outputs_Current_At,
+			Probe,
+			Probe_Restore,
+			Read_Object,
+			Read_Tree_Object,
+			Record,
+			Tree_Object_Path,
+		},
+		Why_Rebuilt,
 	},
-	Why_Rebuilt,
 };

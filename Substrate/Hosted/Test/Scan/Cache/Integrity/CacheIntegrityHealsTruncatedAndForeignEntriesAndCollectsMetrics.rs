@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - Truncated and foreign-schema persisted entries MUST be treated as
-//!   corrupt misses, so parsed rows and the directory manifest heal on read
-//!   with an identical directory digest.
+//! - Truncated and foreign-schema persisted entries MUST be treated as corrupt
+//!   misses, so parsed rows and the directory manifest heal on read with an
+//!   identical directory digest.
 //! - `Scan::Cache::Collect_After_Write` MUST remove corrupt slots
 //!   (`Bounds.Corrupt_Removed >= 1`), keep valid rows, report GC metrics and
 //!   metric line fields, and evict stale parsed and directory rows for a

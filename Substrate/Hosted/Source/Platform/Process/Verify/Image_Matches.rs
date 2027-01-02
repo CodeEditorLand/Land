@@ -1,13 +1,7 @@
 //! # Hosted::Platform::Process::Verify::Image_Matches: compare expected and observed image basenames
 
 /// Compares expected and observed image basenames.
-pub fn Fn(
-	Expected: &str,
-
-	Observed: &str,
-
-	Ignore_Case: bool,
-) -> bool {
+pub fn Fn(Expected: &str, Observed: &str, Ignore_Case: bool) -> bool {
 	let Left = File_Name(Expected);
 
 	let Right = File_Name(Observed);

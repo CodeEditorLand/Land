@@ -5,8 +5,8 @@
 //! - `Enum` is keyed by the manifest `contributes` key itself: the key is an
 //!   external upstream contract, and the set differs from the registered
 //!   extension point ids (`Store::Interface::ExtensionPoint`), so
-//!   classification uses the contributes key. An unclassified section fails
-//!   the contribution fact gate instead of disappearing from coverage.
+//!   classification uses the contributes key. An unclassified section fails the
+//!   contribution fact gate instead of disappearing from coverage.
 //! - `Enum::All` lists every classified section in ascending key order;
 //!   `Enum::Key` returns the upstream contributes key; `Enum::From_Key`
 //!   classifies one key (`None` outside the closed set); `Enum::Route` names

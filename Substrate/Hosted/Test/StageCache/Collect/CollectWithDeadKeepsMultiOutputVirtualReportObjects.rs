@@ -4,9 +4,9 @@
 //!
 //! - `Fn`: a two-output scenario-style marker (pass virtual row +
 //!   `ScenarioReport` virtual row) keeps its stored report object through
-//!   `Collect` and through leased/Keep `Collect_With_Dead` passes, then
-//!   evicts the marker and sweeps the report object after lease release and
-//!   without Keep.
+//!   `Collect` and through leased/Keep `Collect_With_Dead` passes, then evicts
+//!   the marker and sweeps the report object after lease release and without
+//!   Keep.
 
 /// Multi-output virtual report objects survive collection and dead passes
 /// until eviction.
@@ -110,19 +110,18 @@ fn Fn() {
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
-use Hosted::Cache::{
-	Manager::Manager,
-	Policy::CachePolicyRow as Policy,
-};
-use Hosted::Stage::Cache::{
-	Collect,
-	Collect_With_Dead,
-	Digest_Outputs,
-	Identity,
-	Marker,
-	Object_Path,
-	Output,
-	Read_Object,
-	Record,
-	Store_Object,
+use Hosted::{
+	Cache::{Manager::Manager, Policy::CachePolicyRow as Policy},
+	Stage::Cache::{
+		Collect,
+		Collect_With_Dead,
+		Digest_Outputs,
+		Identity,
+		Marker,
+		Object_Path,
+		Output,
+		Read_Object,
+		Record,
+		Store_Object,
+	},
 };

@@ -86,8 +86,7 @@ fn Fn() {
 
 	assert_eq!(Wire["extensionKind"], json!(["workspace"]));
 
-	let Restored =
-		ParseNormalized(&Wire).expect("normalized row round-trips");
+	let Restored = ParseNormalized(&Wire).expect("normalized row round-trips");
 
 	assert_eq!(Restored, Parsed);
 
@@ -96,10 +95,13 @@ fn Fn() {
 
 use serde_json::json;
 
-use crate::ExtensionManifest::Parse::Fn as Parse;
-use crate::ExtensionManifest::Projection::Normalized::Fn as Normalized;
-use crate::ExtensionManifest::Projection::ParseNormalized::Fn as ParseNormalized;
-use crate::ExtensionManifest::Projection::ToFactRow::Fn as ToFactRow;
-use crate::ExtensionManifest::Schema::Const as Schema;
-
+use crate::ExtensionManifest::{
+	Parse::Fn as Parse,
+	Projection::{
+		Normalized::Fn as Normalized,
+		ParseNormalized::Fn as ParseNormalized,
+		ToFactRow::Fn as ToFactRow,
+	},
+	Schema::Const as Schema,
+};
 use super::Sample::Fn as Sample;

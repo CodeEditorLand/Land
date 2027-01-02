@@ -1,17 +1,17 @@
-//! Hosted::Test::Scan::Cache: persistent scan cache lifecycle, collection and invalidation
+//! Hosted::Test::Scan::Cache: persistent scan cache lifecycle, collection and
+//! invalidation
 //!
 //! ## Contract
 //!
 //! - `Bind` covers root binding, auto-binding, unbinding and rebinding across
-//!   workspace roots while preserving the process cache and persisted
-//!   records.
+//!   workspace roots while preserving the process cache and persisted records.
 //! - `Persist` covers parsed and directory persistence across a process-cache
 //!   clear and corruption healing with directory metrics.
 //! - `Invalidate` covers `Invalidate_Path`, `Invalidate_Prefix`,
 //!   `Invalidate_Any` and `Note_Write` eviction of parsed and directory rows
 //!   and parent manifests for cross-owner inputs.
-//! - `Collect` covers bounded collection of stale process and persisted
-//!   records and GC metrics aggregation.
+//! - `Collect` covers bounded collection of stale process and persisted records
+//!   and GC metrics aggregation.
 //! - `Integrity` covers truncated, foreign-schema, wrong-payload and invalid
 //!   scan entries being healed on read or evicted by collection while foreign
 //!   namespaces survive.
@@ -19,8 +19,7 @@
 //!
 //! ## Limits
 //!
-//! - Nothing at this level: declaration file; each child owns its own
-//!   contract.
+//! - Nothing at this level: declaration file; each child owns its own contract.
 //!
 //! Schema index: declares the category modules `Bind`, `Collect`,
 //! `Integrity`, `Invalidate`, `Persist` and `Source`; each leaf owns one

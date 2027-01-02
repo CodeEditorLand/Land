@@ -38,10 +38,8 @@ pub(in crate::Platform::Process) fn Fn() -> Vec<(u32, u32)> {
 	Rows
 }
 
-use super::Constants::TH32CS_SNAPPROCESS::Const as TH32CS_SNAPPROCESS;
-use super::Kernel32::{
-	CreateToolhelp32Snapshot,
-	Process32FirstW,
-	Process32NextW,
+use super::{
+	Constants::TH32CS_SNAPPROCESS::Const as TH32CS_SNAPPROCESS,
+	Kernel32::{CreateToolhelp32Snapshot, Process32FirstW, Process32NextW},
+	Types::Process_Entry::Struct as Process_Entry,
 };
-use super::Types::Process_Entry::Struct as Process_Entry;

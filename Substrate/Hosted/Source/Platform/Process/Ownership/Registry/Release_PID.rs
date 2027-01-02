@@ -6,8 +6,7 @@ pub fn Fn(Name: &str, PID: u32) -> bool {
 	let Taken = {
 		let mut Guard = super::Lock::Fn();
 
-		if Guard.get(Name).map(super::super::Lease::Struct::PID) == Some(PID)
-		{
+		if Guard.get(Name).map(super::super::Lease::Struct::PID) == Some(PID) {
 			Guard.remove(Name)
 		} else {
 			None

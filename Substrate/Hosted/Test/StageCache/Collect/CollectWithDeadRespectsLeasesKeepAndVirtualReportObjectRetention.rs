@@ -2,11 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn`: a verification report marker with a virtual report output keeps
-//!   its report object alive through `Collect`; a `Collect_With_Dead`
-//!   predicate refuses a leased slot and a `Keep` slot, then evicts the
-//!   unleased/unkept marker and sweeps the now-unreferenced report object
-//!   with zero temp grace.
+//! - `Fn`: a verification report marker with a virtual report output keeps its
+//!   report object alive through `Collect`; a `Collect_With_Dead` predicate
+//!   refuses a leased slot and a `Keep` slot, then evicts the unleased/unkept
+//!   marker and sweeps the now-unreferenced report object with zero temp grace.
 
 /// Leased and kept slots retain virtual report objects until dead eviction.
 #[test]
@@ -104,19 +103,18 @@ fn Fn() {
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
-use Hosted::Cache::{
-	Manager::Manager,
-	Policy::CachePolicyRow as Policy,
-};
-use Hosted::Stage::Cache::{
-	Collect,
-	Collect_With_Dead,
-	Digest_Outputs,
-	Identity,
-	Marker,
-	Object_Path,
-	Output,
-	Read_Object,
-	Record,
-	Store_Object,
+use Hosted::{
+	Cache::{Manager::Manager, Policy::CachePolicyRow as Policy},
+	Stage::Cache::{
+		Collect,
+		Collect_With_Dead,
+		Digest_Outputs,
+		Identity,
+		Marker,
+		Object_Path,
+		Output,
+		Read_Object,
+		Record,
+		Store_Object,
+	},
 };

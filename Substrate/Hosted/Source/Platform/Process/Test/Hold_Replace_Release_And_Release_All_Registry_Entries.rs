@@ -71,6 +71,8 @@ fn Fn() {
 
 use std::time::Duration;
 
-use crate::Platform::Process::Ownership::Lease::Struct as Lease;
-use crate::Platform::Process::Ownership::Policy::Enum as Policy;
-use crate::Platform::Process::Ownership::Registry;
+use crate::Platform::Process::Ownership::{
+	Lease::Struct as Lease,
+	Policy::Enum as Policy,
+	Registry,
+};

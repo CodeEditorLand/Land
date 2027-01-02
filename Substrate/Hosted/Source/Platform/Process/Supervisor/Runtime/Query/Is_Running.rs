@@ -5,5 +5,7 @@ pub fn Fn(Name: &str) -> bool {
 	Lookup(Name).map(|Inner| Lock(&Inner.State).Is_Running()).unwrap_or(false)
 }
 
-use crate::Platform::Process::Supervisor::Runtime::State::Lock::Fn as Lock;
-use crate::Platform::Process::Supervisor::Runtime::State::Lookup::Fn as Lookup;
+use crate::Platform::Process::Supervisor::Runtime::State::{
+	Lock::Fn as Lock,
+	Lookup::Fn as Lookup,
+};

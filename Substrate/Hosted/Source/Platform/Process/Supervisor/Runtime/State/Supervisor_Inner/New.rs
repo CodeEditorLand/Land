@@ -2,7 +2,9 @@
 
 impl super::Struct {
 	/// Idle supervisor state for `Name`.
-	pub(in crate::Platform::Process::Supervisor::Runtime) fn New(Name: &str) -> Self {
+	pub(in crate::Platform::Process::Supervisor::Runtime) fn New(
+		Name: &str,
+	) -> Self {
 		Self {
 			Name: Name.to_string(),
 

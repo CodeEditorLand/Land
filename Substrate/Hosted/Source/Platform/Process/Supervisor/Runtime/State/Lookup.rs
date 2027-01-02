@@ -9,5 +9,4 @@ pub(in crate::Platform::Process::Supervisor::Runtime) fn Fn(
 
 use std::sync::Arc;
 
-use super::Lock::Fn as Lock;
-use super::Supervisor_Inner::Struct as Supervisor_Inner;
+use super::{Lock::Fn as Lock, Supervisor_Inner::Struct as Supervisor_Inner};

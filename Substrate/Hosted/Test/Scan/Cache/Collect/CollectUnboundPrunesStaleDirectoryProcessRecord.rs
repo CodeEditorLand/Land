@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - Unbound `Scan::Cache::Collect` MUST prune stale file and directory
-//!   process records (`Process_Pruned >= 2`, zero directory rows) and report
-//!   GC metrics; the bound pass MUST prune process records and evict the
-//!   stale persistent directory manifest in one collection with no errors.
+//! - Unbound `Scan::Cache::Collect` MUST prune stale file and directory process
+//!   records (`Process_Pruned >= 2`, zero directory rows) and report GC
+//!   metrics; the bound pass MUST prune process records and evict the stale
+//!   persistent directory manifest in one collection with no errors.
 
 /// Collection prunes stale directory process records and evicts stale
 /// persisted manifests.

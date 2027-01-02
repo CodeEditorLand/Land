@@ -8,9 +8,9 @@
 //! - `Backoff_Class` MUST name a `Hosted::Backoff::Policy::OperationClass` row;
 //!   `Policy::Resolve` reads that class's ceiling instead of duplicating any
 //!   budget number here.
-//! - `Diagnostic_Code` MUST name a `Hosted::ErrorTaxonomy::Entry::Table::Const` code and
-//!   `Fallback_Route` MUST be empty unless the action is `Fallback` or the
-//!   exhausted action is `Fallback`.
+//! - `Diagnostic_Code` MUST name a `Hosted::ErrorTaxonomy::Entry::Table::Const`
+//!   code and `Fallback_Route` MUST be empty unless the action is `Fallback` or
+//!   the exhausted action is `Fallback`.
 //!
 //! ## Limits
 //!

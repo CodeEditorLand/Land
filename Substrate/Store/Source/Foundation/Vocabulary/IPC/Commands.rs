@@ -13,17 +13,24 @@
 
 #[path = "Commands/Execute.rs"]
 pub mod Execute;
+
 #[path = "Commands/Execute_Command.rs"]
 pub mod Execute_Command;
+
 #[path = "Commands/Get_All.rs"]
 pub mod Get_All;
+
 #[path = "Commands/Get_Commands.rs"]
 pub mod Get_Commands;
+
 #[path = "Commands/On_Did_Execute_Command.rs"]
 pub mod On_Did_Execute_Command;
+
 #[path = "Commands/On_Did_Register_Command.rs"]
 pub mod On_Did_Register_Command;
+
 #[path = "Commands/Register_Command.rs"]
 pub mod Register_Command;
+
 #[path = "Commands/Unregister_Command.rs"]
 pub mod Unregister_Command;

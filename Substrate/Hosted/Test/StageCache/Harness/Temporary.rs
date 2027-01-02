@@ -1,4 +1,5 @@
-//! Hosted::Test::StageCache::Harness::Temporary: fresh scratch directory for one stage-cache test
+//! Hosted::Test::StageCache::Harness::Temporary: fresh scratch directory for
+//! one stage-cache test
 //!
 //! ## Contract
 //!

@@ -135,12 +135,14 @@ fn Fn() {
 
 use std::time::Duration;
 
-use crate::Platform::Process::Native::Is_Alive::Fn as Is_Alive;
-use crate::Platform::Process::Sweep::Listener_PIDs::Fn as Listener_PIDs;
-use crate::Platform::Process::Sweep::Sweep_Listener::Fn as Sweep_Listener;
-use crate::Platform::Process::Verify::Expected::Struct as Expected;
-use crate::Platform::Process::Verify::Verdict::Enum as Verdict;
-
+use crate::Platform::Process::{
+	Native::Is_Alive::Fn as Is_Alive,
+	Sweep::{
+		Listener_PIDs::Fn as Listener_PIDs,
+		Sweep_Listener::Fn as Sweep_Listener,
+	},
+	Verify::{Expected::Struct as Expected, Verdict::Enum as Verdict},
+};
 #[cfg(windows)]
 use super::{
 	Wait_Dead::Fn as Wait_Dead,

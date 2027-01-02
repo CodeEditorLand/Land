@@ -5,8 +5,8 @@
 //! - With a bound root, `Scan::File::Parsed` MUST persist its value and reuse
 //!   it after `Scan::Cache::Clear` with a persisted hit; a changed file MUST
 //!   invalidate only its own parsed row and an unchanged file MUST keep its
-//!   persisted row, with writes counted and a removed file refused rather
-//!   than served.
+//!   persisted row, with writes counted and a removed file refused rather than
+//!   served.
 
 /// Parsed metadata persists across a process-cache clear and invalidates only
 /// changed files.

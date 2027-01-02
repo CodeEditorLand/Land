@@ -65,8 +65,12 @@ fn Fn() {
 
 use serde_json::json;
 
-use crate::ExtensionCompatibility::Answer::Refusal::Enum as Refusal;
-use crate::ExtensionCompatibility::Proposal::Declared_Proposals::Fn as Declared_Proposals;
-use crate::ExtensionCompatibility::Proposal::Evaluate_Proposals::Fn as Evaluate_Proposals;
-use crate::ExtensionCompatibility::Proposal::Proposal_Allowed::Fn as Proposal_Allowed;
-use crate::ExtensionCompatibility::Proposal::Proposals_Of::Fn as Proposals_Of;
+use crate::ExtensionCompatibility::{
+	Answer::Refusal::Enum as Refusal,
+	Proposal::{
+		Declared_Proposals::Fn as Declared_Proposals,
+		Evaluate_Proposals::Fn as Evaluate_Proposals,
+		Proposal_Allowed::Fn as Proposal_Allowed,
+		Proposals_Of::Fn as Proposals_Of,
+	},
+};

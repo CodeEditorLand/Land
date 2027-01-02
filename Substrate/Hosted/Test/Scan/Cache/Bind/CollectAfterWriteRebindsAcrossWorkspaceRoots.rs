@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Scan::Cache::Collect_After_Write(RootA)` while bound to RootB MUST
-//!   rebind to RootA, keep RootA's parsed row, leave RootB's persistent row
-//!   under its own cache root, and report no evictions or errors.
+//! - `Scan::Cache::Collect_After_Write(RootA)` while bound to RootB MUST rebind
+//!   to RootA, keep RootA's parsed row, leave RootB's persistent row under its
+//!   own cache root, and report no evictions or errors.
 
 /// `Scan::Cache::Collect_After_Write` rebinds to the requested root while
 /// preserving both roots' persisted rows.

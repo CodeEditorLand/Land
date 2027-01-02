@@ -10,7 +10,9 @@ pub fn Fn() {
 		let Previous = std::panic::take_hook();
 
 		std::panic::set_hook(Box::new(move |Information| {
-			let _ = crate::Platform::Process::Ownership::Registry::Release_All::Fn();
+			let _ =
+				crate::Platform::Process::Ownership::Registry::Release_All::Fn(
+				);
 
 			Previous(Information);
 		}));

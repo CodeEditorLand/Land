@@ -4,8 +4,8 @@
 //!
 //! - `Map_Result::Fn` turns a free-text `Result<T, String>` into a typed
 //!   `Failure::Struct`; `Map_Error::Fn` does the same for any `Display` error.
-//! - `Fallback` supplies the code when the text carries no recognizable code
-//!   or phrase; the original text is preserved in `Raw`.
+//! - `Fallback` supplies the code when the text carries no recognizable code or
+//!   phrase; the original text is preserved in `Raw`.
 //!
 //! ## Limits
 //!

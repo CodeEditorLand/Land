@@ -9,5 +9,7 @@ impl super::Struct {
 	}
 }
 
-use crate::Platform::Process::Supervisor::Runtime::Attempt::Request_Stop_Inner::Fn as Request_Stop_Inner;
-use crate::Platform::Process::Supervisor::Runtime::Attempt::Wait_Stopped_Inner::Fn as Wait_Stopped_Inner;
+use crate::Platform::Process::Supervisor::Runtime::Attempt::{
+	Request_Stop_Inner::Fn as Request_Stop_Inner,
+	Wait_Stopped_Inner::Fn as Wait_Stopped_Inner,
+};

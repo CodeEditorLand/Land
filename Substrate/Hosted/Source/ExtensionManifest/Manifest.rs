@@ -94,14 +94,16 @@ pub struct Struct {
 
 use serde_json::Value;
 
-use super::Row::ConfigurationDefaultRow::Struct as ConfigurationDefaultRow;
-use super::Row::ConfigurationRow::Struct as ConfigurationRow;
-use super::Row::GrammarRow::Struct as GrammarRow;
-use super::Row::KeybindingRow::Struct as KeybindingRow;
-use super::Row::LanguageRow::Struct as LanguageRow;
-use super::Row::MenuRow::Struct as MenuRow;
-use super::Row::SectionEntryRow::Struct as SectionEntryRow;
-use super::Row::SectionRow::Struct as SectionRow;
-use super::Row::ThemeRow::Struct as ThemeRow;
-use super::Row::ViewContainerRow::Struct as ViewContainerRow;
-use super::Row::ViewRow::Struct as ViewRow;
+use super::Row::{
+	ConfigurationDefaultRow::Struct as ConfigurationDefaultRow,
+	ConfigurationRow::Struct as ConfigurationRow,
+	GrammarRow::Struct as GrammarRow,
+	KeybindingRow::Struct as KeybindingRow,
+	LanguageRow::Struct as LanguageRow,
+	MenuRow::Struct as MenuRow,
+	SectionEntryRow::Struct as SectionEntryRow,
+	SectionRow::Struct as SectionRow,
+	ThemeRow::Struct as ThemeRow,
+	ViewContainerRow::Struct as ViewContainerRow,
+	ViewRow::Struct as ViewRow,
+};

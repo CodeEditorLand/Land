@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - One leaf per test; `Collecting_Sink` and `Echo_Command` build the shared
-//!   fixtures and `Emit_Held_Law_Rows_For_Closed_Supervisor_Families` checks the
-//!   closed Supervisor contract families.
+//!   fixtures and `Emit_Held_Law_Rows_For_Closed_Supervisor_Families` checks
+//!   the closed Supervisor contract families.
 //!
 //! ## Limits
 //!

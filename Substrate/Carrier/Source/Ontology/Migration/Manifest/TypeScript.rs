@@ -1180,8 +1180,7 @@ const P492: &str = "Script/Test/run.mjs";
 const P493: &str =
 	"Element/Cocoon/Test/DropFileData/Function/DecodeDropFileData.ts";
 
-const P494: &str =
-	"Element/Cocoon/Test/Latency/Interface/LiveServer.ts";
+const P494: &str = "Element/Cocoon/Test/Latency/Interface/LiveServer.ts";
 
 pub static ENTRIES: &[MigrationEntry::Struct] = &[
 	MigrationEntry::Struct {

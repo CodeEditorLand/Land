@@ -1,4 +1,5 @@
-//! Hosted::Test::StageCache::Shared::SharedRootResolvesWorktreesAndOverride: shared cache root for worktrees and override
+//! Hosted::Test::StageCache::Shared::SharedRootResolvesWorktreesAndOverride:
+//! shared cache root for worktrees and override
 //!
 //! ## Contract
 //!
@@ -54,7 +55,10 @@ fn Fn() {
 
 	let Saved = std::env::var_os("LAND_SHARED_CACHE");
 
-	let _Restore = crate::Harness::EnvironmentRestore::Struct { Name: "LAND_SHARED_CACHE", Saved };
+	let _Restore = crate::Harness::EnvironmentRestore::Struct {
+		Name: "LAND_SHARED_CACHE",
+		Saved,
+	};
 
 	let Override = Base.join("shared-override");
 

@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `ProbeRecordAndProbeRestoreRecordSharedMetrics`: `Record`, hit and miss
-//!   probes, `Probe_Restore` repair, corrupt entry reads and the disabled
-//!   cache record the process-local shared `Writes`, `Hits`, `Misses`,
-//!   `Repairs`, `Corrupt` and `Skips` metrics.
+//!   probes, `Probe_Restore` repair, corrupt entry reads and the disabled cache
+//!   record the process-local shared `Writes`, `Hits`, `Misses`, `Repairs`,
+//!   `Corrupt` and `Skips` metrics.
 //! - `SharedRootResolvesWorktreesAndOverride`: a linked git worktree (`.git`
 //!   pointer + `commondir`) resolves the same shared cache base as the main
 //!   workspace, a plain checkout resolves its own workspace, and
@@ -14,8 +14,7 @@
 //!
 //! ## Limits
 //!
-//! - Nothing at this level: declaration file; each child owns its own
-//!   contract.
+//! - Nothing at this level: declaration file; each child owns its own contract.
 
 #[path = "Shared/ProbeRecordAndProbeRestoreRecordSharedMetrics.rs"]
 pub mod ProbeRecordAndProbeRestoreRecordSharedMetrics;

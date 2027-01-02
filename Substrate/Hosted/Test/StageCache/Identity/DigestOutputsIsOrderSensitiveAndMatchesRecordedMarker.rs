@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Fn`: the canonical output digest is deterministic, order-sensitive and
-//!   matches `Hosted::Stage::Digest_Parts` over the recorded `At` and
-//!   `Digest` rows.
+//!   matches `Hosted::Stage::Digest_Parts` over the recorded `At` and `Digest`
+//!   rows.
 
 /// The canonical output digest is deterministic, order-sensitive and matches
 /// the recorded rows.
@@ -32,7 +32,4 @@ fn Fn() {
 	);
 }
 
-use Hosted::Stage::Cache::{
-	Digest_Outputs,
-	Output,
-};
+use Hosted::Stage::Cache::{Digest_Outputs, Output};

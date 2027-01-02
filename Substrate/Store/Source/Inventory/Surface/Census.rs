@@ -37,7 +37,9 @@ pub fn Fn(Store: &std::path::Path) -> Result<Vec<Census_Row>, String> {
 				Entry.Observed += 1
 			},
 
-			crate::Foundation::Vocabulary::Status::Hole::Const => Entry.Hole += 1,
+			crate::Foundation::Vocabulary::Status::Hole::Const => {
+				Entry.Hole += 1
+			},
 
 			_ => {},
 		}

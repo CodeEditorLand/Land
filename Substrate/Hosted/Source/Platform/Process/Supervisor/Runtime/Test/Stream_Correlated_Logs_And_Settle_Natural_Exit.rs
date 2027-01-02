@@ -14,10 +14,8 @@ async fn Fn() {
 
 	Handle.Wait_Stopped().await;
 
-	let Recorded = Events
-		.lock()
-		.unwrap_or_else(|Poisoned| Poisoned.into_inner())
-		.clone();
+	let Recorded =
+		Events.lock().unwrap_or_else(|Poisoned| Poisoned.into_inner()).clone();
 
 	let Spawned = Recorded
 		.iter()
@@ -30,12 +28,7 @@ async fn Fn() {
 					Correlation,
 					..
 				} => {
-					Some((
-						Name.clone(),
-						*PID,
-						*Generation,
-						Correlation.clone(),
-					))
+					Some((Name.clone(), *PID, *Generation, Correlation.clone()))
 				},
 
 				_ => None,
@@ -86,10 +79,10 @@ use crate::Platform::Process::Supervisor::{
 	ChildSpecification,
 	Log_Record,
 	Phase,
+	Runtime::{Query::Is_Running::Fn as Is_Running, Start::Fn as Start},
 	Supervisor_Event,
 };
-use crate::Platform::Process::Supervisor::Runtime::Query::Is_Running::Fn as Is_Running;
-use crate::Platform::Process::Supervisor::Runtime::Start::Fn as Start;
-
-use super::Collecting_Sink::Fn as Collecting_Sink;
-use super::Echo_Command::Fn as Echo_Command;
+use super::{
+	Collecting_Sink::Fn as Collecting_Sink,
+	Echo_Command::Fn as Echo_Command,
+};

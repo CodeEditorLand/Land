@@ -1,6 +1,8 @@
 //! # Hosted::ExtensionCompatibility::Engine::Parse::Parse_Engine_Range: parse one engines.vscode range
 
-pub(in crate::ExtensionCompatibility::Engine) fn Fn(Text: &str) -> Option<Engine_Range> {
+pub(in crate::ExtensionCompatibility::Engine) fn Fn(
+	Text: &str,
+) -> Option<Engine_Range> {
 	let Trimmed = Text.trim();
 
 	if Trimmed == "*" {
@@ -78,5 +80,7 @@ pub(in crate::ExtensionCompatibility::Engine) fn Fn(Text: &str) -> Option<Engine
 	})
 }
 
-use super::Engine_Range::Struct as Engine_Range;
-use super::Parse_Engine_NotBefore::Fn as Parse_Engine_NotBefore;
+use super::{
+	Engine_Range::Struct as Engine_Range,
+	Parse_Engine_NotBefore::Fn as Parse_Engine_NotBefore,
+};

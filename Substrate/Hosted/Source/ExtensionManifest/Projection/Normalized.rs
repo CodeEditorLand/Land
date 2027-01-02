@@ -139,6 +139,7 @@ pub fn Fn(Manifest: &Manifest) -> Value {
 
 use serde_json::{Map, Value, json};
 
-use super::super::Manifest::Struct as Manifest;
-use super::super::Schema::Const as Schema;
-use super::ContributionRows::Fn as ContributionRows;
+use super::{
+	super::{Manifest::Struct as Manifest, Schema::Const as Schema},
+	ContributionRows::Fn as ContributionRows,
+};

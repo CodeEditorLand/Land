@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `Scan::Cache::Collect` MUST count expired manager entries in
-//!   `Bounds.Expired`, remove them with `Gc_Removed` growth while leaving
-//!   file, directory and invalid evictions and `Gc_Kept` and `Gc_Errors`
-//!   unchanged, and a subsequent parse MUST recompute.
+//!   `Bounds.Expired`, remove them with `Gc_Removed` growth while leaving file,
+//!   directory and invalid evictions and `Gc_Kept` and `Gc_Errors` unchanged,
+//!   and a subsequent parse MUST recompute.
 
 /// Expired manager entries are removed and reported in GC metrics.
 #[test]

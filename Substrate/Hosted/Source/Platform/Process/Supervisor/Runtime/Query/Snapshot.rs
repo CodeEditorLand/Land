@@ -5,7 +5,7 @@ pub fn Fn(Name: &str) -> Option<Supervisor_Snapshot> {
 	Lookup(Name).map(|Inner| Lock(&Inner.State).Snapshot())
 }
 
-use crate::Platform::Process::Supervisor::Runtime::State::Lock::Fn as Lock;
-use crate::Platform::Process::Supervisor::Runtime::State::Lookup::Fn as Lookup;
-
-use crate::Platform::Process::Supervisor::Supervisor_Snapshot;
+use crate::Platform::Process::Supervisor::{
+	Runtime::State::{Lock::Fn as Lock, Lookup::Fn as Lookup},
+	Supervisor_Snapshot,
+};

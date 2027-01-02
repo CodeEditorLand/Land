@@ -7,12 +7,13 @@ fn Fn() {
 	);
 
 	assert!(
-		Lease::Attach(0, Policy::Detached, Duration::from_millis(10))
-			.is_err()
+		Lease::Attach(0, Policy::Detached, Duration::from_millis(10)).is_err()
 	);
 }
 
 use std::time::Duration;
 
-use crate::Platform::Process::Ownership::Lease::Struct as Lease;
-use crate::Platform::Process::Ownership::Policy::Enum as Policy;
+use crate::Platform::Process::Ownership::{
+	Lease::Struct as Lease,
+	Policy::Enum as Policy,
+};

@@ -24,8 +24,8 @@
 //!   with `/proc/stat` `btime`; other platforms `None`, which makes callers
 //!   refuse an unverified sweep).
 //! - Pure helpers `Collect_Descendants::Fn`, `File_Time_To_Unix_Millis::Fn` and
-//!   Unix-only `Unix::Is_Alive_From_Error::Fn` carry the ownership logic with no
-//!   OS calls so they can be compiled and tested in isolation;
+//!   Unix-only `Unix::Is_Alive_From_Error::Fn` carry the ownership logic with
+//!   no OS calls so they can be compiled and tested in isolation;
 //!   `Windows_Epoch_Difference::Const` is the FILETIME/Unix epoch offset.
 //! - `Windows` and `Unix`: the per-platform implementations behind these
 //!   dispatchers and the lease helpers.

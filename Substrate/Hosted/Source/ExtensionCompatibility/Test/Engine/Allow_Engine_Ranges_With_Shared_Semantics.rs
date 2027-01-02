@@ -64,8 +64,11 @@ fn Fn() {
 	);
 }
 
-use crate::ExtensionCompatibility::Answer::Compatibility::Enum as Compatibility;
-use crate::ExtensionCompatibility::Answer::Refusal::Enum as Refusal;
-use crate::ExtensionCompatibility::Engine::Engine_Range_Allows::Fn as Engine_Range_Allows;
-use crate::ExtensionCompatibility::Engine::Engine_Range_Allows_At::Fn as Engine_Range_Allows_At;
-use crate::ExtensionCompatibility::Engine::Evaluate_Engine_Range_At::Fn as Evaluate_Engine_Range_At;
+use crate::ExtensionCompatibility::{
+	Answer::{Compatibility::Enum as Compatibility, Refusal::Enum as Refusal},
+	Engine::{
+		Engine_Range_Allows::Fn as Engine_Range_Allows,
+		Engine_Range_Allows_At::Fn as Engine_Range_Allows_At,
+		Evaluate_Engine_Range_At::Fn as Evaluate_Engine_Range_At,
+	},
+};

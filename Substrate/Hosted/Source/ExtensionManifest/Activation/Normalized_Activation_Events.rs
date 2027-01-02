@@ -3,13 +3,7 @@
 /// Declared events (with `onUri` rewritten to the extension-scoped form) plus
 /// the implicit events, sorted and deduplicated. Empty when the manifest has
 /// neither `main` nor `browser`, matching upstream's reader.
-pub fn Fn(
-	ID: &str,
-
-	Manifest: &Value,
-
-	Implicit: &[String],
-) -> Vec<String> {
+pub fn Fn(ID: &str, Manifest: &Value, Implicit: &[String]) -> Vec<String> {
 	let mut Out: Vec<String> = Vec::new();
 
 	if !Runnable(Manifest) {
@@ -35,5 +29,4 @@ pub fn Fn(
 
 use serde_json::Value;
 
-use super::super::Raw::Runnable::Fn as Runnable;
-use super::super::Raw::Strings::Fn as Strings;
+use super::super::Raw::{Runnable::Fn as Runnable, Strings::Fn as Strings};

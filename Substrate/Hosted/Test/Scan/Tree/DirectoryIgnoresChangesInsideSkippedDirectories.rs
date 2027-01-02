@@ -1,4 +1,5 @@
-//! Hosted::Test::Scan::Tree::DirectoryIgnoresChangesInsideSkippedDirectories: changes inside skipped directories are ignored
+//! Hosted::Test::Scan::Tree::DirectoryIgnoresChangesInsideSkippedDirectories:
+//! changes inside skipped directories are ignored
 //!
 //! ## Contract
 //!

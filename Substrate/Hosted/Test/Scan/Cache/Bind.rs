@@ -1,4 +1,5 @@
-//! Hosted::Test::Scan::Cache::Bind: workspace-root bind, unbind and rebind lifecycle
+//! Hosted::Test::Scan::Cache::Bind: workspace-root bind, unbind and rebind
+//! lifecycle
 //!
 //! ## Contract
 //!
@@ -15,8 +16,7 @@
 //!
 //! ## Limits
 //!
-//! - Nothing at this level: declaration file; each child owns its own
-//!   contract.
+//! - Nothing at this level: declaration file; each child owns its own contract.
 
 #[path = "Bind/BindSameRootPreservesProcessCacheAndPersistentRecord.rs"]
 pub mod BindSameRootPreservesProcessCacheAndPersistentRecord;

@@ -28,7 +28,8 @@
 //! - `MessageCatalog::Rows()` is the one generated message catalog: every
 //!   diagnostic and error code with severity, default template, field schema,
 //!   NLS key, telemetry projection and structured log projection; `Code` and
-//!   `ErrorTaxonomy::Entry::Struct` expose the matching generated formatter accessors.
+//!   `ErrorTaxonomy::Entry::Struct` expose the matching generated formatter
+//!   accessors.
 //! - `Record`, `Read`, `Reset` and `With_Correlation` at module level delegate
 //!   to one process-global registry guarded by a mutex whose poison is
 //!   recovered; a diagnostic call MUST NOT panic or throw.

@@ -4,14 +4,15 @@
 //!
 //! - `Rows()` is the one generated message catalog: every
 //!   `Hosted::Diagnostic::Code` row (severity from `Code::Default_Severity`)
-//!   followed by every `Hosted::ErrorTaxonomy::Entry::Table::Const` row. Each row carries
-//!   `Family`, stable `Code`, `Variant`, `Severity`, `Default_Template`,
-//!   `Fields` (name, kind, required), `NLS_Key`, `Telemetry` and `Log`
-//!   projections.
+//!   followed by every `Hosted::ErrorTaxonomy::Entry::Table::Const` row. Each
+//!   row carries `Family`, stable `Code`, `Variant`, `Severity`,
+//!   `Default_Template`, `Fields` (name, kind, required), `NLS_Key`,
+//!   `Telemetry` and `Log` projections.
 //! - Diagnostic default templates and field schemas are authored once in
 //!   `Define_Message_Catalog!` below; code text and severity are never repeated
 //!   here. Error rows derive template and fields from the authored
-//!   `Hosted::ErrorTaxonomy::Entry::Table::Const` table, so there is no second error table.
+//!   `Hosted::ErrorTaxonomy::Entry::Table::Const` table, so there is no second
+//!   error table.
 //! - `NLS_Key` is `diagnostic.<code>` for diagnostic rows and `error.<code>`
 //!   for error rows. `Telemetry` maps Warn/Error rows to the authored
 //!   `land:{tier}:error` event with `error_tag = code` and `error_message =
@@ -19,10 +20,11 @@
 //!   empty event. `Log` maps every row to the structured log event `code`, its
 //!   severity and its legacy tag.
 //! - `Render(Code, Values)` and `Render_Diagnostic(Code, Values)` fill
-//!   `{Placeholder}` names through `Hosted::ErrorTaxonomy::Message::Render_Template::Fn`;
-//!   unknown placeholders stay verbatim and an unknown code renders as the code
-//!   itself. `Code` gains `Default_Template`, `Field_Schema`, `NLS_Key`,
-//!   `Telemetry`, `Log` and `Render_Default` accessors.
+//!   `{Placeholder}` names through
+//!   `Hosted::ErrorTaxonomy::Message::Render_Template::Fn`; unknown
+//!   placeholders stay verbatim and an unknown code renders as the code itself.
+//!   `Code` gains `Default_Template`, `Field_Schema`, `NLS_Key`, `Telemetry`,
+//!   `Log` and `Render_Default` accessors.
 //! - `Render_TypeScript_Additions()` renders the catalog and formatter section
 //!   appended to the checked-in
 //!   `Element/Common/TypeScript/Function/DiagnosticRegistry.ts` by
@@ -279,13 +281,21 @@ fn Convert_Severity(
 	Severity: crate::ErrorTaxonomy::Vocabulary::Severity::Enum,
 ) -> super::Severity {
 	match Severity {
-		crate::ErrorTaxonomy::Vocabulary::Severity::Enum::Debug => super::Severity::Debug,
+		crate::ErrorTaxonomy::Vocabulary::Severity::Enum::Debug => {
+			super::Severity::Debug
+		},
 
-		crate::ErrorTaxonomy::Vocabulary::Severity::Enum::Info => super::Severity::Info,
+		crate::ErrorTaxonomy::Vocabulary::Severity::Enum::Info => {
+			super::Severity::Info
+		},
 
-		crate::ErrorTaxonomy::Vocabulary::Severity::Enum::Warn => super::Severity::Warn,
+		crate::ErrorTaxonomy::Vocabulary::Severity::Enum::Warn => {
+			super::Severity::Warn
+		},
 
-		crate::ErrorTaxonomy::Vocabulary::Severity::Enum::Error => super::Severity::Error,
+		crate::ErrorTaxonomy::Vocabulary::Severity::Enum::Error => {
+			super::Severity::Error
+		},
 	}
 }
 
@@ -380,10 +390,11 @@ pub fn Error_Rows() -> Vec<Row> {
 
 						Kind: Field_Kind::String,
 
-						Required: crate::ErrorTaxonomy::Message::Field_Required::Fn(
-							Entry.Message,
-							Name,
-						),
+						Required:
+							crate::ErrorTaxonomy::Message::Field_Required::Fn(
+								Entry.Message,
+								Name,
+							),
 					}
 				})
 				.collect();
@@ -430,7 +441,10 @@ pub fn Find(Code: &str) -> Option<Row> {
 pub fn Render(Code: &str, Values: &[(&str, &str)]) -> String {
 	match Find(Code) {
 		Some(Row) => {
-			crate::ErrorTaxonomy::Message::Render_Template::Fn(Row.Default_Template, Values)
+			crate::ErrorTaxonomy::Message::Render_Template::Fn(
+				Row.Default_Template,
+				Values,
+			)
 		},
 
 		None => Code.to_string(),
@@ -482,7 +496,10 @@ impl super::Code {
 
 	/// Render this diagnostic code's default template.
 	pub fn Render_Default(self, Values: &[(&str, &str)]) -> String {
-		crate::ErrorTaxonomy::Message::Render_Template::Fn(self.Default_Template(), Values)
+		crate::ErrorTaxonomy::Message::Render_Template::Fn(
+			self.Default_Template(),
+			Values,
+		)
 	}
 }
 
@@ -699,9 +716,10 @@ mod Test {
 			let Names: Vec<&str> =
 				Row.Fields.iter().map(|Field| Field.Name).collect();
 
-			for Placeholder in crate::ErrorTaxonomy::Message::Template_Placeholders::Fn(
-				Row.Default_Template,
-			) {
+			for Placeholder in
+				crate::ErrorTaxonomy::Message::Template_Placeholders::Fn(
+					Row.Default_Template,
+				) {
 				assert!(
 					Names.contains(&Placeholder),
 					"{} uses undeclared {{{}}}",

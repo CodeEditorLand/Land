@@ -33,7 +33,7 @@ fn Fn() {
 	assert!(Render_Message::Fn(Entry, &[]).contains("{Path}"));
 }
 
-use super::super::Lookup::Find;
-use super::super::Message::Render_Message;
-use super::super::Message::Render_Template;
-use super::super::Message::Template_Placeholders;
+use super::super::{
+	Lookup::Find,
+	Message::{Render_Message, Render_Template, Template_Placeholders},
+};

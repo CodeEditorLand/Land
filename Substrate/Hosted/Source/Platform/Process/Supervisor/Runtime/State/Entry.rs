@@ -1,7 +1,9 @@
 //! # Hosted::Platform::Process::Supervisor::Runtime::State::Entry: return the named supervisor, creating an idle entry when absent
 
 /// Returns the named supervisor, creating an idle entry when absent.
-pub(in crate::Platform::Process::Supervisor::Runtime) fn Fn(Name: &str) -> Arc<Supervisor_Inner> {
+pub(in crate::Platform::Process::Supervisor::Runtime) fn Fn(
+	Name: &str,
+) -> Arc<Supervisor_Inner> {
 	let mut Table = Lock(&super::Table::Const);
 
 	let Inner: &Arc<Supervisor_Inner> = Table
@@ -13,5 +15,4 @@ pub(in crate::Platform::Process::Supervisor::Runtime) fn Fn(Name: &str) -> Arc<S
 
 use std::sync::Arc;
 
-use super::Lock::Fn as Lock;
-use super::Supervisor_Inner::Struct as Supervisor_Inner;
+use super::{Lock::Fn as Lock, Supervisor_Inner::Struct as Supervisor_Inner};

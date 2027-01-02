@@ -1070,8 +1070,11 @@ pub const Const: &[Struct] = &[
 	},
 ];
 
-use super::Struct;
-
-use super::super::Vocabulary::Category::Enum as Category;
-use super::super::Vocabulary::Severity::Enum as Severity;
-use super::super::Vocabulary::Shape::Enum as Shape;
+use super::{
+	super::Vocabulary::{
+		Category::Enum as Category,
+		Severity::Enum as Severity,
+		Shape::Enum as Shape,
+	},
+	Struct,
+};

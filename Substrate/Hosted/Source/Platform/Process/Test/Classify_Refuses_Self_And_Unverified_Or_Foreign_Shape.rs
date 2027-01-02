@@ -80,10 +80,13 @@ fn Fn() {
 	);
 }
 
-use crate::Platform::Process::Verify::Classify::Fn as Classify;
-use crate::Platform::Process::Verify::Expected::Struct as Expected;
-use crate::Platform::Process::Verify::Observed::Struct as Observed;
-use crate::Platform::Process::Verify::Verdict::Enum as Verdict;
-
-use super::Expected_Node::Fn as Expected_Node;
-use super::Observed_Stale::Fn as Observed_Stale;
+use crate::Platform::Process::Verify::{
+	Classify::Fn as Classify,
+	Expected::Struct as Expected,
+	Observed::Struct as Observed,
+	Verdict::Enum as Verdict,
+};
+use super::{
+	Expected_Node::Fn as Expected_Node,
+	Observed_Stale::Fn as Observed_Stale,
+};

@@ -7,5 +7,7 @@ pub fn Fn<T, E: std::fmt::Display>(
 
 	Fallback: &str,
 ) -> Result<T, super::super::Failure::Struct> {
-	Result.map_err(|Error| super::super::Failure::Struct::From_Text(Error.to_string(), Fallback))
+	Result.map_err(|Error| {
+		super::super::Failure::Struct::From_Text(Error.to_string(), Fallback)
+	})
 }

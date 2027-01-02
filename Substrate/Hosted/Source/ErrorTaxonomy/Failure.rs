@@ -49,5 +49,7 @@ pub mod Kind;
 
 pub mod Notice;
 
-use super::Vocabulary::Category::Enum as Category;
-use super::Vocabulary::Severity::Enum as Severity;
+use super::Vocabulary::{
+	Category::Enum as Category,
+	Severity::Enum as Severity,
+};

@@ -30,6 +30,8 @@ async fn Fn() {
 	assert!(!crate::Platform::Process::Native::Is_Alive::Fn(PID));
 }
 
-use crate::Platform::Process::Supervisor::{ChildSpecification, Phase};
-use crate::Platform::Process::Supervisor::Runtime::Query::Is_Running::Fn as Is_Running;
-use crate::Platform::Process::Supervisor::Runtime::Start::Fn as Start;
+use crate::Platform::Process::Supervisor::{
+	ChildSpecification,
+	Phase,
+	Runtime::{Query::Is_Running::Fn as Is_Running, Start::Fn as Start},
+};

@@ -54,9 +54,9 @@
 //!   `Sandbox_Profile` wrapper), attaches an owned or detached
 //!   `Platform::Process::Ownership::Lease::Struct` in the named
 //!   `Ownership::Registry` (owned leases are killed with the tree on drop,
-//!   cancellation, timeout or host exit; detached
-//!   leases are never signalled), arms an optional timeout/cancellation watcher
-//!   on a `Hosted::Execution` background lane, and returns the `Child` handle.
+//!   cancellation, timeout or host exit; detached leases are never signalled),
+//!   arms an optional timeout/cancellation watcher on a `Hosted::Execution`
+//!   background lane, and returns the `Child` handle.
 //! - `Spawn::Detached(&Specification) -> Result<(), Error>`: spawn-and-forget
 //!   form with synchronous spawn-error reporting; the child outlives the
 //!   caller.
@@ -99,8 +99,8 @@
 //!   terminates descendants that outlived a natural exit, and cancellation,
 //!   timeout and drop close it immediately. If job attachment fails, the
 //!   `Hosted::Platform::Process::Native::Terminate_Tree::Fn` snapshot walk
-//!   remains the fallback. Unix also `SIGKILL`s the remaining process group after
-//!   a natural exit.
+//!   remains the fallback. Unix also `SIGKILL`s the remaining process group
+//!   after a natural exit.
 //! - Streaming uses backpressure: a full bounded channel pauses the reader
 //!   until the receiver drains it, while timeout, cancellation and drop still
 //!   terminate the child. `Inherit`, `Null`, `Discard` and `Stream` do not

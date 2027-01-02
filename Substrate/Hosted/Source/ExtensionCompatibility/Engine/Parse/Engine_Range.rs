@@ -20,5 +20,6 @@ pub(in crate::ExtensionCompatibility::Engine) struct Struct {
 
 	pub(in crate::ExtensionCompatibility::Engine) PatchEqual: bool,
 
-	pub(in crate::ExtensionCompatibility::Engine) NotBefore: Option<(u16, u8, u8, u8, u8)>,
+	pub(in crate::ExtensionCompatibility::Engine) NotBefore:
+		Option<(u16, u8, u8, u8, u8)>,
 }

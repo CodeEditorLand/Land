@@ -143,7 +143,7 @@ pub fn Fn() -> String {
 	Output
 }
 
-use super::RustMessageFormatters;
-
-use super::super::Entry::Table;
-use super::super::Vocabulary::Shape::Enum as Shape;
+use super::{
+	super::{Entry::Table, Vocabulary::Shape::Enum as Shape},
+	RustMessageFormatters,
+};

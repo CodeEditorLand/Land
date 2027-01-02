@@ -482,12 +482,13 @@ export function ParseWireError(Value: unknown): ErrorWire {
 	Output
 }
 
-use super::Intern;
-use super::TypeScriptMessageCatalog;
-
-use super::super::Entry::Table;
-use super::super::Lookup::Find;
-use super::super::Vocabulary::Category::Enum as Category;
-use super::super::Vocabulary::Severity::Enum as Severity;
-use super::super::Wire::HTTP_Fallback;
-use super::super::Wire::gRPC_Fallback;
+use super::{
+	super::{
+		Entry::Table,
+		Lookup::Find,
+		Vocabulary::{Category::Enum as Category, Severity::Enum as Severity},
+		Wire::{HTTP_Fallback, gRPC_Fallback},
+	},
+	Intern,
+	TypeScriptMessageCatalog,
+};

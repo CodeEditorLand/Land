@@ -2,13 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - An empty directory MUST digest empty bytes with an empty manifest and
-//!   zero byte count, while `Scan::Tree::Glob` MUST report `(String::new(),
-//!   0)` for no matches.
+//! - An empty directory MUST digest empty bytes with an empty manifest and zero
+//!   byte count, while `Scan::Tree::Glob` MUST report `(String::new(), 0)` for
+//!   no matches.
 //! - `Scan::Tree::{Directory, Manifest}` MUST refuse a file path or missing
 //!   path through `Result` (naming a missing path), and `Scan::File::{Digest,
-//!   Text, Parsed}` MUST refuse a directory path; an empty file MUST have
-//!   empty text, parsed length 0 and the empty-bytes digest.
+//!   Text, Parsed}` MUST refuse a directory path; an empty file MUST have empty
+//!   text, parsed length 0 and the empty-bytes digest.
 
 /// An empty directory digests empty bytes, empty globs report empty strings,
 /// and file/directory path mismatches refuse through `Result`.

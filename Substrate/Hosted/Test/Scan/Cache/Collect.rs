@@ -1,4 +1,5 @@
-//! Hosted::Test::Scan::Cache::Collect: bounded collection of stale records and GC metrics
+//! Hosted::Test::Scan::Cache::Collect: bounded collection of stale records and
+//! GC metrics
 //!
 //! ## Contract
 //!
@@ -6,8 +7,8 @@
 //!   aggregates corrupt, invalid, stale and directory metrics.
 //! - `CollectClassifiesMismatchedPathProducerRecords`: collection classifies
 //!   mismatched path and producer records.
-//! - `CollectCountsExpiredManagerEntriesInGcMetrics`: collection counts
-//!   expired manager entries in GC metrics.
+//! - `CollectCountsExpiredManagerEntriesInGcMetrics`: collection counts expired
+//!   manager entries in GC metrics.
 //! - `CollectCountsManagerCorruptRemovalInGcMetrics`: manager corrupt removal
 //!   counted once in GC metrics.
 //! - `CollectEvictsDirectoryManifestAfterDirectoryRemoval`: collection evicts
@@ -30,8 +31,7 @@
 //!
 //! ## Limits
 //!
-//! - Nothing at this level: declaration file; each child owns its own
-//!   contract.
+//! - Nothing at this level: declaration file; each child owns its own contract.
 
 #[path = "Collect/CollectAggregatesCorruptInvalidStaleAndDirectoryMetrics.rs"]
 pub mod CollectAggregatesCorruptInvalidStaleAndDirectoryMetrics;

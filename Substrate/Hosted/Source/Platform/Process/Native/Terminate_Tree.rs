@@ -11,17 +11,12 @@ pub fn Fn(PID: u32, Grace: Duration) -> usize {
 	{
 		let _ = Grace;
 
-		crate::Platform::Process::Native::Windows::Terminate_Tree::Fn(
-			PID,
-		)
+		crate::Platform::Process::Native::Windows::Terminate_Tree::Fn(PID)
 	}
 
 	#[cfg(unix)]
 	{
-		crate::Platform::Process::Native::Unix::Terminate_Tree::Fn(
-			PID,
-			Grace,
-		)
+		crate::Platform::Process::Native::Unix::Terminate_Tree::Fn(PID, Grace)
 	}
 
 	#[cfg(not(any(windows, unix)))]

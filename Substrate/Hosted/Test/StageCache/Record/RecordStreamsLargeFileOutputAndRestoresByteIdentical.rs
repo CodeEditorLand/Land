@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn`: a 200,000-byte file output is recorded through the streaming
-//!   object writer as the exact bytes at `objects/<digest>`, `Probe_Restore`
-//!   repairs a missing output from the streamed object, and re-recording
-//!   heals a corrupt object from the streamed source.
+//! - `Fn`: a 200,000-byte file output is recorded through the streaming object
+//!   writer as the exact bytes at `objects/<digest>`, `Probe_Restore` repairs a
+//!   missing output from the streamed object, and re-recording heals a corrupt
+//!   object from the streamed source.
 
 /// A large file output streams to its object, restores byte-identical and
 /// heals corruption.
@@ -30,8 +30,11 @@ fn Fn() {
 
 	let Manager = crate::Harness::ManagerOf::Fn(&Root);
 
-	let Identity =
-		crate::Harness::IdentityOf::Fn("generator/large", "input-large", "configuration-large");
+	let Identity = crate::Harness::IdentityOf::Fn(
+		"generator/large",
+		"input-large",
+		"configuration-large",
+	);
 
 	let Outputs = vec![crate::Harness::OutputAt::Fn(&At, &Digest)];
 
@@ -73,12 +76,14 @@ fn Fn() {
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
-use Hosted::Cache::Manager::Manager;
-use Hosted::Stage::Cache::{
-	Files_Current_At,
-	Identity,
-	Marker,
-	Objects_Directory,
-	Probe_Restore,
-	Record,
+use Hosted::{
+	Cache::Manager::Manager,
+	Stage::Cache::{
+		Files_Current_At,
+		Identity,
+		Marker,
+		Objects_Directory,
+		Probe_Restore,
+		Record,
+	},
 };

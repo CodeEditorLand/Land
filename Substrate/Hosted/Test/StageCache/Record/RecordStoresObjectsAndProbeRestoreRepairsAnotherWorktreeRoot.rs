@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Fn`: `Record` stores verified content-addressed objects; a second
-//!   worktree root with a missing output misses on `Probe` and is repaired to
-//!   a `Hit` by `Probe_Restore`; a corrupt object never restores, and
+//!   worktree root with a missing output misses on `Probe` and is repaired to a
+//!   `Hit` by `Probe_Restore`; a corrupt object never restores, and
 //!   re-recording heals it; `Store_Object` refuses non-canonical digests and
 //!   mismatched bytes.
 
@@ -47,7 +47,11 @@ fn Fn() {
 
 	assert_eq!(Manager.Root(), Other.Root());
 
-	let Identity = crate::Harness::IdentityOf::Fn("generator/1", "input-a", "configuration-a");
+	let Identity = crate::Harness::IdentityOf::Fn(
+		"generator/1",
+		"input-a",
+		"configuration-a",
+	);
 
 	let Outputs = vec![Output { At: At.to_string(), Digest: Digest.clone() }];
 
@@ -127,20 +131,22 @@ fn Fn() {
 	let _ = std::fs::remove_dir_all(&Base);
 }
 
-use Hosted::Cache::Manager::Manager;
-use Hosted::Stage::{
-	Cache::{
-		Files_Current_At,
-		Identity,
-		Marker,
-		Objects_Directory,
-		Output,
-		Output_State,
-		Probe,
-		Probe_Restore,
-		Read_Object,
-		Record,
-		Store_Object,
+use Hosted::{
+	Cache::Manager::Manager,
+	Stage::{
+		Cache::{
+			Files_Current_At,
+			Identity,
+			Marker,
+			Objects_Directory,
+			Output,
+			Output_State,
+			Probe,
+			Probe_Restore,
+			Read_Object,
+			Record,
+			Store_Object,
+		},
+		Why_Rebuilt,
 	},
-	Why_Rebuilt,
 };

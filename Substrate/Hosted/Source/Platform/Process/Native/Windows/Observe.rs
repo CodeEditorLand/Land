@@ -29,6 +29,8 @@ pub(in crate::Platform::Process) fn Fn(PID: u32) -> Observed {
 	Observed { PID, Image, Command_Line, Created_At }
 }
 
-use super::Constants::PROCESS_QUERY_LIMITED_INFORMATION::Const as PROCESS_QUERY_LIMITED_INFORMATION;
-use super::Kernel32::{CloseHandle, OpenProcess};
+use super::{
+	Constants::PROCESS_QUERY_LIMITED_INFORMATION::Const as PROCESS_QUERY_LIMITED_INFORMATION,
+	Kernel32::{CloseHandle, OpenProcess},
+};
 use crate::Platform::Process::Verify::Observed::Struct as Observed;

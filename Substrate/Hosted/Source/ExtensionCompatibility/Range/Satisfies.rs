@@ -30,6 +30,8 @@ pub fn Fn(Range: &str, Version_Text: &str) -> Option<bool> {
 	}
 }
 
-use super::Parse::Parse_Range_Host::Fn as Parse_Range_Host;
-use super::Parse::Range_Alternative::Fn as Range_Alternative;
-use super::Parse::Range_Check::Fn as Range_Check;
+use super::Parse::{
+	Parse_Range_Host::Fn as Parse_Range_Host,
+	Range_Alternative::Fn as Range_Alternative,
+	Range_Check::Fn as Range_Check,
+};

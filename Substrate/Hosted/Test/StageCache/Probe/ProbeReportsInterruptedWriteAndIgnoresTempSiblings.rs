@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Fn`: a stale manager temp sibling is ignored by a hit and swept by
-//!   collection; an absent or truncated entry is a miss that `Record` heals;
-//!   a partial sibling output never hides a missing recorded output.
+//!   collection; an absent or truncated entry is a miss that `Record` heals; a
+//!   partial sibling output never hides a missing recorded output.
 
 /// Interrupted writes and temp siblings miss, heal and never hide a missing
 /// output.
@@ -25,9 +25,16 @@ fn Fn() {
 		Policy::Persistent().With_Limits(crate::Harness::ZeroGraceLimits::Fn()),
 	);
 
-	let Identity = crate::Harness::IdentityOf::Fn("generator/1", "input-a", "configuration-a");
+	let Identity = crate::Harness::IdentityOf::Fn(
+		"generator/1",
+		"input-a",
+		"configuration-a",
+	);
 
-	let Marker = crate::Harness::MarkerOf::Fn(&Identity, vec![crate::Harness::OutputAt::Fn(&At, &Digest)]);
+	let Marker = crate::Harness::MarkerOf::Fn(
+		&Identity,
+		vec![crate::Harness::OutputAt::Fn(&At, &Digest)],
+	);
 
 	assert!(Record(&Manager, &Root, &Identity, &Marker));
 
@@ -114,19 +121,11 @@ fn Fn() {
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
-use Hosted::Cache::{
-	Manager::Manager,
-	Policy::CachePolicyRow as Policy,
-};
-use Hosted::Stage::{
-	Cache::{
-		Collect,
-		Files_Current,
-		Identity,
-		Marker,
-		Probe,
-		Record,
+use Hosted::{
+	Cache::{Manager::Manager, Policy::CachePolicyRow as Policy},
+	Stage::{
+		Cache::{Collect, Files_Current, Identity, Marker, Probe, Record},
+		Cache_Status,
+		Why_Rebuilt,
 	},
-	Cache_Status,
-	Why_Rebuilt,
 };

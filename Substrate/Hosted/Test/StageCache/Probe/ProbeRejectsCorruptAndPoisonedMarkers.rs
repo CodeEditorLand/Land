@@ -1,11 +1,12 @@
-//! Hosted::Test::StageCache::Probe::ProbeRejectsCorruptAndPoisonedMarkers: corrupt and poisoned markers are misses
+//! Hosted::Test::StageCache::Probe::ProbeRejectsCorruptAndPoisonedMarkers:
+//! corrupt and poisoned markers are misses
 //!
 //! ## Contract
 //!
 //! - `Fn`: corrupt entry bytes, a wrongly typed payload, a foreign schema, a
-//!   payload with another identity, a tampered output digest, rewritten
-//!   output rows with a consistent digest, an empty output list and a marker
-//!   with a mismatched output digest are misses; `Record` refuses empty or
+//!   payload with another identity, a tampered output digest, rewritten output
+//!   rows with a consistent digest, an empty output list and a marker with a
+//!   mismatched output digest are misses; `Record` refuses empty or
 //!   inconsistent markers and heals the slot.
 
 /// Corrupt, poisoned and inconsistent markers are misses that `Record`
@@ -24,7 +25,11 @@ fn Fn() {
 
 	let Manager = crate::Harness::ManagerOf::Fn(&Root);
 
-	let Identity = crate::Harness::IdentityOf::Fn("generator/1", "input-a", "configuration-a");
+	let Identity = crate::Harness::IdentityOf::Fn(
+		"generator/1",
+		"input-a",
+		"configuration-a",
+	);
 
 	let Outputs = vec![crate::Harness::OutputAt::Fn(&At, &Digest)];
 
@@ -85,7 +90,11 @@ fn Fn() {
 	assert!(Record(&Manager, &Root, &Identity, &Marker));
 
 	// 4. A payload built for another identity written under this key is poison.
-	let Other = crate::Harness::IdentityOf::Fn("generator/2", "input-a", "configuration-a");
+	let Other = crate::Harness::IdentityOf::Fn(
+		"generator/2",
+		"input-a",
+		"configuration-a",
+	);
 
 	let Poison = crate::Harness::MarkerOf::Fn(&Other, Outputs.clone());
 
@@ -170,16 +179,18 @@ fn Fn() {
 	let _ = std::fs::remove_dir_all(&Root);
 }
 
-use Hosted::Cache::Manager::Manager;
-use Hosted::Stage::{
-	Cache::{
-		Digest_Outputs,
-		Files_Current,
-		Identity,
-		Marker,
-		Probe,
-		Record,
+use Hosted::{
+	Cache::Manager::Manager,
+	Stage::{
+		Cache::{
+			Digest_Outputs,
+			Files_Current,
+			Identity,
+			Marker,
+			Probe,
+			Record,
+		},
+		Cache_Status,
+		Why_Rebuilt,
 	},
-	Cache_Status,
-	Why_Rebuilt,
 };

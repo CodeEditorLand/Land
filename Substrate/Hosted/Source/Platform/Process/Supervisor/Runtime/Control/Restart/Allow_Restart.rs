@@ -3,5 +3,7 @@
 /// Re-enables automatic restarts and resets the budget for `Name`.
 pub fn Fn(Name: &str) { Lock(&Entry(Name).State).Allow_Restart(); }
 
-use crate::Platform::Process::Supervisor::Runtime::State::Entry::Fn as Entry;
-use crate::Platform::Process::Supervisor::Runtime::State::Lock::Fn as Lock;
+use crate::Platform::Process::Supervisor::Runtime::State::{
+	Entry::Fn as Entry,
+	Lock::Fn as Lock,
+};

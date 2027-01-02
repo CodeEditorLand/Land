@@ -7,11 +7,10 @@ pub(in crate::Platform::Process) fn Fn(PID: u32) -> usize {
 		return 0;
 	}
 
-	let Descendants =
-		crate::Platform::Process::Native::Collect_Descendants::Fn(
-			&super::Process_Rows::Fn(),
-			PID,
-		);
+	let Descendants = crate::Platform::Process::Native::Collect_Descendants::Fn(
+		&super::Process_Rows::Fn(),
+		PID,
+	);
 
 	let mut Count = 0usize;
 
