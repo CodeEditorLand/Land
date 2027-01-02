@@ -11,5 +11,7 @@
 //!   contract); a non-channel method states its owner in the item
 //!   documentation.
 
+#[path = "Native/Open_External.rs"]
 pub mod Open_External;
+#[path = "Native/Show_Item_In_Folder.rs"]
 pub mod Show_Item_In_Folder;

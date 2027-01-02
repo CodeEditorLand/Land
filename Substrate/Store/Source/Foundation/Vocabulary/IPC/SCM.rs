@@ -11,6 +11,9 @@
 //!   contract); a non-channel method states its owner in the item
 //!   documentation.
 
+#[path = "SCM/Create_Source_Control.rs"]
 pub mod Create_Source_Control;
+#[path = "SCM/Get_Source_Controls.rs"]
 pub mod Get_Source_Controls;
+#[path = "SCM/Set_Active_Provider.rs"]
 pub mod Set_Active_Provider;

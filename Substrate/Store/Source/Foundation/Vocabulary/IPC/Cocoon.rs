@@ -11,4 +11,5 @@
 //!   contract); a non-channel method states its owner in the item
 //!   documentation.
 
+#[path = "Cocoon/Extension_Host_Message.rs"]
 pub mod Extension_Host_Message;

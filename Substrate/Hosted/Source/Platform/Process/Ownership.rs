@@ -32,9 +32,9 @@
 //!   work). `Terminate_Tree` covers existing descendants through the parent
 //!   snapshot even when the job assignment failed.
 //! - `Registry` is in-process only; it does not coordinate across Mountain
-//!   instances. Cross-instance safety comes from `Sweep_Listener` requiring the
-//!   image, command line and creation-time bound to match a pre-existing stale
-//!   owner.
+//!   instances. Cross-instance safety comes from `Sweep::Sweep_Listener::Fn`
+//!   requiring the image, command line and creation-time bound to match a
+//!   pre-existing stale owner.
 //!
 //! Schema index: this file declares its children; `Policy` is the closed
 //! ownership enum, `Lease` the lease record, `Registry` the named table,

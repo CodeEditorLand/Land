@@ -12,5 +12,7 @@
 //!   contract); a non-channel method states its owner in the item
 //!   documentation.
 
+#[path = "Native_Managed_Settings/Get_Managed_Settings.rs"]
 pub mod Get_Managed_Settings;
+#[path = "Native_Managed_Settings/Update_Policy_Definitions.rs"]
 pub mod Update_Policy_Definitions;

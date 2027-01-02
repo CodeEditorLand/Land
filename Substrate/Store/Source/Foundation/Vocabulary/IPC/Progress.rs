@@ -11,6 +11,9 @@
 //!   contract); a non-channel method states its owner in the item
 //!   documentation.
 
+#[path = "Progress/Begin.rs"]
 pub mod Begin;
+#[path = "Progress/End.rs"]
 pub mod End;
+#[path = "Progress/Report.rs"]
 pub mod Report;

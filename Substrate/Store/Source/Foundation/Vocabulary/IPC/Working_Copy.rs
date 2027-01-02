@@ -11,7 +11,11 @@
 //!   contract); a non-channel method states its owner in the item
 //!   documentation.
 
+#[path = "Working_Copy/Get_All_Dirty.rs"]
 pub mod Get_All_Dirty;
+#[path = "Working_Copy/Get_Dirty_Count.rs"]
 pub mod Get_Dirty_Count;
+#[path = "Working_Copy/Is_Dirty.rs"]
 pub mod Is_Dirty;
+#[path = "Working_Copy/Set_Dirty.rs"]
 pub mod Set_Dirty;

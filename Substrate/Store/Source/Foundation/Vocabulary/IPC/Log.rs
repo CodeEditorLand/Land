@@ -11,5 +11,7 @@
 //!   contract); a non-channel method states its owner in the item
 //!   documentation.
 
+#[path = "Log/Create_Logger.rs"]
 pub mod Create_Logger;
+#[path = "Log/Register_Logger.rs"]
 pub mod Register_Logger;

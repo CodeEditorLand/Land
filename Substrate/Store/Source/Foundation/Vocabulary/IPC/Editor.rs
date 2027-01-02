@@ -11,4 +11,5 @@
 //!   contract); a non-channel method states its owner in the item
 //!   documentation.
 
+#[path = "Editor/Reveal_Range.rs"]
 pub mod Reveal_Range;

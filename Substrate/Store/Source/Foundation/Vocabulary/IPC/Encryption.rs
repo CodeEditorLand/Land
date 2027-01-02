@@ -11,5 +11,7 @@
 //!   contract); a non-channel method states its owner in the item
 //!   documentation.
 
+#[path = "Encryption/Decrypt.rs"]
 pub mod Decrypt;
+#[path = "Encryption/Encrypt.rs"]
 pub mod Encrypt;

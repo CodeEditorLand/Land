@@ -11,5 +11,7 @@
 //!   contract); a non-channel method states its owner in the item
 //!   documentation.
 
+#[path = "Extension_Lock/Acquire.rs"]
 pub mod Acquire;
+#[path = "Extension_Lock/Release.rs"]
 pub mod Release;

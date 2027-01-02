@@ -11,5 +11,7 @@
 //!   contract); a non-channel method states its owner in the item
 //!   documentation.
 
+#[path = "Quick_Input/Show_Input_Box.rs"]
 pub mod Show_Input_Box;
+#[path = "Quick_Input/Show_Quick_Pick.rs"]
 pub mod Show_Quick_Pick;

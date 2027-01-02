@@ -11,8 +11,8 @@
 //!   with `Start_Error::Stopping`; a spawn failure is `Start_Error::Spawn`.
 //! - The observer runs immediately after spawn, before any IO forwarding: it
 //!   attaches the lease (`Ownership::Policy::Enum::Owned` into the named
-//!   `Ownership::Registry`, or a
-//!   PID-only `Detached` record), stores the PID, emits `Spawned` (or
+//!   `Ownership::Registry`, or a PID-only `Ownership::Policy::Enum::Detached`
+//!   record), stores the PID, emits `Spawned` (or
 //!   `Lease_Failed`), answers the caller's oneshot and starts the readiness
 //!   probe task (or settles `Ready` immediately for `Readiness_Probe::
 //!   Immediate`).

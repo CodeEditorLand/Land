@@ -4,9 +4,8 @@
 //!
 //! - `New(Name, Command)` starts from the documented defaults: `Immediate`
 //!   readiness, `Restart_Policy::Never`, shutdown order `0`,
-//!   `Ownership::Policy::Enum::Owned`, a
-//!   500 ms lease grace, a 256-chunk bounded log channel and a no-op event
-//!   sink. `Name` is the stable child identity used for the named lease
+//!   `Ownership::Policy::Enum::Owned`, a 500 ms lease grace, a 256-chunk bounded
+//!   log channel and a no-op event sink. `Name` is the stable child identity used for the named lease
 //!   registry, snapshots and log correlation; it must be non-empty.
 //! - `With_Readiness`, `With_Restart`, `With_Shutdown_Order`, `With_Ownership`,
 //!   `With_Lease_Grace`, `With_Log_Capacity` and `With_Event_Sink` return the

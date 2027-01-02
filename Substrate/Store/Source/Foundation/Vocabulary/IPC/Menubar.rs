@@ -11,4 +11,5 @@
 //!   contract); a non-channel method states its owner in the item
 //!   documentation.
 
+#[path = "Menubar/Update_Menubar.rs"]
 pub mod Update_Menubar;

@@ -11,4 +11,5 @@
 //!   contract); a non-channel method states its owner in the item
 //!   documentation.
 
+#[path = "Secrets/Workbench.rs"]
 pub mod Workbench;

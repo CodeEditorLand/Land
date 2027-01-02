@@ -13,9 +13,15 @@
 //!
 //! - Each leaf is a constant declaration; no runtime behavior.
 
+#[path = "Status/Derived.rs"]
 pub mod Derived;
+#[path = "Status/Pending.rs"]
 pub mod Pending;
+#[path = "Status/Excluded.rs"]
 pub mod Excluded;
+#[path = "Status/Declared.rs"]
 pub mod Declared;
+#[path = "Status/Observed.rs"]
 pub mod Observed;
+#[path = "Status/Hole.rs"]
 pub mod Hole;

@@ -11,5 +11,7 @@
 //!   contract); a non-channel method states its owner in the item
 //!   documentation.
 
+#[path = "Env/As_External_URI.rs"]
 pub mod As_External_URI;
+#[path = "Env/Resolve_External_URI.rs"]
 pub mod Resolve_External_URI;

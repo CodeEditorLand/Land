@@ -29,16 +29,23 @@
 //! - `Mountain`: the IPC dispatcher and diagnostics read `IPC` method names.
 //! - `Maintain`: inventory projections key on `Mechanism` ids.
 
+#[path = "Vocabulary/Mechanism.rs"]
 pub mod Mechanism;
 
+#[path = "Vocabulary/Plane.rs"]
 pub mod Plane;
 
+#[path = "Vocabulary/Marker.rs"]
 pub mod Marker;
 
+#[path = "Vocabulary/IPC.rs"]
 pub mod IPC;
 
+#[path = "Vocabulary/Status.rs"]
 pub mod Status;
 
+#[path = "Vocabulary/Collector.rs"]
 pub mod Collector;
 
+#[path = "Vocabulary/Provider.rs"]
 pub mod Provider;

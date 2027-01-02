@@ -11,4 +11,5 @@
 //!   contract); a non-channel method states its owner in the item
 //!   documentation.
 
+#[path = "Workspace/Open_Text_Document.rs"]
 pub mod Open_Text_Document;
