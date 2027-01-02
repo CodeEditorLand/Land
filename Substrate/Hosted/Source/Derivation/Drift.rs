@@ -77,7 +77,7 @@
 //! - `RowSet::Verify_Rows::Fn` compares caller-supplied expected/actual maps;
 //!   reading `Target/Knowledge.redb` stays with `Store::Derived::Read` in the
 //!   caller.
-//! - `Certificate::Fresh` re-hashes `File`/`Directory`/`Glob`/`Section` rows;
+//! - `Certificate::Fresh::Fn` re-hashes `File`/`Directory`/`Glob`/`Section` rows;
 //!   `Symbolic` rows are skipped by design.
 //!
 //! ## Hierarchy

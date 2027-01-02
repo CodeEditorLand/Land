@@ -10,7 +10,7 @@
 //!   `BuildOnly`.
 //! - `With<F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync>`:
 //!   closure-view adapter over `With_Resolver`, keeping the existing
-//!   `Hosted::Certificate::Fresh_With` signature.
+//!   `Hosted::Certificate::Fresh::With` signature.
 //! - `With_Resolver(Certificate, Root, Resolver)`: the one freshness engine;
 //!   rows verify in parallel on the bounded derivation worker pool and the
 //!   returned problems are sorted and deduplicated deterministically. Custom
@@ -43,7 +43,7 @@ use std::path::Path;
 use crate::Derivation::Certificate;
 
 use super::{
-	Current_Only, DigestRow, Fn_Resolver, Problem, Regen_Of, Resolver,
+	DigestRow, Problem, Regen_Of, Resolver::{Current_Only, Fn_Resolver, Resolver},
 	Row_State, Session,
 };
 

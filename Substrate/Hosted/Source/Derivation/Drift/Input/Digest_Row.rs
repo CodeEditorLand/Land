@@ -18,7 +18,7 @@ pub fn Fn(
 		"Missing" => Ok(None),
 
 		"File" | "Section" => {
-			let At = Root.join(crate::Certificate::Row_Path(Row));
+			let At = Root.join(crate::Certificate::Row_State::Row_Path(Row));
 
 			if !At.exists() {
 				return Ok(None);

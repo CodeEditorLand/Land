@@ -236,7 +236,7 @@
 //! - `Poison` owns recovering a guard from a poisoned standard mutex/rwlock
 //!   (`Recover`), so one panicking holder cannot cascade into every later
 //!   acquisition.
-//! - `SessionScope` owns one generation-fenced typed set/map for ext-host
+//! - `SessionScope::SessionScope` owns one generation-fenced typed set/map for ext-host
 //!   session state (`Insert`/`Add`/`Get`/`Contains`/`Remove`/`Clear`/
 //!   `Generation` plus `_At_Generation` fenced forms), replacing ad-hoc
 //!   `OnceLock<Mutex<HashSet<...>>>` registries.
@@ -417,8 +417,6 @@ pub mod Walk;
 
 pub mod Workspace;
 
-#[path = "SessionScope.rs"]
-mod SessionScope_Impl;
+pub mod SessionScope;
 
-pub use SessionScope_Impl::{SessionScope, Stale_Generation};
 pub use Spatial::Path;

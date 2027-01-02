@@ -42,7 +42,7 @@
 
 use std::path::Path;
 
-use super::{DigestRow, Resolver};
+use super::{DigestRow, Resolver::Resolver};
 
 /// Which unreadable digest spelling a state row records.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

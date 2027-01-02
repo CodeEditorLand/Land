@@ -16,7 +16,7 @@
 //!   through `Resolve_Row` and never through the canonical glob digest.
 //! - `Fn_Resolver<F>(F)`: closure adapter implementing `Resolver` for
 //!   `F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync`
-//!   so existing closure-taking `Fresh_With`/`Current_Section_Root`/Drift
+//!   so existing closure-taking `Fresh::With`/`Current_Section_Root::Fn`/Drift
 //!   signatures remain thin views over the trait.
 //! - `Current_Only`: the resolver with no custom rows; every row falls through
 //!   to the canonical verifier.

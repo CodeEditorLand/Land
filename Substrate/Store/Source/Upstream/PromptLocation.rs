@@ -4,7 +4,8 @@
 //!
 //! - `PromptLocation` rows MUST record one directory reflected from VS Code's
 //!   prompt-file location declarations: `Family`, `Name`, `Path`, `Source`,
-//!   `Storage` and `Origin` (`<file>:<line>`).
+//!   `Storage` and `Origin` (`<file>#<Family>.<Name>`, the declaring file
+//!   plus declaration family and name).
 //! - The row key MUST be `Name`.
 //! - A row without a name, path or origin MUST be refused.
 
@@ -38,7 +39,7 @@ Family! {
 		/// The policy storage selector, empty when absent.
 		Storage: String,
 
-		/// The upstream origin: `<file>:<line>`.
+		/// The upstream origin: `<file>#<Family>.<Name>`.
 		Origin: String,
 	},
 

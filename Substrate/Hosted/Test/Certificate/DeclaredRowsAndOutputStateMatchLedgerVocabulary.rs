@@ -34,7 +34,7 @@ fn Fn() {
 
 	std::fs::write(Root.join("Target/Out.txt"), "build\n").expect("write build");
 
-	let Resolver = Hosted::Certificate::Current_Only;
+	let Resolver = Hosted::Certificate::Resolver::Current_Only;
 
 	let Source = Declared::Resolver_Source::New(&Resolver);
 

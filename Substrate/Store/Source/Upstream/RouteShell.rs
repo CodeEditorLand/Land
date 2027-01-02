@@ -3,7 +3,9 @@
 //! ## Contract
 //!
 //! - `RouteShell` rows MUST record one shell variant: `Variant`, `Page`,
-//!   `RouteID`, `Routes`, `Boot`, `PackName`, `Desktop` and `Origin`.
+//!   `RouteID`, `Routes`, `Boot`, `PackName`, `Desktop` and `Origin`
+//!   (`Common::Domain::RouteShell::Table::Const#<Variant>`, the canonical table
+//!   row identity).
 //! - The row key MUST be `Variant`.
 //! - A row without a variant, page, route id or origin MUST be refused.
 
@@ -44,7 +46,7 @@ Family! {
 		/// The embedder identifier (`desktop` or `browser`).
 		Desktop: String,
 
-		/// The upstream origin: `<file>:<line>`.
+		/// The upstream origin: `Common::Domain::RouteShell::Table::Const#<Variant>`.
 		Origin: String,
 	},
 

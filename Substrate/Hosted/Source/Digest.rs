@@ -20,7 +20,7 @@
 //! - `Certificate_Rows::Fn(<Rows>) -> String`: SHA-256 over certificate digest
 //!   rows sorted by `(Path, Kind, SHA256, Bytes, Policy)` with the exact
 //!   `land.stage-rows/1\0` NUL-separated encoding; the section-root fold for
-//!   `Hosted::Certificate::Current_Section_Root`.
+//!   `Hosted::Certificate::Current_Section_Root::Fn`.
 //! - `Row_Map::Fn(<Rows>) -> String`: SHA-256 over a key/value map's sorted
 //!   `Key` NUL `SHA256(Value)` LF rows; the row-map identity behind
 //!   `Hosted::Derivation::Drift::RowSet::Digest`.

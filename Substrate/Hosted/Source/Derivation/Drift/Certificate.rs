@@ -4,7 +4,7 @@
 //!
 //! - `Verify_Certificate::Fn` and `Verify_Certificate_With::Fn`: parse the
 //!   committed `Land.Certificate/1` artifact, run `Hosted::Certificate::{Verify,
-//!   Fresh_With, Verify_Authority}` and compare canonical bytes rendered through
+//!   Fresh::With, Verify_Authority}` and compare canonical bytes rendered through
 //!   `Hosted::Provenance::Emit::JSON` with the fresh engine certificate;
 //!   mismatches are `CertificateDrift`, structural/freshness/authority problems
 //!   are `CertificateProblem`.

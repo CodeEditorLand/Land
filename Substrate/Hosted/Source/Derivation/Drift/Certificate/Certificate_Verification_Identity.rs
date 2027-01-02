@@ -3,7 +3,7 @@
 /// Semantic identity of one certificate verification: committed certificate
 /// content, the fresh certificate's canonical emitted bytes, the current
 /// input/output section roots through
-/// `Hosted::Certificate::Current_Section_Root` and the authority/policy
+/// `Hosted::Certificate::Current_Section_Root::Fn` and the authority/policy
 /// vocabulary. `None` when the committed certificate cannot be read/parsed or
 /// the fresh certificate cannot be emitted, so those failures always run
 /// uncached.
@@ -42,13 +42,13 @@ where
 
 	let Fresh_Digest = crate::Digest::Bytes::Fn(Fresh_Text.as_bytes());
 
-	let Inputs = crate::Certificate::Current_Section_Root(
+	let Inputs = crate::Certificate::Current_Section_Root::Fn(
 		Root,
 		&Committed.Inputs,
 		Resolve,
 	);
 
-	let Outputs = crate::Certificate::Current_Section_Root(
+	let Outputs = crate::Certificate::Current_Section_Root::Fn(
 		Root,
 		&Committed.Outputs,
 		Resolve,

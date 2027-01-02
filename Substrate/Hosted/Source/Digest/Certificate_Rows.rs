@@ -7,7 +7,7 @@
 //!   each sorted row, `Path` NUL `Kind` NUL `SHA256` NUL `Bytes` big-endian
 //!   64-bit NUL `Policy` NUL.
 //! - `MUST` keep that exact encoding: it is the certificate section-root fold
-//!   behind `Hosted::Certificate::Current_Section_Root` and no committed
+//!   behind `Hosted::Certificate::Current_Section_Root::Fn` and no committed
 //!   certificate or section identity may change because of it.
 //! - `MUST` be order-independent over the input rows: the same row set in any
 //!   order produces the same digest.

@@ -4,7 +4,7 @@
 //!
 //! - `LifecyclePhase` rows MUST record one enum member: `Name`, `Value` (the
 //!   numeric enum value) and `Origin`
-//!   (`vs/workbench/services/lifecycle/common/lifecycle.ts:<line>`).
+//!   (`vs/workbench/services/lifecycle/common/lifecycle.ts#LifecyclePhase.<Name>`).
 //! - The row key MUST be `<Value zero-padded>@<Name>` so `Read` returns the
 //!   members in declaration (numeric) order.
 //! - A row without a name or origin MUST be refused.
@@ -30,7 +30,7 @@ Family! {
 		/// The numeric enum value declared upstream.
 		Value: u32,
 
-		/// The upstream origin: `<file>:<line>`.
+		/// The upstream origin: `vs/workbench/services/lifecycle/common/lifecycle.ts#LifecyclePhase.<Name>`.
 		Origin: String,
 	},
 

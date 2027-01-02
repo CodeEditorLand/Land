@@ -53,7 +53,7 @@ use bbtree::unsync::BBTreeMap;
 
 use crate::Derivation::Certificate;
 
-use super::{Declared, DigestRow, Resolver, Row_State};
+use super::{Declared, DigestRow, Resolver::Resolver, Row_State};
 
 fn Lock<T>(Value: &Mutex<T>) -> MutexGuard<'_, T> {
 	Value.lock().unwrap_or_else(|Each| Each.into_inner())

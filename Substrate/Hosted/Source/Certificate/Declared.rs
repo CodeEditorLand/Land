@@ -39,7 +39,7 @@
 
 use std::path::Path;
 
-use super::{DigestRow, Resolver, Row_State};
+use super::{DigestRow, Resolver::Resolver, Row_State};
 
 /// Caller-owned declared-path vocabulary for row construction.
 pub trait Vocabulary: Sync {

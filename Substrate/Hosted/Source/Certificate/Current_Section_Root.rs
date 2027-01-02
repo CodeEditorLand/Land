@@ -21,7 +21,7 @@
 
 use std::path::Path;
 
-use super::{DigestRow, Fn_Resolver, Resolver, Row_State};
+use super::{DigestRow, Resolver::{Fn_Resolver, Resolver}, Row_State};
 
 /// Merkle section root over the current state of one recorded row section under
 /// one resolver.

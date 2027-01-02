@@ -27,7 +27,7 @@ where
 			"Symbolic" => {},
 
 			"Missing" => {
-				let At = Root.join(crate::Certificate::Row_Path(Row));
+				let At = Root.join(crate::Certificate::Row_State::Row_Path(Row));
 
 				if At.exists() {
 					Local.push(Finding::New(

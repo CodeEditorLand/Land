@@ -146,24 +146,24 @@ fn Track_Current_Section_Root_For_Unchanged_Changed_And_Removed_Rows() {
 		}
 	};
 
-	let First = Current_Section_Root(Root, &Rows, &Resolve);
+	let First = Current_Section_Root::Fn(Root, &Rows, &Resolve);
 
-	assert_eq!(First, Current_Section_Root(Root, &Rows, &Resolve));
+	assert_eq!(First, Current_Section_Root::Fn(Root, &Rows, &Resolve));
 
 	// A changed file row changes the section root.
 	std::fs::write(Root.join("Input.txt"), "two\n").expect("change input");
 
-	assert_ne!(First, Current_Section_Root(Root, &Rows, &Resolve));
+	assert_ne!(First, Current_Section_Root::Fn(Root, &Rows, &Resolve));
 
 	std::fs::write(Root.join("Input.txt"), "one\n").expect("restore input");
 
-	assert_eq!(First, Current_Section_Root(Root, &Rows, &Resolve));
+	assert_eq!(First, Current_Section_Root::Fn(Root, &Rows, &Resolve));
 
 	// A removed directory child changes the section root.
 	std::fs::remove_file(Root.join("Tree/Child.txt"))
 		.expect("remove child");
 
-	assert_ne!(First, Current_Section_Root(Root, &Rows, &Resolve));
+	assert_ne!(First, Current_Section_Root::Fn(Root, &Rows, &Resolve));
 
 	// A resolver-owned row's current digest changes the section root.
 	let Other_Resolve = |Row: &DigestRow,
@@ -177,5 +177,5 @@ fn Track_Current_Section_Root_For_Unchanged_Changed_And_Removed_Rows() {
 		}
 	};
 
-	assert_ne!(First, Current_Section_Root(Root, &Rows, &Other_Resolve));
+	assert_ne!(First, Current_Section_Root::Fn(Root, &Rows, &Other_Resolve));
 }

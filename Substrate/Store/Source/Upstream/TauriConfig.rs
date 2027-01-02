@@ -5,7 +5,8 @@
 //! - `TauriConfig` rows MUST record one configuration entry: `Key` (the dotted
 //!   path), `Value` (scalar text or compact JSON text of a container), `Kind`
 //!   (`string`, `number`, `bool`, `null`, `array` or `object`) and `Origin`
-//!   (`Element/Mountain/tauri.conf.json:<line>`).
+//!   (`Element/Mountain/tauri.conf.json#<Key>`, the config file plus the row
+//!   key).
 //! - The row key MUST be `Key`.
 //! - A row without a key, kind or origin MUST be refused.
 
@@ -33,7 +34,7 @@ Family! {
 		/// The value kind: `string`, `number`, `bool`, `null`, `array` or `object`.
 		Kind: String,
 
-		/// The upstream origin: `<file>:<line>`.
+		/// The upstream origin: `Element/Mountain/tauri.conf.json#<Key>`.
 		Origin: String,
 	},
 

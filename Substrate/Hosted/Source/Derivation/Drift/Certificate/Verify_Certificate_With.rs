@@ -3,7 +3,7 @@
 /// `Verify_Certificate` with a caller-supplied digest resolver for rows whose
 /// digest convention is owned by the generator instead of
 /// `Hosted::Digest::Tree`; it has the same shape as
-/// `Hosted::Certificate::Fresh_With`.
+/// `Hosted::Certificate::Fresh::With`.
 pub fn Fn<F>(
 	Root: &Path,
 
@@ -61,7 +61,7 @@ where
 		Push(&mut Findings, Problem);
 	}
 
-	for Problem in crate::Certificate::Fresh_With(&Committed, Root, Resolve) {
+	for Problem in crate::Certificate::Fresh::With(&Committed, Root, Resolve) {
 		Push(&mut Findings, Problem);
 	}
 

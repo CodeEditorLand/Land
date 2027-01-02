@@ -26,29 +26,31 @@
 //!   domain/generator/version, canonical keys, folded final key, sorted
 //!   dependencies, policy vocabulary, closed row-kind vocabulary, digest-row
 //!   shapes).
-//! - `Fresh(&Certificate, Root)` / `Fresh_With(Certificate, Root, Resolve)` /
-//!   `Fresh_With_Session(Certificate, Root, Session)` / `Fresh_Batch` /
-//!   `Verify_Artifact` / `Verify_Artifact_Batch`: the `Certificate::Fresh` owner
+//! - `Fresh::Fn(&Certificate, Root)` / `Fresh::With(Certificate, Root, Resolve)` /
+//!   `Fresh::With_Session(Certificate, Root, Session)` / `Fresh::Batch` /
+//!   `Fresh::Artifact` / `Fresh::Artifact_Batch`: the `Certificate::Fresh` owner
 //!   recomputes every recorded `File`, `Section`, `Directory` and `Glob`
 //!   input/output digest through `Certificate::Row_State` and reports stale,
 //!   drifted, missing, unreadable and glob-empty rows. Rows are verified in
 //!   parallel with a bounded worker pool; results are sorted and deduplicated
 //!   deterministically. Closure-taking signatures remain views over
-//!   `Certificate::Resolver` (`Fn_Resolver`); `Fresh_With_Session` routes rows
-//!   through one memoized `Certificate::Session`.
+//!   `Certificate::Resolver` (`Resolver::Fn_Resolver`);
+//!   `Fresh::With_Session` routes rows through one memoized
+//!   `Certificate::Session`.
 //! - `Resolver`: the one certificate row-digest resolver contract (`Resolve`,
-//!   certificate-context `Resolve_Row`, composite-glob `Owns_Globs`), with the
-//!   `Fn_Resolver` closure adapter and the `Current_Only` no-custom-row
-//!   resolver. Domain adapters (for example the Maintain Store::Derived
-//!   resolver) implement `Resolver` instead of passing ad-hoc closures.
+//!   certificate-context `Resolve_Row`, composite-glob `Owns_Globs`), with
+//!   `Resolver::Fn_Resolver` closure adapter and `Resolver::Current_Only`
+//!   no-custom-row resolver. Domain adapters (for example the Maintain
+//!   Store::Derived resolver) implement `Resolver::Resolver` instead of passing
+//!   ad-hoc closures.
 //! - `Row_State`: the one row classification and state engine (`Same_Row` with
 //!   zero-byte glob compatibility, `Current_Row`, `Resolve_Current`,
 //!   `Resolve_Current_Row`, `State_Tuple`/`State_Row`) preserving both
 //!   unreadable-digest conventions (`Error_Digest::Bytes` and
 //!   `Error_Digest::Certificate_Error`), the state strings and the
 //!   `Missing`/`BuildOnly`/`Symbolic` rules.
-//! - `Current_Section_Root(Root, Rows, Resolve)`: `Certificate::Current_Section_Root`
-//!   Merkle section identity over the current state of one input/output row
+//! - `Current_Section_Root::Fn(Root, Rows, Resolve)`: Merkle section identity
+//!   over the current state of one input/output row
 //!   section through `Row_State` (`Error_Digest::Bytes`), folded through
 //!   `Hosted::Digest::Certificate_Rows` (the `Hosted::Digest::Certificate_Rows`
 //!   view). The identity is additional verification state and is never written
@@ -57,7 +59,7 @@
 //!   (`Session::Struct`): binds the shared `Hosted::Scan` cache, binds the
 //!   opt-in persistent file-digest policy to the shared Scan family directory,
 //!   memoizes file/directory/glob/section/certificate rows and declared
-//!   input/output rows, and exposes `Fresh_With_Session`.
+//!   input/output rows, and exposes `Fresh::With_Session`.
 //! - `Declared`: generic declared input/output row classification and
 //!   construction over a caller `Vocabulary` (cleaning, pathish and build-only
 //!   policy) and `Source` (file/directory/glob/section digests), with
@@ -76,8 +78,8 @@
 //!
 //! ## Hierarchy
 //!
-//! - `Resolver`: the row-digest resolver trait, `Fn_Resolver` closure adapter
-//!   and `Current_Only`.
+//! - `Resolver`: the row-digest resolver trait, `Resolver::Fn_Resolver` closure
+//!   adapter and `Resolver::Current_Only`.
 //! - `Row_State`: `Error_Digest`, `Current_Row`, `Same_Row`,
 //!   `Resolve_Current`/`Resolve_Current_Row`, `State_Tuple`/`State_Row` and the
 //!   `Row_Path`/`Section_Row` helpers (with `Read_Path`).
@@ -86,14 +88,14 @@
 //!   `With_Session`/`Batch` and `Artifact`/`Artifact_Batch`.
 //! - `Session`: `Struct` session state with `New`, file/directory/glob/section/
 //!   certificate-row and declared-row memo methods, `Section_Rows`,
-//!   `Fresh_With_Session` and the `Session_Resolver` view.
+//!   `Fresh::With_Session` and the `Session_Resolver` view.
 //! - `Declared`: `Vocabulary`, `Source`, `Resolver_Source`, `Input`/`Inputs`/
 //!   `Output`; `Output_State`: `State` and `Check`.
 //! - `Test`: the inline unit tests moved to `Certificate/Test.rs`.
 //!
 //! ## Limits
 //!
-//! - `Fresh` recomputes `File`, `Section`, `Directory` and `Glob` rows through
+//! - `Fresh::Fn` recomputes `File`, `Section`, `Directory` and `Glob` rows through
 //!   `Hosted::Digest::Tree`, the same owner the provenance manifest uses.
 //!   `Symbolic` rows are skipped by design; `Missing` rows are reported as
 //!   missing (output `BuildOnly` rows are exempt).
@@ -917,27 +919,11 @@ pub mod Fresh;
 
 pub mod Output_State;
 
-#[path = "Certificate/Resolver.rs"]
-mod Resolver_Impl;
-
-pub use Resolver_Impl::{Current_Only, Fn_Resolver, Resolver};
+pub mod Resolver;
 
 pub mod Row_State;
 
 pub mod Session;
-
-pub use Current_Section_Root::Fn as Current_Section_Root;
-
-pub use Fresh::{
-	Artifact as Verify_Artifact,
-	Artifact_Batch as Verify_Artifact_Batch,
-	Batch as Fresh_Batch,
-	Fn as Fresh,
-	With as Fresh_With,
-	With_Session as Fresh_With_Session,
-};
-
-pub(crate) use Row_State::Row_Path;
 
 #[cfg(test)]
 mod Test;

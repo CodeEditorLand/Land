@@ -10,7 +10,7 @@
 //!   and `Error_Digest::Certificate_Error` folding
 //!   `Digest::Parts(["land.provenance-certificate-error/1", Why])`, for
 //!   `Current`/`Missing`/`Empty`/`Unreadable`/`Recorded` states.
-//! - `Current_Section_Root` MUST fold state rows with `Error_Digest::Bytes`
+//! - `Current_Section_Root::Fn` MUST fold state rows with `Error_Digest::Bytes`
 //!   through `Digest::Certificate_Rows`; `Session::Section_Rows` MUST build the
 //!   same rows with `Error_Digest::Certificate_Error` for the Maintain Merkle
 //!   fold.
@@ -106,7 +106,7 @@ fn Fn() {
 		}
 	};
 
-	let Adapter = Hosted::Certificate::Fn_Resolver(&Resolve);
+	let Adapter = Hosted::Certificate::Resolver::Fn_Resolver(&Resolve);
 
 	let Missing_File = DigestRow::From_Text("absent.txt", "x");
 
@@ -117,7 +117,7 @@ fn Fn() {
 
 	let Rows = vec![Row.clone()];
 
-	let Root_ = Hosted::Certificate::Current_Section_Root(&Root, &Rows, &Resolve);
+	let Root_ = Hosted::Certificate::Current_Section_Root::Fn(&Root, &Rows, &Resolve);
 
 	assert_eq!(
 		Root_,
@@ -149,7 +149,7 @@ fn Fn() {
 
 struct Scripted_Resolver;
 
-impl Hosted::Certificate::Resolver for Scripted_Resolver {
+impl Hosted::Certificate::Resolver::Resolver for Scripted_Resolver {
 	fn Resolve(
 		&self,
 

@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Hosted::Certificate::Fresh_With` closure, `Fresh::With_Resolver` over
-//!   `Fn_Resolver`, and `Fresh::With_Session` over a `Session::Struct` MUST
-//!   return identical problem lists for the same certificate, including a
+//! - `Hosted::Certificate::Fresh::With` closure, `Fresh::With_Resolver` over
+//!   `Resolver::Fn_Resolver`, and `Fresh::With_Session` over a `Session::Struct`
+//!   MUST return identical problem lists for the same certificate, including a
 //!   custom resolver-owned row and a changed/restored file.
-//! - `Fresh` MUST equal `With_Resolver` with `Current_Only`.
+//! - `Fresh::Fn` MUST equal `With_Resolver` with `Resolver::Current_Only`.
 //! - A repeated freshness check in one session MUST stay memoized and equal to a
 //!   fresh session.
 //!
@@ -54,9 +54,9 @@ fn Fn() {
 		}
 	};
 
-	let Closure = Fresh_With(&Certificate, &Root, &Resolve);
+	let Closure = Hosted::Certificate::Fresh::With(&Certificate, &Root, &Resolve);
 
-	let Adapter = Hosted::Certificate::Fn_Resolver(&Resolve);
+	let Adapter = Hosted::Certificate::Resolver::Fn_Resolver(&Resolve);
 
 	let By_Resolver = Hosted::Certificate::Fresh::With_Resolver(
 		&Certificate,
@@ -82,18 +82,18 @@ fn Fn() {
 	);
 
 	assert_eq!(
-		Hosted::Certificate::Fresh(&Certificate, &Root),
+		Hosted::Certificate::Fresh::Fn(&Certificate, &Root),
 		Hosted::Certificate::Fresh::With_Resolver(
 			&Certificate,
 			&Root,
-			&Hosted::Certificate::Current_Only,
+			&Hosted::Certificate::Resolver::Current_Only,
 		)
 	);
 
 	// A changed file changes both the closure and session findings identically.
 	std::fs::write(Root.join("One.txt"), "changed\n").expect("change one");
 
-	let Changed_Closure = Fresh_With(&Certificate, &Root, &Resolve);
+	let Changed_Closure = Hosted::Certificate::Fresh::With(&Certificate, &Root, &Resolve);
 
 	let Fresh_Session =
 		Hosted::Certificate::Session::Struct::New(&Root, Test_Resolver);
@@ -110,7 +110,7 @@ fn Fn() {
 
 struct Test_Resolver;
 
-impl Hosted::Certificate::Resolver for Test_Resolver {
+impl Hosted::Certificate::Resolver::Resolver for Test_Resolver {
 	fn Resolve(
 		&self,
 
