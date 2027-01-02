@@ -403,6 +403,7 @@ fn Negative_Controls() {
 		Modules: Vec::new(),
 		Declarations: Vec::new(),
 		Tests: Vec::new(),
+		..Default::default()
 	};
 
 	assert!(MigrationRegistry::Join(&[Good], &Empty).is_err());
@@ -471,6 +472,7 @@ fn Negative_Controls() {
 		Modules: Vec::new(),
 		Declarations: vec![New_Declaration, Extra_Declaration],
 		Tests: Vec::new(),
+		..Default::default()
 	};
 
 	let (Pin_Registry, Pin_Report) = MigrationRegistry::Join(&[Pin_Entry], &Pin_Snapshot)
@@ -594,6 +596,7 @@ fn Snapshot_For(Entries: &[CuratedEntry::Struct]) -> Inventory::Snapshot::Struct
 			})
 			.collect(),
 		Tests: Vec::new(),
+		..Default::default()
 	}
 }
 

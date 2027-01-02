@@ -2,9 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` returns one optional declaration index per curated row: an exact
-//!   current `TypeID` match wins; otherwise an explicit `NewPath` pin must
-//!   match exactly one declaration in the pinned file by canonical or old name;
+//! - `Fn` returns one optional declaration index per curated row through the
+//!   typed Snapshot queries (`Declaration_Index`, `Declaration_Indices_At`): an
+//!   exact current `TypeID` match wins; otherwise an explicit `NewPath` pin
+//!   must match exactly one declaration in the pinned file by canonical or old
+//!   name;
 //!   an unresolved curated row is allowed only when its classification status
 //!   is `Removed` or `Deprecated`. Ambiguous pins and unresolved pins fail.
 //! - Unresolved `Removed`/`Deprecated` rows produce `None`; every other
@@ -30,26 +32,12 @@ pub fn Fn(
 			)
 		})?;
 
-		let mut Match: Option<usize> = Snapshot
-			.Declarations
-			.iter()
-			.position(|Each| Each.TypeID.as_str() == Entry.ID);
+		let mut Match: Option<usize> = Snapshot.Declaration_Index(Entry.ID);
 
 		if Match.is_none() {
 			if let Some(Pin) = Entry.NewPath {
 				let Candidates: Vec<usize> = Snapshot
-					.Declarations
-					.iter()
-					.enumerate()
-					.filter(|Pair| {
-						let Each = Pair.1;
-
-						Each.Path.as_str() == Pin
-							&& (Each.Name.as_str() == Entry.CanonicalName
-								|| Each.Name.as_str() == Entry.Old_Name())
-					})
-					.map(|(Index, _)| Index)
-					.collect();
+					.Declaration_Indices_At(Pin, &[Entry.CanonicalName, Entry.Old_Name()]);
 
 				if Candidates.len() > 1 {
 					return Err(format!(
