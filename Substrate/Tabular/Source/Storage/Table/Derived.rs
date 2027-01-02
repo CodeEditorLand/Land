@@ -5,7 +5,7 @@
 //! - Each child `Const` MUST be a `TableDefinition<'static, &'static str,
 //!   &'static [u8]>`; the key is the row's semantic identity and the value is
 //!   the versioned compact binary row owned by `LibraryStore::Derived`.
-//! - The 25 table modules are generated from the single authored row list in
+//! - The 21 table modules are generated from the single authored row list in
 //!   `Declarations::Define_Derived_Kind_Table!`; no per-kind file or parallel
 //!   table list exists.
 //! - Values MUST NOT be JSON: the only encoder and decoder is

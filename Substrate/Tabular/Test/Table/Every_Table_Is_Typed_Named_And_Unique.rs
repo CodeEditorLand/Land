@@ -388,12 +388,6 @@ fn Fn() {
 		),
 
 		(
-			DerivedContributionGraphReport,
-
-			Tabular::Storage::Table::Derived::ContributionGraphReport::Const
-		),
-
-		(
 			DerivedProvenanceLedger,
 
 			Tabular::Storage::Table::Derived::ProvenanceLedger::Const
@@ -409,18 +403,6 @@ fn Fn() {
 			DerivedContributionRegistry,
 
 			Tabular::Storage::Table::Derived::ContributionRegistry::Const
-		),
-
-		(
-			DerivedImplementationState,
-
-			Tabular::Storage::Table::Derived::ImplementationState::Const
-		),
-
-		(
-			DerivedReactorConformanceCertificate,
-
-			Tabular::Storage::Table::Derived::ReactorConformanceCertificate::Const
 		),
 
 		(
@@ -691,12 +673,6 @@ fn Fn() {
 			KnowledgeContainerMeasurement,
 
 			Tabular::Storage::Table::Knowledge::ContainerMeasurement::Const
-		),
-
-		(
-			DerivedSelfSolutionCertificate,
-
-			Tabular::Storage::Table::Derived::SelfSolutionCertificate::Const
 		),
 
 		(

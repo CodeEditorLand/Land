@@ -258,16 +258,6 @@ const Slots_MeasuredShape: &[Carrier::Slot::Enum] = &[
 	Carrier::Slot::Enum::Shape,
 ];
 
-const Slots_Certificate: &[Carrier::Slot::Enum] = &[
-	Carrier::Slot::Enum::Identity,
-	Carrier::Slot::Enum::Body,
-	Carrier::Slot::Enum::Status,
-	Carrier::Slot::Enum::Origin,
-	Carrier::Slot::Enum::Measure,
-	Carrier::Slot::Enum::Context,
-	Carrier::Slot::Enum::Facets,
-];
-
 const Slots_Full: &[Carrier::Slot::Enum] = &[
 	Carrier::Slot::Enum::Identity,
 	Carrier::Slot::Enum::Body,
@@ -294,7 +284,6 @@ macro_rules! Slot_Set_Value {
 	(Shape) => { Slots_Shape };
 	(ContextShape) => { Slots_ContextShape };
 	(MeasuredShape) => { Slots_MeasuredShape };
-	(Certificate) => { Slots_Certificate };
 	(Full) => { Slots_Full };
 }
 
