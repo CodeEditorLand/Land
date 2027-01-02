@@ -37,7 +37,7 @@ pub(in crate::Platform::Process) fn Fn(PID: u32, Grace: Duration) -> usize {
 
 	loop {
 		let Alive = Targets.iter().any(|&Target| super::Is_Alive::Fn(Target))
-			|| (Group_Valid && Unix_Probe_Alive(Group));
+			|| (Group_Valid && super::Probe_Alive::Fn(Group));
 
 		if !Alive || std::time::Instant::now() >= Deadline {
 			break;
