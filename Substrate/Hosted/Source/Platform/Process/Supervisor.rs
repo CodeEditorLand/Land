@@ -104,6 +104,11 @@ pub use Supervisor_State_Impl::{
 	Supervisor_Snapshot,
 	Supervisor_State,
 };
+
+#[path = "Supervisor/Respawn.rs"]
+mod Respawn_Impl;
+
+pub use Respawn_Impl::{Rebuild, Respawn_Skip};
 pub(crate) use Supervisor_State_Impl::Stop_Effect;
 
 pub mod Runtime;

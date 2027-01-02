@@ -60,6 +60,9 @@ pub struct ChildSpecification {
 
 	/// Synchronous sink for correlated logs and lifecycle events.
 	pub Event_Sink: Event_Sink,
+
+	/// Optional product closure that rebuilds and launches the next generation.
+	pub Respawn: Option<Rebuild>,
 }
 
 impl ChildSpecification {
@@ -87,6 +90,8 @@ impl ChildSpecification {
 			Log_Capacity: 256,
 
 			Event_Sink: Arc::new(|_Event| {}),
+
+			Respawn: None,
 		}
 	}
 
@@ -138,6 +143,13 @@ impl ChildSpecification {
 
 		self
 	}
+
+	/// Installs the product closure that rebuilds and launches the next generation.
+	pub fn With_Respawn(mut self, Respawn: Rebuild) -> Self {
+		self.Respawn = Some(Respawn);
+
+		self
+	}
 }
 
 impl std::fmt::Debug for ChildSpecification {
@@ -152,11 +164,12 @@ impl std::fmt::Debug for ChildSpecification {
 			.field("Ownership", &self.Ownership)
 			.field("Lease_Grace", &self.Lease_Grace)
 			.field("Log_Capacity", &self.Log_Capacity)
+			.field("Respawn", &self.Respawn.is_some())
 			.finish()
 	}
 }
 
 use std::{sync::Arc, time::Duration};
 
-use super::{Event_Sink, Readiness_Probe, Restart_Policy};
+use super::{Event_Sink, Readiness_Probe, Rebuild, Restart_Policy};
 use crate::Platform::Process::Ownership::Policy::Enum as Policy;
