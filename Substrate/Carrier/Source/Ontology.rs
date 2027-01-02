@@ -104,7 +104,6 @@ pub use Migration::{
 	FieldChange,
 	FieldTransitionRow,
 	MigrationClassification,
-	MigrationEntry,
 	MigrationEntryRow,
 	MigrationRegistry,
 	MigrationStatus,

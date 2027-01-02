@@ -21,9 +21,13 @@
 //!   ownership and registers it in the named `Registry` (owned leases are
 //!   killed with the tree on drop, cancellation, timeout or host exit; detached
 //!   leases are never signalled), arms an optional timeout/cancellation watcher
-//!   on a `Hosted::Execution` background lane, and returns the `Child`. Arming
-//!   the watcher requires a current Tokio runtime; without one the spawn is
-//!   cleaned up and `Error::Runtime` is returned.
+//!   on a `Hosted::Execution` background lane, and returns the `Child`. The
+//!   owned lease is created with `Specification::Ownership_Limits`: a
+//!   non-empty value that cannot attach kills and reaps the child and returns
+//!   `Error::Spawn`, so a restricted caller never keeps an unconfined child
+//!   (`Detached` ignores limits). Arming the watcher requires a current Tokio
+//!   runtime; without one the spawn is cleaned up and `Error::Runtime` is
+//!   returned.
 //! - `Detached(&Specification) -> Result<(), Error>`: spawn-and-forget form for
 //!   a detached child; spawn failure is reported synchronously and the detached
 //!   handle is dropped immediately so the child outlives the caller.

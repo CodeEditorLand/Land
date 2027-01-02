@@ -31,8 +31,12 @@
 //!   `Hosted::Execution` background reaper when a Tokio runtime is current.
 //! - The owned lease is held in `Platform::Process::Ownership::Registry` under
 //!   a unique name for the child lifetime, so the host exit hook also releases
-//!   it. If the platform refuses the lease, the armed `Terminate::Guard` and
-//!   `Terminate::Tree` remain the fallback.
+//!   it, and `Specification::Ownership_Limits` configures the lease's Windows
+//!   job. If the platform refuses an unrestricted lease, the armed
+//!   `Terminate::Guard` and `Terminate::Tree` remain the fallback; when
+//!   `Ownership_Limits` is non-empty the lease is required, so a refused
+//!   attachment kills and reaps the direct child and `Adopt` returns
+//!   `Error::Spawn`.
 //!
 //! ## Limits
 //!
@@ -134,13 +138,53 @@ impl Child {
 
 		let Finished = Arc::new(AtomicBool::new(false));
 
-		let Guard = if matches!(Ownership, Policy::Owned) {
+		let mut Guard = if matches!(Ownership, Policy::Owned) {
 			Some(Terminate::Guard::New(Some(PID), Specification.KillGrace))
 		} else {
 			None
 		};
 
-		let Lease_Name = Attach_Lease(PID, Ownership, Specification.KillGrace);
+		let Restricted = !Specification.Ownership_Limits.Is_Empty();
+
+		let Lease_Name = match Attach_Lease(
+			PID,
+			Ownership,
+			Specification.KillGrace,
+			Specification.Ownership_Limits,
+		) {
+			Ok(Name) => Name,
+
+			Err(Why) if Restricted => {
+				// A required owned-lease restriction (for example plugin
+				// sandbox job limits) that cannot attach must never leave an
+				// unconfined child running: disarm the drop guard, then kill and
+				// reap it before failing so the reaped PID is never signalled
+				// again by the guard drop.
+				if let Some(Guard) = Guard.as_mut() {
+					Guard.Disarm();
+				}
+
+				let mut Process = Process;
+
+				// swallow-policy: justified: killing a child whose required
+				// lease limits could not attach is the fail-closed path
+				let _ = Process.kill();
+
+				// swallow-policy: justified: reaping a killed child on the
+				// fatal attach path ignores an already-reaped exit
+				let _ = Process.wait();
+
+				return Err(Error::Spawn {
+					Program: Specification.Program.display().to_string(),
+
+					Message: format!(
+						"owned lease limits could not be attached: {Why}"
+					),
+				});
+			},
+
+			Err(_) => None,
+		};
 
 		let mut Child = Self {
 			Process: Some(Process),
@@ -694,20 +738,18 @@ fn Attach_Lease(
 	Ownership: Policy,
 
 	Grace: Duration,
-) -> Option<String> {
+
+	Limits: Lease_Limits,
+) -> Result<Option<String>, String> {
 	let Name = format!("HostedProcessChild:{}:{PID}", CHILD_SEQUENCE.Next());
 
-	match Lease::Attach(PID, Ownership, Grace) {
-		Ok(Held_Lease) => {
-			// swallow-policy: justified: lease registry hold is best-effort
-			// bookkeeping; the lease still attaches
-			let _ = Registry::Hold::Fn(&Name, Held_Lease);
+	let Held_Lease = Lease::Attach_Limited(PID, Ownership, Grace, Limits)?;
 
-			Some(Name)
-		},
+	// swallow-policy: justified: lease registry hold is best-effort
+	// bookkeeping; the lease still attaches
+	let _ = Registry::Hold::Fn(&Name, Held_Lease);
 
-		Err(_) => None,
-	}
+	Ok(Some(Name))
 }
 
 /// Waits for the owned child's cancellation or deadline, then terminates it.
@@ -802,6 +844,7 @@ use super::{
 use crate::{
 	Platform::Process::Ownership::{
 		Lease::Struct as Lease,
+		Limits::Struct as Lease_Limits,
 		Policy::Enum as Policy,
 		Registry,
 	},

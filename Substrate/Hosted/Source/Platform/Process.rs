@@ -6,14 +6,19 @@
 //!   tree when the lease is dropped or the host exits; `Detached` children are
 //!   explicitly allowed to outlive the host and are never signalled by this
 //!   module.
-//! - `Ownership::Lease::Struct::Attach(PID, Policy, Grace) -> Result<Lease,
-//!   String>`: on Windows an `Owned` lease creates a Job Object, sets
-//!   `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`, assigns `PID` to it and retains the
-//!   job handle for the lifetime of the lease, so closing the handle (drop,
+//! - `Ownership::Lease::Struct::Attach(PID, Policy, Grace)` /
+//!   `Attach_Limited(PID, Policy, Grace, Limits) -> Result<Lease, String>`: on
+//!   Windows an `Owned` lease creates a Job Object, sets
+//!   `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE` plus the optional
+//!   `Ownership::Limits` restrictions (`Memory_Bytes` per-process/job-wide
+//!   committed memory, `CPU_Rate` hard rate cap, `Die_On_Unhandled_Exception`;
+//!   the plain `Attach` passes empty limits), assigns `PID` to it and retains
+//!   the job handle for the lifetime of the lease, so closing the handle (drop,
 //!   release, process exit, crash or `TerminateProcess`) kills every process
 //!   still in the job. On Unix an `Owned` lease terminates the process group
 //!   (or the direct PID when no group with that id exists) with `SIGTERM`,
-//!   `Grace`, then `SIGKILL`. `Detached` records only the PID.
+//!   `Grace`, then `SIGKILL`; pre-exec Unix policy lives on
+//!   `Hosted::Process::Specification`. `Detached` records only the PID.
 //! - `Ownership::Lease::Struct::Terminate(&self)`: immediate whole-tree
 //!   termination for an owned lease (`TerminateJobObject` on Windows; group/PID
 //!   `SIGKILL` after grace on Unix). Dropping an owned lease releases it: on
@@ -42,7 +47,10 @@
 //!   (`Image`, `Command_Line`, `Created_At` epoch milliseconds, any of which
 //!   may be missing when the process cannot be queried). Windows uses
 //!   `QueryFullProcessImageNameW`, `NtQueryInformationProcess` command-line
-//!   information and `GetProcessTimes`; Linux reads `/proc/<pid>`.
+//!   information and `GetProcessTimes`; Linux reads `/proc/<pid>`; other Unix
+//!   platforms (macOS/BSD) read `ps -p PID -o args=` through
+//!   `Hosted::Process::Run::Block` as a documented fallback, reporting the first
+//!   token as `Image`, the full line as `Command_Line` and no `Created_At`.
 //! - `Verify::Expected::Struct`: the verified-owner description: required
 //!   `Image` basename, required `Command_Line_Fragments` (all must occur), and
 //!   required `Created_Before` epoch-millisecond upper bound (the candidate
@@ -69,8 +77,9 @@
 //!   port kill.
 //! - `Native::Current_Created_At::Fn() -> Option<u64>`: this process's creation
 //!   time in epoch milliseconds (Windows `GetProcessTimes`; Linux
-//!   `/proc/self/stat` with `/proc/stat` `btime`; other platforms `None`, which
-//!   makes callers refuse an unverified sweep).
+//!   `/proc/self/stat` with `/proc/stat` `btime`; macOS
+//!   `proc_pidinfo(PROC_PIDTBSDINFO)`; other platforms `None`, which makes
+//!   callers refuse an unverified sweep).
 //! - `Native::Is_Alive::Fn(PID) -> bool`: best-effort liveness probe. Windows
 //!   uses `OpenProcess` plus a zero-timeout wait and treats
 //!   `ERROR_ACCESS_DENIED` as alive. Unix uses `kill(PID, 0)`: success and
@@ -115,9 +124,10 @@
 //! - `Native::Observe::Fn` and `Sweep::Sweep_Listener::Fn` cannot verify
 //!   protected processes or processes whose command line/creation time is
 //!   unreadable; those are `Unverified` and never terminated. IPv6 listeners
-//!   are discovered on Windows only; Linux `/proc` parsing is Linux-only and
-//!   other Unix platforms report no listeners and no creation time (safe no-op
-//!   sweep).
+//!   are discovered on Windows only; Linux `/proc` parsing is Linux-only; other
+//!   Unix platforms report no listeners, `Observe` reports no `Created_At`
+//!   (candidates stay `Unverified`) and depends on `ps` (missing `ps` yields
+//!   `Observed::Missing`), so the sweep remains a safe no-op.
 //! - `Native::Is_Alive::Fn` can report an unreaped zombie as alive on Unix, and
 //!   any Unix probe failure other than `ESRCH` (including `EPERM`) is
 //!   conservatively alive/unknown; `Native::Terminate_Tree::Fn` is bounded by

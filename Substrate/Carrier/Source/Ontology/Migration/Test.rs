@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - Closed-label round trips, curated manifest validation, legacy module
-//!   inventory validation, curated-to-inventory join laws, descriptor bridge
+//! - Closed-label round trips, curated manifest validation, derived module
+//!   coverage validation, curated-to-inventory join laws, descriptor bridge
 //!   validity, additive summary counts, inventory-only reporting and negative
 //!   controls.
 //! - Behavioral type-system contracts only; no literal snapshot or count pins.
@@ -71,68 +71,61 @@ fn Manifest_Validates() {
 }
 
 #[test]
-fn Modules_Validate() {
-	assert!(
-		Validation::Validate_Modules().is_ok(),
-		"modules must validate: {:?}",
-		Validation::Validate_Modules().err()
-	);
-
-	assert!(Modules::Len() > 0);
-
-	for File in Modules::Iter() {
-		assert!(!File.Path.is_empty());
-
-		let mut Seen: Vec<&'static str> = Vec::new();
-
-		for Name in File.Modules {
-			let Text: &'static str = *Name;
-
-			assert!(!Text.is_empty());
-
-			assert!(!Seen.contains(&Text));
-
-			Seen.push(Text);
-		}
-	}
-}
-
-#[test]
 fn Module_Coverage_Validates() {
 	let Scope: &[&str] = &["Substrate/Factory/Source/"];
 
-	let Present: Vec<String> = Modules::Iter()
-		.filter(|Each| Each.Path.starts_with(Scope[0]))
-		.map(|Each| Each.Path.to_string())
-		.collect();
+	let Library_File = "Substrate/Factory/Source/Library.rs";
 
-	let Present_Refs: Vec<&str> = Present.iter().map(String::as_str).collect();
+	let Child_File = "Substrate/Factory/Source/Child.rs";
 
-	let Required = ["Substrate/Factory/Source/Library.rs"];
+	let mut Snapshot = Inventory::Snapshot::Struct::default();
+
+	Snapshot.Files.push(File_Row(Library_File));
+
+	Snapshot.Files.push(File_Row(Child_File));
+
+	Snapshot.Modules.push(Inventory::ModuleRow::Struct {
+		Path: String::from(Library_File),
+
+		ParentModule: String::new(),
+
+		Name: String::from("Child"),
+
+		ModulePath: String::from("Child"),
+
+		Inline: false,
+
+		Target: Some(String::from(Child_File)),
+
+		Origin: DeclarationOrigin::Enum::Authored,
+
+		Line: 1,
+	});
+
+	let Present = [Library_File, Child_File];
+
+	let Required = [Library_File, Child_File];
 
 	assert!(
-		Validation::Validate_Module_Coverage(&Required, &Present_Refs, Scope)
+		Validation::Validate_Module_Coverage(&Snapshot, &Required, &Present, Scope)
 			.is_ok(),
-		"existing audited module files must be covered by the module inventory"
+		"derived file and module rows must cover existing audited module files"
 	);
 
-	let Missing = ["Substrate/Factory/Source/Not_A_Module.rs"];
+	let Missing: &[&str] = &["Substrate/Factory/Source/Not_A_Module.rs"];
 
 	assert!(
-		Validation::Validate_Module_Coverage(&Missing, &Present_Refs, Scope)
+		Validation::Validate_Module_Coverage(&Snapshot, &Missing, &Present, Scope)
 			.is_err(),
 		"an uncovered real module file must fail coverage"
 	);
 
-	let Reduced: Vec<&str> = Present_Refs
-		.iter()
-		.copied()
-		.filter(|Each| *Each != "Substrate/Factory/Source/Library.rs")
-		.collect();
+	let Reduced: &[&str] = &[Library_File];
 
 	assert!(
-		Validation::Validate_Module_Coverage(&[], &Reduced, Scope).is_err(),
-		"an inventory row for a missing file must fail coverage"
+		Validation::Validate_Module_Coverage(&Snapshot, &[], &Reduced, Scope)
+			.is_err(),
+		"a derived inventory path for a missing file must fail coverage"
 	);
 }
 
@@ -634,7 +627,6 @@ use super::{
 	},
 	Inventory,
 	Manifest,
-	Modules,
 	Registry::MigrationRegistry,
 	Rename,
 	Status::MigrationStatus,

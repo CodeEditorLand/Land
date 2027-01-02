@@ -7,8 +7,6 @@
 //!   classification group id, typed dependency names and typed field
 //!   transitions. File paths, declaration kinds, origins and module lists are
 //!   derived inventory data supplied through `Inventory::Snapshot`.
-//! - `From_Legacy` converts the transitional legacy `MigrationEntry::Struct`
-//!   shard rows while the data batches migrate the Manifest shards.
 //!
 //! ## Limits
 //!
@@ -48,18 +46,6 @@ pub struct Struct {
 }
 
 impl Struct {
-	/// Converts one legacy authored shard row into its curated subset.
-	pub fn From_Legacy(Entry: &super::Entry::MigrationEntry::Struct) -> Self {
-		Self {
-			ID: Entry.ID,
-			CanonicalName: Entry.CanonicalName,
-			NewPath: Entry.NewPath,
-			Classification: Entry.Classification,
-			Dependencies: Entry.Dependencies,
-			Fields: Entry.Fields,
-		}
-	}
-
 	/// Old declared type name (last `::` segment of `ID`, without duplicate
 	/// suffix).
 	pub fn Old_Name(&self) -> &'static str {

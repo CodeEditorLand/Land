@@ -2,7 +2,7 @@
 
 #[test]
 fn Fn() {
-	let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+	let Root = TestSupport::Workspace::Root::Fn(env!("CARGO_MANIFEST_DIR"));
 
 	let Build = B!(std::fs::read_to_string(Root.join(
 		"Element/Rest/Configuration/Build.rs"

@@ -22,10 +22,6 @@
 //!   digests, cache outcome, why-rebuilt reason, changed and success flags.
 //!   `Detail` carries the caller-supplied outcome fields and `Record::From`
 //!   joins it with `Measured`.
-//! - `Digest_Rows`, `Digest_Text`, `Digest_Parts`: SHA-256 over canonical stage
-//!   input/output material through `Hosted::Digest::Bytes`. `Digest_Rows`
-//!   hashes `Hosted::Certificate::DigestRow` rows in sorted order so row input
-//!   order never changes the digest.
 //! - `Emit(Record) -> Record`: stores the record in a bounded process-local
 //!   ring (`MAXIMUM_RECENT`), forwards it to the installed sink, or to
 //!   `Default_Sink` when none is installed. `Default_Sink` writes one canonical
@@ -627,21 +623,6 @@ fn Process_Usage() -> (Option<u64>, Option<u64>) {
 #[cfg(target_family = "wasm")]
 fn Process_Usage() -> (Option<u64>, Option<u64>) { (None, None) }
 
-/// SHA-256 of UTF-8 text through the shared digest owner.
-pub fn Digest_Text(Text: &str) -> String {
-	crate::Digest::Text::Fn(Text)
-}
-
-/// SHA-256 of an ordered list of length-prefixed text parts.
-pub fn Digest_Parts(Parts: &[&str]) -> String {
-	crate::Digest::Parts::Fn(Parts)
-}
-
-/// SHA-256 of certificate digest rows in sorted order.
-pub fn Digest_Rows(Rows: &[crate::Certificate::DigestRow]) -> String {
-	crate::Digest::Certificate_Rows::Fn(Rows)
-}
-
 /// Map a shared derivation cache outcome and emission change flag onto the
 /// stage cache status and why-rebuilt reason.
 pub fn Derivation(
@@ -902,9 +883,9 @@ mod Test {
 		let Right =
 			crate::Certificate::DigestRow::From_Bytes("b.txt", "File", b"beta");
 
-		let First = Digest_Rows(&[Left.clone(), Right.clone()]);
+		let First = crate::Digest::Certificate_Rows::Fn(&[Left.clone(), Right.clone()]);
 
-		let Second = Digest_Rows(&[Right.clone(), Left.clone()]);
+		let Second = crate::Digest::Certificate_Rows::Fn(&[Right.clone(), Left.clone()]);
 
 		assert_eq!(First, Second);
 
@@ -912,7 +893,7 @@ mod Test {
 			"b.txt", "File", b"gamma",
 		);
 
-		assert_ne!(First, Digest_Rows(&[Left, Changed]));
+		assert_ne!(First, crate::Digest::Certificate_Rows::Fn(&[Left, Changed]));
 	}
 
 	#[test]
@@ -939,8 +920,8 @@ mod Test {
 
 		let Detail =
 			Detail::New(Cache_Status::Miss, Why_Rebuilt::Input_Changed)
-				.With_Input(Digest_Text("input"))
-				.With_Output(Digest_Text("output"))
+				.With_Input(crate::Digest::Text::Fn("input"))
+				.With_Output(crate::Digest::Text::Fn("output"))
 				.With_Changed(true);
 
 		let Emitted =
@@ -1025,8 +1006,8 @@ mod Test {
 		let mut Rows = Carrier::Contract_Law_Rows();
 
 		Rows.push(Carrier::Verify_Round_Trip(
-			Digest_Rows(&[Left.clone(), Right.clone()]),
-			Digest_Rows(&[Right, Left]),
+			crate::Digest::Certificate_Rows::Fn(&[Left.clone(), Right.clone()]),
+			crate::Digest::Certificate_Rows::Fn(&[Right, Left]),
 			"digest rows are order independent",
 		));
 

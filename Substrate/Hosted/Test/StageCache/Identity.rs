@@ -5,7 +5,7 @@
 //!
 //! - `DigestOutputsIsOrderSensitiveAndMatchesRecordedMarker`: the canonical
 //!   output digest is deterministic, order-sensitive and matches
-//!   `Hosted::Stage::Digest_Parts` over the recorded `At` and `Digest` rows.
+//!   `Hosted::Digest::Parts` over the recorded `At` and `Digest` rows.
 //! - `IdentityKeyChangesWithGeneratorInputAndConfiguration`: the key identity
 //!   changes with generator/owner version, input digest and configuration
 //!   digest; an incomplete identity is refused.
@@ -14,8 +14,7 @@
 //!   for every family and the same validation error text.
 //! - `DigestMaterialMatchesLegacyEncoding`: `Hosted::Digest::{Text, Parts,
 //!   Certificate_Rows, Row_Map, Key_Parts}` keep the golden legacy encodings and
-//!   equal the retained `Stage::Digest_*`, `RowSet::Digest` and `Key::Of`
-//!   views.
+//!   equal the `RowSet::Digest` and `Key::Of` views.
 //!
 //! ## Limits
 //!

@@ -4,19 +4,15 @@
 //!
 //! - One static shard per owner (`CommonCore`, `Common`, `CarrierCore`,
 //!   `Substrate`, `Maintain`, `Rest`, `Mountain`, `Elements`, `TypeScript`,
-//!   `Generated`); `SHARDS` aggregates them in deterministic order. Each shard
-//!   carries either its legacy authored rows (`ENTRIES`, `ShardRows::Legacy`)
-//!   before its Manifest data batch migrates them or its curated rows
-//!   (`CURATED`, `ShardRows::Curated`) afterwards. Shard row counts derive from
-//!   the rows (`ShardRow::Struct::Len`, `Manifest::Len`); shard headers carry
-//!   no hand-maintained counts.
+//!   `Generated`); `SHARDS` aggregates them in deterministic order and every
+//!   shard exports its curated rows as `CURATED` (`CuratedEntry::Struct`).
+//!   Shard row counts derive from the rows (`ShardRow::Struct::Len`,
+//!   `Manifest::Len`); shard headers carry no hand-maintained counts.
 //! - `CANONICAL_TARGETS` lists canonical target names not declared in the
 //!   scanned inventory (macro-generated kinds, new Ontology/Migration types,
 //!   relation markers).
-//! - `Curated()` chains migrated `CURATED` rows directly and projects the
-//!   still-legacy shards through `CuratedEntry::Struct::From_Legacy`; `Iter` and
-//!   `Entries` remain legacy-only views over the unmigrated shards until the
-//!   remaining data batches land and task-168/170 retire the legacy wing.
+//! - `Curated()` reads every shard's curated rows directly; the legacy authored
+//!   row form is retired after the Manifest data batches (tasks 164..167).
 //!
 //! ## Limits
 //!
@@ -45,27 +41,6 @@ pub mod Generated;
 
 /// One manifest shard row.
 pub mod ShardRow {
-	/// The rows one shard currently owns.
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-	pub enum ShardRows {
-		/// Legacy authored rows of a shard whose data batch has not landed yet.
-		Legacy(&'static [super::super::Entry::MigrationEntry::Struct]),
-
-		/// Curated rows of a shard whose data batch migrated it.
-		Curated(&'static [super::super::CuratedEntry::Struct]),
-	}
-
-	impl ShardRows {
-		/// Row count of this shard form.
-		pub fn Len(&self) -> usize {
-			match self {
-				Self::Legacy(Rows) => Rows.len(),
-
-				Self::Curated(Rows) => Rows.len(),
-			}
-		}
-	}
-
 	/// One manifest shard descriptor.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 	pub struct Struct {
@@ -75,13 +50,13 @@ pub mod ShardRow {
 		/// Owning owner label.
 		pub Owner: &'static str,
 
-		/// Static rows of the shard in its current form.
-		pub Entries: ShardRows,
+		/// Static curated rows of the shard.
+		pub Entries: &'static [super::super::CuratedEntry::Struct],
 	}
 
 	impl Struct {
 		/// Row count derived from the shard's static rows.
-		pub fn Len(&self) -> usize { self.Entries.Len() }
+		pub fn Len(&self) -> usize { self.Entries.len() }
 	}
 }
 
@@ -92,70 +67,70 @@ pub static SHARDS: &[ShardRow::Struct] = &[
 
 		Owner: "Element/Common (core Notice/Surface/Ontology + TS Container/Ontology projections)",
 
-		Entries: ShardRow::ShardRows::Curated(CommonCore::CURATED),
+		Entries: CommonCore::CURATED,
 	},
 	ShardRow::Struct {
 		ID: "Common",
 
 		Owner: "Element/Common (domain contracts and DTOs)",
 
-		Entries: ShardRow::ShardRows::Curated(Common::CURATED),
+		Entries: Common::CURATED,
 	},
 	ShardRow::Struct {
 		ID: "CarrierCore",
 
 		Owner: "Substrate/Carrier (Container/Carrier/Ontology core)",
 
-		Entries: ShardRow::ShardRows::Curated(CarrierCore::CURATED),
+		Entries: CarrierCore::CURATED,
 	},
 	ShardRow::Struct {
 		ID: "Substrate",
 
 		Owner: "Substrate (Hosted/Reactor/Store/Tabular/Fact and other Substrates)",
 
-		Entries: ShardRow::ShardRows::Legacy(Substrate::ENTRIES),
+		Entries: Substrate::CURATED,
 	},
 	ShardRow::Struct {
 		ID: "Maintain",
 
 		Owner: "Element/Maintain",
 
-		Entries: ShardRow::ShardRows::Legacy(Maintain::ENTRIES),
+		Entries: Maintain::CURATED,
 	},
 	ShardRow::Struct {
 		ID: "Rest",
 
 		Owner: "Element/Rest",
 
-		Entries: ShardRow::ShardRows::Curated(Rest::CURATED),
+		Entries: Rest::CURATED,
 	},
 	ShardRow::Struct {
 		ID: "Mountain",
 
 		Owner: "Element/Mountain",
 
-		Entries: ShardRow::ShardRows::Legacy(Mountain::ENTRIES),
+		Entries: Mountain::CURATED,
 	},
 	ShardRow::Struct {
 		ID: "Elements",
 
 		Owner: "Elements (Air/Cocoon/Grove/Sky/Vine/Water/Wind/Worker/Cache/Echo/Exchange/Mist/SideCar) + TelemetryStack/ConsoleViewer",
 
-		Entries: ShardRow::ShardRows::Curated(Elements::CURATED),
+		Entries: Elements::CURATED,
 	},
 	ShardRow::Struct {
 		ID: "TypeScript",
 
 		Owner: "TypeScript/JavaScript declarations outside the core projections",
 
-		Entries: ShardRow::ShardRows::Curated(TypeScript::CURATED),
+		Entries: TypeScript::CURATED,
 	},
 	ShardRow::Struct {
 		ID: "Generated",
 
 		Owner: "Generated Rust projections (Maintain Codegen / build-generated)",
 
-		Entries: ShardRow::ShardRows::Curated(Generated::CURATED),
+		Entries: Generated::CURATED,
 	},
 ];
 
@@ -208,12 +183,10 @@ pub static CANONICAL_TARGETS: &[&str] = &[
 	"DeclarationOrigin",
 	"FieldChange",
 	"FieldTransitionRow",
-	"MigrationEntry",
 	"MigrationEntryRow",
 	"MigrationClassification",
 	"MigrationRegistry",
 	"MigrationSummary",
-	"ModuleFileRow",
 	"ShardRow",
 	"Container",
 	"Notice",
@@ -314,63 +287,26 @@ pub static CANONICAL_TARGETS: &[&str] = &[
 	"Measures",
 ];
 
-/// Empty legacy row slice for migrated shards in the `Iter` view.
-static EMPTY_LEGACY: &[super::Entry::MigrationEntry::Struct] = &[];
-
-/// Lazily iterates the legacy authored rows of the unmigrated shards in shard
-/// order; migrated shards yield nothing until task-168/170 retire this view.
-pub fn Iter()
--> impl Iterator<Item = &'static super::Entry::MigrationEntry::Struct> {
-	SHARDS.iter().flat_map(|Shard| match Shard.Entries {
-		ShardRow::ShardRows::Legacy(Rows) => Rows.iter(),
-
-		ShardRow::ShardRows::Curated(_) => EMPTY_LEGACY.iter(),
-	})
-}
-
-/// Collects the legacy authored rows of the unmigrated shards in shard order.
-pub fn Entries() -> Vec<super::Entry::MigrationEntry::Struct> {
-	Iter().copied().collect()
-}
-
-/// Curated rows of every shard in shard order: migrated shards read their
-/// `CURATED` rows directly; unmigrated shards project their legacy rows through
-/// `CuratedEntry::Struct::From_Legacy` until their data batch lands.
+/// Curated rows of every shard in shard order.
 pub fn Curated() -> Vec<super::CuratedEntry::Struct> {
-	let mut Rows: Vec<super::CuratedEntry::Struct> = Vec::new();
-
-	for Shard in SHARDS {
-		match Shard.Entries {
-			ShardRow::ShardRows::Legacy(Entries) => Rows.extend(
-				Entries
-					.iter()
-					.map(super::CuratedEntry::Struct::From_Legacy),
-			),
-
-			ShardRow::ShardRows::Curated(Entries) => {
-				Rows.extend(Entries.iter().copied())
-			},
-		}
-	}
-
-	Rows
+	SHARDS
+		.iter()
+		.flat_map(|Shard| Shard.Entries.iter().copied())
+		.collect()
 }
 
-/// Number of manifest rows across every shard in either form.
+/// Number of manifest rows across every shard.
 pub fn Len() -> usize {
 	SHARDS.iter().map(|Shard| Shard.Len()).sum()
 }
 
-/// Whether one name resolves to a manifest type or a canonical target.
+/// Whether one name resolves to a curated manifest type or a canonical target.
 pub fn Resolves(Name: &str) -> bool {
 	CANONICAL_TARGETS.contains(&Name)
-		|| SHARDS.iter().any(|Shard| match Shard.Entries {
-			ShardRow::ShardRows::Legacy(Entries) => Entries
+		|| SHARDS.iter().any(|Shard| {
+			Shard
+				.Entries
 				.iter()
-				.any(|Each| Each.Old_Name() == Name || Each.CanonicalName == Name),
-
-			ShardRow::ShardRows::Curated(Entries) => Entries
-				.iter()
-				.any(|Each| Each.Old_Name() == Name || Each.CanonicalName == Name),
+				.any(|Each| Each.Old_Name() == Name || Each.CanonicalName == Name)
 		})
 }

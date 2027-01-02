@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Fn`: the canonical output digest is deterministic, order-sensitive and
-//!   matches `Hosted::Stage::Digest_Parts` over the recorded `At` and `Digest`
+//!   matches `Hosted::Digest::Parts` over the recorded `At` and `Digest`
 //!   rows.
 
 /// The canonical output digest is deterministic, order-sensitive and matches
@@ -28,7 +28,7 @@ fn Fn() {
 
 	assert_eq!(
 		Digest_Outputs(&Forward),
-		Hosted::Stage::Digest_Parts(&["a\t1", "b\t2"])
+		Hosted::Digest::Parts::Fn(&["a\t1", "b\t2"])
 	);
 }
 

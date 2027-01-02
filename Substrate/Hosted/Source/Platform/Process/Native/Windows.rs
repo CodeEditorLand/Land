@@ -3,9 +3,11 @@
 //! ## Contract
 //!
 //! - `Attach::Fn`, `Close_Handle::Fn`, `Terminate_Job::Fn`, `Last_Error::Fn`:
-//!   create, configure and assign a kill-on-close Job Object to a PID (the
-//!   retained job handle is owned by `Ownership::Lease::Struct`), close raw
-//!   handles, terminate every process in the job and read the last error.
+//!   create, configure and assign a Job Object to a PID (kill-on-close plus the
+//!   optional `Ownership::Limits` memory caps, hard CPU rate and
+//!   die-on-unhandled-exception flag; the retained job handle is owned by
+//!   `Ownership::Lease::Struct`), close raw handles, terminate every process in
+//!   the job and read the last error.
 //! - `Observe::Fn`, `Image_Path::Fn`, `Command_Line::Fn`, `Creation_Time::Fn`,
 //!   `Current_Created_At::Fn`: `OpenProcess`, `QueryFullProcessImageNameW`,
 //!   `NtQueryInformationProcess` command-line information and `GetProcessTimes`

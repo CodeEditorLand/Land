@@ -4,7 +4,7 @@
 //!
 //! - `Leaf(<member>, <digest>) -> String`: canonical SHA-256 leaf over one
 //!   shard member's name and content digest through
-//!   `Hosted::Stage::Digest_Parts` with the leaf schema.
+//!   `Hosted::Digest::Parts` with the leaf schema.
 //! - `Members(<Store>, <Shard>)`: the `(member, digest)` pairs of one shard
 //!   through `Shard::Digest::Members` (family table digests for domain shards,
 //!   sealed kind digests for `Derived`); this is the same member list the
@@ -39,7 +39,7 @@ pub const Node_Schema: &str = "land.shard-merkle-node/1";
 
 /// Canonical leaf digest of one shard member.
 pub fn Leaf(Member: &str, Digest: &str) -> String {
-	Hosted::Stage::Digest_Parts(&[Leaf_Schema, Member, Digest])
+	Hosted::Digest::Parts::Fn(&[Leaf_Schema, Member, Digest])
 }
 
 /// Canonical node digest over one scoped child digest list.
@@ -54,7 +54,7 @@ fn Node(Scope: &str, Children: &[String]) -> String {
 		Parts.push(Child.as_str());
 	}
 
-	Hosted::Stage::Digest_Parts(&Parts)
+	Hosted::Digest::Parts::Fn(&Parts)
 }
 
 /// The `(member, digest)` pairs of one shard, in member order.

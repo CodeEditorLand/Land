@@ -4,12 +4,15 @@
 //!
 //! - `Specification::Struct`: the program, arguments, working directory,
 //!   environment, stdin/stdout/stderr modes, optional total `Timeout`, bounded
-//!   per-stream `OutputLimit`, `KillGrace`, `HideConsole` and the sandbox
-//!   policy fields `Process_Group`, `Memory_Limit_Bytes`, `Parent_Death_Signal`
-//!   and `Sandbox_Profile`. `New(Program)` starts from safe defaults: null
+//!   per-stream `OutputLimit`, `KillGrace`, `HideConsole`, the sandbox policy
+//!   fields `Process_Group`, `Memory_Limit_Bytes`, `Parent_Death_Signal` and
+//!   `Sandbox_Profile`, and `Ownership_Limits` (optional owned-lease Windows
+//!   job restrictions: committed-memory caps, hard CPU rate,
+//!   die-on-unhandled-exception). `New(Program)` starts from safe defaults: null
 //!   stdin, captured stdout/stderr, no deadline, a 1 MiB capture limit, a 250
-//!   ms kill grace, a hidden console on Windows, its own Unix process group and
-//!   no memory limit, parent-death signal or macOS sandbox profile.
+//!   ms kill grace, a hidden console on Windows, its own Unix process group, no
+//!   memory limit, parent-death signal or macOS sandbox profile, and empty
+//!   ownership limits.
 //! - `Cancellation`: the one `Hosted::Time::Scope` cancellation/disposal tree
 //!   (re-exported, not a second token). `Cancel()` is idempotent and reports
 //!   whether this call requested cancellation; `Is_Cancelled()` reads the flag;
@@ -56,7 +59,11 @@
 //!   `Ownership::Registry` (owned leases are killed with the tree on drop,
 //!   cancellation, timeout or host exit; detached leases are never signalled),
 //!   arms an optional timeout/cancellation watcher on a `Hosted::Execution`
-//!   background lane, and returns the `Child` handle.
+//!   background lane, and returns the `Child` handle. The owned lease carries
+//!   `Specification::Ownership_Limits` into the Windows job; when a non-empty
+//!   value cannot be attached the child is killed and reaped and
+//!   `Error::Spawn` is returned (never an unconfined child), while an empty
+//!   value keeps the drop-guard fallback.
 //! - `Spawn::Detached(&Specification) -> Result<(), Error>`: spawn-and-forget
 //!   form with synchronous spawn-error reporting; the child outlives the
 //!   caller.

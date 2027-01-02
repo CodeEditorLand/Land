@@ -36,6 +36,9 @@
 //!   and its `Output_Digest` must equal `Digest_Outputs(&Outputs)`; a stage
 //!   that produced no verifiable output is never cached as a hit.
 //! - `Output_State::{Current, Missing, Changed}`: result of checking recorded
+//!   outputs, classified and folded by `Hosted::Certificate::Output_State`
+//!   (`Check_Parallel` over `Row_Check` readers for files, file-sections and
+//!   directories) through the stage-cache row checks; `Current` when every
 //!   outputs. `Files_Current(&[Output])` and `Files_Current_At(Root,
 //!   &[Output])` verify plain file outputs by existence and SHA-256 through
 //!   `Hosted::Digest::File` (a directory at a recorded file path is `Missing`).
@@ -699,7 +702,7 @@ fn Classify(At: &str) -> Output_Class {
 		return Output_Class::Virtual;
 	}
 
-	if At.starts_with("Target/Knowledge.redb#") || Outcome_Section(At) {
+	if crate::Store_Path::Has_Selector(At) || Outcome_Section(At) {
 		return Output_Class::Section;
 	}
 
@@ -953,90 +956,105 @@ pub fn Restore(
 	Restore_Outputs(Manager, Root, Outputs, &|_, _| false)
 }
 
-/// One output's independent verification outcome.
-#[derive(Clone, Copy, PartialEq, Eq)]
-enum Verified_Output {
-	Current,
+/// Plain-file check used by `Files_Current`: the recorded `At` is resolved as
+/// given (absolute paths as-is, relative paths against the current directory).
+struct Files_Row_Check;
 
-	Changed,
+impl crate::Certificate::Output_State::Row_Check for Files_Row_Check {
+	fn Digest(&self, _Root: &std::path::Path, At: &str) -> Option<String> {
+		let Given = std::path::Path::new(At);
 
-	Missing,
+		if !Given.is_file() {
+			return None;
+		}
+
+		crate::Digest::File::Fn(Given).ok()
+	}
 }
 
-/// Ordered parallel map over outputs: native uses the shared Rayon pool,
-/// wasm keeps the sequential loop.
-#[cfg(not(target_family = "wasm"))]
-fn Parallel_States<Item, Out>(
-	Items: &[Item],
+/// Plain-file check used by `Files_Current_At`: relative paths resolve against
+/// `Root`; a legacy absolute path inside `Root` resolves to that file and an
+/// absolute path outside `Root` is `Missing`.
+struct Files_At_Row_Check;
 
-	Work: impl Fn(&Item) -> Out + Sync,
-) -> Vec<Out>
-where
-	Item: Sync,
-	Out: Send, {
-	crate::Execution::Rayon::Map(Items, Work)
+impl crate::Certificate::Output_State::Row_Check for Files_At_Row_Check {
+	fn Digest(&self, Root: &std::path::Path, At: &str) -> Option<String> {
+		let Given = std::path::Path::new(At);
+
+		let Resolved = match Given.is_absolute() {
+			true => {
+				match Given.strip_prefix(Root) {
+					Ok(Relative) => Root.join(Relative),
+
+					Err(_) => return None,
+				}
+			},
+
+			false => Root.join(Given),
+		};
+
+		if !Resolved.is_file() {
+			return None;
+		}
+
+		crate::Digest::File::Fn(&Resolved).ok()
+	}
 }
 
-/// Ordered parallel map over outputs: wasm has no Rayon pool.
-#[cfg(target_family = "wasm")]
-fn Parallel_States<Item, Out>(
-	Items: &[Item],
+/// Generic output-class check used by `Outputs_Current_At`: file-section rows
+/// hash the whole file, plain file rows check files and directory digests,
+/// section and virtual rows are always `Missing` here.
+struct Outputs_Row_Check;
 
-	Work: impl Fn(&Item) -> Out + Sync,
-) -> Vec<Out>
-where
-	Item: Sync,
-	Out: Send, {
-	Items.iter().map(|Each| Work(Each)).collect()
-}
+impl crate::Certificate::Output_State::Row_Check for Outputs_Row_Check {
+	fn Digest(&self, Root: &std::path::Path, At: &str) -> Option<String> {
+		match Classify(At) {
+			Output_Class::Virtual | Output_Class::Section => None,
 
-/// Fold per-output states in input order: any missing output makes the set
-/// missing, otherwise any changed output makes it changed, otherwise current.
-fn Fold_States(States: Vec<Verified_Output>) -> Output_State {
-	let mut Changed = false;
+			Output_Class::File_Section => {
+				let Path_At = File_Path(Root, At)?;
 
-	for State in States {
-		match State {
-			Verified_Output::Missing => return Output_State::Missing,
+				if !Path_At.is_file() {
+					return None;
+				}
 
-			Verified_Output::Changed => Changed = true,
+				crate::Digest::File::Fn(&Path_At).ok()
+			},
 
-			Verified_Output::Current => {},
+			Output_Class::File => {
+				let Path_At = Output_Path(Root, At)?;
+
+				if Path_At.is_dir() {
+					crate::Digest::Tree::Directory(&Path_At)
+						.ok()
+						.map(|(Digest, _)| Digest)
+				} else if Path_At.is_file() {
+					crate::Digest::File::Fn(&Path_At).ok()
+				} else {
+					None
+				}
+			},
 		}
 	}
+}
 
-	match Changed {
-		true => Output_State::Changed,
+fn State_View(State: crate::Certificate::Output_State::State) -> Output_State {
+	match State {
+		crate::Certificate::Output_State::State::Current => Output_State::Current,
 
-		false => Output_State::Current,
+		crate::Certificate::Output_State::State::Missing => Output_State::Missing,
+
+		crate::Certificate::Output_State::State::Changed => Output_State::Changed,
 	}
 }
 
 /// Whether every recorded plain file output exists and matches its digest.
 pub fn Files_Current(Outputs: &[Output]) -> Output_State {
-	if Outputs.is_empty() {
-		return Output_State::Missing;
-	}
-
-	// Outputs are independent files; verify their digests concurrently and fold
-	// below so the result is identical to the sequential early-exit order.
-	let States = Parallel_States(Outputs, |Each| {
-		let At = std::path::Path::new(&Each.At);
-
-		if !At.is_file() {
-			return Verified_Output::Missing;
-		}
-
-		match crate::Digest::File::Fn(At) {
-			Ok(Digest) if Digest == Each.Digest => Verified_Output::Current,
-
-			Ok(_) => Verified_Output::Changed,
-
-			Err(_) => Verified_Output::Missing,
-		}
-	});
-
-	Fold_States(States)
+	State_View(crate::Certificate::Output_State::Check_Parallel(
+		std::path::Path::new(""),
+		&Files_Row_Check,
+		Outputs,
+	))
 }
 
 /// Whether every recorded plain file output exists and matches its digest
@@ -1051,39 +1069,11 @@ pub fn Files_Current_At(
 
 	Outputs: &[Output],
 ) -> Output_State {
-	if Outputs.is_empty() {
-		return Output_State::Missing;
-	}
-
-	let States = Parallel_States(Outputs, |Each| {
-		let Given = std::path::Path::new(&Each.At);
-
-		let At = match Given.is_absolute() {
-			true => {
-				match Given.strip_prefix(Root) {
-					Ok(Relative) => Root.join(Relative),
-
-					Err(_) => return Verified_Output::Missing,
-				}
-			},
-
-			false => Root.join(Given),
-		};
-
-		if !At.is_file() {
-			return Verified_Output::Missing;
-		}
-
-		match crate::Digest::File::Fn(&At) {
-			Ok(Digest) if Digest == Each.Digest => Verified_Output::Current,
-
-			Ok(_) => Verified_Output::Changed,
-
-			Err(_) => Verified_Output::Missing,
-		}
-	});
-
-	Fold_States(States)
+	State_View(crate::Certificate::Output_State::Check_Parallel(
+		Root,
+		&Files_At_Row_Check,
+		Outputs,
+	))
 }
 
 /// Whether every recorded output is current below `Root` for the generic
@@ -1095,75 +1085,18 @@ pub fn Files_Current_At(
 /// `Hosted::Digest::Tree::Directory`. Section (`Target/Knowledge.redb#...`) and
 /// virtual derivation identity rows cannot be verified here and are always
 /// `Missing`; their owning callers use Maintain's declared-output checker or
-/// `Hosted::Derivation::Verify_Stage_Outputs`.
+/// `Hosted::Derivation::Verify_Stage_Outputs`. Classification and result
+/// folding are owned by `Hosted::Certificate::Output_State`.
 pub fn Outputs_Current_At(
 	Root: &std::path::Path,
 
 	Outputs: &[Output],
 ) -> Output_State {
-	if Outputs.is_empty() {
-		return Output_State::Missing;
-	}
-
-	let States = Parallel_States(Outputs, |Each| {
-		match Classify(&Each.At) {
-			Output_Class::Virtual | Output_Class::Section => {
-				Verified_Output::Missing
-			},
-
-			Output_Class::File_Section => {
-				let Some(At) = File_Path(Root, &Each.At) else {
-					return Verified_Output::Missing;
-				};
-
-				if !At.is_file() {
-					return Verified_Output::Missing;
-				}
-
-				match crate::Digest::File::Fn(&At) {
-					Ok(Digest) if Digest == Each.Digest => {
-						Verified_Output::Current
-					},
-
-					Ok(_) => Verified_Output::Changed,
-
-					Err(_) => Verified_Output::Missing,
-				}
-			},
-
-			Output_Class::File => {
-				let Some(At) = Output_Path(Root, &Each.At) else {
-					return Verified_Output::Missing;
-				};
-
-				if At.is_dir() {
-					match crate::Digest::Tree::Directory(&At) {
-						Ok((Digest, _)) if Digest == Each.Digest => {
-							Verified_Output::Current
-						},
-
-						Ok(_) => Verified_Output::Changed,
-
-						Err(_) => Verified_Output::Missing,
-					}
-				} else if At.is_file() {
-					match crate::Digest::File::Fn(&At) {
-						Ok(Digest) if Digest == Each.Digest => {
-							Verified_Output::Current
-						},
-
-						Ok(_) => Verified_Output::Changed,
-
-						Err(_) => Verified_Output::Missing,
-					}
-				} else {
-					Verified_Output::Missing
-				}
-			},
-		}
-	});
-
-	Fold_States(States)
+	State_View(crate::Certificate::Output_State::Check_Parallel(
+		Root,
+		&Outputs_Row_Check,
+		Outputs,
+	))
 }
 
 /// Probe the shared stage cache for `Identity` and record the decision in

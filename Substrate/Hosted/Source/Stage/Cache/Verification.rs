@@ -10,7 +10,7 @@
 //!   `Hosted::Derivation::Output_Identity_At`.
 //! - `Outcome_Digest(Stage, Name)`: canonical pass-outcome digest
 //!   `Hosted::Digest::Parts(&[Schema, Stage, Name, "pass"])` through the
-//!   retained `Hosted::Stage::Digest_Parts` view.
+//!   retained `Hosted::Digest::Parts` view.
 //! - `Pass_Output(Stage, Name)`: the single virtual pass-outcome row `Output {
 //!   At: Outcome_At(..), Digest: Outcome_Digest(..) }`.
 //! - `MUST` be the one layout owner for `Validate::Incremental`,

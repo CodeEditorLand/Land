@@ -2,11 +2,6 @@
 //!
 //! ## Contract
 //!
-//! - `MigrationEntry::Struct` is the static authored manifest row: stable old
-//!   identity `ID` (`Crate::Module::Name`), canonical name, old path, optional
-//!   new path override, declaration kind, origin, classification group id,
-//!   typed dependency names and typed `FieldTransitionRow` rows. `&'static
-//!   str`/`&'static [..]` only, zero allocation.
 //! - `MigrationEntryRow::Struct` is the owned registry row keyed by `TypeID`;
 //!   it carries old_name, canonical_name, family/category/meta-type,
 //!   roles/capabilities, declaration, origin, old/new path, typed old/new
@@ -14,6 +9,9 @@
 //!   dependencies, rationale and status.
 //! - Every field is typed (closed enums, `TypeID`, `TypeRole`, `Capability`,
 //!   typed rows); no `HashMap<String, String>` and no stringly bag.
+//! - `DeclarationKind`, `DeclarationOrigin` and `FieldChange` are the closed
+//!   curated labels shared by `CuratedEntry` rows; curated shard rows live in
+//!   `CuratedEntry` and `Manifest`.
 //!
 //! ## Limits
 //!
@@ -89,115 +87,6 @@ pub mod FieldTransitionRow {
 
 		/// Whether the transition adds a new field.
 		pub fn Is_Addition(&self) -> bool { self.OldName.is_empty() }
-	}
-}
-
-/// Transitional legacy authored manifest shard row (zero allocation).
-///
-/// The curated model is `CuratedEntry::Struct`; this row stays compiled for the
-/// existing `Manifest/*` shards until the data batches migrate them and for the
-/// pre-migration equality gate.
-pub mod MigrationEntry {
-	/// One static manifest row.
-	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, serde::Serialize)]
-	pub struct Struct {
-		/// Stable old type identity `Crate::Module::Name` (line suffix `#n`
-		/// for same-module duplicates).
-		pub ID: &'static str,
-
-		/// Canonical target type name.
-		pub CanonicalName: &'static str,
-
-		/// Source file path relative to the Land root (forward slashes).
-		pub OldPath: &'static str,
-
-		/// Canonical target path when the type moves; `None` keeps OldPath.
-		pub NewPath: Option<&'static str>,
-
-		/// Declaration kind.
-		pub Declaration: super::DeclarationKind::Enum,
-
-		/// Declaration origin.
-		pub Origin: super::DeclarationOrigin::Enum,
-
-		/// Classification group id resolved in `Classification::GROUPS`.
-		pub Classification: &'static str,
-
-		/// Typed dependency names (old/canonical type names or canonical
-		/// targets).
-		pub Dependencies: &'static [&'static str],
-
-		/// Typed field transitions (empty means fields unchanged).
-		pub Fields: &'static [super::FieldTransitionRow::Struct],
-	}
-
-	impl Struct {
-		/// Old declared type name (last `::` segment of `ID`, without duplicate
-		/// suffix).
-		pub fn Old_Name(&self) -> &'static str {
-			let Tail = match self.ID.rfind("::") {
-				Some(Index) => &self.ID[Index + 2..],
-
-				None => self.ID,
-			};
-
-			match Tail.find('#') {
-				Some(Index) => &Tail[..Index],
-
-				None => Tail,
-			}
-		}
-
-		/// Crate name (first `::` segment of `ID`).
-		pub fn Crate_Of(&self) -> &'static str {
-			match self.ID.find("::") {
-				Some(Index) => &self.ID[..Index],
-
-				None => self.ID,
-			}
-		}
-
-		/// Owning module path (between crate and type name).
-		pub fn Module_Of(&self) -> &'static str {
-			match (self.ID.find("::"), self.ID.rfind("::")) {
-				(Some(Start), Some(End)) if End > Start => {
-					&self.ID[Start + 2..End]
-				},
-
-				_ => "",
-			}
-		}
-
-		/// Canonical target path (`NewPath` when set, otherwise `OldPath`).
-		pub fn New_Path(&self) -> &'static str {
-			self.NewPath.unwrap_or(self.OldPath)
-		}
-
-		/// Whether the canonical name differs from the old name.
-		pub fn Is_Renamed(&self) -> bool {
-			self.CanonicalName != self.Old_Name()
-		}
-
-		/// Old field projections `(name, type)` of the typed transitions.
-		pub fn Old_Fields(&self) -> Vec<(&'static str, &'static str)> {
-			self.Fields
-				.iter()
-				.filter(|Each| !Each.OldName.is_empty())
-				.map(|Each| (Each.OldName, Each.OldType))
-				.collect()
-		}
-
-		/// New field projections `(name, type)` of the typed transitions.
-		pub fn New_Fields(&self) -> Vec<(&'static str, &'static str)> {
-			self.Fields
-				.iter()
-				.filter(|Each| !Each.NewName.is_empty())
-				.map(|Each| (Each.NewName, Each.NewType))
-				.collect()
-		}
-
-		/// Whether the row records field transitions.
-		pub fn Has_Field_Changes(&self) -> bool { !self.Fields.is_empty() }
 	}
 }
 

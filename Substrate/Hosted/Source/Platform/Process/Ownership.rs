@@ -5,10 +5,19 @@
 //! - `Policy::Enum`: `Owned` children are killed with their whole tree when the
 //!   lease is dropped or the host exits; `Detached` children are explicitly
 //!   allowed to outlive the host and are never signalled by this module.
-//! - `Lease::Struct`: the lease record with `Attach`, `PID`, `Policy`, `Grace`,
-//!   `Usage`, `Is_Detached`, `Is_Enforced`, `Terminate` and `ImplDrop` method
-//!   leaves; Windows retains a kill-on-close job handle, Unix terminates the
-//!   process group, and dropping an owned lease releases it.
+//! - `Lease::Struct`: the lease record with `Attach`, `Attach_Limited`, `PID`,
+//!   `Policy`, `Grace`, `Usage`, `Is_Detached`, `Is_Enforced`, `Terminate` and
+//!   `ImplDrop` method leaves; Windows retains a job handle configured with
+//!   `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE` plus the optional `Limits`
+//!   restrictions, Unix terminates the process group, and dropping an owned
+//!   lease releases it.
+//! - `Limits::Struct`: optional Windows job restrictions carried by an owned
+//!   lease at attachment (`Memory_Bytes` per-process/job-wide committed memory,
+//!   `CPU_Rate` hard CPU rate control, `Die_On_Unhandled_Exception`); the
+//!   default is empty (plain kill-on-close job), and a non-empty value is
+//!   required: when it cannot attach, `Hosted::Process::Spawn::Live` kills and
+//!   reaps the child and returns `Error::Spawn`. Unix/macOS pre-exec limits stay
+//!   on `Hosted::Process::Specification`.
 //! - `Registry`: the process-wide named lease table (`Held`, `Lock`, `Hold`,
 //!   `Release`, `Release_PID`, `Release_All`, `Has`, `PID`). `Hold` replaces a
 //!   same-named lease (returning the previous one so dropping it terminates the
@@ -37,13 +46,15 @@
 //!   pre-existing stale owner.
 //!
 //! Schema index: this file declares its children; `Policy` is the closed
-//! ownership enum, `Lease` the lease record, `Registry` the named table,
-//! `Install_Exit_Hook` the panic/exit hook and `Unix_At_Exit` the Unix
-//! callback.
+//! ownership enum, `Lease` the lease record, `Limits` the optional owned-lease
+//! job restrictions, `Registry` the named table, `Install_Exit_Hook` the
+//! panic/exit hook and `Unix_At_Exit` the Unix callback.
 
 pub mod Install_Exit_Hook;
 
 pub mod Lease;
+
+pub mod Limits;
 
 pub mod Policy;
 

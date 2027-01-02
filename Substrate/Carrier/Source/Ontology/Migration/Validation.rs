@@ -13,19 +13,19 @@
 //! - `Validate_Curated_Entry`/`Validate_Curated_Rows`/`Validate_Curated`
 //!   enforce non-empty curated identity, canonical name and NewPath pin,
 //!   resolved classification groups, typed field transitions, unique IDs and
-//!   resolved dependencies over `CuratedEntry` rows; `Validate_Entry` keeps the
-//!   transitional legacy shard row law.
+//!   resolved dependencies over `CuratedEntry` rows.
 //! - `Validate_Join` validates the curated projection, a supplied
 //!   `Inventory::Snapshot` and the joined registry (unresolved curated rows
 //!   fail unless Removed/Deprecated; derived-only declarations are reported as
 //!   inventory-only); `Validate_Entry_Row`/`Validate_Registry` enforce joined
 //!   row validity, non-empty registry, complete classification and additive
-//!   summary counts; `Validate_Modules` enforces the file-granular legacy
-//!   module inventory.
-//! - `Validate_Module_Coverage` enforces that every required real module file
-//!   has a `ModuleFileRow` and every inventory row under an audited scope names
-//!   an existing file, from caller-supplied required, present and scope path
-//!   lists.
+//!   summary counts.
+//! - `Validate_Module_Coverage` enforces that every required real module file is
+//!   covered by the supplied derived `Inventory::Snapshot` (file rows or
+//!   out-of-line module targets) and every derived inventory path under an
+//!   audited scope names a file that exists on disk, from caller-supplied
+//!   required, present and scope path lists; derived snapshot rows replace the
+//!   retired static Modules inventory and its former file-row law.
 //!
 //! ## Limits
 //!
@@ -221,60 +221,6 @@ pub fn Validate_Field_Transition(
 			"field transition {} needs a rationale",
 			Transition.NewName
 		));
-	}
-
-	Ok(())
-}
-
-/// Validates one static manifest entry.
-pub fn Validate_Entry(Entry: &MigrationEntry::Struct) -> Result<(), String> {
-	if Entry.ID.is_empty() {
-		return Err(String::from("a migration entry needs a non-empty ID"));
-	}
-
-	if Entry.CanonicalName.is_empty() {
-		return Err(format!(
-			"migration entry {} needs a non-empty CanonicalName",
-			Entry.ID
-		));
-	}
-
-	if Entry.OldPath.is_empty() {
-		return Err(format!(
-			"migration entry {} needs a non-empty OldPath",
-			Entry.ID
-		));
-	}
-
-	if Entry.NewPath.is_some() && Entry.New_Path().is_empty() {
-		return Err(format!(
-			"migration entry {} has an empty NewPath",
-			Entry.ID
-		));
-	}
-
-	let Group = Classification::Get(Entry.Classification).ok_or_else(|| {
-		format!(
-			"migration entry {} references unknown classification {}",
-			Entry.ID, Entry.Classification
-		)
-	})?;
-
-	Validate_Classification_Group(Group)?;
-
-	Validate_Status_Compatibility(Group.Status, Group.Compatibility)?;
-
-	for Each in Entry.Fields {
-		Validate_Field_Transition(Each)?;
-	}
-
-	for Each in Entry.Dependencies {
-		if Each.is_empty() {
-			return Err(format!(
-				"migration entry {} has an empty dependency name",
-				Entry.ID
-			));
-		}
 	}
 
 	Ok(())
@@ -525,90 +471,59 @@ pub fn Validate_Registry(
 	Ok(())
 }
 
-/// Validates one module inventory file row.
-pub fn Validate_Module_File(Row: &ModuleFileRow::Struct) -> Result<(), String> {
-	if Row.Path.is_empty() {
-		return Err(String::from(
-			"a module inventory row needs a non-empty Path",
-		));
-	}
-
-	if Row.NewPath.is_some() && Row.New_Path().is_empty() {
-		return Err(format!(
-			"module inventory row {} has an empty NewPath",
-			Row.Path
-		));
-	}
-
-	let Group = Classification::Get(Row.Classification).ok_or_else(|| {
-		format!(
-			"module inventory row {} references unknown classification {}",
-			Row.Path, Row.Classification
-		)
-	})?;
-
-	Validate_Classification_Group(Group)?;
-
-	Validate_Status_Compatibility(Group.Status, Group.Compatibility)?;
-
-	for Name in Row.Modules {
-		if Name.is_empty() {
-			return Err(format!(
-				"module inventory row {} has an empty inline module name",
-				Row.Path
-			));
-		}
-	}
-
-	Ok(())
-}
-
-/// Validates the module inventory: unique file paths and valid rows.
-pub fn Validate_Modules() -> Result<(), String> {
-	let mut Seen: bbtree::unsync::BBTreeMap<&'static str, ()> =
-		bbtree::unsync::BBTreeMap::new();
-
-	for Row in Modules::Iter() {
-		if Seen.get(&Row.Path).is_some() {
-			return Err(format!(
-				"module inventory path {} is declared twice",
-				Row.Path
-			));
-		}
-
-		let _ = Seen.insert(Row.Path, ());
-
-		Validate_Module_File(Row)?;
-	}
-
-	if Seen.is_empty() {
-		return Err(String::from("the module inventory is empty"));
-	}
-
-	Ok(())
-}
-
-/// Validates module inventory coverage over the audited scopes.
+/// Validates module coverage over the audited scopes against the supplied
+/// derived inventory snapshot.
 ///
-/// `Required` lists real module files that must have a `ModuleFileRow`;
-/// `Present` lists the `.rs` files on disk under `Scope`; an inventory row
-/// whose path starts with a scope prefix but is absent from `Present` is a
-/// stale row. Paths are forward-slash relative to the Land root.
+/// `Required` lists real module files that must be covered by a derived
+/// `Inventory::FileRow` or an out-of-line `Inventory::ModuleRow` target;
+/// `Present` lists the `.rs` files on disk under `Scope`; a derived inventory
+/// path under a scope prefix that is absent from `Present` is stale. Paths are
+/// forward-slash relative to the Land root.
 pub fn Validate_Module_Coverage(
+	Snapshot: &Inventory::Snapshot::Struct,
+
 	Required: &[&str],
 
 	Present: &[&str],
 
 	Scope: &[&str],
 ) -> Result<(), String> {
+	Snapshot.Validate()?;
+
+	let Covered = |Path: &str| {
+		Snapshot
+			.Files
+			.iter()
+			.any(|File| File.Path.as_str() == Path)
+			|| Snapshot.Modules.iter().any(|Module| {
+				!Module.Inline && Module.Target.as_deref() == Some(Path)
+			})
+	};
+
 	let mut Missing: Vec<&str> = Required
 		.iter()
 		.copied()
-		.filter(|Path| !Modules::Iter().any(|Row| Row.Path == *Path))
+		.filter(|Path| !Covered(Path))
 		.collect();
 
-	let mut Stale: Vec<&str> = Modules::Iter()
-		.map(|Row| Row.Path)
+	let mut Derived_Paths: Vec<&str> = Vec::new();
+
+	for File in &Snapshot.Files {
+		Derived_Paths.push(File.Path.as_str());
+	}
+
+	for Module in &Snapshot.Modules {
+		if let Some(Target) = Module.Target.as_deref() {
+			Derived_Paths.push(Target);
+		}
+	}
+
+	Derived_Paths.sort();
+
+	Derived_Paths.dedup();
+
+	let mut Stale: Vec<&str> = Derived_Paths
+		.into_iter()
 		.filter(|Path| {
 			Scope.iter().any(|Prefix| Path.starts_with(*Prefix))
 				&& !Present.iter().any(|Each| Each == Path)
@@ -629,7 +544,7 @@ pub fn Validate_Module_Coverage(
 		let Names: Vec<&str> = Missing.iter().take(20).copied().collect();
 
 		Problems.push(format!(
-			"{} real module file(s) are missing from the module inventory: {}{}",
+			"{} real module file(s) are missing from the derived inventory: {}{}",
 			Missing.len(),
 			Names.join(", "),
 			match Missing.len() > 20 {
@@ -643,7 +558,7 @@ pub fn Validate_Module_Coverage(
 		let Names: Vec<&str> = Stale.iter().take(20).copied().collect();
 
 		Problems.push(format!(
-			"{} module inventory row(s) under audited scope name missing files: {}{}",
+			"{} derived inventory path(s) under audited scope name missing files: {}{}",
 			Stale.len(),
 			Names.join(", "),
 			match Stale.len() > 20 {
@@ -655,7 +570,6 @@ pub fn Validate_Module_Coverage(
 
 	Err(Problems.join("; "))
 }
-
 use super::{
 	Classification::{self, MigrationClassification},
 	Compatibility::CompatibilityRequirement,
@@ -664,12 +578,10 @@ use super::{
 		DeclarationKind,
 		DeclarationOrigin,
 		FieldTransitionRow,
-		MigrationEntry,
 		MigrationEntryRow,
 	},
 	Inventory,
 	Manifest,
-	Modules::{self, ModuleFileRow},
 	Registry::MigrationRegistry,
 	Status::MigrationStatus,
 };

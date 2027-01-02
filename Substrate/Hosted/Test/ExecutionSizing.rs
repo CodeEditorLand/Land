@@ -210,7 +210,7 @@ fn Workload_Calibration_Estimate_Matches_Measured_Hook_And_Stays_Bounded() {
 
 #[test]
 fn Parallel_Map_Preserves_Order_Across_Worker_Counts() {
-	use Hosted::Derivation::Incremental::Parallel_Map;
+	use Hosted::Execution::Parallel::Parallel_Map;
 
 	let Items: Vec<usize> = (0..257).collect();
 
@@ -237,7 +237,7 @@ fn Parallel_Map_Preserves_Order_Across_Worker_Counts() {
 fn Parallel_Try_Map_Keeps_Lowest_Index_Error_And_Cancellation() {
 	use std::sync::atomic::{AtomicBool, Ordering};
 
-	use Hosted::Derivation::Incremental::{Map_Outcome, Parallel_Try_Map};
+	use Hosted::Execution::Parallel::{Map_Outcome, Parallel_Try_Map};
 
 	let Items: Vec<usize> = (0..64).collect();
 

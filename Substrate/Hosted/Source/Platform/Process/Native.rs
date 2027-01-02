@@ -6,7 +6,10 @@
 //!   `Command_Line`, `Created_At` epoch milliseconds, any of which may be
 //!   missing when the process cannot be queried). Windows uses
 //!   `QueryFullProcessImageNameW`, `NtQueryInformationProcess` command-line
-//!   information and `GetProcessTimes`; Linux reads `/proc/<pid>`.
+//!   information and `GetProcessTimes`; Linux reads `/proc/<pid>`; other Unix
+//!   platforms (macOS/BSD) read `ps -p PID -o args=` through
+//!   `Hosted::Process::Run::Block` as a documented fallback, reporting the first
+//!   token as `Image`, the full line as `Command_Line` and no `Created_At`.
 //! - `Terminate_Tree::Fn(PID, Grace) -> usize`: cross-platform tree termination
 //!   for a process this module does not hold a lease for. Windows snapshots the
 //!   process tree with `CreateToolhelp32Snapshot`, then calls
@@ -21,8 +24,8 @@
 //!   probe error is conservatively alive/unknown. PID `0` is never alive.
 //! - `Current_Created_At::Fn() -> Option<u64>`: this process's creation time in
 //!   epoch milliseconds (Windows `GetProcessTimes`; Linux `/proc/self/stat`
-//!   with `/proc/stat` `btime`; other platforms `None`, which makes callers
-//!   refuse an unverified sweep).
+//!   with `/proc/stat` `btime`; macOS `proc_pidinfo(PROC_PIDTBSDINFO)`; other
+//!   platforms `None`, which makes callers refuse an unverified sweep).
 //! - Pure helpers `Collect_Descendants::Fn`, `File_Time_To_Unix_Millis::Fn` and
 //!   Unix-only `Unix::Is_Alive_From_Error::Fn` carry the ownership logic with
 //!   no OS calls so they can be compiled and tested in isolation;
@@ -39,8 +42,10 @@
 //! - `Observe` cannot verify protected processes or processes whose command
 //!   line/creation time is unreadable; those are `Unverified` and never
 //!   terminated. IPv6 listeners are discovered on Windows only; Linux `/proc`
-//!   parsing is Linux-only and other Unix platforms report no listeners and no
-//!   creation time (safe no-op sweep).
+//!   parsing is Linux-only; other Unix platforms report no listeners, their
+//!   `Observe` reports no `Created_At` (candidates stay `Unverified`) and
+//!   depends on the `ps` executable (missing `ps` yields `Observed::Missing`),
+//!   so the sweep remains a safe no-op.
 //! - `Is_Alive` can report an unreaped zombie as alive on Unix, and any Unix
 //!   probe failure other than `ESRCH` (including `EPERM`) is conservatively
 //!   alive/unknown; `Terminate_Tree` is bounded by `Grace` regardless.

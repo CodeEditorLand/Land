@@ -25,6 +25,9 @@
 //!   exclude` list; no hard-coded Element name list lives here.
 //! - `MUST` treat `Element/Water` as excluding `Element/Water` and every path
 //!   below it, never `Element/Waterfall`.
+//! - `Root`: the one Land workspace-root ancestor resolver (`pnpm-workspace.yaml`
+//!   marker; `MARKER`, `Has_Marker`, `Walk`, `Walk_Where`); `File::Workspace_Root`
+//!   keeps the Cargo `[workspace]` marker for workspace discovery.
 //!
 //! ## Limits
 //!
@@ -33,7 +36,12 @@
 //! - Does not walk crates or read member manifests; crate discovery stays in
 //!   `Maintain::Build::Resolution::WorkspaceTopology::Collect`.
 //! - Reads the manifest at `Root`; callers starting from a nested directory
-//!   locate the root through `Hosted::File::Workspace_Root`.
+//!   locate the Land root through `Hosted::Workspace::Root` (Land marker) or the
+//!   Cargo workspace root through `Hosted::File::Workspace_Root`.
+
+/// Root `[workspace]` path declarations.
+#[path = "Workspace/Root.rs"]
+pub mod Root;
 
 /// Root `[workspace]` path declarations.
 pub struct Declaration {

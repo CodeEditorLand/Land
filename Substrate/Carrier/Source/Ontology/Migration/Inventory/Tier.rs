@@ -4,7 +4,7 @@
 //!
 //! - `Struct` is the typed view over the `Tier` fact family rows of one
 //!   `FeatureCore::Registry::Capability` row: capability `Name`, `Domain`,
-//!   declared `Default", allowed `Values`, `Description`, source `Path`,
+//!   declared `Default`, allowed `Values`, `Description`, source `Path`,
 //!   `Line` and `Digest`.
 //!
 //! ## Limits

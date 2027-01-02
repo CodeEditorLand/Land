@@ -11,8 +11,8 @@
 //! - `Stamp` is the one metadata trust stamp (`Size`, modified/change/created
 //!   times, file identity, volume and attributes) and OS metadata reader
 //!   (`Stamp::Read`) consumed by `File`, `Tree`, `Cache` and the derivation
-//!   fingerprint signature; `Hosted::Derivation::Incremental::Stamp` is only a
-//!   thin alias for one phase.
+//!   fingerprint signature; `Hosted::Derivation::Incremental::Stamp` is a
+//!   retained thin alias for the existing anchor ID.
 //! - `File::{Digest, Digest_With, Digest_For_Root}` is the one
 //!   metadata-validated file-digest engine: `Digest` is the process stamp cache
 //!   path, `Digest_With` takes an optional persistent policy (mode `Off`/`Auto`/

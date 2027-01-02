@@ -2023,7 +2023,7 @@ pub static CURATED: &[CuratedEntry::Struct] = &[
 
 		NewPath: None,
 
-		Classification: "CoreCarrierRow",
+		Classification: "Removed_CarrierBody",
 
 		Dependencies: &[],
 
@@ -2062,7 +2062,7 @@ pub static CURATED: &[CuratedEntry::Struct] = &[
 
 		NewPath: None,
 
-		Classification: "CoreCarrierRow",
+		Classification: "Removed_CarrierBody",
 
 		Dependencies: &[],
 
@@ -2075,7 +2075,7 @@ pub static CURATED: &[CuratedEntry::Struct] = &[
 
 		NewPath: None,
 
-		Classification: "CoreCarrierRow",
+		Classification: "Removed_CarrierBody",
 
 		Dependencies: &[],
 

@@ -50,7 +50,7 @@
 //! - `Current_Section_Root(Root, Rows, Resolve)`: `Certificate::Current_Section_Root`
 //!   Merkle section identity over the current state of one input/output row
 //!   section through `Row_State` (`Error_Digest::Bytes`), folded through
-//!   `Hosted::Digest::Certificate_Rows` (the `Hosted::Stage::Digest_Rows`
+//!   `Hosted::Digest::Certificate_Rows` (the `Hosted::Digest::Certificate_Rows`
 //!   view). The identity is additional verification state and is never written
 //!   into a certificate.
 //! - `Session`: the one memoized `Root` + `Resolver` session owner

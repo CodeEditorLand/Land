@@ -5,15 +5,16 @@
 //! - `New(Program)` starts from the safe defaults: no arguments, inherited
 //!   working directory and environment, null stdin, captured stdout/stderr, no
 //!   deadline, a 1 MiB per-stream capture limit, a 250 ms kill grace, a hidden
-//!   console on Windows, its own Unix process group, and no memory limit,
-//!   parent-death signal or macOS sandbox profile. `Stdin` may be set to
+//!   console on Windows, its own Unix process group, no memory limit,
+//!   parent-death signal, macOS sandbox profile or owned-lease Windows job
+//!   restrictions (`Ownership_Limits` empty). `Stdin` may be set to
 //!   `Null`, `Inherit`, `Bytes` (written to a piped stdin and then closed) or
 //!   `Piped` (piped and kept open, nothing written).
 //! - `With_Arguments`, `With_WorkingDirectory`, `With_Environment`,
 //!   `With_Stdin`, `With_Stdout`, `With_Stderr`, `With_Timeout`,
 //!   `With_OutputLimit`, `With_Process_Group`, `With_Memory_Limit`,
-//!   `With_Parent_Death_Signal` and `With_Sandbox_Profile` return the
-//!   specification with that field replaced.
+//!   `With_Parent_Death_Signal`, `With_Sandbox_Profile` and
+//!   `With_Ownership_Limits` return the specification with that field replaced.
 //! - `Process_Group` (default `true`) makes the Unix command builder call
 //!   `process_group(0)`; `Memory_Limit_Bytes` applies `RLIMIT_AS` in the child
 //!   before `exec` on Unix; `Parent_Death_Signal` applies
@@ -32,6 +33,12 @@
 //!   `SIGTERM` before `SIGKILL` (zero kills immediately).
 //! - `HideConsole` adds `CREATE_NO_WINDOW` on Windows; it has no effect
 //!   elsewhere.
+//! - `Ownership_Limits` carries the optional Windows job restrictions an owned
+//!   `Spawn::Live` lease applies at attachment (`Ownership::Limits::Struct`:
+//!   committed-memory caps, hard CPU rate, die-on-unhandled-exception); the
+//!   default is empty and keeps the plain kill-on-close job. A non-empty value
+//!   is required: when the lease cannot attach, `Spawn::Live` kills and reaps
+//!   the child and returns `Error::Spawn`.
 //!
 //! ## Limits
 //!
@@ -42,7 +49,8 @@
 //!   error reported as `Error::Spawn` before any child starts.
 //! - `Process_Group`, `Memory_Limit_Bytes` and `Parent_Death_Signal` are Unix
 //!   policies; Windows ignores them (it uses `HideConsole` and the post-spawn
-//!   Job Object owner instead).
+//!   Job Object owner, restricted by `Ownership_Limits`, instead); Unix ignores
+//!   `Ownership_Limits`.
 //! - `Run::Await` writes `Stdin::Bytes` once and closes it, or holds
 //!   `Stdin::Piped` open without writing. `Spawn::Live` exposes a piped stdin
 //!   to the caller for interactive duplex protocols; `Stdin::Bytes` is treated
@@ -106,6 +114,12 @@ pub struct Specification {
 
 	/// macOS `sandbox-exec` SBPL profile text.
 	pub Sandbox_Profile: Option<String>,
+
+	/// Optional restrictions for the owned lease's Windows job object; empty
+	/// keeps the plain kill-on-close job. A non-empty value makes the lease
+	/// required (`Spawn::Live` kills and reaps the child and returns
+	/// `Error::Spawn` when it cannot attach); Unix ignores it.
+	pub Ownership_Limits: Ownership_Limits,
 }
 
 impl Specification {
@@ -143,6 +157,8 @@ impl Specification {
 			Parent_Death_Signal: false,
 
 			Sandbox_Profile: None,
+
+			Ownership_Limits: Ownership_Limits::default(),
 		}
 	}
 
@@ -247,8 +263,20 @@ impl Specification {
 
 		self
 	}
+
+	/// Replaces the optional owned-lease Windows job restrictions.
+	pub fn With_Ownership_Limits(
+		mut self,
+
+		Ownership_Limits: Ownership_Limits,
+	) -> Self {
+		self.Ownership_Limits = Ownership_Limits;
+
+		self
+	}
 }
 
 use std::{path::PathBuf, time::Duration};
 
 use super::{Output, Stdin};
+use crate::Platform::Process::Ownership::Limits::Struct as Ownership_Limits;

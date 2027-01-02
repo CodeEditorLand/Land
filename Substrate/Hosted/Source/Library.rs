@@ -220,6 +220,11 @@
 //!   `LAND_BUILD_IDENTITY` or `CARGO_PKG_VERSION`.
 //! - `CLI_Main` owns the `CLI_Main!(CLI)` macro expanding the parse/run/exit
 //!   `main` used by the CLI binaries.
+//! - `CLI_Root` owns the `CLI_Root!` macro expanding the shared clap root
+//!   parser scaffold (program name, about, version constant, optional author
+//!   and one optional verb).
+//! - `CLI_Version` owns the `CLI_Version!()` macro expanding the CLI module's
+//!   `Identity` version constant through `Build_Version!`.
 //! - `Path` re-exports `Spatial::Path` (`Slash`, `Relative`, `Relative_Or`,
 //!   `Slug`, `Strip_Suffix`, `Module`, `Drive_End`, `Strip_Drive_Root`,
 //!   `Native`, `Ignore_Case`, `Fold_Case`, `Normalize`) so every filesystem
@@ -253,7 +258,9 @@
 //!   Common and every Element.
 //! - `Platform` owns compile-time target identity and host primitives (`OS`,
 //!   `Arch`, `Is_Windows`, `Is_MacOS`, `Is_Linux`, `Path_List_Separator`,
-//!   `Exe_Suffix`) and the runtime compatibility helpers (`Path_Key`,
+//!   `Exe_Suffix`), the one supported platform table and triple mapping
+//!   (`Target`), the one SideCar-vendored Node runtime layout and scanner
+//!   (`Node`), and the runtime compatibility helpers (`Path_Key`,
 //!   `Retry_Lock`, `Replace`, `Release_Directory`, `Resolve_Alias`) so platform
 //!   policy is read from one place. `Platform::Process` owns child process
 //!   leases (Windows kill-on-close Job Objects, Unix process groups),
@@ -302,6 +309,10 @@ pub mod Boundary;
 pub mod Cache;
 
 pub mod CLI_Main;
+
+pub mod CLI_Root;
+
+pub mod CLI_Version;
 
 pub mod Comparison;
 
@@ -385,6 +396,8 @@ pub mod Platform;
 pub mod SourceFamily;
 
 pub mod Stdio;
+
+pub mod Store_Path;
 
 pub mod Stage;
 

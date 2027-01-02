@@ -6,7 +6,7 @@ fn Fn() {
 		.join("../..")
 		.canonicalize()
 		.unwrap_or_else(|_| {
-			Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
+			TestSupport::Workspace::Root::Fn(env!("CARGO_MANIFEST_DIR"))
 		});
 
 	let mut All: Vec<std::path::PathBuf> = Vec::new();

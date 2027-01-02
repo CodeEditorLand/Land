@@ -7,6 +7,8 @@ pub mod Job_Basic_Limit_Information;
 
 pub mod Job_IO_Counters;
 
+pub mod Job_CPU_Rate_Control_Information;
+
 pub mod Job_Extended_Limit_Information;
 
 pub mod File_Time;

@@ -19,6 +19,9 @@
 //! - `Baked`: the one resolver for immutable build-baked environment snapshots
 //!   (`Snapshot::Get/Rows/Tiers/Resolve/Expand`); a consuming crate binds its
 //!   build-script-generated `ALL` rows with `Snapshot::New`.
+//! - `Home`: the one user-home root resolver (`Platform`, `Fn`, `Env_String`,
+//!   `Env_OS`, `Path_OS`) built on `Read`; product leaves stay with
+//!   `Common::Profile::Layout::Home`.
 //! - `Toolchain`: the one typed toolchain descriptor, executable search,
 //!   capability probe and resolution owner; every override name is a `Registry`
 //!   row and every probe reads through `Read`.
@@ -44,6 +47,8 @@ pub mod Typed;
 pub mod Vocabulary;
 
 pub mod Baked;
+
+pub mod Home;
 
 #[cfg(not(target_family = "wasm"))]
 pub mod Toolchain;

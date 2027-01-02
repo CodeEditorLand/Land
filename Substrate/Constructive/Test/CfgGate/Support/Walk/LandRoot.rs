@@ -5,6 +5,10 @@
 pub fn Fn() -> PathBuf {
 	let Manifest = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
 
+	if let Some(Root) = Hosted::Workspace::Root::Walk(&Manifest) {
+		return Root;
+	}
+
 	for Base in Manifest.ancestors() {
 		if Base.join(".env.Land").is_file()
 			|| Base.join(".env.Land.Sample").is_file()

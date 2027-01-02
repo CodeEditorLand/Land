@@ -7,12 +7,12 @@ pub fn Fn(PID: u32) -> Observed {
 		crate::Platform::Process::Native::Windows::Observe::Fn(PID)
 	}
 
-	#[cfg(target_os = "linux")]
+	#[cfg(unix)]
 	{
 		crate::Platform::Process::Native::Unix::Observe::Fn(PID)
 	}
 
-	#[cfg(not(any(windows, target_os = "linux")))]
+	#[cfg(not(any(windows, unix)))]
 	{
 		Observed::Missing(PID)
 	}

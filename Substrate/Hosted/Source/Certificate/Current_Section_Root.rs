@@ -5,7 +5,7 @@
 //! - `With_Resolver(Root, Rows, Resolver) -> String`: one canonical state row
 //!   per recorded row through `Row_State::{Resolve_Current, State_Row}` with
 //!   `Error_Digest::Bytes`, folded through `Hosted::Digest::Certificate_Rows`
-//!   (the retained `Hosted::Stage::Digest_Rows` fold), in parallel on the bounded
+//!   (the retained `Hosted::Digest::Certificate_Rows` fold), in parallel on the bounded
 //!   derivation worker pool with results reassembled in row order.
 //! - `Fn(Root, Rows, Resolve: &F) -> String`: closure-view adapter over
 //!   `With_Resolver`; the existing closure-taking API is unchanged.

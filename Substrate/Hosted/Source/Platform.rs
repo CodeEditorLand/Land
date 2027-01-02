@@ -10,6 +10,13 @@
 //!   compile-time booleans for the target OS.
 //! - `Path_List_Separator::Const` MUST be `;` on Windows and `:` elsewhere;
 //!   `Exe_Suffix::Const` MUST be `.exe` on Windows and empty elsewhere.
+//! - `Target::{Row, Const, Find, Triple}`: the one supported platform table
+//!   (compile-time OS/architecture names, Tauri target triple, human name and
+//!   release support flag) and the triple mapping; `Triple` keeps the generic
+//!   `{Arch}-{OS}` mapping for an unknown pair.
+//! - `Node::{Executable, Installed, Select_Vendored, Version_Key}`: the one
+//!   SideCar-vendored Node runtime layout and highest-version scanner shared by
+//!   Maintain's `BuildTarget` and SideCar's Serve launcher.
 //! - `Path_Key::{Fn, Same}`: one canonical comparison key for local paths (real
 //!   path for existing paths, longest existing ancestor for missing paths, `/`
 //!   separators, no Windows verbatim prefix, target case folding).
@@ -44,8 +51,8 @@
 //!
 //! - Target identity is fixed by the build target; `Process` and `Memory` are
 //!   the only runtime OS probes and return safe fallbacks when the OS refuses.
-//! - Product naming schemes (update asset names, Node triples, VS Code target
-//!   platforms) stay with their owners and derive from these constants.
+//! - Product naming schemes (update asset names, VS Code target platforms) stay
+//!   with their owners and derive from these constants.
 //! - The runtime compatibility helpers are synchronous and filesystem-local;
 //!   they do not replace `File::Transaction` rollback journals or the redb
 //!   store lock retry in `Tabular::Storage::Open::Lock::Retry`.
@@ -63,6 +70,10 @@ pub mod Is_Linux;
 pub mod Path_List_Separator;
 
 pub mod Exe_Suffix;
+
+pub mod Target;
+
+pub mod Node;
 
 pub mod Path_Key;
 

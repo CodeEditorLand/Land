@@ -171,21 +171,21 @@ fn Fn() {
 		.expect("legacy emit key")
 	);
 
-	// Build bundle marker: the schema tag is both producer and source.
+	// Build bundle marker: the input fingerprint is the slot name and source.
 	let Bundle = Hosted::Cache::Family::Build_Bundle_Marker(
-		"rest-bundle",
+		"maintain-bundle",
 		"identity-fingerprint",
-		"land-rest-build-cache/1",
+		"land-bundle-cache/2",
 	)
 	.expect("bundle key");
 
 	assert_eq!(
 		Bundle,
 		Hosted::Cache::Key::Key::Of(
-			"rest-bundle",
+			"maintain-bundle",
 			"identity-fingerprint",
-			"land-rest-build-cache/1",
-			"land-rest-build-cache/1",
+			"land-bundle-cache/2",
+			"identity-fingerprint",
 		)
 		.expect("legacy bundle key")
 	);

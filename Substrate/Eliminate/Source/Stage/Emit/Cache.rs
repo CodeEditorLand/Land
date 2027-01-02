@@ -431,7 +431,7 @@ fn Manager_With_Limits(
 
 /// The manager key of one emit record.
 fn Manager_Key(Key: &Key) -> Option<Hosted::Cache::Key::Key> {
-	Hosted::Cache::Key::Key::Of(NAMESPACE, &Key.Path, FORMAT, &Key.Input).ok()
+	Hosted::Cache::Family::Eliminate_Emit(NAMESPACE, &Key.Path, FORMAT, &Key.Input)
 }
 
 /// Decode one envelope's typed record; malformed payloads, non-canonical

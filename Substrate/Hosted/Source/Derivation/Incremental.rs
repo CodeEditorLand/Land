@@ -43,12 +43,12 @@
 //!   shard file is written; `Flush()` is retained as a no-op because every
 //!   persistent write commits through the manager on insert.
 //! - **Owner views.** The metadata trust stamp is `Hosted::Scan::Stamp`
-//!   (`Incremental::Stamp` is a thin alias), the one metadata-validated
-//!   file-digest engine is `Hosted::Scan::File` (the `Policy`/`Mode` fields and
-//!   the `File_Digest_{IO,With,File}` views stay here for one phase), and the
-//!   deterministic parallel helpers are `Hosted::Execution::Parallel`
-//!   (`Parallel_Map`, `Parallel_Try_Map`, `Map_Outcome`, `Walk_Files` re-exported
-//!   here as thin views); `Workers` delegates to
+//!   (`Incremental::Stamp` is a retained thin alias for the existing anchor ID),
+//!   the one metadata-validated file-digest engine is `Hosted::Scan::File` (the
+//!   `Policy`/`Mode` fields and the `File_Digest_{IO,With,File}` views stay here
+//!   for the derivation policy), and the deterministic parallel helpers live in
+//!   `Hosted::Execution::Parallel`; `Incremental::Map_Outcome` is re-exported for
+//!   the existing anchor ID and worker counts come from
 //!   `Hosted::Execution::Worker::Derivation_Workers`.
 //! - **Streaming raw digest.** The engine raw path (`Scan::File` raw digest)
 //!   behind every digest cache miss, `Off` mode, untrusted stamp and `Verify`
@@ -72,12 +72,14 @@
 //!   metadata cache: use `verify` (recompute and compare) or `off` for
 //!   untrusted trees.
 //! - **Deterministic parallelism.** `Hosted::Execution::Parallel` owns
-//!   `Parallel_Map`/`Parallel_Try_Map`/`Walk_Files` (re-exported here as thin
-//!   views): they run at most `Workers` scoped threads over an index cursor and
-//!   reassemble results by item index, so aggregation order never depends on
-//!   scheduling; `Parallel_Try_Map` stops taking new items after the first error
-//!   and returns the lowest-index error, and `Cancel` stops admission and yields
-//!   `Map_Outcome::Cancelled` when no error was recorded.
+//!   `Parallel_Map`/`Parallel_Try_Map`/`Walk_Files`: they run at most the worker
+//!   count scoped threads over an index cursor and reassemble results by item
+//!   index, so aggregation order never depends on scheduling; `Parallel_Try_Map`
+//!   stops taking new items after the first error and returns the lowest-index
+//!   error, and `Cancel` stops admission and yields `Map_Outcome::Cancelled` when
+//!   no error was recorded. This module uses `Parallel_Map` directly for raw
+//!   fingerprint reads and no longer re-exports the helpers (except the
+//!   `Map_Outcome` type alias for the existing anchor ID).
 //! - **Bounds and failure policy.** Both process-local memos are
 //!   `Hosted::Cache::Bounded` memos: the key memo holds at most 1024 entries
 //!   and the digest memo at most 262144 entries. Persistent key records are
@@ -123,12 +125,9 @@ use serde::{Deserialize, Serialize};
 
 use super::{Error, Fingerprint, Key};
 
-pub use crate::Execution::Parallel::{
-	Map_Outcome,
-	Parallel_Map,
-	Parallel_Try_Map,
-	Walk_Files,
-};
+use crate::Execution::Parallel::Parallel_Map;
+
+pub use crate::Execution::Parallel::Map_Outcome;
 
 pub use crate::Scan::Stamp::Stamp;
 
@@ -208,10 +207,6 @@ impl Mode {
 /// Whether the incremental cache is enabled at all (`Auto` or `Verify`).
 pub fn Enabled() -> bool { Mode::From_Env() != Mode::Off }
 
-/// Bounded worker count for parallel reads, walks and hashing through the one
-/// `Hosted::Execution::Worker` derivation-workload sizing.
-pub fn Workers() -> usize { crate::Execution::Worker::Derivation_Workers() }
-
 /// One resolved cache configuration.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Policy {
@@ -237,12 +232,12 @@ impl Policy {
 			_ => Some(std::env::temp_dir().join("land-deriver-cache-v1")),
 		};
 
-		Policy { Mode: Mode::From_Env(), Root, Workers: Workers() }
+		Policy { Mode: Mode::From_Env(), Root, Workers: crate::Execution::Worker::Derivation_Workers() }
 	}
 
 	/// An `Auto` policy rooted at `Root` (used by tests and explicit callers).
 	pub fn With_Root(Root: impl Into<PathBuf>) -> Self {
-		Policy { Mode: Mode::Auto, Root: Some(Root.into()), Workers: Workers() }
+		Policy { Mode: Mode::Auto, Root: Some(Root.into()), Workers: crate::Execution::Worker::Derivation_Workers() }
 	}
 
 	/// A `Verify` policy rooted at `Root` (audit mode: no speedup).
@@ -252,7 +247,7 @@ impl Policy {
 
 			Root: Some(Root.into()),
 
-			Workers: Workers(),
+			Workers: crate::Execution::Worker::Derivation_Workers(),
 		}
 	}
 }
@@ -826,7 +821,7 @@ pub fn Fingerprint_With(
 		Vec::new()
 	} else if Policy.Workers > 1 && File_Paths.len() >= 4 {
 		let Collected = Parallel_Map(&File_Paths, Policy.Workers, |_, Each| {
-			Stamp_Of(Each.as_path())
+			Stamp::Read(Each.as_path())
 		});
 
 		let mut Stamps: Vec<Stamp> = Vec::with_capacity(Collected.len());
@@ -848,7 +843,7 @@ pub fn Fingerprint_With(
 		let mut Stamps: Vec<Stamp> = Vec::with_capacity(File_Paths.len());
 
 		for Path in &File_Paths {
-			match Stamp_Of(Path.as_path()) {
+			match Stamp::Read(Path.as_path()) {
 				Ok(Stamp) if Stamp.Is_File && Stamp.Trusted => {
 					Stamps.push(Stamp);
 				},

@@ -25,7 +25,8 @@
 //!   `Created`, `Created_Nanos`, `File_ID`, `Volume` and `Attributes` in that
 //!   order (`i64` values as `u64` bits, little-endian).
 //! - `Hosted::Scan::{File,Tree,Cache}` consume this one stamp owner; the
-//!   `Hosted::Derivation::Incremental::Stamp` name is a thin alias for one phase.
+//!   `Hosted::Derivation::Incremental::Stamp` name is a retained thin alias for
+//!   the existing anchor ID.
 //!
 //! ## Limits
 //!

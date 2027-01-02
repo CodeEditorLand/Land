@@ -1340,7 +1340,7 @@ fn Incremental_Corrupt_And_Truncated_Records_Are_Misses() {
 
 #[test]
 fn Incremental_Parallel_Map_Is_Ordered_Bounded_And_Cancellable() {
-	use Hosted::Derivation::Incremental::{
+	use Hosted::Execution::Parallel::{
 		Map_Outcome,
 		Parallel_Map,
 		Parallel_Try_Map,
@@ -1411,7 +1411,7 @@ fn Incremental_Parallel_Map_Is_Ordered_Bounded_And_Cancellable() {
 
 #[test]
 fn Incremental_Walk_Files_Is_Deterministic() {
-	use Hosted::Derivation::Incremental::Walk_Files;
+	use Hosted::Execution::Parallel::Walk_Files;
 
 	let Dir = Scratch::Dir::Fn("hosted-incremental", "walk");
 

@@ -2,7 +2,7 @@
 
 #[test]
 fn Fn() {
-	let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+	let Root = TestSupport::Workspace::Root::Fn(env!("CARGO_MANIFEST_DIR"));
 
 	let mut Manifests: Vec<std::path::PathBuf> = Vec::new();
 

@@ -13,7 +13,10 @@
 //! - `Descendants_Of::Fn(PID) -> Vec<u32>`: Linux descendant PIDs from
 //!   `/proc/<pid>/stat` parent fields; non-Linux Unix returns empty.
 //! - `Observe::Fn(PID) -> Observed`: reads image, command line and creation
-//!   time from `/proc/<pid>` on Linux.
+//!   time from `/proc/<pid>` on Linux; other Unix platforms read
+//!   `ps -p PID -o args=` through `Hosted::Process::Run::Block` (documented
+//!   fallback) and report the first token as `Image`, the full line as
+//!   `Command_Line` and no `Created_At`.
 //! - `Process_Created_At::Fn(PID) -> Option<u64>`: Linux process start time
 //!   from `/proc/<pid>/stat` plus `/proc/stat` `btime`.
 //! - `Listener_PIDs::Fn(Port) -> Vec<u32>`: Linux listening PIDs from
@@ -22,7 +25,8 @@
 //! ## Limits
 //!
 //! - `/proc` parsing is Linux-only; other Unix platforms report no listeners
-//!   and no creation time (safe no-op sweep).
+//!   and no creation time, and their `Observe` depends on the `ps` executable
+//!   (missing `ps` yields `Observed::Missing`; safe no-op sweep).
 //!
 //! Schema index: this file declares its children; each child owns one Unix
 //! helper.
@@ -39,7 +43,7 @@ pub mod Is_Alive_From_Error;
 #[cfg(target_os = "linux")]
 pub mod Listener_PIDs;
 
-#[cfg(target_os = "linux")]
+#[cfg(unix)]
 pub mod Observe;
 
 #[cfg(unix)]

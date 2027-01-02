@@ -4,8 +4,7 @@
 //!
 //! - `Hosted::Digest::{Text, Parts, Certificate_Rows, Row_Map, Key_Parts}` MUST
 //!   keep the exact legacy golden hex text for known inputs and equal the
-//!   retained views `Stage::{Digest_Text, Digest_Parts, Digest_Rows}`,
-//!   `Drift::RowSet::Struct::Digest` and `Derivation::Key::Of`.
+//!   `Drift::RowSet::Struct::Digest` and `Derivation::Key::Of` views.
 //! - `Parts` MUST be order-sensitive; `Certificate_Rows` MUST be
 //!   order-independent over its input rows; the empty row set and empty key
 //!   parts MUST equal the `Digest::Bytes` digest of the empty material.
@@ -26,8 +25,6 @@ fn Fn() {
 
 	assert_eq!(Hosted::Digest::Text::Fn("abc"), Hosted::Digest::Bytes::Fn(b"abc"));
 
-	assert_eq!(Hosted::Digest::Text::Fn("abc"), Hosted::Stage::Digest_Text("abc"));
-
 	assert_eq!(
 		Hosted::Digest::Text::Fn(""),
 		Hosted::Digest::Bytes::Fn(b"")
@@ -39,11 +36,6 @@ fn Fn() {
 	let Parts_Expected = "fb5837e1436ced20d4c5d1c84fe09bd111a9a30bb592d516d73cdd14a9fe66ed";
 
 	assert_eq!(Hosted::Digest::Parts::Fn(&Parts), Parts_Expected);
-
-	assert_eq!(
-		Hosted::Digest::Parts::Fn(&Parts),
-		Hosted::Stage::Digest_Parts(&Parts)
-	);
 
 	assert_ne!(
 		Hosted::Digest::Parts::Fn(&Parts),
@@ -93,11 +85,6 @@ fn Fn() {
 	Reversed.reverse();
 
 	assert_eq!(Hosted::Digest::Certificate_Rows::Fn(&Reversed), Rows_Expected);
-
-	assert_eq!(
-		Hosted::Digest::Certificate_Rows::Fn(&Rows),
-		Hosted::Stage::Digest_Rows(&Rows)
-	);
 
 	assert_eq!(
 		Hosted::Digest::Certificate_Rows::Fn(&[]),

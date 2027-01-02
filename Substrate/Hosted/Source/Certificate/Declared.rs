@@ -159,7 +159,7 @@ pub fn Input(
 		return Symbolic(&Path);
 	}
 
-	if Path.starts_with("Target/Knowledge.redb#") {
+	if crate::Store_Path::Has_Selector(&Path) {
 		if let Some(Ok((SHA, Bytes))) = Source.Section(Root, &Path) {
 			return DigestRow {
 				Path: Path,
@@ -272,7 +272,7 @@ pub fn Output(
 
 	let Full = Root.join(Path);
 
-	let (Kind, SHA, Bytes) = if Section && Path == "Target/Knowledge.redb" {
+	let (Kind, SHA, Bytes) = if Section && Path == crate::Store_Path::Const {
 		match Source.Section(Root, Declared) {
 			Some(Ok((SHA, Bytes))) => ("Section", SHA, Bytes),
 

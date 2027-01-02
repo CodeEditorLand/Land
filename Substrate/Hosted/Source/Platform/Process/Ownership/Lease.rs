@@ -2,14 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `Struct::Attach(PID, Policy, Grace) -> Result<Struct, String>`: on Windows
-//!   an `Owned` lease creates a Job Object, sets
-//!   `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`, assigns `PID` to it and retains the
-//!   job handle for the lifetime of the lease, so closing the handle (drop,
-//!   release, process exit, crash or `TerminateProcess`) kills every process
-//!   still in the job. On Unix an `Owned` lease terminates the process group
-//!   (or the direct PID when no group with that id exists) with `SIGTERM`,
-//!   `Grace`, then `SIGKILL`. `Detached` records only the PID.
+//! - `Struct::Attach(PID, Policy, Grace)` / `Struct::Attach_Limited(PID,
+//!   Policy, Grace, Limits) -> Result<Struct, String>`: on Windows an `Owned`
+//!   lease creates a Job Object, sets `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE` plus
+//!   the optional `Ownership::Limits` restrictions (memory caps, hard CPU rate,
+//!   die-on-unhandled-exception; none for the plain three-argument `Attach`),
+//!   assigns `PID` to it and retains the job handle for the lifetime of the
+//!   lease, so closing the handle (drop, release, process exit, crash or
+//!   `TerminateProcess`) kills every process still in the job. On Unix an
+//!   `Owned` lease terminates the process group (or the direct PID when no
+//!   group with that id exists) with `SIGTERM`, `Grace`, then `SIGKILL`;
+//!   pre-exec Unix policy lives on `Hosted::Process::Specification`. `Detached`
+//!   records only the PID and ignores limits.
 //! - `Struct::Terminate(&self)`: immediate whole-tree termination for an owned
 //!   lease (`TerminateJobObject` on Windows; group/PID `SIGKILL` after grace on
 //!   Unix). Dropping an owned lease releases it: on Windows closing the job

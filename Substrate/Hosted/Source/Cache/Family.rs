@@ -32,9 +32,9 @@
 //! - `Eliminate_Emit(Namespace, Path, Format, Input)`: Eliminate emit-cache
 //!   record (namespace `eliminate-emit`, name the normalized output path,
 //!   producer the emit-cache format tag, source the input digest).
-//! - `Build_Bundle_Marker(Namespace, Fingerprint, Format)`: Rest build bundle
-//!   marker (namespace `rest-bundle`, name the identity fingerprint, producer
-//!   and source the record format tag).
+//! - `Build_Bundle_Marker(Namespace, Fingerprint, Format)`: Maintain build
+//!   bundle marker (namespace `maintain-bundle`, name and source the input
+//!   fingerprint, producer the record format tag).
 //! - `Build_Frontend_Marker(Namespace, Slot, Format, Fingerprint)`: Maintain
 //!   frontend marker (namespace `maintain-frontend`, slot `frontend`, producer
 //!   the record format tag, source the input fingerprint).
@@ -193,7 +193,8 @@ pub fn Eliminate_Emit(
 	Address::New(Namespace, Path, Format, Input)?.Key()
 }
 
-/// Rest build bundle marker key: the schema tag is both producer and source.
+/// Build bundle marker key: the input fingerprint is both the slot name and the
+/// source identity; the record format tag is the producer.
 pub fn Build_Bundle_Marker(
 	Namespace: &str,
 
@@ -201,7 +202,7 @@ pub fn Build_Bundle_Marker(
 
 	Format: &str,
 ) -> Result<Key, String> {
-	Address::New(Namespace, Fingerprint, Format, Format)?.Key()
+	Address::New(Namespace, Fingerprint, Format, Fingerprint)?.Key()
 }
 
 /// Maintain frontend marker key.
