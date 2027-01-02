@@ -401,13 +401,6 @@ pub fn Closed_Family_Contract_Rows() -> Vec<LawRow> {
 	));
 
 	Rows.push(Verify_Closed_Family(
-		crate::Ontology::FrameworkStatus::ALL,
-		|Each| Each.As_Str(),
-		crate::Ontology::FrameworkStatus::From_Str,
-		"closed family FrameworkStatus",
-	));
-
-	Rows.push(Verify_Closed_Family(
 		crate::Ontology::MigrationStatus::ALL,
 		|Each| Each.As_Str(),
 		crate::Ontology::MigrationStatus::From_Str,

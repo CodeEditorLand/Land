@@ -173,17 +173,6 @@ pub fn Kind_Markers() -> Vec<KindMarkerRow::Struct> {
 			Aliases: Vec::new(),
 		},
 		KindMarkerRow::Struct {
-			TypeID: String::from("Carrier::FrameworkDescriptorKind"),
-
-			Name: String::from("FrameworkDescriptorKind"),
-
-			Module: String::from(
-				"Substrate/Carrier/Source/Ontology/Framework.rs",
-			),
-
-			Aliases: Vec::new(),
-		},
-		KindMarkerRow::Struct {
 			TypeID: String::from("Evidential::RecordKind"),
 
 			Name: String::from("RecordKind"),

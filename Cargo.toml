@@ -78,7 +78,6 @@ members = [
 	"Element/Maintain/CodegenEngine",
 	"Element/Maintain/CodegenEnvironmentDescriptor",
 	"Element/Maintain/CodegenEnvironmentRegistry",
-	"Element/Maintain/CodegenFramework",
 	"Element/Maintain/CodegenIdentity",
 	"Element/Maintain/CodegenLanguageFeatureSurface",
 	"Element/Maintain/CodegenMainThreadProtocol",
@@ -128,7 +127,6 @@ members = [
 	"Element/Maintain/GeneratorRegistry",
 	"Element/Maintain/Grammar",
 	"Element/Maintain/Icon",
-	"Element/Maintain/Implementation",
 	"Element/Maintain/Intake",
 	"Element/Maintain/Knowledge",
 	"Element/Maintain/KnowledgeCore",
@@ -139,7 +137,6 @@ members = [
 	"Element/Maintain/Mine",
 	"Element/Maintain/Oracle",
 	"Element/Maintain/PerformanceCore",
-	"Element/Maintain/PerformanceDocumentation",
 	"Element/Maintain/Plan",
 	"Element/Maintain/Query",
 	"Element/Maintain/Receipt",
@@ -221,7 +218,6 @@ CodegenEndpoint = { path = "Element/Maintain/CodegenEndpoint" }
 CodegenEngine = { path = "Element/Maintain/CodegenEngine" }
 CodegenEnvironmentDescriptor = { path = "Element/Maintain/CodegenEnvironmentDescriptor" }
 CodegenEnvironmentRegistry = { path = "Element/Maintain/CodegenEnvironmentRegistry" }
-CodegenFramework = { path = "Element/Maintain/CodegenFramework" }
 CodegenIdentity = { path = "Element/Maintain/CodegenIdentity" }
 CodegenLanguageFeatureSurface = { path = "Element/Maintain/CodegenLanguageFeatureSurface" }
 CodegenMainThreadProtocol = { path = "Element/Maintain/CodegenMainThreadProtocol" }
@@ -273,7 +269,6 @@ Generator = { path = "Element/Maintain/Generator" }
 GeneratorRegistry = { path = "Element/Maintain/GeneratorRegistry" }
 Grammar = { path = "Element/Maintain/Grammar" }
 Icon = { path = "Element/Maintain/Icon" }
-Implementation = { path = "Element/Maintain/Implementation" }
 Intake = { path = "Element/Maintain/Intake" }
 Knowledge = { path = "Element/Maintain/Knowledge" }
 KnowledgeCore = { path = "Element/Maintain/KnowledgeCore" }
@@ -287,7 +282,6 @@ Mist = { path = "Element/Mist" }
 MountainComposition = { package = "MountainComposition", path = "Element/Mountain/Composition" }
 Oracle = { path = "Element/Maintain/Oracle" }
 PerformanceCore = { path = "Element/Maintain/PerformanceCore" }
-PerformanceDocumentation = { path = "Element/Maintain/PerformanceDocumentation" }
 Plan = { path = "Element/Maintain/Plan" }
 Query = { path = "Element/Maintain/Query" }
 Receipt = { path = "Element/Maintain/Receipt" }

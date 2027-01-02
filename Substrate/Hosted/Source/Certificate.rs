@@ -36,8 +36,9 @@
 //!   the current state of one input/output row section; each leaf is the
 //!   recorded row identity plus the resolved current digest or its
 //!   deterministic missing/empty/unreadable/recorded state, folded through
-//!   `Hosted::Stage::Digest_Rows`. The identity is additional verification
-//!   state and is never written into a certificate.
+//!   `Hosted::Digest::Certificate_Rows` (the `Hosted::Stage::Digest_Rows`
+//!   view). The identity is additional verification state and is never written
+//!   into a certificate.
 //! - `Verify_Artifact(Root, Relative)`: read, `Verify` and `Fresh` one
 //!   checked-in certificate file; the single verifier for provenance gates.
 //! - `Check_Generator` / `Verify_Authority`: compare a certificate's
@@ -54,11 +55,11 @@
 //!   `Hosted::Digest::Tree`, the same owner the provenance manifest uses.
 //!   `Symbolic` rows are skipped by design; `Missing` rows are reported as
 //!   missing (output `BuildOnly` rows are exempt).
-//! - `Read_Path` resolves file digests through the persistent
-//!   metadata-validated `Hosted::Derivation::Incremental::File_Digest_With`
-//!   owner rooted at the shared scan-cache family directory when the shared
-//!   cache is enabled, and the process stamp cache otherwise; both return the
-//!   identical digest and error contract.
+//! - `Read_Path` resolves file digests through the one
+//!   `Hosted::Scan::File::Digest_For_Root` engine: the persistent
+//!   metadata-validated digest owner rooted at the shared scan-cache family
+//!   directory when the shared cache is enabled, and the process stamp cache
+//!   otherwise; both return the identical digest and error contract.
 //! - Verification proves digest and structure consistency, not semantic
 //!   invariants; each generator keeps its own semantic check.
 
@@ -853,26 +854,14 @@ fn Read_Path(
 ) -> Result<Option<(String, u64)>, String> {
 	let At = Root.join(Path_Text);
 
-	// Metadata-validated SHA-256 of the raw file bytes through the shared
-	// persistent file-digest owner rooted at the scan-cache family directory
-	// when the shared cache is enabled, and the process stamp cache otherwise.
-	// Both return the identical digest and error contract; the persistent
-	// record lets an unchanged certificate row reuse its digest across runs
-	// without reading the file again.
-	let Digest = match crate::Cache::Enabled::Fn() {
-		true => {
-			let Policy = crate::Derivation::Incremental::Policy::With_Root(
-				crate::Cache::Layout::Resolve(
-					Root,
-					crate::Cache::Layout::Kind::Scan,
-				),
-			);
-
-			crate::Derivation::Incremental::File_Digest_With(&Policy, &At)
-		},
-
-		false => crate::Scan::File::Digest(&At),
-	};
+	// Metadata-validated SHA-256 of the raw file bytes through the one
+	// `Hosted::Scan::File::Digest_For_Root` engine: the persistent file-digest
+	// owner rooted at the scan-cache family directory when the shared cache is
+	// enabled, and the process stamp cache otherwise. Both return the identical
+	// digest and error contract; the persistent record lets an unchanged
+	// certificate row reuse its digest across runs without reading the file
+	// again.
+	let Digest = crate::Scan::File::Digest_For_Root(Root, &At);
 
 	match Digest {
 		Ok((SHA, Bytes)) => Ok(Some((SHA, Bytes))),
@@ -1060,7 +1049,8 @@ where
 /// output section: each leaf is the canonical state row of one recorded
 /// certificate row (recorded identity plus the resolved current digest or
 /// its deterministic missing/empty/unreadable/recorded state), folded
-/// through `Hosted::Stage::Digest_Rows`. An unchanged section keeps its exact
+/// through `Hosted::Digest::Certificate_Rows` (the `Hosted::Stage::Digest_Rows`
+/// view). An unchanged section keeps its exact
 /// root; any changed byte, path, kind, policy or read state changes it. This
 /// is an additional verification identity and is never written into a
 /// certificate.
@@ -1073,13 +1063,13 @@ pub fn Current_Section_Root<F>(
 ) -> String
 where
 	F: Fn(&DigestRow, &Path) -> Option<Result<(String, u64), String>> + Sync, {
-	let States: Vec<DigestRow> = crate::Derivation::Incremental::Parallel_Map(
+	let States: Vec<DigestRow> = crate::Execution::Parallel::Parallel_Map(
 		Rows,
-		crate::Derivation::Incremental::Workers(),
+		crate::Execution::Worker::Derivation_Workers(),
 		|_, Row| Current_State_Row(Row, Root, Resolve),
 	);
 
-	crate::Stage::Digest_Rows(&States)
+	crate::Digest::Certificate_Rows::Fn(&States)
 }
 
 fn Verify_Task<F>(
@@ -1257,9 +1247,9 @@ where
 
 	Fresh_Tasks(Certificate, Regen, &mut Tasks, &mut Problems);
 
-	let Results = crate::Derivation::Incremental::Parallel_Map(
+	let Results = crate::Execution::Parallel::Parallel_Map(
 		&Tasks,
-		crate::Derivation::Incremental::Workers(),
+		crate::Execution::Worker::Derivation_Workers(),
 		|_, Task| Verify_Task(*Task, Root, Regen, &Resolve),
 	);
 
@@ -1311,9 +1301,9 @@ pub fn Fresh_Batch(
 	               _: &Path|
 	 -> Option<Result<(String, u64), String>> { None };
 
-	let Results = crate::Derivation::Incremental::Parallel_Map(
+	let Results = crate::Execution::Parallel::Parallel_Map(
 		&Flat,
-		crate::Derivation::Incremental::Workers(),
+		crate::Execution::Worker::Derivation_Workers(),
 		|_, (Index, Task)| {
 			(*Index, Verify_Task(*Task, Root, Regens[*Index], &Resolve))
 		},
@@ -1371,9 +1361,9 @@ pub fn Verify_Artifact_Batch(
 	// all readable certificates' digest rows in one bounded worker pass
 	// instead of spawning a nested worker team per certificate.
 	let Loaded: Vec<Result<(Certificate, Vec<Problem>), String>> =
-		crate::Derivation::Incremental::Parallel_Map(
+		crate::Execution::Parallel::Parallel_Map(
 			&Items,
-			crate::Derivation::Incremental::Workers(),
+			crate::Execution::Worker::Derivation_Workers(),
 			|_, Relative| {
 				let Certificate = Read(Root, Relative)?;
 
@@ -1456,9 +1446,9 @@ pub fn Verify_Artifact_Batch(
 			 _: &Path|
 			 -> Option<Result<(String, u64), String>> { None };
 
-		crate::Derivation::Incremental::Parallel_Map(
+		crate::Execution::Parallel::Parallel_Map(
 			&Flat,
-			crate::Derivation::Incremental::Workers(),
+			crate::Execution::Worker::Derivation_Workers(),
 			|_, (Index, Task)| {
 				let Regen = Regens[*Index].as_deref().unwrap_or("");
 

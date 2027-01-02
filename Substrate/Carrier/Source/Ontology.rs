@@ -36,8 +36,6 @@ pub mod Capabilities;
 
 pub mod Descriptor;
 
-pub mod Framework;
-
 pub mod Relations;
 
 pub mod Instances;
@@ -57,14 +55,6 @@ pub mod Validation;
 /// MigrationEntryRow and MigrationRegistry.
 pub mod Migration;
 
-/// System as an exact solution of itself:
-/// System/SystemDescriptor/Realization/Solve/Realize/ VerifyFixedPoint/
-/// FixedPoint/Equivalence/Parity/Conformance/Certificate/Evidence/Scope/
-/// SelfSolutionRegister rows, canonical seed, laws and exactness measurement
-/// (task-70).
-pub mod SelfSolution;
-
-pub use SelfSolution::*;
 pub use Identity::{FamilyID, TypeID, TypeName};
 pub use Classification::{MetaType, TypeCategory, TypeFamily, TypeRole};
 pub use Capabilities::{Capability, CapabilityProfile};
@@ -76,14 +66,6 @@ pub use Descriptor::{
 	TypeDescriptorKind,
 	TypeDescriptorRow,
 	TypeField,
-};
-pub use Framework::{
-	FrameworkDescriptor,
-	FrameworkDescriptorKind,
-	FrameworkDescriptorRow,
-	FrameworkStatus,
-	Seed_Descriptors as Seed_Framework_Descriptors,
-	Validate_Register as Validate_Framework_Register,
 };
 pub use Relations::{
 	TypeEdge,
