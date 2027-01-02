@@ -23,12 +23,13 @@
 //!   enforcement gates (`Is_Allowed_Command`). Every enforcement site MUST
 //!   decide through this module instead of re-deriving a permission, trust,
 //!   consent, signature or capability rule locally.
-//! - `Read_Manifest` projects an `ExtensionManifest::Manifest` into declared
-//!   manifest permissions (`capabilities.permissions` entries) and its
+//! - `Read_Manifest` projects an `ExtensionManifest::Manifest::Struct` into
+//!   declared manifest permissions (`capabilities.permissions` entries) and its
 //!   `untrustedWorkspaces`/`virtualWorkspaces` support states. API proposal
 //!   declaration/grant decisions are owned solely by
-//!   `Hosted::ExtensionCompatibility` (`Declared_Proposals`,
-//!   `Proposal_Allowed`, `Evaluate_Proposals`).
+//!   `Hosted::ExtensionCompatibility::Proposal::Declared_Proposals::Fn`,
+//!   `Hosted::ExtensionCompatibility::Proposal::Proposal_Allowed::Fn` and
+//!   `Hosted::ExtensionCompatibility::Proposal::Evaluate_Proposals::Fn`.
 //! - `ContentSecurityPolicy::Detect` owns the case-insensitive
 //!   `content-security-policy` token scan used for webview HTML.
 //!
@@ -898,4 +899,4 @@ mod Test;
 
 use serde_json::Value;
 
-use crate::{Diagnostic, ExtensionManifest::Manifest};
+use crate::{Diagnostic, ExtensionManifest::Manifest::Struct as Manifest};

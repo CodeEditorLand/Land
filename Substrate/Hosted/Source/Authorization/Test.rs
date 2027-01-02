@@ -281,27 +281,27 @@ fn Manifest_Permissions_Project_Capabilities_And_Proposals_Are_Compatibility_Own
 
 	assert_eq!(Facts.VirtualWorkspaces, WorkspaceSupport::Supported);
 
-	let Declared = crate::ExtensionCompatibility::Declared_Proposals(&Manifest);
+	let Declared = crate::ExtensionCompatibility::Proposal::Declared_Proposals::Fn(&Manifest);
 
 	assert_eq!(Declared, vec![String::from("workspaceFolderLocations")]);
 
 	assert_eq!(
-		crate::ExtensionCompatibility::Evaluate_Proposals(
+		crate::ExtensionCompatibility::Proposal::Evaluate_Proposals::Fn(
 			&Declared,
 			&[String::from("workspaceFolderLocations")],
 			&[String::from("workspaceFolderLocations")],
 		),
-		crate::ExtensionCompatibility::Compatibility::Compatible
+		crate::ExtensionCompatibility::Answer::Compatibility::Enum::Compatible
 	);
 
 	assert_eq!(
-		crate::ExtensionCompatibility::Evaluate_Proposals(
+		crate::ExtensionCompatibility::Proposal::Evaluate_Proposals::Fn(
 			&Declared,
 			&[],
 			&[String::from("workspaceFolderLocations")],
 		),
-		crate::ExtensionCompatibility::Compatibility::Refuse(
-			crate::ExtensionCompatibility::Refusal::ProposalNotGranted {
+		crate::ExtensionCompatibility::Answer::Compatibility::Enum::Refuse(
+			crate::ExtensionCompatibility::Answer::Refusal::Enum::ProposalNotGranted {
 				Proposal: String::from("workspaceFolderLocations"),
 			}
 		)
@@ -330,7 +330,7 @@ fn Read_Manifest_Projects_Parsed_Manifest_And_Denies_Undeclared_Permission() {
 		"version": "1.0.0"
 	});
 
-	let Parsed = crate::ExtensionManifest::Parse("sample", &Source);
+	let Parsed = crate::ExtensionManifest::Parse::Fn("sample", &Source);
 
 	let Facts = Read_Manifest(&Parsed);
 
@@ -354,31 +354,31 @@ fn Read_Manifest_Projects_Parsed_Manifest_And_Denies_Undeclared_Permission() {
 		})
 	);
 
-	let Declared = crate::ExtensionCompatibility::Declared_Proposals(&Parsed);
+	let Declared = crate::ExtensionCompatibility::Proposal::Declared_Proposals::Fn(&Parsed);
 
 	assert_eq!(Declared, vec![String::from("workspaceFolderLocations")]);
 
 	assert_eq!(
-		crate::ExtensionCompatibility::Evaluate_Proposals(
+		crate::ExtensionCompatibility::Proposal::Evaluate_Proposals::Fn(
 			&Declared,
 			&[],
 			&[String::from("workspaceFolderLocations")],
 		),
-		crate::ExtensionCompatibility::Compatibility::Refuse(
-			crate::ExtensionCompatibility::Refusal::ProposalNotGranted {
+		crate::ExtensionCompatibility::Answer::Compatibility::Enum::Refuse(
+			crate::ExtensionCompatibility::Answer::Refusal::Enum::ProposalNotGranted {
 				Proposal: String::from("workspaceFolderLocations"),
 			}
 		)
 	);
 
 	assert_eq!(
-		crate::ExtensionCompatibility::Evaluate_Proposals(
+		crate::ExtensionCompatibility::Proposal::Evaluate_Proposals::Fn(
 			&Declared,
 			&[String::from("workspaceFolderLocations")],
 			&[String::from("chatParticipantPrivate")],
 		),
-		crate::ExtensionCompatibility::Compatibility::Refuse(
-			crate::ExtensionCompatibility::Refusal::ProposalNotDeclared {
+		crate::ExtensionCompatibility::Answer::Compatibility::Enum::Refuse(
+			crate::ExtensionCompatibility::Answer::Refusal::Enum::ProposalNotDeclared {
 				Proposal: String::from("chatParticipantPrivate"),
 			}
 		)
