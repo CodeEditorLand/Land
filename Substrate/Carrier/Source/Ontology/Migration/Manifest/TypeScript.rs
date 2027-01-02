@@ -1177,6 +1177,12 @@ const P491: &str = "Script/Test/lib/manifest.mjs";
 
 const P492: &str = "Script/Test/run.mjs";
 
+const P493: &str =
+	"Element/Cocoon/Test/DropFileData/Function/DecodeDropFileData.ts";
+
+const P494: &str =
+	"Element/Cocoon/Test/Latency/Interface/LiveServer.ts";
+
 pub static ENTRIES: &[MigrationEntry::Struct] = &[
 	MigrationEntry::Struct {
 		ID: "Cocoon::Source::Bootstrap::Implementation::Cocoon::Hosting::Interface::HostingSelection::HostingSelection",
@@ -5517,7 +5523,7 @@ pub static ENTRIES: &[MigrationEntry::Struct] = &[
 
 		OldPath: P153,
 
-		NewPath: None,
+		NewPath: Some(P493),
 
 		Declaration: DeclarationKind::Enum::Class,
 
@@ -5631,7 +5637,7 @@ pub static ENTRIES: &[MigrationEntry::Struct] = &[
 
 		OldPath: P158,
 
-		NewPath: None,
+		NewPath: Some(P494),
 
 		Declaration: DeclarationKind::Enum::Interface,
 
