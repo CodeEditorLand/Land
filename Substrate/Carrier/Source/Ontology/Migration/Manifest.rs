@@ -11,6 +11,9 @@
 //! - `CANONICAL_TARGETS` lists canonical target names not declared in the
 //!   scanned inventory (macro-generated kinds, new Ontology/Migration types,
 //!   relation markers).
+//! - `SHARDS` holds the transitional legacy shard rows while the Manifest data
+//!   batches migrate to `CuratedEntry::Struct`; `Curated()` projects them for
+//!   the curated/inventory APIs.
 //!
 //! ## Limits
 //!
@@ -296,6 +299,14 @@ pub fn Iter()
 /// Collects every manifest row in shard order.
 pub fn Entries() -> Vec<super::Entry::MigrationEntry::Struct> {
 	Iter().copied().collect()
+}
+
+/// Curated projection of the current authored rows; transitional conversion
+/// from legacy shard rows until the Manifest data batches migrate them.
+pub fn Curated() -> Vec<super::CuratedEntry::Struct> {
+	Iter()
+		.map(|Entry| super::CuratedEntry::Struct::From_Legacy(Entry))
+		.collect()
 }
 
 /// Number of manifest rows across every shard.

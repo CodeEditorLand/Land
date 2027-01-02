@@ -710,6 +710,12 @@ fn Fn() {
 
 			Tabular::Storage::Table::Derived::AlembicBenchmarkReport::Const
 		),
+
+		(
+			DerivedSourceInventory,
+
+			Tabular::Storage::Table::Derived::SourceInventory::Const
+		),
 	];
 
 	let mut Seen = BBTreeSet::new();

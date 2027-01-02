@@ -64,3 +64,5 @@ pub mod GenerationRegistry;
 pub mod StateAuthority;
 
 pub mod TypeDescriptor;
+
+pub mod SourceInventory;

@@ -416,6 +416,8 @@ fn Kind_Tag(Kind: Kind::DerivedKindEnum) -> u8 {
 		Kind::DerivedKindEnum::FeatureArea => 26,
 
 		Kind::DerivedKindEnum::FeatureCoverage => 27,
+
+		Kind::DerivedKindEnum::SourceInventory => 28,
 	}
 }
 
@@ -472,6 +474,8 @@ fn Kind_From_Tag(Tag: u8) -> Result<Kind::DerivedKindEnum, String> {
 		26 => Ok(Kind::DerivedKindEnum::FeatureArea),
 
 		27 => Ok(Kind::DerivedKindEnum::FeatureCoverage),
+
+		28 => Ok(Kind::DerivedKindEnum::SourceInventory),
 
 		Other => Err(format!("derived row: unknown kind tag {Other}")),
 	}

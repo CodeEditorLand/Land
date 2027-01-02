@@ -82,6 +82,8 @@ pub mod Schema;
 
 pub mod Slot;
 
+pub mod SourceInventory;
+
 pub mod TextRow;
 
 pub mod Value;

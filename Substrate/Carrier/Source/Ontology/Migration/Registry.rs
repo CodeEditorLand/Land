@@ -8,6 +8,11 @@
 //! - `MigrationSummary::Struct` aggregates additive counts per status, family,
 //!   category, declaration kind, compatibility requirement and origin from the
 //!   same registry rows.
+//! - `MigrationRegistry::Struct::Join` resolves curated rows against a supplied
+//!   `Inventory::Snapshot`, builds `MigrationEntryRow` rows and reports
+//!   derived-only declarations as `InventoryOnly`;
+//!   `MigrationRegistry::Struct::From_Curated_And_Inventory` joins the current
+//!   curated projection.
 //! - `Descriptors` projects registry rows into canonical `TypeDescriptor` rows
 //!   and `Type_Registry` builds the canonical `TypeRegistry` view over them
 //!   (Ontology bridge).
@@ -16,6 +21,33 @@
 //!
 //! - In-memory typed view only; persistence lives in Store::Derived, generation
 //!   in Maintain.
+
+/// Structured result of joining curated metadata with a derived inventory.
+pub mod JoinReport {
+	/// One join report.
+	#[derive(
+		Debug,
+		Clone,
+		PartialEq,
+		Eq,
+		Default,
+		serde::Serialize,
+		serde::Deserialize,
+	)]
+	pub struct Struct {
+		/// Number of curated rows considered.
+		pub Curated: usize,
+
+		/// Number of curated rows resolved to a derived declaration.
+		pub Resolved: usize,
+
+		/// Number of unresolved Removed/Deprecated rows (skipped, not in Rows).
+		pub Removed: usize,
+
+		/// Derived declaration TypeIDs not claimed by any curated row.
+		pub InventoryOnly: Vec<String>,
+	}
+}
 
 /// Additive migration summary computed from registry rows.
 pub mod MigrationSummary {
@@ -212,28 +244,106 @@ pub mod MigrationRegistry {
 			crate::Ontology::Identity::TypeID,
 			crate::Ontology::Migration::Entry::MigrationEntryRow::Struct,
 		>,
+
+		/// Derived declaration TypeIDs not claimed by any curated row.
+		pub InventoryOnly: Vec<String>,
 	}
 
 	impl Struct {
 		/// Builds an empty registry.
-		pub fn New() -> Self { Self { Rows: bbtree::unsync::BBTreeMap::new() } }
-
-		/// Builds the registry from the authored manifest shards.
-		pub fn From_Manifest() -> Self {
-			let mut Registry = Self::New();
-
-			for Entry in crate::Ontology::Migration::Manifest::Iter() {
-				let _ = Registry.Register(*Entry);
+		pub fn New() -> Self {
+			Self {
+				Rows: bbtree::unsync::BBTreeMap::new(),
+				InventoryOnly: Vec::new(),
 			}
-
-			Registry
 		}
 
-		/// Registers one static manifest row after resolving its classification
-		/// and validating the owned row.
+		/// Builds the registry by joining the current curated projection with a
+		/// supplied derived inventory snapshot.
+		pub fn From_Curated_And_Inventory(
+			Snapshot: &crate::Ontology::Migration::Inventory::Snapshot::Struct,
+		) -> Result<Self, String> {
+			let Curated = crate::Ontology::Migration::Manifest::Curated();
+
+			crate::Ontology::Migration::Validation::Validate_Curated_Rows(&Curated)?;
+
+			let (Registry, _Report) = Self::Join(&Curated, Snapshot)?;
+
+			Ok(Registry)
+		}
+
+		/// Joins one curated row slice with one derived inventory snapshot,
+		/// failing on unresolved curated rows unless their status is
+		/// Removed/Deprecated, and reports derived-only inventory rows.
+		pub fn Join(
+			Curated: &[crate::Ontology::Migration::CuratedEntry::Struct],
+			Snapshot: &crate::Ontology::Migration::Inventory::Snapshot::Struct,
+		) -> Result<(Self, crate::Ontology::Migration::Registry::JoinReport::Struct), String> {
+			Snapshot.Validate()?;
+
+			for Entry in Curated {
+				crate::Ontology::Migration::Validation::Validate_Curated_Entry(Entry)?;
+			}
+
+			let Resolved =
+				crate::Ontology::Migration::Inventory::Resolve::Fn(Curated, Snapshot)?;
+
+			let mut Registry = Self::New();
+
+			let mut Claimed: Vec<bool> = vec![false; Snapshot.Declarations.len()];
+
+			let mut Resolved_Count = 0usize;
+
+			let mut Removed = 0usize;
+
+			for (Index, Match) in Resolved.iter().enumerate() {
+				match Match {
+					Some(Declaration_Index) => {
+						Registry.Register(
+							&Curated[Index],
+							&Snapshot.Declarations[*Declaration_Index],
+						)?;
+
+						Claimed[*Declaration_Index] = true;
+
+						Resolved_Count += 1;
+					},
+
+					None => Removed += 1,
+				}
+			}
+
+			let mut Inventory_Only: Vec<String> = Snapshot
+				.Declarations
+				.iter()
+				.enumerate()
+				.filter(|Pair| !Claimed[Pair.0])
+				.map(|Pair| Pair.1.TypeID.clone())
+				.collect();
+
+			Inventory_Only.sort();
+
+			Registry.InventoryOnly = Inventory_Only.clone();
+
+			let Report = crate::Ontology::Migration::Registry::JoinReport::Struct {
+				Curated: Curated.len(),
+				Resolved: Resolved_Count,
+				Removed,
+				InventoryOnly: Inventory_Only,
+			};
+
+			Ok((Registry, Report))
+		}
+
+		/// Derived declaration TypeIDs not claimed by any curated row.
+		pub fn Inventory_Only(&self) -> &[String] { &self.InventoryOnly }
+
+		/// Registers one curated row against its resolved derived declaration and
+		/// validates the joined owned row.
 		pub fn Register(
 			&mut self,
-			Entry: crate::Ontology::Migration::Entry::MigrationEntry::Struct,
+			Entry: &crate::Ontology::Migration::CuratedEntry::Struct,
+			Declaration: &crate::Ontology::Migration::Inventory::DeclarationRow::Struct,
 		) -> Result<(), String> {
 			if self.Rows.get(&Entry.ID.to_string()).is_some() {
 				return Err(format!(
@@ -270,13 +380,18 @@ pub mod MigrationRegistry {
 
 					Capabilities: Group.Capabilities.to_vec(),
 
-					Declaration: Entry.Declaration,
+					Declaration: Declaration.Declaration,
 
-					Origin: Entry.Origin,
+					Origin: Declaration.Origin,
 
-					OldPath: Entry.OldPath.to_string(),
+					Module: Declaration.Module.clone(),
 
-					NewPath: Entry.New_Path().to_string(),
+					OldPath: Declaration.Path.clone(),
+
+					NewPath: Entry
+						.NewPath
+						.unwrap_or(Declaration.Path.as_str())
+						.to_string(),
 
 					Fields: Entry.Fields.to_vec(),
 
@@ -443,12 +558,7 @@ pub mod MigrationRegistry {
 					Vec::new()
 				};
 
-				let Module = match (Row.ID.find("::"), Row.ID.rfind("::")) {
-					(Some(Start), Some(End)) if End > Start => {
-						Row.ID[Start + 2..End].to_string()
-					},
-					_ => String::new(),
-				};
+				let Module = Row.Module.clone();
 
 				Descriptors
 					.push(crate::Ontology::Descriptor::TypeDescriptor::From_Body(
@@ -481,5 +591,21 @@ pub mod MigrationRegistry {
 				self.Descriptors(),
 			)
 		}
+	}
+
+	/// Joins one curated row slice with one derived inventory snapshot.
+	pub fn Join(
+		Curated: &[crate::Ontology::Migration::CuratedEntry::Struct],
+		Snapshot: &crate::Ontology::Migration::Inventory::Snapshot::Struct,
+	) -> Result<(Struct, crate::Ontology::Migration::Registry::JoinReport::Struct), String> {
+		Struct::Join(Curated, Snapshot)
+	}
+
+	/// Builds the registry by joining the current curated projection with a
+	/// supplied derived inventory snapshot.
+	pub fn From_Curated_And_Inventory(
+		Snapshot: &crate::Ontology::Migration::Inventory::Snapshot::Struct,
+	) -> Result<Struct, String> {
+		Struct::From_Curated_And_Inventory(Snapshot)
 	}
 }

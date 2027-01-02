@@ -5,6 +5,12 @@
 //! - `Scratch::{Dir, File, Clean, Temp, Write}` own temporary paths: a fresh
 //!   directory, a fresh file path, best-effort removal, a drop guard and one
 //!   fixture file write.
+//! - `Workspace::Root::Fn(<Manifest_Directory>)` resolves the Land repository root
+//!   above the caller manifest directory; `SourceTree::{Leaves, Walk, Read,
+//!   Trimmed}` own the one recursive `.rs` router-plus-leaves source reader and
+//!   its directory walker, where `Leaves::Fn` returns `Leaf` rows
+//!   (root-relative path and text) so the derived `SourceInventory` can feed the
+//!   same seam when that owner lands.
 //! - `Environment::{Set, Cache}` own process-environment guards: one variable
 //!   and the isolated shared-cache/reactor-build pair, both restored on drop.
 //! - `Serial::Fn` owns the one per-binary serialization mutex for
@@ -65,7 +71,11 @@ pub mod Scratch;
 
 pub mod Serial;
 
+pub mod SourceTree;
+
 #[cfg(feature = "Hosted")]
 pub mod Stage;
 
 pub mod Wire;
+
+pub mod Workspace;

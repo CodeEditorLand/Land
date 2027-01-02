@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
-import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+
+import { Read as ReadSource, ReadTree as ReadSourceTree } from "../lib/source-tree.mjs";
 
 import MergeUserEnvironment from "../../../Element/Wind/Source/Function/Install/Function/MergeUserEnvironment.ts";
 
@@ -11,17 +12,10 @@ const Root = path.resolve(
 	"../../..",
 );
 
-const Read = (Relative) => fs.readFileSync(path.join(Root, Relative), "utf8");
+const Read = (Relative) => ReadSource(Root, Relative);
 
 const ReadTree = (Relative) =>
-	fs
-		.readdirSync(path.join(Root, Relative), { withFileTypes: true })
-		.map((Entry) =>
-			Entry.isDirectory()
-				? ReadTree(path.join(Relative, Entry.name))
-				: Read(path.join(Relative, Entry.name)),
-		)
-		.join("\n");
+	ReadSourceTree(Root, Relative, { Extension: "", Router: false });
 
 const FullPath =
 	"C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0;C:\\Windows\\System32;C:\\Windows";

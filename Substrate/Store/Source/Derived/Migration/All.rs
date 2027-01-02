@@ -311,6 +311,17 @@ static STEPS: [Step::MigrationStepType; 26] = [
 
 		Apply: Canonicalize,
 	},
+	Step::MigrationStepType {
+		Kind: Kind::DerivedKindEnum::SourceInventory,
+
+		From: 1,
+
+		To: 2,
+
+		Change: "CanonicalSlots",
+
+		Apply: Canonicalize,
+	},
 ];
 
 /// Every registered migration step.

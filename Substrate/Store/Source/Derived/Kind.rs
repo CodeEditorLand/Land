@@ -9,9 +9,10 @@
 //!   `IdentifierVocabulary`, `ContributionRegistry`, `ImplementationState`,
 //!   `ReactorConformanceCertificate`, `GenerationRegistry`, `Protocol`,
 //!   `Surface`, `Container`, `Process`, `SelfSolutionCertificate`,
-//!   `AlembicFlow`, `AlembicBenchmarkReport`, `FunctionalityRegistry` and
-//!   `TypeDescriptor`. Each variant is the `Carrier::Kind` subject of one
-//!   derived Container table.
+//!   `AlembicFlow`, `AlembicBenchmarkReport`, `FunctionalityRegistry`,
+//!   `TypeDescriptor`, `FeatureArea`, `FeatureCoverage` and `SourceInventory`.
+//!   Each variant is the `Carrier::Kind` subject of one derived Container
+//!   table.
 //! - `Name`, `Schema` and `Table` MUST map each variant to its stable label,
 //!   schema tag and redb table definition; `Schema` MUST render the tag from
 //!   the `Derived::Schema` registry, so the declared version and the metadata
@@ -156,6 +157,12 @@ pub enum DerivedKindEnum {
 	/// verification and evidence, derived and published by
 	/// `Maintain.FeatureCoverage`.
 	FeatureCoverage,
+
+	/// Derived source-inventory rows (files, module declarations, type
+	/// declarations and tests) keyed `File/<Path>`, `Module/<Path>#<Name>`,
+	/// `Declaration/<TypeID>` or `Test/<Path>#<Name>`; derived and published by
+	/// `Maintain.SourceInventory`.
+	SourceInventory,
 }
 
 /// Canonical Container subject alias: every variant is one derived Container
@@ -223,6 +230,8 @@ impl DerivedKindEnum {
 			DerivedKindEnum::FeatureArea => "FeatureArea",
 
 			DerivedKindEnum::FeatureCoverage => "FeatureCoverage",
+
+			DerivedKindEnum::SourceInventory => "SourceInventory",
 		}
 	}
 
@@ -340,12 +349,16 @@ impl DerivedKindEnum {
 			DerivedKindEnum::FeatureCoverage => {
 				Tabular::Storage::Table::Derived::FeatureCoverage::Const
 			},
+
+			DerivedKindEnum::SourceInventory => {
+				Tabular::Storage::Table::Derived::SourceInventory::Const
+			},
 		}
 	}
 }
 
 /// Every derived kind, in stable table order.
-pub fn All() -> [DerivedKindEnum; 26] {
+pub fn All() -> [DerivedKindEnum; 27] {
 	[
 		DerivedKindEnum::DecisionPolicy,
 		DerivedKindEnum::StateAuthority,
@@ -373,6 +386,7 @@ pub fn All() -> [DerivedKindEnum; 26] {
 		DerivedKindEnum::TypeDescriptor,
 		DerivedKindEnum::FeatureArea,
 		DerivedKindEnum::FeatureCoverage,
+		DerivedKindEnum::SourceInventory,
 	]
 }
 

@@ -1,30 +1,33 @@
-//! # Carrier::Ontology::Migration: typed nomenclature classification and migration manifest
+//! # Carrier::Ontology::Migration: curated nomenclature classification and migration metadata over derived inventory
 //!
 //! ## Contract
 //!
-//! - Typed migration manifest for every inventoried first-party Land type into
-//!   the Canonical Type Ontology + Container/Carrier algebra:
-//!   `MigrationStatus`, `CompatibilityRequirement`, `DeclarationKind`,
-//!   `DeclarationOrigin`, `FieldChange`, `FieldTransitionRow`,
-//!   `MigrationClassification` groups, `MigrationEntry` static rows and
-//!   `MigrationEntryRow` owned rows in the single `MigrationRegistry` keyed by
-//!   `TypeID`.
-//! - Manifest rows live in sharded `Manifest/*` modules (CommonCore, Common,
-//!   CarrierCore, Substrate, Maintain, Rest, Mountain, Elements, TypeScript,
-//!   Generated); the file-granular module inventory lives in sharded
-//!   `Modules/*` modules.
-//! - Every row carries old_name, canonical_name, family/category/meta-type,
-//!   roles, capabilities, declaration, origin, old/new path, typed old/new
-//!   fields, compatibility requirement, dependencies, rationale and status; no
-//!   stringly `HashMap<String, String>`.
-//! - Validation lives in `Validation`; the registry bridges to canonical
-//!   `TypeDescriptor` rows and the canonical `TypeRegistry` view; behavior
-//!   tests live in `Test`.
+//! - Curated migration metadata is keyed by stable legacy `TypeID`:
+//!   `CuratedEntry::Struct` carries only canonical name, explicit `NewPath`
+//!   pin, classification group id, typed dependencies and field transitions.
+//!   `MigrationEntry::Struct` remains the transitional legacy shard row while
+//!   Manifest shards migrate; `Manifest::Curated()` projects curated rows.
+//! - Derived inventory is supplied as pure typed `Inventory::Snapshot` rows
+//!   (files, modules, declarations, tests) from Maintain/Store::Derived; no
+//!   Carrier API reads Store or Maintain and no generated Rust inventory shard
+//!   lives here.
+//! - `MigrationRegistry` joins curated rows with a supplied snapshot into
+//!   `MigrationEntryRow` rows keyed by `TypeID`; `Validation::Validate_Curated`
+//!   and `Validation::Validate_Join` enforce the curated and join laws;
+//!   `Rename::Propagation_Map` builds typed propagation rows from curated rows
+//!   plus the snapshot. Unresolved curated rows fail the join unless their
+//!   status is Removed/Deprecated; derived-only declarations are reported as
+//!   inventory-only.
+//! - `Classification::GROUPS`, `Status`, `Compatibility`, `Manifest::SHARDS`
+//!   (transitional legacy rows), `Modules`, `Registry`, `Rename` and the tests
+//!   remain the canonical owners for their contracts; validation lives in
+//!   `Validation`.
 //!
 //! ## Limits
 //!
-//! - Static classification and migration manifest only; consumer renames and
-//!   generated projections are propagated by their owning conversion tasks.
+//! - Curated metadata, pure inventory row schemas and join laws only; derived
+//!   inventory generation/publication and module coverage live in Maintain and
+//!   Store::Derived, and consumer renames are propagated by their owning tasks.
 
 pub mod Status;
 
@@ -32,11 +35,15 @@ pub mod Compatibility;
 
 pub mod Entry;
 
+pub mod CuratedEntry;
+
 pub mod Classification;
 
 pub mod Manifest;
 
 pub mod Modules;
+
+pub mod Inventory;
 
 pub mod Registry;
 

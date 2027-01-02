@@ -92,7 +92,11 @@ pub mod FieldTransitionRow {
 	}
 }
 
-/// Static authored migration manifest row (zero allocation).
+/// Transitional legacy authored manifest shard row (zero allocation).
+///
+/// The curated model is `CuratedEntry::Struct`; this row stays compiled for the
+/// existing `Manifest/*` shards until the data batches migrate them and for the
+/// pre-migration equality gate.
 pub mod MigrationEntry {
 	/// One static manifest row.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, serde::Serialize)]
@@ -233,7 +237,10 @@ pub mod MigrationEntryRow {
 		/// Declaration origin.
 		pub Origin: super::DeclarationOrigin::Enum,
 
-		/// Old source path.
+		/// Current derived module path inside the owning crate.
+		pub Module: String,
+
+		/// Old source path (derived current path).
 		pub OldPath: String,
 
 		/// Canonical target path (resolved; equals OldPath when unchanged).

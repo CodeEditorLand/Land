@@ -3,10 +3,11 @@
 //! ## Contract
 //!
 //! - `PropagationMap = Container<PropagationMapSubject>` is one typed rename
-//!   propagation row built from a `MigrationEntry`:
+//!   propagation row built from a curated `CuratedEntry` row and its resolved
+//!   derived `Inventory::DeclarationRow`:
 //!   `PropagationMapFields::Struct { OldName, CanonicalName, Crate, Module,
-//!   OldPath, NewPath, Renamed, Exempt }`; `Propagation_Map()` projects the
-//!   whole manifest.
+//!   OldPath, NewPath, Renamed, Exempt }`; `Propagation_Map(&Curated, &Snapshot)`
+//!   joins the curated rows with the derived inventory.
 //! - `PinUpstream = Container<PinUpstreamSubject>` records the explicit
 //!   upstream exemption (`File`, `Name`, `Rationale`); upstream declaration
 //!   mirrors keep upstream names verbatim and are never renamed. `Is_Pinned`
@@ -20,8 +21,8 @@
 //!   rename certificate: `Batch`, `Files`, `Tokens`, `Residual`,
 //!   `DeferredVerification`, `Verified`; `Verify_Certificate` refuses a
 //!   certificate with residual > 0, Verified false or zero coverage.
-//! - One canonical rename registry is the Migration manifest; no parallel
-//!   rename table exists.
+//! - One canonical rename registry is the curated migration metadata joined
+//!   with the derived inventory; no parallel rename table exists.
 //!
 //! ## Limits
 //!
@@ -367,28 +368,54 @@ crate::Define_Container_Kind!(
 /// Container<RenameCertificateSubject>`.
 pub type RenameCertificate = crate::Container<RenameCertificateSubject>;
 
-/// Projects one manifest entry into a typed propagation row.
-pub fn Propagation_Of(Entry: &MigrationEntry::Struct) -> PropagationMap {
-	let Exempt = Is_Pinned(&Upstream_Pins(), Entry.OldPath, Entry.Old_Name());
+/// Projects one curated row and its resolved derived declaration into a typed
+/// propagation row.
+pub fn Propagation_Of(
+	Entry: &CuratedEntry::Struct,
+	Declaration: &Inventory::DeclarationRow::Struct,
+) -> PropagationMap {
+	let Old_Path = Declaration.Path.as_str();
+
+	let Exempt = Is_Pinned(&Upstream_Pins(), Old_Path, Entry.Old_Name());
 
 	PropagationMap::From_Body(
 		format!("Propagation/{}", Entry.ID),
 		PropagationMapFields::Struct {
 			OldName: Entry.Old_Name().to_string(),
 			CanonicalName: Entry.CanonicalName.to_string(),
-			Crate: Entry.Crate_Of().to_string(),
-			Module: Entry.Module_Of().to_string(),
-			OldPath: Entry.OldPath.to_string(),
-			NewPath: Entry.New_Path().to_string(),
+			Crate: Declaration.Crate.clone(),
+			Module: Declaration.Module.clone(),
+			OldPath: Declaration.Path.clone(),
+			NewPath: Entry
+				.NewPath
+				.unwrap_or(Old_Path)
+				.to_string(),
 			Renamed: Entry.Is_Renamed(),
 			Exempt,
 		},
 	)
 }
 
-/// Projects the whole Migration manifest into typed propagation rows.
-pub fn Propagation_Map() -> Vec<PropagationMap> {
-	super::Manifest::Entries().iter().map(Propagation_Of).collect()
+/// Joins the curated rows with one derived inventory snapshot and projects the
+/// resolved rows into typed propagation rows. Unresolved Removed/Deprecated rows
+/// are omitted; every other unresolved row or pin fails.
+pub fn Propagation_Map(
+	Curated: &[CuratedEntry::Struct],
+	Snapshot: &Inventory::Snapshot::Struct,
+) -> Result<Vec<PropagationMap>, String> {
+	Snapshot.Validate()?;
+
+	let Resolved = Inventory::Resolve::Fn(Curated, Snapshot)?;
+
+	let mut Out: Vec<PropagationMap> = Vec::new();
+
+	for (Entry, Match) in Curated.iter().zip(Resolved.iter()) {
+		if let Some(Index) = Match {
+			Out.push(Propagation_Of(Entry, &Snapshot.Declarations[*Index]));
+		}
+	}
+
+	Ok(Out)
 }
 
 /// Builds one rename batch summary over propagation rows; fails closed on a
@@ -399,6 +426,12 @@ pub fn Build_Rename_Batch(
 	Tokens: u64,
 	Residual: u64,
 ) -> Result<RenameBatch, String> {
+	if Residual > 0 {
+		return Err(format!(
+			"rename-batch: batch `{Batch}` has residual {Residual}"
+		));
+	}
+
 	let mut Files: Vec<&str> = Vec::new();
 
 	for Row in Rows {
@@ -497,28 +530,28 @@ pub fn Verify_Certificate(
 	Ok(())
 }
 
-/// Manifest-driven rename batch: projects the manifest, verifies propagation
-/// rows and fails closed on residual.
+/// Manifest-driven rename batch over supplied propagation rows: verifies
+/// propagation rows and fails closed on residual.
 pub fn Generate_Rename_Batch(
 	Batch: &str,
+	Rows: &[PropagationMap],
 	Tokens: u64,
 	Residual: u64,
 ) -> Result<RenameBatch, String> {
-	let Rows = Propagation_Map();
+	Verify_Propagation(Rows)?;
 
-	Verify_Propagation(&Rows)?;
-
-	Build_Rename_Batch(Batch, &Rows, Tokens, Residual)
+	Build_Rename_Batch(Batch, Rows, Tokens, Residual)
 }
 
-/// Manifest-driven rename certificate: builds a verified batch, records
-/// deferred verification and checks coverage.
+/// Manifest-driven rename certificate over supplied propagation rows: builds a
+/// verified batch, records deferred verification and checks coverage.
 pub fn Generate_Rename_Certificate(
 	Batch: &str,
+	Rows: &[PropagationMap],
 	Tokens: u64,
 	Residual: u64,
 ) -> Result<RenameCertificate, String> {
-	let Batch = Generate_Rename_Batch(Batch, Tokens, Residual)?;
+	let Batch = Generate_Rename_Batch(Batch, Rows, Tokens, Residual)?;
 
 	let Certificate = Rename_Certificate(&Batch, Deferred_Verification());
 
@@ -531,4 +564,5 @@ pub fn Generate_Rename_Certificate(
 	Ok(Certificate)
 }
 
-use super::Entry::MigrationEntry;
+use super::CuratedEntry;
+use super::Inventory;

@@ -700,7 +700,27 @@ static FeatureCoverage_Columns: &[Column::SchemaColumnType] = &[
 	Column::Text("Verification"),
 ];
 
-static Declarations: [Declaration::SchemaDeclaration; 26] = [
+static SourceInventory_Columns: &[Column::SchemaColumnType] = &[
+	Column::Unsigned("Bytes"),
+	Column::Text("Crate"),
+	Column::Text("Declaration"),
+	Column::Text("Digest"),
+	Column::Flag("Inline"),
+	Column::Text("Language"),
+	Column::Unsigned("Line"),
+	Column::Text("Module"),
+	Column::Text("ModulePath"),
+	Column::Text("Name"),
+	Column::Text("Origin"),
+	Column::Text("ParentModule"),
+	Column::Text("Path"),
+	Column::Text("RowKind"),
+	Column::Text("Target"),
+	Column::Text("TestKind"),
+	Column::Text("TypeID"),
+];
+
+static Declarations: [Declaration::SchemaDeclaration; 27] = [
 	Declaration::SchemaDeclaration {
 		Kind: Kind::DerivedKindEnum::DecisionPolicy,
 
@@ -935,6 +955,15 @@ static Declarations: [Declaration::SchemaDeclaration; 26] = [
 
 		Columns: FeatureCoverage_Columns,
 	},
+	Declaration::SchemaDeclaration {
+		Kind: Kind::DerivedKindEnum::SourceInventory,
+
+		Producer: "Maintain.SourceInventory",
+
+		Version: 2,
+
+		Columns: SourceInventory_Columns,
+	},
 ];
 
 static Slots_Core: &[Carrier::Slot::Enum] = &[
@@ -1080,6 +1109,8 @@ pub fn Slot_Set(Kind: Kind::DerivedKindEnum) -> &'static [Carrier::Slot::Enum] {
 		Kind::DerivedKindEnum::FeatureArea => Slots_Full,
 
 		Kind::DerivedKindEnum::FeatureCoverage => Slots_Full,
+
+		Kind::DerivedKindEnum::SourceInventory => Slots_Full,
 	}
 }
 
