@@ -72,7 +72,7 @@ where
 		Generator.Policy.as_str(),
 	];
 
-	Some(crate::Stage::Digest_Parts(&Parts))
+	Some(crate::Digest::Parts::Fn(&Parts))
 }
 
 use std::path::Path;

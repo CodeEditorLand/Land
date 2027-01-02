@@ -629,65 +629,17 @@ fn Process_Usage() -> (Option<u64>, Option<u64>) { (None, None) }
 
 /// SHA-256 of UTF-8 text through the shared digest owner.
 pub fn Digest_Text(Text: &str) -> String {
-	crate::Digest::Bytes::Fn(Text.as_bytes())
+	crate::Digest::Text::Fn(Text)
 }
 
 /// SHA-256 of an ordered list of length-prefixed text parts.
 pub fn Digest_Parts(Parts: &[&str]) -> String {
-	let mut Material = Vec::new();
-
-	Material.extend_from_slice(b"land.stage-parts/1\0");
-
-	for Part in Parts {
-		Material.extend_from_slice(&(Part.len() as u64).to_be_bytes());
-
-		Material.extend_from_slice(Part.as_bytes());
-	}
-
-	crate::Digest::Bytes::Fn(&Material)
+	crate::Digest::Parts::Fn(Parts)
 }
 
 /// SHA-256 of certificate digest rows in sorted order.
 pub fn Digest_Rows(Rows: &[crate::Certificate::DigestRow]) -> String {
-	let mut Sorted: Vec<&crate::Certificate::DigestRow> = Rows.iter().collect();
-
-	Sorted.sort_by(|Left, Right| {
-		(&Left.Path, &Left.Kind, &Left.SHA256, Left.Bytes, &Left.Policy).cmp(&(
-			&Right.Path,
-			&Right.Kind,
-			&Right.SHA256,
-			Right.Bytes,
-			&Right.Policy,
-		))
-	});
-
-	let mut Material = Vec::new();
-
-	Material.extend_from_slice(b"land.stage-rows/1\0");
-
-	for Row in Sorted {
-		Material.extend_from_slice(Row.Path.as_bytes());
-
-		Material.push(0);
-
-		Material.extend_from_slice(Row.Kind.as_bytes());
-
-		Material.push(0);
-
-		Material.extend_from_slice(Row.SHA256.as_bytes());
-
-		Material.push(0);
-
-		Material.extend_from_slice(&Row.Bytes.to_be_bytes());
-
-		Material.push(0);
-
-		Material.extend_from_slice(Row.Policy.as_bytes());
-
-		Material.push(0);
-	}
-
-	crate::Digest::Bytes::Fn(&Material)
+	crate::Digest::Certificate_Rows::Fn(Rows)
 }
 
 /// Map a shared derivation cache outcome and emission change flag onto the

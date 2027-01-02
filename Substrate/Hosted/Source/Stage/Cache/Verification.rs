@@ -9,7 +9,8 @@
 //!   `Verification.<Stage>.<Name>` through
 //!   `Hosted::Derivation::Output_Identity_At`.
 //! - `Outcome_Digest(Stage, Name)`: canonical pass-outcome digest
-//!   `Hosted::Stage::Digest_Parts(&[Schema, Stage, Name, "pass"])`.
+//!   `Hosted::Digest::Parts(&[Schema, Stage, Name, "pass"])` through the
+//!   retained `Hosted::Stage::Digest_Parts` view.
 //! - `Pass_Output(Stage, Name)`: the single virtual pass-outcome row `Output {
 //!   At: Outcome_At(..), Digest: Outcome_Digest(..) }`.
 //! - `MUST` be the one layout owner for `Validate::Incremental`,
@@ -33,7 +34,7 @@ pub fn Outcome_At(Stage: &str, Name: &str) -> String {
 
 /// Canonical pass-outcome digest for `Stage`/`Name`.
 pub fn Outcome_Digest(Stage: &str, Name: &str) -> String {
-	crate::Stage::Digest_Parts(&[Schema, Stage, Name, "pass"])
+	crate::Digest::Parts::Fn(&[Schema, Stage, Name, "pass"])
 }
 
 /// The single recorded pass-outcome row for `Stage`/`Name`.

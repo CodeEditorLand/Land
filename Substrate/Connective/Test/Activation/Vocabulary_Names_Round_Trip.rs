@@ -24,6 +24,12 @@ fn Fn() {
 	);
 
 	assert_eq!(Outcome::Parse::Fn("missing"), None);
+
+	assert_eq!(Machine::Parse::Fn("Build"), None);
+
+	assert_eq!(State::Parse::Fn("Active"), None);
+
+	assert_eq!(Reason::Parse::Fn("Allowed"), None);
 }
 
 use Operational::Activation::{

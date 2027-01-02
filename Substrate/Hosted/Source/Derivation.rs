@@ -115,14 +115,7 @@ impl Key {
 	/// Length-prefixed SHA-256 of the ordered parts; unambiguous across
 	/// concatenation.
 	pub fn Of(Parts: &[&[u8]]) -> Self {
-		let mut Stream = crate::Digest::Stream::DigestStream::New();
-
-		for Part in Parts {
-			Stream.Update(&(Part.len() as u64).to_le_bytes());
-			Stream.Update(Part);
-		}
-
-		Key(Stream.Finish())
+		Key(crate::Digest::Key_Parts::Fn(Parts))
 	}
 
 	/// The lowercase hex text.

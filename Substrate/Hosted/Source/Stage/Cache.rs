@@ -5,10 +5,11 @@
 //! - `Identity { Namespace, Name, Generator, Input_Digest, Configuration_Digest
 //!   }`: one stage's content address. `Key()` derives the
 //!   `Hosted::Cache::Key::Key` whose slot is `(Namespace, Name)`, whose
-//!   producer digest is `Digest_Parts("land.stage-cache-producer/1", Namespace,
-//!   Name, Generator)` and whose source digest is
-//!   `Digest_Parts("land.stage-cache-source/1", Input_Digest,
-//!   Configuration_Digest)`. Changing the generator/owner version, any input
+//!   producer digest is `Hosted::Digest::Parts("land.stage-cache-producer/1",
+//!   Namespace, Name, Generator)` and whose source digest is
+//!   `Hosted::Digest::Parts("land.stage-cache-source/1", Input_Digest,
+//!   Configuration_Digest)` through the `Hosted::Cache::Family::Stage` builder.
+//!   Changing the generator/owner version, any input
 //!   digest or any relevant configuration therefore changes the key identity.
 //! - `Output { At, Digest }`: one declared stage output and the digest recorded
 //!   when the stage produced it. The `At` selector determines the class: a
@@ -78,7 +79,7 @@
 //!   the marker is written.
 //! - `Digest_Outputs(&[Output]) -> String`: the one canonical digest over the
 //!   recorded output rows (`At\tDigest` lines in recorded order through
-//!   `Hosted::Stage::Digest_Parts`), recorded in `Marker.Output_Digest`.
+//!   `Hosted::Digest::Parts`), recorded in `Marker.Output_Digest`.
 //! - `Manager_Of(Root) -> Manager`: the one stage-cache root
 //!   `Hosted::Cache::Layout::Resolve(Root, Kind::Stage)`
 //!   (`<Hosted::Cache::Shared::Root(Root)>/stage-cache`, the shared
@@ -251,7 +252,7 @@ pub struct Output {
 }
 
 /// Canonical digest of the recorded output rows: one `At\tDigest` part per
-/// output in recorded order through `Hosted::Stage::Digest_Parts`.
+/// output in recorded order through `Hosted::Digest::Parts`.
 pub fn Digest_Outputs(Outputs: &[Output]) -> String {
 	let Parts: Vec<String> = Outputs
 		.iter()
@@ -260,7 +261,7 @@ pub fn Digest_Outputs(Outputs: &[Output]) -> String {
 
 	let Refs: Vec<&str> = Parts.iter().map(String::as_str).collect();
 
-	super::Digest_Parts(&Refs)
+	crate::Digest::Parts::Fn(&Refs)
 }
 
 /// Typed stage-cache record stored under the stage's manager slot.
@@ -399,24 +400,12 @@ impl Identity {
 			));
 		}
 
-		let Producer = super::Digest_Parts(&[
-			"land.stage-cache-producer/1",
+		crate::Cache::Family::Stage(
 			&self.Namespace,
 			&self.Name,
 			&self.Generator,
-		]);
-
-		let Source = super::Digest_Parts(&[
-			"land.stage-cache-source/1",
 			&self.Input_Digest,
 			&self.Configuration_Digest,
-		]);
-
-		crate::Cache::Key::Key::Of(
-			&self.Namespace,
-			&self.Name,
-			&Producer,
-			&Source,
 		)
 	}
 }

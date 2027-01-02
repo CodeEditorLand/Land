@@ -1,97 +1,96 @@
 //! # Evidential::Record::Word::Enum: every record word
 
-/// Every record a verb, build step or telemetry plane may print.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum RecordWord {
+// Every record a verb, build step or telemetry plane may print: the closed
+// vocabulary with canonical lowercase labels (Repository is spelled `repo`).
+Carrier::Define_Closed_Enum!(
+	RecordWord,
+	Labels = [
+		"kind",
+		"write",
+		"changed",
+		"skipped",
+		"repo",
+		"branch",
+		"upstream",
+		"ahead",
+		"behind",
+		"changes",
+		"submodule",
+		"pass",
+		"fail",
+		"skip",
+		"missing",
+		"plan",
+		"moved",
+		"note",
+		"warn",
+		"done",
+		"summary",
+		"total",
+		"transfer",
+		"telemetry",
+		"environment",
+		"forks",
+		"save",
+		"commit",
+		"section",
+		"error",
+		"cause",
+		"context",
+		"code",
+		"at",
+		"origin",
+		"input",
+		"output",
+		"shape",
+		"expanded",
+		"probe",
+		"span",
+		"live",
+		"watch"
+	],
+	Default = Kind,
 	Kind,
-
 	Write,
-
 	Changed,
-
 	Skipped,
-
 	Repository,
-
 	Branch,
-
 	Upstream,
-
 	Ahead,
-
 	Behind,
-
 	Changes,
-
 	Submodule,
-
 	Pass,
-
 	Fail,
-
 	Skip,
-
 	Missing,
-
 	Plan,
-
 	Moved,
-
 	Note,
-
 	Warn,
-
 	Done,
-
 	Summary,
-
 	Total,
-
 	Transfer,
-
 	Telemetry,
-
 	Environment,
-
 	Forks,
-
 	Save,
-
 	Commit,
-
 	Section,
-
-	// Connective, build and error vocabulary.
 	Error,
-
 	Cause,
-
 	Context,
-
 	Code,
-
 	At,
-
 	Origin,
-
 	Input,
-
 	Output,
-
 	Shape,
-
 	Expanded,
-
-	// Development telemetry vocabulary.
 	Probe,
-
 	Span,
-
 	Live,
-
-	Watch,
-}
-
-impl Default for RecordWord {
-	fn default() -> Self { RecordWord::Kind }
-}
+	Watch
+);
