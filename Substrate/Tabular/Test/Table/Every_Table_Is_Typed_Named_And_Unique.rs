@@ -700,18 +700,6 @@ fn Fn() {
 		),
 
 		(
-			DerivedAlembicFlow,
-
-			Tabular::Storage::Table::Derived::AlembicFlow::Const
-		),
-
-		(
-			DerivedAlembicBenchmarkReport,
-
-			Tabular::Storage::Table::Derived::AlembicBenchmarkReport::Const
-		),
-
-		(
 			DerivedSourceInventory,
 
 			Tabular::Storage::Table::Derived::SourceInventory::Const

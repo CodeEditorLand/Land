@@ -268,16 +268,6 @@ const Slots_Certificate: &[Carrier::Slot::Enum] = &[
 	Carrier::Slot::Enum::Facets,
 ];
 
-const Slots_AlembicFlow: &[Carrier::Slot::Enum] = &[
-	Carrier::Slot::Enum::Identity,
-	Carrier::Slot::Enum::Body,
-	Carrier::Slot::Enum::Status,
-	Carrier::Slot::Enum::Origin,
-	Carrier::Slot::Enum::Context,
-	Carrier::Slot::Enum::Link,
-	Carrier::Slot::Enum::Shape,
-];
-
 const Slots_Full: &[Carrier::Slot::Enum] = &[
 	Carrier::Slot::Enum::Identity,
 	Carrier::Slot::Enum::Body,
@@ -305,7 +295,6 @@ macro_rules! Slot_Set_Value {
 	(ContextShape) => { Slots_ContextShape };
 	(MeasuredShape) => { Slots_MeasuredShape };
 	(Certificate) => { Slots_Certificate };
-	(AlembicFlow) => { Slots_AlembicFlow };
 	(Full) => { Slots_Full };
 }
 

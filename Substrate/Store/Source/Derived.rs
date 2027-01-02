@@ -48,8 +48,6 @@
 //!   derivation logic and the typed Rust/TS source projections stay in their
 //!   producing lanes.
 
-pub mod Alembic;
-
 pub mod Audit;
 
 pub mod Codec;
